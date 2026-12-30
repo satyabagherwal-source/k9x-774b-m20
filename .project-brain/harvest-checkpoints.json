@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-30T20:15:18.086Z",
+  "last_updated": "2026-12-30T20:33:46.718Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4491,14 +4491,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-feathersjs-feathers",
-      "content_hash": "20a5e9a6e8a179c6b068b4d80f9a99dcb335664e020905bd38143680a5bf8e8b",
-      "verified_at": "2026-12-20T02:05:25.524Z",
+      "content_hash": "cc0519dea54aaddbd249d843966aa8ffaa66e00fd3cc1a2a34cb237622029bff",
+      "verified_at": "2026-12-30T20:33:36.957Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T02:05:25.524Z"
+      "last_updated": "2026-12-30T20:33:36.957Z"
     },
     "litmuschaos/litmus": {
       "repository": "litmuschaos/litmus",
@@ -5001,14 +5001,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-flox-flox",
-      "content_hash": "52028df1e57d17152e1ae6a678f9da3811133316f09ab5de0e1f179e56a0ef79",
-      "verified_at": "2026-12-28T20:31:11.915Z",
+      "content_hash": "1586e34bb68844b7b054633a619461f5e7ee4d21588ec58670cc9ff11897f3bf",
+      "verified_at": "2026-12-30T20:33:32.171Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T20:31:11.915Z"
+      "last_updated": "2026-12-30T20:33:32.171Z"
     },
     "wix/react-native-navigation": {
       "repository": "wix/react-native-navigation",
@@ -9231,14 +9231,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-clickhouse-clickhouse",
-      "content_hash": "65151bed7f3b7552baec88d4a03d56b6dc96ef60f9baf01892809f1758f005bf",
-      "verified_at": "2026-12-29T07:16:39.225Z",
+      "content_hash": "b76357f050d7e626c9f4e8693e8eb08f20e68f3fb964767659e9144b24c18a1c",
+      "verified_at": "2026-12-30T20:33:46.717Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T07:16:39.225Z"
+      "last_updated": "2026-12-30T20:33:46.717Z"
     },
     "dockview/dockview": {
       "repository": "dockview/dockview",
@@ -11121,14 +11121,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-siderolabs-talos",
-      "content_hash": "32e8df4bfe30ae3eb9dfd75740f48727971b4d681b99cda935e3e1168cf4ede2",
-      "verified_at": "2026-12-29T11:29:16.232Z",
+      "content_hash": "f4b5ba1306bb48428aac87f80e9966cb8a3859ad4b52e066140e3073c6c354b2",
+      "verified_at": "2026-12-30T20:33:40.317Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T11:29:16.233Z"
+      "last_updated": "2026-12-30T20:33:40.317Z"
     },
     "zilliztech/claude-context": {
       "repository": "zilliztech/claude-context",
@@ -17451,14 +17451,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-speridlabs-idol",
-      "content_hash": "f8266829fdc08ed974c62d6b6753d3a05907715862897a3e9f5cbe00b7a6dc78",
-      "verified_at": "2026-12-22T16:01:33.906Z",
+      "content_hash": "5c1832e3a4ed7629d2c32409512c02d765c1be347801fc72f242ae7d9bfb8c2b",
+      "verified_at": "2026-12-30T20:33:29.279Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T16:01:33.906Z"
+      "last_updated": "2026-12-30T20:33:29.280Z"
     },
     "meta/docusaurus": {
       "repository": "meta/docusaurus",

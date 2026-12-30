@@ -22925,3 +22925,8 @@
 | `CYCLE-20261230-QNF2` | `2026-12-30T20:15:07.022Z` | `infinitered/reactotron` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/infinitered-reactotron-learnings.md` | Yes (`b343dff3...`) |
 | `CYCLE-20261230-QUQJ` | `2026-12-30T20:15:16.507Z` | `duckdb/duckdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16674` | Yes (`b24dbd64...`) |
 | `CYCLE-20261230-QVXV` | `2026-12-30T20:15:18.067Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16675` | Yes (`5d827371...`) |
+| `CYCLE-20261230-E9WX` | `2026-12-30T20:33:29.265Z` | `speridlabs/idol` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-speridlabs-idol-learnings.md` | Yes (`5c1832e3...`) |
+| `CYCLE-20261230-EC58` | `2026-12-30T20:33:32.156Z` | `flox/flox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16676` | Yes (`1586e34b...`) |
+| `CYCLE-20261230-EFU6` | `2026-12-30T20:33:36.942Z` | `feathersjs/feathers` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16677` | Yes (`cc0519de...`) |
+| `CYCLE-20261230-EIFJ` | `2026-12-30T20:33:40.303Z` | `siderolabs/talos` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16678` | Yes (`f4b5ba13...`) |
+| `CYCLE-20261230-ENDA` | `2026-12-30T20:33:46.702Z` | `ClickHouse/ClickHouse` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16679` | Yes (`b76357f0...`) |

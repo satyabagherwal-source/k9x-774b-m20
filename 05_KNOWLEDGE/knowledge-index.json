@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-30T20:15:29.814Z",
+  "last_updated": "2026-12-30T20:33:55.818Z",
   "total_verified_learnings": 9454,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43027,
+  "total_items": 43036,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112670,10 +112670,10 @@
       "relative_path": "08_VERIFICATION/clickhouse-clickhouse-verification-protocol-empirical-defect-shield-for-clickhou.md",
       "title": "Verification Protocol: Empirical Defect Shield for ClickHouse/ClickHouse",
       "repository": "ClickHouse/ClickHouse",
-      "source_version": "d2f39214",
-      "content_hash": "1f0c0d7225dbe562dc7fe94a21696ba7eae63009f36dd07f1573911165c6edfc",
+      "source_version": "60ef4581",
+      "content_hash": "89364e73c8b162a5f9761f2fba6b72cd85463d21041fa82e2df915cf13335f98",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T07:16:40.535Z"
+      "persisted_at": "2026-12-30T20:33:47.922Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-apple-lensvlm-9b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-apple-lensvlm-9b-learnings-core-invariants",
@@ -229889,8 +229889,8 @@
       "slug": "siderolabs-talos",
       "platform": "github",
       "source_url": "https://github.com/siderolabs/talos",
-      "source_version": "38411def",
-      "content_hash": "32e8df4bfe30ae3eb9dfd75740f48727971b4d681b99cda935e3e1168cf4ede2",
+      "source_version": "0e9b7bee",
+      "content_hash": "f4b5ba1306bb48428aac87f80e9966cb8a3859ad4b52e066140e3073c6c354b2",
       "dossier_path": "07_PROJECT_LEARNING/siderolabs-talos-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/siderolabs-talos-learnings.md",
       "promoted_rules": [
@@ -230073,6 +230073,11 @@
           "number": 16419,
           "title": "be more defensive about container probe responses",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16678,
+          "title": "handle malformed node responses in health checks",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -230080,7 +230085,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T11:29:15.502Z",
+      "verified_at": "2026-12-30T20:33:39.839Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -230122,10 +230127,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-siderolabs-talos-technical-construction-intelligence-siderolabs-talos-core-invar.md",
       "title": "Technical Construction Intelligence: siderolabs/talos Core Invariants",
       "repository": "siderolabs/talos",
-      "source_version": "38411def",
-      "content_hash": "a290c524115f551bb7486031ca3971fc69b25030df9da3d5fe72f03a534824db",
+      "source_version": "0e9b7bee",
+      "content_hash": "70c34392b79ddc68a3c5c099bc1b4063ad5c87e537b4919b1db94db9c634698f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T11:29:17.361Z"
+      "persisted_at": "2026-12-30T20:33:41.167Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-siderolabs-talos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-siderolabs-talos",
@@ -230134,10 +230139,10 @@
       "relative_path": "08_VERIFICATION/siderolabs-talos-verification-protocol-empirical-defect-shield-for-siderolabs-ta.md",
       "title": "Verification Protocol: Empirical Defect Shield for siderolabs/talos",
       "repository": "siderolabs/talos",
-      "source_version": "38411def",
-      "content_hash": "448de57badac180e7f8e37dca79b49a428a44d3553e0e4b7c6ff48413d7dd0c5",
+      "source_version": "0e9b7bee",
+      "content_hash": "973e0eabcf45f16ba31606cc694efcbb4f2b4a1f6a1cfc553a1d711f6db9bfa6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T11:29:17.907Z"
+      "persisted_at": "2026-12-30T20:33:41.643Z"
     },
     "learn-github-trufflesecurity-trufflehog": {
       "learning_id": "learn-github-trufflesecurity-trufflehog",
@@ -256949,8 +256954,8 @@
       "slug": "clickhouse-clickhouse",
       "platform": "github",
       "source_url": "https://github.com/ClickHouse/ClickHouse",
-      "source_version": "d2f39214",
-      "content_hash": "65151bed7f3b7552baec88d4a03d56b6dc96ef60f9baf01892809f1758f005bf",
+      "source_version": "60ef4581",
+      "content_hash": "b76357f050d7e626c9f4e8693e8eb08f20e68f3fb964767659e9144b24c18a1c",
       "dossier_path": "07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md",
       "promoted_rules": [
@@ -257133,6 +257138,11 @@
           "number": 16394,
           "title": "Empirical Invariant Guard in CMakeLists.txt",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16679,
+          "title": "lower the second sampler with the first in the Apollo Router guide",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -257140,7 +257150,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T07:16:38.780Z",
+      "verified_at": "2026-12-30T20:33:46.169Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -262115,8 +262125,8 @@
       "slug": "flox-flox",
       "platform": "github",
       "source_url": "https://github.com/flox/flox",
-      "source_version": "0a5e4584",
-      "content_hash": "52028df1e57d17152e1ae6a678f9da3811133316f09ab5de0e1f179e56a0ef79",
+      "source_version": "b24f613c",
+      "content_hash": "1586e34bb68844b7b054633a619461f5e7ee4d21588ec58670cc9ff11897f3bf",
       "dossier_path": "07_PROJECT_LEARNING/flox-flox-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/flox-flox-learnings.md",
       "promoted_rules": [
@@ -262249,6 +262259,11 @@
           "number": 16314,
           "title": "add a core BuildCoordinate type for show and publish (ECO-458)",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16676,
+          "title": "keep the pull lock out of the service's directory",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -262256,7 +262271,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T20:31:11.468Z",
+      "verified_at": "2026-12-30T20:33:31.610Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -262298,10 +262313,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-flox-flox-architecture-intelligence-flox-flox-core-invariants.md",
       "title": "Architecture Intelligence: flox/flox Core Invariants",
       "repository": "flox/flox",
-      "source_version": "bcd64cfc",
-      "content_hash": "0eda35a935b63a3784a830a895400b5e6742071cc5ea9af70365a33aa8feafa4",
+      "source_version": "b24f613c",
+      "content_hash": "d054b7cdf7255de8a16dca25f50f7640445d123a4ae51851f2d8918d49b93f6e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-23T06:29:17.730Z"
+      "persisted_at": "2026-12-30T20:33:33.034Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-flox-flox": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-flox-flox",
@@ -262310,10 +262325,10 @@
       "relative_path": "08_VERIFICATION/flox-flox-verification-protocol-empirical-defect-shield-for-flox-flox.md",
       "title": "Verification Protocol: Empirical Defect Shield for flox/flox",
       "repository": "flox/flox",
-      "source_version": "0a5e4584",
-      "content_hash": "5d5b7990117bb472b10150916b62ea411244e3fe4c2c45a489276a31599b7c65",
+      "source_version": "b24f613c",
+      "content_hash": "1e12498625f6be5fadf5ff6b31c7b4578abf686ee61882e11f524d6dc45b1c6f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T20:31:13.103Z"
+      "persisted_at": "2026-12-30T20:33:33.455Z"
     },
     "rule-8572": {
       "learning_id": "rule-8572",
@@ -262361,9 +262376,9 @@
       "title": "Architecture Intelligence: flox-flox-learnings Core Invariants",
       "repository": "flox-flox-learnings",
       "source_version": "HEAD",
-      "content_hash": "025772f9274d04db985a5bd6a22376ca56efa4f9b6dedce0c66c6d66b1d61a1d",
+      "content_hash": "d7e9421caf74bea7f3bb98ee997325ee4eda8b3d8a67b41a5b7a2d66841b14d5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-23T06:29:26.214Z"
+      "persisted_at": "2026-12-30T20:33:52.525Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-flox-flox-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-flox-flox-learnings",
@@ -262373,9 +262388,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for flox-flox-learnings",
       "repository": "flox-flox-learnings",
       "source_version": "HEAD",
-      "content_hash": "c2cce8f76a33a276b8c35ec7ac26efe17f602fc186bc75e051724399bf2cabd4",
+      "content_hash": "bb48abe2ccbe9ac3a26cf2bc70d72cf04389523d8399d537a8457d84f8a1a960",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T20:31:34.402Z"
+      "persisted_at": "2026-12-30T20:33:52.910Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-pyannote-speaker-diarization-community-1-lear": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-pyannote-speaker-diarization-community-1-lear",
@@ -299956,7 +299971,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/speridlabs/idol",
       "source_version": "hf-speridlabs-idol",
-      "content_hash": "f8266829fdc08ed974c62d6b6753d3a05907715862897a3e9f5cbe00b7a6dc78",
+      "content_hash": "5c1832e3a4ed7629d2c32409512c02d765c1be347801fc72f242ae7d9bfb8c2b",
       "dossier_path": "07_PROJECT_LEARNING/hf-speridlabs-idol-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-speridlabs-idol-learnings.md",
       "promoted_rules": [],
@@ -299965,7 +299980,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T16:01:33.382Z",
+      "verified_at": "2026-12-30T20:33:28.833Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -299982,9 +299997,9 @@
       "title": "Research & Knowledge Intelligence: speridlabs/idol Core Invariants",
       "repository": "speridlabs/idol",
       "source_version": "hf-speridlabs-idol",
-      "content_hash": "d435298e24991318775de96f44d57d604d90fd5a837efd3c258f917fa1322c66",
+      "content_hash": "eeb9fef8471ca4c3e22e99fd7afe1d27922f54a68359981c30d2ec03da5a76b9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T16:01:34.501Z"
+      "persisted_at": "2026-12-30T20:33:29.705Z"
     },
     "rule-8952": {
       "learning_id": "rule-8952",
@@ -300096,9 +300111,9 @@
       "title": "Research & Knowledge Intelligence: hf-speridlabs-idol-learnings Core Invariants",
       "repository": "hf-speridlabs-idol-learnings",
       "source_version": "HEAD",
-      "content_hash": "ef68c712de80005b633a32d51f4e38fd0a7438456e00701a5854300c16eaccb5",
+      "content_hash": "a2772d80d1ecabdb9a6ad1208a1e26f70b28b88166098b856ce05f4fb8ec1ac4",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T16:02:00.649Z"
+      "persisted_at": "2026-12-30T20:33:53.811Z"
     },
     "candidate_directive-server-guard-remaining-deletecontext-logger-calls-against-nil": {
       "item_id": "candidate_directive-server-guard-remaining-deletecontext-logger-calls-against-nil",
@@ -359220,10 +359235,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clickhouse-clickhouse-architecture-intelligence-clickhouse-clickhouse-core-invar.md",
       "title": "Architecture Intelligence: ClickHouse/ClickHouse Core Invariants",
       "repository": "ClickHouse/ClickHouse",
-      "source_version": "d2f39214",
-      "content_hash": "74251a65bb4fd584b842bffc7dc8cdc8bc7ca1084fa05cd9bcfca9a2caf535b8",
+      "source_version": "60ef4581",
+      "content_hash": "145049744a63e72a281392afc45ab381e92f7492bc12088c86ce3d2f3bd4cae6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T07:16:40.050Z"
+      "persisted_at": "2026-12-30T20:33:47.527Z"
     },
     "candidate_directive-core-report-missing-split-zip-parts-clearly": {
       "item_id": "candidate_directive-core-report-missing-split-zip-parts-clearly",
@@ -384654,8 +384669,8 @@
       "slug": "feathersjs-feathers",
       "platform": "github",
       "source_url": "https://github.com/feathersjs/feathers",
-      "source_version": "8cf71e01",
-      "content_hash": "20a5e9a6e8a179c6b068b4d80f9a99dcb335664e020905bd38143680a5bf8e8b",
+      "source_version": "162db5d1",
+      "content_hash": "cc0519dea54aaddbd249d843966aa8ffaa66e00fd3cc1a2a34cb237622029bff",
       "dossier_path": "07_PROJECT_LEARNING/feathersjs-feathers-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/feathersjs-feathers-learnings.md",
       "promoted_rules": [
@@ -384688,6 +384703,11 @@
           "number": 15075,
           "title": "do not match Object.prototype members in router lookups",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16677,
+          "title": "memory, knex): Return the updated record when update changes a queried property",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -384695,7 +384715,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T02:05:25.157Z",
+      "verified_at": "2026-12-30T20:33:36.418Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -384737,10 +384757,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-feathersjs-feathers-technical-construction-intelligence-feathersjs-feathers-core.md",
       "title": "Technical Construction Intelligence: feathersjs/feathers Core Invariants",
       "repository": "feathersjs/feathers",
-      "source_version": "8cf71e01",
-      "content_hash": "b41d4a8ace3e75f1acb639b2c1d9c067c28c2489ef8cdb039c51622d6275030b",
+      "source_version": "162db5d1",
+      "content_hash": "1e8cc00c5bc35d1d0ac6453e9b1ffa7c72d41ccc7d57cfaa98efe59d6dc2665e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T02:05:26.156Z"
+      "persisted_at": "2026-12-30T20:33:37.763Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-feathersjs-feathers": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-feathersjs-feathers",
@@ -384749,10 +384769,10 @@
       "relative_path": "08_VERIFICATION/feathersjs-feathers-verification-protocol-empirical-defect-shield-for-feathersjs.md",
       "title": "Verification Protocol: Empirical Defect Shield for feathersjs/feathers",
       "repository": "feathersjs/feathers",
-      "source_version": "8cf71e01",
-      "content_hash": "4f8ee4fd2e21756316f7ce946bbfad0b2d31f5fdd9f459769855671509fa6043",
+      "source_version": "162db5d1",
+      "content_hash": "84c5195a3a8265d771a7ed348a964cf20202e32d9b80b6d1aa35771840a280a4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T02:05:26.469Z"
+      "persisted_at": "2026-12-30T20:33:38.199Z"
     },
     "rule-10751": {
       "learning_id": "rule-10751",
@@ -384826,9 +384846,9 @@
       "title": "Technical Construction Intelligence: feathersjs-feathers-learnings Core Invariants",
       "repository": "feathersjs-feathers-learnings",
       "source_version": "HEAD",
-      "content_hash": "601cf6fd9305a14f36d0a711f84f210db6c11db609d8ad8a4f307096f997e412",
+      "content_hash": "f1d3b0341885b1ed6597a2342767e2854b06aca5d01c67c063f77f283664cfbc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T02:05:34.425Z"
+      "persisted_at": "2026-12-30T20:33:55.421Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-feathersjs-feathers-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-feathersjs-feathers-learnings",
@@ -384838,9 +384858,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for feathersjs-feathers-learnings",
       "repository": "feathersjs-feathers-learnings",
       "source_version": "HEAD",
-      "content_hash": "0a42fda6aceb28402b2c6b986fd7cb287eb3cafa3222209a1e2b9f9f25eba918",
+      "content_hash": "973b5187bc0df095f5352757f4442af416d481ef6b97cb9cc824233efeff2d7e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T02:05:34.705Z"
+      "persisted_at": "2026-12-30T20:33:55.818Z"
     },
     "candidate_directive-deps-bump-hcl-v2-to-2-25-0": {
       "item_id": "candidate_directive-deps-bump-hcl-v2-to-2-25-0",
@@ -607246,6 +607266,122 @@
       "content_hash": "56f7022b4af390dae18852c3eb195d15d484fb03e0e89383dde041deffa8a97f",
       "domain_letter": "I",
       "persisted_at": "2026-12-30T20:15:18.497Z"
+    },
+    "rule-16676": {
+      "learning_id": "rule-16676",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16676,
+      "title": "keep the pull lock out of the service's directory",
+      "source_url": "https://github.com/flox/flox",
+      "source_version": "b24f613c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T20:33:31.610Z"
+    },
+    "candidate_directive-keep-the-pull-lock-out-of-the-service-s-directory": {
+      "item_id": "candidate_directive-keep-the-pull-lock-out-of-the-service-s-directory",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ECGA-keep-the-pull-lock-out-of-the-service-s-directory.md",
+      "title": "keep the pull lock out of the service's directory",
+      "repository": "flox/flox",
+      "source_version": "b24f613c",
+      "content_hash": "be1908de28b1c9eff943ec36f2017efedb1d895503a9167f6f8b67b6aa6aeb69",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-30T20:33:32.555Z"
+    },
+    "rule-16677": {
+      "learning_id": "rule-16677",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16677,
+      "title": "memory, knex): Return the updated record when update changes a queried property",
+      "source_url": "https://github.com/feathersjs/feathers",
+      "source_version": "162db5d1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T20:33:36.418Z"
+    },
+    "candidate_directive-memory-knex-return-the-updated-record-when-update-changes-a-queried-property": {
+      "item_id": "candidate_directive-memory-knex-return-the-updated-record-when-update-changes-a-queried-property",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ETST-memory-knex-return-the-updated-record-when-update-changes-a-queried-property.md",
+      "title": "memory, knex): Return the updated record when update changes a queried property",
+      "repository": "feathersjs-feathers-learnings",
+      "source_version": "HEAD",
+      "content_hash": "73de69a3370cfcd15d20b28fd60f6744574a40ed3e4252647f59ece05d0bdcb8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T20:33:55.038Z"
+    },
+    "rule-16678": {
+      "learning_id": "rule-16678",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16678,
+      "title": "handle malformed node responses in health checks",
+      "source_url": "https://github.com/siderolabs/talos",
+      "source_version": "0e9b7bee",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T20:33:39.839Z"
+    },
+    "candidate_directive-handle-malformed-node-responses-in-health-checks": {
+      "item_id": "candidate_directive-handle-malformed-node-responses-in-health-checks",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EIR9-handle-malformed-node-responses-in-health-checks.md",
+      "title": "handle malformed node responses in health checks",
+      "repository": "siderolabs/talos",
+      "source_version": "0e9b7bee",
+      "content_hash": "54ce97ad30a99ee442bb8c7ec3984777bb5ba7a6644353613143ed649d4b60b2",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T20:33:40.726Z"
+    },
+    "rule-16679": {
+      "learning_id": "rule-16679",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16679,
+      "title": "lower the second sampler with the first in the Apollo Router guide",
+      "source_url": "https://github.com/ClickHouse/ClickHouse",
+      "source_version": "60ef4581",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T20:33:46.169Z"
+    },
+    "candidate_directive-lower-the-second-sampler-with-the-first-in-the-apollo-router-guide": {
+      "item_id": "candidate_directive-lower-the-second-sampler-with-the-first-in-the-apollo-router-guide",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ENOR-lower-the-second-sampler-with-the-first-in-the-apollo-router-guide.md",
+      "title": "lower the second sampler with the first in the Apollo Router guide",
+      "repository": "ClickHouse/ClickHouse",
+      "source_version": "60ef4581",
+      "content_hash": "4709f5efad96c779c917742ebaa316bcac4d6854493a56313483f7d11a347e87",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-30T20:33:47.116Z"
+    },
+    "candidate_directive-nixos-keep-the-pull-lock-out-of-the-service-s-directory": {
+      "item_id": "candidate_directive-nixos-keep-the-pull-lock-out-of-the-service-s-directory",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ERIK-nixos-keep-the-pull-lock-out-of-the-service-s-directory.md",
+      "title": "nixos): keep the pull lock out of the service's directory",
+      "repository": "flox-flox-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a084f7515d3dccf286f10e84ef5aaae4ac27ee8332c4ebbfa7cf4206e810da5a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-30T20:33:52.079Z"
     }
   },
   "ai-builder-brain": {

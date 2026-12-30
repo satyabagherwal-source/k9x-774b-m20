@@ -2903,10 +2903,10 @@
     "repository": "feathersjs/feathers",
     "platform": "github",
     "sourceUrl": "https://github.com/feathersjs/feathers",
-    "sourceVersion": "8cf71e01",
+    "sourceVersion": "162db5d1",
     "license": "MIT",
-    "contentHash": "20a5e9a6e8a179c6b068b4d80f9a99dcb335664e020905bd38143680a5bf8e8b",
-    "lastHarvestedAt": "2026-12-20T02:05:25.516Z",
+    "contentHash": "cc0519dea54aaddbd249d843966aa8ffaa66e00fd3cc1a2a34cb237622029bff",
+    "lastHarvestedAt": "2026-12-30T20:33:36.948Z",
     "learningId": "learn-github-feathersjs-feathers"
   },
   "litmuschaos-litmus": {
@@ -3253,10 +3253,10 @@
     "repository": "flox/flox",
     "platform": "github",
     "sourceUrl": "https://github.com/flox/flox",
-    "sourceVersion": "0a5e4584",
+    "sourceVersion": "b24f613c",
     "license": "GPL-2.0",
-    "contentHash": "52028df1e57d17152e1ae6a678f9da3811133316f09ab5de0e1f179e56a0ef79",
-    "lastHarvestedAt": "2026-12-28T20:31:11.905Z",
+    "contentHash": "1586e34bb68844b7b054633a619461f5e7ee4d21588ec58670cc9ff11897f3bf",
+    "lastHarvestedAt": "2026-12-30T20:33:32.161Z",
     "learningId": "learn-github-flox-flox"
   },
   "wix-react-native-navigation": {
@@ -6073,10 +6073,10 @@
     "repository": "ClickHouse/ClickHouse",
     "platform": "github",
     "sourceUrl": "https://github.com/ClickHouse/ClickHouse",
-    "sourceVersion": "d2f39214",
+    "sourceVersion": "60ef4581",
     "license": "Apache-2.0",
-    "contentHash": "65151bed7f3b7552baec88d4a03d56b6dc96ef60f9baf01892809f1758f005bf",
-    "lastHarvestedAt": "2026-12-29T07:16:39.216Z",
+    "contentHash": "b76357f050d7e626c9f4e8693e8eb08f20e68f3fb964767659e9144b24c18a1c",
+    "lastHarvestedAt": "2026-12-30T20:33:46.707Z",
     "learningId": "learn-github-clickhouse-clickhouse"
   },
   "dockview-dockview": {
@@ -7383,10 +7383,10 @@
     "repository": "siderolabs/talos",
     "platform": "github",
     "sourceUrl": "https://github.com/siderolabs/talos",
-    "sourceVersion": "38411def",
+    "sourceVersion": "0e9b7bee",
     "license": "MPL-2.0",
-    "contentHash": "32e8df4bfe30ae3eb9dfd75740f48727971b4d681b99cda935e3e1168cf4ede2",
-    "lastHarvestedAt": "2026-12-29T11:29:16.220Z",
+    "contentHash": "f4b5ba1306bb48428aac87f80e9966cb8a3859ad4b52e066140e3073c6c354b2",
+    "lastHarvestedAt": "2026-12-30T20:33:40.308Z",
     "learningId": "learn-github-siderolabs-talos"
   },
   "zilliztech-claude-context": {
@@ -11605,8 +11605,8 @@
     "sourceUrl": "https://huggingface.co/speridlabs/idol",
     "sourceVersion": "hf-speridlabs-idol",
     "license": "Open-Source",
-    "contentHash": "f8266829fdc08ed974c62d6b6753d3a05907715862897a3e9f5cbe00b7a6dc78",
-    "lastHarvestedAt": "2026-12-22T16:01:33.893Z",
+    "contentHash": "5c1832e3a4ed7629d2c32409512c02d765c1be347801fc72f242ae7d9bfb8c2b",
+    "lastHarvestedAt": "2026-12-30T20:33:29.270Z",
     "learningId": "learn-huggingface-speridlabs-idol"
   },
   "krishhgg-insomnia": {

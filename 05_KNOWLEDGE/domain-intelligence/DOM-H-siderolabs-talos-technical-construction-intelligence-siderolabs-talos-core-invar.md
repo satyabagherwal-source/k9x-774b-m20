@@ -4,24 +4,24 @@
 {
   "source_repository": "siderolabs/talos",
   "source_url": "https://github.com/siderolabs/talos",
-  "source_version": "38411def",
+  "source_version": "0e9b7bee",
   "license": "MPL-2.0",
-  "timestamp": "2026-12-29T11:29:16.780Z",
+  "timestamp": "2026-12-30T20:33:40.725Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-siderolabs-talos",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [siderolabs/talos](https://github.com/siderolabs/talos) (Revision: `38411def`).  
-> **License**: MPL-2.0 | **Timestamp**: `2026-12-29T11:29:16.780Z`  
+> **Provenance**: Harvested from [siderolabs/talos](https://github.com/siderolabs/talos) (Revision: `0e9b7bee`).  
+> **License**: MPL-2.0 | **Timestamp**: `2026-12-30T20:33:40.725Z`  
 > **Learning ID**: `learn-github-siderolabs-talos`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from siderolabs/talos:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/siderolabs-talos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/siderolabs/talos](https://github.com/siderolabs/talos))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T11:29:13.400Z  
+> **Harvest Timestamp**: 2026-12-30T20:33:38.480Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Talos Linux is a secure, immutable, minimal OS for Kubernetes, virtual machines, and containers.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 11799 stars
+- **Stars / Engagement**: 11809 stars
 
 ---
 
@@ -1906,11 +1906,11 @@ func ValidateMemoryManagerState(raw []byte, cfg MemoryManagerConfig, machine Mac
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15430** (2026-12-28): **fix: limit registry auth token response size**
-  *Symptoms*: Registries can point us towards an arbitrary token server. This adds a separate client for registry authorization to limit incoming body sizes. Capped at 256kb, which at the time of writing, should be more than sufficient. 
+- **Issue #15437** (2026-12-29): **fix: handle malformed node responses in health checks**
+  *Symptoms*: The server-side health check runs inside machined and reads responses from every node in the cluster. This is a small fix to handle missing fields more cleanly.
 
-- **Issue #15424** (2026-12-28): **fix: be more defensive about container probe responses**
-  *Symptoms*: The health check probes read responses from the probed container, which is untrusted. Limit how much of the response body/headers they now accept for both HTTP and gRPC. 
+- **Issue #15435** (2026-12-29): **fix: redact values in unknown keys errors**
+  *Symptoms*: The error quoted everything under an unknown key, comments included. Keep the key names, which are enough to find the typo, and replace the values, so that config contents stay out of error messages.  Signed-off-by: Mateusz Urbanek <mateusz.urbanek@siderolabs.com> 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1927,867 +1927,441 @@ func ValidateMemoryManagerState(raw []byte, cfg MemoryManagerConfig, machine Mac
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `78e4f8cc` (2026-12-28)
-**Commit Message**: fix: be more defensive about container probe responses
+### Incident Patch 1: `0e9b7bee` (2026-12-29)
+**Commit Message**: fix: handle malformed node responses in health checks
 
-The health check probes read responses from the probed container, which
-is untrusted. Limit how much of the response body/headers they now
-accept for both HTTP and gRPC.
+The server-side health check runs inside machined and reads responses
+from every node in the cluster. This is a small fix to handle missing
+fields more cleanly.
 
 Signed-off-by: Kendall Tauser <[REDACTED_EMAIL]>
 
-**File**: `internal/app/machined/pkg/controllers/containers/probe/probe.go` (modified, +10/-3)
+**File**: `pkg/cluster/check/check.go` (modified, +6/-1)
 ```diff
-@@ -21,6 +21,7 @@ import (
- 	healthpb "google.golang.org/grpc/health/grpc_health_v1"
+@@ -10,6 +10,7 @@ import (
+ 	"net/netip"
+ 	"time"
  
- 	"github.com/siderolabs/talos/internal/pkg/cgroup"
-+	"github.com/siderolabs/talos/pkg/httpdefaults"
- 	"github.com/siderolabs/talos/pkg/machinery/config/config"
- 	"github.com/siderolabs/talos/pkg/machinery/constants"
- 	"github.com/siderolabs/talos/pkg/machinery/resources/containers"
-@@ -32,6 +33,9 @@ import (
- // so loopback is the one address that is reachable in every mode.
- const probeHost = "127.0.0.1"
++	"github.com/siderolabs/gen/panicsafe"
+ 	"github.com/siderolabs/gen/xslices"
  
-+// maxResponseBytes caps how much of a response is read: an HTTP body, or a gRPC message.
-+const maxResponseBytes = 4096
-+
- // Target identifies the container execution to probe, and how.
- //
- // It is comparable: a change to any field means the running probe no longer matches.
-@@ -207,7 +211,8 @@ func newHTTPProbe(dial ContextDialer, url string) Probe {
- 			DialContext: func(ctx context.Context, _, address string) (net.Conn, error) {
- 				return dial(ctx, address)
- 			},
--			DisableKeepAlives: true,
-+			DisableKeepAlives:      true,
-+			MaxResponseHeaderBytes: httpdefaults.MaxResponseHeaderBytes,
- 		},
- 		// A redirect already counts as a pass, and following it could leave the container.
- 		CheckRedirect: func(*http.Request, []*http.Request) error {
-@@ -228,10 +233,10 @@ func newHTTPProbe(dial ContextDialer, url string) Probe {
+ 	"github.com/siderolabs/talos/pkg/cluster"
+@@ -51,8 +52,12 @@ func Wait(ctx context.Context, cluster ClusterInfo, checks []ClusterCheck, repor
  
- 		defer resp.Body.Close() //nolint:errcheck
+ 		errCh := make(chan error, 1)
  
--		io.Copy(io.Discard, io.LimitReader(resp.Body, 4096)) //nolint:errcheck
-+		io.Copy(io.Discard, io.LimitReader(resp.Body, maxResponseBytes)) //nolint:errcheck
++		// Checks process responses from other nodes, and they run inside machined for the server-side
++		// health check, so a panic here should fail the check instead of crashing the process.
+ 		go func(condition conditions.Condition) {
+-			errCh <- condition.Wait(ctx)
++			errCh <- panicsafe.RunErr(func() error {
++				return condition.Wait(ctx)
++			})
+ 		}(condition)
  
- 		if resp.StatusCode < http.StatusOK || resp.StatusCode >= http.StatusBadRequest {
--			return fmt.Errorf("unexpected HTTP status %s", resp.Status)
-+			return fmt.Errorf("unexpected HTTP status %d %s", resp.StatusCode, http.StatusText(resp.StatusCode))
- 		}
- 
- 		return nil
-@@ -244,6 +249,8 @@ func probeGRPC(ctx context.Context, dial ContextDialer, address, service string)
- 	conn, err := grpc.NewClient("passthrough:///"+address,
- 		grpc.WithTransportCredentials(insecure.NewCredentials()),
- 		grpc.WithContextDialer(dial),
-+		grpc.WithMaxHeaderListSize(httpdefaults.MaxResponseHeaderBytes),
-+		grpc.WithDefaultCallOptions(grpc.MaxCallRecvMsgSize(maxResponseBytes)),
- 	)
- 	if err != nil {
- 		return err
+ 		var err error
 ```
 
-**File**: `internal/app/machined/pkg/controllers/containers/probe/probe_test.go` (modified, +97/-0)
+**File**: `pkg/cluster/check/etcd.go` (modified, +5/-0)
 ```diff
-@@ -6,6 +6,7 @@ package probe_test
- 
+@@ -7,6 +7,7 @@ package check
  import (
+ 	"cmp"
  	"context"
-+	"encoding/binary"
++	"errors"
  	"fmt"
- 	"math"
- 	"net"
-@@ -29,9 +30,12 @@ import (
- 	"google.golang.org/grpc"
- 	"google.golang.org/grpc/health"
- 	healthpb "google.golang.org/grpc/health/grpc_health_v1"
-+	"google.golang.org/protobuf/encoding/protowire"
-+	"google.golang.org/protobuf/proto"
+ 	"net/url"
+ 	"slices"
+@@ -113,6 +114,10 @@ func EtcdControlPlaneNodesAssertion(ctx context.Context, cl ClusterInfo) error {
+ 		return err
+ 	}
  
- 	"github.com/siderolabs/talos/internal/app/machined/pkg/controllers/containers/probe"
- 	"github.com/siderolabs/talos/internal/pkg/testport"
-+	"github.com/siderolabs/talos/pkg/httpdefaults"
- 	"github.com/siderolabs/talos/pkg/machinery/config/config"
- 	"github.com/siderolabs/talos/pkg/machinery/resources/containers"
- )
-@@ -131,6 +135,25 @@ func TestProbeHTTP(t *testing.T) {
- 	}), syscall.ECONNREFUSED)
- }
- 
-+// TestProbeHTTPHeaderLimit covers a container answering with huge headers: the check fails, rather
-+// than machined buffering them.
-+func TestProbeHTTPHeaderLimit(t *testing.T) {
-+	t.Parallel()
-+
-+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
-+		w.Header().Set("X-Huge", strings.Repeat("a", 2*httpdefaults.MaxResponseHeaderBytes))
-+		w.WriteHeader(http.StatusOK)
-+	}))
-+
-+	t.Cleanup(server.Close)
-+
-+	assert.ErrorContains(t, runProbe(t, containers.ContainerHealthCheckSpec{
-+		Kind: string(config.ContainerHealthCheckKindHTTP),
-+		Port: listenerPort(t, server.Listener.Addr().String()),
-+		Path: "/",
-+	}), "server response headers exceeded")
-+}
-+
- func TestProbeGRPC(t *testing.T) {
- 	t.Parallel()
- 
-@@ -168,6 +191,80 @@ func TestProbeGRPC(t *testing.T) {
- 	}))
- }
- 
-+// TestProbeGRPCResponseLimits covers a container answering with a huge header or message: the check
-+// fails even though the status is SERVING.
-+//
-+// The responses are written by a plain HTTP/2 server: a grpc-go one would honor the header limit the
-+// client advertises, rather than leave it to the client to enforce.
-+func TestProbeGRPCResponseLimits(t *testing.T) {
-+	t.Parallel()
-+
-+	for _, test := range []struct {
-+		name          string
-+		headerBytes   int
-+		messageBytes  int
-+		expectedError string
-+	}{
-+		{
-+			name:         "within limits",
-+			headerBytes:  1024,
-+			messageBytes: 1024,
-+		},
-+		{
-+			// The client refuses to decode a single header above the limit.
-+			name:          "huge header",
-+			headerBytes:   2 * httpdefaults.MaxResponseHeaderBytes,
-+			expectedError: "COMPRESSION_ERROR",
-+		},
-+		{
-+			name:          "huge message",
-+			messageBytes:  64 * 1024,
-+			expectedError: "received message larger than max",
-+		},
-+	} {
-+		t.Run(test.name, func(t *testing.T) {
-+			t.Parallel()
-+
-+			resp := &healthpb.HealthCheckResponse{Status: healthpb.HealthCheckResponse_SERVING}
-+
-+			// A field the client does not know, which it would carry along.
-+			padding := protowire.AppendTag(nil, 100, protowire.BytesType)
-+			resp.ProtoReflect().SetUnknown(protowire.AppendBytes(padding, make([]byte, test.messageBytes)))
-+
-+			message, err := proto.Marshal(resp)
-+			require.NoError(t, err)
-+
-+			// Uncompressed, then the length of the message.
-+			body := binary.BigEndian.AppendUint32([]byte{0}, uint32(len(message))) //nolint:gosec // Small.
-+			body = append(body, message...)
-+
-+			server := httptest.NewUnstartedServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
-+				w.Header().Set("Content-Type", "application/grpc")
-+				w.Header().Set("X-Padding", strings.Repeat("a", test.headerBytes))
-+				w.Header().Set(http.TrailerPrefix+"Grpc-Status", "0")
-+				w.Write(body) //nolint:errcheck
-+			}))
-+
-+			server.Config.Protocols = new(http.Protocols)
-+			server.Config.Protocols.SetUnencryptedHTTP2(true)
-+			server.Start()
-+
-+			t.Cleanup(server.Close)
-+
-+			err = runProbe(t, containers.ContainerHealthCheckSpec{
-+				Kind: string(config.ContainerHealthCheckKindGRPC),
-+				Port: listenerPort(t, server.Listener.Addr().String()),
-+			})
-+
-+			if test.expectedError == "" {
-+				assert.NoError(t, err)
-+			} else {
-+				assert.ErrorContains(t, err, test.expectedError)
-+			}
-+		})
++	if len(resp.GetMessages()) == 0 {
++		return errors.New("no etcd member list returned")
 +	}
-+}
 +
- // TestProbeLoopThreshold covers the failure threshold: a failure below it reports nothing, so a
- // container that never passed stays undecided and one that passed stays healthy.
- func TestProbeLoopThreshold(t *testing.T) {
+ 	members := resp.GetMessages()[0].GetMembers()
+ 
+ 	var memberIPs []string
+```
+
+**File**: `pkg/cluster/check/nodes.go` (modified, +9/-3)
+```diff
+@@ -84,15 +84,15 @@ func AllNodesMemorySizes(ctx context.Context, cluster ClusterInfo) error {
+ 			continue
+ 		}
+ 
+-		if len(resp.Payload.GetMessages()) == 0 {
++		if len(resp.Payload.GetMessages()) == 0 || resp.Payload.GetMessages()[0].GetMeminfo() == nil {
+ 			errorsByNode[hostname] = fmt.Errorf("no memory info returned for node %q", hostname)
+ 
+ 			continue
+ 		}
+ 
+-		msg := resp.Payload.GetMessages()[0]
++		meminfo := resp.Payload.GetMessages()[0].GetMeminfo()
+ 
+-		if totalMemory := msg.Meminfo.Memtotal * humanize.KiByte; totalMemory < minimum {
++		if totalMemory := meminfo.GetMemtotal() * humanize.KiByte; totalMemory < minimum {
+ 			errorsByNode[hostname] = fmt.Errorf(
+ 				"node %q does not meet memory requirements: expected at least %d MiB, actual %d MiB",
+ 				hostname,
+@@ -228,6 +228,12 @@ func getNonContainerNodes(ctx context.Context, cl *client.Client, nodes []string
+ 			continue
+ 		}
+ 
++		if len(resp.Payload.GetMessages()) == 0 {
++			errs = errors.Join(errs, fmt.Errorf("no version info returned for node %q", resp.Node))
++
++			continue
++		}
++
+ 		if resp.Payload.GetMessages()[0].GetPlatform().GetMode() == "container" {
+ 			continue
+ 		}
+```
+
+**File**: `pkg/cluster/check/service.go` (modified, +4/-2)
+```diff
+@@ -96,13 +96,15 @@ func ServiceHealthAssertion(ctx context.Context, cl ClusterInfo, service string,
+ 	for _, serviceInfo := range servicesInfo {
+ 		node := serviceInfo.node
+ 
+-		if len(serviceInfo.Service.Events.Events) == 0 {
++		events := serviceInfo.Service.GetEvents().GetEvents()
++
++		if len(events) == 0 {
+ 			multiErr = multierror.Append(multiErr, fmt.Errorf("%s: no events recorded yet for service %q", node, service))
+ 
+ 			continue
+ 		}
+ 
+-		lastEvent := serviceInfo.Service.Events.Events[len(serviceInfo.Service.Events.Events)-1]
++		lastEvent := events[len(events)-1]
+ 		if lastEvent.State != "Running" {
+ 			multiErr = multierror.Append(multiErr, fmt.Errorf("%s: service %q not in expected state %q: current state [%s] %s", node, service, "Running", lastEvent.State, lastEvent.Msg))
+ 
 ```
 
 ---
 
-### Incident Patch 2: `d057df69` (2026-12-24)
-**Commit Message**: fix: isolate block device probes in discovery
+### Incident Patch 2: `14802e34` (2026-12-28)
+**Commit Message**: fix: probe partitions only on whole disks
 
-A probe of a device which doesn't respond might block forever, and it
-can't be interrupted. As the devices were probed one by one in the
-controller loop, a single such device blocked the discovery of all other
-devices, and the boot.
-
-Probe each device in its own goroutine, and stop waiting for a probe
-after a minute. A device is never probed again while its previous probe
-is still running.
-
-Also don't block on the device lock: a locked device is retried later,
-and the discovery refresh is reported only once no device is locked.
+Only whole disk might have a partition on it.
 
 Signed-off-by: Andrey Smirnov <[REDACTED_EMAIL]>
 
-**File**: `internal/app/machined/pkg/controllers/block/discovery.go` (modified, +375/-271)
+**File**: `internal/app/machined/pkg/controllers/block/discovery_test.go` (modified, +193/-4)
 ```diff
-@@ -6,29 +6,44 @@ package block
- 
+@@ -7,9 +7,11 @@ package block_test
  import (
- 	"context"
--	"errors"
+ 	"errors"
  	"fmt"
--	"os"
- 	"path/filepath"
- 	"time"
- 
- 	"github.com/cosi-project/runtime/pkg/controller"
- 	"github.com/cosi-project/runtime/pkg/safe"
- 	"github.com/cosi-project/runtime/pkg/state"
--	"github.com/siderolabs/gen/maps"
- 	"github.com/siderolabs/gen/xerrors"
--	"github.com/siderolabs/gen/xslices"
- 	"github.com/siderolabs/go-blockdevice/v2/blkid"
--	blockdev "github.com/siderolabs/go-blockdevice/v2/block"
--	"github.com/siderolabs/go-blockdevice/v2/partitioning"
- 	"go.uber.org/zap"
--	"golang.org/x/sys/unix"
- 
-+	"github.com/siderolabs/talos/internal/app/machined/pkg/controllers/block/internal/deviceprobe"
- 	"github.com/siderolabs/talos/pkg/machinery/resources/block"
- )
- 
-+const (
-+	// defaultProbeTimeout is long enough for a slow device (e.g. a disk spinning up, or a command retried by the
-+	// kernel) to respond, as a device which exceeds it is considered to have no volumes.
-+	defaultProbeTimeout = time.Minute
-+
-+	// maxActiveProbes limits the probes running in parallel, the probes which timed out are not counted.
-+	maxActiveProbes = 32
-+
-+	// failedProbeRetryInterval is the interval to probe a device again after an unexpected failure.
-+	failedProbeRetryInterval = 10 * time.Second
-+)
-+
- // DiscoveryController provides a filesystem/partition discovery for blockdevices.
--type DiscoveryController struct{}
-+//
-+// Every device is probed in a goroutine of its own, as a probe of a device which doesn't respond might block
-+// forever: such a device should affect neither the discovery of other devices nor the boot.
-+type DiscoveryController struct {
-+	// Probe probes a device, defaults to deviceprobe.Probe.
-+	Probe func(logger *zap.Logger, id string) (*deviceprobe.Result, error)
-+
-+	// ProbeTimeout is the time after which the discovery refresh doesn't wait for a probe, defaults to a minute.
-+	ProbeTimeout time.Duration
-+}
- 
- // Name implements controller.Controller interface.
- func (ctrl *DiscoveryController) Name() string {
-@@ -66,246 +81,430 @@ func (ctrl *DiscoveryController) Outputs() []controller.Output {
- }
- 
- // Run implements controller.Controller interface.
--//
--//nolint:gocyclo,cyclop
- func (ctrl *DiscoveryController) Run(ctx context.Context, r controller.Runtime, logger *zap.Logger) error {
--	// lastObservedGenerations holds the last observed generation of each device.
--	//
--	// when the generation of a device changes, the device might have changed and might need to be re-probed.
--	lastObservedGenerations := map[string]int{}
--
--	// whenever new DiscoveryRefresh requests are received, the devices are re-probed.
--	var lastObservedDiscoveryRefreshRequest int
--
--	// nextRescan holds the pool of devices to be rescanned in the next batch.
--	nextRescan := map[string]int{}
-+	// release the probes which finish after the controller is done
-+	ctx, cancel := context.WithCancel(ctx)
-+	defer cancel()
-+
-+	d := &discovery{
-+		ctrl:     ctrl,
-+		observed: map[string]int{},
-+		pending:  map[string]time.Time{},
-+		running:  map[string]*runningProbe{},
-+		refresh:  map[string]struct{}{},
-+		outcomes: make(chan probeOutcome),
-+	}
- 
- 	rescanTicker := time.NewTicker(100 * time.Millisecond)
- 	defer rescanTicker.Stop()
- 
- 	for {
-+		var err error
-+
- 		select {
- 		case <-ctx.Done():
- 			return nil
- 		case <-rescanTicker.C:
--			if len(nextRescan) == 0 {
--				continue
--			}
-+			err = d.startProbes(ctx, r, logger)
-+		case outcome := <-d.outcomes:
-+			err = d.finishProbe(ctx, r, logger, outcome)
-+		case <-r.EventCh():
-+			err = d.observeDevices(ctx, r)
-+		}
- 
--			logger.Debug("rescanning devices", zap.Strings("devices", maps.Keys(nextRescan)))
-+		if err != nil {
-+			return err
-+		}
- 
--			if nextRescanBatch, err := ctrl.rescan(ctx, r, logger, maps.Keys(nextRescan)); err != nil {
--				return fmt.Errorf("failed to rescan devices: %w", err)
--			} else {
--				nextRescan = map[string]int{}
-+		if err = d.publishRefreshStatus(ctx, r); err != nil {
-+			return err
-+		}
-+	}
-+}
- 
--				for id := range nextRescanBatch {
--					nextRescan[id] = lastObservedGenerations[id]
--				}
--			}
-+// discovery is the state of a controller run, it is only accessed from the controller loop.
-+type discovery struct {
-+	ctrl *DiscoveryController
- 
--			if err := safe.WriterModify(ctx, r, block.NewDiscoveryRefreshStatus(block.NamespaceName, block.RefreshID), func(status *block.DiscoveryRefreshStatus) error {
--				status.TypedSpec().Request = lastObservedDiscoveryRefreshRequest
-+	// observed holds the last observed generation of each device.
-+	//
-+	// when the generation of a device changes, the device might have changed and might need to be re-probed.
-+	observed map[string]int
- 
--				return nil
--			}); err != nil {
--				return fmt.Errorf("failed to write discovery refresh status: %w", err)
--			}
--		case <-r.EventCh():
--			refreshRequest, err := safe.ReaderGetByID[*block.DiscoveryRefreshRequest](ctx, r, block.RefreshID)
--			if err != nil && !state.IsNotFoundError(err) {
--				return fmt.Errorf("failed to get 
-```
-
-**File**: `internal/app/machined/pkg/controllers/block/discovery_test.go` (modified, +295/-0)
-```diff
-@@ -5,25 +5,30 @@
- package block_test
- 
- import (
-+	"errors"
- 	"fmt"
++	randv2 "math/rand/v2"
  	"os"
  	"os/exec"
  	"path/filepath"
++	"slices"
  	"strconv"
  	"strings"
-+	"sync"
- 	"testing"
- 	"time"
- 
- 	"github.com/cosi-project/runtime/pkg/resource/rtestutils"
- 	"github.com/cosi-project/runtime/pkg/state"
+ 	"sync"
+@@ -21,11 +23,13 @@ import (
  	"github.com/google/uuid"
-+	"github.com/siderolabs/go-blockdevice/v2/blkid"
+ 	"github.com/siderolabs/go-blockdevice/v2/blkid"
  	blkdev "github.com/siderolabs/go-blockdevice/v2/block"
++	"github.com/siderolabs/go-blockdevice/v2/devicemapper"
  	"github.com/siderolabs/go-blockdevice/v2/partitioning/gpt"
  	"github.com/stretchr/testify/assert"
  	"github.com/stretchr/testify/require"
  	"github.com/stretchr/testify/suite"
-+	"go.uber.org/zap"
+ 	"go.uber.org/zap"
++	"golang.org/x/sys/unix"
  
  	blockctrls "github.com/siderolabs/talos/internal/app/machined/pkg/controllers/block"
-+	"github.com/siderolabs/talos/internal/app/machined/pkg/controllers/block/internal/deviceprobe"
- 	"github.com/siderolabs/talos/internal/app/machined/pkg/controllers/ctest"
- 	"github.com/siderolabs/talos/pkg/machinery/resources/block"
- )
-@@ -127,6 +132,296 @@ func (suite *DiscoverySuite) TestDeviceGone() {
- 	rtestutils.AssertNoResource[*block.DiscoveredVolume](suite.Ctx(), suite.T(), suite.State(), goneID)
+ 	"github.com/siderolabs/talos/internal/app/machined/pkg/controllers/block/internal/deviceprobe"
+@@ -63,7 +67,7 @@ func (suite *DiscoverySuite) TestPartitionProbedAlone() {
+ 	diskID := filepath.Base(loDev.Path())
+ 
+ 	// the partition under test is the second one, so that its offset is not the first usable sector
+-	prepareGPT(suite.T(), loDev.Path(), 2)
++	prepareGPT(suite.T(), loDev.Path(), 2, 1024*1024)
+ 
+ 	partIDs := []string{diskID + "p1", diskID + "p2"}
+ 	partID := partIDs[1]
+@@ -422,6 +426,71 @@ func (suite *DiscoverySuite) TestRefreshWaitsForDevices() {
+ 	suite.assertRefreshed()
  }
  
-+// TestLockedDevice checks that a locked device neither blocks the discovery of other devices, nor is
-+// reported as refreshed until it is unlocked and probed.
-+func (suite *DiscoverySuite) TestLockedDevice() {
-+	// use images instead of the block devices, so that the test doesn't need root: locking and probing
-+	// work the same way, and the IDs are relative to /dev
-+	lockedPath := createRawImage(suite.T(), 16*1024*1024)
++// TestDeviceMapperPartitions checks that the partitions of a device-mapper disk are published, and
++// that a partition is published as a single volume whatever it holds, e.g. a disk image.
++func (suite *DiscoverySuite) TestDeviceMapperPartitions() {
++	if os.Geteuid() != 0 {
++		suite.T().Skip("skipping test; must be root to use loop devices")
++	}
 +
-+	lockedID, err := filepath.Rel("/dev", lockedPath)
-+	suite.Require().NoError(err)
++	if _, err := os.Stat(devicemapper.ControlPath); err != nil {
++		suite.T().Skip("skipping test; device-mapper control device is not available")
++	}
 +
-+	unlockedID, err := filepath.Rel("/dev", createRawImage(suite.T(), 16*1024*1024))
-+	suite.Require().NoError(err)
++	const (
++		diskSize  = 32 * 1024 * 1024
++		imageSize = 8 * 1024 * 1024
++	)
 +
-+	dev, err := blkdev.NewFromPath(lockedPath)
-+	suite.Require().NoError(err)
++	loDev := attachLoopDevice(suite.T(), createRawImage(suite.T(), diskSize))
++	diskID := createDeviceMapperDisk(suite.T(), loDev.Path(), diskSize)
 +
-+	defer dev.Close() //nolint:errcheck
-+
-+	suite.Require().NoError(dev.TryLock(true))
-+
-+	suite.requestRefresh()
-+	suite.Create(newDiskDevice(lockedID, 1))
-+	suite.Create(newDiskDevice(unlockedID, 1))
++	prepareGPT(suite.T(), filepath.Join("/dev", diskID), 2, imageSize)
 +
 +	suite.Require().NoError(suite.Runtime().RegisterController(&blockctrls.DiscoveryController{}))
 +
-+	rtestutils.AssertResource(suite.Ctx(), suite.T(), suite.State(), unlockedID, func(*block.DiscoveredVolume, *assert.Assertions) {})
++	suite.Create(newDiskDevice(diskID, 1))
 +
-+	// give the controller time to retry the locked device a few times
-+	suite.assertNotRefreshed()
++	rtestutils.AssertLength[*block.DiscoveredVolume](suite.Ctx(), suite.T(), suite.State(), 3)
 +
-+	rtestutils.AssertNoResource[*block.DiscoveredVolume](suite.Ctx(), suite.T(), suite.State(), lockedID)
++	partitions := partitionDevices(suite.T(), diskID)
++	suite.Require().Len(partitions, 2)
 +
-+	suite.Require().NoError(dev.Unlock())
++	partID := partitions[1]
++	ensureDeviceNode(suite.T(), partID)
 +
-+	rtestutils.AssertResource(suite.Ctx(), suite.T(), suite.State(), lockedID, func(*block.DiscoveredVolume, *assert.Assertions) {})
-+	suite.assertRefreshed()
-+}
++	partResource := newPartitionDevice(partID, diskID, 1)
++	suite.Create(partResource)
 +
-+// fakeDeviceProber reports the probed devices, and blocks the probes of the devices which don't respond.
-+type fakeDeviceProber struct {
-+	mu      sync.Mutex
-+	blocked map[string]chan struct{}
-+	errs    map[string]error
-+	probes  map[string]int
-+}
-+
-+func newFakeDeviceProber(t *testing.T, blockedIDs ...string) *fakeDeviceProber {
-+	p := &fakeDeviceProber{
-+		blocked: map[string]chan struct{}{},
-+		errs:    map[string]error{},
-+		probes:  map[string]int{},
-+	}
-+
-+	for _, id := range blockedIDs {
-+		p.block(t, id)
-+	}
-+
-+	return p
-+}
-+
-+// block new probes of the device, the probes which are already blocked have to be released separately.
-+func (p *fakeDeviceProber) block(t *testing.T, id string) {
-+	p.mu.Lock()
-+	defer p.mu.Unlock()
-+
-+	ch := make(chan struct{})
-+	p.blocked[id] = ch
-+
-+	t.Cleanup(func() { p.release(id, ch) })
-+}
-+
-+// release the probes blocked on the channel, new probes of the device are not blocked anymore.
-+func (p *fakeDeviceProber) release(id string, ch chan struct{}) {
-+	p.mu.Lock()
-+	defer p.mu.Unlock()
-+
-+	if p.blocked[id] == ch {
-+		delete(p.blocked, id)
-+		close(ch)
-+	}
-+}
-+
-+func (p *fakeDeviceProber) unblock(id string) {
-+	p.mu.Lock()
-+	ch := p.blocked[id]
-+	p.mu.Unlock()
-+
-+	p.release(id, ch)
-+}
-+
-+func (p *fakeDeviceProber) setError(id string, err error) {
-+	p.mu.Lock()
-+	defer p.mu.Unlock()
-+
-+	p.errs[id] = err
-+}
-+
-+func (p *fakeDeviceProber) count(id string) int {
-+	p.mu.Lock()
-+	defer p.mu.Unlock()
-+
-+	return p.probes[id]
-+}
-+
-+func (p *fakeDeviceProber) Probe(_ *zap.Logger, id string) (*deviceprobe.Result, error) {
-+	p.mu.Lock()
-+	p.probes[id]++
-+	probe, ch, err := p.probes[id], p.blocked[id], p.errs[id]
-+	p.mu.Unlock()
-+
-+	if ch != nil {
-+		<-ch
-+	}
-+
-+	if err != nil {
-+		return nil, err
-+	}
-+
-+	// the size tells which probe the volume comes from
-+	return &deviceprobe.Result{Info: &blkid.Info{Size: uint64(probe)}}, nil
-+}
-+
-+func (suite *DiscoverySuite) assertProbe(id string, probe int) {
-+	rtestutils.AssertResource(suite.Ctx(), suite.T(), suite.State(), id, func(dv *block.DiscoveredVolume, asrt *assert.Assertions) {
-+		asrt.EqualValues(probe, dv.TypedSpec().Size)
++	rtestutils.AssertResource(suite.Ctx(), suite.T(), suite.State(), partID, func(dv *block.DiscoveredVolume, asrt *assert.Assertions) {
++		asrt.Empty(dv.TypedSpec().Name)
++		asrt.Equal(diskID, dv.TypedSpec().Parent)
++		asrt.EqualValues(1, dv.TypedSpec().PartitionIndex)
 +	})
++
++	// write a disk image to the partition, and deliver the change event for the partition only
++	imageDev := attachLoopDevice(suite.T(), createRawImage(suite.T(), imageSize))
++
++	prepareGPT(suite.T(), imageDev.Path(), 1, 1024*1024)
++	copyDevice(suite.T(), imageDev.Path(), filepath.Join("/dev", partID))
++
++	partResource.TypedSpec().Generation++
++	suite.Update(partResource)
++
++	rtestutils.AssertResource(suite.Ctx(), suite.T(), suite.State(), partID, func(dv *block.DiscoveredVolume, asrt *assert.Assertions) {
++		asrt.Equal("gpt", dv.TypedSpec().Name)
++		asrt.Equal(diskID, dv.TypedSpec().Parent)
++		asrt.EqualValues(1, dv.TypedSpec().PartitionIndex)
++	})
++
++	// a full refresh doesn't change anything
++	suite.requestRefresh()
++	suite.assertRefreshed()
++
++	suite.Require().Empty(partitionDevices(suite.T(), partID))
++	rtestutils.AssertLength[*block.DiscoveredVolume](suite.Ctx(), suite.T(), suite.State(), 3)
 +}
 +
-+func (suite *DiscoverySuite) requestRefresh() {
-+	refreshRequest := block.NewDiscoveryRefreshRequest(block.NamespaceName, block.RefreshID)
-+	refreshRequest.TypedSpec().Request = 1
-+
-+	suite.C
+ func newPartitionDevice(id, parent string, generation int) *block.Device {
+ 	dev := block.NewDevice(block.NamespaceName, id)
+ 	dev.TypedSpec().Type = block.DeviceTypePartition
+@@ -432,8 +501,8 @@ func newPartitionDevice(id, parent string, generation int) *block.Device {
+ 	return dev
+ }
+ 
+-// prepareGPT writes a GPT partition table with the specified number of 1 MiB partitions.
+-func prepareGPT(t *testing.T, path string, partitions int) {
++// prepareGPT writes a GPT partition table with the specified number of partitions of the specified size.
++func prepareGPT(t *testing.T, path string, partitions int, partitionSize uint64) {
+ 	t.Helper()
+ 
+ 	dev, err := blkdev.NewFromPath(path, blkdev.OpenForWrite())
+@@ -448,7 +517,7 @@ func prepareGPT(t *testing.T, path string, partitions int) {
+ 	require.NoError(t, err)
+ 
+ 	for i := range partitions {
+-		_, _, err = pt.AllocatePartition(1024*1024, fmt.Sprintf("PART%d", i+1), uuid.MustParse("0fc63daf-8483-4772-8e79-3d69d8477de4"))
++		_, _, err = pt.AllocatePartition(partitionSize, fmt.Sprintf("PART%d", i+1), uuid.MustParse("0fc63daf-8483-4772-8e79-3d69d8477de4"))
+ 		require.NoError(t, err)
+ 	}
+ 
+@@ -468,3 +537,123 @@ func partitionOffset(t *testing.T, id string) uint64 {
+ 
 ```
 
-**File**: `internal/app/machined/pkg/controllers/block/internal/deviceprobe/deviceprobe.go` (added, +223/-0)
+**File**: `internal/app/machined/pkg/controllers/block/internal/deviceprobe/deviceprobe.go` (modified, +5/-0)
 ```diff
-@@ -0,0 +1,223 @@
-+// This Source Code Form is subject to the terms of the Mozilla Public
-+// License, v. 2.0. If a copy of the MPL was not distributed with this
-+// file, You can obtain one at http://mozilla.org/MPL/2.0/.
-+
-+// Package deviceprobe probes a block device for the filesystems and partitions on it.
-+package deviceprobe
-+
-+import (
-+	"errors"
-+	"fmt"
-+	"os"
-+	"path/filepath"
-+
-+	"github.com/siderolabs/gen/xerrors"
-+	"github.com/siderolabs/gen/xslices"
-+	"github.com/siderolabs/go-blockdevice/v2/blkid"
-+	blockdev "github.com/siderolabs/go-blockdevice/v2/block"
-+	"github.com/siderolabs/go-blockdevice/v2/partitioning"
-+	"go.uber.org/zap"
-+	"golang.org/x/sys/unix"
-+)
-+
-+// Tags used to classify errors.
-+type (
-+	// LockedTag is a device which is locked by someone else right now.
-+	LockedTag struct{}
-+	// FailureTag is a device which could not be probed.
-+	FailureTag struct{}
-+	// PartitionPendingTag is a device whose partition table names a partition the kernel has not
-+	// published a device for yet.
-+	PartitionPendingTag struct{}
-+	// GoneTag is a device which disappeared before it could be probed.
-+	GoneTag struct{}
-+)
-+
-+// Result is the result of probing a device.
-+type Result struct {
-+	// Info describes the device itself.
-+	Info *blkid.Info
-+
-+	// Partitions are the partitions of the device which can be published.
-+	Partitions []Partition
-+}
-+
-+// Partition is a partition of the probed device.
-+type Partition struct {
-+	// ID is the name of the partition device.
-+	ID string
-+
-+	// DevPath and DevicePath are the /dev and the sysfs paths of the partition device.
-+	//
-+	// They are empty for a partition which never gets a device of its own.
-+	DevPath    string
-+	DevicePath string
-+
-+	blkid.NestedProbeResult
-+}
-+
-+// Probe the device with the given ID (name under /dev).
-+//
-+// The call might block forever if the device doesn't respond, and there is no way to interrupt it: the
-+// thread might be in the uninterruptible sleep.
-+//
-+// If the device itself was probed, but its partitions were not (all) resolved, both the result and the error
-+// are returned.
-+//
-+//nolint:gocyclo,cyclop
-+func Probe(logger *zap.Logger, id string) (*Result, error) {
-+	devPath := filepath.Join("/dev", id)
-+
-+	bd, err := blockdev.NewFromPath(devPath)
-+	if err != nil {
-+		// the device might be gone between the event and the probe, e.g. a partition which is removed and
-+		// re-created by a partition table update: the probe is skipped, as there is nothing to probe, and the
-+		// device comes back with an event of its own (or as a partition of its disk, which is probed again)
-+		if isDeviceGone(err) {
-+			logger.Debug("device is gone, skipping probe", zap.Error(err))
-+
-+			return nil, xerrors.NewTaggedf[GoneTag]("blockdevice %s is gone: %w", devPath, err)
-+		}
-+
-+		// A secondary DRBD device may refuse a read-only open while its peer is primary.
-+		if errors.Is(err, unix.EMEDIUMTYPE) {
-+			logger.Debug("device cannot be probed", zap.Error(err))
-+
-+			return nil, xerrors.NewTaggedf[FailureTag]("failed to open blockdevice %s: %w", devPath, err)
-+		}
-+
-+		return nil, fmt.Errorf("failed to open blockdevice %s: %w", devPath, err)
+@@ -119,6 +119,11 @@ func Probe(logger *zap.Logger, id string) (*Result, error) {
+ 
+ 	result := &Result{Info: info}
+ 
++	// only a whole disk has partitions, a partition is always a single volume
++	if !info.WholeDisk {
++		return result, nil
 +	}
 +
-+	defer bd.Close() //nolint:errcheck
-+
-+	// don't wait for the lock, the caller tries again later
-+	if err = bd.TryLock(false); err != nil {
-+		if errors.Is(err, unix.EWOULDBLOCK) {
-+			logger.Debug("failed to lock device, retrying later")
-+
-+			return nil, xerrors.NewTaggedf[LockedTag]("failed to lock blockdevice %s: %w", devPath, err)
-+		}
-+
-+		return nil, fmt.Errorf("failed to lock blockdevice %s: %w", devPath, err)
-+	}
-+
-+	defer bd.Unlock() //nolint:errcheck
-+
-+	info, err := blkid.Probe(
-+		bd.File(),
-+		blkid.WithProbeLogger(logger),
-+		blkid.WithSkipLocking(true),
-+	)
-+	if err != nil {
-+		logger.Debug("failed to probe device", zap.Error(err))
-+
-+		return nil, xerrors.NewTaggedf[FailureTag]("failed to probe blockdevice %s: %w", devPath, err)
-+	}
-+
-+	logger.Debug("probed device", zap.Any("info", info))
-+
-+	result := &Result{Info: info}
-+
-+	var (
-+		devicePartitions    map[uint]string
-+		pendingPartitions   []uint
-+		hasPartitionDevices bool
-+	)
-+
-+	if len(info.Parts) > 0 {
-+		// the kernel never scans a device-mapper disk for a partition table and never creates
-+		// partition devices for one, so the partitions of such a disk exist only as device-mapper
-+		// maps which userspace lays over it: the work kpartx does for a multipath disk, and which
-+		// nothing else does here, so the partitions of a device-mapper disk would otherwise be
-+		// unreachable after every reboot
-+		//
-+		// this does nothing at all for every other device, whose partitions the kernel owns
-+		if err = bd.SyncPartitionMaps(partitionMaps(info.Parts)); err != nil {
-+			logger.Error("failed to sync partition maps", zap.Error(err))
-+
-+			return result, xerrors.NewTaggedf[FailureTag]("failed to sync the partition maps of blockdevice %s: %w", devPath, err)
-+		}
-+
-+		// some devices never get partition devices: the kernel nev
+ 	var (
+ 		devicePartitions    map[uint]string
+ 		pendingPartitions   []uint
 ```
 
 ---
 
-### Incident Patch 3: `b627b166` (2026-12-23)
-**Commit Message**: fix: limit registry auth token response size
+### Incident Patch 3: `827b8ab3` (2026-12-29)
+**Commit Message**: fix: redact values in unknown keys errors
 
-Registries can point us towards an arbitrary token server. This adds a
-separate client for registry authorization to limit incoming body sizes.
-Capped at 256kb, which at the time of writing, should be more than
-sufficient.
+The error quoted everything under an unknown key, comments included.
+Keep the key names, which are enough to find the typo, and replace the
+values, so that config contents stay out of error messages.
 
-Signed-off-by: Kendall Tauser <[REDACTED_EMAIL]>
+Signed-off-by: Mateusz Urbanek <[REDACTED_EMAIL]>
 
-**File**: `internal/pkg/containers/image/policy.go` (modified, +36/-0)
+**File**: `internal/app/machined/pkg/controllers/config/acquire_test.go` (modified, +2/-2)
 ```diff
-@@ -68,6 +68,42 @@ func newScreenedClient(transport *http.Transport, target string, reportOnly bool
- 	}, nil
+@@ -373,13 +373,13 @@ func (suite *AcquireSuite) TestFromDiskFailure() {
+ 	suite.Assert().Equal("Error loading and validating Talos machine config.", ev.Message)
+ 	suite.Assert().Equal(
+ 		"failed to load \"config.yaml\" from STATE: error decoding document /v1alpha1/ (line 1): unknown keys found during decoding:\n"+
+-			"aaaversion: v1alpha1 # Indicates the schema used to decode the contents.\n",
++			"aaaversion: REDACTED\n",
+ 		ev.Error.Error(),
+ 	)
+ 
+ 	suite.Assert().Equal(&machineapi.ConfigLoadErrorEvent{
+ 		Error: "failed to load \"config.yaml\" from STATE: error decoding document /v1alpha1/ (line 1): unknown keys found during decoding:\n" +
+-			"aaaversion: v1alpha1 # Indicates the schema used to decode the contents.\n",
++			"aaaversion: REDACTED\n",
+ 	}, suite.eventPublisher.getEvents()[0])
  }
  
-+// maxTokenResponseSize caps the body of one auth token response.
-+//
-+// A registry names any token server in its WWW-Authenticate header, and containerd
-+// decodes that server's JSON reply without a limit. Real token responses are a few KiB.
-+const maxTokenResponseSize = 256 * 1024
-+
-+// newAuthClient derives a client for the auth token requests, which caps the response bodies.
-+//
-+// It wraps the transport of the registry client, so the token requests are still subject to
-+// the destination policy (with the address class recorded for the endpoint) and the stall guard.
-+func newAuthClient(client *http.Client) *http.Client {
-+	authClient := *client
-+	authClient.Transport = maxBytesRoundTripper{next: client.Transport, limit: maxTokenResponseSize}
-+
-+	return &authClient
-+}
-+
-+// maxBytesRoundTripper fails reading a response body past the limit with [http.MaxBytesError].
-+type maxBytesRoundTripper struct {
-+	next  http.RoundTripper
-+	limit int64
-+}
-+
-+// RoundTrip implements http.RoundTripper.
-+func (rt maxBytesRoundTripper) RoundTrip(req *http.Request) (*http.Response, error) {
-+	resp, err := rt.next.RoundTrip(req)
-+	if err != nil {
-+		return nil, err
-+	}
-+
-+	// the ResponseWriter is only used on the server side
-+	resp.Body = http.MaxBytesReader(nil, resp.Body, rt.limit)
-+
-+	return resp, nil
-+}
-+
- // failingRoundTripper fails every request with a fixed error.
- type failingRoundTripper struct {
- 	err error
 ```
 
-**File**: `internal/pkg/containers/image/resolver.go` (modified, +1/-1)
+**File**: `pkg/machinery/config/configloader/internal/decoder/decoder.go` (modified, +32/-1)
 ```diff
-@@ -130,7 +130,7 @@ func RegistryHosts(reg cri.Registries) docker.RegistryHosts {
- 			registries = append(registries, docker.RegistryHost{
- 				Client: client,
- 				Authorizer: docker.NewDockerAuthorizer(
--					docker.WithAuthClient(client),
-+					docker.WithAuthClient(newAuthClient(client)),
- 					docker.WithAuthCreds(func(host string) (string, string, error) {
- 						if registryAuthConfig == nil {
- 							return "", "", nil
-```
-
-**File**: `internal/pkg/containers/image/resolver_test.go` (modified, +85/-0)
-```diff
-@@ -6,9 +6,11 @@ package image_test
+@@ -16,6 +16,7 @@ import (
  
- import (
- 	"context"
-+	"encoding/json"
- 	"net/http"
- 	"net/http/httptest"
- 	"strconv"
-+	"strings"
- 	"testing"
+ 	"github.com/siderolabs/talos/pkg/machinery/config/config"
+ 	"github.com/siderolabs/talos/pkg/machinery/config/internal/registry"
++	"github.com/siderolabs/talos/pkg/machinery/constants"
+ )
  
- 	"github.com/opencontainers/go-digest"
-@@ -612,3 +614,86 @@ func TestRegistryHostsResponseHeaderLimit(t *testing.T) {
- 		})
+ // ErrMissingKind indicates that the manifest is missing a kind.
+@@ -196,7 +197,11 @@ func decode(manifest *yaml.Node) (target config.Document, err error) {
  	}
+ 
+ 	if err = xyaml.CheckUnknownKeys(target, manifest); err != nil {
+-		return nil, err
++		// The error quotes everything under the unknown keys, and it ends up in the logs and events,
++		// so build it again from the document without the values.
++		redactValues(manifest)
++
++		return nil, xyaml.CheckUnknownKeys(target, manifest)
+ 	}
+ 
+ 	// a null entry in a list (or a map) of pointers decodes to a nil element which the code doesn't expect
+@@ -206,3 +211,29 @@ func decode(manifest *yaml.Node) (target config.Document, err error) {
+ 
+ 	return target, nil
  }
 +
-+// TestRegistryHostsTokenResponseLimit verifies that the registry authorizer refuses
-+// an oversized token response, and still accepts ordinary ones.
++// redactValues replaces all scalar values in the node tree in place, keeping the structure and the mapping keys.
 +//
-+// The registry names the token server in its WWW-Authenticate header, and containerd
-+// decodes the token server's JSON reply without a limit of its own.
-+func TestRegistryHostsTokenResponseLimit(t *testing.T) {
-+	t.Parallel()
++// Aliases don't need to be followed, as their anchors are a part of the same document.
++func redactValues(node *yaml.Node) {
++	// comments are quoted in the error as well
++	node.HeadComment, node.LineComment, node.FootComment = "", "", ""
 +
-+	for _, test := range []struct {
-+		name      string
-+		tokenSize int
++	if node.Kind == yaml.ScalarNode {
++		node.Style = 0
++		node.Tag = "!!str"
++		node.Value = constants.Redacted
 +
-+		expectedError string
-+	}{
-+		{
-+			name:      "sane token",
-+			tokenSize: 4 * 1024,
-+		},
-+		{
-+			name:      "huge token",
-+			tokenSize: 2 * 1024 * 1024,
++		return
++	}
 +
-+			// the text of http.MaxBytesError, which says "request" for the response bodies as well
-+			expectedError: "http: request body too large",
-+		},
-+	} {
-+		t.Run(test.name, func(t *testing.T) {
-+			t.Parallel()
++	for i, child := range node.Content {
++		if node.Kind == yaml.MappingNode && i%2 == 0 && child.Kind == yaml.ScalarNode {
++			child.HeadComment, child.LineComment, child.FootComment = "", "", ""
 +
-+			token := strings.Repeat("a", test.tokenSize)
++			continue
++		}
 +
-+			var server *httptest.Server
-+
-+			server = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+				if r.URL.Path == "/token" {
-+					assert.NoError(t, json.NewEncoder(w).Encode(map[string]string{"token": token}))
-+
-+					return
-+				}
-+
-+				w.Header().Set("WWW-Authenticate", `Bearer realm="`+server.URL+`/token",service="test"`)
-+				w.WriteHeader(http.StatusUnauthorized)
-+			}))
-+			t.Cleanup(server.Close)
-+
-+			hosts, err := image.RegistryHosts(&mockConfig{
-+				mirrors: map[string]*cri.RegistryMirrorConfig{
-+					"docker.io": {
-+						MirrorEndpoints:    []cri.RegistryEndpointConfig{{EndpointEndpoint: server.URL}},
-+						MirrorSkipFallback: true,
-+					},
-+				},
-+			})("docker.io")
-+			require.NoError(t, err)
-+			require.Len(t, hosts, 1)
-+
-+			req, err := http.NewRequestWithContext(t.Context(), http.MethodGet, server.URL+"/v2/", nil)
-+			require.NoError(t, err)
-+
-+			resp, err := hosts[0].Client.Do(req)
-+			require.NoError(t, err)
-+			require.NoError(t, resp.Body.Close())
-+			require.Equal(t, http.StatusUnauthorized, resp.StatusCode)
-+
-+			require.NoError(t, hosts[0].Authorizer.AddResponses(t.Context(), []*http.Response{resp}))
-+
-+			req, err = http.NewRequestWithContext(t.Context(), http.MethodGet, server.URL+"/v2/", nil)
-+			require.NoError(t, err)
-+
-+			err = hosts[0].Authorizer.Authorize(t.Context(), req)
-+
-+			if test.expectedError != "" {
-+				require.ErrorContains(t, err, test.expectedError)
-+
-+				return
-+			}
-+
-+			require.NoError(t, err)
-+			assert.Equal(t, "Bearer "+token, req.Header.Get("Authorization"))
-+		})
++		redactValues(child)
 +	}
 +}
+```
+
+**File**: `pkg/machinery/config/configloader/internal/decoder/decoder_test.go` (modified, +27/-3)
+```diff
+@@ -186,7 +186,7 @@ test: true
+ extra: fail
+ `),
+ 			expected:    nil,
+-			expectedErr: "error decoding document v1alpha1/mock/ (line 2): unknown keys found during decoding:\nextra: fail\n",
++			expectedErr: "error decoding document v1alpha1/mock/ (line 2): unknown keys found during decoding:\nextra: REDACTED\n",
+ 		},
+ 		{
+ 			name: "extra fields in map",
+@@ -199,7 +199,7 @@ map:
+     extra: me
+ `),
+ 			expected:    nil,
+-			expectedErr: "error decoding document v1alpha2/mock/ (line 2): unknown keys found during decoding:\nmap:\n    first:\n        extra: me\n",
++			expectedErr: "error decoding document v1alpha2/mock/ (line 2): unknown keys found during decoding:\nmap:\n    first:\n        extra: REDACTED\n",
+ 		},
+ 		{
+ 			name: "extra fields in slice",
+@@ -213,7 +213,31 @@ slice:
+     fields: here
+ `),
+ 			expected:    nil,
+-			expectedErr: "error decoding document v1alpha2/mock/ (line 2): unknown keys found during decoding:\nslice:\n    - fields: here\n      more: extra\n      not: working\n",
++			expectedErr: "error decoding document v1alpha2/mock/ (line 2): unknown keys found during decoding:\nslice:\n    - fields: REDACTED\n      more: REDACTED\n      not: REDACTED\n",
++		},
++		{
++			name: "extra fields with secrets",
++			source: []byte(`---
++kind: mock
++apiVersion: v1alpha2
++map:
++  first: &anchor
++    test: true # secret-comment
++    # secret-comment
++    token: secret-anchored
++ca: # secret-comment
++  # secret-comment
++  key: |
++    -----BEGIN SECRET KEY-----
++    secret-block
++  list: [secret-flow, "secret-quoted", 42]
++  tagged: !!binary c2VjcmV0
++  alias: *anchor
++`),
++			expected: nil,
++			expectedErr: "error decoding document v1alpha2/mock/ (line 2): unknown keys found during decoding:\n" +
++				"ca:\n    key: REDACTED\n    list: [REDACTED, REDACTED, REDACTED]\n    tagged: REDACTED\n    alias: *anchor\n" +
++				"map:\n    first:\n        token: REDACTED\n",
+ 		},
+ 		{
+ 			name: "extra zero fields in map",
+```
+
+**File**: `pkg/machinery/config/types/container/container_config_test.go` (modified, +1/-1)
+```diff
+@@ -1203,7 +1203,7 @@ security:
+     localhostprofile: audit.json
+ `))
+ 	require.ErrorContains(t, err, "unknown keys found during decoding")
+-	require.ErrorContains(t, err, "localhostprofile: audit.json")
++	require.ErrorContains(t, err, "localhostprofile: REDACTED")
+ }
+ 
+ func TestContainerConfigSeccompProfileMarshal(t *testing.T) {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #15437** (2026-12-29): fix: handle malformed node responses in health checks (@fire833)
+- **PR #15435** (2026-12-29): fix: redact values in unknown keys errors (@shanduur)
+- **PR #15432** (2026-12-29): fix: clean up syslog RFC detection (@fire833)
 - **PR #15430** (2026-12-28): fix: limit registry auth token response size (@fire833)
+- **PR #15426** (2026-12-29): fix: probe partitions only on whole disks (@smira)
 - **PR #15424** (2026-12-28): fix: be more defensive about container probe responses (@fire833)
-- **PR #15418** (2026-12-28): feat: clean up the default links list (@smira)
-- **PR #15417** (2026-12-25): fix: update go-blockdevice to 2.0.39 (@smira)
-- **PR #15416** (2026-12-28): fix: lift the limit for fs-file-max (@smira)
-- **PR #15415** (2026-12-25): fix: correct the validation for split system volumes (@smira)
 
 ---
 
@@ -2807,42 +2381,36 @@ Signed-off-by: Kendall Tauser <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. be more defensive about container probe responses
+## X. handle malformed node responses in health checks
 
 **RULE**:
-When implementing operations in `internal/app/machined/pkg/controllers/containers/probe/probe.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in siderolabs/talos. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/cluster/check/check.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in siderolabs/talos. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `78e4f8cc`: be more defensive about container probe responses. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0e9b7bee`: handle malformed node responses in health checks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/app/machined/pkg/controllers/containers/probe/probe.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/cluster/check/check.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"github.com/siderolabs/talos/pkg/httpdefaults"
-// maxResponseBytes caps how much of a response is read: an HTTP body, or a gRPC message.
-const maxResponseBytes = 4096
-
-			DisableKeepAlives:      true,
-			MaxResponseHeaderBytes: httpdefaults.MaxResponseHeaderBytes,
-		io.Copy(io.Discard, io.LimitReader(resp.Body, maxResponseBytes)) //nolint:errcheck
-			return fmt.Errorf("unexpected HTTP status %d %s", resp.StatusCode, http.StatusText(resp.StatusCode))
-		grpc.WithMaxHeaderListSize(httpdefaults.MaxResponseHeaderBytes),
-		grpc.WithDefaultCallOptions(grpc.MaxCallRecvMsgSize(maxResponseBytes)),
+	"github.com/siderolabs/gen/panicsafe"
+		// Checks process responses from other nodes, and they run inside machined for the server-side
+		// health check, so a panic here should fail the check instead of crashing the process.
+			errCh <- panicsafe.RunErr(func() error {
+				return condition.Wait(ctx)
+			})
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-			DisableKeepAlives: true,
-		io.Copy(io.Discard, io.LimitReader(resp.Body, 4096)) //nolint:errcheck
-			return fmt.Errorf("unexpected HTTP status %s", resp.Status)
+			errCh <- condition.Wait(ctx)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `78e4f8cc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0e9b7bee` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

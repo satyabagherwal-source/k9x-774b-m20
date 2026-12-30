@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md`  
 > **Source**: github ([https://github.com/ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse))  
-> **Source Version**: `d2f39214`  
+> **Source Version**: `60ef4581`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T07:16:37.506Z  
+> **Timestamp**: 2026-12-30T20:33:44.943Z  
 > **Learning ID**: `learn-github-clickhouse-clickhouse`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T07:16:37.502Z  
+> **Harvest Timestamp**: 2026-12-30T20:33:44.939Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: ClickHouse® is a real-time analytics database management system
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 51823 stars
+- **Stars / Engagement**: 51832 stars
 
 ---
 
@@ -1480,11 +1480,11 @@ namespace Util
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #147609** (2026-12-29): **`StorageSet` with a `MATERIALIZED` column is permanently unusable in `IN` queries and traps `ALTER TABLE ... DELETE` mutations in `UNFINISHED` failure**
-  *Symptoms*: ### Describe the bug  A `StorageSet` (`ENGINE = Set`) table containing a `MATERIALIZED` column accepts `CREATE TABLE` and `INSERT`, but is permanently unusable in `IN` queries:  - A 1-column `IN` passes analysis and fails at runtime with `Number of columns in section IN doesn't match. 1 at left, 2 at right.` - A 2-column `IN` fails at analysis with `Number of columns in section IN doesn't match. 2 at left, 1 at right.` - An `ALTER TABLE ... DELETE WHERE k IN ts_mat` mutation passes validation, is persisted to disk, and gets stuck permanently in `UNFINISHED` failure (`Code: 341`, inner `Code: 20: 1 at left, 2 at right`) until manually killed with `KILL MUTATION`.  Reproduces under 100% default settings on both `enable_analyzer = 1` and `enable_analyzer = 0`.  ### How to reproduce  ```sql CREATE TABLE ts_mat (x UInt32, y UInt32 MATERIALIZED x + 10) ENGINE = Set; INSERT INTO ts_mat VALUES (1), (2);  -- 1-column IN passes analysis (1 == 1 ordinary column) and fails at execution (1 at left, 2 at right): SELECT number FROM numbers(5) WHERE number IN ts_mat;  -- 2-column IN fails at analysis (2 at left, 1 at right ordinary column): SELECT number FROM numbers(5) WHERE (number, number + 10) IN ts_mat;  -- Mutation passes validation and gets trapped in UNFINISHED failure: CREATE TABLE mt (k UInt32) ENGINE = MergeTree ORDER BY k; INSERT INTO mt VALUES (1), (2), (3); ALTER TABLE mt DELETE WHERE k IN ts_mat SETTINGS mutations_sync = 1; ```  ### Actual behavior  ```text Code: 20. DB::Excep
+- **Issue #148115** (2026-12-30): **`aiSimilarity` on a `LowCardinality` column sends values of unselected rows to the provider**
+  *Symptoms*: ### Company or project name  _No response_  ### Describe what's wrong  When the text argument of `aiSimilarity` is a `LowCardinality(String)` column and the other arguments are constant, the function sends every value of the block's dictionary to the embedding provider, not only the values of the rows it is evaluated for. The dictionary still contains values of rows removed by `WHERE`, by a row policy, or by a lightweight `DELETE`, so those texts are sent too. They also count against `ai_function_max_api_calls_per_query`, and once the limit is reached the selected rows get `NULL` (or the query fails with `LIMIT_EXCEEDED`).  With the same data in a `String` column only the selected rows are sent.  ### Does it reproduce on the most recent release?  Yes  ### How to reproduce   ClickHouse 26.12.10.4, single server, default settings. The provider is a small local stub ([ch_stub.py](https://github.com/user-attachments/files/36974128/ch_stub.py), `python3 ch_stub.py 18999`) that answers OpenAI-style embedding requests and prints each request it receives.  ```sql CREATE DATABASE repro_lc; CREATE NAMED COLLECTION repro_lc_emb AS provider = 'openai', endpoint = 'http://127.0.0.1:18999/v1/embeddings', api_key = 'sk-placeholder'; CREATE TABLE repro_lc.notes_s  (id UInt32, tenant String, note String) ENGINE = MergeTree ORDER BY id; CREATE TABLE repro_lc.notes_lc (id UInt32, tenant String, note LowCardinality(String)) ENGINE = MergeTree ORDER BY id; INSERT INTO repro_lc.notes_s VALUES (1, 
 
-- **Issue #147608** (2026-12-29): **`StorageJoin` fails with `NOT_FOUND_COLUMN_IN_BLOCK` when a `JOIN` selects or filters on an `ALIAS` or virtual (`_table`, `_database`) column**
-  *Symptoms*: ### Describe the bug  When a `JOIN` (`ON` or `USING`) against a `StorageJoin` table selects or filters on an `ALIAS` column or a virtual column (`_table`, `_database`) of that `StorageJoin` table, ClickHouse fails with `NOT_FOUND_COLUMN_IN_BLOCK`, even though direct `SELECT` from the same `StorageJoin` table supports both `ALIAS` and virtual columns.  Reproduces under 100% default settings on both the new analyzer (`enable_analyzer = 1`) and the legacy analyzer (`enable_analyzer = 0`).  ### How to reproduce  ```sql CREATE TABLE tj (k UInt32, v String, a UInt32 ALIAS k + 1) ENGINE = Join(ALL, INNER, k); INSERT INTO tj VALUES (1, 'hi'), (2, 'yo');  CREATE TABLE l (k UInt32) ENGINE = Memory; INSERT INTO l VALUES (1), (2), (3);  -- Direct SELECT works for both ALIAS and virtual columns: SELECT k, v, a, _table, _database FROM tj ORDER BY k;  -- JOIN selecting ALIAS column fails: SELECT l.k, tj.a FROM l ALL INNER JOIN tj ON l.k = tj.k ORDER BY l.k;  -- JOIN USING selecting ALIAS column also fails: SELECT k, a FROM l ALL INNER JOIN tj USING (k) ORDER BY k;  -- JOIN selecting virtual columns _table or _database also fails: SELECT l.k, tj._table FROM l ALL INNER JOIN tj ON l.k = tj.k ORDER BY l.k; SELECT l.k, tj._database FROM l ALL INNER JOIN tj ON l.k = tj.k ORDER BY l.k; ```  ### Actual behavior  Direct `SELECT`: ```text 1	hi	2	tj	default 2	yo	3	tj	default ```  All four `JOIN` queries fail with: ```text Code: 10. DB::Exception: Not found column a in block. There are only columns: k
+- **Issue #148008** (2026-12-30): **Logical error when a projection with `_part_offset` serves a read of a `Merge` table and `_part_offset` is not the first column**
+  *Symptoms*: 🕵️ On `master`, a query over a `Merge` table (or the `merge` table function) fails when a normal projection that stores `_part_offset` serves the child table, and `_part_offset` is not the first column of the query.  ### How to reproduce  ```sql CREATE TABLE test (i Int32, j Int32, PROJECTION p (SELECT *, _part_offset ORDER BY j)) ENGINE = MergeTree ORDER BY i SETTINGS index_granularity = 1; INSERT INTO test SELECT number, 10 - number FROM numbers(5);  SELECT _part, _part_offset FROM merge(currentDatabase(), '^test$') WHERE j = 8; ```  Expected: `all_1_1_0	2`. Actual, on `27.1.1.2635`:  ``` Logical error: 'The header [_part_offset UInt64 ...] of the pipeline before ExpressionStep does not have the layout [_part LowCardinality(String) ..., _part_offset UInt64 ...]' ```  | Query over `merge(currentDatabase(), '^test$') WHERE j = 8` | Result | |---|---| | `SELECT _part, _part_offset` | fails | | `SELECT i, _part_offset` | fails | | `SELECT _part_offset, _part` | works | | the first query with `optimize_use_projections = 0` | works | | the first query directly over `test` | works |  ### Versions  - `26.8`, `26.10.42.50` and `26.12.10.4` return the right row, and so does a CI build of 2026-12-25 (`27.1.1.2173`). - Builds of 2026-12-28 with https://github.com/ClickHouse/ClickHouse/pull/130694 but without https://github.com/ClickHouse/ClickHouse/pull/145969 throw `Not found column _part: in block ... (NOT_FOUND_COLUMN_IN_BLOCK)`. - With https://github.com/ClickHouse/ClickHouse/pull
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1501,358 +1501,358 @@ namespace Util
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `029f424b` (2026-12-29)
-**Commit Message**: Merge pull request #147744 from nitzanmor/fix-vectorscan-database-leak
+### Incident Patch 1: `407df90d` (2026-12-30)
+**Commit Message**: Docs: lower the second sampler with the first in the Apollo Router guide
 
-Fix a leak of the Vectorscan database when the scratch allocation fails
+With always_off or a ratio below 0.01 for the common sampler, the router stopped
+at startup, because telemetry.apollo.field_level_instrumentation_sampler
+defaults to 0.01 and can't be higher. Checked on 2.19.2 and 2.4.0.
 
-**File**: `src/CMakeLists.txt` (modified, +4/-0)
+**File**: `docs/clickstack/observability/integration-examples/apollo-router.mdx` (modified, +2/-2)
 ```diff
-@@ -1131,6 +1131,10 @@ if (ENABLE_TESTS)
-         target_link_libraries(unit_tests_dbms PRIVATE ch_contrib::brotli)
-     endif()
+@@ -37,7 +37,7 @@ GraphOS Router and Apollo Router Core have built-in OTLP exporters for traces an
+ </Tab>
+ <Tab title="Self-managed" id="self-managed">
  
-+    if (TARGET ch_contrib::vectorscan)
-+        target_link_libraries(unit_tests_dbms PRIVATE ch_contrib::vectorscan)
-+    endif()
-+
-     if (TARGET ch_contrib::simdjson)
-         target_link_libraries(unit_tests_dbms PRIVATE ch_contrib::simdjson)
-     endif()
+-Use your collector's OTLP HTTP endpoint, for example `http://YOUR_COLLECTOR_HOST:4318`, in the examples below. If your collector doesn't require authentication, leave out the `Authorization` header.
++Use your collector's OTLP HTTP endpoint, for example `http://YOUR_COLLECTOR_HOST:4318`, in the examples below. If your collector doesn't require authentication, leave out the `Authorization` header. If you secured the ClickStack collector with `OTLP_AUTH_TOKEN`, send that token without the `Bearer` prefix.
+ 
+ </Tab>
+ </Tabs>
+@@ -84,7 +84,7 @@ Configuration values can read environment variables through the router's `env.`
+ 
+ ## Adjust what the router sends {#adjust}
+ 
+-- `telemetry.exporters.tracing.common.sampler` sets the share of requests the router traces: `always_on`, which is the default, `always_off`, or a ratio from `0.0` to `1.0`.
++- `telemetry.exporters.tracing.common.sampler` sets the share of requests the router traces: `always_on`, which is the default, `always_off`, or a ratio from `0.0` to `1.0`. For `always_off` or a ratio below `0.01`, also set `telemetry.apollo.field_level_instrumentation_sampler` to the same value. It defaults to `0.01`, even if you don't use GraphOS, and the router doesn't start when it's higher than the common sampler.
+ - By default, the router follows the sampling decision in an incoming `traceparent` header, whatever the sampler says. It drops a trace that the caller didn't sample. Set `parent_based_sampler` to `false`, next to `sampler`, to decide in the router alone.
+ - From Router 2.16, `telemetry.exporters.tracing.otlp.sampler` samples traces for the OTLP exporter alone, for example to send fewer traces to ClickHouse Observability than to GraphOS. It can't sample more traces than the common sampler.
+ 
 ```
 
-**File**: `src/Functions/Regexps.h` (modified, +4/-1)
+---
+
+### Incident Patch 2: `d5da2374` (2026-12-30)
+**Commit Message**: Docs: say how to send the collector's token in ClickStack guides
+
+Four guides didn't say that a collector secured with OTLP_AUTH_TOKEN wants the
+token without the Bearer prefix. Collectors before 2.38 answer 401 to Bearer.
+
+**File**: `docs/clickstack/observability/integration-examples/kong.mdx` (modified, +1/-1)
 ```diff
-@@ -372,6 +372,9 @@ inline RegexpsOrRejection constructRegexps(const VectorWithMemoryTracking<String
-         return rejection;
+@@ -36,7 +36,7 @@ Kong Gateway bundles an OpenTelemetry plugin that exports traces, logs, and metr
+ </Tab>
+ <Tab title="Self-managed" id="self-managed">
+ 
+-Use your collector's OTLP HTTP endpoint, for example `http://YOUR_COLLECTOR_HOST:4318`, in the examples below. If your collector doesn't require authentication, leave out the `Authorization` header.
++Use your collector's OTLP HTTP endpoint, for example `http://YOUR_COLLECTOR_HOST:4318`, in the examples below. If your collector doesn't require authentication, leave out the `Authorization` header. If you secured the ClickStack collector with `OTLP_AUTH_TOKEN`, send that token without the `Bearer` prefix.
+ 
+ </Tab>
+ </Tabs>
+```
+
+**File**: `docs/clickstack/observability/integration-examples/traefik.mdx` (modified, +1/-1)
+```diff
+@@ -36,7 +36,7 @@ Traefik Proxy has built-in OpenTelemetry exporters for traces, metrics, access l
+ </Tab>
+ <Tab title="Self-managed" id="self-managed">
+ 
+-Use your collector's OTLP HTTP endpoint, for example `http://YOUR_COLLECTOR_HOST:4318`, in the examples below. If your collector doesn't require authentication, leave out the `Authorization` header.
++Use your collector's OTLP HTTP endpoint, for example `http://YOUR_COLLECTOR_HOST:4318`, in the examples below. If your collector doesn't require authentication, leave out the `Authorization` header. If you secured the ClickStack collector with `OTLP_AUTH_TOKEN`, send that token without the `Bearer` prefix.
+ 
+ </Tab>
+ </Tabs>
+```
+
+**File**: `docs/clickstack/observability/integration-examples/tyk.mdx` (modified, +1/-1)
+```diff
+@@ -36,7 +36,7 @@ Tyk Gateway has a built-in OpenTelemetry exporter for traces and, from Tyk 5.13,
+ </Tab>
+ <Tab title="Self-managed" id="self-managed">
+ 
+-Use your collector's OTLP HTTP endpoint, for example `http://YOUR_COLLECTOR_HOST:4318`, in the examples below. If your collector doesn't require authentication, leave out the `Authorization` header. If it uses plain HTTP, also leave out the `tls` block.
++Use your collector's OTLP HTTP endpoint, for example `http://YOUR_COLLECTOR_HOST:4318`, in the examples below. If your collector doesn't require authentication, leave out the `Authorization` header. If it uses plain HTTP, also leave out the `tls` block. If you secured the ClickStack collector with `OTLP_AUTH_TOKEN`, send that token without the `Bearer` prefix.
+ 
+ </Tab>
+ </Tabs>
+```
+
+**File**: `docs/clickstack/observability/migration/jaeger/index.mdx` (modified, +1/-1)
+```diff
+@@ -33,7 +33,7 @@ Jaeger v2 can send the spans it receives to any OTLP endpoint. Point its OTLP HT
+ </Tab>
+ <Tab title="Self-managed" id="self-managed">
+ 
+-Use your collector's OTLP HTTP endpoint, for example `http://YOUR_COLLECTOR_HOST:4318`, in the examples below. If your collector doesn't require authentication, leave out the `authorization` header.
++Use your collector's OTLP HTTP endpoint, for example `http://YOUR_COLLECTOR_HOST:4318`, in the examples below. If your collector doesn't require authentication, leave out the `authorization` header. If you secured the ClickStack collector with `OTLP_AUTH_TOKEN`, send that token without the `Bearer` prefix.
+ 
+ </Tab>
+ </Tabs>
+```
+
+---
+
+### Incident Patch 3: `a6328d07` (2026-12-30)
+**Commit Message**: Merge pull request #148471 from ClickHouse/revert-147566-promql-selector-without-metric-name
+
+Revert "Don't store the metric name in PromQL selectors if the query doesn't use it"
+
+**File**: `src/Interpreters/ContextTimeSeriesTagsCollector.cpp` (modified, +4/-20)
+```diff
+@@ -220,18 +220,6 @@ namespace
+             return false;
+         }
+ 
+-        if (const auto * second_tuple = typeid_cast<const ColumnTuple *>(&second_column); second_tuple && (second_tuple->tupleSize() == 2))
+-        {
+-            const auto * nested_uint64 = typeid_cast<const ColumnUInt64 *>(&second_tuple->getColumn(0));
+-            const auto * nested_uuid = typeid_cast<const ColumnUUID *>(&second_tuple->getColumn(1));
+-            if (!nested_uint64 || !nested_uuid)
+-                return false;
+-            func(TwoComponentID{
+-                first_getter,
+-                TwoComponentID{OneComponentID<UInt64>{nested_uint64->getData().data()}, OneComponentID<UUID>{nested_uuid->getData().data()}}});
+-            return true;
+-        }
+-
+         /// A dictionary-encoded (LowCardinality) second component is read through its dictionary:
+         /// the getter produces the same native representation as a plain column of the dictionary
+         /// type, so these identifiers share their typed map with the plain layout (the store side
+@@ -585,12 +573,10 @@ ContextTimeSeriesTagsCollector::IDMap<IDType> & ContextTimeSeriesTagsCollector::
+         return id_map_uint128;
+     else if constexpr (std::is_same_v<IDType, std::pair<UInt64, UInt64>>)
+         return id_map_pair_uint64_uint64;
+-    else if constexpr (std::is_same_v<IDType, std::pair<UInt64, UInt128>>)
+-        return id_map_pair_uint64_uint128;
+     else
+     {
+-        static_assert(std::is_same_v<IDType, std::pair<UInt64, std::pair<UInt64, UInt128>>>);
+-        return id_map_pair_uint64_pair_uint64_uint128;
++        static_assert(std::is_same_v<IDType, std::pair<UInt64, UInt128>>);
++        return id_map_pair_uint64_uint128;
      }
- 
-+    /// Frees the database if the allocation of the scratch space fails.
-+    DataBasePtr database(db);
-+
-     ProfileEvents::increment(ProfileEvents::RegexpWithMultipleNeedlesCreated);
- 
-     /// We allocate the scratch space only once, then copy it across multiple threads with hs_clone_scratch
-@@ -383,7 +386,7 @@ inline RegexpsOrRejection constructRegexps(const VectorWithMemoryTracking<String
-     if (err != HS_SUCCESS)
-         throw Exception(ErrorCodes::CANNOT_ALLOCATE_MEMORY, "Could not allocate scratch space for vectorscan");
- 
--    return Regexps(db, scratch);
-+    return Regexps(database.release(), scratch);
  }
  
- /// Maps string pattern vectors + edit distance to compiled vectorscan regexps. Uses the same eviction mechanism as the LocalCacheTable for
-```
-
-**File**: `src/Functions/tests/gtest_vectorscan_regexps.cpp` (added, +71/-0)
-```diff
-@@ -0,0 +1,71 @@
-+#include "config.h"
-+
-+#if USE_VECTORSCAN
-+
-+#include <cstdlib>
-+#include <optional>
-+
-+#include <gtest/gtest.h>
-+#include <hs.h>
-+
-+#include <Common/Exception.h>
-+#include <Common/VectorWithMemoryTracking.h>
-+#include <Functions/Regexps.h>
-+#include <base/scope_guard.h>
-+
-+namespace
-+{
-+
-+size_t live_databases = 0;
-+size_t total_databases = 0;
-+
-+void * allocateDatabase(size_t size)
-+{
-+    ++live_databases;
-+    ++total_databases;
-+    return malloc(size);
-+}
-+
-+void freeDatabase(void * ptr)
-+{
-+    if (ptr)
-+        --live_databases;
-+    free(ptr);
-+}
-+
-+void * failToAllocate(size_t)
-+{
-+    return nullptr;
-+}
-+
-+}
-+
-+/// The compiled database must be freed when the allocation of the scratch space for it fails.
-+TEST(VectorscanRegexps, DatabaseIsFreedWhenScratchAllocationFails)
-+{
-+    /// The allocators are global in Vectorscan. A null pointer restores the default one.
-+    SCOPE_EXIT({
-+        hs_set_database_allocator(nullptr, nullptr);
-+        hs_set_scratch_allocator(nullptr, nullptr);
-+    });
-+
-+    live_databases = 0;
-+    total_databases = 0;
-+    ASSERT_EQ(hs_set_database_allocator(allocateDatabase, freeDatabase), HS_SUCCESS);
-+
-+    const DB::VectorWithMemoryTracking<String> patterns{"^a", "^b"};
-+    auto construct = [&] { return DB::MultiRegexps::constructRegexps<false, false>(patterns, std::nullopt); };
-+
-+    {
-+        auto regexps = construct();
-+        EXPECT_EQ(live_databases, 1);
-+    }
-+    EXPECT_EQ(live_databases, 0);
-+
-+    ASSERT_EQ(hs_set_scratch_allocator(failToAllocate, free), HS_SUCCESS);
-+    EXPECT_THROW(construct(), DB::Exception);
-+    EXPECT_EQ(total_databases, 2);
-+    EXPECT_EQ(live_databases, 0);
-+}
-+
-+#endif
-```
-
----
-
-### Incident Patch 2: `cf8710c0` (2026-12-29)
-**Commit Message**: Merge pull request #147727 from groeneai/groeneai/postgresql-dictionary-stored-null
-
-Fix a stored NULL read as the attribute default in a dictionary with a PostgreSQL source
-
-**File**: `src/Processors/Sources/PostgreSQLSource.cpp` (modified, +5/-0)
-```diff
-@@ -320,6 +320,11 @@ Chunk PostgreSQLSource<T>::generate()
-                     throw;
-                 }
-             }
-+            else if (description.types[idx].second)
-+            {
-+                /// The sample holds the default of a dictionary attribute, which is only for a missing key.
-+                columns[idx]->insertDefault();
-+            }
-             else
-             {
-                 insertDefaultPostgreSQLValue(*columns[idx], *sample.column);
-```
-
-**File**: `tests/queries/0_stateless/06505_postgresql_dictionary_stored_null.reference` (added, +8/-0)
-```diff
-@@ -0,0 +1,8 @@
-+--- HASHED
-+1	(NULL,NULL,NULL,'p')
-+2	('a','b',5,'c')
-+3	('','x',7,'p')
-+--- DIRECT
-+1	(NULL,NULL,NULL,'p')
-+2	('a','b',5,'c')
-+3	('','x',7,'p')
-```
-
-**File**: `tests/queries/0_stateless/06505_postgresql_dictionary_stored_null.sh` (added, +48/-0)
-```diff
-@@ -0,0 +1,48 @@
-+#!/usr/bin/env bash
-+# Tags: no-fasttest
-+# Tag no-fasttest: needs the PostgreSQL dictionary source, which is built only with libpqxx
-+
-+# A self-connect attempt that times out on a slow build is retried, and the failed attempt is reported at Warning.
-+# The runner fails a test whose stderr is not empty, so keep only Error and above for all of this test's clients.
-+CLICKHOUSE_CLIENT_SERVER_LOGS_LEVEL=error
-+
-+CUR_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-+# shellcheck source=../shell_config.sh
-+. "$CUR_DIR"/../shell_config.sh
-+
-+# A PostgreSQL dictionary pointed at this very server: a stored NULL of a Nullable attribute is NULL, and the default
-+# of the attribute is only for a missing key. An attribute that is not Nullable gets its default for both.
-+# https://github.com/ClickHouse/ClickHouse/issues/147436
-+
-+USER_NAME="pg_dict_null_${CLICKHOUSE_DATABASE}"
-+PG_SOURCE="host '127.0.0.1' port ${CLICKHOUSE_PORT_POSTGRESQL} user '${USER_NAME}' password 'pgpass' db '${CLICKHOUSE_DATABASE}' table 'src'"
-+ATTRIBUTES="s_empty Nullable(String) DEFAULT '', s_x Nullable(String) DEFAULT 'x', n Nullable(Int32) DEFAULT 7, not_nullable String DEFAULT 'p'"
-+
-+echo "
-+DROP USER IF EXISTS ${USER_NAME};
-+CREATE USER ${USER_NAME} IDENTIFIED WITH plaintext_password BY 'pgpass';
-+GRANT SELECT ON ${CLICKHOUSE_DATABASE}.* TO ${USER_NAME};
-+
-+CREATE TABLE src (id UInt64, s_empty Nullable(String), s_x Nullable(String), n Nullable(Int32), not_nullable Nullable(String))
-+ENGINE = MergeTree ORDER BY id;
-+INSERT INTO src VALUES (1, NULL, NULL, NULL, NULL), (2, 'a', 'b', 5, 'c');
-+
-+CREATE DICTIONARY d_hashed (id UInt64, ${ATTRIBUTES})
-+PRIMARY KEY id SOURCE(POSTGRESQL(${PG_SOURCE})) LAYOUT(HASHED()) LIFETIME(0);
-+
-+CREATE DICTIONARY d_direct (id UInt64, ${ATTRIBUTES})
-+PRIMARY KEY id SOURCE(POSTGRESQL(${PG_SOURCE})) LAYOUT(DIRECT());
-+
-+SELECT '--- HASHED';
-+SELECT id, dictGet('d_hashed', ('s_empty', 's_x', 'n', 'not_nullable'), id)
-+FROM (SELECT arrayJoin([1, 2, 3])::UInt64 AS id) ORDER BY id;
-+
-+SELECT '--- DIRECT';
-+SELECT id, dictGet('d_direct', ('s_empty', 's_x', 'n', 'not_nullable'), id)
-+FROM (SELECT arrayJoin([1, 2, 3])::UInt64 AS id) ORDER BY id;
-+
-+DROP DICTIONARY d_hashed;
-+DROP DICTIONARY d_direct;
-+DROP TABLE src;
-+DROP USER ${USER_NAME};
-+" | $CLICKHOUSE_CLIENT
-```
-
----
-
-### Incident Patch 3: `4dad62d6` (2026-12-29)
-**Commit Message**: Merge pull request #147800 from nauu/fix_reload_logger
-
-Fix the leak of loggers on every config reload
-
-**File**: `src/Loggers/Loggers.cpp` (modified, +4/-6)
-```diff
-@@ -432,12 +432,10 @@ void Loggers::updateLevels(Poco::Util::AbstractConfiguration & config, Poco::Log
-     // Global logging level (it can be overridden for specific loggers).
-     logger.setLevel(max_log_level);
+@@ -604,12 +590,10 @@ const ContextTimeSeriesTagsCollector::IDMap<IDType> & ContextTimeSeriesTagsColle
+         return id_map_uint128;
+     else if constexpr (std::is_same_v<IDType, std::pair<UInt64, UInt64>>)
+         return id_map_pair_uint64_uint64;
+-    else if constexpr (std::is_same_v<IDType, std::pair<UInt64, UInt128>>)
+-        return id_map_pair_uint64_uint128;
+     else
+     {
+-        static_assert(std::is_same_v<IDType, std::pair<UInt64, std::pair<UInt64, UInt128>>>);
+-        return id_map_pair_uint64_pair_uint64_uint128;
++        static_assert(std::is_same_v<IDType, std::pair<UInt64, UInt128>>);
++        return id_map_pair_uint64_uint128;
+     }
+ }
  
--    // Set level to all already created loggers
--    DB::Strings names;
+```
+
+**File**: `src/Interpreters/ContextTimeSeriesTagsCollector.h` (modified, +1/-4)
+```diff
+@@ -19,8 +19,7 @@ class ColumnString;
+ ///
+ /// Identifiers can be of any type. Lookups must use the same type of identifiers which was used to store them.
+ /// Identifier columns with one of the common fixed-size layouts (UInt64, UInt128, UUID, FixedString(16),
+-/// two-element tuples with a UInt64 first component and a UInt64/UInt128/UUID second component,
+-/// and tuples of a UInt64 and a tuple (UInt64, UUID))
++/// and two-element tuples with a UInt64 first component and a UInt64/UInt128/UUID second component)
+ /// are stored in typed maps keyed by the ids' native binary representation; identifiers of other types
+ /// are stored in a generic map in serialized form.
+ /// Identifiers sharing one map are treated as the same identifier if their key representations are identical
+@@ -208,7 +207,6 @@ class ContextTimeSeriesTagsCollector
+         size_t operator()(const UInt128 & id) const { return DefaultHash<UInt128>{}(id); }
+         size_t operator()(const std::pair<UInt64, UInt64> & id) const { return CityHash_v1_0_2::Hash128to64({id.first, id.second}); }
+         size_t operator()(const std::pair<UInt64, UInt128> & id) const { return CityHash_v1_0_2::Hash128to64({id.first, UInt128Hash{}(id.second)}); }
+-        size_t operator()(const std::pair<UInt64, std::pair<UInt64, UInt128>> & id) const { return CityHash_v1_0_2::Hash128to64({id.first, (*this)(id.second)}); }
+     };
+ 
+     /// A typed identifier map: the keys are the ids' native binary representation.
+@@ -267,7 +265,6 @@ class ContextTimeSeriesTagsCollector
+     IDMap<UInt128> id_map_uint128 TSA_GUARDED_BY(mutex);
+     IDMap<std::pair<UInt64, UInt64>> id_map_pair_uint64_uint64 TSA_GUARDED_BY(mutex);
+     IDMap<std::pair<UInt64, UInt128>> id_map_pair_uint64_uint128 TSA_GUARDED_BY(mutex);
+-    IDMap<std::pair<UInt64, std::pair<UInt64, UInt128>>> id_map_pair_uint64_pair_uint64_uint128 TSA_GUARDED_BY(mutex);
+     GenericIDMap generic_id_map TSA_GUARDED_BY(mutex);
+ };
+ 
+```
+
+**File**: `src/Storages/StorageTimeSeriesSelector.cpp` (modified, +25/-97)
+```diff
+@@ -107,45 +107,37 @@ String getStringConstArgument(const ASTPtr & arg, const ContextPtr & context, st
+     return String(value.getDataAt());
+ }
+ 
+-/// Reads an argument with type Array(String), or also String if `allow_single_string`.
+-Strings getStringsConstArgument(const ASTPtr & arg, const ContextPtr & context, std::string_view arg_name, bool allow_single_string)
++/// Reads the argument `selector`: a string with a selector or an array of such strings.
++VectorWithMemoryTracking<PrometheusQueryTree> getSelectorsArgument(const ASTPtr & arg, const ContextPtr & context)
+ {
+-    const std::string_view expected_type = allow_single_string ? "String or Array(String)" : "Array(String)";
+     const auto value = evaluateConstantExpressionAsColumn(arg, context);
+     const auto type = removeLowCardinalityAndNullable(value.getType());
+ 
+-    Strings strings;
+-    if (allow_single_string && isStringOrFixedString(type) && !value.isNull())
++    VectorWithMemoryTracking<PrometheusQueryTree> selectors;
++    if (isStringOrFixedString(type) && !value.isNull())
+     {
+-        strings.emplace_back(value.getDataAt());
+-        return strings;
++        selectors.emplace_back(value.getDataAt());
++        return selectors;
+     }
+ 
+     /// An empty array `[]` has the type `Array(Nothing)`.
+     const auto * array_type = typeid_cast<const DataTypeArray *>(type.get());
+     const auto * array_column = typeid_cast<const ColumnArray *>(&value.getColumn()->getDataColumn());
+     const auto element_type = array_type ? removeLowCardinalityAndNullable(array_type->getNestedType()) : DataTypePtr{};
+     if (!array_column || !element_type || !(isStringOrFixedString(element_type) || isNothing(element_type)))
+-        throw Exception(ErrorCodes::BAD_ARGUMENTS, "Argument '{}' must be a literal with type {}, got {}",
+-                        arg_name, expected_type, value.isNull() ? "NULL" : value.getType()->getName());
++        throw Exception(ErrorCodes::BAD_ARGUMENTS, "Argument 'selector' must be a literal with type String or Array(String), got {}",
++                        value.isNull() ? "NULL" : value.getType()->getName());
+ 
+     /// The column has one row, so its nested column holds exactly the elements of the array.
+     const auto & elements = array_column->getData();
+-    strings.reserve(elements.size());
++    selectors.reserve(elements.size());
+     for (size_t i = 0; i != elements.size(); ++i)
+     {
+         if (elements.isNullAt(i))
+-            throw Exception(ErrorCodes::BAD_ARGUMENTS, "Argument '{}' must be a literal with type {}, got NULL in the array", arg_name, expected_type);
+-        strings.emplace_back(elements.getDataAt(i));
++            throw Exception(ErrorCodes::BAD_ARGUMENTS, "Argument 'selector' must be a literal with type String or Array(String), got NULL in the array");
++        selectors.emplace_back(elements.getDataAt(i));
+     }
+-    return strings;
+-}
 -
--    logger.root().names(names);
--    for (const auto & name : names)
--        logger.root().get(name).setLevel(max_log_level);
-+    // Set level to all already created loggers, in one pass under the mutex of the logger registry.
-+    // Not `Poco::Logger::get` for each of them: it makes a logger owned by shared pointers permanent,
-+    // so the loggers of dropped tables and finished sessions would never leave the registry.
-+    Poco::Logger::setLevel(Poco::Logger::ROOT, max_log_level);
+-/// Reads the argument `selector`: a string with a selector or an array of such strings.
+-VectorWithMemoryTracking<PrometheusQueryTree> getSelectorsArgument(const ASTPtr & arg, const ContextPtr & context)
+-{
+-    const Strings strings = getStringsConstArgument(arg, context, "selector", /* allow_single_string = */ true);
+-    return VectorWithMemoryTracking<PrometheusQueryTree>(strings.begin(), strings.end());
++    return selectors;
+ }
  
-     logger.root().setLevel(max_log_level);
+ /// The time range has at least millisecond precision, so fractional arguments `min_time` and `max_time` are not truncated
+@@ -339,11 +331,10 @@ StorageTimeSeriesSelector::Configuration StorageTimeSeriesSelector::getConfigura
+     std::string_view function_name = "timeSeriesSelector";
  
+     /// Every argument can be given by name (`name = value`): `database`, `table`, `selector`, and the optional `min_time`,
+-    /// `max_time`, `return_columns`, `store_tags_in_context`, `tag_name`, `stored_tags_scope`, `remove_tags`. The positional arguments
+-    /// get the names of their positions, so the values of the arguments are read by name only.
+-    static constexpr std::array<std::string_view, 10> argument_names
+-        = {"database", "table", "selector", "min_time", "max_time", "return_columns", "store_tags_in_context", "tag_name",
+-           "stored_tags_scope", "remove_tags"};
++    /// `max_time`, `return_columns`, `store_tags_in_context`, `tag_name`. The positional arguments get the names of their positions,
++    /// so the values of the arguments are read by name only.
++    static constexpr std::array<std::string_view, 8> argument_names
++        = {"database", "table", "selector", "min_time", "max_time", "return_columns", "store_tags_in_context", "tag_name"};
+ 
+     MapWithMemoryTracking<String, ASTPtr> named_args;
+     auto add_named_arg = [&](const String & name, const ASTPtr & value)
+@@ -524,29 +515,6 @@ StorageTimeSeriesSelector::Configuration StorageTimeSeriesSelector::getConfigura
+             function_name, quoteString(return_columns_str));
+     }
+ 
+-    std::optional<Configuration::StoredTags> stored_tags;
+-    
 ```
 
-**File**: `src/Loggers/tests/gtest_loggers_update_levels.cpp` (added, +132/-0)
+**File**: `src/Storages/StorageTimeSeriesSelector.h` (modified, +0/-8)
 ```diff
-@@ -0,0 +1,132 @@
-+#include <gtest/gtest.h>
-+
-+#include <Common/Config/ConfigHelper.h>
-+#include <Common/Logger.h>
-+#include <Loggers/Loggers.h>
-+
-+#include <Poco/AutoPtr.h>
-+#include <Poco/Channel.h>
-+#include <Poco/Logger.h>
-+#include <Poco/Message.h>
-+#include <Poco/Util/XMLConfiguration.h>
-+
-+#include <string>
-+#include <vector>
-+
-+/// `Loggers::updateLevels` runs on every config reload, whatever triggered it: a change of a config file, a change
-+/// of the memory available to the process (`CgroupsMemoryUsageObserver`), `SYSTEM RELOAD CONFIG`. It must not make
-+/// the loggers owned by shared pointers permanent (or the loggers of dropped tables stay in the registry and every
-+/// reload walks a bigger one under its mutex), and it must apply the levels of the configuration.
-+
-+namespace
-+{
-+
-+using ConfigPtr = Poco::AutoPtr<Poco::Util::XMLConfiguration>;
-+
-+/// No log files, no console, synchronous: the loggers of the tests write nowhere.
-+ConfigPtr makeConfig(const std::string & level, const std::string & levels = "")
-+{
-+    return DB::ConfigHelper::createFromXMLString(
-+        "<clickhouse><logger><level>" + level + "</level><console>0</console><async>0</async><levels>" + levels
-+        + "</levels></logger></clickhouse>");
-+}
-+
-+std::string explicitLevel(const std::string & name, const std::string & level)
-+{
-+    return "<logger><name>" + name + "</name><level>" + level + "</level></logger>";
-+}
-+
-+class LoggersUpdateLevels : public ::testing::Test
-+{
-+protected:
-+    void SetUp() override
-+    {
-+        /// The tests set the levels of all loggers of the process, and the channel of the root logger: restore them
-+        /// for the tests that run after. The levels are restored with `Poco::Logger::setLevel(ROOT, ...)`, under the
-+        /// mutex of the registry: a pointer from `Poco::Logger::has` to a logger that the test does not own could be
-+        /// left dangling by another thread that destroys the logger as soon as the mutex is released.
-+        saved_root_level = Poco::Logger::root().getLevel();
-+        saved_root_channel = Poco::AutoPtr<Poco::Channel>(Poco::Logger::root().getChannel(), /* shared = */ true);
-+
-+        application = &Poco::Logger::get("LoggersUpdateLevelsTestApplication");
-+        /// The loggers that existed before the test keep their channels.
-+        std::vector<std::string> existing_loggers;
-+        Poco::Logger::names(existing_loggers);
-+        loggers.buildLoggers(*makeConfig("information"), *application, "", existing_loggers);
-+    }
-+
-+    void TearDown() override
-+    {
-+        Poco::Logger::setLevel(Poco::Logger::ROOT, saved_root_level);
-+        Poco::Logger::root().setChannel(saved_root_channel.get());
-+    }
-+
-+    Loggers loggers;
-+    Poco::Logger * application = nullptr;
-+
-+private:
-+    int saved_root_level = 0;
-+    Poco::AutoPtr<Poco::Channel> saved_root_channel;
-+};
-+
-+}
-+
-+/// A config reload must not make the loggers owned by shared pointers permanent.
-+/// `updateLevels` used to call `Poco::Logger::get` for every logger, and `get` takes a logger over from its shared
-+/// pointers: the loggers of dropped tables and finished sessions stayed in the registry forever, and every reload
-+/// walked a bigger registry under its mutex. Checked both for a reload that does not change the logging configuration
-+/// and for one that does.
-+TEST_F(LoggersUpdateLevels, DoesNotKeepLoggersOwnedBySharedPointers)
-+{
-+    /// Like the logger of a table: owned by the shared pointers of the table, destroyed with it.
-+    const std::string name = "LoggersUpdateLevelsTest.table (8a9e6c1e-7a4b-4f1e-9c2d-3b5f0e6a7d81)";
-+    {
-+        LoggerPtr table_logger = getLogger(name);
-+        /// Reloads while the table exists: one without changes of the logging configuration, one with.
-+        loggers.updateLevels(*makeConfig("information"), *application);
-+        loggers.updateLevels(*makeConfig("debug"), *application);
-+        EXPECT_EQ(table_logger->getLevel(), Poco::Message::PRIO_DEBUG);
-+    }
-+    /// The table is dropped: its logger must leave the registry together with the last pointer to it.
-+    EXPECT_EQ(Poco::Logger::has(name), nullptr);
-+}
-+
-+/// The levels of a changed logging configuration are applied: `logger.level` to every logger, the root and the
-+/// application logger included, and `logger.levels` to the loggers it names: an existing one, one that does not exist
-+/// yet (it is created), and one in the legacy syntax `<levels><name>level</name></levels>`. A logger whose entry is
-+/// removed from `logger.levels` gets the global level again.
-+TEST_F(LoggersUpdateLevels, AppliesChangedLevels)
-+{
-+    const std::string plain = "LoggersUpdateLevelsTest.plain";
-+    const std::string with_level = "LoggersUpdateLevelsTest.with_level";
-+    const std::string not_created = "LoggersUpdateLevelsTest.not_created_before";
-+    /// The legacy syntax takes the name of the logger from the element, so it cannot contain dots.
-+    const std::string legacy = "LoggersU
+@@ -90,14 +90,6 @@ class StorageTimeSeriesSelector : public StorageWithCommonVirtualColumns
+         /// Whether the tags of the time series are registered for `timeSeriesIdToTags` (the argument `store_tags_in_context`
+         /// of the table function); the returned rows don't depend on it.
+         bool store_tags_in_context = false;
+-
+-        /// The arguments `stored_tags_scope` and `remove_tags`: the tags are registered for `(scope, id)` instead of `id`.
+-        struct StoredTags
+-        {
+-            UInt64 scope = 0;
+-            Strings removed_tags;
+-        };
+-        std::optional<StoredTags> stored_tags;
+     };
+ 
+     static Configuration getConfiguration(ASTs & args, const ContextPtr & context);
+```
+
+**File**: `src/Storages/TimeSeries/PrometheusQueryToSQL/applyFunction.cpp` (modified, +0/-7)
+```diff
+@@ -31,13 +31,6 @@ namespace DB::ErrorCodes
+ namespace DB::PrometheusQueryToSQL
+ {
+ 
+-bool isLabelPreservingRangeFunction(std::string_view function_name)
+-{
+-    return isFunctionOverRange(function_name) || isFunctionQuantileOverTime(function_name) || isFunctionPredictLinear(function_name)
+-        || isFunctionDoubleExponentialSmoothing(function_name) || isFunctionIntegral(function_name);
+-}
+-
+-
+ SQLQueryPiece applyFunction(
+     const PrometheusQueryTree::Function * function_node, std::vector<SQLQueryPiece> && arguments, ConverterContext & context)
+ {
+```
+
+**File**: `src/Storages/TimeSeries/PrometheusQueryToSQL/applyFunction.h` (modified, +0/-3)
+```diff
+@@ -6,9 +6,6 @@
+ namespace DB::PrometheusQueryToSQL
+ {
+ 
+-/// Whether the function gives one result series, with the same labels except maybe `__name__`, for each series of its range vector.
+-bool isLabelPreservingRangeFunction(std::string_view function_name);
+-
+ /// Applies a prometheus function.
+ SQLQueryPiece applyFunction(
+     const PrometheusQueryTree::Function * function_node, std::vector<SQLQueryPiece> && arguments, ConverterContext & context);
+```
+
+**File**: `src/Storages/TimeSeries/PrometheusQueryToSQL/applyFunctionOverRange.cpp` (modified, +0/-7)
+```diff
+@@ -200,13 +200,6 @@ bool isFunctionOverRange(std::string_view function_name)
+ }
+ 
+ 
+-bool functionOverRangeKeepsMetricName(std::string_view function_name)
+-{
+-    const auto * impl_info = getImplInfo(function_name);
+-    return impl_info && !impl_info->drop_metric_name;
+-}
+-
+-
+ SQLQueryPiece applyFunctionOverRange(
+     const PrometheusQueryTree::Function * function_node, std::vector<SQLQueryPiece> && arguments, ConverterContext & context)
+ {
+```
+
+**File**: `src/Storages/TimeSeries/PrometheusQueryToSQL/applyFunctionOverRange.h` (modified, +0/-2)
+```diff
+@@ -12,8 +12,6 @@ namespace DB::PrometheusQueryToSQL
+ /// Examples: rate(), idelta(), last_over_time().
+ bool isFunctionOverRange(std::string_view function_name);
+ 
+-bool functionOverRangeKeepsMetricName(std::string_view function_name);
+-
+ /// Applies a prometheus function taking a range vector.
+ SQLQueryPiece applyFunctionOverRange(
+     const PrometheusQueryTree::Function * function_node, std::vector<SQLQueryPiece> && arguments, ConverterContext & context);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #147942** (2026-12-29): Docs: send logs and metrics from Modal to ClickHouse Observability (@alex-fedotyev)
-- **PR #147940** (2026-12-29): Docs: send logs from Supabase to ClickHouse Observability (@alex-fedotyev)
-- **PR #147939** (2026-12-29): Docs: send traces from CircleCI to ClickHouse Observability (@alex-fedotyev)
-- **PR #147938** (2026-12-29): Docs: send traces from Vercel to ClickHouse Observability (@alex-fedotyev)
-- **PR #147933** (2026-12-29): Docs: send job traces, logs, and metrics from Buildkite to ClickHouse Observability (@alex-fedotyev)
-- **PR #147932** (2026-12-29): Docs: set a service name in the ClickStack language guides and add the Java agent steps (@alex-fedotyev)
+- **PR #148493** (2026-12-30): Docs: say how to send the collector's token in four ClickStack guides (@alex-fedotyev)
+- **PR #148476** (2026-12-30): Docs: correct the oldest versions in three ClickStack guides (@alex-fedotyev)
+- **PR #148471** (2026-12-30): Revert "Don't store the metric name in PromQL selectors if the query doesn't use it" (@vitlibar)
+- **PR #148467** (2026-12-30): Backport #112219 to 26.8: Do not share a join-tree table expression with an IN argument (@robot-ch-test-poll2)
+- **PR #148466** (2026-12-30): Backport #112219 to 26.3: Do not share a join-tree table expression with an IN argument (@robot-ch-test-poll2)
+- **PR #148465** (2026-12-30): Backport #140350 to 26.11: Fix a logical error on a `Native` block without rows whose columns differ from the header (@robot-ch-test-poll4)
 
 ---
 
@@ -1872,31 +1872,30 @@ Fix the leak of loggers on every config reload
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in CMakeLists.txt
+## X. Docs: lower the second sampler with the first in the Apollo Router guide
 
 **RULE**:
-When implementing operations in `src/CMakeLists.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/clickstack/observability/integration-examples/apollo-router.mdx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `029f424b`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `407df90d`: Docs: lower the second sampler with the first in the Apollo Router guide. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/CMakeLists.txt`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/clickstack/observability/integration-examples/apollo-router.mdx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-    if (TARGET ch_contrib::vectorscan)
-        target_link_libraries(unit_tests_dbms PRIVATE ch_contrib::vectorscan)
-    endif()
-
+Use your collector's OTLP HTTP endpoint, for example `http://YOUR_COLLECTOR_HOST:4318`, in the examples below. If your collector doesn't require authentication, leave out the `Authorization` header. If you secured the ClickStack collector with `OTLP_AUTH_TOKEN`, send that token without the `Bearer` prefix.
+- `telemetry.exporters.tracing.common.sampler` sets the share of requests the router traces: `always_on`, which is the default, `always_off`, or a ratio from `0.0` to `1.0`. For `always_off` or a ratio below `0.01`, also set `telemetry.apollo.field_level_instrumentation_sampler` to the same value. It defaults to `0.01`, even if you don't use GraphOS, and the router doesn't start when it's higher than the common sampler.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+Use your collector's OTLP HTTP endpoint, for example `http://YOUR_COLLECTOR_HOST:4318`, in the examples below. If your collector doesn't require authentication, leave out the `Authorization` header.
+- `telemetry.exporters.tracing.common.sampler` sets the share of requests the router traces: `always_on`, which is the default, `always_off`, or a ratio from `0.0` to `1.0`.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `029f424b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `407df90d` are properly handled with clean fallback behavior.

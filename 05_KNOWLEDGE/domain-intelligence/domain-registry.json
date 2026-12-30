@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T20:15:29.467Z",
+  "last_updated": "2026-12-30T20:33:55.421Z",
   "total_records": 5061,
   "domains": {
     "A": {
@@ -15766,8 +15766,8 @@
       "title": "Technical Construction Intelligence: siderolabs/talos Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-siderolabs-talos-technical-construction-intelligence-siderolabs-talos-core-invar.md",
       "repository": "siderolabs/talos",
-      "content_hash": "a290c524115f551bb7486031ca3971fc69b25030df9da3d5fe72f03a534824db",
-      "created_at": "2026-12-29T11:29:17.361Z"
+      "content_hash": "70c34392b79ddc68a3c5c099bc1b4063ad5c87e537b4919b1db94db9c634698f",
+      "created_at": "2026-12-30T20:33:41.167Z"
     },
     "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-core-invariants",
@@ -22329,8 +22329,8 @@
       "title": "Architecture Intelligence: flox/flox Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-flox-flox-architecture-intelligence-flox-flox-core-invariants.md",
       "repository": "flox/flox",
-      "content_hash": "0eda35a935b63a3784a830a895400b5e6742071cc5ea9af70365a33aa8feafa4",
-      "created_at": "2026-12-23T06:29:17.730Z"
+      "content_hash": "d054b7cdf7255de8a16dca25f50f7640445d123a4ae51851f2d8918d49b93f6e",
+      "created_at": "2026-12-30T20:33:33.034Z"
     },
     "domain_intelligence-architecture-intelligence-flox-flox-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-flox-flox-learnings-core-invariants",
@@ -22338,8 +22338,8 @@
       "title": "Architecture Intelligence: flox-flox-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-flox-flox-learnings-architecture-intelligence-flox-flox-learnings-core-invariant.md",
       "repository": "flox-flox-learnings",
-      "content_hash": "025772f9274d04db985a5bd6a22376ca56efa4f9b6dedce0c66c6d66b1d61a1d",
-      "created_at": "2026-12-23T06:29:26.214Z"
+      "content_hash": "d7e9421caf74bea7f3bb98ee997325ee4eda8b3d8a67b41a5b7a2d66841b14d5",
+      "created_at": "2026-12-30T20:33:52.525Z"
     },
     "DOM-D-8240E8AC": {
       "record_id": "DOM-D-8240E8AC",
@@ -29994,8 +29994,8 @@
       "title": "Research & Knowledge Intelligence: speridlabs/idol Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-speridlabs-idol-research-knowledge-intelligence-speridlabs-idol-core-invarian.md",
       "repository": "speridlabs/idol",
-      "content_hash": "d435298e24991318775de96f44d57d604d90fd5a837efd3c258f917fa1322c66",
-      "created_at": "2026-12-22T16:01:34.501Z"
+      "content_hash": "eeb9fef8471ca4c3e22e99fd7afe1d27922f54a68359981c30d2ec03da5a76b9",
+      "created_at": "2026-12-30T20:33:29.705Z"
     },
     "domain_intelligence-architecture-intelligence-meshery-meshery-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-meshery-meshery-core-invariants",
@@ -30021,8 +30021,8 @@
       "title": "Research & Knowledge Intelligence: hf-speridlabs-idol-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-speridlabs-idol-learnings-research-knowledge-intelligence-hf-speridlabs-idol-.md",
       "repository": "hf-speridlabs-idol-learnings",
-      "content_hash": "ef68c712de80005b633a32d51f4e38fd0a7438456e00701a5854300c16eaccb5",
-      "created_at": "2026-12-22T16:02:00.649Z"
+      "content_hash": "a2772d80d1ecabdb9a6ad1208a1e26f70b28b88166098b856ce05f4fb8ec1ac4",
+      "created_at": "2026-12-30T20:33:53.811Z"
     },
     "domain_intelligence-architecture-intelligence-meshery-meshery-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-meshery-meshery-learnings-core-invariants",
@@ -43736,8 +43736,8 @@
       "title": "Architecture Intelligence: ClickHouse/ClickHouse Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clickhouse-clickhouse-architecture-intelligence-clickhouse-clickhouse-core-invar.md",
       "repository": "ClickHouse/ClickHouse",
-      "content_hash": "74251a65bb4fd584b842bffc7dc8cdc8bc7ca1084fa05cd9bcfca9a2caf535b8",
-      "created_at": "2026-12-29T07:16:40.050Z"
+      "content_hash": "145049744a63e72a281392afc45ab381e92f7492bc12088c86ce3d2f3bd4cae6",
+      "created_at": "2026-12-30T20:33:47.527Z"
     },
     "domain_intelligence-design-intelligence-zenbu-labs-terminal-browser-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-zenbu-labs-terminal-browser-core-invariants",
@@ -49017,8 +49017,8 @@
       "title": "Technical Construction Intelligence: feathersjs/feathers Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-feathersjs-feathers-technical-construction-intelligence-feathersjs-feathers-core.md",
       "repository": "feathersjs/feathers",
-      "content_hash": "b41d4a8ace3e75f1acb639b2c1d9c067c28c2489ef8cdb039c51622d6275030b",
-      "created_at": "2026-12-20T02:05:26.156Z"
+      "content_hash": "1e8cc00c5bc35d1d0ac6453e9b1ffa7c72d41ccc7d57cfaa98efe59d6dc2665e",
+      "created_at": "2026-12-30T20:33:37.763Z"
     },
     "domain_intelligence-technical-construction-intelligence-feathersjs-feathers-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-feathersjs-feathers-learnings-core-invariant",
@@ -49026,8 +49026,8 @@
       "title": "Technical Construction Intelligence: feathersjs-feathers-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-feathersjs-feathers-learnings-technical-construction-intelligence-feathersjs-fea.md",
       "repository": "feathersjs-feathers-learnings",
-      "content_hash": "601cf6fd9305a14f36d0a711f84f210db6c11db609d8ad8a4f307096f997e412",
-      "created_at": "2026-12-20T02:05:34.425Z"
+      "content_hash": "f1d3b0341885b1ed6597a2342767e2854b06aca5d01c67c063f77f283664cfbc",
+      "created_at": "2026-12-30T20:33:55.421Z"
     },
     "domain_intelligence-research-knowledge-intelligence-kandinskylab-kandinsky-imagesr-2-0-core-invarian": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-kandinskylab-kandinsky-imagesr-2-0-core-invarian",

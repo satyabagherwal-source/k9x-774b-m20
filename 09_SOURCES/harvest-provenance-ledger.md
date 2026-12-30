@@ -22958,3 +22958,8 @@ Every entry in this ledger must capture:
 | `learn-github-infinitered-reactotron` | `https://github.com/infinitered/reactotron` | `0f360c0d` | Multi-dimensional audit evidence | 2026-12-30T20:15:07.029Z |
 | `learn-github-duckdb-duckdb` | `https://github.com/duckdb/duckdb` | `b9d35b27` | Multi-dimensional audit evidence | 2026-12-30T20:15:16.514Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `6ce1349c` | Multi-dimensional audit evidence | 2026-12-30T20:15:18.075Z |
+| `learn-huggingface-speridlabs-idol` | `https://huggingface.co/speridlabs/idol` | `hf-speridl` | Multi-dimensional audit evidence | 2026-12-30T20:33:29.270Z |
+| `learn-github-flox-flox` | `https://github.com/flox/flox` | `b24f613c` | Multi-dimensional audit evidence | 2026-12-30T20:33:32.161Z |
+| `learn-github-feathersjs-feathers` | `https://github.com/feathersjs/feathers` | `162db5d1` | Multi-dimensional audit evidence | 2026-12-30T20:33:36.948Z |
+| `learn-github-siderolabs-talos` | `https://github.com/siderolabs/talos` | `0e9b7bee` | Multi-dimensional audit evidence | 2026-12-30T20:33:40.308Z |
+| `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `60ef4581` | Multi-dimensional audit evidence | 2026-12-30T20:33:46.707Z |
