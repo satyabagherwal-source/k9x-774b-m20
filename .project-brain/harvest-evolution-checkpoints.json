@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T06:11:04.489Z",
+  "last_updated": "2026-12-30T06:23:16.475Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-30T00:42:22.459Z",
@@ -1498,7 +1498,7 @@
       "staged_for_review": 0
     },
     "hf-dealignai-deepseek-v4.1-flash-1017-uncensored-fp8-learnings.md": {
-      "processed_at": "2026-12-22T03:21:51.393Z",
+      "processed_at": "2026-12-30T06:23:13.857Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3458,7 +3458,7 @@
       "staged_for_review": 0
     },
     "erkamyaman-rust-anything-learnings.md": {
-      "processed_at": "2026-12-28T06:21:03.856Z",
+      "processed_at": "2026-12-30T06:23:12.157Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3823,7 +3823,7 @@
       "staged_for_review": 0
     },
     "nihildigit-piko-learnings.md": {
-      "processed_at": "2026-12-23T06:04:28.923Z",
+      "processed_at": "2026-12-30T06:23:14.819Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5513,7 +5513,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 14781,
+  "total_dossiers_evaluated": 14784,
   "total_canonical_promoted": 1287,
-  "total_staged_for_review": 10978
+  "total_staged_for_review": 10981
 }

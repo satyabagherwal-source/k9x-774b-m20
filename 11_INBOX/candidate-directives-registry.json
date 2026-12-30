@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T06:11:01.514Z",
+  "last_updated": "2026-12-30T06:23:15.350Z",
   "directives": [
     {
       "id": "CD-001",
@@ -3678,14 +3678,14 @@
       "learning_id": "learn-github-prometheus-prometheus"
     },
     {
-      "id": "CD-9BIV",
+      "id": "CD-0T8H",
       "directive_title": "Empirical Invariant Guard in CHANGELOG.md",
-      "source_repo": "yvgude-lean-ctx-learnings",
+      "source_repo": "erkamyaman-rust-anything-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-9BIV-empirical-invariant-guard-in-changelog-md.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-0T8H-empirical-invariant-guard-in-changelog-md.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-29",
+      "date_staged": "2026-12-30",
       "domain_letter": "D"
     },
     {
@@ -205935,6 +205935,57 @@
       "domain_letter": "M",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-61D7A8-forensic-learning-record-deep-inspection.md",
       "staged_date": "2026-12-30"
+    },
+    {
+      "id": "CD-0IXP",
+      "directive_title": "wire this.metaTube in PikoServices and increase MetaTube HTTP read tim",
+      "source_repo": "NihilDigit/piko",
+      "source_commit": "114a491b",
+      "staged_file": "11_INBOX/candidate-directives/CD-0IXP-wire-this-metatube-in-pikoservices-and-increase-metatube-http-read-tim.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-30",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-0PGA",
+      "directive_title": "Add ARC dataset for puzzle 67a3c6ac",
+      "source_repo": "NucleoidAI/Nucleoid",
+      "source_commit": "4211da0f",
+      "staged_file": "11_INBOX/candidate-directives/CD-0PGA-add-arc-dataset-for-puzzle-67a3c6ac.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-30",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-40642F",
+      "directive_title": "Empirical Invariant Guard in CHANGELOG.md",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "erkamyaman-rust-anything",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-40642F-empirical-invariant-guard-in-changelog-m.md",
+      "staged_date": "2026-12-30"
+    },
+    {
+      "id": "CD-REV-540BD9",
+      "directive_title": "Forensic Learning Record (Deep Inspection): dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-dealignai-deepseek-v4.1-flash-1017-uncensored-fp8",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-540BD9-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-30"
+    },
+    {
+      "id": "CD-0VBP",
+      "directive_title": "library): wire this.metaTube in PikoServices and increase MetaTube HTTP read tim",
+      "source_repo": "nihildigit-piko-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-0VBP-library-wire-this-metatube-in-pikoservices-and-increase-metatube-http-read-tim.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-30",
+      "domain_letter": "G"
     }
   ]
 }

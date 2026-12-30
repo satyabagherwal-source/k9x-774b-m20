@@ -22771,3 +22771,7 @@
 | `CYCLE-20261230-43EX` | `2026-12-30T05:57:46.185Z` | `abue-ammar/tinycast` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16569` | Yes (`074fdda3...`) |
 | `CYCLE-2026-12-30-PROJ-EVOLVE` | `2026-12-30T05:58:30.274Z` | `tuist-tuist` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-C79F195E` [Domain L] | Yes (`2569fb3d...`) |
 | `CYCLE-20261230-KTFC` | `2026-12-30T06:10:46.392Z` | `lodestones/MOSS-Image-SFT-8-steps-dmd` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-lodestones-moss-image-sft-8-steps-dmd-learnings.md` | Yes (`1203d8a4...`) |
+| `CYCLE-20261230-0BO1` | `2026-12-30T06:22:49.873Z` | `dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-dealignai-deepseek-v4.1-flash-1017-uncensored-fp8-learnings.md` | Yes (`805a3a3d...`) |
+| `CYCLE-20261230-0DGN` | `2026-12-30T06:22:52.199Z` | `erkamyaman/rust-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8545` | Yes (`31439d0b...`) |
+| `CYCLE-20261230-0IMM` | `2026-12-30T06:22:58.894Z` | `NihilDigit/piko` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16570` | Yes (`aed8109d...`) |
+| `CYCLE-20261230-0P5H` | `2026-12-30T06:23:07.349Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16571` | Yes (`5907fc08...`) |

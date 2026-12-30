@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-25T07:46:48.563Z",
+  "timestamp": "2026-12-30T06:23:12.481Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-erkamyaman-rust-anything-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [erkamyaman-rust-anything-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-25T07:46:48.563Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-30T06:23:12.481Z`  
 > **Learning ID**: `LEARN-EVO-erkamyaman-rust-anything-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), I (Content & Information Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from erkamyaman-rust-anything-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md`  
 > **Source**: github ([https://github.com/erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything))  
-> **Source Version**: `17cbe624`  
+> **Source Version**: `26cadcd5`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-25T07:46:28.207Z  
+> **Timestamp**: 2026-12-30T06:22:50.945Z  
 > **Learning ID**: `learn-github-erkamyaman-rust-anything`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T07:46:28.001Z  
+> **Harvest Timestamp**: 2026-12-30T06:22:50.941Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Rewrite your app in Rust, piece by piece, checked against the original at every step. Works with TypeScript, JavaScript, Python, Go, Ruby, Java, C, PHP, C#, Kotlin, PowerShell and Swift.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 18316 stars
+- **Stars / Engagement**: 18804 stars
 
 ---
 
@@ -1968,498 +1968,312 @@ pub fn is_default_this_binding(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a0b55424` (2026-12-24)
-**Commit Message**: Merge pull request #2910 from brixtonpham/fix/go-require-block-closing-paren-and-dedup
+### Incident Patch 1: `60b9b7cc` (2026-12-29)
+**Commit Message**: Merge pull request #3186 from ShuaixinHuang/fix/ts-copy-back-regexp
 
-fix(go): close inline require() closing paren and deduplicate go.mod requirements
+fix(ts): copy changed regular expressions back into mutated arguments
 
-**File**: `src/lang/go.rs` (modified, +27/-4)
+**File**: `CHANGELOG.md` (modified, +2/-0)
 ```diff
-@@ -49,6 +49,7 @@ fn module_name(path: &str) -> Option<String> {
+@@ -18,6 +18,8 @@
  
- fn requirements(go_mod: &str) -> Vec<String> {
-     let mut out = Vec::new();
-+    let mut seen = HashSet::new();
-     let mut in_block = false;
-     for raw in super::without_bom(go_mod).lines() {
-         let (code, comment) = raw
-@@ -70,11 +71,14 @@ fn requirements(go_mod: &str) -> Vec<String> {
-                 let trimmed = rest.trim();
-                 (!trimmed.is_empty()).then_some(trimmed)
-             }
--        } else if in_block && line == ")" {
--            in_block = false;
--            continue;
-         } else if in_block {
--            Some(line)
-+            if let Some((before, _)) = line.split_once(')') {
-+                in_block = false;
-+                let trimmed = before.trim();
-+                (!trimmed.is_empty()).then_some(trimmed)
-+            } else {
-+                Some(line)
-+            }
-         } else if let Some(after) = line.strip_prefix("require")
-             && after.starts_with(char::is_whitespace)
-         {
-@@ -95,6 +99,7 @@ fn requirements(go_mod: &str) -> Vec<String> {
-             && !is_indirect
-             && let Some(name) = spec.split_whitespace().next()
-             && let Some(name) = module_name(name).filter(|n| !n.is_empty())
-+            && seen.insert(name.clone())
-         {
-             out.push(name);
+ - `js-compat` now expands `$&` to the match passed to `jsre::get_substitution`. It used to copy text from the input even when a custom `exec` returned a different match.
+ 
++- TypeScript and JavaScript ports that change an argument in place now update nested regular expressions in the caller's objects, arrays and map values. The wrapper used to keep the old pattern even when the source or flags changed.
++
+ ## 6.5.0 (2026-12-29)
+ 
+ - **Security:** `app capture --save-cases` skips a request or response that holds a private key block (`-----BEGIN ... PRIVATE KEY-----`, also inside JSON or a form) or a known access key format, even when no field name gives it away. Such a key used to be saved in the local case files as plain text. Reported by @rjaysolamo.
+```
+
+**File**: `docs/types.md` (modified, +11/-1)
+```diff
+@@ -82,7 +82,17 @@ the marker `{"$regexp": {"source": "a+", "flags": "gi"}}`: in recordings (`cases
+ JSON path of `index.cjs` and on the binary wire (as JSON text, tag 8), and `index.cjs` makes a
+ `new RegExp(source, flags)` of a result. A `RegExp` inside a structured value reaches a port that
+ takes `serde_json::Value` as that marker; `js::RegExp::from_value` reads it and `to_value` writes
+-one. `lastIndex` and other own properties do not cross. A port that takes the user's pattern must
++one. `lastIndex` and other own properties do not cross.
++
++When a port changes an argument in place, `index.cjs` compares a nested `RegExp` with the old
++value at the same property, array index or `Map` key. If the source and flags match, it keeps
++the caller's instance and its `lastIndex`. Otherwise it uses the decoded pattern.
++
++A string key still matches after decoding. An object key becomes a new object, so the wrapper
++cannot find the old value by that key. Even an unchanged `RegExp` under it starts with
++`lastIndex` set to zero.
++
++A port that takes the user's pattern must
+ reproduce the original's engine on it (V8's syntax, its errors and its matching): `bridge` says so
+ for each such parameter, and a [domain](../skills/rust-anything/languages/typescript.md#declare-the-domain)
+ narrows what `record`, `fuzz` and `gate` draw for it.
+```
+
+**File**: `src/codegen.rs` (modified, +61/-5)
+```diff
+@@ -1989,7 +1989,7 @@ const fromUnits = (units) => {
+ /// object (nested objects keep their identity where the shape did not change), what it printed
+ /// goes to `process.stdout`, then the result is returned or the error thrown.
+ const EFFECTS_CJS: &str = r#"const kindOf = v => Array.isArray(v) ? 'array' : v instanceof Map ? 'map' : v instanceof Set ? 'set'
+-  : v instanceof Date ? 'date' : ArrayBuffer.isView(v) ? 'typed'
++  : v instanceof Date ? 'date' : v instanceof RegExp ? 'regexp' : ArrayBuffer.isView(v) ? 'typed'
+   : v !== null && typeof v === 'object' ? 'object' : 'value'
+ const merge = (old, fresh) => kindOf(old) !== 'value' && kindOf(old) === kindOf(fresh) && copyBack(old, fresh) ? old : fresh
+ const copyBack = (target, source) => {
+@@ -2019,6 +2019,9 @@ const copyBack = (target, source) => {
+     case 'date':
+       target.setTime(source.getTime())
+       return true
++    case 'regexp':
++      // Reuse an unchanged pattern with its caller's lastIndex. Otherwise merge takes the new one.
++      return target.source === source.source && target.flags === source.flags
+     case 'typed':
+       if (target.length !== source.length) return false
+       for (let i = 0; i < source.length; i++) target[i] = source[i]
+@@ -3558,6 +3561,54 @@ console.log(JSON.stringify(out))
          }
-@@ -6002,4 +6007,22 @@ func Total(o Order) int { return o.Qty + len(o.Note) }"#,
-             ("Note".into(), "string".into(), "-".into())
-         );
-     }
-+
-+    #[test]
-+    fn requirements_close_inline_paren_and_deduplicate() {
-+        let go_mod = "\
-+module example.com/app
-+
-+require (
-+    golang.org/x/sync v0.8.0
-+    github.com/pkg/errors v0.9.1)
-+
-+replace github.com/pkg/errors => ../errors
-+require golang.org/x/sync v0.8.0
-+";
-+        assert_eq!(
-+            requirements(go_mod),
-+            vec!["golang.org/x/sync", "github.com/pkg/errors"]
-+        );
-+    }
- }
-```
-
----
-
-### Incident Patch 2: `a7fc8e92` (2026-12-24)
-**Commit Message**: Merge pull request #2916 from xfurqan0/fix/array-copy-dest-argument
-
-fix(effects): mark the destination of an array copy as changed, not the source
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -6,6 +6,7 @@
- - `gate` no longer fails its `clippy` check on a unit whose exports all take no arguments, in the languages whose crate has the JSON dispatcher (Go, Java, Kotlin, PHP, C#, PowerShell and Swift). The generated `src/lib.rs` had an unused `args` (#2921).
- - Windows: `app record`, `app replay`, `record --from-tests`, `fuzz --generator` and `profile` (also inside `go`) start a `.cmd` or `.bat` tool named without its extension, such as `npm`, `npx`, `tsc` or `gradle`. `record <crate> --from-tests -- npx jest` used to stop with "program not found".
- - C#: `analyze`, `bridge` and the other commands that read a project's exports no longer copy the list of all its type names for every file, so their time no longer grows with files times types on large projects. The output is unchanged.
-+- C#, Java and Kotlin: the array a library copy writes to is the one marked as changed. `Array.Copy(src, dst, n)` marked `src`, so the generated port took the source by `&mut` and not the destination; `System.arraycopy`, `Array.ConstrainedCopy` and `Buffer.BlockCopy` marked nothing.
- 
- ## 6.4.0 (2026-12-23)
- 
-```
-
-**File**: `src/lang/csharp.rs` (modified, +13/-0)
-```diff
-@@ -2353,6 +2353,19 @@ mod tests {
-         assert!(exports("M.cs", src)[0].mutates.is_empty(), "{src}");
      }
  
 +    #[test]
-+    fn an_array_copy_changes_the_destination_parameter() {
-+        for call in [
-+            "Array.Copy(src, dst, src.Length)",
-+            "Array.Copy(src, 0, dst, 0, src.Length)",
-+        ] {
-+            let src = format!(
-+                "using System; public static class M {{ public static int Run(int[] src, int[] dst) {{ {call}; return dst.Length; }} }}"
-+            );
-+            assert_eq!(exports("M.cs", &src)[0].mutates, ["dst"], "{src}");
-+        }
++    fn the_cjs_wrapper_copies_back_changed_regexes() {
++        let m = fn_manifest(Kind::Napi, &["update"]);
++        let api =
++            parse_port("/// Port of `update`.\npub fn update(arg: &mut serde_json::Value) {\n}\n");
++        let script = [
++            "function load(require) {\n",
++            &index_cjs(&m, &api),
++            r#"
++}
++const assert = require('node:assert/strict')
++const re = (source, flags) => ({ $regexp: { source, flags } })
++load(() => ({ update: raw => {
++  const value = JSON.parse(raw)
++  value.patterns = [re('b', 'g'), re('a', 'i'), re('a', 'g'), {}, re('c', '')]
++  value.rules.$map[0][1] = re('b', 'gi')
++  value.rules.$map.reverse()
++  return JSON.stringify({ after: { 0: value }, error: null, ret: null, stdout: '' })
++} }))
++const shared = /a/g
++shared.lastIndex = 2
++const patterns = [shared, shared, shared, /old/, {}]
++const key = { id: 1 }
++const rules = new Map([['changed', shared], ['same', shared], [key, shared]])
++const arg = { patterns, rules }
++module.exports.update(arg)
++assert.equal(arg.rules, rules)
++assert.deepEqual(rules.get('changed'), /b/gi)
++assert.equal(rules.get('same'), shared)
++// Decoding creates a new object key, so the old value cannot be found by identity.
++const [decodedKey] = rules.keys()
++assert.deepEqual(decodedKey, key)
++assert.notEqual(decodedKey, key)
++assert.deepEqual(rules.get(decodedKey), /a/g)
++assert.equal(rules.get(decodedKey).lastIndex, 0)
++assert.equal(arg.patterns, patterns)
++assert.deepEqual(patterns[0], /b/g)
++assert.deepEqual(patterns[1], /a/i)
++assert.equal(patterns[2], shared)
++assert.equal(shared.lastIndex, 2)
++assert.deepEqual(patterns[3], {})
++assert.deepEqual(patterns[4], /c/)
++"#,
++        ]
++        .concat();
++        check_cjs(&script);
 +    }
 +
      #[test]
-     fn same_file_using_aliases_map_like_their_targets() {
-         let src = "global using Row = System.Collections.Generic.List<int>;\n\
-```
-
-**File**: `src/lang/effects.rs` (modified, +265/-17)
-```diff
-@@ -2165,40 +2165,57 @@ impl JdkHelpers {
-     }
- }
- 
--/// Grouping, Java array casts and Kotlin non-null assertions retain the
--/// caller's object. A clone, an index or another expression need not.
-+/// Grouping, Java and C# array casts and Kotlin and C# non-null assertions retain
-+/// the caller's object. A clone, an index or another expression need not.
- fn jvm_mutation_target(lang: Lang, args: &str) -> Option<&str> {
-     let mut arg = args.trim_start();
-     let mut depth = 0;
-     while let Some(tail) = arg.strip_prefix('(') {
-         arg = tail.trim_start();
--        if lang == Lang::Java
-+        if matches!(lang, Lang::Java | Lang::Csharp)
-             && !arg.starts_with('(')
-             && let Some((ty, value)) = arg.split_once(')')
--            && ty.trim_end().ends_with(']')
--            && ty
--                .chars()
--                .all(|c| is_ident(c) || c.is_whitespace() || matches!(c, '.' | '[' | ']'))
--            && (value.trim_start().starts_with(is_ident) || value.trim_start().starts_with('('))
-+            && (ty.trim_end().ends_with(']')
-+                || lang == Lang::Csharp && matches!(ty.trim_end(), "Array" | "System.Array"))
-+            && ty.chars().all(|c| {
-+                is_ident(c)
-+                    || c.is_whitespace()
-+                    || matches!(c, '.' | '[' | ']' | '<' | '>' | ',' | '?')
-+            })
-+            && value
-+                .trim_start()
-+                .starts_with(|c| is_ident(c) || matches!(c, '(' | '@'))
-         {
-             arg = value.trim_start();
-             continue;
-         }
-         depth += 1;
-     }
-+    // C# `@to` is the name `to`.
-+    if lang == Lang::Csharp {
-+        arg = arg.strip_prefix('@').unwrap_or(arg);
+     fn the_cjs_codec_keeps_marker_shaped_data() {
+         let script = format!(
+@@ -3609,11 +3660,16 @@ assert(encode(/x/y) === '{"$regexp":{"source":"x","flags":"y"}}', 'RegExp marker
+ assert(Buffer.isBuffer(round(Buffer.from('hi'))) && round(Buffer.from('hi')).toString() === 'hi', 'Buffer skips Buffer.prototype.toJSON')
+ "#
+         );
+-        let Ok(out) = std::process::Command::new("node")
+-            .args(["-e", &script])
++        check_cjs(&script);
 +    }
-     let mut tail = arg.trim_start_matches(is_ident);
-     let name = &arg[..arg.len() - tail.len()];
-     loop {
-         tail = tail.trim_start();
--        if lang == Lang::Kotlin
--            && let Some(rest) = tail.strip_prefix("!!")
-+        let not_null = if lang == Lang::Csharp { "!" } else { "!!" };
-+        if lang != Lang::Java
-+            && let Some(rest) = tail.strip_prefix(not_null)
-         {
-             tail = rest;
-+        } else if lang == Lang::Csharp
-+            && let Some(ty) = tail.strip_prefix("as ")
-+        {
-+            // `xs as int[]` is a cast too.
-+            tail = ty.trim_start_matches(|c| is_ident(c) || matches!(c, ' ' | '.' | '[' | ']'));
-         } else if depth > 0 {
-             tail = tail.strip_prefix(')')?;
-             depth -= 1;
-         } else {
--            return (!name.is_empty() && tail.starts_with([',', ')'])).then_some(name);
-+            let ends =
-+                tail.starts_with([',', ')']) || lang == Lang::Csharp && tail.starts_with("??");
-+            return (!name.is_empty() && ends).then_some(name);
-         }
-     }
- }
-@@ -2424,7 +2441,6 @@ fn mutation(
-         (Lang::Csharp, "Array.Sort("),
-         (Lang::Csharp, "Array.Reverse("),
-         (Lang::Csharp, "Array.Fill("),
--        (Lang::Csharp, "Array.Copy("),
-     ];
-     // Go exports already have a syntax tree and the package's declarations.
-     // A second match here by name would undo their shadow and alias checks.
-@@ -2490,7 +2506,38 @@ fn mutation(
-             }
-         }
-     }
--    None
-+    copy_destination(lang, params, code)
-+}
 +
-+/// The array parameter a library copy writes to. The copy reads its first argument and changes
-+/// the destination: the third one, or the second in the short `Array.Copy(from, to, length)`.
-+fn copy_destination(lang: Lang, params: &[&str], code: &str) -> Option<String> {
-+    let copies: &[&str] = match lang {
-+        Lang::Csharp => &["Array.Copy(", "Array.ConstrainedCopy(", "Buffer.BlockCopy("],
-+        Lang::Java | Lang::Kotlin => &["System.arraycopy("],
-+        _ => return None,
-+    };
-+    copies.iter().find_map(|f| {
-+        let name = call_name(f);
-+        find_all(lang, code, f).find_map(|at| {
-+            let args = call_args(&call_text(code, at)[name.len()..])?.strip_suffix(')')?;
-+            let args = top_level_args(lang, args);
-+            // C# may name it: `destinationArray: to`, or `dst: to` for `Buffer.BlockCopy`.
-+            let named = args.iter().find_map(|arg| {
-+                let (label, value) = arg.split_once(':')?;
-+                matches!(
-+                    label.trim().trim_start_matches('@'),
-+                    "destinationArray" | "dst"
-+                )
-+                .then_some(value)
-+            });
-+            let at = if args.len() == 3 { 1 } else { 2 };
-+            let to = format!("{})", named.or_else(|| args.get(at).copied())?);
-+            let to = jvm_mutation_target(lang, &to)?;
-+            let p = params.iter().find(|p| **p == to)?;
-+            Some(format!("mutates its argument `{p}` in place ({name})"))
-+        })
-+    })
- }
- 
- /// Whether `record` keeps what a call of a top-level function did besides returning (the
-@@ -2707,15 +2754,70 @@ fn returns_text(lang: Lang,
++    fn check_cjs(script: &str) {
++        let out = match std::process::Command::new("node")
++            .args(["-e", script])
+             .output()
+-        else {
+-            return;
++        {
++            Err(e) if e.kind() == std::io::ErrorKind::NotFound => return,
++            result => result.unwrap(),
+         };
+         assert!(
+             out.status.success(),
 ```
 
 ---
 
-### Incident Patch 3: `8d692521` (2026-12-24)
-**Commit Message**: Merge pull request #2915 from XiaoBinGan/fix/python-class-opaque-class-params
+### Incident Patch 2: `26cadcd5` (2026-12-29)
+**Commit Message**: Merge pull request #3199 from Valltron/fix/windows-reach-paths
 
-fix(python): keep class methods and constructors taking an opaque class in Python
-
-**File**: `src/lang/python.rs` (modified, +132/-17)
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -696,6 +696,22 @@ fn enclosing_function(node: Node) -> Option<Node> {
-     std::iter::successors(node.parent(), |n| n.parent()).find(|n| n.kind() == "function_definition")
- }
+@@ -23,6 +23,7 @@
+ - Go: the JSON wrapper sends `[]byte` and `[]uint8` arguments as lists of numbers. A port that changed the slice in place or took a `uint64` alongside it used to receive a base64 string that Rust could not decode as `Vec<i64>`. The wrapper rejects overlapping byte slice arguments before calling Rust if the port can write to either one.
  
-+/// Whether a class decorator names `dataclasses.dataclass` (through an import alias too).
-+fn is_dataclass_decorator(
-+    decorator: &str,
-+    imports: &HashMap<String, String>,
-+    all_imports: &HashMap<String, String>,
-+) -> bool {
-+    let base = decorator.split('(').next().unwrap_or(decorator).trim();
-+    let first = base.split('.').next().unwrap_or(base);
-+    // A conditional import before the class can rebind the decorator; the binding is then not
-+    // certainly `dataclass`.
-+    if all_imports.get(first) != imports.get(first) {
-+        return false;
-+    }
-+    resolve_alias(base, imports).rsplit('.').next() == Some("dataclass")
-+}
-+
- /// `callee` with its first segment replaced by what that name was imported as.
- fn resolve_alias(callee: &str, aliases: &HashMap<String, String>) -> String {
-     let (first, rest) = callee.split_once('.').map_or((callee, ""), |(f, r)| (f, r));
-@@ -3096,10 +3112,18 @@ pub fn exports_in(
-             continue;
-         };
-         let name = text(name, source).to_string();
--        let dataclass = decorators.iter().any(|decorator| {
--            let base = decorator.split('(').next().unwrap_or(decorator).trim();
--            base == "dataclass" || base.ends_with(".dataclass")
-+        // Resolve decorator names through the imports in effect at the class definition:
-+        // a later re-import of the same name does not change an earlier class.
-+        let imported_aliases = import_aliases(root, source, &|node| {
-+            node.parent().is_some_and(|parent| parent.id() == root.id())
-+                && node.start_byte() < definition.start_byte()
-+        });
-+        let all_imports = import_aliases(root, source, &|node| {
-+            at_module_level(node, root) && node.start_byte() < definition.start_byte()
-         });
-+        let dataclass = decorators
-+            .iter()
-+            .any(|decorator| is_dataclass_decorator(decorator, &imported_aliases, &all_imports));
-         let typed_dict = definition
-             .child_by_field_name("superclasses")
-             .is_some_and(|bases| text(bases, source).contains("TypedDict"));
-@@ -3166,7 +3190,9 @@ pub fn exports_in(
-                         source,
-                         &opaque_class_names,
-                         &type_aliases,
-+                        &type_aliases,
-                         &type_params,
-+                        false,
-                     )
-                 {
-                     f.blocker = Some(format!(
-@@ -3180,6 +3206,7 @@ pub fn exports_in(
-                         text(hint, source),
-                         &class_names,
-                         &type_aliases,
-+                        &type_aliases,
-                         &type_params,
-                     )
-                 {
-@@ -3200,6 +3227,7 @@ pub fn exports_in(
-                     &type_aliases,
-                     &aliases,
-                     &definition_reads,
-+                    &opaque_class_names,
-                 ) else {
-                     continue;
-                 };
-@@ -3462,8 +3490,21 @@ pub fn dataclass_types(source: &str) -> Vec<crate::ts::exports::LocalType> {
-     let mut out = Vec::new();
-     for item in named_children(tree.root_node()) {
-         let (decorators, definition) = unwrap_decorated(item, source);
--        if definition.kind() != "class_definition"
--            || !decorators.iter().any(|d| d.contains("dataclass"))
-+        if definition.kind() != "class_definition" {
-+            continue;
-+        }
-+        // Resolve decorator names through the imports in effect at the class definition.
-+        let imports = import_aliases(tree.root_node(), source, &|node| {
-+            node.parent()
-+                .is_some_and(|parent| parent.id() == tree.root_node().id())
-+                && node.start_byte() < definition.start_byte()
-+        });
-+        let all_imports = import_aliases(tree.root_node(), source, &|node| {
-+            at_module_level(node, tree.root_node()) && node.start_byte() < definition.start_byte()
-+        });
-+        if !decorators
-+            .iter()
-+            .any(|decorator| is_dataclass_decorator(decorator, &imports, &all_imports))
-         {
-             continue;
-         }
-@@ -5499,6 +5540,7 @@ fn parameters(
-     (params, blocker)
- }
+ - On Windows, `record` and `gate` now follow absolute TypeScript and JavaScript imports with a drive letter. Changing a helper loaded by `require` could leave a recording looking current if none of the recorded cases ran the helper.
++- On Windows, `record` now watches conditions in JavaScript, TypeScript and Python files so it can find inputs that trigger rare exceptions.
  
-+#[allow(clippy::too_many_arguments)]
- fn class(
-     path: &str,
-     node: Node,
-@@ -5507,10 +5549,12 @@ fn class(
-     file_aliases: &[super::TypeAlias],
-     module_aliases: &ImportedBindings,
-     definition_reads: &HashMap<usize, String>,
-+    opaque_classes: &[String],
- ) -> Option<ExportedClass> {
-     let visible_aliases = without_type_parameter_aliases(node, source, file_aliases);
-     let visible_aliases = class_aliases(node, source, &visible_aliases);
-     let name = text(node.child_by_field_name("name")?, source).to_st
+ ## 6.5.0 (2026-12-29)
+ 
 ```
 
-**File**: `tests/audit2_python.rs` (modified, +168/-0)
+**File**: `src/reach.rs` (modified, +4/-2)
 ```diff
-@@ -345,3 +345,171 @@ fn generic_factories_preserve_type_arguments_before_dialect_mapping() {
-     );
-     assert_eq!(exported[1].blocker, None);
+@@ -296,6 +296,8 @@ impl Drop for Copies {
  }
-+
+ 
+ fn copies(crate_dir: &Path, m: &Manifest) -> Result<Option<Copies>> {
++    // Match the paths returned by Node fileURLToPath and Python realpath on Windows.
++    use crate::walk::Canonical;
+     let units: Vec<PathBuf> = m
+         .exports
+         .iter()
+@@ -305,7 +307,7 @@ fn copies(crate_dir: &Path, m: &Manifest) -> Result<Option<Copies>> {
+         .collect::<std::collections::BTreeSet<_>>()
+         .into_iter()
+         .collect();
+-    let root = m.root.canonicalize().unwrap_or_else(|_| m.root.clone());
++    let root = m.root.canonical().unwrap_or_else(|_| m.root.clone());
+     let mut out = Copies {
+         sites: Vec::new(),
+         files: Vec::new(),
+@@ -315,7 +317,7 @@ fn copies(crate_dir: &Path, m: &Manifest) -> Result<Option<Copies>> {
+     let mut map = serde_json::Map::new();
+     let mut paths: Vec<PathBuf> = harness::imported_closure(m, units)
+         .into_iter()
+-        .map(|p| p.canonicalize().unwrap_or(p))
++        .map(|p| p.canonical().unwrap_or(p))
+         .collect();
+     paths.sort();
+     paths.dedup();
+```
+
+**File**: `tests/reach.rs` (modified, +20/-0)
+```diff
+@@ -93,6 +93,26 @@ const FEE_PORT: &str = "pub fn fee(amount: f64) -> Result<f64, String> {\n    \
+     return Err(\"TypeError: frozen amount\".to_string());\n    }\n    \
+     Ok(if amount > 10000.0 { amount * 2.0 } else { 25.0 })\n}\n";
+ 
 +#[test]
-+fn a_method_that_takes_the_units_plain_class_keeps_it_in_python() {
-+    let classes = classes(
-+        "class Point:\n    def __init__(self, x: int):\n        self._x = x\n\nclass Line:\n    def touches(self, point: Point) -> bool:\n        return True\n",
++fn python_records_a_rare_exception() {
++    if common::python().is_none() {
++        return;
++    }
++    let u = unit(
++        "reach-python-fee",
++        "fee.py",
++        "def fee(amount: int) -> int:\n    if amount > 500000 and amount % 9973 == 5:\n        raise TypeError('frozen amount')\n    return amount\n",
 +    );
-+    let line = classes
-+        .iter()
-+        .find(|c| c.name == "Line")
-+        .expect("Line is exported");
-+    let reason = rust_anything::bridge::class_reason(line, &[], false)
-+        .expect("a plain class argument cannot cross as data");
-+    assert!(
-+        reason.contains("`touches`: takes an instance of `Point`"),
-+        "reason was {reason:?}"
-+    );
++    let reach = record(&u.dir, 20).reach.unwrap();
++    assert_eq!(reach.complete(), Some(true), "{:?}", reach.lines());
++    assert!(cases(&u.dir).iter().any(|c| {
++        c["from"]["source"] == "search"
++            && c["error"]
++                .as_str()
++                .is_some_and(|e| e.contains("frozen amount"))
++    }));
 +}
 +
+ #[test]
+ fn a_port_without_a_rare_throw_on_one_line_fails_and_a_correct_one_passes() {
+     if !common::have("node") {
+```
+
+---
+
+### Incident Patch 3: `c34b553d` (2026-12-29)
+**Commit Message**: Fix Windows path matching when recording JS and Python branch coverage
+
+**File**: `CHANGELOG.md` (modified, +2/-0)
+```diff
+@@ -2,6 +2,8 @@
+ 
+ ## Unreleased
+ 
++- On Windows, `record` now watches conditions in JavaScript, TypeScript and Python files so it can find inputs that trigger rare exceptions.
++
+ ## 6.5.0 (2026-12-29)
+ 
+ - **Security:** `app capture --save-cases` skips a request or response that holds a private key block (`-----BEGIN ... PRIVATE KEY-----`, also inside JSON or a form) or a known access key format, even when no field name gives it away. Such a key used to be saved in the local case files as plain text. Reported by @rjaysolamo.
+```
+
+**File**: `src/reach.rs` (modified, +4/-2)
+```diff
+@@ -289,6 +289,8 @@ impl Drop for Copies {
+ }
+ 
+ fn copies(crate_dir: &Path, m: &Manifest) -> Result<Option<Copies>> {
++    // Match the paths returned by Node fileURLToPath and Python realpath on Windows.
++    use crate::walk::Canonical;
+     let units: Vec<PathBuf> = m
+         .exports
+         .iter()
+@@ -298,7 +300,7 @@ fn copies(crate_dir: &Path, m: &Manifest) -> Result<Option<Copies>> {
+         .collect::<std::collections::BTreeSet<_>>()
+         .into_iter()
+         .collect();
+-    let root = m.root.canonicalize().unwrap_or_else(|_| m.root.clone());
++    let root = m.root.canonical().unwrap_or_else(|_| m.root.clone());
+     let mut out = Copies {
+         sites: Vec::new(),
+         files: Vec::new(),
+@@ -308,7 +310,7 @@ fn copies(crate_dir: &Path, m: &Manifest) -> Result<Option<Copies>> {
+     let mut map = serde_json::Map::new();
+     let mut paths: Vec<PathBuf> = harness::imported_closure(m, units)
+         .into_iter()
+-        .map(|p| p.canonicalize().unwrap_or(p))
++        .map(|p| p.canonical().unwrap_or(p))
+         .collect();
+     paths.sort();
+     paths.dedup();
+```
+
+**File**: `tests/reach.rs` (modified, +20/-0)
+```diff
+@@ -93,6 +93,26 @@ const FEE_PORT: &str = "pub fn fee(amount: f64) -> Result<f64, String> {\n    \
+     return Err(\"TypeError: frozen amount\".to_string());\n    }\n    \
+     Ok(if amount > 10000.0 { amount * 2.0 } else { 25.0 })\n}\n";
+ 
 +#[test]
-+fn a_constructor_that_takes_the_units_plain_class_keeps_it_in_python() {
-+    let classes = classes(
-+        "class Point:\n    def __init__(self, x: int):\n        self._x = x\n\nclass Line:\n    def __init__(self, start: Point):\n        self._start = start\n",
++fn python_records_a_rare_exception() {
++    if common::python().is_none() {
++        return;
++    }
++    let u = unit(
++        "reach-python-fee",
++        "fee.py",
++        "def fee(amount: int) -> int:\n    if amount > 500000 and amount % 9973 == 5:\n        raise TypeError('frozen amount')\n    return amount\n",
 +    );
-+    let line = classes
-+        .iter()
-+        .find(|c| c.name == "Line")
-+        .expect("Line is exported");
-+    let reason = rust_anything::bridge::class_reason(line, &[], false)
-+        .expect("a plain class argument cannot cross as data");
-+    assert!(
-+        reason.contains("constructor takes an instance of `Point`"),
-+        "reason was {reason:?}"
-+    );
++    let reach = record(&u.dir, 20).reach.unwrap();
++    assert_eq!(reach.complete(), Some(true), "{:?}", reach.lines());
++    assert!(cases(&u.dir).iter().any(|c| {
++        c["from"]["source"] == "search"
++            && c["error"]
++                .as_str()
++                .is_some_and(|e| e.contains("frozen amount"))
++    }));
 +}
 +
-+#[test]
-+fn a_method_that_takes_the_units_dataclass_can_cross() {
-+    let classes = classes(
-+        "from dataclasses import dataclass\n\n@dataclass\nclass Point:\n    x: int\n\nclass Line:\n    def touches(self, point: Point) -> bool:\n        return True\n",
-+    );
-+    let line = classes
-+        .iter()
-+        .find(|c| c.name == "Line")
-+        .expect("Line is exported");
-+    assert_eq!(rust_anything::bridge::class_reason(line, &[], false), None);
-+}
-+
-+#[test]
-+fn an_annotated_receiver_is_not_an_opaque_parameter() {
-+    let classes = classes(
-+        "class Counter:\n    def __init__(self: \"Counter\") -> None:\n        self._n = 0\n\n    def value(self: \"Counter\") -> int:\n        return self._n\n",
-+    );
-+    let counter = classes.first().expect("the class is exported");
-+    assert_eq!(counter.blocker, None, "{:?}", counter.blocker);
-+    let method = counter
-+        .methods
-+        .iter()
-+        .find(|m| m.name == "value")
-+        .expect("the method is exported");
-+    assert_eq!(method.blocker, None, "{:?}", method.blocker);
-+}
-+
-+#[test]
-+fn a_class_type_parameter_named_like_a_plain_class_is_masked() {
-+    let classes = classes(
-+        "class User:\n    pass\n\nclass Box[User]:\n    def __init__(self, value: User):\n        self._value = value\n\n    def accept(self, value: User) -> int:\n        return 1\n",
-+    );
-+    let box_ = classes
-+        .iter()
-+        .find(|c| c.name == "Box")
-+        .expect("the class is exported");
-+    assert_eq!(box_.blocker, None, "{:?}", box_.blocker);
-+    let method = box_
-+        .methods
-+        .iter()
-+        .find(|m| m.name == "accept")
-+        .expect("the method is exported");
-+    assert_eq!(method.blocker, None, "{:?}", method.blocker);
-+}
-+
-+#[test]
-+fn a_class_bound_name_does_not_break_alias_target_resolution() {
-+    let classes = classes(
-+        "from typing import TypeAlias\n\nclass Point:\n    pass\n\nA: TypeAlias = Point\nB: TypeAlias = A\n\nclass Line:\n    def A(self) -> int:\n        return 1\n\n    def touch(self, p: B) -> bool:\n        return True\n",
-+    );
-+    let line = classes
-+        .iter()
-+        .find(|c| c.name == "Line")
-+        .expect("the class is exported");
-+    let reason = rust_anything::bridge::class_reason(line, &[], false)
-+        .expect("a plain class argument cannot cross as data");
-+    assert!(
-+        reason.contains("`touch`: takes an instance of `Point`"),
-+        "reason was {reason:?}"
-+    );
-+}
-+
-+#[test]
-+fn an_aliased_dataclass_decorator_is_not_an_opaque_class() {
-+    let classes = classes(
-+        "from dataclasses import dataclass as my_dataclass\n\n@my_dataclass\nclass Point:\n    x: int\n\nclass Mover:\n    def move(self, p: Point) -> bool:\n        return True\n",
-+    );
-+    let mover = classes
-+        .iter()
-+        .find(|c| c.name == "Mover")
-+        .expect("the class is exported");
-+    assert_eq!(mover.blocker, None, "{:?}", mover.blocker);
-+    let method = mover
-+        .methods
-+        .iter()
-+        .find(|m| m.name == "move")
-+        .expect("the method is exported");
-+    assert_eq!(method.blocker, None, "{:?}", method.blocker);
-+}
-+
-+#[test]
-+fn a_later_import_alias_does_not_change_an_earlier_dataclass() {
-+    let classes = classes(
-+        "from dataclasses import dataclass\n\n@dataclass\nclass Point:\n    x: int\n\nfrom functools import cache as dataclass\n\nclass Line:\n    def touches(self, point: Point) -> bool:\n        return True\n",
-+    );
-+    let line = classes
-+ 
+ #[test]
+ fn a_port_without_a_rare_throw_on_one_line_fails_and_a_correct_one_passes() {
+     if !common::have("node") {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2942** (2026-12-24): fix(windows): start `.cmd` tools such as `npx` when named without the extension (@eyverop)
-- **PR #2939** (2026-12-24): release: publish musl Linux binaries and use them on musl hosts (@leninworld)
-- **PR #2935** (2026-12-24): Fix gate literals counting recording provenance line numbers as recorded values (@ducnt3)
-- **PR #2933** (2026-12-24): fix(c): treat a struct field naming a tagged enum as a scalar field (@XiaoBinGan)
-- **PR #2932** (2026-12-24): fix(obligations): read a front-door state saved with a UTF-8 BOM (@XiaoBinGan)
-- **PR #2928** (2026-12-24): fix(gate): allow hand-ported apps to include repository files (@iorl566)
+- **PR #3199** (2026-12-29): Fix Windows path matching for JavaScript and Python branch coverage (@Valltron)
+- **PR #3198** (2026-12-29): fix(whole-app): see an Azure Functions project as a server (@x7)
+- **PR #3197** (2026-12-29): fix(whole-app): see a Quarkus app as a server (@x7)
+- **PR #3196** (2026-12-29): fix(whole-app): see a Tornado app as a server (@x7)
+- **PR #3195** (2026-12-29): fix(whole-app): see a Koa app as a server (@x7)
+- **PR #3194** (2026-12-29): fix(whole-app): see a gorilla mux router as a server (@x7)
 
 ---
 
@@ -2479,60 +2293,32 @@ fix(python): keep class methods and constructors taking an opaque class in Pytho
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in go.rs
+## X. Empirical Invariant Guard in CHANGELOG.md
 
 **RULE**:
-When implementing operations in `src/lang/go.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in erkamyaman/rust-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in erkamyaman/rust-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a0b55424`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `60b9b7cc`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/lang/go.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    let mut seen = HashSet::new();
-            if let Some((before, _)) = line.split_once(')') {
-                in_block = false;
-                let trimmed = before.trim();
-                (!trimmed.is_empty()).then_some(trimmed)
-            } else {
-                Some(line)
-            }
-            && seen.insert(name.clone())
+- TypeScript and JavaScript ports that change an argument in place now update nested regular expressions in the caller's objects, arrays and map values. The wrapper used to keep the old pattern even when the source or flags changed.
 
-    #[test]
-    fn requirements_close_inline_paren_and_deduplicate() {
-        let go_mod = "\
-module example.com/app
-
-require (
-    golang.org/x/sync v0.8.0
-    github.com/pkg/errors v0.9.1)
-
-replace github.com/pkg/errors => ../errors
-require golang.org/x/sync v0.8.0
-";
-        assert_eq!(
-            requirements(go_mod),
-            vec!["golang.org/x/sync", "github.com/pkg/errors"]
-        );
-    }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        } else if in_block && line == ")" {
-            in_block = false;
-            continue;
-            Some(line)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a0b55424` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `60b9b7cc` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

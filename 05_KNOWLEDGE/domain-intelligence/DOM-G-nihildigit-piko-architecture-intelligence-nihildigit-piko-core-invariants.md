@@ -4,24 +4,24 @@
 {
   "source_repository": "NihilDigit/piko",
   "source_url": "https://github.com/NihilDigit/piko",
-  "source_version": "4fa9b249",
+  "source_version": "114a491b",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-23T06:04:14.740Z",
+  "timestamp": "2026-12-30T06:22:59.293Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nihildigit-piko",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NihilDigit/piko](https://github.com/NihilDigit/piko) (Revision: `4fa9b249`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-23T06:04:14.740Z`  
+> **Provenance**: Harvested from [NihilDigit/piko](https://github.com/NihilDigit/piko) (Revision: `114a491b`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-30T06:22:59.293Z`  
 > **Learning ID**: `learn-github-nihildigit-piko`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 66%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NihilDigit/piko:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nihildigit-piko-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NihilDigit/piko](https://github.com/NihilDigit/piko))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T06:04:11.955Z  
+> **Harvest Timestamp**: 2026-12-30T06:22:57.210Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 优雅、易用、高性能的 PikPak 客户端 | An elegant, easy-to-use, high-performance PikPak client
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1961 stars
+- **Stars / Engagement**: 2059 stars
 
 ---
 
@@ -583,6 +583,7 @@ internal class DriveListingEngine(
 package dev.piko.shared.download
 
 import dev.piko.data.auth.PikoUserPreferences
+import dev.piko.data.repository.FileNameLimit
 import dev.piko.data.repository.FileNameSanitizer
 import dev.piko.data.repository.isPlayableVideo
 import dev.piko.download.DownloadBatch
@@ -822,7 +823,6 @@ internal class DownloadQueueStore(
         if (task.status == DownloadStatus.PENDING || task.status == DownloadStatus.DOWNLOADING) {
             interruptedTasks.update { it + task.taskId }
         }
-        val cachedBytes = if (task.status != 
 ```
 
 ### Core Architecture Module: `shared/src/commonMain/kotlin/dev/piko/shared/media/player/OnlineSubtitleSearchState.kt`
@@ -1345,17 +1345,16 @@ class SubtitleBrowserState(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #98** (2026-12-21): **[iOS] 给内置播放器加上 VLC 兼容播放**
-  *Symptoms*: 之前在 [#85](https://github.com/NihilDigit/piko/issues/85) 里提过，有些 MKV、AVI 文件在 iOS 上用系统播放器打不开。我把自己分支里的 VLC 播放功能移了过来，界面和操作都沿用原版。  播放本地文件或通过本机代理播放网盘原画时，MKV、AVI、WebM 等格式会优先用 VLC。其他格式还是先用 AVPlayer，遇到特定的格式或解码错误才会切到 VLC 再试一次。网络和登录出错时不会切换。  VLC 可以选音轨和内封字幕，暂时不支持外挂字幕和自动画中画。引入 MobileVLCKit 也会增加安装包体积。  目前只在 [iPhone 模拟器](https://github.com/lj487/piko/actions/runs/50472585395) 上测过。用同一个双音轨 MKV 分别跑了本地播放和本机代理播放，暂停、拖动、续播、切换音轨和字幕都正常。iPad、真机和实际网盘播放还没测过。
+- **Issue #113** (2026-12-27): **现在的下载任务取消逻辑会清空整个文件夹，导致追加下载时删除本有的文件**
+  *Symptoms*: 现在的逻辑会： 对批次内每个任务调用取消逻辑；对已完成的子任务，还会直接删除其最终文件。 随后调用 pruneEmptyFolders 清理空目录，把已经变空的下载文件夹一并删除。 如果某些任务在下载前就被判定为已完成，或目标文件与已有文件匹配，这些已有文件也可能被一并删掉。  最好改为： 删除文件夹下载任务时，保留本批次已下载完成的文件。 保留下载前已存在的文件和目录内容。 不调用目录清理逻辑，不会删除整个目录或已有空子目录。 待下载任务直接取消并移除；正在下载、暂停或失败的任务取消后，仅清理其缓存和未完成的中间数据。
   **Post-Mortem & Fix Analysis**:
-  > @NihilDigit 你好，之前在 #85 聊过的 iOS VLC 兼容播放已经整理好了，麻烦有空时帮忙看一下，尤其是播放器切换逻辑和 MobileVLCKit 的接入方式。谢谢！
-  > 感谢贡献！整体实现没问题，我已在分支上顺手补了一点细节对齐。  仓库的 CLA 自动引导评论这次没有弹出，合入前麻烦在本 PR 下直接回复下面这一行完成签署：  `I have read the CLA Document and I hereby sign the CLA`
+  > 这个之前也有反馈, 我稍微捋一捋这部分的逻辑
 
-- **Issue #97** (2026-12-20): **fix(desktop): Windows 默认下载位置跟随系统「下载」文件夹**
-  *Symptoms*: Windows 用户通过「下载 → 属性 → 位置」把文件夹迁到其他磁盘后，Piko 仍按 `user.home/Downloads/Piko` 保存文件。首次使用和点击「恢复默认」时都会遇到这个问题。  改为通过现有的 JDK FFM 和 `ComInterop` 调用 `SHGetKnownFolderPath(FOLDERID_Downloads)`，在系统返回的位置下保留 `Piko` 子目录。使用 `KF_FLAG_DONT_VERIFY`，读取设置时不要求目标目录已存在，也不主动探测网络盘。解析结果不写入用户配置。  用户指定的目录仍优先。非 Windows 平台或查询失败时沿用 `~/Downloads/Piko`。不移动已有文件，也不改变下载暂存目录。  ### 验证 - Windows 实机，系统「下载」已迁到 E 盘：用 JDK 25 和 Kotlin 2.4.21 独立编译并运行此次涉及的设置存储、原生路径查询和下载存储代码，确认默认路径与系统目录下的 `Piko` 一致。自定义目录、单次任务覆盖、恢复默认和重开设置均符合预期。 - 在上述隔离环境中运行 `DesktopSettingsStoreTest` 的 8 项测试，全部通过；未包含无关的旧密码迁移测试，日志、窗口句柄和安装检测使用替身。 - `git diff --check` 通过。项目 Gradle 在配置阶段无法解析 `com.android.tools.build:gradle:9.5.1`，因此未完成完整桌面端测试和 Android 编译。
+- **Issue #111** (2026-12-27): **下载名称很长的文件时，文件名会省略**
+  *Symptoms*: 比如“週替り動画見放題ぷらん限定💕✨ブルボン先頭！的撒法赶得上高浮雕高浮雕很过分的话也就幅度萨芬人哇官飞洒分为safe哇方未知の世界💖なりきり公開🥳”这个文件夹，下载时会变成“週替り動画見放題ぷらん限定💕✨ブルボン先頭！的撒法…知の世界💖なりきり公開🥳”
   **Post-Mortem & Fix Analysis**:
-  > I have read the CLA Document and I hereby sign the CLA
-  > All contributors have signed the CLA  ✍️ ✅<br/><sub>Posted by the ****CLA Assistant Lite bot****.</sub>
+  > 最好做个判断在windows与mac上解除或扩大限制
+  > 我研究下
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1372,387 +1371,299 @@ class SubtitleBrowserState(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d21da63c` (2026-12-20)
-**Commit Message**: fix(desktop): respect the Windows Downloads known folder by default (#97)
+### Incident Patch 1: `0b1dbe12` (2026-12-23)
+**Commit Message**: fix(library): wire this.metaTube in PikoServices and increase MetaTube HTTP read timeout to 30s
 
-- Resolve FOLDERID_Downloads via shell32 SHGetKnownFolderPath (KF_FLAG_DONT_VERIFY) using JDK FFM and ComInterop
-- Fall back to ~/Downloads/Piko on non-Windows hosts or lookup failure without persisting the default path
-- Add DesktopSettingsStore unit tests and Windows native Known Folder resolution test
+**File**: `app/src/main/kotlin/dev/piko/PikoApplication.kt` (modified, +3/-0)
+```diff
+@@ -217,6 +217,9 @@ class PikoApplication : Application(), SingletonImageLoader.Factory {
+                         engine {
+                             config {
+                                 proxySelector(PikoProxySelector)
++                                connectTimeout(java.time.Duration.ofSeconds(15))
++                                readTimeout(java.time.Duration.ofSeconds(30))
++                                writeTimeout(java.time.Duration.ofSeconds(15))
+                                 dispatcher(okhttp3.Dispatcher().apply {
+                                     maxRequests = 64
+                                     maxRequestsPerHost = 16
+```
 
-**File**: `desktopApp/src/desktopMain/kotlin/dev/piko/desktop/DesktopSettingsStore.kt` (modified, +4/-2)
+**File**: `desktopApp/src/desktopMain/kotlin/dev/piko/desktop/Main.kt` (modified, +3/-0)
+```diff
+@@ -993,6 +993,9 @@ private fun createServices(settings: DesktopSettingsStore, preferences: DesktopP
+                     engine {
+                         config {
+                             proxySelector(PikoProxySelector)
++                            connectTimeout(java.time.Duration.ofSeconds(15))
++                            readTimeout(java.time.Duration.ofSeconds(30))
++                            writeTimeout(java.time.Duration.ofSeconds(15))
+                             dispatcher(okhttp3.Dispatcher().apply {
+                                 maxRequests = 64
+                                 maxRequestsPerHost = 16
+```
+
+**File**: `ui-core/src/commonMain/kotlin/dev/piko/ui/PikoServices.kt` (modified, +1/-1)
+```diff
+@@ -161,7 +161,7 @@ class PikoServices(
+         driveRepository = driveRepository,
+         preferences = preferences,
+         cacheStore = cacheStore,
+-        metaTubeService = metaTube,
++        metaTubeService = this.metaTube,
+         scope = backgroundScope,
+         metadataHttp = libraryMetadataHttp,
+     )
+```
+
+---
+
+### Incident Patch 2: `fd2afe48` (2026-12-23)
+**Commit Message**: fix(library): retry transient cover image failures with backoff and distinct fallback cache key
+
+**File**: `ui-drive/src/commonMain/kotlin/dev/piko/ui/screens/library/MediaLibraryArtwork.kt` (modified, +59/-12)
+```diff
+@@ -18,7 +18,10 @@ import androidx.compose.material3.Icon
+ import androidx.compose.material3.MaterialTheme
+ import androidx.compose.material3.Text
+ import androidx.compose.runtime.Composable
++import androidx.compose.runtime.LaunchedEffect
+ import androidx.compose.runtime.getValue
++import androidx.compose.runtime.key
++import androidx.compose.runtime.mutableIntStateOf
+ import androidx.compose.runtime.mutableStateOf
+ import androidx.compose.runtime.remember
+ import androidx.compose.runtime.setValue
+@@ -35,9 +38,15 @@ import dev.piko.ui.components.PosterSpoilerBlur
+ import dev.piko.ui.components.SpoilerThumbnail
+ import dev.piko.ui.theme.LocalAppearance
+ import dev.piko.ui.theme.isEInk
++import kotlinx.coroutines.delay
++
++private const val MAX_PRIMARY_RETRIES = 2
++private const val MAX_FALLBACK_RETRIES = 1
++private val RETRY_BACKOFF_MS = longArrayOf(1_500L, 3_500L)
+ 
+ /**
+  * 作品自适应封面：按 [LibraryArtworkSpec] 依次尝试主图与备用图，严格经 [SpoilerThumbnail] 渲染以遵循防窥模糊模式；
++ * 遇到代理限流或瞬时 5xx/超时时自动退避重试，避免单次瞬时失败永久锁死为占位卡；
+  * 未刮削合集有缩略图时回退为 2x2 拼贴画，无图时渲染克制的 tonal 占位卡。
+  */
+ @Composable
+@@ -55,13 +64,34 @@ fun LibraryPosterArtwork(
+     val isEInk = LocalAppearance.current.isEInk
+     var primaryFailed by remember(primaryUrl) { mutableStateOf(false) }
+     var fallbackFailed by remember(fallbackUrl) { mutableStateOf(false) }
++    var primaryAttempt by remember(primaryUrl) { mutableIntStateOf(0) }
++    var fallbackAttempt by remember(fallbackUrl) { mutableIntStateOf(0) }
++    var retryPending by remember(primaryUrl, fallbackUrl) { mutableStateOf(false) }
+ 
+     val activeModel = when {
+         primaryUrl != null && !primaryFailed -> primaryUrl
+         fallbackUrl != null && !fallbackFailed -> fallbackUrl
+         else -> null
+     }
+     val usingPrimary = activeModel != null && activeModel == primaryUrl && !primaryFailed
++    val activeAttempt = if (usingPrimary) primaryAttempt else fallbackAttempt
++    val activeStableId = when {
++        stableId == null -> null
++        usingPrimary -> stableId
++        else -> "$stableId:fallback"
++    }
++
++    LaunchedEffect(activeModel, activeAttempt, retryPending) {
++        if (!retryPending || activeModel == null) return@LaunchedEffect
++        val backoff = RETRY_BACKOFF_MS.getOrElse(activeAttempt) { RETRY_BACKOFF_MS.last() }
++        delay(backoff)
++        if (usingPrimary) {
++            primaryAttempt += 1
++        } else {
++            fallbackAttempt += 1
++        }
++        retryPending = false
++    }
+ 
+     Box(
+         modifier = modifier
+@@ -74,18 +104,35 @@ fun LibraryPosterArtwork(
+             ),
+     ) {
+         when {
+-            activeModel != null -> {
+-                SpoilerThumbnail(
+-                    model = activeModel,
+-                    isBlurred = isSpoilerBlurred,
+-                    blur = PosterSpoilerBlur,
+-                    showBlurIcon = true,
+-                    onError = {
+-                        if (usingPrimary) primaryFailed = true else fallbackFailed = true
+-                    },
+-                    stableId = stableId,
+-                    modifier = Modifier.fillMaxSize(),
+-                )
++            activeModel != null && !retryPending -> {
++                key(activeModel, activeAttempt) {
++                    SpoilerThumbnail(
++                        model = activeModel,
++                        isBlurred = isSpoilerBlurred,
++                        blur = PosterSpoilerBlur,
++                        showBlurIcon = true,
++                        onError = {
++                            if (usingPrimary) {
++                                if (primaryAttempt < MAX_PRIMARY_RETRIES) {
++                                    retryPending = true
++                                } else {
++                                    primaryFailed = true
++                                }
++                            } else {
++                                if (fallbackAttempt < MAX_FALLBACK_RETRIES) {
++                                    retryPending = true
++                                } else {
++                                    fallbackFailed = true
++                                }
++                            }
++                        },
++                        stableId = activeStableId,
++                        modifier = Modifier.fillMaxSize(),
++                    )
++                }
++            }
++            activeModel != null && retryPending -> {
++                // Keep neutral tonal container during brief backoff instead of flashing fallback icon.
+             }
+             isUnscrapedCollection && collageThumbnails.isNotEmpty() -> {
+                 CollectionCollageArtwork(
+```
+
+---
+
+### Incident Patch 3: `114a491b` (2026-12-27)
+**Commit Message**: fix(ios): replace JVM-only Map.putIfAbsent in commonMain library code
+
+**File**: `shared/src/commonMain/kotlin/dev/piko/shared/library/BangumiMetadataProvider.kt` (modified, +2/-1)
+```diff
+@@ -1,6 +1,7 @@
+ package dev.piko.shared.library
+ 
+ import dev.piko.shared.data.runSuspendCatching
++import dev.piko.shared.util.putIfAbsentCompat
+ import io.ktor.client.HttpClient
+ import io.ktor.client.plugins.expectSuccess
+ import io.ktor.client.request.HttpRequestBuilder
+@@ -92,7 +93,7 @@ class BangumiMetadataProvider(
+             val res = searchV0(kw, subjectTypes)
+             if (res.isSuccess) {
+                 for (cand in res.getOrNull().orEmpty()) {
+-                    merged.putIfAbsent(cand.canonicalKey, cand)
++                    merged.putIfAbsentCompat(cand.canonicalKey, cand)
+                 }
+             } else if (lastFailure == null) {
+                 lastFailure = res
+```
+
+**File**: `shared/src/commonMain/kotlin/dev/piko/shared/library/LibraryProjection.kt` (modified, +3/-2)
 ```diff
 @@ -1,5 +1,6 @@
- package dev.piko.desktop
+ package dev.piko.shared.library
  
-+import dev.piko.desktop.winrt.windowsDownloadsDirectory
- import dev.piko.shared.PikoHome
- import dev.piko.shared.log.PikoLog
- import java.io.File
-@@ -19,6 +20,7 @@ class DesktopSettingsStore(
-     private val file: File = PikoHome.root.resolve("settings.properties").toFile(),
-     programDirectory: File? = System.getProperty("jpackage.app-path")?.takeIf { it.isNotBlank() }?.let { File(it).absoluteFile.parentFile },
-     workingDirectory: File = File("").absoluteFile,
-+    private val systemDownloads: () -> File? = ::windowsDownloadsDirectory,
- ) : AutoCloseable {
-     private val normalizedPath: Path = file.toPath().toAbsolutePath().normalize()
-     private val values = ConcurrentHashMap<String, String>()
-@@ -161,10 +163,10 @@ class DesktopSettingsStore(
++import dev.piko.shared.util.putIfAbsentCompat
+ import kotlinx.serialization.Serializable
+ 
+ /**
+@@ -368,7 +369,7 @@ fun projectLibrary(
+         val bucket = canonicalUnitsByWork.getOrPut(canonicalWorkKey) { LinkedHashMap() }
+         for (unit in unitList) {
+             val normalizedUnit = if (unit.workKey == canonicalWorkKey) unit else unit.copy(workKey = canonicalWorkKey)
+-            bucket.putIfAbsent(normalizedUnit.unitKey, normalizedUnit)
++            bucket.putIfAbsentCompat(normalizedUnit.unitKey, normalizedUnit)
          }
      }
  
--    /** 下载位置，没选过时是 ~/Downloads/Piko。 */
-+    /** Windows 跟随系统「下载」文件夹；其他平台或查询失败时沿用 ~/Downloads/Piko。 */
-     val downloadDirectory: File
-         get() = values["downloadDirectory"]?.let(::File)
--            ?: File(System.getProperty("user.home"), "Downloads/Piko")
-+            ?: (systemDownloads() ?: File(System.getProperty("user.home"), "Downloads")).resolve("Piko")
+@@ -1475,7 +1476,7 @@ private fun computeSectionSubfolders(
+                 val fname = foldersById[fid]?.name.orEmpty()
+                 if (isWorkInternalFolderName(fname) || isReleasePackFolderName(fname)) break
+                 worksUnderFolder.getOrPut(fid) { LinkedHashSet() }.add(workIdx)
+-                parentCategoryCandidate.putIfAbsent(fid, if (d == 0) null else chain[d - 1])
++                parentCategoryCandidate.putIfAbsentCompat(fid, if (d == 0) null else chain[d - 1])
+             }
+         }
  
-     /** [path] 为空时回到默认位置，删掉存下的值，而不是存一个空路径。 */
-     fun setDownloadDirectory(path: String) {
 ```
 
-**File**: `desktopApp/src/desktopMain/kotlin/dev/piko/desktop/winrt/WindowsKnownFolders.kt` (added, +40/-0)
+**File**: `shared/src/commonMain/kotlin/dev/piko/shared/library/NfoMetadataProvider.kt` (modified, +6/-5)
 ```diff
-@@ -0,0 +1,40 @@
-+package dev.piko.desktop.winrt
-+
-+import java.io.File
-+import java.lang.foreign.Arena
-+import java.lang.foreign.FunctionDescriptor
-+import java.lang.foreign.Linker
-+import java.lang.foreign.MemorySegment
-+import java.lang.foreign.SymbolLookup
-+import java.lang.foreign.ValueLayout.ADDRESS
-+import java.lang.foreign.ValueLayout.JAVA_BYTE
-+import java.lang.foreign.ValueLayout.JAVA_INT
-+
-+private const val KF_FLAG_DONT_VERIFY = 0x4000
-+private val FOLDERID_DOWNLOADS = ComInterop.guid("374DE290-123F-4565-9164-39C4925E467B")
-+private val getKnownFolderPath by lazy {
-+    Linker.nativeLinker().downcallHandle(
-+        SymbolLookup.libraryLookup("shell32", Arena.global()).find("SHGetKnownFolderPath").orElseThrow(),
-+        FunctionDescriptor.of(JAVA_INT, ADDRESS, JAVA_INT, ADDRESS, ADDRESS),
-+    )
-+}
-+
-+/** 只查当前位置，不探测重定向的网络盘，也不要求下载文件夹已经存在。 */
-+internal fun windowsDownloadsDirectory(): File? {
-+    if (!WinRTSupport.isWindows) return null
-+    return runCatching {
-+        Arena.ofConfined().use { arena ->
-+            val out = arena.allocate(ADDRESS)
-+            val hr = ComInterop.hresult(
-+                getKnownFolderPath, arena.allocateFrom(JAVA_BYTE, *FOLDERID_DOWNLOADS), KF_FLAG_DONT_VERIFY, MemorySegment.NULL, out,
-+            )
-+            val path = out.get(ADDRESS, 0)
-+            try {
-+                if (hr < 0 || path.address() == 0L) return@use null
-+                File(path.reinterpret(Long.MAX_VALUE).getString(0, Charsets.UTF_16LE)).takeIf { it.isAbsolute }
-+            } finally {
-+                ComInterop.taskMemFree(path)
-+            }
-+        }
-+    }.getOrNull()
-+}
+@@ -1,6 +1,7 @@
+ package dev.piko.shared.library
+ 
+ import dev.piko.shared.data.runSuspendCatching
++import dev.piko.shared.util.putIfAbsentCompat
+ import kotlin.time.Clock
+ 
+ /**
+@@ -124,19 +125,19 @@ class NfoMetadataProvider(
+         }
+         root.firstChildText("tmdbid")?.let { idVal ->
+             val mapped = mapUniqueId("tmdb", idVal, kind)
+-            if (mapped != null) extractedKeys.putIfAbsent(mapped.first, mapped.second)
++            if (mapped != null) extractedKeys.putIfAbsentCompat(mapped.first, mapped.second)
+         }
+         root.firstChildText("bgmid")?.let { idVal ->
+             val mapped = mapUniqueId("bgm", idVal, kind)
+-            if (mapped != null) extractedKeys.putIfAbsent(mapped.first, mapped.second)
++            if (mapped != null) extractedKeys.putIfAbsentCompat(mapped.first, mapped.second)
+         }
+         root.firstChildText("imdbid")?.let { idVal ->
+             val mapped = mapUniqueId("imdb", idVal, kind)
+-            if (mapped != null) extractedKeys.putIfAbsent(mapped.first, mapped.second)
++            if (mapped != null) extractedKeys.putIfAbsentCompat(mapped.first, mapped.second)
+         }
+         root.firstChildText("num")?.let { num ->
+             val key = "av:${num.trim().uppercase()}"
+-            extractedKeys.putIfAbsent(key, "nfo")
++            extractedKeys.putIfAbsentCompat(key, "nfo")
+         }
+         root.firstChildText("id")?.let { rawId ->
+             val trimmed = rawId.trim()
+@@ -145,7 +146,7 @@ class NfoMetadataProvider(
+                     trimmed.startsWith("tt", ignoreCase = true) -> mapUniqueId("imdb", trimmed, kind)
+                     else -> ("nfo:$trimmed" to PROVIDER_ID)
+                 }
+-                if (mapped != null) extractedKeys.putIfAbsent(mapped.first, mapped.second)
++                if (mapped != null) extractedKeys.putIfAbsentCompat(mapped.first, mapped.second)
+             }
+         }
+ 
 ```
 
-**File**: `desktopApp/src/desktopTest/kotlin/dev/piko/desktop/DesktopSettingsStoreTest.kt` (modified, +44/-5)
+**File**: `ui-drive/src/commonMain/kotlin/dev/piko/ui/screens/library/MediaLibraryRoute.kt` (modified, +5/-5)
 ```diff
-@@ -1,5 +1,7 @@
- package dev.piko.desktop
- 
-+import dev.piko.desktop.winrt.WinRTSupport
-+import dev.piko.desktop.winrt.windowsDownloadsDirectory
- import dev.piko.shared.auth.PlainFileVault
- import kotlinx.coroutines.runBlocking
- import java.io.File
-@@ -11,14 +13,20 @@ import kotlin.test.AfterTest
- import kotlin.test.Test
- import kotlin.test.assertEquals
- import kotlin.test.assertFalse
-+import kotlin.test.assertNotNull
-+import kotlin.test.assertNull
- import kotlin.test.assertTrue
- 
- class DesktopSettingsStoreTest {
-     private val base = Files.createTempDirectory("piko-settings").toFile()
-     private val file = base.resolve("settings.properties")
-     private val program = base.resolve("Piko")
-     private val elsewhere = base.resolve("cwd")
--    private val default = File(System.getProperty("user.home"), "Downloads/Piko")
-+    private val downloads = base.resolve("迁移后的下载目录")
-+    private val default = downloads.resolve("Piko")
-+
-+    private fun openStore(programDirectory: File? = program) =
-+        DesktopSettingsStore(file, programDirectory, elsewhere, systemDownloads = { downloads })
- 
-     @AfterTest
-     fun cleanUp() {
-@@ -63,30 +71,61 @@ class DesktopSettingsStoreTest {
-         assertEquals(listOf(file.name), base.listFiles().orEmpty().map { it.name })
+@@ -981,13 +981,13 @@ internal fun buildLibraryPlaybackTarget(
+ ): Pair<FileStat, List<FileStat>> {
+     val allEntriesByFileId = LinkedHashMap<String, DomainMultiVersionEntry>()
+     if (detail != null) {
+-        detail.mainVersions.versions.forEach { allEntriesByFileId.putIfAbsent(it.fileId, it) }
++        detail.mainVersions.versions.forEach { allEntriesByFileId.getOrPut(it.fileId) { it } }
+         detail.units.forEach { unit ->
+-            unit.versions.versions.forEach { allEntriesByFileId.putIfAbsent(it.fileId, it) }
+-            unit.parts.forEach { allEntriesByFileId.putIfAbsent(it.fileId, it) }
++            unit.versions.versions.forEach { allEntriesByFileId.getOrPut(it.fileId) { it } }
++            unit.parts.forEach { allEntriesByFileId.getOrPut(it.fileId) { it } }
+         }
+-        detail.parts.forEach { allEntriesByFileId.putIfAbsent(it.fileId, it) }
+-        detail.extras.forEach { allEntriesByFileId.putIfAbsent(it.fileId, it) }
++        detail.parts.forEach { allEntriesByFileId.getOrPut(it.fileId) { it } }
++        detail.extras.forEach { allEntriesByFileId.getOrPut(it.fileId) { it } }
      }
  
-+    @Test
-+    fun followsRedirectedDownloadsUnlessOverridden() {
-+        val store = openStore()
-+        assertEquals(default, store.downloadDirectory)
-+        val custom = base.resolve("custom")
-+        store.setDownloadDirectory(custom.absolutePath)
-+        assertEquals(custom, store.downloadDirectory)
-+        store.setDownloadDirectory("")
-+        assertEquals(default, store.downloadDirectory)
-+
-+        val reopened = DesktopSettingsStore(file, systemDownloads = { base.resolve("moved") })
-+        assertEquals(base.resolve("moved/Piko"), reopened.downloadDirectory)
-+    }
-+
-+    @Test
-+    fun fallsBackToHomeWhenSystemDownloadsIsUnavailable() {
-+        val store = DesktopSettingsStore(file, systemDownloads = { null })
-+        assertEquals(File(System.getProperty("user.home"), "Downloads/Piko"), store.downloadDirectory)
-+    }
-+
-+    @Test
-+    fun resolvesWindowsDownloadsKnownFolderThroughShell32() {
-+        val resolved = windowsDownloadsDirectory()
-+        if (WinRTSupport.isWindows) {
-+            assertNotNull(resolved)
-+            assertTrue(resolved.isAbsolute)
-+        } else {
-+            assertNull(resolved)
-+        }
-+    }
-+
-     @Test
-     fun programDirectoryWrittenBy100IsDroppedWhateverTheWorkingDirectory() {
-         storeDownloadDirectory(program)
- 
--        val store = DesktopSettingsStore(file, programDirectory = program, workingDirectory = elsewhere)
-+        val store = openStore()
- 
-         assertEquals(default, store.downloadDirectory)
-         assertFalse("downloadDirectory" in file.readText())
--        assertEquals(default, DesktopSettingsStore(file, programDirectory = null, workingDirectory = elsewhere).downloadDirectory)
-+        assertEquals(default, openStore(programDirectory = null).downloadDirectory)
-     }
- 
-     @Test
-     fun folderInsideProgramDirectoryIsDropped() {
-         storeDownloadDirectory(program.resolve("app"))
- 
--        assertEquals(default, DesktopSettingsStore(file, programDirectory = program, workingDirectory = elsewhere).downloadDirectory)
-+        assertEquals(default, openStore().downloadDirectory)
-     }
- 
-     @Test
-     fun chosenFolderOutsideProgramDirectoryIsKept() {
-         val chosen = base.resolve("Piko Downloads")
-         storeDownloadDirectory(chosen)
- 
--        assertEquals(chosen.absoluteFile, DesktopSettingsStore(file, programDirectory = program, workingDirectory = elsewhere).downloadDirectory)
-+        assertEquals(chosen.absoluteFile, openStore().downloadDirectory)
-     }
- 
-     @Test
-```
-
-**File**: `shared/src/desktopMain/kotlin/dev/piko/shared/PikoHome.kt` (modified, +1/-1)
-```diff
-@@ -19,7 +19,7 @@ import java.nio.file.Path
-  *    两个用户同时开同一份数据由单实例锁挡下，见 SingleInstance。
-  * 3. `~/.piko`，与旧版相同，已安装的用户升级后照旧读得到原来的数据。
-  *
-- * 下载目录的默认值（`~/Downloads/Piko`）不跟着走：那是用户的文件，不是程序的数据。
-+ * 默认下载位置不跟着数据根目录走：那是用户的文件，不是程序的数据。
-  */
- object PikoHome {
-     private class Resolved(val root: Path, val isDefault: Boolean, val portableFallback: PortableFallback? = null)
-```
-
----
-
-### Incident Patch 2: `4fa9b249` (2026-12-21)
-**Commit Message**: fix(drive): decouple DriveScreenState.canAcceptAction from async tree accountGeneration
-
-**File**: `shared/src/commonMain/kotlin/dev/piko/shared/state/DriveScreenState.kt` (modified, +12/-2)
-```diff
-@@ -47,13 +47,16 @@ import dev.piko.shared.presentation.VaultEntryCommands
- import dev.piko.shared.presentation.localizedName
- import io.github.nihildigit.pikpak.DriveEvent
- import io.github.nihildigit.pikpak.FileStat
-+import kotlin.concurrent.Volatile
- import kotlin.jvm.JvmMultifileClass
- import kotlin.jvm.JvmName
- import kotlinx.coroutines.CoroutineScope
-+import kotlinx.coroutines.CoroutineStart
- import kotlinx.coroutines.flow.MutableSharedFlow
- import kotlinx.coroutines.flow.SharedFlow
- import kotlinx.coroutines.flow.StateFlow
- import kotlinx.coroutines.flow.asSharedFlow
-+import kotlinx.coroutines.flow.first
- import kotlinx.coroutines.isActive
- import kotlinx.coroutines.launch
- 
-@@ -107,9 +110,10 @@ class DriveScreenState(
-     class ArchivePasswordRequest(val archiveName: String, val incorrect: Boolean)
- 
-     private val browserAccount = driveRepo.currentAccount
--    private val browserGeneration = driveRepo.accountGeneration
-+    @Volatile
-+    private var accountLeft = false
-     private val canAcceptAction: Boolean
--        get() = scope.isActive && driveRepo.currentAccount == browserAccount && driveRepo.accountGeneration == browserGeneration
-+        get() = scope.isActive && !accountLeft && driveRepo.currentAccount == browserAccount
-     val acceptsActions: Boolean get() = canAcceptAction
- 
-     val fileActions = FileCommands(driveRepo, fileWriteSession, browserAccount, folderVault, receiving) { canAcceptAction }
-@@ -181,6 +185,12 @@ class DriveScreenState(
-     )
- 
-     init {
-+        // 不绑定 FolderIndexCoordinator 的异步 accountGeneration，避免首次登录建库在首帧之后递增代次导致网盘页永久拒收加载与操作；
-+        // 改为订阅 accountChanges 防止退出后重新登录同一账号（ABA）时旧会话继续生效。
-+        scope.launch(start = CoroutineStart.UNDISPATCHED) {
-+            driveRepo.accountChanges.first { it != browserAccount }
-+            accountLeft = true
-+        }
-         scope.launch {
-             navigation.folderStackFlow.collect { stack ->
-                 val id = stack.lastOrNull()?.id.orEmpty()
-```
-
-**File**: `shared/src/desktopTest/kotlin/dev/piko/shared/state/DriveScreenStateFirstSignInTest.kt` (added, +97/-0)
-```diff
-@@ -0,0 +1,97 @@
-+package dev.piko.shared.state
-+
-+import dev.piko.shared.data.DesktopPikoTreeDatabaseFactory
-+import dev.piko.shared.data.PikoClientProvider
-+import dev.piko.shared.data.PikoDriveRepository
-+import dev.piko.shared.smoke.FakePikPakServer
-+import dev.piko.shared.smoke.MemoryPreferences
-+import dev.piko.shared.smoke.awaitUntil
-+import dev.piko.shared.smoke.smoke
-+import io.github.nihildigit.pikpak.PikPakClient
-+import java.nio.file.Files
-+import kotlinx.coroutines.flow.MutableStateFlow
-+import kotlinx.coroutines.yield
-+import kotlin.test.Test
-+import kotlin.test.assertEquals
-+import kotlin.test.assertFalse
-+import kotlin.test.assertTrue
-+
-+class DriveScreenStateFirstSignInTest {
-+    @Test
-+    fun firstSignInAsyncTreeInitDoesNotFreezeDriveLoading() = smoke { scope ->
-+        val dir = Files.createTempDirectory("piko-first-signin-race").toFile()
-+        val server = FakePikPakServer()
-+        val sample = server.addFile("welcome.mkv")
-+        val clientFlow = MutableStateFlow<PikPakClient?>(null)
-+        val provider = object : PikoClientProvider {
-+            override val currentClient = clientFlow
-+        }
-+        val prefs = MemoryPreferences()
-+        val repository = PikoDriveRepository(
-+            provider,
-+            prefs,
-+            treeDatabaseFactory = DesktopPikoTreeDatabaseFactory(dir),
-+        )
-+        val client = server.client(account = "first-user@example.com")
-+        try {
-+            // Simulate first sign-in: currentClient becomes non-null and DriveScreenState mounts on the first frame
-+            // before WorkspaceViewModel's async enterAccountAsync finishes opening SQLite and bumping accountGeneration.
-+            clientFlow.value = client
-+            val generationBeforeInit = repository.accountGeneration
-+            val state = DriveScreenState(repository, prefs, scope)
-+
-+            repository.enterAccount(client.account)
-+            assertTrue(
-+                repository.accountGeneration > generationBeforeInit,
-+                "Persistent SQLite tree initialization should increment accountGeneration on first sign-in",
-+            )
-+            assertTrue(state.acceptsActions, "First sign-in tree initialization must not invalidate the active DriveScreenState")
-+
-+            state.load()
-+            awaitUntil("首次登录后网盘根目录完成加载") {
-+                !state.isLoading && state.files.any { it.id == sample.id }
-+            }
-+            assertEquals(listOf(sample.id), state.files.map { it.id })
-+        } finally {
-+            repository.enterAccount(null)
-+            client.close()
-+            dir.deleteRecursively()
-+        }
-+    }
-+
-+    @Test
-+    fun signOutAndReLoginSameAccountStillInvalidatesOldDriveScreenState() = smoke { scope ->
-+        val dir = Files.createTempDirectory("piko-aba-relogin").toFile()
-+        val server = FakePikPakServer()
-+        val clientA = server.client(account = "aba-user@example.com")
-+        val clientFlow = MutableStateFlow<PikPakClient?>(clientA)
-+        val provider = object : PikoClientProvider {
-+            override val currentClient = clientFlow
-+        }
-+        val prefs = MemoryPreferences()
-+        val repository = PikoDriveRepository(
-+            provider,
-+            prefs,
-+            treeDatabaseFactory = DesktopPikoTreeDatabaseFactory(dir),
-+        )
-+        try {
-+            repository.enterAccount(clientA.account)
-+            val oldState = DriveScreenState(repository, prefs, scope)
-+            assertTrue(oldState.acceptsActions)
-+
-+            // Sign out -> sign back into the same account (ABA)
-+            clientFlow.value = null
-+            repository.enterAccount(null)
-+            yield()
-+            assertFalse(oldState.acceptsActions)
-+
-+            clientFlow.value = clientA
-+            repository.enterAccount(clientA.account)
-+            assertFalse(oldState.acceptsActions, "Old DriveScreenState must remain invalidated after ABA re-login")
-+        } finally {
-+            repository.enterAccount(null)
-+            clientA.close()
-+            dir.deleteRecursively()
-+        }
-+    }
-+}
-```
-
----
-
-### Incident Patch 3: `244607fb` (2026-12-21)
-**Commit Message**: fix(ios): close Skiko FontStyleSet explicitly instead of AutoCloseable.use
-
-**File**: `ui/src/iosMain/kotlin/dev/piko/ui/platform/IosPikoPlatform.kt` (modified, +6/-1)
-```diff
-@@ -664,7 +664,12 @@ class IosPikoPlatform(
-         val trimmed = fontName.trim()
-         if (trimmed.isEmpty()) return null
-         val exists = runCatching {
--            org.jetbrains.skia.FontMgr.default.matchFamily(trimmed).use { it.count() > 0 }
-+            val styleSet = org.jetbrains.skia.FontMgr.default.matchFamily(trimmed)
-+            try {
-+                styleSet.count() > 0
-+            } finally {
-+                styleSet.close()
-+            }
-         }.getOrDefault(false)
-         if (!exists) return null
-         return androidx.compose.ui.text.font.FontFamily(
+     fun toFileStat(entry: DomainMultiVersionEntry): FileStat =
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #107** (2026-12-23): feat(ios): 在 iOS 26 紧凑竖屏下使用原生底部标签栏 (@bluedvst)
 - **PR #98** (2026-12-21): [iOS] 给内置播放器加上 VLC 兼容播放 (@lj487)
 - **PR #97** (2026-12-20): fix(desktop): Windows 默认下载位置跟随系统「下载」文件夹 (@sdpd2333)
 - **PR #88** (2026-12-20): feat(player): add unified subtitle calibration, FFT/VAD alignment, and Drive save-back (@lililixxx1)
 - **PR #86** (closed): feat(android): Telegram 频道挂载（网关契约 v1） (@IvyC-zz)
 - **PR #81** (2026-12-20): feat(player): add online subtitle search, mounting, and timing offset (@lililixxx1)
-- **PR #75** (closed): ci(macos): 增加 macOS Intel(x64) DMG 构建 (@kongjie0325-art)
 
 ---
 
@@ -1772,35 +1683,33 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. desktop): respect the Windows Downloads known folder by default
+## X. library): wire this.metaTube in PikoServices and increase MetaTube HTTP read tim
 
 **RULE**:
-When implementing operations in `desktopApp/src/desktopMain/kotlin/dev/piko/desktop/DesktopSettingsStore.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NihilDigit/piko. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `app/src/main/kotlin/dev/piko/PikoApplication.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NihilDigit/piko. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d21da63c`: desktop): respect the Windows Downloads known folder by default. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0b1dbe12`: library): wire this.metaTube in PikoServices and increase MetaTube HTTP read timeout to 30s. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `desktopApp/src/desktopMain/kotlin/dev/piko/desktop/DesktopSettingsStore.kt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `app/src/main/kotlin/dev/piko/PikoApplication.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-import dev.piko.desktop.winrt.windowsDownloadsDirectory
-    private val systemDownloads: () -> File? = ::windowsDownloadsDirectory,
-    /** Windows 跟随系统「下载」文件夹；其他平台或查询失败时沿用 ~/Downloads/Piko。 */
-            ?: (systemDownloads() ?: File(System.getProperty("user.home"), "Downloads")).resolve("Piko")
+                                connectTimeout(java.time.Duration.ofSeconds(15))
+                                readTimeout(java.time.Duration.ofSeconds(30))
+                                writeTimeout(java.time.Duration.ofSeconds(15))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-    /** 下载位置，没选过时是 ~/Downloads/Piko。 */
-            ?: File(System.getProperty("user.home"), "Downloads/Piko")
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d21da63c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0b1dbe12` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

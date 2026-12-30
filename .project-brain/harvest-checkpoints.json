@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-30T06:10:46.406Z",
+  "last_updated": "2026-12-30T06:23:07.363Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "24abac16768893d729d3d181af69adadd93515f8b0b34adbb747988fe4c52f49",
-      "verified_at": "2026-12-30T05:23:58.749Z",
+      "content_hash": "5907fc085d0185a46309dd241a877c150f3bbae3655b356ce51eb87327278c8a",
+      "verified_at": "2026-12-30T06:23:07.363Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T05:23:58.749Z"
+      "last_updated": "2026-12-30T06:23:07.363Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -15576,14 +15576,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-dealignai-deepseek-v4-1-flash-1017-uncensored-fp8",
-      "content_hash": "400d93c3bd675b0a9956975aeaedcf96a5a706d88111a9c2b3e1d9df6bc062b1",
-      "verified_at": "2026-12-22T03:21:36.628Z",
+      "content_hash": "805a3a3d4c69d1bc3eabeb7e5115592fe2f93662fccf50edd004dd7cbee953ec",
+      "verified_at": "2026-12-30T06:22:49.886Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T03:21:36.628Z"
+      "last_updated": "2026-12-30T06:22:49.886Z"
     },
     "lodestones/MOSS-Image-SFT-8-steps-dmd": {
       "repository": "lodestones/MOSS-Image-SFT-8-steps-dmd",
@@ -19461,14 +19461,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-erkamyaman-rust-anything",
-      "content_hash": "62066fe04e96f64af336b0d34336ec56a0b3c8b36d036d6d21fb9bebf4559299",
-      "verified_at": "2026-12-28T06:20:53.604Z",
+      "content_hash": "31439d0be5cc1f00456b8dccbdca05e6de2c8ecb5e55efebdbb85ab43fc675fe",
+      "verified_at": "2026-12-30T06:22:52.213Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T06:20:53.604Z"
+      "last_updated": "2026-12-30T06:22:52.213Z"
     },
     "akhaliq/MiniMax-H3-Image-Character-Swap": {
       "repository": "akhaliq/MiniMax-H3-Image-Character-Swap",
@@ -20136,14 +20136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nihildigit-piko",
-      "content_hash": "0fbb79898178992d38c5024e40c4494a16373b7d41eba2ef8175fc029420aadb",
-      "verified_at": "2026-12-23T06:04:14.188Z",
+      "content_hash": "aed8109d4e42d3f33d1cb40106c3d775e1997a57f482289fea493cdbfdbf929a",
+      "verified_at": "2026-12-30T06:22:58.908Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T06:04:14.188Z"
+      "last_updated": "2026-12-30T06:22:58.908Z"
     },
     "indexable-inc/blaze": {
       "repository": "indexable-inc/blaze",

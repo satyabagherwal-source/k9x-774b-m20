@@ -87,8 +87,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-30T06:10:57.733Z",
-    "lastVerified": "2026-12-30T06:10:57.733Z",
+    "lastChecked": "2026-12-30T06:23:11.865Z",
+    "lastVerified": "2026-12-30T06:23:11.865Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -310,12 +310,12 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-30T05:23:56.722Z",
-    "lastVerified": "2026-12-30T05:23:56.722Z",
+    "lastChecked": "2026-12-30T06:23:05.658Z",
+    "lastVerified": "2026-12-30T06:23:05.658Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "24abac16768893d729d3d181af69adadd93515f8b0b34adbb747988fe4c52f49",
+    "contentHash": "5907fc085d0185a46309dd241a877c150f3bbae3655b356ce51eb87327278c8a",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -794,12 +794,12 @@
     "lastVerified": "2026-12-29T07:28:43.942Z"
   },
   "bee-san-ciphey": {
-    "name": "bee-san/Ciphey",
+    "name": "Ciphey",
     "officialUrl": "https://github.com/bee-san/Ciphey",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-29T22:51:48.430Z",
-    "lastVerified": "2026-12-29T22:51:48.430Z",
+    "lastChecked": "2026-12-30T06:22:56.360Z",
+    "lastVerified": "2026-12-30T06:22:56.360Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bee-san-ciphey",
@@ -808,7 +808,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "527edcc4"
   },
   "weaviate-weaviate": {
     "name": "weaviate/weaviate",
@@ -4374,9 +4375,9 @@
   "skyzh-mini-lsm": {
     "name": "mini-lsm",
     "officialUrl": "https://github.com/skyzh/mini-lsm",
-    "lastChecked": "2026-12-28T20:31:18.587Z",
+    "lastChecked": "2026-12-30T06:22:58.701Z",
     "revisionIdentifier": "4c10ba4b",
-    "lastVerified": "2026-12-28T20:31:18.587Z"
+    "lastVerified": "2026-12-30T06:22:58.701Z"
   },
   "actix-actix-web": {
     "name": "actix/actix-web",
@@ -5870,9 +5871,9 @@
   "kcl-lang-kcl": {
     "name": "kcl",
     "officialUrl": "https://github.com/kcl-lang/kcl",
-    "lastChecked": "2026-12-28T23:47:44.172Z",
+    "lastChecked": "2026-12-30T06:22:54.015Z",
     "revisionIdentifier": "ebd6893b",
-    "lastVerified": "2026-12-28T23:47:44.172Z"
+    "lastVerified": "2026-12-30T06:22:54.015Z"
   },
   "ydb-platform-ydb": {
     "name": "ydb-platform/ydb",
@@ -8606,14 +8607,14 @@
     "officialUrl": "https://github.com/erkamyaman/rust-anything",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T06:20:51.214Z",
-    "lastVerified": "2026-12-28T06:20:51.214Z",
+    "lastChecked": "2026-12-30T06:22:50.941Z",
+    "lastVerified": "2026-12-30T06:22:50.941Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-erkamyaman-rust-anything",
-    "contentHash": "62066fe04e96f64af336b0d34336ec56a0b3c8b36d036d6d21fb9bebf4559299",
+    "contentHash": "31439d0be5cc1f00456b8dccbdca05e6de2c8ecb5e55efebdbb85ab43fc675fe",
     "promotedRulesCount": 1,
-    "recentFixesCount": 26,
+    "recentFixesCount": 23,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -12247,5 +12248,39 @@
     "lastChecked": "2026-12-30T06:10:47.846Z",
     "revisionIdentifier": "22dc792e",
     "lastVerified": "2026-12-30T06:10:47.846Z"
+  },
+  "hf-dealignai-deepseek-v4.1-flash-1017-uncensored-fp8": {
+    "name": "dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8",
+    "officialUrl": "https://huggingface.co/dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-30T06:22:48.822Z",
+    "lastVerified": "2026-12-30T06:22:48.822Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-dealignai-deepseek-v4-1-flash-1017-uncensored-fp8",
+    "contentHash": "805a3a3d4c69d1bc3eabeb7e5115592fe2f93662fccf50edd004dd7cbee953ec",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "nihildigit-piko": {
+    "name": "NihilDigit/piko",
+    "officialUrl": "https://github.com/NihilDigit/piko",
+    "sourceType": "github",
+    "technology": "Kotlin",
+    "lastChecked": "2026-12-30T06:22:57.210Z",
+    "lastVerified": "2026-12-30T06:22:57.210Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-nihildigit-piko",
+    "contentHash": "aed8109d4e42d3f33d1cb40106c3d775e1997a57f482289fea493cdbfdbf929a",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 24,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

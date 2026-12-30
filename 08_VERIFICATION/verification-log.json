@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261227-5FVD",
-    "timestamp": "2026-12-27T19:11:37.369Z",
-    "repository": "freenet/freenet-core",
-    "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "2d60aef914f384bc5b706f21a6ee6299331c9786fea54ad86a271a9de8ffe007",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261227-5H0G",
-    "timestamp": "2026-12-27T19:11:38.848Z",
-    "repository": "dragonflydb/dragonfly",
-    "learningId": "learn-github-dragonflydb-dragonfly",
-    "contentHash": "a3e35597a6cbbddc7ba3345faf5466a246a30b644a2ba69e46bf7c93b9da4370",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261227-RNR4",
-    "timestamp": "2026-12-27T19:28:54.016Z",
-    "repository": "mudler/locate-anything.cpp-gguf",
-    "learningId": "learn-huggingface-mudler-locate-anything-cpp-gguf",
-    "contentHash": "a27800368a8eb00e4b93d6f677ef112ab8fabd6a43a071bfefe0ace96ab6fbc4",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261227-RP78",
-    "timestamp": "2026-12-27T19:28:55.892Z",
-    "repository": "domcyrus/rustnet",
-    "learningId": "learn-github-domcyrus-rustnet",
-    "contentHash": "703da35dfdaed1a98ac06abd3f45520a55ca2d699b6ef457a3632451ea2a58dc",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261227-CRNL",
     "timestamp": "2026-12-27T19:45:18.849Z",
     "repository": "jialinyyzz/humanizer",
@@ -7492,6 +7432,66 @@
     "contentHash": "1203d8a4cbe12ca86c9686a59aa7567e3937620105f2b08e473f3be7090e3a17",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-0BO1",
+    "timestamp": "2026-12-30T06:22:49.873Z",
+    "repository": "dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8",
+    "learningId": "learn-huggingface-dealignai-deepseek-v4-1-flash-1017-uncensored-fp8",
+    "contentHash": "805a3a3d4c69d1bc3eabeb7e5115592fe2f93662fccf50edd004dd7cbee953ec",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-0DGN",
+    "timestamp": "2026-12-30T06:22:52.199Z",
+    "repository": "erkamyaman/rust-anything",
+    "learningId": "learn-github-erkamyaman-rust-anything",
+    "contentHash": "31439d0be5cc1f00456b8dccbdca05e6de2c8ecb5e55efebdbb85ab43fc675fe",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-0IMM",
+    "timestamp": "2026-12-30T06:22:58.894Z",
+    "repository": "NihilDigit/piko",
+    "learningId": "learn-github-nihildigit-piko",
+    "contentHash": "aed8109d4e42d3f33d1cb40106c3d775e1997a57f482289fea493cdbfdbf929a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-0P5H",
+    "timestamp": "2026-12-30T06:23:07.349Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "5907fc085d0185a46309dd241a877c150f3bbae3655b356ce51eb87327278c8a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

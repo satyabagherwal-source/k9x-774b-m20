@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-28T06:21:04.766Z",
+  "timestamp": "2026-12-30T06:23:12.481Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-erkamyaman-rust-anything-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [erkamyaman-rust-anything-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-28T06:21:04.766Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-30T06:23:12.481Z`  
 > **Learning ID**: `LEARN-EVO-erkamyaman-rust-anything-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md`  
 > **Source**: github ([https://github.com/erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything))  
-> **Source Version**: `65e1d1d4`  
+> **Source Version**: `26cadcd5`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-28T06:20:51.414Z  
+> **Timestamp**: 2026-12-30T06:22:50.945Z  
 > **Learning ID**: `learn-github-erkamyaman-rust-anything`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T06:20:51.214Z  
+> **Harvest Timestamp**: 2026-12-30T06:22:50.941Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Rewrite your app in Rust, piece by piece, checked against the original at every step. Works with TypeScript, JavaScript, Python, Go, Ruby, Java, C, PHP, C#, Kotlin, PowerShell and Swift.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 18586 stars
+- **Stars / Engagement**: 18804 stars
 
 ---
 
@@ -1965,214 +1965,312 @@ pub fn is_default_this_binding(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4f066d89` (2026-12-27)
-**Commit Message**: Merge pull request #3086 from x7/fix/mime-last-soft-break
+### Incident Patch 1: `60b9b7cc` (2026-12-29)
+**Commit Message**: Merge pull request #3186 from ShuaixinHuang/fix/ts-copy-back-regexp
 
-fix(mime): drop the soft line break at the end of a quoted-printable part
+fix(ts): copy changed regular expressions back into mutated arguments
 
-**File**: `src/mime.rs` (modified, +12/-0)
+**File**: `CHANGELOG.md` (modified, +2/-0)
 ```diff
-@@ -622,6 +622,10 @@ fn decode_quoted_printable(input: &[u8]) -> Vec<u8> {
-                 i = j + 1;
-                 continue;
-             }
-+            // The line end after the last `=` belongs to the boundary that follows the part.
-+            if j == input.len() {
-+                break;
-+            }
-             if i + 2 < input.len()
-                 && let (Some(hi), Some(lo)) = (hex_val(input[i + 1]), hex_val(input[i + 2]))
-             {
-@@ -1126,6 +1130,14 @@ JVBERi0xLjQ=\r\n\
-         );
-     }
+@@ -18,6 +18,8 @@
  
-+    #[test]
-+    fn a_soft_break_before_the_boundary_is_not_text() {
-+        assert_eq!(decode_quoted_printable(b"long line="), b"long line");
-+        assert_eq!(decode_quoted_printable(b"long line= "), b"long line");
-+        assert_eq!(decode_quoted_printable(b"a=3D"), b"a=");
-+        assert_eq!(decode_quoted_printable(b"a=\r\nb=3"), b"ab=3");
-+    }
+ - `js-compat` now expands `$&` to the match passed to `jsre::get_substitution`. It used to copy text from the input even when a custom `exec` returned a different match.
+ 
++- TypeScript and JavaScript ports that change an argument in place now update nested regular expressions in the caller's objects, arrays and map values. The wrapper used to keep the old pattern even when the source or flags changed.
 +
-     #[test]
-     fn rfc2047_split_multibyte_and_latin1_decode() {
-         // UTF-8 é (0xC3 0xA9) split across two encoded words:
+ ## 6.5.0 (2026-12-29)
+ 
+ - **Security:** `app capture --save-cases` skips a request or response that holds a private key block (`-----BEGIN ... PRIVATE KEY-----`, also inside JSON or a form) or a known access key format, even when no field name gives it away. Such a key used to be saved in the local case files as plain text. Reported by @rjaysolamo.
 ```
 
----
-
-### Incident Patch 2: `39dfd515` (2026-12-27)
-**Commit Message**: Merge pull request #3085 from x7/fix/http-curl-get
-
-fix(http): put the data of curl -G in the query
-
-**File**: `src/http.rs` (modified, +48/-8)
+**File**: `docs/types.md` (modified, +11/-1)
 ```diff
-@@ -2033,6 +2033,7 @@ fn parse_curl(line: &str, repo: &Path, doc_dir: &Path) -> Option<Req> {
-     let mut data: Vec<Vec<u8>> = Vec::new();
-     let mut form_parts: Vec<FormPart> = Vec::new();
-     let mut json = false;
-+    let mut as_query = false;
-     let mut url: Option<String> = None;
-     let mut cookies: Vec<String> = Vec::new();
-     let mut i = 0;
-@@ -2118,6 +2119,7 @@ fn parse_curl(line: &str, repo: &Path, doc_dir: &Path) -> Option<Req> {
-                 let spec = next()?;
-                 form_parts.push(parse_form_part(&spec, true, &read_file_bytes)?);
-             }
-+            "-G" | "--get" => as_query = true,
-             "-A" | "--user-agent" => {
-                 headers.insert("User-Agent".to_string(), next()?);
-             }
-@@ -2188,7 +2190,32 @@ fn parse_curl(line: &str, repo: &Path, doc_dir: &Path) -> Option<Req> {
-         return None;
-     }
-     let rest = rest.split('#').next()?;
--    let (host, path) = split_authority(rest);
-+    let join = |chunks: &[Vec<u8>]| {
-+        let mut joined = Vec::new();
-+        for chunk in chunks {
-+            if !joined.is_empty() {
-+                joined.push(b'&');
-+            }
-+            joined.extend_from_slice(chunk);
-+        }
-+        joined
-+    };
-+    let (host, mut path) = split_authority(rest);
-+    // `-G` sends the data as the query of a GET.
-+    if as_query && !data.is_empty() {
-+        let query = String::from_utf8(join(&data)).ok()?;
-+        // curl refuses a URL with a space or a line break in it
-+        if query.contains(|c: char| c.is_ascii_whitespace() || c.is_ascii_control()) {
-+            return None;
-+        }
-+        let separator = match path.split_once('?') {
-+            None => "?",
-+            Some((_, "")) => "",
-+            Some(_) => "&",
-+        };
-+        path = format!("{path}{separator}{query}");
-+        data.clear();
-+    }
-     if host.contains('@') {
-         return None;
-     }
-@@ -2230,13 +2257,7 @@ fn parse_curl(line: &str, repo: &Path, doc_dir: &Path) -> Option<Req> {
+@@ -82,7 +82,17 @@ the marker `{"$regexp": {"source": "a+", "flags": "gi"}}`: in recordings (`cases
+ JSON path of `index.cjs` and on the binary wire (as JSON text, tag 8), and `index.cjs` makes a
+ `new RegExp(source, flags)` of a result. A `RegExp` inside a structured value reaches a port that
+ takes `serde_json::Value` as that marker; `js::RegExp::from_value` reads it and `to_value` writes
+-one. `lastIndex` and other own properties do not cross. A port that takes the user's pattern must
++one. `lastIndex` and other own properties do not cross.
++
++When a port changes an argument in place, `index.cjs` compares a nested `RegExp` with the old
++value at the same property, array index or `Map` key. If the source and flags match, it keeps
++the caller's instance and its `lastIndex`. Otherwise it uses the decoded pattern.
++
++A string key still matches after decoding. An object key becomes a new object, so the wrapper
++cannot find the old value by that key. Even an unchanged `RegExp` under it starts with
++`lastIndex` set to zero.
++
++A port that takes the user's pattern must
+ reproduce the original's engine on it (V8's syntax, its errors and its matching): `bridge` says so
+ for each such parameter, and a [domain](../skills/rust-anything/languages/typescript.md#declare-the-domain)
+ narrows what `record`, `fuzz` and `gate` draw for it.
+```
+
+**File**: `src/codegen.rs` (modified, +61/-5)
+```diff
+@@ -1989,7 +1989,7 @@ const fromUnits = (units) => {
+ /// object (nested objects keep their identity where the shape did not change), what it printed
+ /// goes to `process.stdout`, then the result is returned or the error thrown.
+ const EFFECTS_CJS: &str = r#"const kindOf = v => Array.isArray(v) ? 'array' : v instanceof Map ? 'map' : v instanceof Set ? 'set'
+-  : v instanceof Date ? 'date' : ArrayBuffer.isView(v) ? 'typed'
++  : v instanceof Date ? 'date' : v instanceof RegExp ? 'regexp' : ArrayBuffer.isView(v) ? 'typed'
+   : v !== null && typeof v === 'object' ? 'object' : 'value'
+ const merge = (old, fresh) => kindOf(old) !== 'value' && kindOf(old) === kindOf(fresh) && copyBack(old, fresh) ? old : fresh
+ const copyBack = (target, source) => {
+@@ -2019,6 +2019,9 @@ const copyBack = (target, source) => {
+     case 'date':
+       target.setTime(source.getTime())
+       return true
++    case 'regexp':
++      // Reuse an unchanged pattern with its caller's lastIndex. Otherwise merge takes the new one.
++      return target.source === source.source && target.flags === source.flags
+     case 'typed':
+       if (target.length !== source.length) return false
+       for (let i = 0; i < source.length; i++) target[i] = source[i]
+@@ -3558,6 +3561,54 @@ console.log(JSON.stringify(out))
          }
-         Req::from_body_bytes(raw)
-     } else if !data.is_empty() {
--        let mut joined = Vec::new();
--        for chunk in data {
--            if !joined.is_empty() {
--                joined.push(b'&');
--            }
--            joined.extend_from_slice(&chunk);
--        }
-+        let joined = join(&data);
-         if !headers
-             .keys()
-             .chain(&removed)
-@@ -4287,6 +4308,25 @@ binary = true
-         assert_eq!(request.path, "/health?full=1");
      }
  
 +    #[test]
-+    fn curl_get_moves_the_data_into_the_query() {
-+        let here = Path::new(".");
-+        for (args, method, path) in [
-+            ("-G -d a=1 -d b=2 http://localhost/x", "GET", "/x?a=1&b=2"),
-+            ("--get http://localhost/x?z=0 -d a=1", "GET", "/x?z=0&a=1"),
-+            ("-G -d a=1 'http://localhost/x?'", "GET", "/x?a=1"),
-+            ("-G -d a=1 'http://localhost/x#top'", "GET", "/x?a=1"),
-+            ("-X POST -G -d a=1 http://localhost/x", "POST", "/x?a=1"),
-+            ("-G http://localhost/x", "GET", "/x"),
-+            ("-G -d '' -d a=1 http://localhost/x", "GET", "/x?a=1"),
-+        ] {
-+            let req = parse_curl(&format!("curl {args}"), here, here).unwrap();
-+            assert_eq!((&req.method[..], &req.path[..]), (method, path), "{args}");
-+            assert!(req.body.is_none() && req.headers.is_empty(), "{args}");
-+        }
-+        assert!(parse_curl("curl -G -d 'a=b c' http://localhost/x", here, here).is_none());
++    fn the_cjs_wrapper_copies_back_changed_regexes() {
++        let m = fn_manifest(Kind::Napi, &["update"]);
++        let api =
++            parse_port("/// Port of `update`.\npub fn update(arg: &mut serde_json::Value) {\n}\n");
++        let script = [
++            "function load(require) {\n",
++            &index_cjs(&m, &api),
++            r#"
++}
++const assert = require('node:assert/strict')
++const re = (source, flags) => ({ $regexp: { source, flags } })
++load(() => ({ update: raw => {
++  const value = JSON.parse(raw)
++  value.patterns = [re('b', 'g'), re('a', 'i'), re('a', 'g'), {}, re('c', '')]
++  value.rules.$map[0][1] = re('b', 'gi')
++  value.rules.$map.reverse()
++  return JSON.stringify({ after: { 0: value }, error: null, ret: null, stdout: '' })
++} }))
++const shared = /a/g
++shared.lastIndex = 2
++const patterns = [shared, shared, shared, /old/, {}]
++const key = { id: 1 }
++const rules = new Map([['changed', shared], ['same', shared], [key, shared]])
++const arg = { patterns, rules }
++module.exports.update(arg)
++assert.equal(arg.rules, rules)
++assert.deepEqual(rules.get('changed'), /b/gi)
++assert.equal(rules.get('same'), shared)
++// Decoding creates a new object key, so the old value cannot be found by identity.
++const [decodedKey] = rules.keys()
++assert.deepEqual(decodedKey, key)
++assert.notEqual(decodedKey, key)
++assert.deepEqual(rules.get(decodedKey), /a/g)
++assert.equal(rules.get(decodedKey).lastIndex, 0)
++assert.equal(arg.patterns, patterns)
++assert.deepEqual(patterns[0], /b/g)
++assert.deepEqual(patterns[1], /a/i)
++assert.equal(patterns[2], shared)
++assert.equal(shared.lastIndex, 2)
++assert.deepEqual(patterns[3], {})
++assert.deepEqual(patterns[4], /c/)
++"#,
++        ]
++        .concat();
++        check_cjs(&script);
 +    }
 +
      #[test]
-     fn curl_localhost_hostname_is_case_insensitive() {
-         let here = Path::new(".");
+     fn the_cjs_codec_keeps_marker_shaped_data() {
+         let script = format!(
+@@ -3609,11 +3660,16 @@ assert(encode(/x/y) === '{"$regexp":{"source":"x","flags":"y"}}', 'RegExp marker
+ assert(Buffer.isBuffer(round(Buffer.from('hi'))) && round(Buffer.from('hi')).toString() === 'hi', 'Buffer skips Buffer.prototype.toJSON')
+ "#
+         );
+-        let Ok(out) = std::process::Command::new("node")
+-            .args(["-e", &script])
++        check_cjs(&script);
++    }
++
++    fn check_cjs(script: &str) {
++        let out = match std::process::Command::new("node")
++            .args(["-e", script])
+             .output()
+-        else {
+-            return;
++        {
++            Err(e) if e.kind() == std::io::ErrorKind::NotFound => return,
++            result => result.unwrap(),
+         };
+         assert!(
+             out.status.success(),
 ```
 
 ---
 
-### Incident Patch 3: `18585373` (2026-12-27)
-**Commit Message**: Merge pull request #3084 from x7/fix/http-curl-urlencode
+### Incident Patch 2: `26cadcd5` (2026-12-29)
+**Commit Message**: Merge pull request #3199 from Valltron/fix/windows-reach-paths
 
-fix(http): read curl's --data-urlencode
-
-**File**: `src/http.rs` (modified, +39/-0)
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -2079,6 +2079,23 @@ fn parse_curl(line: &str, repo: &Path, doc_dir: &Path) -> Option<Req> {
-             "-d" | "--data" | "--data-raw" | "--data-binary" | "--data-ascii" => {
-                 data.push(data_bytes(arg, next()?)?);
-             }
-+            "--data-urlencode" => {
-+                let value = next()?;
-+                // `name=text`, `name@file`, or either without a name.
-+                let at = value.find(['=', '@']);
-+                let (name, text) =
-+                    at.map_or(("", &value[..]), |at| (&value[..at], &value[at + 1..]));
-+                let text = match at.is_some_and(|at| value[at..].starts_with('@')) {
-+                    true => String::from_utf8(read_file_bytes(text)?).ok()?,
-+                    false => text.to_string(),
-+                };
-+                let encoded = percent_encode(&text).replace("%20", "+");
-+                let piece = match name {
-+                    "" => encoded,
-+                    _ => format!("{name}={encoded}"),
-+                };
-+                data.push(piece.into_bytes());
-+            }
-             "--json" => {
-                 let d = next()?;
-                 let bytes = if let Some(path) = d.strip_prefix('@') {
-@@ -4241,6 +4258,28 @@ binary = true
-         assert_eq!(request.path, "/health");
-     }
+@@ -23,6 +23,7 @@
+ - Go: the JSON wrapper sends `[]byte` and `[]uint8` arguments as lists of numbers. A port that changed the slice in place or took a `uint64` alongside it used to receive a base64 string that Rust could not decode as `Vec<i64>`. The wrapper rejects overlapping byte slice arguments before calling Rust if the port can write to either one.
  
-+    #[test]
-+    fn curl_data_urlencode_escapes_the_value_only() {
-+        let root = app::temp_dir("curl-urlencode").unwrap();
-+        std::fs::write(root.join("text.txt"), "a b\nc\n").unwrap();
-+        let body = |args: &str| {
-+            parse_curl(&format!("curl {args} http://localhost/x"), &root, &root)
-+                .and_then(|req| req.body)
-+        };
-+        // Each expected body is what curl 8 sent to a local server.
-+        for (args, sent) in [
-+            ("--data-urlencode 'q=a b&c'", "q=a+b%26c"),
-+            ("--data-urlencode '=a=b'", "a%3Db"),
-+            ("--data-urlencode 'a b'", "a+b"),
-+            ("--data-urlencode q@text.txt", "q=a+b%0Ac%0A"),
-+            ("-d a=1 --data-urlencode 'q=x y'", "a=1&q=x+y"),
-+        ] {
-+            assert_eq!(body(args).as_deref(), Some(sent), "{args}");
-+        }
-+        assert_eq!(body("--data-urlencode q@gone.txt"), None);
-+        std::fs::remove_dir_all(&root).unwrap();
+ - On Windows, `record` and `gate` now follow absolute TypeScript and JavaScript imports with a drive letter. Changing a helper loaded by `require` could leave a recording looking current if none of the recorded cases ran the helper.
++- On Windows, `record` now watches conditions in JavaScript, TypeScript and Python files so it can find inputs that trigger rare exceptions.
+ 
+ ## 6.5.0 (2026-12-29)
+ 
+```
+
+**File**: `src/reach.rs` (modified, +4/-2)
+```diff
+@@ -296,6 +296,8 @@ impl Drop for Copies {
+ }
+ 
+ fn copies(crate_dir: &Path, m: &Manifest) -> Result<Option<Copies>> {
++    // Match the paths returned by Node fileURLToPath and Python realpath on Windows.
++    use crate::walk::Canonical;
+     let units: Vec<PathBuf> = m
+         .exports
+         .iter()
+@@ -305,7 +307,7 @@ fn copies(crate_dir: &Path, m: &Manifest) -> Result<Option<Copies>> {
+         .collect::<std::collections::BTreeSet<_>>()
+         .into_iter()
+         .collect();
+-    let root = m.root.canonicalize().unwrap_or_else(|_| m.root.clone());
++    let root = m.root.canonical().unwrap_or_else(|_| m.root.clone());
+     let mut out = Copies {
+         sites: Vec::new(),
+         files: Vec::new(),
+@@ -315,7 +317,7 @@ fn copies(crate_dir: &Path, m: &Manifest) -> Result<Option<Copies>> {
+     let mut map = serde_json::Map::new();
+     let mut paths: Vec<PathBuf> = harness::imported_closure(m, units)
+         .into_iter()
+-        .map(|p| p.canonicalize().unwrap_or(p))
++        .map(|p| p.canonical().unwrap_or(p))
+         .collect();
+     paths.sort();
+     paths.dedup();
+```
+
+**File**: `tests/reach.rs` (modified, +20/-0)
+```diff
+@@ -93,6 +93,26 @@ const FEE_PORT: &str = "pub fn fee(amount: f64) -> Result<f64, String> {\n    \
+     return Err(\"TypeError: frozen amount\".to_string());\n    }\n    \
+     Ok(if amount > 10000.0 { amount * 2.0 } else { 25.0 })\n}\n";
+ 
++#[test]
++fn python_records_a_rare_exception() {
++    if common::python().is_none() {
++        return;
 +    }
++    let u = unit(
++        "reach-python-fee",
++        "fee.py",
++        "def fee(amount: int) -> int:\n    if amount > 500000 and amount % 9973 == 5:\n        raise TypeError('frozen amount')\n    return amount\n",
++    );
++    let reach = record(&u.dir, 20).reach.unwrap();
++    assert_eq!(reach.complete(), Some(true), "{:?}", reach.lines());
++    assert!(cases(&u.dir).iter().any(|c| {
++        c["from"]["source"] == "search"
++            && c["error"]
++                .as_str()
++                .is_some_and(|e| e.contains("frozen amount"))
++    }));
++}
 +
-     #[test]
-     fn curl_local_hosts_are_case_insensitive() {
-         let here = Path::new(".");
+ #[test]
+ fn a_port_without_a_rare_throw_on_one_line_fails_and_a_correct_one_passes() {
+     if !common::have("node") {
+```
+
+---
+
+### Incident Patch 3: `c34b553d` (2026-12-29)
+**Commit Message**: Fix Windows path matching when recording JS and Python branch coverage
+
+**File**: `CHANGELOG.md` (modified, +2/-0)
+```diff
+@@ -2,6 +2,8 @@
+ 
+ ## Unreleased
+ 
++- On Windows, `record` now watches conditions in JavaScript, TypeScript and Python files so it can find inputs that trigger rare exceptions.
++
+ ## 6.5.0 (2026-12-29)
+ 
+ - **Security:** `app capture --save-cases` skips a request or response that holds a private key block (`-----BEGIN ... PRIVATE KEY-----`, also inside JSON or a form) or a known access key format, even when no field name gives it away. Such a key used to be saved in the local case files as plain text. Reported by @rjaysolamo.
+```
+
+**File**: `src/reach.rs` (modified, +4/-2)
+```diff
+@@ -289,6 +289,8 @@ impl Drop for Copies {
+ }
+ 
+ fn copies(crate_dir: &Path, m: &Manifest) -> Result<Option<Copies>> {
++    // Match the paths returned by Node fileURLToPath and Python realpath on Windows.
++    use crate::walk::Canonical;
+     let units: Vec<PathBuf> = m
+         .exports
+         .iter()
+@@ -298,7 +300,7 @@ fn copies(crate_dir: &Path, m: &Manifest) -> Result<Option<Copies>> {
+         .collect::<std::collections::BTreeSet<_>>()
+         .into_iter()
+         .collect();
+-    let root = m.root.canonicalize().unwrap_or_else(|_| m.root.clone());
++    let root = m.root.canonical().unwrap_or_else(|_| m.root.clone());
+     let mut out = Copies {
+         sites: Vec::new(),
+         files: Vec::new(),
+@@ -308,7 +310,7 @@ fn copies(crate_dir: &Path, m: &Manifest) -> Result<Option<Copies>> {
+     let mut map = serde_json::Map::new();
+     let mut paths: Vec<PathBuf> = harness::imported_closure(m, units)
+         .into_iter()
+-        .map(|p| p.canonicalize().unwrap_or(p))
++        .map(|p| p.canonical().unwrap_or(p))
+         .collect();
+     paths.sort();
+     paths.dedup();
+```
+
+**File**: `tests/reach.rs` (modified, +20/-0)
+```diff
+@@ -93,6 +93,26 @@ const FEE_PORT: &str = "pub fn fee(amount: f64) -> Result<f64, String> {\n    \
+     return Err(\"TypeError: frozen amount\".to_string());\n    }\n    \
+     Ok(if amount > 10000.0 { amount * 2.0 } else { 25.0 })\n}\n";
+ 
++#[test]
++fn python_records_a_rare_exception() {
++    if common::python().is_none() {
++        return;
++    }
++    let u = unit(
++        "reach-python-fee",
++        "fee.py",
++        "def fee(amount: int) -> int:\n    if amount > 500000 and amount % 9973 == 5:\n        raise TypeError('frozen amount')\n    return amount\n",
++    );
++    let reach = record(&u.dir, 20).reach.unwrap();
++    assert_eq!(reach.complete(), Some(true), "{:?}", reach.lines());
++    assert!(cases(&u.dir).iter().any(|c| {
++        c["from"]["source"] == "search"
++            && c["error"]
++                .as_str()
++                .is_some_and(|e| e.contains("frozen amount"))
++    }));
++}
++
+ #[test]
+ fn a_port_without_a_rare_throw_on_one_line_fails_and_a_correct_one_passes() {
+     if !common::have("node") {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3086** (2026-12-27): fix(mime): drop the soft line break at the end of a quoted-printable part (@x7)
-- **PR #3085** (2026-12-27): fix(http): put the data of curl -G in the query (@x7)
-- **PR #3084** (2026-12-27): fix(http): read curl's --data-urlencode (@x7)
-- **PR #3083** (2026-12-27): fix(http): read curl flags written together, as in -sX POST (@x7)
-- **PR #3082** (2026-12-27): fix(crates): match Python libraries by the name their code imports (@x7)
-- **PR #3081** (2026-12-27): fix(java,kotlin): read dependencies named through a Gradle version catalog (@x7)
+- **PR #3199** (2026-12-29): Fix Windows path matching for JavaScript and Python branch coverage (@Valltron)
+- **PR #3198** (2026-12-29): fix(whole-app): see an Azure Functions project as a server (@x7)
+- **PR #3197** (2026-12-29): fix(whole-app): see a Quarkus app as a server (@x7)
+- **PR #3196** (2026-12-29): fix(whole-app): see a Tornado app as a server (@x7)
+- **PR #3195** (2026-12-29): fix(whole-app): see a Koa app as a server (@x7)
+- **PR #3194** (2026-12-29): fix(whole-app): see a gorilla mux router as a server (@x7)
 
 ---
 
@@ -2192,31 +2290,21 @@ fix(http): read curl's --data-urlencode
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in mime.rs
+## X. Empirical Invariant Guard in CHANGELOG.md
 
 **RULE**:
-When implementing operations in `src/mime.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in erkamyaman/rust-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in erkamyaman/rust-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4f066d89`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `60b9b7cc`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/mime.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            // The line end after the last `=` belongs to the boundary that follows the part.
-            if j == input.len() {
-                break;
-            }
-    #[test]
-    fn a_soft_break_before_the_boundary_is_not_text() {
-        assert_eq!(decode_quoted_printable(b"long line="), b"long line");
-        assert_eq!(decode_quoted_printable(b"long line= "), b"long line");
-        assert_eq!(decode_quoted_printable(b"a=3D"), b"a=");
-        assert_eq!(decode_quoted_printable(b"a=\r\nb=3"), b"ab=3");
-    }
+- TypeScript and JavaScript ports that change an argument in place now update nested regular expressions in the caller's objects, arrays and map values. The wrapper used to keep the old pattern even when the source or flags changed.
 
 ```
 
@@ -2227,7 +2315,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4f066d89` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `60b9b7cc` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
