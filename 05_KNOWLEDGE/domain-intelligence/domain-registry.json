@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T16:05:35.788Z",
+  "last_updated": "2026-12-30T16:22:05.532Z",
   "total_records": 5053,
   "domains": {
     "A": {
@@ -12401,8 +12401,8 @@
       "title": "Research & Knowledge Intelligence: prithivMLmods/Gender-Classifier-Mini Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-prithivmlmods-gender-classifier-mini-research-knowledge-intelligence-prithivm.md",
       "repository": "prithivMLmods/Gender-Classifier-Mini",
-      "content_hash": "977948cf805c7c520f67ee39e73f7d08291be9321f8f99decc481542a994ad98",
-      "created_at": "2026-12-16T15:52:24.117Z"
+      "content_hash": "7a02ceb25fb63977d9fbb3ec0ae60308f82b14743919e9560ef40f7aa4fa3f3f",
+      "created_at": "2026-12-30T16:21:25.412Z"
     },
     "domain_intelligence-technical-construction-intelligence-laurent22-joplin-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-laurent22-joplin-core-invariants",
@@ -12479,8 +12479,8 @@
       "title": "Research & Knowledge Intelligence: hf-prithivmlmods-gender-classifier-mini-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-prithivmlmods-gender-classifier-mini-learnings-research-knowledge-intelligenc.md",
       "repository": "hf-prithivmlmods-gender-classifier-mini-learnings",
-      "content_hash": "9289aaae25e437a0c79ac63d9fa3096024b49e2eb3b6ba267e277075b1a202f9",
-      "created_at": "2026-12-16T15:52:38.206Z"
+      "content_hash": "66775b94c9fa412ada35787c716306abe9f63c010fb869778ac6f0f4e7f9ca45",
+      "created_at": "2026-12-30T16:21:43.136Z"
     },
     "domain_intelligence-technical-construction-intelligence-laurent22-joplin-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-laurent22-joplin-learnings-core-invariants",
@@ -12578,8 +12578,8 @@
       "title": "Architecture Intelligence: dkhamsing/open-source-ios-apps Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dkhamsing-open-source-ios-apps-architecture-intelligence-dkhamsing-open-source-i.md",
       "repository": "dkhamsing/open-source-ios-apps",
-      "content_hash": "30d88a12cabf16ea12abdb9f90ad6a1d74fc3f889e927c25cd6281422a6b7a76",
-      "created_at": "2026-12-26T10:16:04.727Z"
+      "content_hash": "d2445dab68ad5b9f4f70356f484046e83892326f48b6c11d62bfc39d66fe6e0a",
+      "created_at": "2026-12-30T16:21:32.862Z"
     },
     "domain_intelligence-architecture-intelligence-weaviate-weaviate-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-weaviate-weaviate-core-invariants",
@@ -21313,8 +21313,8 @@
       "title": "Search & Distribution Intelligence: sharkdp/fd Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-sharkdp-fd-search-distribution-intelligence-sharkdp-fd-core-invariants.md",
       "repository": "sharkdp/fd",
-      "content_hash": "76e116d8755e36dd3dbe60fb83a41fbc5bb48cc14ef73c6d6fcaf56165723871",
-      "created_at": "2026-12-11T03:00:21.777Z"
+      "content_hash": "30480e5306da103495673877704f1047bce540269c0be3319c9f89feb90e98b1",
+      "created_at": "2026-12-30T16:21:27.712Z"
     },
     "domain_intelligence-architecture-intelligence-mikepenz-aboutlibraries-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mikepenz-aboutlibraries-core-invariants",
@@ -21340,8 +21340,8 @@
       "title": "Search & Distribution Intelligence: sharkdp-fd-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-sharkdp-fd-learnings-search-distribution-intelligence-sharkdp-fd-learnings-core-.md",
       "repository": "sharkdp-fd-learnings",
-      "content_hash": "9fa6dac4a290deb61cd4690bae2545a3423f50b019ebe1fc3a8299ecc402efee",
-      "created_at": "2026-12-11T03:00:39.781Z"
+      "content_hash": "00ac685b955b1278d9b98dd73bc92fb08c9476bd51fcb2f20b4300776e669307",
+      "created_at": "2026-12-30T16:21:41.659Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-qwen-image-2-1-turbo-uncensored-gg": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-qwen-image-2-1-turbo-uncensored-gg",
@@ -33945,8 +33945,8 @@
       "title": "Research & Knowledge Intelligence: dkhamsing-open-source-ios-apps-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dkhamsing-open-source-ios-apps-learnings-research-knowledge-intelligence-dkhamsi.md",
       "repository": "dkhamsing-open-source-ios-apps-learnings",
-      "content_hash": "b7242336fb345d45ffff528cd61a2f1b77ceb61ce9c2a52942c46dba9b8d997e",
-      "created_at": "2026-12-26T10:16:24.427Z"
+      "content_hash": "357f84ec9348a0e908a657d64ecb671927e8626efa3b9f77ea24adc1539d1a44",
+      "created_at": "2026-12-30T16:22:05.532Z"
     },
     "domain_intelligence-technical-construction-intelligence-eclipse-theia-theia-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-eclipse-theia-theia-core-invariants",
@@ -45114,8 +45114,8 @@
       "title": "Technical Construction Intelligence: kube-rs/kube Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kube-rs-kube-technical-construction-intelligence-kube-rs-kube-core-invariants.md",
       "repository": "kube-rs/kube",
-      "content_hash": "d2e4d4699b34e3b9f8bfdf8ac5b304ba472fd1de7fd97c98004d258a731351fa",
-      "created_at": "2026-12-22T09:58:07.384Z"
+      "content_hash": "a357cd5defb98e6bdb6b43a2cc3c06de367a4ba3aeb486dd0162de54981ba39e",
+      "created_at": "2026-12-30T16:21:36.376Z"
     },
     "DOM-H-01E5EB37": {
       "record_id": "DOM-H-01E5EB37",

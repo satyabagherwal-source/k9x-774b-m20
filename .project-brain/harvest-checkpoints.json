@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-30T16:05:27.471Z",
+  "last_updated": "2026-12-30T16:21:35.342Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3291,14 +3291,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dkhamsing-open-source-ios-apps",
-      "content_hash": "45f53fe42be3292f07ff10ff4491140018f42568daddaddfe319b0cc974b8075",
-      "verified_at": "2026-12-26T10:16:03.694Z",
+      "content_hash": "44292f5493d26d9a7f0141e98d8c06233b06b209de9b468f44cf7a07d04df5e7",
+      "verified_at": "2026-12-30T16:21:31.911Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T10:16:03.694Z"
+      "last_updated": "2026-12-30T16:21:31.911Z"
     },
     "moby/buildkit": {
       "repository": "moby/buildkit",
@@ -3951,14 +3951,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sharkdp-fd",
-      "content_hash": "28ee9706c2c7bc88b36be0cf7d158b172bf0dfa4df2b07382755a7bb2b9b0d93",
-      "verified_at": "2026-12-13T09:33:49.176Z",
+      "content_hash": "abe9c5ae32931aa22e3b7aad76e8f4e383df06e462834f0f604ccaf25f683021",
+      "verified_at": "2026-12-30T16:21:26.681Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T09:33:49.176Z"
+      "last_updated": "2026-12-30T16:21:26.681Z"
     },
     "maotoumao/MusicFree": {
       "repository": "maotoumao/MusicFree",
@@ -10326,14 +10326,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kube-rs-kube",
-      "content_hash": "3a9dabfea8a3a946e4c428f1f33c149a89414834dcc115f4824c2af3eeef4607",
-      "verified_at": "2026-12-22T09:58:05.564Z",
+      "content_hash": "269f00d4a5d9a36be0b56cc558aa2de6c701a399834cc7abfcfda7bf47e9e98b",
+      "verified_at": "2026-12-30T16:21:35.342Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T09:58:05.564Z"
+      "last_updated": "2026-12-30T16:21:35.342Z"
     },
     "weaviate/weaviate": {
       "repository": "weaviate/weaviate",
@@ -17136,14 +17136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-prithivmlmods-gender-classifier-mini",
-      "content_hash": "1efc6a6eeca8f78097098c3f6e3a547091cf9b3733ef2f65f831535e276cc739",
-      "verified_at": "2026-12-22T11:14:02.427Z",
+      "content_hash": "373257705327a70e17a802f196d3a204f211e6af00fc832af906c8f3f968d7c7",
+      "verified_at": "2026-12-30T16:21:24.916Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T11:14:02.427Z"
+      "last_updated": "2026-12-30T16:21:24.916Z"
     },
     "openbmb/MiniCPM-OCR-1.0": {
       "repository": "openbmb/MiniCPM-OCR-1.0",

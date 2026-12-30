@@ -22871,3 +22871,7 @@
 | `CYCLE-20261230-TDGH` | `2026-12-30T16:05:17.537Z` | `tencent/Hy-SimulMT-30B-A3B-FP8` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tencent-hy-simulmt-30b-a3b-fp8-learnings.md` | Yes (`cece38dc...`) |
 | `CYCLE-20261230-TG7E` | `2026-12-30T16:05:21.098Z` | `sharkdp/bat` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16642` | Yes (`5aa635af...`) |
 | `CYCLE-20261230-TL3Y` | `2026-12-30T16:05:27.454Z` | `expo/expo` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16643` | Yes (`bb7c52a8...`) |
+| `CYCLE-20261230-E3VM` | `2026-12-30T16:21:24.898Z` | `prithivMLmods/Gender-Classifier-Mini` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-prithivmlmods-gender-classifier-mini-learnings.md` | Yes (`37325770...`) |
+| `CYCLE-20261230-E58P` | `2026-12-30T16:21:26.665Z` | `sharkdp/fd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16644` | Yes (`abe9c5ae...`) |
+| `CYCLE-20261230-E99Z` | `2026-12-30T16:21:31.895Z` | `dkhamsing/open-source-ios-apps` | Commit diff / Patch analysis | `VERIFIED` | `Rule 3068` | Yes (`44292f54...`) |
+| `CYCLE-20261230-EBX8` | `2026-12-30T16:21:35.324Z` | `kube-rs/kube` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16645` | Yes (`269f00d4...`) |

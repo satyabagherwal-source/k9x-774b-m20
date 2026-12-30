@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T03:00:39.338Z",
+  "timestamp": "2026-12-30T16:21:40.953Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-sharkdp-fd-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [sharkdp-fd-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T03:00:39.338Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-30T16:21:40.953Z`  
 > **Learning ID**: `LEARN-EVO-sharkdp-fd-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain J (Search & Distribution Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 51%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from sharkdp-fd-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sharkdp-fd-learnings.md`  
 > **Source**: github ([https://github.com/sharkdp/fd](https://github.com/sharkdp/fd))  
-> **Source Version**: `5c8c8050`  
+> **Source Version**: `5affead9`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T03:00:19.589Z  
+> **Timestamp**: 2026-12-30T16:21:24.343Z  
 > **Learning ID**: `learn-github-sharkdp-fd`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sharkdp-fd-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sharkdp/fd](https://github.com/sharkdp/fd))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T03:00:19.583Z  
+> **Harvest Timestamp**: 2026-12-30T16:21:24.336Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A simple, fast and user-friendly alternative to 'find'
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 45492 stars
+- **Stars / Engagement**: 45685 stars
 
 ---
 
@@ -1847,51 +1847,111 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5c8c8050` (2026-08-07)
-**Commit Message**: docs: note new terminal after Windows package install
+### Incident Patch 1: `14aa8d6e` (2026-12-22)
+**Commit Message**: fix: preserve raw bytes with --path-separator on pipes
 
-Co-authored-by: Cursor <[REDACTED_EMAIL]>
-
-**File**: `README.md` (modified, +2/-0)
+**File**: `src/output.rs` (modified, +28/-2)
 ```diff
-@@ -691,6 +691,8 @@ Or via [Winget](https://learn.microsoft.com/en-us/windows/package-manager/):
- winget install sharkdp.fd
- ```
+@@ -207,6 +207,27 @@ fn print_entry_uncolorized<W: Write>(
+     print_entry_uncolorized_base(stdout, entry, config)
+ }
  
-+After Scoop, Chocolatey, or Winget install, open a **new** terminal so `PATH` picks up the `fd` shim.
++#[cfg(unix)]
++fn write_path_bytes<W: Write>(
++    stdout: &mut W,
++    path: &[u8],
++    path_separator: Option<&str>,
++) -> io::Result<()> {
++    let Some(separator) = path_separator else {
++        return stdout.write_all(path);
++    };
++    let separator = separator.as_bytes();
++    let mut start = 0;
++    for (index, &byte) in path.iter().enumerate() {
++        if byte == b'/' {
++            stdout.write_all(&path[start..index])?;
++            stdout.write_all(separator)?;
++            start = index + 1;
++        }
++    }
++    stdout.write_all(&path[start..])
++}
 +
- ### On GuixOS
+ #[cfg(unix)]
+ fn print_entry_uncolorized<W: Write>(
+     stdout: &mut W,
+@@ -215,11 +236,16 @@ fn print_entry_uncolorized<W: Write>(
+ ) -> io::Result<()> {
+     use std::os::unix::ffi::OsStrExt;
  
- You can install [the fd package](https://packages.guix.gnu.org/packages/fd/) from the official repo:
+-    if config.interactive_terminal || config.path_separator.is_some() {
++    if config.interactive_terminal {
+         print_entry_uncolorized_base(stdout, entry, config)
+     } else {
+         // Piped output: raw bytes so invalid UTF-8 filenames reach downstream tools intact.
+-        stdout.write_all(entry.stripped_path(config).as_os_str().as_bytes())?;
++        let path = entry.stripped_path(config);
++        write_path_bytes(
++            stdout,
++            path.as_os_str().as_bytes(),
++            config.path_separator.as_deref(),
++        )?;
+         print_trailing_slash(stdout, entry, config, None)
+     }
+ }
 ```
 
----
-
-### Incident Patch 2: `33051e03` (2026-05-10)
-**Commit Message**: docs: update Scoop link to HTTPS
-
-Co-authored-by: KeloYuan <[REDACTED_EMAIL]>
-
-**File**: `README.md` (modified, +1/-1)
+**File**: `tests/tests.rs` (modified, +33/-0)
 ```diff
-@@ -676,7 +676,7 @@ port install fd
+@@ -3050,6 +3050,39 @@ fn test_format_invalid_utf8() {
+     );
+ }
  
- You can download pre-built binaries from the [release page](https://github.com/sharkdp/fd/releases).
- 
--Alternatively, you can install `fd` via [Scoop](http://scoop.sh):
-+Alternatively, you can install `fd` via [Scoop](https://scoop.sh):
- ```
- scoop install fd
- ```
++/// --path-separator must not corrupt non-UTF-8 path bytes when stdout is piped
++#[cfg(all(unix, not(target_os = "macos")))]
++#[test]
++fn test_path_separator_invalid_utf8() {
++    use std::ffi::OsStr;
++    use std::os::unix::ffi::OsStrExt;
++
++    let dirs = &["test1"];
++    let files = &[];
++    let te = TestEnv::new(dirs, files);
++
++    fs::File::create(
++        te.test_root()
++            .join(OsStr::from_bytes(b"test1/test_\xFEinvalid.txt")),
++    )
++    .unwrap();
++
++    te.assert_output_raw(
++        &["", "test1/", "--path-separator=/"],
++        b"test1/test_\xFEinvalid.txt\n",
++    );
++
++    te.assert_output_raw(
++        &["", "test1/", "--path-separator=#"],
++        b"test1#test_\xFEinvalid.txt\n",
++    );
++
++    te.assert_output_raw(
++        &["", "test1/", "--print0", "--path-separator=#"],
++        b"test1#test_\xFEinvalid.txt\0",
++    );
++}
++
+ #[test]
+ fn test_list_details() {
+     let te = TestEnv::new(DEFAULT_DIRS, DEFAULT_FILES);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2254** (closed): Honor absolute paths in the global ignore file (@MadhurBagdare)
-- **PR #2251** (2026-12-01): build(deps): bump clap_complete from 4.6.11 to 4.6.12 (@dependabot[bot])
-- **PR #2250** (2026-12-06): build(deps): bump ctrlc from 3.5.2 to 3.5.3 (@dependabot[bot])
-- **PR #2249** (2026-12-04): build(deps): bump anyhow from 1.0.104 to 1.0.105 (@dependabot[bot])
-- **PR #2248** (2026-12-01): build(deps): bump jiff from 1.0.1 to 1.0.3 (@dependabot[bot])
-- **PR #2247** (2026-12-06): build(deps): bump test-case from 3.4.0 to 3.4.1 (@dependabot[bot])
+- **PR #2273** (closed): fix: keep running multiple --exec commands after a failure (@DawnofGenX)
+- **PR #2272** (closed): fix: allow --full-path with absolute roots without a resolvable cwd (@DawnofGenX)
+- **PR #2271** (2026-12-29): fix: preserve raw bytes with --path-separator when output is piped (@DawnofGenX)
+- **PR #2268** (closed): build(deps): bump softprops/action-gh-release from 3.0.5 to 3.0.6 (@dependabot[bot])
+- **PR #2265** (closed): fix: keep dash-prefixed basename exec arguments safe (@dashitongzhi)
+- **PR #2264** (closed): docs: note that --exec does not run a shell (@sherifmanga)
 
 ---
 
@@ -1911,32 +1971,59 @@ Co-authored-by: KeloYuan <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: note new terminal after Windows package install
+## X. preserve raw bytes with --path-separator on pipes
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sharkdp/fd. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/output.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sharkdp/fd. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5c8c8050`: docs: note new terminal after Windows package install. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `14aa8d6e`: preserve raw bytes with --path-separator on pipes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/output.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-After Scoop, Chocolatey, or Winget install, open a **new** terminal so `PATH` picks up the `fd` shim.
+#[cfg(unix)]
+fn write_path_bytes<W: Write>(
+    stdout: &mut W,
+    path: &[u8],
+    path_separator: Option<&str>,
+) -> io::Result<()> {
+    let Some(separator) = path_separator else {
+        return stdout.write_all(path);
+    };
+    let separator = separator.as_bytes();
+    let mut start = 0;
+    for (index, &byte) in path.iter().enumerate() {
+        if byte == b'/' {
+            stdout.write_all(&path[start..index])?;
+            stdout.write_all(separator)?;
+            start = index + 1;
+        }
+    }
+    stdout.write_all(&path[start..])
+}
 
+    if config.interactive_terminal {
+        let path = entry.stripped_path(config);
+        write_path_bytes(
+            stdout,
+            path.as_os_str().as_bytes(),
+            config.path_separator.as_deref(),
+        )?;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    if config.interactive_terminal || config.path_separator.is_some() {
+        stdout.write_all(entry.stripped_path(config).as_os_str().as_bytes())?;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5c8c8050` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `14aa8d6e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

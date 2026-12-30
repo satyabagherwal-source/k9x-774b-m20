@@ -22904,3 +22904,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-tencent-hy-simulmt-30b-a3b-fp8` | `https://huggingface.co/tencent/Hy-SimulMT-30B-A3B-FP8` | `hf-tencent` | Multi-dimensional audit evidence | 2026-12-30T16:05:17.543Z |
 | `learn-github-sharkdp-bat` | `https://github.com/sharkdp/bat` | `8e3bc87e` | Multi-dimensional audit evidence | 2026-12-30T16:05:21.105Z |
 | `learn-github-expo-expo` | `https://github.com/expo/expo` | `c28fe9e6` | Multi-dimensional audit evidence | 2026-12-30T16:05:27.461Z |
+| `learn-huggingface-prithivmlmods-gender-classifier-mini` | `https://huggingface.co/prithivMLmods/Gender-Classifier-Mini` | `hf-prithiv` | Multi-dimensional audit evidence | 2026-12-30T16:21:24.904Z |
+| `learn-github-sharkdp-fd` | `https://github.com/sharkdp/fd` | `5affead9` | Multi-dimensional audit evidence | 2026-12-30T16:21:26.670Z |
+| `learn-github-dkhamsing-open-source-ios-apps` | `https://github.com/dkhamsing/open-source-ios-apps` | `fd87d3c1` | Multi-dimensional audit evidence | 2026-12-30T16:21:31.900Z |
+| `learn-github-kube-rs-kube` | `https://github.com/kube-rs/kube` | `ea6bd87e` | Multi-dimensional audit evidence | 2026-12-30T16:21:35.330Z |

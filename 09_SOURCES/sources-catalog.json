@@ -2103,10 +2103,10 @@
     "repository": "dkhamsing/open-source-ios-apps",
     "platform": "github",
     "sourceUrl": "https://github.com/dkhamsing/open-source-ios-apps",
-    "sourceVersion": "8beb0ab5",
+    "sourceVersion": "fd87d3c1",
     "license": "CC0-1.0",
-    "contentHash": "45f53fe42be3292f07ff10ff4491140018f42568daddaddfe319b0cc974b8075",
-    "lastHarvestedAt": "2026-12-26T10:16:03.682Z",
+    "contentHash": "44292f5493d26d9a7f0141e98d8c06233b06b209de9b468f44cf7a07d04df5e7",
+    "lastHarvestedAt": "2026-12-30T16:21:31.900Z",
     "learningId": "learn-github-dkhamsing-open-source-ios-apps"
   },
   "moby-buildkit": {
@@ -2543,10 +2543,10 @@
     "repository": "sharkdp/fd",
     "platform": "github",
     "sourceUrl": "https://github.com/sharkdp/fd",
-    "sourceVersion": "d5e53849",
+    "sourceVersion": "5affead9",
     "license": "Apache-2.0",
-    "contentHash": "28ee9706c2c7bc88b36be0cf7d158b172bf0dfa4df2b07382755a7bb2b9b0d93",
-    "lastHarvestedAt": "2026-12-13T09:33:49.164Z",
+    "contentHash": "abe9c5ae32931aa22e3b7aad76e8f4e383df06e462834f0f604ccaf25f683021",
+    "lastHarvestedAt": "2026-12-30T16:21:26.670Z",
     "learningId": "learn-github-sharkdp-fd"
   },
   "maotoumao-musicfree": {
@@ -6843,10 +6843,10 @@
     "repository": "kube-rs/kube",
     "platform": "github",
     "sourceUrl": "https://github.com/kube-rs/kube",
-    "sourceVersion": "3dfbbd50",
+    "sourceVersion": "ea6bd87e",
     "license": "Apache-2.0",
-    "contentHash": "3a9dabfea8a3a946e4c428f1f33c149a89414834dcc115f4824c2af3eeef4607",
-    "lastHarvestedAt": "2026-12-22T09:58:05.552Z",
+    "contentHash": "269f00d4a5d9a36be0b56cc558aa2de6c701a399834cc7abfcfda7bf47e9e98b",
+    "lastHarvestedAt": "2026-12-30T16:21:35.330Z",
     "learningId": "learn-github-kube-rs-kube"
   },
   "weaviate-weaviate": {
@@ -11405,8 +11405,8 @@
     "sourceUrl": "https://huggingface.co/prithivMLmods/Gender-Classifier-Mini",
     "sourceVersion": "hf-prithivmlmods-gender-classifier-mini",
     "license": "Open-Source",
-    "contentHash": "1efc6a6eeca8f78097098c3f6e3a547091cf9b3733ef2f65f831535e276cc739",
-    "lastHarvestedAt": "2026-12-22T11:14:02.414Z",
+    "contentHash": "373257705327a70e17a802f196d3a204f211e6af00fc832af906c8f3f968d7c7",
+    "lastHarvestedAt": "2026-12-30T16:21:24.904Z",
     "learningId": "learn-huggingface-prithivmlmods-gender-classifier-mini"
   },
   "hf-openbmb-minicpm-ocr-1.0": {
