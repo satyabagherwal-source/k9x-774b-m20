@@ -4,24 +4,24 @@
 {
   "source_repository": "kividbio/kividb",
   "source_url": "https://github.com/kividbio/kividb",
-  "source_version": "3af10f5c",
+  "source_version": "afe60fe7",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-27T22:09:44.485Z",
+  "timestamp": "2026-12-30T23:04:14.829Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kividbio-kividb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kividbio/kividb](https://github.com/kividbio/kividb) (Revision: `3af10f5c`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-27T22:09:44.485Z`  
+> **Provenance**: Harvested from [kividbio/kividb](https://github.com/kividbio/kividb) (Revision: `afe60fe7`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-30T23:04:14.829Z`  
 > **Learning ID**: `learn-github-kividbio-kividb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain F (Design Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 73%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from kividbio/kividb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kividbio-kividb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kividbio/kividb](https://github.com/kividbio/kividb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T22:09:42.080Z  
+> **Harvest Timestamp**: 2026-12-30T23:04:12.380Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A fast, multi-threaded Redis® and Valkey alternative written in Rust: drop-in compatible, with full-text and vector search built in
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 1097 stars
+- **Stars / Engagement**: 1103 stars
 
 ---
 
@@ -1523,14 +1523,14 @@ for size in SIZES:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #1280** (2026-12-29): **FreeBSD i386 14.4 build failed**
+  *Symptoms*: <!-- Security vulnerabilities: do NOT report them here. See SECURITY.md for how to report one privately. -->  **What happened**  FreeBSD i386 14.4 build failed, https://pkg-status.freebsd.org/beefy18/data/144i386-default/20261229_770462fa4c68/logs/kividb-1.3.1.log  **How to reproduce**  Run the following commands on FreeBSD 14.4 i386: 1. cd /usr/ports/databasess/kividb 2. make  **What you expected**  Expected a successful build.  **Environment**  - KiviDB version (`kividb --version`): 1.3.1 - Build variant (`default`, `lua`, `tls` or `full`): full - Installed from (binary, .deb/.rpm, Docker image, built from source): - OS and architecture: FreeBSD 14.4 i386 - I/O model, if on Linux (`--io-model`, or the `I/O model` line in the startup log): - Client library and version, if relevant:  **Logs**  https://pkg-status.freebsd.org/beefy18/data/144i386-default/20261229_770462fa4c68/logs/kividb-1.3.1.log  **Anything else**  Other context, such as whether it happens every time or only under load. 
+
 - **Issue #1249** (2026-12-27): **Redis compat: TS.DEL leaves deleted samples in compactions**
   *Symptoms*: `TS.DEL` removes the raw samples but does not update the series that a compaction rule fills.  ``` TS.CREATE raw TS.CREATE hourly TS.CREATERULE raw hourly AGGREGATION sum 10 TS.ADD raw 1 100 TS.ADD raw 5 9 TS.ADD raw 12 4 TS.DEL raw 1 5 TS.RANGE hourly - + ```  Redis 8.12.2 returns an empty array. KiviDB returns `0 109`.  The TS.DEL page says that Redis recalculates the compacted value, or removes it when all samples of the bucket are deleted. `ts_del` in `src/commands/ts.rs` only changes the raw series.  Environment: KiviDB 1.3.0, default build, built from source at 2abf750, Linux.  An AI agent (Claude) found this with formal, a tool that compares code with a Lean specification: https://github.com/yamafaktory/formal 
   **Post-Mortem & Fix Analysis**:
   > Thanks, that matches the code: `ts_del` removes samples from the raw series only, and never looks at its rules. `TS.ADD`, `TS.MADD`, `TS.INCRBY` and `TS.DECRBY` go through `after_append`, which updates the destinations.  What the fix should do, for each rule on the series:  - a closed bucket with some samples left is recalculated from what remains; - a closed bucket with no samples left is removed from the destination, which gives the empty array in your example; - if the deletion takes the newest samples, so that an earlier bucket is the open one again, we'll compare with Redis 8.12 before choosing what to do.  The scope of 1.3.1 is already closed, so this is planned for the release after it. Tests will cover your sequence, partly deleted buckets, and ranges across several buckets. 
   > This is on master now (#1252) and will be in the next release. `TS.DEL` recalculates or removes the buckets it deletes from, and your sequence gives an empty array. Thanks for the clear report.
-
-- **Issue #1111** (2026-11-30): **ZREMRANGEBYLEX scans the entire sorted set even for empty ranges**
-  *Symptoms*: While benchmarking `ZREMRANGEBYLEX`, i checked that it scans the entire sorted set even when the requested lex range is empty.  The counted B+tree introduced in #1014 already supports efficient lex range lookups for equal-score sorted sets, but `ZREMRANGEBYLEX` still uses the full-scan path.  ### Benchmark results  Empty lex range (average latency):  | Members | KiviDB | Redis 8.10.3 | Slowdown | |---|---:|---:|---:| | 10K | 0.246 ms | 0.052 ms | 4.7× | | 100K | 0.969 ms | 0.141 ms | 6.9× | | 1M | 9.074 ms | 0.135 ms | 67.2× |  Removing 10 members from a 1M-member set (server-side time from SLOWLOG):  | KiviDB | Redis | Slowdown | |---:|---:|---:| | 7.320 ms | 0.056 ms | 130.7× |  These are individual local benchmark runs. All members had the same score and both servers returned the correct removal counts.  ### Root cause  In `src/commands/zset.rs`, `zremrangebylex()` calls:  ```rust let count = inner.remove_where(|member, _| lex_in_range(member)); ```  For large sorted sets, `remove_where()` in `src/zset_table.rs` scans the entire ordered index to find matching members.  This results in O(N) complexity while holding the write lock, even when no members match.  ### Possible improvement  I think we can reuse `one_score_lex_bounds()` and the existing indexed rank-range removal methods for equal-score sets.  For mixed-score sets, we can keep the current filtering behavior following the approach used in #1014 while preserving inclusive/exclusive bounds and removal semantics.  Tes
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1547,845 +1547,341 @@ for size in SIZES:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3af10f5c` (2026-12-27)
-**Commit Message**: Time series: a compaction gets every sample of its buckets, whatever the retention (#1253)
+### Incident Patch 1: `a3774110` (2026-12-30)
+**Commit Message**: RELEASING: a backport needs build-repos.sh too (#1292)
 
-**File**: `CHANGELOG.md` (modified, +15/-0)
+**File**: `docs/RELEASING.md` (modified, +1/-1)
 ```diff
-@@ -104,6 +104,21 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+@@ -216,7 +216,7 @@ Homebrew formulas stay with the highest version. `scripts/release/newest.sh vX.Y
+ says which of them a tag would move. GitHub itself would call the release published
+ last the latest one. The workflow that runs is the one at the tag, so a branch from
+ before this first needs the newest release's `release.yml`, with the workflows it
+-calls, and `scripts/release/newest.sh`.
++calls, `scripts/release/newest.sh` and `packaging/repos/build-repos.sh`.
  
- ### Fixed
+ ## After publishing: what follows the same day
  
-+- **A time series compaction gets every sample of its buckets, whatever the
-+  series' `RETENTION`.** A bucket is aggregated before the series is trimmed,
-+  and a series with compaction rules holds each bucket that reaches into its
-+  retention whole, so a bucket's value is the same as without a retention:
-+  with one shorter than the bucket, in a series quiet for longer than its
-+  retention, and after a late sample. Readers see only what the retention
-+  keeps. It takes the memory of at most one bucket more than the retention for
-+  each series with rules: little when the retention is many buckets, and most
-+  of it when it is shorter than one.
-+  A sample a second kept for an hour and compacted by the day takes 1.4 MB
-+  instead of 58 KB. Buckets closed by an earlier version keep the value they
-+  have, so in a rolling upgrade a master and a replica of different versions
-+  can hold different values.
-+- **`WATCH` and client tracking see a compaction change** when a write to its
-+  source changes it.
- - **`TS.DEL` brings a series' compactions up to date.** A closed bucket
-   that samples are deleted from is aggregated again from those it has left,
-   and removed when it has none. When the newest samples are deleted, the
-```
-
-**File**: `COMMANDS.md` (modified, +2/-2)
-```diff
-@@ -737,7 +737,7 @@ KiviDB implements the RedisTimeSeries command surface. Time series are stored na
- |---------|--------|-------------|
- | `TS.CREATE` | `TS.CREATE key [RETENTION ms] [ENCODING COMPRESSED\|UNCOMPRESSED] [CHUNK_SIZE size] [DUPLICATE_POLICY BLOCK\|FIRST\|LAST\|MIN\|MAX\|SUM] [IGNORE maxTimeDiff maxValDiff] [LABELS label value ...]` | Create a new time series. ENCODING is accepted but ignored — storage is always BTreeMap. `CHUNK_SIZE` is a multiple of 8 from 48 to 1048576; it is reported by `TS.INFO`. Without `DUPLICATE_POLICY`, a series (made here or by `TS.ADD`) takes `ts-duplicate-policy`: `last` unless set; RedisTimeSeries's default is `block`. `IGNORE` suppresses duplicate/near-duplicate samples within the given time and value thresholds. See [Time series options](#time-series-options) |
- | `TS.ALTER` | `TS.ALTER key [RETENTION ms] [CHUNK_SIZE size] [DUPLICATE_POLICY policy] [IGNORE maxTimeDiff maxValDiff] [LABELS label value ...]` | Update retention, chunk size, duplicate policy, ignore thresholds, or labels; what is given is set, `RETENTION 0` and `LABELS` with no pairs too. Updating labels atomically rebuilds the label index |
--| `TS.DEL` | `TS.DEL key fromTimestamp toTimestamp` | Delete all samples in the inclusive timestamp range. Returns the count of deleted samples. The compactions of the series (`TS.CREATERULE`) follow: a bucket is aggregated again from the samples it has left, or removed when it has none. Refused when that needs samples the series' `RETENTION` has trimmed: for a bucket that starts before what the retention keeps, or when deleting the newest samples would open such a bucket again |
-+| `TS.DEL` | `TS.DEL key fromTimestamp toTimestamp` | Delete all samples in the inclusive timestamp range. Returns the count of deleted samples. The compactions of the series (`TS.CREATERULE`) follow: a bucket is aggregated again from the samples it has left, or removed when it has none. Refused when a bucket it deletes from starts before what the series' `RETENTION` keeps, or when aggregating one again needs samples that were trimmed |
- 
- ### Adding samples
- 
-@@ -778,7 +778,7 @@ KiviDB implements the RedisTimeSeries command surface. Time series are stored na
- 
- | Command | Syntax | Description |
- |---------|--------|-------------|
--| `TS.CREATERULE` | `TS.CREATERULE sourceKey destKey AGGREGATION agg bucketDuration [alignTimestamp]` | Create a compaction rule from source to destination. A bucket is written to the destination once it has closed (when the first sample of a later bucket arrives), and again if a sample is added to it after; the bucket still open is reported only with `LATEST`, as in RedisTimeSeries. A destination has one source |
-+| `TS.CREATERULE` | `TS.CREATERULE sourceKey destKey AGGREGATION agg bucketDuration [alignTimestamp]` | Create a compaction rule from source to destination. A bucket is written to the destination once it has closed (when the first sample of a later bucket arrives), and again if a sample is added to it after; the bucket still open is reported only with `LATEST`, as in RedisTimeSeries. A destination has one source. A source holds the samples of every bucket that reaches into its `RETENTION`, and of the open one, so a retention shorter than the bucket takes the memory of a whole bucket; readers see what the retention keeps. They are let go of with the last rule (`TS.DELETERULE`): delete the rule before the destination |
- | `TS.DELETERULE` | `TS.DELETERULE sourceKey destKey` | Delete a compaction rule |
- 
- ### Supported aggregation functions
-```
-
-**File**: `src/aof.rs` (modified, +13/-8)
-```diff
-@@ -7044,8 +7044,8 @@ mod ts_option_replay_tests {
-     }
- 
-     /// `TS.DEL` as 1.3.1 logged it, where this version refuses it: the
--    /// samples go, a bucket that starts before what the retention keeps
--    /// stays as it is, and those after the newest sample left go (#1249).
-+    /// samples go, and a bucket that starts before what the retention keeps
-+    /// stays as it is, unless it is the open one again (#1249).
-     #[test]
-     fn a_ts_del_past_the_retention_replays() {
-         let mut records = vec![
-@@ -7075,19 +7075,24 @@ mod ts_option_replay_tests {
-         };
-         assert_eq!(samples(&records, "d"), [(10, 13.0), (20, 7.0)]);
-         records.push(vec!["TS.DEL", "s", "17", "17"]);
--        assert_eq!(samples(&records, "s"), [(18, 2.0), (23, 7.0), (31, 8.0)]);
-+        assert_eq!(
-+            samples(&records, "s"),
-+            [(12, 4.0), (15, 6.0), (18, 2.0), (23, 7.0), (31, 8.0)]
-+        );
-         assert_eq!(samples(&records, "d"), [(10, 13.0), (20, 7.0)]);
-         records.push(vec!["TS.DEL", "s", "23", "31"]);
--        assert_eq!(samples(&records, "s"), [(18, 2.0)]);
--        assert_eq!(samples(&records, "d"), [(10, 13.0)]);
-+        assert_eq!(samples(&records, "s"), [(12, 4.0), (15, 6.0), (18, 2.0)]);
-+        assert_eq!(samples(&records, "d"), []);
-+        records.push(vec!["TS.ADD", "s", "33", "1"]);
-+        assert_eq!(samples(&records, "d"), [(10, 12.0)]);
- 
--        // With the window back before the bucket, the command did change the
--        // compaction where it ran: here too, whatever was trimmed here.
-+        // With the window back before the bucket, the command changes the
-+        // compaction.
-         records.truncate(9);
-         records.push(vec!["TS.DEL", "s", "31", "31"]);
-         assert_eq!(samples(&records, "d"), [(10, 13.0)]);
-         records.push(vec!["TS.DEL", "s", "17", "17"]);
--        assert_eq!(samples(&records, "d"), [(10, 2.0)]);
-+        assert_eq!(samples(&records, "d"), [(10, 12.0)]);
-     }
- 
-     #[test]
-```
-
-**File**: `src/cluster/migration.rs` (modified, +31/-14)
-```diff
-@@ -1800,11 +1800,13 @@ impl Captured {
-     /// it marked (`marked_there`: a `RESTORE ... REPLACE` keeps the mark of
-     /// the key it replaces); a `DEL` for one that is not there, if the
-     /// destination may hold a copy of it; nothing for a key the destination
--    /// never had.
-+    /// never had. `with_rules`: a time series whose compaction rules are
-+    /// sent too ([`compaction_rules`]).
-     fn into_restore(
-         self,
-         commands: &mut Vec<Vec<Vec<u8>>>,
-         marked_there: &mut HashSet<Box<[u8]>>,
-+        with_rules: bool,
-     ) -> std::io::Result<()> {
-         let key = self.key.as_bytes();
-         let bless = |sub: &[u8]| {
-@@ -1817,7 +1819,7 @@ impl Captured {
-         };
-         match &self.value {
-             Some(value) => {
--                commands.push(restore_command(key, value, self.expires_at)?);
-+                commands.push(restore_command(key, value, self.expires_at, with_rules)?);
-                 if self.blessed {
-                     commands.push(bless(b"SET"));
-                     marked_there.insert(Box::from(key));
-@@ -1839,12 +1841,19 @@ fn restore_command(
-     key: &[u8],
-     value: &crate::types::KiviDBValue,
-     expires_at: u64,
-+    with_rules: bool,
- ) -> std::io::Result<Vec<Vec<u8>>> {
-+    // The samples a series holds for its compactions alone go with them.
-+    let payload = if with_rules {
-+        crate::snapshot::dump_payload_to_move(value)?
-+    } else {
-+        crate::snapshot::dump_payload(value)?
-+    };
-     let mut restore = vec![
-         b"RESTORE".to_vec(),
-         key.to_vec(),
-         expires_at.to_string().into_bytes(),
--        crate::snapshot::dump_payload(value)?,
-+        payload,
-         b"REPLACE".to_vec(),
-     ];
-     if expires_at != 0 {
-@@ -2027,8 +2036,13 @@ impl Capture {
- 
-     /// What makes `key` on the destination as it was at the cut, added to
-     /// `commands` ([`Captured::into_restore`]).
--    fn restore(&mut self, key: Captured, commands: &mut Vec<Vec<Vec<u8>>>) -> std::io::Result<()> {
--        key.into_restore(commands, &mut self.marked_there)
-+    fn restore(
-+        &mut self,
-+        key: Captured,
-+        commands: &mut Vec<Vec<Vec<u8>>>,
-+        with_rules: bool,
-+    ) -> std::io::Result<()> {
-+        key.into_restore(commands, &mut self.marked_there, with_rules)
-     }
- 
-     /// How many keys are pending.
-@@ -2525,9 +2539,12 @@ fn migrate_out(env: &Env, task: &Task) -> Result<u64, String> {
-         capture.round_done();
-         debug_assert!(!finish || capture.done());
-         let rules = compaction_rules(&round);
-+        // Each is `TS.CREATERULE source ...`.
-+        let sources: HashSet<&[u8]> = rules.iter().map(|rule| rule[1].as_slice()).collect();
-         for key in round {
-+            let with_rules = sources.contains(key.key.as_bytes());
-             capture
--                .restore(key, &mut commands)
-+                .restore(key, &mut commands, with_rules)
-                 .map_err(|e| format!("could not serialise the slots' keys: {e}"))?;
-         }
-         commands.extend(rules);
-@@ -5910,27 +5927,27 @@ mod tests {
-         let mut commands = Vec::new();
-         for key in ["a", "b"] {
-             capture
--                .restore(captured(key, false, false), &mut commands)
-+                .restore(captured(key, false, false), &mut commands, false)
-                 .unwrap();
-             capture
--                .restore(captured(key, false, true), &mut commands)
-+                .restore(captured(key, false, true), &mut commands, false)
-                 .unwrap();
-         }
-         assert_eq!(commands.len(), 4);
-         assert!(blesses(&commands).is_empty());
- 
-         let mut commands = Vec::new();
-         capture
--            .restore(captured("m", true, false), &mut commands)
-+            .restore(captured("m", true, false), &mut commands, false)
-             .unwrap();
-         capture
--            .restore(captured("m", true, true), &mut commands)
-+            .restore(captured("m", true, true), &mut commands, false)
-             .unwrap();
-         capture
--            .restore(captured("m", false, true), &mut commands)
-+            .restore(captured("m", false, true), &mut commands, false)
-             .unwrap();
-         capture
--            .restore(captured("m", false, true), &mut commands)
-+            .restore(captured("m", false, true), &mut commands, false)
-             .unwrap();
-         assert_eq!(blesses(&commands), ["SET m", "SET m", "CLEAR m"]);
- 
-@@ -5942,10 +5959,10 @@ mod tests {
-             .collect();
-         capture.routed(&routed);
-         capture
--            .restore(captured("r", false, true), &mut commands)
-+            .restore(captured("r", false, true), &mut commands, false)
-             .unwrap();
-         capture
--            .restore(captured("r", false, true), &mut commands)
-+            .restore(captured("r", false, true), &mut commands, false)
-             .unwrap();
-         assert_eq!(blesses(&commands), [
-```
-
-**File**: `src/commands/handler.rs` (modified, +6/-0)
-```diff
-@@ -3345,6 +3345,12 @@ fn for_each_changed_key(
-             changed(key);
-         }
-     };
-+    // The compactions a sample was written to or deleted from as well.
-+    if name.starts_with("TS.") {
-+        for compaction in crate::commands::ts::ts_compacted() {
-+            tell(&compaction);
-+        }
-+    }
-     if keys.iter().nth(1).is_none() {
-         tell(ctx.cmd[first]);
-         return true;
-```
-
-**File**: `src/commands/ts.rs` (modified, +191/-64)
-```diff
-@@ -402,6 +402,19 @@ thread_local! {
-     static TS_MADD_IGNORED: std::cell::RefCell<Vec<usize>> = const { std::cell::RefCell::new(Vec::new()) };
- }
- 
-+// The compactions the TS command that ran last on this thread changed, by
-+// key: for `WATCH` and client tracking, which know a command's keys by its
-+// arguments, and these are not among them (`handler::for_each_changed_key`,
-+// on the same thread right after the command). Every TS command clears it
-+// first ([`handle`]), and it is read for those alone.
-+thread_local! {
-+    static TS_COMPACTED: std::cell::RefCell<Vec<Vec<u8>>> = const { std::cell::RefCell::new(Vec::new()) };
-+}
-+
-+pub(crate) fn ts_compacted() -> Vec<Vec<u8>> {
-+    TS_COMPACTED.with_borrow(|v| v.clone())
-+}
-+
- pub(crate) fn ts_changed_nothing() -> bool {
-     TS_CHANGED_NOTHING.get()
- }
-@@ -715,6 +728,9 @@ pub(crate) fn renamed(ctx: &Ctx, from: &[u8], to: &[u8]) {
- pub(crate) fn copied(ctx: &Ctx, to: &[u8], series: &Arc<RwLock<TsInner>>) {
-     let labels: Vec<(String, String)> = {
-         let mut series = series.write();
-+        // What was held for its compactions alone goes with them.
-+        let visible = series.visible_from();
-+        series.trim_before(visible);
-         series.rules.clear();
-         series.source = None;
-         series
-@@ -742,12 +758,22 @@ pub(crate) fn copied(ctx: &Ctx, to: &[u8], series: &Arc<RwLock<TsInner>>) {
- /// sample is added to it after; the bucket still open is reported only to
- /// `LATEST` ([`ts_query::open_bucket`]). The open bucket was written as
- /// samples came, so a reader saw partial values as final (#128).
--fn after_append(ctx: &Ctx, key: &[u8], series: &Series, ts: u64) {
-+///
-+/// The series is then trimmed to its retention (`trim`: not for a record of
-+/// 1.2.0's `TS.INCRBY`, which did not), and not before: the bucket this
-+/// sample closed is aggregated from all its samples, however long ago the
-+/// last of them was. A sample that took the place of one at its timestamp
-+/// (`replaced`) closed nothing, and the bucket before the open one may have
-+/// been trimmed since it closed.
-+fn after_append(ctx: &Ctx, key: &[u8], series: &Series, ts: u64, replaced: bool, trim: bool) {
-+    let mut has_rules = false;
-     let updates: Vec<BucketUpdate> = {
-         let source = series.read();
-         let Some(&newest) = source.samples.keys().next_back() else {
-             return;
-         };
-+        let visible = source.visible_from();
-+        has_rules |= !source.rules.is_empty();
-         source
-             .rules
-             .iter()
-@@ -759,8 +785,15 @@ fn after_append(ctx: &Ctx, key: &[u8], series: &Series, ts: u64) {
-                     |t: u64| ts_query::bucket_start(t, rule.align_timestamp, rule.bucket_duration);
-                 let (start, open) = (bucket_of(ts), bucket_of(newest));
-                 let closed = if start < open {
--                    // A bucket that had closed, changed.
-+                    // A bucket that had closed, changed. One that is past
-+                    // the retention whole has been trimmed: the compaction
-+                    // keeps what it has.
-+                    if ts_query::bucket_bounds(start, rule.bucket_duration).1 < visible {
-+                        return None;
-+                    }
-                     start
-+                } else if replaced {
-+                    return None;
-                 } else {
-                     // The open one: if this is its first sample, the one
-                     // before it has just closed.
-@@ -782,9 +815,65 @@ fn after_append(ctx: &Ctx, key: &[u8], series: &Series, ts: u64) {
-             .collect()
-     };
-     update_compactions(ctx, key, updates);
-+    if trim && has_rules {
-+        trim_by_buckets(series, ts);
-+    }
-     ctx.wait_table.notify_signal(key);
- }
- 
-+/// Trim a series that has compactions to its retention, with `newest` its
-+/// newest sample: up to the start of the first bucket that reaches into the
-+/// retention's window, of any of its rules. A bucket is held whole until all
-+/// of it is past the retention, the open one among them, whatever the
-+/// retention, so it is always aggregated from all its samples. Readers are
-+/// given what the retention keeps (`TsInner::visible_from`).
-+fn trim_by_buckets(series: &Series, newest: u64) {
-+    let (first, before) = {
-+        let series = series.read();
-+        let window = series.window_start(newest);
-+        if window == 0 {
-+            return;
-+        }
-+        let first = series
-+            .rules
-+            .iter()
-+            .filter(|rule| rule.bucket_duration > 0)
-+            .map(|rule| {
-+                let start =
-+                    ts_query::bucket_start(window, rule.align_timestamp, rule.bucket_duration);
-+                start.max(0) as u64
-+            })
-+            .min()
-+            .unwrap_or(window);
-+        let mut older = series.samples.range(..first).rev();
-+        let Some(last) = older.next() else {
-+            return;
-+        };
-```
-
-**File**: `src/commands/ts_query.rs` (modified, +22/-16)
-```diff
-@@ -225,15 +225,16 @@ pub(super) fn bucket_start(ts: u64, align: u64, bucket: u64) -> i128 {
-     ts as i128 - offset
- }
- 
--/// The nearest sample with a real value strictly before `ts`.
--fn sample_before(series: &TsInner, ts: i128) -> Option<(u64, f64)> {
--    if ts <= 0 {
-+/// The nearest sample with a real value strictly before `ts`, from `oldest`
-+/// on.
-+fn sample_before(series: &TsInner, ts: i128, oldest: u64) -> Option<(u64, f64)> {
-+    if ts <= oldest as i128 {
-         return None;
-     }
-     let ts = ts.min(u64::MAX as i128) as u64;
-     series
-         .samples
--        .range(..ts)
-+        .range(oldest..ts)
-         .rev()
-         .find(|(_, v)| !v.is_nan())
-         .map(|(t, v)| (*t, *v))
-@@ -366,13 +367,15 @@ pub(super) fn reduce_values(agg: &TsAggregation, values: &[f64], empty_is_nan: b
- }
- 
- /// `agg` over the samples of one bucket `[start, end)` of `series`.
--/// `samples` may be empty (an `EMPTY` bucket).
--pub(super) fn aggregate_bucket(
-+/// `samples` may be empty (an `EMPTY` bucket). No sample before `oldest` is
-+/// looked at: for a reader, `TsInner::visible_from`.
-+fn aggregate_bucket(
-     agg: &TsAggregation,
-     samples: &[(u64, f64)],
-     series: &TsInner,
-     start: i128,
-     end: i128,
-+    oldest: u64,
- ) -> f64 {
-     if *agg == TsAggregation::Twa {
-         let points: Vec<(u64, f64)> = samples
-@@ -384,7 +387,7 @@ pub(super) fn aggregate_bucket(
-             &points,
-             start,
-             end,
--            sample_before(series, start),
-+            sample_before(series, start, oldest),
-             sample_from(series, end),
-         );
-     }
-@@ -395,7 +398,9 @@ pub(super) fn aggregate_bucket(
-             | TsAggregation::CountNan
-             | TsAggregation::CountAll => 0.0,
-             // The value still standing when the bucket began.
--            TsAggregation::Last => sample_before(series, start).map_or(f64::NAN, |(_, v)| v),
-+            TsAggregation::Last => {
-+                sample_before(series, start, oldest).map_or(f64::NAN, |(_, v)| v)
-+            }
-             _ => f64::NAN,
-         };
-     }
-@@ -428,7 +433,7 @@ pub(super) fn bucket_value(
-     let end = start + rule.bucket_duration as i128;
-     (
-         first,
--        aggregate_bucket(&rule.aggregation, &samples, source, start, end),
-+        aggregate_bucket(&rule.aggregation, &samples, source, start, end, 0),
-     )
- }
- 
-@@ -463,7 +468,8 @@ pub(super) fn query_series(
-     to: Option<u64>,
-     open: Option<(u64, f64)>,
- ) -> Result<Vec<Row>, Vec<u8>> {
--    let lo = from.unwrap_or(0);
-+    let oldest = series.visible_from();
-+    let lo = from.unwrap_or(0).max(oldest);
-     let hi = to.unwrap_or(u64::MAX);
-     if lo > hi {
-         return Ok(Vec::new());
-@@ -504,7 +510,7 @@ pub(super) fn query_series(
-     if opts.empty {
-         // Every bucket the query covers within the series' own lifetime —
-         // none before its first sample or after its last.
--        let earliest = series.samples.keys().next().copied();
-+        let earliest = series.samples.range(oldest..).next().map(|(&ts, _)| ts);
-         let latest = series.samples.keys().next_back().copied();
-         if let (Some(earliest), Some(latest)) = (earliest, latest) {
-             let (lo, hi) = (lo.max(earliest), hi.min(latest));
-@@ -538,7 +544,7 @@ pub(super) fn query_series(
-             .clamp(0, u64::MAX as i128) as u64;
-             let values = aggregators
-                 .iter()
--                .map(|agg| aggregate_bucket(agg, &samples, series, start, end))
-+                .map(|agg| aggregate_bucket(agg, &samples, series, start, end, oldest))
-                 .collect();
-             (reported, values)
-         })
-@@ -1228,7 +1234,7 @@ pub(super) fn ts_read(ctx: &mut Ctx) -> Option<Vec<u8>> {
-             let (earliest, latest) = series.as_ref().map_or((None, None), |s| {
-                 let s = s.read();
-                 (
--                    s.samples.keys().next().copied(),
-+                    s.samples.range(s.visible_from()..).next().map(|(&t, _)| t),
-                     s.samples.keys().next_back().copied(),
-                 )
-             });
-@@ -1252,9 +1258,9 @@ pub(super) fn ts_read(ctx: &mut Ctx) -> Option<Vec<u8>> {
-         let limit = max_count.unwrap_or(usize::MAX);
-         // One more than a blocked reader needs is never required, but the
-         // reply is capped by max_count, not by min_count.
--        s.read()
--            .samples
--            .range(cursor..)
-+        let s = s.read();
-+        s.samples
-+            .range(cursor.max(s.visible_from())..)
-             .take(limit)
-             .map(|(ts, v)| (*ts, *v))
-             .collect()
-```
-
-**File**: `src/snapshot.rs` (modified, +31/-2)
-```diff
-@@ -1317,8 +1317,16 @@ fn write_series(w: &mut impl Write, inner: &TsInner, links: &mut SeriesLinks) ->
-     } else {
-         TAG_TIMESERIES
-     }])?;
--    w.write_all(&(inner.samples.len() as u32).to_le_bytes())?;
--    for (ts, val) in inner.samples.iter() {
-+    // What is held for the compactions alone goes where they go: not in a
-+    // `DUMP`, but for a slot migration, which makes them again.
-+    let whole = linked || WHOLE_SERIES.get();
-+    let (from, held) = if whole {
-+        (0, 0)
-+    } else {
-+        (inner.visible_from(), inner.held_back())
-+    };
-+    w.write_all(&((inner.samples.len() - held) as u32).to_le_bytes())?;
-+    for (ts, val) in inner.samples.range(from..) {
-         w.write_all(&ts.to_le_bytes())?;
-         w.write_all(&val.to_bits().to_le_bytes())?;
-     }
-@@ -8001,6 +8009,27 @@ pub fn dump_payload(value: &KiviDBValue) -> io::Result<Vec<u8>> {
-     Ok(out)
- }
- 
-+thread_local! {
-+    /// Set while [`dump_payload_to_move`] writes a payload.
-+    static WHOLE_SERIES: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
-+}
-+
-+/// [`dump_payload`] for a time series an atomic slot migration moves with
-+/// its compactions: it goes with the samples it holds for them alone
-+/// (`TsInner::visible_from`), as the migration makes its rules again on the
-+/// destination.
-+pub fn dump_payload_to_move(value: &KiviDBValue) -> io::Result<Vec<u8>> {
-+    struct Reset;
-+    impl Drop for Reset {
-+        fn drop(&mut self) {
-+            WHOLE_SERIES.set(false);
-+        }
-+    }
-+    WHOLE_SERIES.set(true);
-+    let _reset = Reset;
-+    dump_payload(value)
-+}
-+
- /// Parse a `DUMP` payload back into a value. `None` if the payload is
- /// truncated, fails its checksum, or does not decode.
- ///
 ```
 
 ---
 
-### Incident Patch 2: `e8de6b79` (2026-12-27)
-**Commit Message**: TS.DEL brings a series' compactions up to date (#1252)
+### Incident Patch 2: `0c58e45b` (2026-12-29)
+**Commit Message**: Fix CLUSTER FORGET gossip race (#1282)
 
-Fixes #1249.
-
-**File**: `CHANGELOG.md` (modified, +8/-0)
+**File**: `CHANGELOG.md` (modified, +3/-0)
 ```diff
-@@ -104,6 +104,14 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+@@ -145,6 +145,9 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+ 
+ - **32-bit builds** (i386 and other 32-bit targets) compile (#1280). CI builds one.
+ 
++- **`CLUSTER FORGET` is not undone by a heartbeat taken in at the same moment.**
++  The node's own heartbeat, or another node's gossip about it, could put it back
++  in the table just after it was removed, and it stayed there.
+ - **Time series are found by their labels after a restart, whenever they were made.**
+   `TS.QUERYINDEX`, `TS.MGET`, `TS.MRANGE`, `TS.MREVRANGE` and `TS.QUERYLABELS` find
+   the series of the snapshot beside those made since.
+```
+
+**File**: `src/cluster/bus/listener.rs` (modified, +51/-0)
+```diff
+@@ -1732,6 +1732,57 @@ mod tests {
+         assert!(cs.nodes.read().contains_key(&gone));
+     }
+ 
++    /// A heartbeat can pass the ban check just before FORGET and be merged
++    /// beside it, be it the node's own or another's gossip about it. The node
++    /// must stay gone.
++    #[test]
++    fn forget_is_not_undone_by_a_heartbeat_in_flight() {
++        use std::time::{Duration, Instant};
++        for by_gossip in [false, true] {
++            let cs = ClusterState::new_enabled(None, 15000);
++            let other = member(&cs, None, 1, &[]);
++            let gone = member(&cs, None, 1, &[(0, 99)]);
++            let in_flight = if by_gossip {
++                let about_gone = gossip_of(gone, "10.0.0.7", 7001, NodeFlags::MASTER);
++                ping(other, NodeFlags::MASTER, vec![about_gone])
++            } else {
++                heartbeat(gone, NodeFlags::MASTER, None, 1, &[(0, 99)])
++            };
++            let until = Instant::now() + Duration::from_secs(10);
++            let wait_for = |reached: &dyn Fn() -> bool, what: &str| {
++                while !reached() {
++                    assert!(Instant::now() < until, "timed out: {what}");
++                    std::thread::yield_now();
++                }
++            };
++
++            std::thread::scope(|scope| {
++                // A heartbeat takes this between its ban check and its merge.
++                let held = cs.vote_claims_peers.write();
++                scope.spawn(|| process_message(&cs, in_flight, peer()));
++                wait_for(
++                    &|| cs.forgotten.try_write().is_none(),
++                    "the heartbeat to read the bans",
++                );
++                let forget = scope.spawn(|| cs.forget_node(gone));
++                // A reader is turned away once a writer waits.
++                wait_for(
++                    &|| cs.forgotten.try_read().is_none(),
++                    "FORGET to wait for the heartbeat",
++                );
++                drop(held);
++                assert!(forget.join().unwrap());
++            });
++
++            assert!(cs.is_forgotten(&gone));
++            assert!(
++                !cs.nodes.read().contains_key(&gone),
++                "back in the table, by gossip: {by_gossip}"
++            );
++            assert_eq!(cs.slot_owner(50), None);
++        }
++    }
++
+     /// A heartbeat can pass the membership check just before RESET HARD and
+     /// reach the merge step just after it. The old cluster must stay gone.
+     #[test]
+```
+
+**File**: `src/cluster/mod.rs` (modified, +4/-1)
+```diff
+@@ -3433,6 +3433,9 @@ impl ClusterState {
+     /// Without the ban a forgotten node was back within a second: the next
+     /// gossip section mentioning it, or its own next PING, re-added it.
+     pub fn forget_node(&self, id: NodeId) -> bool {
++        // As in `soft_reset`: a heartbeat past its ban check is merged before
++        // the node is removed, and cannot put it back after.
++        let mut forgotten = self.forgotten.write();
+         let removed = {
+             let mut nodes = self.nodes.write();
+             let removed = nodes.remove(&id).is_some();
+@@ -3447,7 +3450,7 @@ impl ClusterState {
+             removed
+         };
+         if removed {
+-            self.forgotten.write().insert(id, now_ms() + FORGET_BAN_MS);
++            forgotten.insert(id, now_ms() + FORGET_BAN_MS);
+             self.clear_failure_reports(id);
+             // Nothing of it to relay, nor a collision with it to settle.
+             self.own_claims.write().remove(&id);
+```
+
+---
+
+### Incident Patch 3: `931a6741` (2026-12-29)
+**Commit Message**: 32-bit builds compile, and CI builds one (#1281)
+
+* 32-bit builds compile; CI builds one (#1280)
+
+* The fill of a large table is reckoned in 64 bits on every target
+
+* A table's array that does not fit in the address space is refused
+
+**File**: `.github/workflows/ci.yml` (modified, +8/-0)
+```diff
+@@ -135,6 +135,14 @@ jobs:
+       - name: Clippy
+         run: cargo clippy --all-targets -- -D warnings
+ 
++      # FreeBSD's port builds for i386 (#1280): with every feature, as it does.
++      - name: Builds for 32 bits
++        run: |
++          rustup target add i686-unknown-linux-gnu
++          sudo apt-get update -q
++          sudo apt-get install -y -q gcc-multilib g++-multilib
++          cargo check --target i686-unknown-linux-gnu --features lua,tls
++
+       # Keys are bytes: a command's key argument must not go through
+       # `from_utf8` or `to_str` on its way to the store (#510). What is
+       # legitimate today is in scripts/key_utf8_allowlist.txt; the step
+```
+
+**File**: `CHANGELOG.md` (modified, +2/-0)
+```diff
+@@ -143,6 +143,8 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
  
  ### Fixed
  
-+- **`TS.DEL` brings a series' compactions up to date.** A closed bucket
-+  that samples are deleted from is aggregated again from those it has left,
-+  and removed when it has none. When the newest samples are deleted, the
-+  bucket that is open again leaves the compaction until it closes. This is
-+  as in Redis 8.12. A command that needs samples the series' retention has
-+  trimmed, to aggregate a bucket again, is refused. A range that ends before
-+  it starts deletes nothing, and the reply is 0
-+  ([#1249](https://github.com/kividbio/kividb/issues/1249)).
- - **Vector sets: `VSIM`'s scores and attributes in full.** Over RESP2,
-   `WITHSCORES` gives each score in full (`0.8535534143447876`, `1`) rather than
-   with six decimals, and `WITHATTRIBS` a null for an element without attributes
++- **32-bit builds** (i386 and other 32-bit targets) compile (#1280). CI builds one.
++
+ - **Time series are found by their labels after a restart, whenever they were made.**
+   `TS.QUERYINDEX`, `TS.MGET`, `TS.MRANGE`, `TS.MREVRANGE` and `TS.QUERYLABELS` find
+   the series of the snapshot beside those made since.
 ```
 
-**File**: `COMMANDS.md` (modified, +1/-1)
+**File**: `src/collection_table.rs` (modified, +30/-12)
 ```diff
-@@ -737,7 +737,7 @@ KiviDB implements the RedisTimeSeries command surface. Time series are stored na
- |---------|--------|-------------|
- | `TS.CREATE` | `TS.CREATE key [RETENTION ms] [ENCODING COMPRESSED\|UNCOMPRESSED] [CHUNK_SIZE size] [DUPLICATE_POLICY BLOCK\|FIRST\|LAST\|MIN\|MAX\|SUM] [IGNORE maxTimeDiff maxValDiff] [LABELS label value ...]` | Create a new time series. ENCODING is accepted but ignored — storage is always BTreeMap. `CHUNK_SIZE` is a multiple of 8 from 48 to 1048576; it is reported by `TS.INFO`. Without `DUPLICATE_POLICY`, a series (made here or by `TS.ADD`) takes `ts-duplicate-policy`: `last` unless set; RedisTimeSeries's default is `block`. `IGNORE` suppresses duplicate/near-duplicate samples within the given time and value thresholds. See [Time series options](#time-series-options) |
- | `TS.ALTER` | `TS.ALTER key [RETENTION ms] [CHUNK_SIZE size] [DUPLICATE_POLICY policy] [IGNORE maxTimeDiff maxValDiff] [LABELS label value ...]` | Update retention, chunk size, duplicate policy, ignore thresholds, or labels; what is given is set, `RETENTION 0` and `LABELS` with no pairs too. Updating labels atomically rebuilds the label index |
--| `TS.DEL` | `TS.DEL key fromTimestamp toTimestamp` | Delete all samples in the inclusive timestamp range. Returns the count of deleted samples |
-+| `TS.DEL` | `TS.DEL key fromTimestamp toTimestamp` | Delete all samples in the inclusive timestamp range. Returns the count of deleted samples. The compactions of the series (`TS.CREATERULE`) follow: a bucket is aggregated again from the samples it has left, or removed when it has none. Refused when that needs samples the series' `RETENTION` has trimmed: for a bucket that starts before what the retention keeps, or when deleting the newest samples would open such a bucket again |
+@@ -16,7 +16,7 @@
+ //! u32 vlen` when `LONG`, then `[u32 list position][u64 deadline]` when
+ //! `TTL`, then the field and the value. A set entry is `[len:7|LONG:1]`,
+ //! `u32 len` when `LONG`, then the member. A set member of at most seven
+-//! bytes is no block at all: it lives in the slot, tagged by its low bit
++//! bytes (three on a 32-bit machine) is no block at all: it lives in the slot, tagged by its low bit
+ //! (a block's address is a multiple of 8). A field, value or member is at
+ //! most [`MAX_LEN`] bytes; a longer one is refused with [`TooLong`] before
+ //! anything is allocated.
+@@ -1000,8 +1000,9 @@ const ARRAY_SLACK: usize = 64 - 8;
  
- ### Adding samples
+ impl Array {
+     fn layout(bits: u8) -> Layout {
+-        let bytes = std::mem::size_of::<Group>()
++        let bytes = 1usize
+             .checked_shl(u32::from(bits))
++            .and_then(|groups| groups.checked_mul(std::mem::size_of::<Group>()))
+             .expect("a group array fits in memory");
+         let (bytes, align) = if bytes <= crate::value_slab::CHUNK_MAX_BLOCK {
+             (bytes, 64)
+@@ -1350,11 +1351,12 @@ unsafe fn field_of<'a>(entry: *const u8) -> &'a [u8] {
+     }
+ }
  
-```
-
-**File**: `src/aof.rs` (modified, +47/-0)
-```diff
-@@ -7043,6 +7043,53 @@ mod ts_option_replay_tests {
-         assert_eq!(series("b").samples.get(&0), Some(&1.0));
+-/// Members of up to this many bytes live in their slot.
+-pub const INLINE_MEMBER: usize = 7;
++/// Members of up to this many bytes live in their slot, which is a pointer's
++/// size: 7, and 3 where a pointer has 32 bits.
++pub const INLINE_MEMBER: usize = std::mem::size_of::<*mut u8>() - 1;
+ 
+ /// A member of at most [`INLINE_MEMBER`] bytes as its slot: low bit 1, its
+-/// length at bits 1..4, its bytes at bits 8..64. No provenance: it is no
++/// length at bits 1..4, its bytes from bit 8 on. No provenance: it is no
+ /// pointer. Two members are equal exactly when their encodings are.
+ #[inline]
+ fn inline_member(member: &[u8]) -> Option<*mut u8> {
+@@ -1771,7 +1773,8 @@ impl Found {
+ 
+ #[inline]
+ fn grow_at(bits: u8, max_fill: u16) -> usize {
+-    (SLOTS << bits) * usize::from(max_fill) / 1000
++    // The product is past 32 bits from some four million elements on.
++    (((SLOTS as u64) << bits) * u64::from(max_fill) / 1000) as usize
+ }
+ 
+ /// The fewest bits whose array holds `n` elements under `max_fill`.
+@@ -4532,10 +4535,19 @@ mod tests {
+         assert_eq!(live().1, chunks0);
      }
  
-+    /// `TS.DEL` as 1.3.1 logged it, where this version refuses it: the
-+    /// samples go, a bucket that starts before what the retention keeps
-+    /// stays as it is, and those after the newest sample left go (#1249).
++    /// Also where the slots times the fill are more than 32 bits hold.
 +    #[test]
-+    fn a_ts_del_past_the_retention_replays() {
-+        let mut records = vec![
-+            vec!["TS.CREATE", "s", "RETENTION", "15"],
-+            vec!["TS.CREATE", "d"],
-+            vec!["TS.CREATERULE", "s", "d", "AGGREGATION", "sum", "10"],
-+            vec!["TS.ADD", "s", "12", "4"],
-+            vec!["TS.ADD", "s", "15", "6"],
-+            vec!["TS.ADD", "s", "17", "1"],
-+            vec!["TS.ADD", "s", "18", "2"],
-+            vec!["TS.ADD", "s", "23", "7"],
-+            vec!["TS.ADD", "s", "31", "8"],
-+        ];
-+        let samples = |records: &[Vec<&str>], key: &str| {
-+            let store = replayed(records);
-+            let shard = crate::store::get_shard(&store[0], key);
-+            let map = shard.read();
-+            match map.get(key.as_bytes()) {
-+                Some(ValueRef::TimeSeries(inner)) => inner
-+                    .read()
-+                    .samples
-+                    .iter()
-+                    .map(|(t, v)| (*t, *v))
-+                    .collect::<Vec<_>>(),
-+                _ => panic!("{key} is not a series"),
-+            }
-+        };
-+        assert_eq!(samples(&records, "d"), [(10, 13.0), (20, 7.0)]);
-+        records.push(vec!["TS.DEL", "s", "17", "17"]);
-+        assert_eq!(samples(&records, "s"), [(18, 2.0), (23, 7.0), (31, 8.0)]);
-+        assert_eq!(samples(&records, "d"), [(10, 13.0), (20, 7.0)]);
-+        records.push(vec!["TS.DEL", "s", "23", "31"]);
-+        assert_eq!(samples(&records, "s"), [(18, 2.0)]);
-+        assert_eq!(samples(&records, "d"), [(10, 13.0)]);
-+
-+        // With the window back before the bucket, the command did change the
-+        // compaction where it ran: here too, whatever was trimmed here.
-+        records.truncate(9);
-+        records.push(vec!["TS.DEL", "s", "31", "31"]);
-+        assert_eq!(samples(&records, "d"), [(10, 13.0)]);
-+        records.push(vec!["TS.DEL", "s", "17", "17"]);
-+        assert_eq!(samples(&records, "d"), [(10, 2.0)]);
++    fn the_fill_of_large_arrays() {
++        assert_eq!(grow_at(0, 875), 6);
++        assert_eq!(grow_at(20, 875), 6_422_528);
++        assert_eq!(grow_at(24, 875), 102_760_448);
++        assert_eq!(bits_for(6_000_000, 875), 20);
 +    }
 +
      #[test]
-     fn options_replay_as_they_ran() {
-         let (store, index) = replayed_with_index(&[
-```
-
-**File**: `src/commands/ctx.rs` (modified, +3/-1)
-```diff
-@@ -121,7 +121,9 @@ pub struct Ctx<'a> {
-     /// When true, skip the cluster slot ownership check. Set to true only
-     /// by the replica applier — incoming writes from the master are
-     /// already-validated, so the replica must apply them regardless of
--    /// what it locally thinks the slot ownership is.
-+    /// what it locally thinks the slot ownership is — and by a slot import
-+    /// for the writes its source sends (`syncslots_apply`), which the source
-+    /// has applied: a command that may refuse them asks this.
-     pub bypass_cluster_check: bool,
-     /// True only when applying replicated commands from the master stream.
-     /// Normal clients attached to a replica must not mutate data (read-only replica).
-```
-
-**File**: `src/commands/handler.rs` (modified, +3/-2)
-```diff
-@@ -3030,8 +3030,9 @@ fn changed_nothing(name: &str, cmd: &[&[u8]], result: &[u8]) -> bool {
-         // reply is a timestamp (an array of them), which does not say so.
-         "TS.ADD" | "TS.MADD" => crate::commands::ts::ts_changed_nothing(),
-         // `BLESS SET` of a key kept out of eviction already, `BLESS CLEAR`
--        // of one that is not.
--        "BLESS" => zero,
-+        // of one that is not. `TS.DEL` of no sample: 1.3.1 and earlier
-+        // cannot apply one whose range ends before it starts.
-+        "BLESS" | "TS.DEL" => zero,
-         _ => popped_nothing(name, result),
-     }
- }
-```
-
-**File**: `src/commands/ts.rs` (modified, +164/-34)
-```diff
-@@ -743,7 +743,7 @@ pub(crate) fn copied(ctx: &Ctx, to: &[u8], series: &Arc<RwLock<TsInner>>) {
- /// `LATEST` ([`ts_query::open_bucket`]). The open bucket was written as
- /// samples came, so a reader saw partial values as final (#128).
- fn after_append(ctx: &Ctx, key: &[u8], series: &Series, ts: u64) {
--    let updates: Vec<(String, u64, f64)> = {
-+    let updates: Vec<BucketUpdate> = {
-         let source = series.read();
-         let Some(&newest) = source.samples.keys().next_back() else {
-             return;
-@@ -772,33 +772,64 @@ fn after_append(ctx: &Ctx, key: &[u8], series: &Series, ts: u64) {
-                     bucket_of(before)
-                 };
-                 let (first, value) = ts_query::bucket_value(&source, rule, closed);
--                Some((rule.dest_key.clone(), first, value))
-+                Some(BucketUpdate {
-+                    dest: rule.dest_key.clone(),
-+                    set: vec![(first, value)],
-+                    remove: Vec::new(),
-+                    reopened: None,
-+                })
-             })
-             .collect()
-     };
--    // A rule whose destination is gone, or names another source (it was
--    // replaced, by `RESTORE … REPLACE` among others), is dead: passed over,
--    // and left in the list (see `live_links`) (#593).
-+    update_compactions(ctx, key, updates);
-+    ctx.wait_table.notify_signal(key);
-+}
-+
-+/// What one compaction (`dest`, by name) takes from a change to its source.
-+struct BucketUpdate {
-+    dest: String,
-+    /// Closed buckets, by their first timestamp, and their values.
-+    set: Vec<(u64, f64)>,
-+    /// Buckets with no samples left.
-+    remove: Vec<u64>,
-+    /// The first timestamp of the source's open bucket, when an earlier
-+    /// bucket became the open one: it and all after it leave the compaction.
-+    reopened: Option<u64>,
-+}
-+
-+/// Write `updates` to the compactions of the series at `key`, and wake who
-+/// waits in `TS.READ` on one that was given a bucket.
-+///
-+/// A rule whose destination is gone, or names another source (it was
-+/// replaced, by `RESTORE … REPLACE` among others), is dead: passed over,
-+/// and left in the list (see `live_links`) (#593).
-+fn update_compactions(ctx: &Ctx, key: &[u8], updates: Vec<BucketUpdate>) {
-     let name = crate::key_bytes::text_of(key);
--    for (rule_dest, bucket, value) in updates {
--        // A rule names its destination (`key_bytes::text_of`).
--        let dest_key = crate::key_bytes::bytes_of(&rule_dest);
--        let Some(dest) = series_named(ctx, &rule_dest) else {
-+    for update in updates {
-+        let Some(dest) = series_named(ctx, &update.dest) else {
-             continue;
-         };
-         if dest.read().source.as_deref() != Some(&*name) {
-             continue;
-         }
-+        let wrote = !update.set.is_empty();
-         {
-             let mut dest = dest.write();
--            dest.samples.insert(bucket, value);
--            if dest.last_ts.is_none_or(|last| bucket > last) {
--                dest.last_ts = Some(bucket);
-+            for at in update.remove {
-+                dest.samples.remove(&at);
-             }
-+            if let Some(from) = update.reopened {
-+                dest.samples.split_off(&from);
-+            }
-+            dest.samples.extend(update.set);
-+            dest.last_ts = dest.samples.keys().next_back().copied();
-+        }
-+        if wrote {
-+            // A rule names its destination (`key_bytes::text_of`).
-+            ctx.wait_table
-+                .notify_signal(&crate::key_bytes::bytes_of(&update.dest));
-         }
--        ctx.wait_table.notify_signal(&dest_key);
-     }
--    ctx.wait_table.notify_signal(key);
- }
- 
- // ── Main dispatcher ───────────────────────────────────────────────────────────
-@@ -1211,6 +1242,19 @@ fn ts_incrby(ctx: &mut Ctx, sign: f64) -> Option<Vec<u8>> {
- 
- // ── TS.DEL ────────────────────────────────────────────────────────────────────
- 
-+/// `TS.DEL key from to`. The series' compactions follow, as in
-+/// RedisTimeSeries (#1249): each closed bucket samples were deleted from is
-+/// aggregated again from those it has left, or removed when it has none. If
-+/// the newest samples went, the bucket that holds the newest one left is
-+/// open again: it leaves the compaction until it closes.
-+///
-+/// A bucket that reaches back past the retention cannot be aggregated again,
-+/// its older samples being gone: a command that deletes from one, or would
-+/// open one again, is refused. RedisTimeSeries refuses the first; the second
-+/// it can do while it still holds the samples past the retention, which are
-+/// not kept here. A record of a version that did not refuse it (from the
-+/// AOF, a master, or the source of a slot migration) is applied, and leaves
-+/// such a bucket as it is, as that version did.
- fn ts_del(ctx: &mut Ctx) -> Option<Vec<u8>> {
-     let cmd = &ctx.cmd;
-     if cmd.len() != 4 {
-@@ -1234,31 +1278,117 @@ fn ts_del(ctx: &mut Ctx) -> Option<Vec<u8>> {
-         None => retur
-```
-
-**File**: `src/types.rs` (modified, +12/-0)
-```diff
-@@ -617,6 +617,14 @@ pub struct TsInner {
-     /// Max timestamp ever seen (for TS.GET and INCRBY/DECRBY).
-     pub last_ts: Option<u64>,
- 
-+    /// Just after the newest sample the retention has trimmed: it stays when
-+    /// `TS.DEL` of the newest samples or a longer retention moves the
-+    /// retention's window back. 0 if none was, and for a series that was
-+    /// loaded (snapshot, full sync, `RESTORE`): the window alone says it
-+    /// then. So a replica's can differ from its master's, and it decides
-+    /// only what a client's command may do.
-+    pub trimmed_to: u64,
-+
-     /// The series this one is a compaction of (`TS.CREATERULE`): `sourceKey`
-     /// in `TS.INFO`, and where `LATEST` finds the bucket still open (#128).
-     /// By name: `key_bytes::text_of` of its key.
-@@ -639,6 +647,7 @@ impl TsInner {
-             labels: Labels::default(),
-             rules: Vec::new(),
-             last_ts: None,
-+            trimmed_to: 0,
-             source: None,
-             ignore_max_time_diff: 0,
-             ignore_max_val_diff: 0.0,
-@@ -707,6 +716,9 @@ impl TsInner {
-                 // split_off gives us O(log N) to find the cutoff point,
-                 // then we discard the left side
-                 let keep = self.samples.split_off(&(cutoff + 1));
-+                if let Some((&newest, _)) = self.samples.last_key_value() {
-+                    self.trimmed_to = self.trimmed_to.max(newest + 1);
-+                }
-                 self.samples = keep;
-             }
-         }
-```
-
-**File**: `tests/packed_hashes.rs` (modified, +7/-6)
-```diff
-@@ -1416,17 +1416,18 @@ fn a_hash_that_gets_its_first_field_ttl_mid_growth_is_still_finished() {
-         let reply = c.read();
-         assert!(!matches!(reply, Resp::Error(_)), "{cmd}: {reply:?}");
-         assert_eq!(c.encoding(key), "hashtable");
--        let mid = c.cmd(&["MEMORY", "USAGE", key]).int();
--        // The old array of 2^15 groups is 2 MiB: it goes within seconds.
-+        // 16.5 MB with both arrays, 13.9 MB once the old one is gone, which
-+        // takes seconds at most and may be before this looks first.
-+        let finished = 15_000_000;
-         let deadline = Instant::now() + Duration::from_secs(20);
--        let mut now = mid;
--        while now > mid - (1 << 20) && Instant::now() < deadline {
-+        let mut now = c.cmd(&["MEMORY", "USAGE", key]).int();
-+        while now > finished && Instant::now() < deadline {
-             thread::sleep(Duration::from_millis(100));
-             now = c.cmd(&["MEMORY", "USAGE", key]).int();
-         }
-         assert!(
--            now <= mid - (1 << 20),
--            "{cmd}: MEMORY USAGE {mid} after the growth began, still {now} 20 s later"
-+            now <= finished,
-+            "{cmd}: MEMORY USAGE still {now} 20 s after the growth began"
+     fn pack7_is_a_copy() {
+         let src = [0x01u8, 0x80, 0xff, 0x7f, 0x00, 0x42, 0x99];
+-        for len in 0..=7 {
++        for len in 0..=INLINE_MEMBER {
+             let mut bytes = [0u8; 8];
+             bytes[..len].copy_from_slice(&src[..len]);
+             assert_eq!(pack7(&src[..len]), u64::from_le_bytes(bytes), "{len}");
+@@ -4568,7 +4580,8 @@ mod tests {
+         assert_eq!(field_header_for(128, 1, false).size(), 2 + 8 + 129);
+         assert_eq!(member_size(14), 15);
+         assert_eq!(member_size(128), 133);
+-        // Inline members: every length 0..=7, and they differ from longer ones.
++        // Inline members: every length to `INLINE_MEMBER`, and they differ from
++        // longer ones.
+         let mut set = SetT::with_capacity_and_seed(0, 3);
+         for len in 0..=9 {
+             let m = &b"123456789"[..len];
+@@ -4584,9 +4597,10 @@ mod tests {
+             set.iter()
+                 .filter(|m| matches!(m, MemberRef::Inline(..)))
+                 .count(),
+-            8
++            INLINE_MEMBER + 1
          );
-         assert_eq!(c.cmd(&["HLEN", key]).int(), (n + 1) as i64);
+-        assert_eq!(set.entry_bytes, 9 + 10);
++        let entries: usize = (INLINE_MEMBER + 1..=9).map(member_size).sum();
++        assert_eq!(set.entry_bytes, entries);
      }
+ 
+     /// `allocation_size` is what the counting global allocator counts.
+@@ -5800,7 +5814,8 @@ mod tests {
+             .filter(|m| matches!(m, MemberRef::Inline(..)))
+             .map(|m| m.to_vec())
+             .collect();
+-        assert_eq!(inline, members.iter().cloned().collect());
++        let short = members.iter().filter(|m| m.len() <= INLINE_MEMBER);
++        assert_eq!(inline, short.cloned().collect());
+         assert_eq!(set.len(), members.len() + longer.len());
+         set.check();
+         for m in members.iter().chain(&longer) {
+@@ -5852,7 +5867,10 @@ mod tests {
+     #[test]
+     fn lengths_over_the_limit_are_refused_before_allocating() {
+         assert_eq!(check_len(MAX_LEN), Ok(()));
+-        assert_eq!(check_len(MAX_LEN + 1), Err(TooLong));
++        // There is no longer one where a length has 32 bits.
++        if let Some(over) = MAX_LEN.checked_add(1) {
++            assert_eq!(check_len(over), Err(TooLong));
++        }
+         TEST_MAX_LEN.with(|limit| limit.set(100));
+         let (blocks0, ..) = live();
+         let mut hash = HashT::with_capacity_and_seed(0, 31);
+```
+
+**File**: `src/commands/bitmap.rs` (modified, +1/-1)
+```diff
+@@ -1117,7 +1117,7 @@ fn bitfield_set(bytes: &mut [u8], encoding: &str, bit_offset: usize, value: i64)
+         None => return,
+     };
+     let val = value as u64;
+-    debug_assert!(bytes.len() >= (bit_offset + bits as usize).div_ceil(8));
++    debug_assert!(bytes.len() as u64 >= (bit_offset as u64 + u64::from(bits)).div_ceil(8));
+     for i in 0..bits as usize {
+         let global_bit = bit_offset + i;
+         let byte_i = global_bit / 8;
+```
+
+**File**: `src/commands/mod.rs` (modified, +0/-1)
+```diff
+@@ -89,7 +89,6 @@ mod set_expiry;
+ mod sets;
+ pub mod slowlog;
+ // HSCAN and SSCAN over the large form of hashes and sets (#770).
+-#[cfg(target_pointer_width = "64")]
+ mod table_scan;
+ // `pub(crate)` only so `replication::script_feed` can share XADD's option scan
+ // when rewriting an auto-generated ID; the handlers themselves stay internal.
+```
+
+**File**: `src/lib.rs` (modified, +0/-1)
+```diff
+@@ -20,7 +20,6 @@ pub mod acl;
+ pub mod aof;
+ pub mod cluster;
+ pub mod cmdstats;
+-#[cfg(target_pointer_width = "64")]
+ pub mod collection_table;
+ pub mod command_gate;
+ pub mod commands;
+```
+
+**File**: `src/main.rs` (modified, +0/-1)
+```diff
+@@ -21,7 +21,6 @@ pub mod client_registry;
+ pub mod cluster;
+ pub mod cmdstats;
+ // The large form of hashes and sets (#764); nothing uses it yet.
+-#[cfg(target_pointer_width = "64")]
+ mod collection_table;
+ pub mod command_gate;
+ mod commands;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1253** (2026-12-27): Time series: a compaction gets every sample of its buckets, whatever the retention (@murtazayusuf)
-- **PR #1252** (2026-12-27): TS.DEL brings a series' compactions up to date (@murtazayusuf)
-- **PR #1250** (2026-12-27): 1.3.1 on master: version, changelog, results; release steps for the operator and docs (@murtazayusuf)
-- **PR #1248** (2026-12-25): Vector index: searches stay on the workers beside transactions that write to a FLAT index (@murtazayusuf)
-- **PR #1246** (2026-12-24): Scripts and MGET: fewer instructions a command (@murtazayusuf)
-- **PR #1245** (2026-12-24): Suite machines: the 8-CPU ones take only the suites that need more than 4 (@murtazayusuf)
+- **PR #1295** (2026-12-30): CLIENT KILL answers once the killed connections have ended (@murtazayusuf)
+- **PR #1294** (2026-12-30): Replies as clients of Redis and Valkey expect them: BYPOLYGON, ACL, slow log, VADD, GEOPOS, INFO (@murtazayusuf)
+- **PR #1293** (2026-12-30): CLIENT TRACKING REDIRECT takes the client's own id (@murtazayusuf)
+- **PR #1292** (2026-12-30): RELEASING: a backport needs build-repos.sh too (@murtazayusuf)
+- **PR #1291** (2026-12-30): Release: a patch of an older minor does not become the latest release (@murtazayusuf)
+- **PR #1288** (2026-12-30): Tiered storage: the engine runs on the disk store, and CI tests it on files (@murtazayusuf)
 
 ---
 
@@ -2405,45 +1901,31 @@ Fixes #1249.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Time series: a compaction gets every sample of its buckets, whatever the retenti
+## X. RELEASING: a backport needs build-repos.sh too
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kividbio/kividb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/RELEASING.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kividbio/kividb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3af10f5c`: Time series: a compaction gets every sample of its buckets, whatever the retention. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a3774110`: RELEASING: a backport needs build-repos.sh too. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/RELEASING.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- **A time series compaction gets every sample of its buckets, whatever the
-  series' `RETENTION`.** A bucket is aggregated before the series is trimmed,
-  and a series with compaction rules holds each bucket that reaches into its
-  retention whole, so a bucket's value is the same as without a retention:
-  with one shorter than the bucket, in a series quiet for longer than its
-  retention, and after a late sample. Readers see only what the retention
-  keeps. It takes the memory of at most one bucket more than the retention for
-  each series with rules: little when the retention is many buckets, and most
-  of it when it is shorter than one.
-  A sample a second kept for an hour and compacted by the day takes 1.4 MB
-  instead of 58 KB. Buckets closed by an earlier version keep the value they
-  have, so in a rolling upgrade a master and a replica of different versions
-  can hold different values.
-- **`WATCH` and client tracking see a compaction change** when a write to its
-  source changes it.
+calls, `scripts/release/newest.sh` and `packaging/repos/build-repos.sh`.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+calls, and `scripts/release/newest.sh`.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3af10f5c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a3774110` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

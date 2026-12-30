@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-30T22:47:33.312Z",
+  "last_updated": "2026-12-30T23:04:17.054Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "a97df7857fd867ee3f585ecb4155eec18fd3c8161dcb5af81c56f306e95f43ee",
-      "verified_at": "2026-12-30T21:55:39.668Z",
+      "content_hash": "b2ee73c611ba4d1f7473eab348441686b2b777796dbb5cb8c474ad512a70206f",
+      "verified_at": "2026-12-30T23:04:17.053Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T21:55:39.668Z"
+      "last_updated": "2026-12-30T23:04:17.053Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -4071,14 +4071,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-goodrain-rainbond",
-      "content_hash": "594ef1e75cfacd56f3383f45e4064b86f6eb5d4730d02b800ac2659c52ecc4ea",
-      "verified_at": "2026-12-26T19:17:56.028Z",
+      "content_hash": "590620c28ddeb0691ca4e1c0587776cb71e3782436744b4776dfbe442805dec6",
+      "verified_at": "2026-12-30T23:04:09.885Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T19:17:56.028Z"
+      "last_updated": "2026-12-30T23:04:09.885Z"
     },
     "bee-san/Ciphey": {
       "repository": "bee-san/Ciphey",
@@ -19821,14 +19821,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-fusioncow-sulphur-3",
-      "content_hash": "ad6e3014b6c1161fab4e759061650cfb90f3029deb8e6e5b19c3eeae43c019ce",
-      "verified_at": "2026-12-22T18:48:30.230Z",
+      "content_hash": "36db377929a34bc7b14b7543d1aafe35476dab16c8462565ba692d0664bc2733",
+      "verified_at": "2026-12-30T23:03:59.074Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T18:48:30.230Z"
+      "last_updated": "2026-12-30T23:03:59.074Z"
     },
     "PrunaAI/P-Image-OSS-Comfy": {
       "repository": "PrunaAI/P-Image-OSS-Comfy",
@@ -20406,14 +20406,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kividbio-kividb",
-      "content_hash": "69d50211545dfb97d8cc5c99684ea2b5c4cdf777514a07e4474af34950dc5280",
-      "verified_at": "2026-12-29T10:17:20.226Z",
+      "content_hash": "6252cf3dc4c6bc8c60cac5416667d5bbb28a105f67fff3fd29adf00720551680",
+      "verified_at": "2026-12-30T23:04:14.424Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T10:17:20.226Z"
+      "last_updated": "2026-12-30T23:04:14.424Z"
     },
     "yetone/magpie": {
       "repository": "yetone/magpie",

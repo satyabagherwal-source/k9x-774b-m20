@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T22:47:42.978Z",
+  "last_updated": "2026-12-30T23:04:31.193Z",
   "directives": [
     {
       "id": "CD-001",
@@ -208328,6 +208328,61 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-3BD70F-empirical-invariant-guard-in-mock-rs.md",
       "staged_date": "2026-12-30"
+    },
+    {
+      "id": "CD-S20O",
+      "directive_title": "validate rollout safety and bound health checks",
+      "source_repo": "goodrain/rainbond",
+      "source_commit": "7fb2733c",
+      "staged_file": "11_INBOX/candidate-directives/CD-S20O-validate-rollout-safety-and-bound-health-checks.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-30",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-S5IL",
+      "directive_title": "a backport needs build-repos.sh too",
+      "source_repo": "kividbio/kividb",
+      "source_commit": "afe60fe7",
+      "staged_file": "11_INBOX/candidate-directives/CD-S5IL-a-backport-needs-build-repos-sh-too.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-30",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-S7JM",
+      "directive_title": "Add ARC dataset for puzzle c59eb873",
+      "source_repo": "NucleoidAI/Nucleoid",
+      "source_commit": "6c5488a5",
+      "staged_file": "11_INBOX/candidate-directives/CD-S7JM-add-arc-dataset-for-puzzle-c59eb873.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-30",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-SGKX",
+      "directive_title": "upgrade): validate rollout safety and bound health checks",
+      "source_repo": "goodrain-rainbond-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-SGKX-upgrade-validate-rollout-safety-and-bound-health-checks.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-30",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-SI54",
+      "directive_title": "RELEASING: a backport needs build-repos.sh too",
+      "source_repo": "kividbio-kividb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-SI54-releasing-a-backport-needs-build-repos-sh-too.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-30",
+      "domain_letter": "F"
     }
   ]
 }

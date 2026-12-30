@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T22:47:43.372Z",
+  "last_updated": "2026-12-30T23:04:31.583Z",
   "total_records": 5066,
   "domains": {
     "A": {
@@ -18829,8 +18829,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "81b9f3c089ff789f51b101406579844be04f3b73ade24410e79e25415a463d30",
-      "created_at": "2026-12-30T21:55:40.475Z"
+      "content_hash": "c1aa38345a91f81b2a8ed6291e605f2e7b5decc3feee6b99419415d5691af849",
+      "created_at": "2026-12-30T23:04:17.844Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -23837,8 +23837,8 @@
       "title": "Research & Knowledge Intelligence: hf-fusioncow-sulphur-3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fusioncow-sulphur-3-learnings-research-knowledge-intelligence-hf-fusioncow-su.md",
       "repository": "hf-fusioncow-sulphur-3-learnings",
-      "content_hash": "50c965cb914f31080cf5c1f4132dbbd174d6dde9fbb530e2d41d508341f36ee0",
-      "created_at": "2026-12-22T18:49:24.053Z"
+      "content_hash": "db6a2d399cbe6eaf69156b453fb809bd64efa65a6052f8f33dbcb47b8ac5a3cc",
+      "created_at": "2026-12-30T23:04:22.155Z"
     },
     "domain_intelligence-technical-construction-intelligence-databendlabs-databend-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-databendlabs-databend-learnings-core-invaria",
@@ -24750,8 +24750,8 @@
       "title": "Technical Construction Intelligence: goodrain/rainbond Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-goodrain-rainbond-technical-construction-intelligence-goodrain-rainbond-core-inv.md",
       "repository": "goodrain/rainbond",
-      "content_hash": "0d5d749349b02b014682908faa9d8e9a0df26b7113c384709892a32e4ebbad23",
-      "created_at": "2026-12-26T19:17:56.774Z"
+      "content_hash": "9d1ac7059a2e055641671ed020c915e370e3059933e73697c46b263e8dd3a7a8",
+      "created_at": "2026-12-30T23:04:10.702Z"
     },
     "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-core-invariants",
@@ -24819,8 +24819,8 @@
       "title": "Technical Construction Intelligence: goodrain-rainbond-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-goodrain-rainbond-learnings-technical-construction-intelligence-goodrain-rainbon.md",
       "repository": "goodrain-rainbond-learnings",
-      "content_hash": "aa668f12dc1278170fb4282ad9a947ba6da4f98029ae69e1470fe8cf647e8ea4",
-      "created_at": "2026-12-26T19:18:09.811Z"
+      "content_hash": "7395a87fa3a247b4b2530a1fa5d15633f0ac5024a4745c122fba5d5a05223c39",
+      "created_at": "2026-12-30T23:04:29.558Z"
     },
     "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-learnings-core-invariants",
@@ -41231,8 +41231,8 @@
       "title": "Research & Knowledge Intelligence: SulphurAI/Sulphur-3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fusioncow-sulphur-3-research-knowledge-intelligence-sulphurai-sulphur-3-core-.md",
       "repository": "SulphurAI/Sulphur-3",
-      "content_hash": "b65cf441145bdd522bc97e65ccde4589b511ae22f1044615012ebc4d8477d62a",
-      "created_at": "2026-12-22T18:48:30.608Z"
+      "content_hash": "dffcac553549a1f80c76bcadd499f030b1b9a03802036207944d51a849875c1b",
+      "created_at": "2026-12-30T23:03:59.484Z"
     },
     "DOM-D-3CF395C7": {
       "record_id": "DOM-D-3CF395C7",
@@ -48578,8 +48578,8 @@
       "title": "Design Intelligence: kividbio/kividb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-kividbio-kividb-design-intelligence-kividbio-kividb-core-invariants.md",
       "repository": "kividbio/kividb",
-      "content_hash": "322c64f03465876be4811682020d2967b4ce0dd7bbc06aaf95ea51e596166daf",
-      "created_at": "2026-12-27T22:09:44.851Z"
+      "content_hash": "2c278a3ac83f33c13b2783f61138756a3378289c7c2c9ef73924e89ec3cdf094",
+      "created_at": "2026-12-30T23:04:15.238Z"
     },
     "domain_intelligence-technical-construction-intelligence-higress-group-higress-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-higress-group-higress-core-invariants",
@@ -48605,8 +48605,8 @@
       "title": "Design Intelligence: kividbio-kividb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-kividbio-kividb-learnings-design-intelligence-kividbio-kividb-learnings-core-inv.md",
       "repository": "kividbio-kividb-learnings",
-      "content_hash": "dfa8515ac6484b7a608e57122af180cbcc26f878c9b1309cd92311e97a656eff",
-      "created_at": "2026-12-27T22:09:52.434Z"
+      "content_hash": "b4f769a1a1725cf4cb2d8cc38fc508a04305d1541f99ae6c5acfb19f8a7a9f45",
+      "created_at": "2026-12-30T23:04:31.583Z"
     },
     "DOM-H-D48F999D": {
       "record_id": "DOM-H-D48F999D",

@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "8cfa47ad",
+    "sourceVersion": "6c5488a5",
     "license": "Apache-2.0",
-    "contentHash": "a97df7857fd867ee3f585ecb4155eec18fd3c8161dcb5af81c56f306e95f43ee",
-    "lastHarvestedAt": "2026-12-30T21:55:39.658Z",
+    "contentHash": "b2ee73c611ba4d1f7473eab348441686b2b777796dbb5cb8c474ad512a70206f",
+    "lastHarvestedAt": "2026-12-30T23:04:17.043Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -2623,10 +2623,10 @@
     "repository": "goodrain/rainbond",
     "platform": "github",
     "sourceUrl": "https://github.com/goodrain/rainbond",
-    "sourceVersion": "ff0a6971",
+    "sourceVersion": "7fb2733c",
     "license": "NOASSERTION",
-    "contentHash": "594ef1e75cfacd56f3383f45e4064b86f6eb5d4730d02b800ac2659c52ecc4ea",
-    "lastHarvestedAt": "2026-12-26T19:17:56.019Z",
+    "contentHash": "590620c28ddeb0691ca4e1c0587776cb71e3782436744b4776dfbe442805dec6",
+    "lastHarvestedAt": "2026-12-30T23:04:09.875Z",
     "learningId": "learn-github-goodrain-rainbond"
   },
   "bee-san-ciphey": {
@@ -11715,8 +11715,8 @@
     "sourceUrl": "https://huggingface.co/FusionCow/Sulphur-3",
     "sourceVersion": "hf-fusioncow-sulphur-3",
     "license": "Open-Source",
-    "contentHash": "ad6e3014b6c1161fab4e759061650cfb90f3029deb8e6e5b19c3eeae43c019ce",
-    "lastHarvestedAt": "2026-12-22T18:48:30.221Z",
+    "contentHash": "36db377929a34bc7b14b7543d1aafe35476dab16c8462565ba692d0664bc2733",
+    "lastHarvestedAt": "2026-12-30T23:03:59.064Z",
     "learningId": "learn-huggingface-fusioncow-sulphur-3"
   },
   "hf-xiaomi-research-xiaomi-ocr-0": {
@@ -13523,10 +13523,10 @@
     "repository": "kividbio/kividb",
     "platform": "github",
     "sourceUrl": "https://github.com/kividbio/kividb",
-    "sourceVersion": "c70923ce",
+    "sourceVersion": "afe60fe7",
     "license": "AGPL-3.0",
-    "contentHash": "69d50211545dfb97d8cc5c99684ea2b5c4cdf777514a07e4474af34950dc5280",
-    "lastHarvestedAt": "2026-12-29T10:17:20.214Z",
+    "contentHash": "6252cf3dc4c6bc8c60cac5416667d5bbb28a105f67fff3fd29adf00720551680",
+    "lastHarvestedAt": "2026-12-30T23:04:14.412Z",
     "learningId": "learn-github-kividbio-kividb"
   },
   "yetone-magpie": {

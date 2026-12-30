@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-30T22:47:42.424Z",
+  "updated_at": "2026-12-30T23:04:30.467Z",
   "stats": {
-    "total_discovered": 24840,
-    "approved_pending_harvest": 23635,
+    "total_discovered": 24866,
+    "approved_pending_harvest": 23661,
     "harvested_count": 0,
     "rejected_count": 1205,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 23602,
+      "COMMUNITY_AND_EXPERT": 23628,
       "OFFICIAL_DOCUMENTATION": 715,
       "STANDARDS_AND_SPECIFICATIONS": 281,
       "ENGINEERING_BLOGS": 16,
@@ -538080,6 +538080,578 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
         "fileName": "aleo-labs-protocol-snarkos-learnings.md"
+      }
+    },
+    "SRC-ED5C00B6B54E": {
+      "id": "SRC-ED5C00B6B54E",
+      "url": "https://raw.githubusercontent.com/$%7BCONSOLE_REPO",
+      "title": "https://raw.githubusercontent.com/$%7BCONSOLE_REPO",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T23:04:23.266Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goodrain-rainbond-learnings.md",
+        "fileName": "goodrain-rainbond-learnings.md"
+      }
+    },
+    "SRC-FC41F9B4C7F0": {
+      "id": "SRC-FC41F9B4C7F0",
+      "url": "https://agent.agent-app.ai`/",
+      "title": "https://agent.agent-app.ai`/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T23:04:23.477Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goodrain-rainbond-learnings.md",
+        "fileName": "goodrain-rainbond-learnings.md"
+      }
+    },
+    "SRC-062A9434B8AF": {
+      "id": "SRC-062A9434B8AF",
+      "url": "https://github/.com//S+/pull//d+/s*$",
+      "title": "https://github/.com//S+/pull//d+/s*$",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T23:04:23.718Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goodrain-rainbond-learnings.md",
+        "fileName": "goodrain-rainbond-learnings.md"
+      }
+    },
+    "SRC-116690EB11CC": {
+      "id": "SRC-116690EB11CC",
+      "url": "https://github.com/goodrain/rainbond/releases/tag/%7Btag",
+      "title": "https://github.com/goodrain/rainbond/releases/tag/%7Btag",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T23:04:23.944Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goodrain-rainbond-learnings.md",
+        "fileName": "goodrain-rainbond-learnings.md"
+      }
+    },
+    "SRC-EBC9E1CA4DB1": {
+      "id": "SRC-EBC9E1CA4DB1",
+      "url": "https://github.com/goodrain/rainbond/releases/tag/v6.9.11-release",
+      "title": "https://github.com/goodrain/rainbond/releases/tag/v6.9.11-release",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T23:04:24.151Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goodrain-rainbond-learnings.md",
+        "fileName": "goodrain-rainbond-learnings.md"
+      }
+    },
+    "SRC-F2E03AAE92C5": {
+      "id": "SRC-F2E03AAE92C5",
+      "url": "https://github.com/goodrain/rainbond/releases/tag",
+      "title": "https://github.com/goodrain/rainbond/releases/tag",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T23:04:24.391Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goodrain-rainbond-learnings.md",
+        "fileName": "goodrain-rainbond-learnings.md"
+      }
+    },
+    "SRC-10486D0CEDD5": {
+      "id": "SRC-10486D0CEDD5",
+      "url": "https://github.com/goodrain/rainbond/compare/a...b",
+      "title": "https://github.com/goodrain/rainbond/compare/a...b",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T23:04:24.603Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goodrain-rainbond-learnings.md",
+        "fileName": "goodrain-rainbond-learnings.md"
+      }
+    },
+    "SRC-78E8D56157AC": {
+      "id": "SRC-78E8D56157AC",
+      "url": "https://github.com/goodrain/rainbond/pull/1/n/n",
+      "title": "https://github.com/goodrain/rainbond/pull/1/n/n",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T23:04:24.818Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goodrain-rainbond-learnings.md",
+        "fileName": "goodrain-rainbond-learnings.md"
+      }
+    },
+    "SRC-5AC2896A476E": {
+      "id": "SRC-5AC2896A476E",
+      "url": "https://agent.agent-app.ai/api",
+      "title": "https://agent.agent-app.ai/api",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T23:04:25.055Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goodrain-rainbond-learnings.md",
+        "fileName": "goodrain-rainbond-learnings.md"
+      }
+    },
+    "SRC-6F3881C284CC": {
+      "id": "SRC-6F3881C284CC",
+      "url": "https://github.com/goodrain/rainbond/pull/10/n",
+      "title": "https://github.com/goodrain/rainbond/pull/10/n",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T23:04:25.265Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goodrain-rainbond-learnings.md",
+        "fileName": "goodrain-rainbond-learnings.md"
+      }
+    },
+    "SRC-9A555FB84B3D": {
+      "id": "SRC-9A555FB84B3D",
+      "url": "https://example.org/v1",
+      "title": "https://example.org/v1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T23:04:25.473Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goodrain-rainbond-learnings.md",
+        "fileName": "goodrain-rainbond-learnings.md"
+      }
+    },
+    "SRC-51F0D2798FFB": {
+      "id": "SRC-51F0D2798FFB",
+      "url": "https://github.com/goodrain/rainbond/compare/a...b/n",
+      "title": "https://github.com/goodrain/rainbond/compare/a...b/n",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T23:04:25.708Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goodrain-rainbond-learnings.md",
+        "fileName": "goodrain-rainbond-learnings.md"
+      }
+    },
+    "SRC-D3FD06E91F50": {
+      "id": "SRC-D3FD06E91F50",
+      "url": "https://configured.invalid/v1",
+      "title": "https://configured.invalid/v1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T23:04:25.918Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goodrain-rainbond-learnings.md",
+        "fileName": "goodrain-rainbond-learnings.md"
+      }
+    },
+    "SRC-7334BCC5BBF7": {
+      "id": "SRC-7334BCC5BBF7",
+      "url": "https://github.com/goodrain/rainbond/releases/tag/v6.13.1-release",
+      "title": "https://github.com/goodrain/rainbond/releases/tag/v6.13.1-release",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T23:04:26.256Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goodrain-rainbond-learnings.md",
+        "fileName": "goodrain-rainbond-learnings.md"
+      }
+    },
+    "SRC-5F06D0987BE3": {
+      "id": "SRC-5F06D0987BE3",
+      "url": "https://github.com/goodrain/rainbond/releases/tag/v6.13.0-release",
+      "title": "https://github.com/goodrain/rainbond/releases/tag/v6.13.0-release",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T23:04:26.462Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goodrain-rainbond-learnings.md",
+        "fileName": "goodrain-rainbond-learnings.md"
+      }
+    },
+    "SRC-DE5AA77C88F4": {
+      "id": "SRC-DE5AA77C88F4",
+      "url": "https://github.com/goodrain/rainbond/releases/tag/v6.12.0-release",
+      "title": "https://github.com/goodrain/rainbond/releases/tag/v6.12.0-release",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T23:04:26.670Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goodrain-rainbond-learnings.md",
+        "fileName": "goodrain-rainbond-learnings.md"
+      }
+    },
+    "SRC-1B89F0AD94A6": {
+      "id": "SRC-1B89F0AD94A6",
+      "url": "https://github.com/goodrain/rainbond/releases/tag/v6.11.0-release",
+      "title": "https://github.com/goodrain/rainbond/releases/tag/v6.11.0-release",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T23:04:26.908Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goodrain-rainbond-learnings.md",
+        "fileName": "goodrain-rainbond-learnings.md"
+      }
+    },
+    "SRC-A79B575F2B1A": {
+      "id": "SRC-A79B575F2B1A",
+      "url": "https://github.com/goodrain/rainbond/releases/tag/v6.10.3-release",
+      "title": "https://github.com/goodrain/rainbond/releases/tag/v6.10.3-release",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T23:04:27.118Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goodrain-rainbond-learnings.md",
+        "fileName": "goodrain-rainbond-learnings.md"
+      }
+    },
+    "SRC-33A9E51E7580": {
+      "id": "SRC-33A9E51E7580",
+      "url": "https://github.com/goodrain/rainbond/releases/tag/v6.10.2-release",
+      "title": "https://github.com/goodrain/rainbond/releases/tag/v6.10.2-release",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T23:04:27.328Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goodrain-rainbond-learnings.md",
+        "fileName": "goodrain-rainbond-learnings.md"
+      }
+    },
+    "SRC-4743E9DC9A5D": {
+      "id": "SRC-4743E9DC9A5D",
+      "url": "https://github.com/goodrain/rainbond/releases/tag/v6.10.1-release",
+      "title": "https://github.com/goodrain/rainbond/releases/tag/v6.10.1-release",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T23:04:27.566Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goodrain-rainbond-learnings.md",
+        "fileName": "goodrain-rainbond-learnings.md"
+      }
+    },
+    "SRC-F612DD459D99": {
+      "id": "SRC-F612DD459D99",
+      "url": "https://github.com/goodrain/rainbond/releases/tag/v6.10.0-release",
+      "title": "https://github.com/goodrain/rainbond/releases/tag/v6.10.0-release",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T23:04:27.774Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goodrain-rainbond-learnings.md",
+        "fileName": "goodrain-rainbond-learnings.md"
+      }
+    },
+    "SRC-F4097B1429CE": {
+      "id": "SRC-F4097B1429CE",
+      "url": "https://github.com/goodrain/rainbond/releases/tag/v6.9.10-release",
+      "title": "https://github.com/goodrain/rainbond/releases/tag/v6.9.10-release",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T23:04:27.984Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goodrain-rainbond-learnings.md",
+        "fileName": "goodrain-rainbond-learnings.md"
+      }
+    },
+    "SRC-64481CBD8A22": {
+      "id": "SRC-64481CBD8A22",
+      "url": "https://github.com/goodrain/rainbond/releases/tag/v6.9.9-release",
+      "title": "https://github.com/goodrain/rainbond/releases/tag/v6.9.9-release",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T23:04:28.222Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goodrain-rainbond-learnings.md",
+        "fileName": "goodrain-rainbond-learnings.md"
+      }
+    },
+    "SRC-4C0F5F11D5E6": {
+      "id": "SRC-4C0F5F11D5E6",
+      "url": "https://user:secret@registry.local/rbd-api:v6.13.0",
+      "title": "https://user:secret@registry.local/rbd-api:v6.13.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T23:04:28.434Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goodrain-rainbond-learnings.md",
+        "fileName": "goodrain-rainbond-learnings.md"
+      }
+    },
+    "SRC-6814E04B7E1A": {
+      "id": "SRC-6814E04B7E1A",
+      "url": "https://***@registry.local/rbd-api:v6.13.0",
+      "title": "https://***@registry.local/rbd-api:v6.13.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T23:04:28.644Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goodrain-rainbond-learnings.md",
+        "fileName": "goodrain-rainbond-learnings.md"
+      }
+    },
+    "SRC-13171F96F56B": {
+      "id": "SRC-13171F96F56B",
+      "url": "https://pkg-status.freebsd.org/beefy18/data/144i386-default/20261229_770462fa4c68/logs/kividb-1.3.1.log",
+      "title": "https://pkg-status.freebsd.org/beefy18/data/144i386-default/20261229_770462fa4c68/logs/kividb-1.3.1.log",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T23:04:30.467Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kividbio-kividb-learnings.md",
+        "fileName": "kividbio-kividb-learnings.md"
       }
     }
   }

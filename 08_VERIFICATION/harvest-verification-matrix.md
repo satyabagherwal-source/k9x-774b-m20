@@ -22959,3 +22959,7 @@
 | `CYCLE-20261230-6FAT` | `2026-12-30T22:47:21.077Z` | `LiquidAI/d1-2B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-d1-2b-learnings.md` | Yes (`f06cde58...`) |
 | `CYCLE-20261230-6H8D` | `2026-12-30T22:47:23.581Z` | `Orange-OpenSource/hurl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7098` | Yes (`98972586...`) |
 | `CYCLE-20261230-6OQ7` | `2026-12-30T22:47:33.295Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8765` | Yes (`8321a27a...`) |
+| `CYCLE-20261230-RTCH` | `2026-12-30T23:03:59.057Z` | `SulphurAI/Sulphur-3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-fusioncow-sulphur-3-learnings.md` | Yes (`36db3779...`) |
+| `CYCLE-20261230-S1OR` | `2026-12-30T23:04:09.867Z` | `goodrain/rainbond` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16699` | Yes (`590620c2...`) |
+| `CYCLE-20261230-S56T` | `2026-12-30T23:04:14.405Z` | `kividbio/kividb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16700` | Yes (`6252cf3d...`) |
+| `CYCLE-20261230-S77W` | `2026-12-30T23:04:17.036Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16701` | Yes (`b2ee73c6...`) |

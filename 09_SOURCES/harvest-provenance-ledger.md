@@ -22992,3 +22992,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-liquidai-d1-2b` | `https://huggingface.co/LiquidAI/d1-2B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-30T22:47:21.084Z |
 | `learn-github-orange-opensource-hurl` | `https://github.com/Orange-OpenSource/hurl` | `f0982c0a` | Multi-dimensional audit evidence | 2026-12-30T22:47:23.588Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `1342c3d6` | Multi-dimensional audit evidence | 2026-12-30T22:47:33.302Z |
+| `learn-huggingface-fusioncow-sulphur-3` | `https://huggingface.co/FusionCow/Sulphur-3` | `hf-fusionc` | Multi-dimensional audit evidence | 2026-12-30T23:03:59.064Z |
+| `learn-github-goodrain-rainbond` | `https://github.com/goodrain/rainbond` | `7fb2733c` | Multi-dimensional audit evidence | 2026-12-30T23:04:09.875Z |
+| `learn-github-kividbio-kividb` | `https://github.com/kividbio/kividb` | `afe60fe7` | Multi-dimensional audit evidence | 2026-12-30T23:04:14.412Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `6c5488a5` | Multi-dimensional audit evidence | 2026-12-30T23:04:17.043Z |
