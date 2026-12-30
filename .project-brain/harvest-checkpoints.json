@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-30T19:58:01.168Z",
+  "last_updated": "2026-12-30T20:15:18.086Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "eb6898f5c19c40af4ff5b33ecc38601381ab060329a27a8db9e6bdce62c384a8",
-      "verified_at": "2026-12-30T13:08:09.903Z",
+      "content_hash": "5d827371cb6438e8dfc68277d66678b166b5c272dc0b0efbfd80e4002cd88106",
+      "verified_at": "2026-12-30T20:15:18.085Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T13:08:09.903Z"
+      "last_updated": "2026-12-30T20:15:18.085Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -4566,14 +4566,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-infinitered-reactotron",
-      "content_hash": "e40f6f518b0751218f3e783c0347d31a77560510f86f5295121f7fa05df9c52b",
-      "verified_at": "2026-11-13T21:16:10.993Z",
+      "content_hash": "b343dff3691a89e040775e9c6befcf65d5a9431f3501292adef4065de59eeb46",
+      "verified_at": "2026-12-30T20:15:07.160Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-13T21:16:10.993Z"
+      "last_updated": "2026-12-30T20:15:07.160Z"
     },
     "beclab/Olares": {
       "repository": "beclab/Olares",
@@ -9381,14 +9381,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-duckdb-duckdb",
-      "content_hash": "c3196802a07754bf81c1d6a81d1a533f830ba57108ae83dc2a410fea918e5bca",
-      "verified_at": "2026-12-29T07:04:15.495Z",
+      "content_hash": "b24dbd64e1bf1e5aa63d790bb455548e3b4b872f9ddbb3d215476ee8f2acbc06",
+      "verified_at": "2026-12-30T20:15:16.524Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T07:04:15.495Z"
+      "last_updated": "2026-12-30T20:15:16.524Z"
     },
     "megh-bari/pattern-craft": {
       "repository": "megh-bari/pattern-craft",
@@ -17436,14 +17436,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-liquidai-lfm3-1-7b-gguf",
-      "content_hash": "decf57e1b7c0f51dfe646a7618b18e7d45b66b8532fcb397ab82d3893a828c67",
-      "verified_at": "2026-12-22T15:40:45.595Z",
+      "content_hash": "7d513ded4916c8b5dbd6ff64273a3506c6f3b9624e342858a720b3858f7f84b8",
+      "verified_at": "2026-12-30T20:15:00.445Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T15:40:45.595Z"
+      "last_updated": "2026-12-30T20:15:00.445Z"
     },
     "speridlabs/idol": {
       "repository": "speridlabs/idol",

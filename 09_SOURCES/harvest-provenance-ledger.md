@@ -22954,3 +22954,7 @@ Every entry in this ledger must capture:
 | `learn-github-pubkey-rxdb` | `https://github.com/pubkey/rxdb` | `d1ec8789` | Multi-dimensional audit evidence | 2026-12-30T19:57:53.030Z |
 | `learn-github-dragonflydb-dragonfly` | `https://github.com/dragonflydb/dragonfly` | `3f1c6dab` | Multi-dimensional audit evidence | 2026-12-30T19:58:01.157Z |
 | `learn-dom-f-5f4a0bb3` | `project://fallow-rs-fallow` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md` | 2026-12-30T19:58:35.591Z |
+| `learn-huggingface-liquidai-lfm3-1-7b-gguf` | `https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-30T20:15:00.435Z |
+| `learn-github-infinitered-reactotron` | `https://github.com/infinitered/reactotron` | `0f360c0d` | Multi-dimensional audit evidence | 2026-12-30T20:15:07.029Z |
+| `learn-github-duckdb-duckdb` | `https://github.com/duckdb/duckdb` | `b9d35b27` | Multi-dimensional audit evidence | 2026-12-30T20:15:16.514Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `6ce1349c` | Multi-dimensional audit evidence | 2026-12-30T20:15:18.075Z |

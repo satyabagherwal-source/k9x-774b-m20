@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-30T19:58:44.762Z",
+  "updated_at": "2026-12-30T20:15:28.560Z",
   "stats": {
-    "total_discovered": 24786,
-    "approved_pending_harvest": 23587,
+    "total_discovered": 24799,
+    "approved_pending_harvest": 23599,
     "harvested_count": 0,
-    "rejected_count": 1199,
+    "rejected_count": 1200,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 23549,
+      "COMMUNITY_AND_EXPERT": 23562,
       "OFFICIAL_DOCUMENTATION": 714,
       "STANDARDS_AND_SPECIFICATIONS": 281,
       "ENGINEERING_BLOGS": 16,
@@ -536934,6 +536934,285 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pubkey-rxdb-learnings.md",
         "fileName": "pubkey-rxdb-learnings.md"
+      }
+    },
+    "SRC-34DDDA7AC022": {
+      "id": "SRC-34DDDA7AC022",
+      "url": "https://github.com/jscutlery/semver",
+      "title": "https://github.com/jscutlery/semver",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T20:15:24.205Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/infinitered-reactotron-learnings.md",
+        "fileName": "infinitered-reactotron-learnings.md"
+      }
+    },
+    "SRC-61D403AEB56B": {
+      "id": "SRC-61D403AEB56B",
+      "url": "https://github.com/infinitered/reactotron/compare/reactotron-redux@3.3.1...reactotron-redux@3.4.0",
+      "title": "https://github.com/infinitered/reactotron/compare/reactotron-redux@3.3.1...reactotron-redux@3.4.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T20:15:24.419Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/infinitered-reactotron-learnings.md",
+        "fileName": "infinitered-reactotron-learnings.md"
+      }
+    },
+    "SRC-0C90A6D78C96": {
+      "id": "SRC-0C90A6D78C96",
+      "url": "https://github.com/infinitered/reactotron/issues/1635",
+      "title": "https://github.com/infinitered/reactotron/issues/1635",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T20:15:24.630Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/infinitered-reactotron-learnings.md",
+        "fileName": "infinitered-reactotron-learnings.md"
+      }
+    },
+    "SRC-B4973B1BDE17": {
+      "id": "SRC-B4973B1BDE17",
+      "url": "https://github.com/infinitered/reactotron/commit/eadae5d06d6c1415dc630b28345cb958ee75c76c",
+      "title": "https://github.com/infinitered/reactotron/commit/eadae5d06d6c1415dc630b28345cb958ee75c76c",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T20:15:24.871Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/infinitered-reactotron-learnings.md",
+        "fileName": "infinitered-reactotron-learnings.md"
+      }
+    },
+    "SRC-D0342D513CAA": {
+      "id": "SRC-D0342D513CAA",
+      "url": "https://github.com/infinitered/reactotron/issues/1113",
+      "title": "https://github.com/infinitered/reactotron/issues/1113",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T20:15:25.091Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/infinitered-reactotron-learnings.md",
+        "fileName": "infinitered-reactotron-learnings.md"
+      }
+    },
+    "SRC-6E75FD1BC46F": {
+      "id": "SRC-6E75FD1BC46F",
+      "url": "https://github.com/infinitered/reactotron/compare/reactotron-redux@3.3.0...reactotron-redux@3.3.1",
+      "title": "https://github.com/infinitered/reactotron/compare/reactotron-redux@3.3.0...reactotron-redux@3.3.1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T20:15:25.300Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/infinitered-reactotron-learnings.md",
+        "fileName": "infinitered-reactotron-learnings.md"
+      }
+    },
+    "SRC-7B361F08EFC4": {
+      "id": "SRC-7B361F08EFC4",
+      "url": "https://github.com/infinitered/reactotron/compare/reactotron-core-ui@3.1.2...reactotron-core-ui@3.2.0",
+      "title": "https://github.com/infinitered/reactotron/compare/reactotron-core-ui@3.1.2...reactotron-core-ui@3.2.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T20:15:25.534Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/infinitered-reactotron-learnings.md",
+        "fileName": "infinitered-reactotron-learnings.md"
+      }
+    },
+    "SRC-94FB1360543E": {
+      "id": "SRC-94FB1360543E",
+      "url": "https://github.com/infinitered/reactotron/compare/reactotron-core-ui@3.1.1...reactotron-core-ui@3.1.2",
+      "title": "https://github.com/infinitered/reactotron/compare/reactotron-core-ui@3.1.1...reactotron-core-ui@3.1.2",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T20:15:25.742Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/infinitered-reactotron-learnings.md",
+        "fileName": "infinitered-reactotron-learnings.md"
+      }
+    },
+    "SRC-79797C29A4D3": {
+      "id": "SRC-79797C29A4D3",
+      "url": "https://github.com/infinitered/reactotron/issues/1636",
+      "title": "https://github.com/infinitered/reactotron/issues/1636",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T20:15:25.951Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/infinitered-reactotron-learnings.md",
+        "fileName": "infinitered-reactotron-learnings.md"
+      }
+    },
+    "SRC-B107C0439151": {
+      "id": "SRC-B107C0439151",
+      "url": "https://github.com/infinitered/reactotron/commit/4f42e6c7306a2221d371168f8c97a57d735e5547",
+      "title": "https://github.com/infinitered/reactotron/commit/4f42e6c7306a2221d371168f8c97a57d735e5547",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T20:15:26.191Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/infinitered-reactotron-learnings.md",
+        "fileName": "infinitered-reactotron-learnings.md"
+      }
+    },
+    "SRC-8C6CBDEC86F2": {
+      "id": "SRC-8C6CBDEC86F2",
+      "url": "https://github.com/infinitered/reactotron/compare/reactotron-core-ui@3.1.0...reactotron-core-ui@3.1.1",
+      "title": "https://github.com/infinitered/reactotron/compare/reactotron-core-ui@3.1.0...reactotron-core-ui@3.1.1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T20:15:26.399Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/infinitered-reactotron-learnings.md",
+        "fileName": "infinitered-reactotron-learnings.md"
+      }
+    },
+    "SRC-E193D7F52FCA": {
+      "id": "SRC-E193D7F52FCA",
+      "url": "http://private.com/",
+      "title": "http://private.com/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-30T20:15:28.351Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/duckdb-duckdb-learnings.md",
+        "fileName": "duckdb-duckdb-learnings.md"
+      }
+    },
+    "SRC-743E7A61C261": {
+      "id": "SRC-743E7A61C261",
+      "url": "https://github.com/duckdb/duckdb/blob/084bb6119c1/src/common/vector_operations/null_operations.cpp",
+      "title": "https://github.com/duckdb/duckdb/blob/084bb6119c1/src/common/vector_operations/null_operations.cpp",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T20:15:28.560Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/duckdb-duckdb-learnings.md",
+        "fileName": "duckdb-duckdb-learnings.md"
       }
     }
   }

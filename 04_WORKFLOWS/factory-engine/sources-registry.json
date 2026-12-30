@@ -88,8 +88,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-30T19:58:05.108Z",
-    "lastVerified": "2026-12-30T19:58:05.108Z",
+    "lastChecked": "2026-12-30T20:15:22.073Z",
+    "lastVerified": "2026-12-30T20:15:22.073Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -159,22 +159,21 @@
     "lastVerified": "2026-12-29T12:28:25.841Z"
   },
   "dathere-qsv": {
-    "name": "qsv",
+    "name": "dathere/qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-30T19:05:17.966Z",
-    "lastVerified": "2026-12-30T19:05:17.966Z",
+    "lastChecked": "2026-12-30T20:15:15.953Z",
+    "lastVerified": "2026-12-30T20:15:15.953Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
-    "contentHash": "eb6898f5c19c40af4ff5b33ecc38601381ab060329a27a8db9e6bdce62c384a8",
+    "contentHash": "5d827371cb6438e8dfc68277d66678b166b5c272dc0b0efbfd80e4002cd88106",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "5a19a175"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1550,9 +1549,9 @@
   "nexus-xyz-nexus-zkvm": {
     "name": "nexus-zkvm",
     "officialUrl": "https://github.com/nexus-xyz/nexus-zkvm",
-    "lastChecked": "2026-12-30T09:07:09.686Z",
+    "lastChecked": "2026-12-30T20:15:06.880Z",
     "revisionIdentifier": "f2ad1265",
-    "lastVerified": "2026-12-30T09:07:09.686Z"
+    "lastVerified": "2026-12-30T20:15:06.880Z"
   },
   "memvid-memvid": {
     "name": "memvid",
@@ -1596,18 +1595,28 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "infinitered-reactotron": {
-    "name": "reactotron",
+    "name": "infinitered/reactotron",
     "officialUrl": "https://github.com/infinitered/reactotron",
-    "lastChecked": "2026-12-26T15:18:19.506Z",
-    "revisionIdentifier": "acdd7c73",
-    "lastVerified": "2026-12-26T15:18:19.506Z"
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-30T20:15:05.997Z",
+    "lastVerified": "2026-12-30T20:15:05.997Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-infinitered-reactotron",
+    "contentHash": "b343dff3691a89e040775e9c6befcf65d5a9431f3501292adef4065de59eeb46",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 11,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "loft-sh-vcluster": {
     "name": "vcluster",
     "officialUrl": "https://github.com/loft-sh/vcluster",
-    "lastChecked": "2026-12-29T11:02:39.661Z",
+    "lastChecked": "2026-12-30T20:15:04.426Z",
     "revisionIdentifier": "29335cbe",
-    "lastVerified": "2026-12-29T11:02:39.661Z"
+    "lastVerified": "2026-12-30T20:15:04.426Z"
   },
   "zama-ai-tfhe-rs": {
     "name": "tfhe-rs",
@@ -2217,9 +2226,9 @@
   "sayanarijit-xplr": {
     "name": "xplr",
     "officialUrl": "https://github.com/sayanarijit/xplr",
-    "lastChecked": "2026-12-28T20:17:26.372Z",
+    "lastChecked": "2026-12-30T20:14:56.889Z",
     "revisionIdentifier": "e91f74b1",
-    "lastVerified": "2026-12-28T20:17:26.372Z"
+    "lastVerified": "2026-12-30T20:14:56.889Z"
   },
   "hf-taichuai-zdtaichu5.0-9b": {
     "name": "TaichuAI/ZDTaichu5.0-9B",
@@ -6801,14 +6810,14 @@
     "officialUrl": "https://github.com/duckdb/duckdb",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-29T07:04:12.891Z",
-    "lastVerified": "2026-12-29T07:04:12.891Z",
+    "lastChecked": "2026-12-30T20:15:14.436Z",
+    "lastVerified": "2026-12-30T20:15:14.436Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-duckdb-duckdb",
-    "contentHash": "c3196802a07754bf81c1d6a81d1a533f830ba57108ae83dc2a410fea918e5bca",
+    "contentHash": "b24dbd64e1bf1e5aa63d790bb455548e3b4b872f9ddbb3d215476ee8f2acbc06",
     "promotedRulesCount": 1,
-    "recentFixesCount": 15,
+    "recentFixesCount": 12,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -13255,6 +13264,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-oliviarossi-minimax-h3_singularity-x-10eros-max_prism",
     "contentHash": "147d1f9967420e4466791549700fd03f05b6211eff6ab2177d61de524d8c0d8b",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-liquidai-lfm3-1.7b-gguf": {
+    "name": "LiquidAI/LFM3-1.7B-GGUF",
+    "officialUrl": "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-30T20:14:59.372Z",
+    "lastVerified": "2026-12-30T20:14:59.372Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-liquidai-lfm3-1-7b-gguf",
+    "contentHash": "7d513ded4916c8b5dbd6ff64273a3506c6f3b9624e342858a720b3858f7f84b8",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T19:58:47.692Z",
+  "last_updated": "2026-12-30T20:15:29.077Z",
   "directives": [
     {
       "id": "CD-001",
@@ -207817,6 +207817,57 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-30",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-R2RC",
+      "directive_title": "release(reactotron-redux): 3.4.0 [skip ci]",
+      "source_repo": "infinitered-reactotron-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-R2RC-release-reactotron-redux-3-4-0-skip-ci.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-30",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-R4FO",
+      "directive_title": "Reset PhysicalAsOfJoin state in BuildPipelines",
+      "source_repo": "duckdb-duckdb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-R4FO-reset-physicalasofjoin-state-in-buildpipelines.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-30",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-QW9R",
+      "directive_title": "name the data drawer and table for screen readers",
+      "source_repo": "dathere/qsv",
+      "source_commit": "6ce1349c",
+      "staged_file": "11_INBOX/candidate-directives/CD-QW9R-name-the-data-drawer-and-table-for-screen-readers.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-30",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-4DD38B",
+      "directive_title": "release(reactotron-redux): 3.4.0 [skip ci]",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "infinitered-reactotron",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-4DD38B-release-reactotron-redux-3-4-0-skip-ci-.md",
+      "staged_date": "2026-12-30"
+    },
+    {
+      "id": "CD-REV-F5BDC3",
+      "directive_title": "Reset PhysicalAsOfJoin state in BuildPipelines",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "duckdb-duckdb",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F5BDC3-reset-physicalasofjoin-state-in-buildpip.md",
+      "staged_date": "2026-12-30"
     }
   ]
 }

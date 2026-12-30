@@ -22921,3 +22921,7 @@
 | `CYCLE-20261230-4HKV` | `2026-12-30T19:57:53.023Z` | `pubkey/rxdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16672` | Yes (`90f452ff...`) |
 | `CYCLE-20261230-4NUM` | `2026-12-30T19:58:01.150Z` | `dragonflydb/dragonfly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16673` | Yes (`80137318...`) |
 | `CYCLE-2026-12-30-PROJ-EVOLVE` | `2026-12-30T19:58:35.591Z` | `fallow-rs-fallow` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-5F4A0BB3` [Domain F] | Yes (`7a108c45...`) |
+| `CYCLE-20261230-QIBV` | `2026-12-30T20:15:00.427Z` | `LiquidAI/LFM3-1.7B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm3-1.7b-gguf-learnings.md` | Yes (`7d513ded...`) |
+| `CYCLE-20261230-QNF2` | `2026-12-30T20:15:07.022Z` | `infinitered/reactotron` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/infinitered-reactotron-learnings.md` | Yes (`b343dff3...`) |
+| `CYCLE-20261230-QUQJ` | `2026-12-30T20:15:16.507Z` | `duckdb/duckdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16674` | Yes (`b24dbd64...`) |
+| `CYCLE-20261230-QVXV` | `2026-12-30T20:15:18.067Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16675` | Yes (`5d827371...`) |

@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "5a19a175",
+    "sourceVersion": "6ce1349c",
     "license": "NOASSERTION",
-    "contentHash": "eb6898f5c19c40af4ff5b33ecc38601381ab060329a27a8db9e6bdce62c384a8",
-    "lastHarvestedAt": "2026-12-30T13:08:09.894Z",
+    "contentHash": "5d827371cb6438e8dfc68277d66678b166b5c272dc0b0efbfd80e4002cd88106",
+    "lastHarvestedAt": "2026-12-30T20:15:18.075Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -2963,10 +2963,10 @@
     "repository": "infinitered/reactotron",
     "platform": "github",
     "sourceUrl": "https://github.com/infinitered/reactotron",
-    "sourceVersion": "acdd7c73",
+    "sourceVersion": "0f360c0d",
     "license": "MIT",
-    "contentHash": "e40f6f518b0751218f3e783c0347d31a77560510f86f5295121f7fa05df9c52b",
-    "lastHarvestedAt": "2026-11-13T21:16:10.986Z",
+    "contentHash": "b343dff3691a89e040775e9c6befcf65d5a9431f3501292adef4065de59eeb46",
+    "lastHarvestedAt": "2026-12-30T20:15:07.029Z",
     "learningId": "learn-github-infinitered-reactotron"
   },
   "beclab-olares": {
@@ -6173,10 +6173,10 @@
     "repository": "duckdb/duckdb",
     "platform": "github",
     "sourceUrl": "https://github.com/duckdb/duckdb",
-    "sourceVersion": "963fdefc",
+    "sourceVersion": "b9d35b27",
     "license": "MIT",
-    "contentHash": "c3196802a07754bf81c1d6a81d1a533f830ba57108ae83dc2a410fea918e5bca",
-    "lastHarvestedAt": "2026-12-29T07:04:15.482Z",
+    "contentHash": "b24dbd64e1bf1e5aa63d790bb455548e3b4b872f9ddbb3d215476ee8f2acbc06",
+    "lastHarvestedAt": "2026-12-30T20:15:16.514Z",
     "learningId": "learn-github-duckdb-duckdb"
   },
   "megh-bari-pattern-craft": {
@@ -11595,8 +11595,8 @@
     "sourceUrl": "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF",
     "sourceVersion": "hf-liquidai-lfm3-1.7b-gguf",
     "license": "Open-Source",
-    "contentHash": "decf57e1b7c0f51dfe646a7618b18e7d45b66b8532fcb397ab82d3893a828c67",
-    "lastHarvestedAt": "2026-12-22T15:40:45.583Z",
+    "contentHash": "7d513ded4916c8b5dbd6ff64273a3506c6f3b9624e342858a720b3858f7f84b8",
+    "lastHarvestedAt": "2026-12-30T20:15:00.435Z",
     "learningId": "learn-huggingface-liquidai-lfm3-1-7b-gguf"
   },
   "hf-speridlabs-idol": {

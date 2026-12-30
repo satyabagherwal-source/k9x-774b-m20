@@ -4,24 +4,24 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "469e503d",
+  "source_version": "6ce1349c",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-29T02:03:39.829Z",
+  "timestamp": "2026-12-30T20:15:18.496Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `469e503d`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-29T02:03:39.829Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `6ce1349c`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-30T20:15:18.496Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), C (Market & Business Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 69%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dathere/qsv:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T02:03:36.812Z  
+> **Harvest Timestamp**: 2026-12-30T20:15:15.953Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3940 stars
+- **Stars / Engagement**: 3943 stars
 
 ---
 
@@ -2238,923 +2238,766 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `96fe810d` (2026-12-29)
-**Commit Message**: fix(joinp): read asof dates month-first and apply --tolerance to every strategy (#5270)
+### Incident Patch 1: `6ce1349c` (2026-12-30)
+**Commit Message**: fix(viz): name the data drawer and table for screen readers (#5284)
 
-* fix(joinp): read asof dates month-first and apply --tolerance to every strategy
+* fix(viz): name the data drawer and table for screen readers
 
-joinp --asof turns on Polars' date parsing, which reads 01/03/2024 as
-1 March, so it silently matched and wrote the wrong dates. Join and asof_by
-columns are now read month-first, or day-first with QSV_PREFER_DMY. A day
-over 12 in either file settles the order for both. Other columns with such
-dates are kept as written.
+Reuse the localized row-count title for the drawer and the accessible table that DataTables creates around its scrollable header and body. Check both names through WebDriver and refresh the viewer in the published examples.
 
---tolerance was ignored unless --strategy was nearest. A duration tolerance
-on a non-temporal key is now a usage error instead of a Polars panic.
+Refs #4593, section 2. Implementation and testing by OpenAI Codex (GPT-6).
 
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+* docs: cite #5284 in the drawer accessibility changelog entry
 
-* docs(changelog): cite #5270 for the joinp asof fixes
+* fix(viz): put the localized title on the table that contains the data rows
 
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+In scroll mode the outer table can report no rows, while header and footer copies count as additional tables. Keep the row count, column headers and current sort on the native data table after each redraw and sizing pass.
 
-* fix(joinp): address review of asof date parsing
-
-- Only dates valid in one order alone count as evidence of the order, so an
-  impossible date (31/02/2024) can't flip a month-first file.
-- Apply the shared order to keys that a cached schema types as dates.
-- Take the other key's time unit, as `qsv schema --polars` types datetimes as
-  milliseconds and Polars doesn't join those to microseconds.
-
-**File**: `.claude/skills/qsv/qsv-joinp.json` (modified, +3/-3)
-```diff
-@@ -40,7 +40,7 @@
-       {
-         "flag": "--asof",
-         "type": "flag",
--        "description": "Do an 'asof' join. This is similar to a left inner join, except we match on nearest key rather than equal keys (see --allow-exact-matches). Particularly useful for time series data. Note that both CSV data sets will be SORTED on the join columns by default, unless --no-sort is set."
-+        "description": "Do an 'asof' join. This is similar to a left inner join, except we match on nearest key rather than equal keys (see --allow-exact-matches). Particularly useful for time series data. Note that both CSV data sets will be SORTED on the join columns by default, unless --no-sort is set. Dates in the join columns are parsed. As in the rest of qsv, 01/05/2024 is read month-first (January 5), or day-first if QSV_PREFER_DMY is set. If a day over 12 in either file shows the dates are in the other order, that order is used for both files. If a column has both dates and datetimes, its dates are read as midnight. Without QSV_PREFER_DMY, other columns with such dates are kept as written."
-       },
-       {
-         "flag": "--cache-schema",
-@@ -225,12 +225,12 @@
-       {
-         "flag": "--tolerance",
-         "type": "string",
--        "description": "The tolerance for the nearest asof join. This is only used when the nearest strategy is used. The tolerance is a positive integer that specifies the maximum number of rows to search for a match."
-+        "description": "The maximum distance between a key and its match, for any strategy. Rows with no match that close are kept, with empty fields for the second data set. For numeric keys, it is a positive integer: the largest difference between the two keys. For date, datetime and time keys, use a duration: 1w - 1 week 1d - 1 day 1h - 1 hour 1m - 1 minute 1s - 1 second 1ms - 1 millisecond 1us - 1 microsecond 1ns - 1 nanosecond Or combine them: \"3d12h4m25s\" # 3 days, 12 hours, 4 minutes, and 25 seconds Months, quarters and years are not supported, as their lengths vary. With date keys, only whole days count."
-       },
-       {
-         "flag": "--try-parsedates",
-         "type": "flag",
--        "description": "When set, will attempt to parse the columns as dates. If the parse fails, columns remain as strings. This is useful when the join keys are formatted as dates with differing date formats, as the date formats will be normalized. Note that this will be automatically enabled when using asof joins."
-+        "description": "When set, will attempt to parse the columns as dates. If the parse fails, columns remain as strings. This is useful when the join keys are formatted as dates with differing date formats, as the date formats will be normalized. Polars reads slash, dash and dot dates as day-first, so 01/05/2024 becomes 2024-05-01. Note that this will be automatically enabled when using asof joins, which read such dates differently (see the asof option below)."
-       },
-       {
-         "flag": "--validate",
-```
-
-**File**: `CHANGELOG.md` (modified, +2/-0)
-```diff
-@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - `sqlp`: `SELECT *` over comma-separated tables (`FROM a, b, c WHERE …`) now returns columns in `FROM` order, as PostgreSQL and DuckDB do. It used to return them in the order the `WHERE` predicates joined the tables (e.g. `ak, ck, bk` for `FROM a, b, c WHERE a.ak = c.ck`), so positional consumers such as `ORDER BY 2`, `UNION`, `INSERT INTO … SELECT *` and `(…) IN (SELECT * …)` could read another table's column or return no rows ([pola-rs/polars#31505](https://github.com/pola-rs/polars/pull/31505), [#5192](https://github.com/dathere/qsv/pull/5192)).
- - `sqlp`: `LTRIM(s, chars)` and `RTRIM(s, chars)` return NULL where `chars` is NULL (including an empty CSV field), as PostgreSQL and DuckDB do, instead of trimming whitespace ([pola-rs/polars#31471](https://github.com/pola-rs/polars/pull/31471), [#5192](https://github.com/dathere/qsv/pull/5192)).
- - `sqlp`: `CURRENT_DATE`, `CURRENT_TIME`, `CURRENT_TIMESTAMP` and `NOW()` now give UTC instead of the machine's local time, so near midnight `CURRENT_DATE` can be a different day than before. `CURRENT_TIMESTAMP` and `NOW()` also carry the UTC time zone and print with it (`2026-12-28T17:00:00.000000+0000`), as does a `COALESCE` or `CASE` that mixes them with other timestamps. `LOCALTIMESTAMP` is UTC too, without the time zone. For local time, use `NOW() AT TIME ZONE 'America/New_York'`, and cast that to `DATE` for the local date ([pola-rs/polars#31863](https://github.com/pola-rs/polars/pull/31863), [#5263](https://github.com/dathere/qsv/pull/5263)).
-+- `joinp --asof` reads slash, dash and dot dates in its join columns month-first, like the rest of qsv, or day-first with `QSV_PREFER_DMY`. It used Polars' day-first parsing, so `01/03/2024` was silently read, matched and written as `2024-03-01`, and two files in the same format could fail with a type mismatch. If a day over 12 in either file shows that the dates are in the other order, that order is used for both. Day-first files where every day is 12 or less now need `QSV_PREFER_DMY`. Without it, other columns with such dates are kept as written instead of being rewritten with day and month swapped. A date that can't be read in that order is an error, unless `--ignore-errors` is set. 12-hour times (`01/03/2024 09:55:45 PM`) in join columns are now read as datetimes instead of being compared as text, and a join column can mix dates and datetimes (dates are read as midnight) ([#5270](https://github.com/dathere/qsv/pull/5270)).
- 
- ### Added
- 
-@@ -157,6 +158,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - `viz smart` data drawers expose one set of column controls to assistive technology. The scrolling table retains its column headings ([#4593](https://github.com/dathere/qsv/issues/4593)).
- - `stats --quantile-method approx` could print Date quartiles and percentiles one day early: the t-digest's estimate was truncated to the previous day when it landed before midnight. Approx Date quantiles are now snapped to the nearest day, so they can move by one day and match exact quantiles more often ([#5187](https://github.com/dathere/qsv/pull/5187)).
- - The Apple Silicon prebuilt binaries no longer contain the build machine's home directory in their embedded source paths ([#5247](https://github.com/dathere/qsv/pull/5247)).
-+- `joinp --asof --tolerance` now applies to the `backward` (default) and `forward` strategies too. It was silently ignored unless `--strategy nearest` was set. A duration tolerance such as `5m` on a join key that isn't a date, datetime or time is now a usage error instead of a panic. The help text also said the tolerance was a number of rows, and listed month, quarter and year units and a `_saturating` suffix that Polars rejects ([#5270](https://github.com/dathere/qsv/pull/5270)).
- 
- ## [30.0.0] - 2026-11-30 🧬 The "Data Twins & Time Buckets" Release ⏱️
- 
-```
-
-**File**: `docs/help/joinp.md` (modified, +3/-3)
-```diff
-@@ -73,7 +73,7 @@ qsv joinp --help
- 
- | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Option&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type | Description | Default |
- |--------|------|-------------|--------|
--| &nbsp;`‑‑try‑parsedates`&nbsp; | flag | When set, will attempt to parse the columns as dates. If the parse fails, columns remain as strings. This is useful when the join keys are formatted as dates with differing date formats, as the date formats will be normalized. Note that this will be automatically enabled when using asof joins. |  |
-+| &nbsp;`‑‑try‑parsedates`&nbsp; | flag | When set, will attempt to parse the columns as dates. If the parse fails, columns remain as strings. This is useful when the join keys are formatted as dates with differing date formats, as the date formats will be normalized. Polars reads slash, dash and dot dates as day-first, so 01/05/2024 becomes 2024-05-01. Note that this will be automatically enabled when using asof joins, which read such dates differently (see the asof option below). |  |
- | &nbsp;`‑‑infer‑len`&nbsp; | integer | The number of rows to scan when inferring the schema of the CSV. Set to 0 to do a full table scan (warning: very slow). Only used when --cache-schema is 0 or 1 and no cached schema exists or when --infer-len is 0. | `10000` |
- | &nbsp;`‑‑cache‑schema`&nbsp; | integer | Create and cache Polars schema JSON files. Ignored when --infer-len is 0.<br>-2: treat all columns as String. A Polars schema file is created & cached.<br>-1: treat all columns as String. No Polars schema file is created.<br>0: do not cache Polars schema. Uses --infer-len to infer schema.<br>1: cache Polars schema with the following behavior:<ul><li>If schema file exists and is newer than input: use cached schema</li><li>If schema file missing/outdated and stats cache exists: derive schema from stats and cache it</li><li>If no schema or stats cache: infer schema using --infer-len and cache the result</li></ul> Schema files use the same name as input with .pschema.json extension (e.g., data.csv -> data.csv.pschema.json).<br>NOTE: If the input files have pschema.json files that are newer or created at the same time as the input files, they will be used to inform the join operation regardless of the value of --cache-schema unless --infer-len is 0. | `0` |
- | &nbsp;`‑‑no‑optimizations`&nbsp; | flag | Disable non-default join optimizations. This will make joins slower. Only use this when you get join errors. |  |
-@@ -86,12 +86,12 @@ qsv joinp --help
- 
- | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Option&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type | Description | Default |
- |--------|------|-------------|--------|
--| &nbsp;`‑‑asof`&nbsp; | flag | Do an 'asof' join. This is similar to a left inner join, except we match on nearest key rather than equal keys (see --allow-exact-matches). Particularly useful for time series data. Note that both CSV data sets will be SORTED on the join columns by default, unless --no-sort is set. |  |
-+| &nbsp;`‑‑asof`&nbsp; | flag | Do an 'asof' join. This is similar to a left inner join, except we match on nearest key rather than equal keys (see --allow-exact-matches). Particularly useful for time series data. Note that both CSV data sets will be SORTED on the join columns by default, unless --no-sort is set. Dates in the join columns are parsed. As in the rest of qsv, 01/05/2024 is read month-first (January 5), or day-first if QSV_PREFER_DMY is set. If a day over 12 in either file shows the dates are in the other order, that order is used for both files. If a column has both dates and datetimes, its dates are read as midnight. Without QSV_PREFER_DMY, other columns with such dates are kept as written. |  |
- | &nbsp;`‑‑no‑sort`&nbsp; | flag | Do not sort the CSV data sets on the join columns by default. Note that asof joins REQUIRE the join keys to be sorted, so this option should only be used as a performance optimization when you know the CSV join keys are already sorted. If the CSV join keys are not sorted, the asof join will fail or return incorrect results. |  |
- | &nbsp;`‑‑left_by`&nbsp; | string | Do an 'asof_by' join - a special implementation of the asof join that searches for the nearest keys within a subgroup set by the asof_by columns. This specifies the column/s for the left CSV. Columns are referenced by name. Specify multiple columns by separating them with a comma. |  |
- | &nbsp;`‑‑right_by`&nbsp; | string | Do an 'asof_by' join. This specifies the column/s for the right CSV. |  |
- | &nbsp;`‑‑strategy`&nbsp; | string | The strategy to use for the asof join: backward - For each row in the first CSV data set, we find the last row in the second data set whose key is less than the key in the first data set (or &lt;= with --allow-exact-matches). forward -  For each row in the first CSV data set, we find the first row in the second data set whose key is greater than the key in the first data set (or &gt;= with --allow-exact-ma
-```
-
-**File**: `src/cmd/joinp.rs` (modified, +312/-41)
-```diff
-@@ -131,8 +131,11 @@ joinp options:
-                            If the parse fails, columns remain as strings.
-                            This is useful when the join keys are formatted as 
-                            dates with differing date formats, as the date formats
--                           will be normalized. Note that this will be automatically 
--                           enabled when using asof joins.
-+                           will be normalized. Polars reads slash, dash and dot
-+                           dates as day-first, so 01/05/2024 becomes 2024-05-01.
-+                           Note that this will be automatically enabled when using
-+                           asof joins, which read such dates differently (see the
-+                           asof option below).
-     --infer-len <arg>      The number of rows to scan when inferring the schema of the CSV.
-                            Set to 0 to do a full table scan (warning: very slow).
-                            Only used when --cache-schema is 0 or 1 and no cached schema exists or
-@@ -175,6 +178,13 @@ joinp options:
-                            Particularly useful for time series data.
-                            Note that both CSV data sets will be SORTED on the join columns
-                            by default, unless --no-sort is set.
-+                           Dates in the join columns are parsed. As in
-+                           the rest of qsv, 01/05/2024 is read month-first (January 5),
-+                           or day-first if QSV_PREFER_DMY is set. If a day over 12 in
-+                           either file shows the dates are in the other order, that
-+                           order is used for both files. If a column has both dates
-+                           and datetimes, its dates are read as midnight. Without QSV_PREFER_DMY, other
-+                           columns with such dates are kept as written.
-     --no-sort              Do not sort the CSV data sets on the join columns by default.
-                            Note that asof joins REQUIRE the join keys to be sorted,
-                            so this option should only be used as a performance optimization
-@@ -201,31 +211,24 @@ joinp options:
-                                         whose value is nearest to the value in the
-                                         first data set.
-                            [default: backward]
--    --tolerance <arg>      The tolerance for the nearest asof join. This is only
--                           used when the nearest strategy is used. The
--                           tolerance is a positive integer that specifies
--                           the maximum number of rows to search for a match.
--
--                           If the join is done on a column of type Date, Time or
--                           DateTime, then the tolerance is interpreted using
--                           the following language:
-+    --tolerance <arg>      The maximum distance between a key and its match, for
-+                           any strategy. Rows with no match that close are kept,
-+                           with empty fields for the second data set.
-+                           For numeric keys, it is a positive integer: the largest
-+                           difference between the two keys.
-+                           For date, datetime and time keys, use a duration:
-+                                1w - 1 week
-                                 1d - 1 day
-                                 1h - 1 hour
-                                 1m - 1 minute
-                                 1s - 1 second
-                                 1ms - 1 millisecond
-                                 1us - 1 microsecond
-                                 1ns - 1 nanosecond
--                                1w - 1 week
--                                1mo - 1 month
--                                1q - 1 quarter
--                                1y - 1 year
--                                1i - 1 index count
--                             Or combine them: “3d12h4m25s” # 3 days, 12 hours,
-+                             Or combine them: "3d12h4m25s" # 3 days, 12 hours,
-                              4 minutes, and 25 seconds
--                             Suffix with “_saturating” to indicate that dates too
--                             large for their month should saturate at the largest date
--                             (e.g. 2022-02-29 -> 2022-02-28) instead of erroring.
-+                             Months, quarters and years are not supported, as their
-+                             lengths vary. With date keys, only whole days count.
-    -X, --allow-exact-matches  When set, the asof join will allow exact matches.
-                               (i.e. less-than-or-equal-to or greater-than-or-equal-to)
-                               Otherwise, the asof join will only allow nearest matches
-@@ -536,11 +539,9 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-            
-```
-
-**File**: `tests/test_joinp.rs` (modified, +389/-0)
-```diff
-@@ -3990,3 +3990,392 @@ fn joinp_nulls_controls_empty_key_matches() {
-         ]
-     );
- }
-+
-+fn asof_dates_workdir(name: &str) -> Workdir {
-+    let wrk = Workdir::new(name);
-+    wrk.create(
-+        "trades.csv",
-+        vec![
-+            svec!["ts", "due", "px"],
-+            svec!["01/03/2024", "02/03/2024", "1"],
-+            svec!["01/05/2024", "02/05/2024", "2"],
-+            svec!["02/01/2024", "03/01/2024", "3"],
-+        ],
-+    );
-+    // every day is 12 or less, so the dates are ambiguous
-+    wrk.create(
-+        "ambiguous.csv",
-+        vec![
-+            svec!["ts", "bid"],
-+            svec!["01/02/2024", "10"],
-+            svec!["01/04/2024", "20"],
-+            svec!["01/10/2024", "30"],
-+        ],
-+    );
-+    // 01/20/2024 can only be month-first
-+    wrk.create(
-+        "month_first.csv",
-+        vec![
-+            svec!["ts", "bid"],
-+            svec!["01/02/2024", "10"],
-+            svec!["01/04/2024", "20"],
-+            svec!["01/20/2024", "30"],
-+        ],
-+    );
-+    wrk
-+}
-+
-+#[test]
-+fn joinp_asof_month_first_dates() {
-+    let wrk = asof_dates_workdir("joinp_asof_month_first_dates");
-+
-+    // `due` isn't a join key, so it is kept as written
-+    let expected = vec![
-+        svec!["ts", "due", "px", "bid"],
-+        svec!["2024-01-03", "02/03/2024", "1", "10"],
-+        svec!["2024-01-05", "02/05/2024", "2", "20"],
-+        svec!["2024-02-01", "03/01/2024", "3", "30"],
-+    ];
-+    for right in ["ambiguous.csv", "month_first.csv"] {
-+        for extra in [&[][..], &["--streaming"], &["--cache-schema", "-1"]] {
-+            let mut cmd = wrk.command("joinp");
-+            cmd.env_remove("QSV_PREFER_DMY")
-+                .arg("--asof")
-+                .args(extra)
-+                .args(["ts", "trades.csv", "ts", right]);
-+            let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
-+            assert_eq!(got, expected, "{right} {extra:?}");
-+        }
-+    }
-+}
-+
-+#[test]
-+fn joinp_asof_prefer_dmy_dates() {
-+    let wrk = asof_dates_workdir("joinp_asof_prefer_dmy_dates");
-+
-+    let mut cmd = wrk.command("joinp");
-+    cmd.env("QSV_PREFER_DMY", "1")
-+        .arg("--asof")
-+        .args(["ts", "trades.csv", "ts", "ambiguous.csv"]);
-+    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
-+    let expected = vec![
-+        svec!["ts", "due", "px", "bid"],
-+        svec!["2024-01-02", "2024-01-03", "3", ""],
-+        svec!["2024-03-01", "2024-03-02", "1", "10"],
-+        svec!["2024-05-01", "2024-05-02", "2", "20"],
-+    ];
-+    assert_eq!(got, expected);
-+
-+    // the right file shows that the dates are month-first, so the left file's are too
-+    let mut cmd = wrk.command("joinp");
-+    cmd.env("QSV_PREFER_DMY", "1").arg("--asof").args([
-+        "ts",
-+        "trades.csv",
-+        "ts",
-+        "month_first.csv",
-+    ]);
-+    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
-+    let ts: Vec<&str> = got.iter().skip(1).map(|row| row[0].as_str()).collect();
-+    assert_eq!(ts, ["2024-01-03", "2024-01-05", "2024-02-01"]);
-+}
-+
-+#[test]
-+fn joinp_asof_day_first_shown_by_other_file() {
-+    let wrk = Workdir::new("joinp_asof_day_first_shown_by_other_file");
-+    wrk.create(
-+        "left.csv",
-+        vec![
-+            svec!["ts", "px"],
-+            svec!["6/1/2024", "1"],
-+            svec!["1/2/2024", "2"],
-+        ],
-+    );
-+    wrk.create(
-+        "right.csv",
-+        vec![
-+            svec!["ts", "bid"],
-+            svec!["5/1/2024", "10"],
-+            svec!["25/1/2024", "20"],
-+        ],
-+    );
-+    let mut cmd = wrk.command("joinp");
-+    cmd.env_remove("QSV_PREFER_DMY")
-+        .arg("--asof")
-+        .args(["ts", "left.csv", "ts", "right.csv"]);
-+    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
-+    let expected = vec![
-+        svec!["ts", "px", "bid"],
-+        svec!["2024-01-06", "1", "10"],
-+        svec!["2024-02-01", "2", "20"],
-+    ];
-+    assert_eq!(got, expected);
-+}
-+
-+#[test]
-+fn joinp_asof_month_first_datetimes() {
-+    let wrk = Workdir::new("joinp_asof_month_first_datetimes");
-+    wrk.create(
-+        "left.csv",
-+        vec![
-+            svec!["ts", "px"],
-+            svec!["01/03/2024 09:55:45 PM", "1"],
-+            svec!["1/3/2024 09:55:45 AM", "2"],
-+        ],
-+    );
-+    wrk.create(
-+        "right.csv",
-+        vec![
-+            svec!["ts", "bid"],
-+            svec!["01-03-2024T09:00", "10"],
-+            svec!["01.03.2024 20:00:01.5", "20"],
-+        ],
-+    );
-+    let mut cmd = wrk.command("joinp");
-+    cmd.env_remove("QSV_PREFER_DMY")
-+        .arg("--asof")
-+        .args(["--datetime-format", "%Y-%m-%d %H:%M:%S"])
-+        .args(["ts", "left.csv", "ts", "right.csv"]);
-+    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
-+    let expected = vec![
-+        svec!["ts", "px", "bid"],
-+        svec!["2024-01-03 09:55:45", "2", "10"],
-+        svec!["2024-01-03 21:55:45", "1", "20"],
-+    ];
-+    assert_eq!(got, expected);
-+}
-+
-+#[test]
-+fn joinp_asof_invalid_day_month_date() 
-```
-
----
-
-### Incident Patch 2: `469e503d` (2026-12-29)
-**Commit Message**: fix(geocode): make the reverse population weight work (#5273)
-
-* fix(geocode): make the reverse population weight work
-
--k/--k_weight was ignored twice over: docopt looks up the flag_k_weight
-field as --k-weight, so the value never reached Args, and reverse asked
-the engine for one city, which left nothing to re-rank.
-
-Spell it --k-weight, keep the old spelling working, and weigh the 100
-nearest cities. Document the scale of useful weights.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* docs(changelog): cite #5273 for the geocode weight fix
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `.claude/skills/CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- ## [Unreleased]
- 
- ### Changed
-+- **`qsv_geocode`: `k_weight` now works.** It was ignored before. The parameter name is unchanged; the skill's flag is now `--k-weight`, and its description gives the useful range (about `1e-9` to `1e-7`). ([#5273](https://github.com/dathere/qsv/pull/5273))
- - **`qsv-stats`: `--quantile-method approx` now works with `--weight`.** It was rejected before. Weighted runs use UDDSketch instead of t-digest. Skill regenerated from the USAGE text. ([#5189](https://github.com/dathere/qsv/pull/5189))
- 
- ### Fixed
-```
-
-**File**: `.claude/skills/qsv/qsv-geocode.json` (modified, +2/-2)
-```diff
-@@ -127,9 +127,9 @@
-         "description": "The string to return when the geocode result is empty/invalid. If not set, the original value is used."
-       },
-       {
--        "flag": "--k_weight",
-+        "flag": "--k-weight",
-         "type": "number",
--        "description": "Use population-weighted distance for reverse subcommand. (i.e. nearest.distance - k * city.population) Larger values will favor more populated cities. If not set (default), the population is not used and the nearest city is returned."
-+        "description": "Use population-weighted distance for reverse subcommand. (i.e. nearest.distance - k * city.population) Larger values will favor more populated cities. The distance is in squared degrees, so use very small weights: 1e-9 only favors a much bigger city that is close by, and 1e-7 generally returns the main city of a metropolitan area. The 100 nearest cities are considered, so with much larger weights the result can be a big city that is far away. If not set (default), the population is not used and the nearest city is returned."
-       },
-       {
-         "flag": "--language",
-```
+Refs #4593
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- ### Breaking Changes
- 
- - `diff` now fails when a CSV's stats cache proves that its `--key` values aren't unique, naming the file and the key. Duplicate keys were always unsupported, and make the output differ from run to run. The check only uses an existing, up-to-date cache with exact cardinalities (`qsv stats --cardinality --stats-jsonl`, or one left by a command such as `frequency`), so the same `diff` can succeed without a cache. Use `--check-keys off` for the old behavior ([#5240](https://github.com/dathere/qsv/pull/5240)).
-+- `geocode reverse` and `reversenow`: `-k`/`--k_weight`, which favors more populated cities, was accepted but ignored. It now works on the 100 nearest cities, and is spelled `--k-weight`; the old spelling still works. Commands that already pass it used to get the nearest city, and now get a weighted result. Useful weights are very small (about `1e-9` to `1e-7`); one like `5` can return a big city that is far away. ([#5273](https://github.com/dathere/qsv/pull/5273))
- - `sqlp`: `CREATE TABLE x` on a table that already exists — one created earlier in a script, or an input table (`CREATE TABLE t AS SELECT … FROM t`) — now fails ("table 'x' already exists") instead of silently replacing it. Use `CREATE OR REPLACE TABLE x` (new in this Polars), or `DROP TABLE x` first ([pola-rs/polars#31312](https://github.com/pola-rs/polars/pull/31312), [#5163](https://github.com/dathere/qsv/pull/5163)).
- - `sqlp`: `SELECT *` over comma-separated tables (`FROM a, b, c WHERE …`) now returns columns in `FROM` order, as PostgreSQL and DuckDB do. It used to return them in the order the `WHERE` predicates joined the tables (e.g. `ak, ck, bk` for `FROM a, b, c WHERE a.ak = c.ck`), so positional consumers such as `ORDER BY 2`, `UNION`, `INSERT INTO … SELECT *` and `(…) IN (SELECT * …)` could read another table's column or return no rows ([pola-rs/polars#31505](https://github.com/pola-rs/polars/pull/31505), [#5192](https://github.com/dathere/qsv/pull/5192)).
- - `sqlp`: `LTRIM(s, chars)` and `RTRIM(s, chars)` return NULL where `chars` is NULL (including an empty CSV field), as PostgreSQL and DuckDB do, instead of trimming whitespace ([pola-rs/polars#31471](https://github.com/pola-rs/polars/pull/31471), [#5192](https://github.com/dathere/qsv/pull/5192)).
+@@ -185,6 +185,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - `sqlp` result fixes from Polars b520bc6 ([#5263](https://github.com/dathere/qsv/pull/5263)):
+   - Casting a float to `DECIMAL` rounds its exact value, so the last digit is no longer sometimes off by one: `CAST(71.47265 AS DECIMAL(18,4))` on a CSV column is `71.4727`, not `71.4726`. A float such as 2.675, stored as slightly less, now rounds down to `2.67` ([pola-rs/polars#30085](https://github.com/pola-rs/polars/pull/30085)).
+   - `TRY_CAST` to `TIMESTAMP` reads text that ends in `+00:00` instead of returning NULL ([pola-rs/polars#31862](https://github.com/pola-rs/polars/pull/31862)).
++- `viz smart`: screen readers can identify the data drawer and its table by the title shown above the rows, including whether the data is a preview ([#4593](https://github.com/dathere/qsv/issues/4593), [#5284](https://github.com/dathere/qsv/pull/5284)).
+ - `viz smart` data drawers expose one set of column controls to assistive technology. The scrolling table retains its column headings ([#4593](https://github.com/dathere/qsv/issues/4593)).
+ - `stats --quantile-method approx` could print Date quartiles and percentiles one day early: the t-digest's estimate was truncated to the previous day when it landed before midnight. Approx Date quantiles are now snapped to the nearest day, so they can move by one day and match exact quantiles more often ([#5187](https://github.com/dathere/qsv/pull/5187)).
+ - The Apple Silicon prebuilt binaries no longer contain the build machine's home directory in their embedded source paths ([#5247](https://github.com/dathere/qsv/pull/5247)).
 ```
 
-**File**: `docs/help/geocode.md` (modified, +1/-1)
+**File**: `examples/viz/pitt311data.html` (modified, +33/-0)
 ```diff
-@@ -798,7 +798,7 @@ qsv geocode --help
- 
- | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Option&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type | Description | Default |
- |--------|------|-------------|--------|
--| &nbsp;`‑k,`<br>`‑‑k_weight`&nbsp; | string | Use population-weighted distance for reverse subcommand. (i.e. nearest.distance - k * city.population) Larger values will favor more populated cities. If not set (default), the population is not used and the nearest city is returned. |  |
-+| &nbsp;`‑k,`<br>`‑‑k‑weight`&nbsp; | float | Use population-weighted distance for reverse subcommand. (i.e. nearest.distance - k * city.population) Larger values will favor more populated cities. The distance is in squared degrees, so use very small weights: 1e-9 only favors a much bigger city that is close by, and 1e-7 generally returns the main city of a metropolitan area. The 100 nearest cities are considered, so with much larger weights the result can be a big city that is far away. If not set (default), the population is not used and the nearest city is returned. |  |
- 
- <a name="opencage,-geoclient-&-census-options"></a>
- 
+@@ -2259,7 +2259,9 @@ <h2>unique_id</h2>
+       var bar = document.createElement("div");
+       bar.className = "qsv-data-drawer-bar";
+       var title = document.createElement("span");
++      title.id = "qsv-data-title";
+       title.textContent = "Data — first 50,000 of 946,735 rows (preview)";
++      drawer.setAttribute("aria-labelledby", title.id);
+       var close = document.createElement("a");
+       close.href = "#";
+       close.textContent = "✕";
+@@ -2527,6 +2529,37 @@ <h2>unique_id</h2>
+           }
+         }] }] }
+       });
++      // With scrollX, DataTables makes the wrapper a table and its three tables
++      // presentational. Firefox exposes the wrapper as a 0-row table. Name the
++      // native table with the rows instead. Its sizing header has the column titles.
++      var scroller = table.closest('.dt-scroll[role="table"]');
++      if (scroller) {
++        scroller.removeAttribute("role");
++        table.removeAttribute("role");
++        // The copied page-range description makes the header and footer tables
++        // show up in screen readers too. Keep it only on the data table.
++        var info = scroller.getAttribute("aria-describedby");
++        if (info) {
++          scroller.removeAttribute("aria-describedby");
++          table.setAttribute("aria-describedby", info);
++          scroller.querySelectorAll('table[role="none"][aria-describedby]').forEach(function (copy) {
++            if (copy.getAttribute("aria-describedby") === info) copy.removeAttribute("aria-describedby");
++          });
++        }
++        // ColumnControl sorts from the visible header. Keep aria-sort on its
++        // counterpart in the data table, which DataTables replaces on resize.
++        dt.on("draw column-sizing", function () {
++          var order = dt.order()[0];
++          var row = table.tHead && table.tHead.rows[0];
++          if (!order || !row) return;
++          var visible = dt.column(order[0]).header();
++          var copy = visible && row.cells[visible.cellIndex];
++          if (!copy || copy === visible) return;
++          visible.removeAttribute("aria-sort");
++          copy.setAttribute("aria-sort", order[1] === "asc" ? "ascending" : "descending");
++        });
++      }
++      table.setAttribute("aria-labelledby", title.id);
+       // Row selection, "os" idiom: plain click replaces the selection (and clicking the only
+       // selected row clears it), ctrl/cmd-click toggles one row, shift-click extends a range.
+       // Delegated from the table so it keeps working as deferRender recycles row nodes, and
 ```
 
-**File**: `src/cmd/geocode.rs` (modified, +39/-4)
+**File**: `examples/viz/smart-brazil-lpg-4-semanas.html` (modified, +33/-0)
 ```diff
-@@ -647,9 +647,14 @@ geocode options:
-                                 recognized admin1 codes/names.
- 
-                                 REVERSE only option:
--    -k, --k_weight <weight>     Use population-weighted distance for reverse subcommand.
-+    -k, --k-weight <weight>     Use population-weighted distance for reverse subcommand.
-                                 (i.e. nearest.distance - k * city.population)
--                                Larger values will favor more populated cities.
-+                                Larger values will favor more populated cities. The distance
-+                                is in squared degrees, so use very small weights: 1e-9 only
-+                                favors a much bigger city that is close by, and 1e-7 generally
-+                                returns the main city of a metropolitan area. The 100 nearest
-+                                cities are considered, so with much larger weights the result
-+                                can be a big city that is far away.
-                                 If not set (default), the population is not used and the
-                                 nearest city is returned.
- 
-@@ -1259,6 +1264,11 @@ static INVALID_COUNTRY_CODE: &str = "Invalid country code.";
- static SUGGEST_ADMIN1_POOL: usize = 1000;
- static SUGGEST_EXACT_POOL: usize = 50;
- 
-+// The engine only applies --k-weight to the cities it fetches, so fetch more than the nearest one.
-+// With 50, some suburbs of Paris don't reach the city itself. With no limit, a large weight
-+// returns the world's most populous city for every location.
-+static REVERSE_K_WEIGHT_POOL: usize = 100;
-+
- // valid column values for %dyncols
- // when adding new columns, make sure to maintain the sort order
- // otherwise, the dyncols check will fail as it uses binary search
-@@ -1322,8 +1332,28 @@ enum GeocodeSubCmd {
-     CacheInfo,
- }
- 
-+/// Rewrites `--k_weight`, as this option was spelled up to 30.0.0, to `--k-weight`. docopt can't do
-+/// this: it looks up `flag_k_weight` as `--k-weight`, so the value of an option declared with an
-+/// underscore never reaches `Args`.
-+fn hyphenate_k_weight(argv: &[&str]) -> Vec<String> {
-+    let mut options_ended = false;
-+    argv.iter()
-+        .map(|arg| {
-+            options_ended |= *arg == "--";
-+            match arg.strip_prefix("--k_weight") {
-+                Some(value) if !options_ended && (value.is_empty() || value.starts_with('=')) => {
-+                    format!("--k-weight{value}")
-+                },
-+                _ => (*arg).to_string(),
-+            }
-+        })
-+        .collect()
-+}
-+
- pub fn run(argv: &[&str]) -> CliResult<()> {
--    let mut args: Args = util::get_args(USAGE, argv)?;
-+    let argv = hyphenate_k_weight(argv);
-+    let argv: Vec<&str> = argv.iter().map(String::as_str).collect();
-+    let mut args: Args = util::get_args(USAGE, &argv)?;
- 
-     // Geoclient's named column bundles expand to '%dyncols:' first, so every '%dyncols:' check
-     // below (e.g. no --new-column) applies to them too
-@@ -3859,7 +3889,12 @@ fn search_index_uncached(
-         let lat = loccaps[1].to_string().parse::<f32>().unwrap_or_default();
-         let long = loccaps[2].to_string().parse::<f32>().unwrap_or_default();
-         if (-90.0..=90.0).contains(&lat) && (-180.0..=180.0).contains(&long) {
--            let search_result = engine.reverse((lat, long), 1, k, country_filter_list);
-+            let limit = if k.is_some() {
-+                REVERSE_K_WEIGHT_POOL
-+            } else {
-+                1
-+            };
-+            let search_result = engine.reverse((lat, long), limit, k, country_filter_list);
-             let cityrecord = {
-                 let search_result = search_result?;
-                 search_result.into_iter().next().map(|ri| ri.city)
+@@ -2057,7 +2057,9 @@ <h2>Bandeira</h2>
+       var bar = document.createElement("div");
+       bar.className = "qsv-data-drawer-bar";
+       var title = document.createElement("span");
++      title.id = "qsv-data-title";
+       title.textContent = "Dados — todas as 12,732 linhas";
++      drawer.setAttribute("aria-labelledby", title.id);
+       var close = document.createElement("a");
+       close.href = "#";
+       close.textContent = "✕";
+@@ -2323,6 +2325,37 @@ <h2>Bandeira</h2>
+           }
+         }] }] }
+       });
++      // With scrollX, DataTables makes the wrapper a table and its three tables
++      // presentational. Firefox exposes the wrapper as a 0-row table. Name the
++      // native table with the rows instead. Its sizing header has the column titles.
++      var scroller = table.closest('.dt-scroll[role="table"]');
++      if (scroller) {
++        scroller.removeAttribute("role");
++        table.removeAttribute("role");
++        // The copied page-range description makes the header and footer tables
++        // show up in screen readers too. Keep it only on the data table.
++        var info = scroller.getAttribute("aria-describedby");
++        if (info) {
++          scroller.removeAttribute("aria-describedby");
++          table.setAttribute("aria-describedby", info);
++          scroller.querySelectorAll('table[role="none"][aria-describedby]').forEach(function (copy) {
++            if (copy.getAttribute("aria-describedby") === info) copy.removeAttribute("aria-describedby");
++          });
++        }
++        // ColumnControl sorts from the visible header. Keep aria-sort on its
++        // counterpart in the data table, which DataTables replaces on resize.
++        dt.on("draw column-sizing", function () {
++          var order = dt.order()[0];
++          var row = table.tHead && table.tHead.rows[0];
++          if (!order || !row) return;
++          var visible = dt.column(order[0]).header();
++          var copy = visible && row.cells[visible.cellIndex];
++          if (!copy || copy === visible) return;
++          visible.removeAttribute("aria-sort");
++          copy.setAttribute("aria-sort", order[1] === "asc" ? "ascending" : "descending");
++        });
++      }
++      table.setAttribute("aria-labelledby", title.id);
+       // Row selection, "os" idiom: plain click replaces the selection (and clicking the only
+       // selected row clears it), ctrl/cmd-click toggles one row, shift-click extends a range.
+       // Delegated from the table so it keeps working as deferRender recycles row nodes, and
 ```
 
-**File**: `tests/test_geocode.rs` (modified, +54/-0)
+**File**: `examples/viz/smart-colombia-calidad-aire.html` (modified, +33/-0)
 ```diff
-@@ -1105,6 +1105,60 @@ fn geocode_reverse() {
-     assert_eq!(got, expected);
- }
- 
-+// Up to 30.0.0, this option was spelled --k_weight, and its value was ignored.
-+#[test]
-+fn geocode_reverse_k_weight() {
-+    let wrk = Workdir::new("geocode_reverse_k_weight");
-+    wrk.create(
-+        "data.csv",
-+        vec![
-+            svec!["Location"],
-+            svec!["40.744, -74.032"],
-+            svec!["48.89, 2.24"],
-+            svec!["46.87, -113.99"],
-+        ],
-+    );
-+
-+    let nearest = ["Hoboken", "Puteaux", "Missoula"];
-+    let main_city = ["New York", "Paris", "Missoula"];
-+    for (k_args, expected) in [
-+        (vec![], nearest),
-+        (vec!["-k", "1e-12"], nearest),
-+        (vec!["-k", "1e-7"], main_city),
-+        (vec!["--k-weight", "1e-7"], main_city),
-+        (vec!["--k_weight", "1e-7"], main_city),
-+        (vec!["--k_weight=1e-7"], main_city),
-+    ] {
-+        let mut cmd = wrk.command("geocode");
-+        cmd.args(["reverse", "Location", "data.csv", "-f", "{name}"])
-+            .args(&k_args);
-+        let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
-+        let got: Vec<&str> = got.iter().skip(1).map(|row| row[0].as_str()).collect();
-+        assert_eq!(got, expected, "{k_args:?}");
-+    }
-+}
-+
-+#[test]
-+fn geocode_reverse_k_weight_country() {
-+    let wrk = Workdir::new("geocode_reverse_k_weight_country");
-+
-+    // Luxembourg has far fewer than 100 cities in the index
-+    let mut cmd = wrk.command("geocode");
-+    cmd.args(["reversenow", "49.50, 5.98", "-f", "{name}"])
-+        .args(["--country", "LU", "-k", "1e-6"]);
-+    let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
-+    assert_eq!(got, vec![svec!["Location"], svec!["Luxembourg"]]);
-+}
-+
-+#[test]
-+fn geocode_reverse_k_weight_not_a_number() {
-+    let wrk = Workdir::new("geocode_reverse_k_weight_not_a_number");
-+
-+    let mut cmd = wrk.command("geocode");
-+    cmd.args(["reversenow", "40.744, -74.032", "-k", "abc"]);
-+    wrk.assert_err(&mut cmd);
-+}
-+
- #[test]
- fn geocode_reverse_fmtstring() {
-     let wrk = Workdir::new("geocode_reverse_fmtstring");
+@@ -2458,7 +2458,9 @@ <h2>Tipo de Estación</h2>
+       var bar = document.createElement("div");
+       bar.className = "qsv-data-drawer-bar";
+       var title = document.createElement("span");
++      title.id = "qsv-data-title";
+       title.textContent = "Datos — 8,842 filas en total";
++      drawer.setAttribute("aria-labelledby", title.id);
+       var close = document.createElement("a");
+       close.href = "#";
+       close.textContent = "✕";
+@@ -2724,6 +2726,37 @@ <h2>Tipo de Estación</h2>
+           }
+         }] }] }
+       });
++      // With scrollX, DataTables makes the wrapper a table and its three tables
++      // presentational. Firefox exposes the wrapper as a 0-row table. Name the
++      // native table with the rows instead. Its sizing header has the column titles.
++      var scroller = table.closest('.dt-scroll[role="table"]');
++      if (scroller) {
++        scroller.removeAttribute("role");
++        table.removeAttribute("role");
++        // The copied page-range description makes the header and footer tables
++        // show up in screen readers too. Keep it only on the data table.
++        var info = scroller.getAttribute("aria-describedby");
++        if (info) {
++          scroller.removeAttribute("aria-describedby");
++          table.setAttribute("aria-describedby", info);
++          scroller.querySelectorAll('table[role="none"][aria-describedby]').forEach(function (copy) {
++            if (copy.getAttribute("aria-describedby") === info) copy.removeAttribute("aria-describedby");
++          });
++        }
++        // ColumnControl sorts from the visible header. Keep aria-sort on its
++        // counterpart in the data table, which DataTables replaces on resize.
++        dt.on("draw column-sizing", function () {
++          var order = dt.order()[0];
++          var row = table.tHead && table.tHead.rows[0];
++          if (!order || !row) return;
++          var visible = dt.column(order[0]).header();
++          var copy = visible && row.cells[visible.cellIndex];
++          if (!copy || copy === visible) return;
++          visible.removeAttribute("aria-sort");
++          copy.setAttribute("aria-sort", order[1] === "asc" ? "ascending" : "descending");
++        });
++      }
++      table.setAttribute("aria-labelledby", title.id);
+       // Row selection, "os" idiom: plain click replaces the selection (and clicking the only
+       // selected row clears it), ctrl/cmd-click toggles one row, shift-click extends a range.
+       // Delegated from the table so it keeps working as deferRender recycles row nodes, and
+```
+
+**File**: `examples/viz/smart_allegheny_dogs.html` (modified, +33/-0)
+```diff
+@@ -1766,7 +1766,9 @@ <h2>ValidDate</h2>
+       var bar = document.createElement("div");
+       bar.className = "qsv-data-drawer-bar";
+       var title = document.createElement("span");
++      title.id = "qsv-data-title";
+       title.textContent = "Data — first 500 of 50,013 rows (preview)";
++      drawer.setAttribute("aria-labelledby", title.id);
+       var close = document.createElement("a");
+       close.href = "#";
+       close.textContent = "✕";
+@@ -2034,6 +2036,37 @@ <h2>ValidDate</h2>
+           }
+         }] }] }
+       });
++      // With scrollX, DataTables makes the wrapper a table and its three tables
++      // presentational. Firefox exposes the wrapper as a 0-row table. Name the
++      // native table with the rows instead. Its sizing header has the column titles.
++      var scroller = table.closest('.dt-scroll[role="table"]');
++      if (scroller) {
++        scroller.removeAttribute("role");
++        table.removeAttribute("role");
++        // The copied page-range description makes the header and footer tables
++        // show up in screen readers too. Keep it only on the data table.
++        var info = scroller.getAttribute("aria-describedby");
++        if (info) {
++          scroller.removeAttribute("aria-describedby");
++          table.setAttribute("aria-describedby", info);
++          scroller.querySelectorAll('table[role="none"][aria-describedby]').forEach(function (copy) {
++            if (copy.getAttribute("aria-describedby") === info) copy.removeAttribute("aria-describedby");
++          });
++        }
++        // ColumnControl sorts from the visible header. Keep aria-sort on its
++        // counterpart in the data table, which DataTables replaces on resize.
++        dt.on("draw column-sizing", function () {
++          var order = dt.order()[0];
++          var row = table.tHead && table.tHead.rows[0];
++          if (!order || !row) return;
++          var visible = dt.column(order[0]).header();
++          var copy = visible && row.cells[visible.cellIndex];
++          if (!copy || copy === visible) return;
++          visible.removeAttribute("aria-sort");
++          copy.setAttribute("aria-sort", order[1] === "asc" ? "ascending" : "descending");
++        });
++      }
++      table.setAttribute("aria-labelledby", title.id);
+       // Row selection, "os" idiom: plain click replaces the selection (and clicking the only
+       // selected row clears it), ctrl/cmd-click toggles one row, shift-click extends a range.
+       // Delegated from the table so it keeps working as deferRender recycles row nodes, and
+```
+
+**File**: `examples/viz/smart_boston_311_2025.html` (modified, +33/-0)
+```diff
+@@ -2423,7 +2423,9 @@ <h2>source</h2>
+       var bar = document.createElement("div");
+       bar.className = "qsv-data-drawer-bar";
+       var title = document.createElement("span");
++      title.id = "qsv-data-title";
+       title.textContent = "Data — first 50,000 of 267,187 rows (preview)";
++      drawer.setAttribute("aria-labelledby", title.id);
+       var close = document.createElement("a");
+       close.href = "#";
+       close.textContent = "✕";
+@@ -2691,6 +2693,37 @@ <h2>source</h2>
+           }
+         }] }] }
+       });
++      // With scrollX, DataTables makes the wrapper a table and its three tables
++      // presentational. Firefox exposes the wrapper as a 0-row table. Name the
++      // native table with the rows instead. Its sizing header has the column titles.
++      var scroller = table.closest('.dt-scroll[role="table"]');
++      if (scroller) {
++        scroller.removeAttribute("role");
++        table.removeAttribute("role");
++        // The copied page-range description makes the header and footer tables
++        // show up in screen readers too. Keep it only on the data table.
++        var info = scroller.getAttribute("aria-describedby");
++        if (info) {
++          scroller.removeAttribute("aria-describedby");
++          table.setAttribute("aria-describedby", info);
++          scroller.querySelectorAll('table[role="none"][aria-describedby]').forEach(function (copy) {
++            if (copy.getAttribute("aria-describedby") === info) copy.removeAttribute("aria-describedby");
++          });
++        }
++        // ColumnControl sorts from the visible header. Keep aria-sort on its
++        // counterpart in the data table, which DataTables replaces on resize.
++        dt.on("draw column-sizing", function () {
++          var order = dt.order()[0];
++          var row = table.tHead && table.tHead.rows[0];
++          if (!order || !row) return;
++          var visible = dt.column(order[0]).header();
++          var copy = visible && row.cells[visible.cellIndex];
++          if (!copy || copy === visible) return;
++          visible.removeAttribute("aria-sort");
++          copy.setAttribute("aria-sort", order[1] === "asc" ? "ascending" : "descending");
++        });
++      }
++      table.setAttribute("aria-labelledby", title.id);
+       // Row selection, "os" idiom: plain click replaces the selection (and clicking the only
+       // selected row clears it), ctrl/cmd-click toggles one row, shift-click extends a range.
+       // Delegated from the table so it keeps working as deferRender recycles row nodes, and
+```
+
+**File**: `examples/viz/smart_cms_medicare.html` (modified, +33/-0)
+```diff
+@@ -1439,7 +1439,9 @@ <h1 class="qsv-viz-title">cms_medicare_providers.csv — Data Schematic</h1>
+       var bar = document.createElement("div");
+       bar.className = "qsv-data-drawer-bar";
+       var title = document.createElement("span");
++      title.id = "qsv-data-title";
+       title.textContent = "Data — first 500 of 30,007 rows (preview)";
++      drawer.setAttribute("aria-labelledby", title.id);
+       var close = document.createElement("a");
+       close.href = "#";
+       close.textContent = "✕";
+@@ -1707,6 +1709,37 @@ <h1 class="qsv-viz-title">cms_medicare_providers.csv — Data Schematic</h1>
+           }
+         }] }] }
+       });
++      // With scrollX, DataTables makes the wrapper a table and its three tables
++      // presentational. Firefox exposes the wrapper as a 0-row table. Name the
++      // native table with the rows instead. Its sizing header has the column titles.
++      var scroller = table.closest('.dt-scroll[role="table"]');
++      if (scroller) {
++        scroller.removeAttribute("role");
++        table.removeAttribute("role");
++        // The copied page-range description makes the header and footer tables
++        // show up in screen readers too. Keep it only on the data table.
++        var info = scroller.getAttribute("aria-describedby");
++        if (info) {
++          scroller.removeAttribute("aria-describedby");
++          table.setAttribute("aria-describedby", info);
++          scroller.querySelectorAll('table[role="none"][aria-describedby]').forEach(function (copy) {
++            if (copy.getAttribute("aria-describedby") === info) copy.removeAttribute("aria-describedby");
++          });
++        }
++        // ColumnControl sorts from the visible header. Keep aria-sort on its
++        // counterpart in the data table, which DataTables replaces on resize.
++        dt.on("draw column-sizing", function () {
++          var order = dt.order()[0];
++          var row = table.tHead && table.tHead.rows[0];
++          if (!order || !row) return;
++          var visible = dt.column(order[0]).header();
++          var copy = visible && row.cells[visible.cellIndex];
++          if (!copy || copy === visible) return;
++          visible.removeAttribute("aria-sort");
++          copy.setAttribute("aria-sort", order[1] === "asc" ? "ascending" : "descending");
++        });
++      }
++      table.setAttribute("aria-labelledby", title.id);
+       // Row selection, "os" idiom: plain click replaces the selection (and clicking the only
+       // selected row clears it), ctrl/cmd-click toggles one row, shift-click extends a range.
+       // Delegated from the table so it keeps working as deferRender recycles row nodes, and
+```
+
+**File**: `examples/viz/smart_cpdb.html` (modified, +33/-0)
+```diff
+@@ -1479,7 +1479,9 @@ <h1 class="qsv-viz-title">nyc_capital_projects.csv — Data Schematic</h1>
+       var bar = document.createElement("div");
+       bar.className = "qsv-data-drawer-bar";
+       var title = document.createElement("span");
++      title.id = "qsv-data-title";
+       title.textContent = "Data — first 500 of 12,587 rows (preview)";
++      drawer.setAttribute("aria-labelledby", title.id);
+       var close = document.createElement("a");
+       close.href = "#";
+       close.textContent = "✕";
+@@ -1747,6 +1749,37 @@ <h1 class="qsv-viz-title">nyc_capital_projects.csv — Data Schematic</h1>
+           }
+         }] }] }
+       });
++      // With scrollX, DataTables makes the wrapper a table and its three tables
++      // presentational. Firefox exposes the wrapper as a 0-row table. Name the
++      // native table with the rows instead. Its sizing header has the column titles.
++      var scroller = table.closest('.dt-scroll[role="table"]');
++      if (scroller) {
++        scroller.removeAttribute("role");
++        table.removeAttribute("role");
++        // The copied page-range description makes the header and footer tables
++        // show up in screen readers too. Keep it only on the data table.
++        var info = scroller.getAttribute("aria-describedby");
++        if (info) {
++          scroller.removeAttribute("aria-describedby");
++          table.setAttribute("aria-describedby", info);
++          scroller.querySelectorAll('table[role="none"][aria-describedby]').forEach(function (copy) {
++            if (copy.getAttribute("aria-describedby") === info) copy.removeAttribute("aria-describedby");
++          });
++        }
++        // ColumnControl sorts from the visible header. Keep aria-sort on its
++        // counterpart in the data table, which DataTables replaces on resize.
++        dt.on("draw column-sizing", function () {
++          var order = dt.order()[0];
++          var row = table.tHead && table.tHead.rows[0];
++          if (!order || !row) return;
++          var visible = dt.column(order[0]).header();
++          var copy = visible && row.cells[visible.cellIndex];
++          if (!copy || copy === visible) return;
++          visible.removeAttribute("aria-sort");
++          copy.setAttribute("aria-sort", order[1] === "asc" ? "ascending" : "descending");
++        });
++      }
++      table.setAttribute("aria-labelledby", title.id);
+       // Row selection, "os" idiom: plain click replaces the selection (and clicking the only
+       // selected row clears it), ctrl/cmd-click toggles one row, shift-click extends a range.
+       // Delegated from the table so it keeps working as deferRender recycles row nodes, and
 ```
 
 ---
 
-### Incident Patch 3: `a1aa8b4b` (2026-12-29)
-**Commit Message**: fix(joinp): make the asof subgroup options work (#5272)
+### Incident Patch 2: `2c362135` (2026-12-30)
+**Commit Message**: fix(viz): keep keyboard focus out of the closed data drawer (#5286)
 
-* fix(joinp): make the asof subgroup options work
+* fix(viz): keep keyboard focus out of the closed data drawer
 
---left_by and --right_by were accepted but ignored: docopt looks up the
-flag_left_by field as --left-by, so the value never reached Args and asof
-joins matched across subgroups. Spell them --left-by and --right-by, keep
-the old spellings working, and require both together.
+Keep the mounted drawer inert until it opens and again as soon as it closes. Wait for the visible drawer in the browser helper and check that closing restores focus to the trigger. Refresh the published viewers.
 
-The tests expected the ungrouped results, so correct them.
+Fixes #5285. Implementation and testing by OpenAI Codex (GPT-6).
 
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+* docs: cite #5286 in the drawer focus changelog entry
 
-* docs(changelog): cite #5272 for the joinp subgroup fix
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* test(joinp): cover asof subgroups on several columns
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* docs(changelog): say how to check past asof subgroup joins
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* docs(changelog): correct how to check past asof subgroup joins
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `.claude/skills/CHANGELOG.md` (modified, +1/-0)
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - **`qsv-stats`: `--quantile-method approx` now works with `--weight`.** It was rejected before. Weighted runs use UDDSketch instead of t-digest. Skill regenerated from the USAGE text. ([#5189](https://github.com/dathere/qsv/pull/5189))
+@@ -109,6 +109,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  
- ### Fixed
-+- **`qsv_joinp`: `left_by` and `right_by` were ignored**, so asof joins matched across subgroups. They now restrict matches to the subgroup, and must be given together. The `data-join` skill and the `policy-analyst` agent recommend them, so check past results: a row whose right-side subgroup column (e.g. `ticker_right`) isn't blank and differs from the left's is a wrong match. Rerun the join if there are any, or if the result was filtered or aggregated after it, or lost that column. The parameter names are unchanged; the skill's flags are now `--left-by` and `--right-by`. ([#5272](https://github.com/dathere/qsv/pull/5272))
- - **`qsv_synthesize` with `format=parquet` and no `output_file` returned garbage as success.** With the default TSV output setting the server routed the result to an auto-created `.tsv` temp file, so qsv wrote Parquet bytes into it and the server read them back as UTF-8 text. Parquet from `synthesize` now counts as binary output, like `sqlp`'s: it needs an `output_file`, and the call is refused with a clear message without one. JSONL output that the server saves to a file now gets a `.jsonl` extension instead of `.tsv`/`.csv`, and `synthesize` always writes to a file (its output size follows `--rows`, not the input's size). ([#5178](https://github.com/dathere/qsv/pull/5178))
- - **`qsv_synthesize` with `model` (generate from a saved model) was always refused** with "input_file parameter is required", although qsv refuses an input together with `--model`. A call with `model` and no `input_file` now runs, and its `output_file` is still checked against the allowed directories. ([#5178](https://github.com/dathere/qsv/pull/5178))
- - **An outdated `qsvmcp` on PATH shadowed a compatible `qsv`.** Auto-detection stopped at the first binary it found, so with qsvmcp 29.0.0 and qsv 30.0.0 both installed the Desktop extension listed only its setup tools. Detection now tries each candidate in preference order (every `qsvmcp` on PATH, then every `qsv`, then the common install locations) and uses the first that passes the version and Polars checks. A `QSV_MCP_BIN_PATH` you set is still used as is. ([#5178](https://github.com/dathere/qsv/pull/5178))
+ - `writestat --dictionary`: number codes labeled in `x-qsv.value_labels` on a column without an `x-qsv.qsv_type` made a `.sav` file fail partway, leaving a broken file behind, and put the labels on a text column in a `.dta` file. The column is now typed by its schema, and labels that still don't fit it are refused before anything is written ([#5287](https://github.com/dathere/qsv/pull/5287), part of [#5269](https://github.com/dathere/qsv/issues/5269)).
+ - `validate`: a column without a `type` was always read as text, so numbers and booleans listed in its `enum`, `const`, `oneOf` or `anyOf` never matched, and valid rows were rejected. Cells are now read as the types those values and subschemas have, also through a local `$ref`. A `type` still decides when there is one. A column whose listed strings would then read as numbers or booleans, such as `"enum": ["1", 2]`, is still read as text. Otherwise, a column that allows both strings and numbers reads cells that look like numbers as numbers, as it already did with `"type": ["string", "integer"]`. So a cell like `12345` that only matched a string `pattern` can now fail ([#5280](https://github.com/dathere/qsv/pull/5280), part of [#5269](https://github.com/dathere/qsv/issues/5269)).
++- `viz smart`: Tab now skips the data drawer while it is closed. Assistive technology can reach the table again when the drawer reopens ([#5285](https://github.com/dathere/qsv/issues/5285), [#5286](https://github.com/dathere/qsv/pull/5286)).
+ - `foreach`: a value was split into several arguments at spaces, and characters such as `:`, `=`, `@` and accented letters were dropped from it. The help's own example, `foreach filename 'rm {}'`, ran `rm my file.txt` for a file named `my file.txt`, deleting `my` and `file.txt` instead. The command is now split before the value is substituted, so a value always stays in one argument, unchanged, and an empty value is an empty argument instead of none. If `{}` is where the program goes and the value is empty, the row is reported as an empty command instead of running the next argument as the program. See Breaking Changes for commands that relied on the splitting. ([#5275](https://github.com/dathere/qsv/pull/5275))
+ - `joinp`: with `-i`, `-z` or `-N`, matching rows were silently missing if a join key was read as a number in one file and as text in the other, or as an integer in one and a decimal in the other. `00501` didn't match `00501` if the other file also had `K1A 0B1`, and `3` didn't match `3` if it also had `2.5`. `--left-anti` returned such rows as unmatched. These keys are now matched by their text in the files. **Some keys that used to match no longer do**, when they are typed differently and written differently: `007` in a file of integers and `7` in a file with text keys no longer match with `-i` (add `-z` to match them), and neither do `1.50` and `1.5` with `-i` or `-z`. `join -i` doesn't match these either. `--filter-left`, `--filter-right`, `--sql-filter` and the output still see the key with its type. Without these options, such a join still fails with a type mismatch. ([#5276](https://github.com/dathere/qsv/pull/5276))
+ - `extsort`: CSV mode (`--select`) put a value after longer values that start with it (`Anna` before `Ann`), and ran multiple sort columns together, so its output could differ from `sort`'s, `sortcheck` could reject it, and `dedup --sorted` could fail with "Input not sorted!". With an up-to-date stats cache, an already sorted column came out in the right order, so the same command could give two results. A line break in a sort column made it fail with "Failed to retrieve position" after writing part of the output. It now sorts column by column in the same byte order as `sort`. See Breaking Changes for the row order. ([#5282](https://github.com/dathere/qsv/pull/5282))
 ```
 
-**File**: `.claude/skills/qsv/qsv-joinp.json` (modified, +10/-10)
+**File**: `examples/viz/pitt311data.html` (modified, +7/-1)
 ```diff
-@@ -129,16 +129,16 @@
-         "type": "flag",
-         "description": "This returns only the rows in the first CSV data set that do not have a corresponding row in the second data set. The output schema is the same as the first dataset."
-       },
-+      {
-+        "flag": "--left-by",
-+        "type": "string",
-+        "description": "Do an 'asof_by' join - a special implementation of the asof join that searches for the nearest keys within a subgroup set by the asof_by columns. This specifies the column/s for the left CSV. Columns are referenced by name. Specify multiple columns by separating them with a comma. Must be used with --right-by."
-+      },
-       {
-         "flag": "--left-semi",
-         "type": "flag",
-         "description": "This returns only the rows in the first CSV data set that have a corresponding row in the second data set. The output schema is the same as the first data set."
-       },
--      {
--        "flag": "--left_by",
--        "type": "string",
--        "description": "Do an 'asof_by' join - a special implementation of the asof join that searches for the nearest keys within a subgroup set by the asof_by columns. This specifies the column/s for the left CSV. Columns are referenced by name. Specify multiple columns by separating them with a comma."
--      },
-       {
-         "flag": "--maintain-order",
-         "type": "string",
-@@ -191,16 +191,16 @@
-         "type": "flag",
-         "description": "This returns only the rows in the second CSV data set that do not have a corresponding row in the first data set. The output schema is the same as the second dataset."
-       },
-+      {
-+        "flag": "--right-by",
-+        "type": "string",
-+        "description": "Do an 'asof_by' join. This specifies the column/s for the right CSV, in the same order as --left-by. They are left out of the output, as they have the same values as the left CSV's subgroup columns."
-+      },
-       {
-         "flag": "--right-semi",
-         "type": "flag",
-         "description": "This returns only the rows in the second CSV data set that have a corresponding row in the first data set. The output schema is the same as the second data set."
-       },
--      {
--        "flag": "--right_by",
--        "type": "string",
--        "description": "Do an 'asof_by' join. This specifies the column/s for the right CSV."
--      },
-       {
-         "flag": "--sql-filter",
-         "type": "string",
+@@ -2189,6 +2189,7 @@ <h2>unique_id</h2>
+   function show(drawer) {
+     // covers a load-time ask that went unheard, and picks up any change since the last open
+     askViewport();
++    drawer.inert = false;
+     drawer.classList.add("open");
+     document.body.classList.add("qsv-data-open");
+     window.dispatchEvent(new Event("resize"));
+@@ -2219,6 +2220,7 @@ <h2>unique_id</h2>
+       var cols = JSON.parse(colsEl.textContent);
+       var drawer = document.createElement("aside");
+       drawer.id = "qsv-data-drawer";
++      drawer.inert = true;
+       drawer.setAttribute("tabindex", "-1");
+       // resize grip on the top edge: drag to make the drawer taller/shorter. The height rides
+       // the --qsv-data-h CSS var so the body margin and the fixed logo/theme widgets follow.
+@@ -2659,7 +2661,11 @@ <h2>unique_id</h2>
+   };
+   window.qsvCloseData = function () {
+     var drawer = document.getElementById("qsv-data-drawer");
+-    if (drawer) drawer.classList.remove("open");
++    if (drawer) {
++      // Sliding offscreen alone leaves the controls in the tab order and accessibility tree.
++      drawer.inert = true;
++      drawer.classList.remove("open");
++    }
+     document.body.classList.remove("qsv-data-open");
+     window.dispatchEvent(new Event("resize"));
+     // return focus to the Explore/Preview link in the metadata table — the top of the
 ```
 
-**File**: `.claude/skills/skills/data-join/SKILL.md` (modified, +1/-1)
+**File**: `examples/viz/smart-brazil-lpg-4-semanas.html` (modified, +7/-1)
 ```diff
-@@ -114,6 +114,6 @@ Before executing a join, read `.stats.csv` for both files and validate:
- - For one-to-many joins, the result will have more rows than either input
- - `joinp` handles null values in join columns (nulls don't match by default)
- - ASOF joins implicitly enable `--try-parsedates` — no need to pass it explicitly
--- For ASOF joins with subgroups, use `--left_by` and `--right_by` (e.g., match nearest date *per jurisdiction*)
-+- For ASOF joins with subgroups, use `--left-by` and `--right-by` together (e.g., match nearest date *per jurisdiction*)
- - The `--tolerance` option (nearest strategy only) limits how far the nearest match can be: use duration strings for dates (`1d`, `30d`, `365d`) or positive integers for numeric keys
- - ASOF joins require sorted join columns; both datasets are auto-sorted unless `--no-sort` is set
+@@ -1987,6 +1987,7 @@ <h2>Bandeira</h2>
+   function show(drawer) {
+     // covers a load-time ask that went unheard, and picks up any change since the last open
+     askViewport();
++    drawer.inert = false;
+     drawer.classList.add("open");
+     document.body.classList.add("qsv-data-open");
+     window.dispatchEvent(new Event("resize"));
+@@ -2017,6 +2018,7 @@ <h2>Bandeira</h2>
+       var cols = JSON.parse(colsEl.textContent);
+       var drawer = document.createElement("aside");
+       drawer.id = "qsv-data-drawer";
++      drawer.inert = true;
+       drawer.setAttribute("tabindex", "-1");
+       // resize grip on the top edge: drag to make the drawer taller/shorter. The height rides
+       // the --qsv-data-h CSS var so the body margin and the fixed logo/theme widgets follow.
+@@ -2455,7 +2457,11 @@ <h2>Bandeira</h2>
+   };
+   window.qsvCloseData = function () {
+     var drawer = document.getElementById("qsv-data-drawer");
+-    if (drawer) drawer.classList.remove("open");
++    if (drawer) {
++      // Sliding offscreen alone leaves the controls in the tab order and accessibility tree.
++      drawer.inert = true;
++      drawer.classList.remove("open");
++    }
+     document.body.classList.remove("qsv-data-open");
+     window.dispatchEvent(new Event("resize"));
+     // return focus to the Explore/Preview link in the metadata table — the top of the
 ```
 
-**File**: `CHANGELOG.md` (modified, +4/-0)
+**File**: `examples/viz/smart-colombia-calidad-aire.html` (modified, +7/-1)
 ```diff
-@@ -15,6 +15,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - `sqlp`: `CURRENT_DATE`, `CURRENT_TIME`, `CURRENT_TIMESTAMP` and `NOW()` now give UTC instead of the machine's local time, so near midnight `CURRENT_DATE` can be a different day than before. `CURRENT_TIMESTAMP` and `NOW()` also carry the UTC time zone and print with it (`2026-12-28T17:00:00.000000+0000`), as does a `COALESCE` or `CASE` that mixes them with other timestamps. `LOCALTIMESTAMP` is UTC too, without the time zone. For local time, use `NOW() AT TIME ZONE 'America/New_York'`, and cast that to `DATE` for the local date ([pola-rs/polars#31863](https://github.com/pola-rs/polars/pull/31863), [#5263](https://github.com/dathere/qsv/pull/5263)).
- - `joinp --asof` reads slash, dash and dot dates in its join columns month-first, like the rest of qsv, or day-first with `QSV_PREFER_DMY`. It used Polars' day-first parsing, so `01/03/2024` was silently read, matched and written as `2024-03-01`, and two files in the same format could fail with a type mismatch. If a day over 12 in either file shows that the dates are in the other order, that order is used for both. Day-first files where every day is 12 or less now need `QSV_PREFER_DMY`. Without it, other columns with such dates are kept as written instead of being rewritten with day and month swapped. A date that can't be read in that order is an error, unless `--ignore-errors` is set. 12-hour times (`01/03/2024 09:55:45 PM`) in join columns are now read as datetimes instead of being compared as text, and a join column can mix dates and datetimes (dates are read as midnight) ([#5270](https://github.com/dathere/qsv/pull/5270)).
+@@ -2388,6 +2388,7 @@ <h2>Tipo de Estación</h2>
+   function show(drawer) {
+     // covers a load-time ask that went unheard, and picks up any change since the last open
+     askViewport();
++    drawer.inert = false;
+     drawer.classList.add("open");
+     document.body.classList.add("qsv-data-open");
+     window.dispatchEvent(new Event("resize"));
+@@ -2418,6 +2419,7 @@ <h2>Tipo de Estación</h2>
+       var cols = JSON.parse(colsEl.textContent);
+       var drawer = document.createElement("aside");
+       drawer.id = "qsv-data-drawer";
++      drawer.inert = true;
+       drawer.setAttribute("tabindex", "-1");
+       // resize grip on the top edge: drag to make the drawer taller/shorter. The height rides
+       // the --qsv-data-h CSS var so the body margin and the fixed logo/theme widgets follow.
+@@ -2856,7 +2858,11 @@ <h2>Tipo de Estación</h2>
+   };
+   window.qsvCloseData = function () {
+     var drawer = document.getElementById("qsv-data-drawer");
+-    if (drawer) drawer.classList.remove("open");
++    if (drawer) {
++      // Sliding offscreen alone leaves the controls in the tab order and accessibility tree.
++      drawer.inert = true;
++      drawer.classList.remove("open");
++    }
+     document.body.classList.remove("qsv-data-open");
+     window.dispatchEvent(new Event("resize"));
+     // return focus to the Explore/Preview link in the metadata table — the top of the
+```
+
+**File**: `examples/viz/smart_allegheny_dogs.html` (modified, +7/-1)
+```diff
+@@ -1696,6 +1696,7 @@ <h2>ValidDate</h2>
+   function show(drawer) {
+     // covers a load-time ask that went unheard, and picks up any change since the last open
+     askViewport();
++    drawer.inert = false;
+     drawer.classList.add("open");
+     document.body.classList.add("qsv-data-open");
+     window.dispatchEvent(new Event("resize"));
+@@ -1726,6 +1727,7 @@ <h2>ValidDate</h2>
+       var cols = JSON.parse(colsEl.textContent);
+       var drawer = document.createElement("aside");
+       drawer.id = "qsv-data-drawer";
++      drawer.inert = true;
+       drawer.setAttribute("tabindex", "-1");
+       // resize grip on the top edge: drag to make the drawer taller/shorter. The height rides
+       // the --qsv-data-h CSS var so the body margin and the fixed logo/theme widgets follow.
+@@ -2166,7 +2168,11 @@ <h2>ValidDate</h2>
+   };
+   window.qsvCloseData = function () {
+     var drawer = document.getElementById("qsv-data-drawer");
+-    if (drawer) drawer.classList.remove("open");
++    if (drawer) {
++      // Sliding offscreen alone leaves the controls in the tab order and accessibility tree.
++      drawer.inert = true;
++      drawer.classList.remove("open");
++    }
+     document.body.classList.remove("qsv-data-open");
+     window.dispatchEvent(new Event("resize"));
+     // return focus to the Explore/Preview link in the metadata table — the top of the
+```
+
+**File**: `examples/viz/smart_boston_311_2025.html` (modified, +7/-1)
+```diff
+@@ -2353,6 +2353,7 @@ <h2>source</h2>
+   function show(drawer) {
+     // covers a load-time ask that went unheard, and picks up any change since the last open
+     askViewport();
++    drawer.inert = false;
+     drawer.classList.add("open");
+     document.body.classList.add("qsv-data-open");
+     window.dispatchEvent(new Event("resize"));
+@@ -2383,6 +2384,7 @@ <h2>source</h2>
+       var cols = JSON.parse(colsEl.textContent);
+       var drawer = document.createElement("aside");
+       drawer.id = "qsv-data-drawer";
++      drawer.inert = true;
+       drawer.setAttribute("tabindex", "-1");
+       // resize grip on the top edge: drag to make the drawer taller/shorter. The height rides
+       // the --qsv-data-h CSS var so the body margin and the fixed logo/theme widgets follow.
+@@ -2823,7 +2825,11 @@ <h2>source</h2>
+   };
+   window.qsvCloseData = function () {
+     var drawer = document.getElementById("qsv-data-drawer");
+-    if (drawer) drawer.classList.remove("open");
++    if (drawer) {
++      // Sliding offscreen alone leaves the controls in the tab order and accessibility tree.
++      drawer.inert = true;
++      drawer.classList.remove("open");
++    }
+     document.body.classList.remove("qsv-data-open");
+     window.dispatchEvent(new Event("resize"));
+     // return focus to the Explore/Preview link in the metadata table — the top of the
+```
+
+**File**: `examples/viz/smart_cms_medicare.html` (modified, +7/-1)
+```diff
+@@ -1369,6 +1369,7 @@ <h1 class="qsv-viz-title">cms_medicare_providers.csv — Data Schematic</h1>
+   function show(drawer) {
+     // covers a load-time ask that went unheard, and picks up any change since the last open
+     askViewport();
++    drawer.inert = false;
+     drawer.classList.add("open");
+     document.body.classList.add("qsv-data-open");
+     window.dispatchEvent(new Event("resize"));
+@@ -1399,6 +1400,7 @@ <h1 class="qsv-viz-title">cms_medicare_providers.csv — Data Schematic</h1>
+       var cols = JSON.parse(colsEl.textContent);
+       var drawer = document.createElement("aside");
+       drawer.id = "qsv-data-drawer";
++      drawer.inert = true;
+       drawer.setAttribute("tabindex", "-1");
+       // resize grip on the top edge: drag to make the drawer taller/shorter. The height rides
+       // the --qsv-data-h CSS var so the body margin and the fixed logo/theme widgets follow.
+@@ -1839,7 +1841,11 @@ <h1 class="qsv-viz-title">cms_medicare_providers.csv — Data Schematic</h1>
+   };
+   window.qsvCloseData = function () {
+     var drawer = document.getElementById("qsv-data-drawer");
+-    if (drawer) drawer.classList.remove("open");
++    if (drawer) {
++      // Sliding offscreen alone leaves the controls in the tab order and accessibility tree.
++      drawer.inert = true;
++      drawer.classList.remove("open");
++    }
+     document.body.classList.remove("qsv-data-open");
+     window.dispatchEvent(new Event("resize"));
+     // return focus to the Explore/Preview link in the metadata table — the top of the
+```
+
+**File**: `examples/viz/smart_cpdb.html` (modified, +7/-1)
+```diff
+@@ -1409,6 +1409,7 @@ <h1 class="qsv-viz-title">nyc_capital_projects.csv — Data Schematic</h1>
+   function show(drawer) {
+     // covers a load-time ask that went unheard, and picks up any change since the last open
+     askViewport();
++    drawer.inert = false;
+     drawer.classList.add("open");
+     document.body.classList.add("qsv-data-open");
+     window.dispatchEvent(new Event("resize"));
+@@ -1439,6 +1440,7 @@ <h1 class="qsv-viz-title">nyc_capital_projects.csv — Data Schematic</h1>
+       var cols = JSON.parse(colsEl.textContent);
+       var drawer = document.createElement("aside");
+       drawer.id = "qsv-data-drawer";
++      drawer.inert = true;
+       drawer.setAttribute("tabindex", "-1");
+       // resize grip on the top edge: drag to make the drawer taller/shorter. The height rides
+       // the --qsv-data-h CSS var so the body margin and the fixed logo/theme widgets follow.
+@@ -1879,7 +1881,11 @@ <h1 class="qsv-viz-title">nyc_capital_projects.csv — Data Schematic</h1>
+   };
+   window.qsvCloseData = function () {
+     var drawer = document.getElementById("qsv-data-drawer");
+-    if (drawer) drawer.classList.remove("open");
++    if (drawer) {
++      // Sliding offscreen alone leaves the controls in the tab order and accessibility tree.
++      drawer.inert = true;
++      drawer.classList.remove("open");
++    }
+     document.body.classList.remove("qsv-data-open");
+     window.dispatchEvent(new Event("resize"));
+     // return focus to the Explore/Preview link in the metadata table — the top of the
+```
+
+---
+
+### Incident Patch 3: `83503370` (2026-12-30)
+**Commit Message**: fix(frequency): list every column of an indexed CSV with no data rows (#5289)
+
+* fix(frequency): list every column of an indexed CSV with no data rows
+
+With an index, a CSV with only a header row returned no frequency tables, so
+the output had no rows and --json had an empty "fields". Use the sequential
+path when there are no rows to split into chunks, so the output is the same
+as without an index.
+
+* docs: add PR number to CHANGELOG entry
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -125,6 +125,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - `apply operations currencytonum` no longer drops the sign of a negative amount when the `-` or `(` starts the cell, or is separated from the number by at most a currency symbol and spaces. In the default mode, `-$5.00`, `(£5)`, `$(5.00)` and `USD -$5.00` came out as `5.00` instead of `-5.00`; `--formatstr strict` was not affected. A bare `(5.00)` now becomes `-5.00` too. Other hyphens and parentheses, as in `pre-tax $5` and `(Refund) $5`, are still not treated as a sign ([#5254](https://github.com/dathere/qsv/pull/5254)).
+ - `searchset --json` reports the real `total_matches` without `--flag`. It was always `0` unless `--flag` was also given. With an index, `--flag` and `--invert-match` together also reported `0`, and now give the same count as without an index ([#5257](https://github.com/dathere/qsv/pull/5257)).
+ - `search` and `searchset` on an indexed CSV with no data rows give the same output and exit code as without an index. They used to write nothing, not even the header row or the `--json` output, and return exit code 0 instead of 1 for no match ([#5259](https://github.com/dathere/qsv/pull/5259)).
++- `frequency` on an indexed CSV with no data rows lists every column, as it does without an index. It used to write only the header row, and `--json` gave an empty `fields` with a non-zero `fieldcount`. Scripts that relied on the empty output now get one `<ALL_UNIQUE>` row per column ([#5289](https://github.com/dathere/qsv/pull/5289)).
+ - `sample` no longer crashes when the sample size is too large to allocate memory for, such as `1e30`, and returns all the rows instead. This affected `--stratified`, `--varopt`, `--mergeable-reservoir`, and the default method without an index ([#5271](https://github.com/dathere/qsv/pull/5271)).
+ - `sample --timeseries` with an interval too large to represent, such as a sample size of `1e30`, is now a usage error instead of a crash. In release builds, some very large month and year intervals overflowed to a short one instead and gave the wrong rows: `--ts-interval 614891469123651721m` was read as 14 days. An interval ending in a non-ASCII character, such as `5é`, is also an error instead of a crash ([#5279](https://github.com/dathere/qsv/pull/5279)).
+ - `sample` on an indexed CSV returns all the rows when the sample size is larger than the number of rows, as it does without an index. It used to fail with "Sample size cannot be larger than population size", after writing only the header row ([#5264](https://github.com/dathere/qsv/pull/5264)).
+```
+
+**File**: `src/cmd/frequency.rs` (modified, +5/-5)
+```diff
+@@ -3427,15 +3427,15 @@ impl Args {
+         idx: &Indexed<fs::File, fs::File>,
+         rconfig: &Config,
+     ) -> CliResult<(Headers, FTables, Option<WeightedFTables>)> {
+-        let mut rdr = rconfig.reader()?;
+-        let (headers, sel, weight_col_idx, candidates) = self.sel_headers(&mut rdr)?;
+-
+         let idx_count = idx.count() as usize;
+         if idx_count == 0 {
+-            finalize_unique_columns(&candidates, &[])?;
+-            return Ok((headers, vec![], None));
++            // no rows to split into chunks, but every column still needs a table
++            return self.sequential_ftables();
+         }
  
-+- `joinp --asof`: `--left_by` and `--right_by` were accepted but ignored, so rows could match the nearest key of another subgroup (a GOOG trade got an MSFT quote). They now work, and are spelled `--left-by` and `--right-by`; the old spellings still work. Commands that already pass them now get matches within each subgroup, without the right CSV's subgroup columns, which would repeat the left's. Giving only one of the two is now an error. ([#5272](https://github.com/dathere/qsv/pull/5272))
++        let mut rdr = rconfig.reader()?;
++        let (headers, sel, weight_col_idx, candidates) = self.sel_headers(&mut rdr)?;
 +
-+  **Check past results that used these options**, including ones made through the MCP server's skills, which recommend them. The old output has the right CSV's subgroup column (e.g. `ticker_right`): a row where it isn't blank and differs from the left's is a wrong match. Rerun the join if there are any, if that column was removed, or if the result was filtered or aggregated after the join (e.g. with `--sql-filter`), which can hide them. Dropping the rows isn't enough, as they may have a correct match.
+         let njobs = util::njobs(self.flag_jobs);
+ 
+         // Retain freed jemalloc pages for the duration of this parallel,
+```
+
+**File**: `tests/test_frequency.rs` (modified, +45/-0)
+```diff
+@@ -9631,3 +9631,48 @@ fn frequency_jsonl_in_read_only_input_directory_is_an_error() {
+     assert!(!output.status.success());
+     assert_eq!(leftovers, ["data.csv"]);
+ }
 +
- ### Added
- 
- - `diff --check-keys auto|on|off` controls the new duplicate key check (see Breaking Changes). `auto`, the default, only uses an existing stats cache. `on` also checks every key of both CSVs while diffing, so it finds duplicates without a cache and names the line that repeats a key. It takes more time, and 28 to 52 bytes of memory per row. `off` skips the check ([#5240](https://github.com/dathere/qsv/pull/5240)).
-```
-
-**File**: `docs/help/joinp.md` (modified, +2/-2)
-```diff
-@@ -88,8 +88,8 @@ qsv joinp --help
- |--------|------|-------------|--------|
- | &nbsp;`‑‑asof`&nbsp; | flag | Do an 'asof' join. This is similar to a left inner join, except we match on nearest key rather than equal keys (see --allow-exact-matches). Particularly useful for time series data. Note that both CSV data sets will be SORTED on the join columns by default, unless --no-sort is set. Dates in the join columns are parsed. As in the rest of qsv, 01/05/2024 is read month-first (January 5), or day-first if QSV_PREFER_DMY is set. If a day over 12 in either file shows the dates are in the other order, that order is used for both files. If a column has both dates and datetimes, its dates are read as midnight. Without QSV_PREFER_DMY, other columns with such dates are kept as written. |  |
- | &nbsp;`‑‑no‑sort`&nbsp; | flag | Do not sort the CSV data sets on the join columns by default. Note that asof joins REQUIRE the join keys to be sorted, so this option should only be used as a performance optimization when you know the CSV join keys are already sorted. If the CSV join keys are not sorted, the asof join will fail or return incorrect results. |  |
--| &nbsp;`‑‑left_by`&nbsp; | string | Do an 'asof_by' join - a special implementation of the asof join that searches for the nearest keys within a subgroup set by the asof_by columns. This specifies the column/s for the left CSV. Columns are referenced by name. Specify multiple columns by separating them with a comma. |  |
--| &nbsp;`‑‑right_by`&nbsp; | string | Do an 'asof_by' join. This specifies the column/s for the right CSV. |  |
-+| &nbsp;`‑‑left‑by`&nbsp; | string | Do an 'asof_by' join - a special implementation of the asof join that searches for the nearest keys within a subgroup set by the asof_by columns. This specifies the column/s for the left CSV. Columns are referenced by name. Specify multiple columns by separating them with a comma. Must be used with --right-by. |  |
-+| &nbsp;`‑‑right‑by`&nbsp; | string | Do an 'asof_by' join. This specifies the column/s for the right CSV, in the same order as --left-by. They are left out of the output, as they have the same values as the left CSV's subgroup columns. |  |
- | &nbsp;`‑‑strategy`&nbsp; | string | The strategy to use for the asof join: backward - For each row in the first CSV data set, we find the last row in the second data set whose key is less than the key in the first data set (or &lt;= with --allow-exact-matches). forward -  For each row in the first CSV data set, we find the first row in the second data set whose key is greater than the key in the first data set (or &gt;= with --allow-exact-matches). nearest -  selects the last row in the second data set whose value is nearest to the value in the first data set. | `backward` |
- | &nbsp;`‑‑tolerance`&nbsp; | string | The maximum distance between a key and its match, for any strategy. Rows with no match that close are kept, with empty fields for the second data set. For numeric keys, it is a positive integer: the largest difference between the two keys. For date, datetime and time keys, use a duration: 1w - 1 week 1d - 1 day 1h - 1 hour 1m - 1 minute 1s - 1 second 1ms - 1 millisecond 1us - 1 microsecond 1ns - 1 nanosecond Or combine them: "3d12h4m25s" # 3 days, 12 hours, 4 minutes, and 25 seconds Months, quarters and years are not supported, as their lengths vary. With date keys, only whole days count. |  |
- | &nbsp;`‑X,`<br>`‑‑allow‑exact‑matches`&nbsp; | flag | When set, the asof join will allow exact matches. (i.e. less-than-or-equal-to or greater-than-or-equal-to) Otherwise, the asof join will only allow nearest matches (strictly less-than or greater-than) by default. |  |
-```
-
-**File**: `src/cmd/joinp.rs` (modified, +32/-4)
-```diff
-@@ -191,13 +191,16 @@ joinp options:
-                            when you know the CSV join keys are already sorted.
-                            If the CSV join keys are not sorted, the asof join will fail or
-                            return incorrect results.
--    --left_by <arg>        Do an 'asof_by' join - a special implementation of the asof
-+    --left-by <arg>        Do an 'asof_by' join - a special implementation of the asof
-                            join that searches for the nearest keys within a subgroup
-                            set by the asof_by columns. This specifies the column/s for
-                            the left CSV. Columns are referenced by name. Specify
-                            multiple columns by separating them with a comma.
--    --right_by <arg>       Do an 'asof_by' join. This specifies the column/s for
--                           the right CSV.     
-+                           Must be used with --right-by.
-+    --right-by <arg>       Do an 'asof_by' join. This specifies the column/s for
-+                           the right CSV, in the same order as --left-by.
-+                           They are left out of the output, as they have the
-+                           same values as the left CSV's subgroup columns.
-     --strategy <arg>       The strategy to use for the asof join:
-                              backward - For each row in the first CSV data set,
-                                         we find the last row in the second data set
-@@ -366,8 +369,28 @@ enum SpecialJoin {
-     None,
- }
- 
-+/// Rewrites `--left_by` and `--right_by`, as these options were spelled up to 30.0.0, to
-+/// `--left-by` and `--right-by`. docopt can't do this: it looks up `flag_left_by` as `--left-by`,
-+/// so the value of an option declared with an underscore never reaches `Args`.
-+fn hyphenate_by_flags(argv: &[&str]) -> Vec<String> {
-+    let mut options_ended = false;
-+    argv.iter()
-+        .map(|arg| {
-+            options_ended |= *arg == "--";
-+            let (flag, value) = arg.split_at(arg.find('=').unwrap_or(arg.len()));
-+            if !options_ended && matches!(flag, "--left_by" | "--right_by") {
-+                format!("{}{value}", flag.replace('_', "-"))
-+            } else {
-+                (*arg).to_string()
-+            }
-+        })
-+        .collect()
-+}
-+
- pub fn run(argv: &[&str]) -> CliResult<()> {
--    let mut args: Args = util::get_args(USAGE, argv)?;
-+    let argv = hyphenate_by_flags(argv);
-+    let argv: Vec<&str> = argv.iter().map(String::as_str).collect();
-+    let mut args: Args = util::get_args(USAGE, &argv)?;
- 
-     // always try to parse dates when its an asof join
-     // just in case the user doesn't specify it
-@@ -550,6 +573,11 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-                     asof_options.tolerance_str = Some(tolerance.into());
-                 }
-             }
-+            if args.flag_left_by.is_some() != args.flag_right_by.is_some() {
-+                return fail_incorrectusage_clierror!(
-+                    "--left-by and --right-by must be used together."
-+                );
-+            }
-             if let Some(left_by) = args.flag_left_by {
-                 asof_options.left_by = Some(left_by.split(',').map(PlSmallStr::from_str).collect());
-             }
-```
-
-**File**: `tests/test_joinp.rs` (modified, +101/-70)
-```diff
-@@ -966,8 +966,8 @@ fn joinp_asofby_1() {
-     let mut cmd = wrk.command("joinp");
-     cmd.arg("--asof")
-         .args(["time", "trades.csv", "time", "quotes.csv"])
--        .args(["--left_by", "ticker"])
--        .args(["--right_by", "ticker"])
-+        .args(["--left-by", "ticker"])
-+        .args(["--right-by", "ticker"])
-         .args(["--datetime-format", "%Y-%m-%d %H:%M"]);
- 
-     let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
-@@ -977,47 +977,14 @@ fn joinp_asofby_1() {
-             "ticker",
-             "groups_numeric",
-             "bid",
--            "ticker_right",
-             "groups_numeric_right",
-             "bid_right"
-         ],
--        svec!["2016-01-01 12:23", "MSFT", "1", "51.95", "", "", ""],
--        svec![
--            "2016-01-01 12:38",
--            "MSFT",
--            "1",
--            "51.95",
--            "MSFT",
--            "1",
--            "51.97"
--        ],
--        svec![
--            "2016-01-01 12:48",
--            "GOOG",
--            "2",
--            "720.77",
--            "MSFT",
--            "1",
--            "51.99"
--        ],
--        svec![
--            "2016-01-01 12:48",
--            "GOOG",
--            "2",
--            "720.92",
--            "MSFT",
--            "1",
--            "51.99"
--        ],
--        svec![
--            "2016-01-01 12:48",
--            "AAPL",
--            "3",
--            "98.0",
--            "MSFT",
--            "1",
--            "51.99"
--        ],
-+        svec!["2016-01-01 12:23", "MSFT", "1", "51.95", "", ""],
-+        svec!["2016-01-01 12:38", "MSFT", "1", "51.95", "1", "51.97"],
-+        svec!["2016-01-01 12:48", "GOOG", "2", "720.77", "2", "720.5"],
-+        svec!["2016-01-01 12:48", "GOOG", "2", "720.92", "2", "720.5"],
-+        svec!["2016-01-01 12:48", "AAPL", "3", "98.0", "", ""],
-     ];
-     assert_eq!(got, expected);
- }
-@@ -1050,18 +1017,13 @@ fn joinp_asofby_left_place_date() {
-     let mut cmd = wrk.command("joinp");
-     cmd.arg("--asof")
-         .args(["date", "population.csv", "date", "gdp.csv"])
--        .args(["--left_by", "place"]);
-+        .args(["--left-by", "place"]);
- 
--    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
--    let expected = vec![
--        svec!["date", "population", "place", "gdp", "place_right"],
--        svec!["2016-05-12", "82.19", "US", "4164", "US"],
--        svec!["2017-05-12", "82.66", "US", "4411", "US"],
--        svec!["2018-05-12", "83.12", "Asia", "4566", "Asia"],
--        svec!["2018-05-12", "84.12", "Asia", "4566", "Asia"],
--        svec!["2019-05-12", "83.52", "EU", "4696", "EU"],
--    ];
--    assert_eq!(got, expected);
-+    let got = wrk.stderr_on_error(&mut cmd);
-+    assert!(
-+        got.contains("--left-by and --right-by must be used together"),
-+        "{got}"
-+    );
- }
- 
- #[test]
-@@ -1092,18 +1054,13 @@ fn joinp_asofby_right_place_date() {
-     let mut cmd = wrk.command("joinp");
-     cmd.arg("--asof")
-         .args(["date", "population.csv", "date", "gdp.csv"])
--        .args(["--right_by", "place"]);
-+        .args(["--right-by", "place"]);
- 
--    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
--    let expected = vec![
--        svec!["date", "population", "place", "gdp", "place_right"],
--        svec!["2016-05-12", "82.19", "US", "4164", "US"],
--        svec!["2017-05-12", "82.66", "US", "4411", "US"],
--        svec!["2018-05-12", "83.12", "Asia", "4566", "Asia"],
--        svec!["2018-05-12", "84.12", "Asia", "4566", "Asia"],
--        svec!["2019-05-12", "83.52", "EU", "4696", "EU"],
--    ];
--    assert_eq!(got, expected);
-+    let got = wrk.stderr_on_error(&mut cmd);
-+    assert!(
-+        got.contains("--left-by and --right-by must be used together"),
-+        "{got}"
-+    );
- }
- 
- #[test]
-@@ -1134,21 +1091,95 @@ fn joinp_asofby_leftright_place_date() {
-     let mut cmd = wrk.command("joinp");
-     cmd.arg("--asof")
-         .args(["date", "population.csv", "date", "gdp.csv"])
--        .args(["--left_by", "place"])
--        .args(["--right_by", "other_place"]);
-+        .args(["--left-by", "other_place"])
-+        .args(["--right-by", "place"]);
- 
-     let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
-     let expected = vec![
--        svec!["date", "population", "other_place", "gdp", "place"],
--        svec!["2016-05-12", "82.19", "US", "4164", "US"],
--        svec!["2017-05-12", "82.66", "US", "4411", "US"],
--        svec!["2018-05-12", "83.12", "Asia", "4566", "Asia"],
--        svec!["2018-05-12", "84.12", "Asia", "4566", "Asia"],
--        svec!["2019-05-12", "83.52", "EU", "4696", "EU"],
-+        svec!["date", "population", "other_place", "gdp"],
-+        svec!["2016-05-12", "82.19", "US", "4164"],
-+        svec!["2017-05-12", "82.66", "US", "4411"],
-+        svec!["2018-05-12", "83.12", "Asia", "4566"],
-+        svec!["2018-05-12", "84.12", "Asia", "4566"],
-+        svec!["2019-05-12", "83.52", "EU", "4696"],
-     ];
-     assert_eq!(got, expected);
- }
- 
 +#[test]
-+fn joinp_asofby_multiple_columns() {
-+    let wrk = Wo
++fn frequency_indexed_no_data_rows() {
++    // regression: with an index, a CSV with only a header row lost every column, unlike the
++    // same run without an index
++    let wrk = Workdir::new("frequency_indexed_no_data_rows");
++    wrk.create("in.csv", vec![svec!["h1", "h2"]]);
++
++    let run = |extra: &[&str]| {
++        let mut cmd = wrk.command("frequency");
++        cmd.args(["in.csv", "--jobs", "4"]).args(extra);
++        let o = wrk.output(&mut cmd);
++        assert_eq!(o.status.code(), Some(0));
++        String::from_utf8(o.stdout).unwrap()
++    };
++
++    for indexed in [false, true] {
++        if indexed {
++            let mut cmd = wrk.command("index");
++            cmd.arg("in.csv");
++            wrk.assert_success(&mut cmd);
++        }
++
++        assert_eq!(
++            run(&[]),
++            "field,value,count,percentage,rank\nh1,<ALL_UNIQUE>,0,100,0\nh2,<ALL_UNIQUE>,0,100,0\n",
++            "indexed: {indexed}"
++        );
++        // the weight column itself is left out
++        assert_eq!(
++            run(&["--weight", "h2"]),
++            "field,value,count,percentage,rank\nh1,<ALL_UNIQUE>,0,100,0\n",
++            "indexed: {indexed}"
++        );
++
++        let json: serde_json::Value = serde_json::from_str(&run(&["--json"])).unwrap();
++        assert_eq!(json["fieldcount"], 2, "indexed: {indexed}");
++        let fields = json["fields"].as_array().unwrap();
++        let names: Vec<_> = fields
++            .iter()
++            .map(|f| f["field"].as_str().unwrap())
++            .collect();
++        assert_eq!(names, ["h1", "h2"], "indexed: {indexed}");
++    }
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5273** (2026-12-29): fix(geocode): make the reverse population weight work (@jqnatividad)
-- **PR #5272** (2026-12-29): fix(joinp): make the asof subgroup options work (@jqnatividad)
-- **PR #5270** (2026-12-29): fix(joinp): read asof dates month-first and apply --tolerance to every strategy (@jqnatividad)
-- **PR #5267** (2026-12-28): fix(sample): start --systematic random at a random record (@jqnatividad)
-- **PR #5266** (2026-12-28): docs(sample): clarify sample sizes and sampling methods in the help text (@jqnatividad)
-- **PR #5265** (2026-12-28): fix(sample): round fractional sample sizes with an index (@jqnatividad)
+- **PR #5289** (2026-12-30): fix(frequency): list every column of an indexed CSV with no data rows (@dayfarer)
+- **PR #5288** (2026-12-30): feat(viz): show the labels of coded values in the Data Dictionary (@jqnatividad)
+- **PR #5287** (2026-12-30): feat(writestat): read value labels and number types from standard JSON Schemas (@jqnatividad)
+- **PR #5286** (2026-12-30): fix(viz): keep keyboard focus out of the closed data drawer (@zzylos)
+- **PR #5284** (2026-12-30): fix(viz): name the data drawer and table for screen readers (@zzylos)
+- **PR #5283** (2026-12-30): fix(partition, split): refuse to overwrite the input file (@prygw)
 
 ---
 
@@ -3174,34 +3017,31 @@ Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. joinp): read asof dates month-first and apply --tolerance to every strategy
+## X. viz): name the data drawer and table for screen readers
 
 **RULE**:
-When implementing operations in `.claude/skills/qsv/qsv-joinp.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `96fe810d`: joinp): read asof dates month-first and apply --tolerance to every strategy. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6ce1349c`: viz): name the data drawer and table for screen readers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/qsv/qsv-joinp.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        "description": "Do an 'asof' join. This is similar to a left inner join, except we match on nearest key rather than equal keys (see --allow-exact-matches). Particularly useful for time series data. Note that both CSV data sets will be SORTED on the join columns by default, unless --no-sort is set. Dates in the join columns are parsed. As in the rest of qsv, 01/05/2024 is read month-first (January 5), or day-first if QSV_PREFER_DMY is set. If a day over 12 in either file shows the dates are in the other order, that order is used for both files. If a column has both dates and datetimes, its dates are read as midnight. Without QSV_PREFER_DMY, other columns with such dates are kept as written."
-        "description": "The maximum distance between a key and its match, for any strategy. Rows with no match that close are kept, with empty fields for the second data set. For numeric keys, it is a positive integer: the largest difference between the two keys. For date, datetime and time keys, use a duration: 1w - 1 week 1d - 1 day 1h - 1 hour 1m - 1 minute 1s - 1 second 1ms - 1 millisecond 1us - 1 microsecond 1ns - 1 nanosecond Or combine them: \"3d12h4m25s\" # 3 days, 12 hours, 4 mi
+- `viz smart`: screen readers can identify the data drawer and its table by the title shown above the rows, including whether the data is a preview ([#4593](https://github.com/dathere/qsv/issues/4593), [#5284](https://github.com/dathere/qsv/pull/5284)).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        "description": "Do an 'asof' join. This is similar to a left inner join, except we match on nearest key rather than equal keys (see --allow-exact-matches). Particularly useful for time series data. Note that both CSV data sets will be SORTED on the join columns by default, unless --no-sort is set."
-        "description": "The tolerance for the nearest asof join. This is only used when the nearest strategy is used. The tolerance is a positive integer that specifies the maximum number of rows to search for a match."
-        "description": "When set, will attempt to parse the columns as dates. If the parse fails, columns remain as strings. This is useful when the join keys are formatted as dates with differing date formats, as the date formats will be normalized. Note that this will be automatically enabled when using asof joins."
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `96fe810d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6ce1349c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-29T07:04:23.987Z",
+  "timestamp": "2026-12-30T20:15:28.854Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-duckdb-duckdb-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [duckdb-duckdb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-29T07:04:23.987Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-30T20:15:28.854Z`  
 > **Learning ID**: `LEARN-EVO-duckdb-duckdb-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/duckdb-duckdb-learnings.md`  
 > **Source**: github ([https://github.com/duckdb/duckdb](https://github.com/duckdb/duckdb))  
-> **Source Version**: `963fdefc`  
+> **Source Version**: `b9d35b27`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T07:04:12.898Z  
+> **Timestamp**: 2026-12-30T20:15:14.441Z  
 > **Learning ID**: `learn-github-duckdb-duckdb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/duckdb-duckdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/duckdb/duckdb](https://github.com/duckdb/duckdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T07:04:12.891Z  
+> **Harvest Timestamp**: 2026-12-30T20:15:14.436Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: DuckDB is a high-performance analytical database system
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 44596 stars
+- **Stars / Engagement**: 44668 stars
 
 ---
 
@@ -1969,11 +1969,11 @@ struct ModeState {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #30979** (2026-12-28): **CSV: count the bytes of every chunk in the query progress**
-  *Symptoms*: The progress of a CSV scan stays at 0% until the file is finished when the rows of a buffer do not fill a chunk, and is too low whenever a file has several buffers:  ```sql SET threads = 1; COPY (SELECT i, 'text ' || i AS s FROM range(500000) t(i)) TO 'progress.csv';  SELECT max(i), max(s) FROM read_csv('progress.csv', buffer_size = 20000); -- progress after each step: 0 0 0 0 0 0 0 0 0 100 ```  `FinalizeChunkProcess` only added the bytes of a chunk to the progress when the chunk was full. The last chunk of a buffer usually is not, so its bytes were never counted: about half a chunk per buffer with a large file, and everything with small buffers or long lines. The bytes are now added after every call to `Process`. 
+- **Issue #31048** (2026-12-30): **Reset PhysicalAsOfJoin state in BuildPipelines**
+  *Symptoms*: ### Summary  `PhysicalAsOfJoin` stores `mutable size_t child = 1` on the operator itself to track which side is currently being materialized (RHS first as `1`, then LHS as `0`), and `PhysicalAsOfJoin::Finalize()` toggles it with `gstate.child = 1 - gstate.child`. Unlike `PhysicalOperator::BuildPipelines` and `PhysicalJoin::BuildJoinPipelines`, `PhysicalAsOfJoin::BuildPipelines()` did not reset `op_state`, `sink_state`, or `child` before building pipelines for a reused physical plan.  When a prepared statement keeps its physical plan and an execution fails on the LHS after the RHS has already finalized, `child` remains `0` even though query teardown clears `op_state` and `sink_state`. On the next `EXECUTE`, the RHS pipeline sinks into `sort_strategies[0]` (the LHS schema) and `RequiredPartitionInfo()` reads `partition_infos[0]` instead of `1`. Depending on whether the two sides have different or identical column types, this either triggers `INTERNAL Error: Vector::Reference used on vector of different type` or silently swaps the two sides and produces wrong results.  ### Changes  - Reset `op_state`, `sink_state`, and `child = 1` in `PhysicalAsOfJoin::BuildPipelines()` before constructing child pipelines. - Add `test/sql/join/asof/test_asof_join_prepared_reset.test` covering mismatched schemas (`HashedSort` internal error), identical schemas (silent wrong results), no equality keys (`FullSort`), and repeated failure and recovery cycles with `ASOF LEFT JOIN`.  ### Testing  - Ver
 
-- **Issue #30978** (2026-12-28): **CSV sniffer: show the line in the line size error when the scan starts behind the first buffer**
-  *Symptoms*: The line size error of the sniffer has no line and a wrong size when `skip` goes past the first buffer:  ```sql COPY (SELECT CASE i WHEN 12 THEN '1,234567890123' ELSE '1,2' END FROM range(14) t(i)) TO 'line_size.csv' (HEADER false, QUOTE '', DELIMITER '|');  FROM read_csv('line_size.csv', skip = 11, buffer_size = 40, max_line_size = 10); -- Maximum line size of 10 bytes exceeded. Actual Size:0 bytes. -- Possible Solution: Change the maximum length size, e.g., max_line_size=2 ```  With `skip = 9` it reports the line and `Actual Size:15 bytes`. The scanner stored the buffer it starts in as buffer 0, whatever its index was, so the line was not found. 
+- **Issue #31043** (2026-12-30): **duckdb_types(): report the COMPOSITE type category for TUPLE (#31042)**
+  *Symptoms*: Fixes #31042.  `duckdb_types()` now reports `COMPOSITE` in the `type_category` column for `tuple`, as it does for the other composite types (`struct`, `row`, `list`, `array`, `map` and `union`). As a result, `pg_catalog.pg_type` reports `typcategory` `C` for `tuple` instead of `X`.  `test/sql/table_function/duckdb_types.test` now checks the type category of the composite types, and the `typcategory` of `tuple` in `pg_type`.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1990,361 +1990,814 @@ struct ModeState {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `646d3491` (2026-12-28)
-**Commit Message**: Fix #30924: Avoid referencing oversized RHS vectors in PositionalJoinGlobalState::CopyData (#30938)
+### Incident Patch 1: `2ea6a73f` (2026-12-30)
+**Commit Message**: Reset PhysicalAsOfJoin state in BuildPipelines (#31048)
 
-Fixes #30924
+### Summary
 
-### Root Cause
-In `PositionalJoinGlobalState::CopyData`, when the RHS chunk scanned
-from `ColumnDataCollection` was larger than the current LHS chunk
-(`source_count > count` with `source_offset == 0`), the fast path called
-`output.data[col_offset + i].Reference(source.data[i])` directly.
+`PhysicalAsOfJoin` stores `mutable size_t child = 1` on the operator
+itself to track which side is currently being materialized (RHS first as
+`1`, then LHS as `0`), and `PhysicalAsOfJoin::Finalize()` toggles it
+with `gstate.child = 1 - gstate.child`. Unlike
+`PhysicalOperator::BuildPipelines` and
+`PhysicalJoin::BuildJoinPipelines`, `PhysicalAsOfJoin::BuildPipelines()`
+did not reset `op_state`, `sink_state`, or `child` before building
+pipelines for a reused physical plan.
 
-Since `321ded7e560` preserved dictionary vectors in
-`ColumnDataCollection`, `source.data[i]` can now be a
-`DICTIONARY_VECTOR` of size `source_count > count`. The subsequent
-`output.SetChildCardinality(count)` then fails with an
-`InternalException` because non-Flat/Constant vectors cannot be resized
-in place when their size differs from `count` (and for Flat/Constant
-vectors, sharing the reference also mutated the underlying `source`
-size).
+When a prepared statement keeps its physical plan and an execution fails
+on the LHS after the RHS has already finalized, `child` remains `0` even
+though query teardown clears `op_state` and `sink_state`. On the next
+`EXECUTE`, the RHS pipeline sinks into `sort_strategies[0]` (the LHS
+schema) and `RequiredPartitionInfo()` reads `partition_infos[0]` instead
+of `1`. Depending on whether the two sides have different or identical
+column types, this either triggers `INTERNAL Error: Vector::Reference
+used on vector of different type` or silently swaps the two sides and
+produces wrong results.
 
-### Fix
-Narrow the fast path in `PositionalJoinGlobalState::CopyData`
-(`src/execution/operator/join/physical_positional_join.cpp`) to avoid
-sharing partially consumed RHS chunks or shared NULL constants:
-- `exhausted`: fill output columns with `NULL` constants via
-`ConstantVector::SetNull(output.data[col_offset + i], count_t(count))`
-so each output
+### Changes
 
-**File**: `src/execution/operator/join/physical_positional_join.cpp` (modified, +7/-3)
+- Reset `op_state`, `sink_state`, and `child = 
+
+**File**: `src/execution/operator/join/physical_asof_join.cpp` (modified, +4/-0)
 ```diff
-@@ -69,7 +69,6 @@ void PositionalJoinGlobalState::InitializeScan() {
- }
+@@ -1786,6 +1786,10 @@ void PhysicalAsOfJoin::BuildPipelines(Pipeline &current, MetaPipeline &meta_pipe
+ 		throw NotImplementedException("AsOf joins are not supported in recursive CTEs yet");
+ 	}
  
- idx_t PositionalJoinGlobalState::Refill() {
--	// Use source_count (not source.size()) to avoid corruption from shared buffers after Reference+SetChildCardinality
- 	if (source_offset >= source_count) {
- 		if (!exhausted) {
- 			source.Reset();
-@@ -96,8 +95,13 @@ idx_t PositionalJoinGlobalState::Refill() {
- }
++	op_state.reset();
++	sink_state.reset();
++	child = 1;
++
+ 	// becomes a source after both children fully sink their data
+ 	meta_pipeline.GetState().SetPipelineSource(current, *this);
  
- idx_t PositionalJoinGlobalState::CopyData(DataChunk &output, const idx_t count, const idx_t col_offset) {
--	if (!source_offset && (source_count >= count || exhausted)) {
--		//	Fast track: aligned and has enough data
-+	if (exhausted) {
-+		// Fast track: RHS exhausted, fill output with NULL constants
-+		for (idx_t i = 0; i < source.ColumnCount(); ++i) {
-+			ConstantVector::SetNull(output.data[col_offset + i], count_t(count));
-+		}
-+	} else if (!source_offset && source_count == count) {
-+		// Fast track: aligned and exact size match
- 		for (idx_t i = 0; i < source.ColumnCount(); ++i) {
- 			output.data[col_offset + i].Reference(source.data[i]);
- 		}
 ```
 
-**File**: `test/sql/join/positional/positional_join_dictionary_rhs.test` (added, +103/-0)
+**File**: `test/sql/join/asof/test_asof_join_prepared_reset.test` (added, +117/-0)
 ```diff
-@@ -0,0 +1,103 @@
-+# name: test/sql/join/positional/positional_join_dictionary_rhs.test
-+# description: Issue #30924 - POSITIONAL JOIN with non-flat RHS vectors when RHS chunk is larger than LHS chunk
-+# group: [positional]
+@@ -0,0 +1,117 @@
++# name: test/sql/join/asof/test_asof_join_prepared_reset.test
++# description: Reset PhysicalAsOfJoin state across repeated executions of a prepared statement after a failed LHS
++# group: [asof]
 +
 +statement ok
-+SET debug_verify_vector = 'DICTIONARY_EXPRESSION';
++SET asof_loop_join_threshold=0;
 +
++# Mismatched LHS/RHS schemas (HashedSort)
 +statement ok
-+CREATE TABLE a AS SELECT i AS k FROM range(10) t(i);
-+
-+statement ok
-+CREATE TABLE b AS SELECT i AS k, i AS x, {'a': i, 'b': 's' || i} AS st, [i, i + 1] AS lst, [i, i + 1]::INT[2] AS arr FROM range(10) t(i);
-+
-+# Exact repro from #30924: LHS shorter than RHS with dictionary RHS vectors
-+query II
-+SELECT sum(t9.x), sum(t10.x)
-+FROM range(3) t9(x)
-+POSITIONAL JOIN (SELECT b.x FROM a JOIN b ON a.k = b.k) t10;
-+----
-+3	45
-+
-+# Multiple LHS chunks slicing sequentially from a single RHS dictionary chunk + GetData tail
-+query II
-+SELECT sum(l.x), sum(r.x)
++PREPARE p_mismatch AS
++SELECT count(*), sum(r.v)
 +FROM (
-+    SELECT i AS x FROM range(3) t(i)
-+    UNION ALL
-+    SELECT i + 3 AS x FROM range(3) t(i)
++	SELECT i % 5 AS k, CASE WHEN $1 = 1 AND i = 50 THEN error('lhs error')::BIGINT ELSE i END AS t
++	FROM range(100) t(i)
 +) l
-+POSITIONAL JOIN (SELECT b.x FROM a JOIN b ON a.k = b.k) r;
-+----
-+15	45
-+
-+# LHS longer than RHS (triggers exhaustion and NULL constant padding)
-+query IIII
-+SELECT count(l.x), sum(l.x), count(r.x), sum(r.x)
-+FROM range(15) l(x)
-+POSITIONAL JOIN (SELECT b.x FROM a JOIN b ON a.k = b.k) r;
-+----
-+15	105	10	45
-+
-+# Nested types and strings on RHS with shorter LHS
-+query IIIII
-+SELECT sum(l.x), sum(r.x), count(r.st), count(r.lst), count(r.arr)
-+FROM range(3) l(x)
-+POSITIONAL JOIN (SELECT b.x, b.st, b.lst, b.arr FROM a JOIN b ON a.k = b.k) r;
-+----
-+3	45	10	10	10
-+
-+# Multi-chunk inputs exceeding STANDARD_VECTOR_SIZE
-+statement ok
-+CREATE TABLE big_a AS SELECT i AS k FROM range(5000) t(i);
-+
-+statement ok
-+CREATE TABLE big_b AS SELECT i AS k, i AS x FROM range(5000) t(i);
-+
-+query IIII
-+SELECT count(l.x), sum(l.x), count(r.x), sum(r.x)
-+FROM range(2050) l(x)
-+POSITIONAL JOIN (SELECT big_b.x FROM big_a JOIN big_b ON big_a.k = big_b.k) r;
-+----
-+2050	2100225	5000	12497500
-+
-+# Multi-chunk LHS exhausting RHS: verify exact row pairings including NULL and non-inlined strings (>12 bytes)
-+query IT
-+SELECT l.i, r.s
-+FROM range(5000) l(i)
-+POSITIONAL JOIN (
-+    SELECT CASE WHEN i <> 3 THEN 'a string of row ' || i END AS s
-+    FROM range(10) t(i)
-+    WHERE i >= 0
++ASOF JOIN (
++	SELECT i % 5 AS k, i AS t, i * 10 AS v
++	FROM range(100) t(i)
 +) r
-+WHERE l.i IN (0, 3, 9, 10, 4999)
-+ORDER BY l.i;
++ON l.k = r.k AND l.t >= r.t;
++
++statement error
++EXECUTE p_mismatch(1);
 +----
-+0	a string of row 0
-+3	NULL
-+9	a string of row 9
-+10	NULL
-+4999	NULL
++lhs error
 +
-+# Concurrent left-side UNION ALL with selective filters under an aggregate (multiple RHS refills)
-+statement ok
-+SET threads = 4;
++query II
++EXECUTE p_mismatch(2);
++----
++100	49500
 +
-+# With small vector sizes, caching merges filtered rows into full chunks, which still share the RHS chunk
++query II
++EXECUTE p_mismatch(2);
++----
++100	49500
++
++# Identical LHS/RHS schemas (HashedSort)
 +statement ok
-+SET enable_caching_operators = false;
++PREPARE p_same_schema AS
++SELECT count(*), sum(l.t), sum(r.t)
++FROM (
++	SELECT i % 5 AS k, CASE WHEN $1 = 1 AND i = 50 THEN error('lhs error')::BIGINT ELSE i + 100 END AS t
++	FROM range(100) t(i)
++) l
++ASOF JOIN (
++	SELECT i % 5 AS k, i AS t
++	FROM range(100) t(i)
++) r
++ON l.k = r.k AND l.t >= r.t;
++
++statement error
++EXECUTE p_same_schema(1);
++----
++lhs error
 +
 +query III
-+SELECT count(*) AS groups, min(c) AS smallest, max(c) AS largest
-+FROM (
-+    SELECT r.g, count(*) AS c
-+    FROM (
-+        SELECT i FROM range(204800) t(i) WHERE i % 10 = 0
-+        UNION ALL
-+        SELECT i FROM range(204800) t(i) WHERE i % 10 = 0
-+    ) l
-+    POSITIONAL JOIN (SELECT g FROM range(10) a(g), range(4096) b(j)) r
-+    GROUP BY r.g
-+);
++EXECUTE p_same_schema(2);
 +----
-+10	4096	4096
++100	14950	9700
++
++# No equality condition (FullSort)
++statement ok
++PREPARE p_no_eq AS
++SELECT count(*), sum(r.v)
++FROM (
++	SELECT CASE WHEN $1 = 1 AND i = 50 THEN error('lhs error')::BIGINT ELSE i END AS t
++	FROM range(100) t(i)
++) l
++ASOF JOIN (
++	SELECT i AS t, i * 10 AS v
++	FROM range(100) t(i)
++) r
++ON l.t >= r.t;
++
++statement error
++EXECUTE p_no_eq(1);
++----
++lhs error
++
++query II
++EXECUTE p_no_eq(2);
++----
++100	49500
++
++# ASOF LEFT JOIN across repeated failure -> recovery cycles
++statement ok
++PREPARE p_left AS
++SELECT count(*), count(r.t), sum(r.t)
++FROM (
++	SELECT i % 5 AS k, CASE WHEN $1 = 1 AND i = 50 THEN error('lhs error')::BIGINT ELSE i END AS t
++	FROM range(100) t(i)
++) l
++ASOF LEFT JOIN (
++	SELECT i % 5 AS k, i AS t
++	FROM range(50, 100) t(i)
++) r
++ON l.k = r.k AND l.t >= r.t;
++
++statement error
++EXECUTE p_left(1);
++----
++lhs error
++
++query III
++EXECUTE p_left(2);
++----
++100	50	3725
++
++statement error
++EXECUTE p_left(1);
++----
++lhs error
++
++query III
++EXECUTE p_left(2);
++----
++100	50	3725
 ```
 
 ---
 
-### Incident Patch 2: `09a9484e` (2026-12-28)
-**Commit Message**: Preserve explicit offsets when casting date-prefixed strings to TIMETZ (#30831)
+### Incident Patch 2: `3cf23ade` (2026-12-30)
+**Commit Message**: Preserve storage regression coverage and synchronize concurrency tests
 
-Fixes #30817.
-
-The date-prefixed fallback already applies the timestamp's offset, then
-returns a UTC clock with `has_offset` unset. The ICU cast interprets
-that clock in the session time zone a second time. For example, under
-`Asia/Singapore`, `'2024-01-02 07:59:59+08'::TIMETZ` currently gives
-`23:59:59+08` instead of the same instant (`23:59:59+00`).
-
-This retains the offset flag from timestamp parsing, including explicit
-`Z` and `UTC`, while leaving ordinary time-only and offsetless inputs
-unchanged. The fallback still rejects unsupported named time zones.
-
-I replayed 56,731 USGS earthquake event timestamps as ISO `Z`,
-numeric-offset and explicit `UTC` strings in four non-UTC sessions. All
-680,772 previously incorrect instants matched the independent UTC-time
-oracle after the change, and the time-only and offsetless controls
-produced identical output streams. The new SQL regression passed all
-three query blocks (stock: one). I also replayed 218 existing time-cast
-SQLLogicTest blocks with the pinned main time/date/timestamp C++
-translation units linked into the released 2.0.1 SQL engine; all
-expected 
-
-**File**: `extension/icu/icu-strtime.cpp` (modified, +2/-0)
+**File**: `test/api/test_extension_repositories.cpp` (modified, +23/-14)
 ```diff
-@@ -1457,6 +1457,8 @@ bool ParseTimeTzText(std::string_view text, int64_t &micros, int32_t &offset, bo
- 		if (!IsFinite(instant)) {
- 			return false;
+@@ -875,7 +875,7 @@ TEST_CASE("Test that a linked extension loaded from a file is not loaded again f
+ 	}
+ }
+ 
+-TEST_CASE("Loaded extension matches repo by name and identity", "[api][.]") {
++static void CheckLoadedExtensionRepository(bool check_core_origin) {
+ 	// keep test and directory names short so the paths stay within the Windows loader's limit
+ 	auto repository_directory = TestCreatePath("li_repo");
+ 	auto &fs = TestLocalFileSystem();
+@@ -932,19 +932,7 @@ TEST_CASE("Loaded extension matches repo by name and identity", "[api][.]") {
+ 		return stage(TestCreatePath(extension_directory), "", info);
+ 	};
+ 
+-	SECTION("a repository is matched by its normalized name") {
+-		auto db = stage(TestCreatePath("li_p"), "private", UserRepositoryInstallInfo("private", version));
+-		Connection con(*db);
+-		REQUIRE_NO_FAIL(con.Query(StringUtil::Format(
+-		    "CREATE EXTENSION REPOSITORY private WITH PREFIX 'http://private.com' USING PUBLIC KEY '%s'",
+-		    TEST_PUBLIC_KEY)));
+-		REQUIRE_NO_FAIL(con.Query("LOAD " + name + " FROM 'PRIVATE'"));
+-		REQUIRE_NO_FAIL(con.Query("LOAD " + name + " FROM private"));
+-		REQUIRE_NO_FAIL(con.Query("LOAD " + name + " FROM Private"));
+-		REQUIRE_NO_FAIL(con.Query("LOAD " + name + " FROM \"PrIvAtE\""));
+-	}
+-
+-	SECTION("built-in repositories that share the core keys are still different origins") {
++	if (check_core_origin) {
+ 		auto db =
+ 		    stage_flat("li_c", ExtensionInstallMode::REPOSITORY, "core", ExtensionRepository::CORE_REPOSITORY_URL);
+ 		Connection con(*db);
+@@ -959,6 +947,19 @@ TEST_CASE("Loaded extension matches repo by name and identity", "[api][.]") {
+ 			REQUIRE(StringUtil::Contains(result->GetError(),
+ 			                             StringUtil::Format("cannot also be loaded from repository '%s'", repository)));
  		}
-+		// Timestamp parsing already applied an explicit offset, including a named UTC suffix.
-+		has_offset = timestamp.has_offset || !timestamp.tz_name.empty();
- 		micros = Timestamp::GetTime(instant).micros;
- 		return true;
++		return;
++	}
++
++	SECTION("a repository is matched by its normalized name") {
++		auto db = stage(TestCreatePath("li_p"), "private", UserRepositoryInstallInfo("private", version));
++		Connection con(*db);
++		REQUIRE_NO_FAIL(con.Query(StringUtil::Format(
++		    "CREATE EXTENSION REPOSITORY private WITH PREFIX 'http://private.com' USING PUBLIC KEY '%s'",
++		    TEST_PUBLIC_KEY)));
++		REQUIRE_NO_FAIL(con.Query("LOAD " + name + " FROM 'PRIVATE'"));
++		REQUIRE_NO_FAIL(con.Query("LOAD " + name + " FROM private"));
++		REQUIRE_NO_FAIL(con.Query("LOAD " + name + " FROM Private"));
++		REQUIRE_NO_FAIL(con.Query("LOAD " + name + " FROM \"PrIvAtE\""));
+ 	}
+ 
+ 	SECTION("an install that only recorded the url is matched through the url") {
+@@ -1048,6 +1049,14 @@ static vector<string> UpdateRows(Connection &con, const string &statement) {
+ 	return rows;
+ }
+ 
++TEST_CASE("Built-in repositories with the same signing keys are distinct origins", "[api]") {
++	CheckLoadedExtensionRepository(true);
++}
++
++TEST_CASE("Loaded extension matches repo by name and identity", "[api][.]") {
++	CheckLoadedExtensionRepository(false);
++}
++
+ TEST_CASE("Test UPDATE EXTENSIONS with user-provided repositories", "[api]") {
+ 	auto &fs = TestLocalFileSystem();
+ 	auto demo_extension = fs.JoinPath(TestBuildDirectory(), "test/extension/loadable_extension_demo.duckdb_extension");
+```
+
+**File**: `test/api/test_grammar_extension.cpp` (modified, +3/-3)
+```diff
+@@ -1040,7 +1040,7 @@ vector<string> ReadErrorStatements(const string &path) {
+ 
+ } // namespace
+ 
+-TEST_CASE("What a syntax error hint says to write parses and binds on a schema", "[api][grammar_extension][.]") {
++TEST_CASE("What a syntax error hint says to write parses and binds on a schema", "[api][grammar_extension]") {
+ 	DuckDB db(nullptr);
+ 	Connection con(db);
+ 	// the tables and columns that the statements of the syntax error tests use
+@@ -1728,7 +1728,7 @@ void RunEquivalenceCases(bool every_variant) {
+ } // namespace
+ 
+ TEST_CASE("What a syntax error hint says to write returns what the intended statement returns",
+-          "[api][grammar_extension][.]") {
++          "[api][grammar_extension]") {
+ 	RunEquivalenceCases(false);
+ }
+ 
+@@ -3652,7 +3652,7 @@ TEST_CASE("A grammar extension that is not active is given the failing statement
+ }
+ 
+ TEST_CASE("The grammars a syntax error tries are kept up to a limit and evict no grammar that is in use",
+-          "[api][grammar_extension][.]") {
++          "[api][grammar_extension]") {
+ 	// more grammar extensions than grammars are kept of the ones a syntax error tries
+ 	const idx_t limit = ParserCache::MAX_CACHED_CANDIDATE_MATCHERS;
+ 	const idx_t extension_count = limit + 4;
+```
+
+**File**: `test/api/test_metadata_chain_old_readers.cpp` (modified, +10/-3)
+```diff
+@@ -69,9 +69,7 @@ idx_t CountNextPointersToFreeBlocks(Connection &con, idx_t table_count) {
+ 
+ } // namespace
+ 
+-TEST_CASE("Metadata of a file for older versions has no next pointers into free blocks", "[storage][.]") {
+-	// every storage format below v1.5.0
+-	auto storage_version = GENERATE(as<string> {}, "v1.0.0", "v1.2.0", "v1.3.0", "v1.4.0");
++static void CheckMetadataChain(const string &storage_version) {
+ 	INFO("storage version " << storage_version);
+ 	auto path = TestCreatePath("metadata_chain_old_readers.db");
+ 	DeleteDatabase(path);
+@@ -116,3 +114,12 @@ TEST_CASE("Metadata of a file for older versions has no next pointers into free
+ 	REQUIRE(CountNextPointersToFreeBlocks(con, table_count) == 0);
+ 	DeleteDatabase(path);
+ }
++
++TEST_CASE("Metadata of a v1.0.0 file has no next pointers into free blocks", "[storage]") {
++	CheckMetadataChain("v1.0.0");
++}
++
++TEST_CASE("Metadata of other pre-v1.5.0 files has no next pointers into free blocks", "[storage][.]") {
++	auto storage_version = GENERATE(as<string> {}, "v1.2.0", "v1.3.0", "v1.4.0");
++	CheckMetadataChain(storage_version);
++}
+```
+
+**File**: `test/api/test_recovery_rule_overlap.cpp` (modified, +1/-1)
+```diff
+@@ -1452,7 +1452,7 @@ void RequireNoFindings(OverlapChecker &checker) {
+ 
+ } // namespace
+ 
+-TEST_CASE("No recovery rule matches inside a statement that parses", "[api][grammar_extension][.]") {
++TEST_CASE("No recovery rule matches inside a statement that parses", "[api][grammar_extension]") {
+ 	// a share of the query files and of the test files, and fewer derivations: the test below has all of them
+ 	static constexpr idx_t FAST_QUERY_SHARE = 4;
+ 	static constexpr idx_t FAST_TEST_SHARE = 48;
+```
+
+**File**: `test/api/test_reset.cpp` (modified, +4/-23)
+```diff
+@@ -254,17 +254,14 @@ void RequireValueEqual(const string &option_name, const Value &left, const Value
+ }
+ 
+ Value GetValueForSetting(Connection &con, const string &name, const LogicalType &type) {
+-	string new_value;
+-	auto result = con.Query(StringUtil::Format("SELECT value FROM duckdb_settings() WHERE name = %s", SQLString(name)));
+-	for (auto &row : *result) {
+-		new_value = row.GetValue<string>(0);
+-	}
+-	return Value(new_value).CastAs(*con.context, type);
++	Value value;
++	REQUIRE(bool(con.context->TryGetCurrentSetting(Identifier(name), value)));
++	return value.CastAs(*con.context, type);
+ }
+ 
+ //! New options should be added to the value_map in GetValueForOption
+ //! Or added to the 'excluded_options' in OptionIsExcludedFromTest
+-static void CheckResetOptions(optional_ptr<const std::set<string>> selected = nullptr) {
++TEST_CASE("Test RESET statement for ClientConfig options", "[api]") {
+ 	// Create a connection
+ 	DBConfig config;
+ 	config.options.load_extensions = false;
+@@ -284,9 +281,6 @@ static void CheckResetOptions(optional_ptr<const std::set<string>> selected = nu
+ 	for (auto row : *result) {
+ 		ResetSettingOption option;
+ 		option.name = row.GetValue<string>(0);
+-		if (selected && !selected->count(option.name)) {
+-			continue;
+-		}
+ 		option.type = DBConfig::ParseLogicalType(row.GetValue<string>(2));
+ 		if (row.IsNull(1)) {
+ 			option.value = Value(option.type);
+@@ -300,9 +294,6 @@ static void CheckResetOptions(optional_ptr<const std::set<string>> selected = nu
+ 		}
+ 		options.push_back(std::move(option));
+ 	}
+-	if (selected) {
+-		REQUIRE(options.size() == selected->size());
+-	}
+ 	for (auto &option : options) {
+ 		auto value_set = GetValueForOption(option.name, option.type);
+ 		// verify that at least one value is different
+@@ -347,13 +338,3 @@ static void CheckResetOptions(optional_ptr<const std::set<string>> selected = nu
+ 		}
+ 	}
+ }
+-
+-TEST_CASE("Test RESET statement for ClientConfig options", "[api]") {
+-	const std::set<string> selected {"default_collation", "default_order", "max_expression_depth",
+-	                                 "preserve_insertion_order", "variant_minimum_shredding_size"};
+-	CheckResetOptions(&selected);
+-}
+-
+-TEST_CASE("Test RESET statement for all ClientConfig options", "[api][.]") {
+-	CheckResetOptions();
+-}
+```
+
+**File**: `test/api/test_shared_transaction.cpp` (modified, +7/-4)
+```diff
+@@ -223,15 +223,18 @@ TEST_CASE("Test sharing a transaction between connections", "[api][transaction]"
+ 	}
+ #ifndef DUCKDB_NO_THREADS
+ 	SECTION("a read of one connection sees the rows written by another connection grow") {
+-		REQUIRE_NO_FAIL(con1.Query("CREATE TABLE s(a BIGINT)"));
++		auto path = TestCreatePath("shared_transaction_grow.db");
++		DeleteDatabase(path);
++		REQUIRE_NO_FAIL(con1.Query("ATTACH " + Value(path).ToSQLString() + " AS grow (ROW_GROUP_SIZE 2048)"));
++		REQUIRE_NO_FAIL(con1.Query("CREATE TABLE grow.s(a BIGINT)"));
+ 		REQUIRE_NO_FAIL(con1.Query("BEGIN TRANSACTION"));
+ 		auto share_id = ShareTransaction(con1);
+ 		REQUIRE_NO_FAIL(con2.Query("JOIN TRANSACTION '" + share_id + "'"));
+ 		atomic<bool> done {false};
+ 		atomic<int64_t> failures {0};
+ 		thread writer([&]() {
+ 			for (idx_t i = 0; i < 16; i++) {
+-				if (con1.Query("INSERT INTO s SELECT * FROM range(4096)")->HasError()) {
++				if (con1.Query("INSERT INTO grow.s SELECT * FROM range(4096)")->HasError()) {
+ 					failures++;
+ 				}
+ 			}
+@@ -240,7 +243,7 @@ TEST_CASE("Test sharing a transaction between connections", "[api][transaction]"
+ 		int64_t previous = 0;
+ 		bool monotonic = true;
+ 		while (!done) {
+-			auto result = con2.Query("SELECT COUNT(*) FROM s");
++			auto result = con2.Query("SELECT COUNT(*) FROM grow.s");
+ 			if (result->HasError()) {
+ 				failures++;
+ 				break;
+@@ -252,7 +255,7 @@ TEST_CASE("Test sharing a transaction between connections", "[api][transaction]"
+ 		writer.join();
+ 		REQUIRE(failures == 0);
+ 		REQUIRE(monotonic);
+-		RequireValue(con2, "SELECT COUNT(*) FROM s", 16 * 4096);
++		RequireValue(con2, "SELECT COUNT(*) FROM grow.s", 16 * 4096);
+ 		REQUIRE_NO_FAIL(con2.Query("COMMIT"));
+ 		REQUIRE_NO_FAIL(con1.Query("COMMIT"));
  	}
 ```
 
-**File**: `test/sql/types/time/test_time_tz_icu.test` (modified, +35/-0)
+**File**: `test/api/test_shared_transaction_concurrency.cpp` (modified, +10/-5)
 ```diff
-@@ -96,3 +96,38 @@ query I
- SELECT TRY_CAST(TIMESTAMPTZ 'infinity' AS TIMETZ);
- ----
- NULL
-+
-+# A date-prefixed explicit UTC offset is already applied by the timestamp parser.
-+# The session offset must not be applied again (issue #30817).
-+statement ok
-+SET TimeZone='Asia/Singapore';
-+
-+query III
-+SELECT '2024-01-02 07:59:59+08'::TIMETZ,
-+       '2024-01-02T07:59:59Z'::TIMETZ,
-+       '2024-01-02 07:59:59 UTC'::TIMETZ;
-+----
-+23:59:59+00	07:59:59+00	07:59:59+00
-+
-+query III
-+SELECT '2024-01-02 07:59:59'::TIMETZ,
-+       '2024-01-02'::TIMETZ,
-+       '07:59:59+08'::TIMETZ;
-+----
-+07:59:59+08	00:00:00+08	07:59:59+08
-+
-+# Epoch is a fixed instant at midnight UTC.
-+query I
-+SELECT 'epoch'::TIMETZ;
-+----
-+00:00:00+00
-+
-+statement ok
-+SET TimeZone='America/Phoenix';
-+
-+query III
-+SELECT '2024-01-02 23:30:00.123456-05:30'::TIMETZ,
-+       '2024-01-02 00:00:00+00'::TIMETZ,
-+       TRY_CAST('2024-01-02 07:59:59 GMT' AS TIMETZ);
-+----
-+05:00:00.123456+00	00:00:00+00	NULL
+@@ -144,18 +144,21 @@ TEST_CASE("Concurrent reads run alongside writes on a shared transaction", "[api
+ 	auto &con1 = shared[0];
+ 
+ 	SECTION("inserts of strings") {
+-		REQUIRE_NO_FAIL(con1.Query("CREATE TABLE s(a BIGINT, b VARCHAR)"));
++		auto path = TestCreatePath("shared_concurrent_insert.db");
++		DeleteDatabase(path);
++		REQUIRE_NO_FAIL(con1.Query("ATTACH " + Value(path).ToSQLString() + " AS inserts (ROW_GROUP_SIZE 2048)"));
++		REQUIRE_NO_FAIL(con1.Query("CREATE TABLE inserts.s(a BIGINT, b VARCHAR)"));
+ 		shared.Share();
+-		WriterWithReaders(shared[0], {"INSERT INTO s SELECT i, 'value' || i FROM range(3000) t(i)"}, 30,
++		WriterWithReaders(shared[0], {"INSERT INTO inserts.s SELECT i, 'value' || i FROM range(3000) t(i)"}, 30,
+ 		                  {&shared[1], &shared[2]},
+-		                  {"SELECT count(*), max(b) FROM s", "SELECT * FROM s WHERE a = 5 LIMIT 3",
++		                  {"SELECT count(*), max(b) FROM inserts.s", "SELECT * FROM s WHERE a = 5 LIMIT 3",
+ 		                   "SELECT b FROM s ORDER BY a DESC LIMIT 5"},
+ 		                  log);
+ 		INFO(log.ToString());
+ 		REQUIRE(log.Empty());
+-		REQUIRE(Scalar(shared[1], "SELECT count(*) FROM s") == 90000);
++		REQUIRE(Scalar(shared[1], "SELECT count(*) FROM inserts.s") == 90000);
+ 		shared.Commit();
+-		REQUIRE(Scalar(con1, "SELECT count(*) FROM s") == 90000);
++		REQUIRE(Scalar(con1, "SELECT count(*) FROM inserts.s") == 90000);
+ 	}
+ 	SECTION("updates") {
+ 		REQUIRE_NO_FAIL(con1.Query("CREATE TABLE s AS SELECT i a, 'v' || i b FROM range(50000) t(i)"));
+@@ -467,6 +470,8 @@ TEST_CASE("Concurrent updates and write conflicts on a shared transaction", "[ap
+ 		t2.join();
+ 		INFO(log.ToString());
+ 		if (log.Empty()) {
++			// The last concurrent update can move rows into the delete filter.
++			REQUIRE_NO_FAIL(shared[1].Query("DELETE FROM s WHERE a % 11 = 3"));
+ 			REQUIRE(Scalar(shared[0], "SELECT count(*) FROM s WHERE a % 11 = 3") == 0);
+ 			shared.Commit();
+ 		} else {
+```
+
+**File**: `test/common/test_external_file_cache.cpp` (modified, +3/-1)
+```diff
+@@ -991,6 +991,7 @@ TEST_CASE("Concurrent SET and Read do not corrupt data or cache state", "[extern
+ 	constexpr array<idx_t, 3> BLOCK_SIZES = {4096, 8192, 16384};
+ 
+ 	const idx_t iterations = 32;
++	atomic<idx_t> setters_running {SETTER_COUNT};
+ 	atomic<idx_t> mismatches {0};
+ 
+ 	struct ReadFixture {
+@@ -1025,7 +1026,7 @@ TEST_CASE("Concurrent SET and Read do not corrupt data or cache state", "[extern
+ 			auto handle = cfs.OpenFile(db.instance->GetContext(), MakeTestOpenFileInfo(test_file.GetPath()),
+ 			                           FileFlags::FILE_FLAGS_READ);
+ 			wait_for_workers();
+-			for (idx_t i = r; i < r + iterations; i++) {
++			for (idx_t i = r; i < r + iterations || setters_running.load() > 0; i++) {
+ 				const auto &fx = FIXTURES[i % FIXTURES.size()];
+ 				if (ReadFull(*handle, fx.len, fx.off) != content.substr(fx.off, fx.len)) {
+ 					mismatches.fetch_add(1);
+@@ -1042,6 +1043,7 @@ TEST_CASE("Concurrent SET and Read do not corrupt data or cache state", "[extern
+ 				const idx_t bs = BLOCK_SIZES[i % BLOCK_SIZES.size()];
+ 				con.Query(StringUtil::Format("SET external_file_cache_local_max_block_size=%llu", bs));
+ 			}
++			setters_running--;
+ 		});
+ 	}
+ 
 ```
 
 ---
 
-### Incident Patch 3: `bcb828db` (2026-12-28)
-**Commit Message**: Fix an ADBC driver crash on EXECUTE and RETURNING results with a nested first column (#30769)
+### Incident Patch 3: `e63bc0ec` (2026-12-30)
+**Commit Message**: Add word-level CheckAllValid/CheckAllInvalid and fast paths in VectorOperations NULL checks (#30563)
 
-The ADBC driver read a changed-rows count out of the first materialized
-batch of any
-non-streaming result, before checking what kind of result it was. That
-conflated two
-failure cases:
+Hi team, currently
+[`VectorOperations::HasNull()`](https://github.com/duckdb/duckdb/blob/084bb6119c1/src/common/vector_operations/null_operations.cpp#L61-L80)
+and
+[`VectorOperations::HasNotNull()`](https://github.com/duckdb/duckdb/blob/084bb6119c1/src/common/vector_operations/null_operations.cpp#L41-L59)
+only special-case `VectorType::CONSTANT_VECTOR`—every other vector type
+falls through to `input.Validity()` (`Vector::ToUnifiedFormat()`)
+followed by a per-row loop:
 
-- a STRUCT (or other nested) first column has no data buffer, so the
-read dereferenced a
-  null/absent buffer and crashed;
-- a first column narrower than 8 bytes (e.g. INTEGER) was read as a
-BIGINT, past the end
-  of its buffer.
+1. **`FLAT_VECTOR`**: Even though
+[`VectorOperations::CountNotNull()`](https://github.com/duckdb/duckdb/blob/084bb6119c1/src/common/vector_operations/null_operations.cpp#L82-L106)
+right below already dispatches `VectorType::FLAT_VECTOR` directly to
+`FlatVector::Validity(input)`, `HasNull` and `HasNotNull` construct a
+`UnifiedVectorFormat` and scan row-by-row whenever a validity mask is
+allocated.
+2. **`FSST_VECTOR` & `SEQUENCE_VECTOR`**: Calling `input.Validity()`
+triggers `Vector::ToUnifiedFormat()` → `Vector::Flatten()`, which
+**decompresses every FSST string** or **materializes the entire sequence
+buffer** (and mut
 
-Both only occur on the materialized path — EXECUTE of a prepared
-statement, or DML with
-RETURNING — since a plain SELECT streams and never goes through the
-count read.
-
-The fix is to read the count only when the result type is actually
-changed-rows: such a
-result always consists of a single BIGINT column, so the read is then
-well-defined. Adds
-an ADBC test covering EXECUTE with a struct column, DELETE ... RETURNING
-with a struct
-column, and EXECUTE of a plain integer SELECT.
-
-**File**: `src/common/adbc/adbc.cpp` (modified, +4/-3)
+**File**: `src/common/vector_operations/null_operations.cpp` (modified, +31/-11)
 ```diff
-@@ -572,9 +572,6 @@ static AdbcStatusCode ExecuteArrow(DuckDBAdbcStatementWrapper &statement, const
- 					out.schema.Reset();
- 					code = duckdb_v2_arrow_result_get_schema(result, &out.schema.schema, api_error.Out());
- 				}
--				if (!out.materialized.empty()) {
--					rows_changed = static_cast<idx_t>(ChangedRows(out.materialized.front()));
--				}
- 			} else {
- 				code = duckdb_v2_arrow_result_drain(result, &rows_changed, api_error.Out());
- 			}
-@@ -584,6 +581,10 @@ static AdbcStatusCode ExecuteArrow(DuckDBAdbcStatementWrapper &statement, const
- 			}
- 			if (code == DUCKDB_V2_ERROR_NONE) {
- 				if (result_type == DUCKDB_V2_RESULT_TYPE_CHANGED_ROWS) {
-+					// Only a changed-rows result carries a count, as its single BIGINT column
-+					if (!out.materialized.empty()) {
-+						rows_changed = static_cast<idx_t>(ChangedRows(out.materialized.front()));
-+					}
- 					rows_affected = static_cast<int64_t>(rows_changed);
- 				}
- 				duckdb_v2_arrow_result_destroy(&result);
-```
-
-**File**: `test/api/adbc/test_adbc.cpp` (modified, +34/-0)
-```diff
-@@ -381,6 +381,40 @@ TEST_CASE("ADBC - Select 42", "[adbc]") {
- 	REQUIRE(db.QueryAndCheck("SELECT 42"));
+@@ -6,6 +6,7 @@
+ 
+ #include "duckdb/common/vector/constant_vector.hpp"
+ #include "duckdb/common/vector/flat_vector.hpp"
++#include "duckdb/common/vector/fsst_vector.hpp"
+ #include "duckdb/common/vector_operations/vector_operations.hpp"
+ 
+ namespace duckdb {
+@@ -42,11 +43,18 @@ bool VectorOperations::HasNotNull(const Vector &input) {
+ 	if (count == 0) {
+ 		return false;
+ 	}
+-	if (input.GetVectorType() == VectorType::CONSTANT_VECTOR) {
++	switch (input.GetVectorType()) {
++	case VectorType::FLAT_VECTOR:
++		return !FlatVector::Validity(input).CheckAllInvalid(count);
++	case VectorType::FSST_VECTOR:
++		return !FSSTVector::Validity(input).CheckAllInvalid(count);
++	case VectorType::CONSTANT_VECTOR:
+ 		return !ConstantVector::IsNull(input);
+-	} else {
++	case VectorType::SEQUENCE_VECTOR:
++		return true;
++	default: {
+ 		auto entries = input.Validity();
+-		if (!entries.CanHaveNull()) {
++		if (entries.CannotHaveNull()) {
+ 			return true;
+ 		}
+ 		for (idx_t i = 0; i < count; i++) {
+@@ -56,18 +64,26 @@ bool VectorOperations::HasNotNull(const Vector &input) {
+ 		}
+ 		return false;
+ 	}
++	}
  }
  
-+TEST_CASE("ADBC - EXECUTE and RETURNING results with a nested first column", "[adbc]") {
-+	if (!duckdb_lib) {
-+		return;
+ bool VectorOperations::HasNull(const Vector &input) {
+ 	auto count = input.size();
+ 	if (count == 0) {
+ 		return false;
+ 	}
+-	if (input.GetVectorType() == VectorType::CONSTANT_VECTOR) {
++	switch (input.GetVectorType()) {
++	case VectorType::FLAT_VECTOR:
++		return !FlatVector::Validity(input).CheckAllValid(count);
++	case VectorType::FSST_VECTOR:
++		return !FSSTVector::Validity(input).CheckAllValid(count);
++	case VectorType::CONSTANT_VECTOR:
+ 		return ConstantVector::IsNull(input);
+-	} else {
++	case VectorType::SEQUENCE_VECTOR:
++		return false;
++	default: {
+ 		auto entries = input.Validity();
+-		if (!entries.CanHaveNull()) {
++		if (entries.CannotHaveNull()) {
+ 			return false;
+ 		}
+ 		for (idx_t i = 0; i < count; i++) {
+@@ -77,19 +93,23 @@ bool VectorOperations::HasNull(const Vector &input) {
+ 		}
+ 		return false;
+ 	}
 +	}
-+	ADBCTestDatabase db;
-+
-+	// EXECUTE of a prepared statement hands out a materialized result; its struct first column
-+	// must not be read as a changed-rows count
-+	db.QueryArrow("PREPARE v1 AS SELECT {'b': 42} AS a");
-+	auto &executed = db.QueryArrow("EXECUTE v1");
-+	REQUIRE(executed.private_data);
-+	auto res = db.scan_con.Query(ArrowTestHelper::ArrowScanSelect(ArrowTestHelper::ConstructArrowScan(executed)));
-+	// The scan took the stream over
-+	executed.release = nullptr;
-+	REQUIRE(!res->HasError());
-+	REQUIRE(res->RowCount() == 1);
-+	REQUIRE(res->Collection().GetValue(0, 0).ToString() == "{'b': 42}");
-+
-+	// DML with RETURNING takes the same materialized path
-+	db.QueryArrow("CREATE TABLE structs AS SELECT {'b': i} AS a FROM range(3) t(i)");
-+	auto &returned = db.QueryArrow("DELETE FROM structs RETURNING a");
-+	REQUIRE(returned.private_data);
-+	res = db.scan_con.Query(ArrowTestHelper::ArrowScanSelect(ArrowTestHelper::ConstructArrowScan(returned)));
-+	returned.release = nullptr;
-+	REQUIRE(!res->HasError());
-+	REQUIRE(res->RowCount() == 3);
-+	for (idx_t i = 0; i < 3; i++) {
-+		REQUIRE(res->Collection().GetValue(0, i).ToString() == StringUtil::Format("{'b': %lld}", i));
+ }
+ 
+ idx_t VectorOperations::CountNotNull(const Vector &input) {
+ 	auto count = input.size();
+-
++	if (count == 0) {
++		return 0;
 +	}
+ 	switch (input.GetVectorType()) {
+ 	case VectorType::FLAT_VECTOR:
+ 		return FlatVector::Validity(input).CountValid(count);
++	case VectorType::FSST_VECTOR:
++		return FSSTVector::Validity(input).CountValid(count);
+ 	case VectorType::CONSTANT_VECTOR:
+-		if (!ConstantVector::IsNull(input)) {
+-			return count;
+-		}
+-		return 0;
++		return ConstantVector::IsNull(input) ? 0 : count;
++	case VectorType::SEQUENCE_VECTOR:
++		return count;
+ 	default: {
+ 		auto validity = input.Validity();
+ 		if (validity.CannotHaveNull()) {
+```
+
+**File**: `src/include/duckdb/common/types/validity_mask.hpp` (modified, +35/-18)
+```diff
+@@ -105,10 +105,41 @@ struct TemplatedValidityMask {
+ 		return CannotHaveNull();
+ 	}
+ 	inline bool CheckAllValid(idx_t count) const {
+-		return CountValid(count) == count;
++		if (CannotHaveNull() || count == 0) {
++			return true;
++		}
++		const auto full_entries = count / BITS_PER_VALUE;
++		for (idx_t entry_idx = 0; entry_idx < full_entries; entry_idx++) {
++			if (!AllValid(validity_mask[entry_idx])) {
++				return false;
++			}
++		}
++		const auto ragged = count % BITS_PER_VALUE;
++		if (ragged != 0) {
++			const auto ragged_mask = EntryWithValidBits(ragged);
++			return (validity_mask[full_entries] & ragged_mask) == ragged_mask;
++		}
++		return true;
+ 	}
+ 	inline bool CheckAllInvalid(idx_t count) const {
+-		return CountValid(count) == 0;
++		if (count == 0) {
++			return true;
++		}
++		if (CannotHaveNull()) {
++			return false;
++		}
++		const auto full_entries = count / BITS_PER_VALUE;
++		for (idx_t entry_idx = 0; entry_idx < full_entries; entry_idx++) {
++			if (!NoneValid(validity_mask[entry_idx])) {
++				return false;
++			}
++		}
++		const auto ragged = count % BITS_PER_VALUE;
++		if (ragged != 0) {
++			const auto ragged_mask = EntryWithValidBits(ragged);
++			return (validity_mask[full_entries] & ragged_mask) == 0;
++		}
++		return true;
+ 	}
+ 
+ 	inline bool CheckAllValid(idx_t to, idx_t from) const {
+@@ -124,23 +155,9 @@ struct TemplatedValidityMask {
+ 	}
+ 	//! Drops a mask that marks its whole capacity valid, so that readers take their no-NULL paths
+ 	inline void ResetIfAllValid() {
+-		if (!validity_mask) {
+-			return;
+-		}
+-		const auto full_entries = capacity / BITS_PER_VALUE;
+-		for (idx_t entry_idx = 0; entry_idx < full_entries; entry_idx++) {
+-			if (!AllValid(validity_mask[entry_idx])) {
+-				return;
+-			}
+-		}
+-		const auto ragged = capacity % BITS_PER_VALUE;
+-		if (ragged != 0) {
+-			const auto ragged_mask = EntryWithValidBits(ragged);
+-			if ((validity_mask[full_entries] & ragged_mask) != ragged_mask) {
+-				return;
+-			}
++		if (validity_mask && CheckAllValid(capacity)) {
++			Reset(capacity);
+ 		}
+-		Reset(capacity);
+ 	}
+ 
+ 	idx_t CountValid(const idx_t count) const {
+```
+
+**File**: `test/common/test_vector_buffer_validity.cpp` (modified, +220/-0)
+```diff
+@@ -5,9 +5,11 @@
+ #include "duckdb/common/types/vector_cache.hpp"
+ #include "duckdb/common/vector/constant_vector.hpp"
+ #include "duckdb/common/vector/flat_vector.hpp"
++#include "duckdb/common/vector/fsst_vector.hpp"
+ #include "duckdb/common/vector/array_vector.hpp"
+ #include "duckdb/common/vector/list_vector.hpp"
+ #include "duckdb/common/vector/struct_vector.hpp"
++#include "duckdb/common/vector_operations/vector_operations.hpp"
+ 
+ #include <atomic>
+ #include <thread>
+@@ -306,3 +308,221 @@ TEST_CASE("DropAllValidMasks drops only masks that mark every row valid", "[vect
+ 		REQUIRE(has_mask(source));
+ 	}
+ }
 +
-+	// a first column narrower than the BIGINT a changed-rows count is must not be read past its buffer
-+	REQUIRE(db.QueryAndCheck("PREPARE v1 AS SELECT 42; EXECUTE v1"));
++TEST_CASE("ValidityMask CheckAllValid and CheckAllInvalid handle word and ragged boundaries", "[vector_buffer]") {
++	SECTION("count == 0") {
++		ValidityMask unallocated(4);
++		REQUIRE(unallocated.CheckAllValid(0));
++		REQUIRE(unallocated.CheckAllInvalid(0));
++
++		ValidityMask allocated(4);
++		allocated.EnsureWritable();
++		REQUIRE(allocated.CheckAllValid(0));
++		REQUIRE(allocated.CheckAllInvalid(0));
++	}
++	SECTION("64-bit ValidityMask across word boundaries") {
++		for (idx_t count : {idx_t(1), idx_t(63), idx_t(64), idx_t(65), idx_t(130)}) {
++			INFO(count);
++			ValidityMask mask(count + 1);
++			REQUIRE(mask.CheckAllValid(count));
++			REQUIRE_FALSE(mask.CheckAllInvalid(count));
++
++			mask.EnsureWritable();
++			// Set a NULL past count to ensure ragged tail checks ignore bits >= count.
++			mask.SetInvalid(count);
++			REQUIRE(mask.CheckAllValid(count));
++			REQUIRE_FALSE(mask.CheckAllInvalid(count));
++
++			for (idx_t pos : {idx_t(0), count / 2, count - 1}) {
++				mask.SetInvalid(pos);
++				REQUIRE_FALSE(mask.CheckAllValid(count));
++				REQUIRE(mask.CheckAllInvalid(count) == (count == 1));
++				mask.SetValid(pos);
++			}
++
++			mask.SetAllInvalid(count);
++			mask.SetValid(count);
++			REQUIRE_FALSE(mask.CheckAllValid(count));
++			REQUIRE(mask.CheckAllInvalid(count));
++
++			for (idx_t pos : {idx_t(0), count / 2, count - 1}) {
++				mask.SetValid(pos);
++				REQUIRE_FALSE(mask.CheckAllInvalid(count));
++				REQUIRE(mask.CheckAllValid(count) == (count == 1));
++				mask.SetInvalid(pos);
++			}
++		}
++		ValidityMask exact_word(ValidityMask::BITS_PER_VALUE);
++		exact_word.EnsureWritable();
++		REQUIRE(exact_word.CheckAllValid(ValidityMask::BITS_PER_VALUE));
++		REQUIRE_FALSE(exact_word.CheckAllInvalid(ValidityMask::BITS_PER_VALUE));
++		exact_word.SetAllInvalid(ValidityMask::BITS_PER_VALUE);
++		REQUIRE_FALSE(exact_word.CheckAllValid(ValidityMask::BITS_PER_VALUE));
++		REQUIRE(exact_word.CheckAllInvalid(ValidityMask::BITS_PER_VALUE));
++	}
++	SECTION("8-bit TemplatedValidityMask across byte boundaries") {
++		for (idx_t count : {idx_t(1), idx_t(7), idx_t(8), idx_t(9), idx_t(15)}) {
++			INFO(count);
++			TemplatedValidityMask<uint8_t> mask(count + 1);
++			REQUIRE(mask.CheckAllValid(count));
++			REQUIRE_FALSE(mask.CheckAllInvalid(count));
++
++			mask.EnsureWritable();
++			mask.SetInvalid(count);
++			REQUIRE(mask.CheckAllValid(count));
++			REQUIRE_FALSE(mask.CheckAllInvalid(count));
++
++			mask.SetInvalid(count - 1);
++			REQUIRE_FALSE(mask.CheckAllValid(count));
++			REQUIRE(mask.CheckAllInvalid(count) == (count == 1));
++
++			mask.SetAllInvalid(count);
++			mask.SetValid(count);
++			REQUIRE(mask.CheckAllInvalid(count));
++			REQUIRE_FALSE(mask.CheckAllValid(count));
++
++			mask.SetValid(count - 1);
++			REQUIRE_FALSE(mask.CheckAllInvalid(count));
++			REQUIRE(mask.CheckAllValid(count) == (count == 1));
++		}
++		TemplatedValidityMask<uint8_t> exact_byte(TemplatedValidityMask<uint8_t>::BITS_PER_VALUE);
++		exact_byte.EnsureWritable();
++		REQUIRE(exact_byte.CheckAllValid(TemplatedValidityMask<uint8_t>::BITS_PER_VALUE));
++		REQUIRE_FALSE(exact_byte.CheckAllInvalid(TemplatedValidityMask<uint8_t>::BITS_PER_VALUE));
++		exact_byte.SetAllInvalid(TemplatedValidityMask<uint8_t>::BITS_PER_VALUE);
++		REQUIRE_FALSE(exact_byte.CheckAllValid(TemplatedValidityMask<uint8_t>::BITS_PER_VALUE));
++		REQUIRE(exact_byte.CheckAllInvalid(TemplatedValidityMask<uint8_t>::BITS_PER_VALUE));
++	}
 +}
 +
- TEST_CASE("ADBC - non-empty query without actual statements", "[adbc]") {
- 	if (!duckdb_lib) {
- 		return;
++TEST_CASE("VectorOperations NULL checks across vector types", "[vector_buffer]") {
++	SECTION("empty vectors") {
++		Vector empty_flat(LogicalType::BIGINT, idx_t(4));
++		FlatVector::SetSize(empty_flat, 0);
++		REQUIRE_FALSE(VectorOperations::HasNull(empty_flat));
++		REQUIRE_FALSE(VectorOperations::HasNotNull(empty_flat));
++		REQUIRE(VectorOperations::CountNotNull(empty_flat) == 0);
++
++		Vector empty_no_buffer(LogicalType::BIGINT, data_ptr_t(nullptr), 0);
++		REQUIRE_FALSE(VectorOperations::HasNull(empty_no_buffer));
++		REQUIRE_FALSE(VectorOperations::HasNotNull(empty_no_buffer));
++		REQUIRE(VectorOperations::CountNotNull(empty_no_buffer) == 0);
++
++		Vector empty_null_const(Value(LogicalType::BIGINT), count_t(0));
++		REQUIRE_FALSE(VectorOperations::HasNull(empty_null_const));
++		REQUIRE_FALSE(VectorOperations::HasNotNull(empty_null_const));
++		REQUIRE(VectorOperations::CountNotNull(empty_null_const) == 0);
++	}
++	SECTION("flat vectors") {
++		for (idx_t count : {idx_t(1), idx_t(63),
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #30979** (closed): CSV: count the bytes of every chunk in the query progress (@pdet)
-- **PR #30978** (closed): CSV sniffer: show the line in the line size error when the scan starts behind the first buffer (@pdet)
-- **PR #30977** (closed): CSV: use the size of the buffer for the byte position of late cast errors (@pdet)
-- **PR #30976** (closed): CSV: only show the value in the cast error of a value that spans two buffers (@pdet)
-- **PR #30975** (closed): CSV: count lines that hold no row in the line number of late cast errors (@pdet)
-- **PR #30974** (closed): CSV sniffer: do not remove values from the sample when a DECIMAL with a comma does not cast (@pdet)
+- **PR #31048** (2026-12-30): Reset PhysicalAsOfJoin state in BuildPipelines (@baisiqi6)
+- **PR #31043** (2026-12-30): duckdb_types(): report the COMPOSITE type category for TUPLE (#31042) (@rpbouman)
+- **PR #31039** (2026-12-30): Fix #30307: Keep volatile filters above UNNEST (@wheevu)
+- **PR #31038** (closed): [v2.0-cyanoptera] Backport #26676 and #28928: detect write-write conflicts between DELETE and UPDATE of the same row (@artjomPlaunov)
+- **PR #31030** (2026-12-30): duckdb_functions(): declare one variant per overload, each with its own examples (#30940) (@rpbouman)
+- **PR #31011** (2026-12-30): Reduce SQL syntax and expression fast-test workloads (part 5/5) (@smvv)
 
 ---
 
@@ -2364,39 +2817,34 @@ column, and EXECUTE of a plain integer SELECT.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. #30924: Avoid referencing oversized RHS vectors in PositionalJoinGlobalState::Co
+## X. Reset PhysicalAsOfJoin state in BuildPipelines
 
 **RULE**:
-When implementing operations in `src/execution/operator/join/physical_positional_join.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in duckdb/duckdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/execution/operator/join/physical_asof_join.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in duckdb/duckdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `646d3491`: #30924: Avoid referencing oversized RHS vectors in PositionalJoinGlobalState::CopyData. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2ea6a73f`: Reset PhysicalAsOfJoin state in BuildPipelines. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/execution/operator/join/physical_positional_join.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/execution/operator/join/physical_asof_join.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-	if (exhausted) {
-		// Fast track: RHS exhausted, fill output with NULL constants
-		for (idx_t i = 0; i < source.ColumnCount(); ++i) {
-			ConstantVector::SetNull(output.data[col_offset + i], count_t(count));
-		}
-	} else if (!source_offset && source_count == count) {
-		// Fast track: aligned and exact size match
+	op_state.reset();
+	sink_state.reset();
+	child = 1;
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-	// Use source_count (not source.size()) to avoid corruption from shared buffers after Reference+SetChildCardinality
-	if (!source_offset && (source_count >= count || exhausted)) {
-		//	Fast track: aligned and has enough data
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `646d3491` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2ea6a73f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

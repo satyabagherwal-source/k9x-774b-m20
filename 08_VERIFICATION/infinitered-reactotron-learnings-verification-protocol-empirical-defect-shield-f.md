@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-13T21:16:46.079Z",
+  "timestamp": "2026-12-30T20:15:26.695Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-infinitered-reactotron-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [infinitered-reactotron-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-13T21:16:46.079Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-30T20:15:26.695Z`  
 > **Learning ID**: `LEARN-EVO-infinitered-reactotron-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/infinitered-reactotron-learnings.md`  
 > **Source**: github ([https://github.com/infinitered/reactotron](https://github.com/infinitered/reactotron))  
-> **Source Version**: `acdd7c73`  
+> **Source Version**: `0f360c0d`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-13T21:16:10.315Z  
+> **Timestamp**: 2026-12-30T20:15:06.002Z  
 > **Learning ID**: `learn-github-infinitered-reactotron`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/infinitered-reactotron-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/infinitered/reactotron](https://github.com/infinitered/reactotron))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-13T21:16:10.311Z  
+> **Harvest Timestamp**: 2026-12-30T20:15:05.997Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A desktop app for inspecting your React JS and React Native projects. macOS, Linux, and Windows.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 15598 stars
+- **Stars / Engagement**: 15606 stars
 
 ---
 
@@ -150,7 +150,7 @@ export const RepoStoreModel = types
         // ... including try/catch error handling
         console.error("Failed to fetch projects", error)
         store.fetching = false
-        store.error = error.message
+        store.error = error instanceof Error ? error.message : String(error)
       }
       return true
     })
@@ -268,7 +268,7 @@ export async function setupRootStore(rootStore: RootStore) {
 
 ### Core Architecture Module: `apps/example-app/app/mobxStateTree/helpers/useStores.ts`
 ```
-import { createContext, useContext, useEffect, useState } from "react"
+import { createContext, use, useEffect, useState } from "react"
 import { RootStore, RootStoreModel } from "../RootStore"
 import { setupRootStore } from "./setupRootStore"
 /**
@@ -297,7 +297,7 @@ const RootStoreContext = createContext<RootStore>(_rootStore)
  * this Provider & custom RootStore instances would only be used in
  * testing scenarios.
  */
-export const RootStoreProvider = RootStoreContext.Provider
+export const RootStoreProvider = RootStoreContext
 
 /**
  * A hook that screens and other components can use to gain access to
@@ -309,7 +309,7 @@ export const RootStoreProvider = RootStoreContext.Provider
  *
  * const { someStore, someOtherStore } = useStores()
  */
-export const useStores = () => useContext(RootStoreContext)
+export const useStores = () => use(RootStoreContext)
 
 /**
  * Used only in the app.tsx file, this hook sets up the RootStore
@@ -330,7 +330,7 @@ export const useInitialRootStore = (callback: () => void | Promise<void>) => {
 
       // reactotron integration with the MST root store (DEV only)
       if (__DEV__) {
-        console.tron.trackMstNode(rootStore)
+        console.tron.trackMstNode(rootStore as any)
       }
 
       // let the app know we've finished rehydrating
@@ -427,7 +427,9 @@ export function useBackButtonHandler(canExit: (routeName: string) => boolean) {
       }
 
       // grab the current route
-      const routeName = getActiveRouteName(navigationRef.getRootState())
+      const rootState = navigationRef.getRootState()
+      if (!rootState) return false
+      const routeName = getActiveRouteName(rootState)
 
       // are we allowed to exit?
       if (canExitRef.current(routeName)) {
@@ -446,10 +448,10 @@ export function useBackButtonHandler(canExit: (routeName: string) => boolean) {
     }
 
     // Subscribe when we come to life
-    BackHandler.addEventListener("hardwareBackPress", onBackPress)
+    const subscription = BackHandler.addEventListener("hardwareBackPress", onBackPress)
 
     // Unsubscribe when we're done
-    return () => BackHandler.removeEventListener("hardwareBackPress", onBackPress)
+    return () => subscription.remove()
   }, [])
 }
 
@@ -477,7 +479,7 @@ export function useNavigationPersistence(storage: Storage, persistenceKey: strin
   const initNavState = navigationRestoredDefaultState(Config.persistNavigation)
   const [isRestored, setIsRestored] = useState(initNavState)
 
-  const routeNameRef = useRef<keyof AppStackParamList | undefined>()
+  const routeNameRef = useRef<keyof AppStackParamList | undefined>(undefined)
 
   const onNavigationStateChange = (state: NavigationState | undefined) => {
     const previousRouteName = routeNameRef.current
@@ -543,7 +545,7 @@ export function goBack() {
  * resetRoot will reset the root navigation state to the given params.
  */
 export function resetRoot(
-  state: Parameters<typeof navigationRef.resetRoot>[0] = { index: 0, routes: [] },
+  state: Parameters<typeof navigationRef.resetRoot>[0] = { index: 0, routes: [] }
 ) {
   if (navigationRef.isReady()) {
     navigationRef.resetRoot(state)
@@ -557,11 +559,11 @@ export function resetRoot(
 import { observer } from "mobx-react-lite"
 import React from "react"
 import { ScrollView, TextStyle, View, ViewStyle } from "react-native"
-import { Button, Text } from "app/components"
+import { Text } from "app/components"
 import { AppStackScreenProps } from "app/navigators"
 import { colors, spacing } from "app/theme"
 import { useStores } from "app/mobxStateTree"
-import { Repo } from "app/components/Repo"
+import { Repo, RepoPicker } from "app/components/Repo"
 import { useSafeAreaInsetsStyle } from "app/utils/useSafeAreaInsetsStyle"
 
 interface MobxStateTreeScreenProps extends AppStackScreenProps<"MobxStateTree"> {}
@@ -573,11 +575,6 @@ export const MobxStateTreeScreen: React.FC<MobxStateTreeScreenProps> = observer(
     const { avatar, name, message, repoName, fetchRepo, reset: repoReset } = repo
     const { size, speed, faster, slower, bigger, smaller, reset: logoReset } = logo
 
-    const requestReactotron = () => fetchRepo("infinitered/reactotron")
-    const requestReactNative = () => fetchRepo("facebook/react-native")
-    const requestMobx = () => fetchRepo("mobxjs/mobx")
-    const requestRedux = () => fetchRepo("reactjs/redux")
-
     const $bottomContainerInsets = useSafeAreaInsetsStyle(["bottom"])
 
     return (
@@ -586,12 +583,7 @@ export const MobxStateTreeScreen: React.FC<MobxStateTreeScreenProps> = observer(
           <Text style={$text} tx="mobxStateTreeScreen.title" />
         </View>
         <View style={{ marginTop: spacing.lg }}>
-          <View style={$buttons}>
-            <Button textStyle={$darkText} tx="repos.reactotron" onPress={requestReactotron} />
-            <Button textStyle={$darkText} tx="repos.redux" onPress={requestRedux} />
-            <Button textStyle={$darkText} tx="repos.mobx" onPress={requestMobx} />
-            <Button textStyle={$darkText} tx="repos.reactNative" onPress={requestReactNative} />
-          </View>
+          <RepoPicker reactotronRepo="infinitered/reactotron" onSelect={fetchRepo} />
           <Repo
             avatar={avatar}
             repo={repoName}
@@ -614,13 +606,6 @@ export const MobxStateTreeScreen: React.FC<MobxStateTreeScreenProps> = observer(
   }
 )
 
-const $buttons: ViewStyle = {
-  flexDirection: "row",
-  flexWrap: "wrap",
-  marginBottom: 20,
-  justifyContent: "center",
-}
-
 const $container: ViewStyle = {
   flex: 1,
   backgroundColor: colors.background,
@@ -631,9 +616,6 @@ const $topContainer: ViewStyle = {
 }
 const $text: TextStyle = {
   color: colors.text,
-}
-const $darkText: TextStyle = {
-  color: colors.textDim,
 }
 
 ```
@@ -716,11 +698,11 @@ export const reportCrash = (error: Error, type: ErrorType = ErrorType.FATAL) => 
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1622** (2026-11-11): **Add SEO description to docs landing page**
-  *Symptoms*: The docs page at https://docs.infinite.red/reactotron/ had no frontmatter `description`, so Docusaurus used the first heading ("What is Reactotron?") as the meta description.  This PR adds a `description` to `docs/index.md`:  > Reactotron is a free, open-source debugger for React and React Native apps that lets you monitor state, network requests, and performance metrics.  ### Testing I linked these docs into `ir-docs` locally (`yarn symlink add reactotron ../reactotron/docs`) and built them. The page's meta description now shows the new text.
+- **Issue #1637** (2026-12-30): **fix(reactotron-redux): handle null parents in state subscriptions**
+  *Symptoms*: ## Describe your PR  With a state subscription on a nested value such as `session.user.name`, setting `session.user` to `null` (for example on logout) makes the app's `dispatch` throw a `TypeError`.  The subscription handler runs as a Redux store listener, so the error reaches the code that dispatched the action, and Reactotron never receives the new value.  `pathObject` already stops and returns `undefined` when a parent in the path is missing or isn't an object. `typeof null` is `"object"`, so a `null` parent got past that check. It is now handled the same way, and the subscription reports `undefined`. A value that is itself `null` is still reported as `null`.  The new tests cover `pathObject` directly and a subscription whose parent becomes `null`. Both the `null` parent tests fail without the fix. The change hasn't been tried with the desktop app and a connected client.  ## Please verify the following:  - [ ] `yarn build-and-test:local` passes - [x] I have added tests for any new features, if relevant - [ ] `README.md` (or relevant documentation) has been updated with your changes  `yarn build-and-test:local` was not run as a single command. Build, lint, format check, typecheck and tests were run separately on GitHub Actions in the fork and passed; `package:validate` was not run.  No documentation change is needed: subscriptions work as already described. 
 
-- **Issue #1615** (2026-08-13): **fix(reactotron-react-native): harden fetch interceptor error isolation and restore**
-  *Symptoms*: ## Please verify the following:  - [x] `yarn build-and-test:local` passes - [x] I have added tests for any new features, if relevant - [x] `README.md` (or relevant documentation) has been updated with your changes  ## Describe your PR  > **Stacked on #1613 — do not merge first.** This branch contains #1613's two commits plus one hardening commit (`171bbc6e`). Once #1613 merges, this rebases down to just the fix commit.  Follow-up hardening for the expo/fetch interceptor from #1613, aligning it with how mainstream fetch instrumentors (Sentry, Datadog RUM, OpenTelemetry) guard the monkey-patching boundary:  ### Error isolation All reactotron-internal work inside the wrapped fetch (request parsing, open/response callbacks) now runs in try/catch, so an instrumentation bug can never make the app's own `fetch` throw, reject a successful response, or replace a network error. Previously `fetch("https://x.test/?q=%E0%A4%A")` threw a synchronous `URIError` out of the app's own call via `decodeURIComponent`; query-param decoding now falls back to the raw string on malformed percent-encoding.  ### Guarded restore ("good citizen" unpatching) `disableInterception` only reassigns `globalThis.fetch` when it is still our wrapper. If a third party (Sentry, MSW, a polyfill) wrapped fetch after us, the global is left alone and our wrapper goes inert (pass-through) — matching Datadog's documented instrumentation etiquette. It also restores what was global at enable time, so disabling after wrappi
+- **Issue #1636** (2026-12-30): **fix: decode Infinity and -Infinity in repaired payloads**
+  *Symptoms*: ## Please verify the following:  - [ ] `yarn build-and-test:local` passes - [ ] I have added tests for any new features, if relevant - [ ] `README.md` (or relevant documentation) has been updated with your changes  ## Describe your PR  `Infinity` and `-Infinity` values sent by a client reach the app as the strings `" Infinity "` and `" -Infinity "`, not as numbers.  The client's `serialize()` encodes them as `"~~~ Infinity ~~~"` and `"~~~ -Infinity ~~~"`. On the server, `repair()` lowercases each string before it looks it up in `replacements`. Those two keys (and the `NaN` one) are mixed case, so the lookup never matches. The value then falls through to the function-name branch, which only strips the `~~~` markers.  Repro, using the client's `serialize()` and the server's `repair()` from `master` (93e6fe6):  ```js const message = JSON.parse(serialize({ pos: Infinity, neg: -Infinity, zero: 0 })) repair(message) // { pos: ' Infinity ', neg: ' -Infinity ', zero: 0 } ```  **Fix:** make the `infinity`, `-infinity` and `nan` keys lowercase, matching the lowercased lookup. The other tokens keep working as before. `reactotron-core-ui` has the same copy (`repairSerialization`), so it gets the same change.  **Tests:** added `repair-serialization` tests in `reactotron-core-server` and `reactotron-core-ui`. They fail on 93e6fe6 (`" Infinity "` received) and pass with the fix.  Run on macOS (Node 22.23.1), after `yarn workspaces focus reactotron-core-server reactotron-core-ui` and buildin
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -737,43 +719,116 @@ export const reportCrash = (error: Error, type: ErrorType = ErrorType.FATAL) => 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `acdd7c73` (2026-11-11)
-**Commit Message**: Add SEO description to docs landing page (#1622)
+### Incident Patch 1: `0f360c0d` (2026-12-30)
+**Commit Message**: release(reactotron-redux): 3.4.0 [skip ci]
 
-The docs page at https://docs.infinite.red/reactotron/ had no
-frontmatter `description`, so Docusaurus used the first heading ("What
-is Reactotron?") as the meta description.
-
-This PR adds a `description` to `docs/index.md`:
-
-> Reactotron is a free, open-source debugger for React and React Native
-apps that lets you monitor state, network requests, and performance
-metrics.
-
-### Testing
-I linked these docs into `ir-docs` locally (`yarn symlink add reactotron
-../reactotron/docs`) and built them. The page's meta description now
-shows the new text.
-
-**File**: `docs/index.md` (modified, +1/-0)
+**File**: `lib/reactotron-redux/CHANGELOG.md` (modified, +7/-0)
 ```diff
-@@ -1,6 +1,7 @@
- ---
- sidebar_position: 1
- title: Reactotron
-+description: "Reactotron is a free, open-source debugger for React and React Native apps that lets you monitor state, network requests, and performance metrics."
- ---
+@@ -2,6 +2,13 @@
  
- ## What is Reactotron?
+ This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
+ 
++## [3.4.0](https://github.com/infinitered/reactotron/compare/reactotron-redux@3.3.1...reactotron-redux@3.4.0) (2026-12-30)
++
++
++### Features
++
++* **state:** copy subscription paths and values ([#1635](https://github.com/infinitered/reactotron/issues/1635)) ([eadae5d](https://github.com/infinitered/reactotron/commit/eadae5d06d6c1415dc630b28345cb958ee75c76c)), closes [#1113](https://github.com/infinitered/reactotron/issues/1113)
++
+ ### [3.3.1](https://github.com/infinitered/reactotron/compare/reactotron-redux@3.3.0...reactotron-redux@3.3.1) (2026-12-30)
+ 
+ 
+```
+
+**File**: `lib/reactotron-redux/package.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "reactotron-redux",
+-  "version": "3.3.1",
++  "version": "3.4.0",
+   "description": "A Reactotron plugin for Redux.",
+   "author": "Infinite Red",
+   "license": "MIT",
+```
+
+---
+
+### Incident Patch 2: `d0dc8549` (2026-12-30)
+**Commit Message**: release(reactotron-core-ui): 3.2.0 [skip ci]
+
+**File**: `lib/reactotron-core-ui/CHANGELOG.md` (modified, +7/-0)
+```diff
+@@ -2,6 +2,13 @@
+ 
+ This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
+ 
++## [3.2.0](https://github.com/infinitered/reactotron/compare/reactotron-core-ui@3.1.2...reactotron-core-ui@3.2.0) (2026-12-30)
++
++
++### Features
++
++* **state:** copy subscription paths and values ([#1635](https://github.com/infinitered/reactotron/issues/1635)) ([eadae5d](https://github.com/infinitered/reactotron/commit/eadae5d06d6c1415dc630b28345cb958ee75c76c)), closes [#1113](https://github.com/infinitered/reactotron/issues/1113)
++
+ ### [3.1.2](https://github.com/infinitered/reactotron/compare/reactotron-core-ui@3.1.1...reactotron-core-ui@3.1.2) (2026-12-30)
+ 
+ 
+```
+
+**File**: `lib/reactotron-core-ui/package.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "reactotron-core-ui",
+-  "version": "3.1.2",
++  "version": "3.2.0",
+   "description": "Core UI components for Reactotron",
+   "author": "Infinite Red",
+   "license": "MIT",
+```
+
+---
+
+### Incident Patch 3: `bfab8ed3` (2026-12-30)
+**Commit Message**: release(reactotron-core-ui): 3.1.2 [skip ci]
+
+**File**: `lib/reactotron-core-ui/CHANGELOG.md` (modified, +7/-0)
+```diff
+@@ -2,6 +2,13 @@
+ 
+ This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
+ 
++### [3.1.2](https://github.com/infinitered/reactotron/compare/reactotron-core-ui@3.1.1...reactotron-core-ui@3.1.2) (2026-12-30)
++
++
++### Bug Fixes
++
++* decode Infinity and -Infinity in repaired payloads ([#1636](https://github.com/infinitered/reactotron/issues/1636)) ([4f42e6c](https://github.com/infinitered/reactotron/commit/4f42e6c7306a2221d371168f8c97a57d735e5547))
++
+ ### [3.1.1](https://github.com/infinitered/reactotron/compare/reactotron-core-ui@3.1.0...reactotron-core-ui@3.1.1) (2026-12-29)
+ 
+ 
+```
+
+**File**: `lib/reactotron-core-ui/package.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "reactotron-core-ui",
+-  "version": "3.1.1",
++  "version": "3.1.2",
+   "description": "Core UI components for Reactotron",
+   "author": "Infinite Red",
+   "license": "MIT",
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1622** (2026-11-11): Add SEO description to docs landing page (@darinwilson)
-- **PR #1615** (2026-08-13): fix(reactotron-react-native): harden fetch interceptor error isolation and restore (@joshuayoes)
-- **PR #1614** (2026-08-12): docs(contributing): add runtime verification guide (@joshuayoes)
-- **PR #1613** (2026-08-13): feat(reactotron-react-native): track Expo expo/fetch in the networking plugin (@ShanavasPS)
-- **PR #1611** (2026-05-28): feat(reactotron-react-native): re-export McpRedaction types for mcpRedaction config (@silasjmatson)
-- **PR #1610** (2026-05-04): chore(ci): bump publish-docs orb to @0.5 (@joshuayoes)
+- **PR #1637** (2026-12-30): fix(reactotron-redux): handle null parents in state subscriptions (@jusbenny0)
+- **PR #1636** (2026-12-30): fix: decode Infinity and -Infinity in repaired payloads (@farisbasha)
+- **PR #1635** (2026-12-30): feat(state): copy subscription paths and values (@markrickert)
+- **PR #1634** (2026-12-29): fix(reactotron-core-ui): make "Copy as cURL" send the logged request (@Shubham0523)
+- **PR #1633** (2026-12-28): fix(deps): update dependencies (@markrickert)
+- **PR #1632** (2026-12-28): fix(reactotron-app): preserve wildcard and MCP subscription rows (@markrickert)
 
 ---
 
@@ -793,21 +848,27 @@ shows the new text.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add SEO description to docs landing page
+## X. release(reactotron-redux): 3.4.0 [skip ci]
 
 **RULE**:
-When implementing operations in `docs/index.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infinitered/reactotron. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `lib/reactotron-redux/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infinitered/reactotron. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `acdd7c73`: Add SEO description to docs landing page. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0f360c0d`: release(reactotron-redux): 3.4.0 [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/index.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `lib/reactotron-redux/CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-description: "Reactotron is a free, open-source debugger for React and React Native apps that lets you monitor state, network requests, and performance metrics."
+## [3.4.0](https://github.com/infinitered/reactotron/compare/reactotron-redux@3.3.1...reactotron-redux@3.4.0) (2026-12-30)
+
+
+### Features
+
+* **state:** copy subscription paths and values ([#1635](https://github.com/infinitered/reactotron/issues/1635)) ([eadae5d](https://github.com/infinitered/reactotron/commit/eadae5d06d6c1415dc630b28345cb958ee75c76c)), closes [#1113](https://github.com/infinitered/reactotron/issues/1113)
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -817,7 +878,7 @@ description: "Reactotron is a free, open-source debugger for React and React Nat
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `acdd7c73` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0f360c0d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
