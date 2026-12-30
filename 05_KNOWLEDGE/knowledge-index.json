@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-30T07:58:42.046Z",
+  "last_updated": "2026-12-30T08:28:10.939Z",
   "total_verified_learnings": 9451,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42806,
+  "total_items": 42812,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "524b9a6908dc507a54992d18cad14de68e54f64f7dbb03ff2870b5bcb2dbe4f6",
+      "content_hash": "622b516863105f3ee49831f7d53a4b91f79711bf2691e9077a105edaf5d5f5ad",
       "domain_letter": "D",
-      "persisted_at": "2026-12-30T07:58:41.696Z"
+      "persisted_at": "2026-12-30T08:28:07.371Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "6dcc624d9cc376709a8a94858bf9a9422eeb843d0cd0ebff1d13dfe2838706fd",
+      "content_hash": "3275754076423d33b2cacff96ca27057620ac2ecac41e56f1b18786dc51cb7ee",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T07:58:42.046Z"
+      "persisted_at": "2026-12-30T08:28:07.803Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -238782,9 +238782,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "cfc1ae616b654c71364f86683be848179e75dec101c04120dfc72fd8c11589bc",
+      "content_hash": "df34335e71c143cc2f72a82e98db44680ba1e9109ee8372476b8d6ff8ae809ab",
       "domain_letter": "H",
-      "persisted_at": "2026-12-30T00:12:43.236Z"
+      "persisted_at": "2026-12-30T08:28:10.430Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -238794,9 +238794,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "bb123e8294bc4386f78d8096b709c6db1a5ac1590084e094a7e0227fb56377b7",
+      "content_hash": "653ce412ad2dc365bced67f3e91f9a847e9e086db34e18eca4a67cdefa95c4b8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T00:12:43.631Z"
+      "persisted_at": "2026-12-30T08:28:10.939Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -277252,9 +277252,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "4fc1ee0b50745a8d5fcb50606bc7ca8a605ec611724d89adc2aa03d72808cd0d",
+      "content_hash": "6fd3d310a10ffa75c1da5ac01fdfc1502f38d6dec326f8dd98e79bc23eaf2477",
       "domain_letter": "D",
-      "persisted_at": "2026-12-30T07:58:41.301Z"
+      "persisted_at": "2026-12-30T08:28:06.873Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -304384,7 +304384,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Qwen/Qwen3-14B",
       "source_version": "hf-qwen-qwen3-14b",
-      "content_hash": "02c06d2ef6897bcade95b263effc644a526996416c951c37588af4c5ef4aafb6",
+      "content_hash": "33c72bda923cc08d63025661631338cff6905ded2cf92fdbd8f559ac8c158f72",
       "dossier_path": "07_PROJECT_LEARNING/hf-qwen-qwen3-14b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-qwen-qwen3-14b-learnings.md",
       "promoted_rules": [
@@ -304402,6 +304402,16 @@
           "number": 14364,
           "title": "RoPE High-Base Invariant Phase Shift Calibration",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16584,
+          "title": "Unified Dynamic Mode Routing via Tokenizer Conditioning",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16585,
+          "title": "Multi-Terminal Generation Halting Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -304409,7 +304419,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T05:12:20.669Z",
+      "verified_at": "2026-12-30T08:26:23.409Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -466769,13 +466779,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-SCLJ-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-HI55-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "ce7e030b013123864e4ff45cf10bd4baa58bf3331962b7cd2692c5acdc475b62",
+      "content_hash": "238c944e3e18b5278bf541d6b18a92f13f1f502fbf255bbb7179d2f08f1d2178",
       "domain_letter": "D",
-      "persisted_at": "2026-12-30T00:12:42.824Z"
+      "persisted_at": "2026-12-30T08:28:09.882Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -521893,9 +521903,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for Qwen/Qwen3-14B",
       "repository": "Qwen/Qwen3-14B",
       "source_version": "hf-qwen-qwen3-14b",
-      "content_hash": "1ceff6c04d9ed602abc058097c8c7c1ea8c1efb414383da2043fabb689d47afb",
+      "content_hash": "16eeef2f2bad568884ced4640737fa9ba43db22d4de5830e9158abf838b98d52",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T08:35:07.526Z"
+      "persisted_at": "2026-12-30T08:26:25.408Z"
     },
     "candidate_directive-dual-terminal-eos-vectorization-invariant": {
       "item_id": "candidate_directive-dual-terminal-eos-vectorization-invariant",
@@ -521965,9 +521975,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for hf-qwen-qwen3-14b-learnings",
       "repository": "hf-qwen-qwen3-14b-learnings",
       "source_version": "HEAD",
-      "content_hash": "7773f53e7af5181aafc5b657ad5a8c68332b2225718226e2cf6471db34084bef",
+      "content_hash": "160bdae32a2a048d0ebc4b64d1958d5fa407b23b654bf16132949c790e94f6d4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T08:35:12.859Z"
+      "persisted_at": "2026-12-30T08:28:03.785Z"
     },
     "agent_contract-agent-contract-anymorph-ai-morph-code-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-anymorph-ai-morph-code-learnings-autonomous-specialist-persona",
@@ -601053,13 +601063,13 @@
       "item_id": "candidate_directive-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-FL63-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-HFE8-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
       "title": "graph): clear rebuild stale names and skip unchanged resolution sweeps",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "a71d33b5fd18e6f4d15891fdafc642ed318f41de805dbe216abd0ea0cefa85a0",
+      "content_hash": "0ca6903946b674579d9dbe71bb1fb382a19c238466915ec19842370157e5e3e1",
       "domain_letter": "D",
-      "persisted_at": "2026-12-30T07:58:40.876Z"
+      "persisted_at": "2026-12-30T08:28:06.321Z"
     },
     "rule-16498": {
       "learning_id": "rule-16498",
@@ -603984,6 +603994,82 @@
       "content_hash": "8c68264e81a0997a04f815f4de21f61eb1e14ef3e61dc11e31ad85ee4b4795fa",
       "domain_letter": "I",
       "persisted_at": "2026-12-30T07:58:38.366Z"
+    },
+    "rule-16584": {
+      "learning_id": "rule-16584",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16584,
+      "title": "Unified Dynamic Mode Routing via Tokenizer Conditioning",
+      "source_url": "https://huggingface.co/Qwen/Qwen3-14B",
+      "source_version": "hf-qwen-qwen3-14b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T08:26:23.409Z"
+    },
+    "rule-16585": {
+      "learning_id": "rule-16585",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16585,
+      "title": "Multi-Terminal Generation Halting Invariant",
+      "source_url": "https://huggingface.co/Qwen/Qwen3-14B",
+      "source_version": "hf-qwen-qwen3-14b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T08:26:23.409Z"
+    },
+    "domain_intelligence-architecture-intelligence-qwen-qwen3-14b-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-qwen-qwen3-14b-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-qwen-qwen3-14b-architecture-intelligence-qwen-qwen3-14b-core-invariants.md",
+      "title": "Architecture Intelligence: Qwen/Qwen3-14B Core Invariants",
+      "repository": "Qwen/Qwen3-14B",
+      "source_version": "hf-qwen-qwen3-14b",
+      "content_hash": "1edf2a1116870e4cdbf4059e0f9629389bc632a308d78f2e4740f6940cd4e155",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-30T08:26:24.895Z"
+    },
+    "candidate_directive-unified-dynamic-mode-routing-via-tokenizer-conditioning": {
+      "item_id": "candidate_directive-unified-dynamic-mode-routing-via-tokenizer-conditioning",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HC6Y-unified-dynamic-mode-routing-via-tokenizer-conditioning.md",
+      "title": "Unified Dynamic Mode Routing via Tokenizer Conditioning",
+      "repository": "hf-qwen-qwen3-14b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9d86771b5902e5eb8bb7b30a5eddadba91b927b0a10afdbc203310d2a91adea8",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-30T08:28:02.172Z"
+    },
+    "candidate_directive-multi-terminal-generation-halting-invariant": {
+      "item_id": "candidate_directive-multi-terminal-generation-halting-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HC6Z-multi-terminal-generation-halting-invariant.md",
+      "title": "Multi-Terminal Generation Halting Invariant",
+      "repository": "hf-qwen-qwen3-14b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "55250754a960ea0209aceb50aa3d432f37c063ff351177d64707908378e0e874",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-30T08:28:02.724Z"
+    },
+    "domain_intelligence-architecture-intelligence-hf-qwen-qwen3-14b-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-hf-qwen-qwen3-14b-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-qwen-qwen3-14b-learnings-architecture-intelligence-hf-qwen-qwen3-14b-learning.md",
+      "title": "Architecture Intelligence: hf-qwen-qwen3-14b-learnings Core Invariants",
+      "repository": "hf-qwen-qwen3-14b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "373a7a7b34651e303d7d5cfddb08bbbcb10875119420a79397ea37213d1492e9",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-30T08:28:03.279Z"
     }
   },
   "ai-builder-brain": {

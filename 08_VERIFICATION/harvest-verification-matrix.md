@@ -22795,3 +22795,6 @@
 | `CYCLE-20261230-Y99I` | `2026-12-30T07:45:12.294Z` | `juicedata/juicefs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16582` | Yes (`42164ba1...`) |
 | `CYCLE-20261230-F70Y` | `2026-12-30T07:58:22.546Z` | `InternScience/Sage-A1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-internscience-sage-a1.5-learnings.md` | Yes (`71a31db5...`) |
 | `CYCLE-20261230-FDG8` | `2026-12-30T07:58:30.872Z` | `uzairansaruzi/hermex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16583` | Yes (`46bd215a...`) |
+| `CYCLE-20261230-F8DS` | `2026-12-30T08:26:23.920Z` | `Qwen/Qwen3-14B` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16584, Rule 16585` | Yes (`33c72bda...`) |
+| `CYCLE-2026-12-30-PROJ-EVOLVE` | `2026-12-30T08:27:09.822Z` | `hf-qwen-qwen3-14b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-1DC3C722` [Domain H] | Yes (`6e40e97f...`) |
+| `CYCLE-2026-12-30-PROJ-EVOLVE` | `2026-12-30T08:28:01.364Z` | `hf-qwen-qwen3-14b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-C1ACE1B4` [Domain K] | Yes (`5f518c8c...`) |

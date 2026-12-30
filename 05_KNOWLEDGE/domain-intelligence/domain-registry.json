@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T07:58:41.301Z",
-  "total_records": 5032,
+  "last_updated": "2026-12-30T08:28:10.430Z",
+  "total_records": 5036,
   "domains": {
     "A": {
       "total": 62,
@@ -2022,7 +2022,7 @@
       ]
     },
     "G": {
-      "total": 736,
+      "total": 738,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2759,11 +2759,13 @@
         "domain_intelligence-architecture-intelligence-bergside-flowbite-core-invariants",
         "domain_intelligence-architecture-intelligence-bergside-flowbite-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-erkamyaman-unslop-anything-core-invariants",
-        "domain_intelligence-architecture-intelligence-erkamyaman-unslop-anything-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-erkamyaman-unslop-anything-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-qwen-qwen3-14b-core-invariants",
+        "domain_intelligence-architecture-intelligence-hf-qwen-qwen3-14b-learnings-core-invariants"
       ]
     },
     "H": {
-      "total": 1375,
+      "total": 1376,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4139,7 +4141,8 @@
         "domain_intelligence-technical-construction-intelligence-openbot-hub-openbot-learnings-core-invariant",
         "DOM-H-44356B54",
         "domain_intelligence-technical-construction-intelligence-kianuni-erosion-cn-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-kianuni-erosion-cn-learnings-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-kianuni-erosion-cn-learnings-core-invariants",
+        "DOM-H-1DC3C722"
       ]
     },
     "I": {
@@ -4568,7 +4571,7 @@
       ]
     },
     "K": {
-      "total": 427,
+      "total": 428,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -4996,7 +4999,8 @@
         "domain_intelligence-quality-verification-intelligence-shayanabbas1-dbdelve-core-invariants",
         "domain_intelligence-quality-verification-intelligence-shayanabbas1-dbdelve-learnings-core-invariants",
         "domain_intelligence-quality-verification-intelligence-expressjs-express-core-invariants",
-        "domain_intelligence-quality-verification-intelligence-expressjs-express-learnings-core-invariants"
+        "domain_intelligence-quality-verification-intelligence-expressjs-express-learnings-core-invariants",
+        "DOM-K-C1ACE1B4"
       ]
     },
     "L": {
@@ -17823,8 +17827,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "cfc1ae616b654c71364f86683be848179e75dec101c04120dfc72fd8c11589bc",
-      "created_at": "2026-12-30T00:12:43.236Z"
+      "content_hash": "df34335e71c143cc2f72a82e98db44680ba1e9109ee8372476b8d6ff8ae809ab",
+      "created_at": "2026-12-30T08:28:10.430Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -26203,8 +26207,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "4fc1ee0b50745a8d5fcb50606bc7ca8a605ec611724d89adc2aa03d72808cd0d",
-      "created_at": "2026-12-30T07:58:41.301Z"
+      "content_hash": "6fd3d310a10ffa75c1da5ac01fdfc1502f38d6dec326f8dd98e79bc23eaf2477",
+      "created_at": "2026-12-30T08:28:06.873Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -91842,6 +91846,92 @@
       "repository": "erkamyaman-unslop-anything-learnings",
       "content_hash": "6622e523bff670c6807ff5781722d935ba39d670428917314fff5c66f3c669a8",
       "created_at": "2026-12-30T07:28:19.474Z"
+    },
+    "domain_intelligence-architecture-intelligence-qwen-qwen3-14b-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-qwen-qwen3-14b-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: Qwen/Qwen3-14B Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-qwen-qwen3-14b-architecture-intelligence-qwen-qwen3-14b-core-invariants.md",
+      "repository": "Qwen/Qwen3-14B",
+      "content_hash": "1edf2a1116870e4cdbf4059e0f9629389bc632a308d78f2e4740f6940cd4e155",
+      "created_at": "2026-12-30T08:26:24.895Z"
+    },
+    "DOM-H-1DC3C722": {
+      "record_id": "DOM-H-1DC3C722",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Dependency Decoupling Failure (`KeyError: 'qwen3'`) (BUG-QWEN3-01)",
+      "content": "Model publishers relying on core library upstreaming MUST provide dynamic fallback shims (`AutoConfig.register(\"qwen3\", ...)` / `auto_map`) within `config.json` during launch phases to prevent widespread client-side runtime crashes.",
+      "content_hash": "6e40e97f1d2aa584889bada05975646c4c5d786378c00f0b0aa04a3f0d6a4f7c",
+      "summary": "Hugging Face architectural configurations decouple `model_type` from dynamic remote code execution unless `auto_map` is explicitly populated -> Model publishers relying on core library upstreaming MUST provide dynamic fallback shims (`AutoConfig.register(\"qwen3\", ...)` / `auto_map`) ",
+      "provenance": {
+        "source_uri": "project://hf-qwen-qwen3-14b/hf-qwen-qwen3-14b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-30T08:26:29.005Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-qwen-qwen3-14b)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`README.md`:"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-30T08:27:09.723Z"
+    },
+    "DOM-K-C1ACE1B4": {
+      "record_id": "DOM-K-C1ACE1B4",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [],
+      "title": "Compound EOS Ingestion Desynchronization in Chat Loops (BUG-QWEN3-02)",
+      "content": "Never assume configuration primitives are scalar. Configuration schemas must ingest polymorphic union types (`Union[int, List[int]]`) and normalize them to invariant sets immediately at parsing boundaries.",
+      "content_hash": "5f518c8cff02bc74922c7a46d15b45a5c38550bef068da03f169a53431b5d35b",
+      "summary": "Divergence between root `config.json` (`eos_token_id: 151645` as single integer) and `generation_config.json` (`eos_token_id: [151645, 15164 -> Never assume configuration primitives are scalar. Configuration schemas must ingest polymorphic union types (`Union[int, List[int]]`) and no",
+      "provenance": {
+        "source_uri": "project://hf-qwen-qwen3-14b/hf-qwen-qwen3-14b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-30T08:26:29.005Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-qwen-qwen3-14b)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`generation_config.json`:"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-30T08:28:01.273Z"
+    },
+    "domain_intelligence-architecture-intelligence-hf-qwen-qwen3-14b-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-hf-qwen-qwen3-14b-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: hf-qwen-qwen3-14b-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-qwen-qwen3-14b-learnings-architecture-intelligence-hf-qwen-qwen3-14b-learning.md",
+      "repository": "hf-qwen-qwen3-14b-learnings",
+      "content_hash": "373a7a7b34651e303d7d5cfddb08bbbcb10875119420a79397ea37213d1492e9",
+      "created_at": "2026-12-30T08:28:03.279Z"
     }
   }
 }

@@ -22828,3 +22828,6 @@ Every entry in this ledger must capture:
 | `learn-github-juicedata-juicefs` | `https://github.com/juicedata/juicefs` | `77532970` | Multi-dimensional audit evidence | 2026-12-30T07:45:12.300Z |
 | `learn-huggingface-internscience-sage-a1-5` | `https://huggingface.co/InternScience/Sage-A1.5` | `hf-interns` | Multi-dimensional audit evidence | 2026-12-30T07:58:22.552Z |
 | `learn-github-uzairansaruzi-hermex` | `https://github.com/uzairansaruzi/hermex` | `9769e954` | Multi-dimensional audit evidence | 2026-12-30T07:58:30.877Z |
+| `learn-huggingface-qwen-qwen3-14b` | `https://huggingface.co/Qwen/Qwen3-14B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-30T08:26:23.927Z |
+| `learn-dom-h-1dc3c722` | `project://hf-qwen-qwen3-14b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-qwen-qwen3-14b-learnings.md` | 2026-12-30T08:27:09.822Z |
+| `learn-dom-k-c1ace1b4` | `project://hf-qwen-qwen3-14b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-qwen-qwen3-14b-learnings.md` | 2026-12-30T08:28:01.364Z |

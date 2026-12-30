@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261227-TZUL",
-    "timestamp": "2026-12-27T21:22:41.469Z",
-    "repository": "volcengine/OpenViking",
-    "learningId": "learn-github-volcengine-openviking",
-    "contentHash": "71fb82985ab3b2c8bcefa580c4f5f48965e4e035afcbf188d12b67b3e6020589",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261227-FVVV",
     "timestamp": "2026-12-27T21:39:42.763Z",
     "repository": "LiquidAI/d1-3B",
@@ -7492,6 +7477,21 @@
     "contentHash": "46bd215a7bf51872296a215227e27d007584b659d4ecdb466b5e7bfde47778ed",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-F8DS",
+    "timestamp": "2026-12-30T08:26:23.920Z",
+    "repository": "Qwen/Qwen3-14B",
+    "learningId": "learn-huggingface-qwen-qwen3-14b",
+    "contentHash": "33c72bda923cc08d63025661631338cff6905ded2cf92fdbd8f559ac8c158f72",
+    "status": "VERIFIED",
+    "promotedRulesCount": 2,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

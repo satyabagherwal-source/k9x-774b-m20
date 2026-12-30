@@ -87,8 +87,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-30T07:58:35.097Z",
-    "lastVerified": "2026-12-30T07:58:35.097Z",
+    "lastChecked": "2026-12-30T08:26:28.743Z",
+    "lastVerified": "2026-12-30T08:26:28.743Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -249,9 +249,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-30T07:10:23.409Z",
+    "lastChecked": "2026-12-30T08:20:53.141Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-30T07:10:23.409Z"
+    "lastVerified": "2026-12-30T08:20:53.141Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1376,9 +1376,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-12-30T00:27:35.979Z",
+    "lastChecked": "2026-12-30T08:20:48.166Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-12-30T00:27:35.979Z"
+    "lastVerified": "2026-12-30T08:20:48.166Z"
   },
   "valeriansaliou-sonic": {
     "name": "sonic",
@@ -4810,9 +4810,9 @@
   "orbitinghail-sqlsync": {
     "name": "sqlsync",
     "officialUrl": "https://github.com/orbitinghail/sqlsync",
-    "lastChecked": "2026-12-28T22:25:12.348Z",
+    "lastChecked": "2026-12-30T08:20:50.631Z",
     "revisionIdentifier": "7dc1af6b",
-    "lastVerified": "2026-12-28T22:25:12.348Z"
+    "lastVerified": "2026-12-30T08:20:50.631Z"
   },
   "hf-mistralai-mixtral-8x7b-instruct-v0.1": {
     "name": "mistralai/Mixtral-8x7B-Instruct-v0.1",
@@ -6287,9 +6287,9 @@
   "databricks-click": {
     "name": "click",
     "officialUrl": "https://github.com/databricks/click",
-    "lastChecked": "2026-12-29T01:45:49.450Z",
+    "lastChecked": "2026-12-30T08:20:45.651Z",
     "revisionIdentifier": "47ff7d1b",
-    "lastVerified": "2026-12-29T01:45:49.450Z"
+    "lastVerified": "2026-12-30T08:20:45.651Z"
   },
   "activeloopai-deeplake": {
     "name": "deeplake",
@@ -8861,12 +8861,12 @@
     "lastVerified": "2026-12-28T07:51:48.685Z"
   },
   "mesamirh-moviebox-tui": {
-    "name": "mesamirh/MovieBox-Tui",
+    "name": "MovieBox-Tui",
     "officialUrl": "https://github.com/mesamirh/MovieBox-Tui",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T08:18:03.595Z",
-    "lastVerified": "2026-12-28T08:18:03.595Z",
+    "lastChecked": "2026-12-30T08:20:38.144Z",
+    "lastVerified": "2026-12-30T08:20:38.144Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mesamirh-moviebox-tui",
@@ -8875,7 +8875,8 @@
     "recentFixesCount": 15,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "7084d3f9"
   },
   "code-forge-io-seo-tools": {
     "name": "seo-tools",
@@ -12467,5 +12468,29 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-qwen-qwen3-14b": {
+    "name": "Qwen/Qwen3-14B",
+    "officialUrl": "https://huggingface.co/Qwen/Qwen3-14B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-30T08:20:40.740Z",
+    "lastVerified": "2026-12-30T08:20:40.740Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-qwen-qwen3-14b",
+    "contentHash": "33c72bda923cc08d63025661631338cff6905ded2cf92fdbd8f559ac8c158f72",
+    "promotedRulesCount": 2,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "anymorph-ai-morph-code": {
+    "name": "morph-code",
+    "officialUrl": "https://github.com/anymorph-ai/morph-code",
+    "lastChecked": "2026-12-30T08:20:43.158Z",
+    "revisionIdentifier": "14a99762",
+    "lastVerified": "2026-12-30T08:20:43.158Z"
   }
 }

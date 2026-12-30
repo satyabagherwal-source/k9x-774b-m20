@@ -10525,8 +10525,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen3-14B",
     "sourceVersion": "hf-qwen-qwen3-14b",
     "license": "Open-Source",
-    "contentHash": "02c06d2ef6897bcade95b263effc644a526996416c951c37588af4c5ef4aafb6",
-    "lastHarvestedAt": "2026-12-22T05:12:21.062Z",
+    "contentHash": "33c72bda923cc08d63025661631338cff6905ded2cf92fdbd8f559ac8c158f72",
+    "lastHarvestedAt": "2026-12-30T08:26:23.927Z",
     "learningId": "learn-huggingface-qwen-qwen3-14b"
   },
   "solaceproducts-solace-agent-mesh": {

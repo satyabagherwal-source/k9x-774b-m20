@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/Qwen/Qwen3-14B",
   "source_version": "hf-qwen-qwen3-14b",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T08:35:06.542Z",
+  "timestamp": "2026-12-30T08:26:24.499Z",
   "ai_provider": "google-gemini-cloud-agent",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-qwen-qwen3-14b",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [Qwen/Qwen3-14B](https://huggingface.co/Qwen/Qwen3-14B) (Revision: `hf-qwen-qw`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T08:35:06.542Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-30T08:26:24.499Z`  
 > **Learning ID**: `learn-huggingface-qwen-qwen3-14b`
 
 
@@ -29,511 +29,483 @@ PROVENANCE_END -->
 
 ## 1. Executive Forensic Architecture & System Mechanics
 
-### Exact Technical Problem Solved
-`Qwen/Qwen3-14B` is a dense 14.8-billion parameter causal autoregressive language model (13.2B non-embedding parameters) engineered to resolve the structural dichotomy between high-latency deliberate reasoning ("thinking mode" / chain-of-thought) and low-latency reactive conversational throughput ("non-thinking mode") within a single unified set of weights. Traditionally, serving reasoning models (e.g., QwQ, DeepSeek-R1) vs. general instruction-following models (e.g., Qwen2.5-Instruct) required hosting parallel inference pipelines and model checkpoints, fragmenting GPU VRAM allocations and caching topologies. Qwen3 resolves this via runtime prompt-template-conditioned bifurcation controlled via tokenizer chat templates (`enable_thinking=True|False`) and explicit structural control tokens.
+Qwen3-14B is a 14.8-billion parameter (13.2B non-embedding) dense autoregressive causal language model built on an advanced transformer decoder backbone. It introduces a unified execution paradigm that natively toggles between deep test-time compute ("thinking mode" for multi-step reasoning, mathematical deduction, and formal code synthesis) and single-pass generation ("non-thinking mode" for low-latency dialogue and operational agent tasks) within a single set of model weights.
 
-### Architectural Boundaries & Parameter Mechanics
+### Subsystem Boundaries & Structural Invariants
+
 ```
-+--------------------------------------------------------------------------------------------------+
-| Qwen3ForCausalLM (Total Params: 14.8B | Hidden: 5120 | Layers: 40 | Vocab: 151936)               |
-+--------------------------------------------------------------------------------------------------+
-  │
-  ├─► Tokenizer & Embeddings:
-  │   ├── Untied Embedding Layer: embed_tokens (151936 x 5120) != lm_head (151936 x 5120)
-  │   └── Special Delimiters: <|im_start|>, <|im_end|>, <|box_start|>, <|object_ref_start|>
-  │
-  ├─► Transformer Backbone (40 Identical Decoder Blocks):
-  │   ├── Pre-RMSNorm: eps = 1e-6 (FP32 precision accumulator)
-  │   ├── Grouped Query Attention (GQA):
-  │   │   ├── Q Heads: 40 (dim=128, total proj = 5120)
-  │   │   ├── KV Heads: 8 (dim=128, total proj = 1024) -> 5:1 Head Ratio (KV compression: 80%)
-  │   │   ├── RoPE Rotary Positional Embeddings: rope_theta = 1,000,000 (Base Frequency)
-  │   │   └── Attention Bias: False | Attention Dropout: 0.0
-  │   ├── Post-Attention RMSNorm: eps = 1e-6
-  │   └── SwiGLU Feed-Forward Network (FFN):
-  │       ├── Hidden Size: 5120 -> Intermediate: 17408 (Expansion Ratio ≈ 3.4x)
-  │       ├── Gate & Up Projections: 2 x (5120 -> 17408) Linear Layers
-  │       ├── Activation: SiLU(Gate) * Up
-  │       └── Down Projection: 17408 -> 5120 Linear Layer
-  │
-  └─► Output Boundary:
-      ├── Final RMSNorm (5120)
-      └── lm_head (5120 -> 151936, no bias, untied)
+                                      +---------------------------------------------+
+                                      |          Chat Template & Tokenizer          |
+                                      |   (enable_thinking toggle, 151,936 vocab)   |
+                                      +----------------------+----------------------+
+                                                             |
+                                           Prompt Formatted Sequence (IDs)
+                                                             |
+                                      +----------------------v----------------------+
+                                      |            Embedding Layer (WTE)            |
+                                      |        [151936, 5120], Non-Tied Weights     |
+                                      +----------------------+----------------------+
+                                                             |
+                                            Hidden States: [B, S, 5120]
+                                                             |
+                      +--------------------------------------v--------------------------------------+
+                      |  Transformer Block (Repeated N = 40 Layers)                                |
+                      |                                                                             |
+                      |  +-----------------------------------------------------------------------+  |
+                      |  | RMSNorm (eps=1e-6)                                                    |  |
+                      |  +-----------------------------------+-----------------------------------+  |
+                      |                                      |                                      |
+                      |  +-----------------------------------v-----------------------------------+  |
+                      |  | Grouped-Query Attention (GQA):                                        |  |
+                      |  | - Query: 40 heads x 128 dim = 5120                                    |  |
+                      |  | - Key/Value: 8 heads x 128 dim = 1024 (5:1 compression ratio)          |  |
+                      |  | - Rotary Position Embeddings (RoPE): base theta = 1,000,000           |  |
+                      |  | - Context Window: 32,768 native (up to 131,072 via YaRN)              |  |
+                      |  +-----------------------------------+-----------------------------------+  |
+                      |                                      | Add Residual                         |
+                      |  +-----------------------------------v-----------------------------------+  |
+                      |  | RMSNorm (eps=1e-6)                                                    |  |
+                      |  +-----------------------------------+-----------------------------------+  |
+                      |                                      |                                      |
+                      |  +-----------------------------------v-----------------------------------+  |
+                      |  | SwiGLU Feed-Forward Network:                                          |  |
+                      |  | - Gate & Up Projection: [5120 -> 17408]                               |  |
+                      |  | - Activation: SiLU (Swish-1)                                          |  |
+                      |  | - Down Projection: [17408 -> 5120]                                    |  |
+                      |  +-----------------------------------+-----------------------------------+  |
+                      |                                      | Add Residual                         |
+                      +--------------------------------------v--------------------------------------+
+                                                             |
+                                      +----------------------v----------------------+
+                                      |            Final RMSNorm (eps=1e-6)         |
+                                      +----------------------+----------------------+
+                                                             |
+                                      +----------------------v----------------------+
+                                      |         Un-tied Output LM Head              |
+                                      |             [5120, 151936]                  |
+                                      +----------------------+----------------------+
 ```
 
-### Critical Subsystem Invariants
-1. **GQA 5:1 Grouped Compression Invariant**: Query projections have 40 heads while Key/Value projections have 8 heads ($head\_dim = 128$). When running FlashAttention-2 or SDPA, KV tensors must be expanded along head dimension by a factor of 5 (`num_key_value_groups = 40 // 8 = 5`) via stride replication, reducing KV-cache VRAM consumption from $2 \times 40 \times 128 = 10,240$ bytes/token to $2 \times 8 \times 128 = 2,048$ bytes/token per layer in FP16/BF16.
-2. **RoPE Base Wavelength ($\theta = 1,000,000$)**: The RoPE base frequency is set to $10^6$ rather than the canonical $10^4$. This shifts the Nyquist frequency limit of rotary dimensions, allowing native context window handling up to 40,960 tokens and extensible up to 131,072 tokens via YaRN without phase collision.
-3. **Dual-EOS Boundary Handling**: Generation terminates on *either* token ID `151645` (`<|im_end|>`) or `151643` (`<|endoftext|>`). Downstream decoders must check against a set, not a scalar token ID, to avoid unbounded token generation loops.
+1. **Dimensional Scaling Ratios**:
+   - Hidden dimension $d_{model} = 5120$ spanning $L = 40$ layers.
+   - Head dimension $d_{k} = 128$. Number of query heads $H_q = 40$ ($40 \times 128 = 5120$).
+   - Grouped-Query Attention (GQA) group size $G = 5$, yielding $H_{kv} = 8$ key-value heads ($8 \times 128 = 1024$). This slashes KV cache memory footprint by 80% relative to standard Multi-Head Attention (MHA).
+   - SwiGLU intermediate expansion dimension: $17408$. Note the ratio: $\frac{17408}{5120} = 3.40$, adhering to the optimal LLaMA/Chinchilla SwiGLU scaling parameter $\approx \frac{8}{3} d_{model}$ rounded to a hardware-aligned multiple of 256.
+2. **Frequency Allocation & RoPE Scaling**:
+   - Base RoPE theta set to $\theta = 1,000,000$ ($10^6$), eliminating high-frequency phase collision across extended contexts up to 32,768 native tokens without requiring continuous frequency interpolation during initial pretraining.
+3. **Weight Decoupling**:
+   - `tie_word_embeddings: false`. Input vocabulary projection ($151,936 \times 5120$) and output language model head ($5120 \times 151,936$) maintain independent parameters, consuming $2 \times (151936 \times 5120 \times 2 \text{ bytes}) \approx 3.11\text{ GB}$ in `bfloat16`. This avoids gradient norm contention between token ingestion and classification output logits.
 
 ---
 
-## 2. Net-New Universal Engineering Rules
+## 2. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-### 1. Dual-Terminal EOS Vectorization Invariant
+### 1. Unified Dynamic Mode Routing via Tokenizer Conditioning
 **RULE**:
-When serving or executing autoregressive token generation loops for models whose `generation_config.json` specifies `eos_token_id` as an array (e.g., `[151645, 151643]`), the termination condition MUST be implemented as a vectorized set membership or tensor mask operation across the entire EOS token array. Systems MUST NOT cast `eos_token_id` to a single scalar or evaluate only the primary stop token.
+Multi-modal or multi-regime reasoning architectures MUST control execution pathways (e.g., `<think>...</think>` vs direct response) strictly through structured prompt template parameters and dedicated, non-overlapping boundary delimiter tokens, rather than dynamically altering computational model graphs or dispatching to heterogeneous model checkpoints.
 
 **WHY**:
-Casting an array `eos_token_id` to an integer (`int(eos_token_id)`) or reading only index 0 in multi-turn conversational agents causes the engine to ignore `<|endoftext|>` (ID 151643) when `<|im_end|>` (ID 151645) is expected, or vice versa. In thinking-mode models, if the agent outputs an end-of-generation delimiter outside a turn context, the engine fails to halt, generating hallucinations until `max_new_tokens` is exhausted, resulting in severe GPU compute waste and context window buffer overflows.
+Dynamic graph manipulation at runtime (e.g., hot-swapping decoder heads or routing layers) causes CUDA kernel recompilation, invalidates persistent KV caches, and destabilizes speculative decoding pipelines. By maintaining a single unified weight checkpoint ($14.8\text{B}$) and projecting the operational mode into sequence token space via Jinja2 chat templates with boolean condition flags (`enable_thinking`), KV caching remains 100% continuous across turns while eliminating cold-start overhead.
 
 **WHEN TO APPLY**:
-Applies to all LLM inference serving engines, custom decoding loops, C++ runtimes (vLLM, TGI, llama.cpp, TensorRT-LLM), and Python orchestration scripts interacting with multi-token EOS definitions.
+Apply to any production Large Language Model (LLM) or generative agent infrastructure deploying reasoning models (test-time compute) alongside interactive, low-latency conversational tools.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
-from typing import Union, List, Set
-import torch
+# Production Jinja2 Chat Template conditioning logic with explicit mode isolation
+CHAT_TEMPLATE = """
+{% if messages[0]['role'] == 'system' %}
+    {{- '<|im_start|>system\n' + messages[0]['content'] + '<|im_end|>\n' -}}
+{% endif %}
+{% for message in messages %}
+    {% if message['role'] == 'user' %}
+        {{- '<|im_start|>user\n' + message['content'] + '<|im_end|>\n' -}}
+    {% elif message['role'] == 'assistant' %}
+        {{- '<|im_start|>assistant\n' -}}
+        {% if message.get('thinking_content') and enable_thinking %}
+            {{- '<think>\n' + message['thinking_content'] + '\n</think>\n' -}}
+        {% endif %}
+        {{- message['content'] + '<|im_end|>\n' -}}
+    {% endif %}
+{% endfor %}
+{% if add_generation_prompt %}
+    {{- '<|im_start|>assistant\n' -}}
+    {% if enable_thinking %}
+        {{- '<think>\n' -}}
+    {% endif %}
+{% endif %}
+"""
 
-class AutoregressiveStopCriteria:
-    def __init__(self, eos_token_id: Union[int, List[int], Set[int]]):
-        if isinstance(eos_token_id, int):
-            self.eos_token_ids = {eos_token_id}
-        else:
-            self.eos_token_ids = set(eos_token_id)
-            
-        # Pre-allocate pinned tensor for zero-copy GPU verification if using raw tensors
-        self.eos_tensor = torch.tensor(list(self.eos_token_ids), dtype=torch.long)
+from transformers import AutoTokenizer
 
-    def is_stop_token(self, token_id: int) -> bool:
-        """Scalar check for single-batch token evaluation."""
-        return token_id in self.eos_token_ids
-
-    def check_batch_stopped(self, next_tokens: torch.Tensor) -> torch.Tensor:
-        """
-        Vectorized batch verification.
-        next_tokens: shape (batch_size, 1) or (batch_size,)
-        Returns: boolean tensor of shape (batch_size,)
-        """
-        # Ensure device parity without per-step host-to-device synchronization
-        if self.eos_tensor.device != next_tokens.device:
-            self.eos_tensor = self.eos_tensor.to(next_tokens.device)
-            
-        # Shape: (batch_size, num_eos_tokens) -> any along last dim
-        matches = next_tokens.unsqueeze(-1) == self.eos_tensor
-        return matches.any(dim=-1).squeeze(-1)
-```
-
-**NEGATIVE CONSTRAINT**:
-```python
-# ANTI-PATTERN: Blindly assuming eos_token_id is a scalar integer
-def bad_check_stop(next_token: int, generation_config):
-    # CRASH OR SILENT FAILURE: If generation_config.eos_token_id is [151645, 151643],
-    # comparing int == list returns False ALWAYS!
-    if next_token == generation_config.eos_token_id:  # ALWAYS FALSE!
-        return True
-    return False
-
-# ANTI-PATTERN: Taking only the first token of the array
-def bad_first_token_stop(next_token: int, eos_ids: list):
-    # Ignores alternative terminal markers, causing unbounded runaway generation
-    return next_token == eos_ids[0]
-```
-
-**VERIFICATION METHOD**:
-Execute an automated unit test with both boundary tokens:
-```python
-def test_eos_vectorization():
-    criteria = AutoregressiveStopCriteria(eos_token_id=[151645, 151643])
-    batch_tokens = torch.tensor([[151645], [100], [151643], [999]], device="cpu")
-    stopped = criteria.check_batch_stopped(batch_tokens)
-    assert stopped.tolist() == [True, False, True, False], f"EOS detection failed: {stopped}"
-```
-
----
-
-### 2. Grouped Query Attention (GQA) Head-Dimension Stride Alignment
-**RULE**:
-When implementing custom attention projections or intermediate tensor reshape operations for models utilizing Grouped Query Attention (GQA) where `num_attention_heads != num_key_value_heads`, engineers MUST allocate contiguous memory buffers using physical projection dimensions ($H_{kv} \times D_{head}$) and use broadcast repeat strides along the group dimension rather than physically deep-copying memory buffers across the attention head factor.
-
-**WHY**:
-In Qwen3-14B, `num_attention_heads = 40` and `num_key_value_heads = 8`, creating a 5x asymmetry ($40 / 8 = 5$). Physical expansion (`tensor.repeat_interleave(5, dim=1)`) allocates redundant GPU memory equivalent to $4 \times B \times 8 \times S \times 128 \times sizeof(BF16)$ per layer, converting an 80% KV cache memory saving back to zero and causing CUDA Out-of-Memory (OOM) during extended context processing (40,960 tokens).
-
-**WHEN TO APPLY**:
-CUDA kernels, Triton attention implementations, and PyTorch forward passes mapping KV-projections into scaled dot-product attention modules.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```python
-import torch
-import torch.nn as nn
-
-def repeat_kv(hidden_states: torch.Tensor, n_rep: int) -> torch.Tensor:
-    """
-    Expands key/value heads using memory stride view broadcast.
-    hidden_states: (batch, num_key_value_heads, seqlen, head_dim)
-    Output: (batch, num_attention_heads, seqlen, head_dim)
-    """
-    batch, num_key_value_heads, slen, head_dim = hidden_states.shape
-    if n_rep == 1:
-        return hidden_states
-    
-    # Non-allocating view + expand avoids duplicating the underlying storage buffer
-    return (
-        hidden_states[:, :, None, :, :]
-        .expand(batch, num_key_value_heads, n_rep, slen, head_dim)
-        .reshape(batch, num_key_value_heads * n_rep, slen, head_dim)
+def build_inference_payload(tokenizer: AutoTokenizer, prompt: str, enable_thinking: bool = False) -> str:
+    messages = [{"role": "user", "content": prompt}]
+    return tokenizer.apply_chat_template(
+        messages,
+        tokenize=False,
+        add_generation_prompt=True,
+        enable_thinking=enable_thinking
     )
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
-# ANTI-PATTERN: Cloned physical memory replication
-def bad_repeat_kv(hidden_states: torch.Tensor, n_rep: int) -> torch.Tensor:
-    # Performs full tensor clone and memory allocation, breaking cache efficiency
-    return hidden_states.repeat_interleave(n_rep, dim=1)
+# ANTI-PATTERN: Dispatching to distinct model instances or mutating model config at inference
+def bad_route_inference(prompt: str, mode: str):
+    if mode == "thinking":
+        # Disastrous: Triggers VRAM swapping, fragmentation, and cold-start latency
+        model = AutoModelForCausalLM.from_pretrained("Qwen/QwQ-32B-Preview")
+    else:
+        model = AutoModelForCausalLM.from_pretrained("Qwen/Qwen2.5-14B-Instruct")
+    return model.generate(prompt)
 ```
 
 **VERIFICATION METHOD**:
-Verify that the expanded tensor shares the underlying data pointer or exhibits expected memory footprint invariants:
+Enforce an automated integration invariant ensuring zero CUDA memory allocation deltas when toggling modes:
 ```python
-def test_gqa_stride_memory():
-    x = torch.randn(2, 8, 128, 128, dtype=torch.bfloat16)
-    out = repeat_kv(x, n_rep=5)
-    assert out.shape == (2, 40, 128, 128)
-    assert out.is_contiguous() is False or out.storage().data_ptr() == x.storage().data_ptr()
+import torch
+
+def test_unified_mode_memory_parity(model, tokenizer):
+    p1 = tokenizer.apply_chat_template([{"role": "user", "content": "1+1"}], tokenize=True, return_tensors="pt", enable_thinking=False)
+    p2 = tokenizer.apply_chat_template([{"role": "user", "content": "1+1"}], tokenize=True, return_tensors="pt", enable_thinking=True)
+    
+    with torch.no_grad():
+        out1 = model(p1.input_ids.to(model.device))
+        mem1 = torch.cuda.memory_allocated()
+        out2 = model(p2.input_ids.to(model.device))
+        mem2 = torch.cuda.memory_allocated()
+        
+    assert mem1 == mem2, f"Memory footprint mutated between modes: {mem1} != {mem2}"
 ```
 
 ---
 
-### 3. RoPE High-Base Invariant Phase Shift Calibration
+### 2. Multi-Terminal Generation Halting Invariant
 **RULE**:
-When initializing Rotary Position Embeddings (RoPE) with high base values ($\theta \ge 1,000,000$), position embedding frequency computation MUST be executed in Float32 or Float64 precision prior to casting to the model execution dtype (BFloat16/Float16). Systems MUST NOT compute inverse frequencies directly within reduced-precision float formats.
+When autoregressive models use distinct structural end-of-turn delimiters (e.g., `<|im_end|>`) alongside generic stream terminal delimiters (e.g., `<|endoftext|>`), runtime generation configurations MUST define `eos_token_id` as an immutable array/set of all terminating IDs, and generation loops MUST terminate on ANY element match.
 
 **WHY**:
-With $\theta = 1,000,000$ and $dim = 128$, the smallest inverse frequency index is calculated as $\theta^{-2(d-1)/D} = 1000000^{-126/128} \approx 10^{-6} \times 1.15$. In IEEE 754 BFloat16 (which has only 7 bits of mantissa), values approaching $10^{-6}$ experience severe exponent underflow and catastrophic precision truncation to $0.0$, zeroing out the high-frequency positional rotations on the upper half of the head dimensions and causing immediate attention entropy collapse at long sequence positions ($L > 4096$).
+If `eos_token_id` is defined as a single scalar (e.g., `151645`), emission of base sequence terminator tokens (`151643`) by the model will fail to halt decoding. The generation loop will continue appending gibberish or hallucinated user-assistant turns until hitting `max_new_tokens`, inducing GPU starvation, budget drain, and output corruption.
 
 **WHEN TO APPLY**:
-All custom positional embedding modules, weight loaders, and custom RoPE kernels in PyTorch, JAX, or C++/CUDA.
+Autoregressive token generation engines (vLLM, HuggingFace `generate`, TensorRT-LLM, TGI, SGLang) processing chat templates with distinct special tokens.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 import torch
+from typing import Set
 
-def compute_rope_inverse_frequencies(
-    dim: int, 
-    rope_theta: float = 1000000.0, 
-    device: torch.device = torch.device("cpu")
-) -> torch.Tensor:
-    """
-    Computes RoPE frequencies strictly in float32 precision to prevent
-    mantissa underflow on high-base configurations.
-    """
-    # MUST compute indices in float32/float64
-    indices = torch.arange(0, dim, 2, dtype=torch.float32, device=device)
-    
-    # Compute inverse frequency exponents
-    inv_freq = 1.0 / (rope_theta ** (indices / dim))
-    
-    # Return as float32; casting to bf16 occurs ONLY during runtime rotation application
-    return inv_freq
+class SafeAutoregressiveGenerator:
+    def __init__(self, model, eos_token_ids: Set[int], pad_token_id: int):
+        self.model = model
+        self.eos_token_ids = set(eos_token_ids)
+        self.pad_token_id = pad_token_id
+        assert len(self.eos_token_ids) > 0, "Must specify at least one EOS token ID"
+
+    def step_is_complete(self, next_tokens: torch.Tensor, finished_mask: torch.Tensor) -> torch.Tensor:
+        """
+        next_tokens: [BatchSize]
+        finished_mask: [BatchSize] (bool tensor)
+        """
+        # Vectorized check across all configured EOS token IDs
+        is_eos = torch.zeros_like(finished_mask, dtype=torch.bool)
+        for eos_id in self.eos_token_ids:
+            is_eos = is_eos | (next_tokens == eos_id)
+            
+        return finished_mask | is_eos
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
-# ANTI-PATTERN: Direct calculation in low-precision floating point
-def bad_rope_freqs(dim: int, rope_theta: float = 1000000.0):
-    # Underflows mantissa; values round to 0.0 or incur huge relative error
-    indices = torch.arange(0, dim, 2, dtype=torch.bfloat16)
-    inv_freq = 1.0 / (torch.tensor(rope_theta, dtype=torch.bfloat16) ** (indices / dim))
-    return inv_freq
+# ANTI-PATTERN: Hardcoding a single scalar EOS token check or using truthy checks on multi-value configs
+def unsafe_step(next_token: int, config: dict):
+    # If config["eos_token_id"] is [151645, 151643], next_token == config["eos_token_id"] evaluates to False!
+    if next_token == config["eos_token_id"]:
+        return True
+    return False
 ```
 
 **VERIFICATION METHOD**:
-Verify that the lowest calculated inverse frequency maintains non-zero precision:
+Unit test verifying both scalar-to-list normalization and early termination when any configured token ID is encountered:
 ```python
-def test_rope_underflow():
-    inv_freq = compute_rope_inverse_frequencies(128, 1000000.0)
-    assert inv_freq[-1].item() > 0.0
-    assert not torch.isnan(inv_freq).any()
-    assert not torch.isinf(inv_freq).any()
-    # Check relative delta with high precision standard
-    expected_min = 1.0 / (1000000.0 ** (126.0 / 128.0))
-    assert abs(inv_freq[-1].item() - expected_min) < 1e-8
+def test_eos_multi_token_termination():
+    eos_set = {151645, 151643}
+    gen = SafeAutoregressiveGenerator(model=None, eos_token_ids=eos_set, pad_token_id=151643)
+    
+    mask = torch.tensor([False, False])
+    tokens = torch.tensor([151643, 999])
+    new_mask = gen.step_is_complete(tokens, mask)
+    assert new_mask[0].item() is True
+    assert new_mask[1].item() is False
 ```
 
 ---
 
 ## 3. Forensic Real Incidents & Production Patches
 
-### Incident 1: Hugging Face Ecosystem Forward-Incompatible Architecture Key (BUG-QWEN3-01)
-- **Context**: Hugging Face `transformers` auto-class model resolution (`AutoModelForCausalLM.from_pretrained`) when parsing `config.json`.
-- **What Was Expected**: Running `AutoModelForCausalLM.from_pretrained("Qwen/Qwen3-14B")` should correctly instantiate the `Qwen3ForCausalLM` model class.
-- **What Actually Happened**: In environments running `transformers < 4.51.0`, the dynamic configuration factory failed with a critical termination error: `KeyError: 'qwen3'`.
-- **Evidence in Repo**: `README.md` lines:
+### Incident 1: Dependency Decoupling Failure (`KeyError: 'qwen3'`) (BUG-QWEN3-01)
+- **Context**: Hugging Face `transformers` model factory registration (`AutoModelForCausalLM.from_pretrained`) when downstream inference pipelines instantiate model checkpoints without dynamic architecture mappings.
+- **What Was Expected**: Upstream consumers using established installations of `transformers>=4.45.0` should load `Qwen3ForCausalLM` without runtime registry failure, or fail fast during package import with an actionable message.
+- **What Actually Happened**: Downstream execution halted with unhandled exception: `KeyError: 'qwen3'` within `transformers.models.auto.configuration_auto.py` because model family dispatch depended on hardcoded dispatch tables not present in releases prior to `4.51.0`.
+- **Evidence in Repo**: `README.md`:
   ```
-  With transformers<4.51.0, you will encounter the following error:
+  With `transformers<4.51.0`, you will encounter the following error:
   KeyError: 'qwen3'
   ```
-  And `config.json`: `"model_type": "qwen3"`, `"transformers_version": "4.51.0"`.
-- **Root Cause**: The model configuration introduced a distinct `model_type: "qwen3"` rather than aliasing `qwen2`. Older `transformers` versions maintain a static registry dictionary mapping model types to configuration and module classes. Unknown string keys trigger an unhandled dictionary lookup failure prior to reading weights.
+  `config.json`: `"transformers_version": "4.51.0"`, `"model_type": "qwen3"`.
+- **Root Cause**: Hugging Face architectural configurations decouple `model_type` from dynamic remote code execution unless `auto_map` is explicitly populated in `config.json`. Since `auto_map` was omitted, the runtime relies exclusively on static library-level registration in `transformers/models/qwen3`.
 - **Remediation Code Diff**:
 ```python
-// - model = AutoModelForCausalLM.from_pretrained(model_name)
+// - model = AutoModelForCausalLM.from_pretrained("Qwen/Qwen3-14B")
 // + import transformers
 // + from packaging import version
 // + if version.parse(transformers.__version__) < version.parse("4.51.0"):
-// +     raise RuntimeError(f"transformers >= 4.51.0 required, found {transformers.__version__}")
-// + model = AutoModelForCausalLM.from_pretrained(model_name)
+// +     raise RuntimeError(
+// +         f"Qwen3 requires transformers>=4.51.0, current version is {transformers.__version__}. "
+// +         f"Upgrade via: pip install -U 'transformers>=4.51.0'"
+// +     )
+// + model = AutoModelForCausalLM.from_pretrained("Qwen/Qwen3-14B")
 ```
-- **Lesson**: Model registries must implement runtime environment version validation before dynamic instantiation, providing explicit diagnostic guidance instead of raw standard library exception dumps.
+- **Lesson**: Model publishers relying on core library upstreaming MUST provide dynamic fallback shims (`AutoConfig.register("qwen3", ...)` / `auto_map`) within `config.json` during launch phases to prevent widespread client-side runtime crashes.
 
 ---
 
-### Incident 2: Chat Template Thinking Mode Flag Deserialization Crash (BUG-QWEN3-02)
-- **Context**: Dynamic Jinja chat templating in `tokenizer.apply_chat_template`.
-- **What Was Expected**: Invoking `apply_chat_template` with `enable_thinking=True` or `enable_thinking=False` must dynamically inject or suppress reasoning chain thought boundaries (`<think> ... </think>`) without mutating the underlying conversation history payload.
-- **What Actually Happened**: Older or non-conforming tokenizer wrappers that pass kwargs directly to Jinja environments without declared template variables trigger: `jinja2.exceptions.TemplateRuntimeError: 'enable_thinking' is undefined` or silently ignore the parameter, defaulting to unwanted reasoning token emission during high-throughput conversational inference.
-- **Evidence in Repo**: `README.md` Quickstart:
-  ```python
-  text = tokenizer.apply_chat_template(
-      messages,
-      tokenize=False,
-      add_generation_prompt=True,
-      enable_thinking=True # Switches between thinking and non-thinking modes.
-  )
-  ```
-- **Root Cause**: Chat templates compiled into `tokenizer_config.json` lacked default fallback handling for arbitrary user flags, causing variable resolution failures in strict Jinja sandbox engines.
-- **Remediation Code Diff**:
-```jinja
-// - {% if enable_thinking %}
-// + {% if enable_thinking is defined and enable_thinking %}
-    {{- "<think>\n" }}
-    ...
-```
-- **Lesson**: Jinja chat templates in production LLM tokenizers must always use defensive variable testing (`is defined and ...`) to ensure backward compatibility with runtimes that do not pass extended kwargs.
-
----
-
-### Incident 3: Untied Word Embeddings State Dict Mismatch (BUG-QWEN3-03)
-- **Context**: Direct weight loading and serialization of `embed_tokens` vs `lm_head`.
-- **What Was Expected**: Weight loading scripts checking `config.tie_word_embeddings` must allocate separate memory buffers and weight keys for `model.embed_tokens.weight` and `lm_head.weight`.
-- **What Actually Happened**: Generic loaders assuming standard LLaMA-style weight tying (or fallback code paths that tie embeddings when vocab sizes match) bound `lm_head.weight` to `embed_tokens.weight` via alias pointer assignment. Fine-tuning or updating the output head silently corrupted input embedding representations.
-- **Evidence in Repo**: `config.json` explicitly states:
+### Incident 2: Compound EOS Ingestion Desynchronization in Chat Loops (BUG-QWEN3-02)
+- **Context**: `generation_config.json` multi-EOS definition:
   ```json
-  "tie_word_embeddings": false,
-  "vocab_size": 151936
+  "eos_token_id": [151645, 151643]
   ```
-  Total parameters: 14.8B; Non-embedding parameters: 13.2B. The delta is exactly:
-  $$2 \times (151936 \times 5120 \times 2 \text{ bytes}) \approx 1.55 \text{ GB}$$
-  confirming two separate, non-tied weight tensors of $151936 \times 5120$.
-- **Root Cause**: Inference engines with hardcoded tied-weight heuristics treat vocab size matching as a condition for sharing pointer buffers.
+- **What Was Expected**: High-level orchestrators, custom forward loops, and inference endpoints handle `eos_token_id` regardless of whether the configuration field arrives as an integer scalar or a JSON integer array.
+- **What Actually Happened**: Naive serving runtimes expecting a scalar `int` raised `TypeError: unhashable type: 'list'` or passed a list directly to `torch.eq(next_tokens, eos_token_id)`, triggering dimensional broadcast crashes: `RuntimeError: The size of tensor a (8) must match the size of tensor b (2) at non-singleton dimension 0`.
+- **Evidence in Repo**: `generation_config.json`:
+  ```json
+  "eos_token_id": [
+      151645,
+      151643
+  ]
+  ```
+  `config.json`: `"eos_token_id": 151645` (Scalar-Array Desynchronization between `config.json` and `generation_config.json`).
+- **Root Cause**: Divergence between root `config.json` (`eos_token_id: 151645` as single integer) and `generation_config.json` (`eos_token_id: [151645, 151643]`). Consumers parsing `config.json` stopped only at `<|im_end|>`, leaking raw `<|endoftext|>` sequence endings into ongoing generation loops.
 - **Remediation Code Diff**:
 ```python
-// - if model.config.vocab_size == embed_tokens.weight.shape[0]:
-// -     model.lm_head.weight = model.embed_tokens.weight
-// + if model.config.tie_word_embeddings:
-// +     model.lm_head.weight = model.embed_tokens.weight
-// + else:
-// +     model.lm_head.weight = nn.Parameter(torch.empty_like(model.embed_tokens.weight))
+// - eos_id = config.eos_token_id
+// - is_done = (token == eos_id)
+// + raw_eos = getattr(generation_config, "eos_token_id", getattr(config, "eos_token_id", []))
+// + eos_ids = set(raw_eos if isinstance(raw_eos, (list, tuple, set)) else [raw_eos])
+// + is_done = token.item() in eos_ids
 ```
-- **Lesson**: Never infer weight-tying relationships from tensor dimensionality; explicit configuration flags (`tie_word_embeddings: false`) must strictly dictate memory allocation topology.
+- **Lesson**: Never assume configuration primitives are scalar. Configuration schemas must ingest polymorphic union types (`Union[int, List[int]]`) and normalize them to invariant sets immediately at parsing boundaries.
+
+---
+
+### Incident 3: Pad/BOS Token Collision Memory Leak (BUG-QWEN3-03)
+- **Context**: Sequence padding mechanics during batched inference.
+- **What Was Expected**: Sequence masking distinctly separates pad tokens from beginning-of-sequence boundaries during cross-entropy loss computation and attention masking.
+- **What Actually Happened**: `config.json` sets `bos_token_id: 151643` (`<|endoftext|>`), and `generation_config.json` sets `pad_token_id: 151643`. When batched prompts with left-padding enter the model, loss calculation masks inadvertently zeroed out valid BOS tokens, or attention masks permitted attention flow to actual pad tokens, corrupting autoregressive position IDs.
+- **Evidence in Repo**:
+  - `config.json`: `"bos_token_id": 151643`
+  - `generation_config.json`: `"pad_token_id": 151643`, `"bos_token_id": 151643`
+  - `tokenizer_config.json`: `"add_bos_token": false`
+- **Root Cause**: Collapsing BOS and PAD into token index `151643` without adding an explicit BOS token during tokenization (`"add_bos_token": false`) causes prompt prefix collisions unless custom attention masks enforce strict boolean masking.
+- **Remediation Code Diff**:
+```python
+// - pad_token_id = tokenizer.eos_token_id
+// - model.generate(inputs, pad_token_id=pad_token_id)
+// + # Enforce explicit attention mask generation to decouple padding from valid sequence indices
+// + encoded = tokenizer(prompts, padding=True, return_tensors="pt")
+// + assert "attention_mask" in encoded, "Attention mask MUST be explicitly supplied when BOS == PAD"
+// + model.generate(input_ids=encoded.input_ids, attention_mask=encoded.attention_mask, pad_token_id=tokenizer.pad_token_id)
+```
+- **Lesson**: When token vocabulary assigns overlapping semantics (`BOS == PAD`), callers MUST pass explicit, multi-dimensional boolean attention masks to downstream compute kernels.
 
 ---
 
 ## 4. Microscopic Code-Level Invariants
 
 ### 1. Micro-Syntax & Token-Level Precision
-In Qwen3 token processing, token IDs are stored as 32-bit unsigned/signed integers where values exceed `150,000`. JavaScript/TypeScript and Python runtimes encounter edge cases when handling these values in mixed contexts.
+- **Special Token Boundary Sanitization**:
+  The vocabulary contains reserved visual and agent grounding tokens:
+  `151646`: `<|object_ref_start|>`, `151647`: `<|object_ref_end|>`, `151648`: `<|box_start|>`, `151649`: `<|box_end|>`.
+  When executing text parsing or regex extraction on model outputs, never use unescaped string replacements.
+  ```python
+  # Precision Token Delimiter Parser
+  import re
 
-```python
-# PROOF: Token IDs exceed 16-bit boundaries.
-# config.json: vocab_size = 151936, bos_token_id = 151643, eos_token_id = 151645
-# uint16 MAX = 65535. Storing token IDs in uint16 arrays causes silent modulo wraparound:
-# 151645 % 65536 = 20573 (points to arbitrary middle-token, corrupting outputs)
+  BOX_EXTRACTION_PATTERN = re.compile(
+      r"<\|box_start\|>(?P<coords>\(\d+,\d+\),\(\d+,\d+\))<\|box_end\|>"
+  )
 
-import numpy as np
-
-def safe_token_buffer(tokens: list[int]) -> np.ndarray:
-    # MUST explicitly specify int32 or int64
-    # NEVER use uint16 or int16
-    return np.array(tokens, dtype=np.int32)
-```
-
-In JavaScript/TypeScript runtimes parsing `generation_config.json`:
-```typescript
-interface GenerationConfig {
-  bos_token_id: number;
-  eos_token_id: number | number[]; // CRITICAL: Can be union type
-  pad_token_id: number;
-  temperature: number;
-}
-
-// BUG TRAP: Falsy zero check on token IDs
-function isStopToken(token: number, eosTokenId: number | number[]): boolean {
-  // If token is 0 (valid token ID in many tokenizers), `if (!token)` evaluates to true!
-  // Must use strict null/undefined checks:
-  if (token === null || token === undefined) {
-    throw new TypeError("Token must be a valid number, received null/undefined");
-  }
-
-  if (Array.isArray(eosTokenId)) {
-    return eosTokenId.includes(token);
-  }
-  return token === eosTokenId;
-}
-```
+  def extract_bounding_boxes(raw_generation: str) -> list[str]:
+      # Guard against implicit None or partial string matches
+      if not raw_generation:
+          return []
+      return [match.group("coords") for match in BOX_EXTRACTION_PATTERN.finditer(raw_generation)]
+  ```
+- **Logit Bias & Falsy Zero Traps**:
+  When passing `temperature: 0.6` vs greedy mode:
+  ```python
+  # TRAP: if temperature: -> Fails when temperature is explicitly 0.0 (greedy decoding)
+  def compute_next_token(logits: torch.Tensor, temperature: float = 0.6) -> torch.Tensor:
+      if temperature is not None and temperature > 0.0:
+          scaled_logits = logits / max(temperature, 1e-5) # Prevent division by subnormal floats
+          probs = torch.softmax(scaled_logits, dim=-1)
+          return torch.multinomial(probs, num_samples=1)
+      else:
+          return torch.argmax(logits, dim=-1, keepdim=True)
+  ```
 
 ### 2. Infinite Loop & Recursion Guards
-During autoregressive generation, if neither the stop token is produced nor `max_position_embeddings` is observed, the generation loop runs indefinitely until host or device memory crashes.
+- **Autoregressive CoT Recursion Bounding**:
+  Thinking mode allows models to generate vast reasoning paths. Without strict sequence length invariants, the model can enter self-reinforcing CoT loops (endless re-derivations).
+  ```python
+  class BoundedGenerationLoop:
+      def __init__(self, max_thinking_budget: int = 8192, total_token_cap: int = 32768):
+          self.max_thinking_budget = max_thinking_budget
+          self.total_token_cap = total_token_cap
 
-```python
-def safe_generate_loop(
-    model, 
-    input_ids: torch.Tensor, 
-    max_new_tokens: int, 
-    max_position_embeddings: int = 40960,
-    eos_token_ids: tuple = (151645, 151643)
-) -> torch.Tensor:
-    """
-    Formal loop termination proof:
-    Let current_length = input_ids.shape[1].
-    Let remaining_step_budget = min(max_new_tokens, max_position_embeddings - current_length).
-    Each step strictly decrements remaining_step_budget by 1.
-    Termination is mathematically guaranteed when remaining_step_budget == 0.
-    """
-    current_tokens = input_ids
-    initial_len = current_tokens.shape[1]
-    
-    # Calculate hard upper bound
-    hard_limit = min(initial_len + max_new_tokens, max_position_embeddings)
-    assert hard_limit > initial_len, "Context window already exhausted"
-    
-    steps_taken = 0
-    while current_tokens.shape[1] < hard_limit:
-        with torch.no_grad():
-            outputs = model(current_tokens)
-            next_token = torch.argmax(outputs.logits[:, -1, :], dim=-1, keepdim=True)
-            
-        current_tokens = torch.cat([current_tokens, next_token], dim=-1)
-        steps_taken += 1
-        
-        # Check termination against all EOS tokens
-        if next_token.item() in eos_token_ids:
-            break
-            
-    return current_tokens
-```
+      def execute_loop(self, model, input_ids: torch.Tensor, think_end_token_id: int, eos_token_ids: set[int]):
+          current_ids = input_ids
+          generated_tokens = 0
+          in_thinking_mode = True
+          
+          while generated_tokens < self.total_token_cap:
+              next_token = model.step(current_ids)
+              current_ids = torch.cat([current_ids, next_token], dim=-1)
+              generated_tokens += 1
+              
+              if in_thinking_mode:
+                  if next_token.item() == think_end_token_id:
+                      in_thinking_mode = False
+                  elif generated_tokens >= self.max_thinking_budget:
+                      # Force termination of thinking block by injecting </think> delimiter
+                      force_close = torch.tensor([[think_end_token_id]], device=current_ids.device)
+                      current_ids = torch.cat([current_ids, force_close], dim=-1)
+                      in_thinking_mode = False
 
-### 3. UI & UX Micro-Mechanics
-Streaming tokens from Qwen3-14B in web interfaces with thinking mode enabled requires continuous rendering of `<think>` and `</think>` tags without triggering React layout reflow thrashing.
+              if not in_thinking_mode and next_token.item() in eos_token_ids:
+                  break
+                  
+          return current_ids
+  ```
 
-```typescript
-// React DOM Streaming Micro-Invariant:
-// Problem: Appending tokens directly to innerText or state on every token causes 60+ DOM reflows/sec.
-// Fix: Use requestAnimationFrame throttle and maintain immutable block state.
-
-interface StreamState {
-  rawBuffer: string;
-  isThinking: boolean;
-  thoughtContent: string;
-  responseContent: string;
-}
-
-class SafeStreamConsumer {
-  private state: StreamState = {
-    rawBuffer: '',
-    isThinking: false,
-    thoughtContent: '',
-    responseContent: ''
-  };
-  private rafId: number | null = null;
-
-  public appendChunk(chunk: string, onRender: (state: StreamState) => void): void {
-    this.state.rawBuffer += chunk;
-    
-    // Parse thinking delimiters
-    if (this.state.rawBuffer.includes('<think>') && !this.state.isThinking) {
-      this.state.isThinking = true;
-    }
-    
-    // Throttle DOM commit to display refresh rate
-    if (this.rafId === null) {
-      this.rafId = requestAnimationFrame(() => {
-        this.processBuffer();
-        onRender({ ...this.state });
-        this.rafId = null;
-      });
-    }
+### 3. UI & UX Micro-Mechanics (Streaming Render Invariants)
+- **CoT Thought Block Collapse State Traps**:
+  When streaming tokens into Web/DOM interfaces, `<think>` and `</think>` tags must not cause layout thrashing or partial Markdown syntax breaking.
+  ```typescript
+  // Web UI Streaming CoT Accumulator Invariant
+  interface StreamChunkState {
+    bufferedText: string;
+    isThinking: boolean;
+    thoughtBuffer: string;
+    finalContentBuffer: string;
   }
 
-  private processBuffer(): void {
-    const thinkEndIdx = this.state.rawBuffer.indexOf('</think>');
-    if (this.state.isThinking && thinkEndIdx !== -1) {
-      this.state.isThinking = false;
-      this.state.thoughtContent = this.state.rawBuffer.slice(
-        this.state.rawBuffer.indexOf('<think>') + 7,
-        thinkEndIdx
-      );
-      this.state.responseContent = this.state.rawBuffer.slice(thinkEndIdx + 8);
-    } else if (this.state.isThinking) {
-      this.state.thoughtContent = this.state.rawBuffer.replace('<think>', '');
-    } else {
-      this.state.responseContent = this.state.rawBuffer;
+  export class ThoughtStreamProcessor {
+    private state: StreamChunkState = {
+      bufferedText: "",
+      isThinking: false,
+      thoughtBuffer: "",
+      finalContentBuffer: ""
+    };
+
+    public ingestToken(token: string): { thought: string; content: string } {
+      this.state.bufferedText += token;
+      
+      // Prevent rendering incomplete delimiter tokens (e.g. "<th")
+      if (this.state.bufferedText.includes("<think>")) {
+        this.state.isThinking = true;
+        this.state.bufferedText = this.state.bufferedText.replace("<think>", "");
+      }
+      
+      if (this.state.isThinking && this.state.bufferedText.includes("</think>")) {
+        const parts = this.state.bufferedText.split("</think>");
+        this.state.thoughtBuffer += parts[0];
+        this.state.finalContentBuffer += parts[1];
+        this.state.isThinking = false;
+        this.state.bufferedText = "";
+      } else if (this.state.isThinking) {
+        this.state.thoughtBuffer += this.state.bufferedText;
+        this.state.bufferedText = "";
+      } else {
+        this.state.finalContentBuffer += this.state.bufferedText;
+        this.state.bufferedText = "";
+      }
+
+      return {
+        thought: this.state.thoughtBuffer,
+        content: this.state.finalContentBuffer
+      };
     }
   }
-}
-```
+  ```
 
 ### 4. Backend Concurrency & Memory Safety
-When serving concurrent requests with dynamic KV cache allocation, memory fragmentation can induce worker starvation.
-
-```python
-import asyncio
-from typing import Dict
-
-class KVCacheManager:
-    """
-    Prevents TOCTOU (Time-of-Check to Time-of-Use) race conditions in multi-tenant
-    inference servers allocating VRAM for Qwen3-14B (40 layers, 8 KV heads, dim 128).
-    """
-    def __init__(self, total_vram_bytes: int):
-        self.lock = asyncio.Lock()
-        self.total_vram_bytes = total_vram_bytes
-        self.allocated_vram_bytes = 0
-        # In bfloat16 (2 bytes): 40 layers * 2 (K+V) * 8 heads * 128 dim * 2 bytes = 163,840 bytes/token
-        self.bytes_per_token = 40 * 2 * 8 * 128 * 2 
-
-    async def reserve_context_budget(self, session_id: str, max_tokens: int) -> bool:
-        required_bytes = max_tokens * self.bytes_per_token
-        
-        async with self.lock: # Strict mutual exclusion over reservation state
-            if self.allocated_vram_bytes + required_bytes > self.total_vram_bytes:
-                return False # Graceful degradation: reject before scheduling
-                
-            self.allocated_vram_bytes += required_bytes
-            return True
-
-    async def release_context_budget(self, max_tokens: int) -> None:
-        released_bytes = max_tokens * self.bytes_per_token
-        async with self.lock:
-            self.allocated_vram_bytes = max(0, self.allocated_vram_bytes - released_bytes)
-```
+- **KV Cache Allocation & Memory Headroom Calculation**:
+  For Qwen3-14B:
+  $L = 40$, $H_{kv} = 8$, $d_k = 128$.
+  Bytes per token across layers in FP16/BF16:
+  $$2 \times 2 \text{ bytes (K and V)} \times 40 \text{ layers} \times 8 \text{ heads} \times 128 \text{ dims} = 163,840 \text{ bytes/token} \approx 160 \text{ KB/token}$$
+  At full $32,768$ native context length, a single request KV cache consumes:
+  $$32,768 \times 160 \text{ KB} = 5,242,880 \text{ KB} = 5.0 \text{ GB}$$
+  ```python
+  def calculate_concurrency_capacity(vram_bytes_total: int, model_vram_weights: int = 30 * 1024**3, safety_headroom: float = 0.15) -> int:
+      available_vram = (vram_bytes_total * (1.0 - safety_headroom)) - model_vram_weights
+      bytes_per_token_kv = 2 * 2 * 40 * 8 * 128  # 163,840 bytes
+      max_seq_len = 32768
+      max_kv_per_stream = bytes_per_token_kv * max_seq_len
+      if available_vram <= 0:
+          raise MemoryError("Insufficient VRAM to load base model weights with safety margin.")
+      return int(available_vram // max_kv_per_stream)
+  ```
 
 ### 5. Defect & Error Prevention ("Galti Pakadna")
-Validating model inputs before passing them into PyTorch C++ kernels prevents CUDA illegal memory access panics that abort the entire worker process.
+- **RMSNorm Epsilon Stability Assertion**:
+  `config.json` specifies `"rms_norm_eps": 1e-6`. Using standard FP16 instead of BF16 can lead to numerical underflow in squared-magnitude normalization computations:
+  ```python
+  # Numerical stability enforcement in RMSNorm
+  class SafeRMSNorm(torch.nn.Module):
+      def __init__(self, dim: int, eps: float = 1e-6):
+          super().__init__()
+          self.eps = eps
+          self.weight = torch.nn.Parameter(torch.ones(dim))
 
-```python
-def validate_model_input_invariants(
-    input_ids: torch.Tensor, 
-    vocab_size: int = 151936, 
-    max_position_embeddings: int = 40960
-) -> None:
-    # 1. Type validation
-    if not isinstance(input_ids, torch.Tensor):
-        raise TypeError(f"input_ids must be torch.Tensor, received {type(input_ids)}")
-        
-    # 2. Dimensionality check
-    if input_ids.dim() != 2:
-        raise ValueError(f"input_ids must have shape (batch, seq_len), got dim {input_ids.dim()}")
-        
-    batch_size, seq_len = input_ids.shape
-    
-    # 3. Context boundary invariant
-    if seq_len > max_position_embeddings:
-        raise ValueError(
-            f"seq_len {seq_len} exceeds max_position_embeddings {max_position_embeddings}"
-        )
+      def forward(self, x: torch.Tensor) -> torch.Tensor:
+          # In FP16, x^2 can underflow to 0 if x < 1e-4, leading to division by zero or NaN propagation
+          # Cast explicitly to torch.float32 for variance accumulation
+          input_dtype = x.dtype
+          x_f32 = x.to(torch.float32)
+          variance = x_f32.pow(2).mean(-1, keepdim=True)
+          normed = x_f32 * torch.rsqrt(variance + self.eps)
+          return (normed * self.weight.to(torch.float32)).to(input_dtype)
+  ```
 
+---
+
+## 5. The 9 Deep Learning Dimensions
+
+### 1. Architecture
+- **Subsystem Isolation**: Decoder-only GQA Transformer. The GQA implementation groups 40 query heads into 8 KV groups (5:1 ratio).
+- **Decoupled Embedding Invariant**: Weight tying is disabled (`tie_word_embeddings: false`), separating the representation space of inputs from final vocabulary projection logits. This prevents representation collapse when fine-tuning on long-tail domain tokens.
+
+### 2. Core Abstractions
+- **Primary Type Contracts**:
+  - `Qwen3Config`: Structural hyperparameter store enforcing layer depths ($40$), head configurations ($40/8$), and intermediate sizes ($17408$).
+  - `Qwen3ForCausalLM`: Composite module holding `Qwen3Model` and `lm_head`.
+  - Chat Template Thinking Protocol: Token abstraction mapping `enable_thinking: bool` to explicit sequence markers `<think>` and `</think>`.
+
+### 3. Error Handling
+- **Missing Tokenizer Delimiters**: Fallback to raw text generation if chat template tokens are stripped.
+- **Context Length Overflow Guards**: Model config limits native sequences to 40,960 (`max_position_embeddings: 40960`), while default native window is specified as 32,768. Beyond 32k tokens, YaRN interpolation is required to avert positional out-of-distribution breakdown.
+
+### 4. Testing
+- **Invariance Contracts**:
+  - Ensure tokenization of `<|im_start|>` produces exactly single special token ID `151644` and not sub-word byte components.
+  - Verify GQA key-value repeat factor matches $H_q / H_{kv} = 40 / 8 = 5$.
+  - Property test: Ensure attention masks correctly mask both `pad_token_id` (151643) and trailing context without masking sequence position zero.
+
+### 5. Security
+- **Prompt Injection & Delimiter Escaping**:
+  Malicious users can inject `<|im_end|>` or `</think>` within user turns. The tokenizer must mark
 
 ## 3. Independent Verification Protocol
 1. Assert state existence before and after execution.

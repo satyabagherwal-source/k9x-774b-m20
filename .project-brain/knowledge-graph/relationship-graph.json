@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-30T05:58:30.267Z",
+  "updated_at": "2026-12-30T08:28:01.357Z",
   "statistics": {
-    "total_nodes": 1303,
+    "total_nodes": 1305,
     "total_edges": 450,
     "domain_distribution": {
       "D": 611,
       "M": 1,
-      "H": 352,
+      "H": 353,
       "J": 44,
-      "K": 118,
+      "K": 119,
       "L": 40,
       "G": 1,
       "F": 82,
@@ -29044,6 +29044,50 @@
       ],
       "created_at": "2026-12-30T05:58:30.266Z",
       "updated_at": "2026-12-30T05:58:30.266Z"
+    },
+    "DOM-H-1DC3C722": {
+      "id": "DOM-H-1DC3C722",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Dependency Decoupling Failure (`KeyError: 'qwen3'`) (BUG-QWEN3-01)",
+      "summary": "Hugging Face architectural configurations decouple `model_type` from dynamic remote code execution unless `auto_map` is explicitly populated -> Model publishers relying on core library upstreaming MUST provide dynamic fallback shims (`AutoConfig.register(\"qwen3\", ...)` / `auto_map`) ",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-qwen-qwen3-14b/hf-qwen-qwen3-14b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-30T08:26:29.005Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-qwen-qwen3-14b)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-30T08:27:09.814Z",
+      "updated_at": "2026-12-30T08:27:09.814Z"
+    },
+    "DOM-K-C1ACE1B4": {
+      "id": "DOM-K-C1ACE1B4",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Compound EOS Ingestion Desynchronization in Chat Loops (BUG-QWEN3-02)",
+      "summary": "Divergence between root `config.json` (`eos_token_id: 151645` as single integer) and `generation_config.json` (`eos_token_id: [151645, 15164 -> Never assume configuration primitives are scalar. Configuration schemas must ingest polymorphic union types (`Union[int, List[int]]`) and no",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-qwen-qwen3-14b/hf-qwen-qwen3-14b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-30T08:26:29.005Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-qwen-qwen3-14b)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence"
+      ],
+      "created_at": "2026-12-30T08:28:01.357Z",
+      "updated_at": "2026-12-30T08:28:01.357Z"
     }
   },
   "edges": [
