@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-30T16:46:15.980Z",
+  "last_updated": "2026-12-30T17:12:16.496Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "0fcb462f408cfe1c0362ec67e075a413d0bfc9a15a6af9589caee6537bffb117",
-      "verified_at": "2026-12-30T15:44:53.000Z",
+      "content_hash": "8f47edc24ca2df9ad345c5ba05af0322472345402df0c9f5110de087fe5b2f72",
+      "verified_at": "2026-12-30T17:12:16.495Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T15:44:53.000Z"
+      "last_updated": "2026-12-30T17:12:16.495Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -8556,14 +8556,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ytsaurus-ytsaurus",
-      "content_hash": "88aad4af7a5b5daa5eb05ca1cc6d4439cd8627eccf7193bb0e615552005215ff",
-      "verified_at": "2026-12-29T04:20:04.693Z",
+      "content_hash": "fd14dbb8afc560501077a5889ccda3eb298985c7d5d7ac7555bd8684b92faa71",
+      "verified_at": "2026-12-30T17:12:15.365Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T04:20:04.693Z"
+      "last_updated": "2026-12-30T17:12:15.365Z"
     },
     "franken-ui/ui": {
       "repository": "franken-ui/ui",
@@ -17166,14 +17166,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
-      "content_hash": "748b3754101d0b400a686b26d6ad54d654cd0b30fe962a2050794aea12bb7ba9",
-      "verified_at": "2026-12-22T12:00:37.689Z",
+      "content_hash": "909c1e913dcea21b4c0bc4572651030affaa5fb9235384c5aa8f6b8b2281f293",
+      "verified_at": "2026-12-30T17:11:58.695Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T12:00:37.689Z"
+      "last_updated": "2026-12-30T17:11:58.695Z"
     },
     "meta/folly": {
       "repository": "meta/folly",

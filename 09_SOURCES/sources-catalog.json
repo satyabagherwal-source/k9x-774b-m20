@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "96df5862",
+    "sourceVersion": "fb345cbc",
     "license": "Apache-2.0",
-    "contentHash": "0fcb462f408cfe1c0362ec67e075a413d0bfc9a15a6af9589caee6537bffb117",
-    "lastHarvestedAt": "2026-12-30T15:44:52.987Z",
+    "contentHash": "8f47edc24ca2df9ad345c5ba05af0322472345402df0c9f5110de087fe5b2f72",
+    "lastHarvestedAt": "2026-12-30T17:12:16.482Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -5623,10 +5623,10 @@
     "repository": "ytsaurus/ytsaurus",
     "platform": "github",
     "sourceUrl": "https://github.com/ytsaurus/ytsaurus",
-    "sourceVersion": "ec4d92fa",
+    "sourceVersion": "8e47f2de",
     "license": "Apache-2.0",
-    "contentHash": "88aad4af7a5b5daa5eb05ca1cc6d4439cd8627eccf7193bb0e615552005215ff",
-    "lastHarvestedAt": "2026-12-29T04:20:04.681Z",
+    "contentHash": "fd14dbb8afc560501077a5889ccda3eb298985c7d5d7ac7555bd8684b92faa71",
+    "lastHarvestedAt": "2026-12-30T17:12:15.353Z",
     "learningId": "learn-github-ytsaurus-ytsaurus"
   },
   "franken-ui-ui": {
@@ -11425,8 +11425,8 @@
     "sourceUrl": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
     "sourceVersion": "hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b",
     "license": "Open-Source",
-    "contentHash": "748b3754101d0b400a686b26d6ad54d654cd0b30fe962a2050794aea12bb7ba9",
-    "lastHarvestedAt": "2026-12-22T12:00:37.679Z",
+    "contentHash": "909c1e913dcea21b4c0bc4572651030affaa5fb9235384c5aa8f6b8b2281f293",
+    "lastHarvestedAt": "2026-12-30T17:11:58.683Z",
     "learningId": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b"
   },
   "hf-liquidai-lfm3-omni-2b": {

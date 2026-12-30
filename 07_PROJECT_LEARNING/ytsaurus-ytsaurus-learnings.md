@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md`  
 > **Source**: github ([https://github.com/ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus))  
-> **Source Version**: `ec4d92fa`  
+> **Source Version**: `8e47f2de`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T04:20:02.284Z  
+> **Timestamp**: 2026-12-30T17:12:12.877Z  
 > **Learning ID**: `learn-github-ytsaurus-ytsaurus`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T04:20:02.274Z  
+> **Harvest Timestamp**: 2026-12-30T17:12:12.870Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1195,511 +1195,659 @@ private:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fed72340` (2026-12-28)
-**Commit Message**: Fix endless growth of error tree
+### Incident Patch 1: `5b7b7429` (2026-12-30)
+**Commit Message**: YT-30940: Crash on unhandled exceptions in TFairThrottler::UpdateLimits.
+
+If an exception derived from `std::exception` escapes the quota update logic, `TFairThrottler::UpdateLimits` now logs the error and aborts the process. Fiber cancellation still propagates normally. Previously, the leader could keep the lock without scheduling the next update, leaving all queues without new quota indefinitely.
+
+Death tests cover a missing leader file and file descriptor exhaustion while listing buckets. A regression test verifies that the leader still distributes quota to other buckets when one bucket is unreadable and retries the skipped bucket on the next update.
 
 * Changelog entry
 Type: fix
-Component: dynamic-tables
+Component: misc-server
 
-Fixed stack overflow in proxy on chaos replicated table schema mismatch.
-commit_hash:2487034f1cd4b0dc266119e3d85f9b9d3d852cfe
+Fixed an issue where an unhandled exception during a FairThrottler quota update could permanently stop quota distribution. The process now aborts so another process can take over as leader.
+commit_hash:e4ace2d4dd62fe0b61a244d22fa031073a80543a
 
-**File**: `yt/yt/ytlib/api/native/pick_replica_session.cpp` (modified, +13/-3)
+**File**: `yt/yt/core/concurrency/fair_throttler.cpp` (modified, +11/-0)
 ```diff
-@@ -280,8 +280,8 @@ TPickReplicaSession::TResult TPickReplicaSession::Execute(
-     TError error;
-     for (int retryCount = 0; retryCount <= retryCountLimit; ++retryCount) {
-         std::string cluster;
-+        TReplicaSynchronicityList replicas;
-         try {
--            TReplicaSynchronicityList replicas;
-             std::tie(cluster, replicas) = PickClusterAndReplicas(PickViableClusters(config));
- 
-             YT_TLOG_DEBUG("Fallback to replicas")
-@@ -301,10 +301,20 @@ TPickReplicaSession::TResult TPickReplicaSession::Execute(
-                 .With(ex);
- 
-             error = ex.Error();
--            error.Add("replica_cluster", cluster);
-+            if (!cluster.empty()) {
-+                error.Add("replica_cluster", cluster);
-+            }
-+
-+            if (replicas.empty()) {
-+                break;
-+            }
-+
-             if (auto banDirective = TReplicaBanDirective::FromError(error);
-                 banDirective.Mode == EBanMode::Replica &&
--                banDirective.ReplicaId)
-+                banDirective.ReplicaId &&
-+                std::ranges::any_of(replicas, [&] (const TReplicaSynchronicity& replica) {
-+                    return replica.ReplicaInfo->ReplicaId == banDirective.ReplicaId;
-+                }))
-             {
-                 if (auto it = replicaIdToTableIndex.find(banDirective.ReplicaId)) {
-                     BannedReplicaTrackers_[it->second]->BanReplica(banDirective.ReplicaId, error.Truncate());
-```
-
----
-
-### Incident Patch 2: `33e81c5c` (2026-12-28)
-**Commit Message**: Enable frontier deduplication on the consumer and allow Swift message ID suffixes
-
-* Changelog entry
-Type: change
-Component: flow
-
-Setting input_deduplication to frontier now covers all eligible streams, including Swift outputs with custom ID suffixes. Drain the pipeline before upgrading and remove disable_frontier_deduplication from all computation specs.
-commit_hash:6cdd4dc08ffa41e899855a4159904d9b6bb1e788
-
-**File**: `yt/docs/en/_includes/flow/concepts/guarantees.md` (modified, +5/-3)
-```diff
-@@ -29,12 +29,14 @@ Lease is a commit-time ownership barrier. By itself, it does not perform [input
- 
- #### 2. Input message deduplication {#input-dedup}
- 
--- **Internal streams** (`input`): deduplication by `message_id` using the internal `input_messages` table or its compact variant `compact_input_messages`. The compact variant is selected automatically when `experimental_enable_non_uint_key` is disabled (partitioning is done exclusively by a `uint64` hash column); you can override this behavior with the `use_compact_input_messages` parameter. Older `message_id` values are removed from this table using [SystemWatermark](../../../flow/concepts/glossary.md#timestamps-and-watermarks).
--- **Frontier deduplication**. In `frontier` mode, each transform partition stores its own progress for its input streams and sources. After repartitioning, it saves references to predecessor rows and loads the relevant frontiers from them at startup. To enable frontiers for a stream, set `disable_frontier_deduplication` to `%false` on every producer of that stream. All producers must be Swift ordered sources, stable batch sources, transforms, or transform ordered sources. Otherwise, Flow uses `input_messages` for the entire stream. Frontiers reduce the number of keys Flow looks up in `input_messages`. If a batch includes messages from streams that do not qualify, Flow may still need to query the table.
-+- **Internal streams** (`input`). In the default `input_messages` mode, Flow checks each message’s key and `message_id` in `input_messages` or `compact_input_messages`. The compact variant is selected automatically when `experimental_enable_non_uint_key` is disabled (partitioning is done exclusively by a `uint64` hash column); you can override this behavior with the `use_compact_input_messages` parameter. Older `message_id` values are removed from this table using [SystemWatermark](../../../flow/concepts/glossary.md#timestamps-and-watermarks).
-+- **Frontier deduplication**. In `frontier` mode, each transform partition stores its own progress for its input streams and sources. After repartitioning, it saves references to predecessor rows and loads the relevant frontiers from them at startup. This mode automatically applies to every eligible input stream of this computation, regardless of the `message_id` suffix. All producers must be Swift ordered sources, stable batch sources, transforms, or transform ordered sources. Otherwise, Flow uses `input_messages` for the entire stream. Frontiers reduce the number of keys Flow looks up in `input_messages`. If a batch includes messages from streams that do not qualify, Flow may still need to query the table.
- 
-   Before switching to `frontier`, set the consumer’s [`input_deduplication`](../../../flow/generated_docs/all_yson_structs.md#NYT_NFlow_TComputationSpec) to `frontier_shadow`. In this mode, `input_messages` still decides which messages to process, and the worker compares its decisions with the frontiers. Check that the worker log lists the intended streams in `FrontierStreamIds`. Run a representative workload that includes restarts and repartitioning. `input_store/frontier_deduplication/missing_source`, `input_store/frontier_deduplication/order_violations`, and `input_store/frontier_deduplication/shadow_would_lose` should stay at zero. For both transitions, change modes when the pipeline is `Stopped` after a successful [drain](../../../flow/concepts/glossary.md#start-stop-pause-pipeline).
- 
--  In `frontier` and `frontier_fallback` modes, a Swift source must [preserve each derived message’s key on replay](../../../flow/concepts/swift.md#determinism). Otherwise, the consumer may lose every version of that message.
-+  If a key or the set of outputs changes on replay, a frontier can [discard every variant of a message](../../../flow/concepts/swift.md#determinism). If any eligible stream requires processing at least one variant, select `input_messages` for the whole computation.
-+
-+  Before upgrading, drain the pipeline to `Stopped`. Remove `disable_frontier_deduplication` from every computation in the static spec, including those with the default value. Strict validation rejects this parameter. Before restarting, check which streams now use frontiers.
- 
-   **If a frontier row grows too large.** If either the compressed state or the list of references exceeds 16 MiB, YT rejects the write and the epoch cannot commit. To recover from `frontier` mode, pause the pipeline and wait for `Paused`. In the affected consumer’s static spec, change only `input_deduplication` to `frontier_fallback`. Apply the change with `set_pipeline_spec` and `force=True`, then start the pipeline. The installed Flow version must already support this mode.
- 
-```
-
-**File**: `yt/docs/en/_includes/flow/concepts/ordering.md` (modified, +10/-0)
-```diff
-@@ -34,6 +34,16 @@ If, in the input stream, message A precedes message B, and they have derived mes
- 
- then A' will be processed before B'.
- 
-+This guarantee doesn’t apply if a Swift computation violates the [deterministic replay requirement](../../../flow/concepts/swift.md#determinism).
-+
-+{% cut "How replay can disrupt message order" %}
-+
-+Suppose a Swift source looks up the key in a reference table. Initially, only B' gets key `K`, and the downstream computation commits the result of processing B' before a failure. On replay, the updated table assigns key `K` to A' as well. This computation may process A' after B' even if stable user-defined suffixes preserve each message’s `message_id`.
-+
-+With [frontier deduplication](../../../flow/concepts/guarantees.md#input-dedup), each partition of this computation tracks a separate frontier for each source and stream pair. Message IDs must increase strictly within each pair. Suppose A' and B' have the same system timestamp and A' has a smaller `message_id`. A partition whose frontier has reached B' may discard A' as a duplicate even if it never processed A'.
-+
-+{% endcut %}
-+
- ## Partition prioritization within a single stream {#partition-prioritization}
- 
- Within a single source stream, partitions are prioritized by the `WriteTimestamp` of their messages: partitions with earlier messages are processed first. This prioritization is implemented through the processing order of output messages in subsequent computations.
-```
-
-**File**: `yt/docs/en/_includes/flow/concepts/swift.md` (modified, +11/-6)
-```diff
-@@ -40,15 +40,20 @@ Breaking determinism when updating a pipeline without a [drain](../../../flow/co
- 
- {% endnote %}
- 
--There can be exceptions to this rule, driven by the pipeline’s business logic specifics. But the developer of the business logic must clearly understand why they’re implementing them and what mechanisms ensure the pipeline’s overall result stays correct.
-+By default, Flow appends a sequence number to each derived message’s `message_id`. If replay produces a different message at the same position, the IDs collide. This can cause data loss or duplicates and can violate internal Flow invariants if the key changes. In C++, Java, Python, and Go, you can choose a [payload hash or user-defined suffix](../../../flow/cpp/process-functions.md#message-id-suffixes). Each ID must always identify the same logical message.
- 
--By default, Flow appends the derived message’s sequence number to its message ID. If two replays of a Swift computation emit different messages at the same position, those messages get the same message ID. This can cause data loss or duplicates; if the messages have different keys, it can also violate Flow’s internal invariants. In C++, Java, Python, and Go, output options can remove emission order from message identity by selecting a payload hash or user-defined suffix (see the [C++ API description](../../../flow/cpp/process-functions.md#message-id-suffixes)). This prevents that particular ID collision only when the semantic suffix is stable; it doesn’t make a nondeterministic computation deterministic.
-+{% note warning %}
-+
-+Before choosing a suffix, determine which guarantees each downstream computation needs. If keys, order, or the set of outputs can change on replay, assign each logical output a stable user-defined suffix. Keep it unique within the parent and stream. To guarantee processing of at least one alternative, explicitly set [`input_deduplication`](../../../flow/concepts/guarantees.md#input-dedup) to `input_messages` on the downstream transform.
-+
-+{% endnote %}
- 
--When a consumer uses [frontier deduplication](../../../flow/concepts/guarantees.md#input-dedup), the source must replay the same derived messages in the same order, with the same keys, IDs and system timestamps. A sequence number in the message ID does not guarantee that the key stays the same.
-+These guarantees apply to transforms with `processing_mode = exactly_once`, internal delivery without message loss, and no [relaxed batching](../../../flow/concepts/guarantees.md#swift-allow-batching-with-relaxed-guarantees). With deterministic replay, every deduplication mode preserves exactly-once processing. If the set of outputs varies, the guarantees depend on which messages appear on every attempt.
- 
--For example, a source emits two messages on the same stream with the same system timestamp and IDs `A < B`. Partition X fails to process `A` before a crash, but partition Y has already committed `B`. On replay, the source emits `A` with a different key that routes it to Y. The frontier in Y has already reached `B`, so Y discards `A` as a duplicate. The consumer processes neither version of `A`.
-+- **Every attempt emits A and some also emit B.** In all modes, the computation processes A and may skip B. A must retain its parent, source, stream, key, ID, and system timestamp. Flow must distribute messages in strictly increasing ID order within each source and stream.
-+- **Each attempt emits either A or B.** In `input_messages` and `frontier_shadow` modes, the computation checks messages individually and processes at least one, possibly both. Streams that use `frontier` can lose both alternatives. In `frontier_fallback`, saved frontiers retain this risk, while new messages get individual markers.
- 
--Swift ordered and stable batch sources accept user-defined suffixes and payload hashes by default. If you set [`disable_frontier_deduplication`](../../../flow/generated_docs/all_yson_structs.md#NYT_NFlow_TComputationSpec) to `%false` in the source spec, the source fails on the first such message, even if none of its consumers use frontiers.
-+For example, a Swift source emits either A or B for the same input, with distinct suffixes for each alternative. On the first attempt, it emits A followed by C on the same stream. A crash occurs before partition X processes A, but partition Y has already committed C. On replay, the source emits B in place of A and routes B to Y. B and C have the same system timestamp, and B has a smaller `message_id`. The frontier in Y has reached C, so Y discards B as a duplicate. The computation processes neither A nor B.
- 
- ## Swift computation classes {#classes}
- 
-@@ -86,7 +91,7 @@ An ordered source on which a [process function](../../../flow/cpp/process-functi
- - **Read groups.** Every read from the source is one group: the function gets it whole in one call, and Flow publishes and completes it as a whole. The source advances past a group only when all of its output messages are delivered. The bo
-```
-
-**File**: `yt/docs/en/_includes/flow/cpp/process-functions.md` (modified, +1/-1)
-```diff
-@@ -114,7 +114,7 @@ output->AddMessage(
- - `FromPayloadHash()` uses a 128-bit CityHash of the canonical payload wire representation. Equal payloads with the same parent and stream get the same message ID; a hash collision is theoretically possible.
- - `FromUserDefined(...)` accepts a non-empty user-defined suffix. Flow encodes it as a separate lexicographic component, so it cannot impersonate a sequence-number suffix. The caller is responsible for keeping it stable and unique among distinct logical messages with the same parent and stream.
- 
--Payload hashes and user-defined suffixes are supported only by Swift computations. They let message identity be independent of emission order, but they don’t remove the [Swift determinism requirement](../../../flow/concepts/swift.md#determinism): the same message ID must still denote the same logical output.
-+Only Swift computations support payload hashes and user-defined suffixes. These suffixes can preserve message identity when the emission order changes. Check the [replay guarantees](../../../flow/concepts/swift.md#determinism) before choosing a suffix. To process at least one of several alternative outputs, explicitly set `input_deduplication = input_messages` on the downstream transform.
- 
- {% note warning %}
- 
-```
-
-**File**: `yt/docs/en/flow/generated_docs/NYT_NFlow_EInputDeduplication.md` (modified, +1/-1)
-```diff
-@@ -6,7 +6,7 @@
- || Possible values | **Description** ||
- || `input_messages` | A row per processed message in the `input_messages` or `compact_input_messages` table. ||
- || `frontier_shadow` | `input_messages` decides which messages to process. Flow compares its decisions with frontiers on eligible streams and counts disagreements. ||
--|| `frontier` | Flow uses frontiers only on streams where all producers support them and set `disable_frontier_deduplication` to `%false`. Other streams use `input_messages`. ||
-+|| `frontier` | Flow automatically uses frontiers for every input stream whose producers all support them. Other streams use `input_messages`. ||
- || `frontier_fallback` | Flow checks saved frontiers and the `input_messages` or `compact_input_messages` table for duplicates. It writes new markers only to that table. ||
- |#
- 
-```
-
-**File**: `yt/docs/en/flow/generated_docs/NYT_NFlow_TComputationSpec.md` (modified, +1/-6)
-```diff
-@@ -105,14 +105,9 @@ Settings for the distribution order of output messages. Controls whether a race
- Use the `compact_input_messages` table for [input message deduplication](../concepts/guarantees.md) instead of `input_messages`. The compact deduplication key stores only the hash of `key[0]` and `CityHash128(message_id)`, which reduces the row size (~200 bytes → ~71 bytes).
- 
- An optional parameter. If not set, the table is chosen automatically: the compact table is always used except when `experimental_enable_non_uint_key` is enabled (in that case, the first key column may not be `uint64`, and deduplication requires the full key). An explicitly set value takes priority over automatic selection. Enabling `use_compact_input_messages` together with `experimental_enable_non_uint_key` is prohibited. ||
--|| `disable_frontier_deduplication` | **Type**: `bool`
--**Default value**: `true`
--By default, consumers use `input_messages` for this computation’s outputs. To allow [frontier deduplication](../concepts/guarantees.md#input-dedup) on a stream, set this parameter to `%false` on every producer of that stream. Change it only after a successful drain to `Stopped`.
--
--With `%false`, [Swift ordered and stable batch sources](../concepts/swift.md#determinism) reject user-defined and payload-hash message ID suffixes even if no consumer uses frontiers. ||
- || `input_deduplication` | **Type**: [NYT::NFlow::EInputDeduplication](./all_yson_structs#NYT_NFlow_EInputDeduplication)
- **Default value**: `input_messages`
--How a transform computation [deduplicates input messages](../concepts/guarantees.md#input-dedup). The default mode, `input_messages`, stores a row for each processed message. In `frontier` mode, each consumer partition stores its own progress for eligible streams and references to its predecessors’ rows. Other streams keep using `input_messages`. Use `frontier_shadow` to check frontier deduplication before switching.
-+How a transform computation [deduplicates input messages](../concepts/guarantees.md#input-dedup). The default mode, `input_messages`, stores a row for each processed message. The `frontier` mode automatically applies to all eligible input streams of this computation. Each partition stores its own progress for these streams and references to its predecessors’ rows. Other streams keep using `input_messages`. Use `frontier_shadow` to check frontier deduplication before switching.
- 
- In `frontier_fallback` recovery mode, Flow still checks saved frontiers and writes new markers to `input_messages` or `compact_input_messages`. All three frontier modes require `processing_mode` = `exactly_once`.
- 
-```
-
-**File**: `yt/docs/en/flow/go/computation.md` (modified, +1/-1)
-```diff
-@@ -490,7 +490,7 @@ out.AddMessage(keyedMessage, flow.AddMessageOptions{
- - `flow.PayloadHashMessageIDSuffix()` uses a 128-bit CityHash of the canonical payload wire representation. Equal payloads with the same parent and stream get the same message ID; a hash collision is theoretically possible.
- - `flow.UserDefinedMessageIDSuffix(value)` rejects an empty value. The caller is responsible for keeping the value stable and unique among distinct logical messages with the same parent and stream.
- 
--Payload hashes and user-defined suffixes are supported only by Swift computations. They make message identity independent of emission order, but don’t remove the [Swift determinism requirement](../../flow/concepts/swift.md#determinism): the same message ID must still denote the same logical output.
-+Only Swift computations support payload hashes and user-defined suffixes. These suffixes can preserve message identity when the emission order changes. Check the [replay guarantees](../../flow/concepts/swift.md#determinism) before choosing a suffix. To process at least one of several alternative outputs, explicitly set `input_deduplication = input_messages` on the downstream transform.
- 
- The `StreamID` field of `flow.TimerRequest` selects the timer stream; an empty value means the pipeline’s only timer stream.
- 
-```
-
-**File**: `yt/docs/ru/_includes/flow/concepts/guarantees.md` (modified, +5/-3)
-```diff
-@@ -29,12 +29,14 @@ Lease служит барьером владения перед коммитом
- 
- #### 2. Дедупликация входных сообщений {#input-dedup}
- 
--- **Внутренние потоки** (`input`): дедупликация по `message_id` с помощью внутренней таблицы `input_messages` или её компактного варианта `compact_input_messages`. Компактный вариант выбирается автоматически, когда не включён `experimental_enable_non_uint_key` (партиционирование идёт исключительно по `uint64`-хеш-колонке); поведение можно переопределить параметром `use_compact_input_messages`. Старые `message_id` удаляются из этой таблицы с использованием [SystemWatermark](../../../flow/concepts/glossary.md#timestamps-and-watermarks).
--- **Дедупликация по фронтирам**. В режиме `frontier` каждая партиция transform-компьютейшена хранит собственный прогресс по входным потокам и источникам. После репартиционирования она сохраняет ссылки на строки предков и при запуске загружает из них нужные фронтиры. Чтобы разрешить фронтиры для потока, задайте `disable_frontier_deduplication` = `%false` у каждого производителя потока. Все производители должны относиться к одному из типов Swift ordered source, stable batch source, transform или transform ordered source. Иначе Flow использует `input_messages` для всего потока. Фронтиры сокращают число ключей, которые Flow проверяет в `input_messages`. Если в батче есть сообщения из потоков, для которых фронтиры не применяются, запрос к таблице всё ещё может понадобиться.
-+- **Внутренние потоки** (`input`). По умолчанию Flow использует режим `input_messages`. Для каждого сообщения Flow проверяет ключ и `message_id` в таблице `input_messages` или её компактном варианте `compact_input_messages`. Компактный вариант выбирается автоматически, когда не включён `experimental_enable_non_uint_key` (партиционирование идёт исключительно по `uint64`-хеш-колонке); поведение можно переопределить параметром `use_compact_input_messages`. Старые `message_id` удаляются из этой таблицы с использованием [SystemWatermark](../../../flow/concepts/glossary.md#timestamps-and-watermarks).
-+- **Дедупликация по фронтирам**. В режиме `frontier` каждая партиция transform-компьютейшена хранит собственный прогресс по входным потокам и источникам. После репартиционирования она сохраняет ссылки на строки предков и при запуске загружает из них нужные фронтиры. Режим автоматически применяется ко всем подходящим входным стримам этого компьютейшена независимо от суффикса `message_id`. Все производители должны относиться к одному из типов Swift ordered source, stable batch source, transform или transform ordered source. Иначе Flow использует `input_messages` для всего потока. Фронтиры сокращают число ключей, которые Flow проверяет в `input_messages`. Если в батче есть сообщения из потоков, для которых фронтиры не применяются, запрос к таблице всё ещё может понадобиться.
- 
-   Перед переходом на `frontier` задайте у потребителя [`input_deduplication`](../../../flow/generated_docs/all_yson_structs.md#NYT_NFlow_TComputationSpec) = `frontier_shadow`. В этом режиме решения по-прежнему принимает `input_messages`, а воркер сравнивает их с решениями по фронтирам. Проверьте, что нужные потоки есть в `FrontierStreamIds` в логе воркера. На рабочей нагрузке с перезапусками и репартиционированием счётчики `input_store/frontier_deduplication/missing_source`, `input_store/frontier_deduplication/order_violations` и `input_store/frontier_deduplication/shadow_would_lose` должны оставаться нулевыми. Для обоих переходов меняйте режим после успешного [дрейна](../../../flow/concepts/glossary.md#start-stop-pause-pipeline) в состоянии `Stopped`.
- 
--  В режимах `frontier` и `frontier_fallback` при повторном вычислении Swift-источник должен [сохранять ключ каждого производного сообщения](../../../flow/concepts/swift.md#determinism), иначе потребитель может потерять все варианты этого сообщения.
-+  Если при повторном вычислении меняется ключ или набор сообщений, фронтир может [отсечь все варианты сообщения](../../../flow/concepts/swift.md#determinism). Если для какого-либо подходящего стрима нужна гарантия обработки хотя бы одного варианта, задайте `input_messages` для всего компьютейшена.
-+
-+  Перед обновлением выполните дрейн до `Stopped`. В статической спецификации удалите `disable_frontier_deduplication` у всех компьютейшенов, включая те, где указано значение по умолчанию. Строгая проверка отклоняет этот параметр. До запуска проверьте, для каких стримов теперь действуют фронтиры.
- 
-   **Если строка фронтиров слишком велика.** Если сжатое состояние партиции или список ссылок превышает 16 МиБ, YT отклоняет запись и эпоха не может завершиться. Для восстановления из режима `frontier` поставьте пайплайн на паузу и дождитесь состояния `Paused`. В статической спецификации затронутого потребителя поменяйте только `input_deduplication` на `frontier_fallback`, примените изменение через `set_pipeline_spec` с `force=True` и запустите пайплайн. Установленная версия Flow должна уже поддерживать этот режим.
- 
-```
-
----
-
-### Incident Patch 3: `2c2849db` (2026-12-28)
-**Commit Message**: Fix discovery servers deadlock
-commit_hash:702d4e954c45dee89575258312ceb618949f4747
-
-**File**: `yt/yt/server/lib/discovery_server/group_tree.cpp` (modified, +9/-9)
-```diff
-@@ -157,16 +157,16 @@ void BuildMemberAttributesFragment(
-     attributeFilter.ValidateKeysOnly("discovery");
- 
-     if (attributeFilter.AdmitsKeySlow(PriorityAttribute)) {
--        fluent.Item(PriorityAttribute).Value(member->GetPriority());
-+        fluent.Item(PriorityAttribute).Value(reader.GetPriority());
+@@ -853,6 +853,17 @@ class TFairThrottler
      }
-     if (attributeFilter.AdmitsKeySlow(RevisionAttribute)) {
-         fluent.Item(RevisionAttribute).Value(reader.GetRevision());
-     }
-     if (attributeFilter.AdmitsKeySlow(LastHeartbeatTimeAttribute)) {
--        fluent.Item(LastHeartbeatTimeAttribute).Value(member->GetLastHeartbeatTime());
-+        fluent.Item(LastHeartbeatTimeAttribute).Value(reader.GetLastHeartbeatTime());
-     }
-     if (attributeFilter.AdmitsKeySlow(LastAttributesUpdateTimeAttribute)) {
--        fluent.Item(LastAttributesUpdateTimeAttribute).Value(member->GetLastAttributesUpdateTime());
-+        fluent.Item(LastAttributesUpdateTimeAttribute).Value(reader.GetLastAttributesUpdateTime());
-     }
-     // User attributes.
-     for (auto [attributeKey, attributeValue] : attributes->ListPairs()) {
-@@ -186,10 +186,10 @@ void BuildMemberAttributesAsMap(
  
-     fluent
-         .BeginMap()
--            .Item(PriorityAttribute).Value(member->GetPriority())
-+            .Item(PriorityAttribute).Value(reader.GetPriority())
-             .Item(RevisionAttribute).Value(reader.GetRevision())
--            .Item(LastHeartbeatTimeAttribute).Value(member->GetLastHeartbeatTime())
--            .Item(LastAttributesUpdateTimeAttribute).Value(member->GetLastAttributesUpdateTime())
-+            .Item(LastHeartbeatTimeAttribute).Value(reader.GetLastHeartbeatTime())
-+            .Item(LastAttributesUpdateTimeAttribute).Value(reader.GetLastAttributesUpdateTime())
-             .Items(*attributes)
-         .EndMap();
- }
-@@ -644,19 +644,19 @@ class TGroupTree::TImpl
-         // get /group_id/@members/member_id/@systemAttribute
-         if (memberAttributeKey == PriorityAttribute) {
-             tokenizer.Expect(NYPath::ETokenType::EndOfStream);
--            return ConvertToYsonString(member->GetPriority());
-+            return ConvertToYsonString(reader.GetPriority());
-         }
-         if (memberAttributeKey == RevisionAttribute) {
-             tokenizer.Expect(NYPath::ETokenType::EndOfStream);
-             return ConvertToYsonString(reader.GetRevision());
-         }
-         if (memberAttributeKey == LastHeartbeatTimeAttribute) {
-             tokenizer.Expect(NYPath::ETokenType::EndOfStream);
--            return ConvertToYsonString(member->GetLastHeartbeatTime());
-+            return ConvertToYsonString(reader.GetLastHeartbeatTime());
-         }
-         if (memberAttributeKey == LastAttributesUpdateTimeAttribute) {
-             tokenizer.Expect(NYPath::ETokenType::EndOfStream);
--            return ConvertToYsonString(member->GetLastAttributesUpdateTime());
-+            return ConvertToYsonString(reader.GetLastAttributesUpdateTime());
-         }
- 
-         auto userAttributeYson = memberAttributes->GetYson(memberAttributeKey);
-```
-
-**File**: `yt/yt/server/lib/discovery_server/member.cpp` (modified, +15/-0)
-```diff
-@@ -37,11 +37,26 @@ const IAttributeDictionary* TMember::TAttributeReader::GetAttributes()
-     return Member_->Attributes_.Get();
- }
- 
-+i64 TMember::TAttributeReader::GetPriority()
-+{
-+    return Member_->Priority_;
-+}
+     void UpdateLimits(TInstant at)
++    {
++        try {
++            DoUpdateLimits(at);
++        } catch (const std::exception& ex) {
++            // A failed update can leave the leader holding the lock without ever distributing quota again.
++            YT_TLOG_FATAL("Failed to update fair throttler limits")
++                .With("Exception", ex.what());
++        }
++    }
 +
- i64 TMember::TAttributeReader::GetRevision()
- {
-     return Member_->Revision_;
- }
- 
-+TInstant TMember::TAttributeReader::GetLastHeartbeatTime()
-+{
-+    return Member_->LastHeartbeatTime_;
-+}
-+
-+TInstant TMember::TAttributeReader::GetLastAttributesUpdateTime()
-+{
-+    return Member_->LastAttributesUpdateTime_;
-+}
-+
- TMember::TAttributeWriter::TAttributeWriter(TMemberPtr member)
-     : Member_(std::move(member))
-     , Guard_(Member_->Lock_)
-```
-
-**File**: `yt/yt/server/lib/discovery_server/member.h` (modified, +3/-0)
-```diff
-@@ -24,7 +24,10 @@ class TMember
++    void DoUpdateLimits(TInstant at)
      {
-     public:
-         const NYTree::IAttributeDictionary* GetAttributes();
-+        i64 GetPriority();
-         i64 GetRevision();
-+        TInstant GetLastHeartbeatTime();
-+        TInstant GetLastAttributesUpdateTime();
- 
-     private:
-         const TMemberPtr Member_;
-```
-
-**File**: `yt/yt/server/lib/discovery_server/unittests/CMakeLists.linux-aarch64.txt` (modified, +2/-0)
-```diff
-@@ -38,6 +38,7 @@ target_link_libraries(unittester-discovery-server PUBLIC
-   cpp-testing-gtest_main
-   server-lib-discovery_server
-   discovery_server-unittests-mock
-+  server-lib-misc
-   yt-ytlib-distributed_throttler
-   yt-core-test_framework
- )
-@@ -61,6 +62,7 @@ target_link_options(unittester-discovery-server PRIVATE
- target_sources(unittester-discovery-server PRIVATE
-   ${PROJECT_SOURCE_DIR}/yt/yt/server/lib/discovery_server/unittests/discovery_service_ut.cpp
-   ${PROJECT_SOURCE_DIR}/yt/yt/server/lib/discovery_server/unittests/distributed_throttler_ut.cpp
-+  ${PROJECT_SOURCE_DIR}/yt/yt/server/lib/discovery_server/unittests/group_tree_ut.cpp
- )
- 
+         auto guard = Guard(Lock_);
  
 ```
 
-**File**: `yt/yt/server/lib/discovery_server/unittests/CMakeLists.linux-x86_64.txt` (modified, +2/-0)
+**File**: `yt/yt/core/concurrency/unittests/fair_throttler_ipc_ut.cpp` (modified, +139/-0)
 ```diff
-@@ -39,6 +39,7 @@ target_link_libraries(unittester-discovery-server PUBLIC
-   cpp-testing-gtest_main
-   server-lib-discovery_server
-   discovery_server-unittests-mock
-+  server-lib-misc
-   yt-ytlib-distributed_throttler
-   yt-core-test_framework
- )
-@@ -62,6 +63,7 @@ target_link_options(unittester-discovery-server PRIVATE
- target_sources(unittester-discovery-server PRIVATE
-   ${PROJECT_SOURCE_DIR}/yt/yt/server/lib/discovery_server/unittests/discovery_service_ut.cpp
-   ${PROJECT_SOURCE_DIR}/yt/yt/server/lib/discovery_server/unittests/distributed_throttler_ut.cpp
-+  ${PROJECT_SOURCE_DIR}/yt/yt/server/lib/discovery_server/unittests/group_tree_ut.cpp
- )
+@@ -1,16 +1,155 @@
+ #include <yt/yt/core/test_framework/framework.h>
  
++#include <yt/yt/core/actions/invoker_detail.h>
++#include <yt/yt/core/actions/invoker_util.h>
++
++#include <yt/yt/core/concurrency/fair_throttler.h>
+ #include <yt/yt/core/concurrency/fair_throttler_ipc.h>
++#include <yt/yt/core/concurrency/nonblocking_queue.h>
  
-```
-
-**File**: `yt/yt/server/lib/discovery_server/unittests/group_tree_ut.cpp` (added, +105/-0)
-```diff
-@@ -0,0 +1,105 @@
-+#include <yt/yt/core/test_framework/framework.h>
+ #include <library/cpp/testing/common/env.h>
+ 
++#include <util/folder/tempdir.h>
 +
-+#include <yt/yt/server/lib/discovery_server/group.h>
-+#include <yt/yt/server/lib/discovery_server/group_tree.h>
++#include <algorithm>
++#include <vector>
 +
-+#include <yt/yt/core/ytree/attribute_filter.h>
-+#include <yt/yt/core/ytree/convert.h>
-+#include <yt/yt/core/ytree/helpers.h>
-+#include <yt/yt/core/ytree/node.h>
++#include <sys/resource.h>
 +
-+namespace NYT::NDiscoveryServer {
-+namespace {
-+
-+using namespace NDiscoveryClient;
-+using namespace NYTree;
-+
+ namespace NYT::NConcurrency {
+ namespace {
+ 
+ ////////////////////////////////////////////////////////////////////////////////
+ 
+ static const NLogging::TLogger Logger("Test");
+ 
 +////////////////////////////////////////////////////////////////////////////////
 +
-+class TDiscoveryGroupTreeTest
-+    : public ::testing::Test
++// Run each scheduled update on the test thread after setting up the failure.
++class TUpdateInvoker
++    : public TInvokerWrapper<false>
 +{
-+protected:
-+    const TGroupId GroupId_ = "/group";
-+    const TMemberId MemberId_ = "member";
-+    const std::vector<std::string> AttributeKeys_ = {
-+        "priority",
-+        "revision",
-+        "last_heartbeat_time",
-+        "last_attributes_update_time",
-+        "user_attribute",
-+    };
++public:
++    TUpdateInvoker()
++        : TInvokerWrapper(GetSyncInvoker())
++    { }
 +
-+    TGroupTreePtr GroupTree_;
-+    TMemberPtr Member_;
++    using TInvokerWrapper::Invoke;
 +
-+    void SetUp() override
++    void Invoke(TClosure callback) override
 +    {
-+        GroupTree_ = New<TGroupTree>(NLogging::TLogger("DiscoveryGroupTreeTest"));
-+        TGroupManagerInfo groupManagerInfo{New<TDiscoveryServerConfig>()};
-+        auto groups = GroupTree_->GetOrCreateGroups({GroupId_}, groupManagerInfo, /*respectLimits*/ true);
-+
-+        TMemberInfo memberInfo;
-+        memberInfo.Id = MemberId_;
-+        memberInfo.Priority = 42;
-+        memberInfo.Revision = 7;
-+        memberInfo.Attributes = CreateEphemeralAttributes();
-+        memberInfo.Attributes->Set("user_attribute", "value");
-+        Member_ = groups.at(GroupId_)->AddOrUpdateMember(
-+            memberInfo,
-+            groupManagerInfo,
-+            TDuration::Hours(1),
-+            /*respectLimits*/ true);
++        Updates_.Enqueue(std::move(callback));
 +    }
 +
-+    void CheckAttributes(const IAttributeDictionary& attributes)
++    TClosure GetNextUpdate()
 +    {
-+        EXPECT_EQ(AttributeKeys_.size(), attributes.ListKeys().size());
-+        EXPECT_EQ(42, attributes.Get<i64>("priority"));
-+        EXPECT_EQ(7, attributes.Get<i64>("revision"));
-+        EXPECT_EQ(Member_->GetLastHeartbeatTime(), attributes.Get<TInstant>("last_heartbeat_time"));
-+        EXPECT_EQ(Member_->GetLastAttributesUpdateTime(), attributes.Get<TInstant>("last_attributes_update_time"));
-+        EXPECT_EQ("value", attributes.Get<std::string>("user_attribute"));
++        auto update = Updates_.Dequeue();
++        YT_VERIFY(update.BlockingWait(TDuration::Seconds(5)));
++        return update.GetOrCrash().Value();
 +    }
++
++private:
++    TNonblockingQueue<TClosure> Updates_;
 +};
 +
 +////////////////////////////////////////////////////////////////////////////////
 +
-+// Debug builds detect recursive member lock acquisitions deterministically,
-+// without requiring a concurrent heartbeat to arrive between the two acquisitions.
-+TEST_F(TDiscoveryGroupTreeTest, ListMemberAttributes)
++class TFairThrottlerIpcDeathTest
++    : public ::testing::Test
 +{
-+    for (const auto& filter : {TAttributeFilter(), TAttributeFilter(AttributeKeys_)}) {
-+        auto members = ConvertToNode(GroupTree_->List(GroupId_ + "/@members", filter))->AsList();
-+        ASSERT_EQ(1, members->GetChildCount());
-+        auto member = members->GetChildOrThrow(0);
-+        EXPECT_EQ(MemberId_, member->AsString()->GetValue());
-+        CheckAttributes(member->Attributes());
++protected:
++    // The test subprocess is re-executed. Give the parent the same path so it can clean up after Fatal.
++    const TTempDir Directory_ = [] {
++        auto root = GetOutputPath();
++        root.MkDirs();
++        auto name = ::testing::UnitTest::GetInstance()->current_test_info()->name();
++        return TTempDir((root / Format("fair-throttler-%v", name)).GetPath());
++    }();
++    const std::string Path_ = std::string(Directory_.Name());
++    const TIntrusivePtr<TUpdateInvoker> Invoker_ = New<TUpdateInvoker>();
++
++    IFairThrottlerPtr Throttler_;
++
++    void SetUp() override
++    {
++        GTEST_FLAG_SET(death_test_style, "threadsafe");
++
++        auto config = New<TFairThrottlerConfig>();
++        config->IpcPath = Path_;
++        Throttler_ = CreateFairThrottler(std::move(config), Logger, NProfiling::TProfiler{}, Invoker_);
 +    }
++};
++
++TEST_F(TFairThrottlerIpcDeathTest, MissingLeaderFile)
++{
++    EXPECT_DEATH({
++        (Directory_.Path() / "shared.v1").DeleteIfExists();
++        Invoker_->GetNextUpdate().Run();
++    }, "YT_LOG_FATAL.*Failed to update fair throttler limits.*can't open.*/shared[.]v1");
 +}
 +
-+TEST_F(TDiscoveryGroupTreeTest, GetMemberWithAttributes)
++TEST_F(TFairThrottlerIpcDeathTest, DescriptorLimitWhileListingBuckets)
 +{
-+    auto member = ConvertToNode(GroupTree_->Get(GroupId_ + "/@members/" + MemberId_, AttributeKeys_));
-+    CheckAttributes(member->Attributes());
++    EXPECT_DEATH({
++        Invoker_->GetNextUpdate().Run();
++        auto update = Invoker_->GetNextUpdate();
++
++        // The leader already holds both lock files. The next update needs a descriptor for opendir.
++        rlimit limit = {};
++        YT_VERIFY(::setrlimit(RLIMIT_NOFILE, &limit) == 0);
++        update();
++    }, "YT_LOG_FATAL.*Failed to update fair throttler limits.*opendir.*/buckets[.]v1");
 +}
 +
-+TEST_F(TDiscoveryGroupTreeTest, GetMemberAttributes)
++TEST_F(TFairThrottlerIpcDeathTest, RetryUnreadableBucketOnNextUpdate)
 +{
-+    auto attributes = ConvertToAttributes(GroupTree_->Get(GroupId_ + "/@members/" + MemberId_ + "/@", {}));
-+    CheckAttributes(*attributes);
-+}
++    auto owner = CreateFairThrottlerFileIpc(Path_, Logger);
++    auto directory = Directory_.Path() / "buckets.v1";
 +
-+TEST_F(TDiscoveryGroupTreeTest, GetIndividualMemberAttributes)
-+{
-+    auto attributes = CreateEphemeralAttributes();
-+    for (const auto& key : AttributeKeys_) {
-+        attributes->SetYson(key, GroupTree_->Get(GroupId_ + "/@members/" + MemberId_ + "/@" + key, {}));
++    auto first = owner->CreateBucket();
++    TVector<TString> firstFiles;
++    directory.ListNames(firstFiles);
++
++    auto second = owner->CreateBucket();
++    TVector<TString> lockNames;
++    directory.ListNames(lockNames);
++    std::erase_if(lockNames, [] (const auto& name) { return !name.EndsWith(".lock"); });
++    ASSERT_EQ(2u, lockNames.size());
++
++    for (auto* state : {first->GetState(), second->GetState()}) {
++        state->Weight = 1;
++        state->Limit = -1;
++        state->Demand = 1;
 +    }
-+    CheckAttributes(*attributes);
++
++    // The scan order is unspecified. Make each bucket unreadable in turn without moving the data files.
++    for (const auto& name : lockNames) {
++        auto* unreadable = first->GetState();
++        auto* healthy = second->GetState();
++        if (std::ranges::find(firstFiles, name) == firstFiles.end()) {
++            std::swap(unreadable, healthy);
++        }
++
++        // Opening a directory for writing fails with EISDIR.
++        auto lockPath = directory / name;
++        auto savedLock = Directory_.Path() / "saved.lock";
++        lockPath.RenameTo(savedLock);
++        lockPath.MkDir();
++
++        Invoker_->GetNextUpdate().Run();
++        EXPECT_EQ(0, unreadable->InFlow.exchange(0));
++        EXPECT_GT(healthy->InFlow.exchange(0), 0);
++
++        lockPath.DeleteIfExists();
++        savedLock.RenameTo(lockPath);
++        Invoker_->GetNextUpdate().Run();
++        EXPECT_GT(unreadable->InFlow.exchange(0), 0);
++        EXPECT_GT(healthy->InFlow.exchange(0), 0);
++    }
 +}
 +
 +////////////////////////////////////////////////////////////////////////////////
 +
-+} // namespace
-+} // namespace NYT::NDiscoveryServer
+ TEST(TFairThrottlerIpcTest, ShareBuckets)
+
 ```
 
-**File**: `yt/yt/server/lib/discovery_server/unittests/ya.make` (modified, +2/-0)
+---
+
+### Incident Patch 2: `9d4963c8` (2026-12-30)
+**Commit Message**: Fix mixed atomic and plain accesses in TOneOneQueue
+
+### Why this change is needed
+
+`CompleteWrite` read `chunk->Count` directly while a `std::atomic_ref` to the same object was alive. Moving the read before the producer creates its reference would not fix the problem: the consumer could still hold an `atomic_ref` to `Count`. The [C++ standard](https://eel.is/c++draft/atomics.ref.generic.general#3) requires all accesses to go through `atomic_ref` while any such reference exists.
+
+### Changes
+
+- Use `std::atomic` for both `Count` and `Next`. This removes the need for a custom `atomic_ref` fallback on older standard libraries.
+- The single producer loads `Count` once with `memory_order_relaxed`. `PrepareWrite` returns a slot containing the chunk pointer and index. After constructing the element and, for `TManyOneQueue`, writing its tag, `Publish` stores `index + 1` with `memory_order_release`. This avoids a second load and an atomic read-modify-write operation.
+- The consumer caches the number of published entries observed by an acquire load. It refreshes that count only when it has consumed those entries or moved to the next chunk, reducing traffic on the shared cache line.
+
+### Tes
+
+**File**: `library/cpp/threading/chunk_queue/queue.h` (modified, +50/-187)
 ```diff
-@@ -7,13 +7,15 @@ ALLOCATOR(TCMALLOC)
- SRCS(
-     discovery_service_ut.cpp
-     distributed_throttler_ut.cpp
-+    group_tree_ut.cpp
- )
+@@ -14,10 +14,6 @@
+ #include <type_traits>
+ #include <utility>
  
- INCLUDE(${ARCADIA_ROOT}/yt/opensource.inc)
+-#if defined(_MSC_VER) && !defined(__clang__)
+-    #include <intrin.h>
+-#endif
+-
+ namespace NThreading {
+     ////////////////////////////////////////////////////////////////////////////////
+     // Platform helpers
+@@ -127,143 +123,13 @@ namespace NThreading {
  
- PEERDIR(
-     yt/yt/server/lib/discovery_server
-     yt/yt/server/lib/discovery_server/unittests/mock
-+    yt/yt/server/lib/misc
-     yt/yt/ytlib/distributed_throttler
-     yt/yt/core/test_framework
- )
+         using TChunkPool = std::conditional_t<MaxSpareChunks == 1, TSingleChunkPool, TChunkRingPool<MaxSpareChunks>>;
+ 
+-        // std::atomic_ref, or a minimal fallback for toolchains whose STL
+-        // lacks it (e.g. CUDA builds with old libc++)
+-#if defined(__cpp_lib_atomic_ref) && __cpp_lib_atomic_ref >= 201806L
+-        template <typename TT>
+-        using TAtomicRef = std::atomic_ref<TT>;
+-#else
+-        template <typename TT>
+-        class TAtomicRef {
+-            static_assert(std::is_trivially_copyable<TT>::value, "TAtomicRef requires a trivially copyable type");
+-            static_assert(std::atomic<TT>::is_always_lock_free, "TAtomicRef requires a lock-free std::atomic<TT>");
+-            static_assert(
+-                !std::is_const<TT>::value && !std::is_volatile<TT>::value,
+-                "TAtomicRef cannot be used with cv-qualified types");
+-            static_assert(alignof(TT) == sizeof(TT), "TT must have natural alignment");
+-            static_assert(
+-                (sizeof(TT) == 1) || (sizeof(TT) == 2) || (sizeof(TT) == 4) || (sizeof(TT) == 8),
+-                "sizeof(TT) different from 1, 2, 4 or 8 is not supported");
+-    #if !defined(_MSC_VER) || defined(__clang__)
+-            static_assert(static_cast<int>(std::memory_order_release) == __ATOMIC_RELEASE);
+-            static_assert(static_cast<int>(std::memory_order_acquire) == __ATOMIC_ACQUIRE);
+-            static_assert(static_cast<int>(std::memory_order_relaxed) == __ATOMIC_RELAXED);
+-    #endif
+-
+-        public:
+-            explicit TAtomicRef(TT& obj) noexcept
+-                : Obj_(&obj)
+-            {
+-                Y_ASSERT(reinterpret_cast<uintptr_t>(Obj_) % alignof(TT) == 0);
+-            }
+-
+-            TT load(std::memory_order order) const noexcept {
+-    #if defined(_MSC_VER) && !defined(__clang__)
+-                Y_ABORT_IF(
+-                    order == std::memory_order_acq_rel || order == std::memory_order_release,
+-                    "load: Invalid memory order");
+-
+-                if (order == std::memory_order_seq_cst) {
+-                    if constexpr (sizeof(TT) == 1) {
+-                        return (TT)_InterlockedCompareExchange8((volatile char*)Obj_, 0, 0);
+-                    } else if constexpr (sizeof(TT) == 2) {
+-                        return (TT)_InterlockedCompareExchange16((volatile short*)Obj_, 0, 0);
+-                    } else if constexpr (sizeof(TT) == 4) {
+-                        return (TT)_InterlockedCompareExchange((volatile long*)Obj_, 0, 0);
+-                    } else if constexpr (sizeof(TT) == 8) {
+-                        return (TT)_InterlockedCompareExchange64((volatile __int64*)Obj_, 0, 0);
+-                    }
+-                }
+-
+-        #if defined(_M_ARM64)
+-                if (order == std::memory_order_relaxed) {
+-                    // Plain load is atomic if aligned and size ≤ 8
+-                    return *(volatile TT*)Obj_;
+-                } else if (order == std::memory_order_acquire || order == std::memory_order_consume) {
+-                    if constexpr (sizeof(TT) == 1) {
+-                        return (TT)_InterlockedCompareExchange8_acq((volatile char*)Obj_, 0, 0);
+-                    } else if constexpr (sizeof(TT) == 2) {
+-                        return (TT)_InterlockedCompareExchange16_acq((volatile short*)Obj_, 0, 0);
+-                    } else if constexpr (sizeof(TT) == 4) {
+-                        return (TT)_InterlockedCompareExchange_acq((volatile long*)Obj_, 0, 0);
+-                    } else if constexpr (sizeof(TT) == 8) {
+-                        return (TT)_InterlockedCompareExchange64_acq((volatile __int64*)Obj_, 0, 0);
+-                    }
+-                }
+-                Y_UNREACHABLE();
+-        #else // x86_64
+-                std::atomic_signal_fence(std::memory_order_seq_cst);
+-                TT val = *(volatile TT*)Obj_;
+-                std::atomic_signal_fence(std::memory_order_seq_cst);
+-                return val;
+-        #endif
+-
+-    #else
+-                return __atomic_load_n(Obj_, static_cast<int>(order));
+-    #endif
+-            }
+-
+-            void store(TT desired, std::memory_order order) noexcept {
+-    #if defined(_MSC_VER) && !defined(__clang__)
+-                Y_ABORT_IF(
+-                    order == std::memory_order_acq_rel || order == std::memory_order_consume || order == std::memory_order_acquire,
+-                    "store: Invalid memory order");
+-
+-                if (order == std::memory_order_seq_cst) {
+-                    if constexpr (sizeof(TT) == 1) {
+-                        _InterlockedExchange8((char volatile*)Obj_, (char)desired);
+-  
+```
+
+---
+
+### Incident Patch 3: `39354505` (2026-12-30)
+**Commit Message**: Give YT Flow lambda files new names on each spec build
+
+The static pipeline spec references lambda files by name. Reusing the same names can leave the spec unchanged even when the lambda code changes.
+
+Rebuilding a spec that includes lambdas now gives the lambda files new names even if the SQL stays the same. Restarting workers with the existing spec preserves the names.
+
+By default, the YQL gateway generates one UUID per spec build and appends it to every lambda file name. The spec and the computation pattern resources use the resulting names. The corresponding files have the same names with `.yqls` appended.
+
+SQL tests that compare the spec with reference output use the internal gateway setting `_LambdaFileNameSuffix`. An empty value preserves the original file names. One test sets the suffix to `"test"` to check that the spec and its computation pattern resources use the same names. Unit tests check that rebuilding the spec generates a new UUID by default.
+
+* Changelog entry
+* Type: feature
+* Component: flow
+
+Unicalize YQL lambda file names as mentioned in spec in order to make spec version reflect actual program version
+commit_hash:bb445c05102eb98683dc162f793673b8973596ed
+
+**File**: `yt/yql/providers/ytflow/gateway/ut/yql_ytflow_pipeline_spec_ut.cpp` (modified, +112/-7)
+```diff
+@@ -40,6 +40,8 @@
+ 
+ #include <google/protobuf/any.pb.h>
+ 
++#include <util/generic/guid.h>
++
+ #include <utility>
+ 
+ namespace NYql::NYtflow::NPrivate {
+@@ -302,7 +304,7 @@ class TPipelineStreamsTest : public testing::Test {
+             .Done().Ptr();
+     }
+ 
+-    NYT::NFlow::TPipelineSpecPtr BuildSpec(TExprNode::TListType roots)
++    TBuildPipelineSpecResult BuildSpecWithFiles(TExprNode::TListType roots)
+     {
+         TTypeAnnotationContext types;
+         types.RuntimeSettings = MakeRuntimeSettings();
+@@ -329,13 +331,16 @@ class TPipelineStreamsTest : public testing::Test {
+         TUserDataTable userDataBlocks;
+         TBuildPipelineSpecContext buildCtx(prepareCtx, computationCounters, registry.Get(), userDataBlocks, {});
+ 
+-        auto spec = BuildPipelineSpec(
++        auto result = BuildPipelineSpec(
+             Ctx_.NewList(Pos_, std::move(roots)),
+-            buildCtx).PipelineSpec;
+-
+-        spec->Postprocess();
++            buildCtx);
++        result.PipelineSpec->Postprocess();
++        return result;
++    }
+ 
+-        return spec;
++    NYT::NFlow::TPipelineSpecPtr BuildSpec(TExprNode::TListType roots)
++    {
++        return BuildSpecWithFiles(std::move(roots)).PipelineSpec;
+     }
+ 
+     TString BuildSpecError(TExprNode::TListType roots)
+@@ -917,6 +922,106 @@ TEST_F(TPipelineStreamsTest, SharedOutputCreatesOneStreamForTwoConsumers)
+     AssertSharedStream(BuildSpec({first, second}));
+ }
+ 
++TEST_F(TPipelineStreamsTest, LambdaFilesShareOneTagPerDeployment)
++{
++    auto source = MakeSourceMap("primary", "//tmp/consumer");
++    auto session = MakeSession(MakeOutput(source));
++    auto sink = MakeQueueSink(MakeOutput(session), "primary", "");
++    auto first = BuildSpecWithFiles({sink});
++    auto second = BuildSpecWithFiles({sink});
++
++    ASSERT_EQ(2u, first.PipelineSpec->Computations.size());
++    ASSERT_EQ(6u, first.Files.size());
++    THashSet<TString> files;
++    for (const auto& file : first.Files) {
++        EXPECT_TRUE(files.insert(file.Name).second);
++    }
++
++    TString tag;
++    for (const auto& [id, computation] : first.PipelineSpec->Computations) {
++        const auto it = second.PipelineSpec->Computations.find(id);
++        ASSERT_NE(second.PipelineSpec->Computations.end(), it) << id.Underlying();
++        const auto& next = it->second;
++        for (const auto* key : {"lambda_file", "update_state_lambda_file", "postprocess_lambda_file"}) {
++            auto node = computation->Parameters->FindChild(key);
++            if (!node) {
++                continue;
++            }
++
++            const auto name = node->GetValue<TString>();
++            EXPECT_NE(name, next->Parameters->GetChildValueOrThrow<TString>(key));
++            EXPECT_EQ(1u, files.erase(name));
++            EXPECT_EQ(1u, files.erase(name + ".yqls"));
++            const auto suffix = TStringBuf(name).RAfter('.');
++            if (tag.empty()) {
++                TGUID uuid;
++                ASSERT_TRUE(GetUuid(suffix, uuid));
++                tag = suffix;
++            }
++            EXPECT_EQ(tag, suffix);
++        }
++    }
++    EXPECT_TRUE(files.empty());
++}
++
++TEST_F(TPipelineStreamsTest, LambdaFileNameSuffixCanBeFixedOrEmpty)
++{
++    for (const TString& suffix : {TString("test_1-a"), TString()}) {
++        SCOPED_TRACE(suffix);
++        TYtflowGatewayConfig config;
++        auto* setting = config.AddDefaultSettings();
++        setting->SetName("_LambdaFileNameSuffix");
++        setting->SetValue(suffix);
++        Configuration_->Init(config);
++
++        auto result = BuildSpecWithFiles({MakeSourceMap()});
++        const TString expected = suffix.empty()
++            ? "computation_YtflowSourceMap_0_lambda"
++            : "computation_YtflowSourceMap_0_lambda.test_1-a";
++        ASSERT_EQ(2u, result.Files.size());
++        EXPECT_EQ(result.Files[0].Name, expected);
++        EXPECT_EQ(result.Files[1].Name, expected + ".yqls");
++        ASSERT_EQ(1u, result.PipelineSpec->Computations.size());
++        const auto& parameters = result.PipelineSpec->Computations.begin()->second->Parameters;
++        EXPECT_EQ(parameters->GetChildValueOrThrow<TString>("lambda_file"), expected);
++    }
++}
++
++TEST_F(TPipelineStreamsTest, RejectsInvalidLambdaFileNameSuffix)
++{
++    for (const TString& suffix : {TString("../file"), TString("a/b"), TString(37, 'x')}) {
++        SCOPED_TRACE(suffix);
++        EXPECT_FALSE(Configuration_->Dispatch(
++            NCommon::ALL_CLUSTERS,
++            "_LambdaFileNameSuffix",
++            suffix,
++            NCommon::ISettingDispatcher::EStage::CONFIG,
++            [] (const TString&, bool) {
++                return false;
++            }));
++    }
++}
++
++TEST_F(TPipelineStreamsTest, LongComputationPrefixFitsInLambdaFileNames)
++{
++    auto source = WithSourcePrefix(MakeSourceMap(), TString(220, 'x'));
++    auto result = BuildSpecWithFiles({source});
++    ASSERT_EQ(2u, result.Files.size());
++    ASSERT_EQ(1u, result.PipelineSpec->Computations.size());
++    const auto& parameters = result.Pipeline
+```
+
+**File**: `yt/yql/providers/ytflow/gateway/yql_ytflow_pipeline_spec.cpp` (modified, +26/-3)
+```diff
+@@ -35,6 +35,7 @@
+ #include <yt/yql/providers/ytflow/job/yql_ytflow_source_transformer.h>
+ 
+ #include <util/generic/algorithm.h>
++#include <util/generic/guid.h>
+ #include <util/generic/queue.h>
+ #include <util/generic/yexception.h>
+ #include <util/stream/str.h>
+@@ -64,6 +65,17 @@ constexpr const char* FunctionRegistryResourceClassName =
+ constexpr int ComputationPatternResourceRecipeVersion = 1;
+ constexpr int FunctionRegistryResourceRecipeVersion = 1;
+ 
++TString MakeLambdaFileNameSuffix(const TYtflowSettings& settings)
++{
++    if (auto suffix = settings._LambdaFileNameSuffix.Get()) {
++        return suffix->empty() ? TString() : "." + *suffix;
++    }
++
++    // The static spec references files by name. Give each build its own suffix
++    // so even a redeploy of the same SQL changes the spec.
++    return "." + TGUID::Create().AsUuidString();
++}
++
+ TString PrettyPrintLambda(
+     const TExprNode& lambdaNode,
+     TExprContext& ctx)
+@@ -86,7 +98,7 @@ TString PrettyPrintLambda(
+ 
+ void AddLambdaFiles(
+     TStringBuf parameterName,
+-    const TString& fileName,
++    const TString& baseName,
+     TCoLambda lambda,
+     const TVector<TLambdaArgument>& arguments,
+     TYtflowLambdaBuilder& lambdaBuilder,
+@@ -102,8 +114,18 @@ void AddLambdaFiles(
+         ctx.RunOptions.Types()->LangVer,
+         ctx.RunOptions.Types()->RuntimeSettings);
+ 
++    constexpr TStringBuf SourceFileExtension = ".yqls";
++    constexpr size_t MaxFileNameLength = 255;
++
++    // Both files must fit the sandbox file name limit, including the source extension.
++    auto fileName = baseName + ctx.LambdaFileNameSuffix;
++    if (fileName.size() + SourceFileExtension.size() > MaxFileNameLength) {
++        fileName = TStringBuilder() << "lambda_" << ctx.Files.size() << ctx.LambdaFileNameSuffix;
++    }
++
+     computationSpec->Parameters->AddChild(
+-        parameterName, NYT::NYTree::ConvertToNode(fileName));
++        parameterName,
++        NYT::NYTree::ConvertToNode(fileName));
+ 
+     ctx.Files.push_back({
+         .Name = fileName,
+@@ -112,7 +134,7 @@ void AddLambdaFiles(
+     });
+ 
+     ctx.Files.push_back({
+-        .Name = fileName + ".yqls",
++        .Name = fileName + SourceFileExtension,
+         .Content = PrettyPrintLambda(lambda.Ref(), ctx.ExprContext),
+         .Disposition = EFileDisposition::InlineData
+     });
+@@ -1476,6 +1498,7 @@ TBuildPipelineSpecContext::TBuildPipelineSpecContext(
+     , EnableComputationPatternResources(
+         prepareCtx.RunOptions.Config()->GetEnableComputationPatternResources())
+     , OptLLVM(prepareCtx.RunOptions.Types()->OptLLVM.GetOrElse(TString()))
++    , LambdaFileNameSuffix(NPrivate::MakeLambdaFileNameSuffix(*prepareCtx.RunOptions.Config()))
+ { }
+ 
+ TBuildPipelineSpecResult BuildPipelineSpec(
+```
+
+**File**: `yt/yql/providers/ytflow/gateway/yql_ytflow_pipeline_spec.h` (modified, +1/-0)
+```diff
+@@ -49,6 +49,7 @@ struct TBuildPipelineSpecContext: public NPrepare::TContext
+     THashMap<TString, TString> SecureParams;
+     bool EnableComputationPatternResources;
+     const TString OptLLVM;
++    const TString LambdaFileNameSuffix;
+     TVector<TFile> Files;
+     THashMap<TString, ui32> StreamCounters;
+     // Intermediate streams use (operation, output index); persistent streams use (source/sink, 0).
+```
+
+**File**: `yt/yql/providers/ytflow/provider/yql_ytflow_configuration.cpp` (modified, +17/-0)
+```diff
+@@ -5,6 +5,10 @@
+ #include <yql/essentials/ast/yql_expr.h>
+ #include <yql/essentials/utils/yql_panic.h>
+ 
++#include <util/generic/algorithm.h>
++#include <util/generic/yexception.h>
++
++#include <util/string/ascii.h>
+ #include <util/string/cast.h>
+ #include <util/string/join.h>
+ #include <util/string/split.h>
+@@ -397,6 +401,19 @@ TYtflowConfiguration::TYtflowConfiguration()
+     REGISTER_SETTING(*this, _ResultCleanupBackoffMultiplier);
+     REGISTER_SETTING(*this, _ResultCleanupBackoffJitter);
+ 
++    REGISTER_SETTING(*this, _LambdaFileNameSuffix)
++        .Validator([] (const TYtflowSettings&, const TString&, const TString& value) {
++            // Limit test suffixes to the length of the default UUID.
++            constexpr size_t MaxSuffixLength = 36;
++            const auto isValidChar = [] (char c) {
++                return IsAsciiAlnum(c) || c == '-' || c == '_';
++            };
++
++            if (value.size() > MaxSuffixLength || !AllOf(value, isValidChar)) {
++                ythrow yexception() << "Expected at most " << MaxSuffixLength
++                    << " ASCII letters, digits, hyphens or underscores";
++            }
++        });
+     REGISTER_SETTING(*this, _DumpPipelineSpecToDirectory);
+ }
+ 
+```
+
+**File**: `yt/yql/providers/ytflow/provider/yql_ytflow_configuration.h` (modified, +2/-0)
+```diff
+@@ -184,6 +184,8 @@ struct TYtflowSettings
+     NCommon::TConfSetting<TDuration, Static> _ResultCleanupBackoffMax;
+     NCommon::TConfSetting<double, Static> _ResultCleanupBackoffMultiplier;
+     NCommon::TConfSetting<double, Static> _ResultCleanupBackoffJitter;
++    // Tests can fix the suffix or set it to an empty string to keep the original file names.
++    NCommon::TConfSetting<TString, Static> _LambdaFileNameSuffix;
+     NCommon::TConfSetting<TString, Static> _DumpPipelineSpecToDirectory;
+ 
+ public:
+```
+
+**File**: `yt/yql/tests/sql/runners/ytflow_interaction.py` (modified, +5/-0)
+```diff
+@@ -225,6 +225,11 @@ def build_extra_gateway_config(yt):
+         Value: "%s"
+     }
+ 
++    DefaultSettings {
++        Name: "_LambdaFileNameSuffix"
++        Value: ""
++    }
++
+     DefaultSettings {
+         Name: "_DumpPipelineSpecToDirectory"
+         Value: "%s"
+```
+
+**File**: `yt/yql/tests/sql/suites/ytflow/computation_pattern_source_map-enabled.cfg` (modified, +1/-0)
+```diff
+@@ -4,5 +4,6 @@ providers ytflow
+ file custom_string_udf.so yql/essentials/udfs/common/string/libstring_udf.so
+ file file.txt file.txt
+ res ../ytflow_logs/pipeline_spec.yson
++gateway_cfg_patch fixed_lambda_file_suffix.conf
+ pragma Ytflow.EnableComputationPatternResources = "true"
+ 
+```
+
+**File**: `yt/yql/tests/sql/suites/ytflow/fixed_lambda_file_suffix.conf` (added, +6/-0)
+```diff
+@@ -0,0 +1,6 @@
++Ytflow {
++    DefaultSettings {
++        Name: "_LambdaFileNameSuffix"
++        Value: "test"
++    }
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1973** (closed): [docs] Update Release Notes (@ytsaurus-actions[bot])
 - **PR #1969** (closed): [docs] Update Release Notes (@ytsaurus-actions[bot])
 - **PR #1967** (closed): [docs] Update Release Notes (@ytsaurus-actions[bot])
 - **PR #1964** (closed): [docs] Update Release Notes (@ytsaurus-actions[bot])
 - **PR #1959** (closed): [docs] Update Release Notes (@ytsaurus-actions[bot])
-- **PR #1953** (closed): [docs] Update Release Notes (@ytsaurus-actions[bot])
-- **PR #1951** (closed): [docs] Update Release Notes (@ytsaurus-actions[bot])
+- **PR #1958** (closed): Document HTTP proxy protocol for user impersonation and update command get_current_user (closes #1720) (@AbhijitK20)
 
 ---
 
@@ -1719,42 +1867,38 @@ commit_hash:702d4e954c45dee89575258312ceb618949f4747
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. endless growth of error tree
+## X. YT-30940: Crash on unhandled exceptions in TFairThrottler::UpdateLimits.
 
 **RULE**:
-When implementing operations in `yt/yt/ytlib/api/native/pick_replica_session.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ytsaurus/ytsaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `yt/yt/core/concurrency/fair_throttler.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ytsaurus/ytsaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fed72340`: endless growth of error tree. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5b7b7429`: YT-30940: Crash on unhandled exceptions in TFairThrottler::UpdateLimits.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `yt/yt/ytlib/api/native/pick_replica_session.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `yt/yt/core/concurrency/fair_throttler.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-        TReplicaSynchronicityList replicas;
-            if (!cluster.empty()) {
-                error.Add("replica_cluster", cluster);
-            }
+    {
+        try {
+            DoUpdateLimits(at);
+        } catch (const std::exception& ex) {
+            // A failed update can leave the leader holding the lock without ever distributing quota again.
+            YT_TLOG_FATAL("Failed to update fair throttler limits")
+                .With("Exception", ex.what());
+        }
+    }
 
-            if (replicas.empty()) {
-                break;
-            }
-
-                banDirective.ReplicaId &&
-                std::ranges::any_of(replicas, [&] (const TReplicaSynchronicity& replica) {
-                    return replica.ReplicaInfo->ReplicaId == banDirective.ReplicaId;
-                }))
+    void DoUpdateLimits(TInstant at)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-            TReplicaSynchronicityList replicas;
-            error.Add("replica_cluster", cluster);
-                banDirective.ReplicaId)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fed72340` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5b7b7429` are properly handled with clean fallback behavior.

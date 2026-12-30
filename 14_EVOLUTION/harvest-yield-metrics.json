@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T16:46:15.975Z",
-  "total_cycles_completed": 21450,
-  "total_learnings_persisted": 21450,
-  "total_rules_promoted": 18003,
+  "last_updated": "2026-12-30T17:12:16.491Z",
+  "total_cycles_completed": 21453,
+  "total_learnings_persisted": 21453,
+  "total_rules_promoted": 18005,
   "history": [
-    {
-      "timestamp": "2026-12-29T21:51:34.589Z",
-      "repository": "webdriverio/webdriverio",
-      "learningId": "learn-github-webdriverio-webdriverio",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-29T21:51:44.016Z",
-      "repository": "crate/crate",
-      "learningId": "learn-github-crate-crate",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-29T22:05:24.323Z",
-      "repository": "DevExpress/testcafe",
-      "learningId": "learn-github-devexpress-testcafe",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-29T22:05:33.897Z",
       "repository": "Ontos-AI/knowhere",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-30T16:46:15.975Z",
       "repository": "DefGuard/defguard",
       "learningId": "learn-github-defguard-defguard",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T17:11:58.691Z",
+      "repository": "nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
+      "learningId": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T17:12:15.361Z",
+      "repository": "ytsaurus/ytsaurus",
+      "learningId": "learn-github-ytsaurus-ytsaurus",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T17:12:16.491Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

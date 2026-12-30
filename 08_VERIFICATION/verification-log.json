@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261228-HHBL",
-    "timestamp": "2026-12-28T05:36:50.673Z",
-    "repository": "ParthJadhav/app-store-screenshots",
-    "learningId": "learn-github-parthjadhav-app-store-screenshots",
-    "contentHash": "1a703c8a26676aa79f3d7818504c85f6af569e689505ca3083d2ecf2f9bf7cd1",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261228-HK3P",
-    "timestamp": "2026-12-28T05:36:54.277Z",
-    "repository": "projectdiscovery/nuclei",
-    "learningId": "learn-github-projectdiscovery-nuclei",
-    "contentHash": "1c48b17fbcce0bd30b5450da68b73b694ccc089d99923fd08740c3b11b30fd20",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261228-HK9U",
-    "timestamp": "2026-12-28T05:36:54.498Z",
-    "repository": "karmada-io/karmada",
-    "learningId": "learn-github-karmada-io-karmada",
-    "contentHash": "f5095398df8a472846d328656dd45f2392e7e50972e705ee13b736fe2e2c91eb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261228-3VNA",
     "timestamp": "2026-12-28T05:54:15.670Z",
     "repository": "nvidia/Qwen3.8-Flash-Next-FP4-Local",
@@ -7490,6 +7445,51 @@
     "repository": "DefGuard/defguard",
     "learningId": "learn-github-defguard-defguard",
     "contentHash": "b71c231ecd9ce90bb163a5a9e9527a0d954ab4c0b7b1a3af3791bf236762a7c5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-74R9",
+    "timestamp": "2026-12-30T17:11:58.677Z",
+    "repository": "nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
+    "learningId": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
+    "contentHash": "909c1e913dcea21b4c0bc4572651030affaa5fb9235384c5aa8f6b8b2281f293",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-7HMA",
+    "timestamp": "2026-12-30T17:12:15.346Z",
+    "repository": "ytsaurus/ytsaurus",
+    "learningId": "learn-github-ytsaurus-ytsaurus",
+    "contentHash": "fd14dbb8afc560501077a5889ccda3eb298985c7d5d7ac7555bd8684b92faa71",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-7IHM",
+    "timestamp": "2026-12-30T17:12:16.474Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "8f47edc24ca2df9ad345c5ba05af0322472345402df0c9f5110de087fe5b2f72",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

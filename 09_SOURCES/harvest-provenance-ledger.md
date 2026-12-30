@@ -22914,3 +22914,6 @@ Every entry in this ledger must capture:
 | `learn-github-gardener-gardener` | `https://github.com/gardener/gardener` | `4b3d3aa8` | Multi-dimensional audit evidence | 2026-12-30T16:46:15.161Z |
 | `learn-github-defguard-defguard` | `https://github.com/DefGuard/defguard` | `544de3be` | Multi-dimensional audit evidence | 2026-12-30T16:46:15.967Z |
 | `learn-dom-h-80e73d8a` | `project://react-hook-form-react-hook-form` | `109a78c5` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-hook-form-react-hook-form-learnings.md` | 2026-12-30T16:47:03.506Z |
+| `learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b` | `https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-30T17:11:58.683Z |
+| `learn-github-ytsaurus-ytsaurus` | `https://github.com/ytsaurus/ytsaurus` | `8e47f2de` | Multi-dimensional audit evidence | 2026-12-30T17:12:15.353Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `fb345cbc` | Multi-dimensional audit evidence | 2026-12-30T17:12:16.482Z |

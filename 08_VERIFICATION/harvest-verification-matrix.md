@@ -22881,3 +22881,6 @@
 | `CYCLE-20261230-A1RN` | `2026-12-30T16:46:15.155Z` | `gardener/gardener` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16648` | Yes (`710e4dff...`) |
 | `CYCLE-20261230-A2E1` | `2026-12-30T16:46:15.961Z` | `DefGuard/defguard` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16649` | Yes (`b71c231e...`) |
 | `CYCLE-2026-12-30-PROJ-EVOLVE` | `2026-12-30T16:47:03.506Z` | `react-hook-form-react-hook-form` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-80E73D8A` [Domain H] | Yes (`7f9e2a79...`) |
+| `CYCLE-20261230-74R9` | `2026-12-30T17:11:58.677Z` | `nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b-learnings.md` | Yes (`909c1e91...`) |
+| `CYCLE-20261230-7HMA` | `2026-12-30T17:12:15.346Z` | `ytsaurus/ytsaurus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16650` | Yes (`fd14dbb8...`) |
+| `CYCLE-20261230-7IHM` | `2026-12-30T17:12:16.474Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16651` | Yes (`8f47edc2...`) |
