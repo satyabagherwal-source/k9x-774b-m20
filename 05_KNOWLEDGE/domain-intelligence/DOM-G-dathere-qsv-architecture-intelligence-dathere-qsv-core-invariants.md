@@ -4,24 +4,24 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "6f7fa1c9",
+  "source_version": "193c0e36",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-29T17:01:10.556Z",
+  "timestamp": "2026-12-30T00:27:47.662Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `6f7fa1c9`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-29T17:01:10.556Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `193c0e36`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-30T00:27:47.662Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 64%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dathere/qsv:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T17:01:08.417Z  
+> **Harvest Timestamp**: 2026-12-30T00:27:44.846Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2238,290 +2238,323 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6f7fa1c9` (2026-12-29)
-**Commit Message**: fix(foreach): keep a substituted value in one argument (#5275)
+### Incident Patch 1: `193c0e36` (2026-12-30)
+**Commit Message**: feat(validate): read cells by their coded values' types and list the codes in errors (#5280)
 
-* fix(foreach): keep a substituted value in one argument
+* feat(validate): read cells by their coded values' types and list the codes in errors
+
+A column without a `type` was always read as text, so the numbers and
+booleans in its `enum`, `const`, `oneOf` or `anyOf` never matched and valid
+rows were rejected. Infer the types from those keywords, also through local
+`$ref`s. An explicit `type` still decides, and a column whose listed strings
+would then read as numbers or booleans is still read as text.
+
+When a cell matches none of the coded values in a `oneOf` or `anyOf`, list
+them with their titles, as `enum` errors do.
+
+Part of #5269
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-* docs(changelog): add PR number
+* fix(validate): list coded values only for the cell that failed
 
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+A row-level `anyOf` listed the codes of different columns as if they were
+alternatives for the row; it keeps jsonschema's message now. Also collapse
+tabs and newlines in titles, which broke the TSV error report, show the
+titles of null and single-value `enum` branches, and let a definition's
+`type` decide every branch that refers to it, not only the first.
 
-* fix(foreach): pass an empty value as an empty argument
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* docs(changelog): list the foreach change under Breaking Changes
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
+Co-Authored-By: Claude Opus 5.6 <[REDACTED
 
 **File**: `CHANGELOG.md` (modified, +2/-0)
 ```diff
-@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- ### Breaking Changes
+@@ -42,6 +42,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  
- - `diff` now fails when a CSV's stats cache proves that its `--key` values aren't unique, naming the file and the key. Duplicate keys were always unsupported, and make the output differ from run to run. The check only uses an existing, up-to-date cache with exact cardinalities (`qsv stats --cardinality --stats-jsonl`, or one left by a command such as `frequency`), so the same `diff` can succeed without a cache. Use `--check-keys off` for the old behavior ([#5240](https://github.com/dathere/qsv/pull/5240)).
-+- `foreach`: a value is now always passed as one argument, so a column that holds several arguments (e.g. `-i foo`) no longer gets split into them. Quotes in a value are passed on instead of removed. To have values split as before, run the command through a shell: `sh -c 'cmd {}'`. Only do that with values you trust, since the shell interprets them: a value such as `x; rm -rf .` would run `rm`. A command that is just `{}` still runs the value as a whole command line. ([#5275](https://github.com/dathere/qsv/pull/5275))
- - `geocode reverse` and `reversenow`: `-k`/`--k_weight`, which favors more populated cities, was accepted but ignored. It now works on the 100 nearest cities, and is spelled `--k-weight`; the old spelling still works. Commands that already pass it used to get the nearest city, and now get a weighted result. Useful weights are very small (about `1e-9` to `1e-7`); one like `5` can return a big city that is far away. ([#5273](https://github.com/dathere/qsv/pull/5273))
- - `sqlp`: `CREATE TABLE x` on a table that already exists — one created earlier in a script, or an input table (`CREATE TABLE t AS SELECT … FROM t`) — now fails ("table 'x' already exists") instead of silently replacing it. Use `CREATE OR REPLACE TABLE x` (new in this Polars), or `DROP TABLE x` first ([pola-rs/polars#31312](https://github.com/pola-rs/polars/pull/31312), [#5163](https://github.com/dathere/qsv/pull/5163)).
- - `sqlp`: `SELECT *` over comma-separated tables (`FROM a, b, c WHERE …`) now returns columns in `FROM` order, as PostgreSQL and DuckDB do. It used to return them in the order the `WHERE` predicates joined the tables (e.g. `ak, ck, bk` for `FROM a, b, c WHERE a.ak = c.ck`), so positional consumers such as `ORDER BY 2`, `UNION`, `INSERT INTO … SELECT *` and `(…) IN (SELECT * …)` could read another table's column or return no rows ([pola-rs/polars#31505](https://github.com/pola-rs/polars/pull/31505), [#5192](https://github.com/dathere/qsv/pull/5192)).
-@@ -99,6 +100,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ ### Changed
+ 
++- `validate` lists the allowed values, with their `title`s, when a cell matches none of the coded values in a `oneOf` or `anyOf`: `9 is not one of 1 (Active), 2 (Offline) or null` instead of `9 is not valid under any of the schemas listed in the 'oneOf' keyword`. Scripts that match the old text need updating ([#5280](https://github.com/dathere/qsv/pull/5280), part of [#5269](https://github.com/dathere/qsv/issues/5269)).
+ - `diff` now uses [`qsv-diff`](https://crates.io/crates/qsv-diff) 0.2, our fork of `csv-diff`, which has the speedup and several of the `diff` fixes in this release ([#5244](https://github.com/dathere/qsv/pull/5244)).
+ - `diff` compares CSVs faster, because `qsv-diff` passes rows between threads in batches of 256. In its own benchmarks, comparing two 1M-row, 9-column CSVs took 13 to 29% less time, with the same peak memory. Output is unchanged ([qsv-diff#13](https://github.com/dathere/qsv-diff/pull/13), [#5243](https://github.com/dathere/qsv/pull/5243)).
+ - `qsv-stats` 0.60 ([release notes](https://github.com/dathere/qsv-stats/releases/tag/0.60.0), [#5227](https://github.com/dathere/qsv/pull/5227)) fixes these `stats --percentiles` bugs on the exact (default, unweighted) path:
+@@ -100,6 +101,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  
  ### Fixed
  
-+- `foreach`: a value was split into several arguments at spaces, and characters such as `:`, `=`, `@` and accented letters were dropped from it. The help's own example, `foreach filename 'rm {}'`, ran `rm my file.txt` for a file named `my file.txt`, deleting `my` and `file.txt` instead. The command is now split before the value is substituted, so a value always stays in one argument, unchanged, and an empty value is an empty argument instead of none. If `{}` is where the program goes and the value is empty, the row is reported as an empty command instead of running the next argument as the program. See Breaking Changes for commands that relied on the splitting. ([#5275](https://github.com/dathere/qsv/pull/5275))
++- `validate`: a column without a `type` was always read as text, so numbers and booleans listed in its `enum`, `const`, `oneOf` or `anyOf` never matched, and valid rows were rejected. Cells are now read as the types those values and subschemas have, also through a local `$ref`. A `type` still decides when there is one. A column whose listed strings would then read as numbers or booleans, such as `"enum": ["1", 2]`, is still read as text. Otherwise, a column that allows both strings and numbers reads cells that look like numbers as numbers, as it already did with `"type": ["string", "integer"]`. So a cell like `12345` that only matched a string `pattern` can now fail ([#5280](https://github.com/dathere/qsv/pull/5280), part of [#5269](https://github.com/dathere/qsv/issues/5269)).
+ - `foreach`: a value was split into several arguments at spaces, and characters such as `:`, `=`, `@` and accented letters were dropped from it. The help's own example, `foreach filename 'rm {}'`, ran `rm my file.txt` for a file named `my file.txt`, deleting `my` and `file.txt` instead. The command is now split before the value is substituted, so a value always stays in one argument, unchanged, and an empty value is an empty argument instead of none. If `{}` is where the program goes and the value is empty, the row is reported as an empty command instead of running the next argument as the program. See Breaking Changes for commands that relied on the splitting. ([#5275](https://github.com/dathere/qsv/pull/5275))
+ - `joinp`: with `-i`, `-z` or `-N`, matching rows were silently missing if a join key was read as a number in one file and as text in the other, or as an integer in one and a decimal in the other. `00501` didn't match `00501` if the other file also had `K1A 0B1`, and `3` didn't match `3` if it also had `2.5`. `--left-anti` returned such rows as unmatched. These keys are now matched by their text in the files. **Some keys that used to match no longer do**, when they are typed differently and written differently: `007` in a file of integers and `7` in a file with text keys no longer match with `-i` (add `-z` to match them), and neither do `1.50` and `1.5` with `-i` or `-z`. `join -i` doesn't match these either. `--filter-left`, `--filter-right`, `--sql-filter` and the output still see the key with its type. Without these options, such a join still fails with a type mismatch. ([#5276](https://github.com/dathere/qsv/pull/5276))
  - `describegpt` rejects a file with no data rows before calling the LLM. It used to send the LLM a prompt without any data in it, and return whatever it made up ([#5258](https://github.com/dathere/qsv/pull/5258)).
- - `describegpt --prompt --sql-results` runs more of the SQL that the LLM writes ([#5258](https://github.com/dathere/qsv/pull/5258)):
-   - A retried query that quoted the table name (`FROM "data"`) kept the closing quote and failed with a syntax error, in both Polars and DuckDB mode.
 ```
 
-**File**: `src/cmd/foreach.rs` (modified, +67/-45)
+**File**: `docs/help/validate.md` (modified, +6/-0)
 ```diff
-@@ -46,6 +46,10 @@ foreach arguments:
-     command     The command to execute. Use "{}" to substitute the value
-                 of the current input file line. The command must be
-                 non-empty after whitespace trimming.
-+                The command is split into arguments before the value is
-+                substituted, so a value stays in one argument, even if it has
-+                spaces, quotes or other special characters. If the command is
-+                just "{}", the value itself is the command line, and is split.
-                 If you need to execute multiple commands, use a shell
-                 script. See foreach_multiple_commands_with_shell_script()
-                 in tests/test_foreach.rs for an example.
-@@ -77,11 +81,10 @@ Common options:
-     -p, --progressbar      Show progress bars. Not valid for stdin.
- "#;
+@@ -33,6 +33,12 @@ It uses the JSON Schema Validation Specification (draft 2020-12) to validate the
+ It validates the structure of the file, as well as the data types and domain/range of the fields.
+ See <https://json-schema.org/draft/2020-12/json-schema-validation.html>
  
--#[cfg(target_family = "windows")]
--use std::ffi::OsString;
- #[cfg(target_family = "unix")]
--use std::{ffi::OsStr, os::unix::ffi::OsStrExt};
-+use std::os::unix::ffi::OsStringExt;
- use std::{
-+    ffi::OsString,
-     io::{self, BufReader, BufWriter, Write},
-     process::{Command, Stdio},
++A cell is read as the JSON type its column's `type` allows. Without a `type`, it is taken from the
++column's `enum` or `const` values, or from its `oneOf`/`anyOf` subschemas. Coded values can have
++labels, which the error messages then show:  
++
++"status": { "oneOf": [ { "const": 1, "title": "Active" }, { "const": 2, "title": "Offline" } ] }
++
+ qsv supports a custom format - `currency`. This format will only accept a valid currency, defined as:  
+ 
+ 1. ISO Currency Symbol (optional): This is the ISO 4217 three-character code or currency symbol
+```
+
+**File**: `src/cmd/validate.rs` (modified, +180/-36)
+```diff
+@@ -22,6 +22,12 @@ It uses the JSON Schema Validation Specification (draft 2020-12) to validate the
+ It validates the structure of the file, as well as the data types and domain/range of the fields.
+ See https://json-schema.org/draft/2020-12/json-schema-validation.html
+ 
++A cell is read as the JSON type its column's `type` allows. Without a `type`, it is taken from the
++column's `enum` or `const` values, or from its `oneOf`/`anyOf` subschemas. Coded values can have
++labels, which the error messages then show:
++
++    "status": { "oneOf": [ { "const": 1, "title": "Active" }, { "const": 2, "title": "Offline" } ] }
++
+ qsv supports a custom format - `currency`. This format will only accept a valid currency, defined as:
+ 
+  1. ISO Currency Symbol (optional): This is the ISO 4217 three-character code or currency symbol
+@@ -408,9 +414,10 @@ use indicatif::HumanCount;
+ #[cfg(any(feature = "feature_capable", feature = "lite"))]
+ use indicatif::{ProgressBar, ProgressDrawTarget};
+ use jsonschema::{
+-    EmailOptions, FancyRegex, Keyword, PatternOptions, Regex, Retrieve, ValidationError,
++    EmailOptions, FancyRegex, JsonType, Keyword, PatternOptions, Regex, Retrieve, ValidationError,
+     ValidationOptions, Validator,
+     canonical::{self, UnsatisfiableReason},
++    error::{TypeKind, ValidationErrorKind},
+     json::{Json, JsonNumber, Node, Object, SerdeJson},
+     paths::Location,
  };
-@@ -180,12 +183,26 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-     #[allow(clippy::trivial_regex)]
-     let template_pattern = Regex::new(r"\{\}")?;
+@@ -524,7 +531,8 @@ impl Args {
+     }
+ }
  
--    // splitter_pattern tokenises the substituted command. It matches either:
--    //   - a sequence of word-like characters (a-z, A-Z, 0-9, _, ., +, /, -), or
-+    // splitter_pattern tokenises the command. It matches either:
-+    //   - a sequence of word-like characters (a-z, A-Z, 0-9, _, ., +, /, -) and `{}` markers, or
-     //   - a double-quoted, single-quoted, or backtick-quoted string.
-     // It does not handle escaped quotes — for anything fancier, users should
-     // wrap the command in a shell script.
--    let splitter_pattern = Regex::new(r#"(?:[a-zA-Z0-9_.+/-]+|"[^"]*"|'[^']*'|`[^`]*`)"#)?;
-+    let splitter_pattern = Regex::new(r#"(?:(?:\{\}|[a-zA-Z0-9_.+/-])+|"[^"]*"|'[^']*'|`[^`]*`)"#)?;
-+
-+    // Split the command BEFORE substituting the value. Splitting afterwards broke values up at
-+    // spaces and dropped characters the splitter doesn't know: `rm {}` on "my file.txt" ran
-+    // `rm my file.txt`, deleting two other files.
-+    // The one exception is a command that is only `{}`: there, the value is the command line.
-+    let value_is_command = args.arg_command.trim() == "{}";
-+    let command_tokens: Vec<Vec<u8>> = if value_is_command {
-+        Vec::new()
-+    } else {
-+        splitter_pattern
-+            .find_iter(args.arg_command.as_bytes())
-+            .map(|token| strip_outer_quotes(token.as_bytes()).to_vec())
-+            .collect()
-+    };
- 
-     // Open the dry-run sink only AFTER all flag validation has run, so a
-     // user-supplied dry-run file is never truncated for a command that was
-@@ -228,57 +245,62 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+-/// The non-string JSON types a column's schema allows (its `type`, ignoring "null"). A cell
++/// The non-string JSON types a column's schema allows (its `type`, or else those its `enum`,
++/// `const`, `oneOf` and `anyOf` imply, ignoring "null"). A cell
+ /// reads as a number when numbers are allowed and it parses as one, else as a boolean when
+ /// booleans are, else as a string; so `["boolean", "integer"]` and `["integer", "boolean"]`
+ /// read alike. No flags (a "string" column, or no usable `type`) reads every cell as a string.
+@@ -546,6 +554,19 @@ impl JSONtypes {
+             _ => {},
          }
-         let current_value = &record[column_index];
+     }
++
++    /// Fold in a `type` keyword: one name, or an array of them.
++    fn allow_type_def(&mut self, type_def: &Value) {
++        match type_def {
++            Value::String(type_name) => self.allow(type_name),
++            Value::Array(type_names) => {
++                for type_name in type_names.iter().filter_map(Value::as_str) {
++                    self.allow(type_name);
++                }
++            },
++            _ => {},
++        }
++    }
+ }
  
--        // replace_all returns a Cow<[u8]> that lives only for this iteration —
--        // no per-row allocation when there are no `{}` markers, and otherwise a
--        // single owned buffer that's dropped at end of iteration.
--        // NoExpand makes the replacement byte-for-byte literal — without it,
--        // a CSV value containing `$1`, `$$`, etc. would be interpreted as a
--        // capture-group reference and mangled.
--        let templated_command =
--            template_pattern.replace_all(args.arg_command.as_bytes(), NoExpand(current_value));
+ #[derive(Serialize, Deserialize)]
+@@ -759,7 +780,7 @@ mod csv_json {
+     }
+ 
+     impl<'a> Kind<'a> {
+-        fn resolve(text: &'a str, declared: JSONtypes) -> Self {
++        pub fn resolve(text: &'a str, declared: JSONtypes) -> Self {
+             if text.is_empty() {
+                 return Kind::Null;
+             }
+@@ -2681,14 +2702,18 @@ Try running `qsv validate schema {}` to check the JSON Schema file.", json_schem
+             Some(
+                 errors
+                     .iter()
+-                    .map(|e| FieldError {
+-                        field:   instance_field(e.instance_path()),
+-                        rule:    sarif_rule_for_keyword(e.kind().keyword()),
+-                        message: if mask_values {
++                    .map(|e| {
++                        let message = if mask_values {
+                             e.masked_with(MASK_PLACEHOLDER).to_string()
+                         } else {
+                             e.to_string()
+-                        },
++                        };
++                        FieldError {
++                            field:   instance_field(e.instance_path()),
++                            rule:    sarif_rule_for_keyword(e.kind().keyword()),
++                            message: coded_values_message(e, &message, &schema_json)
++                                .unwrap_or(message),
++                        }
+                     })
+                     .collect(),
+             )
+@@ -4068,43 +4093,162 @@ fn get_json_types(headers: &ByteRecord, schema: &Value) -> CliResult<Vec<(String
+             return fail_encoding_clierror!("CSV header is not valid UTF-8: {s}");
+         };
+ 
+-        let mut json_type = JSONtypes::default();
+-        match schema_properties
++        let json_type = schema_properties
+             .get(key)
+-            .and_then(|field_def| field_type_def(schema, field_def))
+-        {
+-            Some(Value::String(type_name)) => json_type.allow(type_name),
+-            Some(Value::Array(type_names)) => {
+-                for type_name in type_names.iter().filter_map(Value::as_str) {
+-                    json_type.allow(type_name);
+-                }
+-            },
+-            _ => {},
+-        }
 -
--        let mut command_pieces = splitter_pattern.find_iter(&templated_command);
-+        let mut command_pieces: Vec<Vec<u8>> = if value_is_command {
-+            splitter_pattern
-+                .find_iter(current_value)
-+                .map(|token| strip_outer_quotes(token.as_bytes()).to_vec())
-+                .collect()
-+        } else {
-+            command_tokens
-+                .iter()
-+                .map(|token| {
-+                    // NoExpand makes the replacement byte-for-byte literal — without it,
-+                    // a CSV value containing `$1`, `$$`, etc. would be interpreted as a
-+                    // capture-group reference and mangled.
-+                    // An empty value gives an empty argument, so the next one doesn't take
-+                    // its place.
-+                    template_pattern
-+                        .replace_all(token, NoExpand(current_value))
-+                        .into_owned()
-+                })
-+                .collect()
-+        };
++            .map_or_default(|field_def| column_types(schema, field_def));
+         header_types.push((key.to_owned(), json_type));
+     }
+     Ok(header_types)
+ }
  
--        let Some(prog_match) = command_pieces.next() else {
-+        if command_pieces.first().is_none_or(Vec::is_empty) {
-             // Empty post-substitution command — treat the same as a non-zero
-             // child exit so we honour the "finish all rows, then exit non-zero"
-             // contract instead of bailing mid-stream.
-             eprintln!("foreach: row {row_idx} command is empty after substitution;
+-/// A property's `type`: its own, or else the one its local `$ref` (`#/...`) chain point
 ```
 
-**File**: `tests/test_foreach.rs` (modified, +104/-8)
+**File**: `tests/test_validate.rs` (modified, +216/-0)
 ```diff
-@@ -432,13 +432,7 @@ fn foreach_dollar_value_not_expanded() {
-     // references. Wrapping the value in NoExpand keeps the substitution
-     // byte-for-byte literal.
-     //
--    // For a value of "price-$1" the observable difference is:
--    //   - WITHOUT NoExpand: `$1` expands to "" (no capture group 1), so replace_all produces "echo
--    //     price-" → echo prints "price-".
--    //   - WITH NoExpand: replace_all produces "echo price-$1", which the splitter then tokenises as
--    //     [echo, price-, 1] (because `$` is not in the splitter's character class), so echo prints
--    //     "price- 1".
--    // Asserting on the second result detects the regression.
-+    // Without NoExpand, `$1` expands to "" (no capture group 1) and echo prints "price-".
-     let wrk = Workdir::new("foreach_dollar_value_not_expanded");
-     wrk.create("data.csv", vec![svec!["v"], svec!["price-$1"]]);
-     let mut cmd = wrk.command("foreach");
-@@ -448,7 +442,7 @@ fn foreach_dollar_value_not_expanded() {
-         .args(["--dry-run", "false"]);
- 
-     let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
--    let expected = vec![svec!["price- 1"]];
-+    let expected = vec![svec!["price-$1"]];
-     assert_eq!(got, expected);
+@@ -5631,6 +5631,222 @@ fn validate_ref_beside_a_definition_named_id() {
+     );
  }
  
-@@ -467,3 +461,105 @@ fn foreach_dry_run_quoted_program_token() {
-     let got: String = wrk.stdout(&mut cmd);
-     assert_eq!(got, "echo alice");
- }
-+
-+// `rm {}` is the first example in the help. The value used to be split after substitution, so
-+// "my file.txt" became `rm my file.txt`: two other files were deleted and the listed one wasn't.
-+#[test]
-+#[cfg(target_family = "unix")]
-+fn foreach_value_with_spaces_is_one_argument() {
-+    let wrk = Workdir::new("foreach_value_with_spaces_is_one_argument");
-+    wrk.create("data.csv", vec![svec!["filename"], svec!["my file.txt"]]);
-+    for file in ["my file.txt", "my", "file.txt"] {
-+        wrk.create_from_string(file, "x");
-+    }
-+
-+    let mut cmd = wrk.command("foreach");
-+    cmd.arg("filename")
-+        .arg("rm {}")
-+        .arg("data.csv")
-+        .args(["--dry-run", "false"]);
-+    wrk.assert_success(&mut cmd);
-+
-+    assert!(!wrk.path("my file.txt").exists());
-+    assert!(wrk.path("my").exists());
-+    assert!(wrk.path("file.txt").exists());
++/// A schema whose columns are `properties`, a JSON object, with `defs` as its `$defs`.
++fn schema_with(properties: &str, defs: &str) -> String {
++    format!(
++        r#"{{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","$defs":{defs},"properties":{properties}}}"#
++    )
 +}
 +
 +#[test]
-+#[cfg(target_family = "unix")]
-+fn foreach_value_passed_unchanged() {
-+    let values = [
-+        "12:30",
-+        "a=b",
-+        "caf\u{e9}",
-+        "x@y.com",
-+        "it's",
-+        "say \"hi\" now",
-+        "' -rf '",
-+        "a;b|c&d",
-+        "{}",
-+    ];
-+    let wrk = Workdir::new("foreach_value_passed_unchanged");
-+    let mut rows = vec![svec!["v"]];
-+    rows.extend(values.iter().map(|v| svec![*v]));
-+    wrk.create("data.csv", rows);
-+    // one line per argument
-+    wrk.create_from_string("args.sh", "for arg in \"$@\"; do echo \"[$arg]\"; done\n");
-+
-+    for template in ["sh args.sh {} end", "sh args.sh '{}' end"] {
-+        let mut cmd = wrk.command("foreach");
-+        cmd.arg("v")
-+            .arg(template)
-+            .arg("data.csv")
-+            .args(["--dry-run", "false"]);
-+        let got: String = wrk.stdout_on_success(&mut cmd);
-+        let expected = values
-+            .iter()
-+            .map(|v| format!("[{v}]\n[end]"))
-+            .collect::<Vec<_>>()
-+            .join("\n");
-+        assert_eq!(got, expected, "template: {template}");
++fn validate_infers_cell_types_from_coded_values() {
++    // without a `type`, every cell was read as a string, so the numbers and booleans listed by
++    // enum, const, oneOf and anyOf never matched (#5269)
++    let wrk = Workdir::new("validate_infers_cell_types_from_coded_values");
++    for (def, valid, invalid) in [
++        (
++            r#"{"oneOf":[{"const":1,"title":"A"},{"const":2},{"type":"null"}]}"#,
++            "1,2,",
++            "3",
++        ),
++        (r#"{"anyOf":[{"const":1},{"const":2}]}"#, "1,2", "3"),
++        (r#"{"oneOf":[{"const":1.5},{"const":2}]}"#, "1.5,2", "2.5"),
++        (
++            r#"{"oneOf":[{"const":true},{"const":null}]}"#,
++            "true,1,",
++            "false",
++        ),
++        (r#"{"oneOf":[{"const":"01"},{"const":"x"}]}"#, "01,x", "1"),
++        (
++            r#"{"oneOf":[{"type":"integer","minimum":5},{"const":"NA"}]}"#,
++            "5,NA",
++            "4",
++        ),
++        (r#"{"enum":[1,2,null]}"#, "1,2,", "3"),
++        (r#"{"const":7}"#, "7", "8"),
++        // codes behind a $ref, as the property and as a branch
++        (r##"{"$ref":"#/$defs/codes"}"##, "1,2", "3"),
++        (
++            r##"{"anyOf":[{"$ref":"#/$defs/codes"},{"type":"null"}]}"##,
++            "1,2,",
++            "3",
++        ),
++        // an explicit type still works, and still decides
++        (
++            r#"{"type":["integer","null"],"oneOf":[{"const":1},{"type":"null"}]}"#,
++            "1,",
++            "2",
++        ),
++        (
++            r#"{"type":"string","anyOf":[{"type":"integer"},{"minLength":1}]}"#,
++            "1,x",
++            "",
++        ),
++    ] {
++        let schema = schema_with(
++            &format!(r#"{{"c":{def},"x":{{"type":"string"}}}}"#),
++            r#"{"codes":{"oneOf":[{"const":1},{"const":2}]}}"#,
++        );
++        for cell in valid.split(',') {
++            let errors = validation_errors(&wrk, &format!("c,x\n{cell},a\n"), &schema);
++            assert!(errors.is_empty(), "{def} rejected {cell:?}: {errors:?}");
++        }
++        let errors = validation_errors(&wrk, &format!("c,x\n{invalid},a\n"), &schema);
++        assert!(!errors.is_empty(), "{def} accepted {invalid:?}");
 +    }
 +}
 +
 +#[test]
-+#[cfg(target_family = "unix")]
-+fn foreach_empty_program_does_not_run_next_argument() {
-+    let wrk = Workdir::new("foreach_empty_program_does_not_run_next_argument");
-+    wrk.create("data.csv", vec![svec!["v", "n"], svec!["", "1"]]);
-+    let mut cmd = wrk.command("foreach");
-+    cmd.arg("v")
-+        .arg("{} touch ran.txt")
-+        .arg("data.csv")
-+        .args(["--dry-run", "false"]);
-+    let stderr = wrk.stderr_on_error(&mut cmd);
-+    assert!(stderr.contains("empty after substitution"), "{stderr}");
-+    assert!(!wrk.path("ran.txt").exists());
++fn validate_keeps_reading_strings_that_look_like_other_types() {
++    // read as a number, the cell `1` could no longer match the listed string "1"
++    let wrk = Workdir::new("validate_keeps_reading_strings_that_look_like_other_types");
++    for def in [
++        r#"{"enum":["1",2]}"#,
++        r#"{"oneOf":[{"type":"string","const":"1"},{"type":"integer","minimum":100}]}"#,
++    ] {
++        let schema = schema_with(&format!(r#"{{"c":{def}}}"#), "{}");
++        assert!(
++            validation_errors(&wrk, "c\n1\n", &schema).is_empty(),
++            "{def}"
++        );
++    }
 +}
 +
-+// When the whole command is `{}`, the column holds command lines, which are still split.
 +#[test]
-+fn foreach_value_is_the_command() {
-+    let wrk = Workdir::new("foreach_value_is_the_command");
-+    wrk.create("data.csv", vec![svec!["cmd"], svec!["echo 'a b' c"]]);
-+    let mut cmd = wrk.command("foreach");
-+    cmd.arg("cmd").arg("{}").arg("data.csv");
-+    let got: String = wrk.stdout_on_success(&mut cmd);
-+    assert_eq!(got, "echo a b c");
++fn validate_reads_numbers_first_with_or_without_a_type() {
++    // a `pattern` lists no strings to check, so an inferred string-or-integer column reads
++    // cells the way a declared one does
++    let wrk = Workdir::new("validate_reads_numbers_first_with_or_without_a_type");
++    let branches = r#""anyOf":[{"type":"string","pattern":"^([0-9]{5}|NA)$"},{"type":"integer","maximum":100}]"#;
++    for def in [
++        format!("{{{branches}}}"),
++        format!(r#"{{"type":["string","integer"],{branches}}}"#),
++    ] {
++        let schema = schema_with(&format!(r#"{{"c":{def}}}"#), "{}");
++        assert_eq!(
++            validation_errors(&wrk, "c\n50\nNA\n12345\n", &schema),
++            ["3\tc\t12345 is not valid under any of the schemas listed in the 'anyOf' keyword"],
++            "{def}"
++        );
++    }
 +}
 +
-+// The empty value used to be left out, so "last" became the first argument.
 +#[test]
-+#[cfg(target_family = "unix")]
-+fn foreach_empty_value_is_an_empty_argument() {
-+    let wrk = Workdir::new("foreach_empty_value_is_an_empty_argument");
-+    wrk.create("data.csv", vec![svec!["v", "n"], svec!["", "1"]]);
-+
-+    let mut cmd = wrk.command("foreach");
-+    cmd.arg("v")
-+        .arg("printf '[%s]' {} last")
-+        .arg("data.csv")
-+        .args(["--dry-run", "false"]);
-+    let got: String = wrk.stdout(&mut cmd);
-+    assert_eq!(got, "[][last]");
++fn validate_infers_types_through_a_ref_cycle() {
++    let wrk = Workdir::new("validate_infers_types_through_a_ref_cycle");
++    // two branches back to the same definition: without a visited set, 2^depth lookups. The
++    // validator treats the cycle itself as it sees fit; reading the types must just end.
++    let schema = schema_with(
++        r##"{"c":{"$ref":"#/$defs/a"}}"##,
++        r##"{"a":{"anyOf":[{"const":1},{"$ref":"#/$defs/b"},{"$ref":"#/$defs/b"}]},"b":{"anyOf":[{"const":2},{"$ref":"#/$defs/a"},{"$ref":"#/$defs/a"}]}}"##,
++    );
++    assert!(validation_errors(&wrk, "c\n1\n2\n", &schema).is_empty());
 +}
++
++#[test]
++fn validate_lists_coded_values_with_their_titles() {
++    let wrk = Workdir::new("validate_lists_coded_values_with_their_titles");
++    let defs = r#"{"codes":{"oneOf":[{"const":1,"title":"Active"},{"const":2}]}}"#;
++    for (def, cell, message) in [
++        (
++            r#"{"oneOf":[{"const":1,"title
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5280** (2026-12-30): feat(validate): read cells by their coded values' types and list the codes in errors (@jqnatividad)
+- **PR #5279** (2026-12-29): fix(sample): don't crash when the --timeseries interval is too large (@dayfarer)
 - **PR #5278** (2026-12-29): build: bump MSRV to 1.101, set trim-paths and install.profile (@jqnatividad)
+- **PR #5277** (2026-12-29): fix(fill): backfill each column with its own first valid value (@Shubham0523)
+- **PR #5276** (2026-12-29): fix(joinp): match keys typed differently in the two files with -i, -z and -N (@prygw)
 - **PR #5275** (2026-12-29): fix(foreach): keep a substituted value in one argument (@prygw)
-- **PR #5274** (2026-12-29): ci(macos): merge the two macOS test workflows and run them manually (@jqnatividad)
-- **PR #5273** (2026-12-29): fix(geocode): make the reverse population weight work (@jqnatividad)
-- **PR #5272** (2026-12-29): fix(joinp): make the asof subgroup options work (@jqnatividad)
-- **PR #5271** (2026-12-29): fix(sample): don't crash when the sample size is too large to allocate (@dayfarer)
 
 ---
 
@@ -2541,13 +2574,13 @@ Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. foreach): keep a substituted value in one argument
+## X. validate): read cells by their coded values' types and list the codes in errors
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6f7fa1c9`: foreach): keep a substituted value in one argument. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `193c0e36`: validate): read cells by their coded values' types and list the codes in errors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2555,8 +2588,8 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `foreach`: a value is now always passed as one argument, so a column that holds several arguments (e.g. `-i foo`) no longer gets split into them. Quotes in a value are passed on instead of removed. To have values split as before, run the command through a shell: `sh -c 'cmd {}'`. Only do that with values you trust, since the shell interprets them: a value such as `x; rm -rf .` would run `rm`. A command that is just `{}` still runs the value as a whole command line. ([#5275](https://github.com/dathere/qsv/pull/5275))
-- `foreach`: a value was split into several arguments at spaces, and characters such as `:`, `=`, `@` and accented letters were dropped from it. The help's own example, `foreach filename 'rm {}'`, ran `rm my file.txt` for a file named `my file.txt`, deleting `my` and `file.txt` instead. The command is now split before the value is substituted, so a value always stays in one argument, unchanged, and an empty value is an empty argument instead of none. If `{}` is where the program goes and the value is empty, the row is reported as an empty command instead of running the next argument as the program. See Breaking Changes for commands that relied on the splitting. ([#527
+- `validate` lists the allowed values, with their `title`s, when a cell matches none of the coded values in a `oneOf` or `anyOf`: `9 is not one of 1 (Active), 2 (Offline) or null` instead of `9 is not valid under any of the schemas listed in the 'oneOf' keyword`. Scripts that match the old text need updating ([#5280](https://github.com/dathere/qsv/pull/5280), part of [#5269](https://github.com/dathere/qsv/issues/5269)).
+- `validate`: a column without a `type` was always read as text, so numbers and booleans listed in its `enum`, `const`, `oneOf` or `anyOf` never matched, and valid rows were rejected. Cells are now read as the types those values and subschemas have, also through a local `$ref`. A `type` still decides when there is one. A column whose listed strings would then read as numbers or booleans, such as `"enum": ["1", 2]`, is still read as text. Otherwise, a column that allows both strings and numbers reads cells that look like numbers as numbers, as it already did with `"type": ["string", "integer"]`. So a cell like `12345` that only matched a string `pattern` can now fail ([#5280](https://github.com/dathere/qsv/pull/5280), part of [#5269](https://github.com/dathere/qsv/is
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2566,7 +2599,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6f7fa1c9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `193c0e36` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

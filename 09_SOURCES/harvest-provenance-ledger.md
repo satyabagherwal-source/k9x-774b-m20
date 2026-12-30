@@ -22729,3 +22729,5 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `6f49b529` | Multi-dimensional audit evidence | 2026-12-29T23:59:34.877Z |
 | `learn-dom-d-ddba0475` | `project://faker-js-faker` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/faker-js-faker-learnings.md` | 2026-12-30T00:00:13.077Z |
 | `learn-github-rmax-scrapy-redis` | `https://github.com/rmax/scrapy-redis` | `5a1af5a4` | Multi-dimensional audit evidence | 2026-12-30T00:12:29.195Z |
+| `learn-github-vasu-devs-justhireme` | `https://github.com/vasu-devs/JustHireMe` | `229b890e` | Multi-dimensional audit evidence | 2026-12-30T00:27:45.154Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `193c0e36` | Multi-dimensional audit evidence | 2026-12-30T00:27:47.146Z |

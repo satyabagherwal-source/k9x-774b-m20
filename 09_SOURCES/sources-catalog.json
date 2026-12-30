@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "2b74db6f",
+    "sourceVersion": "193c0e36",
     "license": "NOASSERTION",
-    "contentHash": "c5a48a232d3bae8642f75d5d2d598f8579801985ba39377d8c882a585131a324",
-    "lastHarvestedAt": "2026-12-29T20:25:39.583Z",
+    "contentHash": "16991979a2671460e49e90f48a3ce250f78d4bc638654503bf6dbc1112329d70",
+    "lastHarvestedAt": "2026-12-30T00:27:47.146Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -2933,10 +2933,10 @@
     "repository": "vasu-devs/JustHireMe",
     "platform": "github",
     "sourceUrl": "https://github.com/vasu-devs/JustHireMe",
-    "sourceVersion": "64280a98",
+    "sourceVersion": "229b890e",
     "license": "AGPL-3.0",
-    "contentHash": "15e25320c2e7c887ed8141c1e51f8f20b136390d18c248979c51f9de65a5f92e",
-    "lastHarvestedAt": "2026-12-28T13:36:45.163Z",
+    "contentHash": "529dbabb7d96faa00b4329bfead077e50aa0547b08ca83577c6cd60a1061ca55",
+    "lastHarvestedAt": "2026-12-30T00:27:45.154Z",
     "learningId": "learn-github-vasu-devs-justhireme"
   },
   "hunvreus-basecoat": {

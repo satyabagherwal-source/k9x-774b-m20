@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `2b74db6f`  
+> **Source Version**: `193c0e36`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T20:25:37.730Z  
+> **Timestamp**: 2026-12-30T00:27:44.852Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T20:25:37.723Z  
+> **Harvest Timestamp**: 2026-12-30T00:27:44.846Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2224,800 +2224,323 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2b74db6f` (2026-12-29)
-**Commit Message**: fix(sample): don't crash when the --timeseries interval is too large (#5279)
+### Incident Patch 1: `193c0e36` (2026-12-30)
+**Commit Message**: feat(validate): read cells by their coded values' types and list the codes in errors (#5280)
 
-* fix(sample): don't crash when the --timeseries interval is too large
+* feat(validate): read cells by their coded values' types and list the codes in errors
 
-An interval larger than a TimeDelta can hold, such as a sample size of 1e30,
-panicked. Very large month and year intervals could also overflow when
-converted to days, which release builds turned into a short interval. Use
-checked conversions and return a usage error instead.
+A column without a `type` was always read as text, so the numbers and
+booleans in its `enum`, `const`, `oneOf` or `anyOf` never matched and valid
+rows were rejected. Infer the types from those keywords, also through local
+`$ref`s. An explicit `type` still decides, and a column whose listed strings
+would then read as numbers or booleans is still read as text.
 
-* docs: add the PR number to the CHANGELOG entry
+When a cell matches none of the coded values in a `oneOf` or `anyOf`, list
+them with their titles, as `enum` errors do.
 
-* test(sample): check the exit status and stderr of one run
-
-* fix(sample): don't crash on a --ts-interval with a multibyte unit
-
-`--ts-interval 5é` panicked because the unit was assumed to be one byte
-long. It is now the usual "Invalid time interval unit" usage error.
-
-Also correct a comment in the too-large interval test: the last two
-intervals are the ones that overflow an i64.
+Part of #5269
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
----------
+* fix(validate): list coded values only for the cell that failed
 
-Co-authored-by: dayfarer <[REDACTED_EMAIL]>
-Co-authored-by: Joel Natividad <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
+A row-level `anyOf` listed the codes of different columns as if they were
+alternatives for the row; it keeps jsonschema's message now. Also collapse
+tabs and newlines in titles, which broke the TSV error report, show the
+titles of null and single-value `enum` branches, and let a definition's
+`type` decide every branch that refers to it, not only the first.
 
-**File**: `CHANGELOG.md` (modified, +1/-0)
+Co-Authored-By: Claude Opus 5.6 <[REDACTED
+
+**File**: `CHANGELOG.md` (modified, +2/-0)
 ```diff
-@@ -115,6 +115,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - `searchset --json` reports the real `total_matches` without `--flag`. It was always `0` unless `--flag` was also given. With an index, `--flag` and `--invert-match` together also reported `0`, and now give the same count as without an index ([#5257](https://github.com/dathere/qsv/pull/5257)).
- - `search` and `searchset` on an indexed CSV with no data rows give the same output and exit code as without an index. They used to write nothing, not even the header row or the `--json` output, and return exit code 0 instead of 1 for no match ([#5259](https://github.com/dathere/qsv/pull/5259)).
- - `sample` no longer crashes when the sample size is too large to allocate memory for, such as `1e30`, and returns all the rows instead. This affected `--stratified`, `--varopt`, `--mergeable-reservoir`, and the default method without an index ([#5271](https://github.com/dathere/qsv/pull/5271)).
-+- `sample --timeseries` with an interval too large to represent, such as a sample size of `1e30`, is now a usage error instead of a crash. In release builds, some very large month and year intervals overflowed to a short one instead and gave the wrong rows: `--ts-interval 614891469123651721m` was read as 14 days. An interval ending in a non-ASCII character, such as `5é`, is also an error instead of a crash ([#5279](https://github.com/dathere/qsv/pull/5279)).
- - `sample` on an indexed CSV returns all the rows when the sample size is larger than the number of rows, as it does without an index. It used to fail with "Sample size cannot be larger than population size", after writing only the header row ([#5264](https://github.com/dathere/qsv/pull/5264)).
- - `sample` with a fractional sample size returns the same number of rows with and without an index. With an index, the size was truncated instead of rounded, so `sample 0.5` on 5 rows gave 2 rows instead of 3, and `sample 0.29` on 100 rows gave 28 instead of 29. Seeded fractional samples of an indexed CSV change where the two differ ([#5265](https://github.com/dathere/qsv/pull/5265)).
- - `sample --systematic random` starts at a random record within the first interval. It used to start at either the first record or the one right after the first interval, so with an interval of 10, only records 1, 11, 21 and so on could ever be selected. Seeded `--systematic random` samples change; `--systematic first` is not affected ([#5267](https://github.com/dathere/qsv/pull/5267)).
-```
-
-**File**: `src/cmd/sample.rs` (modified, +14/-7)
-```diff
-@@ -619,7 +619,9 @@ fn parse_time_interval(interval_str: &str) -> CliResult<Duration> {
-         );
-     }
+@@ -42,6 +42,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  
--    let (num_str, unit) = s.split_at(s.len() - 1);
-+    // the unit is the last character, which may be more than one byte long
-+    let unit_len = s.chars().next_back().map_or(0, char::len_utf8);
-+    let (num_str, unit) = s.split_at(s.len() - unit_len);
-     let num: i64 = num_str.parse().map_err(|_| {
-         format!(
-             "Invalid time interval number: {num_str}. Expected format: <number><unit> (e.g., 1h, \
-@@ -632,11 +634,13 @@ fn parse_time_interval(interval_str: &str) -> CliResult<Duration> {
-     }
+ ### Changed
  
-     let duration = match unit {
--        "h" => Duration::hours(num),
--        "d" => Duration::days(num),
--        "w" => Duration::weeks(num),
--        "m" => Duration::days(num * 30), // Approximate month as 30 days
--        "y" => Duration::days(num * 365), // Approximate year as 365 days
-+        "h" => Duration::try_hours(num),
-+        "d" => Duration::try_days(num),
-+        "w" => Duration::try_weeks(num),
-+        // Approximate month as 30 days
-+        "m" => num.checked_mul(30).and_then(Duration::try_days),
-+        // Approximate year as 365 days
-+        "y" => num.checked_mul(365).and_then(Duration::try_days),
-         _ => {
-             return fail_incorrectusage_clierror!(
-                 "Invalid time interval unit: {unit}. Supported units: h (hour), d (day), w \
-@@ -645,7 +649,10 @@ fn parse_time_interval(interval_str: &str) -> CliResult<Duration> {
-         },
-     };
++- `validate` lists the allowed values, with their `title`s, when a cell matches none of the coded values in a `oneOf` or `anyOf`: `9 is not one of 1 (Active), 2 (Offline) or null` instead of `9 is not valid under any of the schemas listed in the 'oneOf' keyword`. Scripts that match the old text need updating ([#5280](https://github.com/dathere/qsv/pull/5280), part of [#5269](https://github.com/dathere/qsv/issues/5269)).
+ - `diff` now uses [`qsv-diff`](https://crates.io/crates/qsv-diff) 0.2, our fork of `csv-diff`, which has the speedup and several of the `diff` fixes in this release ([#5244](https://github.com/dathere/qsv/pull/5244)).
+ - `diff` compares CSVs faster, because `qsv-diff` passes rows between threads in batches of 256. In its own benchmarks, comparing two 1M-row, 9-column CSVs took 13 to 29% less time, with the same peak memory. Output is unchanged ([qsv-diff#13](https://github.com/dathere/qsv-diff/pull/13), [#5243](https://github.com/dathere/qsv/pull/5243)).
+ - `qsv-stats` 0.60 ([release notes](https://github.com/dathere/qsv-stats/releases/tag/0.60.0), [#5227](https://github.com/dathere/qsv/pull/5227)) fixes these `stats --percentiles` bugs on the exact (default, unweighted) path:
+@@ -100,6 +101,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  
--    Ok(duration)
-+    duration.map_or_else(
-+        || fail_incorrectusage_clierror!("Time interval is too large"),
-+        Ok,
-+    )
- }
- 
- fn parse_timestamp(
-```
-
-**File**: `tests/test_sample.rs` (modified, +91/-0)
-```diff
-@@ -1748,6 +1748,97 @@ fn sample_timeseries_invalid_interval() {
-     wrk.assert_err(&mut cmd);
- }
- 
-+#[test]
-+fn sample_timeseries_interval_multibyte_unit() {
-+    let wrk = Workdir::new("sample_timeseries_interval_multibyte_unit");
-+    wrk.create(
-+        "in.csv",
-+        vec![
-+            svec!["timestamp", "value"],
-+            svec!["2024-01-01T00:00:00Z", "10"],
-+        ],
-+    );
-+
-+    for (interval, expected) in [
-+        ("5é", "Invalid time interval unit: é"),
-+        ("5日", "Invalid time interval unit: 日"),
-+        ("é", "Invalid time interval number"),
-+    ] {
-+        let mut cmd = wrk.command("sample");
-+        cmd.args(["--timeseries", "timestamp"])
-+            .args(["--ts-interval", interval])
-+            .arg("1")
-+            .arg("in.csv");
-+        let got_err = wrk.stderr_on_error(&mut cmd);
-+        assert!(got_err.contains(expected), "{interval}: {got_err}");
-+    }
-+}
-+
-+#[test]
-+fn sample_timeseries_interval_too_large() {
-+    let wrk = Workdir::new("sample_timeseries_interval_too_large");
-+    wrk.create(
-+        "in.csv",
-+        vec![
-+            svec!["timestamp", "value"],
-+            svec!["2024-01-01T00:00:00Z", "10"],
-+            svec!["2025-01-01T00:00:00Z", "20"],
-+        ],
-+    );
-+
-+    // <sample-size> is treated as hours
-+    let mut cmd = wrk.command("sample");
-+    cmd.args(["--timeseries", "timestamp"])
-+        .arg("1e30")
-+        .arg("in.csv");
-+    let got_err = wrk.stderr_on_error(&mut cmd);
-+    assert!(got_err.contains("Time interval is too large"), "{got_err}");
-+
-+    // the last two overflow an i64 when converted to days,
-+    // the others are just over the largest interval
-+    for interval in [
-+        "2562047788016h",
-+        "106751991168d",
-+        "15250284453w",
-+        "3558399706m",
-+        "292471209y",
-+        "614891469123651721m",
-+        "50539024859478224y",
-+    ] {
-+        let mut cmd = wrk.command("sample");
-+        cmd.args(["--timeseries", "timestamp"])
-+            .args(["--ts-interval", interval])
-+            .arg("1")
-+            .arg("in.csv");
-+        let got_err = wrk.stderr_on_error(&mut cmd);
-+        assert!(
-+            got_err.contains("Time interval is too large"),
-+            "{interval}: {got_err}"
-+        );
-+    }
-+
-+    // the largest intervals work, and all the records are in the first one
-+    for interval in [
-+        "2562047788015h",
-+        "106751991167d",
-+        "15250284452w",
-+        "3558399705m",
-+        "292471208y",
-+    ] {
-+        let mut cmd = wrk.command("sample");
-+        cmd.args(["--timeseries", "timestamp"])
-+            .args(["--ts-interval", interval])
-+            .arg("1")
-+            .arg("in.csv");
-+        let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
-+        let expected = vec![
-+            svec!["timestamp", "value"],
-+            svec!["2024-01-01T00:00:00Z", "10"],
-+        ];
-+        assert_eq!(got, expected, "{interval}");
-+    }
-+}
-+
- #[test]
- fn sample_timeseries_adaptive_business_hours() {
-     let wrk = Workdir::new("sample_timeseries_adaptive_business_hours");
-```
-
----
-
-### Incident Patch 2: `c4ca185d` (2026-12-29)
-**Commit Message**: fix(joinp): match keys typed differently in the two files with -i, -z and -N (#5276)
-
-* fix(joinp): match keys typed differently in the two files with -i, -z and -N
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* docs(changelog): add PR number
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* fix(joinp): keep the key types for filters and output
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* fix(joinp): don't panic if a key column is listed twice
-
-Also note in the changelog which keys no longer match.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -101,6 +101,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  ### Fixed
  
++- `validate`: a column without a `type` was always read as text, so numbers and booleans listed in its `enum`, `const`, `oneOf` or `anyOf` never matched, and valid rows were rejected. Cells are now read as the types those values and subschemas have, also through a local `$ref`. A `type` still decides when there is one. A column whose listed strings would then read as numbers or booleans, such as `"enum": ["1", 2]`, is still read as text. Otherwise, a column that allows both strings and numbers reads cells that look like numbers as numbers, as it already did with `"type": ["string", "integer"]`. So a cell like `12345` that only matched a string `pattern` can now fail ([#5280](https://github.com/dathere/qsv/pull/5280), part of [#5269](https://github.com/dathere/qsv/issues/5269)).
  - `foreach`: a value was split into several arguments at spaces, and characters such as `:`, `=`, `@` and accented letters were dropped from it. The help's own example, `foreach filename 'rm {}'`, ran `rm my file.txt` for a file named `my file.txt`, deleting `my` and `file.txt` instead. The command is now split before the value is substituted, so a value always stays in one argument, unchanged, and an empty value is an empty argument instead of none. If `{}` is where the program goes and the value is empty, the row is reported as an empty command instead of running the next argument as the program. See Breaking Changes for commands that relied on the splitting. ([#5275](https://github.com/dathere/qsv/pull/5275))
-+- `joinp`: with `-i`, `-z` or `-N`, matching rows were silently missing if a join key was read as a number in one file and as text in the other, or as an integer in one and a decimal in the other. `00501` didn't match `00501` if the other file also had `K1A 0B1`, and `3` didn't match `3` if it also had `2.5`. `--left-anti` returned such rows as unmatched. These keys are now matched by their text in the files. **Some keys that used to match no longer do**, when they are typed differently and written differently: `007` in a file of integers and `7` in a file with text keys no longer match with `-i` (add `-z` to match them), and neither do `1.50` and `1.5` with `-i` or `-z`. `join -i` doesn't match these either. `--filter-left`, `--filter-right`, `--sql-filter` and the output still see the key with its type. Without these options, such a join still fails with a type mismatch. ([#5276](https://github.com/dathere/qsv/pull/5276))
+ - `joinp`: with `-i`, `-z` or `-N`, matching rows were silently missing if a join key was read as a number in one file and as text in the other, or as an integer in one and a decimal in the other. `00501` didn't match `00501` if the other file also had `K1A 0B1`, and `3` didn't match `3` if it also had `2.5`. `--left-anti` returned such rows as unmatched. These keys are now matched by their text in the files. **Some keys that used to match no longer do**, when they are typed differently and written differently: `007` in a file of integers and `7` in a file with text keys no longer match with `-i` (add `-z` to match them), and neither do `1.50` and `1.5` with `-i` or `-z`. `join -i` doesn't match these either. `--filter-left`, `--filter-right`, `--sql-filter` and the output still see the key with its type. Without these options, such a join still fails with a type mismatch. ([#5276](https://github.com/dathere/qsv/pull/5276))
  - `describegpt` rejects a file with no data rows before calling the LLM. It used to send the LLM a prompt without any data in it, and return whatever it made up ([#5258](https://github.com/dathere/qsv/pull/5258)).
- - `describegpt --prompt --sql-results` runs more of the SQL that the LLM writes ([#5258](https://github.com/dathere/qsv/pull/5258)):
-   - A retried query that quoted the table name (`FROM "data"`) kept the closing quote and failed with a syntax error, in both Polars and DuckDB mode.
 ```
 
-**File**: `src/cmd/joinp.rs` (modified, +159/-51)
+**File**: `docs/help/validate.md` (modified, +6/-0)
 ```diff
-@@ -670,20 +670,24 @@ impl JoinStruct {
-             .collect();
+@@ -33,6 +33,12 @@ It uses the JSON Schema Validation Specification (draft 2020-12) to validate the
+ It validates the structure of the file, as well as the data types and domain/range of the fields.
+ See <https://json-schema.org/draft/2020-12/json-schema-validation.html>
  
-         let equi_join = special_join == SpecialJoin::None && jointype != JoinType::Cross;
-+        // The columns to compare: the keys, or for keys typed differently in the two files, the
-+        // copies with their text in the file (see add_key_text)
-+        let left_schema = self.left_lf.collect_schema()?;
-+        let left_keys = key_sources(&left_col_names, &left_schema);
-+        let right_schema = self.right_lf.collect_schema()?;
-+        let right_keys = key_sources(&right_col_names, &right_schema);
-         let mut left_text_keys: Vec<&str> = Vec::new();
-         let mut right_text_keys: Vec<&str> = Vec::new();
-         if equi_join {
--            let schema = self.left_lf.collect_schema()?;
--            left_text_keys = left_col_names
-+            left_text_keys = left_keys
-                 .iter()
--                .copied()
--                .filter(|n| schema.get(n) == Some(&DataType::String))
-+                .map(String::as_str)
-+                .filter(|n| left_schema.get(n) == Some(&DataType::String))
-                 .collect();
--            let schema = self.right_lf.collect_schema()?;
--            right_text_keys = right_col_names
-+            right_text_keys = right_keys
-                 .iter()
--                .copied()
--                .filter(|n| schema.get(n) == Some(&DataType::String))
-+                .map(String::as_str)
-+                .filter(|n| right_schema.get(n) == Some(&DataType::String))
-                 .collect();
-         }
++A cell is read as the JSON type its column's `type` allows. Without a `type`, it is taken from the
++column's `enum` or `const` values, or from its `oneOf`/`anyOf` subschemas. Coded values can have
++labels, which the error messages then show:  
++
++"status": { "oneOf": [ { "const": 1, "title": "Active" }, { "const": 2, "title": "Offline" } ] }
++
+ qsv supports a custom format - `currency`. This format will only accept a valid currency, defined as:  
  
-@@ -711,52 +715,54 @@ impl JoinStruct {
-         }
- 
-         // Handle ignore_case, ignore_leading_zeros, and unicode normalization transformations
--        let keys_transformed =
--            if self.ignore_case || self.ignore_leading_zeros || normalization_form.is_some() {
--                let transform_col = |col: Expr| {
--                    let mut transformed = col.cast(DataType::String);
--                    if self.ignore_leading_zeros {
--                        // keep the last zero, so "000" becomes "0", not an empty key
--                        transformed =
--                            transformed
--                                .str()
--                                .replace_all(lit(r"(?s)^0+(.)"), lit("${1}"), false);
--                    }
--                    if self.ignore_case {
--                        transformed = transformed.str().to_lowercase();
--                    }
--                    if let Some(form) = normalization_form {
--                        transformed = transformed.str().normalize(form.clone());
--                    }
--                    transformed
--                };
-+        let keys_transformed = if self.ignore_case
-+            || self.ignore_leading_zeros
-+            || normalization_form.is_some()
-+        {
-+            let transform_col = |col: Expr| {
-+                let mut transformed = col.cast(DataType::String);
-+                if self.ignore_leading_zeros {
-+                    // keep the last zero, so "000" becomes "0", not an empty key
-+                    transformed =
-+                        transformed
-+                            .str()
-+                            .replace_all(lit(r"(?s)^0+(.)"), lit("${1}"), false);
-+                }
-+                if self.ignore_case {
-+                    transformed = transformed.str().to_lowercase();
-+                }
-+                if let Some(form) = normalization_form {
-+                    transformed = transformed.str().normalize(form.clone());
-+                }
-+                transformed
-+            };
- 
--                // Apply transformations to one side: add `_qsv-<name>-transformed` columns
--                // to the lazyframe in a single `with_columns` call (so we only clone the
--                // LazyFrame once per side rather than once per join key) and return the
--                // list of expressions pointing at those temp columns so the join runs
--                // against them.
--                let apply_side = |lf: &mut LazyFrame, names: &[&str]| -> Vec<Expr> {
--                    let mut temp_columns = Vec::with_capacity(names.len());
--                    let mut temp_exprs = Vec::with_capacity(names.len());
--                    for name in names {
--                        let temp_col_name = format!("_qsv-{name}-transformed");
--                        temp_columns.push(
--                            transform_col(polars::lazy::dsl::col(*name)).alias(&temp_col_name),
--                        );
--                        temp_exprs.push(polars::lazy::dsl::col(temp_col_name));
--                    }
--                    *lf = lf.clone().with_columns(temp_columns);
--                    temp_exprs
--                };
-+            // Apply transformations to one side: add `_qsv-<name>-transformed` columns
-+            // to the lazyframe in a single `with_columns` call (so we only clone the
-+            // LazyFrame once per side rather than once 
+ 1. ISO Currency Symbol (optional): This is the ISO 4217 three-character code or currency symbol
 ```
 
-**File**: `tests/test_joinp.rs` (modified, +170/-0)
+**File**: `src/cmd/validate.rs` (modified, +180/-36)
 ```diff
-@@ -4410,3 +4410,173 @@ fn joinp_asof_prefer_dmy_other_files_key_name() {
-     assert_eq!(got[1][..2], ["2024-03-05", "2024-03-02"]);
-     assert_eq!(got[1].last().unwrap(), "10");
- }
-+
-+// -i, -z and -N compare keys as text. A key read as a number in one file and as text in the other
-+// (here because of K1A 0B1) lost its leading zeros in one file only, so 00501 didn't match 00501.
-+// The rows were silently missing, while the same join without these options fails.
-+#[test]
-+fn joinp_key_transform_with_different_key_types() {
-+    let wrk = Workdir::new("joinp_key_transform_with_different_key_types");
-+    wrk.create(
-+        "left.csv",
-+        vec![
-+            svec!["zip", "name"],
-+            svec!["00501", "Holtsville"],
-+            svec!["02134", "Allston"],
-+            svec!["10001", "NYC"],
-+        ],
-+    );
-+    wrk.create(
-+        "right.csv",
-+        vec![
-+            svec!["zip", "country"],
-+            svec!["00501", "US"],
-+            svec!["02134", "US"],
-+            svec!["10001", "US"],
-+            svec!["K1A 0B1", "CA"],
-+        ],
-+    );
-+
-+    // left.csv's zip is a number, output without its zeros, until a cached schema makes it text
-+    for (cache_schema, zip1, zip2) in [("0", "501", "2134"), ("1", "00501", "02134")] {
-+        let expected = vec![
-+            svec!["zip", "name", "zip_right", "country"],
-+            svec![zip1, "Holtsville", "00501", "US"],
-+            svec![zip2, "Allston", "02134", "US"],
-+            svec!["10001", "NYC", "10001", "US"],
-+        ];
-+        for option in [vec!["-i"], vec!["-z"], vec!["-N", "nfc"]] {
-+            let mut cmd = wrk.command("joinp");
-+            cmd.args(["--maintain-order", "left_right"])
-+                .args(["--cache-schema", cache_schema])
-+                .args(&option)
-+                .args(["zip", "left.csv", "zip", "right.csv"]);
-+            let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
-+            assert_eq!(got, expected, "{option:?}, --cache-schema {cache_schema}");
-+        }
-+    }
-+
-+    // these rows all have a match
-+    let mut cmd = wrk.command("joinp");
-+    cmd.args(["-i", "--left-anti", "zip", "left.csv", "zip", "right.csv"]);
-+    let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
-+    assert_eq!(got, vec![svec!["zip", "name"]]);
-+}
-+
-+// Keys matched by their text keep their type for the filters: `id > 2` on a number still works
-+// when the other file's ids are text.
-+#[test]
-+fn joinp_key_transform_filters_see_key_types() {
-+    let wrk = Workdir::new("joinp_key_transform_filters_see_key_types");
-+    wrk.create(
-+        "numbers.csv",
-+        vec![
-+            svec!["id", "x"],
-+            svec!["01", "a"],
-+            svec!["02", "b"],
-+            svec!["03", "c"],
-+        ],
-+    );
-+    wrk.create(
-+        "text.csv",
-+        vec![
-+            svec!["id", "y"],
-+            svec!["01", "r"],
-+            svec!["02", "s"],
-+            svec!["03", "t"],
-+            svec!["K1", "u"],
-+        ],
-+    );
-+    let numbers_left = ["id", "numbers.csv", "id", "text.csv"];
-+    let numbers_right = ["id", "text.csv", "id", "numbers.csv"];
-+    let sql = "SELECT * FROM join_result WHERE id + 1 > 3";
-+
-+    for option in [vec!["-i"], vec!["-z"], vec!["-N", "nfc"]] {
-+        for streaming in [&[][..], &["--streaming"]] {
-+            for (filter, files, expected) in [
-+                (
-+                    ["--filter-left", "id + 1 > 3"],
-+                    numbers_left,
-+                    ["3", "c", "03", "t"],
-+                ),
-+                (
-+                    ["--filter-right", "id + 1 > 3"],
-+                    numbers_right,
-+                    ["03", "t", "3", "c"],
-+                ),
-+                (["--sql-filter", sql], numbers_left, ["3", "c", "03", "t"]),
-+            ] {
-+                let mut cmd = wrk.command("joinp");
-+                cmd.args(&option).args(streaming).args(filter).args(files);
-+                let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
-+                assert_eq!(got[1..], [expected], "{option:?} {streaming:?} {filter:?}");
-+            }
-+        }
-+    }
-+}
-+
-+// An integer key against one with a decimal in any row: 3 became "3" in one file and "3.0" in
-+// the other, so nothing matched.
-+#[test]
-+fn joinp_key_transform_integer_and_float_keys() {
-+    let wrk = Workdir::new("joinp_key_transform_integer_and_float_keys");
-+    wrk.create("left.csv", vec![svec!["id", "x"], svec!["3", "l"]]);
-+    wrk.create(
-+        "right.csv",
-+        vec![svec!["id", "y"], svec!["3", "r"], svec!["2.5", "t"]],
-+    );
-+    for option in [vec!["-i"], vec!["-z"], vec!["-N", "nfc"]] {
-+        let mut cmd = wrk.command("joinp");
-+        cmd.args(&option)
-+            .args(["id", "left.csv", "id", "right.csv"]);
-+        let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
-+        assert_eq!(got[1..], [["3", "l", "3.0", "r"]], "{option:?}");
-+    }
-+}
-+
-+// Listing a key
-```
-
----
-
-### Incident Patch 3: `a48dcb7e` (2026-12-29)
-**Commit Message**: fix(fill): backfill each column with its own first valid value (#5277)
-
-* fix(fill): backfill each column with its own first valid value
-
-With several selected columns, --backfill buffered a row until every
-selected column had a value, then filled it with the latest value
-memorized for each column. So for a,b with rows (,), (a1,), (a2,b1),
-`qsv fill --backfill a,b` wrote a2 in the first row instead of a1. Rows
-still buffered at the end of the file had the same problem.
-
-Without --first, the backfill path now also keeps the first valid value
-of each column per group and fills the buffered rows' leading empty
-values from it. The fast path without --backfill is unchanged, and
---first and --default behave as before.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* docs(changelog): cite #5277 for the fill --backfill fix
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -175,6 +175,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - `stats --quantile-method approx` could print Date quartiles and percentiles one day early: the t-digest's estimate was truncated to the previous day when it landed before midnight. Approx Date quantiles are now snapped to the nearest day, so they can move by one day and match exact quantiles more often ([#5187](https://github.com/dathere/qsv/pull/5187)).
- - The Apple Silicon prebuilt binaries no longer contain the build machine's home directory in their embedded source paths ([#5247](https://github.com/dathere/qsv/pull/5247)).
- - `joinp --asof --tolerance` now applies to the `backward` (default) and `forward` strategies too. It was silently ignored unless `--strategy nearest` was set. A duration tolerance such as `5m` on a join key that isn't a date, datetime or time is now a usage error instead of a panic. The help text also said the tolerance was a number of rows, and listed month, quarter and year units and a `_saturating` suffix that Polars rejects ([#5270](https://github.com/dathere/qsv/pull/5270)).
-+- `fill --backfill` with several selected columns fills the leading empty values of each column with that column's first valid value, as it does for a single column. It could use a later value: `a,b` rows `,`, `a1,`, `a2,b1` got `a2` in the first row instead of `a1` ([#5277](https://github.com/dathere/qsv/pull/5277)).
+@@ -22,6 +22,12 @@ It uses the JSON Schema Validation Specification (draft 2020-12) to validate the
+ It validates the structure of the file, as well as the data types and domain/range of the fields.
+ See https://json-schema.org/draft/2020-12/json-schema-validation.html
  
- ## [30.0.0] - 2026-11-30 🧬 The "Data Twins & Time Buckets" Release ⏱️
++A cell is read as the JSON type its column's `type` allows. Without a `type`, it is taken from the
++column's `enum` or `const` values, or from its `oneOf`/`anyOf` subschemas. Coded values can have
++labels, which the error messages then show:
++
++    "status": { "oneOf": [ { "const": 1, "title": "Active" }, { "const": 2, "title": "Offline" } ] }
++
+ qsv supports a custom format - `currency`. This format will only accept a valid currency, defined as:
  
-```
-
-**File**: `src/cmd/fill.rs` (modified, +51/-6)
-```diff
-@@ -167,20 +167,25 @@ impl GroupKeyConstructor for GroupKeySelection {
- #[derive(Debug)]
- struct GroupValues {
-     map:     HashMap<usize, ByteString>,
-+    // First valid value of each column, kept only by memorize_with_first
-+    // (--backfill without --first) to fill the buffered leading empty values.
-+    first:   HashMap<usize, ByteString>,
-     default: Option<ByteString>,
- }
- 
- impl GroupValues {
-     fn new(default: Option<ByteString>) -> Self {
-         Self {
-             map: HashMap::new(),
-+            first: HashMap::new(),
-             default,
-         }
+  1. ISO Currency Symbol (optional): This is the ISO 4217 three-character code or currency symbol
+@@ -408,9 +414,10 @@ use indicatif::HumanCount;
+ #[cfg(any(feature = "feature_capable", feature = "lite"))]
+ use indicatif::{ProgressBar, ProgressDrawTarget};
+ use jsonschema::{
+-    EmailOptions, FancyRegex, Keyword, PatternOptions, Regex, Retrieve, ValidationError,
++    EmailOptions, FancyRegex, JsonType, Keyword, PatternOptions, Regex, Retrieve, ValidationError,
+     ValidationOptions, Validator,
+     canonical::{self, UnsatisfiableReason},
++    error::{TypeKind, ValidationErrorKind},
+     json::{Json, JsonNumber, Node, Object, SerdeJson},
+     paths::Location,
+ };
+@@ -524,7 +531,8 @@ impl Args {
      }
  }
  
- trait GroupMemorizer {
-     fn fill(&self, selection: &Selection, record: ByteRecord) -> ByteRecord;
-+    fn fill_leading(&self, selection: &Selection, record: ByteRecord) -> ByteRecord;
-     fn fill_into(
-         &self,
-         select_set: &HashSet<usize>,
-@@ -189,6 +194,7 @@ trait GroupMemorizer {
-     );
-     fn memorize(&mut self, selection: &Selection, record: &csv::ByteRecord);
-     fn memorize_first(&mut self, selection: &Selection, record: &csv::ByteRecord);
-+    fn memorize_with_first(&mut self, selection: &Selection, record: &csv::ByteRecord);
- }
- 
- impl GroupMemorizer for GroupValues {
-@@ -198,6 +204,16 @@ impl GroupMemorizer for GroupValues {
+-/// The non-string JSON types a column's schema allows (its `type`, ignoring "null"). A cell
++/// The non-string JSON types a column's schema allows (its `type`, or else those its `enum`,
++/// `const`, `oneOf` and `anyOf` imply, ignoring "null"). A cell
+ /// reads as a number when numbers are allowed and it parses as one, else as a boolean when
+ /// booleans are, else as a string; so `["boolean", "integer"]` and `["integer", "boolean"]`
+ /// read alike. No flags (a "string" column, or no usable `type`) reads every cell as a string.
+@@ -546,6 +554,19 @@ impl JSONtypes {
+             _ => {},
          }
      }
- 
-+    // Like memorize, but also keeps the first valid value of each column, which
-+    // --backfill needs for the leading empty values of the buffered rows.
-+    fn memorize_with_first(&mut self, selection: &Selection, record: &csv::ByteRecord) {
-+        for &col in selection.iter().filter(|&col| !record[*col].is_empty()) {
-+            if self.map.insert(col, record[col].to_vec()).is_none() {
-+                self.first.insert(col, record[col].to_vec());
-+            }
++
++    /// Fold in a `type` keyword: one name, or an array of them.
++    fn allow_type_def(&mut self, type_def: &Value) {
++        match type_def {
++            Value::String(type_name) => self.allow(type_name),
++            Value::Array(type_names) => {
++                for type_name in type_names.iter().filter_map(Value::as_str) {
++                    self.allow(type_name);
++                }
++            },
++            _ => {},
 +        }
 +    }
-+
-     fn memorize_first(&mut self, selection: &Selection, record: &csv::ByteRecord) {
-         for &col in selection.iter().filter(|&col| !record[*col].is_empty()) {
-             self.map.entry(col).or_insert_with(|| record[col].to_vec());
-@@ -250,12 +266,39 @@ impl GroupMemorizer for GroupValues {
-             .map(|(_, field)| field)
-             .collect()
+ }
+ 
+ #[derive(Serialize, Deserialize)]
+@@ -759,7 +780,7 @@ mod csv_json {
      }
-+
-+    // Fill a buffered row. Its empty values in the selected columns are the
-+    // leading ones (any later ones were filled when the row was buffered), so
-+    // they get the first valid value of their column. With --first, `first` is
-+    // empty and `map` already holds the first values.
-+    fn fill_leading(&self, selection: &Selection, record: ByteRecord) -> ByteRecord {
-+        record
-+            .into_iter()
-+            .enumerate()
-+            .map_selected(selection, |(col, field)| {
-+                (
-+                    col,
-+                    if field.is_empty() {
-+                        self.first
-+                            .get(&col)
-+                            .or_else(|| self.map.get(&col))
-+                            .cloned()
-+                            .unwrap_or(field)
-+                    } else {
-+                        field
-+                    },
-+                )
-+            })
-+            .map(|(_, field)| field)
-+            .collect()
-+    }
- }
  
- enum MemorizeKind {
-     None,
-     First,
-     Latest,
-+    LatestWithFirst,
- }
- 
- struct Filler {
-@@ -302,10 +345,11 @@ impl Filler {
- 
-         // Precompute O(1) selected-column membership lookup for the fast path.
-         let select_set: HashSet<usize> = self.select.iter().copied().collect();
--        let memorize_kind = match (self.default_value.is_some(), self.first) {
--            (true, _) => MemorizeKind::None,
--            (false, true) => MemorizeKind::First,
--            (false, false) => MemorizeKind::Latest,
-+        let memorize_kind = match (self.default_value.is_some(), self.first, self.backfill) {
-+            (true, ..) => MemorizeKind::None,
-+            (false, true, _) => MemorizeKind::First,
-+            (false, false, false) => MemorizeKind::Latest,
-+            (false, false, true) => MemorizeKind::LatestWithFirst,
+     impl<'a> Kind<'a> {
+-        fn resolve(text: &'a str, declared: JSONtypes) -> Self {
++        pub fn resolve(text: &'a str, declared: JSONtypes) -> Self {
+             if text.is_empty() {
+                 return Kind::Null;
+             }
+@@ -2681,14 +2702,18 @@ Try running `qsv validate schema {}` to check the JSON Schema file.", json_schem
+             Some(
+                 errors
+                     .iter()
+-                    .map(|e| FieldError {
+-                        field:   instance_field(e.instance_path()),
+-                        rule:    sarif_rule_for_keyword(e.kind().keyword()),
+-                        message: if mask_values {
++                    .map(|e| {
++                        let message = if mask_values {
+                             e.masked_with(MASK_PLACEHOLDER).to_string()
+                         } else {
+                             e.to_string()
+-                        },
++                        };
++                        FieldError {
++                            field:   instance_field(e.instance_path()),
++                            rule:    sarif_rule_for_keyword(e.kind().keyword()),
++                            message: coded_values_message(e, &message, &schema_json)
++                                .unwrap_or(message),
++                        }
+                     })
+                     .collect(),
+             )
+@@ -4068,43 +4093,162 @@ fn get_json_types(headers: &ByteRecord, schema: &Value) -> CliResult<Vec<(String
+             return fail_encoding_clierror!("CSV header is not valid UTF-8: {s}");
          };
  
-         while rdr.read_byte_record(&mut record)? {
-@@ -326,6 +370,7 @@ impl Filler {
-                 MemorizeKind::None => {},
-                 MemorizeKind::First => group.memorize_first(&self.select, &record),
-                 MemorizeKind::Latest => group.memorize(&self.select, &record),
-+                MemorizeKind::LatestWithFirst => group.memorize_with_first(&self.select, &record),
-             }
- 
-             // Fast path: without --backfill we never buffer, so we can write the
-@@ -345,7 +390,7 @@ impl Filler {
-             } else {
-                 if let Some(rows) = self.buffer.remove(&key) {
-                     for buffered_row in rows {
--                        wtr.write_record(group.fill(&self.select, buffered_row).iter())?;
-+                        wtr.write_record(group.fill_leading(&self.select, buffered_row).iter())?;
-                     }
-                 }
-                 wtr.write_record(row.iter())?;
-@@ -358,7 +403,7 @@ impl Filler {
- 
-```
-
-**File**: `tests/test_fill.rs` (modified, +141/-0)
-```diff
-@@ -214,6 +214,147 @@ fn fill_default_overrides_first() {
-     compare_column(&got, &expected, 0, true);
+-        let mut json_type = JSONtypes::default();
+-        match schema_properties
++        let json_type = schema_properties
+             .get(key)
+-            .and_then(|field_def| field_type_def(schema, field_def))
+-        {
+-            Some(Value::String(type_name)) => json_type.allow(type_name),
+-            Some(Value::Array(type_names)) => {
+-                for type_name in type_names.iter().filter_map(Value::as_str) {
+-                    json_type.allow(type_name);
+-                }
+-            },
+-            _ => {},
+-        }
+-
++            .map_or_default(|field_def| column_types(schema, field_def));
+         header_types.push((key.to_owned(), json_type));
+     }
+     Ok(header_types)
  }
  
-+#[test]
-+fn fill_backfill_multiple_columns() {
-+    // Regression: with several selected columns, each leading empty value must
-+    // get the first valid value of its own column, not the latest one memorized
-+    // by the time the buffered row is flushed.
-+    let wrk = Workdir::new("fill_backfill_multiple_columns");
-+    wrk.create(
-+        "in.csv",
-+        vec![
-+            svec!["a", "b"],
-+            svec!["", ""],
-+            svec!["a1", ""],
-+            svec!["", ""],
-+            svec!["a2", "b1"],
-+            svec!["", ""],
-+            svec!["a3", "b2"],
-+        ],
-+    );
-+
-+    let mut cmd = wrk.command("fill");
-+    cmd.arg("--backfill").arg("--").arg("a,b").arg("in.csv");
-+
-+    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
-+    let expected = vec![
-+        svec!["a", "b"],
-+        svec!["a1", "b1"],
-+        svec!["a1", "b1"],
-+        svec!["a1", "b1"],
-+        svec!["a2", "b1"],
-+        svec!["a2", "b1"],
-+        svec!["a3", "b2"],
-+    ];
-+    assert_eq!(got, expected);
+-/// A property's `type`: its own, or else the one its local `$ref` (`#/...`) chain point
+```
+
+**File**: `tests/test_validate.rs` (modified, +216/-0)
+```diff
+@@ -5631,6 +5631,222 @@ fn validate_ref_beside_a_definition_named_id() {
+     );
+ }
+ 
++/// A schema whose columns are `properties`, a JSON object, with `defs` as its `$defs`.
++fn schema_with(properties: &str, defs: &str) -> String {
++    format!(
++        r#"{{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","$defs":{defs},"properties":{properties}}}"#
++    )
 +}
 +
 +#[test]
-+fn fill_backfill_multiple_columns_end_of_file() {
-+    // Rows still buffered at the end of the file (column b never has a value)
-+    // must also get the first valid value of column a.
-+    let wrk = Workdir::new("fill_backfill_multiple_columns_end_of_file");
-+    wrk.create(
-+        "in.csv",
-+        vec![
-+            svec!["a", "b"],
-+            svec!["", ""],
-+            svec!["a1", ""],
-+            svec!["", ""],
-+            svec!["a2", ""],
-+        ],
-+    );
-+
-+    let mut cmd = wrk.command("fill");
-+    cmd.arg("--backfill").arg("--").arg("a,b").arg("in.csv");
-+
-+    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
-+    let expected = vec![
-+        svec!["a", "b"],
-+        svec!["a1", ""],
-+        svec!["a1", ""],
-+        svec!["a1", ""],
-+        svec!["a2", ""],
-+    ];
-+    assert_eq!(got, expected);
++fn validate_infers_cell_types_from_coded_values() {
++    // without a `type`, every cell was read as a string, so the numbers and booleans listed by
++    // enum, const, oneOf and anyOf never matched (#5269)
++    let wrk = Workdir::new("validate_infers_cell_types_from_coded_values");
++    for (def, valid, invalid) in [
++        (
++            r#"{"oneOf":[{"const":1,"title":"A"},{"const":2},{"type":"null"}]}"#,
++            "1,2,",
++            "3",
++        ),
++        (r#"{"anyOf":[{"const":1},{"const":2}]}"#, "1,2", "3"),
++        (r#"{"oneOf":[{"const":1.5},{"const":2}]}"#, "1.5,2", "2.5"),
++        (
++            r#"{"oneOf":[{"const":true},{"const":null}]}"#,
++            "true,1,",
++            "false",
++        ),
++        (r#"{"oneOf":[{"const":"01"},{"const":"x"}]}"#, "01,x", "1"),
++        (
++            r#"{"oneOf":[{"type":"integer","minimum":5},{"const":"NA"}]}"#,
++            "5,NA",
++            "4",
++        ),
++        (r#"{"enum":[1,2,null]}"#, "1,2,", "3"),
++        (r#"{"const":7}"#, "7", "8"),
++        // codes behind a $ref, as the property and as a branch
++        (r##"{"$ref":"#/$defs/codes"}"##, "1,2", "3"),
++        (
++            r##"{"anyOf":[{"$ref":"#/$defs/codes"},{"type":"null"}]}"##,
++            "1,2,",
++            "3",
++        ),
++        // an explicit type still works, and still decides
++        (
++            r#"{"type":["integer","null"],"oneOf":[{"const":1},{"type":"null"}]}"#,
++            "1,",
++            "2",
++        ),
++        (
++            r#"{"type":"string","anyOf":[{"type":"integer"},{"minLength":1}]}"#,
++            "1,x",
++            "",
++        ),
++    ] {
++        let schema = schema_with(
++            &format!(r#"{{"c":{def},"x":{{"type":"string"}}}}"#),
++            r#"{"codes":{"oneOf":[{"const":1},{"const":2}]}}"#,
++        );
++        for cell in valid.split(',') {
++            let errors = validation_errors(&wrk, &format!("c,x\n{cell},a\n"), &schema);
++            assert!(errors.is_empty(), "{def} rejected {cell:?}: {errors:?}");
++        }
++        let errors = validation_errors(&wrk, &format!("c,x\n{invalid},a\n"), &schema);
++        assert!(!errors.is_empty(), "{def} accepted {invalid:?}");
++    }
 +}
 +
 +#[test]
-+fn fill_backfill_multiple_columns_groupby() {
-+    // Within each group, leading empty values get the first valid value of
-+    // their own column in that group. The groups are contiguous here so the
-+    // output order is the input order.
-+    let wrk = Workdir::new("fill_backfill_multiple_columns_groupby");
-+    wrk.create(
-+        "in.csv",
-+        vec![
-+            svec!["g", "a", "b"],
-+            svec!["x", "", ""],
-+            svec!["x", "a1", ""],
-+            svec!["x", "a2", "b1"],
-+            svec!["x", "", ""],
-+            svec!["y", "", ""],
-+            svec!["y", "c1", ""],
-+            svec!["y", "c2", ""],
-+        ],
-+    );
-+
-+    let mut cmd = wrk.command("fill");
-+    cmd.args(["-g", "g"])
-+        .arg("--backfill")
-+        .arg("--")
-+        .arg("a,b")
-+        .arg("in.csv");
-+
-+    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
-+    let expected = vec![
-+        svec!["g", "a", "b"],
-+        svec!["x", "a1", "b1"],
-+        svec!["x", "a1", "b1"],
-+        svec!["x", "a2", "b1"],
-+        svec!["x", "a2", "b1"],
-+        svec!["y", "c1", ""],
-+        svec!["y", "c1", ""],
-+        svec!["y", "c2", ""],
-+    ];
-+    assert_eq!(got, expected);
++fn validate_keeps_reading_strings_that_look_like_other_types() {
++    // read as a number, the cell `1` could no longer match the listed string "1"
++    let wrk = Workdir::new("validate_keeps_reading_strings_that_look_like_other_types");
++    for def in [
++        r#"{"enum":["1",2]}"#,
++        r#"{"oneOf":[{"type":"string","const":"1"},{"type":"integer","minimum":100}]}"#,
++    ] {
++        let schema = schema_with(&format!(r#"{{"c":{def}}}"#), "{}");
++        assert!(
++            validation_errors(&wrk, "c\n1\n", &schema).is_empty(),
++            "{def}"
++        );
++    }
 +}
 +
 +#[test]
-+fn fill_backfill_first_multiple_columns() {
-+    // --first with --backfill was already right; keep it that way.
-+    let wrk = Workdir::new("fill_backfill_first_multiple_columns");
-+    wrk.create(
-+        "in.csv",
-+        vec![
-+            svec!["a", "b"],
-+            svec!["", ""],
-+            svec!["a1", ""],
-+            svec!["", ""],
-+            svec!["a2", "b1"],
-+            svec!["", ""],
-+        ],
-+    );
-+
-+    let mut cmd = wrk.command("fill");
-+    cmd.arg("--backfill")
-+        .arg("--first")
-+        .arg("--")
-+        .arg("a,b")
-+        .arg("in.csv");
-+
-+    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
-+    let expected = vec![
-+        svec!["a", "b"],
-+        svec!["a1", "b1"],
-+        svec!["a1", "b1"],
-+        svec!["a1", "b1"],
-+        svec!["a2", "b1"],
-+        svec!["a1", "b1"],
-+    ];
-+    assert_eq!(got, expected);
++fn validate_reads_numbers_first_with_or_without_a_type() {
++    // a `pattern` lists no strings to check, so an inferred string-or-integer column reads
++    // cells the way a declared one does
++    let wrk = Workdir::new("validate_reads_numbers_first_with_or_without_a_type");
++    let branches = r#""anyOf":[{"type":"string","pattern":"^([0-9]{5}|NA)$"},{"type":"integer","maximum":100}]"#;
++    for def in [
++        format!("{{{branches}}}"),
++        format!(r#"{{"type":["string","integer"],{branches}}}"#),
++    ] {
++        let schema = schema_with(&format!(r#"{{"c":{def}}}"#), "{}");
++        assert_eq!(
++            validation_errors(&wrk, "c\n50\nNA\n12345\n", &schema),
++            ["3\tc\t12345 is not valid under any of the schemas listed in the 'anyOf' keyword"],
++            "{def}"
++        );
++    }
 +}
 +
- #[test]
- fn fill_default() {
-     let wrk = Workdir::new("fill_default").flexible(true);
++#[test]
++fn validate_infers_types_through_a_ref_cycle() {
++    let wrk = Workdir::new("validate_infers_types_through_a_ref_cycle");
++    // two branches back to the same definition: without a visited set, 2^depth lookups. The
++    // validator treats the cycle itself as it sees fit; reading the types must just end.
++    let schema = schema_with(
++        r##"{"c":{"$ref":"#/$defs/a"}}"##,
++        r##"{"a":{"anyOf":[{"const":1},{"$ref":"#/$defs/b"},{"$ref":"#/$defs/b"}]},"b":{"anyOf":[{"const":2},{"$ref":"#/$defs/a"},{"$ref":"#/$defs/a"}]}}"##,
++    );
++    assert!(validation_errors(&wrk, "c\n1\n2\n", &schema).is_empty());
++}
++
++#[test]
++fn validate_lists_coded_values_with_their_titles() {
++    let wrk = Workdir::new("validate_lists_coded_values_with_their_titles");
++    let defs = r#"{"codes":{"oneOf":[{"const":1,"title":"Active"},{"const":2}]}}"#;
++    for (def, cell, message) in [
++        (
++            r#"{"oneOf":[{"const":1,"title
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5280** (2026-12-30): feat(validate): read cells by their coded values' types and list the codes in errors (@jqnatividad)
 - **PR #5279** (2026-12-29): fix(sample): don't crash when the --timeseries interval is too large (@dayfarer)
 - **PR #5278** (2026-12-29): build: bump MSRV to 1.101, set trim-paths and install.profile (@jqnatividad)
 - **PR #5277** (2026-12-29): fix(fill): backfill each column with its own first valid value (@Shubham0523)
 - **PR #5276** (2026-12-29): fix(joinp): match keys typed differently in the two files with -i, -z and -N (@prygw)
 - **PR #5275** (2026-12-29): fix(foreach): keep a substituted value in one argument (@prygw)
-- **PR #5274** (2026-12-29): ci(macos): merge the two macOS test workflows and run them manually (@jqnatividad)
 
 ---
 
@@ -3037,13 +2560,13 @@ Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. sample): don't crash when the --timeseries interval is too large
+## X. validate): read cells by their coded values' types and list the codes in errors
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2b74db6f`: sample): don't crash when the --timeseries interval is too large. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `193c0e36`: validate): read cells by their coded values' types and list the codes in errors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -3051,7 +2574,8 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `sample --timeseries` with an interval too large to represent, such as a sample size of `1e30`, is now a usage error instead of a crash. In release builds, some very large month and year intervals overflowed to a short one instead and gave the wrong rows: `--ts-interval 614891469123651721m` was read as 14 days. An interval ending in a non-ASCII character, such as `5é`, is also an error instead of a crash ([#5279](https://github.com/dathere/qsv/pull/5279)).
+- `validate` lists the allowed values, with their `title`s, when a cell matches none of the coded values in a `oneOf` or `anyOf`: `9 is not one of 1 (Active), 2 (Offline) or null` instead of `9 is not valid under any of the schemas listed in the 'oneOf' keyword`. Scripts that match the old text need updating ([#5280](https://github.com/dathere/qsv/pull/5280), part of [#5269](https://github.com/dathere/qsv/issues/5269)).
+- `validate`: a column without a `type` was always read as text, so numbers and booleans listed in its `enum`, `const`, `oneOf` or `anyOf` never matched, and valid rows were rejected. Cells are now read as the types those values and subschemas have, also through a local `$ref`. A `type` still decides when there is one. A column whose listed strings would then read as numbers or booleans, such as `"enum": ["1", 2]`, is still read as text. Otherwise, a column that allows both strings and numbers reads cells that look like numbers as numbers, as it already did with `"type": ["string", "integer"]`. So a cell like `12345` that only matched a string `pattern` can now fail ([#5280](https://github.com/dathere/qsv/pull/5280), part of [#5269](https://github.com/dathere/qsv/is
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3061,4 +2585,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2b74db6f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `193c0e36` are properly handled with clean fallback behavior.

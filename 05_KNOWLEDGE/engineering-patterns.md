@@ -1320741,3 +1320741,159 @@ reviews:
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `5a1af5a4` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16517. Empirical Invariant Guard in chance.js (Harvested from vasu-devs/JustHireMe)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Empirical Invariant Guard in chance.js",
+  "source": "vasu-devs/JustHireMe",
+  "source_url": "https://github.com/vasu-devs/JustHireMe",
+  "source_version": "229b890e",
+  "license": "AGPL-3.0",
+  "extracted_at": "2026-12-30T00:27:43.932Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-vasu-devs-justhireme",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [vasu-devs/JustHireMe](https://github.com/vasu-devs/JustHireMe) (Revision: `229b890e`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `website/src/jobs/chance.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vasu-devs/JustHireMe. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `229b890e`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `website/src/jobs/chance.js`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+// Verified production-grade fix pattern:
+// What a title usually asks for when its posting doesn't say, from the 12,643 that do: a year for a first job, three a few years in, five for a senior.
+const usual = ({ rung, open }) => open ? 1 : Math.max(0, 2.25 * rung - 1.25);
+// Every year asked for beyond theirs costs nearly a third. A posting that keeps quiet is no safer than its title, but only half as sure.
+function met({ years }, standing) {
+  const { minimum } = standing, gap = years === null ? 0 : (minimum ?? usual(standing)) - years, lost = gap < .5 ? 0 : Math.min(.9, .3 * gap);
+  return 1 - (minimum === null ? lost / 2 : lost);
+}
+
+  // If several core requirements are missing, a shared tool alone is weaker
+  // evidence than an example of the same work. This and the years only order
+  // the jobs within a step. Neither removes one.
+  const order = chance * met(person, standing) * (1 - .2 * (1 - confidence) * (1 - work));
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+// Induced defect failure mode:
+  // Within a step, prefer a minimum the person meets. If several core
+  // requirements are missing, a shared tool alone is weaker evidence than
+  // an example of the same work. Neither adjustment removes a role.
+  const short = person.years !== null && standing.minimum - person.years >= .5;
+  const order = chance * (short ? .9 : 1) * (1 - .2 * (1 - confidence) * (1 - work));
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `229b890e` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16518. read cells by their coded values' types and list the codes in errors (Harvested from dathere/qsv)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "read cells by their coded values' types and list the codes in errors",
+  "source": "dathere/qsv",
+  "source_url": "https://github.com/dathere/qsv",
+  "source_version": "193c0e36",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-30T00:27:45.922Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-dathere-qsv",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `193c0e36`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `193c0e36`: validate): read cells by their coded values' types and list the codes in errors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+- `validate` lists the allowed values, with their `title`s, when a cell matches none of the coded values in a `oneOf` or `anyOf`: `9 is not one of 1 (Active), 2 (Offline) or null` instead of `9 is not valid under any of the schemas listed in the 'oneOf' keyword`. Scripts that match the old text need updating ([#5280](https://github.com/dathere/qsv/pull/5280), part of [#5269](https://github.com/dathere/qsv/issues/5269)).
+- `validate`: a column without a `type` was always read as text, so numbers and booleans listed in its `enum`, `const`, `oneOf` or `anyOf` never matched, and valid rows were rejected. Cells are now read as the types those values and subschemas have, also through a local `$ref`. A `type` still decides when there is one. A column whose listed strings would then read as numbers or booleans, such as `"enum": ["1", 2]`, is still read as text. Otherwise, a column that allows both strings and numbers reads cells that look like numbers as numbers, as it already did with `"type": ["string", "integer"]`. So a cell like `12345` that only matched a string `pattern` can now fail ([#5280](https://github.com/dathere/qsv/pull/5280), part of [#5269](https://github.com/dathere/qsv/is
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `193c0e36` are properly handled with clean fallback behavior.

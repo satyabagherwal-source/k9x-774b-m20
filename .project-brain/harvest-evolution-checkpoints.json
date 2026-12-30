@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T00:12:43.983Z",
+  "last_updated": "2026-12-30T00:28:04.887Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-29T23:20:17.144Z",
@@ -8,7 +8,7 @@
       "staged_for_review": 1
     },
     "zvec-ai-zvec-grep-learnings.md": {
-      "processed_at": "2026-12-30T00:12:39.147Z",
+      "processed_at": "2026-12-30T00:28:01.552Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -748,7 +748,7 @@
       "staged_for_review": 1
     },
     "dathere-qsv-learnings.md": {
-      "processed_at": "2026-12-29T17:01:16.438Z",
+      "processed_at": "2026-12-30T00:27:55.354Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4808,7 +4808,7 @@
       "staged_for_review": 0
     },
     "vasu-devs-justhireme-learnings.md": {
-      "processed_at": "2026-12-28T13:36:52.382Z",
+      "processed_at": "2026-12-30T00:27:51.990Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5508,7 +5508,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 14715,
+  "total_dossiers_evaluated": 14718,
   "total_canonical_promoted": 1283,
-  "total_staged_for_review": 10922
+  "total_staged_for_review": 10925
 }

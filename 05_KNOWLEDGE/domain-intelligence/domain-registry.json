@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T00:12:43.236Z",
+  "last_updated": "2026-12-30T00:28:03.588Z",
   "total_records": 5020,
   "domains": {
     "A": {
@@ -15077,8 +15077,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "9fd07c833c0dc36aec6811ee25ff524a5787266ecc03ac9293792069de2cc5d0",
-      "created_at": "2026-12-29T17:01:10.984Z"
+      "content_hash": "ddaa1a59666c1a8db19042f94eda722d0f2e39d34b595e5853bacc0a6b7500ec",
+      "created_at": "2026-12-30T00:27:48.181Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -15146,8 +15146,8 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-learnings-architecture-intelligence-dathere-qsv-learnings-core-invar.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "f3ba257a7edc53965afd46ed7b1b18a66171d144a3de334300d226008d89ec93",
-      "created_at": "2026-12-29T17:01:19.006Z"
+      "content_hash": "b5dc7759d0762c1425df8104c3595c9f9607c4451ecb7e03f73a6cab2ba4dc5c",
+      "created_at": "2026-12-30T00:28:00.586Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants",
@@ -26191,8 +26191,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "a6f3b76062ee528c4b9ee0a674efa908bc84650f197f3683593cad0440bc0e1b",
-      "created_at": "2026-12-30T00:12:40.765Z"
+      "content_hash": "d73a7e79358e332b6e189ae5ed17c2e060551d6a2fe204f071e1d574c2324ebc",
+      "created_at": "2026-12-30T00:28:03.588Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -88790,8 +88790,8 @@
       "title": "Quality & Verification Intelligence: vasu-devs/JustHireMe Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-vasu-devs-justhireme-quality-verification-intelligence-vasu-devs-justhireme-core.md",
       "repository": "vasu-devs/JustHireMe",
-      "content_hash": "96f6fd11470316fd83eaaa85a5ee7d6c07cb2a7ef6cde9818cc3f7c3fb9b5b24",
-      "created_at": "2026-12-26T22:51:26.252Z"
+      "content_hash": "cb653bdd65869197cb56bfa53d5a49225c6bd8e63e2cf53bceafd13365b7506c",
+      "created_at": "2026-12-30T00:27:46.154Z"
     },
     "domain_intelligence-quality-verification-intelligence-vasu-devs-justhireme-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-vasu-devs-justhireme-learnings-core-invariants",
@@ -88799,8 +88799,8 @@
       "title": "Quality & Verification Intelligence: vasu-devs-justhireme-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-vasu-devs-justhireme-learnings-quality-verification-intelligence-vasu-devs-justh.md",
       "repository": "vasu-devs-justhireme-learnings",
-      "content_hash": "12758eb15cf19482e24a1afc5cb2d54d2d4f086191d12e21b8a612cb665751e2",
-      "created_at": "2026-12-26T22:51:40.317Z"
+      "content_hash": "97a51ad9031717a137809d8d8f0c87ccc3259ac7289d3fecb069539704f39020",
+      "created_at": "2026-12-30T00:27:54.009Z"
     },
     "domain_intelligence-quality-verification-intelligence-gitoxidelabs-gitoxide-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-gitoxidelabs-gitoxide-core-invariants",

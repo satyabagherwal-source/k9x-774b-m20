@@ -87,8 +87,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-30T00:12:36.323Z",
-    "lastVerified": "2026-12-30T00:12:36.323Z",
+    "lastChecked": "2026-12-30T00:27:51.676Z",
+    "lastVerified": "2026-12-30T00:27:51.676Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -157,22 +157,21 @@
     "lastVerified": "2026-12-29T12:28:25.841Z"
   },
   "dathere-qsv": {
-    "name": "qsv",
+    "name": "dathere/qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-29T23:32:04.732Z",
-    "lastVerified": "2026-12-29T23:32:04.732Z",
+    "lastChecked": "2026-12-30T00:27:44.846Z",
+    "lastVerified": "2026-12-30T00:27:44.846Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
-    "contentHash": "c5a48a232d3bae8642f75d5d2d598f8579801985ba39377d8c882a585131a324",
+    "contentHash": "16991979a2671460e49e90f48a3ce250f78d4bc638654503bf6dbc1112329d70",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "2b74db6f"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1375,9 +1374,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-12-29T16:48:39.558Z",
+    "lastChecked": "2026-12-30T00:27:35.979Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-12-29T16:48:39.558Z"
+    "lastVerified": "2026-12-30T00:27:35.979Z"
   },
   "valeriansaliou-sonic": {
     "name": "sonic",
@@ -3082,14 +3081,14 @@
     "officialUrl": "https://github.com/vasu-devs/JustHireMe",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-28T13:36:43.251Z",
-    "lastVerified": "2026-12-28T13:36:43.251Z",
+    "lastChecked": "2026-12-30T00:27:42.759Z",
+    "lastVerified": "2026-12-30T00:27:42.759Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-vasu-devs-justhireme",
-    "contentHash": "15e25320c2e7c887ed8141c1e51f8f20b136390d18c248979c51f9de65a5f92e",
+    "contentHash": "529dbabb7d96faa00b4329bfead077e50aa0547b08ca83577c6cd60a1061ca55",
     "promotedRulesCount": 1,
-    "recentFixesCount": 5,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4488,9 +4487,9 @@
   "hashicorp-terraform": {
     "name": "terraform",
     "officialUrl": "https://github.com/hashicorp/terraform",
-    "lastChecked": "2026-12-28T17:55:45.674Z",
+    "lastChecked": "2026-12-30T00:27:33.548Z",
     "revisionIdentifier": "ff79b3b4",
-    "lastVerified": "2026-12-28T17:55:45.674Z"
+    "lastVerified": "2026-12-30T00:27:33.548Z"
   },
   "vlcn-io-cr-sqlite": {
     "name": "cr-sqlite",
@@ -7680,9 +7679,9 @@
   "imsnif-diskonaut": {
     "name": "diskonaut",
     "officialUrl": "https://github.com/imsnif/diskonaut",
-    "lastChecked": "2026-12-28T00:23:12.516Z",
+    "lastChecked": "2026-12-30T00:27:26.045Z",
     "revisionIdentifier": "65cd8290",
-    "lastVerified": "2026-12-28T00:23:12.516Z"
+    "lastVerified": "2026-12-30T00:27:26.045Z"
   },
   "hf-francisring-prism": {
     "name": "FrancisRing/Prism",
@@ -11647,5 +11646,19 @@
     "lastChecked": "2026-12-30T00:12:26.305Z",
     "revisionIdentifier": "2c391bc9",
     "lastVerified": "2026-12-30T00:12:26.305Z"
+  },
+  "alecxe-scrapy-fake-useragent": {
+    "name": "scrapy-fake-useragent",
+    "officialUrl": "https://github.com/alecxe/scrapy-fake-useragent",
+    "lastChecked": "2026-12-30T00:27:28.393Z",
+    "revisionIdentifier": "371254aa",
+    "lastVerified": "2026-12-30T00:27:28.393Z"
+  },
+  "iliyami-macsai": {
+    "name": "MacSai",
+    "officialUrl": "https://github.com/iliyami/MacSai",
+    "lastChecked": "2026-12-30T00:27:30.870Z",
+    "revisionIdentifier": "8f6b2852",
+    "lastVerified": "2026-12-30T00:27:30.870Z"
   }
 }

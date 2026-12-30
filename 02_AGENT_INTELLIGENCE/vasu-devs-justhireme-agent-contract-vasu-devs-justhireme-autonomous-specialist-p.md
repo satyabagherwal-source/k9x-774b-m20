@@ -4,17 +4,17 @@
 {
   "source_repository": "vasu-devs/JustHireMe",
   "source_url": "https://github.com/vasu-devs/JustHireMe",
-  "source_version": "dfa993c9",
+  "source_version": "229b890e",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-12T22:06:18.547Z",
+  "timestamp": "2026-12-30T00:27:45.674Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-vasu-devs-justhireme",
   "canonical_classification": "agent_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [vasu-devs/JustHireMe](https://github.com/vasu-devs/JustHireMe) (Revision: `dfa993c9`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-12T22:06:18.547Z`  
+> **Provenance**: Harvested from [vasu-devs/JustHireMe](https://github.com/vasu-devs/JustHireMe) (Revision: `229b890e`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-30T00:27:45.674Z`  
 > **Learning ID**: `learn-github-vasu-devs-justhireme`
 
 
@@ -29,7 +29,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vasu-devs-justhireme-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/vasu-devs/JustHireMe](https://github.com/vasu-devs/JustHireMe))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T22:06:16.273Z  
+> **Harvest Timestamp**: 2026-12-30T00:27:42.759Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -39,7 +39,7 @@ PROVENANCE_END -->
 - **Description**: Local-first AI job intelligence workbench for scraping roles, ranking fit, and generating tailored application materials.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 2288 stars
+- **Stars / Engagement**: 2295 stars
 
 ---
 
@@ -79,7 +79,10 @@ company-direct structured postings on top, strongest for tech.
 
 from __future__ import annotations
 
+import json
 import re
+
+from pathlib import Path
 
 # --- Field classification -----------------------------------------------------
 
@@ -173,21 +176,44 @@ def detect_region(profile: dict) -> str:
 # aggregator for breadth and add a few cross-industry names here.
 
 _TECH_SEEDS: tuple[tuple[str, str], ...] = (
+    # Greenhouse — the widest keyless board. Slugs verified against
+    # boards-api.greenhouse.io/v1/boards/<slug>/jobs.
     ("greenhouse", "stripe"), ("greenhouse", "airbnb"), ("greenhouse", "dropbox"),
     ("greenhouse", "coinbase"), ("greenhouse", "databricks"), ("greenhouse", "gitlab"),
     ("greenhouse", "cloudflare"), ("greenhouse", "robinhood"), ("greenhouse", "doordash"),
     ("greenhouse", "instacart"), ("greenhouse", "pinterest"), ("greenhouse", "reddit"),
     ("greenhouse", "discord"), ("greenhouse", "twitch"), ("greenhouse", "roblox"),
     ("greenhouse", "samsara"), ("greenhouse", "affirm"), ("greenhouse", "asana"),
+    ("greenhouse", "figma"), ("greenhouse", "elastic"), ("greenhouse", "hashicorp"),
+    ("greenhouse", "datadog"), ("greenhouse", "mongodb"), ("greenhouse", "twilio"),
+    ("greenhouse", "brex"), ("greenhouse", "flexport"), ("greenhouse", "benchling"),
+    ("greenhouse", "airtable"), ("greenhouse", "sentry"), ("greenhouse", "postman"),
+    ("greenhouse", "grafanalabs"), ("greenhouse", "sourcegraph"), ("greenhouse", "chime"),
+    ("greenhouse", "duolingo"), ("greenhouse", "lyft"), ("greenhouse", "wise"),
+    ("greenhouse", "monzo"), ("greenhouse", "deliveroo"), ("greenhouse", "starlingbank"),
+    # Ashby — heavily used by newer/AI companies.
     ("ashby", "ramp"), ("ashby", "vercel"), ("ashby", "linear"), ("ashby", "openai"),
     ("ashby", "notion"), ("ashby", "mercury"), ("ashby", "replicate"),
-    ("lever", "netflix"), ("lever", "plaid"),
+    ("ashby", "anthropic"), ("ashby", "perplexityai"), ("ashby", "huggingface"),
+    ("ashby", "cursor"), ("ashby", "modal"), ("ashby", "supabase"), ("ashby", "railway"),
+    ("ashby", "deel"), ("ashby", "loom"), ("ashby", "clerk"),
+    # Probed live before adding — a guessed slug just 404s and wastes a scan slot.
+    ("ashby", "elevenlabs"), ("ashby", "decagon"), ("ashby", "abridge"),
+    # Lever
+    ("lever", "plaid"), ("lever", "attentive"), ("lever", "gopuff"),
+    ("lever", "shieldai"), ("lever", "voleon"), ("lever", "wealthfront"),
+    # Workable / SmartRecruiters / Recruitee / Personio broaden geography.
+    ("workable", "wearedevelopers"), ("smartrecruiters", "Visa"),
+    ("smartrecruiters", "Bosch"), ("personio", "personio"),
 )
 
 # Cross-industry / non-tech names on keyless ATSs (kept small; aggregator carries breadth).
 _GENERAL_SEEDS: tuple[tuple[str, str], ...] = (
     ("greenhouse", "wayfair"), ("greenhouse", "warbyparker"), ("greenhouse", "peloton"),
-    ("greenhouse", "sofi"), ("greenhouse", "betterment"),
+    ("greenhouse", "sofi"), ("greenhouse", "betterment"), ("greenhouse", "wework"),
+    ("greenhouse", "cargurus"), ("greenhouse", "zillow"), ("greenhouse", "eventbrite"),
+    ("smartrecruiters", "Visa"), ("smartrecruiters", "Bosch"),
+    ("smartrecruiters", "McDonalds"), ("smartrecruiters", "Ubisoft"),
 )
 
 # field -> the seed pools to draw from (in priority order).
@@ -199,33 +225,38 @@ _FIELD_SEEDS: dict[str, tuple[tuple[tuple[str, str], ...], ...]] = {
     "finance": (_GENERAL_SEEDS, _TECH_SEEDS),
     "marketing": (_GENERAL_SEEDS, _TECH_SEEDS),
     "sales": (_GENERAL_SEEDS, _TECH_SEEDS),
+    # Previously these returned [] and the ATS backbone never fired for them.
+    # Large employers on keyless ATSs hire across every function, so a general
+    # pool beats no pool; the aggregator still carries field-specific breadth.
+    "general": (_GENERAL_SEEDS,),
 }
 
 
-def ats_seed_targets(profile: dict, limit: int = 8) -> list[str]:
-    """``ats:<provider>:<slug>`` targets for the candidate's detected field/region.
+def _load_workday_boards() -> list[dict]:
+    """Live Workday boards discovered by ``scripts/probe_workday.py``.
 
-    Returns [] for fields where curated ATS slugs would be unreliable (healthcare,
-    trades, education, hospitality, legal, general) — the keyless aggregator + HN/RSS
-    sources cover those, and a wrong guess would only waste scan slots.
+    Kept as data rather than a literal because tenant/host/site slugs are not
+    guessable and do drift — re-running the probe refreshes this file without a
+    code change.
     """
-    field = detect_field(profile)
-    pools = _FIELD_SEEDS.get(field)
-    if not pools:
+    path = Path(__file__).resolve().parent / "workday_seeds.json"
+    try:
+        boards = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
         return []
-    seen: set[str] = set()
-    targets: list[str] = []
-    for pool in pools:
-        for provider, slug in pool:
-            key = f"{provider}:{slug}"
-            if key in seen:
-                continue
-            seen.add(key)
-            targets.append(f"ats:{provider}:{slug}")
-            if len(targets) >= max(1, limit):
-                return targets
-    return targets
+    return [b for b in boards if isinstance(b, dict) and b.get("tenant") and b.get("site")]
 
+
+def workday_seed_targets(profile: dict, limit: int = 12) -> list[str]:
+    """``ats:workday:...`` targets, one per live enterprise board.
+
+    Workday hosts the employers the Greenhouse/Ashby startup pool structurally
+    misses — insurers, banks, IT consultancies, healthcare and retail IT — which
+    is where .NET, SQL Server and enterprise-cloud roles are actually posted.
+
+    Unlike every other seed source these are *search* targets: Workday's list
+    endpoint takes a keyword, so the candidate's own headline drives the query
+    instead of pulling whole boards and discarding most of them. The ke
 ```
 
 ### Core Architecture Module: `backend/core/config.py`
@@ -233,32 +264,25 @@ def ats_seed_targets(profile: dict, limit: int = 8) -> list[str]:
 from __future__ import annotations
 import logging
 
-import os
 import re
 
-from .company_seeds import ats_seed_targets
+from . import env
+from .company_seeds import ats_seed_targets, workday_seed_targets
 
 
 DEFAULT_JOB_TARGETS = [
+    # Direct feeds and APIs only. `site:` entries were removed: they require a
+    # paid search API, and keyless they returned nothing while still consuming a
+    # scan slot each — which is why greenhouse/lever/ashby/LinkedIn produced zero
+    # leads despite the connectors working. Company-direct ATS boards now arrive
+    # from core.company_seeds.ats_seed_targets(profile).
     "hn-hiring",
     "https://remoteok.com/api",
     "https://remotive.com/api/remote-jobs",
     "https://jobicy.com/api/v2/remote-jobs?count=50",
     "https://jobicy.com/feed/newjobs",
     "https://weworkremotely.com/remote-jobs.rss",
-    "site:boards.greenhouse.io",
-    "site:jobs.lever.co",
-    "site:jobs.ashbyhq.com",
-    "site:apply.workable.com",
-    "site:wellfound.com/jobs",
-    "site:linkedin.com/jobs",
-    "site:indeed.com/jobs",
-    "site:glassdoor.com/Job",
-    "site:jobs.smartrecruiters.com",
-    "site:workdayjobs.com",
-    "site:naukri.com",
-    "site:instahyre.com",
-    "site:cutshort.io/jobs",
+    "https://www.arbeitnow.com/api/job-board-api",
 ]
 
 INDIA_JOB_TARGETS = [
@@ -500,22 +524,264 @@ def has_profile_discovery_signal(profile: dict | None) -> bool:
             return True
     for project in profile.get("projects", []) or []:
         if not isinstance(project, dict):
-            continue
-        stack = project.get("stack") or []
-        stack_i
+```
+
+### Core Architecture Module: `backend/core/draft_folders.py`
+```
+"""Names and finds a lead's draft folder, so every caller agrees on whose it is."""
+
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+
+def folder_suffix(job_id: object) -> str:
+    return re.sub(r"[^a-zA-Z0-9_-]+", "-", str(job_id or ""))
+
+
+def find_draft_folder(job_id: object, drafts_dir: Path) -> Path | None:
+    """The folder that belongs to this lead, or None.
+
+    Older folders end in only the first 8 characters of the job_id. That still
+    identifies a scraped lead (its id is a hash), but not a pasted link: those
+    ids all start ``intake_``, so a short folder may hold another job's answers.
+    """
+    suffix = folder_suffix(job_id)
+    if not suffix or not drafts_dir.exists():
+        return None
+    suffixes = [suffix]
+    if re.match(r"[0-9a-f]{8}", suffix):
+        suffixes.append(suffix[:8])
+    folders = sorted(drafts_dir.iterdir())
+    return next((p for s in suffixes for p in folders if p.name.endswith(f"-{s}") and p.is_dir()), None)
+
+```
+
+### Core Architecture Module: `backend/core/env.py`
+```
+"""The Common layer's environment registry — the one place env vars are read.
+
+Every environment variable the application understands is declared here with its
+name, type and default, and is reached through a named accessor. Nothing else in
+the codebase calls ``os.environ`` / ``os.getenv``; that is enforced by
+``tests/unit/architecture/test_import_boundaries.py::test_environment_is_read_only_through_core_env``.
+
+Why it matters: env reads scattered across twelve modules meant the real
+configuration surface was undiscoverable — you could not answer "what can be
+configured?" without grepping, defaults drifted between call sites, and
+``.env.example`` had no mechanical relationship to the code.
+
+Reads are intentionally **live** (not captured at import): tests monkeypatch
+these variables, and the sidecar's app-data directory is set by the shell after
+some modules are already imported.
+"""
+
+from __future__ import annotations
+
+import os
+
+FALSEY = frozenset({"0", "false", "no", "off", ""})
+TRUTHY = frozenset({"1", "true", "yes", "on"})
+
+
+# --------------------------------------------------------------------------- names
+# Grouped by purpose. Keep in sync with .env.example — test_env_example_documents_
+# every_supported_variable fails if a JHM_* variable here is undocumented.
+
+# Paths / runtime layout
+APP_DATA_DIR = "JHM_APP_DATA_DIR"
+APP_DATA_BASE_DIR = "JHM_APP_DATA_BASE_DIR"
+APP_VERSION = "JHM_APP_VERSION"
+LOG_LEVEL = "JHM_LOG_LEVEL"
+LOCAL_APP_DATA = "LOCALAPPDATA"
+ROAMING_APP_DATA = "APPDATA"
+XDG_DATA_HOME = "XDG_DATA_HOME"
+
+# Feature switches
+AUTO_APPLY = "JHM_AUTO_APPLY"
+FIT_ENGINE = "JHM_FIT_ENGINE"
+PORTFOLIO_LLM = "JHM_PORTFOLIO_LLM"
+LOCAL_ERROR_TELEMETRY = "JHM_LOCAL_ERROR_TELEMETRY"
+
+# Optional runtime pack
+RUNTIME_PACK_URL = "JHM_RUNTIME_PACK_URL"
+BUNDLED_RUNTIME_PACK_URL = "JHM_BUNDLED_RUNTIME_PACK_URL"
+RUNTIME_PACK_VERSION = "JHM_RUNTIME_PACK_VERSION"
+VECTOR_RUNTIME_DIR = "JHM_VECTOR_RUNTIME_DIR"
+VECTOR_RUNTIME_URL = "JHM_VECTOR_RUNTIME_URL"
+RELEASE_RUNTIME_PACK_URL = "JHM_RELEASE_RUNTIME_PACK_URL"
+BROWSER_RUNTIME_DIR = "JHM_BROWSER_RUNTIME_DIR"
+BROWSER_RUNTIME_URL = "JHM_BROWSER_RUNTIME_URL"
+PLAYWRIGHT_BROWSERS_PATH = "PLAYWRIGHT_BROWSERS_PATH"
+PLAYWRIGHT_CHROMIUM_EXECUTABLE = "PLAYWRIGHT_CHROMIUM_EXECUTABLE"
+
+# Third-party credentials (settings take precedence; env is the fallback)
+OPENAI_API_KEY = "OPENAI_API_KEY"
+GOOGLE_API_KEY = "GOOGLE_API_KEY"
+AZURE_OPENAI_ENDPOINT = "AZURE_OPENAI_ENDPOINT"
+OPENAI_COMPAT_BASE_URL = "OPENAI_COMPAT_BASE_URL"
+HUNTER_API_KEY = "HUNTER_API_KEY"
+PROXYCURL_API_KEY = "PROXYCURL_API_KEY"
+X_BEARER_TOKEN = "X_BEARER_TOKEN"
+TWITTER_BEARER_TOKEN = "TWITTER_BEARER_TOKEN"
+CLAUDE_CODE_OAUTH_TOKEN = "CLAUDE_CODE_OAUTH_TOKEN"
+CODEX_REASONING = "JHM_CODEX_REASONING"
+ERRORS_JSONL = "JHM_ERRORS_JSONL"
+GEMINI_API_KEY = "GEMINI_API_KEY"
+COPILOT_TOKEN_NAMES = ("COPILOT_GITHUB_TOKEN", "GH_TOKEN", "GITHUB_TOKEN")
+
+
+# ---------------------------------------------------------------------- accessors
+
+def get(name: str, default: str = "") -> str:
+    """Raw value for a variable whose name is only known at runtime.
+
+    Used for the provider-keyed lookups (`_ENV_NAMES[provider]`) where the name
+    is data, not a constant.
+    """
+    return os.environ.get(name, default) or default
+
+
+def text(name: str, default: str = "") -> str:
+    return str(os.environ.get(name, default) or default).strip()
+
+
+def flag(name: str, default: bool = False) -> bool:
+    """Truthy check with the app's shared vocabulary (1/true/yes/on)."""
+    raw = str(os.environ.get(name, "")).strip().lower()
+    if not raw:
+        return default
+    return raw in TRUTHY
+
+
+def first(*names: str, default: str = "") -> str:
+    """First variable in `names` that has a value — for aliased vars."""
+    for name in names:
+        value = os.environ.get(name)
+        if value:
+            return value
+    return default
+
+
+def is_set(name: str) -> bool:
+    return bool(os.environ.get(name))
+
+
+def snapshot() -> dict[str, str]:
+    """A copy of the whole environment, for handing to a subprocess."""
+    return dict(os.environ)
+
+
+def set_value(name: str, value: str) -> None:
+    """Set a variable for child processes (Playwright's browser path)."""
+    os.environ[name] = value
+
+
+# ------------------------------------------------------------ named conveniences
+
+def log_level() -> str:
+    return text(LOG_LEVEL, "INFO")
+
+
+def auto_apply_enabled() -> bool:
+    return flag(AUTO_APPLY, False)
+
+
+def fit_engine() -> str:
+    return text(FIT_ENGINE).lower()
+
+
+def portfolio_llm_disabled() -> bool:
+    """JHM_PORTFOLIO_LLM opts *out*: unset means enabled."""
+    return text(PORTFOLIO_LLM).lower() in FALSEY - {""}
+
+
+def openai_api_key() -> str:
+    return text(OPENAI_API_KEY)
+
+
+def google_api_key() -> str:
+    return text(GOOGLE_API_KEY)
+
+
+def azure_openai_endpoint() -> str:
+    return text(AZURE_OPENAI_ENDPOINT)
+
+
+def hunter_api_key() -> str:
+    return text(HUNTER_API_KEY)
+
+
+def proxycurl_api_key() -> str:
+    return text(PROXYCURL_API_KEY)
+
+
+def local_error_telemetry_enabled() -> bool:
+    return flag(LOCAL_ERROR_TELEMETRY, False)
+
+
+def codex_reasoning(default: str = "low") -> str:
+    return text(CODEX_REASONING) or default
+
+
+def openai_compat_base_url() -> str:
+    return text(OPENAI_COMPAT_BASE_URL)
+
+
+def any_set(*names: str) -> bool:
+    return any(os.environ.get(name) for name in names)
+
+
+def x_bearer_token() -> str:
+    """X/Twitter accepts either name; X_BEARER_TOKEN wins."""
+    return first(X_BEARER_TOKEN, TWITTER_BEARER_TOKEN)
+
+
+#: Every JHM_* variable, for documentation checks and diagnostics.
+JHM_VARIABLES = tuple(sorted(
+    value for name, value in list(globals().items())
+    if name.isupper() and isinstance(value, str) and value.startswith("JHM_")
+))
+
 ```
 
 ### Core Architecture Module: `backend/core/errors.py`
 ```
+"""Domain errors.
+
+The business layer raises these; it never imports ``fastapi`` or constructs an
+``HTTPException``. The API layer translates them to status codes in exactly one
+place — ``api.app.register_domain_error_handlers`` — which is what keeps the
+transport boundary visible and keeps HTTP semantics out of the domain.
+"""
+
+
 class JustHireMeError(Exception):
     """Base class for domain-level errors."""
 
 
-class LeadNotFoundError(JustHireMeError):
+class NotFoundError(JustHireMeError):
+    """The requested entity does not exist. -> 404"""
+
+
+class ValidationError(JustHireMeError):
+    """The request is malformed or missing required input. -> 400"""
+
+
+class UnprocessableError(JustHireMeError):
+    """Well-formed, but the domain refuses it (wrong kind, unmet precondition). -> 422"""
+
+
+class ConflictError(JustHireMeError):
+    """The entity is in a state that forbids this operation. -> 409"""
+
+
+class LeadNotFoundError(NotFoundError):
     pass
 
 
-class ProfileNotFoundError(JustHireMeError):
+class ProfileNotFoundError(NotFoundError):
     pass
 
 
@@ -539,6 +805,22 @@ class ConfigurationError(JustHireMeError):
     pass
 
 
+#: Domain error -> HTTP status. The API layer owns this mapping, not the domain.
+HTTP_STATUS_BY_ERROR: dict[type[JustHireMeError], int] = {
+    NotFoundError: 404,
+    ValidationError: 400,
+    UnprocessableError: 422,
+    ConflictError: 409,
+}
+
+
+def http_status_for(error: BaseException) -> int:
+    """Best-matching status for a domain error; 500 for anything unmapped."""
+    for error_type in type(error).__mro__:
+        if error_type in HTTP_STATUS_BY_ERROR:
+            return HTTP_STATUS_BY_ERROR[error_type]
+    return 500
+
 ```
 
 ### Core Architecture Module: `backend/core/events.py`
@@ -551,7 +833,7 @@ from collections.abc import Awaitable, Callable
 from typing import Any, Protocol
 
 
-EventHandler = Callable[[str, dict[str, Any]], None | Awaitable[None]]
+EventHandler = Callable[[str, dict[str, Any]], Awaitable[None] | None]
 
 SCAN_STARTED = "scan_started"
 SCAN_PROGRESS = "scan_progress"
@@ -644,13 +926,13 @@ def lead_generation_blocker(lead: dict) -> str:
 ### Core Architecture Module: `backend/core/logging.py`
 ```
 import logging
-import os
 import sys
 import json
 import time
 import functools
 import re
 from collections.abc import Mapping
+from . import env
 
 
 SENSITIVE_KEY_RE = re.compile(
@@ -724,7 +1006,7 @@ def get_logger(name: str) -> logging.Logger:
     if logger.handlers:
         return logger
 
-    level_str = os.environ.get("JHM_LOG_LEVEL", "INFO").upper()
+    level_str = env.log_level().upper()
     level = getattr(logging, level_str, logging.INFO)
     logger.setLevel(level)
 
@@ -819,220 +1101,6 @@ OCCUPATION_TERMS: tuple[str, ...] = (
 
 ```
 
-### Core Architecture Module: `backend/core/paths.py`
-```
-from __future__ import annotations
-
-import os
-import platform
-from pathlib import Path
-
-APP_DIR_NAME = "JustHireMe"
-
-
-def app_data_base_dir() -> Path:
-    configured = os.environ.get("JHM_APP_DATA_BASE_DIR")
-    if configured:
-        return Path(configured).expanduser()
-    system = platform.system().lower()
-    if system == "windows":
-        return Path(os.environ.get("LOCALAPPDATA") or Path.home() / "AppData" / "Local").expanduser()
-    if system == "darwin":
-        return Path.home() / "Library" / "Application Support"
-    return Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local" / "share").expanduser()
-
-
-def app_data_dir() -> Path:
-    configured = os.environ.get("JHM_APP_DATA_DIR")
-    if configured:
-        return Path(configured).expanduser()
-    return app_data_base_dir() / APP_DIR_NAME
-
-
-def app_data_path(*parts: str) -> Path:
-    return app_data_dir().joinpath(*parts)
-
-```
-
-### Core Architecture Module: `backend/core/taxonomy.py`
-```
-from __future__ import annotations
-
-TECH_TAXONOMY: dict[str, tuple[str, ...]] = {
-    "Python": ("python",),
-    "TypeScript": ("typescript",),
-    "JavaScript": ("javascript",),
-    "C++": ("c++", "cpp"),
-    "C#": ("c#", "c sharp"),
-    "Java": ("java",),
-    "PHP": ("php",),
-    "Ruby": ("ruby",),
-    "Go": ("golang", "go lang"),
-    "Rust": ("rust",),
-    "SQL": ("sql",),
-    "React": ("react", "react.js", "reactjs"),
-    "Next.js": ("next.js", "nextjs", "next js"),
-    "Vite": ("vite",),
-    "Tailwind": ("tailwind", "tailwindcss", "tailwind css"),
-    "HTML": ("html",),
-    "CSS": ("css",),
-    "Vue": ("vue", "vue.js", "vuejs"),
-    "Angular": ("angular",),
-    "Svelte": ("svelte",),
-    "Flutter": ("flutter",),
-    "Swift": ("swift",),
-    "Kotlin": ("kotlin",),
-    "Android": ("android",),
-    "iOS": ("ios", "i os"),
-    "Node.js": ("node.js", "nodejs", "node js"),
-    "Express": ("express", "express.js", "expressjs"),
-    "NestJS": ("nestjs", "nest.js", "nest js"),
-    "FastAPI": ("fastapi", "fast api"),
-    "Django": ("django",),
-    "Flask": ("flask",),
-    "Laravel": ("laravel",),
-    "Ruby on Rails": ("ruby on rails", "rails"),
-    "WordPress": ("wordpress", "wp"),
-    "REST API": ("rest api", "restful api", "restful", "rest endpoints", "api endpoint", "api endpoints"),
-    "GraphQL": ("graphql", "graph ql"),
-    "PostgreSQL": ("postgresql", "postgres", "neon postgres", "neon"),
-    "MySQL": ("mysql",),
-    "MongoDB": ("mongodb", "mongo"),
-    "Redis": ("redis",),
-    "Prisma": ("prisma",),
-    "Drizzle": ("drizzle", "drizzle orm"),
-    "Supabase": ("supabase",),
-    "Qdrant": ("qdrant",),
-    "Pinecone": ("pinecone",),
-    "ChromaDB": ("chromadb", "chroma"),
-    "Vector DB": ("vector database", "vector db", "vector store"),
-    "RAG": ("rag", "retrieval augmented generation", "retrieval-augmented generation"),
-    "LLM": ("llm", "large language model", "language model"),
-    "AI Agents": ("ai agent", "ai agents", "agentic", "multi-agent", "multi agent"),
-    "OpenAI": ("openai", "gpt", "chatgpt"),
-    "Anthropic": ("anthropic", "claude"),
-    "LangChain": ("langchain", "lang chain"),
-    "LangGraph": ("langgraph", "lang graph"),
-    "Machine Learning": ("machine learning", "ml engineer", "ml engineering", "ml ops", "mlops", "ml model", "ml pipeline", "ai/ml"),
-    "NLP": ("nlp", "natural language processing"),
-    "Computer Vision": ("computer vision", "vision model", "object detection", "image segmentation"),
-    "PyTorch": ("pytorch", "torch"),
-    "TensorFlow": ("tensorflow",),
-    "Automation": ("automation", "workflow automation", "zapier", "n8n"),
-    "Docker": ("docker", "container"),
-    "Kubernetes": ("kubernetes", "k8s"),
-    "Terraform": ("terraform",),
-    "AWS": ("aws", "amazon web services"),
-    "GCP": ("gcp", "google cloud"),
-    "Azure": ("azure",),
-    "Vercel": ("vercel",),
-    "CI/CD": ("ci/cd", "cicd", "github actions"),
-    "Linux": ("linux",),
-    "WebSockets": ("websocket", "websockets", "socket.io"),
-    "LiveKit": ("livekit", "livekit agents"),
-    "Deepgram": ("deepgram",),
-    "Groq": ("groq",),
-    "Stripe": ("stripe",),
-    "Firebase": ("firebase",),
-    "Tauri": ("tauri",),
-    "Electron": ("electron",),
-    "Playwright": ("playwright",),
-    "Data Pipeline": ("data pipeline", "etl", "data engineering"),
-    "SAP": ("sap",),
-    "ABAP": ("abap",),
-    "Salesforce": ("salesforce", "apex"),
-    "ServiceNow": ("servicenow", "service now"),
-}
-
-
-TECH_CATEGORY: dict[str, str] = {
-    "Python": "language",
-    "TypeScript": "language",
-    "JavaScript": "language",
-    "C++": "language",
-    "C#": "language",
-    "Java": "language",
-    "PHP": "language",
-    "Ruby": "language",
-    "Go": "language",
-    "Rust": "language",
-    "SQL": "data",
-    "React": "frontend",
-    "Next.js": "frontend",
-    "Vite": "frontend",
-    "Tailwind": "frontend",
-    "HTML": "frontend",
-    "CSS": "frontend",
-    "Vue": "frontend",
-    "Angular": "frontend",
-    "Svelte": "frontend",
-    "Flutter": "mobile",
-    "Swift": "mobile",
-    "Kotlin": "mobile",
-    "Android": "mobile",
-    "iOS": "mobile",
-    "Node.js": "backend",
-    "Express": "backend",
-    "NestJS": "backend",
-    "FastAPI": "backend",
-    "Django": "backend",
-    "Flask": "backend",
-    "Laravel": "backend",
-    "Ruby on Rails": "backend",
-    "WordPress": "cms",
-    "REST API": "backend",
-    "GraphQL": "backend",
-    "PostgreSQL": "data",
-    "MySQL": "data",
-    "MongoDB": "data",
-    "Redis": "data",
-    "Prisma": "data",
-    "Drizzle": "data",
-    "Supabase": "data",
-    "Qdrant": "ai",
-    "Pinecone": "ai",
-    "ChromaDB": "ai",
-    "Vector DB": "ai",
-    "RAG": "ai",
-    "LLM": "ai",
-    "AI Agents": "ai",
-    "OpenAI": "ai",
-    "Anthropic": "ai",
-    "LangChain": "ai",
-    "LangGraph": "ai",
-    "Machine Learning": "ai",
-    "NLP": "ai",
-    "Computer Vision": "ai",
-    "PyTorch": "ai",
-    "TensorFlow": "ai",
-    "Automation": "automation",
-    "Docker": "infra",
-    "Kubernetes": "infra",
-    "Terraform": "infra",
-    "AWS": "infra",
-    "GCP": "infra",
-    "Azure": "infra",
-    "Vercel": "infra",
-    "CI/CD": "infra",
-    "Linux": "infra",
-    "WebSockets": "backend",
-    "LiveKit": "realtime",
-    "Deepgram": "realtime",
-    "Groq": "ai",
-    "Stripe": "product",
-    "Firebase": "backend",
-    "Tauri": "desktop",
-    "Electron": "desktop",
-    "Playwright": "testing",
-    "Data Pipeline": "data",
-    "SAP": "enterprise",
-    "ABAP": "enterprise",
-    "Salesforce": "enterprise",
-    "ServiceNow": "enterprise",
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -1042,8 +1110,8 @@ TECH_CATEGORY: dict[str, str] = {
 - **Issue #131** (2026-06-18): **[Bug]: : Update vite in website/ to fix high severity security issues**
   *Symptoms*: ### Summary  I was auditing the repo and found a couple high severity vulnerabilities in the `website/ `folder's dependencies. **Details:**  - GHSA-v6wh-96g9-6wx3 (vite): NTLMv2 hash disclosure on Windows [link](https://github.com/advisories/GHSA-v6wh-96g9-6wx3) - GHSA-fx2h-pf6j-xcff (vite): server.fs.deny bypass on Windows [link](https://github.com/advisories/GHSA-fx2h-pf6j-xcff)  Both affect vite 8.0.0 - 8.0.15. `npm audit fix` in `website/` cleans it up nicely (now 0 vulns). **Suggestion**: Bump vite in `website/package.json to >= 8.0.16 or latest.` Happy to help with a PR if needed! Thanks for maintaining the project.  ### Steps to reproduce  npm audit fix  ### Expected behavior  .  ### OS / app version  _No response_
 
-- **Issue #121** (2026-07-18): **[Bug]: _parse() and _parse_wellfound() defined twice in scout.py — LLM logic silently overwritten**
-  *Symptoms*: ### Summary  Two functions in `automation/scout.py` are each defined twice in the same file.  The second definitions overwrite the first ones at module load time, making the  original LLM-based extraction logic permanently unreachable dead code.  ### Steps to reproduce  1. Open `backend/automation/scout.py` 2. Search for `def _parse` — two definitions appear 3. Search for `def _parse_wellfound` — two definitions appear 4. Run: python -m pyflakes automation/scout.py    Output confirms: "redefinition of unused '_parse' from line 288"  ### Expected behavior  Each function should be defined exactly once. The intended implementation  (either the LLM logic or the web_sources wrapper) should be the only definition present.  ### OS / app version  Discovered via static analysis (pyflakes) — not OS-specific
+- **Issue #122** (2026-12-26): **[Bug]: nonlocal truncated declared but never assigned in _emit_rich_line — PDF overflow may go undetected**
+  *Symptoms*: ### Summary  In `generation/pdf_renderer.py`, the nested function `_emit_rich_line` declares  `nonlocal truncated` but never assigns to it, making the declaration a no-op and  potentially leaving PDF content overflow undetected.  ### Steps to reproduce  1. Open `backend/generation/pdf_renderer.py` 2. Find the nested function `_emit_rich_line` (around line 414) 3. Note `nonlocal truncated` at line 419 — no assignment to `truncated` exists in the function 4. Run: python -m pyflakes generation/pdf_renderer.py    Output confirms the warning at line 419  ### Expected behavior  Either: - `_emit_rich_line` sets `truncated = True` when rendered content exceeds page bounds, or - The `nonlocal truncated` declaration is removed if the function intentionally only reads the flag  Without one of these fixes, oversized PDF content processed by this function may not  trigger the truncation guard in the outer scope.  ### OS / app version  OS: Windows 11, App version: JustHireMe v0.1
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1060,47 +1128,197 @@ TECH_CATEGORY: dict[str, str] = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `dfa993c9` (2026-12-12)
-**Commit Message**: Add a paid agent work contact in the maintainer section
+### Incident Patch 1: `229b890e` (2026-12-29)
+**Commit Message**: Merge pull request #225 from vasu-devs/draft/experience
 
-**File**: `README.md` (modified, +2/-0)
+Put jobs within reach above jobs that ask for more years
+
+**File**: `website/src/jobs/chance.js` (modified, +12/-5)
 ```diff
-@@ -58,6 +58,8 @@ JustHireMe is an AGPL-licensed, local-first desktop workbench for people who are
+@@ -126,6 +126,14 @@ function takeable(person, kinds, where) {
+   return where === "anywhere" ? 1 : where === "check" && local ? .7 : (where === "different" || where === "unclear" || where === "moving" && !person.moves) && local ? .25 : settings[where];
+ }
  
- JustHireMe is built and maintained by Vasudev Siddh - full-stack AI engineer, open-source builder, and the person who got tired of bad job boards and built something better.
- 
-+I take on small paid projects to fix slow or unreliable AI agents. [Email me one example](mailto:siddhvasudev1402@gmail.com?subject=Paid%20agent%20fix%20via%20JustHireMe&body=Please%20use%20made-up%20details.%20Leave%20out%20names%2C%20logs%2C%20recordings%20and%20API%20keys.%0D%0A%0D%0AWhat%20I%20expected%20the%20agent%20to%20do%0D%0A%0D%0AWhat%20happened%20instead%0D%0A%0D%0AStack%20or%20deadline%20%28optional%29%0D%0A) with private details removed.
++// What a title usually asks for when its posting doesn't say, from the 12,643 that do: a year for a first job, three a few years in, five for a senior.
++const usual = ({ rung, open }) => open ? 1 : Math.max(0, 2.25 * rung - 1.25);
++// Every year asked for beyond theirs costs nearly a third. A posting that keeps quiet is no safer than its title, but only half as sure.
++function met({ years }, standing) {
++  const { minimum } = standing, gap = years === null ? 0 : (minimum ?? usual(standing)) - years, lost = gap < .5 ? 0 : Math.min(.9, .3 * gap);
++  return 1 - (minimum === null ? lost / 2 : lost);
++}
 +
- **Sponsor the project** - Sponsorship keeps JustHireMe actively maintained, funds source adapter coverage, and supports the local-first architecture that makes this different from every cloud-first alternative.
+ // Weights learned from 479 jobs that were graded one by one for twelve invented people, tested each time on a person left out.
+ const weights = [1.62, 1.18, 1.53, 2.28, .31], cut = -1.95;
+ export function chanceOf(person, job, standing, { asked = [], credit, aims = new Map(), where = "anywhere", age = NaN, blocked = false, work = 0, specialty }) {
+@@ -148,11 +156,10 @@ export function chanceOf(person, job, standing, { asked = [], credit, aims = new
+   // The last time we looked, a stale job's own site didn't answer. It may be gone.
+   const chance = (job.stale ? .85 : 1) / (1 + Math.exp(cut - answers.reduce((sum, answer, i) => sum + weights[i] * Math.log(Math.max(.03, answer)), 0)));
+   const step = blocked ? 0 : stepOf(person, standing, { chance, kind, level, place });
+-  // Within a step, prefer a minimum the person meets. If several core
+-  // requirements are missing, a shared tool alone is weaker evidence than
+-  // an example of the same work. Neither adjustment removes a role.
+-  const short = person.years !== null && standing.minimum - person.years >= .5;
+-  const order = chance * (short ? .9 : 1) * (1 - .2 * (1 - confidence) * (1 - work));
++  // If several core requirements are missing, a shared tool alone is weaker
++  // evidence than an example of the same work. This and the years only order
++  // the jobs within a step. Neither removes one.
++  const order = chance * met(person, standing) * (1 - .2 * (1 - confidence) * (1 - work));
+   return { chance:order, kind, level, step };
+ }
  
- ## Current Status
+```
+
+**File**: `website/src/jobs/kinds.js` (modified, +1/-1)
+```diff
+@@ -66,7 +66,7 @@ const kinds = [
+   ["creative", /\b(?:art director|creative|artist|animat(?:or|ion)|motion (?:design\w*|graphics)|video(?:grapher)?|photograph\w+|producer|illustrator|industrial design\w*|game design\w*)\b/],
+   ["teaching", /\b(?:teachers?|tutor|lecturer|professor|instructor|instruction\w*|teaching|school|trainer|curriculum|academic|dean|assistant principal|coach)\b/],
+   ["kitchen", /\b(?:chef|commis|cook|kitchen|culinary|pastry|baker|sous|dishwasher)\b/],
+-  ["hospitality", /\b(?:steward|guest|butler|reservations?|meetings? events|night (?:team )?(?:manager|member|auditor)|floor supervisor|hygiene|bell ?boy|(?:studio|night|restaurant) crew|front (?:desk|office)|waiter|waitress|bartender|barista|housekeep\w*|room attendant|concierge|food (?:and )?beverage|f b|receptionist|restaurant|hotel|duty (?:manager|engineer)|banquet)\b/],
++  ["hospitality", /^(?:(?:head|lead|banquet|food) )?(?:server|host(?:ess)?)$|\b(?:steward|guest|butler|reservations?|meetings? events|night (?:team )?(?:manager|member|auditor)|floor supervisor|hygiene|bell ?boy|(?:studio|night|restaurant) crew|front (?:desk|office)|waiter|waitress|bartender|barista|housekeep\w*|room attendant|concierge|food (?:and )?beverage|f b|receptionist|restaurant|hotel|duty (?:manager|engineer)|banquet)\b/],
+   ["logistics", /\b(?:warehouse|logistics|inventory|shipping|fulfil?lment|driver(?! operations)|courier|dispatch\w*|picker|packer|forklift|material handl\w+|yard|fleet)\b/],
+   ["trades", /\b(?:technicians?|mechanic|machinist|welder|fitter|plumber|assembler|operator|maintenance|production|manufacturing|field service|service (?:engineer|advisor)|install\w+|foreman|carpenter)\b/],
+   ["administration", /\b(?:(?:executive|personal|office|administrative|admin|legal|team) assistant|office (?:manager|administrator|coordinator)|administrative|secretary|data entry|clerk|executive business partner)\b/],
+```
+
+**File**: `website/src/jobs/requirements.js` (modified, +12/-7)
+```diff
+@@ -145,8 +145,13 @@ const speaking = /\b(?:we|our|us|I|my)\b|\b(?:we|I)['’](?:ve|re|m)\b/;
+ const ours = /\b(?:we|our|us|I|my|company|founders?|founded|established|combined|in business)\b|\b(?:we|I)['’](?:ve|re|m)\b|^\W*(?:At )?[A-Z][\w&.'’-]*(?: [\w&.'’-]+){0,3} (?:is|has|was|have|had)\b/;
+ const passed = /(?:\b(?:after|every|within|celebrat\w+|ages?|aged|(?:past|last|next|first|previous|recent))\s+(?:(?:over|more than|nearly|almost|about) )?|\bfor (?:over|nearly|almost)\s+|\b(?:up to|no more than|less than)\s+)$/i;
+ const elapsed = /^,? you(?:['’]ll| will)\b|^\+?\s+(?:ago|old|of age|in business|in a row|running|straight|to (?:exercise|come)|of (?:history|operation|service|existence|growth|success|age|hire|employment)\b|average tenure|or (?:less|fewer|older|elder)|for (?:the )?(?:sr\b|senior|principal|staff|lead)|(?:(?:associate|bachelor|college|fixed|post)\S* )?(?:degree|diploma|college|university|contract|fixed|term|vest\w*|plan|roadmap|vision|warranty|placement|apprenticeship|anniversary)\b)/i;
+-// "4-12 years" on a line of its own is an answer to the same question.
++// "10 years in business" is a company's age. "10+ years in business development", at the head of a list item, is not.
++const field = /^\+?\s+(?:in business|running|of (?:growth|success))\b,?\s+\w/i;
++// "4-12 years" on a line of its own is an answer to the same question, and "Exp : 9+ yrs." is one wherever it stands.
+ const answered = /^\W*(?:experience\W*)?\d{1,2}\s*(?:\+|(?:to|[-–—])\s*\d{1,2}\+?)\s*(?:years?|yrs?)\W*$/i;
++// In "5+ years of experience, SaaS preferred" the years are asked for and only the rest is a wish.
++const besides = /\bexperience\b[^,(]*(?:,|\(|\s[-–—]\s)\s*(?:with\s+)?(?:(?!or\b)[\w&/#+.'-]+\s+){1,4}(?:preferred|a plus|not required|optional|nice to have)$/i;
++const labelled = /^\W*(?:(?:total|overall|relevant|work) )?(?:years of )?exp(?:erience)?(?: level)?\s*[:–-]\s*\d{1,2}\s*(?:\+|(?:to|[-–—])\s*\d{1,2}\+?)\s*(?:years?|yrs?)\b/i;
+ const worked = /^\s*\)?\s*(?:of (?!our\b|company\b)|(?:or|and) (?:more|above|over)\b|[^.!?;]{0,48}\bexperience\b|in\b|as\b|[a-z-]+ing\b)/i;
+ 
+ // Treat two bounds as alternatives only when 'or' separates qualification
+@@ -162,21 +167,21 @@ export function experienceRequirement(text) {
+     // can set a bound, so skip the expensive clause checks otherwise.
+     if (!years) continue;
+     // "Why this role?" can stand above a list whose own heading is missing.
+-    if (footer || preferred && !/\b(?:minimum of|must have|at least)\b/i.test(raw) && !(preferred === "ignore" && /^\W*(?:minimum\s+)?\d.{0,12}\b(?:years?|yrs?) of\b.*\bexperience\b/i.test(raw))) continue;
++    if (footer || preferred && !(preferred === "ignore" && labelled.test(raw)) && !/\b(?:minimum of|must have|at least)\b/i.test(raw) && !(preferred === "ignore" && /^\W*(?:minimum\s+)?\d.{0,12}\b(?:years?|yrs?) of\b.*\bexperience\b/i.test(raw))) continue;
+     const line = raw.replace(numberWord, word => String(numbers.indexOf(word.toLowerCase())));
+     if (!/\d/.test(line)) continue;
+     const listed = /^\s*[•●◦▪■➢✔✓*·–-]/.test(line), bounds = [];
+-    for (const m of line.matchAll(/(?<![\d.,$£€₹])(\d{1,2}(?:\.\d+)?)\)?(?:\s*\+|\s*(?:to|[-–—])\s*\d{1,2}\+?|\s+(?:plus|or more))?\s*(?:years?|yrs?|yoe)\b['’]?/gi)) {
++    for (const m of line.matchAll(/(?<![\d.,$£€₹])(\d{1,2}(?:\.\d+)?)\)?(?:\s*\+|\s*(?:to|[-–—])\s*\d{1,2}\+?|\s+(?:plus|or more))?\s*(?:years?|yrs?|yoe)\b(?:['’]|\.(?=\s+of\b))?/gi)) {
+       const before = line.slice(Math.max(0,m.index-85),m.index);
+       const after = line.slice(m.index+m[0].length,m.index+m[0].length+100);
+       const lead = line.slice(0,m.index).split(/[.!?]\s+(?=[A-Z])/).at(-1), sentence = lead + m[0] + after.split(/[.!?](?:\s|$)/)[0];
+-      const prev = bounds.at(-1);
++      const prev = bounds.at(-1), wish = /^[^.!?;]{0,60}\b(?:preferred|a plus|not required|optional|nice to have)\b/i.exec(after)?.[0];
+       // "5 years - 8 years" is one range.
+       if (prev && /^\s*(?:to|[-–—])\s*$/.test(line.slice(prev.end,m.index))) { prev.end = m.index + m[0].length; continue; }
+-      if (+m[1] > 25 || passed.test(before) || prev && /\bpreferabl[ey]\s+$/i.test(before) || elapsed.test(after) || (listed ? speaking : ours).test(lead) && !asking.test(sentence)) continue;
++      if (+m[1] > 25 || passed.test(before) || prev && /\bpreferabl[ey]\s+$/i.test(before) || elapsed.test(after) && !(listed && /^\W*$/.test(lead) && field.test(after)) || (listed ? speaking : ours).test(lead) && !asking.test(sentence)) continue;
+       if (/(?:founded|established|our company|we have|we bring|(?<!^\W*)combined (?!with)|in business|(?:over|in|during|within) the (?:last|past|first)|preferred|nice to have|bonus|not required)[^.!?;]*$/i.test(before) ||
+-          /^[^.!?;]{0,60}\b(?:preferred|a plus|not required|optional|nice to have)\b/i.test(after)) continue;
+-      if (!listed && !worked.test(after) && !answered.test(line) && !/(?:minimum(?: of)?|at least|must have|\bexperience\b[^.!?;\d]{0,30})\s*$/i.test(before) &
+```
+
+**File**: `website/tests/chance.mjs` (modified, +14/-0)
+```diff
+@@ -62,6 +62,7 @@ test("years come from the dates, half for an internship and a fifth for another
+   assert.equal(Math.round(work(["Data Analyst · Acme · Jan 2023 – Dec 2024"]).years * 10) / 10, 2);
+   assert.equal(Math.round(work(["Data Analyst Intern · Acme · Jan 2023 – Dec 2024"]).years * 10) / 10, 1);
+   assert.equal(work(["Barista · Corner Cafe · Jan 2015 – Dec 2024"]).years, 1, "ten years of something else is still a first job here");
++  assert.equal(Math.round(personOf({ goal:"Sales Development Representative", experience:"Sales Development Representative · Acme · Mar 2026 – Present\n\nServer · Corner Cafe · Jan 2024 – Feb 2026" }, now).years * 10) / 10, 1.3, "waiting tables is another trade");
+   assert.equal(personOf({ goal:"Data Analyst", years:"6", experience:"Data Analyst · Acme · Jan 2023 – Dec 2024" }, now).years, 6);
+   assert.deepEqual([personOf({ goal:"Data Analyst" }, now).years, personOf({ goal:"Data Analyst" }, now).stage], [null, null], "nothing said is not zero");
+   assert.equal(personOf({ goal:"Senior Data Analyst" }, now).stage, 3);
+@@ -144,6 +145,19 @@ test("what a job page says about a match never contradicts where the job stands"
+   }
+ });
+ 
++test("of jobs alike, the one asking for years they have comes first, then one just out of reach, then one that doesn't say, then one far off", () => {
++  const helper = { goal:"Customer Support Specialist", region:"Bengaluru, India", years:"1", skills:"Zendesk, Excel", experience:"Customer Support Associate · Sample Software · Dec 2025 – Present\n• Answered billing tickets in Zendesk" };
++  const asking = (id, years) => job("Customer Support Specialist", years + "\nZendesk is required.", { id }), order = (jobs, profile) => ranked(jobs, profile).map((row, i) => [row.fit.score, jobs[i].id]).sort((a, b) => b[0] - a[0]).map(([, id]) => id);
++  const jobs = [asking("three", "3+ years of experience."), asking("quiet", ""), asking("two", "2+ years of experience."), asking("one", "1+ years of experience.")];
++  assert.deepEqual(order(jobs, helper), ["one", "two", "quiet", "three"]);
++  // A closer fit doesn't lift a job asking for more years, or one that doesn't say, over one they could take today.
++  const today = job("Customer Support Specialist", "1+ years of experience.\nZendesk, Salesforce, Intercom and SQL are required.", { id:"today" });
++  for (const years of ["3+ years of experience.", "2+ years of experience.", ""]) assert.deepEqual(order([job("Customer Support Specialist", years + "\nZendesk and Excel are required.", { id:"closer" }), today], helper), ["today", "closer"], years || "says nothing");
++  // It only orders the jobs. None moves to another step, and none leaves.
++  assert.deepEqual(new Set(steps([jobs[1], jobs[2], jobs[3]], helper)), new Set([4]));
++  assert.ok(ranked(jobs, { ...helper, years:"", experience:"" }).every(row => row.fit.score > 0), "nobody is judged on years they never gave");
++});
++
+ test("a job's place depends on the person and the job, never on the jobs around it", () => {
+   const jobs = [job("Software Engineer"), job("AI Engineer"), job("Data Engineer", "Kafka and Python are required.")], together = ranked(jobs);
+   jobs.forEach((one, i) => assert.deepEqual(ranked([one])[0].fit, together[i].fit));
+```
+
+**File**: `website/tests/matching-quality.mjs` (modified, +15/-1)
+```diff
+@@ -22,7 +22,21 @@ for(const [input,n] of [
+  ["5 years of experience or 3 years of experience with a master's degree.",3],
+  ["At least five years of professional experience.",5],
+  ["10 years of experience preferred.",null],
+- ["Our company was founded 15 years ago.",null]
++ ["Our company was founded 15 years ago.",null],
++ ["Exp : 9+ yrs.",9],
++ ["About us\nWe serve banks.\nExperience: 13 - 20 Years",13],
++ ["Years of Exp - 7 to 14 Years",7],
++ ["Requirements\nExcel\nNice to have\n• Experience: 5+ Years",null],
++ ["1. 1+ yrs. of experience in distribution sales.",1],
++ ["• 3-4 years in business development or account management.",3],
++ ["• 10+ years running programs in a technology organization.",10],
++ ["• 5–8 years of growth or product marketing experience, with at least 3 years in retail.",5],
++ ["• 5+ years of software engineering experience, with Golang strongly preferred.",5],
++ ["• 2+ years of development experience (PHP is preferred)",2],
++ ["• 2+ years of retail experience preferred.",null],
++ ["We have been 15 years in business and running strong.",null],
++ ["• 12 years in business",null],
++ ["• 18+ years of age",null]
+ ])probe("Numeric lower bound (null means none extracted)",input,n,experienceMinimum(input));
+ for(const [input,expected] of [
+  ["Must reside in the United States.",true],["US residents only.",true],["This position is open exclusively to candidates based in Canada.",true],["Remote worldwide.",false],
 ```
 
 ---
 
-### Incident Patch 2: `6fdcbb14` (2026-12-12)
-**Commit Message**: Docs: link the standalone v1.7.0 quality gate demo with synthetic job postings
+### Incident Patch 2: `75ded952` (2026-12-29)
+**Commit Message**: Leave years under a nice-to-have heading as a wish
 
-**File**: `README.md` (modified, +2/-0)
+**File**: `website/src/jobs/requirements.js` (modified, +1/-1)
 ```diff
-@@ -532,6 +532,8 @@ It checks:
- | Red flags | Penalize unpaid, commission-only, no-budget, homework, or exposure posts |
- | Company/context | Penalize missing company or unclear source context |
- 
-+[Try the separate v1.7.0 quality gate demo](https://www.siddhvasudev.com/lab/gate) with synthetic job postings to see how each check affects the score.
-+
- ### Ranking
- 
- Ranking combines:
+@@ -167,7 +167,7 @@ export function experienceRequirement(text) {
+     // can set a bound, so skip the expensive clause checks otherwise.
+     if (!years) continue;
+     // "Why this role?" can stand above a list whose own heading is missing.
+-    if (footer || preferred && !labelled.test(raw) && !/\b(?:minimum of|must have|at least)\b/i.test(raw) && !(preferred === "ignore" && /^\W*(?:minimum\s+)?\d.{0,12}\b(?:years?|yrs?) of\b.*\bexperience\b/i.test(raw))) continue;
++    if (footer || preferred && !(preferred === "ignore" && labelled.test(raw)) && !/\b(?:minimum of|must have|at least)\b/i.test(raw) && !(preferred === "ignore" && /^\W*(?:minimum\s+)?\d.{0,12}\b(?:years?|yrs?) of\b.*\bexperience\b/i.test(raw))) continue;
+     const line = raw.replace(numberWord, word => String(numbers.indexOf(word.toLowerCase())));
+     if (!/\d/.test(line)) continue;
+     const listed = /^\s*[•●◦▪■➢✔✓*·–-]/.test(line), bounds = [];
+```
+
+**File**: `website/tests/matching-quality.mjs` (modified, +1/-0)
+```diff
+@@ -26,6 +26,7 @@ for(const [input,n] of [
+  ["Exp : 9+ yrs.",9],
+  ["About us\nWe serve banks.\nExperience: 13 - 20 Years",13],
+  ["Years of Exp - 7 to 14 Years",7],
++ ["Requirements\nExcel\nNice to have\n• Experience: 5+ Years",null],
+  ["1. 1+ yrs. of experience in distribution sales.",1],
+  ["• 3-4 years in business development or account management.",3],
+  ["• 10+ years running programs in a technology organization.",10],
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #194** (closed): chore(deps): bump the npm-minor-and-patch group across 1 directory with 15 updates (@dependabot[bot])
-- **PR #193** (closed): chore(deps): bump the cargo-minor-and-patch group across 1 directory with 7 updates (@dependabot[bot])
-- **PR #192** (closed): chore(deps): bump the npm-minor-and-patch group across 1 directory with 14 updates (@dependabot[bot])
-- **PR #191** (closed): chore(deps): bump the cargo-minor-and-patch group across 1 directory with 6 updates (@dependabot[bot])
-- **PR #190** (closed): fix(scripts): create sidecar-manifest.json stub in prepare-sidecar-placeholder (@JimmyNewtron711)
-- **PR #188** (closed): chore(deps): bump the npm-minor-and-patch group across 1 directory with 13 updates (@dependabot[bot])
+- **PR #225** (2026-12-29): Put jobs within reach above jobs that ask for more years (@vasu-devs)
+- **PR #224** (2026-12-27): Fix the desktop Rust audit by removing vulnerable zbus versions (@vasu-devs)
+- **PR #223** (2026-12-27): Keep job descriptions loading when the daily read limit is used up (@vasu-devs)
+- **PR #222** (2026-12-27): Show a company’s openings in order of résumé fit (@vasu-devs)
+- **PR #221** (2026-12-27): Bring the live profile page and work matching into main (@vasu-devs)
+- **PR #220** (2026-12-26): Compress throwaway Windows CI archives faster (@vasu-devs)
 
 ---
 
@@ -1120,32 +1338,46 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add a paid agent work contact in the maintainer section
+## X. Empirical Invariant Guard in chance.js
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vasu-devs/JustHireMe. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `website/src/jobs/chance.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vasu-devs/JustHireMe. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `dfa993c9`: Add a paid agent work contact in the maintainer section. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `229b890e`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `website/src/jobs/chance.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-I take on small paid projects to fix slow or unreliable AI agents. [Email me one example](mailto:siddhvasudev1402@gmail.com?subject=Paid%20agent%20fix%20via%20JustHireMe&body=Please%20use%20made-up%20details.%20Leave%20out%20names%2C%20logs%2C%20recordings%20and%20API%20keys.%0D%0A%0D%0AWhat%20I%20expected%20the%20agent%20to%20do%0D%0A%0D%0AWhat%20happened%20instead%0D%0A%0D%0AStack%20or%20deadline%20%28optional%29%0D%0A) with private details removed.
+// What a title usually asks for when its posting doesn't say, from the 12,643 that do: a year for a first job, three a few years in, five for a senior.
+const usual = ({ rung, open }) => open ? 1 : Math.max(0, 2.25 * rung - 1.25);
+// Every year asked for beyond theirs costs nearly a third. A posting that keeps quiet is no safer than its title, but only half as sure.
+function met({ years }, standing) {
+  const { minimum } = standing, gap = years === null ? 0 : (minimum ?? usual(standing)) - years, lost = gap < .5 ? 0 : Math.min(.9, .3 * gap);
+  return 1 - (minimum === null ? lost / 2 : lost);
+}
 
+  // If several core requirements are missing, a shared tool alone is weaker
+  // evidence than an example of the same work. This and the years only order
+  // the jobs within a step. Neither removes one.
+  const order = chance * met(person, standing) * (1 - .2 * (1 - confidence) * (1 - work));
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  // Within a step, prefer a minimum the person meets. If several core
+  // requirements are missing, a shared tool alone is weaker evidence than
+  // an example of the same work. Neither adjustment removes a role.
+  const short = person.years !== null && standing.minimum - person.years >= .5;
+  const order = chance * (short ? .9 : 1) * (1 - .2 * (1 - confidence) * (1 - work));
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `dfa993c9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `229b890e` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

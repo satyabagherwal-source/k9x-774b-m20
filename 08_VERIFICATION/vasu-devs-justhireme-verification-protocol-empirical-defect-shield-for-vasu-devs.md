@@ -4,22 +4,22 @@
 {
   "source_repository": "vasu-devs/JustHireMe",
   "source_url": "https://github.com/vasu-devs/JustHireMe",
-  "source_version": "64280a98",
+  "source_version": "229b890e",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-28T13:36:45.557Z",
+  "timestamp": "2026-12-30T00:27:45.674Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-vasu-devs-justhireme",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [vasu-devs/JustHireMe](https://github.com/vasu-devs/JustHireMe) (Revision: `64280a98`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-28T13:36:45.557Z`  
+> **Provenance**: Harvested from [vasu-devs/JustHireMe](https://github.com/vasu-devs/JustHireMe) (Revision: `229b890e`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-30T00:27:45.674Z`  
 > **Learning ID**: `learn-github-vasu-devs-justhireme`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `vasu-devs/JustHireMe` (Commit: `64280a98`)
+- **Target Repository**: `vasu-devs/JustHireMe` (Commit: `229b890e`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vasu-devs-justhireme-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/vasu-devs/JustHireMe](https://github.com/vasu-devs/JustHireMe))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T13:36:43.251Z  
+> **Harvest Timestamp**: 2026-12-30T00:27:42.759Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Local-first AI job intelligence workbench for scraping roles, ranking fit, and generating tailored application materials.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 2298 stars
+- **Stars / Engagement**: 2295 stars
 
 ---
 
@@ -1127,829 +1127,197 @@ OCCUPATION_TERMS: tuple[str, ...] = (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `12206fe2` (2026-12-26)
-**Commit Message**: Merge pull request #218 from vasu-devs/fix/wrong-application-answers
+### Incident Patch 1: `229b890e` (2026-12-29)
+**Commit Message**: Merge pull request #225 from vasu-devs/draft/experience
 
-Stop applications going out with wrong answers, and cleanup discarding live leads
+Put jobs within reach above jobs that ask for more years
 
-**File**: `backend/automation/actuator.py` (modified, +4/-4)
+**File**: `website/src/jobs/chance.js` (modified, +12/-5)
 ```diff
-@@ -248,10 +248,10 @@ async def _fill_dom(p, j: dict, a: str):
- 
- 
- _SENSITIVE_QUESTION_RE = re.compile(
--    r"\b(sponsor(?:ship)?|work authori[sz]ation|visa|citizen(?:ship)?|race|ethnic|"
--    r"gender|sex(?:ual)?|disab|veteran|criminal|conviction|background check|"
--    r"salary|compensation|expected pay|notice period|relocat|privacy|terms|"
--    r"non[- ]?compete|bond|legal agreement|demographic)\b",
-+    r"\b(sponsor\w*|work authori[sz]ation|authori[sz]ed to work|visas?|citizen\w*|race|ethnic\w*|"
-+    r"gender|sex(?:ual\w*)?|disab\w*|veterans?|criminal|convict\w*|background checks?|"
-+    r"salary|compensation|expected pay|notice period|relocat\w*|privacy|terms|"
-+    r"non[- ]?compete|bonds?|legal agreements?|demographics?)\b",
-     re.I,
- )
- 
-```
-
-**File**: `backend/core/draft_folders.py` (added, +27/-0)
-```diff
-@@ -0,0 +1,27 @@
-+"""Names and finds a lead's draft folder, so every caller agrees on whose it is."""
-+
-+from __future__ import annotations
-+
-+import re
-+from pathlib import Path
-+
-+
-+def folder_suffix(job_id: object) -> str:
-+    return re.sub(r"[^a-zA-Z0-9_-]+", "-", str(job_id or ""))
-+
-+
-+def find_draft_folder(job_id: object, drafts_dir: Path) -> Path | None:
-+    """The folder that belongs to this lead, or None.
-+
-+    Older folders end in only the first 8 characters of the job_id. That still
-+    identifies a scraped lead (its id is a hash), but not a pasted link: those
-+    ids all start ``intake_``, so a short folder may hold another job's answers.
-+    """
-+    suffix = folder_suffix(job_id)
-+    if not suffix or not drafts_dir.exists():
-+        return None
-+    suffixes = [suffix]
-+    if re.match(r"[0-9a-f]{8}", suffix):
-+        suffixes.append(suffix[:8])
-+    folders = sorted(drafts_dir.iterdir())
-+    return next((p for s in suffixes for p in folders if p.name.endswith(f"-{s}") and p.is_dir()), None)
-```
-
-**File**: `backend/data/sqlite/leads.py` (modified, +19/-15)
-```diff
-@@ -468,14 +468,17 @@ def lead_cleanup_reasons(lead: dict) -> list[str]:
- 
- 
- def cleanup_bad_leads(limit: int = 1000, dry_run: bool = False, db_path: str = DEFAULT_DB_PATH) -> dict:
-+    """Discard junk leads nobody has acted on yet. Listing the statuses it may
-+    touch, rather than the ones it may not, keeps drafts, proposals and offers
-+    safe when a new status is added."""
-     limit = max(1, min(int(limit or 1000), 5000))
-     conn = get_connection(db_path)
-     try:
-         rows = conn.execute(
-             f"""
-             SELECT {LEAD_SELECT_COLUMNS}
-             FROM leads
--            WHERE status NOT IN ('approved','applied','interviewing','rejected','accepted','discarded','completed')
-+            WHERE status IN ('discovered','evaluating','matched')
-             ORDER BY created_at DESC
-             LIMIT ?
-             """,
-@@ -490,27 +493,28 @@ def cleanup_bad_leads(limit: int = 1000, dry_run: bool = False, db_path: str = D
-                 continue
- 
-             note = "DB cleanup: " + "; ".join(reasons)
-+            if not dry_run:
-+                changed = conn.execute(
-+                    """
-+                    UPDATE leads
-+                    SET status='discarded', feedback='incorrect_category', feedback_note=?
-+                    WHERE job_id=? AND status=?
-+                    """,
-+                    (note[:1000], lead["job_id"], lead["status"]),
-+                ).rowcount
-+                if not changed:
-+                    continue  # the user acted on it after we read it
-+                conn.execute(
-+                    "INSERT INTO events(job_id,action) VALUES(?,?)",
-+                    (lead["job_id"], note[:1000]),
-+                )
-             touched.append({
-                 "job_id": lead["job_id"],
-                 "title": lead.get("title", ""),
-                 "company": lead.get("company", ""),
-                 "platform": lead.get("platform", ""),
-                 "reasons": reasons,
-             })
--            if dry_run:
--                continue
--            conn.execute(
--                """
--                UPDATE leads
--                SET status='discarded', feedback='incorrect_category', feedback_note=?
--                WHERE job_id=?
--                """,
--                (note[:1000], lead["job_id"]),
--            )
--            conn.execute(
--                "INSERT INTO events(job_id,action) VALUES(?,?)",
--                (lead["job_id"], note[:1000]),
--            )
- 
-         conn.commit()
-     finally:
-```
-
-**File**: `backend/reporting/service.py` (modified, +4/-5)
-```diff
-@@ -18,6 +18,7 @@
- import re
- from pathlib import Path
- 
-+from core.draft_folders import find_draft_folder
- from data.repository import Repository
- from data.sqlite.connection import checkpoint_wal, get_connection
- from leads.shortlist import classify_geo, is_ai_relevant
-@@ -160,13 +161,11 @@ def source_breakdown(conn) -> list[dict]:
- def draft_answers(job_id: str, drafts_dir: Path) -> str:
-     """The actual text of answers.md for this lead's packet, if one was ever
-     built -- what the task calls "the answers that were submitted"."""
--    if not job_id or not drafts_dir.exists():
--        return ""
--    matches = list(drafts_dir.glob(f"*-{str(job_id)[:8]}/answers.md"))
--    if not matches:
-+    folder = find_draft_folder(job_id, drafts_dir)
-+    if folder is None:
-         return ""
-     try:
--        return matches[0].read_text(encoding="utf-8")
-+        return (folder / "answers.md").read_text(encoding="utf-8")
-     except OSError:
-         return ""
- 
-```
-
-**File**: `backend/scripts/apply_assist.py` (modified, +2/-2)
-```diff
-@@ -36,6 +36,7 @@
- import review  # noqa: E402  sibling script -- delegate transition/feedback logic to it, don't duplicate
- import run_scrape  # noqa: E402  sibling script, for resolve_db()
- from build_packet import DEFAULT_PROFILE_PATH, _verify_info, build_packet  # noqa: E402
-+from core.draft_folders import find_draft_folder  # noqa: E402
- from core.logging import get_logger  # noqa: E402
- from data.sqlite.events import record_event  # noqa: E402
- from data.sqlite.leads import get_all_leads, get_lead_by_id  # noqa: E402
-@@ -104,8 +105,7 @@ def _ensure_packet(job_id: str, db_path: str, profile_path: Path, drafts_dir: Pa
-     per the task, never fail just because build_packet.py hasn't run for this
-     lead yet. Uses the SAME folder-lookup build_packet._draft_folder does, so
-     a lead drafted by generate_drafts.py keeps its meta.json alongside."""
--    matches = list(drafts_dir.glob(f"*-{job_id[:8]}")) if drafts_dir.exists() else []
--    folder = matches[0] if matches else None
-+    folder = find_draft_folder(job_id, drafts_dir)
-     if folder is None or not (folder / "answers.md").exists():
-         folder = build_packet(job_id, profile_path=profile_path, db_path=db_path, drafts_dir=drafts_dir)
-     return folder
-```
-
-**File**: `backend/scripts/autofill_application.py` (modified, +17/-11)
-```diff
-@@ -124,6 +124,8 @@ def _launch_context(pw, args, *, slow_mo: int):
-     (re.compile(r"\bagree\b|consent|acknowledge|terms\s*(of\s*service|and\s*conditions)|privacy\s*policy"), "consent"),
- ]
- 
-+_ELIGIBILITY_KEYS = {"work_authorized", "sponsorship_required", "willing_to_relocate", "open_to_remote"}
-+
- _NEGATION_RE = re.compile(r"\bnot\b|n't\b|\bunable\b|\bunwilling\b|\bwithout\b")
- 
- 
-@@ -166,11 +168,13 @@ def _classify(context: str) -> str:
-     return ""
- 
- 
--def _maybe_negate(context: str, value: bool) -> bool:
--    """A question phrased in the negative ("not willing to relocate", "unable
--    to work without sponsorship") flips the plain-English answer -- a cheap
--    guard against confidently checking the wrong radio on a negated question."""
--    return (not value) if _NEGATION_RE.search(context) else value
-+def _yes_no(context: str, value: bool) -> dict:
-+    """Answer a yes/no question, unless it is worded in the negative ("unable to
-+    work without sponsorship", "if you are not a citizen, ..."). Working out what
-+    "yes" means there is guesswork, and a wrong answer is a false legal statement."""
-+    if _NEGATION_RE.search(context):
-+        return {"value": None, "note": "question is worded in the negative -- answer it manually"}
-+    return {"value": value, "note": ""}
- 
- 
- def _detect_region(lead: dict, cfg: dict) -> str:
-@@ -280,22 +284,22 @@ def _resolve(field_key: str, *, context: str, control_kind: str, control_type: s
-         if not region:
-             return {"value": None, "note": "couldn't tell India vs. overseas from this posting -- answer work authorization manually"}
-         authorized = bool(cfg["work_authorization"][region]["authorized"])
--        return {"value": _maybe_negate(context, authorized), "note": ""}
-+        return _yes_no(context, authorized)
-     if field_key == "sponsorship_required":
-         if is_text:
-             return {"value": cfg.get("work_authorization", {}).get("statement", ""), "note": ""}
-         if not region:
-             return {"value": None, "note": "couldn't tell India vs. overseas from this posting -- answer the sponsorship question manually"}
-         needs_sponsorship = bool(cfg["work_authorization"][region]["sponsorship_required"])
--        return {"value": _maybe_negate(context, needs_sponsorship), "note": ""}
-+        return _yes_no(context, needs_sponsorship)
-     if field_key == "willing_to_relocate":
-         if is_text:
-             return {"value": cfg.get("relocation_statement", ""), "note": ""}
--        return {"value": _maybe_negate(context, bool(cfg.get("willing_to_relocate", False))), "note": ""}
-+        return _yes_no(context, bool(cfg.get("willing_to_relocate", False)))
-     if field_key == "open_to_remote":
-         if is_text:
-             return {"value": cfg.get("remote_statement", ""), "note": ""}
--        return {"value": _maybe_negate(context, bool(cfg.get("requires_remote", True))), "note": ""}
-+        return _yes_no(context, bool(cfg.get("requires_remote", True)))
-     if field_key == "why_company":
-         text = apply_assist._field_text("why_company", folder, profile) if folder else ""
-         return {"value": text or None, "note": "" if text else "no tailored 'why this company' text available for this lead"}
-@@ -811,8 +815,10 @@ def apply_all(
-         if disposition["value"] is None:
-             # Optional demographic/referral/custom fields should not prevent
-             # a valid application from being sent in strict batch mode. The
--            # normal review modes still report every unresolved field.
--            if auto_submit and not f.get("required", False):
-+            # normal review modes still report every unresolved field. An
-+            # eligibility question is the exception: many forms don't mark it
-+            # required, and it must not go out blank without the person knowing.
-+            if auto_submit and not f.get("required", False) and field_key not in _ELIGIBILITY_KEYS:
-                 continue
-             needs_human.append({"label": label, "reason": disposition["note"] or "not recognized"})
-             continue
-```
-
-**File**: `backend/scripts/build_packet.py` (modified, +2/-4)
-```diff
-@@ -36,6 +36,7 @@
- sys.path.insert(0, str(BACKEND_DIR / "scripts"))
- 
- import run_scrape  # noqa: E402  sibling script, for resolve_db()
-+from core.draft_folders import find_draft_folder  # noqa: E402
- from data.sqlite.events import record_event  # noqa: E402
- from data.sqlite.leads import get_all_leads, get_lead_by_id  # noqa: E402
- from generate_drafts import _slug  # noqa: E402  reuse the existing folder-naming convention
-@@ -143,10 +144,7 @@ def _draft_folder(job_id: str, drafts_dir: Path, lead: dict) -> Path:
-     the SAME slug convention -- created on demand (never a second naming
-     scheme) for a lead approved without ever going through the draft stage
-     (e.g. manually marked approved)."""
--    matches = list(drafts_dir.glob(f"*-{str(job_id)[:8]}")) if drafts_dir.exists() else []
--    if matches:
--        return matches[0]
--    folder = drafts_dir / _slug(lead)
-+    folder = find_draft_folder(job_id, drafts_dir) or drafts_dir / _slug(lead)
-     folder.mkdir(parents=True, exist_ok=True)
-     return folder
- 
-```
-
-**File**: `backend/scripts/generate_drafts.py` (modified, +3/-3)
-```diff
-@@ -54,6 +54,7 @@
- 
- import run_scrape  # noqa: E402  # sibling script, for resolve_db()
- import shortlist  # noqa: E402  # sibling script, for filtered_ranked_leads()
-+from core.draft_folders import find_draft_folder, folder_suffix  # noqa: E402
- from core.logging import get_logger  # noqa: E402
- from data.sqlite.events import record_event  # noqa: E402
- from data.sqlite.leads import get_all_leads, update_lead_status  # noqa: E402
-@@ -79,8 +80,7 @@
- def _slug(lead: dict) -> str:
-     base = f"{lead.get('company', '')}-{lead.get('title', '')}"
-     slug = re.sub(r"[^a-zA-Z0-9]+", "-", base).strip("-").lower()[:50]
--    job_id = str(lead.get("job_id", ""))[:8]
--    return f"{slug or 'role'}-{job_id}"
-+    return f"{slug or 'role'}-{folder_suffix(lead.get('job_id'))}"
- 
- 
- def _project_sentence(project: dict) -> str:
-@@ -177,7 +177,7 @@ def generate_draft(profile: dict, lead: dict, out_dir: Path, db_path: str | None
-     llm_result = _llm_draft(profile, lead, projects)
-     draft = llm_result or det
- 
--    folder = out_dir / _slug(lead)
-+    folder = find_draft_folder(lead.get("job_id"), out_dir) or out_dir / _slug(lead)
-     folder.mkdir(parents=True, exist_ok=True)
-     (folder / "resume_summary.md").write_text(
-         f"# Tailored resume summary -- {lead.get('title', '')} @ {lead.get('company', '')}\n\n"
-```
-
----
-
-### Incident Patch 2: `64280a98` (2026-12-27)
-**Commit Message**: Merge pull request #224 from vasu-devs/fix/rustsec-zbus-6
-
-Fix the desktop Rust audit by removing vulnerable zbus versions
-
-**File**: `package-lock.json` (modified, +0/-10)
-```diff
-@@ -11,7 +11,6 @@
-       "dependencies": {
-         "@tailwindcss/vite": "^4.3.0",
-         "@tauri-apps/api": "^2.11.0",
--        "@tauri-apps/plugin-opener": "^2.5.4",
-         "@tauri-apps/plugin-process": "^2.3.1",
-         "@tauri-apps/plugin-shell": "^2.3.5",
-         "@tauri-apps/plugin-updater": "^2.10.1",
-@@ -1477,15 +1476,6 @@
-         "node": ">= 10"
-       }
-     },
--    "node_modules/@tauri-apps/plugin-opener": {
--      "version": "2.7.3",
--      "resolved": "https://registry.npmjs.org/@tauri-apps/plugin-opener/-/plugin-opener-2.7.3.tgz",
--      "integrity": "sha512-Nm+v7vLBCDzYZxrmCJhpMgtPsPsKt5myMs7SMU/aBjPOmAFI1RrHfhMz7t5KlxjMOzRcelyNq1/j0pmC9SmBVA==",
--      "license": "MIT OR Apache-2.0",
--      "dependencies": {
--        "@tauri-apps/api": "^2.12.0"
--      }
--    },
-     "node_modules/@tauri-apps/plugin-process": {
-       "version": "2.4.0",
-       "resolved": "https://registry.npmjs.org/@tauri-apps/plugin-process/-/plugin-process-2.4.0.tgz",
-```
-
-**File**: `package.json` (modified, +0/-1)
-```diff
-@@ -60,7 +60,6 @@
-   "dependencies": {
-     "@tailwindcss/vite": "^4.3.0",
-     "@tauri-apps/api": "^2.11.0",
--    "@tauri-apps/plugin-opener": "^2.5.4",
-     "@tauri-apps/plugin-process": "^2.3.1",
-     "@tauri-apps/plugin-shell": "^2.3.5",
-     "@tauri-apps/plugin-updater": "^2.10.1",
-```
-
-**File**: `src-tauri/.cargo/audit.toml` (removed, +0/-17)
-```diff
-@@ -1,17 +0,0 @@
--# cargo-audit configuration.
--#
--# These advisories are in `quick-xml` 0.39.x, pulled in transitively as
--# tauri -> tauri-utils -> plist -> quick-xml. The fix is quick-xml >= 0.41.0,
--# but `plist` (latest 1.9.0) still requires `quick-xml ^0.39.2`, so the upgrade
--# is blocked upstream until tauri/plist bump their quick-xml dependency. The
--# affected code path is Apple .plist parsing inside Tauri's own bundling/config,
--# not attacker-controlled input in this app, so the practical DoS surface is
--# negligible. Remove these entries once tauri/plist ship a quick-xml >= 0.41.
--#
--# Mirrors the PIP_AUDIT_IGNORE_VULNS pattern used for transitive Python ML
--# advisories in .github/workflows/{ci,release}.yml.
--[advisories]
--ignore = [
--    "RUSTSEC-2026-0194",  # quick-xml: quadratic run time on duplicate attribute names
--    "RUSTSEC-2026-0195",  # quick-xml: unbounded namespace-declaration allocation (DoS)
--]
-```
-
-**File**: `src-tauri/Cargo.lock` (modified, +13/-374)
-```diff
-@@ -47,18 +47,6 @@ version = "1.0.105"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
- 
--[[package]]
--name = "async-broadcast"
--version = "0.7.2"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "435a87a52755b8f27fcf321ac4f04b2802e337c8c4872923137471ec39c37532"
--dependencies = [
-- "event-listener",
-- "event-listener-strategy",
-- "futures-core",
-- "pin-project-lite",
--]
--
- [[package]]
- name = "async-channel"
- version = "2.5.0"
-@@ -71,102 +59,6 @@ dependencies = [
-  "pin-project-lite",
- ]
- 
--[[package]]
--name = "async-executor"
--version = "1.14.1"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "f426a31126c735126297bc5ea7a521263c9faff4f63ca415267ee625651c4f37"
--dependencies = [
-- "async-task",
-- "concurrent-queue",
-- "fastrand",
-- "futures-lite",
-- "pin-project-lite",
-- "slab",
--]
--
--[[package]]
--name = "async-io"
--version = "2.7.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "a2e652d45e3db18e801f4895dee115f87caeffee0b3b991606756c2c8a950087"
--dependencies = [
-- "autocfg",
-- "cfg-if",
-- "concurrent-queue",
-- "futures-io",
-- "futures-lite",
-- "parking",
-- "polling",
-- "rustix",
-- "slab",
-- "windows-sys 0.101.0",
--]
--
--[[package]]
--name = "async-lock"
--version = "3.5.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "0876700b0d007ad25d5508865a4259c3af9af6d296bf663a0d586d0bc3369f6f"
--dependencies = [
-- "event-listener",
-- "event-listener-strategy",
-- "pin-project-lite",
--]
--
--[[package]]
--name = "async-process"
--version = "2.6.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "9d70bec07044e0c42fcd4189783da1f378c3664e63145570fe43599b76a7dfba"
--dependencies = [
-- "async-channel",
-- "async-io",
-- "async-lock",
-- "async-signal",
-- "async-task",
-- "blocking",
-- "cfg-if",
-- "event-listener",
-- "futures-lite",
-- "rustix",
--]
--
--[[package]]
--name = "async-recursion"
--version = "1.2.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "4f8abc12baad266b1c8cec146854c195b5864b4221d4b2ca7296a7ae82d9e451"
--dependencies = [
-- "proc-macro2",
-- "quote",
-- "syn 3.0.10",
--]
--
--[[package]]
--name = "async-signal"
--version = "0.2.15"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "779776577c3b472c39320a898d999b19e3d31f416bfb5818df71c2f50dc5b17b"
--dependencies = [
-- "async-io",
-- "async-lock",
-- "atomic-waker",
-- "cfg-if",
-- "futures-core",
-- "futures-io",
-- "rustix",
-- "signal-hook-registry",
-- "slab",
-- "windows-sys 0.101.0",
--]
--
--[[package]]
--name = "async-task"
--version = "4.8.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "ba73fde82d895a41b0f864a3657264424d9804474e343edc5ca2a4a804218736"
--
- [[package]]
- name = "async-trait"
- version = "0.1.92"
-@@ -267,19 +159,6 @@ dependencies = [
-  "objc2",
- ]
- 
--[[package]]
--name = "blocking"
--version = "1.7.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "a70e4329df6cb94385eed412ec92375c3cdd8a6e502493d1229b6414e4036dfa"
--dependencies = [
-- "async-channel",
-- "async-task",
-- "futures-io",
-- "futures-lite",
-- "piper",
--]
--
- [[package]]
- name = "brotli"
- version = "9.1.6"
-@@ -438,17 +317,6 @@ version = "0.2.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "f079e83a288787bcd14a6aea84cee5c87a67c5a3e660c30f557a3d24761b3527"
- 
--[[package]]
--name = "chacha20"
--version = "0.10.2"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "65c35e4b699c7e15ccbe7ee35c005e4fc0a278d22238a2857e6ce2dadeda1b06"
--dependencies = [
-- "cfg-if",
-- "cpufeatures",
-- "rand_core",
--]
--
- [[package]]
- name = "combine"
- version = "4.6.10"
-@@ -663,9 +531,6 @@ name = "deranged"
- version = "0.5.9"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "9e9de72ce2ad1f90dc62fa25f0f430ef85eb4b0d8fa0be4f30373bc40a21d28e"
--dependencies = [
-- "serde_core",
--]
- 
- [[package]]
- name = "derive_more"
-@@ -857,27 +722,6 @@ version = "1.1.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "66b7e2430c6dff6a955451e2cfc438f09cea1965a9d6f87f7e3b90decc014099"
- 
--[[package]]
--name = "enumflags2"
--version = "0.7.12"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "1027f7680c853e056ebcec683615fb6fbbc07dbaa13b4d5d9442b146ded4ecef"
--dependencies = [
-- "enumflags2_derive",
-- "serde",
--]
--
--[[package]]
--name = "enumflags2_derive"
--version = "0.7.12"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "67c78a4d8fdf9953a5c9d458f9efe940fd97a0cab0941c075a813ac594733827"
--dependencies = [
-- "proc-macro2",
-- "quote",
-- "syn 2.0.119",
--]
--
- [[package]]
- name = "equivalent"
- version = "1.0.3"
-@@ -1240,7 +1084,6 @@ dependencies = [
-  "js-sys",
-  "libc",
-  "r-efi 7.2.0",
-- "rand_core",
-  "wasm-bindgen",
- ]
- 
-@@ -1403,12 +1246,6 @@ 
-```
-
-**File**: `src-tauri/Cargo.toml` (modified, +7/-2)
-```diff
-@@ -19,13 +19,18 @@ tauri-build = { version = "2", features = [] }
- 
- [dependencies]
- tauri = { version = "2", features = [] }
--tauri-plugin-opener = "2"
-+# The Tauri v2 opener and notification plugins still require zbus 5.
-+# Use their desktop backends directly so only patched zbus 6 is linked.
-+open = { version = "5", features = ["shellexecute-on-windows"] }
-+notify-rust = { version = "4.19.1", default-features = false, features = ["z-with-tokio"] }
- serde = { version = "1", features = ["derive"] }
- serde_json = "1"
- tauri-plugin-shell = "2.3.5"
--tauri-plugin-notification = "2"
- tauri-plugin-process = "2"
- 
-+[target.'cfg(all(unix, not(target_os = "macos")))'.dependencies]
-+tokio = { version = "1", features = ["time"] }
-+
- [target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
- tauri-plugin-updater = "2"
- 
-```
-
-**File**: `src-tauri/capabilities/default.json` (modified, +0/-2)
-```diff
-@@ -5,8 +5,6 @@
-   "windows": ["main"],
-   "permissions": [
-     "core:default",
--    "opener:default",
--    "notification:default",
-     "process:allow-restart",
-     "updater:default"
-   ]
-```
-
-**File**: `src-tauri/capabilities/desktop.json` (modified, +0/-2)
-```diff
-@@ -10,8 +10,6 @@
-   ],
-   "permissions": [
-     "core:default",
--    "notification:default",
--    "opener:default",
-     "process:allow-restart",
-     "updater:default"
-   ]
-```
-
-**File**: `src-tauri/src/lib.rs` (modified, +67/-10)
-```diff
-@@ -62,16 +62,55 @@ fn get_sidecar_error(state: State<SidecarError>) -> Result<String, String> {
-         .ok_or_else(|| "No sidecar error recorded".into())
+@@ -126,6 +126,14 @@ function takeable(person, kinds, where) {
+   return where === "anywhere" ? 1 : where === "check" && local ? .7 : (where === "different" || where === "unclear" || where === "moving" && !person.moves) && local ? .25 : settings[where];
  }
  
-+// Scraped links are untrusted. Check them again at the boundary with the OS.
-+fn web_url(raw: &str) -> Result<tauri::Url, &'static str> {
-+    tauri::Url::parse(raw)
-+        .ok()
-+        .filter(|url| matches!(url.scheme(), "http" | "https") && url.has_host())
-+        .ok_or("Expected an HTTP or HTTPS URL")
++// What a title usually asks for when its posting doesn't say, from the 12,643 that do: a year for a first job, three a few years in, five for a senior.
++const usual = ({ rung, open }) => open ? 1 : Math.max(0, 2.25 * rung - 1.25);
++// Every year asked for beyond theirs costs nearly a third. A posting that keeps quiet is no safer than its title, but only half as sure.
++function met({ years }, standing) {
++  const { minimum } = standing, gap = years === null ? 0 : (minimum ?? usual(standing)) - years, lost = gap < .5 ? 0 : Math.min(.9, .3 * gap);
++  return 1 - (minimum === null ? lost / 2 : lost);
 +}
 +
- #[tauri::command]
--fn notify_high_score_lead(app: tauri::AppHandle, title: String, body: String) {
--    use tauri_plugin_notification::NotificationExt;
-+fn open_web_url(url: String) -> Result<(), String> {
-+    open::that_detached(web_url(&url)?.as_str()).map_err(|err| err.to_string())
-+}
- 
--    let _ = app
--        .notification()
--        .builder()
--        .title(&title)
-+#[tauri::command]
-+fn notify_high_score_lead(app: AppHandle, title: String, body: String) {
-+    let mut alert = notify_rust::Notification::new();
-+    alert
-+        .appname(&app.package_info().name)
-+        .summary(&title)
-         .body(&body)
--        .show();
-+        .auto_icon();
-+
-+    #[cfg(windows)]
-+    if !tauri::is_dev() {
-+        alert.app_id(&app.config().identifier);
-+    }
-+    #[cfg(target_os = "macos")]
-+    let _ = notify_rust::set_application(if tauri::is_dev() {
-+        "com.apple.Terminal"
-+    } else {
-+        &app.config().identifier
-+    });
-+
-+    #[cfg(any(windows, target_os = "macos"))]
-+    tauri::async_runtime::spawn_blocking(move || {
-+        let _ = alert.show();
-+    });
-+    #[cfg(all(unix, not(target_os = "macos")))]
-+    tauri::async_runtime::spawn(async move {
-+        // GNOME closes the alert when its D-Bus client disconnects. Keep the
-+        // handle alive until dismissal, with a bound for silent daemons.
-+        if let Ok(handle) = alert.show_async().await {
-+            let _ = tokio::time::timeout(
-+                std::time::Duration::from_secs(60),
-+                handle.wait_for_action_async(|_| {}),
-+            )
-+            .await;
-+        }
-+    });
+ // Weights learned from 479 jobs that were graded one by one for twelve invented people, tested each time on a person left out.
+ const weights = [1.62, 1.18, 1.53, 2.28, .31], cut = -1.95;
+ export function chanceOf(person, job, standing, { asked = [], credit, aims = new Map(), where = "anywhere", age = NaN, blocked = false, work = 0, specialty }) {
+@@ -148,11 +156,10 @@ export function chanceOf(person, job, standing, { asked = [], credit, aims = new
+   // The last time we looked, a stale job's own site didn't answer. It may be gone.
+   const chance = (job.stale ? .85 : 1) / (1 + Math.exp(cut - answers.reduce((sum, answer, i) => sum + weights[i] * Math.log(Math.max(.03, answer)), 0)));
+   const step = blocked ? 0 : stepOf(person, standing, { chance, kind, level, place });
+-  // Within a step, prefer a minimum the person meets. If several core
+-  // requirements are missing, a shared tool alone is weaker evidence than
+-  // an example of the same work. Neither adjustment removes a role.
+-  const short = person.years !== null && standing.minimum - person.years >= .5;
+-  const order = chance * (short ? .9 : 1) * (1 - .2 * (1 - confidence) * (1 - work));
++  // If several core requirements are missing, a shared tool alone is weaker
++  // evidence than an example of the same work. This and the years only order
++  // the jobs within a step. Neither removes one.
++  const order = chance * met(person, standing) * (1 - .2 * (1 - confidence) * (1 - work));
+   return { chance:order, kind, level, step };
  }
  
- #[cfg(target_os = "macos")]
-@@ -164,9 +203,28 @@ fn macos_update_block_reason(
- 
- #[cfg(test)]
- mod tests {
--    use super::{find_app_bundle_path, macos_update_block_reason};
-+    use super::{find_app_bundle_path, macos_update_block_reason, web_url};
-     use std::path::Path;
- 
-+    #[test]
-+    fn opens_only_web_links_in_the_system_browser() {
-+        for url in [
-+            "https://jobs.example.org/role?q=rust",
-+            "http://localhost:9000/",
-+        ] {
-+            assert_eq!(web_url(url).unwrap().as_str(), url);
-+        }
-+        for url in [
-+            "not a URL",
-+            "file:///tmp/doc",
-+            "javascript:void(0)",
-+            "blob:local",
-+            "data:,text",
-+        ] {
-+            assert!(web_url(url).is_err(), "{url}");
-+        }
-+    }
-+
-     #[test]
-     fn finds_macos_app_bundle_from_executable_path() {
-         let exe = Path::new("/Applications/JustHireMe.app/Contents/MacOS/JustHireMe");
-@@ -953,9 +1011,7 @@ pub fn run() {
-     let app = tauri::Builder::default()
-         .plugin(tauri_plugin_process::init())
-         .plugin(tauri_plugin_updater::Builder::new().build())
--        .plugin(tauri_plugin_opener::init())
-         .plugin(tauri_plugin_shell::init())
--        .plugin(tauri_plugin_notification::init())
-         .manage(SidecarPort(Mutex::new(None)))
-         .manage(ApiTokenState(Mutex::new(None)))
-         .manage(SidecarChild(Mutex::new(None)))
-@@ -967,6 +1023,7 @@ pub fn run() {
-             get_api_token,
-             get_sidecar_error,
-             get_update_install_status,
-+            open_web_url,
-             notify_high_score_lead
-         ])
-         .setup(|app| {
 ```
 
----
-
-### Incident Patch 3: `c605212e` (2026-12-27)
-**Commit Message**: Merge pull request #222 from vasu-devs/fix/company-match-order
-
-Show a company’s openings in order of résumé fit
-
-**File**: `website/src/jobs/demo.js` (modified, +6/-2)
+**File**: `website/src/jobs/kinds.js` (modified, +1/-1)
 ```diff
-@@ -263,7 +263,11 @@ function listings(board, filters, live) {
-   const timestamp = view_name === "applications"
-     ? job => Date.parse(applications.get(job.id)?.submitted || drafts.get(job.id).updated) : postedTime;
-   rows = highest(rows, job => oldest_first ? -timestamp(job) : timestamp(job));
--  if (filters.best_match) {
-+  // Within one company the score already accounts for location. Rank before grouping
-+  // cities so the strongest opening represents each role. Newer postings win ties.
-+  const companyFit = live && view_name === "find" && filters.employer && filters.best_match && rows.some(job => job.fit?.score > 0);
-+  if (companyFit) rows = highest(rows, job => job.fit?.score ?? -1);
-+  else if (filters.best_match) {
-     const worth = live ? job => job.fit?.score || 0 : job => matching(profile, job).length;
-     // Asking for a role by name puts it first, unless the person can't take it.
-     const named = job => job.fit?.band === "conflict" ? 0 : Math.min(ranks.get(job) || 1, job.fit ? 4 : 6);
-@@ -280,7 +284,7 @@ function listings(board, filters, live) {
-     else if (named.length || asked.plan.role || asked.plan.pay) { rest = rows.filter(job => ranks.get(job) <= 1); rows = named; }
+@@ -66,7 +66,7 @@ const kinds = [
+   ["creative", /\b(?:art director|creative|artist|animat(?:or|ion)|motion (?:design\w*|graphics)|video(?:grapher)?|photograph\w+|producer|illustrator|industrial design\w*|game design\w*)\b/],
+   ["teaching", /\b(?:teachers?|tutor|lecturer|professor|instructor|instruction\w*|teaching|school|trainer|curriculum|academic|dean|assistant principal|coach)\b/],
+   ["kitchen", /\b(?:chef|commis|cook|kitchen|culinary|pastry|baker|sous|dishwasher)\b/],
+-  ["hospitality", /\b(?:steward|guest|butler|reservations?|meetings? events|night (?:team )?(?:manager|member|auditor)|floor supervisor|hygiene|bell ?boy|(?:studio|night|restaurant) crew|front (?:desk|office)|waiter|waitress|bartender|barista|housekeep\w*|room attendant|concierge|food (?:and )?beverage|f b|receptionist|restaurant|hotel|duty (?:manager|engineer)|banquet)\b/],
++  ["hospitality", /^(?:(?:head|lead|banquet|food) )?(?:server|host(?:ess)?)$|\b(?:steward|guest|butler|reservations?|meetings? events|night (?:team )?(?:manager|member|auditor)|floor supervisor|hygiene|bell ?boy|(?:studio|night|restaurant) crew|front (?:desk|office)|waiter|waitress|bartender|barista|housekeep\w*|room attendant|concierge|food (?:and )?beverage|f b|receptionist|restaurant|hotel|duty (?:manager|engineer)|banquet)\b/],
+   ["logistics", /\b(?:warehouse|logistics|inventory|shipping|fulfil?lment|driver(?! operations)|courier|dispatch\w*|picker|packer|forklift|material handl\w+|yard|fleet)\b/],
+   ["trades", /\b(?:technicians?|mechanic|machinist|welder|fitter|plumber|assembler|operator|maintenance|production|manufacturing|field service|service (?:engineer|advisor)|install\w+|foreman|carpenter)\b/],
+   ["administration", /\b(?:(?:executive|personal|office|administrative|admin|legal|team) assistant|office (?:manager|administrator|coordinator)|administrative|secretary|data entry|clerk|executive business partner)\b/],
+```
+
+**File**: `website/src/jobs/requirements.js` (modified, +12/-7)
+```diff
+@@ -145,8 +145,13 @@ const speaking = /\b(?:we|our|us|I|my)\b|\b(?:we|I)['’](?:ve|re|m)\b/;
+ const ours = /\b(?:we|our|us|I|my|company|founders?|founded|established|combined|in business)\b|\b(?:we|I)['’](?:ve|re|m)\b|^\W*(?:At )?[A-Z][\w&.'’-]*(?: [\w&.'’-]+){0,3} (?:is|has|was|have|had)\b/;
+ const passed = /(?:\b(?:after|every|within|celebrat\w+|ages?|aged|(?:past|last|next|first|previous|recent))\s+(?:(?:over|more than|nearly|almost|about) )?|\bfor (?:over|nearly|almost)\s+|\b(?:up to|no more than|less than)\s+)$/i;
+ const elapsed = /^,? you(?:['’]ll| will)\b|^\+?\s+(?:ago|old|of age|in business|in a row|running|straight|to (?:exercise|come)|of (?:history|operation|service|existence|growth|success|age|hire|employment)\b|average tenure|or (?:less|fewer|older|elder)|for (?:the )?(?:sr\b|senior|principal|staff|lead)|(?:(?:associate|bachelor|college|fixed|post)\S* )?(?:degree|diploma|college|university|contract|fixed|term|vest\w*|plan|roadmap|vision|warranty|placement|apprenticeship|anniversary)\b)/i;
+-// "4-12 years" on a line of its own is an answer to the same question.
++// "10 years in business" is a company's age. "10+ years in business development", at the head of a list item, is not.
++const field = /^\+?\s+(?:in business|running|of (?:growth|success))\b,?\s+\w/i;
++// "4-12 years" on a line of its own is an answer to the same question, and "Exp : 9+ yrs." is one wherever it stands.
+ const answered = /^\W*(?:experience\W*)?\d{1,2}\s*(?:\+|(?:to|[-–—])\s*\d{1,2}\+?)\s*(?:years?|yrs?)\W*$/i;
++// In "5+ years of experience, SaaS preferred" the years are asked for and only the rest is a wish.
++const besides = /\bexperience\b[^,(]*(?:,|\(|\s[-–—]\s)\s*(?:with\s+)?(?:(?!or\b)[\w&/#+.'-]+\s+){1,4}(?:preferred|a plus|not required|optional|nice to have)$/i;
++const labelled = /^\W*(?:(?:total|overall|relevant|work) )?(?:years of )?exp(?:erience)?(?: level)?\s*[:–-]\s*\d{1,2}\s*(?:\+|(?:to|[-–—])\s*\d{1,2}\+?)\s*(?:years?|yrs?)\b/i;
+ const worked = /^\s*\)?\s*(?:of (?!our\b|company\b)|(?:or|and) (?:more|above|over)\b|[^.!?;]{0,48}\bexperience\b|in\b|as\b|[a-z-]+ing\b)/i;
+ 
+ // Treat two bounds as alternatives only when 'or' separates qualification
+@@ -162,21 +167,21 @@ export function experienceRequirement(text) {
+     // can set a bound, so skip the expensive clause checks otherwise.
+     if (!years) continue;
+     // "Why this role?" can stand above a list whose own heading is missing.
+-    if (footer || preferred && !/\b(?:minimum of|must have|at least)\b/i.test(raw) && !(preferred === "ignore" && /^\W*(?:minimum\s+)?\d.{0,12}\b(?:years?|yrs?) of\b.*\bexperience\b/i.test(raw))) continue;
++    if (footer || preferred && !(preferred === "ignore" && labelled.test(raw)) && !/\b(?:minimum of|must have|at least)\b/i.test(raw) && !(preferred === "ignore" && /^\W*(?:minimum\s+)?\d.{0,12}\b(?:years?|yrs?) of\b.*\bexperience\b/i.test(raw))) continue;
+     const line = raw.replace(numberWord, word => String(numbers.indexOf(word.toLowerCase())));
+     if (!/\d/.test(line)) continue;
+     const listed = /^\s*[•●◦▪■➢✔✓*·–-]/.test(line), bounds = [];
+-    for (const m of line.matchAll(/(?<![\d.,$£€₹])(\d{1,2}(?:\.\d+)?)\)?(?:\s*\+|\s*(?:to|[-–—])\s*\d{1,2}\+?|\s+(?:plus|or more))?\s*(?:years?|yrs?|yoe)\b['’]?/gi)) {
++    for (const m of line.matchAll(/(?<![\d.,$£€₹])(\d{1,2}(?:\.\d+)?)\)?(?:\s*\+|\s*(?:to|[-–—])\s*\d{1,2}\+?|\s+(?:plus|or more))?\s*(?:years?|yrs?|yoe)\b(?:['’]|\.(?=\s+of\b))?/gi)) {
+       const before = line.slice(Math.max(0,m.index-85),m.index);
+       const after = line.slice(m.index+m[0].length,m.index+m[0].length+100);
+       const lead = line.slice(0,m.index).split(/[.!?]\s+(?=[A-Z])/).at(-1), sentence = lead + m[0] + after.split(/[.!?](?:\s|$)/)[0];
+-      const prev = bounds.at(-1);
++      const prev = bounds.at(-1), wish = /^[^.!?;]{0,60}\b(?:preferred|a plus|not required|optional|nice to have)\b/i.exec(after)?.[0];
+       // "5 years - 8 years" is one range.
+       if (prev && /^\s*(?:to|[-–—])\s*$/.test(line.slice(prev.end,m.index))) { prev.end = m.index + m[0].length; continue; }
+-      if (+m[1] > 25 || passed.test(before) || prev && /\bpreferabl[ey]\s+$/i.test(before) || elapsed.test(after) || (listed ? speaking : ours).test(lead) && !asking.test(sentence)) continue;
++      if (+m[1] > 25 || passed.test(before) || prev && /\bpreferabl[ey]\s+$/i.test(before) || elapsed.test(after) && !(listed && /^\W*$/.test(lead) && field.test(after)) || (listed ? speaking : ours).test(lead) && !asking.test(sentence)) continue;
+       if (/(?:founded|established|our company|we have|we bring|(?<!^\W*)combined (?!with)|in business|(?:over|in|during|within) the (?:last|past|first)|preferred|nice to have|bonus|not required)[^.!?;]*$/i.test(before) ||
+-          /^[^.!?;]{0,60}\b(?:preferred|a plus|not required|optional|nice to have)\b/i.test(after)) continue;
+-      if (!listed && !worked.test(after) && !answered.test(line) && !/(?:minimum(?: of)?|at least|must have|\bexperience\b[^.!?;\d]{0,30})\s*$/i.test(before) &
+```
+
+**File**: `website/tests/chance.mjs` (modified, +14/-0)
+```diff
+@@ -62,6 +62,7 @@ test("years come from the dates, half for an internship and a fifth for another
+   assert.equal(Math.round(work(["Data Analyst · Acme · Jan 2023 – Dec 2024"]).years * 10) / 10, 2);
+   assert.equal(Math.round(work(["Data Analyst Intern · Acme · Jan 2023 – Dec 2024"]).years * 10) / 10, 1);
+   assert.equal(work(["Barista · Corner Cafe · Jan 2015 – Dec 2024"]).years, 1, "ten years of something else is still a first job here");
++  assert.equal(Math.round(personOf({ goal:"Sales Development Representative", experience:"Sales Development Representative · Acme · Mar 2026 – Present\n\nServer · Corner Cafe · Jan 2024 – Feb 2026" }, now).years * 10) / 10, 1.3, "waiting tables is another trade");
+   assert.equal(personOf({ goal:"Data Analyst", years:"6", experience:"Data Analyst · Acme · Jan 2023 – Dec 2024" }, now).years, 6);
+   assert.deepEqual([personOf({ goal:"Data Analyst" }, now).years, personOf({ goal:"Data Analyst" }, now).stage], [null, null], "nothing said is not zero");
+   assert.equal(personOf({ goal:"Senior Data Analyst" }, now).stage, 3);
+@@ -144,6 +145,19 @@ test("what a job page says about a match never contradicts where the job stands"
    }
-   // Without a résumé or a place in the search, the jobs someone can take from where they are come first.
--  const home = live && filters.near && !asked?.place && !region ? remoteLocationMatcher(filters.near) : null;
-+  const home = live && !companyFit && filters.near && !asked?.place && !region ? remoteLocationMatcher(filters.near) : null;
-   // A job that arrived among another country's is in that country, and needs no reading.
-   const country = home && readPlaces(filters.near).places[0]?.country, abroad = job => { const place = board.catalog?.places?.[job.part]; return place && place !== country && place !== "any" && place !== "other"; };
-   const close = new Map(home && rows.map(job => [job, !abroad(job) && ["local", "remote", "global"].includes(home(job)) ? 1 : 0]));
-```
-
-**File**: `website/tests/seek.mjs` (modified, +19/-0)
-```diff
-@@ -1,6 +1,7 @@
- import test from "node:test";
- import assert from "node:assert/strict";
- import { demoRequest, prepareSearch } from "../src/jobs/demo.js";
-+import { merge } from "../src/jobs/gist.js";
- import { payAsked, paysAtLeast } from "../src/jobs/pay.js";
- import { readSearch, spelled, vocabulary } from "../src/jobs/seek.js";
- 
-@@ -121,6 +122,24 @@ test("the jobs someone can take from where they are come first", async () => {
-   assert.equal((await search(jobs, "data analyst")).rows[0].location, "Austin, TX");
  });
  
-+test("a selected company's openings follow the profile score, even across locations and match labels", async () => {
-+  const jobs = [
-+    job("Designer", { location:"Pune, India", fit:{ score:0.1, band:"related" } }),
-+    job("Writer", { location:"Pune, India", fit:{ score:0.3, band:"conflict" } }),
-+    job("Designer", { fit:{ score:4.7 } }),
-+    job("Researcher", { fit:{ score:3.2 } }),
-+    job("Analyst", { fit:{ score:3.2 }, posted:"2026-12-23T00:00:00Z" }),
-+    job("Manager", { company:"Beta", fit:{ score:4.9 } }),
-+  ];
-+  const options = { employer:"Acme", near:"India" };
-+  const { rows } = await search(jobs, "", options);
-+  assert.deepEqual(rows.map(row => row.fit.score), [4.7, 3.2, 3.2, 0.3, 0.1]);
-+  assert.deepEqual(merge(rows).map(role => role.job.title), ["Designer", "Analyst", "Researcher", "Writer"]);
-+  assert.deepEqual(merge(rows)[0].openings.map(job => job.location), ["Austin, TX", "Pune, India"]);
-+  const unrated = jobs.map(({ fit, ...job }) => job);
-+  assert.deepEqual(titles(await search(unrated, "", options)), ["Designer", "Writer", "Analyst", "Designer", "Researcher"]);
++test("of jobs alike, the one asking for years they have comes first, then one just out of reach, then one that doesn't say, then one far off", () => {
++  const helper = { goal:"Customer Support Specialist", region:"Bengaluru, India", years:"1", skills:"Zendesk, Excel", experience:"Customer Support Associate · Sample Software · Dec 2025 – Present\n• Answered billing tickets in Zendesk" };
++  const asking = (id, years) => job("Customer Support Specialist", years + "\nZendesk is required.", { id }), order = (jobs, profile) => ranked(jobs, profile).map((row, i) => [row.fit.score, jobs[i].id]).sort((a, b) => b[0] - a[0]).map(([, id]) => id);
++  const jobs = [asking("three", "3+ years of experience."), asking("quiet", ""), asking("two", "2+ years of experience."), asking("one", "1+ years of experience.")];
++  assert.deepEqual(order(jobs, helper), ["one", "two", "quiet", "three"]);
++  // A closer fit doesn't lift a job asking for more years, or one that doesn't say, over one they could take today.
++  const today = job("Customer Support Specialist", "1+ years of experience.\nZendesk, Salesforce, Intercom and SQL are required.", { id:"today" });
++  for (const years of ["3+ years of experience.", "2+ years of experience.", ""]) assert.deepEqual(order([job("Customer Support Specialist", years + "\nZendesk and Excel are required.", { id:"closer" }), today], helper), ["today", "closer"], years || "says nothing");
++  // It only orders the jobs. None moves to another step, and none leaves.
++  assert.deepEqual(new Set(steps([jobs[1], jobs[2], jobs[3]], helper)), new Set([4]));
++  assert.ok(ranked(jobs, { ...helper, years:"", experience:"" }).every(row => row.fit.score > 0), "nobody is judged on years they never gave");
 +});
 +
- test("words beside a role stay words", () => {
-   assert.equal(readSearch("ca").role.phrase, "ca");
-   assert.equal(readSearch("ca office").role, undefined);
+ test("a job's place depends on the person and the job, never on the jobs around it", () => {
+   const jobs = [job("Software Engineer"), job("AI Engineer"), job("Data Engineer", "Kafka and Python are required.")], together = ranked(jobs);
+   jobs.forEach((one, i) => assert.deepEqual(ranked([one])[0].fit, together[i].fit));
+```
+
+**File**: `website/tests/matching-quality.mjs` (modified, +15/-1)
+```diff
+@@ -22,7 +22,21 @@ for(const [input,n] of [
+  ["5 years of experience or 3 years of experience with a master's degree.",3],
+  ["At least five years of professional experience.",5],
+  ["10 years of experience preferred.",null],
+- ["Our company was founded 15 years ago.",null]
++ ["Our company was founded 15 years ago.",null],
++ ["Exp : 9+ yrs.",9],
++ ["About us\nWe serve banks.\nExperience: 13 - 20 Years",13],
++ ["Years of Exp - 7 to 14 Years",7],
++ ["Requirements\nExcel\nNice to have\n• Experience: 5+ Years",null],
++ ["1. 1+ yrs. of experience in distribution sales.",1],
++ ["• 3-4 years in business development or account management.",3],
++ ["• 10+ years running programs in a technology organization.",10],
++ ["• 5–8 years of growth or product marketing experience, with at least 3 years in retail.",5],
++ ["• 5+ years of software engineering experience, with Golang strongly preferred.",5],
++ ["• 2+ years of development experience (PHP is preferred)",2],
++ ["• 2+ years of retail experience preferred.",null],
++ ["We have been 15 years in business and running strong.",null],
++ ["• 12 years in business",null],
++ ["• 18+ years of age",null]
+ ])probe("Numeric lower bound (null means none extracted)",input,n,experienceMinimum(input));
+ for(const [input,expected] of [
+  ["Must reside in the United States.",true],["US residents only.",true],["This position is open exclusively to candidates based in Canada.",true],["Remote worldwide.",false],
+```
+
+---
+
+### Incident Patch 2: `75ded952` (2026-12-29)
+**Commit Message**: Leave years under a nice-to-have heading as a wish
+
+**File**: `website/src/jobs/requirements.js` (modified, +1/-1)
+```diff
+@@ -167,7 +167,7 @@ export function experienceRequirement(text) {
+     // can set a bound, so skip the expensive clause checks otherwise.
+     if (!years) continue;
+     // "Why this role?" can stand above a list whose own heading is missing.
+-    if (footer || preferred && !labelled.test(raw) && !/\b(?:minimum of|must have|at least)\b/i.test(raw) && !(preferred === "ignore" && /^\W*(?:minimum\s+)?\d.{0,12}\b(?:years?|yrs?) of\b.*\bexperience\b/i.test(raw))) continue;
++    if (footer || preferred && !(preferred === "ignore" && labelled.test(raw)) && !/\b(?:minimum of|must have|at least)\b/i.test(raw) && !(preferred === "ignore" && /^\W*(?:minimum\s+)?\d.{0,12}\b(?:years?|yrs?) of\b.*\bexperience\b/i.test(raw))) continue;
+     const line = raw.replace(numberWord, word => String(numbers.indexOf(word.toLowerCase())));
+     if (!/\d/.test(line)) continue;
+     const listed = /^\s*[•●◦▪■➢✔✓*·–-]/.test(line), bounds = [];
+```
+
+**File**: `website/tests/matching-quality.mjs` (modified, +1/-0)
+```diff
+@@ -26,6 +26,7 @@ for(const [input,n] of [
+  ["Exp : 9+ yrs.",9],
+  ["About us\nWe serve banks.\nExperience: 13 - 20 Years",13],
+  ["Years of Exp - 7 to 14 Years",7],
++ ["Requirements\nExcel\nNice to have\n• Experience: 5+ Years",null],
+  ["1. 1+ yrs. of experience in distribution sales.",1],
+  ["• 3-4 years in business development or account management.",3],
+  ["• 10+ years running programs in a technology organization.",10],
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #225** (2026-12-29): Put jobs within reach above jobs that ask for more years (@vasu-devs)
 - **PR #224** (2026-12-27): Fix the desktop Rust audit by removing vulnerable zbus versions (@vasu-devs)
 - **PR #223** (2026-12-27): Keep job descriptions loading when the daily read limit is used up (@vasu-devs)
 - **PR #222** (2026-12-27): Show a company’s openings in order of résumé fit (@vasu-devs)
 - **PR #221** (2026-12-27): Bring the live profile page and work matching into main (@vasu-devs)
 - **PR #220** (2026-12-26): Compress throwaway Windows CI archives faster (@vasu-devs)
-- **PR #219** (2026-12-26): Match résumés and search the jobs board faster (@vasu-devs)
 
 ---
 
@@ -1969,37 +1337,46 @@ Show a company’s openings in order of résumé fit
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in actuator.py
+## X. Empirical Invariant Guard in chance.js
 
 **RULE**:
-When implementing operations in `backend/automation/actuator.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vasu-devs/JustHireMe. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `website/src/jobs/chance.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vasu-devs/JustHireMe. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `12206fe2`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `229b890e`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `backend/automation/actuator.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `website/src/jobs/chance.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-    r"\b(sponsor\w*|work authori[sz]ation|authori[sz]ed to work|visas?|citizen\w*|race|ethnic\w*|"
-    r"gender|sex(?:ual\w*)?|disab\w*|veterans?|criminal|convict\w*|background checks?|"
-    r"salary|compensation|expected pay|notice period|relocat\w*|privacy|terms|"
-    r"non[- ]?compete|bonds?|legal agreements?|demographics?)\b",
+// What a title usually asks for when its posting doesn't say, from the 12,643 that do: a year for a first job, three a few years in, five for a senior.
+const usual = ({ rung, open }) => open ? 1 : Math.max(0, 2.25 * rung - 1.25);
+// Every year asked for beyond theirs costs nearly a third. A posting that keeps quiet is no safer than its title, but only half as sure.
+function met({ years }, standing) {
+  const { minimum } = standing, gap = years === null ? 0 : (minimum ?? usual(standing)) - years, lost = gap < .5 ? 0 : Math.min(.9, .3 * gap);
+  return 1 - (minimum === null ? lost / 2 : lost);
+}
+
+  // If several core requirements are missing, a shared tool alone is weaker
+  // evidence than an example of the same work. This and the years only order
+  // the jobs within a step. Neither removes one.
+  const order = chance * met(person, standing) * (1 - .2 * (1 - confidence) * (1 - work));
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-    r"\b(sponsor(?:ship)?|work authori[sz]ation|visa|citizen(?:ship)?|race|ethnic|"
-    r"gender|sex(?:ual)?|disab|veteran|criminal|conviction|background check|"
-    r"salary|compensation|expected pay|notice period|relocat|privacy|terms|"
-    r"non[- ]?compete|bond|legal agreement|demographic)\b",
+  // Within a step, prefer a minimum the person meets. If several core
+  // requirements are missing, a shared tool alone is weaker evidence than
+  // an example of the same work. Neither adjustment removes a role.
+  const short = person.years !== null && standing.minimum - person.years >= .5;
+  const order = chance * (short ? .9 : 1) * (1 - .2 * (1 - confidence) * (1 - work));
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `12206fe2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `229b890e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

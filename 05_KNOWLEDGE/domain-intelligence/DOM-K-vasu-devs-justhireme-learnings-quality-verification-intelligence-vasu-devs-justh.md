@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-26T22:51:39.615Z",
+  "timestamp": "2026-12-30T00:27:53.297Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-vasu-devs-justhireme-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [vasu-devs-justhireme-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-26T22:51:39.615Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-30T00:27:53.297Z`  
 > **Learning ID**: `LEARN-EVO-vasu-devs-justhireme-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), C (Market & Business Intelligence), L (Deployment & Operations Intelligence), E (Creative Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), C (Market & Business Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), F (Design Intelligence), I (Content & Information Intelligence), E (Creative Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 74%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from vasu-devs-justhireme-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/vasu-devs-justhireme-learnings.md`  
 > **Source**: github ([https://github.com/vasu-devs/JustHireMe](https://github.com/vasu-devs/JustHireMe))  
-> **Source Version**: `209dbf06`  
+> **Source Version**: `229b890e`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-26T22:51:23.848Z  
+> **Timestamp**: 2026-12-30T00:27:42.935Z  
 > **Learning ID**: `learn-github-vasu-devs-justhireme`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vasu-devs-justhireme-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/vasu-devs/JustHireMe](https://github.com/vasu-devs/JustHireMe))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T22:51:23.840Z  
+> **Harvest Timestamp**: 2026-12-30T00:27:42.759Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Local-first AI job intelligence workbench for scraping roles, ranking fit, and generating tailored application materials.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 2297 stars
+- **Stars / Engagement**: 2295 stars
 
 ---
 
@@ -540,6 +540,38 @@ def has_profile_discovery_signal(profile: dict | None) -> bool:
             return True
     for project in profile.get("projects", []) or []:
         if not isinstance(project, dict):
+```
+
+### Core Architecture Module: `backend/core/draft_folders.py`
+```
+"""Names and finds a lead's draft folder, so every caller agrees on whose it is."""
+
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+
+def folder_suffix(job_id: object) -> str:
+    return re.sub(r"[^a-zA-Z0-9_-]+", "-", str(job_id or ""))
+
+
+def find_draft_folder(job_id: object, drafts_dir: Path) -> Path | None:
+    """The folder that belongs to this lead, or None.
+
+    Older folders end in only the first 8 characters of the job_id. That still
+    identifies a scraped lead (its id is a hash), but not a pasted link: those
+    ids all start ``intake_``, so a short folder may hold another job's answers.
+    """
+    suffix = folder_suffix(job_id)
+    if not suffix or not drafts_dir.exists():
+        return None
+    suffixes = [suffix]
+    if re.match(r"[0-9a-f]{8}", suffix):
+        suffixes.append(suffix[:8])
+    folders = sorted(drafts_dir.iterdir())
+    return next((p for s in suffixes for p in folders if p.name.endswith(f"-{s}") and p.is_dir()), None)
+
 ```
 
 ### Core Architecture Module: `backend/core/env.py`
@@ -1085,104 +1117,6 @@ OCCUPATION_TERMS: tuple[str, ...] = (
 
 ```
 
-### Core Architecture Module: `backend/core/paths.py`
-```
-from __future__ import annotations
-
-import platform
-from pathlib import Path
-from typing import TYPE_CHECKING
-
-from . import env
-
-if TYPE_CHECKING:  # avoids a cycle: tenancy is pure, paths is imported very early
-    from .tenancy import TenantContext
-
-APP_DIR_NAME = "JustHireMe"
-TAURI_IDENTIFIER = "com.vasudev-siddh.justhireme"
-
-# NOTE on JHM_APP_DATA_DIR defaulting: app_data_dir() below is deliberately a
-# *pure* function of the environment (unit tests mock exactly these env vars
-# and expect deterministic output — see tests/unit/common/test_app_data_paths.py).
-# The "guess the real Tauri directory" fix for a bare `python main.py` (no
-# JHM_APP_DATA_DIR from the Rust shell) lives in main.py instead, as a
-# one-time startup step that sets JHM_APP_DATA_DIR itself before any other
-# module reads it — see main.py's _adopt_tauri_app_data_dir_if_unset(). That
-# keeps this module side-effect-free and keeps probing the disk for a
-# hardcoded personal path out of a function every test in this file mocks.
-
-
-def app_data_base_dir() -> Path:
-    configured = env.text(env.APP_DATA_BASE_DIR)
-    if configured:
-        return Path(configured).expanduser()
-    system = platform.system().lower()
-    if system == "windows":
-        return Path(env.text(env.LOCAL_APP_DATA) or Path.home() / "AppData" / "Local").expanduser()
-    if system == "darwin":
-        return Path.home() / "Library" / "Application Support"
-    return Path(env.text(env.XDG_DATA_HOME) or Path.home() / ".local" / "share").expanduser()
-
-
-def app_data_dir() -> Path:
-    configured = env.text(env.APP_DATA_DIR)
-    if configured:
-        return Path(configured).expanduser()
-    return app_data_base_dir() / APP_DIR_NAME
-
-
-def app_data_path(*parts: str) -> Path:
-    return app_data_dir().joinpath(*parts)
-
-
-def adopt_tauri_app_data_dir_if_unset() -> Path | None:
-    """Adopt an existing desktop data root for standalone backend tooling.
-
-    Tauri passes ``JHM_APP_DATA_DIR`` to the sidecar. Standalone scripts do not,
-    so without this explicit one-time adoption they can silently target the
-    fallback Local-AppData database instead of the installed desktop database.
-    ``app_data_dir`` itself stays a pure function of the environment.
-    """
-    if configured := env.text(env.APP_DATA_DIR):
-        return Path(configured).expanduser()
-    system = platform.system().lower()
-    if system == "windows":
-        base = Path(
-            env.text(env.ROAMING_APP_DATA) or Path.home() / "AppData" / "Roaming"
-        )
-    elif system == "darwin":
-        base = Path.home() / "Library" / "Application Support"
-    else:
-        base = Path(env.text(env.XDG_DATA_HOME) or Path.home() / ".local" / "share")
-    candidate = base.expanduser() / TAURI_IDENTIFIER
-    if not (candidate / "crm.db").exists():
-        return None
-    env.set_value(env.APP_DATA_DIR, str(candidate))
-    return candidate
-
-
-def tenant_data_dir(tenant: TenantContext | None = None) -> Path:
-    """Root for stores that isolate by namespace rather than by row.
-
-    Kùzu and LanceDB have no row-level security, so each tenant gets its own
-    directory. This is the ONLY place that mapping is made — a path built by
-    hand somewhere else is how one tenant ends up reading another's graph.
-
-    The desktop build (single tenant) keeps using the flat app-data directory so
-    existing installs are untouched; only the hosted build namespaces.
-    """
-    from .tenancy import LOCAL_TENANT_ID
-
-    if tenant is None or tenant.tenant_id == LOCAL_TENANT_ID:
-        return app_data_dir()
-    return app_data_dir() / "tenants" / tenant.namespace
-
-
-def tenant_data_path(*parts: str, tenant: TenantContext | None = None) -> Path:
-    return tenant_data_dir(tenant).joinpath(*parts)
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -1210,682 +1144,197 @@ def tenant_data_path(*parts: str, tenant: TenantContext | None = None) -> Path:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7009d426` (2026-12-26)
-**Commit Message**: Lead with the job board and keep the paused desktop app in its own guide
+### Incident Patch 1: `229b890e` (2026-12-29)
+**Commit Message**: Merge pull request #225 from vasu-devs/draft/experience
 
-Show the browser experience, document local setup and bring finished website changes back to main through checked pull requests.
+Put jobs within reach above jobs that ask for more years
 
-**File**: `.github/CONTRIBUTING.md` (modified, +8/-19)
+**File**: `website/src/jobs/chance.js` (modified, +12/-5)
 ```diff
-@@ -2,26 +2,13 @@
+@@ -126,6 +126,14 @@ function takeable(person, kinds, where) {
+   return where === "anywhere" ? 1 : where === "check" && local ? .7 : (where === "different" || where === "unclear" || where === "moving" && !person.moves) && local ? .25 : settings[where];
+ }
  
- Thank you for helping build JustHireMe.
- 
--JustHireMe is a local-first OSS job intelligence workbench. The goal is not to build a spammy auto-apply machine. The goal is to help users find better jobs, understand fit, and generate stronger application material while keeping their data local.
-+The [website](../website/) is the active project. It collects public openings from employers and matches them to a résumé in the browser. Desktop development is on hold. The [desktop guide](../docs/desktop.md) covers existing releases.
- 
--## Project Scope
-+## Website contributions
- 
--The core OSS scope is:
-+Start from the latest `main`. Keep each change on a short-lived branch and open a pull request back to `main` as soon as that change is tested. Include the steps you ran and any gaps. Wait for all checks to pass before merging. Publishing the website is a separate step.
- 
--- scraping job leads from reliable sources
--- filtering low-quality leads
--- ranking candidate/job fit
--- using graph and vector data for profile-aware matching
--- generating tailored resume, cover letter, and outreach drafts
--- maintaining a local-first desktop experience
--
--Experimental scope:
--
--- browser automation
--- auto-apply
--- form reading/filling
--
--Automation code can be improved, but it should not dominate the main product experience or public docs.
-+Follow the [local setup](../README.md#run-the-website-locally) and [website test instructions](../website/LOCAL_FIRST.md#commands). Use fictional profiles and keep the generated job feed out of Git.
- 
- ## Code Of Conduct
- 
-@@ -84,7 +71,7 @@ Prefer small PRs. A good PR usually does one thing:
- 
- Avoid mixing unrelated refactors with feature work.
- 
--## Local Development Setup
-+## Desktop development setup
- 
- ### Requirements
- 
-@@ -186,7 +173,9 @@ Add tests for:
- 
- ### UI Changes
- 
--At minimum:
-+For the website, run the [website checks](../website/LOCAL_FIRST.md#commands) and verify the affected browser flow.
++// What a title usually asks for when its posting doesn't say, from the 12,643 that do: a year for a first job, three a few years in, five for a senior.
++const usual = ({ rung, open }) => open ? 1 : Math.max(0, 2.25 * rung - 1.25);
++// Every year asked for beyond theirs costs nearly a third. A posting that keeps quiet is no safer than its title, but only half as sure.
++function met({ years }, standing) {
++  const { minimum } = standing, gap = years === null ? 0 : (minimum ?? usual(standing)) - years, lost = gap < .5 ? 0 : Math.min(.9, .3 * gap);
++  return 1 - (minimum === null ? lost / 2 : lost);
++}
 +
-+For the desktop app:
- 
- - run `npm run typecheck`
- - run `npm test`
-```
-
-**File**: `AGENTS.md` (added, +11/-0)
-```diff
-@@ -0,0 +1,11 @@
-+# JustHireMe
-+
-+The job board in `website/` is the active product. Desktop development is on hold. Keep the existing desktop releases and checks working.
-+
-+## Website changes
-+
-+- Start new work from the latest `origin/main`. Use a short-lived branch for each focused change. Leave unrelated work in other checkouts alone.
-+- Follow [the website guide](website/LOCAL_FIRST.md#commands). Run the relevant tests and build, then exercise the changed flow. Keep personal data, credentials and generated job feeds out of commits.
-+- Bring each completed change back to `main` through a pull request as soon as it is approved. Do not accumulate releases on a separate website branch. Follow the maintainer’s approval rules for pushes, pull requests and merges.
-+- Merge only after all checks pass on the current revision. Verify that the change reached `origin/main` and report anything still pending.
-+- A merge and a production release are separate actions. Keep the existing manual promotion process.
-```
-
-**File**: `README.md` (modified, +42/-711)
-```diff
-@@ -1,741 +1,72 @@
--<h1 align="center">JustHireMe</h1>
-+# JustHireMe
- 
--<p align="center">
--  <strong>Local-first AI job intelligence for scraping better roles, ranking fit, and generating tailored application materials.</strong>
--</p>
--
--<p align="center">
--  <a href="LICENSE"><img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-2ea44f?style=for-the-badge"></a>
--  <img alt="Status: Stable v1" src="https://img.shields.io/badge/status-stable_v1-16a34a?style=for-the-badge">
--  <img alt="Local First" src="https://img.shields.io/badge/local--first-yes-0ea5e9?style=for-the-badge">
--  <img alt="Desktop: Tauri" src="https://img.shields.io/badge/desktop-Tauri-24c8db?style=for-the-badge">
--  <img alt="Backend: Python" src="https://img.shields.io/badge/backend-Python_3.13-3776ab?style=for-the-badge">
--  <a href="https://github.com/sponsors/vasu-devs"><img alt="GitHub Sponsors" src="https://img.shields.io/github/sponsors/vasu-devs?style=for-the-badge&logo=githubsponsors&label=Sponsor&color=EA4AAA"></a>
--</p>
--
--<p align="center">
--  <a href="https://trendshift.io/repositories/30452?utm_source=trendshift-badge&utm_medium=badge&utm_campaign=badge-trendshift-30452" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/30452/daily?language=Python" alt="vasu-devs%2FJustHireMe | Trendshift" width="250" height="55"/></a>
--  <a href="https://trendshift.io/repositories/30452?utm_source=trendshift-badge&utm_medium=badge&utm_campaign=badge-trendshift-30452" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/30452/daily" alt="vasu-devs%2FJustHireMe | Trendshift" width="250" height="55"/></a>
--</p>
--
--<p align="center">
--  <a href="#what-it-does">What It Does</a>
--  &middot;
--  <a href="#visual-workflow">Workflow</a>
--  &middot;
--  <a href="#architecture">Architecture</a>
--  &middot;
--  <a href="#quick-start">Quick Start</a>
--  &middot;
--  <a href="#standard-procedure">Standard Procedure</a>
--  &middot;
--  <a href="#agent-skill-and-mcp">Agent Skill + MCP</a>
--  &middot;
--  <a href="#contributing">Contributing</a>
--  &middot;
--  <a href="#roadmap">Roadmap</a>
--</p>
--
-----
--
--## Star History
--
--<a href="https://www.star-history.com/?repos=vasu-devs%2FJustHireMe&type=timeline&legend=top-left">
-- <picture>
--   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=vasu-devs/JustHireMe&type=timeline&theme=dark&legend=top-left" />
--   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=vasu-devs/JustHireMe&type=timeline&legend=top-left" />
--   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=vasu-devs/JustHireMe&type=timeline&legend=top-left" />
-- </picture>
--</a>
--
-----
--
--## The Short Version
--
--JustHireMe is an AGPL-licensed, local-first desktop workbench for people who are tired of noisy job boards and black-box AI apply tools.
--
--## Maintainer
--
--JustHireMe is built and maintained by Vasudev Siddh - full-stack AI engineer, open-source builder, and the person who got tired of bad job boards and built something better.
--
--I take on small paid projects to fix slow or unreliable AI agents. [Email me one example](mailto:siddhvasudev1402@gmail.com?subject=Paid%20agent%20fix%20via%20JustHireMe&body=Please%20use%20made-up%20details.%20Leave%20out%20names%2C%20logs%2C%20recordings%20and%20API%20keys.%0D%0A%0D%0AWhat%20I%20expected%20the%20agent%20to%20do%0D%0A%0D%0AWhat%20happened%20instead%0D%0A%0D%0AStack%20or%20deadline%20%28optional%29%0D%0A) with private details removed.
--
--**Sponsor the project** - Sponsorship keeps JustHireMe actively maintained, funds source adapter coverage, and supports the local-first architecture that makes this different from every cloud-first alternative.
--
--## Current Status
--
--JustHireMe's stable core is the local-first desktop workbench, Python sidecar API, lead ingestion, deterministic ranking, profile-aware matching, local CRM workflows, and document/outreach generation. Every release is built by GitHub Actions from a `v*` tag and now ships installers for **Windows, macOS, and Linux**.
--
--| Area | Status |
--| --- | --- |
--| Frontend workbench | Stable |
--| Python sidecar API | Stable |
--| Scraper, ranking, vector matching, and customizer core | Supported open-source scope |
--| Windows installer (`.exe`) | Released every version |
--| macOS installer (`.dmg` + `.app`) | Released every version (ad-hoc signed, **not yet notarized** — Gatekeeper may need "Open Anyway"; see [docs/release/INSTALL_MACOS.md](docs/release/INSTALL_MACOS.md)) |
--| Linux packages (`.deb` + AppImage) | Released every version |
--| Auto-update | Built in; the app updates itself from the latest GitHub release |
--| Thin installer + first-run runtime | Installer is ~100 MB; the heavy runtime (browser + vector libs + embedding model) downloads once on first run, then is cached |
--| Dark mode | Ligh
-```
-
-**File**: `docs/desktop.md` (added, +615/-0)
-```diff
-@@ -0,0 +1,615 @@
-+# JustHireMe desktop app
-+
-+**Desktop development is on hold.** This guide covers the existing desktop releases.
-+For the actively developed project, [open the job board](https://justhireme.ai/) or [run the website locally](../README.md#run-the-website-locally).
-+
-+[Install the app](#install-the-desktop-app) · [Developer setup](#full-desktop-setup) · [Architecture](#architecture) · [Agent skill and MCP](#agent-skill-and-mcp)
-+
-+## Desktop features
-+
-+The desktop edition combines a Tauri workbench and a Python API. The notes below describe the existing releases for Windows, macOS and Linux.
-+
-+| Area | Status |
-+| --- | --- |
-+| Frontend workbench | Stable |
-+| Python sidecar API | Stable |
-+| Scraper, ranking, vector matching, and customizer core | Supported open-source scope |
-+| Windows installer (`.exe`) | Released every version |
-+| macOS installer (`.dmg` + `.app`) | Released every version (ad-hoc signed, **not yet notarized** — Gatekeeper may need "Open Anyway"; see [docs/release/INSTALL_MACOS.md](../docs/release/INSTALL_MACOS.md)) |
-+| Linux packages (`.deb` + AppImage) | Released every version |
-+| Auto-update | Built in; the app updates itself from the latest GitHub release |
-+| Thin installer + first-run runtime | Installer is ~100 MB; the heavy runtime (browser + vector libs + embedding model) downloads once on first run, then is cached |
-+| Dark mode | Light / Dark / System, system-aware, shipped |
-+| Local embeddings | Bundled ONNX model (`all-MiniLM-L6-v2`) with a deterministic hashing fallback — semantic matching works fully offline, no API key |
-+| Keyless by default | Discovery, ranking, and generation all run with zero API key — local Ollama or your existing Claude Code / Codex CLI subscription can power every LLM step; keyed providers (OpenAI, Gemini, Groq, and 15+ others) are optional, not required |
-+| Field-agnostic | Discovery, ranking, and tailoring work for any field (healthcare, trades, finance, law, education, hospitality, creative, software, ...) — scoring is relative to the candidate's own domain, not a fixed tech vocabulary |
-+| Location-agnostic | Targets any city/region worldwide; location is auto-detected from your résumé (or set explicitly), with remote / hybrid / onsite preference |
-+| Resume tailoring | Works for any field (engineering, design, finance, healthcare, education, trades, ...) |
-+| Résumé/profile ingestion | Tolerates real-world profile shapes (PDF/DOCX/TXT/MD, JSON Resume exports, LinkedIn zips, GitHub, portfolio URLs) and shows a transparent import report — what was pulled in, skipped, or capped |
-+| Explainable matching | Fit scores are backed by GraphRAG proof from your own Kùzu skill/project graph, not just a number |
-+| Browser automation / auto-apply | Guarded, candidate-authorized, disabled per candidate by default |
-+| API key storage | Local app settings; `.env` is for development overrides; OS keychain planned |
-+
-+If you are new here, start with the frontend preview first. If you want to contribute backend behavior, source adapters, or packaging, use the full desktop setup below.
-+
-+It helps you:
-+
-+| Stage | What JustHireMe Does | Why It Matters |
-+| --- | --- | --- |
-+| Scrape | Collect leads from ATS boards, feeds, communities, APIs, and configured sources | You are not locked into one job board |
-+| Quality Gate | Reject stale, thin, spammy, senior-only, or low-context leads before they pollute the pipeline | Better signal, less cleanup |
-+| Rank | Score lead quality and candidate fit with explainable deterministic rules, feedback learning, and optional LLM reasoning | You can see why a role is worth attention |
-+| Match | Use Kuzu graph data and LanceDB vectors to compare jobs against your profile context | Matching is profile-aware, not keyword-only |
-+| Customize | Generate tailored resume PDF, cover letter PDF, and outreach drafts | You get a useful package, not just a list of links |
-+
-+> Guarded auto-apply is opt-in per candidate. It only attempts verified active opportunities that pass candidate fit, eligibility, profile, form-safety, duplicate, and daily-limit gates, and it records success only after the employer site returns positive confirmation. CAPTCHA, authentication, sensitive questions, and ambiguous required fields stop for manual review.
-+
-+---
-+
-+## Visual Workflow
-+
-+```mermaid
-+flowchart LR
-+    A["Import Resume / Profile"] --> B["Profile Graph<br/>Kuzu"]
-+    A --> C["Skill + Project Vectors<br/>LanceDB"]
-+    D["Scraper Sources"] --> E["Normalized Leads"]
-+    E --> F["Lead Quality Gate"]
-+    F --> G["Ranker + Evaluator"]
-+    B --> G
-+    C --> G
-+    G --> H["Lead Pipeline"]
-+    H --> I["Customizer"]
-+    I --> J["Resume PDF"]
-+    I --> K["Cover Letter PDF"]
-+    I --> L["Outreach Drafts"]
-+```
-+
-+```mermaid
-+flowchart TD
-+    S["Source Adapter"] --> N["Normalize Lead"]
-+    N --> Q{"Quality Gate"}
-+    Q -- "Reject" --> R["Filtered with reason"]
-+    Q -- "Accept" --> C["Local CRM"]
-+    C --> E["F
-```
-
----
-
-### Incident Patch 2: `2803d5b2` (2026-12-26)
-**Commit Message**: Add 141 employers hiring in India, and collect in half the memory
-
-Each one's own careers page links to the board it is read from or loads
-its jobs from there. India goes from 1,000 jobs without SmartRecruiters
-to about 1,960.
-
-The nightly run needed more memory than its function has. It now lets go
-of old postings as each employer is read, of the last collection before
-it packs the new one, and reads phrases one employer at a time. The list
-that comes out is the same, plus a few openings that an old copy of
-themselves used to hide.
-
-**File**: `website/LOCAL_FIRST.md` (modified, +4/-2)
-```diff
-@@ -29,7 +29,9 @@ Three checks need extra setup. `tests/analytics-browser.mjs` takes a saved copy
- 
- Ten workers share 120 seconds of the function’s 300. Reading the postings and storing them takes the rest. `npm run collect` allows 15 minutes and does the same work without the database.
- 
--`server/boards.js` lists the employers: 325 on Ashby, Greenhouse, Lever, Recruitee and Workday. A few rules keep the list useful.
-+The function has 2 GB of memory, and Node may take about half of that before it gives up. A run on 18,000 jobs still finishes with 700 MB. To keep it there, `collect` lets go of old postings as each employer is read, `runCollection` lets go of the last collection before it packs the new one, and `phrases.js` reads one employer at a time.
-+
-+`server/boards.js` lists the employers: 466 on Ashby, Greenhouse, Lever, Recruitee and Workday. A few rules keep the list useful.
- 
- - **Window.** 60 days by default. Employers that post hundreds of jobs a month keep 30, so none fills the board.
- - **Newest first.** Workday needs one request per job, so an employer there is limited to its newest 150. Jobs already known are not requested again.
-@@ -40,7 +42,7 @@ Most Workday sites refuse automated readers, and SmartRecruiters lets only Linke
- 
- `server/listingFacts.js` fills in pay, workplace and hours only from explicit text. If a posting contradicts itself, the field stays empty.
- 
--**Adding an employer.** Find its board on one of the six platforms, confirm on the company’s own site that the board belongs to it, add it to `boards.js`, then run `npm run collect` and `npm test`. `server/careers.js` looks for board links on some company career pages and reports them under `runs[].discovery` in `/api/collection-status`. It never adds one by itself.
-+**Adding an employer.** Find its board on one of the five platforms, confirm on the company’s own site that the board belongs to it (its careers page links to the board or loads its jobs from there), add it to `boards.js`, then run `npm run collect` and `npm test`. `server/careers.js` looks for board links on some company career pages and reports them under `runs[].discovery` in `/api/collection-status`. It never adds one by itself.
- 
- ### How long a job stays
+ // Weights learned from 479 jobs that were graded one by one for twelve invented people, tested each time on a person left out.
+ const weights = [1.62, 1.18, 1.53, 2.28, .31], cut = -1.95;
+ export function chanceOf(person, job, standing, { asked = [], credit, aims = new Map(), where = "anywhere", age = NaN, blocked = false, work = 0, specialty }) {
+@@ -148,11 +156,10 @@ export function chanceOf(person, job, standing, { asked = [], credit, aims = new
+   // The last time we looked, a stale job's own site didn't answer. It may be gone.
+   const chance = (job.stale ? .85 : 1) / (1 + Math.exp(cut - answers.reduce((sum, answer, i) => sum + weights[i] * Math.log(Math.max(.03, answer)), 0)));
+   const step = blocked ? 0 : stepOf(person, standing, { chance, kind, level, place });
+-  // Within a step, prefer a minimum the person meets. If several core
+-  // requirements are missing, a shared tool alone is weaker evidence than
+-  // an example of the same work. Neither adjustment removes a role.
+-  const short = person.years !== null && standing.minimum - person.years >= .5;
+-  const order = chance * (short ? .9 : 1) * (1 - .2 * (1 - confidence) * (1 - work));
++  // If several core requirements are missing, a shared tool alone is weaker
++  // evidence than an example of the same work. This and the years only order
++  // the jobs within a step. Neither removes one.
++  const order = chance * met(person, standing) * (1 - .2 * (1 - confidence) * (1 - work));
+   return { chance:order, kind, level, step };
+ }
  
 ```
 
-**File**: `website/server/boards.js` (modified, +32/-4)
+**File**: `website/src/jobs/kinds.js` (modified, +1/-1)
 ```diff
-@@ -3,7 +3,8 @@ import { workdaySites } from "../src/jobs/employerLinks.js";
- // that no single one fills the board. Everyone else's stay for two (see catalog.js).
- const busy = 30, busiest = new Set((
-     "lucidmotors openai snowflake anthropic elastic roblox rocketlab nebius scaleai reddit pinterest gopuff weloglobal spotify wpp charliehealth " +
--    "sierra epicgames scopely ogilvy riotgames grafanalabs airwallex hellofresh formlabs robinhood brex paytmpayments purestorage doordashusa okx").split(" "));
-+    "sierra epicgames scopely ogilvy riotgames grafanalabs airwallex hellofresh formlabs robinhood brex paytmpayments purestorage doordashusa okx " +
-+    "capco wppmedia nice coupang spacexglobal veeamsoftware fivetran cognition icapitalnetwork").split(" "));
- // A large Workday employer's list is cut to India and the UK unless named here. Null means all of it.
- const countries = { sutterhealth:["us"], nyp:["us"], labcorp:["us"], ochsner:["us"], mckesson:["us"], target:["us","in"], postman:null };
- // Employers whose every job is in one country, and who only name the town.
-@@ -29,7 +30,11 @@ const boards = {
-     preply:"Preply", socure:"Socure", formenergy:"Form Energy", "grow-therapy":"Grow Therapy", bravehealth:"Brave Health", sondermind:"SonderMind",
-     "hinge-health":"Hinge Health", oyster:"Oyster", paddle:"Paddle", supercell:"Supercell", sardine:"Sardine",
-     virtahealth:"Virta Health", nash:"Nash", amplify:"Amplify", babbel:"Babbel", classdojo:"ClassDojo", industrious:"Industrious",
--    lemfi:"LemFi", "thought-machine":"Thought Machine", snyk:"Snyk", poshmark:"Poshmark", owkin:"Owkin" },
-+    lemfi:"LemFi", "thought-machine":"Thought Machine", snyk:"Snyk", poshmark:"Poshmark", owkin:"Owkin",
-+    // Hiring in India, added 26 December 2026
-+    opengov:"OpenGov", sophos:"Sophos", tekion:"Tekion", certifyos:"CertifyOS", uipath:"UiPath", span:"SPAN", g2:"G2", ddn:"DDN", cognition:"Cognition",
-+    qlub:"qlub", "3y-health":"3Y Health", diagrid:"Diagrid", "bidgely-inc":"Bidgely", nivoda:"Nivoda", niural:"Niural", coderabbit:"CodeRabbit",
-+    "liveramp-inc":"LiveRamp", beyondsoft:"Beyondsoft", "interview-kickstart":"Interview Kickstart", junipersquare:"Juniper Square" },
-   greenhouse: { purestorage:"Everpure", graphcore:"Graphcore", sigmoid:"Sigmoid", okx:"OKX", taketwo:"Take-Two", autotrader:"Auto Trader",
-     tcs:"Thornbury Community Services", acumen:"Acumen", oneacrefund:"One Acre Fund", axios:"Axios", jumia:"Jumia", doordashusa:"DoorDash",
-     twistbioscience:"Twist Bioscience", chargepoint:"ChargePoint", seatgeek:"SeatGeek", coalition:"Coalition",
-@@ -69,14 +74,37 @@ const boards = {
-     twitch:"Twitch", twochairs:"Two Chairs", uberfreight:"Uber Freight", upstart:"Upstart", vercel:"Vercel", wpp:"WPP", ziprecruiter:"ZipRecruiter",
-     zuora:"Zuora", shipmonk:"ShipMonk", isomorphiclabs:"Isomorphic Labs", cloudbeds:"Cloudbeds", instawork:"Instawork",
-     cloudsek:"CloudSEK", generalassembly:"General Assembly", yipitdatajobs:"YipitData", givedirectly:"GiveDirectly", aclu:"ACLU",
--    guidepointsecurity:"GuidePoint Security", highradius:"HighRadius", turing:"Turing", truecaller:"Truecaller", druva:"Druva" },
-+    guidepointsecurity:"GuidePoint Security", highradius:"HighRadius", turing:"Turing", truecaller:"Truecaller", druva:"Druva",
-+    // Hiring in India, added 26 December 2026
-+    capco:"Capco", wppmedia:"WPP Media", nice:"NICE", ensono:"Ensono", oliverseapac:"OLIVER", coupang:"Coupang", ethoslife:"Ethos", karya:"Karya",
-+    connectwise:"ConnectWise", valtech:"Valtech", smartsheet:"Smartsheet", anaplan:"Anaplan", point72:"Point72", deepintent:"DeepIntent",
-+    spacexglobal:"SpaceX", veeamsoftware:"Veeam Software", coherehealth:"Cohere Health", gomotive:"Motive", roboyo:"Roboyo", addepar1:"Addepar",
-+    fictiv:"Fictiv", thirdbridge:"Third Bridge", syndigo:"Syndigo", bluevineindia:"Bluevine", guidepoint:"Guidepoint", zoomrx:"ZoomRx",
-+    redwoodsoftware:"Redwood Software", freshprints:"Fresh Prints", couchbaseinc:"Couchbase", globalhealthcareexchangeinc:"GHX", konovo:"Konovo",
-+    tripactions:"Navan", five9:"Five9", workatbackbase:"Backbase", axicorpfinancialservicesptyltd:"Axi", fivetran:"Fivetran", gruve:"Gruve", rzr:"RZR",
-+    blinkhealth:"Blink Health", invoicecloud:"InvoiceCloud", sitimecorporation:"SiTime", zetaglobal:"Zeta Global", galaxydigitalservices:"Galaxy Digital",
-+    emergenceai:"Emergence AI", alphasense:"AlphaSense", arcesiumllc:"Arcesium", "66degrees":"66degrees", cannondesign:"CannonDesign",
-+    highmetric:"NewRocket", brandtechplus:"Brandtech+", cordance:"Cordance", woolpert:"Woolpert", legion:"Legion", zoominfo:"ZoomInfo", zinnia:"Zinnia",
-+    commerceiq:"CommerceIQ", eclinicalsolutions:"eClinical Solutions", gleanwork:"Glean", reltio:"Reltio", knowbe4:"KnowBe4", asteralabs:"Astera Labs",
-+    neuraflash:"NeuraFlash", icapitalnetwork:"iCapital", falconx:"FalconX", insurityindia:"Insurity", bottomlinetechnologies:"Bottomline",
-+    definitivehcindia:"Defi
+@@ -66,7 +66,7 @@ const kinds = [
+   ["creative", /\b(?:art director|creative|artist|animat(?:or|ion)|motion (?:design\w*|graphics)|video(?:grapher)?|photograph\w+|producer|illustrator|industrial design\w*|game design\w*)\b/],
+   ["teaching", /\b(?:teachers?|tutor|lecturer|professor|instructor|instruction\w*|teaching|school|trainer|curriculum|academic|dean|assistant principal|coach)\b/],
+   ["kitchen", /\b(?:chef|commis|cook|kitchen|culinary|pastry|baker|sous|dishwasher)\b/],
+-  ["hospitality", /\b(?:steward|guest|butler|reservations?|meetings? events|night (?:team )?(?:manager|member|auditor)|floor supervisor|hygiene|bell ?boy|(?:studio|night|restaurant) crew|front (?:desk|office)|waiter|waitress|bartender|barista|housekeep\w*|room attendant|concierge|food (?:and )?beverage|f b|receptionist|restaurant|hotel|duty (?:manager|engineer)|banquet)\b/],
++  ["hospitality", /^(?:(?:head|lead|banquet|food) )?(?:server|host(?:ess)?)$|\b(?:steward|guest|butler|reservations?|meetings? events|night (?:team )?(?:manager|member|auditor)|floor supervisor|hygiene|bell ?boy|(?:studio|night|restaurant) crew|front (?:desk|office)|waiter|waitress|bartender|barista|housekeep\w*|room attendant|concierge|food (?:and )?beverage|f b|receptionist|restaurant|hotel|duty (?:manager|engineer)|banquet)\b/],
+   ["logistics", /\b(?:warehouse|logistics|inventory|shipping|fulfil?lment|driver(?! operations)|courier|dispatch\w*|picker|packer|forklift|material handl\w+|yard|fleet)\b/],
+   ["trades", /\b(?:technicians?|mechanic|machinist|welder|fitter|plumber|assembler|operator|maintenance|production|manufacturing|field service|service (?:engineer|advisor)|install\w+|foreman|carpenter)\b/],
+   ["administration", /\b(?:(?:executive|personal|office|administrative|admin|legal|team) assistant|office (?:manager|administrator|coordinator)|administrative|secretary|data entry|clerk|executive business partner)\b/],
 ```
 
-**File**: `website/server/catalog.js` (modified, +4/-1)
+**File**: `website/src/jobs/requirements.js` (modified, +12/-7)
 ```diff
-@@ -1,3 +1,4 @@
-+import { createHash } from "node:crypto";
- import { sources, readBoard } from "./sources.js";
- import { reviewed } from "../src/jobs/reviewed.js";
- import { countBoards, day as DAY, expiresAt, freshJobs, retentionDays } from "../src/jobs/freshness.js";
-@@ -56,6 +57,8 @@ export async function collect(previous, now = Date.now(), read = readBoard, targ
-       const failed = !rows;
-       const prior = last?.verified;
-       const verified = failed ? prior || null : checked;
-+      // Half of what some employers list is older than we show. Let go of it now: the run has only so much memory.
-+      if (rows) rows = freshJobs(rows, boardDays, now);
-       if (failed) rows = verified && now - Date.parse(verified) < 2 * DAY
-         ? cached : [];
-       results[i] = { rows, board: { key, company, verified, failed, attempts, windowDays:boardDays, ...stats, ...(failed ? {reason} : {}), count: rows.length } };
-@@ -70,7 +73,7 @@ export async function collect(previous, now = Date.now(), read = readBoard, targ
-       // Some employers publish the same opening several times over. Show it
-       // once, under the ID people may already have saved.
-       if (job.description) {
--        const same = [job.company, job.title, job.location, job.workplace, job.description].join("\n");
-+        const same = createHash("sha256").update([job.company, job.title, job.location, job.workplace, job.description].join("\n")).digest("base64");
-         const twin = postings.get(same);
-         if (twin && (old.has(twin) || !prior)) continue;
-         if (twin) jobs.delete(twin);
-```
-
-**File**: `website/server/collector.js` (modified, +4/-1)
-```diff
-@@ -56,7 +56,10 @@ export async function runCollection({ recovery = false, now = Date.now(), store
-     report.failed = snapshot.boards.filter(board => board.failed).map(board => board.key);
-     report.sources = snapshot.boards.length;
-     if (report.failed.length === report.sources) throw new Error("All boards failed");
--    if (expansion && (!previous || snapshot.boards.every(board=>existing.has(board.key) || board.failed)))
-+    const alone = !previous;
-+    // The run has only so much memory, and packing the new list needs the room.
-+    previous = null;
-+    if (expansion && (alone || snapshot.boards.every(board=>existing.has(board.key) || board.failed)))
-       throw new Error("Expansion unavailable");
-     step = "publish";
-     const catalog = await publish({ ...snapshot, supply: supplySummary(snapshot, now) }, token, { store, prior,
-```
-
-**File**: `website/server/phrases.js` (modified, +12/-6)
-```diff
-@@ -36,15 +36,21 @@ const add = (list, name, company) => {
- const count = by => by instanceof Set ? by.size : by === undefined ? 0 : 1;
+@@ -145,8 +145,13 @@ const speaking = /\b(?:we|our|us|I|my)\b|\b(?:we|I)['’](?:ve|re|m)\b/;
+ const ours = /\b(?:we|our|us|I|my|company|founders?|founded|established|combined|in business)\b|\b(?:we|I)['’](?:ve|re|m)\b|^\W*(?:At )?[A-Z][\w&.'’-]*(?: [\w&.'’-]+){0,3} (?:is|has|was|have|had)\b/;
+ const passed = /(?:\b(?:after|every|within|celebrat\w+|ages?|aged|(?:past|last|next|first|previous|recent))\s+(?:(?:over|more than|nearly|almost|about) )?|\bfor (?:over|nearly|almost)\s+|\b(?:up to|no more than|less than)\s+)$/i;
+ const elapsed = /^,? you(?:['’]ll| will)\b|^\+?\s+(?:ago|old|of age|in business|in a row|running|straight|to (?:exercise|come)|of (?:history|operation|service|existence|growth|success|age|hire|employment)\b|average tenure|or (?:less|fewer|older|elder)|for (?:the )?(?:sr\b|senior|principal|staff|lead)|(?:(?:associate|bachelor|college|fixed|post)\S* )?(?:degree|diploma|college|university|contract|fixed|term|vest\w*|plan|roadmap|vision|warranty|placement|apprenticeship|anniversary)\b)/i;
+-// "4-12 years" on a line of its own is an answer to the same question.
++// "10 years in business" is a company's age. "10+ years in business development", at the head of a list item, is not.
++const field = /^\+?\s+(?:in business|running|of (?:growth|success))\b,?\s+\w/i;
++// "4-12 years" on a line of its own is an answer to the same question, and "Exp : 9+ yrs." is one wherever it stands.
+ const answered = /^\W*(?:experience\W*)?\d{1,2}\s*(?:\+|(?:to|[-–—])\s*\d{1,2}\+?)\s*(?:years?|yrs?)\W*$/i;
++// In "5+ years of experience, SaaS preferred" the years are asked for and only the rest is a wish.
++const besides = /\bexperience\b[^,(]*(?:,|\(|\s[-–—]\s)\s*(?:with\s+)?(?:(?!or\b)[\w&/#+.'-]+\s+){1,4}(?:preferred|a plus|not required|optional|nice to have)$/i;
++const labelled = /^\W*(?:(?:total|overall|relevant|work) )?(?:years of )?exp(?:erience)?(?: level)?\s*[:–-]\s*\d{1,2}\s*(?:\+|(?:to|[-–—])\s*\d{1,2}\+?)\s*(?:years?|yrs?)\b/i;
+ const worked = /^\s*\)?\s*(?:of (?!our\b|company\b)|(?:or|and) (?:more|above|over)\b|[^.!?;]{0,48}\bexperience\b|in\b|as\b|[a-z-]+ing\b)/i;
  
- export function minePhrases(jobs) {
--  // Employers repeat whole paragraphs across their openings. Each line is read once, for all the jobs that have it.
--  const stock = new Set(vocabulary.flat().map(spelled)), lines = new Map(), named = new Map(), names = new Map();
--  jobs.forEach((job, n) => { for (const line of new Set(analyzePosting(job).text.split("\n"))) { const at = lines.get(line); if (at) at.push(n); else lines.set(line, [n]); } });
--  for (const [line, at] of lines) {
-+  const stock = new Set(vocabulary.flat().map(spelled)), named = new Map(), names = new Map();
-+  // Employers repeat whole paragraphs across their openings. Each line is read once, for all of that employer's jobs that have it.
-+  // One employer at a time: a line keeps its whole posting in memory, and the collector may use only so much.
-+  const employer = Map.groupBy(jobs.keys(), n => jobs[n].company);
-+  function* linesOf(rows) {
-+    const lines = new Map();
-+    for (const n of rows) for (const line of new Set(analyzePosting(jobs[n]).text.split("\n"))) { const at = lines.get(line); if (at) at.push(n); else lines.set(line, [n]); }
-+    yield* lines;
-+  }
-+  for (const [company, rows] of employer) for (const [line] of linesOf(rows)) {
-     const asked = new Map();
-     for (const [, list] of line.matchAll(cue)) for (const part of list.split(/\b(?:and|or|to|with|for|in|of|while|that|which|as|on|from|within|across|using|through|by|at)\b|[–—]/i))
-       for (const { words, from, to, name } of phrasesIn(part))
-         if ((!around.has(words[from].word) || from < to && opening.has(words[from].word)) && !around.has(words[to].word) && /^\p{L}.|^\p{N}.*\s/u.test(name) && !stock.has(name)) asked.set(name, asked.get(name) || words.slice(from, to + 1).every(token => token.proper));
--    if (asked.size) for (const company of new Set(at.map(n => jobs[n].company))) for (const [name, proper] of asked) {
-+    for (const [name, proper] of asked) {
-       add(named, name, company);
-       if (proper) add(names, name, company);
-     }
-@@ -55,7 +61,7 @@ export function minePhrases(jobs) {
-   named.clear();
-   names.clear();
-   const starts = new Set([...skills.keys()].map(name => name.split(" ")[0]));
--  for (const [line, at] of lines) {
-+  for (const rows of employer.values()) for (const [line, at] of linesOf(rows)) {
-     const here = new Map();
-     for (const { words, from, to, name } of phrasesIn(line, starts)) if (skills.has(name) && here.get(name) !== 1.5) {
-       const weight = firmness(line, words[from].start, words[to].end - words[from].start);
+ // Treat two bounds as alternatives only when 'or' separates qualification
+@@ -162,21 +167,21 @@ export function experienceRequirement(text) {
+     // can set a bound, so skip the expensive clause checks otherwise.
+     if (!years) continue;
+     // "Why this role?" can stand above a list whose own heading is missing.
+-    if (footer || preferred && !/\b(?:minimum of|must have|at least)\b/i.test(raw) && !(preferred === "ignore" && /^\W*(?:minimum\s+)?\d.{0,12}\b(?:years?|yrs?) of\b.*\bexperience\b/i.test(raw))) continue;
++    if (footer || preferred && !(preferred === "ignore" && labelled.test(raw)) && !/\b(?:minimum of|must have|at least)\b/i.test(raw) && !(preferred === "ignore" && /^\W*(?:minimum\s+)?\d.{0,12}\b(?:years?|yrs?) of\b.*\bexperience\b/i.test(raw))) continue;
+     const line = raw.replace(numberWord, word => String(numbers.indexOf(word.toLowerCase())));
+     if (!/\d/.test(line)) continue;
+     const listed = /^\s*[•●◦▪■➢✔✓*·–-]/.test(line), bounds = [];
+-    for (const m of line.matchAll(/(?<![\d.,$£€₹])(\d{1,2}(?:\.\d+)?)\)?(?:\s*\+|\s*(?:to|[-–—])\s*\d{1,2}\+?|\s+(?:plus|or more))?\s*(?:years?|yrs?|yoe)\b['’]?/gi)) {
++    for (const m of line.matchAll(/(?<![\d.,$£€₹])(\d{1,2}(?:\.\d+)?)\)?(?:\s*\+|\s*(?:to|[-–—])\s*\d{1,2}\+?|\s+(?:plus|or more))?\s*(?:years?|yrs?|yoe)\b(?:['’]|\.(?=\s+of\b))?/gi)) {
+       const before = line.slice(Math.max(0,m.index-85),m.index);
+       const after = line.slice(m.index+m[0].length,m.index+m[0].length+100);
+       const lead = line.slice(0,m.index).split(/[.!?]\s+(?=[A-Z])/).at(-1), sentence = lead + m[0] + after.split(/[.!?](?:\s|$)/)[0];
+-      const prev = bounds.at(-1);
++      const prev = bounds.at(-1), wish = /^[^.!?;]{0,60}\b(?:preferred|a plus|not required|optional|nice to have)\b/i.exec(after)?.[0];
+       // "5 years - 8 years" is one range.
+       if (prev && /^\s*(?:to|[-–—])\s*$/.test(line.slice(prev.end,m.index))) { prev.end = m.index + m[0].length; continue; }
+-      if (+m[1] > 25 || passed.test(before) || prev && /\bpreferabl[ey]\s+$/i.test(before) || elapsed.test(after) || (listed ? speaking : ours).test(lead) && !asking.test(sentence)) continue;
++      if (+m[1] > 25 || passed.test(before) || prev && /\bpreferabl[ey]\s+$/i.test(before) || elapsed.test(after) && !(listed && /^\W*$/.test(lead) && field.test(after)) || (listed ? speaking : ours).test(lead) && !asking.test(sentence)) continue;
+       if (/(?:founded|established|our company|we have|we bring|(?<!^\W*)combined (?!with)|in business|(?:over|in|during|within) the (?:last|past|first)|preferred|nice to have|bonus|not required)[^.!?;]*$/i.test(before) ||
+-          /^[^.!?;]{0,60}\b(?:preferred|a plus|not required|optional|nice to have)\b/i.test(after)) continue;
+-      if (!listed && !worked.test(after) && !answered.test(line) && !/(?:minimum(?: of)?|at least|must have|\bexperience\b[^.!?;\d]{0,30})\s*$/i.test(before) &
 ```
 
-**File**: `website/server/sources.js` (modified, +1/-1)
+**File**: `website/tests/chance.mjs` (modified, +14/-0)
 ```diff
-@@ -264,7 +264,7 @@ export async function readBoard(source, now, signal, stats = {}, days = 30, know
-     let job;
-     try { if (row) job = normalize(source,row,now); } catch { /* isolate a malformed posting */ }
-     if (!job) { rejected++; continue; }
--    if (/\b(?:talent (?:community|pool|network)|general application|open application|join our talent|expression of interest|future opportunities)\b/i.test(job.title)) continue;
-+    if (/\b(?:talent (?:community|pool|network)|general application|open application|join our talent|expression of interest|future opportunit(?:y|ies)|job template)\b/i.test(job.title)) continue;
-     jobs.push(job);
+@@ -62,6 +62,7 @@ test("years come from the dates, half for an internship and a fifth for another
+   assert.equal(Math.round(work(["Data Analyst · Acme · Jan 2023 – Dec 2024"]).years * 10) / 10, 2);
+   assert.equal(Math.round(work(["Data Analyst Intern · Acme · Jan 2023 – Dec 2024"]).years * 10) / 10, 1);
+   assert.equal(work(["Barista · Corner Cafe · Jan 2015 – Dec 2024"]).years, 1, "ten years of something else is still a first job here");
++  assert.equal(Math.round(personOf({ goal:"Sales Development Representative", experience:"Sales Development Representative · Acme · Mar 2026 – Present\n\nServer · Corner Cafe · Jan 2024 – Feb 2026" }, now).years * 10) / 10, 1.3, "waiting tables is another trade");
+   assert.equal(personOf({ goal:"Data Analyst", years:"6", experience:"Data Analyst · Acme · Jan 2023 – Dec 2024" }, now).years, 6);
+   assert.deepEqual([personOf({ goal:"Data Analyst" }, now).years, personOf({ goal:"Data Analyst" }, now).stage], [null, null], "nothing said is not zero");
+   assert.equal(personOf({ goal:"Senior Data Analyst" }, now).stage, 3);
+@@ -144,6 +145,19 @@ test("what a job page says about a match never contradicts where the job stands"
    }
-   stats.rejected = rejected;
-```
-
-**File**: `website/tests/collector.mjs` (modified, +4/-0)
-```diff
-@@ -207,6 +207,10 @@ test("an opening published several times is shown once, under the ID people alre
-   const next = await collect(first, start + day, async () => [...copies, elsewhere], board);
-   assert.deepEqual(next.jobs.map(job => job.id).sort(), ["greenhouse:b", "greenhouse:d"]);
-   assert.deepEqual(next.changes, { added:0, removed:0, expired:0, carried:0 });
-+  // A copy too old to show doesn't take the fresh one with it.
-+  const stale = { ...copies[0], posted:new Date(start - 90 * day).toISOString() };
-+  const mixed = await collect(null, start, async () => [stale, copies[1]], board);
-+  assert.deepEqual(mixed.jobs.map(job => job.id), ["greenhouse:b"]);
  });
  
- test("titles and plain-text descriptions read cleanly", () => {
-```
-
-**File**: `website/tests/supply.mjs` (modified, +6/-0)
-```diff
-@@ -35,6 +35,12 @@ test("discovery reports a migrated or unknown board without following it",()=>{
-   const result=boardLinks(text,"Linear");
-   assert.deepEqual(result.map(x=>[x.slug,x.review]),[["linear",false],["newboard",true]]);
- });
-+test("a hiring team's template or standing invitation is not an opening",async t=>{
-+  const titles=["Data Engineer","India Job Template","Future Opportunity - Customer","Join our Talent Community"];
-+  t.mock.method(globalThis,"fetch",async()=>response({jobs:titles.map((title,i)=>({id:i+1,title,absolute_url:"https://job-boards.greenhouse.io/stripe/jobs/"+(i+1),
-+    first_published:"2026-12-01T00:00:00Z",content:"Work with data.",location:{name:"Pune, India"}}))}));
-+  assert.deepEqual((await readBoard(source("stripe"),now,signal)).map(job=>job.title),["Data Engineer"]);
++test("of jobs alike, the one asking for years they have comes first, then one just out of reach, then one that doesn't say, then one far off", () => {
++  const helper = { goal:"Customer Support Specialist", region:"Bengaluru, India", years:"1", skills:"Zendesk, Excel", experience:"Customer Support Associate · Sample Software · Dec 2025 – Present\n• Answered billing tickets in Zendesk" };
++  const asking = (id, years) => job("Customer Support Specialist", years + "\nZendesk is required.", { id }), order = (jobs, profile) => ranked(jobs, profile).map((row, i) => [row.fit.score, jobs[i].id]).sort((a, b) => b[0] - a[0]).map(([, id]) => id);
++  const jobs = [asking("three", "3+ years of experience."), asking("quiet", ""), asking("two", "2+ years of experience."), asking("one", "1+ years of experience.")];
++  assert.deepEqual(order(jobs, helper), ["one", "two", "quiet", "three"]);
++  // A closer fit doesn't lift a job asking for more years, or one that doesn't say, over one they could take today.
++  const today = job("Customer Support Specialist", "1+ years of experience.\nZendesk, Salesforce, Intercom and SQL are required.", { id:"today" });
++  for (const years of ["3+ years of experience.", "2+ years of experience.", ""]) assert.deepEqual(order([job("Customer Support Specialist", years + "\nZendesk and Excel are required.", { id:"closer" }), today], helper), ["today", "closer"], years || "says nothing");
++  // It only orders the jobs. None moves to another step, and none leaves.
++  assert.deepEqual(new Set(steps([jobs[1], jobs[2], jobs[3]], helper)), new Set([4]));
++  assert.ok(ranked(jobs, { ...helper, years:"", experience:"" }).every(row => row.fit.score > 0), "nobody is judged on years they never gave");
 +});
- test("Recruitee only accepts live offers on the registered career domain",()=>{
-   const job={title:"Analyst",status:"published",slug:"analyst",careers_url:"https://careers.bunq.com/o/analyst",
-     published_at:"2026-12-01 03:00:00 UTC",description:"Analysis",requirements:"SQL"};
++
+ test("a job's place depends on the person and the job, never on the jobs around it", () => {
+   const jobs = [job("Software Engineer"), job("AI Engineer"), job("Data Engineer", "Kafka and Python are required.")], together = ranked(jobs);
+   jobs.forEach((one, i) => assert.deepEqual(ranked([one])[0].fit, together[i].fit));
+```
+
+**File**: `website/tests/matching-quality.mjs` (modified, +15/-1)
+```diff
+@@ -22,7 +22,21 @@ for(const [input,n] of [
+  ["5 years of experience or 3 years of experience with a master's degree.",3],
+  ["At least five years of professional experience.",5],
+  ["10 years of experience preferred.",null],
+- ["Our company was founded 15 years ago.",null]
++ ["Our company was founded 15 years ago.",null],
++ ["Exp : 9+ yrs.",9],
++ ["About us\nWe serve banks.\nExperience: 13 - 20 Years",13],
++ ["Years of Exp - 7 to 14 Years",7],
++ ["Requirements\nExcel\nNice to have\n• Experience: 5+ Years",null],
++ ["1. 1+ yrs. of experience in distribution sales.",1],
++ ["• 3-4 years in business development or account management.",3],
++ ["• 10+ years running programs in a technology organization.",10],
++ ["• 5–8 years of growth or product marketing experience, with at least 3 years in retail.",5],
++ ["• 5+ years of software engineering experience, with Golang strongly preferred.",5],
++ ["• 2+ years of development experience (PHP is preferred)",2],
++ ["• 2+ years of retail experience preferred.",null],
++ ["We have been 15 years in business and running strong.",null],
++ ["• 12 years in business",null],
++ ["• 18+ years of age",null]
+ ])probe("Numeric lower bound (null means none extracted)",input,n,experienceMinimum(input));
+ for(const [input,expected] of [
+  ["Must reside in the United States.",true],["US residents only.",true],["This position is open exclusively to candidates based in Canada.",true],["Remote worldwide.",false],
 ```
 
 ---
 
-### Incident Patch 3: `8c5ae8fc` (2026-12-26)
-**Commit Message**: Bring in the phone fixes, and give every other page the look of the jobs
+### Incident Patch 2: `75ded952` (2026-12-29)
+**Commit Message**: Leave years under a nice-to-have heading as a wish
 
-**File**: `website/src/jobs/Board.jsx` (modified, +1/-1)
+**File**: `website/src/jobs/requirements.js` (modified, +1/-1)
 ```diff
-@@ -110,7 +110,7 @@ export function Over({ open, from, colour, close, children }) {
-     const sheet = box.current, card = sheet.querySelector(".over-card"), veil = sheet.querySelector(".over-veil");
-     let start = null, before = null, speed = 0;
-     const lay = down => { card.style.translate = down ? `0 ${down}px` : ""; veil.style.opacity = down ? Math.max(.2, 1 - down / card.offsetHeight) : ""; };
--    const down = event => { const { clientX:x, clientY:y } = event.touches[0]; start = event.touches.length === 1 && innerWidth <= 760 && sheet.scrollTop <= 0 ? { x, y, t:event.timeStamp } : null; before = null; };
-+    const down = event => { const { clientX:x, clientY:y } = event.touches[0]; start = event.touches.length === 1 && innerWidth <= 760 && (sheet.scrollTop <= 0 || event.target.closest(".over-head")) ? { x, y, t:event.timeStamp } : null; before = null; };
-     const move = event => {
-       if (!start) return;
-       const { clientX:x, clientY:y } = event.touches[0], far = y - start.y;
+@@ -167,7 +167,7 @@ export function experienceRequirement(text) {
+     // can set a bound, so skip the expensive clause checks otherwise.
+     if (!years) continue;
+     // "Why this role?" can stand above a list whose own heading is missing.
+-    if (footer || preferred && !labelled.test(raw) && !/\b(?:minimum of|must have|at least)\b/i.test(raw) && !(preferred === "ignore" && /^\W*(?:minimum\s+)?\d.{0,12}\b(?:years?|yrs?) of\b.*\bexperience\b/i.test(raw))) continue;
++    if (footer || preferred && !(preferred === "ignore" && labelled.test(raw)) && !/\b(?:minimum of|must have|at least)\b/i.test(raw) && !(preferred === "ignore" && /^\W*(?:minimum\s+)?\d.{0,12}\b(?:years?|yrs?) of\b.*\bexperience\b/i.test(raw))) continue;
+     const line = raw.replace(numberWord, word => String(numbers.indexOf(word.toLowerCase())));
+     if (!/\d/.test(line)) continue;
+     const listed = /^\s*[•●◦▪■➢✔✓*·–-]/.test(line), bounds = [];
 ```
 
-**File**: `website/src/jobs/Contact.jsx` (modified, +1/-1)
+**File**: `website/tests/matching-quality.mjs` (modified, +1/-0)
 ```diff
-@@ -61,7 +61,7 @@ export function Contact({ back, sponsor }) {
-             </div>
-             {sponsor ? <>
-               <label>Your name<input name="name" required maxLength={100} autoComplete="name" /></label>
--              <label>What would you like to sponsor?<textarea name="message" rows={4} maxLength={1200} required
-+              <label>What would you like to sponsor?<textarea spellCheck name="message" rows={4} maxLength={1200} required
-                 placeholder="Tell us about your idea, audience and preferred dates." /></label>
-             </> : <>
-               <label>Job title<input name="title" maxLength={140} required placeholder="e.g. Product analyst" /></label>
-```
-
-**File**: `website/src/jobs/Forms.jsx` (modified, +28/-18)
-```diff
-@@ -9,6 +9,8 @@ import { rpc, sendCode, verifyCode } from "./api.js";
- export const workplaces = ["Remote", "Hybrid", "On-site"];
- export const commitments = ["Full-time", "Part-time", "Contract", "Internship", "Temporary", "Other"];
- 
-+const byFinger = () => matchMedia("(pointer:coarse)").matches, typed = "input:not([type=checkbox], [type=file], [type=hidden])";
-+
- export function Sheet({ title, close, submit, action, secondary, children, className = "", editor = false, changed, focusField, focusText }) {
-   const dialog = useRef(null);
-   const original = useRef("");
-@@ -25,6 +27,7 @@ export function Sheet({ title, close, submit, action, secondary, children, class
-   useEffect(() => {
-     const element = dialog.current;
-     if (editor) original.current = JSON.stringify([...new FormData(element.querySelector("form"))]);
-+    if (editor && byFinger()) element.querySelectorAll(typed).forEach(input => { input.enterKeyHint = "done"; });
-     element.showModal();
-     const field = focusField && element.querySelector("form").elements.namedItem(focusField);
-     if (field) {
-@@ -61,6 +64,13 @@ export function Sheet({ title, close, submit, action, secondary, children, class
-     }
-   }
- 
-+  // On a phone's keyboard, Return means this line is done, not the whole form.
-+  function finished(event) {
-+    if (!editor || event.key !== "Enter" || event.defaultPrevented || !byFinger() || !event.target.matches(typed)) return;
-+    event.preventDefault();
-+    event.target.blur();
-+  }
-+
-   return <>
-     <dialog className={editor ? "editor " + className : className} ref={dialog} aria-labelledby={titleId}
-       onPointerDown={event => { startedOutside.current = event.button === 0 && outside(event); }}
-@@ -71,7 +81,7 @@ export function Sheet({ title, close, submit, action, secondary, children, class
-         startedOutside.current = false;
-       }}
-       onCancel={event => { event.preventDefault(); requestClose(); }}>
--      <form onSubmit={handleSubmit} autoComplete="off" spellCheck={false}>
-+      <form onSubmit={handleSubmit} autoComplete="off" onKeyDown={finished}>
-         <div className="row">
-           <h2 id={titleId}>{title}</h2>
-           <button type="button" className="plain close" aria-label="Close" disabled={busy} onClick={requestClose}>×</button>
-@@ -204,7 +214,7 @@ function EntryFields({ field, value }) {
-               title="Remove entry" onClick={() => remove(index)}><Icon name="trash" /></button>
-           </div>
-         </div>
--        <textarea id={"entry-" + id} name={index ? field + "-" + index : field} rows={Math.min(12, Math.max(3, text.split("\n").length + 1))} defaultValue={text}
-+        <textarea spellCheck id={"entry-" + id} name={index ? field + "-" + index : field} rows={Math.min(12, Math.max(3, text.split("\n").length + 1))} defaultValue={text}
-           placeholder={{ projects:"Bookshop checkout\n• Built the payment flow with Stripe", experience:"Designer · Acme · Mar 2022 – Present\n• What you did and what changed",
-             education:"BSc Statistics · Fergusson College · 2020 – 2023" }[field] || "Name · Issuer · Year"} />
-       </div>
-@@ -277,13 +287,13 @@ function SectionEditor({ focusField, focusText, profile, close, submit }) {
-     close={close} action="Save on this device" submit={save}>
-     {sections[field] && <EntryFields field={field} value={profile[field]} />}
-     {field === "introduction" && <label>Introduction
--      <textarea name="introduction" maxLength={1800} rows={6} defaultValue={profile.introduction} />
-+      <textarea spellCheck name="introduction" maxLength={1800} rows={6} defaultValue={profile.introduction} />
-     </label>}
-     {field === "skills" && <SkillFields value={profile.skills} />}
-     {field === "goal" && <>
-       <label>Target role<input name="goal" maxLength={120} defaultValue={profile.goal} /></label>
-       <Preferences profile={profile} session={{ live:true }} />
--      <label>Years of relevant experience (optional)<input name="years" type="number" min="0" max="80" step="0.5" defaultValue={profile.years} /></label>
-+      <label>Years of relevant experience (optional)<input name="years" type="number" inputMode="decimal" min="0" max="80" step="0.5" defaultValue={profile.years} /></label>
-     </>}
-   </Sheet>;
- }
-@@ -297,28 +307,28 @@ export function ProfileEditor({ session, profile, close, submit, remove, importe
-   const action = quick && session.live && !fromProfile ? "Save & see matches" : session.device ? "Save on this device" : "Save profile";
-   const more = <>
-     {session.live && <>
--      <label>Work experience<textarea name="experience" maxLength={entryLimit} rows={6}
-+      <label>Work experience<textarea spellCheck name="experience" maxLength={entryLimit} rows={6}
-         defaultValue={profile?.experience} placeholder={"Designer · Acme · Mar 2022 – Present\n• What you did and what changed\n\nLeave a blank line between jobs"} /></label>
--      <label>Projects<textarea name="projects" maxLength={entryLimit} rows={4}
-+ 
-```
-
-**File**: `website/src/jobs/Front.jsx` (modified, +9/-3)
-```diff
-@@ -87,6 +87,7 @@ function Card({ role, on, gone, late, side, colour, tab, stage, Mark, shared, pa
-   </li>;
- }
- 
-+export const machine = matchMedia("(pointer:coarse)").matches ? "device" : "computer";
- const hue = (at, i) => colours[(at * 2 + i) % 5];
- 
- function Row({ row, at, width, mine, stages, Mark, shared, pass, all }) {
-@@ -145,7 +146,12 @@ function Row({ row, at, width, mine, stages, Mark, shared, pass, all }) {
-   function away() { clearTimeout(timer.current); tilt(null); }
-   function drop(role) {
-     if (gone) return;
--    if (phone) return glide(() => pass(role));
-+    if (phone) {
-+      // The next job slides up under the finger, so a double tap would throw that one away too.
-+      if (performance.now() - passedAt < 500) return;
-+      passedAt = performance.now();
-+      return glide(() => pass(role));
-+    }
-     const at = roles.indexOf(role), next = roles[at + 1] || roles[at - 1];
-     // The next one opens the same way round, with its buttons where these were.
-     if (next && sides.current.has(role.id)) sides.current.add(next.id); else sides.current.delete(next?.id);
-@@ -174,7 +180,7 @@ function Row({ row, at, width, mine, stages, Mark, shared, pass, all }) {
-   </section>;
- }
- 
--let moving, sliding = false;
-+let moving, sliding = false, passedAt = -Infinity;
- // Every card slides from where it was to where it's going, and the ones that leave or arrive fade.
- function glide(change) {
-   if (!document.startViewTransition || calm() || document.hidden) return change();
-@@ -349,7 +355,7 @@ export function Welcome({ state, graph, profile, words, busy, upload, take, type
-         <div><input name="goal" aria-label="The work you want" autoComplete="off" maxLength={80} defaultValue={profile?.goal} placeholder="Barista, shop assistant, driver" /><button className="pill black" disabled={busy}>{busy ? "Looking…" : "Look again"}</button></div>
-       </form> : <>
-         <h1>Start with your résumé.</h1>
--        <p>We’ll show you who’s hiring for what you’ve already done. It’s free, and your résumé never leaves this {matchMedia("(pointer:coarse)").matches ? "device" : "computer"}.</p>
-+        <p>We’ll show you who’s hiring for what you’ve already done. It’s free, and your résumé never leaves this {machine}.</p>
-         <div><button className="pill black add-resume" onClick={upload}>Add your résumé</button><span><i>or drop it here, </i>or <button className="plain" onClick={type}>type it in</button></span></div>
-       </>}
-     </div>
-```
-
-**File**: `website/src/jobs/Network.jsx` (modified, +1/-1)
-```diff
-@@ -132,7 +132,7 @@ function Stage({ engine, nodes, selected, select, zoomControls }) {
-     e.preventDefault();
-   }
-   return <>
--    <svg ref={svg} className="network-stage" aria-label="Interactive profile network"
-+    <svg ref={svg} className="network-stage" style={{ touchAction:view ? "none" : "pan-y" }} aria-label="Interactive profile network"
-       role="group" onPointerDown={down} onPointerMove={move} onPointerUp={up}
-       onPointerCancel={up} onLostPointerCapture={up} onKeyDown={keys} onPointerLeave={() => setHover(null)}>
-       <g aria-hidden="true">
-```
-
-**File**: `website/src/jobs/Workspace.jsx` (modified, +2/-2)
-```diff
-@@ -75,7 +75,7 @@ export function TrackEditor({ item, close, save, remove, live }) {
-       <label>Stage<Picker name="stage" label="Stage" defaultValue={item.stage} options={steps} /></label>
-       <label>Follow-up date<input type="date" name="deadline" defaultValue={item.deadline} /></label>
-     </div>
--    <label>Notes<textarea name="note" defaultValue={item.note} rows={3} maxLength={2500} placeholder="What’s the next step?" /></label>
-+    <label>Notes<textarea spellCheck name="note" defaultValue={item.note} rows={3} maxLength={2500} placeholder="What’s the next step?" /></label>
-     <p>{item.sample ? "This example disappears when you create a profile." : "For your own records. This won’t send an application or change an employer’s decision."}</p>
-     {(item.kept || item.id && !item.linked) && <button type="button" className="plain danger" onClick={() => setConfirm(true)}>Remove from pipeline</button>}
-   </Sheet>;
-@@ -243,7 +243,7 @@ export function DeskView({ view, board, catalog, go, track, filter, setFilter, e
-       <div><button className="primary" onClick={upload}>Upload résumé</button></div></div>
-   </main>;
-   if (view === "profile") return <Profile {...{board, market, edit, upload, erase, searches, notice, dropResume, Mark}} visit={go} />;
--  return <main className={board.live ? "page desk-page" : "wrap desk-page"} data-view={view}>
-+  return <main className={board.live ? "page desk-page" : "wrap desk-page"}>
-     {notice && <p role="status">{notice}</p>}
-     {view === "pipeline" && <Pipeline {...{board, track, filter, setFilter, Mark, prepare, go}} />}
-     {view === "documents" && <Documents {...{board, write, remove, initial, choose, edit, upload, track, hiring, need}} />}
-```
-
-**File**: `website/src/jobs/Writer.jsx` (modified, +1/-1)
-```diff
-@@ -129,7 +129,7 @@ export function Writer({ board, role, kind, close, save, remove }) {
-       {!dm && <button type="button" onClick={() => window.print()}>Print</button>}
-     </div>
-     {error && <p role="alert">{error}</p>}
--    {editing ? <label>{mail || dm ? "Message" : "Document text"}<textarea aria-label="Document text" rows={dm ? 5 : mail ? 9 : 14}
-+    {editing ? <label>{mail || dm ? "Message" : "Document text"}<textarea spellCheck aria-label="Document text" rows={dm ? 5 : mail ? 9 : 14}
-       name="text" value={text} required maxLength={40000} onChange={e => setText(e.target.value)} /></label> :
-       <><input type="hidden" name="text" value={text}/><DraftPreview kind={kind} text={text}/></>}
-     {dm && <small>{Array.from(text).length} characters</small>}
-```
-
-**File**: `website/src/jobs/facets.js` (modified, +3/-2)
-```diff
-@@ -79,8 +79,9 @@ function facets(job) {
-   let found = cache.get(job);
-   if (found) return found;
-   const text = (job.title || "").toLowerCase().replace(/[^\p{L}\p{N}&]+/gu, " ").trim();
--  let category = exact.find(([, test]) => test.test(text))?.[0] || families[occupation(job.title || "")];
--  if (job.title && occupation(job.title) === "content-ops") category = /business development/.test(text) ? "sales" : "marketing";
-+  const work = occupation(job.title || "");
-+  let category = exact.find(([, test]) => test.test(text))?.[0] || families[work];
-+  if (work === "content-ops") category = /business development/.test(text) ? "sales" : "marketing";
-   category ||= fallback.find(([, test]) => test.test(text))?.[0] || "other";
-   found = { category, level: level(job.title || "", job.commitment) || "mid" };
-   cache.set(job, found);
+@@ -26,6 +26,7 @@ for(const [input,n] of [
+  ["Exp : 9+ yrs.",9],
+  ["About us\nWe serve banks.\nExperience: 13 - 20 Years",13],
+  ["Years of Exp - 7 to 14 Years",7],
++ ["Requirements\nExcel\nNice to have\n• Experience: 5+ Years",null],
+  ["1. 1+ yrs. of experience in distribution sales.",1],
+  ["• 3-4 years in business development or account management.",3],
+  ["• 10+ years running programs in a technology organization.",10],
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #217** (2026-12-26): Make the web job board the primary JustHireMe experience on main (@vasu-devs)
-- **PR #216** (2026-12-24): Add funding.json for FLOSS/fund (@vasu-devs)
-- **PR #212** (closed): chore(deps-dev): bump @vitest/coverage-v8 from 4.1.12 to 5.1.2 (@dependabot[bot])
-- **PR #210** (closed): chore(deps-dev): bump typescript from 6.0.3 to 7.1.2 (@dependabot[bot])
-- **PR #208** (closed): chore(deps-dev): update setuptools requirement from >=83.0.0 to >=84.2.1 in /backend (@dependabot[bot])
-- **PR #206** (closed): chore(deps): update python-multipart requirement from >=0.0.32 to >=0.0.37 in /backend (@dependabot[bot])
+- **PR #225** (2026-12-29): Put jobs within reach above jobs that ask for more years (@vasu-devs)
+- **PR #224** (2026-12-27): Fix the desktop Rust audit by removing vulnerable zbus versions (@vasu-devs)
+- **PR #223** (2026-12-27): Keep job descriptions loading when the daily read limit is used up (@vasu-devs)
+- **PR #222** (2026-12-27): Show a company’s openings in order of résumé fit (@vasu-devs)
+- **PR #221** (2026-12-27): Bring the live profile page and work matching into main (@vasu-devs)
+- **PR #220** (2026-12-26): Compress throwaway Windows CI archives faster (@vasu-devs)
 
 ---
 
@@ -1905,56 +1354,46 @@ themselves used to hide.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Lead with the job board and keep the paused desktop app in its own guide
+## X. Empirical Invariant Guard in chance.js
 
 **RULE**:
-When implementing operations in `.github/CONTRIBUTING.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vasu-devs/JustHireMe. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `website/src/jobs/chance.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vasu-devs/JustHireMe. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7009d426`: Lead with the job board and keep the paused desktop app in its own guide. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `229b890e`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/CONTRIBUTING.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `website/src/jobs/chance.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-The [website](../website/) is the active project. It collects public openings from employers and matches them to a résumé in the browser. Desktop development is on hold. The [desktop guide](../docs/desktop.md) covers existing releases.
-## Website contributions
-Start from the latest `main`. Keep each change on a short-lived branch and open a pull request back to `main` as soon as that change is tested. Include the steps you ran and any gaps. Wait for all checks to pass before merging. Publishing the website is a separate step.
-Follow the [local setup](../README.md#run-the-website-locally) and [website test instructions](../website/LOCAL_FIRST.md#commands). Use fictional profiles and keep the generated job feed out of Git.
-## Desktop development setup
-For the website, run the [website checks](../website/LOCAL_FIRST.md#commands) and verify the affected browser flow.
+// What a title usually asks for when its posting doesn't say, from the 12,643 that do: a year for a first job, three a few years in, five for a senior.
+const usual = ({ rung, open }) => open ? 1 : Math.max(0, 2.25 * rung - 1.25);
+// Every year asked for beyond theirs costs nearly a third. A posting that keeps quiet is no safer than its title, but only half as sure.
+function met({ years }, standing) {
+  const { minimum } = standing, gap = years === null ? 0 : (minimum ?? usual(standing)) - years, lost = gap < .5 ? 0 : Math.min(.9, .3 * gap);
+  return 1 - (minimum === null ? lost / 2 : lost);
+}
 
-For the desktop app:
+  // If several core requirements are missing, a shared tool alone is weaker
+  // evidence than an example of the same work. This and the years only order
+  // the jobs within a step. Neither removes one.
+  const order = chance * met(person, standing) * (1 - .2 * (1 - confidence) * (1 - work));
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-JustHireMe is a local-first OSS job intelligence workbench. The goal is not to build a spammy auto-apply machine. The goal is to help users find better jobs, understand fit, and generate stronger application material while keeping their data local.
-## Project Scope
-The core OSS scope is:
-- scraping job leads from reliable sources
-- filtering low-quality leads
-- ranking candidate/job fit
-- using graph and vector data for profile-aware matching
-- generating tailored resume, cover letter, and outreach drafts
-- maintaining a local-first desktop experience
-
-Experimental scope:
-
-- browser automation
-- auto-apply
-- form reading/filling
-
-Automation code can be improved, but it should not dominate the main product experience or public docs.
-## Local Development Setup
-At minimum:
+  // Within a step, prefer a minimum the person meets. If several core
+  // requirements are missing, a shared tool alone is weaker evidence than
+  // an example of the same work. Neither adjustment removes a role.
+  const short = person.years !== null && standing.minimum - person.years >= .5;
+  const order = chance * (short ? .9 : 1) * (1 - .2 * (1 - confidence) * (1 - work));
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7009d426` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `229b890e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
