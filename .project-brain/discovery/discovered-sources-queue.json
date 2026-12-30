@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-30T10:27:23.344Z",
+  "updated_at": "2026-12-30T10:48:34.564Z",
   "stats": {
-    "total_discovered": 24575,
-    "approved_pending_harvest": 23383,
+    "total_discovered": 24581,
+    "approved_pending_harvest": 23388,
     "harvested_count": 0,
-    "rejected_count": 1192,
+    "rejected_count": 1193,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 23344,
+      "COMMUNITY_AND_EXPERT": 23350,
       "OFFICIAL_DOCUMENTATION": 709,
       "STANDARDS_AND_SPECIFICATIONS": 280,
       "ENGINEERING_BLOGS": 16,
@@ -532341,6 +532341,131 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sheprd-labs-sheprd-learnings.md",
         "fileName": "sheprd-labs-sheprd-learnings.md"
+      }
+    },
+    "SRC-2F819DB76206": {
+      "id": "SRC-2F819DB76206",
+      "url": "https://github.com/walidbo",
+      "title": "https://github.com/walidbo",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T10:48:32.778Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/walidboulanouar-freefall-learnings.md",
+        "fileName": "walidboulanouar-freefall-learnings.md"
+      }
+    },
+    "SRC-4DB559F71AAF": {
+      "id": "SRC-4DB559F71AAF",
+      "url": "https://walidboulanouar.github.io/freefall/install.sh",
+      "title": "https://walidboulanouar.github.io/freefall/install.sh",
+      "status": "REJECTED_BINARY_EXECUTABLE_REJECTED",
+      "rejection_reasons": [
+        "BINARY_EXECUTABLE_REJECTED"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-30T10:48:33.257Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/walidboulanouar-freefall-learnings.md",
+        "fileName": "walidboulanouar-freefall-learnings.md"
+      }
+    },
+    "SRC-9EF4D8E5C5A8": {
+      "id": "SRC-9EF4D8E5C5A8",
+      "url": "https://walidboulanouar.github.io/freefall",
+      "title": "https://walidboulanouar.github.io/freefall",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T10:48:33.623Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/walidboulanouar-freefall-learnings.md",
+        "fileName": "walidboulanouar-freefall-learnings.md"
+      }
+    },
+    "SRC-F8335C43ACD8": {
+      "id": "SRC-F8335C43ACD8",
+      "url": "https://freefall.run/",
+      "title": "https://freefall.run/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T10:48:33.932Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/walidboulanouar-freefall-learnings.md",
+        "fileName": "walidboulanouar-freefall-learnings.md"
+      }
+    },
+    "SRC-29782B8E8A68": {
+      "id": "SRC-29782B8E8A68",
+      "url": "https://github.com/walidboulanouar/freefall/issues",
+      "title": "https://github.com/walidboulanouar/freefall/issues",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T10:48:34.232Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/walidboulanouar-freefall-learnings.md",
+        "fileName": "walidboulanouar-freefall-learnings.md"
+      }
+    },
+    "SRC-774445796C2A": {
+      "id": "SRC-774445796C2A",
+      "url": "https://github.com/walidboulanouar/freefall/releases/latest",
+      "title": "https://github.com/walidboulanouar/freefall/releases/latest",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T10:48:34.564Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/walidboulanouar-freefall-learnings.md",
+        "fileName": "walidboulanouar-freefall-learnings.md"
       }
     }
   }

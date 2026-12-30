@@ -4873,10 +4873,10 @@
     "repository": "apache/shardingsphere",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/shardingsphere",
-    "sourceVersion": "3e824ece",
+    "sourceVersion": "538c388f",
     "license": "Apache-2.0",
-    "contentHash": "7df54cf112f6b946dd997691ce44b016fcb18f4b7ecdfeca8719973f1e0addc4",
-    "lastHarvestedAt": "2026-12-29T00:03:37.424Z",
+    "contentHash": "43ac50ecf550700e425300d725e7805413adb7542b942f5ae3d99a97c4038111",
+    "lastHarvestedAt": "2026-12-30T10:48:26.077Z",
     "learningId": "learn-github-apache-shardingsphere"
   },
   "sharkdp-pastel": {
@@ -6253,10 +6253,10 @@
     "repository": "envoyproxy/envoy",
     "platform": "github",
     "sourceUrl": "https://github.com/envoyproxy/envoy",
-    "sourceVersion": "b94485bc",
+    "sourceVersion": "66f759bb",
     "license": "Apache-2.0",
-    "contentHash": "7295d98c8ee0631567e0ec46099ca6214a8366df92c85392f8c85527fc424428",
-    "lastHarvestedAt": "2026-12-29T03:26:36.549Z",
+    "contentHash": "0c2f2bbaa0d89eb22673a6c97169cc5e233ab74a72f5c5a295a46cdb55591377",
+    "lastHarvestedAt": "2026-12-30T10:48:20.016Z",
     "learningId": "learn-github-envoyproxy-envoy"
   },
   "tursodatabase-limbo": {
@@ -10595,8 +10595,8 @@
     "sourceUrl": "https://huggingface.co/KRAFTON/Raon-1-mini-preview",
     "sourceVersion": "hf-krafton-raon-1-mini-preview",
     "license": "Open-Source",
-    "contentHash": "ab181b752411e91c662779454a47ada536ac8c424d2bc5e2c3116e8aea6f0bdb",
-    "lastHarvestedAt": "2026-12-22T06:52:43.236Z",
+    "contentHash": "7626a697b0057f7ad1acfd313a682188d02ae4378f5a9390bc74f04478cf3e73",
+    "lastHarvestedAt": "2026-12-30T10:48:12.107Z",
     "learningId": "learn-huggingface-krafton-raon-1-mini-preview"
   },
   "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf": {
@@ -14893,10 +14893,10 @@
     "repository": "walidboulanouar/freefall",
     "platform": "github",
     "sourceUrl": "https://github.com/walidboulanouar/freefall",
-    "sourceVersion": "67d37571",
+    "sourceVersion": "548a0099",
     "license": "MIT",
-    "contentHash": "7656867a403370ed5084c98ef78bd5e25cd7856dae932fc41b4ec92624ef6c89",
-    "lastHarvestedAt": "2026-12-18T23:17:36.771Z",
+    "contentHash": "e9b2eb9b00904267e7bb13e9d3b9b5019664ae950fe3ef5024ca323ea730bca6",
+    "lastHarvestedAt": "2026-12-30T10:48:17.354Z",
     "learningId": "learn-github-walidboulanouar-freefall"
   },
   "hf-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T10:27:28.406Z",
+  "last_updated": "2026-12-30T10:48:38.279Z",
   "total_records": 5041,
   "domains": {
     "A": {
@@ -13493,8 +13493,8 @@
       "title": "Technical Construction Intelligence: envoyproxy/envoy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-envoyproxy-envoy-technical-construction-intelligence-envoyproxy-envoy-core-invar.md",
       "repository": "envoyproxy/envoy",
-      "content_hash": "9bf633d22c292665b6e710defe79c460e3accfdf19e177f9f2623de336bda8e5",
-      "created_at": "2026-12-29T03:26:37.342Z"
+      "content_hash": "dc6550ee199fc7df808a271540de8622885a99ea37c43ddfab4506dc68e6e71d",
+      "created_at": "2026-12-30T10:48:21.333Z"
     },
     "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-core-invariants",
@@ -13613,8 +13613,8 @@
       "title": "Technical Construction Intelligence: envoyproxy-envoy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-envoyproxy-envoy-learnings-technical-construction-intelligence-envoyproxy-envoy-.md",
       "repository": "envoyproxy-envoy-learnings",
-      "content_hash": "beed4b0daecd3553b74b465800488f57dd0cf6fd850a9056c72f902abc4f4e38",
-      "created_at": "2026-12-29T03:26:54.782Z"
+      "content_hash": "38f9842a29049938a35fbfcf486a78a4466a9a65799c8104834dc5d2cdd6fac9",
+      "created_at": "2026-12-30T10:48:38.279Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-bert-bert-base-uncased-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-bert-bert-base-uncased-core-invariants",
@@ -25804,8 +25804,8 @@
       "title": "Research & Knowledge Intelligence: apache/shardingsphere Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-apache-shardingsphere-research-knowledge-intelligence-apache-shardingsphere-core.md",
       "repository": "apache/shardingsphere",
-      "content_hash": "be4cf9f324b5f1387ec5c2f37de2b44ff17ad5d2efc6b5f96c604d413ba39676",
-      "created_at": "2026-12-27T07:33:41.046Z"
+      "content_hash": "2b757d63e749dbee2381c76cb5899dec4bbabef47bb215b249cbd3667b8bf4e7",
+      "created_at": "2026-12-30T10:48:27.211Z"
     },
     "domain_intelligence-architecture-intelligence-metrolistgroup-metrolist-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-metrolistgroup-metrolist-learnings-core-invariants",
@@ -31288,8 +31288,8 @@
       "title": "Research & Knowledge Intelligence: KRAFTON/Raon-1-mini-preview Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-krafton-raon-1-mini-preview-research-knowledge-intelligence-krafton-raon-1-mi.md",
       "repository": "KRAFTON/Raon-1-mini-preview",
-      "content_hash": "e6149423859fc059e0eb0c3b81f9d9a81c2894b811803c597d465f504db5239c",
-      "created_at": "2026-12-22T06:52:43.700Z"
+      "content_hash": "d8155a7cbb0c80a46fc72dc371668b878ade6bb8c38f3fe0bd1207efc0514b01",
+      "created_at": "2026-12-30T10:48:12.763Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-krafton-raon-1-mini-preview-learnings-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-krafton-raon-1-mini-preview-learnings-core-in",
@@ -31297,8 +31297,8 @@
       "title": "Research & Knowledge Intelligence: hf-krafton-raon-1-mini-preview-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-krafton-raon-1-mini-preview-learnings-research-knowledge-intelligence-hf-kraf.md",
       "repository": "hf-krafton-raon-1-mini-preview-learnings",
-      "content_hash": "bd9f5efaca0c909df43466d02a1e7caaf963bdd3b3f25f896c7285efa0a31c5f",
-      "created_at": "2026-12-22T06:53:03.794Z"
+      "content_hash": "f4e6a68a70928d6d779fdf6819762fc12d492b605840bc6bdea3cac97cc6a780",
+      "created_at": "2026-12-30T10:48:31.798Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-cod": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-cod",
@@ -74243,8 +74243,8 @@
       "title": "Architecture Intelligence: walidboulanouar/freefall Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-walidboulanouar-freefall-architecture-intelligence-walidboulanouar-freefall-core.md",
       "repository": "walidboulanouar/freefall",
-      "content_hash": "829d31ab6682fc6a6c5d2938b4c84b7e2d2f86126442e8297003ce86cba15cd3",
-      "created_at": "2026-12-18T23:17:37.717Z"
+      "content_hash": "2cb78599a6e7dae31f1f5f3119a9f2adc8b80e8312851cc42b866ed6d9a85063",
+      "created_at": "2026-12-30T10:48:18.585Z"
     },
     "domain_intelligence-architecture-intelligence-walidboulanouar-freefall-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-walidboulanouar-freefall-learnings-core-invariants",
@@ -74252,8 +74252,8 @@
       "title": "Architecture Intelligence: walidboulanouar-freefall-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-walidboulanouar-freefall-learnings-architecture-intelligence-walidboulanouar-fre.md",
       "repository": "walidboulanouar-freefall-learnings",
-      "content_hash": "0757285a45048a9731f19f71932d5a8a7190896ea39a38011bf91276a352bb1a",
-      "created_at": "2026-12-18T23:17:51.463Z"
+      "content_hash": "fb40b062c0f9ed1a3e3596631f704ec03014ce09b27f418876c4b0858f7b4929",
+      "created_at": "2026-12-30T10:48:35.879Z"
     },
     "domain_intelligence-research-knowledge-intelligence-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf-",

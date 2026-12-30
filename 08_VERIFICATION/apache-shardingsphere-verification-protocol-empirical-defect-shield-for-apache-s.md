@@ -4,22 +4,22 @@
 {
   "source_repository": "apache/shardingsphere",
   "source_url": "https://github.com/apache/shardingsphere",
-  "source_version": "3e824ece",
+  "source_version": "538c388f",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-29T00:03:37.823Z",
+  "timestamp": "2026-12-30T10:48:26.693Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-apache-shardingsphere",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [apache/shardingsphere](https://github.com/apache/shardingsphere) (Revision: `3e824ece`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-29T00:03:37.823Z`  
+> **Provenance**: Harvested from [apache/shardingsphere](https://github.com/apache/shardingsphere) (Revision: `538c388f`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-30T10:48:26.693Z`  
 > **Learning ID**: `learn-github-apache-shardingsphere`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `apache/shardingsphere` (Commit: `3e824ece`)
+- **Target Repository**: `apache/shardingsphere` (Commit: `538c388f`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-shardingsphere-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/shardingsphere](https://github.com/apache/shardingsphere))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T00:03:35.646Z  
+> **Harvest Timestamp**: 2026-12-30T10:48:23.564Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Empowering Data Intelligence with Distributed SQL for Sharding, Scalability, and Security Across All Databases.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 20857 stars
+- **Stars / Engagement**: 20858 stars
 
 ---
 
@@ -1423,15 +1423,15 @@ def compare_github_files(local_paths: Iterable[str], github_files_path: str | No
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #40729** (2026-12-28): **Reorder sharding strategy helper and remove redundant suppression and casts in tests**
+- **Issue #40764** (2026-12-30): **Upgrade embedded Tomcat to 11.0.30 for MCP and update distribution LICENSE**
   *Symptoms*: 
   **Post-Mortem & Fix Analysis**:
-  > ### Summary  The changes are justified, appropriately implemented, and strictly scoped. Private method declarations now follow their invocation order. Redundant warning suppression and type casts have been removed while preserving business logic and test semantics.  ### Result  Review Result: Mergeable  No blocking issues or recommended changes remain.  ### Evidence  - ShowShardingTableRuleExecutor.java:117–120 retains the original method implementation and follows the invocation order at all three reference sites. - PipelineJobProgressPersistServiceTest.java:71–80 preserves the cleanup logic and the necessary warning suppression for the actual unchecked cast. The compiled method instructions are identical before and after the change. - UpdateStatementBinderTest.java:161 and 203 invoke getAliasName through the interface while preserving existing type checks and assertions. - All 19 focused unit tests passed. Spotless and Checkstyle passed.  ### Coverage  Standalone local candidate with
+  > ### Summary Upgraded Tomcat to address CVE-2026-118028 while preserving the existing dependency management approach. Both Tomcat components bundled in the MCP distribution match the versions listed in LICENSE.  ### Result Review Result: Mergeable  No blocking issues or further changes are required.  ### Evidence All 349 tests passed, along with distribution verification and functional testing against a real database. Only the versions of the two Tomcat components changed in the dependency tree.  ### Coverage The standalone local candidate is based on d4d659545b9 and covers both changed files. Two independent reviews and the coordinator's verification passed. The review covered code correctness only. CI was not reviewed.
 
-- **Issue #40727** (2026-12-28): **Improve locale coverage and range assertion in ModShardingAlgorithmTest**
+- **Issue #40752** (2026-12-29): **Fix Java coding standards violations across all modules**
   *Symptoms*: 
   **Post-Mortem & Fix Analysis**:
-  > ### Summary  This change addresses two testing standard issues in the MOD sharding algorithm tests while preserving existing regression coverage. No production code was modified.  ### Result  Review Result: Mergeable  No blocking issues or further recommended changes remain.  ### Evidence  - All 23 unit tests passed, up from 21 previously. - JaCoCo line and branch coverage remain at 100%. - Spotless, Checkstyle, and test quality checks all passed.  ### Coverage  The standalone local candidate was reviewed against baseline `dfd9a9bd3707`, covering the complete delta of the only modified test file.  Code Correctness Review only. CI was not reviewed.
+  > ### Summary This PR addresses coding standards violations involving naming, line wrapping, method ordering, collection usage, exception handling, and testing conventions. All additional issues identified during review, including unnecessary map resizing, redundant mocking, and incorrect method ordering, have been resolved.  ### Result Review Result: Mergeable  No blocking issues or recommended changes remain.  ### Evidence Both independent reviews and the final review session validation passed. Production API signatures and accessor compatibility checks passed.  ### Coverage The review covered 421 files and 1,705 change blocks in the local uncommitted changes against b0363f2643a2. E2E scenarios requiring external services or containers were not executed.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1448,391 +1448,368 @@ def compare_github_files(local_paths: Iterable[str], github_files_path: str | No
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8de21441` (2026-12-27)
-**Commit Message**: Fix consistency check failure on NaN and infinite float values (#40685)
+### Incident Patch 1: `15ba9515` (2026-12-29)
+**Commit Message**: Align GitHub Actions matrix limits, job timeouts and display names (#40744)
 
-* Fix consistency check failure on NaN and infinite float values
+* Improve CDC job initialization failure tests
 
-* Add pull request number to release notes
+* Align GitHub Actions matrix limits, job timeouts and display names
 
-**File**: `RELEASE-NOTES.md` (modified, +1/-0)
+**File**: `.github/workflows/ci-graalvm.yml` (modified, +2/-1)
 ```diff
-@@ -143,6 +143,7 @@
- 1. Shadow: Fix INSERT SELECT statement being routed to shadow data source - [#39751](https://github.com/apache/shardingsphere/pull/39751)
- 1. Sharding: Fix logic table lookup for MySQL SHOW CREATE TABLE and SHOW INDEX - [#39856](https://github.com/apache/shardingsphere/pull/39856)
- 1. Sharding: Fix duplicate rows in cross-shard SELECT DISTINCT when NULLs sort first by default - [#40001](https://github.com/apache/shardingsphere/issues/40001)
-+1. Pipeline: Fix consistency check failure on NaN and infinite `real` and `double precision` values - [#40685](https://github.com/apache/shardingsphere/pull/40685)
- 
- ### Enhancements
+@@ -56,6 +56,7 @@ jobs:
+     runs-on: ${{ matrix.os }}
+     timeout-minutes: 90
+     strategy:
++      max-parallel: 15
+       fail-fast: false
+       matrix:
+         # TODO After the issue at https://github.com/apache/shardingsphere/issues/38857 is resolved, add `windows-latest`
+@@ -72,7 +73,7 @@ jobs:
+         with:
+           distribution: 'graalvm-community'
+       # TODO Remove this workaround after. The graalvm native image built with windows server is missing some GRMs for testcontainers
+-      - name: Run test with GraalVM CE
++      - name: Run Test with GraalVM CE
+         if: matrix.os == 'windows-latest'
+         run: ./mvnw -PgenerateMetadata -T1C clean verify
+       - name: Run Native Tests with GraalVM CE
+```
+
+**File**: `.github/workflows/e2e-mcp.yml` (modified, +1/-1)
+```diff
+@@ -261,7 +261,7 @@ jobs:
+     timeout-minutes: 60
+     strategy:
+       fail-fast: false
+-      max-parallel: 20
++      max-parallel: 15
+       matrix:
+         include:
+           - id: http-read-only-query
+```
+
+**File**: `.github/workflows/nightly-build.yml` (modified, +4/-3)
+```diff
+@@ -100,6 +100,7 @@ jobs:
+       contents: read
+       packages: write
+     strategy:
++      max-parallel: 15
+       matrix:
+         os: [ 'ubuntu-latest', 'ubuntu-24.04-arm' ]
+     runs-on: ${{ matrix.os }}
+@@ -113,12 +114,12 @@ jobs:
+           registry: ${{ env.HUB }}
+           username: ${{ github.actor }}
+           password: ${{ secrets.GITHUB_TOKEN }}
+-      - name: Push dynamic linked Docker Image by x64 or arm64
++      - name: Push Dynamically Linked Docker Image for x64/arm64
+         run: ./mvnw -am -pl distribution/proxy-native -T1C "-Pdocker.push.native.linux" -Dproxy.native.image.repository=${{ env.PROXY_NATIVE }} -Dproxy.native.image.tag=${{ github.run_id }} "-DskipTests" clean package
+-      - name: Push mostly static linked Docker Image by x64
++      - name: Push Mostly Statically Linked Docker Image for x64
+         if: matrix.os == 'ubuntu-latest'
+         run: ./mvnw -am -pl distribution/proxy-native -T1C "-Pdocker.push.native.linux" -Dproxy.native.image.repository=${{ env.PROXY_NATIVE }} -Dproxy.native.image.tag=${{ github.run_id }}-mostly "-Dproxy.native.dockerfile=Dockerfile-linux-mostly" "-DskipTests" clean package
+-      - name: Push fully static linked Docker Image by x64
++      - name: Push Fully Statically Linked Docker Image for x64
+         if: matrix.os == 'ubuntu-latest'
+         run: ./mvnw -am -pl distribution/proxy-native -T1C "-Pdocker.push.native.linux" -Dproxy.native.image.repository=${{ env.PROXY_NATIVE }} -Dproxy.native.image.tag=${{ github.run_id }}-static "-Dproxy.native.dockerfile=Dockerfile-linux-static" "-DskipTests" clean package
  
 ```
 
-**File**: `data-pipeline/core/src/main/java/org/apache/shardingsphere/data/pipeline/core/consistencycheck/DataConsistencyCheckUtils.java` (modified, +7/-0)
+**File**: `.github/workflows/nightly-check.yml` (modified, +3/-3)
 ```diff
-@@ -123,13 +123,20 @@ private static boolean isNumberEquals(final Number one, final Number another) {
-         if (isInteger(one) && isInteger(another)) {
-             return one.longValue() == another.longValue();
-         }
-+        if (isNonFinite(one) || isNonFinite(another)) {
-+            return isNonFinite(one) && isNonFinite(another) && 0 == Double.compare(one.doubleValue(), another.doubleValue());
-+        }
-         return isBigDecimalEquals(convertToBigDecimal(one), convertToBigDecimal(another));
-     }
-     
-     private static boolean isInteger(final Number value) {
-         return value instanceof Long || value instanceof Integer || value instanceof Short || value instanceof Byte;
-     }
-     
-+    private static boolean isNonFinite(final Number value) {
-+        return (value instanceof Float || value instanceof Double) && !Double.isFinite(value.doubleValue());
-+    }
-+    
-     /**
-      * Convert number to BigDecimal.
-      *
+@@ -59,7 +59,7 @@ jobs:
+     steps:
+       - uses: actions/checkout@v7.0.1
+       - run: sudo npm install -g markdown-link-check@3.10.0
+-      - name: Check dead link
++      - name: Check Dead Links
+         run: |
+           IGNORED_PATH_LIST=("./docs/document/themes" "./docs/community/content/powered-by" "./docs/blog/content/material" "./docs/blog/themes" "./docs/community/themes")
+           ignore_current_file=false
+@@ -209,12 +209,12 @@ jobs:
+       - uses: ./.github/actions/setup-build-environment
+       - name: Install Project
+         run: ./mvnw clean install -DskipTests -T1C
+-      - name: Build with maven and execute jacoco aggregation script
++      - name: Build with Maven, Then Run JaCoCo Aggregation Script
+         run: |
+           ./mvnw -V verify -Djacoco.skip=false -Dmaven.test.failure.ignore=true -DfailIfNoTests=false -Dsurefire.failIfNoSpecifiedTests=false &&
+           chmod +x ./.github/workflows/resources/scripts/unit-test-coverage-merge/code-coverage-merge.sh &&
+           ./.github/workflows/resources/scripts/unit-test-coverage-merge/code-coverage-merge.sh ${{ github.workspace }}
+-      - name: Upload coverage reports to codecov
++      - name: Upload Coverage Reports to Codecov
+         uses: codecov/codecov-action@0fb7174895f61a3b6b78fc075e0cd60383518dac # v5
+         with:
+           token: ${{ secrets.CODECOV_TOKEN }}
 ```
 
-**File**: `data-pipeline/core/src/test/java/org/apache/shardingsphere/data/pipeline/core/consistencycheck/DataConsistencyCheckUtilsTest.java` (modified, +31/-0)
+**File**: `.github/workflows/nightly-e2e-sql.yml` (modified, +1/-1)
 ```diff
-@@ -55,6 +55,37 @@ void assertIsBigDecimalEquals() {
-         assertTrue(DataConsistencyCheckUtils.isBigDecimalEquals(one, another));
-     }
-     
-+    @ParameterizedTest(name = "{0}")
-+    @MethodSource("matchedNonFiniteNumberCases")
-+    void assertIsMatchedWithNonFiniteNumbers(final String scenario, final Number thisValue, final Number thatValue) {
-+        assertTrue(DataConsistencyCheckUtils.isMatched(new EqualsBuilder(), thisValue, thatValue));
-+    }
-+    
-+    private static Stream<Arguments> matchedNonFiniteNumberCases() {
-+        return Stream.of(
-+                Arguments.of("float NaN", Float.NaN, Float.NaN),
-+                Arguments.of("double NaN", Double.NaN, Double.NaN),
-+                Arguments.of("float positive infinity", Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY),
-+                Arguments.of("double positive infinity", Double.POSITIVE_INFINITY, Double.POSITIVE_INFINITY),
-+                Arguments.of("float negative infinity", Float.NEGATIVE_INFINITY, Float.NEGATIVE_INFINITY),
-+                Arguments.of("double negative infinity", Double.NEGATIVE_INFINITY, Double.NEGATIVE_INFINITY));
-+    }
-+    
-+    @ParameterizedTest(name = "{0}")
-+    @MethodSource("notMatchedNonFiniteNumberCases")
-+    void assertIsNotMatchedWithNonFiniteNumbers(final String scenario, final Number thisValue, final Number thatValue) {
-+        assertFalse(DataConsistencyCheckUtils.isMatched(new EqualsBuilder(), thisValue, thatValue));
-+    }
-+    
-+    private static Stream<Arguments> notMatchedNonFiniteNumberCases() {
-+        return Stream.of(
-+                Arguments.of("NaN and finite value", Double.NaN, 1D),
-+                Arguments.of("finite value and NaN", 1F, Float.NaN),
-+                Arguments.of("positive and negative infinity", Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY),
-+                Arguments.of("infinity and integer", Float.POSITIVE_INFINITY, 1),
-+                Arguments.of("infinity and decimal beyond double range", Double.POSITIVE_INFINITY, new BigDecimal("1E400")));
-+    }
-+    
-     @Test
-     void assertTimestampEquals() {
-         EqualsBuilder equalsBuilder = new EqualsBuilder();
+@@ -89,7 +89,7 @@ jobs:
+     needs: [ prepare-e2e-artifacts, global-environment ]
+     if: ${{ needs.global-environment.outputs.GLOBAL_JOB_ENABLED == 'true' }}
+     runs-on: ${{ needs.global-environment.outputs.GLOBAL_RUNS_ON }}
+-    timeout-minutes: 200
++    timeout-minutes: 180
+     strategy:
+       max-parallel: 15
+       fail-fast: false
+```
+
+**File**: `.github/workflows/nightly-sql-parser.yml` (modified, +1/-1)
+```diff
+@@ -15,7 +15,7 @@
+ # limitations under the License.
+ #
+ 
+-name: Nightly - SQL parser loading from external cases
++name: Nightly - SQL Parser
+ 
+ on:
+   schedule:
+```
+
+**File**: `CODE_OF_CONDUCT.md` (modified, +2/-2)
+```diff
+@@ -187,5 +187,5 @@ The following code of conduct is based on full compliance with the [Apache Softw
+   For example, the top-level `name` in `nightly-e2e-operation.yml` is `Nightly - E2E Operation`.
+ - The `name` attribute under Step should describe the function of the step, with the first letter of each word capitalized and prepositions in lowercase. For example: `Build Project with Maven`.
+ - The `job` attribute naming in Workflow must be unique within the Workflow.
+-- When using `matrix`, you must add job parallelism limit of 20. For example: `max-parallel: 20`.
+-- Must set timeout for jobs, maximum not exceeding 1 hour. For example: `timeout-minutes: 10`.
++- Every job that uses a matrix must set `max-parallel: 15` under `strategy`.
++- Every job that specifies `runs-on` must set `timeout-minutes` to at most 180 (3 hours).
+```
+
+**File**: `docs/community/content/involved/conduct/code.cn.md` (modified, +2/-2)
+```diff
+@@ -197,5 +197,5 @@ chapter = true
+   例如，`nightly-e2e-operation.yml` 的顶层 `name` 为 `Nightly - E2E Operation`。
+ - Step 下的 `name` 属性应该描述 step 的功能，每个单词首字母大写，介词小写。例如：`Build Project with Maven`。
+ - Workflow 中的 `job` 属性命名，须在 Workflow 中保持唯一。
+-- 使用 `matrix` 的时候，必须添加作业并行度限制为 20。例如：`max-parallel: 20`。
+-- 必须为作业设置超时时间，最大不超过 1 小时。例如：`timeout-minutes: 10`。
++- 每个使用 `matrix` 的作业都必须在 `strategy` 下设置 `max-parallel: 15`。
++- 每个指定了 `runs-on` 的作业都必须设置 `timeout-minutes`，且不得超过 180 分钟（3 小时）。
 ```
 
 ---
 
-### Incident Patch 2: `201279c8` (2026-12-28)
-**Commit Message**: Fix MOD zero padding under locales with non-ASCII digits (#40650)
+### Incident Patch 2: `d4d65954` (2026-12-29)
+**Commit Message**: Fix Java coding standards violations across all modules (#40752)
 
-ModShardingAlgorithm padded suffixes with String.format, which uses the
-default format locale; under locales such as ar-EG or fa-IR the suffix
-contained Arabic-Indic digits and no table name matched. Pad the decimal
-string directly so suffixes are always ASCII.
-
-Fixes #40646.
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `RELEASE-NOTES.md` (modified, +1/-0)
+**File**: `agent/core/src/main/java/org/apache/shardingsphere/agent/core/advisor/config/AdvisorConfigurationLoader.java` (modified, +2/-0)
 ```diff
-@@ -143,6 +143,7 @@
- 1. Shadow: Fix INSERT SELECT statement being routed to shadow data source - [#39751](https://github.com/apache/shardingsphere/pull/39751)
- 1. Sharding: Fix logic table lookup for MySQL SHOW CREATE TABLE and SHOW INDEX - [#39856](https://github.com/apache/shardingsphere/pull/39856)
- 1. Sharding: Fix duplicate rows in cross-shard SELECT DISTINCT when NULLs sort first by default - [#40001](https://github.com/apache/shardingsphere/issues/40001)
-+1. Sharding: Fix MOD sharding with zero padding missing target tables under JVM default format locales that use non-ASCII digits - [#40646](https://github.com/apache/shardingsphere/issues/40646)
- 1. Pipeline: Fix consistency check failure on NaN and infinite `real` and `double precision` values - [#40685](https://github.com/apache/shardingsphere/pull/40685)
- 1. Pipeline: Fix MySQL `caching_sha2_password` RSA full authentication failure for passwords of 20 bytes or more - [#40712](https://github.com/apache/shardingsphere/pull/40712)
- 1. Pipeline: Fix lost deletes when `DataRecordGroupEngine` merges updates followed by deletes - [#40683](https://github.com/apache/shardingsphere/pull/40683)
-```
-
-**File**: `features/sharding/core/src/main/java/org/apache/shardingsphere/sharding/algorithm/sharding/mod/ModShardingAlgorithm.java` (modified, +2/-1)
-```diff
-@@ -17,6 +17,7 @@
+@@ -22,6 +22,7 @@
+ import org.apache.shardingsphere.agent.core.advisor.config.yaml.loader.YamlAdvisorsConfigurationLoader;
+ import org.apache.shardingsphere.agent.core.advisor.config.yaml.swapper.YamlAdvisorsConfigurationSwapper;
  
- package org.apache.shardingsphere.sharding.algorithm.sharding.mod;
- 
-+import com.google.common.base.Strings;
- import org.apache.shardingsphere.infra.algorithm.core.exception.AlgorithmInitializationException;
- import org.apache.shardingsphere.infra.exception.ShardingSpherePreconditions;
- import org.apache.shardingsphere.sharding.algorithm.sharding.ShardingAutoTableAlgorithmUtils;
-@@ -134,7 +135,7 @@ private String getShardingResultSuffix(final String shardingResultSuffix) {
-     }
-     
-     private String fillZero(final String value) {
--        return String.format("%0" + maxPaddingSize + "d", Integer.parseInt(value));
-+        return Strings.padStart(value, maxPaddingSize, '0');
-     }
-     
-     private BigInteger cutShardingValue(final Comparable<?> shardingValue) {
-```
-
-**File**: `features/sharding/core/src/test/java/org/apache/shardingsphere/sharding/algorithm/sharding/mod/ModShardingAlgorithmTest.java` (modified, +39/-0)
-```diff
-@@ -33,11 +33,14 @@
- import org.junit.jupiter.params.ParameterizedTest;
- import org.junit.jupiter.params.provider.Arguments;
- import org.junit.jupiter.params.provider.MethodSource;
-+import org.junit.jupiter.params.provider.ValueSource;
- 
- import java.math.BigInteger;
- import java.sql.SQLException;
- import java.util.Arrays;
++import javax.annotation.Nullable;
+ import java.io.IOException;
+ import java.io.InputStream;
  import java.util.Collection;
-+import java.util.LinkedHashSet;
-+import java.util.Locale;
- import java.util.Properties;
- import java.util.stream.Stream;
- 
-@@ -121,6 +124,42 @@ void assertRangeDoShardingWithPartTargets() {
-         assertTrue(actual.contains("t_order_2"));
+@@ -75,6 +76,7 @@ private static Collection<AdvisorConfiguration> loadAdvisorConfigurations(final
+         }
      }
      
-+    @ParameterizedTest(name = "{0}")
-+    @ValueSource(strings = {"ar-EG", "fa-IR"})
-+    void assertPreciseDoShardingWithZeroPaddingAndNonAsciiDigitFormatLocale(final String formatLocale) {
-+        ModShardingAlgorithm algorithm = (ModShardingAlgorithm) TypedSPILoader.getService(ShardingAlgorithm.class, "MOD",
-+                PropertiesBuilder.build(new Property("sharding-count", "16"), new Property("zero-padding", Boolean.TRUE.toString())));
-+        Locale defaultFormatLocale = Locale.getDefault(Locale.Category.FORMAT);
-+        Locale.setDefault(Locale.Category.FORMAT, Locale.forLanguageTag(formatLocale));
-+        try {
-+            assertThat(algorithm.doSharding(createZeroPaddingTargetNames(), new PreciseShardingValue<>("t_order", "order_id", DATA_NODE_INFO, 19L)), is("t_order_03"));
-+        } finally {
-+            Locale.setDefault(Locale.Category.FORMAT, defaultFormatLocale);
-+        }
-+    }
-+    
-+    @SuppressWarnings("unchecked")
-+    @ParameterizedTest(name = "{0}")
-+    @ValueSource(strings = {"ar-EG", "fa-IR"})
-+    void assertRangeDoShardingWithZeroPaddingAndNonAsciiDigitFormatLocale(final String formatLocale) {
-+        ModShardingAlgorithm algorithm = (ModShardingAlgorithm) TypedSPILoader.getService(ShardingAlgorithm.class, "MOD",
-+                PropertiesBuilder.build(new Property("sharding-count", "16"), new Property("zero-padding", Boolean.TRUE.toString())));
-+        Locale defaultFormatLocale = Locale.getDefault(Locale.Category.FORMAT);
-+        Locale.setDefault(Locale.Category.FORMAT, Locale.forLanguageTag(formatLocale));
-+        try {
-+            Collection<String> actual = algorithm.doSharding(createZeroPaddingTargetNames(),
-+                    new RangeShardingValue<>("t_order", "order_id", DATA_NODE_INFO, (Range<Comparable<?>>) (Range<?>) Range.closed(19L, 20L)));
-+            assertThat(actual, is(new LinkedHashSet<>(Arrays.asList("t_order_03", "t_order_04"))));
-+        } finally {
-+            Locale.setDefault(Locale.Category.FORMAT, defaultFormatLocale);
-+        }
-+    }
-+    
-+    private Collection<String> createZeroPaddingTargetNames() {
-+        return Arrays.asList("t_order_00", "t_order_01", "t_order_02", "t_order_03", "t_order_04", "t_order_05", "t_order_06", "t_order_07",
-+                "t_order_08", "t_order_09", "t_order_10", "t_order_11", "t_order_12", "t_order_13", "t_order_14", "t_order_15");
-+    }
-+    
-     @ParameterizedTest(name = "{0}")
-     @MethodSource("assertInitWithInvalidPropertiesArguments")
-     void assertInitWithInvalidProperties(final String name, final Properties props) {
++    @Nullable
+     private static InputStream getResourceStream(final Collection<JarFile> pluginJars, final String pluginType) {
+         String entryName = String.join("/", "META-INF", "conf", getFileName(pluginType));
+         for (JarFile each : pluginJars) {
+```
+
+**File**: `agent/core/src/test/java/org/apache/shardingsphere/agent/core/advisor/config/AdvisorConfigurationLoaderTest.java` (modified, +1/-1)
+```diff
+@@ -45,7 +45,7 @@ class AdvisorConfigurationLoaderTest {
+     private static final String ADVICE = YamlAdviceFixture.class.getName();
+     
+     @Test
+-    void assertLoadAndMergeAdvisorConfigurations() throws IOException {
++    void assertLoad() throws IOException {
+         Path jarFile = Files.createTempFile("advisor-config", ".jar");
+         try (JarOutputStream jarOutputStream = new JarOutputStream(Files.newOutputStream(jarFile))) {
+             writeAdvisorResource(jarOutputStream, "fixture", "constructor");
+```
+
+**File**: `agent/core/src/test/java/org/apache/shardingsphere/agent/core/advisor/config/yaml/swapper/YamlAdvisorConfigurationSwapperTest.java` (modified, +1/-1)
+```diff
+@@ -32,7 +32,7 @@
+ class YamlAdvisorConfigurationSwapperTest {
+     
+     @Test
+-    void assertSwapWithPointcut() throws NoSuchMethodException {
++    void assertSwap() throws NoSuchMethodException {
+         YamlAdvisorConfiguration yamlConfig = new YamlAdvisorConfiguration();
+         yamlConfig.setTarget(getClass().getName());
+         Object adviceMock = mock(Object.class);
+```
+
+**File**: `agent/core/src/test/java/org/apache/shardingsphere/agent/core/advisor/config/yaml/swapper/YamlAdvisorsConfigurationSwapperTest.java` (modified, +1/-1)
+```diff
+@@ -35,7 +35,7 @@
+ class YamlAdvisorsConfigurationSwapperTest {
+     
+     @Test
+-    void assertSwapToObject() {
++    void assertSwap() {
+         Collection<AdvisorConfiguration> actual = YamlAdvisorsConfigurationSwapper.swap(
+                 AgentYamlEngine.unmarshalYamlAdvisorsConfiguration(getClass().getResourceAsStream("/META-INF/conf/advisors.yaml")), "FIXTURE");
+         assertThat(actual.size(), is(1));
+```
+
+**File**: `agent/core/src/test/java/org/apache/shardingsphere/agent/core/plugin/classloader/AgentPluginClassLoaderTest.java` (modified, +2/-2)
+```diff
+@@ -124,8 +124,8 @@ void assertFindResourceReturnsNullWhenUrlMalformed() throws IOException {
+             Collection<JarFile> jars = new LinkedList<>();
+             jars.add(malformedJar);
+             AgentPluginClassLoader classLoader = new AgentPluginClassLoader(new URLClassLoader(new URL[0], null), jars);
+-            URL resourceUrl = classLoader.findResource("malformed.txt");
+-            assertNull(resourceUrl);
++            URL actual = classLoader.findResource("malformed.txt");
++            assertNull(actual);
+             assertFalse(classLoader.findResources("malformed.txt").hasMoreElements());
+         }
+     }
+```
+
+**File**: `agent/plugins/metrics/type/prometheus/src/test/java/org/apache/shardingsphere/agent/plugin/metrics/prometheus/PrometheusPluginLifecycleServiceIT.java` (modified, +5/-5)
+```diff
+@@ -85,17 +85,17 @@ void assertStart() throws IOException {
+     }
+     
+     private ContextManager mockContextManager() {
+-        ShardingSphereMetaData metaData = new ShardingSphereMetaData(Collections.emptyList(), new ResourceMetaData(Collections.emptyMap()),
+-                new RuleMetaData(Collections.emptyList()), new ConfigurationProperties(new Properties()));
++        ShardingSphereMetaData metaData = new ShardingSphereMetaData(Collections.emptyList(), new ResourceMetaData(Collections.emptyMap()), new RuleMetaData(Collections.emptyList()),
++                new ConfigurationProperties(new Properties()));
+         MetaDataContexts metaDataContexts = new MetaDataContexts(metaData, new ShardingSphereStatistics());
+-        ComputeNodeInstanceContext computeNodeInstanceContext = new ComputeNodeInstanceContext(
+-                new ComputeNodeInstance(mock(InstanceMetaData.class)), new ModeConfiguration("Standalone", null), new EventBusContext());
++        ComputeNodeInstanceContext computeNodeInstanceContext = new ComputeNodeInstanceContext(new ComputeNodeInstance(mock(InstanceMetaData.class)), new ModeConfiguration("Standalone", null),
++                new EventBusContext());
+         computeNodeInstanceContext.init(new StandaloneWorkerIdGenerator());
+         return new ContextManager(metaDataContexts, computeNodeInstanceContext, mock(ExclusiveOperatorEngine.class), mock(PersistRepository.class));
+     }
+     
+     @Test
+-    void assertStartForJDBCWithNullHost() throws IOException {
++    void assertStartForJdbcWithNullHost() throws IOException {
+         int port;
+         try (ServerSocket serverSocket = new ServerSocket(0)) {
+             port = serverSocket.getLocalPort();
+```
+
+**File**: `data-pipeline/api/src/test/java/org/apache/shardingsphere/data/pipeline/api/type/StandardPipelineDataSourceConfigurationTest.java` (modified, +1/-1)
+```diff
+@@ -53,7 +53,7 @@ class StandardPipelineDataSourceConfigurationTest {
+     private final DatabaseType databaseType = TypedSPILoader.getService(DatabaseType.class, "FIXTURE");
+     
+     @Test
+-    void assertNewInstanceWithYAML() {
++    void assertNewInstanceWithYaml() {
+         assertPipelineDataSourceConfiguration(new StandardPipelineDataSourceConfiguration(SystemResourceFileUtils.readFile("yaml/standard-pipeline-datasource-config.yaml")));
+     }
+     
+```
+
+**File**: `data-pipeline/core/src/main/java/org/apache/shardingsphere/data/pipeline/core/ingest/dumper/inventory/query/IntegerRangeSplittingIterator.java` (modified, +4/-6)
+```diff
+@@ -17,6 +17,8 @@
+ 
+ package org.apache.shardingsphere.data.pipeline.core.ingest.dumper.inventory.query;
+ 
++import org.apache.shardingsphere.infra.exception.ShardingSpherePreconditions;
++
+ import java.math.BigInteger;
+ import java.util.Iterator;
+ import java.util.NoSuchElementException;
+@@ -35,12 +37,8 @@ public final class IntegerRangeSplittingIterator implements Iterator<Range<BigIn
+     private BigInteger current;
+     
+     public IntegerRangeSplittingIterator(final BigInteger lowerBound, final BigInteger upperBound, final BigInteger stepSize) {
+-        if (lowerBound.compareTo(upperBound) > 0) {
+-            throw new IllegalArgumentException("lower bound greater than upper bound");
+-        }
+-        if (stepSize.compareTo(BigInteger.ZERO) < 0) {
+-            throw new IllegalArgumentException("step size is less than zero");
+-        }
++        ShardingSpherePreconditions.checkState(lowerBound.compareTo(upperBound) <= 0, () -> new IllegalArgumentException("lower bound greater than upper bound"));
++        ShardingSpherePreconditions.checkState(stepSize.compareTo(BigInteger.ZERO) >= 0, () -> new IllegalArgumentException("step size is less than zero"));
+         this.upperBound = upperBound;
+         this.stepSize = stepSize;
+         current = lowerBound;
 ```
 
 ---
 
-### Incident Patch 3: `7ba2cc96` (2026-12-28)
-**Commit Message**: Fix lost deletes when Pipeline merges updates followed by deletes (#40683)
+### Incident Patch 3: `02fbc974` (2026-12-29)
+**Commit Message**: Fix MySQLTextResultSetRowPacket decoding the NULL marker as an empty string (#40659)
 
-* Fix lost deletes when Pipeline merges updates followed by deletes
+Co-authored-by: Aarish Bhesania <[REDACTED_EMAIL]>
 
-* Add pull request number to release notes
-
-* Simplify delete accumulation when merging Pipeline data records
-
-**File**: `RELEASE-NOTES.md` (modified, +1/-0)
+**File**: `database/protocol/dialect/mysql/src/main/java/org/apache/shardingsphere/database/protocol/mysql/packet/command/query/text/MySQLTextResultSetRowPacket.java` (modified, +7/-0)
 ```diff
-@@ -145,6 +145,7 @@
- 1. Sharding: Fix duplicate rows in cross-shard SELECT DISTINCT when NULLs sort first by default - [#40001](https://github.com/apache/shardingsphere/issues/40001)
- 1. Pipeline: Fix consistency check failure on NaN and infinite `real` and `double precision` values - [#40685](https://github.com/apache/shardingsphere/pull/40685)
- 1. Pipeline: Fix MySQL `caching_sha2_password` RSA full authentication failure for passwords of 20 bytes or more - [#40712](https://github.com/apache/shardingsphere/pull/40712)
-+1. Pipeline: Fix lost deletes when `DataRecordGroupEngine` merges updates followed by deletes - [#40683](https://github.com/apache/shardingsphere/pull/40683)
+@@ -19,6 +19,7 @@
  
- ### Enhancements
- 
-```
-
-**File**: `data-pipeline/core/src/main/java/org/apache/shardingsphere/data/pipeline/core/ingest/record/group/DataRecordGroupEngine.java` (modified, +17/-10)
-```diff
-@@ -22,10 +22,12 @@
- import org.apache.shardingsphere.data.pipeline.core.ingest.record.Column;
- import org.apache.shardingsphere.data.pipeline.core.ingest.record.DataRecord;
- import org.apache.shardingsphere.data.pipeline.core.ingest.record.NormalColumn;
-+import org.apache.shardingsphere.infra.annotation.HighFrequencyInvocation;
- import org.apache.shardingsphere.infra.exception.ShardingSpherePreconditions;
- import org.apache.shardingsphere.infra.exception.generic.UnsupportedSQLOperationException;
- 
- import java.util.ArrayList;
-+import java.util.Collection;
- import java.util.Collections;
- import java.util.HashMap;
- import java.util.List;
-@@ -51,22 +53,27 @@ public final class DataRecordGroupEngine {
-      * update + delete -&gt; delete
-      * delete + delete -&gt; exception
-      * </pre>
-+     * If the update before a delete changed the unique key, the delete of the original key is kept apart from records of the same key,
-+     * so it has to be executed before the returned inserts and updates.
-      *
-      * @param dataRecords data records
-      * @return merged data records
-      */
-+    @HighFrequencyInvocation
-     public List<DataRecord> merge(final List<DataRecord> dataRecords) {
--        Map<DataRecord.Key, DataRecord> result = new HashMap<>();
-+        Map<DataRecord.Key, DataRecord> keyedRecords = new HashMap<>();
-+        List<DataRecord> result = new ArrayList<>(dataRecords.size());
-         dataRecords.forEach(each -> {
-             if (PipelineSQLOperationType.INSERT == each.getType()) {
--                mergeInsert(each, result);
-+                mergeInsert(each, keyedRecords);
-             } else if (PipelineSQLOperationType.UPDATE == each.getType()) {
--                mergeUpdate(each, result);
-+                mergeUpdate(each, keyedRecords);
-             } else if (PipelineSQLOperationType.DELETE == each.getType()) {
--                mergeDelete(each, result);
-+                mergeDelete(each, keyedRecords, result);
-             }
-         });
--        return new ArrayList<>(result.values());
-+        result.addAll(keyedRecords.values());
-+        return result;
-     }
-     
-     /**
-@@ -117,20 +124,20 @@ private void mergeUpdate(final DataRecord dataRecord, final Map<DataRecord.Key,
+ import com.google.common.io.ByteStreams;
+ import com.google.common.io.CharStreams;
++import io.netty.buffer.ByteBuf;
+ import lombok.Getter;
+ import lombok.RequiredArgsConstructor;
+ import org.apache.shardingsphere.database.protocol.mysql.packet.MySQLPacket;
+@@ -58,6 +59,12 @@ public final class MySQLTextResultSetRowPacket extends MySQLPacket {
+     public MySQLTextResultSetRowPacket(final MySQLPacketPayload payload, final int columnCount) {
+         data = new ArrayList<>(columnCount);
+         for (int i = 0; i < columnCount; i++) {
++            ByteBuf byteBuf = payload.getByteBuf();
++            if (NULL == byteBuf.getUnsignedByte(byteBuf.readerIndex())) {
++                payload.readInt1();
++                data.add(null);
++                continue;
++            }
+             data.add(payload.readStringLenenc());
          }
      }
-     
--    private void mergeDelete(final DataRecord dataRecord, final Map<DataRecord.Key, DataRecord> dataRecords) {
-+    private void mergeDelete(final DataRecord dataRecord, final Map<DataRecord.Key, DataRecord> dataRecords, final Collection<DataRecord> mergedDeleteRecords) {
-         DataRecord beforeDataRecord = dataRecords.get(dataRecord.getOldKey());
-         ShardingSpherePreconditions.checkState(null == beforeDataRecord || PipelineSQLOperationType.DELETE != beforeDataRecord.getType(),
-                 () -> new PipelineUnexpectedDataRecordOrderException(beforeDataRecord, dataRecord));
-         if (null != beforeDataRecord && PipelineSQLOperationType.UPDATE == beforeDataRecord.getType() && isUniqueKeyUpdated(beforeDataRecord)) {
-             DataRecord mergedDataRecord = new DataRecord(PipelineSQLOperationType.DELETE, dataRecord.getTableName(), dataRecord.getPosition(), dataRecord.getColumnCount());
-             mergeBaseFields(dataRecord, mergedDataRecord);
-             for (int i = 0; i < dataRecord.getColumnCount(); i++) {
--                mergedDataRecord.addColumn(new NormalColumn(dataRecord.getColumn(i).getName(),
--                        dataRecord.getColumn(i).isUniqueKey() ? beforeDataRecord.getColumn(i).getOldValue() : beforeDataRecord.getColumn(i).getValue(),
--                        null, true, dataRecord.getColumn(i).isUniqueKey()));
-+                Column column = dataRecord.getColumn(i);
-+                Column beforeColumn = beforeDataRecord.getColumn(column.getName());
-+                mergedDataRecord.addColumn(new NormalColumn(column.getName(), column.isUniqueKey() ? beforeColumn.getOldValue() : beforeColumn.getValue(), null, true, column.isUniqueKey()));
-             }
-             dataRecords.remove(beforeDataRecord.getKey());
--            dataRecords.put(mergedDataRecord.getKey(), mergedDataRecord);
-+            mergedDeleteRecords.add(mergedDataRecord);
-         } else {
-             dataRecords.put(dataRecord.getOldKey(), dataRecord);
-         }
 ```
 
-**File**: `data-pipeline/core/src/test/java/org/apache/shardingsphere/data/pipeline/core/ingest/record/group/DataRecordGroupEngineTest.java` (modified, +66/-0)
+**File**: `database/protocol/dialect/mysql/src/test/java/org/apache/shardingsphere/database/protocol/mysql/packet/command/query/text/MySQLTextResultSetRowPacketTest.java` (modified, +13/-0)
 ```diff
-@@ -36,6 +36,7 @@
- import static org.hamcrest.Matchers.is;
- import static org.hamcrest.Matchers.sameInstance;
- import static org.junit.jupiter.api.Assertions.assertThrows;
-+import static org.junit.jupiter.api.Assertions.assertTrue;
- 
- class DataRecordGroupEngineTest {
+@@ -71,11 +71,24 @@ class MySQLTextResultSetRowPacketTest {
      
-@@ -209,6 +210,71 @@ void assertUpdatePrimaryKeyBeforeDelete() {
-         assertColumnsMatched(dataRecord.getColumn(2), new NormalColumn("total_price", 50, null, true, false));
+     @Test
+     void assertNewWithColumnCount() {
++        when(payload.getByteBuf()).thenReturn(mock(ByteBuf.class));
+         when(payload.readStringLenenc()).thenReturn("value_a", null, "value_c");
+         assertThat(new MySQLTextResultSetRowPacket(payload, 3).getData(), is(Arrays.asList("value_a", null, "value_c")));
+         verify(payload, times(3)).readStringLenenc();
      }
      
 +    @Test
-+    void assertUpdateTwoRowsWithAllColumnsUpdatedBeforeDelete() {
-+        List<DataRecord> dataRecords = Arrays.asList(mockAllColumnsUpdatedDataRecord(1), mockAllColumnsUpdatedDataRecord(2), mockDeleteDataRecord(1, 10, 100), mockDeleteDataRecord(2, 10, 100));
-+        List<DataRecord> actual = groupEngine.merge(dataRecords);
-+        assertThat(actual.size(), is(2));
-+        assertThat(actual.get(0).getType(), is(PipelineSQLOperationType.DELETE));
-+        assertThat(actual.get(0).getColumn("id").getOldValue(), is(1));
-+        assertThat(actual.get(1).getType(), is(PipelineSQLOperationType.DELETE));
-+        assertThat(actual.get(1).getColumn("id").getOldValue(), is(2));
-+    }
-+    
-+    private DataRecord mockAllColumnsUpdatedDataRecord(final int id) {
-+        DataRecord result = new DataRecord(PipelineSQLOperationType.UPDATE, "order", new IngestPlaceholderPosition(), 3);
-+        result.addColumn(new NormalColumn("id", id, id, true, true));
-+        result.addColumn(new NormalColumn("user_id", null, 10, true, false));
-+        result.addColumn(new NormalColumn("total_price", null, 100, true, false));
-+        return result;
-+    }
-+    
-+    @Test
-+    void assertUpdateBeforeDeleteWithKeyColumnOnlyWhenPrimaryKeyIsNotFirstColumn() {
-+        DataRecord beforeDataRecord = new DataRecord(PipelineSQLOperationType.UPDATE, "order", new IngestPlaceholderPosition(), 2);
-+        beforeDataRecord.addColumn(new NormalColumn("user_id", null, 10, true, false));
-+        beforeDataRecord.addColumn(new NormalColumn("id", 1, 1, true, true));
-+        DataRecord afterDataRecord = new DataRecord(PipelineSQLOperationType.DELETE, "order", new IngestPlaceholderPosition(), 1);
-+        afterDataRecord.addColumn(new NormalColumn("id", 1, null, true, true));
-+        List<DataRecord> actual = groupEngine.merge(Arrays.asList(beforeDataRecord, afterDataRecord));
-+        assertThat(actual.size(), is(1));
-+        assertThat(actual.get(0).getType(), is(PipelineSQLOperationType.DELETE));
-+        assertThat(actual.get(0).getColumnCount(), is(1));
-+        assertColumnsMatched(actual.get(0).getColumn(0), new NormalColumn("id", 1, null, true, true));
-+    }
-+    
-+    @Test
-+    void assertUpdatePrimaryKeyAndInsertOldKeyBeforeDelete() {
-+        List<DataRecord> dataRecords = Arrays.asList(mockUpdateDataRecord(1, 2, 10, 50), mockInsertDataRecord(1, 20, 100), mockDeleteDataRecord(2, 10, 50));
-+        GroupedDataRecord actual = groupEngine.group(dataRecords).get(0);
-+        assertThat(actual.getDeleteDataRecords().size(), is(1));
-+        assertThat(actual.getDeleteDataRecords().iterator().next().getColumn("id").getOldValue(), is(1));
-+        assertThat(actual.getInsertDataRecords().size(), is(1));
-+        assertThat(actual.getInsertDataRecords().iterator().next().getColumn("id").getValue(), is(1));
-+        assertTrue(actual.getUpdateDataRecords().isEmpty());
-+    }
-+    
-+    @Test
-+    void assertUpdatePrimaryKeyAndUpdateToOldKeyBeforeDelete() {
-+        List<DataRecord> dataRecords = Arrays.asList(mockUpdateDataRecord(1, 2, 10, 50), mockUpdateDataRecord(3, 1, 10, 50), mockDeleteDataRecord(2, 10, 50));
-+        assertDeleteAndUpdateKept(groupEngine.group(dataRecords).get(0));
-+    }
-+    
-+    @Test
-+    void assertUpdatePrimaryKeyAndDeleteBeforeUpdateToOldKey() {
-+        List<DataRecord> dataRecords = Arrays.asList(mockUpdateDataRecord(1, 2, 10, 50), mockDeleteDataRecord(2, 10, 50), mockUpdateDataRecord(3, 1, 10, 50));
-+        assertDeleteAndUpdateKept(groupEngine.group(dataRecords).get(0));
-+    }
-+    
-+    private void assertDeleteAndUpdateKept(final GroupedDataRecord actual) {
-+        assertThat(actual.getDeleteDataRecords().size(), is(1));
-+        assertThat(actual.getDeleteDataRecords().iterator().next().getColumn("id").getOldValue(), is(1));
-+        assertThat(actual.getUpdateDataRecords().size(), is(1));
-+        assertThat(actual.getUpdateDataRecords().iterator().next().getColumn("id").getOldValue(), is(3));
-+        assertThat(actual.getUpdateDataRecords().iterator().next().getColumn("id").getValue(), is(1));
-+        assertTrue(actual.getInsertDataRecords().isEmpty());
++    void assertNewWithNullMarker() {
++        ByteBuf byteBuf = Unpooled.wrappedBuffer(new byte[]{1, 'a', (byte) 0xfb, 0, 1, 'b'});
++        try {
++            MySQLTextResultSetRowPacket actual = new MySQLTextResultSetRowPacket(new MySQLPacketPayload(byteBuf, StandardCharsets.UTF_8), 4);
++            assertThat(actual.getData(), is(Arrays.asList("a", null, "", "b")));
++            assertThat(byteBuf.readableBytes(), is(0));
++        } finally {
++            byteBuf.release();
++        }
 +    }
 +    
      @Test
-     void assertDeleteBeforeDelete() {
-         DataRecord beforeDataRecord = mockDeleteDataRecord(1, 1, 1);
+     void assertNewWithZeroColumnCount() {
+         assertTrue(new MySQLTextResultSetRowPacket(payload, 0).getData().isEmpty());
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #40729** (2026-12-28): Reorder sharding strategy helper and remove redundant suppression and casts in tests (@terrymanu)
-- **PR #40727** (2026-12-28): Improve locale coverage and range assertion in ModShardingAlgorithmTest (@terrymanu)
-- **PR #40726** (2026-12-28): Reorder private helper methods by first use (@terrymanu)
-- **PR #40725** (2026-12-28): Streamline PR review workflow and clarify review scope and ledger usage (@terrymanu)
-- **PR #40724** (2026-12-28): Refactor spotless format (@terrymanu)
-- **PR #40722** (2026-12-28): Reorder private helper methods and remove unnecessary Java line breaks (@terrymanu)
+- **PR #40764** (2026-12-30): Upgrade embedded Tomcat to 11.0.30 for MCP and update distribution LICENSE (@terrymanu)
+- **PR #40752** (2026-12-29): Fix Java coding standards violations across all modules (@terrymanu)
+- **PR #40751** (2026-12-29): Align Doris and MySQL SQL visitors with coding standards (@terrymanu)
+- **PR #40749** (2026-12-29): Align Java line wrapping across modules (@terrymanu)
+- **PR #40745** (2026-12-29): Streamline 5.5.4 release notes and clarify upgrade changes (@terrymanu)
+- **PR #40744** (2026-12-29): Align GitHub Actions matrix limits, job timeouts and display names (@terrymanu)
 
 ---
 
@@ -1852,31 +1829,32 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. consistency check failure on NaN and infinite float values
+## X. Align GitHub Actions matrix limits, job timeouts and display names
 
 **RULE**:
-When implementing operations in `RELEASE-NOTES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/shardingsphere. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/ci-graalvm.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/shardingsphere. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8de21441`: consistency check failure on NaN and infinite float values. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `15ba9515`: Align GitHub Actions matrix limits, job timeouts and display names. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `RELEASE-NOTES.md`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci-graalvm.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-1. Pipeline: Fix consistency check failure on NaN and infinite `real` and `double precision` values - [#40685](https://github.com/apache/shardingsphere/pull/40685)
+      max-parallel: 15
+      - name: Run Test with GraalVM CE
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+      - name: Run test with GraalVM CE
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8de21441` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `15ba9515` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -22814,3 +22814,7 @@
 | `CYCLE-20261230-QGLW` | `2026-12-30T10:27:06.260Z` | `sheprd-labs/sheprd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16605` | Yes (`6e3eafbb...`) |
 | `CYCLE-20261230-QKB2` | `2026-12-30T10:27:11.054Z` | `pierridotite/mobile-agent-testers` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16606` | Yes (`c1441687...`) |
 | `CYCLE-20261230-QP65` | `2026-12-30T10:27:17.357Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16607` | Yes (`f30abad3...`) |
+| `CYCLE-20261230-HLC4` | `2026-12-30T10:48:12.100Z` | `KRAFTON/Raon-1-mini-preview` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-krafton-raon-1-mini-preview-learnings.md` | Yes (`7626a697...`) |
+| `CYCLE-20261230-HPDV` | `2026-12-30T10:48:17.347Z` | `walidboulanouar/freefall` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16608` | Yes (`e9b2eb9b...`) |
+| `CYCLE-20261230-HRFQ` | `2026-12-30T10:48:20.006Z` | `envoyproxy/envoy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16609` | Yes (`0c2f2bba...`) |
+| `CYCLE-20261230-HW45` | `2026-12-30T10:48:26.069Z` | `apache/shardingsphere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16610` | Yes (`43ac50ec...`) |

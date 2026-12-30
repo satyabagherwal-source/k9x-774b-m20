@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261227-XPTA",
-    "timestamp": "2026-12-27T23:17:33.550Z",
-    "repository": "LoyalAI/Underdog-Saluki-27B-1.0",
-    "learningId": "learn-huggingface-conwayresearch-underdog-saluki-27b-1-0",
-    "contentHash": "79e16f5782dc3deabf5fae18387cec23f3aa212be06e3ef000d6d8cfe6405f50",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261227-YGL0",
-    "timestamp": "2026-12-27T23:18:08.244Z",
-    "repository": "ShayanAbbas1/dbdelve",
-    "learningId": "learn-github-shayanabbas1-dbdelve",
-    "contentHash": "ad108064159efff3fa7f93136272b125ba23d8670ebbce081a7185ae9987dac7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261227-YPUR",
-    "timestamp": "2026-12-27T23:18:20.259Z",
-    "repository": "oblador/react-native-vector-icons",
-    "learningId": "learn-github-oblador-react-native-vector-icons",
-    "contentHash": "3680b977dcf6590d9bfd700939d7238fdc4fc4bcc648de007db9083d40d0c14e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261227-GXLN",
-    "timestamp": "2026-12-27T23:32:30.107Z",
-    "repository": "Qwen/Qwen-Image-2.1-Turbo",
-    "learningId": "learn-huggingface-qwen-qwen-image-2-1-turbo",
-    "contentHash": "bb4192c36b2aa6540775f2414597d9a3138082a23df851af177071a11086e5a6",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261227-GZ93",
     "timestamp": "2026-12-27T23:32:32.247Z",
     "repository": "agent-of-empires/agent-of-empires",
@@ -7490,6 +7430,66 @@
     "repository": "cilium/cilium",
     "learningId": "learn-github-cilium-cilium",
     "contentHash": "f30abad3b5d1ee3c57f6a522d7a9352e87f3a88852656e594b11458187bbc226",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-HLC4",
+    "timestamp": "2026-12-30T10:48:12.100Z",
+    "repository": "KRAFTON/Raon-1-mini-preview",
+    "learningId": "learn-huggingface-krafton-raon-1-mini-preview",
+    "contentHash": "7626a697b0057f7ad1acfd313a682188d02ae4378f5a9390bc74f04478cf3e73",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-HPDV",
+    "timestamp": "2026-12-30T10:48:17.347Z",
+    "repository": "walidboulanouar/freefall",
+    "learningId": "learn-github-walidboulanouar-freefall",
+    "contentHash": "e9b2eb9b00904267e7bb13e9d3b9b5019664ae950fe3ef5024ca323ea730bca6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-HRFQ",
+    "timestamp": "2026-12-30T10:48:20.006Z",
+    "repository": "envoyproxy/envoy",
+    "learningId": "learn-github-envoyproxy-envoy",
+    "contentHash": "0c2f2bbaa0d89eb22673a6c97169cc5e233ab74a72f5c5a295a46cdb55591377",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-HW45",
+    "timestamp": "2026-12-30T10:48:26.069Z",
+    "repository": "apache/shardingsphere",
+    "learningId": "learn-github-apache-shardingsphere",
+    "contentHash": "43ac50ecf550700e425300d725e7805413adb7542b942f5ae3d99a97c4038111",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

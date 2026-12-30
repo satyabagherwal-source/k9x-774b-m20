@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-30T10:27:17.375Z",
+  "last_updated": "2026-12-30T10:48:26.092Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7431,14 +7431,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-shardingsphere",
-      "content_hash": "7df54cf112f6b946dd997691ce44b016fcb18f4b7ecdfeca8719973f1e0addc4",
-      "verified_at": "2026-12-29T00:03:37.434Z",
+      "content_hash": "43ac50ecf550700e425300d725e7805413adb7542b942f5ae3d99a97c4038111",
+      "verified_at": "2026-12-30T10:48:26.091Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T00:03:37.434Z"
+      "last_updated": "2026-12-30T10:48:26.091Z"
     },
     "sharkdp/pastel": {
       "repository": "sharkdp/pastel",
@@ -9501,14 +9501,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-envoyproxy-envoy",
-      "content_hash": "7295d98c8ee0631567e0ec46099ca6214a8366df92c85392f8c85527fc424428",
-      "verified_at": "2026-12-29T03:26:36.559Z",
+      "content_hash": "0c2f2bbaa0d89eb22673a6c97169cc5e233ab74a72f5c5a295a46cdb55591377",
+      "verified_at": "2026-12-30T10:48:20.035Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T03:26:36.559Z"
+      "last_updated": "2026-12-30T10:48:20.035Z"
     },
     "tursodatabase/turso": {
       "repository": "tursodatabase/turso",
@@ -15921,14 +15921,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-krafton-raon-1-mini-preview",
-      "content_hash": "ab181b752411e91c662779454a47ada536ac8c424d2bc5e2c3116e8aea6f0bdb",
-      "verified_at": "2026-12-22T06:52:43.246Z",
+      "content_hash": "7626a697b0057f7ad1acfd313a682188d02ae4378f5a9390bc74f04478cf3e73",
+      "verified_at": "2026-12-30T10:48:12.121Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T06:52:43.246Z"
+      "last_updated": "2026-12-30T10:48:12.121Z"
     },
     "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF": {
       "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
@@ -22551,14 +22551,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-walidboulanouar-freefall",
-      "content_hash": "7656867a403370ed5084c98ef78bd5e25cd7856dae932fc41b4ec92624ef6c89",
-      "verified_at": "2026-12-18T23:17:36.785Z",
+      "content_hash": "e9b2eb9b00904267e7bb13e9d3b9b5019664ae950fe3ef5024ca323ea730bca6",
+      "verified_at": "2026-12-30T10:48:17.368Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T23:17:36.785Z"
+      "last_updated": "2026-12-30T10:48:17.368Z"
     },
     "huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF": {
       "repository": "huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF",

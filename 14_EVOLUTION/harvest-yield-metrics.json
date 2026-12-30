@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T10:27:17.370Z",
-  "total_cycles_completed": 21388,
-  "total_learnings_persisted": 21388,
-  "total_rules_promoted": 17957,
+  "last_updated": "2026-12-30T10:48:26.086Z",
+  "total_cycles_completed": 21392,
+  "total_learnings_persisted": 21392,
+  "total_rules_promoted": 17960,
   "history": [
-    {
-      "timestamp": "2026-12-29T16:31:06.125Z",
-      "repository": "clockworklabs/SpacetimeDB",
-      "learningId": "learn-github-clockworklabs-spacetimedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-29T16:31:09.081Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-29T16:48:37.775Z",
-      "repository": "goose3/goose3",
-      "learningId": "learn-github-goose3-goose3",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-29T16:48:43.183Z",
-      "repository": "beclab/Olares",
-      "learningId": "learn-github-beclab-olares",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-29T16:48:48.721Z",
       "repository": "tursodatabase/turso",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-30T10:27:17.370Z",
       "repository": "cilium/cilium",
       "learningId": "learn-github-cilium-cilium",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T10:48:12.117Z",
+      "repository": "KRAFTON/Raon-1-mini-preview",
+      "learningId": "learn-huggingface-krafton-raon-1-mini-preview",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T10:48:17.364Z",
+      "repository": "walidboulanouar/freefall",
+      "learningId": "learn-github-walidboulanouar-freefall",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T10:48:20.028Z",
+      "repository": "envoyproxy/envoy",
+      "learningId": "learn-github-envoyproxy-envoy",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T10:48:26.086Z",
+      "repository": "apache/shardingsphere",
+      "learningId": "learn-github-apache-shardingsphere",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

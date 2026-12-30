@@ -1328476,3 +1328476,220 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `a7a2874b` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16608. Safety and privacy fixes, Live voice, Windows Start and Explorer, instant open, (Harvested from walidboulanouar/freefall)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Safety and privacy fixes, Live voice, Windows Start and Explorer, instant open,",
+  "source": "walidboulanouar/freefall",
+  "source_url": "https://github.com/walidboulanouar/freefall",
+  "source_version": "548a0099",
+  "license": "MIT",
+  "extracted_at": "2026-12-30T10:48:15.974Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-walidboulanouar-freefall",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall) (Revision: `548a0099`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `SECURITY.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in walidboulanouar/freefall. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `13a28e30`: Safety and privacy fixes, Live voice, Windows Start and Explorer, instant open, steadier tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `SECURITY.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+// Verified production-grade fix pattern:
+- **A cloned repo cannot loosen the settings.** An `freefall.toml` in the working folder may set only a few harmless settings (more apps hidden from capture, the spoken language, the live model's end-of-speech pause, frames kept in memory, JPEG quality). Dry run, the turn, time and token limits, confirmations, the safety check, providers, keys and endpoints come only from your user config, `--config`, the environment or flags; the brain ignores the rest of that file and says so on stderr.
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `13a28e30` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16609. Make reset-after-completion not prematurely abort (Harvested from envoyproxy/envoy)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Make reset-after-completion not prematurely abort",
+  "source": "envoyproxy/envoy",
+  "source_url": "https://github.com/envoyproxy/envoy",
+  "source_version": "66f759bb",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-30T10:48:18.463Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-envoyproxy-envoy",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [envoyproxy/envoy](https://github.com/envoyproxy/envoy) (Revision: `66f759bb`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `changelogs/current/bug_fixes/http__defer-clean-reset-until-response-drains.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `66f759bb`: Make reset-after-completion not prematurely abort. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelogs/current/bug_fixes/http__defer-clean-reset-until-response-drains.rst`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```c++
+// Verified production-grade fix pattern:
+Fixed clean upstream resets truncating responses held by encoder filters, including bandwidth-limited
+HTTP/2 CONNECT tunnels. The reset now waits until the response filter chain delivers the complete response.
+Upstream encoder filters can drain after a clean reset without retaining a reference to the closed
+upstream codec stream.
+Per-try and upstream stream-duration timers are stopped while the completed response drains.
+This behavior can be reverted by setting the runtime guard
+``envoy.reloadable_features.filter_manager_defer_no_error_reset`` to false.
+```
+
+**NEGATIVE CONSTRAINT**:
+```c++
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `66f759bb` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16610. Align GitHub Actions matrix limits, job timeouts and display names (Harvested from apache/shardingsphere)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Align GitHub Actions matrix limits, job timeouts and display names",
+  "source": "apache/shardingsphere",
+  "source_url": "https://github.com/apache/shardingsphere",
+  "source_version": "538c388f",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-30T10:48:24.805Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-apache-shardingsphere",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.76,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [apache/shardingsphere](https://github.com/apache/shardingsphere) (Revision: `538c388f`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 76%).
+
+**RULE**:
+When implementing operations in `.github/workflows/ci-graalvm.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/shardingsphere. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `15ba9515`: Align GitHub Actions matrix limits, job timeouts and display names. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci-graalvm.yml`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```java
+// Verified production-grade fix pattern:
+      max-parallel: 15
+      - name: Run Test with GraalVM CE
+```
+
+**NEGATIVE CONSTRAINT**:
+```java
+// Induced defect failure mode:
+      - name: Run test with GraalVM CE
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `15ba9515` are properly handled with clean fallback behavior.

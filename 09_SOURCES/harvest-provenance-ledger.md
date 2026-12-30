@@ -22847,3 +22847,7 @@ Every entry in this ledger must capture:
 | `learn-github-sheprd-labs-sheprd` | `https://github.com/sheprd-labs/sheprd` | `210ae069` | Multi-dimensional audit evidence | 2026-12-30T10:27:06.266Z |
 | `learn-github-pierridotite-mobile-agent-testers` | `https://github.com/pierridotite/mobile-agent-testers` | `5d7ccc9c` | Multi-dimensional audit evidence | 2026-12-30T10:27:11.060Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `e32a7a13` | Multi-dimensional audit evidence | 2026-12-30T10:27:17.363Z |
+| `learn-huggingface-krafton-raon-1-mini-preview` | `https://huggingface.co/KRAFTON/Raon-1-mini-preview` | `hf-krafton` | Multi-dimensional audit evidence | 2026-12-30T10:48:12.107Z |
+| `learn-github-walidboulanouar-freefall` | `https://github.com/walidboulanouar/freefall` | `548a0099` | Multi-dimensional audit evidence | 2026-12-30T10:48:17.354Z |
+| `learn-github-envoyproxy-envoy` | `https://github.com/envoyproxy/envoy` | `66f759bb` | Multi-dimensional audit evidence | 2026-12-30T10:48:20.016Z |
+| `learn-github-apache-shardingsphere` | `https://github.com/apache/shardingsphere` | `538c388f` | Multi-dimensional audit evidence | 2026-12-30T10:48:26.077Z |

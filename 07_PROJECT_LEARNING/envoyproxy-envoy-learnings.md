@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md`  
 > **Source**: github ([https://github.com/envoyproxy/envoy](https://github.com/envoyproxy/envoy))  
-> **Source Version**: `b94485bc`  
+> **Source Version**: `66f759bb`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T03:26:34.483Z  
+> **Timestamp**: 2026-12-30T10:48:17.044Z  
 > **Learning ID**: `learn-github-envoyproxy-envoy`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/envoyproxy/envoy](https://github.com/envoyproxy/envoy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T03:26:34.477Z  
+> **Harvest Timestamp**: 2026-12-30T10:48:17.034Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Cloud-native high-performance edge/middle/service proxy
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: Cargo.toml, go.mod, README.md
-- **Stars / Engagement**: 29480 stars
+- **Stars / Engagement**: 29477 stars
 
 ---
 
@@ -1025,11 +1025,11 @@ public:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #50465** (2026-12-29): **dynamic_modules: Rust SDK listener filter hooks can be re-entered while `&mut self` is held**
+  *Symptoms*: *Title*: *dynamic_modules: Rust SDK listener filter hooks can be re-entered while `&mut self` is held*  *Description*: Every `ListenerFilter` hook takes `&mut self`, and each FFI entry point builds a fresh `&mut` from the raw filter pointer (`sdk/rust/src/listener.rs` lines 1777, 1790, 1802, 1814, 1835 and 1869). `EnvoyListenerFilter::max_read_bytes` makes Envoy run another hook on the same filter before it returns, so the nested hook holds a second mutable reference to a filter the outer hook still borrows mutably. **A module needs no `unsafe` of its own to reach this.**  The path on main (0c4db5f), all synchronous:  `EnvoyListenerFilter::max_read_bytes` (`listener.rs:1183`) -> `envoy_dynamic_module_callback_listener_filter_max_read_bytes` (`filters/listener/dynamic_modules/abi_impl.cc:1086`) -> `DynamicModuleListenerFilter::maxReadBytes()` (`filter.cc:136`) -> `config_->on_listener_filter_get_max_read_bytes_` (`filter.cc:140`) -> `envoy_dynamic_module_on_listener_filter_get_max_read_bytes` (`listener.rs:1800`) -> `ListenerFilter::max_read_bytes` on the same filter.  Any hook can make that call. `on_accept` and `on_data` are the ones which run while Envoy is deciding how much to read. `BufferReadFilter` in `test/extensions/dynamic_modules/test_data/rust/listener_integration_test.rs` already calls it from `on_data`, though it is a unit struct, so its two `&mut` cover no bytes and the aliasing is not observable there.  The C++ side treats the call as non-mutating. `maxReadByte
+
 - **Issue #50283** (2026-12-23): **api_key_auth: per-route config without forwarding silently drops filter-level forwarding (hide_credentials + identity header)**
   *Symptoms*: Reporter: stars (s-tar-s). AI assistance was used to find/write up this report (disclosed). Filing as a public bug, not a security advisory, since api_key_auth is a WIP filter. Duplicate check: no exact duplicate found.  *Title*: api_key_auth: per-route config without forwarding silently drops filter-level forwarding (hide_credentials + identity header)  *Description*: With filter-level forwarding configured (header `x-client-id`, `hide_credentials: true`), adding any per-route config that only sets `allowed_clients` (no forwarding) silently discards the filter-level forwarding, despite the proto documenting that per-route forwarding should override only if non-empty.  Result: a client-supplied `x-client-id: admin` passes through to the upstream unstripped/unoverwritten, and the API key is forwarded upstream instead of being hidden.  *Repro steps* (local PoC, Envoy 1.40): 1. Configure api_key_auth at filter level with forwarding header `x-client-id` and `hide_credentials: true`. 2. Add a per-route api_key_auth config that sets only `allowed_clients`, with no forwarding section. 3. Send a request with a valid API key and a client-supplied `x-client-id: admin` header. 4. Observe at the upstream: `x-client-id: admin` (client value, not the authenticated identity) and the API key credential forwarded.  Expected: filter-level forwarding (identity header + hide_credentials) still applies unless the per-route config explicitly sets forwarding.  Root cause (from code reading): `ApiKe
-
-- **Issue #49979** (2026-12-11): **Assertion failure in CustomInlineHeaderRegistry::registerInlineHeader during server_fuzz_test fuzzing**
-  *Symptoms*: [crash_inline_headers.zip](https://github.com/user-attachments/files/36063551/crash_inline_headers.zip)  Originally reported by @evdakim1234  ----------  ### Summary  During fuzz testing of Envoy v1.34.4 with ClusterFuzzLite and UndefinedBehaviorSanitizer (UBSan), an assertion failure was observed in the server_fuzz_test target.  The failure occurs in CustomInlineHeaderRegistry::registerInlineHeader() when the code attempts to register an inline HTTP header after the corresponding registry has already been finalized.  The observed behavior causes the fuzz target to abort. It is currently unclear whether this issue is limited to the fuzzing environment or can also occur during normal Envoy operation.  ### Details  Description  During fuzz testing of Envoy v1.34.4 using ClusterFuzzLite with UBSan, the server_fuzz_test target encountered an assertion failure in the custom inline HTTP header registration mechanism.  The failure occurs in CustomInlineHeaderRegistry::registerInlineHeader():  Source: envoy/http/header_map.h  Assertion:  ASSERT(!mutableFinalized<type>());  This assertion ensures that no additional inline headers are registered after the registry has been finalized.  Observed behavior  The fuzz target aborts when an attempt is made to register an inline header while the corresponding registry is already in the finalized state.  Possible cause  One possible explanation is related to repeated initialization of Envoy server instances within the same fuzzing process.  The
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1046,612 +1046,854 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `544bed57` (2026-12-28)
-**Commit Message**: conn_pool: remove skip_pending_overflow_count_on_active_rq runtime guard (#50349)
+### Incident Patch 1: `66f759bb` (2026-12-29)
+**Commit Message**: Make reset-after-completion not prematurely abort (#49630)
 
-Commit Message: conn_pool: remove
-skip_pending_overflow_count_on_active_rq runtime guard
-Additional Description:
-Removes the default-true runtime guard
-`envoy.reloadable_features.skip_pending_overflow_count_on_active_rq`
-(added in #44164, 2026-04) and its legacy code path, along with the
-guard-disabled unit test and documentation references.
+Commit Message: Make reset-after-completion not prematurely abort
+Additional Description: There's an issue where (especially over
+`CONNECT` requests) if a filter does something asynchronous (e.g.
+`bandwidth_limit`, `bandwidth_share`, `ext_proc`, `ext_authz`,
+`file_system_buffer`), over http/2, and the upstream resets the stream
+after completion, anything still buffered at a filter is pre-empted by
+the `RESET` and doesn't get delivered.
+This changes the behavior at the filter manager to allow the effect of
+`RESET` after `end_stream` to be postponed until the `end_stream` has
+finished traversing the filter chain.
+Risk Level: Some, it's a pretty core change.
+Testing: Coverage.
+Docs Changes: No, it's a change from undocumented surprising behavior to
+undocumented expected behavior - we don't really need to document when
+behavior is as it is expected to be.
+Release Notes: Yes.
+Platform Specific Features: n/a
 
-AI assistance disclosure: AI tooling was used to identify this eligible
-runtime guard and prepare the cleanup PR.
-Risk Level: Low
-Testing: Verified via `git grep` that no references remain outside
-`changelogs/`; relying on CI for build/test/format verification.
-Docs Changes: Updated
-`docs/root/intro/arch_overview/upstream/circuit_breaking.rst` and
-`docs/root/configuration/upstream/cluster_manager/cluster_stats.rst`.
-Release Notes: Added in
-`changelogs/current/removed_config_or_runtime/circuit_breaker__remove-skip-pending-overflow-count-on-active-rq-guard.rst`.
-Runtime guard: Removed
-`envoy.reloadable_features.skip_pending_overflow_count_on_active_rq`.
+---------
 
-Signed-off-by: wbpcode <[REDACTED_EMAIL]>
+Signed-off-by: Raven Black <[REDACTED_EMAIL]>
 
-**File**: `changelogs/current/removed_config_or_runtime/circuit_breaker__remove-skip-pending-overflow-count-on-active-rq-guard.rst` (added, +2/-0)
+**File**: `changelogs/current/bug_fixes/http__defer-clean-reset-until-response-drains.rst` (added, +7/-0)
 ```diff
-@@ -0,0 +1,2 @@
-+Removed runtime flag ``envoy.reloadable_features.skip_pending_overflow_count_on_active_rq`` and
-+legacy code paths.
+@@ -0,0 +1,7 @@
++Fixed clean upstream resets truncating responses held by encoder filters, including bandwidth-limited
++HTTP/2 CONNECT tunnels. The reset now waits until the response filter chain delivers the complete response.
++Upstream encoder filters can drain after a clean reset without retaining a reference to the closed
++upstream codec stream.
++Per-try and upstream stream-duration timers are stopped while the completed response drains.
++This behavior can be reverted by setting the runtime guard
++``envoy.reloadable_features.filter_manager_defer_no_error_reset`` to false.
 ```
 
-**File**: `docs/root/configuration/upstream/cluster_manager/cluster_stats.rst` (modified, +1/-1)
+**File**: `source/common/http/filter_manager.cc` (modified, +24/-0)
 ```diff
-@@ -103,7 +103,7 @@ Every cluster has a statistics tree rooted at *cluster.<name>.* with the followi
-   upstream_rq_total, Counter, Total requests
-   upstream_rq_active, Gauge, Total active requests
-   upstream_rq_pending_total, Counter, Total requests pending a connection pool connection
--  upstream_rq_active_overflow, Counter, Total requests rejected because the ``max_requests`` circuit breaker was exhausted while attaching to a ready upstream connection (see ``envoy.reloadable_features.skip_pending_overflow_count_on_active_rq``)
-+  upstream_rq_active_overflow, Counter, Total requests rejected because the ``max_requests`` circuit breaker was exhausted while attaching to a ready upstream connection
-   upstream_rq_pending_overflow, Counter, Total requests that overflowed connection pool or requests (mainly for HTTP/2 and above) circuit breaking and were failed
-   upstream_rq_pending_failure_eject, Counter, Total requests that were failed due to a connection pool connection failure or remote connection termination
-   upstream_rq_pending_timeout, Counter, Total waits in a connection pool's queue that were failed because they lasted longer than the :ref:`pending request timeout <envoy_v3_api_field_config.cluster.v3.Cluster.QueuingPolicies.pending_rq_timeout>`
+@@ -1260,6 +1260,7 @@ FilterManager::commonEncodePrefix(ActiveStreamEncoderFilter* filter, bool end_st
+     if (end_stream) {
+       ASSERT(!state_.observed_encode_end_stream_);
+       state_.observed_encode_end_stream_ = true;
++      state_.received_encode_end_stream_ = true;
+ 
+       // When half close semantics are disabled, receiving end stream from the upstream causes
+       // decoder filter to stop, as neither filters nor upstream is interested in downstream data.
+@@ -2038,6 +2039,13 @@ void FilterManager::maybeEndEncode(bool end_stream) {
+   if (end_stream) {
+     ASSERT(!state_.encoder_filter_chain_complete_);
+     state_.encoder_filter_chain_complete_ = true;
++    // A direct local reply can also finish encoding while the original response is held. Apply
++    // the deferred reset after that replacement response reaches the codec as well.
++    if (state_.deferred_no_error_reset_) {
++      state_.deferred_no_error_reset_ = false;
++      resetStream(StreamResetReason::RemoteResetNoError, "");
++      return;
++    }
+     if (filter_manager_callbacks_.isHalfCloseEnabled()) {
+       // If independent half close is enabled the stream is closed when both decoder and encoder
+       // filter chains has completed or were aborted.
+@@ -2570,6 +2578,22 @@ void FilterManager::responseDataDrained() {
+ 
+ void FilterManager::resetStream(StreamResetReason reason,
+                                 absl::string_view transport_failure_reason) {
++  // A clean upstream reset follows the complete response, but encoder filters may still be
++  // holding its final data or trailers. Let them deliver end_stream to the codec before closing
++  // the downstream request half, so the reset cannot discard buffered response data. A reset
++  // before the response producer sends end_stream must propagate immediately, since there is no
++  // complete response for the filters to drain.
++  if (reason == StreamResetReason::RemoteResetNoError && state_.received_encode_end_stream_ &&
++      !state_.encoder_filter_chain_complete_ &&
++      Runtime::runtimeFeatureEnabled(
++          "envoy.reloadable_features.filter_manager_defer_no_error_reset")) {
++    state_.deferred_no_error_reset_ = true;
++    state_.decoder_filter_chain_aborted_ = true;
++    onDeferredNoErrorReset();
++    return;
++  }
++  state_.deferred_no_error_reset_ = false;
++
+   state_.decoder_filter_chain_aborted_ = true;
+   state_.encoder_filter_chain_aborted_ = true;
+   state_.saw_local_reset_ = true;
 ```
 
-**File**: `docs/root/intro/arch_overview/upstream/circuit_breaking.rst` (modified, +2/-5)
+**File**: `source/common/http/filter_manager.h` (modified, +14/-0)
 ```diff
-@@ -35,11 +35,8 @@ configure and code each application independently. Envoy supports various types
- * **Cluster maximum requests**: The maximum number of requests that can be outstanding to all hosts
-   in a cluster at any given time. If this circuit breaker overflows the
-   :ref:`upstream_rq_active_overflow <config_cluster_manager_cluster_stats>` counter for the cluster
--  will increment. By default, the legacy :ref:`upstream_rq_pending_overflow <config_cluster_manager_cluster_stats>`
--  counter is no longer incremented for this path; set the runtime flag
--  ``envoy.reloadable_features.skip_pending_overflow_count_on_active_rq`` to ``false`` to also
--  increment ``upstream_rq_pending_overflow`` on this path, preserving backwards compatibility
--  with existing dashboards and alerts.
-+  will increment. The :ref:`upstream_rq_pending_overflow <config_cluster_manager_cluster_stats>`
-+  counter is not incremented for this path.
- * **Cluster maximum active retries**: The maximum number of retries that can be outstanding to all
-   hosts in a cluster at any given time. In general we recommend using :ref:`retry budgets <envoy_v3_api_field_config.cluster.v3.CircuitBreakers.Thresholds.retry_budget>`; however, if static circuit breaking is preferred it should aggressively circuit break
-   retries. This is so that retries for sporadic failures are allowed, but the overall retry volume cannot
+@@ -1111,6 +1111,10 @@ class FilterManager : public ScopeTrackedObject, Logger::Loggable<Logger::Id::ht
+   }
+ 
+ protected:
++  // Called only when the runtime guard allows a clean reset to be deferred. Upstream managers
++  // release the closed codec stream here while keeping response filters alive to finish encoding.
++  virtual void onDeferredNoErrorReset() {}
++
+   struct State {
+     State() = default;
+     uint32_t filter_call_state_{0};
+@@ -1126,6 +1130,16 @@ class FilterManager : public ScopeTrackedObject, Logger::Loggable<Logger::Id::ht
+     // enabled.
+     bool encoder_filter_chain_complete_{};
+ 
++    // A clean upstream reset waiting for encoder filters to deliver the complete response.
++    bool deferred_no_error_reset_{};
++
++    // Latched when end_stream enters the encoder chain from an upstream response or a locally
++    // generated response sent through the filter chain. Unlike observed_encode_end_stream_,
++    // partial data injection cannot clear this flag in legacy
++    // shared-buffer mode. Once the filter_manager_per_filter_buffer runtime guard and its legacy
++    // path are removed, use observed_encode_end_stream_ instead and remove this latch.
++    bool received_encode_end_stream_{};
++
+     // Set `true` when the filter manager observes end stream on the decoder path (from downstream
+     // client) before iteration of the decoder filter chain begins. This flag is used for setting
+     // end_stream value when resuming decoder filter chain iteration.
 ```
 
-**File**: `source/common/conn_pool/conn_pool_base.cc` (modified, +1/-6)
+**File**: `source/common/router/upstream_request.cc` (modified, +20/-0)
 ```diff
-@@ -78,9 +78,7 @@ ConnPoolImplBase::ConnPoolImplBase(
-       pending_rq_timeout_(host_->cluster().pendingRqTimeout()),
-       upstream_ready_cb_(dispatcher_.createSchedulableCallback([this]() { onUpstreamReady(); })),
-       create_new_connection_load_shed_(overload_manager.getLoadShedPoint(
--          Server::LoadShedPointName::get().ConnectionPoolNewConnection)),
--      skip_pending_overflow_on_active_rq_(Runtime::runtimeFeatureEnabled(
--          "envoy.reloadable_features.skip_pending_overflow_count_on_active_rq")) {
-+          Server::LoadShedPointName::get().ConnectionPoolNewConnection)) {
-   ENVOY_LOG_ONCE_IF(trace, create_new_connection_load_shed_ == nullptr,
-                     "LoadShedPoint envoy.load_shed_points.connection_pool_new_connection is not "
-                     "found. Is it configured?");
-@@ -341,9 +339,6 @@ void ConnPoolImplBase::attachStreamToClient(Envoy::ConnectionPool::ActiveClient&
-     onPoolFailure(client.real_host_description_, absl::string_view(),
-                   ConnectionPool::PoolFailureReason::Overflow, context);
-     traffic_stats.upstream_rq_active_overflow_.inc();
--    if (!skip_pending_overflow_on_active_rq_) {
--      traffic_stats.upstream_rq_pending_overflow_.inc();
+@@ -68,6 +68,26 @@ class UpstreamFilterManager : public Http::FilterManager {
+   const StreamInfo::StreamInfo& streamInfo() const override {
+     return upstream_request_.parent_.callbacks()->streamInfo();
+   }
++  void onDeferredNoErrorReset() override {
++    // The codec can delete its stream before asynchronous response filters finish. Release the
++    // encoder and its watermark subscription now, while notifying the router remains deferred.
++    upstream_request_.clearRequestEncoder();
++
++    // The upstream has finished, so its deadlines must not expire while response filters drain.
++    // Release the timers as well as disabling them: partial response delivery can otherwise
++    // re-arm the per-try idle timer. A late request EOS must not create new per-try timers either.
++    const auto disarm_timer = [](Event::TimerPtr& timer) {
++      if (timer != nullptr) {
++        timer->disableTimer();
++        timer.reset();
++      }
++    };
++    disarm_timer(upstream_request_.per_try_timeout_);
++    disarm_timer(upstream_request_.per_try_idle_timeout_);
++    disarm_timer(upstream_request_.max_stream_duration_timer_);
++    upstream_request_.create_per_try_timeout_on_request_complete_ = false;
++  }
++
+   // Route local replies through the upstream HTTP encoder filter chain and then to the router,
+   // which handles them like an upstream response (retries included, see sentLocalReply()).
+   // Otherwise, local replies are sent via the downstream HTTP filter manager and are not seen by
+```
+
+**File**: `source/common/runtime/runtime_features.cc` (modified, +3/-0)
+```diff
+@@ -118,6 +118,9 @@ RUNTIME_GUARD(envoy_reloadable_features_ext_proc_return_stop_iteration);
+ // removal) with the configured Server::Options::drainStrategy() instead of always forcing
+ // DrainStrategy::Immediate.
+ RUNTIME_GUARD(envoy_reloadable_features_filter_chain_drain_uses_configured_strategy);
++// Defer clean upstream resets until encoder filters have delivered the complete response, so
++// asynchronous filters can drain buffered response data before stream teardown.
++RUNTIME_GUARD(envoy_reloadable_features_filter_manager_defer_no_error_reset);
+ // When a filter drains the current data frame into the filter-manager buffer via
+ // addDecoded/EncodedData() and then returns Continue (e.g. a wasm filter resuming after buffering),
+ // forward that buffered data down the chain instead of the now-empty frame, so the frame is not
+```
+
+**File**: `test/common/http/filter_manager_test.cc` (modified, +199/-10)
+```diff
+@@ -4,6 +4,7 @@
+ #include <memory>
+ #include <optional>
+ #include <string>
++#include <tuple>
+ #include <vector>
+ 
+ #include "envoy/common/optref.h"
+@@ -275,10 +276,11 @@ class FilterManagerTest : public testing::Test {
+   // Builds the chain, sends request headers through the router filter, and sends 200 response
+   // headers with every encoder filter returning Continue except last_filter, which returns
+   // `last_headers_status`, and first_filter, which returns `first_headers_status`.
+-  EncoderTrailerChain setupEncoderTrailerChain(
+-      bool with_middle_filter,
+-      FilterHeadersStatus last_headers_status = FilterHeadersStatus::Continue,
+-      FilterHeadersStatus first_headers_status = FilterHeadersStatus::Continue);
++  EncoderTrailerChain
++  setupEncoderTrailerChain(bool with_middle_filter,
++                           FilterHeadersStatus last_headers_status = FilterHeadersStatus::Continue,
++                           FilterHeadersStatus first_headers_status = FilterHeadersStatus::Continue,
++                           bool request_end_stream = true);
+   void runEncodeDataAddTrailersOnStopIterationNoBufferTest(bool forward_held_trailers);
+ 
+   std::unique_ptr<DownstreamFilterManager> filter_manager_;
+@@ -5038,10 +5040,9 @@ TEST_F(FilterManagerTrailersTest,
+   EXPECT_EQ(0, records_[2].decoded_trailers);
+ }
+ 
+-FilterManagerTest::EncoderTrailerChain
+-FilterManagerTest::setupEncoderTrailerChain(bool with_middle_filter,
+-                                            FilterHeadersStatus last_headers_status,
+-                                            FilterHeadersStatus first_headers_status) {
++FilterManagerTest::EncoderTrailerChain FilterManagerTest::setupEncoderTrailerChain(
++    bool with_middle_filter, FilterHeadersStatus last_headers_status,
++    FilterHeadersStatus first_headers_status, bool request_end_stream) {
+   EncoderTrailerChain chain;
+   if (with_middle_filter) {
+     chain.middle_filter = std::make_shared<NiceMock<MockStreamEncoderFilter>>();
+@@ -5073,9 +5074,9 @@ FilterManagerTest::setupEncoderTrailerChain(bool with_middle_filter,
+ 
+   filter_manager_->createDownstreamFilterChain();
+   filter_manager_->requestHeadersInitialized();
+-  EXPECT_CALL(*chain.router_filter, decodeHeaders(_, true))
++  EXPECT_CALL(*chain.router_filter, decodeHeaders(_, request_end_stream))
+       .WillOnce(Return(FilterHeadersStatus::Continue));
+-  filter_manager_->decodeHeaders(*chain.request_headers, true);
++  filter_manager_->decodeHeaders(*chain.request_headers, request_end_stream);
+ 
+   EXPECT_CALL(*chain.first_filter, encodeHeaders(_, false)).WillOnce(Return(first_headers_status));
+   if (first_headers_status == FilterHeadersStatus::Continue) {
+@@ -5091,6 +5092,194 @@ FilterManagerTest::setupEncoderTrailerChain(bool with_middle_filter,
+   return chain;
+ }
+ 
++class MockDeferredResetFilterManager : public DownstreamFilterManager {
++public:
++  using DownstreamFilterManager::DownstreamFilterManager;
++
++  MOCK_METHOD(void, onDeferredNoErrorReset, (), (override));
++};
++
++class FilterManagerDeferredResetTest : public FilterManagerTest,
++                                       public testing::WithParamInterface<std::tuple<bool, bool>> {
++public:
++  void SetUp() override {
++    runtime_.mergeValues(
++        {{"envoy.reloadable_features.filter_manager_defer_no_error_reset",
++          deferReset() ? "true" : "false"},
++         {"envoy.reloadable_features.filter_manager_per_filter_buffer",
++          std::get<1>(GetParam()) ? "true" : "false"},
++         {"envoy.reloadable_features.ext_proc_inject_data_with_state_update", "true"}});
++    initialize();
++  }
++
++  bool deferReset() const { return std::get<0>(GetParam()); }
++
++  TestScopedRuntime runtime_;
++};
++
++INSTANTIATE_TEST_SUITE_P(RuntimeGuard, FilterManagerDeferredResetTest,
++                         testing::Combine(testing::Bool(), testing::Bool()));
++
++TEST_P(FilterManagerDeferredResetTest, CleanResetWaitsForInjectedResponseData) {
++  ON_CALL(filter_manager_callbacks_, isHalfCloseEnabled()).WillByDefault(Return(true));
++  EncoderTrailerChain chain = setupEncoderTrailerChain(
++      /*with_middle_filter=*/false, FilterHeadersStatus::Continue, FilterHeadersStatus::Continue,
++      /*request_end_stream=*/false);
++  Buffer::OwnedImpl held_data;
++  EXPECT_CALL(*chain.first_filter, encodeData(_, true)).WillOnce([&](Buffer::Instance& data, bool) {
++    held_data.move(data);
++    return FilterDataStatus::StopIterationNoBuffer;
++  });
++  Buffer::OwnedImpl payload("payload");
++  chain.router_filter->callbacks_->encodeData(payload, true);
++
++  // Release a partial chunk before the reset. With the legacy buffer this updates the
++  // stream's observed end_stream flag, but the upstream response has still been fully received.
++  EXPECT_CALL(filter_manager_callbacks_, encodeData(_, false))
++      .WillOnce([](Buffer::Instance& data, bool) {
++        EXPECT_EQ("pay", data.toString());
++        data.drain(data.length());
++      });
++  Buffer::OwnedImpl first_chunk;
++  first_chunk
+```
+
+**File**: `test/common/router/BUILD` (modified, +1/-0)
+```diff
+@@ -574,6 +574,7 @@ envoy_cc_test(
+         "//source/common/network:utility_lib",
+         "//source/common/protobuf",
+         "//source/common/router:router_lib",
++        "//source/common/router:upstream_codec_filter_lib",
+         "//source/common/stream_info:uint32_accessor_lib",
+         "//source/common/upstream:upstream_includes",
+         "//source/common/upstream:upstream_lib",
+```
+
+**File**: `test/common/router/router_test.cc` (modified, +237/-0)
+```diff
+@@ -3,6 +3,7 @@
+ #include <functional>
+ #include <memory>
+ #include <string>
++#include <tuple>
+ #include <utility>
+ #include <vector>
+ 
+@@ -37,6 +38,7 @@
+ #include "source/common/router/context_impl.h"
+ #include "source/common/router/debug_config.h"
+ #include "source/common/router/router.h"
++#include "source/common/router/upstream_codec_filter.h"
+ #include "source/common/stream_info/uint32_accessor_impl.h"
+ #include "source/common/stream_info/utility.h"
+ #include "source/common/tracing/http_tracer_impl.h"
+@@ -10214,6 +10216,241 @@ TEST_F(RouterTest, RemoteResetNoErrorBeforeResponseStarted) {
+   router_->onDestroy();
+ }
+ 
++enum class BufferedResponseEnd { Headers, Data, Trailers };
++
++class RouterDeferredResetTest
++    : public RouterTest,
++      public testing::WithParamInterface<std::tuple<BufferedResponseEnd, bool, bool>> {};
++
++INSTANTIATE_TEST_SUITE_P(ResponseEnd, RouterDeferredResetTest,
++                         testing::Combine(testing::Values(BufferedResponseEnd::Headers,
++                                                          BufferedResponseEnd::Data,
++                                                          BufferedResponseEnd::Trailers),
++                                          testing::Bool(), testing::Bool()));
++
++// Completing the upstream response removes the request and synchronously destroys its filters.
++// Returning from the encoder callback must not deliver the deferred reset and remove it again.
++TEST_P(RouterDeferredResetTest, BufferedUpstreamResponseDoesNotRemoveRequestTwice) {
++  TestScopedRuntime runtime;
++  runtime.mergeValues({{"envoy.reloadable_features.filter_manager_defer_no_error_reset", "true"},
++                       {"envoy.reloadable_features.filter_manager_per_filter_buffer",
++                        std::get<1>(GetParam()) ? "true" : "false"}});
++  const auto response_end = std::get<0>(GetParam());
++  auto filter = std::make_shared<testing::StrictMock<Http::MockStreamEncoderFilter>>();
++  EXPECT_CALL(*filter, setEncoderFilterCallbacks(_));
++  EXPECT_CALL(*filter, encodeComplete());
++  bool filters_destroyed = false;
++  EXPECT_CALL(*filter, onDestroy()).WillOnce([&] { filters_destroyed = true; });
++  EXPECT_CALL(*cm_.thread_local_cluster_.cluster_.info_, createFilterChain(_))
++      .WillOnce([&](Http::FilterChainFactoryCallbacks& callbacks) {
++        callbacks.addStreamEncoderFilter(filter);
++        callbacks.addStreamDecoderFilter(std::make_shared<UpstreamCodecFilter>());
++        return true;
++      });
++
++  NiceMock<Http::MockRequestEncoder> encoder;
++  Http::ResponseDecoder* response_decoder = nullptr;
++  expectNewStreamWithImmediateEncoder(encoder, &response_decoder, Http::Protocol::Http2);
++  EXPECT_CALL(callbacks_, addDownstreamWatermarkCallbacks(_));
++  bool watermark_callbacks_removed = false;
++  EXPECT_CALL(callbacks_, removeDownstreamWatermarkCallbacks(_)).WillOnce([&] {
++    watermark_callbacks_removed = true;
++  });
++  EXPECT_CALL(callbacks_, resetStream(_, _)).Times(0);
++  EXPECT_CALL(cm_.thread_local_cluster_.conn_pool_.host_->outlier_detector_,
++              putResult(Upstream::Outlier::Result::LocalOriginConnectSuccess,
++                        std::optional<uint64_t>(std::nullopt)));
++  Http::TestRequestHeaderMapImpl headers;
++  HttpTestUtility::addDefaultHeaders(headers);
++  router_->decodeHeaders(headers, std::get<2>(GetParam()));
++  ASSERT_EQ(1, router_->upstreamRequests().size());
++  auto* upstream_request = router_->upstreamRequests().front().get();
++  EXPECT_CALL(callbacks_.dispatcher_, deferredDelete_(upstream_request));
++  // Queue a read disable before headers reach the router, including when headers themselves
++  // are held until after the codec reset.
++  upstream_request->readDisableOrDefer(true);
++
++  bool response_complete = false;
++  EXPECT_CALL(cm_.thread_local_cluster_.conn_pool_.host_->outlier_detector_,
++              putResult(_, std::optional<uint64_t>(200)));
++  if (response_end == BufferedResponseEnd::Headers) {
++    EXPECT_CALL(*filter, encodeHeaders(_, true))
++        .WillOnce(Return(Http::FilterHeadersStatus::StopIteration));
++    EXPECT_CALL(callbacks_, encodeHeaders_(_, true)).WillOnce([&] { response_complete = true; });
++  } else {
++    EXPECT_CALL(*filter, encodeHeaders(_, false))
++        .WillOnce(Return(Http::FilterHeadersStatus::Continue));
++    EXPECT_CALL(callbacks_, encodeHeaders_(_, false));
++  }
++  response_decoder->decodeHeaders(std::make_unique<Http::TestResponseHeaderMapImpl>(
++                                      Http::TestResponseHeaderMapImpl{{":status", "200"}}),
++                                  response_end == BufferedResponseEnd::Headers);
++
++  if (response_end == BufferedResponseEnd::Data) {
++    EXPECT_CALL(*filter, encodeData(_, true))
++        .WillOnce(Return(Http::FilterDataStatus::StopIterationAndBuffer));
++    EXPECT_CALL(callbacks_, encodeData(BufferString("buffered response"), true)).WillOnce([&] {
++      response_complete = true;
++    });
++    Buffer::OwnedImpl data("buffered resp
+```
+
+---
+
+### Incident Patch 2: `482f83ad` (2026-12-29)
+**Commit Message**: dynamic_modules: take a shared reference in every Rust SDK listener filter hook (#50467)
+
+## Description
+
+Fixes #50465.
+
+Envoy answers `EnvoyListenerFilter::max_read_bytes` with the module's
+own `max_read_bytes` hook on
+the same filter, so a hook which asks Envoy for the read limit runs
+another hook of the filter it is
+already in. The Rust SDK handed each hook a `&mut self` and each FFI
+entry point built a fresh `&mut`
+from the raw filter pointer, so the nested hook held a second mutable
+reference while the first was
+live, which is undefined behaviour. A filter containing no `unsafe`
+which sets a field, asks Envoy
+for the limit and reads the field back reads the stale value built
+`--release` with the pinned rustc
+1.97.1, and Miri reports undefined behaviour under both Stacked Borrows
+and Tree Borrows.
+
+This does for `ListenerFilter` what #49804 did for `TransportSocket` and
+#50172 for `NetworkFilter`.
+
+- `ListenerFilter::on_accept`, `on_data`, `max_read_bytes`, `on_close`,
+`on_http_callout_done` and
+  `on_scheduled` take `&self`
+- The six listener FFI trampolines build a shared reference to the
+filter rather than a mutable one
+- `CatchUnwind`'s listener hooks reject the connection 
+
+**File**: `changelogs/current/behavior_changes/dynamic_modules__rust-sdk-listener-filter-reentrant-hooks.rst` (added, +10/-0)
+```diff
+@@ -0,0 +1,10 @@
++Changed the Rust SDK of the dynamic modules listener filter to take a shared reference in every
++hook. Envoy answers ``EnvoyListenerFilter::max_read_bytes`` with the module's own
++``ListenerFilter::max_read_bytes`` hook on the same filter, so a hook that asks Envoy for the limit
++runs another hook of the filter it is already in, but the SDK handed each hook a ``&mut self``, so
++the nested hook made a second mutable reference to the same module filter while the first was live,
++which is undefined behavior. ``ListenerFilter::on_accept``, ``on_data``, ``max_read_bytes``,
++``on_close``, ``on_http_callout_done`` and ``on_scheduled`` now take ``&self``. This breaks the
++source of a module that implements the trait. It changes those signatures and keeps the state that
++its hooks change in a ``Cell`` or a ``RefCell``, and it holds no borrow of that state across a call
++that can run a hook, since a nested hook that finds the state borrowed panics.
+```
+
+**File**: `changelogs/current/bug_fixes/dynamic_modules__listener-close-socket-twice.rst` (added, +3/-0)
+```diff
+@@ -0,0 +1,3 @@
++Fixed the dynamic modules listener filter ``close_socket`` callback closing a socket that was
++already closed, which failed an assertion in debug builds. The callback now does nothing when the
++socket is closed, so the termination details of the first close are kept.
+```
+
+**File**: `changelogs/current/bug_fixes/dynamic_modules__rust-listener-nested-panic.rst` (added, +6/-0)
+```diff
+@@ -0,0 +1,6 @@
++Fixed the Rust SDK ``CatchUnwind`` listener filter wrapper leaving a connection accepted, or open
++until the listener filter timeout, after some panics. A panic in ``max_read_bytes`` answered from
++inside ``on_accept``, ``on_data``, ``on_http_callout_done`` or ``on_scheduled`` now fails that hook
++too, even if it returns normally, and a panic in ``max_read_bytes`` outside of them schedules the
++close. The wrapper now also ends the listener filter chain when it closes the socket, so a panic in
++``on_http_callout_done`` or ``on_scheduled`` no longer leaves the connection to the timeout.
+```
+
+**File**: `source/extensions/dynamic_modules/sdk/rust/src/catch_unwind.rs` (modified, +84/-94)
+```diff
+@@ -36,6 +36,16 @@
+ /// close too, and Envoy drops scheduled events after the filter is destroyed. As with HTTP, the
+ /// wrapper must receive its own `on_scheduled` calls.
+ ///
++/// Listener filter `on_accept`, `on_data`, `on_http_callout_done` and `on_scheduled` close the
++/// socket and end the listener filter chain if they panic or if a nested hook poisons the wrapper
++/// while they run, which is what a panic in `max_read_bytes` answered from inside one of them does.
++/// `on_accept` and `on_data` also return `StopIteration`. A successful continue from the other two
++/// takes effect at once, before the wrapper can fail the hook, so the connection then goes on to
++/// the rest of the chain. A panic in `max_read_bytes` returns a limit of zero and schedules the
++/// close, since Envoy can ask for the limit outside any other hook and may call no other hook of a
++/// filter that asks for no data. A hook that closes the socket takes over the pending close, and
++/// `on_close` cancels it. As with HTTP, the wrapper must receive its own `on_scheduled` calls.
++///
+ /// The filter is borrowed in place for each callback rather than moved out, so synchronous
+ /// re-entrancy (Envoy calling back into the same wrapper while a callback is still on the stack,
+ /// e.g. `on_stream_complete` fired inline while completing a response from `on_scheduled`) sees a
+@@ -60,7 +70,7 @@
+ /// ```
+ pub struct CatchUnwind<F> {
+   filter: F,
+-  // Cell so the `&self` HTTP and network hooks can still mark the wrapper poisoned.
++  // Cell so the hooks, which all take `&self`, can still mark the wrapper poisoned.
+   poisoned: std::cell::Cell<bool>,
+   // Set when a panic scheduled a stream reset that the next `on_scheduled` carries out.
+   reset_scheduled: std::cell::Cell<bool>,
+@@ -71,6 +81,11 @@ pub struct CatchUnwind<F> {
+   network_close_scheduled: std::cell::Cell<bool>,
+   // Set before requesting a close (which can re-enter hooks), or on a connection-close event.
+   network_close_started: std::cell::Cell<bool>,
++  // Set when a panic in the listener `max_read_bytes` scheduled a close that the next
++  // `on_scheduled` carries out.
++  listener_close_scheduled: std::cell::Cell<bool>,
++  // Set once the wrapper closed the listener socket, or Envoy is closing it.
++  listener_close_started: std::cell::Cell<bool>,
+ }
+ 
+ enum CatchError {
+@@ -87,40 +102,13 @@ impl<F> CatchUnwind<F> {
+       stream_reset: std::cell::Cell::new(false),
+       network_close_scheduled: std::cell::Cell::new(false),
+       network_close_started: std::cell::Cell::new(false),
++      listener_close_scheduled: std::cell::Cell::new(false),
++      listener_close_started: std::cell::Cell::new(false),
+     }
+   }
+ 
+-  /// Run `f` on the inner filter, catching any panic.
+-  ///
+-  /// If the filter was already poisoned by a prior panic, fails closed immediately (returns
+-  /// `Err(())`) rather than calling into the inconsistent filter.
+-  ///
+-  /// `&mut self` variant for the listener hooks. HTTP hooks use [`catch_ref`](Self::catch_ref)
+-  /// and [`catch_or_skip_ref`](Self::catch_or_skip_ref). Network hooks that close the connection
+-  /// use [`catch_network`](Self::catch_network); their notification and cleanup hooks use
+-  /// [`catch_or_skip_ref`](Self::catch_or_skip_ref).
+-  fn catch<R>(&mut self, name: &str, f: impl FnOnce(&mut F) -> R) -> Result<R, ()> {
+-    if self.poisoned.get() {
+-      return Err(());
 -    }
+-    // AssertUnwindSafe is sound here: if `f` panics, `poisoned` is set so no later callback ever
+-    // observes the potentially inconsistent filter. The filter is dropped only when the wrapper is.
+-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| f(&mut self.filter))) {
+-      Ok(val) => Ok(val),
+-      Err(panic) => {
+-        crate::envoy_log_error!(
+-          "{}: caught panic: {}",
+-          name,
+-          crate::panic_payload_to_string(panic)
+-        );
+-        self.poisoned.set(true);
+-        Err(())
+-      },
+-    }
+-  }
+-
+-  /// `&self` counterpart to [`catch`](Self::catch), used by the request and response headers, body
+-  /// and trailers hooks, each of which applies its fail-closed action on `Err`.
++  /// Runs `f` on the inner filter, catching any panic, for the request and response headers,
++  /// body and trailers hooks, each of which applies its fail-closed action on `Err`.
+   ///
+   /// A call that returns normally after a nested hook of the same wrapper reset the stream or
+   /// scheduled a reset fails closed too, so the status hook ends the stream itself rather than
+@@ -153,8 +141,8 @@ impl<F> CatchUnwind<F> {
+     result
+   }
+ 
+-  /// `&self` counterpart to [`catch_or_skip`](Self::catch_or_skip), used by HTTP hooks and network
+-  /// notification and cleanup hooks.
++  /// Runs `f` on the inner filter, reporting skip and panic separately, for the asynchronous,
++  /// event and cleanup hooks that Envoy may still call after a prior fail-closed.
+   fn catch_or_skip_ref<R>(&self, name: &str, f: impl FnOnce(&F
+```
+
+**File**: `source/extensions/dynamic_modules/sdk/rust/src/lib_test.rs` (modified, +286/-7)
+```diff
+@@ -1568,27 +1568,27 @@ fn test_envoy_dynamic_module_on_listener_filter_callbacks() {
+   struct TestListenerFilter;
+   impl<ELF: EnvoyListenerFilter> ListenerFilter<ELF> for TestListenerFilter {
+     fn on_accept(
+-      &mut self,
++      &self,
+       _envoy_filter: &mut ELF,
+     ) -> abi::envoy_dynamic_module_type_on_listener_filter_status {
+       ON_ACCEPT_CALLED.store(true, std::sync::atomic::Ordering::SeqCst);
+       abi::envoy_dynamic_module_type_on_listener_filter_status::Continue
+     }
+ 
+     fn on_data(
+-      &mut self,
++      &self,
+       _envoy_filter: &mut ELF,
+       _data_length: usize,
+     ) -> abi::envoy_dynamic_module_type_on_listener_filter_status {
+       ON_DATA_CALLED.store(true, std::sync::atomic::Ordering::SeqCst);
+       abi::envoy_dynamic_module_type_on_listener_filter_status::Continue
+     }
+ 
+-    fn max_read_bytes(&mut self, _envoy_filter: &mut ELF) -> usize {
++    fn max_read_bytes(&self, _envoy_filter: &mut ELF) -> usize {
+       128
+     }
+ 
+-    fn on_close(&mut self, _envoy_filter: &mut ELF) {
++    fn on_close(&self, _envoy_filter: &mut ELF) {
+       ON_CLOSE_CALLED.store(true, std::sync::atomic::Ordering::SeqCst);
+     }
+   }
+@@ -1621,6 +1621,73 @@ fn test_envoy_dynamic_module_on_listener_filter_callbacks() {
+   assert!(ON_CLOSE_CALLED.load(std::sync::atomic::Ordering::SeqCst));
+ }
+ 
++// Envoy answers `EnvoyListenerFilter::max_read_bytes` with the module's own `max_read_bytes` hook
++// on the same filter, so a hook that asks Envoy for the limit runs another hook of the filter it is
++// already in. The hooks take a shared reference, so the nested hook does not make a second mutable
++// reference to the filter, and the outer hook reads what the nested one wrote. Run under Miri this
++// test also checks that no hook aliases another's reference to the filter.
++#[test]
++fn test_listener_reentrant_max_read_bytes_is_observed_by_the_outer_hook() {
++  thread_local! {
++    static FILTER_PTR: std::cell::Cell<abi::envoy_dynamic_module_type_listener_filter_module_ptr> =
++      const { std::cell::Cell::new(std::ptr::null()) };
++    static OUTER_SAW: std::cell::Cell<usize> = const { std::cell::Cell::new(usize::MAX) };
++  }
++
++  struct ReentrantFilter {
++    limit: std::cell::Cell<usize>,
++  }
++  impl<ELF: EnvoyListenerFilter> ListenerFilter<ELF> for ReentrantFilter {
++    fn on_data(
++      &self,
++      _envoy_filter: &mut ELF,
++      _data_length: usize,
++    ) -> abi::envoy_dynamic_module_type_on_listener_filter_status {
++      self.limit.set(0);
++      // Re-enter through the FFI trampoline, as Envoy does for `max_read_bytes`.
++      let from_envoy = envoy_dynamic_module_on_listener_filter_get_max_read_bytes(
++        std::ptr::null_mut(),
++        FILTER_PTR.with(std::cell::Cell::get),
++      );
++      assert_eq!(from_envoy, 1);
++      OUTER_SAW.set(self.limit.get());
++      abi::envoy_dynamic_module_type_on_listener_filter_status::Continue
++    }
++
++    fn max_read_bytes(&self, _envoy_filter: &mut ELF) -> usize {
++      self.limit.set(self.limit.get() + 1);
++      self.limit.get()
++    }
++  }
++
++  struct ReentrantFilterConfig;
++  impl<ELF: EnvoyListenerFilter> ListenerFilterConfig<ELF> for ReentrantFilterConfig {
++    fn new_listener_filter(&self, _envoy: &mut ELF) -> Box<dyn ListenerFilter<ELF>> {
++      Box::new(ReentrantFilter {
++        limit: std::cell::Cell::new(usize::MAX),
++      })
++    }
++  }
++
++  let mut filter_config = ReentrantFilterConfig;
++  let filter = listener::envoy_dynamic_module_on_listener_filter_new_impl(
++    &mut EnvoyListenerFilterImpl {
++      raw: std::ptr::null_mut(),
++    },
++    &mut filter_config,
++  );
++  FILTER_PTR.set(filter);
++
++  assert_eq!(
++    envoy_dynamic_module_on_listener_filter_on_data(std::ptr::null_mut(), filter, 4),
++    abi::envoy_dynamic_module_type_on_listener_filter_status::Continue
++  );
++  envoy_dynamic_module_on_listener_filter_destroy(filter);
++
++  // The nested hook's write, not the zero the outer hook stored before the call.
++  assert_eq!(OUTER_SAW.with(std::cell::Cell::get), 1);
++}
++
+ // =============================================================================
+ // Listener Filter Metrics FFI stubs for testing.
+ // =============================================================================
+@@ -8353,6 +8420,13 @@ pub extern "C" fn envoy_dynamic_module_callback_listener_filter_close_socket(
+   LISTENER_CLOSE_SOCKET_CALLED.set(true);
+ }
+ 
++#[no_mangle]
++pub extern "C" fn envoy_dynamic_module_callback_listener_filter_continue_filter_chain(
++  _filter_envoy_ptr: abi::envoy_dynamic_module_type_listener_filter_envoy_ptr,
++  _success: bool,
++) {
++}
++
+ #[test]
+ fn test_catch_unwind_http_filter_panic() {
+   struct PanicFilter;
+@@ -8413,7 +8487,7 @@ fn test_catch_unwind_listener_filter_panic() {
+   struct PanicFilter;
+   impl<ELF: EnvoyListenerFilter> ListenerFilter<ELF> for PanicFilter {
+     fn on_accept(
+-      &mut self,
++      &self,
+       _envoy_filter: &mut ELF,
+     ) -> abi::envoy_dynamic_module_type_on_listener_fi
+```
+
+**File**: `source/extensions/dynamic_modules/sdk/rust/src/listener.rs` (modified, +46/-20)
+```diff
+@@ -119,13 +119,27 @@ pub trait ListenerFilterConfig<ELF: EnvoyListenerFilter>: Sync {
+ ///
+ /// All the event hooks are called on the same thread as the one that the [`ListenerFilter`] is
+ /// created via the [`ListenerFilterConfig::new_listener_filter`] method.
++///
++/// Every hook takes a shared reference, because Envoy can run a hook of the same filter while an
++/// earlier hook is still running. [`EnvoyListenerFilter::max_read_bytes`] is answered by
++/// [`ListenerFilter::max_read_bytes`] on the same filter, so a hook that asks Envoy for the limit
++/// reaches the module's own hook from inside the calling hook. A module keeps the state that its
++/// hooks change in a [`Cell`](std::cell::Cell) or a [`RefCell`](std::cell::RefCell), and holds no
++/// borrow of that state across a call that can re-enter the filter, so a nested hook does not find
++/// it borrowed. A conflicting `RefCell` borrow panics. The default FFI trampolines log panics and
++/// return `StopIteration` for status hooks; they do not close the socket. The opt-in
++/// [`CatchUnwind`](crate::CatchUnwind) wrapper also poisons the filter and closes the socket for
++/// panics during [`ListenerFilter::on_accept`], [`ListenerFilter::on_data`],
++/// [`ListenerFilter::on_http_callout_done`] and [`ListenerFilter::on_scheduled`], including panics
++/// caught by a nested hook while any of these callbacks runs. It schedules the close for a panic in
++/// [`ListenerFilter::max_read_bytes`] outside of them.
+ pub trait ListenerFilter<ELF: EnvoyListenerFilter> {
+   /// This is called when a new connection is accepted on the listener.
+   ///
+   /// This must return [`abi::envoy_dynamic_module_type_on_listener_filter_status`] to
+   /// indicate the status of the connection acceptance processing.
+   fn on_accept(
+-    &mut self,
++    &self,
+     _envoy_filter: &mut ELF,
+   ) -> abi::envoy_dynamic_module_type_on_listener_filter_status {
+     abi::envoy_dynamic_module_type_on_listener_filter_status::Continue
+@@ -138,7 +152,7 @@ pub trait ListenerFilter<ELF: EnvoyListenerFilter> {
+   /// This must return [`abi::envoy_dynamic_module_type_on_listener_filter_status`] to
+   /// indicate the status of the data processing.
+   fn on_data(
+-    &mut self,
++    &self,
+     _envoy_filter: &mut ELF,
+     _data_length: usize,
+   ) -> abi::envoy_dynamic_module_type_on_listener_filter_status {
+@@ -150,12 +164,12 @@ pub trait ListenerFilter<ELF: EnvoyListenerFilter> {
+   /// [`ListenerFilter::on_data`] will not be called.
+   ///
+   /// This is called frequently and should be a fast operation.
+-  fn max_read_bytes(&mut self, _envoy_filter: &mut ELF) -> usize {
++  fn max_read_bytes(&self, _envoy_filter: &mut ELF) -> usize {
+     0
+   }
+ 
+   /// This is called when the listener filter is destroyed for each accepted connection.
+-  fn on_close(&mut self, _envoy_filter: &mut ELF) {}
++  fn on_close(&self, _envoy_filter: &mut ELF) {}
+ 
+   /// This is called when the HTTP callout response is received initiated by a listener filter.
+   /// Envoy reports a failure of a callout in flight from a later callback on the same thread.
+@@ -166,7 +180,7 @@ pub trait ListenerFilter<ELF: EnvoyListenerFilter> {
+   /// * `response_headers` is a list of key-value pairs of the response headers. This is optional.
+   /// * `response_body` is the response body. This is optional.
+   fn on_http_callout_done(
+-    &mut self,
++    &self,
+     _envoy_filter: &mut ELF,
+     _callout_id: u64,
+     _result: abi::envoy_dynamic_module_type_http_callout_result,
+@@ -183,7 +197,7 @@ pub trait ListenerFilter<ELF: EnvoyListenerFilter> {
+   ///   [`EnvoyListenerFilterScheduler::commit`] to distinguish multiple scheduled events.
+   ///
+   /// See [`EnvoyListenerFilter::new_scheduler`] for more details on how to use this.
+-  fn on_scheduled(&mut self, _envoy_filter: &mut ELF, _event_id: u64) {}
++  fn on_scheduled(&self, _envoy_filter: &mut ELF, _event_id: u64) {}
+ }
+ 
+ /// The trait that represents the Envoy listener filter.
+@@ -502,7 +516,7 @@ pub trait EnvoyListenerFilter {
+   /// struct TestFilter;
+   /// impl<ELF: EnvoyListenerFilter> ListenerFilter<ELF> for TestFilter {
+   ///   fn on_accept(
+-  ///     &mut self,
++  ///     &self,
+   ///     envoy_filter: &mut ELF,
+   ///   ) -> abi::envoy_dynamic_module_type_on_listener_filter_status {
+   ///     let scheduler = envoy_filter.new_scheduler();
+@@ -515,7 +529,7 @@ pub trait EnvoyListenerFilter {
+   ///     abi::envoy_dynamic_module_type_on_listener_filter_status::StopIteration
+   ///   }
+   ///
+-  ///   fn on_scheduled(&mut self, _envoy_filter: &mut ELF, event_id: u64) {
++  ///   fn on_scheduled(&self, _envoy_filter: &mut ELF, event_id: u64) {
+   ///     // Handle the scheduled event.
+   ///     assert_eq!(event_id, 123);
+   ///   }
+@@ -1773,8 +1787,10 @@ ffi_export! {
+     envoy_ptr: abi::envoy_dynamic_module_type_listener_filter_envoy_ptr,
+     filter_ptr: abi::envoy_dynamic_module_type_listener_filter_module_ptr,
+   ) -> abi::envoy_dynamic_module_type_on_listener_fil
+```
+
+**File**: `source/extensions/filters/listener/dynamic_modules/abi_impl.cc` (modified, +8/-1)
+```diff
+@@ -655,11 +655,18 @@ void envoy_dynamic_module_callback_listener_filter_close_socket(
+   if (callbacks == nullptr) {
      return;
    }
-   ENVOY_CONN_LOG(debug, "creating stream", client);
-```
-
-**File**: `source/common/conn_pool/conn_pool_base.h` (modified, +0/-3)
-```diff
-@@ -443,9 +443,6 @@ class ConnPoolImplBase : protected Logger::Loggable<Logger::Id::pool> {
-   Event::SchedulableCallbackPtr upstream_ready_cb_;
-   Common::DebugRecursionChecker recursion_checker_;
-   Server::LoadShedPoint* create_new_connection_load_shed_{nullptr};
--
--protected:
--  bool skip_pending_overflow_on_active_rq_;
- };
- 
- } // namespace ConnectionPool
-```
-
-**File**: `source/common/runtime/runtime_features.cc` (modified, +0/-1)
-```diff
-@@ -283,7 +283,6 @@ RUNTIME_GUARD(envoy_reloadable_features_sanitize_upstream_stream_duration_header
- RUNTIME_GUARD(envoy_reloadable_features_scope_upstream_tls_session_cache_by_sni);
- RUNTIME_GUARD(envoy_reloadable_features_shadow_policy_inherit_dynamic_metadata);
- RUNTIME_GUARD(envoy_reloadable_features_skip_partition_original_dst_hosts);
--RUNTIME_GUARD(envoy_reloadable_features_skip_pending_overflow_count_on_active_rq);
- RUNTIME_GUARD(envoy_reloadable_features_spiffe_validator_disable_resumption_for_dynamic_trust);
- RUNTIME_GUARD(envoy_reloadable_features_spiffe_validator_reject_empty_trust_bundle);
- RUNTIME_GUARD(envoy_reloadable_features_spiffe_validator_use_upstream_subject_alt_names);
-```
-
-**File**: `test/common/conn_pool/conn_pool_base_test.cc` (modified, +1/-24)
-```diff
-@@ -188,7 +188,6 @@ class TestConnPoolImplBase : public ConnPoolImplBase {
-               (const Upstream::HostDescriptionConstSharedPtr& n, absl::string_view,
-                ConnectionPool::PoolFailureReason, AttachContext&));
-   MOCK_METHOD(void, onPoolReady, (ActiveClient&, AttachContext&));
--  void setSkipPendingOverflowForTest(bool value) { skip_pending_overflow_on_active_rq_ = value; }
- };
- 
- class ConnPoolImplBaseTest : public testing::Test {
-@@ -1138,8 +1137,7 @@ TEST_F(ConnPoolImplDispatcherBaseTest, PoolDrainsWithEarlyDataStreams) {
- }
- 
- // Test that when max_active_requests circuit breaker fires in attachStreamToClient(),
--// upstream_rq_active_overflow is incremented and upstream_rq_pending_overflow is not
--// (runtime flag enabled by default).
-+// upstream_rq_active_overflow is incremented and upstream_rq_pending_overflow is not.
- TEST_F(ConnPoolImplDispatcherBaseTest, MaxActiveRequestsOverflow) {
-   // Allow 2 concurrent streams per connection so the client stays Ready after the first stream,
-   // and cap active requests at 1 so the second newStreamImpl() overflows the circuit breaker.
-@@ -1159,27 +1157,6 @@ TEST_F(ConnPoolImplDispatcherBaseTest, MaxActiveRequestsOverflow) {
-   closeStreamAndDrainClient();
- }
- 
--// Test legacy behavior: when the runtime flag is disabled, both upstream_rq_active_overflow
--// and upstream_rq_pending_overflow are incremented for the max_active_requests path.
--TEST_F(ConnPoolImplDispatcherBaseTest, MaxActiveRequestsOverflowLegacy) {
--  // Simulate the legacy behavior where skip_pending_overflow_count_on_active_rq is false.
--  // We set the cached flag directly since the pool is constructed before the test body runs.
--  pool_.setSkipPendingOverflowForTest(false);
--
--  concurrent_streams_ = 2;
--  cluster_->resetResourceManager(1024, 1024, 1, 1, 1);
--
--  newActiveClientAndStream(ActiveClient::State::Ready);
--
--  EXPECT_CALL(pool_, onPoolFailure(_, _, ConnectionPool::PoolFailureReason::Overflow, _));
--  pool_.newStreamImpl(context_, /*can_send_early_data=*/false);
--
--  EXPECT_EQ(1U, cluster_->traffic_stats_->upstream_rq_active_overflow_.value());
--  EXPECT_EQ(1U, cluster_->traffic_stats_->upstream_rq_pending_overflow_.value());
--
--  closeStreamAndDrainClient();
--}
--
- // A queue policy factory for the adaptive LIFO queue, so that a test drives its real ordering.
- class AdaptiveLifoQueueTestFactory
-     : public Extensions::QueuePolicy::QueuePolicyFactory<PendingStream> {
-```
-
----
-
-### Incident Patch 2: `bae91c52` (2026-12-28)
-**Commit Message**: deps: Update QUICHE to 27c170c (#50417)
-
-Update QUICHE from 0702d55 to 27c170c
-https://github.com/google/quiche/compare/0702d55..27c170c
-
-Registry:
-https://github.com/envoyproxy/bazel-registry/commit/13306028657a65552b19d81bbb4d57beaf2b249d
-
-```
-$ git log 0702d55..27c170c --date=short --no-merges --format="%ad %an %s"
-
-2026-12-15 QUICHE team Add SessionCache::GetStats for occupancy and memory telemetry.
-2026-12-15 QUICHE team Fix flaky resumption and AddressToken tests in QUIC end_to_end_test.
-2026-12-15 reubent Fix oghttp2_adapter_benchmark and add multi-stream benchmarks
-2026-12-15 ripere Add a class that merges TCP segments for a TUN device.
-2026-12-15 birenroy Deprecates --gfe2_reloadable_flag_hpack_huffman_encoder_64bit_accumulator.
-2026-12-15 reubent Wrap OgHttp2Session::stream_map_ in a StreamStateMap helper
-2026-12-16 reubent Avoid downcasting BlockHeader sentinel to Block* in StableBlockList::InsertToEnd
-2026-12-16 apaseltiner Remove deprecated structured_headers Dictionary vector constructor.
-2026-12-16 birenroy Masks unconsumed trailing bits in `HuffmanBitBuffer::AppendBytes`.
-2026-12-16 ianswett Pack QuicTransmissionInfo into 56 bytes and enable move construction.
-2026-
-
-**File**: `.bazelrc` (modified, +1/-1)
-```diff
-@@ -26,7 +26,7 @@ common --noincompatible_disallow_ctx_resolve_tools
- common --legacy_external_runfiles
- 
- common --registry=https://bcr.bazel.build/
--common --registry=https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b
-+common --registry=https://raw.githubusercontent.com/envoyproxy/bazel-registry/2f43a5d2588aeff9b5bd612082ca2e958ae22097
- # common --registry=file:///bazel-registry
- # this can be useful for dev
- # common --lockfile_mode=off
-```
-
-**File**: `MODULE.bazel` (modified, +1/-1)
-```diff
-@@ -78,7 +78,7 @@ bazel_dep(name = "proxy-wasm-rust-sdk", version = "0.2.7")
- bazel_dep(name = "qat-zstd", version = "1.0.0.envoy")
- bazel_dep(name = "qatlib", version = "26.02.0.envoy")
- bazel_dep(name = "qatzip", version = "2.0.0.envoy")
--bazel_dep(name = "quiche", version = "0.0.0-261214-0702d55.envoy")
-+bazel_dep(name = "quiche", version = "0.0.0-261223-27c170c.envoy")
- bazel_dep(name = "ragel", version = "7.0.4-211228-d4577c9.envoy")
- bazel_dep(name = "re2", version = "2025-11-05.bcr.1")
- bazel_dep(name = "rules_apple", version = "5.5.0")
-```
-
-**File**: `MODULE.bazel.lock` (modified, +141/-141)
-```diff
-@@ -469,7 +469,7 @@
-     "https://bcr.bazel.build/modules/qat-zstd/1.0.0.envoy/MODULE.bazel": "not found",
-     "https://bcr.bazel.build/modules/qatlib/26.02.0.envoy/MODULE.bazel": "not found",
-     "https://bcr.bazel.build/modules/qatzip/2.0.0.envoy/MODULE.bazel": "not found",
--    "https://bcr.bazel.build/modules/quiche/0.0.0-261214-0702d55.envoy/MODULE.bazel": "not found",
-+    "https://bcr.bazel.build/modules/quiche/0.0.0-261223-27c170c.envoy/MODULE.bazel": "not found",
-     "https://bcr.bazel.build/modules/ragel/7.0.4-211228-d4577c9.envoy/MODULE.bazel": "not found",
-     "https://bcr.bazel.build/modules/rapidjson/1.1.0.bcr.20241007/MODULE.bazel": "82fbcb2e42f9e0040e76ccc74c06c3e46dfd33c64ca359293f8b84df0e6dff4c",
-     "https://bcr.bazel.build/modules/rapidjson/1.1.0.bcr.20241007/source.json": "5c42389ad0e21fc06b95ad7c0b730008271624a2fa3292e0eab5f30e15adeee3",
-@@ -795,146 +795,146 @@
-     "https://bcr.bazel.build/modules/zstd/1.5.7/MODULE.bazel": "f5780cdbd6f4c5bb985a20f839844316fe48fb5e463056f372dbc37cfabdf450",
-     "https://bcr.bazel.build/modules/zstd/1.6.0/MODULE.bazel": "2fc095b3db71630595f40dd58d0ed3a6cb7a14476bd6676994892531e02f5d55",
-     "https://bcr.bazel.build/modules/zstd/1.6.0/source.json": "7f96366fc0efb728ca21223776e58f3e2958d6bee5bfe2168da68bd394710ac9",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/bazel_registry.json": "51bd3a0b193753e419c5d3db38e92fbcb9f7f97fd992ef2e24a0addd7274b37a",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/aws-c-auth-testdata/0.10.4.envoy/MODULE.bazel": "ed40f4181373fb0e277d5511db521f5a77f5558141b5697499a9b22fa1dc96c4",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/aws-c-auth-testdata/0.10.4.envoy/source.json": "20b0d19dc5c1e83f57c1cbc7e54ab0131291cc2220b374b0d222e44a6a0d914e",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/bazel-compdb/0.0.0-20220906-4086479.envoy.1/MODULE.bazel": "0e1c910a92138c676bb6d800afe89bfc1d0ee52e28ab7269132079c6a0b2c9b1",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/bazel-compdb/0.0.0-20220906-4086479.envoy.1/source.json": "bce05c68d40741e7d3ef41318b27720bf43dafcf02e0491e3d1c9ed570637f78",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/boost.headers/1.89.0.envoy.1/MODULE.bazel": "7e88398e1054b6d98f8a1c3388537a5dc150290d3f4eb2c0078730dbeda3c791",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/boost.headers/1.89.0.envoy.1/source.json": "0d0c44b9f99dd15d4607e9346ed4e3804daf7eafbc423f75061bc334752aa55c",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/boost.headers/1.89.0.envoy/MODULE.bazel": "c7205963786fdbe14f5a384ff5a3a04da66ed0cecfee3d3cedecf5be173dcb66",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/boringssl-fips/0.20261208.0.envoy/MODULE.bazel": "96b69682625e8bf6129e2b55f94f4dfe4010d9c39e88892a868e0a68d580bae4",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/boringssl-fips/0.20261208.0.envoy/source.json": "e31b5fe5eafd8bf03a2b8bf84d25609a29f3aed76434199191f74f9b7326fc54",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/boringssl-source/0.20261208.0.envoy/MODULE.bazel": "e604619318d952fad01819484e138d4f5474827961d6d569bc0cee1a18abf9b8",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/boringssl-source/0.20261208.0.envoy/source.json": "2716fbd8efa446dc2ec50be1b17d340f489dd3e2622a2c7610e0877ca30bda27",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/brotli/1.2.0-260930-42a2ed4.envoy/MODULE.bazel": "dce5f9c0643e0551aaeb0341ed90b994337ae3fbf232b584f2aaeae79ae47800",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/brotli/1.2.0-260930-42a2ed4.envoy/source.json": "c699301760293b6ffa07f1117aa1c1763683aeef33f1e10a061e1db342873860",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/cel-cpp/0.16.1.envoy/MODULE.bazel": "f835ee95427829db17d60fe1349839a759478fe89bb03c3869f39b5d6e56491d",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/cel-cpp/0.16.1.envoy/source.json": "decb295094395a4ef83e0562a82c58487d580e1a89e86cfa575c5705471dbac7",
--    "https://raw.githubusercontent.com/envoyproxy/baze
-```
-
-**File**: `api/.bazelrc` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- 
- common --registry=https://bcr.bazel.build/
--common --registry=https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b
-+common --registry=https://raw.githubusercontent.com/envoyproxy/bazel-registry/2f43a5d2588aeff9b5bd612082ca2e958ae22097
- 
- # Build settings
- build --incompatible_strict_action_env
-```
-
-**File**: `api/MODULE.bazel.lock` (modified, +19/-19)
-```diff
-@@ -536,25 +536,25 @@
-     "https://bcr.bazel.build/modules/zlib/1.3/MODULE.bazel": "6a9c02f19a24dcedb05572b2381446e27c272cd383aed11d41d99da9e3167a72",
-     "https://bcr.bazel.build/modules/zstd/1.5.7.bcr.3/MODULE.bazel": "031c2f61e3f30853704948e722b6c3c7f7989780ee37bc431747cf3dc6cbe0b3",
-     "https://bcr.bazel.build/modules/zstd/1.5.7.bcr.3/source.json": "92e3cd6613957216e9954b59e7c944766cdd7e55e5684862a1434bd5132663de",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/bazel_registry.json": "51bd3a0b193753e419c5d3db38e92fbcb9f7f97fd992ef2e24a0addd7274b37a",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/envoy_toolshed/0.5.32.envoy/MODULE.bazel": "5da3f3409c65b02000c6310e1c2d08d4e09294a8ff56b083f8f2a15aad6e90ed",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/envoy_toolshed/0.5.32.envoy/source.json": "1e53bd813eb41ee143387519370a4c17fd4efc5453bbf6220e457d530ffeb398",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/envoy_toolshed_jq/0.5.32.envoy/MODULE.bazel": "6bb997a20304e8731f339c4045b15ddac1ad757e7503834cb2edf30290ae316a",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/envoy_toolshed_jq/0.5.32.envoy/source.json": "1c80fd40eecdeccb7ed0d51413103ed64936cf8b9a56114fa9d889abb14b47b9",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/grpc/1.84.0.envoy/MODULE.bazel": "8f88a36c73188faf7a277c2337fd2428908fde86d7431cb32245ab872a80e12b",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/grpc/1.84.0.envoy/source.json": "2afbd246c0124310f2bf89f9361e92f222760d035ad55b65c528042e57f581ad",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/prometheus-metrics-model/0.6.2.envoy/MODULE.bazel": "40e1b9b9db52c3238fcc3e85c08ef35eb9157783e620009ed01eeed7631a9f67",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/prometheus-metrics-model/0.6.2.envoy/source.json": "0943a090f19491879321638e307bf6bea1459659fb8de4d85ff7e1eb153f12c9",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/protobuf/35.1.bcr.envoy/MODULE.bazel": "97206075bc75d7aa4c3d580f488ad19de0f374f192c9e93da9e071b4780d1f23",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/protobuf/37.0-rc3.bcr.envoy/MODULE.bazel": "818c400bcf240667187595bc0e9d96a210e7caad3fbf65e9642538af6f5944ba",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/protobuf/37.0-rc3.bcr.envoy/source.json": "5e6e30a9c9ac63888b4af3b5c8429b96a7e9c1d9e8d03933717eddc80e8754a5",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/protoc-gen-jsonschema/0.0.0-20230530-7680e49.envoy/MODULE.bazel": "bfa220406788d867e7358476be714494f0e7a9a2389fd67e826a04eff6dba4e5",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/protoc-gen-jsonschema/0.0.0-20230530-7680e49.envoy/source.json": "45bf54e4859f6031318404956ac2933654cc8494899fc84f1d4f5414c0e977ca",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/protoc-gen-validate/1.3.3.envoy.1/MODULE.bazel": "63b697734e7cb831eff5970d184518fd614e31b3cb46470ab1555690a2005dc0",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/protoc-gen-validate/1.3.3.envoy.1/source.json": "53ddbc94e66efe3b64ffbfd53c493cc757d1c03a3077bd1239e454657cfd1416",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/protoc-gen-validate/1.3.3.envoy/MODULE.bazel": "48db25694ec054d0bf9039ce2d51d292daf67b8ff8fc3c4071b43a807f313b41",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/rules_jq/0.0.1.envoy/MODULE.bazel": "8090e1bc10a859fe9283c2568db6e6fab1c484173f97d4307de91817576854c9",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/rules_jq/0.0.1.envoy/source.json": "ee505052c3c42793598b884a2a01f129d9b4f92067a628dbfeafd9aa73cbec5b"
-+    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/2f43a5d2588aeff9b5bd612082ca2e958ae22097/bazel_registry.json": "51bd3a0b193753e419c5d3db38e92fbcb9f7f97fd992ef2e24a0addd7274b37a",
-+    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/2f43a5
-```
-
-**File**: `bazel/deps.yaml` (modified, +1/-1)
-```diff
-@@ -936,7 +936,7 @@ quiche:
-   project_name: "QUICHE"
-   project_desc: "QUICHE (QUIC, HTTP/2, Etc) is Google‘s implementation of QUIC and related protocols"
-   project_url: "https://github.com/google/quiche"
--  release_date: "2026-12-14"
-+  release_date: "2026-12-23"
-   use_category:
-   - controlplane
-   - dataplane_core
-```
-
-**File**: `bazel/tests/codeql/.bazelrc` (modified, +1/-1)
-```diff
-@@ -1,5 +1,5 @@
- common --registry=https://bcr.bazel.build/
--common --registry=https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b
-+common --registry=https://raw.githubusercontent.com/envoyproxy/bazel-registry/2f43a5d2588aeff9b5bd612082ca2e958ae22097
- 
- common --noincompatible_disallow_empty_glob
- common --noincompatible_disallow_ctx_resolve_tools
-```
-
-**File**: `bazel/tests/codeql/MODULE.bazel.lock` (modified, +143/-143)
-```diff
-@@ -484,7 +484,7 @@
-     "https://bcr.bazel.build/modules/qat-zstd/1.0.0.envoy/MODULE.bazel": "not found",
-     "https://bcr.bazel.build/modules/qatlib/26.02.0.envoy/MODULE.bazel": "not found",
-     "https://bcr.bazel.build/modules/qatzip/2.0.0.envoy/MODULE.bazel": "not found",
--    "https://bcr.bazel.build/modules/quiche/0.0.0-261214-0702d55.envoy/MODULE.bazel": "not found",
-+    "https://bcr.bazel.build/modules/quiche/0.0.0-261223-27c170c.envoy/MODULE.bazel": "not found",
-     "https://bcr.bazel.build/modules/ragel/7.0.4-211228-d4577c9.envoy/MODULE.bazel": "not found",
-     "https://bcr.bazel.build/modules/rapidjson/1.1.0.bcr.20241007/MODULE.bazel": "82fbcb2e42f9e0040e76ccc74c06c3e46dfd33c64ca359293f8b84df0e6dff4c",
-     "https://bcr.bazel.build/modules/rapidjson/1.1.0.bcr.20241007/source.json": "5c42389ad0e21fc06b95ad7c0b730008271624a2fa3292e0eab5f30e15adeee3",
-@@ -808,148 +808,148 @@
-     "https://bcr.bazel.build/modules/zstd/1.5.7/MODULE.bazel": "f5780cdbd6f4c5bb985a20f839844316fe48fb5e463056f372dbc37cfabdf450",
-     "https://bcr.bazel.build/modules/zstd/1.6.0/MODULE.bazel": "2fc095b3db71630595f40dd58d0ed3a6cb7a14476bd6676994892531e02f5d55",
-     "https://bcr.bazel.build/modules/zstd/1.6.0/source.json": "7f96366fc0efb728ca21223776e58f3e2958d6bee5bfe2168da68bd394710ac9",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/bazel_registry.json": "51bd3a0b193753e419c5d3db38e92fbcb9f7f97fd992ef2e24a0addd7274b37a",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/aws-c-auth-testdata/0.10.4.envoy/MODULE.bazel": "ed40f4181373fb0e277d5511db521f5a77f5558141b5697499a9b22fa1dc96c4",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/aws-c-auth-testdata/0.10.4.envoy/source.json": "20b0d19dc5c1e83f57c1cbc7e54ab0131291cc2220b374b0d222e44a6a0d914e",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/bazel-compdb/0.0.0-20220906-4086479.envoy.1/MODULE.bazel": "0e1c910a92138c676bb6d800afe89bfc1d0ee52e28ab7269132079c6a0b2c9b1",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/bazel-compdb/0.0.0-20220906-4086479.envoy.1/source.json": "bce05c68d40741e7d3ef41318b27720bf43dafcf02e0491e3d1c9ed570637f78",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/boost.headers/1.89.0.envoy.1/MODULE.bazel": "7e88398e1054b6d98f8a1c3388537a5dc150290d3f4eb2c0078730dbeda3c791",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/boost.headers/1.89.0.envoy.1/source.json": "0d0c44b9f99dd15d4607e9346ed4e3804daf7eafbc423f75061bc334752aa55c",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/boost.headers/1.89.0.envoy/MODULE.bazel": "c7205963786fdbe14f5a384ff5a3a04da66ed0cecfee3d3cedecf5be173dcb66",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/boringssl-fips/0.20261208.0.envoy/MODULE.bazel": "96b69682625e8bf6129e2b55f94f4dfe4010d9c39e88892a868e0a68d580bae4",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/boringssl-fips/0.20261208.0.envoy/source.json": "e31b5fe5eafd8bf03a2b8bf84d25609a29f3aed76434199191f74f9b7326fc54",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/boringssl-source/0.20261208.0.envoy/MODULE.bazel": "e604619318d952fad01819484e138d4f5474827961d6d569bc0cee1a18abf9b8",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/boringssl-source/0.20261208.0.envoy/source.json": "2716fbd8efa446dc2ec50be1b17d340f489dd3e2622a2c7610e0877ca30bda27",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/brotli/1.2.0-260930-42a2ed4.envoy/MODULE.bazel": "dce5f9c0643e0551aaeb0341ed90b994337ae3fbf232b584f2aaeae79ae47800",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/brotli/1.2.0-260930-42a2ed4.envoy/source.json": "c699301760293b6ffa07f1117aa1c1763683aeef33f1e10a061e1db342873860",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/cel-cpp/0.16.1.envoy/MODULE.bazel": "f835ee95427829db17d60fe1349839a759478fe89bb03c3869f39b5d6e56491d",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/03c874570518eb80558fb3cb2e900e09eb53ae4b/modules/cel-cpp/0.16.1.envoy/source.json": "decb295094395a4ef83e0562a82c58487d580e1a89e86cfa575c5705471dbac7",
--    "https://raw.githubusercontent.com/envoyproxy/baze
-```
-
----
-
-### Incident Patch 3: `ad910a2d` (2026-12-27)
-**Commit Message**: quic: apply cluster tls_params and max_session_keys 0 to upstream QUIC connections (#50378)
-
-Upstream HTTP/3 connections ignore the `ecdh_curves`,
-`signature_algorithms` and `compliance_policies` of the cluster's TLS
-context, so they use the TLS library's defaults, unlike TLS over TCP.
-`max_session_keys: 0` does not disable session resumption either.
-
-`QuicClientTransportSocketFactory` now applies these settings to the
-QUICHE client config, and creates no session cache if `max_session_keys`
-is 0. Other values do not limit the cache: it is per worker and counts
-servers, not sessions, and the default of 1 would shrink it from 1024
-entries to one. This is the upstream counterpart of #49859.
-
-HTTP/3 handshakes that only succeeded because the settings were ignored
-now fail, for example with `CNSA1_202603` and an Envoy upstream that has
-an RSA certificate, since QUIC listeners sign with SHA-256 for RSA keys.
-
-AI disclosure: This PR was written with AI assistance.
-
-Part of #25418
-
-Risk Level: Medium, previously ignored settings now apply.
-
-Testing: The new `quic_upstream_tls_params_integration_test` runs each
-setting over TCP and HTTP/3 and expects the same result. Without the
-change, the
-
-**File**: `api/envoy/extensions/transport_sockets/tls/v3/tls.proto` (modified, +3/-0)
-```diff
-@@ -71,6 +71,9 @@ message UpstreamTlsContext {
-   // for TLSv1.2 and older) to be stored for session resumption.
-   //
-   // Defaults to 1, setting this to 0 disables session resumption.
-+  //
-+  // Upstream QUIC (HTTP/3) connections only use this setting to disable session resumption. Other
-+  // values do not limit the number of sessions they store.
-   google.protobuf.UInt32Value max_session_keys = 4;
- 
-   // Controls enforcement of the ``keyUsage`` extension in peer certificates. If set to ``true``,
-```
-
-**File**: `changelogs/current/minor_behavior_changes/quic__upstream-tls-settings.rst` (added, +18/-0)
-```diff
-@@ -0,0 +1,18 @@
-+Upstream QUIC (HTTP/3) connections now apply the
-+:ref:`ecdh_curves <envoy_v3_api_field_extensions.transport_sockets.tls.v3.TlsParameters.ecdh_curves>`,
-+:ref:`signature_algorithms <envoy_v3_api_field_extensions.transport_sockets.tls.v3.TlsParameters.signature_algorithms>`
-+and :ref:`compliance_policies <envoy_v3_api_field_extensions.transport_sockets.tls.v3.TlsParameters.compliance_policies>`
-+of the cluster's TLS context, and setting
-+:ref:`max_session_keys <envoy_v3_api_field_extensions.transport_sockets.tls.v3.UpstreamTlsContext.max_session_keys>`
-+to 0 disables session resumption on them, as on TLS connections over TCP. Previously they ignored
-+these settings, used the TLS library's defaults and always allowed session resumption. With
-+``ecdh_curves`` unset, they now use Envoy's default groups. These match the TLS library's defaults,
-+except in FIPS builds, which no longer offer X25519, or when
-+``envoy.reloadable_features.pqc_default_ecdh_curves`` or
-+``envoy.reloadable_features.p384_default_ecdh_curves`` is set to ``false``.
-+Upstream HTTP/3 handshakes that only succeeded because these settings were ignored now fail, for
-+example with a CNSA compliance policy and a server that signs with SHA-256.
-+This change can be reverted by setting runtime guard
-+``envoy.reloadable_features.quic_upstream_apply_tls_settings`` to ``false``; the guard is evaluated
-+when a cluster's transport socket factory is created, so flipping it does not affect existing
-+clusters until the factory is rebuilt.
-```
-
-**File**: `source/common/quic/BUILD` (modified, +1/-0)
-```diff
-@@ -592,6 +592,7 @@ envoy_cc_library(
-         "//source/common/tls:client_ssl_socket_lib",
-         "//source/common/tls:context_config_lib",
-         "//source/common/tls:context_lib",
-+        "//source/common/tls:utility_lib",
-         "@quiche//:quic_core_crypto_crypto_handshake_lib",
-         "@envoy_api//envoy/extensions/transport_sockets/quic/v3:pkg_cc_proto",
-     ]),
-```
-
-**File**: `source/common/quic/quic_client_transport_socket_factory.cc` (modified, +46/-2)
-```diff
-@@ -11,6 +11,7 @@
- #include "source/common/tls/cert_compression.h"
- #include "source/common/tls/context_config_impl.h"
- #include "source/common/tls/context_impl.h"
-+#include "source/common/tls/utility.h"
- 
- #include "absl/strings/str_cat.h"
- #include "quiche/quic/core/crypto/quic_client_session_cache.h"
-@@ -85,6 +86,29 @@ absl::Status configureQuicClientCertChain(SSL_CTX* quic_ssl_ctx,
-   return absl::OkStatus();
- }
- 
-+// Applies the configured key exchange groups, signature algorithms and compliance policy to the
-+// QUICHE client config, which otherwise uses the TLS library's defaults. Cipher suites and protocol
-+// versions are skipped, since QUIC is TLS 1.3 only.
-+absl::Status applyTlsParamsForQuic(const Ssl::ClientContextConfig& config,
-+                                   quic::QuicCryptoClientConfig& crypto_config) {
-+  using Extensions::TransportSockets::Tls::Utility::compliancePolicyToSslPolicy;
-+  using Extensions::TransportSockets::Tls::Utility::validateCipherCurveAndSigalgsOnSslCtx;
-+
-+  const Ssl::HandshakerCapabilities capabilities = config.capabilities();
-+  RETURN_IF_NOT_OK(validateCipherCurveAndSigalgsOnSslCtx(
-+      /*cipher_suites=*/"",
-+      capabilities.provides_ciphers_and_curves ? absl::string_view() : config.ecdhCurves(),
-+      capabilities.provides_sigalgs ? absl::string_view() : config.signatureAlgorithms(),
-+      crypto_config.ssl_ctx()));
-+  if (const auto policy = config.compliancePolicy(); policy.has_value()) {
-+    const auto ssl_policy_or_error = compliancePolicyToSslPolicy(*policy);
-+    RETURN_IF_NOT_OK(ssl_policy_or_error.status());
-+    // QUICHE applies the policy to each connection last, as it overrides the settings above.
-+    crypto_config.set_ssl_compliance_policy(*ssl_policy_or_error);
++  auto& io_handle = callbacks->socket().ioHandle();
++  // Closing a closed socket is an error, and a module can ask for it twice. The Rust SDK panic
++  // wrapper, for one, closes the socket of a filter that had closed it before it failed. The first
++  // close keeps its termination details.
++  if (!io_handle.isOpen()) {
++    return;
 +  }
-+  return absl::OkStatus();
-+}
-+
- } // namespace
- 
- absl::StatusOr<std::unique_ptr<QuicClientTransportSocketFactory>>
-@@ -127,7 +151,9 @@ QuicClientTransportSocketFactory::QuicClientTransportSocketFactory(
-     : QuicTransportSocketFactoryBase(factory_context.statsScope(), "client"),
-       tls_slot_(factory_context.serverFactoryContext().threadLocal()),
-       client_certificates_enabled_(Runtime::runtimeFeatureEnabled(
--          "envoy.reloadable_features.quic_upstream_client_certificates")) {
-+          "envoy.reloadable_features.quic_upstream_client_certificates")),
-+      apply_tls_settings_(Runtime::runtimeFeatureEnabled(
-+          "envoy.reloadable_features.quic_upstream_apply_tls_settings")) {
-   auto factory_or_error = Extensions::TransportSockets::Tls::ClientSslSocketFactory::create(
-       std::move(config), factory_context.serverFactoryContext().sslContextManager(),
-       factory_context.statsScope());
-@@ -175,11 +201,29 @@ std::shared_ptr<quic::QuicCryptoClientConfig> QuicClientTransportSocketFactory::
-         clientContextConfig()->certificateValidationContext()->trustChainVerification() ==
-             envoy::extensions::transport_sockets::tls::v3::CertificateValidationContext::
-                 ACCEPT_UNTRUSTED;
-+    // Without a session cache, QUICHE does not resume sessions.
-+    std::unique_ptr<quic::QuicClientSessionCache> session_cache;
-+    if (!apply_tls_settings_ || clientContextConfig()->maxSessionKeys() > 0) {
-+      session_cache = std::make_unique<quic::QuicClientSessionCache>();
-+    }
-     // If the context has been updated, update the crypto config.
-     tls_config.client_context_ = context;
-     tls_config.crypto_config_ = std::make_shared<quic::QuicCryptoClientConfig>(
-         std::make_unique<Quic::EnvoyQuicProofVerifier>(std::move(context), accept_untrusted),
--        std::make_unique<quic::QuicClientSessionCache>());
-+        std::move(session_cache));
-+
-+    if (apply_tls_settings_) {
-+      absl::Status status =
-+          applyTlsParamsForQuic(*clientContextConfig(), *tls_config.crypto_config_);
-+      if (!status.ok()) {
-+        // The TLS context for TCP has validated the same settings, so a failure here means a bug.
-+        // Fail closed rather than connecting with the TLS library's defaults.
-+        IS_ENVOY_BUG(absl::StrCat("Failed to apply TLS parameters for QUIC: ", status.message()));
-+        tls_config.client_context_ = nullptr;
-+        tls_config.crypto_config_ = nullptr;
-+        return nullptr;
-+      }
-+    }
- 
-     using Extensions::TransportSockets::Tls::CertCompression;
-     CertCompression::registerAlgorithms(
-```
-
-**File**: `source/common/quic/quic_client_transport_socket_factory.h` (modified, +3/-0)
-```diff
-@@ -73,6 +73,9 @@ class QuicClientTransportSocketFactory : public Network::CommonUpstreamTransport
-   // installation agree for the lifetime of this factory; a runtime flag flip only affects
-   // factories created afterwards.
-   const bool client_certificates_enabled_;
-+  // The value of envoy.reloadable_features.quic_upstream_apply_tls_settings, latched at
-+  // construction so that all workers agree for the lifetime of this factory.
-+  const bool apply_tls_settings_;
- };
- 
- class QuicClientTransportSocketConfigFactory
-```
-
-**File**: `source/common/runtime/runtime_features.cc` (modified, +1/-0)
-```diff
-@@ -253,6 +253,7 @@ RUNTIME_GUARD(envoy_reloadable_features_quic_report_zero_stream_limit_before_han
- RUNTIME_GUARD(envoy_reloadable_features_quic_send_server_preferred_address_to_all_clients);
- RUNTIME_GUARD(envoy_reloadable_features_quic_support_additional_ecdsa_curves);
- RUNTIME_GUARD(envoy_reloadable_features_quic_tls_handshake_stats);
-+RUNTIME_GUARD(envoy_reloadable_features_quic_upstream_apply_tls_settings);
- RUNTIME_GUARD(envoy_reloadable_features_quic_upstream_auto_host_sni);
- RUNTIME_GUARD(envoy_reloadable_features_quic_upstream_client_certificates);
- RUNTIME_GUARD(envoy_reloadable_features_quic_upstream_reads_fixed_number_packets);
-```
-
-**File**: `test/common/quic/quic_transport_socket_factory_test.cc` (modified, +16/-0)
-```diff
-@@ -847,6 +847,22 @@ TEST_F(QuicClientTransportSocketFactoryTest, FailClosedWhenCertificateCannotBeIn
-                    "Failed to install client certificate chain for QUIC");
+   if (details.ptr != nullptr && details.length > 0) {
+     callbacks->streamInfo().setConnectionTerminationDetails(
+         absl::string_view(details.ptr, details.length));
+   }
+-  callbacks->socket().ioHandle().close();
++  io_handle.close();
  }
  
-+// Settings which cannot be applied to the QUICHE SSL context should be unreachable, because the TLS
-+// context for TCP validates them, so it is an ENVOY_BUG; the factory fails closed.
-+TEST_F(QuicClientTransportSocketFactoryTest, FailClosedWhenTlsParamsCannotBeApplied) {
-+  initialize();
-+  ON_CALL(*context_config_, capabilities()).WillByDefault(Return(Ssl::HandshakerCapabilities{}));
-+  context_config_->curves_ = "not-a-curve";
-+
-+  Ssl::ClientContextSharedPtr ssl_context{new NiceMock<Ssl::MockClientContext>()};
-+  EXPECT_CALL(context_.server_context_.ssl_context_manager_, createSslClientContext(_, _))
-+      .WillOnce(Return(ssl_context));
-+  ASSERT_TRUE(update_callback_().ok());
-+
-+  EXPECT_ENVOY_BUG(EXPECT_EQ(nullptr, factory_->getCryptoConfig()),
-+                   "Failed to apply TLS parameters for QUIC: Failed to initialize ECDH curves");
-+}
-+
- // A `trusted_ca` delivered over SDS is not resolved yet when the listener is configured, so a
- // filter chain that requires a client certificate is accepted and the trust anchor is checked when
- // the secret arrives and the SSL context is created. Handshakes are rejected in the meantime.
+ int64_t envoy_dynamic_module_callback_listener_filter_write_to_socket(
 ```
 
-**File**: `test/integration/BUILD` (modified, +22/-0)
+**File**: `test/extensions/dynamic_modules/listener/abi_impl_test.cc` (modified, +15/-0)
 ```diff
-@@ -1543,6 +1543,28 @@ envoy_cc_test(
-     ]),
- )
+@@ -1466,6 +1466,7 @@ TEST_F(DynamicModuleListenerFilterAbiCallbackTest, UseOriginalDstNullCallbacks)
+ TEST_F(DynamicModuleListenerFilterAbiCallbackTest, CloseSocketWithDetails) {
+   NiceMock<Network::MockIoHandle> io_handle;
+   EXPECT_CALL(callbacks_.socket_, ioHandle()).WillOnce(testing::ReturnRef(io_handle));
++  EXPECT_CALL(io_handle, isOpen()).WillOnce(testing::Return(true));
+   EXPECT_CALL(io_handle, close())
+       .WillOnce(testing::Return(testing::ByMove(Api::IoCallUint64Result(0, Api::IoError::none()))));
+   EXPECT_CALL(callbacks_.stream_info_,
+@@ -1479,6 +1480,7 @@ TEST_F(DynamicModuleListenerFilterAbiCallbackTest, CloseSocketWithDetails) {
+ TEST_F(DynamicModuleListenerFilterAbiCallbackTest, CloseSocketEmptyDetails) {
+   NiceMock<Network::MockIoHandle> io_handle;
+   EXPECT_CALL(callbacks_.socket_, ioHandle()).WillOnce(testing::ReturnRef(io_handle));
++  EXPECT_CALL(io_handle, isOpen()).WillOnce(testing::Return(true));
+   EXPECT_CALL(io_handle, close())
+       .WillOnce(testing::Return(testing::ByMove(Api::IoCallUint64Result(0, Api::IoError::none()))));
+   // Empty details should not call setConnectionTerminationDetails.
+@@ -1488,6 +1490,19 @@ TEST_F(DynamicModuleListenerFilterAbiCallbackTest, CloseSocketEmptyDetails) {
+   envoy_dynamic_module_callback_listener_filter_close_socket(filterPtr(), details_buf);
+ }
  
-+envoy_cc_test(
-+    name = "quic_upstream_tls_params_integration_test",
-+    size = "large",
-+    srcs = select({
-+        "//bazel:disable_http3": [],
-+        "//conditions:default": ["quic_upstream_tls_params_integration_test.cc"],
-+    }),
-+    data = ["//test/config/integration/certs"],
-+    rbe_pool = {
-+        "gcc": {"build": "linux_x64_small"},
-+        "coverage": {"link": "linux_x64_large"},
-+        "tsan": {"link": "linux_x64_small"},
-+    },
-+    tags = [
-+        "cpu:3",
-+    ],
-+    deps = envoy_select_enable_http3([
-+        ":http_protocol_integration_lib",
-+        "@envoy_api//envoy/extensions/transport_sockets/tls/v3:pkg_cc_proto",
-+    ]),
-+)
++TEST_F(DynamicModuleListenerFilterAbiCallbackTest, CloseSocketAlreadyClosed) {
++  NiceMock<Network::MockIoHandle> io_handle;
++  EXPECT_CALL(callbacks_.socket_, ioHandle()).WillOnce(testing::ReturnRef(io_handle));
++  EXPECT_CALL(io_handle, isOpen()).WillOnce(testing::Return(false));
++  // A closed socket is not closed again, and the details of its first close are kept.
++  EXPECT_CALL(io_handle, close()).Times(0);
++  EXPECT_CALL(callbacks_.stream_info_, setConnectionTerminationDetails(testing::_)).Times(0);
 +
- envoy_cc_test(
-     name = "multiplexed_upstream_integration_test",
-     size = "large",
++  char details[] = "filter panic";
++  envoy_dynamic_module_type_module_buffer details_buf = {details, 12};
++  envoy_dynamic_module_callback_listener_filter_close_socket(filterPtr(), details_buf);
++}
++
+ TEST_F(DynamicModuleListenerFilterAbiCallbackTest, CloseSocketNullCallbacks) {
+   auto filter = std::make_shared<DynamicModuleListenerFilter>(filter_config_);
+   filter->onAccept(callbacks_);
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #50467** (2026-12-29): dynamic_modules: take a shared reference in every Rust SDK listener filter hook (@bishtsec)
 - **PR #50444** (2026-12-28):  grpc: fix watermark callback UAF in AsyncStreamImpl (@yanjunxiang-google)
 - **PR #50440** (2026-12-27): dynamic_modules: destroy the HTTP filter config on the main thread (@agrawroh)
+- **PR #50439** (2026-12-29): dynamic_modules: document what starts the filters after a stopped new connection (@agrawroh)
 - **PR #50437** (2026-12-27): ratelimit: make default token bucket optional in per-route local ratelimit config (@rudrakhp)
 - **PR #50434** (2026-12-28): matcher: add MatchTree and custom matcher benchmarks (@wbpcode)
-- **PR #50421** (2026-12-23): dynamic_modules: disable TLS session resumption for the cert validator (@agrawroh)
-- **PR #50420** (2026-12-23): dynamic_modules: do not keep the health checker alive from a queued report (@agrawroh)
 
 ---
 
@@ -1671,22 +1913,27 @@ change, the
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. conn_pool: remove skip_pending_overflow_count_on_active_rq runtime guard
+## X. Make reset-after-completion not prematurely abort
 
 **RULE**:
-When implementing operations in `changelogs/current/removed_config_or_runtime/circuit_breaker__remove-skip-pending-overflow-count-on-active-rq-guard.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelogs/current/bug_fixes/http__defer-clean-reset-until-response-drains.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `544bed57`: conn_pool: remove skip_pending_overflow_count_on_active_rq runtime guard. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `66f759bb`: Make reset-after-completion not prematurely abort. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelogs/current/removed_config_or_runtime/circuit_breaker__remove-skip-pending-overflow-count-on-active-rq-guard.rst`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelogs/current/bug_fixes/http__defer-clean-reset-until-response-drains.rst`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-Removed runtime flag ``envoy.reloadable_features.skip_pending_overflow_count_on_active_rq`` and
-legacy code paths.
+Fixed clean upstream resets truncating responses held by encoder filters, including bandwidth-limited
+HTTP/2 CONNECT tunnels. The reset now waits until the response filter chain delivers the complete response.
+Upstream encoder filters can drain after a clean reset without retaining a reference to the closed
+upstream codec stream.
+Per-try and upstream stream-duration timers are stopped while the completed response drains.
+This behavior can be reverted by setting the runtime guard
+``envoy.reloadable_features.filter_manager_defer_no_error_reset`` to false.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1696,4 +1943,4 @@ legacy code paths.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `544bed57` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `66f759bb` are properly handled with clean fallback behavior.

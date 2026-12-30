@@ -4,24 +4,24 @@
 {
   "source_repository": "apache/shardingsphere",
   "source_url": "https://github.com/apache/shardingsphere",
-  "source_version": "499d504d",
+  "source_version": "538c388f",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-27T07:33:40.650Z",
+  "timestamp": "2026-12-30T10:48:26.693Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-apache-shardingsphere",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [apache/shardingsphere](https://github.com/apache/shardingsphere) (Revision: `499d504d`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-27T07:33:40.650Z`  
+> **Provenance**: Harvested from [apache/shardingsphere](https://github.com/apache/shardingsphere) (Revision: `538c388f`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-30T10:48:26.693Z`  
 > **Learning ID**: `learn-github-apache-shardingsphere`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from apache/shardingsphere:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-shardingsphere-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/shardingsphere](https://github.com/apache/shardingsphere))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T07:33:38.411Z  
+> **Harvest Timestamp**: 2026-12-30T10:48:23.564Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Empowering Data Intelligence with Distributed SQL for Sharding, Scalability, and Security Across All Databases.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 20855 stars
+- **Stars / Engagement**: 20858 stars
 
 ---
 
@@ -74,7 +74,9 @@ The following architectural invariants have been empirically discovered and reco
 
 from __future__ import annotations
 
+from collections import defaultdict
 import hashlib
+from io import BytesIO
 import json
 import os
 from pathlib import Path
@@ -93,194 +95,170 @@ SNAPSHOT_TOOL_NAMES = frozenset({"Bash", "apply_patch", "exec_command", "write_s
 COMMIT_EXEMPT_SUFFIXES = frozenset({".adoc", ".md", ".rst"})
 PASSING_RESULT = "Mergeable"
 PAUSED_RESULTS = frozenset({"Not Mergeable", "Review Incomplete"})
+PUBLIC_METHOD_JAVADOC = "public"
+JAVA_NON_CODE = re.compile(
+    r'"""(?:\\.|(?!""").)*"""|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|'
+    r'(?P<doc>/\*\*(?!/).*?\*/|///[^\n]*)|//[^\n]*|/\*.*?\*/', re.DOTALL,
+)
+ANNOTATION = re.compile(r"@\s*(?!interface\b)[\w$.]+(?:\s*\()?")
 
 
-def process_event(event: dict[str, Any], state_directory: Path) -> dict[str, str]:
-    """Process one Codex hook event."""
-    event_name = event.get("hook_event_name")
-    if "PreToolUse" == event_name:
-        _record_pre_tool_state(event, state_directory)
+def _without_annotations(code: str) -> str:
+    parts = []
+    start = 0
+    for match in ANNOTATION.finditer(code):
+        if match.start() < start:
+            continue
+        parts.append(code[start:match.start()])
+        start = match.end()
+        if match[0].endswith("("):
+            depth = 1
+            while depth and start < len(code) and code[start] != ";":
+                depth += (code[start] == "(") - (code[start] == ")")
+                start += 1
+    parts.append(code[start:])
+    return " ".join(parts)
+
+
+def _restricted_javadocs(source: str, primary_type: str = "") -> dict[str, str]:
+    """Keep declaration order and comment fingerprints, without retaining Java source."""
+    if "/**" not in source and "///" not in source:
         return {}
-    if "PostToolUse" == event_name:
-        _record_tool_change(event, state_directory)
+    code = JAVA_NON_CODE.sub(lambda m: "\0" + hashlib.sha256(m["doc"].encode()).hexdigest() + " " if m["doc"] else " ", source)
+    code = _without_annotations(code)
+    if "\0" not in code:
         return {}
-    if "Stop" != event_name:
-        return {}
-    marker_path = _marker_path(event, state_directory)
-    message = event.get("last_assistant_message")
-    if not marker_path.exists():
-        return {}
-    require_commit = _pending_requires_commit(marker_path)
-    passing_failures = validate_handoff(message, require_commit=require_commit)
-    if not passing_failures:
-        marker_path.unlink()
-        return {}
-    paused_failures = validate_paused_handoff(message)
-    if not paused_failures:
-        return {}
-    return {"decision": "block", "reason": _continuation_reason(passing_failures, paused_failures, require_commit)}
+    code = re.sub(r"=\s*(?:new\s+[\w$.]+(?:\s*\[\])+\s*)?\{(?:[^{};]|\{[^{};]*\})*\}", "=0", code)
+    owners = []
+    constants = {}
+    anonymous = 0
+    result = {}
+    for header, boundary in re.findall(r"([^{};]*)([{};]|$)", code):
+        kind, type_name = owners[-1] if owners else ("", primary_type)
+        owner = ".".join(name for index, (_, name) in enumerate(owners) if name and (index or name != primary_type))
+        if owner and kind != "block":
+            result.setdefault(owner + ".<type>", "")
+        anonymous_class = boundary == "{" and re.search(r"\bnew\s+[^()]+\s*\(.*\)\s*$", header, re.DOTALL)
+        if kind == "constants":
+            # Enum arguments may contain commas. Only the first top-level semicolon ends the constant list.
+            while re.search(r"\([^()]*\)", header):
+                header = re.sub(r"\([^()]*\)", "", header)
+            body = ""
+            for constant in re.finditer(r"(?:^|,)\s*(?:\0([a-f0-9]+)\s*)*([\w$]+)\s*(?=[(,]|$)", header):
+                result[(owner + "." if owner else "") + "enum:" + constant[2]] = constant[1] or ""
+                constants[len(owners)] = constant[2]
+                if constant.end() == len(header):
+                    body = constant[2]
+            if boundary == "{":
+                if not body and anonymous_class:
+                    anonymous += 1
+                    body = "$" + str(anonymous)
+                elif not body and header.rstrip().endswith(")"):
+                    # An argument with its own brace pair split the constant from its class body.
+                    body = constants.get(len(owners), "")
+                owners.append(("class", body) if body else ("block", ""))
+            elif boundary == ";":
+                owners[-1] = ("enum", type_name)
+            elif boundary == "}":
+                owners.pop()
+            continue
+        if boundary == "{":
+            nested = re.search(r"\b(class|interface|record|enum)\s+([\w$]+)", header)
+            if nested:
+                if kind == "block" and not type_name:
+                    anonymous += 1
+                    owners[-1] = ("block", "$" + str(anonymous))
+                owners.append(("constants" if nested[1] == "enum" else nested[1], nested[2]))
+                continue
+            # A braced constructor argument can leave only the end of the argument list here.
+            if anonymous_class or (header.rstrip().endswith(")") and header.count(")") > header.count("(")):
+                assigned = re.search(r"([\w$]+)\s*=\s*new\b", header)
+                if not assigned:
+                    anonymous += 1
+                owners.append(("class", "$" + (assigned[1] if assigned else str(anonymous))))
+            else:
+                owners.append(("block", ""))
+        elif boundary == "}" and owners:
+            owners.pop()
+        if kind == "block":
+            continue
+        docs = re.findall(r"\0([a-f0-9]+)", header)
+        declaration = re.sub(r"\0[a-f0-9]+", "", header).strip()
+        private = bool(re.search(r"\bprivate\b", declaration))
+        prefix, method, parameters = declaration.partition("=")[0].partition("(")
+        prefix = re.sub(r"^(?:(?:public|protected|private|static|final|abstract|synchronized|native|strictfp|default)\b\s*)+", "", prefix)
+        while prefix.startswith("<") and re.search(r"<[^<>]*>", prefix):
+            prefix = re.sub(r"<[^<>]*>", "", prefix).lstrip()
+        names = re.findall(r"[\w$]+", prefix)
+        if not names or {"class", "interface", "record", "enum"}.intersection(names[:-1]):
+            continue
+        member = names[-1]
+        if kind == "record" and names == [type_name] and not method and boundary == "{":
+            member = "<init>(<compact>)"
+        elif method:
+            if ")" not in parameters:
+                continue
+            if names == [type_name] or (not kind and len(names) == 1):
+                member = "<init>"
+            elif not private and (kind == "interface" or re.search(r"\bpublic\b", declaration)):
+                # A visibility change can retain the method's existing documentation.
+                if docs:
+                    docs = [PUBLIC_METHOD_JAVADOC + docs[-1]]
+            elif not kind and not private and "protected" not in declaration and (boundary == ";" or re.search(r"\b(?:default|static)\b", declaration)):
+                # A partial hunk may omit an interface declaration. Check the full file after the write.
+                continue
+            types = re.sub(r"\bfinal\b|\s+[\w$]+(?=\s*(?:,|$))", "", parameters.partition(")")[0])
+            member += "(" + "".join(types.split()) + ")"
+            if boundary == "{":
+                owners[-1] = ("block", re.sub(r"\W+", "$", member))
+        elif private and len(names) >= 2:
+            fields = declaration[declaration.partition("=")[0].rfind(">") + 1:]
+            first = re.findall(r"[\w$]+", re.split(r"[,=]", fields, maxsplit=1)[0])
+            while re.search(r"\([^()]*\)", fields):
+                fields = re.sub(r"\([^()]*\)", "", fields)
+            others = re.findall(r",\s*([^\W\d][\w$]*|\$[\w$]*)\s*(?:\[\]\s*)*(?==|,|$)", fields)
+            member = ",".join([first[-1] if first else member, *others])
+        else:
+            continue
+        result[f"{owner}.{member}" if owner else member] = docs[-1] if docs else ""
+    return result
 
 
-def _record_pre_tool_state(event: dict[str, Any], state_directory: Path) -> None:
-    if event.get("tool_name") not in SNAPSHOT_TOOL_NAMES:
-        return
-    snapshot_path = _snapshot_path(event, state_directory)
-    snapshot_path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
-    snapshot = _repository_snapshot(event)
-    snapshot_path.write_text(json.dumps(snapshot, sort_keys=True), encoding="utf-8")
-
-
-def _record_tool_change(event: dict[str, Any], state_directory: Path) -> None:
-    if event.get("tool_name") not in SNAPSHOT_TOOL_NAMES:
-        return
-    snapshot_path = _snapshot_path(event, state_directory)
-    try:
-        before = json.loads(snapshot_path.read_text(encoding="utf-8"))
-    except (OSError, TypeError, ValueError, json.JSONDecodeError):
-        _mark_pending(event, state_directory)
-        return
-    finally:
-        snapshot_path.unlink(missing_ok=True)
-    after = _repository_snapshot(event)
-    if not isinstance(before, dict) or after is None or before.get("root") != after.get("root"):
-        _mark_pending(event, state_directory)
-        return
-    before_files = before.get("files", {})
-    after_files = after.get("files", {})
-    if not isinstance(before_files, dict) or not isinstance(after_files, dict):
-        _mark_pending(event, state_directory)
-        return
-    for path in before_files.keys() - after_files.keys():
-        after_files[path] = _path_digest(Path(path))
-    changed_paths = {
-        each for each in before_files.keys() | after_files.keys()
-        if before_files.get(each) != after_files.get(each)
-    }
-    if changed_paths:
-        _mark_pending(event, state_directory, require_commit=_requires_commit_message(changed_paths))
-
-
-def _requires_commit_message(paths: set[str]) -> bool:
-    return any(Path(path).suffix.lower() not in COMMIT_EXEMPT_SUFFIXES for path in paths)
-
-
-def _mark_pending(event: dict[str, Any], state_directory: Path, require_commit: bool = True) -> None:
-    marker_path = _marker_path(event, state_directory)
-    marker_path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
-    require_commit = require_commit or (marker_path.exists() and _pending_requires_commit(marker_path))
-    marker_path.write_text(json.dumps({"require_commit": require_commit}), encoding="utf-8")
-
-
-def _pending_requires_commit(marker_path: Path) -> bool:
-    content = marker_path.read_text(encoding="utf-8")
-    return not content or json.loads(content)["require_commit"]
-
-
-def _marker_path(event: dict[str, Any], state_directory: Path) -> Path:
-    session_id = event.get("session_id")
-    if not isinstance(session_id, str) or not session_id:
-        raise ValueError("Codex hook input is missing session_id")
-    marker_name = hashlib.sha256(session_id.encode("utf-8")).hexdigest()
-    return state_directory / f"{marker_name}.pending"
-
-
-def _snapshot_path(event: dict[str, Any], state_directory: Path) -> Path:
-    tool_use_id = event.get("tool_use_id")
-    if not isinstance(tool_use_id, str) or not tool_use_id:
-        raise ValueError("Codex hook input is missing tool_use_id")
-    session_name = _marker_path(event, state_directory).stem
-    tool_name = hashlib.sha256(tool_use_id.encode("utf-8")).hexdigest()
-    return state_directory / f"{session_name}.{tool_name}.before.json"
-
-
-def _repository_snapshot(event: dict[str, Any]) -> dict[str, Any] | None:
-    cwd = event.get("cwd")
-    base_directory = Path(cwd) if isinstance(cwd, str) and cwd else None
-    tool_input = event.get("tool_input")
-    workdir = tool_input.get("workdir") if isinstance(tool_input, dict) else None
-    if isinstance(workdir, str) and workdir:
-        directory = Path(workdir)
-        if not directory.is_absolute():
-            directory = (base_directory or Path(os.getcwd())) / directory
+def _javadoc_key(member: str, doc: str, retained_names: set[str]) -> tuple[str, str, str]:
+    declaration, method, _ = member.partition("(")
+    owner, _, name = declaration.rpartition(".")
+    if method:
+        kind = "constructor" if name == "<init>" else "method"
+        if declaration in retained_names:
+            kind += ":" + name
     else:
-        directory = base_directory or Path(os.getcwd())
-    root_result = _run_git(directory, "rev-parse", "--show-toplevel")
-    if root_result is None:
-        selected = directory.resolve()
-        if any((parent / ".git").exists() for parent in (selected, *selected.parents)):
-            return None
-    if root_result is None and base_directory is not None and directory != base_directory:
-        root_result = _run_git(base_directory, "rev-parse", "--show-toplevel")
-    root = None
-    files = {}
-    if root_result is not None:
-        line_ending = b"\r\n" if os.name == "nt" and root_result.endswith(b"\r\n") else b"\n"
-        root = Path(root_result.removesuffix(line_ending).decode("utf-8", errors="surrogateescape")).resolve()
-        status = _run_git(root, "status", "--porcelain=v1", "-z", "--untracked-files=all")
-        if status is None:
-            return None
-        files = {str(root / path): _path_digest(root / path) for path in _status_entries(status)}
-    if "apply_patch" == event.get("tool_name") and isinstance(tool_input, dict):
-        patch = tool_input.get("command") or tool_input.get("patch")
-        if isinstance(patch, str):
-            targets = set()
-            for path in PATCH_FILE_PATTERN.findall(patch):
-                target = Path(path)
-                if not target.is_absolute():
-                    target = directory / target
-                target = target.parent.resolve() / target.name
-                targets.add(target)
-                if target.is_symlink():
-                    targets.add(target.resolve())
-            listed_paths = _git_listed_paths(targets, root)
-            if listed_paths is None:
-                return None
-            for target in listed_paths:
-                files[str(target)] = _path_digest(target)
-    return {"root": str(root) if root is not None else None, "files": files}
+        kind = "constant" if name.startswith("enum:") else "field"
+    return owner, kind, doc.removeprefix(PUBLIC_METHOD_JAVADOC)
 
 
-def _git_listed_paths(paths: set[Path], root: Path | None) -> set[Path] | None:
-    roots = {root: root} if root is not None else {}
-    try:
-        repositories = {_path_git_root(path, roots) for path in paths}
-    except RuntimeError:
-        return None
-    repositories.discard(None)
-    listed = set()
-    for repository in repositories:
-        result = _run_git(repository, "ls-files", "--cached", "--others", "--exclude-standard", "--full-name", "-z")
-        if result is None:
-            return None
-        listed_paths = (repository / os.fsdecode(path) for path in result.split(b"\0") if path)
-        listed.update(paths.intersection(listed_paths))
-    return listed
+def _only_owners_renamed(before: dict[str, str], after: dict[str, str]) -> bool:
+    if len(before) != len(after):
+        return False
+    for (old, original), (new, current) in zip(before.items(), after.items()):
+        if original != current or old != new and (old in after or new in before):
+            return False
+        if original and old != new:
+            old_owner = old.partition("(")[0].rpartition(".")[0]
+            new_owner = new.partition("(")[0].rpartition(".")[0]
+            if not old_owner or not new_owner or old[len(old_owner):] != new[len(new_owner):]:
+                return False
+    return True
 
 
-def _path_git_root(path: Path, roots: dict[Path, Path | None]) -> Path | None:
-    pending = []
-    for directory in path.parents:
-        if directory in roots:
-            root = roots[directory]
-            break
-        pending.append(directory)
-        if (directory / ".git").exists():
-            result = _run_git(directory, "rev-parse", "--show-toplevel")
-            if result is None:
-                raise RuntimeError("Unable to inspect declared Git repository")
-            line_ending = b"\r\n" if os.name == "nt" and result.endswith(b"\r\n") else b"\n"
-            root = Path(result.removesuffix(line_ending).decode("utf-8", errors="surrogateescape")).resolve()
-            break
-    else:
-        root = None
-    roots.update(dict.fromkeys(pending, root))
-    return root
+def _added_javadocs(before: dict[str, str], after: dict[str, str]) -> list[str]:
+    retained_names = {key.partition("(")[0] for key in before if "(" in key} & {key.partition("(")[0] for key in after if "(" in key}
+    previous = defaultdict(int)
+    groups = []
+    for key, fingerprint in before.items():
+        if fingerprint and "," in key and "(" not in key:
+            owner, _, names = key.rpartition(".")
+            groups.append((owner, set(names.split(",")), fingerprint))
 
-
-def _run_git(cwd: Path, *arguments: str) -> bytes | None:
-    try:
-        result = subprocess.run(
-            ["git", "-C", str(cwd),
 ```
 
 ### Core Architecture Module: `.codex/harness/agents/run.py`
@@ -1448,13 +1426,15 @@ def compare_github_files(local_paths: Iterable[str], github_files_path: str | No
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #40695** (2026-12-27): **Simplify scheduled job progress persistence test and bound asynchronous waits**
-  *Symptoms*: 
-
-- **Issue #40689** (2026-12-27): **Refine production class modifiers and migrate Snowflake clock tests to Mockito**
+- **Issue #40764** (2026-12-30): **Upgrade embedded Tomcat to 11.0.30 for MCP and update distribution LICENSE**
   *Symptoms*: 
   **Post-Mortem & Fix Analysis**:
-  > ### Summary  These changes align production class declarations with the coding standards. Updating the test clock removes the inheritance dependency on TimeService while preserving the 20 base classes that still require both inheritance and direct instantiation.  ### Result  Review Result: Mergeable  No blocking issues or recommended changes remain.  ### Evidence  - Compared 77 compiled artifacts and found no changes beyond the approved scope. - Registration and loading mechanisms for all five SPI implementations remain unchanged. - All 12 Snowflake key generation tests passed. - Checkstyle reported 13 pre-existing warnings.  ### Coverage  The local changes are based on 2438d0a4e6ff and cover 53 files and 66 changed blocks. The review covered code correctness only. CI was not reviewed. Espresso runtime testing was limited by platform requirements.
+  > ### Summary Upgraded Tomcat to address CVE-2026-118028 while preserving the existing dependency management approach. Both Tomcat components bundled in the MCP distribution match the versions listed in LICENSE.  ### Result Review Result: Mergeable  No blocking issues or further changes are required.  ### Evidence All 349 tests passed, along with distribution verification and functional testing against a real database. Only the versions of the two Tomcat components changed in the dependency tree.  ### Coverage The standalone local candidate is based on d4d659545b9 and covers both changed files. Two independent reviews and the coordinator's verification passed. The review covered code correctness only. CI was not reviewed.
+
+- **Issue #40752** (2026-12-29): **Fix Java coding standards violations across all modules**
+  *Symptoms*: 
+  **Post-Mortem & Fix Analysis**:
+  > ### Summary This PR addresses coding standards violations involving naming, line wrapping, method ordering, collection usage, exception handling, and testing conventions. All additional issues identified during review, including unnecessary map resizing, redundant mocking, and incorrect method ordering, have been resolved.  ### Result Review Result: Mergeable  No blocking issues or recommended changes remain.  ### Evidence Both independent reviews and the final review session validation passed. Production API signatures and accessor compatibility checks passed.  ### Coverage The review covered 421 files and 1,705 change blocks in the local uncommitted changes against b0363f2643a2. E2E scenarios requiring external services or containers were not executed.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1471,217 +1451,368 @@ def compare_github_files(local_paths: Iterable[str], github_files_path: str | No
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `499d504d` (2026-12-27)
-**Commit Message**: Simplify scheduled job progress persistence test and bound asynchronous waits (#40695)
+### Incident Patch 1: `15ba9515` (2026-12-29)
+**Commit Message**: Align GitHub Actions matrix limits, job timeouts and display names (#40744)
 
-**File**: `data-pipeline/core/src/test/java/org/apache/shardingsphere/data/pipeline/core/job/progress/persist/PipelineJobProgressPersistServiceTest.java` (modified, +39/-0)
+* Improve CDC job initialization failure tests
+
+* Align GitHub Actions matrix limits, job timeouts and display names
+
+**File**: `.github/workflows/ci-graalvm.yml` (modified, +2/-1)
 ```diff
-@@ -30,23 +30,31 @@
- import org.apache.shardingsphere.test.infra.framework.extension.log.LogCaptureAssertion;
- import org.apache.shardingsphere.test.infra.framework.extension.log.LogCaptureExtension;
- import org.apache.shardingsphere.test.infra.framework.extension.log.LogCaptureSettings;
-+import org.awaitility.Awaitility;
- import org.junit.jupiter.api.AfterEach;
- import org.junit.jupiter.api.Test;
- import org.junit.jupiter.api.extension.ExtendWith;
- import org.mockito.MockedConstruction;
- import org.mockito.MockedStatic;
-+import org.mockito.ScopedMock;
- import org.mockito.internal.configuration.plugins.Plugins;
+@@ -56,6 +56,7 @@ jobs:
+     runs-on: ${{ matrix.os }}
+     timeout-minutes: 90
+     strategy:
++      max-parallel: 15
+       fail-fast: false
+       matrix:
+         # TODO After the issue at https://github.com/apache/shardingsphere/issues/38857 is resolved, add `windows-latest`
+@@ -72,7 +73,7 @@ jobs:
+         with:
+           distribution: 'graalvm-community'
+       # TODO Remove this workaround after. The graalvm native image built with windows server is missing some GRMs for testcontainers
+-      - name: Run test with GraalVM CE
++      - name: Run Test with GraalVM CE
+         if: matrix.os == 'windows-latest'
+         run: ./mvnw -PgenerateMetadata -T1C clean verify
+       - name: Run Native Tests with GraalVM CE
+```
+
+**File**: `.github/workflows/e2e-mcp.yml` (modified, +1/-1)
+```diff
+@@ -261,7 +261,7 @@ jobs:
+     timeout-minutes: 60
+     strategy:
+       fail-fast: false
+-      max-parallel: 20
++      max-parallel: 15
+       matrix:
+         include:
+           - id: http-read-only-query
+```
+
+**File**: `.github/workflows/nightly-build.yml` (modified, +4/-3)
+```diff
+@@ -100,6 +100,7 @@ jobs:
+       contents: read
+       packages: write
+     strategy:
++      max-parallel: 15
+       matrix:
+         os: [ 'ubuntu-latest', 'ubuntu-24.04-arm' ]
+     runs-on: ${{ matrix.os }}
+@@ -113,12 +114,12 @@ jobs:
+           registry: ${{ env.HUB }}
+           username: ${{ github.actor }}
+           password: ${{ secrets.GITHUB_TOKEN }}
+-      - name: Push dynamic linked Docker Image by x64 or arm64
++      - name: Push Dynamically Linked Docker Image for x64/arm64
+         run: ./mvnw -am -pl distribution/proxy-native -T1C "-Pdocker.push.native.linux" -Dproxy.native.image.repository=${{ env.PROXY_NATIVE }} -Dproxy.native.image.tag=${{ github.run_id }} "-DskipTests" clean package
+-      - name: Push mostly static linked Docker Image by x64
++      - name: Push Mostly Statically Linked Docker Image for x64
+         if: matrix.os == 'ubuntu-latest'
+         run: ./mvnw -am -pl distribution/proxy-native -T1C "-Pdocker.push.native.linux" -Dproxy.native.image.repository=${{ env.PROXY_NATIVE }} -Dproxy.native.image.tag=${{ github.run_id }}-mostly "-Dproxy.native.dockerfile=Dockerfile-linux-mostly" "-DskipTests" clean package
+-      - name: Push fully static linked Docker Image by x64
++      - name: Push Fully Statically Linked Docker Image for x64
+         if: matrix.os == 'ubuntu-latest'
+         run: ./mvnw -am -pl distribution/proxy-native -T1C "-Pdocker.push.native.linux" -Dproxy.native.image.repository=${{ env.PROXY_NATIVE }} -Dproxy.native.image.tag=${{ github.run_id }}-static "-Dproxy.native.dockerfile=Dockerfile-linux-static" "-DskipTests" clean package
  
- import java.lang.reflect.Field;
-+import java.util.ArrayList;
-+import java.util.Collection;
- import java.util.Map;
- import java.util.Optional;
-+import java.util.concurrent.ExecutorService;
- import java.util.concurrent.ThreadLocalRandom;
-+import java.util.concurrent.TimeUnit;
-+import java.util.concurrent.atomic.AtomicReference;
+```
+
+**File**: `.github/workflows/nightly-check.yml` (modified, +3/-3)
+```diff
+@@ -59,7 +59,7 @@ jobs:
+     steps:
+       - uses: actions/checkout@v7.0.1
+       - run: sudo npm install -g markdown-link-check@3.10.0
+-      - name: Check dead link
++      - name: Check Dead Links
+         run: |
+           IGNORED_PATH_LIST=("./docs/document/themes" "./docs/community/content/powered-by" "./docs/blog/content/material" "./docs/blog/themes" "./docs/community/themes")
+           ignore_current_file=false
+@@ -209,12 +209,12 @@ jobs:
+       - uses: ./.github/actions/setup-build-environment
+       - name: Install Project
+         run: ./mvnw clean install -DskipTests -T1C
+-      - name: Build with maven and execute jacoco aggregation script
++      - name: Build with Maven, Then Run JaCoCo Aggregation Script
+         run: |
+           ./mvnw -V verify -Djacoco.skip=false -Dmaven.test.failure.ignore=true -DfailIfNoTests=false -Dsurefire.failIfNoSpecifiedTests=false &&
+           chmod +x ./.github/workflows/resources/scripts/unit-test-coverage-merge/code-coverage-merge.sh &&
+           ./.github/workflows/resources/scripts/unit-test-coverage-merge/code-coverage-merge.sh ${{ github.workspace }}
+-      - name: Upload coverage reports to codecov
++      - name: Upload Coverage Reports to Codecov
+         uses: codecov/codecov-action@0fb7174895f61a3b6b78fc075e0cd60383518dac # v5
+         with:
+           token: ${{ secrets.CODECOV_TOKEN }}
+```
+
+**File**: `.github/workflows/nightly-e2e-sql.yml` (modified, +1/-1)
+```diff
+@@ -89,7 +89,7 @@ jobs:
+     needs: [ prepare-e2e-artifacts, global-environment ]
+     if: ${{ needs.global-environment.outputs.GLOBAL_JOB_ENABLED == 'true' }}
+     runs-on: ${{ needs.global-environment.outputs.GLOBAL_RUNS_ON }}
+-    timeout-minutes: 200
++    timeout-minutes: 180
+     strategy:
+       max-parallel: 15
+       fail-fast: false
+```
+
+**File**: `.github/workflows/nightly-sql-parser.yml` (modified, +1/-1)
+```diff
+@@ -15,7 +15,7 @@
+ # limitations under the License.
+ #
  
- import static org.hamcrest.MatcherAssert.assertThat;
- import static org.hamcrest.Matchers.is;
- import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
- import static org.junit.jupiter.api.Assertions.assertFalse;
- import static org.junit.jupiter.api.Assertions.assertTrue;
-+import static org.mockito.Mockito.RETURNS_DEEP_STUBS;
- import static org.mockito.Mockito.doNothing;
- import static org.mockito.Mockito.mock;
- import static org.mockito.Mockito.mockConstruction;
-@@ -121,6 +129,37 @@ void assertNotifyPersistSchedulesPendingItem() {
-         }
-     }
-     
-+    @Test
-+    void assertNotifyPersistWhenScheduledItemContextPresent() throws Exception {
-+        String jobId = "jTS02_scheduler";
-+        int shardingItem = 2;
-+        PipelineJobItemContext jobItemContext = mock(PipelineJobItemContext.class);
-+        PipelineJobType<?> jobType = mock(PipelineJobType.class, RETURNS_DEEP_STUBS);
-+        when(jobType.getType()).thenReturn("TS");
-+        Field field = PipelineJobProgressPersistService.class.getDeclaredField("JOB_PERSIST_EXECUTOR");
-+        ExecutorService executor = (ExecutorService) Plugins.getMemberAccessor().get(field, PipelineJobProgressPersistService.class);
-+        AtomicReference<PipelineJobItemManager<?>> itemManager = new AtomicReference<>();
-+        Collection<ScopedMock> mocks = new ArrayList<>(3);
-+        try (AutoCloseable ignored = () -> executor.submit(() -> mocks.forEach(ScopedMock::close)).get(5L, TimeUnit.SECONDS)) {
-+            executor.submit(() -> {
-+                MockedStatic<PipelineJobRegistry> registry = mockStatic(PipelineJobRegistry.class);
-+                mocks.add(registry);
-+                registry.when(() -> PipelineJobRegistry.getItemContext(jobId, shardingItem)).thenReturn(Optional.of(jobItemContext));
-+                MockedStatic<TypedSPILoader> loader = mockStatic(TypedSPILoader.class);
-+                mocks.add(loader);
-+                loader.when(() -> TypedSPILoader.getService(PipelineJobType.class, "TS")).thenReturn(jobType);
-+                mocks.add(mockConstruction(PipelineJobItemManager.class, (mock, context) -> itemManager.set(mock)));
-+            }).get(5L, TimeUnit.SECONDS);
-+            PipelineJobProgressPersistService.add(jobId, shardingItem);
-+            PipelineJobProgressPersistContext persistContext = getJobProgressPersistMap().get(jobId).get(shardingItem);
-+            PipelineJobProgressPersistService.notifyPersist(jobId, shardingItem);
-+            Awaitility.await().atMost(5L, TimeUnit.SECONDS).untilAsserted(() -> assertThat(persistContext.getUnhandledEventCount().get(), is(0L)));
-+            verify(itemManager.get()).updateProgress(jobItemContext);
-+        } finally {
-+            PipelineJobProgressPersistService.remove(jobId);
-+        }
-+    }
-+    
-     @SuppressWarnings("rawtypes")
-     @Test
-     void assertPersistNowUpdatesProgressWhenJobItemContextPresent() {
+-name: Nightly - SQL parser loading from external cases
++name: Nightly - SQL Parser
+ 
+ on:
+   schedule:
+```
+
+**File**: `CODE_OF_CONDUCT.md` (modified, +2/-2)
+```diff
+@@ -187,5 +187,5 @@ The following code of conduct is based on full compliance with the [Apache Softw
+   For example, the top-level `name` in `nightly-e2e-operation.yml` is `Nightly - E2E Operation`.
+ - The `name` attribute under Step should describe the function of the step, with the first letter of each word capitalized and prepositions in lowercase. For example: `Build Project with Maven`.
+ - The `job` attribute naming in Workflow must be unique within the Workflow.
+-- When using `matrix`, you must add job parallelism limit of 20. For example: `max-parallel: 20`.
+-- Must set timeout for jobs, maximum not exceeding 1 hour. For example: `timeout-minutes: 10`.
++- Every job that uses a matrix must set `max-parallel: 15` under `strategy`.
++- Every job that specifies `runs-on` must set `timeout-minutes` to at most 180 (3 hours).
+```
+
+**File**: `docs/community/content/involved/conduct/code.cn.md` (modified, +2/-2)
+```diff
+@@ -197,5 +197,5 @@ chapter = true
+   例如，`nightly-e2e-operation.yml` 的顶层 `name` 为 `Nightly - E2E Operation`。
+ - Step 下的 `name` 属性应该描述 step 的功能，每个单词首字母大写，介词小写。例如：`Build Project with Maven`。
+ - Workflow 中的 `job` 属性命名，须在 Workflow 中保持唯一。
+-- 使用 `matrix` 的时候，必须添加作业并行度限制为 20。例如：`max-parallel: 20`。
+-- 必须为作业设置超时时间，最大不超过 1 小时。例如：`timeout-minutes: 10`。
++- 每个使用 `matrix` 的作业都必须在 `strategy` 下设置 `max-parallel: 15`。
++- 每个指定了 `runs-on` 的作业都必须设置 `timeout-minutes`，且不得超过 180 分钟（3 小时）。
 ```
 
 ---
 
-### Incident Patch 2: `f2bff5bd` (2026-12-27)
-**Commit Message**: Refine production class modifiers and migrate Snowflake clock tests to Mockito (#40689)
+### Incident Patch 2: `d4d65954` (2026-12-29)
+**Commit Message**: Fix Java coding standards violations across all modules (#40752)
 
-**File**: `data-pipeline/core/src/main/java/org/apache/shardingsphere/data/pipeline/core/ingest/dumper/inventory/InventoryDumper.java` (modified, +1/-1)
+**File**: `agent/core/src/main/java/org/apache/shardingsphere/agent/core/advisor/config/AdvisorConfigurationLoader.java` (modified, +2/-0)
 ```diff
-@@ -230,7 +230,7 @@ protected void doStop() {
-         Optional.ofNullable(runningStatement.get()).ifPresent(PipelineJdbcUtils::cancelStatement);
-     }
-     
--    private class RecordTableInventoryDumpCalculator extends AbstractRecordTableInventoryCalculator<List<DataRecord>, DataRecord> {
-+    private final class RecordTableInventoryDumpCalculator extends AbstractRecordTableInventoryCalculator<List<DataRecord>, DataRecord> {
-         
-         RecordTableInventoryDumpCalculator(final int chunkSize) {
-             super(chunkSize, StreamingRangeType.SMALL);
-```
-
-**File**: `data-pipeline/core/src/main/java/org/apache/shardingsphere/data/pipeline/core/ingest/dumper/inventory/query/calculator/AbstractStreamingTableInventoryCalculator.java` (modified, +2/-2)
-```diff
-@@ -52,7 +52,7 @@ public final Iterable<S> calculate(final TableInventoryCalculateParameter param)
-      * It's not thread-safe, it should be executed in only one thread at the same time.
-      */
-     @RequiredArgsConstructor
--    private class ResultIterable implements Iterable<S> {
-+    private final class ResultIterable implements Iterable<S> {
-         
-         private final TableInventoryCalculateParameter param;
-         
-@@ -63,7 +63,7 @@ private class ResultIterable implements Iterable<S> {
-     }
-     
-     @RequiredArgsConstructor
--    private class ResultIterator implements Iterator<S> {
-+    private final class ResultIterator implements Iterator<S> {
-         
-         private final AtomicBoolean currentChunkCalculated = new AtomicBoolean();
-         
-```
-
-**File**: `data-pipeline/core/src/main/java/org/apache/shardingsphere/data/pipeline/core/ingest/record/DataRecord.java` (modified, +1/-1)
-```diff
-@@ -138,7 +138,7 @@ public Key getOldKey() {
-      */
-     @RequiredArgsConstructor
-     @EqualsAndHashCode
--    public static class Key {
-+    public static final class Key {
-         
-         private final String tableName;
-         
-```
-
-**File**: `data-pipeline/core/src/main/java/org/apache/shardingsphere/data/pipeline/core/task/runner/TransmissionTasksRunner.java` (modified, +1/-1)
-```diff
-@@ -128,7 +128,7 @@ public void stop() {
-         incrementalTasks.forEach(PipelineTask::stop);
-     }
-     
--    private class InventoryTaskExecuteCallback implements ExecuteCallback {
-+    private final class InventoryTaskExecuteCallback implements ExecuteCallback {
-         
-         @Override
-         public void onSuccess() {
-```
-
-**File**: `data-pipeline/core/src/main/java/org/apache/shardingsphere/data/pipeline/core/util/PipelineDistributedBarrier.java` (modified, +1/-1)
-```diff
-@@ -178,7 +178,7 @@ public void releaseLatch() {
+@@ -22,6 +22,7 @@
+ import org.apache.shardingsphere.agent.core.advisor.config.yaml.loader.YamlAdvisorsConfigurationLoader;
+ import org.apache.shardingsphere.agent.core.advisor.config.yaml.swapper.YamlAdvisorsConfigurationSwapper;
+ 
++import javax.annotation.Nullable;
+ import java.io.IOException;
+ import java.io.InputStream;
+ import java.util.Collection;
+@@ -75,6 +76,7 @@ private static Collection<AdvisorConfiguration> loadAdvisorConfigurations(final
          }
      }
      
--    private class PersistRepositoryLazyInitializer extends LazyInitializer<ClusterPersistRepository> {
-+    private final class PersistRepositoryLazyInitializer extends LazyInitializer<ClusterPersistRepository> {
-         
-         @Override
-         protected ClusterPersistRepository initialize() {
++    @Nullable
+     private static InputStream getResourceStream(final Collection<JarFile> pluginJars, final String pluginType) {
+         String entryName = String.join("/", "META-INF", "conf", getFileName(pluginType));
+         for (JarFile each : pluginJars) {
 ```
 
-**File**: `data-pipeline/dialect/mysql/src/main/java/org/apache/shardingsphere/data/pipeline/mysql/ingest/incremental/client/MySQLBinlogClient.java` (modified, +2/-2)
+**File**: `agent/core/src/test/java/org/apache/shardingsphere/agent/core/advisor/config/AdvisorConfigurationLoaderTest.java` (modified, +1/-1)
 ```diff
-@@ -300,7 +300,7 @@ public Optional<ChannelFuture> closeChannel(final boolean terminate) {
-         return Optional.of(future);
-     }
+@@ -45,7 +45,7 @@ class AdvisorConfigurationLoaderTest {
+     private static final String ADVICE = YamlAdviceFixture.class.getName();
      
--    private class MySQLCommandResponseHandler extends ChannelInboundHandlerAdapter {
-+    private final class MySQLCommandResponseHandler extends ChannelInboundHandlerAdapter {
-         
-         @Override
-         public void channelRead(final ChannelHandlerContext ctx, final Object msg) {
-@@ -318,7 +318,7 @@ public void exceptionCaught(final ChannelHandlerContext ctx, final Throwable cau
+     @Test
+-    void assertLoadAndMergeAdvisorConfigurations() throws IOException {
++    void assertLoad() throws IOException {
+         Path jarFile = Files.createTempFile("advisor-config", ".jar");
+         try (JarOutputStream jarOutputStream = new JarOutputStream(Files.newOutputStream(jarFile))) {
+             writeAdvisorResource(jarOutputStream, "fixture", "constructor");
+```
+
+**File**: `agent/core/src/test/java/org/apache/shardingsphere/agent/core/advisor/config/yaml/swapper/YamlAdvisorConfigurationSwapperTest.java` (modified, +1/-1)
+```diff
+@@ -32,7 +32,7 @@
+ class YamlAdvisorConfigurationSwapperTest {
+     
+     @Test
+-    void assertSwapWithPointcut() throws NoSuchMethodException {
++    void assertSwap() throws NoSuchMethodException {
+         YamlAdvisorConfiguration yamlConfig = new YamlAdvisorConfiguration();
+         yamlConfig.setTarget(getClass().getName());
+         Object adviceMock = mock(Object.class);
+```
+
+**File**: `agent/core/src/test/java/org/apache/shardingsphere/agent/core/advisor/config/yaml/swapper/YamlAdvisorsConfigurationSwapperTest.java` (modified, +1/-1)
+```diff
+@@ -35,7 +35,7 @@
+ class YamlAdvisorsConfigurationSwapperTest {
+     
+     @Test
+-    void assertSwapToObject() {
++    void assertSwap() {
+         Collection<AdvisorConfiguration> actual = YamlAdvisorsConfigurationSwapper.swap(
+                 AgentYamlEngine.unmarshalYamlAdvisorsConfiguration(getClass().getResourceAsStream("/META-INF/conf/advisors.yaml")), "FIXTURE");
+         assertThat(actual.size(), is(1));
+```
+
+**File**: `agent/core/src/test/java/org/apache/shardingsphere/agent/core/plugin/classloader/AgentPluginClassLoaderTest.java` (modified, +2/-2)
+```diff
+@@ -124,8 +124,8 @@ void assertFindResourceReturnsNullWhenUrlMalformed() throws IOException {
+             Collection<JarFile> jars = new LinkedList<>();
+             jars.add(malformedJar);
+             AgentPluginClassLoader classLoader = new AgentPluginClassLoader(new URLClassLoader(new URL[0], null), jars);
+-            URL resourceUrl = classLoader.findResource("malformed.txt");
+-            assertNull(resourceUrl);
++            URL actual = classLoader.findResource("malformed.txt");
++            assertNull(actual);
+             assertFalse(classLoader.findResources("malformed.txt").hasMoreElements());
          }
      }
-     
--    private class MySQLBinlogEventHandler extends ChannelInboundHandlerAdapter {
-+    private final class MySQLBinlogEventHandler extends ChannelInboundHandlerAdapter {
-         
-         private final AtomicReference<MySQLBaseBinlogEvent> lastBinlogEvent;
-         
 ```
 
-**File**: `data-pipeline/scenario/cdc/core/src/main/java/org/apache/shardingsphere/data/pipeline/cdc/CDCJob.java` (modified, +1/-1)
+**File**: `agent/plugins/metrics/type/prometheus/src/test/java/org/apache/shardingsphere/agent/plugin/metrics/prometheus/PrometheusPluginLifecycleServiceIT.java` (modified, +5/-5)
 ```diff
-@@ -225,7 +225,7 @@ private void executeIncrementalTasks(final Collection<CDCJobItemContext> jobItem
+@@ -85,17 +85,17 @@ void assertStart() throws IOException {
      }
      
-     @RequiredArgsConstructor
--    private class CDCExecuteCallback implements ExecuteCallback {
-+    private final class CDCExecuteCallback implements ExecuteCallback {
-         
-         private final String identifier;
-         
+     private ContextManager mockContextManager() {
+-        ShardingSphereMetaData metaData = new ShardingSphereMetaData(Collections.emptyList(), new ResourceMetaData(Collections.emptyMap()),
+-                new RuleMetaData(Collections.emptyList()), new ConfigurationProperties(new Properties()));
++        ShardingSphereMetaData metaData = new ShardingSphereMetaData(Collections.emptyList(), new ResourceMetaData(Collections.emptyMap()), new RuleMetaData(Collections.emptyList()),
++                new ConfigurationProperties(new Properties()));
+         MetaDataContexts metaDataContexts = new MetaDataContexts(metaData, new ShardingSphereStatistics());
+-        ComputeNodeInstanceContext computeNodeInstanceContext = new ComputeNodeInstanceContext(
+-                new ComputeNodeInstance(mock(InstanceMetaData.class)), new ModeConfiguration("Standalone", null), new EventBusContext());
++        ComputeNodeInstanceContext computeNodeInstanceContext = new ComputeNodeInstanceContext(new ComputeNodeInstance(mock(InstanceMetaData.class)), new ModeConfiguration("Standalone", null),
++                new EventBusContext());
+         computeNodeInstanceContext.init(new StandaloneWorkerIdGenerator());
+         return new ContextManager(metaDataContexts, computeNodeInstanceContext, mock(ExclusiveOperatorEngine.class), mock(PersistRepository.class));
+     }
+     
+     @Test
+-    void assertStartForJDBCWithNullHost() throws IOException {
++    void assertStartForJdbcWithNullHost() throws IOException {
+         int port;
+         try (ServerSocket serverSocket = new ServerSocket(0)) {
+             port = serverSocket.getLocalPort();
 ```
 
-**File**: `data-pipeline/scenario/cdc/core/src/main/java/org/apache/shardingsphere/data/pipeline/cdc/config/CDCJobConfiguration.java` (modified, +1/-1)
+**File**: `data-pipeline/api/src/test/java/org/apache/shardingsphere/data/pipeline/api/type/StandardPipelineDataSourceConfigurationTest.java` (modified, +1/-1)
 ```diff
-@@ -69,7 +69,7 @@ public int getJobShardingCount() {
-      */
-     @RequiredArgsConstructor
-     @Getter
--    public static class SinkConfiguration {
-+    public static final class SinkConfiguration {
-         
-         private final CDCSinkType sinkType;
-         
+@@ -53,7 +53,7 @@ class StandardPipelineDataSourceConfigurationTest {
+     private final DatabaseType databaseType = TypedSPILoader.getService(DatabaseType.class, "FIXTURE");
+     
+     @Test
+-    void assertNewInstanceWithYAML() {
++    void assertNewInstanceWithYaml() {
+         assertPipelineDataSourceConfiguration(new StandardPipelineDataSourceConfiguration(SystemResourceFileUtils.readFile("yaml/standard-pipeline-datasource-config.yaml")));
+     }
+     
+```
+
+**File**: `data-pipeline/core/src/main/java/org/apache/shardingsphere/data/pipeline/core/ingest/dumper/inventory/query/IntegerRangeSplittingIterator.java` (modified, +4/-6)
+```diff
+@@ -17,6 +17,8 @@
+ 
+ package org.apache.shardingsphere.data.pipeline.core.ingest.dumper.inventory.query;
+ 
++import org.apache.shardingsphere.infra.exception.ShardingSpherePreconditions;
++
+ import java.math.BigInteger;
+ import java.util.Iterator;
+ import java.util.NoSuchElementException;
+@@ -35,12 +37,8 @@ public final class IntegerRangeSplittingIterator implements Iterator<Range<BigIn
+     private BigInteger current;
+     
+     public IntegerRangeSplittingIterator(final BigInteger lowerBound, final BigInteger upperBound, final BigInteger stepSize) {
+-        if (lowerBound.compareTo(upperBound) > 0) {
+-            throw new IllegalArgumentException("lower bound greater than upper bound");
+-        }
+-        if (stepSize.compareTo(BigInteger.ZERO) < 0) {
+-            throw new IllegalArgumentException("step size is less than zero");
+-        }
++        ShardingSpherePreconditions.checkState(lowerBound.compareTo(upperBound) <= 0, () -> new IllegalArgumentException("lower bound greater than upper bound"));
++        ShardingSpherePreconditions.checkState(stepSize.compareTo(BigInteger.ZERO) >= 0, () -> new IllegalArgumentException("step size is less than zero"));
+         this.upperBound = upperBound;
+         this.stepSize = stepSize;
+         current = lowerBound;
+```
+
+---
+
+### Incident Patch 3: `02fbc974` (2026-12-29)
+**Commit Message**: Fix MySQLTextResultSetRowPacket decoding the NULL marker as an empty string (#40659)
+
+Co-authored-by: Aarish Bhesania <[REDACTED_EMAIL]>
+
+**File**: `database/protocol/dialect/mysql/src/main/java/org/apache/shardingsphere/database/protocol/mysql/packet/command/query/text/MySQLTextResultSetRowPacket.java` (modified, +7/-0)
+```diff
+@@ -19,6 +19,7 @@
+ 
+ import com.google.common.io.ByteStreams;
+ import com.google.common.io.CharStreams;
++import io.netty.buffer.ByteBuf;
+ import lombok.Getter;
+ import lombok.RequiredArgsConstructor;
+ import org.apache.shardingsphere.database.protocol.mysql.packet.MySQLPacket;
+@@ -58,6 +59,12 @@ public final class MySQLTextResultSetRowPacket extends MySQLPacket {
+     public MySQLTextResultSetRowPacket(final MySQLPacketPayload payload, final int columnCount) {
+         data = new ArrayList<>(columnCount);
+         for (int i = 0; i < columnCount; i++) {
++            ByteBuf byteBuf = payload.getByteBuf();
++            if (NULL == byteBuf.getUnsignedByte(byteBuf.readerIndex())) {
++                payload.readInt1();
++                data.add(null);
++                continue;
++            }
+             data.add(payload.readStringLenenc());
+         }
+     }
+```
+
+**File**: `database/protocol/dialect/mysql/src/test/java/org/apache/shardingsphere/database/protocol/mysql/packet/command/query/text/MySQLTextResultSetRowPacketTest.java` (modified, +13/-0)
+```diff
+@@ -71,11 +71,24 @@ class MySQLTextResultSetRowPacketTest {
+     
+     @Test
+     void assertNewWithColumnCount() {
++        when(payload.getByteBuf()).thenReturn(mock(ByteBuf.class));
+         when(payload.readStringLenenc()).thenReturn("value_a", null, "value_c");
+         assertThat(new MySQLTextResultSetRowPacket(payload, 3).getData(), is(Arrays.asList("value_a", null, "value_c")));
+         verify(payload, times(3)).readStringLenenc();
+     }
+     
++    @Test
++    void assertNewWithNullMarker() {
++        ByteBuf byteBuf = Unpooled.wrappedBuffer(new byte[]{1, 'a', (byte) 0xfb, 0, 1, 'b'});
++        try {
++            MySQLTextResultSetRowPacket actual = new MySQLTextResultSetRowPacket(new MySQLPacketPayload(byteBuf, StandardCharsets.UTF_8), 4);
++            assertThat(actual.getData(), is(Arrays.asList("a", null, "", "b")));
++            assertThat(byteBuf.readableBytes(), is(0));
++        } finally {
++            byteBuf.release();
++        }
++    }
++    
+     @Test
+     void assertNewWithZeroColumnCount() {
+         assertTrue(new MySQLTextResultSetRowPacket(payload, 0).getData().isEmpty());
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #40695** (2026-12-27): Simplify scheduled job progress persistence test and bound asynchronous waits (@terrymanu)
-- **PR #40689** (2026-12-27): Refine production class modifiers and migrate Snowflake clock tests to Mockito (@terrymanu)
-- **PR #40681** (2026-12-26): Align Java code and tests with coding standards across modules (@terrymanu)
-- **PR #40680** (2026-12-26): Align Java code and tests with coding standards across modules (@terrymanu)
-- **PR #40644** (2026-12-20): Improve JDBC errors for missing configuration source prefixes (@terrymanu)
-- **PR #40643** (2026-12-19): Add evidence-based response and clarification rules with canary tests (@terrymanu)
+- **PR #40764** (2026-12-30): Upgrade embedded Tomcat to 11.0.30 for MCP and update distribution LICENSE (@terrymanu)
+- **PR #40752** (2026-12-29): Fix Java coding standards violations across all modules (@terrymanu)
+- **PR #40751** (2026-12-29): Align Doris and MySQL SQL visitors with coding standards (@terrymanu)
+- **PR #40749** (2026-12-29): Align Java line wrapping across modules (@terrymanu)
+- **PR #40745** (2026-12-29): Streamline 5.5.4 release notes and clarify upgrade changes (@terrymanu)
+- **PR #40744** (2026-12-29): Align GitHub Actions matrix limits, job timeouts and display names (@terrymanu)
 
 ---
 
@@ -1701,50 +1832,32 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Simplify scheduled job progress persistence test and bound asynchronous waits
+## X. Align GitHub Actions matrix limits, job timeouts and display names
 
 **RULE**:
-When implementing operations in `data-pipeline/core/src/test/java/org/apache/shardingsphere/data/pipeline/core/job/progress/persist/PipelineJobProgressPersistServiceTest.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/shardingsphere. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/ci-graalvm.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/shardingsphere. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `499d504d`: Simplify scheduled job progress persistence test and bound asynchronous waits. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `15ba9515`: Align GitHub Actions matrix limits, job timeouts and display names. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `data-pipeline/core/src/test/java/org/apache/shardingsphere/data/pipeline/core/job/progress/persist/PipelineJobProgressPersistServiceTest.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci-graalvm.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-import org.awaitility.Awaitility;
-import org.mockito.ScopedMock;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.atomic.AtomicReference;
-import static org.mockito.Mockito.RETURNS_DEEP_STUBS;
-    @Test
-    void assertNotifyPersistWhenScheduledItemContextPresent() throws Exception {
-        String jobId = "jTS02_scheduler";
-        int shardingItem = 2;
-        PipelineJobItemContext jobItemContext = mock(PipelineJobItemContext.class);
-        PipelineJobType<?> jobType = mock(PipelineJobType.class, RETURNS_DEEP_STUBS);
-        when(jobType.getType()).thenReturn("TS");
-        Field field = PipelineJobProgressPersistService.class.getDeclaredField("JOB_PERSIST_EXECUTOR");
-        ExecutorService executor = (ExecutorService) Plugins.getMemberAccessor().get(field, PipelineJobProgressPersistService.class);
-        AtomicReference<PipelineJobItemManager<?>> itemManager = new AtomicReference<>();
-        Collection<ScopedMock> mocks = new ArrayList<>(3);
-        try (AutoCloseable ignored = () -> executor.submit(() -> mocks.forEach(ScopedMock::close)).get(5L, TimeUnit.SEC
+      max-parallel: 15
+      - name: Run Test with GraalVM CE
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+      - name: Run test with GraalVM CE
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `499d504d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `15ba9515` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
