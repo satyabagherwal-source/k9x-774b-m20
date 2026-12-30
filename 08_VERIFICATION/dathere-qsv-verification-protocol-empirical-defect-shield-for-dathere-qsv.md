@@ -4,22 +4,22 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "193c0e36",
+  "source_version": "f619311f",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-30T00:27:47.662Z",
+  "timestamp": "2026-12-30T01:31:01.332Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `193c0e36`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-30T00:27:47.662Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `f619311f`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-30T01:31:01.332Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `dathere/qsv` (Commit: `193c0e36`)
+- **Target Repository**: `dathere/qsv` (Commit: `f619311f`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T00:27:44.846Z  
+> **Harvest Timestamp**: 2026-12-30T01:30:58.913Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3941 stars
+- **Stars / Engagement**: 3942 stars
 
 ---
 
@@ -2235,323 +2235,366 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `193c0e36` (2026-12-30)
-**Commit Message**: feat(validate): read cells by their coded values' types and list the codes in errors (#5280)
+### Incident Patch 1: `f619311f` (2026-12-30)
+**Commit Message**: feat(writestat): read value labels and number types from standard JSON Schemas (#5287)
 
-* feat(validate): read cells by their coded values' types and list the codes in errors
+* feat(writestat): read value labels and number types from standard JSON Schemas
 
-A column without a `type` was always read as text, so the numbers and
-booleans in its `enum`, `const`, `oneOf` or `anyOf` never matched and valid
-rows were rejected. Infer the types from those keywords, also through local
-`$ref`s. An explicit `type` still decides, and a column whose listed strings
-would then read as numbers or booleans is still read as text.
+--dictionary takes value labels from `oneOf` branches with a `const` and a
+`title`, in the column or in the `$defs` entry its `$ref` names, unless
+`x-qsv.value_labels` is present. Columns without an `x-qsv.qsv_type` are
+written as numbers if their schema allows only numbers.
 
-When a cell matches none of the coded values in a `oneOf` or `anyOf`, list
-them with their titles, as `enum` errors do.
+Labels the output can't hold, including number codes on a text column, are
+refused before --output is created.
 
 Part of #5269
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-* fix(validate): list coded values only for the cell that failed
+* fix(writestat): find number types and labels in enum, anyOf and shared definitions
 
-A row-level `anyOf` listed the codes of different columns as if they were
-alternatives for the row; it keeps jsonschema's message now. Also collapse
-tabs and newlines in titles, which broke the TSV error report, show the
-titles of null and single-value `enum` branches, and let a definition's
-`type` decide every branch that refers to it, not only the first.
+A schema that allows only numbers through `enum`, `const`, `anyOf` or a
+branch's `$ref` types its column as a number too, and a nullable shared code
+list keeps its labels. `x-qsv` metadata in the `$defs` entry is also used.
 
-Co-Authored-By: Claude Opus 5.6 <[REDACTED
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-**File**: `CHANGELOG.md` (modified, +2/-0)
+---------
+
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `CHANGELOG.md` (modified, +4/-0)
 ```diff
-@@ -42,6 +42,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  
- ### Changed
+ ### Breaking Changes
  
-+- `validate` lists the allowed values, with their `title`s, when a cell matches none of the coded values in a `oneOf` or `anyOf`: `9 is not one of 1 (Active), 2 (Offline) or null` instead of `9 is not valid under any of the schemas listed in the 'oneOf' keyword`. Scripts that match the old text need updating ([#5280](https://github.com/dathere/qsv/pull/5280), part of [#5269](https://github.com/dathere/qsv/issues/5269)).
- - `diff` now uses [`qsv-diff`](https://crates.io/crates/qsv-diff) 0.2, our fork of `csv-diff`, which has the speedup and several of the `diff` fixes in this release ([#5244](https://github.com/dathere/qsv/pull/5244)).
- - `diff` compares CSVs faster, because `qsv-diff` passes rows between threads in batches of 256. In its own benchmarks, comparing two 1M-row, 9-column CSVs took 13 to 29% less time, with the same peak memory. Output is unchanged ([qsv-diff#13](https://github.com/dathere/qsv-diff/pull/13), [#5243](https://github.com/dathere/qsv/pull/5243)).
- - `qsv-stats` 0.60 ([release notes](https://github.com/dathere/qsv-stats/releases/tag/0.60.0), [#5227](https://github.com/dathere/qsv/pull/5227)) fixes these `stats --percentiles` bugs on the exact (default, unweighted) path:
-@@ -100,6 +101,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
++- `writestat --dictionary`: a column without an `x-qsv.qsv_type` is now written as a number if its schema (such as one from `qsv schema`) allows only `integer` or `number` values (and null). It used to be written as text. A cell that isn't such a number, like `N/A`, or `1.0` in an `integer` column, is now an error, and leading zeros are dropped, so declare codes like `007` as `string`. Dictionaries from `readstat` and `describegpt` record `qsv_type`, so they aren't affected ([#5287](https://github.com/dathere/qsv/pull/5287), part of [#5269](https://github.com/dathere/qsv/issues/5269)).
++- `writestat --dictionary`: the `title`s of `oneOf` and `anyOf` coded values, which used to be ignored, are now value labels. Where they can't be written (SAS transport and SPSS portable files, and text or true/false codes in any format), the command now fails unless `--lossy` is passed, as it already did for `x-qsv.value_labels` ([#5287](https://github.com/dathere/qsv/pull/5287), part of [#5269](https://github.com/dathere/qsv/issues/5269)).
+ - `diff` now fails when a CSV's stats cache proves that its `--key` values aren't unique, naming the file and the key. Duplicate keys were always unsupported, and make the output differ from run to run. The check only uses an existing, up-to-date cache with exact cardinalities (`qsv stats --cardinality --stats-jsonl`, or one left by a command such as `frequency`), so the same `diff` can succeed without a cache. Use `--check-keys off` for the old behavior ([#5240](https://github.com/dathere/qsv/pull/5240)).
+ - `foreach`: a value is now always passed as one argument, so a column that holds several arguments (e.g. `-i foo`) no longer gets split into them. Quotes in a value are passed on instead of removed. To have values split as before, run the command through a shell: `sh -c 'cmd {}'`. Only do that with values you trust, since the shell interprets them: a value such as `x; rm -rf .` would run `rm`. A command that is just `{}` still runs the value as a whole command line. ([#5275](https://github.com/dathere/qsv/pull/5275))
+ - `geocode reverse` and `reversenow`: `-k`/`--k_weight`, which favors more populated cities, was accepted but ignored. It now works on the 100 nearest cities, and is spelled `--k-weight`; the old spelling still works. Commands that already pass it used to get the nearest city, and now get a weighted result. Useful weights are very small (about `1e-9` to `1e-7`); one like `5` can return a big city that is far away. ([#5273](https://github.com/dathere/qsv/pull/5273))
+@@ -23,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  
- ### Fixed
+ ### Added
  
-+- `validate`: a column without a `type` was always read as text, so numbers and booleans listed in its `enum`, `const`, `oneOf` or `anyOf` never matched, and valid rows were rejected. Cells are now read as the types those values and subschemas have, also through a local `$ref`. A `type` still decides when there is one. A column whose listed strings would then read as numbers or booleans, such as `"enum": ["1", 2]`, is still read as text. Otherwise, a column that allows both strings and numbers reads cells that look like numbers as numbers, as it already did with `"type": ["string", "integer"]`. So a cell like `12345` that only matched a string `pattern` can now fail ([#5280](https://github.com/dathere/qsv/pull/5280), part of [#5269](https://github.com/dathere/qsv/issues/5269)).
- - `foreach`: a value was split into several arguments at spaces, and characters such as `:`, `=`, `@` and accented letters were dropped from it. The help's own example, `foreach filename 'rm {}'`, ran `rm my file.txt` for a file named `my file.txt`, deleting `my` and `file.txt` instead. The command is now split before the value is substituted, so a value always stays in one argument, unchanged, and an empty value is an empty argument instead of none. If `{}` is where the program goes and the value is empty, the row is reported as an empty command instead of running the next argument as the program. See Breaking Changes for commands that relied on the splitting. ([#5275](https://github.com/dathere/qsv/pull/5275))
- - `joinp`: with `-i`, `-z` or `-N`, matching rows were silently missing if a join key was read as a number in one file and as text in the other, or as an integer in one and a decimal in the other. `00501` didn't match `00501` if the other file also had `K1A 0B1`, and `3` didn't match `3` if it also had `2.5`. `--left-anti` returned such rows as unmatched. These keys are now matched by their text in the files. **Some keys that used to match no longer do**, when they are typed differently and written differently: `007` in a file of integers and `7` in a file with text keys no longer match with `-i` (add `-z` to match them), and neither do `1.50` and `1.5` with `-i` or `-z`. `join -i` doesn't match these either. `--filter-left`, `--filter-right`, `--sql-filter` and the output still see the key with its type. Without these options, such a join still fails with a type mismatch. ([#5276](https://github.com/dathere/qsv/pull/5276))
- - `describegpt` rejects a file with no data rows before calling the LLM. It used to send the LLM a prompt without any data in it, and return whatever it made up ([#5258](https://github.com/dathere/qsv/pull/5258)).
++- `writestat --dictionary` takes value labels from any JSON Schema that lists coded values as `oneOf` or `anyOf` branches with a `const` and a `title`, in the column itself or in the `$defs` entry its `$ref` names, so a standard or FAIR data schema gives labeled SPSS and Stata files. `x-qsv.value_labels`, which `readstat` writes, takes precedence ([#5287](https://github.com/dathere/qsv/pull/5287), part of [#5269](https://github.com/dathere/qsv/issues/5269)).
+ - `diff --check-keys auto|on|off` controls the new duplicate key check (see Breaking Changes). `auto`, the default, only uses an existing stats cache. `on` also checks every key of both CSVs while diffing, so it finds duplicates without a cache and names the line that repeats a key. It takes more time, and 28 to 52 bytes of memory per row. `off` skips the check ([#5240](https://github.com/dathere/qsv/pull/5240)).
+ - `geoconvert -z, --elevation <col>` adds a Z (elevation) column to CSV latitude/longitude input. An empty cell gives a 2D point; a value that isn't a number skips the row. GeoJSON and GeoJSONL output Z as a third position value, and CSV output as ISO WKT (`POINT Z (1 2 3)`), which `geoconvert` reads back. Reprojection leaves Z unchanged, as PROJ does for a horizontal CRS (including across datums and in feet); only a geocentric CRS such as EPSG:4978 transforms it. Vertical datums (geoid grids) aren't supported ([#5203](https://github.com/dathere/qsv/pull/5203), closes [#2689](https://github.com/dathere/qsv/issues/2689)).
+ - `geoconvert --from-crs`/`--to-crs` reproject coordinates between coordinate reference systems, for every input and output format. A CRS is an EPSG code (nearly 6,000 are built in; ones that need datum-shift grid files, such as NAD27, are not supported), a PROJ string or WKT. For example, `--from-crs EPSG:2263` turns NY State Plane easting/northing columns into GeoJSON longitude/latitude. For SHP input, `--to-crs` alone reprojects from the shapefile's `.prj`. Reprojection uses the pure-Rust `proj4rs` crate (a port of PROJ.4), so it needs no PROJ install, works offline and is in every prebuilt. Within a CRS's area of use it agrees with PROJ to within millimetres. Datum shifts use PROJ.4 para
 ```
 
-**File**: `docs/help/validate.md` (modified, +6/-0)
+**File**: `docs/help/writestat.md` (modified, +12/-6)
 ```diff
-@@ -33,6 +33,12 @@ It uses the JSON Schema Validation Specification (draft 2020-12) to validate the
- It validates the structure of the file, as well as the data types and domain/range of the fields.
- See <https://json-schema.org/draft/2020-12/json-schema-validation.html>
- 
-+A cell is read as the JSON type its column's `type` allows. Without a `type`, it is taken from the
-+column's `enum` or `const` values, or from its `oneOf`/`anyOf` subschemas. Coded values can have
-+labels, which the error messages then show:  
+@@ -32,12 +32,18 @@ other character, such as an accented letter or a line break, is an error.
+ The variable metadata comes from a JSON Schema data dictionary (--dictionary).
+ One written by 'qsv readstat --dictionary' brings a converted file back with its
+ variable labels, value labels, missing values & display settings; one written
+-by 'qsv describegpt --dictionary' gives its labels as variable labels. Without
+-a dictionary, the column types are inferred from the CSV: numbers from its stats
+-cache (created beside it if missing, so later runs are faster), and dates, times
+-& true/false values as Polars recognises them. Set QSV_STATSCACHE_MODE to none
+-to have Polars infer every type itself instead, reading the whole file on a
+-single thread, which is much slower.
++by 'qsv describegpt --dictionary' gives its labels as variable labels. In any
++other JSON Schema, a column's "title" is its variable label, and the codes it
++lists in a "oneOf" or "anyOf", each a "const" with a "title", are its value
++labels, whether in the column itself or in the "$defs" entry its "$ref" names.
++Its columns that allow only numbers are written as numbers, "date" ones as
++dates, and all others as text.
 +
-+"status": { "oneOf": [ { "const": 1, "title": "Active" }, { "const": 2, "title": "Offline" } ] }
-+
- qsv supports a custom format - `currency`. This format will only accept a valid currency, defined as:  
++Without a dictionary, the column types are inferred from the CSV: numbers from
++its stats cache (created beside it if missing, so later runs are faster), and
++dates, times & true/false values as Polars recognises them. Set
++QSV_STATSCACHE_MODE to none to have Polars infer every type itself instead,
++reading the whole file on a single thread, which is much slower.
  
- 1. ISO Currency Symbol (optional): This is the ISO 4217 three-character code or currency symbol
+ The dictionary also says how readstat wrote the CSV, and that is undone: the
+ values decoded by the option --value-labels go back to their codes, and the
 ```
 
-**File**: `src/cmd/validate.rs` (modified, +180/-36)
+**File**: `src/cmd/writestat.rs` (modified, +158/-13)
 ```diff
-@@ -22,6 +22,12 @@ It uses the JSON Schema Validation Specification (draft 2020-12) to validate the
- It validates the structure of the file, as well as the data types and domain/range of the fields.
- See https://json-schema.org/draft/2020-12/json-schema-validation.html
- 
-+A cell is read as the JSON type its column's `type` allows. Without a `type`, it is taken from the
-+column's `enum` or `const` values, or from its `oneOf`/`anyOf` subschemas. Coded values can have
-+labels, which the error messages then show:
+@@ -16,12 +16,18 @@ other character, such as an accented letter or a line break, is an error.
+ The variable metadata comes from a JSON Schema data dictionary (--dictionary).
+ One written by 'qsv readstat --dictionary' brings a converted file back with its
+ variable labels, value labels, missing values & display settings; one written
+-by 'qsv describegpt --dictionary' gives its labels as variable labels. Without
+-a dictionary, the column types are inferred from the CSV: numbers from its stats
+-cache (created beside it if missing, so later runs are faster), and dates, times
+-& true/false values as Polars recognises them. Set QSV_STATSCACHE_MODE to none
+-to have Polars infer every type itself instead, reading the whole file on a
+-single thread, which is much slower.
++by 'qsv describegpt --dictionary' gives its labels as variable labels. In any
++other JSON Schema, a column's "title" is its variable label, and the codes it
++lists in a "oneOf" or "anyOf", each a "const" with a "title", are its value
++labels, whether in the column itself or in the "$defs" entry its "$ref" names.
++Its columns that allow only numbers are written as numbers, "date" ones as
++dates, and all others as text.
 +
-+    "status": { "oneOf": [ { "const": 1, "title": "Active" }, { "const": 2, "title": "Offline" } ] }
-+
- qsv supports a custom format - `currency`. This format will only accept a valid currency, defined as:
++Without a dictionary, the column types are inferred from the CSV: numbers from
++its stats cache (created beside it if missing, so later runs are faster), and
++dates, times & true/false values as Polars recognises them. Set
++QSV_STATSCACHE_MODE to none to have Polars infer every type itself instead,
++reading the whole file on a single thread, which is much slower.
  
-  1. ISO Currency Symbol (optional): This is the ISO 4217 three-character code or currency symbol
-@@ -408,9 +414,10 @@ use indicatif::HumanCount;
- #[cfg(any(feature = "feature_capable", feature = "lite"))]
- use indicatif::{ProgressBar, ProgressDrawTarget};
- use jsonschema::{
--    EmailOptions, FancyRegex, Keyword, PatternOptions, Regex, Retrieve, ValidationError,
-+    EmailOptions, FancyRegex, JsonType, Keyword, PatternOptions, Regex, Retrieve, ValidationError,
-     ValidationOptions, Validator,
-     canonical::{self, UnsatisfiableReason},
-+    error::{TypeKind, ValidationErrorKind},
-     json::{Json, JsonNumber, Node, Object, SerdeJson},
-     paths::Location,
- };
-@@ -524,7 +531,8 @@ impl Args {
-     }
+ The dictionary also says how readstat wrote the CSV, and that is undone: the
+ values decoded by the option --value-labels go back to their codes, and the
+@@ -281,6 +287,116 @@ fn text(value: &Value) -> Option<String> {
+         .map(ToString::to_string)
  }
  
--/// The non-string JSON types a column's schema allows (its `type`, ignoring "null"). A cell
-+/// The non-string JSON types a column's schema allows (its `type`, or else those its `enum`,
-+/// `const`, `oneOf` and `anyOf` imply, ignoring "null"). A cell
- /// reads as a number when numbers are allowed and it parses as one, else as a boolean when
- /// booleans are, else as a string; so `["boolean", "integer"]` and `["integer", "boolean"]`
- /// read alike. No flags (a "string" column, or no usable `type`) reads every cell as a string.
-@@ -546,6 +554,19 @@ impl JSONtypes {
-             _ => {},
-         }
-     }
++/// A property & the local definitions (`#/$defs/...`) its `$ref`s lead to.
++fn definitions<'a>(doc: &'a Value, prop: &'a Value) -> Vec<&'a Value> {
++    let mut defs = vec![prop];
++    while let Some(target) = defs
++        .last()
++        .and_then(|def| def["$ref"].as_str()?.strip_prefix('#'))
++        .and_then(|pointer| doc.pointer(pointer))
++        && !defs.iter().any(|def| std::ptr::eq(*def, target))
++    {
++        defs.push(target);
++    }
++    defs
++}
 +
-+    /// Fold in a `type` keyword: one name, or an array of them.
-+    fn allow_type_def(&mut self, type_def: &Value) {
-+        match type_def {
-+            Value::String(type_name) => self.allow(type_name),
-+            Value::Array(type_names) => {
-+                for type_name in type_names.iter().filter_map(Value::as_str) {
-+                    self.allow(type_name);
-+                }
-+            },
-+            _ => {},
++/// The `oneOf` & `anyOf` branches of `defs`.
++fn branches<'a>(defs: &[&'a Value]) -> impl Iterator<Item = &'a Value> {
++    defs.iter()
++        .flat_map(|def| [&def["oneOf"], &def["anyOf"]])
++        .filter_map(Value::as_array)
++        .flatten()
++}
++
++/// Add the codes `prop` lists as `const`s with a `title`. `path` holds the
++/// branches being followed, as `$ref`s can form a cycle.
++fn add_coded_labels<'a>(
++    doc: &'a Value,
++    prop: &'a Value,
++    path: &mut Vec<&'a Value>,
++    labels: &mut Vec<(Value, String)>,
++) {
++    if path.iter().any(|p| std::ptr::eq(*p, prop)) {
++        return;
++    }
++    path.push(prop);
++    for branch in branches(&definitions(doc, prop)) {
++        let code = &branch["const"];
++        if code.is_null() {
++            add_coded_labels(doc, branch, path, labels);
++        } else if let Some(label) = text(&branch["title"]) {
++            // 1 & 1.0 are the same code
++            let listed = labels
++                .iter()
++                .any(|(c, _)| c == code || (code.is_number() && c.as_f64() == code.as_f64()));
++            if !listed {
++                labels.push((code.clone(), label));
++            }
 +        }
 +    }
- }
- 
- #[derive(Serialize, Deserialize)]
-@@ -759,7 +780,7 @@ mod csv_json {
-     }
- 
-     impl<'a> Kind<'a> {
--        fn resolve(text: &'a str, declared: JSONtypes) -> Self {
-+        pub fn resolve(text: &'a str, declared: JSONtypes) -> Self {
-             if text.is_empty() {
-                 return Kind::Null;
-             }
-@@ -2681,14 +2702,18 @@ Try running `qsv validate schema {}` to check the JSON Schema file.", json_schem
-             Some(
-                 errors
-                     .iter()
--                    .map(|e| FieldError {
--                        field:   instance_field(e.instance_path()),
--                        rule:    sarif_rule_for_keyword(e.kind().keyword()),
--                        message: if mask_values {
-+                    .map(|e| {
-+                        let message = if mask_values {
-                             e.masked_with(MASK_PLACEHOLDER).to_string()
-                         } else {
-                             e.to_string()
--                        },
-+                        };
-+                        FieldError {
-+                            field:   instance_field(e.instance_path()),
-+                            rule:    sarif_rule_for_keyword(e.kind().keyword()),
-+                            message: coded_values_message(e, &message, &schema_json)
-+                                .unwrap_or(message),
-+                        }
-                     })
-                     .collect(),
-             )
-@@ -4068,43 +4093,162 @@ fn get_json_types(headers: &ByteRecord, schema: &Value) -> CliResult<Vec<(String
-             return fail_encoding_clierror!("CSV header is not valid UTF-8: {s}");
-         };
- 
--        let mut json_type = JSONtypes::default();
--        match schema_properties
-+        let json_type = schema_properties
-             .get(key)
--            .and_then(|field_def| field_type_def(schema, field_def))
--        {
--            Some(Value::String(type_name)) => json_type.allow(type_name),
--            Some(Value::Array(type_names)) => {
--                for type_name in type_names.iter().filter_map(Value::as_str) {
--                    json_type.allow(type_name);
--                }
--            },
--            _ => {},
--        }
--
-+            .map_or_default(|field_def| column_types(schema, field_def));
-         header_types.push((key.to_owned(), json_type));
-     }
-     Ok(header_types)
- }
- 
--/// A property's `type`: its own, or else the one its local `$ref` (`#/...`) chain point
++    path.pop();
++}
++
++/// Add the JSON types `prop` allows: those of its `type`, else of the values
++/// it lists, else of its branches. "any" if nothing limits them.
++fn add_json_types<'a>(
++    doc: &'a Value,
++    prop: &'a Value,
++    path: &mut Vec<&'a Value>,
++    types: &mut Vec<&'a str>,
++) {
++    if path.iter().any(|p| std::ptr::eq(*p, prop)) {
++        types.push("any");
++        return;
++    }
++    let defs = definitions(doc, prop);
++    if let Some(def) = defs.iter().find_map(|def| def.get("type")) {
++        match def {
++            Value::Array(list) => types.extend(list.iter().filter_map(Value::as_str)),
++            def => types.extend(def.as_str()),
++        }
++        return;
++    }
++    let values = defs.iter().find_map(|def| {
++        def.get("const")
++            .map(std::slice::from_ref)
++            .or_else(|| def["enum"].as_array().map(Vec::as_slice))
++    });
++    if let Some(values) = values {
++        types.extend(values.iter().map(|value| match value {
++            Value::Null => "null",
++            Value::Number(n) if n.is_f64() => "number",
++            Value::Number(_) => "integer",
++            _ => "any",
++        }));
++        return;
++    }
++    let mut branches = branches(&defs).peekable();
++    if branches.peek().is_none() {
++        types.push("any");
++    }
++    path.push(prop);
++    for branch in branches {
++        add_json_types(doc, branch, path, types);
++    }
++    path.pop();
++}
++
++/// The qsv type of a property that allows only numbers 
 ```
 
-**File**: `tests/test_validate.rs` (modified, +216/-0)
+**File**: `tests/test_writestat.rs` (modified, +301/-0)
 ```diff
-@@ -5631,6 +5631,222 @@ fn validate_ref_beside_a_definition_named_id() {
-     );
+@@ -1344,3 +1344,304 @@ fn writestat_toggle_headers_skips_stats() {
+     wrk.assert_success(&mut cmd);
+     assert_eq!(var(&metadata(&wrk, "out.sav"), "n")["type"], "Numeric");
  }
- 
-+/// A schema whose columns are `properties`, a JSON object, with `defs` as its `$defs`.
-+fn schema_with(properties: &str, defs: &str) -> String {
-+    format!(
-+        r#"{{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","$defs":{defs},"properties":{properties}}}"#
-+    )
++
++/// Write `csv` by a dictionary of `properties` (& the rest of the schema).
++fn write_schema(name: &str, schema: &str, csv: &str, out: &str) -> (Workdir, Value) {
++    let wrk = Workdir::new(name);
++    wrk.create_from_string("dict.json", schema);
++    wrk.create_from_string("orig.csv", csv);
++    writestat(&wrk, out, &[]);
++    let meta = metadata(&wrk, out);
++    (wrk, meta)
 +}
 +
-+#[test]
-+fn validate_infers_cell_types_from_coded_values() {
-+    // without a `type`, every cell was read as a string, so the numbers and booleans listed by
-+    // enum, const, oneOf and anyOf never matched (#5269)
-+    let wrk = Workdir::new("validate_infers_cell_types_from_coded_values");
-+    for (def, valid, invalid) in [
-+        (
-+            r#"{"oneOf":[{"const":1,"title":"A"},{"const":2},{"type":"null"}]}"#,
-+            "1,2,",
-+            "3",
-+        ),
-+        (r#"{"anyOf":[{"const":1},{"const":2}]}"#, "1,2", "3"),
-+        (r#"{"oneOf":[{"const":1.5},{"const":2}]}"#, "1.5,2", "2.5"),
-+        (
-+            r#"{"oneOf":[{"const":true},{"const":null}]}"#,
-+            "true,1,",
-+            "false",
-+        ),
-+        (r#"{"oneOf":[{"const":"01"},{"const":"x"}]}"#, "01,x", "1"),
-+        (
-+            r#"{"oneOf":[{"type":"integer","minimum":5},{"const":"NA"}]}"#,
-+            "5,NA",
-+            "4",
-+        ),
-+        (r#"{"enum":[1,2,null]}"#, "1,2,", "3"),
-+        (r#"{"const":7}"#, "7", "8"),
-+        // codes behind a $ref, as the property and as a branch
-+        (r##"{"$ref":"#/$defs/codes"}"##, "1,2", "3"),
-+        (
-+            r##"{"anyOf":[{"$ref":"#/$defs/codes"},{"type":"null"}]}"##,
-+            "1,2,",
-+            "3",
-+        ),
-+        // an explicit type still works, and still decides
-+        (
-+            r#"{"type":["integer","null"],"oneOf":[{"const":1},{"type":"null"}]}"#,
-+            "1,",
-+            "2",
-+        ),
-+        (
-+            r#"{"type":"string","anyOf":[{"type":"integer"},{"minLength":1}]}"#,
-+            "1,x",
-+            "",
-+        ),
-+    ] {
-+        let schema = schema_with(
-+            &format!(r#"{{"c":{def},"x":{{"type":"string"}}}}"#),
-+            r#"{"codes":{"oneOf":[{"const":1},{"const":2}]}}"#,
-+        );
-+        for cell in valid.split(',') {
-+            let errors = validation_errors(&wrk, &format!("c,x\n{cell},a\n"), &schema);
-+            assert!(errors.is_empty(), "{def} rejected {cell:?}: {errors:?}");
-+        }
-+        let errors = validation_errors(&wrk, &format!("c,x\n{invalid},a\n"), &schema);
-+        assert!(!errors.is_empty(), "{def} accepted {invalid:?}");
++/// The error of writing `csv` by `schema` to `out`, which isn't created.
++fn schema_refused(wrk: &Workdir, schema: &str, csv: &str, out: &str) -> String {
++    wrk.create_from_string("dict.json", schema);
++    wrk.create_from_string("orig.csv", csv);
++    let mut cmd = wrk.command("writestat");
++    cmd.args(["--dictionary", "dict.json", "orig.csv", "-o", out]);
++    let err = wrk.stderr_on_error(&mut cmd);
++    assert!(!wrk.path(out).exists(), "{out} was created");
++    err
++}
++
++// A standard JSON Schema: coded values in a oneOf, no x-qsv
++const ONE_OF_SCHEMA: &str = r#"{
++  "type": "object",
++  "properties": {
++    "station": {"type": "string"},
++    "status": {
++      "title": "Operational status",
++      "type": ["integer", "null"],
++      "oneOf": [
++        {"const": 1, "title": "Active"},
++        {"const": 2, "title": "Offline"},
++        {"const": 2.0, "title": "Offline again"},
++        {"const": 3},
++        {"const": null, "title": "Not reported"},
++        {"type": "null"}
++      ]
 +    }
-+}
++  }
++}"#;
++
++const ONE_OF_CSV: &str = "station,status\nA,1\nB,2\nC,\n";
 +
 +#[test]
-+fn validate_keeps_reading_strings_that_look_like_other_types() {
-+    // read as a number, the cell `1` could no longer match the listed string "1"
-+    let wrk = Workdir::new("validate_keeps_reading_strings_that_look_like_other_types");
-+    for def in [
-+        r#"{"enum":["1",2]}"#,
-+        r#"{"oneOf":[{"type":"string","const":"1"},{"type":"integer","minimum":100}]}"#,
-+    ] {
-+        let schema = schema_with(&format!(r#"{{"c":{def}}}"#), "{}");
-+        assert!(
-+            validation_errors(&wrk, "c\n1\n", &schema).is_empty(),
-+            "{def}"
++fn writestat_one_of_value_labels() {
++    for (out, number) in [("out.sav", "Numeric"), ("out.dta", "Numeric(Byte)")] {
++        let (_wrk, meta) = write_schema(
++            &format!("writestat_one_of_value_labels_{}", &out[4..]),
++            ONE_OF_SCHEMA,
++            ONE_OF_CSV,
++            out,
 +        );
-+    }
-+}
-+
-+#[test]
-+fn validate_reads_numbers_first_with_or_without_a_type() {
-+    // a `pattern` lists no strings to check, so an inferred string-or-integer column reads
-+    // cells the way a declared one does
-+    let wrk = Workdir::new("validate_reads_numbers_first_with_or_without_a_type");
-+    let branches = r#""anyOf":[{"type":"string","pattern":"^([0-9]{5}|NA)$"},{"type":"integer","maximum":100}]"#;
-+    for def in [
-+        format!("{{{branches}}}"),
-+        format!(r#"{{"type":["string","integer"],{branches}}}"#),
-+    ] {
-+        let schema = schema_with(&format!(r#"{{"c":{def}}}"#), "{}");
++        let status = var(&meta, "status");
++        assert_eq!(status["type"], number, "{out}");
++        assert_eq!(status["label"], "Operational status", "{out}");
 +        assert_eq!(
-+            validation_errors(&wrk, "c\n50\nNA\n12345\n", &schema),
-+            ["3\tc\t12345 is not valid under any of the schemas listed in the 'anyOf' keyword"],
-+            "{def}"
++            status["value_labels"],
++            serde_json::json!({"1": "Active", "2": "Offline"}),
++            "{out}"
 +        );
++        assert!(var(&meta, "station")["value_labels"].is_null(), "{out}");
 +    }
 +}
 +
++// Without a `type`, the codes give the column's type
 +#[test]
-+fn validate_infers_types_through_a_ref_cycle() {
-+    let wrk = Workdir::new("validate_infers_types_through_a_ref_cycle");
-+    // two branches back to the same definition: without a visited set, 2^depth lookups. The
-+    // validator treats the cycle itself as it sees fit; reading the types must just end.
-+    let schema = schema_with(
-+        r##"{"c":{"$ref":"#/$defs/a"}}"##,
-+        r##"{"a":{"anyOf":[{"const":1},{"$ref":"#/$defs/b"},{"$ref":"#/$defs/b"}]},"b":{"anyOf":[{"const":2},{"$ref":"#/$defs/a"},{"$ref":"#/$defs/a"}]}}"##,
++fn writestat_one_of_types_from_codes() {
++    let (wrk, meta) = write_schema(
++        "writestat_one_of_types_from_codes",
++        r#"{"properties": {
++          "i": {"oneOf": [{"const": 1, "title": "One"}, {"type": "null"}]},
++          "f": {"oneOf": [{"const": 1, "title": "One"}, {"const": 2.5}, {"const": null}]}
++        }}"#,
++        "i,f\n1,2.5\n,1\n",
++        "out.sav",
 +    );
-+    assert!(validation_errors(&wrk, "c\n1\n2\n", &schema).is_empty());
++    let one = serde_json::json!({"1": "One"});
++    for name in ["i", "f"] {
++        assert_eq!(var(&meta, name)["type"], "Numeric", "{name}");
++        assert_eq!(var(&meta, name)["value_labels"], one, "{name}");
++    }
++    assert_eq!(read_back(&wrk, "out.sav", &[]), "i,f\n1.0,2.5\n,1.0\n");
++}
++
++// Columns sharing one code list in $defs, one through another definition
++#[test]
++fn writestat_one_of_shared_definition() {
++    let (_wrk, meta) = write_schema(
++        "writestat_one_of_shared_definition",
++        r##"{
++          "$defs": {
++            "YesNo": {"type": "integer", "oneOf": [
++              {"const": 1, "title": "Yes"}, {"const": 2, "title": "No"}
++            ]},
++            "Alias": {"$ref": "#/$defs/YesNo"},
++            "Cycle": {"$ref": "#/$defs/Back"},
++            "Back": {"$ref": "#/$defs/Cycle"}
++          },
++          "properties": {
++            "satisfied": {"title": "Satisfied?", "$ref": "#/$defs/YesNo"},
++            "completed": {"$ref": "#/$defs/Alias"},
++            "looped": {"$ref": "#/$defs/Cycle"}
++          }
++        }"##,
++        "satisfied,completed,looped\n1,2,x\n",
++        "out.sav",
++    );
++    let yes_no = serde_json::json!({"1": "Yes", "2": "No"});
++    assert_eq!(var(&meta, "satisfied")["label"], "Satisfied?");
++    assert_eq!(var(&meta, "satisfied")["value_labels"], yes_no);
++    assert_eq!(var(&meta, "completed")["value_labels"], yes_no);
++    assert!(var(&meta, "looped")["value_labels"].is_null());
 +}
 +
 +#[test]
-+fn validate_lists_coded_values_with_their_titles() {
-+    let wrk = Workdir::new("validate_lists_coded_values_with_their_titles");
-+    let defs = r#"{"codes":{"oneOf":[{"const":1,"title":"Active"},{"const":2}]}}"#;
-+    for (def, cell, message) in [
-+        (
-+            r#"{"oneOf":[{"const":1,"title
++fn writestat_x_qsv_value_labels_win_over_one_of() {
++    let (_wrk, meta) = write_schema(
++        "writestat_x_qsv_value_labels_win_over_one_of",
++        r#"{"properties": {"x": {
++          "type": "integer",
++          "oneOf": [{"const": 1, "title": "Standard"}, {"const": 2, "title": "Only here"}],
++          "x-qsv": {"value_labels": [{"value": 1, "label": "qsv"}]}
++        }}}"#,
++        "x\n1\n2\n",
++        "out.sav",
++    );
++    assert_eq!(
++        var(&meta, "x")["value_labels"],
++        serde_json::json!({"1": "qsv"})
++    );
++}
++
++// The ways a standard schema allows only numbers, & ones that allow more
++#[test]
++fn write
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5287** (2026-12-30): feat(writestat): read value labels and number types from standard JSON Schemas (@jqnatividad)
 - **PR #5280** (2026-12-30): feat(validate): read cells by their coded values' types and list the codes in errors (@jqnatividad)
 - **PR #5279** (2026-12-29): fix(sample): don't crash when the --timeseries interval is too large (@dayfarer)
 - **PR #5278** (2026-12-29): build: bump MSRV to 1.101, set trim-paths and install.profile (@jqnatividad)
 - **PR #5277** (2026-12-29): fix(fill): backfill each column with its own first valid value (@Shubham0523)
 - **PR #5276** (2026-12-29): fix(joinp): match keys typed differently in the two files with -i, -z and -N (@prygw)
-- **PR #5275** (2026-12-29): fix(foreach): keep a substituted value in one argument (@prygw)
 
 ---
 
@@ -2571,13 +2614,13 @@ Co-Authored-By: Claude Opus 5.6 <[REDACTED
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. validate): read cells by their coded values' types and list the codes in errors
+## X. writestat): read value labels and number types from standard JSON Schemas
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `193c0e36`: validate): read cells by their coded values' types and list the codes in errors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f619311f`: writestat): read value labels and number types from standard JSON Schemas. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2585,8 +2628,9 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `validate` lists the allowed values, with their `title`s, when a cell matches none of the coded values in a `oneOf` or `anyOf`: `9 is not one of 1 (Active), 2 (Offline) or null` instead of `9 is not valid under any of the schemas listed in the 'oneOf' keyword`. Scripts that match the old text need updating ([#5280](https://github.com/dathere/qsv/pull/5280), part of [#5269](https://github.com/dathere/qsv/issues/5269)).
-- `validate`: a column without a `type` was always read as text, so numbers and booleans listed in its `enum`, `const`, `oneOf` or `anyOf` never matched, and valid rows were rejected. Cells are now read as the types those values and subschemas have, also through a local `$ref`. A `type` still decides when there is one. A column whose listed strings would then read as numbers or booleans, such as `"enum": ["1", 2]`, is still read as text. Otherwise, a column that allows both strings and numbers reads cells that look like numbers as numbers, as it already did with `"type": ["string", "integer"]`. So a cell like `12345` that only matched a string `pattern` can now fail ([#5280](https://github.com/dathere/qsv/pull/5280), part of [#5269](https://github.com/dathere/qsv/is
+- `writestat --dictionary`: a column without an `x-qsv.qsv_type` is now written as a number if its schema (such as one from `qsv schema`) allows only `integer` or `number` values (and null). It used to be written as text. A cell that isn't such a number, like `N/A`, or `1.0` in an `integer` column, is now an error, and leading zeros are dropped, so declare codes like `007` as `string`. Dictionaries from `readstat` and `describegpt` record `qsv_type`, so they aren't affected ([#5287](https://github.com/dathere/qsv/pull/5287), part of [#5269](https://github.com/dathere/qsv/issues/5269)).
+- `writestat --dictionary`: the `title`s of `oneOf` and `anyOf` coded values, which used to be ignored, are now value labels. Where they can't be written (SAS transport and SPSS portable files, and text or true/false codes in any format), the command now fails unless `--lossy` is passed, as it already did for `x-qsv.value_labels` ([#5287](https://github.com/dathere/qsv/pull/5287), part of [#5269](https://github.com/dathere/qsv/issues/5269)).
+- `writestat --dictionary` takes value labels from any JSON Schema that lists coded values as `oneOf` or `anyOf` branches with a `const` and a `title`, in the co
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2596,7 +2640,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `193c0e36` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f619311f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

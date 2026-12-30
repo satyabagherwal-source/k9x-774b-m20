@@ -1,45 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T01:13:47.106Z",
-  "total_cycles_completed": 21288,
-  "total_learnings_persisted": 21288,
-  "total_rules_promoted": 17871,
+  "last_updated": "2026-12-30T01:31:00.942Z",
+  "total_cycles_completed": 21293,
+  "total_learnings_persisted": 21293,
+  "total_rules_promoted": 17876,
   "history": [
-    {
-      "timestamp": "2026-12-29T02:43:31.230Z",
-      "repository": "vi/websocat",
-      "learningId": "learn-github-vi-websocat",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-29T02:43:42.721Z",
-      "repository": "authelia/authelia",
-      "learningId": "learn-github-authelia-authelia",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-29T02:43:45.346Z",
-      "repository": "yugabyte/yugabyte-db",
-      "learningId": "learn-github-yugabyte-yugabyte-db",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-29T02:43:46.810Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-29T02:58:21.397Z",
-      "repository": "chrisbanes/skills",
-      "learningId": "learn-github-chrisbanes-skills",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-29T02:58:28.968Z",
       "repository": "GreptimeTeam/greptimedb",
@@ -1403,6 +1368,41 @@
       "repository": "Bitterbot-AI/bitterbot-desktop",
       "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T01:30:47.485Z",
+      "repository": "oxc-project/oxc",
+      "learningId": "learn-github-oxc-project-oxc",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T01:30:52.406Z",
+      "repository": "makecindy/cindy",
+      "learningId": "learn-github-makecindy-cindy",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T01:30:55.382Z",
+      "repository": "aws/aws-cdk",
+      "learningId": "learn-github-aws-aws-cdk",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T01:30:56.004Z",
+      "repository": "sigstore/cosign",
+      "learningId": "learn-github-sigstore-cosign",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T01:31:00.942Z",
+      "repository": "dathere/qsv",
+      "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

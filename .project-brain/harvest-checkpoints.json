@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-30T01:13:47.110Z",
+  "last_updated": "2026-12-30T01:31:00.945Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "16991979a2671460e49e90f48a3ce250f78d4bc638654503bf6dbc1112329d70",
-      "verified_at": "2026-12-30T00:27:47.158Z",
+      "content_hash": "43fb75283fee78ed5e953170ada98f8e636fd5b87711daa5e9ef2a77b7ab80ec",
+      "verified_at": "2026-12-30T01:31:00.944Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T00:27:47.158Z"
+      "last_updated": "2026-12-30T01:31:00.944Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -5406,14 +5406,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sigstore-cosign",
-      "content_hash": "34d5f2405a1f8aeae70c2ef242c609699e427ed22d6b0a7f0712ef3c8d437785",
-      "verified_at": "2026-12-29T00:03:34.626Z",
+      "content_hash": "465600065aeaaa32024d78e66fabbbb16caac1a743eff8d64e26b4a38a3c948d",
+      "verified_at": "2026-12-30T01:30:56.007Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T00:03:34.626Z"
+      "last_updated": "2026-12-30T01:30:56.007Z"
     },
     "LLPhant/LLPhant": {
       "repository": "LLPhant/LLPhant",
@@ -7326,14 +7326,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aws-aws-cdk",
-      "content_hash": "ba8530419124644f1c37d4a5c354994dadb5ba08a5ec850a731f0939c261bf23",
-      "verified_at": "2026-12-28T19:03:03.048Z",
+      "content_hash": "439fcb6825290f54dd60defaac2bb2550a8e9e72be378f852f8f0d9ee113dd8c",
+      "verified_at": "2026-12-30T01:30:55.385Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T19:03:03.048Z"
+      "last_updated": "2026-12-30T01:30:55.385Z"
     },
     "cockroachdb/cockroach": {
       "repository": "cockroachdb/cockroach",
@@ -11631,14 +11631,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-oxc-project-oxc",
-      "content_hash": "2eb6f4192a87592fd923145ecb67e4fe65362f8055ce8bada99bcf4aa9c3ed35",
-      "verified_at": "2026-12-28T01:32:31.261Z",
+      "content_hash": "197a1aaed8cb8e75fa3175dfbf4931e24f3aefeb41ea37538eef17ab8595f378",
+      "verified_at": "2026-12-30T01:30:47.488Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T01:32:31.261Z"
+      "last_updated": "2026-12-30T01:30:47.488Z"
     },
     "pointfreeco/swift-composable-architecture": {
       "repository": "pointfreeco/swift-composable-architecture",
@@ -16056,14 +16056,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-makecindy-cindy",
-      "content_hash": "9b8e944695d13325a78cc6c4da5995d6b83faa15c2cb5e09320cce0e5080df98",
-      "verified_at": "2026-12-23T01:34:29.341Z",
+      "content_hash": "e2fe6e9a9356c137e1360246a8b59974897136c53d9b5abc58ba1447805fb00a",
+      "verified_at": "2026-12-30T01:30:52.409Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T01:34:29.341Z"
+      "last_updated": "2026-12-30T01:30:52.409Z"
     },
     "Fei2411/DS-Bot": {
       "repository": "Fei2411/DS-Bot",

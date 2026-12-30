@@ -22740,3 +22740,8 @@ Every entry in this ledger must capture:
 | `learn-github-biomejs-biome` | `https://github.com/biomejs/biome` | `9a64530b` | Multi-dimensional audit evidence | 2026-12-30T01:13:34.678Z |
 | `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `f466a985` | Multi-dimensional audit evidence | 2026-12-30T01:13:45.961Z |
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `428d6620` | Multi-dimensional audit evidence | 2026-12-30T01:13:46.928Z |
+| `learn-github-oxc-project-oxc` | `https://github.com/oxc-project/oxc` | `d791631d` | Multi-dimensional audit evidence | 2026-12-30T01:30:47.478Z |
+| `learn-github-makecindy-cindy` | `https://github.com/makecindy/cindy` | `50186546` | Multi-dimensional audit evidence | 2026-12-30T01:30:52.399Z |
+| `learn-github-aws-aws-cdk` | `https://github.com/aws/aws-cdk` | `29c75abf` | Multi-dimensional audit evidence | 2026-12-30T01:30:55.375Z |
+| `learn-github-sigstore-cosign` | `https://github.com/sigstore/cosign` | `ce4ad9d2` | Multi-dimensional audit evidence | 2026-12-30T01:30:55.997Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `f619311f` | Multi-dimensional audit evidence | 2026-12-30T01:31:00.935Z |

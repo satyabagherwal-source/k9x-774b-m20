@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-30T01:13:54.475Z",
+  "updated_at": "2026-12-30T01:31:10.479Z",
   "stats": {
-    "total_discovered": 24411,
-    "approved_pending_harvest": 23222,
+    "total_discovered": 24417,
+    "approved_pending_harvest": 23228,
     "harvested_count": 0,
     "rejected_count": 1189,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 23204,
+      "COMMUNITY_AND_EXPERT": 23210,
       "OFFICIAL_DOCUMENTATION": 701,
       "STANDARDS_AND_SPECIFICATIONS": 278,
       "ENGINEERING_BLOGS": 16,
@@ -528754,6 +528754,138 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md",
         "fileName": "matrixorigin-matrixone-learnings.md"
+      }
+    },
+    "SRC-85FBA4E9534D": {
+      "id": "SRC-85FBA4E9534D",
+      "url": "https://github.com/oxc-project/monitor-oxc/actions/runs/52355231325/job/161935295142",
+      "title": "https://github.com/oxc-project/monitor-oxc/actions/runs/52355231325/job/161935295142",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T01:31:05.529Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oxc-project-oxc-learnings.md",
+        "fileName": "oxc-project-oxc-learnings.md"
+      }
+    },
+    "SRC-675726E582C1": {
+      "id": "SRC-675726E582C1",
+      "url": "https://playground.oxc.rs/?t=codegen&options=%7B%22parser%22%3A%7B%22extension%22%3A%22js%22%2C%22sourceType%22%3A%22unambiguous%22%2C%22preserveParens%22%3Atrue%7D%2C%22run%22%3A%7B%22whitespace%22%3Atrue%2C%22compress%22%3Afalse%2C%22transform%22%3Afalse%2C%22mangle%22%3Afalse%7D%2C%22codegen%22%3A%7B%22normal%22%3Atrue%2C%22jsdoc%22%3Atrue%2C%22annotation%22%3Atrue%2C%22legal%22%3Atrue%7D%7D&code=const+x+%3D+%2F**+%40type+%7BA%7D+*%2F%0A+%2F**+%40type+%7Bunknown%7D+*%2F%7B%7D%3B%0Ax",
+      "title": "https://playground.oxc.rs/?t=codegen&options=%7B%22parser%22%3A%7B%22extension%22%3A%22js%22%2C%22sourceType%22%3A%22unambiguous%22%2C%22preserveParens%22%3Atrue%7D%2C%22run%22%3A%7B%22whitespace%22%3Atrue%2C%22compress%22%3Afalse%2C%22transform%22%3Afalse%2C%22mangle%22%3Afalse%7D%2C%22codegen%22%3A%7B%22normal%22%3Atrue%2C%22jsdoc%22%3Atrue%2C%22annotation%22%3Atrue%2C%22legal%22%3Atrue%7D%7D&code=const+x+%3D+%2F**+%40type+%7BA%7D+*%2F%0A+%2F**+%40type+%7Bunknown%7D+*%2F%7B%7D%3B%0Ax",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T01:31:05.749Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oxc-project-oxc-learnings.md",
+        "fileName": "oxc-project-oxc-learnings.md"
+      }
+    },
+    "SRC-43ED293278E2": {
+      "id": "SRC-43ED293278E2",
+      "url": "https://github.com/oxc-project/oxc/actions/runs/52369187330",
+      "title": "https://github.com/oxc-project/oxc/actions/runs/52369187330",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T01:31:05.951Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oxc-project-oxc-learnings.md",
+        "fileName": "oxc-project-oxc-learnings.md"
+      }
+    },
+    "SRC-72B49FE0CA1C": {
+      "id": "SRC-72B49FE0CA1C",
+      "url": "https://github.com/makecindy/cindy/blob/5386f56a043d3281a619fe7fc694a3763cd10194/apps/desktop/src/renderer/features/bots/botGroupSidebarSession.ts",
+      "title": "https://github.com/makecindy/cindy/blob/5386f56a043d3281a619fe7fc694a3763cd10194/apps/desktop/src/renderer/features/bots/botGroupSidebarSession.ts",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T01:31:07.716Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/makecindy-cindy-learnings.md",
+        "fileName": "makecindy-cindy-learnings.md"
+      }
+    },
+    "SRC-023463E6B4AC": {
+      "id": "SRC-023463E6B4AC",
+      "url": "https://github.com/makecindy/cindy/blob/5386f56a043d3281a61",
+      "title": "https://github.com/makecindy/cindy/blob/5386f56a043d3281a61",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T01:31:07.942Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/makecindy-cindy-learnings.md",
+        "fileName": "makecindy-cindy-learnings.md"
+      }
+    },
+    "SRC-7E0CEC8AFD46": {
+      "id": "SRC-7E0CEC8AFD46",
+      "url": "https://example.com/greetings.git",
+      "title": "https://example.com/greetings.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T01:31:10.479Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aws-aws-cdk-learnings.md",
+        "fileName": "aws-aws-cdk-learnings.md"
       }
     }
   }

@@ -4,22 +4,22 @@
 {
   "source_repository": "aws/aws-cdk",
   "source_url": "https://github.com/aws/aws-cdk",
-  "source_version": "b3cf6de5",
+  "source_version": "29c75abf",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-28T19:03:03.571Z",
+  "timestamp": "2026-12-30T01:30:55.797Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-aws-aws-cdk",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [aws/aws-cdk](https://github.com/aws/aws-cdk) (Revision: `b3cf6de5`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-28T19:03:03.571Z`  
+> **Provenance**: Harvested from [aws/aws-cdk](https://github.com/aws/aws-cdk) (Revision: `29c75abf`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-30T01:30:55.797Z`  
 > **Learning ID**: `learn-github-aws-aws-cdk`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `aws/aws-cdk` (Commit: `b3cf6de5`)
+- **Target Repository**: `aws/aws-cdk` (Commit: `29c75abf`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aws-aws-cdk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aws/aws-cdk](https://github.com/aws/aws-cdk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T19:03:00.804Z  
+> **Harvest Timestamp**: 2026-12-30T01:30:53.179Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The AWS Cloud Development Kit is a framework for defining cloud infrastructure in code
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 13011 stars
+- **Stars / Engagement**: 13027 stars
 
 ---
 
@@ -1216,625 +1216,244 @@ export abstract class OnlineEvaluationBase extends Resource implements IOnlineEv
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `93c75d7c` (2026-12-28)
-**Commit Message**: fix(iam): keep StringEquals conditions passed to SamlConsolePrincipal (#40253)
-
-### Description of changes
-
-`SamlConsolePrincipal` adds a `StringEquals` condition on `SAML:aud` for the AWS sign-in URL. Before this change, it set that block with an object spread after the caller's conditions:
-
-```ts
-super(samlProvider, {
-  ...conditions,
-  StringEquals: { 'SAML:aud': ... },
-});
-```
-
-Because the key is the same, any `StringEquals` block passed by the caller was replaced, not merged. For example, `{ StringEquals: { 'SAML:sub': 'alice' } }` produced a trust policy with only `SAML:aud`. The stack synthesized and deployed, but the caller's condition was never enforced. Conditions under other operators, such as `StringLike`, were not affected.
-
-This change merges the caller's `StringEquals` keys with the default audience:
-
-- Caller `StringEquals` keys are kept next to `SAML:aud`.
-- If the caller sets `SAML:aud`, in any capitalization, it replaces the default sign-in URL. This lets users require a Regional sign-in endpoint, or a list of endpoints for failover. Condition key names are case-insensitive in IAM, so a caller's `saml:aud` also replaces the default instead of sitting next to it. 
-
-**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-iam/test/integ.saml-provider.js.snapshot/cdk-saml-provider.assets.json` (modified, +5/-4)
-```diff
-@@ -1,15 +1,16 @@
- {
--  "version": "30.1.0",
-+  "version": "56.0.0",
-   "files": {
--    "3b60cda5eb73f658ff1ab1a242bd0e399cc5307d4d6493cea0171e543c6f1cc8": {
-+    "b4147ccb8a62ff65f26188ab69535cbc8a526983a6a76875b7a51c739cb0eb8b": {
-+      "displayName": "cdk-saml-provider Template",
-       "source": {
-         "path": "cdk-saml-provider.template.json",
-         "packaging": "file"
-       },
-       "destinations": {
--        "current_account-current_region": {
-+        "current_account-current_region-51c51902": {
-           "bucketName": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}",
--          "objectKey": "3b60cda5eb73f658ff1ab1a242bd0e399cc5307d4d6493cea0171e543c6f1cc8.json",
-+          "objectKey": "b4147ccb8a62ff65f26188ab69535cbc8a526983a6a76875b7a51c739cb0eb8b.json",
-           "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-file-publishing-role-${AWS::AccountId}-${AWS::Region}"
-         }
-       }
-```
-
-**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-iam/test/integ.saml-provider.js.snapshot/cdk-saml-provider.metadata.json` (added, +80/-0)
-```diff
-@@ -0,0 +1,80 @@
-+{
-+  "/cdk-saml-provider": [
-+    {
-+      "type": "aws:cdk:templateFile",
-+      "data": "cdk-saml-provider.template.json"
-+    }
-+  ],
-+  "/cdk-saml-provider/Provider": [
-+    {
-+      "type": "aws:cdk:analytics:construct",
-+      "data": "*"
-+    }
-+  ],
-+  "/cdk-saml-provider/Role": [
-+    {
-+      "type": "aws:cdk:analytics:construct",
-+      "data": "*"
-+    }
-+  ],
-+  "/cdk-saml-provider/RoleWithStringEquals": [
-+    {
-+      "type": "aws:cdk:analytics:construct",
-+      "data": "*"
-+    }
-+  ],
-+  "/cdk-saml-provider/RoleWithRegionalAudience": [
-+    {
-+      "type": "aws:cdk:analytics:construct",
-+      "data": "*"
-+    }
-+  ],
-+  "/cdk-saml-provider/BootstrapVersion": [
-+    {
-+      "type": "aws:cdk:logicalId",
-+      "data": "BootstrapVersion"
-+    }
-+  ],
-+  "/cdk-saml-provider/CheckBootstrapVersion": [
-+    {
-+      "type": "aws:cdk:logicalId",
-+      "data": "CheckBootstrapVersion"
-+    }
-+  ],
-+  "/cdk-saml-provider/Provider/Resource": [
-+    {
-+      "type": "aws:cdk:logicalId",
-+      "data": "Provider2281708E"
-+    }
-+  ],
-+  "/cdk-saml-provider/Role/Resource": [
-+    {
-+      "type": "aws:cdk:logicalId",
-+      "data": "Role1ABCC5F0"
-+    }
-+  ],
-+  "/cdk-saml-provider/RoleWithStringEquals/Resource": [
-+    {
-+      "type": "aws:cdk:logicalId",
-+      "data": "RoleWithStringEqualsF2E4910D"
-+    }
-+  ],
-+  "/cdk-saml-provider/RoleWithRegionalAudience/Resource": [
-+    {
-+      "type": "aws:cdk:logicalId",
-+      "data": "RoleWithRegionalAudience1C193533"
-+    }
-+  ],
-+  "/cdk-saml-provider/Exports/Output{\"Ref\":\"RoleWithStringEqualsF2E4910D\"}": [
-+    {
-+      "type": "aws:cdk:logicalId",
-+      "data": "ExportsOutputRefRoleWithStringEqualsF2E4910D6E30DB25"
-+    }
-+  ],
-+  "/cdk-saml-provider/Exports/Output{\"Ref\":\"RoleWithRegionalAudience1C193533\"}": [
-+    {
-+      "type": "aws:cdk:logicalId",
-+      "data": "ExportsOutputRefRoleWithRegionalAudience1C1935339D743550"
-+    }
-+  ]
-+}
-\ No newline at end of file
-```
-
-**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-iam/test/integ.saml-provider.js.snapshot/cdk-saml-provider.template.json` (modified, +81/-0)
-```diff
-@@ -29,6 +29,87 @@
-      "Version": "2012-10-17"
-     }
-    }
-+  },
-+  "RoleWithStringEqualsF2E4910D": {
-+   "Type": "AWS::IAM::Role",
-+   "Properties": {
-+    "AssumeRolePolicyDocument": {
-+     "Statement": [
-+      {
-+       "Action": "sts:AssumeRoleWithSAML",
-+       "Condition": {
-+        "StringEquals": {
-+         "SAML:aud": "https://signin.aws.amazon.com/saml",
-+         "SAML:sub": "alice"
-+        }
-+       },
-+       "Effect": "Allow",
-+       "Principal": {
-+        "Federated": {
-+         "Ref": "Provider2281708E"
-+        }
-+       }
-+      }
-+     ],
-+     "Version": "2012-10-17"
-+    }
-+   }
-+  },
-+  "RoleWithRegionalAudience1C193533": {
-+   "Type": "AWS::IAM::Role",
-+   "Properties": {
-+    "AssumeRolePolicyDocument": {
-+     "Statement": [
-+      {
-+       "Action": "sts:AssumeRoleWithSAML",
-+       "Condition": {
-+        "StringEquals": {
-+         "SAML:aud": [
-+          {
-+           "Fn::Join": [
-+            "",
-+            [
-+             "https://",
-+             {
-+              "Ref": "AWS::Region"
-+             },
-+             ".signin.aws.amazon.com/saml"
-+            ]
-+           ]
-+          },
-+          "https://signin.aws.amazon.com/saml"
-+         ]
-+        }
-+       },
-+       "Effect": "Allow",
-+       "Principal": {
-+        "Federated": {
-+         "Ref": "Provider2281708E"
-+        }
-+       }
-+      }
-+     ],
-+     "Version": "2012-10-17"
-+    }
-+   }
-+  }
-+ },
-+ "Outputs": {
-+  "ExportsOutputRefRoleWithStringEqualsF2E4910D6E30DB25": {
-+   "Value": {
-+    "Ref": "RoleWithStringEqualsF2E4910D"
-+   },
-+   "Export": {
-+    "Name": "cdk-saml-provider:ExportsOutputRefRoleWithStringEqualsF2E4910D6E30DB25"
-+   }
-+  },
-+  "ExportsOutputRefRoleWithRegionalAudience1C1935339D743550": {
-+   "Value": {
-+    "Ref": "RoleWithRegionalAudience1C193533"
-+   },
-+   "Export": {
-+    "Name": "cdk-saml-provider:ExportsOutputRefRoleWithRegionalAudience1C1935339D743550"
-+   }
-   }
-  },
-  "Parameters": {
-```
-
-**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-iam/test/integ.saml-provider.js.snapshot/cdk.out` (modified, +1/-1)
-```diff
-@@ -1 +1 @@
--{"version":"30.1.0"}
-\ No newline at end of file
-+{"version":"56.0.0"}
-\ No newline at end of file
-```
-
-**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-iam/test/integ.saml-provider.js.snapshot/integ.json` (modified, +4/-2)
-```diff
-@@ -1,5 +1,5 @@
- {
--  "version": "30.1.0",
-+  "version": "56.0.0",
-   "testCases": {
-     "saml-provider-test/DefaultTest": {
-       "stacks": [
-@@ -8,5 +8,7 @@
-       "assertionStack": "saml-provider-test/DefaultTest/DeployAssert",
-       "assertionStackName": "samlprovidertestDefaultTestDeployAssert29A1AF64"
-     }
--  }
-+  },
-+  "enableLookups": true,
-+  "minimumCliVersion": "2.1151.1"
- }
-\ No newline at end of file
-```
-
-**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-iam/test/integ.saml-provider.js.snapshot/manifest.json` (modified, +590/-44)
-```diff
-@@ -1,5 +1,5 @@
- {
--  "version": "30.1.0",
-+  "version": "56.0.0",
-   "artifacts": {
-     "cdk-saml-provider.assets": {
-       "type": "cdk:asset-manifest",
-@@ -14,10 +14,11 @@
-       "environment": "aws://unknown-account/unknown-region",
-       "properties": {
-         "templateFile": "cdk-saml-provider.template.json",
-+        "terminationProtection": false,
-         "validateOnSynth": false,
-         "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-deploy-role-${AWS::AccountId}-${AWS::Region}",
-         "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-cfn-exec-role-${AWS::AccountId}-${AWS::Region}",
--        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/3b60cda5eb73f658ff1ab1a242bd0e399cc5307d4d6493cea0171e543c6f1cc8.json",
-+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/b4147ccb8a62ff65f26188ab69535cbc8a526983a6a76875b7a51c739cb0eb8b.json",
-         "requiresBootstrapStackVersion": 6,
-         "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
-         "additionalDependencies": [
-@@ -32,32 +33,7 @@
-       "dependencies": [
-         "cdk-saml-provider.assets"
-       ],
--      "metadata": {
--        "/cdk-saml-provider/Provider/Resource": [
--          {
--            "type": "aws:cdk:logicalId",
--            "data": "Provider2281708E"
--          }
--        ],
--        "/cdk-saml-provider/Role/Resource": [
--          {
--            "type": "aws:cdk:logicalId",
--            "data": "Role1ABCC5F0"
--          }
--        ],
--        "/cdk-saml-provider/BootstrapVersion": [
--          {
--            "type": "aws:cdk:logicalId",
--            "data": "BootstrapVersion"
--          }
--        ],
--        "/cdk-saml-provider/CheckBootstrapVersion": [
--          {
--            "type": "aws:cdk:logicalId",
--            "data": "CheckBootstrapVersion"
--          }
--        ]
--      },
-+      "additionalMetadataFile": "cdk-saml-provider.metadata.json",
-       "displayName": "cdk-saml-provider"
-     },
-     "samlprovidertestDefaultTestDeployAssert29A1AF64.assets": {
-@@ -73,10 +49,11 @@
-       "environment": "aws://unknown-account/unknown-region",
-       "properties": {
-         "templateFile": "samlprovidertestDefaultTestDeployAssert29A1AF64.template.json",
-+        "terminationProtection": false,
-         "validateOnSynth": false,
-         "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-deploy-role-${AWS::AccountId}-${AWS::Region}",
-         "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-cfn-exec-role-${AWS::AccountId}-${AWS::Region}",
--        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/21fbb51d7b23f6a6c262b46a9caee79d744a3ac019fd45422d988b96d44b2a22.json",
-+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/e91d3a46bec6fdd6fa0484f264382bcb66ddc90ad08e2214b0e252579c592cc3.json",
-         "requiresBootstrapStackVersion": 6,
-         "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
-         "additionalDependencies": [
-@@ -89,29 +66,598 @@
-         }
-       },
-       "dependencies": [
-+        "cdk-saml-provider",
-         "samlprovidertestDefaultTestDeployAssert29A1AF64.assets"
-       ],
--      "metadata": {
--        "/saml-provider-test/DefaultTest/DeployAssert/BootstrapVersion": [
--          {
--            "type": "aws:cdk:logicalId",
--            "data": "BootstrapVersion"
--          }
--        ],
--        "/saml-provider-test/DefaultTest/DeployAssert/CheckBootstrapVersion": [
--          {
--            "type": "aws:cdk:logicalId",
--            "data": "CheckBootstrapVersion"
--          }
--        ]
--      },
-+      "additionalMetadataFile": "samlprovidertestDefaultTestDeployAssert29A1AF64.metadata.json",
-       "displayName": "saml-provider-test/DefaultTest/DeployAssert"
-     },
-     "Tree": {
-       "type": "cdk:tree",
-       "properties": {
-         "file": "tree.json"
-       }
-+    },
-+    "aws-cdk-lib/feature-flag-report": {
-+      "type": "cdk:feature-flag-report",
-+      "properties": {
-+        "module": "aws-cdk-lib",
-+        "flags": {
-+          "@aws-cdk/aws-signer:signingProfileNamePassedToCfn": {
-+            "userValue": true,
-+            "recommendedValue": true,
-+            "explanation": "Pass signingProfileName to CfnSigningProfile"
-+          },
-+          "@aws-cdk/core:newStyleStackSynthesis": {
-+            "recommendedValue": true,
-+            "explanation": "Switch to new stack synthesis method which enables CI/CD",
-+            "unconfiguredBehavesLike": {
-+              "v2": true
-+            }
-+          },
-+          "@aws-cdk/core:stackRelativeExports": {
-+            "recommendedValue": true,
-+            "explanation": "Name exports based on the construct paths relative to the stack, 
-```
-
-**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-iam/test/integ.saml-provider.js.snapshot/samlprovidertestDefaultTestDeployAssert29A1AF64.assets.json` (modified, +19/-4)
-```diff
-@@ -1,15 +1,30 @@
- {
--  "version": "30.1.0",
-+  "version": "56.0.0",
-   "files": {
--    "21fbb51d7b23f6a6c262b46a9caee79d744a3ac019fd45422d988b96d44b2a22": {
-+    "76e366902186f3b895b412a2e31f6623042d07cc3cc382552048669cfe162360": {
-+      "source": {
-+        "path": "asset.76e366902186f3b895b412a2e31f6623042d07cc3cc382552048669cfe162360.bundle",
-+        "packaging": "zip",
-+        "symlinks": "FOLLOW_INTERNAL_REJECT_EXTERNAL"
-+      },
-+      "destinations": {
-+        "current_account-current_region-474cb345": {
-+          "bucketName": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}",
-+          "objectKey": "76e366902186f3b895b412a2e31f6623042d07cc3cc382552048669cfe162360.zip",
-+          "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-file-publishing-role-${AWS::AccountId}-${AWS::Region}"
-+        }
-+      }
-+    },
-+    "e91d3a46bec6fdd6fa0484f264382bcb66ddc90ad08e2214b0e252579c592cc3": {
-+      "displayName": "samlprovidertestDefaultTestDeployAssert29A1AF64 Template",
-       "source": {
-         "path": "samlprovidertestDefaultTestDeployAssert29A1AF64.template.json",
-         "packaging": "file"
-       },
-       "destinations": {
--        "current_account-current_region": {
-+        "current_account-current_region-83ccd4b3": {
-           "bucketName": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}",
--          "objectKey": "21fbb51d7b23f6a6c262b46a9caee79d744a3ac019fd45422d988b96d44b2a22.json",
-+          "objectKey": "e91d3a46bec6fdd6fa0484f264382bcb66ddc90ad08e2214b0e252579c592cc3.json",
-           "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-file-publishing-role-${AWS::AccountId}-${AWS::Region}"
-         }
-       }
-```
-
-**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-iam/test/integ.saml-provider.js.snapshot/samlprovidertestDefaultTestDeployAssert29A1AF64.metadata.json` (added, +111/-0)
-```diff
-@@ -0,0 +1,111 @@
-+{
-+  "/saml-provider-test/DefaultTest/DeployAssert": [
-+    {
-+      "type": "aws:cdk:warning",
-+      "data": "No cross-stack-reference strength configured, defaulting to \"strong\". We recommend you set feature flag \"@aws-cdk/core:defaultCrossStackReferences\" to \"both\", then deploy everywhere, then set it to \"weak\". Alternatively, set it to \"strong\" explicitly to lock in the current producer-protecting behavior. (See: https://github.com/aws/aws-cdk/blob/main/packages/aws-cdk-lib/README.md#reference-strength) [ack: @aws-cdk/core:crossStackReferencesDefaultStrong]",
-+      "trace": [
-+        "Annotations.addMessage (/Users/otaviom/pr469/repo/packages/aws-cdk-lib/core/lib/annotations.js:259:29)",
-+        "Annotations.addWarningV2 (/Users/otaviom/pr469/repo/packages/aws-cdk-lib/core/lib/annotations.js:125:18)",
-+        "emitRefStrengthHint (/Users/otaviom/pr469/repo/packages/aws-cdk-lib/core/lib/private/construct-reference-handlers.js:307:56)",
-+        "Object.consumeOuterValue (/Users/otaviom/pr469/repo/packages/aws-cdk-lib/core/lib/private/construct-reference-handlers.js:119:13)",
-+        "transportExpression (/Users/otaviom/pr469/repo/packages/aws-cdk-lib/core/lib/private/refs.js:134:39)",
-+        "consumerExpression (/Users/otaviom/pr469/repo/packages/aws-cdk-lib/core/lib/private/refs.js:67:17)",
-+        "resolveReferencesInElements (/Users/otaviom/pr469/repo/packages/aws-cdk-lib/core/lib/private/refs.js:48:29)",
-+        "resolveReferences (/Users/otaviom/pr469/repo/packages/aws-cdk-lib/core/lib/private/refs.js:34:5)",
-+        "prepareApp (/Users/otaviom/pr469/repo/packages/aws-cdk-lib/core/lib/private/prepare-app.js:35:34)",
-+        "synthesize (/Users/otaviom/pr469/repo/packages/aws-cdk-lib/core/lib/private/synthesis.js:64:34)",
-+        "App.synth (/Users/otaviom/pr469/repo/packages/aws-cdk-lib/core/lib/stage.js:192:92)",
-+        "App.synth (/Users/otaviom/pr469/repo/packages/aws-cdk-lib/core/lib/app.js:205:27)",
-+        "Object.<anonymous> (/Users/otaviom/pr469/repo/packages/@aws-cdk-testing/framework-integ/test/aws-iam/test/integ.saml-provider.js:104:5)",
-+        "Module._compile (node:internal/modules/cjs/loader:1760:14)",
-+        "Object..js (node:internal/modules/cjs/loader:1893:10)",
-+        "Module.load (node:internal/modules/cjs/loader:1480:32)",
-+        "Module._load (node:internal/modules/cjs/loader:1299:12)",
-+        "TracingChannel.traceSync (node:diagnostics_channel:328:14)",
-+        "wrapModuleLoad (node:internal/modules/cjs/loader:244:24)",
-+        "Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)",
-+        "node:internal/main/run_main_module:33:47"
-+      ]
-+    },
-+    {
-+      "type": "aws:cdk:templateFile",
-+      "data": "samlprovidertestDefaultTestDeployAssert29A1AF64.template.json"
-+    }
-+  ],
-+  "/saml-provider-test/DefaultTest/DeployAssert/BootstrapVersion": [
-+    {
-+      "type": "aws:cdk:logicalId",
-+      "data": "BootstrapVersion"
-+    }
-+  ],
-+  "/saml-provider-test/DefaultTest/DeployAssert/CheckBootstrapVersion": [
-+    {
-+      "type": "aws:cdk:logicalId",
-+      "data": "CheckBootstrapVersion"
-+    }
-+  ],
-+  "/saml-provider-test/DefaultTest/DeployAssert/AwsApiCallIAMgetRole1c9d170da6f0df078b227a271da2f742/Default": [
-+    {
-+      "type": "aws:cdk:analytics:construct",
-+      "data": "*"
-+    },
-+    {
-+      "type": "aws:cdk:analytics:method",
-+      "data": "*"
-+    },
-+    {
-+      "type": "aws:cdk:analytics:method",
-+      "data": "*"
-+    }
-+  ],
-+  "/saml-provider-test/DefaultTest/DeployAssert/AwsApiCallIAMgetRole1c9d170da6f0df078b227a271da2f742/AssertionResults": [
-+    {
-+      "type": "aws:cdk:logicalId",
-+      "data": "AssertionResultsAwsApiCallIAMgetRole1c9d170da6f0df078b227a271da2f742"
-+    }
-+  ],
-+  "/saml-provider-test/DefaultTest/DeployAssert/SingletonFunction1488541a7b23466481b69b4408076b81/Role": [
-+    {
-+      "type": "aws:cdk:logicalId",
-+      "data": "SingletonFunction1488541a7b23466481b69b4408076b81Role37ABCE73"
-+    }
-+  ],
-+  "/saml-provider-test/DefaultTest/DeployAssert/SingletonFunction1488541a7b23466481b69b4408076b81/Handler": [
-+    {
-+      "type": "aws:cdk:logicalId",
-+      "data": "SingletonFunction1488541a7b23466481b69b4408076b81HandlerCD40AE9F"
-+    }
-+  ],
-+  "/saml-provider-test/DefaultTest/DeployAssert/AwsApiCallIAMgetRole5f28c1af7b85292a91b204e63ef07d09/Default": [
-+    {
-+      "type": "aws:cdk:analytics:construct",
-+      "data": "*"
-+    },
-+    {
-+      "type": "aws:cdk:analytics:method",
-+      "data": "*"
-+    },
-+    {
-+      "type": "aws:cdk:analytics:method",
-+      "data": "*"
-+    }
-+  ],
-+  "/saml-provider-test/DefaultTest/DeployAssert/AwsApiCallIAMgetRole5f28c1af7b85292a91b204e63ef07d09/AssertionResults": [
-+    {
-+      "type": "aws:cdk:logicalId",
-+      "data": "AssertionResultsAwsApiCallIAMgetRole5f28c1af7b85292a91b204e63ef07d09"
-+    }
-+  ],
-+  "/saml-provider-test/DefaultTest/DeployAssert/AwsApiCallIAMgetRole1c9d170da6f0df078b227a2
-```
-
----
-
-### Incident Patch 2: `f5ce2bed` (2026-12-28)
-**Commit Message**: docs: fix broken links in contributing docs (#39978)
+### Incident Patch 1: `29c75abf` (2026-12-29)
+**Commit Message**: chore(rosetta): fail the build when an example has no translation (#40299)
 
 ### Issue # (if applicable)
 
-Part of #38374.
+N/A
 
 ### Reason for this change
 
-#38374 lists broken or malformed links in the docs. This PR fixes the three that are not covered by another open PR.
+`@aws-cdk/cfn-property-mixins` 2.280.0 and `@aws-cdk/mixins-preview` 2.280.0-alpha.0 were published with about 6,300 examples that have no translation, so their Python, Java, C# and Go docs show TypeScript. `jsii-rosetta extract` lost the translations but exited 0, and nothing in the build noticed.
 
 ### Description of changes
 
-- `CONTRIBUTING.md`: the cloud-assembly-schema contribution guide link pointed to `./packages/@aws-cdk/cloud-assembly-schema/CONTRIBUTING.md`, which no longer exists in this repo. It now points to the file in [aws/aws-cdk-cli](https://github.com/aws/aws-cdk-cli/blob/main/packages/%40aws-cdk/cloud-assembly-schema/CONTRIBUTING.md).
-- `CONTRIBUTING.md`: the nested link `[default in new CDK TS-based apps]([url](https://github.com/aws/aws-cdk/issues/7475))` showed as plain text. It is now a normal link.
-- `packages/aws-cdk-lib/assertions/MIGRATING.md`: `[Migration Script](migration-script)` was missing the `#`, so it pointed to a file that does not exist. It now points to the `## Migration Script` section in the same file.
+- Run `jsii-rosetta coverage` as the last step of `run-rosetta.sh`, with and without `--infuse`.
+- Fail the script unless `coverage` succeeds and reports 0 untranslated examples. The output lists the location of each one.
+- Accept examples that do not compile but have a translation, and identical examples that share one.
+- Add a few minutes to each build: the check took about 4 minutes on the three 2.279.0 packages below.
 
-The other items in #38374 are not changed here:
+This does not fix the cause of the loss, which is in jsii-rosetta. Until that is fixed, a build that loses translations fails instead of publishing them.
 
-- `ROADMAP.md` was removed in #39544.
-- `docs/NEW_CONSTRUCTS_GUIDE.md` and `packages/aws-cdk-lib/cloud-assembly-schema/README.md` are changed by #39
+### Describe any new or updated permissions being added
 
-**File**: `CONTRIBUTING.md` (modified, +2/-2)
+None.
+
+### Description of how you validated changes
+
+- Added 8 tests that run the script on a 
+
+**File**: `scripts/@aws-cdk/script-tests/run-rosetta.test.js` (added, +204/-0)
 ```diff
-@@ -1256,7 +1256,7 @@ $ yarn test
- ## Changing Cloud Assembly Schema
- 
- If you plan on making changes to the `cloud-assembly-schema` package, make sure you familiarize yourself with
--its own [contribution guide](./packages/@aws-cdk/cloud-assembly-schema/CONTRIBUTING.md)
-+its own [contribution guide](https://github.com/aws/aws-cdk-cli/blob/main/packages/%40aws-cdk/cloud-assembly-schema/CONTRIBUTING.md)
- 
- ## Feature Flags
- 
-@@ -1426,7 +1426,7 @@ aws-cdk/packages/aws-cdk-lib/aws-events-targets/lib/aws-api.ts:7:27 - error TS27
- 7 import * as metadata from '../../custom-resources/lib/helpers-internal/sdk-v3-metadata.json';
- ```
- 
--This is most probably caused by the fact that your CDK app is using `--prefer-ts-exts` option (which is the [default in new CDK TS-based apps]([url](https://github.com/aws/aws-cdk/issues/7475))). To fix this, try one of the following:
-+This is most probably caused by the fact that your CDK app is using `--prefer-ts-exts` option (which is the [default in new CDK TS-based apps](https://github.com/aws/aws-cdk/issues/7475)). To fix this, try one of the following:
- - Don't compile aws-cdk-lib. You can do this by removing `--prefer-ts-exts` from your app command in `cdk.json` - this means you will have to run a build in the lib repo every time you make a change (or use `npm run watch / yarn watch`).
- - Update your `tsconfig.json`. In this case it's going to be adding `"resolveJsonModule": true` as suggested by the error to the `"compilerOptions"` section. If you change the test app, different or more errors might come up that will have a similar resolution.
- 
+@@ -0,0 +1,204 @@
++'use strict';
++
++const { execFileSync, spawnSync } = require('child_process');
++const fs = require('fs');
++const os = require('os');
++const path = require('path');
++
++const REPO_ROOT = path.join(__dirname, '..', '..', '..');
++const SCRIPT = path.join(REPO_ROOT, 'scripts', 'run-rosetta.sh');
++const JSII = path.join(REPO_ROOT, 'node_modules', '.bin', 'jsii');
++const JSII_ROSETTA = path.join(REPO_ROOT, 'node_modules', '.bin', 'jsii-rosetta');
++
++// One run of the script starts jsii-rosetta up to four times.
++jest.setTimeout(120_000);
++
++// ─── Helpers ────────────────────────────────────────────────────────────────────
++
++const tempDirs = [];
++
++afterAll(() => {
++  for (const dir of tempDirs) {
++    fs.rmSync(dir, { recursive: true, force: true });
++  }
++});
++
++function tempDir() {
++  const dir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'run-rosetta-')));
++  tempDirs.push(dir);
++  return dir;
++}
++
++const PACKAGE_JSON = {
++  name: 'greetings',
++  version: '1.0.0',
++  description: 'A small jsii package',
++  license: 'Apache-2.0',
++  author: { name: 'Test', email: 'test@example.com' },
++  repository: { type: 'git', url: 'https://example.com/greetings.git' },
++  main: 'index.js',
++  types: 'index.d.ts',
++  jsii: { outdir: 'dist', targets: {} },
++};
++
++const INDEX_TS = `
++/**
++ * Greets people.
++ *
++ * @example
++ *
++ * import { Greeter } from 'greetings';
++ * new Greeter().greet('world');
++ */
++export class Greeter {
++  /** Says hello. */
++  public greet(name: string): string {
++    return 'Hello, ' + name;
++  }
++}
++
++/** A class without an example, that no other example uses either. */
++export class Bystander {
++  /** Does nothing. */
++  public wait(): void {}
++}
++`;
++
++const README = `
++# Greetings
++
++\`\`\`ts
++import { Greeter } from 'greetings';
++new Greeter().greet('reader');
++\`\`\`
++
++The same example again:
++
++\`\`\`ts
++import { Greeter } from 'greetings';
++new Greeter().greet('reader');
++\`\`\`
++
++An example that does not compile:
++
++\`\`\`ts
++undeclaredGreeter.greet('reader');
++\`\`\`
++`;
++
++/** Compile the package once. Every test runs on its own copy, because the script changes the package. */
++let compiledPackage;
++
++beforeAll(() => {
++  compiledPackage = tempDir();
++  fs.writeFileSync(path.join(compiledPackage, 'package.json'), JSON.stringify(PACKAGE_JSON));
++  fs.writeFileSync(path.join(compiledPackage, 'index.ts'), INDEX_TS);
++  fs.writeFileSync(path.join(compiledPackage, 'README.md'), README);
++  execFileSync(JSII, [], { cwd: compiledPackage });
++});
++
++/** Run the script on a copy of the package, with the given program as jsii-rosetta. */
++function runRosetta({ args = [], rosetta = JSII_ROSETTA } = {}) {
++  const dir = tempDir();
++  const pkg = path.join(dir, 'greetings');
++  fs.cpSync(compiledPackage, pkg, { recursive: true });
++  fs.writeFileSync(path.join(dir, 'packages.txt'), pkg);
++
++  const { status, stdout, stderr } = spawnSync('/bin/bash', [SCRIPT, ...args, '--pkgs-from', path.join(dir, 'packages.txt')], {
++    cwd: REPO_ROOT,
++    encoding: 'utf-8',
++    env: {
++      ...process.env,
++      ROSETTA: rosetta,
++      // The script writes its cache to the home directory
++      HOME: dir,
++      // If yarn comes from corepack, keep it from being downloaded again into the new home directory
++      COREPACK_HOME: process.env.COREPACK_HOME ?? path.join(os.homedir(), '.cache', 'node', 'corepack'),
++    },
++  });
++  return { status, output: stdout + stderr };
++}
++
++/** Write a program that takes the place of jsii-rosetta. */
++function rosettaProgram(source) {
++  const file = path.join(tempDir(), 'jsii-rosetta');
++  fs.writeFileSync(file, `#!/usr/bin/env node\n${source}`, { mode: 0o755 });
++  return file;
++}
++
++/**
++ * The real jsii-rosetta, except that the translation of the Greeter example is gone after `trim-cache`.
++ *
++ * That command runs after the last `extract`, so nothing translates the example again.
++ */
++function rosettaThatLosesATranslation() {
++  return rosettaProgram(`
++    const { execFileSync } = require('child_process');
++    const fs = require('fs');
++    const { gunzipSync, gzipSync } = require('zlib');
++
++    const args = process.argv.slice(2);
++    execFileSync(${JSON.stringify(JSII_ROSETTA)}, args, { stdio: 'inherit' });
++
++    if (args[0] === 'trim-cache') {
++      const file = args.at(-1) + '/.jsii.tabl.json.gz';
++      const tablet = JSON.parse(gunzipSync(fs.readFileSync(file)));
++      const [key] = Object.entries(tablet.snippets).find(([_, s]) => s.location.api.fqn === 'greetings.Greeter');
++      delete tablet.snippets[key];
++      fs.writeFileSync(file, gzipSync(JSON.stringify(tablet)));
++    }
++  `);
++}
++
++// ─── Tests ──────────────────────────────────────────────────────────────────────
++
++describe('run-rosetta', () => {
++  test.each([
++    ['without --infuse', []],
++    ['with --infuse', ['--infuse']],
++  ])('fails if an example has no translation although every command succeeded, %s', (_, args) => {
++    const result = runRosetta({ 
 ```
 
-**File**: `packages/aws-cdk-lib/assertions/MIGRATING.md` (modified, +1/-1)
+**File**: `scripts/run-rosetta.sh` (modified, +15/-1)
 ```diff
-@@ -5,7 +5,7 @@ Make the following modifications to your CDK test files to migrate to the
- `@aws-cdk/assertions` module.
- 
- For a migration script that handles most common use cases for you, see
--[Migration Script](migration-script).
-+[Migration Script](#migration-script).
- 
- ## Translation Guide
- 
-```
-
----
-
-### Incident Patch 3: `ebb9e2c8` (2026-12-28)
-**Commit Message**: fix(core): uncaught errors print an entire minified source file (#40260)
-
-aws-cdk-lib's JavaScript is minified into a single line per file. When an error thrown from library code is not caught (e.g. a ValidationError thrown from a construct constructor in the user's app), Node prints the offending source line with a caret under it. That line is the entire file: for aws-s3/lib/bucket.js it is ~65KB of code followed by ~65KB of spaces, pushing the actual error message off the screen.
-
-Pass --line-limit=200 to esbuild so minified lines stay short. This adds about 0.5% to the file sizes.
-
-----
-
-*By submitting this pull request, I confirm that my contribution is made under the terms of the Apache-2.0 license*
-
-**File**: `packages/aws-cdk-lib/scripts/minify-sources.sh` (modified, +4/-0)
-```diff
-@@ -11,6 +11,9 @@
- # into a single file; however, experiments with this (so far) have not worked due to circular
- # dependencies in imports that lead to errors like "... is not a constructor". There are also
- # potentially concerns with relative file usage (e.g., `__dirname`) in source. For now, this helps a bit.
+@@ -4,7 +4,7 @@
+ #
+ #       Usage: run-rosetta [--infuse] [--no-check-conflicts] [--pkgs-from PKGSFILE]
+ #
+-# Performs three steps, in that order:
++# Performs four steps, in that order:
+ #
+ # 1. Run `rosetta extract` to read and translate all examples from all JSII
+ #    assemblies.
+@@ -15,6 +15,9 @@
+ # 3. Run `cdk-generate-synthetic-examples` to find all types that *still*
+ #    don't have associated examples, and generate synthetic examples.
+ #
++# 4. Run `rosetta coverage` to check that every example has a translation, and
++#    fail if one doesn't.
 +#
-+# `--line-limit` keeps lines short: when an error is thrown from library code and not caught,
-+# Node prints the offending source line. Without a limit, that line is an entire minified file.
- ###
- 
- scriptdir=$(cd $(dirname $0) && pwd)
-@@ -21,6 +24,7 @@ find . -name '*.js' ! -name '.eslintrc.js' ! -name 'jest.config.js' ! -path '*no
-   --format=cjs \
-   --minify-whitespace \
-   --minify-syntax \
-+  --line-limit=200 \
-   --tsconfig=tsconfig.json \
-   --allow-overwrite \
-   --outdir=.
+ # By default, loads all JSII packages into a single TypeSystem using jsii-tree
+ # to detect version conflicts early. This is skipped when --infuse is used,
+ # since cdk-generate-synthetic-examples already loads all packages and will
+@@ -111,3 +114,14 @@ time $ROSETTA trim-cache \
+     --verbose \
+     ${rosetta_cache_file} \
+     $(cat $jsii_pkgs_file)
++
++# The commands above can lose a translation and still succeed. 'coverage' looks up every
++# example in the tablets that get packaged, but succeeds whatever number it reports.
++echo "💎 Checking that every example has a translation" >&2
++coverage_succeeded=true
++coverage=$(time $ROSETTA coverage $(cat $jsii_pkgs_file)) || coverage_succeeded=false
++echo "$coverage"
++if ! $coverage_succeeded || ! grep -qxF -e "- 0 snippets untranslated." <<< "$coverage"; then
++    echo "❌ Some examples have no translation, or 'rosetta coverage' could not check them. See its output above." >&2
++    exit 1
++fi
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #40299** (2026-12-29): chore(rosetta): fail the build when an example has no translation (@ozelalisen)
+- **PR #40293** (2026-12-28): chore(merge-back): 2.280.0 (@aws-cdk-automation)
 - **PR #40290** (2026-12-28): chore(release): 2.280.0 (@aws-cdk-automation)
 - **PR #40289** (closed): chore(release): 2.280.0 (@abidhasan-aws)
 - **PR #40287** (2026-12-28): docs(autoscaling): use targetRequestsPerMinute in scaleOnRequestCount example (@abidhasan-aws)
 - **PR #40285** (2026-12-28): chore(release): 2.280.0 (@aws-cdk-automation)
-- **PR #40272** (closed): fix(kms): granting on a CfnKey without a key policy removes account access to the key (@AWSNygma)
-- **PR #40260** (2026-12-28): fix(core): uncaught errors print an entire minified source file (@rix0rrr)
 
 ---
 
@@ -1854,38 +1473,71 @@ Pass --line-limit=200 to esbuild so minified lines stay short. This adds about 0
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. iam): keep StringEquals conditions passed to SamlConsolePrincipal
+## X. rosetta): fail the build when an example has no translation
 
 **RULE**:
-When implementing operations in `packages/@aws-cdk-testing/framework-integ/test/aws-iam/test/integ.saml-provider.js.snapshot/cdk-saml-provider.assets.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aws/aws-cdk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `scripts/@aws-cdk/script-tests/run-rosetta.test.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aws/aws-cdk. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `93c75d7c`: iam): keep StringEquals conditions passed to SamlConsolePrincipal. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `29c75abf`: rosetta): fail the build when an example has no translation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/@aws-cdk-testing/framework-integ/test/aws-iam/test/integ.saml-provider.js.snapshot/cdk-saml-provider.assets.json`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/@aws-cdk/script-tests/run-rosetta.test.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  "version": "56.0.0",
-    "b4147ccb8a62ff65f26188ab69535cbc8a526983a6a76875b7a51c739cb0eb8b": {
-      "displayName": "cdk-saml-provider Template",
-        "current_account-current_region-51c51902": {
-          "objectKey": "b4147ccb8a62ff65f26188ab69535cbc8a526983a6a76875b7a51c739cb0eb8b.json",
+'use strict';
+
+const { execFileSync, spawnSync } = require('child_process');
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+
+const REPO_ROOT = path.join(__dirname, '..', '..', '..');
+const SCRIPT = path.join(REPO_ROOT, 'scripts', 'run-rosetta.sh');
+const JSII = path.join(REPO_ROOT, 'node_modules', '.bin', 'jsii');
+const JSII_ROSETTA = path.join(REPO_ROOT, 'node_modules', '.bin', 'jsii-rosetta');
+
+// One run of the script starts jsii-rosetta up to four times.
+jest.setTimeout(120_000);
+
+// ─── Helpers ────────────────────────────────────────────────────────────────────
+
+const tempDirs = [];
+
+afterAll(() => {
+  for (const dir of tempDirs) {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+function tempDir() {
+  const dir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'run-rosetta-')));
+  tempDirs.push(dir);
+  return dir;
+}
+
+const PACKAGE_JSON = {
+  name: 'greetings',
+  version: '1.0.0',
+  description: 'A small jsii package',
+  license: 'Apache-2.0',
+  author: { name: 'Test', email: 'test@example.com' },
+  repository: { type: 'git', url: 'https://example.com/greetings.git' },
+  main: 'index.js',
+  types: 'index.d.ts',
+  jsii: { 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-  "version": "30.1.0",
-    "3b60cda5eb73f658ff1ab1a242bd0e399cc5307d4d6493cea0171e543c6f1cc8": {
-        "current_account-current_region": {
-          "objectKey": "3b60cda5eb73f658ff1ab1a242bd0e399cc5307d4d6493cea0171e543c6f1cc8.json",
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `93c75d7c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `29c75abf` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

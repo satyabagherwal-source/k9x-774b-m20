@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T01:13:56.954Z",
+  "last_updated": "2026-12-30T01:31:10.991Z",
   "directives": [
     {
       "id": "CD-001",
@@ -204971,6 +204971,94 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-0F6277-record-successful-fallback-and-local-hit.md",
       "staged_date": "2026-12-30"
+    },
+    {
+      "id": "CD-KRMD",
+      "directive_title": "stabilize JSDoc line breaks when removing whitespace",
+      "source_repo": "oxc-project/oxc",
+      "source_commit": "d791631d",
+      "staged_file": "11_INBOX/candidate-directives/CD-KRMD-stabilize-jsdoc-line-breaks-when-removing-whitespace.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-30",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-KVEV",
+      "directive_title": "修正工具续请求预检的中文 token 高估并保护已测前缀",
+      "source_repo": "makecindy/cindy",
+      "source_commit": "50186546",
+      "staged_file": "11_INBOX/candidate-directives/CD-KVEV-token.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-30",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-KXPX",
+      "directive_title": "fail the build when an example has no translation",
+      "source_repo": "aws/aws-cdk",
+      "source_commit": "29c75abf",
+      "staged_file": "11_INBOX/candidate-directives/CD-KXPX-fail-the-build-when-an-example-has-no-translation.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-30",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-KY7Q",
+      "directive_title": "upgrade github.com/buildkite/agent to v4",
+      "source_repo": "sigstore/cosign",
+      "source_commit": "ce4ad9d2",
+      "staged_file": "11_INBOX/candidate-directives/CD-KY7Q-upgrade-github-com-buildkite-agent-to-v4.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-30",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-L1ZN",
+      "directive_title": "read value labels and number types from standard JSON Schemas",
+      "source_repo": "dathere/qsv",
+      "source_commit": "f619311f",
+      "staged_file": "11_INBOX/candidate-directives/CD-L1ZN-read-value-labels-and-number-types-from-standard-json-schemas.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-30",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-L5Y7",
+      "directive_title": "codegen): stabilize JSDoc line breaks when removing whitespace",
+      "source_repo": "oxc-project-oxc-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-L5Y7-codegen-stabilize-jsdoc-line-breaks-when-removing-whitespace.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-30",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-L7K2",
+      "directive_title": "pi): 修正工具续请求预检的中文 token 高估并保护已测前缀",
+      "source_repo": "makecindy-cindy-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-L7K2-pi-token.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-30",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-L9FY",
+      "directive_title": "rosetta): fail the build when an example has no translation",
+      "source_repo": "aws-aws-cdk-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-L9FY-rosetta-fail-the-build-when-an-example-has-no-translation.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-30",
+      "domain_letter": "H"
     }
   ]
 }

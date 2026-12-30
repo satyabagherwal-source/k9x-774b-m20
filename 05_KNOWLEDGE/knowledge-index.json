@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-30T01:13:57.650Z",
+  "last_updated": "2026-12-30T01:31:11.985Z",
   "total_verified_learnings": 9450,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42652,
+  "total_items": 42664,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112142,10 +112142,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "193c0e36",
-      "content_hash": "c810330eaa696a3d198d9b0797654291e5926b76312e32b05c0befc9ad1aa008",
+      "source_version": "f619311f",
+      "content_hash": "01bc4c56e04f47feda23b9c390bf644105050692fa0d33dcccf2138230c04619",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T00:27:48.663Z"
+      "persisted_at": "2026-12-30T01:31:02.029Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -113510,10 +113510,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-makecindy-cindy-technical-construction-intelligence-makecindy-cindy-core-invaria.md",
       "title": "Technical Construction Intelligence: makecindy/cindy Core Invariants",
       "repository": "makecindy/cindy",
-      "source_version": "ce6fe1f2",
-      "content_hash": "b91dbc3de37a16061499d3927badfe8cdd4faf5d8d297744850461a7acaccff0",
+      "source_version": "50186546",
+      "content_hash": "93eefa822c317c63efd02597941e7893a00ab02eac639c211011c9cbe5630204",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T01:34:30.319Z"
+      "persisted_at": "2026-12-30T01:30:53.180Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-makecindy-cindy": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-makecindy-cindy",
@@ -113522,10 +113522,10 @@
       "relative_path": "08_VERIFICATION/makecindy-cindy-verification-protocol-empirical-defect-shield-for-makecindy-cind.md",
       "title": "Verification Protocol: Empirical Defect Shield for makecindy/cindy",
       "repository": "makecindy/cindy",
-      "source_version": "ce6fe1f2",
-      "content_hash": "ab4421818b144c5da0e062502a4c6b3cbfa69ba4f43cf8ca9d90ac1bd5210acb",
+      "source_version": "50186546",
+      "content_hash": "0da2dddefe002c70fc005cb587847ea36c882974e833fc3ee09abcae11a21bac",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T01:34:31.199Z"
+      "persisted_at": "2026-12-30T01:30:53.541Z"
     },
     "candidate_directive-react-align-the-file-browser-search-dialog-with-the-console-design-7570": {
       "item_id": "candidate_directive-react-align-the-file-browser-search-dialog-with-the-console-design-7570",
@@ -113583,9 +113583,9 @@
       "title": "Technical Construction Intelligence: makecindy-cindy-learnings Core Invariants",
       "repository": "makecindy-cindy-learnings",
       "source_version": "HEAD",
-      "content_hash": "c8af8f561b3d5b1ff29b8fd268cb7dd762d08579063b1e461452f828fc54c81d",
+      "content_hash": "f4bdfce178dec13f345cfeba827468ef0884b4a2bb5f4ed5ffb5fbf55b7dc8d4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T01:34:41.881Z"
+      "persisted_at": "2026-12-30T01:31:08.927Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-makecindy-cindy-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-makecindy-cindy-learnings",
@@ -113595,9 +113595,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for makecindy-cindy-learnings",
       "repository": "makecindy-cindy-learnings",
       "source_version": "HEAD",
-      "content_hash": "0af1fd2ba5babfd3969f1187f8b4b095ccf1b73f341ce50a473087ac4377a4bf",
+      "content_hash": "c725c5d57348b38b70f937408bc5f9517604d1d3b562785a22882e072c60594e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T01:34:42.637Z"
+      "persisted_at": "2026-12-30T01:31:09.270Z"
     },
     "domain_intelligence-technical-construction-intelligence-volcengine-openviking-learnings-core-invaria": {
       "item_id": "domain_intelligence-technical-construction-intelligence-volcengine-openviking-learnings-core-invaria",
@@ -225013,8 +225013,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "2b74db6f",
-      "content_hash": "c5a48a232d3bae8642f75d5d2d598f8579801985ba39377d8c882a585131a324",
+      "source_version": "f619311f",
+      "content_hash": "43fb75283fee78ed5e953170ada98f8e636fd5b87711daa5e9ef2a77b7ab80ec",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -225727,6 +225727,11 @@
           "number": 16475,
           "title": "don't crash when the --timeseries interval is too large",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 16529,
+          "title": "read value labels and number types from standard JSON Schemas",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -225734,7 +225739,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T20:25:39.000Z",
+      "verified_at": "2026-12-30T01:31:00.435Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227592,10 +227597,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "193c0e36",
-      "content_hash": "ddaa1a59666c1a8db19042f94eda722d0f2e39d34b595e5853bacc0a6b7500ec",
+      "source_version": "f619311f",
+      "content_hash": "3b4eb1796b46b7f93abfc533a9f8e1e5398b9994e9bfe1e6012031c543fdec52",
       "domain_letter": "G",
-      "persisted_at": "2026-12-30T00:27:48.181Z"
+      "persisted_at": "2026-12-30T01:31:01.696Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -245939,8 +245944,8 @@
       "slug": "oxc-project-oxc",
       "platform": "github",
       "source_url": "https://github.com/oxc-project/oxc",
-      "source_version": "56a7a3ae",
-      "content_hash": "2eb6f4192a87592fd923145ecb67e4fe65362f8055ce8bada99bcf4aa9c3ed35",
+      "source_version": "d791631d",
+      "content_hash": "197a1aaed8cb8e75fa3175dfbf4931e24f3aefeb41ea37538eef17ab8595f378",
       "dossier_path": "07_PROJECT_LEARNING/oxc-project-oxc-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/oxc-project-oxc-learnings.md",
       "promoted_rules": [
@@ -246078,6 +246083,11 @@
           "number": 15853,
           "title": "ci(benchmark): measure peak memory and allocations with Seabed",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16525,
+          "title": "stabilize JSDoc line breaks when removing whitespace",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -246085,7 +246095,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T01:32:30.303Z",
+      "verified_at": "2026-12-30T01:30:46.980Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246127,10 +246137,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-oxc-project-oxc-architecture-intelligence-oxc-project-oxc-core-invariants.md",
       "title": "Architecture Intelligence: oxc-project/oxc Core Invariants",
       "repository": "oxc-project/oxc",
-      "source_version": "d966992a",
-      "content_hash": "128ab1ffcd0ab97d5db70077556b715be9af571aa86df7667dd018e0ee1e2f0d",
+      "source_version": "d791631d",
+      "content_hash": "f108d2211ca0b5f200a4126eb79b66d0c2c4f968a17b5042d56bf9ec0131100d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T08:33:34.991Z"
+      "persisted_at": "2026-12-30T01:30:48.283Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-oxc-project-oxc": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-oxc-project-oxc",
@@ -246139,10 +246149,10 @@
       "relative_path": "08_VERIFICATION/oxc-project-oxc-verification-protocol-empirical-defect-shield-for-oxc-project-ox.md",
       "title": "Verification Protocol: Empirical Defect Shield for oxc-project/oxc",
       "repository": "oxc-project/oxc",
-      "source_version": "56a7a3ae",
-      "content_hash": "af14c586eff3fb455cb5f5186ef45bfda295c4ff22beb6fc95899da6ba680816",
+      "source_version": "d791631d",
+      "content_hash": "deca1973f71edc2a204b2d524fe54aa16270b7626136f93b69bd9a3c213f3e4c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T01:32:32.853Z"
+      "persisted_at": "2026-12-30T01:30:48.615Z"
     },
     "learn-github-agent-field-agentfield": {
       "learning_id": "learn-github-agent-field-agentfield",
@@ -246595,9 +246605,9 @@
       "title": "Architecture Intelligence: oxc-project-oxc-learnings Core Invariants",
       "repository": "oxc-project-oxc-learnings",
       "source_version": "HEAD",
-      "content_hash": "45075daf3ec174db85f78bd583c1f14eb80dfb094ba92db4ee6727b6d413ad06",
+      "content_hash": "07ed4b25a540825577824825a9419a558f0ddb585ca7e574409ac85c4c67eec8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T08:35:48.141Z"
+      "persisted_at": "2026-12-30T01:31:06.834Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-oxc-project-oxc-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-oxc-project-oxc-learnings",
@@ -246607,9 +246617,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for oxc-project-oxc-learnings",
       "repository": "oxc-project-oxc-learnings",
       "source_version": "HEAD",
-      "content_hash": "37f12b545bd14337710bea0bd825a2aced73195ae2e363879378c4ffe39c4668",
+      "content_hash": "e52d99a95f1b6193df4fb068b2bda266fdbdc607496f1eb3433b5e47870f9217",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T01:32:42.367Z"
+      "persisted_at": "2026-12-30T01:31:07.164Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-zai-org-glm-5-3-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-zai-org-glm-5-3-learnings-core-invariants",
@@ -252868,8 +252878,8 @@
       "slug": "aws-aws-cdk",
       "platform": "github",
       "source_url": "https://github.com/aws/aws-cdk",
-      "source_version": "b3cf6de5",
-      "content_hash": "ba8530419124644f1c37d4a5c354994dadb5ba08a5ec850a731f0939c261bf23",
+      "source_version": "29c75abf",
+      "content_hash": "439fcb6825290f54dd60defaac2bb2550a8e9e72be378f852f8f0d9ee113dd8c",
       "dossier_path": "07_PROJECT_LEARNING/aws-aws-cdk-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/aws-aws-cdk-learnings.md",
       "promoted_rules": [
@@ -253037,6 +253047,11 @@
           "number": 16305,
           "title": "keep StringEquals conditions passed to SamlConsolePrincipal",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16527,
+          "title": "fail the build when an example has no translation",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -253044,7 +253059,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T19:03:02.370Z",
+      "verified_at": "2026-12-30T01:30:54.865Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -253174,9 +253189,9 @@
       "title": "Technical Construction Intelligence: aws-aws-cdk-learnings Core Invariants",
       "repository": "aws-aws-cdk-learnings",
       "source_version": "HEAD",
-      "content_hash": "2b8d80b73b8afae40d4edb127c8c124a7472120d7e0a27d05d20d57a664ccd14",
+      "content_hash": "fda52bc581328ad10bd430b836dc94edf1fda0c3588bd29a84983466e9e64343",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T19:03:18.135Z"
+      "persisted_at": "2026-12-30T01:31:11.374Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aws-aws-cdk-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aws-aws-cdk-learnings",
@@ -253186,9 +253201,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for aws-aws-cdk-learnings",
       "repository": "aws-aws-cdk-learnings",
       "source_version": "HEAD",
-      "content_hash": "5b9214eee12479eecf2f9ea454bc0b535ec97ad25d0a0c8a19606d33caeb410e",
+      "content_hash": "d100f71c1c8b022aa8dd2480faffc523ae6f8bd0484c1e8500e1e4f88e34f66a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T19:03:19.015Z"
+      "persisted_at": "2026-12-30T01:31:11.985Z"
     },
     "learn-huggingface-conwayresearch-underdog-saluki-27b-1-0": {
       "learning_id": "learn-huggingface-conwayresearch-underdog-saluki-27b-1-0",
@@ -287850,10 +287865,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-sigstore-cosign-content-information-intelligence-sigstore-cosign-core-invariants.md",
       "title": "Content & Information Intelligence: sigstore/cosign Core Invariants",
       "repository": "sigstore/cosign",
-      "source_version": "7fb3d119",
-      "content_hash": "9b614f67d6ffc412005fc0283b30808a10f0305e484ae88cb6d913e245c8183d",
+      "source_version": "ce4ad9d2",
+      "content_hash": "939a410b0cbbe08edc261734a48af0045dc030ff0a783eae52d3ee7a5c73e90c",
       "domain_letter": "I",
-      "persisted_at": "2026-12-29T00:03:35.408Z"
+      "persisted_at": "2026-12-30T01:30:56.828Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sigstore-cosign": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sigstore-cosign",
@@ -287862,10 +287877,10 @@
       "relative_path": "08_VERIFICATION/sigstore-cosign-verification-protocol-empirical-defect-shield-for-sigstore-cosig.md",
       "title": "Verification Protocol: Empirical Defect Shield for sigstore/cosign",
       "repository": "sigstore/cosign",
-      "source_version": "7fb3d119",
-      "content_hash": "58a78d040d85f460fb86790c8051980307dbc99b105f684050ca840701b65dc8",
+      "source_version": "ce4ad9d2",
+      "content_hash": "36aa1e5213831d421e644cabc8495c5c3d0ce897dfc64aaf3eb24d9b49791c9b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T00:03:35.895Z"
+      "persisted_at": "2026-12-30T01:30:57.235Z"
     },
     "candidate_directive-docs-synthesize-warn-that-synthetic-output-is-not-anonymized": {
       "item_id": "candidate_directive-docs-synthesize-warn-that-synthetic-output-is-not-anonymized",
@@ -294340,8 +294355,8 @@
       "slug": "makecindy-cindy",
       "platform": "github",
       "source_url": "https://github.com/makecindy/cindy",
-      "source_version": "ce6fe1f2",
-      "content_hash": "9b8e944695d13325a78cc6c4da5995d6b83faa15c2cb5e09320cce0e5080df98",
+      "source_version": "50186546",
+      "content_hash": "e2fe6e9a9356c137e1360246a8b59974897136c53d9b5abc58ba1447805fb00a",
       "dossier_path": "07_PROJECT_LEARNING/makecindy-cindy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/makecindy-cindy-learnings.md",
       "promoted_rules": [
@@ -294399,6 +294414,11 @@
           "number": 15539,
           "title": "网页端任务列表实时更新",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16526,
+          "title": "修正工具续请求预检的中文 token 高估并保护已测前缀",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -294406,7 +294426,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T01:34:28.827Z",
+      "verified_at": "2026-12-30T01:30:51.905Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -446163,9 +446183,9 @@
       "title": "Agent Contract: aws-aws-cdk-learnings Autonomous Specialist Persona",
       "repository": "aws-aws-cdk-learnings",
       "source_version": "HEAD",
-      "content_hash": "7cfdd1d6fc38cbefaa8c1ec335a031f1816914ce1ce1b9ea130a1d5b9fa562d3",
+      "content_hash": "5004beba33546ed2301df61f0051d74064a16f3fc8aa8d7e4f83a5b8e7745c9a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T19:03:18.589Z"
+      "persisted_at": "2026-12-30T01:31:11.703Z"
     },
     "rule-12385": {
       "learning_id": "rule-12385",
@@ -601751,6 +601771,158 @@
       "content_hash": "037a00321465dfff2bf12483edb960e992fbd138d9bcad7fe2ac0f9493183c78",
       "domain_letter": "K",
       "persisted_at": "2026-12-30T01:13:54.969Z"
+    },
+    "rule-16525": {
+      "learning_id": "rule-16525",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16525,
+      "title": "stabilize JSDoc line breaks when removing whitespace",
+      "source_url": "https://github.com/oxc-project/oxc",
+      "source_version": "d791631d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T01:30:46.980Z"
+    },
+    "candidate_directive-stabilize-jsdoc-line-breaks-when-removing-whitespace": {
+      "item_id": "candidate_directive-stabilize-jsdoc-line-breaks-when-removing-whitespace",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KRMD-stabilize-jsdoc-line-breaks-when-removing-whitespace.md",
+      "title": "stabilize JSDoc line breaks when removing whitespace",
+      "repository": "oxc-project/oxc",
+      "source_version": "d791631d",
+      "content_hash": "30566e83239d4cdd1cf66bf2db34a3839b230dba2ce6489e9541cf14918135ee",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-30T01:30:47.894Z"
+    },
+    "rule-16526": {
+      "learning_id": "rule-16526",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16526,
+      "title": "修正工具续请求预检的中文 token 高估并保护已测前缀",
+      "source_url": "https://github.com/makecindy/cindy",
+      "source_version": "50186546",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T01:30:51.905Z"
+    },
+    "candidate_directive-token": {
+      "item_id": "candidate_directive-token",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KVEV-token.md",
+      "title": "修正工具续请求预检的中文 token 高估并保护已测前缀",
+      "repository": "makecindy/cindy",
+      "source_version": "50186546",
+      "content_hash": "6cb6d99bc5f9056f7bc7860e9489d2372d3d7341623de4076f432468eb946fc1",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T01:30:52.808Z"
+    },
+    "rule-16527": {
+      "learning_id": "rule-16527",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16527,
+      "title": "fail the build when an example has no translation",
+      "source_url": "https://github.com/aws/aws-cdk",
+      "source_version": "29c75abf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T01:30:54.865Z"
+    },
+    "candidate_directive-fail-the-build-when-an-example-has-no-translation": {
+      "item_id": "candidate_directive-fail-the-build-when-an-example-has-no-translation",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KXPX-fail-the-build-when-an-example-has-no-translation.md",
+      "title": "fail the build when an example has no translation",
+      "repository": "aws/aws-cdk",
+      "source_version": "29c75abf",
+      "content_hash": "2dba22b036aa6df7c7646ad11609576a7a588ee5180c88449cbfd55bf585603a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T01:30:55.798Z"
+    },
+    "candidate_directive-upgrade-github-com-buildkite-agent-to-v4": {
+      "item_id": "candidate_directive-upgrade-github-com-buildkite-agent-to-v4",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KY7Q-upgrade-github-com-buildkite-agent-to-v4.md",
+      "title": "upgrade github.com/buildkite/agent to v4",
+      "repository": "sigstore/cosign",
+      "source_version": "ce4ad9d2",
+      "content_hash": "c0ef25c643e6c297507736ddc5e074e29013ad7a58e5c5d57c630b5dc703cd24",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-30T01:30:56.439Z"
+    },
+    "rule-16529": {
+      "learning_id": "rule-16529",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16529,
+      "title": "read value labels and number types from standard JSON Schemas",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "f619311f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T01:31:00.435Z"
+    },
+    "candidate_directive-read-value-labels-and-number-types-from-standard-json-schemas": {
+      "item_id": "candidate_directive-read-value-labels-and-number-types-from-standard-json-schemas",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-L1ZN-read-value-labels-and-number-types-from-standard-json-schemas.md",
+      "title": "read value labels and number types from standard JSON Schemas",
+      "repository": "dathere/qsv",
+      "source_version": "f619311f",
+      "content_hash": "d9f024b057548c306565976088db57c18a6410d8b8a9f758ba2117c2437e785e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-30T01:31:01.333Z"
+    },
+    "candidate_directive-codegen-stabilize-jsdoc-line-breaks-when-removing-whitespace": {
+      "item_id": "candidate_directive-codegen-stabilize-jsdoc-line-breaks-when-removing-whitespace",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-L5Y7-codegen-stabilize-jsdoc-line-breaks-when-removing-whitespace.md",
+      "title": "codegen): stabilize JSDoc line breaks when removing whitespace",
+      "repository": "oxc-project-oxc-learnings",
+      "source_version": "HEAD",
+      "content_hash": "075c2116b82826c7d1d9e6e6eccc3f663c44aecaa69b782378a5477ad327fea9",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-30T01:31:06.464Z"
+    },
+    "candidate_directive-pi-token": {
+      "item_id": "candidate_directive-pi-token",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-L7K2-pi-token.md",
+      "title": "pi): 修正工具续请求预检的中文 token 高估并保护已测前缀",
+      "repository": "makecindy-cindy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a544f19efb67c0ffe4470cd0f5cec756b30de2a23d46df8587db1f426910188c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T01:31:08.546Z"
+    },
+    "candidate_directive-rosetta-fail-the-build-when-an-example-has-no-translation": {
+      "item_id": "candidate_directive-rosetta-fail-the-build-when-an-example-has-no-translation",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-L9FY-rosetta-fail-the-build-when-an-example-has-no-translation.md",
+      "title": "rosetta): fail the build when an example has no translation",
+      "repository": "aws-aws-cdk-learnings",
+      "source_version": "HEAD",
+      "content_hash": "025ed700c3f4ae39f6635d737065b537411cf3b3960098e2de0edde6f30c9a60",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T01:31:10.991Z"
     }
   },
   "ai-builder-brain": {

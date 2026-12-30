@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "193c0e36",
+    "sourceVersion": "f619311f",
     "license": "NOASSERTION",
-    "contentHash": "16991979a2671460e49e90f48a3ce250f78d4bc638654503bf6dbc1112329d70",
-    "lastHarvestedAt": "2026-12-30T00:27:47.146Z",
+    "contentHash": "43fb75283fee78ed5e953170ada98f8e636fd5b87711daa5e9ef2a77b7ab80ec",
+    "lastHarvestedAt": "2026-12-30T01:31:00.935Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -3523,10 +3523,10 @@
     "repository": "sigstore/cosign",
     "platform": "github",
     "sourceUrl": "https://github.com/sigstore/cosign",
-    "sourceVersion": "7fb3d119",
+    "sourceVersion": "ce4ad9d2",
     "license": "Apache-2.0",
-    "contentHash": "34d5f2405a1f8aeae70c2ef242c609699e427ed22d6b0a7f0712ef3c8d437785",
-    "lastHarvestedAt": "2026-12-29T00:03:34.617Z",
+    "contentHash": "465600065aeaaa32024d78e66fabbbb16caac1a743eff8d64e26b4a38a3c948d",
+    "lastHarvestedAt": "2026-12-30T01:30:55.997Z",
     "learningId": "learn-github-sigstore-cosign"
   },
   "llphant-llphant": {
@@ -4803,10 +4803,10 @@
     "repository": "aws/aws-cdk",
     "platform": "github",
     "sourceUrl": "https://github.com/aws/aws-cdk",
-    "sourceVersion": "b3cf6de5",
+    "sourceVersion": "29c75abf",
     "license": "Apache-2.0",
-    "contentHash": "ba8530419124644f1c37d4a5c354994dadb5ba08a5ec850a731f0939c261bf23",
-    "lastHarvestedAt": "2026-12-28T19:03:03.035Z",
+    "contentHash": "439fcb6825290f54dd60defaac2bb2550a8e9e72be378f852f8f0d9ee113dd8c",
+    "lastHarvestedAt": "2026-12-30T01:30:55.375Z",
     "learningId": "learn-github-aws-aws-cdk"
   },
   "cockroachdb-cockroach": {
@@ -7723,10 +7723,10 @@
     "repository": "oxc-project/oxc",
     "platform": "github",
     "sourceUrl": "https://github.com/oxc-project/oxc",
-    "sourceVersion": "56a7a3ae",
+    "sourceVersion": "d791631d",
     "license": "MIT",
-    "contentHash": "2eb6f4192a87592fd923145ecb67e4fe65362f8055ce8bada99bcf4aa9c3ed35",
-    "lastHarvestedAt": "2026-12-28T01:32:31.029Z",
+    "contentHash": "197a1aaed8cb8e75fa3175dfbf4931e24f3aefeb41ea37538eef17ab8595f378",
+    "lastHarvestedAt": "2026-12-30T01:30:47.478Z",
     "learningId": "learn-github-oxc-project-oxc"
   },
   "pointfreeco-swift-composable-architecture": {
@@ -10683,10 +10683,10 @@
     "repository": "makecindy/cindy",
     "platform": "github",
     "sourceUrl": "https://github.com/makecindy/cindy",
-    "sourceVersion": "ce6fe1f2",
+    "sourceVersion": "50186546",
     "license": "Apache-2.0",
-    "contentHash": "9b8e944695d13325a78cc6c4da5995d6b83faa15c2cb5e09320cce0e5080df98",
-    "lastHarvestedAt": "2026-12-23T01:34:29.328Z",
+    "contentHash": "e2fe6e9a9356c137e1360246a8b59974897136c53d9b5abc58ba1447805fb00a",
+    "lastHarvestedAt": "2026-12-30T01:30:52.399Z",
     "learningId": "learn-github-makecindy-cindy"
   },
   "fei2411-ds-bot": {

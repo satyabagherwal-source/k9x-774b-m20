@@ -4,24 +4,24 @@
 {
   "source_repository": "oxc-project/oxc",
   "source_url": "https://github.com/oxc-project/oxc",
-  "source_version": "d966992a",
+  "source_version": "d791631d",
   "license": "MIT",
-  "timestamp": "2026-12-02T08:33:34.757Z",
+  "timestamp": "2026-12-30T01:30:47.893Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-oxc-project-oxc",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [oxc-project/oxc](https://github.com/oxc-project/oxc) (Revision: `d966992a`).  
-> **License**: MIT | **Timestamp**: `2026-12-02T08:33:34.757Z`  
+> **Provenance**: Harvested from [oxc-project/oxc](https://github.com/oxc-project/oxc) (Revision: `d791631d`).  
+> **License**: MIT | **Timestamp**: `2026-12-30T01:30:47.893Z`  
 > **Learning ID**: `learn-github-oxc-project-oxc`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 58%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from oxc-project/oxc:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/oxc-project-oxc-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/oxc-project/oxc](https://github.com/oxc-project/oxc))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T08:33:31.443Z  
+> **Harvest Timestamp**: 2026-12-30T01:30:45.375Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: ⚓ A collection of high-performance JavaScript tools.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 23714 stars
+- **Stars / Engagement**: 24083 stars
 
 ---
 
@@ -145,7 +145,7 @@ export { formatEmbeddedDoc, formatFile, sortTailwindClasses } from "./libs/apis"
 ### Core Architecture Module: `apps/oxfmt/src-js/cli/worker-proxy.ts`
 ```
 import Tinypool from "tinypool";
-import { toFormatFileResult, toNullable } from "../libs/napi-callbacks";
+import { toFormatFileResult, toNullable, toSortedOrError } from "../libs/napi-callbacks";
 import type { FormatFileResult } from "../libs/napi-callbacks";
 import type {
   FormatFileParam,
@@ -228,8 +228,8 @@ export function formatEmbeddedDoc(
 export function sortTailwindClasses(
   options: SortTailwindClassesArgs["options"],
   classes: string[],
-): Promise<string[] | null> {
-  return toNullable(
+): Promise<string[] | string> {
+  return toSortedOrError(
     getPool().then((pool) =>
       pool.run({ classes, options } satisfies SortTailwindClassesArgs, {
         name: "sortTailwindClasses",
@@ -697,38 +697,7 @@ impl ConfigLoader {
 
 // ---
 
-/// Outcome of resolving a [`FormatStrategy`] against a [`FormatConfig`],
-/// constructed by [`ConfigResolver::resolve`] / [`resolve_for_api`].
-#[derive(Debug)]
-pub enum ResolveOutcome {
-    /// Ready to format with this plan.
-    Format(FormatPlan),
-    /// The file's parser requires a plugin that the resolved config did NOT enable.
-    /// The payload carries the missing config key (e.g. `"svelte"`)
-    /// so callers can construct a friendly error or log message.
-    #[cfg_attr(not(feature = "napi"), expect(dead_code))]
-    MissingPlugin(&'static str),
-}
-
-/// Apply the missing-plugin gate, then build the [`ResolveOutcome`].
-/// The gate's single home: [`ConfigResolver::resolve`] and [`resolve_for_api`] both end here,
-/// so a plugin-gating change can never leave one path behind.
-fn into_outcome(
-    config: Arc<FormatConfig>,
-    validated: Arc<ValidatedOptions>,
-    path: &Path,
-    strategy: FormatStrategy,
-) -> ResolveOutcome {
-    #[cfg(feature = "napi")]
-    if let FormatStrategy::Prettier(language) = &strategy
-        && let Some(plugin) = language.missing_plugin(&config)
-    {
-        return ResolveOutcome::MissingPlugin(plugin);
-    }
-    ResolveOutcome::Format(FormatPlan { path: Arc::from(path), strategy, config, validated })
-}
-
-/// Resolve options for a pre-classified file and build a [`ResolveOutcome`].
+/// Resolve options for a pre-classified file and build its [`FormatPlan`].
 ///
 /// This is the simplified path for the NAPI `format()` API.
 /// It resolves the caller-supplied [`FormatConfig`] directly instead of
@@ -743,7 +712,7 @@ pub fn resolve_for_api(
     path: &Path,
     strategy: FormatStrategy,
     cwd: &Path,
-) -> Result<ResolveOutcome, String> {
+) -> Result<FormatPlan, String> {
     let mut format_config: FormatConfig =
         serde_json::from_value(raw_config).map_err(|err| err.to_string())?;
     format_config.resolve_tailwind_paths(cwd);
@@ -751,7 +720,12 @@ pub fn resolve_for_api(
     // downstream mapping consumes the derived artifacts and cannot re-fail,
     // and the `Prettier` strategy has no later chance before values reach Prettier.
     let validated = validate(&format_config)?;
-    Ok(into_outcome(Arc::new(format_config), Arc::new(validated), path, strategy))
+    Ok(FormatPlan {
+        path: Arc::from(path),
+        strategy,
+        config: Arc::new(format_config),
+        validated: Arc::new(validated),
+    })
 }
 
 // ---
@@ -766,7 +740,23 @@ pub fn resolve_for_api(
 pub struct ConfigResolver {
     /// User's raw config as JSON value.
     ///
-    /// Retained because the slow path must r
+    /// Retained because the slow path must re-deserialize [`FormatConfig`] from it. (see [`Self::resolve_options`]).
+    /// Rebuilding from the typed `base` snapshot is not enough, since `apply_editorconfig` only fills `is_none()` fields,
+    /// so per-file `[src/*.ts]` sections couldn't override values that the `[*]` section already baked in.
+    raw_config: Value,
+    /// Directory containing the config file (for relative path resolution in overrides).
+    config_dir: Option<PathBuf>,
+    /// Fast-path snapshot for files without per-file overrides:
+    /// the typed `FormatConfig` (`.oxfmtrc` base + `.editorconfig` `[*]` folded in)
+    /// together with its validation-gate artifacts,
+    /// so the pair can never go stale against each other and the fast path re-derives nothing.
+    /// `Arc` so the fast path hands out shares instead of deep-cloning per file.
+    base: Option<(Arc<FormatConfig>, Arc<ValidatedOptions>)>,
+    /// Resolved overrides from `.oxfmtrc` for file-specific matching.
+    oxfmtrc_overrides: Option<OxfmtrcOverrides>,
+    /// Resolved `associations` from `.oxfmtrc`, consulted before the built-in classification.
+    associations: Option<OxfmtrcAssociations>,
+    /// Ignore glob built from this co
 ```
 
 ### Core Architecture Module: `apps/oxfmt/src/core/config/nested.rs`
@@ -1081,11 +1071,11 @@ impl ConfigScopes {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #30669** (2026-12-02): **docs(formatter): record first-argument dangling comment hug and `new` last-argument function divergences**
-  *Symptoms*: Records two existing differences from Prettier 3.10.1 as admitted divergences, each with a pin fixture. No behavior change.  ## `first-argument-dangling-comment-hug`  Why: `uniform-rule (comment presence never changes layout)`  ```js // input a(function (/* c */) { c; }, b);  // ours a(function (/* c */) {   c; }, b);  // prettier a(   function (/* c */) {     c;   },   b, ); ```  A comment inside an empty parameter list does not stop a first-argument function or arrow from hugging. Prettier stops the hug there, but keeps it for a comment leading a parameter (`function (/* c */ x)`) and for a last-argument function with the same comment (`a(b, function (/* c */) {})`). A comment before or after the function stops the hug in both.  ## `new-last-argument-function-parameters`  Why: `uniform-rule (same construct, same output: a(x, function (p) {}))`  ```js // input (printWidth: 80) new A(longArgumentNumberOne.withSomeProperty.andAnother, function (cccccccccccc, dddddddddddd) {});  // ours: the same as the call `a(...)`, in Prettier too new A(   longArgumentNumberOne.withSomeProperty.andAnother,   function (cccccccccccc, dddddddddddd) {}, );  // prettier new A(longArgumentNumberOne.withSomeProperty.andAnother, function (   cccccccccccc,   dddddddddddd, ) {}); ```  `new` hugs a last-argument function as a call does. Prettier breaks the parameters inside the hug only under `new` (a sole argument included); a last-argument arrow prints the same under both.  ## Verification  - The `pr
+- **Issue #32581** (2026-12-29): **feat(minifier): inline multi-use helpers with temporary variables for arguments**
+  *Symptoms*: The inliner keeps calls like `square(a())` because substituting `a()` twice would run it twice. When a local helper has multiple calls, store the arguments in temporary variables at each call site so the body can read them in any order.  ### Example  Input  ```js export function squares(a, b) {   function square(x) { return x * x }   return [square(a()), square(b())] } ```  Before (76 bytes)  ```js export function squares(e,t){function n(e){return e*e}return[n(e()),n(t())]} ```  After (63 bytes)  ```js export function squares(e,t){var n;return[(n=e())*n,(n=t())*n]} ```  Both outputs use `--nospace --mangle`. Each callback runs once. The first multiplication finishes before the second call overwrites the temporary.  This applies to local function declarations without captures in strict code. Every remaining reference must be an eligible direct call in the same scope, and removing the declaration must cover the estimated cost of the new variables and assignments. Nested uses and escaping helpers stay intact.  All 12 size fixtures and the allocation snapshots are unchanged.
 
-- **Issue #30668** (2026-12-02): **perf(formatter_markdown): push a text whose whitespace runs are single spaces whole**
-  *Symptoms*: `push_text` splits every text into words and whitespace runs and pushes them one by one. Outside emphasis delimiters and unless `proseWrap: "always"`, that loop prints each whitespace run as one space and each word as written, apart from two escapes on the last or only word, so for most prose it rebuilds the text it was given.  This adds a fast path, `prints_as_written`: a text whose whitespace runs are all single spaces (no tab, no newline, no double space) and to which neither word escape applies is pushed whole with `parts.push_str(raw)`. Everything else goes through the loop, now `push_words`.  Why it is equivalent:  - Each whitespace run is one space, and the loop pushes `" "` for it: `push_whitespace` looks at the neighbors (`prevents_break`, the CJ rules) only for a line break or under `always`, and breaks only under `always`. - Each word prints as written: the escapes inside emphasis are excluded by the delimiter check, and the two outside it are predicates that the fast path and the loop share:   - `escapes_fake_setext`: a lone `===` / `---` word alone on its line under `preserve`   - `escapes_trailing_backslash`: a last word ending with an unescaped `\` before a soft break or a closing marker - The atoms may be split differently (the loop's leading `" "` is not a source slice, so it does not join the word after it), but the printed text, its width and the host escaping of markdown-in-js (`` ` ``, `${`) do not depend on atom boundaries, and the loop only splits at sp
+- **Issue #32570** (2026-12-29): **feat(minifier): inline arrow IIFEs that read an effectful argument repeatedly**
+  *Symptoms*: The minifier keeps `(x => x * x)(read())` because substituting the argument twice would call `read()` twice. When the caller can share a `var` declaration, store the result once and reuse it at each read.  ### Example  Input  ```js export function run(enabled) {   var base = before()   return [base, enabled && (x => x * x)(read()), base] } ```  Before (70 bytes)  ```js export function run(e){var t=before();return[t,e&&(e=>e*e)(read()),t]} ```  After (68 bytes)  ```js export function run(e){var t,n=before();return[n,e&&(t=read())*t,n]} ```  Both outputs use `--nospace --mangle`. Only the declaration moves. The assignment stays inside `&&`, so `read()` runs once when enabled and never otherwise.  The same rule covers property reads that can invoke getters. To avoid growing short arrows, require an existing temporary declaration or a leading `var` with a repeatedly read, nonliteral initializer. Keep the wrapper if a closure captures the parameter.  All 12 size fixtures and the allocation snapshots are unchanged.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1102,602 +1092,222 @@ impl ConfigScopes {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `340cf93c` (2026-12-02)
-**Commit Message**: fix(formatter_htmlish/angular): break as-written block parameters by their lines' summed width (#30609)
+### Incident Patch 1: `9363620d` (2026-12-28)
+**Commit Message**: fix(codegen): stabilize JSDoc line breaks when removing whitespace (#32531)
 
-Fixes #30604, closes #30605
+Removing whitespace while keeping JSDoc changes the output on a second
+pass. The [monitor-oxc whitespace
+job](https://github.com/oxc-project/monitor-oxc/actions/runs/52355231325/job/161935295142)
+caught this in `dist/minify.js` from both
+`minimizer-webpack-plugin@5.10.0` and `terser-webpack-plugin@5.6.1`.
 
-Angular block parameters that print as written (`@defer`'s,
-`@placeholder`'s, `@loading`'s, and any block's under
-`embeddedLanguageFormatting: off`) did not break when one of them holds
-a line break, even when Prettier breaks them.
-
-Prettier prints such a parameter as a plain string with `\n` in it and
-measures it by its lines' widths summed. The core printer measures a
-multi-line `Text` only up to its first line break, so the first line
-alone decided, and the group stayed flat.
-
-Prettier's summed width is a side effect of printing these parameters as
-written, not a layout rule, so this is a workaround: it matches Prettier
-where it can without changing the core printer (which impacts a perf
-#30605).
-
-### Example
-
-Input (`*.component.html`, `printWidth: 80`):
-
-```html
-@defer (
-  on viewport({
-    trigger: trigger,
-    rootMargin: '100px',
-    scrollMargin: '50px',
-    threshold: 0.5,
-  });
-  prefetch on idle
-) {
-  <p>x</p>
-}
-```
-
-Before output:
-
-```html
-@defer (on viewport({
-    trigger: trigger,
-    rootMargin: '100px',
-    scrollMargin: '50px',
-    
-
-**File**: `crates/oxc_formatter_core/FORMATTER_POLICY.md` (modified, +2/-0)
-```diff
-@@ -168,6 +168,8 @@ Printed text is measured by its display width (`TextWidth` / `text_width`, via `
- - Zero-width characters count as 0: nonspacing and enclosing marks (`Mn` / `Me`), and format characters (`U+200B..U+200F`, `U+FEFF`, ...)
- - A tab counts as `tabWidth` wherever it sits, not up to the next tab stop (Prettier counts it as 0, prettier/prettier#20381)
- - Everything else counts as 1, ambiguous width included
-+- A text holding a line break measures up to it, as Prettier measures a `literalline`;
-+  Prettier measures a plain string holding one by its lines' widths summed (each language crate's entry where it shows)
- 
- This holds for the printer's line width and for every heuristic comparing text with a column budget (`tabWidth`, a share of `printWidth`, a short object key, ...),
- never a byte or UTF-16 length, even where Prettier uses a JS `.length`.
-```
-
-**File**: `crates/oxc_formatter_htmlish/DIVERGENCES.md` (modified, +57/-0)
-```diff
-@@ -1072,6 +1072,63 @@ Angular's lexer ends the last parameter at the `)`, the whitespace before it inc
- and these two blocks read their times with an anchored pattern (`@angular/compiler` 22.2.5's `parseDeferredTime`), so Prettier's output does not compile.
- Other blocks read their parameters through a lexer that skips the whitespace, and keep the `)` on a line of its own.
- 
-+## angular-multiline-as-written-width
-+
-+- Why: cost
-+- Pin: `tests/fixtures/angular/angular-multiline-as-written-width.component.html`
-+- Drop when: the core printer can measure a multi-line `Text` as a whole, the way Prettier measures a string
-+
-+```html
-+<!-- input (printWidth: 80) -->
-+<div>
-+  @defer (on viewport({
-+      trigger: triggerXXXXXXXX,
-+    }); prefetch on idle) {
-+    <p>x</p>
-+  }
-+</div>
-+
-+<!-- ours: as is -->
-+
-+<!-- prettier -->
-+<div>
-+  @defer (
-+    on viewport({
-+      trigger: triggerXXXXXXXX,
-+    });
-+    prefetch on idle
-+  ) {
-+    <p>x</p>
-+  }
-+</div>
-+```
-+
-+```html
-+<!-- input (printWidth: 80, embeddedLanguageFormatting: off) -->
-+@let x = foo(
-+  aaaaaaaaaaaaaaaaaaaaaaaaa,
-+  bbbbbbbbbbbbbbbbbbbbbbbbb,
-+  ccccccccccccccccccccccccc
-+);
-+
-+<!-- ours: as is -->
-+
-+<!-- prettier -->
-+@let x =
-+  foo(
-+  aaaaaaaaaaaaaaaaaaaaaaaaa,
-+  bbbbbbbbbbbbbbbbbbbbbbbbb,
-+  ccccccccccccccccccccccccc
-+);
-+```
-+
-+A block's parameters printed as written (`@defer`'s, `@placeholder`'s, `@loading`'s, any block's under `embeddedLanguageFormatting: off`) break where they do not fit on one line.
-+Prettier measures a parameter holding a line break by its lines' widths summed, the core printer up to its first line break (`oxc_formatter_core`'s FORMATTER_POLICY.md "Text width").
-+Ours sums them from column 0, the block's column being unknown when building the IR:
-+a top-level block matches, a nested one pushed over only by its column stays on one line.
-+A `@let` value printed as written (`embeddedLanguageFormatting: off`, a comment in it) breaks after the `=` by its first line only, where Prettier sums its lines.
-+Layout-only, and only for a parameter holding a line break or such a value printed as written: the Angular externals hold neither.
-+
- ## angular-block-name-with-line-break
- 
- - Why: semantics (Angular reads `@else⏎ if` as an unknown block, a compile error, and `@else if` as an else-if branch)
-```
-
-**File**: `crates/oxc_formatter_htmlish/src/print/angular.rs` (modified, +2/-1)
-```diff
-@@ -458,7 +458,8 @@ pub fn write_let(
-             write!(f, parts.format());
-         } else {
-             // Up to the `;` the declaration's `end` follows, the whitespace before it too: a line break that ends a line comment.
--            // Its first line decides whether it breaks after the `=`, as Prettier measures it
-+            // Its first line decides whether it breaks after the `=`, where Prettier sums its lines
-+            // (DIVERGENCES.md#angular-multiline-as-written-width)
-             write!(
-                 f,
-                 text(&source[declaration.value.start as usize..end as usize - 1])
-```
-
-**File**: `crates/oxc_formatter_htmlish/src/print/block.rs` (modified, +32/-6)
-```diff
-@@ -1,8 +1,9 @@
- //! Angular control flow blocks: transparent, their markers print no box (`@if (a) {` … `}`).
- 
- use oxc_formatter_core::{
-+    FormatOptions,
-     builders::{group, hard_line_break, indent, soft_line_break, space, text},
--    format_args, write,
-+    format_args, text_width, write,
- };
- use oxc_htmlish_parser::ast::{Block, BlockKind, NodeId};
- 
-@@ -53,13 +54,11 @@ pub fn write_block<'a>(
-     } else if !block.parameters.is_empty() {
-         // Each as written: a block whose parameters are no expressions (`@defer`'s), or one that does not format
-         // (`@for`'s Angular does not read: apps/oxfmt/DIVERGENCES.md#js-in-angular-unread-code-as-written).
--        // They break as formatted ones do; one holding a line break measures to it, as Prettier does not break on it
-+        // They break as formatted ones do; a line break in one does not break them, as in Prettier
-+        let source = t.source();
-         let parameters = format_with(|f| {
-             f.join_with(super::angular::SEPARATOR).entries(
--                block
--                    .parameters
--                    .iter()
--                    .map(|p| text(p.span.slice(t.source())).without_expand_parent()),
-+                block.parameters.iter().map(|p| text(p.span.slice(source)).without_expand_parent()),
-             );
-         });
-         // `@default never(state)`: Prettier glues the parameters to `never`
-@@ -70,6 +69,32 @@ pub fn write_block<'a>(
-         // a time there rejects the whitespace before it (DIVERGENCES.md#angular-time-parameter-before-paren)
-         let close = (!matches!(block.kind, BlockKind::Placeholder | BlockKind::Loading))
-             .then_some(soft_line_break());
-+        // NOTE: Prettier sums a multi-line parameter's line widths, the core measures up to its first line break:
-+        // matched from column 0, the block's column being unknown here (DIVERGENCES.md#angular-multiline-as-written-width).
-+        // `@defer`'s `when` and `viewport({…})` options are expressions to Angular, as written to Prettier: they may format as `@if`'s do;
-+        // the parameters left as written next to them (`timer(500ms)`, any under `embeddedLanguageFormatting: off`) still measure this way
-+        let expand = block.parameters.iter().any(|p| p.span.slice(source).contains('\n')) && {
-+            let indent_width = f.options().indent_width();
-+            let width = |s: &str| {
-+                s.split('\n').map(|l| text_width(l, indent_width) as usize).sum::<usize>()
-+            };
-+            // As one line: `@name (a; b) {`, `@default never(a);`, `; ` being `angular::SEPARATOR` flat
-+            let gap = if default_never { "" } else { " " };
-+            let tail = if block.close.is_some() {
-+                " {"
-+            } else if default_never {
-+                ";"
-+            } else {
-+                ""
-+            };
-+            let flat = ["@", name, gap, "(", ")", tail]
-+                .into_iter()
-+                .chain(block.parameters.iter().map(|p| p.span.slice(source)))
-+                .map(width)
-+                .sum::<usize>()
-+                + "; ".len() * (block.parameters.len() - 1);
-+            flat > usize::from(f.options().line_width().value())
-+        };
-         write!(
-             f,
-             group(&format_args!(
-@@ -78,6 +103,7 @@ pub fn write_block<'a>(
-                 close,
-                 ")"
-             ))
-+            .should_expand(expand)
-         );
-     }
-     if block.close.is_none() {
-```
-
-**File**: `crates/oxc_formatter_htmlish/tests/fixtures/angular/angular-multiline-as-written-width.component.html` (added, +25/-0)
-```diff
-@@ -0,0 +1,25 @@
-+@defer (on viewport({
-+    trigger: trigger,
-+    rootMargin: '100px',
-+    scrollMargin: '50px',
-+    threshold: 0.5,
-+  }); prefetch on idle) {
-+  <p>x</p>
-+}
-+@defer (on viewport({
-+    trigger: trigger,
-+  }); prefetch on idle) {
-+  <p>x</p>
-+}
-+<div>
-+  @defer (on viewport({
-+      trigger: triggerXXXXXXXX,
-+    }); prefetch on idle) {
-+    <p>x</p>
-+  }
-+</div>
-+@let x = foo(
-+  aaaaaaaaaaaaaaaaaaaaaaaaa,
-+  bbbbbbbbbbbbbbbbbbbbbbbbb,
-+  ccccccccccccccccccccccccc
-+);
-```
-
-**File**: `crates/oxc_formatter_htmlish/tests/fixtures/angular/angular-multiline-as-written-width.component.html.snap` (added, +96/-0)
-```diff
-@@ -0,0 +1,96 @@
-+---
-+source: crates/oxc_formatter_htmlish/tests/fixtures/mod.rs
-+---
-+==================== Input ====================
-+@defer (on viewport({
-+    trigger: trigger,
-+    rootMargin: '100px',
-+    scrollMargin: '50px',
-+    threshold: 0.5,
-+  }); prefetch on idle) {
-+  <p>x</p>
-+}
-+@defer (on viewport({
-+    trigger: trigger,
-+  }); prefetch on idle) {
-+  <p>x</p>
-+}
-+<div>
-+  @defer (on viewport({
-+      trigger: triggerXXXXXXXX,
-+    }); prefetch on idle) {
-+    <p>x</p>
-+  }
-+</div>
-+@let x = foo(
-+  aaaaaaaaaaaaaaaaaaaaaaaaa,
-+  bbbbbbbbbbbbbbbbbbbbbbbbb,
-+  ccccccccccccccccccccccccc
-+);
-+
-+==================== Output ====================
-+------------------
-+{ printWidth: 80 }
-+------------------
-+@defer (
-+  on viewport({
-+    trigger: trigger,
-+    rootMargin: '100px',
-+    scrollMargin: '50px',
-+    threshold: 0.5,
-+  });
-+  prefetch on idle
-+) {
-+  <p>x</p>
-+}
-+@defer (on viewport({
-+    trigger: trigger,
-+  }); prefetch on idle) {
-+  <p>x</p>
-+}
-+<div>
-+  @defer (on viewport({
-+      trigger: triggerXXXXXXXX,
-+    }); prefetch on idle) {
-+    <p>x</p>
-+  }
-+</div>
-+@let x = foo(
-+  aaaaaaaaaaaaaaaaaaaaaaaaa,
-+  bbbbbbbbbbbbbbbbbbbbbbbbb,
-+  ccccccccccccccccccccccccc
-+);
-+
-+-------------------
-+{ printWidth: 100 }
-+-------------------
-+@defer (
-+  on viewport({
-+    trigger: trigger,
-+    rootMargin: '100px',
-+    scrollMargin: '50px',
-+    threshold: 0.5,
-+  });
-+  prefetch on idle
-+) {
-+  <p>x</p>
-+}
-+@defer (on viewport({
-+    trigger: trigger,
-+  }); prefetch on idle) {
-+  <p>x</p>
-+}
-+<div>
-+  @defer (on viewport({
-+      trigger: triggerXXXXXXXX,
-+    }); prefetch on idle) {
-+    <p>x</p>
-+  }
-+</div>
-+@let x = foo(
-+  aaaaaaaaaaaaaaaaaaaaaaaaa,
-+  bbbbbbbbbbbbbbbbbbbbbbbbb,
-+  ccccccccccccccccccccccccc
-+);
-+
-+===================== End =====================
-```
-
-**File**: `crates/oxc_formatter_markdown/DIVERGENCES.md` (modified, +4/-2)
-```diff
-@@ -649,7 +649,9 @@ second line of the title that is long enough"
- ```
- 
- Under `proseWrap: always`, a definition that does not fit on one line puts its destination and title on lines of their own.
--With a multi-line title, ours measures only up to the title's first line break, as the core printer does for any multi-line `Text`;
-+With a multi-line title, ours measures only up to the title's first line break, as the core printer does for any multi-line `Text` (`oxc_formatter_core`'s FORMATTER_POLICY.md "Text width");
- Prettier measures the title as one string, the widths of all its lines summed, so the definition breaks even when every line fits.
- Layout-only, and only for a multi-line definition title under `always`.
--Matching needs a core `TextWidth` mode for a whole-string measure: markdown cannot sum the widths itself, as it does not know the definition's start column when building the IR.
-+Matching it fully needs a core `TextWidth` mode for a whole-string measure, as markdown does not know the definition's start column when building the IR.
-+Summing the widths from column 0 and expanding the group where they overflow would match a top-level definition, not yet done here:
-+`oxc_formatter_htmlish` does so for Angular's block parameters (its DIVERGENCES.md#angular-multiline-as-written-width).
-```
-
-**File**: `crates/oxc_formatter_markdown/src/print/link.rs` (modified, +4/-1)
-```diff
-@@ -157,7 +157,10 @@ pub fn write_definition<'a>(definition: &'a Definition<'a>, f: &mut MarkdownForm
-                 indent(&format_with(|f| {
-                     write!(f, [line_or_space, text(url)]);
-                     if let Some(title) = title {
--                        // A multi-line title prints as is; its newlines do not break the group
-+                        // A multi-line title prints as is; its newlines do not break the group.
-+                        // NOTE: Prettier measures it by its lines' widths summed, the core up to its first line break
-+                        // (DIVERGENCES.md#definition-multiline-title-width). Summing them from column 0 into the group's `should_expand`
-+                        // would match a top-level definition, as `oxc_formatter_htmlish`'s block parameters do
-                         write!(f, [line_or_space, text(title).without_expand_parent()]);
-                     }
-                 }))
-```
-
----
-
-### Incident Patch 2: `68569131` (2026-12-02)
-**Commit Message**: fix(oxfmt/lsp): keep the minimal text edit on char boundaries (#30632)
-
-`compute_minimal_text_edit` (`apps/oxfmt/src/lsp/server_formatter.rs`)
-finds the common prefix per char but the common suffix per **byte**.
-When the source and the formatted text differ at a pair of multi-byte
-chars that share their trailing UTF-8 bytes, the suffix scan consumes
-those continuation bytes and stops inside the char.
-`&formatted_text[replacement_start..replacement_end]` then panics with
-"byte index N is not a char boundary". Release builds set `panic =
-"abort"`, so a `textDocument/formatting` request that hits this would
-take the language server down instead of returning an edit.
-
-Pairs that share trailing bytes are common: `é` (C3 A9) / `©` (C2 A9),
-`😀` (F0 9F 98 80) / `🙀` (F0 9F 99 80), and many CJK pairs. Formatting
-changes that move text at the edit boundary trigger it, and
-`sortPackageJson` is on by default. The existing `test_unicode` case
-(`😀` → `😃`) passes only because those two chars don't share a last byte.
-
-This PR backs the suffix off after the byte loop until both cut points
-are char boundaries. For any edit whose cut points were already on char
-boundaries, the result is unchanged.
-
-**File**: `apps/oxfmt/src/lsp/server_formatter.rs` (modified, +36/-0)
-```diff
-@@ -505,6 +505,15 @@ fn compute_minimal_text_edit<'a>(
-         suffix_byte += 1;
-     }
- 
-+    // The suffix is compared byte by byte, so it can stop inside a multi-byte char
-+    // whose trailing bytes match the char on the other side (e.g. `é` C3 A9 vs `©` C2 A9).
-+    // Shrink it until both cut points are char boundaries.
-+    while !source_text.is_char_boundary(src_len - suffix_byte)
-+        || !formatted_text.is_char_boundary(fmt_len - suffix_byte)
-+    {
-+        suffix_byte -= 1;
-+    }
-+
-     let start = prefix_byte as u32;
-     let end = (src_len - suffix_byte) as u32;
-     let replacement_start = prefix_byte;
-@@ -606,6 +615,33 @@ mod tests {
-         assert_eq!((start, end, replacement), (1, 5, "😃"));
-     }
- 
-+    #[test]
-+    fn test_unicode_shared_trailing_bytes() {
-+        // 😀 (F0 9F 98 80) and 🙀 (F0 9F 99 80) share their last byte
-+        let src = "a😀b";
-+        let formatted = "a🙀b";
-+        let (start, end, replacement) = compute_minimal_text_edit(src, formatted);
-+        assert_eq!((start, end, replacement), (1, 5, "🙀"));
-+
-+        // é (C3 A9) and © (C2 A9) share their last byte
-+        let (start, end, replacement) = compute_minimal_text_edit("é", "©");
-+        assert_eq!((start, end, replacement), (0, 2, "©"));
-+    }
-+
-+    #[test]
-+    fn test_unicode_reordered_keys() {
-+        // `sortPackageJson` (on by default) moves `name` before `description`
-+        let src = "{\n  \"description\": \"café\",\n  \"name\": \"acme©\"\n}\n";
-+        let formatted = "{\n  \"name\": \"acme©\",\n  \"description\": \"café\"\n}\n";
-+        let (start, end, replacement) = compute_minimal_text_edit(src, formatted);
-+
-+        let mut applied = src.to_string();
-+        applied.replace_range(start as usize..end as usize, replacement);
-+        assert_eq!(applied, formatted);
-+        offset_to_position(src, start);
-+        offset_to_position(src, end);
-+    }
-+
-     #[test]
-     fn test_lsp_edit_range_ignores_unicode_line_separators() {
-         let src = "a\u{2028}b\u{2029}c \nnext";
-```
-
----
-
-### Incident Patch 3: `896b7e7f` (2026-12-02)
-**Commit Message**: fix(minifier): keep assignments that name an anonymous function with keepNames (#30299)
-
-`remove_unused_assignment_expr` turns an assignment to a binding that is
-never read into its right-hand side. With `keepNames`, when that
-right-hand side is an anonymous function or class and the result of the
-assignment is used, this drops the name that the assignment gave it:
+In minify mode, `print_indent` returns without consuming the pending
+space from a previous comment group. That stale flag let an unrelated
+JSDoc cast use the same-line exception for declarations. Limit the
+exception to pretty printing, where `print_newline_before` sets it.
 
 ### Example
 
 Input ([playground for this
-example](https://playground.oxc.rs/?t=codegen&options=%7B%22run%22%3A%7B%22compress%22%3Atrue%2C%22mangle%22%3Atrue%7D%2C%22compress%22%3A%7B%22keepNames%22%3Atrue%7D%2C%22mangle%22%3A%7B%22topLevel%22%3Afalse%2C%22keepNames%22%3Atrue%7D%7D&code=function+make%28%29+%7B%0A++let+handler%3B%0A++return+%28handler+%3D+%28%29+%3D%3E+%7B%7D%29%3B%0A%7D%0Aconsole.log%28make%28%29.name%29%3B%0A);
-playground.oxc.rs runs the released version, so it shows the old
-output):
+example](https://playground.oxc.rs/?t=codegen&options=%7B%22parser%22%3A%7B%22extension%22%3A%22js%22%2C%22sourceType%22%3A%22unambiguous%22%2C%22preserveParens%22%3Atrue%7D%2C%22run%22%3A%7B%22whitespace%22%3Atrue%2C%22compress%22%3Afalse%2C%22transform%22%3Afalse%2C%22mangle%22%3Afalse%7D%2C%22codegen%22%3A%7B%22normal%22%3Atrue%2C%22jsdoc%22%3Atrue%2C%22annotation%22%3Atrue%2C%22legal%22%3Atrue%7D%7D&code=const+x+%3D+%2F**+%40type+%7BA%7D+*%2F%0A+%2F**+%40type+%7Bunknown%7D+*%2F%7B%7D%3B%0Ax
 
-```js
-function make() {
-  let handler;
-  return (handler = () => {});
-}
-console.log(make().name);
+**File**: `crates/oxc_codegen/src/comment.rs` (modified, +2/-1)
+```diff
+@@ -704,7 +704,8 @@ impl Codegen<'_> {
+ 
+         if first.preceded_by_newline()
+             || (would_strand_comments(comments)
+-                && (!self.print_next_indent_as_space
++                && (self.options.minify
++                    || !self.print_next_indent_as_space
+                     || self.source_type.is_typescript()
+                     || !is_inline_jsdoc(first)))
+         {
 ```
 
-Before output (`main` at 8d26af4; oxc-minify 0.160.0 gives the same with
-`{ compress: { keepNames: { function: true, class: true } }, mangle: {
-keepNames: true } }`):
-
-```js
-function make(){return()=>{}}console.log(make()
-
-**File**: `crates/oxc_minifier/src/peephole/remove_unused_expression.rs` (modified, +6/-0)
+**File**: `crates/oxc_codegen/tests/integration/comments.rs` (modified, +11/-0)
 ```diff
-@@ -819,6 +819,12 @@ impl<'a> PeepholeOptimizations {
-         if ctx.scoping().scope_flags(scope_id).contains_direct_eval() {
-             return false;
-         }
-+        // `(a = () => {}).name` is `"a"`: the assignment names the function, so
-+        // unwrapping it to `(() => {}).name` would print `""`.
-+        if ctx.is_expression_whose_name_needs_to_be_kept(&assign_expr.right) {
-+            // Pure RHS: the statement-position caller drops the whole thing.
-+            return !assign_expr.right.may_have_side_effects(ctx);
-+        }
-         let span = assign_expr.span;
-         let new_expr = assign_expr.right.take_in(ctx);
-         // `(a = o.f)()` => `(0, o.f)()`
-```
-
-**File**: `crates/oxc_minifier/tests/peephole/remove_unused_expression.rs` (modified, +62/-3)
-```diff
-@@ -2,9 +2,9 @@ use oxc_ecmascript::side_effects::PropertyReadSideEffects;
- use oxc_span::SourceType;
- 
- use crate::{
--    CompressOptions, CompressOptionsUnused, TreeShakeOptions, default_options, test, test_options,
--    test_options_source_type, test_same, test_same_options, test_same_options_source_type,
--    test_same_smallest, test_smallest,
-+    CompressOptions, CompressOptionsKeepNames, CompressOptionsUnused, TreeShakeOptions,
-+    default_options, test, test_options, test_options_source_type, test_same, test_same_options,
-+    test_same_options_source_type, test_same_smallest, test_smallest,
- };
- 
- #[test]
-@@ -887,6 +887,65 @@ fn remove_unused_assignment_expression() {
+@@ -1281,6 +1281,17 @@ fn test_minify_comment_glue_idempotency() {
+         "const x = { source: /** @type {string} */ (source), other: 1 };",
+         &minify_with_comments,
      );
++
++    let source = "const x = /** @type {A} */\n/** @type {unknown} */{}; x.y = /** @type {B} */\n/** @type {unknown} */b;";
++    let expected = "const x=(\n/** @type {A} */\n/** @type {unknown} */{});x.y=\n/** @type {B} */\n/** @type {unknown} */b;";
++    for input in [source, expected] {
++        crate::tester::test_options_with_source_type(
++            input,
++            expected,
++            oxc_span::SourceType::unambiguous(),
++            minify_with_comments.clone(),
++        );
++    }
  }
  
-+#[test]
-+fn remove_unused_assignment_keep_names() {
-+    let keep_names = CompressOptions {
-+        keep_names: CompressOptionsKeepNames::all_true(),
-+        ..CompressOptions::smallest()
-+    };
-+    let function_only = CompressOptions {
-+        keep_names: CompressOptionsKeepNames::function_only(),
-+        ..CompressOptions::smallest()
-+    };
-+
-+    // The assignment names the function or class, so it stays when its value is used.
-+    test_same_options("function foo() { let f; return (f = () => {}).name } foo();", &keep_names);
-+    test_same_options(
-+        "function foo() { let f; return (f = function () {}).name } foo();",
-+        &keep_names,
-+    );
-+    test_same_options("function foo() { let f; return (f = class {}).name } foo();", &keep_names);
-+    test_same_options("function foo() { let f; return bar(f = () => {}) } foo();", &keep_names);
-+    test_same_options("function foo() { let f; return g = f = () => {} } foo();", &keep_names);
-+    // The class reads its name while it is evaluated, even though the value is unused.
-+    test_same_options(
-+        "function foo() { let f; f = class { static { bar(this.name) } } } foo();",
-+        &keep_names,
-+    );
-+    // The value is unused, so the assignment is still removed.
-+    test_options(
-+        "function foo() { let f; f = () => {}, bar() } foo();",
-+        "function foo() { bar() } foo();",
-+        &keep_names,
-+    );
-+    test_options(
-+        "function foo() { let f; f = class {}, bar() } foo();",
-+        "function foo() { bar() } foo();",
-+        &keep_names,
-+    );
-+    // The binding is read, so the assignment is not removed at all.
-+    test_options(
-+        "function foo() { let f; f = () => {}, bar(f) } foo();",
-+        "function foo() { let f = () => {}; bar(f) } foo();",
-+        &keep_names,
-+    );
-+    // Only the kinds that `keepNames` asks for.
-+    test_same_options(
-+        "function foo() { let f; return (f = () => {}).name } foo();",
-+        &function_only,
-+    );
-+    test_options(
-+        "function foo() { let f; return (f = class {}).name } foo();",
-+        "function foo() { return (class {}).name } foo();",
-+        &function_only,
-+    );
-+    // Names are not guaranteed without `keepNames`.
-+    test_smallest(
-+        "function foo() { let f; return (f = () => {}).name } foo();",
-+        "function foo() { return (() => {}).name } foo();",
-+    );
-+}
-+
  #[test]
- fn remove_unused_class_expression() {
-     let options = CompressOptions::smallest();
+```
+
+---
+
+### Incident Patch 2: `ea9d5bca` (2026-12-28)
+**Commit Message**: fix(minifier): keep NOINLINE comments attached when removing parentheses (#32545)
+
+Removing parentheses left `NOINLINE` comments pointing to a node that no
+longer existed. Codegen's separate lookup by source offset masked the
+stale owner.
+
+Apply the comment moves recorded during normalization before inlining
+can replace the expression with a different call. Later replacements
+still skip `NOINLINE`.
+
+For `use(/* #__NOINLINE__ */ /* @__NOINLINE__ */ ((f())));`, both
+comments now point to the surviving `f()` call. The regression test
+checks the node IDs directly because the printed output is unchanged.
+
+**File**: `crates/oxc_minifier/src/compressor.rs` (modified, +2/-1)
+```diff
+@@ -112,6 +112,7 @@ impl<'a> Compressor<'a> {
+         // visible to pass 1. Ignore the result because pass 1 runs
+         // unconditionally and consumes any newly dead functions.
+         compression_pass::finish_normalize_pass(program, ctx.get_mut());
++        ctx.get_mut().state.apply_comment_moves(&program.comments, /* normalize */ true);
+         loop {
+             let outcome = compression_pass::run_peephole_pass(program, ctx);
+             if !outcome.needs_another_pass {
+@@ -127,7 +128,7 @@ impl<'a> Compressor<'a> {
+             }
+             iteration += 1;
+         }
+-        ctx.get_mut().state.apply_comment_moves(&program.comments);
++        ctx.get_mut().state.apply_comment_moves(&program.comments, /* normalize */ false);
+         ctx.get_mut().state.preserved_comments.apply(program);
+         iteration
+     }
+```
+
+**File**: `crates/oxc_minifier/src/state.rs` (modified, +13/-8)
+```diff
+@@ -238,21 +238,25 @@ impl<'a> MinifierState<'a> {
+         }
+     }
+ 
+-    pub(crate) fn apply_comment_moves(&mut self, comments: &[Comment]) {
++    pub(crate) fn apply_comment_moves(&mut self, comments: &[Comment], normalize: bool) {
++        // Only Normalize removes parentheses. NOINLINE can follow the same expression
++        // through them, but must not transfer to a different call during inlining.
++        if normalize && self.config.no_inline.is_empty() {
++            return;
++        }
+         let Some(moves) = &mut self.comment_moves else { return };
+         if moves.is_empty() {
+             return;
+         }
+         moves.sort_unstable_by_key(|&(from, _)| from);
+         debug_assert!(moves.windows(2).all(|pair| pair[0].0 != pair[1].0));
+         for comment in comments {
+-            // Bundler directives follow the import argument. Other annotations
+-            // can change the meaning of a different call if moved.
+-            if comment.is_annotation()
+-                && !comment.is_vite()
+-                && !comment.is_webpack()
+-                && !comment.is_turbopack()
+-            {
++            let follows_owner = !comment.is_annotation()
++                || comment.is_vite()
++                || comment.is_webpack()
++                || comment.is_turbopack()
++                || (normalize && comment.is_no_inline_annotation());
++            if !follows_owner {
+                 continue;
+             }
+             let Some(mut owner) = comment.node_id.get() else { continue };
+@@ -261,6 +265,7 @@ impl<'a> MinifierState<'a> {
+                 comment.node_id.set(Some(owner));
+             }
+         }
++        moves.clear();
+     }
+ 
+     pub(crate) fn source_type(&self) -> SourceType {
+```
+
+**File**: `crates/oxc_minifier/tests/node_ids/mod.rs` (modified, +22/-0)
+```diff
+@@ -465,3 +465,25 @@ export function readSecret(target) {
+         }
+     }
+ }
++
++#[test]
++fn no_inline_follows_removed_parentheses() {
++    let allocator = Allocator::default();
++    let source = "use(/* #__NOINLINE__ */ /* @__NOINLINE__ */ ((f())));";
++    let mut program = Source::from_str(source, SourceType::mjs(), &allocator).parse().program;
++    Minifier::new(MinifierOptions {
++        compress: Some(CompressOptions::smallest()),
++        mangle: None,
++        mangle_properties: None,
++    })
++    .minify(&allocator, &mut program);
++
++    let (_, nodes) = collect_nodes(&program);
++    assert_eq!(program.comments.len(), 2);
++    for comment in &program.comments {
++        let owner = comment.node_id.get().expect("missing NOINLINE owner");
++        let &(kind, span) = nodes.get(&owner).expect("NOINLINE owner was removed");
++        assert_eq!(kind, AstType::CallExpression);
++        assert_eq!(span.source_text(source), "f()");
++    }
++}
+```
+
+---
+
+### Incident Patch 3: `014d6de5` (2026-12-28)
+**Commit Message**: fix(ci): prevent unrelated labels and comments from cancelling Monitor Oxc (#32532)
+
+When a PR opens with `run-monitor-oxc`, a second label or a bot comment
+can cancel the run before it dispatches Monitor Oxc. The [first run on
+#32530](https://github.com/oxc-project/oxc/actions/runs/52369187330) was
+cancelled.
+
+Move the per-PR concurrency group to the `trigger` job so GitHub
+evaluates its condition first. Unrelated labels and comments now skip
+the job without cancelling the active run or dispatching another one.
+
+**File**: `.github/workflows/monitor-oxc.yml` (modified, +4/-4)
+```diff
+@@ -9,10 +9,6 @@ on:
+ permissions:
+   pull-requests: read
+ 
+-concurrency:
+-  group: monitor-oxc-${{ github.event.pull_request.number || github.event.issue.number }}
+-  cancel-in-progress: true
+-
+ jobs:
+   trigger:
+     if: >
+@@ -29,6 +25,10 @@ jobs:
+           github.event.comment.body == '/monitor-oxc run'
+         )
+       )
++    # Unrelated labels and comments, including the bot's own comment, must not cancel a run.
++    concurrency:
++      group: monitor-oxc-${{ github.event.pull_request.number || github.event.issue.number }}
++      cancel-in-progress: true
+     runs-on: ubuntu-latest
+     steps:
+       - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #30669** (2026-12-02): docs(formatter): record first-argument dangling comment hug and `new` last-argument function divergences (@leaysgur)
-- **PR #30668** (2026-12-02): perf(formatter_markdown): push a text whose whitespace runs are single spaces whole (@leaysgur)
-- **PR #30667** (2026-12-02): docs(formatter_core): note past attempts to fold `propagate_expand` into the IR builder (@leaysgur)
-- **PR #30666** (2026-12-02): refactor(formatter_core): remove the unused indent stack from `FitsMeasurer` (@leaysgur)
-- **PR #30665** (2026-12-02): perf(oxfmt): drop the Tokio runtime from the pure Rust CLI (@leaysgur)
-- **PR #30664** (2026-12-02): chore(oxfmt): ignore a symlinked `conformance/externals` (@leaysgur)
+- **PR #32581** (2026-12-29): feat(minifier): inline multi-use helpers with temporary variables for arguments (@camc314)
+- **PR #32570** (2026-12-29): feat(minifier): inline arrow IIFEs that read an effectful argument repeatedly (@camc314)
+- **PR #32568** (2026-12-29): fix(linter/eslint/no-unused-vars): count reads and updates in dynamic import arguments (@camc314)
+- **PR #32566** (closed): fix(linter/eslint/no-unused-vars): treat dynamic import() arguments as variable usage (@oxc-captain[bot])
+- **PR #32562** (2026-12-29): fix(minifier): inline helpers that compare against a leading `void 0` (@camc314)
+- **PR #32559** (closed): fix(linter/unicorn/no-empty-file): round the span end down to a UTF-8 char boundary (@oxc-captain[bot])
 
 ---
 
@@ -1717,32 +1327,32 @@ function make(){return()=>{}}console.log(make()
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. formatter_htmlish/angular): break as-written block parameters by their lines' su
+## X. codegen): stabilize JSDoc line breaks when removing whitespace
 
 **RULE**:
-When implementing operations in `crates/oxc_formatter_core/FORMATTER_POLICY.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oxc-project/oxc. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/oxc_codegen/src/comment.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oxc-project/oxc. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `340cf93c`: formatter_htmlish/angular): break as-written block parameters by their lines' summed width. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9363620d`: codegen): stabilize JSDoc line breaks when removing whitespace. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/oxc_formatter_core/FORMATTER_POLICY.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/oxc_codegen/src/comment.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- A text holding a line break measures up to it, as Prettier measures a `literalline`;
-  Prettier measures a plain string holding one by its lines' widths summed (each language crate's entry where it shows)
+                && (self.options.minify
+                    || !self.print_next_indent_as_space
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+                && (!self.print_next_indent_as_space
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `340cf93c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9363620d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

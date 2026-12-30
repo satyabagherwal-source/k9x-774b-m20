@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T01:13:57.320Z",
+  "last_updated": "2026-12-30T01:31:11.374Z",
   "total_records": 5020,
   "domains": {
     "A": {
@@ -11588,8 +11588,8 @@
       "title": "Technical Construction Intelligence: makecindy/cindy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-makecindy-cindy-technical-construction-intelligence-makecindy-cindy-core-invaria.md",
       "repository": "makecindy/cindy",
-      "content_hash": "b91dbc3de37a16061499d3927badfe8cdd4faf5d8d297744850461a7acaccff0",
-      "created_at": "2026-12-23T01:34:30.319Z"
+      "content_hash": "93eefa822c317c63efd02597941e7893a00ab02eac639c211011c9cbe5630204",
+      "created_at": "2026-12-30T01:30:53.180Z"
     },
     "domain_intelligence-technical-construction-intelligence-volcengine-openviking-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-volcengine-openviking-core-invariants",
@@ -11657,8 +11657,8 @@
       "title": "Technical Construction Intelligence: makecindy-cindy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-makecindy-cindy-learnings-technical-construction-intelligence-makecindy-cindy-le.md",
       "repository": "makecindy-cindy-learnings",
-      "content_hash": "c8af8f561b3d5b1ff29b8fd268cb7dd762d08579063b1e461452f828fc54c81d",
-      "created_at": "2026-12-23T01:34:41.881Z"
+      "content_hash": "f4bdfce178dec13f345cfeba827468ef0884b4a2bb5f4ed5ffb5fbf55b7dc8d4",
+      "created_at": "2026-12-30T01:31:08.927Z"
     },
     "domain_intelligence-technical-construction-intelligence-volcengine-openviking-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-volcengine-openviking-learnings-core-invaria",
@@ -15077,8 +15077,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "ddaa1a59666c1a8db19042f94eda722d0f2e39d34b595e5853bacc0a6b7500ec",
-      "created_at": "2026-12-30T00:27:48.181Z"
+      "content_hash": "3b4eb1796b46b7f93abfc533a9f8e1e5398b9994e9bfe1e6012031c543fdec52",
+      "created_at": "2026-12-30T01:31:01.696Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -19260,8 +19260,8 @@
       "title": "Architecture Intelligence: oxc-project/oxc Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-oxc-project-oxc-architecture-intelligence-oxc-project-oxc-core-invariants.md",
       "repository": "oxc-project/oxc",
-      "content_hash": "128ab1ffcd0ab97d5db70077556b715be9af571aa86df7667dd018e0ee1e2f0d",
-      "created_at": "2026-12-02T08:33:34.991Z"
+      "content_hash": "f108d2211ca0b5f200a4126eb79b66d0c2c4f968a17b5042d56bf9ec0131100d",
+      "created_at": "2026-12-30T01:30:48.283Z"
     },
     "domain_intelligence-technical-construction-intelligence-agent-field-agentfield-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-agent-field-agentfield-core-invariants",
@@ -19287,8 +19287,8 @@
       "title": "Architecture Intelligence: oxc-project-oxc-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-oxc-project-oxc-learnings-architecture-intelligence-oxc-project-oxc-learnings-co.md",
       "repository": "oxc-project-oxc-learnings",
-      "content_hash": "45075daf3ec174db85f78bd583c1f14eb80dfb094ba92db4ee6727b6d413ad06",
-      "created_at": "2026-12-02T08:35:48.141Z"
+      "content_hash": "07ed4b25a540825577824825a9419a558f0ddb585ca7e574409ac85c4c67eec8",
+      "created_at": "2026-12-30T01:31:06.834Z"
     },
     "DOM-D-293047DE": {
       "record_id": "DOM-D-293047DE",
@@ -20532,8 +20532,8 @@
       "title": "Technical Construction Intelligence: aws/aws-cdk Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aws-aws-cdk-technical-construction-intelligence-aws-aws-cdk-core-invariants.md",
       "repository": "aws/aws-cdk",
-      "content_hash": "f09ecfcbbfa96967e2f366906a953deef8a7faab7969b92afcde166dabfa9aac",
-      "created_at": "2026-12-28T19:03:04.068Z"
+      "content_hash": "5f3c8837baaca422e350b083504e813470ab562c376209837e6cec596b314000",
+      "created_at": "2026-12-30T01:30:56.192Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-4b-core-invariants",
@@ -20601,8 +20601,8 @@
       "title": "Technical Construction Intelligence: aws-aws-cdk-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aws-aws-cdk-learnings-technical-construction-intelligence-aws-aws-cdk-learnings-.md",
       "repository": "aws-aws-cdk-learnings",
-      "content_hash": "2b8d80b73b8afae40d4edb127c8c124a7472120d7e0a27d05d20d57a664ccd14",
-      "created_at": "2026-12-28T19:03:18.135Z"
+      "content_hash": "fda52bc581328ad10bd430b836dc94edf1fda0c3588bd29a84983466e9e64343",
+      "created_at": "2026-12-30T01:31:11.374Z"
     },
     "domain_intelligence-research-knowledge-intelligence-conwayresearch-underdog-saluki-27b-1-0-core-inva": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-conwayresearch-underdog-saluki-27b-1-0-core-inva",
@@ -27806,8 +27806,8 @@
       "title": "Content & Information Intelligence: sigstore/cosign Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-sigstore-cosign-content-information-intelligence-sigstore-cosign-core-invariants.md",
       "repository": "sigstore/cosign",
-      "content_hash": "9b614f67d6ffc412005fc0283b30808a10f0305e484ae88cb6d913e245c8183d",
-      "created_at": "2026-12-29T00:03:35.408Z"
+      "content_hash": "939a410b0cbbe08edc261734a48af0045dc030ff0a783eae52d3ee7a5c73e90c",
+      "created_at": "2026-12-30T01:30:56.828Z"
     },
     "domain_intelligence-technical-construction-intelligence-urllib3-urllib3-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-urllib3-urllib3-learnings-core-invariants",
