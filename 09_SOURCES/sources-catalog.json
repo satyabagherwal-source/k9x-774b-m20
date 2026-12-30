@@ -2173,10 +2173,10 @@
     "repository": "iii-hq/iii",
     "platform": "github",
     "sourceUrl": "https://github.com/iii-hq/iii",
-    "sourceVersion": "e7af295a",
+    "sourceVersion": "2ae568d1",
     "license": "PERMISSIVE_OPEN_SOURCE",
-    "contentHash": "3b306371080818b1039b6893e0c74f25b48e3ba28b0763eefa9e74008f44d9f5",
-    "lastHarvestedAt": "2026-12-28T14:03:48.850Z",
+    "contentHash": "98bf5792404667912fea09a03d5e097cee95977f5cb6f60a29261d6ebb1d73f2",
+    "lastHarvestedAt": "2026-12-30T14:15:37.013Z",
     "learningId": "learn-github-iii-hq-iii"
   },
   "crawlseo-crawlseo": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "317b6d83",
+    "sourceVersion": "feffc328",
     "license": "Apache-2.0",
-    "contentHash": "be77b03d89814b9a5af514a93fd3094076f8222a0e5f80b75d2dbb836ff240cc",
-    "lastHarvestedAt": "2026-12-30T12:08:19.141Z",
+    "contentHash": "c7a3b3f2ef34d1e68ac520e0eb1b1c0cc32656519b80a3e21fcba6da4827a868",
+    "lastHarvestedAt": "2026-12-30T14:15:51.624Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -5223,10 +5223,10 @@
     "repository": "StarRocks/starrocks",
     "platform": "github",
     "sourceUrl": "https://github.com/StarRocks/starrocks",
-    "sourceVersion": "fbea5e43",
+    "sourceVersion": "21d700c7",
     "license": "Apache-2.0",
-    "contentHash": "c689467795ffc60b6317c6a4ca3bc687d931c32876b78b286e7acb72cb9bf961",
-    "lastHarvestedAt": "2026-12-29T02:03:33.678Z",
+    "contentHash": "5aae9131c6c79b0617a99e930fbc5551e021600f626de879db23617ef54fb9f8",
+    "lastHarvestedAt": "2026-12-30T14:15:51.579Z",
     "learningId": "learn-github-starrocks-starrocks"
   },
   "lobehub-lobe-ui": {
@@ -10825,8 +10825,8 @@
     "sourceUrl": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
     "sourceVersion": "hf-nvidia-nvidia-nemotron-3.5-bolt-e4b-4gb",
     "license": "Open-Source",
-    "contentHash": "fca1e9e78780fe600a2d94fe6057bce7f40cb696bce25df6d3fcd417b614add9",
-    "lastHarvestedAt": "2026-12-22T08:54:10.294Z",
+    "contentHash": "17693d5950251512ff565e72ebb0651e6c04bae9d7f45913b1cfd8b8ce82143e",
+    "lastHarvestedAt": "2026-12-30T14:15:31.847Z",
     "learningId": "learn-huggingface-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb"
   },
   "gaurav-gosain-tuios": {
@@ -15563,10 +15563,10 @@
     "repository": "authelia/authelia",
     "platform": "github",
     "sourceUrl": "https://github.com/authelia/authelia",
-    "sourceVersion": "6b5ac4ec",
+    "sourceVersion": "f60f9ca4",
     "license": "Apache-2.0",
-    "contentHash": "67ea3350c24dd4151a71d56d335db518c65801f4d09d97abe3513c7cdd5b678f",
-    "lastHarvestedAt": "2026-12-30T04:06:01.210Z",
+    "contentHash": "81a9c483001f8ef5296ab97a7acd5ee67c7e6e1dc380dd078d5a95233ff3f8ab",
+    "lastHarvestedAt": "2026-12-30T14:15:47.725Z",
     "learningId": "learn-github-authelia-authelia"
   },
   "hf-ista-daslab-nemochonk-nano-95b-a7b-preview-gsq-rco-gguf": {

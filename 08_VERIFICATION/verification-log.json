@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261228-CD83",
-    "timestamp": "2026-12-28T02:16:54.771Z",
-    "repository": "openbmb/MiniCPM-V-4.7-35B-A3B",
-    "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b",
-    "contentHash": "3f00dfd354140679d9e89c9f16e3ddae33b2a4a31f7c01266c96e849bd1b75ff",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261228-CEKS",
-    "timestamp": "2026-12-28T02:16:56.524Z",
-    "repository": "tokio-rs/tokio",
-    "learningId": "learn-github-tokio-rs-tokio",
-    "contentHash": "5102a088902c0b76d3a2c71947bb3ebc728a2e5e8eec64287a62059f1dd97b17",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261228-XB9E",
-    "timestamp": "2026-12-28T02:33:12.002Z",
-    "repository": "openbmb/MiniCPM-V-4.7-1B",
-    "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-1b",
-    "contentHash": "2d2f0d530f543ccd7442254e5b2bf2a70dc18f49e79b46be55b200f03980c02b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261228-XFKP",
-    "timestamp": "2026-12-28T02:33:17.593Z",
-    "repository": "oven-sh/bun",
-    "learningId": "learn-github-oven-sh-bun",
-    "contentHash": "a9d3f2acbaa6fe9048b1e5131a655fa0e3304dd596e4437dfdeb69c9300839d6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261228-XJ5Y",
-    "timestamp": "2026-12-28T02:33:22.246Z",
-    "repository": "MohamedRejeb/compose-rich-editor",
-    "learningId": "learn-github-mohamedrejeb-compose-rich-editor",
-    "contentHash": "cab3971bcd2d2f73d7d7d802734a4fc2cdb7184ab23e3f4390e529e853eeb7cd",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261228-LOIN",
     "timestamp": "2026-12-28T02:52:08.927Z",
     "repository": "autotrust/AutoTrust-Decider-Pro-35B-NVFP4",
@@ -7490,6 +7415,81 @@
     "repository": "citusdata/citus",
     "learningId": "learn-github-citusdata-citus",
     "contentHash": "1f4a6d4aec699a3f56bf9e8a187997b92db4fa695e396cbfb5c73b6c60920596",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-W7UZ",
+    "timestamp": "2026-12-30T14:15:31.787Z",
+    "repository": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
+    "learningId": "learn-huggingface-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb",
+    "contentHash": "17693d5950251512ff565e72ebb0651e6c04bae9d7f45913b1cfd8b8ce82143e",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-WBVZ",
+    "timestamp": "2026-12-30T14:15:37.007Z",
+    "repository": "iii-hq/iii",
+    "learningId": "learn-github-iii-hq-iii",
+    "contentHash": "98bf5792404667912fea09a03d5e097cee95977f5cb6f60a29261d6ebb1d73f2",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-WK5K",
+    "timestamp": "2026-12-30T14:15:47.720Z",
+    "repository": "authelia/authelia",
+    "learningId": "learn-github-authelia-authelia",
+    "contentHash": "81a9c483001f8ef5296ab97a7acd5ee67c7e6e1dc380dd078d5a95233ff3f8ab",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-WN4K",
+    "timestamp": "2026-12-30T14:15:51.572Z",
+    "repository": "StarRocks/starrocks",
+    "learningId": "learn-github-starrocks-starrocks",
+    "contentHash": "5aae9131c6c79b0617a99e930fbc5551e021600f626de879db23617ef54fb9f8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-WN5V",
+    "timestamp": "2026-12-30T14:15:51.619Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "c7a3b3f2ef34d1e68ac520e0eb1b1c0cc32656519b80a3e21fcba6da4827a868",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

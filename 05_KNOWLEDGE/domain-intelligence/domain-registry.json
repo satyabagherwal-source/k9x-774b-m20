@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T13:58:05.186Z",
+  "last_updated": "2026-12-30T14:16:09.456Z",
   "total_records": 5053,
   "domains": {
     "A": {
@@ -18816,8 +18816,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "ad3972244a80ae759978d4830d6e7b1ee9b1a92e8ec5e774ca3e37497caee8b7",
-      "created_at": "2026-12-30T12:08:19.901Z"
+      "content_hash": "24dce830732a1a339f23f2fceda4a30fb9cd76d9335a63339cf1f64560b564ed",
+      "created_at": "2026-12-30T14:15:52.593Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -20827,8 +20827,8 @@
       "title": "Architecture Intelligence: iii-hq/iii Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-iii-hq-iii-architecture-intelligence-iii-hq-iii-core-invariants.md",
       "repository": "iii-hq/iii",
-      "content_hash": "0dd04536c313bd1f6a04347456ac945eb67704748eb71fe973f1b450dfb559ad",
-      "created_at": "2026-12-28T14:03:49.728Z"
+      "content_hash": "030f85af64366c2e53f057319d5737cfbb964d02243871f1b4956562256a225e",
+      "created_at": "2026-12-30T14:15:37.838Z"
     },
     "domain_intelligence-architecture-intelligence-iii-hq-iii-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-iii-hq-iii-learnings-core-invariants",
@@ -20836,8 +20836,8 @@
       "title": "Architecture Intelligence: iii-hq-iii-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-iii-hq-iii-learnings-architecture-intelligence-iii-hq-iii-learnings-core-invaria.md",
       "repository": "iii-hq-iii-learnings",
-      "content_hash": "14e3bb1705a1aed06301b2019a2b8c1b61dd7cdea962ebfb8023c7f68e04c2ad",
-      "created_at": "2026-12-28T14:03:59.375Z"
+      "content_hash": "b9e4f1295a55ef6a20989fba3a036d18ba665f62aced84cf01a3921dd4902978",
+      "created_at": "2026-12-30T14:15:58.190Z"
     },
     "DOM-D-73A9B4FE": {
       "record_id": "DOM-D-73A9B4FE",
@@ -31577,8 +31577,8 @@
       "title": "Research & Knowledge Intelligence: nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb-research-knowledge-intelligence-nvidi.md",
       "repository": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
-      "content_hash": "8f05d273c2411ee5ede3bb95fcd5033632fb352b03e7da34104f481ba74e8be3",
-      "created_at": "2026-12-16T13:35:12.633Z"
+      "content_hash": "a86d05dd3688f6a960c6e601c8702cb6686408c35734308af410f5e5a75d3fe8",
+      "created_at": "2026-12-30T14:15:32.305Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb-learn": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb-learn",
@@ -31586,8 +31586,8 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nvidia-nemotron-3.5-bolt-e4b-4gb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb-learnings-research-knowledge-intellig.md",
       "repository": "hf-nvidia-nvidia-nemotron-3.5-bolt-e4b-4gb-learnings",
-      "content_hash": "89c79ca7a11c93ffd05d0003e94a363a1829cced947e0b01653e82bf399dcbf3",
-      "created_at": "2026-12-16T13:35:33.061Z"
+      "content_hash": "23beef158599c24ae3226e5f4f63c86341835ccab3647665e6c8a64845e56ed9",
+      "created_at": "2026-12-30T14:15:59.950Z"
     },
     "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-learnings-core-invar": {
       "record_id": "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-learnings-core-invar",
@@ -89197,8 +89197,8 @@
       "title": "Content & Information Intelligence: authelia/authelia Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-authelia-authelia-content-information-intelligence-authelia-authelia-core-invari.md",
       "repository": "authelia/authelia",
-      "content_hash": "5275c8f0ca94874a9985a48d821576ff91480ec23124b9a0899c95028c0f1a09",
-      "created_at": "2026-12-30T04:06:02.244Z"
+      "content_hash": "c1ba027c0a7f913c8fea0e09caad900df5d1771ef4abd39234b76cdd9cb29f18",
+      "created_at": "2026-12-30T14:15:48.546Z"
     },
     "domain_intelligence-content-information-intelligence-authelia-authelia-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-authelia-authelia-learnings-core-invariants",
@@ -89206,8 +89206,8 @@
       "title": "Content & Information Intelligence: authelia-authelia-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-authelia-authelia-learnings-content-information-intelligence-authelia-authelia-l.md",
       "repository": "authelia-authelia-learnings",
-      "content_hash": "1637c8de79c905223623c3a42a3be0e37757cd0be71813c04a04032fbaab4335",
-      "created_at": "2026-12-29T02:43:57.695Z"
+      "content_hash": "ba63d53e9bf7115686081d79605cef6e50fff106e1a1869df133f4adb2135922",
+      "created_at": "2026-12-30T14:16:09.456Z"
     },
     "domain_intelligence-design-intelligence-nomic-ai-nomic-embed-text-v1-5-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-nomic-ai-nomic-embed-text-v1-5-core-invariants",

@@ -4,24 +4,24 @@
 {
   "source_repository": "StarRocks/starrocks",
   "source_url": "https://github.com/StarRocks/starrocks",
-  "source_version": "fbea5e43",
+  "source_version": "21d700c7",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-29T02:03:34.219Z",
+  "timestamp": "2026-12-30T14:15:52.061Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-starrocks-starrocks",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [StarRocks/starrocks](https://github.com/StarRocks/starrocks) (Revision: `fbea5e43`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-29T02:03:34.219Z`  
+> **Provenance**: Harvested from [StarRocks/starrocks](https://github.com/StarRocks/starrocks) (Revision: `21d700c7`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-30T14:15:52.061Z`  
 > **Learning ID**: `learn-github-starrocks-starrocks`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from StarRocks/starrocks:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/starrocks-starrocks-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/StarRocks/starrocks](https://github.com/StarRocks/starrocks))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T02:03:31.110Z  
+> **Harvest Timestamp**: 2026-12-30T14:15:49.693Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1828,530 +1828,286 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2ead11ed` (2026-12-28)
-**Commit Message**: [BugFix] Fix the profile of a failed query saying Finished or Running (#87810)
+### Incident Patch 1: `3270f834` (2026-12-30)
+**Commit Message**: [BugFix] Do not leak the StarOSAgent read lock when locking runs out of memory (#88958)
 
-Signed-off-by: Yongbing Wang <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/qe/StmtExecutor.java` (modified, +24/-4)
-```diff
-@@ -1181,6 +1181,7 @@ public void execute() throws Exception {
-                         new ExecuteExceptionHandler.RetryContext(0, execPlan, context, parsedStmt);
-                 for (int i = 0; i < retryTime; i++) {
-                     boolean needRetry = false;
-+                    Throwable failure = null;
-                     retryContext.setRetryTime(i);
-                     // The plan this attempt actually runs. A previous iteration's
-                     // ExecuteExceptionHandler.handle() may have replaced it via rebuildExecPlan(), so the
-@@ -1207,12 +1208,17 @@ public void execute() throws Exception {
-                             LOG.info("transfer QueryId: {} to {}", DebugUtil.printId(context.getQueryId()),
-                                     DebugUtil.printId(uuid));
-                             context.setExecutionId(UUIDUtil.toTUniqueId(uuid));
-+                            // The failed attempt left its error in the state, and the profile of this one reads it.
-+                            boolean isQuery = context.getState().isQuery();
-+                            context.getState().reset();
-+                            context.getState().setIsQuery(isQuery);
-                             retryContext.prepareRetry();
-                         }
- 
-                         handleQueryStmt(attemptPlan);
-                         break;
-                     } catch (Exception e) {
-+                        failure = e;
-                         // For Arrow Flight SQL, FE doesn't know whether the client has already pull data from BE.
-                         // So FE cannot decide whether it is able to retry.
-                         if (i == retryTime - 1 || context.isArrowFlightSql()) {
-@@ -1238,6 +1244,9 @@ public void execute() throws Exception {
-                         } else {
-                             throw e;
-                         }
-+                    } catch (Error e) {
-+                        failure = e;
-+                        throw e;
-                     } finally {
-                         recordScanStatsAttempt(i, attemptStartMs, attemptPlan, needRetry);
-                         boolean isAsync = false;
-@@ -1250,6 +1259,13 @@ public void execute() throws Exception {
-                                 // reset compute resource
-                                 context.ensureCurrentComputeResourceAvailable();
-                             } else {
-+                                if (failure != null) {
-+                                    // The final profile is built below from the state, before the exception reaches
-+                                    // the handlers of this method, and a failure that no BE reported, e.g. the client
-+                                    // is gone, has not touched the state yet. Not for an attempt that is retried:
-+                                    // MySQLReadListener stops the query of a client that left only while it is running.
-+                                    context.getState().setError(LogUtil.getUnwoundExceptionMessage(failure));
-+                                }
-                                 // Release all resources after the query finish as soon as possible, as query profile is
-                                 // asynchronous which can be delayed a long time.
-                                 if (coord != null) {
-@@ -2354,10 +2370,14 @@ private void responseFields(RawScopedTimer timer, List<String> colNames, List<Ex
-     public void processQueryStatisticsFromResult(RowBatch batch, ExecPlan execPlan, boolean isOutfileQuery) {
-         if (batch != null && parsedStmt.getOrigStmt() != null && parsedStmt.getOrigStmt().getOrigStmt() != null) {
-             statisticsForAuditLog = batch.getQueryStatistics();
--            if (!isOutfileQuery) {
--                context.getState().setEof();
--            } else {
--                context.getState().setOk(statisticsForAuditLog.returnedRows, 0, "");
-+            // The batch that reports a failure carries statistics as well. Recording them must not turn the error
-+            // in the state into a success.
-+            if (batch.getInternalErrorCode() == null) {
-+                if (!isOutfileQuery) {
-+                    context.getState().setEof();
-+                } else {
-+                    context.getState().setOk(statisticsForAuditLog.returnedRows, 0, "");
-+                }
-             }
- 
-             // A failed batch is still passed here so its statistics reach the audit log, but its
-```
-
-**File**: `fe/fe-core/src/test/java/com/starrocks/qe/StmtExecutorTest.java` (modified, +240/-0)
-```diff
-@@ -65,6 +65,7 @@
- import com.starrocks.qe.QueryDetail.QueryMemState;
- import com.starrocks.qe.QueryState.MysqlStateType;
- import com.starrocks.qe.scheduler.Coordinator;
-+import com.starrocks.rpc.RpcException;
- import com.starrocks.server.GlobalStateMgr;
- import com.starrocks.server.MetadataMgr;
- import com.starrocks.server.RunMode;
-@@ -119,7 +120,9 @@
- import org.junit.jupiter.api.Assertions;
- import org.junit.jupiter.api.Test;
- 
-+import java.io.IOException;
- import java.lang.reflect.Field;
-+import java.nio.channels.ClosedChannelException;
- import java.util.ArrayList;
- import java.util.Collections;
- import java.util.HashMap;
-@@ -132,7 +135,9 @@
- import java.util.concurrent.atomic.AtomicInteger;
- import java.util.concurrent.atomic.AtomicLong;
- import java.util.concurrent.atomic.AtomicReference;
-+import java.util.function.Consumer;
- import java.util.function.Function;
-+import java.util.function.Supplier;
- 
- public class StmtExecutorTest {
-     private static class DummyPlanNode extends PlanNode {
-@@ -3116,6 +3121,241 @@ public RowBatch getNext() throws Exception {
-         }
-     }
- 
-+    // ---- the state a query's profile reports ----
-+
-+    // Query State of the profile snapshots taken while an attempt runs, and of the final profiles.
-+    private static final List<String> SNAPSHOT_STATES = Lists.newArrayList();
-+    private static final List<String> FINAL_STATES = Lists.newArrayList();
-+    // Whether the state said "running" each time a failed attempt was handed over to be retried.
-+    private static final List<Boolean> RUNNING_AT_RETRY = Lists.newArrayList();
-+
-+    private interface FetchResult {
-+        RowBatch next(ConnectContext ctx) throws Exception;
-+    }
-+
-+    // What the coordinator hands out when a BE failed, or the query was killed, and the BE sent its statistics along:
-+    // the state is an error by then, and the batch carries the failure instead of an exception.
-+    private static RowBatch failedBatch(ConnectContext ctx, InternalErrorCode code, String msg) {
-+        ctx.getState().setError(msg);
-+        RowBatch batch = new RowBatch();
-+        batch.setStatus(Status.internalError(msg));
-+        batch.setInternalErrorCode(code);
-+        PQueryStatistics statistics = new PQueryStatistics();
-+        statistics.scanRows = 7L;
-+        statistics.returnedRows = 0L;
-+        batch.setQueryStatistics(statistics);
-+        return batch;
-+    }
-+
-+    private static String queryStateOf(RuntimeProfile profile) {
-+        return profile.getChild("Summary").getInfoString(ProfileManager.QUERY_STATE);
-+    }
-+
-+    // Runs "SELECT 1" with a profile through execute(). Attempt n ends the way fetches[n - 1] says.
-+    private static ConnectContext runProfiledQuery(DefaultCoordinator coordinator, FetchResult... fetches)
-+            throws Exception {
-+        SNAPSHOT_STATES.clear();
-+        FINAL_STATES.clear();
-+        ConnectContext ctx = UtFrameUtils.createDefaultCtx();
-+        ConnectContext.threadLocalInfo.set(ctx);
-+        UUID queryId = UUIDUtil.genUUID();
-+        ctx.setQueryId(queryId);
-+        ctx.setExecutionId(UUIDUtil.toTUniqueId(queryId));
-+        ctx.getSessionVariable().setEnableProfile(true);
-+        // Keep the statement off the FE-side constant fast path so it goes through a coordinator.
-+        ctx.getSessionVariable().setEnableConstantExecuteInFE(false);
-+        // A command starts from a state that is neither finished nor failed.
-+        ctx.getState().reset();
-+        String sql = "SELECT 1";
-+        StatementBase stmt = SqlParser.parseSingleStatement(sql, SqlModeHelper.MODE_DEFAULT);
-+        stmt.setOrigStmt(new OriginStatement(sql, 0));
-+        StmtExecutor executor = new StmtExecutor(ctx, stmt);
-+
-+        // This harness has no leader elected, so keep execute() on the local path.
-+        new MockUp<StmtExecutor>() {
-+            @Mock
-+            public boolean isForwardToLeader() {
-+                return false;
-+            }
-+        };
-+        // No warehouse is registered in this harness; the counter is not what is under test.
-+        new MockUp<WarehouseMetricMgr>() {
-+            @Mock
-+            public static void increaseUnfinishedQueries(Long warehouseId, Long delta) {
-+            }
-+        };
-+        new MockUp<StatementPlanner>() {
-+            @Mock
-+            public static ExecPlan plan(StatementBase ignoredStmt, ConnectContext ignoredCtx) {
-+                return buildMinimalExecPlan(1);
-+            }
-+        };
-+        new MockUp<DefaultCoordinator.Factory>() {
-+            @Mock
-+            public DefaultCoordinator createQueryScheduler(ConnectContext context, List<PlanFragment> fragments,
-+                                                           List<ScanNode> scanNodes, TDescriptorTable descTable,
-+                                                           ExecPlan plan) {
-+                return coordinator;
-+            }
-+        };
-+        // The minimal plan has no sinks for the real conversion to visit.
-+   
-```
-
-**File**: `fe/fe-core/src/test/java/com/starrocks/sql/plan/MetadataResultQueueScanReleaseTest.java` (modified, +33/-0)
-```diff
-@@ -15,10 +15,13 @@
- package com.starrocks.sql.plan;
- 
- import com.starrocks.common.FeConstants;
-+import com.starrocks.common.InternalErrorCode;
- import com.starrocks.common.StarRocksException;
-+import com.starrocks.common.Status;
- import com.starrocks.connector.exception.StarRocksConnectorException;
- import com.starrocks.planner.DescriptorTable;
- import com.starrocks.planner.HdfsScanNode;
-+import com.starrocks.proto.PQueryStatistics;
- import com.starrocks.qe.DefaultCoordinator;
- import com.starrocks.qe.RowBatch;
- import com.starrocks.qe.StmtExecutor;
-@@ -121,6 +124,36 @@ public void clear() {
-         assertTrue(connectContext.getState().getErrorMessage().contains("backend unavailable"));
-     }
- 
-+    @Test
-+    public void testFailureReportedWithStatisticsEndsInErrorState() throws Exception {
-+        ExecPlan plan = getExecPlan(HIVE_QUERY);
-+        new MockUp<DefaultCoordinator>() {
-+            @Mock
-+            public void exec() {
-+            }
-+
-+            @Mock
-+            public Status getExecStatus() {
-+                return Status.internalError("read hive file failed");
-+            }
-+
-+            @Mock
-+            public RowBatch getNext() {
-+                connectContext.getState().setError("read hive file failed");
-+                RowBatch batch = new RowBatch();
-+                batch.setStatus(Status.internalError("read hive file failed"));
-+                batch.setInternalErrorCode(InternalErrorCode.INTERNAL_ERR);
-+                batch.setQueryStatistics(new PQueryStatistics());
-+                return batch;
-+            }
-+        };
-+
-+        execute(plan);
-+
-+        assertTrue(connectContext.getState().isError());
-+        assertTrue(connectContext.getState().getErrorMessage().contains("read hive file failed"));
-+    }
-+
-     @Test
-     public void testFailureBeforeSchedulingReleasesScansAndKeepsCause() throws Exception {
-         ExecPlan plan = getExecPlan(HIVE_QUERY);
-```
-
-**File**: `test/sql/test_profile/R/test_failed_query_profile` (added, +43/-0)
-```diff
-@@ -0,0 +1,43 @@
-+-- name: test_failed_query_profile_state
-+create database db_${uuid0};
-+-- result:
-+-- !result
-+use db_${uuid0};
-+-- result:
-+-- !result
-+create table t0(v1 int, v2 int) duplicate key(v1) distributed by hash(v1) buckets 3 properties("replication_num" = "1");
-+-- result:
-+-- !result
-+insert into t0 values (1, 1), (2, 2), (3, 3);
-+-- result:
-+-- !result
-+set enable_profile = true;
-+-- result:
-+-- !result
-+set enable_async_profile = false;
-+-- result:
-+-- !result
-+select count(*) from t0 where v2 > 0;
-+-- result:
-+3
-+-- !result
-+[UC]qid=select last_query_id();
-+select get_query_profile('${qid}') like '%Query State: Finished%';
-+-- result:
-+1
-+-- !result
-+[UC]select assert_true(v1 < 0) from t0;
-+[UC]qid=select last_query_id();
-+select get_query_profile('${qid}') like '%Query State: Error%';
-+-- result:
-+1
-+-- !result
-+[UC]select /*+ SET_VAR(query_timeout=1) */ sleep(3) from t0;
-+[UC]qid=select last_query_id();
-+select get_query_profile('${qid}') like '%Query State: Error%';
-+-- result:
-+1
-+-- !result
-+CLEANUP {
-+    drop database if exists db_${uuid0} force;
-+} END CLEANUP
-```
-
-**File**: `test/sql/test_profile/T/test_failed_query_profile` (added, +21/-0)
-```diff
-@@ -0,0 +1,21 @@
-+-- name: test_failed_query_profile_state
-+-- The profile of a query says how the query ended: a query that failed on a BE is an Error, not Finished.
-+create database db_${uuid0};
-+use db_${uuid0};
-+create table t0(v1 int, v2 int) duplicate key(v1) distributed by hash(v1) buckets 3 properties("replication_num" = "1");
-+insert into t0 values (1, 1), (2, 2), (3, 3);
-+set enable_profile = true;
-+set enable_async_profile = false;
-+select count(*) from t0 where v2 > 0;
-+[UC]qid=select last_query_id();
-+select get_query_profile('${qid}') like '%Query State: Finished%';
-+-- the message names the BE, so the case only looks at the profile
-+[UC]select assert_true(v1 < 0) from t0;
-+[UC]qid=select last_query_id();
-+select get_query_profile('${qid}') like '%Query State: Error%';
-+[UC]select /*+ SET_VAR(query_timeout=1) */ sleep(3) from t0;
-+[UC]qid=select last_query_id();
-+select get_query_profile('${qid}') like '%Query State: Error%';
-+CLEANUP {
-+    drop database if exists db_${uuid0} force;
-+} END CLEANUP
-```
-
----
-
-### Incident Patch 2: `0a15d283` (2026-12-29)
-**Commit Message**: [BugFix] Reject an outer column in a window function of a subquery as unsupported correlation (#88163)
-
-Signed-off-by: Hyper-FF <[REDACTED_EMAIL]>
-Co-authored-by: stdpain <[REDACTED_EMAIL]>
-Co-authored-by: Hyper-FF <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/sql/optimizer/transformer/QueryTransformer.java` (modified, +17/-0)
-```diff
-@@ -384,6 +384,7 @@ private OptExprBuilder window(OptExprBuilder subOpt, List<AnalyticExpr> window)
-         // ever eliminates (and the FE would end up serializing a TExprNode without a node_type), and an
-         // IN/EXISTS subquery would dereference the null builder.
-         subOpt = windowSubquery(subOpt, projectExpressions);
-+        rejectOuterColumns(window, projectExpressions, subOpt.getExpressionMapping());
- 
-         final ExpressionMapping expressionMapping = subOpt.getExpressionMapping();
-         boolean allColumnRef = true;
-@@ -478,6 +479,22 @@ private OptExprBuilder window(OptExprBuilder subOpt, List<AnalyticExpr> window)
-         return subOpt;
-     }
- 
-+    /**
-+     * An outer column in a window function (its arguments, PARTITION BY or ORDER BY) is correlation, which a
-+     * subquery supports only in its WHERE clause. The window translations do not collect correlation and would
-+     * plan such a column inside the subquery, which never produces it, so reject it here.
-+     */
-+    private void rejectOuterColumns(List<AnalyticExpr> window, List<Expr> partitionAndOrderExpressions,
-+                                    ExpressionMapping expressionMapping) {
-+        List<ColumnRefOperator> correlation = new ArrayList<>();
-+        for (Expr expression : Iterables.concat(window, partitionAndOrderExpressions)) {
-+            SqlToScalarOperatorTranslator.translate(expression, expressionMapping, correlation, columnRefFactory);
-+        }
-+        if (!correlation.isEmpty()) {
-+            throw unsupportedException("Only support use correlated columns in the where clause of subqueries");
-+        }
-+    }
-+
-     /**
-      * Plan every subquery used by a window's PARTITION BY/ORDER BY expressions into an Apply operator on top of
-      * subOpt, and record the resulting column reference in the expression mapping so that any later translation of
-```
-
-**File**: `fe/fe-core/src/test/java/com/starrocks/sql/plan/SubqueryTest.java` (modified, +27/-0)
-```diff
-@@ -224,6 +224,33 @@ public void testConstScalarSubQuery() throws Exception {
-                 "     partitions=0/1");
-     }
- 
-+    @Test
-+    public void testOuterColumnInSubqueryWindow() throws Exception {
-+        // an outer column in a window function of a subquery was planned inside the subquery and failed late with
-+        // "missing statistic of col" or "Invalid plan"
-+        String[] sqls = {
-+                "select (select sum(t0.v2) over () from t1 limit 1) from t0",
-+                "select (select sum(v4 + t0.v2) over (partition by v5) from t1 limit 1) from t0",
-+                "select (select row_number() over (partition by t0.v2) from t1 limit 1) from t0",
-+                "select (select row_number() over (order by t0.v2) from t1 limit 1) from t0",
-+                "select (select row_number() over (order by t0.v2 + v5) from t1 limit 1) from t0",
-+                "select (select v4 from t1 order by sum(t0.v2) over () limit 1) from t0",
-+                "select (select v4 from t1 order by row_number() over (order by t0.v2) limit 1) from t0",
-+                "select * from t0 where v1 in (select row_number() over (partition by t0.v2) from t1)",
-+                "select * from t0 where exists (select lag(t0.v3) over (order by v4) from t1)",
-+        };
-+        for (String sql : sqls) {
-+            assertExceptionMsgContains(sql, "Only support use correlated columns in the where clause of subqueries");
-+        }
-+
-+        assertContains(getFragmentPlan("select (select sum(v4) over (partition by v5 order by v6 + 1) " +
-+                "from t1 limit 1) from t0"), "ASSERT NUMBER OF ROWS");
-+        assertContains(getFragmentPlan("select * from t0 where v1 in " +
-+                "(select row_number() over (partition by v5) from t1 where t1.v6 > 1)"), "LEFT SEMI JOIN");
-+        assertContains(getFragmentPlan("select v1, sum(v2) over (partition by v3 order by v1 + 1) from t0 " +
-+                "where v1 in (select v4 from t1)"), "ANALYTIC");
-+    }
-+
-     @Test
-     public void testOuterColumnInSubqueryOrderBy() throws Exception {
-         // an outer column in the ORDER BY of a subquery was planned inside the subquery and failed late with
-```
-
----
-
-### Incident Patch 3: `2b515af0` (2026-12-29)
-**Commit Message**: [BugFix] Check the skew join column only for the salting skew join (#88165)
-
-Signed-off-by: Hyper-FF <[REDACTED_EMAIL]>
 Co-authored-by: stdpain <[REDACTED_EMAIL]>
 Co-authored-by: Hyper-FF <[REDACTED_EMAIL]>
 Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-**File**: `fe/fe-core/src/main/java/com/starrocks/sql/analyzer/QueryAnalyzer.java` (modified, +7/-16)
+**File**: `fe/fe-core/src/main/java/com/starrocks/lake/StarOSAgent.java` (modified, +8/-3)
 ```diff
-@@ -1386,7 +1386,8 @@ public Scope visitJoin(JoinRelation join, Scope parentScope) {
-                 // and table_a.col_struct.a = table_b.col_struct.a
-                 checkJoinEqual(joinEqual);
+@@ -70,7 +70,8 @@
+ import java.util.Map;
+ import java.util.Optional;
+ import java.util.Set;
+-import java.util.concurrent.locks.ReentrantReadWriteLock;
++import java.util.concurrent.locks.ReadWriteLock;
++import java.util.concurrent.locks.StampedLock;
+ import java.util.stream.Collectors;
+ import javax.annotation.Nullable;
+ import javax.validation.constraints.NotNull;
+@@ -94,7 +95,11 @@ public class StarOSAgent {
+     protected Map<String, Long> workerToId;
+     // The value of this map is the id of backends or compute nodes
+     protected Map<Long, Long> workerToNode;
+-    protected ReentrantReadWriteLock rwLock;
++    // Not a ReentrantReadWriteLock: its readLock().lock() counts the reader first and allocates the thread's hold counter
++    // afterwards. An OutOfMemoryError in between leaves a read lock that nobody owns and nobody can release, and every
++    // writer, then every reader, waits forever. StampedLock allocates nothing once the lock is taken.
++    // It is not reentrant: never take this lock while holding it.
++    protected final ReadWriteLock rwLock;
  
--                if (HintNode.HINT_JOIN_SKEW.equals(join.getJoinHint())) {
-+                if (HintNode.HINT_JOIN_SKEW.equals(join.getJoinHint()) &&
-+                        session.getSessionVariable().isEnableOptimizerSkewJoinOptimizeV1()) {
-                     checkSkewColumnInJoinEquality(join, joinEqual, joinScope);
-                 }
-             } else {
-@@ -1636,15 +1637,14 @@ private Type computeCompatibleType(List<Field> fields) {
-         }
+     // NOTE: a simple record to return shard group infos and next shard group id when listing shard groups.
+     // This is used to avoid the difficulty of mocking an interface with returned type of `Pair`, throwing
+@@ -106,7 +111,7 @@ public StarOSAgent() {
+         serviceId = "";
+         workerToId = Maps.newHashMap();
+         workerToNode = Maps.newHashMap();
+-        rwLock = new ReentrantReadWriteLock();
++        rwLock = new StampedLock().asReadWriteLock();
+     }
  
-         /**
--         * The skew join rewrite salts the join on the ON equality whose one side is the skew column. Check here that
--         * there is such an equality (a cast around the column is allowed), so that an unusable hint is reported
--         * the same way whatever the optimizer later does to the join. The broadcast-based skew join
--         * (enable_optimize_skew_join_v2) also handles a side that is any expression of the skew column alone,
--         * e.g. abs(col) = abs(other).
-+         * The salting skew join rewrite (enable_optimize_skew_join_v1) salts the join on the ON equality whose one
-+         * side is the skew column, and fails in the optimizer when there is none. Check here that there is such an
-+         * equality (a cast around the column is allowed), so that an unusable hint is reported the same way
-+         * whatever the optimizer later does to the join. The broadcast-based skew join
-+         * (enable_optimize_skew_join_v2) is not checked: it plans a plain shuffle join when the hint cannot be used.
-          */
-         private void checkSkewColumnInJoinEquality(JoinRelation join, Expr onPredicate, Scope joinScope) {
-             SlotRef skewColumn = (SlotRef) join.getSkewColumn();
--            boolean allowExpression = session.getSessionVariable().isEnableOptimizerSkewJoinOptimizeV2();
-             for (Expr conjunct : AnalyzerUtils.extractConjuncts(onPredicate)) {
-                 if (!(conjunct instanceof BinaryPredicate predicate) || !predicate.getOp().isEquivalence()) {
-                     continue;
-@@ -1656,15 +1656,6 @@ private void checkSkewColumnInJoinEquality(JoinRelation join, Expr onPredicate,
-                     if (side instanceof SlotRef slot && isSameColumn(slot, skewColumn, joinScope)) {
-                         return;
-                     }
--                    if (allowExpression) {
--                        // lambda arguments are bound in the lambda's own scope, not in the join scope
--                        List<SlotRef> slots = new ArrayList<>();
--                        side.collect(SlotRef.class, slots);
--                        slots.removeIf(SlotRef::isFromLambda);
--                        if (!slots.isEmpty() && slots.stream().allMatch(s -> isSameColumn(s, skewColumn, joinScope))) {
--                            return;
--                        }
--                    }
-                 }
-             }
-             // name the column as written: the analyzed form is qualified with the database
+     public boolean init(StarManagerServer server) {
 ```
 
-**File**: `fe/fe-core/src/test/java/com/starrocks/sql/plan/SkewJoinColumnEqualityTest.java` (modified, +12/-18)
+---
+
+### Incident Patch 2: `f59c769d` (2026-12-30)
+**Commit Message**: [BugFix][CVE] Upgrade gcs-connector to 3.0.25 for CVE-2026-102554 and CVE-2025-55163 (#88648)
+
+Signed-off-by: James Lamb <[REDACTED_EMAIL]>
+
+**File**: `fe/build.gradle.kts` (modified, +1/-1)
 ```diff
-@@ -76,33 +76,27 @@ public void testOtherShapesStillPlan(String sql) throws Exception {
+@@ -54,7 +54,7 @@ subprojects {
+         set("dnsjava.version", "3.6.3")
+         set("fastutil.version", "8.5.15")
+         set("fluss.version", "1.0.0")
+-        set("gcs.connector.version", "hadoop3-2.2.26")
++        set("gcs.connector.version", "3.0.25")
+         set("grpc.version", "1.76.0")
+         set("hadoop.version", "3.4.3")
+         set("hbase.version", "2.6.2")
+```
+
+**File**: `fe/fe-core/build.gradle.kts` (modified, +8/-1)
+```diff
+@@ -101,7 +101,14 @@ dependencies {
+     implementation("com.github.luben:zstd-jni")
+     implementation("com.github.oshi:oshi-core")
+     implementation("com.github.seancfoley:ipaddress")
+-    implementation("com.google.cloud.bigdataoss:gcs-connector")
++    // Upstream gcs-connector sets createDependencyReducedPom=false, so its POM still
++    // declares unshaded compile dependencies even when consuming the shaded jar.
++    implementation("com.google.cloud.bigdataoss:gcs-connector") {
++        artifact {
++            classifier = "shaded"
++        }
++        isTransitive = false
++    }
+     implementation("com.google.code.findbugs:jsr305")
+     implementation("com.google.code.gson:gson")
+     implementation("com.google.guava:guava")
+```
+
+**File**: `fe/pom.xml` (modified, +11/-1)
+```diff
+@@ -60,7 +60,7 @@ under the License.
+         <zookeeper.version>3.9.7</zookeeper.version>
+         <orc.version>1.9.1</orc.version>
+         <hadoop.version>3.4.3</hadoop.version>
+-        <gcs.connector.version>3.0.13</gcs.connector.version>
++        <gcs.connector.version>3.0.25</gcs.connector.version>
+         <antlr.version>4.9.3</antlr.version>
+         <skip.plugin>false</skip.plugin>
+         <hudi.version>1.0.2</hudi.version>
+@@ -1255,11 +1255,19 @@ under the License.
+             </dependency>
  
-     @ParameterizedTest
-     @ValueSource(strings = {
--            // a lambda argument in another equality is not a join-scope column
-+            // an equality on another column
-+            "select t0.v1 from t0 join [skew|t0.v1(1, 2)] t1 on t0.v2 = t1.v5",
-+            // the hinted column is not the join key
-+            "select t0.v1 from t0 left join [skew|t0.v2(1, 2)] t1 on t0.v1 = t1.v4",
-+            // a non-equi ON
-+            "select t0.v1 from t0 join [skew|t0.v1(1, 2)] t1 on t0.v1 < t1.v4",
-+            // the column is wrapped in a function
-+            "select t0.v2 from t0 join [skew|t0.v1(1, 2)] t1 on abs(t0.v1) = abs(t1.v4)",
-+            // lambda arguments
-             "select t0.v2 from t0 join [skew|t0.v1(1, 2)] t1 " +
-                     "on array_sum(array_map(x -> x + t0.v2, [1])) = t1.v5 and t0.v1 = t1.v4",
--            // a side reading only the skew column besides lambda arguments
-             "select t0.v2 from t0 join [skew|t0.v1(1, 2)] t1 " +
-                     "on array_sum(array_map(x -> x + t0.v1, [1])) = t1.v4",
--    })
--    public void testLambdaArgumentsInSkewJoinV2(String sql) throws Exception {
--        connectContext.getSessionVariable().setEnableOptimizerSkewJoinOptimizeV2(true);
--        try {
--            assertContains(getFragmentPlan(sql), "OUTPUT EXPRS");
--        } finally {
--            connectContext.getSessionVariable().setEnableOptimizerSkewJoinOptimizeV2(false);
--        }
--    }
--
--    @ParameterizedTest
--    @ValueSource(strings = {
--            // only a lambda argument and another column: not an expression of the skew column
-             "select t0.v2 from t0 join [skew|t0.v1(1, 2)] t1 " +
-                     "on array_sum(array_map(x -> x + t0.v2, [1])) = t1.v5",
-     })
--    public void testLambdaWithoutSkewColumnIsRejectedInSkewJoinV2(String sql) {
-+    public void testSkewJoinV2IsNotChecked(String sql) throws Exception {
-+        // the broadcast-based skew join plans a plain shuffle join when the hint cannot be used
-         connectContext.getSessionVariable().setEnableOptimizerSkewJoinOptimizeV2(true);
-         try {
--            Throwable exception = assertThrows(StarRocksPlannerException.class, () -> getFragmentPlan(sql));
--            assertThat(exception.getMessage(), containsString("must be one side of an equality in the ON clause"));
-+            assertContains(getFragmentPlan(sql), "OUTPUT EXPRS");
-         } finally {
-             connectContext.getSessionVariable().setEnableOptimizerSkewJoinOptimizeV2(false);
-         }
+             <!-- https://mvnrepository.com/artifact/com.google.cloud.bigdataoss/gcs-connector -->
++            <!-- Upstream gcs-connector sets createDependencyReducedPom=false, so its POM still
++                 declares unshaded compile dependencies even when consuming the shaded jar. -->
+             <dependency>
+                 <groupId>com.google.cloud.bigdataoss</groupId>
+                 <artifactId>gcs-connector</artifactId>
+                 <version>${gcs.connector.version}</version>
+                 <classifier>shaded</classifier>
++                <exclusions>
++                    <exclusion>
++                        <groupId>*</groupId>
++                        <artifactId>*</artifactId>
++                    </exclusion>
++                </exclusions>
+             </dependency>
+ 
+             <!-- https://mvnrepository.com/artifact/com.fasterxml.uuid/java-uuid-generator -->
+@@ -1926,6 +1934,8 @@ under the License.
+                                         <exclude>org.apache.commons:commons-lang3:[,3.18.0)</exclude>
+                                         <!-- zstd-jni below 1.6.0-1 is affected by CVE-2026-124851 -->
+                                         <exclude>com.github.luben:zstd-jni:[,1.6.0-1)</exclude>
++                                        <!-- gcs-connector below 3.0.25 embeds vulnerable Guava (CVE-2026-102554) and gRPC (CVE-2025-55163) -->
++                                        <exclude>com.google.cloud.bigdataoss:gcs-connector:[,3.0.25)</exclude>
+                                         <!-- JSP engine, unused by FE; 9.0.93 carries CVE-2025-55754/CVE-2025-52434 -->
+                                         <exclude>org.apache.tomcat:*</exclude>
+                                         <exclude>org.apache.tomcat.embed:*</exclude>
+```
+
+**File**: `java-extensions/pom.xml` (modified, +11/-1)
+```diff
+@@ -47,7 +47,7 @@
+         <protobuf-java.version>3.25.5</protobuf-java.version>
+         <nimbusds.version>9.37.2</nimbusds.version>
+         <commons-io.version>2.14.0</commons-io.version>
+-        <gcs.connector.version>3.0.13</gcs.connector.version>
++        <gcs.connector.version>3.0.25</gcs.connector.version>
+         <slf4j.version>1.7.36</slf4j.version>
+         <arrow.version>18.0.0</arrow.version>
+         <jackson.version>2.21.8</jackson.version>
+@@ -493,11 +493,19 @@
+                 <version>${hadoop.version}</version>
+             </dependency>
+ 
++            <!-- Upstream gcs-connector sets createDependencyReducedPom=false, so its POM still
++                 declares unshaded compile dependencies even when consuming the shaded jar. -->
+             <dependency>
+                 <groupId>com.google.cloud.bigdataoss</groupId>
+                 <artifactId>gcs-connector</artifactId>
+                 <version>${gcs.connector.version}</version>
+                 <classifier>shaded</classifier>
++                <exclusions>
++                    <exclusion>
++                        <groupId>*</groupId>
++                        <artifactId>*</artifactId>
++                    </exclusion>
++                </exclusions>
+             </dependency>
+             <!-- hadoop -->
+ 
+@@ -839,6 +847,8 @@
+                                         <exclude>org.apache.commons:commons-lang3:[,3.18.0)</exclude>
+                                         <!-- zstd-jni below 1.6.0-1 is affected by CVE-2026-124851 -->
+                                         <exclude>com.github.luben:zstd-jni:[,1.6.0-1)</exclude>
++                                        <!-- gcs-connector below 3.0.25 embeds vulnerable Guava (CVE-2026-102554) and gRPC (CVE-2025-55163) -->
++                                        <exclude>com.google.cloud.bigdataoss:gcs-connector:[,3.0.25)</exclude>
+                                         <!-- ships jquery 1.4.2 (CVE-2011-4969 etc.); only avro-mapred's
+                                              unused tether feature references it -->
+                                         <exclude>org.apache.avro:avro-ipc</exclude>
+```
+
+**File**: `trivy.yaml` (modified, +0/-3)
+```diff
+@@ -19,14 +19,11 @@ scan:
+     - "**/spark-core_2.12-3.5.7.jar"
+     # tencent cos_api
+     - "**/cos_api-bundle-5.6.137.2.jar"
+-    # gcs connector hadoop3
+-    - "**/gcs-connector-hadoop3-2.2.26-shaded.jar"
+     # parquet hadoop bundle
+     - "**/parquet-hadoop-bundle-1.18.1.jar"
+     # from fe and java extension
+     - "**/parquet-jackson-1.18.1.jar"
+     # temporary: bundled Guava (CVE-2026-102554); remove after upstream upgrades
+-    - "**/gcs-connector-3.0.13-shaded.jar"
+     - "**/hadoop-shaded-guava-1.5.0.jar"
+     - "**/hbase-shaded-miscellaneous-4.1.10.jar"
+     - "**/iceberg-bundled-guava-1.12.0.jar"
+```
+
+---
+
+### Incident Patch 3: `e9f94e94` (2026-12-30)
+**Commit Message**: [BugFix][CVE] Bump mssql-jdbc to 12.4.3.jre11 for CVE-2025-59250 (#88607)
+
+Signed-off-by: James Lamb <[REDACTED_EMAIL]>
+
+**File**: `docs/en/data_source/catalog/jdbc_catalog.md` (modified, +1/-1)
+```diff
+@@ -146,7 +146,7 @@ PROPERTIES
+     "user"="root",
+     "password"="changeme",
+     "jdbc_uri"="jdbc:sqlserver://127.0.0.1:1433;databaseName=MyDatabase;",
+-    "driver_url"="https://repo1.maven.org/maven2/com/microsoft/sqlserver/mssql-jdbc/12.4.2.jre11/mssql-jdbc-12.4.2.jre11.jar",
++    "driver_url"="https://repo1.maven.org/maven2/com/microsoft/sqlserver/mssql-jdbc/12.4.3.jre11/mssql-jdbc-12.4.3.jre11.jar",
+     "driver_class"="com.microsoft.sqlserver.jdbc.SQLServerDriver"
+ );
+ -- ClickHouse
+```
+
+**File**: `docs/ja/data_source/catalog/jdbc_catalog.md` (modified, +1/-1)
+```diff
+@@ -146,7 +146,7 @@ PROPERTIES
+     "user"="root",
+     "password"="changeme",
+     "jdbc_uri"="jdbc:sqlserver://127.0.0.1:1433;databaseName=MyDatabase;",
+-    "driver_url"="https://repo1.maven.org/maven2/com/microsoft/sqlserver/mssql-jdbc/12.4.2.jre11/mssql-jdbc-12.4.2.jre11.jar",
++    "driver_url"="https://repo1.maven.org/maven2/com/microsoft/sqlserver/mssql-jdbc/12.4.3.jre11/mssql-jdbc-12.4.3.jre11.jar",
+     "driver_class"="com.microsoft.sqlserver.jdbc.SQLServerDriver"
+ );
+ -- ClickHouse
+```
+
+**File**: `docs/zh/data_source/catalog/jdbc_catalog.md` (modified, +1/-1)
+```diff
+@@ -147,7 +147,7 @@ PROPERTIES
+     "user"="root",
+     "password"="changeme",
+     "jdbc_uri"="jdbc:sqlserver://127.0.0.1:1433;databaseName=MyDatabase;",
+-    "driver_url"="https://repo1.maven.org/maven2/com/microsoft/sqlserver/mssql-jdbc/12.4.2.jre11/mssql-jdbc-12.4.2.jre11.jar",
++    "driver_url"="https://repo1.maven.org/maven2/com/microsoft/sqlserver/mssql-jdbc/12.4.3.jre11/mssql-jdbc-12.4.3.jre11.jar",
+     "driver_class"="com.microsoft.sqlserver.jdbc.SQLServerDriver"
+ );
+ -- ClickHouse
+```
+
+**File**: `fe/build.gradle.kts` (modified, +1/-1)
+```diff
+@@ -133,7 +133,7 @@ subprojects {
+             implementation("com.google.guava:guava:33.7.2-jre")
+             implementation("com.google.protobuf:protobuf-java:${project.ext["protobuf-java.version"]}")
+             implementation("com.google.protobuf:protobuf-java-util:${project.ext["protobuf-java.version"]}")
+-            implementation("com.microsoft.sqlserver:mssql-jdbc:12.4.2.jre11")
++            implementation("com.microsoft.sqlserver:mssql-jdbc:12.4.3.jre11")
+             implementation("com.mockrunner:mockrunner-jdbc:1.0.1")
+             implementation("com.nimbusds:nimbus-jose-jwt:${project.ext["nimbusds.version"]}")
+             implementation("com.ning:compress-lzf:1.2.0")
+```
+
+**File**: `fe/pom.xml` (modified, +5/-2)
+```diff
+@@ -1411,11 +1411,11 @@ under the License.
+                 <version>19.18.0.0</version>
+             </dependency>
+ 
+-            <!-- https://mvnrepository.com/artifact/com.microsoft.sqlserver/mssql-jdbc/12.4.2.jre11 -->
++            <!-- https://mvnrepository.com/artifact/com.microsoft.sqlserver/mssql-jdbc/12.4.3.jre11 -->
+             <dependency>
+                 <groupId>com.microsoft.sqlserver</groupId>
+                 <artifactId>mssql-jdbc</artifactId>
+-                <version>12.4.2.jre11</version>
++                <version>12.4.3.jre11</version>
+             </dependency>
+ 
+             <!-- https://mvnrepository.com/artifact/com.mockrunner/mockrunner-jdbc -->
+@@ -1954,6 +1954,9 @@ under the License.
+                                         <exclude>org.apache.kudu:kudu-client:[,1.18.3)</exclude>
+                                         <!-- assertj-core below 3.27.7 is affected by CVE-2026-24400 (XXE in XML assertions) -->
+                                         <exclude>org.assertj:assertj-core:[,3.27.7)</exclude>
++                                        <!-- mssql-jdbc 12.4.0..12.4.2 is affected by CVE-2025-59250 (TLS hostname validation bypass;
++                                             omitted from GHSA-m494-w24q-6f7w Maven ranges so automated scanners miss versions below 12.4.3.jre11) -->
++                                        <exclude>com.microsoft.sqlserver:mssql-jdbc:[,12.4.3.jre11)</exclude>
+                                     </excludes>
+                                 </bannedDependencies>
+                             </rules>
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #88574** (2026-12-29): [BugFix] Drop a lake compaction whose index sstable inputs were replaced (backport #88486) (@mergify[bot])
-- **PR #88573** (2026-12-29): [BugFix] Drop a lake compaction whose index sstable inputs were replaced (backport #88486) (@mergify[bot])
-- **PR #88572** (2026-12-29): [Enhancement] Unshare split tablets of tables without file bundling with ALTER TABLE COMPACT (backport #88491) (@mergify[bot])
-- **PR #88558** (2026-12-29): [BugFix] Append no split morsel to the queue of a finished driver (backport #88533) (@mergify[bot])
-- **PR #88557** (2026-12-29): [BugFix] Avoid idle pulls in the nested-loop join probe (backport #87239) (@mergify[bot])
-- **PR #88556** (2026-12-29): [BugFix] Avoid idle pulls in the nested-loop join probe (backport #87239) (@mergify[bot])
+- **PR #89032** (2026-12-30): [BugFix] Fix wrong results and BE crash when UNNEST output type differs from its input array (backport #89023) (@mergify[bot])
+- **PR #89031** (2026-12-30): [BugFix] Fix wrong results and BE crash when UNNEST output type differs from its input array (backport #89023) (@mergify[bot])
+- **PR #89030** (2026-12-30): [BugFix] Fix wrong results and BE crash when UNNEST output type differs from its input array (backport #89023) (@mergify[bot])
+- **PR #89023** (2026-12-30): [BugFix] Fix wrong results and BE crash when UNNEST output type differs from its input array (@starrocks-bot[bot])
+- **PR #89021** (2026-12-30): [BugFix] Create no directory marker for a query's remote spill on S3 (backport #88976) (@mergify[bot])
+- **PR #89019** (2026-12-30): Resolve sync conflicts for #89015 (@GavinMar)
 
 ---
 
@@ -2371,50 +2127,40 @@ Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [BugFix] Fix the profile of a failed query saying Finished or Running
+## X. [BugFix] Do not leak the StarOSAgent read lock when locking runs out of memory
 
 **RULE**:
-When implementing operations in `fe/fe-core/src/main/java/com/starrocks/qe/StmtExecutor.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarRocks/starrocks. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `fe/fe-core/src/main/java/com/starrocks/lake/StarOSAgent.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarRocks/starrocks. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2ead11ed`: [BugFix] Fix the profile of a failed query saying Finished or Running. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3270f834`: [BugFix] Do not leak the StarOSAgent read lock when locking runs out of memory. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `fe/fe-core/src/main/java/com/starrocks/qe/StmtExecutor.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `fe/fe-core/src/main/java/com/starrocks/lake/StarOSAgent.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-                    Throwable failure = null;
-                            // The failed attempt left its error in the state, and the profile of this one reads it.
-                            boolean isQuery = context.getState().isQuery();
-                            context.getState().reset();
-                            context.getState().setIsQuery(isQuery);
-                        failure = e;
-                    } catch (Error e) {
-                        failure = e;
-                        throw e;
-                                if (failure != null) {
-                                    // The final profile is built below from the state, before the exception reaches
-                                    // the handlers of this method, and a failure that no BE reported, e.g. the client
-                                    // is gone, has not touched the state yet. Not for an attempt that is retried:
-                                    // MySQLReadListener stops the query of a client that left only while it is running.
-                                    context.getState().setError(LogUtil.getUnwoundExceptionMessage(failure));
-                                }
-            // The 
+import java.util.concurrent.locks.ReadWriteLock;
+import java.util.concurrent.locks.StampedLock;
+    // Not a ReentrantReadWriteLock: its readLock().lock() counts the reader first and allocates the thread's hold counter
+    // afterwards. An OutOfMemoryError in between leaves a read lock that nobody owns and nobody can release, and every
+    // writer, then every reader, waits forever. StampedLock allocates nothing once the lock is taken.
+    // It is not reentrant: never take this lock while holding it.
+    protected final ReadWriteLock rwLock;
+        rwLock = new StampedLock().asReadWriteLock();
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-            if (!isOutfileQuery) {
-                context.getState().setEof();
-            } else {
-                context.getState().setOk(statisticsForAuditLog.returnedRows, 0, "");
+import java.util.concurrent.locks.ReentrantReadWriteLock;
+    protected ReentrantReadWriteLock rwLock;
+        rwLock = new ReentrantReadWriteLock();
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2ead11ed` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3270f834` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

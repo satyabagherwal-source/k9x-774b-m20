@@ -22880,3 +22880,8 @@ Every entry in this ledger must capture:
 | `learn-github-citusdata-citus` | `https://github.com/citusdata/citus` | `966f90a3` | Multi-dimensional audit evidence | 2026-12-30T13:56:24.372Z |
 | `learn-dom-d-e69ec980` | `project://hf-facebook-stem-fission` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-facebook-stem-fission-learnings.md` | 2026-12-30T13:57:09.678Z |
 | `learn-dom-h-8b28748f` | `project://react-react-native` | `7d6f4838` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-react-native-learnings.md` | 2026-12-30T13:58:02.465Z |
+| `learn-huggingface-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb` | `https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-30T14:15:31.847Z |
+| `learn-github-iii-hq-iii` | `https://github.com/iii-hq/iii` | `2ae568d1` | Multi-dimensional audit evidence | 2026-12-30T14:15:37.013Z |
+| `learn-github-authelia-authelia` | `https://github.com/authelia/authelia` | `f60f9ca4` | Multi-dimensional audit evidence | 2026-12-30T14:15:47.725Z |
+| `learn-github-starrocks-starrocks` | `https://github.com/StarRocks/starrocks` | `21d700c7` | Multi-dimensional audit evidence | 2026-12-30T14:15:51.579Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `feffc328` | Multi-dimensional audit evidence | 2026-12-30T14:15:51.624Z |

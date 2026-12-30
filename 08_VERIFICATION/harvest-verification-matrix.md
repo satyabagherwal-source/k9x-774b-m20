@@ -22847,3 +22847,8 @@
 | `CYCLE-20261230-7MI6` | `2026-12-30T13:56:24.366Z` | `citusdata/citus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16627` | Yes (`1f4a6d4a...`) |
 | `CYCLE-2026-12-30-PROJ-EVOLVE` | `2026-12-30T13:57:09.678Z` | `hf-facebook-stem-fission` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-E69EC980` [Domain D] | Yes (`1e12103b...`) |
 | `CYCLE-2026-12-30-PROJ-EVOLVE` | `2026-12-30T13:58:02.465Z` | `react-react-native` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-8B28748F` [Domain H] | Yes (`8a36ef07...`) |
+| `CYCLE-20261230-W7UZ` | `2026-12-30T14:15:31.787Z` | `nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-bolt-e4b-4gb-learnings.md` | Yes (`17693d59...`) |
+| `CYCLE-20261230-WBVZ` | `2026-12-30T14:15:37.007Z` | `iii-hq/iii` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16628` | Yes (`98bf5792...`) |
+| `CYCLE-20261230-WK5K` | `2026-12-30T14:15:47.720Z` | `authelia/authelia` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16629` | Yes (`81a9c483...`) |
+| `CYCLE-20261230-WN4K` | `2026-12-30T14:15:51.572Z` | `StarRocks/starrocks` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16630` | Yes (`5aae9131...`) |
+| `CYCLE-20261230-WN5V` | `2026-12-30T14:15:51.619Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16630` | Yes (`c7a3b3f2...`) |

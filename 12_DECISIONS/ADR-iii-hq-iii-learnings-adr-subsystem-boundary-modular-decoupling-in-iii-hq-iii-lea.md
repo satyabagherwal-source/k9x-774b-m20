@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-28T14:03:58.671Z",
+  "timestamp": "2026-12-30T14:15:57.465Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-iii-hq-iii-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [iii-hq-iii-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-28T14:03:58.671Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-30T14:15:57.465Z`  
 > **Learning ID**: `LEARN-EVO-iii-hq-iii-learnings`
 
 
@@ -27,10 +27,10 @@ During deep inspection of iii-hq-iii-learnings, modular boundaries, performance 
 ## Decision
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/iii-hq-iii-learnings.md`  
 > **Source**: github ([https://github.com/iii-hq/iii](https://github.com/iii-hq/iii))  
-> **Source Version**: `e7af295a`  
+> **Source Version**: `2ae568d1`  
 > **License**: PERMISSIVE_OPEN_SOURCE  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-28T14:03:46.671Z  
+> **Timestamp**: 2026-12-30T14:15:35.070Z  
 > **Learning ID**: `learn-github-iii-hq-iii`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -44,7 +44,7 @@ During deep inspection of iii-hq-iii-learnings, modular boundaries, performance 
 > **Canonical Artifact**: `07_PROJECT_LEARNING/iii-hq-iii-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/iii-hq/iii](https://github.com/iii-hq/iii))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T14:03:46.511Z  
+> **Harvest Timestamp**: 2026-12-30T14:15:35.064Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -90,6 +90,7 @@ use iii_sdk::{IIIClient, InitOptions, protocol::CallRequest, register_worker};
 use serde_json::{Value, json};
 
 use crate::{
+    config::ComposeFile,
     error::{ComposeError, Result},
     lifecycle::Child,
 };
@@ -111,6 +112,22 @@ const DEFAULT_NAMESPACE: &str = "default";
 /// Budget for a single introspection or configuration call.
 const CALL_TIMEOUT_MS: u64 = 10_000;
 
+/// Moves a worker's name to a replacement started beside it.
+const HANDOVER: &str = "engine::workers::handover";
+
+/// How long a handover stays open: a build and a `pre_run` run inside it. Compose closes the ones
+/// it gives up, so this only ends one left by a daemon that died.
+const HANDOVER_OPEN_FOR: Duration = Duration::from_secs(3600);
+
+/// A replacement that has registered all it will, as `ready` found it.
+#[derive(Default)]
+pub(crate) struct Replacement {
+    /// The functions it registers.
+    pub(crate) functions: Vec<String>,
+    /// Those of them a third worker serves, with that worker.
+    pub(crate) contested: Vec<(String, Option<String>)>,
+}
+
 pub struct EngineClient {
     client: IIIClient,
     /// Namespace this daemon registered in — the same one `compose::*` lands
@@ -118,6 +135,25 @@ pub struct EngineClient {
     namespace: String,
     /// The managed engine has exited: no call over this bus can be answered.
     exited: std::sync::atomic::AtomicBool,
+    /// What `engine::workers::list` shows as this connection's description, unique so it finds
+    /// itself among daemons of one name.
+    description: String,
+    /// When the daemon that took this one over connected: it has this one's name. Zero until then.
+    successor_since: std::sync::atomic::AtomicU64,
+    /// `(namespace, name)` of the workers the successor had taken when it showed.
+    taken: std::sync::Mutex<std::collections::BTreeSet<(String, String)>>,
+    took_over: std::sync::atomic::AtomicBool,
+    /// The connections a handover of this copy gave a name to.
+    own_replacements: std::sync::Mutex<std::collections::BTreeSet<String>>,
+    /// The engine was lost while a take-over had nothing moved yet: what was started for it
+    /// is stopped at once.
+    lost: std::sync::Arc<std::sync::atomic::AtomicBool>,
+    lost_signal: std::sync::Arc<crate::shutdown::ShutdownController>,
+    /// Whether a take-over has opened a handover: from then on a lost engine ends it.
+    handed: std::sync::Arc<std::sync::atomic::AtomicBool>,
+    watch: std::sync::Mutex<Option<tokio::task::JoinHandle<()>>>,
+    /// `--config-function`: what has the last word on a configuration before it is written.
+    config_function: std::sync::OnceLock<String>,
 }
 
 /// The last few lines a container printed, for an error that would otherwise
@@ -154,6 +190,15 @@ fn log_tail(log_dir: &std::path::Path, container: &str) -> Option<String> {
     )
 }
 
+fn millis(duration: Duration) -> u64 {
+    u64::try_from(duration.as_millis()).unwrap_or(u64::MAX)
+}
+
+/// Whether a handover was refused because no worker holds the name.
+pub(crate) fn nobody_holds_it(error: &iii_sdk::Error) -> bool {
+    matches!(error, iii_sdk::Error::Remote { code, .. } if code == "HANDOVER_NO_HOLDER")
+}
+
 /// Whether a call failure is the configuration worker reporting an
 /// unregistered id, as opposed to anything that went wrong reaching it.
 ///
@@ -187,6 +232,16 @@ impl EngineClient {
             client: IIIClient::new("ws://127.0.0.1:1/ws"),
             namespace: "status-test".to_string(),
             exited: Default::default(),
+            description: String::new(),
+            successor_since: Default::default(),
+            taken: Default::default(),
+            took_over: Default::default(),
+            own_replacements: Default::default(),
+            lost: Default::default(),
+            lost_signal: Default::default(),
+            handed: Default::default(),
+            watch: Default::default(),
+            config_function: Default::default(),
         }
     }
 
@@ -197,12 +252,27 @@ impl EngineClient {
     /// and the engine rejects it fatally — see [`EngineClient::fatal_error`].
     /// Two copies of one project are a duplicate, not two projects.
     pub fn connect(address: &str, daemon_id: &str, namespace: &str) -> Self {
+        Self::connect_replacing(address, daemon_id, namespace, None)
+    }
+
+    /// As [`Self::connect`]; with `token`, for the handover of `daemon_id` opened with it.
+    pub(crate) fn connect_replacing(
+        address: &str,
+        daemon_id: &str,
+        namespace: &str,
+        token: Option<&str>,
+    ) -> Self {
+        let id = uuid::Uuid::new_v4().simple().to_string();
+        let description = format!("compose daemon {}", &id[..8]);
         let mut metadata = iii_sdk::iii::WorkerMetadata {
             name: daemon_id.to_string(),
-            description: Some("compose daemon".to_string()),
+            description: Some(description.clone()),
             ..Default::default()
         };
         metadata.namespace = Some(namespace.to_string());
+        if let Some(token) = token {
+            metadata.isolation = Some(replacement_isolation(token));
+        }
 
         let client = register_worker(
             address,
@@ -217,108 +287,27 @@ impl EngineClient {
             client,
             namespace: namespace.to_string(),
             exited: Default::default(),
+            description,
+            successor_since: Default::default(),
+            taken: Default::default(),
+            took_over: Default::default(),
+            own_replacements: Default::default(),
+            lost: Default::default(),
+            lost_signal: Default::default(),
+            handed: Default::default(),
+            watch: Default::default(),
+            config_function: Default::default(),
         }
     }
 
-    pub fn client(&self) -> &IIIClient {
-        &self.client
+    /// From now on `function` answers [`Self::last_word`].
+    pub(crate) fn use_config_function(&self, function: String) {
+        let _ = self.config_function.set(function);
     }
 
-    /// Records that the managed engine exited, so teardown stops asking it.
-    pub fn mark_exited(&self) {
-        self.exited.store(true, std::sync::atomic::Ordering::SeqCst);
-    }
+    /// Whether `iii compose --up --take-over` moved this daemon's name to a later one. Sticky:
+    /// the workers it left behind stay left behind when that one goes.
 
-    pub fn has_exited(&self) -> bool {
-        self.exited.load(std::sync::atomic::Ordering::SeqCst)
-    }
-
-    pub fn namespace(&self) -> &str {
-        &self.namespace
-    }
-
-    /// Whether the socket is up right now.
-    ///
-    /// The SDK reconnects on its own and replays the daemon's registrations,
-    /// but says nothing about the children — so the daemon polls this to notice
-    /// the connection coming back and re-check the project against the engine.
-    pub fn is_connected(&self) -> bool {
-        matches!(
-            self.client.get_connection_state(),
-            iii_sdk::runtime::IIIConnectionState::Connected
-        )
-    }
-
-    /// The registration rejection that stopped this daemon, if any. Populated
-    /// when another daemon already holds this `--id`.
-    pub fn fatal_error(&self) -> Option<iii_sdk::Error> {
-        self.client.fatal_error()
-    }
-
-    /// Fetches a configuration entry from the configuration worker.
-    ///
-    /// Fetch-or-fail, with one deliberate exception. A configuration worker
-    /// that errors or cannot be reached fails the container: starting it on
-    /// defaults it did not ask for is a silent downgrade, and an http worker on
-    /// the wrong port is worse than no http worker.
-    ///
-    /// An entry that simply *does not exist yet* is not that. The worker is
-    /// what registers its own id, with its own schema, on the boot compose
-    /// would be refusing — so treating a first boot as a fetch failure
-    /// deadlocks every project that names a configuration before it has ever
-    /// run. Absent resolves to `None`: the layer contributes nothing, and what
-    /// the compose file declares still reaches the child.
-    pub async fn fetch_config(&self, name: &str) -> Result<Option<serde_yaml::Value>> {
-        let response = match self
-            .client
-            .call(
-                CallRequest {
-                    function_id: "configuration::get".to_string(),
-                    // Use the current configuration, preserving raw env placeholders.
-                    payload: json!({ "id": name, "raw": true }),
-                    action: None,
-                    timeout_ms: Some(CALL_TIMEOUT_MS),
-                }
-                .namespace(DEFAULT_NAMESPACE),
-            )
-            .await
-        {
-            Ok(response) => response,
-            Err(source) if is_not_found(&source) => return Ok(None),
-            Err(source) => {
-                return Err(ComposeError::ConfigFetchFailed {
-                    name: name.to_string(),
-                    message: source.to_string(),
-                });
-            }
-        };
-
-        let value = response.get("value").cloned().unwrap_or(response);
-        // Absence is NOT_FOUND; explicit null is a stored value, including
-        // during migration. Never replace it with package defaults implicitly.
-        serde_yaml::to_value(value)
-            .map(Some)
-            .map_err(|err| ComposeError::ConfigFetchFailed {
-                name: name.to_string(),
-                message: err.to_string(),
-            })
-    }
-
-    /// Update active configuration before spawn without touching persistent storage.
-    pub async fn set_config(&self, name: &str, value: serde_yaml::Value) -> Result<()> {
-        let value = serde_json::to_value(value).map_err(|err| ComposeError::ConfigFetchFailed {
-            name: name.into(),
-            message: err.to_string(),
-        })?;
-        self.client
-            .call(
-                CallRequest {
-                    function_id: "configuration::set".into(),
-                    payload: json!({"id": name, "value": value, "flush": false}),
-                    action: None,
-                    timeout_ms: Some(CALL_TIMEOUT_MS),
-                }
-             
 ```
 
 ### Core Architecture Module: `crates/iii-compose/src/engine_compat.rs`
@@ -2449,338 +2438,168 @@ pub(crate) async fn run(operation: Arc<Operation>, accepted: Accepted) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e7af295a` (2026-12-27)
-**Commit Message**: feat(engine): a worker listener can limit the size of the messages it accepts (#2929)
+### Incident Patch 1: `0e6b33cc` (2026-12-29)
+**Commit Message**: ci(bench): fit the parallel builds to the memory of the runner (#2975)
 
-**File**: `docs/changelog/index.mdx` (modified, +8/-0)
-```diff
-@@ -17,6 +17,14 @@ type: "reference"
-   and restart the project. It resolves through the same steps as the update, then writes,
-   downloads, and restarts nothing. See
-   [Checking an update](/next/using-iii/compose#checking-an-update).
-+
-+  ## A listener can limit the size of the messages it accepts
-+
-+  `iii-worker-manager` takes `max_message_bytes`: the largest JSON message, in bytes, a worker may send
-+  on that listener, from `65536` to `67108864` (64 MiB, the default and what every listener accepted
-+  before). The engine drops a larger one without buffering it and answers its call with
-+  `payload_too_large`. Set it on a listener open to the internet. An older engine refuses a config
-+  that sets it.
- </Update>
- 
- <Update label="0.28.1" description="December 22, 2026">
-```
+Co-authored-by: iii harness (claude-code/claude-opus-5-6) <[REDACTED_EMAIL]>
 
-**File**: `docs/next/creating-workers/streaming.mdx` (modified, +6/-2)
+**File**: `.github/scripts/bench_release.py` (modified, +13/-2)
 ```diff
-@@ -811,6 +811,9 @@ A large message crosses the connection in WebSocket frames:
+@@ -36,6 +36,9 @@
+ PACKAGE = "iii"
+ THRESHOLD = 1.20
+ CONFIRM_ROUNDS = 2
++# The release profile links each bench with full LTO: 2.4 GiB per rustc, 3.4 for the iii binary (0.28.2).
++# Cargo starts one per core, which ran a runner with 16 cores and 9 GiB out of memory.
++GIB_PER_BUILD_JOB = 3
  
- Fragments do not change the function APIs.
+ STABLE_TAG_RE = re.compile(r"^iii/v(\d+)\.(\d+)\.(\d+)$")
+ RELEASE_TAG_RE = re.compile(r"^iii/v(\d+)\.(\d+)\.(\d+)(?:-.+)?$")
+@@ -200,9 +203,17 @@ def bench_targets(repo: Path) -> list[str]:
+     return [t["name"] for t in package["targets"] if "bench" in t["kind"]]
  
-+A listener can accept less than 64 MiB from its workers: set `max_message_bytes` on it. See
-+[Worker manager](worker-manager#drop-silent-sessions-hand-names-over-and-limit-messages).
+ 
++def build_jobs(cores: int, memory_bytes: int) -> int:
++    """How many rustc processes fit the machine, at most one per core."""
++    return max(1, min(cores, memory_bytes // (GIB_PER_BUILD_JOB * 1024**3)))
 +
- ### Receive limit of a worker
- 
- Before the engine sends a message to a worker, it compares the size of the message with the receive
-@@ -835,8 +838,9 @@ For the rules that apply to older SDKs and older engines, see
- - The Rust, Node, Python, and Go SDKs do not send a message over **64 MiB**. The SDK refuses the
-   message with the error `payload_too_large`, and the error message links to this section. The
-   browser SDK does the same over **16 MiB**.
--- The engine drops a message over **64 MiB** that a worker sends. The connection stays open, and the
--  other calls on the connection continue. For a call, the worker that sent the call gets
-+- The engine drops a message over **64 MiB**, or over the listener's `max_message_bytes`, that a
-+  worker sends. The connection stays open, and the other calls on the connection continue. For a
-+  call, the worker that sent the call gets
-   `payload_too_large` as the result. For a result, the caller that waits for the result gets
-   `payload_too_large`. The engine cannot answer other messages, such as a call that expects no
-   result, so it logs them.
-```
-
-**File**: `docs/next/creating-workers/streaming.mdx.skill.md` (modified, +6/-2)
-```diff
-@@ -807,6 +807,9 @@ A large message crosses the connection in WebSocket frames:
- 
- Fragments do not change the function APIs.
- 
-+A listener can accept less than 64 MiB from its workers: set `max_message_bytes` on it. See
-+[Worker manager](worker-manager#drop-silent-sessions-hand-names-over-and-limit-messages).
 +
- ### Receive limit of a worker
- 
- Before the engine sends a message to a worker, it compares the size of the message with the receive
-@@ -831,8 +834,9 @@ For the rules that apply to older SDKs and older engines, see
- - The Rust, Node, Python, and Go SDKs do not send a message over **64 MiB**. The SDK refuses the
-   message with the error `payload_too_large`, and the error message links to this section. The
-   browser SDK does the same over **16 MiB**.
--- The engine drops a message over **64 MiB** that a worker sends. The connection stays open, and the
--  other calls on the connection continue. For a call, the worker that sent the call gets
-+- The engine drops a message over **64 MiB**, or over the listener's `max_message_bytes`, that a
-+  worker sends. The connection stays open, and the other calls on the connection continue. For a
-+  call, the worker that sent the call gets
-   `payload_too_large` as the result. For a result, the caller that waits for the result gets
-   `payload_too_large`. The engine cannot answer other messages, such as a call that expects no
-   result, so it logs them.
-```
-
-**File**: `docs/next/creating-workers/worker-manager.mdx` (modified, +8/-2)
-```diff
-@@ -346,16 +346,17 @@ error. An empty list refuses every origin. The check covers the worker socket, `
- channel sockets. A development server that proxies a page's socket to the engine forwards the
- page's `Origin` too: list that origin, or have the proxy drop the header.
- 
--## Drop silent sessions and hand names over
-+## Drop silent sessions, hand names over, and limit messages
- 
--Every listener, trusted or RBAC, accepts two more keys:
-+Every listener, trusted or RBAC, accepts three more keys:
- 
- ```yaml config.yaml
- - name: iii-worker-manager
-   config:
-     port: 49134
-     idle_timeout_ms: 60000 # default; 0 turns it off, otherwise at least 1000
-     worker_name_conflict: reject # default; or wait
-+    max_message_bytes: 67108864 # default, 64 MiB, and the maximum; at least 65536
- ```
- 
- - `idle_timeout_ms`: a session that sends nothing for this long is closed and cleaned up like a
-@@ -365,6 +366,11 @@ Every listener, trusted or RBAC, accepts two more keys:
-   connected and takes the name when that connection closes, instead of being rejected with
-   `WORKER_NAMESPACE_CONFLICT`. See
-   [Let a replacement wait for the name](../using-iii/namespaces#let-a-replacement-wait-for-the-name).
-+- `max_message_bytes`: the largest JSON message a worker may send on this listener. The engine drops a
-+  larger one as it arrives, without buffering it, and answers its call with `payload_too_large`. On a
-+  listener open to the internet, set it to what your callers need: it bounds the memory that one
-+  message can take before any function of yours runs, not how many messages a caller sends. See
-+  [Messages over the limit](streaming#messages-over-the-limit).
- 
- ## Intercept calls with middleware
+ def build(repo: Path) -> bool:
+-    print(f"::group::Build the benchmarks of {repo}", flush=True)
+-    code = subprocess.run(["cargo", "bench", "--locked", "-p", PACKAGE, "--bench", "*", "--no-run"], cwd=repo).returncode
++    memory = os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES")
++    jobs = build_jobs(os.cpu_count() or 1, memory)
++    print(f"::group::Build the benchmarks of {repo} ({jobs} jobs, {memory / 1024**3:.1f} GiB of memory)", flush=True)
++    cmd = ["cargo", "bench", "--locked", "-p", PACKAGE, "--bench", "*", "--no-run", "--jobs", str(jobs)]
++    code = subprocess.run(cmd, cwd=repo).returncode
+     print("::endgroup::", flush=True)
+     return code == 0
  
 ```
 
-**File**: `docs/next/creating-workers/worker-manager.mdx.skill.md` (modified, +8/-2)
+**File**: `.github/scripts/test_bench_release.py` (modified, +14/-0)
 ```diff
-@@ -340,16 +340,17 @@ error. An empty list refuses every origin. The check covers the worker socket, `
- channel sockets. A development server that proxies a page's socket to the engine forwards the
- page's `Origin` too: list that origin, or have the proxy drop the header.
+@@ -15,6 +15,7 @@
+     Comparison,
+     Timing,
+     bencher_line,
++    build_jobs,
+     confirm,
+     exact_filter,
+     parse_timings,
+@@ -59,6 +60,19 @@ def test_bencher_line_reads_back():
+     assert parse_timings(bencher_line("startup/build", timing)) == {"startup/build": timing}
  
--## Drop silent sessions and hand names over
-+## Drop silent sessions, hand names over, and limit messages
  
--Every listener, trusted or RBAC, accepts two more keys:
-+Every listener, trusted or RBAC, accepts three more keys:
- 
- ```yaml config.yaml
- - name: iii-worker-manager
-   config:
-     port: 49134
-     idle_timeout_ms: 60000 # default; 0 turns it off, otherwise at least 1000
-     worker_name_conflict: reject # default; or wait
-+    max_message_bytes: 67108864 # default, 64 MiB, and the maximum; at least 65536
- ```
- 
- - `idle_timeout_ms`: a session that sends nothing for this long is closed and cleaned up like a
-@@ -359,6 +360,11 @@ Every listener, trusted or RBAC, accepts two more keys:
-   connected and takes the name when that connection closes, instead of being rejected with
-   `WORKER_NAMESPACE_CONFLICT`. See
-   [Let a replacement wait for the name](../using-iii/namespaces#let-a-replacement-wait-for-the-name).
-+- `max_message_bytes`: the largest JSON message a worker may send on this listener. The engine drops a
-+  larger one as it arrives, without buffering it, and answers its call with `payload_too_large`. On a
-+  listener open to the internet, set it to what your callers need: it bounds the memory that one
-+  message can take before any function of yours runs, not how many messages a caller sends. See
-+  [Messages over the limit](streaming#messages-over-the-limit).
- 
- ## Intercept calls with middleware
- 
++@pytest.mark.parametrize(
++    ("cores", "gib", "expected"),
++    [
++        (4, 15.6, 4),  # ubuntu-latest
++        (16, 8.7, 2),  # vultr-16cpu-release
++        (16, 2, 1),
++        (16, 64, 16),
++    ],
++)
++def test_build_jobs_fit_the_memory(cores: int, gib: float, expected: int):
++    assert build_jobs(cores, int(gib * 1024**3)) == expected
++
++
+ def test_exact_filter_does_not_match_a_longer_name():
+     pattern = re.compile(exact_filter(["pubsub_fanout/1", "kv_store/get"]))
+     assert pattern.search("pubsub_fanout/1")
 ```
 
-**File**: `engine/src/engine/mod.rs` (modified, +11/-4)
+---
+
+### Incident Patch 2: `1301dd75` (2026-12-29)
+**Commit Message**: perf(engine): give the musl build an allocator of its own (#2927)
+
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `Cargo.lock` (modified, +19/-0)
 ```diff
-@@ -3059,6 +3059,7 @@ impl Engine {
-         // its session, name and functions would live forever.
-         let idle =
-             (config.idle_timeout_ms > 0).then(|| Duration::from_millis(config.idle_timeout_ms));
-+        let max_message_bytes = config.max_message_bytes;
+@@ -1738,6 +1738,7 @@ dependencies = [
+  "jsonschema",
+  "libc",
+  "machineid-rs",
++ "mimalloc",
+  "mockall",
+  "nix 0.30.1",
+  "notify",
+@@ -2224,6 +2225,15 @@ version = "0.2.186"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "68ab91017fe16c622486840e4c83c9a37afeff978bd239b5293d61ece587de66"
  
-         use base64::{Engine as _, engine::general_purpose::URL_SAFE_NO_PAD};
-         let query = url::form_urlencoded::parse(uri.query().unwrap_or_default().as_bytes());
-@@ -3223,8 +3224,14 @@ impl Engine {
-                     let frame = match frame {
-                         Some(Ok(Inbound::Message(message))) => Some(Ok(message)),
-                         Some(Ok(Inbound::Oversized(message))) => {
--                            self.answer_oversized(&worker, peer, message, &mut oversized_warnings)
--                                .await;
-+                            self.answer_oversized(
-+                                &worker,
-+                                peer,
-+                                message,
-+                                max_message_bytes,
-+                                &mut oversized_warnings,
-+                            )
-+                            .await;
-                             continue;
-                         }
-                         Some(Err(error)) => Some(Err(error)),
-@@ -3358,7 +3365,7 @@ impl Engine {
-         })
-     }
++[[package]]
++name = "libmimalloc-sys"
++version = "0.1.49"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "6a45a52f43e1c16f667ccfe4dd8c85b7f7c204fd5e3bf46c5b0db9a5c3c0b8e9"
++dependencies = [
++ "cc",
++]
++
+ [[package]]
+ name = "libredox"
+ version = "0.1.16"
+@@ -2343,6 +2353,15 @@ version = "0.3.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "c2a86d3146ed3995b5913c414f6664344b9617457320782e64f0bb44afd49d74"
  
--    /// Answers a message the worker sent over the inbound limit, which the
-+    /// Answers a message the worker sent over its listener's `limit`, which the
-     /// reader dropped without buffering it: the sender of an `invokefunction`
-     /// gets a `payload_too_large` result, and the caller waiting on an
-     /// `invocationresult` gets `payload_too_large` in place of the result, as
-@@ -3369,9 +3376,9 @@ impl Engine {
-         worker: &WorkerConnection,
-         peer: SocketAddr,
-         message: Oversized,
-+        limit: usize,
-         warnings: &mut OversizedWarnings,
-     ) {
--        let limit = crate::workers::worker::MAX_JSON_MESSAGE_BYTES;
-         let envelope = message.envelope();
-         let function_id = envelope.function_id.clone().unwrap_or_default();
-         let error = inbound_payload_too_large_error(message.size, limit);
++[[package]]
++name = "mimalloc"
++version = "0.1.52"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "2d4139bb28d14ad1facf21d5eb8825051b326e172d216b39f6d31df53cc97862"
++dependencies = [
++ "libmimalloc-sys",
++]
++
+ [[package]]
+ name = "mime"
+ version = "0.3.17"
 ```
 
-**File**: `engine/src/workers/worker/README.md` (modified, +1/-0)
+**File**: `engine/Cargo.toml` (modified, +5/-0)
 ```diff
-@@ -50,6 +50,7 @@ engine:
- | `idle_timeout_ms` | integer | A worker session that sends nothing for this long is closed and cleaned up like a disconnect, freeing its worker name, functions and observers. The engine pings a session quiet for a third of it, so a client that answers pings stays. Defaults to `60000`; `0` turns it off; otherwise at least `1000`. |
- | `worker_name_conflict` | `reject` \| `wait` | What `engine::workers::register` does when another live connection holds the same `(namespace, worker_name)`. `reject` (default) refuses it with `WORKER_NAMESPACE_CONFLICT`. `wait` keeps it connected, with its registrations queued, until the holder's connection closes, then grants it the name. For legacy connections, `wait` applies to a register that arrives within `registration_namespace_grace_ms`. A waiting connection queues at most 64 MiB of registrations; past that, the engine closes it. |
- | `allowed_origins` | string[] | Browser origins admitted on this listener (`https://app.example.com`, `"null"`, or `"*"`, quoted in YAML). An upgrade without `Origin` (every native SDK) is always admitted. Unset, a listener with `rbac` admits any origin and one without refuses every origin with `403`. An empty list refuses every origin. |
-+| `max_message_bytes` | integer | Largest JSON message, in bytes, a worker may send on this listener. Defaults to `67108864` (64 MiB), the most it can be; at least `65536`. A larger message is dropped as it arrives, without being buffered, and its call gets `payload_too_large`; the connection stays open. Set it on a listener open to callers you do not trust, to what they need: it bounds the memory one message takes, not how many messages or connections there are. |
+@@ -188,6 +188,11 @@ tokio-tungstenite = "0.28"
+ # Used by bin_resolve::find_existing_binary to locate helper binaries on $PATH.
+ which = "7"
  
- ## Namespace on connect and reconnect
- 
++# The musl build's allocator (src/main.rs). `no_thp`: it does not ask for huge pages, which held
++# twice the memory at the same speed.
++[target.'cfg(all(target_os = "linux", target_env = "musl"))'.dependencies]
++mimalloc = { version = "0.1", default-features = false, features = ["no_thp"] }
++
+ [dev-dependencies]
+ # Self-dependency trick: turns on `test-adapters` for this crate's own test
+ # targets (the trace archive's test controls) without enabling it for a
 ```
 
-**File**: `engine/src/workers/worker/mod.rs` (modified, +105/-2)
+**File**: `engine/src/main.rs` (modified, +6/-0)
 ```diff
-@@ -53,7 +53,8 @@ use crate::{
+@@ -13,6 +13,12 @@ use clap::{CommandFactory, Parser, Subcommand};
+ use cli_call::CallArgs;
+ use iii::{EngineBuilder, logging, workers::config::EngineConfig};
  
- /// Main worker JSON frame: 16 MiB (16,777,216 bytes), not channel transport.
- /// The receive limit of browsers and older SDKs (see [`receive_message_limit`]).
--/// The engine itself reads frames up to [`MAX_JSON_MESSAGE_BYTES`].
-+/// The engine itself reads frames up to the listener's
-+/// [`WorkerManagerConfig::max_message_bytes`].
- pub(crate) const MAX_JSON_FRAME_BYTES: usize = 16 * 1024 * 1024;
- /// Main worker JSON message: 64 MiB (67,108,864 bytes), not channel transport.
- pub(crate) const MAX_JSON_MESSAGE_BYTES: usize = 64 * 1024 * 1024;
-@@ -169,6 +170,9 @@ pub const DEFAULT_IDLE_TIMEOUT_MS: u64 = 60_000;
- /// The shortest [`WorkerManagerConfig::idle_timeout_ms`] accepted, `0` aside.
- pub const MIN_IDLE_TIMEOUT_MS: u64 = 1_000;
- 
-+/// The smallest [`WorkerManagerConfig::max_message_bytes`] accepted.
-+pub const MIN_MAX_MESSAGE_BYTES: usize = 64 * 1024;
++/// musl's own allocator takes one lock for every allocation, so the runtime's
++/// threads wait for each other whenever large answers are built.
++#[cfg(all(target_os = "linux", target_env = "musl"))]
++#[global_allocator]
++static ALLOCATOR: mimalloc::MiMalloc = mimalloc::MiMalloc;
 +
- #[derive(Debug, Clone, Deserialize, Serialize, Default, JsonSchema)]
- pub struct CreateChannelInput {
-     /// Maximum number of pending messages buffered between writer and reader.
-@@ -215,6 +219,14 @@ pub struct WorkerManagerConfig {
-     /// [`origin`].
-     #[serde(default)]
-     pub allowed_origins: Option<Vec<origin::AllowedOrigin>>,
-+    /// Largest JSON message, in bytes, a worker may send on this listener,
-+    /// from [`MIN_MAX_MESSAGE_BYTES`] to the default, 64 MiB. A larger one is
-+    /// dropped as it arrives, never buffered, and its call answered with
-+    /// `payload_too_large`. A listener open to callers that are not trusted
-+    /// sets it to what they need: it bounds what one message takes, not how
-+    /// many are in flight.
-+    #[serde(default = "default_max_message_bytes")]
-+    pub max_message_bytes: usize,
- }
- 
- /// See [`WorkerManagerConfig::worker_name_conflict`].
-@@ -248,6 +260,10 @@ fn default_idle_timeout_ms() -> u64 {
-     DEFAULT_IDLE_TIMEOUT_MS
- }
- 
-+fn default_max_message_bytes() -> usize {
-+    MAX_JSON_MESSAGE_BYTES
-+}
-+
- impl Default for WorkerManagerConfig {
-     fn default() -> Self {
-         Self {
-@@ -259,6 +275,7 @@ impl Default for WorkerManagerConfig {
-             idle_timeout_ms: default_idle_timeout_ms(),
-             worker_name_conflict: WorkerNameConflict::default(),
-             allowed_origins: None,
-+            max_message_bytes: default_max_message_bytes(),
-         }
-     }
- }
-@@ -292,6 +309,12 @@ impl Worker for WorkerManager {
-                 config.idle_timeout_ms
-             );
-         }
-+        if !(MIN_MAX_MESSAGE_BYTES..=MAX_JSON_MESSAGE_BYTES).contains(&config.max_message_bytes) {
-+            anyhow::bail!(
-+                "iii-worker-manager max_message_bytes is {}: use {MIN_MAX_MESSAGE_BYTES} to {MAX_JSON_MESSAGE_BYTES}",
-+                config.max_message_bytes
-+            );
-+        }
- 
-         Ok(Box::new(WorkerManager {
-             engine,
-@@ -551,7 +574,7 @@ async fn ws_handler(
-     let engine = state.engine.clone();
-     let config = state.config.clone();
- 
--    ws.max_message_size(MAX_JSON_MESSAGE_BYTES)
-+    ws.max_message_size(config.max_message_bytes)
-         .on_upgrade(move |socket| async move {
-             if let Err(err) = engine
-                 .handle_worker(socket, addr, uri, headers, config, state.shutdown_rx)
-@@ -804,6 +827,86 @@ mod tests {
-         assert!(config.middleware_function_id.is_none());
-         assert!(config.rbac.is_none());
-         assert_eq!(config.handshake_timeout_ms, DEFAULT_HANDSHAKE_TIMEOUT_MS);
-+        assert_eq!(config.max_message_bytes, MAX_JSON_MESSAGE_BYTES);
-+    }
-+
-+    #[tokio::test]
-+    async fn max_message_bytes_outside_its_range_fails_creation() {
-+        crate::workers::observability::metrics::ensure_default_meter();
-+        let create = |bytes: usize| {
-+            WorkerManager::create(
-+                Arc::new(Engine::new()),
-+                Some(json!({ "max_message_bytes": bytes })),
-+            )
-+        };
-+        for bytes in [0, MIN_MAX_MESSAGE_BYTES - 1, MAX_JSON_MESSAGE_BYTES + 1] {
-+            let Err(err) = create(bytes).await else {
-+                panic!("{bytes} must fail");
-+            };
-+            assert!(err.to_string().contains("max_message_bytes"), "{err}");
-+        }
-+        for bytes in [MIN_MAX_MESSAGE_BYTES, MAX_JSON_MESSAGE_BYTES] {
-+            assert!(create(bytes).await.is_ok(), "{bytes}");
-+        }
-+    }
-+
-+    /// The listener's own limit: a call over it is answered with
-+    /// `payload_too_large` naming that limit, the connection goes on, and a
-+    /// listener that sets none takes the same call.
-+    #[tokio::test]
-+    async fn a_listeners_max_message_bytes_bounds_what_its_workers_send() {
-+        use futures_util::{SinkExt, StreamExt};
-+        use tokio_tungstenite::tungstenite::Message as Ws;
-+
-+        let limited: WorkerManagerConfig =
-+            serde_json::from_value(json!({ "max_message_bytes": MIN_MAX_MESSAGE_BYTES })).unwrap();
-+        for (config, over_is_refused) in [(limited, true), (WorkerManagerConfig:
+ /// Walk the clap Command tree to find the deepest matching subcommand for the
+ /// given argv. Skips flags and the auto-generated `help` token (so
+ /// `iii help update` resolves to the same Command as `iii update --help`).
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2942** (2026-12-26): chore: prepare iii 0.29.0 (@guibeira)
-- **PR #2941** (2026-12-26): docs: release notes of iii fx, and what the tier of a worker limits (@guibeira)
-- **PR #2939** (2026-12-26): refactor(sdk)!: remove the bound option of a function registration (@guibeira)
-- **PR #2938** (2026-12-26): docs: the limits of tiers, seals and references in this release (@guibeira)
-- **PR #2937** (2026-12-26): fix(fx): a worker does its other work beside a call with a tier (@guibeira)
-- **PR #2935** (2026-12-26): fix(sdk): a worker's registrations go out before its first calls (@guibeira)
+- **PR #2991** (2026-12-30): fix: handovers go by the limits and the seal of a worker (@guibeira)
+- **PR #2990** (2026-12-30): chore: minimatch 11.0.25 and clearer words in three docs pages (@guibeira)
+- **PR #2989** (2026-12-30): fix(compose): up applies every edit that is still open (@guibeira)
+- **PR #2988** (2026-12-30): fix(engine): try again when the engine's address is in use (@guibeira)
+- **PR #2987** (2026-12-30): docs: correct what the 0.29.0-rc.1 test pass found (@guibeira)
+- **PR #2986** (2026-12-30): fix(sdk-python): send log lines with OpenTelemetry 1.46 (@guibeira)
 
 ---
 
@@ -2800,38 +2619,44 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. engine): a worker listener can limit the size of the messages it accepts
+## X. ci(bench): fit the parallel builds to the memory of the runner
 
 **RULE**:
-When implementing operations in `docs/changelog/index.mdx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in iii-hq/iii. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/scripts/bench_release.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in iii-hq/iii. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e7af295a`: engine): a worker listener can limit the size of the messages it accepts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0e6b33cc`: ci(bench): fit the parallel builds to the memory of the runner. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/changelog/index.mdx`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/scripts/bench_release.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
+# The release profile links each bench with full LTO: 2.4 GiB per rustc, 3.4 for the iii binary (0.28.2).
+# Cargo starts one per core, which ran a runner with 16 cores and 9 GiB out of memory.
+GIB_PER_BUILD_JOB = 3
+def build_jobs(cores: int, memory_bytes: int) -> int:
+    """How many rustc processes fit the machine, at most one per core."""
+    return max(1, min(cores, memory_bytes // (GIB_PER_BUILD_JOB * 1024**3)))
 
-  ## A listener can limit the size of the messages it accepts
 
-  `iii-worker-manager` takes `max_message_bytes`: the largest JSON message, in bytes, a worker may send
-  on that listener, from `65536` to `67108864` (64 MiB, the default and what every listener accepted
-  before). The engine drops a larger one without buffering it and answers its call with
-  `payload_too_large`. Set it on a listener open to the internet. An older engine refuses a config
-  that sets it.
+    memory = os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES")
+    jobs = build_jobs(os.cpu_count() or 1, memory)
+    print(f"::group::Build the benchmarks of {repo} ({jobs} jobs, {memory / 1024**3:.1f} GiB of memory)", flush=True)
+    cmd = ["cargo", "bench", "--locked", "-p", PACKAGE, "--bench", "*", "--no-run", "--jobs", str(jobs)]
+    code = subprocess.run(cmd, cwd=repo).returncode
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    print(f"::group::Build the benchmarks of {repo}", flush=True)
+    code = subprocess.run(["cargo", "bench", "--locked", "-p", PACKAGE, "--bench", "*", "--no-run"], cwd=repo).returncode
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e7af295a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0e6b33cc` are properly handled with clean fallback behavior.
 
 
 ## Consequences
