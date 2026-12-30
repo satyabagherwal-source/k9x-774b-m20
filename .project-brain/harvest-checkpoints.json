@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-30T05:09:44.114Z",
+  "last_updated": "2026-12-30T05:23:58.750Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "3542069dd5c6e4309a56034922e1d5135da089f32d6baef381eb1ee4ce9edf40",
-      "verified_at": "2026-12-30T04:24:02.119Z",
+      "content_hash": "24abac16768893d729d3d181af69adadd93515f8b0b34adbb747988fe4c52f49",
+      "verified_at": "2026-12-30T05:23:58.749Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T04:24:02.119Z"
+      "last_updated": "2026-12-30T05:23:58.749Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -12726,14 +12726,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-mistralai-timestral-209m",
-      "content_hash": "6ac17882b0715df6003eef7a9b35290762e1af0fd78cd2f6e7bd6df6f9b24f37",
-      "verified_at": "2026-12-22T02:25:45.239Z",
+      "content_hash": "ecc0221df2cfbd842d3355b6b07f80cd19f492c8cd1aae1f95e425b84f19ea5f",
+      "verified_at": "2026-12-30T05:23:41.747Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T02:25:45.239Z"
+      "last_updated": "2026-12-30T05:23:41.747Z"
     },
     "software-mansion/react-native-screens": {
       "repository": "software-mansion/react-native-screens",
@@ -17931,14 +17931,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-matthart1983-netwatch",
-      "content_hash": "83ce8ac593afe564c1d6871a0dddfcebade87d1772d11e66736f91c9b01e9d55",
-      "verified_at": "2026-12-28T05:22:05.898Z",
+      "content_hash": "5cf6dc761f97ea0a4680c66808e94da56692e3e1340e2381fed3baa581381bfd",
+      "verified_at": "2026-12-30T05:23:44.205Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T05:22:05.898Z"
+      "last_updated": "2026-12-30T05:23:44.205Z"
     },
     "PrunaAI/P-H3-Image-Comfy": {
       "repository": "PrunaAI/P-H3-Image-Comfy",
@@ -19176,14 +19176,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-yazinsai-openoats",
-      "content_hash": "02a4bc407b072798e1318004e6d62e9541905c9a814890fcb272b1c497105923",
-      "verified_at": "2026-12-16T05:56:49.817Z",
+      "content_hash": "46e1de61535f3d45116155e340c8ff89bbcfe3e182f77416f7326cc0f85b9fc0",
+      "verified_at": "2026-12-30T05:23:48.947Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T05:56:49.817Z"
+      "last_updated": "2026-12-30T05:23:48.947Z"
     },
     "mdiri-ai/SoduWork": {
       "repository": "mdiri-ai/SoduWork",

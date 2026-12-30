@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-30T05:09:52.964Z",
+  "last_updated": "2026-12-30T05:24:08.537Z",
   "total_verified_learnings": 9451,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42753,
+  "total_items": 42760,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -236170,8 +236170,8 @@
       "slug": "matthart1983-netwatch",
       "platform": "github",
       "source_url": "https://github.com/matthart1983/netwatch",
-      "source_version": "28898702",
-      "content_hash": "315121f13a1a28afccc2647af0ad828ca90b453b55593200a5f5b71d0bd9f3c7",
+      "source_version": "a98e62bf",
+      "content_hash": "5cf6dc761f97ea0a4680c66808e94da56692e3e1340e2381fed3baa581381bfd",
       "dossier_path": "07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md",
       "promoted_rules": [
@@ -236219,6 +236219,11 @@
           "number": 15873,
           "title": "Build the pulse record cleanly on macOS and Windows",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16564,
+          "title": "Merge remote-tracking branch 'origin/main' into pr238-fix",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -236226,7 +236231,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T06:49:08.249Z",
+      "verified_at": "2026-12-30T05:23:43.714Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236268,10 +236273,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-matthart1983-netwatch-architecture-intelligence-matthart1983-netwatch-core-invar.md",
       "title": "Architecture Intelligence: matthart1983/netwatch Core Invariants",
       "repository": "matthart1983/netwatch",
-      "source_version": "620828c0",
-      "content_hash": "bc43cee083df195211d23a9c1bfb39833cfccec267e710681b284b9a727bdb56",
+      "source_version": "a98e62bf",
+      "content_hash": "5bc22162b7a6412c332f57863d906a2cdf965705cd5762e71babb0f8558d7705",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T05:22:06.973Z"
+      "persisted_at": "2026-12-30T05:23:45.011Z"
     },
     "agent_contract-agent-contract-matthart1983-netwatch-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-matthart1983-netwatch-autonomous-specialist-persona",
@@ -236280,10 +236285,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/matthart1983-netwatch-agent-contract-matthart1983-netwatch-autonomous-specialist.md",
       "title": "Agent Contract: matthart1983/netwatch Autonomous Specialist Persona",
       "repository": "matthart1983/netwatch",
-      "source_version": "620828c0",
-      "content_hash": "e6fbce7c2d992c42e9b2e84af27c61b3918f8fe8022b810edbccbf7514544f96",
+      "source_version": "a98e62bf",
+      "content_hash": "1b9e82486d8622d1036e4b31be7279a60636e50a8ba20ea2132477663c4127d7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T05:22:07.402Z"
+      "persisted_at": "2026-12-30T05:23:45.373Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-matthart1983-netwatch": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-matthart1983-netwatch",
@@ -236292,10 +236297,10 @@
       "relative_path": "08_VERIFICATION/matthart1983-netwatch-verification-protocol-empirical-defect-shield-for-matthart.md",
       "title": "Verification Protocol: Empirical Defect Shield for matthart1983/netwatch",
       "repository": "matthart1983/netwatch",
-      "source_version": "620828c0",
-      "content_hash": "c196f8d44c0ded4895f9c39454dde4718ab24bdea55c009580e34c3593411ed1",
+      "source_version": "a98e62bf",
+      "content_hash": "b8ca6bf74c141f791a0ed484791e04847818534bf85d0f23af0836d68f6a7724",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T05:22:07.779Z"
+      "persisted_at": "2026-12-30T05:23:45.681Z"
     },
     "learn-github-kgateway-dev-kgateway": {
       "learning_id": "learn-github-kgateway-dev-kgateway",
@@ -236795,9 +236800,9 @@
       "title": "Architecture Intelligence: matthart1983-netwatch-learnings Core Invariants",
       "repository": "matthart1983-netwatch-learnings",
       "source_version": "HEAD",
-      "content_hash": "3b971baa6e4f5e830f0bd346ad9ceb2ecb33fd6a2de935687447f5270e565505",
+      "content_hash": "90e491523eb954dbd5dc5965ef92551b3c1712e87414f549f43afe9dca10146d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T05:22:20.566Z"
+      "persisted_at": "2026-12-30T05:24:04.508Z"
     },
     "agent_contract-agent-contract-matthart1983-netwatch-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-matthart1983-netwatch-learnings-autonomous-specialist-persona",
@@ -236807,9 +236812,9 @@
       "title": "Agent Contract: matthart1983-netwatch-learnings Autonomous Specialist Persona",
       "repository": "matthart1983-netwatch-learnings",
       "source_version": "HEAD",
-      "content_hash": "e61e3d9c885061960c320e55b30f2c83a9e77b560677260c4005285d8bf0ddd7",
+      "content_hash": "0ceab5d71e42322dfea2a18f13b5ec56776b3f0aea28fc865576be81adeebdaf",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T05:22:20.995Z"
+      "persisted_at": "2026-12-30T05:24:04.847Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-matthart1983-netwatch-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-matthart1983-netwatch-learning",
@@ -236819,9 +236824,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for matthart1983-netwatch-learnings",
       "repository": "matthart1983-netwatch-learnings",
       "source_version": "HEAD",
-      "content_hash": "02423f85854710256853deb7845202308f27dd2ee9867294592989c2366444a0",
+      "content_hash": "ce54a37c4034beb35c637c8af21695f375908a356fb49546b04af5158bbe9987",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T05:22:21.366Z"
+      "persisted_at": "2026-12-30T05:24:05.140Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-pablodawson-minimax-h3-360-orbit-lora-learnin": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-pablodawson-minimax-h3-360-orbit-lora-learnin",
@@ -240218,8 +240223,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "7763bbd0",
-      "content_hash": "3542069dd5c6e4309a56034922e1d5135da089f32d6baef381eb1ee4ce9edf40",
+      "source_version": "45a9e85d",
+      "content_hash": "24abac16768893d729d3d181af69adadd93515f8b0b34adbb747988fe4c52f49",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -241427,6 +241432,11 @@
           "number": 16555,
           "title": "Add ARC dataset for puzzle 68b16354",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16566,
+          "title": "Add ARC dataset for puzzle d90796e8",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241434,7 +241444,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T04:24:01.588Z",
+      "verified_at": "2026-12-30T05:23:58.241Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241488,10 +241498,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "7763bbd0",
-      "content_hash": "3ecafe03f3fedea46b4e10dfe810251651f9b3b6c7272ef775372625d4d4ec7c",
+      "source_version": "45a9e85d",
+      "content_hash": "d87207f80fc88a6c24342a19933c69fa5ad5129ce8bd3681ccaf6ab570312ad0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T04:24:04.069Z"
+      "persisted_at": "2026-12-30T05:24:00.172Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -283701,8 +283711,8 @@
       "slug": "yazinsai-openoats",
       "platform": "github",
       "source_url": "https://github.com/yazinsai/OpenOats",
-      "source_version": "769130e2",
-      "content_hash": "02a4bc407b072798e1318004e6d62e9541905c9a814890fcb272b1c497105923",
+      "source_version": "1db4eccd",
+      "content_hash": "46e1de61535f3d45116155e340c8ff89bbcfe3e182f77416f7326cc0f85b9fc0",
       "dossier_path": "07_PROJECT_LEARNING/yazinsai-openoats-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/yazinsai-openoats-learnings.md",
       "promoted_rules": [
@@ -283755,6 +283765,11 @@
           "number": 14324,
           "title": "Release build stamps the release's version; Homebrew cask to 2.5.0",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16565,
+          "title": "a segment timed past its end no longer crashes Processing",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -283762,7 +283777,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T05:56:49.445Z",
+      "verified_at": "2026-12-30T05:23:48.508Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -283816,10 +283831,10 @@
       "relative_path": "08_VERIFICATION/yazinsai-openoats-verification-protocol-empirical-defect-shield-for-yazinsai-ope.md",
       "title": "Verification Protocol: Empirical Defect Shield for yazinsai/OpenOats",
       "repository": "yazinsai/OpenOats",
-      "source_version": "769130e2",
-      "content_hash": "f7da2fbed5d1239eb98d0e970447fb0ffcde0b976307899bca723dfbab5e014b",
+      "source_version": "1db4eccd",
+      "content_hash": "05ba3a599a719999a7d8257726b346574c6f57f64671faa8359baa81ff197f40",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T05:56:50.831Z"
+      "persisted_at": "2026-12-30T05:23:50.122Z"
     },
     "rule-8765": {
       "learning_id": "rule-8765",
@@ -283879,9 +283894,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for yazinsai-openoats-learnings",
       "repository": "yazinsai-openoats-learnings",
       "source_version": "HEAD",
-      "content_hash": "c2ffe0dafd9f5c81f1e3c7ee83c47ca234e101873929e1b2a655d7f7d29b9dc6",
+      "content_hash": "a68e85bae1143e86e3e9c3fc164a43cabb278a0a06b933fc14970793c7f0a88f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T05:57:02.281Z"
+      "persisted_at": "2026-12-30T05:24:08.537Z"
     },
     "rule-8766": {
       "learning_id": "rule-8766",
@@ -302157,7 +302172,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/mistralai/Timestral-209M",
       "source_version": "hf-mistralai-timestral-209m",
-      "content_hash": "6ac17882b0715df6003eef7a9b35290762e1af0fd78cd2f6e7bd6df6f9b24f37",
+      "content_hash": "ecc0221df2cfbd842d3355b6b07f80cd19f492c8cd1aae1f95e425b84f19ea5f",
       "dossier_path": "07_PROJECT_LEARNING/hf-mistralai-timestral-209m-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-mistralai-timestral-209m-learnings.md",
       "promoted_rules": [],
@@ -302166,7 +302181,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T02:25:44.854Z",
+      "verified_at": "2026-12-30T05:23:41.286Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -302183,9 +302198,9 @@
       "title": "Research & Knowledge Intelligence: mistralai/Timestral-209M Core Invariants",
       "repository": "mistralai/Timestral-209M",
       "source_version": "hf-mistralai-timestral-209m",
-      "content_hash": "b0b1e9ca3a4e1c916f77cb93963cac69fadc3010430618cbb876cca4279b80c0",
+      "content_hash": "3920c81aa661a1b275836627a41231a9ef8f894886960f626c34062184de580f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T02:25:45.598Z"
+      "persisted_at": "2026-12-30T05:23:42.159Z"
     },
     "rule-8982": {
       "learning_id": "rule-8982",
@@ -302259,9 +302274,9 @@
       "title": "Research & Knowledge Intelligence: hf-mistralai-timestral-209m-learnings Core Invariants",
       "repository": "hf-mistralai-timestral-209m-learnings",
       "source_version": "HEAD",
-      "content_hash": "12ef7084a31131f6d553485b1054263cb7aacea71dd53290d752574b1314f578",
+      "content_hash": "26f7e821ebebb67be02072f1d6671870d3e1ee6e2ec05b23979821f9758c7427",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T02:26:03.116Z"
+      "persisted_at": "2026-12-30T05:24:05.972Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-invertase-react-native-firebase-lea": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-invertase-react-native-firebase-lea",
@@ -342752,10 +342767,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yazinsai-openoats-technical-construction-intelligence-yazinsai-openoats-core-inv.md",
       "title": "Technical Construction Intelligence: yazinsai/OpenOats Core Invariants",
       "repository": "yazinsai/OpenOats",
-      "source_version": "769130e2",
-      "content_hash": "7110878e4f92b25e8480e7a3cc0e48c8a24cbf1268d0de544e0c959ebe39f793",
+      "source_version": "1db4eccd",
+      "content_hash": "3fda21357c3a8787a1d6a8fc19fcff74a7b00bfce56a17a6a13ad5c5765c547a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T05:56:50.461Z"
+      "persisted_at": "2026-12-30T05:23:49.726Z"
     },
     "rule-9758": {
       "learning_id": "rule-9758",
@@ -342975,9 +342990,9 @@
       "title": "Technical Construction Intelligence: yazinsai-openoats-learnings Core Invariants",
       "repository": "yazinsai-openoats-learnings",
       "source_version": "HEAD",
-      "content_hash": "0ce6538165e7026ceeeea2e3887c7f73049596050a8fd0f4b6077340af0e536c",
+      "content_hash": "f11c2486e8be4ada6f810b3cf5c3a4d37f09a933c24a4f8807127a4a6aa3f3bf",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T05:57:02.002Z"
+      "persisted_at": "2026-12-30T05:24:08.202Z"
     },
     "rule-9761": {
       "learning_id": "rule-9761",
@@ -365048,10 +365063,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-nucleoidai-nucleoid-design-intelligence-nucleoidai-nucleoid-core-invariants.md",
       "title": "Design Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "cfacc75d",
-      "content_hash": "d67b6e7a37daa7a570197ea8d8d86e4c8887eba1ad75a65bc1ea3a6b852b2111",
+      "source_version": "45a9e85d",
+      "content_hash": "85da69a42d729be801f9b5a789f01afb64c717083bdc7213cbf97da07d2cd079",
       "domain_letter": "F",
-      "persisted_at": "2026-12-30T03:14:05.018Z"
+      "persisted_at": "2026-12-30T05:23:59.532Z"
     },
     "domain_intelligence-design-intelligence-nucleoidai-nucleoid-learnings-core-invariants": {
       "item_id": "domain_intelligence-design-intelligence-nucleoidai-nucleoid-learnings-core-invariants",
@@ -378111,10 +378126,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "7763bbd0",
-      "content_hash": "f8a9d827ecfa4f96a4d097e0230ae726d48fc4aff897dbe42aeb984b679dbdad",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-30T04:24:03.690Z"
+      "source_version": "45a9e85d",
+      "content_hash": "e57f662f825c0eacd51d104e52843968fef9893e6de2227f23977fc62e589deb",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-30T05:23:59.875Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -603231,6 +603246,96 @@
       "content_hash": "b74c1bd74cf0185a7011968da4dd2cb1d211fa36bf1b94920c1d8a2f367dde26",
       "domain_letter": "G",
       "persisted_at": "2026-12-30T05:09:49.980Z"
+    },
+    "rule-16564": {
+      "learning_id": "rule-16564",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16564,
+      "title": "Merge remote-tracking branch 'origin/main' into pr238-fix",
+      "source_url": "https://github.com/matthart1983/netwatch",
+      "source_version": "a98e62bf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T05:23:43.714Z"
+    },
+    "candidate_directive-merge-remote-tracking-branch-origin-main-into-pr238-fix": {
+      "item_id": "candidate_directive-merge-remote-tracking-branch-origin-main-into-pr238-fix",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WR6S-merge-remote-tracking-branch-origin-main-into-pr238-fix.md",
+      "title": "Merge remote-tracking branch 'origin/main' into pr238-fix",
+      "repository": "matthart1983-netwatch-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fc26e921092ad8eb04199141274f84a6d80cbd324b094b7657d0c0ccb80fb72b",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-30T05:24:04.134Z"
+    },
+    "rule-16565": {
+      "learning_id": "rule-16565",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16565,
+      "title": "a segment timed past its end no longer crashes Processing",
+      "source_url": "https://github.com/yazinsai/OpenOats",
+      "source_version": "1db4eccd",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T05:23:48.508Z"
+    },
+    "candidate_directive-a-segment-timed-past-its-end-no-longer-crashes-processing": {
+      "item_id": "candidate_directive-a-segment-timed-past-its-end-no-longer-crashes-processing",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WFS4-a-segment-timed-past-its-end-no-longer-crashes-processing.md",
+      "title": "a segment timed past its end no longer crashes Processing",
+      "repository": "yazinsai/OpenOats",
+      "source_version": "1db4eccd",
+      "content_hash": "97f92533344802ddbeb2d40009e0ae39afbedbb05b3f185be4e19e5fa7b68fb3",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T05:23:49.349Z"
+    },
+    "rule-16566": {
+      "learning_id": "rule-16566",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16566,
+      "title": "Add ARC dataset for puzzle d90796e8",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "45a9e85d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T05:23:58.241Z"
+    },
+    "candidate_directive-add-arc-dataset-for-puzzle-d90796e8": {
+      "item_id": "candidate_directive-add-arc-dataset-for-puzzle-d90796e8",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WNCH-add-arc-dataset-for-puzzle-d90796e8.md",
+      "title": "Add ARC dataset for puzzle d90796e8",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "45a9e85d",
+      "content_hash": "304abaa082133e3cee46839b3bb9f4beed6347d5192468d4b3a3b401cd0f72fe",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-30T05:23:59.154Z"
+    },
+    "candidate_directive-whisper-a-segment-timed-past-its-end-no-longer-crashes-processing": {
+      "item_id": "candidate_directive-whisper-a-segment-timed-past-its-end-no-longer-crashes-processing",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WU11-whisper-a-segment-timed-past-its-end-no-longer-crashes-processing.md",
+      "title": "Whisper: a segment timed past its end no longer crashes Processing",
+      "repository": "yazinsai-openoats-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f7a3d9671daf89cee10e649e3bad78c162cafd2a730426dc43718d0f597d78dc",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T05:24:07.813Z"
     }
   },
   "ai-builder-brain": {

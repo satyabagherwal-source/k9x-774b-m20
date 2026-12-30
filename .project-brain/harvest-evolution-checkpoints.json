@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T05:09:53.253Z",
+  "last_updated": "2026-12-30T05:24:08.848Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-30T00:42:22.459Z",
@@ -1303,7 +1303,7 @@
       "staged_for_review": 1
     },
     "matthart1983-netwatch-learnings.md": {
-      "processed_at": "2026-12-28T05:22:19.118Z",
+      "processed_at": "2026-12-30T05:24:03.321Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1438,7 +1438,7 @@
       "staged_for_review": 1
     },
     "hf-mistralai-timestral-209m-learnings.md": {
-      "processed_at": "2026-12-22T02:26:02.634Z",
+      "processed_at": "2026-12-30T05:24:05.461Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -3203,7 +3203,7 @@
       "staged_for_review": 0
     },
     "yazinsai-openoats-learnings.md": {
-      "processed_at": "2026-12-16T05:57:00.822Z",
+      "processed_at": "2026-12-30T05:24:06.411Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5513,7 +5513,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 14769,
+  "total_dossiers_evaluated": 14772,
   "total_canonical_promoted": 1286,
-  "total_staged_for_review": 10970
+  "total_staged_for_review": 10972
 }

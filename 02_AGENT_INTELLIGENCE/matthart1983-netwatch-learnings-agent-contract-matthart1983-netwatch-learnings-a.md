@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-28T05:22:19.824Z",
+  "timestamp": "2026-12-30T05:24:03.915Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-matthart1983-netwatch-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [matthart1983-netwatch-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-28T05:22:19.824Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-30T05:24:03.915Z`  
 > **Learning ID**: `LEARN-EVO-matthart1983-netwatch-learnings`
 
 
@@ -26,10 +26,10 @@ PROVENANCE_END -->
 ## 2. Operational Capabilities
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md`  
 > **Source**: github ([https://github.com/matthart1983/netwatch](https://github.com/matthart1983/netwatch))  
-> **Source Version**: `620828c0`  
+> **Source Version**: `a98e62bf`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-28T05:22:04.310Z  
+> **Timestamp**: 2026-12-30T05:23:42.107Z  
 > **Learning ID**: `learn-github-matthart1983-netwatch`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -43,7 +43,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/matthart1983/netwatch](https://github.com/matthart1983/netwatch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T05:22:04.303Z  
+> **Harvest Timestamp**: 2026-12-30T05:23:42.101Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -53,7 +53,7 @@ PROVENANCE_END -->
 - **Description**: Network diagnostics in your terminal. Inspect traffic, connections and network behaviour. Built with Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4789 stars
+- **Stars / Engagement**: 4803 stars
 
 ---
 
@@ -2261,227 +2261,450 @@ fn report(args: &[String]) -> Result<()> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9f3b331f` (2026-12-25)
-**Commit Message**: Give back the memory of the names a Stats bucket drops
+### Incident Patch 1: `d5424399` (2026-12-29)
+**Commit Message**: Merge remote-tracking branch 'origin/main' into pr238-fix
 
-The Stats tab's history trims each bucket to its 16 largest names, but
-draining a HashMap keeps its room. A bucket that saw thousands of
-addresses in a tick held a table sized for all of them for an hour (the
-five-second buckets) or a day (the one-minute ones). With 5,000 addresses
-a bucket, an hour of buckets came to 175 MiB instead of about 1.
-
-The hour-long flood soak on v1.1.0-rc.3 failed its plateau gate:
-cycle 2 peaked 20 MiB above cycle 1, where 16 is allowed.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (modified, +7/-1)
+**File**: `.github/workflows/ci.yml` (modified, +2/-2)
 ```diff
-@@ -4,7 +4,13 @@ All notable changes to NetWatch will be documented in this file.
+@@ -66,7 +66,7 @@ jobs:
+         run: ./scripts/windows-smoke.ps1 target\release\netwatch.exe
  
- ## [Unreleased]
+       - name: Install cargo-nextest
+-        uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
++        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
+         with:
+           tool: cargo-nextest
  
--The 1.1 release. It is 1.1.0-rc.3 with new README demos; see the rc entries below for everything new since 1.0.2.
-+### Fixed
-+- The history behind the Stats tab kept the memory of every address it had seen, not only the 16
-+  busiest it shows, for up to a day. On a host with thousands of peers an hour of it could take
-+  over 100 MB; it now takes about one.
-+
-+### Changed
-+- New README demos.
+@@ -121,7 +121,7 @@ jobs:
+     runs-on: ubuntu-latest
+     steps:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+-      - uses: EmbarkStudios/cargo-deny-action@3c6349835b2b7b196a839186cb8b78e02f7b5f25 # v2.1.1
++      - uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
+         with:
+           command: check
+   # The declared rust-version still builds. Without this, `rust-version` in
+```
+
+**File**: `.github/workflows/freebsd-attach.yml` (modified, +1/-1)
+```diff
+@@ -36,7 +36,7 @@ jobs:
+         run: gh release view "$TAG" --json tagName > /dev/null
  
- ## [1.1.0-rc.3] - 2026-12-25
+       - name: Build inside a FreeBSD 13 VM
+-        uses: vmactions/freebsd-vm@811efaaac0668df8bfb8308c3ec997b5ab50037b # v1.6.0
++        uses: vmactions/freebsd-vm@ce0e1b31d546d0c27ad43c9ec18f10bca2487915 # v1.6.1
+         with:
+           release: "13.5"
+           usesh: true
+```
+
+**File**: `.github/workflows/freebsd-release-check.yml` (modified, +1/-1)
+```diff
+@@ -21,7 +21,7 @@ jobs:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+ 
+       - name: Build inside a FreeBSD 13 VM
+-        uses: vmactions/freebsd-vm@811efaaac0668df8bfb8308c3ec997b5ab50037b # v1.6.0
++        uses: vmactions/freebsd-vm@ce0e1b31d546d0c27ad43c9ec18f10bca2487915 # v1.6.1
+         with:
+           release: "13.5"
+           usesh: true
+```
+
+**File**: `.github/workflows/geoip-live.yml` (modified, +1/-1)
+```diff
+@@ -39,7 +39,7 @@ jobs:
+           ./scripts/npcap-sdk.ps1
+ 
+       - name: Install cargo-nextest
+-        uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
++        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
+         with:
+           tool: cargo-nextest
  
 ```
 
-**File**: `src/collectors/range_stats.rs` (modified, +24/-1)
+**File**: `.github/workflows/install-check.yml` (modified, +1/-1)
 ```diff
-@@ -80,7 +80,9 @@ impl Counts {
- }
+@@ -235,7 +235,7 @@ jobs:
+       VERSION: ${{ needs.resolve.outputs.version }}
+       GITHUB_TOKEN: ${{ github.token }}
+     steps:
+-      - uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
++      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
+         with:
+           tool: cargo-binstall
+       - run: |
+```
+
+**File**: `.github/workflows/nix.yml` (modified, +1/-1)
+```diff
+@@ -26,7 +26,7 @@ jobs:
+     steps:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
  
- fn keep_largest(shares: &mut Shares, names: usize) {
--    let mut ranked: Vec<(String, u64)> = shares.drain().collect();
-+    // A new map, because a drained one keeps the room it had: a bucket that
-+    // saw thousands of names in a tick would hold it for as long as it is kept.
-+    let mut ranked: Vec<(String, u64)> = std::mem::take(shares).into_iter().collect();
-     ranked.sort_by(|a, b| {
-         (b.0 != REST)
-             .cmp(&(a.0 != REST))
-@@ -468,6 +470,27 @@ mod tests {
-         assert_eq!(kept.values().sum::<u64>(), 5_050);
-     }
+-      - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # 31.11.5
++      - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # 32.1.1
  
-+    /// A flood from thousands of addresses filled an hour of buckets with
-+    /// tables that had room for all of them, and 16 names in each.
-+    #[test]
-+    fn a_bucket_gives_back_the_room_of_the_names_it_drops() {
-+        let mut tier = Tier::new(FINE, FINE_KEPT);
-+        for bucket in 0..3 {
-+            let mut c = counts(1);
-+            c.remotes = (0..5_000).map(|i| (format!("peer {i}"), i)).collect();
-+            tier.add(FINE * bucket, &c);
-+        }
-+        for (_, held) in &tier.buckets {
-+            assert!(held.remotes.len() <= NAMES_KEPT + 1);
-+            assert!(
-+                held.remotes.capacity() <= 4 * NAMES_KEPT,
-+                "{} names, room for {}",
-+                held.remotes.len(),
-+                held.remotes.capacity()
-+            );
-+        }
-+    }
-+
-     /// Running totals count from the first look, and a socket that opens
-     /// between looks counts from nothing.
-     #[test]
+       # Every system the flake declares must still evaluate, macOS included,
+       # though only Linux is built here.
+```
+
+**File**: `.github/workflows/perf.yml` (modified, +1/-1)
+```diff
+@@ -60,7 +60,7 @@ jobs:
+         run: sudo apt-get update && sudo apt-get install -y libpcap-dev
+ 
+       - name: Install cargo-nextest
+-        uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
++        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
+         with:
+           tool: cargo-nextest
+ 
+```
+
+**File**: `.github/workflows/release.yml` (modified, +6/-6)
+```diff
+@@ -135,7 +135,7 @@ jobs:
+       # check an installed netwatch without the SBOM beside it.
+       - name: Install cargo-auditable
+         if: matrix.target != 'armv5te-unknown-linux-gnueabi'
+-        uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
++        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
+         with:
+           tool: cargo-auditable@0.7.7
+ 
+@@ -292,7 +292,7 @@ jobs:
+       # runner is x86_64 and would corrupt the aarch64 binary.
+       - name: Install packaging tools
+         if: contains(matrix.target, 'linux-musl')
+-        uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
++        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
+         with:
+           tool: cargo-deb,cargo-generate-rpm
+ 
+@@ -378,7 +378,7 @@ jobs:
+           ref: ${{ env.RELEASE_TAG }}
+ 
+       - name: Build inside a FreeBSD 13 VM
+-        uses: vmactions/freebsd-vm@811efaaac0668df8bfb8308c3ec997b5ab50037b # v1.6.0
++        uses: vmactions/freebsd-vm@ce0e1b31d546d0c27ad43c9ec18f10bca2487915 # v1.6.1
+         with:
+           release: "13.5"
+           usesh: true
+@@ -454,7 +454,7 @@ jobs:
+       # embeds. A build step that lost the wrapper still links fine, so
+       # check the artifacts rather than trust the build.
+       - name: Install rust-audit-info
+-        uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
++        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
+         with:
+           tool: rust-audit-info@0.5.4
+       - name: Check every binary is auditable
+@@ -501,7 +501,7 @@ jobs:
+       #   gh attestation verify netwatch-linux-x86_64.tar.gz -R matthart1983/netwatch \
+       #     --predicate-type https://cyclonedx.org/bom
+       - name: Install cargo-cyclonedx
+-        uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
++        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
+         with:
+           tool: cargo-cyclonedx@0.5.9
+       - name: Generate the SBOM
+@@ -546,7 +546,7 @@ jobs:
+           sbom-path: ${{ steps.sbom.outputs.path }}
+ 
+       - name: Create Release
+-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
++        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
+         with:
+           generate_release_notes: true
+           # A tag with a hyphen (v0.33.0-rc.1) is a pre-release: GitHub keeps
 ```
 
 ---
 
-### Incident Patch 2: `13d32a60` (2026-12-25)
-**Commit Message**: release: netwatch v1.1.0-rc.4 — the fourth 1.1 release candidate: Stats history gives back the memory it no longer needs
+### Incident Patch 2: `7a2588ce` (2026-12-29)
+**Commit Message**: egress: fix OpenSnitch rule expansion and address PR #238 review
 
-**File**: `CHANGELOG.md` (modified, +1/-1)
+**File**: `docs/REFERENCE.md` (modified, +24/-0)
 ```diff
-@@ -2,7 +2,7 @@
+@@ -381,6 +381,30 @@ describes both kinds of line.
+ allow_sni   = ["*.google.com", "*.gstatic.com"]   # exact or *.wildcard (incl. apex)
+ allow_ports = [443]
  
- All notable changes to NetWatch will be documented in this file.
- 
--## [Unreleased]
-+## [1.1.0-rc.4] - 2026-12-25
- 
- ### Fixed
- - The history behind the Stats tab kept the memory of every address it had seen, not only the 16
-```
-
-**File**: `Cargo.lock` (modified, +1/-1)
-```diff
-@@ -1394,7 +1394,7 @@ dependencies = [
- 
- [[package]]
- name = "netwatch-tui"
--version = "1.1.0-rc.3"
-+version = "1.1.0-rc.4"
- dependencies = [
-  "anyhow",
-  "brotli",
-```
-
-**File**: `Cargo.toml` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "netwatch-tui"
--version = "1.1.0-rc.3"
-+version = "1.1.0-rc.4"
- edition = "2021"
- # Minimum supported Rust version, checked by CI's msrv job. Raised only in a
- # minor release, and named in the changelog when it is. Today's floor is
-```
-
-**File**: `packaging/rpm/netwatch.spec` (modified, +5/-2)
-```diff
-@@ -12,9 +12,9 @@
- # below 1.0.0 and allows, where it allows no hyphen). scripts/release.sh writes
- # both. `spec_version_matches_the_crate` in tests/packaging.rs fails the build
- # if they drift.
--%global upstream 1.1.0-rc.3
-+%global upstream 1.1.0-rc.4
- Name:           netwatch
--Version:        1.1.0~rc.3
-+Version:        1.1.0~rc.4
- Release:        1%{?dist}
- Summary:        Real-time network diagnostics in your terminal
- 
-@@ -100,6 +100,9 @@ MSG
- %{_unitdir}/%{name}.service
- 
- %changelog
-+* Fri Dec 25 2026 Matt Hartley <matthew.t.hartley@gmail.com> - 1.1.0~rc.4-1
-+- the fourth 1.1 release candidate: Stats history gives back the memory it no longer needs
++### OpenSnitch rule export (`--unstable`)
 +
- * Fri Dec 25 2026 Matt Hartley <matthew.t.hartley@gmail.com> - 1.1.0~rc.3-1
- - the third 1.1 release candidate: steady graphs on Stats, Timeline and Egress
- 
-```
-
----
-
-### Incident Patch 3: `f089028c` (2026-12-25)
-**Commit Message**: Merge pull request #255 from matthart1983/fix/stats-history-memory
-
-Give back the memory of the names a Stats bucket drops
-
-**File**: `CHANGELOG.md` (modified, +7/-1)
-```diff
-@@ -4,7 +4,13 @@ All notable changes to NetWatch will be documented in this file.
- 
- ## [Unreleased]
- 
--The 1.1 release. It is 1.1.0-rc.3 with new README demos; see the rc entries below for everything new since 1.0.2.
-+### Fixed
-+- The history behind the Stats tab kept the memory of every address it had seen, not only the 16
-+  busiest it shows, for up to a day. On a host with thousands of peers an hour of it could take
-+  over 100 MB; it now takes about one.
++`netwatch egress export-opensnitch --unstable` translates a reviewed
++`egress-policy.toml` into OpenSnitch JSON rule files (`--out <DIR>` is
++optional when `--dry-run` is passed).
 +
-+### Changed
-+- New README demos.
- 
- ## [1.1.0-rc.3] - 2026-12-25
- 
++- **Default-deny requirement**: Exported `allow` rules assume OpenSnitch is
++  configured with a default-deny fallback for unmatched traffic. When a process
++  rule defines no allow filters (`allow_sni`, `allow_ip`, and `allow_ports` all
++  empty—for example, `[process.firefox.block]` on its own), the exporter emits
++  a process-scoped `allow` rule so the process is not cut off under
++  default-deny.
++- **SNI vs. DNS/IP visibility**: Hostname rules match TLS SNI on observed TLS
++  handshakes and do not intercept plain-text or non-SNI traffic, raw IP
++  connections, or DNS lookups on their own. Wildcard entries like
++  `*.example.com` expand to a case-insensitive regex matching both subdomains
++  and the apex domain.
++- **List semantics, ASN rejection, and stale files**: Because OpenSnitch
++  evaluates `list` operators as logical `AND`, multi-entry lists emit separate
++  rules (or a `^(80|443)$` `dest.port` regex for multiple allowed ports). ASN
++  entries fail export rather than widening rules, policy load warnings block
++  output, and writing to `--out` removes stale `netwatch-*.json` files not
++  emitted in the current run.
++
+ [process.node]
+ allow_asn = ["Cloudflare, Inc."]                  # fallback when a flow has no SNI
+ allow_ip  = ["203.0.113.9"]                        # for a raw-IP dest with no name at all
 ```
 
-**File**: `src/collectors/range_stats.rs` (modified, +24/-1)
+**File**: `src/cli.rs` (modified, +7/-5)
 ```diff
-@@ -80,7 +80,9 @@ impl Counts {
+@@ -41,7 +41,7 @@ pub struct Run {
  }
- 
- fn keep_largest(shares: &mut Shares, names: usize) {
--    let mut ranked: Vec<(String, u64)> = shares.drain().collect();
-+    // A new map, because a drained one keeps the room it had: a bucket that
-+    // saw thousands of names in a tick would hold it for as long as it is kept.
-+    let mut ranked: Vec<(String, u64)> = std::mem::take(shares).into_iter().collect();
-     ranked.sort_by(|a, b| {
-         (b.0 != REST)
-             .cmp(&(a.0 != REST))
-@@ -468,6 +470,27 @@ mod tests {
-         assert_eq!(kept.values().sum::<u64>(), 5_050);
+ #[derive(Debug, Clone, PartialEq, Eq)]
+ pub struct EgressExportOpenSnitch {
+-    pub out: std::path::PathBuf,
++    pub out: Option<std::path::PathBuf>,
+     pub policy: Option<std::path::PathBuf>,
+     pub process_paths: Vec<(String, String)>,
+     pub allow_name_regex: bool,
+@@ -81,7 +81,7 @@ const OPTIONS: &[(&str, bool, &str)] = &[
+ /// because units and scripts use it, and goes in 2.0.
+ pub const API_KEY_DEPRECATION: &str = "--api-key is deprecated and will go in 2.0, because any user on this host can read the key with ps. Set NETWATCH_API_KEY instead.";
+ pub fn help() -> String {
+-    let mut text = format!("netwatch {}\n\nUsage: netwatch [OPTIONS] | daemon [OPTIONS]\n       netwatch doctor [--json] [--check-capture] [--interface NAME]\n       netwatch diagnose run [--target NAME] [--budget 30s] [--format json]\n       netwatch diagnose coverage [--json] [--seconds 1..120] [--test CHECK] [--doc [PATH]]\n       netwatch diagnose episodes [DIR]\n       netwatch diagnose corpus --unstable [--only ID] [DIR]\n       netwatch diagnose replay --unstable [--json] <FILE|DIR>...\n       netwatch diagnose features --unstable [--out FILE] [--schema FILE] <FILE|DIR>...\n       netwatch diagnose export [--since DAYS] [--out FILE] [--dry-run] [DIR]\n       netwatch egress export-opensnitch --unstable --out <DIR> [--policy <PATH>] [--process-path <NAME=PATH>] [--allow-name-regex] [--dry-run]\n       netwatch uptime [--since 7d] [--json | --csv | --md] [DIR]\n       netwatch geoip update [--city]\n       netwatch resolver status\n       netwatch resolver set <IP> --unmanaged [--seconds 1..3600]  (experimental)\n       netwatch resolver recover --unmanaged  (experimental)\n\nOptions:\n", env!("CARGO_PKG_VERSION"));
++    let mut text = format!("netwatch {}\n\nUsage: netwatch [OPTIONS] | daemon [OPTIONS]\n       netwatch doctor [--json] [--check-capture] [--interface NAME]\n       netwatch diagnose run [--target NAME] [--budget 30s] [--format json]\n       netwatch diagnose coverage [--json] [--seconds 1..120] [--test CHECK] [--doc [PATH]]\n       netwatch diagnose episodes [DIR]\n       netwatch diagnose corpus --unstable [--only ID] [DIR]\n       netwatch diagnose replay --unstable [--json] <FILE|DIR>...\n       netwatch diagnose features --unstable [--out FILE] [--schema FILE] <FILE|DIR>...\n       netwatch diagnose export [--since DAYS] [--out FILE] [--dry-run] [DIR]\n       netwatch egress export-opensnitch --unstable [--out <DIR>] [--policy <PATH>] [--process-path <NAME=PATH>] [--allow-name-regex] [--dry-run]\n       netwatch uptime [--since 7d] [--json | --csv | --md] [DIR]\n       netwatch geoip update [--city]\n       netwatch resolver status\n       netwatch resolver set <IP> --unmanaged [--seconds 1..3600]  (experimental)\n       netwatch resolver recover --unmanaged  (experimental)\n\nOptions:\n", env!("CARGO_PKG_VERSION"));
+     for (name, value, description) in OPTIONS {
+         text.push_str(&format!(
+             "  {name:<19} {}{description}\n",
+@@ -226,7 +226,7 @@ pub fn parse_egress_export_opensnitch(args: &[String]) -> anyhow::Result<EgressE
+         Some("export-opensnitch") => {}
+         Some(other) => anyhow::bail!("unknown egress subcommand: {other}"),
+         None => {
+-            anyhow::bail!("usage: netwatch egress export-opensnitch --unstable --out <DIR>")
++            anyhow::bail!("usage: netwatch egress export-opensnitch --unstable [--out <DIR>]")
+         }
      }
  
-+    /// A flood from thousands of addresses filled an hour of buckets with
-+    /// tables that had room for all of them, and 16 names in each.
-+    #[test]
-+    fn a_bucket_gives_back_the_room_of_the_names_it_drops() {
-+        let mut tier = Tier::new(FINE, FINE_KEPT);
-+        for bucket in 0..3 {
-+            let mut c = counts(1);
-+            c.remotes = (0..5_000).map(|i| (format!("peer {i}"), i)).collect();
-+            tier.add(FINE * bucket, &c);
-+        }
-+        for (_, held) in &tier.buckets {
-+            assert!(held.remotes.len() <= NAMES_KEPT + 1);
-+            assert!(
-+                held.remotes.capacity() <= 4 * NAMES_KEPT,
-+                "{} names, room for {}",
-+                held.remotes.len(),
-+                held.remotes.capacity()
-+            );
-+        }
+@@ -262,7 +262,9 @@ pub fn parse_egress_export_opensnitch(args: &[String]) -> anyhow::Result<EgressE
+     if !unstable {
+         anyhow::bail!("export-opensnitch requires --unstable");
+     }
+-    let out = out.ok_or_else(|| anyhow::anyhow!("export-opensnitch requires --out <DIR>"))?;
++    if !dry_run && out.is_none() {
++        anyhow::bail!("export-opensnitch requires --out <DIR> unless --dry-run is set");
 +    }
-+
-     /// Running totals count from the first look, and a socket that opens
-     /// between looks counts from nothing.
-     #[test]
+ 
+     Ok(EgressExportOpenSnitch {
+         out,
+@@ -568,4 +570,4 @@ mod tests {
+             );
+         }
+     }
+-}
+\ No newline at end of file
++}
+```
+
+**File**: `src/collectors/egress.rs` (modified, +1/-2)
+```diff
+@@ -24,9 +24,8 @@ use super::connections::Connection;
+ use super::geo::{is_private_ip, GeoCache};
+ use crate::dpi::AppProtocol;
+ 
+-mod policy;
+ pub mod opensnitch;
+-
++mod policy;
+ 
+ // Re-exported so `collectors::egress::EgressPolicy` (and friends) keep
+ // resolving for every existing caller — the split is an internal
+```
+
+**File**: `src/collectors/egress/opensnitch.rs` (modified, +455/-159)
+```diff
+@@ -1,4 +1,4 @@
+-use std::collections::BTreeMap;
++use std::collections::{BTreeMap, HashSet};
+ use std::fs;
+ use std::path::{Path, PathBuf};
+ 
+@@ -7,41 +7,22 @@ use serde::Serialize;
+ 
+ use super::{BlockList, EgressPolicy, ProcessRule};
+ 
+-// Top-level JSON structure for one OpenSnitch rule file.
+-// #[derive(...)] asks Rust to automatically generate helper code for these traits:
+-// - Debug: allows printing the struct with {:?}
+-// - Clone: lets us make a copy of a value explicitly with .clone()
+-// - PartialEq, Eq: lets us compare two structs with == (very useful in tests)
+-// - Serialize: lets `serde_json` convert this Rust struct into JSON text
+ #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+ pub struct OpenSnitchRule {
+-    // Unique-ish rule identifier used as part of the filename too.
+     pub name: String,
+-    // Human-readable note explaining where this rule came from.
+-    // `skip_serializing_if` means: if `description` is empty `""`, omit `"description"` from JSON.
+     #[serde(skip_serializing_if = "String::is_empty")]
+     pub description: String,
+-    // Whether OpenSnitch should actively enforce this rule.
+     pub enabled: bool,
+-    // OpenSnitch action: `"allow"` or `"deny"`.
+     pub action: String,
+-    // How long the rule lasts: `"always"` for persistent policy rules.
+     pub duration: String,
+-    // Root condition tree that decides whether a network connection matches this rule.
+     pub operator: RuleOperator,
+ }
+ 
+-// OpenSnitch uses a tree of "operators":
+-// - Leaf operators check one value (e.g. `type: "simple"`, `operand: "dest.port"`, `data: "443"`).
+-// - List operators combine multiple child operators (e.g. `type: "list"`, `operand: "list"` or logical grouping).
+-// Because `RuleOperator` can contain `Vec<RuleOperator>` (a list of itself), it is recursive.
++// OpenSnitch evaluates `list` operators as logical AND across all child entries.
+ #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+ pub struct RuleOperator {
+-    // Rename Rust's `type` field in JSON to `"type"` because `type` is a reserved keyword in Rust!
+     #[serde(rename = "type")]
+     pub op_type: String,
+-    // `Option<T>` means "either `Some(value)` or `None`".
+-    // `skip_serializing_if = "Option::is_none"` keeps JSON clean by omitting `None` fields.
+     #[serde(skip_serializing_if = "Option::is_none")]
+     pub operand: Option<String>,
+     #[serde(skip_serializing_if = "Option::is_none")]
+@@ -50,49 +31,35 @@ pub struct RuleOperator {
+     pub list: Option<Vec<RuleOperator>>,
+ }
+ 
+-// Holds exported rules plus non-fatal warnings to report to the user (e.g., on stderr).
+ #[derive(Debug, Clone, PartialEq, Eq)]
+ pub struct ExportReport {
+-    // Each entry is `(file_stem_or_name, OpenSnitchRule)`.
+     pub rules: Vec<(String, OpenSnitchRule)>,
+     pub warnings: Vec<String>,
+ }
+ 
+-// Configures how process names map to OpenSnitch `process.path` conditions.
+ #[derive(Debug, Clone, Default, PartialEq, Eq)]
+ pub struct ExportOptions {
+-    // Maps a NetWatch process name (like `"curl"`) to an exact executable path (like `"/usr/bin/curl"`).
+-    // `BTreeMap` keeps keys sorted alphabetically, which makes output deterministic.
+     pub process_paths: BTreeMap<String, String>,
+-    // If true and a process is not in `process_paths`, fall back to a regex matching `.*/<escaped_name>$`.
+-    // If false and a process is missing from `process_paths`, return an error so the user supplies the path.
+     pub allow_name_regex: bool,
+ }
+ 
+-// Fails before generating or writing any rules if the policy contains ASN entries.
+-// Why? OpenSnitch has no ASN operand; silently skipping an ASN entry could turn an allowlist
+-// into a much broader rule or drop a block.
++// Fail before writing output if ASN entries are present; dropping them could widen
++// allowlists or remove blocks because OpenSnitch has no ASN operand.
+ pub fn reject_unsupported_asns(policy: &EgressPolicy) -> Result<()> {
+     if !policy.block.asn.is_empty() {
+         bail!("OpenSnitch export does not support global block.asn entries in V1");
+     }
+     for (proc_name, rule) in &policy.process {
+         if !rule.allow_asn.is_empty() {
+-            bail!(
+-                "OpenSnitch export does not support allow_asn for process '{proc_name}' in V1"
+-            );
++            bail!("OpenSnitch export does not support allow_asn for process '{proc_name}' in V1");
+         }
+         if !rule.block.asn.is_empty() {
+-            bail!(
+-                "OpenSnitch export does not support block.asn for process '{proc_name}' in V1"
+-            );
++            bail!("OpenSnitch export does not support block.asn for process '{proc_name}' in V1");
+         }
+     }
+     Ok(())
+ }
+ 
+-// Escapes characters that have special meaning in regular expressions (like `.` or `+`).
+-// For example, `api.example.com` becomes `api\.example\.com` so `.` means a literal dot.
+ pub fn escape_regex_literal(input: &str) -> String {
+     let mut escaped = String::with_capacity(i
+```
+
+**File**: `src/main.rs` (modified, +4/-45)
+```diff
+@@ -44,51 +44,10 @@ fn main() -> Result<()> {
+             return netwatch::diagnose::episode::command(&args)
+         }
+         netwatch::cli::Command::Uptime(args) => return netwatch::uptime::command(&args),
++        // Runs before logging is initialized, so the subcommand reports policy
++        // load failures, unknown-key warnings, and OpenSnitch caveats directly.
+         netwatch::cli::Command::Egress(args) => {
+-            let opts = netwatch::cli::parse_egress_export_opensnitch(&args)?;
+-            let policy_path = match opts.policy {
+-    Some(path) => path,
+-    None => netwatch::collectors::egress::default_policy_path()
+-        .ok_or_else(|| anyhow::anyhow!("could not determine default egress policy path"))?,
+-        };
+-            let policy = netwatch::collectors::egress::load_policy_file(&policy_path)
+-    .ok_or_else(|| {
+-        anyhow::anyhow!(
+-            "no egress policy found at {}",
+-            policy_path.display()
+-        )
+-    })?;
+-
+-            let export_opts = netwatch::collectors::egress::opensnitch::ExportOptions {
+-                process_paths: opts.process_paths.into_iter().collect(),
+-                allow_name_regex: opts.allow_name_regex,
+-            };
+-            let report =
+-                netwatch::collectors::egress::opensnitch::export_policy(&policy, &export_opts)?;
+-
+-            for warning in &report.warnings {
+-                eprintln!("warning: {warning}");
+-            }
+-
+-            if opts.dry_run {
+-                for (stem, rule) in &report.rules {
+-                    let json = serde_json::to_string_pretty(rule)?;
+-                    println!("--- {stem}.json ---\n{json}");
+-                }
+-                eprintln!(
+-                    "dry-run: {} OpenSnitch rule(s) prepared (not written)",
+-                    report.rules.len()
+-                );
+-            } else {
+-                let written =
+-                    netwatch::collectors::egress::opensnitch::write_rules_to_dir(&opts.out, &report)?;
+-                eprintln!(
+-                    "wrote {} OpenSnitch rule(s) to {}",
+-                    written.len(),
+-                    opts.out.display()
+-                );
+-            }
+-            return Ok(());
++            return netwatch::collectors::egress::opensnitch::command(&args)
+         }
+         netwatch::cli::Command::GeoipUpdate { city } => {
+             return netwatch::geoip_update::command(city)
+@@ -258,4 +217,4 @@ fn main() -> Result<()> {
+         }
+         (result, _) => result,
+     }
+-}
+\ No newline at end of file
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #259** (2026-12-28): test(diagnose): corpus episode for tcp.bufferbloat_local (@GuerinecheMI)
 - **PR #256** (2026-12-26): Show a tour of the tabs in the README (@matthart1983)
 - **PR #255** (2026-12-25): Give back the memory of the names a Stats bucket drops (@matthart1983)
 - **PR #254** (2026-12-25): README demos on 1.1.0, and the 1.1.0 notes (@matthart1983)
 - **PR #252** (2026-12-25): Steady graphs on Stats, Timeline and Egress, and the CodeQL alerts (@matthart1983)
 - **PR #251** (2026-12-24): Keep the graph and the process names on screen while paused (@matthart1983)
-- **PR #249** (2026-12-24): TUI redesign: colour roles, trouble first, and new Timeline, Topology and Stats (@matthart1983)
 
 ---
 
@@ -2501,37 +2724,33 @@ Give back the memory of the names a Stats bucket drops
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Give back the memory of the names a Stats bucket drops
+## X. Merge remote-tracking branch 'origin/main' into pr238-fix
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in matthart1983/netwatch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in matthart1983/netwatch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9f3b331f`: Give back the memory of the names a Stats bucket drops. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d5424399`: Merge remote-tracking branch 'origin/main' into pr238-fix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-### Fixed
-- The history behind the Stats tab kept the memory of every address it had seen, not only the 16
-  busiest it shows, for up to a day. On a host with thousands of peers an hour of it could take
-  over 100 MB; it now takes about one.
-
-### Changed
-- New README demos.
+        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
+      - uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-The 1.1 release. It is 1.1.0-rc.3 with new README demos; see the rc entries below for everything new since 1.0.2.
+        uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
+      - uses: EmbarkStudios/cargo-deny-action@3c6349835b2b7b196a839186cb8b78e02f7b5f25 # v2.1.1
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9f3b331f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d5424399` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

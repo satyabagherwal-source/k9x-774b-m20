@@ -22793,3 +22793,7 @@ Every entry in this ledger must capture:
 | `learn-github-metrolistgroup-metrolist` | `https://github.com/MetrolistGroup/Metrolist` | `e009c9a0` | Multi-dimensional audit evidence | 2026-12-30T05:09:35.900Z |
 | `learn-github-octodns-octodns` | `https://github.com/octodns/octodns` | `5b13e852` | Multi-dimensional audit evidence | 2026-12-30T05:09:38.875Z |
 | `learn-github-helixdb-helix-db` | `https://github.com/HelixDB/helix-db` | `05b26e53` | Multi-dimensional audit evidence | 2026-12-30T05:09:44.103Z |
+| `learn-huggingface-mistralai-timestral-209m` | `https://huggingface.co/mistralai/Timestral-209M` | `hf-mistral` | Multi-dimensional audit evidence | 2026-12-30T05:23:41.737Z |
+| `learn-github-matthart1983-netwatch` | `https://github.com/matthart1983/netwatch` | `a98e62bf` | Multi-dimensional audit evidence | 2026-12-30T05:23:44.195Z |
+| `learn-github-yazinsai-openoats` | `https://github.com/yazinsai/OpenOats` | `1db4eccd` | Multi-dimensional audit evidence | 2026-12-30T05:23:48.937Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `45a9e85d` | Multi-dimensional audit evidence | 2026-12-30T05:23:58.739Z |

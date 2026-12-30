@@ -87,8 +87,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-30T05:09:48.110Z",
-    "lastVerified": "2026-12-30T05:09:48.110Z",
+    "lastChecked": "2026-12-30T05:24:03.007Z",
+    "lastVerified": "2026-12-30T05:24:03.007Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -309,12 +309,12 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-30T04:23:59.771Z",
-    "lastVerified": "2026-12-30T04:23:59.771Z",
+    "lastChecked": "2026-12-30T05:23:56.722Z",
+    "lastVerified": "2026-12-30T05:23:56.722Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "3542069dd5c6e4309a56034922e1d5135da089f32d6baef381eb1ee4ce9edf40",
+    "contentHash": "24abac16768893d729d3d181af69adadd93515f8b0b34adbb747988fe4c52f49",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -485,9 +485,9 @@
   "nolabs-ai-nono": {
     "name": "nono",
     "officialUrl": "https://github.com/nolabs-ai/nono",
-    "lastChecked": "2026-12-29T21:51:35.982Z",
+    "lastChecked": "2026-12-30T05:23:48.279Z",
     "revisionIdentifier": "d51bd46b",
-    "lastVerified": "2026-12-29T21:51:35.982Z"
+    "lastVerified": "2026-12-30T05:23:48.279Z"
   },
   "vectifyai-pageindex": {
     "name": "PageIndex",
@@ -4141,9 +4141,9 @@
   "trailbaseio-trailbase": {
     "name": "trailbase",
     "officialUrl": "https://github.com/trailbaseio/trailbase",
-    "lastChecked": "2026-12-28T19:34:05.259Z",
+    "lastChecked": "2026-12-30T05:23:50.974Z",
     "revisionIdentifier": "ae92e5f9",
-    "lastVerified": "2026-12-28T19:34:05.259Z"
+    "lastVerified": "2026-12-30T05:23:50.974Z"
   },
   "aome510-spotify-player": {
     "name": "spotify-player",
@@ -5597,9 +5597,9 @@
   "checkmarx-kics": {
     "name": "kics",
     "officialUrl": "https://github.com/Checkmarx/kics",
-    "lastChecked": "2026-12-28T22:39:27.148Z",
+    "lastChecked": "2026-12-30T05:23:45.888Z",
     "revisionIdentifier": "535abc54",
-    "lastVerified": "2026-12-28T22:39:27.148Z"
+    "lastVerified": "2026-12-30T05:23:45.888Z"
   },
   "starrocks-starrocks": {
     "name": "StarRocks/starrocks",
@@ -8439,14 +8439,14 @@
     "officialUrl": "https://github.com/matthart1983/netwatch",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T05:22:04.303Z",
-    "lastVerified": "2026-12-28T05:22:04.303Z",
+    "lastChecked": "2026-12-30T05:23:42.101Z",
+    "lastVerified": "2026-12-30T05:23:42.101Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-matthart1983-netwatch",
-    "contentHash": "83ce8ac593afe564c1d6871a0dddfcebade87d1772d11e66736f91c9b01e9d55",
-    "promotedRulesCount": 0,
-    "recentFixesCount": 3,
+    "contentHash": "5cf6dc761f97ea0a4680c66808e94da56692e3e1340e2381fed3baa581381bfd",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -12115,6 +12115,40 @@
     "contentHash": "ff0512b3c348c6798cac79a3cdad08d2c74a86bca7c69605d39d2e847c57489a",
     "promotedRulesCount": 1,
     "recentFixesCount": 16,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-mistralai-timestral-209m": {
+    "name": "mistralai/Timestral-209M",
+    "officialUrl": "https://huggingface.co/mistralai/Timestral-209M",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-30T05:23:40.652Z",
+    "lastVerified": "2026-12-30T05:23:40.652Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-mistralai-timestral-209m",
+    "contentHash": "ecc0221df2cfbd842d3355b6b07f80cd19f492c8cd1aae1f95e425b84f19ea5f",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "yazinsai-openoats": {
+    "name": "yazinsai/OpenOats",
+    "officialUrl": "https://github.com/yazinsai/OpenOats",
+    "sourceType": "github",
+    "technology": "Swift",
+    "lastChecked": "2026-12-30T05:23:46.968Z",
+    "lastVerified": "2026-12-30T05:23:46.968Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-yazinsai-openoats",
+    "contentHash": "46e1de61535f3d45116155e340c8ff89bbcfe3e182f77416f7326cc0f85b9fc0",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

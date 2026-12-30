@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T05:09:52.621Z",
+  "last_updated": "2026-12-30T05:24:08.202Z",
   "total_records": 5027,
   "domains": {
     "A": {
@@ -17074,8 +17074,8 @@
       "title": "Architecture Intelligence: matthart1983/netwatch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-matthart1983-netwatch-architecture-intelligence-matthart1983-netwatch-core-invar.md",
       "repository": "matthart1983/netwatch",
-      "content_hash": "bc43cee083df195211d23a9c1bfb39833cfccec267e710681b284b9a727bdb56",
-      "created_at": "2026-12-28T05:22:06.973Z"
+      "content_hash": "5bc22162b7a6412c332f57863d906a2cdf965705cd5762e71babb0f8558d7705",
+      "created_at": "2026-12-30T05:23:45.011Z"
     },
     "domain_intelligence-quality-verification-intelligence-kgateway-dev-kgateway-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-kgateway-dev-kgateway-core-invariants",
@@ -17143,8 +17143,8 @@
       "title": "Architecture Intelligence: matthart1983-netwatch-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-matthart1983-netwatch-learnings-architecture-intelligence-matthart1983-netwatch-.md",
       "repository": "matthart1983-netwatch-learnings",
-      "content_hash": "3b971baa6e4f5e830f0bd346ad9ceb2ecb33fd6a2de935687447f5270e565505",
-      "created_at": "2026-12-28T05:22:20.566Z"
+      "content_hash": "90e491523eb954dbd5dc5965ef92551b3c1712e87414f549f43afe9dca10146d",
+      "created_at": "2026-12-30T05:24:04.508Z"
     },
     "DOM-D-4E8F92EB": {
       "record_id": "DOM-D-4E8F92EB",
@@ -30719,8 +30719,8 @@
       "title": "Research & Knowledge Intelligence: mistralai/Timestral-209M Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-timestral-209m-research-knowledge-intelligence-mistralai-timestral-.md",
       "repository": "mistralai/Timestral-209M",
-      "content_hash": "b0b1e9ca3a4e1c916f77cb93963cac69fadc3010430618cbb876cca4279b80c0",
-      "created_at": "2026-12-22T02:25:45.598Z"
+      "content_hash": "3920c81aa661a1b275836627a41231a9ef8f894886960f626c34062184de580f",
+      "created_at": "2026-12-30T05:23:42.159Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-mistralai-timestral-209m-learnings-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-mistralai-timestral-209m-learnings-core-invar",
@@ -30728,8 +30728,8 @@
       "title": "Research & Knowledge Intelligence: hf-mistralai-timestral-209m-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-timestral-209m-learnings-research-knowledge-intelligence-hf-mistral.md",
       "repository": "hf-mistralai-timestral-209m-learnings",
-      "content_hash": "12ef7084a31131f6d553485b1054263cb7aacea71dd53290d752574b1314f578",
-      "created_at": "2026-12-22T02:26:03.116Z"
+      "content_hash": "26f7e821ebebb67be02072f1d6671870d3e1ee6e2ec05b23979821f9758c7427",
+      "created_at": "2026-12-30T05:24:05.972Z"
     },
     "domain_intelligence-content-information-intelligence-tursodatabase-turso-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-tursodatabase-turso-core-invariants",
@@ -40315,8 +40315,8 @@
       "title": "Technical Construction Intelligence: yazinsai/OpenOats Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yazinsai-openoats-technical-construction-intelligence-yazinsai-openoats-core-inv.md",
       "repository": "yazinsai/OpenOats",
-      "content_hash": "7110878e4f92b25e8480e7a3cc0e48c8a24cbf1268d0de544e0c959ebe39f793",
-      "created_at": "2026-12-16T05:56:50.461Z"
+      "content_hash": "3fda21357c3a8787a1d6a8fc19fcff74a7b00bfce56a17a6a13ad5c5765c547a",
+      "created_at": "2026-12-30T05:23:49.726Z"
     },
     "domain_intelligence-technical-construction-intelligence-comfy-org-moss-image-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-comfy-org-moss-image-core-invariants",
@@ -40385,8 +40385,8 @@
       "title": "Technical Construction Intelligence: yazinsai-openoats-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yazinsai-openoats-learnings-technical-construction-intelligence-yazinsai-openoat.md",
       "repository": "yazinsai-openoats-learnings",
-      "content_hash": "0ce6538165e7026ceeeea2e3887c7f73049596050a8fd0f4b6077340af0e536c",
-      "created_at": "2026-12-16T05:57:02.002Z"
+      "content_hash": "f11c2486e8be4ada6f810b3cf5c3a4d37f09a933c24a4f8807127a4a6aa3f3bf",
+      "created_at": "2026-12-30T05:24:08.202Z"
     },
     "domain_intelligence-architecture-intelligence-etcd-io-etcd-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-etcd-io-etcd-core-invariants",
@@ -45034,8 +45034,8 @@
       "title": "Design Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-nucleoidai-nucleoid-design-intelligence-nucleoidai-nucleoid-core-invariants.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "d67b6e7a37daa7a570197ea8d8d86e4c8887eba1ad75a65bc1ea3a6b852b2111",
-      "created_at": "2026-12-30T03:14:05.018Z"
+      "content_hash": "85da69a42d729be801f9b5a789f01afb64c717083bdc7213cbf97da07d2cd079",
+      "created_at": "2026-12-30T05:23:59.532Z"
     },
     "domain_intelligence-design-intelligence-nucleoidai-nucleoid-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-nucleoidai-nucleoid-learnings-core-invariants",

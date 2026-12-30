@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "7763bbd0",
+    "sourceVersion": "45a9e85d",
     "license": "Apache-2.0",
-    "contentHash": "3542069dd5c6e4309a56034922e1d5135da089f32d6baef381eb1ee4ce9edf40",
-    "lastHarvestedAt": "2026-12-30T04:24:02.107Z",
+    "contentHash": "24abac16768893d729d3d181af69adadd93515f8b0b34adbb747988fe4c52f49",
+    "lastHarvestedAt": "2026-12-30T05:23:58.739Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -8455,8 +8455,8 @@
     "sourceUrl": "https://huggingface.co/mistralai/Timestral-209M",
     "sourceVersion": "hf-mistralai-timestral-209m",
     "license": "Open-Source",
-    "contentHash": "6ac17882b0715df6003eef7a9b35290762e1af0fd78cd2f6e7bd6df6f9b24f37",
-    "lastHarvestedAt": "2026-12-22T02:25:45.230Z",
+    "contentHash": "ecc0221df2cfbd842d3355b6b07f80cd19f492c8cd1aae1f95e425b84f19ea5f",
+    "lastHarvestedAt": "2026-12-30T05:23:41.737Z",
     "learningId": "learn-huggingface-mistralai-timestral-209m"
   },
   "software-mansion-react-native-screens": {
@@ -11913,10 +11913,10 @@
     "repository": "matthart1983/netwatch",
     "platform": "github",
     "sourceUrl": "https://github.com/matthart1983/netwatch",
-    "sourceVersion": "620828c0",
+    "sourceVersion": "a98e62bf",
     "license": "MIT",
-    "contentHash": "83ce8ac593afe564c1d6871a0dddfcebade87d1772d11e66736f91c9b01e9d55",
-    "lastHarvestedAt": "2026-12-28T05:22:05.707Z",
+    "contentHash": "5cf6dc761f97ea0a4680c66808e94da56692e3e1340e2381fed3baa581381bfd",
+    "lastHarvestedAt": "2026-12-30T05:23:44.195Z",
     "learningId": "learn-github-matthart1983-netwatch"
   },
   "hf-prunaai-p-h3-image-comfy": {
@@ -12723,10 +12723,10 @@
     "repository": "yazinsai/OpenOats",
     "platform": "github",
     "sourceUrl": "https://github.com/yazinsai/OpenOats",
-    "sourceVersion": "769130e2",
+    "sourceVersion": "1db4eccd",
     "license": "MIT",
-    "contentHash": "02a4bc407b072798e1318004e6d62e9541905c9a814890fcb272b1c497105923",
-    "lastHarvestedAt": "2026-12-16T05:56:49.808Z",
+    "contentHash": "46e1de61535f3d45116155e340c8ff89bbcfe3e182f77416f7326cc0f85b9fc0",
+    "lastHarvestedAt": "2026-12-30T05:23:48.937Z",
     "learningId": "learn-github-yazinsai-openoats"
   },
   "mdiri-ai-soduwork": {

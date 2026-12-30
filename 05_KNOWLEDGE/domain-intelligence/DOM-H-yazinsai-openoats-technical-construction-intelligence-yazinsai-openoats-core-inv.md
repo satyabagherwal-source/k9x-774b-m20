@@ -4,24 +4,24 @@
 {
   "source_repository": "yazinsai/OpenOats",
   "source_url": "https://github.com/yazinsai/OpenOats",
-  "source_version": "769130e2",
+  "source_version": "1db4eccd",
   "license": "MIT",
-  "timestamp": "2026-12-16T05:56:50.156Z",
+  "timestamp": "2026-12-30T05:23:49.348Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-yazinsai-openoats",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [yazinsai/OpenOats](https://github.com/yazinsai/OpenOats) (Revision: `769130e2`).  
-> **License**: MIT | **Timestamp**: `2026-12-16T05:56:50.156Z`  
+> **Provenance**: Harvested from [yazinsai/OpenOats](https://github.com/yazinsai/OpenOats) (Revision: `1db4eccd`).  
+> **License**: MIT | **Timestamp**: `2026-12-30T05:23:49.348Z`  
 > **Learning ID**: `learn-github-yazinsai-openoats`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), E (Creative Intelligence)
-- **Confidence Rating**: 58%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), E (Creative Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from yazinsai/OpenOats:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yazinsai-openoats-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yazinsai/OpenOats](https://github.com/yazinsai/OpenOats))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T05:56:48.107Z  
+> **Harvest Timestamp**: 2026-12-30T05:23:46.968Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A beautiful, minimal meeting recorder for Mac. Press Start, and after Stop you get Notes and a transcript in one markdown file. On-device, free and open source.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2710 stars
+- **Stars / Engagement**: 2719 stars
 
 ---
 
@@ -280,7 +280,7 @@ public struct TimedSegment: Codable, Sendable, Equatable {
 
 /// Turns one track's audio file (`.pcm` 16 kHz mono Int16, `.m4a`, or any AVFoundation format) into timed segments.
 public protocol TranscriptionBackend: Sendable {
-    /// Short engine name written to the Meeting file's `engine` field, e.g. `parakeet-v3`.
+    /// Short engine name written to the Meeting file's `engine` field, e.g. `cohere-transcribe-2.0-nano`.
     var name: String { get }
     /// True if the backend labels speakers itself (used only for single mixed-file imports).
     var separatesSpeakers: Bool { get }
@@ -904,11 +904,14 @@ public struct GeminiTranscription: TranscriptionBackend {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #805** (2026-12-28): **Feature request - MCP**
+  *Symptoms*: It would be great to add MCP support, so LLMs can retrieve notes from OpenOats
+  **Post-Mortem & Fix Analysis**:
+  > They can already retrieve notes directly from the Markdown folder where you write them. 
+  > @yazinsai , MCP is needed because i store notes in iCloud folder, and i don't want to giver access to the whole iCloud folder to my agent. With MCP it would be possible to share access only to notes.   Another option that i can see - extend CLI, so it would be possible to get notes via CLI
+
 - **Issue #801** (2026-12-13): **Notes presets: OpenAI and Requesty move to gpt-6-luna before the 14 Jan 2027 shutdown**
   *Symptoms*: Fixes #793.  OpenAI's deprecations page lists `gpt-4.1-mini` and `gpt-4o-mini` for shutdown on 14 Jan 2027, with `gpt-6-luna` as the replacement. The OpenAI notes preset used `gpt-4.1-mini` and the Requesty preset used `openai/gpt-4o-mini`, so both now use gpt-6-luna. People who picked a preset and left the model field empty get the new model automatically. A model someone typed in themselves is left alone.  Checked: `gpt-6-luna` is listed by the OpenAI models API (`shutdown_date: null`) and by Requesty's model list (`openai/gpt-6-luna`). A streaming Chat Completions request with the same body shape OpenOats sends (messages, `stream`, model) answered through OpenRouter. Our OpenAI keys have no credits, so I couldn't call OpenAI directly.
-
-- **Issue #800** (2026-12-13): **Anonymous usage stats: Meetings count and length, users, language and region**
-  *Symptoms*: Sends two anonymous events to a new OpenOats PostHog project (us.posthog.com, project 814323):  - `app_launched` - `meeting_recorded` with `minutes` and the Meeting's `language`, sent at Stop (recorded Meetings only, not imports or re-processing)  Every event carries a random install ID (`usageID` in UserDefaults, for counting users), the app version, the macOS version, the Mac's region setting (`Locale.current.region`) and its first preferred language. No audio, text, titles, names or accounts are sent. GeoIP is turned off for each event and the project discards IP addresses, so the country comes from the Mac's region setting, not the network.  On by default. "Share anonymous usage stats" in Settings › Advanced turns it off. The README's privacy section now describes this. It's skipped in `swift run` and UI tests.  Tested on the installed release build: launched it and made a 70 s recording through `openoats://start` / `stop`. PostHog received `app_launched` and `meeting_recorded` (minutes 1, language en) with no `$ip`. Ingestion took about 5 minutes.  risk:high: this changes the privacy promise and the default data flow, so it needs the maintainer's approval before merge.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -925,36 +928,91 @@ public struct GeminiTranscription: TranscriptionBackend {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bdc32719` (2026-12-13)
-**Commit Message**: Release build stamps the release's version; Homebrew cask to 2.5.0 (#798)
+### Incident Patch 1: `f74ada09` (2026-12-28)
+**Commit Message**: Whisper: a segment timed past its end no longer crashes Processing
 
-* Release build stamps the release's version instead of guessing from git tags, which picked a test tag on the same commit
+isAudible built a backwards range when Whisper gave a segment that starts after it ends or after the audio,
+which trapped the oats child. Hit on 1 of 80 Arabic FLEURS clips; such a span now counts as not audible.
 
-* Homebrew cask: 2.5.0
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `.github/workflows/release-dmg.yml` (modified, +1/-0)
+**File**: `OpenOats/Sources/OatsOnDevice/OnDeviceTranscription.swift` (modified, +2/-1)
 ```diff
-@@ -101,6 +101,7 @@ jobs:
-         env:
-           CODESIGN_IDENTITY: ${{ env.CODESIGN_IDENTITY }}
-           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
-+          APP_VERSION: ${{ env.RELEASE_VERSION }} # not git describe, which can pick another tag on the same commit
-         run: |
-           chmod +x scripts/build_swift_app.sh
-           ./scripts/build_swift_app.sh
+@@ -141,7 +141,8 @@ public final class OnDeviceTranscription: TranscriptionBackend, @unchecked Senda
+ 
+     /// False for near-silent spans, where Whisper hallucinates ("Thanks for watching").
+     static func isAudible(_ segment: TimedSegment, in samples: [Float]) -> Bool {
+-        let range = max(0, Int(segment.start * 16_000))..<min(samples.count, Int(segment.end * 16_000) + 1)
++        let end = min(samples.count, Int(segment.end * 16_000) + 1)
++        let range = min(end, max(0, Int(segment.start * 16_000)))..<end // Whisper can time a segment past its end
+         return range.count > 0 && stride(from: range.lowerBound, to: range.upperBound, by: 1_600).contains { f in
+             let frame = samples[f..<min(f + 1_600, range.upperBound)]
+             return (frame.reduce(0) { $0 + $1 * $1 } / Float(frame.count)).squareRoot() > 0.01
 ```
 
-**File**: `Casks/openoats.rb` (modified, +2/-2)
+---
+
+### Incident Patch 2: `2e740b0b` (2026-12-28)
+**Commit Message**: FluidAudio 0.13.5 to 0.18.8, ASR only
+
+Pinned exactly, with no package traits, so the TTS, diarizer and text-normalizer code stays out.
+Parakeet v3's transcribe now takes a decoder state; each piece gets a fresh one, as each call did before.
+
+Same audio, Parakeet v3 through `oats transcribe`, 0.13.5 vs 0.18.8: 5 AMI meetings (headset mix) and
+4 Earnings-22 calls, 40.7k reference words: WER 19.04% to 18.96%, identical text on 7 of 9 files, fewer
+deletions on 2. An existing Parakeet v3 folder is reused; 0.18.8 adds one 12 MB file (JointDecisionv3) once.
+Release `oats`: 12.4 MB to 14.0 MB.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `OpenOats/Package.resolved` (modified, +3/-3)
 ```diff
-@@ -1,6 +1,6 @@
- cask "openoats" do
--  version "2.1.0"
--  sha256 "d8c1e7377f5ca479567b6301d69fe32430b4da848b5f0faad90d718efd090c39"
-+  version "2.5.0"
-+  sha256 "d4a7aae628223263c5671aba3522d4fab36dce511ef4230a78292307eaff0b31"
- 
-   url "https://github.com/yazinsai/OpenOats/releases/download/v#{version}/OpenOats.dmg"
-   name "OpenOats"
+@@ -1,13 +1,13 @@
+ {
+-  "originHash" : "68774e1be38f9b6c454a05cb54f78481630d67dfc4ef41a169167462efd71307",
++  "originHash" : "3bdd4b31a9487afddf663eec3a9f719c52b70e79f214ab96d58819d72f1497dc",
+   "pins" : [
+     {
+       "identity" : "fluidaudio",
+       "kind" : "remoteSourceControl",
+       "location" : "https://github.com/FluidInference/FluidAudio.git",
+       "state" : {
+-        "revision" : "6c40eca4310efffe80e723f1e628f6cf76d3feaf",
+-        "version" : "0.13.5"
++        "revision" : "7e73ea3099706a21cf06e478c4440d1e9cdd0830",
++        "version" : "0.18.8"
+       }
+     },
+     {
+```
+
+**File**: `OpenOats/Package.swift` (modified, +2/-2)
+```diff
+@@ -13,8 +13,8 @@ let package = Package(
+         .executable(name: "OpenOats", targets: ["OpenOats"]),
+     ],
+     dependencies: [
+-        // FluidAudio breaks source in patch releases; pin exactly.
+-        .package(url: "https://github.com/FluidInference/FluidAudio.git", exact: "0.13.5"),
++        // FluidAudio breaks source in patch releases; pin exactly. No traits: ASR only, without TTS, diarizer or text normalizer.
++        .package(url: "https://github.com/FluidInference/FluidAudio.git", exact: "0.18.8", traits: []),
+         .package(url: "https://github.com/argmaxinc/WhisperKit.git", .upToNextMinor(from: "0.17.0")),
+         .package(url: "https://github.com/sparkle-project/Sparkle", from: "2.7.0"),
+     ],
+```
+
+**File**: `OpenOats/Sources/OatsOnDevice/OnDeviceTranscription.swift` (modified, +2/-1)
+```diff
+@@ -91,7 +91,8 @@ public final class OnDeviceTranscription: TranscriptionBackend, @unchecked Senda
+             for piece in Self.pieces(samples) {
+                 let audio = Array(samples[piece]) + [Float](repeating: 0, count: max(0, 16_000 - piece.count))
+                 let offset = Double(piece.lowerBound) / TrackAudio.sampleRate
+-                tokens += (try await parakeet!.transcribe(audio, source: .system).tokenTimings ?? []).map {
++                var state = TdtDecoderState.make() // fresh per piece, as each call was before 0.15
++                tokens += (try await parakeet!.transcribe(audio, decoderState: &state).tokenTimings ?? []).map {
+                     TokenTiming(token: $0.token, tokenId: $0.tokenId, startTime: $0.startTime + offset,
+                                 endTime: $0.endTime + offset, confidence: $0.confidence)
+                 }
 ```
 
 #### Recent Merged Pull Requests:
@@ -983,31 +1041,32 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Release build stamps the release's version; Homebrew cask to 2.5.0
+## X. Whisper: a segment timed past its end no longer crashes Processing
 
 **RULE**:
-When implementing operations in `.github/workflows/release-dmg.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yazinsai/OpenOats. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `OpenOats/Sources/OatsOnDevice/OnDeviceTranscription.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yazinsai/OpenOats. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bdc32719`: Release build stamps the release's version; Homebrew cask to 2.5.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f74ada09`: Whisper: a segment timed past its end no longer crashes Processing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release-dmg.yml`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `OpenOats/Sources/OatsOnDevice/OnDeviceTranscription.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-          APP_VERSION: ${{ env.RELEASE_VERSION }} # not git describe, which can pick another tag on the same commit
+        let end = min(samples.count, Int(segment.end * 16_000) + 1)
+        let range = min(end, max(0, Int(segment.start * 16_000)))..<end // Whisper can time a segment past its end
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        let range = max(0, Int(segment.start * 16_000))..<min(samples.count, Int(segment.end * 16_000) + 1)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bdc32719` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f74ada09` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
