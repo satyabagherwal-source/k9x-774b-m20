@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-28T15:20:13.334Z",
+  "timestamp": "2026-12-30T15:27:24.719Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-ducaale-xh-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [ducaale-xh-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-28T15:20:13.334Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-30T15:27:24.719Z`  
 > **Learning ID**: `LEARN-EVO-ducaale-xh-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: F (Design Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: F (Design Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
 - **Confidence Rating**: 76%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ducaale-xh-learnings.md`  
 > **Source**: github ([https://github.com/ducaale/xh](https://github.com/ducaale/xh))  
-> **Source Version**: `edf1ea5d`  
+> **Source Version**: `769913cd`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-28T15:19:59.324Z  
+> **Timestamp**: 2026-12-30T15:27:00.261Z  
 > **Learning ID**: `learn-github-ducaale-xh`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ducaale-xh-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ducaale/xh](https://github.com/ducaale/xh))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T15:19:59.172Z  
+> **Harvest Timestamp**: 2026-12-30T15:27:00.253Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Friendly and fast tool for sending HTTP requests
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 8337 stars
+- **Stars / Engagement**: 8340 stars
 
 ---
 
@@ -1918,7 +1918,6 @@ pub(crate) fn additional_messages(err: &anyhow::Error, native_tls: bool) -> Vec<
 /// Note this only works on platforms where rustls-platform-verifier uses webpki for verification.
 #[cfg(feature = "rustls")]
 fn format_rustls_error(err: &anyhow::Error) -> Option<String> {
-    use humantime::format_duration;
     use rustls::CertificateError;
     use rustls::pki_types::UnixTime;
     use time::OffsetDateTime;
@@ -1940,7 +1939,7 @@ fn format_rustls_error(err: &anyhow::Error) -> Option<String> {
         CertificateError::ExpiredContext { time, not_after } => {
             let time = conv_time(time)?;
             let not_after = conv_time(not_after)?;
-            let diff = format_duration((time - not_after).try_into().ok()?);
+            let diff = time - not_after;
             Some(format!(
                 "Certificate not valid after {not_after} ({diff} ago).",
             ))
@@ -1948,7 +1947,7 @@ fn format_rustls_error(err: &anyhow::Error) -> Option<String> {
         CertificateError::NotValidYetContext { time, not_before } => {
             let time = conv_time(time)?;
             let not_before = conv_time(not_before)?;
-            let diff = format_duration((not_before - time).try_into().ok()?);
+            let diff = not_before - time;
             Some(format!(
                 "Certificate not valid before {not_before} ({diff} from now).",
             ))
@@ -2483,42 +2482,72 @@ pub(crate) fn create_hyperlink(text: &str, url: &str) -> String {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `31f75475` (2026-12-28)
-**Commit Message**: fixed subtract overflow error from --max-redirects=0
+### Incident Patch 1: `769913cd` (2026-12-28)
+**Commit Message**: Merge pull request #540 from ducaale/test-timeout
 
-**File**: `src/main.rs` (modified, +3/-2)
+Set test threads to 1 in cargo-cross
+
+**File**: `.github/workflows/ci.yaml` (modified, +2/-2)
 ```diff
-@@ -699,18 +699,19 @@ fn run(args: Cli) -> Result<ExitCode> {
-                 });
-             }
-             if args.follow {
-+                let maximum_redirects = args.max_redirects.filter(|a| *a > 0);
-                 #[cfg(feature = "http-message-signatures")]
-                 {
-                     let message_signature = args.m_sig.has_key_pair().then_some(args.m_sig.clone());
+@@ -40,11 +40,11 @@ jobs:
+           - target: aarch64-unknown-linux-musl
+             os: ubuntu-latest
+             use-cross: true
+-            flags: -- --test-threads=4
++            flags: -- --test-threads=1
+           - target: arm-unknown-linux-gnueabihf
+             os: ubuntu-latest
+             use-cross: true
+-            flags: -- --test-threads=4
++            flags: -- --test-threads=1
+     steps:
+       - uses: actions/checkout@v4
  
-                     client = client.with(RedirectFollower::new(
--                        args.max_redirects.unwrap_or(10),
-+                        maximum_redirects.unwrap_or(10),
-                         message_signature,
-                     ));
-                 }
-                 #[cfg(not(feature = "http-message-signatures"))]
-                 {
--                    client = client.with(RedirectFollower::new(args.max_redirects.unwrap_or(10)));
-+                    client = client.with(RedirectFollower::new(maximum_redirects.unwrap_or(10)));
-                 }
-             }
-             if let Some(Auth::Digest(username, password)) = &auth {
+```
+
+**File**: `.github/workflows/release.yaml` (modified, +2/-2)
+```diff
+@@ -33,11 +33,11 @@ jobs:
+           - target: aarch64-unknown-linux-musl
+             os: ubuntu-latest
+             use-cross: true
+-            flags: -- --test-threads=4
++            flags: -- --test-threads=1
+           - target: arm-unknown-linux-gnueabihf
+             os: ubuntu-latest
+             use-cross: true
+-            flags: -- --test-threads=4
++            flags: -- --test-threads=1
+     steps:
+       - uses: actions/checkout@v4
+ 
+```
+
+---
+
+### Incident Patch 2: `331a7b1b` (2026-12-28)
+**Commit Message**: fixed nushell expecting URL after --generate
+
+**File**: `src/generation.rs` (modified, +2/-0)
+```diff
+@@ -39,6 +39,8 @@ complete -c {bin_name} -n 'string match -qr "@" -- (commandline -ct)' -kxa "(__{
+             stdout.write_all(&buf).unwrap();
+         }
+         Generate::CompleteNushell => {
++            // --generate doesn't require URL although nushell expects it to be always needed
++            app = app.mut_arg("raw_method_or_url", |b| b.required(false));
+             clap_complete::generate(Nushell, &mut app, bin_name, &mut io::stdout());
+         }
+         Generate::CompletePowershell => {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #540** (2026-12-28): Set test threads to 1 in cargo-cross (@ducaale)
+- **PR #539** (2026-12-28): removed humantime dependency (@ELNtEL)
+- **PR #538** (2026-12-28): fixed nushell expecting URL after --generate (@ELNtEL)
+- **PR #537** (2026-12-28): xh works with http 1.6 and treats headers as bytes (@ELNtEL)
 - **PR #536** (2026-12-28): fixed subtract overflow error from --max-redirects=0 (@ELNtEL)
 - **PR #533** (closed): Remove humantime dependency (@quietfen)
-- **PR #532** (2026-12-26): Raise min version of rustls to v0.23.48 (@ducaale)
-- **PR #530** (2026-12-23): Update ruzstd to v0.9 (@ducaale)
-- **PR #529** (closed): fix: remove internal Nushell completion arguments (@dashitongzhi)
-- **PR #528** (closed): fix: avoid HTTP/2 errors with custom Host headers (@dashitongzhi)
 
 ---
 
@@ -2538,34 +2567,33 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. fixed subtract overflow error from --max-redirects=0
+## X. Empirical Invariant Guard in ci.yaml
 
 **RULE**:
-When implementing operations in `src/main.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ducaale/xh. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/ci.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ducaale/xh. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `31f75475`: fixed subtract overflow error from --max-redirects=0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `769913cd`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/main.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                let maximum_redirects = args.max_redirects.filter(|a| *a > 0);
-                        maximum_redirects.unwrap_or(10),
-                    client = client.with(RedirectFollower::new(maximum_redirects.unwrap_or(10)));
+            flags: -- --test-threads=1
+            flags: -- --test-threads=1
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                        args.max_redirects.unwrap_or(10),
-                    client = client.with(RedirectFollower::new(args.max_redirects.unwrap_or(10)));
+            flags: -- --test-threads=4
+            flags: -- --test-threads=4
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `31f75475` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `769913cd` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

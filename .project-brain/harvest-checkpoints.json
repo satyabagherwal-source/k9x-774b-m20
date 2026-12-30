@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-30T15:08:15.279Z",
+  "last_updated": "2026-12-30T15:27:16.528Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3711,14 +3711,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ducaale-xh",
-      "content_hash": "9c9f4dfc40dde6137bf5e2ad19946b0b23e5f383c25d5f090abe6088f7cd4e43",
-      "verified_at": "2026-12-28T15:20:01.185Z",
+      "content_hash": "40f40b856f81fdf326651248531b973a6e47e2e0165b38f6d32fa05d94f0b171",
+      "verified_at": "2026-12-30T15:27:03.023Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T15:20:01.185Z"
+      "last_updated": "2026-12-30T15:27:03.023Z"
     },
     "NervJS/taro": {
       "repository": "NervJS/taro",
@@ -8181,14 +8181,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-greptimeteam-greptimedb",
-      "content_hash": "573c857a62d073f690eb0ad9e518418c03380e143ba6d5fe4473298917a94dcb",
-      "verified_at": "2026-12-29T02:58:28.971Z",
+      "content_hash": "316e1c4a542b02d06345af4ff4f16c734264c8c0f3b26f5737de2fc39f72a8ec",
+      "verified_at": "2026-12-30T15:27:16.527Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T02:58:28.971Z"
+      "last_updated": "2026-12-30T15:27:16.527Z"
     },
     "heroui-inc/heroui-native": {
       "repository": "heroui-inc/heroui-native",
@@ -15501,14 +15501,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-appwrite-appwrite",
-      "content_hash": "804f93525bb127198aac1bc4e3ae0d8cce7c3e1671136a9f329c6d2bc6839928",
-      "verified_at": "2026-12-26T08:46:13.201Z",
+      "content_hash": "7995ae119cb13e9c40ff0fb53beaf9b612fca6d3f6cfcff50fd18f152fa9687f",
+      "verified_at": "2026-12-30T15:27:08.273Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T08:46:13.201Z"
+      "last_updated": "2026-12-30T15:27:08.273Z"
     },
     "expo/expo": {
       "repository": "expo/expo",
@@ -16971,14 +16971,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ccore-qwen3-5-4b-3d-coder",
-      "content_hash": "0acd6b7e8a0830df155fbd41710e8b4cd6fee136e04f5afdc19017dd562eec85",
-      "verified_at": "2026-12-22T09:59:01.125Z",
+      "content_hash": "99f87cecbdf94e06284c3ff74e2cf6153a0d7321bf50c499b2c00795a6233920",
+      "verified_at": "2026-12-30T15:27:00.628Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T09:59:01.125Z"
+      "last_updated": "2026-12-30T15:27:00.628Z"
     },
     "AgileRL/AgileRL": {
       "repository": "AgileRL/AgileRL",

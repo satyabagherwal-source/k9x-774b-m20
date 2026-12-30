@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T15:08:24.740Z",
+  "last_updated": "2026-12-30T15:27:30.804Z",
   "total_records": 5053,
   "domains": {
     "A": {
@@ -20040,8 +20040,8 @@
       "title": "Architecture Intelligence: GreptimeTeam/greptimedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-greptimeteam-greptimedb-architecture-intelligence-greptimeteam-greptimedb-core-i.md",
       "repository": "GreptimeTeam/greptimedb",
-      "content_hash": "d519c1b13777b9ab262e70a4346e08f6e8b55dfeb8edcd43619f281404e0e3cf",
-      "created_at": "2026-12-29T02:58:29.852Z"
+      "content_hash": "84a8672d83be63e24005314f8242407591ed2301f6d128ce8070c3d2ce2ee8d5",
+      "created_at": "2026-12-30T15:27:17.604Z"
     },
     "domain_intelligence-content-information-intelligence-apache-arrow-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-apache-arrow-learnings-core-invariants",
@@ -31640,8 +31640,8 @@
       "title": "Research & Knowledge Intelligence: ccore/Qwen3.5-4B-3D-Coder Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ccore-qwen3-5-4b-3d-coder-research-knowledge-intelligence-ccore-qwen3-5-4b-3d.md",
       "repository": "ccore/Qwen3.5-4B-3D-Coder",
-      "content_hash": "f1d34773c681d42cf68fc691db8268df253a6bc8f50a7b9550651662f1e29a37",
-      "created_at": "2026-12-22T09:59:01.627Z"
+      "content_hash": "d5d75e6e18c1a1ee57ff4c7577ea34008b40ba71db647b90d4b6b0166134943f",
+      "created_at": "2026-12-30T15:27:01.270Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ccore-qwen3-5-4b-3d-coder-learnings-core-inva": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-ccore-qwen3-5-4b-3d-coder-learnings-core-inva",
@@ -31649,8 +31649,8 @@
       "title": "Research & Knowledge Intelligence: hf-ccore-qwen3.5-4b-3d-coder-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ccore-qwen3-5-4b-3d-coder-learnings-research-knowledge-intelligence-hf-ccore-.md",
       "repository": "hf-ccore-qwen3.5-4b-3d-coder-learnings",
-      "content_hash": "a854a635fe78fc5abc9ed80d218c7a356cb96062aca5bf16a2a1a7d7f5401d5d",
-      "created_at": "2026-12-22T09:59:05.500Z"
+      "content_hash": "15cc79337dcbf901e15fe55060647632049b113b3f418488b34de01cd76be56f",
+      "created_at": "2026-12-30T15:27:27.041Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-1-7b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-1-7b-core-invariants",
@@ -33778,8 +33778,8 @@
       "title": "Technical Construction Intelligence: appwrite/appwrite Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-appwrite-appwrite-technical-construction-intelligence-appwrite-appwrite-core-inv.md",
       "repository": "appwrite/appwrite",
-      "content_hash": "866023b7532de1624e799af43f85f3e40bf6f68661917cf934dce61095ed9fb5",
-      "created_at": "2026-12-26T08:46:15.231Z"
+      "content_hash": "dc713d28d739fe22c21af687685adf7df4f7182b9c9dbd57512928edc3301baf",
+      "created_at": "2026-12-30T15:27:09.382Z"
     },
     "domain_intelligence-architecture-intelligence-kubernetes-sigs-aws-load-balancer-controller-core-inva": {
       "record_id": "domain_intelligence-architecture-intelligence-kubernetes-sigs-aws-load-balancer-controller-core-inva",
@@ -33882,8 +33882,8 @@
       "title": "Technical Construction Intelligence: appwrite-appwrite-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-appwrite-appwrite-learnings-technical-construction-intelligence-appwrite-appwrit.md",
       "repository": "appwrite-appwrite-learnings",
-      "content_hash": "c33f26e0bf2b117c0a4b9e238d6aa5c5ff5c7348b686ae15e271af7f3a4a415d",
-      "created_at": "2026-12-26T08:52:32.512Z"
+      "content_hash": "8ea72198f71adfcd01cbab1af5425de623a438aea5d74c7fd5bfd37d2a35ff0a",
+      "created_at": "2026-12-30T15:27:30.804Z"
     },
     "domain_intelligence-architecture-intelligence-kubernetes-sigs-aws-load-balancer-controller-learnings": {
       "record_id": "domain_intelligence-architecture-intelligence-kubernetes-sigs-aws-load-balancer-controller-learnings",
@@ -61638,8 +61638,8 @@
       "title": "Technical Construction Intelligence: ducaale/xh Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ducaale-xh-technical-construction-intelligence-ducaale-xh-core-invariants.md",
       "repository": "ducaale/xh",
-      "content_hash": "e0dda55c3c14383a6c16dd87485813b24e27849c5d48429d383c3d6f4ac0e685",
-      "created_at": "2026-12-28T15:20:01.932Z"
+      "content_hash": "e388d3b5c972380de0575fc82514751d15e6e601a6e49fa565253e11d7e010bc",
+      "created_at": "2026-12-30T15:27:04.131Z"
     },
     "domain_intelligence-technical-construction-intelligence-ducaale-xh-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-ducaale-xh-learnings-core-invariants",
@@ -61647,8 +61647,8 @@
       "title": "Technical Construction Intelligence: ducaale-xh-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ducaale-xh-learnings-technical-construction-intelligence-ducaale-xh-learnings-co.md",
       "repository": "ducaale-xh-learnings",
-      "content_hash": "39b66b445f3ac2651e0a563b6ded3dc4afad0ff18441c2b93529be0b4cca1632",
-      "created_at": "2026-12-28T15:20:13.882Z"
+      "content_hash": "af0870d6f0f5ee098be931e47247c8ea1268a1c913f54aaeb472dfd334aeabc7",
+      "created_at": "2026-12-30T15:27:25.461Z"
     },
     "DOM-H-8FC914EE": {
       "record_id": "DOM-H-8FC914EE",

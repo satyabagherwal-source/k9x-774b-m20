@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T15:08:15.276Z",
-  "total_cycles_completed": 21429,
-  "total_learnings_persisted": 21429,
-  "total_rules_promoted": 17987,
+  "last_updated": "2026-12-30T15:27:16.523Z",
+  "total_cycles_completed": 21433,
+  "total_learnings_persisted": 21433,
+  "total_rules_promoted": 17990,
   "history": [
-    {
-      "timestamp": "2026-12-29T19:54:48.098Z",
-      "repository": "oceanbase/oceanbase",
-      "learningId": "learn-github-oceanbase-oceanbase",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-29T19:54:50.114Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-29T20:07:35.820Z",
-      "repository": "TanStack/router",
-      "learningId": "learn-github-tanstack-router",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-29T20:25:19.003Z",
-      "repository": "openbmb/MiniCPM-o-5_5",
-      "learningId": "learn-huggingface-openbmb-minicpm-o-5_5",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-29T20:25:27.782Z",
       "repository": "TanStack/query",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-30T15:08:15.276Z",
       "repository": "yugabyte/yugabyte-db",
       "learningId": "learn-github-yugabyte-yugabyte-db",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T15:27:00.623Z",
+      "repository": "ccore/Qwen3.5-4B-3D-Coder",
+      "learningId": "learn-huggingface-ccore-qwen3-5-4b-3d-coder",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T15:27:03.018Z",
+      "repository": "ducaale/xh",
+      "learningId": "learn-github-ducaale-xh",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T15:27:08.269Z",
+      "repository": "appwrite/appwrite",
+      "learningId": "learn-github-appwrite-appwrite",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T15:27:16.523Z",
+      "repository": "GreptimeTeam/greptimedb",
+      "learningId": "learn-github-greptimeteam-greptimedb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

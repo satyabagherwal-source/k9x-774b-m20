@@ -22892,3 +22892,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-baidu-unlimited-ocr-2` | `https://huggingface.co/baidu/Unlimited-OCR-2` | `hf-baidu-u` | Multi-dimensional audit evidence | 2026-12-30T15:07:57.072Z |
 | `learn-github-max-sixty-worktrunk` | `https://github.com/max-sixty/worktrunk` | `14f42f3f` | Multi-dimensional audit evidence | 2026-12-30T15:08:00.521Z |
 | `learn-github-yugabyte-yugabyte-db` | `https://github.com/yugabyte/yugabyte-db` | `252eec47` | Multi-dimensional audit evidence | 2026-12-30T15:08:15.269Z |
+| `learn-huggingface-ccore-qwen3-5-4b-3d-coder` | `https://huggingface.co/ccore/Qwen3.5-4B-3D-Coder` | `hf-ccore-q` | Multi-dimensional audit evidence | 2026-12-30T15:27:00.614Z |
+| `learn-github-ducaale-xh` | `https://github.com/ducaale/xh` | `769913cd` | Multi-dimensional audit evidence | 2026-12-30T15:27:03.008Z |
+| `learn-github-appwrite-appwrite` | `https://github.com/appwrite/appwrite` | `7e7c81f0` | Multi-dimensional audit evidence | 2026-12-30T15:27:08.260Z |
+| `learn-github-greptimeteam-greptimedb` | `https://github.com/GreptimeTeam/greptimedb` | `bd64fcd2` | Multi-dimensional audit evidence | 2026-12-30T15:27:16.513Z |

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-23T17:09:23.047Z",
+  "timestamp": "2026-12-30T15:27:30.073Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-appwrite-appwrite-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [appwrite-appwrite-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-23T17:09:23.047Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-30T15:27:30.073Z`  
 > **Learning ID**: `LEARN-EVO-appwrite-appwrite-learnings`
 
 
@@ -26,10 +26,10 @@ PROVENANCE_END -->
 ## 2. Operational Capabilities
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/appwrite-appwrite-learnings.md`  
 > **Source**: github ([https://github.com/appwrite/appwrite](https://github.com/appwrite/appwrite))  
-> **Source Version**: `300e8c5d`  
+> **Source Version**: `7e7c81f0`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T17:09:06.976Z  
+> **Timestamp**: 2026-12-30T15:27:06.579Z  
 > **Learning ID**: `learn-github-appwrite-appwrite`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -43,7 +43,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/appwrite-appwrite-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/appwrite/appwrite](https://github.com/appwrite/appwrite))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T17:09:06.971Z  
+> **Harvest Timestamp**: 2026-12-30T15:27:06.571Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -53,7 +53,7 @@ PROVENANCE_END -->
 - **Description**: The open-source cloud for agents & devs. Including Auth, Databases, Storage, Functions, Messaging, Hosting, Realtime, WAF and more
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 59187 stars
+- **Stars / Engagement**: 59587 stars
 
 ---
 
@@ -1264,6 +1264,231 @@ export function ProductEmptyStateSteps({
               <L
 ```
 
+### Core Architecture Module: `apps/console/src/components/global/shared/RuntimeLifecycleBanner.tsx`
+```
+import { useEffect, useMemo, useState } from 'react'
+import { useQuery } from '@tanstack/react-query'
+import { Link } from '@tanstack/react-router'
+import { AlertCircle, AlertTriangle, Info } from 'lucide-react'
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
+import { useProjectRuntimes } from '@/lib/react-query/hooks/functions'
+import {
+  lifecycleBanner,
+  siteRuntimesQueryOptions,
+  type RuntimeWithLifecycle,
+} from '@/lib/runtime-lifecycle'
+import { useT } from '@/lib/i18n/translate'
+import { useLocalizedDateFormat } from '@/lib/i18n/use-localized-date-format'
+import { cn } from '@/lib/utils'
+
+const DOCS = {
+  functions: 'https://appwrite.io/docs/products/functions/runtimes/lifecycle',
+  sites: 'https://appwrite.io/docs/products/sites/runtime-lifecycle',
+} as const
+
+const TONES = {
+  notice: {
+    Icon: Info,
+    wrapper: 'bg-muted/40',
+    alert: 'border-border bg-transparent',
+    icon: 'text-muted-foreground',
+    title: 'text-foreground',
+    text: 'text-muted-foreground',
+  },
+  deprecated: {
+    Icon: AlertTriangle,
+    wrapper: 'bg-amber-500/5',
+    alert: 'border-amber-500/30 bg-transparent',
+    icon: 'text-amber-500',
+    title: 'text-amber-600 dark:text-amber-400',
+    text: 'text-amber-600/80 dark:text-amber-400/80',
+  },
+  frozen: {
+    Icon: AlertCircle,
+    wrapper: 'bg-red-500/5',
+    alert: 'border-red-500/30 bg-transparent',
+    icon: 'text-red-500',
+    title: 'text-red-600 dark:text-red-400',
+    text: 'text-red-600/80 dark:text-red-400/80',
+  },
+} as const
+
+type Props = {
+  projectId: string
+  /** The function's `runtime`, or the site's `buildRuntime`. */
+  runtime: string | undefined
+} & (
+  | { resource: 'functions'; functionId: string }
+  | { resource: 'sites'; siteId: string }
+)
+
+/**
+ * Warns on a function or site whose runtime version is nearing or past its
+ * end of life, with the dates the server enforces (`stage` and dates from the
+ * runtimes list). Renders nothing for a supported version, an unknown one, or
+ * a server that reports no lifecycle.
+ */
+export function RuntimeLifecycleBanner(props: Props) {
+  const { projectId, runtime, resource } = props
+  const t = useT()
+  const { formatDate } = useLocalizedDateFormat()
+
+  const functionRuntimes = useProjectRuntimes(
+    resource === 'functions' ? projectId : null,
+  )
+  const siteRuntimes = useQuery(
+    siteRuntimesQueryOptions(resource === 'sites' ? projectId : null),
+  )
+  const runtimes: RuntimeWithLifecycle[] | undefined =
+    resource === 'functions'
+      ? (functionRuntimes.data?.runtimes as RuntimeWithLifecycle[] | undefined)
+      : siteRuntimes.data
+
+  // Stages start on dates, so a page left open re-evaluates them hourly.
+  const [now, setNow] = useState(() => new Date())
+  useEffect(() => {
+    const timer = setInterval(() => setNow(new Date()), 60 * 60 * 1000)
+    return () => clearInterval(timer)
+  }, [])
+
+  const banner = useMemo(
+    () =>
+      lifecycleBanner(
+        runtimes?.find((entry) => entry.$id === runtime),
+        now,
+      ),
+    [runtimes, runtime, now],
+  )
+  if (!banner || !runtime) return null
+
+  const day = (value: Date) => formatDate(value, 'PPP')
+  const fill = (text: string, values: Record<string, string>) =>
+    Object.entries(values).reduce(
+      (result, [key, value]) => result.replace(`{${key}}`, value),
+      text,
+    )
+
+  let title: string
+  const sentences: string[] = []
+  switch (banner.kind) {
+    case 'notice':
+      title = t('Runtime reaching end of life')
+      sentences.push(
+        fill(t('{runtime} reaches its end of life on {date}.'), {
+          runtime,
+          date: day(banner.deprecatedAt),
+        }),
+      )
+      if (banner.frozenAt)
+        sentences.push(
+          fill(t('New builds on it will be refused from {date}.'), {
+            date: day(banner.frozenAt),
+          }),
+        )
+      sentences.push(t('Switch to a supported version before then.'))
+      break
+    case 'deprecated':
+      title = t('Runtime deprecated')
+      sentences.push(
+        fill(t('{runtime} has reached its end of life.'), { runtime }),
+      )
+      sentences.push(
+        banner.frozenAt
+          ? fill(t('New builds on it will be refused from {date}.'), {
+              date: day(banner.frozenAt),
+            })
+          : t('New builds on it will be refused once it is frozen.'),
+      )
+      sentences.push(
+        banner.replacement
+          ? fill(
+              t(
+                'Switch to a supported version, such as {replacement}, before then.',
+              ),
+              { replacement: banner.replacement },
+            )
+          : t('Switch to a supported version before then.'),
+      )
+      break
+    case 'frozen':
+      title = t('Builds paused')
+      sentences.push(
+        fill(
+          t(
+            '{runtime} has reached its end of life and is frozen, so new builds on it are refused.',
+          ),
+          { runtime },
+        ),
+      )
+      sentences.push(
+        t(
+          'Your active deployment keeps serving. Switch to a supported version to deploy again.',
+        ),
+      )
+      if (banner.migratedAt && banner.replacement)
+        sentences.push(
+          fill(
+            resource === 'sites'
+              ? t(
+                  'On {date}, Appwrite moves this site to {replacement} and rebuilds it.',
+                )
+              : t(
+                  'On {date}, Appwrite moves this function to {replacement} and rebuilds it.',
+                ),
+            { date: day(banner.migratedAt), replacement: banner.replacement },
+          ),
+        )
+      break
+  }
+
+  const tone = TONES[banner.kind]
+  return (
+    <div className={cn('border-b border-border', tone.wrapper)}>
+      <div className="mx-auto w-full max-w-7xl px-4 py-3 sm:px-6">
+        <Alert variant="default" className={tone.alert}>
+          <tone.Icon className={cn('h-4 w-4', tone.icon)} />
+          <AlertTitle className={cn('text-[13px] font-medium', tone.title)}>
+            {title}
+          </AlertTitle>
+          <AlertDescription className={cn('text-[12px]', tone.text)}>
+            <span className="inline">
+              {sentences.join(' ')}{' '}
+              {props.resource === 'sites' ? (
+                <Link
+                  to="/projects/$projectId/sites/$siteId/settings/runtime"
+                  params={{ projectId, siteId: props.siteId }}
+                  className="font-medium underline hover:no-underline inline"
+                >
+                  {t('Change runtime')}
+                </Link>
+              ) : (
+                <Link
+                  to="/projects/$projectId/functions/$functionId/settings/runtime"
+                  params={{ projectId, functionId: props.functionId }}
+                  className="font-medium underline hover:no-underline inline"
+                >
+                  {t('Change runtime')}
+                </Link>
+              )}
+              {' · '}
+              <a
+                href={DOCS[resource]}
+                target="_blank"
+                rel="noreferrer"
+                className="font-medium underline hover:no-underline inline"
+              >
+                {t('Runtime lifecycle')}
+              </a>
+            </span>
+          </AlertDescription>
+        </Alert>
+      </div>
+    </div>
+  )
+}
+
+```
+
 ### Core Architecture Module: `apps/console/src/components/pages/domains/_components/DomainsDefaultState.tsx`
 ```
 import { ArrowUpRight, Globe, Layers, Lock, Search, type LucideIcon } from 'lucide-react'
@@ -1854,241 +2079,6 @@ export function AppsEmptyState({ onCreate }: { onCreate: () => void }) {
 
 ```
 
-### Core Architecture Module: `apps/console/src/components/pages/organizations/$orgId/billing/utils.ts`
-```
-/**
- * Billing Utility Functions
- *
- * Shared utilities for billing components including formatting,
- * status helpers, and calculations.
- */
-
-import { formatLocalizedDateTime } from '@/lib/i18n/date-format'
-
-/**
- * Format a number as currency
- * @param amount - The amount to format
- * @param currency - Currency code (default: USD)
- * @returns Formatted currency string
- */
-export function formatCurrency(
-  amount: number,
-  currency: string = 'USD',
-): string {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency,
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  }).format(amount)
-}
-
-/**
- * Format a date for display
- * @param date - Date string or Date object
- * @param options - Intl.DateTimeFormatOptions
- * @returns Formatted date string
- */
-export function formatDate(
-  date: string | Date,
-  options: Intl.DateTimeFormatOptions = {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-  },
-): string {
-  return formatLocalizedDateTime(new Date(date), options)
-}
-
-/**
- * Calculate total from an array of charges
- * @param charges - Array of charge objects with amount property
- * @returns Total amount
- */
-export function calculateTotal(charges: { amount: number }[]): number {
-  return charges.reduce((sum, charge) => sum + charge.amount, 0)
-}
-
-/**
- * Format invoice number for display
- * @param invoiceNumber - Raw invoice number
- * @returns Formatted invoice number
- */
-export function formatInvoiceNumber(invoiceNumber: string): string {
-  return invoiceNumber.toUpperCase()
-}
-
-/**
- * Get payment method icon name based on type
- * @param type - Payment method type
- * @returns Icon name for lucide-react
- */
-export function getPaymentMethodIcon(type: 'card' | 'paypal' | 'bank'): string {
-  switch (type) {
-    case 'card':
-      return 'CreditCard'
-    case 'paypal':
-      return 'Wallet'
-    case 'bank':
-      return 'Building2'
-    default:
-      return 'CreditCard'
-  }
-}
-
-/**
- * Check if an invoice is overdue
- * @param dueDate - Invoice due date
- * @param status - Current invoice status
- * @returns Whether the invoice is overdue
- */
-export function isInvoiceOverdue(dueDate: string, status: string): boolean {
-  if (status === 'paid') return false
-  return new Date(dueDate) < new Date()
-}
-
-/**
- * Get relative time string (e.g., "in 15 days", "3 days ago")
- * @param date - Target date
- * @returns Relative time string
- */
-export function getRelativeTime(date: string | Date): string {
-  const now = new Date()
-  const target = new Date(date)
-  const diffMs = target.getTime() - now.getTime()
-  const diffDays = Math.round(diffMs / (1000 * 60 * 60 * 24))
-
-  if (diffDays === 0) return 'today'
-  if (diffDays === 1) return 'tomorrow'
-  if (diffDays === -1) return 'yesterday'
-  if (diffDays > 0) return `in ${diffDays} days`
-  return `${Math.abs(diffDays)} days ago`
-}
-
-/**
- * Mask a credit card number showing only last 4 digits
- * @param last4 - Last 4 digits of card
- * @returns Masked card number
- */
-export function maskCardNumber(last4: string): string {
-  return `•••• •••• •••• ${last4}`
-}
-
-/**
- * Format card expiry date
- * @param month - Expiry month
- * @param year - Expiry year
- * @returns Formatted expiry string (MM/YY)
- */
-export function formatCardExpiry(month: number, year: number): string {
-  const monthStr = month.toString().padStart(2, '0')
-  const yearStr = year.toString().slice(-2)
-  return `${monthStr}/${yearStr}`
-}
-
-const CARD_BRAND_LABELS: Record<string, string> = {
-  visa: 'Visa',
-  mastercard: 'Mastercard',
-  amex: 'American Express',
-  american_express: 'American Express',
-  discover: 'Discover',
-  diners: 'Diners Club',
-  diners_club: 'Diners Club',
-  jcb: 'JCB',
-  unionpay: 'UnionPay',
-  maestro: 'Maestro',
-  elo: 'Elo',
-  hipercard: 'Hipercard',
-  mir: 'MIR',
-  rupay: 'RuPay',
-  argencard: 'Argencard',
-  cabal: 'Cabal',
-  cencosud: 'Cencosud',
-  naranja: 'Naranja',
-  'targeta-shopping': 'Tarjeta Shopping',
-}
-
-function normalizePaymentCardBrand(brand: string | null | undefined): string {
-  return brand?.trim().toLowerCase().replace(/[\s-]+/g, '_') || ''
-}
-
-/**
- * Human-readable card network from API `brand` (often Stripe-style slugs).
- */
-export function formatPaymentCardBrand(
-  brand: string | null | undefined,
-): string {
-  const b = normalizePaymentCardBrand(brand)
-  if (CARD_BRAND_LABELS[b]) return CARD_BRAND_LABELS[b]
-  if (!b) return 'Card'
-  return b
-    .split(/[\s_]+/)
-    .map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
-    .join(' ')
-}
-
-export type PaymentMethodCardSummaryInput = {
-  brand?: string | null
-  last4?: string | null
-  name?: string | null
-  expiryMonth?: number | null
-  expiryYear?: number | null
-}
-
-/**
- * Label for payment method selects: card type, last four, optional expiry.
- */
-export function formatPaymentMethodSummary(
-  method: PaymentMethodCardSummaryInput,
-  options?: { includeExpiry?: boolean },
-): string {
-  if (!method.last4?.trim()) {
-    return method.name?.trim() || 'Card'
-  }
-  const typeLabel = formatPaymentCardBrand(method.brand)
-  let out = `${typeLabel} ending in ${method.last4}`
-  if (options?.includeExpiry && method.expiryMonth && method.expiryYear) {
-    out += ` · Expires ${formatCardExpiry(method.expiryMonth, method.expiryYear)}`
-  }
-  return out
-}
-
-/** Billing-related fields on org API payloads (SDK Team type may omit these). */
-export type OrganizationPaymentRefs = {
-  paymentMethodId?: string | null
-  backupPaymentMethodId?: string | null
-  failedInvoice?: {
-    $id: string
-    lastError?: string
-    type?: string
-    grossAmount?: number
-    amount?: number
-    currency?: string
-    dueAt?: string
-  } | null
-  billingPlanDowngrade?: unknown
-}
-
-export function asOrganizationPaymentRefs(
-  organization: unknown,
-): OrganizationPaymentRefs {
-  return organization as OrganizationPaymentRefs
-}
-
-/** Subscription failed invoices only - other types (domains, addons, etc.) must not trigger payment alerts. */
-export function isSubscriptionFailedInvoiceWithError(
-  failedInvoice: OrganizationPaymentRefs['failedInvoice'],
-): failedInvoice is NonNullable<OrganizationPaymentRefs['failedInvoice']> {
-  return (
-    !!failedInvoice &&
-    failedInvoice.type === 'subscription' &&
-    !!failedInvoice.lastError
-  )
-}
-
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -2116,436 +2106,783 @@ export function isSubscriptionFailedInvoiceWithError(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `300e8c5d` (2026-12-23)
-**Commit Message**: Merge pull request #17819 from appwrite/fix/commit-operations
+### Incident Patch 1: `00e955cf` (2026-12-30)
+**Commit Message**: Merge pull request #18181 from appwrite/feat-databases-on-timeout-hook
 
-fix(databases): compare a commit's operations with the locked transaction
+feat(databases): tell the edition when the database stops a list
 
-**File**: `crates/appwrite/databases/src/http/databases/transactions/update.rs` (modified, +3/-4)
+**File**: `crates/appwrite/core/src/platform/mod.rs` (modified, +24/-0)
 ```diff
-@@ -251,7 +251,8 @@ async fn fail(context: &ActionContext<'_>, db: &Database, id: &str) {
- /// `$claim()`: the transaction read again under a lock and marked `status`, so a concurrent
- /// commit cannot apply its operations twice, a rollback cannot follow a commit, and staging,
- /// which takes the same lock, cannot add operations after they are read. A commit passes
--/// `expected`, the operations it read, and claims only a transaction that still holds that many.
-+/// `expected`, the operations it read, and claims only a transaction whose locked row counts that
-+/// many.
- /// `writing` is set before the write.
- async fn claim(
-     db: &Database,
-@@ -268,9 +269,7 @@ async fn claim(
-         if !staging::pending(&current) {
-             return Ok(Claim::Settled);
-         }
--        if let Some(expected) = expected
--            && transaction::staged_count(db, &current, expected as i64 + 1).await? != expected
--        {
-+        if expected.is_some_and(|expected| current.get("operations") != Some(&Value::Int(expected as i64))) {
-             return Ok(Claim::Staged);
-         }
-         writing.store(true, Ordering::SeqCst);
-```
-
-**File**: `crates/appwrite/databases/src/transaction.rs` (modified, +0/-12)
-```diff
-@@ -80,18 +80,6 @@ pub(crate) async fn logs(db: &Database, transaction: &Document) -> Result<Vec<Do
-     Ok(db.authorization().skip(db.find("transactionLogs", queries, PermissionType::Read)).await?)
+@@ -1203,6 +1203,12 @@ pub trait Hooks: Send + Sync + 'static {
+     /// (`XList::afterQuery()`, where Cloud logs slow queries). It must not fail the request.
+     fn after_query(&self, _context: &Context, _query: &ListedQuery<'_>) {}
+ 
++    /// Runs when the database stopped the read of a list of a database's documents at its time
++    /// limit, before the 408 is sent (`DatabaseQueryTimeout`, where Cloud logs query timeouts). It is
++    /// not called for a list refused before it ran, or that failed before its queries were read. It
++    /// must not fail the request. Nothing by default.
++    fn query_timeout(&self, _context: &Context, _query: &TimedOutQuery<'_>) {}
++
+     /// The broker jobs are published to, made once at boot. `None` is CE's: the Redis queues
+     /// of `_APP_CONNECTIONS_QUEUE` (or `_APP_REDIS_*`), and no jobs when that is another
+     /// broker. Shadow mode refuses every job before it reaches the broker returned here.
+@@ -1309,6 +1315,24 @@ pub struct ListedQuery<'a> {
+     pub queries: &'a [utopia_database::Query],
  }
  
--/// How many operations are staged in `transaction`, counted up to `cap`
--/// (`findOne('transactionLogs', ...)` of the commit, and the logs it replays).
--pub(crate) async fn staged_count(
--    db: &Database,
--    transaction: &Document,
--    cap: i64,
--) -> std::result::Result<usize, utopia_database::Error> {
--    let queries = vec![Query::equal("transactionInternalId", [sequence_text(transaction)]), Query::limit(cap)];
--    let found = db.authorization().skip(db.find("transactionLogs", queries, PermissionType::Read)).await?;
--    Ok(found.len())
--}
--
- /// Whether `operations` stage anything in collection `table`: when none do,
- /// `TransactionState::listDocuments()` and `countDocuments()` read the stored rows as a plain
- /// list does. Any operation on the table counts, even one that stages nothing.
-```
-
-**File**: `crates/appwrite/databases/tests/transactions.rs` (modified, +48/-0)
-```diff
-@@ -1998,6 +1998,54 @@ async fn remove_transaction(db: &utopia_database::Database, id: &str) {
-     db.authorization().skip(db.delete_document("transactions", id)).await.unwrap();
- }
- 
-+/// A commit compares the operations it read with the locked transaction: PHP serves one whose
-+/// `operations` differ, and nothing is claimed.
-+#[utopia_async::test]
-+async fn a_commit_compares_the_operations_it_read_with_the_transaction() {
-+    let stack = serving("tx-compare").await;
-+    let db = &stack.seeded.db;
-+    let key = key(&["documents.read", "documents.write"]);
-+    let keyed = [("x-appwrite-key", key.as_str())];
-+    let status_of = async |id: &str| {
-+        let stored = db.authorization().skip(db.get_document("transactions", id, Vec::new(), false)).await.unwrap();
-+        stored.get("status").map(utopia_database::value::to_text)
-+    };
-+    for (n, path) in TRANSACTIONS.into_iter().enumerate() {
-+        let id = format!("compare{n}");
-+        let row = format!("compared{n}");
-+        let target = format!("{path}/{id}");
-+        let commit = json!({"commit": true});
-+        stage(&stack, &id, "pending", &[], &[("create", Some(&row), json!({"$id": row, "title": "x"}))]).await;
-+
-+        for counted in [0, 2] {
-+            let mut operations = utopia_database::Document::default();
-+            operations.put("operations", Value::Int(counted));
-+            db.update_document("transactions", &id, operations).await.unwrap();
-+            let declined = send_json(&stack.platform, "PATCH", &target, &keyed, Some(&commit)).await;
-+            assert_eq!((declined.status, declined.kind()), (405, "general_not_implemented"), "{}", declined.raw);
-+            assert_eq!(declined.headers.get("x-appwrite-unported-reason").map(String::as_str), Some("transaction"));
-+            assert_eq!(status_of(&id).await.as_deref(), Some("pending"));
-+            assert_eq!(stack.get(&format!("{BOOKS}/{row}"), &keyed).await.status, 404);
-+        }
-+
-+        let mut operations = utopia_database::Document::default();
-+        operations.put("operations", Value::Int(1));
-+        db.update_document("transactions", &id, operations).await.unwrap();
-+        let committed = send_json(&stack.platform, "PATCH", &target, &keyed, Some(&commit)).await;
-+        assert_eq!((committed.status, &committed.body["status"]), (200, &json!("committed")), "{}", committed.raw);
-+        assert_eq!(stack.get(&format!("{BOOKS}/{row}"), &keyed).await.status, 200);
-+
-+        // Without a number there is nothing to compare, even when no operation was read.
-+        let id = format!("uncounted{n}");
-+        let fields = [("status", Value::from("pending")), ("operations", Value::Null), ("type", Value::from("legacy"))];
-+        db.create_document("transactions", document(&id, &[], &fields)).await.unwrap();
-+        let declined = send_json(&stack.platform, "PATCH", &format!("{path}/{id}"), &keyed, Some(&commit)).await;
-+        assert_eq!((declined.status, declined.kind()), (405, "general_not_implemented"), "{}", declined.raw);
-+        assert_eq!(status_of(&id).await.as_deref(), Some("pending"));
-+    }
-+    remove_databases("tx-compare");
++/// A list of a database's documents the database stopped at its time limit, as
++/// [`Hooks::query_timeout`] sees it.
++pub struct TimedOutQuery<'a> {
++    /// How long the list had run, in milliseconds; for `cursor`, how long its lookup had.
++    pub duration_ms: f64,
++    /// The limit the database stopped it at, in milliseconds (`x-appwrite-timeout` in development).
++    pub timeout_ms: i64,
++    /// What was being read when it stopped: `cursor` for the document a cursor names, `page` or
++    /// `count`, or `transaction` for a list over a transaction's staged rows, whose reads are one.
++    pub stage: &'static str,
++    /// The database (`databases` document).
++    pub database: &'a utopia_database::Document,
++    /// The collection or table (`database_<sequence>` document).
++    pub collection: &'a utopia_database::Document,
++    /// The parsed queries, the cursor resolved to its document except in stage `cursor`.
++    pub queries: &'a [utopia_database::Query],
 +}
 +
- /// Only the user who made a transaction may settle it; for anyone else it is not found. Two
- /// rollbacks of the same transaction at once settle it once.
- #[utopia_async::test]
+ /// A successful `api` request, as [`Hooks::shutdown`] sees it after the response.
+ pub struct Finished {
+     pub state: Arc<State>,
+```
+
+**File**: `crates/appwrite/core/src/platform/params/databases.rs` (modified, +5/-1)
+```diff
+@@ -3,7 +3,7 @@ use crate::database::documents::Attributes;
+ use php_std::datetime::{DateTime, TzInfo};
+ 
+ use super::ActionContext;
+-use crate::platform::ListedQuery;
++use crate::platform::{ListedQuery, TimedOutQuery};
+ use crate::telemetry::ListTimeoutStage;
+ use crate::unported::{self, Reason};
+ use crate::{Error, ErrorType, Result};
+@@ -108,6 +108,10 @@ impl ActionContext<'_> {
+     pub fn after_query(&self, listed: &ListedQuery<'_>) {
+         self.0.state.hooks.after_query(self.0, listed);
+     }
++
++    pub fn query_timeout(&self, timed_out: &TimedOutQuery<'_>) {
++        self.0.state.hooks.query_timeout(self.0, timed_out);
++    }
+ }
+ 
+ /// Services used by write receipts and sampled readbacks. Neither observer needs request input.
+```
+
+**File**: `crates/appwrite/databases/src/http/databases/collections/documents/list.rs` (modified, +56/-12)
+```diff
+@@ -12,6 +12,7 @@ use serde_json::Value as Json;
+ use utopia_async::sync::{Notify, OwnedSemaphorePermit, Semaphore};
+ use utopia_database::adapter::Spare;
+ use utopia_database::database::Hook;
++use utopia_database::event::Event;
+ use utopia_database::query::ParsedQuery;
+ use utopia_database::{Document, Kind as Failure, PermissionType, Query};
+ use utopia_http::{Method as HttpMethod, Response};
+@@ -21,7 +22,7 @@ use utopia_validators::object::Range;
+ use appwrite_core::database::cursor::{cursor_id, set_cursor};
+ use appwrite_core::database::{LIMIT_COUNT, server};
+ use appwrite_core::platform::params::{Bool, Input, Parameter, ProjectUid, SdkOptions, Uid};
+-use appwrite_core::platform::{ActionContext, Context, Labels, ListedQuery, Route};
++use appwrite_core::platform::{ActionContext, Context, Labels, ListedQuery, Route, TimedOutQuery};
+ use appwrite_core::telemetry::ListTimeoutStage as Stage;
+ use appwrite_core::unported::Reason as _;
+ use appwrite_core::{Error, ErrorType, Result, ok, params};
+@@ -276,7 +277,27 @@ pub(crate) async fn list(
+     let metadata = Arc::new(Metadata::new(&database_id, api.context_attribute(), graph));
+     databases_db.add_hook(Hook::decorator(metadata.clone()))?;
+ 
++    // The edition hears of a read the database stopped at its time limit (`Hooks::query_timeout`).
++    let stopped = |context: &ActionContext<'_>,
++                   error: &utopia_database::Error,
++                   stage: &'static str,
++                   event: Event,
++                   since: Instant,
++                   queries: &[Query]| {
++        if error.kind() == Failure::Timeout {
++            context.query_timeout(&TimedOutQuery {
++                duration_ms: since.elapsed().as_secs_f64() * 1000.0,
++                timeout_ms: databases_db.adapter().timeouts().map_or(0, |timeouts| timeouts.timeout(event)),
++                stage,
++                database: &parents.database,
++                collection: &parents.collection,
++                queries,
++            });
++        }
++    };
++
+     if let Some(id) = cursor_id(&queries)? {
++        let looked_up = Instant::now();
+         let cursor = queries.iter().find(|q| matches!(q.method(), Method::CursorAfter | Method::CursorBefore));
+         let direction = match cursor.map(|q| q.method()) {
+             Some(Method::CursorBefore) => CursorDirection::Before,
+@@ -295,16 +316,19 @@ pub(crate) async fn list(
+         // answers exactly like one that does not exist (`XList.php`).
+         if !api::trusted(context) {
+             let read = databases_db.get_document(&parents.table, &id, Vec::new(), false);
+-            let readable = databases_db
+-                .skip_relationships(read)
+-                .await
+-                .map_err(|e| tagged(context, api, Stage::Cursor, fail(e)))?;
++            let readable = databases_db.skip_relationships(read).await.map_err(|e| {
++                stopped(context, &e, "cursor", Event::DocumentRead, looked_up, &queries);
++                tagged(context, api, Stage::Cursor, fail(e))
++            })?;
+             if readable.is_empty() {
+                 return Err(not_found());
+             }
+         }
+         let resolved = databases_db.resolve_cursor(&parents.table, &id, direction, queries.clone()).await;
+-        let document = resolved.map_err(|e| tagged(context, api, Stage::Cursor, fail(e)))?;
++        let document = resolved.map_err(|e| {
++            stopped(context, &e, "cursor", Event::DocumentRead, looked_up, &queries);
++            tagged(context, api, Stage::Cursor, fail(e))
++        })?;
+         if document.is_empty() {
+             return Err(not_found());
+         }
+@@ -324,6 +348,10 @@ pub(crate) async fn list(
+     };
+     let read = || read(&databases_db, &parents, &queries, parsed.is_aggregation(), selects);
+     let count = || databases_db.count(&parents.table, queries.clone(), Some(LIMIT_COUNT));
++    let timed_out = |context: &ActionContext<'_>, error: &utopia_database::Error, stage: &'static str| {
++        let event = if stage == "count" { Event::DocumentCount } else { Event::DocumentFind };
++        stopped(context, error, stage, event, started, &queries);
++    };
+ 
+     // A list within a transaction is never cached (`XList.php`).
+     let mut cached = ttl > 0 && transaction_id.is_none();
+@@ -343,8 +371,14 @@ pub(crate) async fn list(
+         if let Some(in_flight) = &in_flight {
+             in_flight.reading();
+         }
+-        let listed = staged_list(&databases_db, &parents, &queries, &parsed, &staged, include_total);
+-        let Some((mut documents, total)) = listed.await.map_err(&fail)? else {
++        let mut reading = Event::DocumentFind;
++        let listed =
++            staged_list(&databases_db, &parents, &queries, &parsed, &staged, include_total, &mut reading).await;
++        let Some((mut documents, total)) = listed.map_err(|e| {
++            stopped(context, &e, "transaction", reading, started, &queries);
++            fail(e)
++        })?
++        else {
+             
+```
+
+**File**: `crates/appwrite/databases/tests/lists.rs` (modified, +207/-0)
+```diff
+@@ -958,6 +958,213 @@ impl appwrite_core::platform::Hooks for Slowed {
+     }
+ }
+ 
++/// A timeout `Hooks::query_timeout` was given: database, collection, stage, limit and number of queries.
++type Timeout = (String, String, &'static str, i64, usize);
++
++/// Times out what `times_out` does, and records what `Hooks::query_timeout` and
++/// `Hooks::after_query` are given.
++struct Stopped {
++    times_out: utopia_database::database::Hook,
++    timeouts: std::sync::Mutex<Vec<Timeout>>,
++    listed: std::sync::atomic::AtomicUsize,
++}
++
++impl appwrite_core::platform::Hooks for Stopped {
++    fn databases_db<'a>(
++        &'a self,
++        context: &'a mut appwrite_core::platform::Context,
++        database: &'a utopia_database::Document,
++    ) -> appwrite_core::platform::BoxFuture<'a, appwrite_core::Result<Option<utopia_database::Database>>> {
++        Box::pin(async move {
++            let dsn = database.get("database").map(utopia_database::value::to_text).unwrap_or_default();
++            let opened = context.state.databases.tenant(&dsn, &context.project, context.authorization.clone())?;
++            if let Some(db) = &opened {
++                db.add_hook(self.times_out.clone())?;
++            }
++            Ok(opened)
++        })
++    }
++
++    fn after_query(
++        &self,
++        _context: &appwrite_core::platform::Context,
++        _query: &appwrite_core::platform::ListedQuery<'_>,
++    ) {
++        self.listed.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
++    }
++
++    fn query_timeout(
++        &self,
++        _context: &appwrite_core::platform::Context,
++        query: &appwrite_core::platform::TimedOutQuery<'_>,
++    ) {
++        let stopped = (
++            query.database.id().to_owned(),
++            query.collection.id().to_owned(),
++            query.stage,
++            query.timeout_ms,
++            query.queries.len(),
++        );
++        self.timeouts.lock().unwrap().push(stopped);
++    }
++}
++
++/// An edition is told of a list the database stopped at its time limit, with the database, the
++/// collection, the limit and the queries, and only of that: a list that finished is `after_query`'s.
++#[utopia_async::test]
++async fn an_edition_sees_a_list_the_database_stopped() {
++    let pools = support::pools("stopped").await;
++    let seeded = support::seed(&pools).await;
++    let hooks = std::sync::Arc::new(Stopped {
++        times_out: utopia_database::database::Hook::lifecycle(std::sync::Arc::new(TimesOut {
++            table: seeded.books.clone(),
++            left: 1.into(),
++        })),
++        timeouts: Default::default(),
++        listed: Default::default(),
++    });
++    let redis = support::fake_redis(support::Commands::default());
++    let cache = std::sync::Arc::new(utopia_cache::Memory::new());
++    let platform = support::platform_with(&pools, cache, redis, None, "self-hosted", hooks.clone())
++        .await
++        .module(&appwrite_databases::Databases);
++    let key = key(&["documents.read"]);
++    let keyed = [("x-appwrite-key", key.as_str())];
++
++    let answer = support::get(&platform, &with(BOOKS, &[Query::limit(1)]), &keyed).await;
++    assert_eq!((answer.status, answer.kind()), (408, "database_timeout"), "{}", answer.raw);
++    // The limit is the adapter's: these SQLite files have none, so it is 0 here. `slow_answers.rs`
++    // reads one a server has.
++    assert_eq!(*hooks.timeouts.lock().unwrap(), [("legacy".to_owned(), "books".to_owned(), "page", 0, 1)]);
++    assert_eq!(hooks.listed.load(std::sync::atomic::Ordering::SeqCst), 0, "a stopped list was not read");
++
++    // The next list finishes: the edition hears of it as before, and of no timeout.
++    let answer = support::get(&platform, &with(BOOKS, &[Query::limit(1)]), &keyed).await;
++    assert_eq!(answer.status, 200, "{}", answer.raw);
++    assert_eq!(hooks.timeouts.lock().unwrap().len(), 1);
++    assert_eq!(hooks.listed.load(std::sync::atomic::Ordering::SeqCst), 1);
++    remove_databases("stopped");
++}
++
++/// Times out the read of `table` in the stage it holds, once.
++struct StopsAt {
++    table: String,
++    stage: std::sync::Mutex<Option<&'static str>>,
++}
++
++#[async_trait::async_trait]
++impl utopia_database::hook::Lifecycle for StopsAt {
++    async fn handle(&self, event: &utopia_database::event::Domain) -> utopia_database::Result<()> {
++        use utopia_database::event::Domain;
++        let (stage, table) = match event {
++            Domain::DocumentRead { collection, .. } => ("cursor", collection),
++            Domain::DocumentFound { collection, .. } => ("page", collection),
++            Domain::DocumentCounted { collection, .. } => ("count", collection),
++            _ => return Ok(()),
++        };
++        if *table == self.table && self.stage.lock().unwrap().take_if(|at| *at == stage).is_some() {
++            return Err(utopia_database::Error::new(utopia_database::Kind::Timeout, "Query timed out"));
++        }
++        Ok(())
++    }
++}
++
++/// The edition is told which read of a list the database sto
+```
+
+**File**: `crates/appwrite/databases/tests/slow_answers.rs` (modified, +11/-1)
+```diff
+@@ -12,7 +12,7 @@ use std::sync::{Arc, Mutex};
+ use std::time::Duration;
+ 
+ use appwrite_core::database::Connections;
+-use appwrite_core::platform::{Answered, BoxFuture, Context, Hooks, SlowAnswer};
++use appwrite_core::platform::{Answered, BoxFuture, Context, Hooks, SlowAnswer, TimedOutQuery};
+ use appwrite_core::shadow::Shadow;
+ use utopia_cache::Memory;
+ use utopia_database::adapter::pool::{Pool, Pooled};
+@@ -50,6 +50,8 @@ struct Recording {
+     answers: Mutex<Vec<SlowAnswer>>,
+     /// Each ended request's project and the time it held connections.
+     ended: Mutex<Vec<(String, Duration)>>,
++    /// The limit and the duration of each list `Hooks::query_timeout` was told of, in milliseconds.
++    timeouts: Mutex<Vec<(i64, f64)>>,
+ }
+ 
+ impl Hooks for Recording {
+@@ -68,6 +70,10 @@ impl Hooks for Recording {
+         })
+     }
+ 
++    fn query_timeout(&self, _context: &Context, query: &TimedOutQuery<'_>) {
++        self.timeouts.lock().unwrap().push((query.timeout_ms, query.duration_ms));
++    }
++
+     fn slow_answer(&self, answer: SlowAnswer) {
+         self.answers.lock().unwrap().push(answer);
+         panic!("an edition's hook failed");
+@@ -146,6 +152,10 @@ async fn an_edition_is_told_of_a_list_the_statement_limit_stopped() {
+ 
+         let stopped = support::get(&platform, BOOKS, &[keyed]).await;
+         assert_eq!((stopped.status, stopped.kind()), (408, "database_timeout"), "{}", stopped.raw);
++        // The edition is told of both, each with the limit it ran under.
++        let timeouts = std::mem::take(&mut *hooks.timeouts.lock().unwrap());
++        assert_eq!(timeouts.iter().map(|(limit, _)| *limit).collect::<Vec<_>>(), [100, 500], "live {live}");
++        assert!(timeouts.iter().all(|(limit, took)| *took >= *limit as f64), "{timeouts:?}");
+         let ended = std::mem::take(&mut *hooks.ended.lock().unwrap());
+         assert_eq!(ended.len(), if live { 3 } else { 0 }, "live {live}: {ended:?}");
+         assert!(ended.iter().all(|(project, held)| project == "p1" && !held.is_zero()), "{ended:?}");
 ```
 
 ---
 
-### Incident Patch 2: `2deb3b24` (2026-12-23)
-**Commit Message**: fix(databases): compare a commit's operations with the locked transaction
-
-A commit compares the operations it read with the locked transaction.
+### Incident Patch 2: `a04294bd` (2026-12-30)
+**Commit Message**: chore: merge main into feat-databases-on-timeout-hook
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-**File**: `crates/appwrite/databases/src/http/databases/transactions/update.rs` (modified, +3/-4)
+**File**: `.dockerignore` (modified, +2/-0)
 ```diff
-@@ -251,7 +251,8 @@ async fn fail(context: &ActionContext<'_>, db: &Database, id: &str) {
- /// `$claim()`: the transaction read again under a lock and marked `status`, so a concurrent
- /// commit cannot apply its operations twice, a rollback cannot follow a commit, and staging,
- /// which takes the same lock, cannot add operations after they are read. A commit passes
--/// `expected`, the operations it read, and claims only a transaction that still holds that many.
-+/// `expected`, the operations it read, and claims only a transaction whose locked row counts that
-+/// many.
- /// `writing` is set before the write.
- async fn claim(
-     db: &Database,
-@@ -268,9 +269,7 @@ async fn claim(
-         if !staging::pending(&current) {
-             return Ok(Claim::Settled);
-         }
--        if let Some(expected) = expected
--            && transaction::staged_count(db, &current, expected as i64 + 1).await? != expected
--        {
-+        if expected.is_some_and(|expected| current.get("operations") != Some(&Value::Int(expected as i64))) {
-             return Ok(Claim::Staged);
-         }
-         writing.store(true, Ordering::SeqCst);
+@@ -20,3 +20,5 @@ target
+ !apps/task-schedule-functions/src/lib.rs
+ !apps/task-stats-resources/Cargo.toml
+ !apps/task-stats-resources/src/lib.rs
++!apps/worker-functions/Cargo.toml
++!apps/worker-functions/src/lib.rs
 ```
 
-**File**: `crates/appwrite/databases/src/transaction.rs` (modified, +0/-12)
+**File**: `.github/workflows/ci.yml` (modified, +19/-2)
 ```diff
-@@ -80,18 +80,6 @@ pub(crate) async fn logs(db: &Database, transaction: &Document) -> Result<Vec<Do
-     Ok(db.authorization().skip(db.find("transactionLogs", queries, PermissionType::Read)).await?)
- }
- 
--/// How many operations are staged in `transaction`, counted up to `cap`
--/// (`findOne('transactionLogs', ...)` of the commit, and the logs it replays).
--pub(crate) async fn staged_count(
--    db: &Database,
--    transaction: &Document,
--    cap: i64,
--) -> std::result::Result<usize, utopia_database::Error> {
--    let queries = vec![Query::equal("transactionInternalId", [sequence_text(transaction)]), Query::limit(cap)];
--    let found = db.authorization().skip(db.find("transactionLogs", queries, PermissionType::Read)).await?;
--    Ok(found.len())
--}
--
- /// Whether `operations` stage anything in collection `table`: when none do,
- /// `TransactionState::listDocuments()` and `countDocuments()` read the stored rows as a plain
- /// list does. Any operation on the table counts, even one that stages nothing.
+@@ -751,7 +751,8 @@ jobs:
+       # utopia-lock's, utopia-abuse's, utopia-feed's and utopia-schedule's a real Redis server.
+       # nextest runs the tests with the ignored ones, with the workspace's features so nothing
+       # builds twice; it runs no doctests, so cargo test runs those.
+-      # utopia-video's and worker-videos' ignored tests drive a real ffmpeg.
++      # utopia-video's and worker-videos' ignored tests drive a real ffmpeg, and Shaka Packager at
++      # the pin of the worker's image (apps/worker-videos/Dockerfile), so both run one binary.
+       - name: Check the crates
+         env:
+           TASK: ${{ matrix.task }}
+@@ -774,7 +775,18 @@ jobs:
+             --env CARGO_INCREMENTAL=0 --env CARGO_PROFILE_DEV_DEBUG=line-tables-only \
+             --env CARGO_PROFILE_TEST_DEBUG=line-tables-only utopia-extension-toolchain sh -c '
+             . "$HOME/.cargo/env" &&
+-            apk add --no-cache ffmpeg &&
++            apk add --no-cache ffmpeg curl &&
++            pin() { grep -F "ARG $1=" apps/worker-videos/Dockerfile | cut -d= -f2; } &&
++            case "$(uname -m)" in
++              x86_64) asset=packager-linux-x64; sum=$(pin SHAKA_SHA256_AMD64) ;;
++              aarch64) asset=packager-linux-arm64; sum=$(pin SHAKA_SHA256_ARM64) ;;
++              *) echo "No Shaka Packager build for $(uname -m)" >&2; false ;;
++            esac &&
++            curl -fsSL --retry 3 -o /usr/local/bin/packager \
++              "https://github.com/shaka-project/shaka-packager/releases/download/$(pin SHAKA_VERSION)/${asset}" &&
++            echo "${sum}  /usr/local/bin/packager" | sha256sum -c - &&
++            chmod +x /usr/local/bin/packager &&
++            packager --version || exit 1
+             /opt/kache/kache doctor || true
+             case "$TASK" in
+             checks)
+@@ -1477,6 +1489,7 @@ jobs:
+             apps/task-schedule-executions
+             apps/task-schedule-functions
+             apps/task-stats-resources
++            apps/worker-functions
+             app/assets/security
+             app/assets/fonts
+             app/config/avatars
+@@ -2419,10 +2432,13 @@ jobs:
+           # Bulk document and row creates share the single-create paths and still go to PHP.
+           # PHP records a project's first ping. The ping test checks that Rust declines it.
+           # Scheduled executions are created by PHP. The scheduled cancel tests create one each.
++          # The jobs service downloads the source of the sites the proxy rule tests build. The Rust container
++          # has no volume of deployments, so PHP serves it.
+           EXPECTED: |-
+             /v1/ping first-ping
+             /v1/proxy/rules/function ruleVerification
+             /v1/functions/:functionId/executions executionForm
++            /v1/sites/:siteId/deployments/:deploymentId/download deploymentAccess
+             /v1/databases/:databaseId/collections/:collectionId/documents bulk
+             /v1/tablesdb/:databaseId/tables/:tableId/rows bulk
+             /v1/databases/transactions/:transactionId/operations bulk
+@@ -2490,6 +2506,7 @@ jobs:
+             apps/task-schedule-executions
+             apps/task-schedule-functions
+             apps/task-stats-resources
++            apps/worker-functions
+             app/assets/security
+             app/assets/fonts
+             app/config/avatars
 ```
 
-**File**: `crates/appwrite/databases/tests/transactions.rs` (modified, +48/-0)
+**File**: `.github/workflows/route-exporter.yml` (modified, +2/-0)
 ```diff
-@@ -1998,6 +1998,54 @@ async fn remove_transaction(db: &utopia_database::Database, id: &str) {
-     db.authorization().skip(db.delete_document("transactions", id)).await.unwrap();
- }
+@@ -15,6 +15,8 @@ on:
+       - 'apps/task-schedule-functions/src/lib.rs'
+       - 'apps/task-stats-resources/Cargo.toml'
+       - 'apps/task-stats-resources/src/lib.rs'
++      - 'apps/worker-functions/Cargo.toml'
++      - 'apps/worker-functions/src/lib.rs'
+       - 'Cargo.toml'
+       - 'Cargo.lock'
+       - 'rust-toolchain.toml'
+```
+
+**File**: `AGENTS.md` (modified, +1/-1)
+```diff
+@@ -311,7 +311,7 @@ Add a qualifier only when the verb or single name is ambiguous (`createStringCol
+ - **Modules:** PascalCase, prefer one word (`Teams`, `Storage`); standard abbreviations OK (`VCS`, `JWT`, `SMTP`). Workers/tasks: PascalCase domain noun. `bin/` entry points: kebab-case with a role prefix (`worker-functions`).
+ - **Identifiers:** HTTP `getName()` is `{restVerb}` or `{restVerb}{Resource}`. Workers: lowercase plural (`functions`). Tasks: lowercase, matching the bin script.
+ - **Paths:** lowercase, kebab-case where needed, plural resources. Route params camelCase; `Id` suffix when multiple IDs appear (`:teamId`, `:deploymentId`). JSON camelCase; system fields keep `$` prefixes (`$id`, `$createdAt`).
+-- **Scopes:** `{resource}.{read|write}`; special scopes `account`, `public`. Scopes are never removed: keys, functions, sites and OAuth2/MCP clients store them. Retire one with `'deprecated' => true`; `app/config/scopes/lock.json` records every shipped scope and `tests/unit/General/ScopesTest.php` fails on a removal or an unlocked addition. **Events:** `teams.[teamId].create`. **Audits:** `audits.event` `{resource}.{action}`; `audits.resource` `{type}/{id}`.
++- **Scopes:** `{resource}.{read|write}`; special scopes `account`, `public`. Scopes are never removed: keys, functions, sites and OAuth2/MCP clients store them. Retire one with `'deprecated' => true`; `app/config/scopes/lock.json` records every shipped scope and `tests/unit/General/ScopesTest.php` fails on a removal or an unlocked addition. **Events:** `teams.[teamId].create`. **Audits:** `audits.event` `{resource}.{action}`; `audits.resource` `{type}/{id}`; optional details through `audits.data` (static) or `$auditContext->setData()` / `addEvent()` (inject `auditContext`), limited to the keys in `Appwrite\Event\Context\Audit::DATA_KEYS`. Never pass a whole document.
+ - **Collections:** lowercase plural. Attributes camelCase; do not prefix with the collection name. `resourceType` is usually plural (`functions`, `sites`, `deployments`).
+ - **DI:** inject object dependencies only (`$dbForProject`, `$queueForEvents`, `$user`). `{role}For{Target}` only when multiple of that role coexist (`dbForProject` / `dbForPlatform`). Register new resources in `app/init/resources.php` and `app/init/resources/request.php`. Never inject callbacks or global-shaped functions to reuse logic — see [Reuse](#reuse).
+ - **Models:** class PascalCase; `getName()` matches. `Response::MODEL_*` constants `SCREAMING_SNAKE_CASE`; values camelCase singular (`team`) or `{name}List`. A required rule needs a `default` its schema accepts (an enum member, an array for an array rule), because SDK models fill a field an older server does not send from it; without one, make the rule `required => false`. An object default (`new \stdClass()`) never reaches the spec, so a new nested-model rule needs `required => false`.
+```
+
+**File**: `Cargo.lock` (modified, +79/-2)
+```diff
+@@ -208,6 +208,7 @@ dependencies = [
+  "utopia-telemetry",
+  "utopia-user-agent",
+  "utopia-validators",
++ "worker-functions",
+ ]
  
-+/// A commit compares the operations it read with the locked transaction: PHP serves one whose
-+/// `operations` differ, and nothing is claimed.
-+#[utopia_async::test]
-+async fn a_commit_compares_the_operations_it_read_with_the_transaction() {
-+    let stack = serving("tx-compare").await;
-+    let db = &stack.seeded.db;
-+    let key = key(&["documents.read", "documents.write"]);
-+    let keyed = [("x-appwrite-key", key.as_str())];
-+    let status_of = async |id: &str| {
-+        let stored = db.authorization().skip(db.get_document("transactions", id, Vec::new(), false)).await.unwrap();
-+        stored.get("status").map(utopia_database::value::to_text)
-+    };
-+    for (n, path) in TRANSACTIONS.into_iter().enumerate() {
-+        let id = format!("compare{n}");
-+        let row = format!("compared{n}");
-+        let target = format!("{path}/{id}");
-+        let commit = json!({"commit": true});
-+        stage(&stack, &id, "pending", &[], &[("create", Some(&row), json!({"$id": row, "title": "x"}))]).await;
+ [[package]]
+@@ -308,13 +309,25 @@ name = "appwrite-compute"
+ version = "0.1.0"
+ dependencies = [
+  "appwrite-core",
++ "appwrite-executor",
++ "appwrite-runtimes",
++ "async-trait",
++ "bytes",
+  "futures-util",
++ "hex",
+  "serde",
+  "serde_json",
++ "sha2 0.10.9",
++ "tracing",
++ "utopia-async",
++ "utopia-clickhouse",
+  "utopia-database",
+  "utopia-http",
+  "utopia-php-std",
++ "utopia-query",
++ "utopia-storage",
+  "utopia-validators",
++ "utopia-vcs",
+ ]
+ 
+ [[package]]
+@@ -436,6 +449,7 @@ dependencies = [
+  "serde_json",
+  "tokio",
+  "utopia-client",
++ "utopia-php-std",
+ ]
+ 
+ [[package]]
+@@ -581,8 +595,6 @@ name = "appwrite-project"
+ version = "0.1.0"
+ dependencies = [
+  "appwrite-core",
+- "base64 0.22.1",
+- "hex",
+  "serde",
+  "serde_json",
+  "utopia-database",
+@@ -756,9 +768,14 @@ version = "0.1.0"
+ dependencies = [
+  "appwrite-compute",
+  "appwrite-core",
++ "appwrite-executor",
++ "appwrite-runtimes",
+  "bytes",
++ "futures-util",
++ "hex",
+  "http-body-util",
+  "serde_json",
++ "sha2 0.10.9",
+  "tower",
+  "utopia-async",
+  "utopia-cache",
+@@ -6299,6 +6316,19 @@ name = "tracing-core"
+ version = "0.1.37"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "35ce68ad442924d0ecb5b35745e9f6c4acff2825ebb76cfccafacef9eed5315f"
++dependencies = [
++ "valuable",
++]
 +
-+        for counted in [0, 2] {
-+            let mut operations = utopia_database::Document::default();
-+            operations.put("operations", Value::Int(counted));
-+            db.update_document("transactions", &id, operations).await.unwrap();
-+            let declined = send_json(&stack.platform, "PATCH", &target, &keyed, Some(&commit)).await;
-+            assert_eq!((declined.status, declined.kind()), (405, "general_not_implemented"), "{}", declined.raw);
-+            assert_eq!(declined.headers.get("x-appwrite-unported-reason").map(String::as_str), Some("transaction"));
-+            assert_eq!(status_of(&id).await.as_deref(), Some("pending"));
-+            assert_eq!(stack.get(&format!("{BOOKS}/{row}"), &keyed).await.status, 404);
-+        }
++[[package]]
++name = "tracing-serde"
++version = "0.2.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "704b1aeb7be0d0a84fc9828cae51dab5970fee5088f83d1dd7ee6f6246fc6ff1"
++dependencies = [
++ "serde",
++ "tracing-core",
++]
+ 
+ [[package]]
+ name = "tracing-subscriber"
+@@ -6310,10 +6340,13 @@ dependencies = [
+  "nu-ansi-term",
+  "once_cell",
+  "regex-automata",
++ "serde",
++ "serde_json",
+  "sharded-slab",
+  "thread_local",
+  "tracing",
+  "tracing-core",
++ "tracing-serde",
+ ]
+ 
+ [[package]]
+@@ -6553,6 +6586,7 @@ name = "utopia-auth"
+ version = "0.1.1"
+ dependencies = [
+  "aes 0.8.4",
++ "aws-lc-rs",
+  "getrandom 0.3.4",
+  "hex",
+  "hmac 0.12.1",
+@@ -7234,6 +7268,7 @@ dependencies = [
+  "tempfile",
+  "thiserror 2.0.24",
+  "utopia-async",
++ "zeroize",
+ ]
+ 
+ [[package]]
+@@ -7269,6 +7304,12 @@ dependencies = [
+  "wasm-bindgen",
+ ]
+ 
++[[package]]
++name = "valuable"
++version = "0.1.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "ba73ea9cf16a25df0c8caa16c51acb937d5712a8429db78a3ee29d5dcacd3a65"
 +
-+        let mut operations = utopia_database::Document::default();
-+        operations.put("operations", Value::Int(1));
-+        db.update_document("transactions", &id, operations).await.unwrap();
-+        let committed = send_json(&stack.platform, "PATCH", &target, &keyed, Some(&commit)).await;
-+        assert_eq!((committed.status, &committed.body["status"]), (200, &json!("committed")), "{}", committed.raw);
-+        assert_eq!(stack.get(&format!("{BOOKS}/{row}"), &keyed).await.status, 200);
+ [[package]]
+ name = "vcpkg"
+ version = "0.2.15"
+@@ -7671,6 +7712,42 @@ dependencies = [
+  "primefield",
+ ]
+ 
++[[package]]
++name = "worker-functions"
++version = "0.1.0"
++dependencies = [
++ "aes-gcm",
++ "appwrite-runtimes",
++ "base64 0.22.1",
++ "getrandom 0.3.4",
++ "hex",
++ "md-5 0.10.6",
++ "mongodb",
++ "mysql_async",
++ "opentelemetry",
++ "opentelemetry_sdk",
++ "redis",
++ "serde",
++ "serde_json",
++ "time",
++ "tokio",
++ "tokio-postgres",
++ "utopia-auth",
++ "utopia-cache",
++ "utopia-client",
++ "utopia-config",
++ "utopia-database",
++ "utopia-dsn",
++ "utopia-lock",
++ "utopia-php-std",
++ "utopia-queue",
++ "utopia-span",
++ "utopia-system",
++ "utopia-telemetry",
++ "utopia-validators",
++ "zeroize",
++]
 +
-+        // Without a number there is nothing to compare, even when no operation was read.
-+        let id = format!("uncounted{n}");
-+        let fields = [("status", Value::from("pending")), ("operations", Value::Null), ("type", Value::from("legacy"))];
-+        db.create_document("transactions", document(&id, &[], &fields)).await.unwrap();
-+        let declined = send_json(&stack.platform, "PATCH", &format!("{path}/{id}"), &keyed, Some(&commit)).await;
-+        assert_eq!((declined.status, declined.kind()), (405, "general_not_implemented"), "{}", declined.raw);
-+        assert_eq!(status_of(&id).await.as_deref(), Some("pending"));
-+    }
-+    remove_databases("tx-compare");
-+}
-+
- /// Only the user who made a transaction may settle it; for anyone else it is not found. Two
- /// rollbacks of the same transaction at once settle it once.
- #[utopia_async::test]
+ [[package]]
+ name = "writeable"
+ version = "0.6.4"
+```
+
+**File**: `Cargo.toml` (modified, +2/-1)
+```diff
+@@ -16,6 +16,7 @@ exclude = [
+     "apps/task-schedule-executions",
+     "apps/task-schedule-functions",
+     "apps/task-stats-resources",
++    "apps/worker-functions",
+ ]
+ 
+ [workspace.package]
+@@ -314,7 +315,7 @@ pprof = { version = "0.15", default-features = false }
+ # Resolves the addresses of pprof's frames (its own unwinder crate) one at a time.
+ backtrace = "0.3"
+ # Logging for the appwrite-rust server.
+-tracing-subscriber = { version = "0.3", default-features = false, features = ["fmt", "env-filter", "ansi"] }
++tracing-subscriber = { version = "0.3", default-features = false, features = ["fmt", "env-filter", "ansi", "json"] }
+ 
+ # HMAC for utopia-auth's JWTs and utopia-abuse's keys.
+ hmac = "0.12"
+```
+
+**File**: `Dockerfile` (modified, +4/-0)
+```diff
+@@ -36,6 +36,8 @@ COPY apps/task-schedule-functions/Cargo.toml ./apps/task-schedule-functions/
+ COPY apps/task-schedule-functions/src/lib.rs ./apps/task-schedule-functions/src/
+ COPY apps/task-stats-resources/Cargo.toml ./apps/task-stats-resources/
+ COPY apps/task-stats-resources/src/lib.rs ./apps/task-stats-resources/src/
++COPY apps/worker-functions/Cargo.toml ./apps/worker-functions/
++COPY apps/worker-functions/src/lib.rs ./apps/worker-functions/src/
+ # Use a dedicated cache so Cargo can build alongside the PHP extension.
+ # The SDK tests run spec-routes and specs. Skip debug data and server optimizations.
+ RUN --mount=type=cache,id=appwrite-spec-exporter,target=/usr/local/src/target \
+@@ -63,6 +65,8 @@ COPY apps/task-schedule-functions/Cargo.toml ./apps/task-schedule-functions/
+ COPY apps/task-schedule-functions/src/lib.rs ./apps/task-schedule-functions/src/
+ COPY apps/task-stats-resources/Cargo.toml ./apps/task-stats-resources/
+ COPY apps/task-stats-resources/src/lib.rs ./apps/task-stats-resources/src/
++COPY apps/worker-functions/Cargo.toml ./apps/worker-functions/
++COPY apps/worker-functions/src/lib.rs ./apps/worker-functions/src/
+ 
+ # Stamped into phpversion('utopia') by the published image; empty here keeps the crate version.
+ ARG UTOPIA_EXTENSION_VERSION=""
+```
+
+**File**: `Dockerfile.rust` (modified, +3/-1)
+```diff
+@@ -61,6 +61,8 @@ COPY apps/task-schedule-functions/Cargo.toml ./apps/task-schedule-functions/
+ COPY apps/task-schedule-functions/src/lib.rs ./apps/task-schedule-functions/src/
+ COPY apps/task-stats-resources/Cargo.toml ./apps/task-stats-resources/
+ COPY apps/task-stats-resources/src/lib.rs ./apps/task-stats-resources/src/
++COPY apps/worker-functions/Cargo.toml ./apps/worker-functions/
++COPY apps/worker-functions/src/lib.rs ./apps/worker-functions/src/
+ 
+ ARG CARGO_PROFILE_RELEASE_LTO
+ ARG CARGO_PROFILE_RELEASE_CODEGEN_UNITS
+@@ -96,7 +98,7 @@ COPY --from=builder /opt/heif-libs/ /
+ COPY docs/references /usr/src/code/docs/references
+ COPY app/config/alerts.json app/config/auth-methods.json app/config/events.json app/config/function-frameworks.json /usr/src/code/app/config/
+ COPY app/config/variables.json /usr/src/code/app/config/
+-COPY app/config/templates/function.json /usr/src/code/app/config/templates/
++COPY app/config/templates/function.json app/config/templates/site.json /usr/src/code/app/config/templates/
+ COPY app/config/runtime-stages.json app/config/services.json app/config/sdk-security.json app/config/frameworks.json app/config/regions.json app/config/protocols.json app/config/oAuthProviders.json app/config/videos-codecs.json /usr/src/code/app/config/
+ COPY app/config/locale/codes.json app/config/locale/languages.json app/config/locale/templates.json /usr/src/code/app/config/locale/
+ COPY app/config/scopes/project.json app/config/scopes/organization.json /usr/src/code/app/config/scopes/
 ```
 
 ---
 
-### Incident Patch 3: `85c95076` (2026-12-23)
-**Commit Message**: Merge pull request #17806 from appwrite/fix/upsert-locking-read
+### Incident Patch 3: `ad6deb15` (2026-12-30)
+**Commit Message**: revert(console): keep the browser's saved visitor country
 
-fix(database): repeat an upsert's locking read after a deadlock
+The visitor's country stays cached as it was.
 
-**File**: `crates/utopia/database/src/database/documents/upsert.rs` (modified, +37/-2)
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `apps/console/src/lib/locale/prefetch-locale.ts` (modified, +1/-4)
 ```diff
-@@ -4,6 +4,7 @@
- 
- use std::collections::{HashMap, HashSet};
- use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
-+use std::time::Duration;
- 
- use super::super::filters::key_text;
- use super::super::transactions::AfterCommit;
-@@ -31,6 +32,10 @@ use crate::value::{Ext, Str, Value, to_text};
- /// again (`CREATE_RETRIES`).
- const CREATE_RETRIES: usize = 2;
- 
-+/// How many times a locking read that no transaction encloses runs again
-+/// after a deadlock (`DEADLOCK_RETRIES`).
-+const DEADLOCK_RETRIES: u64 = 2;
-+
- /// The most documents one locking read asks for (`LOCK_BATCH_SIZE`). For more, MariaDB scans and
- /// locks the whole table even when told which index to read.
- const LOCK_BATCH_SIZE: usize = 500;
-@@ -171,6 +176,31 @@ enum Merged {
-     Unchanged(Document),
+@@ -29,12 +29,9 @@ export function isPrefetchedLocale(value: unknown): value is Models.Locale {
+ /**
+  * Starts locale.get() as soon as HTML parses, in parallel with the app bundle.
+  * Must run after the runtime-config ScriptOnce so the endpoint is available.
+- *
+- * `no-store` because the API lets browsers keep the answer for 45 days, and a
+- * visitor who travels or turns a VPN off would see the last country's prices.
+  */
+ export function getLocalePrefetchScript(): string {
+-  return `(function(){try{var c=window.${RUNTIME_CONFIG_WINDOW_KEY}||{};var e=String(c.appwriteEndpoint||'').replace(/\\/$/,'');if(!e)return;window.${LOCALE_PREFETCH_WINDOW_KEY}=fetch(e+'/locale',{cache:'no-store',credentials:'include',headers:{'X-Appwrite-Project':'console'}}).then(function(r){return r.ok?r.json():null}).then(function(j){window.${LOCALE_PREFETCH_RESULT_KEY}=j;return j}).catch(function(){return null});}catch(e){}})();`
++  return `(function(){try{var c=window.${RUNTIME_CONFIG_WINDOW_KEY}||{};var e=String(c.appwriteEndpoint||'').replace(/\\/$/,'');if(!e)return;window.${LOCALE_PREFETCH_WINDOW_KEY}=fetch(e+'/locale',{credentials:'include',headers:{'X-Appwrite-Project':'console'}}).then(function(r){return r.ok?r.json():null}).then(function(j){window.${LOCALE_PREFETCH_RESULT_KEY}=j;return j}).catch(function(){return null});}catch(e){}})();`
  }
  
-+/// Runs a locking read that no transaction encloses, and runs it again after
-+/// a deadlock or a serialization failure, at most [`DEADLOCK_RETRIES`] times
-+/// (`repeatOnDeadlock()`). A lock wait timeout is returned at once, as it
-+/// already waited the engine's limit.
-+async fn repeat_on_deadlock<T, F, Fut>(mut read: F) -> Result<T>
-+where
-+    F: FnMut() -> Fut,
-+    Fut: Future<Output = Result<T>>,
-+{
-+    let mut attempt = 0;
-+    loop {
-+        match read().await {
-+            Err(error)
-+                if attempt < DEADLOCK_RETRIES
-+                    && error.kind() == Kind::Contention
-+                    && matches!(error.state(), Some("40001" | "40P01")) =>
-+            {
-+                attempt += 1;
-+                utopia_async::sleep(Duration::from_millis(50 * attempt)).await;
-+            }
-+            result => return result,
-+        }
-+    }
-+}
-+
- impl Database {
-     /// Creates the document, or updates the stored one of its id
-     /// (`upsertDocument()`); returns it as written, or the stored one when
-@@ -555,8 +585,13 @@ impl Database {
-         let mut attempt = 0;
-         loop {
-             // Populated from the locked rows instead
--            let find = self.find_documents_to_upsert(upsert.collection, input, failure.is_some());
--            let stored = self.skip_relationships(find).await?;
-+            let lock = failure.is_some();
-+            let find = || self.skip_relationships(self.find_documents_to_upsert(upsert.collection, input, lock));
-+            let stored = if lock && !upsert.adapter.in_transaction() {
-+                Box::pin(repeat_on_deadlock(find)).await?
-+            } else {
-+                find().await?
-+            };
-             if let Some((duplicate, created)) = failure.take()
-                 && !stored.iter().any(|(key, _)| created.contains(key))
-             {
+ export function readPrefetchedLocaleSync(): Models.Locale | null {
 ```
 
-**File**: `crates/utopia/database/src/database/documents/upsert_race/creates.rs` (modified, +100/-1)
+**File**: `apps/console/src/lib/react-query/hooks/locale.ts` (modified, +0/-2)
 ```diff
-@@ -7,7 +7,10 @@
- use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
- use std::sync::{Arc, Mutex};
- 
--use super::{PLAYERS, Race, Upsert, after_existence_read, assert_stored, document, player, race, reads, seed, string};
-+use super::{
-+    Interleaving, PLAYERS, Race, Upsert, after_existence_read, assert_stored, document, player, race, reads, seed,
-+    string,
-+};
- use crate::adapter::Adapter;
- use crate::database::readback::{Verdict, capture};
- use crate::database::testing::block_on;
-@@ -312,6 +315,102 @@ fn a_retried_batch_asks_for_at_most_500_documents_per_locking_read() {
-     });
- }
- 
-+/// Has the peer create `rookie` right after the upsert's existence read, and fails the locking reads
-+/// that follow the collision with `error`, `times` times. Returns how many it failed.
-+///
-+/// PHP: `UpsertRaceTest::failLockingRead()`.
-+fn fail_locking_read(engine: &Interleaving, peer: Database, error: Error, times: usize) -> Arc<AtomicUsize> {
-+    let failures = Arc::new(AtomicUsize::new(0));
-+    let failed = failures.clone();
-+    let created = AtomicBool::new(false);
-+    engine.after_find(move |reads| {
-+        let read = reads.last()?;
-+        if read.collection != PLAYERS {
-+            return None;
-+        }
-+        if !created.swap(true, Ordering::SeqCst) {
-+            let peer = peer.clone();
-+            return Some(Box::pin(async move { peer.upsert_document(PLAYERS, banned("rookie")).await.map(drop) }));
-+        }
-+        if !read.locking || failed.load(Ordering::SeqCst) >= times {
-+            return None;
-+        }
-+        failed.fetch_add(1, Ordering::SeqCst);
-+        let error = error.clone();
-+        Some(Box::pin(async move { Err(error) }))
-+    });
-+    failures
-+}
-+
-+fn contention(message: &str, state: &str) -> Error {
-+    Error::new(Kind::Contention, message.to_owned()).with_string_code(state.as_bytes())
-+}
-+
-+/// PHP: `UpsertRaceTest::testALockingReadIsRepeatedAfterADeadlock`.
-+#[test]
-+fn a_locking_read_is_repeated_after_a_deadlock() {
-+    block_on(async {
-+        for state in ["40001", "40P01"] {
-+            let Race { database, engine, peer } = race(false).await;
-+            let failures = fail_locking_read(&engine, peer, contention("Deadlock detected", state), 2);
-+
-+            upsert_many(&database, vec![player("rookie", 1)], BATCH_SIZE).await.expect("the read succeeds at last");
-+
-+            assert_eq!(failures.load(Ordering::SeqCst), 2, "{state}: the read failed twice");
-+            assert_eq!(engine.upserts(), 2, "{state}: the create collided, and the retry updated the document once");
-+            assert_stored(&database, "rookie", 1, "banned", None, state).await;
-+        }
-+    });
-+}
-+
-+/// PHP: `UpsertRaceTest::testALockingReadThatKeepsFailingOrTimesOutFailsTheUpsert`.
-+#[test]
-+fn a_locking_read_that_keeps_failing_or_times_out_fails_the_upsert() {
-+    block_on(async {
-+        for (message, state, times) in [("Deadlock detected", "40001", 3), ("Lock wait timeout exceeded", "HY000", 1)] {
-+            let Race { database, engine, peer } = race(false).await;
-+            let failures = fail_locking_read(&engine, peer, contention(message, state), times);
-+
-+            let error = upsert_many(&database, vec![player("rookie", 1)], BATCH_SIZE)
-+                .await
-+                .expect_err("The upsert fails with the error of the read");
-+
-+            assert_eq!((error.kind(), error.message(), error.state()), (Kind::Contention, message, Some(state)));
-+            assert_eq!(failures.load(Ordering::SeqCst), times, "{message}");
-+            assert_eq!(engine.upserts(), 1, "{message}: nothing is written after the read failed");
-+        }
-+    });
-+}
-+
-+/// PHP: `UpsertRaceTest::testALockingReadInAnOuterTransactionIsNotRepeatedOnItsOwn`.
-+#[test]
-+fn a_locking_read_in_an_outer_transaction_is_not_repeated_on_its_own() {
-+    block_on(async {
-+        let Race { database, engine, peer } = race(false).await;
-+        let failures = fail_locking_read(&engine, peer, contention("Deadlock detected", "40001"), 1);
-+        let outcomes = Mutex::new(Vec::new());
-+
-+        database
-+            .with_transaction(|| async {
-+                let written = upsert_many(&database, vec![active("rookie", 1)], BATCH_SIZE).await;
-+                let outcome =
-+                    written.as_ref().map_or_else(|error| error.message().to_owned(), |_| "written".to_owned());
-+                outcomes.lock().unwrap().push(outcome);
-+                written
-+            })
-+            .await
-+            .expect("the outer transaction runs again");
-+
-+        assert_eq!(failures.load(Ordering::SeqCst), 1);
-+        assert_eq!(
-+            *outcomes.lock().unwrap(),
-+            ["Deadlock detected", "written"],
-+            "The upsert fails at once, and the outer transaction runs again as a whole"
-+        );
-+        assert_stored(&database, "rookie", 1, "active", None, "enclosed").await;
-+    });
-+}
-+
- /// PHP: `Database::upsertBatch()`, which runs a colliding batch a
+@@ -63,8 +63,6 @@ async function fetchLocaleDirect(): Promise<Models.Locale> {
+   const endpoint = getApiEndpoint().replace(/\/$/, '')
+   const res = await fetch(`${endpoint}/locale`, {
+     method: 'GET',
+-    // The country can change between visits; see getLocalePrefetchScript.
+-    cache: 'no-store',
+     credentials: 'include',
+     headers: { 'X-Appwrite-Project': 'console' },
+   })
+```
+
+**File**: `apps/console/tests/unit/visitor-locale-cache.test.ts` (removed, +0/-42)
+```diff
+@@ -1,42 +0,0 @@
+-import { afterEach, describe, expect, test } from 'bun:test'
+-import { getLocalePrefetchScript } from '@/lib/locale/prefetch-locale'
+-import { fetchLocale } from '@/lib/react-query/hooks/locale'
+-import { RUNTIME_CONFIG_WINDOW_KEY } from '@/lib/runtime-config-shared'
+-
+-/** The API lets browsers keep a visitor's country for 45 days. */
+-describe('the visitor country is asked for on every visit', () => {
+-  const realFetch = globalThis.fetch
+-
+-  afterEach(() => {
+-    globalThis.fetch = realFetch
+-  })
+-
+-  function recordRequests() {
+-    const requests: Array<{ url: string; cache?: RequestCache }> = []
+-    const fetch = async (url: string, init?: RequestInit) => {
+-      requests.push({ url, cache: init?.cache })
+-      return Response.json({ countryCode: 'CZ', eu: true })
+-    }
+-    return { requests, fetch: fetch as unknown as typeof globalThis.fetch }
+-  }
+-
+-  test('by the script in the page', async () => {
+-    const { requests, fetch } = recordRequests()
+-    const page: Record<string, unknown> = {
+-      [RUNTIME_CONFIG_WINDOW_KEY]: { appwriteEndpoint: 'https://api.test/v1/' },
+-    }
+-    new Function('window', 'fetch', getLocalePrefetchScript())(page, fetch)
+-
+-    expect(requests).toEqual([
+-      { url: 'https://api.test/v1/locale', cache: 'no-store' },
+-    ])
+-  })
+-
+-  test('by the app when the page has no answer', async () => {
+-    const { requests, fetch } = recordRequests()
+-    globalThis.fetch = fetch
+-
+-    expect(await fetchLocale()).toMatchObject({ countryCode: 'CZ' })
+-    expect(requests.map(({ cache }) => cache)).toEqual(['no-store'])
+-  })
+-})
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #17820** (2026-12-23): fix(clickhouse): repeat a read-only query after a reused connection is reset (@ChiragAgg5k)
-- **PR #17819** (2026-12-23): fix(databases): compare a commit's operations with the locked transaction (@ChiragAgg5k)
-- **PR #17817** (2026-12-23): test(http): compare the request size of PHP and Rust on raw requests (@ChiragAgg5k)
-- **PR #17815** (2026-12-23): feat(core): let a route log the refusals it answers (@ChiragAgg5k)
-- **PR #17814** (2026-12-23): docs(functions): runtimes on self-hosted Appwrite are never retired (@levivannoort)
-- **PR #17813** (2026-12-23): ci: give the Extension tests a larger disk (@ChiragAgg5k)
+- **PR #18313** (2026-12-30): feat(console): price every EU country in euros (@eldadfux)
+- **PR #18309** (2026-12-30): docs(utopia): add the missing releases to the changelog (@ChiragAgg5k)
+- **PR #18306** (2026-12-30): feat(console): send the owner's details with a domain transfer in (@ChiragAgg5k)
+- **PR #18304** (2026-12-30): docs(sdks): list CLI 29.0.2 (@ChiragAgg5k)
+- **PR #18300** (2026-12-30): feat(encryption): add --purge to delete cached decrypted values (@ArnabChatterjee20k)
+- **PR #18299** (2026-12-30): Read the project key version from the request's project on upload (@ArnabChatterjee20k)
 
 ---
 
@@ -2565,36 +2902,49 @@ fix(database): repeat an upsert's locking read after a deadlock
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in update.rs
+## X. Empirical Invariant Guard in mod.rs
 
 **RULE**:
-When implementing operations in `crates/appwrite/databases/src/http/databases/transactions/update.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in appwrite/appwrite. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/appwrite/core/src/platform/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in appwrite/appwrite. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `300e8c5d`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `00e955cf`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/appwrite/databases/src/http/databases/transactions/update.rs`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/appwrite/core/src/platform/mod.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-/// `expected`, the operations it read, and claims only a transaction whose locked row counts that
-/// many.
-        if expected.is_some_and(|expected| current.get("operations") != Some(&Value::Int(expected as i64))) {
+    /// Runs when the database stopped the read of a list of a database's documents at its time
+    /// limit, before the 408 is sent (`DatabaseQueryTimeout`, where Cloud logs query timeouts). It is
+    /// not called for a list refused before it ran, or that failed before its queries were read. It
+    /// must not fail the request. Nothing by default.
+    fn query_timeout(&self, _context: &Context, _query: &TimedOutQuery<'_>) {}
+
+/// A list of a database's documents the database stopped at its time limit, as
+/// [`Hooks::query_timeout`] sees it.
+pub struct TimedOutQuery<'a> {
+    /// How long the list had run, in milliseconds; for `cursor`, how long its lookup had.
+    pub duration_ms: f64,
+    /// The limit the database stopped it at, in milliseconds (`x-appwrite-timeout` in development).
+    pub timeout_ms: i64,
+    /// What was being read when it stopped: `cursor` for the document a cursor names, `page` or
+    /// `count`, or `transaction` for a list over a transaction's staged rows, whose reads are one.
+    pub stage: &'static str,
+    /// The database (`databases` document).
+    pub database: &'a utopia_database::Document,
+    /// The collection or table (`database_<sequence>
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-/// `expected`, the operations it read, and claims only a transaction that still holds that many.
-        if let Some(expected) = expected
-            && transaction::staged_count(db, &current, expected as i64 + 1).await? != expected
-        {
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `300e8c5d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `00e955cf` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

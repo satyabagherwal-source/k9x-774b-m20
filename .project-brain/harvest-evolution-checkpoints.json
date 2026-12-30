@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T15:08:25.372Z",
+  "last_updated": "2026-12-30T15:27:32.029Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-30T10:05:32.788Z",
@@ -1678,7 +1678,7 @@
       "staged_for_review": 1
     },
     "hf-ccore-qwen3.5-4b-3d-coder-learnings.md": {
-      "processed_at": "2026-12-22T09:59:04.870Z",
+      "processed_at": "2026-12-30T15:27:26.352Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -2053,9 +2053,9 @@
       "staged_for_review": 0
     },
     "appwrite-appwrite-learnings.md": {
-      "processed_at": "2026-12-26T08:52:29.675Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-30T15:27:27.586Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "provablehq-snarkos-learnings.md": {
       "processed_at": "2026-12-30T07:10:36.119Z",
@@ -4463,7 +4463,7 @@
       "staged_for_review": 1
     },
     "ducaale-xh-learnings.md": {
-      "processed_at": "2026-12-28T15:20:11.196Z",
+      "processed_at": "2026-12-30T15:27:21.430Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5523,7 +5523,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 14850,
+  "total_dossiers_evaluated": 14853,
   "total_canonical_promoted": 1294,
-  "total_staged_for_review": 11024
+  "total_staged_for_review": 11026
 }

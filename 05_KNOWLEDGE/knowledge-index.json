@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-30T15:08:25.082Z",
+  "last_updated": "2026-12-30T15:27:31.645Z",
   "total_verified_learnings": 9453,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42933,
+  "total_items": 42937,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114518,10 +114518,10 @@
       "relative_path": "08_VERIFICATION/appwrite-appwrite-verification-protocol-empirical-defect-shield-for-appwrite-app.md",
       "title": "Verification Protocol: Empirical Defect Shield for appwrite/appwrite",
       "repository": "appwrite/appwrite",
-      "source_version": "c53dfd56",
-      "content_hash": "0107561dd035396b24ade95b2f13c542dfdd3b6ac6a272fa9fad8924419b8c5a",
+      "source_version": "7e7c81f0",
+      "content_hash": "480a30fa5e1aa860b03de38d7ce0b17ec881c8a902c3512d71b7d7eda9c8a94d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T08:46:15.645Z"
+      "persisted_at": "2026-12-30T15:27:10.290Z"
     },
     "candidate_directive-add-patch-cluster-consensus_state-api-to-fix-consensus-state-11411": {
       "item_id": "candidate_directive-add-patch-cluster-consensus_state-api-to-fix-consensus-state-11411",
@@ -114591,9 +114591,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for appwrite-appwrite-learnings",
       "repository": "appwrite-appwrite-learnings",
       "source_version": "HEAD",
-      "content_hash": "3cc1cd37a1df109265bf8390ea6e89c10dd084807f2891b8aa489b882265bf5c",
+      "content_hash": "254ce6d7fa482b408149c47b12a625ad29d4fc427f9a03ba62a0fb22520952e3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T08:52:32.983Z"
+      "persisted_at": "2026-12-30T15:27:31.645Z"
     },
     "domain_intelligence-architecture-intelligence-provablehq-snarkos-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-provablehq-snarkos-learnings-core-invariants",
@@ -213791,26 +213791,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 7938,
       "title": "Empirical Invariant Guard in mod.rs",
-      "source_url": "https://github.com/rtk-ai/rtk",
-      "source_version": "bfdbcec4",
+      "source_url": "https://github.com/appwrite/appwrite",
+      "source_version": "7e7c81f0",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-25T14:06:39.377Z"
+      "verified_at": "2026-12-30T15:27:07.740Z"
     },
     "candidate_directive-empirical-invariant-guard-in-mod-rs": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-mod-rs",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-DXDD-empirical-invariant-guard-in-mod-rs.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-GS21-empirical-invariant-guard-in-mod-rs.md",
       "title": "Empirical Invariant Guard in mod.rs",
-      "repository": "rtk-ai-rtk-learnings",
+      "repository": "appwrite-appwrite-learnings",
       "source_version": "HEAD",
-      "content_hash": "170eb12ad8615912d287db8bb3877158c3d19b5e24daae570790a1acc7d7b719",
+      "content_hash": "8fd9cad631f397fb9cb881cd601602f0c166cffcb9be0cf97aa20b67a51c4a4d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T14:06:57.075Z"
+      "persisted_at": "2026-12-30T15:27:30.314Z"
     },
     "domain_intelligence-architecture-intelligence-embassy-rs-embassy-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-embassy-rs-embassy-core-invariants",
@@ -250082,8 +250082,8 @@
       "slug": "greptimeteam-greptimedb",
       "platform": "github",
       "source_url": "https://github.com/GreptimeTeam/greptimedb",
-      "source_version": "ada76552",
-      "content_hash": "573c857a62d073f690eb0ad9e518418c03380e143ba6d5fe4473298917a94dcb",
+      "source_version": "bd64fcd2",
+      "content_hash": "316e1c4a542b02d06345af4ff4f16c734264c8c0f3b26f5737de2fc39f72a8ec",
       "dossier_path": "07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md",
       "promoted_rules": [
@@ -250266,6 +250266,11 @@
           "number": 16361,
           "title": "flush by the size of the object store WAL history",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16637,
+          "title": "stop RDS election leaders before their lease expires",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -250273,7 +250278,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T02:58:28.459Z",
+      "verified_at": "2026-12-30T15:27:15.889Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -250315,10 +250320,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-greptimeteam-greptimedb-architecture-intelligence-greptimeteam-greptimedb-core-i.md",
       "title": "Architecture Intelligence: GreptimeTeam/greptimedb Core Invariants",
       "repository": "GreptimeTeam/greptimedb",
-      "source_version": "3b934e74",
-      "content_hash": "011ff4ab552beb0d86453495106efa563d990732e7b238b2e82a52f64cb9e053",
+      "source_version": "bd64fcd2",
+      "content_hash": "84a8672d83be63e24005314f8242407591ed2301f6d128ce8070c3d2ce2ee8d5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-27T12:13:18.561Z"
+      "persisted_at": "2026-12-30T15:27:17.604Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-greptimeteam-greptimedb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-greptimeteam-greptimedb",
@@ -250327,10 +250332,10 @@
       "relative_path": "08_VERIFICATION/greptimeteam-greptimedb-verification-protocol-empirical-defect-shield-for-grepti.md",
       "title": "Verification Protocol: Empirical Defect Shield for GreptimeTeam/greptimedb",
       "repository": "GreptimeTeam/greptimedb",
-      "source_version": "ada76552",
-      "content_hash": "cc972f22c1b553d9d31cd7d05b24a31ee27ed9148486507e5c201ef37fef93e4",
+      "source_version": "bd64fcd2",
+      "content_hash": "77c363e8ffb38a40ce013b65ed994b35c531e7fdb78c816761f13c619aae5303",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T02:58:30.479Z"
+      "persisted_at": "2026-12-30T15:27:18.056Z"
     },
     "candidate_directive-gh-51043-python-reject-null-required-arrow-objects": {
       "item_id": "candidate_directive-gh-51043-python-reject-null-required-arrow-objects",
@@ -297010,11 +297015,16 @@
       "slug": "appwrite-appwrite",
       "platform": "github",
       "source_url": "https://github.com/appwrite/appwrite",
-      "source_version": "c53dfd56",
-      "content_hash": "804f93525bb127198aac1bc4e3ae0d8cce7c3e1671136a9f329c6d2bc6839928",
+      "source_version": "7e7c81f0",
+      "content_hash": "7995ae119cb13e9c40ff0fb53beaf9b612fca6d3f6cfcff50fd18f152fa9687f",
       "dossier_path": "07_PROJECT_LEARNING/appwrite-appwrite-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/appwrite-appwrite-learnings.md",
       "promoted_rules": [
+        {
+          "number": 7938,
+          "title": "Empirical Invariant Guard in mod.rs",
+          "status": "ALREADY_PRESENT_VERIFIED"
+        },
         {
           "number": 8905,
           "title": "Empirical Invariant Guard in CreateDatabaseSummary.tsx",
@@ -297111,7 +297121,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-26T08:46:12.686Z",
+      "verified_at": "2026-12-30T15:27:07.740Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -306959,7 +306969,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ccore/Qwen3.5-4B-3D-Coder",
       "source_version": "hf-ccore-qwen3.5-4b-3d-coder",
-      "content_hash": "0acd6b7e8a0830df155fbd41710e8b4cd6fee136e04f5afdc19017dd562eec85",
+      "content_hash": "99f87cecbdf94e06284c3ff74e2cf6153a0d7321bf50c499b2c00795a6233920",
       "dossier_path": "07_PROJECT_LEARNING/hf-ccore-qwen3.5-4b-3d-coder-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ccore-qwen3.5-4b-3d-coder-learnings.md",
       "promoted_rules": [],
@@ -306968,7 +306978,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T09:59:00.584Z",
+      "verified_at": "2026-12-30T15:27:00.048Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -306985,9 +306995,9 @@
       "title": "Research & Knowledge Intelligence: ccore/Qwen3.5-4B-3D-Coder Core Invariants",
       "repository": "ccore/Qwen3.5-4B-3D-Coder",
       "source_version": "hf-ccore-qwen3.5-4b-3d-coder",
-      "content_hash": "f1d34773c681d42cf68fc691db8268df253a6bc8f50a7b9550651662f1e29a37",
+      "content_hash": "d5d75e6e18c1a1ee57ff4c7577ea34008b40ba71db647b90d4b6b0166134943f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T09:59:01.627Z"
+      "persisted_at": "2026-12-30T15:27:01.270Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ccore-qwen3-5-4b-3d-coder-learnings-core-inva": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ccore-qwen3-5-4b-3d-coder-learnings-core-inva",
@@ -306997,9 +307007,9 @@
       "title": "Research & Knowledge Intelligence: hf-ccore-qwen3.5-4b-3d-coder-learnings Core Invariants",
       "repository": "hf-ccore-qwen3.5-4b-3d-coder-learnings",
       "source_version": "HEAD",
-      "content_hash": "a854a635fe78fc5abc9ed80d218c7a356cb96062aca5bf16a2a1a7d7f5401d5d",
+      "content_hash": "15cc79337dcbf901e15fe55060647632049b113b3f418488b34de01cd76be56f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T09:59:05.500Z"
+      "persisted_at": "2026-12-30T15:27:27.041Z"
     },
     "learn-huggingface-liquidai-lfm3-1-7b": {
       "learning_id": "learn-huggingface-liquidai-lfm3-1-7b",
@@ -316344,10 +316354,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-appwrite-appwrite-technical-construction-intelligence-appwrite-appwrite-core-inv.md",
       "title": "Technical Construction Intelligence: appwrite/appwrite Core Invariants",
       "repository": "appwrite/appwrite",
-      "source_version": "c53dfd56",
-      "content_hash": "866023b7532de1624e799af43f85f3e40bf6f68661917cf934dce61095ed9fb5",
+      "source_version": "7e7c81f0",
+      "content_hash": "dc713d28d739fe22c21af687685adf7df4f7182b9c9dbd57512928edc3301baf",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T08:46:15.231Z"
+      "persisted_at": "2026-12-30T15:27:09.382Z"
     },
     "learn-github-kubernetes-sigs-aws-load-balancer-controller": {
       "learning_id": "learn-github-kubernetes-sigs-aws-load-balancer-controller",
@@ -316642,9 +316652,9 @@
       "title": "Technical Construction Intelligence: appwrite-appwrite-learnings Core Invariants",
       "repository": "appwrite-appwrite-learnings",
       "source_version": "HEAD",
-      "content_hash": "c33f26e0bf2b117c0a4b9e238d6aa5c5ff5c7348b686ae15e271af7f3a4a415d",
+      "content_hash": "8ea72198f71adfcd01cbab1af5425de623a438aea5d74c7fd5bfd37d2a35ff0a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T08:52:32.512Z"
+      "persisted_at": "2026-12-30T15:27:30.804Z"
     },
     "domain_intelligence-architecture-intelligence-kubernetes-sigs-aws-load-balancer-controller-learnings": {
       "item_id": "domain_intelligence-architecture-intelligence-kubernetes-sigs-aws-load-balancer-controller-learnings",
@@ -343409,10 +343419,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/appwrite-appwrite-agent-contract-appwrite-appwrite-autonomous-specialist-persona.md",
       "title": "Agent Contract: appwrite/appwrite Autonomous Specialist Persona",
       "repository": "appwrite/appwrite",
-      "source_version": "300e8c5d",
-      "content_hash": "ddfffa8013e219298e4b91c635dff270af0aa2f69b3897467567a79fdb218705",
+      "source_version": "7e7c81f0",
+      "content_hash": "29bfcf53149a3e77ce849e0a1a632fad889b54a28fcc82150ffd8e0952777148",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T17:09:09.381Z"
+      "persisted_at": "2026-12-30T15:27:09.896Z"
     },
     "rule-9768": {
       "learning_id": "rule-9768",
@@ -343498,9 +343508,9 @@
       "title": "Agent Contract: appwrite-appwrite-learnings Autonomous Specialist Persona",
       "repository": "appwrite-appwrite-learnings",
       "source_version": "HEAD",
-      "content_hash": "558f34441d81be25e08f769af81f9b3604055652b4b8edfcfa65413d37f8441d",
+      "content_hash": "8be0d318e0cfb4e481047d714dc9ad61b5fe9d3d972b7be1fb819498b1243eec",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T17:09:23.948Z"
+      "persisted_at": "2026-12-30T15:27:31.253Z"
     },
     "rule-9770": {
       "learning_id": "rule-9770",
@@ -452660,8 +452670,8 @@
       "slug": "ducaale-xh",
       "platform": "github",
       "source_url": "https://github.com/ducaale/xh",
-      "source_version": "edf1ea5d",
-      "content_hash": "9c9f4dfc40dde6137bf5e2ad19946b0b23e5f383c25d5f090abe6088f7cd4e43",
+      "source_version": "769913cd",
+      "content_hash": "40f40b856f81fdf326651248531b973a6e47e2e0165b38f6d32fa05d94f0b171",
       "dossier_path": "07_PROJECT_LEARNING/ducaale-xh-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ducaale-xh-learnings.md",
       "promoted_rules": [
@@ -452689,6 +452699,11 @@
           "number": 16286,
           "title": "fixed subtract overflow error from --max-redirects=0",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16636,
+          "title": "Empirical Invariant Guard in ci.yaml",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -452696,7 +452711,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T15:20:00.774Z",
+      "verified_at": "2026-12-30T15:27:02.350Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -452738,10 +452753,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ducaale-xh-technical-construction-intelligence-ducaale-xh-core-invariants.md",
       "title": "Technical Construction Intelligence: ducaale/xh Core Invariants",
       "repository": "ducaale/xh",
-      "source_version": "edf1ea5d",
-      "content_hash": "e0dda55c3c14383a6c16dd87485813b24e27849c5d48429d383c3d6f4ac0e685",
+      "source_version": "769913cd",
+      "content_hash": "e388d3b5c972380de0575fc82514751d15e6e601a6e49fa565253e11d7e010bc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T15:20:01.932Z"
+      "persisted_at": "2026-12-30T15:27:04.131Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ducaale-xh": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ducaale-xh",
@@ -452750,10 +452765,10 @@
       "relative_path": "08_VERIFICATION/ducaale-xh-verification-protocol-empirical-defect-shield-for-ducaale-xh.md",
       "title": "Verification Protocol: Empirical Defect Shield for ducaale/xh",
       "repository": "ducaale/xh",
-      "source_version": "edf1ea5d",
-      "content_hash": "1200c1292710fc89b9c3a9eb0a103733701d2e26e8fd0313d4a36502099c1cb2",
+      "source_version": "769913cd",
+      "content_hash": "1f5c5eaed9f300ed284623d842d31eb698b49f6d0bf2cee2b06f61aca5569771",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T15:20:02.314Z"
+      "persisted_at": "2026-12-30T15:27:04.617Z"
     },
     "rule-12548": {
       "learning_id": "rule-12548",
@@ -452789,9 +452804,9 @@
       "title": "Technical Construction Intelligence: ducaale-xh-learnings Core Invariants",
       "repository": "ducaale-xh-learnings",
       "source_version": "HEAD",
-      "content_hash": "39b66b445f3ac2651e0a563b6ded3dc4afad0ff18441c2b93529be0b4cca1632",
+      "content_hash": "af0870d6f0f5ee098be931e47247c8ea1268a1c913f54aaeb472dfd334aeabc7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T15:20:13.882Z"
+      "persisted_at": "2026-12-30T15:27:25.461Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ducaale-xh-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ducaale-xh-learnings",
@@ -452801,9 +452816,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ducaale-xh-learnings",
       "repository": "ducaale-xh-learnings",
       "source_version": "HEAD",
-      "content_hash": "981a7d8be5c96e931245af3ccbabef45ac74dcdbe0ce4f192a1c4bf67d56b921",
+      "content_hash": "ea533460fc68fc376d78dafd636e3badfff895bc7b56771d82fae1fb8a251c54",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T15:20:14.186Z"
+      "persisted_at": "2026-12-30T15:27:25.917Z"
     },
     "rule-12549": {
       "learning_id": "rule-12549",
@@ -605873,6 +605888,58 @@
       "content_hash": "0c1a0adc73fc942ba7cfe78fa937665faddd7ee6ea29d418ec8d97fcf818af40",
       "domain_letter": "K",
       "persisted_at": "2026-12-30T15:08:24.371Z"
+    },
+    "rule-16636": {
+      "learning_id": "rule-16636",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16636,
+      "title": "Empirical Invariant Guard in ci.yaml",
+      "source_url": "https://github.com/ducaale/xh",
+      "source_version": "769913cd",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T15:27:02.350Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-ci-yaml": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-ci-yaml",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GNXB-empirical-invariant-guard-in-ci-yaml.md",
+      "title": "Empirical Invariant Guard in ci.yaml",
+      "repository": "ducaale-xh-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6752f5956d46b057d788df30fc075a8db66cf9502f05aa2877083d28f6daf3e3",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-30T15:27:24.960Z"
+    },
+    "rule-16637": {
+      "learning_id": "rule-16637",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16637,
+      "title": "stop RDS election leaders before their lease expires",
+      "source_url": "https://github.com/GreptimeTeam/greptimedb",
+      "source_version": "bd64fcd2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T15:27:15.889Z"
+    },
+    "candidate_directive-stop-rds-election-leaders-before-their-lease-expires": {
+      "item_id": "candidate_directive-stop-rds-election-leaders-before-their-lease-expires",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GHV5-stop-rds-election-leaders-before-their-lease-expires.md",
+      "title": "stop RDS election leaders before their lease expires",
+      "repository": "GreptimeTeam/greptimedb",
+      "source_version": "bd64fcd2",
+      "content_hash": "335424c37fbd099608cd637f241d71e2415187dd62a4947fdd41d9a61c9edca4",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-30T15:27:17.106Z"
     }
   },
   "ai-builder-brain": {

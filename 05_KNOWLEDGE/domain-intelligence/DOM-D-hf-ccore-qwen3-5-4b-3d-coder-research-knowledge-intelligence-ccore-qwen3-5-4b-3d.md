@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/ccore/Qwen3.5-4B-3D-Coder",
   "source_version": "hf-ccore-qwen3.5-4b-3d-coder",
   "license": "Open-Source",
-  "timestamp": "2026-12-22T09:59:01.626Z",
+  "timestamp": "2026-12-30T15:27:01.268Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-ccore-qwen3-5-4b-3d-coder",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [ccore/Qwen3.5-4B-3D-Coder](https://huggingface.co/ccore/Qwen3.5-4B-3D-Coder) (Revision: `hf-ccore-q`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-22T09:59:01.626Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-30T15:27:01.268Z`  
 > **Learning ID**: `learn-huggingface-ccore-qwen3-5-4b-3d-coder`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-ccore-qwen3.5-4b-3d-coder-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/ccore/Qwen3.5-4B-3D-Coder](https://huggingface.co/ccore/Qwen3.5-4B-3D-Coder))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T09:54:33.812Z  
+> **Harvest Timestamp**: 2026-12-30T15:26:59.257Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: ML Foundation Model
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 605866 downloads | 1073 likes
+- **Stars / Engagement**: 631715 downloads | 1078 likes
 
 ---
 

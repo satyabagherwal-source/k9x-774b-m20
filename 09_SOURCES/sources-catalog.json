@@ -2383,10 +2383,10 @@
     "repository": "ducaale/xh",
     "platform": "github",
     "sourceUrl": "https://github.com/ducaale/xh",
-    "sourceVersion": "edf1ea5d",
+    "sourceVersion": "769913cd",
     "license": "MIT",
-    "contentHash": "9c9f4dfc40dde6137bf5e2ad19946b0b23e5f383c25d5f090abe6088f7cd4e43",
-    "lastHarvestedAt": "2026-12-28T15:20:01.176Z",
+    "contentHash": "40f40b856f81fdf326651248531b973a6e47e2e0165b38f6d32fa05d94f0b171",
+    "lastHarvestedAt": "2026-12-30T15:27:03.008Z",
     "learningId": "learn-github-ducaale-xh"
   },
   "nervjs-taro": {
@@ -5373,10 +5373,10 @@
     "repository": "GreptimeTeam/greptimedb",
     "platform": "github",
     "sourceUrl": "https://github.com/GreptimeTeam/greptimedb",
-    "sourceVersion": "ada76552",
+    "sourceVersion": "bd64fcd2",
     "license": "Apache-2.0",
-    "contentHash": "573c857a62d073f690eb0ad9e518418c03380e143ba6d5fe4473298917a94dcb",
-    "lastHarvestedAt": "2026-12-29T02:58:28.961Z",
+    "contentHash": "316e1c4a542b02d06345af4ff4f16c734264c8c0f3b26f5737de2fc39f72a8ec",
+    "lastHarvestedAt": "2026-12-30T15:27:16.513Z",
     "learningId": "learn-github-greptimeteam-greptimedb"
   },
   "heroui-inc-heroui-native": {
@@ -10323,10 +10323,10 @@
     "repository": "appwrite/appwrite",
     "platform": "github",
     "sourceUrl": "https://github.com/appwrite/appwrite",
-    "sourceVersion": "c53dfd56",
+    "sourceVersion": "7e7c81f0",
     "license": "BSD-3-Clause",
-    "contentHash": "804f93525bb127198aac1bc4e3ae0d8cce7c3e1671136a9f329c6d2bc6839928",
-    "lastHarvestedAt": "2026-12-26T08:46:13.189Z",
+    "contentHash": "7995ae119cb13e9c40ff0fb53beaf9b612fca6d3f6cfcff50fd18f152fa9687f",
+    "lastHarvestedAt": "2026-12-30T15:27:08.260Z",
     "learningId": "learn-github-appwrite-appwrite"
   },
   "expo-expo": {
@@ -11295,8 +11295,8 @@
     "sourceUrl": "https://huggingface.co/ccore/Qwen3.5-4B-3D-Coder",
     "sourceVersion": "hf-ccore-qwen3.5-4b-3d-coder",
     "license": "Open-Source",
-    "contentHash": "0acd6b7e8a0830df155fbd41710e8b4cd6fee136e04f5afdc19017dd562eec85",
-    "lastHarvestedAt": "2026-12-22T09:59:01.113Z",
+    "contentHash": "99f87cecbdf94e06284c3ff74e2cf6153a0d7321bf50c499b2c00795a6233920",
+    "lastHarvestedAt": "2026-12-30T15:27:00.614Z",
     "learningId": "learn-huggingface-ccore-qwen3-5-4b-3d-coder"
   },
   "agilerl-agilerl": {

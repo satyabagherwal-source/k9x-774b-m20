@@ -22859,3 +22859,7 @@
 | `CYCLE-20261230-RMRT` | `2026-12-30T15:07:57.065Z` | `baidu/Unlimited-OCR-2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baidu-unlimited-ocr-2-learnings.md` | Yes (`dfce4740...`) |
 | `CYCLE-20261230-RPFM` | `2026-12-30T15:08:00.514Z` | `max-sixty/worktrunk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16634` | Yes (`edda99ea...`) |
 | `CYCLE-20261230-S0T9` | `2026-12-30T15:08:15.261Z` | `yugabyte/yugabyte-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16635` | Yes (`361dd4a9...`) |
+| `CYCLE-20261230-G54U` | `2026-12-30T15:27:00.606Z` | `ccore/Qwen3.5-4B-3D-Coder` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ccore-qwen3.5-4b-3d-coder-learnings.md` | Yes (`99f87cec...`) |
+| `CYCLE-20261230-G6ZD` | `2026-12-30T15:27:03.001Z` | `ducaale/xh` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16636` | Yes (`40f40b85...`) |
+| `CYCLE-20261230-GB19` | `2026-12-30T15:27:08.254Z` | `appwrite/appwrite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7938` | Yes (`7995ae11...`) |
+| `CYCLE-20261230-GHEJ` | `2026-12-30T15:27:16.507Z` | `GreptimeTeam/greptimedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16637` | Yes (`316e1c4a...`) |
