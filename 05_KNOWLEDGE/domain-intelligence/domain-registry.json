@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T00:59:34.490Z",
+  "last_updated": "2026-12-30T01:13:57.320Z",
   "total_records": 5020,
   "domains": {
     "A": {
@@ -19035,8 +19035,8 @@
       "title": "Architecture Intelligence: biomejs/biome Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-biomejs-biome-architecture-intelligence-biomejs-biome-core-invariants.md",
       "repository": "biomejs/biome",
-      "content_hash": "63d09c24149d69edaa85243d0794ae64451618438411dba8720a3f99876a031d",
-      "created_at": "2026-12-28T01:12:36.122Z"
+      "content_hash": "7d845a6d29c7d4e7df108d533851382fa921566a1cf996eb0d4131411b111414",
+      "created_at": "2026-12-30T01:13:35.483Z"
     },
     "domain_intelligence-quality-verification-intelligence-apple-foundationdb-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-apple-foundationdb-core-invariants",
@@ -19095,8 +19095,8 @@
       "title": "Architecture Intelligence: biomejs-biome-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-biomejs-biome-learnings-architecture-intelligence-biomejs-biome-learnings-core-i.md",
       "repository": "biomejs-biome-learnings",
-      "content_hash": "123c4279b7ac321b4304720588279d7a9ee4020efc4d0b37ad21affc92410fdc",
-      "created_at": "2026-12-28T01:12:44.382Z"
+      "content_hash": "db007d1b4f7b71e3574793ef54e36847001661f481f83cbe955ef844c4a26cc9",
+      "created_at": "2026-12-30T01:13:53.444Z"
     },
     "DOM-L-817D65B4": {
       "record_id": "DOM-L-817D65B4",
@@ -21298,8 +21298,8 @@
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "content_hash": "36c8b655cdd3a20c7000a25f7bf47f28bad7ff4709affebacb242d3ada0fe27b",
-      "created_at": "2026-12-29T21:21:09.085Z"
+      "content_hash": "fde2a45eec597508d439fdd973492a59e9cd8b90ce80dd3c7457f254641f579c",
+      "created_at": "2026-12-30T01:13:47.903Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -24590,8 +24590,8 @@
       "title": "Quality & Verification Intelligence: matrixorigin/matrixone Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-matrixorigin-matrixone-quality-verification-intelligence-matrixorigin-matrixone-.md",
       "repository": "matrixorigin/matrixone",
-      "content_hash": "abc0615e0558f0894e9fde6510a08f5aac173c17cbeca1c3fda0179111ef5bc4",
-      "created_at": "2026-12-28T15:05:45.152Z"
+      "content_hash": "4c197f25344b7b99502aeed8d40373c18e0906771510b373efa6649721ed9f90",
+      "created_at": "2026-12-30T01:13:46.802Z"
     },
     "domain_intelligence-quality-verification-intelligence-matrixorigin-matrixone-learnings-core-invarian": {
       "record_id": "domain_intelligence-quality-verification-intelligence-matrixorigin-matrixone-learnings-core-invarian",
@@ -24599,8 +24599,8 @@
       "title": "Quality & Verification Intelligence: matrixorigin-matrixone-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-matrixorigin-matrixone-learnings-quality-verification-intelligence-matrixorigin-.md",
       "repository": "matrixorigin-matrixone-learnings",
-      "content_hash": "82cd322123459fefa9ffb20f0e82108c499eb48e1a44241de0d721365ad9df71",
-      "created_at": "2026-12-28T15:05:56.558Z"
+      "content_hash": "6c9324c592b271587c47dd59c111c1c97d632de6c4141463b02ea975d8692ae4",
+      "created_at": "2026-12-30T01:13:55.359Z"
     },
     "domain_intelligence-research-knowledge-intelligence-mistralai-mistral-large-4-1t-a52b-core-invariant": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-mistralai-mistral-large-4-1t-a52b-core-invariant",
@@ -30910,8 +30910,8 @@
       "title": "Architecture Intelligence: bitterbot-ai-bitterbot-desktop-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-learnings-architecture-intelligence-bitterbot-ai-.md",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
-      "content_hash": "bc918cb6436a25e91a79db0cca2de7e04357361b5caaf4a63e4435a206a8775f",
-      "created_at": "2026-12-29T01:46:12.852Z"
+      "content_hash": "e4b169ab12c1375471d7ce71ceed035df308ae5989efb44f295342b9dfdb8d4d",
+      "created_at": "2026-12-30T01:13:57.320Z"
     },
     "domain_intelligence-research-knowledge-intelligence-lodestones-kromoss-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-lodestones-kromoss-core-invariants",

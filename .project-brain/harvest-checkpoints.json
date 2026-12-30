@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-30T00:59:11.583Z",
+  "last_updated": "2026-12-30T01:13:47.110Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3591,14 +3591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "content_hash": "3b0ae14faa3c890112e933e5489be65c475fdba904c5137e3478301100b14810",
-      "verified_at": "2026-12-29T21:21:08.027Z",
+      "content_hash": "57472675d3db610d9449bdbd0328f3a214ad4890b3ef02e474eb24f216262d6c",
+      "verified_at": "2026-12-30T01:13:47.109Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T21:21:08.027Z"
+      "last_updated": "2026-12-30T01:13:47.109Z"
     },
     "adobe/react-spectrum": {
       "repository": "adobe/react-spectrum",
@@ -4881,14 +4881,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-matrixorigin-matrixone",
-      "content_hash": "9a519027d07dbd5b2b3edfbbda7afcd9f196ba23f5626b7d597d8baf703e2c91",
-      "verified_at": "2026-12-28T15:05:44.749Z",
+      "content_hash": "fb01902faf50c0daff5af1da7fa8e4087db6f6a963e5a907ceb4a7d46073b9d7",
+      "verified_at": "2026-12-30T01:13:45.971Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T15:05:44.749Z"
+      "last_updated": "2026-12-30T01:13:45.971Z"
     },
     "fallow-rs/fallow": {
       "repository": "fallow-rs/fallow",
@@ -11511,14 +11511,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-biomejs-biome",
-      "content_hash": "16233b2c4c2ed27ab2f6ea881075203cab00501846df8355f489d9cf4a3da5e0",
-      "verified_at": "2026-12-28T01:12:35.163Z",
+      "content_hash": "7cb9089faf51fb39adc95e048aa720a0a4a4e3bc5c49b97d7f2b102a15bc1464",
+      "verified_at": "2026-12-30T01:13:34.688Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T01:12:35.163Z"
+      "last_updated": "2026-12-30T01:13:34.688Z"
     },
     "msasikanth/twine": {
       "repository": "msasikanth/twine",

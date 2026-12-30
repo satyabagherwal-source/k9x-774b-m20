@@ -65,30 +65,29 @@
     "lastVerified": "2026-12-29T12:08:58.676Z"
   },
   "bitterbot-ai-bitterbot-desktop": {
-    "name": "bitterbot-desktop",
+    "name": "Bitterbot-AI/bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-30T00:12:36.314Z",
-    "lastVerified": "2026-12-30T00:12:36.314Z",
+    "lastChecked": "2026-12-30T01:13:45.922Z",
+    "lastVerified": "2026-12-30T01:13:45.922Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-    "contentHash": "3b0ae14faa3c890112e933e5489be65c475fdba904c5137e3478301100b14810",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "contentHash": "57472675d3db610d9449bdbd0328f3a214ad4890b3ef02e474eb24f216262d6c",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "8f27eca0"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-30T00:59:16.532Z",
-    "lastVerified": "2026-12-30T00:59:16.532Z",
+    "lastChecked": "2026-12-30T01:13:51.056Z",
+    "lastVerified": "2026-12-30T01:13:51.056Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1568,12 +1567,12 @@
     "lastVerified": "2026-12-29T11:02:39.661Z"
   },
   "zama-ai-tfhe-rs": {
-    "name": "zama-ai/tfhe-rs",
+    "name": "tfhe-rs",
     "officialUrl": "https://github.com/zama-ai/tfhe-rs",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-29T17:36:06.352Z",
-    "lastVerified": "2026-12-29T17:36:06.352Z",
+    "lastChecked": "2026-12-30T01:13:36.304Z",
+    "lastVerified": "2026-12-30T01:13:36.304Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zama-ai-tfhe-rs",
@@ -1582,7 +1581,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "7f061536"
   },
   "alibaba-zvec": {
     "name": "alibaba/zvec",
@@ -3266,14 +3266,14 @@
     "officialUrl": "https://github.com/matrixorigin/matrixone",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-28T15:05:43.772Z",
-    "lastVerified": "2026-12-28T15:05:43.772Z",
+    "lastChecked": "2026-12-30T01:13:43.991Z",
+    "lastVerified": "2026-12-30T01:13:43.991Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-matrixorigin-matrixone",
-    "contentHash": "9a519027d07dbd5b2b3edfbbda7afcd9f196ba23f5626b7d597d8baf703e2c91",
-    "promotedRulesCount": 0,
-    "recentFixesCount": 19,
+    "contentHash": "fb01902faf50c0daff5af1da7fa8e4087db6f6a963e5a907ceb4a7d46073b9d7",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 18,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4682,9 +4682,9 @@
   "saltstack-salt": {
     "name": "salt",
     "officialUrl": "https://github.com/saltstack/salt",
-    "lastChecked": "2026-12-28T18:45:51.067Z",
+    "lastChecked": "2026-12-30T01:13:33.320Z",
     "revisionIdentifier": "e25996f4",
-    "lastVerified": "2026-12-28T18:45:51.067Z"
+    "lastVerified": "2026-12-30T01:13:33.320Z"
   },
   "tako8ki-gobang": {
     "name": "gobang",
@@ -7804,14 +7804,14 @@
     "officialUrl": "https://github.com/biomejs/biome",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T01:12:32.742Z",
-    "lastVerified": "2026-12-28T01:12:32.742Z",
+    "lastChecked": "2026-12-30T01:13:32.552Z",
+    "lastVerified": "2026-12-30T01:13:32.552Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-biomejs-biome",
-    "contentHash": "16233b2c4c2ed27ab2f6ea881075203cab00501846df8355f489d9cf4a3da5e0",
+    "contentHash": "7cb9089faf51fb39adc95e048aa720a0a4a4e3bc5c49b97d7f2b102a15bc1464",
     "promotedRulesCount": 1,
-    "recentFixesCount": 6,
+    "recentFixesCount": 14,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -11718,5 +11718,19 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "syntax-tree-mdast": {
+    "name": "mdast",
+    "officialUrl": "https://github.com/syntax-tree/mdast",
+    "lastChecked": "2026-12-30T01:13:28.186Z",
+    "revisionIdentifier": "c034ec9d",
+    "lastVerified": "2026-12-30T01:13:28.186Z"
+  },
+  "shiguangschedule-shiguangschedule": {
+    "name": "shiguangschedule",
+    "officialUrl": "https://github.com/ShiGuangSchedule/shiguangschedule",
+    "lastChecked": "2026-12-30T01:13:30.700Z",
+    "revisionIdentifier": "babfb6ce",
+    "lastVerified": "2026-12-30T01:13:30.700Z"
   }
 }

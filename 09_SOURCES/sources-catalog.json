@@ -2303,10 +2303,10 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "sourceVersion": "8f27eca0",
+    "sourceVersion": "428d6620",
     "license": "MIT",
-    "contentHash": "3b0ae14faa3c890112e933e5489be65c475fdba904c5137e3478301100b14810",
-    "lastHarvestedAt": "2026-12-29T21:21:08.015Z",
+    "contentHash": "57472675d3db610d9449bdbd0328f3a214ad4890b3ef02e474eb24f216262d6c",
+    "lastHarvestedAt": "2026-12-30T01:13:46.928Z",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop"
   },
   "adobe-react-spectrum": {
@@ -3173,10 +3173,10 @@
     "repository": "matrixorigin/matrixone",
     "platform": "github",
     "sourceUrl": "https://github.com/matrixorigin/matrixone",
-    "sourceVersion": "39f54eb5",
+    "sourceVersion": "f466a985",
     "license": "Apache-2.0",
-    "contentHash": "9a519027d07dbd5b2b3edfbbda7afcd9f196ba23f5626b7d597d8baf703e2c91",
-    "lastHarvestedAt": "2026-12-28T15:05:44.739Z",
+    "contentHash": "fb01902faf50c0daff5af1da7fa8e4087db6f6a963e5a907ceb4a7d46073b9d7",
+    "lastHarvestedAt": "2026-12-30T01:13:45.961Z",
     "learningId": "learn-github-matrixorigin-matrixone"
   },
   "fallow-rs-fallow": {
@@ -7643,10 +7643,10 @@
     "repository": "biomejs/biome",
     "platform": "github",
     "sourceUrl": "https://github.com/biomejs/biome",
-    "sourceVersion": "9d400611",
+    "sourceVersion": "9a64530b",
     "license": "Apache-2.0",
-    "contentHash": "16233b2c4c2ed27ab2f6ea881075203cab00501846df8355f489d9cf4a3da5e0",
-    "lastHarvestedAt": "2026-12-28T01:12:35.151Z",
+    "contentHash": "7cb9089faf51fb39adc95e048aa720a0a4a4e3bc5c49b97d7f2b102a15bc1464",
+    "lastHarvestedAt": "2026-12-30T01:13:34.678Z",
     "learningId": "learn-github-biomejs-biome"
   },
   "msasikanth-twine": {

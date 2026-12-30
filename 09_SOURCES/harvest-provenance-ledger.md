@@ -22737,3 +22737,6 @@ Every entry in this ledger must capture:
 | `learn-github-gauthierpiarrette-highball` | `https://github.com/gauthierpiarrette/highball` | `7aa738d8` | Multi-dimensional audit evidence | 2026-12-30T00:59:01.082Z |
 | `learn-github-pulumi-pulumi` | `https://github.com/pulumi/pulumi` | `e1064086` | Multi-dimensional audit evidence | 2026-12-30T00:59:04.029Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `a52547c8` | Multi-dimensional audit evidence | 2026-12-30T00:59:11.569Z |
+| `learn-github-biomejs-biome` | `https://github.com/biomejs/biome` | `9a64530b` | Multi-dimensional audit evidence | 2026-12-30T01:13:34.678Z |
+| `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `f466a985` | Multi-dimensional audit evidence | 2026-12-30T01:13:45.961Z |
+| `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `428d6620` | Multi-dimensional audit evidence | 2026-12-30T01:13:46.928Z |

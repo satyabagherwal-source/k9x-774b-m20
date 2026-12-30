@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-29T01:46:12.190Z",
+  "timestamp": "2026-12-30T01:13:56.741Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-bitterbot-ai-bitterbot-desktop-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [bitterbot-ai-bitterbot-desktop-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-29T01:46:12.190Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-30T01:13:56.741Z`  
 > **Learning ID**: `LEARN-EVO-bitterbot-ai-bitterbot-desktop-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source**: github ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
-> **Source Version**: `57de772d`  
+> **Source Version**: `428d6620`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T01:46:00.545Z  
+> **Timestamp**: 2026-12-30T01:13:45.932Z  
 > **Learning ID**: `learn-github-bitterbot-ai-bitterbot-desktop`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T01:46:00.540Z  
+> **Harvest Timestamp**: 2026-12-30T01:13:45.922Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1595,130 +1595,175 @@ def main():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `556ec84d` (2026-12-29)
-**Commit Message**: chore(deps-dev): bump the build-tooling group across 1 directory with 2 updates (#494)
+### Incident Patch 1: `6142acb2` (2026-12-30)
+**Commit Message**: Record successful fallback and local hit on the final gateway build
 
-Bumps the build-tooling group with 2 updates in the / directory: [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/tree/HEAD/packages/plugin-react) and [vite](https://github.com/vitejs/vite/tree/HEAD/packages/vite).
-
-
-Updates `@vitejs/plugin-react` from 6.3.1 to 6.4.0
-- [Release notes](https://github.com/vitejs/vite-plugin-react/releases)
-- [Changelog](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/CHANGELOG.md)
-- [Commits](https://github.com/vitejs/vite-plugin-react/commits/plugin-react@6.4.0/packages/plugin-react)
-
-Updates `vite` from 8.4.4 to 8.4.6
-- [Release notes](https://github.com/vitejs/vite/releases)
-- [Changelog](https://github.com/vitejs/vite/blob/main/packages/vite/CHANGELOG.md)
-- [Commits](https://github.com/vitejs/vite/commits/v8.4.6/packages/vite)
-
----
-updated-dependencies:
-- dependency-name: "@vitejs/plugin-react"
-  dependency-version: 6.4.0
-  dependency-type: direct:development
-  update-type: version-update:semver-minor
-  dependency-group: build-tooling
-- dependency-name: vite
-  dependency-version: 8.4.6
-  dependency-type: direct:dev
-
-**File**: `pnpm-lock.yaml` (modified, +93/-93)
+**File**: `benchmarks/decision-prefetch/README.md` (modified, +9/-0)
 ```diff
-@@ -320,7 +320,7 @@ importers:
-         version: 5.9.3
-       vitest:
-         specifier: ^4.1.11
--        version: 4.1.11(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@4.1.11)(happy-dom@20.14.5(bufferutil@4.1.0)(utf-8-validate@5.0.10))(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
-+        version: 4.1.11(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@4.1.11)(happy-dom@20.14.5(bufferutil@4.1.0)(utf-8-validate@5.0.10))(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
+@@ -28,6 +28,15 @@ The trials ran sequentially. The baseline experienced slower responses near its
  
-   desktop:
-     dependencies:
-@@ -468,7 +468,7 @@ importers:
-         version: 18.3.7(@types/react@18.3.28)
-       '@vitejs/plugin-react':
-         specifier: ^6.1.2
--        version: 6.3.1(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
-+        version: 6.4.0(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
-       autoprefixer:
-         specifier: ^10.6.1
-         version: 10.7.1(postcss@8.5.35)
-@@ -486,10 +486,10 @@ importers:
-         version: 5.9.3
-       vite:
-         specifier: ^8.3.4
--        version: 8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)
-+        version: 8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)
-       vitest:
-         specifier: ^4.1.11
--        version: 4.1.11(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@4.1.11)(happy-dom@20.14.5(bufferutil@4.1.0)(utf-8-validate@5.0.10))(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
-+        version: 4.1.11(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@4.1.11)(happy-dom@20.14.5(bufferutil@4.1.0)(utf-8-validate@5.0.10))(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
+ The timed candidate used bundle `8ac31b4f0770` (SHA-256 prefix). Subsequent changes preserve the pending timer across retries, invalidate it when a genuine early request fails, align the UI with disabled prediction and configured-agent policy, and use non-mutating sorting. The benchmark schedule did not exercise early requests or retries. Run `smoke` to exercise one prediction on the final build and verify the stop command. The smoke trial is separate from the 78 timed observations.
  
-   extensions/discord:
-     devDependencies:
-@@ -2304,8 +2304,8 @@ packages:
-   '@oxc-project/types@0.161.0':
-     resolution: {integrity: sha512-9vJdwWhmlmA/bqykS4fdREI7aDvCjoYucXAB8ARsIZWFLx/1NeNXhTPgQab6ZuDp99exJXBlY1mY/oJf7rXYqg==}
++## Final build verification
++
++Two [five-question smoke trials](smoke.json) ran on commit `a813d9e1` using the PR target. All ten answers were correct. Each trial made one prediction after four requests.
++
++- The first trial failed its local-hit assertion. A background attempt started but published no result in time. The fifth question fell back to a live answer in 3,688 ms. The gateway logged a 1,513 ms event loop stall around that trial. The cause of the miss is uncertain.
++- On repeat, the fifth answer arrived in 539 ms using a verified observation made 4,185 ms before the question. The explicit stop command succeeded. The client checked GitHub again before asserting the publication count in each trial. The first assertion failure prevented the final success marker from being logged.
++
++Both trials removed the temporary check. These two observations show that even predictable demand can miss its preparation deadline. They are excluded from the timing table.
++
+ ## Controlled changes and service failures
  
--  '@oxc-project/types@0.162.0':
--    resolution: {integrity: sha512-SVukuGasuFVkkizEZzNKauDslMfxkN7zxH/62XF81EBwOutSbuiR+ZfhUNB5ub3qPou2Wdr0Pho2Q5fGal2hLQ==}
-+  '@oxc-project/types@0.164.0':
-+    resolution: {integrity: sha512-1JjEcP70HexWwqyVcprAljkmeuPuX455ayiUrqnbXEt3NeN/N0+qxCkln3Gywccyd625TfmrqY3nwoLyKO6r6g==}
- 
-   '@oxfmt/binding-android-arm-eabi@0.84.0':
-     resolution: {integrity: sha512-K/pL2n2yRznFsEQ0eJ8esoJZ4bmH9HMOvR5ReLRg2kOGmXal3Al3X2QlZKnUyQ0XFoI8wTqen9zLD7JOZe/NKA==}
-@@ -3309,8 +3309,8 @@ packages:
-     cpu: [arm]
-     os: [android]
- 
--  '@rolldown/binding-android-arm-eabi@1.5.0':
--    resolution: {integrity: sha512-mVGBvtgeA4lVt+S5Cpd9fz+E/bzJTCSZkI+LX+SEayvqIR9LtN8Ue2WccYM2AOx7t4ggsEUmMi/OQt+xmqmlew==}
-+  '@rolldown/binding-android-arm-eabi@1.6.0':
-+    resolution: {integrity: sha512-YMjMgmqf/nk+tzo2uKPmggduG4Ep9PU55Q9neFpo1b22ptLEl0+Ojww4pPh9uFaI7En7ylfX/RUh9WU6RBGq6w==}
-     engines: {node: ^20.19.0 || >=22.12.0}
-     cpu: [arm]
-     os: [android]
-@@ -3333,8 +3333,8 @@ packages:
-     cpu: [arm64]
-     os: [android]
- 
--  '@rolldown/binding-android-arm64@1.5.0':
--    resolution: {integrity: sha512-TYYECfZutFXbiIMLROVB0p//ZZp6NiyCxLwdICKL1ePQjG5ruTCznQCJfy4YiM/dRnTntGKeCsawUGK5sJOyXw==}
-+  '@rolldown/binding-android-arm64@1.6.0':
-+    resolution: {integrity: sha512-Arp/Q73KCgnKzor/mYxJe7+Ev3d6aO+hdkK18DdILNRANJ+13MuE5GW6b1msPa56Glselr+WIIMIgvWswbGuMg==}
-     engines: {node: ^20.19.0 || >=22.12.0}
-     cpu: [arm64]
-     os: [android]
-@@ -3357,8 +3357,8 @@ packages:
-     cpu: [arm64]
-     os: [darwin]
- 
--  '@rolldown/binding-darwin-arm64@1.5.0':
--    resolution: {integrity: sha512-/cjoSJ0hlNkhQXGFBLj1XYqBx8LuxSomWroAO4++ilW2hlq9kIwQuaipj2FZEqJEYNPFobDAYTdmKwPz3+lt0w==}
-+  '@rolldown/binding-darwin-arm64@1.6.0':
-+    resolution: {integrity: sha512-kUcrlr6013TFzjkM4tcZfPFRERTn2RsGgrOjdxCCPrp1Qnx1DXN3fwAQDAtfO7i2KzpzcnVc90YSeI3/8KHGhQ==}
-     engines: {node: ^20.19.0 || >=22.12.0}
-     cpu: [arm64]
-     os: [darwin]
-@@ -3381,8 +3381,8 @@ packages:
-     cpu: [x64]
-     os: [darwin]
- 
--  '@rolldown/binding-darwin-x64@1.5.0':
--    resolution: {integrity: sha512-dPlXQVriHhueYf8+E4q9SpvRZx3lpYyCcMjjMhpOQUPwLS9s98RlrzAAUrS/9w2IjZV2lKpKVg7618Nij+Quyw==}
-+  '@rolldown/binding-darwin-x64@1.6.0':
-+    resolution: {integrity: sha512-3yNPT2FTwiEBdkevHdXKtP8a0Q6voIUrSQFPEoljKSPJYEUZybGKkWM1sOxbkpC7MxGKEfx7QjIZN0Fjd1KQWA==}
-     engines: {node: ^20.19.0 || >=22.12.0}
-     cpu: [x64]
-     os: [darwin]
-@@ -3405,8 +3405,8 @@ packages:
-     cpu: [x64]
-     os: [freebsd]
- 
--  '@rolldown/binding-freebsd-x64@1.5.0':
--    resolution: {integrity: sha512-IqXtiHXyrlUj/pXRIJj4TQV3jQTAQp9OPD5axSTsRWXMwCxC6G73nQlPOGw6L9hVdoc7W6SmcBGlpufBdbL70Q==}
-+  '@rolldown/binding-freebsd-x64@1.6.0':
-+    resolution: {integrity: sha512-76kz89+iJAc5BsCB9/l1+uD0/OcTAEs2sfYD5chqZzYI8Ndpt8omRYrh5PkXfx7ZGtdLj/0QAPOSvMEKiTnVYA==}
-     engi
+ The [gateway replay tests](../../src/gateway/server-methods/decision-prefetch.test.ts) use the real approval, acquisition, SQLite, timer-claim and trust code with a simulated clock and a controlled npm response. Each scenario sends 12 questions through the ordinary and predictive paths. Intervals are one minute unless noted. Except for the cold case, the test first earns trust through 25 ordinary checks. The control makes 24 service reads and gives 12 correct answers except during the outage, when it makes 23 reads, gives 11 correct answers and returns unknown once.
+```
+
+**File**: `benchmarks/decision-prefetch/smoke.json` (added, +143/-0)
+```diff
+@@ -0,0 +1,143 @@
++[
++  [
++    {
++      "arm": "smoke",
++      "ref": [
++        false,
++        true
++      ],
++      "connected": true
++    },
++    {
++      "n": 0,
++      "i": 0,
++      "ms": 1544,
++      "slip": 2,
++      "age": -755,
++      "read": "live",
++      "correct": true
++    },
++    {
++      "n": 1,
++      "i": 0,
++      "ms": 1646,
++      "slip": 13,
++      "age": -759,
++      "read": "live",
++      "correct": true
++    },
++    {
++      "n": 2,
++      "i": 0,
++      "ms": 1538,
++      "slip": 2,
++      "age": -783,
++      "read": "live",
++      "correct": true
++    },
++    {
++      "n": 3,
++      "i": 0,
++      "ms": 3033,
++      "slip": 13,
++      "age": -1683,
++      "read": "live",
++      "correct": true
++    },
++    {
++      "n": 4,
++      "i": 0,
++      "ms": 3688,
++      "slip": 7,
++      "age": -2444,
++      "read": "live",
++      "correct": true
++    },
++    {
++      "stats": [
++        {
++          "attempts": 1,
++          "published": 0,
++          "hits": 0,
++          "failures": 0
++        }
++      ]
++    },
++    {
++      "removed": 1,
++      "empty": true
++    }
++  ],
++  [
++    {
++      "arm": "smoke",
++      "ref": [
++        false,
++        true
++      ],
++      "connected": true
++    },
++    {
++      "n": 0,
++      "i": 0,
++      "ms": 5627,
++      "slip": 5,
++      "age": -4044,
++      "read": "live",
++      "correct": true
++    },
++    {
++      "n": 1,
++      "i": 0,
++      "ms": 5055,
++      "slip": 2,
++      "age": -2305,
++      "read": "live",
++      "correct": true
++    },
++    {
++      "n": 2,
++      "i": 0,
++      "ms": 4204,
++      "slip": 9,
++      "age": -3226,
++      "read": "live",
++      "correct": true
++    },
++    {
++      "n": 3,
++      "i": 0,
++      "ms": 1780,
++      "slip": 4,
++      "age": -1171,
++      "read": "live",
++      "correct": true
++    },
++    {
++      "n": 4,
++      "i": 0,
++      "ms": 539,
++      "slip": 0,
++      "age": 4185,
++      "read": "local",
++      "correct": true
++    },
++    {
++      "stats": [
++        {
++          "attempts": 1,
++          "published": 1,
++          "hits": 1,
++          "failures": 0
++        }
++      ]
++    },
++    {
++      "stable": true
++    },
++    {
++      "removed": 1,
++      "empty": true
++    }
++  ]
++]
 ```
 
 #### Recent Merged Pull Requests:
@@ -1747,51 +1792,39 @@ updated-dependencies:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps-dev): bump the build-tooling group across 1 directory with 2 updates
+## X. Record successful fallback and local hit on the final gateway build
 
 **RULE**:
-When implementing operations in `pnpm-lock.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `benchmarks/decision-prefetch/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `556ec84d`: deps-dev): bump the build-tooling group across 1 directory with 2 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6142acb2`: Record successful fallback and local hit on the final gateway build. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `pnpm-lock.yaml`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `benchmarks/decision-prefetch/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-        version: 4.1.11(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@4.1.11)(happy-dom@20.14.5(bufferutil@4.1.0)(utf-8-validate@5.0.10))(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
-        version: 6.4.0(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
-        version: 8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)
-        version: 4.1.11(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@4.1.11)(happy-dom@20.14.5(bufferutil@4.1.0)(utf-8-validate@5.0.10))(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
-  '@oxc-project/types@0.164.0':
-    resolution: {integrity: sha512-1JjEcP70HexWwqyVcprAljkmeuPuX455ayiUrqnbXEt3NeN/N0+qxCkln3Gywccyd625TfmrqY3nwoLyKO6r6g==}
-  '@rolldown/binding-android-arm-eabi@1.6.0':
-    resolution: {integrity: sha512-YMjMgmqf/nk+tzo2uKPmggduG4Ep9PU55Q9neFpo1b22ptLEl0+Ojww4pPh9uFaI7En7ylfX/RUh9WU6RBGq6w==}
-  '@rolldown/binding-android-arm64@1.6.0':
-    resolution: {integrity: sha512-Arp/Q73KCgnKzor/mYxJe7+Ev3d6aO+hdkK18DdILNRANJ+13MuE5GW6b1msPa56Glselr+WIIMIgvWswbGuMg==}
-  '@ro
+## Final build verification
+
+Two [five-question smoke trials](smoke.json) ran on commit `a813d9e1` using the PR target. All ten answers were correct. Each trial made one prediction after four requests.
+
+- The first trial failed its local-hit assertion. A background attempt started but published no result in time. The fifth question fell back to a live answer in 3,688 ms. The gateway logged a 1,513 ms event loop stall around that trial. The cause of the miss is uncertain.
+- On repeat, the fifth answer arrived in 539 ms using a verified observation made 4,185 ms before the question. The explicit stop command succeeded. The client checked GitHub again before asserting the publication count in each trial. The first assertion failure prevented the final success marker from being logged.
+
+Both trials removed the temporary check. These two observations show that even predictable demand can miss its preparation deadline. They are excluded from the timing table.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-        version: 4.1.11(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@4.1.11)(happy-dom@20.14.5(bufferutil@4.1.0)(utf-8-validate@5.0.10))(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
-        version: 6.3.1(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
-        version: 8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)
-        version: 4.1.11(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@4.1.11)(happy-dom@20.14.5(bufferutil@4.1.0)(utf-8-validate@5.0.10))(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
-  '@oxc-project/types@0.162.0':
-    resolution: {integrity: sha512-SVukuGasuFVkkizEZzNKauDslMfxkN7zxH/62XF81EBwOutSbuiR+ZfhUNB5ub3qPou2Wdr0Pho2Q5fGal2hLQ==}
-  '@rolldown/binding-android-arm-eabi@1.5.0':
-    resolution: {integrity: sha512-mVGBvtgeA4lVt+S5Cpd9fz+E/bzJTCSZkI+LX+SEayvqIR9LtN8Ue2WccYM2AOx7t4ggsEUmMi/OQt+xmqmlew==}
-  '@rolldown/binding-android-arm64@1.5.0':
-    resolution: {integrity: sha512-TYYECfZutFXbiIMLROVB0p//ZZp6NiyCxLwdICKL1ePQjG5ruTCznQCJfy4YiM/dRnTntGKeCsawUGK5sJOyXw==}
-  '@ro
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `556ec84d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6142acb2` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

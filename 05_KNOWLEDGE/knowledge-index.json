@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-30T00:59:34.933Z",
+  "last_updated": "2026-12-30T01:13:57.650Z",
   "total_verified_learnings": 9450,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42646,
+  "total_items": 42652,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -223031,8 +223031,8 @@
       "slug": "bitterbot-ai-bitterbot-desktop",
       "platform": "github",
       "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-      "source_version": "8f27eca0",
-      "content_hash": "3b0ae14faa3c890112e933e5489be65c475fdba904c5137e3478301100b14810",
+      "source_version": "428d6620",
+      "content_hash": "57472675d3db610d9449bdbd0328f3a214ad4890b3ef02e474eb24f216262d6c",
       "dossier_path": "07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
       "promoted_rules": [
@@ -223257,7 +223257,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T21:21:07.489Z",
+      "verified_at": "2026-12-30T01:13:46.483Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223308,13 +223308,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-bitterbot-ai-bitterbot-desktop",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/bitterbot-ai-bitterbot-desktop-verification-protocol-empirical-defect-shield-for.md",
-      "title": "Verification Protocol: Empirical Defect Shield for Bitterbot-AI/bitterbot-desktop",
-      "repository": "Bitterbot-AI/bitterbot-desktop",
-      "source_version": "8f27eca0",
-      "content_hash": "f90f414f9578ca77c3b797efe81539fbc68d774b9f5b840e54f14468f946dba2",
+      "relative_path": "08_VERIFICATION/bitterbot-ai-bitterbot-desktop-learnings-verification-protocol-empirical-defect-.md",
+      "title": "Verification Protocol: Empirical Defect Shield for bitterbot-ai-bitterbot-desktop-learnings",
+      "repository": "bitterbot-ai-bitterbot-desktop-learnings",
+      "source_version": "HEAD",
+      "content_hash": "77a9e3b91c866d98d7526dd80d911547a2b999c2e315bfbdb2e4acbb8ea9ed06",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T21:21:09.610Z"
+      "persisted_at": "2026-12-30T01:13:57.650Z"
     },
     "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants",
@@ -230315,8 +230315,8 @@
       "slug": "matrixorigin-matrixone",
       "platform": "github",
       "source_url": "https://github.com/matrixorigin/matrixone",
-      "source_version": "39f54eb5",
-      "content_hash": "9a519027d07dbd5b2b3edfbbda7afcd9f196ba23f5626b7d597d8baf703e2c91",
+      "source_version": "f466a985",
+      "content_hash": "fb01902faf50c0daff5af1da7fa8e4087db6f6a963e5a907ceb4a7d46073b9d7",
       "dossier_path": "07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md",
       "promoted_rules": [
@@ -230504,6 +230504,11 @@
           "number": 16094,
           "title": "round decimal text assigned to integer columns in strict mode",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16524,
+          "title": "deduplicate joined UPDATE rows before evaluating assignments",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -230511,7 +230516,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T15:05:44.258Z",
+      "verified_at": "2026-12-30T01:13:45.483Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -230565,10 +230570,10 @@
       "relative_path": "08_VERIFICATION/matrixorigin-matrixone-verification-protocol-empirical-defect-shield-for-matrixo.md",
       "title": "Verification Protocol: Empirical Defect Shield for matrixorigin/matrixone",
       "repository": "matrixorigin/matrixone",
-      "source_version": "9e6e3482",
-      "content_hash": "67e42f8b16237ade28e79e4b91077b8eb8e88898dc0aea811de0daba06c64292",
+      "source_version": "f466a985",
+      "content_hash": "b67c6aec68e02aa0323e19508557daf345a99798d9e82ff08e898e3e55c9d24d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T23:35:11.235Z"
+      "persisted_at": "2026-12-30T01:13:47.198Z"
     },
     "learn-huggingface-openai-gpt-oss-20b": {
       "learning_id": "learn-huggingface-openai-gpt-oss-20b",
@@ -244881,8 +244886,8 @@
       "slug": "biomejs-biome",
       "platform": "github",
       "source_url": "https://github.com/biomejs/biome",
-      "source_version": "9d400611",
-      "content_hash": "16233b2c4c2ed27ab2f6ea881075203cab00501846df8355f489d9cf4a3da5e0",
+      "source_version": "9a64530b",
+      "content_hash": "7cb9089faf51fb39adc95e048aa720a0a4a4e3bc5c49b97d7f2b102a15bc1464",
       "dossier_path": "07_PROJECT_LEARNING/biomejs-biome-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/biomejs-biome-learnings.md",
       "promoted_rules": [
@@ -245050,6 +245055,11 @@
           "number": 16215,
           "title": "don't accept extends entries with quotes, and add security policy",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16523,
+          "title": "reject reversed bounds in random()",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -245057,7 +245067,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T01:12:34.561Z",
+      "verified_at": "2026-12-30T01:13:34.179Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -245099,10 +245109,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-biomejs-biome-architecture-intelligence-biomejs-biome-core-invariants.md",
       "title": "Architecture Intelligence: biomejs/biome Core Invariants",
       "repository": "biomejs/biome",
-      "source_version": "9d400611",
-      "content_hash": "63d09c24149d69edaa85243d0794ae64451618438411dba8720a3f99876a031d",
+      "source_version": "9a64530b",
+      "content_hash": "7d845a6d29c7d4e7df108d533851382fa921566a1cf996eb0d4131411b111414",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T01:12:36.122Z"
+      "persisted_at": "2026-12-30T01:13:35.483Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-biomejs-biome": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-biomejs-biome",
@@ -245111,10 +245121,10 @@
       "relative_path": "08_VERIFICATION/biomejs-biome-verification-protocol-empirical-defect-shield-for-biomejs-biome.md",
       "title": "Verification Protocol: Empirical Defect Shield for biomejs/biome",
       "repository": "biomejs/biome",
-      "source_version": "9d400611",
-      "content_hash": "998cff3a49fafb2bc9cd5cea2a9ecaaaa680a3976b049fc6d8002cad48082113",
+      "source_version": "9a64530b",
+      "content_hash": "551e6af7a68cc09fc7862ae601e95ce4a7dd393173479d7a66df10516a8bde8b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T01:12:36.692Z"
+      "persisted_at": "2026-12-30T01:13:35.867Z"
     },
     "rule-8497": {
       "learning_id": "rule-8497",
@@ -245375,9 +245385,9 @@
       "title": "Architecture Intelligence: biomejs-biome-learnings Core Invariants",
       "repository": "biomejs-biome-learnings",
       "source_version": "HEAD",
-      "content_hash": "123c4279b7ac321b4304720588279d7a9ee4020efc4d0b37ad21affc92410fdc",
+      "content_hash": "db007d1b4f7b71e3574793ef54e36847001661f481f83cbe955ef844c4a26cc9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T01:12:44.382Z"
+      "persisted_at": "2026-12-30T01:13:53.444Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-biomejs-biome-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-biomejs-biome-learnings",
@@ -245387,9 +245397,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for biomejs-biome-learnings",
       "repository": "biomejs-biome-learnings",
       "source_version": "HEAD",
-      "content_hash": "d91f575ee083daf891ff9ab43821f136215862d50cab645e0220976d1a354fe7",
+      "content_hash": "b344f7787ab1ff29dde3bd0f7878175a4d1a1297b23d767535e84e7a68341909",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T01:12:44.880Z"
+      "persisted_at": "2026-12-30T01:13:53.780Z"
     },
     "candidate_directive-deps-bump-aiohttp": {
       "item_id": "candidate_directive-deps-bump-aiohttp",
@@ -257257,10 +257267,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "source_version": "8f27eca0",
-      "content_hash": "36c8b655cdd3a20c7000a25f7bf47f28bad7ff4709affebacb242d3ada0fe27b",
+      "source_version": "428d6620",
+      "content_hash": "fde2a45eec597508d439fdd973492a59e9cd8b90ce80dd3c7457f254641f579c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T21:21:09.085Z"
+      "persisted_at": "2026-12-30T01:13:47.903Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -270256,10 +270266,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-matrixorigin-matrixone-quality-verification-intelligence-matrixorigin-matrixone-.md",
       "title": "Quality & Verification Intelligence: matrixorigin/matrixone Core Invariants",
       "repository": "matrixorigin/matrixone",
-      "source_version": "39f54eb5",
-      "content_hash": "abc0615e0558f0894e9fde6510a08f5aac173c17cbeca1c3fda0179111ef5bc4",
+      "source_version": "f466a985",
+      "content_hash": "4c197f25344b7b99502aeed8d40373c18e0906771510b373efa6649721ed9f90",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T15:05:45.152Z"
+      "persisted_at": "2026-12-30T01:13:46.802Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-matrixorigin-matrixone": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-matrixorigin-matrixone",
@@ -270305,9 +270315,9 @@
       "title": "Quality & Verification Intelligence: matrixorigin-matrixone-learnings Core Invariants",
       "repository": "matrixorigin-matrixone-learnings",
       "source_version": "HEAD",
-      "content_hash": "82cd322123459fefa9ffb20f0e82108c499eb48e1a44241de0d721365ad9df71",
+      "content_hash": "6c9324c592b271587c47dd59c111c1c97d632de6c4141463b02ea975d8692ae4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T15:05:56.558Z"
+      "persisted_at": "2026-12-30T01:13:55.359Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-matrixorigin-matrixone-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-matrixorigin-matrixone-learnings",
@@ -270329,9 +270339,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for matrixorigin-matrixone-learnings",
       "repository": "matrixorigin-matrixone-learnings",
       "source_version": "HEAD",
-      "content_hash": "51c69f36a3d666cfafa36025628d5d4da4a3598e09ce7c08df11256a339e786b",
+      "content_hash": "3537f65b956e986edf5fb2c17e2e96eb2bf502d8115ce1b128b48bcd268e11cf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T23:35:16.400Z"
+      "persisted_at": "2026-12-30T01:13:55.699Z"
     },
     "learn-huggingface-mistralai-mistral-large-4-1t-a52b": {
       "learning_id": "learn-huggingface-mistralai-mistral-large-4-1t-a52b",
@@ -303139,9 +303149,9 @@
       "title": "Architecture Intelligence: bitterbot-ai-bitterbot-desktop-learnings Core Invariants",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
       "source_version": "HEAD",
-      "content_hash": "bc918cb6436a25e91a79db0cca2de7e04357361b5caaf4a63e4435a206a8775f",
+      "content_hash": "e4b169ab12c1375471d7ce71ceed035df308ae5989efb44f295342b9dfdb8d4d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T01:46:12.852Z"
+      "persisted_at": "2026-12-30T01:13:57.320Z"
     },
     "learn-huggingface-lodestones-kromoss": {
       "learning_id": "learn-huggingface-lodestones-kromoss",
@@ -601665,6 +601675,82 @@
       "content_hash": "a497cd76b6c6ee6570fa9d16d22e084de0b78bdd252c61e3eb46028e0e4a08f7",
       "domain_letter": "H",
       "persisted_at": "2026-12-30T00:59:12.143Z"
+    },
+    "rule-16523": {
+      "learning_id": "rule-16523",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16523,
+      "title": "reject reversed bounds in random()",
+      "source_url": "https://github.com/biomejs/biome",
+      "source_version": "9a64530b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T01:13:34.179Z"
+    },
+    "candidate_directive-reject-reversed-bounds-in-random": {
+      "item_id": "candidate_directive-reject-reversed-bounds-in-random",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YMPG-reject-reversed-bounds-in-random.md",
+      "title": "reject reversed bounds in random()",
+      "repository": "biomejs/biome",
+      "source_version": "9a64530b",
+      "content_hash": "a7972ddc52b3aec31b38ebcd5d8fc3e078217bbcf62de29a3e3ea6a0d1952d03",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-30T01:13:35.093Z"
+    },
+    "rule-16524": {
+      "learning_id": "rule-16524",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16524,
+      "title": "deduplicate joined UPDATE rows before evaluating assignments",
+      "source_url": "https://github.com/matrixorigin/matrixone",
+      "source_version": "f466a985",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T01:13:45.483Z"
+    },
+    "candidate_directive-record-successful-fallback-and-local-hit-on-the-final-gateway-build": {
+      "item_id": "candidate_directive-record-successful-fallback-and-local-hit-on-the-final-gateway-build",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Z3KQ-record-successful-fallback-and-local-hit-on-the-final-gateway-build.md",
+      "title": "Record successful fallback and local hit on the final gateway build",
+      "repository": "bitterbot-ai-bitterbot-desktop-learnings",
+      "source_version": "HEAD",
+      "content_hash": "10f7c0afe9a26e33f04305fb833ef21b5316be534ea937cb1aa5046a4079c9a5",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-30T01:13:56.954Z"
+    },
+    "candidate_directive-gritql-reject-reversed-bounds-in-random": {
+      "item_id": "candidate_directive-gritql-reject-reversed-bounds-in-random",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Z0KC-gritql-reject-reversed-bounds-in-random.md",
+      "title": "gritql): reject reversed bounds in random()",
+      "repository": "biomejs-biome-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3e49ca234fceedd0678bd74abe42324116a68f5dd1552dcae9833853cde7af15",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-30T01:13:53.053Z"
+    },
+    "candidate_directive-plan-deduplicate-joined-update-rows-before-evaluating-assignments": {
+      "item_id": "candidate_directive-plan-deduplicate-joined-update-rows-before-evaluating-assignments",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Z21K-plan-deduplicate-joined-update-rows-before-evaluating-assignments.md",
+      "title": "plan): deduplicate joined UPDATE rows before evaluating assignments",
+      "repository": "matrixorigin-matrixone-learnings",
+      "source_version": "HEAD",
+      "content_hash": "037a00321465dfff2bf12483edb960e992fbd138d9bcad7fe2ac0f9493183c78",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-30T01:13:54.969Z"
     }
   },
   "ai-builder-brain": {
