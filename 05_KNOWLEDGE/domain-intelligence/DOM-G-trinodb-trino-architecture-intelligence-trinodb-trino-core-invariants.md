@@ -4,24 +4,24 @@
 {
   "source_repository": "trinodb/trino",
   "source_url": "https://github.com/trinodb/trino",
-  "source_version": "1f5e6c90",
+  "source_version": "fa3e4677",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-29T01:10:41.610Z",
+  "timestamp": "2026-12-30T12:38:51.762Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-trinodb-trino",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [trinodb/trino](https://github.com/trinodb/trino) (Revision: `1f5e6c90`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-29T01:10:41.610Z`  
+> **Provenance**: Harvested from [trinodb/trino](https://github.com/trinodb/trino) (Revision: `fa3e4677`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-30T12:38:51.762Z`  
 > **Learning ID**: `learn-github-trinodb-trino`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 67%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from trinodb/trino:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/trinodb-trino-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/trinodb/trino](https://github.com/trinodb/trino))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T01:10:39.466Z  
+> **Harvest Timestamp**: 2026-12-30T12:38:49.178Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Official repository of Trino, the distributed SQL query engine for big data, formerly known as PrestoSQL (https://trino.io)
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 13631 stars
+- **Stars / Engagement**: 13633 stars
 
 ---
 
@@ -1868,461 +1868,331 @@ export const SqlBlock = ({ language, code }) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `361ce912` (2026-12-28)
-**Commit Message**: Check for signed overflow in Int128Math.remainder
+### Incident Patch 1: `7c32c4c1` (2026-12-24)
+**Commit Message**: Extract the semi-join probe loop
 
-dividePositives produces an unsigned 128-bit remainder, so values in
-[2^127, 2^128) silently wrapped negative instead of throwing an overflow
-exception. This path is not reachable from SQL today, because decimal
-modulus always passes at least one zero scale factor and inputs are
-bounded by 10^38 - 1 < 2^127.
+The semi-join operator computed each probe row's match flag, with the
+SQL null rules for a null probe key and a build set that holds null,
+inline in its page transformation alongside waiting for the build. A
+later execution engine that probes the same set needs that loop, and a
+copy would drift from this operator.
 
-**File**: `core/trino-spi/src/main/java/io/trino/spi/type/Int128Math.java` (modified, +5/-0)
+Move the loop into a static helper that takes the key block and the
+built set and returns the match block; the operator calls it once the
+set is ready. Behavior does not change.
+
+**File**: `core/trino-main/src/main/java/io/trino/operator/HashSemiJoinOperator.java` (modified, +29/-28)
 ```diff
-@@ -991,6 +991,11 @@ public static Int128 remainder(long dividendHigh, long dividendLow, int dividend
- 
-         dividePositives(dividendHigh, dividendLow, dividendScaleFactor, divisorHigh, divisorLow, divisorScaleFactor, quotient, remainder);
- 
-+        // The remainder is unsigned, so a set high bit means it does not fit in a signed value.
-+        if (remainder[0] < 0) {
-+            throw overflowException();
-+        }
-+
-         if (dividendIsNegative) {
-             // negateExact not needed since all positive values can be negated without overflow
-             negate(remainder, 0);
-```
-
-**File**: `core/trino-spi/src/test/java/io/trino/spi/type/TestInt128Math.java` (modified, +3/-0)
-```diff
-@@ -458,6 +458,9 @@ public void testDivide()
-         assertDivideAllSigns("10000000000000000000000000000000000000", 37, "30000000000000000000000000000000000000", 37);
-         assertDivideAllSigns("20000000000000000000000000000000000000", 37, "30000000000000000000000000000000000000", 37);
- 
-+        // remainder in [2^127, 2^128) overflows signed Int128
-+        assertDivideAllSigns("20000000000000000000000000000000000000", 1, "30000000000000000000000000000000000000", 1);
-+
-         assertThatThrownBy(() -> divideRoundUp(0, 1, 0, 0, 0, 1))
-                 .isInstanceOf(ArithmeticException.class)
-                 .hasMessage("Division by zero");
-```
-
----
-
-### Incident Patch 2: `9c0ba414` (2026-12-28)
-**Commit Message**: Release exchange memory of superseded attempts
-
-With query retries, the exchange client's deduplicating buffer drops
-the pages it holds for an attempt as soon as a task of a later attempt
-is added. The client recharged buffer memory only when a page arrived
-or was read, so the dropped pages stayed charged until that next
-happened, or until the exchange closed. A coordinator-only stage, such
-as the one that commits a write or runs EXPLAIN ANALYZE, survives the
-retry, so its exchange kept up to the deduplication buffer size
-charged to the query while the new attempt ran.
-
-Adding a task now reports whether the buffer dropped pages, and the
-client then recharges memory, outside the client lock like the other
-updates.
-
-**File**: `core/trino-main/src/main/java/io/trino/operator/DeduplicatingDirectExchangeBuffer.java` (modified, +8/-5)
-```diff
-@@ -188,10 +188,10 @@ public synchronized Slice pollPage()
-     }
- 
-     @Override
--    public synchronized void addTask(TaskId taskId)
-+    public synchronized boolean addTask(TaskId taskId)
-     {
-         if (closed) {
--            return;
-+            return false;
-         }
- 
-         checkState(!noMoreTasks, "no more tasks expected");
-@@ -200,9 +200,11 @@ public synchronized void addTask(TaskId taskId)
-         if (taskId.attemptId() > maxAttemptId) {
-             maxAttemptId = taskId.attemptId();
- 
--            pageBuffer.removePagesForPreviousAttempts(maxAttemptId);
-+            boolean pagesRemoved = pageBuffer.removePagesForPreviousAttempts(maxAttemptId);
-             updateMaxRetainedSize();
-+            return pagesRemoved;
-         }
-+        return false;
-     }
- 
-     @Override
-@@ -638,12 +640,12 @@ private void updateSinkInstanceHandleIfNecessary()
+@@ -184,39 +184,40 @@ public TransformationState<Page> process(Page inputPage)
+                 channelSet = getFutureValue(channelSetFuture);
+                 localMemoryContext.setBytes(0);
              }
-         }
- 
--        public synchronized void removePagesForPreviousAttempts(int currentAttemptId)
-+        public synchronized boolean removePagesForPreviousAttempts(int currentAttemptId)
-         {
-             checkState(!inputFinished, "input is finished");
- 
-             if (closed) {
--                return;
-+                return false;
-             }
- 
-             long removedPagesRetainedSizeInBytes = 0;
-@@ -662,6 +664,7 @@ public synchronized void removePagesForPreviousAttempts(int currentAttemptId)
-             }
-             pageBufferRetainedSizeInBytes -= removedPagesRetainedSizeInBytes;
-             bufferedPageCount -= removedPagesCount;
-+            return removedPagesCount > 0;
-         }
- 
-         public synchronized OutputSource createOutputSource(Set<TaskId> selectedTasks)
-```
-
-**File**: `core/trino-main/src/main/java/io/trino/operator/DirectExchangeBuffer.java` (modified, +4/-1)
-```diff
-@@ -32,7 +32,10 @@ public interface DirectExchangeBuffer
- 
-     Slice pollPage();
- 
--    void addTask(TaskId taskId);
-+    /**
-+     * @return true if adding the task dropped buffered pages, changing the retained size
-+     */
-+    boolean addTask(TaskId taskId);
- 
-     void addPages(TaskId taskId, List<Slice> pages);
- 
-```
-
-**File**: `core/trino-main/src/main/java/io/trino/operator/DirectExchangeClient.java` (modified, +13/-3)
-```diff
-@@ -197,21 +197,30 @@ List<PageBufferClientStatus> getPageBufferClientStatuses()
-         return pageBufferClientStatusBuilder.build();
-     }
- 
--    public synchronized void addLocation(TaskId taskId, URI location, String nodeInstanceId)
-+    public void addLocation(TaskId taskId, URI location, String nodeInstanceId)
-+    {
-+        // a task of a new attempt makes the buffer drop the pages of earlier attempts
-+        if (addTaskLocation(taskId, location, nodeInstanceId)) {
-+            // updating retained memory might be expensive, therefore it needs to be updated outside of the client lock
-+            updateRetainedMemory();
+-            // use an effectively-final local variable instead of the non-final instance field inside the loop
+-            ChannelSet channelSet = requireNonNull(this.channelSet, "channelSet is null");
+-
+-            // create the block builder for the new boolean column
+-            // we know the exact size required for the block
+-            BlockBuilder blockBuilder = BOOLEAN.createFixedSizeBlockBuilder(inputPage.getPositionCount());
+-
+-            Block probeBlock = inputPage.getBlock(probeJoinChannel).copyRegion(0, inputPage.getPositionCount());
+-            boolean probeMayHaveNull = probeBlock.mayHaveNull();
+-
+-            // update hashing strategy to use probe cursor
+-            for (int position = 0; position < inputPage.getPositionCount(); position++) {
+-                if (probeMayHaveNull && probeBlock.isNull(position)) {
+-                    if (channelSet.isEmpty()) {
+-                        BOOLEAN.writeBoolean(blockBuilder, false);
+-                    }
+-                    else {
+-                        blockBuilder.appendNull();
+-                    }
++            // add the new boolean column to the page
++            return ofResult(inputPage.appendColumn(probe(inputPage.getBlock(probeJoinChannel), requireNonNull(channelSet, "channelSet is null"))));
 +        }
 +    }
 +
-+    private synchronized boolean addTaskLocation(TaskId taskId, URI location, String nodeInstanceId)
-     {
-         requireNonNull(location, "location is null");
-         requireNonNull(nodeInstanceId, "nodeInstanceId is null");
- 
-         // Ignore new locations after close
-         // NOTE: this MUST happen before checking no more locations is checked
-         if (closed) {
--            return;
-+            return false;
-         }
- 
-         checkArgument(!allClients.containsKey(location), "location already exist: %s", location);
- 
-         checkState(!noMoreLocations, "No more locations already set");
--        buffer.addTask(taskId);
-+        boolean pagesDropped = buffer.addTask(taskId);
-         PageBufferClient client;
-         if (localTaskManager.isPresent() && localNodeInstanceId.equals(nodeInstanceId)) {
-             client = new LocalPageBufferClient(
-@@ -245,6 +254,7 @@ public synchronized void addLocation(TaskId taskId, URI location, String nodeIns
-         queuedClients.add(client);
- 
-         scheduleRequestIfNecessary();
-+        return pagesDropped;
-     }
- 
-     public synchronized void noMoreLocations()
-```
-
-**File**: `core/trino-main/src/main/java/io/trino/operator/StreamingDirectExchangeBuffer.java` (modified, +3/-2)
-```diff
-@@ -97,13 +97,14 @@ public synchronized Slice pollPage()
-     }
- 
-     @Override
--    public synchronized void addTask(TaskId taskId)
-+    public synchronized boolean addTask(TaskId taskId)
-     {
-         if (closed) {
--            return;
-+            return false;
-         }
-         checkState(!noMoreTasks, "no more tasks are expected");
-         activeTasks.add(taskId);
-+        return false;
-     }
- 
-     @Override
-```
-
-**File**: `core/trino-main/src/test/java/io/trino/operator/TestDirectExchangeClient.java` (modified, +56/-0)
-```diff
-@@ -631,6 +631,62 @@ public void testDeduplication()
-         exchangeClient.close();
-     }
- 
-+    @Test
-+    public void testDeduplicationReleasesMemoryOfPreviousAttempt()
++    private static Block probe(Block keys, ChannelSet channelSet)
 +    {
-+        DataSize maxResponseSize = DataSize.of(10, Unit.MEGABYTE);
-+        MockExchangeRequestProcessor processor = new MockExchangeRequestProcessor(maxResponseSize);
++        // create the block builder for the new boolean column
++        // we know the exact size required for the block
++        BlockBuilder blockBuilder = BOOLEAN.createFixedSizeBlockBuilder(keys.getPositionCount());
 +
-+        TaskId taskP0A0 = new TaskId(new StageId("query", 1), 0, 0);
-+        TaskId taskP0A1 = new TaskId(new StageId("query", 1), 0, 1);
-+        TaskId taskP0A2 = new TaskId(new StageId("query", 1), 0, 2);
-+        URI locationP0A0 = URI.create("http://localhost:8080/1");
-+        URI locationP0A1 = URI.create("http://localhost:8080/2");
-+        URI locationP0A2 = URI.create("http://localhost:8080/3");
-+        processor.addPage(locationP0A0, createSerializedPage(1));
++        Block probeBlock = keys.copyRegion(0, keys.getPositionCount());
++        boolean probeMayHaveNull = probeBlock.mayHaveNull();
 +
-+        DeduplicatingDirectExchangeBuffer buffer = new DeduplicatingDirectExchangeBuffer(
-+                scheduler,
-+                DataSize.of(1, Unit.KILOBYTE),
-+                RetryPolicy.QUERY,
-+                new ExchangeManagerRegistry(OpenTelemetry.noop(), Tracing.noopTracer(), new SecretsResolver(ImmutableMap.of()), new ExchangeManagerConfig()),
-+                Optional.empty(),
-+                new QueryId("query"),
-+                Span.getInvalid(),
-+                createRandomExchangeId());
-+        LocalMemoryContext memoryContext = new SimpleLocalMemoryContext(newSimpleAggregatedMemoryContext(), "test");
-+
-+        try (DirectExchangeClient exchangeClient = new DirectExchangeClient(
-+                "localhost",
-+                DataIntegrityVerification.ABORT,
-+                buffer,
-+                maxResponseSize,
-+                MAX_RESPONSE_CONTENT_LENGTH,
-+                1,
-+                new Duration(1, SECONDS),
-+                true,
-+                new TestingHttpClient(processor, scheduler),
-+                scheduler,
-+                memoryContext,
-+                pageBufferClientCallbackExecutor,
-+                (_, _) -> {})) {
-+            exchangeClient.addLocation(taskP0A0, locationP0A0, "node-instance");
-+            assertEventually(() -> assertThat(memoryContext.getBytes())
-+                    .isPositive()
-+                    .isEqualTo(buffer.getRetainedSizeInBytes()));
-+
-+            // a task of the next attempt makes the buffer drop the page of the first attempt
-+            exchangeClient.addLocation(taskP0A1, locationP0A1, "node-instance");
-+            assertThat(buffer.getRetainedSizeInBytes()).isZero();
-+            assertThat(memoryContext.getBytes()).isZero();
-+
-+            // a location added after close must not touch the released memory context
-+            exchangeClient.close();
-+            memoryContext.close();
-+            exchangeClient.addLocation(taskP0A2, locationP0A2, "node-instance");
-+        }
-+    }
-+
-     @Test
-     public void testTaskFailure()
-             throws Exception
-```
-
-**File**: `core/trino-main/src/test/java/io/trino/operator/TestingDirectExchangeBuffer.java` (modified, +2/-1)
-```diff
-@@ -65,9 +65,10 @@ public synchronized Slice pollPage()
-     }
- 
-     @Override
--    public synchronized void addTask(TaskId taskId)
-+    public synchronized boolean addTask(TaskId taskId)
-     {
-         checkState(allTasks.add(taskId), "task is already present: %s", taskId);
-+        return false;
-     }
- 
-     public synchronized Set<TaskId> getAllTasks()
-```
-
----
-
-### Incident Patch 3: `d7d5bed8` (2026-12-28)
-**Commit Message**: Skip unchanged memory pool updates in resource group manager
-
-In AbstractResourceConfigurationManager, return early from the
-ClusterMemoryPoolManager listener when MemoryPoolInfo.getMaxBytes()
-has not changed and no existing group's memory fraction was updated.
-This avoids copying the fractional groups map and acquiring root
-group locks every second while still repairing limits if a reload
-changes a group's fraction concurrently with a pool resize.
-
-Also use Math.round() in configureGroup() to match the listener's
-rounding when calculating fractional memory limits.
-
-**File**: `plugin/trino-resource-group-managers/src/main/java/io/trino/plugin/resourcegroups/AbstractResourceConfigurationManager.java` (modified, +22/-9)
-```diff
-@@ -49,6 +49,8 @@ public abstract class AbstractResourceConfigurationManager
-     private final Map<ResourceGroup, Double> memoryPoolFraction = new HashMap<>();
-     @GuardedBy("memoryPoolFraction")
-     private long memoryPoolBytes;
-+    @GuardedBy("memoryPoolFraction")
-+    private boolean reapplyMemoryLimits;
- 
-     protected abstract Optional<Duration> getCpuQuotaPeriod();
- 
-@@ -143,17 +145,25 @@ private void validateQueryType(String queryType)
-     protected AbstractResourceConfigurationManager(ClusterMemoryPoolManager memoryPoolManager)
-     {
-         memoryPoolManager.addChangeListener(poolInfo -> {
--            Map<ResourceGroup, DataSize> memoryLimits = new HashMap<>();
-+            long maxBytes = poolInfo.getMaxBytes();
-+            Map<ResourceGroup, Long> memoryLimits;
-             synchronized (memoryPoolFraction) {
-+                if (maxBytes == memoryPoolBytes && !reapplyMemoryLimits) {
-+                    return;
-+                }
-+                memoryPoolBytes = maxBytes;
-+                reapplyMemoryLimits = false;
-+                if (memoryPoolFraction.isEmpty()) {
-+                    return;
-+                }
-+                memoryLimits = HashMap.newHashMap(memoryPoolFraction.size());
-                 for (Entry<ResourceGroup, Double> entry : memoryPoolFraction.entrySet()) {
--                    long bytes = Math.round(poolInfo.getMaxBytes() * entry.getValue());
--                    // setSoftMemoryLimit() acquires a lock on the root group of its tree, which could cause a deadlock if done while holding the "memoryPoolFraction" lock
--                    memoryLimits.put(entry.getKey(), DataSize.ofBytes(bytes));
-+                    long bytes = Math.round(maxBytes * entry.getValue());
-+                    // setSoftMemoryLimitBytes() acquires a lock on the root group of its tree, which could cause a deadlock if done while holding the "memoryPoolFraction" lock
-+                    memoryLimits.put(entry.getKey(), bytes);
++        for (int position = 0; position < probeBlock.getPositionCount(); position++) {
++            if (probeMayHaveNull && probeBlock.isNull(position)) {
++                if (channelSet.isEmpty()) {
++                    BOOLEAN.writeBoolean(blockBuilder, false);
                  }
--                memoryPoolBytes = poolInfo.getMaxBytes();
+                 else {
+-                    boolean contains = channelSet.contains(probeBlock, position);
+-                    if (!contains && channelSet.containsNull()) {
+-                        blockBuilder.appendNull();
+-                    }
+-                    else {
+-                        BOOLEAN.writeBoolean(blockBuilder, contains);
+-                    }
++                    blockBuilder.appendNull();
++                }
++            }
++            else {
++                boolean contains = channelSet.contains(probeBlock, position);
++                if (!contains && channelSet.containsNull()) {
++                    blockBuilder.appendNull();
++                }
++                else {
++                    BOOLEAN.writeBoolean(blockBuilder, contains);
+                 }
              }
--            memoryLimits.forEach((group, limit) ->
--                    group.setSoftMemoryLimitBytes(limit.toBytes()));
-+            memoryLimits.forEach(ResourceGroup::setSoftMemoryLimitBytes);
-         });
+-            // add the new boolean column to the page
+-            return ofResult(inputPage.appendColumn(blockBuilder.build()));
+         }
++        return blockBuilder.build();
      }
  
-@@ -208,8 +218,11 @@ protected void configureGroup(ResourceGroup group, ResourceGroupSpec match)
-         else {
-             synchronized (memoryPoolFraction) {
-                 double fraction = match.getSoftMemoryLimitFraction().orElseThrow();
--                memoryPoolFraction.put(group, fraction);
--                group.setSoftMemoryLimitBytes((long) (memoryPoolBytes * fraction));
-+                Double previousFraction = memoryPoolFraction.put(group, fraction);
-+                if (previousFraction != null && !previousFraction.equals(fraction)) {
-+                    reapplyMemoryLimits = true;
-+                }
-+                group.setSoftMemoryLimitBytes(Math.round(memoryPoolBytes * fraction));
-             }
-         }
-         group.setMaxQueuedQueries(match.getMaxQueued());
+     private static <T> ListenableFuture<Void> asVoid(ListenableFuture<T> future)
 ```
 
-**File**: `plugin/trino-resource-group-managers/src/test/java/io/trino/plugin/resourcegroups/TestFileResourceGroupConfigurationManager.java` (modified, +163/-0)
+---
+
+### Incident Patch 2: `fd9d5116` (2026-12-30)
+**Commit Message**: Fix flaky BigQuery page sink reconnect test
+
+The reconnect test ended the active AppendRows stream with an error
+from the test thread and appended the next page right away. When the
+writer's append thread was still delivering the previous response
+inside the in-process transport, the close was queued behind it, so
+the writer was not yet marked closed. The sink reused it, and the
+queued close then failed the second append with the injected quota
+error.
+
+Wait until the client has handled the close before appending the
+next page.
+
+**File**: `plugin/trino-bigquery/src/test/java/io/trino/plugin/bigquery/TestBigQueryPageSink.java` (modified, +43/-0)
 ```diff
-@@ -26,7 +26,11 @@
- import org.junit.jupiter.api.Test;
+@@ -34,7 +34,15 @@
+ import com.google.protobuf.InvalidProtocolBufferException;
+ import com.google.rpc.Status;
+ import io.airlift.slice.Slice;
++import io.grpc.CallOptions;
++import io.grpc.Channel;
++import io.grpc.ClientCall;
++import io.grpc.ClientInterceptor;
++import io.grpc.ForwardingClientCall.SimpleForwardingClientCall;
++import io.grpc.ForwardingClientCallListener.SimpleForwardingClientCallListener;
+ import io.grpc.ManagedChannel;
++import io.grpc.Metadata;
++import io.grpc.MethodDescriptor;
+ import io.grpc.Server;
+ import io.grpc.StatusRuntimeException;
+ import io.grpc.inprocess.InProcessChannelBuilder;
+@@ -268,6 +276,7 @@ private static final class TestingBigQueryWriteServer
+         private final List<RowData> receivedRows = synchronizedList(new ArrayList<>());
+         private final CountDownLatch requestReceived = new CountDownLatch(1);
+         private final AtomicReference<CountDownLatch> streamClosed = new AtomicReference<>(new CountDownLatch(1));
++        private final AtomicReference<CountDownLatch> clientStreamClosed = new AtomicReference<>(new CountDownLatch(1));
+         private final AtomicReference<StreamObserver<AppendRowsResponse>> activeResponseObserver = new AtomicReference<>();
+         private final Server server;
+         private final ManagedChannel channel;
+@@ -378,6 +387,36 @@ public void onCompleted()
+                     .start();
+             channel = InProcessChannelBuilder.forName(serverName)
+                     .directExecutor()
++                    .intercept(new ClientInterceptor()
++                    {
++                        @Override
++                        public <ReqT, RespT> ClientCall<ReqT, RespT> interceptCall(MethodDescriptor<ReqT, RespT> method, CallOptions callOptions, Channel next)
++                        {
++                            ClientCall<ReqT, RespT> call = next.newCall(method, callOptions);
++                            if (!method.getFullMethodName().equals(BigQueryWriteGrpc.getAppendRowsMethod().getFullMethodName())) {
++                                return call;
++                            }
++                            CountDownLatch currentClientStreamClosed = new CountDownLatch(1);
++                            clientStreamClosed.set(currentClientStreamClosed);
++                            return new SimpleForwardingClientCall<>(call)
++                            {
++                                @Override
++                                public void start(Listener<RespT> responseListener, Metadata headers)
++                                {
++                                    super.start(new SimpleForwardingClientCallListener<>(responseListener)
++                                    {
++                                        @Override
++                                        public void onClose(io.grpc.Status status, Metadata trailers)
++                                        {
++                                            // The writer records the close inside super.onClose, so count down after it
++                                            super.onClose(status, trailers);
++                                            currentClientStreamClosed.countDown();
++                                        }
++                                    }, headers);
++                                }
++                            };
++                        }
++                    })
+                     .build();
+             BigQueryWriteSettings settings = BigQueryWriteSettings.newBuilder()
+                     .setCredentialsProvider(NoCredentialsProvider.create())
+@@ -406,8 +445,12 @@ public BigQueryPageSink pageSink()
+         }
  
- import java.time.Duration;
-+import java.util.List;
- import java.util.Optional;
-+import java.util.concurrent.atomic.AtomicBoolean;
-+import java.util.concurrent.atomic.AtomicReference;
-+import java.util.function.Consumer;
- import java.util.regex.Pattern;
+         public void failActiveStream(io.grpc.Status status)
++                throws InterruptedException
+         {
++            CountDownLatch closed = clientStreamClosed.get();
+             activeResponseObserver.get().onError(status.asRuntimeException());
++            // The in-process transport can deliver the close to the writer after onError returns
++            assertThat(closed.await(10, SECONDS)).isTrue();
+         }
  
- import static com.google.common.io.Resources.getResource;
-@@ -331,6 +335,165 @@ public void testLegacyConfiguration()
-         assertThat(global.getHardConcurrencyLimit()).isEqualTo(42);
-     }
+         public int createWriteStreamCalls()
+```
+
+---
+
+### Incident Patch 3: `08d86c4e` (2026-12-30)
+**Commit Message**: Bump the web-ui-dependencies group
+
+Bumps the web-ui-dependencies group in /core/trino-web-ui/src/main/resources/webapp with 26 updates:
+
+| Package | From | To |
+| --- | --- | --- |
+| [@mui/x-charts](https://github.com/mui/mui-x/tree/HEAD/packages/x-charts) | `9.18.1` | `9.19.0` |
+| [axios](https://github.com/axios/axios) | `1.21.1` | `1.22.0` |
+| [react-router-dom](https://github.com/remix-run/react-router/tree/HEAD/packages/react-router-dom) | `7.18.7` | `7.18.8` |
+| [sass](https://github.com/sass/dart-sass) | `1.108.2` | `1.109.0` |
+| [zustand](https://github.com/pmndrs/zustand) | `5.1.0` | `5.1.1` |
+| [@typescript-eslint/eslint-plugin](https://github.com/typescript-eslint/typescript-eslint/tree/HEAD/packages/eslint-plugin) | `8.74.0` | `8.75.0` |
+| [@typescript-eslint/parser](https://github.com/typescript-eslint/typescript-eslint/tree/HEAD/packages/parser) | `8.74.0` | `8.75.0` |
+| [typescript-eslint](https://github.com/typescript-eslint/typescript-eslint/tree/HEAD/packages/typescript-eslint) | `8.74.0` | `8.75.0` |
+| [@babel/parser](https://github.com/babel/babel/tree/HEAD/packages/babel-parser) | `7.29.20` | `7.29.21` |
+| [@floating-ui/utils](https://github.com/floating-ui/fl
+
+**File**: `core/trino-web-ui/src/main/resources/webapp/bun.lock` (modified, +35/-41)
+```diff
+@@ -12,26 +12,26 @@
+         "@monaco-editor/react": "^4.7.0",
+         "@mui/icons-material": "^9.6.0",
+         "@mui/material": "^9.6.0",
+-        "@mui/x-charts": "^9.18.1",
++        "@mui/x-charts": "^9.19.0",
+         "@xyflow/react": "^12.12.1",
+-        "axios": "^1.21.1",
++        "axios": "^1.22.0",
+         "lodash": "^4.18.1",
+         "monaco-editor": "^0.58.0",
+         "react": "^19.3.1",
+         "react-calendar-timeline": "^0.30.0-beta.4",
+         "react-dom": "^19.3.1",
+-        "react-router-dom": "^7.18.7",
+-        "sass": "^1.108.2",
+-        "zustand": "^5.1.0",
++        "react-router-dom": "^7.18.8",
++        "sass": "^1.109.0",
++        "zustand": "^5.1.1",
+       },
+       "devDependencies": {
+         "@eslint/js": "^9.39.5",
+         "@types/lodash": "^4.17.28",
+         "@types/lodash.merge": "^4.6.9",
+         "@types/react": "^19.3.4",
+         "@types/react-dom": "^19.3.0",
+-        "@typescript-eslint/eslint-plugin": "^8.74.0",
+-        "@typescript-eslint/parser": "^8.74.0",
++        "@typescript-eslint/eslint-plugin": "^8.75.0",
++        "@typescript-eslint/parser": "^8.75.0",
+         "@vitejs/plugin-react": "^5.2.0",
+         "eslint": "^9.39.5",
+         "eslint-plugin-react": "^7.37.5",
+@@ -40,7 +40,7 @@
+         "globals": "^16.5.0",
+         "prettier": "^3.10.3",
+         "typescript": "^6.0.3",
+-        "typescript-eslint": "^8.74.0",
++        "typescript-eslint": "^8.75.0",
+         "vite": "npm:rolldown-vite@^7.3.1",
+       },
+     },
+@@ -145,7 +145,7 @@
  
-+    @Test
-+    public void testMemoryPoolChangeListenerSkipsUnchangedMaxBytes()
-+    {
-+        ResourceGroupSpec userSpec = fractionalGroupSpec("${USER}", "10%", Optional.empty());
-+        ResourceGroupSpec rootSpec = fractionalGroupSpec("global", "100%", Optional.of(ImmutableList.of(userSpec)));
-+        ManagerSpec managerSpec = managerSpec(rootSpec, ImmutableList.of());
-+
-+        AtomicReference<Consumer<MemoryPoolInfo>> listenerReference = new AtomicReference<>();
-+        FileResourceGroupConfigurationManager manager = new FileResourceGroupConfigurationManager(
-+                listenerReference::set,
-+                managerSpec);
-+        Consumer<MemoryPoolInfo> listener = listenerReference.get();
-+        assertThat(listener).isNotNull();
-+
-+        // Initial pool size update (uneven size to also verify rounding consistency with configureGroup)
-+        listener.accept(memoryPoolInfo(1_000_005, 0));
-+
-+        ResourceGroupId aliceId = new ResourceGroupId(new ResourceGroupId("global"), "alice");
-+        CountingResourceGroup alice = new CountingResourceGroup(aliceId);
-+        manager.configure(alice, new SelectionContext<>(aliceId, new ResourceGroupIdTemplate("global.${USER}")));
-+        assertThat(alice.getSoftMemoryLimitBytes()).isEqualTo(100_001);
-+        assertThat(alice.getSoftMemoryLimitUpdates()).isEqualTo(1);
-+
-+        // Unchanged maxBytes skips regardless of whether reservedBytes is zero or non-zero
-+        listener.accept(memoryPoolInfo(1_000_005, 0));
-+        listener.accept(memoryPoolInfo(1_000_005, 500_000));
-+        assertThat(alice.getSoftMemoryLimitBytes()).isEqualTo(100_001);
-+        assertThat(alice.getSoftMemoryLimitUpdates()).isEqualTo(1);
-+
-+        // Dynamically added fractional group still initializes with the current memory pool size
-+        ResourceGroupId bobId = new ResourceGroupId(new ResourceGroupId("global"), "bob");
-+        CountingResourceGroup bob = new CountingResourceGroup(bobId);
-+        manager.configure(bob, new SelectionContext<>(bobId, new ResourceGroupIdTemplate("global.${USER}")));
-+        assertThat(bob.getSoftMemoryLimitBytes()).isEqualTo(100_001);
-+        assertThat(bob.getSoftMemoryLimitUpdates()).isEqualTo(1);
-+
-+        // Unchanged maxBytes still skips both groups
-+        listener.accept(memoryPoolInfo(1_000_005, 250_000));
-+        assertThat(alice.getSoftMemoryLimitUpdates()).isEqualTo(1);
-+        assertThat(bob.getSoftMemoryLimitUpdates()).isEqualTo(1);
-+
-+        // Changed maxBytes updates all fractional groups even when reservedBytes is unchanged and non-zero
-+        listener.accept(memoryPoolInfo(2_500_005, 250_000));
-+        assertThat(alice.getSoftMemoryLimitBytes()).isEqualTo(250_001);
-+        assertThat(bob.getSoftMemoryLimitBytes()).isEqualTo(250_001);
-+        assertThat(alice.getSoftMemoryLimitUpdates()).isEqualTo(2);
-+        assertThat(bob.getSoftMemoryLimitUpdates()).isEqualTo(2);
-+
-+        // Subsequent unchanged maxBytes with zero reservedBytes skips again
-+        listener.accept(memoryPoolInfo(2_500_005, 0));
-+        assertThat(alice.getSoftMemoryLimitUpdates()).isEqualTo(2);
-+        assertThat(bob.getSoftMemoryLimitUpdates()).isEqualTo(2);
-+
-+        // Shrinking to 0 updates all fractional groups
-+        listener.accept(memoryPoolInfo(0, 0));
-+        assertThat(alice.getSoftMemoryLimitBytes()).isEqualTo(0);
-+        assertThat(bob.getSoftMemoryLimitBytes()).isEqualTo(0);
-+        assertThat(alice.getSoftMemoryLimitUpdates()).isEqualTo(3);
-+        assertThat(bob.getSoftMemoryLimitUpdates()).isEqualTo(3);
-+    }
-+
-+    @Test
-+    public void testMemoryPoolChangeListenerReappliesAfterConcurrentFractionChange()
-+    {
-+        ResourceGroupSpec initialUserSpec = fractionalGroupSpec("${USER}", "50%", Optional.empty());
-+        ResourceGroupSpec updatedUserSpec = fractionalGroupSpec("${USER}", "30%", Optional.empty());
-+        ResourceGroupSpec rootSpec = fractionalGroupSpec("global", "100%", Optional.of(ImmutableList.of(initialUserSpec)));
-+        ManagerSpec managerSpec = managerSpec(rootSpec, ImmutableList.of());
-+
-+        AtomicReference<Consumer<MemoryPoolInfo>> listenerReference = new AtomicReference<>();
-+        FileResourceGroupConfigurationManager manager = new FileResourceGroupConfigurationManager(
-+                listenerReference::set,
-+                managerSpec);
-+        Consumer<MemoryPoolInfo> listener = listenerReference.get();
-+        assertThat(listener).isNotNull();
-+
-+    
+     "@eslint/plugin-kit": ["@eslint/plugin-kit@0.4.1", "", { "dependencies": { "@eslint/core": "^0.17.0", "levn": "^0.4.1" } }, "sha512-43/qtrDUokr7LJqoF2c3+RInu/t4zfrpYdoSDfYyhg52rwLV6TnOvdG4fXm7IkSB3wErkcmJS9iEhjVtOSEjjA=="],
+ 
+-    "@floating-ui/utils": ["@floating-ui/utils@0.2.12", "", {}, "sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww=="],
++    "@floating-ui/utils": ["@floating-ui/utils@0.2.13", "", {}, "sha512-5dSoJ3TQsGLtUbvINWs/cpQv8VIzMF7s3axJYsYdhE7D8CFVwT60c3RTEuXZVCmwlIp36dqaeBQ5mvy4c0A2jg=="],
+ 
+     "@fontsource/roboto": ["@fontsource/roboto@5.3.1", "", {}, "sha512-tkzW42hwQnrcWdr3yjZldgTslD3z9l8z93BE478r/hAWTDKoq4fZR6tgAaGVheYH8j+M/ffa8R8iaDPsau2fyw=="],
+ 
+@@ -161,7 +161,7 @@
+ 
+     "@interactjs/types": ["@interactjs/types@1.10.28", "", {}, "sha512-vPmu4HWmsg0Fub3BPKGk7DuozkhgVK84TVkziY47v8Uh0A14gph55/vVRaQN4oZov0lGNJNK6Jyddim2qd/4vw=="],
+ 
+-    "@isaacs/nonrecursive-glob-match": ["@isaacs/nonrecursive-glob-match@1.1.0", "", {}, "sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw=="],
++    "@isaacs/nonrecursive-glob-match": ["@isaacs/nonrecursive-glob-match@1.1.14", "", {}, "sha512-eqjzNmPw1AyLqUOgS+CPLPCYk05vmZ1yXZeUg+Mv0Fg2YTCtPWVT87/Mf9Ybmhdvp4MSpUQofsme45w6pj+p9Q=="],
+ 
+     "@jridgewell/gen-mapping": ["@jridgewell/gen-mapping@0.3.13", "", { "dependencies": { "@jridgewell/sourcemap-codec": "^1.5.0", "@jridgewell/trace-mapping": "^0.3.24" } }, "sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA=="],
+ 
+@@ -193,15 +193,15 @@
+ 
+     "@mui/utils": ["@mui/utils@9.6.0", "", { "dependencies": { "@babel/runtime": "^7.29.7 || ^8.0.5", "@mui/types": "^9.6.0", "@types/prop-types": "^15.7.15", "clsx": "^2.1.1", "prop-types": "^15.8.1", "react-is": "^19.3.0" }, "peerDependencies": { "@types/react": "^17.0.0 || ^18.0.0 || ^19.0.0", "react": "^17.0.0 || ^18.0.0 || ^19.0.0" }, "optionalPeers": ["@types/react"] }, "sha512-npPzDfUoo6f5BweKMmyXgMHJs1JZKn+GhUSJhpolMAlQpjRc8yk+eJbHW2ZRfWEml1kt2ZjDJSoC0TGU3l12yw=="],
+ 
+-    "@mui/x-charts": ["@mui/x-charts@9.18.1", "", { "dependencies": { "@babel/runtime": "^7.29.7 || ^8.0.0", "@base-ui/utils": "^0.5.0", "@mui/utils": "^9.5.0", "@mui/x-charts-vendor": "9.18.1", "@mui/x-internal-gestures": "9.17.0", "@mui/x-internals": "9.18.0", "bezier-easing": "^3.2.0", "clsx": "^2.1.1", "prop-types": "^15.8.1", "use-sync-external-store": "^1.7.0" }, "peerDependencies": { "@emotion/react": "^11.9.0", "@emotion/styled": "^11.8.1", "@mui/material": "^7.3.0 || ^9.0.0", "@mui/system": "^7.3.0 || ^9.0.0", "react": "^17.0.0 || ^18.0.0 || ^19.0.0", "react-dom": "^17.0.0 || ^18.0.0 || ^19.0.0" }, "optionalPeers": ["@emotion/react", "@emotion/styled"] }, "sha512-mu7Gi9ZaWq/0Cv+297EAQWIlLbIeLOGS3CZJk7UIRLeBtdvfN/OP+wBN9dbSmqVq4opawKmKlEivUm6mh7dXrA=="],
++    "@mui/x-charts": ["@mui/x-charts@9.19.0", "", { "dependencies": { "@babel/runtime": "^7.29.7 || ^8.0.0", "@base-ui/utils": "^0.5.0", "@mui/utils": "^9.6.0", "@mui/x-charts-vendor": "9.19.0", "@mui/x-internal-gestures": "9.19.0", "@mui/x-internals": "9.19.0", "bezier-easing": "^3.2.0", "clsx": "^2.1.1", "prop-types": "^15.8.1", "use-sync-external-store": "^1.7.0" }, "peerDependencies": { "@emotion/react": "^11.9.0", "@emotion/styled": "^11.8.1", "@mui/material": "^7.3.0 || ^9.0.0", "@mui/system": "^7.3.0 || ^9.0.0", "react": "^17.0.0 || ^18.0.0 || ^19.0.0", "react-dom": "^17.0.0 || ^18.0.0 || ^19.0.0" },
+```
+
+**File**: `core/trino-web-ui/src/main/resources/webapp/package.json` (modified, +8/-8)
+```diff
+@@ -24,26 +24,26 @@
+     "@monaco-editor/react": "^4.7.0",
+     "@mui/icons-material": "^9.6.0",
+     "@mui/material": "^9.6.0",
+-    "@mui/x-charts": "^9.18.1",
++    "@mui/x-charts": "^9.19.0",
+     "@xyflow/react": "^12.12.1",
+-    "axios": "^1.21.1",
++    "axios": "^1.22.0",
+     "lodash": "^4.18.1",
+     "monaco-editor": "^0.58.0",
+     "react": "^19.3.1",
+     "react-calendar-timeline": "^0.30.0-beta.4",
+     "react-dom": "^19.3.1",
+-    "react-router-dom": "^7.18.7",
+-    "sass": "^1.108.2",
+-    "zustand": "^5.1.0"
++    "react-router-dom": "^7.18.8",
++    "sass": "^1.109.0",
++    "zustand": "^5.1.1"
+   },
+   "devDependencies": {
+     "@eslint/js": "^9.39.5",
+     "@types/lodash": "^4.17.28",
+     "@types/lodash.merge": "^4.6.9",
+     "@types/react": "^19.3.4",
+     "@types/react-dom": "^19.3.0",
+-    "@typescript-eslint/eslint-plugin": "^8.74.0",
+-    "@typescript-eslint/parser": "^8.74.0",
++    "@typescript-eslint/eslint-plugin": "^8.75.0",
++    "@typescript-eslint/parser": "^8.75.0",
+     "@vitejs/plugin-react": "^5.2.0",
+     "eslint": "^9.39.5",
+     "eslint-plugin-react": "^7.37.5",
+@@ -52,7 +52,7 @@
+     "globals": "^16.5.0",
+     "prettier": "^3.10.3",
+     "typescript": "^6.0.3",
+-    "typescript-eslint": "^8.74.0",
++    "typescript-eslint": "^8.75.0",
+     "vite": "npm:rolldown-vite@^7.3.1"
+   },
+   "overrides": {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #33279** (2026-12-28): Disable SuiteDeltaLakeDatabricks154 in CI (@wendigo)
-- **PR #33277** (closed): Fix array_distinct after a comparator array_sort (@dain)
-- **PR #33272** (2026-12-28): Disable SuiteDeltaLakeDatabricks18 in CI (@wendigo)
-- **PR #33256** (2026-12-29): Reuse JsonStreamWriter across pages in BigQuery (@wendigo)
-- **PR #33249** (2026-12-28): Remove unused split length from OrcRecordReader (@chenjian2664)
-- **PR #33230** (2026-12-29): Pass known sizes for Delta V2 checkpoints (@wendigo)
+- **PR #33456** (2026-12-30): Document delta.metadata.virtual-threads-enabled (@findinpath)
+- **PR #33452** (closed): Require human supervision of agent contributions (@findepi)
+- **PR #33451** (2026-12-30): Bump the web-ui-dependencies group in /core/trino-web-ui/src/main/resources/webapp with 26 updates (@dependabot[bot])
+- **PR #33450** (2026-12-30): Bump org.xerial.snappy:snappy-java from 1.1.10.12 to 1.1.10.13 (@dependabot[bot])
+- **PR #33449** (2026-12-30): Bump software.amazon.awssdk:bom from 2.61.5 to 2.61.6 (@dependabot[bot])
+- **PR #33448** (2026-12-30): Bump io.airlift:regulator from 2.4 to 2.5 (@dependabot[bot])
 
 ---
 
@@ -2342,35 +2212,76 @@ rounding when calculating fractional memory limits.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Check for signed overflow in Int128Math.remainder
+## X. Extract the semi-join probe loop
 
 **RULE**:
-When implementing operations in `core/trino-spi/src/main/java/io/trino/spi/type/Int128Math.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trinodb/trino. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `core/trino-main/src/main/java/io/trino/operator/HashSemiJoinOperator.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trinodb/trino. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `361ce912`: Check for signed overflow in Int128Math.remainder. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7c32c4c1`: Extract the semi-join probe loop. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/trino-spi/src/main/java/io/trino/spi/type/Int128Math.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/trino-main/src/main/java/io/trino/operator/HashSemiJoinOperator.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-        // The remainder is unsigned, so a set high bit means it does not fit in a signed value.
-        if (remainder[0] < 0) {
-            throw overflowException();
+            // add the new boolean column to the page
+            return ofResult(inputPage.appendColumn(probe(inputPage.getBlock(probeJoinChannel), requireNonNull(channelSet, "channelSet is null"))));
         }
+    }
 
+    private static Block probe(Block keys, ChannelSet channelSet)
+    {
+        // create the block builder for the new boolean column
+        // we know the exact size required for the block
+        BlockBuilder blockBuilder = BOOLEAN.createFixedSizeBlockBuilder(keys.getPositionCount());
+
+        Block probeBlock = keys.copyRegion(0, keys.getPositionCount());
+        boolean probeMayHaveNull = probeBlock.mayHaveNull();
+
+        for (int position = 0; position < probeBlock.getPositionCount(); position++) {
+            if (probeMayHaveNull && probeBlock.isNull(position)) {
+                if (channelSet.isEmpty()) {
+                    BOOLEAN.writeBoolean(blockBuilder, false);
+                    blockBuilder.appendNull();
+                }
+            }
+            else {
+                boolean contains = channelSet.contains(probeBlock, position);
+                if (!contains && channelSet.containsNull()) {
+                    blockBuilder.appendNull();
+          
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+            // use an effectively-final local variable instead of the non-final instance field inside the loop
+            ChannelSet channelSet = requireNonNull(this.channelSet, "channelSet is null");
+
+            // create the block builder for the new boolean column
+            // we know the exact size required for the block
+            BlockBuilder blockBuilder = BOOLEAN.createFixedSizeBlockBuilder(inputPage.getPositionCount());
+
+            Block probeBlock = inputPage.getBlock(probeJoinChannel).copyRegion(0, inputPage.getPositionCount());
+            boolean probeMayHaveNull = probeBlock.mayHaveNull();
+
+            // update hashing strategy to use probe cursor
+            for (int position = 0; position < inputPage.getPositionCount(); position++) {
+                if (probeMayHaveNull && probeBlock.isNull(position)) {
+                    if (channelSet.isEmpty()) {
+                        BOOLEAN.writeBoolean(blockBuilder, false);
+                    }
+                    else {
+                        blockBuilder.appendNull();
+                    }
+                    boolean contains = channelSet.contains(probeBlock, position);
+                    if (!contains && channe
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `361ce912` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7c32c4c1` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

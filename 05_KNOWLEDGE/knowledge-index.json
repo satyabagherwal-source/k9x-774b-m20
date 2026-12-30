@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-30T12:08:28.789Z",
+  "last_updated": "2026-12-30T12:39:00.506Z",
   "total_verified_learnings": 9452,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42896,
+  "total_items": 42905,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -246450,8 +246450,8 @@
       "slug": "trinodb-trino",
       "platform": "github",
       "source_url": "https://github.com/trinodb/trino",
-      "source_version": "1f5e6c90",
-      "content_hash": "ef791860d7dcfd3bbdde2ed8ae603082ba3e0abde2c4b8327c3ffe785c80ab2b",
+      "source_version": "fa3e4677",
+      "content_hash": "61f39149d14dea13f0249a4a08fdde318c5ad31b445e65531a6a6663bb2b74a2",
       "dossier_path": "07_PROJECT_LEARNING/trinodb-trino-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/trinodb-trino-learnings.md",
       "promoted_rules": [
@@ -246649,6 +246649,11 @@
           "number": 16347,
           "title": "Check for signed overflow in Int128Math.remainder",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16623,
+          "title": "Extract the semi-join probe loop",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -246656,7 +246661,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T01:10:40.838Z",
+      "verified_at": "2026-12-30T12:38:50.752Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246698,10 +246703,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trinodb-trino-architecture-intelligence-trinodb-trino-core-invariants.md",
       "title": "Architecture Intelligence: trinodb/trino Core Invariants",
       "repository": "trinodb/trino",
-      "source_version": "1f5e6c90",
-      "content_hash": "552b0640839f70df63ce4554ffd4d86f4fbeb5dd75434558fdee387800aab6db",
+      "source_version": "fa3e4677",
+      "content_hash": "fd77b172f9fb127e7126701578f382af93a45056cba82e8f310fcb55b57e908d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T01:10:41.949Z"
+      "persisted_at": "2026-12-30T12:38:52.189Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-trinodb-trino": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-trinodb-trino",
@@ -246710,10 +246715,10 @@
       "relative_path": "08_VERIFICATION/trinodb-trino-verification-protocol-empirical-defect-shield-for-trinodb-trino.md",
       "title": "Verification Protocol: Empirical Defect Shield for trinodb/trino",
       "repository": "trinodb/trino",
-      "source_version": "1f5e6c90",
-      "content_hash": "221b378005ca0791c5ccf507226787b968175248d5f068f2d2ff6454c30ad276",
+      "source_version": "fa3e4677",
+      "content_hash": "24f1d2657f96c9d94aec56f138935f1fc075541fc98fc2074a97a4febffc34c7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T01:10:42.306Z"
+      "persisted_at": "2026-12-30T12:38:52.622Z"
     },
     "candidate_directive-semantic-preserve-catch-and-var-binding-identities": {
       "item_id": "candidate_directive-semantic-preserve-catch-and-var-binding-identities",
@@ -306188,7 +306193,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-33B",
       "source_version": "hf-nanbeige-nanbeige4.3-33b",
-      "content_hash": "d12523731486dd9edebf02ffa7f5372459f1568f60c644bee67cbed4c6fce94c",
+      "content_hash": "703bf0ef10f918931dff35f0fcee3cd329d347534a9312ead3c0d34c3ea33e07",
       "dossier_path": "07_PROJECT_LEARNING/hf-nanbeige-nanbeige4.3-33b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-nanbeige-nanbeige4.3-33b-learnings.md",
       "promoted_rules": [
@@ -306228,7 +306233,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T07:52:23.577Z",
+      "verified_at": "2026-12-30T12:38:35.192Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -328304,8 +328309,8 @@
       "slug": "lapce-lapce",
       "platform": "github",
       "source_url": "https://github.com/lapce/lapce",
-      "source_version": "65d49115",
-      "content_hash": "a85b0e175414896a744a9f150a1eefc7d1c972a9fa494ef8323470013431a90f",
+      "source_version": "4748bc9f",
+      "content_hash": "6024ab68b28e40b40f59af91a553b7b167774b5389e8c7af0a8b77748429c45a",
       "dossier_path": "07_PROJECT_LEARNING/lapce-lapce-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/lapce-lapce-learnings.md",
       "promoted_rules": [
@@ -328368,6 +328373,11 @@
           "number": 16277,
           "title": "Build a test's stored tab as a session has it",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16621,
+          "title": "Walk with for loops",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -328375,7 +328385,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T13:20:16.705Z",
+      "verified_at": "2026-12-30T12:38:37.729Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -328429,10 +328439,10 @@
       "relative_path": "08_VERIFICATION/lapce-lapce-verification-protocol-empirical-defect-shield-for-lapce-lapce.md",
       "title": "Verification Protocol: Empirical Defect Shield for lapce/lapce",
       "repository": "lapce/lapce",
-      "source_version": "65d49115",
-      "content_hash": "70eff6b79ce9aa233adaab240d912ec80ed45cc8e1466a9a9cfe1cb4ca04e6b8",
+      "source_version": "4748bc9f",
+      "content_hash": "fa1cc8ff5633006552d0c08e11988d0ad73ece26a3487526378b836d46410f04",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T13:20:18.850Z"
+      "persisted_at": "2026-12-30T12:38:39.746Z"
     },
     "rule-9447": {
       "learning_id": "rule-9447",
@@ -328518,9 +328528,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for lapce-lapce-learnings",
       "repository": "lapce-lapce-learnings",
       "source_version": "HEAD",
-      "content_hash": "9f925b8381caa6902297654b14ffe2773a3c751ce2477a91a31e2cac371e1f10",
+      "content_hash": "8689ddf53b367654007b1ad4250cfa4729ff0201e7c9bafb012ca37692e03ce1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T13:20:33.750Z"
+      "persisted_at": "2026-12-30T12:38:57.348Z"
     },
     "candidate_directive-scheduler-add-listpeers-and-paginate-listpeers-and-listhosts": {
       "item_id": "candidate_directive-scheduler-add-listpeers-and-paginate-listpeers-and-listhosts",
@@ -344886,9 +344896,9 @@
       "title": "Research & Knowledge Intelligence: Nanbeige/Nanbeige4.3-33B Core Invariants",
       "repository": "Nanbeige/Nanbeige4.3-33B",
       "source_version": "hf-nanbeige-nanbeige4.3-33b",
-      "content_hash": "ba893880a1fbcf427c8ab3b31ccb8191b8246c448ddecf678e00db66d7e686f6",
+      "content_hash": "ba14b9923e6d53d80d05adea23ba520c636adb91044d3d2cac33c6c982228f40",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T07:52:24.330Z"
+      "persisted_at": "2026-12-30T12:38:36.236Z"
     },
     "candidate_directive-zgx-prevent-streaming-veil-from-replaying-finished-and-previous-blocks": {
       "item_id": "candidate_directive-zgx-prevent-streaming-veil-from-replaying-finished-and-previous-blocks",
@@ -344910,9 +344920,9 @@
       "title": "Research & Knowledge Intelligence: hf-nanbeige-nanbeige4.3-33b-learnings Core Invariants",
       "repository": "hf-nanbeige-nanbeige4.3-33b-learnings",
       "source_version": "HEAD",
-      "content_hash": "fd3e159676f8d10ae68527f095501e061728c9b62105e8016527c14762384e21",
+      "content_hash": "82d5b76b4c7aab3645c9b3aeef614c8d0394f4b55c739937147ffc9ab638abf4",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T07:52:42.417Z"
+      "persisted_at": "2026-12-30T12:38:58.281Z"
     },
     "rule-9808": {
       "learning_id": "rule-9808",
@@ -569693,14 +569703,19 @@
       "slug": "jordond-materialkolor",
       "platform": "github",
       "source_url": "https://github.com/jordond/MaterialKolor",
-      "source_version": "dad9b242",
-      "content_hash": "0da6040c4bdf1a313a332f26b1b6deaba1e90c856c118cff74c254e5fe472a0a",
+      "source_version": "d4c5faf5",
+      "content_hash": "e93b4730bb43578b253ac4dc9bece4118bb43add3831e185130c8b6e58b146d6",
       "dossier_path": "07_PROJECT_LEARNING/jordond-materialkolor-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/jordond-materialkolor-learnings.md",
       "promoted_rules": [
         {
           "number": 15652,
           "title": "update upstream pin to 0f07b68",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16622,
+          "title": "update dependency com.codingfeline.buildkonfig to v0.25.0",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -569709,7 +569724,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T17:59:59.505Z",
+      "verified_at": "2026-12-30T12:38:43.086Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -569751,10 +569766,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-jordond-materialkolor-design-intelligence-jordond-materialkolor-core-invariants.md",
       "title": "Design Intelligence: jordond/MaterialKolor Core Invariants",
       "repository": "jordond/MaterialKolor",
-      "source_version": "dad9b242",
-      "content_hash": "afd1dcc2926bb63a49a5a1969b791efa0db0cf4fdd05654c0157e23e7c7aa615",
+      "source_version": "d4c5faf5",
+      "content_hash": "e80d8bbae2ef39be8bbfb07c1fd64cf12ee2caad9e1f94c281a0d233227c571f",
       "domain_letter": "F",
-      "persisted_at": "2026-12-23T18:00:01.025Z"
+      "persisted_at": "2026-12-30T12:38:44.531Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-jordond-materialkolor": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-jordond-materialkolor",
@@ -569763,10 +569778,10 @@
       "relative_path": "08_VERIFICATION/jordond-materialkolor-verification-protocol-empirical-defect-shield-for-jordond-.md",
       "title": "Verification Protocol: Empirical Defect Shield for jordond/MaterialKolor",
       "repository": "jordond/MaterialKolor",
-      "source_version": "dad9b242",
-      "content_hash": "ee555ec2f246d82e9dfc4988f1cb8437e07fad255f39938bfb2ba3256f964107",
+      "source_version": "d4c5faf5",
+      "content_hash": "878cea2be479933bb9ab732fdf594cf6d88c6e02adf88e33be2551f6bb6fe552",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T18:00:01.492Z"
+      "persisted_at": "2026-12-30T12:38:45.082Z"
     },
     "candidate_directive-mcu-update-upstream-pin-to-0f07b68": {
       "item_id": "candidate_directive-mcu-update-upstream-pin-to-0f07b68",
@@ -569788,9 +569803,9 @@
       "title": "Design Intelligence: jordond-materialkolor-learnings Core Invariants",
       "repository": "jordond-materialkolor-learnings",
       "source_version": "HEAD",
-      "content_hash": "a7c49dba0fff46ef277be6e562804ed130321f65ac0e34661750555f9ae6c472",
+      "content_hash": "ec129316075a1d31afc5fb864511cf56a9609229a9dadf275aea6b1d21cca0aa",
       "domain_letter": "F",
-      "persisted_at": "2026-12-23T18:00:18.454Z"
+      "persisted_at": "2026-12-30T12:39:00.063Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-jordond-materialkolor-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-jordond-materialkolor-learning",
@@ -569800,9 +569815,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for jordond-materialkolor-learnings",
       "repository": "jordond-materialkolor-learnings",
       "source_version": "HEAD",
-      "content_hash": "a73a258fb1174c84f82c71c34a99c000f834fca93a96a20600bd45bfa125ea49",
+      "content_hash": "fedde7819b1d0137556e9493258c39dc690b6fe124aa392383e17f3b44c5e9c7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T18:00:18.880Z"
+      "persisted_at": "2026-12-30T12:39:00.506Z"
     },
     "rule-15653": {
       "learning_id": "rule-15653",
@@ -605316,6 +605331,120 @@
       "content_hash": "5bb2c9ec34f3c9a5fa74ac8460fcadc5e1798fb79a5d94fd7a039651359c468a",
       "domain_letter": "K",
       "persisted_at": "2026-12-30T12:08:26.089Z"
+    },
+    "rule-16621": {
+      "learning_id": "rule-16621",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16621,
+      "title": "Walk with for loops",
+      "source_url": "https://github.com/lapce/lapce",
+      "source_version": "4748bc9f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T12:38:37.729Z"
+    },
+    "candidate_directive-walk-with-for-loops": {
+      "item_id": "candidate_directive-walk-with-for-loops",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-G05D-walk-with-for-loops.md",
+      "title": "Walk with for loops",
+      "repository": "lapce-lapce-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b433d12b825af87269464d086871e648997337784ede192d5e1a0ee9d7583614",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-30T12:38:56.450Z"
+    },
+    "domain_intelligence-architecture-intelligence-lapce-lapce-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-lapce-lapce-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-lapce-lapce-architecture-intelligence-lapce-lapce-core-invariants.md",
+      "title": "Architecture Intelligence: lapce/lapce Core Invariants",
+      "repository": "lapce/lapce",
+      "source_version": "4748bc9f",
+      "content_hash": "e6d1837b030a91c058157a4a032c8f364fba1dcc2ade6c2ebd52e85775a9612f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-30T12:38:39.187Z"
+    },
+    "rule-16622": {
+      "learning_id": "rule-16622",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16622,
+      "title": "update dependency com.codingfeline.buildkonfig to v0.25.0",
+      "source_url": "https://github.com/jordond/MaterialKolor",
+      "source_version": "d4c5faf5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T12:38:43.086Z"
+    },
+    "candidate_directive-update-dependency-com-codingfeline-buildkonfig-to-v0-25-0": {
+      "item_id": "candidate_directive-update-dependency-com-codingfeline-buildkonfig-to-v0-25-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FQLD-update-dependency-com-codingfeline-buildkonfig-to-v0-25-0.md",
+      "title": "update dependency com.codingfeline.buildkonfig to v0.25.0",
+      "repository": "jordond/MaterialKolor",
+      "source_version": "d4c5faf5",
+      "content_hash": "a8a349909bd270acdcf4e1dfbfdcd66ba370bbc0c57678ddb28db397f6f5bd1d",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-30T12:38:44.066Z"
+    },
+    "rule-16623": {
+      "learning_id": "rule-16623",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16623,
+      "title": "Extract the semi-join probe loop",
+      "source_url": "https://github.com/trinodb/trino",
+      "source_version": "fa3e4677",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T12:38:50.752Z"
+    },
+    "candidate_directive-extract-the-semi-join-probe-loop": {
+      "item_id": "candidate_directive-extract-the-semi-join-probe-loop",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FWJ6-extract-the-semi-join-probe-loop.md",
+      "title": "Extract the semi-join probe loop",
+      "repository": "trinodb/trino",
+      "source_version": "fa3e4677",
+      "content_hash": "cf8fcf4f87e943801ea9cd5f7c3d56fda1d88dd3715f813681016a7f02b536f4",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-30T12:38:51.763Z"
+    },
+    "domain_intelligence-architecture-intelligence-lapce-lapce-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-lapce-lapce-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-lapce-lapce-learnings-architecture-intelligence-lapce-lapce-learnings-core-invar.md",
+      "title": "Architecture Intelligence: lapce-lapce-learnings Core Invariants",
+      "repository": "lapce-lapce-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7f1791c68a9a34393e16a56fca530036307ff356531e1804435a3ac4143e7f93",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-30T12:38:56.908Z"
+    },
+    "candidate_directive-deps-update-dependency-com-codingfeline-buildkonfig-to-v0-25-0": {
+      "item_id": "candidate_directive-deps-update-dependency-com-codingfeline-buildkonfig-to-v0-25-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-G2KM-deps-update-dependency-com-codingfeline-buildkonfig-to-v0-25-0.md",
+      "title": "deps): update dependency com.codingfeline.buildkonfig to v0.25.0",
+      "repository": "jordond-materialkolor-learnings",
+      "source_version": "HEAD",
+      "content_hash": "22cd7d5e1966a9b6f916c5074da7058c273fd865f73ec33c4899c602764ff749",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-30T12:38:59.590Z"
     }
   },
   "ai-builder-brain": {

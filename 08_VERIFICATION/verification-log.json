@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261228-G2SF",
-    "timestamp": "2026-12-28T00:55:49.023Z",
-    "repository": "facebook/sam3",
-    "learningId": "learn-huggingface-facebook-sam3",
-    "contentHash": "194b68e3b39eda670c9e0ac1d9ac20dc2f34f3ac82d3dbe04d09d2b67e2b6bbe",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261228-G58A",
-    "timestamp": "2026-12-28T00:55:52.186Z",
-    "repository": "codewhale-hq/Codewhale",
-    "learningId": "learn-github-codewhale-hq-codewhale",
-    "contentHash": "3032e38bc2931dce0de4bb430f501bf04e99d101c785d2134a9591e412bd1056",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261228-1JJH",
-    "timestamp": "2026-12-28T01:12:30.510Z",
-    "repository": "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
-    "learningId": "learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf",
-    "contentHash": "cebf0ef3977af73b9d258c7b29c4ac635e2f7065096b43558814b4b879f1fb64",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261228-1N47",
-    "timestamp": "2026-12-28T01:12:35.143Z",
-    "repository": "biomejs/biome",
-    "learningId": "learn-github-biomejs-biome",
-    "contentHash": "16233b2c4c2ed27ab2f6ea881075203cab00501846df8355f489d9cf4a3da5e0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261228-R76N",
     "timestamp": "2026-12-28T01:32:27.551Z",
     "repository": "speridlabs/iris-3b",
@@ -7490,6 +7430,66 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "be77b03d89814b9a5af514a93fd3094076f8222a0e5f80b75d2dbb836ff240cc",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-FK71",
+    "timestamp": "2026-12-30T12:38:35.773Z",
+    "repository": "Nanbeige/Nanbeige4.3-33B",
+    "learningId": "learn-huggingface-nanbeige-nanbeige4-3-33b",
+    "contentHash": "703bf0ef10f918931dff35f0fcee3cd329d347534a9312ead3c0d34c3ea33e07",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-FM40",
+    "timestamp": "2026-12-30T12:38:38.256Z",
+    "repository": "lapce/lapce",
+    "learningId": "learn-github-lapce-lapce",
+    "contentHash": "6024ab68b28e40b40f59af91a553b7b167774b5389e8c7af0a8b77748429c45a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-FQ97",
+    "timestamp": "2026-12-30T12:38:43.627Z",
+    "repository": "jordond/MaterialKolor",
+    "learningId": "learn-github-jordond-materialkolor",
+    "contentHash": "e93b4730bb43578b253ac4dc9bece4118bb43add3831e185130c8b6e58b146d6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-FW7E",
+    "timestamp": "2026-12-30T12:38:51.338Z",
+    "repository": "trinodb/trino",
+    "learningId": "learn-github-trinodb-trino",
+    "contentHash": "61f39149d14dea13f0249a4a08fdde318c5ad31b445e65531a6a6663bb2b74a2",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

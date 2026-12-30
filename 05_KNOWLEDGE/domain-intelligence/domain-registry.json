@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T12:08:28.410Z",
-  "total_records": 5046,
+  "last_updated": "2026-12-30T12:39:00.063Z",
+  "total_records": 5048,
   "domains": {
     "A": {
       "total": 64,
@@ -2025,7 +2025,7 @@
       ]
     },
     "G": {
-      "total": 738,
+      "total": 740,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2764,7 +2764,9 @@
         "domain_intelligence-architecture-intelligence-erkamyaman-unslop-anything-core-invariants",
         "domain_intelligence-architecture-intelligence-erkamyaman-unslop-anything-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-qwen-qwen3-14b-core-invariants",
-        "domain_intelligence-architecture-intelligence-hf-qwen-qwen3-14b-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-hf-qwen-qwen3-14b-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-lapce-lapce-core-invariants",
+        "domain_intelligence-architecture-intelligence-lapce-lapce-learnings-core-invariants"
       ]
     },
     "H": {
@@ -19304,8 +19306,8 @@
       "title": "Architecture Intelligence: trinodb/trino Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trinodb-trino-architecture-intelligence-trinodb-trino-core-invariants.md",
       "repository": "trinodb/trino",
-      "content_hash": "552b0640839f70df63ce4554ffd4d86f4fbeb5dd75434558fdee387800aab6db",
-      "created_at": "2026-12-29T01:10:41.949Z"
+      "content_hash": "fd77b172f9fb127e7126701578f382af93a45056cba82e8f310fcb55b57e908d",
+      "created_at": "2026-12-30T12:38:52.189Z"
     },
     "domain_intelligence-architecture-intelligence-oxc-project-oxc-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-oxc-project-oxc-learnings-core-invariants",
@@ -40725,8 +40727,8 @@
       "title": "Research & Knowledge Intelligence: Nanbeige/Nanbeige4.3-33B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nanbeige-nanbeige4-3-33b-research-knowledge-intelligence-nanbeige-nanbeige4-3.md",
       "repository": "Nanbeige/Nanbeige4.3-33B",
-      "content_hash": "ba893880a1fbcf427c8ab3b31ccb8191b8246c448ddecf678e00db66d7e686f6",
-      "created_at": "2026-12-22T07:52:24.330Z"
+      "content_hash": "ba14b9923e6d53d80d05adea23ba520c636adb91044d3d2cac33c6c982228f40",
+      "created_at": "2026-12-30T12:38:36.236Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-nanbeige-nanbeige4-3-33b-learnings-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-nanbeige-nanbeige4-3-33b-learnings-core-invar",
@@ -40734,8 +40736,8 @@
       "title": "Research & Knowledge Intelligence: hf-nanbeige-nanbeige4.3-33b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nanbeige-nanbeige4-3-33b-learnings-research-knowledge-intelligence-hf-nanbeig.md",
       "repository": "hf-nanbeige-nanbeige4.3-33b-learnings",
-      "content_hash": "fd3e159676f8d10ae68527f095501e061728c9b62105e8016527c14762384e21",
-      "created_at": "2026-12-22T07:52:42.417Z"
+      "content_hash": "82d5b76b4c7aab3645c9b3aeef614c8d0394f4b55c739937147ffc9ab638abf4",
+      "created_at": "2026-12-30T12:38:58.281Z"
     },
     "DOM-H-D7B01097": {
       "record_id": "DOM-H-D7B01097",
@@ -85487,8 +85489,8 @@
       "title": "Design Intelligence: jordond/MaterialKolor Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-jordond-materialkolor-design-intelligence-jordond-materialkolor-core-invariants.md",
       "repository": "jordond/MaterialKolor",
-      "content_hash": "afd1dcc2926bb63a49a5a1969b791efa0db0cf4fdd05654c0157e23e7c7aa615",
-      "created_at": "2026-12-23T18:00:01.025Z"
+      "content_hash": "e80d8bbae2ef39be8bbfb07c1fd64cf12ee2caad9e1f94c281a0d233227c571f",
+      "created_at": "2026-12-30T12:38:44.531Z"
     },
     "domain_intelligence-design-intelligence-jordond-materialkolor-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-jordond-materialkolor-learnings-core-invariants",
@@ -85496,8 +85498,8 @@
       "title": "Design Intelligence: jordond-materialkolor-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-jordond-materialkolor-learnings-design-intelligence-jordond-materialkolor-learni.md",
       "repository": "jordond-materialkolor-learnings",
-      "content_hash": "a7c49dba0fff46ef277be6e562804ed130321f65ac0e34661750555f9ae6c472",
-      "created_at": "2026-12-23T18:00:18.454Z"
+      "content_hash": "ec129316075a1d31afc5fb864511cf56a9609229a9dadf275aea6b1d21cca0aa",
+      "created_at": "2026-12-30T12:39:00.063Z"
     },
     "DOM-H-977D3638": {
       "record_id": "DOM-H-977D3638",
@@ -92090,6 +92092,24 @@
       "repository": "zseven-w-op-studio-learnings",
       "content_hash": "5bb2c9ec34f3c9a5fa74ac8460fcadc5e1798fb79a5d94fd7a039651359c468a",
       "created_at": "2026-12-30T12:08:26.089Z"
+    },
+    "domain_intelligence-architecture-intelligence-lapce-lapce-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-lapce-lapce-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: lapce/lapce Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-lapce-lapce-architecture-intelligence-lapce-lapce-core-invariants.md",
+      "repository": "lapce/lapce",
+      "content_hash": "e6d1837b030a91c058157a4a032c8f364fba1dcc2ade6c2ebd52e85775a9612f",
+      "created_at": "2026-12-30T12:38:39.187Z"
+    },
+    "domain_intelligence-architecture-intelligence-lapce-lapce-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-lapce-lapce-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: lapce-lapce-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-lapce-lapce-learnings-architecture-intelligence-lapce-lapce-learnings-core-invar.md",
+      "repository": "lapce-lapce-learnings",
+      "content_hash": "7f1791c68a9a34393e16a56fca530036307ff356531e1804435a3ac4143e7f93",
+      "created_at": "2026-12-30T12:38:56.908Z"
     }
   }
 }

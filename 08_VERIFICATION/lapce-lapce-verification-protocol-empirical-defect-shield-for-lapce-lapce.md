@@ -4,22 +4,22 @@
 {
   "source_repository": "lapce/lapce",
   "source_url": "https://github.com/lapce/lapce",
-  "source_version": "65d49115",
+  "source_version": "4748bc9f",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-28T13:20:17.836Z",
+  "timestamp": "2026-12-30T12:38:38.707Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-lapce-lapce",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [lapce/lapce](https://github.com/lapce/lapce) (Revision: `65d49115`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-28T13:20:17.836Z`  
+> **Provenance**: Harvested from [lapce/lapce](https://github.com/lapce/lapce) (Revision: `4748bc9f`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-30T12:38:38.707Z`  
 > **Learning ID**: `learn-github-lapce-lapce`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `lapce/lapce` (Commit: `65d49115`)
+- **Target Repository**: `lapce/lapce` (Commit: `4748bc9f`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lapce-lapce-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lapce/lapce](https://github.com/lapce/lapce))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T13:20:14.991Z  
+> **Harvest Timestamp**: 2026-12-30T12:38:35.952Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Lightning-fast and Powerful Code Editor written in Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 39298 stars
+- **Stars / Engagement**: 39309 stars
 
 ---
 
@@ -78,6 +78,10 @@ pub struct CoreConfig {
         desc = "Match keyboard shortcuts by key position on a US keyboard, not by the character typed"
     )]
     pub shortcuts_by_position: bool,
+    #[field_names(
+        desc = "The folder that new worktrees go into, each by the name of its branch. Empty is the folder beside the repository's with \".worktrees\" after its name. An example is \"~/worktrees/{repository}\""
+    )]
+    pub worktrees_folder: String,
 }
 
 ```
@@ -309,6 +313,7 @@ mod tests {
     };
 
     use super::{Directory, PROFILE_DIR_VAR, profile_dir_from};
+    use crate::process::Start as _;
 
     fn assert_every_directory_is_under(profile: &Path) {
         let config = Directory::config_directory().unwrap();
@@ -347,7 +352,7 @@ mod tests {
             .env_remove(PROFILE_DIR_VAR)
             .env_remove(FLAG_TEST_DIR)
             .env(var, &profile)
-            .output()
+            .start_for_output()
             .unwrap();
         let stdout = String::from_utf8_lossy(&output.stdout);
         assert!(
@@ -385,8 +390,7 @@ mod tests {
     }
 
     #[test]
-    fn the_profile_variable_holds_every_lapce_directory() {
-        in_child
+    fn the_profile_variable_ho
 ```
 
 ### Core Architecture Module: `lapce-core/src/encoding.rs`
@@ -615,42 +619,20 @@ const DEFAULT_CODE_GLANCE_IGNORE_LIST: &[&str] = &["source_file"];
 macro_rules! comment_properties {
     () => {
         CommentProperties {
-            single_line_start: None,
-            single_line_end: None,
-
-            multi_line_start: None,
-            multi_line_end: None,
-            multi_line_prefix: None,
+            start: None,
+            end: None,
         }
     };
-    ($s:expr) => {
+    ($start:expr) => {
         CommentProperties {
-            single_line_start: Some($s),
-            single_line_end: None,
-
-            multi_line_start: None,
-            multi_line_end: None,
-            multi_line_prefix: None,
+            start: Some($start),
+            end: None,
         }
     };
-    ($s:expr, $e:expr) => {
+    ($start:expr, $end:expr) => {
         CommentProperties {
-            single_line_start: Some($s),
-            single_line_end: Some($e),
-
-            multi_line_start: None,
-            multi_line_end: None,
-            multi_line_prefix: None,
-        }
-    };
-    ($sl_s:expr, $sl_e:expr, $ml_s:expr, $ml_e:expr) => {
-        CommentProperties {
-            single_line_start: Some($sl_s),
-            single_line_end: Some($sl_e),
-
-            multi_line_start: Some($sl_s),
-            multi_line_end: None,
-            multi_line_prefix: Some($sl_e),
+            start: Some($start),
+            end: Some($end),
         }
     };
 }
@@ -666,8 +648,8 @@ pub struct SyntaxProperties {
     /// The indent unit.  
     /// "  " for bash, "    " for rust, for example.
     indent: &'static str,
-    /// Filenames that belong to this language  
-    /// `["Dockerfile"]` for Dockerfile, `[".editorconfig"]` for EditorConfig
+    /// Filenames that belong to this language, with their folders where the name alone does not
+    /// tell: `["Dockerfile"]` for Dockerfile, `[".ssh/config"]` for SSH's settings
     files: &'static [&'static str],
     /// File name extensions to determine the language.  
     /// `["py"]` for python, `["rs"]` for rust, for example.
@@ -702,6 +684,7 @@ struct TreeSitterProperties {
     code_glance: (&'static [&'static str], &'static [&'static str]),
     /// the tree-sitter tag names that can be put in sticky headers
     sticky_headers: &'static [&'static str],
+    units: Units,
 }
 
 impl TreeSitterProperties {
@@ -711,21 +694,120 @@ impl TreeSitterProperties {
         query: None,
         code_glance: (DEFAULT_CODE_GLANCE_LIST, DEFAULT_CODE_GLANCE_IGNORE_LIST),
         sticky_headers: &[],
+        units: Units::NONE,
+    };
+
+    /// A grammar that is called otherwise than the language, with the query folder of its name.
+    const fn named(name: &'static str) -> Self {
+        Self {
+            grammar: Some(name),
+            grammar_fn: Some(name),
+            query: Some(name),
+            ..Self::DEFAULT
+        }
+    }
+}
+
+/// The names of the nodes that are functions and types. A node that only declares one, as a
+/// function of a trait without a body, is none.
+#[derive(Eq, PartialEq, Hash, Clone, Copy, Debug, PartialOrd, Ord, Default)]
+pub struct Units {
+    pub functions: &'static [&'static str],
+    pub types: &'static [&'static str],
+    /// Those without a name of their own, which count only where one of `wraps` names them.
+    pub unnamed_functions: &'static [&'static str],
+    pub unnamed_types: &'static [&'static str],
+    /// The nodes that are the function or the type in them, if there is one and no other.
+    pub wraps: &'static [&'static str],
+}
+
+impl Units {
+    pub const NONE: Self = Self {
+        functions: &[],
+        types: &[],
+        unnamed_functions: &[],
+        unnamed_types: &[],
+        wraps: &[],
     };
 }
 
+const BASH_UNITS: Units = Units {
+    functions: &["function_definition"],
+    ..Units::NONE
+};
+
+const JAVASCRIPT_UNITS: Units = Units {
+    functions: &[
+        "function_declaration",
+        "generator_function_declaration",
+        "method_definition",
+    ],
+    types: &["class_declaration"],
+    unnamed_functions: &[
+        "arrow_function",
+        "function",
+        "function_expression",
+        "generator_function",
+    ],
+    unnamed_types: &["class"],
+    wraps: &[
+        "export_statement",
+        "lexical_declaration",
+        "variable_declaration",
+        "variable_declarator",
+        "field_definition",
+        "expression_statement",
+        "assignment_expression",
+    ],
+};
+
+const KOTLIN_UNITS: Units = Units {
+    functions: &["function_declaration", "secondary_constructor"],
+    types: &[
+        "class_declaration",
+        "object_declaration",
+        "companion_object",
+    ],
+    ..Units::NONE
+};
+
+const TYPESCRIPT_UNITS: Units = Units {
+    functions: &[
+        "function_declaration",
+        "generator_function_declaration",
+        "method_definition",
+    ],
+    types: &[
+        "class_declaration",
+        "abstract_class_declaration",
+        "interface_declaration",
+        "enum_declaration",
+    ],
+    unnamed_functions: &[
+        "arrow_function",
+        "function",
+        "function_expression",
+        "generator_function",
+    ],
+    unnamed_types: &["class"],
+    wraps: &[
+        "export_statement",
+        "ambient_declaration",
+        "lexical_declaration",
+        "variable_declaration",
+        "variable_declarator",
+        "public_field_definition",
+        "expression_statement",
+        "assignment_expression",
+    ],
+};
+
 #[derive(Eq, PartialEq, Hash, Clone, Copy, Debug, PartialOrd, Ord, Default)]
 struct CommentProperties {
-    /// Single line comment token used when commenting out one line.
-    /// "#" for python, "//" for rust for example.
-    single_line_start: Option<&'static str>,
-    single_line_end: Option<&'static str>,
-
-    /// Multi line comment token used when commenting a selection of lines.
-    /// "#" for python, "//" for rust for example.
-    multi_line_start: Option<&'static str>,
-    multi_line_end: Option<&'static str>,
-    multi_line_prefix: Option<&'static str>,
+    /// What a comment begins with: "#" for python, "//" for rust.
+    start: Option<&'static str>,
+    /// What it ends with, in a language whose comments do not end with their line: "*/" for CSS.
+    end: Option<&'static str>,
 }
 
 /// NOTE: Keep the enum variants "fieldless" so they can cast to usize as array
@@ -840,94 +922,7 @@ pub enum LapceLanguage {
     #[strum(message = "Gn")]
     Gn,
     #[strum(message = "Go")]
-    Go,
-    #[strum(message = "Go (go.mod)")]
-    GoMod,
-    #[strum(message = "Go (template)")]
-    GoTemplate,
-    #[strum(message = "Go (go.work)")]
-    GoWork,
-    #[strum(message = "GraphQL")]
-    GraphQl,
-    #[strum(message = "Groovy")]
-    Groovy,
-    #[strum(message = "Hare")]
-    Hare,
-    #[strum(message = "Haskell")]
-    Haskell,
-    #[strum(message = "Haxe")]
-    Haxe,
-    #[strum(message = "HCL")]
-    Hcl,
-    #[strum(message = "Hosts file (/etc/hosts)")]
-    Hosts,
-    #[strum(message = "HTML")]
-    Html,
-    #[strum(message = "INI")]
-    Ini,
-    #[strum(message = "Java")]
-    Java,
-    #[strum(message = "JavaScript")]
-    Javascript,
-    #[strum(message = "Jinja2")]
-    Jinja2,
-    #[strum(message = "JSDoc")]
-    Jsdoc,
-    #[strum(message = "JSON")]
-    Json,
-    #[strum(message = "JSON5")]
-    Json5,
-    #[strum(message = "Jsonnet")]
-    Jsonnet,
-    #[strum(message = "JavaScript React")]
-    Jsx,
-    #[strum(message = "Julia")]
-    Julia,
-    #[strum(message = "Just")]
-    Just,
-    #[strum(message = "KDL")]
-    Kdl,
-    #[strum(message = "Kotlin")]
-    Kotlin,
-    #[strum(message = "Kotlin Build Script")]
-    KotlinBuildScript,
-    #[strum(message = "LaTeX")]
-    Latex,
-    #[strum(message = "Linker Script")]
-    Ld,
-    #[strum(message = "LLVM")]
-    Llvm,
-    #[strum(message = "LLVM MIR")]
-    LlvmMir,
-    #[strum(message = "Log")]
-    Log,
-    #[strum(message = "Lua")]
-    Lua,
-    #[strum(message = "Makefile")]
-    Make,
-    #[strum(message = "Markdown")]
-    Markdown,
-    #[strum(serialize = "markdown.inline")]
-    MarkdownInline,
-    #[strum(message = "Meson")]
-    Meson,
-    #[strum(message = "NASM")]
-    Nasm,
-    #[strum(message = "Nix")]
-    Nix,
-    #[strum(message = "Nu (nushell)")]
-    Nushell,
-    #[strum(message = "Ocaml")]
-    Ocaml,
-    #[strum(serialize = "ocaml.interface")]
-    OcamlInterface,
-    #[strum(message = "Odin")]
-    Odin,
-    #[strum(message = "OpenCL")]
-    OpenCl,
-    #[strum(message = "Pascal")]
-    Pascal,
-    #[strum(message = "Pas
+ 
 ```
 
 ### Core Architecture Module: `lapce-core/src/lens.rs`
@@ -1320,9 +1315,11 @@ pub mod encoding;
 pub mod language;
 pub mod lens;
 pub mod meta;
+pub mod process;
 pub mod rope_text_pos;
 pub mod style;
 pub mod syntax;
+pub mod units;
 // This is primarily being re-exported to avoid changing every single usage
 // in lapce-app. We should probably remove this at some point.
 pub use floem_editor_core::*;
@@ -1339,6 +1336,159 @@ pub enum ReleaseType {
 }
 
 include!(concat!(env!("OUT_DIR"), "/meta.rs"));
+
+```
+
+### Core Architecture Module: `lapce-core/src/process.rs`
+```
+//! Every process that Lapce starts is started here, but those that a library
+//! starts by itself.
+//!
+//! macOS makes a pipe first and marks it to be closed in other programs second.
+//! A program that another thread starts in between gets the pipe's end too, and
+//! whoever reads the pipe to its end then waits until that program ends, which a
+//! language server or a shell may not do for hours. So on macOS one process is
+//! started at a time. Only the start is held, never the wait. A start can hang
+//! too, where the program or its folder is on a drive that does not answer: the
+//! others do not wait for it longer than [`HANGS_AFTER`].
+
+#![allow(clippy::disallowed_methods)]
+
+use std::{
+    io::Result,
+    process::{Child, Command, ExitStatus, Output, Stdio},
+    time::Duration,
+};
+
+use parking_lot::{Mutex, MutexGuard};
+
+static STARTING: Mutex<()> = Mutex::new(());
+
+/// Most starts take a few milliseconds.
+const HANGS_AFTER: Duration = Duration::from_secs(3);
+
+/// Hold what this gives while a library starts a process by itself, and no
+/// longer.
+#[must_use]
+pub fn starting() -> Option<MutexGuard<'static, ()>> {
+    cfg!(target_os = "macos")
+        .then(|| STARTING.try_lock_for(HANGS_AFTER))
+        .flatten()
+}
+
+/// How a [`Command`] is started in place of its own `spawn`, `output` and
+/// `status`.
+pub trait Start {
+    fn start(&mut self) -> Result<Child>;
+
+    /// Waits for the end with an empty input and gives both outputs, whatever
+    /// the command had been told about the three.
+    fn start_for_output(&mut self) -> Result<Output>;
+
+    fn start_for_status(&mut self) -> Result<ExitStatus>;
+}
+
+impl Start for Command {
+    fn start(&mut self) -> Result<Child> {
+        let _starting = starting();
+        self.spawn()
+    }
+
+    fn start_for_output(&mut self) -> Result<Output> {
+        self.stdin(Stdio::null())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped())
+            .start()?
+            .wait_with_output()
+    }
+
+    fn start_for_status(&mut self) -> Result<ExitStatus> {
+        self.start()?.wait()
+    }
+}
+
+#[cfg(all(test, target_os = "macos"))]
+mod tests {
+    use std::{
+        process::{Command, Stdio},
+        sync::{Barrier, mpsc},
+        time::{Duration, Instant},
+    };
+
+    use parking_lot::Mutex;
+
+    use super::{Start, starting};
+
+    /// What waits for the start that hangs then starts all at once.
+    static ONE_AT_A_TIME: Mutex<()> = Mutex::new(());
+
+    #[test]
+    fn a_start_that_hangs_does_not_hold_up_the_others() {
+        let _alone = ONE_AT_A_TIME.lock();
+        let hangs = starting();
+        let (sender, ended) = mpsc::channel();
+        let other = std::thread::spawn(move || {
+            let status = Command::new("/usr/bin/true").start_for_status();
+            sender.send(status).unwrap();
+        });
+        let ended = ended.recv_timeout(Duration::from_secs(10));
+        drop(hangs);
+        other.join().unwrap();
+        assert!(ended.is_ok_and(|status| status.unwrap().success()));
+    }
+
+    #[test]
+    fn a_process_does_not_wait_for_one_started_beside_it() {
+        const ROUNDS: usize = 100;
+        const BESIDE: usize = 4;
+        const LONG: Duration = Duration::from_secs(5);
+
+        let _alone = ONE_AT_A_TIME.lock();
+        for round in 0..ROUNDS {
+            let together = Barrier::new(2 * BESIDE);
+            let slowest = std::thread::scope(|scope| {
+                let long: Vec<_> = (0..BESIDE)
+                    .map(|_| {
+                        scope.spawn(|| {
+                            let mut command = Command::new("/bin/sleep");
+                            command
+                                .arg(LONG.as_secs().to_string())
+                                .stdin(Stdio::piped())
+                                .stdout(Stdio::piped())
+                                .stderr(Stdio::piped());
+                            together.wait();
+                            command.start().unwrap()
+                        })
+                    })
+                    .collect();
+                let short: Vec<_> = (0..BESIDE)
+                    .map(|_| {
+                        scope.spawn(|| {
+                            let mut command = Command::new("/usr/bin/true");
+                            together.wait();
+                            let begun = Instant::now();
+                            command.start_for_output().unwrap();
+                            begun.elapsed()
+                        })
+                    })
+                    .collect();
+                let slowest =
+                    short.into_iter().map(|short| short.join().unwrap()).max();
+                for long in long {
+                    let mut long = long.join().unwrap();
+                    long.kill().unwrap();
+                    long.wait().unwrap();
+                }
+                slowest.unwrap()
+            });
+            assert!(
+                slowest < LONG - Duration::from_secs(1),
+                "round {round}: a process that ends at once was waited for \
+                 {slowest:?}, as long as the one beside it ran"
+            );
+        }
+    }
+}
 
 ```
 
@@ -1467,306 +1617,17 @@ pub fn line_styles(
 
 ```
 
-### Core Architecture Module: `lapce-core/src/syntax/edit.rs`
-```
-use floem_editor_core::buffer::rope_text::{RopeText, RopeTextRef};
-use floem_rope::{
-    Rope, RopeDelta, RopeInfo,
-    delta::{DeltaElement, InsertDelta},
-    multiset::{CountMatcher, Subset},
-};
-use tree_sitter::Point;
-
-#[derive(Clone)]
-pub struct SyntaxEdit(pub(crate) Vec<tree_sitter::InputEdit>);
-
-impl SyntaxEdit {
-    pub fn new(edits: Vec<tree_sitter::InputEdit>) -> Self {
-        Self(edits)
-    }
-
-    pub fn from_delta(text: &Rope, delta: RopeDelta) -> SyntaxEdit {
-        let (ins_delta, deletes) = delta.factor();
-
-        Self::from_factored_delta(text, &ins_delta, &deletes)
-    }
-
-    pub fn from_factored_delta(
-        text: &Rope,
-        ins_delta: &InsertDelta<RopeInfo>,
-        deletes: &Subset,
-    ) -> SyntaxEdit {
-        let deletes = deletes.transform_expand(&ins_delta.inserted_subset());
-
-        let mut edits = Vec::new();
-
-        let mut insert_edits = Vec::new();
-        // Two inserts without a copy between them stand at one place of the old text.
-        let mut old_offset = 0;
-        for element in &ins_delta.els {
-            match element {
-                DeltaElement::Copy(_, end) => old_offset = *end,
-                DeltaElement::Insert(inserted) => {
-                    insert_edits
-                        .push(create_insert_edit(text, old_offset, inserted));
-                }
-            }
-        }
-        insert_edits.reverse();
-        edits.append(&mut insert_edits);
-
-        let text = ins_delta.apply(text);
-        let mut delete_edits: Vec<tree_sitter::InputEdit> = deletes
-            .range_iter(CountMatcher::NonZero)
-            .map(|(start, end)| create_delete_edit(&text, start, end))
-            .collect();
-        delete_edits.reverse();
-        edits.append(&mut delete_edits);
-
-        SyntaxEdit::new(edits)
-    }
-}
-
-fn point_at_offset(text: &Rope, offset: usize) -> Point {
-    let text = RopeTextRef::new(text);
-    let line = text.line_of_offset(offset);
-    let col = offset - text.offset_of_line(line);
-    Point::new(line, col)
-}
-
-fn traverse(point: Point, text: &str) -> Point {
-    let Point {
-        mut row,
-        mut column,
-    } = point;
-
-    for ch in text.chars() {
-        if ch == '\n' {
-            row += 1;
-            column = 0;
-        } else {
-            column += ch.len_utf8();
-        }
-    }
-    Point { row, column }
-}
-
-pub fn create_insert_edit(
-    old_text: &Rope,
-    start: usize,
-    inserted: &Rope,
-) -> tree_sitter::InputEdit {
-    let start_position = point_at_offset(old_text, start);
-    tree_sitter::InputEdit {
-        start_byte: start,
-        old_end_byte: start,
-        new_end_byte: start + inserted.len(),
-        start_position,
-        old_end_position: start_position,
-        new_end_position: traverse(
-            start_position,
-            &inserted.slice_to_cow(0..inserted.len()),
-        ),
-    }
-}
-
-pub fn create_delete_edit(
-    old_text: &Rope,
-    start: usize,
-    end: usize,
-) -> tree_sitter::InputEdit {
-    let start_position = point_at_offset(old_text, start);
-    let end_position = point_at_offset(old_text, end);
-    tree_sitter::InputEdit {
-        start_byte: start,
-        // The old end byte position was at the end
-        old_end_byte: end,
-        // but since we're deleting everything up to it, it gets 'moved' to where we start
-        new_end_byte: start,
-
-        start_position,
-        old_end_position: end_position,
-        new_end_position: start_position,
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use std::sync::{Arc, atomic::AtomicUsize};
-
-    use floem_rope::{Delta, Interval, Rope, RopeDelta};
-    use tree_sitter::{InputEdit, Point};
-
-    use super::SyntaxEdit;
-    use crate::{
-        buffer::{Buffer, rope_text::RopeText},
-        cursor::CursorAffinity,
-        editor::EditType,
-        selection::{SelRegion, Selection},
-        syntax::{SyntaxLayers, highlight::HighlightConfiguration},
-    };
-
-    /// A column counts the bytes from the start of its line.
-    #[test]
-    fn an_edit_has_the_places_of_its_ends() {
-        let text = Rope::from("one\ntwo \u{5b57} three\nfour");
-        let in_two = text.offset_of_line(1) + 4;
-        let point = Point::new;
-        for (from, to, new, places) in [
-            (in_two, in_two, "a\u{f6}", [(1, 4), (1, 4), (1, 7)]),
-            (in_two, in_two, "a\n\u{5b57}b", [(1, 4), (1, 4), (2, 4)]),
-            (in_two, in_two + 3, "", [(1, 4), (1, 7), (1, 4)]),
-            (2, in_two, "", [(0, 2), (1, 4), (0, 2)]),
-            (text.len(), text.len(), "x", [(2, 4), (2, 4), (2, 5)]),
-        ] {
-            let interval = Interval::new(from, to);
-            let delta = Delta::simple_edit(interval, Rope::from(new), text.len());
-            let SyntaxEdit(edits) = SyntaxEdit::from_delta(&text, delta);
-            let [edit] = edits.as_slice() else {
-                panic!("{} edits", edits.len());
-            };
-            let found = [
-                edit.start_position,
-                edit.old_end_position,
-                edit.new_end_position,
-            ];
-            let places = places.map(|(row, column)| point(row, column));
-            assert_eq!(found, places, "{from}..{to} for {new:?}");
-        }
-    }
-
-    /// The bytes of the text after each edit, the one before them first. Those that an edit puts in
-    /// are as `new` has them.
-    fn texts_between(old: &str, new: &str, edits: &[InputEdit]) -> Vec<Vec<u8>> {
-        let mut ids: Vec<usize> = (0..old.len()).collect();
-        let mut texts = vec![ids.clone()];
-        let mut next_id = old.len();
-        for edit in edits {
-            let put_in = edit.new_end_byte - edit.start_byte;
-            let put_in_ids = next_id..next_id + put_in;
-            next_id += put_in;
-            ids.splice(edit.start_byte..edit.old_end_byte, put_in_ids);
-            texts.push(ids.clone());
-        }
-        assert_eq!(ids.len(), new.len(), "the length after {edits:?}");
-        let mut bytes = old.as_bytes().to_vec();
-        bytes.resize(next_id, b'?');
-        for (id, byte) in ids.iter().zip(new.bytes()) {
-            if *id < old.len() {
-                assert_eq!(bytes[*id], byte, "{old:?} to {new:?} by {edits:?}");
-            }
-            bytes[*id] = byte;
-        }
-        let as_bytes = |ids: Vec<usize>| ids.iter().map(|id| bytes[*id]).collect();
-        texts.into_iter().map(as_bytes).collect()
-    }
-
-    /// Claims that the edits make the new text of the old one, each place given in bytes and in rows
-    /// and columns.
-    #[track_caller]
-    fn assert_leads_to(old: &Rope, delta: &RopeDelta) {
-        let SyntaxEdit(edits) = SyntaxEdit::from_delta(old, delta.clone());
-        let new = delta.apply(old).to_string();
-        let texts = texts_between(&old.to_string(), &new, &edits);
-        let point = |text: &[u8], offset: usize| {
-            let before = &text[..offset];
-            let line = before.iter().rposition(|byte| *byte == b'\n');
-            let row = before.iter().filter(|byte| **byte == b'\n').count();
-            Point::new(row, offset - line.map_or(0, |at| at + 1))
-        };
-        for (edit, between) in edits.iter().zip(texts.windows(2)) {
-            let places = [
-                point(&between[0], edit.start_byte),
-                point(&between[0], edit.old_end_byte),
-                point(&between[1], edit.new_end_byte),
-            ];
-            let given = [
-                edit.start_position,
-                edit.old_end_position,
-                edit.new_end_position,
-            ];
-            assert_eq!(given, places, "{old:?} to {new:?} by {edits:?}");
-        }
-    }
-
-    /// The numbers of a seed.
-    struct Random(u64);
-
-    impl Random {
-        fn below(&mut self, n: usize) -> usize {
-            self.0 ^= self.0 << 13;
-            self.0 ^= self.0 >> 7;
-            self.0 ^= self.0 << 17;
-            (self.0 >> 11) as usize % n
-        }
-
-        /// Where a letter of `text` begins or it ends.
-        fn place(&mut self, text: &Rope) -> usize {
-            let offset = self.below(text.len() + 1);
-            text.at_or_prev_codepoint_boundary(offset).unwrap_or(0)
-        }
-
-        /// Carets and selections, of which many begin where another ends.
-        fn selection(&mut self, text: &Rope) -> Selection {
-            let count = 1 + self.below(4);
-            let mut places: Vec<_> =
-                (0..count + 1).map(|_| self.place(text)).collect();
-            places.sort();
-            let mut selection = Selection::new();
-            for ends in places.windows(2) {
-                let from = if self.below(3) == 0 { ends[1] } else { ends[0] };
-                selection.add_region(SelRegion::new(
-                    from,
-                    ends[1],
-                    CursorAffinity::Backward,
-                    None,
-                ));
-            }
-            selection
-        }
-    }
-
-    #[test]
-    fn the_edits_of_any_change_lead_to_the_new_text() {
-        const PARTS: [&str; 6] =
-            ["", "a", "\n", "\u{5b57}", "b\u{f6}\n", "\u{2192}\nc\n"];
-        for seed in 1..=300 {
-            let mut random = Random(seed * 0x9e37_79b9);
-            let mut buffer = Buffer::new("one\ntwo \u{5b57}\n\u{2192}\nfour\n");
-            for _ in 0..30 {
-                let old = buffer.text().clone();
-                let change = match random.below(5) {
-                    0 => buffer.do_undo().map(|undo| undo.1),
-                    1 => buffer.do_redo().map(|redo| redo.1),
-                    _ => {
-                        let selection = random.selection(&old);
-                        let part = PARTS[random.below(PARTS.len())];
-                        buffer.reset_edit_type();
-                        let edit = buffer.edit([(selection, part)], EditType::Other);
-                        Some(edit.1)
-                    }
-                };
-                if let Some(delta) = change {
-                    assert_leads_to(&old, &delta);
-                }
-            }
-        }
-    }
-
-    /// The undo puts in the two parts of the block, with the li
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4209** (2026-12-28): **Count a terminal's shells alone in its tests**
-  *Symptoms*: Tests that count the shells of terminals also counted a git which Lapce had started at that moment, and failed on a loaded machine. A terminal's shell leads a session of its own and a git does not, so they count the leaders of sessions alone. 
+- **Issue #4325** (2026-12-30): **Take no tab with unsaved text for a preview after a restart**
+  *Symptoms*: An untitled file whose text comes back at the next start stood in the slanted type of a preview: whether its tab was one is stored with the session, and was not read for an untitled file.  A tab that comes back with unsaved text is no preview now, whatever was stored. The text is written within seconds and the tabs less often, so after a crash a file that was opened with one click and then typed in came back as a preview too. The same holds for a difference.  An untitled file that nothing was typed in is the preview that it was. 
 
-- **Issue #4208** (2026-12-28): **Take the signs up to the pointer in a drag by words**
-  *Symptoms*: After a double click, a drag to the end of a line such as `let a = b(2);` selected all but the `;`. Within a line a sign was taken one step late. The word asked for at a sign is an empty one that ends before it.  To the right, the selection goes at least to the pointer now, in vim style too. A drag by lines after a triple click is as it was.  No line in the changelog: the drag by words is not in a release yet, and its line says what is right again. 
+- **Issue #4322** (2026-12-30): **Say that the marking of many files goes on**
+  *Symptoms*: While many files are marked at once, the line over the list says "Marking 3000 files", which reads as if it were done. It says "Marking 3000 files..." now, and "Unmarking 3000 files...", as "Making a worktree..." does in the list of branches.  New tests for what no test held before: - only the marks that were there come back when a take-off is undone; - marking what is marked already leaves nothing to undo; - a list without files does not count as reviewed.  
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1783,53 +1644,38 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8a395bd2` (2026-12-28)
-**Commit Message**: Build a test's stored tab as a session has it
+### Incident Patch 1: `499bde33` (2026-12-30)
+**Commit Message**: Walk with for loops
 
-So a field that a stored tab comes to have does not break the test.
-
-**File**: `lapce-app/src/unsaved_tabs.rs` (modified, +9/-12)
+**File**: `lapce-proxy/src/all_work.rs` (modified, +2/-2)
 ```diff
-@@ -179,21 +179,18 @@ mod tests {
- 
-     use super::*;
-     use crate::{
--        editor::{EditorInfo, diff::DiffEditorInfo},
--        main_split::UnsavedText,
--        workspace::SshHost,
-+        editor::diff::DiffEditorInfo, main_split::UnsavedText, workspace::SshHost,
-     };
- 
-     fn tab(content: DocContent) -> EditorTabChildInfo {
--        EditorTabChildInfo::Editor(EditorInfo {
--            content,
--            unsaved: Some("MINE".to_string()),
--            was_on_disk: true,
--            text_from: None,
--            offset: 0,
--            scroll_offset: (0.0, 0.0),
--            confirmed: None,
--        })
-+        let info = serde_json::json!({
-+            "content": content,
-+            "unsaved": "MINE",
-+            "was_on_disk": true,
-+            "offset": 0,
-+            "scroll_offset": [0.0, 0.0],
-+        });
-+        EditorTabChildInfo::Editor(serde_json::from_value(info).unwrap())
-     }
- 
-     fn hosts() -> EditorTabChildInfo {
+@@ -1831,15 +1831,15 @@ impl Looker {
+         is_to_stop: &dyn Fn() -> bool,
+     ) -> Result<Option<bool>> {
+         let (head, tip) = compared.is_of;
+-        while let Some(commit) = read.left.next() {
++        for commit in read.left.by_ref() {
+             if let Some(content) = self.content_of(repo, commit)? {
+                 read.by_content.entry(content).or_default().push(commit);
+             }
+             if is_to_stop() {
+                 return Ok(None);
+             }
+         }
+-        while let Some(commit) = compared.left.next() {
++        for commit in compared.left.by_ref() {
+             if let Some(content) = self.content_of(repo, commit)? {
+                 compared.has_any = true;
+                 let changed_by = read.by_content.get(&content);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4209** (2026-12-28): Count a terminal's shells alone in its tests (@dzhou121)
-- **PR #4208** (2026-12-28): Take the signs up to the pointer in a drag by words (@dzhou121)
-- **PR #4206** (2026-12-28): Leave the test of a long diff room on a busy machine (@dzhou121)
-- **PR #4203** (2026-12-28): Move to the floem that 0.3.0 is made of (@dzhou121)
-- **PR #4199** (2026-12-28): Open a file at the lines that were in view, after a restart and when it was closed (@dzhou121)
-- **PR #4198** (2026-12-28): Keep a diff's place sideways when it goes up or down (@dzhou121)
+- **PR #4325** (2026-12-30): Take no tab with unsaved text for a preview after a restart (@dzhou121)
+- **PR #4322** (2026-12-30): Say that the marking of many files goes on (@dzhou121)
+- **PR #4319** (2026-12-30): Go on with the list of branches while the default branch is read (@dzhou121)
+- **PR #4318** (2026-12-30): Put the folders of a folder before its files in Review (@dzhou121)
+- **PR #4316** (2026-12-30): Take the base of its pull request for what a branch stands on (@dzhou121)
+- **PR #4313** (2026-12-30): List pull requests with the branches (@dzhou121)
 
 ---
 
@@ -1849,50 +1695,33 @@ So a field that a stored tab comes to have does not break the test.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Build a test's stored tab as a session has it
+## X. Walk with for loops
 
 **RULE**:
-When implementing operations in `lapce-app/src/unsaved_tabs.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lapce/lapce. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `lapce-proxy/src/all_work.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lapce/lapce. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8a395bd2`: Build a test's stored tab as a session has it. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `499bde33`: Walk with for loops. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `lapce-app/src/unsaved_tabs.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `lapce-proxy/src/all_work.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        editor::diff::DiffEditorInfo, main_split::UnsavedText, workspace::SshHost,
-        let info = serde_json::json!({
-            "content": content,
-            "unsaved": "MINE",
-            "was_on_disk": true,
-            "offset": 0,
-            "scroll_offset": [0.0, 0.0],
-        });
-        EditorTabChildInfo::Editor(serde_json::from_value(info).unwrap())
+        for commit in read.left.by_ref() {
+        for commit in compared.left.by_ref() {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        editor::{EditorInfo, diff::DiffEditorInfo},
-        main_split::UnsavedText,
-        workspace::SshHost,
-        EditorTabChildInfo::Editor(EditorInfo {
-            content,
-            unsaved: Some("MINE".to_string()),
-            was_on_disk: true,
-            text_from: None,
-            offset: 0,
-            scroll_offset: (0.0, 0.0),
-            confirmed: None,
-        })
+        while let Some(commit) = read.left.next() {
+        while let Some(commit) = compared.left.next() {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8a395bd2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `499bde33` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

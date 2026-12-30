@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-30T12:08:19.150Z",
+  "last_updated": "2026-12-30T12:38:51.357Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7731,14 +7731,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-trinodb-trino",
-      "content_hash": "ef791860d7dcfd3bbdde2ed8ae603082ba3e0abde2c4b8327c3ffe785c80ab2b",
-      "verified_at": "2026-12-29T01:10:41.229Z",
+      "content_hash": "61f39149d14dea13f0249a4a08fdde318c5ad31b445e65531a6a6663bb2b74a2",
+      "verified_at": "2026-12-30T12:38:51.356Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T01:10:41.229Z"
+      "last_updated": "2026-12-30T12:38:51.356Z"
     },
     "pinterest/gestalt": {
       "repository": "pinterest/gestalt",
@@ -11901,14 +11901,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lapce-lapce",
-      "content_hash": "a85b0e175414896a744a9f150a1eefc7d1c972a9fa494ef8323470013431a90f",
-      "verified_at": "2026-12-28T13:20:17.356Z",
+      "content_hash": "6024ab68b28e40b40f59af91a553b7b167774b5389e8c7af0a8b77748429c45a",
+      "verified_at": "2026-12-30T12:38:38.274Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T13:20:17.356Z"
+      "last_updated": "2026-12-30T12:38:38.274Z"
     },
     "sindresorhus/Gifski": {
       "repository": "sindresorhus/Gifski",
@@ -16086,14 +16086,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nanbeige-nanbeige4-3-33b",
-      "content_hash": "d12523731486dd9edebf02ffa7f5372459f1568f60c644bee67cbed4c6fce94c",
-      "verified_at": "2026-12-22T07:52:23.969Z",
+      "content_hash": "703bf0ef10f918931dff35f0fcee3cd329d347534a9312ead3c0d34c3ea33e07",
+      "verified_at": "2026-12-30T12:38:35.791Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T07:52:23.969Z"
+      "last_updated": "2026-12-30T12:38:35.791Z"
     },
     "kajisho5/ffmpeg-skill": {
       "repository": "kajisho5/ffmpeg-skill",
@@ -23271,14 +23271,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-jordond-materialkolor",
-      "content_hash": "0da6040c4bdf1a313a332f26b1b6deaba1e90c856c118cff74c254e5fe472a0a",
-      "verified_at": "2026-12-23T18:00:00.093Z",
+      "content_hash": "e93b4730bb43578b253ac4dc9bece4118bb43add3831e185130c8b6e58b146d6",
+      "verified_at": "2026-12-30T12:38:43.646Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T18:00:00.093Z"
+      "last_updated": "2026-12-30T12:38:43.646Z"
     },
     "Ryze-AI-Adgent/marketing-engineering-skills": {
       "repository": "Ryze-AI-Adgent/marketing-engineering-skills",

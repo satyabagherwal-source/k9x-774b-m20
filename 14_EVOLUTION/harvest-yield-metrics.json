@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T12:08:19.146Z",
-  "total_cycles_completed": 21405,
-  "total_learnings_persisted": 21405,
-  "total_rules_promoted": 17970,
+  "last_updated": "2026-12-30T12:38:51.353Z",
+  "total_cycles_completed": 21409,
+  "total_learnings_persisted": 21409,
+  "total_rules_promoted": 17973,
   "history": [
-    {
-      "timestamp": "2026-12-29T18:09:07.217Z",
-      "repository": "domcyrus/rustnet",
-      "learningId": "learn-github-domcyrus-rustnet",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-29T18:09:10.218Z",
-      "repository": "sveltejs/svelte",
-      "learningId": "learn-github-sveltejs-svelte",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-29T18:09:11.164Z",
-      "repository": "mikelikesdesign/SwiftUI-experiments",
-      "learningId": "learn-github-mikelikesdesign-swiftui-experiments",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-29T18:27:40.753Z",
-      "repository": "vAPI-Network/vapi-network",
-      "learningId": "learn-github-vapi-network-vapi-network",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-29T18:27:48.704Z",
       "repository": "solidjs/solid",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-30T12:08:19.146Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T12:38:35.788Z",
+      "repository": "Nanbeige/Nanbeige4.3-33B",
+      "learningId": "learn-huggingface-nanbeige-nanbeige4-3-33b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T12:38:38.271Z",
+      "repository": "lapce/lapce",
+      "learningId": "learn-github-lapce-lapce",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T12:38:43.643Z",
+      "repository": "jordond/MaterialKolor",
+      "learningId": "learn-github-jordond-materialkolor",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T12:38:51.353Z",
+      "repository": "trinodb/trino",
+      "learningId": "learn-github-trinodb-trino",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

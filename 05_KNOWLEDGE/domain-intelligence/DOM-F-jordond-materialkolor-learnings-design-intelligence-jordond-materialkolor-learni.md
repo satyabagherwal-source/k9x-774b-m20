@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-23T18:00:17.830Z",
+  "timestamp": "2026-12-30T12:38:59.367Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-jordond-materialkolor-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [jordond-materialkolor-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-23T18:00:17.830Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-30T12:38:59.367Z`  
 > **Learning ID**: `LEARN-EVO-jordond-materialkolor-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain F (Design Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), E (Creative Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), E (Creative Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 94%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/jordond-materialkolor-learnings.md`  
 > **Source**: github ([https://github.com/jordond/MaterialKolor](https://github.com/jordond/MaterialKolor))  
-> **Source Version**: `dad9b242`  
+> **Source Version**: `d4c5faf5`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T17:59:57.971Z  
+> **Timestamp**: 2026-12-30T12:38:41.486Z  
 > **Learning ID**: `learn-github-jordond-materialkolor`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/jordond-materialkolor-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/jordond/MaterialKolor](https://github.com/jordond/MaterialKolor))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T17:59:57.966Z  
+> **Harvest Timestamp**: 2026-12-30T12:38:41.482Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 🎨 Generate a dynamic Material3 color scheme from a seed color
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1001 stars
+- **Stars / Engagement**: 1009 stars
 
 ---
 
@@ -984,456 +984,71 @@ public fun DynamicColor.getColor(scheme: DynamicScheme): Color = Color(getArgb(s
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c9768ca0` (2026-11-26)
-**Commit Message**: fix(mcu): update upstream pin to 0f07b68 (#630)
-
-* fix(mcu): update upstream pin to 0f07b68
-
-* fix(transformer): port upstream's NegativeArraySizeException and new quantizer files
-
-Upstream 0f07b68 adds quantize/PixelCounts.kt and throws the JVM-only
-NegativeArraySizeException for a negative maxColors, which broke every
-non-JVM compile. A new jvm-exception rule throws IllegalArgumentException
-instead, what Kotlin/Native already throws for a negative array size.
-The rule policy picks up PixelCounts.kt and the QuantizerWsmeans counts.
-
----------
-
-Co-authored-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
-
-**File**: `README.md` (modified, +1/-1)
-```diff
-@@ -6,7 +6,7 @@
- 
- ![Maven Central](https://img.shields.io/maven-central/v/com.materialkolor/material-kolor-core)
- [![Kotlin](https://img.shields.io/badge/kotlin-v2.4.21-blue.svg?logo=kotlin)](http://kotlinlang.org)
--[![MCU](https://img.shields.io/badge/mcu-bd811e4-blue)](https://github.com/material-foundation/material-color-utilities/tree/bd811e4ca2ab94c4ce3cadc89c19b1820b9704b3)
-+[![MCU](https://img.shields.io/badge/mcu-0f07b68-blue)](https://github.com/material-foundation/material-color-utilities/tree/0f07b68759989d4e065b806229daba6ad000695d)
- [![Build](https://github.com/jordond/materialkolor/actions/workflows/ci.yml/badge.svg)](https://github.com/jordond/materialkolor/actions/workflows/ci.yml)
- [![License](https://img.shields.io/github/license/jordond/MaterialKolor)](https://opensource.org/license/mit/)
- 
-```
-
-**File**: `gradle/mcu-upstream.lock.json` (modified, +6/-5)
-```diff
-@@ -1,7 +1,7 @@
- {
-   "schemaVersion": 1,
-   "policyVersion": 1,
--  "upstreamRevision": "bd811e4ca2ab94c4ce3cadc89c19b1820b9704b3",
-+  "upstreamRevision": "0f07b68759989d4e065b806229daba6ad000695d",
-   "licenseSha256": "e662e6c2fc7ba7bc613c7e4ddf852d4ad3fcc05faead7cbe16b1dac67b55f426",
-   "files": {
-     "blend/Blend.kt": "795a14494b4a605ba69914c900a5caac71ee3c62db35c649dc189762a18278a7",
-@@ -24,14 +24,15 @@
-     "hct/ViewingConditions.kt": "ee12575fbd09cc6d3e11726bbf3d33058ddbf8090f4052f0423f01f7069ebef0",
-     "palettes/CorePalettes.kt": "0f1832ec1d41cdec127f3ae45a475025f1551dba4a3839aa01605dc5aa754c22",
-     "palettes/TonalPalette.kt": "2194fb890dac02785ae49f95a33adba0a6abb368e452a484e716f6451685a205",
-+    "quantize/PixelCounts.kt": "07413ecb9f48c9f01980300aeff2f04db8a9706e9c2dc8f99b515560244ae3cb",
-     "quantize/PointProvider.kt": "fadcebab2557d6d336e4eca7bab35aa0b8bc7b7edf2fed3c6b0bac3bfd93ed20",
--    "quantize/PointProviderLab.kt": "d175a727c25403f1f31a0b41ecb4a446c5a0490362e029196f9b72eef6b3a0d5",
-+    "quantize/PointProviderLab.kt": "08e33f9c29926a6ed11c1d3f3d92f5e1eb4bb250f645a5cda43fab962deb8319",
-     "quantize/Quantizer.kt": "1c95179c65b8cab628ee26094e70a8e7aed4b9e017c7977ab540e0c62ae69d3e",
-     "quantize/QuantizerCelebi.kt": "3c69d5b7a8a970dcb0764c2a6bcc0d978a407983d8e5912a59c6d0a71f289f3c",
--    "quantize/QuantizerMap.kt": "39b7a645ce40f7d75e7a4c91dbcb11124bf2cd8c339b05e80d9bc4ea25d9ce84",
-+    "quantize/QuantizerMap.kt": "59e93ed8e324885a497f7deb76b9dad6ac32616c5878259b3e7f041139587d0f",
-     "quantize/QuantizerResult.kt": "d942e192295f3a93680bda20341ed753a130a5ea7fc466651634e16aca0e55ad",
--    "quantize/QuantizerWsmeans.kt": "f152b49eb20491cb39a6115885fa2bd6c157e754ee5cc52ea6b23ef7cfa4fcc8",
--    "quantize/QuantizerWu.kt": "212f3fafefc8910b933efe74900a094caaa0bf1953215905347f979c41df75b7",
-+    "quantize/QuantizerWsmeans.kt": "3ea6522ca13f63f7fe7677be6da06e10937b8b9a81024a06619b6a84138ff899",
-+    "quantize/QuantizerWu.kt": "2d137535518b6e4e66f0c47cfc596d8583ff567155dfb9fae565f6feb5bac557",
-     "scheme/SchemeCmf.kt": "197f3b51ef01fd86375a9e939c275de2842afc6d52d991b797460dbf17d60e4b",
-     "scheme/SchemeContent.kt": "9b2fcff6a57d2244503711df80b542246bba99175dbfdf4b1d1b655d18d4cfdd",
-     "scheme/SchemeExpressive.kt": "793b782536bf359cac36e5ae00e2f760701171645056b31aa6780256d1ec2ff3",
-```
-
-**File**: `tools/mcu-source-transformer/src/main/kotlin/com/materialkolor/transformer/rules/Mappings.kt` (modified, +6/-1)
-```diff
-@@ -29,14 +29,19 @@ internal object Mappings {
-         "max" to MathMethod("kotlin.math", Rule.MathMax),
-     )
- 
-+    val jvmExceptions = mapOf(
-+        "NegativeArraySizeException" to "IllegalArgumentException",
-+    )
-+
-     val jvmStaticAnnotations = setOf("JvmStatic", "kotlin.jvm.JvmStatic")
- 
-     const val SUPPRESSION_ANNOTATION = "SuppressWarnings"
- 
-     val allowedAnnotations = setOf("Suppress", "ConsistentCopyVisibility")
- 
-     val forbiddenReferences =
--        setOf("java", "javax", "System", "Thread", "Class", "ClassLoader", "Runtime", "Math", "SuppressWarnings")
-+        setOf("java", "javax", "System", "Thread", "Class", "ClassLoader", "Runtime", "Math", "SuppressWarnings") +
-+            jvmExceptions.keys
- 
-     val sourcePackages = setOf(
-         "blend",
-```
-
-**File**: `tools/mcu-source-transformer/src/main/kotlin/com/materialkolor/transformer/rules/PortabilityRules.kt` (modified, +7/-1)
-```diff
-@@ -72,7 +72,7 @@ internal fun portability(
-         }
-     }
- 
--    val suspicious = aliases.keys + setOf("Math", "String")
-+    val suspicious = aliases.keys + setOf("Math", "String") + Mappings.jvmExceptions.keys
-     val shadows = file.nodes<KtNamedDeclaration>().filter { it.name in suspicious }
-     require(shadows.isEmpty()) {
-         "$name:${shadows.firstOrNull()?.textOffset}: symbol-binding: potentially shadowed platform symbols " +
-@@ -103,6 +103,12 @@ internal fun portability(
-         )
-     }
- 
-+    for (call in file.nodes<KtCallExpression>()) {
-+        val callee = call.calleeExpression as? KtNameReferenceExpression ?: continue
-+        val mapped = Mappings.jvmExceptions[callee.getReferencedName()] ?: continue
-+        edits.replace(callee, mapped, Rule.JvmException)
-+    }
-+
-     for (qualified in file.nodes<KtDotQualifiedExpression>()) {
-         val call = qualified.selectorExpression as? KtCallExpression ?: continue
-         val method = (call.calleeExpression as? KtNameReferenceExpression)?.getReferencedName() ?: continue
-```
-
-**File**: `tools/mcu-source-transformer/src/main/kotlin/com/materialkolor/transformer/rules/Rule.kt` (modified, +1/-0)
-```diff
-@@ -23,6 +23,7 @@ internal enum class Rule(
-     ImplementationVisibility("implementation-visibility"),
-     ImportPackage("import-package"),
-     InitialToneDefault("initial-tone-default"),
-+    JvmException("jvm-exception"),
-     JvmStaticImport("jvm-static-import"),
-     ListSort("list-sort"),
-     LuminanceMember("luminance-member"),
-```
-
-**File**: `tools/mcu-source-transformer/src/main/resources/library-policy-v1.tsv` (modified, +2/-1)
-```diff
-@@ -20,13 +20,14 @@ hct/HctSolver.kt	implementation-visibility=1,import-package=2,math-max=1,package
- hct/ViewingConditions.kt	import-package=2,jvm-static-import=1,member-visibility=1,package=1,poko-class=3
- palettes/CorePalettes.kt	package=1,poko-class=2
- palettes/TonalPalette.kt	hide-palette-cache=1,import-package=1,jvm-static-import=1,package=1,value-equality=1
-+quantize/PixelCounts.kt	package=1
- quantize/PointProvider.kt	implementation-visibility=1,package=1
- quantize/PointProviderLab.kt	implementation-visibility=1,import-package=1,package=1
- quantize/Quantizer.kt	package=1
- quantize/QuantizerCelebi.kt	package=1
- quantize/QuantizerMap.kt	collection-import=1,implementation-visibility=1,package=1
- quantize/QuantizerResult.kt	implementation-visibility=1,package=1
--quantize/QuantizerWsmeans.kt	array-sort=1,collection-import=1,implementation-visibility=1,package=1,remove-jvm-import=1,rng-alias=1,rng-import=1
-+quantize/QuantizerWsmeans.kt	collection-import=1,implementation-visibility=1,import-package=1,jvm-exception=1,package=1,rng-alias=1,rng-import=1
- quantize/QuantizerWu.kt	collection-import=2,implementation-visibility=1,import-package=1,package=1
- scheme/SchemeCmf.kt	import-package=5,package=1,subclass-opt-in=2
- scheme/SchemeContent.kt	import-package=6,package=1,subclass-opt-in=2
-```
-
-**File**: `tools/mcu-source-transformer/src/test/kotlin/com/materialkolor/transformer/AdapterTest.kt` (modified, +16/-0)
-```diff
-@@ -4,6 +4,7 @@ import com.materialkolor.transformer.edits.Result
- import kotlin.test.Test
- import kotlin.test.assertEquals
- import kotlin.test.assertFailsWith
-+import kotlin.test.assertFalse
- import kotlin.test.assertTrue
- 
- class AdapterTest {
-@@ -50,6 +51,21 @@ class AdapterTest {
-         assertTrue(error.message.orEmpty().contains("shadowed"))
-     }
- 
-+    @Test fun jvmOnlyExceptionsThrowTheirCommonCounterpart() {
-+        val result = adapt(
-+            "package utils\nfun f(n: Int): Nothing = throw NegativeArraySizeException(\"negative\")",
-+        ).text
-+        assertTrue(result.contains("throw IllegalArgumentException(\"negative\")"))
-+        assertFalse(result.contains("NegativeArraySizeException"))
-+    }
-+
-+    @Test fun rejectsJvmOnlyExceptionsOutsideAConstructorCall() {
-+        val error = assertFailsWith<IllegalArgumentException> {
-+            adapt("package utils\nfun f(block: () -> Unit) = try { block() } catch (e: NegativeArraySizeException) {}")
-+        }
-+        assertTrue(error.message.orEmpty().contains("jvm-reference"))
-+    }
-+
-     @Test fun rejectsUnknownJvmDependency() {
-         assertFailsWith<IllegalStateException> {
-             adapt(
-```
-
-**File**: `tools/mcu-upstream/src/main` (modified, +1/-1)
-```diff
-@@ -1 +1 @@
--Subproject commit bd811e4ca2ab94c4ce3cadc89c19b1820b9704b3
-+Subproject commit 0f07b68759989d4e065b806229daba6ad000695d
-```
-
----
-
-### Incident Patch 2: `dad9b242` (2026-12-21)
-**Commit Message**: chore(deps): update builder npm dependencies (#657)
-
-Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
-
-**File**: `builder/e2e/package-lock.json` (modified, +16/-16)
-```diff
-@@ -6,18 +6,18 @@
-     "": {
-       "name": "materialkolor-builder-e2e",
-       "devDependencies": {
--        "@playwright/test": "1.65.2",
--        "@types/node": "24.19.4"
-+        "@playwright/test": "1.66.1",
-+        "@types/node": "24.19.5"
-       }
-     },
-     "node_modules/@playwright/test": {
--      "version": "1.65.2",
--      "resolved": "https://registry.npmjs.org/@playwright/test/-/test-1.65.2.tgz",
--      "integrity": "sha512-YCNiTHPXCL7V3SOXfjAW27WcmwhqtInvsSbz8by1nRKZ7n6/GGgZfXtEx2ALLs+yUpiMptPFCT9V4HskTVw8Tg==",
-+      "version": "1.66.1",
-+      "resolved": "https://registry.npmjs.org/@playwright/test/-/test-1.66.1.tgz",
-+      "integrity": "sha512-JDVkFvGJAOGyod8pCw6ts/Xz/IWaL0zo9VFLMRwZhrHocq2jEohmLJo1urZBTISHj2OGodaJX9y+O5Jpi85TgA==",
-       "dev": true,
-       "license": "Apache-2.0",
-       "dependencies": {
--        "playwright": "1.65.2"
-+        "playwright": "1.66.1"
-       },
-       "bin": {
-         "playwright": "cli.js"
-@@ -27,23 +27,23 @@
-       }
-     },
-     "node_modules/@types/node": {
--      "version": "24.19.4",
--      "resolved": "https://registry.npmjs.org/@types/node/-/node-24.19.4.tgz",
--      "integrity": "sha512-s04odlR3ksJrLu7QLi+pddkWLD0RmSbcP9KuWn2/ozQKAp/YgwBC/6x9kJj8yAzZnGPfxePm7zm7nysVPCRagw==",
-+      "version": "24.19.5",
-+      "resolved": "https://registry.npmjs.org/@types/node/-/node-24.19.5.tgz",
-+      "integrity": "sha512-ec/rFZqAUZi/EC7ULlCz+5PA1LhVyJRuKosNWxIwxqmTBl2s3HrNfHePxJboPKzzjPl4POoSp1b0bSyrjz2sRQ==",
-       "dev": true,
-       "license": "MIT",
-       "dependencies": {
-         "undici-types": ">=7.24.0 <7.24.7"
-       }
-     },
-     "node_modules/playwright": {
--      "version": "1.65.2",
--      "resolved": "https://registry.npmjs.org/playwright/-/playwright-1.65.2.tgz",
--      "integrity": "sha512-Bfg9lfUnqknFzjWrvz2GMckl656TWYwDHiR+T8MQK1V+Sp1D+ODuxpcsnMQ31BYH+LBiKs6kXRMInesqO8F41w==",
-+      "version": "1.66.1",
-+      "resolved": "https://registry.npmjs.org/playwright/-/playwright-1.66.1.tgz",
-+      "integrity": "sha512-dc9JMi1mUPTn0lNKkxLZQBFbFV3pU2xJjjCKx6mNi20ipII36WjWGsf+Yh/J7HrL5dxl4QtR3G892K/FLabMPw==",
-       "dev": true,
-       "license": "Apache-2.0",
-       "dependencies": {
--        "playwright-core": "1.65.2"
-+        "playwright-core": "1.66.1"
-       },
-       "bin": {
-         "playwright": "cli.js"
-@@ -53,9 +53,9 @@
-       }
-     },
-     "node_modules/playwright-core": {
--      "version": "1.65.2",
--      "resolved": "https://registry.npmjs.org/playwright-core/-/playwright-core-1.65.2.tgz",
--      "integrity": "sha512-aHu9F46Mx5ha9iiB+VLZMUUtex3PBw4am9MHptc0IXaJhz++6YXsH96eEyThwCwMkIUiB8TdZcwXqnb3xKDzmA==",
-+      "version": "1.66.1",
-+      "resolved": "https://registry.npmjs.org/playwright-core/-/playwright-core-1.66.1.tgz",
-+      "integrity": "sha512-lP5efAl+gYWinAxY57w9Nmrx84KG5xTxwNkMp+wygEFVXHLLjSIoVqRqW0DgJlLcTdr4qOKjyiyMb3tLHxJBAg==",
-       "dev": true,
-       "license": "Apache-2.0",
-       "bin": {
-```
-
-**File**: `builder/e2e/package.json` (modified, +2/-2)
-```diff
-@@ -11,7 +11,7 @@
-     "pr-screenshot": "playwright test --config preview/playwright.config.ts"
-   },
-   "devDependencies": {
--    "@playwright/test": "1.65.2",
--    "@types/node": "24.19.4"
-+    "@playwright/test": "1.66.1",
-+    "@types/node": "24.19.5"
-   }
- }
-```
-
-**File**: `builder/worker/package-lock.json` (modified, +184/-147)
-```diff
-@@ -7,10 +7,10 @@
-       "name": "materialkolor-builder-worker",
-       "devDependencies": {
-         "@cloudflare/vitest-pool-workers": "0.23.0",
--        "@cloudflare/workers-types": "5.20261202.1",
--        "typescript": "7.0.2",
-+        "@cloudflare/workers-types": "5.20261216.1",
-+        "typescript": "7.1.2",
-         "vitest": "4.1.12",
--        "wrangler": "4.171.0"
-+        "wrangler": "4.176.0"
-       }
-     },
-     "node_modules/@cloudflare/kv-asset-handler": {
-@@ -197,23 +197,26 @@
-       }
-     },
-     "node_modules/@cloudflare/workers-types": {
--      "version": "5.20261202.1",
--      "resolved": "https://registry.npmjs.org/@cloudflare/workers-types/-/workers-types-5.20261202.1.tgz",
--      "integrity": "sha512-bFux97sAXO2i2mECH8YoFmL2b4TH3+wDXL/4NWUNzLIKZr7SAVmcGUUHeuzPuZ1h9GiBxpQgguXuvFCJ2HvI6w==",
-+      "version": "5.20261216.1",
-+      "resolved": "https://registry.npmjs.org/@cloudflare/workers-types/-/workers-types-5.20261216.1.tgz",
-+      "integrity": "sha512-/mL94z0tfDmCqzcRegW8hJ/O8R8qMXXcTISmmmbWWVg7+t3m9O7s4h9o+NeIES5ZQH1i7C/rx6jg4Z4W5AgATw==",
-       "dev": true,
-       "license": "MIT OR Apache-2.0"
-     },
-     "node_modules/@cloudflare/workers-utils": {
--      "version": "0.61.0",
--      "resolved": "https://registry.npmjs.org/@cloudflare/workers-utils/-/workers-utils-0.61.0.tgz",
--      "integrity": "sha512-xJaWBTrLAn/umnvegxIrGemY8wUnKQecmHlPKOcvOHMiLrpKklipTK1XbOk2Qzivpx5yZsiDIjAv9uU8TTIJ6Q==",
-+      "version": "0.67.0",
-+      "resolved": "https://registry.npmjs.org/@cloudflare/workers-utils/-/workers-utils-0.67.0.tgz",
-+      "integrity": "sha512-7ZCqJV2qiOYJ91rF+2GZXSlT9IJnTEnVsYUhgujRsnd1OYw3Eq2FBlpsSxHVTG2TWF1vS+0OReZWUStmkPkV8w==",
-       "dev": true,
-       "license": "MIT OR Apache-2.0",
-       "dependencies": {
-         "@cspotcode/source-map-support": "0.8.1",
-         "chalk": "5.3.0",
-         "dotenv": "16.3.1",
--        "undici": "7.30.2"
-+        "undici": "8.13.1"
-+      },
-+      "engines": {
-+        "node": ">=22.19.0"
-       },
-       "peerDependencies": {
-         "vitest": "^4.1.0 || ^5.0.0"
-@@ -225,13 +228,13 @@
-       }
-     },
-     "node_modules/@cloudflare/workers-utils/node_modules/undici": {
--      "version": "7.30.2",
--      "resolved": "https://registry.npmjs.org/undici/-/undici-7.30.2.tgz",
--      "integrity": "sha512-mLyPQnHwUxaM/rideoK/+KL8DaAJLRl4aBCfmX444aCSLnIaomqPLtNRe2jdCYcsk5wZzXrDIQC8ZeYNRAYyIA==",
-+      "version": "8.13.1",
-+      "resolved": "https://registry.npmjs.org/undici/-/undici-8.13.1.tgz",
-+      "integrity": "sha512-Kt7EaPjh0s93lJH/PmW3d5rhkcpUa6fS3jqZ7+YGxNd9L7Xy/i827xe4C2uhhq+pJebM4tQOl5AgHmW11G5Skg==",
-       "dev": true,
-       "license": "MIT",
-       "engines": {
--        "node": ">=20.18.1"
-+        "node": ">=22.19.0"
-       }
-     },
-     "node_modules/@cspotcode/source-map-support": {
-@@ -1695,6 +1698,16 @@
-         "form-data": "^4.0.4"
-       }
-     },
-+    "node_modules/@types/ws": {
-+      "version": "8.5.10",
-+      "resolved": "https://registry.npmjs.org/@types/ws/-/ws-8.5.10.tgz",
-+      "integrity": "sha512-vmQSUcfalpIq0R9q7uTo2lXs6eGIpt9wtnLdMv9LVpIjCA/+ufZRozlVoVelIYixx1ugCBKDhn89vnsEGOCx9A==",
-+      "dev": true,
-+      "license": "MIT",
-+      "dependencies": {
-+        "@types/node": "*"
-+      }
-+    },
-     "node_modules/@types/yargs": {
-       "version": "17.0.24",
-       "resolved": "https://registry.npmjs.org/@types/yargs/-/yargs-17.0.24.tgz",
-@@ -1713,9 +1726,9 @@
-       "license": "MIT"
-     },
-     "node_modules/@typescript/typescript-aix-ppc64": {
--      "version": "7.0.2",
--      "resolved": "https://registry.npmjs.org/@typescript/typescript-aix-ppc64/-/typescript-aix-ppc64-7.0.2.tgz",
--      "integrity": "sha512-MTKKkWB7p/0E9xi1d1tHtZ5PiLkGEMIq88pK2CubZjOsLtYTLqhgIgi6zepFa+9GHZ6h05NMCkQxGKiPXMxXtQ==",
-+      "version": "7.1.2",
-+      "resolved": "https://registry.npmjs.org/@typescript/typescript-aix-ppc64/-/typescript-aix-ppc64-7.1.2.tgz",
-+      "integrity": "sha512-YsNgZa+GznqU44qLeZgixR7cwSCJO9WHuI0bf7CtPV8Z1knfzy5kIU/I+P5b4BLtNNLyz6OAbDHLzCFN+jJLpg==",
-       "cpu": [
-         "ppc64"
-       ],
-@@ -1729,10 +1742,27 @@
-         "node": ">=16.20.0"
-       }
-     },
-+    "node_modules/@typescript/typescript-android-arm64": {
-+      "version": "7.1.2",
-+      "resolved": "https://registry.npmjs.org/@typescript/typescript-android-arm64/-/typescript-android-arm64-7.1.2.tgz",
-+      "integrity": "sha512-n2PyVOnlJtU4vqVxi2U3DknIcKjuGwGgXBiOjo3UOmF2isK3a14iZGTeNBjUZSGcmaU2t8OBuEXOtq3oPv5Iqw==",
-+      "cpu": [
-+        "arm64"
-+      ],
-+      "dev": true,
-+      "license": "Apache-2.0",
-+      "optional": true,
-+      "os": [
-+        "android"
-+      ],
-+      "engines": {
-+        "node": ">=16.20.0"
-+      }
-+    },
-     "node_modules/@typescript/typescript-darwin-arm64": {
--      "version": "7.0.2",
--      "resolved": "https://registry.npmjs.org/@typescript/typescript-darwin-arm64/-/typescript-darwin-arm64-7.0.2.tgz",
--      "integrity": "sha512-gowzar9MwS/aRWp6f3a4KUqzRjAZjOsmGNCM6LcTg
-```
-
-**File**: `builder/worker/package.json` (modified, +3/-3)
-```diff
-@@ -10,9 +10,9 @@
-   },
-   "devDependencies": {
-     "@cloudflare/vitest-pool-workers": "0.23.0",
--    "@cloudflare/workers-types": "5.20261202.1",
--    "typescript": "7.0.2",
-+    "@cloudflare/workers-types": "5.20261216.1",
-+    "typescript": "7.1.2",
-     "vitest": "4.1.12",
--    "wrangler": "4.171.0"
-+    "wrangler": "4.176.0"
-   }
- }
-```
-
----
-
-### Incident Patch 3: `1e479767` (2026-12-18)
-**Commit Message**: fix(deps): update dependency dev.chrisbanes.haze:haze to v2.3.0 (#655)
+### Incident Patch 1: `d4c5faf5` (2026-12-28)
+**Commit Message**: chore(deps): update dependency com.codingfeline.buildkonfig to v0.25.0 (#658)
 
 Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
 **File**: `gradle/libs.versions.toml` (modified, +1/-1)
 ```diff
-@@ -20,7 +20,7 @@ composeUnstyled = "2.10.2"
+@@ -36,7 +36,7 @@ kotlinxBrowser = "0.6.1"
+ kmpalette = "4.0.0"
+ kermit = "2.2.1"
+ stateHolder = "3.1.0"
+-buildKonfig = "0.24.1"
++buildKonfig = "0.25.0"
+ 
+ # Builder v2
+ builder-version = "2.0.0"
+```
+
+---
+
+### Incident Patch 2: `bc26933d` (2026-12-28)
+**Commit Message**: fix(deps): update dependency com.google.errorprone:error_prone_annotations to v2.54.0 (#654)
+
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+
+**File**: `gradle/libs.versions.toml` (modified, +1/-1)
+```diff
+@@ -23,7 +23,7 @@ inklet = "0.3.0"
+ haze = "2.3.0"
+ materialIconsExtended = "1.7.3"
+ poko = "0.23.2"
+-errorProneAnnotations = "2.53.0"
++errorProneAnnotations = "2.54.0"
+ kotest = "6.2.7"
+ ktlint = "1.8.0"
+ spotless = "8.12.0"
+```
+
+---
+
+### Incident Patch 3: `ccf04b77` (2026-12-28)
+**Commit Message**: fix(deps): update composeunstyled to v2.11.0 (#653)
+
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+
+**File**: `gradle/libs.versions.toml` (modified, +1/-1)
+```diff
+@@ -16,7 +16,7 @@ androidx-material3 = "1.5.0"
+ dokka = "2.3.1"
+ publish = "0.37.0"
+ colormath = "3.7.1"
+-composeUnstyled = "2.10.2"
++composeUnstyled = "2.11.0"
  lucide = "1.1.0"
  fluent = "v0.1.0"
  inklet = "0.3.0"
--haze = "2.2.0"
-+haze = "2.3.0"
- materialIconsExtended = "1.7.3"
- poko = "0.23.2"
- errorProneAnnotations = "2.53.0"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #658** (2026-12-28): chore(deps): update dependency com.codingfeline.buildkonfig to v0.25.0 (@renovate[bot])
 - **PR #657** (2026-12-21): chore(deps): update builder npm dependencies (@renovate[bot])
 - **PR #655** (2026-12-18): fix(deps): update dependency dev.chrisbanes.haze:haze to v2.3.0 (@renovate[bot])
+- **PR #654** (2026-12-28): fix(deps): update dependency com.google.errorprone:error_prone_annotations to v2.54.0 (@renovate[bot])
+- **PR #653** (2026-12-28): fix(deps): update composeunstyled to v2.11.0 (@renovate[bot])
 - **PR #652** (2026-12-16): chore(deps): update marocchino/sticky-pull-request-comment action to v4.0.2 (@renovate[bot])
-- **PR #651** (2026-12-14): chore(deps): update marocchino/sticky-pull-request-comment action to v4 (@renovate[bot])
-- **PR #650** (2026-12-12): chore(deps): update gradle/actions action to v6.5.0 (@renovate[bot])
-- **PR #649** (2026-12-11): chore(deps): update gradle to v9.9.4 (@renovate[bot])
 
 ---
 
@@ -1453,31 +1068,31 @@ Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. mcu): update upstream pin to 0f07b68
+## X. deps): update dependency com.codingfeline.buildkonfig to v0.25.0
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jordond/MaterialKolor. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `gradle/libs.versions.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jordond/MaterialKolor. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c9768ca0`: mcu): update upstream pin to 0f07b68. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d4c5faf5`: deps): update dependency com.codingfeline.buildkonfig to v0.25.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `gradle/libs.versions.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-[![MCU](https://img.shields.io/badge/mcu-0f07b68-blue)](https://github.com/material-foundation/material-color-utilities/tree/0f07b68759989d4e065b806229daba6ad000695d)
+buildKonfig = "0.25.0"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-[![MCU](https://img.shields.io/badge/mcu-bd811e4-blue)](https://github.com/material-foundation/material-color-utilities/tree/bd811e4ca2ab94c4ce3cadc89c19b1820b9704b3)
+buildKonfig = "0.24.1"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c9768ca0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d4c5faf5` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -22865,3 +22865,7 @@ Every entry in this ledger must capture:
 | `learn-github-zseven-w-op-studio` | `https://github.com/ZSeven-W/op-studio` | `8ce1aee6` | Multi-dimensional audit evidence | 2026-12-30T12:08:09.619Z |
 | `learn-github-fabio-rovai-open-ontologies` | `https://github.com/fabio-rovai/open-ontologies` | `5cef3a55` | Multi-dimensional audit evidence | 2026-12-30T12:08:11.580Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `317b6d83` | Multi-dimensional audit evidence | 2026-12-30T12:08:19.141Z |
+| `learn-huggingface-nanbeige-nanbeige4-3-33b` | `https://huggingface.co/Nanbeige/Nanbeige4.3-33B` | `hf-nanbeig` | Multi-dimensional audit evidence | 2026-12-30T12:38:35.780Z |
+| `learn-github-lapce-lapce` | `https://github.com/lapce/lapce` | `4748bc9f` | Multi-dimensional audit evidence | 2026-12-30T12:38:38.264Z |
+| `learn-github-jordond-materialkolor` | `https://github.com/jordond/MaterialKolor` | `d4c5faf5` | Multi-dimensional audit evidence | 2026-12-30T12:38:43.634Z |
+| `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `fa3e4677` | Multi-dimensional audit evidence | 2026-12-30T12:38:51.346Z |

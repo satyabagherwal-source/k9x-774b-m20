@@ -5073,10 +5073,10 @@
     "repository": "trinodb/trino",
     "platform": "github",
     "sourceUrl": "https://github.com/trinodb/trino",
-    "sourceVersion": "1f5e6c90",
+    "sourceVersion": "fa3e4677",
     "license": "Apache-2.0",
-    "contentHash": "ef791860d7dcfd3bbdde2ed8ae603082ba3e0abde2c4b8327c3ffe785c80ab2b",
-    "lastHarvestedAt": "2026-12-29T01:10:41.220Z",
+    "contentHash": "61f39149d14dea13f0249a4a08fdde318c5ad31b445e65531a6a6663bb2b74a2",
+    "lastHarvestedAt": "2026-12-30T12:38:51.346Z",
     "learningId": "learn-github-trinodb-trino"
   },
   "pinterest-gestalt": {
@@ -7913,10 +7913,10 @@
     "repository": "lapce/lapce",
     "platform": "github",
     "sourceUrl": "https://github.com/lapce/lapce",
-    "sourceVersion": "65d49115",
+    "sourceVersion": "4748bc9f",
     "license": "Apache-2.0",
-    "contentHash": "a85b0e175414896a744a9f150a1eefc7d1c972a9fa494ef8323470013431a90f",
-    "lastHarvestedAt": "2026-12-28T13:20:17.344Z",
+    "contentHash": "6024ab68b28e40b40f59af91a553b7b167774b5389e8c7af0a8b77748429c45a",
+    "lastHarvestedAt": "2026-12-30T12:38:38.264Z",
     "learningId": "learn-github-lapce-lapce"
   },
   "sindresorhus-gifski": {
@@ -10705,8 +10705,8 @@
     "sourceUrl": "https://huggingface.co/Nanbeige/Nanbeige4.3-33B",
     "sourceVersion": "hf-nanbeige-nanbeige4.3-33b",
     "license": "Open-Source",
-    "contentHash": "d12523731486dd9edebf02ffa7f5372459f1568f60c644bee67cbed4c6fce94c",
-    "lastHarvestedAt": "2026-12-22T07:52:23.960Z",
+    "contentHash": "703bf0ef10f918931dff35f0fcee3cd329d347534a9312ead3c0d34c3ea33e07",
+    "lastHarvestedAt": "2026-12-30T12:38:35.780Z",
     "learningId": "learn-huggingface-nanbeige-nanbeige4-3-33b"
   },
   "kajisho5-ffmpeg-skill": {
@@ -15373,10 +15373,10 @@
     "repository": "jordond/MaterialKolor",
     "platform": "github",
     "sourceUrl": "https://github.com/jordond/MaterialKolor",
-    "sourceVersion": "dad9b242",
+    "sourceVersion": "d4c5faf5",
     "license": "MIT",
-    "contentHash": "0da6040c4bdf1a313a332f26b1b6deaba1e90c856c118cff74c254e5fe472a0a",
-    "lastHarvestedAt": "2026-12-23T18:00:00.081Z",
+    "contentHash": "e93b4730bb43578b253ac4dc9bece4118bb43add3831e185130c8b6e58b146d6",
+    "lastHarvestedAt": "2026-12-30T12:38:43.634Z",
     "learningId": "learn-github-jordond-materialkolor"
   },
   "ryze-ai-adgent-marketing-engineering-skills": {

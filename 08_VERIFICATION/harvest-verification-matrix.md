@@ -22832,3 +22832,7 @@
 | `CYCLE-20261230-CF4F` | `2026-12-30T12:08:09.615Z` | `ZSeven-W/op-studio` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16618` | Yes (`d2ca79bf...`) |
 | `CYCLE-20261230-CGMW` | `2026-12-30T12:08:11.576Z` | `fabio-rovai/open-ontologies` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16619` | Yes (`9c543ea1...`) |
 | `CYCLE-20261230-CMGW` | `2026-12-30T12:08:19.136Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16620` | Yes (`be77b03d...`) |
+| `CYCLE-20261230-FK71` | `2026-12-30T12:38:35.773Z` | `Nanbeige/Nanbeige4.3-33B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nanbeige-nanbeige4.3-33b-learnings.md` | Yes (`703bf0ef...`) |
+| `CYCLE-20261230-FM40` | `2026-12-30T12:38:38.256Z` | `lapce/lapce` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16621` | Yes (`6024ab68...`) |
+| `CYCLE-20261230-FQ97` | `2026-12-30T12:38:43.627Z` | `jordond/MaterialKolor` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16622` | Yes (`e93b4730...`) |
+| `CYCLE-20261230-FW7E` | `2026-12-30T12:38:51.338Z` | `trinodb/trino` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16623` | Yes (`61f39149...`) |
