@@ -70,8 +70,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-30T22:15:22.173Z",
-    "lastVerified": "2026-12-30T22:15:22.173Z",
+    "lastChecked": "2026-12-30T23:18:25.119Z",
+    "lastVerified": "2026-12-30T23:18:25.119Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -88,8 +88,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-30T23:04:21.395Z",
-    "lastVerified": "2026-12-30T23:04:21.395Z",
+    "lastChecked": "2026-12-30T23:18:32.440Z",
+    "lastVerified": "2026-12-30T23:18:32.440Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -2378,12 +2378,12 @@
     "officialUrl": "https://github.com/authelia/authelia",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-30T14:15:45.759Z",
-    "lastVerified": "2026-12-30T14:15:45.759Z",
+    "lastChecked": "2026-12-30T23:18:25.961Z",
+    "lastVerified": "2026-12-30T23:18:25.961Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-authelia-authelia",
-    "contentHash": "81a9c483001f8ef5296ab97a7acd5ee67c7e6e1dc380dd078d5a95233ff3f8ab",
+    "contentHash": "9a228a716490402ff64d0ffae0e061cb8477979b1dbe567595e948254e11906a",
     "promotedRulesCount": 1,
     "recentFixesCount": 6,
     "closedIssuesCount": 2,
@@ -2509,16 +2509,16 @@
   "boardgameio-boardgame.io": {
     "name": "boardgame.io",
     "officialUrl": "https://github.com/boardgameio/boardgame.io",
-    "lastChecked": "2026-12-26T19:36:22.298Z",
+    "lastChecked": "2026-12-30T23:18:15.476Z",
     "revisionIdentifier": "47adef2b",
-    "lastVerified": "2026-12-26T19:36:22.298Z"
+    "lastVerified": "2026-12-30T23:18:15.476Z"
   },
   "permify-permify": {
     "name": "permify",
     "officialUrl": "https://github.com/Permify/permify",
-    "lastChecked": "2026-12-29T14:58:01.191Z",
+    "lastChecked": "2026-12-30T23:18:17.903Z",
     "revisionIdentifier": "b2615316",
-    "lastVerified": "2026-12-29T14:58:01.191Z"
+    "lastVerified": "2026-12-30T23:18:17.903Z"
   },
   "crate-crate": {
     "name": "crate/crate",
@@ -3013,9 +3013,9 @@
   "xampprocky-tokei": {
     "name": "tokei",
     "officialUrl": "https://github.com/XAMPPRocky/tokei",
-    "lastChecked": "2026-12-28T23:30:58.759Z",
+    "lastChecked": "2026-12-30T23:18:10.139Z",
     "revisionIdentifier": "c14f7447",
-    "lastVerified": "2026-12-28T23:30:58.759Z"
+    "lastVerified": "2026-12-30T23:18:10.140Z"
   },
   "hf-psrben-visionhope": {
     "name": "PSRben/VisionHOPE",
@@ -7493,12 +7493,12 @@
     "lastVerified": "2026-12-27T22:25:27.156Z"
   },
   "oracle-devrel-oracle-ai-developer-hub": {
-    "name": "oracle-devrel/oracle-ai-developer-hub",
+    "name": "oracle-ai-developer-hub",
     "officialUrl": "https://github.com/oracle-devrel/oracle-ai-developer-hub",
     "sourceType": "github",
     "technology": "Jupyter Notebook",
-    "lastChecked": "2026-12-29T10:40:55.930Z",
-    "lastVerified": "2026-12-29T10:40:55.930Z",
+    "lastChecked": "2026-12-30T23:18:22.617Z",
+    "lastVerified": "2026-12-30T23:18:22.617Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-oracle-devrel-oracle-ai-developer-hub",
@@ -7507,7 +7507,8 @@
     "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "47aef70e"
   },
   "zenbu-labs-terminal-browser": {
     "name": "zenbu-labs/terminal-browser",
@@ -13501,6 +13502,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-fusioncow-sulphur-3",
     "contentHash": "36db377929a34bc7b14b7543d1aafe35476dab16c8462565ba692d0664bc2733",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-xiaomi-research-xiaomi-ocr-0": {
+    "name": "xiaomi-research/Xiaomi-OCR-0",
+    "officialUrl": "https://huggingface.co/xiaomi-research/Xiaomi-OCR-0",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-30T23:18:12.860Z",
+    "lastVerified": "2026-12-30T23:18:12.860Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-xiaomi-research-xiaomi-ocr-0",
+    "contentHash": "c4dca590d2b40e6d6a1e382788980ee274ecbf952aa350c895e18276428691c6",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

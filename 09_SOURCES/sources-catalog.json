@@ -11725,8 +11725,8 @@
     "sourceUrl": "https://huggingface.co/xiaomi-research/Xiaomi-OCR-0",
     "sourceVersion": "hf-xiaomi-research-xiaomi-ocr-0",
     "license": "Open-Source",
-    "contentHash": "b7b6d702b641c6006913fe864105b18af8c4218a0ddf13ee30b561822a4ccbec",
-    "lastHarvestedAt": "2026-12-22T19:08:02.488Z",
+    "contentHash": "c4dca590d2b40e6d6a1e382788980ee274ecbf952aa350c895e18276428691c6",
+    "lastHarvestedAt": "2026-12-30T23:18:14.112Z",
     "learningId": "learn-huggingface-xiaomi-research-xiaomi-ocr-0"
   },
   "hf-liquidai-d1-2b": {
@@ -15563,10 +15563,10 @@
     "repository": "authelia/authelia",
     "platform": "github",
     "sourceUrl": "https://github.com/authelia/authelia",
-    "sourceVersion": "f60f9ca4",
+    "sourceVersion": "ffc8a5ca",
     "license": "Apache-2.0",
-    "contentHash": "81a9c483001f8ef5296ab97a7acd5ee67c7e6e1dc380dd078d5a95233ff3f8ab",
-    "lastHarvestedAt": "2026-12-30T14:15:47.725Z",
+    "contentHash": "9a228a716490402ff64d0ffae0e061cb8477979b1dbe567595e948254e11906a",
+    "lastHarvestedAt": "2026-12-30T23:18:28.018Z",
     "learningId": "learn-github-authelia-authelia"
   },
   "hf-ista-daslab-nemochonk-nano-95b-a7b-preview-gsq-rco-gguf": {

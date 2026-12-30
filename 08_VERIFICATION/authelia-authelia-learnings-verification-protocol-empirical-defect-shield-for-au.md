@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-30T14:16:08.808Z",
+  "timestamp": "2026-12-30T23:18:39.651Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-authelia-authelia-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [authelia-authelia-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-30T14:16:08.808Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-30T23:18:39.651Z`  
 > **Learning ID**: `LEARN-EVO-authelia-authelia-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/authelia-authelia-learnings.md`  
 > **Source**: github ([https://github.com/authelia/authelia](https://github.com/authelia/authelia))  
-> **Source Version**: `f60f9ca4`  
+> **Source Version**: `ffc8a5ca`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-30T14:15:45.765Z  
+> **Timestamp**: 2026-12-30T23:18:25.967Z  
 > **Learning ID**: `learn-github-authelia-authelia`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/authelia-authelia-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/authelia/authelia](https://github.com/authelia/authelia))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T14:15:45.759Z  
+> **Harvest Timestamp**: 2026-12-30T23:18:25.961Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The Single Sign-On Multi-Factor portal for web apps. OpenID Certified™ and Post-Quantum Cryptography Ready.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 30063 stars
+- **Stars / Engagement**: 30069 stars
 
 ---
 
@@ -2931,14 +2931,14 @@ func withBaseCELProgramOpts() (opts []cel.ProgramOption) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #14293** (2026-12-30): **build(deps): update typescript-eslint monorepo to v8.79.0**
-  *Symptoms*: > [!IMPORTANT] Mend-hosted Renovate will be moving to a proxy for Maven Central in early 2027. > >Learn more [about why we're making the change, and the dates we're currently targeting in the announcement thread](https://redirect.github.com/renovatebot/renovate/discussions/48599). <hr>  This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [@typescript-eslint/eslint-plugin](https://typescript-eslint.io/packages/eslint-plugin/) ([source](https://redirect.github.com/typescript-eslint/typescript-eslint/tree/HEAD/packages/eslint-plugin)) | [`8.77.0` → `8.79.0`](https://renovatebot.com/diffs/npm/@typescript-eslint%2feslint-plugin/8.77.0/8.79.0) | ![age](https://developer.mend.io/api/mc/badges/age/npm/@typescript-eslint%2feslint-plugin/8.79.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/@typescript-eslint%2feslint-plugin/8.77.0/8.79.0?slim=true) | | [@typescript-eslint/parser](https://typescript-eslint.io/packages/parser/) ([source](https://redirect.github.com/typescript-eslint/typescript-eslint/tree/HEAD/packages/parser)) | [`8.77.0` → `8.79.0`](https://renovatebot.com/diffs/npm/@typescript-eslint%2fparser/8.77.0/8.79.0) | ![age](https://developer.mend.io/api/mc/badges/age/npm/@typescript-eslint%2fparser/8.79.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/@typescr
-
-- **Issue #14292** (2026-12-30): **build(deps): update dependency minimatch to v11.0.30**
-  *Symptoms*: > [!IMPORTANT] Mend-hosted Renovate will be moving to a proxy for Maven Central in early 2027. > >Learn more [about why we're making the change, and the dates we're currently targeting in the announcement thread](https://redirect.github.com/renovatebot/renovate/discussions/48599). <hr>  This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [minimatch](https://redirect.github.com/isaacs/minimatch) | [`11.0.28` → `11.0.30`](https://renovatebot.com/diffs/npm/minimatch/11.0.28/11.0.30) | ![age](https://developer.mend.io/api/mc/badges/age/npm/minimatch/11.0.30?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/minimatch/11.0.28/11.0.30?slim=true) |  ---  ### Release Notes  <details> <summary>isaacs/minimatch (minimatch)</summary>  ### [`v11.0.30`](https://redirect.github.com/isaacs/minimatch/compare/v11.0.29...v11.0.30)  [Compare Source](https://redirect.github.com/isaacs/minimatch/compare/v11.0.29...v11.0.30)  ### [`v11.0.29`](https://redirect.github.com/isaacs/minimatch/compare/v11.0.28...v11.0.29)  [Compare Source](https://redirect.github.com/isaacs/minimatch/compare/v11.0.28...v11.0.29)  </details>  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Disabled by config. Please merge 
+- **Issue #14300** (2026-12-30): **build(deps): update module github.com/air-verse/air to v1.69.0**
+  *Symptoms*: > [!IMPORTANT] Mend-hosted Renovate will be moving to a proxy for Maven Central in early 2027. > >Learn more [about why we're making the change, and the dates we're currently targeting in the announcement thread](https://redirect.github.com/renovatebot/renovate/discussions/48599). <hr>  This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [github.com/air-verse/air](https://redirect.github.com/air-verse/air) | `v1.68.0` → `v1.69.0` | ![age](https://developer.mend.io/api/mc/badges/age/go/github.com%2fair-verse%2fair/v1.69.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fair-verse%2fair/v1.68.0/v1.69.0?slim=true) |  ---  ### Release Notes  <details> <summary>air-verse/air (github.com/air-verse/air)</summary>  ### [`v1.69.0`](https://redirect.github.com/air-verse/air/releases/tag/v1.69.0)  [Compare Source](https://redirect.github.com/air-verse/air/compare/v1.68.0...v1.69.0)  Air v1.69.0 improves file watching, process restarts and the live-reload proxy. You can now use either `go` or `.go` in `include_ext` for the main build and watch rules. [#&#8203;1001](https://redirect.github.com/air-verse/air/pull/1001)  #### Upgrading  - Air passes `build.entrypoint` arguments literally. If you relied on shell expansion, pass the expanded values explicitly. [#&#8203;996](https://redirect.github.com/
   **Post-Mortem & Fix Analysis**:
+  > ### ℹ️ Artifact update notice  ##### File name: internal/suites/example/compose/authelia/resources/go.mod  In order to perform the update(s) described in the table above, Renovate ran the `go get` command, which resulted in the following additional change(s):   - 4 additional dependencies were updated   Details:   | **Package**                     | **Change**             | | :------------------------------ | :--------------------- | | `github.com/andybalholm/brotli` | `v1.2.7` -> `v1.3.0`   | | `github.com/fatih/color`        | `v1.18.0` -> `v1.19.0` | | `github.com/fsnotify/fsnotify`  | `v1.9.0` -> `v1.10.1`  | | `go.yaml.in/yaml/v3`            | `v3.0.4` -> `v3.0.5`   |
   > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- This is an auto-generated comment: skip review by coderabbit.ai -->  > [!IMPORTANT] > ## Review skipped >  > Bot user detected. >  > Ask an organization administrator to verify that this bot has an active assigned CodeRabbit review seat. See the [seat-assignment guide](https://docs.coderabbit.ai/management/seat-assignment). After the seat is confirmed, request a review again. >  > <details> > <summary><strong><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog-dark.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog.svg" width="16" height="16" align="absmiddle" alt=""></picture> Run configuration</strong></summary> > <dl> > <dd> > <br> >  > - **Source mode**: Auto > - **Repository**: Unavailable > - **Branch**: Unavailable > - **File**:
-  > ## Artifacts These changes are published for testing on Buildkite, DockerHub and GitHub Container Registry.  ### Docker Container * `docker pull authelia/authelia:renovate-minimatch-11.0.x` * `docker pull ghcr.io/authelia/authelia:renovate-minimatch-11.0.x`
+
+- **Issue #14299** (2026-12-30): **build(deps): update mccutchen/go-httpbin docker tag to v2.27.0**
+  *Symptoms*: > [!IMPORTANT] Mend-hosted Renovate will be moving to a proxy for Maven Central in early 2027. > >Learn more [about why we're making the change, and the dates we're currently targeting in the announcement thread](https://redirect.github.com/renovatebot/renovate/discussions/48599). <hr>  This PR contains the following updates:  | Package | Update | Change | |---|---|---| | [mccutchen/go-httpbin](https://redirect.github.com/mccutchen/go-httpbin) | minor | `2.26.0` → `2.27.0` |  ---  ### Release Notes  <details> <summary>mccutchen/go-httpbin</summary>  ### [`v2.27.0`](https://redirect.github.com/mccutchen/go-httpbin/releases/tag/v2.27.0)  [Compare Source](https://redirect.github.com/mccutchen/go-httpbin/compare/v2.26.0...v2.27.0)  #### 🔐 Security vulnerability 🔐  > \[!WARNING]\ > **This release addresses an open redirect/allowlist bypass vulnerability ([GHSA-qm83-8733-5c67](https://redirect.github.com/mccutchen/go-httpbin/security/advisories/GHSA-qm83-8733-5c67)) in the `/redirect-to` endpoint**: A redirect URL with an empty or missing authority (e.g. `///evil.com` or `http:///evil.com`) bypassed the allowlist check, causing a redirect to an attacker-controlled domain. > > Many thanks to [@&#8203;Jelly-RayTian](https://redirect.github.com/Jelly-RayTian) for the report!  #### What's Changed  - fix: block empty-authority redirect allowlist bypasses by [@&#8203;mccutchen](https://redirect.github.com/mccutchen) in [#&#8203;282](https://redirect.github.com/mccutchen/go-httpbin/pull
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2955,8 +2955,66 @@ func withBaseCELProgramOpts() (opts []cel.ProgramOption) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6a2ef4c2` (2026-12-30)
-**Commit Message**: build(deps): update dependency adm-zip to v0.7.2 (#14287)
+### Incident Patch 1: `b4ede7db` (2026-12-30)
+**Commit Message**: build(deps): update mccutchen/go-httpbin docker tag to v2.27.0 (#14299)
+
+> [!IMPORTANT]
+Mend-hosted Renovate will be moving to a proxy for Maven Central in
+early 2027.
+>
+>Learn more [about why we're making the change, and the dates we're
+currently targeting in the announcement
+thread](https://redirect.github.com/renovatebot/renovate/discussions/48599).
+<hr>
+
+This PR contains the following updates:
+
+| Package | Update | Change |
+|---|---|---|
+|
+[mccutchen/go-httpbin](https://redirect.github.com/mccutchen/go-httpbin)
+| minor | `2.26.0` → `2.27.0` |
+
+---
+
+### Release Notes
+
+<details>
+<summary>mccutchen/go-httpbin</summary>
+
+###
+[`v2.27.0`](https://redirect.github.com/mccutchen/go-httpbin/releases/tag/v2.27.0)
+
+[Compare
+Source](https://redirect.github.com/mccutchen/go-httpbin/compare/v2.26.0...v2.27.0)
+
+#### 🔐 Security vulnerability 🔐
+
+> \[!WARNING]\
+> **This release addresses an open redirect/allowlist bypass
+vulnerability
+([GHSA-qm83-8733-5c67](https://redirect.github.com/mccutchen/go-httpbin/security/advisories/GHSA-qm83-8733-5c67))
+in the `/redirect-to` endpoint**: A redirect URL with an empty or
+missing authority (e.g. `///evil.com` or `http:///evil.com`) bypassed
+the allowlist 
+
+**File**: `internal/suites/example/compose/httpbin/compose.yml` (modified, +1/-1)
+```diff
+@@ -5,7 +5,7 @@
+ ---
+ services:
+   httpbin:
+-    image: mccutchen/go-httpbin:2.26.0
++    image: mccutchen/go-httpbin:2.27.0
+     cpus: 2
+     mem_limit: 1g
+     environment:
+```
+
+---
+
+### Incident Patch 2: `c99e3778` (2026-12-30)
+**Commit Message**: build(deps): update module github.com/air-verse/air to v1.69.0 (#14300)
 
 > [!IMPORTANT]
 Mend-hosted Renovate will be moving to a proxy for Maven Central in
@@ -2973,11 +3031,11 @@ This PR contains the following updates:
 [Age](https://docs.renovatebot.com/merge-confidence/) |
 [Confidence](https://docs.renovatebot.com/merge-confidence/) |
 |---|---|---|---|
-| [adm-zip](https://redirect.github.com/cthackers/adm-zip) | [`0.6.3` →
-`0.7.2`](https://renovatebot.com/diffs/npm/adm-zip/0.6.3/0.7.2) |
-![age](https://developer.mend.io/api/mc/badges/age/npm/adm-zip/0.7.2?slim=true)
+| [github.com/air-verse/air](https://redirect.github.com/air-verse/air)
+| `v1.68.0` → `v1.69.0` |
+![age](https://developer.mend.io/api/mc/badges/age/go/github.com%2fair-verse%2fair/v1.69.0?slim=true)
 |
-![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/adm-zip/0.6.3/0.7.2?slim=true)
+![confidence](https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fair-verse%2fair/v1.68.0/v1.69.0?slim=true)
 |
 
 ---
@@ -2985,76 +3043,119 @@ This PR contains the following updates:
 ### Release Notes
 
 <details>
-<summary>cthackers/adm-zip (adm-zip)</summary>
+<summary>air-verse/air (github.com/air-verse/air)</summary>
 
 ###
-[`v0.7.2`](https://redirect.github.com/cthackers/adm-zip/releases/tag/v0.7.2)
+[`v1.69.0`](https://redirect.github.com/air-verse/air/releases/tag/v1.69.0)
 
 [Compare
-Source](https://redirect.github.com/cthackers/adm-zip/compare/v0.7.1...v0.7.2)
+Source](https://redirect.github.com/air-verse/air/compare/v1.68.0...v1.69.0)
 
-**Full Changelog**:
-<https://github.com/cthackers/adm-zip/compare/v0.7.1...v0
+Air v1.69.0 improves file watching, process rest
 
-**File**: `docs/pnpm-lock.yaml` (modified, +5/-5)
+**File**: `internal/suites/example/compose/authelia/resources/go.mod` (modified, +5/-5)
 ```diff
-@@ -182,7 +182,7 @@ settings:
-   excludeLinksFromLockfile: false
+@@ -7,21 +7,21 @@ module resources
+ go 1.26.0
  
- overrides:
--  adm-zip: 0.6.3
-+  adm-zip: 0.7.2
-   brace-expansion: 5.1.6
-   glob: 15.0.17
-   katex: 0.19.4
-@@ -1268,8 +1268,8 @@ packages:
-     engines: {node: '>=0.4.0'}
-     hasBin: true
+ require (
+-	github.com/air-verse/air v1.68.0
++	github.com/air-verse/air v1.69.0
+ 	github.com/go-delve/delve v1.28.0
+ )
  
--  adm-zip@0.6.3:
--    resolution: {integrity: sha512-f3vcU7RXMwe4j+wyQuFDukdS7intYeaFXfvMf5SfnxjwCmCt3QafEGvrsQvOcyK9SWPyJGXlib4NzxMPKNa1Bg==}
-+  adm-zip@0.7.2:
-+    resolution: {integrity: sha512-CJF4QmAfkrlQOAiIspSQ7q7YKDJBRrWfl3Su+X2+icwjRR9s6n/3ImYIhKnFF8yUJM19SDEaTn0XXciQdN6bwQ==}
-     engines: {node: '>=14.0'}
- 
-   ajv@6.15.0:
-@@ -3522,7 +3522,7 @@ snapshots:
- 
-   acorn@8.19.0: {}
- 
--  adm-zip@0.6.3:
-+  adm-zip@0.7.2:
-     optional: true
- 
-   ajv@6.15.0:
-@@ -3837,7 +3837,7 @@ snapshots:
- 
-   hugo-extended@0.172.2:
-     dependencies:
--      adm-zip: 0.6.3
-+      adm-zip: 0.7.2
-       tar: 8.2.3
-     optional: true
- 
+ require (
+ 	dario.cat/mergo v1.0.2 // indirect
+-	github.com/andybalholm/brotli v1.2.7 // indirect
++	github.com/andybalholm/brotli v1.3.0 // indirect
+ 	github.com/cilium/ebpf v0.22.0 // indirect
+ 	github.com/clipperhouse/uax29/v2 v2.7.0 // indirect
+ 	github.com/cosiner/argv v0.1.0 // indirect
+ 	github.com/cpuguy83/go-md2man/v2 v2.0.7 // indirect
+ 	github.com/creack/pty v1.1.24 // indirect
+ 	github.com/derekparker/trie/v3 v3.2.1 // indirect
+-	github.com/fatih/color v1.18.0 // indirect
+-	github.com/fsnotify/fsnotify v1.9.0 // indirect
++	github.com/fatih/color v1.19.0 // indirect
++	github.com/fsnotify/fsnotify v1.10.1 // indirect
+ 	github.com/go-delve/liner v1.2.3-0.20231231155935-4726ab1d7f62 // indirect
+ 	github.com/google/go-dap v0.12.0 // indirect
+ 	github.com/inconshreveable/mousetrap v1.1.0 // indirect
+@@ -35,7 +35,7 @@ require (
+ 	github.com/spf13/cobra v1.10.2 // indirect
+ 	github.com/spf13/pflag v1.0.10 // indirect
+ 	go.starlark.net v0.0.0-20260210143700-b62fd896b91b // indirect
+-	go.yaml.in/yaml/v3 v3.0.4 // indirect
++	go.yaml.in/yaml/v3 v3.0.5 // indirect
+ 	golang.org/x/arch v0.28.0 // indirect
+ 	golang.org/x/net v0.56.0 // indirect
+ 	golang.org/x/sync v0.25.0 // indirect
 ```
 
-**File**: `docs/pnpm-workspace.yaml` (modified, +1/-1)
+**File**: `internal/suites/example/compose/authelia/resources/go.sum` (modified, +12/-19)
 ```diff
-@@ -4,7 +4,7 @@ allowBuilds:
- preferSymlinkedExecutables: true
- nodeLinker: hoisted
- overrides:
--  adm-zip: 0.6.3
-+  adm-zip: 0.7.2
-   brace-expansion: 5.1.6
-   glob: 15.0.17
-   katex: 0.19.4
+@@ -1,9 +1,9 @@
+ dario.cat/mergo v1.0.2 h1:85+piFYR1tMbRrLcDwR18y4UKJ3aH1Tbzi24VRW1TK8=
+ dario.cat/mergo v1.0.2/go.mod h1:E/hbnu0NxMFBjpMIE34DRGLWqDy0g5FuKDhCb31ngxA=
+-github.com/air-verse/air v1.68.0 h1:YcVYRZbPeKD2FYFyycA9OtcA5xyP+WRy9DAJHVwpPdQ=
+-github.com/air-verse/air v1.68.0/go.mod h1:IDRF1lEairsEVRsn+dRxGFD0wFsdChni+xBqEpRE2mU=
+-github.com/andybalholm/brotli v1.2.7 h1:UgafRPGMam5ySHfRkhthMqOFA6IFoeF3D7mWIDLjG5A=
+-github.com/andybalholm/brotli v1.2.7/go.mod h1:rzTDkvFWvIrjDXZHkuS16NPggd91W3kUSvPlQ1pLaKY=
++github.com/air-verse/air v1.69.0 h1:Wmv0IWtjwRGRg9coOfK50ct4hlq4qZ95TvMiBVZ+YgI=
++github.com/air-verse/air v1.69.0/go.mod h1:7AGbKwFRxHftvIB6ehmNfDai1OZc7b9c7h00z4H9FLM=
++github.com/andybalholm/brotli v1.3.0 h1:IdkhjSe/+34U+fP7FSR2Q6Poj1hnHUa2GoWmzXJd6qY=
++github.com/andybalholm/brotli v1.3.0/go.mod h1:rzTDkvFWvIrjDXZHkuS16NPggd91W3kUSvPlQ1pLaKY=
+ github.com/cilium/ebpf v0.22.0 h1:v2ktp0roffpMOj2MMf3idtCQZOsAoC4BJbAJN+ke2bY=
+ github.com/cilium/ebpf v0.22.0/go.mod h1:CDzZbe2hC5JjlDC+CY3KFCzlYwN4gbxppYM+Z10bQt4=
+ github.com/clipperhouse/uax29/v2 v2.7.0 h1:+gs4oBZ2gPfVrKPthwbMzWZDaAFPGYK72F0NJv2v7Vk=
+@@ -15,14 +15,12 @@ github.com/cpuguy83/go-md2man/v2 v2.0.7 h1:zbFlGlXEAKlwXpmvle3d8Oe3YnkKIK4xSRTd3
+ github.com/cpuguy83/go-md2man/v2 v2.0.7/go.mod h1:oOW0eioCTA6cOiMLiUPZOpcVxMig6NIQQ7OS05n1F4g=
+ github.com/creack/pty v1.1.24 h1:bJrF4RRfyJnbTJqzRLHzcGaZK1NeM5kTC9jGgovnR1s=
+ github.com/creack/pty v1.1.24/go.mod h1:08sCNb52WyoAwi2QDyzUCTgcvVFhUzewun7wtTfvcwE=
+-github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc h1:U9qPSI2PIWSS1VwoXQT9A3Wy9MM3WgvqSxFWenqJduM=
+-github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
+ github.com/derekparker/trie/v3 v3.2.1 h1:fkW2422T+lmRCKD7zuQ97MPgKETXkmJGa0Uze3+5nfU=
+ github.com/derekparker/trie/v3 v3.2.1/go.mod h1:P94lW0LPgiaMgKAEQD59IDZD2jMK9paKok8Nli/nQbE=
+-github.com/fatih/color v1.18.0 h1:S8gINlzdQ840/4pfAwic/ZE0djQEH3wM94VfqLTZcOM=
+-github.com/fatih/color v1.18.0/go.mod h1:4FelSpRwEGDpQ12mAdzqdOukCy4u8WUtOY6lkT/6HfU=
+-github.com/fsnotify/fsnotify v1.9.0 h1:2Ml+OJNzbYCTzsxtv8vKSFD9PbJjmhYF14k/jKC7S9k=
+-github.com/fsnotify/fsnotify v1.9.0/go.mod h1:8jBTzvmWwFyi3Pb8djgCCO5IBqzKJ/Jwo8TRcHyHii0=
++github.com/fatih/color v1.19.0 h1:Zp3PiM21/9Ld6FzSKyL5c/BULoe/ONr9KlbYVOfG8+w=
++github.com/fatih/color v1.19.0/go.mod h1:zNk67I0ZUT1bEGsSGyCZYZNrHuTkJJB+r6Q9VuMi0LE=
++github.com/fsnotify/fsnotify v1.10.1 h1:b0/UzAf9yR5rhf3RPm9gf3ehBPpf0oZKIjtpKrx59Ho=
++github.com/fsnotify/fsnotify v1.10.1/go.mod h1:TLheqan6HD6GBK6PrDWyDPBaEV8LspOxvPSjC+bVfgo=
+ github.com/go-delve/delve v1.28.0 h1:1bJ5Weu6MSBKi58+OC0mC8s4qq7+nK9m08mPk55zrhs=
+ github.com/go-delve/delve v1.28.0/go.mod h1:d5I87uN7fGeNJiOXVgGQSaVFg4ElbW974UpeVstwvBk=
+ github.com/go-delve/liner v1.2.3-0.20231231155935-4726ab1d7f62 h1:IGtvsNyIuRjl04XAOFGACozgUD7A82UffYxZt4DWbvA=
+@@ -58,8 +56,6 @@ github.com/mdlayher/socket v0.5.1 h1:VZaqt6RkGkt2OE9l3GcC6nZkqD3xKeQLyfleW/uBcos
+ github.com/mdlayher/socket v0.5.1/go.mod h1:TjPLHI1UgwEv5J1B5q0zTZq12A/6H7nKmtTanQE37IQ=
+ github.com/pelletier/go-toml v1.9.5 h1:4yBQzkHv+7BHq2PQUZF3Mx0IYxG7LsP222s7Agd3ve8=
+ github.com/pelletier/go-toml v1.9.5/go.mod h1:u1nR/EPcESfeI/szUZKdtJ0xRNbUoANCkoOuaOx1Y+c=
+-github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2 h1:Jamvg5psRIccs7FGNTlIRMkT8wgtp5eCXdBlqhYGL6U=
+-github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2/go.mod h1:iKH77koFhYxTK1pcRnkKkqfTogsbg7gZNVY4sRDYZ/4=
+ github.com/rogpeppe/go-internal v1.15.0 h1:D0RCU5rMAp+SpgkiNdrjfJ+LX4J1M32V2NeCY7EJ6hc=
+ github.com/rogpeppe/go-internal v1.15.0/go.mod h1:DrUVZyrJU+txYW5/1kwtXQSMFio52ZOxX7yM1VHvnxs=
+ github.com/russross/blackfriday/v2 v2.1.0 h1:JIOH55/0cWyOuilr9/qlrm0BSXldqnqwMsf35Ld67mk=
+@@ -69,14 +65,15 @@ github.com/spf13/cobra v1.10.2/go.mod h1:7C1pvHqHw5A4vrJfjNwvOdzYu0Gml16OCs2GRiT
+ github.com/spf13/pflag v1.0.9/go.mod h1:McXfInJRrz4CZXVZOBLb0bTZqETkiAhM9Iw0y3An2Bg=
+ github.com/spf13/pflag v1.0.10 h1:4EBh2KAYBwaONj6b2Ye1GiHfwjqyROoF4RwYO+vPwFk=
+ github.com/spf13/pflag v1.0.10/go.mod h1:McXfInJRrz4CZXVZOBLb0bTZqETkiAhM9Iw0y3An2Bg=
+-github.com/stretchr/testify v1.11.1 h1:7s2iGBzp5EwR7/aIZr8ao5+dra3wiQyKjjFuvgVKu7U=
+-github.com/stretchr/testify v1.11.1/go.mod h1:wZwfW3scLgRK+23gO65QZefKpKQRnfz6sD981Nm4B6U=
++github.com/stretchr/testify v1.12.1 h1:EuwCh5fleGS7H32xRwO3wRGT7DxrDhLAT6FF8MpWDWE=
++github.com/stretchr/testify v1.12.1/go.mod h1:MDEgiDPPsNp5cuIrHPPCyornHKgEVbtFUmoNlxoYthg=
+ github.com/xyproto/randomstring v1.0.5 h1:YtlWPoRdgMu3NZtP45drfy1GKoojuR7hmRcnhZqKjWU=
+ github.com/xyproto/randomstring v1.0.5/go.mod h1:rgmS5DeNXLivK7YprL0pY+lTuhNQW3iGxZ18UQApw/E=
+ go.starlark.net v0.0.0-20260210143700-b62fd896b91b h1:mDO9/2PuBcapqFbhiCmFcEQZvlQnk3ILEZR+a8NL1z4=
+ go.starlark.net v0.0.0-20260210143700-b62fd896b91b/go.mod h1:YKMCv9b1WrfWmeqdV5MAuEHWsu5iC+fe6kYl2sQjdI8=
+-go.yaml.in/yaml/v3 v3.0.4 h1:tfq32ie2Jv2UxXFdLJdh3jXuOzWiL1fo0bu/FbuKpbc=
+ go.yaml.in/yaml/v3 v3.0.4/go.mod h1:DhzuOOF2ATzADvBadXxruRBLzYTpT36CKvD
 ```
 
 ---
 
-### Incident Patch 2: `f60f9ca4` (2026-12-30)
-**Commit Message**: build(deps): update dependency js-yaml to v5.6.2 (#14291)
+### Incident Patch 3: `ffc8a5ca` (2026-12-30)
+**Commit Message**: build(deps): update dependency minimatch to v11.0.31 (#14297)
 
 > [!IMPORTANT]
 Mend-hosted Renovate will be moving to a proxy for Maven Central in
@@ -3071,129 +3172,13 @@ This PR contains the following updates:
 [Age](https://docs.renovatebot.com/merge-confidence/) |
 [Confidence](https://docs.renovatebot.com/merge-confidence/) |
 |---|---|---|---|
-| [js-yaml](https://redirect.github.com/nodeca/js-yaml) | [`5.6.1` →
-`5.6.2`](https://renovatebot.com/diffs/npm/js-yaml/5.6.1/5.6.2) |
-![age](https://developer.mend.io/api/mc/badges/age/npm/js-yaml/5.6.2?slim=true)
+| [minimatch](https://redirect.github.com/isaacs/minimatch) | [`11.0.30`
+→
+`11.0.31`](https://renovatebot.com/diffs/npm/minimatch/11.0.30/11.0.31)
 |
-![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/js-yaml/5.6.1/5.6.2?slim=true)
+![age](https://developer.mend.io/api/mc/badges/age/npm/minimatch/11.0.31?slim=true)
 |
-
----
-
-### Release Notes
-
-<details>
-<summary>nodeca/js-yaml (js-yaml)</summary>
-
-###
-[`v5.6.2`](https://redirect.github.com/nodeca/js-yaml/blob/HEAD/CHANGELOG.md#562---2026-12-28)
-
-[Compare
-Source](https://redirect.github.com/nodeca/js-yaml/compare/5.6.1...5.6.2)
-
-##### Changed
-
-- Speed up parsing on V8,
-[#&#8203;821](https://redirect
-
-**File**: `web/pnpm-lock.yaml` (modified, +7/-7)
-```diff
-@@ -9,7 +9,7 @@ overrides:
-   brace-expansion: 5.1.6
-   fast-uri: 4.2.4
-   glob: 15.0.19
--  js-yaml: 5.6.1
-+  js-yaml: 5.6.2
-   minimatch: 11.0.30
-   parse5: 8.1.1
-   picomatch: 4.0.7
-@@ -2817,8 +2817,8 @@ packages:
-   js-tokens@4.0.0:
-     resolution: {integrity: sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==}
- 
--  js-yaml@5.6.1:
--    resolution: {integrity: sha512-4JvNA7WykflevZVCbqF7eXF6rlAf6MJnjaHtglP4ZL5IILblKtqDvlrQPoGZ9UayRXn+C8SRMCMj7YV7YJlPrw==}
-+  js-yaml@5.6.2:
-+    resolution: {integrity: sha512-sdRI1lX9CcF2TGbGBgpzy7A4+IBwOKVtasPmXuU/L/vrW2IJABgSUpsZu0+N1OoSSsIgarWLaFCR7VvqQv2/5w==}
-     hasBin: true
- 
-   jsdom@27.4.0:
-@@ -4655,7 +4655,7 @@ snapshots:
-       camelcase: 5.3.1
-       find-up: 4.1.0
-       get-package-type: 0.1.0
--      js-yaml: 5.6.1
-+      js-yaml: 5.6.2
-       resolve-from: 5.0.0
- 
-   '@istanbuljs/schema@0.1.6': {}
-@@ -5746,7 +5746,7 @@ snapshots:
-   cosmiconfig@8.3.6(@typescript/typescript6@6.0.2):
-     dependencies:
-       import-fresh: 3.3.1
--      js-yaml: 5.6.1
-+      js-yaml: 5.6.2
-       parse-json: 5.2.0
-       path-type: 4.0.0
-     optionalDependencies:
-@@ -5756,7 +5756,7 @@ snapshots:
-     dependencies:
-       env-paths: 2.2.1
-       import-fresh: 3.3.1
--      js-yaml: 5.6.1
-+      js-yaml: 5.6.2
-       parse-json: 5.2.0
-     optionalDependencies:
-       typescript: '@typescript/typescript6@6.0.2'
-@@ -6767,7 +6767,7 @@ snapshots:
- 
-   js-tokens@4.0.0: {}
- 
--  js-yaml@5.6.1:
-+  js-yaml@5.6.2:
-     dependencies:
-       argparse: 3.0.5
- 
-```
-
-**File**: `web/pnpm-workspace.yaml` (modified, +1/-1)
-```diff
-@@ -6,7 +6,7 @@ overrides:
-   brace-expansion: 5.1.6
-   fast-uri: 4.2.4
-   glob: 15.0.19
--  js-yaml: 5.6.1
-+  js-yaml: 5.6.2
-   minimatch: 11.0.30
-   parse5: 8.1.1
-   picomatch: 4.0.7
-```
-
----
-
-### Incident Patch 3: `c8a986cb` (2026-12-30)
-**Commit Message**: build(deps): update dependency glob to v15.0.19 (#14290)
-
-> [!IMPORTANT]
-Mend-hosted Renovate will be moving to a proxy for Maven Central in
-early 2027.
->
->Learn more [about why we're making the change, and the dates we're
-currently targeting in the announcement
-thread](https://redirect.github.com/renovatebot/renovate/discussions/48599).
-<hr>
-
-This PR contains the following updates:
-
-| Package | Change |
-[Age](https://docs.renovatebot.com/merge-confidence/) |
-[Confidence](https://docs.renovatebot.com/merge-confidence/) |
-|---|---|---|---|
-| [glob](https://redirect.github.com/isaacs/node-glob) | [`15.0.17` →
-`15.0.19`](https://renovatebot.com/diffs/npm/glob/15.0.17/15.0.19) |
-![age](https://developer.mend.io/api/mc/badges/age/npm/glob/15.0.19?slim=true)
-|
-![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/glob/15.0.17/15.0.19?slim=true)
+![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/minimatch/11.0.30/11.0.31?slim=true)
 |
 
 ---
@@ -3201,208 +3186,275 @@ This PR contains the following updates:
 ### Release Notes
 
 <details>
-<summary>isaacs/node-glob (glob)</summary>
+<summary>isaacs/minimatch (minimatch)</summary>
 
 ###
-[`v15.0.19`](https://redirect.github.com/isaacs/node-glob/releases/tag/v15.0.19)
+[`v11.0.31`](https://redirect.github.com/isaacs/minimatch/compare/v11.0.30...v11.0.31)
 
 [Compare
-Source](https://redirect.github.com/isaacs/node-glob/compare/v15.0.18...v15.0.19)
+Source](https://redirect.github.com/isaacs/minimatch/compare/v11.0.30...v11.0.31)
 
-- update minimatch
-([`0066e29`](https://redirect.github.com/isaacs/node-glo
+</details>
 
-**File**: `docs/pnpm-lock.yaml` (modified, +9/-9)
+---
+
+### Configuration
+
+📅 
+
+**File**: `docs/pnpm-lock.yaml` (modified, +7/-7)
 ```diff
-@@ -184,7 +184,7 @@ settings:
- overrides:
-   adm-zip: 0.7.2
+@@ -186,7 +186,7 @@ overrides:
    brace-expansion: 5.1.6
--  glob: 15.0.17
-+  glob: 15.0.19
+   glob: 15.0.20
    katex: 0.19.4
-   minimatch: 11.0.30
+-  minimatch: 11.0.30
++  minimatch: 11.0.31
    picomatch: 4.0.7
-@@ -1588,8 +1588,8 @@ packages:
-     resolution: {integrity: sha512-XxwI8EOhVQgWp6iDL+3b0r86f4d6AX6zSU55HfB4ydCEuXLXc5FcYeOu+nnGftS4TEju/11rt4KJPTMgbfmv4A==}
-     engines: {node: '>=10.13.0'}
+   postcss-selector-parser: 7.2.1
+   semver: 7.8.6
+@@ -1920,8 +1920,8 @@ packages:
+     resolution: {integrity: sha512-PXwfBhYu0hBCPw8Dn0E+WDYb7af3dSLVWKi3HGv84IdF4TyFoC0ysxFd0Goxw7nSv4T/PzEJQxsYsEiFCKo2BA==}
+     engines: {node: '>=8.6'}
  
--  glob@15.0.17:
--    resolution: {integrity: sha512-ZClFXPgIQl/n2mIs2fLmWdbzqW73zXTxz3woo0+UkRHC+eN3HqP/y52rWgDtjjXdTJr/lG8gbExvZBAQKWvLHw==}
-+  glob@15.0.19:
-+    resolution: {integrity: sha512-klfcn3NaIa3/5dgz/1N6tNPZM9MmJEM0i/zTgX1LELogMMDRN8vbWdeuJ8Z6kg2wrQHZ93nTOwvkTqciLPfuPw==}
+-  minimatch@11.0.30:
+-    resolution: {integrity: sha512-7jF/p7FDA/FuNluiP75H1ZBHTpJLQNAVOv4GLorK2Dua+jONERuMawbEJ3Za5UHmK4RxIe4Nth/44zpMQDD+uw==}
++  minimatch@11.0.31:
++    resolution: {integrity: sha512-0VVQGntbs5RFfnaw6ANgBB/l2Vxwxah4TK+yhXnTkpSpnQiBksd+msHqiZj3qhn3iTwZpFWTXZPfnOQCMTtcfA==}
      engines: {node: 20 || >=22}
  
-   good-listener@1.2.2:
-@@ -1975,8 +1975,8 @@ packages:
-     resolution: {integrity: sha512-ojmeN0qd+y0jszEtoY48r0Peq5dwMEkIlCOu6Q5f41lfkswXuKtYrhgoTpLnyIcHm24Uhqx+5Tqm2InSwLhE6Q==}
-     engines: {node: '>=8'}
- 
--  path-scurry@4.1.6:
--    resolution: {integrity: sha512-s/ShmLvkGuw2IJ86bTLN+/CdttmMGWtmRjpgeaWCgisossA+iAxvIGuwaQvmTjNap7GXDgoN6Dan+X9G7z8I1g==}
-+  path-scurry@4.1.8:
-+    resolution: {integrity: sha512-Mv6fY5Eyc8PaF4BzBYbAWaTzpcF8nEzFF9O6hRVuiPI7TdJg5HYVtqgkilP8HbGAHpfHzI5jtlaB8GDKFMAr3Q==}
-     engines: {node: 20 || >=22}
- 
-   picocolors@1.1.1:
-@@ -2482,7 +2482,7 @@ snapshots:
-       chokidar: 5.0.0
-       commander: 14.0.3
-       convert-source-map: 2.0.0
--      glob: 15.0.17
-+      glob: 15.0.19
-       slash: 5.1.0
- 
-   '@babel/code-frame@8.0.6':
-@@ -3815,10 +3815,10 @@ snapshots:
+   ms@2.1.3:
+@@ -3200,7 +3200,7 @@ snapshots:
      dependencies:
+       '@eslint/object-schema': 3.0.5
+       debug: 4.4.3(supports-color@8.1.1)
+-      minimatch: 11.0.30
++      minimatch: 11.0.31
+     transitivePeerDependencies:
+       - supports-color
+ 
+@@ -3709,7 +3709,7 @@ snapshots:
+       imurmurhash: 0.1.4
        is-glob: 4.0.3
+       json-stable-stringify-without-jsonify: 1.0.1
+-      minimatch: 11.0.30
++      minimatch: 11.0.31
+       natural-compare: 1.4.0
+       optionator: 0.9.4
+     transitivePeerDependencies:
+@@ -3817,7 +3817,7 @@ snapshots:
  
--  glob@15.0.17:
-+  glob@15.0.19:
+   glob@15.0.20:
      dependencies:
-       minimatch: 11.0.30
--      path-scurry: 4.1.6
-+      path-scurry: 4.1.8
+-      minimatch: 11.0.30
++      minimatch: 11.0.31
+       path-scurry: 4.1.8
  
    good-listener@1.2.2:
+@@ -4307,7 +4307,7 @@ snapshots:
+       braces: 3.0.3
+       picomatch: 4.0.7
+ 
+-  minimatch@11.0.30:
++  minimatch@11.0.31:
      dependencies:
-@@ -4351,7 +4351,7 @@ snapshots:
- 
-   path-key@3.1.1: {}
- 
--  path-scurry@4.1.6: {}
-+  path-scurry@4.1.8: {}
- 
-   picocolors@1.1.1: {}
- 
+       '@isaacs/nonrecursive-glob-match': 1.1.14
+       brace-expansion: 5.1.6
 ```
 
 **File**: `docs/pnpm-workspace.yaml` (modified, +1/-1)
 ```diff
-@@ -6,7 +6,7 @@ nodeLinker: hoisted
- overrides:
-   adm-zip: 0.7.2
+@@ -8,7 +8,7 @@ overrides:
    brace-expansion: 5.1.6
--  glob: 15.0.17
-+  glob: 15.0.19
+   glob: 15.0.20
    katex: 0.19.4
-   minimatch: 11.0.30
+-  minimatch: 11.0.30
++  minimatch: 11.0.31
    picomatch: 4.0.7
+   postcss-selector-parser: 7.2.1
+   semver: 7.8.6
 ```
 
-**File**: `internal/templates/src/pnpm-lock.yaml` (modified, +1/-1)
+**File**: `internal/templates/src/pnpm-lock.yaml` (modified, +7/-7)
 ```diff
-@@ -10,7 +10,7 @@ overrides:
-   brace-expansion: 5.1.6
+@@ -11,7 +11,7 @@ overrides:
    domutils: 4.1.2
    fast-uri: 4.2.4
--  glob: 15.0.17
-+  glob: 15.0.19
-   minimatch: 11.0.30
+   glob: 15.0.20
+-  minimatch: 11.0.30
++  minimatch: 11.0.31
    next: 16.5.3
    postcss: 8.5.35
+   source-map-js: 1.3.0
+@@ -1684,8 +1684,8 @@ packages:
+     resolution: {integrity: sha512-VP79XUPxV2CigYP3jWwAUFSku2aKqBH7uTAapFWCBqutsbmDo96KY5o8uh6U+/YSIn5OxJnXp73beVkpqMIGhA==}
+     engines: {node: '>=18'}
+ 
+-  minimatch@11.0.30:
+-    resolution: {integrity: sha512-7jF/p7FDA/FuNluiP75H1ZBHTpJLQNAVOv4GLorK2Dua+jONERuMawbEJ3Za5UHmK4RxIe4Nth/44zpMQDD+uw==}
++  minimatch@11.0.31:
++    resolution: {integrity: sha512-0VVQGntbs5RFfnaw6ANgBB/l2Vxwxah4TK+yhXnTkpSpnQiBksd+msHqiZj3qhn3iTwZpFWTXZPfnOQCMTtcfA==}
+     engines: {node: 20 || >=22}
+ 
+   minimist@1.2.8:
+@@ -2396,7 +2396,7 @@ snapshots:
+     dependencies:
+       '@eslint/object-schema': 3.0.5
+       debug: 4.4.3
+-      minimatch: 11.0.30
++      minimatch: 11.0.31
+     transitivePeerDependencies:
+       - supports-color
+ 
+@@ -2834,7 +2834,7 @@ snapshots:
+       '@typescript-eslint/types': 8.79.0
+       '@typescript-eslint/visitor-keys': 8.79.0
+       debug: 4.4.3
+-      minimatch: 11.0.30
++      minimatch: 11.0.31
+       semver: 7.8.6
+       tinyglobby: 0.2.17
+       ts-api-utils: 2.5.0(@typescript/typescript6@6.0.2)
+@@ -3311,7 +3311,7 @@ snapshots:
+       imurmurhash: 0.1.4
+       is-glob: 4.0.3
+       json-stable-stringify-without-jsonify: 1.0.1
+-      minimatch: 11.0.30
++      minimatch: 11.0.31
+       natural-compare: 1.4.0
+       optionator: 0.9.4
+     optionalDependencies:
+@@ -3531,7 +3531,7 @@ snapshots:
+ 
+   mimic-function@5.0.1: {}
+ 
+-  minimatch@11.0.30:
++  minimatch@11.0.31:
+     dependencies:
+       '@isaacs/nonrecursive-glob-match': 1.1.14
+       brace-expansion: 5.1.6
 ```
 
 **File**: `internal/templates/src/pnpm-workspace.yaml` (modified, +1/-1)
 ```diff
-@@ -7,7 +7,7 @@ overrides:
-   brace-expansion: 5.1.6
+@@ -8,7 +8,7 @@ overrides:
    domutils: 4.1.2
    fast-uri: 4.2.4
--  glob: 15.0.17
-+  glob: 15.0.19
-   minimatch: 11.0.30
+   glob: 15.0.20
+-  minimatch: 11.0.30
++  minimatch: 11.0.31
    next: 16.5.3
    postcss: 8.5.35
+   source-map-js: 1.3.0
 ```
 
-**File**: `web/pnpm-lock.yaml` (modified, +9/-9)
+**File**: `web/pnpm-lock.yaml` (modified, +10/-10)
 ```diff
-@@ -8,7 +8,7 @@ overrides:
-   body-parser: 2.4.0
-   brace-expansion: 5.1.6
+@@ -10,7 +10,7 @@ overrides:
    fast-uri: 4.2.4
--  glob: 15.0.17
-+  glob: 15.0.19
-   js-yaml: 5.6.1
-   minimatch: 11.0.30
+   glob: 15.0.20
+   js-yaml: 5.6.2
+-  minimatch: 11.0.30
++  minimatch: 11.0.31
    parse5: 8.1.1
-@@ -2503,8 +2503,8 @@ packages:
-     resolution: {integrity: sha512-XxwI8EOhVQgWp6iDL+3b0r86f4d6AX6zSU55HfB4ydCEuXLXc5FcYeOu+nnGftS4TEju/11rt4KJPTMgbfmv4A==}
-     engines: {node: '>=10.13.0'}
+   picomatch: 4.0.7
+   qs: 6.17.2
+@@ -3081,8 +3081,8 @@ packages:
+     resolution: {integrity: sha512-I9jwMn07Sy/IwOj3zVkVik2JTvgpaykDZEigL6Rx6N9LbMywwUSMtxET+7lVoDLLd3O3IXwJwvuuns8UB/HeAg==}
+     engines: {node: '>=4'}
  
--  glob@15.0.17:
--    resolution: {integrity: sha512-ZClFXPgIQl/n2mIs2fLmWdbzqW73zXTxz3woo0+UkRHC+eN3HqP/y52rWgDtjjXdTJr/lG8gbExvZBAQKWvLHw==}
-+  glob@15.0.19:
-+    resolution: {integrity: sha512-klfcn3NaIa3/5dgz/1N6tNPZM9MmJEM0i/zTgX1LELogMMDRN8vbWdeuJ8Z6kg2wrQHZ93nTOwvkTqciLPfuPw==}
+-  minimatch@11.0.30:
+-    resolution: {integrity: sha512-7jF/p7FDA/FuNluiP75H1ZBHTpJLQNAVOv4GLorK2Dua+jONERuMawbEJ3Za5UHmK4RxIe4Nth/44zpMQDD+uw==}
++  minimatch@11.0.31:
++    resolution: {integrity: sha512-0VVQGntbs5RFfnaw6ANgBB/l2Vxwxah4TK+yhXnTkpSpnQiBksd+msHqiZj3qhn3iTwZpFWTXZPfnOQCMTtcfA==}
      engines: {node: 20 || >=22}
  
-   global-directory@5.0.0:
-@@ -3250,8 +3250,8 @@ packages:
-   path-parse@1.0.7:
-     resolution: {integrity: sha512-LDJzPVEEEPR+y48z93A0Ed0yXb8pAByGWo/k5YYdYgpY2/2EsOsksJrq7lOHxryrVOn1ejG6oAp8ahvOIQD8sw==}
- 
--  path-scurry@4.1.6:
--    resolution: {integrity: sha512-s/ShmLvkGuw2IJ86bTLN+/CdttmMGWtmRjpgeaWCgisossA+iAxvIGuwaQvmTjNap7GXDgoN6Dan+X9G7z8I1g==}
-+  path-scurry@4.1.8:
-+    resolution: {integrity: sha512-Mv6fY5Eyc8PaF4BzBYbAWaTzpcF8nEzFF9O6hRVuiPI7TdJg5HYVtqgkilP8HbGAHpfHzI5jtlaB8GDKFMAr3Q==}
-     engines: {node: 20 || >=22}
- 
-   path-to-regexp@8.4.2:
-@@ -6456,10 +6456,10 @@ snapshots:
+   minimist@1.2.8:
+@@ -4469,7 +4469,7 @@ snapshots:
      dependencies:
+       '@eslint/object-schema': 3.0.5
+       debug: 4.4.3
+-      minimatch: 11.0.30
++      minimatch: 11.0.31
+     transitivePeerDependencies:
+       - supports-color
+ 
+@@ -5222,7 +5222,7 @@ snapshots:
+       '@typescript-eslint/types': 8.79.0
+       '@typescript-eslint/visitor-keys': 8.79.0
+       debug: 4.4.3
+-      minimatch: 11.0.30
++      minimatch: 11.0.31
+       semver: 7.8.6
+       tinyglobby: 0.2.17
+       ts-api-utils: 2.5.0(@typescript/typescript6@6.0.2)
+@@ -6063,7 +6063,7 @@ snapshots:
+       hasown: 2.0.4
+       is-core-module: 2.19.0
        is-glob: 4.0.3
+-      minimatch: 11.0.30
++      minimatch: 11.0.31
+       object.fromentries: 2.0.8
+       object.groupby: 1.0.3
+       object.values: 1.2.1
+@@ -6249,7 +6249,7 @@ snapshots:
+       imurmurhash: 0.1.4
+       is-glob: 4.0.3
+       json-stable-stringify-without-jsonify: 1.0.1
+-      minimatch: 11.0.30
++      minimatch: 11.0.31
+       natural-compare: 1.4.0
+       optionator: 0.9.4
+     optionalDependencies:
+@@ -6458,7 +6458,7 @@ snapshots:
  
--  glob@15.0.17:
-+  glob@15.0.19:
+   glob@15.0.20:
      dependencies:
-       minimatch: 11.0.30
--      path-scurry: 4.1.6
-+      path-scurry: 4.1.8
+-      minimatch: 11.0.30
++      minimatch: 11.0.31
+       path-scurry: 4.1.8
  
    global-directory@5.0.0:
+@@ -6995,7 +6995,7 @@ snapshots:
+ 
+   min-indent@1.0.1: {}
+ 
+-  minimatch@11.0.30:
++  minimatch@11.0.31:
      dependencies:
-@@ -7164,7 +7164,7 @@ snapshots:
- 
-   path-parse@1.0.7: {}
- 
--  path-scurry@4.1.6: {}
-+  path-scurry@4.1.8: {}
- 
-   path-to-regexp@8.4.2: {}
- 
-@@ -7554,7 +7554,7 @@ snapshots:
-   test-exclude@8.0.0:
+       '@isaacs/nonrecursive-glob-match': 1.1.14
+       brace-expansion: 5.1.6
+@@ -7555,7 +7555,7 @@ snapshots:
      dependencies:
        '@istanbuljs/schema': 0.1.6
--      glob: 15.0.17
-+      glob: 15.0.19
-       minimatch: 11.0.30
+       glob: 15.0.20
+-      minimatch: 11.0.30
++      minimatch: 11.0.31
  
    tinybench@6.2.5: {}
+ 
 ```
 
 **File**: `web/pnpm-workspace.yaml` (modified, +1/-1)
 ```diff
-@@ -5,7 +5,7 @@ overrides:
-   body-parser: 2.4.0
-   brace-expansion: 5.1.6
+@@ -7,7 +7,7 @@ overrides:
    fast-uri: 4.2.4
--  glob: 15.0.17
-+  glob: 15.0.19
-   js-yaml: 5.6.1
-   minimatch: 11.0.30
+   glob: 15.0.20
+   js-yaml: 5.6.2
+-  minimatch: 11.0.30
++  minimatch: 11.0.31
    parse5: 8.1.1
+   picomatch: 4.0.7
+   qs: 6.17.2
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14293** (2026-12-30): build(deps): update typescript-eslint monorepo to v8.79.0 (@renovate[bot])
-- **PR #14292** (2026-12-30): build(deps): update dependency minimatch to v11.0.30 (@renovate[bot])
-- **PR #14291** (2026-12-30): build(deps): update dependency js-yaml to v5.6.2 (@renovate[bot])
-- **PR #14290** (2026-12-30): build(deps): update dependency glob to v15.0.19 (@renovate[bot])
-- **PR #14289** (2026-12-30): build(deps): update authelia/base:latest docker digest to aeb3013 (@renovate[bot])
-- **PR #14287** (2026-12-30): build(deps): update dependency adm-zip to v0.7.2 (@renovate[bot])
+- **PR #14300** (2026-12-30): build(deps): update module github.com/air-verse/air to v1.69.0 (@renovate[bot])
+- **PR #14299** (2026-12-30): build(deps): update mccutchen/go-httpbin docker tag to v2.27.0 (@renovate[bot])
+- **PR #14298** (2026-12-30): build(deps): update dependency @tabler/icons to v3.64.0 (@renovate[bot])
+- **PR #14297** (2026-12-30): build(deps): update dependency minimatch to v11.0.31 (@renovate[bot])
+- **PR #14296** (2026-12-30): build(deps): update dependency glob to v15.0.20 (@renovate[bot])
+- **PR #14295** (2026-12-30): build(deps): update authelia/base:latest docker digest to 3c6916d (@renovate[bot])
 
 ---
 
@@ -3422,39 +3474,31 @@ Source](https://redirect.github.com/isaacs/node-glob/compare/v15.0.18...v15.0.19
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): update dependency adm-zip to v0.7.2
+## X. build(deps): update mccutchen/go-httpbin docker tag to v2.27.0
 
 **RULE**:
-When implementing operations in `docs/pnpm-lock.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in authelia/authelia. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/suites/example/compose/httpbin/compose.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in authelia/authelia. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6a2ef4c2`: build(deps): update dependency adm-zip to v0.7.2. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b4ede7db`: build(deps): update mccutchen/go-httpbin docker tag to v2.27.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/pnpm-lock.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/suites/example/compose/httpbin/compose.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-  adm-zip: 0.7.2
-  adm-zip@0.7.2:
-    resolution: {integrity: sha512-CJF4QmAfkrlQOAiIspSQ7q7YKDJBRrWfl3Su+X2+icwjRR9s6n/3ImYIhKnFF8yUJM19SDEaTn0XXciQdN6bwQ==}
-  adm-zip@0.7.2:
-      adm-zip: 0.7.2
+    image: mccutchen/go-httpbin:2.27.0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-  adm-zip: 0.6.3
-  adm-zip@0.6.3:
-    resolution: {integrity: sha512-f3vcU7RXMwe4j+wyQuFDukdS7intYeaFXfvMf5SfnxjwCmCt3QafEGvrsQvOcyK9SWPyJGXlib4NzxMPKNa1Bg==}
-  adm-zip@0.6.3:
-      adm-zip: 0.6.3
+    image: mccutchen/go-httpbin:2.26.0
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6a2ef4c2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b4ede7db` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

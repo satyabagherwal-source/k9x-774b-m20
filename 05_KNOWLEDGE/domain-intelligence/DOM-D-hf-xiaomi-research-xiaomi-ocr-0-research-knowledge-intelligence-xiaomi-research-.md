@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/xiaomi-research/Xiaomi-OCR-0",
   "source_version": "hf-xiaomi-research-xiaomi-ocr-0",
   "license": "Open-Source",
-  "timestamp": "2026-12-22T19:08:02.990Z",
+  "timestamp": "2026-12-30T23:18:14.634Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-xiaomi-research-xiaomi-ocr-0",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [xiaomi-research/Xiaomi-OCR-0](https://huggingface.co/xiaomi-research/Xiaomi-OCR-0) (Revision: `hf-xiaomi-`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-22T19:08:02.990Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-30T23:18:14.634Z`  
 > **Learning ID**: `learn-huggingface-xiaomi-research-xiaomi-ocr-0`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-xiaomi-research-xiaomi-ocr-0-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/xiaomi-research/Xiaomi-OCR-0](https://huggingface.co/xiaomi-research/Xiaomi-OCR-0))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T19:08:01.147Z  
+> **Harvest Timestamp**: 2026-12-30T23:18:12.860Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 61946 downloads | 327 likes
+- **Stars / Engagement**: 35219 downloads | 323 likes
 
 ---
 

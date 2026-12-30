@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-30T23:04:17.054Z",
+  "last_updated": "2026-12-30T23:18:28.029Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -17646,14 +17646,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-xiaomi-research-xiaomi-ocr-0",
-      "content_hash": "b7b6d702b641c6006913fe864105b18af8c4218a0ddf13ee30b561822a4ccbec",
-      "verified_at": "2026-12-22T19:08:02.499Z",
+      "content_hash": "c4dca590d2b40e6d6a1e382788980ee274ecbf952aa350c895e18276428691c6",
+      "verified_at": "2026-12-30T23:18:14.123Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T19:08:02.499Z"
+      "last_updated": "2026-12-30T23:18:14.123Z"
     },
     "LiquidAI/d1-2B": {
       "repository": "LiquidAI/d1-2B",
@@ -23556,14 +23556,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-authelia-authelia",
-      "content_hash": "81a9c483001f8ef5296ab97a7acd5ee67c7e6e1dc380dd078d5a95233ff3f8ab",
-      "verified_at": "2026-12-30T14:15:47.736Z",
+      "content_hash": "9a228a716490402ff64d0ffae0e061cb8477979b1dbe567595e948254e11906a",
+      "verified_at": "2026-12-30T23:18:28.029Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T14:15:47.736Z"
+      "last_updated": "2026-12-30T23:18:28.029Z"
     },
     "ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF": {
       "repository": "ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",

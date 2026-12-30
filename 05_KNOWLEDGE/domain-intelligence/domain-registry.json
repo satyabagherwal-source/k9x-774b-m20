@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T23:04:31.583Z",
+  "last_updated": "2026-12-30T23:18:43.147Z",
   "total_records": 5066,
   "domains": {
     "A": {
@@ -23864,8 +23864,8 @@
       "title": "Research & Knowledge Intelligence: xiaomi-research/Xiaomi-OCR-0 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xiaomi-research-xiaomi-ocr-0-research-knowledge-intelligence-xiaomi-research-.md",
       "repository": "xiaomi-research/Xiaomi-OCR-0",
-      "content_hash": "8a9286767ab4f4c09522466f7cbcc9e2e090ffb36cf2b9a741ac691d3e486ba2",
-      "created_at": "2026-12-22T19:08:02.991Z"
+      "content_hash": "2469ce99616060d65ea236d8d9630cd434de093abe1b2780b948c1ccaedb671b",
+      "created_at": "2026-12-30T23:18:14.635Z"
     },
     "domain_intelligence-research-knowledge-intelligence-darrylmorley-whatcable-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-darrylmorley-whatcable-core-invariants",
@@ -23984,8 +23984,8 @@
       "title": "Research & Knowledge Intelligence: hf-xiaomi-research-xiaomi-ocr-0-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xiaomi-research-xiaomi-ocr-0-learnings-research-knowledge-intelligence-hf-xia.md",
       "repository": "hf-xiaomi-research-xiaomi-ocr-0-learnings",
-      "content_hash": "f555a791ae1ef28d7318c8da89b0b3c5b40a977827e0485ccf7005e2eac4e0d5",
-      "created_at": "2026-12-22T19:08:20.853Z"
+      "content_hash": "875eba02c622346ff4accc74555428aaae6d4fd175ad77798cac0b62afa418e6",
+      "created_at": "2026-12-30T23:18:33.286Z"
     },
     "DOM-D-F3C32546": {
       "record_id": "DOM-D-F3C32546",
@@ -26237,8 +26237,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "6fd3d310a10ffa75c1da5ac01fdfc1502f38d6dec326f8dd98e79bc23eaf2477",
-      "created_at": "2026-12-30T08:28:06.873Z"
+      "content_hash": "995e2619462145380b86700ee54340b8a8af73431643506cabf0cdec97e9e686",
+      "created_at": "2026-12-30T23:18:43.147Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -89210,8 +89210,8 @@
       "title": "Content & Information Intelligence: authelia/authelia Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-authelia-authelia-content-information-intelligence-authelia-authelia-core-invari.md",
       "repository": "authelia/authelia",
-      "content_hash": "c1ba027c0a7f913c8fea0e09caad900df5d1771ef4abd39234b76cdd9cb29f18",
-      "created_at": "2026-12-30T14:15:48.546Z"
+      "content_hash": "55077fd48cee46a8a686940af2dcda1f700662a9467aa6c74b70422abd07786e",
+      "created_at": "2026-12-30T23:18:28.940Z"
     },
     "domain_intelligence-content-information-intelligence-authelia-authelia-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-authelia-authelia-learnings-core-invariants",
@@ -89219,8 +89219,8 @@
       "title": "Content & Information Intelligence: authelia-authelia-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-authelia-authelia-learnings-content-information-intelligence-authelia-authelia-l.md",
       "repository": "authelia-authelia-learnings",
-      "content_hash": "ba63d53e9bf7115686081d79605cef6e50fff106e1a1869df133f4adb2135922",
-      "created_at": "2026-12-30T14:16:09.456Z"
+      "content_hash": "418b474d996adf3cf1ad7a802018c7011f4f643013196d3ffb592090caea58d4",
+      "created_at": "2026-12-30T23:18:40.270Z"
     },
     "domain_intelligence-design-intelligence-nomic-ai-nomic-embed-text-v1-5-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-nomic-ai-nomic-embed-text-v1-5-core-invariants",

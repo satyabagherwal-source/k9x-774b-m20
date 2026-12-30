@@ -22963,3 +22963,5 @@
 | `CYCLE-20261230-S1OR` | `2026-12-30T23:04:09.867Z` | `goodrain/rainbond` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16699` | Yes (`590620c2...`) |
 | `CYCLE-20261230-S56T` | `2026-12-30T23:04:14.405Z` | `kividbio/kividb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16700` | Yes (`6252cf3d...`) |
 | `CYCLE-20261230-S77W` | `2026-12-30T23:04:17.036Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16701` | Yes (`b2ee73c6...`) |
+| `CYCLE-20261230-A53R` | `2026-12-30T23:18:14.103Z` | `xiaomi-research/Xiaomi-OCR-0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xiaomi-research-xiaomi-ocr-0-learnings.md` | Yes (`c4dca590...`) |
+| `CYCLE-20261230-AFU4` | `2026-12-30T23:18:28.012Z` | `authelia/authelia` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16702` | Yes (`9a228a71...`) |
