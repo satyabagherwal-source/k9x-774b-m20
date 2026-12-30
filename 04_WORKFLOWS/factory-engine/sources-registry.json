@@ -87,8 +87,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-30T00:42:08.470Z",
-    "lastVerified": "2026-12-30T00:42:08.470Z",
+    "lastChecked": "2026-12-30T00:59:16.532Z",
+    "lastVerified": "2026-12-30T00:59:16.532Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -309,14 +309,14 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-29T23:59:33.876Z",
-    "lastVerified": "2026-12-29T23:59:33.876Z",
+    "lastChecked": "2026-12-30T00:59:09.186Z",
+    "lastVerified": "2026-12-30T00:59:09.186Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "fe323526c0eb36669e5252d11bffbc5972b21543626405b50723aeed103ae89d",
-    "promotedRulesCount": 0,
-    "recentFixesCount": 1,
+    "contentHash": "271e155274bf3e0babf1c07fe4946e5200d54a91484e482409bf20c7b06c7e09",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1508,9 +1508,9 @@
   "nexus-xyz-nexus-zkvm": {
     "name": "nexus-zkvm",
     "officialUrl": "https://github.com/nexus-xyz/nexus-zkvm",
-    "lastChecked": "2026-12-29T17:17:23.484Z",
+    "lastChecked": "2026-12-30T00:58:58.521Z",
     "revisionIdentifier": "f2ad1265",
-    "lastVerified": "2026-12-29T17:17:23.484Z"
+    "lastVerified": "2026-12-30T00:58:58.521Z"
   },
   "memvid-memvid": {
     "name": "memvid",
@@ -3219,9 +3219,9 @@
   "neuron-core-neuron-ai": {
     "name": "neuron-ai",
     "officialUrl": "https://github.com/neuron-core/neuron-ai",
-    "lastChecked": "2026-12-28T14:36:21.204Z",
+    "lastChecked": "2026-12-30T00:59:00.547Z",
     "revisionIdentifier": "0d6a0201",
-    "lastVerified": "2026-12-28T14:36:21.204Z"
+    "lastVerified": "2026-12-30T00:59:00.547Z"
   },
   "imsnif-bandwhich": {
     "name": "bandwhich",
@@ -4605,11 +4605,21 @@
     "lastVerified": "2026-12-27T05:20:41.027Z"
   },
   "pulumi-pulumi": {
-    "name": "pulumi",
+    "name": "pulumi/pulumi",
     "officialUrl": "https://github.com/pulumi/pulumi",
-    "lastChecked": "2026-12-28T18:32:04.900Z",
-    "revisionIdentifier": "e3d0a412",
-    "lastVerified": "2026-12-28T18:32:04.900Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-30T00:59:02.069Z",
+    "lastVerified": "2026-12-30T00:59:02.069Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-pulumi-pulumi",
+    "contentHash": "5229f3b288be37352487a431bb3b6f43875d82581a527a12c8928dcedaa39cdc",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 6,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "slatedb-slatedb": {
     "name": "slatedb/slatedb",
@@ -7753,14 +7763,14 @@
     "officialUrl": "https://github.com/codewhale-hq/Codewhale",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T00:55:50.229Z",
-    "lastVerified": "2026-12-28T00:55:50.229Z",
+    "lastChecked": "2026-12-30T00:58:53.383Z",
+    "lastVerified": "2026-12-30T00:58:53.383Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-codewhale-hq-codewhale",
-    "contentHash": "3032e38bc2931dce0de4bb430f501bf04e99d101c785d2134a9591e412bd1056",
+    "contentHash": "8069cf01298e7c9fff0ce75e99710ada1296e625f246e1a6e1ec0b7eed1145fd",
     "promotedRulesCount": 1,
-    "recentFixesCount": 10,
+    "recentFixesCount": 14,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -11681,6 +11691,30 @@
     "contentHash": "36829268471b5b77b20191da8c92dd43e4e2ec2c0145e9e562f0daa6a7d44268",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "syntax-tree-unist": {
+    "name": "unist",
+    "officialUrl": "https://github.com/syntax-tree/unist",
+    "lastChecked": "2026-12-30T00:58:50.483Z",
+    "revisionIdentifier": "8b10b611",
+    "lastVerified": "2026-12-30T00:58:50.483Z"
+  },
+  "gauthierpiarrette-highball": {
+    "name": "gauthierpiarrette/highball",
+    "officialUrl": "https://github.com/gauthierpiarrette/highball",
+    "sourceType": "github",
+    "technology": "Swift",
+    "lastChecked": "2026-12-30T00:58:58.483Z",
+    "lastVerified": "2026-12-30T00:58:58.483Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-gauthierpiarrette-highball",
+    "contentHash": "bd9cab92986e73a74aa2e2506d40abc6c882f91b25cc781c8ccf81108024990b",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 10,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

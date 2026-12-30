@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-28T00:56:02.006Z",
+  "timestamp": "2026-12-30T00:59:19.869Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-codewhale-hq-codewhale-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [codewhale-hq-codewhale-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-28T00:56:02.006Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-30T00:59:19.869Z`  
 > **Learning ID**: `LEARN-EVO-codewhale-hq-codewhale-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md`  
 > **Source**: github ([https://github.com/codewhale-hq/Codewhale](https://github.com/codewhale-hq/Codewhale))  
-> **Source Version**: `dfa55212`  
+> **Source Version**: `6b528cec`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-28T00:55:50.234Z  
+> **Timestamp**: 2026-12-30T00:58:53.638Z  
 > **Learning ID**: `learn-github-codewhale-hq-codewhale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/codewhale-hq/Codewhale](https://github.com/codewhale-hq/Codewhale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T00:55:50.229Z  
+> **Harvest Timestamp**: 2026-12-30T00:58:53.383Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Open-source agent for terminal, web, and desktop. Contributions always welcome!
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 41312 stars
+- **Stars / Engagement**: 41314 stars
 
 ---
 
@@ -1549,36 +1549,25 @@ pub(crate) fn ensure_safe_state_subdir(subdir: &str) -> Result<()> {
     Ok(())
 }
 
-/// Resolve a state subdirectory, preferring the CodeWhale root if
-/// it already exists, otherwise falling back to the legacy root.
+/// Resolve a state subdirectory under the canonical CodeWhale root.
 ///
-/// This is the read-path resolver: it returns the primary path when
-/// migration has occurred or on a fresh install, but keeps reading
-/// from the legacy path for users who haven't migrated yet.
+/// Startup migrates legacy `~/.deepseek` state into the primary root, so read
+/// paths never fall back to the legacy tree.
 pub fn resolve_state_dir(subdir: &str) -> Result<PathBuf> {
     ensure_safe_state_subdir(subdir)?;
-    let explicit_codewhale_home = codewhale_home_is_explicit();
-    let primary = codewhale_home()?.join(subdir);
-    if explicit_codewhale_home || primary.exists() {
-        return Ok(primary);
-    }
-    let legacy = legacy_deepseek_home()?.join(subdir);
-    if legacy.exists() {
-        return Ok(legacy);
-    }
-    // Neither exists — return primary for first-write creation.
-    Ok(primary)
+    Ok(codewhale_home()?.join(subdir))
 }
 
 /// Ensure a state subdirectory exists under the primary CodeWhale root,
 /// creating it if necessary. This is the write-path resolver.
 ///
-/// On the first creation of a real subdirectory (not the root sentinel `"."`),
-/// if a legacy `~/.deepseek/<subdir>` exists but the primary
+/// Normal startups migrate the whole legacy home once
+/// (`migrate_legacy_home_once`). Direct and headless callers that reach a
+/// subdirectory without that startup hook still get on-demand relocation: if a
+/// legacy `~/.deepseek/<subdir>` exists but the primary
 /// `~/.codewhale/<subdir>` does not, the legacy directory is relocated into
 /// the primary location so the user keeps their data and the legacy tree
-/// stops growing (#3240). After migration, [`resolve_state_dir`] finds the
-/// data in the primary location; the read resolver itself is unchanged.
+/// stops growing (#3240).
 pub fn ensure_state_dir(subdir: &str) -> Result<PathBuf> {
     let (dir, migration) = ensure_state_dir_with_migration(subdir)?;
     if let Some(migration) = migration {
@@ -1638,8 +1627,8 @@ pub fn ensure_state_dir_with_migration(subdir: &str) -> Result<(PathBuf, Option<
             LegacyStateMigration::NotNeeded => None,
             LegacyStateMigration::Migrated(migration) => Some(migration),
             // Creating an empty primary here would make it authoritative and
-            // hide the legacy data for good. Keep using the legacy directory
-            // (the read resolver does the same) and retry on the next call.
+            // hide the legacy data for good. Keep this write on the legacy
+            // directory and retry the migration on the next call.
             LegacyStateMigration::Failed { legacy } => return Ok((legacy, None)),
         }
     };
@@ -1661,19 +1650,38 @@ pub(crate) enum LegacyStateMigration {
 /// One-time relocation of a legacy `~/.deepseek/<subdir>` state directory into
 /// the primary `~/.codewhale/<subdir>` location (#3240). No-op once the primary
 /// exists, for the root sentinel `"."` (a whole-tree move is owned by the
-/// config-file migration), or when no legacy directory is present.
+/// startup migration in [`crate::legacy_migration`]), when the legacy entry is
+/// missing or linked, or when no legacy directory is present.
 pub(crate) fn migrate_legacy_state_dir(
     primary: &Path,
     subdir: &str,
 ) -> Result<LegacyStateMigration> {
-    if primary.exists() || subdir == "." || subdir.is_empty() {
+    if std::fs::symlink_metadata(primary).is_ok() || subdir == "." || subdir.is_empty() {
         return Ok(LegacyStateMigration::NotNeeded);
     }
     let legacy = match legacy_deepseek_home() {
         Ok(home) => home.join(subdir),
         Err(_) => return Ok(LegacyStateMigration::NotNeeded),
     };
-    if !legacy.exists() {
+    let legacy_metadata = match std::fs::symlink_metadata(&legacy) {
+        Ok(metadata) => metadata,
+        Err(err) if err.kind() == std::io::ErrorKind::NotFound => {
+            return Ok(LegacyStateMigration::NotNeeded);
+        }
+        Err(err) => {
+            return Err(err).with_context(|| format!("failed to inspect {}", legacy.display()));
+        }
+    };
+    let legacy_kind = legacy_metadata.file_type();
+    if legacy_kind.is_symlink() {
+        tracing::warn!(
+            target: "config::migration",
+            "Leaving linked legacy state directory {} for manual review",
+            legacy.display()
+        );
+        return Ok(LegacyStateMigration::NotNeeded);
+    }
+    if !legacy_kind.is_dir() {
         return Ok(LegacyStateMigration::NotNeeded);
     }
     // The primary's parent (the ~/.codewhale root) must exist for the rename.
@@ -1718,13 +1726,7 @@ pub(crate) fn migrate_legacy_state_dir(
                     );
                     return Ok(LegacyStateMigration::Migrated(StateMigration {
                         subdir: subdir.to_string(),
-                        legacy_path: legacy,
-                        primary_path: primary.to_path_buf(),
-                        kind: StateMigrationKind::Copied,
-                    }));
-                }
-                Err(copy_err) => {
-                    // A concurrent process may have completed t
+        
 ```
 
 ### Core Architecture Module: `crates/core/src/context_reference.rs`
@@ -1920,312 +1922,788 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `dfa55212` (2026-12-26)
-**Commit Message**: fix(release): qualify CoTaskMemFree from ole32.dll on Windows
+### Incident Patch 1: `365709b2` (2026-12-28)
+**Commit Message**: fix(release): run fold tests, repair rustdoc links and resolve CI lints
 
-Release-candidate run 52009490703 on 4f720f9bcb8 failed "Build windows-x64"
-and "Build windows-arm64" at the import check. ole32.dll!CoTaskMemFree was
-the only unqualified pair in codewhale, codew and codewhale-tui.
+No-behaviour-change: preserve the configured routes, log locations and Fleet permissions. Let Rust load the nested fold tests and check the block budget using real checkpoint shapes. Clarify Windows skill discovery and ACP home support.
 
-Source: #7684 moved the windows crates to 0.101, which links the function
-from ole32.dll. Earlier versions linked it from combase.dll, which stays
-qualified.
+CI 52233243797 failed Clippy and documentation. On macOS the newly enabled fold suite exposed one malformed checkpoint fixture. After correction all 7 fold cases, 24 subagent limit cases, 18 Fleet store cases and 140 config and runtime tests passed. Release documentation and web changelog checks passed. Windows 11 exec offered the fixture skill through a junction. ACP requires the physical home.
 
-- x64: Microsoft Learn documents the function in Ole32 from Windows 2000
-  Professional, below the unchanged 14393 floor.
-- ARM64: windows-arm64-export-probe.yml run 52015643462 on native Windows
-  ARM64 build 26200.10251 resolved 442/442 imports across all three
-  executables from the failed candidate.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `scripts/release/windows-import-floor.json` (modified, +41/-2)
+**File**: `CHANGELOG.md` (modified, +2/-1)
 ```diff
-@@ -6,7 +6,7 @@
-       "osArchitecture": "x64",
-       "qualification": {
-         "result": "PASS",
--        "kind": "reporter exact-OS export resolution plus 33 documented Microsoft named API minima",
-+        "kind": "reporter exact-OS export resolution plus 34 documented Microsoft named API minima",
-         "evidence": {
-           "issue": "https://github.com/codewhale-hq/Codewhale/issues/6953",
-           "binary": "https://github.com/codewhale-hq/Codewhale/releases/download/v0.10.1/codewhale-windows-x64.exe",
-@@ -16,7 +16,7 @@
-           "previous_sha256": "f7b35a1e928f67884637f36b01fc72854f50690130f191bac3bcf62ece3c1d84"
-         },
-         "runtimeAcceptance": "Final 0.10.2 release bytes on 14393 not run",
--        "qualifiedPairs": 489,
-+        "qualifiedPairs": 490,
-         "namedApiContracts": [
-           {
-             "dll": "advapi32.dll",
-@@ -215,6 +215,12 @@
-             "symbol": "RegQueryValueExW",
-             "minimumClient": "Windows 2000 Professional",
-             "source": "https://learn.microsoft.com/en-us/windows/win32/api/winreg/nf-winreg-regqueryvalueexw"
-+          },
-+          {
-+            "dll": "ole32.dll",
-+            "symbol": "CoTaskMemFree",
-+            "minimumClient": "Windows 2000 Professional",
-+            "source": "https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-cotaskmemfree"
-           }
-         ],
-         "namedApiContractEvidence": {
-@@ -296,6 +302,16 @@
-                 "advapi32.dll!RegQueryValueExW"
-               ],
-               "scope": "Two Advapi32 registry exports that gix-path 0.14 (gix 0.91, #7568) imports through winreg 0.56 to find Git for Windows and MSYS2 installer registrations; documented Microsoft API minima below the unchanged 14393 floor. The candidate failed only on these two pairs (454 imports). Not a native x64 export probe, 14393 startup or installer run."
-+            },
-+            {
-+              "candidateRun": "https://github.com/codewhale-hq/Codewhale/actions/runs/52009490703",
-+              "source": "4f720f9bcb8dd0b1cc7ad5bb37f67c721bf416d3",
-+              "binarySha256": "7c6101e2f453d797645fb83fb1965b53039edf3a7dad0ee092caeb0e644ed86b",
-+              "importReceiptSha256": "7a13935a1acf7e45b568206d52629032cae227d975f308056db0d7a27a1c9947",
-+              "pairs": [
-+                "ole32.dll!CoTaskMemFree"
-+              ],
-+              "scope": "windows 0.101 (#7684) links CoTaskMemFree from ole32.dll, where earlier versions used combase.dll; documented Microsoft API minimum below the unchanged 14393 floor. The candidate failed only on this pair (454 imports). Not a native x64 export probe, 14393 startup or installer run."
-             }
-           ]
-         }
-@@ -763,6 +779,9 @@
-           "NtWriteFile",
-           "RtlNtStatusToDosError"
-         ],
-+        "ole32.dll": [
-+          "CoTaskMemFree"
-+        ],
-         "oleaut32.dll": [
-           "SysFreeString",
-           "SysStringLen"
-@@ -1203,6 +1222,23 @@
-             "advapi32Sha256": "3ccbecd8cfa018de7d4e5adde0692388a1d04ee572a4e3ca2a608f34369e8317",
-             "resolved": 442,
-             "unresolved": 0
-+          },
-+          {
-+            "pairs": [
-+              "ole32.dll!CoTaskMemFree"
-+            ],
-+            "time": "2026-12-26T22:06:46.8972184Z",
-+            "osBuild": "26200.10251",
-+            "processArchitecture": "ARM64",
-+            "source": "4f720f9bcb8dd0b1cc7ad5bb37f67c721bf416d3",
-+            "buildRun": "https://github.com/codewhale-hq/Codewhale/actions/runs/52009490703",
-+            "probeRun": "https://github.com/codewhale-hq/Codewhale/actions/runs/52015643462",
-+            "binarySha256": "13528e0f7d890aee42aec9349af43e716c17c6800744ab7c51785b9e9c939304",
-+            "importReceiptSha256": "75b2887e239b456af1e67202d5b547e55f517b2de88656bdf573a5b88b19eb3f",
-+            "probeReceiptArtifactSha256": "13ebcce0091f191a0dae44faec7a92eb2d82ee2d57060228b2d1005edd9ae9a4",
-+            "ole32Sha256": "1dace9bbd5c978547237ad9d6e18aa27ea5143e514a5a7b82df221eded73b983",
-+            "resolved": 442,
-+            "unresolved": 0
-           }
-         ]
-       },
-@@ -1671,6 +1707,9 @@
-           "NtWriteFile",
-           "RtlNtStatusToDosError"
-         ],
-+        "ole32.dll": [
-+          "CoTaskMemFree"
-+        ],
-         "oleaut32.dll": [
-           "SysFreeString",
-           "SysStringLen"
+@@ -345,7 +345,7 @@ The conversation keeps its current permissions, including Full Access. If a tool
+ - Codewhale now runs one Git status check at a time for each repository and shares the result. On Windows, a slow repository could previously stack up hundreds of `git.exe` processes and saturate the CPU. A failed status check now reports its error instead of starting four more Git commands. Thanks [@SparkofSpike](https://github.com/SparkofSpike) ([#7809](https://github.com/codewhale-hq/Codewhale/issues/7809), [#7814](https://github.com/codewhale-hq/Codewhale/pull/7814)).
+ - After a restart, lifecycle hooks preserve the sequence and file identifier when the final record is complete but lacks a trailing newline. Thanks [@NieZhuZhu](https://github.com/NieZhuZhu) ([#7873](https://github.com/codewhale-hq/Codewhale/pull/7873)).
+ - When a background classifier request on a Responses or Gemini route hits the non-streaming time limit, it no longer replaces the retry status shown for the main conversation ([#6184](https://github.com/codewhale-hq/Codewhale/issues/6184)).
+-- On Windows, user skills stored under a relocated `~/.codewhale` directory junction are offered to the model again instead of being quietly limited to explicit `/skill` calls with a path warning ([#7818](https://github.com/codewhale-hq/Codewhale/issues/7818)).
++- On Windows, when `~/.codewhale` points to another directory through a junction, the terminal and `codewhale exec` once again offer eligible user skills to the model. Skills you set to manual use still require `/skill` ([#7818](https://github.com/codewhale-hq/Codewhale/issues/7818)).
+ - Closing a local session on macOS no longer reports “Socket is not connected” when the Runtime disconnects before receiving the closing handshake.
+ - `[search] third_party = "off"` in a managed configuration or a profile now turns third-party web search off in every session and sub-agent. Before, the value in your own `config.toml`, or leaving it unset there, took its place and searches were still sent.
+ - Adding a plugin marketplace is now refused when the saved marketplace list would exceed 1 MiB, instead of writing a list Codewhale could no longer read. Marketplaces already saved stay intact. Thanks [@NieZhuZhu](https://github.com/NieZhuZhu) ([#7885](https://github.com/codewhale-hq/Codewhale/pull/7885)).
+@@ -573,6 +573,7 @@ The conversation keeps its current permissions, including Full Access. If a tool
+ ### Known issues
+ 
+ - On Windows, browser sign-in with ChatGPT can still fail during identity verification (#7203). The reported Paseo approval behavior remains under investigation (#6992). Check the startup permission summary before starting work.
++- On Windows, `codewhale serve --acp` refuses a home directory that is itself a junction. Set `CODEWHALE_HOME` to the physical directory before starting the server. ACP sessions do not offer user skills to the model.
+ - Android support remains a [Termux preview](https://github.com/codewhale-hq/Codewhale/blob/main/docs/TERMUX.md). The full Termux workflow, Windows 10 version 1607, and native Windows ARM64 installation still need device checks (#7756).
+ - Windows Terminal clipboard and Chinese input, and recovery after an interrupted Windows installer run, have limited coverage in this release. Keep a copy of your configuration before upgrading.
+ - Provider checks used local test servers. A model in the catalog may still need a key, account access or a paid plan. Confirm access with your provider before starting a Fleet.
 ```
 
----
-
-### Incident Patch 2: `0d3dd6f3` (2026-12-26)
-**Commit Message**: Keep Git 2.56 from repacking the fetch test fixture too early
-
-Disable automatic maintenance during fixture setup and request the GC task explicitly for the comparison. Keep both real fetches and both pack count assertions. The Linux failure at 160706467489 reproduced locally on Git 2.56.1 with the original Engine test.
-
-The fixture now keeps three packs after a protected fetch and consolidates to one after a plain fetch on Git 2.56.1, 2.51.0 and Apple 2.50.1. Formatting, both changelogs, dated versions, five feature notes, the file budget, website docs and release body checks passed.
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `crates/app-server/src/runtime_api/tests/fleet_worker_expectation.rs` (modified, +1/-1)
 ```diff
-@@ -168,6 +168,7 @@ The conversation keeps its current permissions, including Full Access. If a tool
+@@ -8,7 +8,7 @@ fn a_changed_fleet_assignment_is_a_coded_conflict() {
+         };
+         let response = fleet_interrupt_error(action, "worker", err.into());
+         assert_eq!(response.status, StatusCode::CONFLICT);
+-        assert_eq!(response.code.as_deref(), Some("worker_assignment_changed"));
++        assert_eq!(response.code, Some("worker_assignment_changed"));
+     }
+ }
  
- ### Fixed
- 
-+- Contributors using Git 2.56 can run the fetch test without a false failure when Git packs objects during setup.
- - Windows contributors can build the Engine tests for session handoffs and cancelled background commands again.
- - On Apple silicon, the compiled extension host now uses a Bun patch that prevents macOS from rejecting some builds at startup.
- - On macOS, Git can fetch from an ordinary repository when Apple Git reports its built-in Keychain helper with an unknown scope. Repository-supplied helper overrides still face the same checks.
 ```
 
-**File**: `crates/engine/src/tools/git_history.rs` (modified, +3/-1)
+**File**: `crates/config/src/route/resolver.rs` (modified, +1/-1)
 ```diff
-@@ -1368,7 +1368,7 @@ mod tests {
-         assert!(!marker.exists());
+@@ -243,7 +243,7 @@ fn resolve_model_against_offerings(
      }
  
--    /// A due clean-up would run after the fetch and remove the loose object.
-+    /// A plain fetch runs the pending cleanup and consolidates the packs.
-     #[tokio::test]
-     async fn git_fetch_starts_no_maintenance() {
-         if !git_available() {
-@@ -1377,6 +1377,7 @@ mod tests {
-         let work = tempdir().expect("tempdir");
-         let root = work.path();
-         init_git_repo(root);
-+        run_git(root, &["config", "maintenance.auto", "false"]);
-         local_origin(root, "origin");
-         run_git(root, &["remote", "add", "origin", "origin"]);
-         for name in ["a", "b", "c"] {
-@@ -1391,6 +1392,7 @@ mod tests {
-             ("gc.autoDetach", "false"),
-             ("maintenance.auto", "true"),
-             ("maintenance.autoDetach", "false"),
-+            ("maintenance.gc.enabled", "true"),
-         ] {
-             run_git(root, &["config", key, value]);
-         }
+     let mut stripped = trimmed;
+-    for prefix in rules.strip_prefixes.iter().copied() {
++    for prefix in rules.strip_prefixes {
+         if stripped.len() >= prefix.len()
+             && stripped.as_bytes()[..prefix.len()].eq_ignore_ascii_case(prefix.as_bytes())
+         {
 ```
 
-**File**: `crates/tui/CHANGELOG.md` (modified, +1/-0)
+**File**: `crates/engine/src/compaction.rs` (modified, +0/-1)
 ```diff
-@@ -168,6 +168,7 @@ The conversation keeps its current permissions, including Full Access. If a tool
+@@ -20,7 +20,6 @@ use codewhale_models::{
+ use codewhale_runtime::logging;
  
- ### Fixed
- 
-+- Contributors using Git 2.56 can run the fetch test without a false failure when Git packs objects during setup.
- - Windows contributors can build the Engine tests for session handoffs and cancelled background commands again.
- - On Apple silicon, the compiled extension host now uses a Bun patch that prevents macOS from rejecting some builds at startup.
- - On macOS, Git can fetch from an ordinary repository when Apple Git reports its built-in Keychain helper with an unknown scope. Repository-supplied helper overrides still face the same checks.
+ mod checkpoint;
+-#[path = "compaction/fold.rs"]
+ pub mod fold;
+ #[path = "compaction/last_round.rs"]
+ mod last_round;
+```
+
+**File**: `crates/engine/src/compaction/fold/tests.rs` (modified, +10/-12)
+```diff
+@@ -134,16 +134,14 @@ fn fold_trigger_requires_percent_and_growth_gate() {
+ #[test]
+ fn fold_budget_exceeded_is_detected_before_summarizing() {
+     let mut config = fold_config();
+-    config.fold.summary_block_budget = 2;
+-    let mut history = vec![
+-        compaction_checkpoint_message(&SystemPrompt::Text(
+-            "prior block 1 <!-- codewhale.fold-block: id=aaa, tier=1 -->".into(),
+-        )),
+-        compaction_checkpoint_message(&SystemPrompt::Text(
+-            "prior block 2 <!-- codewhale.fold-block: id=bbb, tier=1 -->".into(),
+-        )),
+-    ];
++    let mut history = vec![block("aaa", "prior block 1"), block("bbb", "prior block 2")];
+     history.extend(long_session(40));
++    config.fold.summary_block_budget = 3;
++    assert!(matches!(
++        fold_plan(&history, &config),
++        FoldPlanResult::Plan(plan) if plan.blocks.len() == 2
++    ));
++    config.fold.summary_block_budget = 2;
+     assert!(matches!(
+         fold_plan(&history, &config),
+         FoldPlanResult::BudgetExceeded
+@@ -282,18 +280,18 @@ fn fold_validation_enforces_prefix_pinned_text_and_single_checkpoint() {
+             .contains("pinned /anchor text was dropped"),
+         "{error}"
+     );
++    let stable_prefix = std::slice::from_ref(&first);
+     let mut changed = replacement.clone();
+     changed[0] = block("bbb", "rewritten earlier block");
+-    let error =
+-        validate_fold_history(&history, &changed, &[first.clone()], None, 20_000).unwrap_err();
++    let error = validate_fold_history(&history, &changed, stable_prefix, None, 20_000).unwrap_err();
+     assert!(
+         error.to_string().contains("earlier summary blocks changed"),
+         "{error}"
+     );
+     let mut duplicated = replacement.clone();
+     duplicated.push(first.clone());
+     let error =
+-        validate_fold_history(&history, &duplicated, &[first.clone()], None, 20_000).unwrap_err();
++        validate_fold_history(&history, &duplicated, stable_prefix, None, 20_000).unwrap_err();
+     assert!(
+         error
+             .to_string()
+```
+
+**File**: `crates/engine/src/core/engine/tool_catalog.rs` (modified, +1/-1)
+```diff
+@@ -1243,7 +1243,7 @@ pub fn measure_deferred_tools(
+     };
+     let baseline_tools = active_tools_for_request(catalog, &eager, strict_tool_mode);
+     let baseline_digest = codewhale_runtime::hashing::sha256_hex(
+-        &serde_json::to_vec(&baseline_tools).unwrap_or_default(),
++        serde_json::to_vec(&baseline_tools).unwrap_or_default(),
+     );
+     let baseline_key = format!(
+         "{:p}\0{}\0{}\0{}\0{}\0{}\0{}\0{}",
+```
+
+**File**: `crates/engine/src/core/engine/turn_loop/preparation.rs` (modified, +3/-5)
+```diff
+@@ -287,14 +287,12 @@ impl Engine {
+         // the honest budget — could never satisfy it (#6374). A request
+         // the estimate still undercounts is rejected by the provider and
+         // takes the bounded context-length recovery below.
+-        let rendered_input = usize::try_from(turn.calibrated_input_tokens(
+-            crate::compaction::estimate_request_input_tokens(
++        let rendered_input =
++            turn.calibrated_input_tokens(crate::compaction::estimate_request_input_tokens(
+                 &self.session.messages,
+                 self.session.system_prompt.as_ref(),
+                 active_tools.as_deref(),
+-            ),
+-        ))
+-        .unwrap_or(usize::MAX);
++            ));
+         let estimated_input = turn
+             .live_input_tokens_for_compaction(
+                 &self.session.messages,
+```
+
+**File**: `crates/engine/src/fleet/store.rs` (modified, +1/-1)
+```diff
+@@ -972,7 +972,7 @@ fn save_fleet_body(
+         // other non-empty file at this slug (a legacy roster or exact fleet,
+         // a Fleet from a newer build, a Fleet mid-edit that no longer parses)
+         // is left unchanged.
+-        let text = read_store_file(&path).map_err(|e| FleetStoreError::Io {
++        let text = read_store_file(path).map_err(|e| FleetStoreError::Io {
+             path: path.display().to_string(),
+             message: e.to_string(),
+         })?;
 ```
 
 ---
 
-### Incident Patch 3: `f1b4e2f3` (2026-12-26)
-**Commit Message**: Repair Windows test builds for shell cancellation and session handoffs
+### Incident Patch 2: `e4b44c8c` (2026-12-28)
+**Commit Message**: test(tui): keep picker and diagnostics fixtures within their stack limits
 
-Share the background-shell fixture so the killed reader starts with the activity counter added by #7987. Keep the prompt helpers inside the Unix link test. Windows CI 51966717884 reported both failures while archiving the test binaries.
+No-behaviour-change: Normalize Windows relay paths in the diagnostics fixtures. Allocate the test app and task manager startup separately so the picker still exercises a 2 MiB thread. Allow 45 minutes for the existing mobile smoke job after a cold build ran into the 30-minute deadline.
 
-Formatting, changelog sync and compilation, the dated version check, all five feature receipts, the file budget, website release docs and release body tests passed locally. Native Windows verification follows in CI.
+Refresh 19 feature summaries and describe the web search host switch in both tool guides. Native Windows passed 101 diagnostics and runtime tests. Linux passed 102 on both the default and project stacks. Website tests passed all 1,622 cases.
 
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `.github/workflows/ci.yml` (modified, +1/-1)
 ```diff
-@@ -168,6 +168,7 @@ The conversation keeps its current permissions, including Full Access. If a tool
- 
- ### Fixed
- 
-+- Windows contributors can build the Engine tests for session handoffs and cancelled background commands again.
- - On Apple silicon, the compiled extension host now uses a Bun patch that prevents macOS from rejecting some builds at startup.
- - On macOS, Git can fetch from an ordinary repository when Apple Git reports its built-in Keychain helper with an unknown scope. Repository-supplied helper overrides still face the same checks.
- - Returning from an external agent restores your Codewhale conversation on screen. If there is earlier context to send, the terminal tells you before your next message.
+@@ -1165,7 +1165,7 @@ jobs:
+     name: Mobile runtime smoke
+     needs: changes
+     if: needs.changes.outputs.scoped != 'true'
+-    timeout-minutes: 30
++    timeout-minutes: 45
+     runs-on: ubuntu-24.04
+     steps:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 ```
 
-**File**: `crates/engine/src/prompts/handoff_tests.rs` (modified, +2/-1)
+**File**: `crates/tui/src/commands/debug_diagnostics_test_support.rs` (modified, +21/-17)
 ```diff
-@@ -1,4 +1,4 @@
--use super::{load_handoff_block, system_prompt_flat_text, system_prompt_for_mode_with_context};
-+use super::load_handoff_block;
- use tempfile::tempdir;
+@@ -33,7 +33,7 @@ pub(crate) use crate::test_support::SealedHome;
+ /// Do not hold either test-state mutex while constructing `App`: its settings
+ /// loader takes that mutex internally and the lock is not reentrant.
+ pub(crate) struct DiagnosticsHarness {
+-    pub(crate) app: App,
++    pub(crate) app: Box<App>,
+     pub(crate) workspace: PathBuf,
+     pub(crate) skills: PathBuf,
+     _temp: TempDir,
+@@ -57,7 +57,7 @@ impl DiagnosticsHarness {
+             use_memory: false,
+             ..crate::tui::test_support::test_tui_options(temp.path())
+         };
+-        let mut app = crate::tui::test_support::test_app_with_options(options);
++        let mut app = Box::new(crate::tui::test_support::test_app_with_options(options));
+         app.api_provider = ProviderKind::Deepseek;
  
- #[test]
-@@ -17,6 +17,7 @@ fn a_regular_relay_file_loads_from_either_path() {
- #[cfg(unix)]
- #[test]
- fn relay_files_are_not_read_through_links() {
-+    use super::{system_prompt_flat_text, system_prompt_for_mode_with_context};
-     use std::os::unix::fs::symlink;
-     for directory in [".codewhale", ".deepseek"] {
-         for linked_directory in [false, true] {
+         Self {
+@@ -200,12 +200,14 @@ pub(crate) fn normalize_harness_paths(
+     }
+     let workspace = workspace.display().to_string();
+     let mut normalized = raw.to_string();
+-    // Path::join adds a native separator before this slash-containing suffix.
+-    // Replace the whole owned path first, including JSON-escaped Windows paths.
+-    for separator in ['/', '\\'] {
++    for suffix in [
++        "/.codewhale/handoff.md",
++        r"\.codewhale\handoff.md",
++        r"\.codewhale/handoff.md",
++    ] {
+         normalized = replace_path(
+             &normalized,
+-            &format!("{workspace}{separator}.codewhale/handoff.md"),
++            &format!("{workspace}{suffix}"),
+             "<workspace>/.codewhale/handoff.md",
+         );
+     }
+@@ -323,15 +325,17 @@ fn windows_paths_normalize_in_text_and_json_without_changing_other_data() {
+     let workspace = Path::new(r"C:\Users\runner\Temp\fixture\workspace");
+     let skills = Path::new(r"C:\Users\runner\Temp\fixture\skills");
+     let memory = Path::new(r"C:\Users\runner\Temp\fixture\memory.md");
+-    let handoff = format!("{}\\.codewhale/handoff.md", workspace.display());
+-    let raw = format!(
+-        "handoff [{handoff}]\n{{\"handoff\":{},\"skills\":{},\"memory\":{},\"tokens\":22,\"other\":\"C:\\\\unrelated\"}}",
+-        serde_json::to_string(&handoff).unwrap(),
+-        serde_json::to_string(&skills.display().to_string()).unwrap(),
+-        serde_json::to_string(&memory.display().to_string()).unwrap(),
+-    );
+-    assert_eq!(
+-        normalize_harness_paths(&raw, workspace, skills, memory),
+-        "handoff [<workspace>/.codewhale/handoff.md]\n{\"handoff\":\"<workspace>/.codewhale/handoff.md\",\"skills\":\"<skills>\",\"memory\":\"<memory>\",\"tokens\":22,\"other\":\"C:\\\\unrelated\"}"
+-    );
++    for suffix in [r"\.codewhale\handoff.md", r"\.codewhale/handoff.md"] {
++        let handoff = format!("{}{suffix}", workspace.display());
++        let raw = format!(
++            "handoff [{handoff}]\n{{\"handoff\":{},\"skills\":{},\"memory\":{},\"tokens\":22,\"other\":\"C:\\\\unrelated\"}}",
++            serde_json::to_string(&handoff).unwrap(),
++            serde_json::to_string(&skills.display().to_string()).unwrap(),
++            serde_json::to_string(&memory.display().to_string()).unwrap(),
++        );
++        assert_eq!(
++            normalize_harness_paths(&raw, workspace, skills, memory),
++            "handoff [<workspace>/.codewhale/handoff.md]\n{\"handoff\":\"<workspace>/.codewhale/handoff.md\",\"skills\":\"<skills>\",\"memory\":\"<memory>\",\"tokens\":22,\"other\":\"C:\\\\unrelated\"}"
++        );
++    }
+ }
 ```
 
-**File**: `crates/engine/src/tools/shell/tests.rs` (modified, +10/-50)
+**File**: `crates/tui/src/tui/ui/tests/runtime_store_binding.rs` (modified, +12/-9)
 ```diff
-@@ -4891,56 +4891,16 @@ fn killed_shell_does_not_wait_for_blocked_reader_threads() {
-     let stdout_thread = std::thread::spawn(move || {
-         let _ = release_rx.recv();
-     });
--    let now = std::time::Instant::now();
--    let mut shell = BackgroundShell {
--        id: "killed-reader".to_string(),
--        owner_session_id: "windows-test-session".to_string(),
--        command: "test".to_string(),
--        description: None,
--        working_dir: std::path::PathBuf::from("."),
--        status: ShellStatus::Killed,
--        exit_code: None,
--        started_at: now,
--        started_at_utc: chrono::Utc::now(),
--        finished_at: Some(now),
--        finished_at_utc: Some(chrono::Utc::now()),
--        cause: Some(ShellTerminationCause::Killed),
--        background: true,
--        last_output_at: now,
--        last_observed_output_len: 0,
--        sandbox_type: SandboxType::None,
--        ownership: ShellOwnership::Managed,
--        linked_task_id: None,
--        owner_agent: None,
--        origin_tool_call_id: None,
--        origin_turn_id: None,
--        stdout_buffer: super::new_shared_raw_output(),
--        stderr_buffer: None,
--        heavy_permit: None,
--        scratch: None,
--        stdout_cursor: 0,
--        stderr_cursor: 0,
--        stdout_decoder: ShellStreamDecoder::default(),
--        stderr_decoder: ShellStreamDecoder::default(),
--        completion_reported: false,
--        bounded_output: None,
--        stdin: None,
--        pty_master: None,
--        terminal_size: None,
--        child: None,
--        windows_job: None,
--        stdout_thread: Some(stdout_thread),
--        stderr_thread: None,
--        stdout_reader_completed: Arc::new(AtomicBool::new(false)),
--        stderr_reader_completed: None,
--        work_lifecycle: None,
--        lifecycle_seq: 0,
--        last_lifecycle_status: None,
--        last_lifecycle_bytes: 0,
--        wait_failed: false,
--        terminal_exit_confirmed: false,
--        hold: None,
--    };
-+    let mut shell = completed_shell_with_reader(
-+        super::new_shared_raw_output(),
-+        Arc::new(AtomicBool::new(false)),
-+    );
-+    shell.id = "killed-reader".to_string();
-+    shell.owner_session_id = "windows-test-session".to_string();
-+    shell.status = ShellStatus::Killed;
-+    shell.exit_code = None;
-+    shell.cause = Some(ShellTerminationCause::Killed);
-+    shell.stdout_thread = Some(stdout_thread);
+@@ -1041,7 +1041,8 @@ async fn picker_adoption_keeps_a_store_another_document_binds_body() -> anyhow::
+     let _runtime = crate::test_support::EnvVarGuard::remove("CODEWHALE_RUNTIME_DIR");
+     let _legacy = crate::test_support::EnvVarGuard::remove("DEEPSEEK_RUNTIME_DIR");
+     let sessions = SessionManager::default_location()?;
+-    let mut config = fixture_config();
++    let mut config =
++        crate::test_support::boxed_phase(|| async { Box::new(fixture_config()) }).await;
  
-     let started = std::time::Instant::now();
-     shell.finish_child();
+     let store_dir = root.path().join("sessions/previous/runtime");
+     drop(codewhale_engine::runtime_threads::RuntimeThreadStore::open(
+@@ -1073,14 +1074,16 @@ async fn picker_adoption_keeps_a_store_another_document_binds_body() -> anyhow::
+     sibling.metadata.runtime_store = Some(binding);
+     sessions.save_session(&sibling)?;
+ 
+-    let mut app = Box::new(create_test_app());
+-    let tasks = TaskManager::start(
+-        TaskManagerConfig::from_runtime(&config, root.path().into(), None, Some(1)),
+-        config.clone(),
+-        app.plugin_registry.clone(),
+-        "picker-current",
+-        None,
+-    )
++    let mut app = crate::test_support::boxed_phase(|| async { Box::new(create_test_app()) }).await;
++    let tasks = crate::test_support::boxed_phase(|| {
++        TaskManager::start(
++            TaskManagerConfig::from_runtime(&config, root.path().into(), None, Some(1)),
++            config.as_ref().clone(),
++            app.plugin_registry.clone(),
++            "picker-current",
++            None,
++        )
++    })
+     .await?;
+     app.runtime_services.task_manager = Some(tasks.clone());
+     app.current_session_id = Some("picker-current".into());
 ```
 
-**File**: `crates/tui/CHANGELOG.md` (modified, +1/-0)
+**File**: `docs/TOOL_SURFACE.md` (modified, +13/-2)
 ```diff
-@@ -168,6 +168,7 @@ The conversation keeps its current permissions, including Full Access. If a tool
+@@ -11,8 +11,19 @@ remains larger than the first-turn catalog so
+ saved transcripts can replay and uncommon capabilities can be loaded on demand.
+ The model should learn one canonical name for each common operation.
  
- ### Fixed
+-Enable `web_search` in `[features]` to make `Web` and `web.run` available.
+-A search returns references you can open with `web.run` in the same session.
++The `web_search` flag in `[features]` is on by default. It makes `Web` and
++`web.run` available when policy permits. You can open search references
++with `web.run` in the same session.
++
++Rust prepares search queries and parses results by default. To try the
++experimental bundled host for supported providers, keep `web_search = true`
++and set `web_search_host = true` in `[features]`. The Engine still handles
++credentials, network requests and approvals.
++
++The host requires a supported runtime. It uses Node.js (`^22.19 || >=24`)
++by default. To use Bun 1.4.0 or later, set `runtime = "bun"` in
++`[extension_host]`. The separate `extension_host` and `web_extract_host`
++flags can stay off.
  
-+- Windows contributors can build the Engine tests for session handoffs and cancelled background commands again.
- - On Apple silicon, the compiled extension host now uses a Bun patch that prevents macOS from rejecting some builds at startup.
- - On macOS, Git can fetch from an ordinary repository when Apple Git reports its built-in Keychain helper with an unknown scope. Repository-supplied helper overrides still face the same checks.
- - Returning from an external agent restores your Codewhale conversation on screen. If there is earlier context to send, the terminal tells you before your next message.
+ Implementation sources:
+ 
+```
+
+**File**: `docs/features.toml` (modified, +19/-19)
+```diff
+@@ -59,7 +59,7 @@ owner = "crates/cli/src/update/uninstall.rs"
+ [[feature]]
+ id = "install-cleanup"
+ name = "Installation cleanup"
+-summary = "doctor --all expands diagnostics; --installs lists owners, --fix recovers old copies and --restore reverses it."
++summary = "codewhale doctor --installs lists copies and owners. Use --fix to move old backups and --restore to recover them."
+ status = "stable"
+ surfaces = { tui = "stable" }
+ since = "0.10.3"
+@@ -131,7 +131,7 @@ owner = "crates/engine/src/tools/web_search.rs"
+ [[feature]]
+ id = "web-search-consent"
+ name = "Third-party web search consent"
+-summary = "Asks once before a search goes to a third-party search service; [search] third_party = ask, on or off."
++summary = "The search prompt lets you choose which provider receives your queries or turn off third-party search."
+ status = "stable"
+ surfaces = { tui = "stable", api = "stable" }
+ since = "0.10.5"
+@@ -287,7 +287,7 @@ owner = "crates/engine/src/client/minimax_speech.rs"
+ [[feature]]
+ id = "speech-host"
+ name = "Speech host"
+-summary = "Prepares speech options, including MiniMax models and formats, in the bundled host. Rust owns credentials and files."
++summary = "The bundled host prepares voice and format options. The Engine sends the speech request and saves the audio."
+ status = "flagged"
+ surfaces = { tui = "preview", api = "preview" }
+ since = "0.10.1"
+@@ -331,7 +331,7 @@ owner = "crates/engine/src/tools/github"
+ [[feature]]
+ id = "web-search-host"
+ name = "Web search host"
+-summary = "Routes opted-in web search through the bundled Native host with the existing Rust credential and network gates."
++summary = "The bundled host prepares queries and parses results for supported services. The Engine sends requests and keeps keys."
+ status = "flagged"
+ surfaces = { tui = "preview", api = "preview" }
+ since = "0.10.1"
+@@ -412,7 +412,7 @@ owner = "crates/config/assets/provider_descriptors.json"
+ [[feature]]
+ id = "model-routing"
+ name = "Auto model routing"
+-summary = "Picks a model per turn under Auto; /router sets up the router."
++summary = "Auto chooses a model for each turn. Use /router to test a routing preset or save it to config.toml."
+ status = "stable"
+ surfaces = { tui = "stable" }
+ docs = "docs/CONFIGURATION.md#auto-model-routing-auto-autorouter"
+@@ -451,7 +451,7 @@ owner = "crates/engine/src/models_dev_live.rs"
+ [[feature]]
+ id = "output-limit-answer-recovery"
+ name = "Answerless output-limit recovery"
+-summary = "Opt-in bounded answer retries after an output-limit stop, including Fleet, with request-scoped nudge receipts."
++summary = "Enable on_output_limit in [reasoning_only] for limited retries if the output limit leaves no answer or tool call."
+ status = "flagged"
+ surfaces = { tui = "preview", api = "preview" }
+ since = "0.10.3"
+@@ -498,7 +498,7 @@ owner = "crates/engine/src/fleet/placement.rs"
+ [[feature]]
+ id = "workflows"
+ name = "Workflows"
+-summary = "Checked-in .workflow.py scripts coordinate agents step by step in a pure-Rust Monty Python sandbox."
++summary = "Use /workflow run <file> to review a .workflow.py script, then /workflow confirm to start the reviewed version."
+ status = "stable"
+ surfaces = { tui = "stable" }
+ docs = "docs/WORKFLOW_AUTHORING.md"
+@@ -629,7 +629,7 @@ owner = "crates/engine/src/tools/file/continuation.rs"
+ [[feature]]
+ id = "read-media"
+ name = "read_media"
+-summary = "Reads and preprocesses images for vision-capable models with size and privacy guards."
++summary = "Send images to a vision model. Auto and low detail use a 256 KiB budget. High detail and crops allow up to 5 MiB."
+ status = "stable"
+ surfaces = { tui = "stable" }
+ docs = "docs/READ_MEDIA.md"
+@@ -828,7 +828,7 @@ owner = "crates/engine/src/tools/github"
+ [[feature]]
+ id = "web-client"
+ name = "Local browser client"
+-summary = "codewhale web opens the embedded browser client on 127.0.0.1 over the Runtime API."
++summary = "codewhale web opens a local browser client. Choose an answer, enter your own or skip a question when offered."
+ status = "stable"
+ surfaces = { web = "stable" }
+ docs = "docs/WEB.md"
+@@ -837,7 +837,7 @@ owner = "crates/app-server/src/runtime_web"
+ [[feature]]
+ id = "keybindings"
+ name = "Keybindings"
+-summary = "Terminal key bindings, documented from the keybinding catalog."
++summary = "Press F6 to open Agent View in the terminal and follow conversations and Fleet workers."
+ status = "stable"
+ surfaces = { tui = "stable" }
+ docs = "docs/KEYBINDINGS.md"
+@@ -910,7 +910,7 @@ docs = "docs/VOICE_INPUT.md"
+ [[feature]]
+ id = "pet"
+ name = "Whale view"
+-summary = "/whale shows this session as a dot whale drawn locally, with replies and agents on F5; /pet is an alias."
++summary = "/whale shows session activity with a compact logo. Use /whale still to pause or resume the animation."
+ status = "stable"
+ surfaces = { tui = "stable" }
+ owner = "crates/tui/src/tui/pet_watch"
+@@ -966,7 +966,7 @@ owner = "crates/tui/src/commands/groups/config/config.rs"
+ [[feature]]
+ id = "claude-org-billing"
+ 
+```
+
+**File**: `docs/zh_hans/TOOL_SURFACE.md` (modified, +11/-0)
+```diff
+@@ -10,6 +10,17 @@
+ 这样已保存的对话记录可以重放，不常见的能力也能按需加载。
+ 模型对每种常见操作应当只学一个规范名称。
+ 
++`[features]` 中的 `web_search` 开关默认开启。策略允许时，你可以使用 `Web` 和 `web.run`，
++并在同一会话中用 `web.run` 打开搜索结果中的引用。
++
++默认由 Rust 准备搜索查询并解析结果。要为受支持的提供商试用实验性的内置宿主，
++请在 `[features]` 中保留 `web_search = true`，并设置 `web_search_host = true`。
++引擎仍负责管理凭据、发送网络请求和处理审批。
++
++宿主需要受支持的运行时，默认使用 Node.js（`^22.19 || >=24`）。
++要使用 Bun 1.4.0 或更高版本，请在 `[extension_host]` 中设置 `runtime = "bun"`。
++`extension_host` 和 `web_extract_host` 两个开关均可保持关闭。
++
+ 实现来源：
+ 
+ - `crates/engine/src/core/engine/tool_catalog.rs` 掌管预加载（eager）与延迟（deferred）目录。
+```
+
+**File**: `web/data/features.generated.json` (modified, +20/-20)
+```diff
+@@ -2,7 +2,7 @@
+   "format": "codewhale.features.v1",
+   "source": {
+     "path": "docs/features.toml",
+-    "sha256": "facf6b1d417313039a3d53caf0477bc2fb59ee7c1fc47ba393910f070064bb25"
++    "sha256": "b6cceeb4091e9e10dbca0e8eb5d08153f87d66dfd7d80cad9451690b6e3c0bc0"
+   },
+   "features": [
+     {
+@@ -34,7 +34,7 @@
+     {
+       "id": "install-cleanup",
+       "name": "Installation cleanup",
+-      "summary": "doctor --all expands diagnostics; --installs lists owners, --fix recovers old copies and --restore reverses it.",
++      "summary": "codewhale doctor --installs lists copies and owners. Use --fix to move old backups and --restore to recover them.",
+       "status": "stable",
+       "surfaces": {
+         "tui": "stable"
+@@ -126,7 +126,7 @@
+     {
+       "id": "web-search-consent",
+       "name": "Third-party web search consent",
+-      "summary": "Asks once before a search goes to a third-party search service; [search] third_party = ask, on or off.",
++      "summary": "The search prompt lets you choose which provider receives your queries or turn off third-party search.",
+       "status": "stable",
+       "surfaces": {
+         "tui": "stable",
+@@ -333,7 +333,7 @@
+     {
+       "id": "speech-host",
+       "name": "Speech host",
+-      "summary": "Prepares speech options, including MiniMax models and formats, in the bundled host. Rust owns credentials and files.",
++      "summary": "The bundled host prepares voice and format options. The Engine sends the speech request and saves the audio.",
+       "status": "flagged",
+       "surfaces": {
+         "tui": "preview",
+@@ -389,7 +389,7 @@
+     {
+       "id": "web-search-host",
+       "name": "Web search host",
+-      "summary": "Routes opted-in web search through the bundled Native host with the existing Rust credential and network gates.",
++      "summary": "The bundled host prepares queries and parses results for supported services. The Engine sends requests and keeps keys.",
+       "status": "flagged",
+       "surfaces": {
+         "tui": "preview",
+@@ -500,7 +500,7 @@
+     {
+       "id": "model-routing",
+       "name": "Auto model routing",
+-      "summary": "Picks a model per turn under Auto; /router sets up the router.",
++      "summary": "Auto chooses a model for each turn. Use /router to test a routing preset or save it to config.toml.",
+       "status": "stable",
+       "surfaces": {
+         "tui": "stable"
+@@ -554,7 +554,7 @@
+     {
+       "id": "output-limit-answer-recovery",
+       "name": "Answerless output-limit recovery",
+-      "summary": "Opt-in bounded answer retries after an output-limit stop, including Fleet, with request-scoped nudge receipts.",
++      "summary": "Enable on_output_limit in [reasoning_only] for limited retries if the output limit leaves no answer or tool call.",
+       "status": "flagged",
+       "surfaces": {
+         "tui": "preview",
+@@ -622,7 +622,7 @@
+     {
+       "id": "workflows",
+       "name": "Workflows",
+-      "summary": "Checked-in .workflow.py scripts coordinate agents step by step in a pure-Rust Monty Python sandbox.",
++      "summary": "Use /workflow run <file> to review a .workflow.py script, then /workflow confirm to start the reviewed version.",
+       "status": "stable",
+       "surfaces": {
+         "tui": "stable"
+@@ -812,7 +812,7 @@
+     {
+       "id": "read-media",
+       "name": "read_media",
+-      "summary": "Reads and preprocesses images for vision-capable models with size and privacy guards.",
++      "summary": "Send images to a vision model. Auto and low detail use a 256 KiB budget. High detail and crops allow up to 5 MiB.",
+       "status": "stable",
+       "surfaces": {
+         "tui": "stable"
+@@ -1094,7 +1094,7 @@
+     {
+       "id": "web-client",
+       "name": "Local browser client",
+-      "summary": "codewhale web opens the embedded browser client on 127.0.0.1 over the Runtime API.",
++      "summary": "codewhale web opens a local browser client. Choose an answer, enter your own or skip a question when offered.",
+       "status": "stable",
+       "surfaces": {
+         "web": "stable"
+@@ -1107,7 +1107,7 @@
+     {
+       "id": "keybindings",
+       "name": "Keybindings",
+-      "summary": "Terminal key bindings, documented from the keybinding catalog.",
++      "summary": "Press F6 to open Agent View in the terminal and follow conversations and Fleet workers.",
+       "status": "stable",
+       "surfaces": {
+         "tui": "stable"
+@@ -1214,7 +1214,7 @@
+     {
+       "id": "pet",
+       "name": "Whale view",
+-      "summary": "/whale shows this session as a dot whale drawn locally, with replies and agents on F5; /pet is an alias.",
++      "summary": "/whale shows session activity with a compact logo. Use /whale still to pause or resume the animation.",
+       "status": "stable",
+       "surfaces": {
+         "tui": "stable"
+@@ -1292,7 +1292,7 @@
+     {
+       "id": "claude-org-billing",
+       "name": "Claude organization billing",
+-      "summary": "Link a Claude Platform organizat
+```
+
+---
+
+### Incident Patch 3: `13c40ba3` (2026-12-28)
+**Commit Message**: fix(runtime): preserve saved conversation turns when resuming
+
+Behaviour: Skip text-only runtime notices when importing saved turns while retaining the full checkpoint. Use native path separators for the Windows relay report.
+
+Refresh plugin discovery after changing its installation source in the test, match user text across content blocks in the mock server, and refresh the three Settings snapshots. Limit the new audit file mode claim to Unix. Allow 45 minutes for the unchanged safety job after its 28m22s build left too little time for the suite.
+
+Verified 13 ownership and 26 TUI cases on macOS, 8 plugin acceptance cases in WSL, 18 CI wiring checks, actionlint with repository settings, 10 website changelog tests and the release documentation gates.
+
+**File**: `.github/workflows/ci.yml` (modified, +1/-1)
+```diff
+@@ -389,7 +389,7 @@ jobs:
+     name: Safety gate
+     needs: changes
+     if: needs.changes.outputs.scoped != 'true'
+-    timeout-minutes: 30
++    timeout-minutes: 45
+     runs-on: ubuntu-24.04
+     steps:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+```
+
+**File**: `CHANGELOG.md` (modified, +3/-1)
+```diff
+@@ -403,6 +403,8 @@ The conversation keeps its current permissions, including Full Access. If a tool
+ - `codewhale resume` no longer times out while it reads a very large session for the first time. It indexes the saved history before the time limit starts, tells you when that takes more than a moment, and keeps the index so later launches skip the work. Thanks [@catompiler](https://github.com/catompiler) ([#7895](https://github.com/codewhale-hq/Codewhale/issues/7895)).
+ - `codewhale --continue` and `codewhale resume` now reopen a session in the mode you closed it in. Before, a session closed in Plan came back able to make changes.
+ - Reopening a session no longer shows a line of raw data under a tool that failed.
++- Resuming a saved conversation through the Runtime API keeps internal instructions out of your turn count. Those instructions used to create extra turns that could prevent undo from finding the right message.
++- On Windows, the context report now shows the path to the session relay file with consistent backslashes.
+ - Entering 0 in the numbered list of sessions to resume now reports that the choice is out of range instead of opening the first session.
+ - Checking the same unchanged file for errors twice no longer times out when the language server has nothing new to report. C and C++ files get a fresh check from clangd, including after an included header changes. With other servers that stay silent, you get the last known results marked as unverified instead of an error. Thanks [@NieZhuZhu](https://github.com/NieZhuZhu) ([#7882](https://github.com/codewhale-hq/Codewhale/pull/7882)).
+ - Applying a patch to a file that mixes Windows and Unix line endings now leaves the ending of every untouched line alone. It also keeps trailing spaces on unchanged lines next to the edit.
+@@ -549,7 +551,7 @@ The conversation keeps its current permissions, including Full Access. If a tool
+ - Git reads no longer start programs named in a repository's own settings. If those settings name a Git LFS program, Codewhale reads the repository's LFS files without your LFS filter, so they can show as changed. Git reads that are chained or run in the background ignore your global and system Git settings. Other commands in the same line, such as `git commit`, keep them. Auto-Review refuses a line when it cannot apply this protection to a Git read in it. Thanks [@zt2misay2](https://github.com/zt2misay2) and [@NarenAdithya14](https://github.com/NarenAdithya14).
+ - `allow_shell = false` and `posture = "read-only"` in an agent profile now limit the agent that uses it, in `agent` calls and Fleet runs. They were accepted before but had no effect. A call that asks a read-only profile for write access is refused, and so is a Fleet task that runs an external agent under a restricted profile, because Codewhale cannot enforce the limits there. Thanks [@Android-Login-Analysis](https://github.com/Android-Login-Analysis).
+ - A standing approval you revoked no longer returns after a restart when Codewhale could save only part of the change. The revocation now also reaches other running Codewhale processes. If the approval history cannot be read, saved denials still apply and every other call asks. Thanks [@7jrxt42BxFZo4iAnN4CX](https://github.com/7jrxt42BxFZo4iAnN4CX).
+-- The audit log, the optional tool audit file and crash reports now hide passwords, tokens and keys before writing. A newly created tool audit file can be read only by you. Thanks [@7jrxt42BxFZo4iAnN4CX](https://github.com/7jrxt42BxFZo4iAnN4CX).
++- The audit log, the optional tool audit file and crash reports now hide passwords, tokens and keys before writing. On Unix, Codewhale creates new tool audit files with owner-only permissions (`0600`). Thanks [@7jrxt42BxFZo4iAnN4CX](https://github.com/7jrxt42BxFZo4iAnN4CX).
+ - Exports and reports now hide the whole user name and password in a malformed web address, including passwords that contain `/`, `?` or `#`. The log no longer copies a command line that Codewhale holds back in the composer; it records only the length. Thanks [@7jrxt42BxFZo4iAnN4CX](https://github.com/7jrxt42BxFZo4iAnN4CX).
+ - File `path` rules in `permissions.toml` and protected paths in `.codewhale/constitution.json` now apply to the file a call reaches, not only to the path it spells. Deny and ask rules hold through links and other letter cases, including for files that do not exist yet. On macOS and Linux, a rule that names one exact file also holds for a hard link to it. An allow rule no longer covers a file it reaches only through a link inside the workspace, and Accept Edits asks before an external agent writes through a link that leaves the workspace. Thanks [@Android-Login-Analysis](https://github.com/Android-Login-Analysis).
+ - `codewhale review --write-receipt` no longer records a clean result when the model's reply could not be read as a review. The receipt says the findings are unknown, and `--check-receipt` fails until you review again. Findings tha
+```
+
+**File**: `crates/app-server/src/runtime_api/tests.rs` (modified, +7/-6)
+```diff
+@@ -29960,16 +29960,17 @@ mod thread_snapshot_ownership {
+             .await?;
+         let resumed_id = resumed["thread_id"].as_str().context("resumed thread")?;
+         assert_ne!(resumed_id, thread_id);
++        let detail = fx.detail(resumed_id).await?;
++        assert_eq!(detail["turns"].as_array().map(Vec::len), Some(1));
++        assert_eq!(
++            detail["thread"]["saved_session_checkpoint"]["messages_len"],
++            resumed["message_count"]
++        );
+         let before = fx.thread_count().await?;
+         let resp = fx.patch_undo(resumed_id, 0).await?;
+         let status = resp.status();
+         let body: Value = resp.json().await?;
+-        assert_eq!(
+-            status,
+-            StatusCode::CONFLICT,
+-            "{body:#}\n{:#}",
+-            fx.detail(resumed_id).await?
+-        );
++        assert_eq!(status, StatusCode::CONFLICT, "{body:#}\n{detail:#}");
+         assert_eq!(
+             body["error"]["code"], "restore_point_unavailable",
+             "{body:#}"
+```
+
+**File**: `crates/engine/src/runtime_threads/manager.rs` (modified, +11/-3)
+```diff
+@@ -12368,15 +12368,23 @@ impl RuntimeThreadManager {
+             stamp
+         };
+ 
+-        // Group messages into turns. A turn starts with a user message and
+-        // includes all subsequent assistant messages (which may contain
+-        // thinking, tool_use, tool_result blocks) until the next user message.
++        // Group messages by user prompt. A saved checkpoint keeps runtime
++        // notices verbatim, but those notices must not start imported turns.
+         let mut turns: Vec<TurnSeed> = Vec::new();
+         let mut current_turn: Option<TurnSeed> = None;
+ 
+         for msg in messages {
+             match msg.role.as_str() {
+                 "user" => {
++                    if saved_session.is_some()
++                        && codewhale_models::turn_classify::is_runtime_owned_user_message(msg)
++                        && msg
++                            .content
++                            .iter()
++                            .all(|block| matches!(block, ContentBlock::Text { .. }))
++                    {
++                        continue;
++                    }
+                     let mut user_text = String::new();
+                     let mut tool_results = Vec::new();
+                     let image_content: Vec<_> = if msg
+```
+
+**File**: `crates/tui/CHANGELOG.md` (modified, +3/-1)
+```diff
+@@ -403,6 +403,8 @@ The conversation keeps its current permissions, including Full Access. If a tool
+ - `codewhale resume` no longer times out while it reads a very large session for the first time. It indexes the saved history before the time limit starts, tells you when that takes more than a moment, and keeps the index so later launches skip the work. Thanks [@catompiler](https://github.com/catompiler) ([#7895](https://github.com/codewhale-hq/Codewhale/issues/7895)).
+ - `codewhale --continue` and `codewhale resume` now reopen a session in the mode you closed it in. Before, a session closed in Plan came back able to make changes.
+ - Reopening a session no longer shows a line of raw data under a tool that failed.
++- Resuming a saved conversation through the Runtime API keeps internal instructions out of your turn count. Those instructions used to create extra turns that could prevent undo from finding the right message.
++- On Windows, the context report now shows the path to the session relay file with consistent backslashes.
+ - Entering 0 in the numbered list of sessions to resume now reports that the choice is out of range instead of opening the first session.
+ - Checking the same unchanged file for errors twice no longer times out when the language server has nothing new to report. C and C++ files get a fresh check from clangd, including after an included header changes. With other servers that stay silent, you get the last known results marked as unverified instead of an error. Thanks [@NieZhuZhu](https://github.com/NieZhuZhu) ([#7882](https://github.com/codewhale-hq/Codewhale/pull/7882)).
+ - Applying a patch to a file that mixes Windows and Unix line endings now leaves the ending of every untouched line alone. It also keeps trailing spaces on unchanged lines next to the edit.
+@@ -549,7 +551,7 @@ The conversation keeps its current permissions, including Full Access. If a tool
+ - Git reads no longer start programs named in a repository's own settings. If those settings name a Git LFS program, Codewhale reads the repository's LFS files without your LFS filter, so they can show as changed. Git reads that are chained or run in the background ignore your global and system Git settings. Other commands in the same line, such as `git commit`, keep them. Auto-Review refuses a line when it cannot apply this protection to a Git read in it. Thanks [@zt2misay2](https://github.com/zt2misay2) and [@NarenAdithya14](https://github.com/NarenAdithya14).
+ - `allow_shell = false` and `posture = "read-only"` in an agent profile now limit the agent that uses it, in `agent` calls and Fleet runs. They were accepted before but had no effect. A call that asks a read-only profile for write access is refused, and so is a Fleet task that runs an external agent under a restricted profile, because Codewhale cannot enforce the limits there. Thanks [@Android-Login-Analysis](https://github.com/Android-Login-Analysis).
+ - A standing approval you revoked no longer returns after a restart when Codewhale could save only part of the change. The revocation now also reaches other running Codewhale processes. If the approval history cannot be read, saved denials still apply and every other call asks. Thanks [@7jrxt42BxFZo4iAnN4CX](https://github.com/7jrxt42BxFZo4iAnN4CX).
+-- The audit log, the optional tool audit file and crash reports now hide passwords, tokens and keys before writing. A newly created tool audit file can be read only by you. Thanks [@7jrxt42BxFZo4iAnN4CX](https://github.com/7jrxt42BxFZo4iAnN4CX).
++- The audit log, the optional tool audit file and crash reports now hide passwords, tokens and keys before writing. On Unix, Codewhale creates new tool audit files with owner-only permissions (`0600`). Thanks [@7jrxt42BxFZo4iAnN4CX](https://github.com/7jrxt42BxFZo4iAnN4CX).
+ - Exports and reports now hide the whole user name and password in a malformed web address, including passwords that contain `/`, `?` or `#`. The log no longer copies a command line that Codewhale holds back in the composer; it records only the length. Thanks [@7jrxt42BxFZo4iAnN4CX](https://github.com/7jrxt42BxFZo4iAnN4CX).
+ - File `path` rules in `permissions.toml` and protected paths in `.codewhale/constitution.json` now apply to the file a call reaches, not only to the path it spells. Deny and ask rules hold through links and other letter cases, including for files that do not exist yet. On macOS and Linux, a rule that names one exact file also holds for a hard link to it. An allow rule no longer covers a file it reaches only through a link inside the workspace, and Accept Edits asks before an external agent writes through a link that leaves the workspace. Thanks [@Android-Login-Analysis](https://github.com/Android-Login-Analysis).
+ - `codewhale review --write-receipt` no longer records a clean result when the model's reply could not be read as a review. The receipt says the findings are unknown, and `--check-receipt` fails until you review again. Findings tha
+```
+
+**File**: `crates/tui/src/commands/groups/plugins/tests.rs` (modified, +1/-0)
+```diff
+@@ -1763,6 +1763,7 @@ fn headless_update_reports_current_or_new_version_and_network_approval() {
+         .to_string(),
+     )
+     .unwrap();
++    registry = registry.rediscover_for_workspace(registry.workspace());
+     let err = headless::update(
+         &mut registry,
+         Locale::En,
+```
+
+**File**: `crates/tui/src/context_report.rs` (modified, +7/-7)
+```diff
+@@ -845,19 +845,19 @@ fn add_app_runtime_entries(builder: &mut ReportBuilder, app: &App) {
+ }
+ 
+ fn add_handoff_entry(builder: &mut ReportBuilder, workspace: &Path) {
++    let relay_path = |relative: &str| {
++        let mut path = workspace.to_owned();
++        path.extend(Path::new(relative));
++        path.display().to_string()
++    };
+     let relay = codewhale_engine::prompts::open_handoff_file(workspace)
+         .and_then(|(file, shown)| Some((std::io::read_to_string(file).ok()?, shown)))
+         .filter(|(raw, _)| !raw.trim().is_empty());
+     let Some((raw, shown)) = relay else {
+         builder.push(SourceEntry::omitted(
+             SourceKind::HandoffRelay,
+             "Previous session relay",
+-            Some(
+-                workspace
+-                    .join(codewhale_engine::prompts::HANDOFF_RELATIVE_PATH)
+-                    .display()
+-                    .to_string(),
+-            ),
++            Some(relay_path(codewhale_engine::prompts::HANDOFF_RELATIVE_PATH)),
+             Some(6),
+             "no relay artifact found; linked files are not read",
+         ));
+@@ -867,7 +867,7 @@ fn add_handoff_entry(builder: &mut ReportBuilder, workspace: &Path) {
+     builder.push(SourceEntry::text(
+         SourceKind::HandoffRelay,
+         "Previous session relay",
+-        Some(workspace.join(shown).display().to_string()),
++        Some(relay_path(shown)),
+         ActivationReason::FilePresent,
+         &raw,
+         CountingConfidence::High,
+```
+
+**File**: `crates/tui/src/tui/goldens/config_panel_120x32.txt` (modified, +5/-5)
+```diff
+@@ -1,7 +1,7 @@
+                                                                                                                         
+- ╭ Settings ────────────────────────────────────────────────────────────────────────────────────── Appearance · 22/72 ╮ 
++ ╭ Settings ────────────────────────────────────────────────────────────────────────────────────── Appearance · 23/73 ╮ 
+  │  Appearance   Models & providers   Work   Tools & MCP   Trust   Advanced                                           │ 
+- │  Search: type to filter  (22/72)                                                                                   │ 
++ │  Search: type to filter  (23/73)                                                                                   │ 
+  │ ────────────────────────────────────────────────────────────────────────────────────────────────────────────────── │ 
+  │ ▸ Display         │  Display                                              ┃│Theme                                  │ 
+  │   Motion          │▸ Theme                            terminal       ‹ ›  ┃│Color palette used for the terminal    │ 
+@@ -20,12 +20,12 @@
+  │                   │  Pin last prompt while scrolling  ● On                ┃│                                       │ 
+  │                   │  Tool detail level                ○ Off               ┃│                                       │ 
+  │                   │  Inline file changes              Full diff      ‹ ›  ┃│                                       │ 
++ │                   │  Show external paths inline       ○ Off               ┃│                                       │ 
+  │                   │  Output pacing                    auto           ‹ ›  ┃│                                       │ 
+  │                   │  Cost currency                    usd            ‹ ›  ┃│                                       │ 
+  │                   │  Transcript spacing               spacious       ‹ ›  ┃│                                       │ 
+- │                   │  Tool cards                       compact        ‹ ›  ┃│                                       │ 
+- │                   │                                                       ┃│                                       │ 
+- │                   │  Motion                                               ││                                       │ 
++ │                   │  Tool cards                       compact        ‹ ›  ││                                       │ 
++ │                   │                                                       ││                                       │ 
+  │ Preview:  ● Accept Edits                                                                                           │ 
+  │ ↑↓ move · Enter edits · Tab switch · Esc close                                                                     │ 
+  ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8020** (closed): fix(hooks): report the thread's id from every tool hook on a Runtime thread (@drdixit)
 - **PR #7995** (2026-12-27): perf(runtime-api): incrementally tail the Fleet ledger for live event streams (@toarchkumar)
 - **PR #7994** (2026-12-27): feat(engine): re-send a request the provider refused with a 5xx (@SparkofSpike)
 - **PR #7993** (2026-12-27): fix(config): warn that [fleet.roles] is ignored and drop its unused presets (@drdixit)
 - **PR #7992** (2026-12-27): fix(telegram-bridge): restore nested inline code and links inside bold MarkdownV2 (@NieZhuZhu)
 - **PR #7991** (2026-12-27): fix(weixin-bridge): fix QR timing-column skip, mask scoring, and inverted rendering (@NieZhuZhu)
-- **PR #7990** (2026-12-27): fix(net): enforce policy denials ahead of cached session approvals (@NieZhuZhu)
 
 ---
 
@@ -2245,50 +2723,32 @@ Formatting, changelog sync and compilation, the dated version check, all five fe
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. release): qualify CoTaskMemFree from ole32.dll on Windows
+## X. release): run fold tests, repair rustdoc links and resolve CI lints
 
 **RULE**:
-When implementing operations in `scripts/release/windows-import-floor.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in codewhale-hq/Codewhale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in codewhale-hq/Codewhale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `dfa55212`: release): qualify CoTaskMemFree from ole32.dll on Windows. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `365709b2`: release): run fold tests, repair rustdoc links and resolve CI lints. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/release/windows-import-floor.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        "kind": "reporter exact-OS export resolution plus 34 documented Microsoft named API minima",
-        "qualifiedPairs": 490,
-          },
-          {
-            "dll": "ole32.dll",
-            "symbol": "CoTaskMemFree",
-            "minimumClient": "Windows 2000 Professional",
-            "source": "https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-cotaskmemfree"
-            },
-            {
-              "candidateRun": "https://github.com/codewhale-hq/Codewhale/actions/runs/52009490703",
-              "source": "4f720f9bcb8dd0b1cc7ad5bb37f67c721bf416d3",
-              "binarySha256": "7c6101e2f453d797645fb83fb1965b53039edf3a7dad0ee092caeb0e644ed86b",
-              "importReceiptSha256": "7a13935a1acf7e45b568206d52629032cae227d975f308056db0d7a27a1c9947",
-              "pairs": [
-                "ole32.dll!CoTaskMemFree"
-              ],
-              "scope": "windows 0.101 (#7684) links CoTaskMemFree from ole32.dll, where earlier versions used combase.dll; documented Microsoft API minimum below the unchanged 14393 floor. The candidate failed only on this pair (454 imports). Not a native x64 export probe, 14393 startup or installer run."
-        
+- On Windows, when `~/.codewhale` points to another directory through a junction, the terminal and `codewhale exec` once again offer eligible user skills to the model. Skills you set to manual use still require `/skill` ([#7818](https://github.com/codewhale-hq/Codewhale/issues/7818)).
+- On Windows, `codewhale serve --acp` refuses a home directory that is itself a junction. Set `CODEWHALE_HOME` to the physical directory before starting the server. ACP sessions do not offer user skills to the model.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        "kind": "reporter exact-OS export resolution plus 33 documented Microsoft named API minima",
-        "qualifiedPairs": 489,
+- On Windows, user skills stored under a relocated `~/.codewhale` directory junction are offered to the model again instead of being quietly limited to explicit `/skill` calls with a path warning ([#7818](https://github.com/codewhale-hq/Codewhale/issues/7818)).
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `dfa55212` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `365709b2` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

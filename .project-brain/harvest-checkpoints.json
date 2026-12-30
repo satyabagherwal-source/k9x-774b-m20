@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-30T00:42:04.484Z",
+  "last_updated": "2026-12-30T00:59:11.583Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "fe323526c0eb36669e5252d11bffbc5972b21543626405b50723aeed103ae89d",
-      "verified_at": "2026-12-29T23:59:34.989Z",
+      "content_hash": "271e155274bf3e0babf1c07fe4946e5200d54a91484e482409bf20c7b06c7e09",
+      "verified_at": "2026-12-30T00:59:11.582Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T23:59:34.989Z"
+      "last_updated": "2026-12-30T00:59:11.582Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -4041,14 +4041,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-codewhale-hq-codewhale",
-      "content_hash": "bb7d8afdcd07d9b9f52466229d68a9ac32c284a15381fe7cc7e1e8a56ff2bb9f",
-      "verified_at": "2026-12-28T16:34:52.380Z",
+      "content_hash": "8069cf01298e7c9fff0ce75e99710ada1296e625f246e1a6e1ec0b7eed1145fd",
+      "verified_at": "2026-12-30T00:58:55.400Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T16:34:52.380Z"
+      "last_updated": "2026-12-30T00:58:55.400Z"
     },
     "zulip/zulip": {
       "repository": "zulip/zulip",
@@ -7191,14 +7191,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pulumi-pulumi",
-      "content_hash": "6985e0524a819b4807e2693cc445a0fa8af0d7bacca4e090106f972335c38bff",
-      "verified_at": "2026-12-25T18:49:12.874Z",
+      "content_hash": "5229f3b288be37352487a431bb3b6f43875d82581a527a12c8928dcedaa39cdc",
+      "verified_at": "2026-12-30T00:59:04.043Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T18:49:12.874Z"
+      "last_updated": "2026-12-30T00:59:04.043Z"
     },
     "sqlpage/SQLPage": {
       "repository": "sqlpage/SQLPage",
@@ -15876,14 +15876,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gauthierpiarrette-highball",
-      "content_hash": "f1c9a9d08abffc38fcdb5d36fcf17779d2e9dda74a8ee89bd963b808c002a5b8",
-      "verified_at": "2026-12-16T02:30:10.416Z",
+      "content_hash": "bd9cab92986e73a74aa2e2506d40abc6c882f91b25cc781c8ccf81108024990b",
+      "verified_at": "2026-12-30T00:59:01.095Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T02:30:10.416Z"
+      "last_updated": "2026-12-30T00:59:01.095Z"
     },
     "MiniMaxAI/MiniMax-M3.1-Flash": {
       "repository": "MiniMaxAI/MiniMax-M3.1-Flash",

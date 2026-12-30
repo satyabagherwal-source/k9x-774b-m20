@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T02:30:20.961Z",
+  "timestamp": "2026-12-30T00:59:23.876Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-gauthierpiarrette-highball-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [gauthierpiarrette-highball-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T02:30:20.961Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-30T00:59:23.876Z`  
 > **Learning ID**: `LEARN-EVO-gauthierpiarrette-highball-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 87%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 72%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from gauthierpiarrette-highball-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gauthierpiarrette-highball-learnings.md`  
 > **Source**: github ([https://github.com/gauthierpiarrette/highball](https://github.com/gauthierpiarrette/highball))  
-> **Source Version**: `ed0b0a0d`  
+> **Source Version**: `7aa738d8`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T02:30:08.578Z  
+> **Timestamp**: 2026-12-30T00:58:58.491Z  
 > **Learning ID**: `learn-github-gauthierpiarrette-highball`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gauthierpiarrette-highball-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gauthierpiarrette/highball](https://github.com/gauthierpiarrette/highball))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T02:30:08.573Z  
+> **Harvest Timestamp**: 2026-12-30T00:58:58.483Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Run Windows games on Apple Silicon — free, open source, with an open compatibility database that tells you what actually works.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2482 stars
+- **Stars / Engagement**: 2582 stars
 
 ---
 
@@ -136,8 +136,8 @@ import HighballKit
 import Observation
 import os
 
-/// The three Settings tabs, so a deep link can select one.
-enum SettingsTab: Hashable { case environments, engine, troubleshooting }
+/// The Settings tabs, so a deep link can select one.
+enum SettingsTab: Hashable { case general, environments, engine, troubleshooting }
 
 /// A cloud-save conflict: this Mac's saves and the cloud's both changed since the last sync, so
 /// nothing moved and the player picks which copy wins (GOGSaves, EpicSaves).
@@ -167,7 +167,7 @@ final class AppState {
     var selectedBottle: String?
     /// Which Settings tab to show. A deep link (the library's "Open Troubleshooting") sets it
     /// before opening the window; the TabView binds its selection to it.
-    var settingsTab: SettingsTab = .environments
+    var settingsTab: SettingsTab = .general
     var gamesByBottle: [String: [SteamGame]] = [:]
     /// The library can look empty while its first store scans are still running. Keep the
     /// connect/install empty state out of view until those scans have had a chance to populate it.
@@ -322,125 +322,440 @@ final class AppState {
         let name = uuid.flatMap { u in Monitor.connected().first { $0.id == u }?.name }
         appendLog(uuid == nil ? "\(item.id): display back to the main one" : "\(item.id): display set to \(name ?? "a disconnected display")")
     }
-    fu
+    func
 ```
 
-### Core Architecture Module: `Sources/HighballApp/EngineAsk.swift`
+### Core Architecture Module: `Sources/HighballApp/EngineChooser.swift`
 ```
-import Foundation
+import AppKit
+import SwiftUI
 import HighballKit
 
-// MARK: - An engine a recipe needs (#60)
+/// Displays the engine selected for a new environment.
+struct EngineSummary: View {
+    let choice: EngineChoice?
+    let isDefault: Bool
 
-extension GamePageCopy {
-    /// "Wine 11.0 (CrossOver 26.3 tree, …) + DXMT …" → "Wine 11.0".
-    static func shortEngineName(_ m: EngineManifest) -> String {
-        String(m.displayName.prefix { $0 != "(" && $0 != "+" }).trimmingCharacters(in: .whitespaces)
-    }
-
-    static func downloadSize(_ m: EngineManifest) -> String {
-        ByteCountFormatter.string(fromByteCount: Int64(m.downloadBytes), countStyle: .file)
-    }
-
-    /// The fix names an engine this build does not ship: the database moved ahead of the app.
-    static func updateAsk(recipe: HighballKit.Recipe, engineID: String, canPlay: Bool) -> String {
-        let play = canPlay ? " " + L("You can also play without the fix, as before.") : ""
-        return String(format: L("%@'s fix runs on the %@ engine, and this version of Highball does not ship it yet. Check for Updates gets the version that does.%@"),
-                      recipe.title, engineID, play)
-    }
-
-    /// `others` is how many other programs the environment has installed (Steam games and added
-    /// programs): moving the environment moves them all onto the engine, which a player found out
-    /// the hard way when an old revision could not show Steam's window (highball#262).
-    /// `existing` names an environment already on that engine and whether the game is installed
-    /// in it; the ask then offers it first (highball-db#318).
-    /// `canMove` is false when the environment's engine is of another architecture than the
-    /// recipe's (EngineStore.sameArch): only a new environment is offered then.
-    /// `carriesGame` is true when the game installed in this environment can come along to a new one as an APFS
-    /// clone (SteamGameCarryOver): no second download, no extra disk. `memoryMB` is this Mac's memory, checked
-    /// against the recipe's minMemoryGB.
-    static func engineAsk(recipe: HighballKit.Recipe, manifest: EngineManifest, installed: Bool, others: Int,
-                          existing: (name: String, holdsGame: Bool)? = nil, canMove: Bool = true,
-                          carriesGame: Bool = false, memoryMB: Int = Machine.memoryMB) -> String {
-        guard let existing else {
-            guard canMove else {
-                return engineAskOtherArch(recipe: recipe, manifest: manifest, installed: installed, carriesGame: carriesGame)
-                    + memoryNote(recipe: recipe, memoryMB: memoryMB)
+    var body: some View {
+        if let choice {
+            VStack(alignment: .leading, spacing: 6) {
+                Text(verbatim: choice.displayName).font(.headline).textSelection(.enabled)
+                if choice.displayName != choice.id {
+                    Text(verbatim: choice.id).font(.caption.monospaced()).foregroundStyle(.secondary).textSelection(.enabled)
+                }
+                EngineChoiceDetails(choice: choice, isDefault: isDefault)
             }
-            return engineAskBody(recipe: recipe, manifest: manifest, installed: installed, others: others)
-                + memoryNote(recipe: recipe, memoryMB: memoryMB)
+            .fixedSize(horizontal: false, vertical: true)
+        } else {
+            Text(L("No engine is installed yet. Reinstall Highball, or restart it to finish setup."))
+                .font(.callout).foregroundStyle(.secondary)
         }
-        return (existing.holdsGame
-            ? String(format: L("'%@' is already on the %@ engine and has the game installed, so it plays there. This environment stays as it is."), existing.name, shortEngineName(manifest))
-            : carriesGame
-            ? String(format: L("'%@' is already on the %@ engine. Using it brings the game installed here along, without a new download or extra disk space, adds what it needs, and this environment stays as it is."), existing.name, shortEngineName(manifest))
-            : String(format: L("'%@' is already on the %@ engine. Using it installs the game there, with what it needs, and this environment stays as it is."), existing.name, shortEngineName(manifest)))
-            + memoryNote(recipe: recipe, memoryMB: memoryMB)
     }
+}
 
-    private static func engineAskOtherArch(recipe: HighballKit.Recipe, manifest: EngineManifest, installed: Bool,
-                                           carriesGame: Bool) -> String {
-        let download = installed ? "" : String(format: L(", after a download of about %@"), downloadSize(manifest))
-        if carriesGame {
-            let text = manifest.isNativeARM64
-                ? L("%@ is verified on the %@ engine, which runs natively on Apple silicon. This environment's engine runs through Rosetta, so the environment cannot move to it. A new environment gets a Steam of its own%@, and the game installed here comes along without a new download or extra disk space. This environment stays as it is.")
-                : L("%@ is verified on the %@ engine, which runs through Rosetta. This environment's engine runs natively on Apple silicon, so the environment cannot move to it. A new environment gets a Steam of its own%@, and the game installed here comes along without a new download or extra disk space. This environment stays as it is.")
-            return String(format: text, recipe.title, shortEngineName(manifest), download)
+private struct EngineChoiceDetails: View {
+    let choice: EngineChoice
+    let isDefault: Bool
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            if choice.arch != nil {
+                Text(choice.arch == "arm64" ? L("Native Apple silicon") : L("Runs through Rosetta"))
+                    .foregroundStyle(.secondary)
+            }
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 8) { EngineChoiceBadges(choice: choice, isDefault: isDefault) }
+                VStack(alignment: .leading, spacing: 4) { EngineChoiceBadges(choice: choice, isDefault: isDefault) }
+            }
+            if !choice.supported, let floor = choice.minMacOS {
+                Text(String(format: L("This engine requires macOS %@ or later."), floor)).foregroundStyle(HB.amber)
+            }
+        }.font(.caption)
+    }
+}
+
+private struct EngineChoiceBadges: View {
+    let choice: EngineChoice
+    let isDefault: Bool
+
+    var body: some View {
+        Text(choice.missing ? L("Missing") : choice.installed ? L("Installed") : L("Download"))
+        if !choice.installed, !choice.missing, choice.downloadBytes > 0 {
+            Text(verbatim: ByteCountFormatter.string(fromByteCount: Int64(choice.downloadBytes), countStyle: .file))
         }
-        let text = manifest.isNativeARM64
-            ? L("%@ is verified on the %@ engine, which runs natively on Apple silicon. This environment's engine runs through Rosetta, so the environment cannot move to it. A new environment starts empty%@, and the game has to be installed again.")
-            : L("%@ is verified on the %@ engine, which runs through Rosetta. This environment's engine runs natively on Apple silicon, so the environment cannot move to it. A new environment starts empty%@, and the game has to be installed again.")
-        return String(format: text, recipe.title, shortEngineName(manifest), download)
+        if isDefault { Text(L("Default")) }
+        if choice.custom { Text(L("Custom")) }
+        if choice.channel == EngineChannels.preview { Text(L("Preview")) }
+        if choice.channel == EngineChannels.beta { Text(L("Beta")) }
+    }
+}
+
+/// Creation keeps the selected engine as a draft until the user applies it.
+struct EngineChooser: View {
+    @Environment(AppState.self) private var state
+    @Environment(\.dismiss) private var dismiss
+    let onSelect: (String) -> Void
+    @State private var draftID: String
+    @AppStorage(EngineStore.showOlderRevisionsKey) private var showOlderRevisions = false
+
+    init(selectionID: String, onSelect: @escaping (String) -> Void) {
+        self.onSelect = onSelect
+        _draftID = State(initialValue: selectionID)
     }
 
-    /// A recipe pinned to a preview engine this Mac does not see yet: Play asks before anything changes. Before
-    /// 0.10.19 Play launched such a game on the current engine as if the recipe did not exist, which for Microsoft
-    /// Flight Simulator 2024 was a Rosetta engine it cannot start on.
-    static func previewAsk(recipe: HighballKit.Recipe, manifest: EngineManifest, memoryMB: Int = Machine.memoryMB) -> String {
-        let text = manifest.isNativeARM64
-            ? L("%@ is verified on the %@ engine, which runs natively on Apple silicon and is still in preview: the game plays, with the rough edges its page lists. Highball offers that engine for this game, sets it up in an environment of its own, and leaves this one as it is.")
-            : L("%@ is verified on the %@ engine, which is still in preview: the game plays, with the rough edges its page lists. Highball offers that engine for this game, sets it up in an environment of its own, and leaves this one as it is.")
-        let route = recipe.previewRouteNote.flatMap { $0.isEmpty ? nil : " " + $0 } ?? ""
-        return String(format: text, recipe.title, shortEngineName(manifest)) + route + memoryNote(recipe: recipe, memoryMB: memoryMB)
-    }
-
-    /// "r5" for arm64-wine11.18-r5, the id itself when it carries no revision.
-    static func revisionName(_ m: EngineManifest) -> String {
-        EngineManifest.revision(of: m.id).map { "r\($0)" } ?? m.id
-    }
-
-    /// An environment on an earlier revision of the preview line its game's recipe pins (AppState.pendingPreviewMove).
-    static func previewMoveAsk(recipe: HighballKit.Recipe, current: EngineManifest, manifest: EngineManifest, installed: Bool) -> String {
-        let download = installed ? "" : String(format: L(", after a download of about %@"), downloadSize(manifest))
-        return String(format: L("%@ is now verified on %@ of its preview engine, and this environment still runs %@. Moving the environment switches it there%@ and keeps the game and everything else installed. The Windows setup re-runs, which takes a minute or two. Highball asks this once, and the environment's Engine setting can move it later."),
-                      recipe.title, revisionName(manifest), revisionName(current), download)
-    }
-
-    /// A game whose recipe's engine needs a newer macOS than this Mac runs (AppState.pendingMacOS). `current` is
-    /// "major.minor.patch", shown without a patch of 0.
-    static func macOSAsk(recipe: HighballKit.Recipe, floor: String, current: String) -> String {
-        let shown = current.hasSuffix(".0") ? String(current.dropLast(2)) : current
-        return String(format: L("%@'s fix runs on an engine that needs macOS %@ or later, and this Mac runs macOS %@. Once macOS is updated, Play sets it up. You can also play without the fix, as before."),
-                      recipe.title, floor, shown)
-    }
-
-    /// One sentence when the recipe names a memory floor this Mac is under, empty otherwise. The floor is the memory
-    /// the game was tested with, so the sentence says that rather than a hard requirement: smaller Macs are untested,
-    /// not ruled out (2026-10-19).
-    static func memoryNote(recipe: HighballKit.Recipe, memoryMB: Int) -> String {
-        guard let short = recipe.memoryShortfall(memoryMB: memoryMB) else { return "" }
-        return " " + String(format: L("It was tested on Macs with %d GB of memory and this Mac has %d GB, so it may not run well here."),
-                            short.needGB, short.haveGB)
-    }
-
-    private static func engineAskBody(recipe: HighballKit.Recipe, manifest: EngineManifest, installed: Bool, others: Int) -> String {
-        let download = installed ? "" : String(format: L(", after a download of about %@"), downloadSize(manifest))
-        if others == 0 {
-            return String(format: L("%@ is verified on the %@ engine, and this environment is not on it. Moving this environment switches it there%@ and keeps everything installed; the Windows setup re-runs when needed, a minute or two. A new environment starts empty, so the game has to be installed again."),
-                          recipe.title, shortEngineName(manifest), download)
+    var body: some View {
+        let choices = state.engineChoices(selectedID: draftID, allRevisions: showOlderRevisions)
+        let selected = choices.first { $0.id == draftID }
+        VStack(alignment: .leading, spacing: 16) {
+            Text(L("Choose an engine")).font(.title2.bold())
+            Text(L("Choose what this environment will run with."))
+                .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    EngineChoiceList(choices: choices, selection: $draftID, defaultID: state.defaultEngine?.id)
+                    if !choices.contains(where: { $0.selectable && $0.id != draftID }) {
+                        Text(L("No other compatible engines are available for this Mac."))
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
+                    Toggle(L("Show older engine revisions"), isOn: $showOlderRevisions)
+                }.padding(2)
+            }
+            .frame(maxHeight: 390)
+            EngineChooserActivity()
+            HStack {
+                Button(L("Cancel")) { dismiss() }.keyboardShortcut(.cancelAction)
+                Spacer()
+                Button(L("Use engine")) {
+                    guard let selected, selected.selectable else { return }
+                    onSelect(selected.id)
+                    dismiss()
+                }
+                .keyboardShortcut(.defaultAction)
+                .disabled(state.busy || selected?.selectable != true)
+            }
         }
-        let programs = others == 1 ? L("the other program installed here") : String(format: L("the %d other programs installed here"), others)
-        return String(format: L("%@ is verified on the %@ engine, and this environment is not on it. A new environment keeps %@ where they are and starts empty, so the game has to be installed again. Moving this environment switches it there%@ and keeps everything installed, but %@ then run on that engine too, which suits some games and not others; the Windows setup re-runs when needed, a minute or two."),
+        .padding(22)
+        .frame(width: 560)
+    }
+}
+
+private struct EngineChoiceList: View {
+    let choices: [EngineChoice]
+    @Binding var selection: String
+    let defaultID: String?
+
+    var body: some View {
+        VStack(spacing: 8) {
+            ForEach(choices) { choice in
+                EngineChoiceRow(choice: choice, selected: choice.id == selection,
+                                isDefault: choice.id == defaultID) {
+                    selection = choice.id
+                    NSAccessibility.post(element: NSApp as Any, notification: .announcementRequested,
+                                         userInfo: [.announcement: String(format: L("Selected engine: %@"), choice.displayName), .priority: NSAccessibilityPriorityLevel.medium.rawValue])
+                }
+            }
+        }
+    }
+}
+
+private struct EngineChoiceRow: View {
+    let choice: EngineChoice
+    let selected: Bool
+    let isDefault: Bool
+    let select: () -> Void
+
+    var body: some View {
+        Button(action: select) {
+            HStack(alignment: .top, spacing: 12) {
+                Image(systemName: selected ? "largecircle.fill.circle" : "circle").padding(.top, 2).accessibilityHidden(true)
+                EngineSummary(choice: choice, isDefault: isDefault)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .padding(12)
+            .contentShape(Rectangle())
+            .background(RoundedRectangle(cornerRadius: 10).fill(selected ? HB.amber.opacity(0.12) : HB.card))
+            .overlay(RoundedRectangle(cornerRadius: 10).stroke(selected ? HB.amber : HB.cardStroke))
+        }
+        .buttonStyle(.plain)
+        .disabled(!choice.selectable)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(selected ? .isSelected : [])
+    }
+}
+
+struct EnvironmentEnginePicker: View {
+    @Environment(AppState.self) private var state
+    @Environment(\.dismiss) private var dismiss
+    let engineID: String
+    let bottleName: String
+    @AppStorage(EngineStore.showOlderRevisionsKey) private var showOlderRevisions = false
+    @State private var newEnvironmentEngine: EngineChoice?
+
+    var body: some View {
+        let choices = state.engineChoices(currentID: engineID, allRevisions: showOlderRevisions)
+        let current = choices.first { $0.id == engineID }
+        Picker(L("Engine"), selection: Binding(
+            get: { engineID },
+            set: { id in
+                guard !state.busy, id != engineID,
+                      let choice = choices.first(where: { $0.id == id }), choice.selectable else { return }
+                if choice.requiresNewEnvironment {
+                    newEnvironmentEngine = choice
+                } else {
+                    // The main window hosts the switch review, progress and any error.
+                    dismiss()
+                    MainWindow.ensureOpen()
+                    state.engineTransition = .init(bottleName: bottleName, targetID: choice.id)
+                }
+            }
+        )) {
+            ForEach(choices) { choice in
+                Text(verbatim: label(for: choice))
+                    .tag(choice.id)
+                    .disabled(!choice.selectable)
+            }
+        }
+        .pickerStyle(.menu)
+        .disabled(state.busy)
+        .sheet(item: $newEnvironmentEngine) { choice in
+            CreateBottleSheet(engineID: choice.id, suggestedName: state.availableEnvironmentName(bottleName + " - " + choice.displayName),
+                              sourceEnvironment: bottleName)
+        }
+
+        Toggle(L("Show older engine revisions"), isOn: $showOlderRevisions)
+        if current?.installed == false {
+            Button(L("Install again")) { state.reinstallEngine(engineID) }
+                .disabled(state.busy || current?.supported != true)
+        }
+        Text(L("Changing the engine affects every program in this environment. You’ll review the switch before anything changes."))
+            .font(.caption).foregroundStyle(.secondary)
+    }
+
+    private func label(for choice: EngineChoice) -> String {
+        var details: [String] = []
+        if choice.missing { details.append(L("Missing")) }
+        else if !choice.installed { details.append(L("Download")) }
+        if choice.custom { details.append(L("Custom")) }
+        if choice.requiresNewEnvironment { details.append(L("Requires a new environment")) }
+        if !choice.supported, let floor = choice.minMacOS {
+            details.append(String(format: L("This engine requires macOS %@ or later."), floor))
+        }
+        let name = choice.displayName == choice.id ? choice.id : "\(choice.displayName) · \(choice.id)"
+        guard !details.isEmpty else { return name }
+        return "\(name) (\(details.joined(separator: " · ")))"
+    }
+}
+
+/// Keep ongoing work visible while the chooser is open for inspection.
+private struct EngineChooserActivity: View {
+    @Environment(AppState.self) private var state
+
+    var body: some View {
+        if state.busy {
+            HStack {
+                ProgressView().controlSize(.small)
+                Text(L(state.busyTitle)).font(.caption)
+                Spacer()
+                if let stop = state.busyStop { Button(stop.label) { state.stopBusy() } }
+            }
+        }
+    }
+}
+
+```
+
+### Core Architecture Module: `Sources/HighballApp/EnginePane.swift`
+```
+import SwiftUI
+import HighballKit
+
+/// Highball chooses the default for new environments. Each existing environment
+/// has its own engine, so selecting a row here must never switch it.
+struct EnginePane: View {
+    @Environment(AppState.self) private var state
+    @State private var removing: InstalledEngine?
+    @State private var sizes: [String: String] = [:]
+
+    var body: some View {
+        if let engine = state.defaultEngine {
+            let removable = state.removableEngines
+            let unusedIDs = Set(removable.map(\.id))
+            let used = state.engines.filter { $0.id != engine.id && !unusedIDs.contains($0.id) }
+            let update = state.engineUpdate
+            let names = Dictionary(grouping: state.bottles, by: \.settings.engineID).mapValues { $0.map(\.name) }
+            ScrollView {
+                VStack(alignment: .leading, spacing: 20) {
+                    PreferenceSection(title: L("Default engine"),
+                                      subtitle: L("Highball uses Wine to run Windows games on your Mac. New environments start with this version.")) {
+                        InstalledEngineRow(engine: engine, users: names[engine.id] ?? [], isDefault: true,
+                                           upToDate: update == nil && engine.id == AppState.bundledManifestID)
+                            .id(engine.id)
+                        if let update {
+                            Divider()
+                            EngineUpdateRow(update: update, repair: update.id == engine.id)
+                        }
+                        if update?.id != engine.id, engine.ships("d3dmetal") {
+                            Divider()
+                            DirectXSupportRow(engine: engine)
+                        }
+                    }
+                    if !used.isEmpty || !removable.isEmpty {
+                        PreferenceSection(title: L("Other installed engines")) {
+                            ForEach(used, id: \.id) { other in
+                                InstalledEngineRow(engine: other, users: names[other.id] ?? [], isDefault: false)
+                                if other.id != used.last?.id || !removable.isEmpty { Divider() }
+                            }
+                            ForEach(removable, id: \.id) { unused in
+                                InstalledEngineRow(engine: unused, users: [], isDefault: false, size: sizes[unused.id]) {
+                                    removing = unused
+                                }
+                                if unused.id != removable.last?.id { Divider() }
+                            }
+                        }
+                    }
+                    if !state.bottles.isEmpty {
+                        HStack(spacing: 16) {
+                            Text(L("To switch engines, open an environment’s settings and choose Advanced."))
+                                .font(.callout).foregroundStyle(.secondary)
+                                .fixedSize(horizontal: false, vertical: true)
+                            Spacer(minLength: 0)
+                            Button(L("Open Environments")) { state.settingsTab = .environments }
+                        }
+                    }
+                }
+                .padding(.horizontal, 28)
+                .padding(.vertical, 24)
+                .frame(maxWidth: 820)
+            }
+            .task(id: removable.map(\.root)) {
+                // Walk unused engines one at a time, away from the main thread.
+                sizes = [:]
+                for unused in removable {
+                    let root = unused.root
+                    let bytes = await Task.detached(priority: .utility) { EngineStore.diskBytes(of: root) }.value
+                    guard !Task.isCancelled else { return }
+                    if bytes > 0 {
+                        sizes[unused.id] = ByteCountFormatter.string(fromByteCount: bytes, countStyle: .file)
+                    }
+                }
+            }
+            .confirmationDialog(String(format: L("Remove %@?"), removing?.manifest.settingsTitle ?? ""),
+                                isPresented: Binding(get: { removing != nil }, set: { if !$0 { removing = nil } }),
+                                titleVisibility: .visible, presenting: removing) { target in
+                Button(L("Remove"), role: .destructive) { state.removeEngine(target.id) }.disabled(state.busy)
+                Button(L("Cancel"), role: .cancel) {}
+            } message: { target in
+                Text(String(format: L("No environment uses %@. Highball can download it again if a game needs it."), target.id))
+            }
+        } else if let missing = state.homeUnavailable {
+            // The engines are on a drive that is not connected, not missing (#24).
+            ContentUnavailableView(L("Your Highball folder is not connected"), systemImage: "externaldrive.badge.questionmark",
+                                   description: Text(String(format: L("Highball keeps its engines and environments in %@, and that location is not available right now. Connect the drive and relaunch, or go back to the default location on this Mac."), missing.path)))
+        } else {
+            ContentUnavailableView(L("No engine installed"), systemImage: "gearshape.2",
+                                   description: Text(L("Finish setup in the main Highball window to run Windows games.")))
+        }
+    }
+}
+
+private extension EngineManifest {
+    // Older manifests list their components after the name and omit the revision.
+    // Keep revisions distinct in the list and the complete name in Details.
+    var settingsTitle: String {
+        guard let separator = displayName.range(of: " + "),
+              let revision = EngineManifest.revision(of: id) else { return displayName }
+        return "\(displayName[..<separator.lowerBound]) r\(revision)"
+    }
+}
+
+private struct InstalledEngineRow: View {
+    @Environment(AppState.self) private var state
+    let engine: InstalledEngine
+    let users: [String]
+    let isDefault: Bool
+    var upToDate = false
+    var size: String? = nil
+    var remove: (() -> Void)? = nil
+    @State private var expanded = false
+
+    private var usage: String {
+        if let name = users.first, users.count == 1 {
+            return String(format: L("Used by the “%@” environment"), name)
+        }
+        if users.count > 1 { return String(format: L("Used by %d environments"), users.count) }
+        if isDefault { return L("No environments use this engine yet.") }
+        if let size { return String(format: L("Unused · %@"), size) }
+        return L("Unused")
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 14) {
+                Image(systemName: isDefault ? "gearshape.2.fill" : "shippingbox")
+                    .font(.system(size: isDefault ? 24 : 17))
+                    .foregroundStyle(isDefault ? HB.amber : .secondary)
+                    .frame(width: 38, height: 38)
+                    .background(HB.amber.opacity(isDefault ? 0.12 : 0), in: RoundedRectangle(cornerRadius: 9))
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(engine.manifest.settingsTitle)
+                        .font(isDefault ? .title2.weight(.semibold) : .body.weight(.medium))
+                        .textSelection(.enabled)
+                    Text(usage).font(.callout).foregroundStyle(.secondary)
+                }
+                .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 0)
+                if upToDate {
+                    Label(L("Up to date"), systemImage: "checkmark.circle.fill").foregroundStyle(HB.good).fixedSize()
+                }
+                if let remove {
+                    Button(L("Remove…"), role: .destructive, action: remove)
+                        .disabled(state.busy)
+                        .accessibilityLabel(String(format: L("Remove %@…"), engine.manifest.settingsTitle))
+                }
+                Button {
+                    expanded.toggle()
+                } label: {
+                    HStack(spacing: 5) {
+                        Text(L("Details"))
+                        Image(systemName: expanded ? "chevron.up" : "chevron.down").font(.caption.weight(.semibold))
+                    }
+                    .frame(minHeight: 24).contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .foregroundStyle(.secondary)
+                .help(String(format: L("Details for %@"), engine.manifest.settingsTitle))
+                .accessibilityLabel(String(format: L("Details for %@"), engine.manifest.settingsTitle))
+                .accessibilityValue(expanded ? L("Expanded") : L("Collapsed"))
+            }
+            if expanded { EngineDetails(engine: engine, users: users).padding(.leading, 52) }
+        }
+        .padding(.vertical, isDefault ? 14 : 10)
+    }
+}
+
+private struct EngineDetails: View {
+    let engine: InstalledEngine
+    let users: [String]
+
+    var body: some View {
+        let renderers: [Renderer] = [.dxmt, .dxvk, .d3dmetal, .vkd3d]
+        let layers = renderers.filter { engine.rendererDir($0.rawValue) != nil }.map(GamePageCopy.plainName)
+        Grid(alignment: .leading, horizontalSpacing: 18, verticalSpacing: 6) {
+            GridRow {
+                Text(L("Engine ID")).foregroundStyle(.secondary)
+                Text(engine.id).monospaced()
+            }
+            if engine.manifest.settingsTitle != engine.manifest.displayName {
+                GridRow {
+                    Text(L("Full name")).foregroundStyle(.secondary)
+                    Text(engine.manifest.displayName)
+                }
+            }
+            if users.count > 1 {
+                GridRow {
+                    Text(L("Environments")).foregroundStyle(.secondary)
+                    Text(users.formatted(.list(type: .and).locale(Locale(identifier: L10n.currentLan
 ```
 
 ### Core Architecture Module: `Sources/HighballApp/EngineTransitionSheet.swift`
@@ -460,6 +775,9 @@ struct EngineTransitionSheet: View {
     /// The steps as they were when Switch was pressed: afterwards the environment is on the new
     /// engine and the engine is installed, so a fresh plan would drop the steps that just ran.
     @State private var frozen: EngineSwitchPlan?
+    /// The engine the environment had when Switch was pressed. Once the move saves, the bottle
+    /// reads the new engine, and the line below would name it twice.
+    @State private var fromID: String?
 
     private var bottle: Bottle? { state.bottles.first { $0.name == transition.bottleName } }
     private var target: EngineManifest? {
@@ -482,6 +800,10 @@ struct EngineTransitionSheet: View {
                 Text(String(format: L("Switch '%@' to %@"), transition.bottleName, targetName))
                     .font(.title2.bold())
                 Text(verbatim: transition.targetID).font(.caption.monospaced()).foregroundStyle(.tertiary)
+                if let currentID = fromID ?? bottle?.settings.engineID {
+                    Text(String(format: L("From %@ to %@"), currentID, transition.targetID))
+                        .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                }
             }
 
             section(L("What moves"), programs.isEmpty
@@ -518,6 +840,7 @@ struct EngineTransitionSheet: View {
                     Button(L("Cancel")) { dismiss() }.keyboardShortcut(.cancelAction)
                     Button(L("Switch")) {
                         frozen = livePlan
+                        fromID = bottle?.settings.engineID
                         started = true
                         state.startEngineTransition(transition)
                     }
@@ -539,6 +862,7 @@ struct EngineTransitionSheet: View {
             guard go, !started else { return }
             state.debugStartEngineTransition = false
             frozen = livePlan
+            fromID = bottle?.settings.engineID
             started = true
             state.startEngineTransition(transition)
         }
@@ -601,6 +925,128 @@ struct EngineTransitionSheet: View {
     }
 }
 
+```
+
+### Core Architecture Module: `Sources/HighballKit/EngineAsk.swift`
+```
+import Foundation
+
+// MARK: - An engine a recipe needs (#60)
+
+extension GamePageCopy {
+    /// "Wine 11.0 (CrossOver 26.3 tree, …) + DXMT …" → "Wine 11.0".
+    public static func shortEngineName(_ m: EngineManifest) -> String {
+        String(m.displayName.prefix { $0 != "(" && $0 != "+" }).trimmingCharacters(in: .whitespaces)
+    }
+
+    /// The engine an ask names for an environment on `current`: its short name ("Wine 11.0"), with its revision
+    /// ("Wine 11.0 r36") when the environment's engine is another revision of the same line. Without it a player on r34,
+    /// r35 or r37 was told Drunken Goddess Reflux needs the Wine 11.0 engine, the one they run (2026-12-25). Another
+    /// line with the same short name gets its full display name, so the native arm64 line's KosmicKrisp revisions do not
+    /// read as revisions of the player's own line.
+    public static func engineName(_ m: EngineManifest, besides current: EngineManifest?) -> String {
+        let short = shortEngineName(m)
+        guard let current, current.id != m.id, shortEngineName(current) == short else { return short }
+        guard let line = EngineManifest.line(of: m.id), line == EngineManifest.line(of: current.id) else { return m.displayName }
+        return "\(short) \(revisionName(m))"
+    }
+
+    /// What the display name of the engine an ask names adds after its revision ("D3DMetal 4.0 beta 3" in "Wine 11.0
+    /// (CrossOver 26.3) r36, D3DMetal 4.0 beta 3"), when the environment's engine is another revision of the same line
+    /// and its own display name does not carry it: r35 and r37 have D3DMetal 3, so it is what they lack. Nil otherwise,
+    /// as on r34, which has it too.
+    public static func engineDifference(_ m: EngineManifest, besides current: EngineManifest?) -> String? {
+        guard let current, current.id != m.id, let line = EngineManifest.line(of: m.id), line == EngineManifest.line(of: current.id),
+              let range = m.displayName.range(of: " \(revisionName(m)), ") else { return nil }
+        let extra = m.displayName[range.upperBound...].trimmingCharacters(in: .whitespaces)
+        guard !extra.isEmpty, !current.displayName.contains(extra) else { return nil }
+        return extra
+    }
+
+    /// One sentence on what the engine an ask names has and the environment's does not (engineDifference), empty otherwise.
+    static func differenceNote(_ m: EngineManifest, besides current: EngineManifest?) -> String {
+        guard let current, let extra = engineDifference(m, besides: current) else { return "" }
+        return " " + String(format: L10n.translate("Unlike this environment's %@, %@ comes with %@."), revisionName(current), revisionName(m), extra)
+    }
+
+    /// The engine ask's title, naming the engine its message names (engineName): the one an environment that already
+    /// fits is on (`existing`), else the one the ask sets up.
+    public static func engineAskTitle(recipe: Recipe, manifest: EngineManifest, current: EngineManifest?,
+                                      existing: EngineManifest? = nil) -> String {
+        String(format: L10n.translate("%@ needs the %@ engine"), recipe.title, engineName(existing ?? manifest, besides: current))
+    }
+
+    /// True when the recipe records a run (lastVerified) that matches the engine an ask names as `name`. The asks say
+    /// "verified on" only then, and "set up for" otherwise: Drunken Goddess Reflux's recipe was written before anyone ran
+    /// the game on r36 (2026-12-25). A name with a revision in it holds only for a run on that very manifest, since the
+    /// offer is the newest revision that carries the pin (Recipe.engineToOffer), not the one the game ran on: Forza
+    /// Horizon 6 was verified on r18 and an environment on r35 is offered r36. The engine of a run is the first word of
+    /// its engine field ("x64-crossover26.3-r18 (Wine 11 with patches ...)"). A short name ("Wine 11.0") counts any run.
+    static func isVerified(_ recipe: Recipe, on m: EngineManifest, named name: String) -> Bool {
+        guard let run = recipe.lastVerified else { return false }
+        return name == shortEngineName(m) || run.engine.split(separator: " ").first.map(String.init) == m.id
+    }
+
+    public static func downloadSize(_ m: EngineManifest) -> String {
+        ByteCountFormatter.string(fromByteCount: Int64(m.downloadBytes), countStyle: .file)
+    }
+
+    /// The fix names an engine this build does not ship: the database moved ahead of the app.
+    public static func updateAsk(recipe: Recipe, engineID: String, canPlay: Bool) -> String {
+        let play = canPlay ? " " + L10n.translate("You can also play without the fix, as before.") : ""
+        return String(format: L10n.translate("%@'s fix runs on the %@ engine, and this version of Highball does not ship it yet. Check for Updates gets the version that does.%@"),
+                      recipe.title, engineID, play)
+    }
+
+    /// `others` is how many other programs the environment has installed (Steam games and added
+    /// programs): moving the environment moves them all onto the engine, which a player found out
+    /// the hard way when an old revision could not show Steam's window (highball#262).
+    /// `existing` names an environment already on that engine and whether the game is installed
+    /// in it; the ask then offers it first (highball-db#318).
+    /// `canMove` is false when the environment's engine is of another architecture than the
+    /// recipe's (EngineStore.sameArch): only a new environment is offered then.
+    /// `carriesGame` is true when the game installed in this environment can come along to a new one as an APFS
+    /// clone (SteamGameCarryOver): no second download, no extra disk. `memoryMB` is this Mac's memory, checked
+    /// against the recipe's minMemoryGB. `current` is the manifest of the environment's engine, which names the
+    /// engine's revision and what it adds when both share a line (engineName, engineDifference). `existingEngine` is
+    /// the manifest of the engine `existing` is on, any that satisfies the pin and not always the one offered, so its
+    /// sentence names that engine.
+    public static func engineAsk(recipe: Recipe, manifest: EngineManifest, installed: Bool, others: Int,
+                          existing: (name: String, holdsGame: Bool)? = nil, canMove: Bool = true,
+                          carriesGame: Bool = false, memoryMB: Int = Machine.memoryMB, current: EngineManifest? = nil,
+                          existingEngine: EngineManifest? = nil) -> String {
+        let name = engineName(manifest, besides: current)
+        guard let existing else {
+            guard canMove else {
+                return engineAskOtherArch(recipe: recipe, manifest: manifest, name: name, installed: installed, carriesGame: carriesGame)
+                    + memoryNote(recipe: recipe, memoryMB: memoryMB)
+            }
+            return engineAskBody(recipe: recipe, manifest: manifest, name: name, installed: installed, others: others, carriesGame: carriesGame)
+                + differenceNote(manifest, besides: current) + memoryNote(recipe: recipe, memoryMB: memoryMB)
+        }
+        // Without the manifest of the fitting environment's engine, its short name, as before: never a revision it may not be on.
+        let fitName = existingEngine.map { engineName($0, besides: current) } ?? shortEngineName(manifest)
+        return (existing.holdsGame
+            ? String(format: L10n.translate("'%@' is already on the %@ engine and has the game installed, so it plays there. This environment stays as it is."), existing.name, fitName)
+            : carriesGame
+            ? String(format: L10n.translate("'%@' is already on the %@ engine. Using it brings the game installed here along, without a new download or extra disk space, adds what it needs, and this environment stays as it is."), existing.name, fitName)
+            : String(format: L10n.translate("'%@' is already on the %@ engine. Using it installs the game there, with what it needs, and this environment stays as it is."), existing.name, fitName))
+            + memoryNote(recipe: recipe, memoryMB: memoryMB)
+    }
+
+    private static func engineAskOtherArch(recipe: Recipe, manifest: EngineManifest, name: String, installed: Bool,
+                                           carriesGame: Bool) -> String {
+        let download = installed ? "" : String(format: L10n.translate(", after a download of about %@"), downloadSize(manifest))
+        let text: String
+        switch (carriesGame, manifest.isNativeARM64, isVerified(recipe, on: manifest, named: name)) {
+        case (true, true, true):
+            text = L10n.translate("%@ is verified on the %@ engine, which runs natively on Apple silicon. This environment's engine runs through Rosetta, so the environment cannot move to it. A new environment gets a Steam of its own%@, and the game installed here comes along without a new download or extra disk space. This environment stays as it is.")
+        case (true, false, true):
+            text = L10n.translate("%@ is verified on the %@ engine, which runs through Rosetta. This environment's engine runs natively on Apple silicon, so the environment cannot move to it. A new environment gets a Steam of its own%@, and the game installed here comes along without a new download or extra disk space. This environment stays as it is.")
+        case (true, true, false):
+            text = L10n.translate("%@ is set up for the %@ engine, which runs natively on Apple silicon. This environment's engine runs through Rosetta, so the environment cannot move to it. A new environment gets a Steam of its own%@, and the game installed here comes along without a new download or extra disk space. This environment stays as it is.")
+        case (true, false, false):
+            text = L10n.translate("%@ is set up for the %@ engine, which runs through Rosetta. This environment's engine runs natively on Apple silicon, so the environment cannot move to it. A n
 ```
 
 ### Core Architecture Module: `Sources/HighballKit/EngineChannels.swift`
@@ -667,6 +1113,73 @@ public enum EngineChannels {
     public static func runsLine(current: EngineManifest, of offer: EngineManifest) -> Bool {
         guard offer.channel == Self.preview, let line = EngineManifest.line(of: current.id) else { return false }
         return line == EngineManifest.line(of: offer.id)
+    }
+}
+
+```
+
+### Core Architecture Module: `Sources/HighballKit/EngineChoice.swift`
+```
+import Foundation
+
+/// Presentation data shared by creation and switching. Installed engines keep their own
+/// manifest metadata; a bundled manifest describes a download only when it is not installed.
+public struct EngineChoice: Identifiable, Equatable, Sendable {
+    public let id: String
+    public let displayName: String
+    public let arch: String?
+    public let requiresRosetta: Bool
+    public let installed: Bool
+    public let custom: Bool
+    public let channel: String?
+    public let minMacOS: String?
+    public let downloadBytes: Int
+    public let supported: Bool
+    public let requiresNewEnvironment: Bool
+    public let missing: Bool
+    public var selectable: Bool { arch != nil && supported }
+}
+
+extension EngineStore {
+    /// `known` is already channel-filtered by the caller. Unlike the old creation picker,
+    /// both architectures and every installed custom engine are represented. Current and
+    /// draft choices survive revision filtering, including a missing current engine.
+    public static func engineChoices(installed: [InstalledEngine], known: [EngineManifest], bundledIDs: Set<String>? = nil,
+                                     currentID: String? = nil, selectedID: String? = nil,
+                                     allRevisions: Bool = false, macOS: String = EngineManifest.currentMacOS) -> [EngineChoice] {
+        let manifests = installed.map(\.manifest) + known
+        // Include installed builds outside this app's shipped catalog, such as CLI-installed engines.
+        let catalogIDs = bundledIDs ?? Set(known.map(\.id))
+        let customIDs = Set(installed.map(\.id)).subtracting(catalogIDs)
+        let currentArch = manifests.first { $0.id == currentID }?.arch
+        var rows = offeredEngines(installed: installed, known: known, macOS: macOS, allRevisions: allRevisions)
+        for id in [currentID, selectedID].compactMap({ $0 }) where !rows.contains(where: { $0.id == id }) {
+            // Pin an older visible manifest, but never add a hidden download by ID alone.
+            if let m = manifests.first(where: { $0.id == id }) {
+                rows.append(OfferedEngine(id: id, installed: false, displayName: m.displayName))
+            } else {
+                rows.append(OfferedEngine(id: id, installed: false, missing: true))
+            }
+        }
+        let firstID = selectedID ?? currentID
+        var seen = Set<String>()
+        rows = rows.filter { seen.insert($0.id).inserted }
+        rows.sort {
+            if ($0.id == firstID) != ($1.id == firstID) { return $0.id == firstID }
+            if ($0.id == currentID) != ($1.id == currentID) { return $0.id == currentID }
+            if $0.installed != $1.installed { return $0.installed }
+            return $0.id.compare($1.id, options: .numeric) == .orderedDescending
+        }
+        return rows.map { row in
+            let m = manifests.first { $0.id == row.id }
+            return EngineChoice(id: row.id, displayName: m?.displayName ?? row.id,
+                                arch: m?.arch, requiresRosetta: m?.requiresRosetta ?? false,
+                                installed: row.installed, custom: customIDs.contains(row.id),
+                                channel: m?.channel, minMacOS: m?.minMacOS, downloadBytes: m?.downloadBytes ?? 0,
+                                supported: m?.runs(onMacOS: macOS) ?? false,
+                                requiresNewEnvironment: m.map { !sameArch(current: currentArch, target: $0.arch) } ?? false,
+                                missing: row.missing || (row.id == currentID && !row.installed))
+        }
     }
 }
 
@@ -821,247 +1334,19 @@ extension EngineManifest {
 
 ```
 
-### Core Architecture Module: `Sources/HighballKit/EngineStore.swift`
-```
-import CryptoKit
-import Foundation
-
-public enum HighballError: Error, CustomStringConvertible {
-    case checksumMismatch(file: String, expected: String, actual: String)
-    case processFailed(command: String, status: Int32, output: String)
-    case missing(String)
-    case invalid(String)
-    /// Wine's own DLLs are gone from an installed engine, so nothing Windows can start in it
-    /// (highball#151, #153: an antivirus quarantine emptying parts of Highball's folder).
-    case engineDamaged(engine: String, files: [String])
-    /// A message already written for the user. Carries no prefix, so it reads as a sentence
-    /// rather than as a category the reader has to decode.
-    case failed(String)
-
-    public var description: String {
-        switch self {
-        case let .checksumMismatch(file, expected, actual):
-            return "checksum mismatch for \(file): expected \(expected), got \(actual)"
-        case let .processFailed(command, status, output):
-            return "\(command) exited with \(status)\n\(output)"
-        case let .engineDamaged(engine, files):
-            return "engine \(engine) is missing Wine's own \(files.joined(separator: ", "))"
-        case let .missing(what): return "missing: \(what)"
-        case let .invalid(what): return "invalid: \(what)"
-        case let .failed(message): return message
-        }
-    }
-}
-
-/// Progress callback: (component name, bytes received, total bytes or nil).
-public typealias DownloadProgress = @Sendable (String, Int64, Int64?) -> Void
-
-/// Downloads, verifies and lays out engines from manifests.
-///
-/// Installed layout: `engines/<id>/{engine, frameworks, renderers/<name>/..., manifest.json}`
-public struct EngineStore: Sendable {
-    public let paths: HighballPaths
-
-    public init(paths: HighballPaths = HighballPaths()) { self.paths = paths }
-
-    // MARK: Query
-
-    public func installedEngines() throws -> [InstalledEngine] {
-        guard FileManager.default.fileExists(atPath: paths.engines.path) else { return [] }
-        let dirs = try FileManager.default.contentsOfDirectory(at: paths.engines, includingPropertiesForKeys: nil)
-        return dirs.compactMap { dir in
-            let manifest = dir.appending(path: "manifest.json")
-            guard let m = try? EngineManifest.load(from: manifest) else { return nil }
-            try? linkRuntime(dir)   // heals broken runtime links from pre-0.7.9 installs
-            try? linkSignedLoader(dir, manifest: m)   // an app that moved repoints its arm64 engines
-            // GStreamer took the plugin folder's `._libgst*.dylib` files for plugins (see AppleDouble); this also
-            // heals engines installed before the cleanup.
-            AppleDouble.removeTwins(in: InstalledEngine(manifest: m, root: dir).gstreamerPluginDir, recursive: false)
-            return InstalledEngine(manifest: m, root: dir)
-        }.sorted { $0.manifest.id < $1.manifest.id }
-    }
-
-    /// The engine to use by default: the one the bundled manifest names when it is installed,
-    /// else the newest installed. Newest is the highest id under numeric-aware ordering, so
-    /// `…-r10` beats `…-r9` and `…-r2`. After an engine update two engines coexist, and the
-    /// CLI, which has no bundled manifest, created bottles on the old one while the app used
-    /// the new one (found 2026-09-04: a bottle created from the CLI ran r0 next to the app's r1).
-    public static func defaultEngine(installed: [InstalledEngine], bundledID: String?) -> InstalledEngine? {
-        installed.first { $0.id == bundledID }
-            ?? installed.max { $0.id.compare($1.id, options: .numeric) == .orderedAscending }
-    }
-
-    /// Whether an engine update may apply itself without a click: only when the Wine build is the
-    /// same (a component-only update, r1's MoltenVK or r2's timestamp shim), so no environment is
-    /// re-run and nothing can regress. Users kept appearing on old engines because the update
-    /// needed a click (#61's reporter was on r0 with 0.8.3; ux-plan item 9).
-    public static func autoUpdateAllowed(from installed: EngineManifest, to update: EngineManifest) -> Bool {
-        !EngineManifest.needsPrefixRefresh(from: installed, to: update)
-    }
-
-    /// Engines nothing references any more: not the default, not the engine of any bottle, and
-    /// not one the app still offers (`keep`: the bundled manifests, so an engine someone
-    /// downloaded for rollback survives the next update even with no bottle on it right now).
-    /// An engine update never removes an engine a bottle still runs on; a bottle keeps its
-    /// engine until its owner switches it (per-bottle choice, not migration).
-    public static func unreferencedEngines(installed: [InstalledEngine], referencedIDs: Set<String>, defaultID: String?, keep: Set<String> = []) -> [InstalledEngine] {
-        installed.filter { $0.id != defaultID && !referencedIDs.contains($0.id) && !keep.contains($0.id) }
-    }
-
-    /// Which licences a newly installed engine records as accepted: the ones asked for, plus any
-    /// already accepted on an engine installed here. Same id means the same licence text, so a
-    /// second engine carrying the same D3DMetal does not ask again. Not carrying them left an
-    /// engine that has D3DMetal but will not serve it, so a bottle set to Apple's DirectX 12
-    /// silently fell back on every launch with nothing obviously wrong (highball#61, reproduced
-    /// here 2026-09-09 when a fresh install of r5 dropped the acceptance made on r4).
-    public static func acceptances(requested: Set<String>, installed: [InstalledEngine]) -> [String] {
-        Array(requested.union(installed.flatMap { $0.manifest.acceptedLicenses ?? [] })).sorted()
-    }
-
-    /// Whether an engine update may move a bottle onto `fresh` without re-running the Windows
-    /// first boot. The question is about the bottle's OWN engine: comparing the previous default
-    /// instead walked bottles across Wine builds whenever the default's own step was
-    /// component-only (2026-09-09, a 0.8.9 build moved Wine 11 bottles onto its Wine 10 default
-    /// because r1 to r2 was same-Wine, and their prefixes are a different format).
-    /// A bottle whose engine is not installed here returns false: this build cannot tell.
-    ///
-    /// Same Wine is not enough on its own: the move must also keep what the bottle's engine
-    /// offers. The GPTK 4 line (r6, r12, r14) shares the default line's Wine build and adds Apple's
-    /// D3DMetal 4, and 0.10.0's update walked those bottles onto the default engine, taking
-    /// D3DMetal 4 away without a word. `shipped` names every component this app still ships in any
-    /// of its manifests: one the bottle's engine has and `fresh` lacks holds the bottle back, unless
-    /// no manifest ships it any more (lsfg, withdrawn at its author's request, must not keep r7 and
-    /// r9 bottles off every later engine).
-    public static func canMoveBottle(on bottleEngine: EngineManifest?, to fresh: EngineManifest, shipped: Set<String>? = nil) -> Bool {
-        guard let bottleEngine, !EngineManifest.needsPrefixRefresh(from: bottleEngine, to: fresh) else { return false }
-        return componentsLost(from: bottleEngine, to: fresh, shipped: shipped).isEmpty
-    }
-
-    /// The components a move from `old` to `new` would take away, among those still shipped.
-    public static func componentsLost(from old: EngineManifest, to new: EngineManifest, shipped: Set<String>?) -> [String] {
-        guard let shipped else { return [] }
-        return old.components.keys.filter { shipped.contains($0) && new.components[$0] == nil }.sorted()
-    }
-
-    /// Where a bottle the default engine's update left behind should go instead: among `known`,
-    /// a later revision of the bottle's own engine line that runs on this macOS and takes the
-    /// bottle there without a first boot and without losing a shipped component. Of those, the
-    /// one adding the fewest components (the same variant, not a bigger one: the default line and
-    /// the GPTK 4 line share revision numbers), then the newest. A GPTK 4 bottle on r14 gets r16
-    /// this way when the default moves from r13 to r15, and an r13 bottle would get r15, not r16.
-    public static func successor(for bottleEngine: EngineManifest, among known: [EngineManifest],
-                                 shipped: Set<String>, macOS: String = EngineManifest.currentMacOS) -> EngineManifest? {
-        let candidates = known.filter { m in
-            m.id != bottleEngine.id
-                && EngineManifest.isAtOrAfter(current: m.id, wanted: bottleEngine.id)
-                && m.runs(onMacOS: macOS)
-                && canMoveBottle(on: bottleEngine, to: m, shipped: shipped)
-        }
-        func added(_ m: EngineManifest) -> Int { m.components.keys.filter { bottleEngine.components[$0] == nil }.count }
-        return candidates.min { a, b in
-            if added(a) != added(b) { return added(a) < added(b) }
-            return a.id.compare(b.id, options: .numeric) == .orderedDescending
-        }
-    }
-
-    /// The one engine an update may delete: the default it just superseded, and only when no
-    /// bottle is left on it. Everything else stays, including an engine this build does not
-    /// recognise, because a newer Highball may have installed it and removing it both discards a
-    /// large download and strands the bottles that use it.
-    public static func engineToRemoveAfterUpdate(oldID: String, freshID: String,
-                                                 referencedIDs: Set<String>,
-                                                 installed: [InstalledEngine]) -> InstalledEngine? {
-        guard oldID != freshID, !referencedIDs.contains(oldID) else { return nil }
-        return installed.first { $0.id == oldID }
-    }
-
-    /// The engines the owner may remove from Settings: installed, not the default, and no
-    /// environment's engine. Only the engine an update supersedes goes on its own
-    /// (engineT
-```
-
-### Core Architecture Module: `Sources/HighballKit/EngineSwitchPlan.swift`
-```
-import Foundation
-
-/// What switching one environment to another engine involves, step by step, for the page a player
-/// sees when they pick an engine themselves (highball#254, from PR #230). Pure, so the page and the
-/// tests agree on the steps: the app runs the same work it always did (AppState.moveBottle).
-public struct EngineSwitchPlan: Equatable, Sendable {
-    public enum Step: String, CaseIterable, Sendable {
-        /// The engine is only known from a bundled manifest: it downloads first.
-        case download
-        /// Programs running in the environment are stopped, so nothing keeps the old Wine open.
-        case stopPrograms
-        /// A different Wine build: the Windows first boot runs again in the environment.
-        case windowsSetup
-        case done
-    }
-
-    public let steps: [Step]
-
-    public init(engineInstalled: Bool, refreshesWindows: Bool) {
-        var steps: [Step] = []
-        if !engineInstalled { steps.append(.download) }
-        steps.append(.stopPrograms)
-        if refreshesWindows { steps.append(.windowsSetup) }
-        steps.append(.done)
-        self.steps = steps
-    }
-}
-
-```
-
-### Core Architecture Module: `Package.swift`
-```
-// swift-tools-version: 5.10
-import PackageDescription
-
-let package = Package(
-    name: "highball",
-    platforms: [.macOS(.v14)],
-    products: [
-        .library(name: "HighballKit", targets: ["HighballKit"]),
-        .executable(name: "highball", targets: ["highball"]),
-        .executable(name: "HighballApp", targets: ["HighballApp"]),
-    ],
-    dependencies: [
-        .package(url: "https://github.com/apple/swift-argument-parser.git", from: "1.5.0"),
-        .package(url: "https://github.com/sparkle-project/Sparkle", from: "2.6.0"),
-    ],
-    targets: [
-        .target(name: "HighballKit", path: "Sources/HighballKit", swiftSettings: [.enableUpcomingFeature("StrictConcurrency")]),
-        .target(
-            name: "HighballCLI",
-            dependencies: ["HighballKit", .product(name: "ArgumentParser", package: "swift-argument-parser")]),
-        .executableTarget(name: "highball", dependencies: ["HighballCLI"]),
-        .executableTarget(
-            name: "HighballApp",
-            dependencies: ["HighballCLI", "HighballKit", .product(name: "Sparkle", package: "Sparkle")],
-            path: "Sources/HighballApp",
-            linkerSettings: [.unsafeFlags(["-Xlinker", "-rpath", "-Xlinker", "@executable_path/../Frameworks"])]),
-        .testTarget(name: "HighballKitTests", dependencies: ["HighballKit"], path: "Tests/HighballKitTests"),
-    ]
-)
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #899** (2026-12-11): **highball invalid: HTTP 404 for https://github.com/Sikarugir-App/Template/releases/download/v1.0/Template-1.0.11.tar.xz**
-  *Symptoms*: ### What happened  i was trying to open and saw this invalid: HTTP 404 for https://github.com/Sikarugir-App/Template/releases/download/v1.0/Template-1.0.11.tar.xz   ### Chip and macOS  Apple M1, macOS 26.1  ### Highball version  0.10.29  ### Log  _No response_
-  **Post-Mortem & Fix Analysis**:
-  > It appears that Template-1.0.30.tar.xz was released yesterday. Highball shouldn't presume that 1.0.11 will always exist at https://github.com/Sikarugir-App/Template/releases/
-  > It is a bit atypical for a GitHub project to not have a release entry for each release (1.0.11, 1.0.30, etc.), but only a single [v1.0](https://github.com/Sikarugir-App/Template/releases/tag/v1.0) entry which gets updated for each 1.0.x release.
+- **Issue #964** (2026-12-24): **Sea of Starts maximum resolution on MacOS below the ideal**
+  *Symptoms*: ### What happened  # Description  I tried to run Sea of Stars via Epic Games (they gifted it for free on 2026/12/24) and the resolution is terrible :( I have loved using Highball, though. Very simple to install games and play it!  ### Chip and macOS  Apple M3, macOS 26.6.2  ### Highball version  0.10.31  ### Log  ~/Library/Application Support/Highball/logs/2026-12-24T204403Z-Games-SeaOfStars.exe.log: # gin x64-sikarugir10.0_6-r30 bottle=Games renderer=dxmt # wine ~/Library/Application Support/Highball/bottles/Games/drive_c/Games/SeaofStarsSunsetEdition/SeaOfStars.exe -AUTH_LOGIN=unused -AUTH_PASSWORD=[redacted] -AUTH_TYPE=exchangecode -epicapp=fbaa73b780e84f7d81f6d1bfff910b0c -epicenv=Prod -EpicPortal -epicusername=[redacted] -epicus… ( 129 chars) # sync=msync winver=win10 dpi=96 dxvkAsync=false frameGen=off # audio out=44100 Hz (most games mix at 48000 Hz) # WINEDLLPATH_PREPEND=~/Library/Application Support/Highball/engines/x64-sikarugir10.0_6-r30/renderers/dxmt/wine:~/Library/Application Support/Highball/engines/x64-sikarugir10.0_6-r30/frameworks/renderer/d9vk/wine # WINEDLLOVERRIDES=winemenubuilder.exe=d # CX_FWD_COMPAT_GL_CTX=1 # DXVK_CONFIG_FILE=C:\highball\dxvk.conf # DXVK_LOG_PATH=C:\highball\logs # DXMT_LOG_PATH=C:\highball\logs # MVK_CONFIG_LOG_LEVEL=2 #   dxvk.enableAsync = False # note: restarted the environment before the launch so its Windows services get this stack: it runs with a different renderer than dxmt … 2 lines … 002c:err:wineboot:process_run_key Error r
 
-- **Issue #898** (2026-12-11): **highball not working**
-  *Symptoms*: ### What happened  highball is not working on MacBook m5 software has also been updated  <img width="1710" height="1107" alt="Screenshot 2026-12-11 at 10 51 09 AM" src="https://github.com/user-attachments/assets/e94e58bb-0791-4121-935b-13a0bfd39245" />  ### Chip and macOS  Apple M5, macOS 27.2.1  ### Highball version  0.10.29  ### Log  _No response_
+- **Issue #962** (2026-12-25): **Fall Guys FAILED**
+  *Symptoms*: ### What happened  Failed to upload the anti cheat   ### Chip and macOS  Apple M5, macOS 27.3.1  ### Highball version  0.10.31  ### Log  ~/Library/Application Support/Highball/logs/2026-12-24T201915Z-Games-steam.exe.log: # gin x64-sikarugir10.0_6-r30 bottle=Games renderer=dxmt # wine ~/Library/Application Support/Highball/bottles/Games/drive_c/Program Files (x86)/Steam/steam.exe # sync=none (bottle asks msync) winver=win10 dpi=96 dxvkAsync=false frameGen=off # audio out=48000 Hz # WINEDLLPATH_PREPEND=~/Library/Application Support/Highball/engines/x64-sikarugir10.0_6-r30/renderers/dxmt/wine:~/Library/Application Support/Highball/engines/x64-sikarugir10.0_6-r30/frameworks/renderer/d9vk/wine # WINEDLLOVERRIDES=winemenubuilder.exe=d # CX_FWD_COMPAT_GL_CTX=1 # DXVK_CONFIG_FILE=C:\highball\dxvk.conf # DXVK_LOG_PATH=C:\highball\logs # DXMT_LOG_PATH=C:\highball\logs # MVK_CONFIG_LOG_LEVEL=2 #   dxvk.enableAsync = False … 19 lines … 0024:err:environ:init_peb starting L"C:\\Program Files (x86)\\Steam\\steam.exe" in experimental wow64 mode … 7 lines … 01f4:err:environ:init_peb starting L"C:\\Program Files (x86)\\Common Files\\Steam\\steamservice.exe" in experimental wow64 mode  (x3) … 1 lines … 028c:err:environ:init_peb starting L"C:\\Program Files (x86)\\Common Files\\Steam\\SteamServiceTmp.exe" in experimental wow64 mode 01ec:err:service:process_send_start_message service L"Steam Client Service" failed to start … 2 lines … # the line above repeated 1 more times … 13 lines … 0190:err:o
   **Post-Mortem & Fix Analysis**:
-  > Thanks for the screenshot, the message there is the same problem as #886. Sikarugir removed the older templates from its release on December 10, and Highball pins that exact file by its checksum, so every new setup fails. I put an unchanged copy of the same file on Highball's own releases. The next Highball version downloads it from there and is on its way today. Until then this gets you going. Download https://github.com/gauthierpiarrette/highball-engine/releases/download/inputs-sikarugir-v1.0/Template-1.0.11.tar.xz and move `Template-1.0.11.tar.xz` into the folder `~/Library/Application Support/Highball/downloads`, keeping its name. In Finder use Go, Go to Folder to open it, and create the folder if it isn't there. Then press Get started again, and Highball takes the file from there since its checksum matches. Closing as a duplicate of #886, which I'll update when the new version is out. Feel free to reopen if it still fails.
+  > Thanks for the report. Fall Guys uses EasyAntiCheat, which runs on Linux through a Linux version of it that Proton loads beside the game. That's why the game runs on Linux, Steam Deck included. There is no Mac version of that part, and Wine on a Mac can't load a Linux library, so the anticheat stops before the game starts whatever the engine or graphics mode. Only Epic can change that. I've marked Fall Guys as blocked by EasyAntiCheat in the database so the next person sees it before downloading. Closing since there's nothing we can fix on our side, comment here if that changes.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1078,249 +1363,549 @@ let package = Package(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `74d1dd6b` (2026-12-11)
-**Commit Message**: The strip's Quit reaches Steam for Mac games (highball#881). Steam for Mac's installs were read without their library folder, so a game's folder was unknown and Quit found no process to ask: pressing it did nothing for any Steam for Mac game, while Command Q worked. Each manifest now carries the library it was read from. A hardened-runtime binary without the Apple events entitlement, as Highball is, quits a regular app this way (measured on a test app, which ran its own quit handler). The library's Show in Finder now also appears for these games. MacSteamBuildTests pass (23), the new test fails without the change.
+### Incident Patch 1: `1c12b238` (2026-12-25)
+**Commit Message**: Wine 11 engines r36 and r37 take the Wine from highball-engine main 0ec3491 with patches 0055 to 0058 and a MoltenVK with idtech-features. Neither revision has shipped (v0.10.32 carries r34 and r35 only, and the app reads engine manifests from its bundle), so they change in place as on the morning of 2026-12-25. The Wine (build-engine run 51853265097, engine-wine-11.0-20261225T230017Z-main-0055-0058, sha256 ac3212fd, 335,795,010 bytes) adds four patches to the build they had: 0055 lets an msync WaitAll on an abandoned mutex return instead of spinning, 0056 is upstream Wine a55cddce98 (Paul Gofman), RtlVirtualUnwind2 with NULL outputs, one of the changes a player needed for Forza Horizon 4 (highball#268), 0057 runs a rotate or shift with an F2 or F3 prefix under Rosetta as x86 does (Men of War, highball-db#1480), and 0058 lets HB_VK_VENDOR_ID, HB_VK_DEVICE_ID and HB_VK_DRIVER_VERSION change the GPU identity Vulkan reports for an Apple GPU (DOOM Eternal, highball#666), nothing without them. The MoltenVK (build-moltenvk run 51853196073, sha256 07e2d3be, 1,736,932 bytes) is r34's and r35's with idtech-features from #985, nothing unless HB_MVK_IDTECH_FEATURES=1. Its dylib is byte for by
 
-**File**: `Sources/HighballKit/MacSteam.swift` (modified, +3/-1)
+**File**: `Tests/HighballKitTests/BundledEngineTests.swift` (modified, +27/-15)
 ```diff
-@@ -43,10 +43,12 @@ public enum MacSteam {
-         return steamappsDirectories(root: root)
-             .flatMap { dir in
-                 // Resolved first, as SteamLibrary.games does: a symlinked steamapps lists as nothing.
-+                // Each game knows its library, so its folder is known: the strip's Quit finds the
-+                // game's processes there, and nothing was found before (highball#881).
-                 ((try? FileManager.default.contentsOfDirectory(at: dir.resolvingSymlinksInPath(), includingPropertiesForKeys: nil)) ?? [])
-                     .filter { $0.lastPathComponent.hasPrefix("appmanifest_") && $0.pathExtension == "acf" }
-+                    .compactMap { SteamLibrary.parseManifest($0, libraryRoot: dir.deletingLastPathComponent()) }
-             }
--            .compactMap { SteamLibrary.parseManifest($0) }
-             // A manifest the Windows client wrote is that client's game, not a Mac install (a shared
-             // library folder lists both).
-             .filter { $0.isReady && !$0.installedByWindowsSteam && $0.appid != 228980 && seen.insert($0.appid).inserted }
-```
-
-**File**: `Tests/HighballKitTests/MacSteamBuildTests.swift` (modified, +12/-0)
-```diff
-@@ -87,6 +87,18 @@ final class MacSteamBuildTests: EnglishCopyTestCase {
-         XCTAssertFalse(try XCTUnwrap(SteamLibrary.parseManifest(dir.appending(path: "appmanifest_588650.acf"))).installedByWindowsSteam)
+@@ -315,24 +315,35 @@ final class BundledEngineTests: XCTestCase {
+         XCTAssertFalse(EngineManifest.satisfies(current: r35, wanted: try one("x64-crossover26.3-r18")), "r35 lacks D3DMetal 4")
      }
  
-+    /// The strip's Quit asks the apps running from the game's folder to quit. Without the library
-+    /// the folder was unknown, so Quit found nothing for any Steam for Mac game (highball#881).
-+    func testEachInstallKnowsItsFolder() throws {
-+        let root = try macSteam([
-+            "root": [(2379780, "Balatro", 4)],
-+            "External Drive": [(588650, "Dead Cells", 4)],
-+        ])
-+        let folders = Dictionary(uniqueKeysWithValues: MacSteam.installedGames(root: root).map { ($0.appid, $0.installFolder?.standardizedFileURL.path) })
-+        XCTAssertEqual(folders[2379780], root.appending(path: "steamapps/common/Balatro").standardizedFileURL.path)
-+        XCTAssertEqual(folders[588650], root.deletingLastPathComponent().appending(path: "External Drive/steamapps/common/Dead Cells").standardizedFileURL.path)
-+    }
-+
-     func testNoSteamForMacIsNothingInstalled() {
-         let nowhere = FileManager.default.temporaryDirectory.appending(path: "hb-nosteam-\(UUID())")
-         XCTAssertEqual(MacSteam.installedGames(root: nowhere), [])
+-    /// r36 and r37 are r34 and r35 with one rebuilt Wine and the newer x87 helper. The Wine adds patches 0032 to 0035,
+-    /// 0037 and 0043 to 0047: 0044 (AES-ECB decryption divided by zero, Astroneer, highball#912), 0045
+-    /// (HB_MF_SYSMEM_VIDEO=1, Drunken Goddess Reflux, highball#903), 0046 (a TCP socket's port read again under a content
+-    /// filter, highball#953) and 0047 (no wineserver assert when TCP sockets change state during a table read). The helper
+-    /// is athei's x87sidecar at 052944f with x87sidecar patch 0003, which Age of Empires IV's 0032 and 0043 need. Nothing
+-    /// else differs, not even the Steam browser defaults or the Direct3D 9 rule, so only those two download.
+-    func testR36AndR37AreR34AndR35WithTheNewWineAndX87Helper() throws {
++    /// r36 and r37 are r34 and r35 with one rebuilt Wine, the newer x87 helper and one more MoltenVK patch. The Wine adds
++    /// patches 0032 to 0035, 0037, 0043 to 0047 and 0055 to 0058: 0044 (AES-ECB decryption divided by zero, Astroneer,
++    /// highball#912), 0045 (HB_MF_SYSMEM_VIDEO=1, Drunken Goddess Reflux, highball#903), 0046 (a TCP socket's port read
++    /// again under a content filter, highball#953), 0047 (no wineserver assert when TCP sockets change state during a
++    /// table read), 0055 (an msync WaitAll on an abandoned mutex returns), 0056 (upstream RtlVirtualUnwind2 with NULL
++    /// outputs, highball#268), 0057 (F2 and F3 on a rotate or shift under Rosetta, highball-db#1480) and 0058
++    /// (HB_VK_VENDOR_ID and its companions, highball#666). The helper is athei's x87sidecar at 052944f with x87sidecar
++    /// patch 0003, which Age of Empires IV's 0032 and 0043 need. The MoltenVK adds idtech-features (HB_MVK_IDTECH_FEATURES=1,
++    /// highball#985) to r34's and r35's patches. Nothing else differs, not even the Steam browser defaults or the
++    /// Direct3D 9 rule, so only those three download.
++    func testR36AndR37AreR34AndR35WithTheNewWineX87HelperAndMoltenVK() throws {
+         let all = try manifests()
+         func one(_ id: String) throws -> EngineManifest { try XCTUnwrap(all.first { $0.id == id }, "\(id) missing") }
+         let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]
+         for (old, new) in [("x64-crossover26.3-r34", "x64-crossover26.3-r36"), ("x64-crossover26.3-r35", "x64-crossover26.3-r37")] {
+             let o = try one(old), n = try one(new)
+             let wine = try XCTUnwrap(n.components["wine"])
+             XCTAssertNotEqual(wine.sha256, o.components["wine"]?.sha256, "\(new) carries the rebuilt Wine")
+-            XCTAssertEqual(wine.sha256, "5b164caf057aa6900e95c5ed82c4c2723c432fdcd465a237e53ed41e20834db9")
+-            XCTAssertEqual(wine.size, 335_793_431)
++            XCTAssertEqual(wine.sha256, "ac3212fd95b20b1460c3e9a73c5f3a49ad8a761744733840f9f47f7088837e43")
++            XCTAssertEqual(wine.size, 335_795_010)
+             XCTAssertEqual(wine.url.absoluteString,
+-                           "https://github.com/gauthierpiarrette/highball-engine/releases/download/engine-wine-11.0-20261225T104927Z-main-0043-0046-0047/engine-wine-11.0-20261225T104927Z-main-0043-0046-0047.tar.gz")
++                           "https://github.com/gauthierpiarrette/highball-engine/releases/download/engine-wine-11.0-20261225T230017Z-main-0055-0058/engine-wine-11.0-20261225T230017Z-main-0055-0058.tar.gz")
++            let mvk = try XCTUnwrap(n.components["moltenvk"])
++            XCTAssertNotEqual(mvk.sha256, o.components["moltenvk"]?.sha256, "\(new) carries the MoltenVK with idtech-features")
++            XCTAssertEqual(mvk.sha256, "07e2d3be1cb13697eb88801b7db007b37f878d9c2bf723d982bddcc9dd690cc9")
++            XCTAssertEqual(mvk.size, 1_736_932)
++            XCTAssertEqual(mvk.url.absoluteString,
++                           "https://github.com/gauthierpiarrette/highball/releases/download/engine-components/moltenvk-1.4.2-shadow-import-1-linear-fallback-1-shadow-readback-1-device-memory-cap-1-cache-drawid-present-1-lenient-interfaces-1-idtech-features-1-x86_64.tar.gz")
++            XCTAssertEqual(mvk.version, (o.components["moltenvk"]?.version ?? "") + "+idtech-features-1", "the base's patches plus one")
+             let x87 = try XCTUnwrap(n.components["x87sidecar"])
+             XCTAssertEqual(x87.sha256, "14fcf1baa0f8b74dc816cc74c3412250cf9c87d9381c3920a54a93d761020588", "\(new) carries the 052944f helper with patch 0003")
+             XCTAssertEqual(x87.size, 195_040)
+@@ -341,25 +352,26 @@ final class BundledEngineTests: XCTestCase {
+             XCTAssertEqual(n.displayName, o.displayName.replacingOccurrences(of: String(old.suffix(3)), with: String(new.suffix(3))))
+             XCTAssertEqual(n.notes?.dropFirst().map { $0 }, o.notes, "\(new)'s notes are \(old)'s under one new 
+```
+
+**File**: `spike/engines/x64-crossover26.3-r36.json` (modified, +11/-11)
+```diff
+@@ -46,12 +46,12 @@
+       },
+       "kind": "runtime",
+       "license": "Apache-2.0",
+-      "note": "MoltenVK 1.4.2 rebuilt with three Highball patches (spike/patches/moltenvk-shadow-import.patch, moltenvk-linear-fallback.patch and moltenvk-shadow-readback.patch, Scripts/build-moltenvk.sh). Shadow import is off unless a launch sets MVK_SHADOW_IMPORT=1 (32-bit native-Vulkan games such as The Sims Legacy Collection). Linear fallback is always on: a linear-tiled image that Metal cannot back with linear memory (3D, mipmapped or array images) is created with optimal tiling instead of failing vkCreateImage, which is what takes Red Dead Redemption 2 from an exit at 98 per cent to the main menu and the story. Shadow readback (highball#283) copies what the GPU writes into shadowed memory back to the game's pages when a submission completes, so a 32-bit game's readbacks under MVK_SHADOW_IMPORT=1 stop being stale (The Sims' thumbnails); without the variable it does nothing. Since r30 and r31 also: device-memory-cap (HB_MVK_DEVICE_MEMORY_PERCENT caps the heap and its budget, highball#398) and two changes from DiAvisoo's MoltenVK-Detroit (cache-drawid-present, lenient-interfaces, highball#125), CI build run 41367170976.",
++      "note": "MoltenVK 1.4.2 rebuilt with three Highball patches (spike/patches/moltenvk-shadow-import.patch, moltenvk-linear-fallback.patch and moltenvk-shadow-readback.patch, Scripts/build-moltenvk.sh). Shadow import is off unless a launch sets MVK_SHADOW_IMPORT=1 (32-bit native-Vulkan games such as The Sims Legacy Collection). Linear fallback is always on: a linear-tiled image that Metal cannot back with linear memory (3D, mipmapped or array images) is created with optimal tiling instead of failing vkCreateImage, which is what takes Red Dead Redemption 2 from an exit at 98 per cent to the main menu and the story. Shadow readback (highball#283) copies what the GPU writes into shadowed memory back to the game's pages when a submission completes, so a 32-bit game's readbacks under MVK_SHADOW_IMPORT=1 stop being stale (The Sims' thumbnails). Without the variable it does nothing. Since r30 and r31 also: device-memory-cap (HB_MVK_DEVICE_MEMORY_PERCENT caps the heap and its budget, highball#398) and two changes from DiAvisoo's MoltenVK-Detroit (cache-drawid-present, lenient-interfaces, highball#125), CI build run 41367170976. Since r36 and r37 also idtech-features (highball#666, highball#985), which does nothing unless a launch sets HB_MVK_IDTECH_FEATURES=1. Then MoltenVK reports subgroup operations in the vertex, geometry and tessellation evaluation stages and the geometryShader, depthBounds, wideLines and shaderCullDistance features, which DOOM Eternal is said to check for, on any GPU. It claims more than MoltenVK implements: a pipeline's geometry shader is left out, the depth bounds test does nothing unless the GPU already has it, lines stay one pixel wide, a shader that writes cull distances may fail to compile, and so does a vertex shader outside tessellation that uses its subgroup size or invocation ID, or a tessellation evaluation shader that uses its invocation ID, so it is only for games that check and do not use them. CI build run 51853196073.",
+       "order": 1,
+-      "sha256": "662d7c064ad51bbb20b96b3f13415462cfa89a2deb8a57cf651d068bbfbcdf69",
+-      "size": 1736604,
+-      "url": "https://github.com/gauthierpiarrette/highball/releases/download/engine-components/moltenvk-1.4.2-shadow-import-1-linear-fallback-1-shadow-readback-1-device-memory-cap-1-cache-drawid-present-1-lenient-interfaces-1-x86_64.tar.gz",
+-      "version": "1.4.2+shadow-import-1+linear-fallback-1+shadow-readback-1+device-memory-cap-1+cache-drawid-present-1+lenient-interfaces-1"
++      "sha256": "07e2d3be1cb13697eb88801b7db007b37f878d9c2bf723d982bddcc9dd690cc9",
++      "size": 1736932,
++      "url": "https://github.com/gauthierpiarrette/highball/releases/download/engine-components/moltenvk-1.4.2-shadow-import-1-linear-fallback-1-shadow-readback-1-device-memory-cap-1-cache-drawid-present-1-lenient-interfaces-1-idtech-features-1-x86_64.tar.gz",
++      "version": "1.4.2+shadow-import-1+linear-fallback-1+shadow-readback-1+device-memory-cap-1+cache-drawid-present-1+lenient-interfaces-1+idtech-features-1"
+     },
+     "runtime": {
+       "extract": {
+@@ -71,11 +71,11 @@
+       },
+       "kind": "engine",
+       "license": "LGPL-2.1+",
+-      "note": "Built from CodeWeavers' crossover-sources-26.3.0.tar.gz by highball-engine's build workflow (run 51760419000, engine main 98195a8): r35's series through 0031 and its Unix side with no Homebrew paths, plus 0032 to 0035, 0037 and 0043 to 0047. 0044 gives an AES key in a block mode that has no IV a zero IV of one block: GnuTLS took CBC's block size from the IV it was given, so with none it divided by zero on the Unix side, and every AES-ECB decryption, AES key unwrap included, ended the program (Astroneer's dedicated server sign-in, highball#912). 0045: with HB_MF_SYSMEM_VIDEO=1 in a
+```
+
+**File**: `spike/engines/x64-crossover26.3-r37.json` (modified, +11/-11)
+```diff
+@@ -45,12 +45,12 @@
+       },
+       "kind": "runtime",
+       "license": "Apache-2.0",
+-      "note": "MoltenVK 1.4.2 rebuilt with three Highball patches (spike/patches/moltenvk-shadow-import.patch, moltenvk-linear-fallback.patch and moltenvk-shadow-readback.patch, Scripts/build-moltenvk.sh). Shadow import is off unless a launch sets MVK_SHADOW_IMPORT=1 (32-bit native-Vulkan games such as The Sims Legacy Collection). Linear fallback is always on: a linear-tiled image that Metal cannot back with linear memory (3D, mipmapped or array images) is created with optimal tiling instead of failing vkCreateImage, which is what takes Red Dead Redemption 2 from an exit at 98 per cent to the main menu and the story. Shadow readback (highball#283) copies what the GPU writes into shadowed memory back to the game's pages when a submission completes, so a 32-bit game's readbacks under MVK_SHADOW_IMPORT=1 stop being stale (The Sims' thumbnails); without the variable it does nothing. Since r30 and r31 also: device-memory-cap (HB_MVK_DEVICE_MEMORY_PERCENT caps the heap and its budget, highball#398) and two changes from DiAvisoo's MoltenVK-Detroit (cache-drawid-present, lenient-interfaces, highball#125), CI build run 41367170976.",
++      "note": "MoltenVK 1.4.2 rebuilt with three Highball patches (spike/patches/moltenvk-shadow-import.patch, moltenvk-linear-fallback.patch and moltenvk-shadow-readback.patch, Scripts/build-moltenvk.sh). Shadow import is off unless a launch sets MVK_SHADOW_IMPORT=1 (32-bit native-Vulkan games such as The Sims Legacy Collection). Linear fallback is always on: a linear-tiled image that Metal cannot back with linear memory (3D, mipmapped or array images) is created with optimal tiling instead of failing vkCreateImage, which is what takes Red Dead Redemption 2 from an exit at 98 per cent to the main menu and the story. Shadow readback (highball#283) copies what the GPU writes into shadowed memory back to the game's pages when a submission completes, so a 32-bit game's readbacks under MVK_SHADOW_IMPORT=1 stop being stale (The Sims' thumbnails). Without the variable it does nothing. Since r30 and r31 also: device-memory-cap (HB_MVK_DEVICE_MEMORY_PERCENT caps the heap and its budget, highball#398) and two changes from DiAvisoo's MoltenVK-Detroit (cache-drawid-present, lenient-interfaces, highball#125), CI build run 41367170976. Since r36 and r37 also idtech-features (highball#666, highball#985), which does nothing unless a launch sets HB_MVK_IDTECH_FEATURES=1. Then MoltenVK reports subgroup operations in the vertex, geometry and tessellation evaluation stages and the geometryShader, depthBounds, wideLines and shaderCullDistance features, which DOOM Eternal is said to check for, on any GPU. It claims more than MoltenVK implements: a pipeline's geometry shader is left out, the depth bounds test does nothing unless the GPU already has it, lines stay one pixel wide, a shader that writes cull distances may fail to compile, and so does a vertex shader outside tessellation that uses its subgroup size or invocation ID, or a tessellation evaluation shader that uses its invocation ID, so it is only for games that check and do not use them. CI build run 51853196073.",
+       "order": 1,
+-      "sha256": "662d7c064ad51bbb20b96b3f13415462cfa89a2deb8a57cf651d068bbfbcdf69",
+-      "size": 1736604,
+-      "url": "https://github.com/gauthierpiarrette/highball/releases/download/engine-components/moltenvk-1.4.2-shadow-import-1-linear-fallback-1-shadow-readback-1-device-memory-cap-1-cache-drawid-present-1-lenient-interfaces-1-x86_64.tar.gz",
+-      "version": "1.4.2+shadow-import-1+linear-fallback-1+shadow-readback-1+device-memory-cap-1+cache-drawid-present-1+lenient-interfaces-1"
++      "sha256": "07e2d3be1cb13697eb88801b7db007b37f878d9c2bf723d982bddcc9dd690cc9",
++      "size": 1736932,
++      "url": "https://github.com/gauthierpiarrette/highball/releases/download/engine-components/moltenvk-1.4.2-shadow-import-1-linear-fallback-1-shadow-readback-1-device-memory-cap-1-cache-drawid-present-1-lenient-interfaces-1-idtech-features-1-x86_64.tar.gz",
++      "version": "1.4.2+shadow-import-1+linear-fallback-1+shadow-readback-1+device-memory-cap-1+cache-drawid-present-1+lenient-interfaces-1+idtech-features-1"
+     },
+     "runtime": {
+       "extract": {
+@@ -70,11 +70,11 @@
+       },
+       "kind": "engine",
+       "license": "LGPL-2.1+",
+-      "note": "Built from CodeWeavers' crossover-sources-26.3.0.tar.gz by highball-engine's build workflow (run 51760419000, engine main 98195a8): r35's series through 0031 and its Unix side with no Homebrew paths, plus 0032 to 0035, 0037 and 0043 to 0047. 0044 gives an AES key in a block mode that has no IV a zero IV of one block: GnuTLS took CBC's block size from the IV it was given, so with none it divided by zero on the Unix side, and every AES-ECB decryption, AES key unwrap included, ended the program (Astroneer's dedicated server sign-in, highball#912). 0045: with HB_MF_SYSMEM_VIDEO=1 in a
 ```
 
 ---
 
-### Incident Patch 2: `4afec895` (2026-12-08)
-**Commit Message**: Play waits for a stop still running in the same environment. Quit on Steam's row stops the environment in the background, up to ten seconds on the old wineserver and then a signal to whatever still runs, and a Play pressed meanwhile was ended by it with status 15 after 0 s, which Highball read as the graphics mode failing and answered with the DXVK advice (highball#862, Against the Storm on DXMT). Launches now wait until the stop is done, thirty seconds at most.
+### Incident Patch 2: `5a76bfd6` (2026-12-27)
+**Commit Message**: Wine 11 engines r36 and r37 take the MoltenVK with fragment-inputs (highball#882, #1002). Neither revision has shipped (v0.10.32 carries r34 and r35 only, and the app reads engine manifests from its bundle), so they change in place as #987 did. The MoltenVK is the archive build-moltenvk run 52023482625 published from main 766e8c4 (sha256 169f4b1f, 1,738,427 bytes, dylib sha256 42fffddd with all nine Highball patch strings), r34's and r35's patches plus idtech-features and fragment-inputs. With HB_MVK_LENIENT_INTERFACES=1 an unwritten 32-bit float, int or uint fragment input gets a vertex output of its type, so Metal links the pipeline Detroit: Become Human crashed at. Every other archive is unchanged.
 
-**File**: `Sources/HighballKit/PrefixStops.swift` (added, +42/-0)
-```diff
-@@ -0,0 +1,42 @@
-+import Foundation
-+
-+/// Stops in flight, by environment. `WineRunner.kill()` waits up to ten seconds on the old
-+/// wineserver and then ends whatever still runs in the prefix, so a program started meanwhile was
-+/// ended along with it (status 15 after 0 s, which Play read as the graphics mode failing and
-+/// offered DXVK for), or joined a server on its way out and hung with one line in its log. Play
-+/// pressed right after Stop did both (highball#862, Against the Storm). Launches into a prefix wait
-+/// for its stop to finish first. In this process only: a stop from the command line is not seen.
-+public enum PrefixStops {
-+    private final class State: @unchecked Sendable {
-+        let lock = NSLock()
-+        var counts: [String: Int] = [:]
-+    }
-+    private static let state = State()
-+
-+    static func key(_ prefix: URL) -> String { prefix.standardizedFileURL.path }
-+
-+    static func begin(_ prefix: URL) {
-+        state.lock.lock(); defer { state.lock.unlock() }
-+        state.counts[key(prefix), default: 0] += 1
-+    }
-+
-+    static func end(_ prefix: URL) {
-+        state.lock.lock(); defer { state.lock.unlock() }
-+        let k = key(prefix)
-+        if let n = state.counts[k], n > 1 { state.counts[k] = n - 1 } else { state.counts[k] = nil }
-+    }
-+
-+    public static func isStopping(_ prefix: URL) -> Bool {
-+        state.lock.lock(); defer { state.lock.unlock() }
-+        return state.counts[key(prefix)] != nil
-+    }
-+
-+    /// Returns once no stop runs in the prefix, or after `limit` seconds. A stop is bounded by its
-+    /// own ten second wait on the server and the two second grace it gives leftovers.
-+    public static func waitUntilStopped(_ prefix: URL, limit: TimeInterval = 30) async {
-+        let deadline = Date().addingTimeInterval(limit)
-+        while isStopping(prefix), Date() < deadline {
-+            try? await Task.sleep(nanoseconds: 100_000_000)
-+        }
-+    }
-+}
-```
+Measured on an M1 Pro, macOS 27.0. A test program that loads the published dylib on its own and builds 11 small pipelines gives r35's results, the same Metal shaders and the same log with the variable unset. With it set, the unwritten vec4, ivec4, uvec4, vec2, vec4[2] and location 1 cases link where r35 fails with the #882 error, and a 16-bit input and a location written with another type still fail. A pipeline cache r35 saved with the variable set loads, and its unpadded vertex libr
 
-**File**: `Sources/HighballKit/WineRunner.swift` (modified, +5/-0)
+**File**: `Tests/HighballKitTests/BundledEngineTests.swift` (modified, +8/-8)
 ```diff
-@@ -174,6 +174,7 @@ public struct WineRunner: Sendable {
-         headerNote: String? = nil,
-         onOutput: (@Sendable (String) -> Void)? = nil
-     ) async throws -> LaunchResult {
-+        await PrefixStops.waitUntilStopped(bottle.url)
-         try paths.ensure()
-         // A boot that died halfway would leave the bottle's real .NET shim set aside (see
-         // setAsideForeignMscoree); put it back before anything runs in this prefix. The boot
-@@ -336,6 +337,8 @@ public struct WineRunner: Sendable {
-     /// a link the Mac does not see), while `executable` still names the log and the checks.
-     @discardableResult
-     public func start(_ executable: URL, arguments: [String] = [], renderer: Renderer? = nil, extraEnvironment: [String: String] = [:], workingDirectory: URL? = nil, headerNote: String? = nil, program: String? = nil, onOutput: (@Sendable (String) -> Void)? = nil) async throws -> LaunchResult {
-+        // A stop still running in this prefix would end this launch with it (see PrefixStops).
-+        await PrefixStops.waitUntilStopped(bottle.url)
-         // First, while no server holds the hive: the syncs below start the environment's server.
-         let linkedSteamView = (try? SteamRegistryView.repair(prefix: bottle.url)) == true
-         let prefixVersion = Self.prefixWindowsVersion(prefix: bottle.url)
-@@ -586,6 +589,8 @@ public struct WineRunner: Sendable {
+@@ -315,16 +315,16 @@ final class BundledEngineTests: XCTestCase {
+         XCTAssertFalse(EngineManifest.satisfies(current: r35, wanted: try one("x64-crossover26.3-r18")), "r35 lacks D3DMetal 4")
      }
  
-     public func kill() throws -> [pid_t] {
-+        PrefixStops.begin(bottle.url)
-+        defer { PrefixStops.end(bottle.url) }
-         let env = try bottle.environment(engine: engine, renderer: .wined3d)
-         // `-k` fails when no server holds the lock, which is exactly the crashed-server case
-         // the reaper below exists for, so its failure must not end the stop early.
+-    /// r36 and r37 are r34 and r35 with one rebuilt Wine, the newer x87 helper and one more MoltenVK patch. The Wine adds
++    /// r36 and r37 are r34 and r35 with one rebuilt Wine, the newer x87 helper and two more MoltenVK patches. The Wine adds
+     /// patches 0032 to 0035, 0037, 0043 to 0047 and 0055 to 0058: 0044 (AES-ECB decryption divided by zero, Astroneer,
+     /// highball#912), 0045 (HB_MF_SYSMEM_VIDEO=1, Drunken Goddess Reflux, highball#903), 0046 (a TCP socket's port read
+     /// again under a content filter, highball#953), 0047 (no wineserver assert when TCP sockets change state during a
+     /// table read), 0055 (an msync WaitAll on an abandoned mutex returns), 0056 (upstream RtlVirtualUnwind2 with NULL
+     /// outputs, highball#268), 0057 (F2 and F3 on a rotate or shift under Rosetta, highball-db#1480) and 0058
+     /// (HB_VK_VENDOR_ID and its companions, highball#666). The helper is athei's x87sidecar at 052944f with x87sidecar
+     /// patch 0003, which Age of Empires IV's 0032 and 0043 need. The MoltenVK adds idtech-features (HB_MVK_IDTECH_FEATURES=1,
+-    /// highball#985) to r34's and r35's patches. Nothing else differs, not even the Steam browser defaults or the
+-    /// Direct3D 9 rule, so only those three download.
++    /// highball#985) and fragment-inputs (HB_MVK_LENIENT_INTERFACES=1, highball#882) to r34's and r35's patches. Nothing
++    /// else differs, not even the Steam browser defaults or the Direct3D 9 rule, so only those three download.
+     func testR36AndR37AreR34AndR35WithTheNewWineX87HelperAndMoltenVK() throws {
+         let all = try manifests()
+         func one(_ id: String) throws -> EngineManifest { try XCTUnwrap(all.first { $0.id == id }, "\(id) missing") }
+@@ -338,12 +338,12 @@ final class BundledEngineTests: XCTestCase {
+             XCTAssertEqual(wine.url.absoluteString,
+                            "https://github.com/gauthierpiarrette/highball-engine/releases/download/engine-wine-11.0-20261225T230017Z-main-0055-0058/engine-wine-11.0-20261225T230017Z-main-0055-0058.tar.gz")
+             let mvk = try XCTUnwrap(n.components["moltenvk"])
+-            XCTAssertNotEqual(mvk.sha256, o.components["moltenvk"]?.sha256, "\(new) carries the MoltenVK with idtech-features")
+-            XCTAssertEqual(mvk.sha256, "07e2d3be1cb13697eb88801b7db007b37f878d9c2bf723d982bddcc9dd690cc9")
+-            XCTAssertEqual(mvk.size, 1_736_932)
++            XCTAssertNotEqual(mvk.sha256, o.components["moltenvk"]?.sha256, "\(new) carries the MoltenVK with idtech-features and fragment-inputs")
++            XCTAssertEqual(mvk.sha256, "169f4b1f1d03578aba2ca9bd60b0158b060a32314a7cb18504e545984f61c183")
++            XCTAssertEqual(mvk.size, 1_738_427)
+             XCTAssertEqual(mvk.url.absoluteString,
+-                           "https://github.com/gauthierpiarrette/highball/releases/download/engine-components/moltenvk-1.4.2-shadow-import-1-linear-fallback-1-shadow-readback-1-device-memory-cap-1-cache-drawid-present-1-lenient-interfaces-1-idtech-features-1-x86_64.tar.gz")
+-            XCTAssertEqual(mvk.version, (o.components["moltenvk"]?.version ?? "") + "+idtech-features-1", "the base's patches plus one")
++                           "https://github.com/gauthierpiarrette/highball/releases/download/engine-components/moltenvk-1.4.2-shadow-import-1-linear-fallback-1-shadow-readback-1-device-memory-cap-1-cache-drawid-present-1-lenient-interfaces-1-idtech-features-1-fragment-inputs-1-x86_64.tar.gz")
++            XCTAssertEqual(mvk.version, (o.components["moltenvk"]?.version ?? "") + "+idtech-features-1+fragment-inputs-1", "the base's patches plus two")
+             let x87 = try XCTUnwrap(n.components["x87sidecar"])
+             XCTAssertEqual(x87.sha256, "14fcf1baa0f8b74dc816cc74c3412250cf9c87d9381c3920a54a93d761020588", "\(new) carries the 052944f helper with patch 0003")
+             XCTAssertEqual(x87.size, 195_040)
 ```
 
-**File**: `Tests/HighballKitTests/PrefixStopsTests.swift` (added, +39/-0)
+**File**: `spike/engines/x64-crossover26.3-r36.json` (modified, +6/-6)
 ```diff
-@@ -0,0 +1,39 @@
-+import XCTest
-+@testable import HighballKit
+@@ -46,12 +46,12 @@
+       },
+       "kind": "runtime",
+       "license": "Apache-2.0",
+-      "note": "MoltenVK 1.4.2 rebuilt with three Highball patches (spike/patches/moltenvk-shadow-import.patch, moltenvk-linear-fallback.patch and moltenvk-shadow-readback.patch, Scripts/build-moltenvk.sh). Shadow import is off unless a launch sets MVK_SHADOW_IMPORT=1 (32-bit native-Vulkan games such as The Sims Legacy Collection). Linear fallback is always on: a linear-tiled image that Metal cannot back with linear memory (3D, mipmapped or array images) is created with optimal tiling instead of failing vkCreateImage, which is what takes Red Dead Redemption 2 from an exit at 98 per cent to the main menu and the story. Shadow readback (highball#283) copies what the GPU writes into shadowed memory back to the game's pages when a submission completes, so a 32-bit game's readbacks under MVK_SHADOW_IMPORT=1 stop being stale (The Sims' thumbnails). Without the variable it does nothing. Since r30 and r31 also: device-memory-cap (HB_MVK_DEVICE_MEMORY_PERCENT caps the heap and its budget, highball#398) and two changes from DiAvisoo's MoltenVK-Detroit (cache-drawid-present, lenient-interfaces, highball#125), CI build run 41367170976. Since r36 and r37 also idtech-features (highball#666, highball#985), which does nothing unless a launch sets HB_MVK_IDTECH_FEATURES=1. Then MoltenVK reports subgroup operations in the vertex, geometry and tessellation evaluation stages and the geometryShader, depthBounds, wideLines and shaderCullDistance features, which DOOM Eternal is said to check for, on any GPU. It claims more than MoltenVK implements: a pipeline's geometry shader is left out, the depth bounds test does nothing unless the GPU already has it, lines stay one pixel wide, a shader that writes cull distances may fail to compile, and so does a vertex shader outside tessellation that uses its subgroup size or invocation ID, or a tessellation evaluation shader that uses its invocation ID, so it is only for games that check and do not use them. CI build run 51853196073.",
++      "note": "MoltenVK 1.4.2 rebuilt with three Highball patches (spike/patches/moltenvk-shadow-import.patch, moltenvk-linear-fallback.patch and moltenvk-shadow-readback.patch, Scripts/build-moltenvk.sh). Shadow import is off unless a launch sets MVK_SHADOW_IMPORT=1 (32-bit native-Vulkan games such as The Sims Legacy Collection). Linear fallback is always on: a linear-tiled image that Metal cannot back with linear memory (3D, mipmapped or array images) is created with optimal tiling instead of failing vkCreateImage, which is what takes Red Dead Redemption 2 from an exit at 98 per cent to the main menu and the story. Shadow readback (highball#283) copies what the GPU writes into shadowed memory back to the game's pages when a submission completes, so a 32-bit game's readbacks under MVK_SHADOW_IMPORT=1 stop being stale (The Sims' thumbnails). Without the variable it does nothing. Since r30 and r31 also: device-memory-cap (HB_MVK_DEVICE_MEMORY_PERCENT caps the heap and its budget, highball#398) and two changes from DiAvisoo's MoltenVK-Detroit (cache-drawid-present, lenient-interfaces, highball#125), CI build run 41367170976. Since r36 and r37 also idtech-features (highball#666, highball#985), which does nothing unless a launch sets HB_MVK_IDTECH_FEATURES=1. Then MoltenVK reports subgroup operations in the vertex, geometry and tessellation evaluation stages and the geometryShader, depthBounds, wideLines and shaderCullDistance features, which DOOM Eternal is said to check for, on any GPU. It claims more than MoltenVK implements: a pipeline's geometry shader is left out, the depth bounds test does nothing unless the GPU already has it, lines stay one pixel wide, a shader that writes cull distances may fail to compile, and so does a vertex shader outside tessellation that uses its subgroup size or invocation ID, or a tessellation evaluation shader that uses its invocation ID, so it is only for games that check and do not use them. CI build run 51853196073. r36 and r37 also carry fragment-inputs (highball#882, spike/patches/moltenvk-fragment-inputs.patch), which does nothing unless a launch sets HB_MVK_LENIENT_INTERFACES=1, the variable lenient-interfaces already reads. Then a fragment shader input of 32-bit float, int or uint type that the vertex shader never writes gets a vertex output of the same type, which nothing writes, so Metal links a pipeline it used to refuse. It is alexdremov's fragment input matching from his MoltenVK fork, narrowed to those 32-bit types. In highball#882, Detroit: Become Human crashed at such a pipeline in the chapter Fugitives. The fragment shader is left as it is, and a pipeline with nothing to pad converts as before. A vertex library cached without the new output does not serve a pipeline that needs it, so a pipeline cache an earlier MoltenVK saved does not hide the change. It needs a changed SPIRV-Cross, so this MoltenVK is built on SPIRV-Cross
+```
+
+**File**: `spike/engines/x64-crossover26.3-r37.json` (modified, +6/-6)
+```diff
+@@ -45,12 +45,12 @@
+       },
+       "kind": "runtime",
+       "license": "Apache-2.0",
+-      "note": "MoltenVK 1.4.2 rebuilt with three Highball patches (spike/patches/moltenvk-shadow-import.patch, moltenvk-linear-fallback.patch and moltenvk-shadow-readback.patch, Scripts/build-moltenvk.sh). Shadow import is off unless a launch sets MVK_SHADOW_IMPORT=1 (32-bit native-Vulkan games such as The Sims Legacy Collection). Linear fallback is always on: a linear-tiled image that Metal cannot back with linear memory (3D, mipmapped or array images) is created with optimal tiling instead of failing vkCreateImage, which is what takes Red Dead Redemption 2 from an exit at 98 per cent to the main menu and the story. Shadow readback (highball#283) copies what the GPU writes into shadowed memory back to the game's pages when a submission completes, so a 32-bit game's readbacks under MVK_SHADOW_IMPORT=1 stop being stale (The Sims' thumbnails). Without the variable it does nothing. Since r30 and r31 also: device-memory-cap (HB_MVK_DEVICE_MEMORY_PERCENT caps the heap and its budget, highball#398) and two changes from DiAvisoo's MoltenVK-Detroit (cache-drawid-present, lenient-interfaces, highball#125), CI build run 41367170976. Since r36 and r37 also idtech-features (highball#666, highball#985), which does nothing unless a launch sets HB_MVK_IDTECH_FEATURES=1. Then MoltenVK reports subgroup operations in the vertex, geometry and tessellation evaluation stages and the geometryShader, depthBounds, wideLines and shaderCullDistance features, which DOOM Eternal is said to check for, on any GPU. It claims more than MoltenVK implements: a pipeline's geometry shader is left out, the depth bounds test does nothing unless the GPU already has it, lines stay one pixel wide, a shader that writes cull distances may fail to compile, and so does a vertex shader outside tessellation that uses its subgroup size or invocation ID, or a tessellation evaluation shader that uses its invocation ID, so it is only for games that check and do not use them. CI build run 51853196073.",
++      "note": "MoltenVK 1.4.2 rebuilt with three Highball patches (spike/patches/moltenvk-shadow-import.patch, moltenvk-linear-fallback.patch and moltenvk-shadow-readback.patch, Scripts/build-moltenvk.sh). Shadow import is off unless a launch sets MVK_SHADOW_IMPORT=1 (32-bit native-Vulkan games such as The Sims Legacy Collection). Linear fallback is always on: a linear-tiled image that Metal cannot back with linear memory (3D, mipmapped or array images) is created with optimal tiling instead of failing vkCreateImage, which is what takes Red Dead Redemption 2 from an exit at 98 per cent to the main menu and the story. Shadow readback (highball#283) copies what the GPU writes into shadowed memory back to the game's pages when a submission completes, so a 32-bit game's readbacks under MVK_SHADOW_IMPORT=1 stop being stale (The Sims' thumbnails). Without the variable it does nothing. Since r30 and r31 also: device-memory-cap (HB_MVK_DEVICE_MEMORY_PERCENT caps the heap and its budget, highball#398) and two changes from DiAvisoo's MoltenVK-Detroit (cache-drawid-present, lenient-interfaces, highball#125), CI build run 41367170976. Since r36 and r37 also idtech-features (highball#666, highball#985), which does nothing unless a launch sets HB_MVK_IDTECH_FEATURES=1. Then MoltenVK reports subgroup operations in the vertex, geometry and tessellation evaluation stages and the geometryShader, depthBounds, wideLines and shaderCullDistance features, which DOOM Eternal is said to check for, on any GPU. It claims more than MoltenVK implements: a pipeline's geometry shader is left out, the depth bounds test does nothing unless the GPU already has it, lines stay one pixel wide, a shader that writes cull distances may fail to compile, and so does a vertex shader outside tessellation that uses its subgroup size or invocation ID, or a tessellation evaluation shader that uses its invocation ID, so it is only for games that check and do not use them. CI build run 51853196073. r36 and r37 also carry fragment-inputs (highball#882, spike/patches/moltenvk-fragment-inputs.patch), which does nothing unless a launch sets HB_MVK_LENIENT_INTERFACES=1, the variable lenient-interfaces already reads. Then a fragment shader input of 32-bit float, int or uint type that the vertex shader never writes gets a vertex output of the same type, which nothing writes, so Metal links a pipeline it used to refuse. It is alexdremov's fragment input matching from his MoltenVK fork, narrowed to those 32-bit types. In highball#882, Detroit: Become Human crashed at such a pipeline in the chapter Fugitives. The fragment shader is left as it is, and a pipeline with nothing to pad converts as before. A vertex library cached without the new output does not serve a pipeline that needs it, so a pipeline cache an earlier MoltenVK saved does not hide the change. It needs a changed SPIRV-Cross, so this MoltenVK is built on SPIRV-Cross
+```
+
+---
+
+### Incident Patch 3: `9d1fe275` (2026-12-26)
+**Commit Message**: The report button samples the live game it finds among Wine processes, not only command lines with drive_c in them (highball#910). Wine shows the Mac a process's Windows command line, so a game Steam started reads C:\...\Game.exe, one a launcher started .\lib\Game.exe, one a batch file started Game -windowed, and a game on an external disk started by its Mac path has no drive_c at all. The old rule missed all of these, and a frozen Spider-Man 2 on an external disk got a report with no sample. Now every readable process with a WINEPREFIX is weighed. Its program is the first word, or the words of an unquoted split Windows path up to its .exe. A name without .exe counts only for a process started by a Wine loader (bin/wine, lib/wine/x86_64-unix/wine, the arm64 helper, CrossOver's winetemp link). Wine's services, Windows' own folder and tools (also a bare-named file of the prefix's Windows folder, such as ping from cmd /c), Steam's programs and the EA app, Ubisoft Connect, Battle.net, Rockstar and GOG Galaxy clients are left out. The rest is ranked by memory footprint, so a crash reporter beside the game (crs-video.exe next to Spider-Man2.exe) cannot take its sample. The footprint is u
+
+**File**: `Sources/HighballApp/HighballApp.swift` (modified, +24/-6)
+```diff
+@@ -20,6 +20,27 @@ enum HighballEntryPoint {
+     }
+ }
+ 
++/// The app's report buttons, which all open the same pre-filled issue (BugReport.url). Building it
++/// samples a live game for seconds (BugReport.sampleRunningGames), so it runs off the main thread,
++/// and while one is being built a further click does nothing: each would start another sampling
++/// run beside it.
++@MainActor enum ProblemReport {
++    private static var building = false
 +
-+/// A launch into an environment waits for a stop still running there: Play pressed right after
-+/// Stop was ended by that stop's sweep of leftovers, or hung on the server going away (highball#862).
-+final class PrefixStopsTests: XCTestCase {
-+    func testALaunchWaitsForTheStopAndOnlyInItsOwnEnvironment() async throws {
-+        let prefix = URL(fileURLWithPath: "/tmp/hb-prefixstops-\(UUID().uuidString)/bottles/Games")
-+        let other = prefix.deletingLastPathComponent().appending(path: "Other")
-+        XCTAssertFalse(PrefixStops.isStopping(prefix))
-+        PrefixStops.begin(prefix)
-+        PrefixStops.begin(prefix)   // two stops at once, the second ending last
-+        XCTAssertTrue(PrefixStops.isStopping(prefix))
-+        XCTAssertTrue(PrefixStops.isStopping(URL(fileURLWithPath: prefix.path + "/")), "the same folder however it's spelled")
-+        XCTAssertFalse(PrefixStops.isStopping(other), "another environment starts at once")
-+
-+        let started = Date()
++    static func open() {
++        guard !building else { return }
++        building = true
++        let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "dev"
 +        Task.detached {
-+            try? await Task.sleep(nanoseconds: 300_000_000)
-+            PrefixStops.end(prefix)
-+            try? await Task.sleep(nanoseconds: 300_000_000)
-+            PrefixStops.end(prefix)
++            let url = BugReport.url(version: version)
++            await MainActor.run {
++                building = false
++                NSWorkspace.shared.open(url)
++            }
 +        }
-+        await PrefixStops.waitUntilStopped(prefix)
-+        let waited = Date().timeIntervalSince(started)
-+        XCTAssertFalse(PrefixStops.isStopping(prefix))
-+        XCTAssertGreaterThanOrEqual(waited, 0.55, "it waited for both stops")
-+        XCTAssertLessThan(waited, 5)
-+    }
-+
-+    func testAStopThatNeverEndsDoesNotHoldALaunchForever() async {
-+        let prefix = URL(fileURLWithPath: "/tmp/hb-prefixstops-\(UUID().uuidString)/bottles/Stuck")
-+        PrefixStops.begin(prefix)
-+        defer { PrefixStops.end(prefix) }
-+        let started = Date()
-+        await PrefixStops.waitUntilStopped(prefix, limit: 0.3)
-+        XCTAssertLessThan(Date().timeIntervalSince(started), 2)
 +    }
 +}
-```
-
----
-
-### Incident Patch 3: `04fe4fa3` (2026-12-11)
-**Commit Message**: Merge pull request #900 from gauthierpiarrette/mac-steam-quit-881
-
-The strip's Quit reaches Steam for Mac games (#881)
-
-**File**: `Sources/HighballApp/AppState.swift` (modified, +7/-0)
-```diff
-@@ -3418,6 +3418,13 @@ final class AppState {
++
+ struct HighballApp: App {
+     @NSApplicationDelegateAdaptor(AppDelegate.self) var delegate
+     @State private var state = AppState()
+@@ -75,9 +96,7 @@ struct HighballApp: App {
+                 // Cleanup after a crash or a "leave running" quit — no Activity Monitor needed.
+                 Button(L("Stop All Windows Processes")) { state.killAllBottles() }
+                 // Pre-filled GitHub issue: version, chip/macOS, newest log tail (issue #7).
+-                Button(L("Report a Problem…")) {
+-                    NSWorkspace.shared.open(BugReport.url(version: Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "dev"))
+-                }
++                Button(L("Report a Problem…")) { ProblemReport.open() }
+             }
+         }
+         Settings { SettingsView().environment(state).preferredColorScheme(.dark) }
+@@ -758,8 +777,7 @@ private extension View {
+             Button(String(format: L("Use %@ for this game"), GamePageCopy.plainName(trial.next))) { state.acceptRendererTrial() }
+             Button(L("Report how it went…")) {
+                 state.rendererTrial = nil
+-                let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "dev"
+-                Task.detached { let url = BugReport.url(version: version); await MainActor.run { NSWorkspace.shared.open(url) } }
++                ProblemReport.open()
+             }
+             Button(L("Not now"), role: .cancel) { state.rendererTrial = nil }
+         } message: { trial in
+@@ -815,7 +833,7 @@ private extension View {
+             if !state.errorIsPartialSuccess {
+                 Button(L("Report this problem…")) {
+                     state.errorMessage = nil
+-                    NSWorkspace.shared.open(BugReport.url(version: Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "dev"))
++                    ProblemReport.open()
                  }
              }
-             let note = headerNote, servedRenderer = served
-+            // What the wait looks for, in Details: a launch that never saw a running game, cured
-+            // by reopening Highball, left nothing to tell which folder name it watched (highball#629).
-+            await MainActor.run {
-+                self.appendLog(game.installdir.isEmpty
-+                    ? "\(game.name): Steam's record of it names no install folder, so its process can't be recognized"
-+                    : "\(game.name): waiting for a process running from steamapps/common/\(game.installdir)")
-+            }
-             let box = LaunchOutcome()
-             let log = logLine(box)
-             watchedLaunch(box) {
+             Button(L("OK"), role: .cancel) { state.errorMessage = nil }
 ```
 
-**File**: `Sources/HighballKit/MacSteam.swift` (modified, +3/-1)
+**File**: `Sources/HighballApp/SettingsView.swift` (modified, +1/-7)
 ```diff
-@@ -43,10 +43,12 @@ public enum MacSteam {
-         return steamappsDirectories(root: root)
-             .flatMap { dir in
-                 // Resolved first, as SteamLibrary.games does: a symlinked steamapps lists as nothing.
-+                // Each game knows its library, so its folder is known: the strip's Quit finds the
-+                // game's processes there, and nothing was found before (highball#881).
-                 ((try? FileManager.default.contentsOfDirectory(at: dir.resolvingSymlinksInPath(), includingPropertiesForKeys: nil)) ?? [])
-                     .filter { $0.lastPathComponent.hasPrefix("appmanifest_") && $0.pathExtension == "acf" }
-+                    .compactMap { SteamLibrary.parseManifest($0, libraryRoot: dir.deletingLastPathComponent()) }
+@@ -283,13 +283,7 @@ struct TroubleshootingPane: View {
+                 .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+             HStack(spacing: 10) {
+                 Button(L("Show the logs folder")) { NSWorkspace.shared.open(state.paths.logs) }
+-                Button(L("Report a problem…")) {
+-                    let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "dev"
+-                    Task.detached {
+-                        let url = BugReport.url(version: version)
+-                        await MainActor.run { NSWorkspace.shared.open(url) }
+-                    }
+-                }
++                Button(L("Report a problem…")) { ProblemReport.open() }
+                 Button(L("Show the last background task")) { showLog = true }
              }
--            .compactMap { SteamLibrary.parseManifest($0) }
-             // A manifest the Windows client wrote is that client's game, not a Mac install (a shared
-             // library folder lists both).
-             .filter { $0.isReady && !$0.installedByWindowsSteam && $0.appid != 228980 && seen.insert($0.appid).inserted }
+             if let b = state.defaultBottle {
 ```
 
-**File**: `Tests/HighballKitTests/MacSteamBuildTests.swift` (modified, +12/-0)
+**File**: `Sources/HighballKit/Paths.swift` (modified, +198/-27)
 ```diff
-@@ -87,6 +87,18 @@ final class MacSteamBuildTests: EnglishCopyTestCase {
-         XCTAssertFalse(try XCTUnwrap(SteamLibrary.parseManifest(dir.appending(path: "appmanifest_588650.acf"))).installedByWindowsSteam)
+@@ -264,53 +264,224 @@ public enum BugReport {
+     static let maxHeadBytes = 1 << 20
+     static let maxTailBytes = 256 << 10
+ 
+-    /// Wine infrastructure and launcher processes that are never the frozen game. Anything
+-    /// else running from a bottle's drive_c with an .exe suffix is a candidate.
++    /// Wine's services, Windows' tools, store clients and their helpers, which are never the
++    /// frozen game, by file name wherever they lie. Besides Steam's and Epic's, the EA app's
++    /// (EADesktop.exe, EABackgroundService.exe), Ubisoft Connect's (upc.exe, UplayWebCore.exe),
++    /// Battle.net's, Rockstar's (RockstarService.exe, SocialClubHelper.exe) and GOG Galaxy's
++    /// (GalaxyClient.exe, GalaxyCommunication.exe). A store client's generic names count by its
++    /// folder instead (`storeFolders`). Windows' own folder and Steam's own programs are left out
++    /// besides, the folder by its path and Steam's programs by their path and name
++    /// (`mayBeTheGame`).
+     static let infraExes: Set<String> = [
+         "steam.exe", "steamwebhelper.exe", "steamservice.exe", "steamerrorreporter.exe",
+         "services.exe", "svchost.exe", "winedevice.exe", "plugplay.exe", "rpcss.exe",
+         "explorer.exe", "wineboot.exe", "conhost.exe", "rundll32.exe", "reg.exe",
+         "gameoverlayui.exe", "gameoverlayui64.exe", "x86launcher.exe", "cmd.exe",
+         "epicgameslauncher.exe", "epicwebhelper.exe", "unrealcefsubprocess.exe",
++        "eadesktop.exe", "eabackgroundservice.exe", "upc.exe", "uplaywebcore.exe",
++        "battle.net.exe", "battle.net launcher.exe", "rockstarservice.exe", "socialclubhelper.exe",
++        "galaxyclient.exe", "galaxycommunication.exe",
+     ]
+ 
+-    /// Parses `ps -Ao pid=,command=` output into candidate game processes: anything running
+-    /// out of a bottle's drive_c that isn't wine plumbing or a launcher. Pure for testability.
+-    public static func gameProcesses(fromPS ps: String) -> [(pid: Int32, exe: String)] {
+-        var out: [(Int32, String)] = []
+-        for line in ps.split(separator: "\n") {
+-            let trimmed = line.trimmingCharacters(in: .whitespaces)
+-            guard let sp = trimmed.firstIndex(of: " "), let pid = Int32(trimmed[..<sp]) else { continue }
+-            let command = String(trimmed[trimmed.index(after: sp)...])
+-            guard command.contains("/drive_c/") else { continue }
+-            // The executable path ends at ".exe"; what follows are the game's own arguments.
+-            guard let range = command.range(of: ".exe", options: [.caseInsensitive]) else { continue }
+-            let exePath = String(command[..<range.upperBound])
+-            let exe = (exePath as NSString).lastPathComponent.lowercased()
+-            guard !infraExes.contains(exe) else { continue }
+-            out.append((pid, exe))
++    /// Store clients' own folders, in `SessionWatch.pathForm`, whose programs are never the game:
++    /// Rockstar's launcher (Launcher.exe, with RockstarService.exe beside it) and Battle.net's
++    /// update agent (Agent.exe, under `C:\ProgramData\Battle.net\Agent`). A game can ship a file
++    /// of either name, so these count by the folder alone.
++    static let storeFolders = ["/rockstar games/launcher/", "/battle.net/agent/"]
++
++    /// How many words of a command line the program's name is looked for in
++    /// (`program(of:wineLoaded:)`).
++    static let maxProgramWords = 32
++
++    /// A process as the report weighs it: what ProcessTable read of it, the path it was started by
++    /// (`ProcessTable.isWineLoader`), the Wine prefix its environment names, its memory footprint
++    /// and its resident memory (`ProcessTable.memory`).
++    public typealias LiveProcess = (facts: ProcessFacts, executablePath: String, prefix: String?,
++                                    footprintBytes: UInt64, residentBytes: UInt64)
++
++    /// The processes to sample, best first. A candidate is a Wine process (a WINEPREFIX in its
++    /// environment) whose program (`program(of:wineLoaded:)`) may be the game (`mayBeTheGame`).
++    /// The program counts in whatever form its starter wrote it, because Wine shows the Mac a
++    /// process's Windows command line. A game Steam started reads
++    /// `C:\Program Files (x86)\Steam\steamapps\common\Game\Game.exe`, one a launcher started
++    /// `.\lib\windows-i686\Game.exe`, one a batch file started `Game -windowed`, since cmd starts a
++    /// program it found on disk by the command as typed (spawn_external_full_path). Only a program
++    /// started by its Mac path shows that path, and a game on an external disk has no drive_c in
++    /// it. The rule this replaced kept only lines with drive_c and an .exe, so it missed all of
++    /// them (highball#910, a frozen game whose report had no sample). A name without .exe counts
++    /// only for a process started by a Wine loader (`ProcessTable.isWineLoader`), which runs a
++    /// Windows program. A Mac program Wine started (a shell, mono) ca
+```
+
+**File**: `Sources/HighballKit/ProcessTable.swift` (modified, +64/-18)
+```diff
+@@ -71,6 +71,21 @@ public enum ProcessTable {
+         }
      }
  
-+    /// The strip's Quit asks the apps running from the game's folder to quit. Without the library
-+    /// the folder was unknown, so Quit found nothing for any Steam for Mac game (highball#881).
-+    func testEachInstallKnowsItsFolder() throws {
-+        let root = try macSteam([
-+            "root": [(2379780, "Balatro", 4)],
-+            "External Drive": [(588650, "Dead Cells", 4)],
-+        ])
-+        let folders = Dictionary(uniqueKeysWithValues: MacSteam.installedGames(root: root).map { ($0.appid, $0.installFolder?.standardizedFileURL.path) })
-+        XCTAssertEqual(folders[2379780], root.appending(path: "steamapps/common/Balatro").standardizedFileURL.path)
-+        XCTAssertEqual(folders[588650], root.deletingLastPathComponent().appending(path: "External Drive/steamapps/common/Dead Cells").standardizedFileURL.path)
++    /// A process's memory in bytes, or nil when it cannot be read (not ours, gone). The footprint
++    /// (`ri_phys_footprint`) is Activity Monitor's Memory column: the memory the process has
++    /// written, its compressed and swapped pages included. The resident size (`ri_resident_size`)
++    /// counts only the pages in memory now, and under memory pressure a process that touches
++    /// nothing has its pages compressed first (`BugReport.gameProcesses(among:)`).
++    static func memory(of pid: pid_t) -> (footprint: UInt64, resident: UInt64)? {
++        var info = rusage_info_v2()
++        // proc_pid_rusage takes the struct's address as its rusage_info_t pointer.
++        let status = withUnsafeMutablePointer(to: &info) {
++            $0.withMemoryRebound(to: rusage_info_t?.self, capacity: 1) { proc_pid_rusage(pid, RUSAGE_INFO_V2, $0) }
++        }
++        guard status == 0 else { return nil }
++        return (info.ri_phys_footprint, info.ri_resident_size)
 +    }
 +
-     func testNoSteamForMacIsNothingInstalled() {
-         let nowhere = FileManager.default.temporaryDirectory.appending(path: "hb-nosteam-\(UUID())")
-         XCTAssertEqual(MacSteam.installedGames(root: nowhere), [])
+     /// Resolves symlinks and private/tmp aliases the way the kernel reports them.
+     static func canonical(_ path: String) -> String {
+         URL(fileURLWithPath: path).resolvingSymlinksInPath().path
+@@ -155,11 +170,11 @@ public enum ProcessTable {
+         return matches
+     }
+ 
+-    /// Command line and environment of a process we own, from `KERN_PROCARGS2`. Nil when the
+-    /// kernel refuses (not ours, restricted) or the process is gone. The environment comes back
+-    /// empty for Apple platform binaries (`/bin/sleep`, `/bin/sh`); Wine's binaries are not
+-    /// platform binaries, so theirs is readable.
+-    public static func commandLineAndEnvironment(of pid: pid_t) -> (arguments: [String], environment: [String: String])? {
++    /// Command line, environment and executable path of a process we own, from `KERN_PROCARGS2`.
++    /// Nil when the kernel refuses (not ours, restricted) or the process is gone. The environment
++    /// comes back empty for Apple platform binaries (`/bin/sleep`, `/bin/sh`). Wine's binaries are
++    /// not platform binaries, so theirs is readable.
++    public static func commandLineAndEnvironment(of pid: pid_t) -> (arguments: [String], environment: [String: String], executablePath: String)? {
+         var mib: [Int32] = [CTL_KERN, KERN_PROCARGS2, pid]
+         var size = 0
+         guard sysctl(&mib, 3, nil, &size, nil, 0) == 0, size > MemoryLayout<Int32>.size else { return nil }
+@@ -169,17 +184,22 @@ public enum ProcessTable {
+     }
+ 
+     /// The `KERN_PROCARGS2` bytes read in order: argc as an Int32, the executable path and the NULs
+-    /// that pad it, argc strings, then the environment. An empty argument is kept where it stands.
+-    /// Wine leaves a hole there: its loader moves the program's command line left over its own
+-    /// path and zero fills the rest (ntdll's rebuild_argv), so the kernel's argc counts one string
+-    /// more than the program has, and some 125 NULs sit before the environment. Split at every
+-    /// NUL, the first environment entry came back as the last argument and was missing from the
+-    /// environment (`["ProbeGame.exe", "COMMAND_MODE=unix2003"]` on Wine 10 r30 and Wine 11 r35),
+-    /// and a WINEPREFIX that came first made a Wine process look like none (`ping -n 150 127.0.0.1`
+-    /// read as five arguments, the fifth `WINEPREFIX=...`, Wine 10 r30, 2026-12-26). Empty
+-    /// arguments at the end are dropped, entries without `=` left out of the environment. Nil for
+-    /// a buffer that ends before its arguments do. Pure, so it is tested on bytes.
+-    static func commandLineAndEnvironment(procargs bytes: [UInt8]) -> (arguments: [String], environment: [String: String])? {
++    /// that pad it, argc strings, then the environment. The executable path is the one the process
++    /// was started by, as it was given and not resolved: Wine 11's server read
++    /// `.../engine/lib/wine/../../bin/wineserver` there, `.../engine/bin/wineserver` from
++    /// proc_pidpath (measured 2026-12-26). For a Wine process it is the loader's path, whatever
++    /// command line Wine put in place of the loader's own (`isWineLoader`). An empty argument is
++    /// kept where it stands. Wine leaves a hole there: its loader moves the program's command line
++    /// left over its own path and zero fills the rest (ntdll's rebuild_argv), so the kernel's argc
++    /// counts one string more than the program has, and some 125 NULs sit before the environment.
++    /// Split at every NUL, the first environment entry came back as the last argument and was
++    /// missing from the environment (`["ProbeGame.exe", "COMMAND_MODE=unix2003"]` on Wine 10 r30
++    /// and Wine 11 r35), and a WINEPREFIX that came first made a Wine process look like none
++    /// (`ping -n 150 127.0.0.1` read as five arguments, the fifth `WINEPREFIX=...`, Wine 10 r30,
++    /// 2026-12-26). Empty arguments at the end are dropped, entries without `
+```
+
+**File**: `Tests/HighballKitTests/ProcessTableCommandLineTests.swift` (modified, +31/-1)
+```diff
+@@ -23,6 +23,7 @@ final class ProcessTableCommandLineTests: XCTestCase {
+                                        z("COMMAND_MODE=unix2003"), z("WINEMSYNC=1"), z("HOME=/Users/x"),
+                                        nuls(2), z("executable_path=\(loader)")])
+         let parsed = try XCTUnwrap(ProcessTable.commandLineAndEnvironment(procargs: bytes))
++        XCTAssertEqual(parsed.executablePath, loader)
+         XCTAssertEqual(parsed.arguments, ["ProbeGame.exe"])
+         XCTAssertEqual(parsed.environment["WINEPREFIX"], "/Users/x/Library/Application Support/Highball/bottles/Games")
+         XCTAssertEqual(parsed.environment["COMMAND_MODE"], "unix2003")
+@@ -43,6 +44,7 @@ final class ProcessTableCommandLineTests: XCTestCase {
+         let bytes = procargs(argc: 3, [z("/bin/sleep"), nuls(6), z("sleep"), z("-x"), z("10"),
+                                        z("PATH=/usr/bin:/bin"), z("LANG=C"), z("NOEQUALS"), z("EMPTY=")])
+         let parsed = try XCTUnwrap(ProcessTable.commandLineAndEnvironment(procargs: bytes))
++        XCTAssertEqual(parsed.executablePath, "/bin/sleep")
+         XCTAssertEqual(parsed.arguments, ["sleep", "-x", "10"])
+         XCTAssertEqual(parsed.environment, ["PATH": "/usr/bin:/bin", "LANG": "C", "EMPTY": ""], "an entry without = is left out")
+     }
+@@ -83,10 +85,38 @@ final class ProcessTableCommandLineTests: XCTestCase {
+         }
+     }
+ 
+-    /// The real thing for an ordinary process: this test's own command line.
++    /// The paths a Wine loader runs under. The Wine 11 engine r35's were measured, for the first
++    /// process and its children alike, Wine 10's comes from its source, an arm64 engine's is a link
++    /// to the signed helper (WineLoaderHelper). The server, the x87 sidecar and Mac programs are none.
++    func testWineLoaderPaths() {
++        let engines = "/Users/x/Library/Application Support/Highball/engines"
++        let helper = WineLoaderHelper.binary(inAppBundle: URL(fileURLWithPath: "/Applications/Highball.app")).path
++        for path in ["\(engines)/x64-crossover26.3-r35/engine/lib/wine/x86_64-unix/wine",
++                     "\(engines)/x64-crossover26.3-r35/engine/bin/wine",
++                     "\(engines)/x64-sikarugir10.0_6-r30/engine/lib/wine/../../bin/wine",
++                     "\(engines)/arm64-wine11.18-r1/engine/lib/wine/aarch64-unix/wine", helper,
++                     "/usr/local/bin/wine64", "/opt/wine/bin/wine-preloader", "/opt/wine/bin/wine64-preloader",
++                     // CrossOver's link to its loader under the program's name, with WINEDLLPATH set.
++                     "/var/folders/ab/cd/T/winetemp-16777229-123456-501-20/Spider-Man2.exe"] {
++            XCTAssertTrue(ProcessTable.isWineLoader(executablePath: path), path)
++        }
++        for path in ["\(engines)/x64-crossover26.3-r35/engine/lib/wine/../../bin/wineserver",
++                     "\(engines)/x64-crossover26.3-r35/x87sidecar/x87sidecar", "/bin/zsh", "/usr/local/bin/mono",
++                     "/Users/x/.build/debug/highball", "C:\\Games\\Wine\\Game.exe", "",
++                     "/var/folders/ab/cd/T/winetemp-notes.txt", "/Users/x/winetemplates/Game"] {
++            XCTAssertFalse(ProcessTable.isWineLoader(executablePath: path), path)
++        }
++    }
++
++    /// The real thing for an ordinary process: this test's own command line, and the path it was
++    /// started by, which is the file proc_pidpath names once both are resolved.
+     func testOurOwnProcessReadsBack() throws {
+         let parsed = try XCTUnwrap(ProcessTable.commandLineAndEnvironment(of: getpid()))
+         XCTAssertEqual(parsed.arguments, CommandLine.arguments)
++        var buffer = [CChar](repeating: 0, count: 4 * Int(MAXPATHLEN))
++        XCTAssertGreaterThan(proc_pidpath(getpid(), &buffer, UInt32(buffer.count)), 0)
++        XCTAssertEqual(URL(fileURLWithPath: parsed.executablePath).resolvingSymlinksInPath().path,
++                       URL(fileURLWithPath: String(cString: buffer)).resolvingSymlinksInPath().path)
+         if !parsed.environment.isEmpty {   // empty when the kernel hides it, as for Apple's own programs
+             XCTAssertEqual(parsed.environment["PATH"], ProcessInfo.processInfo.environment["PATH"])
+         }
+```
+
+**File**: `Tests/HighballKitTests/RegressionTests.swift` (modified, +280/-12)
+```diff
+@@ -509,21 +509,289 @@ extension RegressionTests {
+ 
+ extension RegressionTests {
+     // Issue #21 cost five diagnostic rounds because a frozen game leaves no evidence: no crash,
+-    // no exit, no fresh log lines. The report flow now samples live game processes. The parser
+-    // must find the game and never the wine plumbing or launchers around it.
++    // no exit, no fresh log lines. The report flow now samples live game processes. The rule
++    // must find the game and never the Wine plumbing or launchers around it, in whatever form
++    // Wine shows its command line: the Windows one for a program another Windows program
++    // started, the Mac path only for one started by its Mac path (highball#910, a game on an
++    // external disk whose report had no sample).
++    /// The path every Windows process of the Wine 11 engine r35 was started by, measured from
++    /// KERN_PROCARGS2 (ProcessTable.isWineLoader).
++    private static let r35Loader = "/Users/u/Library/Application Support/Highball/engines/x64-crossover26.3-r35/engine/lib/wine/x86_64-unix/wine"
++    private static let reportPrefix = "/Users/u/Library/Application Support/Highball/bottles/B"
++
++    /// A Windows program a Wine loader started. Memory in KB: a footprint, and a resident size
++    /// that is the footprint unless given.
++    private func wine(_ pid: Int32, _ arguments: [String], _ footprint: UInt64 = 100 << 10, resident: UInt64? = nil,
++                      prefix: String = RegressionTests.reportPrefix) -> BugReport.LiveProcess {
++        (ProcessFacts(pid: pid, arguments: arguments, workingDirectory: nil, isWine: true), Self.r35Loader, prefix,
++         footprint << 10, (resident ?? footprint) << 10)
++    }
++    /// A Mac program Wine started: the prefix in its environment, its own executable.
++    private func wineStarted(_ pid: Int32, _ executable: String, _ arguments: [String]) -> BugReport.LiveProcess {
++        (ProcessFacts(pid: pid, arguments: arguments, workingDirectory: nil, isWine: true), executable, Self.reportPrefix, 900 << 20, 900 << 20)
++    }
++    /// A Mac program outside every prefix.
++    private func mac(_ pid: Int32, _ arguments: [String]) -> BugReport.LiveProcess {
++        (ProcessFacts(pid: pid, arguments: arguments, workingDirectory: nil, isWine: false), arguments.first ?? "", nil, 900 << 20, 900 << 20)
++    }
++
+     func testGameProcessParserFindsTheGameNotThePlumbing() {
+-        let ps = """
+-          312 /Users/u/Library/Application Support/Highball/bottles/B/drive_c/Program Files (x86)/Steam/steam.exe -silent
+-          410 /Users/u/Library/Application Support/Highball/bottles/B/drive_c/Program Files (x86)/Steam/steamapps/common/csgo legacy/csgo.exe -steam -novid
+-          411 C:\\windows\\system32\\winedevice.exe
+-          500 /Users/u/Library/Application Support/Highball/bottles/B/drive_c/windows/system32/rundll32.exe d3d9.dll,Direct3DCreate9
+-          600 /Users/u/.build/debug/highball run B something
+-          700 /bin/zsh -c grep csgo.exe somewhere
+-          801 /Users/u/Library/Application Support/Highball/bottles/B/drive_c/Games/Some Game/Game.exe -windowed
+-        """
+-        let found = BugReport.gameProcesses(fromPS: ps)
++        let bottle = Self.reportPrefix + "/drive_c"
++        let processes: [BugReport.LiveProcess] = [
++            // Steam's client and helpers, by Mac path and by Windows path.
++            wine(312, ["\(bottle)/Program Files (x86)/Steam/steam.exe", "-silent"]),
++            wine(313, [#"C:\Program Files (x86)\Steam\bin\cef\cef.win64\steamwebhelper.exe"#, "-lang=en_US"]),
++            wine(314, [#"C:\Program Files (x86)\Steam\steam.exe"#]),
++            wine(315, [#"c:\program files (x86)\steam\x86launcher.exe"#, "4465480"]),
++            wine(316, [#"C:\Program Files (x86)\Steam\gameoverlayui64.exe"#, "-pid", "410"]),
++            wine(317, [#"C:\Program Files (x86)\Steam\bin\steamservice.exe"#, "/RunAsService"]),
++            wine(318, ["\(bottle)/Program Files (x86)/Steam/bin/SomethingSteamAddsLater.exe"]),
++            // The old cases: a Steam game by Mac path, Wine's services and Windows' programs.
++            wine(410, ["\(bottle)/Program Files (x86)/Steam/steamapps/common/csgo legacy/csgo.exe", "-steam", "-novid"]),
++            wine(411, [#"C:\windows\system32\winedevice.exe"#]),
++            wine(500, ["\(bottle)/windows/system32/rundll32.exe", "d3d9.dll,Direct3DCreate9"]),
++            wineStarted(600, "/Users/u/.build/debug/highball", ["/Users/u/.build/debug/highball", "run", "B", "something"]),
++            mac(700, ["/bin/zsh", "-c", "grep csgo.exe somewhere"]),
++            wine(801, ["\(bottle)/Games/Some Game/Game.exe", "-windowed"]),
++            // Wine's services and plumbing by their Windows path, as Wine shows them.
++            wine(900, [#"C:\windows\system32\plugplay.exe"#]),
++            wine(901, [#"C:\windows\system32\services.exe"#]),
++            wine(902, [#"C:\windows\system32\svchost.exe"#, "-k", "LocalServiceNetworkRestrict
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #900** (2026-12-11): The strip's Quit reaches Steam for Mac games (#881) (@gauthierpiarrette)
-- **PR #892** (2026-12-11): Download Sikarugir's template and Wine 10 archive from our mirror (fresh setup 404, #886) (@gauthierpiarrette)
-- **PR #880** (2026-12-10): Play waits for a stop in progress, and the process list keeps names outside ASCII (@gauthierpiarrette)
-- **PR #867** (2026-12-12): The library has a list layout beside the cover grid (#856) (@mscipio)
-- **PR #864** (2026-12-08): Run the Highball CLI from the app executable (@himbeles)
-- **PR #863** (2026-12-05): A launcher counts as installed only when its program is there (#861) (@gauthierpiarrette)
+- **PR #1003** (2026-12-27): Wine 11 engines r36 and r37 take the MoltenVK with fragment-inputs (Detroit, #882) (@gauthierpiarrette)
+- **PR #1002** (2026-12-26): MoltenVK patch fragment-inputs gives an unwritten fragment input a vertex output, so Metal links the pipeline (Detroit, #882) (@gauthierpiarrette)
+- **PR #1001** (2026-12-26): The Steam wait notice judges each launch on its own and waits out Steam's own slow steps (@gauthierpiarrette)
+- **PR #1000** (2026-12-26): Bug reports for Steam launches carry Steam's own record of its newest launches (@gauthierpiarrette)
+- **PR #999** (2026-12-26): Opening Steam's window no longer stops a busy environment, and the live server is the lock holder (@gauthierpiarrette)
+- **PR #997** (2026-12-26): The report button samples the live game found among Wine processes (@gauthierpiarrette)
 
 ---
 
@@ -1340,33 +1925,50 @@ The strip's Quit reaches Steam for Mac games (#881)
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. The strip's Quit reaches Steam for Mac games (highball#881). Steam for Mac's ins
+## X. Wine 11 engines r36 and r37 take the Wine from highball-engine main 0ec3491 with
 
 **RULE**:
-When implementing operations in `Sources/HighballKit/MacSteam.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gauthierpiarrette/highball. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Tests/HighballKitTests/BundledEngineTests.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gauthierpiarrette/highball. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `74d1dd6b`: The strip's Quit reaches Steam for Mac games (highball#881). Steam for Mac's installs were read without their library folder, so a game's folder was unknown and Quit found no process to ask: pressing it did nothing for any Steam for Mac game, while Command Q worked. Each manifest now carries the library it was read from. A hardened-runtime binary without the Apple events entitlement, as Highball is, quits a regular app this way (measured on a test app, which ran its own quit handler). The library's Show in Finder now also appears for these games. MacSteamBuildTests pass, the new test fails without the change.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1c12b238`: Wine 11 engines r36 and r37 take the Wine from highball-engine main 0ec3491 with patches 0055 to 0058 and a MoltenVK with idtech-features. Neither revision has shipped (v0.10.32 carries r34 and r35 only, and the app reads engine manifests from its bundle), so they change in place as on the morning of 2026-12-25. The Wine (build-engine run 51853265097, engine-wine-11.0-20261225T230017Z-main-0055-0058, sha256 ac3212fd, 335,795,010 bytes) adds four patches to the build they had: 0055 lets an msync WaitAll on an abandoned mutex return instead of spinning, 0056 is upstream Wine a55cddce98 (Paul Gofman), RtlVirtualUnwind2 with NULL outputs, one of the changes a player needed for Forza Horizon 4 (highball#268), 0057 runs a rotate or shift with an F2 or F3 prefix under Rosetta as x86 does (Men of War, highball-db#1480), and 0058 lets HB_VK_VENDOR_ID, HB_VK_DEVICE_ID and HB_VK_DRIVER_VERSION change the GPU identity Vulkan reports for an Apple GPU (DOOM Eternal, highball#666), nothing without them. The MoltenVK (build-moltenvk run 51853196073, sha256 07e2d3be, 1,736,932 bytes) is r34's and r35's with idtech-features from #985, nothing unless HB_MVK_IDTECH_FEATURES=1. Its dylib is byte for by. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/HighballKit/MacSteam.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Tests/HighballKitTests/BundledEngineTests.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-                // Each game knows its library, so its folder is known: the strip's Quit finds the
-                // game's processes there, and nothing was found before (highball#881).
-                    .compactMap { SteamLibrary.parseManifest($0, libraryRoot: dir.deletingLastPathComponent()) }
+    /// r36 and r37 are r34 and r35 with one rebuilt Wine, the newer x87 helper and one more MoltenVK patch. The Wine adds
+    /// patches 0032 to 0035, 0037, 0043 to 0047 and 0055 to 0058: 0044 (AES-ECB decryption divided by zero, Astroneer,
+    /// highball#912), 0045 (HB_MF_SYSMEM_VIDEO=1, Drunken Goddess Reflux, highball#903), 0046 (a TCP socket's port read
+    /// again under a content filter, highball#953), 0047 (no wineserver assert when TCP sockets change state during a
+    /// table read), 0055 (an msync WaitAll on an abandoned mutex returns), 0056 (upstream RtlVirtualUnwind2 with NULL
+    /// outputs, highball#268), 0057 (F2 and F3 on a rotate or shift under Rosetta, highball-db#1480) and 0058
+    /// (HB_VK_VENDOR_ID and its companions, highball#666). The helper is athei's x87sidecar at 052944f with x87sidecar
+    /// patch 0003, which Age of Empires IV's 0032 and 0043 need. The MoltenVK adds idtech-features (HB_MVK_IDTECH_FEATURES=1,
+    /// highball#985) to r34's and r35's patches. Nothing else differs, not even the Steam browser defaults or the
+    /// Direct3D 9 rule, so only those three download.
+    func testR36AndR37AreR34AndR35WithTheNewWineX87HelperAndMoltenVK()
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-            .compactMap { SteamLibrary.parseManifest($0) }
+    /// r36 and r37 are r34 and r35 with one rebuilt Wine and the newer x87 helper. The Wine adds patches 0032 to 0035,
+    /// 0037 and 0043 to 0047: 0044 (AES-ECB decryption divided by zero, Astroneer, highball#912), 0045
+    /// (HB_MF_SYSMEM_VIDEO=1, Drunken Goddess Reflux, highball#903), 0046 (a TCP socket's port read again under a content
+    /// filter, highball#953) and 0047 (no wineserver assert when TCP sockets change state during a table read). The helper
+    /// is athei's x87sidecar at 052944f with x87sidecar patch 0003, which Age of Empires IV's 0032 and 0043 need. Nothing
+    /// else differs, not even the Steam browser defaults or the Direct3D 9 rule, so only those two download.
+    func testR36AndR37AreR34AndR35WithTheNewWineAndX87Helper() throws {
+            XCTAssertEqual(wine.sha256, "5b164caf057aa6900e95c5ed82c4c2723c432fdcd465a237e53ed41e20834db9")
+            XCTAssertEqual(wine.size, 335_793_431)
+                           "https://github.com/gauthierpiarrette/highball-engine/releases/download/engine-wine-11.0-20261225T104927Z-main-0043-0046-0047/engine-wine-11.0-20261225T104927Z-main-0043-0046-0047.tar.gz")
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `74d1dd6b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1c12b238` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

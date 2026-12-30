@@ -22733,3 +22733,7 @@ Every entry in this ledger must capture:
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `193c0e36` | Multi-dimensional audit evidence | 2026-12-30T00:27:47.146Z |
 | `learn-github-saffsanity-sill` | `https://github.com/Saffsanity/sill` | `4bb0e6e5` | Multi-dimensional audit evidence | 2026-12-30T00:42:01.727Z |
 | `learn-github-aquasecurity-trivy` | `https://github.com/aquasecurity/trivy` | `cbbf59b4` | Multi-dimensional audit evidence | 2026-12-30T00:42:04.473Z |
+| `learn-github-codewhale-hq-codewhale` | `https://github.com/codewhale-hq/Codewhale` | `6b528cec` | Multi-dimensional audit evidence | 2026-12-30T00:58:55.387Z |
+| `learn-github-gauthierpiarrette-highball` | `https://github.com/gauthierpiarrette/highball` | `7aa738d8` | Multi-dimensional audit evidence | 2026-12-30T00:59:01.082Z |
+| `learn-github-pulumi-pulumi` | `https://github.com/pulumi/pulumi` | `e1064086` | Multi-dimensional audit evidence | 2026-12-30T00:59:04.029Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `a52547c8` | Multi-dimensional audit evidence | 2026-12-30T00:59:11.569Z |

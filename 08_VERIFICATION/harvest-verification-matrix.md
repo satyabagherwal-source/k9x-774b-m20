@@ -22700,3 +22700,7 @@
 | `CYCLE-20261230-BQDG` | `2026-12-30T00:27:47.140Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16518` | Yes (`16991979...`) |
 | `CYCLE-20261230-U1RR` | `2026-12-30T00:42:01.719Z` | `Saffsanity/sill` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16519` | Yes (`36829268...`) |
 | `CYCLE-20261230-U3W2` | `2026-12-30T00:42:04.466Z` | `aquasecurity/trivy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16520` | Yes (`9b55b22e...`) |
+| `CYCLE-20261230-FRX1` | `2026-12-30T00:58:55.381Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16293` | Yes (`8069cf01...`) |
+| `CYCLE-20261230-FWB7` | `2026-12-30T00:59:01.075Z` | `gauthierpiarrette/highball` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16521` | Yes (`bd9cab92...`) |
+| `CYCLE-20261230-FYL1` | `2026-12-30T00:59:04.021Z` | `pulumi/pulumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`5229f3b2...`) |
+| `CYCLE-20261230-G4EJ` | `2026-12-30T00:59:11.563Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16522` | Yes (`271e1552...`) |

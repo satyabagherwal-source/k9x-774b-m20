@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261227-7R28",
-    "timestamp": "2026-12-27T07:33:34.784Z",
-    "repository": "gocd/gocd",
-    "learningId": "learn-github-gocd-gocd",
-    "contentHash": "fa2a2e105141aee3304471f402a3e16e88120d83667b4a4dcb713a04309e6523",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261227-7V9P",
-    "timestamp": "2026-12-27T07:33:40.237Z",
-    "repository": "apache/shardingsphere",
-    "learningId": "learn-github-apache-shardingsphere",
-    "contentHash": "9eabccb0856113a3db7452775ed8e047f44efe2363ff051462e1662c6e4d431a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261227-THEH",
-    "timestamp": "2026-12-27T07:50:28.697Z",
-    "repository": "Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
-    "learningId": "learn-huggingface-infatoshi-glm-5-3-uncensored-exl3-3-0bpw",
-    "contentHash": "81bdf4de18310fc212f7fd1219b1a4b124331089540cd07b115b8a297bb39905",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261227-TRQB",
-    "timestamp": "2026-12-27T07:50:42.083Z",
-    "repository": "rqlite/rqlite",
-    "learningId": "learn-github-rqlite-rqlite",
-    "contentHash": "dc574946c86d610751b5c912d210aea2b3391c53ef40c427bd9645f9cf9406ee",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261227-154Q",
     "timestamp": "2026-12-27T08:24:25.658Z",
     "repository": "pablodawson/MiniMax-H3-360-Orbit-LoRA",
@@ -7490,6 +7430,66 @@
     "repository": "aquasecurity/trivy",
     "learningId": "learn-github-aquasecurity-trivy",
     "contentHash": "9b55b22eac1d9b3ea971300f4a90e01f74526f25cc9b52df95f239d8d4ab1453",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-FRX1",
+    "timestamp": "2026-12-30T00:58:55.381Z",
+    "repository": "codewhale-hq/Codewhale",
+    "learningId": "learn-github-codewhale-hq-codewhale",
+    "contentHash": "8069cf01298e7c9fff0ce75e99710ada1296e625f246e1a6e1ec0b7eed1145fd",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-FWB7",
+    "timestamp": "2026-12-30T00:59:01.075Z",
+    "repository": "gauthierpiarrette/highball",
+    "learningId": "learn-github-gauthierpiarrette-highball",
+    "contentHash": "bd9cab92986e73a74aa2e2506d40abc6c882f91b25cc781c8ccf81108024990b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-FYL1",
+    "timestamp": "2026-12-30T00:59:04.021Z",
+    "repository": "pulumi/pulumi",
+    "learningId": "learn-github-pulumi-pulumi",
+    "contentHash": "5229f3b288be37352487a431bb3b6f43875d82581a527a12c8928dcedaa39cdc",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-G4EJ",
+    "timestamp": "2026-12-30T00:59:11.563Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "271e155274bf3e0babf1c07fe4946e5200d54a91484e482409bf20c7b06c7e09",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

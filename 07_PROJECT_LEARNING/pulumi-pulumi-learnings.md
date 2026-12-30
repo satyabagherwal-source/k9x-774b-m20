@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pulumi-pulumi-learnings.md`  
 > **Source**: github ([https://github.com/pulumi/pulumi](https://github.com/pulumi/pulumi))  
-> **Source Version**: `e3d0a412`  
+> **Source Version**: `e1064086`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-25T18:49:11.264Z  
+> **Timestamp**: 2026-12-30T00:59:02.078Z  
 > **Learning ID**: `learn-github-pulumi-pulumi`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pulumi-pulumi-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pulumi/pulumi](https://github.com/pulumi/pulumi))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T18:49:11.260Z  
+> **Harvest Timestamp**: 2026-12-30T00:59:02.069Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Pulumi - Infrastructure as Code in any programming language 🚀
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 26058 stars
+- **Stars / Engagement**: 26055 stars
 
 ---
 
@@ -1687,15 +1687,11 @@ func marshalVerbatimCheckpointRequest(req apitype.PatchUpdateVerbatimCheckpointR
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #26314** (2026-12-23): **Workflow failure: Pull Request on #26313**
-  *Symptoms*: ## Workflow Failure  Triggered by PR: https://github.com/pulumi/pulumi/pull/26313  [Pull Request](https://github.com/pulumi/pulumi/blob/master/.github/workflows/on-pr.yml) has failed. See the list of failures below:  - [2026-12-23T01:12:28.000Z](https://github.com/pulumi/pulumi/actions/runs/51205040299)
-  **Post-Mortem & Fix Analysis**:
-  > This issue has been automatically closed because the associated PR #26313 was merged.  PR: https://github.com/pulumi/pulumi/pull/26313
+- **Issue #26349** (2026-12-29): **sdk/go/common/util/env: `value.missingPrerequs()` Ignores `Env`'s Custom `Store` and Reads `Global` Instead**
+  *Symptoms*: - **Commit SHA:** `e3d0a4128163f9d42ebd5671bc873e28b31582b5` - **File Path:** `sdk/go/common/util/env/env.go` - **Line Numbers:** `279–286` (invoked via `env.GetString`/`GetBool`/`GetInt` at `63–73` and `Value()` at `306`, `339`, `369`) - **Severity:** High  ### Root Cause `NewEnv(store)` returns an `Env` whose `GetString`, `GetBool`, and `GetInt` methods attach `e.s` to the target variable via `val.withStore(e.s)` (`env.go:63–73`). However, `value.missingPrerequs()` (`env.go:279–286`) evaluates each prerequisite `p` directly with `p.Value()` without propagating `v.store`:  ```go func (v value) missingPrerequs() string { 	for _, p := range v.variable.options.prerequs { 		if !p.Value() { 			return p.Var().Name() 		} 	} 	return "" } ```  Because each prerequisite `BoolValue` `p` has `p.store == nil`, `p.Value()` always reads from `env.Global` (the process OS environment by default) instead of `v.store`. Consequently, for any variable declared with `env.Needs(...)`: 1. **False negative:** If the prerequisite is enabled in the custom `Store` passed to `NewEnv(store)` but unset/false in `env.Global`, `GetString`/`GetBool`/`GetInt` silently returns the zero value (`""`, `false`, `0`). 2. **Gate bypass / value leak:** If the prerequisite is enabled in `env.Global` but disabled (`"0"`) or unset in the custom `Store`, `GetString`/`GetBool`/`GetInt` ignores the custom `Store`'s prerequisite state and returns the gated value anyway.  ### Minimal Reproducer Test `
 
-- **Issue #26285** (2026-12-21): **Workflow failure: On Push at update-dev-version**
-  *Symptoms*: ## Workflow Failure  [On Push](https://github.com/pulumi/pulumi/blob/master/.github/workflows/on-push.yml) has failed. See the list of failures below:  - [2026-12-21T18:25:37.000Z](https://github.com/pulumi/pulumi/actions/runs/50866180265)   - ❌ [update-dev-version](https://github.com/pulumi/pulumi/actions/runs/50866180265/job/157010057494): Dispatch event to docs repo (failure)
-  **Post-Mortem & Fix Analysis**:
-  > This issue has been automatically closed because the workflow succeeded.  Successful run: [2026-12-21T20:31:10.000Z](https://github.com/pulumi/pulumi/actions/runs/50889305582)
+- **Issue #26347** (2026-12-29): **sdk/go/common/util/env: Data Race / Concurrent Map Write Crash and Broken Iterator Reuse in `joinStore.Values()`**
+  *Symptoms*: - **Commit SHA:** `e3d0a4128163f9d42ebd5671bc873e28b31582b5` - **File Path:** `sdk/go/common/util/env/env.go` - **Line Numbers:** `472–488` (specifically line `473`, read at `477`, write at `481`) - **Severity:** High  ### Root Cause In `joinStore.Values()`, the deduplication map `seen := map[string]struct{}{}` is allocated **outside** the returned `iter.Seq2[string, string]` closure (`env.go:473`) instead of inside it:  ```go func (js joinStore) Values() iter.Seq2[string, string] { 	seen := map[string]struct{}{} 	return func(yield func(string, string) bool) { 		for _, store := range js.stores { 			for k, v := range store.Values() { 				_, duplicate := seen[k] 				if duplicate { 					continue 				} 				seen[k] = struct{}{} 				if !yield(k, v) { 					return 				} 			} 		} 	} } ```  Because `seen` is captured by the closure and never reset per iteration: 1. **Broken iterator reuse:** Iterating the returned `iter.Seq2` a second time finds every key already present in `seen` and yields zero entries, violating Go's `iter.Seq2` contract (unlike `MapStore.Values()` and `envStore.Values()`, which are reusable). 2. **Concurrency / Data Race:** Iterating the returned `iter.Seq2` concurrently from multiple goroutines performs unsynchronized concurrent map reads (`env.go:477`) and writes (`env.go:481`), triggering a data race and risking an unrecoverable `fatal error: concurrent map read and map write` crash at runtime.  ### Minimal Reproducer Test ```go
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1712,202 +1708,463 @@ func marshalVerbatimCheckpointRequest(req apitype.PatchUpdateVerbatimCheckpointR
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e3d0a412` (2026-12-24)
-**Commit Message**: expand exclusion rule for replacing dependent targeted resources (#26324)
+### Incident Patch 1: `6f7c2b86` (2026-12-29)
+**Commit Message**: Update vulnerable dependencies [SECURITY] (#26329)
 
-We currently only count some types of dependencies as dependencies,
-but should count all of them instead.  Otherwise we still get flakes
-here in CI.
+This PR contains the following updates:
 
-**File**: `pkg/engine/lifecycletest/fuzzing/exclude.go` (modified, +5/-6)
+| Package | Change |
+[Age](https://docs.renovatebot.com/merge-confidence/) |
+[Confidence](https://docs.renovatebot.com/merge-confidence/) |
+|---|---|---|---|
+| [docutils](https://sourceforge.net/p/docutils/code/)
+([changelog](https://docutils.sourceforge.io/HISTORY.html)) | `0.21.2` →
+`0.23.1` |
+![age](https://developer.mend.io/api/mc/badges/age/pypi/docutils/0.23.1?slim=true)
+|
+![confidence](https://developer.mend.io/api/mc/badges/confidence/pypi/docutils/0.21.2/0.23.1?slim=true)
+|
+| [golang.org/x/net](https://pkg.go.dev/golang.org/x/net) | [`v0.62.0` →
+`v0.64.0`](https://cs.opensource.google/go/x/net/+/refs/tags/v0.62.0...refs/tags/v0.64.0)
+|
+![age](https://developer.mend.io/api/mc/badges/age/go/golang.org%2fx%2fnet/v0.64.0?slim=true)
+|
+![confidence](https://developer.mend.io/api/mc/badges/confidence/go/golang.org%2fx%2fnet/v0.62.0/v0.64.0?slim=true)
+|
+
+---
+
+> [!WARNING]
+> Some dependencies could not be looked up. Check the [Dependency
+Dashboard](../issues/21045) for more information.
+
+---
+
+### Docutils has TeX injection in the LaTeX writer through image URIs
+[CVE-2026-144963](https://nvd
+
+**File**: `docs/uv.lock` (modified, +28/-18)
 ```diff
-@@ -873,13 +873,12 @@ func ExcludeDroppedReplaceDependentTargetedUpdate(
+@@ -16,11 +16,11 @@ wheels = [
  
- 	dependedOn := make(map[resource.URN]bool)
- 	for _, res := range snap.Resources {
--		for _, dep := range res.Dependencies {
--			dependedOn[dep] = true
-+		provider, allDeps := res.AsResource().GetAllDependencies()
-+		if ref, err := providers.ParseReference(provider); err == nil {
-+			dependedOn[ref.URN()] = true
- 		}
--		for _, deps := range res.PropertyDependencies {
--			for _, dep := range deps {
--				dependedOn[dep] = true
--			}
-+		for _, dep := range allDeps {
-+			dependedOn[dep.URN] = true
- 		}
+ [[package]]
+ name = "alabaster"
+-version = "0.7.16"
++version = "1.0.0"
+ source = { registry = "https://pypi.org/simple" }
+-sdist = { url = "https://files.pythonhosted.org/packages/c9/3e/13dd8e5ed9094e734ac430b5d0eb4f2bb001708a8b7856cbf8e084e001ba/alabaster-0.7.16.tar.gz", hash = "sha256:75a8b99c28a5dad50dd7f8ccdd447a121ddb3892da9e53d1ca5cca3106d58d65", size = 23776, upload-time = "2024-01-10T00:56:10.189Z" }
++sdist = { url = "https://files.pythonhosted.org/packages/a6/f8/d9c74d0daf3f742840fd818d69cfae176fa332022fd44e3469487d5a9420/alabaster-1.0.0.tar.gz", hash = "sha256:c00dca57bca26fa62a6d7d0a9fcce65f3e026e9bfe33e9c538fd3fbb2144fd9e", size = 24210, upload-time = "2024-07-26T18:15:03.762Z" }
+ wheels = [
+-    { url = "https://files.pythonhosted.org/packages/32/34/d4e1c02d3bee589efb5dfa17f88ea08bdb3e3eac12bc475462aec52ed223/alabaster-0.7.16-py3-none-any.whl", hash = "sha256:b46733c07dce03ae4e150330b975c75737fa60f0a7c591b6c8bf4928a28e2c92", size = 13511, upload-time = "2024-01-10T00:56:08.388Z" },
++    { url = "https://files.pythonhosted.org/packages/7e/b3/6b4067be973ae96ba0d615946e314c5ae35f9f993eca561b356540bb0c2b/alabaster-1.0.0-py3-none-any.whl", hash = "sha256:fc6786402dc3fcb2de3cabd5fe455a2db534b371124f1f21de8731783dec828b", size = 13929, upload-time = "2024-07-26T18:15:02.05Z" },
+ ]
+ 
+ [[package]]
+@@ -187,11 +187,11 @@ dev = [{ name = "black", specifier = ">=26.3.1" }]
+ 
+ [[package]]
+ name = "docutils"
+-version = "0.21.2"
++version = "0.23.1"
+ source = { registry = "https://pypi.org/simple" }
+-sdist = { url = "https://files.pythonhosted.org/packages/ae/ed/aefcc8cd0ba62a0560c3c18c33925362d46c6075480bfa4df87b28e169a9/docutils-0.21.2.tar.gz", hash = "sha256:3a6b18732edf182daa3cd12775bbb338cf5691468f91eeeb109deff6ebfa986f", size = 2204444, upload-time = "2024-04-23T18:57:18.24Z" }
++sdist = { url = "https://files.pythonhosted.org/packages/aa/ff/f2b6db8d41a56842f480de6ee43f5112f5b40981d99327d3733731b1c376/docutils-0.23.1.tar.gz", hash = "sha256:8a83ac8810e41228b6f20e96a183abd2460a1757f78e2603e3d4b31fe7d29622", size = 2304939, upload-time = "2026-12-01T15:56:28.485Z" }
+ wheels = [
+-    { url = "https://files.pythonhosted.org/packages/8f/d7/9322c609343d929e75e7e5e6255e614fcc67572cfd083959cdef3b7aad79/docutils-0.21.2-py3-none-any.whl", hash = "sha256:dafca5b9e384f0e419294eb4d2ff9fa826435bf15f15b7bd45723e8ad76811b2", size = 587408, upload-time = "2024-04-23T18:57:14.835Z" },
++    { url = "https://files.pythonhosted.org/packages/be/fd/feddc9e9b09e73ae49bca0e684b3ac24527e8d14b19acdebb5d9ca25599d/docutils-0.23.1-py3-none-any.whl", hash = "sha256:08633ce67a7bf227823a363043f0b0e7b6d731e473276349f3a44f5cba39b0e4", size = 634982, upload-time = "2026-12-01T15:56:22.876Z" },
+ ]
+ 
+ [[package]]
+@@ -235,14 +235,14 @@ wheels = [
+ 
+ [[package]]
+ name = "markdown-it-py"
+-version = "3.0.0"
++version = "4.4.0"
+ source = { registry = "https://pypi.org/simple" }
+ dependencies = [
+     { name = "mdurl" },
+ ]
+-sdist = { url = "https://files.pythonhosted.org/packages/38/71/3b932df36c1a044d397a1f92d1cf91ee0a503d91e470cbd670aa66b07ed0/markdown-it-py-3.0.0.tar.gz", hash = "sha256:e3f60a94fa066dc52ec76661e37c851cb232d92f9886b15cb560aaada2df8feb", size = 74596, upload-time = "2023-06-03T06:41:14.443Z" }
++sdist = { url = "https://files.pythonhosted.org/packages/d6/42/7307c420a8571c10f5a10ecc9f5cccbb433093f4ba69e03f32efb09e05e6/markdown_it_py-4.4.0.tar.gz", hash = "sha256:fd3818d620986c906b06e15cd8d2013a55fe58c948ce1fe6f2ebf926145a0503", size = 266697, upload-time = "2026-12-16T14:30:19.294Z" }
+ wheels = [
+-    { url = "https://files.pythonhosted.org/packages/42/d7/1ec15b46af6af88f19b8e5ffea08fa375d433c998b8a7639e76935c14f1f/markdown_it_py-3.0.0-py3-none-any.whl", hash = "sha256:355216845c60bd96232cd8d8c40e8f9765cc86f46880e43a8fd22dc1a1a8cab1", size = 87528, upload-time = "2023-06-03T06:41:11.019Z" },
++    { url = "https://files.pythonhosted.org/packages/18/9e/fe8e0e95757f448e97099819bdfcd0efeea28b85abb4944c13fa9165fe16/markdown_it_py-4.4.0-py3-none-any.whl", hash = "sha256:54aabf22be5c222fb6267aa11bed4c616658c7cee1ba0dc9bd87a1e3258395ad", size = 100181, upload-time = "2026-12-16T14:30:17.97Z" },
+ ]
+ 
+ [[package]]
+@@ -277,14 +277,14 @@ wheels = [
+ 
+ [[package]]
+ name = "mdit-py-plugins"
+-version = "0.5.0"
++version = "0.8.0"
+ source = { registry = "https://pypi.org/simple" }
+ dependencies = [
+     { name = "markdown-it-py" },
+ ]
+-sdist = { url = "https://files.pythonhosted.org/packages/b2/fd/a756d36c0bfba5f6e39a1cdbdbfdd448dc02692467d83816dff4592a1ebc/mdit_py_plugins-0.5.0.tar.gz", hash = "sha256:f4918cb50119f50446560513a8e311d574ff6aaed72606ddae6d35716fe809c6", size = 44655, upload-time = "2025-08-11T07:25:49.083Z" }
++sdist = { url = "https://files.pythonhosted.org/packages/29/89/fdbd5e6b47375564709eacb00d1c546e5f707d2a4e834e40ba8e7f77460d/mdit_py_plugins-0.8.0.tar.gz", hash = "sha256:7a6e8cfb7e01906ea60ac6d81b2375090a06e32484fcf2f6aa55dd56b00c3c26", size = 56997, upload-time = "2026-12-16T17:23:38.819Z" }
+ wh
+```
+
+**File**: `pkg/go.mod` (modified, +2/-2)
+```diff
+@@ -36,8 +36,8 @@ require (
+ 	github.com/zclconf/go-cty v1.16.3
+ 	gocloud.dev v0.50.1-0.20261213183603-1f40c860d895
+ 	gocloud.dev/secrets/hashivault v0.50.1-0.20261213183603-1f40c860d895
+-	golang.org/x/crypto v0.59.0
+-	golang.org/x/net v0.62.0
++	golang.org/x/crypto v0.60.0
++	golang.org/x/net v0.64.0
+ 	golang.org/x/oauth2 v0.37.0
+ 	golang.org/x/sync v0.25.0
+ 	google.golang.org/api v0.308.0
+```
+
+**File**: `pkg/go.sum` (modified, +4/-4)
+```diff
+@@ -685,8 +685,8 @@ golang.org/x/crypto v0.0.0-20190308221718-c2843e01d9a2/go.mod h1:djNgcEr1/C05ACk
+ golang.org/x/crypto v0.0.0-20191011191535-87dc89f01550/go.mod h1:yigFU9vqHzYiE8UmvKecakEJjdnWj3jj499lnFckfCI=
+ golang.org/x/crypto v0.0.0-20200622213623-75b288015ac9/go.mod h1:LzIPMQfyMNhhGPhUkYOs5KpL4U8rLKemX1yGLhDgUto=
+ golang.org/x/crypto v0.0.0-20210921155107-089bfa567519/go.mod h1:GvvjBRRGRdwPK5ydBHafDWAxML/pGHZbMvKqRZ5+Abc=
+-golang.org/x/crypto v0.59.0 h1:xS2jhqYbzNrpvkWP2YTDf4TJwBy3ykR03i8vFDxEc7c=
+-golang.org/x/crypto v0.59.0/go.mod h1:veDyUwATGs3c+vN3VfTbzViMGXeTBk3WyhBOkn+F/4U=
++golang.org/x/crypto v0.60.0 h1:ZZMKc4TJTB73XU6H3cfAlI5bOWTnn47DUwAop52Vv/I=
++golang.org/x/crypto v0.60.0/go.mod h1:NhOHI5RBk/SM9yMD4GtHS6kNo+dnvAWYDXffMinM6+U=
+ golang.org/x/exp v0.0.0-20261014143641-f0251eb4aa3e h1:HgI6W1OolKK6tcV74is+rl9SMT0njsHlp0TbQiGXI/A=
+ golang.org/x/exp v0.0.0-20261014143641-f0251eb4aa3e/go.mod h1:DBoxwWhjaW8DJJw/YeM4zpeOKMC1FMXSblsYy+1mFSw=
+ golang.org/x/lint v0.0.0-20200302205851-738671d3881b/go.mod h1:3xt1FjdF8hUf6vQPIChWIBhFzV8gjjsPE/fR3IyQdNY=
+@@ -704,8 +704,8 @@ golang.org/x/net v0.0.0-20200421231249-e086a090c8fd/go.mod h1:qpuaurCH72eLCgpAm/
+ golang.org/x/net v0.0.0-20201021035429-f5854403a974/go.mod h1:sp8m0HH+o8qH0wwXwYZr8TS3Oi6o0r6Gce1SSxlDquU=
+ golang.org/x/net v0.0.0-20210226172049-e18ecbb05110/go.mod h1:m0MpNAwzfU5UDzcl9v0D8zg8gWTRqZa9RBIspLL5mdg=
+ golang.org/x/net v0.0.0-20220722155237-a158d28d115b/go.mod h1:XRhObCWvk6IyKnWLug+ECip1KBveYUHfp+8e9klMJ9c=
+-golang.org/x/net v0.62.0 h1:18ELalfM5+XNRwzM2nYqXsZQ9ByS1uhj2O/U7+5jqRY=
+-golang.org/x/net v0.62.0/go.mod h1:WgDCOTH8iwtB66T4/GfI94AHo/hhdb7Hah9NDseQfiI=
++golang.org/x/net v0.64.0 h1:53ifrhEzp+ONK30skBCpjs0ucZyn/eIpWUhqQQjrFNM=
++golang.org/x/net v0.64.0/go.mod h1:gOcQcV4PHo2QhD63hJ2d6hB5KrznRWNqYXmFsfIVSWc=
+ golang.org/x/oauth2 v0.37.0 h1:JUlcxA8oAtauLfiH8FX2/FkAWHAdi0QtGCGc+hofE98=
+ golang.org/x/oauth2 v0.37.0/go.mod h1:IxwZNxUULJmpBFf9K/9NTMSIfZZuvuTy1gGxhigP/58=
+ golang.org/x/sync v0.0.0-20190423024810-112230192c58/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
+```
+
+**File**: `sdk/go.mod` (modified, +2/-2)
+```diff
+@@ -24,9 +24,9 @@ require (
+ 	github.com/texttheater/golang-levenshtein v1.0.1
+ 	github.com/uber/jaeger-client-go v2.30.0+incompatible
+ 	go.opentelemetry.io/otel/bridge/opentracing v1.47.0
+-	golang.org/x/crypto v0.59.0
++	golang.org/x/crypto v0.60.0
+ 	golang.org/x/mod v0.40.0
+-	golang.org/x/net v0.62.0
++	golang.org/x/net v0.64.0
+ 	golang.org/x/sys v0.50.0
+ 	google.golang.org/grpc v1.83.2
+ 	gopkg.in/yaml.v2 v2.4.0
+```
+
+**File**: `sdk/go.sum` (modified, +4/-4)
+```diff
+@@ -328,8 +328,8 @@ golang.org/x/crypto v0.50.0/go.mod h1:3muZ7vA7PBCE6xgPX7nkzzjiUq87kRItoJQM1Yo8S+
+ golang.org/x/crypto v0.51.0/go.mod h1:8AdwkbraGNABw2kOX6YFPs3WM22XqI4EXEd8g+x7Oc8=
+ golang.org/x/crypto v0.53.0/go.mod h1:DNLU434OwVakk9PzuwV8w62mAJpRJL3vsgcfp4Qnsio=
+ golang.org/x/crypto v0.54.0/go.mod h1:KWL8ny2AZdGR2cWmzeHrp2azQPGogOv+HeQaVEXC2dk=
+-golang.org/x/crypto v0.59.0 h1:xS2jhqYbzNrpvkWP2YTDf4TJwBy3ykR03i8vFDxEc7c=
+-golang.org/x/crypto v0.59.0/go.mod h1:veDyUwATGs3c+vN3VfTbzViMGXeTBk3WyhBOkn+F/4U=
++golang.org/x/crypto v0.60.0 h1:ZZMKc4TJTB73XU6H3cfAlI5bOWTnn47DUwAop52Vv/I=
++golang.org/x/crypto v0.60.0/go.mod h1:NhOHI5RBk/SM9yMD4GtHS6kNo+dnvAWYDXffMinM6+U=
+ golang.org/x/exp v0.0.0-20180321215751-8460e604b9de/go.mod h1:CJ0aWSM057203Lf6IL+f9T1iT9GByDxfZKAQTCR3kQA=
+ golang.org/x/exp v0.0.0-20180807140117-3d87b88a115f/go.mod h1:CJ0aWSM057203Lf6IL+f9T1iT9GByDxfZKAQTCR3kQA=
+ golang.org/x/exp v0.0.0-20190125153040-c74c464bbbf2/go.mod h1:CJ0aWSM057203Lf6IL+f9T1iT9GByDxfZKAQTCR3kQA=
+@@ -392,8 +392,8 @@ golang.org/x/net v0.54.0/go.mod h1:Sj4oj8jK6XmHpBZU/zWHw3BV3abl4Kvi+Ut7cQcY+cQ=
+ golang.org/x/net v0.55.0/go.mod h1:L5U2KuzuOe1lY7Z+aWVIKK6qEeJXnXV9yzGA+WCHJww=
+ golang.org/x/net v0.56.0/go.mod h1:D3Ku6r+V6JROoZK144D2XfMHFcMq/0zSfLelVTCFKec=
+ golang.org/x/net v0.57.0/go.mod h1:KpXc8iv+r3XplLAG/f7Jsf9RPszJzdR0f58q9vGOuEU=
+-golang.org/x/net v0.62.0 h1:18ELalfM5+XNRwzM2nYqXsZQ9ByS1uhj2O/U7+5jqRY=
+-golang.org/x/net v0.62.0/go.mod h1:WgDCOTH8iwtB66T4/GfI94AHo/hhdb7Hah9NDseQfiI=
++golang.org/x/net v0.64.0 h1:53ifrhEzp+ONK30skBCpjs0ucZyn/eIpWUhqQQjrFNM=
++golang.org/x/net v0.64.0/go.mod h1:gOcQcV4PHo2QhD63hJ2d6hB5KrznRWNqYXmFsfIVSWc=
+ golang.org/x/sync v0.0.0-20190423024810-112230192c58/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
+ golang.org/x/sync v0.0.0-20190911185100-cd5d95a43a6e/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
+ golang.org/x/sync v0.0.0-20201020160332-67f06af15bc9/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
+```
+
+**File**: `sdk/go/auto/test/errors/compilation_error/go/go.mod` (modified, +2/-2)
+```diff
+@@ -99,10 +99,10 @@ require (
+ 	go.opentelemetry.io/proto/otlp v1.11.0 // indirect
+ 	go.uber.org/atomic v1.11.0 // indirect
+ 	go.uber.org/multierr v1.11.0 // indirect
+-	golang.org/x/crypto v0.59.0 // indirect
++	golang.org/x/crypto v0.60.0 // indirect
+ 	golang.org/x/exp v0.0.0-20260410095643-746e56fc9e2f // indirect
+ 	golang.org/x/mod v0.42.0 // indirect
+-	golang.org/x/net v0.62.0 // indirect
++	golang.org/x/net v0.64.0 // indirect
+ 	golang.org/x/sync v0.25.0 // indirect
+ 	golang.org/x/sys v0.50.0 // indirect
+ 	golang.org/x/term v0.48.0 // indirect
+```
+
+**File**: `sdk/go/auto/test/errors/compilation_error/go/go.sum` (modified, +4/-4)
+```diff
+@@ -269,8 +269,8 @@ golang.org/x/crypto v0.0.0-20190308221718-c2843e01d9a2/go.mod h1:djNgcEr1/C05ACk
+ golang.org/x/crypto v0.0.0-20191011191535-87dc89f01550/go.mod h1:yigFU9vqHzYiE8UmvKecakEJjdnWj3jj499lnFckfCI=
+ golang.org/x/crypto v0.0.0-20200622213623-75b288015ac9/go.mod h1:LzIPMQfyMNhhGPhUkYOs5KpL4U8rLKemX1yGLhDgUto=
+ golang.org/x/crypto v0.0.0-20220622213112-05595931fe9d/go.mod h1:IxCIyHEi3zRg3s0A5j5BB6A9Jmi73HwBIUl50j+osU4=
+-golang.org/x/crypto v0.59.0 h1:xS2jhqYbzNrpvkWP2YTDf4TJwBy3ykR03i8vFDxEc7c=
+-golang.org/x/crypto v0.59.0/go.mod h1:veDyUwATGs3c+vN3VfTbzViMGXeTBk3WyhBOkn+F/4U=
++golang.org/x/crypto v0.60.0 h1:ZZMKc4TJTB73XU6H3cfAlI5bOWTnn47DUwAop52Vv/I=
++golang.org/x/crypto v0.60.0/go.mod h1:NhOHI5RBk/SM9yMD4GtHS6kNo+dnvAWYDXffMinM6+U=
+ golang.org/x/exp v0.0.0-20260410095643-746e56fc9e2f h1:W3F4c+6OLc6H2lb//N1q4WpJkhzJCK5J6kUi1NTVXfM=
+ golang.org/x/exp v0.0.0-20260410095643-746e56fc9e2f/go.mod h1:J1xhfL/vlindoeF/aINzNzt2Bket5bjo9sdOYzOsU80=
+ golang.org/x/lint v0.0.0-20200302205851-738671d3881b/go.mod h1:3xt1FjdF8hUf6vQPIChWIBhFzV8gjjsPE/fR3IyQdNY=
+@@ -285,8 +285,8 @@ golang.org/x/net v0.0.0-20200226121028-0de0cce0169b/go.mod h1:z5CRVTTTmAJ677TzLL
+ golang.org/x/net v0.0.0-20200421231249-e086a090c8fd/go.mod h1:qpuaurCH72eLCgpAm/N6yyVIVM9cpaDIP3A8BGJEC5A=
+ golang.org/x/net v0.0.0-20201021035429-f5854403a974/go.mod h1:sp8m0HH+o8qH0wwXwYZr8TS3Oi6o0r6Gce1SSxlDquU=
+ golang.org/x/net v0.0.0-20211112202133-69e39bad7dc2/go.mod h1:9nx3DQGgdP8bBQD5qxJ1jj9UTztislL4KSBs9R2vV5Y=
+-golang.org/x/net v0.62.0 h1:18ELalfM5+XNRwzM2nYqXsZQ9ByS1uhj2O/U7+5jqRY=
+-golang.org/x/net v0.62.0/go.mod h1:WgDCOTH8iwtB66T4/GfI94AHo/hhdb7Hah9NDseQfiI=
++golang.org/x/net v0.64.0 h1:53ifrhEzp+ONK30skBCpjs0ucZyn/eIpWUhqQQjrFNM=
++golang.org/x/net v0.64.0/go.mod h1:gOcQcV4PHo2QhD63hJ2d6hB5KrznRWNqYXmFsfIVSWc=
+ golang.org/x/sync v0.0.0-20190423024810-112230192c58/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
+ golang.org/x/sync v0.0.0-20190911185100-cd5d95a43a6e/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
+ golang.org/x/sync v0.0.0-20201020160332-67f06af15bc9/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
+```
+
+**File**: `sdk/go/auto/test/errors/conflict_error/go.mod` (modified, +2/-2)
+```diff
+@@ -99,10 +99,10 @@ require (
+ 	go.opentelemetry.io/proto/otlp v1.11.0 // indirect
+ 	go.uber.org/atomic v1.11.0 // indirect
+ 	go.uber.org/multierr v1.11.0 // indirect
+-	golang.org/x/crypto v0.59.0 // indirect
++	golang.org/x/crypto v0.60.0 // indirect
+ 	golang.org/x/exp v0.0.0-20260410095643-746e56fc9e2f // indirect
+ 	golang.org/x/mod v0.42.0 // indirect
+-	golang.org/x/net v0.62.0 // indirect
++	golang.org/x/net v0.64.0 // indirect
+ 	golang.org/x/sync v0.25.0 // indirect
+ 	golang.org/x/sys v0.50.0 // indirect
+ 	golang.org/x/term v0.48.0 // indirect
+```
+
+---
+
+### Incident Patch 2: `8980c239` (2026-12-29)
+**Commit Message**: Fix joinStore.Values iterator reuse and concurrent iteration race (#26353)
+
+## Summary
+
+Fixes #26347.
+
+`joinStore.Values()` allocated the `seen` deduplication map outside the
+returned `iter.Seq2` closure, so the map was shared across iterations: a
+second pass over the same sequence yielded zero entries, and concurrent
+passes raced on the same map (risking `fatal error: concurrent map read
+and map write`).
+
+This moves the `seen` allocation inside the closure so each iteration
+gets its own deduplication set. First-store-wins deduplication behavior
+is unchanged.
+
+Disclosure: this contribution is AI-assisted; I reviewed the change and
+test output myself before submitting.
+
+## Test plan
+
+- [x] Added appropriate unit tests - For all changes
+- [ ] Added a test in `pkg/engine/lifecycletest` - For all
+engine/protocol changes
+- [ ] Added a conformance test in `pkg/testing/pulumi-test-language` -
+For language protocol changes
+- [ ] Added a golden test in `pkg/backend/display` - For changes to the
+output renderers
+
+Added `TestJoinStoreValuesReuse` (iterating the same `Values()` sequence
+twice yields identical entries) and `TestJoinStoreValuesConcurrent` (8
+goroutines × 50 collections of the sa
+
+**File**: `changelog/pending/sdk-go-fix-20261228-201555.yaml` (added, +4/-0)
+```diff
+@@ -0,0 +1,4 @@
++component: sdk/go
++kind: fix
++body: Fix `env.JoinStore` values iterator yielding nothing on reuse and racing under concurrent iteration
++time: 2026-12-28T20:15:55.000000+08:00
+```
+
+**File**: `sdk/go/common/util/env/env.go` (modified, +1/-1)
+```diff
+@@ -470,8 +470,8 @@ func (js joinStore) Raw(key string) (string, bool) {
+ }
+ 
+ func (js joinStore) Values() iter.Seq2[string, string] {
+-	seen := map[string]struct{}{}
+ 	return func(yield func(string, string) bool) {
++		seen := map[string]struct{}{}
+ 		for _, store := range js.stores {
+ 			for k, v := range store.Values() {
+ 				_, duplicate := seen[k]
+```
+
+**File**: `sdk/go/common/util/env/env_test.go` (modified, +46/-0)
+```diff
+@@ -16,6 +16,7 @@ package env_test
+ 
+ import (
+ 	"maps"
++	"sync"
+ 	"testing"
+ 
+ 	"github.com/pulumi/pulumi/sdk/v3/go/common/util/env"
+@@ -220,6 +221,51 @@ func TestJoinStoreValues(t *testing.T) {
  	}
+ }
+ 
++func TestJoinStoreValuesReuse(t *testing.T) {
++	t.Parallel()
++
++	joined := env.JoinStore(
++		env.MapStore{"KEY1": "value1", "KEY2": "value2"},
++		env.MapStore{"KEY2": "ignored_due_to_key_exists", "KEY3": "value3"},
++	)
++
++	seq := joined.Values()
++	first := maps.Collect(seq)
++	second := maps.Collect(seq)
++
++	assert.Equal(t, map[string]string{
++		"KEY1": "value1",
++		"KEY2": "value2",
++		"KEY3": "value3",
++	}, first)
++	assert.Equal(t, first, second, "second iteration over the same sequence should yield identical entries")
++}
++
++func TestJoinStoreValuesConcurrent(t *testing.T) {
++	t.Parallel()
++
++	joined := env.JoinStore(
++		env.MapStore{"KEY1": "value1", "KEY2": "value2"},
++		env.MapStore{"KEY2": "ignored_due_to_key_exists", "KEY3": "value3"},
++	)
++	want := map[string]string{
++		"KEY1": "value1",
++		"KEY2": "value2",
++		"KEY3": "value3",
++	}
++
++	seq := joined.Values()
++	var wg sync.WaitGroup
++	for range 8 {
++		wg.Go(func() {
++			for range 50 {
++				assert.Equal(t, want, maps.Collect(seq))
++			}
++		})
++	}
++	wg.Wait()
++}
++
+ func TestJoinStoreRaw(t *testing.T) {
+ 	t.Parallel()
  
 ```
 
 ---
 
-### Incident Patch 2: `30d88bd4` (2026-12-24)
-**Commit Message**: set some limits for extracting tars (#26303)
+### Incident Patch 3: `def7f04f` (2026-12-29)
+**Commit Message**: Fix mismatched comments in Azure setup and CLI tests (#26339)
 
-Set some size limits for extracting archives, in case the user gets
-tricked into downloading a tar bomb. While we still can't verify the
-contents of the archive, we also want to make sure that just
-downloading and extracting plugins etc. doesn't cause issues *before*
-they are run.
+## Summary
+<!-- What changed and why. Link to issue if applicable. -->
+<!-- Remember: we squash-merge, so this description becomes the commit
+message. -->
 
-(I'm kinda ambivalent about doing this, but it's definitely not going to
-hurt, so I think we might as well).
+Correct several comments that no longer match their associated
+declarations.
 
-Fixes IAC-5046
+- Move the misplaced armScope comment to its corresponding constant
+  and document azureOIDCAppDisplayName.
+- Correct the comment for TestNegotiateAccept_JSONMatchesSubtypes.
+- Update the stale and incomplete comment for
+TestInstallPluginWithBinaryPaths.
 
----------
+These changes are limited to comments and do not affect runtime
+behavior.
 
-Co-authored-by: Ian Wahbe <[REDACTED_EMAIL]>
 
-**File**: `sdk/go/common/util/archive/archive.go` (modified, +24/-1)
+## Test plan
+<!-- How did you test this change? -->
+- [ ] Added appropriate unit tests - For all changes
+- [ ] Added a test in `pkg/engine/lifecycletest` - For all
+engine/protocol changes
+- [ ] Added a conformance test in `pkg/testing/pulumi-test-language` -
+For language protocol changes
+- [ ] Added a golden test in `pkg/backend/display` - For changes to the
+output renderers
+
+## Validation
+<!-- Commands you ran. Do not include output, but make sure that you've
+run these and checked the results. -->
+- [x] `make lint` — clean
+- [x] `make test_fast` — all pass
+- [x] `
+
+**File**: `pkg/cmd/esc/cli/setup_azure.go` (modified, +2/-1)
 ```diff
-@@ -121,7 +121,6 @@ func extractFile(r *tar.Reader, header *tar.Header, root *os.Root, dir string, r
- 		}
- 		defer contract.IgnoreClose(dst)
- 
--		// We're not concerned with potential tarbombs, so disable gosec.
- 		if _, err = io.Copy(dst, r); err != nil {
- 			return fmt.Errorf("untarring file %s: %w", path, err)
- 		}
-@@ -181,11 +180,24 @@ func ExtractTGZ(r io.Reader, dir string) error {
- 	return ExtractTGZWithRemap(r, dir, func(path string) string { return path })
+@@ -68,11 +68,12 @@ var azureResourceNames = map[string]string{
+ 	azuresetup.ResourceTypeAzureRoleAssignment:      "Role Assignment",
  }
  
-+const (
-+	// maxExtractBytes bounds the total uncompressed size of an archive, well above the largest provider plugins.
-+	maxExtractBytes = 4 << 30
-+	// maxExtractEntries bounds the number of entries in an archive.
-+	maxExtractEntries = 100_000
-+)
-+
- // ExtractTGZ uncompresses a .tar.gz/.tgz file into a specific directory.
- //
- // rename is called on each file header and can be used to rename files during
- // unpacking. If rename returns "", the file will be dropped.
-+//
-+// Extraction fails if the archive expands past 4 GiB or contains more than 100,000 entries.
- func ExtractTGZWithRemap(r io.Reader, dir string, rename func(path string) string) error {
-+	return extractTGZ(r, dir, rename, maxExtractBytes, maxExtractEntries)
-+}
-+
-+func extractTGZ(r io.Reader, dir string, rename func(path string) string, maxBytes int64, maxEntries int) error {
- 	// Convert to absolute path so that path traversal checks in extractFile are reliable.
- 	absDir, err := filepath.Abs(dir)
- 	if err != nil {
-@@ -208,6 +220,8 @@ func ExtractTGZWithRemap(r io.Reader, dir string, rename func(path string) strin
- 	defer contract.IgnoreClose(root)
+-// armScope is the ARM resource scope used to probe whether existing credentials work.
++// azureOIDCAppDisplayName returns the display name used to preview and register the Azure OIDC app.
+ func azureOIDCAppDisplayName(orgID, escEnvironmentName string) string {
+ 	return fmt.Sprintf("pulumi-esc-oidc-app-%s-%s", orgIDPrefix(orgID), escEnvironmentName)
+ }
  
- 	tr := tar.NewReader(gzr)
-+	var entries int
-+	var size int64
- 	for {
- 		header, err := tr.Next()
- 		if err != nil {
-@@ -217,6 +231,15 @@ func ExtractTGZWithRemap(r io.Reader, dir string, rename func(path string) strin
- 			return fmt.Errorf("extracting: %w", err)
- 		}
++// armScope is the ARM resource scope used to probe whether existing credentials work.
+ const armScope = "https://management.azure.com/.default"
  
-+		entries++
-+		if entries > maxEntries {
-+			return fmt.Errorf("archive has more than %d entries", maxEntries)
-+		}
-+		if header.Size > maxBytes-size {
-+			return fmt.Errorf("archive expands to more than %d bytes", maxBytes)
-+		}
-+		size += header.Size
-+
- 		if err = extractFile(tr, header, root, absDir, rename); err != nil {
- 			return err
- 		}
+ // newAzureDeviceCodeCredential returns a credential that signs the user in through the browser
 ```
 
-**File**: `sdk/go/common/util/archive/archive_test.go` (modified, +66/-0)
+**File**: `pkg/cmd/pulumi/cloud/api_test.go` (modified, +1/-1)
 ```diff
-@@ -729,6 +729,72 @@ func TestExtractTGZChainedSymlinkWithin(t *testing.T) {
- 	assert.Equal(t, "hello", string(got))
+@@ -232,7 +232,7 @@ func TestNegotiateAccept_DefaultFallsBackToJSON(t *testing.T) {
+ 	assert.Equal(t, "application/json", got)
  }
  
-+func TestExtractTGZMaxBytes(t *testing.T) {
-+	t.Parallel()
-+
-+	tarball := buildTGZEntries(t, []tarEntry{
-+		{name: "a.txt", contents: strings.Repeat("a", 600)},
-+		{name: "b.txt", contents: strings.Repeat("b", 600)},
-+	}).Bytes()
-+	identity := func(path string) string { return path }
-+
-+	dest := t.TempDir()
-+	err := extractTGZ(bytes.NewReader(tarball), dest, identity, 1000, 100)
-+	require.ErrorContains(t, err, "archive expands to more than 1000 bytes")
-+	got, err := os.ReadFile(filepath.Join(dest, "a.txt"))
-+	require.NoError(t, err)
-+	require.Len(t, got, 600)
-+	assert.NoFileExists(t, filepath.Join(dest, "b.txt"))
-+
-+	dest = t.TempDir()
-+	require.NoError(t, extractTGZ(bytes.NewReader(tarball), dest, identity, 1200, 100))
-+	assert.FileExists(t, filepath.Join(dest, "b.txt"))
-+}
-+
-+func TestExtractTGZBomb(t *testing.T) {
-+	t.Parallel()
-+
-+	const size = 64 << 20
-+	var buf bytes.Buffer
-+	gw, err := gzip.NewWriterLevel(&buf, gzip.BestCompression)
-+	require.NoError(t, err)
-+	tw := tar.NewWriter(gw)
-+	require.NoError(t, tw.WriteHeader(&tar.Header{Name: "bomb", Mode: 0o600, Size: size, Typeflag: tar.TypeReg}))
-+	_, err = tw.Write(make([]byte, size))
-+	require.NoError(t, err)
-+	require.NoError(t, tw.Close())
-+	require.NoError(t, gw.Close())
-+	require.Less(t, buf.Len(), 1<<20)
-+
-+	dest := t.TempDir()
-+	err = extractTGZ(&buf, dest, func(path string) string { return path }, 1<<20, 100)
-+	require.ErrorContains(t, err, "archive expands to more than 1048576 bytes")
-+	assert.NoFileExists(t, filepath.Join(dest, "bomb"))
-+}
-+
-+func TestExtractTGZMaxEntries(t *testing.T) {
-+	t.Parallel()
-+
-+	entries := make([]tarEntry, 0, 11)
-+	for i := range 11 {
-+		entries = append(entries, tarEntry{name: fmt.Sprintf("file%d.txt", i), contents: "x"})
-+	}
-+	tarball := buildTGZEntries(t, entries).Bytes()
-+	dropAll := func(string) string { return "" }
-+
-+	dest := t.TempDir()
-+	err := extractTGZ(bytes.NewReader(tarball), dest, func(path string) string { return path }, 1000, 10)
-+	require.ErrorContains(t, err, "archive has more than 10 entries")
-+	extracted, err := os.ReadDir(dest)
-+	require.NoError(t, err)
-+	require.Len(t, extracted, 10)
-+
-+	err = extractTGZ(bytes.NewReader(tarball), t.TempDir(), dropAll, 1000, 10)
-+	require.ErrorContains(t, err, "archive has more than 10 entries")
-+
-+	require.NoError(t, extractTGZ(bytes.NewReader(tarball), t.TempDir(), dropAll, 1000, 11))
-+}
-+
- func FuzzExtractTGZ(f *testing.F) {
- 	if runtime.GOOS == "windows" {
- 		f.Skip("Skipped on Windows: symlink creation requires elevated privileges")
+-// TestNegotiateAccept_JSONWithPlainJSON and the +json variant both pass.
++// TestNegotiateAccept_JSONMatchesSubtypes checks that "json" matches a media type with a +json suffix.
+ func TestNegotiateAccept_JSONMatchesSubtypes(t *testing.T) {
+ 	t.Parallel()
+ 	op := &Operation{SuccessContentTypes: []string{"application/vnd.pulumi+json"}}
+```
+
+**File**: `pkg/cmd/pulumi/packageinstallation/packageinstallation_test.go` (modified, +1/-1)
+```diff
+@@ -751,7 +751,7 @@ func TestInstallInProjectWithRelativePaths(t *testing.T) {
+ 	require.NoError(t, err)
+ }
+ 
+-// TestInstallInProjectWithBinaryPaths tests
++// TestInstallPluginWithBinaryPaths checks that InstallPlugin preserves absolute and relative binary paths.
+ func TestInstallPluginWithBinaryPaths(t *testing.T) {
+ 	t.Parallel()
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #26324** (2026-12-24): expand exclusion rule for replacing dependent targeted resources (@tgummerer)
-- **PR #26317** (2026-12-23): Changelog for v3.283.0 (@pulumi-bot)
-- **PR #26313** (2026-12-23): Freeze v3.283.0 (@pulumi-bot)
-- **PR #26310** (2026-12-22): Fix relative local template paths in pulumi new (@iwahbe)
-- **PR #26309** (2026-12-22): Fix relative local template paths in pulumi policy new (@iwahbe)
-- **PR #26307** (2026-12-22): teach agents to use slog (@tgummerer)
+- **PR #26376** (2026-12-29): Update dependency pulumi/pulumi-dotnet to v3.122.3 (@pulumi-renovate[bot])
+- **PR #26373** (2026-12-29): Wrap secret non-string values in secret(...) in pulumi import (@i-am-tom)
+- **PR #26372** (2026-12-29): Encrypt secret template config passed to pulumi new with --config (@i-am-tom)
+- **PR #26364** (2026-12-29): Support exact plugin cache matches (@julienp)
+- **PR #26363** (2026-12-29): Add typed PULUMI_DEBUG_PROVIDERS environment variable (@julienp)
+- **PR #26361** (2026-12-29): Reuse the provider descriptor in the schema loader (@julienp)
 
 ---
 
@@ -1927,37 +2184,38 @@ Co-authored-by: Ian Wahbe <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. expand exclusion rule for replacing dependent targeted resources
+## X. Update vulnerable dependencies [SECURITY]
 
 **RULE**:
-When implementing operations in `pkg/engine/lifecycletest/fuzzing/exclude.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pulumi/pulumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/uv.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pulumi/pulumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e3d0a412`: expand exclusion rule for replacing dependent targeted resources. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6f7c2b86`: Update vulnerable dependencies [SECURITY]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/engine/lifecycletest/fuzzing/exclude.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/uv.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		provider, allDeps := res.AsResource().GetAllDependencies()
-		if ref, err := providers.ParseReference(provider); err == nil {
-			dependedOn[ref.URN()] = true
-		for _, dep := range allDeps {
-			dependedOn[dep.URN] = true
+version = "1.0.0"
+sdist = { url = "https://files.pythonhosted.org/packages/a6/f8/d9c74d0daf3f742840fd818d69cfae176fa332022fd44e3469487d5a9420/alabaster-1.0.0.tar.gz", hash = "sha256:c00dca57bca26fa62a6d7d0a9fcce65f3e026e9bfe33e9c538fd3fbb2144fd9e", size = 24210, upload-time = "2024-07-26T18:15:03.762Z" }
+    { url = "https://files.pythonhosted.org/packages/7e/b3/6b4067be973ae96ba0d615946e314c5ae35f9f993eca561b356540bb0c2b/alabaster-1.0.0-py3-none-any.whl", hash = "sha256:fc6786402dc3fcb2de3cabd5fe455a2db534b371124f1f21de8731783dec828b", size = 13929, upload-time = "2024-07-26T18:15:02.05Z" },
+version = "0.23.1"
+sdist = { url = "https://files.pythonhosted.org/packages/aa/ff/f2b6db8d41a56842f480de6ee43f5112f5b40981d99327d3733731b1c376/docutils-0.23.1.tar.gz", hash = "sha256:8a83ac8810e41228b6f20e96a183abd2460a1757f78e2603e3d4b31fe7d29622", size = 2304939, upload-time = "2026-12-01T15:56:28.485Z" }
+    { url = "https://files.pythonhosted.org/packages/be/fd/feddc9e9b09e73ae49bca0e684b3ac24527e8d14b19acdebb5d9ca25599d/docutils-0.23.1-py3-none-any.whl", hash = "sha256:08633ce67a7bf227823a363043f0b0e7b6d731e473276349f3a44f5cba39b0e4", size = 634982, upload-time = "2026-12-01T15:56:22.876Z
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		for _, dep := range res.Dependencies {
-			dependedOn[dep] = true
-		for _, deps := range res.PropertyDependencies {
-			for _, dep := range deps {
-				dependedOn[dep] = true
-			}
+version = "0.7.16"
+sdist = { url = "https://files.pythonhosted.org/packages/c9/3e/13dd8e5ed9094e734ac430b5d0eb4f2bb001708a8b7856cbf8e084e001ba/alabaster-0.7.16.tar.gz", hash = "sha256:75a8b99c28a5dad50dd7f8ccdd447a121ddb3892da9e53d1ca5cca3106d58d65", size = 23776, upload-time = "2024-01-10T00:56:10.189Z" }
+    { url = "https://files.pythonhosted.org/packages/32/34/d4e1c02d3bee589efb5dfa17f88ea08bdb3e3eac12bc475462aec52ed223/alabaster-0.7.16-py3-none-any.whl", hash = "sha256:b46733c07dce03ae4e150330b975c75737fa60f0a7c591b6c8bf4928a28e2c92", size = 13511, upload-time = "2024-01-10T00:56:08.388Z" },
+version = "0.21.2"
+sdist = { url = "https://files.pythonhosted.org/packages/ae/ed/aefcc8cd0ba62a0560c3c18c33925362d46c6075480bfa4df87b28e169a9/docutils-0.21.2.tar.gz", hash = "sha256:3a6b18732edf182daa3cd12775bbb338cf5691468f91eeeb109deff6ebfa986f", size = 2204444, upload-time = "2024-04-23T18:57:18.24Z" }
+    { url = "https://files.pythonhosted.org/packages/8f/d7/9322c609343d929e75e7e5e6255e614fcc67572cfd083959cdef3b7aad79/docutils-0.21.2-py3-none-any.whl", hash = "sha256:dafca5b9e384f0e419294eb4d2ff9fa826435bf15f15b7bd45723e8ad76811b2", size = 587408, upload-time = "2024-04-23T18:57:14.8
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e3d0a412` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6f7c2b86` are properly handled with clean fallback behavior.

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T00:42:23.530Z",
+  "last_updated": "2026-12-30T00:59:34.490Z",
   "total_records": 5020,
   "domains": {
     "A": {
@@ -11405,8 +11405,8 @@
       "title": "Architecture Intelligence: gauthierpiarrette/highball Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gauthierpiarrette-highball-architecture-intelligence-gauthierpiarrette-highball-.md",
       "repository": "gauthierpiarrette/highball",
-      "content_hash": "c6d806ba8459eb6e6b752f5571d4c6e01afcd866090ce53130e9912ce3c0085a",
-      "created_at": "2026-12-16T02:30:11.249Z"
+      "content_hash": "a5eb3b89363136fe5aed2345e694b4cf81a4b2211c27faaaaae69e34f9438ff3",
+      "created_at": "2026-12-30T00:59:02.196Z"
     },
     "domain_intelligence-technical-construction-intelligence-gocd-gocd-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-gocd-gocd-core-invariants",
@@ -11483,8 +11483,8 @@
       "title": "Architecture Intelligence: gauthierpiarrette-highball-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gauthierpiarrette-highball-learnings-architecture-intelligence-gauthierpiarrette.md",
       "repository": "gauthierpiarrette-highball-learnings",
-      "content_hash": "e80139e3bcabb1103ab4b409654c149d8e082fb99e6222b0106ed50e9fe46862",
-      "created_at": "2026-12-16T02:30:21.521Z"
+      "content_hash": "7a58b6546b19ff8ff6cb48a4a96643976e75ac07983a855905881cbd9bd8d307",
+      "created_at": "2026-12-30T00:59:24.623Z"
     },
     "domain_intelligence-technical-construction-intelligence-gocd-gocd-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-gocd-gocd-learnings-core-invariants",
@@ -18783,8 +18783,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "f89843b26f61044c0afad6a5f69302f391ebc0bd90f7b66046da9de3e303a86f",
-      "created_at": "2026-12-29T23:59:35.870Z"
+      "content_hash": "ba40773edfc91c97757b7a395901f3bbbf2908bf45cbd415cc13cce456a76c04",
+      "created_at": "2026-12-30T00:59:12.641Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18859,10 +18859,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-inv.md",
       "repository": "codewhale-hq/Codewhale",
-      "content_hash": "2f7a41e35408a938ec3afb9b3fba5c09b9136afcd2d8e306162bfc85cc9342de",
-      "created_at": "2026-12-28T16:34:53.283Z"
+      "content_hash": "ff0377c2c5f38809dcc08844acaa054215de273990a915bbf8eedf42103fa54b",
+      "created_at": "2026-12-30T00:58:56.506Z"
     },
     "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants",
@@ -18870,8 +18870,8 @@
       "title": "Architecture Intelligence: codewhale-hq-codewhale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-learnings-architecture-intelligence-codewhale-hq-codewhal.md",
       "repository": "codewhale-hq-codewhale-learnings",
-      "content_hash": "6344abb7e96ddad1185da3235b10e8a12c08d56ed0ad389f75504762475a601c",
-      "created_at": "2026-12-28T00:56:02.575Z"
+      "content_hash": "1c7b77c04d92da97fbaea81c8c08cd78388efeaa95906f2d52a801e82cd55050",
+      "created_at": "2026-12-30T00:59:20.611Z"
     },
     "domain_intelligence-research-knowledge-intelligence-bingsu-adetailer-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-bingsu-adetailer-core-invariants",
@@ -20427,8 +20427,8 @@
       "title": "Content & Information Intelligence: pulumi/pulumi Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pulumi-pulumi-content-information-intelligence-pulumi-pulumi-core-invariants.md",
       "repository": "pulumi/pulumi",
-      "content_hash": "9b9ba31090d939731c8f759911b6b95b2817d376823adb5b352d120bda30fd3a",
-      "created_at": "2026-12-25T18:49:13.666Z"
+      "content_hash": "f72f15673ca657421c17dae5fdc866cd757b7a9ce36687cf2e70036eb40d76ed",
+      "created_at": "2026-12-30T00:59:05.138Z"
     },
     "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-core-invariants",
@@ -20496,8 +20496,8 @@
       "title": "Content & Information Intelligence: pulumi-pulumi-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pulumi-pulumi-learnings-content-information-intelligence-pulumi-pulumi-learnings.md",
       "repository": "pulumi-pulumi-learnings",
-      "content_hash": "11db2dcd274edb1317a94804c0826e4f789fa3d02b16965fff7d580c7f32c8ff",
-      "created_at": "2026-12-25T18:50:02.811Z"
+      "content_hash": "b16827a36a20796bc4e4f93b6cfa83c15ae55cbed25957999edf964e022eefb7",
+      "created_at": "2026-12-30T00:59:34.490Z"
     },
     "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-learnings-core-invariants",
