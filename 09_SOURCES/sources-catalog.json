@@ -2923,10 +2923,10 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "platform": "github",
     "sourceUrl": "https://github.com/ProvableHQ/snarkOS",
-    "sourceVersion": "7aaa5d9d",
+    "sourceVersion": "7e2a19af",
     "license": "Apache-2.0",
-    "contentHash": "e29592d2f57edb6b82ce732fc423d65bfaa5690e5a39028d83445c9ca541fa45",
-    "lastHarvestedAt": "2026-12-29T23:32:06.974Z",
+    "contentHash": "5470c9ec451878f77f56b0dfe5b0a9eeba2f0571f863c389454505644b6c8cca",
+    "lastHarvestedAt": "2026-12-30T07:10:24.720Z",
     "learningId": "learn-github-aleo-labs-protocol-snarkos"
   },
   "vasu-devs-justhireme": {
@@ -10435,8 +10435,8 @@
     "sourceUrl": "https://huggingface.co/orcarouter/OrcaCyber-Nano-1.0",
     "sourceVersion": "hf-orcarouter-orcacyber-nano-1.0",
     "license": "Open-Source",
-    "contentHash": "77cb7052d2cbd1a85571d417293d4b4e6aad76cac76cdf65abec63b4ca598768",
-    "lastHarvestedAt": "2026-12-22T04:21:15.134Z",
+    "contentHash": "7b2e1cdb9c3c1be127e90d86ad69dcb20c0d9431887124bc1435e89fbaca847a",
+    "lastHarvestedAt": "2026-12-30T07:10:11.985Z",
     "learningId": "learn-huggingface-orcarouter-orcacyber-nano-1-0"
   },
   "ryder-sun-meldwork": {
@@ -13603,10 +13603,10 @@
     "repository": "GeoPortApp/geoport-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/GeoPortApp/GeoPort",
-    "sourceVersion": "1b3ee15f",
+    "sourceVersion": "2fc556ba",
     "license": "NOASSERTION",
-    "contentHash": "7bfc711fef2f88c08a8c8ebf5b60667aabdd5bfd5d54d5830c4bbdaaff7e5497",
-    "lastHarvestedAt": "2026-12-23T06:57:59.382Z",
+    "contentHash": "38e44735ff219945886f32372184a8bb16771bab103d15a7b1b2352185f8e9b0",
+    "lastHarvestedAt": "2026-12-30T07:10:19.777Z",
     "learningId": "learn-github-geoportapp-geoport-desktop"
   },
   "oracle-devrel-oracle-ai-developer-hub": {

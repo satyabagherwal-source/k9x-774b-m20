@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T06:55:23.520Z",
-  "total_cycles_completed": 21357,
-  "total_learnings_persisted": 21357,
-  "total_rules_promoted": 17925,
+  "last_updated": "2026-12-30T07:10:24.727Z",
+  "total_cycles_completed": 21360,
+  "total_learnings_persisted": 21360,
+  "total_rules_promoted": 17926,
   "history": [
-    {
-      "timestamp": "2026-12-29T11:46:50.883Z",
-      "repository": "ntex-rs/ntex",
-      "learningId": "learn-github-ntex-rs-ntex",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-29T11:47:03.148Z",
-      "repository": "ShayanAbbas1/dbdelve",
-      "learningId": "learn-github-shayanabbas1-dbdelve",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-29T11:47:05.456Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-29T12:08:53.595Z",
       "repository": "Xudong-Huang/may",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-30T06:55:23.520Z",
       "repository": "oshai/kotlin-logging",
       "learningId": "learn-github-oshai-kotlin-logging",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T07:10:11.993Z",
+      "repository": "orcarouter/OrcaCyber-Nano-1.0",
+      "learningId": "learn-huggingface-orcarouter-orcacyber-nano-1-0",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T07:10:19.923Z",
+      "repository": "GeoPortApp/geoport-desktop",
+      "learningId": "learn-github-geoportapp-geoport-desktop",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T07:10:24.727Z",
+      "repository": "aleo-labs-protocol/snarkOS",
+      "learningId": "learn-github-aleo-labs-protocol-snarkos",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

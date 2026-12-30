@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-30T06:55:34.745Z",
+  "last_updated": "2026-12-30T07:10:38.819Z",
   "total_verified_learnings": 9451,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42784,
+  "total_items": 42785,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112823,25 +112823,25 @@
       "item_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
       "source_version": "7e2a19af",
-      "content_hash": "54c9d48923c446006fffdcfb68a393be81aee9f371c3454c95d52a92162f5630",
+      "content_hash": "c9f3711d4cd710655c100aae0e1373a9966f4a0c7977b82b2d37be7acf4a196a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-30T03:30:53.109Z"
+      "persisted_at": "2026-12-30T07:10:25.727Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/aleo-labs-protocol-snarkos-verification-protocol-empirical-defect-shield-for-ale.md",
+      "relative_path": "08_VERIFICATION/provablehq-snarkos-verification-protocol-empirical-defect-shield-for-aleo-labs-p.md",
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
       "source_version": "7e2a19af",
-      "content_hash": "7963e0785b81b442bb98efaf9cb281c0324b9211567e7bc4c0f4e69d745ddff8",
+      "content_hash": "084e17503dc6d72e6c7930abd82b5fdc0a647134d4130a445c598f5febea63d7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T03:30:53.572Z"
+      "persisted_at": "2026-12-30T07:10:26.203Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar",
@@ -114603,9 +114603,9 @@
       "title": "Architecture Intelligence: provablehq-snarkos-learnings Core Invariants",
       "repository": "provablehq-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "be1cdcaea05e52d7da42c331229b89755bf06fe7f186a6c85d2bb2c44ed5c6ec",
+      "content_hash": "931183129fbf461dc11f96e3e91fca94998a22dfceb560df9329227ba5e6fe35",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T23:32:46.129Z"
+      "persisted_at": "2026-12-30T07:10:38.354Z"
     },
     "candidate_directive-server-security-check-the-token-on-the-account-confirmation-page-when-confirm_": {
       "item_id": "candidate_directive-server-security-check-the-token-on-the-account-confirmation-page-when-confirm_",
@@ -218620,13 +218620,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "slug": "aleo-labs-protocol-snarkos",
+      "slug": "provablehq-snarkos",
       "platform": "github",
-      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
+      "source_url": "https://github.com/ProvableHQ/snarkOS",
       "source_version": "7e2a19af",
-      "content_hash": "8f10d4623f54f952321edc6024c8d40ce9b20d8143102c9f2c8f73ec7926e928",
-      "dossier_path": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
+      "content_hash": "5470c9ec451878f77f56b0dfe5b0a9eeba2f0571f863c389454505644b6c8cca",
+      "dossier_path": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
       "promoted_rules": [
         {
           "number": 3992,
@@ -218894,7 +218894,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T03:30:51.483Z",
+      "verified_at": "2026-12-30T07:10:24.049Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -225821,9 +225821,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for provablehq-snarkos-learnings",
       "repository": "provablehq-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "c5722181f410ff964abfdd77aed53f7c7e204f254c4cd44a47e5d9c52fc2abae",
+      "content_hash": "bb9e90557f7a35db5146aed05dff6c19a70128fd86427d24ef14b530d33a8602",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T23:32:46.543Z"
+      "persisted_at": "2026-12-30T07:10:38.819Z"
     },
     "candidate_directive-viz-category-axis-tickvals-are-category-names-not-positions": {
       "item_id": "candidate_directive-viz-category-axis-tickvals-are-category-names-not-positions",
@@ -303648,7 +303648,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/orcarouter/OrcaCyber-Nano-1.0",
       "source_version": "hf-orcarouter-orcacyber-nano-1.0",
-      "content_hash": "77cb7052d2cbd1a85571d417293d4b4e6aad76cac76cdf65abec63b4ca598768",
+      "content_hash": "7b2e1cdb9c3c1be127e90d86ad69dcb20c0d9431887124bc1435e89fbaca847a",
       "dossier_path": "07_PROJECT_LEARNING/hf-orcarouter-orcacyber-nano-1.0-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-orcarouter-orcacyber-nano-1.0-learnings.md",
       "promoted_rules": [],
@@ -303657,7 +303657,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T04:21:14.721Z",
+      "verified_at": "2026-12-30T07:10:11.364Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -303674,9 +303674,9 @@
       "title": "Research & Knowledge Intelligence: orcarouter/OrcaCyber-Nano-1.0 Core Invariants",
       "repository": "orcarouter/OrcaCyber-Nano-1.0",
       "source_version": "hf-orcarouter-orcacyber-nano-1.0",
-      "content_hash": "39ad6c25eba719c386299b4571b220f3ff086d4a04f654e53ee9e3af0e324fdc",
+      "content_hash": "ed28830d6238fb6b32a53adc604132f4fce612a5a6178c331ed605214bf0c8b3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T04:21:15.521Z"
+      "persisted_at": "2026-12-30T07:10:12.467Z"
     },
     "rule-8998": {
       "learning_id": "rule-8998",
@@ -303750,9 +303750,9 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-orcacyber-nano-1.0-learnings Core Invariants",
       "repository": "hf-orcarouter-orcacyber-nano-1.0-learnings",
       "source_version": "HEAD",
-      "content_hash": "28475caeb45ec489ec9c7d94857bf5f2918497f6a4344df33aa1c963885dba45",
+      "content_hash": "289895a760491887236deed638586123e2c3784fa1c72493d6a9cfca318c3957",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T04:21:39.773Z"
+      "persisted_at": "2026-12-30T07:10:30.060Z"
     },
     "candidate_directive-test-deflake-quicinplaceldsintegrationtest-drain-waits": {
       "item_id": "candidate_directive-test-deflake-quicinplaceldsintegrationtest-drain-waits",
@@ -387793,9 +387793,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for geoportapp-geoport-learnings",
       "repository": "geoportapp-geoport-learnings",
       "source_version": "HEAD",
-      "content_hash": "96843c51c60bda85ef9090484543fd3860d34053c478fcf3c611250ed0cd89c6",
+      "content_hash": "68490d09f85587157997be4c0aaf2f02609a13b4bd16725f7a9d0d6172f9e883",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T06:58:08.506Z"
+      "persisted_at": "2026-12-30T07:10:35.604Z"
     },
     "rule-10828": {
       "learning_id": "rule-10828",
@@ -403272,8 +403272,8 @@
       "slug": "geoportapp-geoport",
       "platform": "github",
       "source_url": "https://github.com/GeoPortApp/GeoPort",
-      "source_version": "1b3ee15f",
-      "content_hash": "7bfc711fef2f88c08a8c8ebf5b60667aabdd5bfd5d54d5830c4bbdaaff7e5497",
+      "source_version": "2fc556ba",
+      "content_hash": "38e44735ff219945886f32372184a8bb16771bab103d15a7b1b2352185f8e9b0",
       "dossier_path": "07_PROJECT_LEARNING/geoportapp-geoport-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/geoportapp-geoport-learnings.md",
       "promoted_rules": [
@@ -403308,7 +403308,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T06:57:58.875Z",
+      "verified_at": "2026-12-30T07:10:19.210Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -403350,10 +403350,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-geoportapp-geoport-technical-construction-intelligence-geoportapp-geoport-deskto.md",
       "title": "Technical Construction Intelligence: GeoPortApp/geoport-desktop Core Invariants",
       "repository": "GeoPortApp/geoport-desktop",
-      "source_version": "1b3ee15f",
-      "content_hash": "edaf09da9c9a3cdce498154357e710b3b51dd422247db8c857acabf043529482",
+      "source_version": "2fc556ba",
+      "content_hash": "7c668893e671bc924e288f05518835de08b7731bb827ad37242020e965a61247",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T06:58:00.327Z"
+      "persisted_at": "2026-12-30T07:10:20.962Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-geoportapp-geoport-desktop": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-geoportapp-geoport-desktop",
@@ -403362,10 +403362,10 @@
       "relative_path": "08_VERIFICATION/geoportapp-geoport-verification-protocol-empirical-defect-shield-for-geoportapp-.md",
       "title": "Verification Protocol: Empirical Defect Shield for GeoPortApp/geoport-desktop",
       "repository": "GeoPortApp/geoport-desktop",
-      "source_version": "1b3ee15f",
-      "content_hash": "8f2ca5e06ec4e3cf9996c15929a48d523bfeed420895cb440ccab5fb4d8655ee",
+      "source_version": "2fc556ba",
+      "content_hash": "a9f8c3b6de5e2d728ce825aa318f592304ac4ca3e08269b479c315cb6d0488e8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T06:58:00.790Z"
+      "persisted_at": "2026-12-30T07:10:21.475Z"
     },
     "candidate_directive-broadcast-update-desktop-broadcast-message-gp-ops": {
       "item_id": "candidate_directive-broadcast-update-desktop-broadcast-message-gp-ops",
@@ -403387,9 +403387,9 @@
       "title": "Technical Construction Intelligence: geoportapp-geoport-learnings Core Invariants",
       "repository": "geoportapp-geoport-learnings",
       "source_version": "HEAD",
-      "content_hash": "334b8f8f6fa0100c745a6b4b516cbf52045fdd11829284a0379422c3a42446c6",
+      "content_hash": "c47b7778838a0edeb4a6311e3e860bb08a0e2d23d3142f60d599f1f36355ad81",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T06:58:08.092Z"
+      "persisted_at": "2026-12-30T07:10:35.182Z"
     },
     "rule-11246": {
       "learning_id": "rule-11246",
@@ -424842,26 +424842,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 11814,
       "title": "Empirical Invariant Guard in primary.rs",
-      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
-      "source_version": "05e457a4",
+      "source_url": "https://github.com/ProvableHQ/snarkOS",
+      "source_version": "7e2a19af",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-13T19:42:34.895Z"
+      "verified_at": "2026-12-30T07:10:24.049Z"
     },
     "candidate_directive-empirical-invariant-guard-in-primary-rs": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-primary-rs",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-3JTF-empirical-invariant-guard-in-primary-rs.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-PSMA-empirical-invariant-guard-in-primary-rs.md",
       "title": "Empirical Invariant Guard in primary.rs",
-      "repository": "aleo-labs-protocol-snarkos-learnings",
+      "repository": "provablehq-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "2a0617681e9ae393bcf742108a320ebf3a78e37d76fee2ddf671694d894d6b4d",
+      "content_hash": "fec74ad2642fe1ae74dfddaee4b8da245867866a192f3d3065df777ef45e0cdc",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T19:42:45.271Z"
+      "persisted_at": "2026-12-30T07:10:37.859Z"
     },
     "rule-11815": {
       "learning_id": "rule-11815",
@@ -603678,6 +603678,18 @@
       "content_hash": "9f34195c945036a44f32f92a19cd455a23cb5a93e892ea5576767cd3db308085",
       "domain_letter": "K",
       "persisted_at": "2026-12-30T06:55:33.777Z"
+    },
+    "candidate_directive-release-geoport-desktop-v6-0-7-update-docs": {
+      "item_id": "candidate_directive-release-geoport-desktop-v6-0-7-update-docs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PQ5D-release-geoport-desktop-v6-0-7-update-docs.md",
+      "title": "release GeoPort Desktop v6.0.7 & update docs",
+      "repository": "geoportapp-geoport-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a36b7c085d71fc0365806a01294dc067721c938e5fcbd6a96b71e961b79a3326",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T07:10:34.657Z"
     }
   },
   "ai-builder-brain": {

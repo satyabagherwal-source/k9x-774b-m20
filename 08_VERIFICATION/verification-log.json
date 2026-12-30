@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261227-Z5YV",
-    "timestamp": "2026-12-27T20:02:43.831Z",
-    "repository": "fabio-rovai/open-ontologies",
-    "learningId": "learn-github-fabio-rovai-open-ontologies",
-    "contentHash": "eda2ec81cdadf4941c9f91c44f8318e17ab267b94cc6a040089fd4039e103874",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261227-ZAXS",
-    "timestamp": "2026-12-27T20:02:50.272Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "cabb90b0bf3d3d16a63c678a7f0a8c04d8db01de5f730083b0f576d7cdaf45c0",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261227-II8W",
-    "timestamp": "2026-12-27T20:17:46.208Z",
-    "repository": "autotrust/GEV-26B-Decide",
-    "learningId": "learn-huggingface-autotrust-gev-26b-decide",
-    "contentHash": "b03b4a5b36ea044d75fd73117e77b753ab7a9cacb3269386992339640b9eff08",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261227-IJUT",
     "timestamp": "2026-12-27T20:17:48.293Z",
     "repository": "restatedev/restate",
@@ -7490,6 +7445,51 @@
     "repository": "oshai/kotlin-logging",
     "learningId": "learn-github-oshai-kotlin-logging",
     "contentHash": "64774570843bad4e7e23efd92056447c99f8efe6b7df7e7262be2135613b4f70",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-P8NG",
+    "timestamp": "2026-12-30T07:10:11.980Z",
+    "repository": "orcarouter/OrcaCyber-Nano-1.0",
+    "learningId": "learn-huggingface-orcarouter-orcacyber-nano-1-0",
+    "contentHash": "7b2e1cdb9c3c1be127e90d86ad69dcb20c0d9431887124bc1435e89fbaca847a",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-PENW",
+    "timestamp": "2026-12-30T07:10:19.772Z",
+    "repository": "GeoPortApp/geoport-desktop",
+    "learningId": "learn-github-geoportapp-geoport-desktop",
+    "contentHash": "38e44735ff219945886f32372184a8bb16771bab103d15a7b1b2352185f8e9b0",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-PIH6",
+    "timestamp": "2026-12-30T07:10:24.714Z",
+    "repository": "aleo-labs-protocol/snarkOS",
+    "learningId": "learn-github-aleo-labs-protocol-snarkos",
+    "contentHash": "5470c9ec451878f77f56b0dfe5b0a9eeba2f0571f863c389454505644b6c8cca",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

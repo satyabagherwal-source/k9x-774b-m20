@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T06:55:34.260Z",
+  "last_updated": "2026-12-30T07:10:38.354Z",
   "total_records": 5030,
   "domains": {
     "A": {
@@ -11134,10 +11134,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "54c9d48923c446006fffdcfb68a393be81aee9f371c3454c95d52a92162f5630",
-      "created_at": "2026-12-30T03:30:53.109Z"
+      "content_hash": "c9f3711d4cd710655c100aae0e1373a9966f4a0c7977b82b2d37be7acf4a196a",
+      "created_at": "2026-12-30T07:10:25.727Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -12369,8 +12369,8 @@
       "title": "Architecture Intelligence: provablehq-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-learnings-architecture-intelligence-provablehq-snarkos-learni.md",
       "repository": "provablehq-snarkos-learnings",
-      "content_hash": "be1cdcaea05e52d7da42c331229b89755bf06fe7f186a6c85d2bb2c44ed5c6ec",
-      "created_at": "2026-12-29T23:32:46.129Z"
+      "content_hash": "931183129fbf461dc11f96e3e91fca94998a22dfceb560df9329227ba5e6fe35",
+      "created_at": "2026-12-30T07:10:38.354Z"
     },
     "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari",
@@ -30983,8 +30983,8 @@
       "title": "Research & Knowledge Intelligence: orcarouter/OrcaCyber-Nano-1.0 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-orcacyber-nano-1-0-research-knowledge-intelligence-orcarouter-orca.md",
       "repository": "orcarouter/OrcaCyber-Nano-1.0",
-      "content_hash": "39ad6c25eba719c386299b4571b220f3ff086d4a04f654e53ee9e3af0e324fdc",
-      "created_at": "2026-12-22T04:21:15.521Z"
+      "content_hash": "ed28830d6238fb6b32a53adc604132f4fce612a5a6178c331ed605214bf0c8b3",
+      "created_at": "2026-12-30T07:10:12.467Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcacyber-nano-1-0-learnings-core-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcacyber-nano-1-0-learnings-core-",
@@ -30992,8 +30992,8 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-orcacyber-nano-1.0-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-orcacyber-nano-1-0-learnings-research-knowledge-intelligence-hf-or.md",
       "repository": "hf-orcarouter-orcacyber-nano-1.0-learnings",
-      "content_hash": "28475caeb45ec489ec9c7d94857bf5f2918497f6a4344df33aa1c963885dba45",
-      "created_at": "2026-12-22T04:21:39.773Z"
+      "content_hash": "289895a760491887236deed638586123e2c3784fa1c72493d6a9cfca318c3957",
+      "created_at": "2026-12-30T07:10:30.060Z"
     },
     "domain_intelligence-research-knowledge-intelligence-recursivesi-flint-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-recursivesi-flint-core-invariants",
@@ -52608,8 +52608,8 @@
       "title": "Technical Construction Intelligence: GeoPortApp/geoport-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-geoportapp-geoport-technical-construction-intelligence-geoportapp-geoport-deskto.md",
       "repository": "GeoPortApp/geoport-desktop",
-      "content_hash": "edaf09da9c9a3cdce498154357e710b3b51dd422247db8c857acabf043529482",
-      "created_at": "2026-12-23T06:58:00.327Z"
+      "content_hash": "7c668893e671bc924e288f05518835de08b7731bb827ad37242020e965a61247",
+      "created_at": "2026-12-30T07:10:20.962Z"
     },
     "domain_intelligence-technical-construction-intelligence-geoportapp-geoport-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-geoportapp-geoport-learnings-core-invariants",
@@ -52617,8 +52617,8 @@
       "title": "Technical Construction Intelligence: geoportapp-geoport-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-geoportapp-geoport-learnings-technical-construction-intelligence-geoportapp-geop.md",
       "repository": "geoportapp-geoport-learnings",
-      "content_hash": "334b8f8f6fa0100c745a6b4b516cbf52045fdd11829284a0379422c3a42446c6",
-      "created_at": "2026-12-23T06:58:08.092Z"
+      "content_hash": "c47b7778838a0edeb4a6311e3e860bb08a0e2d23d3142f60d599f1f36355ad81",
+      "created_at": "2026-12-30T07:10:35.182Z"
     },
     "DOM-K-E8AAC15D": {
       "record_id": "DOM-K-E8AAC15D",

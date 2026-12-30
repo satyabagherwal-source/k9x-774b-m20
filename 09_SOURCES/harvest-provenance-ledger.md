@@ -22813,3 +22813,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16` | `https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-30T06:55:14.878Z |
 | `learn-github-apache-maka` | `https://github.com/apache/maka` | `06574000` | Multi-dimensional audit evidence | 2026-12-30T06:55:21.603Z |
 | `learn-github-oshai-kotlin-logging` | `https://github.com/oshai/kotlin-logging` | `2bd9d453` | Multi-dimensional audit evidence | 2026-12-30T06:55:23.512Z |
+| `learn-huggingface-orcarouter-orcacyber-nano-1-0` | `https://huggingface.co/orcarouter/OrcaCyber-Nano-1.0` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-12-30T07:10:11.985Z |
+| `learn-github-geoportapp-geoport-desktop` | `https://github.com/GeoPortApp/GeoPort` | `2fc556ba` | Multi-dimensional audit evidence | 2026-12-30T07:10:19.777Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `7e2a19af` | Multi-dimensional audit evidence | 2026-12-30T07:10:24.720Z |

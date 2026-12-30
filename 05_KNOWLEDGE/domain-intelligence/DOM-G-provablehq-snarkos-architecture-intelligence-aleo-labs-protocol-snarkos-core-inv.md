@@ -4,24 +4,24 @@
 {
   "source_repository": "aleo-labs-protocol/snarkOS",
   "source_url": "https://github.com/ProvableHQ/snarkOS",
-  "source_version": "7aaa5d9d",
+  "source_version": "7e2a19af",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-29T23:32:07.401Z",
+  "timestamp": "2026-12-30T07:10:25.218Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-aleo-labs-protocol-snarkos",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [aleo-labs-protocol/snarkOS](https://github.com/ProvableHQ/snarkOS) (Revision: `7aaa5d9d`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-29T23:32:07.401Z`  
+> **Provenance**: Harvested from [aleo-labs-protocol/snarkOS](https://github.com/ProvableHQ/snarkOS) (Revision: `7e2a19af`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-30T07:10:25.218Z`  
 > **Learning ID**: `learn-github-aleo-labs-protocol-snarkos`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 75%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from aleo-labs-protocol/snarkOS:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/provablehq-snarkos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ProvableHQ/snarkOS](https://github.com/ProvableHQ/snarkOS))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T23:32:05.270Z  
+> **Harvest Timestamp**: 2026-12-30T07:10:23.039Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A Decentralized Operating System for ZK Applications
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4528 stars
+- **Stars / Engagement**: 4527 stars
 
 ---
 
@@ -436,7 +436,7 @@ use snarkvm::{
     synthesizer::process::aleo_protocol_controls::{ProtocolVote, ProtocolVoteMessage},
 };
 
-use crate::{CAPACITY_FOR_DEPLOYMENTS, CAPACITY_FOR_EXECUTIONS};
+use crate::{CAPACITY_FOR_DEPLOYMENTS, CAPACITY_FOR_EXECUTIONS, hand_offs::HandOff};
 
 /// The result of a successful insertion into the transactions queue.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -464,6 +464,15 @@ pub struct Queued<N: Network> {
     pub transaction: Transaction<N>,
     pub checksum: N::TransmissionChecksum,
     pub on_verified: OnVerified,
+    /// The hand-off to the BFT worker, once the transaction is taken to be sent.
+    pub hand_off: Option<HandOff<N>>,
+}
+
+impl<N: Network> Queued<N> {
+    /// Returns a transaction that is not on its way to the BFT worker.
+    pub fn new(transaction: Transaction<N>, checksum: N::TransmissionChecksum, on_verified: OnVerified) -> Self {
+        Self { transaction, checksum, on_verified, hand_off: None }
+    }
 }
 
 /// A transaction that carries a protocol vote that passed its tally.
@@ -614,16 +623,7 @@ impl<N: Network> TransactionsQueue<N> {
         priority_fee: U64<N>,
         on_verified: OnVerified,
     ) -> Result<QueueInsertion<N::TransactionID, N::TransmissionChecksum>> {
-        #[cfg(feature = "metrics")]
-        let kind = metrics::transaction_kind(&transaction);
-        let result = match transaction.is_deploy() {
-            true => self.deployments.insert(transaction_id, transaction, checksum, priority_fee, on_verified),
-            false => self.executions.insert(transaction_id, transaction, checksum, priority_fee, on_verified),
-        };
-
-        #[cfg(feature = "metrics")]
-        {
-            if let Ok(QueueI
+        #[cfg(feature = "
 ```
 
 ### Core Architecture Module: `node/sync/src/block_sync/sync_state.rs`
@@ -1701,11 +1701,13 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #4953** (2026-12-29): **Keep the payer of a transaction that is sent again while the worker checks it**
+  *Symptoms*: ## Motivation  Follow-up to #4910, from [this comment](https://github.com/aleo-labs-protocol/snarkOS/pull/4910#issuecomment-8188025568).  A payer has at most one pending transaction whose fee a signature authorizes. When the primary discards that transaction, consensus releases the payer on its next run over the memory pool. The release looked only at the queue. If the sender sent the same bytes again, the second copy could already be with the BFT worker, and the payer was released anyway. Then the memory pool admitted another transaction of the same payer.  Now the payer stays reserved while the second copy is on its way to the worker:  - If the worker accepts the copy, it keeps the payer. - If the worker rejects the copy, the payer is free. - If the primary discards the copy too, the next run releases the payer.  Consensus counts the transactions that it hands to the worker (`HandOffs`). The report of a discarded transaction waits while the same transaction is in a hand-off. After that, consensus releases the payer only if neither the memory pool nor a worker holds the transaction. The same applies to a vote while it is tallied before it is sent, and to the transactions that consensus reinserts after a failed block advance.  This is node policy. It does not change consensus rules.  The primary gives no reports while it builds a batch, and while it inserts its certified batch into storage. In both states it has transactions that no worker reports. The reports wait for the ne
+  **Post-Mortem & Fix Analysis**:
+  > ### PR overview  No security issues were found in this pull request.  ### Reviews  - [`cef3972`](https://github.com/aleo-labs-protocol/snarkOS/pull/4953/commits/cef39729ebdd969df8fb3042946c66979a8c1225) — No new issues - [`7d411b0`](https://github.com/aleo-labs-protocol/snarkOS/pull/4953/commits/7d411b0d0468753db816462a6b93cc6a35c5dc2e) — No new issues - [`0ec7b2f`](https://github.com/aleo-labs-protocol/snarkOS/pull/4953/commits/0ec7b2f6acb5229d2635464c9f1332ad40ffc95c) — No new issues
+
 - **Issue #4937** (2026-12-29): **Key the seen cache on the transaction ID and the checksum**
   *Symptoms*: ## Motivation  A validator keeps a cache of the transactions that it saw on the gossip path (`SeenTransactions`, 65,536 IDs). The cache was keyed by the transaction ID only. `Consensus::queue_unconfirmed_transaction` records the ID before any check, and drops a transaction whose ID is already there. A transaction ID does not cover the proofs or the signature of a transaction. A third party can thus build an invalid copy of a transaction: the same ID, other bytes.  **Case 1.** The copy fails the fee check, for example because its fee proof bytes are changed. A transaction that fails the fee check stays seen. The valid transaction arrives later by gossip, and the validator drops it as recently seen.  **Case 2.** The copy passes the fee check and fails the full check of the BFT worker, for example because its execution proof bytes are changed and its fee is intact. The copy is queued under the ID, because the queue is keyed by the ID. While the copy is queued, the valid transaction is answered `AlreadyQueued`. After the worker rejects the copy, the ID is still seen, and the valid transaction is dropped.  ### The fix  "Seen" now means this transaction ID with this checksum. The checksum is the second half of `TransmissionID::Transaction(id, checksum)`, and the function already computes it before the seen check.  - The LRU stays keyed by the transaction ID. For each ID it keeps the deployment flag and the checksums that it saw. - A transaction with a seen ID and other bytes is not
-
-- **Issue #4892** (2026-12-18): **Read the ledger height under the update lock in BFT sync**
-  *Symptoms*: ## Motivation  Fixes #4891.  `Sync::try_sync_storage_with_block` read the ledger height before it began its ledger update, and used it to drain the pending blocks to commit. Another update, such as a commit of consensus, can advance the ledger in between. The first drained block was then in the ledger already, its check failed, and the drop of the `Drain` removed the valid pending blocks after it. Sync then fetched them again.  snarkVM aleo-labs-protocol/snarkVM#4021 makes `latest_block_height()` return at once during a block advance, so this window would grow to a whole finalize. This fix should land before snarkOS takes that snarkVM version.  **Fix**  - The height is read after `begin_ledger_update()`. Pending blocks that the ledger has are removed first. - If the ledger has another block at such a height, all pending blocks are removed, since they build on a block that the ledger does not have. - If the other update committed every block up to the commit height, the function returns. - The blocks to commit are popped one by one. A failed check removes all pending blocks: the blocks after the failed one build on it and cannot commit. Before, the drained range was dropped and the blocks after it stayed, with a gap that sync never requested again. - A queue that ends before the commit height is an error, not a partial commit.  **Not in this PR**  After a soft failure (`Ok(false)`), the pending blocks are empty. The retry checks the same block with no prefix. If the block is a
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1722,382 +1724,73 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2e69b40d` (2026-12-29)
-**Commit Message**: Merge branch 'staging' into fix/seen-cache-checksum
+### Incident Patch 1: `8e8e804b` (2026-12-29)
+**Commit Message**: Merge pull request #4953 from aleo-labs-protocol/fix/payer-hand-off
 
-`staging` holds the admission policy of the proof switch (#4911) now.
-Both sides change the seen cache, the queue and the admission.
+Keep the payer of a transaction that is sent again while the worker checks it
 
-- The seen cache keeps the admission class of a transaction beside its
-  checksums and its verified mark. A freeze and disabled proofs forget
-  by class.
-- A transaction that the admission policy refuses is forgotten by ID,
-  with its verified mark. A transaction that is dropped before the
-  worker's check is forgotten as one copy: a held-back vote that
-  expires or fails its fee check, a held vote that no longer passes or
-  whose tally fails, and a transaction that a queued vote evicts.
-- When the worker accepts a transaction, the admission policy is read
-  under the lock of the seen cache, for a deployment freeze and for
-  disabled proofs alike, before the ID is marked as verified.
-- The queue answers `IdTaken` for a vote whose ID the memory pool holds
-  with other bytes.
-
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01KWovUdxTsyomCSxrE1fttt
-
-**File**: `.ci/test_devnet.sh` (modified, +19/-0)
+**File**: `node/bft/src/primary.rs` (modified, +34/-7)
 ```diff
-@@ -172,8 +172,27 @@ if (( broadcast_status != 200 )); then
- fi
- 
- log "✅ Static-query transfer_public verified: $(<"$broadcast_body")"
-+static_query_tx=$(jq --raw-output '.' "$broadcast_body")
- rm -f "$broadcast_body"
- 
-+# A node admits one pending transaction with a signed fee for each payer, and answers 429 to the next one.
-+# The deployment below pays from the same key, so wait until the transfer is in a block. The endpoint also
-+# answers 200 for a rejected transaction, so check the status.
-+static_query_tx_status=""
-+for ((attempt = 0; attempt < 60; attempt++)); do
-+  static_query_tx_confirmed=$(curl -s "http://$localhost:3030/v2/$network_name/transaction/confirmed/$static_query_tx")
-+  static_query_tx_status=$(jq --raw-output '.status // empty' <<< "$static_query_tx_confirmed" 2>/dev/null || true)
-+  if [[ -n "$static_query_tx_status" ]]; then
-+    break
-+  fi
-+  sleep 0.5
-+done
-+if [[ "$static_query_tx_status" != "accepted" ]]; then
-+  log "❌ Test failed! Static-query transfer_public '$static_query_tx' was not accepted in 30 seconds (status: '${static_query_tx_status:-not confirmed}')."
-+  exit 1
-+fi
-+log "✅ Static-query transfer_public accepted"
-+
- # Creates a test program.
- mkdir -p program
- program_name="test_program.aleo"
-```
-
-**File**: `Cargo.lock` (modified, +62/-61)
-```diff
-@@ -6281,7 +6281,7 @@ dependencies = [
- [[package]]
- name = "snarkvm"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=63d2d4ccfb4a5d72f9747e74fe0d82366c876c32#63d2d4ccfb4a5d72f9747e74fe0d82366c876c32"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=20bd0af14c23fe62d8202023498621e31968f66f#20bd0af14c23fe62d8202023498621e31968f66f"
- dependencies = [
-  "anyhow",
-  "rand 0.10.3",
-@@ -6300,7 +6300,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-algorithms"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=63d2d4ccfb4a5d72f9747e74fe0d82366c876c32#63d2d4ccfb4a5d72f9747e74fe0d82366c876c32"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=20bd0af14c23fe62d8202023498621e31968f66f#20bd0af14c23fe62d8202023498621e31968f66f"
- dependencies = [
-  "ahash",
-  "anyhow",
-@@ -6327,7 +6327,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-algorithms-cuda"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=63d2d4ccfb4a5d72f9747e74fe0d82366c876c32#63d2d4ccfb4a5d72f9747e74fe0d82366c876c32"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=20bd0af14c23fe62d8202023498621e31968f66f#20bd0af14c23fe62d8202023498621e31968f66f"
- dependencies = [
-  "anyhow",
-  "blst",
-@@ -6341,7 +6341,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=63d2d4ccfb4a5d72f9747e74fe0d82366c876c32#63d2d4ccfb4a5d72f9747e74fe0d82366c876c32"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=20bd0af14c23fe62d8202023498621e31968f66f#20bd0af14c23fe62d8202023498621e31968f66f"
- dependencies = [
-  "snarkvm-circuit-account",
-  "snarkvm-circuit-algorithms",
-@@ -6355,7 +6355,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-account"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=63d2d4ccfb4a5d72f9747e74fe0d82366c876c32#63d2d4ccfb4a5d72f9747e74fe0d82366c876c32"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=20bd0af14c23fe62d8202023498621e31968f66f#20bd0af14c23fe62d8202023498621e31968f66f"
- dependencies = [
-  "snarkvm-circuit-network",
-  "snarkvm-circuit-types",
-@@ -6365,7 +6365,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-algorithms"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=63d2d4ccfb4a5d72f9747e74fe0d82366c876c32#63d2d4ccfb4a5d72f9747e74fe0d82366c876c32"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=20bd0af14c23fe62d8202023498621e31968f66f#20bd0af14c23fe62d8202023498621e31968f66f"
- dependencies = [
-  "snarkvm-circuit-types",
-  "snarkvm-console-algorithms",
-@@ -6375,7 +6375,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-collections"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=63d2d4ccfb4a5d72f9747e74fe0d82366c876c32#63d2d4ccfb4a5d72f9747e74fe0d82366c876c32"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=20bd0af14c23fe62d8202023498621e31968f66f#20bd0af14c23fe62d8202023498621e31968f66f"
- dependencies = [
-  "snarkvm-circuit-algorithms",
-  "snarkvm-circuit-types",
-@@ -6385,7 +6385,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-environment"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=63d2d4ccfb4a5d72f9747e74fe0d82366c876c32#63d2d4ccfb4a5d72f9747e74fe0d82366c876c32"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=20bd0af14c23fe62d8202023498621e31968f66f#20bd0af14c23fe62d8202023498621e31968f66f"
- dependencies = [
-  "anyhow",
-  "indexmap 2.14.2",
-@@ -6405,12 +6405,12 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-environment-witness"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=63d2d4ccfb4a5d72f9747e74fe0d82366c876c32#63d2d4ccfb4a5d72f9747e74fe0d82366c876c32"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=20bd0af14c23fe62d8202023498621e31968f66f#20bd0af14c23fe62d8202023498621e31968f66f"
- 
- [[package]]
- name = "snarkvm-circuit-network"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=63d2d4ccfb4a5d72f9747e74fe0d82366c876c32#63d2d4ccfb4a5d72f9747e74fe0d82366c876c32"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=20bd0af14c23fe62d8202023498621e31968f66f#20bd0af14c23fe62d8202023498621e31968f66f"
- dependencies = [
-  "snarkvm-circuit-algorithms",
-  "snarkvm-circuit-collections",
-@@ -6421,7 +6421,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-program"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=63d2d4ccfb4a5d72f9747e74fe0d82366c876c32#63d2d4ccfb4a5d72f9747e74fe0d82366c876c32"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=20bd0af14c23fe62d8202023498621e31968f66f#20bd0af14c23fe6
-```
-
-**File**: `Cargo.toml` (modified, +1/-1)
-```diff
-@@ -49,7 +49,7 @@ unexpected_cfgs = { level = "warn", check-cfg = [ 'cfg(locktick)', 'cfg(shuttle)
- [workspace.dependencies.snarkvm]
- #path = "../snarkVM"
- git = "https://github.com/aleo-labs-protocol/snarkVM.git"
--rev = "63d2d4ccfb4a5d72f9747e74fe0d82366c876c32" #staging
-+rev = "20bd0af14c23fe62d8202023498621e31968f66f" #staging
- #version = "=4.12.0"
- default-features = false
- 
-```
-
-**File**: `cli/src/commands/developer/deployment_freeze.rs` (modified, +39/-21)
-```diff
-@@ -18,7 +18,7 @@ use crate::commands::aleo_literal_to_fields;
- 
- use snarkvm::{
-     ledger::committee::Committee,
--    prelude::{Address, ConsensusVersion, Literal, Network, Plaintext, Signature, Value},
-+    prelude::{Address, ConsensusVersion, Field, Literal, Network, Plaintext, Signature, Value},
-     synthesizer::process::aleo_protocol_controls::{
-         ACTION_FREEZE,
-         ACTION_THAW,
-@@ -74,21 +74,21 @@ enum Action {
- 
- /// The node to query.
- #[derive(Debug, Args)]
--struct EndpointArgs {
-+pub(super) struct EndpointArgs {
-     /// The base URL of the node to query.
-     #[clap(short, long, alias = "query", default_value = DEFAULT_ENDPOINT)]
--    endpoint: String,
-+    pub(super) endpoint: String,
- }
- 
- /// The collected votes.
- #[derive(Debug, Args)]
--struct VoteArgs {
-+pub(super) struct VoteArgs {
-     /// A file with one `<address> <signature>` per line, as validators returned them.
-     #[clap(long)]
--    signatures: String,
-+    pub(super) signatures: String,
-     /// The payload the validators signed, as `payload` printed it.
-     #[clap(long)]
--    payload: String,
-+    pub(super) payload: String,
- }
- 
- #[derive(Debug, Subcommand)]
-@@ -192,7 +192,7 @@ struct Tally<N: Network> {
-     vote: FreezeVote,
-     committee: Committee<N>,
-     /// The valid signatures from committee members, with each member's stake.
--    signed: IndexMap<Address<N>, (Signature<N>, u64)>,
-+    signed: SignedStake<N>,
-     /// One line per signature that does not count, saying why.
-     problems: Vec<String>,
- }
-@@ -231,7 +231,7 @@ impl<N: Network> Tally<N> {
- }
- 
- /// Parses `<address> <signature>` lines. Blank lines and lines starting with `#` are skipped.
--fn parse_signature_lines<N: Network>(text: &str) -> Result<Vec<(Address<N>, Signature<N>)>> {
-+pub(super) fn parse_signature_lines<N: Network>(text: &str) -> Result<Vec<(Address<N>, Signature<N>)>> {
-     text.lines()
-         .map(str::trim)
-         .enumerate()
-@@ -258,6 +258,21 @@ fn tally<N: Network>(
- ) -> Result<Tally<N>> {
-     // The fields `snarkos account sign --message` signs for the payload.
-     let fields = aleo_literal_to_fields::<N>(&vote.literal())?;
-+    let (signed, problems) = check_signatures(&committee, &fields, entries);
-+    Ok(Tally { vote, committee, signed, problems })
-+}
-+
-+/// The valid signatures from committee members, with each member's stake.
-+pub(super) type SignedStake<N> = IndexMap<Address<N>, (Signature<N>, u64)>;
-+
-+/// Checks each signature over `fields` against `committee`: it must come from a committee member and
-+/// verify; a member counts once. Returns the valid signatures, and one line per signature that does not
-+/// count, saying why.
-+pub(super) fn check_signatures<N: Network>(
-+    committee: &Committee<N>,
-+    fields: &[Field<N>],
-+    entries: Vec<(Address<N>, Signature<N>)>,
-+) -> (SignedStake<N>, Vec<String>) {
-     let mut signed = IndexMap::new();
-     let mut problems = vec![];
-     for (address, signature) in entries {
-@@ -269,13 +284,13 @@ fn tally<N: Network>(
-             problems.push(format!("{address}: not in the committee"));
-             continue;
-         };
--        if signature.verify(&address, &fields) {
-+        if signature.verify(&address, fields) {
-             signed.insert(address, (signature, *stake));
-         } else {
-             problems.push(format!("{address}: the signature does not match the payload"));
-         }
-     }
--    Ok(Tally { vote, committee, signed, problems })
-+    (signed, problems)
- }
- 
- /// Parses the payload, checks it against the node's nonce and height, reads the signatures file, and
-@@ -287,7 +302,7 @@ fn tally_from_node<N: Network>(endpoint: &str, votes: &VoteArgs) -> Result<Tally
-         std::fs::read_to_string(&votes.signatures).with_context(|| format!("Failed to read {}", votes.signatures))?;
-     let entries = parse_signature_lines::<N>(&text)?;
-     let endpoint = endpoint_uri::<N>(endpoint)?;
--    let nonce = fetch_nonce::<N>(&endpoint)?;
-+    let nonce = fetch_nonce::<N>(&endpoint, "0u8")?;
-     ensure!(vote.nonce == nonce, "The payload is for nonce {}, but the current nonce is {nonce}", vote.nonce);
-     let next_height = fetch_height::<N>(&endpoint)?.saturating_add(1);
-     ensure!(
-@@ -319,22 +334,24 @@ fn payload<N: Network>(endpoint: &str, action: Action, duration: u32, expires_in
-         "--expires-in must be at least {MIN_EXPIRES_IN} blocks, to leave time to collect and submit the signatures"
-     );
-     let endpoint = endpoint_uri::<N>(endpoint)?;
--    let nonce = fetch_nonce::<N>(&endpoint)?;
-+    let nonce = fetch_nonce::<N>(&endpoint, "0u8")?;
-     let height = fetch_height::<N>(&endpoint)?;
-     let expires = height.checked_add(expires_in).ok_or_else(|| anyhow!("--expires-in is too large"))?;
-     let vote = FreezeVote { network_id: N::ID, action, duration, nonce, expires };
-     Ok(payload_instructions(&vote.literal(), N::ID))
- }
- 
--/// The payload, and how a validator signs it.
--fn payload_instructions(literal: &str, network: u16)
-```
-
-**File**: `cli/src/commands/developer/mod.rs` (modified, +28/-1)
-```diff
-@@ -25,6 +25,9 @@ pub use deployment_freeze::*;
- mod execute;
- pub use execute::*;
- 
-+mod proof_switch;
-+pub use proof_switch::*;
-+
- mod scan;
- pub use scan::*;
- 
-@@ -106,6 +109,9 @@ pub enum DeveloperCommand {
-     DeploymentFreeze(DeploymentFreeze),
-     /// Execute a program function.
-     Execute(Execute),
-+    /// Vote on, or show, the proof switch: the validator vote that stops the acceptance of the proofs of a
-+    /// named proof system.
-+    ProofSwitch(ProofSwitch),
-     /// Scan the node for records.
-     Scan(Scan),
-     /// Open or close a validator to new stakers with a signed execution: one signature, no proof. Runs
-@@ -259,6 +265,7 @@ impl Developer {
-             Deploy(deploy) => deploy.parse::<N>(),
-             DeploymentFreeze(deployment_freeze) => deployment_freeze.parse::<N>(),
-             Execute(execute) => execute.parse::<N>(),
-+            ProofSwitch(proof_switch) => proof_switch.parse::<N>(),
-             Scan(scan) => scan.parse::<N>(),
-             SetValidatorState(set_validator_state) => set_validator_state.parse::<N>(),
-             TransferPrivate(transfer_private) => transfer_private.parse::<N>(),
-@@ -512,7 +519,8 @@ impl Developer {
-         match confirmed {
-             ConfirmedTransaction::AcceptedDeploy(..)
-             | ConfirmedTransaction::AcceptedExecute(..)
--            | ConfirmedTransaction::AcceptedSignedExecution(..) => Ok(()),
-+            | ConfirmedTransaction::AcceptedSignedExecution(..)
-+            | ConfirmedTransaction::AcceptedBuiltin(..) => Ok(()),
-             ConfirmedTransaction::RejectedDeploy(..) => {
-                 bail!("❌ Deployment {transaction_id} was rejected, and only its fee was paid")
-             }
-@@ -522,6 +530,9 @@ impl Developer {
-             ConfirmedTransaction::RejectedSignedExecution(..) => {
-                 bail!("❌ Signed execution {transaction_id} was rejected, and only its fee was paid")
-             }
-+            ConfirmedTransaction::RejectedBuiltin(..) => {
-+                bail!("❌ Built-in transaction {transaction_id} was rejected, and only its fee was paid")
-+            }
-         }
+@@ -463,10 +463,25 @@ impl<N: Network> Primary<N> {
+         self.proposal_notify.notified().await;
      }
  
-@@ -657,6 +668,13 @@ impl Developer {
-                                 broadcast_endpoint
-                             )
-                         }
-+                        Transaction::Builtin(..) => {
-+                            println!(
-+                                "⌛ Built-in transaction {transaction_id} ('{}') has been broadcast to {}.",
-+                                operation.bold(),
-+                                broadcast_endpoint
-+                            )
-+                        }
-                         Transaction::Fee(..) => unreachable!(),
-                     }
+-    /// Takes the transactions that the batch proposal discarded from the ready queue since the last call. A
+-    /// transaction that the ledger or the storage already contains is not among them.
+-    pub fn take_discarded_transactions(&self) -> Vec<TransmissionID<N>> {
+-        std::mem::take(&mut *self.discarded_transactions.lock())
++    /// Takes the transactions that the batch proposal discarded from the ready queue, except those for which
++    /// `is_deferred` is `true`: they stay for a later call. Leaves out a transaction that a worker holds again.
++    ///
++    /// Takes nothing while a batch is built, or is inserted into storage: no worker reports the transactions of the
++    /// batch then.
++    pub fn take_discarded_transactions(
++        &self,
++        is_deferred: impl Fn(&TransmissionID<N>) -> bool,
++    ) -> Vec<TransmissionID<N>> {
++        // `propose_batch` holds this lock for writing from before it drains the workers.
++        let Ok(_own_proposal) = self.own_proposal.try_read() else { return Vec::new() };
++        if matches!(*self.proposed_batch.read(), ProposedBatchState::Certified(_)) {
++            return Vec::new();
++        }
++        self.discarded_transactions
++            .lock()
++            .extract_if(.., |id| !is_deferred(id))
++            .filter(|id| !self.workers().iter().any(|worker| worker.contains_transmission(*id)))
++            .collect()
+     }
  
-@@ -679,6 +697,9 @@ impl Developer {
-                             Transaction::SignedExecution(..) => {
-                                 println!("✅ Signed execution {transaction_id} ('{}') confirmed!", operation.bold())
-                             }
-+                            Transaction::Builtin(..) => {
-+                                println!("✅ Built-in transaction {transaction_id} ('{}') confirmed!", operation.bold())
-+                            }
-                             Transaction::Fee(..) => unreachable!(),
-                         }
-                     }
-@@ -702,6 +723,12 @@ impl Developer {
-                             op = operation.bold()
-                         )));
-                     }
-+                    Transaction::Builtin(..) => {
-+                        return Err(error.context(anyhow!(
-+                            "Failed to broadcast built-in transaction '{op}' to {broadcast_endpoint}",
-+                            op = operation.bold()
-+                        )));
-+                    }
-                     Transaction::Fee(..) => unreachable!(),
-                 },
-             };
+     /// Reports the given transaction as discarded by the batch proposal.
+@@ -3424,9 +3439,21 @@ mod tests {
+             primary.proposed_batch.read().as_proposal().unwrap().transmissions().keys().copied().collect();
+         assert_eq!(proposed, [first_id, other_id]);
+         assert_eq!(worker.transmissions().into_keys().collect::<Vec<_>>(), [second_id]);
+-        // Only the invalid transaction is reported as discarded, once.
+-        assert_eq!(primary.take_discarded_transactions(), [invalid_id]);
+-        assert!(primary.take_discarded_transactions().is_empty());
++        // Only the invalid transaction is reported as discarded, once. A deferred report stays.
++        assert!(primary.take_discarded_transactions(|id| *id == invalid_id).is_empty());
++        // The report also stays while a batch is built, and while one is inserted into storage.
++        {
++            let _own_proposal = primary.own_proposal.write().await;
++            assert!(primary.take_discarded_transactions(|_| false).is_empty());
++        }
++        let certifying =
++            std::mem::replace(&mut *primary.proposed_batch.write(), ProposedBatchState::Certified(Field::from_u8(0)));
++        assert!(primary.take_discarded_transactions(|_| false).is_empty());
++        *primary.proposed_batch.write() = certifying;
++        // A transaction of the proposed batch is left out.
++        primary.discarded_transactions.lock().push(first_id);
++        assert_eq!(primary.take_discarded_transactions(|_| false), [invalid_id]);
++        assert!(primary.take_discarded_transactions(|_| false).is_empty());
+ 
+         // The next batch leaves the second transaction out too, as no block has settled the first.
+         let propose_next = || async {
 ```
 
-**File**: `cli/src/commands/developer/proof_switch.rs` (added, +1183/-0)
+**File**: `node/consensus/src/hand_offs.rs` (added, +61/-0)
 ```diff
-@@ -0,0 +1,1183 @@
+@@ -0,0 +1,61 @@
 +// Copyright (c) 2019-2026 Provable Inc.
 +// This file is part of the snarkOS library.
 +
@@ -2113,476 +1806,222 @@ Claude-Session: https://claude.ai/code/session_01KWovUdxTsyomCSxrE1fttt
 +// See the License for the specific language governing permissions and
 +// limitations under the License.
 +
-+use super::{
-+    deployment_freeze::{
-+        DEFAULT_EXPIRES_IN,
-+        EndpointArgs,
-+        MIN_EXPIRES_IN,
-+        SignedStake,
-+        VoteArgs,
-+        activation,
-+        check_signatures,
-+        endpoint_uri,
-+        fetch_committee,
-+        fetch_height,
-+        fetch_nonce,
-+        get_mapping_value,
-+        parse_signature_lines,
-+        payload_instructions,
-+    },
-+    transfer_public::{MIN_TRANSACTION_EXPIRES_IN, SignedOptions},
-+};
++use snarkos_utilities::locks::parking_lot::Mutex;
 +
-+use snarkvm::{
-+    ledger::{
-+        block::{BuiltinAction, PROOF_SWITCH_CONSENSUS_VERSION},
-+        committee::Committee,
-+    },
-+    prelude::{Address, Network, Signature},
-+    synthesizer::process::aleo_protocol_controls::{
-+        FREEZE_MAPPING,
-+        FreezeWindow,
-+        MAX_PROTOCOL_VOTE_ENTRIES,
-+        NONCE_MAPPING,
-+        PROTOCOL_CONTROLS_PROGRAM_ID,
-+        ProofSwitchVote,
-+        ProofSystem,
-+        ProtocolVote,
-+        control_key,
-+        is_proof_switch_enforced,
-+    },
-+};
++use snarkvm::prelude::Network;
 +
-+use anyhow::{Context, Result, anyhow, bail, ensure};
-+use clap::{Parser, Subcommand, ValueEnum};
-+use ureq::http::Uri;
++use std::{collections::HashMap, sync::Arc};
 +
-+/// The name the submission is reported under.
-+const OPERATION: &str = "aleo_protocol_controls.aleo/protocol_vote";
-+/// The help of `--payload`. A payload holds the name of its proof system in single quotes, so a shell
-+/// takes it whole only inside double quotes.
-+const PAYLOAD_HELP: &str = "The payload the validators signed, as `payload` printed it. Put it inside double quotes, because it holds the name of the proof system in single quotes: \"{ aleo_proof_switch: true, network_id: 0u16, system: 'varuna', action: 1u8, nonce: 0u64, expires: 25000000u32 }\"";
-+/// The help of `--transaction-expires-in`, which `submit` gives the `--expires-in` of the options it shares.
-+const TRANSACTION_EXPIRES_IN_HELP: &str = "The number of blocks, from the latest block, after which the submission can no longer be included. The submission never outlives the payload";
++/// The transactions on their way to the BFT worker, and how many times each one is.
++#[derive(Clone)]
++pub struct HandOffs<N: Network>(Arc<Mutex<HashMap<N::TransactionID, usize>>>);
 +
-+/// Prepares, tallies and submits signed votes on the switch of one proof system, or shows the switch of
-+/// every proof system. A disable that passes stops the acceptance of every proof of that system from
-+/// the next block, until an enable passes.
-+///
-+/// Validators do not send transactions. Each signs the payload printed by `payload` with
-+/// `snarkos account sign`; anyone collects the signatures, checks them with `tally`, and submits them
-+/// in one built-in transaction with `submit`, paying its fee. The submission carries no proof.
-+#[derive(Debug, Parser)]
-+pub struct ProofSwitch {
-+    #[clap(subcommand)]
-+    command: ProofSwitchCommand,
++impl<N: Network> Default for HandOffs<N> {
++    fn default() -> Self {
++        Self(Default::default())
++    }
 +}
 +
-+/// The action of a vote.
-+#[derive(Clone, Copy, Debug, PartialEq, Eq, ValueEnum)]
-+enum Action {
-+    /// Stop the acceptance of the proofs of the system, until an enable vote passes.
-+    Disable,
-+    /// Restore the acceptance of the proofs of the system.
-+    Enable,
++impl<N: Network> HandOffs<N> {
++    /// Starts a hand-off of the given transaction, which ends when the returned guard is dropped.
++    pub fn start(&self, transaction_id: N::TransactionID) -> HandOff<N> {
++        *self.0.lock().entry(transaction_id).or_default() += 1;
++        HandOff { hand_offs: self.clone(), transaction_id }
++    }
++
++    /// Returns `true` if the given transaction is on its way to the BFT worker.
++    pub fn contains(&self, transaction_id: &N::TransactionID) -> bool {
++        self.0.lock().contains_key(transaction_id)
++    }
 +}
 +
-+impl Action {
-+    const fn code(self) -> u8 {
-+        match self {
-+            Self::Disable => ProofSwitchVote::ACTION_DISABLE,
-+            Self::Enable => ProofSwitchVote::ACTION_ENABLE,
++/// A hand-off of a transaction to the BFT worker.
++pub struct HandOff<N: Network> {
++    hand_offs: HandOffs<N>,
++    transaction_id: N::TransactionID,
++}
++
++impl<N: Network> Drop for HandOff<N> {
++    fn drop(&mut self) {
++        let mut hand_offs = self.hand_offs.0.lock();
++        if let Some(count) = hand_offs.get_mut(&self.transaction_id) {
++            *count -= 1;
++            if *count == 0 {
++                hand_offs.remove(&self.transaction_id);
++            }
 +        }
 +    }
 +}
-+
-+#[derive(Debug, Subcommand)]
-+enum ProofSwitchCommand {
-+    /// Print the switch and the vote nonce of every proof system, and the committee's quorum threshold.
-+    Status {
-+        #[clap(flatten)]
-+        endpoint: EndpointArgs,
-+    },
-+    /// Print the payload validators sign for a vote on the current nonce of a proof system, and the
-+    /// command to sign it.
-+    Payload {
-+        /// The name of the proof system to vote on. `status` lists the names.
-+        #[clap(long, default_value = ProofSystem::Varuna.name(), value_parser = parse_proof_system)]
-+        system: ProofSystem,
-+        /// The action to vote on.
-+        #[clap(long, value_enum)]
-+        action: Action,
-+        /// The number of blocks, from the latest block, for which the signatures stay valid. At least 100.
-+        #[clap(long, default_value_t = DEFAULT_EXPIRES_IN)]
-+        expires_in: u32,
-+        #[clap(flatten)]
-+        endpoint: EndpointArgs,
-+    },
-+    /// Check collected signatures against the latest committee, and sum their stake. Sends nothing.
-+    #[command(mut_arg("payload", |arg| arg.help(PAYLOAD_HELP)))]
-+    Tally {
-+        #[clap(flatten)]
-+        votes
 ```
 
-**File**: `cli/src/commands/developer/transfer_public.rs` (modified, +84/-31)
+**File**: `node/consensus/src/lib.rs` (modified, +131/-35)
 ```diff
-@@ -26,7 +26,17 @@ use crate::{
- use snarkvm::{
-     circuit::{Aleo, AleoTestnetV0, AleoV0},
-     console::network::{MainnetV0, Network, TestnetV0},
--    ledger::block::{Block, SignedCall, SignedExecution, SignedExecutionBody, SignedFunction, Transaction},
-+    ledger::block::{
-+        Block,
-+        BuiltinAction,
-+        BuiltinBody,
-+        SignedBuiltin,
-+        SignedCall,
-+        SignedExecution,
-+        SignedExecutionBody,
-+        SignedFunction,
-+        Transaction,
-+    },
-     prelude::{Address, Identifier, Literal, Plaintext, PrivateKey, Process, ProgramID, U64},
-     synthesizer::program::StackTrait,
+@@ -15,9 +15,11 @@
+ 
+ #![forbid(unsafe_code)]
+ 
++mod hand_offs;
+ mod pending_payers;
+ mod seen_transactions;
+ mod transactions_queue;
++use hand_offs::HandOffs;
+ use pending_payers::PendingPayers;
+ use seen_transactions::SeenTransactions;
+ use transactions_queue::{HeldVote, OnVerified, QueueInsertion, Queued, TransactionCopy, TransactionsQueue};
+@@ -266,6 +268,8 @@ pub struct Consensus<N: Network> {
+     /// The payers with a pending transaction whose fee a signature authorizes: it is in the memory pool or the BFT,
+     /// and no block has settled it. When both are locked, the transactions queue is locked first.
+     pending_payers: Arc<Mutex<PendingPayers<N>>>,
++    /// The transactions on their way to the BFT worker, until consensus has handled the worker's answer.
++    hand_offs: HandOffs<N>,
+     /// Bounds the fee checks that run at once.
+     fee_check_slots: Arc<Semaphore>,
+     /// Bounds the transactions that wait for a fee check or run one.
+@@ -339,6 +343,7 @@ impl<N: Network> Consensus<N> {
+             seen_transactions: Arc::new(Mutex::new(SeenTransactions::new(NonZeroUsize::new(1 << 16).unwrap()))),
+             awaiting_state_root: Default::default(),
+             pending_payers: Default::default(),
++            hand_offs: Default::default(),
+             fee_check_slots: Arc::new(Semaphore::new(MAX_PARALLEL_FEE_CHECKS)),
+             pending_fee_checks: Arc::new(Semaphore::new(MAX_PENDING_FEE_CHECKS)),
+             vote_tally_slots: Arc::new(Semaphore::new(MAX_PARALLEL_VOTE_TALLIES)),
+@@ -825,7 +830,7 @@ impl<N: Network> Consensus<N> {
+                     #[cfg(feature = "metrics")]
+                     metrics::record_mempool_transaction(kind, "awaiting_state_root");
+                     let tallied_on = vote.exempt.map(|(_, tallied_on)| tallied_on);
+-                    self.await_state_root(Queued { transaction, checksum, on_verified }, size, tallied_on);
++                    self.await_state_root(Queued::new(transaction, checksum, on_verified), size, tallied_on);
+                     return Ok(None);
+                 }
+                 if vote.is_fee_checked {
+@@ -879,7 +884,7 @@ impl<N: Network> Consensus<N> {
+             {
+                 Err(pending)
+             } else {
+-                let queued = Queued { transaction, checksum, on_verified };
++                let queued = Queued::new(transaction, checksum, on_verified);
+                 let held = match vote.exempt {
+                     Some((message, tallied_on)) => {
+                         tx_queue.try_insert_vote(message, HeldVote { transaction_id, queued, tallied_on })
+@@ -888,7 +893,7 @@ impl<N: Network> Consensus<N> {
+                 };
+                 let insertion = match held {
+                     Ok(insertion) => Ok(insertion),
+-                    Err(Queued { transaction, checksum, on_verified }) => {
++                    Err(Queued { transaction, checksum, on_verified, .. }) => {
+                         tx_queue.insert(transaction_id, transaction, checksum, priority_fee, on_verified)
+                     }
+                 };
+@@ -976,16 +981,15 @@ impl<N: Network> Consensus<N> {
+         Ok(Some(pending))
+     }
+ 
+-    /// Releases the payers of the transactions that the primary discarded from its ready queue. A transaction that is
+-    /// also in the memory pool keeps its payer.
+-    ///
+-    /// This runs only between two hand-offs to the primary, so no transaction is on its way there.
++    /// Releases the payers of the transactions that the primary discarded from its ready queue. A transaction that was
++    /// sent again keeps its payer while it is in the memory pool or the BFT. While it is on its way to the BFT worker,
++    /// its report waits for a later call.
+     fn release_discarded_payers(&self) {
+-        let discarded = self.bft.primary().take_discarded_transactions();
+-        if discarded.is_empty() {
+-            return;
+-        }
++        // The queue stays locked, so that no transaction moves from it to the worker, or into it, in between.
+         let queue = self.transactions_queue.read();
++        let discarded = self.bft.primary().take_discarded_transactions(|transmission_id| {
++            transmission_id.transaction().is_some_and(|transaction_id| self.hand_offs.contains(&transaction_id))
++        });
+         let mut pending_payers = self.pending_payers.lock();
+         for transmission_id in &discarded {
+             if transmission_id.transaction().is_some_and(|transaction_id| !queue.contains(&transaction_id)) {
+@@ -994,6 +998,14 @@ impl<N: Network> Consensus<N> {
+         }
+     }
+ 
++    /// Starts the hand-off of each given transaction. The caller holds the lock on the queue (see
++    /// [`Self::release_discarded_payers`]).
++    fn start_hand_offs<'a>(&self, transactions: impl IntoIterator<Item = &'a mut Queued<N>>) {
++        for queued in transactions {
++            queued.hand_off = Some(self.hand_offs.start(queued.transaction.id()));
++        }
++    }
++
+     /// Releases t
+```
+
+**File**: `node/consensus/src/transactions_queue.rs` (modified, +14/-8)
+```diff
+@@ -28,7 +28,7 @@ use snarkvm::{
+     synthesizer::process::aleo_protocol_controls::{ProtocolVote, ProtocolVoteMessage},
  };
-@@ -41,9 +51,10 @@ use zeroize::Zeroize;
  
- /// The default number of blocks, from the latest block, before the transaction expires (about 15 minutes).
- const DEFAULT_EXPIRES_IN: u32 = 300;
--/// The smallest `--expires-in`, in blocks: the transaction can enter the block after the latest one
--/// only if it expires later than that block.
--const MIN_EXPIRES_IN: u32 = 2;
-+/// The smallest expiry of a signed transaction, in blocks from the latest block (`--expires-in`, and
-+/// `--transaction-expires-in` of a vote submission): the transaction can enter the block after the latest
-+/// one only if it expires later than that block.
-+pub(super) const MIN_TRANSACTION_EXPIRES_IN: u32 = 2;
- /// The edition of `credits.aleo` that the commands call.
- const CREDITS_EDITION: u16 = 0;
+-use crate::{CAPACITY_FOR_DEPLOYMENTS, CAPACITY_FOR_EXECUTIONS};
++use crate::{CAPACITY_FOR_DEPLOYMENTS, CAPACITY_FOR_EXECUTIONS, hand_offs::HandOff};
  
-@@ -137,7 +148,7 @@ impl Drop for SignedOptions {
- 
- impl SignedOptions {
-     /// Returns the key that signs the transaction. Unlike [`parse_private_key`], this prints no key.
--    fn private_key<N: Network>(&self) -> Result<PrivateKey<N>> {
-+    pub(super) fn private_key<N: Network>(&self) -> Result<PrivateKey<N>> {
-         match self.dev_key {
-             Some(index) => get_development_key(index),
-             None => parse_private_key::<N>(self.private_key.clone(), self.private_key_file.clone(), None),
-@@ -150,26 +161,48 @@ impl SignedOptions {
-     /// The command refuses a call that the network refuses for this signer whatever the ledger state
-     /// is. It does so before it queries the node.
-     pub(super) fn send<N: Network>(&self, call: SignedCall<N>) -> Result<String> {
--        ensure!(self.expires_in >= MIN_EXPIRES_IN, "--expires-in must be at least {MIN_EXPIRES_IN} blocks");
-+        ensure!(
-+            self.expires_in >= MIN_TRANSACTION_EXPIRES_IN,
-+            "--expires-in must be at least {MIN_TRANSACTION_EXPIRES_IN} blocks"
-+        );
-         let endpoint = endpoint_uri::<N>(&self.endpoint)?;
-         let private_key = self.private_key::<N>()?;
--        let signer = Address::try_from(&private_key)?;
-         let operation = format!("{}/{}", call.program_id, call.function_name);
--        ensure_call_is_valid(&call, &signer)?;
-+        ensure_call_is_valid(&call, &Address::try_from(&private_key)?)?;
- 
--        // Read the latest height, the genesis hash and the latest global state root.
-+        // Read the latest height.
-         let height = fetch_height::<N>(&endpoint)?;
-         ensure_signed_executions_accepted(&call, height)?;
-         let expires_at = height.checked_add(self.expires_in).ok_or_else(|| anyhow!("--expires-in is too large"))?;
--        let genesis = fetch_genesis_hash::<N>(&endpoint)?;
--        let state_root = Developer::http_get_json::<N, N::StateRoot>(&endpoint, "stateRoot/latest")?
--            .ok_or_else(|| anyhow!("The node returned 404 for the latest state root"))?;
- 
-         println!("📦 Creating signed execution for '{}'...\n", operation.bold());
--        let debit = debit_of(&call)?;
-+        self.sign_and_send(&endpoint, &private_key, call, expires_at, operation)
+ /// The result of a successful insertion into the transactions queue.
+ #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+@@ -56,6 +56,15 @@ pub struct Queued<N: Network> {
+     pub transaction: Transaction<N>,
+     pub checksum: N::TransmissionChecksum,
+     pub on_verified: OnVerified,
++    /// The hand-off to the BFT worker, once the transaction is taken to be sent.
++    pub hand_off: Option<HandOff<N>>,
++}
++
++impl<N: Network> Queued<N> {
++    /// Returns a transaction that is not on its way to the BFT worker.
++    pub fn new(transaction: Transaction<N>, checksum: N::TransmissionChecksum, on_verified: OnVerified) -> Self {
++        Self { transaction, checksum, on_verified, hand_off: None }
 +    }
-+
-+    /// Builds a signed transaction for `payload` with the minimum base fee, for the genesis
-+    /// hash and the latest global state root of the node at `endpoint`. Checks that the public balance of
-+    /// the signer covers the fee and what the payload takes. Then stores, prints or broadcasts the
-+    /// transaction as `operation`.
-+    pub(super) fn sign_and_send<N: Network>(
-+        &self,
-+        endpoint: &Uri,
-+        private_key: &PrivateKey<N>,
-+        payload: impl Into<Payload<N>>,
-+        expires_at: u32,
-+        operation: String,
-+    ) -> Result<String> {
-+        let payload = payload.into();
-+        let genesis = fetch_genesis_hash::<N>(endpoint)?;
-+        let state_root = Developer::http_get_json::<N, N::StateRoot>(endpoint, "stateRoot/latest")?
-+            .ok_or_else(|| anyhow!("The node returned 404 for the latest state root"))?;
-+        let signer = Address::try_from(private_key)?;
-+        let (kind, debit) = match &payload {
-+            Payload::Call(call) => ("signed execution", debit_of(call)?),
-+            Payload::Builtin(_) => ("built-in transaction", 0),
-+        };
-         let transaction = build_transaction::<N, _>(
--            &private_key,
--            call,
-+            private_key,
-+            payload,
-             self.priority_fee,
-      
-```
-
-**File**: `node/bft/ledger-service/src/admission_policy.rs` (added, +764/-0)
-```diff
-@@ -0,0 +1,764 @@
-+// Copyright (c) 2019-2026 Provable Inc.
-+// This file is part of the snarkOS library.
-+
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at:
-+
-+// http://www.apache.org/licenses/LICENSE-2.0
-+
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+//! Node admission policy for the controls of `aleo_protocol_controls.aleo`: the deployment freeze
-+//! and the proof switch of the `varuna` proof system.
-+//!
-+//! From the block after a freeze passes until its `end`, a node turns every deployment away before it
-+//! checks the fee or the proofs, before it admits the deployment to its mempool, and before it
-+//! forwards it. Consensus rejects (and charges) a frozen deployment that still reaches a block; this
-+//! policy keeps honest deployments from getting that far.
-+//!
-+//! Each proof system has a switch of its own. `varuna` is the only proof system, so every transaction
-+//! that carries a proof rests on it: deployments, executions and fee transactions. From the block after
-+//! a disable of `varuna` passes until an enable passes, a node turns every such transaction away in the
-+//! same way. A signed execution or a built-in transaction carries no proof, and is admitted
-+//! throughout.
-+//!
-+//! Hazard: this policy does not ask which proof system a transaction rests on. With a second
-+//! `ProofSystem`, it must.
-+
-+use snarkvm::{
-+    ledger::{Transaction, narwhal::Data},
-+    prelude::{Identifier, Literal, Network, Plaintext, Result, Value, bail},
-+    synthesizer::process::aleo_protocol_controls::{
-+        FreezeWindow,
-+        NONCE_MAPPING,
-+        ProofSwitchVote,
-+        ProofSystem,
-+        control_key,
-+        is_proof_switch_enforced,
-+        protocol_controls_program_id,
-+    },
-+};
-+
-+use std::{
-+    str::FromStr,
-+    sync::RwLock,
-+    time::{Duration, Instant},
-+};
-+
-+/// How often a failed read of the admission policy is logged as a warning. Others are logged at debug.
-+const FAILURE_WARNING_INTERVAL: Duration = Duration::from_secs(60);
-+
-+/// The error for a deployment that arrives while deployments are frozen.
-+///
-+/// It is a type of its own, so that callers can tell a policy refusal from a failed check, for
-+/// example to answer a REST request with 422 whatever the sync status.
-+#[derive(Clone, Copy, Debug, PartialEq, Eq, thiserror::Error)]
-+#[error(
-+    "Deployments are frozen by validator vote (aleo_protocol_controls.aleo) until block {end}; from that block, create the deployment transaction again and send the new one"
-+)]
-+pub struct DeploymentsFrozen {
-+    /// The first height after the freeze.
-+    pub end: u32,
-+}
-+
-+impl DeploymentsFrozen {
-+    /// Returns `true` if `error`, or an error it wraps, is a [`DeploymentsFrozen`].
-+    pub fn is_in(error: &anyhow::Error) -> bool {
-+        error.chain().any(|cause| cause.is::<Self>())
-+    }
-+}
-+
-+/// The error for a transaction that carries a proof and arrives while proofs are disabled, that is,
-+/// while the `varuna` proof system is disabled.
-+///
-+/// It is a type of its own for the same reason as [`DeploymentsFrozen`]. It names no end height: the
-+/// state lasts until validators vote to enable proofs.
-+#[derive(Clone, Copy, Debug, PartialEq, Eq, thiserror::Error)]
-+#[error(
-+    "Proofs are disabled by validator vote (aleo_protocol_controls.aleo): deployments, executions and fee transactions are refused until validators vote to enable proofs; built-in transactions are accepted"
-+)]
-+pub struct ProofsDisabled;
-+
-+impl ProofsDisabled {
-+    /// Returns `true` if `error`, or an error it wraps, is a [`ProofsDisabled`].
-+    pub fn is_in(error: &anyhow::Error) -> bool {
-+        error.chain().any(|cause| cause.is::<Self>())
-+    }
-+}
-+
-+/// Returns `true` if `error`, or an error it wraps, is a refusal by the admission policy.
-+pub fn is_policy_refusal(error: &anyhow::Error) -> bool {
-+    DeploymentsFrozen::is_in(error) || ProofsDisabled::is_in(error)
-+}
-+
-+/// How the admission policy treats a transaction.
-+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-+pub enum AdmissionClass {
-+    /// A deployment: turned away during a deployment freeze, and while proofs are disabled.
-+    Deployment,
-+    /// An execution or a fee transaction: turned away while proofs are disabled.
-+    Proof,
-+    /// A transaction without a proof (a signed execution or a built-in): never turned away.
-+    Signed,
-+}
-+
-+impl AdmissionClass {
-+    /// Returns the class of a transaction.
-+    pub fn of<N: Network>(transaction: &Transaction<N>) -> Self {
-+        match transaction {
-+            Transaction::Deploy(..) => Self::Deployment,
-+   
+ }
+ 
+ /// A transaction that carries a protocol vote that passed its tally.
+@@ -341,7 +350,7 @@ impl<N: Network> TransactionsQueueInner<N> {
+             let is_same = queued.checksum == checksum;
+             return Ok(if is_same { QueueInsertion::Duplicate } else { QueueInsertion::IdTaken });
+         }
+-        let queued = Queued { transaction, checksum, on_verified };
++        let queued = Queued::new(transaction, checksum, on_verified);
+ 
+         // If the queue is not full, insert in the appropriate queue.
+         if self.len() < self.capacity {
+@@ -1394,7 +1403,7 @@ pub(crate) mod tests {
+             [1, 2].map(|i| Field::<CurrentNetwork>::from_u32(i).into());
+         let held = |transaction: &Transaction<CurrentNetwork>, tallied_on| HeldVote {
+             transaction_id: transaction.id(),
+-            queued: Queued { transaction: transaction.clone(), checksum: checksum(transaction), on_verified: noop() },
++            queued: Queued::new(transaction.clone(), checksum(transaction), noop()),
+             tallied_on,
+         };
+         let messages: [ProtocolVoteMessage; 3] =
+@@ -1455,11 +1464,8 @@ pub(crate) mod tests {
+         let mut queue = TransactionsQueue::<CurrentNetwork>::default();
+         let [tip, next_tip]: [<CurrentNetwork as Network>::BlockHash; 2] =
+             [1, 2].map(|i| Field::<CurrentNetwork>::from_u32(i).into());
+-        let queued = |transaction: &Transaction<CurrentNetwork>| Queued {
+-            transaction: transaction.clone(),
+-            checksum: checksum(transaction),
+-            on_verified: noop(),
+-        };
++        let queued =
++            |transaction: &Transaction<CurrentNetwork>| Queued::new(transaction.clone(), checksum(transaction), noop());
+         let ids = |(first, others): (Vec<Queued<CurrentNetwork>>, Vec<Queued<CurrentNetwork>>)| {
+             [first, others].map(|votes| votes.iter().map(|queued| queued.transaction.id()).collect::<Vec<_>>())
+         };
 ```
 
 ---
 
-### Incident Patch 2: `8a814853` (2026-12-29)
-**Commit Message**: Merge branch 'feat/proof-switch-policy' into feat/freeze-vote-builtin
+### Incident Patch 2: `83f3be25` (2026-12-29)
+**Commit Message**: Merge branch 'staging' into fix/payer-hand-off
 
-snarkVM#4082 is merged. The pin moves from the head of its branch to the
-merge commit on snarkVM `staging` (`1cc0ea236`). The only conflicts were
-the pin lines of `Cargo.toml` and `Cargo.lock`.
+The conflicts are in the memory pool: `staging` adds the checksum to `Queued`,
+and this branch adds the hand-off. `Queued` holds both.
 
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01KWovUdxTsyomCSxrE1fttt
-
-**File**: `Cargo.lock` (modified, +62/-61)
-```diff
-@@ -6281,7 +6281,7 @@ dependencies = [
- [[package]]
- name = "snarkvm"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=bbeff975dd9ffa1e53977429e7cd8e332b50de49#bbeff975dd9ffa1e53977429e7cd8e332b50de49"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=1cc0ea236d6d808806d072b7e4d435626d3bf293#1cc0ea236d6d808806d072b7e4d435626d3bf293"
- dependencies = [
-  "anyhow",
-  "rand 0.10.3",
-@@ -6300,7 +6300,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-algorithms"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=bbeff975dd9ffa1e53977429e7cd8e332b50de49#bbeff975dd9ffa1e53977429e7cd8e332b50de49"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=1cc0ea236d6d808806d072b7e4d435626d3bf293#1cc0ea236d6d808806d072b7e4d435626d3bf293"
- dependencies = [
-  "ahash",
-  "anyhow",
-@@ -6327,7 +6327,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-algorithms-cuda"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=bbeff975dd9ffa1e53977429e7cd8e332b50de49#bbeff975dd9ffa1e53977429e7cd8e332b50de49"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=1cc0ea236d6d808806d072b7e4d435626d3bf293#1cc0ea236d6d808806d072b7e4d435626d3bf293"
- dependencies = [
-  "anyhow",
-  "blst",
-@@ -6341,7 +6341,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=bbeff975dd9ffa1e53977429e7cd8e332b50de49#bbeff975dd9ffa1e53977429e7cd8e332b50de49"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=1cc0ea236d6d808806d072b7e4d435626d3bf293#1cc0ea236d6d808806d072b7e4d435626d3bf293"
- dependencies = [
-  "snarkvm-circuit-account",
-  "snarkvm-circuit-algorithms",
-@@ -6355,7 +6355,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-account"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=bbeff975dd9ffa1e53977429e7cd8e332b50de49#bbeff975dd9ffa1e53977429e7cd8e332b50de49"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=1cc0ea236d6d808806d072b7e4d435626d3bf293#1cc0ea236d6d808806d072b7e4d435626d3bf293"
- dependencies = [
-  "snarkvm-circuit-network",
-  "snarkvm-circuit-types",
-@@ -6365,7 +6365,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-algorithms"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=bbeff975dd9ffa1e53977429e7cd8e332b50de49#bbeff975dd9ffa1e53977429e7cd8e332b50de49"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=1cc0ea236d6d808806d072b7e4d435626d3bf293#1cc0ea236d6d808806d072b7e4d435626d3bf293"
- dependencies = [
-  "snarkvm-circuit-types",
-  "snarkvm-console-algorithms",
-@@ -6375,7 +6375,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-collections"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=bbeff975dd9ffa1e53977429e7cd8e332b50de49#bbeff975dd9ffa1e53977429e7cd8e332b50de49"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=1cc0ea236d6d808806d072b7e4d435626d3bf293#1cc0ea236d6d808806d072b7e4d435626d3bf293"
- dependencies = [
-  "snarkvm-circuit-algorithms",
-  "snarkvm-circuit-types",
-@@ -6385,7 +6385,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-environment"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=bbeff975dd9ffa1e53977429e7cd8e332b50de49#bbeff975dd9ffa1e53977429e7cd8e332b50de49"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=1cc0ea236d6d808806d072b7e4d435626d3bf293#1cc0ea236d6d808806d072b7e4d435626d3bf293"
- dependencies = [
-  "anyhow",
-  "indexmap 2.14.2",
-@@ -6405,12 +6405,12 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-environment-witness"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=bbeff975dd9ffa1e53977429e7cd8e332b50de49#bbeff975dd9ffa1e53977429e7cd8e332b50de49"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=1cc0ea236d6d808806d072b7e4d435626d3bf293#1cc0ea236d6d808806d072b7e4d435626d3bf293"
- 
- [[package]]
- name = "snarkvm-circuit-network"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=bbeff975dd9ffa1e53977429e7cd8e332b50de49#bbeff975dd9ffa1e53977429e7cd8e332b50de49"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=1cc0ea236d6d808806d072b7e4d435626d3bf293#1cc0ea236d6d808806d072b7e4d435626d3bf293"
- dependencies = [
-  "snarkvm-circuit-algorithms",
-  "snarkvm-circuit-collections",
-@@ -6421,7 +6421,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-program"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=bbeff975dd9ffa1e53977429e7cd8e332b50de49#bbeff975dd9ffa1e53977429e7cd8e332b50de49"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=1cc0ea236d6d808806d072b7e4d435626d3bf293#1cc0ea236d6d808
-```
-
-**File**: `Cargo.toml` (modified, +1/-1)
-```diff
-@@ -49,7 +49,7 @@ unexpected_cfgs = { level = "warn", check-cfg = [ 'cfg(locktick)', 'cfg(shuttle)
- [workspace.dependencies.snarkvm]
- #path = "../snarkVM"
- git = "https://github.com/aleo-labs-protocol/snarkVM.git"
--rev = "bbeff975dd9ffa1e53977429e7cd8e332b50de49" #feat/freeze-vote-builtin
-+rev = "1cc0ea236d6d808806d072b7e4d435626d3bf293" #staging
- #version = "=4.12.0"
- default-features = false
- 
-```
-
----
-
-### Incident Patch 3: `c6054549` (2026-12-29)
-**Commit Message**: Merge branch 'staging' into fix/seen-cache-checksum
-
-`staging` holds the deployment freeze vote in the `protocol_vote`
-built-in (#4924) now. The only conflict was one doc comment of
-`await_state_root`. #4924 does not change how the seen cache forgets a
-transaction or how the queue inserts one.
-
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01KWovUdxTsyomCSxrE1fttt
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01UYfmmNKXmzgPaGFTrgJxGg
 
 **File**: `.ci/test_deployment_freeze.sh` (modified, +3/-2)
 ```diff
@@ -3150,12 +2589,12 @@ Claude-Session: https://claude.ai/code/session_01KWovUdxTsyomCSxrE1fttt
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4954** (2026-12-30): Bump snarkVM to aleo-labs-protocol/snarkVM@5fc54e418 (@aleo-labs-merge-bot[bot])
+- **PR #4953** (2026-12-29): Keep the payer of a transaction that is sent again while the worker checks it (@cbeck88)
 - **PR #4952** (2026-12-29): Wait for the static-query transfer before the deployment in the devnet test (@cbeck88)
+- **PR #4943** (2026-12-29): Look up the root of a transaction among record commitments roots from ConsensusVersion::V25 (@snarkworld)
 - **PR #4939** (2026-12-28): build(deps): bump the github-actions group with 3 updates (@dependabot[bot])
 - **PR #4937** (2026-12-29): Key the seen cache on the transaction ID and the checksum (@cbeck88)
-- **PR #4936** (2026-12-24): Bump snarkVM to aleo-labs-protocol/snarkVM@63d2d4ccf (@aleo-labs-merge-bot[bot])
-- **PR #4935** (closed): Exercise paired devnet transfers, validator handoff and ledger replay (@snarkworld)
-- **PR #4934** (closed): Configure a validator signing key separately from its transport account (@snarkworld)
 
 ---
 
@@ -3175,49 +2614,57 @@ Claude-Session: https://claude.ai/code/session_01KWovUdxTsyomCSxrE1fttt
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge branch 'staging' into fix/seen-cache-checksum
+## X. Empirical Invariant Guard in primary.rs
 
 **RULE**:
-When implementing operations in `.ci/test_devnet.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `node/bft/src/primary.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2e69b40d`: Merge branch 'staging' into fix/seen-cache-checksum. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8e8e804b`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.ci/test_devnet.sh`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `node/bft/src/primary.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-static_query_tx=$(jq --raw-output '.' "$broadcast_body")
-# A node admits one pending transaction with a signed fee for each payer, and answers 429 to the next one.
-# The deployment below pays from the same key, so wait until the transfer is in a block. The endpoint also
-# answers 200 for a rejected transaction, so check the status.
-static_query_tx_status=""
-for ((attempt = 0; attempt < 60; attempt++)); do
-  static_query_tx_confirmed=$(curl -s "http://$localhost:3030/v2/$network_name/transaction/confirmed/$static_query_tx")
-  static_query_tx_status=$(jq --raw-output '.status // empty' <<< "$static_query_tx_confirmed" 2>/dev/null || true)
-  if [[ -n "$static_query_tx_status" ]]; then
-    break
-  fi
-  sleep 0.5
-done
-if [[ "$static_query_tx_status" != "accepted" ]]; then
-  log "❌ Test failed! Static-query transfer_public '$static_query_tx' was not accepted in 30 seconds (status: '${static_query_tx_status:-not confirmed}')."
-  exit 1
-fi
-log "✅ Static-query transfer_public accepted"
-
+    /// Takes the transactions that the batch proposal discarded from the ready queue, except those for which
+    /// `is_deferred` is `true`: they stay for a later call. Leaves out a transaction that a worker holds again.
+    ///
+    /// Takes nothing while a batch is built, or is inserted into storage: no worker reports the transactions of the
+    /// batch then.
+    pub fn take_discarded_transactions(
+        &self,
+        is_deferred: impl Fn(&TransmissionID<N>) -> bool,
+    ) -> Vec<TransmissionID<N>> {
+        // `propose_batch` holds this lock for writing from before it drains the workers.
+        let Ok(_own_proposal) = self.own_proposal.try_read() else { return Vec::new() };
+        if matches!(*self.proposed_batch.read(), ProposedBatchState::Certified(_)) {
+            return Vec::new();
+        }
+        self.discarded_transactions
+            .lock()
+            .extract_if(.., |id| !is_deferred(id))
+            .filter(|id| !self.workers().iter().any(|worker| worker.contains_transmission(*id)))
+            .collect()
+        // Only the invalid transaction is reported as discarded, once. A deferred report stays.
+        assert!(primary.take_discarded_transactions(|id|
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    /// Takes the transactions that the batch proposal discarded from the ready queue since the last call. A
+    /// transaction that the ledger or the storage already contains is not among them.
+    pub fn take_discarded_transactions(&self) -> Vec<TransmissionID<N>> {
+        std::mem::take(&mut *self.discarded_transactions.lock())
+        // Only the invalid transaction is reported as discarded, once.
+        assert_eq!(primary.take_discarded_transactions(), [invalid_id]);
+        assert!(primary.take_discarded_transactions().is_empty());
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2e69b40d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8e8e804b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

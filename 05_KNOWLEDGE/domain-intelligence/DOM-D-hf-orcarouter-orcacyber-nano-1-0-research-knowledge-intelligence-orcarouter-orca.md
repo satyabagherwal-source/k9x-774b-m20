@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/orcarouter/OrcaCyber-Nano-1.0",
   "source_version": "hf-orcarouter-orcacyber-nano-1.0",
   "license": "Open-Source",
-  "timestamp": "2026-12-22T04:21:15.520Z",
+  "timestamp": "2026-12-30T07:10:12.466Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-orcarouter-orcacyber-nano-1-0",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [orcarouter/OrcaCyber-Nano-1.0](https://huggingface.co/orcarouter/OrcaCyber-Nano-1.0) (Revision: `hf-orcarou`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-22T04:21:15.520Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-30T07:10:12.466Z`  
 > **Learning ID**: `learn-huggingface-orcarouter-orcacyber-nano-1-0`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-orcarouter-orcacyber-nano-1.0-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/orcarouter/OrcaCyber-Nano-1.0](https://huggingface.co/orcarouter/OrcaCyber-Nano-1.0))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T04:21:14.094Z  
+> **Harvest Timestamp**: 2026-12-30T07:10:10.734Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 12897 downloads | 417 likes
+- **Stars / Engagement**: 11317 downloads | 417 likes
 
 ---
 

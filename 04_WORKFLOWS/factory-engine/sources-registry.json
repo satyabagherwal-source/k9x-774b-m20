@@ -87,8 +87,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-30T06:55:28.069Z",
-    "lastVerified": "2026-12-30T06:55:28.069Z",
+    "lastChecked": "2026-12-30T07:10:29.205Z",
+    "lastVerified": "2026-12-30T07:10:29.205Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -249,9 +249,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-30T06:10:57.724Z",
+    "lastChecked": "2026-12-30T07:10:23.409Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-30T06:10:57.724Z"
+    "lastVerified": "2026-12-30T07:10:23.409Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1026,14 +1026,14 @@
     "officialUrl": "https://github.com/ProvableHQ/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-29T23:32:05.270Z",
-    "lastVerified": "2026-12-29T23:32:05.270Z",
+    "lastChecked": "2026-12-30T07:10:23.039Z",
+    "lastVerified": "2026-12-30T07:10:23.039Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "e29592d2f57edb6b82ce732fc423d65bfaa5690e5a39028d83445c9ca541fa45",
+    "contentHash": "5470c9ec451878f77f56b0dfe5b0a9eeba2f0571f863c389454505644b6c8cca",
     "promotedRulesCount": 1,
-    "recentFixesCount": 7,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4560,9 +4560,9 @@
   "amrdeveloper-gql": {
     "name": "GQL",
     "officialUrl": "https://github.com/AmrDeveloper/GQL",
-    "lastChecked": "2026-12-28T21:16:23.652Z",
+    "lastChecked": "2026-12-30T07:10:20.932Z",
     "revisionIdentifier": "3a76cfee",
-    "lastVerified": "2026-12-28T21:16:23.652Z"
+    "lastVerified": "2026-12-30T07:10:20.932Z"
   },
   "grpc-grpc-rust": {
     "name": "grpc/grpc-rust",
@@ -6026,9 +6026,9 @@
   "camptocamp-terraboard": {
     "name": "terraboard",
     "officialUrl": "https://github.com/camptocamp/terraboard",
-    "lastChecked": "2026-12-29T00:38:42.180Z",
+    "lastChecked": "2026-12-30T07:10:15.678Z",
     "revisionIdentifier": "6f6b6b60",
-    "lastVerified": "2026-12-29T00:38:42.180Z"
+    "lastVerified": "2026-12-30T07:10:15.678Z"
   },
   "lindb-lindb": {
     "name": "lindb",
@@ -8738,9 +8738,9 @@
   "el4cteo-fast-anything": {
     "name": "fast-anything",
     "officialUrl": "https://github.com/EL4CTEO/fast-anything",
-    "lastChecked": "2026-12-28T07:00:55.923Z",
+    "lastChecked": "2026-12-30T07:10:08.221Z",
     "revisionIdentifier": "36630542",
-    "lastVerified": "2026-12-28T07:00:55.923Z"
+    "lastVerified": "2026-12-30T07:10:08.221Z"
   },
   "hf-tencent-hy-memory-30b-a3b": {
     "name": "tencent/Hy-Memory-30B-A3B",
@@ -12337,6 +12337,40 @@
     "contentHash": "64774570843bad4e7e23efd92056447c99f8efe6b7df7e7262be2135613b4f70",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-orcarouter-orcacyber-nano-1.0": {
+    "name": "orcarouter/OrcaCyber-Nano-1.0",
+    "officialUrl": "https://huggingface.co/orcarouter/OrcaCyber-Nano-1.0",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-30T07:10:10.734Z",
+    "lastVerified": "2026-12-30T07:10:10.734Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-orcarouter-orcacyber-nano-1-0",
+    "contentHash": "7b2e1cdb9c3c1be127e90d86ad69dcb20c0d9431887124bc1435e89fbaca847a",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "geoportapp-geoport": {
+    "name": "GeoPortApp/geoport-desktop",
+    "officialUrl": "https://github.com/GeoPortApp/GeoPort",
+    "sourceType": "github",
+    "technology": "HTML",
+    "lastChecked": "2026-12-30T07:10:18.631Z",
+    "lastVerified": "2026-12-30T07:10:18.631Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-geoportapp-geoport-desktop",
+    "contentHash": "38e44735ff219945886f32372184a8bb16771bab103d15a7b1b2352185f8e9b0",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

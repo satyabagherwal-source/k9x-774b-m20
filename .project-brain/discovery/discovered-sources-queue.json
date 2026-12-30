@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-30T06:55:33.141Z",
+  "updated_at": "2026-12-30T07:10:36.910Z",
   "stats": {
-    "total_discovered": 24544,
-    "approved_pending_harvest": 23352,
+    "total_discovered": 24555,
+    "approved_pending_harvest": 23363,
     "harvested_count": 0,
     "rejected_count": 1192,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 23313,
+      "COMMUNITY_AND_EXPERT": 23324,
       "OFFICIAL_DOCUMENTATION": 709,
       "STANDARDS_AND_SPECIFICATIONS": 280,
       "ENGINEERING_BLOGS": 16,
@@ -531659,6 +531659,248 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oshai-kotlin-logging-learnings.md",
         "fileName": "oshai-kotlin-logging-learnings.md"
+      }
+    },
+    "SRC-FEE6474966E3": {
+      "id": "SRC-FEE6474966E3",
+      "url": "https://github.com/user-attachments/assets/6f5fe269-3234-456f-b578-f26ac6f3b316",
+      "title": "https://github.com/user-attachments/assets/6f5fe269-3234-456f-b578-f26ac6f3b316",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T07:10:30.913Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/geoportapp-geoport-learnings.md",
+        "fileName": "geoportapp-geoport-learnings.md"
+      }
+    },
+    "SRC-0DE92DC86FBD": {
+      "id": "SRC-0DE92DC86FBD",
+      "url": "https://github.com/user-attachments/assets/74fb7074-6074-4dc9-9f1f-9fdcfc50edff",
+      "title": "https://github.com/user-attachments/assets/74fb7074-6074-4dc9-9f1f-9fdcfc50edff",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T07:10:31.154Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/geoportapp-geoport-learnings.md",
+        "fileName": "geoportapp-geoport-learnings.md"
+      }
+    },
+    "SRC-C7DCFE2AD39E": {
+      "id": "SRC-C7DCFE2AD39E",
+      "url": "https://img.shields.io/badge/Website-geoport.me-38bdf8?style=for-the-badge",
+      "title": "https://img.shields.io/badge/Website-geoport.me-38bdf8?style=for-the-badge",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T07:10:31.453Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/geoportapp-geoport-learnings.md",
+        "fileName": "geoportapp-geoport-learnings.md"
+      }
+    },
+    "SRC-A30F6EE8CEF9": {
+      "id": "SRC-A30F6EE8CEF9",
+      "url": "https://img.shields.io/badge/Download_Desktop-v6.0.6-38bdf8?style=for-the-badge",
+      "title": "https://img.shields.io/badge/Download_Desktop-v6.0.6-38bdf8?style=for-the-badge",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T07:10:31.917Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/geoportapp-geoport-learnings.md",
+        "fileName": "geoportapp-geoport-learnings.md"
+      }
+    },
+    "SRC-7040FAB438F9": {
+      "id": "SRC-7040FAB438F9",
+      "url": "https://img.shields.io/badge/Download_Desktop-v6.0.7-38bdf8?style=for-the-badge",
+      "title": "https://img.shields.io/badge/Download_Desktop-v6.0.7-38bdf8?style=for-the-badge",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T07:10:32.282Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/geoportapp-geoport-learnings.md",
+        "fileName": "geoportapp-geoport-learnings.md"
+      }
+    },
+    "SRC-F3666E9B97DE": {
+      "id": "SRC-F3666E9B97DE",
+      "url": "https://img.shields.io/badge/GeoPort_for_iOS-v6.0.1-2dd4bf?style=for-the-badge",
+      "title": "https://img.shields.io/badge/GeoPort_for_iOS-v6.0.1-2dd4bf?style=for-the-badge",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T07:10:32.532Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/geoportapp-geoport-learnings.md",
+        "fileName": "geoportapp-geoport-learnings.md"
+      }
+    },
+    "SRC-0EBCE89F4098": {
+      "id": "SRC-0EBCE89F4098",
+      "url": "https://img.shields.io/badge/Virtual_GPS-PRO_%E2%80%A2_Experimental-a855f7?style=for-the-badge",
+      "title": "https://img.shields.io/badge/Virtual_GPS-PRO_%E2%80%A2_Experimental-a855f7?style=for-the-badge",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T07:10:32.893Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/geoportapp-geoport-learnings.md",
+        "fileName": "geoportapp-geoport-learnings.md"
+      }
+    },
+    "SRC-7A59D7DC0362": {
+      "id": "SRC-7A59D7DC0362",
+      "url": "https://img.shields.io/badge/Catalog-112+_Hotspots-10b981?style=for-the-badge",
+      "title": "https://img.shields.io/badge/Catalog-112+_Hotspots-10b981?style=for-the-badge",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T07:10:33.262Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/geoportapp-geoport-learnings.md",
+        "fileName": "geoportapp-geoport-learnings.md"
+      }
+    },
+    "SRC-61A518557574": {
+      "id": "SRC-61A518557574",
+      "url": "https://img.shields.io/badge/Discord-Join_Community-818cf8?style=for-the-badge",
+      "title": "https://img.shields.io/badge/Discord-Join_Community-818cf8?style=for-the-badge",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T07:10:33.629Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/geoportapp-geoport-learnings.md",
+        "fileName": "geoportapp-geoport-learnings.md"
+      }
+    },
+    "SRC-E9947789E3DA": {
+      "id": "SRC-E9947789E3DA",
+      "url": "https://img.shields.io/badge/Download_Desktop-v6.0.5-38bdf8?style=for-the-badge",
+      "title": "https://img.shields.io/badge/Download_Desktop-v6.0.5-38bdf8?style=for-the-badge",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T07:10:33.990Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/geoportapp-geoport-learnings.md",
+        "fileName": "geoportapp-geoport-learnings.md"
+      }
+    },
+    "SRC-47B79CEE3FEE": {
+      "id": "SRC-47B79CEE3FEE",
+      "url": "https://claude.ai/code/session_01UYfmmNKXmzgPaGFTrgJxGg",
+      "title": "https://claude.ai/code/session_01UYfmmNKXmzgPaGFTrgJxGg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T07:10:36.910Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+        "fileName": "provablehq-snarkos-learnings.md"
       }
     }
   }

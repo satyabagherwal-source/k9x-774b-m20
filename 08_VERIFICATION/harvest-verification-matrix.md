@@ -22780,3 +22780,6 @@
 | `CYCLE-20261230-60FQ` | `2026-12-30T06:55:14.870Z` | `nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-labs-dory1.0-4b-bf16-learnings.md` | Yes (`e380355c...`) |
 | `CYCLE-20261230-65ML` | `2026-12-30T06:55:21.597Z` | `apache/maka` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16573` | Yes (`3e36e06f...`) |
 | `CYCLE-20261230-673M` | `2026-12-30T06:55:23.506Z` | `oshai/kotlin-logging` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16574` | Yes (`64774570...`) |
+| `CYCLE-20261230-P8NG` | `2026-12-30T07:10:11.980Z` | `orcarouter/OrcaCyber-Nano-1.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-orcacyber-nano-1.0-learnings.md` | Yes (`7b2e1cdb...`) |
+| `CYCLE-20261230-PENW` | `2026-12-30T07:10:19.772Z` | `GeoPortApp/geoport-desktop` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/geoportapp-geoport-learnings.md` | Yes (`38e44735...`) |
+| `CYCLE-20261230-PIH6` | `2026-12-30T07:10:24.714Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11814` | Yes (`5470c9ec...`) |
