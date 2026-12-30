@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "59c24bd6",
+    "sourceVersion": "8cfa47ad",
     "license": "Apache-2.0",
-    "contentHash": "3f39f2d8e85af492ff5d15367f20059552b9bb4a91f405f16dc16bfed2d25795",
-    "lastHarvestedAt": "2026-12-30T20:48:50.571Z",
+    "contentHash": "a97df7857fd867ee3f585ecb4155eec18fd3c8161dcb5af81c56f306e95f43ee",
+    "lastHarvestedAt": "2026-12-30T21:55:39.658Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -2403,10 +2403,10 @@
     "repository": "kubeedge/kubeedge",
     "platform": "github",
     "sourceUrl": "https://github.com/kubeedge/kubeedge",
-    "sourceVersion": "116fd32b",
+    "sourceVersion": "622eb80a",
     "license": "Apache-2.0",
-    "contentHash": "b190a77c6dace23bace5f2c8e14b085a56a9e8684760c2c357d69615a5281b33",
-    "lastHarvestedAt": "2026-11-28T20:36:56.268Z",
+    "contentHash": "ca54f598b0ac7902f1e9f249c620954fda2ecbc18df8d85e6dcfd2717145a27d",
+    "lastHarvestedAt": "2026-12-30T21:55:30.216Z",
     "learningId": "learn-github-kubeedge-kubeedge"
   },
   "giancarloerra-socraticode": {
@@ -11705,8 +11705,8 @@
     "sourceUrl": "https://huggingface.co/burner22/numbat",
     "sourceVersion": "hf-burner22-numbat",
     "license": "Open-Source",
-    "contentHash": "d0dc1e65acfa4d16d7799d6dd1366a3e1f9082ebe963079a41dfd98756fca94a",
-    "lastHarvestedAt": "2026-12-22T17:50:39.794Z",
+    "contentHash": "49651d7184fcaf6b8e3635174c5642931848aeccb5fceb9feb5888235e1384c0",
+    "lastHarvestedAt": "2026-12-30T22:00:12.849Z",
     "learningId": "learn-huggingface-burner22-numbat"
   },
   "hf-fusioncow-sulphur-3": {

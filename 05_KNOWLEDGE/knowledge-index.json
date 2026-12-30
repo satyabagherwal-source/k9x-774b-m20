@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-30T21:36:36.838Z",
+  "last_updated": "2026-12-30T22:00:25.395Z",
   "total_verified_learnings": 9454,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43062,
+  "total_items": 43074,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -240323,8 +240323,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "12f02fbb",
-      "content_hash": "33ef1e6f1a437893f60ce20138ac536b7c9ebd69c745696cdbf3919bde26e9b8",
+      "source_version": "8cfa47ad",
+      "content_hash": "a97df7857fd867ee3f585ecb4155eec18fd3c8161dcb5af81c56f306e95f43ee",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -241572,6 +241572,11 @@
           "number": 16671,
           "title": "Draft NUC 292 Growing Lists and Texts",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16690,
+          "title": "Add ARC dataset for puzzle 3ac3eb23",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241579,7 +241584,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T19:41:37.366Z",
+      "verified_at": "2026-12-30T21:55:39.083Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241633,10 +241638,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "59c24bd6",
-      "content_hash": "106a4b28bd0d0f1bee61cec6cd26090b4be101c867a9ae1c6a53852f46f57ecb",
+      "source_version": "8cfa47ad",
+      "content_hash": "05d03c8270c4fd732836696717026e7c9f26a87797a0c38b965eab94a30ac4c7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T20:48:52.253Z"
+      "persisted_at": "2026-12-30T21:55:41.278Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -243377,9 +243382,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "82f0a48fd66b0c615eaca409df89561f7c2947db0bf75413a05de3fbfc4ec040",
+      "content_hash": "c574050e85dd19442b1690d3114dc78f8e70279bd39d83963a3b6fe467cf1d1e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T19:41:47.747Z"
+      "persisted_at": "2026-12-30T22:00:25.395Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -243969,10 +243974,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "59c24bd6",
-      "content_hash": "c21ca8fa20fda17a0948e53e589f22d4c4f8ff1bd255c33cc8eab7c2dcab0f69",
+      "source_version": "8cfa47ad",
+      "content_hash": "81b9f3c089ff789f51b101406579844be04f3b73ade24410e79e25415a463d30",
       "domain_letter": "H",
-      "persisted_at": "2026-12-30T20:48:51.478Z"
+      "persisted_at": "2026-12-30T21:55:40.475Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -243994,9 +243999,9 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "d18f31dbcb373462eff03d643d2dd259bec02446818d2e5b6584193c5eeb230f",
+      "content_hash": "4b8750749031c6af0bcc07d252059b523f969a7e042fb80e16e20dd569b97a45",
       "domain_letter": "H",
-      "persisted_at": "2026-12-30T19:41:47.135Z"
+      "persisted_at": "2026-12-30T22:00:24.562Z"
     },
     "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
@@ -265259,7 +265264,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/burner22/numbat",
       "source_version": "hf-burner22-numbat",
-      "content_hash": "d0dc1e65acfa4d16d7799d6dd1366a3e1f9082ebe963079a41dfd98756fca94a",
+      "content_hash": "49651d7184fcaf6b8e3635174c5642931848aeccb5fceb9feb5888235e1384c0",
       "dossier_path": "07_PROJECT_LEARNING/hf-burner22-numbat-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-burner22-numbat-learnings.md",
       "promoted_rules": [
@@ -265277,6 +265282,21 @@
           "number": 15482,
           "title": "Decoupled Rotary Key-Value Latent Compression Contract",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16691,
+          "title": "Two-Tiered FP32 Pinning Invariant for Hybrid Recurrent & Sparse MoE Architectures",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16692,
+          "title": "Group-Constrained Top-K Sigmoid MoE Routing Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16693,
+          "title": "Asymmetric Hybrid Recurrent-Attention Sharded Checkpoint Slot Allocation",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -265284,7 +265304,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T17:50:39.301Z",
+      "verified_at": "2026-12-30T22:00:12.342Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -289032,8 +289052,8 @@
       "slug": "kubeedge-kubeedge",
       "platform": "github",
       "source_url": "https://github.com/kubeedge/kubeedge",
-      "source_version": "116fd32b",
-      "content_hash": "b190a77c6dace23bace5f2c8e14b085a56a9e8684760c2c357d69615a5281b33",
+      "source_version": "622eb80a",
+      "content_hash": "ca54f598b0ac7902f1e9f249c620954fda2ecbc18df8d85e6dcfd2717145a27d",
       "dossier_path": "07_PROJECT_LEARNING/kubeedge-kubeedge-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kubeedge-kubeedge-learnings.md",
       "promoted_rules": [
@@ -289076,6 +289096,11 @@
           "number": 11144,
           "title": "Empirical Invariant Guard in eventbus.go",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16689,
+          "title": "Empirical Invariant Guard in nodeselectoroverrider.go",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -289083,7 +289108,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T20:36:55.995Z",
+      "verified_at": "2026-12-30T21:55:29.606Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -289125,10 +289150,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kubeedge-kubeedge-architecture-intelligence-kubeedge-kubeedge-core-invariants.md",
       "title": "Architecture Intelligence: kubeedge/kubeedge Core Invariants",
       "repository": "kubeedge/kubeedge",
-      "source_version": "e13e8b4d",
-      "content_hash": "cc3a0a1a0d7972caa5eb3afd9fe13f176a95f5ab2c5bc61d723a457cc457a614",
+      "source_version": "622eb80a",
+      "content_hash": "68d7cabe12b424a05fdaf30101807551af9f3ca7fba265678bac5be4146ee476",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T04:45:29.237Z"
+      "persisted_at": "2026-12-30T21:55:31.095Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kubeedge-kubeedge": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kubeedge-kubeedge",
@@ -289137,10 +289162,10 @@
       "relative_path": "08_VERIFICATION/kubeedge-kubeedge-verification-protocol-empirical-defect-shield-for-kubeedge-kub.md",
       "title": "Verification Protocol: Empirical Defect Shield for kubeedge/kubeedge",
       "repository": "kubeedge/kubeedge",
-      "source_version": "116fd32b",
-      "content_hash": "17cd9bb85fca4f2e76a034f6b6ea6c6985172d0d6f3f4c8421d7f8a906908eb0",
+      "source_version": "622eb80a",
+      "content_hash": "3a85e4d3fdaaee31812651390b8138e3d194158d3cbfd93ec6fbf4429945cbc9",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T20:36:56.922Z"
+      "persisted_at": "2026-12-30T21:55:31.507Z"
     },
     "rule-8817": {
       "learning_id": "rule-8817",
@@ -289262,9 +289287,9 @@
       "title": "Architecture Intelligence: kubeedge-kubeedge-learnings Core Invariants",
       "repository": "kubeedge-kubeedge-learnings",
       "source_version": "HEAD",
-      "content_hash": "1c2ca3bc2cd3e053c42ec407314c3c6a6b4d4c7a864f47564b2e4161aee06039",
+      "content_hash": "764853f22021922966a16e0ac151a8986ccc18ab5bd2a021d618529ecc72f66b",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T04:45:33.372Z"
+      "persisted_at": "2026-12-30T22:00:21.489Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kubeedge-kubeedge-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kubeedge-kubeedge-learnings",
@@ -289274,9 +289299,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kubeedge-kubeedge-learnings",
       "repository": "kubeedge-kubeedge-learnings",
       "source_version": "HEAD",
-      "content_hash": "55b52fca484966e5ef895392c296c77344f98a259d2573364f8c5959efaa5706",
+      "content_hash": "22cb1bf6bc5bd6c08ccaa1fcb216d7d1089e84a5fd600f36c4b1eb689d9d7f00",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T04:45:33.586Z"
+      "persisted_at": "2026-12-30T22:00:21.892Z"
     },
     "rule-8819": {
       "learning_id": "rule-8819",
@@ -378531,10 +378556,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "59c24bd6",
-      "content_hash": "50f60f24feb3944e7063d54ebd3a72906a30215c8cefd88f710fdf83128ea9a5",
+      "source_version": "8cfa47ad",
+      "content_hash": "2d815efdb96396fe9883399557922c9e068fedf18df1a4e1bda6b2c03d0511c8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-30T20:48:51.888Z"
+      "persisted_at": "2026-12-30T21:55:40.913Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -549220,9 +549245,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "53e2114e97a69ec0cf3c927f8b8e0f95cdc8dab214844889d198a4863fb88782",
+      "content_hash": "34b25abd2f1acb4dc2a637eeaf1e3a1e7686721bc83501b884989ba12d99073d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-30T19:41:47.465Z"
+      "persisted_at": "2026-12-30T22:00:25.007Z"
     },
     "learn-github-zseven-w-op-studio": {
       "learning_id": "learn-github-zseven-w-op-studio",
@@ -564292,9 +564317,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for burner22/numbat",
       "repository": "burner22/numbat",
       "source_version": "hf-burner22-numbat",
-      "content_hash": "8e695866bfc0a86e966278d83716907659b5bb8d966b40edb98faaf37eb6d6a6",
+      "content_hash": "ee7dce6110cee8b1e6eb7ad62b6a48ab9ac97ff33568430fb316517135d62f4f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T17:50:41.709Z"
+      "persisted_at": "2026-12-30T22:00:14.158Z"
     },
     "candidate_directive-semantic-preserve-runtime-bindings-when-erasing-typescript-declarations": {
       "item_id": "candidate_directive-semantic-preserve-runtime-bindings-when-erasing-typescript-declarations",
@@ -564376,9 +564401,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for hf-burner22-numbat-learnings",
       "repository": "hf-burner22-numbat-learnings",
       "source_version": "HEAD",
-      "content_hash": "856c25ec534a8c57dcf3eef6775117ea97c3f32fcc78dae8153888bd6ab80f58",
+      "content_hash": "2caa50c42cf895a75b6299ba2a07db0cbabd664fc1349aab4224abb193bf3d01",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T17:51:36.352Z"
+      "persisted_at": "2026-12-30T22:00:20.112Z"
     },
     "rule-15483": {
       "learning_id": "rule-15483",
@@ -607757,6 +607782,160 @@
       "content_hash": "55f3b88370701b23729ac9b87544803a42f07d5871276a28be04a06dce7da3d8",
       "domain_letter": "J",
       "persisted_at": "2026-12-30T21:36:35.752Z"
+    },
+    "rule-16689": {
+      "learning_id": "rule-16689",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16689,
+      "title": "Empirical Invariant Guard in nodeselectoroverrider.go",
+      "source_url": "https://github.com/kubeedge/kubeedge",
+      "source_version": "622eb80a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T21:55:29.606Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-nodeselectoroverrider-go": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-nodeselectoroverrider-go",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HZDB-empirical-invariant-guard-in-nodeselectoroverrider-go.md",
+      "title": "Empirical Invariant Guard in nodeselectoroverrider.go",
+      "repository": "kubeedge-kubeedge-learnings",
+      "source_version": "HEAD",
+      "content_hash": "411623034f69a4ae01d3f25df78aa980be82bd25013365da052044f6ebb496d3",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-30T22:00:21.072Z"
+    },
+    "rule-16690": {
+      "learning_id": "rule-16690",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16690,
+      "title": "Add ARC dataset for puzzle 3ac3eb23",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "8cfa47ad",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T21:55:39.083Z"
+    },
+    "candidate_directive-add-arc-dataset-for-puzzle-3ac3eb23": {
+      "item_id": "candidate_directive-add-arc-dataset-for-puzzle-3ac3eb23",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-I1OT-add-arc-dataset-for-puzzle-3ac3eb23.md",
+      "title": "Add ARC dataset for puzzle 3ac3eb23",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6b410d9354eebe5ff11ebccea1ff72bd527f7fdfb584927187295bb0e3a1d966",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T22:00:24.078Z"
+    },
+    "rule-16691": {
+      "learning_id": "rule-16691",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16691,
+      "title": "Two-Tiered FP32 Pinning Invariant for Hybrid Recurrent & Sparse MoE Architectures",
+      "source_url": "https://huggingface.co/burner22/numbat",
+      "source_version": "hf-burner22-numbat",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T22:00:12.342Z"
+    },
+    "rule-16692": {
+      "learning_id": "rule-16692",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16692,
+      "title": "Group-Constrained Top-K Sigmoid MoE Routing Invariant",
+      "source_url": "https://huggingface.co/burner22/numbat",
+      "source_version": "hf-burner22-numbat",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T22:00:12.342Z"
+    },
+    "rule-16693": {
+      "learning_id": "rule-16693",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16693,
+      "title": "Asymmetric Hybrid Recurrent-Attention Sharded Checkpoint Slot Allocation",
+      "source_url": "https://huggingface.co/burner22/numbat",
+      "source_version": "hf-burner22-numbat",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T22:00:12.342Z"
+    },
+    "domain_intelligence-architecture-intelligence-burner22-numbat-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-burner22-numbat-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-burner22-numbat-architecture-intelligence-burner22-numbat-core-invariants.md",
+      "title": "Architecture Intelligence: burner22/numbat Core Invariants",
+      "repository": "burner22/numbat",
+      "source_version": "hf-burner22-numbat",
+      "content_hash": "93955558de8cf480bd8ac39fc27f1f3dc8d0958b6f309d42eba5e53303a2c5bd",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-30T22:00:13.724Z"
+    },
+    "candidate_directive-two-tiered-fp32-pinning-invariant-for-hybrid-recurrent-sparse-moe-architectures": {
+      "item_id": "candidate_directive-two-tiered-fp32-pinning-invariant-for-hybrid-recurrent-sparse-moe-architectures",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HX9H-two-tiered-fp32-pinning-invariant-for-hybrid-recurrent-sparse-moe-architectures.md",
+      "title": "Two-Tiered FP32 Pinning Invariant for Hybrid Recurrent & Sparse MoE Architectures",
+      "repository": "hf-burner22-numbat-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fa0d67ae143d326e675102ba9df2d7b93840fffae9b006ad157672121ef8befa",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-30T22:00:18.343Z"
+    },
+    "candidate_directive-group-constrained-top-k-sigmoid-moe-routing-invariant": {
+      "item_id": "candidate_directive-group-constrained-top-k-sigmoid-moe-routing-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HX9H-group-constrained-top-k-sigmoid-moe-routing-invariant.md",
+      "title": "Group-Constrained Top-K Sigmoid MoE Routing Invariant",
+      "repository": "hf-burner22-numbat-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5a839b69f614e0ea605d873ad6f3d57420bb8db82af40096b169f92fc046e5eb",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-30T22:00:18.778Z"
+    },
+    "candidate_directive-asymmetric-hybrid-recurrent-attention-sharded-checkpoint-slot-allocation": {
+      "item_id": "candidate_directive-asymmetric-hybrid-recurrent-attention-sharded-checkpoint-slot-allocation",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HX9I-asymmetric-hybrid-recurrent-attention-sharded-checkpoint-slot-allocation.md",
+      "title": "Asymmetric Hybrid Recurrent-Attention Sharded Checkpoint Slot Allocation",
+      "repository": "hf-burner22-numbat-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2204af3a4c1e12cf1013b1c7e210099386dc9d19df4f4c59f2e57d2d6707c644",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-30T22:00:19.211Z"
+    },
+    "domain_intelligence-architecture-intelligence-hf-burner22-numbat-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-hf-burner22-numbat-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-burner22-numbat-learnings-architecture-intelligence-hf-burner22-numbat-learni.md",
+      "title": "Architecture Intelligence: hf-burner22-numbat-learnings Core Invariants",
+      "repository": "hf-burner22-numbat-learnings",
+      "source_version": "HEAD",
+      "content_hash": "94faf374aa2e76481570b005fdd50d33dc74cb634af24fd04f3d9efa806501ac",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-30T22:00:19.668Z"
     }
   },
   "ai-builder-brain": {

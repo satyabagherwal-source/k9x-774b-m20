@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261228-S9IC",
-    "timestamp": "2026-12-28T16:57:04.548Z",
-    "repository": "KrisWuli006/k-graph-saas",
-    "learningId": "learn-github-kriswuli006-k-graph-saas",
-    "contentHash": "860f2664ffd289e4fbda0d65f97e10b75a70ad37c306e4c1d60f924948963252",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261228-H56G",
-    "timestamp": "2026-12-28T17:16:25.336Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "5b7971cb8bd750b39122d980e4d4a9de97590ffe1017c0a774ae04029c0fdc7a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261228-VLUP",
-    "timestamp": "2026-12-28T17:55:39.745Z",
-    "repository": "oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF",
-    "learningId": "learn-huggingface-oracomputing-muse-glimmer-1-5-30b-ora-gguf",
-    "contentHash": "34e55a2b1ec222bc360ea5db85b4ec6f71f31a9e015d4c6be83ef95802a2660c",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261228-VXBB",
     "timestamp": "2026-12-28T17:55:54.599Z",
     "repository": "mitmproxy/mitmproxy",
@@ -7492,6 +7447,51 @@
     "contentHash": "fab9c91a438db3271be6330c8202bb0573dd4d704cdf36746a232b0e45c070f4",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-BQXT",
+    "timestamp": "2026-12-30T21:55:30.209Z",
+    "repository": "kubeedge/kubeedge",
+    "learningId": "learn-github-kubeedge-kubeedge",
+    "contentHash": "ca54f598b0ac7902f1e9f249c620954fda2ecbc18df8d85e6dcfd2717145a27d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-BY82",
+    "timestamp": "2026-12-30T21:55:39.650Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "a97df7857fd867ee3f585ecb4155eec18fd3c8161dcb5af81c56f306e95f43ee",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-HT0Q",
+    "timestamp": "2026-12-30T22:00:12.842Z",
+    "repository": "burner22/numbat",
+    "learningId": "learn-huggingface-burner22-numbat",
+    "contentHash": "49651d7184fcaf6b8e3635174c5642931848aeccb5fceb9feb5888235e1384c0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

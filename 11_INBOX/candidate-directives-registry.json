@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T21:36:35.752Z",
+  "last_updated": "2026-12-30T22:00:24.078Z",
   "directives": [
     {
       "id": "CD-001",
@@ -208135,6 +208135,77 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-30",
       "domain_letter": "J"
+    },
+    {
+      "id": "CD-HZDB",
+      "directive_title": "Empirical Invariant Guard in nodeselectoroverrider.go",
+      "source_repo": "kubeedge-kubeedge-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-HZDB-empirical-invariant-guard-in-nodeselectoroverrider-go.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-30",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-I1OT",
+      "directive_title": "Add ARC dataset for puzzle 3ac3eb23",
+      "source_repo": "nucleoidai-nucleoid-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-I1OT-add-arc-dataset-for-puzzle-3ac3eb23.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-30",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-4EAFFB",
+      "directive_title": "Numerical Collapse in Long-Context GDN Recurrent State Accumulation (BUG-NUMBAT-01)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-burner22-numbat",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-4EAFFB-numerical-collapse-in-long-context-gdn-r.md",
+      "staged_date": "2026-12-30"
+    },
+    {
+      "id": "CD-HX9H",
+      "directive_title": "Group-Constrained Top-K Sigmoid MoE Routing Invariant",
+      "source_repo": "hf-burner22-numbat-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-HX9H-group-constrained-top-k-sigmoid-moe-routing-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-30",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-HX9I",
+      "directive_title": "Asymmetric Hybrid Recurrent-Attention Sharded Checkpoint Slot Allocation",
+      "source_repo": "hf-burner22-numbat-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-HX9I-asymmetric-hybrid-recurrent-attention-sharded-checkpoint-slot-allocation.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-30",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-301EE5",
+      "directive_title": "Empirical Invariant Guard in nodeselectoroverrider.go",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "kubeedge-kubeedge",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-301EE5-empirical-invariant-guard-in-nodeselecto.md",
+      "staged_date": "2026-12-30"
+    },
+    {
+      "id": "CD-REV-F16A16",
+      "directive_title": "Add ARC dataset for puzzle 3ac3eb23",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "nucleoidai-nucleoid",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F16A16-add-arc-dataset-for-puzzle-3ac3eb23.md",
+      "staged_date": "2026-12-30"
     }
   ]
 }

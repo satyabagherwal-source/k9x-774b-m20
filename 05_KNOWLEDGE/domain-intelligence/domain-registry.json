@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T21:36:36.348Z",
-  "total_records": 5064,
+  "last_updated": "2026-12-30T22:00:24.562Z",
+  "total_records": 5066,
   "domains": {
     "A": {
       "total": 66,
@@ -2033,7 +2033,7 @@
       ]
     },
     "G": {
-      "total": 740,
+      "total": 742,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2774,7 +2774,9 @@
         "domain_intelligence-architecture-intelligence-qwen-qwen3-14b-core-invariants",
         "domain_intelligence-architecture-intelligence-hf-qwen-qwen3-14b-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-lapce-lapce-core-invariants",
-        "domain_intelligence-architecture-intelligence-lapce-lapce-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-lapce-lapce-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-burner22-numbat-core-invariants",
+        "domain_intelligence-architecture-intelligence-hf-burner22-numbat-learnings-core-invariants"
       ]
     },
     "H": {
@@ -18827,8 +18829,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "c21ca8fa20fda17a0948e53e589f22d4c4f8ff1bd255c33cc8eab7c2dcab0f69",
-      "created_at": "2026-12-30T20:48:51.478Z"
+      "content_hash": "81b9f3c089ff789f51b101406579844be04f3b73ade24410e79e25415a463d30",
+      "created_at": "2026-12-30T21:55:40.475Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18887,8 +18889,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "d18f31dbcb373462eff03d643d2dd259bec02446818d2e5b6584193c5eeb230f",
-      "created_at": "2026-12-30T19:41:47.135Z"
+      "content_hash": "4b8750749031c6af0bcc07d252059b523f969a7e042fb80e16e20dd569b97a45",
+      "created_at": "2026-12-30T22:00:24.562Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -27931,8 +27933,8 @@
       "title": "Architecture Intelligence: kubeedge/kubeedge Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kubeedge-kubeedge-architecture-intelligence-kubeedge-kubeedge-core-invariants.md",
       "repository": "kubeedge/kubeedge",
-      "content_hash": "cc3a0a1a0d7972caa5eb3afd9fe13f176a95f5ab2c5bc61d723a457cc457a614",
-      "created_at": "2026-11-27T04:45:29.237Z"
+      "content_hash": "68d7cabe12b424a05fdaf30101807551af9f3ca7fba265678bac5be4146ee476",
+      "created_at": "2026-12-30T21:55:31.095Z"
     },
     "domain_intelligence-technical-construction-intelligence-aio-libs-aiohttp-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-aio-libs-aiohttp-learnings-core-invariants",
@@ -27958,8 +27960,8 @@
       "title": "Architecture Intelligence: kubeedge-kubeedge-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kubeedge-kubeedge-learnings-architecture-intelligence-kubeedge-kubeedge-learning.md",
       "repository": "kubeedge-kubeedge-learnings",
-      "content_hash": "1c2ca3bc2cd3e053c42ec407314c3c6a6b4d4c7a864f47564b2e4161aee06039",
-      "created_at": "2026-11-27T04:45:33.372Z"
+      "content_hash": "764853f22021922966a16e0ac151a8986ccc18ab5bd2a021d618529ecc72f66b",
+      "created_at": "2026-12-30T22:00:21.489Z"
     },
     "domain_intelligence-technical-construction-intelligence-zeronsh-zeron-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zeronsh-zeron-core-invariants",
@@ -92518,6 +92520,24 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-30T21:36:34.095Z"
+    },
+    "domain_intelligence-architecture-intelligence-burner22-numbat-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-burner22-numbat-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: burner22/numbat Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-burner22-numbat-architecture-intelligence-burner22-numbat-core-invariants.md",
+      "repository": "burner22/numbat",
+      "content_hash": "93955558de8cf480bd8ac39fc27f1f3dc8d0958b6f309d42eba5e53303a2c5bd",
+      "created_at": "2026-12-30T22:00:13.724Z"
+    },
+    "domain_intelligence-architecture-intelligence-hf-burner22-numbat-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-hf-burner22-numbat-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: hf-burner22-numbat-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-burner22-numbat-learnings-architecture-intelligence-hf-burner22-numbat-learni.md",
+      "repository": "hf-burner22-numbat-learnings",
+      "content_hash": "94faf374aa2e76481570b005fdd50d33dc74cb634af24fd04f3d9efa806501ac",
+      "created_at": "2026-12-30T22:00:19.668Z"
     }
   }
 }

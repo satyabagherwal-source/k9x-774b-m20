@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-30T21:35:45.054Z",
+  "last_updated": "2026-12-30T22:00:12.862Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "3f39f2d8e85af492ff5d15367f20059552b9bb4a91f405f16dc16bfed2d25795",
-      "verified_at": "2026-12-30T20:48:50.584Z",
+      "content_hash": "a97df7857fd867ee3f585ecb4155eec18fd3c8161dcb5af81c56f306e95f43ee",
+      "verified_at": "2026-12-30T21:55:39.668Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T20:48:50.584Z"
+      "last_updated": "2026-12-30T21:55:39.668Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -3741,14 +3741,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kubeedge-kubeedge",
-      "content_hash": "b190a77c6dace23bace5f2c8e14b085a56a9e8684760c2c357d69615a5281b33",
-      "verified_at": "2026-11-28T20:36:56.275Z",
+      "content_hash": "ca54f598b0ac7902f1e9f249c620954fda2ecbc18df8d85e6dcfd2717145a27d",
+      "verified_at": "2026-12-30T21:55:30.227Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T20:36:56.275Z"
+      "last_updated": "2026-12-30T21:55:30.227Z"
     },
     "giancarloerra/SocratiCode": {
       "repository": "giancarloerra/SocratiCode",
@@ -17616,14 +17616,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-burner22-numbat",
-      "content_hash": "d0dc1e65acfa4d16d7799d6dd1366a3e1f9082ebe963079a41dfd98756fca94a",
-      "verified_at": "2026-12-22T17:50:39.807Z",
+      "content_hash": "49651d7184fcaf6b8e3635174c5642931848aeccb5fceb9feb5888235e1384c0",
+      "verified_at": "2026-12-30T22:00:12.861Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T17:50:39.807Z"
+      "last_updated": "2026-12-30T22:00:12.861Z"
     },
     "FusionCow/Sulphur-3": {
       "repository": "FusionCow/Sulphur-3",

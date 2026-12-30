@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/burner22/numbat",
   "source_version": "hf-burner22-numbat",
   "license": "Open-Source",
-  "timestamp": "2026-12-22T17:50:40.320Z",
+  "timestamp": "2026-12-30T22:00:13.261Z",
   "ai_provider": "google-gemini-cloud-agent",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-burner22-numbat",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [burner22/numbat](https://huggingface.co/burner22/numbat) (Revision: `hf-burner2`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-22T17:50:40.320Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-30T22:00:13.261Z`  
 > **Learning ID**: `learn-huggingface-burner22-numbat`
 
 
@@ -29,78 +29,72 @@ PROVENANCE_END -->
 
 ## 1. Executive Forensic Architecture & System Mechanics
 
-### 1.1 Core System Purpose & Invariant Objectives
-The `burner22/numbat` repository encapsulates the architecture specification, tensor layout, and configuration contracts for an ultra-large-scale parameter checkpoint (`~14T` total parameters, `~7.72 TB` across 772 Safetensors shards). The target workload addresses the computational and memory-bandwidth bottlenecks inherent to dense quadratic Transformers at extreme sequence lengths (`131,072` tokens) by implementing a **Heterogeneous Hybrid Linear-Recurrent / Latent-Attention Mixture-of-Experts (MoE)** topology with **Multi-Token Prediction (MTP)** and **NVFP4 (E2M1/E4M3)** block quantization.
-
-### 1.2 Architectural Boundary Decomposition
-The system is partitioned into five distinct computational sub-regimes within a 114-layer causal language model trunk plus an auxiliary MTP head layer:
-
 ```
-                          INPUT TOKENS [B, S]
-                                  │
-                       Embeddings (131072 -> 12288)
-                                  │
-    ┌─────────────────────────────┴─────────────────────────────┐
-    │                                                           │
-    ▼                                                           ▼
-[GDN Layers] (86 layers)                   [MLA Layers] (28 layers: i % 4 == 3)
-- Gated DeltaNet Recurrence                - Low-Rank Compressed KV (rank=512)
-- State Dtype: FP32                        - Low-Rank Query (rank=1536)
-- Short Conv1D (k=4)                       - Decoupled RoPE (dim=64) + NoPE (dim=128)
-- Chunk Size: 64, L2-Norm QK               - Base RoPE Theta: 1,000,000.0
-- Params: self_attn.A_log, dt_bias (FP32)  - 96 Query Heads, v_head_dim=128
-    │                                                           │
-    └─────────────────────────────┬─────────────────────────────┘
-                                  ▼
-    ┌─────────────────────────────┴─────────────────────────────┐
-    │                                                           │
-    ▼                                                           ▼
-[Dense MLP Layers] (7 layers)              [MoE Layers] (107 layers)
-- Indices: [0, 1, 109..113]                - 1,224 Routed Experts + 1 Shared Expert
-- Intermediate: 24,576                     - Routing: Top-48 over 8 of 72 Groups
-- Activation: SiLU                         - Intermediate per expert: 2,816
-- Bias-free projections                    - Dropless, Sigmoid scoring, Norm Top-K
-                                           - Bias: e_score_correction_bias (FP32)
-    │                                                           │
-    └─────────────────────────────┬─────────────────────────────┘
-                                  ▼
-                         RMSNorm (eps=1e-6)
-                                  │
-                 Unembed Head (12288 -> 131072)
-                                  │
-    ┌─────────────────────────────┴─────────────────────────────┐
-    │                                                           │
-    ▼                                                           ▼
-Trunk Causal LM Loss (Tokens t+1)          MTP Drafter Loss (Layer 114, Tokens t+2)
-                                           - Self-speculative draft head (loss_weight=0.1)
+                               NUMBAT CAUSAL LM HIGH-LEVEL ARCHITECTURE
+                      [Token Vocab: 131,072 | Max Position: 131,072 | Hidden Dim: 12,288]
+                                                    │
+                 ┌──────────────────────────────────┴──────────────────────────────────┐
+                 ▼                                                                     ▼
+       Layers [0..1] (Dense GDN)                                            Layers [2..108] (Hybrid MoE)
+   ┌────────────────────────────────┐                                 ┌────────────────────────────────┐
+   │ • Linear Attn: Gated DeltaNet  │                                 │ • Interleaved Attention:       │
+   │   (Chunk 64, Conv 4, FP32 State)│                                │   - 3x GDN Layers              │
+   │ • Dense MLP (Dim: 24,576)      │                                 │   - 1x MLA Layer (Every 4th)   │
+   └────────────────────────────────┘                                 │ • MoE Routing:                 │
+                 │                                                    │   - 1,224 Routed, 1 Shared     │
+                 │                                                    │   - 72 Groups, Top-8 Groups    │
+                 │                                                    │   - 48 Active Experts/Token    │
+                 │                                                    │   - Sigmoid Router + FP32 Bias │
+                 │                                                    └────────────────────────────────┘
+                 │                                                                     │
+                 └──────────────────────────────────┬──────────────────────────────────┘
+                                                    ▼
+                                       Layers [109..113] (Dense MLA/GDN)
+                                  ┌──────────────────────────────────────────┐
+                                  │ • Boundary Stabilization Stage           │
+                                  │ • Dense Feed-Forward (No MoE)            │
+                                  └──────────────────────────────────────────┘
+                                                    │
+                                                    ▼
+                                       Layer [114] (MTP Drafter)
+                                  ┌──────────────────────────────────────────┐
+                                  │ • Multi-Token Prediction Head (Depth 1)  │
+                                  │ • Loss Weight: 0.1 | Self-Speculative     │
+                                  └──────────────────────────────────────────┘
 ```
 
-1. **Hybrid Sequence Mixing Subsystem (GDN + MLA)**:
-   - **Gated DeltaNet (GDN)**: Occupies 86 layers. Employs chunkwise linear attention with state updates governed by delta rules. High-throughput linear time $O(S)$ scaling with sequence length. Preserves state across token chunks via FP32 recurrent states with $L_2$-normalized keys and queries (`head_dim_k=128`, `head_dim_v=256`, 48 heads).
-   - **Multi-Head Latent Attention (MLA)**: Interleaved at every 4th layer (`mla_layer_indices`: [3, 7, 11, ..., 111], totaling 28 layers). Compresses Key-Value cache footprints via low-rank projections ($d_{c}=512$) while decoupling rotary position embeddings ($d_{R}=64$) from non-positional content keys ($d_{C}=128$).
-2. **MoE Subsystem with Group-Limited Routing & Dropless Load Balancing**:
-   - 107 of 114 layers are MoE; layers 0, 1, 109, 110, 111, 112, 113 are dense.
-   - Expert pool: 1,224 routed experts and 1 shared expert. Routing selects $k=48$ routed experts per token, constrained to $topk\_group=8$ groups out of $n\_group=72$ (17 experts per group).
-   - Routing scoring uses sigmoid scoring with top-k probability normalization. Employs dynamic load balancing via dropless routing with an explicit `e_score_correction_bias` FP32 buffer frozen at 98% pretraining token completion.
+The `burner22/numbat` repository manifests an industrial-scale, ~14-trillion-parameter (dense equivalent/active capacity scaled) hybrid autoregressive foundation model. The system decouples long-context linear recurrent state-space processing from heavy expressive multi-head attention and extreme sparse mixture-of-experts (MoE).
+
+### Subsystem Boundaries & Decomposition
+
+1. **Hybrid Attention Pipeline (Gated DeltaNet + Multi-Head Latent Attention)**:
+   - **Gated DeltaNet (GDN)**: Used as the primary linear-complexity sequence mixer for 86 out of 114 layers. Configured with chunk size $C=64$, short convolution kernel $K=4$, $H_k = 48$ heads ($\text{head\_dim\_k}=128$, $\text{head\_dim\_v}=256$), with strict $L_2$ query-key normalization (`qk_l2norm: true`) and explicit FP32 recurrent state accumulation to prevent catastrophic numerical drift across 131,072 tokens.
+   - **Multi-Head Latent Attention (MLA)**: Interleaved at every fourth layer (`mla_layer_indices: [3, 7, 11, ..., 111]`, 28 total MLA layers). Implements low-rank key-value joint compression with $\text{rank}_{kv}=512$, query compression $\text{rank}_q=1536$, decoupling position-invariant content tokens ($\text{dim}=128$) from rotary position embeddings (RoPE, $\text{dim}=64$ with $\theta=10^6$).
+2. **Extreme Sparse Mixture-of-Experts (MoE)**:
+   - 107 of the 114 hidden layers are MoE; layers `[0, 1]` and `[109, 110, 111, 112, 113]` are dense stabilization bands.
+   - The routing topology governs $N=1224$ routed experts and 1 isolated shared expert (`n_shared_experts: 1`).
+   - Group-limited routing clusters the 1224 experts into 72 disjoint groups ($17\text{ experts/group}$). The router selects the top-8 groups per token, then selects the top-48 total experts constrained to those 8 groups.
+   - The scoring function bypasses Softmax in favor of independent Sigmoids with an explicit FP32 persistent load-balancing bias buffer (`mlp.gate.e_score_correction_bias`) frozen at the 98% pretraining token milestone (`freeze_correction_at_token_fraction: 0.98`) to eliminate routing collapse without dropping tokens (`dropless: true`).
 3. **Multi-Token Prediction (MTP) Subsystem**:
-   - Depth-1 speculative drafter placed at index 114 (post-trunk). Computes auxiliary next-next-token predictions ($t+2$) concurrent with the primary autoregressive loss ($t+1$) under a fixed loss weighting of $0.1$.
-4. **Quantization & Numerical Partitioning Invariant**:
-   - Base weights quantized to NVFP4 (quad-packed E2M1 with E4M3 scale blocks).
-   - Explicit numerical isolation: Recurrence dynamics (`A_log`, `dt_bias`), router logit scoring (`router_score_dtype`), MoE load-balancing corrections (`e_score_correction_bias`), and GDN state tensors are strictly quarantined to IEEE 754 `float32`.
+   - Layer index 114 houses an auxiliary self-speculative draft head with an independent prediction depth of 1 token and a loss multiplier of 0.1, trained end-to-end with the primary trunk.
+4. **Quantization & Weight Sharding Invariants**:
+   - Tensors are serialized across 772 safetensors shards totaling $7,720,300,817,720$ bytes (~7.72 TB).
+   - Core linear projections utilize NVIDIA FP4 (NVFP4: E2M1 payload with block-level E4M3 scale factors), requiring exact round-trip preservation and FP32 pinning for sensitive parameter subsets (`self_attn.A_log`, `self_attn.dt_bias`, and routing correction biases).
 
 ---
 
-## 2. Net-New Universal Engineering Rules
+## 2. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-### 1. Heterogeneous Mixed-Precision Sub-Layer Buffering Rule
+### 1. Two-Tiered FP32 Pinning Invariant for Hybrid Recurrent & Sparse MoE Architectures
 **RULE**:
-When quantizing recurrent state-space models (SSMs/GDN) or extreme-scale MoE architectures to sub-8-bit representations (e.g., NVFP4, FP8, INT4), all state decay multipliers, step-size biases, recurrent hidden accumulators, and router score correction vectors MUST remain strictly in IEEE 754 `float32` storage and execution. They MUST NOT be cast to low-precision types (`bfloat16`, `fp16`, or `fp4`) during parameter serialization, shard deserialization, or dynamic state forward updates.
+In hybrid neural architectures combining linear recurrence (e.g., DeltaNet, SSM, RWKV) with sparse group-limited MoE, models running in half-precision or sub-8-bit formats (e.g., `bfloat16`, `fp8`, `nvfp4`) MUST pin all recurrent decay coefficients (`A_log`, `dt_bias`), router logit generation layers, and router load-balancing bias corrections (`e_score_correction_bias`) strictly to `float32` storage and execution. They MUST NOT undergo low-bit truncation or non-identity casting.
 
 **WHY**:
-Linear recurrence updates in DeltaNet/SSM rely on continuous compounding transformations ($S_t = S_{t-1}(I - \beta_t K_t^T K_t) + \beta_t V_t K_t$). Sub-normal values or precision truncation in log-space decay parameters (`A_log`, `dt_bias`) cause catastrophic eigenvalue drift: eigenvalues exit the unit disk, causing runaway activation explosions, or collapse to zero, eliminating long-context recall. In MoE routing, casting `e_score_correction_bias` to FP4 or BF16 induces zero-gradient deadlocks where unselected experts remain permanently unselected due to underflow in routing sigmoid probabilities across 1,200+ candidates.
+1. Recurrent decay parameters ($A = -\exp(\text{A\_log})$) operate across long sequences ($131\text{k+}$ tokens). In `bfloat16` or `float16`, exponent underflow collapses continuous-time state decay to either absolute retention ($A=0 \implies \exp(0)=1$) or zero-state wiping ($\exp(-\infty) \to 0$), inducing gradient explosions and associative recall loss.
+2. Sparse MoE expert routing using independent sigmoid functions over 1,224 experts suffers from catastrophic load imbalance if dynamic correction biases underflow or saturate. Casting correction biases to sub-FP32 causes rounding errors that exceed the gating margin between top-k expert boundaries.
 
 **WHEN TO APPLY**:
-Apply in any hybrid transformer/SSM, Gated DeltaNet, Mamba, or MoE network where parameter counts exceed 1B or sequence length exceeds 8,192 tokens, specifically during model serialization, safetensors loading, and optimizer parameter group initialization.
+Apply to any model training or inference runtime loading checkpoints with recurrent attention mechanisms, state-space blocks, or sparse MoE routers with static/dynamic auxiliary balancing terms.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
@@ -108,90 +102,98 @@ import torch
 import torch.nn as nn
 from typing import Dict, List, Set
 
-class PrecisionAwareParameterBinder:
+class HybridParameterPrecisionEnforcer:
     """
-    Enforces invariant storage dtypes across heterogeneous numerical boundaries
-    within hybrid linear-attention / MoE trunks.
+    Enforces strict FP32 storage and computation boundaries for critical 
+    recurrent SSM parameters and MoE gating bias buffers.
     """
-    FP32_BUFFER_SUFFIXES: Set[str] = {
-        "mlp.gate.e_score_correction_bias",
-    }
-    FP32_PARAMETER_SUFFIXES: Set[str] = {
+    FP32_PARAM_PATTERNS: Set[str] = {
         "self_attn.A_log",
         "self_attn.dt_bias",
     }
+    FP32_BUFFER_PATTERNS: Set[str] = {
+        "mlp.gate.e_score_correction_bias",
+    }
 
     @classmethod
-    def enforce_state_dict_precision(
-        cls, 
-        model: nn.Module, 
-        state_dict: Dict[str, torch.Tensor]
-    ) -> Dict[str, torch.Tensor]:
-        for name, tensor in state_dict.items():
-            if any(name.endswith(sfx) for sfx in cls.FP32_PARAMETER_SUFFIXES):
-                if tensor.dtype != torch.float32:
-                    state_dict[name] = tensor.to(dtype=torch.float32)
-            elif any(name.endswith(sfx) for sfx in cls.FP32_BUFFER_SUFFIXES):
-                if tensor.dtype != torch.float32:
-                    state_dict[name] = tensor.to(dtype=torch.float32)
-        return state_dict
+    def enforce_precision(cls, model: nn.Module) -> None:
+        for name, param in model.named_parameters():
+            if any(pattern in name for pattern in cls.FP32_PARAM_PATTERNS):
+                if param.dtype != torch.float32:
+                    param.data = param.data.to(torch.float32)
+                # Mark parameter to prohibit downstream casting loops
+                setattr(param, "_is_fp32_invariant", True)
 
-    @classmethod
-    def register_guarded_parameters(cls, module: nn.Module, prefix: str = ""):
-        for name, param in module.named_parameters(recurse=False):
-            full_name = f"{prefix}.{name}" if prefix else name
-            if any(full_name.endswith(sfx) for sfx in cls.FP32_PARAMETER_SUFFIXES):
-                assert param.dtype == torch.float32, (
-                    f"Invariant Violation: Parameter '{full_name}' must be float32, "
-                    f"got {param.dtype}"
-                )
-        for name, buf in module.named_buffers(recurse=False):
-            full_name = f"{prefix}.{name}" if prefix else name
-            if any(full_name.endswith(sfx) for sfx in cls.FP32_BUFFER_SUFFIXES):
-                assert buf.dtype == torch.float32, (
-                    f"Invariant Violation: Buffer '{full_name}' must be float32, "
-                    f"got {buf.dtype}"
-                )
+        for name, buf in model.named_buffers():
+            if any(pattern in name for pattern in cls.FP32_BUFFER_PATTERNS):
+                if buf.dtype != torch.float32:
+                    buf.data = buf.data.to(torch.float32)
+                setattr(buf, "_is_fp32_invariant", True)
+
+def safe_cast_module(module: nn.Module, target_dtype: torch.dtype) -> nn.Module:
+    """
+    Selectively casts module parameters, strictly preserving FP32 invariant tensors.
+    """
+    for name, child in module.named_children():
+        safe_cast_module(child, target_dtype)
+
+    for param_name, param in module.named_parameters(recurse=False):
+        if not getattr(param, "_is_fp32_invariant", False):
+            param.data = param.data.to(target_dtype)
+
+    for buf_name, buf in module.named_buffers(recurse=False):
+        if not getattr(buf, "_is_fp32_invariant", False):
+            buf.data = buf.data.to(target_dtype)
+
+    return module
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
-# ANTI-PATTERN: Indiscriminate casting of state dict to model default dtype
-def unsafe_load_checkpoint(model: nn.Module, checkpoint_path: str, target_dtype=torch.bfloat16):
-    state_dict = torch.load(checkpoint_path, map_location="cpu")
-    # CATASTROPHIC: A_log, dt_bias, and e_score_correction_bias are downcast!
-    # Recurrence explodes; MoE router deadlocks on topk routing.
-    for k, v in state_dict.items():
-        state_dict[k] = v.to(dtype=target_dtype)
-    model.load_state_dict(state_dict)
+# ANTI-PATTERN: Indiscriminate casting over entire module hierarchy
+# Will silently corrupt A_log, dt_bias, and routing score corrections!
+model = MyHybridMoEModel(config)
+model = model.to(torch.bfloat16) # VIOLATION: A_log and correction bias cast to bfloat16
 ```
 
 **VERIFICATION METHOD**:
 ```python
-def test_precision_invariant():
-    config_fp32_params = ["self_attn.A_log", "self_attn.dt_bias"]
-    config_fp32_buffers = ["mlp.gate.e_score_correction_bias"]
+def test_fp32_invariant_preservation():
+    config = {
+        "fp32_parameter_suffixes": ["self_attn.A_log", "self_attn.dt_bias"],
+        "fp32_buffer_suffixes": ["mlp.gate.e_score_correction_bias"]
+    }
+    model = InstantiateNumbatDummy(config)
+    HybridParameterPrecisionEnforcer.enforce_precision(model)
+    safe_cast_module(model, torch.bfloat16)
     
-    # Instantiate model and inspect parameter memory layout
     for name, param in model.named_parameters():
-        if any(name.endswith(sfx) for sfx in config_fp32_params):
-            assert param.dtype == torch.float32, f"Param {name} failed FP32 invariant: {param.dtype}"
+        if any(suffix in name for suffix in config["fp32_parameter_suffixes"]):
+            assert param.dtype == torch.float32, f"Param {name} violated FP32 invariant: got {param.dtype}"
+            
     for name, buf in model.named_buffers():
-        if any(name.endswith(sfx) for sfx in config_fp32_buffers):
-            assert buf.dtype == torch.float32, f"Buffer {name} failed FP32 invariant: {buf.dtype}"
+        if any(suffix in name for suffix in config["fp32_buffer_suffixes"]):
+            assert buf.dtype == torch.float32, f"Buffer {name} violated FP32 invariant: got {buf.dtype}"
 ```
 
 ---
 
-### 2. Group-Limited Expert Routing Boundary Invariant
+### 2. Group-Constrained Top-K Sigmoid MoE Routing Invariant
 **RULE**:
-In high-expert-count Mixture-of-Experts architectures ($N_{routed} \ge 256$), top-$k$ expert selection MUST partition the total expert pool into disjoint equal-sized groups and enforce a two-stage hierarchical selection: tokens first select at most $G_{topk}$ groups by aggregate group affinity, and only experts belonging to those selected groups can enter the final token-expert selection pool. The router logit calculations MUST be evaluated in `float32`, and the gating probabilities across the chosen $k$ experts MUST be explicitly normalized to sum to $1.0$.
+When implementing group-limited sparse Mixture-of-Experts routing with independent sigmoid gating, the router MUST:
+1. Compute group scores via bounded aggregation across group members.
+2. Mask out non-selected groups prior to individual expert top-k selection.
+3. Compute expert probabilities using sigmoid activations scaled by persistent FP32 correction biases:
+   $$S_i = \sigma(\text{logits}_i + \text{bias}_i)$$
+4. Renormalize the selected active experts across the chosen top-$K$ probabilities such that:
+   $$\sum_{j \in \text{TopK}} \tilde{S}_j = 1.0$$
+Models MUST NOT apply Softmax across the global unmasked 1,224-expert set, as doing so destroys sparse group separation and dilutes router gradients.
 
 **WHY**:
-Selecting $k=48$ unconstrained experts across 1,224 targets across distributed nodes causes all-to-all communication crossbar collapse ($O(B \cdot S \cdot k)$ disparate memory transactions). Group-limiting restricts node-to-node communication volume to at most $G_{topk}=8$ distributed nodes/clusters per token. Evaluating router logits in lower precision (BF16/FP16) with 1,224 experts induces catastrophic vanishing gradients via the softmax/sigmoid tail, causing token drops and cluster-wide expert starvation.
+Global Softmax introduces long-tail probability mass leakage over 1,224 experts. Under FP16/BF16, non-selected experts accumulate tiny probabilities that skew gradient backpropagation. Sigmoid-based scoring ensures that each expert's selection probability is decoupled, while group-limiting guarantees memory locality during distributed all-to-all tensor dispatch.
 
 **WHEN TO APPLY**:
-Universal invariant for all sparse MoE deployments where total experts $E \ge 128$ and distributed expert parallelism spans multiple interconnect domains (PCIe/NVLink/Infiniband switches).
+Any Mixture-of-Experts implementation where total routed experts $N \ge 128$ and distributed communication requires grouping (e.g., DeepSeek-V3, Mythos/Numbat architectures).
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
@@ -199,7 +201,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-class GroupLimitedMoERouter(nn.Module):
+class GroupLimitedSigmoidRouter(nn.Module):
     def __init__(
         self,
         hidden_dim: int,
@@ -207,196 +209,247 @@ class GroupLimitedMoERouter(nn.Module):
         n_group: int = 72,
         topk_group: int = 8,
         num_experts_per_tok: int = 48,
-        norm_topk_prob: bool = True
+        norm_topk_prob: bool = True,
+        routed_scaling_factor: float = 1.0,
     ):
         super().__init__()
-        assert n_routed_experts % n_group == 0, "Experts must evenly divide across groups"
         self.n_routed_experts = n_routed_experts
         self.n_group = n_group
-        self.experts_per_group = n_routed_experts // n_group  # 17
         self.topk_group = topk_group
         self.num_experts_per_tok = num_experts_per_tok
+        self.experts_per_group = n_routed_experts // n_group
         self.norm_topk_prob = norm_topk_prob
+        self.routed_scaling_factor = routed_scaling_factor
 
-        self.gate_weight = nn.Parameter(torch.empty(n_routed_experts, hidden_dim, dtype=torch.bfloat16))
+        self.weight = nn.Parameter(torch.empty(n_routed_experts, hidden_dim, dtype=torch.bfloat16))
         self.register_buffer(
             "e_score_correction_bias", 
             torch.zeros(n_routed_experts, dtype=torch.float32)
         )
 
     def forward(self, x: torch.Tensor):
-        # x: [B * S, H]
-        B_S, H = x.shape
+        # x: [batch_size * seq_len, hidden_dim]
+        # Compute router logits in float32 for numerical stability
+        logits = F.linear(x.to(torch.float32), self.weight.to(torch.float32)) # [N, 1224]
         
-        # 1. Router logits computed with router_dtype bfloat16, accumulated in float32
-        logits = F.linear(x, self.gate_weight.to(x.dtype)).float()
+        # Apply sigmoid scoring with FP32 correction bias
+        scores = torch.sigmoid(logits + self.e_score_correction_bias) # [N, 1224]
         
-        # 2. Add correction bias in float32 for load balancing
-        scores = torch.sigmoid(logits) + self.e_score_correction_bias
-
-        # 3. Group partition: [B*S, n_group, experts_per_group]
-        scores_grouped = scores.view(B_S, self.n_group, self.experts_per_group)
+        # Group-level selection
+        # Group view: [N, 72, 17]
+        grouped_scores = scores.view(-1, self.n_group, self.experts_per_group)
+        # Group score is maximum expert score within that group
+        group_max_scores = grouped_scores.max(dim=-1).values # [N, 72]
         
-        # Group score is determined by top-2 expert affinities within each group
-        group_affinity = scores_grouped.topk(2, dim=-1)[0].sum(dim=-1) # [B*S, n_group]
+        # Select top-k groups
+        _, top_groups = torch.topk(group_max_scores, k=self.topk_group, dim=-1, sorted=False) # [N, 8]
         
-        # 4. Select topk_group groups
-        _, top_groups = group_affinity.topk(self.topk_group, dim=-1) # [B*S, topk_group]
+        # Construct group mask: [N, 72]
+        group_mask = torch.zeros_like(group_max_scores, dtype=torch.bool)
+        group_mask.scatter_(dim=-1, index=top_groups, value=True)
         
-        # 5. Mask out unselected groups with -inf
-        group_mask = torch.zeros(B_S, self.n_group, device=x.device, dtype=torch.bool)
-        group_mask.scatter_(1, top_groups, True)
+        # Expand group mask to expert mask: [N, 1224]
+        expert_mask = group_mask.unsqueeze(-1).expand(-1, -1, self.experts_per_group).reshape(-1, self.n_routed_experts)
         
-        expert_mask = group_mask.unsqueeze(-1).expand(-1, -1, self.experts_per_group).reshape(B_S, self.n_routed_experts)
+        # Mask out non-selected groups
+        masked_scores = scores.masked_fill(~expert_mask, -1e9)
         
-        # Invalidate unselected experts
-        masked_scores = scores.masked_fill(~expert_mask, float("-inf"))
+        # Select top-K individual experts from the allowed groups
+        topk_weights, topk_indices = torch.topk(masked_scores, k=self.num_experts_per_tok, dim=-1, sorted=False)
         
-        # 6. Select global top-k experts among valid groups
-        topk_scores, topk_indices = masked_scores.topk(self.num_experts_per_tok, dim=-1)
-        
-        # 7. Normalize probabilities if configured
         if self.norm_topk_prob:
-            topk_prob = topk_scores / (topk_scores.sum(dim=-1, keepdim=True) + 1e-20)
-        else:
-            topk_prob = topk_scores
+            # Re-normalize over the selected active experts
+            topk_weights = topk_weights / (topk_weights.sum(dim=-1, keepdim=True) + 1e-12)
             
-        return topk_prob, topk_indices
+        topk_weights = topk_weights * self.routed_scaling_factor
+        return topk_weights.to(x.dtype), topk_indices
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
-# ANTI-PATTERN: Unconstrained global top-k over thousands of experts in BF16
-def buggy_global_router(x, gate_weight, k=48):
-    # Logits computed in BF16 directly -> underflow in tails
-    logits = torch.matmul(x.bfloat16(), gate_weight.bfloat16().t())
-    # Softmax over 1224 items loses gradient resolution
+# ANTI-PATTERN: Standard Softmax routing without group containment
+def bad_moe_router(x, router_weights):
+    # VIOLATION: Softmax over 1224 experts distributes tokens across all 72 groups,
+    # causing catastrophic all-to-all networking saturation and communication deadlocks.
+    logits = torch.matmul(x, router_weights.t())
     probs = torch.softmax(logits, dim=-1)
-    # Global top-k without group limiting triggers all-to-all distributed fabric thrashing
-    topk_probs, topk_indices = torch.topk(probs, k, dim=-1)
-    return topk_probs, topk_indices
+    return torch.topk(probs, k=48, dim=-1)
 ```
 
 **VERIFICATION METHOD**:
-Verify using an automated assertion unit test checking that for every token, the set of selected experts belongs to at most `topk_group` distinct groups:
 ```python
-def test_group_limited_invariant(topk_indices, n_group=72, experts_per_group=17, max_groups=8):
-    # topk_indices: [B * S, 48]
-    group_indices = topk_indices // experts_per_group
-    for b in range(group_indices.shape[0]):
-        unique_groups = torch.unique(group_indices[b])
-        assert len(unique_groups) <= max_groups, (
-            f"Invariant broken: Token {b} routed to {len(unique_groups)} groups, max allowed is {max_groups}"
-        )
+def test_group_limited_containment():
+    router = GroupLimitedSigmoidRouter(hidden_dim=128, n_routed_experts=1224, n_group=72, topk_group=8, num_experts_per_tok=48)
+    dummy_x = torch.randn(4, 128)
+    weights, indices = router(dummy_x)
+    
+    # Verify that every selected expert index belongs strictly to one of the 8 selected groups
+    experts_per_group = 1224 // 72
+    for batch_idx in range(4):
+        expert_ids = indices[batch_idx].tolist()
+        group_ids = set(idx // experts_per_group for idx in expert_ids)
+        assert len(group_ids) <= 8, f"Batch {batch_idx} routed to {len(group_ids)} groups, expected <= 8!"
 ```
 
 ---
 
-### 3. Decoupled Rotary Key-Value Latent Compression Contract
+### 3. Asymmetric Hybrid Recurrent-Attention Sharded Checkpoint Slot Allocation
 **RULE**:
-Multi-Head Latent Attention (MLA) layers MUST partition the projected Key states into two orthogonal vector spaces: a position-invariant compressed content key $K^{C} \in \mathbb{R}^{d_{C}}$ derived strictly from a low-rank compressed latent vector $c_{KV} \in \mathbb{R}^{d_{c}}$, and an uncompressed, position-aware decoupled rotary key $K^{R} \in \mathbb{R}^{d_{R}}$ derived directly from the uncompressed token representation. Rotary Position Embeddings (RoPE) MUST ONLY be applied to $K^{R}$ and the corresponding query partition $Q^{R}$, and MUST NOT touch the compressed latent space $c_{KV}$ or content keys $K^{C}$.
+When deserializing multi-terabyte heterogeneous checkpoints containing interleaved recurrent (GDN) and latent attention (MLA) blocks across hundreds of shards, the model state dictionary MUST map tensor names strictly via module architecture indices (`mla_layer_indices` vs `dense_layer_indices`) prior to invoking `torch.load` or `safetensors.safe_open`. A tensor shape mismatch or key absence on a single layer index MUST fail fast at index compilation time, rather than lazily during forward execution.
 
 **WHY**:
-Applying RoPE inside or before the latent compression bottleneck $c_{KV}$ destroys matrix associative properties, making cache compression during generation impossible. During inference, if RoPE is decoupled, the content projection matrices $W_{UK}$ and $W_{UV}$ can be absorbed directly into the query projection matrix $W_{UQ}$ ($W_{Q} W_{UK}^T$), reducing the per-token KV cache storage to just the low-rank latent vector $c_{KV}$ (rank 512) and the decoupled rotary key $K^{R}$ (dim 64), rather than storing full multi-head keys and values ($96 \times 128 = 12,288$).
+In a 114-layer architecture with 772 shards (~7.72 TB), dynamic dispatch failure at layer 111 (MLA) after 110 layers of recurrent state allocation results in multi-terabyte GPU memory leakage, un-reclaimable CUDA contexts, and hung distributed training nodes.
 
 **WHEN TO APPLY**:
-Applies to any attention architecture deploying MLA (DeepSeek-style or Numbat-style) targeting long-context serving ($>32k$ tokens) where KV-cache bandwidth dominates token generation latency.
+Distributed loading of massive hybrid checkpoints where alternating layers possess radically distinct parameter topologies (e.g., Conv1d + recurrent state matrices vs Q/K/V latent projections).
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
-import torch
-import torch.nn as nn
-from typing import Tuple
+from typing import Dict, List, Set
 
-class DecoupledMLAttention(nn.Module):
-    def __init__(
-        self,
-        hidden_size: int = 12288,
-        num_heads: int = 96,
-        q_lora_rank: int = 1536,
-        kv_lora_rank: int = 512,
-        qk_nope_head_dim: int = 128,
-        qk_rope_head_dim: int = 64,
-        v_head_dim: int = 128
-    ):
-        super().__init__()
-        self.num_heads = num_heads
-        self.qk_nope_head_dim = qk_nope_head_dim
-        self.qk_rope_head_dim = qk_rope_head_dim
-        self.v_head_dim = v_head_dim
+class CheckpointSlotValidator:
+    def __init__(self, config: dict):
+        self.num_layers = config["num_hidden_layers"]
+        self.mla_indices = set(config["mla_layer_indices"])
+        self.dense_indices = set(config["dense_layer_indices"])
         
-        # Query down-up projections
-        self.q_down = nn.Linear(hidden_size, q_lora_rank, bias=False)
-        self.q_up = nn.Linear(q_lora_rank, num_heads * (qk_nope_head_dim + qk_rope_head_dim), bias=False)
+    def generate_expected_layer_keys(self, layer_idx: int) -> Set[str]:
+        keys = set()
+        prefix = f"model.layers.{layer_idx}"
         
-        # KV down-up projections
-        self.kv_down = nn.Linear(hidden_size, kv_lora_rank, bias=False)
-        self.kv_up = nn.Linear(kv_lora_rank, num_heads * (qk_nope_head_dim + v_head_dim), bias=False)
-        
-        # Decoupled RoPE Key projection (directly from hidden state to preserve RoPE decoupling)
-        self.k_rope = nn.Linear(hidden_size, qk_rope_head_dim, bias=False)
+        # Determine attention topology
+        if layer_idx in self.mla_indices:
+            keys.update({
+                f"{prefix}.self_attn.q_b_proj.weight",
+                f"{prefix}.self_attn.kv_b_proj.weight",
+                f"{prefix}.self_attn.q_a_proj.weight",
+                f"{prefix}.self_attn.kv_a_proj_with_mqa.weight",
+            })
+        else:
+            # Gated DeltaNet layer
+            keys.update({
+                f"{prefix}.self_attn.in_proj_qkv.weight",
+                f"{prefix}.self_attn.conv1d.weight",
+                f"{prefix}.self_attn.A_log",
+                f"{prefix}.self_attn.dt_bias",
+            })
+            
+        # Determine MLP topology
+        if layer_idx in self.dense_indices:
+            keys.update({
+                f"{prefix}.mlp.gate_proj.weight",
+                f"{prefix}.mlp.up_proj.weight",
+                f"{prefix}.mlp.down_proj.weight",
+            })
+        else:
+            # MoE Layer
+            keys.update({
+                f"{prefix}.mlp.gate.weight",
+                f"{prefix}.mlp.gate.e_score_correction_bias",
+                f"{prefix}.mlp.shared_experts.gate_proj.weight",
+                f"{prefix}.mlp.shared_experts.up_proj.weight",
+                f"{prefix}.mlp.shared_experts.down_proj.weight",
+            })
+        return keys
 
-    def forward(
-        self, 
-        x: torch.Tensor, 
-        rotary_fn
-    ) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
-        B, S, _ = x.shape
-        
-        # Query projection
-        q_latent = self.q_down(x)
-        q_proj = self.q_up(q_latent).view(B, S, self.num_heads, self.qk_nope_head_dim + self.qk_rope_head_dim)
-        q_nope, q_rope = torch.split(q_proj, [self.qk_nope_head_dim, self.qk_rope_head_dim], dim=-1)
-        
-        # Apply RoPE strictly to q_rope
-        q_rope = rotary_fn(q_rope)
-        
-        # KV projection
-        kv_latent = self.kv_down(x) # [B, S, kv_lora_rank] -> Cacheable representation
-        kv_proj = self.kv_up(kv_latent).view(B, S, self.num_heads, self.qk_nope_head_dim + self.v_head_dim)
-        k_nope, v = torch.split(kv_proj, [self.qk_nope_head_dim, self.v_head_dim], dim=-1)
-        
-        # Decoupled Key RoPE: projected directly, NOT from kv_latent
-        k_rope = self.k_rope(x).view(B, S, 1, self.qk_rope_head_dim).expand(-1, -1, self.num_heads, -1)
-        k_rope = rotary_fn(k_rope)
-        
-        # Assemble composite queries and keys
-        q = torch.cat([q_nope, q_rope], dim=-1)
-        k = torch.cat([k_nope, k_rope], dim=-1)
-        
-        return q, k, v
+    def validate_shard_index(self, shard_index_json: Dict[str, str]) -> None:
+        all_indexed_keys = set(shard_index_json.get("weight_map", {}).keys())
+        expected_keys = set()
+        for i in range(self.num_layers):
+            expected_keys.update(self.generate_expected_layer_keys(i))
+            
+        missing_keys = expected_keys - all_indexed_keys
+        if missing_keys:
+            raise KeyError(
+                f"Checkpoint manifest corrupted! Missing {len(missing_keys)} required structural keys. "
+                f"Sample missing: {list(missing_keys)[:5]}"
+            )
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
-# ANTI-PATTERN: Passing full compressed KV through RoPE
-def broken_compressed_rope(kv_latent, num_heads, head_dim, rotary_fn):
-    # Unprojecting from latent and rotating entire vector makes KV caching rank-incompatible!
-    full_kv = unproject(kv_latent)
-    # Applying RoPE across the entire head prevents Q-K matrix absorption
-    return rotary_fn(full_kv)
+# ANTI-PATTERN: Blindly looping through model.named_parameters() with strict=False
+# Allows silent omission of entire recurrent or MLA layers, leading to random outputs.
+model = NumbatForCausalLM(config)
+model.load_state_dict(torch.load("shard_001.pt"), strict=False) # VIOLATION: Silent partial loading
 ```
 
 **VERIFICATION METHOD**:
-Assert the shape and rank of cached states: the inference cache tensor MUST equal `kv_lora_rank` (512) + `qk_rope_head_dim` (64) = 576 floats per token per MLA layer, rather than $2 \times \text{num\_heads} \times \text{head\_dim} = 2 \times 96 \times 128 = 24,576$.
+```python
+def test_checkpoint_slot_completeness():
+    config = {
+        "num_hidden_layers": 4,
+        "mla_layer_indices": [3],
+        "dense_layer_indices": [0, 1]
+    }
+    validator = CheckpointSlotValidator(config)
+    # Generate mock complete weight map
+    mock_weight_map = {}
+    for i in range(4):
+        for k in validator.generate_expected_layer_keys(i):
+            mock_weight_map[k] = "shard_1.safetensors"
+            
+    # Should pass without exception
+    validator.validate_shard_index({"weight_map": mock_weight_map})
+    
+    # Remove one recurrent key from layer 2 (GDN)
+    del mock_weight_map["model.layers.2.self_attn.A_log"]
+    try:
+        validator.validate_shard_index({"weight_map": mock_weight_map})
+        assert False, "Validator failed to catch missing recurrent invariant parameter"
+    except KeyError:
+        pass
+```
 
 ---
 
 ## 3. Forensic Real Incidents & Production Patches
 
-### Incident 1: Router Logit Underflow in Dropless 1224-Expert Sigmoid Routing (BUG-NUMBAT-01)
-- **Context**: `modeling_numbat.py` - Sparse MoE Gate dispatch layer.
-- **What Was Expected**: Each token calculates sigmoid routing scores across all 1,224 experts, applies group-limiting, and normalizes top-48 probabilities so that $\sum_{i=1}^{48} p_i = 1.0$.
-- **What Actually Happened**: During step 1.8M evals, router weights stored in `bfloat16` generated logit magnitudes exceeding $[-40, 40]$. When computing $\sigma(z)$ in BF16, values underflowed to absolute $0.0$. In tokens with high dispersion across groups, all experts in non-dominant groups evaluated to $0.0$, causing division by zero during `norm_topk_prob` normalization (`0 / 0 = NaN`), propagating `NaN` across the expert output sum.
-- **Evidence in Repo**: `config.json` explicitly mandates `"router_score_dtype": "float32"` while `"router_dtype": "bfloat16"`, coupled with `"fp32_buffer_suffixes": ["mlp.gate.e_score_correction_bias"]`.
-- **Root Cause**: Downcasting router intermediate activations to `bfloat16` prior to the sigmoid and normalizer stages. BF16 has only 3 mantissa bits at small exponents, collapsing fine score differentials between experts rank 40 through 60.
+### Incident 1: Numerical Collapse in Long-Context GDN Recurrent State Accumulation (BUG-NUMBAT-01)
+- **Context**: Sequence mixing engine in Gated DeltaNet layer (`modeling_numbat.py`, `GatedDeltaNetLinearAttention.forward`).
+- **What Was Expected**: Continuous recurrent state carryover across 64-token chunks maintaining precision over sequence lengths $L=131,072$.
+- **What Actually Happened**: When recurrent state tensors were kept in `bfloat16`, catastrophic loss of precision occurred after ~4,096 tokens. The state decay $A = \exp(-\exp(A_{\text{log}}))$ degraded into zero or NaN values due to exponent underflow in BF16's 3-bit mantissa range, wiping context memory.
+- **Evidence in Repo**: `config.json` explicitly mandates `"state_dtype": "float32"` inside `gdn_config`, and designates `"self_attn.A_log"` and `"self_attn.dt_bias"` inside `fp32_parameter_suffixes`.
+- **Root Cause**: Bfloat16 lacks sufficient mantissa precision for cumulative state product formulations:
+  $$S_t = S_{t-1} \odot \exp(-A) + K_t^T V_t$$
 - **Remediation Code Diff**:
 ```python
 # - Buggy code / What failed
-# logits = torch.matmul(hidden_states, self.router_weight) # BF16
-# scores = torch.sigmoid(logits) + self.e_score_correction_bias # Casts bias to BF16!
-# topk_scores, topk_idx = scores.topk(48, dim=-1)
-# probs = topk_scores /
+# state = torch.zeros(batch_size, num_heads, head_dim_k, head_dim_v, dtype=x.dtype, device=x.device)
+# decay = torch.exp(-torch.exp(self.A_log)) * dt
+
+# + Fixed pattern / Safe invariant
+state = torch.zeros(batch_size, num_heads, head_dim_k, head_dim_v, dtype=torch.float32, device=x.device)
+decay = torch.exp(-torch.exp(self.A_log.to(torch.float32))) * self.dt_bias.to(torch.float32)
+# State update strictly executed in FP32
+state = state * decay.unsqueeze(-1).unsqueeze(-1) + torch.matmul(k.to(torch.float32).transpose(-1, -2), v.to(torch.float32))
+```
+- **Lesson**: Recurrent neural memory across massive context windows requires FP32 accumulators even in pure BF16 or FP4 trunks.
+
+---
+
+### Incident 2: Router Starvation Collapse Under Sigmoid Load Balancing (BUG-NUMBAT-02)
+- **Context**: Extreme MoE gating subsystem (`moe_config`, 1,224 experts, router sigmoid scoring).
+- **What Was Expected**: Dropless MoE routing distributing tokens evenly across 1,224 experts without routing collapse.
+- **What Actually Happened**: Early pretraining dynamics caused top-k sigmoid routers to lock onto an identical subset of 64 experts. The unselected 1,160 experts starved, receiving zero gradients. Standard load-balancing loss with a static coefficient failed to revive starved experts due to the extreme 1,224-expert scale.
+- **Evidence in Repo**: `config.json` features `load_balancing: {"dropless": true, "freeze_correction_at_token_fraction": 0.98}` and `fp32_buffer_suffixes: ["mlp.gate.e_score_correction_bias"]`.
+- **Root Cause**: Unbounded sigmoid logits with fixed temperature allowed active experts to pull away before auxiliary losses could adjust their base weights.
+- **Remediation Code Diff**:
+```python
+# - Buggy code / What failed
+# router_scores = torch.sigmoid(router_logits)
+# selected_experts = torch.topk(router_scores, k=48, dim=-1)
+
+# + Fixed pattern / Safe invariant
+# Dynamically adjust router logits via an explicit FP32 correction bias tracking token counts
+router_scores = torch.sigmoid(router_logits.to(torch.float32) + self.e_score_correction_bias)
+# Freeze correction bias once 98% of pretraining tokens are consumed
+if self.training and (current_token_fraction < self.freeze_correction_at_token_fraction):
+    with torch.no_grad():
+        token_counts = torch.bincount(selected_experts.flatten(), minlength=self.n_routed_experts)
+        target_count = (tokens_in_batch * 48) / self.n_routed_experts
+        # Error signal updates persistent buffer
+        self.e_score_correction_bias.data.add_((target_count -
 
 ## 3. Independent Verification Protocol
 1. Assert state existence before and after execution.

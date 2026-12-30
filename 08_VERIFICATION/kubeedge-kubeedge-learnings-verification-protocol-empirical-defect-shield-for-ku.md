@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-27T04:45:33.013Z",
+  "timestamp": "2026-12-30T22:00:20.869Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-kubeedge-kubeedge-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [kubeedge-kubeedge-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-27T04:45:33.013Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-30T22:00:20.869Z`  
 > **Learning ID**: `LEARN-EVO-kubeedge-kubeedge-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kubeedge-kubeedge-learnings.md`  
 > **Source**: github ([https://github.com/kubeedge/kubeedge](https://github.com/kubeedge/kubeedge))  
-> **Source Version**: `e13e8b4d`  
+> **Source Version**: `622eb80a`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T04:45:27.464Z  
+> **Timestamp**: 2026-12-30T21:55:28.139Z  
 > **Learning ID**: `learn-github-kubeedge-kubeedge`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kubeedge-kubeedge-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kubeedge/kubeedge](https://github.com/kubeedge/kubeedge))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T04:45:27.459Z  
+> **Harvest Timestamp**: 2026-12-30T21:55:27.939Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Kubernetes Native Edge Computing Framework (project under CNCF)
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 7647 stars
+- **Stars / Engagement**: 7662 stars
 
 ---
 
@@ -1237,11 +1237,11 @@ func RuleContains(rulePath, rule2Path string) bool {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7485** (2026-11-27): **keadm: report a failed device update in ctl edit device**
-  *Symptoms*: **What type of PR is this?** /kind bug  **What this PR does / why we need it**: `DeviceRequest.UpdateDevice`, used by `keadm ctl edit device`, sends the edited device with `RESTClient().Put()...Do(ctx)` and returned `&res, nil`. `Request.Do` doesn't return the request error; it keeps it in the `rest.Result`, so it has to be read with `res.Error()`. Without that, an update the server rejected (422 invalid, 409 conflict, 403 forbidden) came back with a nil error: the command logged "Send update message to DeviceTwin", exited 0, and the edit was lost.  This returns the result's error, wrapped with the device name. `edit/device.go` already handles an error from `UpdateDevice` by failing and telling the user where the edited copy was saved, so that path now works. The other ctl commands (`confirm`, `unhold`, `restart pod`) already check `result.Error()`.  The `client` package had no tests; this adds `device_test.go`, with a test server for the PUT: - `TestUpdateDeviceReturnsTheServerError`: the server answers 422, and `UpdateDevice` returns an error with the server's message. It fails without the change. - `TestUpdateDeviceSucceeds`: the server answers 200, and there is no error.  **Which issue(s) this PR fixes**: Fixes #7484  **Special notes for your reviewer**: The tests patch `metaclient.VersionedKubeClient` with gomonkey, like the other ctl tests, so they need the `-gcflags "all=-N -l"` used by `make test`. `go vet` reports nothing for the package. The change is only in `clien
+- **Issue #7593** (2026-12-23): **fix(router): return error when message content cannot be serialized**
+  *Symptoms*: **What type of PR is this?**  /kind bug  **What this PR does / why we need it**:  `Forward` in the router eventbus and servicebus providers called `message.GetContentData()` and then checked `if !ok`, the flag left over from the earlier type assertion, instead of `err`. A message whose body cannot be serialized was forwarded to the target with nil data instead of returning an error. Both now check `err`. The new eventbus test (a body of `chan int`) fails without the change and passes with it.  **Which issue(s) this PR fixes**:  None.  **Special notes for your reviewer**:  `go test` passes for `cloud/pkg/router/provider/eventbus` and `.../servicebus`. The servicebus change is the same one-line fix and has no separate test.  **Does this PR introduce a user-facing change?**:  ```release-note NONE ``` 
 
-- **Issue #7484** (2026-11-27): **keadm ctl edit device reports success when the update is rejected**
-  *Symptoms*: **What happened**:  `keadm ctl edit device` reports success even when the server rejects the edited device. `DeviceRequest.UpdateDevice` in `keadm/cmd/keadm/app/cmd/ctl/client/device.go` does the PUT with `RESTClient()...Do(ctx)` and returns `&res, nil`. `Do` doesn't return the request error; it is kept in the result and has to be read with `res.Error()`, which nobody does. So an update the server answers with 422 (invalid), 409 (conflict) or 403 returns a nil error, the command logs "Send update message to DeviceTwin", and the edit is lost. The other ctl commands (`confirm`, `unhold`, `restart pod`) do check `result.Error()`.  **What you expected to happen**:  The command fails with the server's error, and the edited temp file is kept (the `preservedFile` path in `edit/device.go` already does that when `UpdateDevice` returns an error).  **How to reproduce it (as minimally and precisely as possible)**:  Run `keadm ctl edit device <name>` on an edge node and save an edit that the server rejects, for example an invalid field value. The command exits 0. In a unit test, a server answering the PUT with 422 makes `UpdateDevice` return a nil error.  **Environment**: - KubeEdge version: master 
+- **Issue #7592** (2026-12-23): **fix(viaduct): report partial payload writes from packer Writer**
+  *Symptoms*: **What type of PR is this?**  /kind bug  **What this PR does / why we need it**:  `Writer.Write` in `pkg/viaduct/pkg/packer` discarded the byte count from the underlying writer when the payload write failed and returned 0. A partial write was therefore reported as nothing written, which breaks the `io.Writer` contract. It now returns the count and error from the underlying writer. A test using the existing mock writer covers a partial payload write; it returns `(0, short write)` without the change and `(2, short write)` with it.  **Which issue(s) this PR fixes**:  None.  **Special notes for your reviewer**:  `go test ./pkg/viaduct/pkg/packer/` passes.  **Does this PR introduce a user-facing change?**:  ```release-note NONE ``` 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1258,28 +1258,32 @@ func RuleContains(rulePath, rule2Path string) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e13e8b4d` (2026-11-27)
-**Commit Message**: Merge pull request #7485 from arshil42/fix/keadm-edit-device-update-error
+### Incident Patch 1: `622eb80a` (2026-12-29)
+**Commit Message**: Merge pull request #7198 from areycruzer/fix/edgeapplication-preserve-nodeselector
 
-keadm: report a failed device update in ctl edit device
+controllermanager: preserve workload node selectors
 
-**File**: `keadm/cmd/keadm/app/cmd/ctl/client/device.go` (modified, +4/-0)
+**File**: `cloud/pkg/controllermanager/edgeapplication/overridemanager/nodeselectoroverrider.go` (modified, +3/-3)
 ```diff
-@@ -91,5 +91,9 @@ func (deviceRequest *DeviceRequest) UpdateDevice(ctx context.Context, device *v1
- 		VersionedParams(&metaV1.UpdateOptions{}, scheme.ParameterCodec).
- 		Body(device).
- 		Do(ctx)
-+	// Do does not return the request error; it is kept in the result.
-+	if err := res.Error(); err != nil {
-+		return nil, fmt.Errorf("failed to update device %s/%s: %w", deviceRequest.Namespace, device.Name, err)
-+	}
- 	return &res, nil
- }
+@@ -20,10 +20,10 @@ func (o *NodeSelectorOverrider) ApplyOverrides(rawObj *unstructured.Unstructured
+ 	switch rawObj.GetKind() {
+ 	case "Deployment":
+ 		if overriders.TargetNodeGroup != "" {
+-			nodeGroupLabel := map[string]string{
+-				nodegroup.LabelBelongingTo: overriders.TargetNodeGroup,
++			if deploymentObj.Spec.Template.Spec.NodeSelector == nil {
++				deploymentObj.Spec.Template.Spec.NodeSelector = make(map[string]string)
+ 			}
+-			deploymentObj.Spec.Template.Spec.NodeSelector = nodeGroupLabel
++			deploymentObj.Spec.Template.Spec.NodeSelector[nodegroup.LabelBelongingTo] = overriders.TargetNodeGroup
+ 		}
+ 		if len(overriders.TargetNodeLabelSelector.MatchLabels) > 0 {
+ 			nodeAffinity := &corev1.NodeAffinity{
 ```
 
-**File**: `keadm/cmd/keadm/app/cmd/ctl/client/device_test.go` (added, +86/-0)
+**File**: `cloud/pkg/controllermanager/edgeapplication/overridemanager/nodeselectoroverrider_test.go` (added, +119/-0)
 ```diff
-@@ -0,0 +1,86 @@
+@@ -0,0 +1,119 @@
 +/*
 +Copyright 2026 The KubeEdge Authors.
 +
@@ -1287,7 +1291,7 @@ keadm: report a failed device update in ctl edit device
 +you may not use this file except in compliance with the License.
 +You may obtain a copy of the License at
 +
-+    http://www.apache.org/licenses/LICENSE-2.0
++   http://www.apache.org/licenses/LICENSE-2.0
 +
 +Unless required by applicable law or agreed to in writing, software
 +distributed under the License is distributed on an "AS IS" BASIS,
@@ -1296,85 +1300,118 @@ keadm: report a failed device update in ctl edit device
 +limitations under the License.
 +*/
 +
-+package client
++package overridemanager
 +
 +import (
-+	"context"
-+	"encoding/json"
-+	"net/http"
-+	"net/http/httptest"
 +	"testing"
 +
-+	"github.com/agiledragon/gomonkey/v2"
 +	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
++	appsv1 "k8s.io/api/apps/v1"
++	corev1 "k8s.io/api/core/v1"
 +	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/client-go/rest"
++	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
++	"k8s.io/apimachinery/pkg/runtime"
 +
-+	"github.com/kubeedge/api/apis/devices/v1beta1"
-+	"github.com/kubeedge/api/client/clientset/versioned"
-+	"github.com/kubeedge/kubeedge/keadm/cmd/keadm/app/cmd/util/metaclient"
++	"github.com/kubeedge/kubeedge/cloud/pkg/controllermanager/nodegroup"
 +)
 +
-+// patchVersionedClient points metaclient.VersionedKubeClient at a test server that answers
-+// the device update with the given status code.
-+func patchVersionedClient(t *testing.T, code int) *gomonkey.Patches {
-+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		w.Header().Set("Content-Type", "application/json")
-+		w.WriteHeader(code)
-+		if code == http.StatusOK {
-+			_ = json.NewEncoder(w).Encode(&v1beta1.Device{ObjectMeta: metav1.ObjectMeta{Name: "dev", Namespace: "default"}})
-+			return
-+		}
-+		_ = json.NewEncoder(w).Encode(&metav1.Status{
-+			TypeMeta: metav1.TypeMeta{Kind: "Status", APIVersion: "v1"},
-+			Status:   metav1.StatusFailure,
-+			Message:  "device dev is invalid",
-+			Reason:   metav1.StatusReasonInvalid,
-+			Code:     int32(code),
++func TestNodeSelectorOverriderApplyOverrides(t *testing.T) {
++	tests := []struct {
++		name            string
++		targetNodeGroup string
++		nodeSelector    map[string]string
++		want            map[string]string
++	}{
++		{
++			name:            "preserves existing selectors",
++			targetNodeGroup: "group-a",
++			nodeSelector: map[string]string{
++				"kubernetes.io/arch": "arm64",
++				"accelerator":        "nvidia",
++			},
++			want: map[string]string{
++				"kubernetes.io/arch":       "arm64",
++				"accelerator":              "nvidia",
++				nodegroup.LabelBelongingTo: "group-a",
++			},
++		},
++		{
++			name:            "initializes a nil selector map",
++			targetNodeGroup: "group-a",
++			want: map[string]string{
++				nodegroup.LabelBelongingTo: "group-a",
++			},
++		},
++		{
++			name:            "replaces only the stale node group",
++			targetNodeGroup: "group-a",
++			nodeSelector: map[string]string{
++				nodegroup.LabelBelongingTo: "group-b",
++				"disk":                     "ssd",
++			},
++			want: map[string]string{
++				nodegroup.LabelBelongingTo: "group-a",
++				"disk":                     "ssd",
++			},
++		},
++		{
++			name: "leaves selectors unchanged without a target group",
++			nodeSelector: map[string]string{
++				"disk": "ssd",
++			},
++			want: map[string]string{
++				"disk": "ssd",
++			},
++		},
++	}
++
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			deployment := &appsv1.Deployment{
++				TypeMeta: metav1.TypeMeta{
++					APIVersion: "apps/v1",
++					Kind:       DeploymentKind,
++				},
++				ObjectMeta: metav1.ObjectMeta{Name: "test-deployment"},
++				Spec: appsv1.DeploymentSpec{
++					Selector: &metav1.LabelSelector{MatchLabels: map[string]string{"app": "test"}},
++					Template: corev1.PodTemplateSpec{
++						ObjectMeta: metav1.ObjectMeta{Labels: map[string]string{"app": "test"}},
++						Spec: corev1.PodSpec{
++							NodeSelector: tt.nodeSelector,
++							Containers:   []corev1.Container{{Name: "test", Image: "nginx:latest"}},
++						},
++					},
++				},
++			}
++
++			raw, err := runtime.DefaultUnstructuredConverter.ToUnstructured(deployment)
++			require.NoError(t, err)
++			rawObj := &unstructured.Unstructured{Object: raw}
++
++			err = (&NodeSelectorOverrider{}).ApplyOverrides(rawObj, OverriderInfo{
++				TargetNodeGroup: tt.targetNodeGroup,
++			})
++			require.NoError(t, err)
++
++			got, err := ConvertToDeployment(rawObj)
++			require.NoError(t, err)
++			assert.Equal(t, tt.want, got.Spec.Template.Spec.NodeSelector)
++			assert.Equal(t, deployment.Spec.Template.Labels, got.Spec.Template.Labels)
++			assert.Equal(t, deployment.Spec.Template.Spec.Containers, got.Spec.Template.Spec.Containers)
 +		})
-+	}))
-+	t.Cleanup(server.Close)
-+
-+	client, err := versioned.NewForConfig(&rest.Config{Host: server.URL})
-+	assert.NoError(t, err)
-+	return gomonkey.ApplyFunc(metaclient.VersionedKubeClient, func() (versioned.Interface, error) {
-+		return client, nil
-+	})
-+}
-+
-+func TestUpdateDeviceReturnsTheServerError(t *testing.T) {
-+	patches := patchVersionedClient(t, http.StatusUnprocessableEntity)
-+	defer patches.Reset()
-+
-+	request := &DeviceRequest{Namespace: "default", DeviceName: "dev"}
-+	device := &v1beta1.Device{ObjectMeta: metav1.ObjectMeta{Name: "dev", Namespace: "default"}}
-+	res, err := request.UpdateDevice(context.Background(), device)
-+
-+	assert.Nil(t, res)
-+	assert.ErrorContains(t, err, "failed to update device default/dev")
-+	assert.ErrorContains(t, err, "device dev is invalid")
-+}
-+
-+func TestUpdateDeviceSucceeds(t *testing.T) {
-+	patches := patchVersionedClient(t, http.StatusOK)
-+	defer patches.Reset()
-+
-+	request := &DeviceRequest{Namespace: "default", DeviceName: "dev"}
-+	device := &v1beta1.Device{ObjectMeta: metav1.ObjectMeta{Name: "dev", Namespace: "default"}}
-+	res, err := request.UpdateDevice(context.Background(), device)
-+
-+	assert.NoError(t, err)
-+	assert.NotNil(t, res)
++	}
 +}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #7593** (closed): fix(router): return error when message content cannot be serialized (@shreyashsri79)
+- **PR #7592** (closed): fix(viaduct): report partial payload writes from packer Writer (@shreyashsri79)
+- **PR #7591** (closed): metamanager: avoid panic on unexpected podstatus update response (@shreyashsri79)
 - **PR #7485** (2026-11-27): keadm: report a failed device update in ctl edit device (@arshil42)
+- **PR #7477** (2026-11-28): eventbus: fail cleanly when the MQTT TLS files cannot be loaded (@BahaaMattar)
 - **PR #7476** (closed): metamanager: key edge device edits by device name (@codeafridi)
-- **PR #7458** (2026-11-20): nodegroup: add and remove the finalizer with a patch (@mkhon)
-- **PR #7454** (2026-11-19): metaserver: keep retrying when getting the CA fails (@arshil42)
-- **PR #7453** (2026-11-25): viaduct: keep sync responses that arrive before the wait starts (@arshil42)
-- **PR #7432** (2026-11-16): Upgrade docker dependency to v28.0.0 (@Shelley-BaoYue)
 
 ---
 
@@ -1394,34 +1431,35 @@ keadm: report a failed device update in ctl edit device
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in device.go
+## X. Empirical Invariant Guard in nodeselectoroverrider.go
 
 **RULE**:
-When implementing operations in `keadm/cmd/keadm/app/cmd/ctl/client/device.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kubeedge/kubeedge. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cloud/pkg/controllermanager/edgeapplication/overridemanager/nodeselectoroverrider.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kubeedge/kubeedge. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e13e8b4d`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `622eb80a`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `keadm/cmd/keadm/app/cmd/ctl/client/device.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cloud/pkg/controllermanager/edgeapplication/overridemanager/nodeselectoroverrider.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	// Do does not return the request error; it is kept in the result.
-	if err := res.Error(); err != nil {
-		return nil, fmt.Errorf("failed to update device %s/%s: %w", deviceRequest.Namespace, device.Name, err)
-	}
+			if deploymentObj.Spec.Template.Spec.NodeSelector == nil {
+				deploymentObj.Spec.Template.Spec.NodeSelector = make(map[string]string)
+			deploymentObj.Spec.Template.Spec.NodeSelector[nodegroup.LabelBelongingTo] = overriders.TargetNodeGroup
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+			nodeGroupLabel := map[string]string{
+				nodegroup.LabelBelongingTo: overriders.TargetNodeGroup,
+			deploymentObj.Spec.Template.Spec.NodeSelector = nodeGroupLabel
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e13e8b4d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `622eb80a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

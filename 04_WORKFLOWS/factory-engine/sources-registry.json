@@ -88,8 +88,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-30T21:35:49.426Z",
-    "lastVerified": "2026-12-30T21:35:49.426Z",
+    "lastChecked": "2026-12-30T22:00:17.519Z",
+    "lastVerified": "2026-12-30T22:00:17.519Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -322,12 +322,12 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-30T20:48:48.839Z",
-    "lastVerified": "2026-12-30T20:48:48.839Z",
+    "lastChecked": "2026-12-30T21:55:37.590Z",
+    "lastVerified": "2026-12-30T21:55:37.590Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "3f39f2d8e85af492ff5d15367f20059552b9bb4a91f405f16dc16bfed2d25795",
+    "contentHash": "a97df7857fd867ee3f585ecb4155eec18fd3c8161dcb5af81c56f306e95f43ee",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -2056,9 +2056,9 @@
   "tailscale-tailscale": {
     "name": "tailscale",
     "officialUrl": "https://github.com/tailscale/tailscale",
-    "lastChecked": "2026-12-30T11:47:38.923Z",
+    "lastChecked": "2026-12-30T21:55:24.913Z",
     "revisionIdentifier": "b3c6c817",
-    "lastVerified": "2026-12-30T11:47:38.923Z"
+    "lastVerified": "2026-12-30T21:55:24.913Z"
   },
   "oceanbase-oceanbase": {
     "name": "oceanbase/oceanbase",
@@ -2097,16 +2097,26 @@
   "expo-create-react-native-app": {
     "name": "create-react-native-app",
     "officialUrl": "https://github.com/expo/create-react-native-app",
-    "lastChecked": "2026-12-26T17:24:20.821Z",
+    "lastChecked": "2026-12-30T21:55:19.820Z",
     "revisionIdentifier": "3a7b11ee",
-    "lastVerified": "2026-12-26T17:24:20.821Z"
+    "lastVerified": "2026-12-30T21:55:19.820Z"
   },
   "kubeedge-kubeedge": {
-    "name": "kubeedge",
+    "name": "kubeedge/kubeedge",
     "officialUrl": "https://github.com/kubeedge/kubeedge",
-    "lastChecked": "2026-12-29T13:17:56.523Z",
-    "revisionIdentifier": "116fd32b",
-    "lastVerified": "2026-12-29T13:17:56.523Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-30T21:55:27.939Z",
+    "lastVerified": "2026-12-30T21:55:27.939Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-kubeedge-kubeedge",
+    "contentHash": "ca54f598b0ac7902f1e9f249c620954fda2ecbc18df8d85e6dcfd2717145a27d",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "fjall-rs-fjall": {
     "name": "fjall",
@@ -2720,8 +2730,8 @@
     "officialUrl": "https://github.com/ratatui/ratatui",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T21:50:21.885Z",
-    "lastVerified": "2026-12-28T21:50:21.885Z",
+    "lastChecked": "2026-12-30T21:55:14.923Z",
+    "lastVerified": "2026-12-30T21:55:14.923Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-ratatui-ratatui",
@@ -7216,9 +7226,9 @@
   "pathwaycom-serviette": {
     "name": "serviette",
     "officialUrl": "https://github.com/pathwaycom/serviette",
-    "lastChecked": "2026-12-29T08:59:23.873Z",
+    "lastChecked": "2026-12-30T21:55:27.295Z",
     "revisionIdentifier": "53c6382b",
-    "lastVerified": "2026-12-29T08:59:23.873Z"
+    "lastVerified": "2026-12-30T21:55:27.295Z"
   },
   "zvec-ai-zvec-grep": {
     "name": "zvec-ai/zvec-grep",
@@ -13398,6 +13408,23 @@
     "learningId": "learn-huggingface-edge0-audio8-tts-realistic-0-6b",
     "contentHash": "22ebc129b8f9e14128ff31ac6df8096dd4bb107051ad94128b4ed0bb16ebb8fa",
     "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-burner22-numbat": {
+    "name": "burner22/numbat",
+    "officialUrl": "https://huggingface.co/burner22/numbat",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-30T21:55:17.531Z",
+    "lastVerified": "2026-12-30T21:55:17.531Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-burner22-numbat",
+    "contentHash": "49651d7184fcaf6b8e3635174c5642931848aeccb5fceb9feb5888235e1384c0",
+    "promotedRulesCount": 3,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",

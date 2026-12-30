@@ -22979,3 +22979,6 @@ Every entry in this ledger must capture:
 | `learn-github-chaos-mesh-chaos-mesh` | `https://github.com/chaos-mesh/chaos-mesh` | `966ad37b` | Multi-dimensional audit evidence | 2026-12-30T21:35:40.031Z |
 | `learn-github-tickernelz-opencode-mem` | `https://github.com/tickernelz/opencode-mem` | `22c1e41a` | Multi-dimensional audit evidence | 2026-12-30T21:35:45.042Z |
 | `learn-dom-j-e85e7523` | `project://tickernelz-opencode-mem` | `22c1e41a` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tickernelz-opencode-mem-learnings.md` | 2026-12-30T21:36:34.192Z |
+| `learn-github-kubeedge-kubeedge` | `https://github.com/kubeedge/kubeedge` | `622eb80a` | Multi-dimensional audit evidence | 2026-12-30T21:55:30.216Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `8cfa47ad` | Multi-dimensional audit evidence | 2026-12-30T21:55:39.658Z |
+| `learn-huggingface-burner22-numbat` | `https://huggingface.co/burner22/numbat` | `hf-burner2` | Multi-dimensional audit evidence | 2026-12-30T22:00:12.849Z |

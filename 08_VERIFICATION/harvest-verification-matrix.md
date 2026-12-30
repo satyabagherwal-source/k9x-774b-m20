@@ -22946,3 +22946,6 @@
 | `CYCLE-20261230-M8L5` | `2026-12-30T21:35:40.025Z` | `chaos-mesh/chaos-mesh` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16687` | Yes (`ae3c276f...`) |
 | `CYCLE-20261230-MCGC` | `2026-12-30T21:35:45.036Z` | `tickernelz/opencode-mem` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16688` | Yes (`fab9c91a...`) |
 | `CYCLE-2026-12-30-PROJ-EVOLVE` | `2026-12-30T21:36:34.192Z` | `tickernelz-opencode-mem` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-J-E85E7523` [Domain J] | Yes (`7bd1bf5a...`) |
+| `CYCLE-20261230-BQXT` | `2026-12-30T21:55:30.209Z` | `kubeedge/kubeedge` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16689` | Yes (`ca54f598...`) |
+| `CYCLE-20261230-BY82` | `2026-12-30T21:55:39.650Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16690` | Yes (`a97df785...`) |
+| `CYCLE-20261230-HT0Q` | `2026-12-30T22:00:12.842Z` | `burner22/numbat` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16691, Rule 16692, Rule 16693` | Yes (`49651d71...`) |
