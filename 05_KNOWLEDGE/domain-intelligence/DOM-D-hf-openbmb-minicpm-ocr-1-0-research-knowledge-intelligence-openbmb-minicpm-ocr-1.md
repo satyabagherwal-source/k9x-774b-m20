@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/openbmb/MiniCPM-OCR-1.0",
   "source_version": "hf-openbmb-minicpm-ocr-1.0",
   "license": "Open-Source",
-  "timestamp": "2026-12-22T11:36:01.050Z",
+  "timestamp": "2026-12-30T16:46:02.318Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-openbmb-minicpm-ocr-1-0",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [openbmb/MiniCPM-OCR-1.0](https://huggingface.co/openbmb/MiniCPM-OCR-1.0) (Revision: `hf-openbmb`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-22T11:36:01.050Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-30T16:46:02.318Z`  
 > **Learning ID**: `learn-huggingface-openbmb-minicpm-ocr-1-0`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-openbmb-minicpm-ocr-1.0-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/openbmb/MiniCPM-OCR-1.0](https://huggingface.co/openbmb/MiniCPM-OCR-1.0))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T11:35:59.668Z  
+> **Harvest Timestamp**: 2026-12-30T16:46:00.494Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 518005 downloads | 258 likes
+- **Stars / Engagement**: 519756 downloads | 257 likes
 
 ---
 

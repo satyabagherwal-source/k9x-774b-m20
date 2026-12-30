@@ -22908,3 +22908,9 @@ Every entry in this ledger must capture:
 | `learn-github-sharkdp-fd` | `https://github.com/sharkdp/fd` | `5affead9` | Multi-dimensional audit evidence | 2026-12-30T16:21:26.670Z |
 | `learn-github-dkhamsing-open-source-ios-apps` | `https://github.com/dkhamsing/open-source-ios-apps` | `fd87d3c1` | Multi-dimensional audit evidence | 2026-12-30T16:21:31.900Z |
 | `learn-github-kube-rs-kube` | `https://github.com/kube-rs/kube` | `ea6bd87e` | Multi-dimensional audit evidence | 2026-12-30T16:21:35.330Z |
+| `learn-huggingface-openbmb-minicpm-ocr-1-0` | `https://huggingface.co/openbmb/MiniCPM-OCR-1.0` | `hf-openbmb` | Multi-dimensional audit evidence | 2026-12-30T16:46:01.789Z |
+| `learn-github-codewhale-hq-codewhale` | `https://github.com/Hmbown/Codewhale` | `6b528cec` | Multi-dimensional audit evidence | 2026-12-30T16:46:10.112Z |
+| `learn-github-react-hook-form-react-hook-form` | `https://github.com/react-hook-form/react-hook-form` | `109a78c5` | Multi-dimensional audit evidence | 2026-12-30T16:46:11.020Z |
+| `learn-github-gardener-gardener` | `https://github.com/gardener/gardener` | `4b3d3aa8` | Multi-dimensional audit evidence | 2026-12-30T16:46:15.161Z |
+| `learn-github-defguard-defguard` | `https://github.com/DefGuard/defguard` | `544de3be` | Multi-dimensional audit evidence | 2026-12-30T16:46:15.967Z |
+| `learn-dom-h-80e73d8a` | `project://react-hook-form-react-hook-form` | `109a78c5` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-hook-form-react-hook-form-learnings.md` | 2026-12-30T16:47:03.506Z |

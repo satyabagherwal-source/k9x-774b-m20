@@ -2193,10 +2193,10 @@
     "repository": "react-hook-form/react-hook-form",
     "platform": "github",
     "sourceUrl": "https://github.com/react-hook-form/react-hook-form",
-    "sourceVersion": "6b1712d6",
+    "sourceVersion": "109a78c5",
     "license": "MIT",
-    "contentHash": "b4621d4fb73267547bfde150051b47db1f62ee4dbca29a7946f4a86938ae8a13",
-    "lastHarvestedAt": "2026-12-26T10:43:09.027Z",
+    "contentHash": "b4e411abd9dc22650f150f10f5c950832c45799da148822e75323cd1b908cbec",
+    "lastHarvestedAt": "2026-12-30T16:46:11.020Z",
     "learningId": "learn-github-react-hook-form-react-hook-form"
   },
   "higress-group-higress": {
@@ -2443,10 +2443,10 @@
     "repository": "DefGuard/defguard",
     "platform": "github",
     "sourceUrl": "https://github.com/DefGuard/defguard",
-    "sourceVersion": "4ee95958",
+    "sourceVersion": "544de3be",
     "license": "NOASSERTION",
-    "contentHash": "9232ea6ef0d5b0888450da74bd1869d2ceb63e7e4b4a9610664a81e694e727d5",
-    "lastHarvestedAt": "2026-12-29T13:54:15.596Z",
+    "contentHash": "b71c231ecd9ce90bb163a5a9e9527a0d954ab4c0b7b1a3af3791bf236762a7c5",
+    "lastHarvestedAt": "2026-12-30T16:46:15.967Z",
     "learningId": "learn-github-defguard-defguard"
   },
   "tamagui-tamagui": {
@@ -2603,10 +2603,10 @@
     "repository": "codewhale-hq/Codewhale",
     "platform": "github",
     "sourceUrl": "https://github.com/Hmbown/Codewhale",
-    "sourceVersion": "431c4c6c",
+    "sourceVersion": "6b528cec",
     "license": "MIT",
-    "contentHash": "bb7d8afdcd07d9b9f52466229d68a9ac32c284a15381fe7cc7e1e8a56ff2bb9f",
-    "lastHarvestedAt": "2026-12-28T16:34:52.368Z",
+    "contentHash": "c9ebb50c71a203498cdd1181f4be3df68a3b3be9679a30d2cfd6602b255d7765",
+    "lastHarvestedAt": "2026-12-30T16:46:10.112Z",
     "learningId": "learn-github-codewhale-hq-codewhale"
   },
   "zulip-zulip": {
@@ -6893,10 +6893,10 @@
     "repository": "gardener/gardener",
     "platform": "github",
     "sourceUrl": "https://github.com/gardener/gardener",
-    "sourceVersion": "6f0f4ca5",
+    "sourceVersion": "4b3d3aa8",
     "license": "Apache-2.0",
-    "contentHash": "adbec48c0f1a74c084e0bdd30fe489011e4450045c5882a015fa8dd0b2b525bf",
-    "lastHarvestedAt": "2026-12-29T07:16:34.079Z",
+    "contentHash": "710e4dffc211c5d7fb06852f4771353739f544536095002785b94aa7bcf27dd8",
+    "lastHarvestedAt": "2026-12-30T16:46:15.161Z",
     "learningId": "learn-github-gardener-gardener"
   },
   "nirdiamant-rag_techniques": {
@@ -11415,8 +11415,8 @@
     "sourceUrl": "https://huggingface.co/openbmb/MiniCPM-OCR-1.0",
     "sourceVersion": "hf-openbmb-minicpm-ocr-1.0",
     "license": "Open-Source",
-    "contentHash": "5414ce3eecc2ab117f6d875d2d87a9e9923011438612c67a7d882d962dd0daad",
-    "lastHarvestedAt": "2026-12-22T11:36:00.641Z",
+    "contentHash": "13495e7f61387d991783c14627a4f0b00af34d34f2c4a453bb24a005e575b8ce",
+    "lastHarvestedAt": "2026-12-30T16:46:01.789Z",
     "learningId": "learn-huggingface-openbmb-minicpm-ocr-1-0"
   },
   "hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b": {

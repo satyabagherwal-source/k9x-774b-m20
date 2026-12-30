@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T16:22:05.071Z",
+  "last_updated": "2026-12-30T16:47:04.386Z",
   "directives": [
     {
       "id": "CD-001",
@@ -207257,6 +207257,59 @@
       "source_repo": "dkhamsing-open-source-ios-apps",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-592792--auto-ci-skip-generate-content.md",
+      "staged_date": "2026-12-30"
+    },
+    {
+      "id": "CD-A7C4",
+      "directive_title": "Require patched tiny_http 0.12.2 for HTTP test servers",
+      "source_repo": "hmbown-codewhale-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-A7C4-require-patched-tiny_http-0-12-2-for-http-test-servers.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-30",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-B3R5",
+      "directive_title": "🐞 fix(setValue): let the browser submit again after an invalid field changes",
+      "source_repo": "react-hook-form-react-hook-form-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-B3R5-fix-setvalue-let-the-browser-submit-again-after-an-invalid-field-changes.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-30",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-A26V",
+      "directive_title": "Update module go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc to",
+      "source_repo": "gardener/gardener",
+      "source_commit": "4b3d3aa8",
+      "staged_file": "11_INBOX/candidate-directives/CD-A26V-update-module-go-opentelemetry-io-otel-exporters-otlp-otlptrace-otlptracegrpc-to.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-30",
+      "domain_letter": "L"
+    },
+    {
+      "id": "CD-A2SF",
+      "directive_title": "port CI/e2e fixes from dev",
+      "source_repo": "DefGuard/defguard",
+      "source_commit": "544de3be",
+      "staged_file": "11_INBOX/candidate-directives/CD-A2SF-port-ci-e2e-fixes-from-dev.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-30",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-14148C",
+      "directive_title": "Require patched tiny_http 0.12.2 for HTTP test servers",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hmbown-codewhale",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-14148C-require-patched-tiny-http-0-12-2-for-htt.md",
       "staged_date": "2026-12-30"
     }
   ]

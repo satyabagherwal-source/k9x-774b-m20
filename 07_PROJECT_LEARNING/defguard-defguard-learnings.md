@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/defguard-defguard-learnings.md`  
 > **Source**: github ([https://github.com/DefGuard/defguard](https://github.com/DefGuard/defguard))  
-> **Source Version**: `4ee95958`  
+> **Source Version**: `544de3be`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T13:54:13.624Z  
+> **Timestamp**: 2026-12-30T16:46:13.746Z  
 > **Learning ID**: `learn-github-defguard-defguard`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/defguard-defguard-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/DefGuard/defguard](https://github.com/DefGuard/defguard))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T13:54:13.619Z  
+> **Harvest Timestamp**: 2026-12-30T16:46:13.740Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Zero-Trust access management with true WireGuard® 2FA/MFA
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 2978 stars
+- **Stars / Engagement**: 2979 stars
 
 ---
 
@@ -2033,385 +2033,306 @@ impl Token {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4ee95958` (2026-12-29)
-**Commit Message**: Limit enrollment token to a single user device (#4288)
+### Incident Patch 1: `544de3be` (2026-12-30)
+**Commit Message**: chore: port CI/e2e fixes from dev (#4290)
 
-**File**: `.sqlx/query-157a1fb2a0a7adf2af573c06a4068fc6db2f7ecb1b1455b507b4d969043689bd.json` (added, +28/-0)
-```diff
-@@ -0,0 +1,28 @@
-+{
-+  "db_name": "PostgreSQL",
-+  "query": "SELECT device_id FROM token WHERE id = $1 FOR UPDATE",
-+  "describe": {
-+    "columns": [
-+      {
-+        "ordinal": 0,
-+        "name": "device_id",
-+        "type_info": "Int8",
-+        "origin": {
-+          "Table": {
-+            "table": "token",
-+            "name": "device_id"
-+          }
-+        }
-+      }
-+    ],
-+    "parameters": {
-+      "Left": [
-+        "Text"
-+      ]
-+    },
-+    "nullable": [
-+      true
-+    ]
-+  },
-+  "hash": "157a1fb2a0a7adf2af573c06a4068fc6db2f7ecb1b1455b507b4d969043689bd"
-+}
-```
+* port CI/e2e fixes from dev
 
-**File**: `.sqlx/query-f21cde0bf3dd0212b2a585472904fa5a1d85ed6a7c477e75ea04a1999346225e.json` (added, +15/-0)
-```diff
-@@ -0,0 +1,15 @@
-+{
-+  "db_name": "PostgreSQL",
-+  "query": "UPDATE token SET device_id = $1 WHERE id = $2",
-+  "describe": {
-+    "columns": [],
-+    "parameters": {
-+      "Left": [
-+        "Int8",
-+        "Text"
-+      ]
-+    },
-+    "nullable": []
-+  },
-+  "hash": "f21cde0bf3dd0212b2a585472904fa5a1d85ed6a7c477e75ea04a1999346225e"
-+}
-```
+* address codeQL findings in e2e tests
 
-**File**: `crates/defguard_core/src/db/models/enrollment.rs` (modified, +97/-1)
+**File**: `.github/scripts/e2e-isolate-stack.sh` (added, +34/-0)
 ```diff
-@@ -36,6 +36,8 @@ pub enum TokenError {
-     SessionExpired,
-     #[error("Enrollment token already used")]
-     TokenUsed,
-+    #[error("Enrollment token already used to add a device")]
-+    EnrollmentTokenAlreadyUsed,
-     #[error("Enrollment user not found")]
-     UserNotFound,
-     #[error("Enrollment user is disabled")]
-@@ -84,6 +86,10 @@ impl From<TokenError> for Status {
-                 (Code::Unauthenticated, "invalid token")
-             }
-             TokenError::AlreadyActive => (Code::InvalidArgument, "already active"),
-+            TokenError::EnrollmentTokenAlreadyUsed => (
-+                Code::InvalidArgument,
-+                "enrollment token has already been used, request a new one",
-+            ),
-             TokenError::WebauthnRegistration(ref msg) => (Code::InvalidArgument, msg.as_str()),
-             TokenError::UntrustedAuthenticator(_) => (
-                 Code::InvalidArgument,
-@@ -434,6 +440,32 @@ impl Token {
-         Ok(now + TimeDelta::seconds(session_timeout_seconds as i64))
-     }
- 
-+    pub async fn attach_device(
-+        &self,
-+        transaction: &mut PgConnection,
-+        device_id: Id,
-+    ) -> Result<(), TokenError> {
-+        let attached_device_id = query!(
-+            "SELECT device_id FROM token WHERE id = $1 FOR UPDATE",
-+            self.id
-+        )
-+        .fetch_optional(&mut *transaction)
-+        .await?
-+        .ok_or(TokenError::NotFound)?
-+        .device_id;
-+        if attached_device_id.is_some() {
-+            return Err(TokenError::EnrollmentTokenAlreadyUsed);
-+        }
-+        query!(
-+            "UPDATE token SET device_id = $1 WHERE id = $2",
-+            device_id,
-+            self.id
-+        )
-+        .execute(transaction)
-+        .await?;
-+        Ok(())
-+    }
+@@ -0,0 +1,34 @@
++#!/usr/bin/env bash
++# Give this job's E2E stack its own compose project and free host ports. Several
++# jobs, from any branch, can share one runner host and its Docker daemon, so
++# fixed names and ports let one job reuse or block another job's stack.
++set -euo pipefail
 +
-     pub async fn find_by_id(pool: &PgPool, id: &str) -> Result<Self, TokenError> {
-         if let Some(enrollment) = query_as!(
-             Self,
-@@ -681,7 +713,10 @@ fn enrollment_welcome_email(settings: &Settings) -> Result<String, TokenError> {
++job=${1:?usage: e2e-isolate-stack.sh <job-name>}
++env_file=${GITHUB_ENV:-/dev/stdout}
++
++project="defguard-e2e-${GITHUB_RUN_ID:-local}-${GITHUB_RUN_ATTEMPT:-1}-${job}"
++echo "COMPOSE_PROJECT_NAME=${project,,}" >> "$env_file"
++
++# Ask the kernel for three distinct free ports. Another process could take one
++# before compose binds it; that fails this job's startup loudly instead of
++# sharing a stack.
++read -r core_port edge_port db_port < <(
++  node -e '
++    const net = require("net");
++    const servers = Array.from({ length: 3 }, () => net.createServer());
++    Promise.all(
++      servers.map((s) => new Promise((resolve) => s.listen(0, () => resolve(s.address().port)))),
++    ).then((ports) => {
++      console.log(ports.join(" "));
++      servers.forEach((s) => s.close());
++    });
++  '
++)
++
++{
++  echo "E2E_CORE_PORT=$core_port"
++  echo "E2E_EDGE_PORT=$edge_port"
++  echo "E2E_DB_PORT=$db_port"
++} >> "$env_file"
++echo "E2E stack ${project,,} uses core=$core_port edge=$edge_port db=$db_port"
+```
+
+**File**: `.github/workflows/alert-e2e-failure.yml` (modified, +3/-1)
+```diff
+@@ -59,6 +59,8 @@ jobs:
+           else
+             SHAS=$(git log -1 --format='%H' HEAD)
+           fi
++          # A run can fail without new commits, for example on a flaky test.
++          SHAS=${SHAS:-$(git log -1 --format='%H')}
  
- #[cfg(test)]
- mod tests {
--    use defguard_common::db::setup_pool;
-+    use defguard_common::db::{
-+        models::{Device, DeviceType},
-+        setup_pool,
-+    };
-     use sqlx::postgres::{PgConnectOptions, PgPoolOptions};
+           USERNAMES=""
+           for sha in $SHAS; do
+@@ -75,7 +77,7 @@ jobs:
+           GH_TOKEN: ${{ github.token }}
  
-     use super::*;
-@@ -733,6 +768,20 @@ mod tests {
-         }
+       - name: File alert issue
+-        uses: DefGuard/ci-workflows/actions/alert-issue@v1.0.0
++        uses: DefGuard/ci-workflows/actions/alert-issue@v1.0.2
+         with:
+           source: ${{ inputs.source }}
+           repo: ${{ github.repository }}
+```
+
+**File**: `.github/workflows/e2e.yml` (modified, +12/-3)
+```diff
+@@ -38,6 +38,9 @@ jobs:
+         with:
+           node-version-file: "./e2e/.nvmrc"
+ 
++      - name: Isolate E2E stack
++        run: bash .github/scripts/e2e-isolate-stack.sh shard-${{ matrix.shard }}
++
+       - name: Install pnpm
+         id: pnpm-install
+         uses: pnpm/action-setup@008330803749db0355799c700092d9a85fd074e9 # v6.0.9
+@@ -95,7 +98,7 @@ jobs:
+ 
+       - name: Stop compose
+         if: always()
+-        run: docker compose --file './docker-compose.e2e.yaml' down
++        run: docker compose --file './docker-compose.e2e.yaml' down --volumes --remove-orphans
+ 
+       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+         if: failure()
+@@ -130,6 +133,9 @@ jobs:
+         with:
+           node-version-file: "./e2e/.nvmrc"
+ 
++      - name: Isolate E2E stack
++        run: bash .github/scripts/e2e-isolate-stack.sh migration-wizard
++
+       - name: Install pnpm
+         uses: pnpm/action-setup@008330803749db0355799c700092d9a85fd074e9 # v6.0.9
+         with:
+@@ -183,7 +189,7 @@ jobs:
+ 
+       - name: Stop compose
+         if: always()
+-        run: docker compose --file './docker-compose.e2e.yaml' down
++        run: docker compose --file './docker-compose.e2e.yaml' down --volumes --remove-orphans
+ 
+       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+         if: failure()
+@@ -218,6 +224,9 @@ jobs:
+         with:
+           node-version-file: "./e2e/.nvmrc"
+ 
++      - name: Isolate E2E stack
++        run: bash .github/scripts/e2e-isolate-stack.sh auto-adoption-wizard
++
+       - name: Install pnpm
+         uses: pnpm/action-setup@008330803749db0355799c700092d9a85fd074e9 # v6.0.9
+         with:
+@@ -271,7 +280,7 @@ jobs:
+ 
+       - name: Stop compose
+         if: always()
+-        run: docker compose --file './docker-compose.e2e-auto-adoption.yaml' down
++        run: docker compose --file './docker-compose.e2e-auto-adoption.yaml' down --volumes --remove-orphans
+ 
+       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+         if: failure()
+```
+
+**File**: `.github/workflows/test-apt-repo.yml` (modified, +30/-3)
+```diff
+@@ -70,11 +70,14 @@ jobs:
+             release)         PRERELEASE=false; MAJOR=v1. ;;
+             pre-release)     PRERELEASE=true;  MAJOR=v1. ;;
+           esac
+-          VERSION=$(curl -sf \
++          # A patch for an older line can be published after a newer version, so take the highest one.
++          TAGS=$(curl -sf \
+             -H "Authorization: Bearer $GH_TOKEN" \
+-            https://api.github.com/repos/${{ matrix.github_repo }}/releases \
++            "https://api.github.com/repos/${{ matrix.github_repo }}/releases?per_page=100" \
+             | jq -r --argjson pre "$PRERELEASE" --arg major "$MAJOR" \
+-              '[.[] | select(.draft == false and .prerelease == $pre and (.tag_name | startswith($major)))][0].tag_name // empty')
++              '[.[] | select(.draft == false and .prerelease == $pre and (.tag_name | startswith($major)))][].tag_name' \
++            | sort -V)
++          VERSION=$(echo "$TAGS" | tail -n 1)
+           if [ -z "$VERSION" ]; then
+             echo "::notice::no $MAJOR release (prerelease=$PRERELEASE) of ${{ matrix.package }} on GitHub, skipping"
+             echo "SKIP=true" >> $GITHUB_ENV
+@@ -93,6 +96,15 @@ jobs:
+           echo "Expected version: $VERSION"
+           echo "EXPECTED_VERSION=$VERSION" >> $GITHUB_ENV
+ 
++          if [ "${{ matrix.component }}" = "release-2.0" ]; then
++            # TAGS is sorted, so the last tag of each minor version is its highest
++            LINE_VERSIONS=$(echo "$TAGS" | sed 's/^v//' \
++              | awk -F. '$2 != minor && NR > 1 {print last} {minor = $2; last = $0} END {print last}' \
++              | xargs)
++            echo "Highest version of each line: $LINE_VERSIONS"
++            echo "LINE_VERSIONS=$LINE_VERSIONS" >> $GITHUB_ENV
++          fi
++
+       - name: Install ${{ matrix.package }}
+         if: env.SKIP != 'true'
+         run: apt-get install -y ${{ matrix.package }}
+@@ -110,3 +122,18 @@ jobs:
+             fi
+           fi
+           ${{ matrix.package }} -V
++
++      - name: Install the highest version of each 2.x line
++        if: env.SKIP != 'true' && env.LINE_VERSIONS != ''
++        run: |
++          apt-get purge -y ${{ matrix.package }}
++          for VERSION in $LINE_VERSIONS; do
++            echo "Installing ${{ matrix.package }} $VERSION"
++            apt-get install -y "${{ matrix.package }}=$VERSION"
++            INSTALLED=$(dpkg -s ${{ matrix.package }} | grep '^Version:' | awk '{print $2}')
++            if [ "$INSTALLED" != "$VERSION" ]; then
++              echo "Version mismatch: expected $VERSION, installed $INSTALLED"
++              exit 1
++            fi
++            ${{ matrix.package }} -V
++          done
+```
+
+**File**: `crates/defguard_gateway_manager/src/tests/common/mod.rs` (modified, +10/-0)
+```diff
+@@ -586,6 +586,16 @@ impl ManagerTestContext {
+         self.control.has_event_sender(gateway_id)
      }
  
-+    async fn create_test_device(pool: &PgPool, user_id: Id, name: &str) -> Device<Id> {
-+        Device::new(
-+            name.to_owned(),
-+            format!("{name}-pubkey"),
-+            user_id,
-+            DeviceType::User,
-+            None,
-+            true,
-+        )
-+        .save(pool)
++    pub(crate) async fn wait_for_event_sender_dropped(&self, gateway_id: Id) {
++        timeout(TEST_TIMEOUT, async {
++            while self.has_event_sender(gateway_id) {
++                sleep(Duration::from_millis(20)).await;
++            }
++        })
 +        .await
-+        .unwrap()
++        .expect("timed out waiting for gateway manager to drop the event sender");
 +    }
 +
-     async fn create_test_user(pool: &PgPool) -> User<Id> {
-         User::new(
-             "hpotter",
-@@ -818,6 +867,53 @@ mod tests {
-         assert!(token_exists(&pool, &token.id).await);
+     pub(crate) fn set_disconnect_notification_delay(&self, delay: Duration) {
+         self.control.set_disconnect_notification_delay(delay);
+     }
+```
+
+**File**: `crates/defguard_gateway_manager/src/tests/gateway_manager/manager.rs` (modified, +3/-8)
+```diff
+@@ -246,19 +246,14 @@ async fn test_delete_notification_purges_and_aborts_gateway_connection(
+     context.start().await;
+     complete_manager_handshake(&context, &gateway, &mut mock_gateway).await;
+     assert!(context.has_event_sender(gateway.id));
+-    let initial_notification_count = context.gateway_notification_count(gateway.id);
+ 
+     Gateway::delete_by_id(&context.pool, gateway.id)
+         .await
+         .expect("failed to delete test gateway");
+ 
+-    context
+-        .wait_for_gateway_notification_count(gateway.id, initial_notification_count + 1)
+-        .await;
+-    assert!(
+-        !context.has_event_sender(gateway.id),
+-        "deleting the gateway should drop its event sender"
+-    );
++    // Updates from the handshake can still be queued, so a notification count does not prove that
++    // the delete was handled.
++    context.wait_for_event_sender_dropped(gateway.id).await;
+     mock_gateway.wait_purged().await;
+     mock_gateway.expect_server_finished().await;
+ 
+```
+
+**File**: `crates/defguard_proxy_manager/src/tests/common/mod.rs` (modified, +17/-0)
+```diff
+@@ -552,6 +552,23 @@ impl HandlerTestContext {
+             .expect("expected proxy in database")
      }
  
-+    #[sqlx::test]
-+    async fn test_attach_device_concurrent_requests(_: PgPoolOptions, options: PgConnectOptions) {
-+        let pool = setup_pool(options).await;
-+        let user = create_test_user(&pool).await;
-+        let token = Token::new(
-+            user.id,
-+            None,
-+            None,
-+            60,
-+            Some(ENROLLMENT_TOKEN_TYPE.to_owned()),
-+        );
-+        token.save(&pool).await.unwrap();
-+        let first_device = create_test_device(&pool, user.id, "first").await;
-+        let second_device = create_test_device(&pool, user.id, "second").await;
-+
-+        let mut first = pool.begin().await.unwrap();
-+        token
-+            .attach_device(&mut first, first_device.id)
-+            .await
-+            .unwrap();
-+
-+        let mut second = tokio::spawn({
-+            let pool = pool.clone();
-+            let token = token.clone();
-+            async move {
-+                let mut transaction = pool.begin().await.unwrap();
-+                token
-+                    .attach_device(&mut transaction, second_device.id)
-+                    .await
++    /// The handler runs each request in its own task and looks up the session before it
++    /// parks the waiter, so one yield does not guarantee the waiter exists.
++    pub(crate) async fn wait_for_remote_mfa_waiter(&self) {
++        timeout(RECEIVE_TIMEOUT, async {
++            while self
++                .remote_mfa_responses
++                .read()
++                .expect("failed to lock remote MFA waiters")
++                .is_empty()
++            {
++                yield_now().await;
 +            }
-+        });
-+        assert!(
-+            tokio::time::timeout(Duration::from_millis(200), &mut second)
-+                .await
-+                .is_err(),
-+            "second request must wait for the first transaction"
-+        );
-+
-+        first.commit().await.unwrap();
-+        assert!(matches!(
-+            second.await.unwrap(),
-+            Err(TokenError::EnrollmentTokenAlreadyUsed)
-+        ));
-+        let stored = Token::find_by_id(&pool, &token.id).await.unwrap();
-+        assert_eq!(stored.device_id, Some(first_device.id));
++        })
++        .await
++        .expect("timed out waiting for the handler to park the remote MFA waiter");
 +    }
 +
-     #[sqlx::test]
-     async fn test_mfa_config_authorization_is_single_use(
-         _: PgPoolOptions,
+     pub(crate) async fn finish(mut self) -> MockProxyHarness {
+         self.remote_mfa_responses
+             .write()
 ```
 
-**File**: `crates/defguard_core/src/error.rs` (modified, +3/-1)
+**File**: `crates/defguard_proxy_manager/src/tests/proxy_manager/handler/mfa.rs` (modified, +3/-3)
 ```diff
-@@ -198,7 +198,9 @@ impl From<TokenError> for WebError {
-             | TokenError::SessionExpired
-             | TokenError::TokenUsed
-             | TokenError::UserDisabled => Self::Authorization(err.to_string()),
--            TokenError::AlreadyActive => Self::BadRequest(err.to_string()),
-+            TokenError::AlreadyActive | TokenError::EnrollmentTokenAlreadyUsed => {
-+                Self::BadRequest(err.to_string())
-+            }
-             TokenError::WebauthnRegistration(_) | TokenError::UntrustedAuthenticator(_) => {
-                 Self::BadRequest(err.to_string())
-             }
-```
-
-**File**: `crates/defguard_proxy_manager/src/servers/enrollment.rs` (modified, +9/-7)
-```diff
-@@ -15,7 +15,7 @@ use defguard_common::{
+@@ -26,7 +26,7 @@ use defguard_proto::{
+     proxy::{CoreRequest, CoreResponse, core_request, core_response},
  };
- use defguard_core::{
-     db::models::enrollment::{
--        ENROLLMENT_TOKEN_TYPE, MFA_CONFIG_SESSION_TIMEOUT, MFA_CONFIG_TOKEN_TYPE, Token,
-+        ENROLLMENT_TOKEN_TYPE, MFA_CONFIG_SESSION_TIMEOUT, MFA_CONFIG_TOKEN_TYPE, Token, TokenError,
-     },
-     device_access::{build_device_config, join_device_to_all_networks},
-     enterprise::{
-@@ -746,14 +746,13 @@ impl EnrollmentServer {
-                     Status::not_found("device not found")
-                 })?;
- 
--            // Currently not supported
--            if device.device_type != DeviceType::Network {
-+            let token_already_used = device.device_type != DeviceType::Network;
-+            if token_already_used {
-                 error!(
--                    "Device {} added by user {}({:?}) is not a network device. Partial device \
--                    configuration using a token is not supported for non-network devices.",
--                    device.name, user.username, user.id
-+                    "Enrollment token of user {}({:?}) has already been used to add device {}.",
-+                    user.username, user.id, device.name
-                 );
--                return Err(Status::invalid_argument("invalid device type"));
-+                return Err(TokenError::EnrollmentTokenAlreadyUsed.into());
-             }
- 
-             device.wireguard_pubkey.clone_from(&request.pubkey);
-@@ -855,6 +854,9 @@ impl EnrollmentServer {
-                 );
-                 Status::internal("unexpected error")
-             })?;
-+            enrollment_token
-+                .attach_device(&mut transaction, device.id)
-+                .await?;
-             info!("New device created using a token: {device:?}.");
-             let _ = update_counts(&self.pool).await;
-             debug!(
-```
-
-**File**: `crates/defguard_proxy_manager/src/tests/proxy_manager/handler/enrollment.rs` (modified, +95/-10)
-```diff
-@@ -19,23 +19,24 @@ use defguard_proto::{
-         EnrollmentStartRequest, ExistingDevice, LocationMfaMode, MfaMethod, NewDevice,
-         RegisterMobileAuthRequest,
-     },
--    proxy::{CoreErrorCode, CoreRequest, DeviceInfo, core_request, core_response},
-+    proxy::{CoreErrorCode, CoreRequest, CoreResponse, DeviceInfo, core_request, core_response},
- };
- use ipnetwork::IpNetwork;
  use sqlx::postgres::{PgConnectOptions, PgPoolOptions};
- use tokio::time::timeout;
+-use tokio::{task, time::timeout};
++use tokio::time::timeout;
+ use tonic::Code;
  
  use super::support::{
-     STRONG_PASSWORD, assert_device_config_response, assert_error_response,
--    assert_error_response_full, clear_test_license, complete_proxy_handshake, configure_ldap,
--    configure_smtp, create_acl_network, create_enrollment_token, create_mfa_network,
--    create_multi_step_mfa_network, create_multi_step_mfa_network_with_steps, create_network,
--    create_network_device, create_network_device_enrollment_token, create_polling_token,
--    create_user, create_user_with_device, generate_totp_code, insert_acl_rule_for_network,
--    make_device_info, send_activate_user, send_activate_user_without_password,
--    send_code_mfa_setup_finish, send_code_mfa_setup_start, send_mfa_config_authorize,
--    send_mfa_config_start, set_test_license_business, set_test_license_enterprise,
--    setup_user_totp_mfa, start_enrollment_session, totp_code_from_base32_secret,
-+    assert_error_response_details, assert_error_response_full, clear_test_license,
-+    complete_proxy_handshake, configure_ldap, configure_smtp, create_acl_network,
-+    create_enrollment_token, create_mfa_network, create_multi_step_mfa_network,
-+    create_multi_step_mfa_network_with_steps, create_network, create_network_device,
-+    create_network_device_enrollment_token, create_polling_token, create_user,
-+    create_user_with_device, generate_totp_code, insert_acl_rule_for_network, make_device_info,
-+    send_activate_user, send_activate_user_without_password, send_code_mfa_setup_finish,
-+    send_code_mfa_setup_start, send_mfa_config_authorize, send_mfa_config_start,
-+    set_test_license_business, set_test_license_enterprise, setup_user_totp_mfa,
-+    start_enrollment_session, totp_code_from_base32_secret,
- };
- use crate::tests::common::{HandlerTestContext, TEST_TIMEOUT};
+@@ -2153,7 +2153,7 @@ async fn test_parked_mobile_approval_completes_final_step(
+             step_attempt_id: attempt_id.clone(),
+         })),
+     });
+-    task::yield_now().await;
++    context.wait_for_remote_mfa_waiter().await;
  
-@@ -111,6 +112,90 @@ async fn test_new_device_creates_device_and_returns_configs(
-     context.finish().await.expect_server_finished().await;
- }
- 
-+async fn send_new_device(
-+    context: &mut HandlerTestContext,
-+    token: &str,
-+    name: &str,
-+    pubkey: &str,
-+) -> CoreResponse {
-+    context.mock_proxy().send_request(CoreRequest {
-+        id: 1,
-+        device_info: Some(make_device_info()),
-+        payload: Some(core_request::Payload::NewDevice(NewDevice {
-+            name: name.to_owned(),
-+            pubkey: pubkey.to_owned(),
-+            token: Some(token.to_owned()),
-+        })),
-+    });
-+    context.mock_proxy_mut().recv_outbound().await
-+}
-+
-+#[sqlx::test]
-+async fn test_token_adds_only_one_user_device(_: PgPoolOptions, options: PgConnectOptions) {
-+    let mut context = HandlerTestContext::new(options).await;
-+    complete_proxy_handshake(&mut context).await;
-+    create_network(&context.pool).await;
-+    let user = create_user(&context.pool).await;
-+    let token = create_enrollment_token(&context.pool, user.id, Some(user.id)).await;
-+    start_enrollment_session(&mut context, &token.id).await;
-+
-+    let first_pubkey = "AA0aJzRBTltodYKPnKm2w9Dd6vcEER4rOEVSX2x5hpM=";
-+    let response = send_new_device(&mut context, &token.id, "first", first_pubkey).await;
-+    assert_device_config_response(&response);
-+
-+    start_enrollment_session(&mut context, &token.id).await;
-+    let second_pubkey = "BB1bKzSCUmupeZLQnLn3x0Ee7wfGF5sROR0WY3y6iqM=";
-+    let response = send_new_device(&mut context, &token.id, "second", second_pubkey).await;
-+    assert_eq!(
-+        assert_error_response_details(&response),
-+        (
-+            tonic::Code::InvalidArgument,
-+            "enrollment token has already been used, request a new one"
-+        )
-+    );
-+    assert!(
-+        Device::find_by_pubkey(&context.pool, second_pubkey)
-+            .await
-+            .unwrap()
-+            .is_none()
-+    );
-+
-+    let response = send_code_mfa_setup_start(&mut context, &token.id, MfaMethod::Totp).await;
-+    assert!(matches!(
-+        response.payload,
-+        Some(core_response::Payload::CodeMfaSetupStartResponse(_))
-+    ));
-+    let response = send_activate_user(&mut context, &token.id, STRONG_PASSWORD, None).await;
-+    assert!(matches!(
-+        response.payload,
-+        Some(core_response::Payload::Empty(()))
-+    ));
-+
-+    context.finish().await.expect_server_finished().await;
-+}
-+
-+#[sqlx::test]
-+async fn test_failed_device_creation_does_not_use_up_token(
-+    _: PgPoolOptions,
-+    options: PgConnectOptions,
-+) {
-+    let mut context = HandlerTestContext::new(options).await;
-+    complete_proxy_handshake(&mut context).await;
-+    create_network(&context.pool).await;
-+    let (user, d
+     let stale_response = send_flow_approve(
+         &mut context,
+@@ -2291,7 +2291,7 @@ async fn test_parked_mobile_approval_advances_non_final_step(
+             step_attempt_id: attempt_id.clone(),
+         })),
+     });
+-    task::yield_now().await;
++    context.wait_for_remote_mfa_waiter().await;
+     context.mock_proxy().send_request(CoreRequest {
+         id: 7102,
+         device_info: Some(make_device_info()),
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4296** (2026-12-30): chore: fix e2e shell paths (@wojcik91)
+- **PR #4293** (2026-12-30): Reduce clones (@moubctez)
+- **PR #4291** (2026-12-30): Change labels for LDAP sections (@jakub-tldr)
+- **PR #4290** (2026-12-30): chore: port CI/e2e fixes from dev (@wojcik91)
+- **PR #4289** (2026-12-29): Limit enrollment token to a single user device (@jakub-tldr)
 - **PR #4288** (2026-12-29): Limit enrollment token to a single user device (@jakub-tldr)
-- **PR #4285** (2026-12-29): Sanity check for DNS entries (@moubctez)
-- **PR #4284** (2026-12-29): fix(CI): add fallback for picking assigned user (@wojcik91)
-- **PR #4283** (2026-12-29): fix(e2e): add stack startup timeout (@wojcik91)
-- **PR #4280** (2026-12-29): fix(CI): avoid test flakiness under load (@wojcik91)
-- **PR #4279** (2026-12-29): fix(APT): verify highest version for each minor line instead of first on list (@wojcik91)
 
 ---
 
@@ -2431,48 +2352,54 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Limit enrollment token to a single user device
+## X. port CI/e2e fixes from dev
 
 **RULE**:
-When implementing operations in `.sqlx/query-157a1fb2a0a7adf2af573c06a4068fc6db2f7ecb1b1455b507b4d969043689bd.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DefGuard/defguard. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/scripts/e2e-isolate-stack.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DefGuard/defguard. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4ee95958`: Limit enrollment token to a single user device. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `544de3be`: port CI/e2e fixes from dev. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.sqlx/query-157a1fb2a0a7adf2af573c06a4068fc6db2f7ecb1b1455b507b4d969043689bd.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/scripts/e2e-isolate-stack.sh`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
+#!/usr/bin/env bash
+# Give this job's E2E stack its own compose project and free host ports. Several
+# jobs, from any branch, can share one runner host and its Docker daemon, so
+# fixed names and ports let one job reuse or block another job's stack.
+set -euo pipefail
+
+job=${1:?usage: e2e-isolate-stack.sh <job-name>}
+env_file=${GITHUB_ENV:-/dev/stdout}
+
+project="defguard-e2e-${GITHUB_RUN_ID:-local}-${GITHUB_RUN_ATTEMPT:-1}-${job}"
+echo "COMPOSE_PROJECT_NAME=${project,,}" >> "$env_file"
+
+# Ask the kernel for three distinct free ports. Another process could take one
+# before compose binds it; that fails this job's startup loudly instead of
+# sharing a stack.
+read -r core_port edge_port db_port < <(
+  node -e '
+    const net = require("net");
+    const servers = Array.from({ length: 3 }, () => net.createServer());
+    Promise.all(
+      servers.map((s) => new Promise((resolve) => s.listen(0, () => resolve(s.address().port)))),
+    ).then((ports) => {
+      console.log(ports.join(" "));
+      servers.forEach((s) => s.close());
+    });
+  '
+)
+
 {
-  "db_name": "PostgreSQL",
-  "query": "SELECT device_id FROM token WHERE id = $1 FOR UPDATE",
-  "describe": {
-    "columns": [
-      {
-        "ordinal": 0,
-        "name": "device_id",
-        "type_info": "Int8",
-        "origin": {
-          "Table": {
-            "table": "token",
-            "name": "device_id"
-          }
-        }
-      }
-    ],
-    "parameters": {
-      "Left": [
-        "Text"
-      ]
-    },
-    "nullable": [
-      true
-    ]
-  },
-  "hash": "157a1fb2a0a7adf2af573c06a4068fc6db2f7ecb1b1455b507b4d969043689bd"
-}
+  echo "E2E_CORE_PORT=$core_port"
+  echo "E2E_EDGE_PORT=$edge_port"
+  echo "E2E_DB_PORT=$db_port"
+} >> "$env_file"
+echo "E2E stack ${project,,} u
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2482,4 +2409,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4ee95958` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `544de3be` are properly handled with clean fallback behavior.

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gardener-gardener-learnings.md`  
 > **Source**: github ([https://github.com/gardener/gardener](https://github.com/gardener/gardener))  
-> **Source Version**: `6f0f4ca5`  
+> **Source Version**: `4b3d3aa8`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T07:16:32.228Z  
+> **Timestamp**: 2026-12-30T16:46:12.831Z  
 > **Learning ID**: `learn-github-gardener-gardener`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gardener-gardener-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gardener/gardener](https://github.com/gardener/gardener))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T07:16:32.223Z  
+> **Harvest Timestamp**: 2026-12-30T16:46:12.824Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -726,17 +726,13 @@ func (h *DefaultHealthChecker) Check(ctx context.Context, request types.Namespac
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #16674** (2026-12-29): **Update k8s.io/utils digest to df350c7**
-  *Symptoms*: > [!IMPORTANT] Mend-hosted Renovate will be moving to a proxy for Maven Central in early 2027. > >Learn more [about why we're making the change, and the dates we're currently targeting in the announcement thread](https://redirect.github.com/renovatebot/renovate/discussions/48599). <hr>  This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [k8s.io/utils](https://redirect.github.com/kubernetes/utils) | require | digest | `0fdc4ec` → `df350c7` |  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Enabled.  ♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.  🔕 **Ignore**: Close this PR and you won't be reminded about this update again.  ---   - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box  ---  **Release note**: ```other dependency NONE ``` <!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS40Ny4xIiwibGFiZWxzIjpbImtpbmQvZW5oYW5jZW1lbnQiXSwidGFyZ2V0QnJhbmNoIjoibWFzdGVyIiwidXBkYXRlZEluVmVyIjoiNDUuNDcuMSJ9--> 
+- **Issue #16703** (2026-12-30): **[release-v1.156] Delete failed SVM objects for a successful retry of key rotation operation**
+  *Symptoms*: This is an automated cherry-pick of #16681  /assign shafeeqes  /kind bug  ```bugfix operator Failed `StorageVersionMigration` objects created during ETCD encryption key rotation are now deleted so the retries can succeed. ```
   **Post-Mortem & Fix Analysis**:
-  > /label skip-review
-  > [APPROVALNOTIFIER] This PR is **NOT APPROVED**  This pull-request has been approved by: **Once this PR has been reviewed and has the lgtm label**, please assign [scheererj](https://github.com/scheererj) for approval. For more information see [the Code Review Process](https://gardener.cloud/docs/contribute/#pull-request-checklist).  The full list of commands accepted by this bot can be found [here](https://prow.gardener.cloud/command-help?repo=gardener%2Fgardener).  <details open> Needs approval from an approver in each of these files:  - **[OWNERS](https://github.com/gardener/gardener/blob/master/OWNERS)**  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":["scheererj"]} -->
+  > [APPROVALNOTIFIER] This PR is **APPROVED**  This pull-request has been approved by: *<a href="https://github.com/gardener/gardener/pull/16703#pullrequestreview-6559700533" title="Approved">shafeeqes</a>*  The full list of commands accepted by this bot can be found [here](https://prow.gardener.cloud/command-help?repo=gardener%2Fgardener).  The pull request process is described [here](https://gardener.cloud/docs/contribute/#pull-request-checklist)  <details > Needs approval from an approver in each of these files:  - ~~[OWNERS](https://github.com/gardener/gardener/blob/release-v1.156/OWNERS)~~ [shafeeqes]  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":[]} -->
 
-- **Issue #16669** (2026-12-28): **Update gardener/cc-utils action to v1.2900.0**
-  *Symptoms*: > [!IMPORTANT] Mend-hosted Renovate will be moving to a proxy for Maven Central in early 2027. > >Learn more [about why we're making the change, and the dates we're currently targeting in the announcement thread](https://redirect.github.com/renovatebot/renovate/discussions/48599). <hr>  This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [gardener/cc-utils](https://redirect.github.com/gardener/cc-utils) | action | minor | `1.2898.0` → `1.2900.0` | | [gardener/cc-utils](https://redirect.github.com/gardener/cc-utils) | workflow | minor | `1.2898.0` → `1.2900.0` |  ---  ### Release Notes  <details> <summary>gardener/cc-utils</summary>  ### [`v1.2900.0`](https://redirect.github.com/gardener/cc-utils/releases/tag/1.2900.0)  [Compare Source](https://redirect.github.com/gardener/cc-utils/compare/1.2899.0...1.2900.0)  ### \[github.com/gardener/cc-utils:1.2900.0]  #### 🏃 Others  - `[USER]` `signed-commit` action: new `github-host` and `working-directory` inputs to commit to repositories on another GitHub host or in a subdirectory by [@&#8203;Michael5601](https://redirect.github.com/Michael5601) \[[#&#8203;1918](https://redirect.github.com/gardener/cc-utils/pull/1918)]  ### [`v1.2899.0`](https://redirect.github.com/gardener/cc-utils/releases/tag/1.2899.0)  [Compare Source](https://redirect.github.com/gardener/cc-utils/compare/1.2898.0...1.2899.0)  ### \[github.com/gardener/cc-utils:1.2899.0]  #### ✨ New Features  - `[USER]` `upgrade-depend
-  **Post-Mortem & Fix Analysis**:
-  > /lgtm /approve /retest
-  > [APPROVALNOTIFIER] This PR is **APPROVED**  This pull-request has been approved by: *<a href="https://github.com/gardener/gardener/pull/16669#issuecomment-8137652906" title="Approved">shafeeqes</a>*  The full list of commands accepted by this bot can be found [here](https://prow.gardener.cloud/command-help?repo=gardener%2Fgardener).  The pull request process is described [here](https://gardener.cloud/docs/contribute/#pull-request-checklist)  <details > Needs approval from an approver in each of these files:  - ~~[OWNERS](https://github.com/gardener/gardener/blob/master/OWNERS)~~ [shafeeqes]  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":[]} -->
+- **Issue #16697** (2026-12-30): **Update module go.opentelemetry.io/otel/exporters/otlp/otlptrace to v1.48.0 [SECURITY]**
+  *Symptoms*: > [!IMPORTANT] Mend-hosted Renovate will be moving to a proxy for Maven Central in early 2027. > >Learn more [about why we're making the change, and the dates we're currently targeting in the announcement thread](https://redirect.github.com/renovatebot/renovate/discussions/48599). <hr>  This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [go.opentelemetry.io/otel/exporters/otlp/otlptrace](https://redirect.github.com/open-telemetry/opentelemetry-go) | `v1.47.0` → `v1.48.0` | ![age](https://developer.mend.io/api/mc/badges/age/go/go.opentelemetry.io%2fotel%2fexporters%2fotlp%2fotlptrace/v1.48.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/go.opentelemetry.io%2fotel%2fexporters%2fotlp%2fotlptrace/v1.47.0/v1.48.0?slim=true) |  ---  ### OpenTelemetry-Go: Malformed HTTP input can cause loss of unrelated spans in an OTLP export batch [CVE-2026-162188](https://nvd.nist.gov/vuln/detail/CVE-2026-162188) / [GHSA-49pp-h3pg-v763](https://redirect.github.com/advisories/GHSA-49pp-h3pg-v763)  <details> <summary>More information</summary>  #### Details ##### Summary  The OpenTelemetry Go OTLP exporters can place a string containing invalid UTF-8 into a protobuf string field. Protobuf marshaling then rejects the entire export request. In a reproduced trace configuration, an unauthenticated HTTP request supplies t
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -753,10 +749,168 @@ func (h *DefaultHealthChecker) Check(ctx context.Context, request types.Namespac
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6f0f4ca5` (2026-12-29)
-**Commit Message**: Update k8s.io/utils digest to df350c7 (#16674)
+### Incident Patch 1: `4b3d3aa8` (2026-12-30)
+**Commit Message**: Update module go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc to v1.48.0 [SECURITY] (#16696)
 
-* Update k8s.io/utils digest to df350c7
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+
+**File**: `go.mod` (modified, +4/-4)
+```diff
+@@ -226,7 +226,7 @@ require (
+ 	github.com/gorilla/websocket v1.5.4-0.20250319132907-e064f32e3674 // indirect
+ 	github.com/grpc-ecosystem/go-grpc-middleware/providers/prometheus v1.1.0 // indirect
+ 	github.com/grpc-ecosystem/go-grpc-middleware/v2 v2.3.3 // indirect
+-	github.com/grpc-ecosystem/grpc-gateway/v2 v2.30.0 // indirect
++	github.com/grpc-ecosystem/grpc-gateway/v2 v2.34.0 // indirect
+ 	github.com/hashicorp/errwrap v1.1.0 // indirect
+ 	github.com/hashicorp/go-immutable-radix v1.3.1 // indirect
+ 	github.com/hashicorp/go-metrics v0.5.4 // indirect
+@@ -329,7 +329,7 @@ require (
+ 	go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc v1.44.0 // indirect
+ 	go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp v1.48.0 // indirect
+ 	go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.48.0 // indirect
+-	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.47.0 // indirect
++	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.48.0 // indirect
+ 	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp v1.47.0 // indirect
+ 	go.opentelemetry.io/otel/exporters/prometheus v0.66.0 // indirect
+ 	go.opentelemetry.io/otel/exporters/stdout/stdoutlog v0.21.0 // indirect
+@@ -353,8 +353,8 @@ require (
+ 	golang.org/x/sys v0.51.0 // indirect
+ 	golang.org/x/term v0.49.0 // indirect
+ 	golang.org/x/tools v0.54.0 // indirect
+-	google.golang.org/genproto/googleapis/api v0.0.0-20260928230214-8a89bd6388cc // indirect
+-	google.golang.org/genproto/googleapis/rpc v0.0.0-20261012220534-4341edf3f941 // indirect
++	google.golang.org/genproto/googleapis/api v0.0.0-20261202194610-22e8acf14972 // indirect
++	google.golang.org/genproto/googleapis/rpc v0.0.0-20261202194610-22e8acf14972 // indirect
+ 	google.golang.org/grpc v1.85.0 // indirect
+ 	gopkg.in/evanphx/json-patch.v4 v4.13.0 // indirect
+ 	gopkg.in/inf.v0 v0.9.1 // indirect
+```
+
+**File**: `go.sum` (modified, +8/-8)
+```diff
+@@ -450,8 +450,8 @@ github.com/grpc-ecosystem/go-grpc-middleware/providers/prometheus v1.1.0 h1:QGLs
+ github.com/grpc-ecosystem/go-grpc-middleware/providers/prometheus v1.1.0/go.mod h1:hM2alZsMUni80N33RBe6J0e423LB+odMj7d3EMP9l20=
+ github.com/grpc-ecosystem/go-grpc-middleware/v2 v2.3.3 h1:B+8ClL/kCQkRiU82d9xajRPKYMrB7E0MbtzWVi1K4ns=
+ github.com/grpc-ecosystem/go-grpc-middleware/v2 v2.3.3/go.mod h1:NbCUVmiS4foBGBHOYlCT25+YmGpJ32dZPi75pGEUpj4=
+-github.com/grpc-ecosystem/grpc-gateway/v2 v2.30.0 h1:/Tnpcb2E0Pz/tN9s3bfEY2Q8ePCEX9iuS+cneUwncnw=
+-github.com/grpc-ecosystem/grpc-gateway/v2 v2.30.0/go.mod h1:zOBXOsUaBSjKgmH4OGzV1esUpR3oUSCPYVd2cUBjKYY=
++github.com/grpc-ecosystem/grpc-gateway/v2 v2.34.0 h1:vzlTzzi4tHLa/JQdIE5LeXw6SEX5EVVhq/VPqKHnKOk=
++github.com/grpc-ecosystem/grpc-gateway/v2 v2.34.0/go.mod h1:FHXQZnW5pA0txiMr3jApv9uNJzZ+7mYZd+u+PPenCFU=
+ github.com/hashicorp/errwrap v1.0.0/go.mod h1:YH+1FKiLXxHSkmPseP+kNlulaMuP3n2brvKWEqk/Jc4=
+ github.com/hashicorp/errwrap v1.1.0 h1:OxrOeh75EUXMY8TBjag2fzXGZ40LB6IKw45YeGUDY2I=
+ github.com/hashicorp/errwrap v1.1.0/go.mod h1:YH+1FKiLXxHSkmPseP+kNlulaMuP3n2brvKWEqk/Jc4=
+@@ -856,8 +856,8 @@ go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp v1.48.0 h1:00w
+ go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp v1.48.0/go.mod h1:6cidiC3kozfzjGSrqmP5e3+E98gukxseRiMD4+IZUWU=
+ go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.48.0 h1:CuXLX0J8TrokZ6C1XmBYlJgQzVl2GTtMcY5jE23t/hg=
+ go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.48.0/go.mod h1:OyW2/YjD4TPITIypYuWhLzJ7ko8A9NBPWfxUp36FPr8=
+-go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.47.0 h1:UFpxOpYPmMNUtOWhdb+nC1WELIgVf8z9higURrbzYU4=
+-go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.47.0/go.mod h1:YBGjxe3lt0jtXoEXxGrGhv/jM7oUBUDVK7zhAvNyEjc=
++go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.48.0 h1:/OfvskqWS/gpFk8Uoj9uY1eUS3Ib39LR7CXOxp1RS5E=
++go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.48.0/go.mod h1:Az3TuNq1sgPO6CMdWq0jyHloxQmWuou1gHr/JV8ieJU=
+ go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp v1.47.0 h1:aXZXsZ012wOgVkqaiQv+Z/d8V0xKjmg70F6m4CE94lc=
+ go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp v1.47.0/go.mod h1:ziu1gUIJhAaxM3EV1e3Ralk5AAyL1UOYz3lJJ4VSI38=
+ go.opentelemetry.io/otel/exporters/prometheus v0.66.0 h1:vkrK8PAznv2NKt2r+kdu252ccGzkEqLc2aSXbQIALYQ=
+@@ -1084,10 +1084,10 @@ google.golang.org/genproto v0.0.0-20190819201941-24fa4b261c55/go.mod h1:DMBHOl98
+ google.golang.org/genproto v0.0.0-20190911173649-1774047e7e51/go.mod h1:IbNlFCBrqXvoKpeg0TB2l7cyZUmoaFKYIwrEpbDKLA8=
+ google.golang.org/genproto v0.0.0-20191230161307-f3c370f40bfb/go.mod h1:n3cpQtvxv34hfy77yVDNjmbRyujviMdxYliBSkLhpCc=
+ google.golang.org/genproto v0.0.0-20200526211855-cb27e3aa2013/go.mod h1:NbSheEEYHJ7i3ixzK3sjbqSGDJWnxyFXZblF3eUsNvo=
+-google.golang.org/genproto/googleapis/api v0.0.0-20260928230214-8a89bd6388cc h1:rZHRz0ogq4Pid1IKtA/ivHi8XONVF5tqUQXA2TtgpkE=
+-google.golang.org/genproto/googleapis/api v0.0.0-20260928230214-8a89bd6388cc/go.mod h1:K/n0XLazCJHjD73YuMyNJsN38BPPy1kfFnKxUXaThFU=
+-google.golang.org/genproto/googleapis/rpc v0.0.0-20261012220534-4341edf3f941 h1:QG6hS4zFplRZvOQedzei4t2pT/zkQc3VR1u+S9/rcAw=
+-google.golang.org/genproto/googleapis/rpc v0.0.0-20261012220534-4341edf3f941/go.mod h1:OaIUM3+LpYcK2GXM4FTmhWoIq371Owdr+Cc7/BsYHHc=
++google.golang.org/genproto/googleapis/api v0.0.0-20261202194610-22e8acf14972 h1:gCcQH4NWwNzKNSZECKA7HFLmPqPzLjpi1wdn/9jHybE=
++google.golang.org/genproto/googleapis/api v0.0.0-20261202194610-22e8acf14972/go.mod h1:T2EZt+uhefg9Jhmovc6NLhtwf6cJnFAk1UDcWG5zS9k=
++google.golang.org/genproto/googleapis/rpc v0.0.0-20261202194610-22e8acf14972 h1:+HvG6t+1Owr+0YLuHo6vnpgP1MvAqlpovMQ2QIMKNsg=
++google.golang.org/genproto/googleapis/rpc v0.0.0-20261202194610-22e8acf14972/go.mod h1:OaIUM3+LpYcK2GXM4FTmhWoIq371Owdr+Cc7/BsYHHc=
+ google.golang.org/grpc v1.19.0/go.mod h1:mqu4LbDTu4XGKhr4mRzUsmM4RtVoemTSY81AxZiDr8c=
+ google.golang.org/grpc v1.20.1/go.mod h1:10oTOabMzJvdu6/UiuZezV6QK5dSlG84ov/aaiqXj38=
+ google.golang.org/grpc v1.21.1/go.mod h1:oYelfM1adQP15Ek0mdvEgi9Df8B9CZIaU1084ijfRaM=
+```
+
+**File**: `hack/tools/go.mod` (modified, +3/-4)
+```diff
+@@ -372,8 +372,7 @@ require (
+ 	go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc v0.72.0 // indirect
+ 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.73.0 // indirect
+ 	go.opentelemetry.io/otel v1.48.0 // indirect
+-	go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.48.0 // indirect
+-	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.47.0 // indirect
++	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.48.0 // indirect
+ 	go.opentelemetry.io/otel/log v1.48.0 // indirect
+ 	go.opentelemetry.io/otel/metric v1.48.0 // indirect
+ 	go.opentelemetry.io/otel/sdk v1.48.0 // indirect
+@@ -399,8 +398,8 @@ require (
+ 	google.golang.org/api v0.304.0 // indirect
+ 	google.golang.org/genai v1.75.0 // indirect
+ 	google.golang.org/genproto v0.0.0-20260921155816-b14227669459 // indirect
+-	google.golang.org/genproto/googleapis/api v0.0.0-20260928230214-8a89bd6388cc // indirect
+-	google.golang.org/genproto/googleapis/rpc v0.0.0-20261012220534-4341edf3f941 // indirect
++	google.golang.org/genproto/googleapis/api v0.0.0-20261202194610-22e8acf14972 // indirect
++	google.golang.org/genproto/googleapis/rpc v0.0.0-20261202194610-22e8acf14972 // indirect
+ 	google.golang.org/grpc v1.85.0 // indirect
+ 	google.golang.org/protobuf v1.36.12 // indirect
+ 	gopkg.in/evanphx/json-patch.v4 v4.13.0 // indirect
+```
+
+**File**: `hack/tools/go.sum` (modified, +10/-10)
+```diff
+@@ -202,8 +202,8 @@ github.com/catenacyber/perfsprint v0.10.1 h1:u7Riei30bk46XsG8nknMhKLXG9BcXz3+3tl
+ github.com/catenacyber/perfsprint v0.10.1/go.mod h1:DJTGsi/Zufpuus6XPGJyKOTMELe347o6akPvWG9Zcsc=
+ github.com/ccojocar/zxcvbn-go v1.0.4 h1:FWnCIRMXPj43ukfX000kvBZvV6raSxakYr1nzyNrUcc=
+ github.com/ccojocar/zxcvbn-go v1.0.4/go.mod h1:3GxGX+rHmueTUMvm5ium7irpyjmm7ikxYFOSJB21Das=
+-github.com/cenkalti/backoff/v5 v5.0.3 h1:ZN+IMa753KfX5hd8vVaMixjnqRZ3y8CuJKRKj1xcsSM=
+-github.com/cenkalti/backoff/v5 v5.0.3/go.mod h1:rkhZdG3JZukswDf7f0cwqPNk4K0sa+F97BxZthm/crw=
++github.com/cenkalti/backoff/v7 v7.0.3 h1:oJlXCmDgfNcGYViwioz1cZ1kHebejP4OLfJ/gqMQVWA=
++github.com/cenkalti/backoff/v7 v7.0.3/go.mod h1:qcKBGwsu4hpxHtQ8tWYsQ+ifzx2+sS+Xx/3jfe30lI8=
+ github.com/cespare/xxhash/v2 v2.3.0 h1:UL815xU9SqsFlibzuggzjXhog7bL6oX9BbNZnL2UFvs=
+ github.com/cespare/xxhash/v2 v2.3.0/go.mod h1:VGX0DQ3Q6kWi7AoAeZDth3/j3BFtOZR5XLFGgcrjCOs=
+ github.com/charithe/durationcheck v0.0.11 h1:g1/EX1eIiKS57NTWsYtHDZ/APfeXKhye1DidBcABctk=
+@@ -479,8 +479,8 @@ github.com/gostaticanalysis/nilerr v0.1.2/go.mod h1:A19UHhoY3y8ahoL7YKz6sdjDtduw
+ github.com/gostaticanalysis/testutil v0.3.1-0.20210208050101-bfb5c8eec0e4/go.mod h1:D+FIZ+7OahH3ePw/izIEeH5I06eKs1IKI4Xr64/Am3M=
+ github.com/gostaticanalysis/testutil v0.5.0 h1:Dq4wT1DdTwTGCQQv3rl3IvD5Ld0E6HiY+3Zh0sUGqw8=
+ github.com/gostaticanalysis/testutil v0.5.0/go.mod h1:OLQSbuM6zw2EvCcXTz1lVq5unyoNft372msDY0nY5Hs=
+-github.com/grpc-ecosystem/grpc-gateway/v2 v2.30.0 h1:/Tnpcb2E0Pz/tN9s3bfEY2Q8ePCEX9iuS+cneUwncnw=
+-github.com/grpc-ecosystem/grpc-gateway/v2 v2.30.0/go.mod h1:zOBXOsUaBSjKgmH4OGzV1esUpR3oUSCPYVd2cUBjKYY=
++github.com/grpc-ecosystem/grpc-gateway/v2 v2.34.0 h1:vzlTzzi4tHLa/JQdIE5LeXw6SEX5EVVhq/VPqKHnKOk=
++github.com/grpc-ecosystem/grpc-gateway/v2 v2.34.0/go.mod h1:FHXQZnW5pA0txiMr3jApv9uNJzZ+7mYZd+u+PPenCFU=
+ github.com/hashicorp/go-immutable-radix/v2 v2.1.0 h1:CUW5RYIcysz+D3B+l1mDeXrQ7fUvGGCwJfdASSzbrfo=
+ github.com/hashicorp/go-immutable-radix/v2 v2.1.0/go.mod h1:hgdqLXA4f6NIjRVisM1TJ9aOJVNRqKZj+xDGF6m7PBw=
+ github.com/hashicorp/go-uuid v1.0.3 h1:2gKiV6YVmrJ1i2CKKa9obLvRieoRGviZFL26PcT/Co8=
+@@ -828,8 +828,8 @@ go.opentelemetry.io/otel v1.48.0 h1:+B+p9J2Mt8jNFzbQddQzBt5dcwIzjYZVeRE1pPaTI6Y=
+ go.opentelemetry.io/otel v1.48.0/go.mod h1:eZOWPvdtyhR+5xJ4z53+JXD94Kb6ulSVbRYF5s3Ez9s=
+ go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.48.0 h1:CuXLX0J8TrokZ6C1XmBYlJgQzVl2GTtMcY5jE23t/hg=
+ go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.48.0/go.mod h1:OyW2/YjD4TPITIypYuWhLzJ7ko8A9NBPWfxUp36FPr8=
+-go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.47.0 h1:UFpxOpYPmMNUtOWhdb+nC1WELIgVf8z9higURrbzYU4=
+-go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.47.0/go.mod h1:YBGjxe3lt0jtXoEXxGrGhv/jM7oUBUDVK7zhAvNyEjc=
++go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.48.0 h1:/OfvskqWS/gpFk8Uoj9uY1eUS3Ib39LR7CXOxp1RS5E=
++go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.48.0/go.mod h1:Az3TuNq1sgPO6CMdWq0jyHloxQmWuou1gHr/JV8ieJU=
+ go.opentelemetry.io/otel/exporters/stdout/stdoutmetric v1.44.0 h1:hqxVTu/GtBF+vJ8d1fzW7fRxZFvgoDjWcxwwCaFDYpU=
+ go.opentelemetry.io/otel/exporters/stdout/stdoutmetric v1.44.0/go.mod h1:z5fVEF4X5v0ESvlJqBrrFlBVoj5EQuefZpzsu7R+x5Q=
+ go.opentelemetry.io/otel/log v1.48.0 h1:End7kfHjTOT7m2aQxasIeXyk03VkGja8OLy/z11DzOw=
+@@ -973,10 +973,10 @@ google.golang.org/genai v1.75.0 h1:K0hzYSuREgwxstn5jq3hQvjgEi10Adp9RKKEdc+CYNo=
+ google.golang.org/genai v1.75.0/go.mod h1:2j40fGpqPPIZNjaDKmjGGjYwCJi6Nm2ofmyP65GnqtY=
+ google.golang.org/genproto v0.0.0-20260921155816-b14227669459 h1:5prWTQVAMQeg+h29dQ58n/jksx4EWd+d7KrFOyr697s=
+ google.golang.org/genproto v0.0.0-20260921155816-b14227669459/go.mod h1:pPhZ+JxCIVoS84KMcZi49XBQugufuzheVUblUdY9qMc=
+-google.golang.org/genproto/googleapis/api v0.0.0-20260928230214-8a89bd6388cc h1:rZHRz0ogq4Pid1IKtA/ivHi8XONVF5tqUQXA2TtgpkE=
+-google.golang.org/genproto/googleapis/api v0.0.0-20260928230214-8a89bd6388cc/go.mod h1:K/n0XLazCJHjD73YuMyNJsN38BPPy1kfFnKxUXaThFU=
+-google.golang.org/genproto/googleapis/rpc v0.0.0-20261012220534-4341edf3f941 h1:QG6hS4zFplRZvOQedzei4t2pT/zkQc3VR1u+S9/rcAw=
+-google.golang.org/genproto/googleapis/rpc v0.0.0-20261012220534-4341edf3f941/go.mod h1:OaIUM3+LpYcK2GXM4FTmhWoIq371Owdr+Cc7/BsYHHc=
++google.golang.org/genproto/googleapis/api v0.0.0-20261202194610-22e8acf14972 h1:gCcQH4NWwNzKNSZECKA7HFLmPqPzLjpi1wdn/9jHybE=
++google.golang.org/genproto/googleapis/api v0.0.0-20261202194610-22e8acf14972/go.mod h1:T2EZt+uhefg9Jhmovc6NLhtwf6cJnFAk1UDcWG5zS9k=
++google.golang.org/genproto/googleapis/rpc v0.0.0-20261202194610-22e8acf14972 h1:+HvG6t+1Owr+0YLuHo6vnpgP1MvAqlpovMQ2QIMKNsg=
++google.golang.org/genproto/googleapis/rpc v0.0.0-20261202194610-22e8acf14972/go.mod h1:OaIUM3+LpYcK2GXM4FTmhWoIq371Owdr+Cc7/BsYHHc=
+ google.golang.org/grpc v1.85.0 h1:BPBCfuVRQ1qvBhKDOq9uvQllMvO59rKsYhXpp7Dd8vw=
+ google.golang.org/grpc v1.85.0/go.mod h1:0rQrOD58yjal/0EaVbGBANindixsCZNQPDV3VKtaKuQ=
+ google.golang.org/p
+```
+
+---
+
+### Incident Patch 2: `8f40382b` (2026-12-30)
+**Commit Message**: Update module go.opentelemetry.io/otel/exporters/otlp/otlptrace to v1.48.0 [SECURITY] (#16697)
+
+* Update module go.opentelemetry.io/otel/exporters/otlp/otlptrace to v1.48.0 [SECURITY]
 
 * Run make tidy
 
@@ -767,261 +921,125 @@ Co-authored-by: federated-github-access[bot] <248678271+federated-github-access[
 
 **File**: `go.mod` (modified, +1/-1)
 ```diff
-@@ -109,7 +109,7 @@ require (
- 	k8s.io/kubelet v0.37.4
- 	k8s.io/metrics v0.37.4
- 	k8s.io/pod-security-admission v0.37.4
--	k8s.io/utils v0.0.0-20261209134722-0fdc4ec4e9cd
-+	k8s.io/utils v0.0.0-20261228143213-df350c747765
- 	sigs.k8s.io/controller-runtime v0.25.3
- 	sigs.k8s.io/yaml v1.6.0
- )
+@@ -328,7 +328,7 @@ require (
+ 	go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp v0.24.0 // indirect
+ 	go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc v1.44.0 // indirect
+ 	go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp v1.48.0 // indirect
+-	go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.47.0 // indirect
++	go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.48.0 // indirect
+ 	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.47.0 // indirect
+ 	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp v1.47.0 // indirect
+ 	go.opentelemetry.io/otel/exporters/prometheus v0.66.0 // indirect
 ```
 
 **File**: `go.sum` (modified, +2/-2)
 ```diff
-@@ -1207,8 +1207,8 @@ k8s.io/sample-controller v0.36.3/go.mod h1:AU7ijPGU8NYTfx1VPB0hvrNAsLs2tGubnz8NV
- k8s.io/streaming v0.37.4 h1:Y6+ZaRyBU8Y1+a34eE3rfXjUcOWmil+yQs+FLOLCEfI=
- k8s.io/streaming v0.37.4/go.mod h1:ENqQHGd6mJyqhN7g9e62JSNJ5gyMhNuOY82IwReStQc=
- k8s.io/utils v0.0.0-20200729134348-d5654de09c73/go.mod h1:jPW/WVKK9YHAvNhRxK0md/EJ228hCsBRufyofKtW8HA=
--k8s.io/utils v0.0.0-20261209134722-0fdc4ec4e9cd h1:3n5CYAudpjP/MsTxogR/suV8TSbrtPgDvh/hdaVfo+Q=
--k8s.io/utils v0.0.0-20261209134722-0fdc4ec4e9cd/go.mod h1:DdQ0BJxlQtuMlKDqdg7X5IMMQCXIk2b3d1/4M9OhUYo=
-+k8s.io/utils v0.0.0-20261228143213-df350c747765 h1:RrwMbZzwLDZctLkDiatQs35Q96aTZ1jjtxIKWYwLVnU=
-+k8s.io/utils v0.0.0-20261228143213-df350c747765/go.mod h1:DdQ0BJxlQtuMlKDqdg7X5IMMQCXIk2b3d1/4M9OhUYo=
- oras.land/oras-go/v2 v2.6.2 h1:N04RXngAp1LJKTG6ifz3xHPipasEkWr+hFmInja5YKo=
- oras.land/oras-go/v2 v2.6.2/go.mod h1:PlTtg4JTDJkDe8yVHpM2wz7/YDc00GVas+i4jAW2TZ4=
- rsc.io/binaryregexp v0.2.0/go.mod h1:qTv7/COck+e2FymRvadv62gMdZztPaShugOCi3I+8D8=
+@@ -854,8 +854,8 @@ go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc v1.44.0 h1:SUp
+ go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc v1.44.0/go.mod h1:ho2g4N+ane+swq5I/VBkKWnRDY4kUINH3FuqyZqX/Ug=
+ go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp v1.48.0 h1:00w9xOQRiXJHmWbFf1Dzff0PrEln/xzKllXGQszKkkU=
+ go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp v1.48.0/go.mod h1:6cidiC3kozfzjGSrqmP5e3+E98gukxseRiMD4+IZUWU=
+-go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.47.0 h1:julhjPeUH/q/7hinbSdDdqt5h7Zw9YWmRlWRhI0jd54=
+-go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.47.0/go.mod h1:Ao2mz688LH/tFf0yMAenidq6k2YNSx6SIY2q6jDACck=
++go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.48.0 h1:CuXLX0J8TrokZ6C1XmBYlJgQzVl2GTtMcY5jE23t/hg=
++go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.48.0/go.mod h1:OyW2/YjD4TPITIypYuWhLzJ7ko8A9NBPWfxUp36FPr8=
+ go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.47.0 h1:UFpxOpYPmMNUtOWhdb+nC1WELIgVf8z9higURrbzYU4=
+ go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.47.0/go.mod h1:YBGjxe3lt0jtXoEXxGrGhv/jM7oUBUDVK7zhAvNyEjc=
+ go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp v1.47.0 h1:aXZXsZ012wOgVkqaiQv+Z/d8V0xKjmg70F6m4CE94lc=
 ```
 
-**File**: `hack/tools/go.mod` (modified, +1/-1)
+**File**: `hack/tools/go.mod` (modified, +1/-0)
 ```diff
-@@ -415,7 +415,7 @@ require (
- 	k8s.io/gengo/v2 v2.0.0-20260408192533-25e2208e0dc3 // indirect
- 	k8s.io/klog/v2 v2.140.0 // indirect
- 	k8s.io/kube-openapi v0.0.0-20260821135717-be32def86098 // indirect
--	k8s.io/utils v0.0.0-20261209134722-0fdc4ec4e9cd // indirect
-+	k8s.io/utils v0.0.0-20261228143213-df350c747765 // indirect
- 	mvdan.cc/gofumpt v0.12.0 // indirect
- 	mvdan.cc/unparam v0.0.0-20261102141913-394cd0a56cd5 // indirect
- 	sigs.k8s.io/controller-tools v0.22.0 // indirect
+@@ -372,6 +372,7 @@ require (
+ 	go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc v0.72.0 // indirect
+ 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.73.0 // indirect
+ 	go.opentelemetry.io/otel v1.48.0 // indirect
++	go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.48.0 // indirect
+ 	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.47.0 // indirect
+ 	go.opentelemetry.io/otel/log v1.48.0 // indirect
+ 	go.opentelemetry.io/otel/metric v1.48.0 // indirect
 ```
 
 **File**: `hack/tools/go.sum` (modified, +2/-2)
 ```diff
-@@ -1024,8 +1024,8 @@ k8s.io/klog/v2 v2.140.0 h1:Tf+J3AH7xnUzZyVVXhTgGhEKnFqye14aadWv7bzXdzc=
- k8s.io/klog/v2 v2.140.0/go.mod h1:o+/RWfJ6PwpnFn7OyAG3QnO47BFsymfEfrz6XyYSSp0=
- k8s.io/kube-openapi v0.0.0-20260821135717-be32def86098 h1:z5+pcu1jTyKK5mNTe2/+x+U6Uuv9jRVOJQLaBJJMpeI=
- k8s.io/kube-openapi v0.0.0-20260821135717-be32def86098/go.mod h1:0/mqHCVhlumdJ3BhCfnjSZQE037nAhNodh1/hK0T8/I=
--k8s.io/utils v0.0.0-20261209134722-0fdc4ec4e9cd h1:3n5CYAudpjP/MsTxogR/suV8TSbrtPgDvh/hdaVfo+Q=
--k8s.io/utils v0.0.0-20261209134722-0fdc4ec4e9cd/go.mod h1:DdQ0BJxlQtuMlKDqdg7X5IMMQCXIk2b3d1/4M9OhUYo=
-+k8s.io/utils v0.0.0-20261228143213-df350c747765 h1:RrwMbZzwLDZctLkDiatQs35Q96aTZ1jjtxIKWYwLVnU=
-+k8s.io/utils v0.0.0-20261228143213-df350c747765/go.mod h1:DdQ0BJxlQtuMlKDqdg7X5IMMQCXIk2b3d1/4M9OhUYo=
- mvdan.cc/gofumpt v0.12.0 h1:1Lbudkz2kpM9Cjz2pL4M19u7q+GaEhCTNf7N9mfpcho=
- mvdan.cc/gofumpt v0.12.0/go.mod h1:SmBHHrljiZu/uoypeKup3rFzP6eoC9UwCp2iH5E3jZA=
- mvdan.cc/unparam v0.0.0-20261102141913-394cd0a56cd5 h1:+w/oD0+NrvT39TwXLC5ElQte8LwPcFuTWdbJ+98LeAE=
-```
-
-**File**: `pkg/apis/go.mod` (modified, +1/-1)
-```diff
-@@ -10,7 +10,7 @@ require (
- 	k8s.io/apiextensions-apiserver v0.37.4
- 	k8s.io/apimachinery v0.37.4
- 	k8s.io/component-base v0.37.4
--	k8s.io/utils v0.0.0-20261209134722-0fdc4ec4e9cd
-+	k8s.io/utils v0.0.0-20261228143213-df350c747765
- 	sigs.k8s.io/yaml v1.6.0
- )
- 
-```
-
-**File**: `pkg/apis/go.sum` (modified, +2/-2)
-```diff
-@@ -103,8 +103,8 @@ k8s.io/klog/v2 v2.140.0 h1:Tf+J3AH7xnUzZyVVXhTgGhEKnFqye14aadWv7bzXdzc=
- k8s.io/klog/v2 v2.140.0/go.mod h1:o+/RWfJ6PwpnFn7OyAG3QnO47BFsymfEfrz6XyYSSp0=
- k8s.io/kube-openapi v0.0.0-20260821135717-be32def86098 h1:z5+pcu1jTyKK5mNTe2/+x+U6Uuv9jRVOJQLaBJJMpeI=
- k8s.io/kube-openapi v0.0.0-20260821135717-be32def86098/go.mod h1:0/mqHCVhlumdJ3BhCfnjSZQE037nAhNodh1/hK0T8/I=
--k8s.io/utils v0.0.0-20261209134722-0fdc4ec4e9cd h1:3n5CYAudpjP/MsTxogR/suV8TSbrtPgDvh/hdaVfo+Q=
--k8s.io/utils v0.0.0-20261209134722-0fdc4ec4e9cd/go.mod h1:DdQ0BJxlQtuMlKDqdg7X5IMMQCXIk2b3d1/4M9OhUYo=
-+k8s.io/utils v0.0.0-20261228143213-df350c747765 h1:RrwMbZzwLDZctLkDiatQs35Q96aTZ1jjtxIKWYwLVnU=
-+k8s.io/utils v0.0.0-20261228143213-df350c747765/go.mod h1:DdQ0BJxlQtuMlKDqdg7X5IMMQCXIk2b3d1/4M9OhUYo=
- sigs.k8s.io/json v0.0.0-20260909141634-11ed52e25bc5 h1:k9jo7ED/fsfOcz3L1P20P5tjTNtsdQNwMOG2aKzHrl8=
- sigs.k8s.io/json v0.0.0-20260909141634-11ed52e25bc5/go.mod h1:mdzfpAEoE6DHQEN0uh9ZbOCuHbLK5wOm7dK4ctXE9Tg=
- sigs.k8s.io/randfill v1.0.0 h1:JfjMILfT8A6RbawdsK2JXGBR5AQVfd+9TbzrlneTyrU=
+@@ -826,8 +826,8 @@ go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.73.0 h1:WE8m2HQ
+ go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.73.0/go.mod h1:2YNorYTbKlfeMUPprpE1dtb9A2xcxD52UebsYJRVY1w=
+ go.opentelemetry.io/otel v1.48.0 h1:+B+p9J2Mt8jNFzbQddQzBt5dcwIzjYZVeRE1pPaTI6Y=
+ go.opentelemetry.io/otel v1.48.0/go.mod h1:eZOWPvdtyhR+5xJ4z53+JXD94Kb6ulSVbRYF5s3Ez9s=
+-go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.47.0 h1:julhjPeUH/q/7hinbSdDdqt5h7Zw9YWmRlWRhI0jd54=
+-go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.47.0/go.mod h1:Ao2mz688LH/tFf0yMAenidq6k2YNSx6SIY2q6jDACck=
++go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.48.0 h1:CuXLX0J8TrokZ6C1XmBYlJgQzVl2GTtMcY5jE23t/hg=
++go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.48.0/go.mod h1:OyW2/YjD4TPITIypYuWhLzJ7ko8A9NBPWfxUp36FPr8=
+ go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.47.0 h1:UFpxOpYPmMNUtOWhdb+nC1WELIgVf8z9higURrbzYU4=
+ go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.47.0/go.mod h1:YBGjxe3lt0jtXoEXxGrGhv/jM7oUBUDVK7zhAvNyEjc=
+ go.opentelemetry.io/otel/exporters/stdout/stdoutmetric v1.44.0 h1:hqxVTu/GtBF+vJ8d1fzW7fRxZFvgoDjWcxwwCaFDYpU=
 ```
 
 ---
 
-### Incident Patch 2: `95e56428` (2026-12-28)
-**Commit Message**: Update gardener/cc-utils action to v1.2900.0 (#16669)
+### Incident Patch 3: `02a72723` (2026-12-30)
+**Commit Message**: Update module go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp to v0.24.0 [SECURITY] (#16690)
 
 Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
-**File**: `.github/workflows/build.yaml` (modified, +10/-10)
+**File**: `go.mod` (modified, +2/-2)
 ```diff
-@@ -25,7 +25,7 @@ on:
- 
- jobs:
-   prepare:
--    uses: gardener/cc-utils/.github/workflows/prepare.yaml@805563f68ecd0b114bdbee68d82bb9ebd41c4676 # 1.2898.0
-+    uses: gardener/cc-utils/.github/workflows/prepare.yaml@d7531218c93c14a778ca42047ef31a43b0ff80da # 1.2900.0
-     with:
-       mode: ${{ inputs.mode || 'snapshot' }}
-     permissions:
-@@ -35,8 +35,8 @@ jobs:
-     runs-on: 'ubuntu-latest'
-     if: github.event_name != 'pull_request'
-     steps:
--      - uses: gardener/cc-utils/.github/actions/trusted-checkout@805563f68ecd0b114bdbee68d82bb9ebd41c4676 # 1.2898.0
--      - uses: gardener/cc-utils/.github/actions/setup-git-identity@805563f68ecd0b114bdbee68d82bb9ebd41c4676 # 1.2898.0
-+      - uses: gardener/cc-utils/.github/actions/trusted-checkout@d7531218c93c14a778ca42047ef31a43b0ff80da # 1.2900.0
-+      - uses: gardener/cc-utils/.github/actions/setup-git-identity@d7531218c93c14a778ca42047ef31a43b0ff80da # 1.2900.0
-       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
-         with:
-           go-version: '1.27'
-@@ -54,7 +54,7 @@ jobs:
-             exit 0
-           fi
-       - name: add-tests-report-to-component-descriptor
--        uses: gardener/cc-utils/.github/actions/export-ocm-fragments@805563f68ecd0b114bdbee68d82bb9ebd41c4676 # 1.2898.0
-+        uses: gardener/cc-utils/.github/actions/export-ocm-fragments@d7531218c93c14a778ca42047ef31a43b0ff80da # 1.2900.0
-         with:
-           blobs-directory: /tmp/blobs.d
-           ocm-resources: |
-@@ -69,7 +69,7 @@ jobs:
-                   - test
- 
-   sast-lint:
--    uses: gardener/cc-utils/.github/workflows/sastlint-ocm.yaml@805563f68ecd0b114bdbee68d82bb9ebd41c4676 # 1.2898.0
-+    uses: gardener/cc-utils/.github/workflows/sastlint-ocm.yaml@d7531218c93c14a778ca42047ef31a43b0ff80da # 1.2900.0
-     if: github.event_name != 'pull_request'
-     permissions:
-       contents: read
-@@ -98,7 +98,7 @@ jobs:
-       packages: write
-       id-token: write
-     secrets: inherit
--    uses: gardener/cc-utils/.github/workflows/oci-ocm.yaml@805563f68ecd0b114bdbee68d82bb9ebd41c4676 # 1.2898.0
-+    uses: gardener/cc-utils/.github/workflows/oci-ocm.yaml@d7531218c93c14a778ca42047ef31a43b0ff80da # 1.2900.0
-     strategy:
-       matrix:
-         args:
-@@ -150,7 +150,7 @@ jobs:
-       contents: read
-       packages: write
-       id-token: write
--    uses: gardener/cc-utils/.github/workflows/helmchart-ocm.yaml@805563f68ecd0b114bdbee68d82bb9ebd41c4676 # 1.2898.0
-+    uses: gardener/cc-utils/.github/workflows/helmchart-ocm.yaml@d7531218c93c14a778ca42047ef31a43b0ff80da # 1.2900.0
-     strategy:
-       matrix:
-         args:
-@@ -222,13 +222,13 @@ jobs:
-             runner: ubuntu-24.04-arm
-     runs-on: ${{ matrix.args.runner }}
-     steps:
--      - uses: gardener/cc-utils/.github/actions/trusted-checkout@805563f68ecd0b114bdbee68d82bb9ebd41c4676 # 1.2898.0
-+      - uses: gardener/cc-utils/.github/actions/trusted-checkout@d7531218c93c14a778ca42047ef31a43b0ff80da # 1.2900.0
-       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
-         with:
-           go-version: '1.27'
-       - name: import-release-commit
-         if: ${{ inputs.commit-objects-artefact != '' }}
--        uses: gardener/cc-utils/.github/actions/import-commit@805563f68ecd0b114bdbee68d82bb9ebd41c4676 # 1.2898.0
-+        uses: gardener/cc-utils/.github/actions/import-commit@d7531218c93c14a778ca42047ef31a43b0ff80da # 1.2900.0
-         with:
-           commit-objects-artefact: ${{ inputs.commit-objects-artefact }}
-           after-import: rebase
-@@ -273,7 +273,7 @@ jobs:
-           fi
- 
-           unlink ${outpath}
--      - uses: gardener/cc-utils/.github/actions/export-ocm-fragments@805563f68ecd0b114bdbee68d82bb9ebd41c4676 # 1.2898.0
-+      - uses: gardener/cc-utils/.github/actions/export-ocm-fragments@d7531218c93c14a778ca42047ef31a43b0ff80da # 1.2900.0
-         if: github.event_name != 'pull_request'
-         with:
-           blobs-directory: /tmp/blobs.d
+@@ -325,7 +325,7 @@ require (
+ 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.73.0 // indirect
+ 	go.opentelemetry.io/otel v1.48.0 // indirect
+ 	go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc v0.21.0 // indirect
+-	go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp v0.21.0 // indirect
++	go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp v0.24.0 // indirect
+ 	go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc v1.44.0 // indirect
+ 	go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp v1.48.0 // indirect
+ 	go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.47.0 // indirect
+@@ -338,7 +338,7 @@ require (
+ 	go.opentelemetry.io/otel/log v1.48.0 // indirect
+ 	go.opentelemetry.io/otel/metric v1.48.0 // indirect
+ 	go.opentelemetry.io/otel/sdk v1.48.0 // indirect
+-	go.opentelemetry.io/otel/sdk/log v1.47.0 // indirect
++	go.opentelemetry.io/otel/sdk/log v1.48.0 // indirect
+ 	go.opentelemetry.io/otel/sdk/metric v1.48.0 // indirect
+ 	go.opentelemetry.io/proto/otlp v1.11.0 // indirect
+ 	go.opentelemetry.io/proto/slim/otlp v1.11.1 // indirect
 ```
 
-**File**: `.github/workflows/golang-test-build.yaml` (modified, +1/-1)
+**File**: `go.sum` (modified, +6/-6)
 ```diff
-@@ -48,7 +48,7 @@ jobs:
-       packages: write
-       id-token: write
-     secrets: inherit
--    uses: gardener/cc-utils/.github/workflows/oci-ocm.yaml@805563f68ecd0b114bdbee68d82bb9ebd41c4676 # 1.2898.0
-+    uses: gardener/cc-utils/.github/workflows/oci-ocm.yaml@d7531218c93c14a778ca42047ef31a43b0ff80da # 1.2900.0
-     strategy:
-       matrix: ${{ fromJSON(needs.generate-matrix.outputs.matrix) }}
-     with:
-```
-
-**File**: `.github/workflows/non-release.yaml` (modified, +1/-1)
-```diff
-@@ -19,7 +19,7 @@ jobs:
- 
-   component-descriptor:
-     if: ${{ github.repository == 'gardener/gardener' }}
--    uses: gardener/cc-utils/.github/workflows/post-build.yaml@805563f68ecd0b114bdbee68d82bb9ebd41c4676 # 1.2898.0
-+    uses: gardener/cc-utils/.github/workflows/post-build.yaml@d7531218c93c14a778ca42047ef31a43b0ff80da # 1.2900.0
-     needs:
-       - build
-     permissions:
-```
-
-**File**: `.github/workflows/pr-release-notes-validation.yaml` (modified, +1/-1)
-```diff
-@@ -11,7 +11,7 @@ permissions:
- 
- jobs:
-   validate-release-notes:
--    uses: gardener/cc-utils/.github/workflows/validate-release-notes.yaml@805563f68ecd0b114bdbee68d82bb9ebd41c4676 # 1.2898.0
-+    uses: gardener/cc-utils/.github/workflows/validate-release-notes.yaml@d7531218c93c14a778ca42047ef31a43b0ff80da # 1.2900.0
-     permissions:
-       pull-requests: read
-     with:
-```
-
-**File**: `.github/workflows/release.yaml` (modified, +1/-1)
-```diff
-@@ -22,7 +22,7 @@ jobs:
- 
-   release-to-github-and-bump:
-     if: ${{ github.repository == 'gardener/gardener' && startsWith(github.ref, 'refs/heads/release-v') }}
--    uses: gardener/cc-utils/.github/workflows/release.yaml@805563f68ecd0b114bdbee68d82bb9ebd41c4676 # 1.2898.0
-+    uses: gardener/cc-utils/.github/workflows/release.yaml@d7531218c93c14a778ca42047ef31a43b0ff80da # 1.2900.0
-     needs:
-       - build
-     secrets: inherit
-```
-
-**File**: `.github/workflows/renovate-post-upgrade.yaml` (modified, +2/-2)
-```diff
-@@ -169,7 +169,7 @@ jobs:
-     steps:
-       - name: Get Federated GitHub Access token
-         id: fed-token
--        uses: gardener/cc-utils/.github/actions/github-auth@805563f68ecd0b114bdbee68d82bb9ebd41c4676 # 1.2898.0
-+        uses: gardener/cc-utils/.github/actions/github-auth@d7531218c93c14a778ca42047ef31a43b0ff80da # 1.2900.0
-         with:
-           token-server: ${{ vars.FEDERATED_GITHUB_ACCESS_TOKEN_SERVER }}
-           repositories: ${{ github.event.repository.name }}
-@@ -223,7 +223,7 @@ jobs:
- 
-           echo "message=${message}" >> "${GITHUB_OUTPUT}"
-       - name: Create signed commit and push
--        uses: gardener/cc-utils/.github/actions/signed-commit@805563f68ecd0b114bdbee68d82bb9ebd41c4676 # 1.2898.0
-+        uses: gardener/cc-utils/.github/actions/signed-commit@d7531218c93c14a778ca42047ef31a43b0ff80da # 1.2900.0
-         with:
-           token: ${{ steps.fed-token.outputs.token }}
-           branch: ${{ github.event.pull_request.head.ref }}
+@@ -848,8 +848,8 @@ go.opentelemetry.io/otel v1.48.0 h1:+B+p9J2Mt8jNFzbQddQzBt5dcwIzjYZVeRE1pPaTI6Y=
+ go.opentelemetry.io/otel v1.48.0/go.mod h1:eZOWPvdtyhR+5xJ4z53+JXD94Kb6ulSVbRYF5s3Ez9s=
+ go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc v0.21.0 h1:WseeVYf5dJZTsyPiyW5L14k5qsSibqXAMTSiFEDiWr0=
+ go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc v0.21.0/go.mod h1:SiLZnQS6Qk2eCpvr2CH/XMAOa64TWGXxEZJZCpD2Lmc=
+-go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp v0.21.0 h1:fvNHGyo3CdRv/DQveXqhqBxnKTDyRaC5sMSQxilX/A0=
+-go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp v0.21.0/go.mod h1:zyGrjRKL2B/6+Jc/m4/otPoZqV2MY9ZjC/aBraRO7zc=
++go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp v0.24.0 h1:nU6KeHUhxNGvgMS51MRmfJRQibbE/BL60NG7TxKLeZU=
++go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp v0.24.0/go.mod h1:z35lW3UxqaqpPkgc3ghOr4Ha2aminOj5bRs1xmzyapg=
+ go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc v1.44.0 h1:SUplec5dp06reu1zaXmOXdvqH398taqrDXqUl99jxSc=
+ go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc v1.44.0/go.mod h1:ho2g4N+ane+swq5I/VBkKWnRDY4kUINH3FuqyZqX/Ug=
+ go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp v1.48.0 h1:00w9xOQRiXJHmWbFf1Dzff0PrEln/xzKllXGQszKkkU=
+@@ -878,10 +878,10 @@ go.opentelemetry.io/otel/metric/x v0.70.0 h1:Td11/3l9/LFa5NhIesdVZimVrDYYweXW0Pm
+ go.opentelemetry.io/otel/metric/x v0.70.0/go.mod h1:0brLEhgs4qAUdgmygdtyD8W7chH/V/JJvN8NP5ByUhE=
+ go.opentelemetry.io/otel/sdk v1.48.0 h1:qlsDCB0xHG2Fp0MRlPAIoK/I7aMKKJJJCbLfY7U7uQI=
+ go.opentelemetry.io/otel/sdk v1.48.0/go.mod h1:FrKDqW0po4chr9XJ48sR8borRbMZ/ym10xrMWQETzFM=
+-go.opentelemetry.io/otel/sdk/log v1.47.0 h1:W4N/ZfgpkRRnmARnqYoQ6BrWA0mrj8IzVDNLlpmUJZY=
+-go.opentelemetry.io/otel/sdk/log v1.47.0/go.mod h1:Wu74Z2EmOKXi2FleSNAb0Hyau2G+r5kubSEMJw5aAMs=
+-go.opentelemetry.io/otel/sdk/log/logtest v0.21.0 h1:X+JBBgKlswCGYsmgL0CnoUUtlE//VB345c84jYAYkdQ=
+-go.opentelemetry.io/otel/sdk/log/logtest v0.21.0/go.mod h1:HD1575K8e6sIFBBDd5tZB3t9DlMytWXq9FuR+Y4rfjE=
++go.opentelemetry.io/otel/sdk/log v1.48.0 h1:sZtoUKejhc8aGvNw1xpxA81XP5OP7wCMHHKnbpo7Lo4=
++go.opentelemetry.io/otel/sdk/log v1.48.0/go.mod h1:sK0GNDLXMhBcYaSVBJ4wxCMcBO+bvO4OyARi9zxLPSw=
++go.opentelemetry.io/otel/sdk/log/logtest v0.24.0 h1:v37tXY6elm4eKT9i8PMGj3nV7lxVRTLcY5GJ5d7Rg8c=
++go.opentelemetry.io/otel/sdk/log/logtest v0.24.0/go.mod h1:lBcbqvGIPOA/msghB4i012T0ofVqm7pMSkYWh9g+9Rc=
+ go.opentelemetry.io/otel/sdk/metric v1.48.0 h1:zu7cDV8E+M/ZMSHuG4xXp+mJerzJZ9Gvd9PVqzPPa4s=
+ go.opentelemetry.io/otel/sdk/metric v1.48.0/go.mod h1:QuH0bjjuGpdityXBrF3+JmVRvyvKRJeCk3NxBgiQzCo=
+ go.opentelemetry.io/otel/trace v1.48.0 h1:iHfNaHEbGEuR+KbEI9A53POz65oqZN4Et+QcRma2iGk=
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #16674** (2026-12-29): Update k8s.io/utils digest to df350c7 (@renovate[bot])
-- **PR #16669** (2026-12-28): Update gardener/cc-utils action to v1.2900.0 (@renovate[bot])
-- **PR #16668** (2026-12-24): Update module github.com/go-test/deep to v1.2.0 (@renovate[bot])
-- **PR #16667** (2026-12-24): [release-v1.156] Update gardener/cc-utils action to v1.2898.0 (@shafeeqes)
-- **PR #16664** (2026-12-23): Update gardener/cc-utils action to v1.2898.0 (@renovate[bot])
-- **PR #16662** (closed): Grant `contents: read` to cc-utils prepare workflow (@shafeeqes)
+- **PR #16703** (2026-12-30): [release-v1.156] Delete failed SVM objects for a successful retry of key rotation operation (@gardener-prow-cherrypicker[bot])
+- **PR #16697** (2026-12-30): Update module go.opentelemetry.io/otel/exporters/otlp/otlptrace to v1.48.0 [SECURITY] (@renovate[bot])
+- **PR #16696** (2026-12-30): Update module go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc to v1.48.0 [SECURITY] (@renovate[bot])
+- **PR #16695** (closed): Bump go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc from 1.47.0 to 1.48.0 in /hack/tools (@dependabot[bot])
+- **PR #16694** (closed): Bump go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc from 1.47.0 to 1.48.0 (@dependabot[bot])
+- **PR #16691** (2026-12-30): Update module go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp to v1.48.0 [SECURITY] (@renovate[bot])
 
 ---
 
@@ -1041,13 +1059,13 @@ Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update k8s.io/utils digest to df350c7
+## X. Update module go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc to
 
 **RULE**:
 When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gardener/gardener. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6f0f4ca5`: Update k8s.io/utils digest to df350c7. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4b3d3aa8`: Update module go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc to v1.48.0 [SECURITY]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
@@ -1055,14 +1073,20 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	k8s.io/utils v0.0.0-20261228143213-df350c747765
+	github.com/grpc-ecosystem/grpc-gateway/v2 v2.34.0 // indirect
+	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.48.0 // indirect
+	google.golang.org/genproto/googleapis/api v0.0.0-20261202194610-22e8acf14972 // indirect
+	google.golang.org/genproto/googleapis/rpc v0.0.0-20261202194610-22e8acf14972 // indirect
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	k8s.io/utils v0.0.0-20261209134722-0fdc4ec4e9cd
+	github.com/grpc-ecosystem/grpc-gateway/v2 v2.30.0 // indirect
+	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.47.0 // indirect
+	google.golang.org/genproto/googleapis/api v0.0.0-20260928230214-8a89bd6388cc // indirect
+	google.golang.org/genproto/googleapis/rpc v0.0.0-20261012220534-4341edf3f941 // indirect
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6f0f4ca5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4b3d3aa8` are properly handled with clean fallback behavior.

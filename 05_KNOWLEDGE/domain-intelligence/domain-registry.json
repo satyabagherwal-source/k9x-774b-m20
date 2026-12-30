@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T16:22:05.532Z",
-  "total_records": 5053,
+  "last_updated": "2026-12-30T16:47:05.067Z",
+  "total_records": 5054,
   "domains": {
     "A": {
       "total": 64,
@@ -2773,7 +2773,7 @@
       ]
     },
     "H": {
-      "total": 1380,
+      "total": 1381,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4154,7 +4154,8 @@
         "domain_intelligence-technical-construction-intelligence-beautifulrem-tdl-next-core-invariants",
         "domain_intelligence-technical-construction-intelligence-beautifulrem-tdl-next-learnings-core-invaria",
         "DOM-H-3F98EEF4",
-        "DOM-H-8B28748F"
+        "DOM-H-8B28748F",
+        "DOM-H-80E73D8A"
       ]
     },
     "I": {
@@ -12656,8 +12657,8 @@
       "title": "Technical Construction Intelligence: react-hook-form/react-hook-form Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-hook-form-react-hook-form-technical-construction-intelligence-react-hook-f.md",
       "repository": "react-hook-form/react-hook-form",
-      "content_hash": "29a8b7c7c49c404067ca70c3fadefa8bf53ee6ed4b1590a67db071238a3a22cd",
-      "created_at": "2026-12-26T10:43:11.022Z"
+      "content_hash": "48a936ed3c4aae244570b804a8cb52f09381fc700152509b5391dd62ec58a0a6",
+      "created_at": "2026-12-30T16:46:12.099Z"
     },
     "DOM-D-D194A6F7": {
       "record_id": "DOM-D-D194A6F7",
@@ -14642,8 +14643,8 @@
       "title": "Deployment & Operations Intelligence: gardener/gardener Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-gardener-gardener-deployment-operations-intelligence-gardener-gardener-core-inva.md",
       "repository": "gardener/gardener",
-      "content_hash": "679d3c04394f14ce9e3e95cbb926b37aca1e654c8bd2b074e8f919874cf9bea3",
-      "created_at": "2026-12-29T07:16:34.928Z"
+      "content_hash": "90c84e524e2aa38b57dd555b86c1c67a3b5ddace4d3cfa6687102ad7cbf4bc4a",
+      "created_at": "2026-12-30T16:46:16.489Z"
     },
     "domain_intelligence-design-intelligence-openai-whisper-large-v3-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-openai-whisper-large-v3-core-invariants",
@@ -18892,10 +18893,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
       "repository": "codewhale-hq/Codewhale",
-      "content_hash": "ff0377c2c5f38809dcc08844acaa054215de273990a915bbf8eedf42103fa54b",
-      "created_at": "2026-12-30T00:58:56.506Z"
+      "content_hash": "8b6823622123f1d93dff1e4f9933a81140de812e897c42ff91f36f894992439a",
+      "created_at": "2026-12-30T16:46:11.324Z"
     },
     "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants",
@@ -21385,8 +21386,8 @@
       "title": "Architecture Intelligence: hmbown-codewhale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-learnings-architecture-intelligence-hmbown-codewhale-learnings-.md",
       "repository": "hmbown-codewhale-learnings",
-      "content_hash": "aa57bcfb999d5e6f13840f9d7444ef2b3e76362863a6c65d45849a47164853c0",
-      "created_at": "2026-12-28T16:35:02.281Z"
+      "content_hash": "6f7dfc8331a357bd3ee47c683aeb2030a5adcb764287c4f3af868d8187749ac2",
+      "created_at": "2026-12-30T16:46:22.892Z"
     },
     "DOM-D-D6B073D5": {
       "record_id": "DOM-D-D6B073D5",
@@ -27596,8 +27597,8 @@
       "title": "Human & Need Intelligence: DefGuard/defguard Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-defguard-defguard-human-need-intelligence-defguard-defguard-core-invariants.md",
       "repository": "DefGuard/defguard",
-      "content_hash": "2e441d092ab0bda473b66f016de95acb1fdaf94cd690701995feff82bea0b0e1",
-      "created_at": "2026-12-29T13:54:16.521Z"
+      "content_hash": "7f18e034edfce30ea8f944ec91d9187010f71dcaaa7e00e0d206558c4475edc7",
+      "created_at": "2026-12-30T16:46:17.048Z"
     },
     "domain_intelligence-design-intelligence-sharkdp-bat-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-sharkdp-bat-learnings-core-invariants",
@@ -29657,8 +29658,8 @@
       "title": "Technical Construction Intelligence: react-hook-form-react-hook-form-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-hook-form-react-hook-form-learnings-technical-construction-intelligence-re.md",
       "repository": "react-hook-form-react-hook-form-learnings",
-      "content_hash": "a51d11ae8d61d40904e90d4d16f980d0114c576c6c25469791b7e8bdb0c907d1",
-      "created_at": "2026-12-26T10:44:17.708Z"
+      "content_hash": "24fd5faa9ac659f122c52ff76ec0eb6e8b420d1e657b488bb11e12744346309e",
+      "created_at": "2026-12-30T16:47:05.067Z"
     },
     "domain_intelligence-technical-construction-intelligence-dubzzz-fast-check-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-dubzzz-fast-check-core-invariants",
@@ -47149,8 +47150,8 @@
       "title": "Research & Knowledge Intelligence: openbmb/MiniCPM-OCR-1.0 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openbmb-minicpm-ocr-1-0-research-knowledge-intelligence-openbmb-minicpm-ocr-1.md",
       "repository": "openbmb/MiniCPM-OCR-1.0",
-      "content_hash": "35876adda90cc86ce61c25280cca24f9dcfded3d44800730ba387575eda83543",
-      "created_at": "2026-12-22T11:36:01.051Z"
+      "content_hash": "f728d57617557a0084a871b3c5fcc34904d27c81c4d8b000bd461a693e2bb51f",
+      "created_at": "2026-12-30T16:46:02.319Z"
     },
     "DOM-D-776ABDA3": {
       "record_id": "DOM-D-776ABDA3",
@@ -47200,8 +47201,8 @@
       "title": "Research & Knowledge Intelligence: hf-openbmb-minicpm-ocr-1.0-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openbmb-minicpm-ocr-1-0-learnings-research-knowledge-intelligence-hf-openbmb-.md",
       "repository": "hf-openbmb-minicpm-ocr-1.0-learnings",
-      "content_hash": "f642cac1e4c0e9a6e59da1f47092b57d17ebb3cd829ca41c1ea7a25721b0cbff",
-      "created_at": "2026-12-22T11:36:23.743Z"
+      "content_hash": "30fbe451ef24e35b9c4aec470c073c20748a65fe03b47d600b5ce21763ded733",
+      "created_at": "2026-12-30T16:46:24.883Z"
     },
     "domain_intelligence-architecture-intelligence-authzed-spicedb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-authzed-spicedb-core-invariants",
@@ -92251,6 +92252,48 @@
       "confidence": 0.86,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-30T13:58:02.365Z"
+    },
+    "DOM-H-80E73D8A": {
+      "record_id": "DOM-H-80E73D8A",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        }
+      ],
+      "title": "🐞 fix(setValue): let the browser submit again after an invalid field changes",
+      "content": "When implementing operations in `src/__tests__/useForm/handleSubmit.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react-hook-form/react-hook-form. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "7f9e2a798780d10286b3391e8fab0b4f5cb9a4bdc6039725bdae369d39641742",
+      "summary": "Prevents defects observed in production commit `904acafd`: 🐞 fix(setValue): let the browser submit again after an invalid field changes. Un -> When implementing operations in `src/__tests__/useForm/handleSubmit.test.tsx`, engineers MUST enforce rigorous boundary validation, safe sta",
+      "provenance": {
+        "source_uri": "project://react-hook-form-react-hook-form/react-hook-form-react-hook-form-learnings.md",
+        "source_version": "109a78c5",
+        "observed_at": "2026-12-30T16:46:08.675Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (react-hook-form-react-hook-form)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of react-hook-form-react-hook-form"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.69,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-30T16:47:03.412Z"
     }
   }
 }

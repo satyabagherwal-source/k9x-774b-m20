@@ -22875,3 +22875,9 @@
 | `CYCLE-20261230-E58P` | `2026-12-30T16:21:26.665Z` | `sharkdp/fd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16644` | Yes (`abe9c5ae...`) |
 | `CYCLE-20261230-E99Z` | `2026-12-30T16:21:31.895Z` | `dkhamsing/open-source-ios-apps` | Commit diff / Patch analysis | `VERIFIED` | `Rule 3068` | Yes (`44292f54...`) |
 | `CYCLE-20261230-EBX8` | `2026-12-30T16:21:35.324Z` | `kube-rs/kube` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16645` | Yes (`269f00d4...`) |
+| `CYCLE-20261230-9RG7` | `2026-12-30T16:46:01.783Z` | `openbmb/MiniCPM-OCR-1.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openbmb-minicpm-ocr-1.0-learnings.md` | Yes (`13495e7f...`) |
+| `CYCLE-20261230-9XVC` | `2026-12-30T16:46:10.104Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16646` | Yes (`c9ebb50c...`) |
+| `CYCLE-20261230-9YKN` | `2026-12-30T16:46:11.015Z` | `react-hook-form/react-hook-form` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16647` | Yes (`b4e411ab...`) |
+| `CYCLE-20261230-A1RN` | `2026-12-30T16:46:15.155Z` | `gardener/gardener` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16648` | Yes (`710e4dff...`) |
+| `CYCLE-20261230-A2E1` | `2026-12-30T16:46:15.961Z` | `DefGuard/defguard` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16649` | Yes (`b71c231e...`) |
+| `CYCLE-2026-12-30-PROJ-EVOLVE` | `2026-12-30T16:47:03.506Z` | `react-hook-form-react-hook-form` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-80E73D8A` [Domain H] | Yes (`7f9e2a79...`) |
