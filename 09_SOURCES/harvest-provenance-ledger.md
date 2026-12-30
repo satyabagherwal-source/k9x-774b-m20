@@ -22803,3 +22803,4 @@ Every entry in this ledger must capture:
 | `learn-github-tuist-tuist` | `https://github.com/tuist/tuist` | `48893b3b` | Multi-dimensional audit evidence | 2026-12-30T05:57:43.246Z |
 | `learn-github-abue-ammar-tinycast` | `https://github.com/abue-ammar/tinycast` | `13909294` | Multi-dimensional audit evidence | 2026-12-30T05:57:46.192Z |
 | `learn-dom-l-c79f195e` | `project://tuist-tuist` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tuist-tuist-learnings.md` | 2026-12-30T05:58:30.274Z |
+| `learn-huggingface-lodestones-moss-image-sft-8-steps-dmd` | `https://huggingface.co/lodestones/MOSS-Image-SFT-8-steps-dmd` | `hf-lodesto` | Multi-dimensional audit evidence | 2026-12-30T06:10:46.397Z |

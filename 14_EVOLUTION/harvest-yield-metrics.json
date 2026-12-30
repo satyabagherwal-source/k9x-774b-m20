@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T05:57:46.200Z",
-  "total_cycles_completed": 21347,
-  "total_learnings_persisted": 21347,
+  "last_updated": "2026-12-30T06:10:46.403Z",
+  "total_cycles_completed": 21348,
+  "total_learnings_persisted": 21348,
   "total_rules_promoted": 17919,
   "history": [
-    {
-      "timestamp": "2026-12-29T10:02:14.131Z",
-      "repository": "rehypejs/rehype",
-      "learningId": "learn-github-rehypejs-rehype",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-29T10:17:20.222Z",
       "repository": "kividbio/kividb",
@@ -1403,6 +1396,13 @@
       "repository": "abue-ammar/tinycast",
       "learningId": "learn-github-abue-ammar-tinycast",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T06:10:46.403Z",
+      "repository": "lodestones/MOSS-Image-SFT-8-steps-dmd",
+      "learningId": "learn-huggingface-lodestones-moss-image-sft-8-steps-dmd",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

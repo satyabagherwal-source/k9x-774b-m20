@@ -87,8 +87,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-30T05:57:50.748Z",
-    "lastVerified": "2026-12-30T05:57:50.748Z",
+    "lastChecked": "2026-12-30T06:10:57.733Z",
+    "lastVerified": "2026-12-30T06:10:57.733Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -249,9 +249,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-30T05:09:38.946Z",
+    "lastChecked": "2026-12-30T06:10:57.724Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-30T05:09:38.946Z"
+    "lastVerified": "2026-12-30T06:10:57.724Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -725,8 +725,8 @@
     "officialUrl": "https://github.com/ChrispyBacon-dev/DockFlare",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-29T22:34:59.566Z",
-    "lastVerified": "2026-12-29T22:34:59.566Z",
+    "lastChecked": "2026-12-30T06:10:52.746Z",
+    "lastVerified": "2026-12-30T06:10:52.746Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-chrispybacon-dev-dockflare",
@@ -4319,9 +4319,9 @@
   "qovery-replibyte": {
     "name": "Replibyte",
     "officialUrl": "https://github.com/Qovery/Replibyte",
-    "lastChecked": "2026-12-28T20:17:38.885Z",
+    "lastChecked": "2026-12-30T06:10:55.253Z",
     "revisionIdentifier": "5504db91",
-    "lastVerified": "2026-12-28T20:17:38.885Z"
+    "lastVerified": "2026-12-30T06:10:55.253Z"
   },
   "kucherenko-jscpd": {
     "name": "kucherenko/jscpd",
@@ -5805,9 +5805,9 @@
   "pytest-dev-pytest-testinfra": {
     "name": "pytest-testinfra",
     "officialUrl": "https://github.com/pytest-dev/pytest-testinfra",
-    "lastChecked": "2026-12-28T23:31:06.238Z",
+    "lastChecked": "2026-12-30T06:10:50.226Z",
     "revisionIdentifier": "9f940906",
-    "lastVerified": "2026-12-28T23:31:06.238Z"
+    "lastVerified": "2026-12-30T06:10:50.226Z"
   },
   "greptimeteam-greptimedb": {
     "name": "GreptimeTeam/greptimedb",
@@ -8573,9 +8573,9 @@
   "folkbench-folkbench": {
     "name": "folkbench",
     "officialUrl": "https://github.com/Folkbench/folkbench",
-    "lastChecked": "2026-12-28T06:06:26.089Z",
+    "lastChecked": "2026-12-30T06:10:42.610Z",
     "revisionIdentifier": "9474530f",
-    "lastVerified": "2026-12-28T06:06:26.089Z"
+    "lastVerified": "2026-12-30T06:10:42.610Z"
   },
   "hf-openmoss-team-moss-image-base": {
     "name": "OpenMOSS-Team/MOSS-Image-Base",
@@ -12223,5 +12223,29 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-lodestones-moss-image-sft-8-steps-dmd": {
+    "name": "lodestones/MOSS-Image-SFT-8-steps-dmd",
+    "officialUrl": "https://huggingface.co/lodestones/MOSS-Image-SFT-8-steps-dmd",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-30T06:10:45.413Z",
+    "lastVerified": "2026-12-30T06:10:45.413Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-lodestones-moss-image-sft-8-steps-dmd",
+    "contentHash": "1203d8a4cbe12ca86c9686a59aa7567e3937620105f2b08e473f3be7090e3a17",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "daveebbelaar-bama": {
+    "name": "bama",
+    "officialUrl": "https://github.com/daveebbelaar/bama",
+    "lastChecked": "2026-12-30T06:10:47.846Z",
+    "revisionIdentifier": "22dc792e",
+    "lastVerified": "2026-12-30T06:10:47.846Z"
   }
 }

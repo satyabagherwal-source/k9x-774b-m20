@@ -10385,8 +10385,8 @@
     "sourceUrl": "https://huggingface.co/lodestones/MOSS-Image-SFT-8-steps-dmd",
     "sourceVersion": "hf-lodestones-moss-image-sft-8-steps-dmd",
     "license": "Open-Source",
-    "contentHash": "a12bce84003d71d3e9441eaf971599271a114ac3acc7bdc1160512b7d54ad8c6",
-    "lastHarvestedAt": "2026-12-22T03:05:57.584Z",
+    "contentHash": "1203d8a4cbe12ca86c9686a59aa7567e3937620105f2b08e473f3be7090e3a17",
+    "lastHarvestedAt": "2026-12-30T06:10:46.397Z",
     "learningId": "learn-huggingface-lodestones-moss-image-sft-8-steps-dmd"
   },
   "ahmadhassan-bted-autoswarm-shadow-adapter": {

@@ -22770,3 +22770,4 @@
 | `CYCLE-20261230-4153` | `2026-12-30T05:57:43.239Z` | `tuist/tuist` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16568` | Yes (`366a99dc...`) |
 | `CYCLE-20261230-43EX` | `2026-12-30T05:57:46.185Z` | `abue-ammar/tinycast` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16569` | Yes (`074fdda3...`) |
 | `CYCLE-2026-12-30-PROJ-EVOLVE` | `2026-12-30T05:58:30.274Z` | `tuist-tuist` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-C79F195E` [Domain L] | Yes (`2569fb3d...`) |
+| `CYCLE-20261230-KTFC` | `2026-12-30T06:10:46.392Z` | `lodestones/MOSS-Image-SFT-8-steps-dmd` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-lodestones-moss-image-sft-8-steps-dmd-learnings.md` | Yes (`1203d8a4...`) |

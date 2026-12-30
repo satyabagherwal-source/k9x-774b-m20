@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-30T05:58:42.259Z",
+  "last_updated": "2026-12-30T06:11:04.079Z",
   "total_verified_learnings": 9451,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "590e53cff375234573585de0d4e5cbad7600aca1011694c8ce95ef89ea27e884",
+      "content_hash": "876f47e704b11ad50968cc0b0ce4b749f73f0f751ef97ccb5bdb256e511a9d76",
       "domain_letter": "D",
-      "persisted_at": "2026-12-30T03:01:48.991Z"
+      "persisted_at": "2026-12-30T06:11:00.809Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "17bc55d29e1231895b68b1510d5b72b0622d5e2fa3f99990e76b9830e1029af7",
+      "content_hash": "9a3a2da82dfacda0f1354f1f8b867f73135b13b649be8f7d4c1672f3e3c3335f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T03:01:49.432Z"
+      "persisted_at": "2026-12-30T06:11:01.116Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -253369,9 +253369,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "00e5547a232e21f9ac4be24f761a33fc8d224de389f614ca86f051d5a19aa182",
+      "content_hash": "815854777b87bec3bb68c24d299286716e883143539b0478beaf063f9e7804d9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T16:09:23.219Z"
+      "persisted_at": "2026-12-30T06:11:04.079Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -277237,9 +277237,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "db9219f46539b68cad48e483eaa45d04ccf01deae994c3539320bf182559a98f",
+      "content_hash": "0f7d13f36e0ff672acc0cf3933059cbeef124af195deeced14171fb550546a56",
       "domain_letter": "D",
-      "persisted_at": "2026-12-30T03:01:48.468Z"
+      "persisted_at": "2026-12-30T06:11:00.431Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -303074,7 +303074,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/lodestones/MOSS-Image-SFT-8-steps-dmd",
       "source_version": "hf-lodestones-moss-image-sft-8-steps-dmd",
-      "content_hash": "a12bce84003d71d3e9441eaf971599271a114ac3acc7bdc1160512b7d54ad8c6",
+      "content_hash": "1203d8a4cbe12ca86c9686a59aa7567e3937620105f2b08e473f3be7090e3a17",
       "dossier_path": "07_PROJECT_LEARNING/hf-lodestones-moss-image-sft-8-steps-dmd-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-lodestones-moss-image-sft-8-steps-dmd-learnings.md",
       "promoted_rules": [],
@@ -303083,7 +303083,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T03:05:57.126Z",
+      "verified_at": "2026-12-30T06:10:45.983Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -303100,9 +303100,9 @@
       "title": "Research & Knowledge Intelligence: lodestones/MOSS-Image-SFT-8-steps-dmd Core Invariants",
       "repository": "lodestones/MOSS-Image-SFT-8-steps-dmd",
       "source_version": "hf-lodestones-moss-image-sft-8-steps-dmd",
-      "content_hash": "f58a2cfd659805199a507dd3a0da697c2ac5f9bf25b30f86874bb131d639ee6f",
+      "content_hash": "79c10a3caf931719f4cb259bd6777477b77a76dc46555eb0c325101b40f066ac",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T03:05:57.980Z"
+      "persisted_at": "2026-12-30T06:10:46.801Z"
     },
     "rule-8991": {
       "learning_id": "rule-8991",
@@ -303188,9 +303188,9 @@
       "title": "Research & Knowledge Intelligence: hf-lodestones-moss-image-sft-8-steps-dmd-learnings Core Invariants",
       "repository": "hf-lodestones-moss-image-sft-8-steps-dmd-learnings",
       "source_version": "HEAD",
-      "content_hash": "a638aa4b916631d390f53549e23837ada1fe22f8d59920c9fdae0c3d112edb4f",
+      "content_hash": "fb53a0b20539f35d2f75462d60104cdf7652deb7817337e791867f7f2454c8e8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T03:06:11.420Z"
+      "persisted_at": "2026-12-30T06:10:58.398Z"
     },
     "agent_contract-agent-contract-freenet-freenet-core-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-freenet-freenet-core-learnings-autonomous-specialist-persona",
@@ -600998,13 +600998,13 @@
       "item_id": "candidate_directive-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-TSKO-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-L3WO-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
       "title": "graph): clear rebuild stale names and skip unchanged resolution sweeps",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "6a1eb2013e561090c00a2e5fab9bdd8767601b953e50fbc1cf331510a0a002cd",
+      "content_hash": "0210cefdff63f47936113aef3dee5627f52ec61df2629fe4f45498ccef513542",
       "domain_letter": "D",
-      "persisted_at": "2026-12-30T03:01:47.881Z"
+      "persisted_at": "2026-12-30T06:10:59.977Z"
     },
     "rule-16498": {
       "learning_id": "rule-16498",
