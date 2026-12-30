@@ -4,24 +4,24 @@
 {
   "source_repository": "gocd/gocd",
   "source_url": "https://github.com/gocd/gocd",
-  "source_version": "64e49df3",
+  "source_version": "ab4c344e",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-28T20:45:14.887Z",
+  "timestamp": "2026-12-30T03:30:49.674Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-gocd-gocd",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [gocd/gocd](https://github.com/gocd/gocd) (Revision: `64e49df3`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-28T20:45:14.887Z`  
+> **Provenance**: Harvested from [gocd/gocd](https://github.com/gocd/gocd) (Revision: `ab4c344e`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-30T03:30:49.674Z`  
 > **Learning ID**: `learn-github-gocd-gocd`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from gocd/gocd:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gocd-gocd-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gocd/gocd](https://github.com/gocd/gocd))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T20:45:12.365Z  
+> **Harvest Timestamp**: 2026-12-30T03:30:47.806Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -894,123 +894,157 @@ export class CommentRenderWidget extends MithrilViewComponent<Attrs> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bd059854` (2026-12-28)
-**Commit Message**: refactor: group security related system properties
+### Incident Patch 1: `a0b712a7` (2026-12-29)
+**Commit Message**: chore: remove vulnerability suppressions fixed by Rails 8.1
 
 Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
 
-**File**: `base/src/main/java/com/thoughtworks/go/util/SystemEnvironment.java` (modified, +7/-7)
+**File**: `build-platform/dependency-check-suppress.xml` (modified, +0/-32)
 ```diff
-@@ -125,6 +125,13 @@ public class SystemEnvironment implements Serializable, ConfigDirProvider {
-     public static final GoSystemProperty<Integer> GO_SERVER_SESSION_TIMEOUT_IN_SECONDS = new GoIntSystemProperty("go.server.session.timeout.seconds", (int) DAYS.toSeconds(14));
-     public static final GoSystemProperty<Integer> GO_SERVER_SESSION_COOKIE_MAX_AGE_IN_SECONDS = new GoIntSystemProperty("go.sessioncookie.maxage.seconds", (int) DAYS.toSeconds(14));
-     public static final GoSystemProperty<Boolean> GO_SERVER_SESSION_COOKIE_SECURE = new GoBooleanSystemProperty("go.sessioncookie.secure", false);
-+    public static final GoSystemProperty<Boolean> REAUTHENTICATION_ENABLED = new GoBooleanSystemProperty("go.security.reauthentication.enabled", true);
-+    public static final GoSystemProperty<Long> REAUTHENTICATION_TIME_INTERVAL_IN_MILLIS = new GoLongSystemProperty("go.security.reauthentication.interval", MINUTES.toMillis(30));
-+    public static final GoSystemProperty<Boolean> ENABLE_HSTS_HEADER = new GoBooleanSystemProperty("gocd.enable.hsts.header", false);
-+    public static final GoSystemProperty<Long> HSTS_HEADER_MAX_AGE_IN_SECONDS = new GoLongSystemProperty("gocd.hsts.header.max.age", DAYS.toSeconds(365));
-+    public static final GoSystemProperty<Boolean> HSTS_HEADER_INCLUDE_SUBDOMAINS = new GoBooleanSystemProperty("gocd.hsts.header.include.subdomains", false);
-+    public static final GoSystemProperty<Boolean> HSTS_HEADER_PRELOAD = new GoBooleanSystemProperty("gocd.hsts.header.preload", false);
-+    public static final GoSystemProperty<Long> EPHEMERAL_AUTO_REGISTER_KEY_EXPIRY_IN_MILLIS = new GoLongSystemProperty("gocd.ephemeral.auto.register.key.expiry.millis", MINUTES.toMillis(30));
-     public static final GoSystemProperty<String> AGENT_EXTRA_PROPERTIES = new GoStringSystemProperty("gocd.agent.extra.properties", "");
-     public static final GoSystemProperty<Long> JMS_LISTENER_BACKOFF_TIME_IN_MILLIS = new GoLongSystemProperty("go.jms.listener.backoff.time.in.milliseconds", SECONDS.toMillis(5));
+@@ -426,38 +426,6 @@
+     <vulnerabilityName regex="true">.*</vulnerabilityName>
+   </suppress>
  
-@@ -157,8 +164,6 @@ public class SystemEnvironment implements Serializable, ConfigDirProvider {
-     public static final GoSystemProperty<Integer> CONFIG_MATERIAL_POST_UPDATE_LISTENERS = new GoIntSystemProperty("config.material.post.update.threads", 2);
- 
-     public static final GoSystemProperty<String> GO_SERVER_MODE = new GoStringSystemProperty("go.server.mode", "production");
--    public static final GoSystemProperty<Boolean> REAUTHENTICATION_ENABLED = new GoBooleanSystemProperty("go.security.reauthentication.enabled", true);
--    public static final GoSystemProperty<Long> REAUTHENTICATION_TIME_INTERVAL_IN_MILLIS = new GoLongSystemProperty("go.security.reauthentication.interval", MINUTES.toMillis(30));
-     public static final GoSystemProperty<Boolean> CONSOLE_OUT_TO_STDOUT = new GoBooleanSystemProperty("go.console.stdout", false);
-     private static final GoSystemProperty<String> CONSOLE_LOG_CHARSET = new GoStringSystemProperty("go.console.log.charset", "utf-8");
-     public static final GoSystemProperty<Integer> CONSOLE_LOG_MAX_LINE_LENGTH = new GoIntSystemProperty("go.console.log.max.line.length", 1_000_000);
-@@ -173,11 +178,6 @@ public class SystemEnvironment implements Serializable, ConfigDirProvider {
-     private static final GoSystemProperty<Boolean> ENABLE_ANALYTICS_ONLY_FOR_ADMINS = new GoBooleanSystemProperty("go.enable.analytics.only.for.admins", false);
-     public static final GoSystemProperty<Long> NOTIFICATION_PLUGIN_MESSAGES_TTL_IN_MILLIS = new GoLongSystemProperty("plugins.notification.message.ttl.millis", MINUTES.toMillis(2));
- 
--    public static final GoSystemProperty<Boolean> ENABLE_HSTS_HEADER = new GoBooleanSystemProperty("gocd.enable.hsts.header", false);
--    public static final GoSystemProperty<Long> HSTS_HEADER_MAX_AGE_IN_SECONDS = new GoLongSystemProperty("gocd.hsts.header.max.age", DAYS.toSeconds(365));
--    public static final GoSystemProperty<Boolean> HSTS_HEADER_INCLUDE_SUBDOMAINS = new GoBooleanSystemProperty("gocd.hsts.header.include.subdomains", false);
--    public static final GoSystemProperty<Boolean> HSTS_HEADER_PRELOAD = new GoBooleanSystemProperty("gocd.hsts.header.preload", false);
--    public static final GoSystemProperty<Long> EPHEMERAL_AUTO_REGISTER_KEY_EXPIRY_IN_MILLIS = new GoLongSystemProperty("gocd.ephemeral.auto.register.key.expiry.millis", MINUTES.toMillis(30));
-     public static final GoSystemProperty<Float> MDU_EXPONENTIAL_BACKOFF_MULTIPLIER = new GoFloatSystemProperty("gocd.mdu.exponential.backoff.multiplier", 1.5f);
- 
-     public static final GoSystemProperty<Boolean> START_IN_MAINTENANCE_MODE = new GoBooleanSystemProperty("gocd.server.start.in.maintenance.mode", false);
+-  <suppress>
+-    <notes><![CDATA[
+-    GoCD uses a custom jruby-rack JavaServletStore to back sessions and is thus not vulnerable to these session
+-    handling issues within Rails, does not use public actions responses, and does not use each_key from Parameters.
+-    ]]></notes>
+-    <packageUrl regex="true">^pkg:gem/actionpack@.*$</packageUrl>
+-    <cve>CVE-2026-126067</cve>
+-    <cve>CVE-2026-126072</cve>
+-    <cve>CVE-2026-126073</cve>
+-    <cve>CVE-2026-126076</cve>
+-    <cve>CVE-2026-126077</cve>
+-    <cve>CVE-2026-126081</cve>
+-  </suppress>
+-  <suppress>
+-    <notes><![CDATA[
+-    GoCD is not vulnerable to these ActionView issues as does not use highlighters
+-    ]]></notes>
+-    <packageUrl regex="true">^pkg:gem/actionview@.*$</packageUrl>
+-    <cve>CVE-2026-126069</cve>
+-    <cve>CVE-2026-126070</cve>
+-    <cve>CVE-2026-126078</cve>
+-    <cve>CVE-2026-126079</cve>
+-  </suppress>
+-  <suppress>
+-    <notes><![CDATA[
+-    GoCD is not vulnerable to this ActiveSupport issue as is not used with actioncable, as is required for
+-    exploitation.
+-    ]]></notes>
+-    <packageUrl regex="true">^pkg:gem/activesupport@.*$</packageUrl>
+-    <cve>CVE-2026-126080</cve>
+-  </suppress>
+-
+   <suppress>
+     <notes><![CDATA[
+     Suppress false positives from nokogiri-java via embedded xercesImpl-2.12.2.jar which claim something specify to JBoss
 ```
 
 ---
 
-### Incident Patch 2: `e98ad264` (2026-12-28)
-**Commit Message**: chore: update SECURITY.md
+### Incident Patch 2: `5a48af25` (2026-12-29)
+**Commit Message**: build(deps): bump com.github.oshi:oshi-core from 7.9.0 to 7.9.1 (#14945)
 
-**File**: `SECURITY.md` (modified, +4/-4)
-```diff
-@@ -27,10 +27,10 @@ This represents the oldest versions which have **no known exploitable vulnerabil
- 
- | Without known vulns               | Version                                              |
- |-----------------------------------|------------------------------------------------------|
--| No >= **critical** severity vulns | >= [`24.5.0`](https://www.gocd.org/releases/#24-5-0) |
--| No >= **high** severity vulns     | >= [`26.1.0`](https://www.gocd.org/releases/#26-1-0) |
--| No >= **medium** severity vulns   | >= [`26.1.0`](https://www.gocd.org/releases/#26-1-0) |
--| No known vulns of any severity    | >= [`26.1.0`](https://www.gocd.org/releases/#26-1-0) |
-+| No >= **critical** severity vulns | >= [`26.3.0`](https://www.gocd.org/releases/#26-3-0) |
-+| No >= **high** severity vulns     | >= [`26.3.0`](https://www.gocd.org/releases/#26-3-0) |
-+| No >= **medium** severity vulns   | >= [`26.3.0`](https://www.gocd.org/releases/#26-3-0) |
-+| No known vulns of any severity    | >= [`26.3.0`](https://www.gocd.org/releases/#26-3-0) |
- 
- Please note that this does *not* mean that there are zero potential vulnerabilities known from GoCD's dependencies
- in this or subsequent versions. However where such vulnerabilities exist, none have been confirmed to be exploitable via GoCD
-```
-
----
-
-### Incident Patch 3: `64e49df3` (2026-12-28)
-**Commit Message**: build(deps-ui-dev): bump regexp_parser (#14936)
-
-Bumps [regexp_parser](https://github.com/ammar/regexp_parser) from 2.13.4 to 2.14.0.
-- [Changelog](https://github.com/ammar/regexp_parser/blob/master/CHANGELOG.md)
-- [Commits](https://github.com/ammar/regexp_parser/compare/v2.13.4...v2.14.0)
+Bumps [com.github.oshi:oshi-core](https://github.com/oshi/oshi) from 7.9.0 to 7.9.1.
+- [Release notes](https://github.com/oshi/oshi/releases)
+- [Changelog](https://github.com/oshi/oshi/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/oshi/oshi/compare/oshi-parent-7.9.0...oshi-parent-7.9.1)
 
 ---
 updated-dependencies:
-- dependency-name: regexp_parser
-  dependency-version: 2.14.0
-  dependency-type: indirect
-  update-type: version-update:semver-minor
+- dependency-name: com.github.oshi:oshi-core
+  dependency-version: 7.9.1
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
 ...
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `server/src/main/webapp/WEB-INF/rails/Gemfile.lock` (modified, +2/-2)
+**File**: `build.gradle` (modified, +1/-1)
 ```diff
-@@ -123,7 +123,7 @@ GEM
-       tsort (>= 0.2)
-       zeitwerk (~> 2.6)
-     rake (13.4.2)
--    regexp_parser (2.13.4)
-+    regexp_parser (2.14.0)
-     rspec-core (3.13.7)
-       rspec-support (~> 3.13.0)
-     rspec-expectations (3.13.6)
-@@ -235,7 +235,7 @@ CHECKSUMS
-   rails-html-sanitizer (1.7.2) sha256=a21ef45b7a6639fc8e2282473c547514cb86ae271616162a946bf89148fa2424
-   railties (7.2.4) sha256=e4b754edc7b42c9f3d6cc3048832efe634d727aa59093a03bf8a78096917f121
-   rake (13.4.2) sha256=cb825b2bd5f1f8e91ca37bddb4b9aaf345551b4731da62949be002fa89283701
--  regexp_parser (2.13.4) sha256=1d0547814f57e6f00946957bd0ca201bc42f42cfb08eee89df60998aedcd8a3b
-+  regexp_parser (2.14.0) sha256=60e5a6d8b164c8d679f4526682ebcba51d6c8e2cd0f372d2999885d46704c476
-   rspec-core (3.13.7) sha256=c64ff16d9788119805cbc6a3f4b6d87cc22417c2d25976a3330de136896b5469
-   rspec-expectations (3.13.6) sha256=bf538ca6d367ff5b0d85a87fdb5c0c6038f2cd1308a0eeba07476caa02d22f35
-   rspec-mocks (3.13.9) sha256=ea5c7ff3054a6098ca6039aacef80aec69d5a8a3ef80be8fc88337359b672a30
+@@ -130,7 +130,7 @@ def libraries = [
+   mybatisSpring       : 'org.mybatis:mybatis-spring:2.1.2',
+   mysql               : 'com.mysql:mysql-connector-j:26.10.0',
+   objenesis           : 'org.objenesis:objenesis:3.6',
+-  oshi                : 'com.github.oshi:oshi-core:7.9.0',
++  oshi                : 'com.github.oshi:oshi-core:7.9.1',
+   plexusUtils         : 'org.codehaus.plexus:plexus-utils:4.3.0',
+   postgresql          : 'org.postgresql:postgresql:42.7.15',
+   quartz              : 'org.quartz-scheduler:quartz:2.5.2',
+```
+
+---
+
+### Incident Patch 3: `f33634b2` (2026-12-29)
+**Commit Message**: build(deps-ui): bump lru-cache in /server/src/main/webapp/WEB-INF/rails (#14939)
+
+Bumps [lru-cache](https://github.com/isaacs/node-lru-cache) from 11.6.6 to 11.6.8.
+- [Release notes](https://github.com/isaacs/node-lru-cache/releases)
+- [Changelog](https://github.com/isaacs/node-lru-cache/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/isaacs/node-lru-cache/compare/v11.6.6...v11.6.8)
+
+---
+updated-dependencies:
+- dependency-name: lru-cache
+  dependency-version: 11.6.8
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `server/src/main/webapp/WEB-INF/rails/package.json` (modified, +1/-1)
+```diff
+@@ -42,7 +42,7 @@
+     "jquery": "^3.8.0",
+     "lodash": "^4.18.1",
+     "lodash-inflection": "^1.5.0",
+-    "lru-cache": "^11.6.6",
++    "lru-cache": "^11.6.8",
+     "mithril": "^2.3.8",
+     "moment": "^2.31.0",
+     "moment-duration-format": "^2.3.2",
+```
+
+**File**: `server/src/main/webapp/WEB-INF/rails/yarn.lock` (modified, +5/-5)
+```diff
+@@ -4702,7 +4702,7 @@ __metadata:
+     license-checker: "npm:^25.0.1"
+     lodash: "npm:^4.18.1"
+     lodash-inflection: "npm:^1.5.0"
+-    lru-cache: "npm:^11.6.6"
++    lru-cache: "npm:^11.6.8"
+     mini-css-extract-plugin: "npm:^2.10.2"
+     mithril: "npm:^2.3.8"
+     mockdate: "npm:^3.0.5"
+@@ -5615,10 +5615,10 @@ __metadata:
+   languageName: node
+   linkType: hard
+ 
+-"lru-cache@npm:^11.6.6":
+-  version: 11.6.6
+-  resolution: "lru-cache@npm:11.6.6"
+-  checksum: 10c0/b81a341c6b556f505ad8376789416b93c33aba618ad9f8dbfd8d1516ec8f800f3221bb5d2cbb5103daf8ddc8573302d30f1ac8f5e1a5862078b7df0c98db9a04
++"lru-cache@npm:^11.6.8":
++  version: 11.6.8
++  resolution: "lru-cache@npm:11.6.8"
++  checksum: 10c0/f425b8dd4f91c43985da6e0cb35bb55ff15fde73b56080302b252955b88520d2e03b25d2d662c328f047f88e2e71d2ecf50d980eb8aeb8141f8255285f6f59e6
+   languageName: node
+   linkType: hard
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14936** (2026-12-28): build(deps-ui-dev): bump regexp_parser from 2.13.4 to 2.14.0 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
-- **PR #14935** (2026-12-28): feat: clarify where secret references can be used in job environment variables (@chadlwilson)
-- **PR #14934** (2026-12-28): chore: ignore unnecessary id when creating notification filters (@chadlwilson)
-- **PR #14932** (2026-12-28): feat: clarify approval, disabling and deletion of agents (@chadlwilson)
-- **PR #14931** (2026-12-28): build(deps-ui-dev): fix loading of webpack config with webpack-cli 8 (@chadlwilson)
-- **PR #14930** (2026-12-28): build(deps): bump org.apache.activemq:activemq-broker from 6.4.0 to 6.4.1 (@dependabot[bot])
+- **PR #14953** (2026-12-29): perf: avoid reading pipeline locks when finding stage history (@chadlwilson)
+- **PR #14950** (2026-12-29): test: load Rails routes before running specs (@chadlwilson)
+- **PR #14948** (2026-12-29): perf: scale default H2 cache with heap and allow it to be configured (@chadlwilson)
+- **PR #14947** (2026-12-29): perf: avoid repeating stage history subquery when stages are being updated (@chadlwilson)
+- **PR #14945** (2026-12-29): build(deps): bump com.github.oshi:oshi-core from 7.9.0 to 7.9.1 (@dependabot[bot])
+- **PR #14944** (2026-12-29): fix: make isolation of artifacts consistent for unchanged files and deleted users (@chadlwilson)
 
 ---
 
@@ -1024,49 +1058,6 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. group security related system properties
-
-**RULE**:
-When implementing operations in `base/src/main/java/com/thoughtworks/go/util/SystemEnvironment.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gocd/gocd. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `bd059854`: group security related system properties. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `base/src/main/java/com/thoughtworks/go/util/SystemEnvironment.java`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```java
-// Verified production-grade fix pattern:
-    public static final GoSystemProperty<Boolean> REAUTHENTICATION_ENABLED = new GoBooleanSystemProperty("go.security.reauthentication.enabled", true);
-    public static final GoSystemProperty<Long> REAUTHENTICATION_TIME_INTERVAL_IN_MILLIS = new GoLongSystemProperty("go.security.reauthentication.interval", MINUTES.toMillis(30));
-    public static final GoSystemProperty<Boolean> ENABLE_HSTS_HEADER = new GoBooleanSystemProperty("gocd.enable.hsts.header", false);
-    public static final GoSystemProperty<Long> HSTS_HEADER_MAX_AGE_IN_SECONDS = new GoLongSystemProperty("gocd.hsts.header.max.age", DAYS.toSeconds(365));
-    public static final GoSystemProperty<Boolean> HSTS_HEADER_INCLUDE_SUBDOMAINS = new GoBooleanSystemProperty("gocd.hsts.header.include.subdomains", false);
-    public static final GoSystemProperty<Boolean> HSTS_HEADER_PRELOAD = new GoBooleanSystemProperty("gocd.hsts.header.preload", false);
-    public static final GoSystemProperty<Long> EPHEMERAL_AUTO_REGISTER_KEY_EXPIRY_IN_MILLIS = new GoLongSystemProperty("gocd.ephemeral.auto.register.key.expiry.millis", MINUTES.toMillis(30));
-```
-
-**NEGATIVE CONSTRAINT**:
-```java
-// Induced defect failure mode:
-    public static final GoSystemProperty<Boolean> REAUTHENTICATION_ENABLED = new GoBooleanSystemProperty("go.security.reauthentication.enabled", true);
-    public static final GoSystemProperty<Long> REAUTHENTICATION_TIME_INTERVAL_IN_MILLIS = new GoLongSystemProperty("go.security.reauthentication.interval", MINUTES.toMillis(30));
-    public static final GoSystemProperty<Boolean> ENABLE_HSTS_HEADER = new GoBooleanSystemProperty("gocd.enable.hsts.header", false);
-    public static final GoSystemProperty<Long> HSTS_HEADER_MAX_AGE_IN_SECONDS = new GoLongSystemProperty("gocd.hsts.header.max.age", DAYS.toSeconds(365));
-    public static final GoSystemProperty<Boolean> HSTS_HEADER_INCLUDE_SUBDOMAINS = new GoBooleanSystemProperty("gocd.hsts.header.include.subdomains", false);
-    public static final GoSystemProperty<Boolean> HSTS_HEADER_PRELOAD = new GoBooleanSystemProperty("gocd.hsts.header.preload", false);
-    public static final GoSystemProperty<Long> EPHEMERAL_AUTO_REGISTER_KEY_EXPIRY_IN_MILLIS = new GoLongSystemProperty("gocd.ephemeral.auto.register.key.expiry.millis", MINUTES.toMillis(30));
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bd059854` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

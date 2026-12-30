@@ -22731,3 +22731,7 @@
 | `CYCLE-20261230-99LK` | `2026-12-30T03:13:49.784Z` | `pola-rs/polars` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16542` | Yes (`9de24639...`) |
 | `CYCLE-20261230-9D4I` | `2026-12-30T03:13:54.354Z` | `a2ui-project/a2ui` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16543` | Yes (`e72315fb...`) |
 | `CYCLE-20261230-9KQR` | `2026-12-30T03:14:04.227Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16544` | Yes (`be8af5ce...`) |
+| `CYCLE-20261230-UZHD` | `2026-12-30T03:30:43.105Z` | `apache/arrow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16545` | Yes (`bf166ce1...`) |
+| `CYCLE-20261230-V42R` | `2026-12-30T03:30:49.059Z` | `gocd/gocd` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/gocd-gocd-learnings.md` | Yes (`35352ad8...`) |
+| `CYCLE-20261230-V6CY` | `2026-12-30T03:30:52.018Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16510` | Yes (`8f10d462...`) |
+| `CYCLE-2026-12-30-PROJ-EVOLVE` | `2026-12-30T03:31:42.316Z` | `gocd-gocd` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-93BA519E` [Domain D] | Yes (`caa927ba...`) |

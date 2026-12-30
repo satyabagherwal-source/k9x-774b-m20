@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T03:14:15.508Z",
-  "total_records": 5025,
+  "last_updated": "2026-12-30T03:31:54.942Z",
+  "total_records": 5026,
   "domains": {
     "A": {
       "total": 62,
@@ -153,7 +153,7 @@
       ]
     },
     "D": {
-      "total": 1599,
+      "total": 1600,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1753,7 +1753,8 @@
         "domain_intelligence-research-knowledge-intelligence-openbmb-minicpm-o-5_5-core-invariants",
         "DOM-D-7275D8DB",
         "DOM-D-DDBA0475",
-        "DOM-D-14611EA3"
+        "DOM-D-14611EA3",
+        "DOM-D-93BA519E"
       ]
     },
     "E": {
@@ -11129,10 +11130,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "886a345ac07f9d063c6a41b40415594a237d5bd605fab93d06bc7f1b0e5f5eb5",
-      "created_at": "2026-12-29T23:32:07.741Z"
+      "content_hash": "54c9d48923c446006fffdcfb68a393be81aee9f371c3454c95d52a92162f5630",
+      "created_at": "2026-12-30T03:30:53.109Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -11419,8 +11420,8 @@
       "title": "Technical Construction Intelligence: gocd/gocd Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gocd-gocd-technical-construction-intelligence-gocd-gocd-core-invariants.md",
       "repository": "gocd/gocd",
-      "content_hash": "2e6fd205ae58d8f1b9f36710918eaa7f2aec29611508a91229ee3de92bdf6298",
-      "created_at": "2026-12-28T20:45:15.260Z"
+      "content_hash": "a9772cfa4ede524cbb8566fab705e8d44c956e06bc7801e3277d80caa3584a28",
+      "created_at": "2026-12-30T03:30:49.675Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants",
@@ -11497,8 +11498,8 @@
       "title": "Technical Construction Intelligence: gocd-gocd-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gocd-gocd-learnings-technical-construction-intelligence-gocd-gocd-learnings-core.md",
       "repository": "gocd-gocd-learnings",
-      "content_hash": "3b8332a40e41d0ad6545b281e8cdce8cad0bfd77d3a792a5cab5b4970a735fd4",
-      "created_at": "2026-12-28T20:45:20.755Z"
+      "content_hash": "d76bf1b01518b608267a2dbab4f53f7003f0e0f26897bbb694cce1db8815052e",
+      "created_at": "2026-12-30T03:31:49.003Z"
     },
     "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants",
@@ -20003,8 +20004,8 @@
       "title": "Content & Information Intelligence: apache/arrow Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-arrow-content-information-intelligence-apache-arrow-core-invariants.md",
       "repository": "apache/arrow",
-      "content_hash": "c5de4369e571f6c163d0e38d02dded6bcaf8242a44fe706f664625c03681a26f",
-      "created_at": "2026-12-28T03:22:52.757Z"
+      "content_hash": "01c47af0542e14f43d1dadfaca77c227ec2d21fd7492a8803f0818195b5fed69",
+      "created_at": "2026-12-30T03:30:44.276Z"
     },
     "domain_intelligence-architecture-intelligence-greptimeteam-greptimedb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-greptimeteam-greptimedb-core-invariants",
@@ -20021,8 +20022,8 @@
       "title": "Content & Information Intelligence: apache-arrow-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-arrow-learnings-content-information-intelligence-apache-arrow-learnings-c.md",
       "repository": "apache-arrow-learnings",
-      "content_hash": "637495935ede3e91c1b6d87ded8459f446407863d15e8f95ae9680b3d64f818c",
-      "created_at": "2026-12-28T03:23:05.839Z"
+      "content_hash": "e2d61416a84805eb5dfda062f29fbdabbfb2a04411b39437d3237d263bc4eb15",
+      "created_at": "2026-12-30T03:30:59.940Z"
     },
     "DOM-D-A21D48E1": {
       "record_id": "DOM-D-A21D48E1",
@@ -26547,8 +26548,8 @@
       "title": "Architecture Intelligence: aleo-labs-protocol-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-learnings-architecture-intelligence-aleo-labs-protoco.md",
       "repository": "aleo-labs-protocol-snarkos-learnings",
-      "content_hash": "30d011bbb55661e16022038f40be9328933ed67966764589a0d6ab3041720e05",
-      "created_at": "2026-12-29T10:41:07.128Z"
+      "content_hash": "773fdf3f145675ce052c4df1cb9c1bedc9351376cc88e8124b068eb075df63bc",
+      "created_at": "2026-12-30T03:31:54.942Z"
     },
     "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants",
@@ -91681,6 +91682,48 @@
       "repository": "jarvis322-macos-sysdata-learnings",
       "content_hash": "3a0f680031b24a2a31deb962b7454eff9f97a97f5035e865078c21516b8e6375",
       "created_at": "2026-12-30T03:01:45.053Z"
+    },
+    "DOM-D-93BA519E": {
+      "record_id": "DOM-D-93BA519E",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): gocd/gocd",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gocd-gocd-learnings.md`  \n> **Source**: github ([https://github.com/gocd/gocd](https://github.com/gocd/gocd))  \n> **Source Version**: `ab4c344e`  \n> **License**: Apache-2.0  \n> **Synthesized By**: zero-clone-structural-synthesizer  \n> **Timesta",
+      "content_hash": "caa927ba9e5983a06d555ec7af5bc96ae78f6e354c315ad02930ff73259c0d37",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gocd-gocd-learnings.md`  \n> **Source**: github ([https://github.com/gocd/gocd](https -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gocd-gocd-learnings.md`  \n> **Source**: github ([https://github.com/gocd/gocd](https",
+      "provenance": {
+        "source_uri": "project://gocd-gocd/gocd-gocd-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-30T03:31:00.792Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (gocd-gocd)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of gocd-gocd"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-30T03:31:42.228Z"
     }
   }
 }

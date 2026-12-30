@@ -1593,10 +1593,10 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "platform": "github",
     "sourceUrl": "https://github.com/aleo-labs-protocol/snarkOS",
-    "sourceVersion": "1fce41fc",
+    "sourceVersion": "7e2a19af",
     "license": "Apache-2.0",
-    "contentHash": "942fd32aeb50e2e390d6ef7cdc2ec785f9947c8c1f3760ad6bf619246debdebb",
-    "lastHarvestedAt": "2026-12-29T19:54:44.714Z",
+    "contentHash": "8f10d4623f54f952321edc6024c8d40ce9b20d8143102c9f2c8f73ec7926e928",
+    "lastHarvestedAt": "2026-12-30T03:30:52.025Z",
     "learningId": "learn-github-aleo-labs-protocol-snarkos"
   },
   "volcengine-openviking": {
@@ -5163,10 +5163,10 @@
     "repository": "gocd/gocd",
     "platform": "github",
     "sourceUrl": "https://github.com/gocd/gocd",
-    "sourceVersion": "64e49df3",
+    "sourceVersion": "ab4c344e",
     "license": "Apache-2.0",
-    "contentHash": "879087b90ea71b37aab7965d51bd3a7d2d0ea0353c0fb3e13da3fec69cd75932",
-    "lastHarvestedAt": "2026-12-28T20:45:14.480Z",
+    "contentHash": "35352ad8344541d578043eb409a161a03625e2708faaa65389267b30d58e6eb3",
+    "lastHarvestedAt": "2026-12-30T03:30:49.066Z",
     "learningId": "learn-github-gocd-gocd"
   },
   "citusdata-citus": {
@@ -7593,10 +7593,10 @@
     "repository": "apache/arrow",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/arrow",
-    "sourceVersion": "70b10812",
+    "sourceVersion": "a337e219",
     "license": "Apache-2.0",
-    "contentHash": "727d48509412f7379d557fb227163d2f5ef07d04094558208cc2a1534a6b4af7",
-    "lastHarvestedAt": "2026-12-28T03:22:51.521Z",
+    "contentHash": "bf166ce13250c7cb988da6bc6d2e1cd4cc9e86835849ba70649b6446beb2c353",
+    "lastHarvestedAt": "2026-12-30T03:30:43.112Z",
     "learningId": "learn-github-apache-arrow"
   },
   "crosspaste-crosspaste-desktop": {

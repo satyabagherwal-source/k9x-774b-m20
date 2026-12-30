@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-30T03:14:16.229Z",
+  "last_updated": "2026-12-30T03:31:55.423Z",
   "total_verified_learnings": 9451,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42708,
+  "total_items": 42712,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112826,10 +112826,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "1fce41fc",
-      "content_hash": "9e86940a48aceaeef5f8b7f7da13891a9d14e92712cf79b2a136cdf853a2ce83",
+      "source_version": "7e2a19af",
+      "content_hash": "54c9d48923c446006fffdcfb68a393be81aee9f371c3454c95d52a92162f5630",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T19:54:45.670Z"
+      "persisted_at": "2026-12-30T03:30:53.109Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
@@ -112838,10 +112838,10 @@
       "relative_path": "08_VERIFICATION/aleo-labs-protocol-snarkos-verification-protocol-empirical-defect-shield-for-ale.md",
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "44463bf7",
-      "content_hash": "c384e7d9ccfbe48ff0595d737741687c829b5377153c08d963dead3e4dc97427",
+      "source_version": "7e2a19af",
+      "content_hash": "7963e0785b81b442bb98efaf9cb281c0324b9211567e7bc4c0f4e69d745ddff8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T10:40:55.902Z"
+      "persisted_at": "2026-12-30T03:30:53.572Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar",
@@ -113294,10 +113294,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gocd-gocd-technical-construction-intelligence-gocd-gocd-core-invariants.md",
       "title": "Technical Construction Intelligence: gocd/gocd Core Invariants",
       "repository": "gocd/gocd",
-      "source_version": "64e49df3",
-      "content_hash": "2e6fd205ae58d8f1b9f36710918eaa7f2aec29611508a91229ee3de92bdf6298",
+      "source_version": "ab4c344e",
+      "content_hash": "a9772cfa4ede524cbb8566fab705e8d44c956e06bc7801e3277d80caa3584a28",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T20:45:15.260Z"
+      "persisted_at": "2026-12-30T03:30:49.675Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd",
@@ -113367,9 +113367,9 @@
       "title": "Technical Construction Intelligence: gocd-gocd-learnings Core Invariants",
       "repository": "gocd-gocd-learnings",
       "source_version": "HEAD",
-      "content_hash": "3b8332a40e41d0ad6545b281e8cdce8cad0bfd77d3a792a5cab5b4970a735fd4",
+      "content_hash": "d76bf1b01518b608267a2dbab4f53f7003f0e0f26897bbb694cce1db8815052e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T20:45:20.755Z"
+      "persisted_at": "2026-12-30T03:31:49.003Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd-learnings",
@@ -218623,8 +218623,8 @@
       "slug": "aleo-labs-protocol-snarkos",
       "platform": "github",
       "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
-      "source_version": "1fce41fc",
-      "content_hash": "942fd32aeb50e2e390d6ef7cdc2ec785f9947c8c1f3760ad6bf619246debdebb",
+      "source_version": "7e2a19af",
+      "content_hash": "8f10d4623f54f952321edc6024c8d40ce9b20d8143102c9f2c8f73ec7926e928",
       "dossier_path": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
       "promoted_rules": [
@@ -218882,6 +218882,11 @@
           "number": 16480,
           "title": "Empirical Invariant Guard in test_devnet.sh",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16510,
+          "title": "Merge branch 'staging' into fix/seen-cache-checksum",
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -218889,7 +218894,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T19:54:44.127Z",
+      "verified_at": "2026-12-30T03:30:51.483Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -249729,8 +249734,8 @@
       "slug": "apache-arrow",
       "platform": "github",
       "source_url": "https://github.com/apache/arrow",
-      "source_version": "70b10812",
-      "content_hash": "727d48509412f7379d557fb227163d2f5ef07d04094558208cc2a1534a6b4af7",
+      "source_version": "a337e219",
+      "content_hash": "bf166ce13250c7cb988da6bc6d2e1cd4cc9e86835849ba70649b6446beb2c353",
       "dossier_path": "07_PROJECT_LEARNING/apache-arrow-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/apache-arrow-learnings.md",
       "promoted_rules": [
@@ -249873,6 +249878,11 @@
           "number": 16227,
           "title": "[C++][Parquet] Support FILE logical type",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16545,
+          "title": "[CI] Patch VCPKG GTest to avoid crash on GCC14 AARCH64",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -249880,7 +249890,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T03:22:51.006Z",
+      "verified_at": "2026-12-30T03:30:42.491Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -249922,10 +249932,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-arrow-content-information-intelligence-apache-arrow-core-invariants.md",
       "title": "Content & Information Intelligence: apache/arrow Core Invariants",
       "repository": "apache/arrow",
-      "source_version": "70b10812",
-      "content_hash": "c5de4369e571f6c163d0e38d02dded6bcaf8242a44fe706f664625c03681a26f",
+      "source_version": "a337e219",
+      "content_hash": "01c47af0542e14f43d1dadfaca77c227ec2d21fd7492a8803f0818195b5fed69",
       "domain_letter": "I",
-      "persisted_at": "2026-12-28T03:22:52.757Z"
+      "persisted_at": "2026-12-30T03:30:44.276Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-arrow": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-arrow",
@@ -249934,10 +249944,10 @@
       "relative_path": "08_VERIFICATION/apache-arrow-verification-protocol-empirical-defect-shield-for-apache-arrow.md",
       "title": "Verification Protocol: Empirical Defect Shield for apache/arrow",
       "repository": "apache/arrow",
-      "source_version": "70b10812",
-      "content_hash": "356f10e54e0e8dca8a9bff85c2979629a339afb7dd5bad0e0abe87769aa0b94b",
+      "source_version": "a337e219",
+      "content_hash": "0cd873a338577b628804f60a67cc094380d489680df33b7e89dbbb614765e3a7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T03:22:53.355Z"
+      "persisted_at": "2026-12-30T03:30:44.734Z"
     },
     "learn-github-greptimeteam-greptimedb": {
       "learning_id": "learn-github-greptimeteam-greptimedb",
@@ -250217,9 +250227,9 @@
       "title": "Content & Information Intelligence: apache-arrow-learnings Core Invariants",
       "repository": "apache-arrow-learnings",
       "source_version": "HEAD",
-      "content_hash": "637495935ede3e91c1b6d87ded8459f446407863d15e8f95ae9680b3d64f818c",
+      "content_hash": "e2d61416a84805eb5dfda062f29fbdabbfb2a04411b39437d3237d263bc4eb15",
       "domain_letter": "I",
-      "persisted_at": "2026-12-28T03:23:05.839Z"
+      "persisted_at": "2026-12-30T03:30:59.940Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-arrow-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-arrow-learnings",
@@ -250229,9 +250239,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for apache-arrow-learnings",
       "repository": "apache-arrow-learnings",
       "source_version": "HEAD",
-      "content_hash": "b68ef1e5bb1197fe57235402c903c005262c66aa5a331114863efa0c99f3ecfd",
+      "content_hash": "79e10d06f3a8f4ac7291f94026ae4921cefe532972e61c2c887128ecbd4544d4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T03:23:06.274Z"
+      "persisted_at": "2026-12-30T03:31:00.386Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-unsloth-embeddinggemma-2-gguf-learnings-core-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-embeddinggemma-2-gguf-learnings-core-",
@@ -255726,8 +255736,8 @@
       "slug": "gocd-gocd",
       "platform": "github",
       "source_url": "https://github.com/gocd/gocd",
-      "source_version": "64e49df3",
-      "content_hash": "879087b90ea71b37aab7965d51bd3a7d2d0ea0353c0fb3e13da3fec69cd75932",
+      "source_version": "ab4c344e",
+      "content_hash": "35352ad8344541d578043eb409a161a03625e2708faaa65389267b30d58e6eb3",
       "dossier_path": "07_PROJECT_LEARNING/gocd-gocd-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gocd-gocd-learnings.md",
       "promoted_rules": [
@@ -255932,7 +255942,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T20:45:14.043Z",
+      "verified_at": "2026-12-30T03:30:48.505Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -278933,9 +278943,9 @@
       "title": "Architecture Intelligence: aleo-labs-protocol-snarkos-learnings Core Invariants",
       "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "30d011bbb55661e16022038f40be9328933ed67966764589a0d6ab3041720e05",
+      "content_hash": "773fdf3f145675ce052c4df1cb9c1bedc9351376cc88e8124b068eb075df63bc",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T10:41:07.128Z"
+      "persisted_at": "2026-12-30T03:31:54.942Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos-lea": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos-lea",
@@ -278945,9 +278955,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol-snarkos-learnings",
       "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "ea74593752e8f03089f92101b45bf26ccb1e584961a9cfc0162cadea03564013",
+      "content_hash": "5f1298bb1e76f9d87168444a8ea615ab156be70584c2996af00d1ed7c0b37d7f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T10:41:07.566Z"
+      "persisted_at": "2026-12-30T03:31:55.423Z"
     },
     "candidate_directive-keep-what-a-step-installs-for-the-next-one-and-give-jobs-the-runner-s-rust-and": {
       "item_id": "candidate_directive-keep-what-a-step-installs-for-the-next-one-and-give-jobs-the-runner-s-rust-and",
@@ -601347,13 +601357,13 @@
       "item_id": "candidate_directive-merge-branch-staging-into-fix-seen-cache-checksum",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-CYXR-merge-branch-staging-into-fix-seen-cache-checksum.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-WII3-merge-branch-staging-into-fix-seen-cache-checksum.md",
       "title": "Merge branch 'staging' into fix/seen-cache-checksum",
-      "repository": "provablehq-snarkos-learnings",
+      "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "85d008313ca854f3b747523233c8ac16b59b20cab910cc0c922ac5f6b0555030",
+      "content_hash": "9050c2933fbeaec61d18f52fd9b892f2a12ba7bc1a45bb9c29eaeb31c776f80c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T23:32:45.664Z"
+      "persisted_at": "2026-12-30T03:31:54.412Z"
     },
     "candidate_directive-add-xerj-in-brief-to-readme-and-agents-md": {
       "item_id": "candidate_directive-add-xerj-in-brief-to-readme-and-agents-md",
@@ -602565,6 +602575,58 @@
       "content_hash": "7f9370216510b404e4e505ca39f1f5cae400cada0c0d969c0051e0ff78a276f9",
       "domain_letter": "G",
       "persisted_at": "2026-12-30T03:14:12.242Z"
+    },
+    "rule-16545": {
+      "learning_id": "rule-16545",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16545,
+      "title": "[CI] Patch VCPKG GTest to avoid crash on GCC14 AARCH64",
+      "source_url": "https://github.com/apache/arrow",
+      "source_version": "a337e219",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T03:30:42.492Z"
+    },
+    "candidate_directive-ci-patch-vcpkg-gtest-to-avoid-crash-on-gcc14-aarch64": {
+      "item_id": "candidate_directive-ci-patch-vcpkg-gtest-to-avoid-crash-on-gcc14-aarch64",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UZYN-ci-patch-vcpkg-gtest-to-avoid-crash-on-gcc14-aarch64.md",
+      "title": "[CI] Patch VCPKG GTest to avoid crash on GCC14 AARCH64",
+      "repository": "apache/arrow",
+      "source_version": "a337e219",
+      "content_hash": "9042def3562a1f5130c40e3f3741af768a80b69f866f9ca68df22fd6f9cf8c6d",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-30T03:30:43.728Z"
+    },
+    "rule-16510": {
+      "learning_id": "rule-16510",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16510,
+      "title": "Merge branch 'staging' into fix/seen-cache-checksum",
+      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
+      "source_version": "7e2a19af",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T03:30:51.483Z"
+    },
+    "candidate_directive-gh-55852-ci-patch-vcpkg-gtest-to-avoid-crash-on-gcc14-aarch64": {
+      "item_id": "candidate_directive-gh-55852-ci-patch-vcpkg-gtest-to-avoid-crash-on-gcc14-aarch64",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VC2N-gh-55852-ci-patch-vcpkg-gtest-to-avoid-crash-on-gcc14-aarch64.md",
+      "title": "GH-55852: [CI] Patch VCPKG GTest to avoid crash on GCC14 AARCH64",
+      "repository": "apache-arrow-learnings",
+      "source_version": "HEAD",
+      "content_hash": "230d2495b60cd99044522312de3daf9027cf749a9658c1926c4fd16b4825a7bb",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-30T03:30:59.425Z"
     }
   },
   "ai-builder-brain": {
