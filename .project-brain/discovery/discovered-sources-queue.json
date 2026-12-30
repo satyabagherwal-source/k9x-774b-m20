@@ -2,18 +2,18 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-30T05:38:22.214Z",
+  "updated_at": "2026-12-30T05:58:33.968Z",
   "stats": {
-    "total_discovered": 24528,
-    "approved_pending_harvest": 23336,
+    "total_discovered": 24539,
+    "approved_pending_harvest": 23347,
     "harvested_count": 0,
     "rejected_count": 1192,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 23298,
+      "COMMUNITY_AND_EXPERT": 23308,
       "OFFICIAL_DOCUMENTATION": 709,
       "STANDARDS_AND_SPECIFICATIONS": 280,
       "ENGINEERING_BLOGS": 16,
-      "SECURITY_ADVISORIES": 201,
+      "SECURITY_ADVISORIES": 202,
       "LEGAL_AND_REGULATORY": 6,
       "RESEARCH_AND_ACADEMIA": 18
     }
@@ -531307,6 +531307,248 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kianuni-erosion-cn-learnings.md",
         "fileName": "kianuni-erosion-cn-learnings.md"
+      }
+    },
+    "SRC-5D52C2034DA2": {
+      "id": "SRC-5D52C2034DA2",
+      "url": "https://tuist.dev/tuist/tuist/tests/test-runs/a41dc296-f1e2-45ae-9fb1-e0c43ba54d73",
+      "title": "https://tuist.dev/tuist/tuist/tests/test-runs/a41dc296-f1e2-45ae-9fb1-e0c43ba54d73",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T05:58:30.726Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tuist-tuist-learnings.md",
+        "fileName": "tuist-tuist-learnings.md"
+      }
+    },
+    "SRC-3E2659DF11AE": {
+      "id": "SRC-3E2659DF11AE",
+      "url": "https://github.com/tuist/tuist/commit/60df00e34f8d861e6c07bfe0160955a13d460078",
+      "title": "https://github.com/tuist/tuist/commit/60df00e34f8d861e6c07bfe0160955a13d460078",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T05:58:31.035Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tuist-tuist-learnings.md",
+        "fileName": "tuist-tuist-learnings.md"
+      }
+    },
+    "SRC-1FCF16468A2C": {
+      "id": "SRC-1FCF16468A2C",
+      "url": "https://tuist.dev/tuist/tuist/tests/test-runs/da69dfc4-699c-4358-8a65-e6daf3750e44",
+      "title": "https://tuist.dev/tuist/tuist/tests/test-runs/da69dfc4-699c-4358-8a65-e6daf3750e44",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T05:58:31.347Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tuist-tuist-learnings.md",
+        "fileName": "tuist-tuist-learnings.md"
+      }
+    },
+    "SRC-EB518FF0A238": {
+      "id": "SRC-EB518FF0A238",
+      "url": "https://tuist.dev/tuist/tuist/tests/test-runs/18755f3b-9a8f-4adb-83ce-e61a57049957",
+      "title": "https://tuist.dev/tuist/tuist/tests/test-runs/18755f3b-9a8f-4adb-83ce-e61a57049957",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T05:58:31.666Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tuist-tuist-learnings.md",
+        "fileName": "tuist-tuist-learnings.md"
+      }
+    },
+    "SRC-05F5260B18C8": {
+      "id": "SRC-05F5260B18C8",
+      "url": "https://tuist.dev/tuist/tuist/tests/test-runs/cf36bf1f-9951-40c0-aa7c-70baad296e40",
+      "title": "https://tuist.dev/tuist/tuist/tests/test-runs/cf36bf1f-9951-40c0-aa7c-70baad296e40",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T05:58:31.972Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tuist-tuist-learnings.md",
+        "fileName": "tuist-tuist-learnings.md"
+      }
+    },
+    "SRC-8216A5F8F555": {
+      "id": "SRC-8216A5F8F555",
+      "url": "https://ampcode.com/threads/T-01a25e8f-34c6-70fe-97e7-fbb3",
+      "title": "https://ampcode.com/threads/T-01a25e8f-34c6-70fe-97e7-fbb3",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T05:58:32.415Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tuist-tuist-learnings.md",
+        "fileName": "tuist-tuist-learnings.md"
+      }
+    },
+    "SRC-4D1B9C5DE792": {
+      "id": "SRC-4D1B9C5DE792",
+      "url": "https://ampcode.com/threads/T-01a1e431-0de8-70c5-9ee9-424e73991f95",
+      "title": "https://ampcode.com/threads/T-01a1e431-0de8-70c5-9ee9-424e73991f95",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T05:58:32.743Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tuist-tuist-learnings.md",
+        "fileName": "tuist-tuist-learnings.md"
+      }
+    },
+    "SRC-DEC101DAB704": {
+      "id": "SRC-DEC101DAB704",
+      "url": "https://ampcode.com/artifacts/app-token-rotation-plan-507d7279-62a4-42e5-8f68-ba2342dbaf34",
+      "title": "https://ampcode.com/artifacts/app-token-rotation-plan-507d7279-62a4-42e5-8f68-ba2342dbaf34",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T05:58:33.047Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tuist-tuist-learnings.md",
+        "fileName": "tuist-tuist-learnings.md"
+      }
+    },
+    "SRC-68178224D5FF": {
+      "id": "SRC-68178224D5FF",
+      "url": "https://ampcode.com/threads/T-01a2c06e-f8a9-71b3-893f-6637c2f12849",
+      "title": "https://ampcode.com/threads/T-01a2c06e-f8a9-71b3-893f-6637c2f12849",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T05:58:33.347Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tuist-tuist-learnings.md",
+        "fileName": "tuist-tuist-learnings.md"
+      }
+    },
+    "SRC-41C3634802BE": {
+      "id": "SRC-41C3634802BE",
+      "url": "https://github.com/LostKobrakai/minio_server.git",
+      "title": "https://github.com/LostKobrakai/minio_server.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T05:58:33.668Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tuist-tuist-learnings.md",
+        "fileName": "tuist-tuist-learnings.md"
+      }
+    },
+    "SRC-227DB39845F2": {
+      "id": "SRC-227DB39845F2",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155482",
+      "title": "Vulnerability Advisory CVE-2026-155482",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "SECURITY_ADVISORIES",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.96,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T05:58:33.968Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tuist-tuist-learnings.md",
+        "fileName": "tuist-tuist-learnings.md"
       }
     }
   }

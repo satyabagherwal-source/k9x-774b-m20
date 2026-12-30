@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-30T05:38:13.182Z",
+  "last_updated": "2026-12-30T05:57:46.205Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -13881,14 +13881,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-reflection-beam-1-0-501b-a23b",
-      "content_hash": "a17e6fb6963fc8bddc2a39c145727df5ab96b8e750599d637e2c255f01b790ae",
-      "verified_at": "2026-12-22T02:54:42.304Z",
+      "content_hash": "3a30e9fa6ebe6e8862ea9911bed3908333627a5c544478795104f15c76d5fd9a",
+      "verified_at": "2026-12-30T05:57:38.608Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T02:54:42.304Z"
+      "last_updated": "2026-12-30T05:57:38.608Z"
     },
     "webrecorder/pywb": {
       "repository": "webrecorder/pywb",
@@ -18741,14 +18741,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tuist-tuist",
-      "content_hash": "2680b0aadd748196dfbf026c6b6df0ede1590835c56674f69ca9a71d9d1f59b6",
-      "verified_at": "2026-12-28T05:54:21.834Z",
+      "content_hash": "366a99dc21649a5148b68986b29ef5c13ae544ab2e7b8c0afa54b208f9f0d206",
+      "verified_at": "2026-12-30T05:57:43.258Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T05:54:21.834Z"
+      "last_updated": "2026-12-30T05:57:43.258Z"
     },
     "mixelpixx/KiCAD-MCP-Server": {
       "repository": "mixelpixx/KiCAD-MCP-Server",
@@ -19896,14 +19896,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-abue-ammar-tinycast",
-      "content_hash": "2c6f355678c386cc583e8cf8319f4800420f3b2aaf93f1e6a4d4154072a7d0f4",
-      "verified_at": "2026-12-23T05:35:22.369Z",
+      "content_hash": "074fdda323014fe3ecf6cea54419795f6b3fc1c4d2e89d766808ea45217ac2ae",
+      "verified_at": "2026-12-30T05:57:46.204Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T05:35:22.369Z"
+      "last_updated": "2026-12-30T05:57:46.204Z"
     },
     "BaaRai/ARTEX": {
       "repository": "BaaRai/ARTEX",

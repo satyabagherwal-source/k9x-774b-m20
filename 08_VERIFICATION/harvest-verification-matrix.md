@@ -22766,3 +22766,7 @@
 | `CYCLE-20261230-WN0S` | `2026-12-30T05:23:58.732Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16566` | Yes (`24abac16...`) |
 | `CYCLE-20261230-EQZK` | `2026-12-30T05:38:03.680Z` | `meta-models/Muse-Spark-Open-816B-A42B-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-models-muse-spark-open-816b-a42b-nvfp4-learnings.md` | Yes (`9e76ef7f...`) |
 | `CYCLE-20261230-EYB0` | `2026-12-30T05:38:13.164Z` | `Kianuni/Erosion-CN` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16567` | Yes (`dff41bd4...`) |
+| `CYCLE-20261230-3XJV` | `2026-12-30T05:57:38.587Z` | `reflection/Beam-1.0-501B-A23B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-reflection-beam-1.0-501b-a23b-learnings.md` | Yes (`3a30e9fa...`) |
+| `CYCLE-20261230-4153` | `2026-12-30T05:57:43.239Z` | `tuist/tuist` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16568` | Yes (`366a99dc...`) |
+| `CYCLE-20261230-43EX` | `2026-12-30T05:57:46.185Z` | `abue-ammar/tinycast` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16569` | Yes (`074fdda3...`) |
+| `CYCLE-2026-12-30-PROJ-EVOLVE` | `2026-12-30T05:58:30.274Z` | `tuist-tuist` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-C79F195E` [Domain L] | Yes (`2569fb3d...`) |

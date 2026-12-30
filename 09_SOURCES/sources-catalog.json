@@ -9225,8 +9225,8 @@
     "sourceUrl": "https://huggingface.co/reflection/Beam-1.0-501B-A23B",
     "sourceVersion": "hf-reflection-beam-1.0-501b-a23b",
     "license": "Open-Source",
-    "contentHash": "a17e6fb6963fc8bddc2a39c145727df5ab96b8e750599d637e2c255f01b790ae",
-    "lastHarvestedAt": "2026-12-22T02:54:42.292Z",
+    "contentHash": "3a30e9fa6ebe6e8862ea9911bed3908333627a5c544478795104f15c76d5fd9a",
+    "lastHarvestedAt": "2026-12-30T05:57:38.594Z",
     "learningId": "learn-huggingface-reflection-beam-1-0-501b-a23b"
   },
   "webrecorder-pywb": {
@@ -12453,10 +12453,10 @@
     "repository": "tuist/tuist",
     "platform": "github",
     "sourceUrl": "https://github.com/tuist/tuist",
-    "sourceVersion": "695a495a",
+    "sourceVersion": "48893b3b",
     "license": "NOASSERTION",
-    "contentHash": "2680b0aadd748196dfbf026c6b6df0ede1590835c56674f69ca9a71d9d1f59b6",
-    "lastHarvestedAt": "2026-12-28T05:54:21.820Z",
+    "contentHash": "366a99dc21649a5148b68986b29ef5c13ae544ab2e7b8c0afa54b208f9f0d206",
+    "lastHarvestedAt": "2026-12-30T05:57:43.246Z",
     "learningId": "learn-github-tuist-tuist"
   },
   "mixelpixx-kicad-mcp-server": {
@@ -13183,10 +13183,10 @@
     "repository": "abue-ammar/tinycast",
     "platform": "github",
     "sourceUrl": "https://github.com/abue-ammar/tinycast",
-    "sourceVersion": "847f0606",
+    "sourceVersion": "13909294",
     "license": "NOASSERTION",
-    "contentHash": "2c6f355678c386cc583e8cf8319f4800420f3b2aaf93f1e6a4d4154072a7d0f4",
-    "lastHarvestedAt": "2026-12-23T05:35:22.360Z",
+    "contentHash": "074fdda323014fe3ecf6cea54419795f6b3fc1c4d2e89d766808ea45217ac2ae",
+    "lastHarvestedAt": "2026-12-30T05:57:46.192Z",
     "learningId": "learn-github-abue-ammar-tinycast"
   },
   "baarai-artex": {

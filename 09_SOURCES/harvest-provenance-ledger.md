@@ -22799,3 +22799,7 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `45a9e85d` | Multi-dimensional audit evidence | 2026-12-30T05:23:58.739Z |
 | `learn-huggingface-meta-models-muse-spark-open-816b-a42b-nvfp4` | `https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B-NVFP4` | `hf-meta-mo` | Multi-dimensional audit evidence | 2026-12-30T05:38:03.686Z |
 | `learn-github-kianuni-erosion-cn` | `https://github.com/Kianuni/Erosion-CN` | `171834ba` | Multi-dimensional audit evidence | 2026-12-30T05:38:13.171Z |
+| `learn-huggingface-reflection-beam-1-0-501b-a23b` | `https://huggingface.co/reflection/Beam-1.0-501B-A23B` | `hf-reflect` | Multi-dimensional audit evidence | 2026-12-30T05:57:38.594Z |
+| `learn-github-tuist-tuist` | `https://github.com/tuist/tuist` | `48893b3b` | Multi-dimensional audit evidence | 2026-12-30T05:57:43.246Z |
+| `learn-github-abue-ammar-tinycast` | `https://github.com/abue-ammar/tinycast` | `13909294` | Multi-dimensional audit evidence | 2026-12-30T05:57:46.192Z |
+| `learn-dom-l-c79f195e` | `project://tuist-tuist` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tuist-tuist-learnings.md` | 2026-12-30T05:58:30.274Z |

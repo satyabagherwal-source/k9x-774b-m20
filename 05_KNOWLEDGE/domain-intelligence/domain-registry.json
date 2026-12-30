@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T05:38:25.347Z",
-  "total_records": 5029,
+  "last_updated": "2026-12-30T05:58:41.757Z",
+  "total_records": 5030,
   "domains": {
     "A": {
       "total": 62,
@@ -4998,7 +4998,7 @@
       ]
     },
     "L": {
-      "total": 90,
+      "total": 91,
       "record_ids": [
         "DOM-L-1B851132",
         "DOM-L-80D1F65C",
@@ -5089,7 +5089,8 @@
         "DOM-L-15FE052C",
         "domain_intelligence-deployment-operations-intelligence-sweetpad-dev-sweetpad-core-invariants",
         "domain_intelligence-deployment-operations-intelligence-sweetpad-dev-sweetpad-learnings-core-invarian",
-        "DOM-L-6A847650"
+        "DOM-L-6A847650",
+        "DOM-L-C79F195E"
       ]
     },
     "M": {
@@ -30829,8 +30830,8 @@
       "title": "Research & Knowledge Intelligence: reflection/Beam-1.0-501B-A23B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-reflection-beam-1-0-501b-a23b-research-knowledge-intelligence-reflection-beam.md",
       "repository": "reflection/Beam-1.0-501B-A23B",
-      "content_hash": "d20d4f5192d404647840f555b0f4f52295710e24ece9e7ab2ede07b2bd6c0f22",
-      "created_at": "2026-12-22T02:54:42.787Z"
+      "content_hash": "67e5a9fda7dadc1e5395cfd6aacd77a59b3b1331a3a15e664e12b1dc2e1c78c9",
+      "created_at": "2026-12-30T05:57:39.324Z"
     },
     "domain_intelligence-architecture-intelligence-dalance-procs-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dalance-procs-core-invariants",
@@ -30865,8 +30866,8 @@
       "title": "Research & Knowledge Intelligence: hf-reflection-beam-1.0-501b-a23b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-reflection-beam-1-0-501b-a23b-learnings-research-knowledge-intelligence-hf-re.md",
       "repository": "hf-reflection-beam-1.0-501b-a23b-learnings",
-      "content_hash": "4b2ba98c7a93556f4d169a472d234f255c3b6e354889bf434489d1dad87a1665",
-      "created_at": "2026-12-22T02:54:54.494Z"
+      "content_hash": "6744c59ffdfb53e8e5b443fdae4ad0ff854fb43579003cea3d2c72a2d8427d93",
+      "created_at": "2026-12-30T05:58:36.964Z"
     },
     "domain_intelligence-technical-construction-intelligence-software-mansion-react-native-reanimated-lea": {
       "record_id": "domain_intelligence-technical-construction-intelligence-software-mansion-react-native-reanimated-lea",
@@ -42238,8 +42239,8 @@
       "title": "Design Intelligence: abue-ammar/tinycast Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-abue-ammar-tinycast-design-intelligence-abue-ammar-tinycast-core-invariants.md",
       "repository": "abue-ammar/tinycast",
-      "content_hash": "b94432f4e75539dd267964a27a4a9ea7ab434241d4bb74281a13f8249835085d",
-      "created_at": "2026-12-23T05:35:23.066Z"
+      "content_hash": "56ee19683f434bd5c43de76fdfec3f14b12f7bfdee41d04859f589f0938f20a7",
+      "created_at": "2026-12-30T05:57:47.280Z"
     },
     "domain_intelligence-design-intelligence-abue-ammar-tinycast-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-abue-ammar-tinycast-learnings-core-invariants",
@@ -42247,8 +42248,8 @@
       "title": "Design Intelligence: abue-ammar-tinycast-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-abue-ammar-tinycast-learnings-design-intelligence-abue-ammar-tinycast-learnings-.md",
       "repository": "abue-ammar-tinycast-learnings",
-      "content_hash": "d40027936c341fdeed3df4b6b671f0e72967727de91fce1f1308fb1bb20bf8b7",
-      "created_at": "2026-12-23T05:35:31.176Z"
+      "content_hash": "985e0f359e65eec9def4efa0838e42488cd99cb886f5df839a72364991228311",
+      "created_at": "2026-12-30T05:58:41.757Z"
     },
     "domain_intelligence-architecture-intelligence-sfu-db-connector-x-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-sfu-db-connector-x-core-invariants",
@@ -65248,8 +65249,8 @@
       "title": "Human & Need Intelligence: tuist/tuist Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-tuist-tuist-human-need-intelligence-tuist-tuist-core-invariants.md",
       "repository": "tuist/tuist",
-      "content_hash": "56d299ecdcfbb4546f192749ac72d1d19f98ff47a7a1987e04c326eeb359c2d6",
-      "created_at": "2026-12-09T03:08:04.881Z"
+      "content_hash": "f62a178d040bc8fbb649b52be86365cf172266dd55dc98a19f2151b60ed88666",
+      "created_at": "2026-12-30T05:57:44.394Z"
     },
     "domain_intelligence-human-need-intelligence-tuist-tuist-learnings-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-tuist-tuist-learnings-core-invariants",
@@ -65257,8 +65258,8 @@
       "title": "Human & Need Intelligence: tuist-tuist-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-tuist-tuist-learnings-human-need-intelligence-tuist-tuist-learnings-core-invaria.md",
       "repository": "tuist-tuist-learnings",
-      "content_hash": "d972dc049a8ab53b87d22161873b0bd56a428dc0d2f0524baf2a45a116fdf3c0",
-      "created_at": "2026-12-09T03:08:24.070Z"
+      "content_hash": "a8fd684a88b91a5d54680f9101479839be876006947babf9d8a6b80d43135f20",
+      "created_at": "2026-12-30T05:58:35.290Z"
     },
     "DOM-B-BAC3644F": {
       "record_id": "DOM-B-BAC3644F",
@@ -91787,6 +91788,40 @@
       "repository": "kianuni-erosion-cn-learnings",
       "content_hash": "4b19bba7dc233c95ef6af4a88053c546328b16e8856d3e5ca43249f0396533e7",
       "created_at": "2026-12-30T05:38:23.098Z"
+    },
+    "DOM-L-C79F195E": {
+      "record_id": "DOM-L-C79F195E",
+      "domain_letter": "L",
+      "domain_id": "deployment_operations",
+      "domain_name": "Deployment & Operations Intelligence",
+      "secondary_domains": [],
+      "title": "`onepassword/onepassword-sa-token` in each workload cluster, synced from that item ([`onepassword-token-sync.yaml`](helm/platform/templates/onepassword-token-sync.yaml)); read by ESO's `onepassword` ClusterSecretStore (vault `tuist-k8s-<env>`, [`k8s/mgmt/bootstrap/onepassword-secretstore.yaml`](k8s/mgmt/bootstrap/onepassword-secretstore.yaml)): Rotate an ESO tokenrotate-an-eso-token Whoever reads the vault also reads",
+      "content": "[Rotate an ESO token](#rotate-an-eso-token). Whoever reads the vault also reads this token, which opens only that vault.",
+      "content_hash": "2569fb3dc41e04aa56edffed847839a57bf58d1f800f97d98e0524d1c33ff540",
+      "summary": "`mise run k8s:reload-eso-token <env>` (from `infra/`): syncs the token and **restarts ESO**, whose 1Password client keeps the token it start -> [Rotate an ESO token](#rotate-an-eso-token). Whoever reads the vault also reads this token, which opens only that vault.",
+      "provenance": {
+        "source_uri": "project://tuist-tuist/tuist-tuist-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "Per-env ESO service account token",
+        "author_or_entity": "AI-Builder-Brain Project Learning (tuist-tuist)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of tuist-tuist"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-30T05:58:30.177Z"
     }
   }
 }

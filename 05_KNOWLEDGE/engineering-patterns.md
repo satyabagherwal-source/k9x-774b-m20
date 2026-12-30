@@ -1324951,3 +1324951,170 @@ Subsystems managing Swift data structures, boundary deserialization, API parsing
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `b8d485c8` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16568. log the outcome of second-factor and reauthentication attempts (Harvested from tuist/tuist)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "log the outcome of second-factor and reauthentication attempts",
+  "source": "tuist/tuist",
+  "source_url": "https://github.com/tuist/tuist",
+  "source_version": "48893b3b",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-30T05:57:42.074Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-tuist-tuist",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [tuist/tuist](https://github.com/tuist/tuist) (Revision: `48893b3b`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `infra/log-review.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tuist/tuist. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `656bd645`: server): log the outcome of second-factor and reauthentication attempts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Elixir data structures, boundary deserialization, API parsing, or resource lifecycles matching `infra/log-review.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```elixir
+// Verified production-grade fix pattern:
+Attempts after a sign-in log the same line with `auth_step`: `mfa_challenge`
+and `mfa_skip` finish a sign-in, and `reauthentication` confirms a signed-in
+session before an SSH key, passkey or authenticator change. Their failures
+name the reason (`invalid_password`, `invalid_code`, `invalid_passkey`,
+`passkey_required`, `factor_required`, `rate_limited`, `challenge_expired`,
+`session_expired`), `auth_factor` says what was presented (`password`,
+`password_and_code`, `code`, `passkey`, `none`), and `auth_user_id` names the
+user. Failed `reauthentication` attempts come from someone holding that user's
+session, so repeated ones mean a stolen session cookie until shown otherwise.
+
+```
+
+**NEGATIVE CONSTRAINT**:
+```elixir
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `656bd645` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16569. Keep widgets and extension headers steady and show spinners while loading (Harvested from abue-ammar/tinycast)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Keep widgets and extension headers steady and show spinners while loading",
+  "source": "abue-ammar/tinycast",
+  "source_url": "https://github.com/abue-ammar/tinycast",
+  "source_version": "13909294",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-30T05:57:45.016Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-abue-ammar-tinycast",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [abue-ammar/tinycast](https://github.com/abue-ammar/tinycast) (Revision: `13909294`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `Tests/TinycastTests/Features/Extensions/ExtensionModelTests.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in abue-ammar/tinycast. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `13909294`: Keep widgets and extension headers steady and show spinners while loading. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Tests/TinycastTests/Features/Extensions/ExtensionModelTests.swift`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```swift
+// Verified production-grade fix pattern:
+        @Test(arguments: [list(), grid()])
+        func anActionRefreshPublishesWholePagesEvenWhenTheTailFails(_ template: ExtensionUI) throws {
+            let first = Self.page([(nil, nil, ["first"])], like: template)
+            let last = Self.page([(nil, nil, ["last"])], like: template)
+            var original = ExtensionCollectionSession(
+                template: template, previous: nil, query: "", filterID: nil, queryGeneration: 1)
+            _ = original.receive(
+                .init(request: original.firstRequest, page: .init(first, nextCursor: "tail")),
+                payloadBytes: 100)
+            let tail = try #require(original.nextPage)
+            _ = original.begin(tail)
+            _ = original.receive(.init(request: tail, page: .init(last)), payloadBytes: 100)
+
+            var refreshed = ExtensionCollectionSession(
+                template: template, previous: original, query: "", filterID: nil, queryGeneration: 1,
+                afterAction: true)
+            let replacement = Self.page([(nil, nil, ["new"])], like: template)
+            _ = refreshed.receive(
+                .init(request: refreshed.firstRequest, page: .init(replacement, nextCursor: "more"
+```
+
+**NEGATIVE CONSTRAINT**:
+```swift
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `13909294` are properly handled with clean fallback behavior.

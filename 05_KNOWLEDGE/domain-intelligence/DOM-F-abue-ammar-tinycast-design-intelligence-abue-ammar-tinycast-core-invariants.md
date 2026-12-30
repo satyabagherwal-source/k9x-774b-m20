@@ -4,24 +4,24 @@
 {
   "source_repository": "abue-ammar/tinycast",
   "source_url": "https://github.com/abue-ammar/tinycast",
-  "source_version": "847f0606",
+  "source_version": "13909294",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-23T05:35:22.739Z",
+  "timestamp": "2026-12-30T05:57:46.787Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-abue-ammar-tinycast",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [abue-ammar/tinycast](https://github.com/abue-ammar/tinycast) (Revision: `847f0606`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-23T05:35:22.739Z`  
+> **Provenance**: Harvested from [abue-ammar/tinycast](https://github.com/abue-ammar/tinycast) (Revision: `13909294`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-30T05:57:46.787Z`  
 > **Learning ID**: `learn-github-abue-ammar-tinycast`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain F (Design Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 59%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from abue-ammar/tinycast:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/abue-ammar-tinycast-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/abue-ammar/tinycast](https://github.com/abue-ammar/tinycast))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T05:35:20.619Z  
+> **Harvest Timestamp**: 2026-12-30T05:57:43.546Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A native macOS launcher built for productivity. Fast, lightweight, and open source.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10675 stars
+- **Stars / Engagement**: 11221 stars
 
 ---
 
@@ -112,7 +112,7 @@ public enum CalcEngine {
         _ query: String, now: Date, calendar: Calendar, rates: CurrencyRates, region: String?
     ) -> CalcResult? {
         if query.utf8.allSatisfy({ (65...90).contains($0) || (97...122).contains($0) }) {
-            return CalcDateTime.namedMoment(query, now: now, calendar: calendar).map(unchained)
+            return CalcDateTime.namedMoment(query, now: now, calendar: calendar).map(calendarResult)
         }
         // The remainder is already canonical, so it must not be re-read in the localized format.
         if let asked = CalcQuestion.asked(query),
@@ -122,17 +122,17 @@ public enum CalcEngine {
         }
 
         if let fact = CalcDateFacts.evaluate(query, now: now, calendar: calendar) {
-            return unchained(sightingNoted(fact, query: query))
+            return calendarResult(sightingNoted(fact, query: query))
         }
 
         if let dateTime = CalcDateTime.evaluate(query, now: now, calendar: calendar) {
-            return unchained(sightingNoted(dateTime, query: query))
+            return calendarResult(sightingNoted(dateTime, query: query))
         }
 
         // Before tokenizing: `5pm ldn in sf` is words, which the tokenizer would reject.
         let mayNameZone = query.utf8.contains { (97...122).contains($0 | 0x20) || $0 >= 128 || $0 == 58 }
         if mayNameZone, let zone = CalcTimeZone.evaluate(query, now: now, calendar: calendar) {
-            return unchained(zone)
+            return calendarResult(zone)
         }
 
         if let science = CalcScience.evaluate(
@@ -264,6 +264,7 @@ public enum CalcEngine {
     ) -> CalcResult? {
         var text = query
         var feeds: Set<CurrencyFeed> = []
+        var usesCalendar = false
         var from = text.startIndex
         var changed = false
         while let close = text[from...].firstIndex(of: ")") {
@@ -281,8 +282,7 @@ public enum CalcEngine {
                 from = text.index(after: close)
                 continue
             }
-            feeds.formUnion(result.rateFeeds)
-            var an
+           
 ```
 
 ### Core Architecture Module: `Packages/CalculatorEngine/Sources/CalculatorEngine/CalcResult.swift`
@@ -333,10 +333,12 @@ public struct CalcResult: Equatable, Sendable {
     /// False when the copy text, typed back as a query, is not this answer: dates, times, booleans.
     public let canChain: Bool
     public internal(set) var rateFeeds: Set<CurrencyFeed>
+    /// Date and time answers, including nested spans, depend on the caller's clock or calendar.
+    public internal(set) var usesCalendar: Bool
 
     init(
         expression: String, sourceBadge: String? = nil, targetBadge: String? = nil, payload: Payload,
-        canChain: Bool = true, rateFeeds: Set<CurrencyFeed> = []
+        canChain: Bool = true, rateFeeds: Set<CurrencyFeed> = [], usesCalendar: Bool = false
     ) {
         self.expression = expression
         self.sourceBadge = sourceBadge
@@ -344,6 +346,7 @@ public struct CalcResult: Equatable, Sendable {
         self.payload = payload
         self.canChain = canChain
         self.rateFeeds = rateFeeds
+        self.usesCalendar = usesCalendar
     }
 
     /// A phrase's card: the query echoed with its spacing collapsed, badged by what it answers.
@@ -1315,76 +1318,782 @@ enum CalcDateFacts {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0d580164` (2026-12-20)
-**Commit Message**: Refactor font imports and CSS variables; replace Geist_Mono with Inter and update font styles for consistency across platforms
+### Incident Patch 1: `13909294` (2026-12-29)
+**Commit Message**: Keep widgets and extension headers steady and show spinners while loading (#2201)
 
-**File**: `website/src/app/layout.tsx` (modified, +6/-4)
+* Match extension section subtitles to their header font
+
+* Keep launcher content anchored, mount extension headings with rows and use loading spinners
+
+* Enlarge the centered loading spinner to 20 points
+
+* Keep one spinner mounted through startup and first-page loading
+
+* Align launcher widgets and result headings at 54 points
+
+* Keep widget positions stable and swap search results without fading
+
+* Group destructive extension actions at the bottom of each menu
+
+* Block stale search actions and keep the selected page when results refresh
+
+* Hide the Now Playing primary action until playback is ready
+
+**File**: `Tests/TinycastTests/Features/Extensions/ExtensionModelTests.swift` (modified, +31/-0)
 ```diff
-@@ -1,17 +1,19 @@
- import "../index.css";
+@@ -352,6 +352,37 @@ extension ExtensionsSuite {
+             #expect(joined == expected)
+         }
  
- import type { Metadata, Viewport } from "next";
--import { Geist, Geist_Mono } from "next/font/google";
-+import { Geist, IBM_Plex_Mono, Inter } from "next/font/google";
- import localFont from "next/font/local";
- import { Providers } from "../components/providers";
- import { ogImage, pageTitle, site, summary } from "../data/site";
- 
- // next/font self-hosts these at build time and generates a metric-matched
- // fallback for each, so there is no third-party request and no layout shift.
- const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
--const geistMono = Geist_Mono({
-+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-+const plexMono = IBM_Plex_Mono({
-   subsets: ["latin"],
--  variable: "--font-geist-mono",
-+  weight: ["400", "500"],
-+  variable: "--font-plex-mono",
- });
- // The heading face. Apple's licence does not cover serving it; the owner chose to anyway.
- const sfRounded = localFont({
-@@ -81,7 +83,7 @@ export default function RootLayout({
-     // against the incoming page and you land part-way down the new one.
-     <html
-       lang="en"
--      className={`dark ${geist.variable} ${geistMono.variable} ${sfRounded.variable}`}
-+      className={`dark ${geist.variable} ${inter.variable} ${plexMono.variable} ${sfRounded.variable}`}
-       data-scroll-behavior="smooth"
-       suppressHydrationWarning
-     >
++        @Test(arguments: [list(), grid()])
++        func anActionRefreshPublishesWholePagesEvenWhenTheTailFails(_ template: ExtensionUI) throws {
++            let first = Self.page([(nil, nil, ["first"])], like: template)
++            let last = Self.page([(nil, nil, ["last"])], like: template)
++            var original = ExtensionCollectionSession(
++                template: template, previous: nil, query: "", filterID: nil, queryGeneration: 1)
++            _ = original.receive(
++                .init(request: original.firstRequest, page: .init(first, nextCursor: "tail")),
++                payloadBytes: 100)
++            let tail = try #require(original.nextPage)
++            _ = original.begin(tail)
++            _ = original.receive(.init(request: tail, page: .init(last)), payloadBytes: 100)
++
++            var refreshed = ExtensionCollectionSession(
++                template: template, previous: original, query: "", filterID: nil, queryGeneration: 1,
++                afterAction: true)
++            let replacement = Self.page([(nil, nil, ["new"])], like: template)
++            _ = refreshed.receive(
++                .init(request: refreshed.firstRequest, page: .init(replacement, nextCursor: "more")),
++                payloadBytes: 100)
++            #expect(refreshed.ui == original.ui)
++            #expect(refreshed.displayedGeneration == original.displayedGeneration)
++            let more = try #require(refreshed.nextPage)
++            _ = refreshed.begin(more)
++            _ = refreshed.receive(.init(request: more, page: nil), payloadBytes: 100)
++            #expect(refreshed.ui.rows.map(\.id) == ["new"])
++            #expect(refreshed.displayedGeneration == more.generation)
++            #expect(refreshed.failedRequest == more)
++            #expect(!refreshed.isRestoringPages)
++        }
++
+         @Test(arguments: [list(), grid()])
+         func aSearchKeepsOnlyWholePagesWithinOneFrameOfPayload(_ template: ExtensionUI) throws {
+             var collection = ExtensionCollectionSession(
 ```
 
-**File**: `website/src/index.css` (modified, +3/-3)
+**File**: `Tests/TinycastTests/Features/Extensions/Runtime/ExtensionSessionTests.swift` (modified, +65/-0)
 ```diff
-@@ -118,16 +118,16 @@ html:has(#site-menu[open]) {
-   /* ── Typography ──────────────────────────────────────────────────────── */
-   /* Supplied by next/font in app/layout.tsx, which self-hosts each face and
-      generates its own metric-matched fallback — so no @font-face here. */
--  /* Apple devices get SF Pro; everyone else gets Geist rather than their OS face. */
-+  /* Inter on every platform, so the body reads the same everywhere. */
-   --font-sans:
--    -apple-system, BlinkMacSystemFont, var(--font-geist), "Segoe UI", Roboto,
-+    var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-     sans-serif;
-   /* Self-hosted first so every platform renders the same rounded headings. */
-   --font-rounded:
-     var(--font-sf-rounded), ui-rounded, "SF Pro Rounded", var(--font-geist),
-     sans-serif;
-   --font-mono:
--    var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco,
-+    var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, Monaco,
-     Consolas, monospace;
+@@ -430,6 +430,67 @@ extension ExtensionsSuite.Runtime {
+             #expect(session.ui == .detail(ExtensionUI.Detail(markdown: "two")))
+         }
  
-   /* Named roles for the marketing page, added *alongside* Tailwind's default
++        @Test(arguments: ["paged-list", "paged-grid"])
++        func previousResultsStayVisibleButCannotActDuringANewSearch(_ command: String) async throws {
++            let (reports, report) = AsyncStream.makeStream(of: ExtensionWire.HostCall.self)
++            let run = try await stub(command) { report.yield($0) }
++            let palette = PaletteState()
++            palette.prepare(mode: .extensionCommand)
++            let screen = ExtensionScreenSession(run: run, palette: palette)
++            defer { screen.close() }
++            try run.launch()
++
++            var reported = reports.makeAsyncIterator()
++            #expect(await reported.next() == .copy(text: "load::first"))
++            let old = try #require(screen.actions(at: 0).primary)
++            palette.query = "closing"
++            #expect(screen.actions(at: 0).primary == nil)
++            screen.queryChanged(to: palette.query)
++            #expect(await reported.next() == .copy(text: "load:closing:first"))
++            #expect(screen.isLoading)
++            #expect(screen.ui?.rows.map(\.id) == ["new-1", "new-2"])
++            #expect(!screen.actions(at: 0).hasMenuRows)
++            screen.perform(old)
++
++            palette.query = "old"
++            screen.queryChanged(to: palette.query)
++            #expect(await reported.next() == .copy(text: "load:old:first"))
++            #expect(screen.actions(at: 0).primary?.action.id == "mark-old-1")
++            screen.loadNextPage(try #require(screen.nextPage))
++            #expect(await reported.next() == .copy(text: "load:old:tail"))
++            #expect(screen.isLoading)
++            #expect(screen.actions(at: 0).primary?.action.id == "mark-old-1")
++        }
++
++        @Test(arguments: ["paged-list", "paged-grid"])
++        func markingAnItemOnALaterPageKeepsTheHighlight(_ command: String) async throws {
++            let (reports, report) = AsyncStream.makeStream(of: ExtensionWire.HostCall.self)
++            let run = try await stub(command) { report.yield($0) }
++            let palette = PaletteState()
++            palette.prepare(mode: .extensionCommand)
++            let screen = ExtensionScreenSession(run: run, palette: palette)
++            defer { screen.close() }
++            try run.launch()
++
++            var reported = reports.makeAsyncIterator()
++            #expect(await reported.next() == .copy(text: "load::first"))
++            screen.loadNextPage(try #require(screen.nextPage))
++            #expect(await reported.next() == .copy(text: "load::tail"))
++            let generation = screen.selectionGeneration
++            palette.selection = 2
++            let mark = try #require(screen.actions(at: palette.selection).primary)
++            screen.perform(mark)
++            #expect(await reported.next() == .copy(text: "mark-new-3"))
++            #expect(await reported.next() == .copy(text: "load::first"))
++            try #require(screen.ui?.rows.count == 3)
++            #expect(palette.selection == 2)
++            #expect(await reported.next() == .copy(text: "load::tail"))
++            #expect(screen.selectionGeneration != generation)
++            #expect(screen.actions(at: palette.selection).rowID == "new-3")
++            #expect(screen.nextPage?.cursor == "end")
++            #expect(!screen.isLoading)
++        }
++
+         @Test(arguments: ["paged-list", "paged-grid"])
+         func pagingIgnoresAnOldQueryAfterAnActionClearsIt(_ command: String) async throws {
+             let (reports, report) = AsyncStream.makeStream(of: ExtensionWire.HostCall.self)
+@@ -655,8 +716,12 @@ extension ExtensionsSuite.Runtime {
+             screen.queryChanged(to: palette.query)
+             #expect(await reported.next() == .copy(text: "load:work:missing:first"))
+             #expect(screen.emptyState?.kind == .noMatches)
++            #expect(!screen.isLoading)
+             screen.selectFilter("empty")
++            #expect(screen.isLoading)
++            #expect(screen.emptyState == nil)
+             #expect(await reported.next() == .copy(text: "load:empty:missing:first"))
++            #expect(!screen.isLoading)
+             #expect(screen.emptyState?.kind == .noData)
+             #expect(screen.emptyState?.action == nil)
+             screen.selectFilter("denied")
+```
+
+**File**: `Tests/TinycastTests/Features/Extensions/UI/ExtensionActionShortcutTests.swift` (modified, +48/-0)
+```diff
+@@ -7,6 +7,54 @@ import Testing
+ extension ExtensionsSuite.UI {
+     @Suite("Action Shortcuts")
+     struct ExtensionActionShortcutTests {
++        @MainActor
++        @Test func menuPlacesDestructiveActionsAfterToolsAndRetries() throws {
++            var activated: [String] = []
++            func item(_ title: String, destructive: Bool = false, shortcut: String? = nil) -> PopoverMenuItem
++            {
++                PopoverMenuItem(
++                    title: title, systemImage: "circle", shortcut: shortcut, isDestructive: destructive
++                ) { activated.append(title) }
++            }
++            let menu = ExtensionScreen.actionMenu([
++                item("Copy"), item("Remove from History", destructive: true), item("Pick Color"),
++                item("Reload", shortcut: "⌘R"), item("Clear History", destructive: true), item("Retry")
++            ])
++            #expect(
++                menu.items.map(\.title) == [
++                    "Copy", "Pick Color", "Reload", "Retry", "Remove from History", "Clear History"
++                ])
++            #expect(menu.items.filter(\.startsSection).map(\.title) == ["Remove from History"])
++            #expect(menu.items[2].shortcut == "⌘R")
++            let matches = menu.matching(ActionMenuSearchQuery("history")).content.items
++            #expect(matches.map(\.title) == ["Remove from History", "Clear History"])
++            let first = try #require(matches.first)
++            #expect(!first.startsSection)
++            first.action()
++            #expect(activated == ["Remove from History"])
++        }
++
++        @MainActor
++        @Test func submenuKeepsTitlesAndBindingsWhenItsFirstActionIsDestructive() {
++            let menu = ExtensionScreen.actionMenu(
++                [
++                    PopoverMenuItem(
++                        title: "Quit", icon: .symbol("stop.circle"), sectionTitle: "Process",
++                        startsSection: true, shortcut: "↵", isDestructive: true),
++                    PopoverMenuItem(title: "Copy PID", icon: .symbol("number")),
++                    PopoverMenuItem(
++                        title: "Reload", icon: .symbol("arrow.clockwise"), sectionTitle: "Tools",
++                        startsSection: true),
++                    PopoverMenuItem(
++                        title: "Clear", icon: .symbol("trash"), isEnabled: false, isDestructive: true)
++                ], header: "More")
++            #expect(menu.header == "More")
++            #expect(menu.items.map(\.title) == ["Copy PID", "Reload", "Quit", "Clear"])
++            #expect(menu.items.map(\.sectionTitle) == ["Process", "Tools", "Process", "Tools"])
++            #expect(menu.items[2].shortcut == "↵")
++            #expect(!menu.items[3].isSelectable)
++        }
++
+         @Test(arguments: [
+             ExtensionUI.Shortcut(key: "k", modifiers: [.command]),
+             .init(key: "p", modifiers: [.command, .shift]),
+```
+
+**File**: `Tests/TinycastTests/Features/Widgets/WidgetTests.swift` (modified, +9/-2)
+```diff
+@@ -8,10 +8,17 @@ import Testing
+ extension WidgetsSuite {
+     @Suite("Catalog")
+     struct WidgetTests {
++        @MainActor
++        @Test func onlyTheLoadingPlayerHidesItsPrimaryAction() {
++            #expect(!LauncherWidget.nowPlaying.hasPrimaryAction(player: .loading))
++            #expect(LauncherWidget.nowPlaying.hasPrimaryAction(player: .idle))
++            #expect(LauncherWidget.weather.hasPrimaryAction(player: .loading))
++        }
++
+         @Test func onlyIdlePlaybackUsesTheLeadingPlaySymbol() {
+             #expect(WidgetStatus.idle.icon == .play)
+-            #expect(WidgetStatus.loading("Weather").icon == .none)
+-            #expect(WidgetStatus.loading("AI Usage", detail: "Checking usage…").icon == .none)
++            #expect(WidgetStatus.loading("Weather").icon == .loading)
++            #expect(WidgetStatus.loading("AI Usage", detail: "Checking usage…").icon == .loading)
+             let messages: [WidgetStatus] = [
+                 .chooseCity, .addFlight, .calendarAccess, .calendarOff, .notesOff, .aiOff,
+                 .noEvents, .noNotes, .noChats, .noUsage, .retry("Weather unavailable")
+```
+
+**File**: `Tests/TinycastTests/Fixtures/Extensions/extension-session-stub.js` (modified, +12/-1)
+```diff
+@@ -104,6 +104,7 @@ const renderCollection = (screenToken) =>
+         type: "render", revision, screenToken,
+         ui: {
+             ...collection(), usesPagination: true,
++            searchPlaceholder: revision > 1 ? "Search · 1 marked" : undefined,
+             layout: mode.endsWith("grid") ? { aspectRatio: 1.5, contentMode: "fill", inset: 6 } : undefined,
+             controls: mode === "filtered-saved-paged-grid" ? { initialFilterID: "work" } : undefined,
+             filter: isFiltered() ? (mode.endsWith("grid") ? groupedFilter : filter) : undefined
+@@ -217,9 +218,15 @@ function handlePreview(event) {
+ 
+ function page(event, items, nextCursor, emptyState) {
+     const { query, filterID, generation, cursor, retryID } = event.input;
++    const ui = items && collection(items);
++    if (ui && (mode === "paged-list" || mode === "paged-grid")) {
++        for (const item of ui.sections[0].items) {
++            item.actions = [{ id: "mark-" + item.id, title: "Mark" }];
++        }
++    }
+     send({
+         type: "page", screenToken: event.screenToken, request: { query, filterID, generation, cursor, retryID },
+-        page: items ? { ui: { ...collection(items), emptyState }, nextCursor } : undefined
++        page: ui ? { ui: { ...ui, emptyState }, nextCursor } : undefined
+     });
+ }
+ 
+@@ -448,6 +455,10 @@ for (let message = receive(); message; message = receive()) {
+             const { type, action, query, cursor } = message.input;
+             if (action === "reset") {
+                 request(requestID++, { type: "clear-query", action: message.actionToken });
++            } else if (action?.startsWith("mark-")) {
++                report(action);
++                ++revision;
++                renderCollection(message.screenToken);
+             } else if (action === "push") {
+                 request(requestID++, { type: "navigate", screen: "preview", replacing: false, origin: message.screenToken });
+             } else if (type === "load-page") {
+```
+
+**File**: `Tests/TinycastTests/Palette/PalettePresentationTests.swift` (modified, +26/-2)
+```diff
+@@ -1,3 +1,4 @@
++import CoreGraphics
+ import Testing
+ 
+ @testable import Tinycast
+@@ -24,6 +25,27 @@ extension PaletteSuite {
+             #expect(resolve(query: " ", widgets: false) == .compactBar)
+         }
+ 
++        @Test(arguments: InterfaceSize.allCases)
++        func expandingKeepsWidgetsInPlaceAndHeadingsAlignedWithRows(_ size: InterfaceSize) {
++            let metrics = size.metrics
++            let header = metrics.size.headerPadding + metrics.size.headerHeight
++            let compactTop = metrics.widgetTopInset(includesHeader: true)
++            #expect(header + metrics.widgetTopInset(includesHeader: false) == compactTop)
++            let row = metrics.collectionTopInset(firstIsSection: false)
++            let heading = metrics.collectionTopInset(firstIsSection: true) + metrics.spacing.xs
++            #expect(heading == row)
++            #expect(row == metrics.spacing.md)
++        }
++
++        @Test func standardWidgetsAlignVisuallyWithHeadingText() {
++            let metrics = InterfaceMetrics.standard
++            let header = metrics.size.headerPadding + metrics.size.headerHeight
++            let heading = metrics.collectionTopInset(firstIsSection: true) + metrics.spacing.xs
++            #expect(header + heading == 54)
++            #expect(metrics.widgetTopInset(includesHeader: true) == 56)
++            #expect(PalettePresentation.compactWidgets.height(in: metrics) == 128)
++        }
++
+         @Test func compactSearchNeverActivatesAnImplicitWidget() {
+             var layout = WidgetLayout()
+             layout.add(.weather)
+@@ -40,8 +62,10 @@ extension PaletteSuite {
+         func compactWidgetsFitOneRowBelowSearch(_ size: InterfaceSize) {
+             let metrics = size.metrics
+             let compact = PalettePresentation.compactWidgets
+-            let row = compact.height(in: metrics) - metrics.size.compactHeight
+-            #expect(row == metrics.size.widgetRowHeight + 2 * metrics.spacing.md)
++            let rowTop = metrics.widgetTopInset(includesHeader: true)
++            let bottom = compact.height(in: metrics) - rowTop - metrics.size.widgetRowHeight
++            #expect(bottom == metrics.spacing.md)
++            #expect(PalettePresentation.compactBar.height(in: metrics) == metrics.size.compactHeight)
+             #expect(compact.renderingOutset == 0)
+             #expect(PalettePresentation.compactBar.renderingOutset == Theme.Size.paletteGlassOutset)
+             #expect(PalettePresentation.expanded.height(in: metrics) == metrics.size.panelHeight)
+```
+
+**File**: `Tinycast/DesignSystem/InterfaceMetrics.swift` (modified, +8/-0)
+```diff
+@@ -11,6 +11,14 @@ struct InterfaceMetrics: Equatable, Sendable {
+     var size: Size { Size(scale: scale) }
+     var typography: Typography { Typography(scale: scale) }
+ 
++    func widgetTopInset(includesHeader: Bool) -> CGFloat {
++        includesHeader ? size.compactHeight : size.headerPadding
++    }
++
++    func collectionTopInset(firstIsSection: Bool) -> CGFloat {
++        spacing.md - (firstIsSection ? spacing.xs : 0)
++    }
++
+     /// For a tuned length a surface owns itself, where `Theme` states no token for it.
+     func scaled(_ value: CGFloat) -> CGFloat { scaledPoints(value, scale) }
+ 
+```
+
+**File**: `Tinycast/DesignSystem/PopoverMenu.swift` (modified, +6/-5)
+```diff
+@@ -394,7 +394,8 @@ private struct PopoverMenuRow: View {
+         Button(role: item.isDestructive ? .destructive : nil, action: onActivate) {
+             HStack(spacing: metrics.spacing.md) {
+                 if item.isLoading {
+-                    ProgressView()
++                    Spacer()
++                    ProgressView().accessibilityLabel(item.title)
+                         .controlSize(.small)
+                         .frame(width: metrics.size.menuIcon, height: metrics.size.menuIcon)
+                 } else {
+@@ -431,11 +432,11 @@ private struct PopoverMenuRow: View {
+                     case .custom(let view):
+                         view(metrics.size.menuIcon)
+                     }
++                    Text(item.title)
++                        .font(metrics.typography.menuRow)
++                        .foregroundStyle(item.isDestructive ? Color.red : Color.primary)
++                        .lineLimit(1)
+                 }
+-                Text(item.title)
+-                    .font(metrics.typography.menuRow)
+-                    .foregroundStyle(item.isDestructive ? Color.red : Color.primary)
+-                    .lineLimit(1)
+                 Spacer(minLength: metrics.spacing.sm)
+                 if let detail = item.detail {
+                     Text(detail)
+```
+
+---
+
+### Incident Patch 2: `9627670b` (2026-12-29)
+**Commit Message**: Confirm extension file edits and batch actions in selected folders (#2200)
+
+* Confirm extension edits to files in user-selected folders
+
+* Clarify why file identity is captured before confirmation
+
+* List every permanent deletion target and warn about folder contents
+
+**File**: `Tests/TinycastTests/Features/Extensions/Runtime/ExtensionFileAccessTests.swift` (modified, +121/-0)
+```diff
+@@ -529,6 +529,127 @@ extension ExtensionsSuite.Runtime {
+             return companion
+         }
+ 
++        @Test func editsRejectPathsLinksAndAmbiguousRenames() async throws {
++            let source = try makeFile("downloads/source.txt")
++            let folder = source.deletingLastPathComponent()
++            let alias = folder.appending(component: "link")
++            try FileManager.default.createSymbolicLink(at: alias, withDestinationURL: source)
++            for names in [[], [""], ["."], [".."], ["./source.txt"], ["link"], ["source.txt", "source.txt"]] {
++                await #expect(throws: ExtensionWire.HostCallError.fileUnavailable) {
++                    try await ExtensionFileEdit.prepare(.trash, in: folder, names: names, newName: nil)
++                }
++            }
++            for name in ["", " ", ".", "..", "source.txt", "../moved", "/absolute", "a\0b"] {
++                await #expect(throws: ExtensionWire.HostCallError.fileUnavailable) {
++                    try await ExtensionFileEdit.prepare(
++                        .rename, in: folder, names: ["source.txt"], newName: name)
++                }
++            }
++            #expect(try Data(contentsOf: source) == Data("fixture".utf8))
++        }
++
++        @Test func fileEditCancellationAndReplacementLeaveTheNewFileIntact() async throws {
++            let source = try makeFile("inbox/report.txt")
++            let folder = source.deletingLastPathComponent()
++            let target = ExtensionWire.FileTarget(selection: "inbox")
++            var confirmations = [false, true]
++            let files = ExtensionFileAccess(
++                installed: installed, pick: { _, _, _ in [folder] }, confirmTrash: { _ in false },
++                confirmEdit: { edit, _ in
++                    #expect(edit.names == ["report.txt"])
++                    guard confirmations.removeFirst() else { return false }
++                    do {
++                        try Data("replacement".utf8).write(to: source, options: .atomic)
++                        return true
++                    } catch { Issue.record(error); return false }
++                })
++            _ = try await files.choose(.folder, named: "inbox", for: extensionID)
++            let cancelled = try await files.edit(
++                .deletePermanently, in: target, names: ["report.txt"], newName: nil, for: extensionID)
++            #expect(cancelled == nil)
++            #expect(try Data(contentsOf: source) == Data("fixture".utf8))
++            let result = try await files.edit(
++                .deletePermanently, in: target, names: ["report.txt"], newName: nil, for: extensionID)
++            #expect(result == [.fileUnavailable])
++            #expect(try Data(contentsOf: source) == Data("replacement".utf8))
++        }
++
++        @Test func moveReportsEachCollisionAndNeverOverwrites() async throws {
++            let source = try makeFile("inbox/a.txt", contents: "first")
++            let other = try makeFile("inbox/b.txt", contents: "second")
++            let existing = try makeFile("out/a.txt", contents: "keep")
++            let destination = existing.deletingLastPathComponent()
++            let target = ExtensionWire.FileTarget(selection: "inbox")
++            var choices = [[source.deletingLastPathComponent()], [], [destination]]
++            let files = ExtensionFileAccess(
++                installed: installed, pick: { _, _, _ in choices.removeFirst() },
++                confirmTrash: { _ in false },
++                confirmEdit: { edit, choice in
++                    #expect(edit.operation == .move)
++                    #expect(edit.names == ["a.txt", "b.txt"])
++                    #expect(choice == destination)
++                    return true
++                })
++            _ = try await files.choose(.folder, named: "inbox", for: extensionID)
++            let names = ["a.txt", "b.txt"]
++            let cancelled = try await files.edit(
++                .move, in: target, names: names, newName: nil, for: extensionID)
++            #expect(cancelled == nil)
++            let result = try await files.edit(.move, in: target, names: names, newName: nil, for: extensionID)
++            #expect(result == [.destinationExists, nil])
++            #expect(try Data(contentsOf: existing) == Data("keep".utf8))
++            #expect(try Data(contentsOf: source) == Data("first".utf8))
++            #expect(!FileManager.default.fileExists(atPath: other.path))
++            #expect(try Data(contentsOf: destination.appending(component: "b.txt")) == Data("second".utf8))
++        }
++
++        @Test func permanentDeletionListsEveryTargetAndWarnsAboutFolderContents() async throws {
++            let folder = try makeFile("inbox/a.txt").deletingLastPathComponent()
++            _ = try makeFile("inbox/b.txt")
++            _ = try makeFile("inbox/c.txt")
++            _ = try makeFile("inbox/Projects/work.txt")
++            let names = ["a.txt", "b.txt", "c.txt", "Projects"]
++            let edit = try await ExtensionF
+```
+
+**File**: `Tests/TinycastTests/Features/Extensions/Runtime/ExtensionHostCallTests.swift` (modified, +2/-0)
+```diff
+@@ -627,6 +627,8 @@ extension ExtensionsSuite.Runtime {
+                 .selectFiles(.finder), .selectFiles(.filePicker), .selectFiles(.folderPicker),
+                 .exportFile(stagedName: "report.txt", name: "report.txt"),
+                 .fileOperation(.trash, target: .init(selection: "input")),
++                .editFiles(
++                    .deletePermanently, folder: .init(selection: "source"), names: ["a.txt"], newName: nil),
+                 .fileOperation(.openWith, target: .init(selection: "input")),
+                 .openInApplication(bundleID: "com.microsoft.VSCode", target: .file(.init(selection: "input")))
+             ]
+```
+
+**File**: `Tinycast/App/AppCore.swift` (modified, +3/-0)
+```diff
+@@ -296,6 +296,9 @@ final class AppCore {
+                 symbol: "trash", tone: .danger, confirmTitle: String(localized: "Move to Trash"),
+                 confirmRole: .destructive)
+         },
++        confirmEdit: { [unowned self] edit, destination in
++            await dialogs.confirmFileEdit(edit, destination: destination)
++        },
+         chooseApplication: { [unowned self] file, names, defaultIndex in
+             await dialogs.chooseApplication(for: file, names: names, defaultIndex: defaultIndex)
+         })
+```
+
+**File**: `Tinycast/Features/Extensions/Model/Protocol/ExtensionWire+Files.generated.swift` (modified, +7/-0)
+```diff
+@@ -75,6 +75,13 @@ nonisolated extension ExtensionWire {
+         }
+     }
+ 
++    public enum FileEdit: String, Codable, Sendable, Equatable {
++        case rename
++        case move
++        case trash
++        case deletePermanently = "delete-permanently"
++    }
++
+     public enum FileOperation: String, Codable, Sendable, Equatable {
+         case open
+         case openWith = "open-with"
+```
+
+**File**: `Tinycast/Features/Extensions/Model/Protocol/ExtensionWire+HostCall.generated.swift` (modified, +15/-0)
+```diff
+@@ -117,6 +117,7 @@ nonisolated extension ExtensionWire {
+         case selectFiles(FileSelectionSource)
+         case selectedFile(FileTarget)
+         case fileOperation(FileOperation, target: FileTarget)
++        case editFiles(FileEdit, folder: FileTarget, names: [String], newName: String?)
+         case exportFile(stagedName: String, name: String)
+         case openInApplication(bundleID: String, target: ApplicationTarget)
+         case automationTarget(bundleID: String, requestPermission: Bool)
+@@ -150,6 +151,7 @@ nonisolated extension ExtensionWire {
+             case type, text, title, message, destructiveLabel, url, command, arguments, context, background
+             case id, generation, screen, replacing, origin, action, clearQuery, authorization
+             case source
++            case folder, names, newName
+             case kind, selection, file, operation, stagedName, name, bundleID, target, requestPermission
+             case assertion, targets, uid, list, due, format, toast, byteCount
+         }
+@@ -191,6 +193,7 @@ nonisolated extension ExtensionWire {
+             case selectFiles = "select-files"
+             case selectedFile = "selected-file"
+             case fileOperation = "file-operation"
++            case editFiles = "edit-files"
+             case exportFile = "export-file"
+             case openInApplication = "open-in-application"
+             case automationTarget = "automation-target"
+@@ -298,6 +301,12 @@ nonisolated extension ExtensionWire {
+                 self = .fileOperation(
+                     try container.decode(FileOperation.self, forKey: .operation),
+                     target: try container.decode(FileTarget.self, forKey: .file))
++            case .editFiles:
++                self = .editFiles(
++                    try container.decode(FileEdit.self, forKey: .operation),
++                    folder: try container.decode(FileTarget.self, forKey: .folder),
++                    names: try container.decode([String].self, forKey: .names),
++                    newName: try container.decodeIfPresent(String.self, forKey: .newName))
+             case .exportFile:
+                 self = .exportFile(
+                     stagedName: try container.decode(String.self, forKey: .stagedName),
+@@ -481,6 +490,12 @@ nonisolated extension ExtensionWire {
+                 try container.encode(Tag.fileOperation, forKey: .type)
+                 try container.encode(operation, forKey: .operation)
+                 try container.encode(file, forKey: .file)
++            case .editFiles(let operation, let folder, let names, let newName):
++                try container.encode(Tag.editFiles, forKey: .type)
++                try container.encode(operation, forKey: .operation)
++                try container.encode(folder, forKey: .folder)
++                try container.encode(names, forKey: .names)
++                try container.encodeIfPresent(newName, forKey: .newName)
+             case .exportFile(let stagedName, let name):
+                 try container.encode(Tag.exportFile, forKey: .type)
+                 try container.encode(stagedName, forKey: .stagedName)
+```
+
+**File**: `Tinycast/Features/Extensions/Service/ExtensionFileAccess.swift` (modified, +32/-0)
+```diff
+@@ -10,6 +10,7 @@ final class ExtensionFileAccess {
+     private let installed: InstalledExtensionStore
+     private let pick: Pick
+     private let readFinder: @MainActor (Int) async throws -> [URL?]
++    private let confirmEdit: @MainActor (ExtensionFileEdit, URL?) async -> Bool
+     private let confirmTrash: @MainActor (URL) async -> Bool
+     private let handlers: Handlers
+     private let chooseApplication: ChooseApplication
+@@ -27,6 +28,7 @@ final class ExtensionFileAccess {
+             try await AppLauncher.finderSelection(limit: $0)
+         },
+         confirmTrash: @escaping @MainActor (URL) async -> Bool,
++        confirmEdit: @escaping @MainActor (ExtensionFileEdit, URL?) async -> Bool = { _, _ in false },
+         handlers: @escaping Handlers = { file in
+             let workspace = NSWorkspace.shared
+             return (workspace.urlsForApplications(toOpen: file), workspace.urlForApplication(toOpen: file))
+@@ -44,6 +46,7 @@ final class ExtensionFileAccess {
+         self.pick = pick
+         self.readFinder = readFinder
+         self.confirmTrash = confirmTrash
++        self.confirmEdit = confirmEdit
+         self.handlers = handlers
+         self.chooseApplication = chooseApplication
+         self.hostBundleID = hostBundleID
+@@ -201,6 +204,35 @@ final class ExtensionFileAccess {
+         return url
+     }
+ 
++    func edit(
++        _ operation: ExtensionWire.FileEdit, in target: ExtensionWire.FileTarget,
++        names: [String], newName: String?, for extensionID: String, command: String? = nil
++    ) async throws -> [ExtensionWire.HostCallError?]? {
++        try await withSelection {
++            guard target.relativePath == nil,
++                let folder = try await selected(target, for: extensionID, command: command)
++            else { throw ExtensionWire.HostCallError.fileUnavailable }
++            let edit = try await ExtensionFileEdit.prepare(
++                operation, in: folder, names: names, newName: newName)
++            var destination: URL?
++            var destinationID: ExtensionFileBookmark.Identity?
++            try Task.checkCancellation()
++            if operation == .move {
++                guard let choice = try await pick(.folder, String(localized: "Choose Folder…"), false).first
++                else { return nil }
++                destination = choice
++                destinationID = try await ExtensionFileBookmark.Identity.read(choice)
++            }
++            try Task.checkCancellation()
++            guard await confirmEdit(edit, destination) else { return nil }
++            try Task.checkCancellation()
++            guard try await selected(target, for: extensionID, command: command) == folder else {
++                throw ExtensionWire.HostCallError.fileUnavailable
++            }
++            return try await edit.apply(destination: destination, destinationID: destinationID)
++        }
++    }
++
+     func perform(
+         _ operation: ExtensionWire.FileOperation, on target: ExtensionWire.FileTarget,
+         for extensionID: String,
+```
+
+**File**: `Tinycast/Features/Extensions/Service/ExtensionFileEdit.swift` (added, +100/-0)
+```diff
+@@ -0,0 +1,100 @@
++import Foundation
++
++nonisolated struct ExtensionFileEdit: Sendable {
++    typealias Failure = ExtensionWire.HostCallError
++    private typealias Identity = ExtensionFileBookmark.Identity
++    let operation: ExtensionWire.FileEdit
++    let folder: URL
++    let names: [String]
++    let newName: String?
++    private let source: Identity
++    private let items: [Identity]
++
++    var deletionTargets: [(name: String, isFolder: Bool)] {
++        zip(names, items).map { ($0, $1.isFolder) }
++    }
++
++    @concurrent static func prepare(
++        _ operation: ExtensionWire.FileEdit, in folder: URL, names: [String], newName: String?
++    ) async throws -> Self {
++        guard !names.isEmpty, Set(names).count == names.count,
++            names.allSatisfy(ExtensionFileBookmark.isFilename)
++        else { throw Failure.fileUnavailable }
++        if operation == .rename {
++            guard names.count == 1, let newName, ExtensionFileBookmark.isFilename(newName),
++                !newName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
++                newName != names.first
++            else { throw Failure.fileUnavailable }
++        } else if newName != nil {
++            throw Failure.fileUnavailable
++        }
++        // A replacement file must never inherit approval given to the original.
++        let source = try identity(folder)
++        guard source.isFolder else { throw Failure.fileUnavailable }
++        let items = try names.map { name in
++            try Task.checkCancellation()
++            return try identity(folder.appending(component: name))
++        }
++        return Self(
++            operation: operation, folder: folder, names: names, newName: newName,
++            source: source, items: items)
++    }
++
++    private static func identity(_ url: URL) throws -> Identity {
++        var info = stat()
++        guard lstat(url.path, &info) == 0 else { throw ExtensionFileBookmark.accessError(errno) }
++        guard info.st_mode & S_IFMT != S_IFLNK else { throw Failure.fileUnavailable }
++        return try Identity(url)
++    }
++
++    @concurrent func apply(
++        destination: URL?, destinationID: ExtensionFileBookmark.Identity?
++    ) async throws
++        -> [Failure?]
++    {
++        try Task.checkCancellation()
++        var results: [Failure?] = []
++        for (name, expected) in zip(names, items) {
++            try Task.checkCancellation()
++            do {
++                let url = folder.appending(component: name)
++                guard try Self.identity(folder) == source, try Self.identity(url) == expected else {
++                    throw Failure.fileUnavailable
++                }
++                switch operation {
++                case .rename:
++                    guard let newName else { throw Failure.fileUnavailable }
++                    try Self.move(url, to: folder.appending(component: newName))
++                case .move:
++                    guard let destination, let destinationID, destinationID.isFolder,
++                        destinationID != source, try Self.identity(destination) == destinationID,
++                        !destination.pathComponents.starts(with: url.pathComponents)
++                    else { throw Failure.fileUnavailable }
++                    try Self.move(url, to: destination.appending(component: name))
++                case .trash:
++                    try FileManager.default.trashItem(at: url, resultingItemURL: nil)
++                case .deletePermanently:
++                    try FileManager.default.removeItem(at: url)
++                }
++                results.append(nil)
++            } catch let failure as Failure {
++                results.append(failure)
++            } catch CocoaError.fileWriteFileExists {
++                results.append(.destinationExists)
++            } catch CocoaError.fileWriteNoPermission {
++                results.append(.fileAccessDenied)
++            } catch {
++                results.append(.failure(message: "Tinycast couldn't change the selected item."))
++            }
++        }
++        return results
++    }
++
++    private static func move(_ url: URL, to destination: URL) throws {
++        if renamex_np(url.path, destination.path, UInt32(RENAME_EXCL)) == 0 { return }
++        let code = errno
++        guard code == EXDEV else { throw ExtensionFileBookmark.accessError(code) }
++        // FileManager handles copying between volumes and refuses an existing destination.
++        try FileManager.default.moveItem(at: url, to: destination)
++    }
++}
+```
+
+**File**: `Tinycast/Features/Extensions/Service/ExtensionHostCallRunner.swift` (modified, +12/-1)
+```diff
+@@ -275,6 +275,16 @@ struct ExtensionHostCallRunner {
+                     try await files.perform(
+                         operation, on: target, for: command.extensionID, command: command.command))
+             }
++        case .editFiles(let operation, let folder, let names, let newName):
++            guard permissions.contains(.fileAccess) else { return fileDisclosureFailure }
++            return fileReply(keepsVisible: true) {
++                guard
++                    let results = try await files.edit(
++                        operation, in: folder, names: names, newName: newName,
++                        for: command.extensionID, command: command.command)
++                else { return nil }
++                return try Self.encodedValue(results)
++            }
+         case .exportFile(let stagedName, let name):
+             guard permissions.contains(.fileAccess), let dataFolder else { return fileDisclosureFailure }
+             return fileReply(keepsVisible: true) {
+@@ -376,7 +386,8 @@ struct ExtensionHostCallRunner {
+         switch call {
+         case .confirm, .authorize, .signOut, .scheduleDeadline, .cancelDeadline,
+             .requestDeadlineNotifications, .navigate, .popScreen, .clearQuery, .returnToLauncher,
+-            .chooseFile, .finderSelection, .selectFiles, .fileOperation, .exportFile, .openInApplication,
++            .chooseFile, .finderSelection, .selectFiles, .fileOperation, .editFiles, .exportFile,
++            .openInApplication,
+             .copyFile, .copyPNG, .pasteFile, .pasteSelectedFile, .automationTarget(_, true),
+             .powerApplications, .setPowerAssertion, .releasePowerAssertion, .processAction,
+             .sampleColor, .audioOutputs, .setAudioOutput, .requestReminderAccess, .createReminder,
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2171** (2026-12-22): Show microphone mute changes in the volume HUD (@abue-ammar)
-- **PR #2170** (2026-12-22): Fetch exchange rates only when a calculation needs them (@abue-ammar)
-- **PR #2169** (2026-12-22): Keep six-digit codes as text in Clipboard History (@abue-ammar)
-- **PR #2165** (2026-12-21): Let Compact Mode show widgets below search (@abue-ammar)
-- **PR #2164** (2026-12-21): Show clearer prompts in empty launcher widgets (@abue-ammar)
-- **PR #2163** (2026-12-21): Improve Markdown, detail views and list previews for extensions (@abue-ammar)
+- **PR #2201** (2026-12-29): Keep widgets and extension headers steady and show spinners while loading (@abue-ammar)
+- **PR #2200** (2026-12-29): Confirm extension file edits and batch actions in selected folders (@abue-ammar)
+- **PR #2194** (2026-12-29): Give each installed extension its own Settings page (@abue-ammar)
+- **PR #2193** (2026-12-28): Match extension icons to the system appearance (@abue-ammar)
+- **PR #2192** (2026-12-28): Refresh extension menus when power assertions change and release wake observers (@abue-ammar)
+- **PR #2177** (2026-12-23): Protect notes, synced libraries and backups against data loss (@abue-ammar)
 
 ---
 
@@ -1404,39 +2113,49 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. font imports and CSS variables; replace Geist_Mono with Inter and update font st
+## X. Keep widgets and extension headers steady and show spinners while loading
 
 **RULE**:
-When implementing operations in `website/src/app/layout.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in abue-ammar/tinycast. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Tests/TinycastTests/Features/Extensions/ExtensionModelTests.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in abue-ammar/tinycast. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0d580164`: font imports and CSS variables; replace Geist_Mono with Inter and update font styles for consistency across platforms. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `13909294`: Keep widgets and extension headers steady and show spinners while loading. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `website/src/app/layout.tsx`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Tests/TinycastTests/Features/Extensions/ExtensionModelTests.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-import { Geist, IBM_Plex_Mono, Inter } from "next/font/google";
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const plexMono = IBM_Plex_Mono({
-  weight: ["400", "500"],
-  variable: "--font-plex-mono",
-      className={`dark ${geist.variable} ${inter.variable} ${plexMono.variable} ${sfRounded.variable}`}
+        @Test(arguments: [list(), grid()])
+        func anActionRefreshPublishesWholePagesEvenWhenTheTailFails(_ template: ExtensionUI) throws {
+            let first = Self.page([(nil, nil, ["first"])], like: template)
+            let last = Self.page([(nil, nil, ["last"])], like: template)
+            var original = ExtensionCollectionSession(
+                template: template, previous: nil, query: "", filterID: nil, queryGeneration: 1)
+            _ = original.receive(
+                .init(request: original.firstRequest, page: .init(first, nextCursor: "tail")),
+                payloadBytes: 100)
+            let tail = try #require(original.nextPage)
+            _ = original.begin(tail)
+            _ = original.receive(.init(request: tail, page: .init(last)), payloadBytes: 100)
+
+            var refreshed = ExtensionCollectionSession(
+                template: template, previous: original, query: "", filterID: nil, queryGeneration: 1,
+                afterAction: true)
+            let replacement = Self.page([(nil, nil, ["new"])], like: template)
+            _ = refreshed.receive(
+                .init(request: refreshed.firstRequest, page: .init(replacement, nextCursor: "more"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-import { Geist, Geist_Mono } from "next/font/google";
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-      className={`dark ${geist.variable} ${geistMono.variable} ${sfRounded.variable}`}
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0d580164` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `13909294` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

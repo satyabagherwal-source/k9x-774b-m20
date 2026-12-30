@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T03:08:23.519Z",
+  "timestamp": "2026-12-30T05:58:34.509Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tuist-tuist-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tuist-tuist-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T03:08:23.519Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-30T05:58:34.509Z`  
 > **Learning ID**: `LEARN-EVO-tuist-tuist-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain A (Human & Need Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: L (Deployment & Operations Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tuist-tuist-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tuist-tuist-learnings.md`  
 > **Source**: github ([https://github.com/tuist/tuist](https://github.com/tuist/tuist))  
-> **Source Version**: `7c6c9714`  
+> **Source Version**: `48893b3b`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T03:08:02.060Z  
+> **Timestamp**: 2026-12-30T05:57:40.892Z  
 > **Learning ID**: `learn-github-tuist-tuist`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tuist-tuist-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tuist/tuist](https://github.com/tuist/tuist))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T03:08:02.054Z  
+> **Harvest Timestamp**: 2026-12-30T05:57:40.884Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Tuist builds infrastructure for faster, more reliable build and test workflows across developers, CI, and coding agents. Shared cache, tests, and insights that sit alongside your existing CI.
 - **Primary Language / Ecosystem**: Elixir
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 5877 stars
+- **Stars / Engagement**: 5900 stars
 
 ---
 
@@ -76,29 +76,38 @@ The following architectural invariants have been empirically discovered and reco
 // - Only works in orb threads. Nothing registers until someone asks the agent to start listening in
 //   a thread (the `tuist_webhooks_listen` tool); the plugin then registers that thread's own URL on
 //   every reload of its orb, and does nothing in other threads.
-// - The signing secret comes from TUIST_WEBHOOK_SECRET, an Amp project or personal secret. Events
-//   whose `Tuist-Signature` doesn't verify are dropped.
+// - Given an account_handle, the tool creates the Tuist endpoint itself through the Tuist MCP server
+//   (`create_webhook_endpoint`), with a signing secret it generates and keeps in a file readable only
+//   in this orb, so neither the URL nor the secret enters the transcript. Otherwise the secret comes
+//   from TUIST_WEBHOOK_SECRET, an Amp project or personal secret. Events whose `Tuist-Signature`
+//   doesn't verify are dropped.
 // - Forwards `automation.triggered`, `automation.recovered`, and `test_case.updated` events that mark
 //   a test flaky. Other event types are acknowledged and ignored.
 //
 // Customers copy this file from main, and the docs link it. Keep it one self-contained file.
 
 import type { PluginAPI, PluginThread } from '@ampcode/plugin'
-import { createHmac, timingSafeEqual } from 'node:crypto'
+import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 
-const stateDir = join(homedir(), '.local', 'state', 'amp-tuist-webhooks')
+// Directly under the home directory: in a fresh orb ~/.local/state can be owned by root.
+const stateDir = join(homedir(), '.amp-tuist-webhooks')
 const listeningFile = join(stateDir, 'listening')
 const seenFile = join(stateDir, 'seen-event-ids.json')
 // Readable only by the orb user, so scripts in this orb can configure Tuist without printing it.
 const urlFile = join(stateDir, 'url')
+const secretFile = join(stateDir, 'signing-secret')
+const endpointFile = join(stateDir, 'endpoint.json')
 const signatureToleranceSeconds = 300
 
 export const description = 'Receive Tuist webhooks, such as flaky-test automations, in this thread.'
 
 async function signingSecret(): Promise<string | undefined> {
+	// A secret this plugin generated for an endpoint it created wins: it is the one Tuist signs with.
+	const generated = (await readFile(secretFile, 'utf8').catch(() => '')).trim()
+	if (generated) return generated
 	if (process.env.TUIST_WEBHOOK_SECRET) return process.env.TUIST_WEBHOOK_SECRET
 	// Secrets added after the orb started reach ~/.env before they reach this process.
 	const env = await readFile(join(homedir(), '.env'), 'utf8').catch(() => '')
@@ -222,8 +231,18 @@ export default function (amp: PluginAPI) {
 		name: 'tuist_webhooks_listen',
 		description:
 			'Make this thread receive Tuist webhooks (automation.triggered, automation.recovered, and test_case.updated events that mark a test flaky). Call it when the user asks this thread to react to Tuist events. It registers a webhook for this thread and shows a "Copy Tuist webhook URL" button; never ask for, print, or log the URL itself.',
-		inputSchema: { type: 'object', properties: {} },
-		async execute(_input, ctx) {
+		inputSchema: {
+			type: 'object',
+			properties: {
+				account_handle: {
+					type: 'string',
+					description:
+						'Tuist account to create the webhook endpoint in, through the Tuist MCP server. Omit to have the user create it in the dashboard.',
+				},
+				endpoint_name: { type: 'string', description: 'Endpoint name in Tuist. Defaults to "Amp thread".' },
+			},
+		},
+		async execute(input, ctx) {
 			await mkdir(stateDir, { recursive: true, mode: 0o700 })
 			let url: string
 			try {
@@ -234,28 +253,30 @@ export default function (amp: PluginAPI) {
 			await writeFile(listeningFile, ctx.thread.id)
 			await writeFile(urlFile, url, { mode: 0o600 })
 			showCopyAction(ctx.thread, url)
-			return [
-				'This thread now receives Tuist webhooks. Tell the user to:',
-				`1. Click "Copy Tuist webhook URL" above the message box, and treat the URL as a password. It is also in ${urlFile}, readable only in this orb.`,
-				'2. In Tuist, open Account → Webhooks → Add endpoint, paste the URL, and subscribe to automation.triggered and automation.recovered (or test_case.updated). Copy the signing secret Tuist shows once.',
-				'3. Store that signing secret as the Amp secret TUIST_WEBHOOK_SECRET for this project, without pasting it into the thread.',
-				'4. In the Tuist project, open Settings → Automations and add a "Send webhook" action that targets the endpoint.',
-				(await signingSecret()) ? 'TUIST_WEBHOOK_SECRET is already set.' : 'TUIST_WEBHOOK_SECRET is not set yet.',
-				'Each verified event arrives here as a message. Ask the user what this thread should do with them.',
-			].join('\n')
-		},
-	})
 
-	// Keep listening across plugin reloads and orb restarts of the thread that opted in.
-	void readFile(listeningFile, 'utf8')
-		.then(async (contents) => {
-			const threadID = contents.trim()
-			if (!threadID.startsWith('T-')) return
-			showCopyAction(amp.threads.get(threadID as `T-${string}`), await register(threadID))
-		})
-		.catch(() => {})
-}
-
+			const accountHandle = typeof input.account_handle === 'string' ? input.account_handle.trim() : ''
+			if (accountHandle) {
+				const existing = JSON.parse(await readFile(endpointFile, 'utf8').catch(() => 'null'))
+				if (existing?.account_handle === accountHandle) {
+					return `This thread already listens through Tuist endpoint ${existing.id} in ${accountHandle}. Create or update an automation with create_automation_alert or update_automation_alert, adding {"type": "send_webhook", "webhook_endpoint_id": "${existing.id}"} to trigger_actions (and recovery_actions for recoveries).`
+				}
+				const secret = `amp_${randomBytes(32).toString('base64url')}`
+				let endpoint: any
+				try {
+					// Called directly, so the URL and secret stay out of the transcript.
+					const result: any = await ctx.tools.call('tuist.create_webhook_endpoint', {
+						account_handle: accountHandle,
+						name: typeof input.endpoint_name === 'string' && input.endpoint_name.trim() ? input.endpoint_name.trim() : 'Amp thread',
+						url,
+						event_types: ['automation.triggered', 'automation.recovered'],
+						signing_secret: secret,
+					})
+					endpoint = result?.structuredContent ?? JSON.parse(result?.content?.[0]?.text ?? '{}')
+				} catch (error) {
+					return `Registered this thread's webhook, but could not create the Tuist endpoint: ${error instanceof Error ? error.message : String(error)}. Check that the Tuist MCP server is connected and the user administers ${accountHandle}.`
+				}
+				await writeFile(secretFile, secret, { mode: 0o600 })
+				await writeFile(endpointFile, JSON.stringify({ id: en
 ```
 
 ### Core Architecture Module: `android/app/src/main/java/dev/tuist/app/data/model/AuthState.kt`
@@ -614,14 +635,14 @@ struct AppPreviewsEmptyStateView: View {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15875** (2026-12-09): **chore(server): probe patch coverage in the PR comment (do not merge)**
-  *Symptoms*: Temporary draft to check the pull request comment's patch coverage section end to end, after it shipped to main.  It adds a small module where `covered/1` has a test and `uncovered/1` doesn't, so the comment should show a partial patch figure and list `uncovered/1`'s lines as missing.  Do not merge; close once the comment has been checked.
+- **Issue #15929** (2026-12-28): **feat(cli)!: replace tuist runner secret with tuist secret (4.222 backport)**
+  *Symptoms*: ## What changes  This backports `tuist secret` to the 4.222 line and removes `tuist runner secret` (`set`, `list` and `delete`). It is a clean cherry-pick of the CLI commit from the account vaults work; that work reaches `main` separately.  ``` tuist secret vault create ios tuist secret set NPM_TOKEN --vault ios tuist secret vault connect ios --project app tuist secret list ```  ## Why  The server is moving account secrets into vaults and dropping `/runners/secrets`. After that deploy, `tuist runner secret` only answers "Not Found". 4.222 is due to become stable on Monday 4 January at 06:00 UTC, so without this the new stable CLI would ship a command that can't work and lack the one that replaces it.  We considered keeping the old command working for a release. The decision was to remove it now: it first shipped in 4.221.0, on 28 December, and hosted Tuist holds no stored secrets.  ## Impact  - `tuist runner secret` is gone from 4.222. `tuist secret` replaces it. - Adding a secret or connecting a vault needs a signed-in person. Account tokens can change the values of secrets that exist. - `tuist secret` needs a server with vaults.  ## Order  **Merge this only after the vaults server deploy is healthy in production.** Then publish the next 4.222 release candidate from `releases/4.222.x` with `cli-rc.yml`. Published earlier, `tuist secret` would answer "Not Found" too.  ## Validation  On the source commit, `TuistRunnerCommandTests`, `TuistLoggingTests` and `TuistServerTests` pa
   **Post-Mortem & Fix Analysis**:
-  > ### 🛠️ Tuist Run Report 🛠️  #### Tests 🧪  | Test runs | Status | Passed | Failed | Skipped | Commit | |:-:|:-:|:-:|:-:|:-:|:-:| | [clickhouse-current](https://tuist.dev/tuist/server/tests/test-runs/5d4d7e6b-2236-4290-96a8-3829fcb79bf9) | ✅ | 1 | 0 | 0 | [905ddf3a4](https://github.com/tuist/tuist/commit/905ddf3a44b39c1eb9f7c00e7e534079d603ed5a) |   #### Coverage ☂️  | | Coverage | Δ | Covered lines | | - | - | - | - | | Total | **84.3%** | `-0.1%` | 101,635 of 120,513 | | Patch | **40.0%** | | 2 of 5 changed |  Coverage at [905ddf3a4](https://github.com/tuist/tuist/commit/905ddf3a44b39c1eb9f7c00e7e534079d603ed5a). Compared with the base commit [ad5b84e6e](https://tuist.dev/tuist/server/tests/coverage/commits/ad5b84e6edbe4b470009a057e6f4102c54f7940a). [View coverage](https://tuist.dev/tuist/server/tests/coverage/pulls/15875)  <details> <summary>Changed lines no test covers</summary>  | File | Patch | Missing lines | | - | - | - | | `server/lib/tuist/patch_coverage_probe.ex` | 40.0% | 
+  > ### 🛠️ Tuist Run Report 🛠️  #### Tests 🧪  | Scheme | Status | Module cache hit rate | Xcode cache hit rate | Ran test modules | Commit | |:-:|:-:|:-:|:-:|:-:|:-:| | [`TuistAcceptanceTests`](https://tuist.dev/tuist/tuist/tests/test-runs/a41dc296-f1e2-45ae-9fb1-e0c43ba54d73) | ✅ | 78 % | 56 % | 6/6 | [60df00e34](https://github.com/tuist/tuist/commit/60df00e34f8d861e6c07bfe0160955a13d460078) | | [`TuistApp`](https://tuist.dev/tuist/tuist/tests/test-runs/da69dfc4-699c-4358-8a65-e6daf3750e44) | ✅ | 82 % | 45 % | 1/1 | [60df00e34](https://github.com/tuist/tuist/commit/60df00e34f8d861e6c07bfe0160955a13d460078) | | [`TuistAppSnapshots`](https://tuist.dev/tuist/tuist/tests/test-runs/18755f3b-9a8f-4adb-83ce-e61a57049957) | ✅ | 83 % | 54 % | 1/1 | [60df00e34](https://github.com/tuist/tuist/commit/60df00e34f8d861e6c07bfe0160955a13d460078) | | [`TuistUnitTests`](https://tuist.dev/tuist/tuist/tests/test-runs/cf36bf1f-9951-40c0-aa7c-70baad296e40) | ✅ | 78 % | 66 % | 42/50 | [60df00e34](https://git
+  > Closing: this lands on `releases/4.222.x` without a PR, after the server with vaults is deployed.
 
-- **Issue #15873** (2026-12-08): **GPX simulated location path is relative to the
-  wrong directory with Xcode 27**
-  *Symptoms*: ### What happened?  With Xcode 27, `simulatedLocation: .custom(gpxFile:)` in a run action no longer selects the GPX file when the `.xcworkspace` and the `.xcodeproj` are siblings at the repository root. The same generated scheme worked with Xcode 26.  Since #10122, Tuist writes the GPX identifier relative to the directory containing the `.xcworkspace`:  ```xml <LocationScenarioReference    identifier = "Targets/App/Resources/Default.gpx"    referenceType = "0"> </LocationScenarioReference> ```  Selecting the same file in Xcode 27's scheme editor writes:  ```xml <LocationScenarioReference    identifier = "../Targets/App/Resources/Default.gpx"    referenceType = "0"> </LocationScenarioReference> ```  So Xcode 27 resolves the GPX identifier relative to the `.xcworkspace` bundle itself, which is what #10179 restored for StoreKit configuration files.  **Expected:** `SchemeDescriptorsGenerator` resolves GPX paths relative to `xcWorkspacePath` like StoreKit paths (run action and test action).  **Workaround:** `.custom(gpxFile: .relativeToRoot("../Targets/App/Resources/Default.gpx"))` makes Tuist emit the `../` path.  ### How do we reproduce it?  1. Workspace and project at the repository root, GPX file at `Targets/App/Resources/Default.gpx`. 2. Run action options: `.options(simulatedLocation: .custom(gpxFile: .relativeToRoot("Targets/App/Resources/Default.gpx")))`. 3. `tuist generate`, open the workspace in Xcode 27 and run the app: no location is simulated and the scheme editor sho
+- **Issue #15923** (2026-12-28): **fix(kura): refuse to clean the cache for credentials that may only write (0.62)**
+  *Symptoms*: ## What changed  Cherry-pick of a06c4cf11c from `main` onto the 0.62 release line. Cleaning the cache is now its own access level in Kura, above write. A credential that may only write gets a 403 that says which credentials can clean.  ## Why it needs to be in 0.62  The server stops letting `ci` tokens and CI sign-in clean the remote cache on 4 January 2027 at 08:00 UTC. It tells cache nodes through a `clean` flag in the grants. Hosted Kura gets the change from `main`, but self-hosted Kura follows the release candidates and stable releases. 0.62.0-rc.1 was cut before this change landed, so without this PR nodes on 0.62.0 would ignore the flag and a `ci` token could still clean through them.  The alternative is to wait for 0.63.0, which leaves self-hosted nodes open until operators upgrade to it.  ## Root cause  Deleting a namespace needed the same access as uploading to it, and every CI run has that access.  ## Impact  - `ci` tokens can still read and write the cache. From the date above they can no longer clean it. - Organization members with cache write access, project tokens, and account tokens that name the cache write scope can still clean. - Server and nodes can be upgraded in either order. A server that doesn't send the flag keeps today's behavior. - Every node of a mesh needs this version, because a clean accepted by one node is replicated to the others.  ## Validation  - The cherry-pick had no conflicts, and `kura/` on this branch is identical to `kura/` on `main` at
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -638,525 +659,963 @@ struct AppPreviewsEmptyStateView: View {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `675f0791` (2026-12-08)
-**Commit Message**: feat(server): let one GitHub account connect to several Tuist users
+### Incident Patch 1: `656bd645` (2026-12-10)
+**Commit Message**: fix(server): log the outcome of second-factor and reauthentication attempts
 
-Luft's Connect GitHub ran a full Tuist GitHub sign-in, which resolves an
-existing GitHub identity to its owner, so a GitHub account already used to
-sign in to another Tuist account could never be connected.
+Confirming a signed-in session (POST /users/reauthenticate) makes it fresh
+for five minutes, enough to add SSH keys or change passkeys and
+authenticator apps, and the second-factor challenge and its skip finish a
+sign-in. None of them logged an outcome, so a stolen session cookie could
+guess at the password and authenticator codes with no record of the
+attempts, failures, successes or the factor used, unlike a password
+sign-in.
 
-Connections now live in user_github_connections, separate from sign-in
-identities: each user has at most one, and one GitHub ID can be connected
-to many users. The repository broker prefers the connection and falls back
-to the GitHub sign-in identity, so existing users see no change. No GitHub
-token is stored.
+Each attempt now logs the same 'authentication attempt' line as a password
+sign-in, with auth_outcome (success or the failure reason), auth_principal
+and auth_user_id, plus auth_step and auth_factor. client_address comes from
+the observability context. Passwords, codes and passkey assertions are
+never logged. The existing Pulse queries over auth_outcome and
+auth_principal count these attempts without changes.
 
-The app starts a signed attempt with its PKCE challenge. The browser must be
-signed in to Tuist as the attempt's user at every step, authorizes GitHub
-with select_account, and confirms before a 60-second code returns to the
-app, which redeems it with its verifier. Connecting and disconnecting send
-security emails, and a first mailbox proof deletes connections made by an
-unproven session.
+A successful confirmation sends no security notification of its own: it
+changes nothing by itself, and every change it unlocks (SSH keys, passkeys,
+authenticator apps, recovery codes) already notifies.
 
-Amp-Thread-ID: https://ampcode.com/threads/T-01a254f3-c616-7300-8955-ff6163fd9d52
-Co-authored-by: Amp <[REDACTED_EMAIL]>
-Co-authored-by: Pedro Piñera Buendía <[REDACTED_EMAIL]>
+Amp-Thread-ID: https://ampcode.com/threads/T-01a25e8f-34c6-70fe-97e7-fbb3
 
-**File**: `server/data-export.md` (modified, +2/-1)
+**File**: `infra/log-review.md` (modified, +10/-0)
 ```diff
-@@ -423,9 +423,10 @@ operations; retain them until an administrator removes them.
- - Personal AI subscription connections and MCP servers moved to the Luft server (see **Luft conversation storage**). The `user_ai_subscriptions` and `user_mcp_servers` tables were dropped without copying their credentials, which were encrypted with `Tuist.Vault`; people connect them again in Luft.
- - CLI and app device codes (`device_codes`) store the code, for codes started through the standard device flow the short user code a person types to approve it (cleared when the code is used), its approval state, the approving user reference, creation/update times and, since single sign-on enforcement covers credential refresh, the single sign-on the approving browser session proved: provider, issuer or verified Google Workspace, and custom SSO organization reference. Codes are valid for five minutes, can be approved only once, and issuing its tokens marks the code used by clearing its user and single sign-on references; the issued CLI tokens copy that proof into their signed `sso` claim, and OAuth tokens carry the same claim from the authorizing session, so refreshing them rechecks the user's SSO-enforcing organizations. Refreshed credentials without that proof can instead carry the proof of an identity the user linked through the organization's provider (from `oauth2_identities`), or an `sso_grace_until` claim with the end of their four-week renewal grace period; both live only in the signed tokens and follow their lifetimes. Organization deletion clears the organization reference. Export with `SELECT id, code, user_code, authenticated, user_id, auth_provider, auth_provider_organization_id, auth_organization_id, created_at, updated_at FROM device_codes WHERE user_id = $1`.
- - SSH public keys (`user_ssh_keys`) store each OpenSSH public key a user adds to their profile to reach their sandboxes with `ssh tuist.run`: a name (the key's comment when omitted), the public key without its comment, its SHA256 fingerprint, the sign-in that added it (provider, provider organization, organization and second-factor time, so each connection rechecks the target organization's current SSO and two-factor policy; a key added with `ssh-key add` in the lobby copies the sign-in of the key that session used), the last time it opened a session, and created/updated timestamps. Only Ed25519, ECDSA and RSA (at least 2048 bits) keys are accepted, at most 50 per user. No private key is received or stored. Adding or removing a key emails the user through `SecurityNotificationWorker` (events `ssh_key_added` and `ssh_key_removed`). Rows persist until the user removes the key or the user is deleted (cascading foreign key). Export with `SELECT id, user_id, name, public_key, fingerprint, auth_provider, auth_provider_organization_id, auth_organization_id, mfa_verified_at, last_used_at, inserted_at, updated_at FROM user_ssh_keys WHERE user_id = $1`.
-+- GitHub connections (`user_github_connections`) record the github.com account a user proved they control so Luft's repository work checks that account's own repository permission (`Tuist.Accounts.UserGitHubConnection`): the GitHub user ID, the login seen when it was connected, the user reference and created/updated timestamps. It is not a sign-in credential, so one GitHub account may be connected to several users, and each user has at most one. GitHub's user token proves the account once during connecting and is never stored. Connecting or disconnecting emails the user through `SecurityNotificationWorker` (events `github_connected` and `github_disconnected`). Rows persist until the user disconnects, connects another account, a first mailbox proof ends the user's unproven credentials, or the user is deleted (cascading foreign key). Export with `SELECT id, user_id, github_id, github_login, inserted_at, updated_at FROM user_github_connections WHERE user_id = $1`.
- - SSH key requests (`ssh_key_requests`) hold a public key `ssh tuist.run` does not know yet while it waits up to ten minutes for a signed-in user to add it from the one-time link the terminal shows (`Tuist.Accounts.SSHKeyRequest`): the SHA-256 hash of the link code (never the code), the public key, its fingerprint, the IP address the SSH client connected from (shown on the confirmation page), the expiry, and the creation time. Approving a request deletes it and adds the key to `user_ssh_keys`; expired requests are deleted when the next request starts. A request names no account (the key belongs to no profile yet), so it is not part of a user's export.
- - Pending MFA sign-ins (`users_tokens`, context `mfa`) retain the completed first factor's provider/issuer/SSO connection for a single-use five-minute browser challenge. A successful challenge deletes that row and creates a browser session with `mfa_verified_at`; failed, expired challenges grant no session. Logout deletes its pending challenge; factor changes, password reset and a first mailbox proof that ends unp
-```
-
-**File**: `server/lib/tuist.ex` (modified, +1/-0)
-```diff
-@@ -229,6 +229,7 @@ defmodule Tuist do
-       Accounts.OrganizationAI.Schemas,
-       Accounts.ClaudeLinkedBilling,
-       Accounts.User,
-+      Accounts.UserGitHubConnection,
-       Accounts.UserMFA,
-       Accounts.UserPasskey,
-       Accounts.SSHKeyRequest,
-```
-
-**File**: `server/lib/tuist/accounts.ex` (modified, +3/-0)
-```diff
-@@ -22,6 +22,7 @@ defmodule Tuist.Accounts do
-   alias Tuist.Accounts.SSOLoginDomainTrust
-   alias Tuist.Accounts.SSOLoginDomainVerification
-   alias Tuist.Accounts.User
-+  alias Tuist.Accounts.UserGitHubConnection
-   alias Tuist.Accounts.UserNotifier
-   alias Tuist.Accounts.UserRole
-   alias Tuist.Accounts.UserToken
-@@ -2843,6 +2844,8 @@ defmodule Tuist.Accounts do
-     # user can link without the provider asserting this address. Identities at
-     # instance providers are linked only by the address, so they are the owner's.
-     Repo.delete_all(from(i in Oauth2Identity, where: i.user_id == ^user_id and i.provider in [:okta, :oauth2]))
-+    # A GitHub connection made meanwhile is as unproven as the session that made it.
-+    Repo.delete_all(from(c in UserGitHubConnection, where: c.user_id == ^user_id))
-     Enum.map(session_tokens, &UserToken.live_socket_id/1)
-   end
+@@ -183,6 +183,16 @@ emits an explicit `auth_outcome` of `success`, `invalid_credentials`,
+ `rate_limited`, `unconfirmed` or `turnstile_failed`, and that is the field to
+ count.
  
++Attempts after a sign-in log the same line with `auth_step`: `mfa_challenge`
++and `mfa_skip` finish a sign-in, and `reauthentication` confirms a signed-in
++session before an SSH key, passkey or authenticator change. Their failures
++name the reason (`invalid_password`, `invalid_code`, `invalid_passkey`,
++`passkey_required`, `factor_required`, `rate_limited`, `challenge_expired`,
++`session_expired`), `auth_factor` says what was presented (`password`,
++`password_and_code`, `code`, `passkey`, `none`), and `auth_user_id` names the
++user. Failed `reauthentication` attempts come from someone holding that user's
++session, so repeated ones mean a stolen session cookie until shown otherwise.
++
+ Group by `client_address` rather than by account. A failed sign-in has no
+ authenticated account, so `auth_account_handle` is empty on exactly the records
+ this query is about.
 ```
 
-**File**: `server/lib/tuist/accounts/AGENTS.md` (modified, +1/-0)
+**File**: `server/config/config.exs` (modified, +4/-0)
 ```diff
-@@ -3,6 +3,7 @@
- ## Responsibilities
- - `OIDCTrustPolicy` and `OIDCTrustPolicies` own reusable account-level workload identities. A matching policy grants account-wide CI access to all current and future projects, including projects created or transferred into the account after token issuance; do not enumerate project IDs or require a first project. Scope names and CRUD to the account, ignore submitted account IDs, and lock the account row to enforce 20 policies. There is no project association table. Project deletion or transfer leaves the identity intact; account deletion cascades its policies. Candidate lookup uses indexed `citext` account equality and audience prefiltering, returning each policy once regardless of project count. Fresh issuance through `oidc_account_by_grants/1` must recheck the policy ID, own key URL, issuer, audience, typed claims and selected account before issuing an `all_projects: true`, CI-only token. Existing project authorization must still require current account ownership. See `../oidc/AGENTS.md`.
- - `AmpWorkspaceConnections` owns account-to-Amp-workspace links (unique per account and workspace; a workspace may link to several accounts). An optional `project_id` admits only that Amp project's orbs; tokens without a project match only workspace-wide links. They grant the same account-wide CI access as trust policies; account deletion cascades them.
-+- `UserGitHubConnection` records the github.com account a user proved for Luft's repository permission checks. It is not a sign-in identity: one GitHub account may connect to many users, each user has at most one, and it wins over the GitHub sign-in identity in `RepositoryBroker`. Never store GitHub tokens or bind it without the matching browser sign-in `GitHubConnectController` requires. Connecting is setup, not use, so it has no activation signal; Luft's first completed action is a thread checking out a repository.
- - Manage accounts and organizations, including billing metadata and SSO credentials.
- - `SSOLoginDomainTrust` resolves trust consistently for enrollment, email-based linking, discovery, settings validation and UI. Instances trust saved custom-provider domains by default, never arbitrary emails or fabricated DNS proofs. The operator email domain is never instance-trusted, and SCIM must not create or rename users into it unless the organization DNS-verified it: on self-hosted instances that address alone grants `/ops`. The internal default-off `TUIST_SSO_REQUIRE_LOGIN_DOMAIN_VERIFICATION` requires DNS proof when explicitly enabled by a deployment; managed Helm environments opt in. Without verification, organization administrators' providers have whole-account email-linking authority; there is no administrator allowlist or actor-option authorization layer. Preserve ordinary web/API authorization. Discovery prefers DNS proof, otherwise requires exactly one custom-provider claimant; Google stale domains are ignored. Trust stays in memory and adds no authorization queries. Short-circuit dynamic role checks on enrollment/default role before membership queries. Requiring DNS later must preserve unchanged saved policy flags so secret rotation remains possible. Policy changes require replica restarts and do not revoke identities or sessions.
- - Sign-up reporting queries use explicit inclusive-start/exclusive-end creation periods and deterministic ordering, so adjacent hourly reports do not overlap.
+@@ -337,6 +337,10 @@ config :logger, :console,
+     # Keyed pseudonym of the sign-in email: counts distinct usernames tried
+     # per client_address without logging addresses (Tuist.ThreatIndicators).
+     :auth_principal,
++    # Which step after sign-in an attempt was (a second-factor challenge, its
++    # skip, or confirming a signed-in session) and the factor presented.
++    :auth_step,
++    :auth_factor,
+     # Attack-tool fingerprint kind and the account/project it was seen on.
+     :threat_indicator,
+     :threat_subject,
 ```
 
-**File**: `server/lib/tuist/accounts/user_github_connection.ex` (added, +162/-0)
+**File**: `server/data-export.md` (modified, +4/-1)
 ```diff
-@@ -0,0 +1,162 @@
-+defmodule Tuist.Accounts.UserGitHubConnection do
-+  @moduledoc """
-+  The github.com account a user proved they control, read by
-+  `Tuist.VCS.RepositoryBroker` to check the user's own repository permission.
-+
-+  This is not a sign-in credential: nothing signs in through it, so one GitHub
-+  account may be connected to several Tuist users (OpenID Connect's issuer and
-+  subject identify the GitHub user, never an email). Sign-in identities stay in
-+  `oauth2_identities`, where a GitHub account belongs to one user.
-+
-+  A connection is made only through an attempt the app the user is signed in
-+  to starts with the user's own token (`start_attempt/2`): the user it binds to
-+  comes from that token. The browser that authorizes GitHub must be signed in
-+  to Tuist as that same user (`TuistWeb.GitHubConnectController`), and ends
-+  with a short-lived code (`issue_code/2`) that only the starter's PKCE
-+  verifier redeems (`redeem/3`), so a connect link sent to someone else cannot
-+  bind their GitHub account to the sender. No GitHub token is stored.
-+  """
-+  use Ecto.Schema
-+
-+  import Ecto.Changeset
-+  import Ecto.Query
-+
-+  alias Tuist.Accounts
-+  alias Tuist.Accounts.User
-+  alias Tuist.Accounts.Workers.SecurityNotificationWorker
-+  alias Tuist.Repo
-+
-+  @attempt_salt "github_connection_attempt"
-+  @code_salt "github_connection_code"
-+  @attempt_max_age 600
-+  # The app redeems the code as soon as the browser returns. A code is not
-+  # single-use within this window, but only the user who started the attempt,
-+  # holding its verifier, can redeem it.
-+  @code_max_age 60
-+  @loopback ~r/\Ahttp:\/\/127\.0\.0\.1:\d{1,5}\/callback\z/
-+
-+  @primary_key {:id, :binary_id, autogenerate: true}
-+  schema "user_github_connections" do
-+    belongs_to :user, User
-+    field :github_id, :string
-+    field :github_login, :string
-+
-+    timestamps(type: :utc_datetime)
-+  end
-+
-+  def get(%User{id: user_id}), do: Repo.get_by(__MODULE__, user_id: user_id)
-+
-+  @doc """
-+  Starts a connection for `user`, who is the holder of the token the request
-+  came with. `redirect_uri` is one of the Luft native callbacks and
-+  `code_challenge` an S256 PKCE challenge; `state` is returned with the code.
-+  Returns a signed attempt for the browser to open.
-+  """
-+  def start_attempt(%User{id: user_id}, %{"code_challenge" => challenge, "redirect_uri" => redirect_uri} = params) do
-+    state = params["state"]
-+
-+    if is_binary(challenge) and byte_size(challenge) == 43 and redirect_uri?(redirect_uri) and
-+         (is_nil(state) or (is_binary(state) and byte_size(state) in 1..512)) do
-+      {:ok, sign(@attempt_salt, %{user_id: user_id, challenge: challenge, redirect_uri: redirect_uri, state: state})}
-+    else
-+      {:error, :invalid_request}
-+    end
-+  end
-+
-+  def start_attempt(_user, _params), do: {:error, :invalid_request}
-+
-+  @doc "The attempt `token` stands for, with the user it connects, while it is fresh."
-+  def verify_attempt(token) when is_binary(token) do
-+    with {:ok, %{user_id: user_id} = attempt} <- verify(@attempt_salt, token, @attempt_max_age),
-+         %User{active: true, disabled_at: nil} = user <- Accounts.get_user_by_id(user_id) do
-+      {:ok, Map.put(attempt, :user, user)}
-+    else
-+      _ -> {:error, :invalid_attempt}
-+    end
-+  end
-+
-+  def verify_attempt(_token), do: {:error, :invalid_attempt}
-+
-+  @doc "The URL the browser returns to with a 60-second code for `github`."
-+  def issue_code(attempt, %{id: github_id, login: login}) do
-+    code =
-+      sign(@code_salt, %{
-+        user_id: attempt.user_id,
-+        challenge: attempt.challenge,
-+        github_id: github_id,
-+        github_login: login
-+      })
-+
-+    query = URI.encode_query(Enum.reject([code: code, state: attempt.state], &is_nil(elem(&1, 1))))
-+    attempt.redirect_uri <> "?" <> query
-+  end
-+
-+  @doc """
-+  Saves the connection a short-lived `code` carries for `user`, the holder of the
-+  request's token, given the verifier of the challenge the attempt started
-+  with. Redeeming the same code again saves the same connection.
-+  """
-+  def redeem(%User{id: user_id} = user, code, verifier) when is_binary(code) and is_binary(verifier) do
-+    with {:ok, %{user_id: ^user_id, challenge: challenge} = claims} <- verify(@code_salt, code, @code_max_age),
-+         true <- Plug.Crypto.secure_compare(challenge(verifier), challenge) do
-+      connect(user, %{id: claims.github_id, login: claims.github_login})
-+    else
-+      _ -> {:error, :invalid_code}
-+    end
-+  end
-+
-+  def redeem(_user, _code, _verifier), do: {:error, :invalid_code}
-+
-+  @doc """
-+  Connects `github` to `user`, replacing the account connected before. The
-+  user's credentials must still stand (`Accounts.issue_user_credential/2`),
-+  and a change sends a security email.
-+  """
-+  def connect(%User{} = user, %{id: github_id, login: login}) do
-+    Accounts.issue_user_credential(user, fn ->
-+      case get(user) do
-+        %__MODULE__{github_id: ^github_id} =
+@@ -1199,7 +1199,10 @@ account, can be attributed to a source at all; it is the only personal data in
+ these records beyond the account handle. Sign-in attempts additionally carry an
+ explicit outcome and `auth_principal`, a keyed pseudonym (truncated HMAC-SHA256
+ under a key derived from the server secret) of the email tried, never the email
+-itself; it lets alerts count distinct usernames tried per address. To find an
++itself; it lets alerts count distinct usernames tried per address. Second-factor
++challenges, skipping one, and confirming a signed-in session before a security
++change log the same record with `auth_step`, `auth_factor` (the kind of proof
++presented, never the proof) and the user's ID. To find an
+ account's attempts for an export, compute the pseudonym of its email with
+ `Tuist.ThreatIndicators.principal/1` and search for it. Requests, sign-ups and
+ project creations matching attack-tool fingerprints carry a bounded
 ```
 
-**File**: `server/lib/tuist/accounts/user_notifier.ex` (modified, +25/-0)
+**File**: `server/lib/tuist_web/controllers/user_mfa_controller.ex` (modified, +43/-2)
 ```diff
-@@ -388,6 +388,31 @@ defmodule Tuist.Accounts.UserNotifier do
-     ArgumentError -> {:error, :invalid_mailer_configuration}
-   end
+@@ -8,6 +8,8 @@ defmodule TuistWeb.UserMFAController do
+   alias TuistWeb.Endpoint
+   alias TuistWeb.UserPasskeyController
  
-+  def deliver_github_connection_notification(user, connected?) do
-+    subject =
-+      if connected?,
-+        do: dgettext("dashboard_account", "GitHub account connected"),
-+        else: dgettext("dashboard_account", "GitHub account disconnected")
++  require Logger
 +
-+    user.email
-+    |> build_email(subject, %{
-+      title: subject,
-+      paragraphs: [
-+        dgettext(
-+          "dashboard_account",
-+          "The GitHub account whose repository access your Tuist account uses was changed."
-+        ),
-+        dgettext(
-+          "dashboard_account",
-+          "If you did not make this change, contact Tuist support immediately and secure your account."
-+        )
-+      ]
-+    })
-+    |> Mailer.deliver_now()
-+  rescue
-+    ArgumentError -> {:error, :invalid_mailer_configuration}
-+  end
-+
-   def deliver_recovery_notification(user, event) do
-     {subject, message} =
-       case event do
-```
-
-**File**: `server/lib/tuist/accounts/workers/security_notification_worker.ex` (modified, +2/-0)
-```diff
-@@ -35,6 +35,8 @@ defmodule Tuist.Accounts.Workers.SecurityNotificationWorker do
-       "passkey_removed" -> UserNotifier.deliver_passkey_change_notification(user, false)
-       "ssh_key_added" -> UserNotifier.deliver_ssh_key_change_notification(user, true)
-       "ssh_key_removed" -> UserNotifier.deliver_ssh_key_change_notification(user, false)
-+      "github_connected" -> UserNotifier.deliver_github_connection_notification(user, true)
-+      "github_disconnected" -> UserNotifier.deliver_github_connection_notification(user, false)
-       "recovery_used" -> UserNotifier.deliver_recovery_notification(user, :used)
-       "recovery_regenerated" -> UserNotifier.deliver_recovery_notification(user, :regenerated)
-     end
-```
-
-**File**: `server/lib/tuist/github/installation_authorization.ex` (modified, +23/-2)
-```diff
-@@ -9,6 +9,27 @@ defmodule Tuist.GitHub.InstallationAuthorization do
-   alias Tuist.Environment
+   plug :private_response
  
-   def verify(code, installation_id, redirect_uri) do
-+    case exchange(code, redirect_uri) do
-+      {:ok, token} -> verify_installation(token, installation_id, 1)
-+      :error -> {:error, :invalid_github_installation}
-+    end
-+  end
-+
-+  @doc """
-+  The github.com user who authorized `code`: `{:ok, %{id: id, login: login}}`.
-+  The user token proves who they are once and is then dropped.
-+  """
-+  def identify(code, redirect_uri) do
-+    with {:ok, token} <- exchange(code, redirect_uri),
-+         {:ok, %{status: 200, body: %{"id" => id, "login" => login}}} when is_integer(id) and is_binary(login) <-
-+           user_request(token, "/user") do
-+      {:ok, %{id: to_string(id), login: login}}
-+    else
-+      _ -> {:error, :invalid_github_authorization}
-+    end
-+  end
-+
-+  defp exchange(code, redirect_uri) do
-     with client_id when is_binary(client_id) <- Environment.github_app_client_id(),
-          client_secret when is_binary(client_secret) <- Environment.github_app_client_secret(),
-          {:ok, %{status: 200, body: %{"access_token" => token}}} when is_binary(token) <-
-@@ -21,9 +42,9 @@ defmodule Tuist.GitHub.InstallationAuthorization do
-              retry: false,
-              receive_timeout: 5000
-            ) do
--      verify_installation(token, installation_id, 1)
-+      {:ok, token}
-     else
--      _ -> {:error, :invalid_github_installation}
-+      _ -> :error
-     end
-   end
+   def challenge(conn, _params) do
+@@ -29,8 +31,19 @@ defmodule TuistWeb.UserMFAController do
  
-```
-
----
-
-### Incident Patch 2: `128c9db8` (2026-12-08)
-**Commit Message**: fix(server): clear the Credo findings on main
-
-Security notifications pick their delivery from a table of events
-instead of a ten-branch case, which Credo flagged as too complex.
-
-The GitHub connections migration builds its index on a table it creates
-in the same transaction, so a non-concurrent index blocks nothing; mark
-it safety-assured as other migrations do.
-
-Amp-Thread-ID: https://ampcode.com/threads/T-01a255bd-2a14-7592-a6e1-67b0b873963a
-Co-authored-by: Eduardo Nunes <[REDACTED_EMAIL]>
-
-**File**: `server/lib/tuist/accounts/workers/security_notification_worker.ex` (modified, +15/-12)
-```diff
-@@ -27,18 +27,21 @@ defmodule Tuist.Accounts.Workers.SecurityNotificationWorker do
-     end
-   end
- 
-+  @notifications %{
-+    "mfa_enabled" => {:deliver_mfa_change_notification, true},
-+    "mfa_disabled" => {:deliver_mfa_change_notification, false},
-+    "passkey_added" => {:deliver_passkey_change_notification, true},
-+    "passkey_removed" => {:deliver_passkey_change_notification, false},
-+    "ssh_key_added" => {:deliver_ssh_key_change_notification, true},
-+    "ssh_key_removed" => {:deliver_ssh_key_change_notification, false},
-+    "github_connected" => {:deliver_github_connection_notification, true},
-+    "github_disconnected" => {:deliver_github_connection_notification, false},
-+    "recovery_used" => {:deliver_recovery_notification, :used},
-+    "recovery_regenerated" => {:deliver_recovery_notification, :regenerated}
-+  }
+   def verify(conn, params) do
+     proof = challenge_proof(conn, params)
++    pending = get_session(conn, :pending_mfa)
++    # Read before completing: a passed challenge is deleted.
++    challenged = with %UserToken{user: user} <- UserMFA.get_challenge(pending), do: user
++    result = UserMFA.complete_challenge(pending, proof)
 +
-   defp deliver_notification(user, event) do
--    case event do
--      "mfa_enabled" -> UserNotifier.deliver_mfa_change_notification(user, true)
--      "mfa_disabled" -> UserNotifier.deliver_mfa_change_notification(user, false)
--      "passkey_added" -> UserNotifier.deliver_passkey_change_notification(user, true)
--      "passkey_removed" -> UserNotifier.deliver_passkey_change_notification(user, false)
--      "ssh_key_added" -> UserNotifier.deliver_ssh_key_change_notification(user, true)
--      "ssh_key_removed" -> UserNotifier.deliver_ssh_key_change_notification(user, false)
--      "github_connected" -> UserNotifier.deliver_github_connection_notification(user, true)
--      "github_disconnected" -> UserNotifier.deliver_github_connection_notification(user, false)
--      "recovery_used" -> UserNotifier.deliver_recovery_notification(user, :used)
--      "recovery_regenerated" -> UserNotifier.deliver_recovery_notification(user, :regenerated)
--    end
-+    {fun, arg} = Map.fetch!(@notifications, event)
-+    apply(UserNotifier, fun, [user, arg])
-   end
- end
-```
-
-**File**: `server/priv/repo/migrations/20261208110000_create_user_github_connections.exs` (modified, +3/-0)
-```diff
-@@ -1,3 +1,6 @@
-+# The table and its index are new in this transaction, so building the index
-+# blocks no existing readers or writes.
-+# excellent_migrations:safety-assured-for-this-file index_not_concurrently
- defmodule Tuist.Repo.Migrations.CreateUserGitHubConnections do
-   use Ecto.Migration
- 
-```
-
----
-
-### Incident Patch 3: `8676ee9c` (2026-12-08)
-**Commit Message**: fix(server): carry coverage over a server diff's changed files
-
-Coverage carry reads a commit's blobs through its impact run's diff.
-A run that took its diff from Git file state (server_diff) never stores
-it in test_impact_diffs, so carry fell back to the baseline runs' blobs
-for every path the commit changed. Evidence recorded over the commit's
-real blobs then failed to match, and the skipped tests became
-executed_file_changed gaps, leaving main commits incomplete.
-
-The diff is now taken again from Git file state, as the run's Changed
-files tab does, and nothing is returned when Git no longer knows the
-commits' files.
-
-Amp-Thread-ID: https://ampcode.com/threads/T-01a25662-b1b0-7489-9fe0-86cc5bb04d42
-Co-authored-by: Eduardo Nunes <[REDACTED_EMAIL]>
-
-**File**: `server/lib/tuist/test_impact_analysis/test_evidence.ex` (modified, +45/-19)
-```diff
-@@ -882,25 +882,56 @@ defmodule Tuist.TestImpactAnalysis.TestEvidence do
-   The blobs of `paths` in the checkout an impact run decided (`commit_sha`,
-   `baseline_sha`, `baseline_run_ids`): its baseline runs' blobs with its
-   stored diff applied (`Runs.diff_sha/1`, a dirty checkout's own), as the
--  decision compared them. A path neither holds,
--  or one the diff deletes, is left out.
-+  decision compared them. A run that took its diff from Git file state
-+  (`server_diff`) stored none, so its diff is taken again
-+  (`Runs.server_diff/1`); when Git no longer knows either commit's files,
-+  nothing is returned rather than the baseline's blobs for paths the commit
-+  changed. A path neither holds, or one the diff deletes, is left out.
-   """
-   def checkout_blobs(_project_id, _run, []), do: %{}
- 
-+  def checkout_blobs(project_id, %{baseline_run_ids: [_ | _], server_diff: true} = run, paths) do
-+    case Runs.server_diff(run) do
-+      %{changed_files: files} ->
-+        {paths_sql, paths_params} = Storage.strings_param("diff_paths", Enum.map(files, & &1.path))
-+        {statuses_sql, statuses_params} = Storage.strings_param("diff_statuses", Enum.map(files, & &1.status))
-+        {blobs_sql, blobs_params} = Storage.strings_param("diff_blobs", Enum.map(files, &(&1.blob || "")))
-+
-+        diff = """
-+        SELECT tupleElement(f, 1) AS path, tupleElement(f, 2) AS status, tupleElement(f, 3) AS blob
-+        FROM (SELECT arrayJoin(arrayZip(#{paths_sql}, #{statuses_sql}, #{blobs_sql})) AS f)
-+        """
-+
-+        params = paths_params |> Map.merge(statuses_params) |> Map.merge(blobs_params)
-+        checkout_blobs(project_id, run, paths, {diff, params})
-+
-+      nil ->
-+        %{}
-+    end
-+  end
-+
-   def checkout_blobs(project_id, %{baseline_run_ids: [_ | _]} = run, paths) do
-+    diff = """
-+    SELECT tupleElement(f, 1) AS path, tupleElement(f, 2) AS status, tupleElement(f, 3) AS blob
-+    FROM (
-+      SELECT changed_files FROM test_impact_diffs
-+      WHERE project_id = {project_id:Int64} AND commit_sha = {commit_sha:String} AND baseline_sha = {baseline_sha:String}
-+      LIMIT 1
++    log_authentication_outcome(
++      "mfa_challenge",
++      if(params["credential_id"], do: "passkey", else: "code"),
++      result,
++      challenged
 +    )
-+    ARRAY JOIN changed_files AS f
-+    """
-+
-+    checkout_blobs(project_id, run, paths, {diff, %{commit_sha: Runs.diff_sha(run), baseline_sha: run.baseline_sha}})
-+  end
-+
-+  def checkout_blobs(_project_id, _run, _paths), do: %{}
-+
-+  defp checkout_blobs(project_id, run, paths, {diff_sql, diff_params}) do
-     {paths_sql, paths_params} = Storage.array_param("paths", "Array(String)", paths)
  
-     """
-     WITH #{blobs_sql("base", "base_run_ids")},
--    diff AS (
--      SELECT tupleElement(f, 1) AS path, tupleElement(f, 2) AS status, tupleElement(f, 3) AS blob
--      FROM (
--        SELECT changed_files FROM test_impact_diffs
--        WHERE project_id = {project_id:Int64} AND commit_sha = {commit_sha:String} AND baseline_sha = {baseline_sha:String}
--        LIMIT 1
--      )
--      ARRAY JOIN changed_files AS f
--    )
-+    diff AS (#{diff_sql})
-     SELECT p, head FROM (
-       SELECT x.p AS p, if(d.path != '', if(d.status = 'D', '', d.blob), b.blob) AS head
-       FROM (SELECT arrayJoin(#{paths_sql}) AS p) AS x
-@@ -911,20 +942,15 @@ defmodule Tuist.TestImpactAnalysis.TestEvidence do
-     WHERE head != ''
-     """
-     |> Storage.query!(
--      Map.merge(paths_params, %{
--        project_id: project_id,
--        commit_sha: Runs.diff_sha(run),
--        baseline_sha: run.baseline_sha,
--        base_run_ids: run.baseline_run_ids
--      }),
-+      paths_params
-+      |> Map.merge(diff_params)
-+      |> Map.merge(%{project_id: project_id, base_run_ids: run.baseline_run_ids}),
-       settings: @settings
-     )
-     |> Map.fetch!(:rows)
-     |> Map.new(fn [path, blob] -> {path, blob} end)
+-    case UserMFA.complete_challenge(get_session(conn, :pending_mfa), proof) do
++    case result do
+       {:ok, session} ->
+         auth =
+           session
+@@ -56,7 +69,12 @@ defmodule TuistWeb.UserMFAController do
+   # app signs in without a second factor; organizations that require one then
+   # send them to set up an app.
+   def skip(conn, _params) do
+-    case UserMFA.skip_challenge(get_session(conn, :pending_mfa)) do
++    pending = get_session(conn, :pending_mfa)
++    challenged = with %UserToken{user: user} <- UserMFA.get_challenge(pending), do: user
++    result = UserMFA.skip_challenge(pending)
++    log_authentication_outcome("mfa_skip", "none", result, challenged)
++
++    case result do
+       {:ok, session} ->
+         auth =
+           session
+@@ -165,6 +183,29 @@ defmodule TuistWeb.UserMFAController do
+     end
    end
  
--  def checkout_blobs(_project_id, _run, _paths), do: %{}
--
-   # The commits whose tracked files are the baseline's. The request's own
-   # check already found the checkout's tracked files equal to the baseline's.
-   defp valid_commits(project, request, baseline, shas) do
++  @doc false
++  # The same record as a password sign-in (`TuistWeb.UserSessionController`),
++  # so the Pulse queries over `auth_outcome` and `auth_principal` count these
++  # steps too. A second-factor challenge finishes a sign-in, and a confirmation
++  # makes a session fresh enough to change SSH keys and factors, so a stolen
++  # session cookie guessing at either has to leave a record. `auth_step` says
++  # which step, `auth_factor` what was presented; never the proof itself.
++  # `auth_user_id` is set here because a pending challenge has no signed-in
++  # user in the observability context.
++  def log_authentication_outcome(step, factor, result, user) do
++    Logger.info("authentication attempt",
++      auth_outcome: authentication_outcome(result),
++      auth_step: step,
++      auth_factor: factor,
++      auth_principal: user && Tuist.ThreatIndicators.principal(user.email),
++      auth_user_id: user && user.id
++    )
++  end
++
++  defp authentication_outcome({:ok, _result}), do: "success"
++  defp authentication_outcome({:error, reason}) when is_atom(reason), do: Atom.to_string(reason)
++  defp authentication_outcome(_result), do: "error"
++
+   @doc false
+   def rotate_session(conn, result) do
+     Enum.each(result.revoked_sessions, &Endpoint.broadcast(&1, "disconnect", %{}))
 ```
 
-**File**: `server/test/tuist/test_impact_analysis/runs_test.exs` (modified, +19/-0)
+**File**: `server/lib/tuist_web/controllers/user_reauthentication_controller.ex` (modified, +9/-1)
 ```diff
-@@ -12,6 +12,7 @@ defmodule Tuist.TestImpactAnalysis.RunsTest do
-   alias Tuist.TestImpactAnalysis.Decision
-   alias Tuist.TestImpactAnalysis.Runs
-   alias Tuist.TestImpactAnalysis.Storage
-+  alias Tuist.TestImpactAnalysis.TestEvidence
-   alias Tuist.Tests.Selections
-   alias TuistTestSupport.Fixtures.AccountsFixtures
-   alias TuistTestSupport.Fixtures.CoverageFixtures
-@@ -637,6 +638,24 @@ defmodule Tuist.TestImpactAnalysis.RunsTest do
-                read_diff(project, run)
-     end
+@@ -36,15 +36,18 @@ defmodule TuistWeb.UserReauthenticationController do
  
-+    # Coverage carry reads the commit's blobs through the impact run. With no
-+    # stored diff, a server diff's changed paths must come from Git file
-+    # state, not fall back to the baseline runs' blobs.
-+    test "the checkout's blobs apply the server diff", %{project: project, repository_id: repository_id} do
-+      upload_c2(repository_id, [%{path: "Sources/Math.swift", status: "M", git_blob_id: "new", mode: 0o100644}])
-+      {:ok, %{run: run}} = Runs.create(project, resolving())
-+      {:ok, run} = Storage.get_run(project.id, run.id)
+   def create(conn, params) do
+     %{current_user: user, current_user_session: session} = conn.assigns
++    proof = proof(conn, params)
+ 
+     result =
+       with {:allow, _count} <- RateLimit.Auth.hit(conn),
+            {:allow, _count} <- RateLimit.Auth.hit_user(user.id) do
+-        UserMFA.reauthenticate(user, session, proof(conn, params))
++        UserMFA.reauthenticate(user, session, proof)
+       else
+         {:deny, _limit} -> {:error, :rate_limited}
+       end
+ 
++    UserMFAController.log_authentication_outcome("reauthentication", factor(proof, user), result, user)
 +
-+      blobs = TestEvidence.checkout_blobs(project.id, run, ["Sources/Math.swift", "Sources/Sub.swift"])
+     case result do
+       {:ok, result} ->
+         conn
+@@ -89,6 +92,11 @@ defmodule TuistWeb.UserReauthenticationController do
+     end
+   end
+ 
++  defp factor({:passkey, _verifier}, _user), do: "passkey"
 +
-+      assert blobs["Sources/Math.swift"] == "new"
-+      refute blobs["Sources/Sub.swift"] in [nil, "new"]
++  defp factor({:password, _password, _code}, user),
++    do: if(UserMFA.enabled?(user), do: "password_and_code", else: "password")
 +
-+      # Once Git no longer knows the commit's files, nothing is returned.
-+      stub(GitHistory, :changed_files, fn _repository_id, _from, _to -> :unknown end)
-+      assert TestEvidence.checkout_blobs(project.id, run, ["Sources/Math.swift"]) == %{}
+   defp purpose(session), do: {:reauthentication, :crypto.hash(:sha256, session.token)}
+ 
+   defp render_page(conn, params, error) do
+```
+
+**File**: `server/priv/gettext/dashboard.pot` (modified, +1/-1)
+```diff
+@@ -472,7 +472,7 @@ msgstr ""
+ msgid "You need to be authenticated to access this page."
+ msgstr ""
+ 
+-#: lib/tuist_web/controllers/user_reauthentication_controller.ex:122
++#: lib/tuist_web/controllers/user_reauthentication_controller.ex:131
+ #: lib/tuist_web/controllers/user_session_controller.ex:47
+ #, elixir-autogen, elixir-format
+ msgid "You've exceeded the rate limit. Try again later."
+```
+
+**File**: `server/test/tuist_web/controllers/user_session_controller_auth_outcome_test.exs` (modified, +159/-0)
+```diff
+@@ -93,6 +93,165 @@ defmodule TuistWeb.UserSessionControllerAuthOutcomeTest do
+     end
+   end
+ 
++  # Confirming a signed-in session makes it fresh enough to change SSH keys,
++  # passkeys and authenticator apps, and a second-factor challenge finishes a
++  # sign-in. A stolen session cookie can guess at both, so each attempt needs
++  # the same attributed record as a password sign-in.
++  describe "POST /users/reauthenticate" do
++    setup %{user: user} do
++      stub(Auth, :hit_user, fn _user_id -> {:allow, 1} end)
++      %{signed_in: login(user)}
 +    end
 +
-     test "decides a diff past 5,000 files whole", %{project: project, repository_id: repository_id} do
-       added =
-         for index <- 1..5_001, do: %{path: "Docs/#{index}.md", status: "A", git_blob_id: "d#{index}", mode: 0o100644}
++    test "records a wrong password with its factor, user and address", %{signed_in: signed_in, user: user} do
++      log =
++        capture_info_log(fn ->
++          signed_in |> recycle() |> post(~p"/users/reauthenticate", %{"password" => "not-the-password"})
++        end)
++
++      assert attempt(log, "reauthentication") =~ "auth_outcome=invalid_password"
++      assert attempt(log, "reauthentication") =~ "auth_factor=password "
++      assert_attributed(attempt(log, "reauthentication"), user)
++      refute log =~ "not-the-password"
++    end
++
++    test "records a confirmation", %{signed_in: signed_in, user: user} do
++      log =
++        capture_info_log(fn ->
++          signed_in |> recycle() |> post(~p"/users/reauthenticate", %{"password" => valid_user_password()})
++        end)
++
++      assert attempt(log, "reauthentication") =~ "auth_outcome=success"
++      assert_attributed(attempt(log, "reauthentication"), user)
++      refute log =~ valid_user_password()
++    end
++
++    test "records an attempt refused by the rate limit", %{signed_in: signed_in, user: user} do
++      stub(Auth, :hit_user, fn _user_id -> {:deny, 10} end)
++
++      log =
++        capture_info_log(fn ->
++          signed_in |> recycle() |> post(~p"/users/reauthenticate", %{"password" => valid_user_password()})
++        end)
++
++      assert attempt(log, "reauthentication") =~ "auth_outcome=rate_limited"
++      assert_attributed(attempt(log, "reauthentication"), user)
++    end
++
++    test "records a passkey that could not be verified", %{signed_in: signed_in, user: user} do
++      log =
++        capture_info_log(fn ->
++          signed_in
++          |> recycle()
++          |> post(~p"/users/reauthenticate", %{"credential_id" => "forged", "challenge_token" => "forged"})
++        end)
++
++      assert attempt(log, "reauthentication") =~ "auth_outcome=invalid_passkey"
++      assert attempt(log, "reauthentication") =~ "auth_factor=passkey"
++      assert_attributed(attempt(log, "reauthentication"), user)
++    end
++
++    test "records a wrong authenticator code after the right password", %{user: user} do
++      {signed_in, _secret} = enroll(user)
++
++      log =
++        capture_info_log(fn ->
++          signed_in
++          |> recycle()
++          |> post(~p"/users/reauthenticate", %{"password" => valid_user_password(), "mfa_code" => "000000"})
++        end)
++
++      assert attempt(log, "reauthentication") =~ "auth_outcome=invalid_code"
++      assert attempt(log, "reauthentication") =~ "auth_factor=password_and_code"
++      assert_attributed(attempt(log, "reauthentication"), user)
++      refute log =~ "mfa_code"
++    end
++  end
++
++  describe "POST /users/mfa" do
++    test "records a failed second-factor challenge and attributes it to the challenged user", %{user: user} do
++      enroll(user)
++      pending = login(user)
++
++      log =
++        capture_info_log(fn ->
++          pending |> recycle() |> post(~p"/users/mfa", %{"mfa_code" => "000000"})
++        end)
++
++      assert attempt(log, "mfa_challenge") =~ "auth_outcome=invalid_code"
++      assert attempt(log, "mfa_challenge") =~ "auth_factor=code"
++      assert_attributed(attempt(log, "mfa_challenge"), user)
++    end
++
++    test "records a passed second-factor challenge", %{user: user} do
++      {_signed_in, secret} = enroll(user)
++      pending = login(user)
++      # The enrollment just used the current window's code.
++      later = DateTime.add(DateTime.utc_now(), 60)
++      stub(Tuist.Time, :utc_now, fn -> later end)
++
++      log =
++        capture_info_log(fn ->
++          pending
++          |> recycle()
++          |> post(~p"/users/mfa", %{"mfa_code" => NimbleTOTP.verification_code(secret, time: later)})
++        end)
++
++      assert attempt(log, "mfa_challenge") =~ "auth_outcome=success"
++      assert_attributed(attempt(log, "mfa_challenge"), user)
++    end
++  end
++
++  describe "POST /users/mfa/skip" do
++    test "records a refused skip once an authenticator app is enrolled", %{user: user} do
++      enroll(user)
++      pending = login(user)
++
++      log = capture_info_log(fn -> pending |> recycle() |> post(~p"/users/mfa/skip") end)
++
++      assert attempt(log, "mfa_skip") =~ "auth_outcome=factor_required"
++      assert attempt(log, "mfa_skip") =~ "auth_factor=none"
++      assert_attributed(attempt(log, "mfa_skip"), user)
++    end
++  end
++
++  defp login(user) do
++    post(build_conn(), ~p"/users/log_in", %{"user" => %{"email" => user
+```
+
+---
+
+### Incident Patch 2: `48893b3b` (2026-12-29)
+**Commit Message**: fix(infra): keep app vault tokens outside deployer namespaces
+
+Replace app-local stores with namespace-restricted ClusterSecretStores backed by distinct tokens in onepassword. Establish OnChange token self-sync and a human-only bootstrap and guarded cleanup task.
+
+Land these prerequisites and bootstrap the protected stores before switching any chart consumers. Leave the shared store and deployment references unchanged in this commit.
+
+Amp-Thread-ID: https://ampcode.com/threads/T-01a1e431-0de8-70c5-9ee9-424e73991f95
+
+**File**: `infra/credential-rotation.md` (modified, +1/-0)
+```diff
+@@ -131,6 +131,7 @@ takes for a rotated value to be used.
+ | Credential | Where | Lands in / used by | Reload | Notes |
+ | --- | --- | --- | --- | --- |
+ | Per-env ESO service account token | `tuist-k8s-<env>` vault, item `ESO_SERVICE_ACCOUNT_TOKEN`, field `credential` (its only copy) | `onepassword/onepassword-sa-token` in each workload cluster, synced from that item ([`onepassword-token-sync.yaml`](helm/platform/templates/onepassword-token-sync.yaml)); read by ESO's `onepassword` ClusterSecretStore (vault `tuist-k8s-<env>`, [`k8s/mgmt/bootstrap/onepassword-secretstore.yaml`](k8s/mgmt/bootstrap/onepassword-secretstore.yaml)) | `mise run k8s:reload-eso-token <env>` (from `infra/`): syncs the token and **restarts ESO**, whose 1Password client keeps the token it started with | [Rotate an ESO token](#rotate-an-eso-token). Whoever reads the vault also reads this token, which opens only that vault. |
++| App ESO service account tokens | Each `tuist-k8s-<env>-observability` vault and production's `tuist-k8s-production-{slack,typesense,mdm,tuist-ops}` vaults, item `ESO_SERVICE_ACCOUNT_TOKEN/credential` | `onepassword/<app>-onepassword-sa-token`, self-synced through the corresponding `onepassword-<app>` ClusterSecretStore | Force-sync the central token ExternalSecrets, restart ESO once, then force fresh consumer syncs | [App vault stores](k8s/app-secret-stores.md). Remove old app-local token copies before rotation. Never place these tokens in app namespaces. The Founders bootstrap copies hold old tokens after rotation; retire those obsolete copies after verification. |
+ | Mgmt ESO service account token (`tuist-mgmt-k8s`) | 1Password `Founders`, item `sfbjwcktutbhtilzjatwx3rkdy` | `onepassword/onepassword-sa-token` on the mgmt cluster; read-only on `tuist-k8s-mgmt` | Restart ESO on mgmt | Procedure in the header of [`k8s/mgmt/external-secrets.yaml`](k8s/mgmt/external-secrets.yaml). |
+ | GitHub Environment `OP_SERVICE_ACCOUNT_TOKEN` (`server-k8s-<env>`, `mgmt-hetzner`, others) | GitHub Environment secrets | Mgmt workflows (`op document get`, `op read`). Nothing reads the one in `server-k8s-<env>` any more: delete it ([Revoke the old credentials](k8s/ci-deployers.md#revoke-the-old-credentials)) | Next workflow run | Scope per token is **unverified** from the repo. |
+ | Repo-level `OP_SERVICE_ACCOUNT_TOKEN` | GitHub repository secret | No workflow on main uses it: every job that reads 1Password runs in an environment with its own token (`main-only-secrets-check.py`). Delete it once the Cloudflare cut-over below is done | Next run | Signing and publish keys moved out to per-environment tokens; see [Release signing and publishing credentials](#release-signing-and-publishing-credentials). Until that rollout's step 6, the vault still holds them. |
+```
+
+**File**: `infra/k8s/app-secret-stores.md` (added, +99/-0)
+```diff
+@@ -0,0 +1,99 @@
++# App vault stores
++
++Keep vault credentials in `onepassword`, never in an app namespace. Slack,
++Typesense, MDM and Tuist Ops deployers can read or mount their namespace's
++Secrets. Giving them a vault token lets a compromised job keep reading that
++vault after its GitHub OIDC credential expires.
++
++`mgmt/app-secret-stores.yaml` defines `onepassword-observability` on each
++workload cluster. `mgmt/app-secret-stores-production.yaml` defines
++`onepassword-{slack,typesense,mdm,tuist-ops}` on production. Each
++ClusterSecretStore uses `onepassword/<app>-onepassword-sa-token` and permits
++only its app namespace plus trusted `onepassword` for token self-sync. The
++`tuist-ci-externalsecret-items` admission policy also prevents scoped deployers
++from requesting `ESO_SERVICE_ACCOUNT_TOKEN`, including through extraction.
++Neither app deployers nor app workloads have rights in `onepassword`.
++
++The app vault contains `ESO_SERVICE_ACCOUNT_TOKEN/credential`, a read-only
++service account token for that vault only. Its central ExternalSecret uses
++`OnChange`, `Merge` and `Retain`, matching Luft: bootstrap the Secret once,
++then force-sync it during rotation. Deleting the sync object retains the token.
++
++## Bootstrap before switching consumers
++
++Ship the manifests and bootstrap task first, without the chart or Pulse
++workflow switches. A person runs the task on their Mac, staging first, then
++canary, then production. Agents must not retrieve the admin kubeconfigs or
++run this script. These commands assume the reviewed prerequisites commit is
++checked out, `op`, `kubectl` and `jq` are installed, and 1Password's human
++account has access to the existing vaults.
++
++```bash
++bash <<'BASH'
++set -euo pipefail
++set +x
++unset OP_SERVICE_ACCOUNT_TOKEN OP_CONNECT_HOST OP_CONNECT_TOKEN
++d=$(mktemp -d)
++trap 'rm -rf "$d"' EXIT
++chmod 700 "$d"
++export KUBECONFIG="$d/admin.yaml"
++umask 077
++for env in staging canary production; do
++  op document get "kubeconfig: tuist-$env" --account tuist.1password.com \
++    --vault "tuist-k8s-$env-admin" > "$KUBECONFIG"
++  bash infra/mise/tasks/k8s/bootstrap-app-secret-stores.sh "$env"
++done
++BASH
++```
++
++The task verifies the cluster's environment and each token's vault access,
++copies the existing `Founders/ESO tuist-k8s-<env>-<app>/credential` into the
++app vault if the token item is missing, seeds absent central Secrets, applies
++the stores and waits for Ready. A rerun does not replace existing tokens.
++It never switches a consumer or deletes an old credential. Service accounts
++must have `read_items` only; the vault-list check verifies vault isolation,
++not whether the account also has item-write permissions.
++
++Once all seven stores and their token syncs are Ready, ship the consumer
++switches. Watch Slack, Typesense, MDM, Tuist Ops and all three Pulse deploys;
++also reconcile Pulse Grafana and OpenObserve where installed. Management's
++Pulse explicitly stays on the shared store. Confirm fresh successful syncs
++and healthy workloads before cleanup.
++
++## Remove old copies before rotating
++
++With the same temporary human admin kubeconfig, run the task for the matching
++environment with `--cleanup`. It refuses if a namespace has no consumers, any
++consumer still names another store, or an old token-sync object remains.
++It forces every consumer to refresh and requires a newer Ready refresh before
++deleting the obsolete namespaced `SecretStore/onepassword` and
++`Secret/onepassword-sa-token`. Repeat for staging, canary and production.
++
++```bash
++bash infra/mise/tasks/k8s/bootstrap-app-secret-stores.sh production --cleanup
++```
++
++Do not roll a chart back across the store cutover after cleanup. Keep the
++central store reference when rolling application images back. Leave the shared
++store's namespace conditions and source items alone until the separate broader
++migration proves every remaining consumer has moved, including workloads
++outside these charts.
++
++Rotate the four production app tokens using the [app token rotation
++plan](https://ampcode.com/artifacts/app-token-rotation-plan-507d7279-62a4-42e5-8f68-ba2342dbaf34).
++Use a one-hour overlap, update the four vault items, force-sync the four central
++token ExternalSecrets, then restart `platform/platform-external-secrets` once.
++Force fresh app syncs after the restart and verify again after old tokens
++expire. Never revoke a newly rotated service account by mistake. The three
++observability tokens remain in use; do not retire them without replacements.
++Luft has its own cleanup and rotation and is not part of this batch.
++
++## Verify without real credentials
++
++`test-ci-deployers.sh` uses real client identities against disposable Kubernetes
++to check token reads, pod rights and admission denials. `test-app-secret-stores.sh`
++uses the real ESO controller and CRDs with a fake provider to check store
++namespace conditions and rendered app Secret contents. The fake provider tests
++Kubernetes reconciliation, not live 1Password auth
+```
+
+**File**: `infra/k8s/ci-deployers.md` (modified, +13/-19)
+```diff
+@@ -344,12 +344,12 @@ Only after staging rolled and authenticated a branch run.
+ 
+ ### Before commit 4: per-app vaults
+ 
+-Ship the prerequisite manifests and named SecretStore read access first.
+-This leaves current workflows, chart store references, shared-store namespace
+-conditions and Pulse's ClusterSecretStore read grant unchanged. Review the
+-`CI deployers apply` plan and approve the RBAC through its existing reviewer
+-gate. A person still needs to seed each namespace's token and apply the store
+-manifests below; that workflow applies RBAC only.
++Follow [App vault stores](app-secret-stores.md) to bootstrap the protected
++ClusterSecretStores before shipping their chart switches. The earlier
++namespaced stores put long-lived vault tokens within app deployers' Secret
++read rights. Remove those copies after the consumers move, then rotate the
++four production app tokens. The RBAC apply workflow does not seed tokens or
++apply stores.
+ 
+ Pushing commit 4 deploys Slack, Typesense, tuist-ops, MDM and Pulse
+ with ExternalSecrets that read their app's own `ClusterSecretStore`, limited by
+@@ -372,18 +372,11 @@ where the app's deployer can read it, directly or by mounting it in a pod.
+    Bootstrap Luft separately using [Luft production vault](onboarding.md#luft-production-vault).
+    Its token lives in the Luft vault and its store has its own manifest.
+ 
+-2. For each vault, create a 1Password service account that can read only
+-   that vault, and keep its token in `Founders`. Put the app tokens in
+-   `onepassword`, named after their app, and apply the stores
+-   ([Luft's](mgmt/bootstrap/luft-onepassword.yaml) is the model):
+-
+-   ```bash
+-   kubectl -n onepassword create secret generic <app>-onepassword-sa-token \
+-     --from-literal=token="$(op read 'op://Founders/<item>/credential')"
+-   sed 's/__ENV__/<env>/g' infra/k8s/mgmt/app-secret-stores.yaml | kubectl apply -f -   # every env
+-   kubectl apply -f infra/k8s/mgmt/app-secret-stores-production.yaml                       # production
+-   kubectl get clustersecretstore   # every onepassword store Ready
+-   ```
++2. For each vault, create a read-only service account limited to that vault.
++   Use the [bootstrap task](app-secret-stores.md#bootstrap-before-switching-consumers)
++   to seed `onepassword/<app>-onepassword-sa-token`, create the central stores
++   and establish self-sync from `ESO_SERVICE_ACCOUNT_TOKEN/credential` in the
++   app's own vault. Never put the vault token in the app namespace.
+ 
+    Store the `atlas-inbox-worker` token as secret
+    `ATLAS_INBOX_WORKER_OP_SERVICE_ACCOUNT_TOKEN` of the `production` GitHub
+@@ -395,7 +388,8 @@ where the app's deployer can read it, directly or by mounting it in a pod.
+ 4. Re-apply the ClusterSecretStore from commit 4's tree ("Namespace
+    conditions on the stores"), which drops `observability`, `slack`,
+    `typesense`, `mdm` and `tuist-ops`, and re-apply
+-   `ci-deployers.yaml`, which drops Pulse's ClusterSecretStore read. Then
++   the reviewed RBAC manifests. Keep Pulse's ClusterSecretStore read grant:
++   its preflight now waits for `onepassword-observability`. Then
+    delete the copied items from `tuist-k8s-<env>` except those another
+    namespace still reads (`kubectl get externalsecrets -A -o json` lists
+    every key in use).
+```
+
+**File**: `infra/k8s/mgmt/app-secret-stores-production.yaml` (modified, +114/-35)
+```diff
+@@ -1,22 +1,9 @@
+-# Per-namespace 1Password stores for the production-only releases whose CI
+-# deployers are namespace-scoped (ci-deployers-production.yaml). Prepare these
+-# stores before switching consumers away from the env-wide ClusterSecretStore.
+-# Keep its namespace conditions unchanged until consumers have migrated. Each
+-# SecretStore, backed by its own 1Password service account,
+-# reads only its own vault. Deploying arbitrary workloads in the namespace
+-# permits mounting its token Secret and synced Secrets, but no credentials
+-# from the environment-wide vault.
+-#
+-# Before applying, a person creates the vault, copies the app's items into
+-# it, creates a 1Password service account that can only read that vault, and
+-# stores its token in the namespace:
+-#
+-#   kubectl -n <namespace> create secret generic onepassword-sa-token \
+-#     --from-literal=token="$(op read 'op://Founders/<item>/credential')"
+-#
+-# Wait for each store to be Ready before changing its chart's storeRef kind
+-# to SecretStore. Adding stores alone does not move any consumer.
+-# See infra/k8s/ci-deployers.md, "Commit 4".
++# Production-only app stores. Tokens stay in `onepassword`: deployers can read
++# and mount every Secret in their app namespace, but must not obtain the vault
++# credential. Each ClusterSecretStore accepts its app and trusted token-sync
++# namespaces and reads a distinct token for its own vault. Bootstrap before cutover;
++# see infra/k8s/app-secret-stores.md for bootstrap, cleanup and rotation.
++# Leave the shared store unchanged until every consumer has migrated.
+ #
+ # Applied on production after ci-deployers-production.yaml:
+ #
+@@ -32,54 +19,146 @@ apiVersion: v1
+ kind: List
+ items:
+   - apiVersion: external-secrets.io/v1
+-    kind: SecretStore
++    kind: ClusterSecretStore
+     metadata:
+-      name: onepassword
+-      namespace: slack
++      name: onepassword-slack
+     spec:
++      conditions:
++        - namespaces: [slack, onepassword]
+       provider:
+         onepasswordSDK:
+           vault: tuist-k8s-production-slack
+           auth:
+             serviceAccountSecretRef:
+-              name: onepassword-sa-token
++              name: slack-onepassword-sa-token
++              namespace: onepassword
+               key: token
+   - apiVersion: external-secrets.io/v1
+-    kind: SecretStore
++    kind: ExternalSecret
++    metadata:
++      name: slack-onepassword-sa-token
++      namespace: onepassword
++    spec:
++      refreshPolicy: OnChange
++      secretStoreRef:
++        name: onepassword-slack
++        kind: ClusterSecretStore
++      target:
++        name: slack-onepassword-sa-token
++        creationPolicy: Merge
++        deletionPolicy: Retain
++        template:
++          data:
++            token: '{{ $t := .token | trim }}{{ if not (hasPrefix "ops_" $t) }}{{ fail "not a 1Password service account token" }}{{ end }}{{ $t }}'
++      data:
++        - secretKey: token
++          remoteRef:
++            key: ESO_SERVICE_ACCOUNT_TOKEN/credential
++  - apiVersion: external-secrets.io/v1
++    kind: ClusterSecretStore
+     metadata:
+-      name: onepassword
+-      namespace: typesense
++      name: onepassword-typesense
+     spec:
++      conditions:
++        - namespaces: [typesense, onepassword]
+       provider:
+         onepasswordSDK:
+           vault: tuist-k8s-production-typesense
+           auth:
+             serviceAccountSecretRef:
+-              name: onepassword-sa-token
++              name: typesense-onepassword-sa-token
++              namespace: onepassword
+               key: token
+   - apiVersion: external-secrets.io/v1
+-    kind: SecretStore
++    kind: ExternalSecret
+     metadata:
+-      name: onepassword
+-      namespace: mdm
++      name: typesense-onepassword-sa-token
++      namespace: onepassword
+     spec:
++      refreshPolicy: OnChange
++      secretStoreRef:
++        name: onepassword-typesense
++        kind: ClusterSecretStore
++      target:
++        name: typesense-onepassword-sa-token
++        creationPolicy: Merge
++        deletionPolicy: Retain
++        template:
++          data:
++            token: '{{ $t := .token | trim }}{{ if not (hasPrefix "ops_" $t) }}{{ fail "not a 1Password service account token" }}{{ end }}{{ $t }}'
++      data:
++        - secretKey: token
++          remoteRef:
++            key: ESO_SERVICE_ACCOUNT_TOKEN/credential
++  - apiVersion: external-secrets.io/v1
++    kind: ClusterSecretStore
++    metadata:
++      name: onepassword-mdm
++    spec:
++      conditions:
++        - namespaces: [mdm, onepassword]
+       provider:
+         onepasswordSDK:
+           vault: tuist-k8s-production-mdm
+           auth:
+             serviceAccountSecretRef:
+-              name: onepassword-sa-token
++              name: mdm-onepassword-sa-token
++              namespace: onepassword
+               key: token
+   - apiVersion: external-secrets.io/v1
+-    kind: SecretStore
++    kind: ExternalSecret
++    metadata:
++      name: mdm-onepassword-sa-token
++      namespace: onepassword
++    sp
+```
+
+**File**: `infra/k8s/mgmt/app-secret-stores.yaml` (modified, +34/-25)
+```diff
+@@ -1,25 +1,11 @@
+-# Per-namespace 1Password stores on every workload cluster (staging, canary,
+-# production). `observability` runs Pulse, Pulse Grafana and OpenObserve,
+-# which namespace-scoped CI deployers (pulse-deployment.yml,
+-# pulse-metric-split.yml) write to. Prepare this SecretStore before switching
+-# their ExternalSecrets away from the env-wide `onepassword` ClusterSecretStore.
+-# Leave the shared-store permissions and namespace conditions unchanged until
+-# the consumers have migrated. Its SecretStore, backed by its own
+-# 1Password service account,
+-# reads only its own vault. Deploying arbitrary workloads in the namespace
+-# permits mounting its token Secret and synced Secrets, but no credentials
+-# from the environment-wide vault.
++# Observability's app-scoped store on every workload cluster. The vault token
++# stays in `onepassword`, outside every scoped deployer's Secret and pod rights.
++# A namespaced SecretStore would require the token in `observability` instead.
++# Only observability and the trusted token-sync namespace may consume this
++# ClusterSecretStore. Management's Pulse retains its existing env-wide store.
+ #
+-# Before applying, a person creates the vault, copies the app's items into
+-# it, creates a 1Password service account that can only read that vault, and
+-# stores its token in the namespace:
+-#
+-#   kubectl -n <namespace> create secret generic onepassword-sa-token \
+-#     --from-literal=token="$(op read 'op://Founders/<item>/credential')"
+-#
+-# Wait for this store to be Ready before changing the charts' storeRef kind
+-# to SecretStore. Adding the store alone does not move any consumer.
+-# See infra/k8s/ci-deployers.md, "Commit 4".
++# Human bootstrap and rotation: infra/k8s/app-secret-stores.md. Wait for Ready
++# before switching consumers. Leave the shared store unchanged until migration.
+ #
+ # Applied per environment:
+ #
+@@ -33,15 +19,38 @@ apiVersion: v1
+ kind: List
+ items:
+   - apiVersion: external-secrets.io/v1
+-    kind: SecretStore
++    kind: ClusterSecretStore
+     metadata:
+-      name: onepassword
+-      namespace: observability
++      name: onepassword-observability
+     spec:
++      conditions:
++        - namespaces: [observability, onepassword]
+       provider:
+         onepasswordSDK:
+           vault: tuist-k8s-__ENV__-observability
+           auth:
+             serviceAccountSecretRef:
+-              name: onepassword-sa-token
++              name: observability-onepassword-sa-token
++              namespace: onepassword
+               key: token
++  - apiVersion: external-secrets.io/v1
++    kind: ExternalSecret
++    metadata:
++      name: observability-onepassword-sa-token
++      namespace: onepassword
++    spec:
++      refreshPolicy: OnChange
++      secretStoreRef:
++        name: onepassword-observability
++        kind: ClusterSecretStore
++      target:
++        name: observability-onepassword-sa-token
++        creationPolicy: Merge
++        deletionPolicy: Retain
++        template:
++          data:
++            token: '{{ $t := .token | trim }}{{ if not (hasPrefix "ops_" $t) }}{{ fail "not a 1Password service account token" }}{{ end }}{{ $t }}'
++      data:
++        - secretKey: token
++          remoteRef:
++            key: ESO_SERVICE_ACCOUNT_TOKEN/credential
+```
+
+**File**: `infra/mise/tasks/k8s/bootstrap-app-secret-stores.sh` (added, +92/-0)
+```diff
+@@ -0,0 +1,92 @@
++#!/usr/bin/env bash
++#MISE description="Bootstrap protected app-vault stores, or remove their obsolete namespace-local tokens after cutover (people only)"
++# Run on a person's Mac with a temporary admin KUBECONFIG, never in an agent.
++# See infra/k8s/app-secret-stores.md. Does not rotate or revoke any token.
++set -euo pipefail
++set +x
++unset OP_SERVICE_ACCOUNT_TOKEN OP_CONNECT_HOST OP_CONNECT_TOKEN
++
++env="${1:?usage: bootstrap-app-secret-stores.sh <staging|canary|production> [--cleanup]}"
++case "$env" in staging|canary|production) ;; *) echo 'Invalid environment' >&2; exit 64 ;; esac
++mode="${2:-}"
++case "$mode" in ''|--cleanup) ;; *) echo 'Invalid option' >&2; exit 64 ;; esac
++root="$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
++context="$(kubectl config current-context)"
++k() { kubectl --context "$context" "$@"; }
++[[ $(k get clustersecretstore onepassword -o jsonpath='{.spec.provider.onepasswordSDK.vault}') == "tuist-k8s-$env" ]] || {
++  echo "STOP: $context is not the expected $env cluster" >&2; exit 1;
++}
++apps=(observability)
++[[ $env != production ]] || apps+=(slack typesense mdm tuist-ops)
++
++if [[ $mode == --cleanup ]]; then
++  # Require every consumer to have migrated and refreshed before removing the
++  # old credential. Do not remove a token-sync object we have not reviewed.
++  for app in "${apps[@]}"; do
++    consumers="$(k -n "$app" get externalsecrets -o json)"
++    jq -e --arg store "onepassword-$app" '
++      (.items | length > 0) and all(.items[];
++        .spec.secretStoreRef.kind == "ClusterSecretStore" and .spec.secretStoreRef.name == $store)' <<<"$consumers" >/dev/null || {
++      echo "STOP: $app still has consumers outside its new store (or none)" >&2; exit 1;
++    }
++    jq -e 'all(.items[]; (.spec.target.name // .metadata.name) != "onepassword-sa-token")' <<<"$consumers" >/dev/null || {
++      echo "STOP: $app still has an old token-sync ExternalSecret" >&2; exit 1;
++    }
++    while read -r name; do
++      before="$(k -n "$app" get externalsecret "$name" -o jsonpath='{.status.refreshTime}')"
++      k -n "$app" annotate externalsecret "$name" force-sync="$(date +%s)-$RANDOM" --overwrite >/dev/null
++      deadline=$((SECONDS + 180))
++      until k -n "$app" get externalsecret "$name" -o json | jq -e --arg before "$before" '
++        (.status.refreshTime // "") > $before and
++        any(.status.conditions[]?; .type == "Ready" and .status == "True")' >/dev/null; do
++        [[ $SECONDS -lt $deadline ]] || { echo "STOP: $app/$name did not refresh" >&2; exit 1; }
++        sleep 3
++      done
++    done < <(jq -r '.items[].metadata.name' <<<"$consumers")
++  done
++  for app in "${apps[@]}"; do
++    k -n "$app" delete secretstore onepassword --ignore-not-found
++    k -n "$app" delete secret onepassword-sa-token --ignore-not-found
++  done
++  echo 'Old app-local stores and tokens removed. Rotate the four production app tokens next.'
++  exit 0
++fi
++
++# The initial bootstrap saved tokens in Founders. Migrate that copy to the
++# app's own vault, matching Luft's self-sync lifecycle. Never replace an
++# existing vault item or central Secret during a routine bootstrap rerun.
++for app in "${apps[@]}"; do
++  vault="tuist-k8s-$env-$app"
++  vault_id="$(op vault get "$vault" --account tuist.1password.com --format json | jq -er .id)"
++  items="$(op item list --vault "$vault" --account tuist.1password.com --format json)"
++  count="$(jq '[.[] | select(.title == "ESO_SERVICE_ACCOUNT_TOKEN")] | length' <<<"$items")"
++  if [[ $count == 0 ]]; then
++    token="$(op read --account tuist.1password.com "op://Founders/ESO $vault/credential")"
++  elif [[ $count == 1 ]]; then
++    token="$(op read --account tuist.1password.com "op://$vault/ESO_SERVICE_ACCOUNT_TOKEN/credential")"
++  else
++    echo "STOP: duplicate token items in $vault" >&2; exit 1
++  fi
++  [[ $token == ops_?* ]] || { echo "STOP: invalid token for $vault" >&2; exit 1; }
++  OP_SERVICE_ACCOUNT_TOKEN="$token" op vault list --format json | jq -e --arg id "$vault_id" '
++    length == 1 and .[0].id == $id' >/dev/null || {
++    echo "STOP: token must read only $vault" >&2; exit 1;
++  }
++  if [[ $count == 0 ]]; then
++    printf '%s' "$token" | jq -Rs '{title: "ESO_SERVICE_ACCOUNT_TOKEN", category: "API_CREDENTIAL",
++      fields: [{id: "credential", label: "credential", type: "CONCEALED", value: .}]}' |
++      op item create --vault "$vault" --account tuist.1password.com - >/dev/null
++  fi
++  if [[ -z $(k -n onepassword get secret "$app-onepassword-sa-token" --ignore-not-found -o name) ]]; then
++    printf '%s' "$token" | k -n onepassword create secret generic "$app-onepassword-sa-token" --from-file=token=/dev/stdin
++  fi
++  unset token
++done
++
++sed "s/__ENV__/$env/g" "$root/infra/k8s/mgmt/app-secret-stores.yaml" | k apply -f -
++[[ $env != production ]] || k apply -f "$root/infra/k8s/mgmt/app-secret-stores-production.yaml"
++for app in "${apps[@]}"; do
++  k wait --for=condition=Ready "clustersecretstore/onepassword-$app" --timeout=
+```
+
+---
+
+### Incident Patch 3: `ff2521b1` (2026-12-29)
+**Commit Message**: fix(server): upgrade mint to 1.12.2 for EEF-CVE-2026-155482
+
+Mint 1.12.0 lets unbounded content-length values burn CPU on every HTTP/1
+body fragment and HTTP/2 response. The daily Elixir Dependency Audit
+flagged it in every mix.lock that locks mint; 1.12.2 is the fixed
+release, and this bumps only mint in each lockfile.
+
+Amp-Thread-ID: https://ampcode.com/threads/T-01a2c06e-f8a9-71b3-893f-6637c2f12849
+Co-authored-by: Marek Fort <[REDACTED_EMAIL]>
+
+**File**: `atlas/mix.lock` (modified, +1/-1)
+```diff
+@@ -69,7 +69,7 @@
+   "mdex_native": {:hex, :mdex_native, "0.2.5", "6a1e31ec082c3801c5b4639e79602ff2a2412211543771b06cc32515f323503f", [:mix], [{:rustler, "~> 0.32", [hex: :rustler, repo: "hexpm", optional: true]}, {:rustler_precompiled, "~> 0.8", [hex: :rustler_precompiled, repo: "hexpm", optional: false]}], "hexpm", "3fc55067eba4b9e25c747f22973a4a7e960e9f9418cbc09203d0408d935fb8fb"},
+   "mime": {:hex, :mime, "2.0.7", "b8d739037be7cd402aee1ba0306edfdef982687ee7e9859bee6198c1e7e2f128", [:mix], [], "hexpm", "6171188e399ee16023ffc5b76ce445eb6d9672e2e241d2df6050f3c771e80ccd"},
+   "mimic": {:hex, :mimic, "2.3.0", "88b1d13c285e57df6ea57204317bb56e49e7329668006cdcb80a9aafc73a9616", [:mix], [{:ham, "~> 0.3", [hex: :ham, repo: "hexpm", optional: false]}], "hexpm", "52771f23689398c5d41c7d05e91c2c28e10df273b784f40ca8b02e35e46850d3"},
+-  "mint": {:hex, :mint, "1.12.0", "41be3b775044a0ece91c7336824ece1e6d8698dbc95422b726c18068b30c3c36", [:mix], [{:castore, "~> 0.1.0 or ~> 1.0", [hex: :castore, repo: "hexpm", optional: true]}, {:hpax, "~> 1.1", [hex: :hpax, repo: "hexpm", optional: false]}], "hexpm", "47e7d193c3a687943b0b6afcca8216a05d06c2ec39e194322fd299c10ab7e686"},
++  "mint": {:hex, :mint, "1.12.2", "f55e9566280078b9a8beae7fe20931bf47337ebc0e096e0054f3f9af0a0d2524", [:mix], [{:castore, "~> 0.1.0 or ~> 1.0", [hex: :castore, repo: "hexpm", optional: true]}, {:hpax, "~> 1.1", [hex: :hpax, repo: "hexpm", optional: false]}], "hexpm", "5f8503d1e094e7b0c357f095e81ca33241c1c69865f4d130bc231c126e4e5789"},
+   "mint_web_socket": {:hex, :mint_web_socket, "1.0.5", "60354efeb49b1eccf95dfb75f55b08d692e211970fe735a5eb3188b328be2a90", [:mix], [{:mint, ">= 1.4.1 and < 2.0.0-0", [hex: :mint, repo: "hexpm", optional: false]}], "hexpm", "04b35663448fc758f3356cce4d6ac067ca418bbafe6972a3805df984b5f12e61"},
+   "money": {:hex, :money, "1.15.0", "48ce20e3b0ab774fe8a41713869f70470365b899dcc80c6662c3c639cbe60bb8", [:mix], [{:decimal, "~> 1.2 or ~> 2.0 or ~> 3.0", [hex: :decimal, repo: "hexpm", optional: true]}, {:ecto, "~> 2.1 or ~> 3.0", [hex: :ecto, repo: "hexpm", optional: true]}, {:phoenix_html, "~> 2.0 or ~> 3.0 or ~> 4.0", [hex: :phoenix_html, repo: "hexpm", optional: true]}], "hexpm", "25a0400bd518a0dab4166563f3bd8625376b69da23563070b67fadf363663533"},
+   "multipart": {:hex, :multipart, "0.6.1", "fdc2dd12cf8639532c1982bac564e16265b2bd0997611acfe92b7daa72f522a2", [:mix], [{:mime, "~> 1.2 or ~> 2.0", [hex: :mime, repo: "hexpm", optional: false]}], "hexpm", "7cf21bf69885a0549fe7735b26c504acdf89fe576095cb40c61e970fbf724862"},
+```
+
+**File**: `condukt/mix.lock` (modified, +1/-1)
+```diff
+@@ -31,7 +31,7 @@
+   "merkle_map": {:hex, :merkle_map, "0.2.2", "f36ff730cca1f2658e317a3c73406f50bbf5ac8aff54cf837d7ca2069a6e251c", [:mix], [], "hexpm", "383107f0503f230ac9175e0631647c424efd027e89ea65ab5ea12eeb54257aaf"},
+   "mime": {:hex, :mime, "2.0.7", "b8d739037be7cd402aee1ba0306edfdef982687ee7e9859bee6198c1e7e2f128", [:mix], [], "hexpm", "6171188e399ee16023ffc5b76ce445eb6d9672e2e241d2df6050f3c771e80ccd"},
+   "mimic": {:hex, :mimic, "2.3.0", "88b1d13c285e57df6ea57204317bb56e49e7329668006cdcb80a9aafc73a9616", [:mix], [{:ham, "~> 0.3", [hex: :ham, repo: "hexpm", optional: false]}], "hexpm", "52771f23689398c5d41c7d05e91c2c28e10df273b784f40ca8b02e35e46850d3"},
+-  "mint": {:hex, :mint, "1.12.0", "41be3b775044a0ece91c7336824ece1e6d8698dbc95422b726c18068b30c3c36", [:mix], [{:castore, "~> 0.1.0 or ~> 1.0", [hex: :castore, repo: "hexpm", optional: true]}, {:hpax, "~> 1.1", [hex: :hpax, repo: "hexpm", optional: false]}], "hexpm", "47e7d193c3a687943b0b6afcca8216a05d06c2ec39e194322fd299c10ab7e686"},
++  "mint": {:hex, :mint, "1.12.2", "f55e9566280078b9a8beae7fe20931bf47337ebc0e096e0054f3f9af0a0d2524", [], [{:castore, "~> 0.1.0 or ~> 1.0", [hex: :castore, repo: "hexpm", optional: true]}, {:hpax, "~> 1.1", [hex: :hpax, repo: "hexpm", optional: false]}], "hexpm", "5f8503d1e094e7b0c357f095e81ca33241c1c69865f4d130bc231c126e4e5789"},
+   "mint_web_socket": {:hex, :mint_web_socket, "1.0.5", "60354efeb49b1eccf95dfb75f55b08d692e211970fe735a5eb3188b328be2a90", [:mix], [{:mint, ">= 1.4.1 and < 2.0.0-0", [hex: :mint, repo: "hexpm", optional: false]}], "hexpm", "04b35663448fc758f3356cce4d6ac067ca418bbafe6972a3805df984b5f12e61"},
+   "muontrap": {:hex, :muontrap, "1.7.0", "ff6eda43839194dc342b81e02e764fd75389a8ab166318548f3aaec374846600", [:make, :mix], [{:elixir_make, "~> 0.6", [hex: :elixir_make, repo: "hexpm", optional: false]}], "hexpm", "7bd4a90ae008bf6a25554aa13497b2c05dfa1fcc34be5bdcb8fb4dec9b3422e3"},
+   "nimble_options": {:hex, :nimble_options, "1.2.0", "73e5c5fecb08e59f390e0f59c2320b585d72470dbdd9230a469e06881b9dd4a8", [:mix], [], "hexpm", "3a784a75ef9e407619c8c9e98239b1acd29216deb737044a8c1063e2671ce6d9"},
+```
+
+**File**: `luft-server/mix.lock` (modified, +1/-1)
+```diff
+@@ -42,7 +42,7 @@
+   "makeup_elixir": {:hex, :makeup_elixir, "1.0.1", "e928a4f984e795e41e3abd27bfc09f51db16ab8ba1aebdba2b3a575437efafc2", [:mix], [{:makeup, "~> 1.0", [hex: :makeup, repo: "hexpm", optional: false]}, {:nimble_parsec, "~> 1.2.3 or ~> 1.3", [hex: :nimble_parsec, repo: "hexpm", optional: false]}], "hexpm", "7284900d412a3e5cfd97fdaed4f5ed389b8f2b4cb49efc0eb3bd10e2febf9507"},
+   "makeup_erlang": {:hex, :makeup_erlang, "1.1.0", "835f7e60792e08824cda445639555d7bf1bbbddb1b60b306e33cb6f6db24dc74", [:mix], [{:makeup, "~> 1.0", [hex: :makeup, repo: "hexpm", optional: false]}], "hexpm", "1cd6780fb1dd1a03979abaed0fe82712b0625118fd5257d3ebbf73f960c73c3c"},
+   "mime": {:hex, :mime, "2.0.7", "b8d739037be7cd402aee1ba0306edfdef982687ee7e9859bee6198c1e7e2f128", [:mix], [], "hexpm", "6171188e399ee16023ffc5b76ce445eb6d9672e2e241d2df6050f3c771e80ccd"},
+-  "mint": {:hex, :mint, "1.12.0", "41be3b775044a0ece91c7336824ece1e6d8698dbc95422b726c18068b30c3c36", [:mix], [{:castore, "~> 0.1.0 or ~> 1.0", [hex: :castore, repo: "hexpm", optional: true]}, {:hpax, "~> 1.1", [hex: :hpax, repo: "hexpm", optional: false]}], "hexpm", "47e7d193c3a687943b0b6afcca8216a05d06c2ec39e194322fd299c10ab7e686"},
++  "mint": {:hex, :mint, "1.12.2", "f55e9566280078b9a8beae7fe20931bf47337ebc0e096e0054f3f9af0a0d2524", [:mix], [{:castore, "~> 0.1.0 or ~> 1.0", [hex: :castore, repo: "hexpm", optional: true]}, {:hpax, "~> 1.1", [hex: :hpax, repo: "hexpm", optional: false]}], "hexpm", "5f8503d1e094e7b0c357f095e81ca33241c1c69865f4d130bc231c126e4e5789"},
+   "mint_web_socket": {:hex, :mint_web_socket, "1.0.6", "5ffcf350df5b90f2d7a04adf877165228804993714592512374218d4679e325a", [:mix], [{:mint, ">= 1.4.1 and < 2.0.0-0", [hex: :mint, repo: "hexpm", optional: false]}], "hexpm", "0c360e9012413f1c115a63532601eb5d63731aab7010949178769760686c1698"},
+   "muontrap": {:hex, :muontrap, "1.8.0", "3c5dab5bc91d5a16d14cd85b130ae7d35a9c469564a11ba4b2ebbcd7ccf5bc05", [:make, :mix], [{:elixir_make, "~> 0.6", [hex: :elixir_make, repo: "hexpm", optional: false]}], "hexpm", "45ff36451303cbdefe1c66da3681b5aff078ee5737348f554f0017daa66284af"},
+   "nebulex": {:hex, :nebulex, "2.6.6", "677e27fcfa89eaa085d9509d5e066f305f98c1b2264ce6676eaca6fb08d4939e", [:mix], [{:decorator, "~> 1.4", [hex: :decorator, repo: "hexpm", optional: true]}, {:shards, "~> 1.1", [hex: :shards, repo: "hexpm", optional: true]}, {:telemetry, "~> 0.4 or ~> 1.0", [hex: :telemetry, repo: "hexpm", optional: true]}], "hexpm", "8cbf531af6fe407383b6ba410a43a19319af47804929d8a8d1975a780b9952df"},
+```
+
+**File**: `registry/mix.lock` (modified, +1/-1)
+```diff
+@@ -36,7 +36,7 @@
+   "loki_logger_handler": {:hex, :loki_logger_handler, "0.2.0", "4033f790d7f6b11d75e3c953d4d2cfd41c11417d3aeac19b4ddd0e55d9b82dbf", [:mix], [{:cubdb, "~> 2.0", [hex: :cubdb, repo: "hexpm", optional: false]}, {:jason, "~> 1.4", [hex: :jason, repo: "hexpm", optional: false]}, {:req, "~> 0.5", [hex: :req, repo: "hexpm", optional: false]}, {:telemetry, "~> 1.0", [hex: :telemetry, repo: "hexpm", optional: false]}], "hexpm", "bbac22ef95b776cb3e4565b05949889186057e184517b3e4d61df1f70a7d527f"},
+   "mime": {:hex, :mime, "2.0.7", "b8d739037be7cd402aee1ba0306edfdef982687ee7e9859bee6198c1e7e2f128", [:mix], [], "hexpm", "6171188e399ee16023ffc5b76ce445eb6d9672e2e241d2df6050f3c771e80ccd"},
+   "mimic": {:hex, :mimic, "1.12.0", "34c9d1fb8e756df09ca5f96861d273f2bb01063df1a6a51a4c101f9ad7f07a9c", [:mix], [{:ham, "~> 0.2", [hex: :ham, repo: "hexpm", optional: false]}], "hexpm", "eaa43d495d6f3bc8099b28886e05a1b09a2a6be083f6385c3abc17599e5e2c43"},
+-  "mint": {:hex, :mint, "1.12.0", "41be3b775044a0ece91c7336824ece1e6d8698dbc95422b726c18068b30c3c36", [:mix], [{:castore, "~> 0.1.0 or ~> 1.0", [hex: :castore, repo: "hexpm", optional: true]}, {:hpax, "~> 1.1", [hex: :hpax, repo: "hexpm", optional: false]}], "hexpm", "47e7d193c3a687943b0b6afcca8216a05d06c2ec39e194322fd299c10ab7e686"},
++  "mint": {:hex, :mint, "1.12.2", "f55e9566280078b9a8beae7fe20931bf47337ebc0e096e0054f3f9af0a0d2524", [], [{:castore, "~> 0.1.0 or ~> 1.0", [hex: :castore, repo: "hexpm", optional: true]}, {:hpax, "~> 1.1", [hex: :hpax, repo: "hexpm", optional: false]}], "hexpm", "5f8503d1e094e7b0c357f095e81ca33241c1c69865f4d130bc231c126e4e5789"},
+   "nimble_options": {:hex, :nimble_options, "1.1.1", "e3a492d54d85fc3fd7c5baf411d9d2852922f66e69476317787a7b2bb000a61b", [:mix], [], "hexpm", "821b2470ca9442c4b6984882fe9bb0389371b8ddec4d45a9504f00a66f650b44"},
+   "nimble_ownership": {:hex, :nimble_ownership, "1.0.2", "fa8a6f2d8c592ad4d79b2ca617473c6aefd5869abfa02563a77682038bf916cf", [:mix], [], "hexpm", "098af64e1f6f8609c6672127cfe9e9590a5d3fcdd82bc17a377b8692fd81a879"},
+   "nimble_pool": {:hex, :nimble_pool, "1.1.0", "bf9c29fbdcba3564a8b800d1eeb5a3c58f36e1e11d7b7fb2e084a643f645f06b", [:mix], [], "hexpm", "af2e4e6b34197db81f7aad230c1118eac993acc0dae6bc83bac0126d4ae0813a"},
+```
+
+**File**: `server/mix.lock` (modified, +1/-1)
+```diff
+@@ -118,7 +118,7 @@
+   "mimerl": {:hex, :mimerl, "1.5.0", "f35aca6f23242339b3666e0ac0702379e362b469d0aea167f6cc713547e777ed", [:rebar3], [], "hexpm", "db648ce065bae14ea84ca8b5dd123f42f49417cef693541110bf6f9e9be9ecc4"},
+   "mimic": {:hex, :mimic, "2.0.2", "b76d6885f7ef06f24d9458fa0a23d6a763f094a17546ab5971ffb00704145976", [:mix], [{:ham, "~> 0.3", [hex: :ham, repo: "hexpm", optional: false]}], "hexpm", "cb5d1efc449ba9794b61807e5bbb8166acaf7af0e89a1c1428f305490d37cb0b"},
+   "minio_server": {:git, "https://github.com/LostKobrakai/minio_server.git", "174b814c365019f8410a2e564fc2ff7e3668b021", []},
+-  "mint": {:hex, :mint, "1.12.0", "41be3b775044a0ece91c7336824ece1e6d8698dbc95422b726c18068b30c3c36", [:mix], [{:castore, "~> 0.1.0 or ~> 1.0", [hex: :castore, repo: "hexpm", optional: true]}, {:hpax, "~> 1.1", [hex: :hpax, repo: "hexpm", optional: false]}], "hexpm", "47e7d193c3a687943b0b6afcca8216a05d06c2ec39e194322fd299c10ab7e686"},
++  "mint": {:hex, :mint, "1.12.2", "f55e9566280078b9a8beae7fe20931bf47337ebc0e096e0054f3f9af0a0d2524", [:mix], [{:castore, "~> 0.1.0 or ~> 1.0", [hex: :castore, repo: "hexpm", optional: true]}, {:hpax, "~> 1.1", [hex: :hpax, repo: "hexpm", optional: false]}], "hexpm", "5f8503d1e094e7b0c357f095e81ca33241c1c69865f4d130bc231c126e4e5789"},
+   "mint_web_socket": {:hex, :mint_web_socket, "1.0.4", "0b539116dbb3d3f861cdf5e15e269a933cb501c113a14db7001a3157d96ffafd", [:mix], [{:mint, ">= 1.4.1 and < 2.0.0-0", [hex: :mint, repo: "hexpm", optional: false]}], "hexpm", "027d4c5529c45a4ba0ce27a01c0f35f284a5468519c045ca15f43decb360a991"},
+   "mix_audit": {:hex, :mix_audit, "2.1.5", "c0f77cee6b4ef9d97e37772359a187a166c7a1e0e08b50edf5bf6959dfe5a016", [:make, :mix], [{:jason, "~> 1.4", [hex: :jason, repo: "hexpm", optional: false]}, {:yaml_elixir, "~> 2.11", [hex: :yaml_elixir, repo: "hexpm", optional: false]}], "hexpm", "87f9298e21da32f697af535475860dc1d3617a010e0b418d2ec6142bc8b42d69"},
+   "mochiweb": {:hex, :mochiweb, "3.2.2", "bb435384b3b9fd1f92f2f3fe652ea644432877a3e8a81ed6459ce951e0482ad3", [:rebar3], [], "hexpm", "4114e51f1b44c270b3242d91294fe174ce1ed989100e8b65a1fab58e0cba41d5"},
+```
+
+**File**: `slack/mix.lock` (modified, +1/-1)
+```diff
+@@ -28,7 +28,7 @@
+   "lazy_html": {:hex, :lazy_html, "0.1.16", "a171d455ff0e424167945882a6eda993b44a278c7cd5e67f5836b5d4d5e4233c", [:make, :mix], [{:cc_precompiler, "~> 0.1", [hex: :cc_precompiler, repo: "hexpm", optional: false]}, {:elixir_make, "~> 0.9", [hex: :elixir_make, repo: "hexpm", optional: false]}, {:fine, "~> 0.2.0", [hex: :fine, repo: "hexpm", optional: false]}], "hexpm", "bb0ee0376a94a7261032d8b8c74eca0248c39b3f3d21361b1814702c0e1caaa9"},
+   "mime": {:hex, :mime, "2.0.7", "b8d739037be7cd402aee1ba0306edfdef982687ee7e9859bee6198c1e7e2f128", [:mix], [], "hexpm", "6171188e399ee16023ffc5b76ce445eb6d9672e2e241d2df6050f3c771e80ccd"},
+   "mimic": {:hex, :mimic, "1.12.0", "34c9d1fb8e756df09ca5f96861d273f2bb01063df1a6a51a4c101f9ad7f07a9c", [:mix], [{:ham, "~> 0.2", [hex: :ham, repo: "hexpm", optional: false]}], "hexpm", "eaa43d495d6f3bc8099b28886e05a1b09a2a6be083f6385c3abc17599e5e2c43"},
+-  "mint": {:hex, :mint, "1.12.0", "41be3b775044a0ece91c7336824ece1e6d8698dbc95422b726c18068b30c3c36", [:mix], [{:castore, "~> 0.1.0 or ~> 1.0", [hex: :castore, repo: "hexpm", optional: true]}, {:hpax, "~> 1.1", [hex: :hpax, repo: "hexpm", optional: false]}], "hexpm", "47e7d193c3a687943b0b6afcca8216a05d06c2ec39e194322fd299c10ab7e686"},
++  "mint": {:hex, :mint, "1.12.2", "f55e9566280078b9a8beae7fe20931bf47337ebc0e096e0054f3f9af0a0d2524", [], [{:castore, "~> 0.1.0 or ~> 1.0", [hex: :castore, repo: "hexpm", optional: true]}, {:hpax, "~> 1.1", [hex: :hpax, repo: "hexpm", optional: false]}], "hexpm", "5f8503d1e094e7b0c357f095e81ca33241c1c69865f4d130bc231c126e4e5789"},
+   "nimble_options": {:hex, :nimble_options, "1.1.1", "e3a492d54d85fc3fd7c5baf411d9d2852922f66e69476317787a7b2bb000a61b", [:mix], [], "hexpm", "821b2470ca9442c4b6984882fe9bb0389371b8ddec4d45a9504f00a66f650b44"},
+   "nimble_pool": {:hex, :nimble_pool, "1.1.0", "bf9c29fbdcba3564a8b800d1eeb5a3c58f36e1e11d7b7fb2e084a643f645f06b", [:mix], [], "hexpm", "af2e4e6b34197db81f7aad230c1118eac993acc0dae6bc83bac0126d4ae0813a"},
+   "phoenix": {:hex, :phoenix, "1.7.26", "ef2936b91ac8811a974441ae5af4b9faeeb9638a7f1777884cfbc72e1525f3be", [:mix], [{:castore, ">= 0.0.0", [hex: :castore, repo: "hexpm", optional: false]}, {:jason, "~> 1.0", [hex: :jason, repo: "hexpm", optional: true]}, {:phoenix_pubsub, "~> 2.1", [hex: :phoenix_pubsub, repo: "hexpm", optional: false]}, {:phoenix_template, "~> 1.0", [hex: :phoenix_template, repo: "hexpm", optional: false]}, {:phoenix_view, "~> 2.0", [hex: :phoenix_view, repo: "hexpm", optional: true]}, {:plug, "~> 1.14", [hex: :plug, repo: "hexpm", optional: false]}, {:plug_cowboy, "~> 2.7", [hex: :plug_cowboy, repo: "hexpm", optional: true]}, {:plug_crypto, "~> 1.2 or ~> 2.0", [hex: :plug_crypto, repo: "hexpm", optional: false]}, {:telemetry, "~> 0.4 or ~> 1.0", [hex: :telemetry, repo: "hexpm", optional: false]}, {:websock_adapter, "~> 0.5.3", [hex: :websock_adapter, repo: "hexpm", optional: false]}], "hexpm", "b9f357092552eed1dbae3170d5f0165617738151f92fcb20658b96288795b1a4"},
+```
+
+**File**: `symptoms/mix.lock` (modified, +1/-1)
+```diff
+@@ -14,7 +14,7 @@
+   "jason": {:hex, :jason, "1.4.5", "2e3a008590b0b8d7388c20293e9dcc9cf3e5d642fd2a114e4cbbb52e595d940a", [:mix], [{:decimal, "~> 1.0 or ~> 2.0 or ~> 3.0", [hex: :decimal, repo: "hexpm", optional: true]}], "hexpm", "b0c823996102bcd0239b3c2444eb00409b72f6a140c1950bc8b457d836b30684"},
+   "mime": {:hex, :mime, "2.0.7", "b8d739037be7cd402aee1ba0306edfdef982687ee7e9859bee6198c1e7e2f128", [:mix], [], "hexpm", "6171188e399ee16023ffc5b76ce445eb6d9672e2e241d2df6050f3c771e80ccd"},
+   "mimic": {:hex, :mimic, "1.12.0", "34c9d1fb8e756df09ca5f96861d273f2bb01063df1a6a51a4c101f9ad7f07a9c", [:mix], [{:ham, "~> 0.2", [hex: :ham, repo: "hexpm", optional: false]}], "hexpm", "eaa43d495d6f3bc8099b28886e05a1b09a2a6be083f6385c3abc17599e5e2c43"},
+-  "mint": {:hex, :mint, "1.12.0", "41be3b775044a0ece91c7336824ece1e6d8698dbc95422b726c18068b30c3c36", [:mix], [{:castore, "~> 0.1.0 or ~> 1.0", [hex: :castore, repo: "hexpm", optional: true]}, {:hpax, "~> 1.1", [hex: :hpax, repo: "hexpm", optional: false]}], "hexpm", "47e7d193c3a687943b0b6afcca8216a05d06c2ec39e194322fd299c10ab7e686"},
++  "mint": {:hex, :mint, "1.12.2", "f55e9566280078b9a8beae7fe20931bf47337ebc0e096e0054f3f9af0a0d2524", [], [{:castore, "~> 0.1.0 or ~> 1.0", [hex: :castore, repo: "hexpm", optional: true]}, {:hpax, "~> 1.1", [hex: :hpax, repo: "hexpm", optional: false]}], "hexpm", "5f8503d1e094e7b0c357f095e81ca33241c1c69865f4d130bc231c126e4e5789"},
+   "nimble_options": {:hex, :nimble_options, "1.2.0", "73e5c5fecb08e59f390e0f59c2320b585d72470dbdd9230a469e06881b9dd4a8", [:mix], [], "hexpm", "3a784a75ef9e407619c8c9e98239b1acd29216deb737044a8c1063e2671ce6d9"},
+   "nimble_pool": {:hex, :nimble_pool, "1.2.0", "7f7e19c4fc7e960ffd405b0bcaec73e29a96e249a806b386f57e18192f24fa4f", [:mix], [], "hexpm", "bc442e72578c21842589fa8e5886b6175fa5245fdbbad35fc08db277ac2b2c0d"},
+   "oban": {:hex, :oban, "2.24.2", "2309cbe71f096cfb00ec8102a0beaaaaf54b2f449c63ce6cc9ce1fa46ea8fc4b", [:mix], [{:ecto_sql, "~> 3.10", [hex: :ecto_sql, repo: "hexpm", optional: false]}, {:ecto_sqlite3, "~> 0.9", [hex: :ecto_sqlite3, repo: "hexpm", optional: true]}, {:igniter, "~> 0.5", [hex: :igniter, repo: "hexpm", optional: true]}, {:jason, "~> 1.1", [hex: :jason, repo: "hexpm", optional: true]}, {:myxql, "~> 0.7", [hex: :myxql, repo: "hexpm", optional: true]}, {:postgrex, "~> 0.20", [hex: :postgrex, repo: "hexpm", optional: true]}, {:telemetry, "~> 1.3", [hex: :telemetry, repo: "hexpm", optional: false]}], "hexpm", "605a3b61d554ab416e0cf462b5ea060f7d19ae3dbf1516ec6b5ee30aeb1a5d0b"},
+```
+
+**File**: `tuist-ops/mix.lock` (modified, +1/-1)
+```diff
+@@ -21,7 +21,7 @@
+   "jose": {:hex, :jose, "1.11.13", "94abcd8bf98eb9f007272918bd3f5ffb613e8d250567de233e6c2b2456319005", [:mix, :rebar3], [], "hexpm", "15d8bd0f01ab29d1771e8da1f60f9c98725b23a17f7312cdd40e8e2757bd98c7"},
+   "mime": {:hex, :mime, "2.0.7", "b8d739037be7cd402aee1ba0306edfdef982687ee7e9859bee6198c1e7e2f128", [:mix], [], "hexpm", "6171188e399ee16023ffc5b76ce445eb6d9672e2e241d2df6050f3c771e80ccd"},
+   "mimic": {:hex, :mimic, "1.12.0", "34c9d1fb8e756df09ca5f96861d273f2bb01063df1a6a51a4c101f9ad7f07a9c", [:mix], [{:ham, "~> 0.2", [hex: :ham, repo: "hexpm", optional: false]}], "hexpm", "eaa43d495d6f3bc8099b28886e05a1b09a2a6be083f6385c3abc17599e5e2c43"},
+-  "mint": {:hex, :mint, "1.12.0", "41be3b775044a0ece91c7336824ece1e6d8698dbc95422b726c18068b30c3c36", [:mix], [{:castore, "~> 0.1.0 or ~> 1.0", [hex: :castore, repo: "hexpm", optional: true]}, {:hpax, "~> 1.1", [hex: :hpax, repo: "hexpm", optional: false]}], "hexpm", "47e7d193c3a687943b0b6afcca8216a05d06c2ec39e194322fd299c10ab7e686"},
++  "mint": {:hex, :mint, "1.12.2", "f55e9566280078b9a8beae7fe20931bf47337ebc0e096e0054f3f9af0a0d2524", [], [{:castore, "~> 0.1.0 or ~> 1.0", [hex: :castore, repo: "hexpm", optional: true]}, {:hpax, "~> 1.1", [hex: :hpax, repo: "hexpm", optional: false]}], "hexpm", "5f8503d1e094e7b0c357f095e81ca33241c1c69865f4d130bc231c126e4e5789"},
+   "nimble_options": {:hex, :nimble_options, "1.1.1", "e3a492d54d85fc3fd7c5baf411d9d2852922f66e69476317787a7b2bb000a61b", [:mix], [], "hexpm", "821b2470ca9442c4b6984882fe9bb0389371b8ddec4d45a9504f00a66f650b44"},
+   "nimble_pool": {:hex, :nimble_pool, "1.1.0", "bf9c29fbdcba3564a8b800d1eeb5a3c58f36e1e11d7b7fb2e084a643f645f06b", [:mix], [], "hexpm", "af2e4e6b34197db81f7aad230c1118eac993acc0dae6bc83bac0126d4ae0813a"},
+   "noora": {:hex, :noora, "0.81.4", "489bf20707bc278c32eb1665b1aae260edf5bf64dd507f9021d2c384614c2561", [:mix], [{:deep_merge, "~> 1.0", [hex: :deep_merge, repo: "hexpm", optional: false]}, {:jason, "~> 1.4", [hex: :jason, repo: "hexpm", optional: false]}, {:phoenix, "~> 1.7", [hex: :phoenix, repo: "hexpm", optional: false]}, {:phoenix_html, "~> 4.0", [hex: :phoenix_html, repo: "hexpm", optional: false]}, {:phoenix_live_view, "~> 1.0", [hex: :phoenix_live_view, repo: "hexpm", optional: false]}, {:timex, "~> 3.7", [hex: :timex, repo: "hexpm", optional: false]}, {:uniq, "~> 0.6", [hex: :uniq, repo: "hexpm", optional: false]}], "hexpm", "144ffd401486b8b34046c98e877333a54f2ad6d32122f2ee6a9757134a8ff940"},
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #15875** (closed): chore(server): probe patch coverage in the PR comment (do not merge) (@esnunes)
-- **PR #15865** (closed): chore(deps): update dependency cross-spawn to v7.1.1 [security] - autoclosed (@renovate[bot])
-- **PR #15864** (2026-12-04): fix(cli): keep macOS slices in per-SDK cache warm batches (4.219.x backport) (@fortmarek)
-- **PR #15863** (2026-12-04): fix(cli): keep macOS slices in per-SDK cache warm batches (4.218.x backport) (@fortmarek)
-- **PR #15860** (closed): fix(cas): refresh expired project credentials on request (@qasim)
-- **PR #15859** (closed): fix(cli): share compilation cache transfer metrics across state directories (@qasim)
+- **PR #15929** (closed): feat(cli)!: replace tuist runner secret with tuist secret (4.222 backport) (@pepicrft)
+- **PR #15923** (2026-12-28): fix(kura): refuse to clean the cache for credentials that may only write (0.62) (@pepicrft)
+- **PR #15921** (closed): chore(l10n): update translations (@github-actions[bot])
+- **PR #15920** (2026-12-26): chore(l10n): update translations (@github-actions[bot])
+- **PR #15915** (2026-12-23): fix(cli): keep secrets out of session archives and run reports (4.221.x backport) (@pepicrft)
+- **PR #15913** (2026-12-23): fix(cli): accept module cache symlinks into later directories under /private roots (4.221.x backport) (@fortmarek)
 
 ---
 
@@ -1176,21 +1635,30 @@ Co-authored-by: Eduardo Nunes <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. server): let one GitHub account connect to several Tuist users
+## X. server): log the outcome of second-factor and reauthentication attempts
 
 **RULE**:
-When implementing operations in `server/data-export.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tuist/tuist. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `infra/log-review.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tuist/tuist. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `675f0791`: server): let one GitHub account connect to several Tuist users. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `656bd645`: server): log the outcome of second-factor and reauthentication attempts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Elixir data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/data-export.md`.
+Subsystems managing Elixir data structures, boundary deserialization, API parsing, or resource lifecycles matching `infra/log-review.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```elixir
 // Verified production-grade fix pattern:
-- GitHub connections (`user_github_connections`) record the github.com account a user proved they control so Luft's repository work checks that account's own repository permission (`Tuist.Accounts.UserGitHubConnection`): the GitHub user ID, the login seen when it was connected, the user reference and created/updated timestamps. It is not a sign-in credential, so one GitHub account may be connected to several users, and each user has at most one. GitHub's user token proves the account once during connecting and is never stored. Connecting or disconnecting emails the user through `SecurityNotificationWorker` (events `github_connected` and `github_disconnected`). Rows persist until the user disconnects, connects another account, a first mailbox proof ends the user's unproven credentials, or the user is deleted (cascading foreign key). Export with `SELECT id, user_id, github_id, github_login, inserted_at, updated_at FROM user_github_connections WHERE user_id = $1`.
+Attempts after a sign-in log the same line with `auth_step`: `mfa_challenge`
+and `mfa_skip` finish a sign-in, and `reauthentication` confirms a signed-in
+session before an SSH key, passkey or authenticator change. Their failures
+name the reason (`invalid_password`, `invalid_code`, `invalid_passkey`,
+`passkey_required`, `factor_required`, `rate_limited`, `challenge_expired`,
+`session_expired`), `auth_factor` says what was presented (`password`,
+`password_and_code`, `code`, `passkey`, `none`), and `auth_user_id` names the
+user. Failed `reauthentication` attempts come from someone holding that user's
+session, so repeated ones mean a stolen session cookie until shown otherwise.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1200,7 +1668,7 @@ Subsystems managing Elixir data structures, boundary deserialization, API parsin
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `675f0791` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `656bd645` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

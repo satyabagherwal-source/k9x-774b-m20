@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261227-NA8S",
-    "timestamp": "2026-12-27T18:57:30.268Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "2abf79f1a6b6ae2bba9631fb968242d41aa913d18a6960c0d7157b60d63492fd",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261227-557V",
-    "timestamp": "2026-12-27T19:11:23.563Z",
-    "repository": "zai-org/GLM-5.3",
-    "learningId": "learn-huggingface-zai-org-glm-5-3",
-    "contentHash": "a17de00d43f7f3e852ba61eb5cd0eefa12f4191988a3689e0064d5394c3678e7",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261227-5BAD",
-    "timestamp": "2026-12-27T19:11:31.429Z",
-    "repository": "mikepenz/AboutLibraries",
-    "learningId": "learn-github-mikepenz-aboutlibraries",
-    "contentHash": "22591a65eafda728f65d908115bda9dcb968a3a2a49804740f447b1a32e7348c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261227-5DVR",
     "timestamp": "2026-12-27T19:11:34.791Z",
     "repository": "envoyproxy/envoy",
@@ -7490,6 +7445,51 @@
     "repository": "Kianuni/Erosion-CN",
     "learningId": "learn-github-kianuni-erosion-cn",
     "contentHash": "dff41bd46b71df3156fab3ae3be41059e8ed13e4afcff0ed77aeddea56c5bc0a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-3XJV",
+    "timestamp": "2026-12-30T05:57:38.587Z",
+    "repository": "reflection/Beam-1.0-501B-A23B",
+    "learningId": "learn-huggingface-reflection-beam-1-0-501b-a23b",
+    "contentHash": "3a30e9fa6ebe6e8862ea9911bed3908333627a5c544478795104f15c76d5fd9a",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-4153",
+    "timestamp": "2026-12-30T05:57:43.239Z",
+    "repository": "tuist/tuist",
+    "learningId": "learn-github-tuist-tuist",
+    "contentHash": "366a99dc21649a5148b68986b29ef5c13ae544ab2e7b8c0afa54b208f9f0d206",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-43EX",
+    "timestamp": "2026-12-30T05:57:46.185Z",
+    "repository": "abue-ammar/tinycast",
+    "learningId": "learn-github-abue-ammar-tinycast",
+    "contentHash": "074fdda323014fe3ecf6cea54419795f6b3fc1c4d2e89d766808ea45217ac2ae",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

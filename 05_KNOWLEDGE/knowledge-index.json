@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-30T05:38:25.678Z",
+  "last_updated": "2026-12-30T05:58:42.259Z",
   "total_verified_learnings": 9451,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42764,
+  "total_items": 42769,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -265518,8 +265518,8 @@
       "slug": "tuist-tuist",
       "platform": "github",
       "source_url": "https://github.com/tuist/tuist",
-      "source_version": "695a495a",
-      "content_hash": "2680b0aadd748196dfbf026c6b6df0ede1590835c56674f69ca9a71d9d1f59b6",
+      "source_version": "48893b3b",
+      "content_hash": "366a99dc21649a5148b68986b29ef5c13ae544ab2e7b8c0afa54b208f9f0d206",
       "dossier_path": "07_PROJECT_LEARNING/tuist-tuist-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tuist-tuist-learnings.md",
       "promoted_rules": [
@@ -265687,6 +265687,11 @@
           "number": 16240,
           "title": "delete the CLI session before saving an Orb prebuild's disks",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16568,
+          "title": "log the outcome of second-factor and reauthentication attempts",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -265694,7 +265699,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T05:54:21.237Z",
+      "verified_at": "2026-12-30T05:57:42.714Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -265748,10 +265753,10 @@
       "relative_path": "08_VERIFICATION/tuist-tuist-verification-protocol-empirical-defect-shield-for-tuist-tuist.md",
       "title": "Verification Protocol: Empirical Defect Shield for tuist/tuist",
       "repository": "tuist/tuist",
-      "source_version": "695a495a",
-      "content_hash": "ffb941e532f685104d14048b1069c94cb863d3907013db0a76e2d4475753b562",
+      "source_version": "48893b3b",
+      "content_hash": "f67c6e98ff76509c5dded47ea92a26018f3a39b63ed33c8da380f1b9e6ea31b9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T05:54:23.982Z"
+      "persisted_at": "2026-12-30T05:57:44.943Z"
     },
     "learn-huggingface-obliteratus-deepseek-v4-1-flash-1017-obliterated": {
       "learning_id": "learn-huggingface-obliteratus-deepseek-v4-1-flash-1017-obliterated",
@@ -266091,9 +266096,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tuist-tuist-learnings",
       "repository": "tuist-tuist-learnings",
       "source_version": "HEAD",
-      "content_hash": "73e29cb4337d76e87bb0370aa4664606ea39f585514e5a21e54f79782b7c3853",
+      "content_hash": "5543434b0c30ad4a0b07b9f3a7b974f8e8ad424262c0636507feeb84885d16f2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T05:54:42.049Z"
+      "persisted_at": "2026-12-30T05:58:35.773Z"
     },
     "candidate_directive-orthogonal-weight-projection-invariant-for-activation-ablation": {
       "item_id": "candidate_directive-orthogonal-weight-projection-invariant-for-activation-ablation",
@@ -302803,7 +302808,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/reflection/Beam-1.0-501B-A23B",
       "source_version": "hf-reflection-beam-1.0-501b-a23b",
-      "content_hash": "a17e6fb6963fc8bddc2a39c145727df5ab96b8e750599d637e2c255f01b790ae",
+      "content_hash": "3a30e9fa6ebe6e8862ea9911bed3908333627a5c544478795104f15c76d5fd9a",
       "dossier_path": "07_PROJECT_LEARNING/hf-reflection-beam-1.0-501b-a23b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-reflection-beam-1.0-501b-a23b-learnings.md",
       "promoted_rules": [],
@@ -302812,7 +302817,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T02:54:41.744Z",
+      "verified_at": "2026-12-30T05:57:38.075Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -302829,9 +302834,9 @@
       "title": "Research & Knowledge Intelligence: reflection/Beam-1.0-501B-A23B Core Invariants",
       "repository": "reflection/Beam-1.0-501B-A23B",
       "source_version": "hf-reflection-beam-1.0-501b-a23b",
-      "content_hash": "d20d4f5192d404647840f555b0f4f52295710e24ece9e7ab2ede07b2bd6c0f22",
+      "content_hash": "67e5a9fda7dadc1e5395cfd6aacd77a59b3b1331a3a15e664e12b1dc2e1c78c9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T02:54:42.787Z"
+      "persisted_at": "2026-12-30T05:57:39.324Z"
     },
     "learn-github-dalance-procs": {
       "learning_id": "learn-github-dalance-procs",
@@ -303032,9 +303037,9 @@
       "title": "Research & Knowledge Intelligence: hf-reflection-beam-1.0-501b-a23b-learnings Core Invariants",
       "repository": "hf-reflection-beam-1.0-501b-a23b-learnings",
       "source_version": "HEAD",
-      "content_hash": "4b2ba98c7a93556f4d169a472d234f255c3b6e354889bf434489d1dad87a1665",
+      "content_hash": "6744c59ffdfb53e8e5b443fdae4ad0ff854fb43579003cea3d2c72a2d8427d93",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T02:54:54.494Z"
+      "persisted_at": "2026-12-30T05:58:36.964Z"
     },
     "candidate_directive-layoutanimations-keep-ancestor-opacity-and-clipping-during-shared-element-tran": {
       "item_id": "candidate_directive-layoutanimations-keep-ancestor-opacity-and-clipping-during-shared-element-tran",
@@ -350100,8 +350105,8 @@
       "slug": "abue-ammar-tinycast",
       "platform": "github",
       "source_url": "https://github.com/abue-ammar/tinycast",
-      "source_version": "847f0606",
-      "content_hash": "2c6f355678c386cc583e8cf8319f4800420f3b2aaf93f1e6a4d4154072a7d0f4",
+      "source_version": "13909294",
+      "content_hash": "074fdda323014fe3ecf6cea54419795f6b3fc1c4d2e89d766808ea45217ac2ae",
       "dossier_path": "07_PROJECT_LEARNING/abue-ammar-tinycast-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/abue-ammar-tinycast-learnings.md",
       "promoted_rules": [
@@ -350154,6 +350159,11 @@
           "number": 15575,
           "title": "font imports and CSS variables; replace Geist_Mono with Inter and update font st",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16569,
+          "title": "Keep widgets and extension headers steady and show spinners while loading",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -350161,7 +350171,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T05:35:21.989Z",
+      "verified_at": "2026-12-30T05:57:45.665Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -350203,10 +350213,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-abue-ammar-tinycast-design-intelligence-abue-ammar-tinycast-core-invariants.md",
       "title": "Design Intelligence: abue-ammar/tinycast Core Invariants",
       "repository": "abue-ammar/tinycast",
-      "source_version": "847f0606",
-      "content_hash": "b94432f4e75539dd267964a27a4a9ea7ab434241d4bb74281a13f8249835085d",
+      "source_version": "13909294",
+      "content_hash": "56ee19683f434bd5c43de76fdfec3f14b12f7bfdee41d04859f589f0938f20a7",
       "domain_letter": "F",
-      "persisted_at": "2026-12-23T05:35:23.066Z"
+      "persisted_at": "2026-12-30T05:57:47.280Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-abue-ammar-tinycast": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-abue-ammar-tinycast",
@@ -350215,10 +350225,10 @@
       "relative_path": "08_VERIFICATION/abue-ammar-tinycast-verification-protocol-empirical-defect-shield-for-abue-ammar.md",
       "title": "Verification Protocol: Empirical Defect Shield for abue-ammar/tinycast",
       "repository": "abue-ammar/tinycast",
-      "source_version": "847f0606",
-      "content_hash": "3f435a6533c2ba307cfd0970fc2cd735c374c35fb0d6517bb3f53240670abdec",
+      "source_version": "13909294",
+      "content_hash": "7332669a34b1a8f067a33608f3e028c115005438de066de176860c988935a750",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T05:35:23.401Z"
+      "persisted_at": "2026-12-30T05:57:47.814Z"
     },
     "candidate_directive-calendar-stop-re-checking-access-every-minute-without-a-grant": {
       "item_id": "candidate_directive-calendar-stop-re-checking-access-every-minute-without-a-grant",
@@ -350240,9 +350250,9 @@
       "title": "Design Intelligence: abue-ammar-tinycast-learnings Core Invariants",
       "repository": "abue-ammar-tinycast-learnings",
       "source_version": "HEAD",
-      "content_hash": "d40027936c341fdeed3df4b6b671f0e72967727de91fce1f1308fb1bb20bf8b7",
+      "content_hash": "985e0f359e65eec9def4efa0838e42488cd99cb886f5df839a72364991228311",
       "domain_letter": "F",
-      "persisted_at": "2026-12-23T05:35:31.176Z"
+      "persisted_at": "2026-12-30T05:58:41.757Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-abue-ammar-tinycast-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-abue-ammar-tinycast-learnings",
@@ -350252,9 +350262,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for abue-ammar-tinycast-learnings",
       "repository": "abue-ammar-tinycast-learnings",
       "source_version": "HEAD",
-      "content_hash": "516033f0163b5755615e1bff9f42ece9cb3765c59b61439661c383d54bb50c5d",
+      "content_hash": "1c4a57e50ef05a1bb3d4f7642d3eb8f24508b1d882a0beb2dbf4f68f67a365e4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T05:35:31.453Z"
+      "persisted_at": "2026-12-30T05:58:42.259Z"
     },
     "rule-9924": {
       "learning_id": "rule-9924",
@@ -471588,10 +471598,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-tuist-tuist-human-need-intelligence-tuist-tuist-core-invariants.md",
       "title": "Human & Need Intelligence: tuist/tuist Core Invariants",
       "repository": "tuist/tuist",
-      "source_version": "7c6c9714",
-      "content_hash": "56d299ecdcfbb4546f192749ac72d1d19f98ff47a7a1987e04c326eeb359c2d6",
+      "source_version": "48893b3b",
+      "content_hash": "f62a178d040bc8fbb649b52be86365cf172266dd55dc98a19f2151b60ed88666",
       "domain_letter": "A",
-      "persisted_at": "2026-12-09T03:08:04.881Z"
+      "persisted_at": "2026-12-30T05:57:44.394Z"
     },
     "rule-13036": {
       "learning_id": "rule-13036",
@@ -471665,9 +471675,9 @@
       "title": "Human & Need Intelligence: tuist-tuist-learnings Core Invariants",
       "repository": "tuist-tuist-learnings",
       "source_version": "HEAD",
-      "content_hash": "d972dc049a8ab53b87d22161873b0bd56a428dc0d2f0524baf2a45a116fdf3c0",
+      "content_hash": "a8fd684a88b91a5d54680f9101479839be876006947babf9d8a6b80d43135f20",
       "domain_letter": "A",
-      "persisted_at": "2026-12-09T03:08:24.070Z"
+      "persisted_at": "2026-12-30T05:58:35.290Z"
     },
     "candidate_directive-allow-tls-1-3-on-the-ads-connection": {
       "item_id": "candidate_directive-allow-tls-1-3-on-the-ads-connection",
@@ -603391,6 +603401,70 @@
       "content_hash": "4b19bba7dc233c95ef6af4a88053c546328b16e8856d3e5ca43249f0396533e7",
       "domain_letter": "H",
       "persisted_at": "2026-12-30T05:38:23.098Z"
+    },
+    "rule-16568": {
+      "learning_id": "rule-16568",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16568,
+      "title": "log the outcome of second-factor and reauthentication attempts",
+      "source_url": "https://github.com/tuist/tuist",
+      "source_version": "48893b3b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T05:57:42.714Z"
+    },
+    "candidate_directive-log-the-outcome-of-second-factor-and-reauthentication-attempts": {
+      "item_id": "candidate_directive-log-the-outcome-of-second-factor-and-reauthentication-attempts",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-41MA-log-the-outcome-of-second-factor-and-reauthentication-attempts.md",
+      "title": "log the outcome of second-factor and reauthentication attempts",
+      "repository": "tuist/tuist",
+      "source_version": "48893b3b",
+      "content_hash": "40a7e9239e0e7a5c6bb79ebdc2137b15a5b0dd0f0a1dc9ca15dbeb4ce114e8f8",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-30T05:57:43.860Z"
+    },
+    "rule-16569": {
+      "learning_id": "rule-16569",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16569,
+      "title": "Keep widgets and extension headers steady and show spinners while loading",
+      "source_url": "https://github.com/abue-ammar/tinycast",
+      "source_version": "13909294",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T05:57:45.665Z"
+    },
+    "candidate_directive-keep-widgets-and-extension-headers-steady-and-show-spinners-while-loading": {
+      "item_id": "candidate_directive-keep-widgets-and-extension-headers-steady-and-show-spinners-while-loading",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-58O1-keep-widgets-and-extension-headers-steady-and-show-spinners-while-loading.md",
+      "title": "Keep widgets and extension headers steady and show spinners while loading",
+      "repository": "abue-ammar-tinycast-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a52afb9fb47a2332d332c4371c2c8487cbda24820adce7a5947fbbe87085e458",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-30T05:58:39.650Z"
+    },
+    "candidate_directive-server-log-the-outcome-of-second-factor-and-reauthentication-attempts": {
+      "item_id": "candidate_directive-server-log-the-outcome-of-second-factor-and-reauthentication-attempts",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-54W1-server-log-the-outcome-of-second-factor-and-reauthentication-attempts.md",
+      "title": "server): log the outcome of second-factor and reauthentication attempts",
+      "repository": "tuist-tuist-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7e506d13473403c15290f5387f6e0b0e1982f58640fe7380d995d950532675b1",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-30T05:58:34.755Z"
     }
   },
   "ai-builder-brain": {

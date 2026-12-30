@@ -2,9 +2,9 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-30T04:43:13.504Z",
+  "updated_at": "2026-12-30T05:58:30.267Z",
   "statistics": {
-    "total_nodes": 1302,
+    "total_nodes": 1303,
     "total_edges": 450,
     "domain_distribution": {
       "D": 611,
@@ -12,7 +12,7 @@
       "H": 352,
       "J": 44,
       "K": 118,
-      "L": 39,
+      "L": 40,
       "G": 1,
       "F": 82,
       "B": 20,
@@ -29022,6 +29022,28 @@
       ],
       "created_at": "2026-12-30T04:43:13.504Z",
       "updated_at": "2026-12-30T04:43:13.504Z"
+    },
+    "DOM-L-C79F195E": {
+      "id": "DOM-L-C79F195E",
+      "domain": "L",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "`onepassword/onepassword-sa-token` in each workload cluster, synced from that item ([`onepassword-token-sync.yaml`](helm/platform/templates/onepassword-token-sync.yaml)); read by ESO's `onepassword` ClusterSecretStore (vault `tuist-k8s-<env>`, [`k8s/mgmt/bootstrap/onepassword-secretstore.yaml`](k8s/mgmt/bootstrap/onepassword-secretstore.yaml)): Rotate an ESO tokenrotate-an-eso-token Whoever reads the vault also reads",
+      "summary": "`mise run k8s:reload-eso-token <env>` (from `infra/`): syncs the token and **restarts ESO**, whose 1Password client keeps the token it start -> [Rotate an ESO token](#rotate-an-eso-token). Whoever reads the vault also reads this token, which opens only that vault.",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://tuist-tuist/tuist-tuist-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "Per-env ESO service account token",
+        "author_or_entity": "AI-Builder-Brain Project Learning (tuist-tuist)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "L",
+        "Deployment & Operations Intelligence"
+      ],
+      "created_at": "2026-12-30T05:58:30.266Z",
+      "updated_at": "2026-12-30T05:58:30.266Z"
     }
   },
   "edges": [

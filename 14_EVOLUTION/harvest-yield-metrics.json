@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T05:38:13.178Z",
-  "total_cycles_completed": 21344,
-  "total_learnings_persisted": 21344,
-  "total_rules_promoted": 17917,
+  "last_updated": "2026-12-30T05:57:46.200Z",
+  "total_cycles_completed": 21347,
+  "total_learnings_persisted": 21347,
+  "total_rules_promoted": 17919,
   "history": [
-    {
-      "timestamp": "2026-12-29T09:21:36.232Z",
-      "repository": "volcengine/OpenViking",
-      "learningId": "learn-github-volcengine-openviking",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-29T09:38:28.488Z",
-      "repository": "unifiedjs/unified",
-      "learningId": "learn-github-unifiedjs-unified",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-29T09:41:49.412Z",
-      "repository": "apache/pinot",
-      "learningId": "learn-github-apache-pinot",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-29T10:02:14.131Z",
       "repository": "rehypejs/rehype",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-30T05:38:13.178Z",
       "repository": "Kianuni/Erosion-CN",
       "learningId": "learn-github-kianuni-erosion-cn",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T05:57:38.603Z",
+      "repository": "reflection/Beam-1.0-501B-A23B",
+      "learningId": "learn-huggingface-reflection-beam-1-0-501b-a23b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T05:57:43.254Z",
+      "repository": "tuist/tuist",
+      "learningId": "learn-github-tuist-tuist",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T05:57:46.200Z",
+      "repository": "abue-ammar/tinycast",
+      "learningId": "learn-github-abue-ammar-tinycast",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
