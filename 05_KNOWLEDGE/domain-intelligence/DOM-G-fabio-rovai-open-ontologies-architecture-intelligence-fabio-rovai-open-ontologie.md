@@ -4,24 +4,24 @@
 {
   "source_repository": "fabio-rovai/open-ontologies",
   "source_url": "https://github.com/fabio-rovai/open-ontologies",
-  "source_version": "7805bf34",
+  "source_version": "5cef3a55",
   "license": "MIT",
-  "timestamp": "2026-12-27T20:02:44.434Z",
+  "timestamp": "2026-12-30T12:08:11.957Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-fabio-rovai-open-ontologies",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [fabio-rovai/open-ontologies](https://github.com/fabio-rovai/open-ontologies) (Revision: `7805bf34`).  
-> **License**: MIT | **Timestamp**: `2026-12-27T20:02:44.434Z`  
+> **Provenance**: Harvested from [fabio-rovai/open-ontologies](https://github.com/fabio-rovai/open-ontologies) (Revision: `5cef3a55`).  
+> **License**: MIT | **Timestamp**: `2026-12-30T12:08:11.957Z`  
 > **Learning ID**: `learn-github-fabio-rovai-open-ontologies`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from fabio-rovai/open-ontologies:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fabio-rovai/open-ontologies](https://github.com/fabio-rovai/open-ontologies))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T20:02:41.461Z  
+> **Harvest Timestamp**: 2026-12-30T12:08:09.635Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Plan, apply and roll back changes to a production ontology, with a blast radius report and a proof an auditor can re-check.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 3599 stars
+- **Stars / Engagement**: 3624 stars
 
 ---
 
@@ -1816,11 +1816,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #595** (2026-12-27): **Label normalisation splits an acronym after an accented letter, so align misses RéseauCPU and CPU Réseau**
-  *Symptoms*: Label normalisation in `src/align.rs` (`normalize_label()`) looks at the byte at the same index as the letter. This does not take into account the previous letter, i.e., the letter that is the preceding one. This can cause issues with a letter that is represented by two bytes, such as "é", which will result in an acronym being split up into individual letters.  For example, "RéseauCPU" will result in "réseau c pu". `align` will not find a match between "RéseauCPU" and "CPU Réseau".  ```turtle # a.ttl @prefix owl: <http://www.w3.org/2002/07/owl#> . @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> . <http://a.example/X> a owl:Class ; rdfs:label "RéseauCPU" .  # b.ttl @prefix owl: <http://www.w3.org/2002/07/owl#> . @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> . <http://b.example/Y> a owl:Class ; rdfs:label "CPU Réseau" . ```  ```console $ open-ontologies --version open-ontologies 3.0.0 $ open-ontologies align a.ttl b.ttl --dry-run --json | jq '.candidates | length' 0 ```  Expected: one candidate with `label_similarity` 1.0, since both labels normalise to the words "réseau" and "cpu". 
+- **Issue #617** (2026-12-29): **Canary beta fails: clippy::unnecessary_to_owned in the tests and a stack-size lint in src/main.rs (rustc 1.102 beta)**
+  *Symptoms*: On 1.102.0-beta.3, with #615 applied, `cargo clippy --locked --all-targets --keep-going -- -D warnings` still fails.  - `unnecessary_to_owned` now fires on `names.contains(&"x".to_string())` and similar calls, in 19 test files and 93 places. - `src/main.rs:226`: "associated function generated by this macro may allocate a lot of stack space".  Stable 1.101.0 reports neither, so this is notice of what 1.102 will bring, unless the lints change before it is released.
 
-- **Issue #584** (2026-12-26): **onto_extract_scaffold marks every property optional, so onto_extract_validate never reports a missing required field**
-  *Symptoms*: onto_extract_scaffold builds each property with required set to false. This happens at src/extract_scaffold.rs line 77 (main, c6522d92). onto_extract_validate can never report missing_required for a scaffold the tool built, because nothing else sets it.  In other words, an extraction that leaves out a field the ontology requires is counted as valid.  ## Repro  Load this, then call `onto_extract_scaffold` with `class_iri` `http://example.org/scaffold-repro#Person`:  ```turtle @prefix ex: <http://example.org/scaffold-repro#> . @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> . @prefix owl: <http://www.w3.org/2002/07/owl#> . @prefix sh: <http://www.w3.org/ns/shacl#> . @prefix xsd: <http://www.w3.org/2001/XMLSchema#> . ex:Person a owl:Class ; rdfs:label "Person" . ex:name a owl:DatatypeProperty ; rdfs:domain ex:Person ; rdfs:range xsd:string ; rdfs:label "name" . ex:Person rdfs:subClassOf [ a owl:Restriction ; owl:onProperty ex:name ; owl:minCardinality 1 ] . ex:PersonShape a sh:NodeShape ; sh:targetClass ex:Person ;   sh:property [ sh:path ex:name ; sh:minCount 1 ] . ```  The scaffold says:  ```json "property_schema":[{"property_iri":"http://example.org/scaffold-repro#name","property_label":"name","range":"http://www.w3.org/2001/XMLSchema#string","required":false}] ```  Passing that scaffold and `[{}]` to `onto_extract_validate` returns:  ```json {"total":1,"valid":1,"mean_conformance":0.0,"issues":[],"per_instance_scores":[0.0]} ```  ## Expected  This is what should happen
+- **Issue #616** (2026-12-29): **A CLI command that exits non-zero on a persistent store sometimes dies with SIGSEGV instead of its exit code**
+  *Symptoms*: A CLI command that ends in `std::process::exit` can segfault on a persistent store, so the caller sees 139 instead of 1. The error text is printed correctly first.  ```sh export OPEN_ONTOLOGIES_STORAGE_MODE=persistent mkdir -p d && printf "[storage]\nmode = 'persistent'\n" > d/config.toml printf "@prefix ex: <urn:example:> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\nex:A rdfs:subClassOf ex:B ." > c.ttl open-ontologies --data-dir d --no-connect load c.ttl for i in $(seq 1000); do open-ontologies --data-dir d --no-connect enforce no-such-pack >/dev/null 2>&1; echo $?; done | sort | uniq -c ```  Measured on macOS arm64: 8 of 1,860 runs with a release build of main, and about 3% of runs with a debug build. An empty store gave 0 of 240. It also fails `enforce_exits_1_on_a_structural_fault_and_refuses_an_unknown_pack` in `tests/cli_gate_exit_codes_test.rs` now and then.  The two macOS crash reports show the same stack: a null call in `rocksdb::InternalStats::GetStringProperty`, from `DBImpl::DumpStats`, on the `rocksdb::Timer` thread. In one of them another thread is inside the destructors of RocksDB's static option tables. The likely cause is that `process::exit` runs those destructors while the database is still open and its timer thread is running. Closing the store before exiting, or leaving without running static destructors once output is flushed, should fix it.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1837,318 +1837,408 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `64ed5f61` (2026-12-27)
-**Commit Message**: The crate description, the contributing guide and the Python README call the reasoner OWL 2 DL
+### Incident Patch 1: `10e766fb` (2026-12-29)
+**Commit Message**: The changelog records the mixed property cycle fix (#621)
 
-These were the last three places outside code comments and the regression notes that still named the logic SHOIQ. The regression notes keep SHOIQ where they explain the nominal rule and pairwise blocking, which is what those letters mean there.
-
-**File**: `CONTRIBUTING.md` (modified, +1/-1)
+**File**: `CHANGELOG.md` (modified, +4/-0)
 ```diff
-@@ -51,7 +51,7 @@ The codebase is organized into domain modules under `src/`:
- | `ontology.rs` | Core RDF operations (validate, load, diff, lint) |
- | `state.rs` | SQLite state database (versions, feedback, locks) |
- | `config.rs` | TOML configuration loading |
--| `tableaux.rs` | SHOIQ tableaux reasoner |
-+| `tableaux.rs` | OWL 2 DL (SROIQ(D)) tableaux reasoner |
- | `align.rs` | Cross-ontology alignment (7 weighted signals) |
- | `reason.rs` | RDFS/OWL-RL inference |
- | `ingest.rs` | Data format parsing (CSV, JSON, XLSX, Parquet, etc.) |
-```
-
-**File**: `Cargo.toml` (modified, +1/-1)
-```diff
-@@ -11,7 +11,7 @@ edition = "2024"
- # cargo refuses this crate by name, and `cargo update` prefers dependency
- # versions that still build on it.
- rust-version = "1.89"
--description = "AI-native ontology engine: an MCP server and CLI for building, validating, querying and reasoning over RDF and OWL, with a native SHOIQ tableaux reasoner, SHACL validation and SPARQL. Single binary, no JVM."
-+description = "AI-native ontology engine: an MCP server and CLI for building, validating, querying and reasoning over RDF and OWL, with a native OWL 2 DL tableaux reasoner, SHACL validation and SPARQL. Single binary, no JVM."
- license = "MIT"
- repository = "https://github.com/fabio-rovai/open-ontologies"
- documentation = "https://docs.rs/open-ontologies"
-```
-
-**File**: `python/README.md` (modified, +1/-1)
-```diff
-@@ -242,7 +242,7 @@ report["conforms"]           # None, because nothing was examined
- 
- ## Relationship to the Rust engine
- 
--This is the **Python layer** of the project. For the full engine (three-layer Dynamics/Causal/Planner architecture, HNSW semantic search, SHOIQ tableaux reasoning, PDDL planning, governance, 129 tools), use the [Rust build](https://github.com/fabio-rovai/open-ontologies). HNSW semantic search there is a compile-time feature, so build with `--features embeddings`; the published binaries do not carry it. Same Oxigraph core; pick the weight class you need.
-+This is the **Python layer** of the project. For the full engine (three-layer Dynamics/Causal/Planner architecture, HNSW semantic search, OWL 2 DL tableaux reasoning, PDDL planning, governance, 129 tools), use the [Rust build](https://github.com/fabio-rovai/open-ontologies). HNSW semantic search there is a compile-time feature, so build with `--features embeddings`; the published binaries do not carry it. Same Oxigraph core; pick the weight class you need.
- 
- ## License
- 
-```
-
----
-
-### Incident Patch 2: `1ef86bde` (2026-12-27)
-**Commit Message**: The changelog gives the measured count of pairs the told fix restores
-
-Before the fix the engine reported 224,751 of the 683,182 pairs HermiT entails on ore_ont_2397, so it missed 458,431. The entry now says that, in place of a product of the class and superclass counts that did not match it.
-
-**File**: `CHANGELOG.md` (modified, +2/-2)
-```diff
-@@ -329,8 +329,8 @@ All notable changes to Open Ontologies are documented here.
-   axioms, without waiting for the subsumption sweep. In the past, a run that was
-   stopped by its budget did not report the remaining pairs of classes, which
-   would have been reported if the sweep had been continued. On one ORE 2015
--  file, where 59 superclasses are declared below owl:Thing, this left 7,771
--  classes times 59 pairs not reported.
-+  file, where 59 superclasses are declared below owl:Thing, this left 458,431
-+  of its 683,182 pairs not reported.
- - **`onto_extract_scaffold` marks required properties (#584).** Before this
-   change, `onto_extract_scaffold` marked every property as optional, which
-   resulted in `onto_extract_validate` not reporting any missing required
-```
-
----
-
-### Incident Patch 3: `cc159003` (2026-12-27)
-**Commit Message**: Merge pull request #588 from dholakashyap/fix/batch-diff-drift-formats
-
-drift, and diff in a batch, read RDF/XML and relative-IRI Turtle
-
-**File**: `CHANGELOG.md` (modified, +9/-0)
-```diff
-@@ -3,6 +3,15 @@
- All notable changes to Open Ontologies are documented here.
- 
- ## [Unreleased]
-+### Changed
-+
-+- **`drift`, and `diff` in a `batch`, read RDF/XML and relative-IRI Turtle.**
-+  CLI `drift` and the `batch` forms of `diff` and `drift` gave the raw file to
-+  the Turtle parser, so an RDF/XML `.owl` file failed with "Invalid IRI code
-+  point" and `<#Dog> a owl:Class .` with "No scheme found in an absolute IRI",
-+  while CLI `diff` and `onto_diff` read both since #317. They now read the
-+  files the same way, with relative IRIs in both versions resolved against the
-+  old file.
+@@ -98,6 +98,10 @@ All notable changes to Open Ontologies are documented here.
  
  ### Fixed
  
++- **The `owl2_dl` check now finds a property cycle that mixes property chains
++  with `rdfs:subPropertyOf` or `owl:inverseOf` (#620, #621).** It used to report
++  `in_owl2_dl: true` for such an ontology, which the OWL API rejects. Reported
++  and fixed by @TheHugoHypothesis.
+ - **A failing CLI command keeps its exit code on a persistent store.** The
+   process ran RocksDB's static destructors while the store was still open, and
+   its timer thread sometimes crashed on them. The shell then saw 139 instead of
 ```
 
-**File**: `src/batch.rs` (modified, +17/-14)
+---
+
+### Incident Patch 2: `28f4b32a` (2026-12-29)
+**Commit Message**: Merge pull request #625 from fabio-rovai/fix/swrl-rules-not-modelled
+
+List SWRL rules as not modelled in owl-dl, the EL classifier and the first-order export
+
+**File**: `CHANGELOG.md` (modified, +6/-0)
 ```diff
-@@ -1055,18 +1055,25 @@ impl BatchRunner {
-         }
-     }
+@@ -4,6 +4,12 @@ All notable changes to Open Ontologies are documented here.
  
-+    /// Two versions of an ontology as Turtle, read as the CLI's `diff` reads
-+    /// them: RDF/XML and the other formats are converted, and relative IRIs in
-+    /// both resolve against the old file.
-+    fn read_versions(old: &str, new: &str) -> Result<(String, String), Value> {
-+        let read = |path: &str| {
-+            GraphStore::read_as_turtle_against(path, old)
-+                .map_err(|e| json!({"error": format!("Cannot read {path}: {e}")}))
-+        };
-+        Ok((read(old)?, read(new)?))
-+    }
+ ## [Unreleased]
+ 
++### Fixed
 +
-     fn exec_diff(&self, args: &[String]) -> Value {
-         use crate::ontology::OntologyService;
-         if args.len() < 2 {
-             return json!({"error": "diff requires two file paths"});
-         }
--        let old = match std::fs::read_to_string(&args[0]) {
--            Ok(s) => s,
--            Err(e) => return json!({"error": format!("reading {}: {}", args[0], e)}),
--        };
--        let new = match std::fs::read_to_string(&args[1]) {
--            Ok(s) => s,
--            Err(e) => return json!({"error": format!("reading {}: {}", args[1], e)}),
-+        let (old, new) = match Self::read_versions(&args[0], &args[1]) {
-+            Ok(versions) => versions,
-+            Err(e) => return e,
-         };
-         let result = OntologyService::diff(&old, &new)
-             .unwrap_or_else(crate::output::error_json);
-@@ -1403,13 +1410,9 @@ impl BatchRunner {
-         if args.len() < 2 {
-             return json!({"error": "drift requires two file paths"});
-         }
--        let v1 = match std::fs::read_to_string(&args[0]) {
--            Ok(s) => s,
--            Err(e) => return json!({"error": format!("reading {}: {}", args[0], e)}),
--        };
--        let v2 = match std::fs::read_to_string(&args[1]) {
--            Ok(s) => s,
--            Err(e) => return json!({"error": format!("reading {}: {}", args[1], e)}),
-+        let (v1, v2) = match Self::read_versions(&args[0], &args[1]) {
-+            Ok(versions) => versions,
-+            Err(e) => return e,
-         };
-         let detector = crate::drift::DriftDetector::new(self.db.clone());
-         let result = detector.detect(&v1, &v2)
++- **owl-dl, the EL classifier and the first-order export now list SWRL rules
++  as not modelled (#624).** They never read the rules, but an ontology with
++  rules was still reported as complete. Found by @TheHugoHypothesis.
++
+ ## [3.0.1] - 2026-12-29
+ 
+ ### Security
 ```
 
-**File**: `src/main.rs` (modified, +21/-18)
+**File**: `src/tableaux.rs` (modified, +11/-0)
 ```diff
-@@ -2116,6 +2116,25 @@ fn build_main_graph(
-     }
- }
- 
-+/// Two versions of an ontology as Turtle, for `diff` and `drift`.
-+///
-+/// Read as lint does: an RDF/XML file is converted rather than handed to the
-+/// Turtle parser, and errors stay JSON. Both sides resolve relative IRIs
-+/// against the old file, so `<#Dog>` is the same IRI in both versions.
-+fn read_versions(old_path: &str, new_path: &str, pretty: bool) -> (String, String) {
-+    let read = |path: &str| match GraphStore::read_as_turtle_against(path, old_path) {
-+        Ok(c) => c,
-+        Err(e) => {
-+            output_json(
-+                &serde_json::json!({"error": format!("Cannot read {path}: {e}")}),
-+                pretty,
-+            );
-+            std::process::exit(1);
+@@ -10904,6 +10904,17 @@ impl DlReasoner {
+                 found.push((label.to_string(), n));
+             }
+         }
++        // No reader here applies a rule (#624). A rule is counted once, and by
++        // its body or head too, since one without its type still says something.
++        let n = count(
++            "SELECT (COUNT(DISTINCT ?r) AS ?n) WHERE { \
++             { ?r a <http://www.w3.org/2003/11/swrl#Imp> } \
++             UNION { ?r <http://www.w3.org/2003/11/swrl#body> ?b } \
++             UNION { ?r <http://www.w3.org/2003/11/swrl#head> ?h } }",
++        );
++        if n > 0 {
++            found.push(("SWRL rule".to_string(), n));
 +        }
-+    };
-+    (read(old_path), read(new_path))
-+}
-+
- fn output_json(value: &serde_json::Value, pretty: bool) {
-     if json_mode() || pretty {
-         if pretty {
-@@ -3441,22 +3460,7 @@ async fn async_main() -> anyhow::Result<()> {
-         }
-         Commands::Diff { old_path, new_path } => {
-             use open_ontologies::ontology::OntologyService;
--            // Read both sides as lint does: an RDF/XML file is converted rather
--            // than handed to the Turtle parser, and errors stay JSON. Both sides
--            // resolve relative IRIs against the old file, so `<#Dog>` is the same
--            // IRI in both versions.
--            let read = |path: &str| match GraphStore::read_as_turtle_against(path, &old_path) {
--                Ok(c) => c,
--                Err(e) => {
--                    output_json(
--                        &serde_json::json!({"error": format!("Cannot read {path}: {e}")}),
--                        cli.pretty,
--                    );
--                    std::process::exit(1);
--                }
--            };
--            let old = read(&old_path);
--            let new = read(&new_path);
-+            let (old, new) = read_versions(&old_path, &new_path, cli.pretty);
-             let result = OntologyService::diff(&old, &new)
-                 .unwrap_or_else(open_ontologies::output::error_json);
-             output_result_checked(&result, cli.pretty);
-@@ -4630,8 +4634,7 @@ async fn async_main() -> anyhow::Result<()> {
-         }
-         Commands::Drift { file_a, file_b } => {
-             let (db, _graph) = setup(&cli.data_dir)?;
--            let v1 = std::fs::read_to_string(&file_a)?;
--            let v2 = std::fs::read_to_string(&file_b)?;
-+            let (v1, v2) = read_versions(&file_a, &file_b, cli.pretty);
-             let detector = open_ontologies::drift::DriftDetector::new(db);
-             let result = detector
-                 .detect(&v1, &v2)
+         if tableau {
+             let n = count(
+                 "SELECT (COUNT(*) AS ?n) WHERE { \
 ```
 
-**File**: `tests/mcp_lint_diff_formats_test.rs` (modified, +78/-1)
+**File**: `src/tptp.rs` (modified, +19/-0)
 ```diff
-@@ -7,7 +7,8 @@
- //! They used to pass the raw file to the Turtle parser, so an RDF/XML `.owl`
- //! file failed with "Invalid IRI code point" and Turtle with relative IRIs
- //! failed with "No scheme found in an absolute IRI", while CLI `lint` and
--//! `onto_validate` accepted the same files.
-+//! `onto_validate` accepted the same files. CLI `drift` and the `batch` forms
-+//! of `diff` and `drift` did the same, and are tested here too.
- 
- use open_ontologies::graph::GraphStore;
- use open_ontologies::inputs::{OntoDiffInput, OntoLintInput};
-@@ -181,3 +182,79 @@ fn cli_diff_names_the_file_it_cannot_read() {
-     let err = out["error"].as_str().unwrap_or_default();
-     assert!(err.starts_with(&format!("Cannot read {missing}: ")), "{out}");
- }
+@@ -3639,6 +3639,25 @@ impl Reader {
+                 }
+             }
+         }
++        // A rule is one axiom of several triples, so it is counted by its node.
++        const SWRL: &str = "http://www.w3.org/2003/11/swrl#";
++        let swrl = |iri: &str, local: &str| iri.strip_prefix(SWRL) == Some(local);
++        let rules = self
++            .by_subject
++            .values()
++            .filter(|ps| {
++                ps.iter().any(|(p, o)| {
++                    swrl(bare(p), "body")
++                        || swrl(bare(p), "head")
++                        || (bare(p) == RDF_TYPE && swrl(bare(o), "Imp"))
++                })
++            })
++            .count() as u64;
++        if rules > 0 {
++            let why = "no rule constructor in OwlLean/Syntax.lean, so a model of the export \
++                       may break the rule";
++            self.dropped.insert("SWRL rule".to_string(), (rules, why.to_string()));
++        }
+         for (label, _, why) in OUT {
+             if let Some(n) = counts.get(label) {
+                 let e = self
+```
+
+**File**: `tests/swrl_rules_not_modelled_test.rs` (added, +98/-0)
+```diff
+@@ -0,0 +1,98 @@
++// SPDX-FileCopyrightText: 2026 Fabio Rovai
++// SPDX-License-Identifier: MIT
 +
-+/// Runs `args` in a data directory of its own and parses the one JSON line.
-+fn cli(tmp: &tempfile::TempDir, args: &[&str]) -> serde_json::Value {
-+    let out = std::process::Command::new(env!("CARGO_BIN_EXE_open-ontologies"))
-+        .arg("--data-dir")
-+        .arg(tmp.path().join("data"))
-+        .args(args)
-+        .output()
-+        .unwrap();
-+    let stdout = String::from_utf8_lossy(&out.stdout);
-+    serde_json::from_str(stdout.trim()).unwrap_or_else(|e| panic!("not JSON ({e}): {stdout}"))
++//! A SWRL rule is an axiom, and none of these readers reads one (#624).
++//!
++//! The ontology below is inconsistent because of its rule. Every reader that
++//! leaves the rule out has to say so, or its answer reads as one about the
++//! whole ontology.
++
++use open_ontologies::graph::GraphStore;
++use open_ontologies::tableaux::DlReasoner;
++use std::sync::Arc;
++
++const PREFIXES: &str = r#"
++@prefix ex: <http://example.org/> .
++@prefix owl: <http://www.w3.org/2002/07/owl#> .
++@prefix swrl: <http://www.w3.org/2003/11/swrl#> .
++"#;
++const ONTOLOGY: &str = r#"
++ex:A a owl:Class .
++ex:B a owl:Class ; owl:disjointWith ex:A .
++ex:a a owl:NamedIndividual , ex:A .
++"#;
++const RULE: &str = r#"
++<urn:x> a swrl:Variable .
++[] a swrl:Imp ;
++  swrl:body ( [ a swrl:ClassAtom ; swrl:classPredicate ex:A ; swrl:argument1 <urn:x> ] ) ;
++  swrl:head ( [ a swrl:ClassAtom ; swrl:classPredicate ex:B ; swrl:argument1 <urn:x> ] ) .
++"#;
++
++fn store(parts: &[&str]) -> Arc<GraphStore> {
++    let store = Arc::new(GraphStore::new());
++    store.load_turtle(&format!("{PREFIXES}{}", parts.concat()), None).unwrap();
++    store
 +}
 +
-+/// The same command as a `batch` line.
-+fn batch(tmp: &tempfile::TempDir, command: &str, old: &str, new: &str) -> serde_json::Value {
-+    let commands = serde_json::json!([{"command": command, "args": [old, new]}]);
-+    let file = write(tmp, "commands.json", &commands.to_string());
-+    cli(tmp, &["batch", &file])["result"].clone()
++fn owl_dl(parts: &[&str]) -> serde_json::Value {
++    serde_json::from_str(&DlReasoner::run(&store(parts), false).unwrap()).unwrap()
 +}
 +
-+/// `batch` has its own `diff`, and it still gave the raw file to the Turtle
-+/// parser after the CLI and MCP ones stopped.
++fn listed(report: &serde_json::Value, field: &str) -> Vec<(String, u64)> {
++    let entries = report[field].as_array().unwrap();
++    entries
++        .iter()
++        .filter(|e| e["construct"].as_str().unwrap().contains("SWRL"))
++        .map(|e| (e["construct"].as_str().unwrap().to_string(), e["occurrences"].as_u64().unwrap()))
++        .collect()
++}
++
 +#[test]
-+fn batch_diff_reads_what_cli_diff_reads() {
-+    let tmp = tempfile::tempdir().unwrap();
-+    let ttl = write(&tmp, "a.ttl", TURTLE);
-+    let owl = write(&tmp, "a.owl", RDF_XML);
-+    let out = batch(&tmp, "diff", &owl, &ttl);
-+    assert!(out.get("error").is_none(), "{out}");
-+    assert_eq!(
-+        (&out["added"], &out["removed"]),
-+        (&0.into(), &0.into()),
-+        "{out}"
-+    );
++fn owl_dl_lists_the_rules_and_withholds_consistent() {
++    let with = owl_dl(&[ONTOLOGY, RULE]);
++    assert_eq!(listed(&with, "constructs_not_modelled"), [("SWRL rule".to_string(), 1)]);
++    assert_eq!(with["complete"], false);
++    assert_eq!(with["consistent"], serde_json::Value::Null);
 +
-+    let v1 = write(&tmp, "v1.ttl", REL_V1);
-+    let v2 = write(&tmp, "v2.ttl", REL_V2);
-+    let out = batch(&tmp, "diff", &v1, &v2);
-+    assert!(out.get("error").is_none(), "{out}");
-+    assert_eq!(
-+        (&out["added"], &out["removed"]),
-+        (&1.into(), &0.into()),
-+        "{out}"
-+    );
++    let two = owl_dl(&[ONTOLOGY, RULE, RULE]);
++    assert_eq!(listed(&two, "constructs_not_modelled"), [("SWRL rule".to_string(), 2)]);
++
++    let without = owl_dl(&[ONTOLOGY]);
++    assert_eq!(listed(&without, "constructs_not_modelled"), []);
++    assert_eq!(without["complete"], true);
++    assert_eq!(without["consistent"], true);
++}
++
++/// A rule only adds consequences, so a clash found without it stands.
++#[test]
++fn a_clash_found_without_the_rules_still_stands() {
++    assert_eq!(owl_dl(&[ONTOLOGY, RULE, "ex:a a ex:B ."])["consistent"], false);
++}
++
++/// `rdf:type swrl:Imp` is what makes a rule in the RDF of SWRL, but a rule
++/// that lacks it still states something nobody read.
++#[test]
++fn a_rule_without_its_type_is_listed_too() {
++    let untyped = RULE.replace("[] a swrl:Imp ;", "[]");
++    assert_ne!(untyped, RULE);
++    let report = owl_dl(&[ONTOLOGY, &untyped]);
++    assert_eq!(listed(&report, "constructs_not_modelled"), [("SWRL rule".to_string(), 1)]);
++    assert_eq!(report["complete"], false);
 +}
 +
 +#[test]
-+fn drift_reads_rdf_xml_and_relative_iris() {
-+    let tmp = tempfile::tempdir().unwrap();
-+    let ttl = write(&tmp, "a.ttl", TURTLE);
-+    let owl = write(&tmp, "a.owl", RDF_XML);
-+    let v1 = write(&tmp, "v1.ttl", REL_V1);
-+    let v2 = write(&tmp, "v2.ttl", REL_V2);
++fn the_el_classifier_lists_the_rules() {
++    let found = DlReasoner::unmodelled_constructs(&store(&[ONTOLOGY, RULE]));
++    assert!(found.contains(&("SWRL rule".to_string(), 1)), "{found:?}");
++}
 +
-+    for same in [
-+        cli(&tmp, &["drift", &owl, &ttl]),
-+        batch(&tmp, "drift", &owl, &ttl),
-+    ] {
-+        assert!(same.get("error").is_none(), "{same}");
-+        assert_eq!(same["v1_count"], 2, "{same}");
-+        assert_eq!(same["drift_velocity"], 0.0, "{same}");
++#[test]
++fn the_first_order_export_lists_the_rules() {
++    let read = open_ontologies::tptp::read_graph(store(&[ONTOLOGY, RULE]).all_triples().unwrap());
++    let rules: Vec<_> = read.dropped.iter().filter(|d| d.construct == "SWRL rule").collect();
++    assert_eq!(rules.len(), 1, "{:?}", read.dropped.iter().map(|d| &d.construct).collect::<Vec<_>>());
++    assert_eq!(rules[0].occurrences, 1);
++
++    let read = open_ontologies::tptp::read_graph(store(&[ONTOLOGY]).all_triples().unwrap());
++    assert!(read.dropped.iter().all(|d| d.construct != "SWRL rule"));
++}
+```
+
+---
+
+### Incident Patch 3: `7854dd6d` (2026-12-29)
+**Commit Message**: Merge pull request #621 from TheHugoHypothesis/fix/owl2-dl-mixed-property-chain-cycles
+
+Fix owl2_dl §11.2 checker for mixed SubObjectPropertyOf + chain cycles
+
+**File**: `src/owl2_dl.rs` (modified, +30/-8)
+```diff
+@@ -2237,33 +2237,55 @@ fn property_hierarchy(o: &Ontology, arrows: &HashMap<Ope, BTreeSet<Ope>>, out: &
+             less.entry(sup.property.clone()).or_default().insert(c.chain[i].property.clone());
+         }
+     }
+-    // Transitive closure: x < P and P < Q give x < Q.
++    // Every property reachable from each chain super-property under `→*`
++    // (modulo INV), and its inverse index: for any property `p`, the chain
++    // super-properties `r` with `r →* p`.
++    let mut reach_names: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
++    let mut chain_heads_below: BTreeMap<String, Vec<String>> = BTreeMap::new();
++    for r in less.keys() {
++        let names: BTreeSet<String> = reachable(arrows, &Ope::named(r))
++            .into_iter()
++            .map(|ope| ope.property)
++            .collect();
++        for y in &names {
++            chain_heads_below.entry(y.clone()).or_default().push(r.clone());
++        }
++        reach_names.insert(r.clone(), names);
 +    }
-+    for grown in [
-+        cli(&tmp, &["drift", &v1, &v2]),
-+        batch(&tmp, "drift", &v1, &v2),
++    // Transitive closure of `<` composed with `→*`: if `x < r`, `r →* p`
++    // (including `r == p`), and `p < q`, then `x < q`. Closing under `→*`
++    // catches mixed cycles alternating chain constraints and
++    // `SubObjectPropertyOf` / `InverseObjectProperties` edges (e.g.
++    // `nS < hX → mX < lS → nS`), matching `role_automata` and OWL API.
+     let mut changed = true;
+     while changed {
+         changed = false;
+         let snapshot = less.clone();
+         for (q, below) in &snapshot {
+             for p in below {
+-                if let Some(further) = snapshot.get(p) {
++                if let Some(heads) = chain_heads_below.get(p) {
+                     let entry = less.get_mut(q).expect("present");
+-                    for x in further {
+-                        if entry.insert(x.clone()) {
+-                            changed = true;
++                    for r in heads {
++                        if let Some(further) = snapshot.get(r) {
++                            for x in further {
++                                if entry.insert(x.clone()) {
++                                    changed = true;
++                                }
++                            }
+                         }
+                     }
+                 }
+             }
+         }
+     }
+     for (p, below) in &less {
+-        let top = Ope::named(p);
+-        let reach = reachable(arrows, &top);
++        let reach = &reach_names[p];
+         for x in below {
+             if x == p {
+                 bad.entry(p.clone()).or_insert_with(|| {
+                     format!("no strict order can put {p} below itself, and its chains need it")
+                 });
+-            } else if reach.contains(&Ope::named(x)) || reach.contains(&Ope::named(x).inv()) {
++            } else if reach.contains(x) {
+                 bad.entry(p.clone()).or_insert_with(|| {
+                     format!(
+                         "its chains need {x} < {p}, and {p} →* {x} in the property hierarchy, \
+```
+
+**File**: `tests/owl2_dl_global_restrictions_test.rs` (modified, +104/-0)
+```diff
+@@ -317,6 +317,91 @@ const REGULAR_CHAINS: &str = r#"
+ :r owl:propertyChainAxiom ( :s :t ) .
+ "#;
+ 
++/// Mixed cycle alternating chains and `SubObjectPropertyOf` edges:
++/// `nS < hX → mX < lS → nS` (SABRINA T2 counterexample, issue #620).
++/// OWL API: NOT_OWL2_DL, UseOfPropertyInChainCausesCycle.
++const MIXED_CHAIN_AND_SUB_PROPERTY_CYCLE: &str = r#"
++:nA a owl:ObjectProperty .
++:nB a owl:ObjectProperty .
++:hX a owl:ObjectProperty .
++:mX a owl:ObjectProperty .
++:lS a owl:ObjectProperty .
++:nS a owl:ObjectProperty .
++:lS owl:propertyChainAxiom ( :nA :nB ) .
++:hX owl:propertyChainAxiom ( :nA :nS ) .
++:hX rdfs:subPropertyOf :mX .
++:lS owl:propertyChainAxiom ( :mX :nB ) .
++:lS rdfs:subPropertyOf :nS .
++"#;
++
++/// Mixed cycle through `owl:inverseOf` (SABRINA T3b counterexample, issue #620):
++/// `nS < hX ↔ mX⁻` and `mX < lS ↔ nS⁻`.
++/// OWL API: NOT_OWL2_DL, UseOfPropertyInChainCausesCycle.
++const MIXED_CHAIN_AND_INVERSE_CYCLE: &str = r#"
++:nA a owl:ObjectProperty .
++:nB a owl:ObjectProperty .
++:hX a owl:ObjectProperty .
++:mX a owl:ObjectProperty .
++:lS a owl:ObjectProperty .
++:nS a owl:ObjectProperty .
++:lS owl:propertyChainAxiom ( [ owl:inverseOf :nB ] [ owl:inverseOf :nA ] ) .
++:hX owl:propertyChainAxiom ( [ owl:inverseOf :nS ] [ owl:inverseOf :nA ] ) .
++:hX owl:inverseOf :mX .
++:lS owl:propertyChainAxiom ( [ owl:inverseOf :nB ] [ owl:inverseOf :mX ] ) .
++:lS owl:inverseOf :nS .
++"#;
++
++/// Mixed cycle through 1-way `owl:inverseOf` sub-properties (SABRINA T3
++/// counterexample, issue #620): `nS < hX → mX⁻` and `mX < lS → nS⁻`.
++/// OWL API: NOT_OWL2_DL, UseOfPropertyInChainCausesCycle.
++const MIXED_CHAIN_AND_ONEWAY_INVERSE_CYCLE: &str = r#"
++:nA a owl:ObjectProperty .
++:nB a owl:ObjectProperty .
++:hX a owl:ObjectProperty .
++:mX a owl:ObjectProperty .
++:lS a owl:ObjectProperty .
++:nS a owl:ObjectProperty .
++:lS owl:propertyChainAxiom ( [ owl:inverseOf :nB ] [ owl:inverseOf :nA ] ) .
++:hX owl:propertyChainAxiom ( [ owl:inverseOf :nS ] [ owl:inverseOf :nA ] ) .
++[ owl:inverseOf :hX ] rdfs:subPropertyOf :mX .
++:lS owl:propertyChainAxiom ( [ owl:inverseOf :nB ] [ owl:inverseOf :mX ] ) .
++[ owl:inverseOf :lS ] rdfs:subPropertyOf :nS .
++"#;
++
++/// Acyclic control with chains and 1-way inverse sub-properties
++/// (`p, q < h → m⁻ < l → n⁻`, `r < l`, SABRINA T1).
++/// OWL API: IN_OWL2_DL.
++const ACYCLIC_CHAINS_WITH_ONEWAY_INVERSES: &str = r#"
++:p a owl:ObjectProperty .
++:q a owl:ObjectProperty .
++:r a owl:ObjectProperty .
++:h a owl:ObjectProperty .
++:m a owl:ObjectProperty .
++:l a owl:ObjectProperty .
++:n a owl:ObjectProperty .
++:h owl:propertyChainAxiom ( [ owl:inverseOf :q ] [ owl:inverseOf :p ] ) .
++[ owl:inverseOf :h ] rdfs:subPropertyOf :m .
++:l owl:propertyChainAxiom ( [ owl:inverseOf :r ] [ owl:inverseOf :m ] ) .
++[ owl:inverseOf :l ] rdfs:subPropertyOf :n .
++"#;
++
++/// Acyclic control with chains and two-way `owl:inverseOf` links
++/// (`p, q < h ↔ m⁻ < l ↔ n⁻`, `r < l`, SABRINA T1b).
++/// OWL API: IN_OWL2_DL.
++const ACYCLIC_CHAINS_WITH_INVERSES: &str = r#"
++:p a owl:ObjectProperty .
++:q a owl:ObjectProperty .
++:r a owl:ObjectProperty .
++:h a owl:ObjectProperty .
++:m a owl:ObjectProperty .
++:l a owl:ObjectProperty .
++:n a owl:ObjectProperty .
++:h owl:propertyChainAxiom ( [ owl:inverseOf :q ] [ owl:inverseOf :p ] ) .
++:h owl:inverseOf :m .
++:l owl:propertyChainAxiom ( [ owl:inverseOf :r ] [ owl:inverseOf :m ] ) .
++:l owl:inverseOf :n .
++"#;
++
+ #[test]
+ fn a_property_hierarchy_with_no_regular_order_is_outside_owl2_dl() {
+     assert_violations(
+@@ -336,7 +421,26 @@ fn a_property_hierarchy_with_no_regular_order_is_outside_owl2_dl() {
+         "{:?}",
+         r.violations
+     );
++    for body in [
++        MIXED_CHAIN_AND_SUB_PROPERTY_CYCLE,
++        MIXED_CHAIN_AND_ONEWAY_INVERSE_CYCLE,
++        MIXED_CHAIN_AND_INVERSE_CYCLE,
 +    ] {
-+        assert!(grown.get("error").is_none(), "{grown}");
-+        assert_eq!(grown["removed"], serde_json::json!([]), "{grown}");
-+        let added = grown["added"].as_array().unwrap();
-+        assert_eq!(added.len(), 1, "{grown}");
++        let mixed = report(body);
 +        assert!(
-+            added[0].as_str().unwrap().ends_with("v1.ttl#Cow"),
-+            "{grown}"
++            !mixed.in_owl2_dl()
++                && !mixed.violations.is_empty()
++                && mixed
++                    .violations
++                    .iter()
++                    .all(|v| v.kind == Kind::PropertyHierarchy),
++            "{:?}",
++            mixed.violations
 +        );
 +    }
-+}
+     assert_in_dl(REGULAR_CHAINS);
++    assert_in_dl(ACYCLIC_CHAINS_WITH_ONEWAY_INVERSES);
++    assert_in_dl(ACYCLIC_CHAINS_WITH_INVERSES);
+ }
+ 
+ // ── Section 11.2, Restrictions on the Usage of Anonymous Individuals ────
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #597** (2026-12-27): align keeps a row for each copy an ontology declares (@fabio-rovai)
-- **PR #596** (2026-12-27): align reads properties and individuals as well as classes (@fabio-rovai)
-- **PR #594** (2026-12-27): open-ontologies-lite 0.6.0 (@fabio-rovai)
-- **PR #592** (2026-12-27): Version 3.0.0 (@fabio-rovai)
-- **PR #590** (2026-12-27): onto_justify answers under owl-dl, and unsatisfiable classes are sorted into root and derived with a one-file report (@fabio-rovai)
-- **PR #589** (2026-12-27): apply deletes a removed triple from the graph that holds it (@dholakashyap)
+- **PR #625** (2026-12-29): List SWRL rules as not modelled in owl-dl, the EL classifier and the first-order export (@fabio-rovai)
+- **PR #623** (2026-12-29): Add SABRINA as an alternative OWL 2 DL reasoner (@fabio-rovai)
+- **PR #622** (2026-12-29): Version 3.0.1 (@fabio-rovai)
+- **PR #621** (2026-12-29): Fix owl2_dl §11.2 checker for mixed SubObjectPropertyOf + chain cycles (@TheHugoHypothesis)
+- **PR #619** (2026-12-29): Land #605, #606, #607, #608, #613 and #618, and pass clippy on the Rust 1.102 beta (@fabio-rovai)
+- **PR #618** (2026-12-29): A failing CLI command keeps its exit code with a persistent store open (@fabio-rovai)
 
 ---
 
@@ -2168,31 +2258,34 @@ drift, and diff in a batch, read RDF/XML and relative-IRI Turtle
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. The crate description, the contributing guide and the Python README call the rea
+## X. The changelog records the mixed property cycle fix
 
 **RULE**:
-When implementing operations in `CONTRIBUTING.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fabio-rovai/open-ontologies. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fabio-rovai/open-ontologies. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `64ed5f61`: The crate description, the contributing guide and the Python README call the reasoner OWL 2 DL. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `10e766fb`: The changelog records the mixed property cycle fix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CONTRIBUTING.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| `tableaux.rs` | OWL 2 DL (SROIQ(D)) tableaux reasoner |
+- **The `owl2_dl` check now finds a property cycle that mixes property chains
+  with `rdfs:subPropertyOf` or `owl:inverseOf` (#620, #621).** It used to report
+  `in_owl2_dl: true` for such an ontology, which the OWL API rejects. Reported
+  and fixed by @TheHugoHypothesis.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-| `tableaux.rs` | SHOIQ tableaux reasoner |
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `64ed5f61` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `10e766fb` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "68ec5dcf",
+    "sourceVersion": "317b6d83",
     "license": "Apache-2.0",
-    "contentHash": "0fb8ef492119499fe98cba0d5f98618bf85772c538ae243a82fe13e8d19f5da7",
-    "lastHarvestedAt": "2026-12-30T08:46:14.927Z",
+    "contentHash": "be77b03d89814b9a5af514a93fd3094076f8222a0e5f80b75d2dbb836ff240cc",
+    "lastHarvestedAt": "2026-12-30T12:08:19.141Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -10665,8 +10665,8 @@
     "sourceUrl": "https://huggingface.co/HuggingFaceBio/Carbon-X",
     "sourceVersion": "hf-huggingfacebio-carbon-x",
     "license": "Open-Source",
-    "contentHash": "600913e2c6fb71ef3dd65e347d66d27aaaef58cc538e7c75fd6048cbfa2c9f83",
-    "lastHarvestedAt": "2026-12-22T07:35:15.028Z",
+    "contentHash": "89b633486908c0420171fb05d399a6fd0b9507bff12adcf6b4c846fe75dc209b",
+    "lastHarvestedAt": "2026-12-30T12:08:01.036Z",
     "learningId": "learn-huggingface-huggingfacebio-carbon-x"
   },
   "hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf": {
@@ -11443,10 +11443,10 @@
     "repository": "fabio-rovai/open-ontologies",
     "platform": "github",
     "sourceUrl": "https://github.com/fabio-rovai/open-ontologies",
-    "sourceVersion": "2a9cc55f",
+    "sourceVersion": "5cef3a55",
     "license": "MIT",
-    "contentHash": "a19227084f353c4c82b3c0baccefb77b4d7bad4f403c3e3b875ec8cb3017f28b",
-    "lastHarvestedAt": "2026-12-29T04:19:57.790Z",
+    "contentHash": "9c543ea1bf772c5e698c0e4256943dd46e4042111e1c680c68ce6931d4e15dae",
+    "lastHarvestedAt": "2026-12-30T12:08:11.580Z",
     "learningId": "learn-github-fabio-rovai-open-ontologies"
   },
   "hf-liquidai-lfm3-vl-2b": {
@@ -15173,10 +15173,10 @@
     "repository": "ZSeven-W/op-studio",
     "platform": "github",
     "sourceUrl": "https://github.com/ZSeven-W/op-studio",
-    "sourceVersion": "a05cbad4",
+    "sourceVersion": "8ce1aee6",
     "license": "MIT",
-    "contentHash": "d01289f8f9f8e13a0018db03b649dc98c72824fb1f3988166886f37fd71335a8",
-    "lastHarvestedAt": "2026-12-20T02:05:20.297Z",
+    "contentHash": "d2ca79bf5705334d7d2b33064fa50dcded4aefa47631a3c9d01555762a6e0be0",
+    "lastHarvestedAt": "2026-12-30T12:08:09.619Z",
     "learningId": "learn-github-zseven-w-op-studio"
   },
   "hf-atomicchat-muse-glimmer-1.5-30b-uncensored-gguf": {

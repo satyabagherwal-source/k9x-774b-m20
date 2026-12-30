@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T11:47:59.380Z",
-  "total_records": 5045,
+  "last_updated": "2026-12-30T12:08:28.410Z",
+  "total_records": 5046,
   "domains": {
     "A": {
       "total": 64,
@@ -4577,7 +4577,7 @@
       ]
     },
     "K": {
-      "total": 431,
+      "total": 432,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -5009,7 +5009,8 @@
         "DOM-K-C1ACE1B4",
         "domain_intelligence-quality-verification-intelligence-wukongim-wukongim-core-invariants",
         "DOM-K-5C002975",
-        "domain_intelligence-quality-verification-intelligence-wukongim-wukongim-learnings-core-invariants"
+        "domain_intelligence-quality-verification-intelligence-wukongim-wukongim-learnings-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-learnings-core-invariants"
       ]
     },
     "L": {
@@ -18808,8 +18809,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "4810d460bf7ca7931e957fe48b8ccc74cac3b2de7677a00ad9487dcdc726b9f1",
-      "created_at": "2026-12-30T08:46:16.600Z"
+      "content_hash": "ad3972244a80ae759978d4830d6e7b1ee9b1a92e8ec5e774ca3e37497caee8b7",
+      "created_at": "2026-12-30T12:08:19.901Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -25389,8 +25390,8 @@
       "title": "Architecture Intelligence: fabio-rovai/open-ontologies Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-fabio-rovai-open-ontologies-architecture-intelligence-fabio-rovai-open-ontologie.md",
       "repository": "fabio-rovai/open-ontologies",
-      "content_hash": "f2e180fa41afc7ac18e81be7b6d7ef82bf121aa2e39d2327dd2357abe05af1c1",
-      "created_at": "2026-12-27T20:02:44.933Z"
+      "content_hash": "3efa6274f9256ef47c2a13316e512c697927b543aee93a0addb95c027a629e1d",
+      "created_at": "2026-12-30T12:08:12.324Z"
     },
     "DOM-D-5FCF2E96": {
       "record_id": "DOM-D-5FCF2E96",
@@ -25449,8 +25450,8 @@
       "title": "Architecture Intelligence: fabio-rovai-open-ontologies-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-fabio-rovai-open-ontologies-learnings-architecture-intelligence-fabio-rovai-open.md",
       "repository": "fabio-rovai-open-ontologies-learnings",
-      "content_hash": "fac92b83af0003c3b36b21100564123e252d273a23eef46f6a719d1ff60ab476",
-      "created_at": "2026-12-27T20:03:39.597Z"
+      "content_hash": "47937ba2c1644bb48d9c5281f4221a919ae00663a61a70016c1cd04d53b207b2",
+      "created_at": "2026-12-30T12:08:28.410Z"
     },
     "domain_intelligence-research-knowledge-intelligence-cactus-compute-mirage-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-cactus-compute-mirage-core-invariants",
@@ -31400,8 +31401,8 @@
       "title": "Research & Knowledge Intelligence: HuggingFaceBio/Carbon-X Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-huggingfacebio-carbon-x-research-knowledge-intelligence-huggingfacebio-carbon.md",
       "repository": "HuggingFaceBio/Carbon-X",
-      "content_hash": "ae063dc0077b3e0135469bbe85c849c70bcf9dcad3ac34f17b23d1b054177378",
-      "created_at": "2026-12-22T07:35:15.512Z"
+      "content_hash": "cfe28864b3b088d9df201cba238af4978ed14808134c9acfa4bc9493147ad64a",
+      "created_at": "2026-12-30T12:08:01.466Z"
     },
     "domain_intelligence-technical-construction-intelligence-flux-iac-tofu-controller-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-flux-iac-tofu-controller-core-invariants",
@@ -31427,8 +31428,8 @@
       "title": "Research & Knowledge Intelligence: hf-huggingfacebio-carbon-x-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-huggingfacebio-carbon-x-learnings-research-knowledge-intelligence-hf-huggingf.md",
       "repository": "hf-huggingfacebio-carbon-x-learnings",
-      "content_hash": "3affa0ffc39efd8b177fc3e67331f9f1fb3667a2f219cd03a7f04844d557a423",
-      "created_at": "2026-12-22T07:36:04.904Z"
+      "content_hash": "3c58c75e3bbb47858dd39e5480505c4b65564ebcfa4724842cd115a04d00df43",
+      "created_at": "2026-12-30T12:08:24.241Z"
     },
     "domain_intelligence-technical-construction-intelligence-flux-iac-tofu-controller-learnings-core-inva": {
       "record_id": "domain_intelligence-technical-construction-intelligence-flux-iac-tofu-controller-learnings-core-inva",
@@ -86130,10 +86131,10 @@
       "record_id": "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-core-invariants",
       "domain_letter": "K",
       "title": "Quality & Verification Intelligence: ZSeven-W/op-studio Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-quality-verification-intelligence-zseven-w-op-studio-core-in.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-op-studio-quality-verification-intelligence-zseven-w-op-studio-core-inv.md",
       "repository": "ZSeven-W/op-studio",
-      "content_hash": "69506615d184f88ea65ec5a3c2c322b715f0f30794e6eef776de07bfc2138f0e",
-      "created_at": "2026-12-27T04:37:40.557Z"
+      "content_hash": "d46cfe114de503c2d9e16210b79f9d285b4517b0970880283319639a8ce17c9c",
+      "created_at": "2026-12-30T12:08:10.532Z"
     },
     "domain_intelligence-quality-verification-intelligence-zseven-w-openpencil-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-zseven-w-openpencil-learnings-core-invariants",
@@ -92080,6 +92081,15 @@
       "repository": "Mahmud0808/TeleDrive",
       "content_hash": "29b1af9009693d2d6509ad87fb3beb8776396dd37aa5b3f4763d29931d4dcc36",
       "created_at": "2026-12-30T11:47:41.185Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-learnings-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-learnings-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: zseven-w-op-studio-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-op-studio-learnings-quality-verification-intelligence-zseven-w-op-studi.md",
+      "repository": "zseven-w-op-studio-learnings",
+      "content_hash": "5bb2c9ec34f3c9a5fa74ac8460fcadc5e1798fb79a5d94fd7a039651359c468a",
+      "created_at": "2026-12-30T12:08:26.089Z"
     }
   }
 }

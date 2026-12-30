@@ -22828,3 +22828,7 @@
 | `CYCLE-20261230-M2N0` | `2026-12-30T11:47:40.380Z` | `Mahmud0808/TeleDrive` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16615` | Yes (`9ba66eda...`) |
 | `CYCLE-20261230-M55H` | `2026-12-30T11:47:43.637Z` | `prometheus/prometheus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16616` | Yes (`af709991...`) |
 | `CYCLE-20261230-M8CZ` | `2026-12-30T11:47:47.795Z` | `apple/foundationdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16617` | Yes (`8df21bf9...`) |
+| `CYCLE-20261230-C8HZ` | `2026-12-30T12:08:01.031Z` | `HuggingFaceBio/Carbon-X` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-huggingfacebio-carbon-x-learnings.md` | Yes (`89b63348...`) |
+| `CYCLE-20261230-CF4F` | `2026-12-30T12:08:09.615Z` | `ZSeven-W/op-studio` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16618` | Yes (`d2ca79bf...`) |
+| `CYCLE-20261230-CGMW` | `2026-12-30T12:08:11.576Z` | `fabio-rovai/open-ontologies` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16619` | Yes (`9c543ea1...`) |
+| `CYCLE-20261230-CMGW` | `2026-12-30T12:08:19.136Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16620` | Yes (`be77b03d...`) |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-30T11:47:47.811Z",
+  "last_updated": "2026-12-30T12:08:19.150Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "0fb8ef492119499fe98cba0d5f98618bf85772c538ae243a82fe13e8d19f5da7",
-      "verified_at": "2026-12-30T08:46:14.936Z",
+      "content_hash": "be77b03d89814b9a5af514a93fd3094076f8222a0e5f80b75d2dbb836ff240cc",
+      "verified_at": "2026-12-30T12:08:19.149Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T08:46:14.936Z"
+      "last_updated": "2026-12-30T12:08:19.149Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -16026,14 +16026,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-huggingfacebio-carbon-x",
-      "content_hash": "600913e2c6fb71ef3dd65e347d66d27aaaef58cc538e7c75fd6048cbfa2c9f83",
-      "verified_at": "2026-12-22T07:35:15.039Z",
+      "content_hash": "89b633486908c0420171fb05d399a6fd0b9507bff12adcf6b4c846fe75dc209b",
+      "verified_at": "2026-12-30T12:08:01.100Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T07:35:15.039Z"
+      "last_updated": "2026-12-30T12:08:01.100Z"
     },
     "orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF": {
       "repository": "orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF",
@@ -17211,14 +17211,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-fabio-rovai-open-ontologies",
-      "content_hash": "a19227084f353c4c82b3c0baccefb77b4d7bad4f403c3e3b875ec8cb3017f28b",
-      "verified_at": "2026-12-29T04:19:57.803Z",
+      "content_hash": "9c543ea1bf772c5e698c0e4256943dd46e4042111e1c680c68ce6931d4e15dae",
+      "verified_at": "2026-12-30T12:08:11.589Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T04:19:57.803Z"
+      "last_updated": "2026-12-30T12:08:11.589Z"
     },
     "LiquidAI/LFM3-VL-2B": {
       "repository": "LiquidAI/LFM3-VL-2B",
@@ -22971,14 +22971,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zseven-w-op-studio",
-      "content_hash": "47278faaf38ed559c46a3a506e3d740a8769ccf90b6c18925e6a0bc34ece7fbd",
-      "verified_at": "2026-12-27T04:37:39.836Z",
+      "content_hash": "d2ca79bf5705334d7d2b33064fa50dcded4aefa47631a3c9d01555762a6e0be0",
+      "verified_at": "2026-12-30T12:08:09.628Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T04:37:39.836Z"
+      "last_updated": "2026-12-30T12:08:09.628Z"
     },
     "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF": {
       "repository": "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",

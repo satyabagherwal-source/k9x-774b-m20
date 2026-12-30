@@ -4,22 +4,22 @@
 {
   "source_repository": "ZSeven-W/op-studio",
   "source_url": "https://github.com/ZSeven-W/op-studio",
-  "source_version": "a05cbad4",
+  "source_version": "8ce1aee6",
   "license": "MIT",
-  "timestamp": "2026-12-20T02:05:20.674Z",
+  "timestamp": "2026-12-30T12:08:10.070Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zseven-w-op-studio",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ZSeven-W/op-studio](https://github.com/ZSeven-W/op-studio) (Revision: `a05cbad4`).  
-> **License**: MIT | **Timestamp**: `2026-12-20T02:05:20.674Z`  
+> **Provenance**: Harvested from [ZSeven-W/op-studio](https://github.com/ZSeven-W/op-studio) (Revision: `8ce1aee6`).  
+> **License**: MIT | **Timestamp**: `2026-12-30T12:08:10.070Z`  
 > **Learning ID**: `learn-github-zseven-w-op-studio`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `ZSeven-W/op-studio` (Commit: `a05cbad4`)
+- **Target Repository**: `ZSeven-W/op-studio` (Commit: `8ce1aee6`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,17 +28,17 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zseven-w-op-studio-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ZSeven-W/op-studio](https://github.com/ZSeven-W/op-studio))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T02:05:18.499Z  
+> **Harvest Timestamp**: 2026-12-30T12:08:07.952Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `ZSeven-W/op-studio`
-- **Description**: The world's first open-source AI-native vector design tool and the first to feature concurrent Agent Teams. Design-as-Code. Turn prompts into UI directly on the live canvas. A modern alternative to Pencil.
+- **Description**: OP Studio (formerly OpenPencil) is an open-source AI-native editor for vector design, prototypes and editable 3D scenes. Built with Rust and Jian, with a built-in MCP server and GLB export.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7672 stars
+- **Stars / Engagement**: 8164 stars
 
 ---
 
@@ -581,6 +581,799 @@ pub(super) fn recently(previous: Option<Instant>, now: Instant, interval_seconds
 
 ```
 
+### Core Architecture Module: `crates/op-board-renderer/src/audit.rs`
+```
+//! The limits a document must respect before it is painted.
+
+use base64::Engine as _;
+use jian_ops_schema::PenDocument;
+use serde::Serialize;
+use serde_json::Value;
+
+use crate::RenderError;
+
+pub const MAX_DOCUMENT_BYTES: usize = 32 * 1024 * 1024;
+pub const MAX_NODES: usize = 20_000;
+pub const MAX_IMAGE_MEGAPIXELS: f64 = 16.0;
+
+#[derive(Debug, Default, PartialEq, Serialize)]
+pub struct Audit {
+    pub node_count: usize,
+    pub max_image_megapixels: f64,
+}
+
+/// Counts nodes and checks every image source in `document`.
+pub fn audit(document: &PenDocument) -> Result<Audit, RenderError> {
+    let value = serde_json::to_value(document)
+        .map_err(|error| RenderError::InvalidDocument(error.to_string()))?;
+    let mut audit = Audit::default();
+    // An explicit stack: nesting is chosen by whoever wrote the document.
+    let mut pending = vec![&value];
+    while let Some(value) = pending.pop() {
+        match value {
+            Value::Array(items) => pending.extend(items),
+            Value::Object(members) => {
+                let kind = members.get("type").and_then(Value::as_str);
+                if kind.is_some() && members.get("id").is_some_and(Value::is_string) {
+                    audit.node_count += 1;
+                    if audit.node_count > MAX_NODES {
+                        return Err(RenderError::TooManyNodes);
+                    }
+                }
+                if matches!(kind, Some("image" | "video")) {
+                    for key in ["src", "url", "poster"] {
+                        if let Some(source) = members.get(key).and_then(Value::as_str) {
+                            let megapixels = check_source(source)?;
+                            audit.max_image_megapixels = audit.max_image_megapixels.max(megapixels);
+                        }
+                    }
+                }
+                pending.extend(members.values());
+            }
+            _ => {}
+        }
+    }
+    Ok(audit)
+}
+
+/// Accepts an embedded or empty source and returns its megapixels.
+fn check_source(source: &str) -> Result<f64, RenderError> {
+    let source = source.trim();
+    if source.is_empty() {
+        return Ok(0.0);
+    }
+    let lower: String = source.chars().take(16).collect::<String>().to_lowercase();
+    if lower.starts_with("data:") {
+        return embedded_megapixels(source);
+    }
+    if lower.starts_with("//") || lower.contains("://") && !lower.starts_with("file:") {
+        return Err(RenderError::ExternalUrl);
+    }
+    Err(RenderError::LocalPath)
+}
+
+fn embedded_megapixels(source: &str) -> Result<f64, RenderError> {
+    let Some((header, body)) = source.split_once(',') else {
+        return Ok(0.0);
+    };
+    // Vector images have no pixels of their own.
+    if !header.to_lowercase().ends_with(";base64") {
+        return Ok(0.0);
+    }
+    let bytes = base64::engine::general_purpose::STANDARD
+        .decode(body.trim())
+        .map_err(|_| RenderError::InvalidDocument("an embedded image is damaged".into()))?;
+    let megapixels = op_util::encoded_image_dimensions(&bytes).map_or(0.0, |(width, height)| {
+        f64::from(width) * f64::from(height) / 1e6
+    });
+    if megapixels > MAX_IMAGE_MEGAPIXELS {
+        return Err(RenderError::ImageTooLarge);
+    }
+    Ok(megapixels)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn document(children: &str) -> PenDocument {
+        op_pen_loader::load_canonical(&format!(r#"{{"version":"1.0.0","children":[{children}]}}"#))
+            .expect("fixture parses")
+            .value
+    }
+
+    fn image(source: &str) -> PenDocument {
+        document(&format!(
+            r#"{{"type":"image","id":"i1","src":"{source}","width":10,"height":10}}"#
+        ))
+    }
+
+    #[test]
+    fn external_and_local_images_are_refused() {
+        for source in ["https://example.test/a.png", "//example.test/a.png"] {
+            assert!(matches!(
+                audit(&image(source)),
+                Err(RenderError::ExternalUrl)
+            ));
+        }
+        for source in ["/etc/passwd", "file:///etc/passwd", "../a.png", "a.png"] {
+            assert!(matches!(audit(&image(source)), Err(RenderError::LocalPath)));
+        }
+    }
+
+    #[test]
+    fn a_fill_image_is_checked_like_an_image_node() {
+        let fill = document(
+            r#"{"type":"frame","id":"f1","width":10,"height":10,
+                "fill":[{"type":"image","url":"https://example.test/a.png"}]}"#,
+        );
+        assert!(matches!(audit(&fill), Err(RenderError::ExternalUrl)));
+    }
+
+    #[test]
+    fn oversized_images_are_refused_by_their_header() {
+        let mut png = b"\x89PNG\r\n\x1a\n\0\0\0\rIHDR".to_vec();
+        png.extend(8000u32.to_be_bytes());
+        png.extend(8000u32.to_be_bytes());
+        png.extend([8, 6, 0, 0, 0, 0, 0, 0, 0]);
+        let encoded = base64::engine::general_purpose::STANDARD.encode(png);
+        assert!(matches!(
+            audit(&image(&format!("data:image/png;base64,{encoded}"))),
+            Err(RenderError::ImageTooLarge)
+        ));
+    }
+
+    #[test]
+    fn nodes_are_counted_at_every_depth() {
+        let nested = document(
+            r#"{"type":"frame","id":"f1","width":10,"height":10,"children":[
+                {"type":"rectangle","id":"r1","width":1,"height":1},
+                {"type":"rectangle","id":"r2","width":1,"height":1}]}"#,
+        );
+        assert_eq!(audit(&nested).expect("within limits").node_count, 3);
+        let many: Vec<String> = (0..=MAX_NODES)
+            .map(|index| format!(r#"{{"type":"rectangle","id":"r{index}","width":1,"height":1}}"#))
+            .collect();
+        assert!(matches!(
+            audit(&document(&many.join(","))),
+            Err(RenderError::TooManyNodes)
+        ));
+    }
+}
+
+```
+
+### Core Architecture Module: `crates/op-board-renderer/src/fonts.rs`
+```
+//! Which font families a document asks for and which ones are missing here.
+
+use std::collections::{BTreeMap, BTreeSet};
+use std::path::Path;
+
+use jian_text::{concrete_family_candidates, FontSystem};
+use op_editor_ui::layout_scene::{NodeKind, SceneNode};
+use serde::Serialize;
+
+const FALLBACK_FAMILY: &str = "Inter";
+const DEFAULT_WEIGHT: u16 = 400;
+
+#[derive(Debug, Default, Serialize)]
+pub struct FontReport {
+    pub used_families: Vec<String>,
+    pub substitutions: Vec<FontSubstitution>,
+}
+
+/// Loads every font file of `directory` in name order, so a server without the
+/// editor's fonts still lays text out the way the editor does.
+pub fn load_directory(directory: &Path) -> std::io::Result<()> {
+    let mut files: Vec<_> = std::fs::read_dir(directory)?
+        .collect::<Result<Vec<_>, _>>()?
+        .into_iter()
+        .map(|entry| entry.path())
+        .filter(|path| {
+            path.extension()
+                .is_some_and(|extension| extension == "ttf" || extension == "otf")
+        })
+        .collect();
+    files.sort();
+    let fonts = files.iter().map(std::fs::read).collect::<Result<_, _>>()?;
+    op_pen_loader::register_bundled_fonts(fonts);
+    Ok(())
+}
+
+/// A family this machine does not have. The author has to look at the preview
+/// because another face changes widths and line breaks.
+#[derive(Debug, PartialEq, Serialize)]
+pub struct FontSubstitution {
+    pub requested_family: String,
+    pub requested_weight: u16,
+    pub fallback_family: String,
+    pub affected_node_count: usize,
+}
+
+pub fn report<'a>(roots: impl Iterator<Item = &'a SceneNode>) -> FontReport {
+    let mut system = FontSystem::new();
+    let mut used = BTreeSet::new();
+    let mut missing: BTreeMap<(String, u16), (String, usize)> = BTreeMap::new();
+    let mut pending: Vec<&SceneNode> = roots.collect();
+    while let Some(node) = pending.pop() {
+        pending.extend(node.children.iter().filter(|child| !child.hidden));
+        // Icons name their glyph set where text names its font.
+        if node.kind != NodeKind::Text || node.text.as_deref().is_none_or(str::is_empty) {
+            continue;
+        }
+        let candidates = concrete_family_candidates(Some(&node.font_family));
+        let Some(requested) = candidates.first() else {
+            continue;
+        };
+        let available = candidates.iter().find(|family| system.has_family(family));
+        used.insert(available.unwrap_or(requested).clone());
+        if available == Some(requested) {
+            continue;
+        }
+        let weight = match node.font_weight {
+            0 => DEFAULT_WEIGHT,
+            weight => weight.clamp(100, 900),
+        };
+        let fallback = available.map_or(FALLBACK_FAMILY, String::as_str);
+        missing
+            .entry((requested.clone(), weight))
+            .or_insert_with(|| (fallback.to_owned(), 0))
+            .1 += 1;
+    }
+    FontReport {
+        used_families: used.into_iter().filter(|name| fits(name)).collect(),
+        substitutions: missing
+            .into_iter()
+            .filter(|((family, _), _)| fits(family))
+            .map(|((family, weight), (fallback, count))| FontSubstitution {
+                requested_family: family,
+                requested_weight: weight,
+                fallback_family: fallback,
+                affected_node_count: count,
+            })
+            .collect(),
+    }
+}
+
+/// The contract allows names of 1 to 128 characters.
+fn fits(name: &str) -> bool {
+    (1..=128).contains(&name.chars().count())
+}
+
+```
+
+### Core Architecture Module: `crates/op-board-renderer/src/lib.rs`
+```
+//! Renders the boards of one `.op` document to JPEG files.
+//!
+//! The document comes from a stranger, so it is checked against hard limits
+//! before anything is painted, and it may only use the images it embeds.
+
+mod audit;
+mod fonts;
+mod pixels;
+
+use std::collections::BTreeSet;
+use std::path::Path;
+
+use op_editor_core::preview_slideshow::active_page_boards;
+use op_editor_core::{EditorState, PenNodeExt};
+use op_editor_ui::layout_scene::{SceneNode, ScenePage};
+use op_editor_ui::Rect;
+use op_render_export::{
+    encode_rgba8, page_bounds, with_default_wgpu_rasterizer, ExportError, RasterFormat, Rgba8Frame,
+};
+use serde::Serialize;
+
+pub use audit::{Audit, MAX_DOCUMENT_BYTES, MAX_IMAGE_MEGAPIXELS, MAX_NODES};
+pub use fonts::{load_directory as load_fonts, FontReport, FontSubstitution};
+
+/// Most boards one document may publish.
+pub const MAX_BOARDS: usize = 40;
+/// Width a rendered board aims for, in pixels.
+const IMAGE_WIDTH: f32 = 1920.0;
+/// Small boards, such as phone screens, are enlarged at most this much.
+const MAX_SCALE: f32 = 2.0;
+/// The manifest allows no image with a longer side.
+const MAX_IMAGE_SIDE: u32 = 16_384;
+const TILE_HEIGHT: u32 = 4096;
+const THUMB_WIDTH: u32 = 640;
+const OG_SIZE: (u32, u32) = (1200, 630);
+
+/// Why a document produced no preview. The names are the failure codes of the
+/// community's render contract.
+#[derive(Debug, thiserror::Error)]
+pub enum RenderError {
+    #[error("the document is larger than {MAX_DOCUMENT_BYTES} bytes")]
+    FileTooLarge,
+    #[error("the document cannot be read: {0}")]
+    InvalidDocument(String),
+    #[error("the document refers to a local file")]
+    LocalPath,
+    #[error("the document refers to an external image")]
+    ExternalUrl,
+    #[error("the document has more than {MAX_NODES} nodes")]
+    TooManyNodes,
+    #[error("the document has more than {MAX_BOARDS} boards")]
+    TooManyBoards,
+    #[error("an image has more than {MAX_IMAGE_MEGAPIXELS} megapixels")]
+    ImageTooLarge,
+    #[error("rendering failed: {0}")]
+    Engine(String),
+}
+
+impl RenderError {
+    pub fn code(&self) -> &'static str {
+        match self {
+            Self::FileTooLarge => "FILE_TOO_LARGE",
+            Self::InvalidDocument(_) => "INVALID_OP_SCHEMA",
+            Self::LocalPath => "FORBIDDEN_LOCAL_PATH",
+            Self::ExternalUrl => "FORBIDDEN_EXTERNAL_URL",
+            Self::TooManyNodes => "LIMIT_NODES_EXCEEDED",
+            Self::TooManyBoards => "LIMIT_BOARDS_EXCEEDED",
+            Self::ImageTooLarge => "LIMIT_IMAGE_MP_EXCEEDED",
+            Self::Engine(_) => "RENDER_ENGINE_ERROR",
+        }
+    }
+}
+
+impl From<ExportError> for RenderError {
+    fn from(error: ExportError) -> Self {
+        Self::Engine(error.to_string())
+    }
+}
+
+/// One written image, named relative to the output directory.
+#[derive(Debug, Serialize)]
+pub struct Image {
+    pub file: String,
+    pub width: u32,
+    pub height: u32,
+}
+
+#[derive(Debug, Serialize)]
+pub struct Board {
+    pub id: String,
+    pub name: String,
+    pub width: f32,
+    pub height: f32,
+    pub background: String,
+    pub image: Image,
+    pub thumb: Image,
+}
+
+/// Everything the worker needs to describe the result.
+#[derive(Debug, Serialize)]
+pub struct Report {
+    pub engine_version: &'static str,
+    pub audit: Audit,
+    pub boards: Vec<Board>,
+    pub cover: String,
+    pub og_image: Image,
+    pub fonts: FontReport,
+}
+
+/// A board that is about to be painted.
+struct Target {
+    id: String,
+    name: String,
+    bounds: Rect,
+    background: [u8; 3],
+    nodes: Vec<SceneNode>,
+}
+
+/// Renders every board of `source` into `output`. `cover` names the board the
+/// author chose for the social image; an unknown one falls back to the first.
+pub fn render_document(
+    source: &str,
+    cover: Option<&str>,
+    output: &Path,
+) -> Result<Report, RenderError> {
+    if source.len() > MAX_DOCUMENT_BYTES {
+        return Err(RenderError::FileTooLarge);
+    }
+    let document = op_pen_loader::load_canonical(source)
+        .map_err(|error| RenderError::InvalidDocument(error.to_string()))?
+        .value;
+    let audit = audit::audit(&document)?;
+    let targets = collect_targets(EditorState::from_document(document))?;
+    let fonts = fonts::report(targets.iter().flat_map(|target| &target.nodes));
+    let cover = targets
+        .iter()
+        .position(|target| Some(target.id.as_str()) == cover)
+        .unwrap_or(0);
+
+    let mut boards = Vec::with_capacity(targets.len());
+    let mut og_image = None;
+    for (index, target) in targets.iter().enumerate() {
+        let frame = paint(target)?;
+        if index == cover {
+            let social = pixels::contain(&frame, OG_SIZE, target.background);
+            og_image = Some(write(output, "og.jpg".into(), &social)?);
+        }
+        let thumb = pixels::thumbnail(&frame, THUMB_WIDTH);
+        boards.push(Board {
+            id: target.id.clone(),
+            name: target.name.chars().take(200).collect(),
+            width: target.bounds.size.x,
+            height: target.bounds.size.y,
+            background: hex(target.background),
+            image: write(output, format!("board-{index}.jpg"), &frame)?,
+            thumb: write(output, format!("thumb-{index}.jpg"), &thumb)?,
+        });
+    }
+    Ok(Report {
+        engine_version: env!("CARGO_PKG_VERSION"),
+        audit,
+        cover: targets[cover].id.clone(),
+        og_image: og_image.ok_or_else(|| RenderError::Engine("no cover".into()))?,
+        boards,
+        fonts,
+    })
+}
+
+/// The top-level frames of every page, in document order. A page without any
+/// frame counts as one board.
+fn collect_targets(mut state: EditorState) -> Result<Vec<Target>, RenderError> {
+    let mut targets = Vec::new();
+    for page_index in 0..state.doc.pages.as_ref().map_or(1, Vec::len) {
+        state.ui.active_page_index = page_index;
+        let frames = active_page_boards(&state);
+        let scene = op_pen_loader::editor_state_to_active_page_export_layout_scene(&state);
+        let Some(page) = scene.active_page() else {
+            continue;
+        };
+        let before = targets.len();
+        targets.extend(
+            frames
+                .iter()
+                .filter_map(|id| page.find(id))
+                .filter(|node| !node.hidden)
+                .filter_map(|node| frame_target(node, authored_name(&state, &node.id))),
+        );
+        if targets.len() == before {
+            targets.extend(page_target(page));
+        }
+        // Later work refers to boards by id, so an id may stand for one only.
+        let mut seen = BTreeSet::new();
+        targets.retain(|target| {
+            (1..=128).contains(&target.id.chars().count()) && seen.insert(target.id.clone())
+        });
+        if targets.len() > MAX_BOARDS {
+            return Err(RenderError::TooManyBoards);
+        }
+    }
+    if targets.is_empty() {
+        return Err(RenderError::InvalidDocument(
+            "it has no visible content".into(),
+        ));
+    }
+    Ok(targets)
+}
+
+fn paintable(bounds: Rect) -> bool {
+    [
+        bounds.origin.x,
+        bounds.origin.y,
+        bounds.size.x,
+        bounds.size.y,
+    ]
+    .iter()
+    .all(|value| value.is_finite())
+        && bounds.size.x >= 1.0
+        && bounds.size.y >= 1.0
+}
+
+fn authored_name(state: &EditorState, id: &str) -> String {
+    state
+        .active_children()
+        .iter()
+        .find(|node| node.id_str() == id)
+        .and_then(|node| node.base().name.clone())
+        .unwrap_or_default()
+}
+
+fn frame_target(node: &SceneNode, name: String) -> Option<Target> {
+    paintable(node.bounds).then(|| Target {
+        id: node.id.clone(),
+        name,
+        bounds: node.bounds,
+        background: background(node),
+        nodes: vec![node.clone()],
+    })
+}
+
+fn page_target(page: &ScenePage) -> Option<Target> {
+    let bounds = page_bounds(page).filter(|bounds| paintable(*bounds))?;
+    Some(Target {
+        id: page.id.clone(),
+        name: page.name.clone(),
+        bounds,
+        background: [255; 3],
+        nodes: page.children.clone(),
+    })
+}
+
+/// The board's own colour, or white when a visitor would see through it.
+fn background(node: &SceneNode) -> [u8; 3] {
+    match node.fill {
+        Some(fill) if fill.a >= 0.999 => {
+            [fill.r, fill.g, fill.b].map(|part| (part.clamp(0.0, 1.0) * 255.0).round() as u8)
+        }
+        _ => [255; 3],
+    }
+}
+
+fn hex([red, green, blue]: [u8; 3]) -> String {
+    format!("#{red:02x}{green:02x}{blue:02x}")
+}
+
+/// The scale one board is painted at.
+fn scale_for(bounds: Rect) -> f32 {
+    (IMAGE_WIDTH / bounds.size.x)
+        .min(MAX_IMAGE_SIDE as f32 / bounds.size.y)
+        .min(MAX_SCALE)
+}
+
+/// Paints a board in horizontal tiles, because a long page can be taller than
+/// the largest texture a GPU offers.
+fn paint(target: &Target) -> Result<Rgba8Frame, RenderError> {
+    let bounds = target.bounds;
+    let scale = scale_for(bounds);
+    let pixels_of = |length: f32| ((length * scale).round() as u32).clamp(1, MAX_IMAGE_SIDE);
+    let (width, height) = (pixels_of(bounds.size.x), pixels_of(bounds.size.y));
+    let mut pixels = Vec::with_capacity(width as usize * height as usize * 4);
+    let mut top = 0;
+    while top < height {
+        let rows = (height - top).min(TILE_HEIGHT);
+        let mut tile = bounds;
+        tile.origin.y += top as f32 / scale;
+        tile.size.x = width as f32 / scale;
+        tile.size.y = rows as f32 / scale;
+        // JPEG has no alpha, so transparent boards are painted on white.
+        let frame = with_default_wgpu_rasterizer(|rasterizer| {
+            rasterizer.render_nodes_rgba8_with_margin(&target.nodes, tile, scale, 0.0, false)
+        })?;
+        if (frame.width, frame.height) != (width, rows) {
+            return Err(RenderError::Engine("a tile has the wrong size".into()));
+        }
+        pixels.extend(frame.pixels);
+        top += rows;
+    }
+    Ok(Rgba8Frame {
+        width,
+        height,
+        pixels,
+    })
+}
+
+fn write(output: &Path, file: String, frame: &Rgba8Frame) -> Res
+```
+
+### Core Architecture Module: `crates/op-board-renderer/src/main.rs`
+```
+//! `op-board-renderer --input FILE --output-dir DIR [--cover BOARD_ID]`
+//!
+//! Prints one JSON document: the report, or `failure_code` and `detail` with
+//! exit status 3 when the document itself is at fault or cannot be painted.
+//! Fonts come from the system and from a `fonts` directory beside the program.
+
+use std::path::PathBuf;
+use std::process::ExitCode;
+
+use op_board_renderer::{load_fonts, render_document, RenderError, Report, MAX_DOCUMENT_BYTES};
+
+const USAGE: &str = "usage: op-board-renderer --input FILE --output-dir DIR [--cover BOARD_ID]";
+
+#[derive(Debug, Default)]
+struct Arguments {
+    input: PathBuf,
+    output: PathBuf,
+    cover: Option<String>,
+}
+
+fn parse(mut arguments: impl Iterator<Item = String>) -> Option<Arguments> {
+    let mut parsed = Arguments::default();
+    while let Some(name) = arguments.next() {
+        let value = arguments.next()?;
+        match name.as_str() {
+            "--input" => parsed.input = value.into(),
+            "--output-dir" => parsed.output = value.into(),
+            "--cover" => parsed.cover = Some(value),
+            _ => return None,
+        }
+    }
+    (!parsed.input.as_os_str().is_empty() && !parsed.output.as_os_str().is_empty())
+        .then_some(parsed)
+}
+
+fn load_bundled_fonts() -> std::io::Result<()> {
+    let Some(directory) = std::env::current_exe()?
+        .parent()
+        .map(|parent| parent.join("fonts"))
+        .filter(|directory| directory.is_dir())
+    else {
+        return Ok(());
+    };
+    load_fonts(&directory)
+}
+
+fn run(arguments: &Arguments) -> Result<Report, RenderError> {
+    let unreadable = |error: std::io::Error| RenderError::InvalidDocument(error.to_string());
+    let size = std::fs::metadata(&arguments.input)
+        .map_err(unreadable)?
+        .len();
+    if size > MAX_DOCUMENT_BYTES as u64 {
+        return Err(RenderError::FileTooLarge);
+    }
+    let source = std::fs::read_to_string(&arguments.input).map_err(unreadable)?;
+    render_document(&source, arguments.cover.as_deref(), &arguments.output)
+}
+
+fn main() -> ExitCode {
+    let Some(arguments) = parse(std::env::args().skip(1)) else {
+        eprintln!("{USAGE}");
+        return ExitCode::from(2);
+    };
+    op_pen_loader::use_jian_text_measure_backend();
+    if let Err(error) = load_bundled_fonts() {
+        eprintln!("op-board-renderer: cannot load the bundled fonts: {error}");
+        return ExitCode::FAILURE;
+    }
+    match run(&arguments) {
+        Ok(report) => {
+            println!(
+                "{}",
+                serde_json::to_string(&report).expect("the report has only string keys")
+            );
+            ExitCode::SUCCESS
+        }
+        Err(error) => {
+            println!(
+                "{}",
+                serde_json::json!({ "failure_code": error.code(), "detail": error.to_string() })
+            );
+            ExitCode::from(3)
+        }
+    }
+}
+
+```
+
+### Core Architecture Module: `crates/op-board-renderer/src/pixels.rs`
+```
+//! Small raster operations on opaque RGBA frames.
+
+use op_render_export::Rgba8Frame;
+
+/// Tall boards are cut to this many widths before they become a thumbnail.
+const THUMB_MAX_RATIO: u32 = 2;
+
+/// Shrinks a frame to `width`, keeping the top of a tall board.
+pub fn thumbnail(frame: &Rgba8Frame, width: u32) -> Rgba8Frame {
+    let rows = frame
+        .height
+        .min(frame.width.saturating_mul(THUMB_MAX_RATIO));
+    let width = width.min(frame.width);
+    resize(frame, rows, width, scaled(rows, width, frame.width))
+}
+
+/// Fits the frame into `size` on a plain background. A tall board shows its
+/// top instead of becoming a thin strip.
+pub fn contain(frame: &Rgba8Frame, size: (u32, u32), background: [u8; 3]) -> Rgba8Frame {
+    let (width, height) = size;
+    let rows = frame.height.min(scaled(3, frame.width, 4));
+    let mut inner = (scaled(frame.width, height, rows), height);
+    if inner.0 > width {
+        inner = (width, scaled(rows, width, frame.width).min(height));
+    }
+    let content = resize(frame, rows, inner.0, inner.1);
+    let [red, green, blue] = background;
+    let mut pixels = [red, green, blue, 255].repeat(width as usize * height as usize);
+    let left = ((width - inner.0) / 2) as usize;
+    let top = ((height - inner.1) / 2) as usize;
+    let stride = inner.0 as usize * 4;
+    for (row, line) in content.pixels.chunks_exact(stride).enumerate() {
+        let start = ((top + row) * width as usize + left) * 4;
+        pixels[start..start + stride].copy_from_slice(line);
+    }
+    Rgba8Frame {
+        width,
+        height,
+        pixels,
+    }
+}
+
+fn scaled(value: u32, numerator: u32, denominator: u32) -> u32 {
+    let result = u64::from(value) * u64::from(numerator) / u64::from(denominator.max(1));
+    u32::try_from(result).unwrap_or(u32::MAX).max(1)
+}
+
+/// Averages the source pixels below each target pixel, using only the first
+/// `rows` rows of the source.
+fn resize(frame: &Rgba8Frame, rows: u32, width: u32, height: u32) -> Rgba8Frame {
+    let span = |index: u32, target: u32, source: u32| {
+        let start = u64::from(index) * u64::from(source) / u64::from(target);
+        let end = (u64::from(index) + 1) * u64::from(source) / u64::from(target);
+        start as usize..end.max(start + 1) as usize
+    };
+    let stride = frame.width as usize * 4;
+    let mut pixels = Vec::with_capacity(width as usize * height as usize * 4);
+    for y in 0..height {
+        for x in 0..width {
+            let columns = span(x, width, frame.width);
+            let mut sum = [0u64; 3];
+            let mut count = 0u64;
+            for row in span(y, height, rows) {
+                let line = &frame.pixels[row * stride..][columns.start * 4..columns.end * 4];
+                for pixel in line.chunks_exact(4) {
+                    for (total, part) in sum.iter_mut().zip(pixel) {
+                        *total += u64::from(*part);
+                    }
+                    count += 1;
+                }
+            }
+            pixels.extend(sum.map(|total| ((total + count / 2) / count) as u8));
+            pixels.push(255);
+        }
+    }
+    Rgba8Frame {
+        width,
+        height,
+        pixels,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn halves(width: u32, height: u32) -> Rgba8Frame {
+        let pixels = (0..height)
+            .flat_map(|row| {
+                let shade = if row < height / 2 { 0 } else { 200 };
+                [shade, shade, shade, 255].repeat(width as usize)
+            })
+            .collect();
+        Rgba8Frame {
+            width,
+            height,
+            pixels,
+        }
+    }
+
+    #[test]
+    fn a_thumbnail_keeps_the_shape_of_a_board() {
+        let small = thumbnail(&halves(1920, 1080), 640);
+        assert_eq!((small.width, small.height), (640, 360));
+        assert_eq!(small.pixels[0], 0);
+        assert_eq!(small.pixels[small.pixels.len() - 4], 200);
+        assert_eq!(small.pixels.len(), 640 * 360 * 4);
+    }
+
+    #[test]
+    fn a_thumbnail_shows_the_top_of_a_tall_board() {
+        let small = thumbnail(&halves(100, 1000), 640);
+        assert_eq!((small.width, small.height), (100, 200));
+        assert!(small.pixels.chunks_exact(4).all(|pixel| pixel[0] == 0));
+    }
+
+    #[test]
+    fn the_social_image_is_filled_and_centred() {
+        for (width, height) in [(1920, 1080), (300, 9000), (4000, 50), (1, 1)] {
+            let social = contain(&halves(width, height), (1200, 630), [10, 20, 30]);
+            assert_eq!((social.width, social.height), (1200, 630));
+            assert_eq!(social.pixels.len(), 1200 * 630 * 4);
+        }
+        let social = contain(&halves(1920, 1080), (1200, 630), [10, 20, 30]);
+        assert_eq!(&social.pixels[..4], &[10, 20, 30, 255]);
+        assert_eq!(social.pixels[600 * 4], 0);
+    }
+}
+
+```
+
 ### Core Architecture Module: `crates/op-chat-agent/src/chat_agent_loop.rs`
 ```
 //! Tool-executing loops for builtin Anthropic and OpenAI-compatible providers.
@@ -1016,780 +1809,20 @@ pub(super) async fn run_anthropic_agent_loop_inner(
         // applied this c
 ```
 
-### Core Architecture Module: `crates/op-chat-agent/src/chat_agent_loop/openai.rs`
-```
-//! OpenAI-compatible-wire half of the agent loop: streamed tool-call
-//! accumulation (`OpenAiCollector`) and `run_openai_agent_loop`. Split out
-//! of `chat_agent_loop.rs` to keep the spine under the 800-line cap; the
-//! spine re-exports it so `chat_agent_loop::run_openai_agent_loop` still
-//! resolves.
-
-use super::*;
-
-// ---------------------------------------------------------------------------
-// OpenAI-compatible wire
-// ---------------------------------------------------------------------------
-
-// Streamed tool-call accumulation moved to `op_ai::chat_tool_sse` so the
-// mobile FFI design loop shares this exact wire behavior; the alias keeps
-// every existing `OpenAiCollector` path (including the wire tests) stable.
-pub(super) use op_ai::chat_tool_sse::OpenAiToolCollector as OpenAiCollector;
-
-/// Finalize-lifecycle invariant outer wrapper — same contract, same
-/// rationale, as [`run_anthropic_agent_loop`]'s own wrapper above (this
-/// loop's early-return sites mirror the Anthropic loop's exactly).
-pub async fn run_openai_agent_loop(
-    cfg: AgentLoopConfig,
-    tx: &mpsc::Sender<ChatDelta>,
-) -> Result<bool, BuiltinHttpError> {
-    let executor = cfg.executor.clone();
-    let enabled = cfg.finalize_on_exit;
-    let result = run_openai_agent_loop_inner(cfg, tx).await;
-    if result.is_err() {
-        run_loop_finalize(&executor, enabled).await;
-        emit_finalize_diagnostic(tx, enabled, "loop-exit").await;
-    }
-    result
-}
-
-/// Run the OpenAI-compatible agent loop to completion. Same contract
-/// as [`run_anthropic_agent_loop_inner`].
-pub(super) async fn run_openai_agent_loop_inner(
-    cfg: AgentLoopConfig,
-    tx: &mpsc::Sender<ChatDelta>,
-) -> Result<bool, BuiltinHttpError> {
-    let tools_json: Vec<Value> = cfg
-        .tools
-        .iter()
-        .map(|t| {
-            json!({
-                "type": "function",
-                "function": {
-                    "name": t.name,
-                    "description": t.description,
-                    "parameters": serde_json::from_str::<Value>(&t.input_schema_json)
-                        .unwrap_or_else(|_| json!({ "type": "object" })),
-                },
-            })
-        })
-        .collect();
-    let mut messages: Vec<Value> = Vec::new();
-    if !cfg.system_prompt.trim().is_empty() {
-        messages.push(json!({ "role": "system", "content": cfg.system_prompt }));
-    }
-    for (role, text) in &cfg.history {
-        messages.push(json!({ "role": role.as_str(), "content": text }));
-    }
-    crate::chat_attachments::validate_model(&cfg.model, &cfg.attachments)
-        .map_err(BuiltinHttpError::Attachments)?;
-    let content = crate::chat_attachments::user_content(
-        op_editor_core::BuiltinAgentKind::OpenAiCompat,
-        &cfg.user_prompt,
-        &cfg.attachments,
-    )
-    .map_err(BuiltinHttpError::Attachments)?;
-    messages.push(json!({ "role": "user", "content": content }));
-    // User reference images remain authoritative throughout retries/tool turns.
-    // Only generated observations after this prefix may be superseded.
-    let reference_prefix_len = messages.len();
-
-    // Tier 2 — under-budget per-screen fill-round budget, and Tier 2b —
-    // post-exhaustion salvage budget — see the Anthropic loop above
-    // (`FILL_BUDGET_MAX_ROUNDS_PER_SCREEN` / `SALVAGE_MAX_ROUNDS`'s doc
-    // comments) for the full "budget never truncates committed work"
-    // rationale and why these are two separate pools.
-    let mut fill_attempts: HashMap<String, usize> = HashMap::new();
-    let mut salvaged_screens: std::collections::HashSet<String> = std::collections::HashSet::new();
-    let mut salvage_rounds_used = 0usize;
-    // Tier 2c — unresolved-blocker corrective-round budget. A SEPARATE pool
-    // from both of the above (see `chat_agent_loop_blockers::
-    // BLOCKER_NUDGE_MAX_ROUNDS`'s doc comment): blockers and unfilled
-    // screens are different failure modes with independent budgets.
-    let mut blocker_rounds_used = 0usize;
-    // Tier 2d — zero-write corrective-round budget; `wrote` flips on the
-    // first successful write-level tool call (see `ZERO_WRITE_MAX_ROUNDS`).
-    let mut wrote = false;
-    let mut zero_write_rounds_used = 0usize;
-    let mut write_retry = CorrectiveWriteRetry::default();
-    let turn_cap = cfg.max_turns.max(1);
-    let mut turn = 0usize;
-    let mut timing = crate::loop_timing::LoopTiming::from_env("openai-compatible");
-    loop {
-        // See the Anthropic path above: this one-shot request is model-authored
-        // correction, not a blind replay, and owns its own hard budget.
-        let corrective_write_round = write_retry.begin_round();
-        if turn >= turn_cap && !corrective_write_round {
-            if salvage_rounds_used >= SALVAGE_MAX_ROUNDS {
-                let zero = zero_write_detail(cfg.finalize_on_exit, wrote, "turn budget exhausted");
-                finalize_and_report(tx, &cfg.executor, cfg.finalize_on_exit, zero.as_deref()).await;
-                let _ = tx
-                    .send(ChatDelta::Done {
-                        stop_reason: StopReason::MaxTokens,
-                    })
-                    .await;
-                return Ok(true);
-            }
-            let report = check_unfilled(&cfg.executor, cfg.finalize_on_exit).await;
-            let eligible = salvage_eligible(&report.unfilled, &salvaged_screens);
-            if eligible.is_empty() {
-                let zero = zero_write_detail(cfg.finalize_on_exit, wrote, "turn budget exhausted");
-                finalize_and_report(tx, &cfg.executor, cfg.finalize_on_exit, zero.as_deref()).await;
-                let _ = tx
-                    .send(ChatDelta::Done {
-                        stop_reason: StopReason::MaxTokens,
-                    })
-                    .await;
-                return Ok(true);
-            }
-            salvage_rounds_used += 1;
-            for name in &eligible {
-                salvaged_screens.insert(name.clone());
-            }
-            messages.push(
-                json!({ "role": "user", "content": contract_nudge_text(&report.committed, &eligible) }),
-            );
-            // Falls through to send this dedicated salvage round below.
-        }
-
-        let mut body = json!({
-            "model": cfg.model,
-            "stream": true,
-            "max_tokens": cfg.max_output_tokens,
-            "messages": messages,
-            "tools": tools_json,
-        });
-        // Turn OFF hidden reasoning for the families that can express it.
-        // Without this a reasoning model's design turn spends its whole
-        // `max_tokens` on `reasoning_content` and truncates the
-        // `batch_design` mid-JSON. The failure is deceptively partial: the
-        // read-only tools take `{}`-sized arguments and still fit in what
-        // reasoning leaves behind, so the transcript shows a run of green
-        // tool calls and then simply stops — measured with deepseek-v4-pro,
-        // whose thinking defaults to `effort=high` (2026-07-31).
-        //
-        // The same helper builds the single-shot body. It maps Kimi K3 to
-        // top-level `reasoning_effort:"low"`, while K2.5/K2.6, GLM,
-        // DeepSeek, and MiniMax keep `thinking:{type:"disabled"}`. The two
-        // mutually-exclusive fields can therefore never drift by path.
-        crate::chat_builtin_http::apply_reasoning_wire_control(
-            &mut body,
-            &cfg.model,
-            cfg.disable_thinking,
-        );
-        crate::backoff::apply_openrouter_reasoning(&mut body, &cfg.url, cfg.disable_thinking);
-        // Through the shared throttle/backoff: this tool-loop path used
-        // to post raw, so a provider rate limit killed the design run with
-        // no retries and a raw JSON error (measured: glm-5.2, 429
-        // AccountRateLimitExceeded, 2026-07-12).
-        timing.request(&body);
-        let client = crate::provider_dial::client_for(cfg.dial_policy, &cfg.url).await?;
-        let (max_retries, min_gap) = crate::chat_builtin_http::default_backoff_knobs();
-        let resp = crate::chat_builtin_http::send_with_backoff(
-            "openai-compatible",
-            &cfg.url,
-            max_retries,
-            min_gap,
-            || client.post(&cfg.url).bearer_auth(&cfg.api_key).json(&body),
-        )
-        .await?;
-        timing.headers();
-        let mut collector = OpenAiCollector::default();
-        pump_sse(resp, tx, &mut collector).await?;
-        if tx.is_closed() {
-            return Ok(true);
-        }
-        if let Some(err) = collector.error {
-            // Same in-stream provider failure as the Anthropic loop — see
-            // `BuiltinHttpError::StreamReported`.
-            return Err(BuiltinHttpError::StreamReported(err));
-        }
-        let calls = collector.pending_calls();
-        timing.response(calls.iter().map(|call| call.1.name.as_str()));
-        if calls.is_empty() {
-            if corrective_write_round {
-                let _ = tx
-                    .send(ChatDelta::TextDelta(CORRECTIVE_WRITE_EXHAUSTED.to_string()))
-                    .await;
-            }
-            let reason = collector
-                .finish_reason
-                .as_deref()
-                .map(map_openai_stop_reason)
-                .unwrap_or(StopReason::EndTurn);
-            let stop_content = || {
-                if collector.text.is_empty() {
-                    Value::Null
-                } else {
-                    Value::String(collector.text.clone())
-                }
-            };
-            if turn >= turn_cap {
-                // Already in salvage territory — the top-of-loop gate above
-                // owns deciding whether another salvage round is owed.
-                // Record this turn's reply and defer.
-                messages.push(json!({ "role": "assistant", "content": stop_content() }));
-                continue;
-            }
-            // Model voluntarily stopped, still within ordinary budget. Try
-            // one dedicated fill round for any 
-```
-
-### Core Architecture Module: `crates/op-chat-agent/src/chat_agent_loop_blockers.rs`
-```
-//! Unresolved-blocker completion gate — shared between the Anthropic and
-//! OpenAI-compatible agent loops in `chat_agent_loop.rs` (split out as a
-//! sibling module the same way `chat_agent_loop_retry.rs` splits out the
-//! corrective-write retry policy, so neither loop function duplicates this
-//! logic). See `op_host_services::loop_blocker_ledger`'s module doc for what
-//! counts as a blocker (structure / empty-shell / nav) and why this is a
-//! live recompute against the document rather than an accumulating ledger.
-
-use std::sync::Arc;
-
-use op_ai::chat_provider::{BlockerReport, ChatDelta, ChatToolExecutor};
-use tokio::sync::mpsc;
-
-/// Per-run budget for the unresolved-blocker corrective round — a SEPARATE
-/// pool from `FILL_BUDGET_MAX_ROUNDS_PER_SCREEN` / `SALVAGE_MAX_ROUNDS`
-/// (blockers and unfilled screens are different failure modes; see those
-/// constants' doc comments in `chat_agent_loop.rs` for "budget guards
-/// runaway retry, never truncates promised work"). Blockers are a
-/// narrower, already-detected class — the model already saw each one as a
-/// per-batch tool-result hint (`structureIssues` / `shellsRemaining` /
-/// `navIssues`) — so a flat per-run cap (not a per-item pool like the fill
-/// budget) is enough to give the model a real chance to react without room
-/// for an avalanche.
-pub(super) const BLOCKER_NUDGE_MAX_ROUNDS: usize = 2;
-
-/// Cheap, read-only unresolved-blocker scan. Gated the same way
-/// `check_unfilled`/`run_loop_finalize` are: `enabled` mirrors
-/// `cfg.finalize_on_exit`, so a plain (non-design) chat turn never touches
-/// the document.
-pub(super) async fn check_blockers(
-    executor: &Arc<dyn ChatToolExecutor>,
-    enabled: bool,
-) -> BlockerReport {
-    if !enabled {
-        return BlockerReport::default();
-    }
-    let executor = executor.clone();
-    tokio::task::spawn_blocking(move || executor.check_blockers())
-        .await
-        .unwrap_or_default()
-}
-
-/// Corrective-message contract text for a still-blocked loop completion —
-/// mirrors `contract_nudge_text`'s "state the full commitment, not just
-/// what's missing" shape, but for structural blockers instead of unfilled
-/// screens.
-pub(super) fn blocker_nudge_text(report: &BlockerReport) -> String {
-    let lines: Vec<String> = report
-        .blockers
-        .iter()
-        .map(|b| format!("- [{}] {}", b.category, b.detail))
-        .collect();
-    format!(
-        "The design still has {} unresolved blocker(s) that must be fixed before finishing:\n{}",
-        lines.len(),
-        lines.join("\n")
-    )
-}
-
-/// Decide whether this `calls.is_empty()` model-stop is owed one more
-/// corrective round for unresolved blockers — mirrors
-/// `eligible_for_fill_round`'s per-screen budget check, but against a flat
-/// per-run round counter instead of a per-screen map (blockers aren't keyed
-/// by screen name the way unfilled screens are). Spends a round from
-/// `rounds_used` when it returns `Some`; the caller pushes the text as a
-/// user message and `continue`s WITHOUT counting it against the ordinary
-/// turn budget, exactly like the fill round.
-pub(super) async fn blocker_nudge_if_owed(
-    executor: &Arc<dyn ChatToolExecutor>,
-    enabled: bool,
-    rounds_used: &mut usize,
-) -> Option<String> {
-    if !enabled || *rounds_used >= BLOCKER_NUDGE_MAX_ROUNDS {
-        return None;
-    }
-    let report = check_blockers(executor, enabled).await;
-    if !report.has_blockers() {
-        return None;
-    }
-    *rounds_used += 1;
-    Some(blocker_nudge_text(&report))
-}
-
-/// Tier-3 unconditional honest report for blockers — appended right
-/// alongside `report_unfilled_if_any`'s screen line whenever the loop is
-/// about to send `Done` with blockers still unresolved (round budget
-/// spent, or this exit tier never spent a round at all — e.g. the
-/// turn-cap/salvage tiers, which only nudge for unfilled screens, not
-/// blockers). Never silently succeeds: any blocker still present at ANY
-/// exit tier surfaces here.
-pub(super) async fn report_blockers_if_any(tx: &mpsc::Sender<ChatDelta>, report: &BlockerReport) {
-    if !report.has_blockers() {
-        return;
-    }
-    let text = format!(
-        "\n\n• {} unresolved blocker(s): {}",
-        report.blockers.len(),
-        report
-            .blockers
-            .iter()
-            .map(|b| b.detail.as_str())
-            .collect::<Vec<_>>()
-            .join("; ")
-    );
-    let _ = tx.send(ChatDelta::TextDelta(text)).await;
-}
-
-```
-
-### Core Architecture Module: `crates/op-chat-agent/src/chat_agent_loop_retry.rs`
-```
-//! Bounded semantic retry state for failed design writes.
-//!
-//! The host never replays a failed mutation. Instead, it gives the model one
-//! dedicated request in which to inspect the tool error and issue a corrected
-//! call. Keeping this budget separate from the ordinary turn cap guarantees
-//! the correction request is delivered even when the failed write consumed
-//! the last normal turn, while the one-shot guard prevents retry loops.
-
-use op_ai::chat_provider::ChatToolResult;
-
-/// A design run gets at most one model-authored corrective round.
-const MAX_CORRECTIVE_WRITE_ROUNDS: usize = 1;
-
-/// `ChatDelta` has no structured retry/progress variant. A text delta is
-/// intentional here: unlike transient thinking state, it remains visible in
-/// the completed transcript and answers whether a correction was attempted.
-pub(super) const CORRECTIVE_WRITE_PROGRESS: &str =
-    "\n\n• Retrying failed design write · corrective attempt 1/1";
-pub(super) const CORRECTIVE_WRITE_EXHAUSTED: &str =
-    "\n\n• Design write still failed after corrective attempt 1/1";
-
-/// Per-run one-shot guard. `pending` means the next provider request is the
-/// dedicated correction round and therefore bypasses the ordinary turn cap.
-#[derive(Default)]
-pub(super) struct CorrectiveWriteRetry {
-    rounds_scheduled: usize,
-    pending: bool,
-}
-
-impl CorrectiveWriteRetry {
-    /// Schedule the sole correction round. Returns the model-facing nudge when
-    /// accepted, or `None` after the run has already spent its retry budget.
-    pub(super) fn schedule(&mut self, failed_tools: &[String]) -> Option<String> {
-        if failed_tools.is_empty()
-            || self.pending
-            || self.rounds_scheduled >= MAX_CORRECTIVE_WRITE_ROUNDS
-        {
-            return None;
-        }
-        self.rounds_scheduled += 1;
-        self.pending = true;
-        let tools = failed_tools.join(", ");
-        Some(format!(
-            "Design write tool call(s) failed: {tools}. This is your one corrective retry. \
-             Inspect the tool error result above and issue a corrected write call now. \
-             Do not repeat the same tool arguments unchanged. If you cannot correct the \
-             write, explain the remaining failure explicitly."
-        ))
-    }
-
-    /// Consume a pending correction at the start of its provider request.
-    pub(super) fn begin_round(&mut self) -> bool {
-        std::mem::take(&mut self.pending)
-    }
-}
-
-/// Auth levels other than `read` represent a write/effectful tool. Unknown
-/// tools are normalized to `read` by `AgentLoopConfig::level_for`, so this
-/// fails closed instead of retrying an unclassified call.
-pub(super) fn is_write_level(level: &str) -> bool {
-    !level.eq_ignore_ascii_case("read")
-}
-
-/// Only a tool/domain error is useful model feedback. Provider HTTP failures
-/// occur before execution and never reach this function; UI-bridge failures
-/// and executor panics do, so exclude their stable envelopes rather than
-/// spending the semantic correction budget on infrastructure the model cannot
-/// repair by changing arguments.
-pub(super) fn is_correctable_write_failure(level: &str, result: &ChatToolResult) -> bool {
-    if !is_write_level(level) || !result.is_error {
-        return false;
-    }
-    let Ok(value) = serde_json::from_str::<serde_json::Value>(&result.content) else {
-        return false;
-    };
-    if value.get("success").and_then(serde_json::Value::as_bool) != Some(false) {
-        return false;
-    }
-    let error = value
-        .get("error")
-        .and_then(serde_json::Value::as_str)
-        .unwrap_or_default();
-    !error.starts_with("tool executor panicked:")
-        && error != "tool execution timed out waiting for the editor"
-        && error != "chat turn aborted before the tool ran"
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn schedules_exactly_one_round() {
-        let mut retry = CorrectiveWriteRetry::default();
-        assert!(retry.schedule(&["batch_design".into()]).is_some());
-        assert!(retry.begin_round());
-        assert!(!retry.begin_round());
-        assert!(retry.schedule(&["batch_design".into()]).is_none());
-    }
-
-    #[test]
-    fn read_level_is_not_a_write() {
-        assert!(!is_write_level("read"));
-        assert!(is_write_level("create"));
-        assert!(is_write_level("modify"));
-        assert!(is_write_level("delete"));
-    }
-
-    #[test]
-    fn infrastructure_errors_are_not_model_correctable() {
-        let timeout = ChatToolResult {
-            content:
-                r#"{"success":false,"error":"tool execution timed out waiting for the editor"}"#
-                    .into(),
-            is_error: true,
-        };
-        let semantic = ChatToolResult {
-            content: r#"{"success":false,"error":"height must be an integer"}"#.into(),
-            is_error: true,
-        };
-        assert!(!is_correctable_write_failure("modify", &timeout));
-        assert!(is_correctable_write_failure("modify", &semantic));
-        assert!(!is_correctable_write_failure("read", &semantic));
-    }
-}
-
-```
-
-### Core Architecture Module: `crates/op-chat-agent/src/loop_blocker_ledger.rs`
-```
-//! Unresolved-blocker detection for agent-loop completion gating.
-//!
-//! [`detect_blockers`] is a LIVE recompute against the current `EditorState`
-//! — deliberately NOT an accumulating ledger populated incrementally by
-//! `design_agent_tools.rs`'s per-`batch_design` diagnostics. It mirrors the
-//! discipline `op_orchestrator::unfilled_screens::detect_unfilled_screens`
-//! already established for `ChatToolExecutor::check_unfilled_screens`: run
-//! the same scans fresh every time, straight off the live document, so an
-//! issue a later batch already fixed simply stops appearing — nothing to
-//! prune, nothing that can go stale.
-//!
-//! Scope (MVP, conservative): only failure modes with an unambiguous
-//! structural signal count as blockers —
-//!
-//! - **structure** — duplicate status bars / broken rings / duplicate
-//!   header-icon rows (`design_agent_tools::scan_duplicate_root_issues` /
-//!   `scan_ring_issues` / `scan_header_icon_row_issues` — the same scans
-//!   whose hits ride into `batch_design`'s `structureIssues` field).
-//! - **empty-shell** — a scaffolded section never filled
-//!   (`design_agent_tools::scan_empty_shells`, `shellsRemaining` per-batch).
-//! - **nav** — an unbound primary-mobile-screen nav tab
-//!   (`op_orchestrator::nav_issues::scan_nav_issues`, `navIssues` per-batch).
-//!
-//! `layoutIssues` (`op_orchestrator::geometry_validation::geometry_diagnostics`)
-//! is deliberately EXCLUDED from this MVP: its ~15 detectors (overflow /
-//! collapse / jam / starvation / spill / …) all return the same flat
-//! `Vec<String>` with no structured category field, so classifying "which of
-//! these are overflow/collapse" would mean pattern-matching free-form
-//! message text — exactly the name/string-heuristic fragility this codebase
-//! has been burned by before. `layoutIssues` stays advisory (it still rides
-//! in the per-batch tool result, unaffected by this module) until
-//! `geometry_validation` grows a real category enum on its diagnostics.
-
-use op_ai::chat_provider::{BlockerEntry, BlockerReport};
-use op_editor_core::EditorState;
-
-use crate::design_agent_tools::{
-    scan_duplicate_root_issues, scan_empty_shells, scan_header_icon_row_issues, scan_ring_issues,
-};
-
-/// Recompute every unresolved blocker against the CURRENT active page of
-/// `state` — same scope `design_agent_tools`'s per-batch diagnostics use.
-/// Read-only: never mutates the document.
-pub fn detect_blockers(state: &EditorState) -> BlockerReport {
-    let children = state.active_children();
-    let mut blockers = Vec::new();
-    for detail in scan_duplicate_root_issues(children) {
-        blockers.push(BlockerEntry {
-            category: "structure".to_string(),
-            detail,
-        });
-    }
-    for detail in scan_ring_issues(children) {
-        blockers.push(BlockerEntry {
-            category: "structure".to_string(),
-            detail,
-        });
-    }
-    for detail in scan_header_icon_row_issues(children) {
-        blockers.push(BlockerEntry {
-            category: "structure".to_string(),
-            detail,
-        });
-    }
-    for detail in scan_empty_shells(children) {
-        blockers.push(BlockerEntry {
-            category: "empty-shell".to_string(),
-            detail,
-        });
-    }
-    for detail in op_orchestrator::nav_issues::scan_nav_issues(state) {
-        blockers.push(BlockerEntry {
-            category: "nav".to_string(),
-            detail,
-        });
-    }
-    BlockerReport { blockers }
-}
-
-#[cfg(test)]
-#[path = "loop_blocker_ledger_tests.rs"]
-mod tests;
-
-```
-
-### Core Architecture Module: `crates/op-chat-agent/src/loop_timing.rs`
-```
-//! `OPENPENCIL_DEBUG_TIMING=1` timeline for the built-in tool loop.
-//!
-//! The orchestrator's `timing_log` wraps `Orchestrator::run`; the design-agent
-//! loop never goes through it, so a loop-generated screen printed no timing
-//! at all. This is the same switch and the same `[TIMING]` stderr channel for
-//! the loop: one line per model request (payload size, time to response
-//! headers, stream time, tools called), one per tool execution, the token
-//! usage the provider reports (which is where a prompt-cache hit shows up),
-//! and the moment the first write lands on the canvas.
-//!
-//! Disabled, every method returns immediately and nothing is measured.
-
-use std::sync::OnceLock;
-use std::time::{Duration, Instant};
-
-use op_orchestrator::timing_log::secs;
-use serde_json::Value;
-
-fn enabled() -> bool {
-    static ON: OnceLock<bool> = OnceLock::new();
-    *ON.get_or_init(op_orchestrator::timing_log::enabled)
-}
-
-/// One loop run's timeline.
-pub(crate) struct LoopTiming {
-    on: bool,
-    wire: &'static str,
-    started: Instant,
-    requests: usize,
-    request_started: Instant,
-    headers_after: Duration,
-    first_write_seen: bool,
-}
-
-impl LoopTiming {
-    pub(crate) fn from_env(wire: &'static str) -> Self {
-        Self::new(wire, enabled())
-    }
-
-    fn new(wire: &'static str, on: bool) -> Self {
-        let now = Instant::now();
-        let timing = Self {
-            on,
-            wire,
-            started: now,
-            requests: 0,
-            request_started: now,
-            headers_after: Duration::ZERO,
-            first_write_seen: false,
-        };
-        timing.line(format_args!("loop start wire={wire}"));
-        timing
-    }
-
-    fn line(&self, message: std::fmt::Arguments<'_>) {
-        if self.on {
-            eprintln!("{}", self.render(message));
-        }
-    }
-
-    fn render(&self, message: std::fmt::Arguments<'_>) -> String {
-        format!("[TIMING] +{} {message}", secs(self.started.elapsed()))
-    }
-
-    /// A model request is about to be sent.
-    pub(crate) fn request(&mut self, body: &Value) {
-        if !self.on {
-            return;
-        }
-        self.requests += 1;
-        self.request_started = Instant::now();
-        let bytes = serde_json::to_vec(body).map_or(0, |v| v.len());
-        let messages = body
-            .get("messages")
-            .and_then(Value::as_array)
-            .map_or(0, Vec::len);
-        self.line(format_args!(
-            "req#{} start in={} messages={messages}",
-            self.requests,
-            kb(bytes)
-        ));
-    }
-
-    /// Response headers arrived (throttle gap + connect + time to first byte).
-    pub(crate) fn headers(&mut self) {
-        if self.on {
-            self.headers_after = self.request_started.elapsed();
-        }
-    }
-
-    /// The response stream ended; `tools` are the calls it asked for.
-    pub(crate) fn response<'a>(&self, tools: impl Iterator<Item = &'a str>) {
-        if !self.on {
-            return;
-        }
-        let total = self.request_started.elapsed();
-        let names: Vec<&str> = tools.collect();
-        self.line(format_args!(
-            "req#{} end headers={} stream={} total={} tools=[{}]",
-            self.requests,
-            secs(self.headers_after),
-            secs(total.saturating_sub(self.headers_after)),
-            secs(total),
-            names.join(",")
-        ));
-    }
-
-    /// One tool finished. `wrote` = a write-level tool that succeeded.
-    pub(crate) fn tool(&mut self, name: &str, took: Duration, wrote: bool, is_error: bool) {
-        if !self.on {
-            return;
-        }
-        let first = wrote && !self.first_write_seen;
-        self.first_write_seen |= wrote;
-        self.line(format_args!(
-            "tool {name} took={}{}{}",
-            secs(took),
-            if is_error { " error" } else { "" },
-            if first {
-                " (first write on canvas)"
-            } else {
-                ""
-            }
-        ));
-    }
-}
-
-impl Drop for LoopTiming {
-    fn drop(&mut self) {
-        self.line(format_args!(
-            "loop end wire={} total={} requests={}",
-            self.wire,
-            secs(self.started.elapsed()),
-            self.requests
-        ));
-    }
-}
-
-/// Print the token usage an SSE event carries, if any. Anthropic reports it
-/// under `message.usage` (start) and `usage` (final delta), OpenAI-compatible
-/// endpoints under `usage` on the last chunk.
-pub(crate) fn note_usage(event_data: &str) {
-    if !enabled() || !event_data.contains("\"usage\"") {
-        return;
-    }
-    if let Some(usage) = usage_of(event_data) {
-        eprintln!("[TIMING] usage {usage}");
-    }
-}
-
-fn usage_of(event_data: &str) -> Option<String> {
-    let value: Value = serde_json::from_str(event_data).ok()?;
-    let usage = value
-        .get("usage")
-        .or_else(|| value.get("message").and_then(|m| m.get("usage")))
-        .filter(|usage| usage.is_object())?;
-    Some(usage.to_string())
-}
-
-fn kb(bytes: usize) -> String {
-    format!("{:.1}KB", bytes as f64 / 1024.0)
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use serde_json::json;
-
-    #[test]
-    fn usage_is_found_in_both_wire_shapes() {
-        let start = json!({"type":"message_start","message":{"usage":{"input_tokens":12,"cache_read_input_tokens":9000}}});
-        assert!(usage_of(&start.to_string())
-            .unwrap()
-            .contains("cache_read_input_tokens"));
-        let delta = json!({"type":"message_delta","usage":{"output_tokens":7}});
-        assert_eq!(
-            usage_of(&delta.to_string()).unwrap(),
-            r#"{"output_tokens":7}"#
-        );
-        assert!(usage_of(r#"{"choices":[],"usage":null}"#).is_none());
-        assert!(usage_of("not json").is_none());
-    }
-
-    #[test]
-    fn disabled_timing_measures_nothing() {
-        let mut timing = LoopTiming::new("test", false);
-        timing.request(&json!({"messages":[1,2]}));
-        timing.headers();
-        timing.tool("batch_design", Duration::from_secs(1), true, false);
-        assert_eq!(timing.requests, 0);
-        assert_eq!(timing.headers_after, Duration::ZERO);
-        assert!(!timing.first_write_seen);
-    }
-
-    #[test]
-    fn enabled_timing_counts_requests_and_flags_the_first_write_once() {
-        let mut timing = LoopTiming::new("test", true);
-        timing.request(&json!({"messages":[1,2]}));
-        timing.request(&json!({"messages":[1,2,3]}));
-        assert_eq!(timing.requests, 2);
-        timing.tool("get_editor_state", Duration::ZERO, false, false);
-        assert!(!timing.first_write_seen);
-        timing.tool("batch_design", Duration::ZERO, true, false);
-        assert!(timing.first_write_seen);
-        assert!(timing
-            .render(format_args!("x"))
-            .starts_with("[TIMING] +0.0s x"));
-    }
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #314** (2026-12-17): **Graphics initialization failed / 图形初始化失败**
-  *Symptoms*: ### Version  0.9.3  ### Platform  macOS (native desktop)  ### Bug Description  OpenPencil could not initialize the graphics (OpenGL) backend and has to close. 无法初始化图形 (OpenGL) 渲染引擎，程序即将退出。  This usually means the GPU driver is missing or too old, or the machine only has a software renderer (common on virtual machines / remote desktop). 通常是显卡驱动缺失或过旧，或运行在只有软件渲染的环境（虚拟机 / 远程桌面）。  Please update your graphics driver and try again. 请更新显卡驱动后重试。  Details: wgpu GPU error: failed to request wgpu device: Parent device is lost  <img width="520" height="872" alt="image" src="https://github.com/user-attachments/assets/357cf504-ecaa-43f6-ac98-440fb2d14946" />  ### Steps to Reproduce  更新后是不是不支持老版本的mac了。。  <img width="579" height="340" alt="image" src="https://github.com/user-attachments/assets/397e3718-e251-485b-aca4-82a574789771" />  ### Expected Behavior  正常运行  ### Screenshots / Recordings  _No response_  ### Additional Context  _No response_
+- **Issue #362** (2026-12-23): **.pen 文件无法解析 tpye: "page"**
+  *Symptoms*: ### Version  latest  ### Platform  Windows (native desktop)  ### Bug Description  <img width="459" height="273" alt="image" src="https://github.com/user-attachments/assets/8251614d-8687-4921-831b-9f0d1f980604" />  ### Steps to Reproduce  打开有 type:page 的.pen文件  ### Expected Behavior  能够正常解析  ### Screenshots / Recordings  _No response_  ### Additional Context  _No response_
 
-- **Issue #309** (2026-12-12): **0.9.0 更换底层渲染引擎后，遇到大文件，图层多时候卡的不能用。比用 Skia 渲染引擎的 0.8.*版本差太远了。**
-  *Symptoms*: ### Version  0.9.0  ### Platform  macOS (native desktop)  ### Bug Description  0.9.0 更换底层渲染引擎后，遇到大文件，图层多时候卡的不能用。比用 Skia 渲染引擎的 0.8.*版本差太远了。  <img width="3476" height="1936" alt="image" src="https://github.com/user-attachments/assets/cd18e648-21f1-4f61-844d-8ce3c50bfde8" />  ### Steps to Reproduce  用超过 100 个图层页面的文件测试  ### Expected Behavior  正常渲染  ### Screenshots / Recordings  <img width="3476" height="1936" alt="image" src="https://github.com/user-attachments/assets/d47c261b-845a-408e-9cc9-b1845cb31aa6" />  ### Additional Context  _No response_
+- **Issue #349** (2026-12-23): **大文件渲染性能很差**
+  *Symptoms*: ### Version  0.10.0  ### Platform  macOS (native desktop)  ### Bug Description  <img width="2952" height="1152" alt="image" src="https://github.com/user-attachments/assets/6532c6c2-ca6d-4ade-8a0e-82150e687774" /> 渲染图层多了，文件比较大时候，一拖动或者缩放，CPU100% 后一直下不了，假死了。用 V0.8.6和 V0.8.5打开同一文件，同样的拖动和缩放操作对比没有任何问题。审计渲染引擎后的新问题。  ### Steps to Reproduce  1. 打开 0.10.0版本 2.打开一个 100 个层左右的大文件 3.在画布上拖动对象，或者缩放画布  ### Expected Behavior  正常渲染并响应  ### Screenshots / Recordings  _No response_  ### Additional Context  _No response_
   **Post-Mortem & Fix Analysis**:
-  > <img width="3476" height="1936" alt="image" src="https://github.com/user-attachments/assets/ea4a82bb-ad4f-446b-b087-351b80998769" />
-  > 感谢反馈和截图，问题已在 **v0.9.3** 修复。安装包正在构建，完成后会出现在 [Releases](https://github.com/ZSeven-W/openpencil/releases) 页面。  **原因**：0.9.0 换成 wgpu 渲染后，大文件下有几处缓存会反复失效：  - 文字排版和路径缓存一满就整体清空，图层一多，每帧都要全部重新计算 - 字形图集在一帧中途被清空，导致缩小时（如 14%）汉字显示错乱 - 平移/滚动没有缓存画面，每一帧都重画整个文档 - 变换/裁剪表上限 2048 项，节点超过上限时部分画板显示为空白  **修复**：  - 文字和路径缓存改为分代淘汰，不再整体清空 - 字形图集按帧管理驻留，只淘汰不在当前帧使用的字形，不再中途清空 - 静止、悬停、选中时直接复用缓存的画面；平移时只补画新露出的条带 - 变换/裁剪表不再受 2048 项限制  **实测**（1600×900、2 倍屏，120 个画板、约 3000 个不同汉字，14% 缩放）：  | 场景 | 0.9.2 | 0.9.3 | |---|---|---| | 静止 / 悬停 | 约 224ms/帧 | 约 8ms/帧 | | 平移（中位数） | 约 224ms/帧 | 约 12ms/帧 |  缓存出的画面与完整重绘逐像素一致。已知限制：切换到一个新的缩放级别后，第一帧需要光栅化字形，会有一次 0.1–0.25 秒的停顿。  如果升级后你的文件仍然卡顿或显示异常，欢迎在这里继续回复，或新开 issue 并附上文件（或脱敏版本），我们会继续跟进。 
+  > 感谢提供截图和版本对比。针对大文件拖动、缩放后卡住的问题，修复已推到 `main`，还没有包含在你使用的 0.10.0 安装包里。  - 拖动单个图层时复用未变化的画板、图层列表和拖放目标，自动配图扫描推迟到松手后。遇到遮挡或蒙版时保留原有绘制顺序。 - 连续缩放时复用已有画面，缩小时缓存新露出的边缘。停止操作后按最终比例精确重绘一次，随后停止为这次手势请求新帧。  在 macOS 上用 100 个画板、共 10,100 个节点的测试文档跑了拖动、连续放大和缩小。停稳后没有遗留的动画唤醒。独立桌面测试中，停止输入约 2 秒后进程 CPU 回落到 0%。[拖动和缓存修复](https://github.com/ZSeven-W/op-studio/commit/2c48f178c29ddbf9296187be0ce4b4e5a3b68955) · [局部布局更新](https://github.com/ZSeven-W/op-studio/commit/268da4e52b9c6c5f99c4a5badeed1a8c36afb12e) · [可复现的渲染测试](https://github.com/ZSeven-W/op-studio/blob/ce7d0a296287152e547332e439cd74682046a871/crates/op-host-native/tests/large_doc_frame_probe.rs)  目前还没有原始文件，我先保留这个 issue。方便时请用 `main` 构建或下一版安装包复测同一个文件。如果仍会卡住，希望能提供一份脱敏后仍可复现的 `.op`，或者在卡住时用 macOS「活动监视器 → OP Studio → 取样进程」保存一份记录，便于继续定位。 
+  > v0.10.1 和 v0.10.2 用同一个大文稿实测已经解决此问题。
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1806,264 +1839,601 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e773f6e1` (2026-12-17)
-**Commit Message**: fix(agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget
+### Incident Patch 1: `4538a4de` (2026-12-28)
+**Commit Message**: fix(desktop): move Linux D-Bus consumers to patched zbus 5.19.1
 
-The darwin-x64 runtime packages are smoked on Apple Silicon runners, so the 73 MB op-host-web-server is translated by Rosetta on its first launch. That takes about 12 s even on a local M-series Mac (0.05 s once warm), over the fixed 10 s handshake budget, so every DSH and Qoder release attempt for 0.9.4 failed there. Native platforms keep the 10 s budget.
+Remove zbus 4 from the file dialog and Secret Service paths for RUSTSEC-2026-0724. Preserve the existing credential lookup and distinguish unavailable storage from access failures.
 
-**File**: `packages/op-codex/scripts/verify-platform-packages.mjs` (modified, +7/-1)
+**File**: `Cargo.lock` (modified, +266/-302)
 ```diff
-@@ -256,7 +256,7 @@ async function smokeRuntime(platform) {
-   child.stderr.on('data', chunk => { stderr = (stderr + chunk).slice(-32_768); });
-   let smokeFailure;
-   try {
--    const line = await firstLine(child, 10_000);
-+    const line = await firstLine(child, handshakeTimeoutMs(platform));
-     const handshake = parseManagedHandshake(line, platform.id);
-     if (handshake.version !== openPencil.version) {
-       throw new Error(`${platform.id}: daemon reports an unexpected OpenPencil version`);
-@@ -373,6 +373,12 @@ async function verifyBinaryFormat(path, platform) {
-   }
+@@ -50,7 +50,7 @@ dependencies = [
+  "atspi-common",
+  "phf 0.13.1",
+  "serde",
+- "zvariant 5.12.0",
++ "zvariant",
+ ]
+ 
+ [[package]]
+@@ -102,7 +102,7 @@ dependencies = [
+  "futures-lite",
+  "futures-util",
+  "serde",
+- "zbus 5.16.0",
++ "zbus",
+ ]
+ 
+ [[package]]
+@@ -131,7 +131,7 @@ version = "0.5.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "d122413f284cf2d62fb1b7db97e02edb8cda96d769b16e443a4f6195e35662b0"
+ dependencies = [
+- "crypto-common",
++ "crypto-common 0.1.7",
+  "generic-array",
+ ]
+ 
+@@ -142,19 +142,30 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "b169f7a6d4742236a0a00c541b845991d0ac43e546831af1249753ab4c3aa3a0"
+ dependencies = [
+  "cfg-if",
+- "cipher",
++ "cipher 0.4.4",
+  "cpufeatures 0.2.17",
+ ]
+ 
++[[package]]
++name = "aes"
++version = "0.9.4"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "fc0fc36d7440d015b45468ba08a21e80e056ebbd014c611c6298bb7503e04bd1"
++dependencies = [
++ "cipher 0.5.3",
++ "cpubits",
++ "cpufeatures 0.3.0",
++]
++
+ [[package]]
+ name = "aes-gcm"
+ version = "0.10.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "831010a0f742e1209b3bcea8fab6a8e149051ba6099432c8cb2cc117dec3ead1"
+ dependencies = [
+  "aead",
+- "aes",
+- "cipher",
++ "aes 0.8.4",
++ "cipher 0.4.4",
+  "ctr",
+  "ghash",
+  "subtle",
+@@ -308,7 +319,7 @@ dependencies = [
+  "reqwest 0.12.28",
+  "serde",
+  "serde_json",
+- "sha2",
++ "sha2 0.10.9",
+  "thiserror 2.0.18",
+  "tokio",
+  "tokio-util",
+@@ -382,20 +393,24 @@ dependencies = [
+ 
+ [[package]]
+ name = "ashpd"
+-version = "0.8.1"
++version = "0.11.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "dd884d7c72877a94102c3715f3b1cd09ff4fac28221add3e57cfbe25c236d093"
++checksum = "d2f3f79755c74fd155000314eb349864caa787c6592eace6c6882dad873d9c39"
+ dependencies = [
+  "async-fs",
+  "async-net",
+  "enumflags2",
+  "futures-channel",
+  "futures-util",
+- "rand 0.8.6",
++ "rand 0.9.4",
++ "raw-window-handle",
+  "serde",
+  "serde_repr",
+  "url",
+- "zbus 4.4.0",
++ "wayland-backend",
++ "wayland-client",
++ "wayland-protocols",
++ "zbus",
+ ]
+ 
+ [[package]]
+@@ -637,11 +652,11 @@ dependencies = [
+  "enumflags2",
+  "serde",
+  "static_assertions",
+- "zbus 5.16.0",
++ "zbus",
+  "zbus-lockstep",
+  "zbus-lockstep-macros",
+- "zbus_names 4.3.2",
+- "zvariant 5.12.0",
++ "zbus_names",
++ "zvariant",
+ ]
+ 
+ [[package]]
+@@ -652,7 +667,7 @@ checksum = "2230e48787ed3eb4088996eab66a32ca20c0b67bbd4fd6cdfe79f04f1f04c9fc"
+ dependencies = [
+  "atspi-common",
+  "serde",
+- "zbus 5.16.0",
++ "zbus",
+ ]
+ 
+ [[package]]
+@@ -818,7 +833,7 @@ version = "0.10.6"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "46502ad458c9a52b69d4d4d32775c788b7a1b85e8bc9d482d92250fc0e3f8efe"
+ dependencies = [
+- "digest",
++ "digest 0.10.7",
+ ]
+ 
+ [[package]]
+@@ -835,12 +850,6 @@ dependencies = [
+  "cpufeatures 0.3.0",
+ ]
+ 
+-[[package]]
+-name = "block"
+-version = "0.1.6"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "0d8c1fef690941d3e7788d328517591fecc684c084084702d6ff1641e993699a"
+-
+ [[package]]
+ name = "block-buffer"
+ version = "0.10.4"
+@@ -850,13 +859,22 @@ dependencies = [
+  "generic-array",
+ ]
+ 
++[[package]]
++name = "block-buffer"
++version = "0.12.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "43e7eabd7bc4da18c621ff9b7b3c6709f373bc4894616cdc37a72d4cf98b5e88"
++dependencies = [
++ "hybrid-array",
++]
++
+ [[package]]
+ name = "block-padding"
+-version = "0.3.3"
++version = "0.4.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a8894febbff9f758034a5b8e12d87918f56dfc64a8e1fe757d65e29041538d93"
++checksum = "710f1dd022ef4e93f8a438b4ba958de7f64308434fa6a87104481645cc30068b"
+ dependencies = [
+- "generic-array",
++ "hybrid-array",
+ ]
+ 
+ [[package]]
+@@ -1027,11 +1045,11 @@ checksum = "37b2a672a2cb129a2e41c10b1224bb368f9f37a2b16b612598138befd7b37eb5"
+ 
+ [[package]]
+ name = "cbc"
+-version = "0.1.2"
++version = "0.2.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "26b52a9543ae338f279b96b0b9fed9c8093744685043739079ce85cd58f289a6"
++checksum = "ce2dc9ee5f88d11e0beb842c88b33c8a5cf0d1329c4b19494af42b07dbfe8896"
+ dependencies = [
+- "cipher",
++ "cipher 0.5.3",
+ ]
+ 
+ [[package]]
+@@ -1080,7 +1098,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "c3613f74bd2eac03dad61bd53dbe620703d4371614fe0bc3b9f04dd36fe4e818"
+ dependencies = [
+  "cfg-if",
+- "cipher",
++ "cipher 0.4.4",
+  "cpufeatures 0.2.17",
+ ]
+ 
+@@ -1092,7 +1110,7 @@ checksum = "10cd79432192d1c0f4e1a0fef9527696cc039165d729fb41b3f4f4f354c2dc35"
+ dependencies = [
+  "aead",
+  "chacha20",
+- "cipher",
++ "cipher 0.4.4",
+  "poly1305",
+  "zeroize",
+ ]
+@@ -1115,11 +1133,21 @@ version = "0.4.4"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "773f3b9af64447d2ce9850330c473515014aa235e6a783b02db81ff39e4a3dad"
+ dependencies = [
+- "crypto-common",
+- "inout",
++ "
+```
+
+**File**: `crates/op-collab-transport/Cargo.toml` (modified, +13/-6)
+```diff
+@@ -9,7 +9,13 @@ description = "Native Noise/TCP transport and LAN discovery for OP Studio collab
+ 
+ [features]
+ default = ["native"]
+-native = ["dep:keyring", "dep:secret-service", "dep:windows-sys"]
++native = [
++  "dep:keyring",
++  "dep:keyring-core",
++  "dep:secret-service",
++  "dep:zbus-secret-service-keyring-store",
++  "dep:windows-sys",
++]
+ mdns = ["native", "dep:mdns-sd"]
+ test-support = []
+ 
+@@ -44,12 +50,13 @@ windows-sys = { version = "0.61", features = [
+ ], optional = true }
+ 
+ [target.'cfg(all(target_os = "linux", not(target_env = "ohos")))'.dependencies]
+-keyring = { version = "3.6.3", default-features = false, features = [
+-  "async-io",
+-  "async-secret-service",
+-  "crypto-rust",
++# Use the explicit Secret Service store so the original connection error
++# remains available for the host's fail-closed fallback policy.
++keyring-core = { version = "1", optional = true }
++secret-service = { version = "5.2", default-features = false, optional = true }
++zbus-secret-service-keyring-store = { version = "1.0.1", features = [
++  "rt-async-io-crypto-rust",
+ ], optional = true }
+-secret-service = { version = "4", default-features = false, optional = true }
+ 
+ [dev-dependencies]
+ jian-ops-schema = { path = "../../vendor/jian/crates/jian-ops-schema" }
+```
+
+**File**: `crates/op-collab-transport/src/os_key_store.rs` (modified, +50/-23)
+```diff
+@@ -247,28 +247,50 @@ fn decode_private_key(encoded: &str) -> Result<DeviceStaticKey, KeyStoreError> {
+     result
  }
  
-+// darwin-x64 packages are smoked on Apple Silicon runners, where Rosetta
-+// translates the whole daemon on its first launch (about 12 s in 0.9.4).
-+function handshakeTimeoutMs(platform) {
-+  return platform.os === 'darwin' && platform.cpu === 'x64' ? 120_000 : 10_000;
-+}
-+
- async function firstLine(child, timeoutMs) {
-   return await new Promise((resolvePromise, rejectPromise) => {
-     let buffer = '';
-```
-
-**File**: `packages/op-doubao/scripts/verify-platform-packages.mjs` (modified, +7/-1)
-```diff
-@@ -180,7 +180,7 @@ async function smokeRuntime(platform) {
-     stdio: ['pipe', 'pipe', 'pipe'],
-   });
-   try {
--    const line = await firstLine(child, 10_000);
-+    const line = await firstLine(child, handshakeTimeoutMs(platform));
-     const handshake = parseManagedHandshake(line, platform.id);
-     if (handshake.version !== openPencil.version) throw new Error(`${platform.id}: unexpected OpenPencil version`);
-     const health = await fetch(`http://127.0.0.1:${handshake.port}/api/mcp/server`, { signal: AbortSignal.timeout(10_000) });
-@@ -220,6 +220,12 @@ async function verifyBinaryFormat(path, platform) {
-   }
- }
+-#[cfg(all(
+-    feature = "native",
+-    any(
+-        all(target_os = "linux", not(target_env = "ohos")),
+-        target_os = "macos"
+-    )
+-))]
++#[cfg(all(feature = "native", target_os = "macos"))]
+ struct KeyringEntry(keyring::Entry);
  
-+// darwin-x64 packages are smoked on Apple Silicon runners, where Rosetta
-+// translates the whole daemon on its first launch (about 12 s in 0.9.4).
-+function handshakeTimeoutMs(platform) {
-+  return platform.os === 'darwin' && platform.cpu === 'x64' ? 120_000 : 10_000;
-+}
-+
- async function firstLine(child, timeoutMs) {
-   return await new Promise((resolvePromise, rejectPromise) => {
-     let buffer = '';
-```
-
-**File**: `packages/op-dsh/scripts/verify-platform-packages.mjs` (modified, +7/-1)
-```diff
-@@ -222,7 +222,7 @@ async function smokeRuntime(platform) {
-   child.stderr.on('data', chunk => { stderr = (stderr + chunk).slice(-32_768) })
-   let smokeFailure
-   try {
--    const line = await firstLine(child, 10_000)
-+    const line = await firstLine(child, handshakeTimeoutMs(platform))
-     const handshake = parseManagedHandshake(line, platform.id)
-     if (handshake.version !== openPencil.version) {
-       throw new Error(`${platform.id}: daemon reports an unexpected OpenPencil version`)
-@@ -341,6 +341,12 @@ async function verifyBinaryFormat(path, platform) {
-   }
- }
- 
-+// darwin-x64 packages are smoked on Apple Silicon runners, where Rosetta
-+// translates the whole daemon on its first launch (about 12 s in 0.9.4).
-+function handshakeTimeoutMs(platform) {
-+  return platform.os === 'darwin' && platform.cpu === 'x64' ? 120_000 : 10_000
-+}
-+
- async function firstLine(child, timeoutMs) {
-   return await new Promise((resolvePromise, rejectPromise) => {
-     let buffer = ''
-```
-
-**File**: `packages/op-qoder/scripts/verify-platform-packages.mjs` (modified, +7/-1)
-```diff
-@@ -180,7 +180,7 @@ async function smokeRuntime(platform) {
-     stdio: ['pipe', 'pipe', 'pipe'],
-   });
-   try {
--    const line = await firstLine(child, 10_000);
-+    const line = await firstLine(child, handshakeTimeoutMs(platform));
-     const handshake = parseManagedHandshake(line, platform.id);
-     if (handshake.version !== openPencil.version) throw new Error(`${platform.id}: unexpected OpenPencil version`);
-     const health = await fetch(`http://127.0.0.1:${handshake.port}/api/mcp/server`, { signal: AbortSignal.timeout(10_000) });
-@@ -220,6 +220,12 @@ async function verifyBinaryFormat(path, platform) {
-   }
- }
- 
-+// darwin-x64 packages are smoked on Apple Silicon runners, where Rosetta
-+// translates the whole daemon on its first launch (about 12 s in 0.9.4).
-+function handshakeTimeoutMs(platform) {
-+  return platform.os === 'darwin' && platform.cpu === 'x64' ? 120_000 : 10_000;
-+}
-+
- async function firstLine(child, timeoutMs) {
-   return await new Promise((resolvePromise, rejectPromise) => {
-     let buffer = '';
-```
-
-**File**: `packages/op-qwenwork/scripts/verify-platform-packages.mjs` (modified, +7/-1)
-```diff
-@@ -182,7 +182,7 @@ async function smokeRuntime(platform) {
-     stdio: ['pipe', 'pipe', 'pipe'],
-   });
-   try {
--    const line = await firstLine(child, 10_000);
-+    const line = await firstLine(child, handshakeTimeoutMs(platform));
-     const handshake = parseManagedHandshake(line, platform.id);
-     if (handshake.version !== openPencil.version) throw new Error(`${platform.id}: unexpected OpenPencil version`);
-     const health = await fetch(`http://127.0.0.1:${handshake.port}/api/mcp/server`, { signal: AbortSignal.timeout(10_000) });
-@@ -222,6 +222,12 @@ async function verifyBinaryFormat(path, platform) {
-   }
- }
- 
-+// darwin-x64 packages are smoked on Apple Silicon runners, where Rosetta
-+// translates the whole daemon on its first launch (about 12 s in 0.9.4).
-+function handshakeTimeoutMs(platform) {
-+  return platform.os === 'darwin' && platform.cpu === 'x64' ? 120_000 : 10_000;
-+}
-+
- async function firstLine(child, timeoutMs) {
-   return await new Promise((resolvePromise, rejectPromise) => {
-     let buffer = '';
-```
-
-**File**: `packages/op-workbuddy/scripts/verify-platform-packages.mjs` (modified, +7/-1)
-```diff
-@@ -181,7 +181,7 @@ async function smokeRuntime(platform) {
-     stdio: ['pipe', 'pipe', 'pipe'],
-   });
-   try {
--    const line = await firstLine(child, 10_000);
-+    const line = await firstLine(child, handshakeTimeoutMs(platform));
-     const handshake = parseManagedHandshake(line, platform.id);
-     if (handshake.version !== openPencil.version) throw new Error(`${platform.id}: unexpected OpenPencil version`);
-     const health = await fetch(`http://127.0.0.1:${handshake.port}/api/mcp/server`, { signal: AbortSignal.timeout(10_000) });
-@@ -221,6 +221,12 @@ async function verifyBinaryFormat(path, platform) {
-   }
- }
- 
-+// darwin-x64 packages are smoked on Apple Silicon runners, where Rosetta
-+// translates the whole daemon on its first launch (about 12 s in 0.9.4).
-+function handshakeTimeoutMs(platform) {
-+  return platform.os === 'darwin' && platform.cpu === 'x64' ? 120_000 : 10_000;
-+}
-+
- async function firstLine(child, timeoutMs) {
-   return await new Promise((resolvePromise, rejectPromise) => {
-     let buffer = '';
-```
-
----
-
-### Incident Patch 2: `6f1a065c` (2026-12-17)
-**Commit Message**: fix(desktop): keep homebrew and scoop updates going when the nix manifest pr cannot be opened
-
-Repository settings bar GitHub Actions from creating pull requests, so the Nix manifest step failed every release since v0.9.2 and the package-manager job, which needs release-draft to succeed, was skipped. Homebrew and Scoop were left on v0.9.1. The branch is still pushed, so the step is now non-fatal and leaves a warning with the compare link for opening the PR by hand.
-
-**File**: `.github/workflows/rust-release.yml` (modified, +7/-0)
-```diff
-@@ -1100,7 +1100,10 @@ jobs:
-       # The release branches are protected, so publish the generated hash
-       # update through a reviewable PR instead of trying to push as the
-       # GitHub Actions bot. Re-running a release updates the same PR branch.
-+      # Not fatal: Actions may be barred from opening PRs, and package managers must still update.
-       - name: Open Nix release manifest update
-+        id: nix-pr
-+        continue-on-error: true
-         uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
-         with:
-           base: ${{ steps.nix-manifest.outputs.target-branch }}
-@@ -1114,6 +1117,10 @@ jobs:
- 
-             This PR was generated by the Rust release workflow.
- 
-+      - name: Point at the Nix manifest branch when its PR could not be opened
-+        if: steps.nix-pr.outcome == 'failure'
-+        run: echo "::warning::Open the Nix manifest PR by hand ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/compare/${{ steps.nix-manifest.outputs.target-branch }}...automation/nix-release-manifest-v${OP_VERSION}?expand=1"
-+
-   package-managers:
-     name: Update Homebrew tap and Scoop bucket
-     needs: [version, release-draft]
-```
-
----
-
-### Incident Patch 3: `27926659` (2026-12-17)
-**Commit Message**: fix(agent): treat an empty children list as a leaf when comparing navs
-
-Since #319, find_node_mut no longer walks into leaf nodes, so it stops
-giving every rectangle an empty children vector as a side effect. The
-shared-nav fingerprint still told `children: []` apart from no children:
-the active-tab retarget inserts the empty vector on one side only, so an
-injected nav never matched its reference and was replaced on every run.
-injected_nav_is_idempotent_on_second_run failed on main as a result.
-
-**File**: `crates/op-orchestrator/src/unify_shared_nav.rs` (modified, +11/-0)
-```diff
-@@ -500,6 +500,17 @@ fn blank_content_fields(value: &mut serde_json::Value) {
-             serde_json::Value::String(String::new()),
-         );
+-#[cfg(all(
+-    feature = "native",
+-    any(
+-        all(target_os = "linux", not(target_env = "ohos")),
+-        target_os = "macos"
+-    )
+-))]
++#[cfg(all(feature = "native", target_os = "macos"))]
+ impl KeyringEntry {
+     fn new() -> Result<Self, KeyStoreError> {
+         keyring::Entry::new(KEYRING_SERVICE, KEYRING_ACCOUNT)
+             .map(Self)
+             .map_err(map_keyring_error)
      }
-+    // `children: []` and no `children` are the same leaf. Mutable walks
-+    // (`PenNodeExt::children_mut`) insert the empty vector as a side effect,
-+    // so a clone that was retargeted would otherwise never match a twin that
-+    // was only read, and the pass would re-inject the nav on every run.
-+    if map
-+        .get("children")
-+        .and_then(serde_json::Value::as_array)
-+        .is_some_and(Vec::is_empty)
-+    {
-+        map.remove("children");
++
++    fn entry(&self) -> Result<&keyring::Entry, KeyStoreError> {
++        Ok(&self.0)
 +    }
-     if let Some(serde_json::Value::Array(children)) = map.get_mut("children") {
-         for child in children.iter_mut() {
-             blank_content_fields(child);
-```
-
-**File**: `crates/op-orchestrator/src/unify_shared_nav_tests.rs` (modified, +15/-0)
-```diff
-@@ -581,3 +581,18 @@ fn injected_nav_still_gets_wired_by_wire_screen_navigation() {
-         );
++}
++
++#[cfg(all(feature = "native", target_os = "linux", not(target_env = "ohos")))]
++use keyring_core as keyring;
++
++#[cfg(all(feature = "native", target_os = "linux", not(target_env = "ohos")))]
++struct KeyringEntry(std::cell::OnceCell<keyring::Entry>);
++
++#[cfg(all(feature = "native", target_os = "linux", not(target_env = "ohos")))]
++impl KeyringEntry {
++    fn new() -> Result<Self, KeyStoreError> {
++        // Store::new opens a D-Bus session. Defer it until the first read.
++        Ok(Self(std::cell::OnceCell::new()))
++    }
++
++    fn entry(&self) -> Result<&keyring::Entry, KeyStoreError> {
++        use keyring::api::CredentialStoreApi;
++        use zbus_secret_service_keyring_store::Store;
++
++        if let Some(entry) = self.0.get() {
++            return Ok(entry);
++        }
++        // Match the service, username and explicit default target written by
++        // keyring 3. A different collection must never supply the device key.
++        let modifiers = std::collections::HashMap::from([("target", "default")]);
++        let entry = Store::new()
++            .and_then(|store| store.build(KEYRING_SERVICE, KEYRING_ACCOUNT, Some(&modifiers)))
++            .map_err(map_keyring_error)?;
++        Ok(self.0.get_or_init(|| entry))
++    }
+ }
+ 
+ #[cfg(all(
+@@ -280,15 +302,15 @@ impl KeyringEntry {
+ ))]
+ impl CredentialEntry for KeyringEntry {
+     fn load(&self) -> Result<Option<Zeroizing<String>>, KeyStoreError> {
+-        match self.0.get_password() {
++        match self.entry()?.get_password() {
+             Ok(value) => Ok(Some(Zeroizing::new(value))),
+             Err(keyring::Error::NoEntry) => Ok(None),
+             Err(error) => Err(map_keyring_error(error)),
+         }
+     }
+ 
+     fn store(&self, value: &str) -> Result<(), KeyStoreError> {
+-        self.0.set_password(value).map_err(map_keyring_error)
++        self.entry()?.set_password(value).map_err(map_keyring_error)
      }
  }
+ 
+@@ -502,17 +524,22 @@ mod tests {
+     #[cfg(all(feature = "native", target_os = "linux", not(target_env = "ohos")))]
+     #[test]
+     fn linux_absent_secret_service_is_distinct_from_access_or_runtime_failures() {
++        use secret_service::Error;
++        use zbus_secret_service_keyring_store::errors::decode_error;
 +
+         assert!(matches!(
+-            map_keyring_error(keyring::Error::PlatformFailure(Box::new(
+-                secret_service::Error::Unavailable
+-            ))),
++            map_keyring_error(decode_error(Error::Unavailable)),
+             KeyStoreError::PlatformStoreUnavailable
+         ));
++        for error in [Error::Locked, Error::Prompt, Error::NoResult] {
++            assert!(matches!(
++                map_keyring_error(decode_error(error)),
++                KeyStoreError::PlatformStoreAccessDenied
++            ));
++        }
+         assert!(matches!(
+-            map_keyring_error(keyring::Error::NoStorageAccess(Box::new(
+-                secret_service::Error::Locked
+-            ))),
+-            KeyStoreError::PlatformStoreAccessDenied
++            map_keyring_error(keyring::Error::Ambiguous(Vec::new())),
++            KeyStoreError::UnsafePlatformEntry
+         ));
+         assert!(matches!(
+             map_keyring_error(keyring::Error::PlatformFailure(Box::new(
+```
+
+**File**: `crates/op-host-desktop/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -215,7 +215,7 @@ winit = { package = "casement", path = "../../vendor/casement", default-features
+ serde = { workspace = true }
+ serde_json = { workspace = true }
+ toml_edit = "0.25"
+-rfd = "0.14"
++rfd = "0.16.1"
+ # OS clipboard for Cmd+C / Cmd+V / Cmd+X, including canvas images.
+ # Native Wayland access is opt-in in arboard; without this feature a
+ # Wayland session still probes X11/XWayland and misses clipboard offers
+```
+
+**File**: `deny.toml` (modified, +7/-19)
+```diff
+@@ -66,25 +66,13 @@ ignore = [
+   # zbus_xml bump their quick-xml requirement to >= 0.41.
+   "RUSTSEC-2026-0194",
+   "RUSTSEC-2026-0195",
+-  # zvariant 4/5 is unmaintained, with no patched standalone release. Linux
+-  # paths: rfd -> ashpd and keyring -> secret-service require zbus 4;
+-  # accesskit_unix -> atspi requires zbus 5 and zvariant 5 directly.
+-  # zbus 6 absorbs the wire types, but these upstream major constraints
+-  # prevent a lockfile-only migration. Recheck by 2027-01-20, or sooner when
+-  # ashpd, keyring/secret-service and accesskit/atspi support zbus 6.
+-  "RUSTSEC-2026-0370",
+-  # zbus_names 3/4 is unmaintained and has no patched standalone release.
+-  # It comes through the same Linux rfd/ashpd, keyring/secret-service and
+-  # accesskit/atspi -> zbus 4/5 chains. zbus 6 merges it into `names`, but
+-  # the upstream constraints above exclude 6. Recheck by 2027-01-20, or
+-  # when those consumers adopt zbus 6.
+-  "RUSTSEC-2026-0371",
+-  # zvariant_derive 4/5 is the unmaintained derive dependency of zvariant
+-  # in the Linux chains above; atspi also uses zbus_xml/zbus-lockstep with
+-  # zvariant 5. No patched standalone version exists; replacing zbus alone
+-  # cannot remove these direct requirements. Recheck by 2027-01-20, or
+-  # when ashpd, keyring/secret-service and accesskit/atspi adopt zbus 6.
+-  "RUSTSEC-2026-0372",
++  # These standalone crates are marked unmaintained. Linux file dialogs
++  # (ashpd), Secret Service and accessibility (accesskit/atspi) share zbus
++  # 5, and atspi also requires zvariant 5 directly. Recheck by 2027-01-20
++  # or when all three paths can migrate to zbus 6.
++  "RUSTSEC-2026-0370", # zvariant
++  "RUSTSEC-2026-0371", # zbus_names
++  "RUSTSEC-2026-0372", # zvariant_derive
+   # curve25519-dalek 4.1.3 AVX-512 scalar multiplication bug. Per the upstream
+   # advisory, 4.0.0-4.1.3 is ONLY affected when compiled on nightly Rust on an
+   # AVX-512 CPU; stable Rust builds are unaffected ("or compile on stable") and
+```
+
+---
+
+### Incident Patch 2: `c0f84331` (2026-12-27)
+**Commit Message**: feat(renderer): pin Jian loft geometry and glTF vertex colors (#417)
+
+* feat(renderer): pin Jian profile meshes and glTF vertex colors
+
+* test(renderer): follow the Jian mesh regression tests
+
+**File**: `vendor/jian` (modified, +1/-1)
+```diff
+@@ -1 +1 @@
+-Subproject commit d02f042d8e8832455176ec692cd71cf79873a944
++Subproject commit 978b487385608392060efe8051b8da3f504d5609
+```
+
+---
+
+### Incident Patch 3: `9e95f4fb` (2026-12-30)
+**Commit Message**: Merge pull request #433 from wilderchavezl/fix/web-new-keeps-account-collab
+
+fix(web): keep the account and collaboration buttons after New
+
+**File**: `crates/op-host-web/src/dom_io/document_io.rs` (modified, +11/-0)
+```diff
+@@ -211,7 +211,18 @@ pub(super) fn open_recent_document<C: RepaintContext + 'static>(inner: &InnerRc<
+ 
+ /// File → New: fresh starter document, app preferences carried over,
+ /// viewport fit to the blank starter frame (desktop `FileAction::New`).
++/// Refused during a live session, which would sync the blank page to every peer.
+ pub(super) fn new_document<C: RepaintContext + 'static>(inner: &InnerRc<C>) {
++    {
++        let mut b = inner.borrow_mut();
++        if !b
++            .host_mut()
++            .collab_allows_user_action(op_editor_core::CollabGateAction::ReplaceDocument)
++        {
++            let _ = b.repaint();
++            return;
++        }
++    }
+     begin_document_replacement(inner);
+     let mut b = inner.borrow_mut();
+     let mut state = op_editor_core::EditorState::starter();
+```
+
+**File**: `crates/op-host-web/src/file_actions.rs` (modified, +5/-0)
+```diff
+@@ -389,6 +389,11 @@ pub fn preserve_app_preferences(previous: &EditorState, next: &mut EditorState)
+     next.editor_ui.pending_locale = previous.editor_ui.pending_locale;
+     next.editor_ui.locale_persistence_override = previous.editor_ui.locale_persistence_override;
+     next.editor_ui.host_locale_override = previous.editor_ui.host_locale_override;
++    // Account and collaboration mirror the daemon, not the document; an idle
++    // collaboration state is only pulled again when it changes there.
++    next.editor_ui.account_ui_available = previous.editor_ui.account_ui_available;
++    next.editor_ui.account = previous.editor_ui.account.clone();
++    next.editor_ui.collab = previous.editor_ui.collab.clone();
+     next.editor_ui.recent_files = previous.editor_ui.recent_files.clone();
+     next.editor_ui.font_import_supported = previous.editor_ui.font_import_supported;
+     next.editor_ui.scene_template_center.save_current_supported = previous
+```
+
+**File**: `crates/op-host-web/src/file_actions_tests.rs` (modified, +24/-0)
+```diff
+@@ -91,6 +91,30 @@ fn app_preferences_preserve_the_pencil_cursor_and_agent_swarm() {
+     assert!(next.editor_ui.agent_swarm_enabled);
+ }
+ 
 +#[test]
-+fn style_fingerprint_treats_an_empty_children_list_as_a_leaf() {
-+    // `children_mut` inserts `children: []` on leaves it walks through; a
-+    // retargeted clone must still match a twin that was only read.
-+    let leaf: PenNode = serde_json::from_value(serde_json::json!({
-+        "type": "rectangle", "id": "a", "width": 20.0, "height": 2.0,
-+    }))
-+    .expect("valid node");
-+    let walked: PenNode = serde_json::from_value(serde_json::json!({
-+        "type": "rectangle", "id": "b", "width": 20.0, "height": 2.0, "children": [],
-+    }))
-+    .expect("valid node");
-+    assert_eq!(style_fingerprint(&leaf), style_fingerprint(&walked));
++fn app_preferences_preserve_the_account_and_collaboration_chrome() {
++    let mut previous = EditorState::new();
++    previous.editor_ui.account_ui_available = true;
++    previous.editor_ui.account = op_editor_core::AccountState::SignedIn {
++        display_name: "Ada".into(),
++        username: "ada".into(),
++    };
++    previous
++        .editor_ui
++        .collab
++        .set_availability(op_editor_core::CollabAvailability::Ready);
++    let mut next = EditorState::starter();
++
++    preserve_app_preferences(&previous, &mut next);
++
++    assert!(next.editor_ui.account_ui_available);
++    assert_eq!(next.editor_ui.account, previous.editor_ui.account);
++    assert_eq!(
++        next.editor_ui.collab.availability,
++        op_editor_core::CollabAvailability::Ready
++    );
 +}
++
+ #[test]
+ fn app_preferences_preserve_runtime_font_availability() {
+     let mut previous = EditorState::new();
+```
+
+**File**: `crates/op-host-web/src/widget_host/host_lifecycle.rs` (modified, +15/-0)
+```diff
+@@ -290,6 +290,21 @@ impl WidgetHost {
+         self.collab_id_allocator.is_some()
+     }
+ 
++    /// Whether the session policy admits a user `action`; a refusal shows its
++    /// reason as a panel notice. Mirrors the native host's method.
++    pub(crate) fn collab_allows_user_action(
++        &mut self,
++        action: op_editor_core::CollabGateAction,
++    ) -> bool {
++        let collab = &mut self.editor_state.editor_ui.collab;
++        let Err(reason) = collab.gate(action, op_editor_core::CollabEditSource::User) else {
++            return true;
++        };
++        collab.set_notice(reason.notice_kind(), self.now_ms);
++        self.mark_dirty();
++        false
++    }
++
+     /// Surface an exhausted / invalid namespace as a panel notice.
+     ///
+     /// An allocation failure during a session is not something the user can act
+```
+
+**File**: `crates/op-host-web/src/widget_host/io_tests.rs` (modified, +29/-0)
+```diff
+@@ -231,6 +231,35 @@ fn drain_file_action_clear_recent_matches_desktop_state_change() {
+     assert_eq!(borrowed.repaint_count, 1);
+ }
+ 
++#[test]
++fn drain_file_action_new_keeps_the_document_of_a_live_session() {
++    let mut host = WidgetHost::new();
++    host.editor_state.editor_ui.file_name_display = Some("shared.op".to_string());
++    host.editor_state
++        .editor_ui
++        .collab
++        .set_phase(op_editor_core::CollabConnectionPhase::Active);
++    host.editor_state.editor_ui.pending_file_action = Some(FileAction::New);
++    let epoch = host.document_epoch();
++    let inner = Rc::new(RefCell::new(TestRepaintContext::new(host)));
++
++    crate::dom_io::drain_pending_file_action(&inner);
++
++    let b = inner.borrow();
++    let ui = &b.host.editor_state.editor_ui;
++    assert_eq!(b.host.document_epoch(), epoch);
++    assert_eq!(ui.file_name_display.as_deref(), Some("shared.op"));
++    assert_eq!(
++        ui.collab.phase,
++        op_editor_core::CollabConnectionPhase::Active
++    );
++    assert_eq!(
++        ui.collab.notice.map(|notice| notice.kind),
++        Some(op_editor_core::CollabGateReason::LeaveSessionFirst.notice_kind())
++    );
++    assert_eq!(b.repaint_count, 1);
++}
++
+ #[test]
+ fn drain_design_md_auto_generate_consumes_empty_document_request() {
+     let mut host = WidgetHost::new();
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #331** (2026-12-19): feat(editor): 区分原型预览与幻灯片放映，支持从当前页放映和逐页播放入场动画 (@ArvinChen9539)
-- **PR #329** (2026-12-18): feat(editor): 支持原型连线调节、预览热点提示与 MCP 流程验证 (@ArvinChen9539)
-- **PR #327** (2026-12-17): chore(release): update Nix release manifest for v0.9.4 (@Kayshen-X)
-- **PR #326** (2026-12-17): fix(panels): 修复画布左下角 Agent 输入框无法收起的问题 (@ArvinChen9539)
-- **PR #324** (2026-12-17): fix(canvas): 恢复空格平移的光标反馈并为画板标题增加移动光标 (@ArvinChen9539)
-- **PR #323** (2026-12-17): fix(editor): 恢复左侧工具栏及其他编辑器控件的悬停文字提示 (@ArvinChen9539)
+- **PR #434** (2026-12-30): feat(desktop): match the window controls to the operating system (@wilderchavezl)
+- **PR #433** (2026-12-30): fix(web): keep the account and collaboration buttons after New (@wilderchavezl)
+- **PR #431** (2026-12-29): feat(panels): preview Home examples and clarify the Studio breadcrumb (@Kayshen-X)
+- **PR #430** (2026-12-29): chore(release): update Nix release manifest for v0.11.1 (@Kayshen-X)
+- **PR #429** (2026-12-29): fix(mcp): clarify single-element annotation placement in the collapsed state (@ArvinChen9539)
+- **PR #428** (2026-12-29): fix(editor): start prototype preview on the selected artboard and limit it to the active page (@ArvinChen9539)
 
 ---
 
@@ -2083,37 +2453,110 @@ injected_nav_is_idempotent_on_second_run failed on main as a result.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget
+## X. desktop): move Linux D-Bus consumers to patched zbus 5.19.1
 
 **RULE**:
-When implementing operations in `packages/op-codex/scripts/verify-platform-packages.mjs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ZSeven-W/op-studio. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ZSeven-W/op-studio. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e773f6e1`: agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4538a4de`: desktop): move Linux D-Bus consumers to patched zbus 5.19.1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/op-codex/scripts/verify-platform-packages.mjs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    const line = await firstLine(child, handshakeTimeoutMs(platform));
-// darwin-x64 packages are smoked on Apple Silicon runners, where Rosetta
-// translates the whole daemon on its first launch (about 12 s in 0.9.4).
-function handshakeTimeoutMs(platform) {
-  return platform.os === 'darwin' && platform.cpu === 'x64' ? 120_000 : 10_000;
-}
+ "zvariant",
+ "zbus",
+ "crypto-common 0.1.7",
+ "cipher 0.4.4",
+[[package]]
+name = "aes"
+version = "0.9.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "fc0fc36d7440d015b45468ba08a21e80e056ebbd014c611c6298bb7503e04bd1"
+dependencies = [
+ "cipher 0.5.3",
+ "cpubits",
+ "cpufeatures 0.3.0",
+]
 
+ "aes 0.8.4",
+ "cipher 0.4.4",
+ "sha2 0.10.9",
+version = "0.11.1"
+checksum = "d2f3f79755c74fd155000314eb349864caa787c6592eace6c6882dad873d9c39"
+ "rand 0.9.4",
+ "raw-window-handle",
+ "wayland-backend",
+ "wayland-client",
+ "wayland-protocols",
+ "zbus",
+ "zbus",
+ "zbus_names",
+ "zvariant",
+ "zbus",
+ "digest 0.10.7",
+[[package]]
+name = "block-buffer"
+version = "0.12.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "43e7eabd7bc4da18c621ff9b7b3c6709f373bc4894616cdc37a72d4cf98b5e88"
+dependencies = [
+ "hybrid-array",
+]
+
+version = "0.4.2"
+checksum = "710f1dd022ef4e93f8a438b4ba958de7f64308434fa6a87104481645cc30068b"
+ "hybrid-array",
+version = "0.2.1"
+checksum = "ce2dc9ee5f88d11e0beb842c88b33c8a5cf0d1329c4b19494af42b07dbfe8896"
+ "cipher 0.5.3",
+ "cipher 0.4.4",
+ "cipher 0.4.4",
+ "
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    const line = await firstLine(child, 10_000);
+ "zvariant 5.12.0",
+ "zbus 5.16.0",
+ "crypto-common",
+ "cipher",
+ "aes",
+ "cipher",
+ "sha2",
+version = "0.8.1"
+checksum = "dd884d7c72877a94102c3715f3b1cd09ff4fac28221add3e57cfbe25c236d093"
+ "rand 0.8.6",
+ "zbus 4.4.0",
+ "zbus 5.16.0",
+ "zbus_names 4.3.2",
+ "zvariant 5.12.0",
+ "zbus 5.16.0",
+ "digest",
+[[package]]
+name = "block"
+version = "0.1.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0d8c1fef690941d3e7788d328517591fecc684c084084702d6ff1641e993699a"
+
+version = "0.3.3"
+checksum = "a8894febbff9f758034a5b8e12d87918f56dfc64a8e1fe757d65e29041538d93"
+ "generic-array",
+version = "0.1.2"
+checksum = "26b52a9543ae338f279b96b0b9fed9c8093744685043739079ce85cd58f289a6"
+ "cipher",
+ "cipher",
+ "cipher",
+ "crypto-common",
+ "inout",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e773f6e1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4538a4de` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

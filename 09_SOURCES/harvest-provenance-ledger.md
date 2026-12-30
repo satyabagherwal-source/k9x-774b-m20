@@ -22861,3 +22861,7 @@ Every entry in this ledger must capture:
 | `learn-github-mahmud0808-teledrive` | `https://github.com/Mahmud0808/TeleDrive` | `e88ff9cc` | Multi-dimensional audit evidence | 2026-12-30T11:47:40.385Z |
 | `learn-github-prometheus-prometheus` | `https://github.com/prometheus/prometheus` | `6aea7b8f` | Multi-dimensional audit evidence | 2026-12-30T11:47:43.642Z |
 | `learn-github-apple-foundationdb` | `https://github.com/apple/foundationdb` | `189ad2c8` | Multi-dimensional audit evidence | 2026-12-30T11:47:47.800Z |
+| `learn-huggingface-huggingfacebio-carbon-x` | `https://huggingface.co/HuggingFaceBio/Carbon-X` | `hf-hugging` | Multi-dimensional audit evidence | 2026-12-30T12:08:01.036Z |
+| `learn-github-zseven-w-op-studio` | `https://github.com/ZSeven-W/op-studio` | `8ce1aee6` | Multi-dimensional audit evidence | 2026-12-30T12:08:09.619Z |
+| `learn-github-fabio-rovai-open-ontologies` | `https://github.com/fabio-rovai/open-ontologies` | `5cef3a55` | Multi-dimensional audit evidence | 2026-12-30T12:08:11.580Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `317b6d83` | Multi-dimensional audit evidence | 2026-12-30T12:08:19.141Z |

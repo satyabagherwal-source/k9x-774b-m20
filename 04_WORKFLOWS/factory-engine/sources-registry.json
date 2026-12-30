@@ -53,9 +53,9 @@
   "gravitl-netmaker": {
     "name": "netmaker",
     "officialUrl": "https://github.com/gravitl/netmaker",
-    "lastChecked": "2026-12-30T03:01:29.342Z",
+    "lastChecked": "2026-12-30T12:08:07.470Z",
     "revisionIdentifier": "33388992",
-    "lastVerified": "2026-12-30T03:01:29.342Z"
+    "lastVerified": "2026-12-30T12:08:07.470Z"
   },
   "mintplex-labs-anything-llm": {
     "name": "anything-llm",
@@ -87,8 +87,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-30T11:47:51.959Z",
-    "lastVerified": "2026-12-30T11:47:51.959Z",
+    "lastChecked": "2026-12-30T12:08:23.591Z",
+    "lastVerified": "2026-12-30T12:08:23.591Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -257,9 +257,9 @@
   "herdrdev-herdr": {
     "name": "herdr",
     "officialUrl": "https://github.com/herdrdev/herdr",
-    "lastChecked": "2026-12-28T12:50:10.993Z",
+    "lastChecked": "2026-12-30T12:07:57.472Z",
     "revisionIdentifier": "fc0f99a5",
-    "lastVerified": "2026-12-28T12:50:10.993Z"
+    "lastVerified": "2026-12-30T12:07:57.472Z"
   },
   "hf-abenzerps-qwen-image-2.1-uncensored-gguf": {
     "name": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
@@ -307,22 +307,21 @@
     "lastVerified": "2026-12-29T13:18:01.231Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "Nucleoid",
+    "name": "NucleoidAI/Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-30T10:27:15.162Z",
-    "lastVerified": "2026-12-30T10:27:15.162Z",
+    "lastChecked": "2026-12-30T12:08:17.482Z",
+    "lastVerified": "2026-12-30T12:08:17.482Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "0fb8ef492119499fe98cba0d5f98618bf85772c538ae243a82fe13e8d19f5da7",
-    "promotedRulesCount": 3,
+    "contentHash": "be77b03d89814b9a5af514a93fd3094076f8222a0e5f80b75d2dbb836ff240cc",
+    "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "68ec5dcf"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "lapce-lapce": {
     "name": "lapce/lapce",
@@ -5361,12 +5360,12 @@
     "lastVerified": "2026-12-30T04:23:47.756Z"
   },
   "arangodb-arangodb": {
-    "name": "arangodb/arangodb",
+    "name": "arangodb",
     "officialUrl": "https://github.com/arangodb/arangodb",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-29T00:54:30.709Z",
-    "lastVerified": "2026-12-29T00:54:30.709Z",
+    "lastChecked": "2026-12-30T12:08:10.339Z",
+    "lastVerified": "2026-12-30T12:08:10.339Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-arangodb-arangodb",
@@ -5375,7 +5374,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "4cf3fd19"
   },
   "cloudwego-volo": {
     "name": "volo",
@@ -6872,14 +6872,14 @@
     "officialUrl": "https://github.com/fabio-rovai/open-ontologies",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-29T04:19:55.213Z",
-    "lastVerified": "2026-12-29T04:19:55.213Z",
+    "lastChecked": "2026-12-30T12:08:09.635Z",
+    "lastVerified": "2026-12-30T12:08:09.635Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-fabio-rovai-open-ontologies",
-    "contentHash": "a19227084f353c4c82b3c0baccefb77b4d7bad4f403c3e3b875ec8cb3017f28b",
+    "contentHash": "9c543ea1bf772c5e698c0e4256943dd46e4042111e1c680c68ce6931d4e15dae",
     "promotedRulesCount": 1,
-    "recentFixesCount": 7,
+    "recentFixesCount": 5,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -12766,6 +12766,40 @@
     "contentHash": "9ba66edafa4828fb9284ddc9eb40343eec5a3b5875335352544d93819e99a091",
     "promotedRulesCount": 1,
     "recentFixesCount": 3,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-huggingfacebio-carbon-x": {
+    "name": "HuggingFaceBio/Carbon-X",
+    "officialUrl": "https://huggingface.co/HuggingFaceBio/Carbon-X",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-30T12:08:00.043Z",
+    "lastVerified": "2026-12-30T12:08:00.043Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-huggingfacebio-carbon-x",
+    "contentHash": "89b633486908c0420171fb05d399a6fd0b9507bff12adcf6b4c846fe75dc209b",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "zseven-w-op-studio": {
+    "name": "ZSeven-W/op-studio",
+    "officialUrl": "https://github.com/ZSeven-W/op-studio",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-30T12:08:07.952Z",
+    "lastVerified": "2026-12-30T12:08:07.952Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-zseven-w-op-studio",
+    "contentHash": "d2ca79bf5705334d7d2b33064fa50dcded4aefa47631a3c9d01555762a6e0be0",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 19,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

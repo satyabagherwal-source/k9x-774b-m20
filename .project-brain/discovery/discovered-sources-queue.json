@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-30T11:47:58.428Z",
+  "updated_at": "2026-12-30T12:08:27.379Z",
   "stats": {
-    "total_discovered": 24609,
+    "total_discovered": 24610,
     "approved_pending_harvest": 23415,
     "harvested_count": 0,
-    "rejected_count": 1194,
+    "rejected_count": 1195,
     "category_distribution": {
       "COMMUNITY_AND_EXPERT": 23376,
       "OFFICIAL_DOCUMENTATION": 711,
-      "STANDARDS_AND_SPECIFICATIONS": 280,
+      "STANDARDS_AND_SPECIFICATIONS": 281,
       "ENGINEERING_BLOGS": 16,
       "SECURITY_ADVISORIES": 202,
       "LEGAL_AND_REGULATORY": 6,
@@ -533075,6 +533075,21 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mahmud0808-teledrive-learnings.md",
         "fileName": "mahmud0808-teledrive-learnings.md"
+      }
+    },
+    "SRC-10799F55D42A": {
+      "id": "SRC-10799F55D42A",
+      "url": "http://www.w3.org/2003/11/swrl",
+      "title": "http://www.w3.org/2003/11/swrl",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "discovered_at": "2026-12-30T12:08:27.379Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md",
+        "fileName": "fabio-rovai-open-ontologies-learnings.md"
       }
     }
   }

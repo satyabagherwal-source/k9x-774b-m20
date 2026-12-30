@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-30T11:47:59.790Z",
+  "last_updated": "2026-12-30T12:08:28.789Z",
   "total_verified_learnings": 9452,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42888,
+  "total_items": 42896,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -240248,8 +240248,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "68ec5dcf",
-      "content_hash": "0fb8ef492119499fe98cba0d5f98618bf85772c538ae243a82fe13e8d19f5da7",
+      "source_version": "317b6d83",
+      "content_hash": "be77b03d89814b9a5af514a93fd3094076f8222a0e5f80b75d2dbb836ff240cc",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -241482,6 +241482,11 @@
           "number": 16598,
           "title": "Argument-Trie Multi-Key Memoization with Weak Reference Roots",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16620,
+          "title": "Add ARC dataset for puzzle 496994bd",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241489,7 +241494,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T08:46:14.461Z",
+      "verified_at": "2026-12-30T12:08:18.682Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241543,10 +241548,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "68ec5dcf",
-      "content_hash": "22993150b445b799f3a7a9d16294b8c4d71df795b561d3d51b64bf82f0ce3748",
+      "source_version": "317b6d83",
+      "content_hash": "4c6119d8f372a9e94709f857d6746dd2187e2772b54a5d1ae7e79876b6f625af",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T08:46:17.588Z"
+      "persisted_at": "2026-12-30T12:08:20.686Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -243879,10 +243884,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "68ec5dcf",
-      "content_hash": "4810d460bf7ca7931e957fe48b8ccc74cac3b2de7677a00ad9487dcdc726b9f1",
+      "source_version": "317b6d83",
+      "content_hash": "ad3972244a80ae759978d4830d6e7b1ee9b1a92e8ec5e774ca3e37497caee8b7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-30T08:46:16.600Z"
+      "persisted_at": "2026-12-30T12:08:19.901Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -273061,8 +273066,8 @@
       "slug": "fabio-rovai-open-ontologies",
       "platform": "github",
       "source_url": "https://github.com/fabio-rovai/open-ontologies",
-      "source_version": "2a9cc55f",
-      "content_hash": "a19227084f353c4c82b3c0baccefb77b4d7bad4f403c3e3b875ec8cb3017f28b",
+      "source_version": "5cef3a55",
+      "content_hash": "9c543ea1bf772c5e698c0e4256943dd46e4042111e1c680c68ce6931d4e15dae",
       "dossier_path": "07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md",
       "promoted_rules": [
@@ -273140,6 +273145,11 @@
           "number": 16369,
           "title": "The cache readers and the tools that drop or rebuild the store run without resto",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16619,
+          "title": "The changelog records the mixed property cycle fix",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -273147,7 +273157,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T04:19:57.181Z",
+      "verified_at": "2026-12-30T12:08:10.989Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -273189,10 +273199,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-fabio-rovai-open-ontologies-architecture-intelligence-fabio-rovai-open-ontologie.md",
       "title": "Architecture Intelligence: fabio-rovai/open-ontologies Core Invariants",
       "repository": "fabio-rovai/open-ontologies",
-      "source_version": "7805bf34",
-      "content_hash": "f2e180fa41afc7ac18e81be7b6d7ef82bf121aa2e39d2327dd2357abe05af1c1",
+      "source_version": "5cef3a55",
+      "content_hash": "3efa6274f9256ef47c2a13316e512c697927b543aee93a0addb95c027a629e1d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-27T20:02:44.933Z"
+      "persisted_at": "2026-12-30T12:08:12.324Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-fabio-rovai-open-ontologies": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-fabio-rovai-open-ontologies",
@@ -273201,10 +273211,10 @@
       "relative_path": "08_VERIFICATION/fabio-rovai-open-ontologies-verification-protocol-empirical-defect-shield-for-fa.md",
       "title": "Verification Protocol: Empirical Defect Shield for fabio-rovai/open-ontologies",
       "repository": "fabio-rovai/open-ontologies",
-      "source_version": "2a9cc55f",
-      "content_hash": "5fda4ba590d2cb952fc85e2026e71bea9bd81a918c591b3edca80c5462518849",
+      "source_version": "5cef3a55",
+      "content_hash": "be961931565801ae94614829978719b58de15fadad457cea6ed9cdce09854fe2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T04:19:59.314Z"
+      "persisted_at": "2026-12-30T12:08:12.742Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-conwayresearch-underdog-woof-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-conwayresearch-underdog-woof-learnings-core-i",
@@ -273226,9 +273236,9 @@
       "title": "Architecture Intelligence: fabio-rovai-open-ontologies-learnings Core Invariants",
       "repository": "fabio-rovai-open-ontologies-learnings",
       "source_version": "HEAD",
-      "content_hash": "fac92b83af0003c3b36b21100564123e252d273a23eef46f6a719d1ff60ab476",
+      "content_hash": "47937ba2c1644bb48d9c5281f4221a919ae00663a61a70016c1cd04d53b207b2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-27T20:03:39.597Z"
+      "persisted_at": "2026-12-30T12:08:28.410Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-fabio-rovai-open-ontologies-le": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-fabio-rovai-open-ontologies-le",
@@ -273238,9 +273248,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for fabio-rovai-open-ontologies-learnings",
       "repository": "fabio-rovai-open-ontologies-learnings",
       "source_version": "HEAD",
-      "content_hash": "f948fdf9d5813d09ae3b20c6531971cfcffa22e5c85a4d5bba70734652fa3291",
+      "content_hash": "88bda8998616f997b16b5fda3b670e5f58666b193c3f799f95bd9674a7684dc1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T04:20:12.215Z"
+      "persisted_at": "2026-12-30T12:08:28.789Z"
     },
     "learn-huggingface-cactus-compute-mirage": {
       "learning_id": "learn-huggingface-cactus-compute-mirage",
@@ -305908,7 +305918,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/HuggingFaceBio/Carbon-X",
       "source_version": "hf-huggingfacebio-carbon-x",
-      "content_hash": "600913e2c6fb71ef3dd65e347d66d27aaaef58cc538e7c75fd6048cbfa2c9f83",
+      "content_hash": "89b633486908c0420171fb05d399a6fd0b9507bff12adcf6b4c846fe75dc209b",
       "dossier_path": "07_PROJECT_LEARNING/hf-huggingfacebio-carbon-x-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-huggingfacebio-carbon-x-learnings.md",
       "promoted_rules": [
@@ -305933,7 +305943,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T07:35:14.493Z",
+      "verified_at": "2026-12-30T12:08:00.617Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -305950,9 +305960,9 @@
       "title": "Research & Knowledge Intelligence: HuggingFaceBio/Carbon-X Core Invariants",
       "repository": "HuggingFaceBio/Carbon-X",
       "source_version": "hf-huggingfacebio-carbon-x",
-      "content_hash": "ae063dc0077b3e0135469bbe85c849c70bcf9dcad3ac34f17b23d1b054177378",
+      "content_hash": "cfe28864b3b088d9df201cba238af4978ed14808134c9acfa4bc9493147ad64a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T07:35:15.512Z"
+      "persisted_at": "2026-12-30T12:08:01.466Z"
     },
     "domain_intelligence-technical-construction-intelligence-flux-iac-tofu-controller-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-flux-iac-tofu-controller-core-invariants",
@@ -305986,9 +305996,9 @@
       "title": "Research & Knowledge Intelligence: hf-huggingfacebio-carbon-x-learnings Core Invariants",
       "repository": "hf-huggingfacebio-carbon-x-learnings",
       "source_version": "HEAD",
-      "content_hash": "3affa0ffc39efd8b177fc3e67331f9f1fb3667a2f219cd03a7f04844d557a423",
+      "content_hash": "3c58c75e3bbb47858dd39e5480505c4b65564ebcfa4724842cd115a04d00df43",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T07:36:04.904Z"
+      "persisted_at": "2026-12-30T12:08:24.241Z"
     },
     "candidate_directive-deps-bump-go-opentelemetry-io-otel-trace-from-1-45-0-to-1-47-0": {
       "item_id": "candidate_directive-deps-bump-go-opentelemetry-io-otel-trace-from-1-45-0-to-1-47-0",
@@ -378271,10 +378281,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "68ec5dcf",
-      "content_hash": "60a8e642995586c18058dba96fbdf32baf78db180080bb7959e67e208e7ef362",
+      "source_version": "317b6d83",
+      "content_hash": "9dfbeeae401e2f2252ee9c9ed299ea0d33f5971b968d0759bffcadea59b9327f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-30T08:46:16.970Z"
+      "persisted_at": "2026-12-30T12:08:20.345Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -548934,13 +548944,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "ZSeven-W/op-studio",
       "repository": "ZSeven-W/op-studio",
-      "slug": "zseven-w-openpencil",
+      "slug": "zseven-w-op-studio",
       "platform": "github",
-      "source_url": "https://github.com/ZSeven-W/openpencil",
-      "source_version": "08571b93",
-      "content_hash": "47278faaf38ed559c46a3a506e3d740a8769ccf90b6c18925e6a0bc34ece7fbd",
-      "dossier_path": "07_PROJECT_LEARNING/zseven-w-openpencil-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/zseven-w-openpencil-learnings.md",
+      "source_url": "https://github.com/ZSeven-W/op-studio",
+      "source_version": "8ce1aee6",
+      "content_hash": "d2ca79bf5705334d7d2b33064fa50dcded4aefa47631a3c9d01555762a6e0be0",
+      "dossier_path": "07_PROJECT_LEARNING/zseven-w-op-studio-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/zseven-w-op-studio-learnings.md",
       "promoted_rules": [
         {
           "number": 15074,
@@ -548956,6 +548966,11 @@
           "number": 16116,
           "title": "show and drag the layer panel's scrollbars",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16618,
+          "title": "move Linux D-Bus consumers to patched zbus 5.19.1",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -548963,7 +548978,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T04:37:39.386Z",
+      "verified_at": "2026-12-30T12:08:09.149Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -549080,9 +549095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "0b8c098f75119b044421c0e586e6baeb4924da4333c22750de4273c5c7221dca",
+      "content_hash": "dcb8f9b5b043a52acc430671714f45b1a87775bde214b1af2811fd4eefdb7eb9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T22:35:07.480Z"
+      "persisted_at": "2026-12-30T12:08:26.460Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",
@@ -605199,6 +605214,108 @@
       "content_hash": "b7a342ffd761424d891aeebbb2b1e199c9414caa79949e2d471da5a701d79d4b",
       "domain_letter": "D",
       "persisted_at": "2026-12-30T11:47:48.209Z"
+    },
+    "rule-16618": {
+      "learning_id": "rule-16618",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16618,
+      "title": "move Linux D-Bus consumers to patched zbus 5.19.1",
+      "source_url": "https://github.com/ZSeven-W/op-studio",
+      "source_version": "8ce1aee6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T12:08:09.149Z"
+    },
+    "candidate_directive-move-linux-d-bus-consumers-to-patched-zbus-5-19-1": {
+      "item_id": "candidate_directive-move-linux-d-bus-consumers-to-patched-zbus-5-19-1",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CFH2-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
+      "title": "move Linux D-Bus consumers to patched zbus 5.19.1",
+      "repository": "ZSeven-W/op-studio",
+      "source_version": "8ce1aee6",
+      "content_hash": "12a0bd40c4015db11afac7a69ccf398279acf9d4114d4ef108169a0635cd0b14",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-30T12:08:10.071Z"
+    },
+    "rule-16619": {
+      "learning_id": "rule-16619",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16619,
+      "title": "The changelog records the mixed property cycle fix",
+      "source_url": "https://github.com/fabio-rovai/open-ontologies",
+      "source_version": "5cef3a55",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T12:08:10.989Z"
+    },
+    "candidate_directive-the-changelog-records-the-mixed-property-cycle-fix": {
+      "item_id": "candidate_directive-the-changelog-records-the-mixed-property-cycle-fix",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CT9Y-the-changelog-records-the-mixed-property-cycle-fix.md",
+      "title": "The changelog records the mixed property cycle fix",
+      "repository": "fabio-rovai-open-ontologies-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4f1016accaa2d3d95e9de3b9e53d962f79182941073e24ab157439233e5dcf06",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-30T12:08:27.959Z"
+    },
+    "rule-16620": {
+      "learning_id": "rule-16620",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16620,
+      "title": "Add ARC dataset for puzzle 496994bd",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "317b6d83",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T12:08:18.682Z"
+    },
+    "candidate_directive-add-arc-dataset-for-puzzle-496994bd": {
+      "item_id": "candidate_directive-add-arc-dataset-for-puzzle-496994bd",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CMRM-add-arc-dataset-for-puzzle-496994bd.md",
+      "title": "Add ARC dataset for puzzle 496994bd",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "317b6d83",
+      "content_hash": "a28af4c2d682c10aa80051796739b6af8081b9741c65ee0d5310877ca945f80a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T12:08:19.523Z"
+    },
+    "candidate_directive-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1": {
+      "item_id": "candidate_directive-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CRJF-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
+      "title": "desktop): move Linux D-Bus consumers to patched zbus 5.19.1",
+      "repository": "zseven-w-op-studio-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0ee49bde5941158fc4bafb3e13e941bccbb72c68ed51c23a8a84ac2afef2780e",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-30T12:08:25.708Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-learnings-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-op-studio-learnings-quality-verification-intelligence-zseven-w-op-studi.md",
+      "title": "Quality & Verification Intelligence: zseven-w-op-studio-learnings Core Invariants",
+      "repository": "zseven-w-op-studio-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5bb2c9ec34f3c9a5fa74ac8460fcadc5e1798fb79a5d94fd7a039651359c468a",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-30T12:08:26.089Z"
     }
   },
   "ai-builder-brain": {
