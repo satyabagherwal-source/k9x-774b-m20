@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-29T23:46:53.418Z",
+  "last_updated": "2026-12-29T23:59:34.990Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "dde9425041587d549ca9ab0de8dee5acd8849d201d94615cac7daf7be073356e",
-      "verified_at": "2026-12-29T23:06:08.796Z",
+      "content_hash": "fe323526c0eb36669e5252d11bffbc5972b21543626405b50723aeed103ae89d",
+      "verified_at": "2026-12-29T23:59:34.989Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T23:06:08.796Z"
+      "last_updated": "2026-12-29T23:59:34.989Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -4611,14 +4611,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lioensky-vcptoolbox",
-      "content_hash": "5f1ba5b13a7bf5c86549816162ac7d4b7bdafe15a77d3ef65df8185eb5d26cba",
-      "verified_at": "2026-12-28T12:50:29.028Z",
+      "content_hash": "0d8eedb26ffa3bba5f22fdfd8b519bc798e96a629c61493d96677349ff886917",
+      "verified_at": "2026-12-29T23:59:33.863Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T12:50:29.028Z"
+      "last_updated": "2026-12-29T23:59:33.863Z"
     },
     "Megabit/Blazorise": {
       "repository": "Megabit/Blazorise",
@@ -11256,14 +11256,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pamburus-hl",
-      "content_hash": "b9f893f00fbcd6ac1aa5d060db127bca522525e94a1945d0909931a2426d8762",
-      "verified_at": "2026-12-27T23:51:56.087Z",
+      "content_hash": "f8ea40db851e90638a4469fca346bd3276083869b568e739610840b7a3366ff9",
+      "verified_at": "2026-12-29T23:59:20.133Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T23:51:56.087Z"
+      "last_updated": "2026-12-29T23:59:20.133Z"
     },
     "linkwarden/linkwarden": {
       "repository": "linkwarden/linkwarden",
@@ -15441,14 +15441,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-faker-js-faker",
-      "content_hash": "1d27fb3d9fc7e712d912c041065059b98c5660d0167a85377397a3600f4f0d6e",
-      "verified_at": "2026-12-21T21:38:35.810Z",
+      "content_hash": "cb40e77d983442bc49e4df8c4e6a7e840fa4c1d10755cc200ceff340ed7994af",
+      "verified_at": "2026-12-29T23:59:22.588Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T21:38:35.810Z"
+      "last_updated": "2026-12-29T23:59:22.588Z"
     },
     "storybookjs/storybook": {
       "repository": "storybookjs/storybook",

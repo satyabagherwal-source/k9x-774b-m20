@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T23:47:09.788Z",
-  "total_records": 5019,
+  "last_updated": "2026-12-30T00:00:19.795Z",
+  "total_records": 5020,
   "domains": {
     "A": {
       "total": 62,
@@ -153,7 +153,7 @@
       ]
     },
     "D": {
-      "total": 1597,
+      "total": 1598,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1751,7 +1751,8 @@
         "domain_intelligence-research-knowledge-intelligence-hf-inclusionai-agent-venus-35ba3b-learnings-core",
         "DOM-D-F0734C3B",
         "domain_intelligence-research-knowledge-intelligence-openbmb-minicpm-o-5_5-core-invariants",
-        "DOM-D-7275D8DB"
+        "DOM-D-7275D8DB",
+        "DOM-D-DDBA0475"
       ]
     },
     "E": {
@@ -15277,8 +15278,8 @@
       "title": "Technical Construction Intelligence: lioensky/VCPToolBox Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lioensky-vcptoolbox-technical-construction-intelligence-lioensky-vcptoolbox-core.md",
       "repository": "lioensky/VCPToolBox",
-      "content_hash": "f1ff06dc04abded241357a64f9d6604fcd6b7767c1d9809afea0534cd8813e77",
-      "created_at": "2026-12-28T12:50:29.824Z"
+      "content_hash": "a73790f117a9e72775a72ffb4618de165ca81e3427a7359f0a280a635bc9d7fb",
+      "created_at": "2026-12-29T23:59:34.741Z"
     },
     "domain_intelligence-deployment-operations-intelligence-graphprotocol-graph-node-learnings-core-invar": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-graphprotocol-graph-node-learnings-core-invar",
@@ -18782,8 +18783,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "afde185164ea11104deb7013d91c4127c6131f10b5a398298cf036fd5e49439b",
-      "created_at": "2026-12-29T23:06:09.541Z"
+      "content_hash": "f89843b26f61044c0afad6a5f69302f391ebc0bd90f7b66046da9de3e303a86f",
+      "created_at": "2026-12-29T23:59:35.870Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -24397,8 +24398,8 @@
       "title": "Technical Construction Intelligence: lioensky-vcptoolbox-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lioensky-vcptoolbox-learnings-technical-construction-intelligence-lioensky-vcpto.md",
       "repository": "lioensky-vcptoolbox-learnings",
-      "content_hash": "c95bc45fcaaa3c5ae8a159f4628483a1fec1fea3581612e575a473b17597a0c8",
-      "created_at": "2026-12-28T12:50:36.238Z"
+      "content_hash": "275e888ff1eec0ab056081ae5ad8eb81952b9edb064fa67cf5953ebb124ae673",
+      "created_at": "2026-12-30T00:00:19.795Z"
     },
     "domain_intelligence-research-knowledge-intelligence-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf-core-i": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf-core-i",
@@ -29813,8 +29814,8 @@
       "title": "Architecture Intelligence: faker-js/faker Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-faker-js-faker-architecture-intelligence-faker-js-faker-core-invariants.md",
       "repository": "faker-js/faker",
-      "content_hash": "f2bae9609244c37222b9ebcd7385ad962676cc373cc6e1fafb860a3ecd104108",
-      "created_at": "2026-12-16T01:40:40.711Z"
+      "content_hash": "1d5aaea09de2afd901ef83293223c44c7747474090a97667ac334b686b850428",
+      "created_at": "2026-12-29T23:59:23.002Z"
     },
     "domain_intelligence-technical-construction-intelligence-mattermost-mattermost-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-mattermost-mattermost-core-invariants",
@@ -29882,8 +29883,8 @@
       "title": "Architecture Intelligence: faker-js-faker-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-faker-js-faker-learnings-architecture-intelligence-faker-js-faker-learnings-core.md",
       "repository": "faker-js-faker-learnings",
-      "content_hash": "2c0a7e43eb95fed92700944c8fb3ef6bb90b83ff3e25912fb9b9d52fdd3d5b0d",
-      "created_at": "2026-12-16T01:41:30.557Z"
+      "content_hash": "a345d7ac75ea41847b59b19005d0f3c2021f3eaf6226d808ccec44cb5918658e",
+      "created_at": "2026-12-30T00:00:16.249Z"
     },
     "domain_intelligence-technical-construction-intelligence-mattermost-mattermost-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-mattermost-mattermost-learnings-core-invaria",
@@ -72581,8 +72582,8 @@
       "title": "Architecture Intelligence: pamburus/hl Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pamburus-hl-architecture-intelligence-pamburus-hl-core-invariants.md",
       "repository": "pamburus/hl",
-      "content_hash": "e00021392e5b975edcc7aaeee06eea47aafa17144d065c2aac0e4dab6980327a",
-      "created_at": "2026-12-25T01:53:20.423Z"
+      "content_hash": "7719d466d74f48cdcaf80f1ef2b57ab1bb1dcd7902e3084714b195868aa95c94",
+      "created_at": "2026-12-29T23:59:20.941Z"
     },
     "domain_intelligence-architecture-intelligence-pamburus-hl-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-pamburus-hl-learnings-core-invariants",
@@ -72590,8 +72591,8 @@
       "title": "Architecture Intelligence: pamburus-hl-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pamburus-hl-learnings-architecture-intelligence-pamburus-hl-learnings-core-invar.md",
       "repository": "pamburus-hl-learnings",
-      "content_hash": "29db41b8df5e2a57ef3011f5bf1d4126ee6ba1a3271890738fa48d586c2d85a4",
-      "created_at": "2026-12-25T01:53:27.790Z"
+      "content_hash": "e97d898f09580e10e80a9b5c2b5bb9c349730ecd561f6833084ecd2ebc94873e",
+      "created_at": "2026-12-29T23:59:41.290Z"
     },
     "domain_intelligence-content-information-intelligence-shayanabbas1-dbdelve-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-shayanabbas1-dbdelve-core-invariants",
@@ -91555,6 +91556,48 @@
       "confidence": 0.75,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-29T23:32:37.861Z"
+    },
+    "DOM-D-DDBA0475": {
+      "record_id": "DOM-D-DDBA0475",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): faker-js/faker",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/faker-js-faker-learnings.md`  \n> **Source**: github ([https://github.com/faker-js/faker](https://github.com/faker-js/faker))  \n> **Source Version**: `ffd47886`  \n> **License**: NOASSERTION  \n> **Synthesized By**: zero-clone-structural-synthesiz",
+      "content_hash": "c29e0a37bb922d9eab1eb5af9182679194234d0e934505508a4c56cfd918005a",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/faker-js-faker-learnings.md`  \n> **Source**: github ([https://github.com/faker-js/fa -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/faker-js-faker-learnings.md`  \n> **Source**: github ([https://github.com/faker-js/fa",
+      "provenance": {
+        "source_uri": "project://faker-js-faker/faker-js-faker-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-29T23:59:42.032Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (faker-js-faker)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of faker-js-faker"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-30T00:00:12.990Z"
     }
   }
 }

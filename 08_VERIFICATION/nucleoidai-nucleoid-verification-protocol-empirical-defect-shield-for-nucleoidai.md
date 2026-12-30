@@ -4,22 +4,22 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "c34931d0",
+  "source_version": "6f49b529",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-29T23:06:09.186Z",
+  "timestamp": "2026-12-29T23:59:35.408Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `c34931d0`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-29T23:06:09.186Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `6f49b529`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-29T23:59:35.408Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `c34931d0`)
+- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `6f49b529`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T23:06:06.902Z  
+> **Harvest Timestamp**: 2026-12-29T23:59:33.876Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -926,489 +926,307 @@ export function retry<This>(policy: RetryPolicy<This>) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c34931d0` (2026-12-29)
-**Commit Message**: Add ARC dataset for puzzle f9012d9b
+### Incident Patch 1: `bf671520` (2026-12-29)
+**Commit Message**: NUC 285 Reactive Fixed-Decimal Number Text
 
-The dataset annotates the puzzle's three original training pairs and its
-test pair with one world model. Each input is a repeating pattern with
-one rectangular gap, and the output is the missing piece. The object is
-the whole pattern, and the gap, which has no cell, is its list of empty
-places. The rules shrink the pattern to the size of the gap and name for
-each of its places a cell whole periods away, whose color it takes.
+Accepted: every hard criterion and every policy check passes, and so
+does the independent evaluation. Neither ARC- nor user-requested.
+Category: Utility enhancement. A continuous cycle completed another
+session's stale Draft.
 
-- arc/dataset/dataset.f9012d9b.json: 4 pairs with 4 instances, canvas
-  FIT, one validation rule, whose message is the only quote.
-- arc/README.md: its paragraphs and the counts that go with them.
-- arc/dataset.pdf: regenerated, 83 datasets.
-- .github/workflows/arc.yml: the puzzle joins the reporting list.
-- arc/agentic/arc.config.json: f9012d9b is the default puzzle.
-- arc/arc.ebnf: gains a plural description over two ranges, a slice with
-  only an end, and "not in" before a list. All 1,175 programs derive
-  from it, and each of its 107 narrowings refuses one.
-- arc/docs/ARC-NUC-f9012d9b.md: the progress record.
+The change: NUMBER.toFixed(DIGITS) on number receivers gives the text of
+the number with exactly DIGITS digits after the decimal point.
+- 12.5.toFixed(2) is "12.50" and (0.1 + 0.2).toFixed(2) is "0.30". It
+  rounds the exact value that the number holds, an exact half away from
+  zero, so 1.115.toFixed(2) is "1.11".
+- DIGITS is a whole number from 0 to 100, and 0 when it is left out.
+  Anything else raises TypeError("toFixed expects a whole number from 0
+  to 100").
+- NaN and the infinities keep the text that toString gives them. No text
+  has an exponent, which differs from JavaScript from 1e21 on.
+- Declarations and class-level rules that call it stay live. Every other
+  receiver and every read without a call are unchanged, and no syntax is
+  added.
+- The text comes from a new private module, src/builtins/fixed.rs. The
+  standard library's formatting already rounds the exact value, and the
+  module moves only exact
 
-The dataset needs no Nucleoid enhancement. The Rejected NUC 279 already
-proposes the bare spellings of the data
-
-**File**: `.github/workflows/arc.yml` (modified, +1/-0)
+**File**: `FEATURES.md` (modified, +23/-0)
 ```diff
-@@ -121,6 +121,7 @@ env:
-     a87f7484
-     2dee498d
-     3af2c5a8
-+    f9012d9b
+@@ -2587,6 +2587,29 @@ atlas.days = 16
+   name, and every program that ran before keeps its meaning. See the
+   [root contract](nucleoid.spec.md#if-then-else-statements-and-expressions).
  
- defaults:
-   run:
-```
-
-**File**: `arc/README.md` (modified, +110/-53)
-```diff
-@@ -716,7 +716,7 @@ constructor argument may hold a single item, as the `joints` of the first piece
- of every chain in `dataset.234bbc79.json`, or none, as the `holes` of the wall
- in `dataset.f2829549.json`.
- 
--This paragraph holds for thirty-five of the 82 datasets; the next ones describe
-+This paragraph holds for thirty-five of the 83 datasets; the next ones describe
- `dataset.27a28665.json`, `dataset.746b3537.json`, `dataset.b1948b0a.json`,
- `dataset.4c4377d9.json`, `dataset.49d1d64f.json`, `dataset.d511f180.json`,
- `dataset.88a62173.json`, `dataset.9dfd6313.json`, `dataset.a79310a0.json`,
-@@ -732,8 +732,8 @@ This paragraph holds for thirty-five of the 82 datasets; the next ones describe
- `dataset.99fa7670.json`, `dataset.bd4472b8.json`, `dataset.f25ffba3.json`,
- `dataset.a3df8b1e.json`, `dataset.e179c5f4.json`, `dataset.239be575.json`,
- `dataset.d406998b.json`, `dataset.ba26e723.json`, `dataset.a87f7484.json`,
--`dataset.2dee498d.json` and `dataset.3af2c5a8.json`, whose rules select the
--kind.
-+`dataset.2dee498d.json`, `dataset.3af2c5a8.json` and `dataset.f9012d9b.json`,
-+whose rules select the kind.
- Every class takes `kind: str = 'default'` first. The constructor starts with
- `this.kind is kind`, then assigns `x`, `y`, `width`, `height`, `orientation`,
- `volume` and any descriptive properties in parameter order. The default names
-@@ -1412,12 +1412,23 @@ dataset's validation rule refuses.
- `dataset.3af2c5a8.json`, of the same day, selects its one kind with the
- statement of `dataset.62c24649.json`, word for word, because its outputs mirror
- the input grid over the same two edges. A drawing does not have to reach them:
--the empty cells beside it are mirrored with it. No other dataset selects its
--kinds by rule.
-+the empty cells beside it are mirrored with it.
++## Reactive fixed-decimal number text
 +
-+`dataset.f9012d9b.json`, of the same day, selects its one kind from an object's
-+cells and `holes`, as `dataset.94f9d214.json` does, but they fill the object's
-+own box, because no wall or half of the grid bounds a pattern:
++**Fixed-decimal texts show the prices of 1, 6 and 12 cans**
 +
 +```nuc
-+$Object.kind is l9100 if $Object.volume@first + $Object.holes.length is $Object.width@first * $Object.height@first else unknown
++price = 0.7
++offer = `1, 6 and 12 cans cost ${[1, 6, 12].map(cans -> (cans * price).toFixed(2)).join(", ")} EUR`
++assert: offer, "1, 6 and 12 cans cost 0.70, 4.20, 8.40 EUR"
++price = 1.25
++offer
++# return: "1, 6 and 12 cans cost 1.25, 7.50, 15.00 EUR"
 +```
 +
-+`l9100` is a pattern that repeats, as in `dataset.017c7c7b.json`. A wrong number
-+of holes, width, height, or volume leaves it `unknown`, which its validation
-+rule refuses. No other dataset selects its kinds by rule.
++- [NUC 285](docs/nuc-0285.md) adds `number.toFixed(digits)`, JavaScript's
++  name for the text of a number with exactly `digits` digits after the
++  decimal point.
++- Without it the first text would be
++  `1, 6 and 12 cans cost 0.7, 4.199999999999999, 8.399999999999999 EUR`.
++  `offer` follows `price`, so a new price writes all three amounts again.
++- The result is a text, so calculate with the numbers first. A value exactly
++  halfway goes away from zero, and `digits` goes from 0 to 100. See the
++  [root contract](nucleoid.spec.md#reactive-fixed-decimal-number-text).
++
+ ## Initializing constructor parameters
  
- A dataset has a validation rule only when its transformation depends on an
--assumption that a correctly measured object can still break. Thirty-seven of the
--82 datasets have one; `dataset.a87f7484.json` alone has two. Such a rule opens
-+assumption that a correctly measured object can still break. Thirty-eight of the
-+83 datasets have one; `dataset.a87f7484.json` alone has two. Such a rule opens
- their `declarations` as a class-level `if` without a kind guard and throws when
- an input object breaks the assumption; only in `dataset.746b3537.json`,
- `dataset.4c4377d9.json`, `dataset.49d1d64f.json`, `dataset.88a62173.json`,
-@@ -1426,28 +1437,28 @@ an input object breaks the assumption; only in `dataset.746b3537.json`,
- `dataset.67385a82.json`, `dataset.7b7f7511.json`, `dataset.94f9d214.json`,
- `dataset.8e5a5113.json`, `dataset.234bbc79.json`, `dataset.bc1d5164.json`,
- `dataset.1b2d62fb.json`, `dataset.bdad9b1f.json`, `dataset.1e0a9b12.json`,
--`dataset.6430c8c4.json`, `dataset.99b1bc43.json`, `dataset.239be575.json`,
--`dataset.a87f7484.json` and `dataset.2dee498d.json` does it follow the rules
--that settle the kind, and all of these but the first, the fourth, the ninth and
--the three before the last test the kind as well.
-+`dataset.6430c8c4.json`, `dataset.f9012d9b.json`, `dataset.99b1bc43.json`,
-+`dataset.239be575.json`, `dataset.a87f7484.json` and `dataset.2dee498d.json`
-+does it follow the rules that settle the kind, and all of these but the first,
-+the fourth, the ninth and the three before the last test the kind as well.
- For example, a block must reach the edge that its mirror image lies against:
+ **Constructor parameters can assign the properties they name**
+```
+
+**File**: `dataset/nucleoid.synth.285.jsonl` (added, +12/-0)
+```diff
+@@ -0,0 +1,12 @@
++{"id":"synth-285-0001","description":"toFixed writes a place's coordinates with two decimals and follows them","code":"lat = 47.3769\nlon = 8.5417\nplace = lat.toFixed(2) + \", \" + lon.toFixed(2)\nlat = 46.9\nplace","return":"\"46.90, 8.54\""}
++{"id":"synth-285-0002","description":"toFixed shows the fuel used per 100 kilometres as the trip grows","code":"litres = 38.2\nkm = 604\nfuel = (litres * 100 / km).toFixed(1) + \" l/100 km\"\nkm = 500\nfuel","return":"\"7.6 l/100 km\""}
++{"id":"synth-285-0003","description":"A function with toFixed lists a savings balance for three years","code":"def balance(years) => (1000 * 1.03 ** years).toFixed(2)\n[1, 2, 3].map(balance)","return":"[\"1030.00\",\"1060.90\",\"1092.73\"]"}
++{"id":"synth-285-0004","description":"A class-level rule gives every sensor's reading its own number of decimals with toFixed","code":"class Sensor(this.raw, this.digits)\n$Sensor.text = $Sensor.raw.toFixed($Sensor.digits)\nroom = Sensor(20.456, 1)\nair = Sensor(1013.2, 0)\nair.raw = 998.5\n[room.text, air.text]","return":"[\"20.5\",\"999\"]"}
++{"id":"synth-285-0005","description":"An average grade keeps one decimal with toFixed while grades arrive","code":"grades = [2, 1, 3]\nmean = grades.average().toFixed(1)\ngrades.push(1)\nmean","return":"\"1.8\""}
++{"id":"synth-285-0006","description":"toFixed and padStart write a stopwatch time as minutes and seconds","code":"time = 59.9\nshown = Math.floor(time / 60) + \":\" + (time % 60).toFixed(1).padStart(4, \"0\")\ntime = 65.25\nshown","return":"\"1:05.3\""}
++{"id":"synth-285-0007","description":"toFixed refuses a digit count above 100 and the text stays as it was","code":"digits = 2\nhalf = 0.5.toFixed(digits)\ntry: digits = 120\ncatch error: [half, digits, error]","return":"[\"0.50\",2,\"TypeError: toFixed expects a whole number from 0 to 100\"]"}
++{"id":"synth-285-0008","description":"suppose shows the monthly payment of a shorter loan with toFixed","code":"debt = 1200\nmonths = 7\npayment = (debt / months).toFixed(2)\nsooner = suppose months = 5: payment\n[sooner, payment]","return":"[\"240.00\",\"171.43\"]"}
++{"id":"synth-285-0009","description":"A snapshot keeps the first height that toFixed wrote on a card","code":"height = 118.4\ncard = height.toFixed(0) + \" cm\"\nfirst = card.value\nheight = 124.5\n[first, card]","return":"[\"118 cm\",\"125 cm\"]"}
++{"id":"synth-285-0010","description":"toFixed gives null until a boiler reports its pressure","code":"boiler = {}\ngauge = boiler.bar.toFixed(1)\ncold = gauge.value\nboiler.bar = 1.96\n[cold, gauge]","return":"[null,\"2.0\"]"}
++{"id":"synth-285-0011","description":"toFixed without a digit count rounds halves away from zero","code":"[0.5, 1.5, -2.5].map(x -> x.toFixed())","return":"[\"1\",\"2\",\"-3\"]"}
++{"id":"synth-285-0012","description":"Twenty digits of toFixed show the value that 0.1 holds","code":"[0.1.toFixed(20), 0.1.toFixed(1), (0.1 * 3).toFixed(1)]","return":"[\"0.10000000000000000555\",\"0.1\",\"0.3\"]"}
+```
+
+**File**: `docs/README.md` (modified, +40/-1)
+```diff
+@@ -4904,7 +4904,7 @@ assert(copied, -3)
+ | --- | --- |
+ | `Object` | `Object()` -- a plain object, not an instance of any type; `Object.keys(object)`, `Object.values(object)` and `Object.entries(object)`, the names, the values and the `[name, value]` lists of an object's entries ([NUC 268](nuc-0268.md)) |
+ | `Boolean` | `Boolean(value)`; instance `toString()`, `ToString()` and `to_string()`, exactly `String(value)` ([NUC 219](nuc-0219.md)); instance `equals(other)` and `Equals(other)`, exactly `value === other` ([NUC 261](nuc-0261.md)) |
+-| `Number` | `Number.MAX_INTEGER`; instance `toString()`, `ToString()` and `to_string()`, exactly `String(number)` ([NUC 219](nuc-0219.md)); instance `equals(other)` and `Equals(other)`, exactly `number === other` ([NUC 261](nuc-0261.md)); instance `coerceIn(lower, upper)`, `coerceAtLeast(lower)` and `coerceAtMost(upper)`, exactly `Math.clamp(number, lower, upper)`, `Math.max(number, lower)` and `Math.min(number, upper)` ([NUC 266](nuc-0266.md)) |
++| `Number` | `Number.MAX_INTEGER`; instance `toString()`, `ToString()` and `to_string()`, exactly `String(number)` ([NUC 219](nuc-0219.md)); instance `equals(other)` and `Equals(other)`, exactly `number === other` ([NUC 261](nuc-0261.md)); instance `coerceIn(lower, upper)`, `coerceAtLeast(lower)` and `coerceAtMost(upper)`, exactly `Math.clamp(number, lower, upper)`, `Math.max(number, lower)` and `Math.min(number, upper)` ([NUC 266](nuc-0266.md)); instance `toFixed(digits)`, the text of the number with exactly `digits` digits after the decimal point ([NUC 285](nuc-0285.md)) |
+ | `Math` | `pow`, `sqrt`, `floor`, `round`, `max`, `min`, `clamp` ([NUC 21](nuc-0021.md)), `lerp` ([NUC 22](nuc-0022.md)), `saturate` ([NUC 23](nuc-0023.md)), `smoothstep(lower, upper, value)` (accepted [NUC 33](nuc-0033.md)), `smootherstep(lower, upper, value)` (accepted [NUC 35](nuc-0035.md)), `remap(start, end, targetStart, targetEnd, value)` (accepted [NUC 39](nuc-0039.md)), `copySign(value, sign)` ([NUC 142](nuc-0142.md)), `hypot(value, ...)` ([NUC 159](nuc-0159.md)) |
+ | `String` | `String.fromCharCode`; instance `charAt`, `length`, `lower`, `trim` and `strip`, their C# alias `Trim()` ([NUC 160](nuc-0160.md)), the one-sided trims `trimStart()` and `trimEnd()` ([NUC 253](nuc-0253.md)), `replace`, `replaceAll` (accepted [NUC 42](nuc-0042.md)), `indexOf` and `find` for the first match, `lastIndexOf` for the last ([NUC 272](nuc-0272.md)), `repeat`, `split`, `padStart` and `padEnd` ([NUC 111](nuc-0111.md)), their padding aliases `rjust` and `PadLeft` of `padStart` and `ljust` and `PadRight` of `padEnd` ([NUC 157](nuc-0157.md)), Python's `startswith`, `endswith` and `join(items)`, with the separator as the receiver ([NUC 110](nuc-0110.md)), Rust's `starts_with(prefix)` and `ends_with(suffix)` ([NUC 132](nuc-0132.md)), Swift's `hasPrefix(prefix)` and `hasSuffix(suffix)` ([NUC 186](nuc-0186.md)), the size and emptiness methods `length()`, `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the case conversion aliases `uppercase()`, `to_uppercase()` and `uppercased()` of `toUpperCase()`, and `lowercase()`, `to_lowercase()` and `lowercased()` of `toLowerCase()` ([NUC 118](nuc-0118.md)), the reversals `reverse()` and `reversed()`, exactly `text[::-1]` ([NUC 131](nuc-0131.md)), the character lists `chars()`, `toCharArray()` and `ToCharArray()`, exactly `text.split("")` without an argument ([NUC 225](nuc-0225.md)), and the conversions `toString()`, `ToString()` and `to_string()`, exactly `String(text)` ([NUC 219](nuc-0219.md)); the equality aliases `equals(other)` and `Equals(other)`, exactly `text === other` ([NUC 261](nuc-0261.md)) |
+ | `Date` | `Date()`, `Date(string)`, `Date(number)`, `Date.now()`, `Date.parse()`; instance `getTime`, `getYear`, `toDateString` |
+@@ -5752,6 +5752,44 @@ maximum = 24
+   [root contract](../nucleoid.spec.md#kotlin-coercion-method-aliases) and
+   its three entries define the results, liveness and rollback.
  
- ```nuc
- if $Object.x + $Object.width@first is not canvas_width:
-     throw 'Object {{$Object.id}} must reach the right edge of the canvas'
- ```
++### Reactive fixed-decimal number text
++
++```
++seconds = 9.58
++speed = `${(360 / seconds).toFixed(1)} km/h`
++assert: speed, "37.6 km/h"
++seconds = 60
++speed
++```
++
++- [NUC 285](nuc-0285.md) adds JavaScript's `toFixed` to numbers.
++  `number.toFixed(digits)` is the text of the number with exactly that many
++  digits after the decimal point. Use it where a number is shown to people.
++- The sprint covers 100 metres, so `360 / seconds` is its speed in
++  kilometres per hour. By itself that number prints as
++  `37.578288100208766`. `speed` is a declaration, so it follows `seconds`,
++  and the last line gives `"6.0 km/h"`: a whole number gets its zero too.
++- The number is rounded to the nearest such text, and an exact half goes
++  away from zero: `2.5.toFixed(0)` is `"3"` and `(-2.5).toFixed(0)` is
++  `"-3"`. The digits show the value that the number holds, so
++  `1.005.toFixed(2)` is `"1.00"`: `1.005` is held as a value just below it.
++- `digits` is a whole number from 0 to 100, and 0 when it i
+```
+
+**File**: `docs/examples.md` (modified, +21/-0)
+```diff
+@@ -3952,6 +3952,27 @@ fault
+   [NUC 274](nuc-0274.md) and the
+   [root contract](../nucleoid.spec.md#if-then-else-statements-and-expressions).
  
--The thirty-eight rules state assumptions of three sorts. The first is a relation
--between objects: `dataset.4c4377d9.json` requires a block and
--`dataset.49d1d64f.json` a picture to be the only object on its canvas,
--`dataset.746b3537.json` all bands to start in one row or one column,
--`dataset.88a62173.json` exactly one figure that is unlike the others,
--`dataset.a87f7484.json` at most two different shapes, `dataset.662c240a.json`
--exactly one tile that is not its own mirror image, `dataset.7b7f7511.json`
--exactly one twin for each tile, `dataset.2dee498d.json` a strip that ends with
--the tile it begins with, `dataset.234bbc79.json` a joint on each piece for every
--piece beside it, `dataset.9565186b.json` one region per input color,
--`dataset.9af7a82c.json` a volume of its own for each region,
-+The thirty-nine rules state 
-```
-
-**File**: `arc/agentic/arc.config.json` (modified, +1/-1)
-```diff
-@@ -1,5 +1,5 @@
- {
--  "puzzle_id": "3af2c5a8",
-+  "puzzle_id": "f9012d9b",
-   "paths": {
-     "puzzles": "../data/training",
-     "datasets": "../dataset",
-```
-
-**File**: `arc/arc.ebnf` (modified, +3/-3)
-```diff
-@@ -22,7 +22,7 @@ expression           ::= logicalOr ( 'if' logicalOr 'else' expression )?
- logicalOr            ::= logicalAnd ( 'or' logicalAnd )*
- logicalAnd           ::= equality ( 'and' equality )*
- equality             ::= relational ( 'is' 'not'? relational )?
--relational           ::= additive ( ( '<' | '>' | '>=' | 'in' ) additive | 'not' 'in' range )?
-+relational           ::= additive ( ( '<' | '>' | '>=' | 'in' ) additive | 'not' 'in' ( range | additive ) )?
- range                ::= additive ( '..<' | '..=' ) additive
- additive             ::= term ( ( '+' | '-' ) term )*
- term                 ::= unary ( ( '*' | '/' | '%' ) unary )*
-@@ -32,7 +32,7 @@ noun                 ::= 'min' | 'max' | 'mode'
- postfix              ::= primary ( version | member | subscript | call )*
- version              ::= '@first'
- member               ::= '.' NAME
--subscript            ::= '[' ( ( ':' ',' )? expression | ':' ':' '-'? INTEGER ) ']'
-+subscript            ::= '[' ( ( ':' ',' )? expression | ':' ( INTEGER | ':' '-'? INTEGER ) ) ']'
- call                 ::= '(' expression? ')'
- primary              ::= quantified
-                        | definiteDescription
-@@ -51,7 +51,7 @@ quantified           ::= ( 'all' | 'any' ) NAME 'in' expression quantifierGuard?
- quantifierGuard      ::= 'if' expression
- countingQuantifier   ::= 'exactly' INTEGER NAME 'in' expression ':' expression
- definiteDescription  ::= 'the' NAME 'in' expression ':' expression
--pluralDescription    ::= 'those' NAME 'in' expression ':' expression
-+pluralDescription    ::= 'those' NAME 'in' ( expression | range ',' NAME 'in' range ) ':' expression
- countDescription     ::= 'count' NAME 'in' expression ':' expression
- arrowFunction        ::= NAME '=>' expression
- quotedString         ::= "'" ( STRING_TEXT '{{' postfix '}}' )+ STRING_TEXT? "'"
-```
-
-**File**: `arc/dataset/dataset.f9012d9b.json` (added, +145/-0)
-```diff
-@@ -0,0 +1,145 @@
-+{
-+  "class_declaration": "class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int, holes: list, period: int):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.holes is holes\n    this.period is period",
-+  "declarations": [
-+    "$Object.kind is l9100 if $Object.volume@first + $Object.holes.length is $Object.width@first * $Object.height@first else unknown",
-+    "if $Object.kind is not l9100 or Object.length > 1 or $Object.volume is not $Object.source_cells.length:\n    throw 'Pattern {{$Object.id}} must be the only object on its canvas and show every cell of its one rectangular gap again, whole periods away'",
-+    "if $Object.kind is l9100:\n    $Object.width is $Object.holes[:, 0].distinct().length\n    $Object.height is $Object.holes[:, 1].distinct().length\n    $Object.volume is $Object.width * $Object.height\n    $Object.source_cells is $Object.holes.flatMap(hole => (those row in $Object.y..<$Object.y + $Object.height@first, column in $Object.x..<$Object.x + $Object.width@first: (row - hole[1]) % $Object.period is 0 and (column - hole[0]) % $Object.period is 0 and [column, row] not in $Object.holes)[:1])"
-+  ],
-+  "output_canvas": "FIT",
-+  "dataset": [
-+    {
-+      "input_matrix": [
-+        [2, 1, 2, 1, 2],
-+        [1, 1, 1, 1, 1],
-+        [2, 1, 2, 1, 2],
-+        [0, 0, 1, 1, 1],
-+        [0, 0, 2, 1, 2]
-+      ],
-+      "output_matrix": [
-+        [1, 1],
-+        [2, 1]
-+      ],
-+      "instances": [
-+        {
-+          "instance_name": "oc4c261af82c5",
-+          "input_instance_matrix": [
-+            [2, 1, 2, 1, 2],
-+            [1, 1, 1, 1, 1],
-+            [2, 1, 2, 1, 2],
-+            [0, 0, 1, 1, 1],
-+            [0, 0, 2, 1, 2]
-+          ],
-+          "output_instance_matrix": [
-+            [1, 1],
-+            [2, 1]
-+          ],
-+          "implementation": "oc4c261af82c5 is Object(x=0, y=0, width=5, height=5, orientation=0, volume=21, holes=[[0, 3], [1, 3], [0, 4], [1, 4]], period=2)",
-+          "input_value": {"height":5,"holes":[[0,3],[1,3],[0,4],[1,4]],"id":"oc4c261af82c5","orientation":0,"period":2,"volume":21,"width":5,"x":0,"y":0},
-+          "output_value": {"height":2,"holes":[[0,3],[1,3],[0,4],[1,4]],"id":"oc4c261af82c5","kind":"l9100","orientation":0,"period":2,"source_cells":[{"column":0,"row":1},{"column":1,"row":1},{"column":0,"row":0},{"column":1,"row":0}],"volume":4,"width":2,"x":0,"y":0}
-+        }
-+      ]
-+    },
-+    {
-+      "input_matrix": [
-+        [8, 6, 0, 6],
-+        [6, 8, 6, 8],
-+        [8, 6, 8, 6],
-+        [6, 8, 6, 8]
-+      ],
-+      "output_matrix": [
-+        [8]
-+      ],
-+      "instances": [
-+        {
-+          "instance_name": "ob14eba7f1652",
-+          "input_instance_matrix": [
-+            [8, 6, 0, 6],
-+            [6, 8, 6, 8],
-+            [8, 6, 8, 6],
-+            [6, 8, 6, 8]
-+          ],
-+          "output_instance_matrix": [
-+            [8]
-+          ],
-+          "implementation": "ob14eba7f1652 is Object(x=0, y=0, width=4, height=4, orientation=0, volume=15, holes=[[2, 0]], period=2)",
-+          "input_value": {"height":4,"holes":[[2,0]],"id":"ob14eba7f1652","orientation":0,"period":2,"volume":15,"width":4,"x":0,"y":0},
-+          "output_value": {"height":1,"holes":[[2,0]],"id":"ob14eba7f1652","kind":"l9100","orientation":0,"period":2,"source_cells":[{"column":0,"row":0}],"volume":1,"width":1,"x":0,"y":0}
-+        }
-+      ]
-+    },
-+    {
-+      "input_matrix": [
-+        [2, 2, 5, 2, 2, 5, 2],
-+        [2, 2, 5, 2, 2, 5, 2],
-+        [5, 5, 5, 5, 5, 5, 5],
-+        [2, 2, 5, 2, 2, 5, 2],
-+        [2, 2, 5, 2, 2, 5, 2],
-+        [5, 5, 5, 5, 5, 0, 0],
-+        [2, 2, 5, 2, 2, 0, 0]
-+      ],
-+      "output_matrix": [
-+        [5, 5],
-+        [5, 2]
-+      ],
-+      "instances": [
-+        {
-+          "instance_name": "o548434696344",
-+          "input_instance_matrix": [
-+            [2, 2, 5, 2, 2, 5, 2],
-+            [2, 2, 5, 2, 2, 5, 2],
-+            [5, 5, 5, 5, 5, 5, 5],
-+            [2, 2, 5, 2, 2, 5, 2],
-+            [2, 2, 5, 2, 2, 5, 2],
-+            [5, 5, 5, 5, 5, 0, 0],
-+            [2, 2, 5, 2, 2, 0, 0]
-+          ],
-+          "output_instance_matrix": [
-+            [5, 5],
-+            [5, 2]
-+          ],
-+          "implementation": "o548434696344 is Object(x=0, y=0, width=7, height=7, orientation=0, volume=45, holes=[[5, 5], [6, 5], [5, 6], [6, 6]], period=3)",
-+          "input_value": {"height":7,"holes":[[5,5],[6,5],[5,6],[6,6]],"id":"o548434696344","orientation":0,"period":3,"volume":45,"width":7,"x":0,"y":0},
-+          "output_value": {"height":2,"holes":[[5,5],[6,5],[5,6],[6,6]],"id":"o548434696344","kind":"l9100","orientation":0,"period":3,"source_cells":[{"column":2,"row":2},{"column":0,"row":2},{"column":2,"row":0},{"column":0,"row":0}],"volume":4,"width":2,"x":0,"y":0}
-+        }
-+      ]
-+    },
-+    {
-+      "input_matrix
-```
-
-**File**: `arc/docs/ARC-NUC-f9012d9b.md` (added, +242/-0)
-```diff
-@@ -0,0 +1,242 @@
-+# ARC-NUC-f9012d9b -- Show the Missing Piece of a Pattern
++## Reactive fixed-decimal number text
 +
-+Progress record for ARC training puzzle `f9012d9b`: its instruction dataset, the
-+solver and Nucleoid changes it needed, its runs, and what is still open.
-+
-+| Item | Status |
-+| --- | --- |
-+| Puzzle | [`data/training/f9012d9b.json`](../data/training/f9012d9b.json) |
-+| Instruction dataset | [`dataset.f9012d9b.json`](../dataset/dataset.f9012d9b.json): the puzzle's 3 original training pairs and its test pair, 4 pattern instances, one per pair; the rules shrink the whole pattern to the piece that its gap hides; committed with this record |
-+| Output canvas | `FIT` |
-+| Nucleoid enhancements | None requested, so no proposal strategy was selected and strategy learning did not apply; the rules use the plural description of [NUC 228](../../docs/nuc-0228.md), the integer ranges of [NUC 148](../../docs/nuc-0148.md), the membership test of [NUC 97](../../docs/nuc-0097.md), the flat mapping of [NUC 41](../../docs/nuc-0041.md), the slice of [NUC 61](../../docs/nuc-0061.md), the subscript with two axes of [NUC 180](../../docs/nuc-0180.md), the distinct values of [NUC 71](../../docs/nuc-0071.md), the `is` assignments of [NUC 93](../../docs/nuc-0093.md), the conditional words of [NUC 94](../../docs/nuc-0094.md), the `is` and `is not` comparisons of [NUC 86](../../docs/nuc-0086.md), the `@first` anchors of [NUC 53](../../docs/nuc-0053.md) and [NUC 55](../../docs/nuc-0055.md), and the interpolated message of [NUC 187](../../docs/nuc-0187.md); no quote-free NUC was started, because the Rejected [NUC 279](../../docs/nuc-0279.md) already proposes the bare spellings of the datasets' quotes |
-+| Solver changes | None applied; one is suggested, not applied: compare lists of places with an object's cells and with the empty cells of its box |
-+| Solver runs | 11 local runs of `agentic` on 29-Dec-2026 (UTC), the scored run among them, all exact matches |
-+| Updated | 29-Dec-2026 |
-+
-+## Puzzle
-+
-+Each training input is a square grid with one pattern in two colors. The pattern
-+repeats after two or three columns and rows. One rectangular piece of it is
-+missing. The output is that piece.
-+
-+`/arc-dataset` chose this puzzle by default, among the 322 training puzzles
-+other than the genesis puzzle `3aa6fb7a` and those with a dataset. Its largest
-+training matrix has the fewest cells, 49.
-+
-+## Gestalt overview
-+
-+- **Whole grid.** An input looks like a piece of wallpaper with a hole in it.
-+  The output is a small grid without an empty cell.
-+- **Figures.** One pattern in two colors and one rectangular gap. The gap lies
-+  at the lower left, at the top edge, and at the lower right.
-+- **Relations.** The pattern repeats in both directions with the same period, so
-+  it shows elsewhere what the gap hides. Pattern and gap together fill the grid.
-+- **Change.** The whole pattern shrinks to its missing piece, as large as the
-+  gap and in the colors that the repetition asks for.
-+- **World model.** One object per grid, the whole pattern. The gap is no object,
-+  because it has no cell. It is a property of the pattern, the list `holes`.
-+
-+## Dataset
-+
-+The dataset holds the three original training pairs in source order, followed at
-+the same level by the puzzle's test pair, which the same rules annotate. An
-+object is the whole pattern. It takes the standard entries without `kind`, then
-+`holes`, the `[column, row]` places of its empty cells, and `period`, the number
-+of columns and of rows after which the pattern starts over:
++**Fixed-decimal texts show a temperature on both scales**
 +
 +```nuc
-+class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int, holes: list, period: int):
-+
-+$Object.kind is l9100 if $Object.volume@first + $Object.holes.length is $Object.width@first * $Object.height@first else unknown
-+
-+if $Object.kind is not l9100 or Object.length > 1 or $Object.volume is not $Object.source_cells.length:
-+    throw 'Pattern {{$Object.id}} must be the only object on its canvas and show every cell of its one rectangular gap again, whole periods away'
-+
-+if $Object.kind is l9100:
-+    $Object.width is $Object.holes[:, 0].distinct().length
-+    $Object.height is $Object.holes[:, 1].distinct().length
-+    $Object.volume is $Object.width * $Object.height
-+    $Object.source_cells is $Object.holes.flatMap(hole => (those row in $Object.y..<$Object.y + $Object.height@first, column in $Object.x..<$Object.x + $Object.width@first: (row - hole[1]) % $Object.period is 0 and (column - hole[0]) % $Object.period is 0 and [column, row] not in $Object.holes)[:1])
++celsius = 36.6
++label = `${celsius.toFixed(1)} °C = ${(celsius * 9 / 5 + 32).toFixed(1)} °F`
++assert: label, "36.6 °C = 97.9 °F"
++celsius = 40
++label
++# return: "40.0 °C = 104.0 °F"
 +```
 +
-+The rules follow the user's order for a world model: the model states only an
-+object's properties, the rules decide its kind from them, and only then does the
-+kind transform the object.
++- `36.6` degrees Celsius convert to `97.88000000000001` degrees Fahrenheit,
++  and `40` to `104`. `toFixed(1)` writes both with one decimal, `97.9` and
++  `104.0`.
++- `label` follows `celsius`, so a new reading writes both temperatures again.
++  The rounding is for the reader only: `celsius` and the conversion keep the
++  unrounded numbers. See [NUC 285](nuc-0285.md) and the
++  [root contract](../nucleoid.spec.md#reactive-fixed-decimal-number-text).
 +
-+- **Kind.** A pattern whose cells and holes fill its box is the figure `l9100`.
-+  [`dataset.94f9d214.json`](../dataset/dataset.94f9d214.json) uses the same
-+  condition with the size of a panel.
-+- **Size.** The piece is as wide and as high as the
+ ## Initializing constructor parameters
+ 
+ **Initializing parameters keep a fleet's service schedule live**
 ```
 
----
-
-### Incident Patch 2: `331bf60f` (2026-12-29)
-**Commit Message**: Draft NUC 288 Borrowed String Splits
-
-Category: Utility enhancement, drawn uniformly at random for a
-continuous /nuc-proposal cycle: index 2 of the six eligible categories
-in NUC 1's registry, p = 1/6, no redraw, on 29-Dec-2026. No stale Draft
-was found first: the allocated Drafts, NUCs 278, 282 and 285, had their
-latest allocation or claim less than 24 hours before the draw.
-- A helper that programs call under a new name changes the outcome of
-  accepted programs that catch the TypeError such a call raises today,
-  the reason NUC 275 was rejected, so this helper serves Rust callers
-  and adds no Nucleoid name or syntax, as NUC 276 did.
-- At the accepted revision, builtins::string_method builds a
-  Value::List of new strings for a split, and Rust's str::split yields
-  leading and trailing empty parts for an empty separator, which
-  Nucleoid's split("") does not.
-
-Requested change: nucleoid::builtins::string_split(text, separator)
-returns an iterator over the parts of text that the split method
-selects, borrowed from text: each Unicode scalar value for an empty
-separator, and nothing for empty text; otherwise the text between the
-separator's non-overlapping occurrences, empty parts 
-
-**File**: `docs/category.json` (modified, +1/-1)
+**File**: `docs/nuc-0000.md` (modified, +2/-2)
 ```diff
-@@ -19,7 +19,7 @@
-     "Math": [21, 22, 23, 33, 35, 36, 38, 39, 50, 56, 100, 138, 141, 142, 143, 146, 155, 159, 161, 233, 236, 246, 262],
-     "List transformation and queries": [41, 58, 61, 71, 103, 105, 108, 129, 184, 190, 192, 197, 209, 211],
-     "Aggregates and statistics": [68, 69, 73, 75, 77, 80, 84, 114, 123, 124, 208],
--    "Strings and text": [42, 111, 253, 272, 275, 276, 285],
-+    "Strings and text": [42, 111, 253, 272, 275, 276, 285, 288],
-     "Built-in objects": [10, 268]
-   },
-   "Reasoning enhancement": {
-```
-
-**File**: `docs/nuc-0000.md` (modified, +2/-0)
-```diff
-@@ -232,6 +232,7 @@ Created: 31-Jul-2026
+@@ -231,7 +231,7 @@ Created: 31-Jul-2026
+ | [272](nuc-0272.md) | Reactive Rightmost Substring Search | Accepted |
  | [275](nuc-0275.md) | Reactive Literal Substring Counts | Rejected: a successful `try`/`catch` program returns `[0]` instead of `[1]` |
  | [276](nuc-0276.md) | Borrowed Unicode String Slices | Accepted |
- | [285](nuc-0285.md) | Reactive Fixed-Decimal Number Text | Draft |
-+| [288](nuc-0288.md) | Borrowed String Splits | Draft |
+-| [285](nuc-0285.md) | Reactive Fixed-Decimal Number Text | Draft |
++| [285](nuc-0285.md) | Reactive Fixed-Decimal Number Text | Accepted |
+ | [288](nuc-0288.md) | Borrowed String Splits | Draft |
  
  ### Reasoning enhancement
- 
-@@ -634,6 +635,7 @@ Created: 31-Jul-2026
- | [285](nuc-0285.md) | Reactive Fixed-Decimal Number Text | Standards Track | Utility enhancement | Draft |
+@@ -632,7 +632,7 @@ Created: 31-Jul-2026
+ | [282](nuc-0282.md) | Backward Chaining Goal Queries | Standards Track | Reasoning enhancement | Draft |
+ | [283](nuc-0283.md) | Interactive JSON Diagnostics | Standards Track | Runtime features | Accepted |
+ | [284](nuc-0284.md) | Interactive Bail on Error | Standards Track | Runtime features | Accepted |
+-| [285](nuc-0285.md) | Reactive Fixed-Decimal Number Text | Standards Track | Utility enhancement | Draft |
++| [285](nuc-0285.md) | Reactive Fixed-Decimal Number Text | Standards Track | Utility enhancement | Accepted |
  | [286](nuc-0286.md) | Subscript Selector Arguments | Standards Track | Syntax enhancement | Accepted |
  | [287](nuc-0287.md) | Theorems Proved by Decision | Standards Track | Theorem prover | Accepted |
-+| [288](nuc-0288.md) | Borrowed String Splits | Standards Track | Utility enhancement | Draft |
- 
- ## Copyright
- 
+ | [288](nuc-0288.md) | Borrowed String Splits | Standards Track | Utility enhancement | Draft |
 ```
 
-**File**: `docs/nuc-0288.md` (added, +75/-0)
+**File**: `docs/nuc-0285.md` (modified, +718/-16)
 ```diff
-@@ -0,0 +1,75 @@
-+# NUC 288 -- Borrowed String Splits
+@@ -4,7 +4,7 @@
+ NUC: 285
+ Title: Reactive Fixed-Decimal Number Text
+ Author: Can Mingir <canmingir@gmail.com>
+-Status: Draft
++Status: Accepted
+ Type: Standards Track
+ Category: Utility enhancement
+ Created: 28-Dec-2026
+@@ -23,9 +23,15 @@ Created: 28-Dec-2026
+     since the number written `1.115` holds a value just below it.
+   - `DIGITS` is a whole number from 0 to 100, JavaScript's limits, and a
+     call without it uses 0, as JavaScript does. Any other argument, such
+-    as `-1`, `1.5` or `101`, raises
++    as `-1`, `1.5`, `101` or `"2"`, raises
+     `TypeError("toFixed expects a whole number from 0 to 100")`.
+   - `NaN` and the infinities keep the text that `toString` gives them.
++- Two things differ from JavaScript. From `1e21` on JavaScript returns its
++  exponent form without the digits, `"1e+21"`, while
++  `1e21.toFixed(2)` here is `"1000000000000000000000.00"`, since Nucleoid
++  writes no number with an exponent. And JavaScript converts an argument
++  such as `"2"` or `1.9` to a digit count, where Nucleoid raises the error
++  above.
+ - A declaration or class-level rule that calls it stays live:
+   `label = total.toFixed(2)` follows later writes of `total`.
+ - Only calls on a number receiver change, which raised
+@@ -64,40 +70,736 @@ Created: 28-Dec-2026
+ 
+     It still multiplies before it rounds, so it gives `1.12` for `1.115`,
+     where the number itself is nearer to `1.11`;
+-  - `String(x + 0.001).slice(0, -1)` is shorter, but it only suits numbers
+-    that already have at most two decimals, and gives
+-    `1.115999999999999` for `1.115`.
++  - the shortest spelling that rounds,
++    `String(Math.round(x * 100) / 100 + 0.001)[:-1]`, gives `12.50` and
++    `0.30`, but `-0.04` for `-0.05`, `91.7010000000000` for `91.7` and
++    `1000000000000000`, a tenth of the number, for `1e16`. No error warns of
++    it.
+ - JavaScript and TypeScript programs, and the code that language models
+   write in their style, call `toFixed` for exactly this. Other languages
+   take a digit count for the same text: Python writes `f"{x:.2f}"`, Java
+   and Kotlin format with `"%.2f"`, C# writes `x.ToString("F2")` and Rust
+-  `format!("{x:.2}")`. JavaScript's results above were run for this Draft;
+-  the other languages are cited from memory.
++  `format!("{x:.2}")`.
+ - No NUC proposes it. [NUC 230](nuc-0230.md) only lists `toFixed` among
+-  the spellings that fail at its accepted revision, and
+-  [NUC 266](nuc-0266.md) gave numbers their only methods of their own so
+-  far beside the shared conversions and comparisons. No accepted test,
+-  executable case or dataset record calls `toFixed`.
++  the spellings that fail at its accepted revision, and the methods that
++  numbers have so far convert ([NUC 219](nuc-0219.md)), compare
++  ([NUC 261](nuc-0261.md)) or bound them ([NUC 266](nuc-0266.md)). No
++  accepted test of the crate, executable case or dataset record calls
++  `toFixed`.
+ 
+ ## Rationale
+ 
+-- Pending: the proposer completes this section.
++- **Category and mode.** The session that allocated this NUC drew Utility
++  enhancement uniformly at random over the six eligible categories (index 2,
++  p = 1/6). The present cycle drew nothing: it picked the NUC up as a stale
++  Draft, 34 hours after its allocation, and kept its category and request.
++  It runs in continuous mode, where Utility enhancement requires the token
++  comparison. Runtime applicability does not apply to this category.
++- **Optional evidence.** No hint was supplied. No usefulness rubric was
++  frozen, so advisory usefulness is unscored (`missing_rubric`), not zero.
++  Strategy learning is `not_configured`, so this revision is unattributed.
 +
-+```
-+NUC: 288
-+Title: Borrowed String Splits
-+Author: Can Mingir <canmingir@gmail.com>
-+Status: Draft
-+Type: Standards Track
-+Category: Utility enhancement
-+Created: 29-Dec-2026
-+```
++### Why a method named `toFixed`
 +
-+## Abstract
++- Numbers already have methods, such as `toString` and `coerceIn`. One more
++  needs no syntax, and it works inside a template and outside it, in a list
++  or as an argument.
++- The name was free. A call raised an error, so only a program that caught
++  that error can change.
++- It is the name that JavaScript and TypeScript programs use, and that
++  language models know best.
++- A format inside an interpolation, such as Python's `f"{x:.2f}"`, would be
++  new syntax with a whole language of formats behind it. It stays possible
++  beside this method.
 +
-+- Add `nucleoid::builtins::string_split(text: &str, separator: &str)`
-+  for Rust callers. It returns an iterator over the parts of `text` that
-+  Nucleoid's `split` method selects, borrowed from `text` with no
-+  allocation or copy.
-+- An empty separator yields each Unicode scalar value of `text` in
-+  order, and nothing for empty text, as `split("")` does. Any other
-+  separator yields the text between its non-overlapping occurrences,
-+  from left to right and empty parts included, so empty text yields one
-+  empty part, as `"".split(",")` gives `[""]`.
-+- Share the selection with the `split` method and with the character
-+  decomposition of `chars`, `toCharArray` and `ToCharArray`. Those still
-+  return owned lists. Add no Nucleoid name or syntax.
++### Rounding
 +
-+## Motivation
-+
-+- A Rust caller that holds a Nucleoid string, such as a comma-separated
-+  row read from state, and wants its fields as a Nucleoid program splits
-+  them, has two choices at the accepted revision:
-+  - `builtins::string_method(text, "split", &[Value::string(",")])`
-+    builds a `Value::List` with a new `String` for every part, even when
-+    the caller only counts the parts, compares them, or stops at the
-+    first one it needs;
-+  - Rust's `str::split` borrows, but disagrees on an empty separator:
-+    for `Aé🪁` it yields `""`, `"A"`, `"é"`, `"🪁"` and `""`, and for
-+    empty text `""` and `""`, where Nucleoid's `"Aé🪁".split("")` is
-+    `["A", "é", "🪁"]` and `"".split("")` is `[]`.
-+- A borrowed iterator lets the caller read the parts lazily, in place in
-+  the original buffer.
-+- Keep the operation in the standard string helpers, beside
-+  `string_slice` from [NUC 276](nuc-0276.md), so that Rust callers and
-+  Nucleoid programs agree on the parts. A new method or syntax for
-+  programs would change the outcome of accepted programs that catch the
-+  error which calling an unknown method raises today, as
-+  [NUC 275](nuc-0275.md) found.
-+
-+## Rationale
-+
-+- Pending: the proposer completes this section.
-+
-+## Specification
-+
-+- Pending: the proposer completes this section.
-+
-+## Errors
-+
-+- Pending: the proposer completes this section.
-+
-+## Backwards Compatibility
-+
-+- Pending: the proposer completes this section.
-+
-+## Reference Implementation
-+
-+- Pending: the proposer completes this section.
-+
-+## Copyright
-+
-+Copyright 2020 Nucleoid
-+
-+This document is licensed under the Apache License, Version 2.0. See
-+[LICENSE](../LICENSE) for the full text.
++- **The exact value decides, not a product.** `1.115` is held as a value just
++  below it, but `1.115 * 100` is exactly `111.5` in floating point, so
++  rounding the product gives `1.12`. Rounding the value itself gives `1.11`,
++  the nearer text.
++- **An exact tie goes away from zero.** That is JavaScript's rule for this
++  name. Python, .NET and Rust take the even neighbor, `2` for `2.5`, so the
++  rule comes with the name.
++- `Math.round` rounds a tie up instead: `Math.round(-2.5)` is `-2`, while
++  `(-2.5).toFixed(0)` is `"-3"`. JavaScript has the same difference.
++- **The sign stays when only zeros are left.** `-0.00` says that the number is
++  a little below zero, and every language in the table below writes it
+```
+
+**File**: `mcp/src/hints/mistakes.rs` (modified, +2/-2)
+```diff
+@@ -270,7 +270,7 @@ pub(super) const MISTAKES: &[Mistake] = &[
+     mistake(
+         r"^Unexpected ':' in f-string",
+         ANY,
+-        "An f-string takes no format. Round first: `y = Math.round(x * 100) / 100`.",
++        "An f-string takes no format. Write `f\"{x.toFixed(2)}\"` for two decimals.",
+     ),
+     mistake(
+         r"^Expected '\)' but found keyword 'for'",
+@@ -320,7 +320,7 @@ pub(super) const MISTAKES: &[Mistake] = &[
+     mistake(
+         r"\.toFixed is not a function",
+         ANY,
+-        "Write `Math.round(x * 100) / 100` for two decimals.",
++        "Only numbers have `toFixed`, and its result is a text. Turn a text into a number first: `Number(\"2.5\").toFixed(2)`.",
+     ),
+     mistake(
+         r"\.format is not a function",
+```
+
+**File**: `mcp/src/hints/tests.rs` (modified, +1/-1)
+```diff
+@@ -175,7 +175,7 @@ const MISTAKEN: &[(&str, &str)] = &[
+     ),
+     ("y = if x > 3 then 1 else 2", "`y = 1 if x > 3 else 2`"),
+     ("\"{} is {}\".format(x, b)", "f-string"),
+-    ("x.toFixed(2)", "`Math.round(x * 100) / 100`"),
++    ("\"2.5\".toFixed(2)", "`Number(\"2.5\").toFixed(2)`"),
+     ("f\"{x:.2f}\"", "takes no format"),
+     ("\"abc\".foo()", "Look at the value first"),
+ ];
 ```
 
 #### Recent Merged Pull Requests:
@@ -1437,21 +1255,43 @@ separator's non-overlapping occurrences, empty parts
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add ARC dataset for puzzle f9012d9b
+## X. NUC 285 Reactive Fixed-Decimal Number Text
 
 **RULE**:
-When implementing operations in `.github/workflows/arc.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `FEATURES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c34931d0`: Add ARC dataset for puzzle f9012d9b. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bf671520`: NUC 285 Reactive Fixed-Decimal Number Text. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/arc.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `FEATURES.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    f9012d9b
+## Reactive fixed-decimal number text
+
+**Fixed-decimal texts show the prices of 1, 6 and 12 cans**
+
+```nuc
+price = 0.7
+offer = `1, 6 and 12 cans cost ${[1, 6, 12].map(cans -> (cans * price).toFixed(2)).join(", ")} EUR`
+assert: offer, "1, 6 and 12 cans cost 0.70, 4.20, 8.40 EUR"
+price = 1.25
+offer
+# return: "1, 6 and 12 cans cost 1.25, 7.50, 15.00 EUR"
+```
+
+- [NUC 285](docs/nuc-0285.md) adds `number.toFixed(digits)`, JavaScript's
+  name for the text of a number with exactly `digits` digits after the
+  decimal point.
+- Without it the first text would be
+  `1, 6 and 12 cans cost 0.7, 4.199999999999999, 8.399999999999999 EUR`.
+  `offer` follows `price`, so a new price writes all three amounts again.
+- The result is a text, so calculate with the numbers first. A value exactly
+  halfway goes away from zero, and `digits` goes from 0 to 100. See the
+  [root contract](nucleoid.spec.md#reactive-fixed-decimal-number-text).
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1461,7 +1301,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c34931d0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bf671520` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

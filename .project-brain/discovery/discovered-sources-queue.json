@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-29T23:47:08.870Z",
+  "updated_at": "2026-12-30T00:00:18.764Z",
   "stats": {
-    "total_discovered": 24313,
-    "approved_pending_harvest": 23125,
+    "total_discovered": 24326,
+    "approved_pending_harvest": 23137,
     "harvested_count": 0,
-    "rejected_count": 1188,
+    "rejected_count": 1189,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 23108,
+      "COMMUNITY_AND_EXPERT": 23121,
       "OFFICIAL_DOCUMENTATION": 701,
       "STANDARDS_AND_SPECIFICATIONS": 278,
       "ENGINEERING_BLOGS": 16,
@@ -526605,6 +526605,285 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tauri-apps-tauri-learnings.md",
         "fileName": "tauri-apps-tauri-learnings.md"
+      }
+    },
+    "SRC-7471263479A0": {
+      "id": "SRC-7471263479A0",
+      "url": "https://github.com/faker-js/faker/commit/cf64d76c757597a3d1efbdc54a269389ecaec8e7",
+      "title": "https://github.com/faker-js/faker/commit/cf64d76c757597a3d1efbdc54a269389ecaec8e7",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:00:13.415Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/faker-js-faker-learnings.md",
+        "fileName": "faker-js-faker-learnings.md"
+      }
+    },
+    "SRC-9ADBDE27E922": {
+      "id": "SRC-9ADBDE27E922",
+      "url": "https://app.netlify.com/projects/fakerjs/deploys/6b2d12683ea1080cff999f25",
+      "title": "https://app.netlify.com/projects/fakerjs/deploys/6b2d12683ea1080cff999f25",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:00:13.692Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/faker-js-faker-learnings.md",
+        "fileName": "faker-js-faker-learnings.md"
+      }
+    },
+    "SRC-3D367FBE9C19": {
+      "id": "SRC-3D367FBE9C19",
+      "url": "https://deploy-preview-4390.fakerjs.dev/",
+      "title": "https://deploy-preview-4390.fakerjs.dev/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:00:13.955Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/faker-js-faker-learnings.md",
+        "fileName": "faker-js-faker-learnings.md"
+      }
+    },
+    "SRC-820CE54BB8CA": {
+      "id": "SRC-820CE54BB8CA",
+      "url": "https://app.netlify.com/qr-code/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJodHRwczovL2RlcGxveS1wcmV2aWV3LTQzOTAuZmFrZXJqcy5kZXYifQ.CdSDCrLfIa4dxHvL8enKkYZCKrp_jQ6ujt2SIiKNbyU",
+      "title": "https://app.netlify.com/qr-code/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJodHRwczovL2RlcGxveS1wcmV2aWV3LTQzOTAuZmFrZXJqcy5kZXYifQ.CdSDCrLfIa4dxHvL8enKkYZCKrp_jQ6ujt2SIiKNbyU",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:00:14.167Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/faker-js-faker-learnings.md",
+        "fileName": "faker-js-faker-learnings.md"
+      }
+    },
+    "SRC-2F21D3515370": {
+      "id": "SRC-2F21D3515370",
+      "url": "https://app.codecov.io/gh/faker-js/faker/pull/4390?dropdown=coverage&src=pr&el=h1",
+      "title": "https://app.codecov.io/gh/faker-js/faker/pull/4390?dropdown=coverage&src=pr&el=h1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:00:14.518Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/faker-js-faker-learnings.md",
+        "fileName": "faker-js-faker-learnings.md"
+      }
+    },
+    "SRC-7F9A715FFBB9": {
+      "id": "SRC-7F9A715FFBB9",
+      "url": "https://app.codecov.io/gh/faker-js/faker/commit/cafbea66e91f94f237827e0fa93ee14d7e7e380d?dropdown=coverage&el=desc",
+      "title": "https://app.codecov.io/gh/faker-js/faker/commit/cafbea66e91f94f237827e0fa93ee14d7e7e380d?dropdown=coverage&el=desc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:00:14.731Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/faker-js-faker-learnings.md",
+        "fileName": "faker-js-faker-learnings.md"
+      }
+    },
+    "SRC-C37C410EB15C": {
+      "id": "SRC-C37C410EB15C",
+      "url": "https://app.codecov.io/gh/faker-js/faker/commit/a6b039c1bd667a16ffdf1b5322221a101bdd038a?dropdown=coverage&el=desc",
+      "title": "https://app.codecov.io/gh/faker-js/faker/commit/a6b039c1bd667a16ffdf1b5322221a101bdd038a?dropdown=coverage&el=desc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:00:14.966Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/faker-js-faker-learnings.md",
+        "fileName": "faker-js-faker-learnings.md"
+      }
+    },
+    "SRC-06DAB5F1054A": {
+      "id": "SRC-06DAB5F1054A",
+      "url": "https://github.com/faker-js/faker/commit/fcab0287746f268d04aebd191a58577923c85b6b",
+      "title": "https://github.com/faker-js/faker/commit/fcab0287746f268d04aebd191a58577923c85b6b",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:00:15.178Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/faker-js-faker-learnings.md",
+        "fileName": "faker-js-faker-learnings.md"
+      }
+    },
+    "SRC-1277A7707C97": {
+      "id": "SRC-1277A7707C97",
+      "url": "https://tsup.egoist.dev/",
+      "title": "https://tsup.egoist.dev/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:00:15.395Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/faker-js-faker-learnings.md",
+        "fileName": "faker-js-faker-learnings.md"
+      }
+    },
+    "SRC-0308512EAB81": {
+      "id": "SRC-0308512EAB81",
+      "url": "https://tsdown.dev/",
+      "title": "https://tsdown.dev/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:00:15.634Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/faker-js-faker-learnings.md",
+        "fileName": "faker-js-faker-learnings.md"
+      }
+    },
+    "SRC-13CE86439061": {
+      "id": "SRC-13CE86439061",
+      "url": "https://github.com/liming416/VCPChat/commit/228392896a1181cec3d9ce2b6822e9c0b65b3aca",
+      "title": "https://github.com/liming416/VCPChat/commit/228392896a1181cec3d9ce2b6822e9c0b65b3aca",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:00:18.319Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md",
+        "fileName": "lioensky-vcptoolbox-learnings.md"
+      }
+    },
+    "SRC-E0466EE3D87E": {
+      "id": "SRC-E0466EE3D87E",
+      "url": "http://127.0.0.1:PORT/admin_api/*",
+      "title": "http://127.0.0.1:PORT/admin_api/*",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-30T00:00:18.548Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md",
+        "fileName": "lioensky-vcptoolbox-learnings.md"
+      }
+    },
+    "SRC-9B1B5EABF33C": {
+      "id": "SRC-9B1B5EABF33C",
+      "url": "https://api.openai.com/",
+      "title": "https://api.openai.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-30T00:00:18.764Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md",
+        "fileName": "lioensky-vcptoolbox-learnings.md"
       }
     }
   }

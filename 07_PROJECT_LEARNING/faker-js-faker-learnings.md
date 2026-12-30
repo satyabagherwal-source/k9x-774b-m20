@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/faker-js-faker-learnings.md`  
 > **Source**: github ([https://github.com/faker-js/faker](https://github.com/faker-js/faker))  
-> **Source Version**: `f52e20d3`  
+> **Source Version**: `ffd47886`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T21:38:33.746Z  
+> **Timestamp**: 2026-12-29T23:59:21.647Z  
 > **Learning ID**: `learn-github-faker-js-faker`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/faker-js-faker-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/faker-js/faker](https://github.com/faker-js/faker))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T21:38:33.594Z  
+> **Harvest Timestamp**: 2026-12-29T23:59:21.643Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Generate massive amounts of fake data in the browser and node.js
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 15588 stars
+- **Stars / Engagement**: 15595 stars
 
 ---
 
@@ -364,14 +364,14 @@ export default [
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4361** (2026-12-18): **feat(locale): add es_UY locale with location module**
-  *Symptoms*: Adds a new `es_UY` locale (Spanish, Uruguay) with its metadata and the `location` module. It falls back to `es`, like the other Latin American Spanish locales.  **Why:** I'm a developer in Uruguay and need realistic local test data for ecommerce and payments work. Today the closest option is `es` or `es_MX`, which give Spanish or Mexican states and cities.  **Language background:** Uruguay has about 3.4 million people and Spanish is its official language, in the Rioplatense variety, written in Latin script (https://en.wikipedia.org/wiki/Uruguay).  **Comparable support:** Python Faker has `es_AR` and `es_CL` but no `es_UY` yet.  **Data and sources:** - `state` and `state_abbr`: the 19 departments, with their ISO 3166-2:UY codes without the `UY-` prefix (https://en.wikipedia.org/wiki/ISO_3166-2:UY). - `city_name`: the 40 most populous localities in the 2011 census (https://en.wikipedia.org/wiki/List_of_cities_in_Uruguay). - `postcode`: Uruguayan postal codes have five digits in the form RSC00, where R is the region, S the subregion and C the distribution center (Correo Uruguayo). The pattern is `[1-9]##00`.  Streets and the other modules fall back to `es` for now. I can add them in follow-up PRs, one module at a time.  `pnpm run preflight` passes.
-
-- **Issue #4360** (2026-12-18): **test(image): fix issues with image integration tests**
-  *Symptoms*: Improvements for #3127  - #3127  ---  Resolves a few issues with our image integration tests:  - disabled the `urlLoremFlickr` test as it fails every time   - that method will be removed in a later PR - migrate tests to use SMF tests - replace the deprecated `resolve` from `node:url` calls - fix the vite native config loader warning  Can be tested with `pnpm run integration-test run`  Last failure:  - https://github.com/faker-js/faker/actions/runs/47740060937/job/146368967925
+- **Issue #4390** (2026-12-26): **fix(locale): remove Russian Cyrillic color from lv locale**
+  *Symptoms*: Removes the leftover Russian entry `'красно-пурпурный'` (magenta) from `src/locales/lv/color/human.ts`, which has been there since the Latvian locale was originally added in https://github.com/faker-js/faker/commit/cf64d76c757597a3d1efbdc54a269389ecaec8e7  - Thus `lv` in `test/__snapshots__/locale-data.spec.ts.snap` no longer has Cyrillic characters (`айкнопрсуы`)  *Produced with AI assistance*
   **Post-Mortem & Fix Analysis**:
-  > ### <span aria-hidden="true">✅</span> Deploy Preview for *fakerjs* ready!   |  Name | Link | |:-:|------------------------| |<span aria-hidden="true">🔨</span> Latest commit | d555d5101df32b4a3ad99668eebe4a79e61be7dc | |<span aria-hidden="true">🔍</span> Latest deploy log | https://app.netlify.com/projects/fakerjs/deploys/6b245257713b087698cfae30 | |<span aria-hidden="true">😎</span> Deploy Preview | [https://deploy-preview-4360.fakerjs.dev](https://deploy-preview-4360.fakerjs.dev) | |<span aria-hidden="true">📱</span> Preview on mobile | <details><summary> Toggle QR Code... </summary><br /><br />![QR Code](https://app.netlify.com/qr-code/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJodHRwczovL2RlcGxveS1wcmV2aWV3LTQzNjAuZmFrZXJqcy5kZXYifQ.xhtayf1sUJ2KmZawmjYruiiZZ4y70r4eu6eY0BcA2JY)<br /><br />_Use your smartphone camera to open QR code link._</details> | |<span aria-hidden="true">🤖</span> Make changes | [Run an agent on this branch](https://app.netlify.com/projects/fakerjs/agent-ru
-  > ## [Codecov](https://app.codecov.io/gh/faker-js/faker/pull/4360?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=faker-js) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 99.15%. Comparing base ([`6c1aa5b`](https://app.codecov.io/gh/faker-js/faker/commit/6c1aa5b8977c77b45b96a940f24341de54766c85?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=faker-js)) to head ([`d555d51`](https://app.codecov.io/gh/faker-js/faker/commit/d555d5101df32b4a3ad99668eebe4a79e61be7dc?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=faker-js)).  <details><summary>Additional details and impacted files</summary>    ```diff @@           Coverage Diff           @@ ##             next    #4360   +/-   ## ===============================
+  > ### <span aria-hidden="true">✅</span> Deploy Preview for *fakerjs* ready!   |  Name | Link | |:-:|------------------------| |<span aria-hidden="true">🔨</span> Latest commit | a6b039c1bd667a16ffdf1b5322221a101bdd038a | |<span aria-hidden="true">🔍</span> Latest deploy log | https://app.netlify.com/projects/fakerjs/deploys/6b2d12683ea1080cff999f25 | |<span aria-hidden="true">😎</span> Deploy Preview | [https://deploy-preview-4390.fakerjs.dev](https://deploy-preview-4390.fakerjs.dev) | |<span aria-hidden="true">📱</span> Preview on mobile | <details><summary> Toggle QR Code... </summary><br /><br />![QR Code](https://app.netlify.com/qr-code/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJodHRwczovL2RlcGxveS1wcmV2aWV3LTQzOTAuZmFrZXJqcy5kZXYifQ.CdSDCrLfIa4dxHvL8enKkYZCKrp_jQ6ujt2SIiKNbyU)<br /><br />_Use your smartphone camera to open QR code link._</details> | |<span aria-hidden="true">🤖</span> Make changes | [Run an agent on this branch](https://app.netlify.com/projects/fakerjs/agent-ru
+  > ## [Codecov](https://app.codecov.io/gh/faker-js/faker/pull/4390?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=faker-js) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 99.10%. Comparing base ([`cafbea6`](https://app.codecov.io/gh/faker-js/faker/commit/cafbea66e91f94f237827e0fa93ee14d7e7e380d?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=faker-js)) to head ([`a6b039c`](https://app.codecov.io/gh/faker-js/faker/commit/a6b039c1bd667a16ffdf1b5322221a101bdd038a?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=faker-js)).  <details><summary>Additional details and impacted files</summary>    ```diff @@           Coverage Diff           @@ ##             next    #4390   +/-   ## ===============================
+
+- **Issue #4389** (2026-12-26): **fix(locale): remove Russian Cyrillic entries from az locale**
+  *Symptoms*: Fixes leftover Russian (Cyrillic) entries that were introduced when the Azerbaijani (`az`) locale was originally added in [`fcab02877`](https://github.com/faker-js/faker/commit/fcab0287746f268d04aebd191a58577923c85b6b):  - Removed `'садинструмент'` from `src/locales/az/commerce/department.ts`. - Updated `src/locales/az/date/month.ts` to use CLDR Azerbaijani abbreviated month names - Updated `src/locales/az/date/weekday.ts` to use CLDR Azerbaijani abbreviated weekday names - Switch the tests which used the `az` locale for testing the `context` parameter to the `ru` locale which actually uses it.  Thus, `test/__snapshots__/locale-data.spec.ts.snap` now has all Cyrillic characters from the `az` character set snapshot.  *Produced with AI assistance*
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -388,360 +388,248 @@ export default [
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `19f2c428` (2026-12-18)
-**Commit Message**: fix(locale): use valid Turkish phone destination codes (#4308)
+### Incident Patch 1: `ffd47886` (2026-12-26)
+**Commit Message**: fix(locale): remove Russian Cyrillic color from lv locale (#4390)
 
-Co-authored-by: ST-DDT <[REDACTED_EMAIL]>
-
-**File**: `src/locales/tr/phone_number/format/human.ts` (modified, +6/-1)
+**File**: `src/locales/lv/color/human.ts` (modified, +0/-1)
 ```diff
-@@ -1 +1,6 @@
--export default ['+90-###-###-##-##', '+90-###-###-#-###'];
-+import international from './international';
-+
-+export default international.flatMap((format) => {
-+  const prefix = format.slice(3, 6);
-+  return [`+90-${prefix}-###-##-##`, `+90-${prefix}-###-#-###`];
-+});
+@@ -21,5 +21,4 @@ export default [
+   'zelta',
+   'zeltaina',
+   'zila',
+-  'красно-пурпурный',
+ ];
 ```
 
-**File**: `src/locales/tr/phone_number/format/international.ts` (modified, +11/-1)
+**File**: `test/__snapshots__/locale-data.spec.ts.snap` (modified, +1/-1)
 ```diff
-@@ -1 +1,11 @@
--export default ['+90##########'];
-+import areaCodes from '../area_code';
-+import mobile from './mobile';
-+
-+const international = [
-+  ...areaCodes
-+    .filter((code) => !code.startsWith('5'))
-+    .map((code) => `+90${code}#######`),
-+  ...mobile.map((format) => `+90${format.slice(1)}`),
-+];
-+
-+export default international;
-```
-
-**File**: `src/locales/tr/phone_number/format/mobile.ts` (modified, +21/-1)
-```diff
-@@ -1 +1,21 @@
--export default ['05#########'];
-+// Mobile and MVNO destination codes from Turkey's ITU numbering plan.
-+// https://www.itu.int/dms_pub/itu-t/oth/02/02/T02020000D60002PDFE.pdf
-+const mobilePrefixes = [
-+  '501',
-+  '505',
-+  '506',
-+  '507',
-+  '510',
-+  '516',
-+  '524',
-+  '53#',
-+  '54#',
-+  '551',
-+  '552',
-+  '553',
-+  '554',
-+  '555',
-+  '559',
-+];
-+
-+export default mobilePrefixes.map((prefix) => `0${prefix}#######`);
-```
-
-**File**: `src/locales/tr/phone_number/format/national.ts` (modified, +5/-1)
-```diff
-@@ -1 +1,5 @@
--export default ['(0###) ### ## ##'];
-+import international from './international';
-+
-+export default international.map(
-+  (format) => `(0${format.slice(3, 6)}) ### ## ##`
-+);
+@@ -55,7 +55,7 @@ exports[`locale-data > should only have known characters 1`] = `
+   "ko": " !#+,-.BDEGKLMPSUVWXY·가간갈감갓강같개거건검겁게겐겨격견결겸겹경곁계고곡곤골곰곱공과곽관광굉교구국군굴굵권귀귄규귤그극근글금급긋기긴길김깃깊까깝깨꺅껏께꼬꽃꾀꾸꿀꿩끄끊끓끔끗끼나낙난날남내낸냉널넓넣네넥년념노논놀농뇌누눈뉴느는늘늙능늪늬니닉닛닝다단닫달닭담답당대댑댕더덕덤덧덮데델도독돈돋돌동돼되된될두둑둔둘둣둥드든들듭등디딜따딱때떡떼또똑똘뚝뚤뛰뜸뜻띠라락란람랏랑래랙랜략량러럭럽렁레렉렌려력련렬로록론롭롱뢰료룡루룩룹룻룽류륜률륭르른를름릇릉리릭린릴림릿링마막만많말맛망매맥맹머먹먼멍메멕멜멧며면멸명모목몬몹몽무묵문물뭉뮤미민밀바박반받발밝밤밥방배백밴뱀뱁버번벌범법베벤벨벳벽변별볍병보복볶본볼봄봉부북분불붉붐붙브블비빈빌빔빗빠빨빵빼뻐뽀뿔쁘쁜삐사삭산살삼상새색샐샘생샤서석선설섬섯성세센셀션셰셸소속손솔솜송솥쇠쇼수숙순술숭숲쉐쉬슈스슨슬슴습승시식신실심싼쌀쌍써쏘쏙쑥쓰씬아악안알암앙앞애액앨앵야약얀양어억언얹얼엄업없엉에엔엘엥여역연열염영예오옥온올옹와완왕왜외요욕용우욱운울움웁웅워원월웨웰위윈윙유육윤율으은을음응의이익인일임입있잉잎자작잔잠잡장재잭저적전절젊점접정제젠젤조족존종좋좌죄주죽준줄중즈즐증지직진질집징짜짤짧짭쩍쫄찌찍찜차착찬참찹창채처천철청체초촉촌총최추출춧충취츠치친칠침카칸칼캐캘캣컨컬컴케코콜콤콩쾌쿠쿤쿨크큰큼키킨킴타탁탄탈탐탑탕태택탠터턱턴털테토톨톱통투퉁트특틀티틱틴파판팔팥패팰팽퍼펌페펙펠펭편평포폭표푸푹품풍프픈플피픽핀필핑하학한할함합항해행향허헌험헤혁현형혜호혹혼홍화확환활황회효후훈훌휴흑흔흥희흰히힌힐힘",
+   "ku_ckb": " ئابتجحخدرزسشعغفقكلمنهويپچڕژڤکگڵۆیێە‌",
+   "ku_kmr_latin": " ABCDEFGHJKLMNPRSTUWXYZabcdefghijklmnopqrstuvwxyzÇÖÜçêîûüğıŞş",
+-  "lv": " #()+,-.ABCDEFGHIJKLMNOPRSTUVZabcdefghijklmnopqrstuvxyzĀāČčĒēĢģĪīĶķĻļņŠšŪūŽžайкнопрсуы",
++  "lv": " #()+,-.ABCDEFGHIJKLMNOPRSTUVZabcdefghijklmnopqrstuvxyzĀāČčĒēĢģĪīĶķĻļņŠšŪūŽž",
+   "mk": " #()+,-.IЃЅЈЉЊЌЏАБВГДЕЖЗИКЛМНОПРСТУФХЦЧШабвгдежзиклмнопрстуфхцчшѓјљњќџ’",
+   "mn_MN_cyrl": " -АБГДЕЗЛМНПТХабвгдийлмнорстухцчшыэяёүө",
+   "nb_NO": " #+,-.ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzÅØãåæçéíø",
 ```
 
 ---
 
-### Incident Patch 2: `6aed4e9d` (2026-12-18)
-**Commit Message**: fix(vehicle): use a valid model year code in VIN (#4350)
+### Incident Patch 2: `721e903c` (2026-12-26)
+**Commit Message**: fix(locale): remove Russian Cyrillic entries from az locale (#4389)
 
-**File**: `src/modules/vehicle/vin.ts` (modified, +8/-2)
+**File**: `src/locales/az/commerce/department.ts` (modified, +0/-1)
 ```diff
-@@ -4,7 +4,8 @@ import { fakeStringAlphanumeric } from '../string/alphanumeric';
- import { fakeStringNumeric } from '../string/numeric';
- 
- // NHTSA 49 CFR § 565.15(c), Tables III and IV define the transliteration
--// values and position weights used here:
-+// values and position weights used here, and § 565.15(d)(1), Table VII
-+// defines the model year codes:
- // https://www.govinfo.gov/content/pkg/CFR-2024-title49-vol6/pdf/CFR-2024-title49-vol6-sec565-15.pdf
- const vinWeights = [8, 7, 6, 5, 4, 3, 2, 10, 0, 9, 8, 7, 6, 5, 4, 3, 2];
- 
-@@ -66,9 +67,14 @@ export function vinCheckDigit(vin: string): string {
- export function fakeVehicleVin(fakerCore: FakerCore): string {
-   const exclude = ['o', 'i', 'q', 'O', 'I', 'Q'];
-   const vin = `${fakeStringAlphanumeric(fakerCore, {
--    length: 10,
-+    length: 9,
-     casing: 'upper',
-     exclude,
-+  })}${fakeStringAlphanumeric(fakerCore, {
-+    length: 1,
-+    casing: 'upper',
-+    // Position 10 is the model year, and Table VII never uses U, Z or 0.
-+    exclude: [...exclude, 'U', 'Z', '0'],
-   })}${fakeStringAlpha(fakerCore, {
-     length: 1,
-     casing: 'upper',
+@@ -16,5 +16,4 @@ export default [
+   'turizm',
+   'uşaq üçün',
+   'İdman',
+-  'садинструмент',
+ ];
 ```
 
-**File**: `test/modules/__snapshots__/vehicle.spec.ts.snap` (modified, +3/-3)
+**File**: `src/locales/az/date/month.ts` (modified, +12/-40)
 ```diff
-@@ -14,7 +14,7 @@ exports[`vehicle > 42 > type 1`] = `"Extended Cab Pickup"`;
- 
- exports[`vehicle > 42 > vehicle 1`] = `"Jeep Wrangler"`;
- 
--exports[`vehicle > 42 > vin 1`] = `"CYRK551V7PAZ82113"`;
-+exports[`vehicle > 42 > vin 1`] = `"CYRK551V0NAZ82113"`;
- 
- exports[`vehicle > 42 > vrm 1`] = `"JX75DDB"`;
- 
-@@ -32,7 +32,7 @@ exports[`vehicle > 1211 > type 1`] = `"Wagon"`;
- 
- exports[`vehicle > 1211 > vehicle 1`] = `"Toyota Spyder"`;
- 
--exports[`vehicle > 1211 > vin 1`] = `"XW7ZNNSB8TUM84882"`;
-+exports[`vehicle > 1211 > vin 1`] = `"XW7ZNNSBXSUM84882"`;
- 
- exports[`vehicle > 1211 > vrm 1`] = `"XW29SSU"`;
- 
-@@ -50,7 +50,7 @@ exports[`vehicle > 1337 > type 1`] = `"Coupe"`;
- 
- exports[`vehicle > 1337 > vehicle 1`] = `"Fiat Aventador"`;
- 
--exports[`vehicle > 1337 > vin 1`] = `"859FAH8Z23JL19477"`;
-+exports[`vehicle > 1337 > vin 1`] = `"859FAH8Z04JL19477"`;
- 
- exports[`vehicle > 1337 > vrm 1`] = `"GD24HNG"`;
- 
+@@ -13,46 +13,18 @@ export default {
+     'sentyabr',
+     'yanvar',
+   ],
+-  wide_context: [
+-    'августа',
+-    'апреля',
+-    'декабря',
+-    'июля',
+-    'июня',
+-    'марта',
+-    'мая',
+-    'ноября',
+-    'октября',
+-    'сентября',
+-    'февраля',
+-    'января',
+-  ],
+   abbr: [
+-    'авг.',
+-    'апр.',
+-    'дек.',
+-    'июль',
+-    'июнь',
+-    'май',
+-    'март',
+-    'нояб.',
+-    'окт.',
+-    'сент.',
+-    'февр.',
+-    'янв.',
+-  ],
+-  abbr_context: [
+-    'авг.',
+-    'апр.',
+-    'дек.',
+-    'июля',
+-    'июня',
+-    'марта',
+-    'мая',
+-    'нояб.',
+-    'окт.',
+-    'сент.',
+-    'февр.',
+-    'янв.',
++    'apr',
++    'avq',
++    'dek',
++    'fev',
++    'iyl',
++    'iyn',
++    'mar',
++    'may',
++    'noy',
++    'okt',
++    'sen',
++    'yan',
+   ],
+ };
 ```
 
-**File**: `test/modules/vehicle.spec.ts` (modified, +23/-3)
+**File**: `src/locales/az/date/weekday.ts` (modified, +2/-11)
 ```diff
-@@ -1,7 +1,11 @@
- import { describe, expect, it } from 'vitest';
--import { faker } from '../../src';
-+import { Faker, faker } from '../../src';
- import { VehicleModule } from '../../src/modules/vehicle/module';
- import { vinCheckDigit } from '../../src/modules/vehicle/vin';
-+import {
-+  RANDOMIZER_MAX_VALUE,
-+  RANDOMIZER_MIN_VALUE,
-+} from '../support/randomizers';
- import { seededTests } from '../support/seeded-runs';
- import { snapshotModuleApi } from '../support/snapshot-module-api';
- import { times } from '../support/times';
-@@ -23,6 +27,20 @@ describe('vehicle', () => {
+@@ -8,15 +8,6 @@ export default {
+     'Çərşənbə axşamı',
+     'Şənbə',
+   ],
+-  wide_context: [
+-    'воскресенье',
+-    'вторник',
+-    'понедельник',
+-    'пятница',
+-    'среда',
+-    'суббота',
+-    'четверг',
+-  ],
+-  abbr: ['BE', 'Ba', 'CA', 'Cü', 'ÇA', 'Çə', 'Şə'],
+-  abbr_context: ['вс', 'вт', 'пн', 'пт', 'сб', 'ср', 'чт'],
++  abbr: ['B.', 'B.E.', 'C.', 'C.A.', 'Ç.', 'Ç.A.', 'Ş.'],
++  abbr_context: ['B.', 'B.e.', 'C.', 'C.a.', 'Ç.', 'Ç.a.', 'Ş.'],
+ };
+```
+
+**File**: `test/__snapshots__/locale-data.spec.ts.snap` (modified, +1/-1)
+```diff
+@@ -4,7 +4,7 @@ exports[`locale-data > should only have known characters 1`] = `
+ {
+   "af_ZA": " #+-ABCDEFGHIJKLMNOPRSTUVWYZabcdefghijklmnopqrstuvwxyz",
+   "ar": " #-T،ءآأؤإئابةتثجحخدذرزسشصضطظعغـفقكلمنهوىيًٍَُِّْٱ",
+-  "az": " !#()*+,-./:ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzÇÖÜçöüğİıŞşƏəабвгдеийклмнопрстуфцчьюя’",
++  "az": " !#()*+,-./:ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzÇÖÜçöüğİıŞşƏə’",
+   "base": " ()+,-./:;ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz",
+   "bn_BD": " (),-ঁংঅআইঈউএওকখগঘঙচছজঝঞটঠডঢণতথদধনপফবভমযরলশষসহ়ািীুূৃেৈোৌ্ড়য়",
+   "cs_CZ": " #()+-.ABCDEFGHIJKLMNOPRSTUVWXZabcdefghijklmnopqrstuvwxyzÁÍÚáéíóöúüýČčĎďěňŘřŠšťůűŽž",
+```
+
+**File**: `test/modules/date/month.spec.ts` (modified, +4/-4)
+```diff
+@@ -1,7 +1,7 @@
+ import { expect, it } from 'vitest';
+ import { createFakerCore } from '../../../src/core';
+-import az from '../../../src/locales/az';
+ import en from '../../../src/locales/en';
++import ru from '../../../src/locales/ru';
+ import { fakeDateMonth } from '../../../src/modules/date/month';
+ import { testsFor } from '../../support/tests-for';
+ 
+@@ -52,15 +52,15 @@ testsFor(fakeDateMonth, {
+ 
+     it('should return random value from date.month.wide_context array for context option', () => {
+       // Use a locale which has a wide_context array
+-      const fakerCore = createFakerCore({ locale: az });
++      const fakerCore = createFakerCore({ locale: ru });
+       const actual = fakeDateMonth(fakerCore, { context: true });
+ 
+       expect(fakerCore.locale.date.month.wide_context).toContain(actual);
      });
-   });
  
-+  describe('vin()', () => {
-+    it.each([
-+      ['min', RANDOMIZER_MIN_VALUE, '1'],
-+      ['max', RANDOMIZER_MAX_VALUE, 'Y'],
-+    ])(
-+      'should use a valid model year code with the %s randomizer',
-+      (_, randomizer, expected) => {
-+        const customFaker = new Faker({ randomizer });
-+
-+        expect(customFaker.vehicle.vin()[9]).toBe(expected);
-+      }
-+    );
-+  });
-+
-   seededTests(faker, 'vehicle', (t) => {
-     t.itEach(
-       'vehicle',
-@@ -105,8 +123,9 @@ describe('vehicle', () => {
-       describe('vin()', () => {
-         it('returns valid vin number', () => {
-           const vin = faker.vehicle.vin();
-+          // 49 CFR § 565.15(d)(1), Table VII never uses U, Z or 0.
-           expect(vin).toMatch(
--            /^([A-HJ-NPR-Z0-9]{10}[A-HJ-NPR-Z0-9]{1}[A-HJ-NPR-Z0-9]{1}\d{5})$/
-+            /^([A-HJ-NPR-Z0-9]{9}[1-9A-HJ-NPR-TV-Y][A-HJ-NPR-Z0-9]{1}[A-HJ-NPR-Z0-9]{1}\d{5})$/
-           );
-         });
+     it('should return random value from date.month.abbr_context array for abbreviated and context option', () => {
+-      // Use a locale (e.g. az) which has a wide_context array
+-      const fakerCore = createFakerCore({ locale: az });
++      // Use a locale (e.g. ru) which has an abbr_context array
++      const fakerCore = createFakerCore({ locale: ru });
+       const actual = fakeDateMonth(fakerCore, {
+         abbreviated: true,
+         context: true,
+```
+
+**File**: `test/modules/date/weekday.spec.ts` (modified, +5/-5)
+```diff
+@@ -1,7 +1,7 @@
+ import { expect, it } from 'vitest';
+ import { createFakerCore } from '../../../src/core';
+-import az from '../../../src/locales/az';
+ import en from '../../../src/locales/en';
++import ru from '../../../src/locales/ru';
+ import { fakeDateWeekday } from '../../../src/modules/date/weekday';
+ import { testsFor } from '../../support/tests-for';
  
-@@ -115,8 +134,9 @@ describe('vehicle', () => {
+@@ -51,16 +51,16 @@ testsFor(fakeDateWeekday, {
+     });
  
-           expect(vin).toBeTruthy();
-           expect(vin).toBeTypeOf('string');
-+          // 49 CFR § 565.15(d)(1), Table VII never uses U, Z or 0.
-           expect(vin).toMatch(
--            /^([A-HJ-NPR-Z0-9]{10}[A-HJ-NPR-Z0-9]{1}[A-HJ-NPR-Z0-9]{1}\d{5})$/
-+            /^([A-HJ-NPR-Z0-9]{9}[1-9A-HJ-NPR-TV-Y][A-HJ-NPR-Z0-9]{1}[A-HJ-NPR-Z0-9]{1}\d{5})$/
-           );
-         });
+     it('should return random value from date.weekday.wide_context array for context option', () => {
+-      // Use a locale (e.g. az) which has a wide_context array
+-      const fakerCore = createFakerCore({ locale: az });
++      // Use a locale (e.g. ru) which has a wide_context array
++      const fakerCore = createFakerCore({ locale: ru });
+       const actual = fakeDateWeekday(fakerCore, { context: true });
  
+       expect(fakerCore.locale.date.weekday.wide_context).toContain(actual);
+     });
+ 
+     it('should return random value from date.weekday.abbr_context array for abbreviated and context option', () => {
+-      // Use a locale (e.g. az) which has a abbr_context array
+-      const fakerCore = createFakerCore({ locale: az });
++      // Use a locale (e.g. ru) which has an abbr_context array
++      const fakerCore = createFakerCore({ locale: ru });
+       const actual = fakeDateWeekday(fakerCore, {
+         abbreviated: true,
+         context: true,
 ```
 
 ---
 
-### Incident Patch 3: `2883e013` (2026-12-18)
-**Commit Message**: test(image): fix issues with image integration tests (#4360)
+### Incident Patch 3: `292ed4e2` (2026-12-22)
+**Commit Message**: docs: replace tsup with tsdown in the contributing guide (#4369)
 
-**File**: `.github/workflows/integration-test.yml` (modified, +3/-0)
-```diff
-@@ -2,6 +2,9 @@ name: Integration Test
- 
- on:
-   workflow_dispatch:
-+  pull_request:
-+    paths:
-+      - 'test/integration/**'
-   schedule:
-     - cron: '0 3 * * 1' # weekly on Mondays at 03:00
- 
-```
+Co-authored-by: galamshalem <[REDACTED_EMAIL]>
+Co-authored-by: DivisionByZero <[REDACTED_EMAIL]>
 
-**File**: `test/integration/modules/image.spec.ts` (modified, +35/-14)
+**File**: `CONTRIBUTING.md` (modified, +2/-2)
 ```diff
-@@ -2,9 +2,16 @@
-  * Integration tests for the image methods ensuring that the returned urls work.
-  */
- import https from 'node:https';
--import { resolve as urlResolve } from 'node:url';
- import { describe, expect, it } from 'vitest';
--import { faker } from '../../../src/locale/en';
-+import { createFakerCore } from '../../../src/core';
-+import {
-+  fakeImageAvatar,
-+  fakeImageAvatarGitHub,
-+  fakeImagePersonPortrait,
-+  fakeImageUrl,
-+  fakeImageUrlLoremFlickr,
-+  fakeImageUrlPicsumPhotos,
-+} from '../../../src/modules/image';
+@@ -32,7 +32,7 @@ This is a shorthand for running the following scripts in order:
  
- /**
-  * Checks that the given address is a working https address.
-@@ -34,8 +41,9 @@ async function assertWorkingUrl(address: string): Promise<void> {
-           } else if (statusCode === 200) {
-             resolve(true);
-           } else if (location && statusCode >= 300 && statusCode < 400) {
--            const newAddress = urlResolve(address, location);
--            assertWorkingUrl(newAddress)
-+            // Run inside a promise to catch any async errors
-+            Promise.resolve()
-+              .then(() => assertWorkingUrl(new URL(location, address).href))
-               .then(() => resolve(true))
-               .catch((error: unknown) => {
-                 reject(
-@@ -59,60 +67,73 @@ async function assertWorkingUrl(address: string): Promise<void> {
-   ).resolves.toBe(true);
- }
+ ## Good to know
  
-+const fakerCore = createFakerCore();
-+
- describe('image', () => {
-   describe('avatar', () => {
-     it('should return a random avatar url', async () => {
--      const actual = faker.image.avatar();
-+      const actual = fakeImageAvatar(fakerCore);
-+
-       await assertWorkingUrl(actual);
-     });
-   });
+-- The project is being built by [tsup](https://tsup.egoist.dev) (see [tsup.config.ts](tsup.config.ts))
++- The project is being built by [tsdown](https://tsdown.dev) (see [tsdown.config.ts](tsdown.config.ts))
+ - The documentation is running via VitePress.
+   Make sure you **build** the project before running the docs, cause some files depend on `dist`.
+   Use `pnpm run docs:dev` to edit them in live mode.
+@@ -63,7 +63,7 @@ Please only change files related to one module (e.g. person, location) whenever
  
-   describe('avatarGitHub', () => {
-     it('should return a random avatar url from GitHub', async () => {
--      const actual = faker.image.avatarGitHub();
-+      const actual = fakeImageAvatarGitHub(fakerCore);
-+
-       await assertWorkingUrl(actual);
-     });
-   });
+ ## Building Faker
  
-   describe('personPortrait', () => {
-     it('should return a random asset url', async () => {
--      const actual = faker.image.personPortrait();
-+      const actual = fakeImagePersonPortrait(fakerCore);
-+
-       await assertWorkingUrl(actual);
-     });
-   });
+-The project is being built by [tsup](https://tsup.egoist.dev) (see [tsup.config.ts](tsup.config.ts))
++The project is being built by [tsdown](https://tsdown.dev) (see [tsdown.config.ts](tsdown.config.ts))
  
-   describe('url', () => {
-     it('should return a random image url', async () => {
--      const actual = faker.image.url();
-+      const actual = fakeImageUrl(fakerCore);
-+
-       await assertWorkingUrl(actual);
-     });
- 
-     it('should return a random image url with a width', async () => {
--      const actual = faker.image.url({ width: 100 });
-+      const actual = fakeImageUrl(fakerCore, { width: 100 });
-+
-       await assertWorkingUrl(actual);
-     });
- 
-     it('should return a random image url with a height', async () => {
--      const actual = faker.image.url({ height: 100 });
-+      const actual = fakeImageUrl(fakerCore, { height: 100 });
-+
-       await assertWorkingUrl(actual);
-     });
- 
-     it('should return a random image url with a width and height', async () => {
--      const actual = faker.image.url({ width: 128, height: 64 });
-+      const actual = fakeImageUrl(fakerCore, { width: 128, height: 64 });
-+
-       await assertWorkingUrl(actual);
-     });
-   });
- 
--  describe('urlLoremFlickr', () => {
-+  // TODO @ST-DDT 2026-12-16: Remove fakeImageUrlLoremFlickr along with this test for v11
-+  // oxlint-disable-next-line vitest/no-disabled-tests -- Fails every time - method deprecated for removal
-+  describe.skip('urlLoremFlickr', () => {
-     it('should return a random image url from LoremFlickr', async () => {
--      const actual = faker.image.urlLoremFlickr();
-+      const actual = fakeImageUrlLoremFlickr(fakerCore);
-+
-       await assertWorkingUrl(actual);
-     });
-   });
- 
-   describe('urlPicsumPhotos', () => {
-     it('should return a random image url from PicsumPhotos', async () => {
--      const actual = faker.image.urlPicsumPhotos();
-+      const actual = fakeImageUrlPicsumPhotos(fakerCore);
-+
-       await assertWorkingUrl(actual);
-     });
-   });
-```
-
-**File**: `vitest.it-config.ts` (modified, +1/-1)
-```diff
-@@ -1,5 +1,5 @@
- import { defineConfig } from 'vitest/config';
--import config from './vitest.config';
-+import config from './vitest.config.ts';
- 
- delete config.test?.coverage;
- delete config.test?.typecheck;
+ ```shell
+ pnpm install
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4361** (2026-12-18): feat(locale): add es_UY locale with location module (@bcencioUY)
-- **PR #4360** (2026-12-18): test(image): fix issues with image integration tests (@ST-DDT)
-- **PR #4359** (2026-12-18): feat(locale): add en_PK company (@ahmersohail00)
-- **PR #4357** (2026-12-18): feat(locale): add location data to kk_KZ (@sab1tm)
-- **PR #4356** (2026-12-18): infra: check for obsolete snapshots (@ST-DDT)
-- **PR #4355** (2026-12-16): feat(locale): add phone_number data to en_PK (@masonlab-bot)
+- **PR #4390** (2026-12-26): fix(locale): remove Russian Cyrillic color from lv locale (@matthewmayer)
+- **PR #4389** (2026-12-26): fix(locale): remove Russian Cyrillic entries from az locale (@matthewmayer)
+- **PR #4376** (2026-12-26): test(helpers): more standardization (@ST-DDT)
+- **PR #4375** (2026-12-26): test(hacker): more standardization (@ST-DDT)
+- **PR #4374** (2026-12-26): test(git): more standardization (@ST-DDT)
+- **PR #4373** (2026-12-26): test(datatype): more standardization (@ST-DDT)
 
 ---
 
@@ -755,39 +643,3 @@ Co-authored-by: ST-DDT <[REDACTED_EMAIL]>
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. locale): use valid Turkish phone destination codes
-
-**RULE**:
-When implementing operations in `src/locales/tr/phone_number/format/human.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in faker-js/faker. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `19f2c428`: locale): use valid Turkish phone destination codes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/locales/tr/phone_number/format/human.ts`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```typescript
-// Verified production-grade fix pattern:
-import international from './international';
-
-export default international.flatMap((format) => {
-  const prefix = format.slice(3, 6);
-  return [`+90-${prefix}-###-##-##`, `+90-${prefix}-###-#-###`];
-});
-```
-
-**NEGATIVE CONSTRAINT**:
-```typescript
-// Induced defect failure mode:
-export default ['+90-###-###-##-##', '+90-###-###-#-###'];
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `19f2c428` are properly handled with clean fallback behavior.

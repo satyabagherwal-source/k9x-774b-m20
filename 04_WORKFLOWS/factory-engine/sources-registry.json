@@ -87,8 +87,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-29T23:46:57.422Z",
-    "lastVerified": "2026-12-29T23:46:57.422Z",
+    "lastChecked": "2026-12-29T23:59:39.894Z",
+    "lastVerified": "2026-12-29T23:59:39.894Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -310,14 +310,14 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-29T23:06:06.902Z",
-    "lastVerified": "2026-12-29T23:06:06.902Z",
+    "lastChecked": "2026-12-29T23:59:33.876Z",
+    "lastVerified": "2026-12-29T23:59:33.876Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "dde9425041587d549ca9ab0de8dee5acd8849d201d94615cac7daf7be073356e",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "contentHash": "fe323526c0eb36669e5252d11bffbc5972b21543626405b50723aeed103ae89d",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1219,9 +1219,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2026-12-29T16:09:11.574Z",
+    "lastChecked": "2026-12-29T23:59:24.341Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2026-12-29T16:09:11.574Z"
+    "lastVerified": "2026-12-29T23:59:24.341Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -2972,14 +2972,14 @@
     "officialUrl": "https://github.com/lioensky/VCPToolBox",
     "sourceType": "github",
     "technology": "JavaScript",
-    "lastChecked": "2026-12-28T12:50:27.571Z",
-    "lastVerified": "2026-12-28T12:50:27.571Z",
+    "lastChecked": "2026-12-29T23:59:32.664Z",
+    "lastVerified": "2026-12-29T23:59:32.664Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-lioensky-vcptoolbox",
-    "contentHash": "5f1ba5b13a7bf5c86549816162ac7d4b7bdafe15a77d3ef65df8185eb5d26cba",
+    "contentHash": "0d8eedb26ffa3bba5f22fdfd8b519bc798e96a629c61493d96677349ff886917",
     "promotedRulesCount": 1,
-    "recentFixesCount": 18,
+    "recentFixesCount": 10,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4368,9 +4368,9 @@
   "vinceanalytics-vince": {
     "name": "vince",
     "officialUrl": "https://github.com/vinceanalytics/vince",
-    "lastChecked": "2026-12-28T17:16:11.417Z",
+    "lastChecked": "2026-12-29T23:59:22.126Z",
     "revisionIdentifier": "fc06f7a2",
-    "lastVerified": "2026-12-28T17:16:11.417Z"
+    "lastVerified": "2026-12-29T23:59:22.126Z"
   },
   "skyzh-mini-lsm": {
     "name": "mini-lsm",
@@ -7600,14 +7600,14 @@
     "officialUrl": "https://github.com/pamburus/hl",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-27T23:51:53.369Z",
-    "lastVerified": "2026-12-27T23:51:53.369Z",
+    "lastChecked": "2026-12-29T23:59:18.114Z",
+    "lastVerified": "2026-12-29T23:59:18.114Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-pamburus-hl",
-    "contentHash": "b9f893f00fbcd6ac1aa5d060db127bca522525e94a1945d0909931a2426d8762",
+    "contentHash": "f8ea40db851e90638a4469fca346bd3276083869b568e739610840b7a3366ff9",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -11599,5 +11599,29 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "faker-js-faker": {
+    "name": "faker-js/faker",
+    "officialUrl": "https://github.com/faker-js/faker",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-29T23:59:21.643Z",
+    "lastVerified": "2026-12-29T23:59:21.643Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-faker-js-faker",
+    "contentHash": "cb40e77d983442bc49e4df8c4e6a7e840fa4c1d10755cc200ceff340ed7994af",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 4,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "electron-electron": {
+    "name": "electron",
+    "officialUrl": "https://github.com/electron/electron",
+    "lastChecked": "2026-12-29T23:59:19.330Z",
+    "revisionIdentifier": "54b8578b",
+    "lastVerified": "2026-12-29T23:59:19.330Z"
   }
 }

@@ -4,24 +4,24 @@
 {
   "source_repository": "faker-js/faker",
   "source_url": "https://github.com/faker-js/faker",
-  "source_version": "88556131",
+  "source_version": "ffd47886",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-16T01:40:40.291Z",
+  "timestamp": "2026-12-29T23:59:23.001Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-faker-js-faker",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [faker-js/faker](https://github.com/faker-js/faker) (Revision: `88556131`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-16T01:40:40.291Z`  
+> **Provenance**: Harvested from [faker-js/faker](https://github.com/faker-js/faker) (Revision: `ffd47886`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-29T23:59:23.001Z`  
 > **Learning ID**: `learn-github-faker-js-faker`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence)
-- **Confidence Rating**: 70%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 71%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from faker-js/faker:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/faker-js-faker-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/faker-js/faker](https://github.com/faker-js/faker))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T01:40:37.610Z  
+> **Harvest Timestamp**: 2026-12-29T23:59:21.643Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Generate massive amounts of fake data in the browser and node.js
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 15581 stars
+- **Stars / Engagement**: 15595 stars
 
 ---
 
@@ -378,14 +378,14 @@ export default [
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4354** (2026-12-15): **feat(locale): add location data to en_PK**
-  *Symptoms*: Adds the `location` module to `en_PK` (follow-up to #4351, one module per PR).  Apps built for Pakistan currently get US or Indian addresses from faker. This adds Pakistan's provinces and territories (ISO 3166-2:PK names and codes), major cities, 5-digit postcodes and common street formats such as "Multan Road". 
+- **Issue #4390** (2026-12-26): **fix(locale): remove Russian Cyrillic color from lv locale**
+  *Symptoms*: Removes the leftover Russian entry `'красно-пурпурный'` (magenta) from `src/locales/lv/color/human.ts`, which has been there since the Latvian locale was originally added in https://github.com/faker-js/faker/commit/cf64d76c757597a3d1efbdc54a269389ecaec8e7  - Thus `lv` in `test/__snapshots__/locale-data.spec.ts.snap` no longer has Cyrillic characters (`айкнопрсуы`)  *Produced with AI assistance*
   **Post-Mortem & Fix Analysis**:
-  > ### <span aria-hidden="true">✅</span> Deploy Preview for *fakerjs* ready! Built [without sensitive environment variables](https://docs.netlify.com/build/environment-variables/get-started/#untrusted-deploys-and-sensitive-variables)  |  Name | Link | |:-:|------------------------| |<span aria-hidden="true">🔨</span> Latest commit | cdf0d04519202daec6b77e4f3fe0225cd2cca5d3 | |<span aria-hidden="true">🔍</span> Latest deploy log | https://app.netlify.com/projects/fakerjs/deploys/6b200ce993ff7948badf891e | |<span aria-hidden="true">😎</span> Deploy Preview | [https://deploy-preview-4354.fakerjs.dev](https://deploy-preview-4354.fakerjs.dev) | |<span aria-hidden="true">📱</span> Preview on mobile | <details><summary> Toggle QR Code... </summary><br /><br />![QR Code](https://app.netlify.com/qr-code/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJodHRwczovL2RlcGxveS1wcmV2aWV3LTQzNTQuZmFrZXJqcy5kZXYifQ.E2rhaiXBxIPxk5CrIH_dd08uyRGPtp9jWbSVIrHxKPE)<br /><br />_Use your smartphone camera to open Q
-  > ## [Codecov](https://app.codecov.io/gh/faker-js/faker/pull/4354?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=faker-js) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 99.10%. Comparing base ([`6a68e05`](https://app.codecov.io/gh/faker-js/faker/commit/6a68e0592e6a28c2c3c7411df488da7611a9032d?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=faker-js)) to head ([`cdf0d04`](https://app.codecov.io/gh/faker-js/faker/commit/cdf0d04519202daec6b77e4f3fe0225cd2cca5d3?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=faker-js)).  <details><summary>Additional details and impacted files</summary>    ```diff @@            Coverage Diff             @@ ##             next    #4354      +/-   ## =========================
+  > ### <span aria-hidden="true">✅</span> Deploy Preview for *fakerjs* ready!   |  Name | Link | |:-:|------------------------| |<span aria-hidden="true">🔨</span> Latest commit | a6b039c1bd667a16ffdf1b5322221a101bdd038a | |<span aria-hidden="true">🔍</span> Latest deploy log | https://app.netlify.com/projects/fakerjs/deploys/6b2d12683ea1080cff999f25 | |<span aria-hidden="true">😎</span> Deploy Preview | [https://deploy-preview-4390.fakerjs.dev](https://deploy-preview-4390.fakerjs.dev) | |<span aria-hidden="true">📱</span> Preview on mobile | <details><summary> Toggle QR Code... </summary><br /><br />![QR Code](https://app.netlify.com/qr-code/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJodHRwczovL2RlcGxveS1wcmV2aWV3LTQzOTAuZmFrZXJqcy5kZXYifQ.CdSDCrLfIa4dxHvL8enKkYZCKrp_jQ6ujt2SIiKNbyU)<br /><br />_Use your smartphone camera to open QR code link._</details> | |<span aria-hidden="true">🤖</span> Make changes | [Run an agent on this branch](https://app.netlify.com/projects/fakerjs/agent-ru
+  > ## [Codecov](https://app.codecov.io/gh/faker-js/faker/pull/4390?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=faker-js) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 99.10%. Comparing base ([`cafbea6`](https://app.codecov.io/gh/faker-js/faker/commit/cafbea66e91f94f237827e0fa93ee14d7e7e380d?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=faker-js)) to head ([`a6b039c`](https://app.codecov.io/gh/faker-js/faker/commit/a6b039c1bd667a16ffdf1b5322221a101bdd038a?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=faker-js)).  <details><summary>Additional details and impacted files</summary>    ```diff @@           Coverage Diff           @@ ##             next    #4390   +/-   ## ===============================
 
-- **Issue #4353** (2026-12-15): **fix(locale): correct Urdu month and weekday names**
-  *Symptoms*: Title: fix(locale): correct Urdu month and weekday names  Base: `next`  Three entries in the `ur` date data are misspelled, each missing a final letter:  - `date.month.wide`: `جولائ` should be `جولائی` (July), `مئ` should be `مئی` (May) - `date.weekday.wide`: `اتور` should be `اتوار` (Sunday)  Why: these are the values `faker.date.month()` / `faker.date.weekday()` return for `locale: ur`, so generated test data contains misspelled words. I compared every `date.month.wide` and `date.weekday.wide` entry of the Arabic-script locales (and the others) against the CLDR names exposed by `Intl.DateTimeFormat`; these three were the only Urdu mismatches.  Adds a test in `test/locale-data.spec.ts` that checks the `ur` month and weekday names against the CLDR list (hard-coded, since `Intl` is a restricted global in this repo).  Checked locally: the new test fails on `next` (shows `جولائ` / `مئ`) and passes with the change; `pnpm run format`, `pnpm run lint` clean; `test/modules` and `test/locale-data.spec.ts` pass. The 82 other failures in a full `vitest run` are tests that import the not-yet-built package root and fail identically on `next`. `tsc` reports only the existing `test/import-index.spec.ts` error (same cause). 
+- **Issue #4389** (2026-12-26): **fix(locale): remove Russian Cyrillic entries from az locale**
+  *Symptoms*: Fixes leftover Russian (Cyrillic) entries that were introduced when the Azerbaijani (`az`) locale was originally added in [`fcab02877`](https://github.com/faker-js/faker/commit/fcab0287746f268d04aebd191a58577923c85b6b):  - Removed `'садинструмент'` from `src/locales/az/commerce/department.ts`. - Updated `src/locales/az/date/month.ts` to use CLDR Azerbaijani abbreviated month names - Updated `src/locales/az/date/weekday.ts` to use CLDR Azerbaijani abbreviated weekday names - Switch the tests which used the `az` locale for testing the `context` parameter to the `ru` locale which actually uses it.  Thus, `test/__snapshots__/locale-data.spec.ts.snap` now has all Cyrillic characters from the `az` character set snapshot.  *Produced with AI assistance*
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -402,57 +402,248 @@ export default [
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `97dc38db` (2026-12-15)
-**Commit Message**: fix(locale): correct Urdu month and weekday names (#4353)
+### Incident Patch 1: `ffd47886` (2026-12-26)
+**Commit Message**: fix(locale): remove Russian Cyrillic color from lv locale (#4390)
 
-**File**: `src/locales/ur/date/month.ts` (modified, +2/-2)
+**File**: `src/locales/lv/color/human.ts` (modified, +0/-1)
 ```diff
-@@ -5,12 +5,12 @@ export default {
-     'اکتوبر',
-     'اگست',
-     'جنوری',
--    'جولائ',
-+    'جولائی',
-     'جون',
-     'دسمبر',
-     'ستمبر',
-     'فروری',
--    'مئ',
-+    'مئی',
-     'مارچ',
-     'نومبر',
-   ],
+@@ -21,5 +21,4 @@ export default [
+   'zelta',
+   'zeltaina',
+   'zila',
+-  'красно-пурпурный',
+ ];
 ```
 
-**File**: `src/locales/ur/date/weekday.ts` (modified, +1/-1)
+**File**: `test/__snapshots__/locale-data.spec.ts.snap` (modified, +1/-1)
 ```diff
-@@ -1,4 +1,4 @@
- export default {
-   abbr: null,
--  wide: ['اتور', 'بدھ', 'جمعرات', 'جمعہ', 'منگل', 'پیر', 'ہفتہ'],
-+  wide: ['اتوار', 'بدھ', 'جمعرات', 'جمعہ', 'منگل', 'پیر', 'ہفتہ'],
- };
+@@ -55,7 +55,7 @@ exports[`locale-data > should only have known characters 1`] = `
+   "ko": " !#+,-.BDEGKLMPSUVWXY·가간갈감갓강같개거건검겁게겐겨격견결겸겹경곁계고곡곤골곰곱공과곽관광굉교구국군굴굵권귀귄규귤그극근글금급긋기긴길김깃깊까깝깨꺅껏께꼬꽃꾀꾸꿀꿩끄끊끓끔끗끼나낙난날남내낸냉널넓넣네넥년념노논놀농뇌누눈뉴느는늘늙능늪늬니닉닛닝다단닫달닭담답당대댑댕더덕덤덧덮데델도독돈돋돌동돼되된될두둑둔둘둣둥드든들듭등디딜따딱때떡떼또똑똘뚝뚤뛰뜸뜻띠라락란람랏랑래랙랜략량러럭럽렁레렉렌려력련렬로록론롭롱뢰료룡루룩룹룻룽류륜률륭르른를름릇릉리릭린릴림릿링마막만많말맛망매맥맹머먹먼멍메멕멜멧며면멸명모목몬몹몽무묵문물뭉뮤미민밀바박반받발밝밤밥방배백밴뱀뱁버번벌범법베벤벨벳벽변별볍병보복볶본볼봄봉부북분불붉붐붙브블비빈빌빔빗빠빨빵빼뻐뽀뿔쁘쁜삐사삭산살삼상새색샐샘생샤서석선설섬섯성세센셀션셰셸소속손솔솜송솥쇠쇼수숙순술숭숲쉐쉬슈스슨슬슴습승시식신실심싼쌀쌍써쏘쏙쑥쓰씬아악안알암앙앞애액앨앵야약얀양어억언얹얼엄업없엉에엔엘엥여역연열염영예오옥온올옹와완왕왜외요욕용우욱운울움웁웅워원월웨웰위윈윙유육윤율으은을음응의이익인일임입있잉잎자작잔잠잡장재잭저적전절젊점접정제젠젤조족존종좋좌죄주죽준줄중즈즐증지직진질집징짜짤짧짭쩍쫄찌찍찜차착찬참찹창채처천철청체초촉촌총최추출춧충취츠치친칠침카칸칼캐캘캣컨컬컴케코콜콤콩쾌쿠쿤쿨크큰큼키킨킴타탁탄탈탐탑탕태택탠터턱턴털테토톨톱통투퉁트특틀티틱틴파판팔팥패팰팽퍼펌페펙펠펭편평포폭표푸푹품풍프픈플피픽핀필핑하학한할함합항해행향허헌험헤혁현형혜호혹혼홍화확환활황회효후훈훌휴흑흔흥희흰히힌힐힘",
+   "ku_ckb": " ئابتجحخدرزسشعغفقكلمنهويپچڕژڤکگڵۆیێە‌",
+   "ku_kmr_latin": " ABCDEFGHJKLMNPRSTUWXYZabcdefghijklmnopqrstuvwxyzÇÖÜçêîûüğıŞş",
+-  "lv": " #()+,-.ABCDEFGHIJKLMNOPRSTUVZabcdefghijklmnopqrstuvxyzĀāČčĒēĢģĪīĶķĻļņŠšŪūŽžайкнопрсуы",
++  "lv": " #()+,-.ABCDEFGHIJKLMNOPRSTUVZabcdefghijklmnopqrstuvxyzĀāČčĒēĢģĪīĶķĻļņŠšŪūŽž",
+   "mk": " #()+,-.IЃЅЈЉЊЌЏАБВГДЕЖЗИКЛМНОПРСТУФХЦЧШабвгдежзиклмнопрстуфхцчшѓјљњќџ’",
+   "mn_MN_cyrl": " -АБГДЕЗЛМНПТХабвгдийлмнорстухцчшыэяёүө",
+   "nb_NO": " #+,-.ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzÅØãåæçéíø",
 ```
 
 ---
 
-### Incident Patch 2: `caa976df` (2026-12-10)
-**Commit Message**: fix(locale): use seven-digit postcodes for he (#4320)
+### Incident Patch 2: `721e903c` (2026-12-26)
+**Commit Message**: fix(locale): remove Russian Cyrillic entries from az locale (#4389)
 
-**File**: `src/locales/he/location/postcode.ts` (modified, +1/-1)
+**File**: `src/locales/az/commerce/department.ts` (modified, +0/-1)
 ```diff
-@@ -1 +1 @@
--export default ['#####', '#######'];
-+export default ['#######'];
+@@ -16,5 +16,4 @@ export default [
+   'turizm',
+   'uşaq üçün',
+   'İdman',
+-  'садинструмент',
+ ];
+```
+
+**File**: `src/locales/az/date/month.ts` (modified, +12/-40)
+```diff
+@@ -13,46 +13,18 @@ export default {
+     'sentyabr',
+     'yanvar',
+   ],
+-  wide_context: [
+-    'августа',
+-    'апреля',
+-    'декабря',
+-    'июля',
+-    'июня',
+-    'марта',
+-    'мая',
+-    'ноября',
+-    'октября',
+-    'сентября',
+-    'февраля',
+-    'января',
+-  ],
+   abbr: [
+-    'авг.',
+-    'апр.',
+-    'дек.',
+-    'июль',
+-    'июнь',
+-    'май',
+-    'март',
+-    'нояб.',
+-    'окт.',
+-    'сент.',
+-    'февр.',
+-    'янв.',
+-  ],
+-  abbr_context: [
+-    'авг.',
+-    'апр.',
+-    'дек.',
+-    'июля',
+-    'июня',
+-    'марта',
+-    'мая',
+-    'нояб.',
+-    'окт.',
+-    'сент.',
+-    'февр.',
+-    'янв.',
++    'apr',
++    'avq',
++    'dek',
++    'fev',
++    'iyl',
++    'iyn',
++    'mar',
++    'may',
++    'noy',
++    'okt',
++    'sen',
++    'yan',
+   ],
+ };
+```
+
+**File**: `src/locales/az/date/weekday.ts` (modified, +2/-11)
+```diff
+@@ -8,15 +8,6 @@ export default {
+     'Çərşənbə axşamı',
+     'Şənbə',
+   ],
+-  wide_context: [
+-    'воскресенье',
+-    'вторник',
+-    'понедельник',
+-    'пятница',
+-    'среда',
+-    'суббота',
+-    'четверг',
+-  ],
+-  abbr: ['BE', 'Ba', 'CA', 'Cü', 'ÇA', 'Çə', 'Şə'],
+-  abbr_context: ['вс', 'вт', 'пн', 'пт', 'сб', 'ср', 'чт'],
++  abbr: ['B.', 'B.E.', 'C.', 'C.A.', 'Ç.', 'Ç.A.', 'Ş.'],
++  abbr_context: ['B.', 'B.e.', 'C.', 'C.a.', 'Ç.', 'Ç.a.', 'Ş.'],
+ };
+```
+
+**File**: `test/__snapshots__/locale-data.spec.ts.snap` (modified, +1/-1)
+```diff
+@@ -4,7 +4,7 @@ exports[`locale-data > should only have known characters 1`] = `
+ {
+   "af_ZA": " #+-ABCDEFGHIJKLMNOPRSTUVWYZabcdefghijklmnopqrstuvwxyz",
+   "ar": " #-T،ءآأؤإئابةتثجحخدذرزسشصضطظعغـفقكلمنهوىيًٍَُِّْٱ",
+-  "az": " !#()*+,-./:ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzÇÖÜçöüğİıŞşƏəабвгдеийклмнопрстуфцчьюя’",
++  "az": " !#()*+,-./:ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzÇÖÜçöüğİıŞşƏə’",
+   "base": " ()+,-./:;ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz",
+   "bn_BD": " (),-ঁংঅআইঈউএওকখগঘঙচছজঝঞটঠডঢণতথদধনপফবভমযরলশষসহ়ািীুূৃেৈোৌ্ড়য়",
+   "cs_CZ": " #()+-.ABCDEFGHIJKLMNOPRSTUVWXZabcdefghijklmnopqrstuvwxyzÁÍÚáéíóöúüýČčĎďěňŘřŠšťůűŽž",
+```
+
+**File**: `test/modules/date/month.spec.ts` (modified, +4/-4)
+```diff
+@@ -1,7 +1,7 @@
+ import { expect, it } from 'vitest';
+ import { createFakerCore } from '../../../src/core';
+-import az from '../../../src/locales/az';
+ import en from '../../../src/locales/en';
++import ru from '../../../src/locales/ru';
+ import { fakeDateMonth } from '../../../src/modules/date/month';
+ import { testsFor } from '../../support/tests-for';
+ 
+@@ -52,15 +52,15 @@ testsFor(fakeDateMonth, {
+ 
+     it('should return random value from date.month.wide_context array for context option', () => {
+       // Use a locale which has a wide_context array
+-      const fakerCore = createFakerCore({ locale: az });
++      const fakerCore = createFakerCore({ locale: ru });
+       const actual = fakeDateMonth(fakerCore, { context: true });
+ 
+       expect(fakerCore.locale.date.month.wide_context).toContain(actual);
+     });
+ 
+     it('should return random value from date.month.abbr_context array for abbreviated and context option', () => {
+-      // Use a locale (e.g. az) which has a wide_context array
+-      const fakerCore = createFakerCore({ locale: az });
++      // Use a locale (e.g. ru) which has an abbr_context array
++      const fakerCore = createFakerCore({ locale: ru });
+       const actual = fakeDateMonth(fakerCore, {
+         abbreviated: true,
+         context: true,
+```
+
+**File**: `test/modules/date/weekday.spec.ts` (modified, +5/-5)
+```diff
+@@ -1,7 +1,7 @@
+ import { expect, it } from 'vitest';
+ import { createFakerCore } from '../../../src/core';
+-import az from '../../../src/locales/az';
+ import en from '../../../src/locales/en';
++import ru from '../../../src/locales/ru';
+ import { fakeDateWeekday } from '../../../src/modules/date/weekday';
+ import { testsFor } from '../../support/tests-for';
+ 
+@@ -51,16 +51,16 @@ testsFor(fakeDateWeekday, {
+     });
+ 
+     it('should return random value from date.weekday.wide_context array for context option', () => {
+-      // Use a locale (e.g. az) which has a wide_context array
+-      const fakerCore = createFakerCore({ locale: az });
++      // Use a locale (e.g. ru) which has a wide_context array
++      const fakerCore = createFakerCore({ locale: ru });
+       const actual = fakeDateWeekday(fakerCore, { context: true });
+ 
+       expect(fakerCore.locale.date.weekday.wide_context).toContain(actual);
+     });
+ 
+     it('should return random value from date.weekday.abbr_context array for abbreviated and context option', () => {
+-      // Use a locale (e.g. az) which has a abbr_context array
+-      const fakerCore = createFakerCore({ locale: az });
++      // Use a locale (e.g. ru) which has an abbr_context array
++      const fakerCore = createFakerCore({ locale: ru });
+       const actual = fakeDateWeekday(fakerCore, {
+         abbreviated: true,
+         context: true,
+```
+
+---
+
+### Incident Patch 3: `292ed4e2` (2026-12-22)
+**Commit Message**: docs: replace tsup with tsdown in the contributing guide (#4369)
+
+Co-authored-by: galamshalem <[REDACTED_EMAIL]>
+Co-authored-by: DivisionByZero <[REDACTED_EMAIL]>
+
+**File**: `CONTRIBUTING.md` (modified, +2/-2)
+```diff
+@@ -32,7 +32,7 @@ This is a shorthand for running the following scripts in order:
+ 
+ ## Good to know
+ 
+-- The project is being built by [tsup](https://tsup.egoist.dev) (see [tsup.config.ts](tsup.config.ts))
++- The project is being built by [tsdown](https://tsdown.dev) (see [tsdown.config.ts](tsdown.config.ts))
+ - The documentation is running via VitePress.
+   Make sure you **build** the project before running the docs, cause some files depend on `dist`.
+   Use `pnpm run docs:dev` to edit them in live mode.
+@@ -63,7 +63,7 @@ Please only change files related to one module (e.g. person, location) whenever
+ 
+ ## Building Faker
+ 
+-The project is being built by [tsup](https://tsup.egoist.dev) (see [tsup.config.ts](tsup.config.ts))
++The project is being built by [tsdown](https://tsdown.dev) (see [tsdown.config.ts](tsdown.config.ts))
+ 
+ ```shell
+ pnpm install
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4354** (2026-12-15): feat(locale): add location data to en_PK (@masonlab-bot)
-- **PR #4353** (2026-12-15): fix(locale): correct Urdu month and weekday names (@alialrikabi313)
-- **PR #4351** (2026-12-14): feat(locale): add en_PK locale with person names (@masonlab-bot)
-- **PR #4348** (2026-12-12): test: remove obsolete snapshot file (@ST-DDT)
-- **PR #4326** (2026-12-15): test: transform datatype to SMF tests (@ST-DDT)
-- **PR #4325** (2026-12-15): test: transform database to SMF tests (@ST-DDT)
+- **PR #4390** (2026-12-26): fix(locale): remove Russian Cyrillic color from lv locale (@matthewmayer)
+- **PR #4389** (2026-12-26): fix(locale): remove Russian Cyrillic entries from az locale (@matthewmayer)
+- **PR #4376** (2026-12-26): test(helpers): more standardization (@ST-DDT)
+- **PR #4375** (2026-12-26): test(hacker): more standardization (@ST-DDT)
+- **PR #4374** (2026-12-26): test(git): more standardization (@ST-DDT)
+- **PR #4373** (2026-12-26): test(datatype): more standardization (@ST-DDT)
 
 ---
 
@@ -466,39 +657,6 @@ Observed empirical fixes and code patches:
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. locale): correct Urdu month and weekday names
-
-**RULE**:
-When implementing operations in `src/locales/ur/date/month.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in faker-js/faker. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `97dc38db`: locale): correct Urdu month and weekday names. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/locales/ur/date/month.ts`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```typescript
-// Verified production-grade fix pattern:
-    'جولائی',
-    'مئی',
-```
-
-**NEGATIVE CONSTRAINT**:
-```typescript
-// Induced defect failure mode:
-    'جولائ',
-    'مئ',
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `97dc38db` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-29T23:32:37.929Z",
+  "updated_at": "2026-12-30T00:00:13.071Z",
   "statistics": {
-    "total_nodes": 1298,
+    "total_nodes": 1299,
     "total_edges": 449,
     "domain_distribution": {
-      "D": 608,
+      "D": 609,
       "M": 1,
       "H": 352,
       "J": 44,
@@ -28933,6 +28933,28 @@
       ],
       "created_at": "2026-12-29T23:32:37.929Z",
       "updated_at": "2026-12-29T23:32:37.929Z"
+    },
+    "DOM-D-DDBA0475": {
+      "id": "DOM-D-DDBA0475",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): faker-js/faker",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/faker-js-faker-learnings.md`  \n> **Source**: github ([https://github.com/faker-js/fa -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/faker-js-faker-learnings.md`  \n> **Source**: github ([https://github.com/faker-js/fa",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://faker-js-faker/faker-js-faker-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-29T23:59:42.032Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (faker-js-faker)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-30T00:00:13.071Z",
+      "updated_at": "2026-12-30T00:00:13.071Z"
     }
   },
   "edges": [

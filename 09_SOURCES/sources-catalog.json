@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "c34931d0",
+    "sourceVersion": "6f49b529",
     "license": "Apache-2.0",
-    "contentHash": "dde9425041587d549ca9ab0de8dee5acd8849d201d94615cac7daf7be073356e",
-    "lastHarvestedAt": "2026-12-29T23:06:08.787Z",
+    "contentHash": "fe323526c0eb36669e5252d11bffbc5972b21543626405b50723aeed103ae89d",
+    "lastHarvestedAt": "2026-12-29T23:59:34.877Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -2993,10 +2993,10 @@
     "repository": "lioensky/VCPToolBox",
     "platform": "github",
     "sourceUrl": "https://github.com/lioensky/VCPToolBox",
-    "sourceVersion": "0b1cf7e4",
+    "sourceVersion": "70aba62f",
     "license": "NOASSERTION",
-    "contentHash": "5f1ba5b13a7bf5c86549816162ac7d4b7bdafe15a77d3ef65df8185eb5d26cba",
-    "lastHarvestedAt": "2026-12-28T12:50:29.018Z",
+    "contentHash": "0d8eedb26ffa3bba5f22fdfd8b519bc798e96a629c61493d96677349ff886917",
+    "lastHarvestedAt": "2026-12-29T23:59:33.854Z",
     "learningId": "learn-github-lioensky-vcptoolbox"
   },
   "megabit-blazorise": {
@@ -7473,10 +7473,10 @@
     "repository": "pamburus/hl",
     "platform": "github",
     "sourceUrl": "https://github.com/pamburus/hl",
-    "sourceVersion": "68c35036",
+    "sourceVersion": "3bf93ada",
     "license": "MIT",
-    "contentHash": "b9f893f00fbcd6ac1aa5d060db127bca522525e94a1945d0909931a2426d8762",
-    "lastHarvestedAt": "2026-12-27T23:51:56.075Z",
+    "contentHash": "f8ea40db851e90638a4469fca346bd3276083869b568e739610840b7a3366ff9",
+    "lastHarvestedAt": "2026-12-29T23:59:20.123Z",
     "learningId": "learn-github-pamburus-hl"
   },
   "linkwarden-linkwarden": {
@@ -10283,10 +10283,10 @@
     "repository": "faker-js/faker",
     "platform": "github",
     "sourceUrl": "https://github.com/faker-js/faker",
-    "sourceVersion": "f52e20d3",
+    "sourceVersion": "ffd47886",
     "license": "NOASSERTION",
-    "contentHash": "1d27fb3d9fc7e712d912c041065059b98c5660d0167a85377397a3600f4f0d6e",
-    "lastHarvestedAt": "2026-12-21T21:38:35.800Z",
+    "contentHash": "cb40e77d983442bc49e4df8c4e6a7e840fa4c1d10755cc200ceff340ed7994af",
+    "lastHarvestedAt": "2026-12-29T23:59:22.579Z",
     "learningId": "learn-github-faker-js-faker"
   },
   "storybookjs-storybook": {

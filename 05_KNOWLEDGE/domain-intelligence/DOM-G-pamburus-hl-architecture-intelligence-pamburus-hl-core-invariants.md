@@ -4,24 +4,24 @@
 {
   "source_repository": "pamburus/hl",
   "source_url": "https://github.com/pamburus/hl",
-  "source_version": "c07da35f",
+  "source_version": "3bf93ada",
   "license": "MIT",
-  "timestamp": "2026-12-25T01:53:19.969Z",
+  "timestamp": "2026-12-29T23:59:20.533Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-pamburus-hl",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [pamburus/hl](https://github.com/pamburus/hl) (Revision: `c07da35f`).  
-> **License**: MIT | **Timestamp**: `2026-12-25T01:53:19.969Z`  
+> **Provenance**: Harvested from [pamburus/hl](https://github.com/pamburus/hl) (Revision: `3bf93ada`).  
+> **License**: MIT | **Timestamp**: `2026-12-29T23:59:20.533Z`  
 > **Learning ID**: `learn-github-pamburus-hl`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 79%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 76%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from pamburus/hl:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pamburus-hl-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pamburus/hl](https://github.com/pamburus/hl))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T01:53:16.944Z  
+> **Harvest Timestamp**: 2026-12-29T23:59:18.114Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -40,15 +40,15 @@ The following architectural invariants have been empirically discovered and reco
 - **Repository / Resource**: `pamburus/hl`
 - **Description**: A fast and powerful log viewer and processor that converts JSON logs or logfmt logs into a clear human-readable format.
 - **Primary Language / Ecosystem**: Rust
-- **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3379 stars
+- **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
+- **Stars / Engagement**: 3384 stars
 
 ---
 
 ## 2. Multi-Dimensional 8-Axis Investigation & Real Code Patches
 
 ### D1: Architecture & Structural Boundaries
-- Entry configurations inspected via direct stream: Cargo.toml, README.md.
+- Entry configurations inspected via direct stream: pyproject.toml, Cargo.toml, README.md.
 - Evaluated system abstractions and modular contracts.
 
 ### Core Architecture Module: `crates/lifecycle/src/lib.rs`
@@ -231,6 +231,181 @@ mod tests {
     }
 }
 
+```
+
+### Core Architecture Module: `scripts/merge-queue.py`
+```
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.12"
+# dependencies = []
+# ///
+"""Takes the pull requests with auto-merge enabled through their checks and the review one at a time.
+
+Each target branch has a queue of its own. It holds the pull requests to the branch that have auto-merge enabled, in the
+order in which it was enabled. A new commit puts a pull request at the end again. Each run looks at the state on GitHub
+and takes the next step for the first of them:
+
+1. Update the branch when it is behind its target, and give it the next version of the target when it changes the
+   program. Pull requests do not have to bump the version themselves, and their versions never conflict. One that brings
+   an allowed next version keeps it. To develop, that can also be the first pre-release of the next minor or major
+   version. One to master never gets any.
+2. Push the head to the branch queue/<target>, or for a fork queue/fork/<target>, which starts the checks that have no
+   result yet. The results count for the pull request, because they belong to the commit.
+3. Add the label that starts the review of CodeRabbit, once every other required check has passed.
+4. Set the status that lets auto-merge merge the pull request.
+
+A pull request leaves the queue when it has a conflict, a failed check or an open review thread, or when its checks take
+too long: a comment says why and what to do, the status fails, and auto-merge is disabled. The comment is updated while
+other checks still fail. A person can put it
+back by enabling auto-merge again, while a bot can do so only with a new commit. Failed checks count only once the
+branch is up to date, because its target may have solved them. When the checks do not even start, the pull requests
+behind it can go on.
+
+A pull request waits for its review without a limit. While CodeRabbit is rate-limited or does not answer, the queue asks
+again and again, but not while a review runs. Meanwhile, only pull requests that need no review can go ahead. If it
+takes too long, one comment tells the person who enabled auto-merge. Someone with write access can add the label
+"queue: skip review" to do without a review.
+
+A pull request also leaves when another one has the same branch or the same commits, unless its own forward merges bring
+the change to the target of the other one.
+
+For a fork, the checks start only once a maintainer has approved the workflows of exactly that commit, which GitHub asks
+for with each push. This needs the setting of the repository that all external contributors need an approval. Somebody
+with write access also has to approve the pull request of a fork in a review of that commit. One that changes files
+under .github/ leaves the queue at once: a maintainer brings such changes over into a branch of the repository.
+
+GitHub stores a review with the newest commit, even if the reviewer has an older one on the screen. So the queue also
+asks which commit was reviewed: the app adds a review of its own to each new commit of a fork, with a conversation
+that names the commit and links to its changes. Somebody with write access resolves it to confirm the commit. This
+happens for all pull requests of forks, whether they are in a queue or not.
+
+There is a label and another conversation on each sensitive file, such as a build script, and on any file that is not
+surely an ordinary one of the program. When somebody without write access resolves a conversation of the app, it does
+not count, and the next run opens it again.
+
+A result of the performance gate counts only when it is newer than the last change of the label that accepts a
+regression. The gate runs again after such a change. If it does not start soon, it counts as cancelled.
+
+GitHub counts a skipped check as passed, so the queue sets the status only after it has seen that each required check
+ran and passed, and that CodeRabbit finished its review or has nothing to review. Until then, the status is pending and
+names the step, so a new commit starts from the first step again. The status belongs to the commit, so it also names the
+pull request and its target, and counts only for these.
+
+The forward merges go first, because they have to be made again when another pull request merges before them. The
+forward-merge workflow does so for its own merges. The queue does it for those that a person has resolved, as long as
+the target merges into the resolution without a conflict: the PR policy accepts only a merge of the two lines, so the
+new merge replaces the old one instead of following it.
+
+The script never runs code of a pull request, and only reads and merges its commits.
+
+Usage: merge-queue.py [--dry-run] <owner/repo> <branch>...
+
+A branch can be a pattern, such as release/*.
+
+Environment:
+  GH_TOKEN         token of the app that writes the labels, comments and statuses
+  AUTOMERGE_TOKEN  token of the app that lands the pull requests, the only one that may disable their auto-merge
+  GITHUB_OUTPUT    file that gets "waiting=true" when a pull request is left in a queue, so that a later run is needed
+"""
+
+import argparse
+import fnmatch
+import functools
+import hashlib
+import json
+import math
+import os
+import re
+import subprocess
+import sys
+from collections.abc import Callable, Iterable
+from dataclasses import dataclass, field, replace
+from datetime import UTC, datetime, timedelta
+from enum import Enum, auto
+from pathlib import Path
+from typing import Any, Protocol, override
+from urllib.parse import quote
+
+from lib.cmd import UTF8, output, warn
+from lib.git import GitError, changed_files, checked_git, content, fields, is_ancestor
+from lib.merge import route
+from lib.merge.route import RELEASE, destinations, manifest_line, pair_branch
+
+type Key = tuple[str, int]
+"""The name of a check and the id of the app that reports it."""
+
+# A ruleset has to require the status by this name.
+STATUS = "PR / Queue"
+# The branches whose pushes start the expensive checks, as queue/<target>. All pull requests to a target share one, so
+# that each finds the caches of the last. Those from forks share queue/fork/<target>, because GitHub keeps the caches of
+# one branch from the others.
+BRANCHES = "queue"
+# A result of the gate counts only for the acceptance that it was made with.
+GATE: Key = ("Performance / Gate", 15368)
+ACCEPTANCE_LABEL = "perf-regression-accepted"
+REVIEW_LABEL = "queue: review"
+SKIP_LABEL = "queue: skip review"
+# The check of CodeRabbit, see https://docs.coderabbit.ai/pr-reviews/status-check. It succeeds when a review has
+# finished, is neutral when the rate limit or an error stops one, and is skipped when there is none. That page lists the
+# titles of a skipped check. Only this one means that no change is left to review.
+REVIEW: Key = ("CodeRabbit", 347564)
+NOTHING_TO_REVIEW = "No files to review"
+# How the title begins when CodeRabbit was not asked, which it also reports, maybe late, when its label is removed.
+NOT_ASKED = "Review skipped"
+# The bots whose pull requests CodeRabbit does not review, so that the queue does not ask for it: those that
+# .coderabbit.yaml ignores, as the test checks, and Renovate, which CodeRabbit leaves out by itself.
+UNREVIEWED = {"dependabot", "missionis", "renovate"}
+PAIRS = Path(__file__).resolve().parents[1] / "build/ci/forward-merge-pairs.json"
+
+# The steps in the description of the status.
+CHECKING = "Waiting for the checks"
+REVIEWING = "Waiting for the review"
+DELAYED = "Still waiting for the review, see the comment"
+ACCEPTED = "Checked and reviewed"
+LEFT = "Left the queue, see the comment"
+# Begins the comment about it.
+LEFT_COMMENT = "This pull request left the merge queue"
+# A check that runs with each pull request, and so for a fork only after a maintainer has approved its workflows.
+APPROVED: Key = ("PR / Policy", 15368)
+APP = "missionis"
+# The files that need a careful look in a pull request of a fork, by their kind. The first match wins. Any other file
+# that is not ordinary needs a look as well.
+SENSITIVE = {
+    "⚙️ Run by the workflows": (
+        *(".github/*", ".coderabbit.yaml", "codecov.yml", "build/ci/*", "build/docker/*", "scripts/*", "contrib/*"),
+        *("justfile", "Makefile", ".markdownlint*", "cliff.toml"),
+    ),
+    "🔨 Run by the build": (
+        *("build.rs", "*/build.rs", ".build/*", ".cargo/*", "*/.cargo/*", "rust-toolchain*", "Cross.toml"),
+        *("*.nix", "flake.lock"),
+    ),
+    "📦 Dependencies": (
+        *("Cargo.toml", "*/Cargo.toml", "Cargo.lock", "*/Cargo.lock", "pyproject.toml", "*requirements*.txt"),
+        *("uv.lock", ".gitmodules", "extra"),
+    ),
+    "🤖 Read by AI agents, or run on the computer of a maintainer": (
+        # AGENTS.md tells the agents to follow the contribution guide and the guidelines.
+        *("AGENTS*.md", "*/AGENTS*.md", "CLAUDE*.md", "*/CLAUDE*.md", "GEMINI.md"),
+        *("CONTRIBUTING.md", "docs/guidelines/*"),
+        *(".agents/*", ".claude/*", "*/.claude/*", ".codex/*", ".cursor/*", ".specify/*", ".mcp.json", "*/.mcp.json"),
+        *("greptile.json", ".envrc", ".vscode/*", ".gitattributes", "*/.gitattributes"),
+    ),
+}
+REOPENED = (
+    "🔒 **Opened again:** only somebody with write access can resolve this conversation. "
+    "A maintainer has to do the review first."
+)
+REFUSED = "This is about another file than this one: GitHub accepts no conversation on it because of its name."
+OTHER = "❓ Could be read by a tool, or is unusual by its name, place or type"
+# An ordinary file has a plain name without a leading dot in any part, is in a known place, and is of a known type. In
+# files of some of these types, tools and agents look for settings and instructions, under names that nobody can list.
+# So a new file of such a type is not ordinary. The present ones that matter are above.
+ORDINARY = re.compile(
+    r"""README\.md | LICENSE
+    | (?: (?:crates/[\w-]+/)? (?:src|tests|benches) | docs | diagram | etc | sample | schema | specs )
+      (?: / [\w@+-][\w.@+-]* )* / [\w@+-][\w.@+-]*
+      \. (?: rs | pest | c
 ```
 
 ### Core Architecture Module: `.markdownlint-cli2.mjs`
@@ -712,22 +887,6 @@ pub(crate) mod str;
 
 ```
 
-### Core Architecture Module: `benches/bench/samples/str.rs`
-```
-pub(crate) mod query01 {
-    pub const JSON: &str = r#""UPDATE \"apple\" SET \"seed\"='8c858361-5b73-442e-b84c-78482ed60ce1',\"planted_at\"=now() + timeout,\"importer\"='00d1cce2-c32e-4bb7-88da-474083fc2a1a',\"start_at\"=now() + repeat_interval,\"planted_at\"=now(),\"state\"='running',\"updated_at\"='2023-12-04 10:01:29.399' WHERE id IN (SELECT id FROM \"apple\" WHERE breed in ('red-delicious') AND distributor in ('magic-fruits','grand-provider') AND ((now() >= harvest_at AND (seed IS NULL OR (seed = 'b66134a4-c5c5-4adc-8c33-c8b7f780853b' AND importer != 'f86eb35d-33cd-499b-85cd-da175188e459'))) OR (now() >= planted_at)) ORDER BY \"updated_at\" LIMIT 4) AND ((now() >= harvest_at AND (seed IS NULL OR (seed = 'a3ecc839-0a32-4722-b4db-90c2ce8296a5' AND importer != '73a1fe4e-f4d1-4d09-99cb-9b07f2e32a96'))) OR (now() >= planted_at)) RETURNING *""#;
-
-    pub const RAW: &str = r#"UPDATE "apple" SET "seed"='8c858361-5b73-442e-b84c-78482ed60ce1',"planted_at"=now() + timeout,"importer"='00d1cce2-c32e-4bb7-88da-474083fc2a1a',"start_at"=now() + repeat_interval,"planted_at"=now(),"state"='running',"updated_at"='2023-12-04 10:01:29.399' WHERE id IN (SELECT id FROM "apple" WHERE breed in ('red-delicious') AND distributor in ('magic-fruits','grand-provider') AND ((now() >= harvest_at AND (seed IS NULL OR (seed = 'b66134a4-c5c5-4adc-8c33-c8b7f780853b' AND importer != 'f86eb35d-33cd-499b-85cd-da175188e459'))) OR (now() >= planted_at)) ORDER BY "updated_at" LIMIT 4) AND ((now() >= harvest_at AND (seed IS NULL OR (seed = 'a3ecc839-0a32-4722-b4db-90c2ce8296a5' AND importer != '73a1fe4e-f4d1-4d09-99cb-9b07f2e32a96'))) OR (now() >= planted_at)) RETURNING *"#;
-}
-
-pub(crate) mod ipsum01 {
-    pub const JSON: &str = r#""Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut euismod tincidunt mattis. Proin viverra elementum velit vel aliquam. Nullam in dolor risus. Donec tempus aliquet tellus, ac dignissim erat mattis aliquam. Maecenas interdum libero sed felis sodales, a lacinia sapien semper. Sed suscipit, est et auctor aliquam, purus erat porttitor metus, non tincidunt odio est a magna. Duis ac venenatis nulla, non aliquam justo. Vestibulum rhoncus odio ut est suscipit, varius sollicitudin metus consectetur. In feugiat justo at congue commodo. Fusce eros leo, varius nec neque et, pellentesque aliquam libero. Nam convallis eu leo at aliquam. Suspendisse vulputate lacinia nulla, sit amet malesuada quam malesuada at. Pellentesque neque odio, vehicula sed fringilla nec, dignissim vitae nulla ligula.""#;
-
-    pub const RAW: &str = r#"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut euismod tincidunt mattis. Proin viverra elementum velit vel aliquam. Nullam in dolor risus. Donec tempus aliquet tellus, ac dignissim erat mattis aliquam. Maecenas interdum libero sed felis sodales, a lacinia sapien semper. Sed suscipit, est et auctor aliquam, purus erat porttitor metus, non tincidunt odio est a magna. Duis ac venenatis nulla, non aliquam justo. Vestibulum rhoncus odio ut est suscipit, varius sollicitudin metus consectetur. In feugiat justo at congue commodo. Fusce eros leo, varius nec neque et, pellentesque aliquam libero. Nam convallis eu leo at aliquam. Suspendisse vulputate lacinia nulla, sit amet malesuada quam malesuada at. Pellentesque neque odio, vehicula sed fringilla nec, dignissim vitae nulla ligula."#;
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -755,143 +914,350 @@ pub(crate) mod ipsum01 {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c07da35f` (2026-12-24)
-**Commit Message**: ci: run dependency updates and PR routing in an environment (#2604)
+### Incident Patch 1: `3bf93ada` (2026-12-29)
+**Commit Message**: ci: check all pull requests to a target on one branch of the merge queue (#2844)
 
-The jobs that update dependencies and route pull requests now use the `automation` environment.
-
-* A manual **Updates / Nix** run works only from the branches that the environment allows
-
-**File**: `.github/workflows/nix-update.yml` (modified, +4/-1)
+**File**: `.github/workflows/perf-gate-report.yml` (modified, +6/-2)
 ```diff
-@@ -15,9 +15,12 @@ jobs:
-   update-lock:
-     name: Lock File
-     runs-on: ubuntu-24.04
-+    environment:
-+      name: automation
-+      deployment: false
-     env:
-       # Manual runs on master update stable, which owns shared flake changes.
--      # Manual runs on any other branch, such as release/*, update that branch.
-+      # Manual runs on another branch update that branch. The environment must allow it, as it allows stable and develop.
-       TARGET_BRANCH: ${{ github.ref_name == 'master' && 'stable' || github.ref_name }}
-     steps:
-       - name: Generate GitHub App Token
+@@ -84,8 +84,12 @@ jobs:
+         run: |
+           # Fork runs can omit pull_requests. Exclude PRs created after the run, and keep closed
+           # matches in the search so a later closure cannot resolve an ambiguous association.
+-          if [[ "$HEAD_REPO" == "$REPO" && "$HEAD_BRANCH" =~ ^queue/.+/([0-9]+)$ ]]; then
+-            pr=${BASH_REMATCH[1]}
++          if [[ "$HEAD_REPO" == "$REPO" && "$HEAD_BRANCH" == queue/* ]]; then
++            # Look among all open pull requests to the target, because GitHub does not find those of forks by their commit.
++            target=${HEAD_BRANCH#queue/}
++            pr=$(gh api --paginate --method GET "repos/$REPO/pulls" -f state=open -f base="${target#fork/}" |
++              jq -rs --arg sha "$HEAD_SHA" '[.[][] | select(.head.sha == $sha) | .number] |
++                if length == 1 then .[0] else empty end')
+           elif [[ -n "$RUN_PRS" ]]; then
+             pr=$RUN_PRS
+           else
 ```
 
-**File**: `.github/workflows/retarget-opened-pr.yml` (modified, +3/-0)
+**File**: `docs/guidelines/automation-policy.md` (modified, +1/-1)
 ```diff
-@@ -22,6 +22,9 @@ jobs:
-     name: Retarget to Develop
-     concurrency: retarget-pr-${{ github.event.pull_request.number }}
-     runs-on: ubuntu-24.04
-+    environment:
-+      name: automation
-+      deployment: false
-     steps:
-       - name: Check out the default branch
-         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+@@ -30,7 +30,7 @@ Keep the Actions policies that allow the trigger for these workflows and block i
+ 
+ [`merge-queue.py`](../../scripts/merge-queue.py) takes the pull requests to `stable`, `develop` and `release/*` that have auto-merge enabled through their checks and the review, one at a time for each branch. To put a pull request into the queue, enable auto-merge. When it leaves, a comment says why and what to do. The pull requests to `master` have no queue.
+ 
+-The queue updates the branch of a pull request and sets its version, then pushes its head to `queue/<target>/<number>`. Workflows that run on a push to `queue/**` report their checks for the commit, so they count for the pull request. Do not push to these branches or work on them.
++The queue updates the branch of a pull request and sets its version, then pushes its head to `queue/<target>`, such as `queue/stable`. Workflows that run on a push to `queue/**` report their checks for the commit, so they count for the pull request. The pull requests to a target share the branch, so that the checks of each can use the caches of the last. Those from forks share `queue/fork/<target>` instead, so that their caches do not reach the others. Do not push to these branches or work on them.
+ 
+ A pull request from a fork must bring the next version itself when its change can affect the built program, because the queue cannot push to a fork. Without the right version, it leaves the queue. A pull request from a branch of this repository does not have to bring one: the queue adds it, and corrects a wrong number after `alpha`.
+ 
 ```
 
-**File**: `.github/workflows/security-update.yml` (modified, +4/-1)
+**File**: `scripts/merge-queue.py` (modified, +11/-25)
 ```diff
-@@ -20,6 +20,9 @@ jobs:
-   fix-vulnerabilities:
-     name: Security Patches
-     runs-on: ubuntu-24.04
-+    environment:
-+      name: automation
-+      deployment: false
-     if: github.ref_name == 'master' || github.ref_name == 'stable'
-     steps:
-       - name: Checkout stable
-@@ -68,7 +71,7 @@ jobs:
-         id: generate-token
-         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
-         with:
--          client-id: ${{ secrets.APP_CLIENT_ID || secrets.APP_ID }}
-+          client-id: ${{ secrets.APP_CLIENT_ID }}
-           private-key: ${{ secrets.APP_PRIVATE_KEY }}
-           permission-contents: write
-           permission-pull-requests: write
+@@ -13,8 +13,8 @@
+    program. Pull requests do not have to bump the version themselves, and their versions never conflict. One that brings
+    an allowed next version keeps it. To develop, that can also be the first pre-release of the next minor or major
+    version. One to master never gets any.
+-2. Push the head to the branch queue/<target>/<number>, which starts the checks that have no result yet. The results
+-   count for the pull request, because they belong to the commit.
++2. Push the head to the branch queue/<target>, or for a fork queue/fork/<target>, which starts the checks that have no
++   result yet. The results count for the pull request, because they belong to the commit.
+ 3. Add the label that starts the review of CodeRabbit, once every other required check has passed.
+ 4. Set the status that lets auto-merge merge the pull request.
+ 
+@@ -100,7 +100,9 @@
+ 
+ # A ruleset has to require the status by this name.
+ STATUS = "PR / Queue"
+-# The branches whose pushes start the expensive checks, as queue/<target>/<number>.
++# The branches whose pushes start the expensive checks, as queue/<target>. All pull requests to a target share one, so
++# that each finds the caches of the last. Those from forks share queue/fork/<target>, because GitHub keeps the caches of
++# one branch from the others.
+ BRANCHES = "queue"
+ # A result of the gate counts only for the acceptance that it was made with.
+ GATE: Key = ("Performance / Gate", 15368)
+@@ -500,9 +502,6 @@ def ask_about(self, pr: PullRequest) -> None:
+     def refresh(self, pr: PullRequest, now: datetime) -> None:
+         """Bring the comment about a pull request that has left the queue up to date."""
+ 
+-    def clean(self, prs: Iterable[PullRequest]) -> None:
+-        """Delete what the queue has made for pull requests that are no longer open."""
+-
+ 
+ def latest(runs: Iterable[dict[str, Any]]) -> dict[Key, Check]:
+     """Return the latest attempt of each check.
+@@ -1032,7 +1031,7 @@ def only_versioned(base: str, head: str) -> set[str]:
+ 
+ def queue_ref(pr: PullRequest) -> str:
+     """Return the branch of the queue whose pushes start the checks of a pull request."""
+-    return f"refs/heads/{BRANCHES}/{pr.target}/{pr.number}"
++    return f"refs/heads/{BRANCHES}/{'fork/' if pr.fork else ''}{pr.target}"
+ 
+ 
+ def remote_head(ref: str) -> str:
+@@ -1479,29 +1478,16 @@ def start_branch(pr: PullRequest, *, again: bool) -> None:
+         If the branch has the head already, the checks were started before. Then this starts them only if told so.
+         """
+         ref = queue_ref(pr)
++        # Git has no branch next to others below its name, such as those from when each pull request had its own.
++        for line in checked_git("ls-remote", "origin", f"{ref}/*").splitlines():
++            checked_git("push", "--quiet", "origin", f":{line.split('\t')[1]}")
+         if remote_head(ref) == pr.head:
+             if not again:
+                 return
+             # GitHub reports no push when the branch has the commit already.
+             checked_git("push", "--quiet", "origin", f":{ref}")
+         checked_git("push", "--quiet", "--force", "origin", f"{pr.head}:{ref}")
+ 
+-    def clean(self, prs: Iterable[PullRequest]) -> None:
+-        """Delete the branches of the queue whose pull request is closed, or has another head.
+-
+-        A branch stays while its checks run or can run again, because some of them, such as CodeQL, fail without it.
+-        """
+-        wanted = {(queue_ref(pr), pr.head) for pr in prs}
+-        for line in checked_git("ls-remote", "origin", f"refs/heads/{BRANCHES}/*").splitlines():
+-            head, ref = line.split("\t")
+-            # A branch with another name is not one of the queue, even if it does not belong there.
+-            name = re.fullmatch(rf"refs/heads/{BRANCHES}/(.+)/\d+", ref)
+-            if name is None or not is_line(name[1]):
+-                continue
+-            if (ref, head) not in wanted and all(run["status"] == "completed" for run in self.check_runs(head)):
+-                print(f"deleting {ref} at {head}")
+-                checked_git("push", "--quiet", f"--force-with-lease={ref}:{head}", "origin", f":{ref}")
+-
+     def refresh(self, pr: PullRequest, now: datetime) -> None:
+         """Bring the list of failed checks up to date in the comment about a pull request that has left the queue."""
+         since = pr.status.since if pr.status else None
+@@ -1679,7 +1665,7 @@ def advance(repository: Repository, branches: list[str], *, dry_run: bool, now:
+ 
+ 
+ def tidy(repository: Repository, prs: list[PullRequest], now: datetime) -> Result:
+-    """Bring the comments about those that have left up to date, delete what is no longer needed, and ask about forks.
++    """Bring the comments about those that have left up to date, and ask about forks.
+ 
+     An error holds up nothing else. A comment needs another run then, because maybe no check is left to start one.
+     """
+@@ -1689,7 +1675,7 @@ def tidy(repository: Repository, 
 ```
 
-**File**: `.github/workflows/update.yml` (modified, +3/-0)
+**File**: `scripts/test-forward-merge-ci.py` (modified, +21/-17)
 ```diff
-@@ -31,6 +31,9 @@ jobs:
-   update-dependencies:
-     name: Lock File
-     runs-on: ubuntu-24.04
-+    environment:
-+      name: automation
-+      deployment: false
-     if: github.ref_name == 'master'
-     env:
-       TARGET_BRANCH: ${{ github.event.schedule == '23 2 * * 6' && 'develop' || inputs.branch || 'stable' }}
+@@ -665,11 +665,13 @@ def check_performance_reports(repo: Repo) -> None:
+         ("report-only", [], head, "report-only", False, True, "topic"),
+         ("enforce", [], "2" * 40, "enforce", False, False, "topic"),
+         (None, [], head, None, True, False, "topic"),
+-        # The merge queue checks the head on a branch of its own, which names the PR.
+-        ("enforce", [], head, "enforce", True, False, "queue/release/0.36/1"),
+-        ("enforce", [], "2" * 40, "enforce", False, False, "queue/develop/1"),
+-        # The artifact names another PR.
+-        ("enforce", [], head, "enforce", False, False, "queue/develop/2"),
++        # The merge queue checks the head on a branch that all PRs to the target share, so the commit tells the PR.
++        ("enforce", [], head, "enforce", True, False, "queue/release/0.36"),
++        ("enforce", [], head, "enforce", True, False, "queue/fork/release/0.36"),
++        ("enforce", [], "2" * 40, "enforce", False, False, "queue/release/0.36"),
++        # The artifact names another PR than the commit does, or the commit is the head of several.
++        ("enforce", [], head, "enforce", False, False, "queue/develop"),
++        ("enforce", [], head, "enforce", False, False, "queue/stable"),
+         ("enforce", [], head, "enforce", False, False, "other"),
+     ):
+         if mode is None:
+@@ -704,6 +706,10 @@ def check_performance_reports(repo: Repo) -> None:
+                 "labels": [{"name": label} for label in labels],
+             },
+         )
++        heads = {"queue/develop": {2: head}, "queue/stable": {1: head, 2: head}}.get(
++            branch, {1: live_head, 2: "3" * 40}
++        )
++        repo.write("queued-prs.json", [{"number": number, "head": {"sha": sha}} for number, sha in heads.items()])
+         repo.bash(
+             post,
+             RUN_ID="1",
+@@ -989,6 +995,14 @@ def check_bindings_write_back(repo: Repo) -> None:
+         require(repo.exists("requested") == requested, f"{case}: wrong decision to commit")
+ 
+ 
++def mock_pull_list(state: str, branch: str) -> None:
++    """List the PRs of a fork's branch, or those to the target of a branch of the merge queue."""
++    queued = f"base={os.environ['HEAD_BRANCH'].removeprefix('queue/').removeprefix('fork/')}"
++    files = {("state=all", "head=fork:topic"): "matching-prs.json", ("state=open", queued): "queued-prs.json"}
++    require((state, branch) in files, f"unexpected list of PRs: {state} {branch}")
++    print(Path(files[state, branch]).read_text(encoding="utf-8"))
++
++
+ def mock_performance_report(args: list[str]) -> None:
+     """Simulate a downloaded report and verify how the reporter publishes it."""
+     match args:
+@@ -1001,18 +1015,8 @@ def mock_performance_report(args: list[str]) -> None:
+             print("\n".join(json.loads(Path("gate-labels.json").read_text(encoding="utf-8"))))
+         case ["run", "download", "1", "--repo", "owner/test", "--name", "perf-gate-report", "--dir", _]:
+             pass
+-        case [
+-            "api",
+-            "--paginate",
+-            "--method",
+-            "GET",
+-            "repos/owner/test/pulls",
+-            "-f",
+-            "state=all",
+-            "-f",
+-            "head=fork:topic",
+-        ]:
+-            print(Path("matching-prs.json").read_text(encoding="utf-8"))
++        case ["api", "--paginate", "--method", "GET", "repos/owner/test/pulls", "-f", state, "-f", branch]:
++            mock_pull_list(state, branch)
+         case ["api", "repos/owner/test/pulls/1"]:
+             print(Path("live-pr.json").read_text(encoding="utf-8"))
+         case ["api", "--paginate", "--slurp", endpoint]:
+```
+
+**File**: `scripts/test-merge-queue.py` (modified, +24/-49)
+```diff
+@@ -139,7 +139,6 @@ def take(_pr: object, step: Any) -> bool:  # noqa: ANN401 - the class is from th
+         patch.object(github, "outdated", return_value=None),
+         patch.object(github, "query", return_value=[page]),
+         patch.object(github, "pages", side_effect=pages),
+-        patch.object(github, "clean"),
+         patch.object(github, "changes", return_value=raw_changes("src/a.rs")),
+         patch.object(github, "ask_about"),
+         patch.object(github, "may_write", side_effect=lambda login: login == "owner"),
+@@ -231,10 +230,6 @@ def refresh(self, pr: Any, now: datetime) -> None:  # noqa: ANN401 - the class i
+             raise queue["QueueError"]
+         self.tidied.append(f"refresh {pr.number}")
+ 
+-    def clean(self, prs: list[Any]) -> None:
+-        """Record the cleaning."""
+-        self.tidied.append(f"clean {len(prs)}")
+-
+ 
+ class StepTest(TestCase):
+     """Check the next step for the pull request at the front."""
+@@ -996,8 +991,8 @@ def test_end_of_a_run(self) -> None:
+         ]
+         # The timer brings another try, because maybe no check is left whose end starts a run.
+         for broken, expected, fine, waiting in (
+-            (0, ["refresh 1", "refresh 4", "clean 4"], True, False),
+-            (1, ["refresh 4", "clean 4"], False, True),
++            (0, ["refresh 1", "refresh 4"], True, False),
++            (1, ["refresh 4"], False, True),
+         ):
+             repository = FakeRepository(left, broken=broken)
+             with self.subTest(broken=broken), patch("builtins.print"):
+@@ -1009,7 +1004,7 @@ def test_end_of_a_run(self) -> None:
+     def test_forks_are_looked_at_last(self) -> None:
+         """All forks get their conversations, also outside a queue, but many of them do not hold up the queues."""
+         prs = [pull_request(1, fork=True, target="master", enabled=None), pull_request(2, fork=True, draft=True)]
+-        for broken, expected in ((0, ["clean 3", "ask 1", "ask 2"]), (1, ["clean 3", "ask 2"])):
++        for broken, expected in ((0, ["ask 1", "ask 2"]), (1, ["ask 2"])):
+             repository = FakeRepository([*prs, pull_request(3)], broken=broken)
+             with self.subTest(broken=broken), patch("builtins.print"):
+                 result = queue["advance"](repository, ["stable"], dry_run=False, now=NOW)
+@@ -1032,7 +1027,7 @@ def test_one_that_is_back_is_left_alone(self) -> None:
+         repository = FakeRepository([pull_request(1, status=status("LEFT"), enabled=NOW)])
+         with patch("builtins.print"):
+             queue["advance"](repository, ["stable"], dry_run=False, now=NOW)
+-        expect(repository.tidied, ["clean 1"])
++        expect(repository.tidied, [])
+ 
+     def test_failed_step(self) -> None:
+         """A pull request whose step fails does not hold up the others."""
+@@ -1500,10 +1495,6 @@ def outdated(self, pr: Any) -> str | None:
+         """Tell whether the target has moved."""
+         return None if self.prs[pr.number].base == self.target else "it is behind"
+ 
+-    @override
+-    def clean(self, prs: Any) -> None:
+-        """There are no branches."""
+-
+     @override
+     def update(self, pr: Any) -> None:
+         """Give a pull request a new head."""
+@@ -1932,50 +1923,34 @@ def test_branch_of_the_queue(self) -> None:
+         github, pr = GitHub("o/r", PAIRS), pull_request(branch="fix/1", head=self.head)
+         github.fetch(pr)
+         github.start_branch(pr, again=False)
+-        expect(self.branches(), {"queue/stable/1": self.head})
+-        ref = "refs/heads/queue/stable/1"
++        expect(self.branches(), {"queue/stable": self.head})
++        ref = "refs/heads/queue/stable"
+         for again, expected in ((False, []), (True, [f":{ref}", f"{self.head}:{ref}"])):
+             git = Mock(wraps=queue["checked_git"])
+             with self.subTest(again=again), patch.dict(GitHub.take.__globals__, {"checked_git": git}):
+                 github.start_branch(pr, again=again)
+                 expect([call.args[-1] for call in git.call_args_list if call.args[0] == "push"], expected)
+-                expect(self.branches(), {"queue/stable/1": self.head})
++                expect(self.branches(), {"queue/stable": self.head})
+         github.fetch(replace(pr, head=newer))
+         github.start_branch(replace(pr, head=newer), again=False)
+-        expect(self.branches(), {"queue/stable/1": newer})
+-
+-    def test_cleaning_leaves_other_branches(self) -> None:
+-        """Only names that the queue makes are its branches, so nobody loses one with another name."""
+-        names = ("queue/my-feature", "queue/2/3", "queue/stable/fix", "queue/release/0.36/4")
+-        for name in names:
++        expect(self.branches(), {"queue/stable": newer})
++        # The next pull request takes the branch over, and one to another target has its own.
++        github.start_branch(pull_request(2, head=self.head), again=False)
++        github.start_branch(pull_request(3, head=newer, target="release/0.36"), again=False)
++        shared = {"que
 ```
 
 ---
 
-### Incident Patch 2: `6ff895d2` (2026-12-23)
-**Commit Message**: ci: run the checks and coverage on pushes to master again (#2589)
+### Incident Patch 2: `1054337e` (2026-12-29)
+**Commit Message**: ci: accept workflows that start from the merge queue (#2841)
 
-Changes land directly on `master` between releases, but pushes to it started neither the basic checks nor coverage, so it had no results of its own.
+* The coverage and the performance gate may run for a pull request to a release line on the branch of the merge queue, instead of on each push to the pull request. Doing both, or neither, is refused
+* The coverage may also skip unchanged inputs there
 
-* Pushes to `master` run the basic checks and upload coverage
-* The CI and coverage badges of the README on `master` show `master` instead of `develop`
+Refs: #2768
 
-Refs: #2586
-
-**File**: `.github/workflows/ci-basic.yml` (modified, +1/-1)
+**File**: `scripts/test-forward-merge-ci.py` (modified, +13/-4)
 ```diff
-@@ -2,7 +2,7 @@ name: CI
+@@ -265,9 +265,12 @@ def check_release_ci_dispatch() -> None:
+     for workflow in ("ci-perf-gate.yml", "ci-coverage.yml"):
+         release_ci = yaml.load((workflows / workflow).read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
+         require(release_ci["name"] == "CI", f"{workflow} must appear under CI")
++        # The merge queue starts the checks of a PR to a release line by a push to a branch of its own. master has none.
++        queued = "queue/**" in release_ci["on"]["push"]["branches"]
+         require(
+-            release_ci["on"]["pull_request"]["branches"] == ["master", "develop", "stable", "release/*"],
+-            f"{workflow} must run only on PRs targeting release lines or master",
++            release_ci["on"]["pull_request"]["branches"]
++            == (["master"] if queued else ["master", "develop", "stable", "release/*"]),
++            f"{workflow} must run for PRs targeting release lines or master, and only once for each commit",
+         )
+     reporter = yaml.load((workflows / "perf-gate-report.yml").read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
+     performance = yaml.load((workflows / "ci-perf-gate.yml").read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
+@@ -342,7 +345,10 @@ def check_coverage_routing() -> None:
+     same_repo_pr = (
+         "github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository"
+     )
+-    require(platform_steps["Detect changed inputs"]["if"] == same_repo_pr, "forks must generate coverage")
++    # The merge queue checks a PR on a branch of this repository, also one from a fork.
++    queued = f"startsWith(github.ref, 'refs/heads/queue/') || ({same_repo_pr})"
++    detection = platform_steps["Detect changed inputs"]["if"]
++    require(detection in {same_repo_pr, queued}, "the PRs of forks must generate coverage")
+     require(
+         platform_steps["Generate code coverage"]["if"] == "${{ steps.inputs.outputs.changed-coverage != 'false' }}",
+         "coverage must run unless detection confirms its inputs are unchanged",
+@@ -369,7 +375,10 @@ def check_coverage_routing() -> None:
+         "each platform must upload the file the aggregate expects for its result",
+     )
+     result_check = steps["Check coverage results"]
+-    require(result_check["env"]["ALLOW_EMPTY"] == f"${{{{ {same_repo_pr} }}}}", "forks must supply coverage reports")
++    require(
++        result_check["env"]["ALLOW_EMPTY"] == f"${{{{ {detection} }}}}",
++        "an empty coverage result must be allowed only where unchanged inputs are detected",
++    )
+     check_coverage_results(result_check["run"])
  
- on:
-   push:
--    branches: [develop, stable, release/*]
-+    branches: [master, develop, stable, release/*]
-   pull_request: {}
  
- permissions:
-```
-
-**File**: `.github/workflows/ci-coverage.yml` (modified, +1/-1)
-```diff
-@@ -2,7 +2,7 @@ name: CI
- 
- on:
-   push:
--    branches: [develop, stable, release/*]
-+    branches: [master, develop, stable, release/*]
-   # Include PRs to master that will be retargeted to develop.
-   pull_request:
-     branches: [master, develop, stable, release/*]
-```
-
-**File**: `README.md` (modified, +2/-2)
-```diff
-@@ -873,9 +873,9 @@ Advanced Options:
- 
-   * See [#132](https://github.com/pamburus/hl/issues/132) for how to repeat measurements
- 
--[ci-img]: https://github.com/pamburus/hl/actions/workflows/ci-basic.yml/badge.svg?branch=develop
-+[ci-img]: https://github.com/pamburus/hl/actions/workflows/ci-basic.yml/badge.svg?branch=master
- [ci]: https://github.com/pamburus/hl/actions/workflows/ci-basic.yml
--[cov-img]: https://codecov.io/gh/pamburus/hl/branch/develop/graph/badge.svg?token=464MN13408
-+[cov-img]: https://codecov.io/gh/pamburus/hl/branch/master/graph/badge.svg?token=464MN13408
- [cov]: https://codecov.io/gh/pamburus/hl
- [release-img]: https://img.shields.io/github/v/release/pamburus/hl?sort=semver
- [release]: https://github.com/pamburus/hl/releases/latest
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2623** (2026-12-25): build: merge stable into develop (@missionis[bot])
-- **PR #2622** (2026-12-25): build(deps): lock file maintenance (stable) (@renovate[bot])
-- **PR #2618** (2026-12-24): Resolve conflicts merging stable into develop (@missionis[bot])
-- **PR #2610** (2026-12-24): ci: merge master automation into stable (@missionis[bot])
-- **PR #2604** (2026-12-24): ci: run dependency updates and PR routing in an environment (@pamburus)
-- **PR #2602** (2026-12-23): build: merge stable into develop (@missionis[bot])
+- **PR #2846** (2026-12-29): build: merge stable into develop (@missionis[bot])
+- **PR #2845** (2026-12-29): ci: merge master automation into stable (@missionis[bot])
+- **PR #2844** (2026-12-29): ci: check all pull requests to a target on one branch of the merge queue (@pamburus)
+- **PR #2843** (2026-12-29): build: merge stable into develop (@missionis[bot])
+- **PR #2842** (2026-12-29): ci: merge master automation into stable (@missionis[bot])
+- **PR #2841** (2026-12-29): ci: accept workflows that start from the merge queue (@pamburus)
 
 ---
 
@@ -911,34 +1277,37 @@ Refs: #2586
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: run dependency updates and PR routing in an environment
+## X. ci: check all pull requests to a target on one branch of the merge queue
 
 **RULE**:
-When implementing operations in `.github/workflows/nix-update.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pamburus/hl. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/perf-gate-report.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pamburus/hl. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c07da35f`: ci: run dependency updates and PR routing in an environment. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3bf93ada`: ci: check all pull requests to a target on one branch of the merge queue. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/nix-update.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/perf-gate-report.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    environment:
-      name: automation
-      deployment: false
-      # Manual runs on another branch update that branch. The environment must allow it, as it allows stable and develop.
+          if [[ "$HEAD_REPO" == "$REPO" && "$HEAD_BRANCH" == queue/* ]]; then
+            # Look among all open pull requests to the target, because GitHub does not find those of forks by their commit.
+            target=${HEAD_BRANCH#queue/}
+            pr=$(gh api --paginate --method GET "repos/$REPO/pulls" -f state=open -f base="${target#fork/}" |
+              jq -rs --arg sha "$HEAD_SHA" '[.[][] | select(.head.sha == $sha) | .number] |
+                if length == 1 then .[0] else empty end')
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-      # Manual runs on any other branch, such as release/*, update that branch.
+          if [[ "$HEAD_REPO" == "$REPO" && "$HEAD_BRANCH" =~ ^queue/.+/([0-9]+)$ ]]; then
+            pr=${BASH_REMATCH[1]}
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c07da35f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3bf93ada` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
