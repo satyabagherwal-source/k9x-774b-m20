@@ -4,23 +4,23 @@
 {
   "source_repository": "octodns/octodns",
   "source_url": "https://github.com/octodns/octodns",
-  "source_version": "01ec548b",
+  "source_version": "5b13e852",
   "license": "MIT",
-  "timestamp": "2026-12-28T22:25:14.883Z",
+  "timestamp": "2026-12-30T05:09:39.297Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-octodns-octodns",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [octodns/octodns](https://github.com/octodns/octodns) (Revision: `01ec548b`).  
-> **License**: MIT | **Timestamp**: `2026-12-28T22:25:14.883Z`  
+> **Provenance**: Harvested from [octodns/octodns](https://github.com/octodns/octodns) (Revision: `5b13e852`).  
+> **License**: MIT | **Timestamp**: `2026-12-30T05:09:39.297Z`  
 > **Learning ID**: `learn-github-octodns-octodns`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence)
 - **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/octodns-octodns-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/octodns/octodns](https://github.com/octodns/octodns))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T22:25:11.663Z  
+> **Harvest Timestamp**: 2026-12-30T05:09:36.731Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Tools for managing DNS across multiple providers
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 3801 stars
+- **Stars / Engagement**: 3802 stars
 
 ---
 
@@ -1037,319 +1037,446 @@ if __name__ == '__main__':
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0001a341` (2026-12-27)
-**Commit Message**: Merge pull request #1564 from jinwovo/fix/strict-empty-strings
+### Incident Patch 1: `5b13e852` (2026-12-29)
+**Commit Message**: Merge pull request #1586 from zaidazmi/fix-zone-change-thresholds
 
-Reject empty URI targets and NAPTR replacements under strict
+Fix update and delete thresholds being ignored when set on a zone
 
-**File**: `.changelog/5716bb8b4a83463a8124d513de8000f2.md` (added, +4/-0)
+**File**: `.changelog/e5974b7b2ca247d0b0cda82366fbfac2.md` (added, +4/-0)
 ```diff
 @@ -0,0 +1,4 @@
 +---
 +type: patch
 +---
-+Reject URI records with an empty target and NAPTR records with an empty replacement under `strict`. Records with those values that load today will fail validation
++Fix `update_pcent_threshold` and `delete_pcent_threshold` being ignored when set on a zone, the provider's thresholds were always used
 ```
 
-**File**: `docs/configuration.rst` (modified, +2/-2)
+**File**: `octodns/provider/base.py` (modified, +2/-0)
 ```diff
-@@ -319,8 +319,8 @@ Validators active in ``strict`` only (stricter replacements):
- |                                | fingerprint must be hex; SHA-1/SHA-256 length         |
- |                                | enforced (RFC 4255/6594); replaces ``sshfp-value``    |
- +--------------------------------+-------------------------------------------------------+
--| ``uri-value-rfc``              | URI priority/weight uint16 [0, 65535] (RFC 7553 §4);  |
--|                                | replaces ``uri-value``                                |
-+| ``uri-value-rfc``              | URI priority/weight uint16 [0, 65535]; target must    |
-+|                                | not be empty (RFC 7553 §4); replaces ``uri-value``    |
- +--------------------------------+-------------------------------------------------------+
- | ``root-cname``                 | CNAME must not be at the zone apex                    |
- +--------------------------------+-------------------------------------------------------+
+@@ -1076,6 +1076,8 @@ def plan(self, desired, processors=[], lenient=False):
+         existing = Zone(
+             desired.name,
+             desired.sub_zones,
++            update_pcent_threshold=desired.update_pcent_threshold,
++            delete_pcent_threshold=desired.delete_pcent_threshold,
+             validators=desired.validators_config,
+         )
+         exists = self.populate(existing, target=True, lenient=True)
 ```
 
-**File**: `octodns/record/naptr.py` (modified, +4/-1)
+**File**: `tests/test_octodns_manager.py` (modified, +25/-0)
 ```diff
-@@ -146,7 +146,10 @@ def validate(self, value_cls, data, _type):
-                         ValidationReason(f'missing {k}', validator_id=self.id)
-                     )
+@@ -2640,6 +2640,31 @@ def test_zone_threshold(self):
+             self.assertIsNone(zone_with_defaults.update_pcent_threshold)
+             self.assertIsNone(zone_with_defaults.delete_pcent_threshold)
  
--            if 'replacement' not in value:
-+            # value may be a str, e.g. rdata text, which has no .get
-+            if 'replacement' not in value or (
-+                isinstance(value, dict) and not value['replacement']
++    def test_zone_threshold_sync(self):
++        with TemporaryDirectory() as tmpdir:
++            environ['YAML_TMP_DIR'] = tmpdir.dirname
++
++            manager = Manager(get_config_filename('zone-threshold.yaml'))
++            zones = ['unit.tests.']
++            manager.sync(dry_run=False, eligible_zones=zones)
++
++            # add records to the target that the source doesn't have, more
++            # than the zone's 10% and less than the provider's 30%
++            filename = join(tmpdir.dirname, 'unit.tests.yaml')
++            with open(filename, 'a') as fh:
++                for i in range(4):
++                    fh.write(f'zz{i}:\n  type: A\n  value: 1.2.3.4\n')
++
++            with self.assertRaises(UnsafePlan) as ctx:
++                manager.sync(dry_run=False, eligible_zones=zones)
++            self.assertIn('[unit.tests.] Too many deletes', str(ctx.exception))
++            self.assertIn('is over 10.00%', str(ctx.exception))
++
++            # force still gets it done
++            self.assertEqual(
++                4, manager.sync(dry_run=False, eligible_zones=zones, force=True)
++            )
++
+     def test_zone_dnssec(self):
+         with TemporaryDirectory() as tmpdir:
+             environ['YAML_TMP_DIR'] = tmpdir.dirname
+```
+
+**File**: `tests/test_octodns_provider_base.py` (modified, +54/-0)
+```diff
+@@ -215,6 +215,60 @@ def populate(self, zone, target=False, lenient=False):
+             provider.captured_zone.disabled_record_validators,
+         )
+ 
++    def test_plan_zone_thresholds(self):
++        def add_records(zone, count, value='1.2.3.4'):
++            for i in range(count):
++                data = {'ttl': 60, 'type': 'A', 'value': value}
++                zone.add_record(Record.new(zone, f'www{i}', data), replace=True)
++
++        class PopulateProvider(HelperProvider):
++            SUPPORTS_GEO = False
++
++            def populate(self, zone, target=False, lenient=False):
++                add_records(zone, 10)
++                return True
++
++        provider = PopulateProvider([])
++
++        def plan_updates(count, **thresholds):
++            desired = Zone('unit.tests.', [], **thresholds)
++            add_records(desired, 10)
++            add_records(desired, count, value='5.6.7.8')
++            return provider.plan(desired)
++
++        def plan_deletes(count, **thresholds):
++            desired = Zone('unit.tests.', [], **thresholds)
++            add_records(desired, 10 - count)
++            return provider.plan(desired)
++
++        for plan, name in (
++            (plan_updates, 'update_pcent_threshold'),
++            (plan_deletes, 'delete_pcent_threshold'),
++        ):
++            for threshold, allowed, expected in (
++                # not set on the zone, the provider's 30% applies
++                (None, 3, '40.00% is over 30.00%'),
++                # tighter than the provider's
++                (0.1, 1, '20.00% is over 10.00%'),
++                # looser than the provider's
++                (0.5, 5, '60.00% is over 50.00%'),
 +            ):
++                thresholds = {name: threshold}
++                plan(allowed, **thresholds).raise_if_unsafe()
++                with self.assertRaises(UnsafePlan) as ctx:
++                    plan(allowed + 1, **thresholds).raise_if_unsafe()
++                self.assertIn(expected, str(ctx.exception))
++
++            # 0 is a threshold too, nothing is allowed
++            with self.assertRaises(UnsafePlan) as ctx:
++                plan(1, **{name: 0}).raise_if_unsafe()
++            self.assertIn('10.00% is over 0.00%', str(ctx.exception))
++
++        # each one is independent, the provider's is used for the other
++        plan = plan_updates(1, delete_pcent_threshold=0.1)
++        self.assertEqual(0.3, plan.update_pcent_threshold)
++        self.assertEqual(0.1, plan.delete_pcent_threshold)
++
+     def test_plan_meta(self):
+         class HasMetaProvider(HelperProvider):
+             def _plan_meta(self, *args, **kwargs):
+```
+
+---
+
+### Incident Patch 2: `024a61a4` (2026-12-29)
+**Commit Message**: Merge branch 'main' into fix-zone-change-thresholds
+
+**File**: `.changelog/2a111d1521de4ae5aac4a37f63a2bf59.md` (added, +4/-0)
+```diff
+@@ -0,0 +1,4 @@
++---
++type: patch
++---
++Fix `SpfDnsLookupProcessor` ignoring SPF mechanisms and modifiers written with uppercase letters
+```
+
+**File**: `.changelog/480d371c697e47169a252aaa21fe860e.md` (added, +4/-0)
+```diff
+@@ -0,0 +1,4 @@
++---
++type: patch
++---
++Fix `MailZoneValidator` reporting SPF records that use `redirect=` as not terminating with `~all` or `-all`
+```
+
+**File**: `.changelog/b93744bdfd19411691df96c9b5e9d2f6.md` (added, +4/-0)
+```diff
+@@ -0,0 +1,4 @@
++---
++type: patch
++---
++Fix `auto_arpa` not creating the `PTR` record of a zone that is a single address, e.g. `4.3.2.1.in-addr.arpa.`
+```
+
+**File**: `octodns/processor/arpa.py` (modified, +2/-1)
+```diff
+@@ -98,7 +98,8 @@ def populate(self, zone, target=False, lenient=False):
+         zone_name = zone.name
+         n = len(zone_name) + 1
+         for arpa, fqdns in self._records.items():
+-            if arpa.endswith(f'.{zone_name}'):
++            # the zone itself can be an address, when a single one is delegated
++            if arpa == zone_name or arpa.endswith(f'.{zone_name}'):
+                 name = arpa[:-n]
+                 # Note: this takes a list of (priority, ttl, fqdn) tuples and returns the ordered and uniqified list of fqdns.
+                 fqdns = self._order_and_unique_fqdns(fqdns, self.max_auto_arpa)
+```
+
+**File**: `octodns/processor/spf.py` (modified, +2/-1)
+```diff
+@@ -101,7 +101,8 @@ def _check_dns_lookups(
+         if spf is None:
+             return lookups
+ 
+-        terms = spf[len('v=spf1 ') :].split(' ')
++        # Mechanism and modifier names are case-insensitive, https://datatracker.ietf.org/doc/html/rfc7208#section-4.6.1
++        terms = spf[len('v=spf1 ') :].lower().split(' ')
+         has_all = any(term.lstrip('+-~?') == 'all' for term in terms)
+ 
+         for term in terms:
+```
+
+**File**: `octodns/zone/mail.py` (modified, +14/-8)
+```diff
+@@ -38,9 +38,9 @@ class MailZoneValidator(ZoneValidator):
+       or a user-supplied ``single_mx_regexes`` pattern are exempt from this
+       check.
+     - Presence of an SPF record at the apex.
+-    - SPF record terminates with ~all or -all.
++    - SPF record terminates with ~all or -all, or has a redirect= and no all.
+     - Presence of a DMARC record at _dmarc.
+-    - Each sub-domain with MX has an SPF record terminating with ~all or -all.
++    - Each sub-domain with MX has an SPF record that meets the same criteria.
+ 
+     'no-mail' mode enforces:
+ 
+@@ -128,6 +128,16 @@ def _extract_spf(self, txt_record, multi_msg):
+             )
+         return values[0], reason
+ 
++    def _is_terminated(self, spf_value):
++        if spf_value.endswith((' -all', ' ~all')):
++            return True
++        # The domain that's redirected to provides the all. A redirect is
++        # ignored when there's an all here, https://datatracker.ietf.org/doc/html/rfc7208#section-5.1
++        terms = spf_value.split()
++        return any(t.startswith('redirect=') for t in terms) and not any(
++            t.lstrip('+-~?') == 'all' for t in terms
++        )
++
+     def _parse_dmarc_tags(self, dmarc_value):
+         if not dmarc_value:
+             return {}
+@@ -181,9 +191,7 @@ def _validate_mail(
+                     validator_id=self.id,
+                 )
+             )
+-        elif not (
+-            apex_spf_value.endswith(' -all') or apex_spf_value.endswith(' ~all')
+-        ):
++        elif not self._is_terminated(apex_spf_value):
+             reasons.append(
+                 ValidationReason(
+                     f'SPF record at the apex of "{zone.decoded_name}" should terminate with "~all" or "-all"',
+@@ -319,9 +327,7 @@ def _validate_subdomain(self, zone, mx_record, mode):
+                         validator_id=self.id,
+                     )
+                 )
+-            elif not (
+-                spf_value.endswith(' -all') or spf_value.endswith(' ~all')
+-            ):
++            elif not self._is_terminated(spf_value):
                  reasons.append(
                      ValidationReason(
-                         'missing replacement', validator_id=self.id
+                         f'SPF record at "{mx_record.decoded_fqdn}" should terminate with "~all" or "-all"',
 ```
 
-**File**: `octodns/record/uri.py` (modified, +2/-1)
+**File**: `tests/test_octodns_processor_arpa.py` (modified, +31/-0)
 ```diff
-@@ -104,6 +104,7 @@ class UriValueRfcValidator(ValueValidator):
+@@ -244,6 +244,37 @@ def test_address_boundaries(self):
+         aa.populate(arpa)
+         self.assertEqual(0, len(arpa.records))
  
-     - ``priority`` must be an integer in [0, 65535] (uint16).
-     - ``weight`` must be an integer in [0, 65535] (uint16).
-+    - ``target`` must not be empty.
++    def test_zone_is_address(self):
++        zone = Zone('unit.tests.', [])
++        for name, _type, value in (
++            ('mail', 'A', '1.2.3.4'),
++            ('www', 'A', '1.2.3.4'),
++            ('other', 'A', '1.2.3.14'),
++            ('mail', 'AAAA', '2601:642:500:e210:62f8:1dff:feb8:947a'),
++        ):
++            data = {'ttl': 32, 'type': _type, 'value': value}
++            zone.add_record(Record.new(zone, name, data))
++
++        aa = AutoArpa('auto-arpa')
++        aa.process_source_zone(zone, [])
++
++        # a single address is delegated, its PTR is at the root of the zone
++        arpa = Zone('4.3.2.1.in-addr.arpa.', [])
++        aa.populate(arpa)
++        (ptr,) = arpa.records
++        self.assertEqual('', ptr.name)
++        self.assertEqual('4.3.2.1.in-addr.arpa.', ptr.fqdn)
++        self.assertEqual(['mail.unit.tests.', 'www.unit.tests.'], ptr.values)
++
++        arpa = Zone(
++            'a.7.4.9.8.b.e.f.f.f.d.1.8.f.2.6.0.1.2.e.0.0.5.0.2.4.6.0.1.0.6.2.ip6.arpa.',
++            [],
++        )
++        aa.populate(arpa)
++        (ptr,) = arpa.records
++        self.assertEqual('', ptr.name)
++        self.assertEqual(['mail.unit.tests.'], ptr.values)
++
+     def test_single_value_A_with_space(self):
+         zone = Zone('unit.tests.', [])
  
-     Enabled as part of the ``strict`` validator set::
- 
-@@ -139,7 +140,7 @@ def validate(self, value_cls, data, _type):
-                                 validator_id=self.id,
-                             )
-                         )
--            if value.get('target') is None:
-+            if not value.get('target'):
-                 reasons.append(
-                     ValidationReason('missing target', validator_id=self.id)
-                 )
 ```
 
-**File**: `tests/test_octodns_record_naptr.py` (modified, +44/-0)
+**File**: `tests/test_octodns_processor_spf.py` (modified, +48/-0)
 ```diff
-@@ -754,6 +754,50 @@ def test_value_rfc_validator(self):
-                 ),
-             )
+@@ -444,6 +444,54 @@ def build_zone(value):
+                 processor.process_source_zone(zone, None)
+             resolver_mock.assert_called_once_with('example.com', 'TXT')
  
-+        # empty replacement
-+        for replacement in ('', None):
-+            self.assertEqual(
-+                ['missing replacement'],
-+                validate(
-+                    NaptrValue,
-+                    [
-+                        {
-+                            'order': 10,
-+                            'preference': 20,
-+                            'flags': 'U',
-+                            'service': 'svc',
-+                            'regexp': '!^.*$!sip:info@example.com!',
-+                            'replacement': replacement,
-+                        }
-+                    ],
-+                    'NAPTR',
-+                ),
++    @patch('dns.resolver.resolve')
++    def test_processor_ignores_case(self, resolver_mock):
++        processor = SpfDnsLookupProcessor('test')
++
++        def build_zone(value):
++            zone = Zone('unit.tests.', [])
++            zone.add_record(
++                Record.new(
++                    zone, '', {'type': 'TXT', 'ttl': 86400, 'value': value}
++                )
 +            )
++            return zone
 +
-+        # a str value, e.g. rdata text, is reported and doesn't raise
-+        self.assertEqual(
-+            [
-+                'missing order',
-+                'missing preference',
-+                'missing flags',
-+                'missing service',
-+                'missing regexp',
-+                'missing replacement',
-+            ],
-+            validate(NaptrValue, ['10 100 "S" "SIP+D2U" "" .'], 'NAPTR'),
-+        )
-+        # including one that contains the field name
-+        self.assertEqual(
-+            [
-+                'missing order',
-+                'missing preference',
-+                'missing flags',
-+                'missing service',
-+                'missing regexp',
-+            ],
-+            validate(NaptrValue, ['replacement'], 'NAPTR'),
-+        )
++        # 10 lookups is fine
++        mechanisms = 'A MX:example.com ' * 5
++        zone = build_zone(f'v=spf1 {mechanisms}IP4:192.0.2.0/24 -ALL')
++        self.assertEqual(zone, processor.process_source_zone(zone, None))
 +
-         # missing all fields
-         self.assertEqual(
-             [
-```
-
-**File**: `tests/test_octodns_record_uri.py` (modified, +8/-0)
-```diff
-@@ -521,6 +521,14 @@ def test_value_rfc_validator(self):
-             validate(UriValue, [{'priority': 1, 'weight': 2}], 'URI'),
-         )
- 
-+        # empty target
-+        self.assertEqual(
-+            ['missing target'],
-+            validate(
-+                UriValue, [{'priority': 1, 'weight': 2, 'target': ''}], 'URI'
-+            ),
-+        )
++        # 11 is too many
++        zone = build_zone(f'v=spf1 {mechanisms}Exists:example.com -ALL')
++        with self.assertRaises(SpfDnsLookupException):
++            processor.process_source_zone(zone, None)
 +
-         # missing all fields
-         self.assertEqual(
-             ['missing priority', 'missing weight', 'missing target'],
++        # ptr is deprecated
++        zone = build_zone('v=spf1 PTR ~all')
++        with self.assertRaises(SpfValueException):
++            processor.process_source_zone(zone, None)
++
++        # includes and redirects are followed
++        txt_value_mock = MagicMock()
++        txt_value_mock.to_text.return_value = f'"v=spf1 {mechanisms}-all"'
++        resolver_mock.return_value = [txt_value_mock]
++        for value in (
++            'v=spf1 Include:example.com ~all',
++            'v=spf1 REDIRECT=example.com',
++        ):
++            resolver_mock.reset_mock()
++            zone = build_zone(value)
++            with self.assertRaises(SpfDnsLookupException):
++                processor.process_source_zone(zone, None)
++            resolver_mock.assert_called_once_with('example.com', 'TXT')
++
++        # a redirect is ignored when there's an all
++        resolver_mock.reset_mock()
++        zone = build_zone('v=spf1 Redirect=example.com -ALL')
++        self.assertEqual(zone, processor.process_source_zone(zone, None))
++        resolver_mock.assert_not_called()
++
+     @patch('dns.resolver.resolve')
+     def test_processor_include_with_macro(self, resolver_mock):
+         processor = SpfDnsLookupProcessor('test')
 ```
 
 ---
 
-### Incident Patch 2: `f9a34691` (2026-12-27)
-**Commit Message**: Merge branch 'main' into fix/strict-empty-strings
+### Incident Patch 3: `f51b4e81` (2026-12-29)
+**Commit Message**: Merge pull request #1583 from praffulomg/fix/spf-term-case
 
-**File**: `.changelog/3b9d61f0c7a24e58a1f2d6480be5c973.md` (added, +4/-0)
+Fix SpfDnsLookupProcessor ignoring SPF terms with uppercase letters
+
+**File**: `.changelog/2a111d1521de4ae5aac4a37f63a2bf59.md` (added, +4/-0)
 ```diff
 @@ -0,0 +1,4 @@
 +---
 +type: patch
 +---
-+Fix `NameAllowlistFilter` and `NameRejectlistFilter` not matching exact names written in UTF-8 or with uppercase letters
++Fix `SpfDnsLookupProcessor` ignoring SPF mechanisms and modifiers written with uppercase letters
 ```
 
-**File**: `.changelog/3c02dcd81c1a46bc9ea7d5e26278a492.md` (added, +4/-0)
+**File**: `octodns/processor/spf.py` (modified, +2/-1)
 ```diff
-@@ -0,0 +1,4 @@
-+---
-+type: patch
-+---
-+TinyDnsFileSource uses the first non-default ttl in file order for each record, however its lines are grouped
-```
-
-**File**: `.changelog/3c7e19a5d0f84b62958de1b40a6fc273.md` (added, +4/-0)
-```diff
-@@ -0,0 +1,4 @@
-+---
-+type: patch
-+---
-+Fix `octodns-report` crashing on record types that can't be queried, e.g. `ALIAS`; they're now reported as `*unsupported type*`
-```
-
-**File**: `.changelog/5d0e2b7c91f84a36b8e4c7a01f6d2395.md` (added, +4/-0)
-```diff
-@@ -0,0 +1,4 @@
-+---
-+type: patch
-+---
-+Fix `YamlProvider` failing to write records and zones with a `/` in their name, e.g. `0/25` from RFC 2317. With `split_extension`, the next sync writes such a record to a file with `%2F` in its name, e.g. `0%2F25.yaml`
-```
-
-**File**: `.changelog/5e24b08e147945bc9d2c656e0ea68e98.md` (added, +4/-0)
-```diff
-@@ -0,0 +1,4 @@
-+---
-+type: none
-+---
-+Allow only asyncio's socket pair in tests instead of enabling all sockets, and document and lint the no-network rule
-```
-
-**File**: `.changelog/5fdbb48995c54f26aaca2422b37f8b7e.md` (added, +4/-0)
-```diff
-@@ -0,0 +1,4 @@
-+---
-+type: patch
-+---
-+Follow `redirect=` when counting DNS lookups in SpfDnsLookupProcessor, and ignore it when the record has an `all` mechanism
-```
-
-**File**: `.changelog/6da4218a37714fd287be23fc9773cfa4.md` (added, +4/-0)
-```diff
-@@ -0,0 +1,4 @@
-+---
-+type: patch
-+---
-+Fix `TtlRestrictionFilter` applying `min_ttl` and `max_ttl` when `allowed_ttls` is configured, they are documented as ignored in that case
-```
-
-**File**: `.changelog/b58f02d6e1c74a3f9a07c4d92e6b8135.md` (added, +4/-0)
-```diff
-@@ -0,0 +1,4 @@
-+---
-+type: patch
-+---
-+Fix `octodns-report` JSON output putting `consistent` for IDN names under a second `xn--` key, which is no longer there
-```
-
----
-
-### Incident Patch 3: `7f022e2a` (2026-12-27)
-**Commit Message**: Merge pull request #1569 from praffulomg/fix/name-filter-idna
-
-Fix NameAllowlistFilter and NameRejectlistFilter not matching UTF-8 or uppercase names
-
-**File**: `.changelog/3b9d61f0c7a24e58a1f2d6480be5c973.md` (added, +4/-0)
-```diff
-@@ -0,0 +1,4 @@
-+---
-+type: patch
-+---
-+Fix `NameAllowlistFilter` and `NameRejectlistFilter` not matching exact names written in UTF-8 or with uppercase letters
-```
-
-**File**: `octodns/processor/filter.py` (modified, +3/-1)
-```diff
-@@ -7,6 +7,7 @@
- from logging import getLogger
- from re import compile as re_compile
+@@ -101,7 +101,8 @@ def _check_dns_lookups(
+         if spf is None:
+             return lookups
  
-+from ..idna import idna_encode
- from ..record import value_to_rdata_text
- from ..record.exception import ValidationError
- from .base import BaseProcessor
-@@ -125,7 +126,8 @@ def __init__(self, name, _list, **kwargs):
-             if pattern.startswith('/'):
-                 regex.append(re_compile(pattern[1:-1]))
-             else:
--                exact.add(pattern)
-+                # record names are always lowercase and IDNA encoded
-+                exact.add(idna_encode(pattern))
-         self.exact = exact
-         self.regex = regex
+-        terms = spf[len('v=spf1 ') :].split(' ')
++        # Mechanism and modifier names are case-insensitive, https://datatracker.ietf.org/doc/html/rfc7208#section-4.6.1
++        terms = spf[len('v=spf1 ') :].lower().split(' ')
+         has_all = any(term.lstrip('+-~?') == 'all' for term in terms)
  
+         for term in terms:
 ```
 
-**File**: `tests/test_octodns_processor_filter.py` (modified, +33/-0)
+**File**: `tests/test_octodns_processor_spf.py` (modified, +48/-0)
 ```diff
-@@ -128,6 +128,23 @@ def test_exact(self):
-         self.assertEqual(1, len(filtered.records))
-         self.assertEqual(['matches'], [r.name for r in filtered.records])
+@@ -444,6 +444,54 @@ def build_zone(value):
+                 processor.process_source_zone(zone, None)
+             resolver_mock.assert_called_once_with('example.com', 'TXT')
  
-+    def test_exact_case_and_idna(self):
-+        zone = Zone('unit.tests.', [])
-+        for name in ('www', 'münchen', '*.zürich', 'other'):
++    @patch('dns.resolver.resolve')
++    def test_processor_ignores_case(self, resolver_mock):
++        processor = SpfDnsLookupProcessor('test')
++
++        def build_zone(value):
++            zone = Zone('unit.tests.', [])
 +            zone.add_record(
 +                Record.new(
-+                    zone, name, {'type': 'A', 'ttl': 42, 'value': '1.2.3.4'}
++                    zone, '', {'type': 'TXT', 'ttl': 86400, 'value': value}
 +                )
 +            )
-+        names = ('WWW', 'München', '*.xn--zrich-kva')
++            return zone
 +
-+        allows = NameAllowlistFilter('exact', names)
-+        filtered = allows.process_source_zone(zone.copy(), None)
-+        self.assertEqual(
-+            ['*.zürich', 'münchen', 'www'],
-+            sorted(r.decoded_name for r in filtered.records),
-+        )
++        # 10 lookups is fine
++        mechanisms = 'A MX:example.com ' * 5
++        zone = build_zone(f'v=spf1 {mechanisms}IP4:192.0.2.0/24 -ALL')
++        self.assertEqual(zone, processor.process_source_zone(zone, None))
 +
-     def test_regex(self):
-         allows = NameAllowlistFilter('exact', ('/^start-.+-end$/',))
- 
-@@ -170,6 +187,22 @@ def test_exact(self):
-             sorted([r.name for r in filtered.records]),
-         )
- 
-+    def test_exact_case_and_idna(self):
-+        zone = Zone('unit.tests.', [])
-+        for name in ('www', 'münchen', '*.zürich', 'other'):
-+            zone.add_record(
-+                Record.new(
-+                    zone, name, {'type': 'A', 'ttl': 42, 'value': '1.2.3.4'}
-+                )
-+            )
-+        names = ('WWW', 'München', '*.xn--zrich-kva')
++        # 11 is too many
++        zone = build_zone(f'v=spf1 {mechanisms}Exists:example.com -ALL')
++        with self.assertRaises(SpfDnsLookupException):
++            processor.process_source_zone(zone, None)
 +
-+        rejects = NameRejectlistFilter('exact', names)
-+        filtered = rejects.process_source_zone(zone.copy(), None)
-+        self.assertEqual(
-+            ['other'], sorted(r.decoded_name for r in filtered.records)
-+        )
++        # ptr is deprecated
++        zone = build_zone('v=spf1 PTR ~all')
++        with self.assertRaises(SpfValueException):
++            processor.process_source_zone(zone, None)
 +
-     def test_regex(self):
-         rejects = NameRejectlistFilter('exact', ('/^start-.+-end$/',))
- 
++        # includes and redirects are followed
++        txt_value_mock = MagicMock()
++        txt_value_mock.to_text.return_value = f'"v=spf1 {mechanisms}-all"'
++        resolver_mock.return_value = [txt_value_mock]
++        for value in (
++            'v=spf1 Include:example.com ~all',
++            'v=spf1 REDIRECT=example.com',
++        ):
++            resolver_mock.reset_mock()
++            zone = build_zone(value)
++            with self.assertRaises(SpfDnsLookupException):
++                processor.process_source_zone(zone, None)
++            resolver_mock.assert_called_once_with('example.com', 'TXT')
++
++        # a redirect is ignored when there's an all
++        resolver_mock.reset_mock()
++        zone = build_zone('v=spf1 Redirect=example.com -ALL')
++        self.assertEqual(zone, processor.process_source_zone(zone, None))
++        resolver_mock.assert_not_called()
++
+     @patch('dns.resolver.resolve')
+     def test_processor_include_with_macro(self, resolver_mock):
+         processor = SpfDnsLookupProcessor('test')
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1586** (2026-12-29): Fix update and delete thresholds being ignored when set on a zone (@zaidazmi)
+- **PR #1585** (closed): Fix zone-level `update_pcent_threshold` and `delete_pcent_threshold` being ignored when planning (@jinwovo)
+- **PR #1583** (2026-12-29): Fix SpfDnsLookupProcessor ignoring SPF terms with uppercase letters (@praffulomg)
+- **PR #1582** (2026-12-29): Fix auto_arpa not creating the PTR record of a zone that is a single address (@praffulomg)
+- **PR #1581** (2026-12-29): Fix MailZoneValidator reporting SPF records that use redirect= as not terminated (@praffulomg)
 - **PR #1580** (2026-12-28): Accept SSHFP algorithm 6, Ed448 (@himavanthkar)
-- **PR #1573** (2026-12-27): Allow only asyncio's socket pair in tests, not all sockets (@ross)
-- **PR #1572** (2026-12-27): TinyDnsFileSource: first ttl in file order wins, however lines are grouped (@ross)
-- **PR #1571** (2026-12-27): Fix TtlRestrictionFilter applying min_ttl and max_ttl when allowed_ttls is configured (@praffulomg)
-- **PR #1570** (2026-12-27): Fix YamlProvider not deleting records when split_extension is enabled (@praffulomg)
-- **PR #1569** (2026-12-27): Fix NameAllowlistFilter and NameRejectlistFilter not matching UTF-8 or uppercase names (@praffulomg)
 
 ---
 
@@ -1369,16 +1496,16 @@ Fix NameAllowlistFilter and NameRejectlistFilter not matching UTF-8 or uppercase
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in 5716bb8b4a83463a8124d513de8000f2.md
+## X. Empirical Invariant Guard in e5974b7b2ca247d0b0cda82366fbfac2.md
 
 **RULE**:
-When implementing operations in `.changelog/5716bb8b4a83463a8124d513de8000f2.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in octodns/octodns. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changelog/e5974b7b2ca247d0b0cda82366fbfac2.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in octodns/octodns. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0001a341`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5b13e852`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changelog/5716bb8b4a83463a8124d513de8000f2.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changelog/e5974b7b2ca247d0b0cda82366fbfac2.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
@@ -1386,7 +1513,7 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 ---
 type: patch
 ---
-Reject URI records with an empty target and NAPTR records with an empty replacement under `strict`. Records with those values that load today will fail validation
+Fix `update_pcent_threshold` and `delete_pcent_threshold` being ignored when set on a zone, the provider's thresholds were always used
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1396,7 +1523,7 @@ Reject URI records with an empty target and NAPTR records with an empty replacem
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0001a341` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5b13e852` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -22789,3 +22789,7 @@ Every entry in this ledger must capture:
 | `learn-github-dnscontrol-dnscontrol` | `https://github.com/DNSControl/dnscontrol` | `65686e0b` | Multi-dimensional audit evidence | 2026-12-30T04:55:24.704Z |
 | `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `778d84e9` | Multi-dimensional audit evidence | 2026-12-30T04:55:30.174Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `eddce439` | Multi-dimensional audit evidence | 2026-12-30T04:55:30.287Z |
+| `learn-huggingface-nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b-nvfp4` | `https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-30T05:09:27.942Z |
+| `learn-github-metrolistgroup-metrolist` | `https://github.com/MetrolistGroup/Metrolist` | `e009c9a0` | Multi-dimensional audit evidence | 2026-12-30T05:09:35.900Z |
+| `learn-github-octodns-octodns` | `https://github.com/octodns/octodns` | `5b13e852` | Multi-dimensional audit evidence | 2026-12-30T05:09:38.875Z |
+| `learn-github-helixdb-helix-db` | `https://github.com/HelixDB/helix-db` | `05b26e53` | Multi-dimensional audit evidence | 2026-12-30T05:09:44.103Z |

@@ -22756,3 +22756,7 @@
 | `CYCLE-20261230-VWGP` | `2026-12-30T04:55:24.697Z` | `DNSControl/dnscontrol` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16559` | Yes (`afbd0d6d...`) |
 | `CYCLE-20261230-W0O7` | `2026-12-30T04:55:30.151Z` | `MaterializeInc/materialize` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16560` | Yes (`2d2a4571...`) |
 | `CYCLE-20261230-W0RV` | `2026-12-30T04:55:30.283Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16548` | Yes (`c5cf6a98...`) |
+| `CYCLE-20261230-DZ3Y` | `2026-12-30T05:09:27.934Z` | `nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-super-vl-120b-a12b-nvfp4-learnings.md` | Yes (`5c5ed432...`) |
+| `CYCLE-20261230-E591` | `2026-12-30T05:09:35.893Z` | `MetrolistGroup/Metrolist` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16561` | Yes (`ff0512b3...`) |
+| `CYCLE-20261230-E7JN` | `2026-12-30T05:09:38.867Z` | `octodns/octodns` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16562` | Yes (`8af98317...`) |
+| `CYCLE-20261230-EBKW` | `2026-12-30T05:09:44.096Z` | `HelixDB/helix-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16563` | Yes (`f332ad48...`) |

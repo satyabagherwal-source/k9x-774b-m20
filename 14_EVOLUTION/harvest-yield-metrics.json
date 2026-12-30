@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T04:55:30.293Z",
-  "total_cycles_completed": 21334,
-  "total_learnings_persisted": 21334,
-  "total_rules_promoted": 17910,
+  "last_updated": "2026-12-30T05:09:44.110Z",
+  "total_cycles_completed": 21338,
+  "total_learnings_persisted": 21338,
+  "total_rules_promoted": 17913,
   "history": [
-    {
-      "timestamp": "2026-12-29T08:03:02.926Z",
-      "repository": "timm/tf_efficientnetv2_s.in21k_ft_in1k",
-      "learningId": "learn-huggingface-timm-tf_efficientnetv2_s-in21k_ft_in1k",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-29T08:03:20.736Z",
-      "repository": "fb55/htmlparser2",
-      "learningId": "learn-github-fb55-htmlparser2",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-29T08:29:51.669Z",
-      "repository": "inikulin/parse5",
-      "learningId": "learn-github-inikulin-parse5",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-29T08:38:37.145Z",
-      "repository": "tickernelz/opencode-mem",
-      "learningId": "learn-github-tickernelz-opencode-mem",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-29T08:59:26.506Z",
       "repository": "fb55/css-select",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-30T04:55:30.293Z",
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T05:09:27.949Z",
+      "repository": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4",
+      "learningId": "learn-huggingface-nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b-nvfp4",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T05:09:35.907Z",
+      "repository": "MetrolistGroup/Metrolist",
+      "learningId": "learn-github-metrolistgroup-metrolist",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T05:09:38.882Z",
+      "repository": "octodns/octodns",
+      "learningId": "learn-github-octodns-octodns",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T05:09:44.110Z",
+      "repository": "HelixDB/helix-db",
+      "learningId": "learn-github-helixdb-helix-db",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

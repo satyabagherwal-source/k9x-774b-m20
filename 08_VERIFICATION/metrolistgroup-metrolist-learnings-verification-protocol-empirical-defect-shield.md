@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-23T04:52:11.978Z",
+  "timestamp": "2026-12-30T05:09:49.760Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-metrolistgroup-metrolist-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [metrolistgroup-metrolist-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-23T04:52:11.978Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-30T05:09:49.760Z`  
 > **Learning ID**: `LEARN-EVO-metrolistgroup-metrolist-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/metrolistgroup-metrolist-learnings.md`  
 > **Source**: github ([https://github.com/MetrolistGroup/Metrolist](https://github.com/MetrolistGroup/Metrolist))  
-> **Source Version**: `59287faa`  
+> **Source Version**: `e009c9a0`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T04:51:52.112Z  
+> **Timestamp**: 2026-12-30T05:09:33.864Z  
 > **Learning ID**: `learn-github-metrolistgroup-metrolist`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/metrolistgroup-metrolist-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/MetrolistGroup/Metrolist](https://github.com/MetrolistGroup/Metrolist))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T04:51:52.105Z  
+> **Harvest Timestamp**: 2026-12-30T05:09:33.859Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Material Design YouTube Music client for Android, iOS and desktop
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 16537 stars
+- **Stars / Engagement**: 16885 stars
 
 ---
 
@@ -279,6 +279,7 @@ data class PersistPlayerState(
     val radioQueueExplicitFeed: Boolean? = null,
     val revision: String? = null,
     val recommendationLocked: Boolean = false,
+    val mixingOrigin: String? = null,
 ) : java.io.Serializable
 
 internal class PlaybackPersistenceWriter(
@@ -463,6 +464,7 @@ import com.metrolist.shared.cast.forQueueEntry
 import com.metrolist.shared.deviceconnect.DcPlaybackAction
 import com.metrolist.shared.deviceconnect.DcPlaybackCommand
 import com.metrolist.shared.deviceconnect.DcRepeatMode
+import com.metrolist.shared.model.QueuePlaylist
 import com.metrolist.shared.model.RadioQueueChip
 import com.metrolist.shared.model.RadioQueuePage
 import com.metrolist.shared.model.RadioRecommendationHistory
@@ -476,6 +478,7 @@ import com.metrolist.shared.playback.MusicQueueSnapshot
 import com.metrolist.shared.playback.PlaybackSeekSource
 import com.metrolist.shared.playback.QUEUE_SOURCE_AUTO_MIX
 import com.metrolist.shared.playback.QUEUE_SOURCE_RECOMMENDED
+import com.metrolist.shared.playback.enqueueSongs
 import com.metrolist.shared.playback.fromPlaylist
 import com.metrolist.shared.playback.isAutoMixQueueSource
 import com.metrolist.shared.playback.isRecommendationGeneratedQueueSource
@@ -548,9 +551,8 @@ internal class AndroidQueueCoordinator(
     private var radioQueueParams: String? = null
     private var isRadioQueue = false
 
-    @Volatile
-    private var isExplicitRadioQueue = false
-    val explicitRadioQueue: Boolean get() = isExplicitRadioQueue
+    private val explicitRadioQueueState = MutableStateFlow(false)
+    val explicitRadioQueue: StateFlow<Boolean> = explicitRadioQueueState.asStateFlow()
     private val queuedSongIds = linkedSetOf<String>()
     private val recommendationHistory = RadioRecommendationHistory()
     private val queueSessionLock = Any()
@@ -564,6 +566,13 @@ internal class AndroidQueueCoordinator(
 
     @Volatile private var pendingRadioBootstrapSeedId: String? = null
     private var autoLoadMoreJob: Job? = null
+
+    /** The playlist this queue started from when it was played in the playlist's own order; see [isMixingTransition]. */
+    var mixingOrigin: String?
+        get() = player.mixingOrigin
+        private set(value) {
+            player.mixingOrigin = value
+        }
     private val _playlistPage = MutableStateFlow<PlaylistPage?>(null)
     val playlistPageState = _playlistPage.asStateFlow()
     var playlistPage: PlaylistPage?
@@ -572,7 +581,7 @@ internal class AndroidQueueCoordinator(
             _playlistPage.value = value
         }
     private var playlistPageJob: Job? = null
-    private var continuationPlaylistId: String? = null
+    private var continuationPlaylist: QueuePlaylist? = null
     private var playlistSkipJob: Job? = null
     private var playlistSkipEntryKey: Long? = null
     private var lastAutoLoadedSongId: String? = null
@@ -663,7 +672,7 @@ internal class AndroidQueueCoordinator(
                     recommendationSeedSongId?.let { seed ->
                         pendingRadioBootstrapSeedId = seed
                         isRadioQueue = true
-                        isExplicitRadioQueue = true
+                        explicitRadioQueueState.value = true
                         isFiniteQueue = false
                         _repeatMode.value = Player.REPEAT_MODE_OFF
                     }
@@ -679,17 +688,7 @@ internal class AndroidQueueCoordinator(
 
     fun saveShuffleMode() {
         val queue = player.queueSnapshots.value
-        if (queue.displayedItems.isNotEmpty()) Settings.shared.shuffleEnabled = queue.isShuffled
-    }
-
-    fun restoreShuffleMode() {
-        _shuffleModeEnabled.value =
-            restoredShuffleMode(Settings.shared.shuffleEnabled, Settings.shared.rememberShuffleAndRepeat)
-    }
-
-    fun buildPersistPlayerState(): PersistPlayerState? {
-        if (!Settings.shared.persistentQueue) return null
-        val queue = player.que
+        if (queue.di
 ```
 
 ### Core Architecture Module: `androidApp/src/main/kotlin/com/metrolist/android/playback/AndroidQueueTransitions.kt`
@@ -707,18 +706,26 @@ import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.model.canSwitchToAudioTrack
 import com.metrolist.shared.model.isPodcast
 import com.metrolist.shared.model.isVideoSong
+import com.metrolist.shared.playback.MixingPair
+import com.metrolist.shared.playback.MixingTransitionChanges
 import com.metrolist.shared.playback.PLAYBACK_FORWARD_PRE_CACHE_COUNT
 import com.metrolist.shared.playback.PLAYBACK_PRE_CACHE_DELAY_MS
 import com.metrolist.shared.playback.PlaybackCrossfadeController
 import com.metrolist.shared.playback.PlaybackCrossfadeSkip
 import com.metrolist.shared.playback.SleepTimerController
 import com.metrolist.shared.playback.audioQualityOf
+import com.metrolist.shared.playback.automix.AUTOMIX_ARM_LEAD_MS
+import com.metrolist.shared.playback.automix.Automix
+import com.metrolist.shared.playback.automix.AutomixTransition
 import com.metrolist.shared.playback.ffmpeg.DirectPlaybackCache
+import com.metrolist.shared.playback.isMixingTransition
+import com.metrolist.shared.playback.normalizationGain
 import com.metrolist.shared.playback.playbackCrossfadeDurationMs
 import com.metrolist.shared.playback.playbackCrossfadeGains
 import com.metrolist.shared.playback.playbackCrossfadeProgress
 import com.metrolist.shared.playback.songsShareAlbum
 import com.metrolist.shared.settings.BlockedContent
+import com.metrolist.shared.settings.MixedPlaylists
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.state.SongMetadataState
 import com.metrolist.shared.youtube.playback.PlaybackNetworkStateStore
@@ -728,19 +735,33 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import timber.log.Timber
+import java.io.File
 import kotlin.time.Duration.Companion.milliseconds
+
+// The coordinator and ExoPlayer must agree on when to use the playlist path instead of ordinary crossfade.
+internal fun AndroidPlaybackPlayer.isMixingPair(
+    outgoing: SongItem?,
+    incoming: SongItem,
+): Boolean =
+    Automix.isSupported && isMixingTransition(mixingOrigin, isShuffleEnabled, outgoing, incoming) &&
+        !AndroidListenTogetherManager.playbackRequired.value && AndroidListenTogetherManager.currentManager?.isInRoom?.value != true
+
+/** Whether [song] can be one side of a blend. */
+internal fun AndroidPlaybackPlayer.isMixing(song: SongItem): Boolean = isMixingPair(song, song)
 
 internal class AndroidQueueTransitions(
     private val player: AndroidPlaybackPlayer,
@@ -748,14 +769,24 @@ internal class AndroidQueueTransitions(
     private val audioCacheManager: AudioCacheManager,
     private val musicVideoResolver: MusicVideoResolver,
     private val queue: AndroidQueueCoordinator,
+    private val isCasting: () -> Boolean,
     private val fetchPlaybackResource: suspend (SongItem, Boolean, Boolean) -> PlaybackResource?,
     private val onPreloadFailure: suspend (PlaybackResource, SongItem, Boolean, Throwable) -> Unit,
     private val onAdvance: suspend () -> Unit,
+    /** A mixed playlist's saved transition and stored analyses for a pair. */
+    private val mixingPair: suspend (
+        playlistId: String,
+        from: SongItem,
+        to: SongItem,
+    ) -> MixingPair? = { _, _, _ -> null },
     private val episodeResumePosition: suspend (SongItem, Long) -> Long,
 ) {
     companion object {
         private const val TAG = "MusicService"
         private const val NEXT_RENDER_WAIT_TIMEOUT_MS = 5_000L
+        private const val AUTOMIX_TAG = "Automix"
+        private const val NEXT_TRACK_PRELOAD_MAX_ATTEMPTS = 3
+        private const val NEXT_TRACK_PRELOAD_RETRY_DELAY_MS = 5_000L
     }
 
     private data class ForwardPreCacheKey(
@@ -786,6 +817,11 @@ internal class AndroidQueueTransitions(
     private var nextTrackPreloadExpectedInstanceId = 0L
     private var nextTrackPreloadAudioQuality: String? = null
     private var nextTrackPreloadAttempt: NextTrackPreloadAttempt? = null
+
+    /** An attempt whose blend went wrong mid-swap, so preparing it again keeps to the plain preload. */
+    private var plainOnlyAttempt: NextTrackPreloadAttempt? = null
+    private var lostPreload: NextTrackPreloadAttempt? = null
+    private var lostPreloadCount = 0
     private val nextTrackPreloadInvalidation = MutableStateFlow(0L)
     private var crossfadeJob: Job? = null
     var isCrossfading = false
@@ -795,6 +831,15 @@ internal class AndroidQueueTransitions(
     private var crossfadeFramesActive = false
     private var crossfadeSkip: PlaybackCrossfadeSkip? = null
     val crossfadeState: StateFlow<AndroidCrossfadeState?> = crossfadeController.state
+    private var armedAutomix: ArmedAutomix? = null
+
+    val unclippedDurationMs: Long get() = armedAutomix?.originalDurationMs ?: player.duration.value
+    val hasStartedMix: Boolean
+        get() =
+            armedAutomix?.let {
+                player.isPreloadedPlaybackActive(it.token) && player.getRealtimePositionMs() >= it.transition.fadeStartMs
+            } == true
+
     private val queuePreCacheScheduler = QueuePreCacheScheduler(scope)
     private val deferredSabrCacheSongs = linkedMapOf<String, SongItem>()
     private val pendingAutomaticCacheSongs = linkedMapOf<String, SongItem>()
@@ -803,7 +848,15 @@ internal class AndroidQueueTransitions(
     private var preCacheJob: Job? = null
 
     fun observe(sleepTimer: SleepTimerController) {
-        player.consumePreloadedNext = { consumePreloadedNext(player.currentPlaybackInstanceId) }
+        player.consumePreloadedNext = {
+            // Before the mix starts, a skip plays the next song from its beginning rather than where the mix leaves it.
+            val automix = armedAutomix
+            if (automix != null && player.getRealtimePositionMs() < automix.transition.fadeStartMs) {
+                false
+            } else {
+                consumePreloadedNext(player.currentPlaybackInstanceId)
+            }
+        }
         player.skipDuringCrossfade = ::finishCrossfadeForSkip
 
         scope.launch {
@@ -823,84 +876,22 @@ internal class AndroidQueueTransitions(
                         player.isPreloadedPlaybackActive(token)
                 },
             ).collectLatest { trigger ->
-                if (trigger.shouldPreload && trigger.nextVideoId != null) {
+                val attempt = nextTrackPreloadAttempt
+                if (!isCrossfading && attempt != null &&
+                    (attempt.currentPlaybackInstanceId != trigger.currentPlaybackInstanceId || attempt.nextVideoId != trigger.nextVideoId)
+                ) {
+                    cancelNextTrackPreload()
+                } else if (trigger.shouldPreload && trigger.nextVideoId != null) {
                     if (!trigger.hasValidPreload) {
                         while (isCrossfading) delay(CROSSFADE_UPDATE_INTERVAL_MS.milliseconds)
-                        if (nextTrackPreloadToken != null) cancelNextTrackPreload(resetAttempt = false)
-                        delay(NEXT_TRACK_PRELOAD_SETTLE_DELAY_MS.milliseconds)
-                        scheduleNextTrackPreload(trigger)
-                    }
-                } else if (nextTrackPreloadToken != null || nextTrackPreloadJob?.isActive == true) {
-                    cancelNextTrackPreload()
-                }
-            }
-        }
-
-        scope.launch {
-            combine(
-                player.currentPosition,
-                player.duration,
-                player.isPlaying,
-            ) { position, duration, isPlaying ->
-                Triple(position, duration, isPlaying)
-            }.collect { (position, duration, isPlaying) ->
-                val songs = player.songQueue.value
-                val next =
-                    nextQueuedIndex(
-                        songs.size,
-                        player.currentMediaItemIndex.value,
-                        queue.repeatMode.value,
-                        queue.playlistPage?.hasMore == true,
-                    )?.let(songs::getOrNull)
-                        ?: return@collect
-                val current = player.currentSong.value
-                val isGapless =
-                    Settings.shared.crossfadeGapless && songsShareAlbum(current, next)
-                val crossfadeDurationMs =
-                    playbackCrossfadeDurationMs(
-                        enabled = Settings.shared.crossfadeEnabled,
-                        preserveSameAlbumGapless = Settings.shared.crossfadeGapless,
-                        sameAlbum = isGapless,
-                        configuredDurationMs = (Settings.shared.crossfadeDuration * 1_000f).toLong().coerceAtLeast(1_000L),
-                        outgoingDurationMs = duration,
-                        incomingDurationMs = next.duration?.times(1_000L) ?: duration,
-                    )
-                if (
-                    shouldStartAndroidCrossfade(
-                        playbackPositionMs = position,
-                        durationMs = duration,
-                        crossfadeDurationMs = crossfadeDurationMs,
-                        isPlaying = isPlaying,
-                        crossfadeEnabled = Settings.shared.crossfadeEnabled,
-                        // A new fade waits for the previous outgoing tail so it is not cut off.
-                        isCrossfading = isCrossfading || player.fadingOutSongId.value != null,
-                        repeatMode = queue.repeatMode.value,
-                        isGapless = isGapless,
-                        stopAfterCurrentSong = sleepTimer.isStopAfterCurrentSong,
-                    )
-                ) {
-                    startAndroidCrossfade()
-                }
-            }
-        }
-
-        scope.launch {
-            combine(
-                player.currentMediaItemIndex,
-                player.songQueue,
-                player.currentPlaybackResource,
-                player.playbackStateFlow,
-                nextTrackPreloadResourceState,
-            ) { currentIndex, queue, resource, playbackState, preloaded ->
-                val currentSongId = queue.getOrNull(currentIndex)?.id
-                listOf(resource?.videoId, currentSongId, playbackState, preloaded?.videoId)
-            }.combine(queue.repeatMode) { targets, repeat -> targets to repeat }
-                .distinctUntilChanged()
-                .collect { scheduleQueuePreCache(queue.queueSessionId) }
-        }
-
-        scope.launch {
-            var previousFadingO
+                        // A lost blend is prepared again. A lost plain preload gets a bounded number of retries.
+                        nextTrackPreloadToken?.let { token ->
+                            if (player.isPreloadedPlaybackActive(token)) return@collectLatest
+                            val lostMix = armedAutomix != null
+                            cancelNextTrackPreload(resetAttempt = lostMix, reason = "the preload was lost")
+                            if (!lostMix && allowLostPreloadRetry(trigger)) delay(NEXT_TRACK_PRELOAD_RETRY_DELAY_MS.milliseconds)
+                        }
+                        delay(
 ```
 
 ### Core Architecture Module: `androidApp/src/main/kotlin/com/metrolist/android/playback/AutomotiveQueuePolicy.kt`
@@ -973,23 +964,6 @@ internal suspend fun offlineQueueEntryIndex(
     return playableIndices.firstOrNull { it >= startIndex } ?: playableIndices.firstOrNull()
 }
 
-internal suspend fun nextOfflineQueueIndex(
-    songs: List<SongItem>,
-    currentIndex: Int,
-    repeatAll: Boolean,
-    backward: Boolean = false,
-    isPlayable: suspend (SongItem) -> Boolean,
-): Int? {
-    if (currentIndex !in songs.indices) return null
-    val indices =
-        if (backward) {
-            (currentIndex - 1 downTo 0) + if (repeatAll) (songs.lastIndex downTo currentIndex + 1) else emptyList()
-        } else {
-            (currentIndex + 1 until songs.size) + if (repeatAll) (0 until currentIndex) else emptyList()
-        }
-    return indices.firstOrNull { isPlayable(songs[it]) }
-}
-
 internal fun automotivePlaybackErrorCode(error: Throwable?): Int {
     val requiresLogin =
         generateSequence(error) { it.cause?.takeUnless { cause -> cause === it } }
@@ -1048,7 +1022,7 @@ internal suspend fun resolveAutomotiveSearchSongQueue(
         AutomotiveMediaIds
             .browseSong(item.mediaId)
             ?.parentId
-            ?.startsWith("auto:search:") == true
+            ?.let(AutomotiveMediaIds::searchQuery) != null
 
     if (isSearchSong && mode != AutomotiveSongPlaybackMode.QUEUE) {
         return library.resolveSong(item)?.let { song ->
@@ -1249,51 +1223,6 @@ internal class PendingQueueRestorePosition {
 
 ```
 
-### Core Architecture Module: `androidApp/src/main/kotlin/com/metrolist/android/playback/QueueEnqueue.kt`
-```
-package com.metrolist.android.playback
-
-import com.metrolist.shared.model.SongItem
-import com.metrolist.shared.playback.MusicQueue
-import com.metrolist.shared.playback.QUEUE_SOURCE_ADDED_MANUALLY
-import com.metrolist.shared.playback.isRecommendationGeneratedQueueSource
-
-internal fun enqueueSongs(
-    queue: MusicQueue,
-    songs: List<SongItem>,
-    playNext: Boolean,
-    preventDuplicates: Boolean,
-) {
-    val additions = if (preventDuplicates && !playNext) songs.asReversed().distinctBy { it.id }.asReversed() else songs
-    val prepared =
-        additions.map { song ->
-            if (playNext && song.queueSourceTitle.isRecommendationGeneratedQueueSource()) {
-                song.copy(queueSourceTitle = QUEUE_SOURCE_ADDED_MANUALLY)
-            } else if (!playNext && !song.queueSourceTitle.isRecommendationGeneratedQueueSource()) {
-                song.copy(queueSourceTitle = song.queueSourceTitle ?: QUEUE_SOURCE_ADDED_MANUALLY)
-            } else {
-                song
-            }
-        }
-    if (playNext) {
-        queue.playNext(prepared, preventDuplicates)
-    } else {
-        val (recommended, manual) = prepared.partition { it.queueSourceTitle.isRecommendationGeneratedQueueSource() }
-        if (preventDuplicates) queue.removeSongs(prepared.mapTo(mutableSetOf()) { it.id }, keepCurrent = true)
-        val insertIndex =
-            queue.items.value.indices.firstOrNull {
-                it > queue.currentIndex.value &&
-                    queue.items.value[it]
-                        .queueSourceTitle
-                        .isRecommendationGeneratedQueueSource()
-            }
-        queue.addToQueue(manual, preventDuplicates, insertIndex)
-        queue.addToQueue(recommended, preventDuplicates)
-    }
-}
-
-```
-
 ### Core Architecture Module: `androidApp/src/main/kotlin/com/metrolist/android/playback/QueuePlaybackResolveDeadline.kt`
 ```
 package com.metrolist.android.playback
@@ -1312,20 +1241,60 @@ internal suspend fun <T : Any> withQueuePlaybackResolveDeadline(
 
 ```
 
+### Core Architecture Module: `androidApp/src/main/kotlin/com/metrolist/android/playback/QueuePreCacheScheduler.kt`
+```
+package com.metrolist.android.playback
+
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
+
+internal class QueuePreCacheScheduler(
+    private val scope: CoroutineScope,
+) {
+    private var cacheJob: Job? = null
+    private var cacheRequest: (suspend () -> Unit)? = null
+
+    fun schedule(cache: suspend () -> Unit) {
+        cacheRequest = cache
+        if (cacheJob == null) startCache()
+    }
+
+    fun cancel() {
+        cacheRequest = null
+        cacheJob?.cancel()
+    }
+
+    private fun startCache() {
+        val request = cacheRequest ?: return
+        cacheRequest = null
+        // Install ownership and cleanup even when cancellation happens before the worker starts.
+        val job = scope.launch(start = CoroutineStart.LAZY) { request() }
+        cacheJob = job
+        job.invokeOnCompletion {
+            if (cacheJob === job) {
+                cacheJob = null
+                startCache()
+            }
+        }
+        job.start()
+    }
+}
+
+```
+
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6688** (2026-12-23): **Desktop crash on video playback: LookaheadDelegate not measured in SuffixedSubtitle**
-  *Symptoms*: ### Checklist  - [x] I can reproduce this on the [latest release](https://github.com/MetrolistGroup/Metrolist/releases). - [x] I searched open and closed issues and found no duplicate. - [x] This issue contains only one bug. - [x] The title describes the bug. - [x] This issue is written in English.  ### Platform  Windows  ### Metrolist app version  Not stated exactly (Possibly 14.1.0 or 14.2.0)  ### Device model and operating system version  MSI Thin 15 B12UC, Windows 11 (amd64)  ### Issue  App crashes on Windows 11 right after starting video playback.  The crash is an `IllegalStateException: LookaheadDelegate has not been measured yet when measureResult is requested` triggered during placement in `YTItemCardsKt$SuffixedSubtitle` (`YTItemCards.kt:1049`) inside a `LazyList` / `AnimatedContent` transition.  **Source: reported on Discord**  (account logged in, region: Netherlands).  [message-5.txt](https://github.com/user-attachments/files/36730990/message-5.txt)  ### Logs  ```shell  ```
+- **Issue #7014** (2026-12-28): **Revert player buttons at the bottom**
+  *Symptoms*: ### Checklist  - [x] I can reproduce this on the [latest release](https://github.com/MetrolistGroup/Metrolist/releases). - [x] I searched open and closed issues and found no duplicate. - [x] This issue contains only one bug. - [x] The title describes the bug. - [x] This issue is written in English.  ### Platform  Android  ### Metrolist app version  14.2.1  ### Device model and operating system version  _No response_  ### Issue  Previously when the "player buttons at the bottom" was turned on the buttons would be placed in the middle. This is no longer the case. The back button has also disappeared in this mode.   In my opinion the place player buttons at the bottom is the overall better design and I think it should replace the current default one, if not though it'd be nice if this was fixed.  ### Logs  ```shell  ```
 
-- **Issue #6677** (2026-12-22): **In "not logged in mode", every song playes twice**
-  *Symptoms*: ### Checklist  - [x] I can reproduce this on the [latest release](https://github.com/MetrolistGroup/Metrolist/releases). - [x] I searched open and closed issues and found no duplicate. - [x] This issue contains only one bug. - [x] The title describes the bug. - [x] This issue is written in English.  ### Platform  Android  ### Metrolist app version  14.2.0  ### Device model and operating system version  Samsung Galaxy A32 5G, Android 13  ### Issue  Even with waiting song lists, every song juste playes twice before going to the next song. I put a song, it playes twice.  ### Logs  ```shell  ```
-  **Post-Mortem & Fix Analysis**:
-  > Hey! I am a first time contributor and I would like to take up this issue and solve it! I do not see a contributing.md so kindly guide me how to structure a PR.
-  > @kanoamenez-tech too little info to diagnose, come back when you have like anything (logs, screen recording)
+- **Issue #6987** (2026-12-28): **Problema de extracción de playlist**
+  *Symptoms*: ### Checklist  - [x] I can reproduce this on the [latest release](https://github.com/MetrolistGroup/Metrolist/releases). - [x] I searched open and closed issues and found no duplicate. - [x] This issue contains only one bug. - [x] The title describes the bug. - [x] This issue is written in English.  ### Platform  Android  ### Metrolist app version  14.2.1  ### Device model and operating system version  Infinix hot 50 pro +  versión 15  ### Issue  Hay un problema de playlist q cuando tú tienes más de 800 canciones en tu Spotify o más pues cuando exportas tu playlist a metrolist no deja más si no a 300 o toca descargar otra vez la playlist y llega a 400 entonces toca tener 2 playlist en metrolist para las canciones y ojalá arreglen eso q estén todas las canciones porque algunas no están y q dejen exportar mi playlist con todas las canciones pero sigan asi 🫡 cada vez metrolist es mucho mejor   ### Logs  ```shell *error ```
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1342,697 +1311,1119 @@ internal suspend fun <T : Any> withQueuePlaybackResolveDeadline(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0e58b80c` (2026-12-22)
-**Commit Message**: fix(ios): keep credentials available while the Keychain is locked (#6681)
+### Incident Patch 1: `db179b83` (2026-12-29)
+**Commit Message**: fix(auth): restore Windows logins after temporary credential failures (#7051)
 
-* fix(ios): keep credentials available while the Keychain is locked
+* fix(auth): restore Windows logins after temporary credential failures
 
-* fix(ios): restore Listen Together after credential recovery
+* fix(backup): recover Windows credentials before applying staged restores
 
-* fix(ios): keep a rejected sign-out across restarts
+* fix(backup): roll back interrupted Windows restores while logins are locked
 
-* fix(ios): report secret changes the Keychain has not saved
+* fix(auth): finish Windows credential rollback before saving a new login
 
-* refactor(ios): define the erased secrets key with the other preference keys
+* fix(backup): keep portable restore credentials in the user profile
 
-* fix(ios): keep restores and pairing consistent when the Keychain rejects a change
+* fix(backup): remove credentials staged by older portable builds
 
-* fix(ios): keep the original credentials after a failed restore
+* fix(backup): recover interrupted portable upgrades before database cleanup
 
-Undoing a rejected Keychain change left its erasure marker behind, so the next launch dropped a credential the Keychain still held. A failed Device Connect removal now shows an error instead of crashing.
+* fix(backup): share portable database rollback status across profiles
 
-* fix(ios): save all credentials in one Keychain item
-
-Separate items let a restore or an account switch be saved in part. The item's revision also keeps an old sign-out marker from removing a newer credential. Listen Together no longer restores a room the user left while the credentials were locked.
-
-**File**: `docs/development.md` (modified, +2/-0)
+**File**: `desktopApp/src/jvmMain/kotlin/com/metrolist/desktop/Main.kt` (modified, +2/-2)
 ```diff
-@@ -102,6 +102,8 @@ Preserve duplicate queue occurrences and revision-bound checkpoints. Commit the
+@@ -1328,10 +1328,10 @@ private fun runDesktopApp(args: Array<String>) {
  
- Backup restore must roll back to the exact prior settings, and exports must reject destinations that point at the live database or its SQLite sidecars. Restore validates the staged database against a fresh Room schema before writing anything; `BackupDatabaseValidationTest` covers this. `prepareRestoredDatabase` runs the version checks, conversion and migration for all three platforms. Legacy database conversion is also shared with Android onboarding.
- 
-+iOS keeps every key in `secureSettingsKeys` in one Keychain item, so a restore or an account switch is saved completely or not at all. The item is readable after the first unlock that follows a restart. Until then secrets read as absent and `credentialsPending` is true, so do not treat a missing cookie as a sign-out.
-+
- Settings that describe one device, such as the update install method and automatic installs, belong in `nonPortableKeys`. They stay out of exports, and a restore ignores them.
- 
- Restore skips settings that this version does not have, so removing a setting cannot break older backups. Add a removed key to `convertedPortableSettingTypes` only when `importSettings` converts it to a replacement.
-```
-
-**File**: `shared/src/commonMain/composeResources/values/strings.xml` (modified, +1/-0)
-```diff
-@@ -2039,6 +2039,7 @@
-     <string name="device_connect_pair_code_accessibility">Pairing code: %1$s</string>
-     <string name="device_connect_waiting_peer">Waiting for the other device…</string>
-     <string name="device_connect_forget">Forget</string>
-+    <string name="device_connect_forget_failed">Could not save that the device was forgotten. Reopen Metrolist and check that it is no longer paired.</string>
-     <string name="device_connect_forget_message">This device must be paired again before it can reconnect.</string>
-     <string name="device_connect_offline">Offline</string>
-     <string name="device_connect_device_type_android_phone">Android phone</string>
-```
-
-**File**: `shared/src/commonMain/kotlin/com/metrolist/shared/constants/PreferenceKeys.kt` (modified, +3/-0)
-```diff
-@@ -58,6 +58,9 @@ val IosCustomFontFileKey = "iosCustomFontFile"
- val IosCustomFontNameKey = "iosCustomFontName"
- val IosCustomFontRevisionKey = "iosCustomFontRevision"
- val IosOnboardingCompleteKey = "iosOnboardingComplete"
-+
-+// Holds only the names of erased secrets, never their values.
-+val IosErasedSecretsKey = "iosErasedSecrets"
- val AndroidActiveFontIdKey = "androidActiveFontId"
- val DensityScaleKey = "density_scale_factor"
- val EnableLandscapeScalingKey = "enableLandscapeScaling"
-```
-
-**File**: `shared/src/commonMain/kotlin/com/metrolist/shared/deviceconnect/DeviceConnectManager.kt` (modified, +6/-1)
-```diff
-@@ -141,6 +141,7 @@ class DeviceConnectManager
-             val serverFailed: Boolean = false,
-             val discoveryFailed: Boolean = false,
-             val directConnectionFailed: Boolean = false,
-+            val forgetFailed: Boolean = false,
-             val serverPort: Int = 0,
-             val localAddress: String = "",
-             val requiresPermission: Boolean = false,
-@@ -382,6 +383,7 @@ class DeviceConnectManager
-                             serverFailed = false,
-                             discoveryFailed = false,
-                             directConnectionFailed = false,
-+                            forgetFailed = false,
-                             serverPort = 0,
-                             localAddress = "",
-                             requiresPermission = false,
-@@ -513,8 +515,10 @@ class DeviceConnectManager
-             }
+         AuthState.loadSession()
+         PlayerState.onDependenciesReady()
+-        if (!settings.credentialsPending || (!isLinux && !OsUtil.isMac)) {
++        if (!settings.credentialsPending) {
+             PlayerState.onSessionReady()
          }
- 
-+        /** Reports a storage failure through [State.forgetFailed]. */
-         suspend fun forget(deviceId: String) =
-             withContext(NonCancellable) {
-+                stateMutex.withLock { _state.value = _state.value.copy(forgetFailed = false) }
-                 if (settings.deviceConnectDefaultDeviceId == deviceId) {
-                     remote.cancelPendingDefaultPlayback()
-                 }
-@@ -549,7 +553,8 @@ class DeviceConnectManager
-                         "Could not revoke local Device Connect grant for $deviceId: ${finalDeleteFailure.message}",
-                         finalDeleteFailure,
-                     )
--                    throw finalDeleteFailure
-+                    stateMutex.withLock { _state.value = _state.value.copy(forgetFailed = true) }
-+                    return@withContext
-                 }
-                 if (firstDeleteFailure != null) {
-                     logWarn("Initial local grant deletion failed but the post-close retry succeeded.")
+-        if (isLinux || OsUtil.isMac) {
++        if (isLinux || settings.credentialsPending) {
+             applicationScope.launch(Dispatchers.IO) {
+                 var retryDelayMs = 1_000L
+                 while (true) {
 ```
 
-**File**: `shared/src/commonMain/kotlin/com/metrolist/shared/deviceconnect/DeviceConnectPairing.kt` (modified, +12/-1)
+**File**: `desktopApp/src/jvmMain/kotlin/com/metrolist/desktop/backup/DesktopBackupRestoreManager.kt` (modified, +191/-11)
 ```diff
-@@ -227,6 +227,13 @@ internal class DevicePairStore(
-                     it.anonymous == identity.anonymous
-             } + saved,
-         )
-+        try {
-+            settings.checkSecretsSaved()
-+        } catch (error: IllegalStateException) {
-+            // The peer is told that pairing failed, so the grant must not be saved later.
-+            write(pairs)
-+            throw error
-+        }
-     }
+@@ -2,6 +2,7 @@ package com.metrolist.desktop.backup
  
-     fun forget(
-@@ -241,6 +248,7 @@ internal class DevicePairStore(
-                     it.anonymous == identity.anonymous
-             },
-         )
-+        settings.checkSecretsSaved()
-     }
- 
-     fun forgetIfSecret(
-@@ -260,7 +268,10 @@ internal class DevicePairStore(
-                 removed = removed || matches
-                 matches
-             }
--        if (removed) write(kept)
-+        if (removed) {
-+            write(kept)
-+            settings.checkSecretsSaved()
-+        }
-         return removed
-     }
- 
-```
-
-**File**: `shared/src/commonMain/kotlin/com/metrolist/shared/listentogether/ListenTogetherManager.kt` (modified, +24/-1)
-```diff
-@@ -353,6 +353,7 @@ class ListenTogetherManager(
- 
-     private var reconnectAttempts = 0
-     private var sessionReconnectRejected = false
-+    private var sessionClearedWhileLocked = false
-     private var pingSequence = 0L
-     private var lastPongSequence = 0L
-     private val outstandingPings = LinkedHashMap<Long, OutstandingPing>()
-@@ -434,6 +435,25 @@ class ListenTogetherManager(
-         }
-     }
- 
-+    /** Reloads the saved servers and room after credentials that were locked at construction became readable. */
-+    fun restoreAfterCredentialRecovery() {
-+        synchronized(participationLock) {
-+            _servers.value = buildServers()
-+            if (closed || hasActiveOrPendingRoom || hasPersistedSession) return
-+            _serverUrl.value =
-+                Settings.shared.listenTogetherServerUrl.takeIf(::isAllowedListenTogetherServerUrl) ?: DEFAULT_SERVER_URL
-+            if (!sessionPersistenceEnabled) return
-+            if (sessionClearedWhileLocked || !Settings.shared.listenTogetherEnabled) {
-+                // Clearing the session could not reach it while the credentials were locked.
-+                sessionClearedWhileLocked = false
-+                Settings.shared.listenTogetherDesktopSession = ""
-+                return
-+            }
-+            restoreSession()
-+        }
-+        if (hasPersistedSession) connect()
-+    }
-+
-     fun setEnabled(enabled: Boolean) {
-         Settings.shared.listenTogetherEnabled = enabled
-         if (!enabled) disconnectIntegration()
-@@ -2588,7 +2608,10 @@ class ListenTogetherManager(
-                 playback.setPlaybackSpeedFromRemote(Settings.shared.playbackSpeed.coerceIn(0.5f, 2f))
-             }
-         }
--        if (clearSession && sessionPersistenceEnabled) Settings.shared.listenTogetherDesktopSession = ""
-+        if (clearSession && sessionPersistenceEnabled) {
-+            if (Settings.shared.credentialsPending) sessionClearedWhileLocked = true
-+            Settings.shared.listenTogetherDesktopSession = ""
-+        }
-         if (clearSession) disconnectIfIdle()
-     }
- 
-```
-
-**File**: `shared/src/commonMain/kotlin/com/metrolist/shared/settings/PlatformSettings.kt` (modified, +6/-0)
-```diff
-@@ -34,6 +34,12 @@ internal interface DeferredSecretMigrationSettings {
-     val secretRecoveryPending: Boolean
- }
- 
-+/** Settings that accept a secret in memory when secure storage rejects it. */
-+internal interface DeferredSecretWriteSettings {
-+    /** Throws while a secret change is not saved, for callers that must not report success before it is durable. */
-+    fun checkSecretsSaved()
-+}
-+
- internal fun migrateLargeSetting(
-     settings: MultiplatformSettings,
-     key: String,
-```
-
-**File**: `shared/src/commonMain/kotlin/com/metrolist/shared/settings/Settings.kt` (modified, +4/-0)
-```diff
-@@ -1424,6 +1424,10 @@ class Settings(
-         credentialsPending = (settings as? DeferredSecretMigrationSettings)?.secretRecoveryPending == true
-     }
- 
-+    internal fun checkSecretsSaved() {
-+        (settings as? DeferredSecretWriteSettings)?.checkSecretsSaved()
-+    }
-+
-     internal fun finishPendingSecretMigrations() {
-         migrateInitialSettings()
-     }
-```
-
----
-
-### Incident Patch 2: `cd86f22e` (2026-12-22)
-**Commit Message**: fix(desktop): retry with XWayland without a blocking error dialog (#6678)
-
-Nucleus shows its own fatal error dialog before rethrowing, so the automatic XWayland retry waited until the user closed it.
-
-**File**: `desktopApp/src/jvmMain/kotlin/com/metrolist/desktop/Main.kt` (modified, +15/-5)
-```diff
-@@ -934,13 +934,18 @@ fun main() {
- 
- private val waylandFallbackAttempted = AtomicBoolean(false)
- 
--private fun retryWithXWayland(error: Throwable) {
--    synchronized(shutdownRecoveryLock) {
--        if (!OsUtil.isLinux || !WaylandScale.isNativeWaylandActive() || isShuttingDown.get()) return
--        val hasX11Display =
-+private fun canRetryWithXWayland(): Boolean =
-+    OsUtil.isLinux &&
-+        WaylandScale.isNativeWaylandActive() &&
-+        (
-             !System.getenv("DISPLAY").isNullOrBlank() ||
-                 System.getenv("XDG_RUNTIME_DIR")?.let { File(it, "x11-display").isFile } == true
--        if (!hasX11Display || !waylandFallbackAttempted.compareAndSet(false, true)) return
-+        )
-+
-+private fun retryWithXWayland(error: Throwable) {
-+    synchronized(shutdownRecoveryLock) {
-+        if (isShuttingDown.get() || !canRetryWithXWayland()) return
-+        if (!waylandFallbackAttempted.compareAndSet(false, true)) return
-         System.err.println("[Main] Wayland failed, retrying with XWayland: ${error.javaClass.simpleName}")
-         val recordedWaylandAttempt = System.getenv("METROLIST_WAYLAND_ATTEMPT_FILE")?.let { File(it).length() > 0 } == true
-         if (WaylandScale.hasLauncherSupervisor() && recordedWaylandAttempt) {
-@@ -1398,6 +1403,11 @@ private fun runDesktopApp(args: Array<String>) {
-     applicationScope.launch(Dispatchers.IO) { ThemeUtils.observeSystemTheme() }
-     startupJob = applicationScope.launch { initializeBackend() }
- 
-+    // Nucleus blocks on its own error dialog before rethrowing, which would hold up the automatic XWayland retry.
-+    if (canRetryWithXWayland()) {
-+        System.getProperties().putIfAbsent("nucleus.tao.fatalErrorDialog", "false")
-+    }
-+
-     desktopApplication {
-         if (!uiVisible) {
-             SideEffect { uiDisposed.complete(Unit) }
-```
-
-**File**: `docs/crash-recovery.md` (modified, +1/-1)
-```diff
-@@ -28,7 +28,7 @@ Background uncaught failures may be unable to open an activity immediately. The
- 
- The default handler covers uncaught thread, coroutine and AWT errors. It saves the report and offers Reload or Let it crash in Swing. Reload acknowledges and relaunches normally. Let it crash, closing or Escape keeps the report pending and launches a fresh recovery JVM with `--crash-report <id>`.
- 
--When native Wayland fails and an X11 display is available, the one-time XWayland retry saves the redacted Java crash report in history without making it pending. Existing pending reports remain pending. A failed report write prints the redacted stack before retrying. Packaged Linux restarts retain the wrapper path so extracted AppDirs keep native-failure supervision.
-+When native Wayland fails and an X11 display is available, the one-time XWayland retry saves the redacted Java crash report in history without making it pending. Existing pending reports remain pending. Metrolist sets `nucleus.tao.fatalErrorDialog=false` for these sessions, because Nucleus otherwise blocks on its own error dialog before the retry can start. Without an X11 display the dialog stays enabled. A failed report write prints the redacted stack before retrying. Packaged Linux restarts retain the wrapper path so extracted AppDirs keep native-failure supervision.
- 
- Headless operation or prompt failure takes the recovery path. The damaged process halts without Compose/database cleanup. The recovery window does not initialize Room, Koin or settings. It initializes Compose only if Print Screen opens the shared screenshot alert. Restart strips recovery arguments and preserves the launcher path/JVM options needed for the installation.
- 
-```
-
----
-
-### Incident Patch 3: `89278425` (2026-12-22)
-**Commit Message**: fix(discord): update Rich Presence definitions and protect OAuth credentials (#6684)
-
-* fix(discord): update Rich Presence definitions and protect OAuth credentials
-
-* fix(discord): respect retry limits and share link filters with the preview
-
-* fix(discord): retry denied artwork after credentials change
-
-* fix(discord): stop retrying rejected payloads and back off across short sessions
-
-* fix(discord): honor gateway rejections and back off artwork requests
-
-* fix(discord): avoid login prompts while token refresh retries
-
-* fix(discord): retry malformed refresh responses and allow corrected activities
-
-* fix(discord): clear payload rejections when changing accounts
-
-* fix(discord): compare rejected activities before adding pause text
-
-* fix(discord): isolate refresh retries and track presence sent on each socket
-
-* fix(discord): preserve rotated credentials and recover corrected presence
-
-* fix(discord): isolate token rotation and guard the first presence after recovery
-
-**File**: `docs/dependencies.md` (modified, +8/-0)
-```diff
-@@ -41,3 +41,11 @@ The current ktlint engine embeds a Kotlin compiler that uses `sun.misc.Unsafe`.
- ## Cast TLS
- 
- The current Cast sender accepts self-signed TLS certificates on the selected LAN connection without authenticating the receiver. Android lint reports two `TrustAllX509TrustManager` warnings for this shared code. These warnings remain visible. Receiver authentication needs a separate Cast protocol change and receiver testing.
-+
-+## Discord Rich Presence
-+
-+Metrolist implements OAuth2 with PKCE and Gateway v10 in shared Kotlin. The [Social SDK 1.11.25943 release notes](https://discord.com/developers/docs/social-sdk/release_notes.html) and [activity definitions](https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Activity.html) describe the reference client. Metrolist ships no native Discord library. Check the [Gateway activity fields](https://docs.discord.com/developers/events/gateway-events#activity-object) when updating the Kotlin payload.
-+
-+Discord documents `openid` and `sdk.social_layer_presence` as [Social SDK scopes](https://docs.discord.com/developers/discord-social-sdk/core-concepts/oauth2-scopes). Its public documentation does not confirm that a custom client can use the resulting bearer token directly on the Gateway or the `external-assets` endpoint. Account enforcement risk remains unresolved.
-+
-+Metrolist links song details to YouTube Music and uses the stream URL field only for streaming. Buttons accept HTTP and HTTPS links without credentials. Artwork registration accepts HTTPS links on the same image hosts as Listen Together.
-```
-
-**File**: `shared/src/androidMain/kotlin/com/metrolist/shared/discord/DiscordSuperProperties.android.kt` (modified, +0/-10)
-```diff
-@@ -1,13 +1,3 @@
- package com.metrolist.shared.discord
- 
--import android.os.Build
--import java.util.Locale
--
--actual fun getSystemLocale(): String = Locale.getDefault().toString()
--
- actual val platformOs: String = "Android"
--actual val platformBrowser: String = "Discord Android"
--actual val platformDevice: String = "Android"
--actual val platformOsVersion: String = Build.VERSION.RELEASE
--actual val platformOsSdkVersion: String = Build.VERSION.SDK_INT.toString()
--actual val platformUserAgent: String = "Discord-Android/314013;RNA"
-```
-
-**File**: `shared/src/androidMain/kotlin/com/metrolist/shared/discord/DiscordTokenStore.android.kt` (modified, +0/-13)
-```diff
-@@ -10,7 +10,6 @@ import com.metrolist.shared.utils.Logger
- import com.metrolist.shared.youtube.playback.AndroidContextProvider
- import java.nio.charset.StandardCharsets
- import java.security.KeyStore
--import java.util.UUID
- import javax.crypto.AEADBadTagException
- import javax.crypto.Cipher
- import javax.crypto.KeyGenerator
-@@ -88,18 +87,6 @@ actual object DiscordTokenStore {
- 
-     actual fun getExpiresAt(): Long = Settings.shared.discordExpiresAt
- 
--    actual fun getDeviceVendorId(): String? =
--        synchronized(this) {
--            Settings.shared.discordDeviceVendorId.ifEmpty {
--                UUID.randomUUID().toString().also { Settings.shared.discordDeviceVendorId = it }
--            }
--        }
--
--    actual fun getClientUuid(): String? =
--        synchronized(this) {
--            Settings.shared.discordClientUuid.ifEmpty { UUID.randomUUID().toString().also { Settings.shared.discordClientUuid = it } }
--        }
--
-     actual fun clear() {
-         check(legacyPreferences(AndroidContextProvider.applicationContext).edit().clear().commit()) {
-             "Could not remove legacy Discord credentials"
-```
-
-**File**: `shared/src/commonMain/composeResources/values/strings.xml` (modified, +1/-0)
-```diff
-@@ -5589,6 +5589,7 @@
-     <string name="youtube_request_failed">Could not load content from YouTube Music. Try again.</string>
-     <string name="youtube_request_failed_http">YouTube Music could not complete the request (HTTP %1$d). Try again later.</string>
-     <string name="search_load_more_failed">Could not load more results.</string>
-+    <string name="discord_error_activity_rejected">Discord could not read this activity. Change your Rich Presence settings, then refresh.</string>
-     <string name="discord_error_gateway_configuration">Discord rejected the connection configuration. Update Metrolist before trying again.</string>
-     <string name="discord_preview_buttons_adjusted">Discord shortens long button labels and omits buttons whose links are too long. This preview shows the buttons that will be sent.</string>
-     <string name="discord_presence_status_warning">When enabled, rich presence sends Online status to Discord. It may override Invisible or Do Not Disturb, including when playback stops.</string>
-```
-
-**File**: `shared/src/commonMain/kotlin/com/metrolist/shared/discord/DiscordActivity.kt` (modified, +1/-0)
-```diff
-@@ -18,6 +18,7 @@ data class DiscordActivity(
-     val button1Url: String?,
-     val button2Label: String?,
-     val button2Url: String?,
-+    val songUrl: String? = null,
- ) {
-     companion object {
-         const val TYPE_LISTENING = 2
-```
-
-**File**: `shared/src/commonMain/kotlin/com/metrolist/shared/discord/DiscordActivityBuilder.kt` (modified, +30/-11)
-```diff
-@@ -1,7 +1,22 @@
- package com.metrolist.shared.discord
- 
-+import com.metrolist.shared.backup.isYouTubeVideoId
+ import androidx.room3.Room
+ import com.metrolist.desktop.history.HistoryRepository
++import com.metrolist.desktop.utils.AppLogger
+ import com.metrolist.desktop.utils.desktopRestartCommand
+ import com.metrolist.desktop.utils.prepareDesktopRelaunch
+ import com.metrolist.desktop.utils.windowsDelayedRestartCommand
+@@ -31,11 +32,18 @@ import com.metrolist.shared.db.MusicDatabase
+ import com.metrolist.shared.db.getDatabaseBuilder
+ import com.metrolist.shared.generated.resources.Res
+ import com.metrolist.shared.generated.resources.backup_create_failed
++import com.metrolist.shared.generated.resources.restore_credentials_recovering
  import com.metrolist.shared.model.SongItem
- 
-+internal class DiscordTemplateIds(
-+    song: SongItem?,
-+) {
-+    private val remote = song?.takeUnless { it.isLocal || it.id.startsWith("local_") }
-+    val songId = remote?.id?.takeIf(::isYouTubeVideoId).orEmpty()
-+    val artistId =
-+        remote
-+            ?.artists
-+            ?.firstOrNull()
-+            ?.id
-+            .orEmpty()
-+    val albumId = remote?.album?.id.orEmpty()
-+}
+ import com.metrolist.shared.settings.ArtistNameAliases
+ import com.metrolist.shared.settings.PortableSettings
+ import com.metrolist.shared.settings.Settings
++import com.metrolist.shared.settings.recoverDesktopCredentials
++import com.metrolist.shared.settings.refreshRecoveredDesktopCredentials
++import com.metrolist.shared.settings.restoreDesktopCredentials
++import com.metrolist.shared.settings.withoutDesktopSecrets
+ import com.metrolist.shared.state.restoreDatabaseLikes
++import com.metrolist.shared.utils.OsUtil
++import com.metrolist.shared.utils.PortableMode
+ import com.metrolist.shared.utils.XdgUtils
+ import kotlinx.coroutines.flow.first
+ import kotlinx.coroutines.runBlocking
+@@ -49,7 +57,10 @@ import java.io.FileOutputStream
+ import java.nio.file.AtomicMoveNotSupportedException
+ import java.nio.file.FileAlreadyExistsException
+ import java.nio.file.Files
++import java.nio.file.LinkOption.NOFOLLOW_LINKS
++import java.nio.file.Path
+ import java.nio.file.StandardCopyOption
++import java.nio.file.attribute.BasicFileAttributes
+ import java.nio.file.attribute.PosixFilePermission
+ import java.sql.Connection
+ import java.sql.DriverManager
+@@ -67,7 +78,20 @@ object DesktopBackupRestoreManager {
+     internal var restoreDirOverride: File? = null
+     internal val backupLock = ReentrantLock()
+     private val databaseFile get() = databaseFileOverride ?: File(XdgUtils.getXdgDataHome(), "metrolist/metrolist.db")
+-    private val restoreDir get() = restoreDirOverride ?: File(XdgUtils.getXdgStateHome(), "metrolist/pending-restore")
 +
- object DiscordActivityBuilder {
-     fun build(
-         song: SongItem,
-@@ -34,8 +49,11 @@ object DiscordActivityBuilder {
-         val renderedBtn2Label: String?
-         val renderedBtn2Url: String?
++    // Both imported settings and the rollback snapshot can contain credentials.
++    private val restoreDir get() = restoreDirOverride ?: restoreDirectory(XdgUtils.getSystemXdgStateHome(), PortableMode.id)
++
++    internal fun restoreDirectory(
++        systemStateHome: File,
++        portableId: String?,
++    ): File {
++        val state = File(systemStateHome, "metrolist")
++        val profile = if (portableId == null) state else File(state, "portable-$portableId")
++        return File(profile, "pending-restore")
++    }
++
++    private val credentialRollback get() = File(restoreDir, "credential-rollback.json")
  
--        val artistId = song.artists.firstOrNull()?.id ?: ""
--        val albumId = song.album?.id ?: ""
-+        val ids = DiscordTemplateIds(song)
-+        val songId = ids.songId
-+        val songUrl = songId.takeIf { it.isNotEmpty() }?.let { "${DiscordDefaults.YOUTUBE_WATCH_URL}$it" }
-+        val artistId = ids.artistId
-+        val albumId = ids.albumId
+     fun backup(destination: File): Result<Unit> =
+         backupLock.withLock {
+@@ -129,6 +153,7 @@ object DesktopBackupRestoreManager {
+         arm: Boolean,
+     ): Result<Unit> =
+         runCatching {
++            check(Files.notExists(credentialRollback.toPath())) { runBlocking { getString(Res.string.restore_credentials_recovering) } }
+             val manifest = preflightManifest(source)
+             restoreDir.parentFile?.let { check(it.mkdirs() || it.isDirectory) { "Could not create restore directory" } }
+             restoreDir.deleteRecursively()
+@@ -207,32 +232,153 @@ object DesktopBackupRestoreManager {
+                 prepareStagedDatabase(staged, manifest)
+             }
+             if (arm) markRestoreReady()
+-        }.onFailure { restoreDir.deleteRecursively() }
++        }.onFailure {
++            if (Files.notExists(credentialRollback.toPath())) restoreDir.deleteRecursively()
++        }
  
-         if (advancedMode) {
-             state =
-@@ -44,7 +62,7 @@ object DiscordActivityBuilder {
-                     songTitle,
-                     artistName,
-                     albumName,
--                    song.id,
-+                    songId,
-                     artistId,
-                     albumId,
-                     unknownAlbum,
-@@ -55,7 +73,7 @@ object DiscordActivityBuilder {
-                     songTitle,
-                     artistName,
-                     albumName,
--                    song.id,
-+                    songId,
-                     artistId,
-                     albumId,
-                     unknownAlbum,
-@@ -67,7 +85,7 @@ object DiscordActivityBuilder {
-                         songTitle,
-                         artistName,
-                         albumName,
--                        song.id,
-+                        songId,
-                         artistId,
-                         albumId,
-                         unknownAlbum,
-@@ -82,7 +100,7 @@ object DiscordActivityBuilder {
-                         songTitle,
-                         artistName,
-                         albumName,
--                        song.id,
-+                        songId,
-                         artistId,
-                         albumId,
-                         unknownAlbum,
-@@ -97,7 +115,7 @@ object DiscordActivityBuilder {
-                         songTitle,
-                         artistName,
-                         albumName,
--                        song.id,
-+                        songId,
-                         artistId,
-                         albumId,
-                         unknownAlbum,
-@@ -112,7 +130,7 @@ object DiscordActivityBuilder {
-                         songTitle,
-                         artistName,
-                         albumName,
--                        song.id,
-+                        songId,
-                         artistId,
-                         albumId,
-                         unknownAlbum,
-@@ -124,7 +142,7 @@ object DiscordActivityBuilder {
-             state = artistName
-             details = songTitle
-             renderedBtn1Label = basicBtn1Label
--            renderedBtn1Url = "${DiscordDefaults.YOUTUBE_WATCH_URL}${song.id}"
-+            renderedBtn1Url = songUrl
-             renderedBtn2Label = basicBtn2Label
-             renderedBtn2Url = DiscordDefaults.BUTTON2_URL
-         }
-@@ -136,7 +154,7 @@ object DiscordActivityBuilder {
-                     songTitle,
-                     artistName,
-                     albumName,
--                    song.id,
-+                    songId,
-                     artistId,
-                     albumId,
-                     unknownAlbum,
-@@ -160,7 +178,7 @@ object DiscordActivityBuilder {
-                         songTitle,
-                         artistName,
-                         albumName,
--                        song.id,
-+                        songId,
-                         artistId,
-                         albumId,
-                         unknownAlbum,
-@@ -174,6 +192,7 @@ object DiscordActivityBuilder {
-             button1Url = renderedBtn1Url,
-             button2Label = renderedBtn2Label,
-             button2Url = renderedBtn2Url,
-+            songUrl = songUrl,
-         )
+     fun applyPendingRestore(settings: Settings): Boolean =
+-        applyPendingRestore(settings) { verifyRestoredDatabaseOpens(getDatabaseBuilder(databaseFile)) }
++        applyPendingRestore(settings, portableRoot = PortableMode.directory) {
++            verifyRestoredDatabaseOpens(getDatabaseBuilder(databaseFile))
++        }
++
++    private fun legacyPortableRestore(root: File): Path? {
++        val legacy = root.toPath().resolve("state/metrolist/pending-restore")
++        // Never follow a link or junction from portable media into another directory.
++        for (path in listOf(root.toPath(), legacy.parent.parent, legacy.parent, legacy)) {
++            if (Files.notExists(path, NOFOLLOW_LINKS)) return null
++            val attributes = Files.readAttributes(path, BasicFileAttributes::class.java, NOFOLLOW_LINKS)
++            if (!attributes.isDirectory || attributes.isOther) return null
++        }
++        return legacy
++    }
++
++    private fun discardLegacyPortableRestore(
++        legacy: Path,
++        keepMarkers: Boolean,
++    ) {
++        val stagedFiles =
++            setOf(
++                BACKUP_SETTINGS_ENTRY,
++                LEGACY_SETTINGS_ENTRY
+```
+
+**File**: `desktopApp/src/jvmMain/kotlin/com/metrolist/desktop/ui/layouts/AccountMenu.kt` (modified, +2/-0)
+```diff
+@@ -49,6 +49,7 @@ import com.metrolist.shared.generated.resources.account_retry_cleanup
+ import com.metrolist.shared.generated.resources.account_unlock_keyring
+ import com.metrolist.shared.generated.resources.account_update_available
+ import com.metrolist.shared.generated.resources.account_webview_remove_failed
++import com.metrolist.shared.generated.resources.account_windows_restore_pending
+ import com.metrolist.shared.settings.Settings
+ import com.metrolist.shared.settings.desktopKeyringPromptClosed
+ import com.metrolist.shared.settings.requestDesktopKeyringPrompt
+@@ -127,6 +128,7 @@ fun AccountMenu(onDismiss: () -> Unit) {
+                         stringResource(
+                             when {
+                                 !credentialsPending -> Res.string.account_keyring_save_required
++                                OsUtil.isWindows -> Res.string.account_windows_restore_pending
+                                 OsUtil.isLinux -> Res.string.account_linux_keyring_required
+                                 else -> Res.string.account_keyring_required
+                             },
+```
+
+**File**: `desktopApp/src/jvmTest/kotlin/com/metrolist/desktop/backup/DesktopBackupRestoreManagerTest.kt` (modified, +223/-0)
+```diff
+@@ -9,6 +9,7 @@ import com.metrolist.shared.backup.BACKUP_SETTINGS_ENTRY
+ import com.metrolist.shared.backup.BackupArchiveLimits
+ import com.metrolist.shared.backup.BackupManifest
+ import com.metrolist.shared.backup.BackupPlatform
++import com.metrolist.shared.backup.LEGACY_SETTINGS_ENTRY
+ import com.metrolist.shared.db.StoredHistoryPlay
+ import com.metrolist.shared.db.entities.Event
+ import com.metrolist.shared.db.entities.SongEntity
+@@ -143,6 +144,177 @@ class DesktopBackupRestoreManagerTest {
+         assertContentEquals(damaged, preserved.readBytes())
      }
- }
-```
-
-**File**: `shared/src/commonMain/kotlin/com/metrolist/shared/discord/DiscordAuth.kt` (modified, +93/-24)
-```diff
-@@ -1,9 +1,16 @@
- package com.metrolist.shared.discord
  
- import com.metrolist.shared.deviceconnect.DeviceCrypto
-+import com.metrolist.shared.discord.DiscordDefaults.DISCORD_APP_ID
-+import com.metrolist.shared.discord.DiscordDefaults.DISCORD_OAUTH_AUTHORIZE
-+import com.metrolist.shared.discord.DiscordDefaults.DISCORD_OAUTH_TOKEN
-+import com.metrolist.shared.discord.DiscordDefaults.DISCORD_REDIRECT_URI
-+import com.metrolist.shared.discord.DiscordDefaults.DISCORD_SCOPES
- import com.metrolist.shared.utils.Logger
- import io.ktor.client.HttpClient
-+import io.ktor.client.plugins.expectSuccess
- import io.ktor.client.request.forms.submitForm
-+import io.ktor.client.request.header
- import io.ktor.client.statement.HttpResponse
- import io.ktor.client.statement.bodyAsText
- import io.ktor.http.HttpStatusCode
-@@ -12,10 +19,13 @@ import io.ktor.http.parameters
- import kotlinx.coroutines.CancellationException
- import kotlinx.serialization.Serializable
- import kotlinx.serialization.json.Json
-+import kotlinx.serialization.json.JsonPrimitive
-+import kotlinx.serialization.json.doubleOrNull
- import kotlinx.serialization.json.jsonObject
- import kotlinx.serialization.json.jsonPrimitive
--import kotlinx.serialization.json.long
-+import kotlinx.serialization.json.longOrNull
- import kotlin.io.encoding.Base64
-+import kotlin.math.ceil
- 
- @Serializable
- data class DiscordAuthResult(
-@@ -40,11 +50,21 @@ data class DiscordAuthSession(
- 
- sealed class DiscordAuthException(
-     message: String,
--    cause: Throwable? = null,
--) : Exception(message, cause) {
-+    val retryable: Boolean = false,
-+    val retryAfterMs: Long = 0L,
-+) : Exception(message) {
-     class NetworkFailure(
--        cause: Throwable,
--    ) : DiscordAuthException("Network failure: ${cause.message}", cause)
-+        status: Int? = null,
-+        retryAfterMs: Long = 0L,
-+    ) : DiscordAuthException(
-+            if (status == null) "Token exchange failed" else "Token exchange failed: HTTP $status",
-+            retryable = status == null || status == 408 || status == 429 || status >= 500,
-+            retryAfterMs = retryAfterMs,
-+        )
++    @Test
++    fun portableRestoreKeepsStagedLoginsInSeparateUserAndCopyDirectories() {
++        val profile = File(root, "profile")
++        val otherProfile = File(root, "other-profile")
++        val manager = DesktopBackupRestoreManager
++        val copy = manager.restoreDirectory(profile, "first")
++        val archive = File(root, "settings.zip")
++        val settings = Settings.shared
++        settings.innerTubeCookie = "staged"
++        ZipOutputStream(archive.outputStream()).use { zip ->
++            zip.putNextEntry(ZipEntry(BACKUP_SETTINGS_ENTRY))
++            zip.write(Json.encodeToString(settings.exportBackupSettings()).encodeToByteArray())
++            zip.closeEntry()
++        }
++        settings.innerTubeCookie = "current"
++        manager.restoreDirOverride = copy
++        manager.stageRestore(archive).getOrThrow()
++        assertTrue(File(copy, BACKUP_SETTINGS_ENTRY).canonicalFile.toPath().startsWith(profile.canonicalFile.toPath()))
++        for (other in listOf(
++            manager.restoreDirectory(profile, null),
++            manager.restoreDirectory(profile, "second"),
++            manager.restoreDirectory(otherProfile, "first"),
++        )) {
++            manager.restoreDirOverride = other
++            assertFalse(manager.applyPendingRestore(settings) { error("no database") })
++            assertEquals("current", settings.innerTubeCookie)
++        }
++        manager.restoreDirOverride = copy
++        assertTrue(manager.applyPendingRestore(settings) { error("no database") })
++        assertEquals("staged", settings.innerTubeCookie)
++    }
 +
-+    class InvalidResponse(
-+        retryable: Boolean = true,
-+    ) : DiscordAuthException("Invalid OAuth token response", retryable)
- 
-     class InvalidGrant(
-         message: String = "Invalid or expired grant",
-@@ -65,7 +85,7 @@ class DiscordAuth(
-         val authorizeUrl =
-             URLBuilder(DISCORD_OAUTH_AUTHORIZE)
-                 .apply {
--                    parameters.append("client_id", DISCORD_APP_ID.toString())
-+                    parameters.append("client_id", DISCORD_APP_ID)
-                     parameters.append("response_type", "code")
-                     parameters.append("redirect_uri", redirectUri)
-                     parameters.append("scope", DISCORD_SCOPES)
-@@ -90,7 +110,7 @@ class DiscordAuth(
-         state: String,
-         expectedState: String,
-     ): DiscordAuthResult {
--        if (state != expectedState) {
-+        if (state.isBlank() || state != expectedState) {
-             Logger.w(TAG, "exchangeCode: state mismatch")
-             throw DiscordAuthException.StateMismatch()
-         }
-@@ -122,21 +142,22 @@ class DiscordAuth(
-                     url = DISCORD_OAUTH_TOKEN,
-                     formParameters =
-                         parameters {
--                            append("client_id", DISCORD_APP_ID.toString())
-+                            append("client_id", DISCORD_APP_ID)
-                             append("grant_type", grantType)
-                             extraParams.forEach { (name, value) -> append(name, value) }
-                         },
--                )
-+                ) {
-+                    expectSuccess = false
-+                    header("User-Agent", DiscordDefaults.userAgent)
-+                }
- 
-             val body = response.bodyAsText()
-             if (response.status.value in 200..299) {
--                val json = Json.parseToJsonElement(body).jsonObject
--                return DiscordAuthResult(
--                    accessToken = json["access_token"]?.jsonPrimitive?.content ?: "",
--                    refreshToken = json["refresh_token"]?.jsonPrimitive?.content ?: "",
--                    expiresInSec = json["expires_in"]?.jsonPrimitive?.long ?: 0L,
--                    scope = json["scope"]?.jsonPrimitive?.content ?: DISCORD_SCOPES,
--                )
-+                return parseDiscordTokenResponse(body, extraParams["refresh_token"])
++    @Test
++    fun portableUpgradeDiscardsExtractedCredentialsWithoutImportingThemOrFollowingLinks() {
++        val portable = File(root, ".metrolist")
++        val legacy = File(portable, "state/metrolist/pending-restore").apply { mkdirs() }
++        val backups = File(root, "backups").apply { mkdirs() }
++        val archive = File(backups, "backup.zip").apply { writeText("original backup") }
++        val otherSettings = File(backups, BACKUP_SETTINGS_ENTRY).apply { writeText("unrelated") }
++        val settings = Settings.shared
++        settings.innerTubeCookie = "old"
++        File(legacy, BACKUP_SETTINGS_ENTRY).writeText(Json.encodeToString(settings.exportBackupSettings()))
++        File(legacy, LEGACY_SETTINGS_ENTRY).writeText("legacy")
++        File(legacy, "previous-settings.json").writeText("previous")
++        File(legacy, ".previous-settings.123.tmp").writeText("partial")
++        File(legacy, "ready").writeText("1")
++        settings.innerTubeCookie = "current"
++
++        fun start() {
++            assertFalse(DesktopBackupRestoreManager.applyPendingRestore(settings, portableRoot = portable) { error("untrusted backup") })
++            assertEquals("current", settings.innerTubeCookie)
++            assertEquals("original backup", archive.readText())
++            assertEquals("unrelated", otherSettings.readText())
++        }
++        start()
++        assertFalse(legacy.exists())
++        if (Files.getFileStore(root.toPath()).supportsFileAttributeView("posix")) {
++            Files.createSymbolicLink(legacy.toPath(), backups.toPath())
++            try {
++                start()
++            } finally {
++                Files.deleteIfExists(legacy.toPath())
 +            }
++        }
++    }
 +
-+            if (response.status == HttpStatusCode.TooManyRequests) {
-+                throw DiscordAuthException.NetworkFailure(response.status.value, discordRetryAfterMs(response.headers["Retry-After"], body))
-             }
- 
-             val errorCode =
-@@ -151,23 +172,19 @@ class DiscordAuth(
-                 Logger.w(TAG, "token exchange: invalid_grant on $grantType")
-                 throw DiscordAuthException.InvalidGrant()
-             }
--            throw DiscordAuthException.NetworkF
++    @Test
++    fun portableUpgradeRollsBackAnUnverifiedReplacementBeforeDiscardingLegacySettings() {
++        val portable = File(root, ".metrolist")
++        val legacy = File(portable, "state/metrolist/pending-restore").apply { mkdirs() }
++        File(legacy, "ready").writeText("1")
++        File(legacy, "database-preserved").writeText("1")
++        File(legacy, "previous-settings.json").writeText("another profile")
++        database.parentFile.mkdirs()
++        database.writeText("unverified replacement")
++        File(database.path + "-shm").writeText("replacement shm")
++        val original = File(database.path + ".restore-backup").apply { writeText("original database") }
++        val wal = File(database.path + ".restore-backup-wal").apply { writeText("original wal") }
++        val settings = Settings.shared
++        settings.innerTubeCookie = "current"
++
++        val blocked = File(database.path + "-wal").apply { mkdir() }
++        val lock = File(blocked, "locked").apply { writeText("busy") }
++        assertFailsWith<IOException> {
++            DesktopBackupRestoreManager.applyPendingRest
 ```
 
-**File**: `shared/src/commonMain/kotlin/com/metrolist/shared/discord/DiscordDefaults.kt` (modified, +11/-2)
+**File**: `docs/desktop.md` (modified, +10/-2)
 ```diff
-@@ -1,5 +1,9 @@
- package com.metrolist.shared.discord
+@@ -251,11 +251,19 @@ Startup must not wait for the XDG desktop portal, because a stuck portal service
  
-+import com.metrolist.shared.BuildConfig
+ At startup, `PortableMode` looks for `portable.txt` next to the launcher: the AppImage file, `Metrolist.app` bundle or executable. When it exists, `XdgUtils` maps the data, cache, state and config homes to `data`, `cache`, `state` and `config` under a `.metrolist` directory beside that file. The animated artwork cache and the JavaCPP cache follow the same root on every OS. WebView profiles stay in the user profile because the login WebView keeps Google cookies there. The directory must be writable. Download, custom download directory, song cache and custom cover paths saved under another location or copy of `.metrolist`, such as another drive letter, are remapped to the current one when read. The Discord callback desktop entry, URI handler registration, Windows app identity, the JVM CDS cache and OS credential protection stay with the system and user account. Portable copies keep their secrets file in the user's `$XDG_STATE_HOME/metrolist`, defaulting to `~/.local/state/metrolist`, as `secrets-portable-<digest>.properties`, where the digest is the SHA-256 of the `.metrolist` path. The Linux journal and the fallback stores used while a keyring is unavailable hold plaintext, and portable media may not enforce owner-only access. On Linux the keyring entry uses the same digest. Moving the directory requires signing in again. On every OS, credentials do not carry over to another computer or user account.
+ 
++Portable copies stage restores under the same user state directory in `metrolist/portable-<digest>/pending-restore`. Imported settings and rollback snapshots can contain credentials. They stay with the user and copy that started the restore. The live database and its recovery marker stay together on the portable drive. If another profile opens the drive during an interrupted restore, it can recover the original database and sidecars. The initiating profile finishes its own settings rollback when it next opens the drive.
 +
-+expect val platformOs: String
++If an older version stopped after replacing the database, Metrolist recovers the original database and its sidecars. It deletes the old staged credentials without importing them, even if database recovery needs another attempt. If a file is locked, Metrolist retries on the next launch. Select the original backup again to restart an unfinished restore.
 +
- fun resolveDiscordButtonLabel(
-     configured: String,
-     default: String,
-@@ -13,14 +17,19 @@ object DiscordDefaults {
-     const val BUTTON1_URL_TEMPLATE = "{song.url}"
- 
-     const val BUTTON2_LABEL = "Visit Metrolist"
--    const val BUTTON2_URL = "https://github.com/MetrolistGroup/Metrolist"
-+    private const val PROJECT_URL = "https://github.com/MetrolistGroup/Metrolist"
-+    const val BUTTON2_URL = PROJECT_URL
- 
-     const val STATE_TEMPLATE = "{artist.name}"
-     const val DETAILS_TEMPLATE = "{song.name}"
-     const val ALBUM_TEMPLATE = "{album.name}"
- 
-+    internal const val DISCORD_APP_ID = "1447278780795064401"
-+    internal const val API = "https://discord.com/api/v10"
-+    internal val userAgent = "DiscordBot ($PROJECT_URL, ${BuildConfig.APP_VERSION})"
++Metrolist skips cleanup if `.metrolist` or any directory in `.metrolist/state/metrolist/pending-restore` is a symbolic link or junction. Check the original staging location for extracted settings and rollback snapshots that may still contain credentials.
 +
-     const val DISCORD_OAUTH_AUTHORIZE = "https://discord.com/oauth2/authorize"
--    const val DISCORD_OAUTH_TOKEN = "https://discord.com/api/v10/oauth2/token"
-+    const val DISCORD_OAUTH_TOKEN = "$API/oauth2/token"
-     const val DISCORD_REDIRECT_URI = "metrolist-auth://discord/callback"
+ ## Credentials and settings files
  
-     const val DISCORD_SCOPES = "openid sdk.social_layer_presence"
+ `shared/src/desktopMain/kotlin/com/metrolist/shared/settings/PlatformSettings.desktop.kt` owns settings persistence. Public preferences use `$XDG_CONFIG_HOME/metrolist/settings.properties`, defaulting to `~/.config/metrolist/settings.properties`. A complete pending snapshot takes precedence after failed replacement. See [corrupt-file recovery](crash-recovery.md#settings-recovery).
+ 
+-Windows protects credentials with DPAPI. A failed read is retried for 300 ms. If the file still cannot be opened, Metrolist leaves it untouched, blocks writes to it and starts signed out until the next launch. macOS uses AES-GCM with a Keychain key. An unavailable Keychain is retried; never replace an existing encrypted file with plaintext. Authentication failure preserves a unique encrypted backup. Only the original key can decrypt it.
++Windows protects credentials with DPAPI. Metrolist retries file access for 300 ms. If the file is locked or DPAPI cannot decrypt it, Metrolist keeps the file in place and retries in the background. The account and playback resume when the credentials become available. A new YouTube sign-in checks the old file again. If Windows can read the file but still cannot decrypt it, Metrolist saves an encrypted backup before replacing it. Background updates cannot replace an unreadable file.
++
++macOS uses AES-GCM with a Keychain key. An unavailable Keychain is retried; never replace an existing encrypted file with plaintext. Authentication failure preserves a unique encrypted backup. Only the original key can decrypt it.
+ 
+ Linux uses the credential backend selected by libsecret. Inside Flatpak, the Secret portal can select an encrypted app keyring file. Reads, writes and verification use that backend without querying the host Secret Service. When libsecret selects Secret Service, duplicate selection and collection locking checks still apply. Missing tools, locked collections, timeouts and failed reads leave recovery pending. They do not imply sign-out. The account menu explains that a running, unlocked keyring and the package providing `secret-tool` are needed instead of showing an indefinite loading indicator. Recovery retries automatically without restart.
+ 
+@@ -340,6 +348,6 @@ A useful report also includes the app version, the song's YouTub
+```
+
+**File**: `docs/innertube.md` (modified, +1/-1)
+```diff
+@@ -97,7 +97,7 @@ Mobile API library shelves show saved music albums while podcast shelves remain
+ 
+ Home cache identity respects account, locale and browse policy. Visitor publication must pass InnerTubeX's session compatibility check before accepting an in-flight response.
+ 
+-Authenticated Home, playlist, shelf and podcast requests reject signed-out responses before publishing or caching their content. YouTube Music can report this through `responseContext.serviceTrackingParams`, with `GFEEDBACK`'s `logged_in` set to `0`, without the older `mainAppWebResponseContext.loggedOut` field. A rejected response rechecks the account menu. Every signed-in request that gets a 401 uses the same verification policy, including the account list, votes and playlist edits. The account menu has to refuse the session twice, one second apart, before the user is signed out. A working account or an unavailable account check retains the session. So does Google's HTML 403 page, which blocks a network address, not an account. The stored credentials stay in place until the user signs in again or signs out. Intentionally anonymous browsing still accepts signed-out feeds.
++Authenticated Home, playlist, shelf and podcast requests reject signed-out responses before publishing or caching their content. YouTube Music can report this through `responseContext.serviceTrackingParams`, with `GFEEDBACK`'s `logged_in` set to `0`, without the older `mainAppWebResponseContext.loggedOut` field. A rejected response rechecks the account menu. Every signed-in request that gets a 401 uses the same verification policy, including the account list, votes and playlist edits. The account menu must return a 401 or an explicit signed-out response twice, one second apart, before Metrolist ends the active session. An unavailable account check or a 403 keeps the session. YouTube can deny a request while the account is still signed in. The stored credentials stay in place until the user signs in again or signs out. Intentionally anonymous browsing still accepts signed-out feeds.
+ 
+ Home diagnostics record HTTP status, whether login was requested, credential and visitor presence, region override and shelf counts. They omit credentials and content. A generic feed alone does not establish that YouTube treated a request as signed out.
+ 
+```
+
+**File**: `shared/src/commonMain/composeResources/values/strings.xml` (modified, +2/-0)
+```diff
+@@ -767,6 +767,7 @@
+     <string name="backup_create_failed">Couldn\u0027t create backup</string>
+     <!-- Translators: Error message about restore in the Backup & Restore. -->
+     <string name="restore_failed">Failed to restore backup</string>
++    <string name="restore_credentials_recovering">Wait for Metrolist to recover your saved logins before restoring another backup.</string>
+ 
+     <!-- Translators: Imperative action label for dismiss in the playlist import and integration settings. -->
+     <string name="dismiss">Dismiss</string>
+@@ -4000,6 +4001,7 @@
+     <string name="account_logout_message">You will be signed out of your YouTube Music account on this device. Downloaded and local content will remain available.</string>
+     <!-- Translators: Imperative action label for sign in in the account menu. -->
+     <string name="account_sign_in">Sign in</string>
++    <string name="account_windows_restore_pending">Metrolist is retrying your saved logins. If Windows still cannot decrypt them when you sign in again, Metrolist will back them up and start a new file.</string>
+     <string name="account_keyring_required">Unlock your system keyring to restore your account.</string>
+     <string name="account_linux_keyring_required">To restore your account, install secret-tool (libsecret) and unlock your keyring.</string>
+     <!-- Translators: Account menu message after the user closed the prompt to unlock or create the system keyring. -->
+```
+
+**File**: `shared/src/commonMain/kotlin/com/metrolist/shared/api/YouTubeRepository.kt` (modified, +3/-8)
+```diff
+@@ -118,9 +118,6 @@ import io.ktor.client.plugins.ResponseException
+ import io.ktor.client.request.get
+ import io.ktor.client.statement.HttpResponse
+ import io.ktor.client.statement.bodyAsChannel
+-import io.ktor.http.ContentType
+-import io.ktor.http.HttpStatusCode
+-import io.ktor.http.contentType
+ import io.ktor.http.isSuccess
+ import io.ktor.utils.io.ByteReadChannel
+ import io.ktor.utils.io.cancel
+@@ -418,18 +415,16 @@ class YouTubeRepository(
+         val response = innerTube.accountMenu(YouTubeClient.WEB_REMIX)
+         requireCurrentSession(session)
+         val status = response.status
+-        // Google blocks a network address with an HTML 403 page, which says nothing about the account.
+-        val addressBlocked = status == HttpStatusCode.Forbidden && response.contentType()?.match(ContentType.Text.Html) == true
+         YtLogger.w(
+             TAG,
+-            "Account menu status=${status.value} addressBlocked=$addressBlocked authUser=${session.authUser} " +
++            "Account menu status=${status.value} authUser=${session.authUser} " +
+                 "hasDataSyncId=${!session.dataSyncId.isNullOrBlank()}",
+         )
+         val authenticated = innerTube.hasSapCookieAuth(session)
+         if (!status.isSuccess()) {
+             response.bodyAsChannel().cancel()
+-            val rejected =
+-                !addressBlocked && isExpiredYouTubeSessionResponse(status.value, authenticated, forbiddenExpiresSession = true)
++            // A 403 can deny this request even when the account is still signed in.
++            val rejected = isExpiredYouTubeSessionResponse(status.value, authenticated)
+             return AccountMenu(body = null, rejection = "HTTP ${status.value}".takeIf { rejected })
+         }
+         val body = response.bodyAsTextLimited(SMALL_RESPONSE_LIMIT)
+```
+
+---
+
+### Incident Patch 2: `37b42e29` (2026-12-29)
+**Commit Message**: fix(player): pause live streams when the sleep timer expires (#7085)
+
+* fix(player): pause live streams when the sleep timer expires
+
+* fix(ios): import the live song check for the sleep timer
+
+* fix(ios): honor sleep timer expiry while a stream loads
+
+* fix(ios): preserve sleep timer behavior across playback reloads
+
+* fix(player): recheck live status when a track finishes loading
+
+* fix(desktop): recheck the sleep timer when the current track changes
+
+* fix(player): check the active playback route when the sleep timer expires
+
+**File**: `androidApp/src/main/kotlin/com/metrolist/android/playback/MusicService.kt` (modified, +2/-1)
+```diff
+@@ -875,7 +875,8 @@ class MusicService :
+                                 queue.copy(hasQueueContinuation = page?.hasMore == true)
+                             },
+                         pausePlayback = { media3Player?.pause() },
+-                        hasRemotePlaybackRoute = { castManager.state.value.isConnected || AndroidDeviceConnect.manager.remote.isFollowing },
++                        castState = castManager.state,
++                        isFollowing = { AndroidDeviceConnect.manager.remote.isFollowing },
+                         isFadeOutEnabled = { sleepTimerController.state.value.fadeOut },
+                     ) {
+                         transitions.cancelAndroidCrossfade()
+```
+
+**File**: `androidApp/src/main/kotlin/com/metrolist/android/playback/MusicSleepTimerPlayer.kt` (modified, +17/-3)
+```diff
+@@ -1,31 +1,45 @@
+ package com.metrolist.android.playback
+ 
++import com.metrolist.shared.cast.CastState
+ import com.metrolist.shared.playback.MusicQueueState
+ import com.metrolist.shared.playback.SleepTimerPlayer
++import com.metrolist.shared.playback.isLiveForSleepTimer
+ import kotlinx.coroutines.ExperimentalCoroutinesApi
+ import kotlinx.coroutines.delay
+ import kotlinx.coroutines.flow.Flow
++import kotlinx.coroutines.flow.StateFlow
+ import kotlinx.coroutines.flow.combine
++import kotlinx.coroutines.flow.distinctUntilChanged
++import kotlinx.coroutines.flow.map
+ import kotlinx.coroutines.flow.transformLatest
+ 
+ internal class MusicSleepTimerPlayer(
+     private val player: AndroidPlaybackPlayer,
+     override val queueState: Flow<MusicQueueState>,
+     private val pausePlayback: () -> Unit,
+-    private val hasRemotePlaybackRoute: () -> Boolean = { false },
++    private val castState: StateFlow<CastState>,
++    private val isFollowing: () -> Boolean,
+     private val isFadeOutEnabled: () -> Boolean,
+     private val cancelCrossfade: () -> Unit,
+ ) : SleepTimerPlayer {
+     override val isAvailable: Boolean
+-        get() = player.currentSong.value != null || hasRemotePlaybackRoute()
++        get() = player.currentSong.value != null || castState.value.isConnected || isFollowing()
++    override val isLiveStream: Boolean
++        get() = !castState.value.isConnected && player.currentSong.value.isLiveForSleepTimer(player.currentPlaybackResource.value)
+     override val currentPositionMs: Long
+         get() = player.getRealtimePositionMs()
+     override val durationMs: Long
+         get() = player.duration.value
+ 
+     @OptIn(ExperimentalCoroutinesApi::class)
+     override val playbackProgress =
+-        combine(player.currentPosition, player.duration, player.isPlaying) { _, _, playing -> playing }
++        combine(
++            player.currentPosition,
++            player.duration,
++            player.isPlaying,
++            player.currentPlaybackResource,
++            castState.map { it.isConnected }.distinctUntilChanged(),
++        ) { _, _, playing, _, _ -> playing }
+             .transformLatest { playing ->
+                 emit(currentPositionMs to durationMs)
+                 if (playing && isFadeOutEnabled()) {
+```
+
+**File**: `desktopApp/src/jvmMain/kotlin/com/metrolist/desktop/state/playback/PlayerState.kt` (modified, +15/-1)
+```diff
+@@ -4682,6 +4682,13 @@ object PlayerState {
+         sleepTimerEnabled = true
+     }
+ 
++    private fun isLiveForSleepTimer(): Boolean {
++        // Cast only accepts finite files. During a local switch the resource can arrive before the song.
++        if (castManager.state.value.isConnected) return false
++        val resource = player.currentPlaybackResource.value ?: return false
++        return resource.isLive && resource.videoId == player.currentSong.value?.id
++    }
++
+     fun startSleepTimer(
+         durationMs: Long,
+         stopAfterCurrentSong: Boolean,
+@@ -4709,6 +4716,13 @@ object PlayerState {
+             sleepTimerTimeLeftMs.value = 0L
+             sleepTimerJob =
+                 scope.launch {
++                    if (!stopAtEndOfPlaylist) {
++                        launch {
++                            merge(player.currentSong, player.currentPlaybackResource, castManager.state).first { isLiveForSleepTimer() }
++                            setPlaybackPlaying(false)
++                            clearSleepTimer()
++                        }
++                    }
+                     endOfSongSleepTimerProgress(playbackPosition, playbackDuration, player.playbackSpeed).collect { (remaining, gain) ->
+                         sleepTimerTimeLeftMs.value = remaining ?: 0L
+                         if (fadeOut) applySleepTimerGain(gain)
+@@ -4729,7 +4743,7 @@ object PlayerState {
+                     applyGain = ::applySleepTimerGain,
+                     finishCurrentSong = finishCurrentSong,
+                 )
+-                if (finishCurrentSong) {
++                if (finishCurrentSong && !isLiveForSleepTimer()) {
+                     startSleepTimer(0L, stopAfterCurrentSong = true, fadeOut = fadeOut)
+                 } else {
+                     if (castManager.state.value.isConnected) {
+```
+
+**File**: `shared/src/commonMain/kotlin/com/metrolist/shared/playback/SleepTimerController.kt` (modified, +14/-1)
+```diff
+@@ -1,5 +1,8 @@
+ package com.metrolist.shared.playback
+ 
++import com.metrolist.shared.model.SongItem
++import com.metrolist.shared.model.isLive
++import com.metrolist.shared.youtube.playback.PlaybackResource
+ import kotlinx.coroutines.CoroutineScope
+ import kotlinx.coroutines.Job
+ import kotlinx.coroutines.flow.Flow
+@@ -33,8 +36,13 @@ fun MusicQueueState.isAtPlaylistEnd(): Boolean =
+         currentIndex in entries.indices &&
+         entries.subList(currentIndex + 1, entries.size).all { it.song.queueSourceTitle.isRecommendationGeneratedQueueSource() }
+ 
++// A former live stream can still be marked live in the queue after it becomes a recording.
++fun SongItem?.isLiveForSleepTimer(resource: PlaybackResource?): Boolean =
++    resource?.takeIf { it.videoId == this?.id }?.isLive ?: (this?.isLive == true)
++
+ interface SleepTimerPlayer {
+     val isAvailable: Boolean
++    val isLiveStream: Boolean
+     val currentPositionMs: Long
+     val durationMs: Long
+     val playbackProgress: Flow<Pair<Long, Long>>
+@@ -104,7 +112,7 @@ open class SleepTimerController(
+                     _state.value = _state.value.copy(remainingMs = remainingMs)
+                     if (!finishCurrentSong) updateFade(remainingMs)
+                     if (remainingMs == 0L) {
+-                        if (finishCurrentSong) {
++                        if (finishCurrentSong && !player.isLiveStream) {
+                             stopAfterCurrentSong(_state.value.fadeOut)
+                         } else {
+                             player.pause()
+@@ -198,6 +206,11 @@ open class SleepTimerController(
+         timerJob =
+             scope.launch {
+                 player.playbackProgress.collect { (position, duration) ->
++                    // A pending track can be identified as live only after the deadline.
++                    if (!stopAtEndOfPlaylist && player.isLiveStream) {
++                        onEndOfMediaItem()
++                        return@collect
++                    }
+                     val remaining = if (duration > 0L) (duration - position).coerceAtLeast(0L) else null
+                     _state.value = _state.value.copy(remainingMs = remaining)
+                     updateFade(remaining)
+```
+
+**File**: `shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybackController.kt` (modified, +25/-8)
+```diff
+@@ -849,7 +849,11 @@ internal class IosPlaybackController(
+     private val sleepTimerPlayer =
+         object : SleepTimerPlayer {
+             override val isAvailable: Boolean
+-                get() = player.currentSong.value != null
++                get() = pendingPlayback.value != null || player.currentSong.value != null
++            override val isLiveStream: Boolean
++                get() =
++                    !castOwnsPlayback &&
++                        (pendingPlayback.value?.song ?: player.currentSong.value).isLiveForSleepTimer(player.currentPlaybackResource.value)
+             override val currentPositionMs: Long
+                 get() = currentPositionMs()
+             override val durationMs: Long
+@@ -862,8 +866,8 @@ internal class IosPlaybackController(
+             override var pauseAtEndOfMediaItems: Boolean = false
+ 
+             override fun pause() {
++                pendingPlayback.value = pendingPlayback.value?.copy(startPlaying = false)
+                 if (castOwnsPlayback) {
+-                    pendingPlayback.value = pendingPlayback.value?.copy(startPlaying = false)
+                     scope.launch { castManager.pause() }
+                 } else {
+                     player.pause()
+@@ -1336,7 +1340,13 @@ internal class IosPlaybackController(
+                 player.cancelCrossfadeTransition()
+                 val pending = pendingPlayback.value
+                 if (pending != null) {
+-                    requestPlayback(pending.song, pending.queue, pending.index, pending.startPositionMs)
++                    requestPlayback(
++                        pending.song,
++                        pending.queue,
++                        pending.index,
++                        pending.startPositionMs,
++                        startPlaying = pending.startPlaying,
++                    )
+                     return@collect
+                 }
+                 val song = player.currentSong.value ?: return@collect
+@@ -3252,9 +3262,18 @@ internal class IosPlaybackController(
+                         if (generation != requestGeneration || !shouldCommit() || !deviceAudioOutputEnabled) return@launch
+                         pendingPlayback.value = pendingPlayback.value?.copy(startPositionMs = position)
+                     }
+-                    var pending = pendingPlayback.value?.takeIf { it.generation == generation } ?: return@launch
+-                    player.play(song, resource, startPlaying = pending.startPlaying, startPositionMs = pending.startPositionMs)
+-                    while (player.loadError.value != null) {
++                    var pending: PendingPlayback
++                    while (true) {
++                        pending = pendingPlayback.value?.takeIf { it.generation == generation } ?: return@launch
++                        // The timer may have expired before the resolver identified a live stream.
++                        val timer = sleepTimerController.state.value
++                        if (resource.isLive && timer.stopAfterCurrentSong && !timer.stopAtEndOfPlaylist) {
++                            sleepTimerController.cancel()
++                            pending = pending.copy(startPlaying = false)
++                            pendingPlayback.value = pending
++                        }
++                        player.play(song, resource, startPlaying = pending.startPlaying, startPositionMs = pending.startPositionMs)
++                        if (player.loadError.value == null) break
+                         val failure = player.audioCaptureFailure?.takeIf { it.resource === resource } ?: break
+                         if (!audioRecovery.retry(failure)) break
+                         if (failure.shouldExcludeProfile) reportAudioCaptureFailure(failure)
+@@ -3266,8 +3285,6 @@ internal class IosPlaybackController(
+                             )
+                         currentCoroutineContext().ensureActive()
+                         if (generation != requestGeneration || !shouldCommit() || !deviceAudioOutputEnabled) return@launch
+-                        pending = pendingPlayback.value?.takeIf { it.generation == generation } ?: return@launch
+-                        player.play(song, resource, startPlaying = pending.startPlaying, startPositionMs = pending.startPositionMs)
+                     }
+                     check(player.loadError.value == null) { "iOS player rejected playback resource" }
+                     player.editQueue { restore(pending.queueSnapshot) }
+```
+
+---
+
+### Incident Patch 3: `4d7ad143` (2026-12-30)
+**Commit Message**: fix(downloads): resume interrupted queues after leaving the app (#7099)
+
+**File**: `androidApp/src/main/kotlin/com/metrolist/android/App.kt` (modified, +11/-2)
+```diff
+@@ -577,8 +577,17 @@ class App :
+                 if (Settings.shared.autoDownloadOnLike) get<SongDownloadManager>().download(song)
+             }
+         }
+-        get<CoroutineScope>().launch(Dispatchers.IO) {
+-            if (get<SongDownloadManager>().hasRunnableDownloads()) DownloadService.start(this@App)
++        get<CoroutineScope>().launch(Dispatchers.Main.immediate) {
++            val downloads = get<SongDownloadManager>()
++            // Android can deny a background start or end the data sync service at its time limit.
++            ProcessLifecycleOwner
++                .get()
++                .lifecycle.currentStateFlow
++                .map { it.isAtLeast(Lifecycle.State.STARTED) }
++                .distinctUntilChanged()
++                .collect { visible ->
++                    if (visible && downloads.hasRunnableDownloads()) DownloadService.start(this@App)
++                }
+         }
+     }
+ 
+```
+
+**File**: `androidApp/src/main/kotlin/com/metrolist/android/playback/DownloadService.kt` (modified, +29/-58)
+```diff
+@@ -11,26 +11,43 @@ import androidx.core.content.ContextCompat
+ import com.metrolist.android.App
+ import kotlinx.coroutines.CoroutineScope
+ import kotlinx.coroutines.Dispatchers
+-import kotlinx.coroutines.Job
+ import kotlinx.coroutines.SupervisorJob
+ import kotlinx.coroutines.cancel
++import kotlinx.coroutines.channels.Channel
+ import kotlinx.coroutines.isActive
+ import kotlinx.coroutines.launch
++import kotlinx.coroutines.withContext
+ import org.koin.core.context.GlobalContext
+ import timber.log.Timber
+ 
+ class DownloadService : Service() {
+     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+     private val manager: SongDownloadManager by lazy { GlobalContext.get().get() }
+-    private val drainLock = Any()
+-    private var drainJob: Job? = null
+-    private var drainRequested = false
+-    private var latestStartId = 0
++    private val starts = Channel<Int>(Channel.CONFLATED)
+     private var foregroundStarted = false
+ 
+     override fun onCreate() {
+         super.onCreate()
+-        if (!(application as App).infrastructureReady) stopSelf()
++        val app = application as App
++        if (!app.ensureBoundServiceInfrastructure()) {
++            stopSelf()
++            return
++        }
++        serviceScope.launch {
++            app.startup.await()
++            manager.resetInterruptedDownloads()
++            for (startId in starts) {
++                while (isActive && manager.processNext()) {
++                }
++                manager.flushQueue()
++                withContext(Dispatchers.Main.immediate) {
++                    // A more recent start keeps the service alive for the next pass.
++                    if (stopSelfResult(startId)) {
++                        ServiceCompat.stopForeground(this@DownloadService, ServiceCompat.STOP_FOREGROUND_REMOVE)
++                    }
++                }
++            }
++        }
+     }
+ 
+     override fun onStartCommand(
+@@ -40,8 +57,9 @@ class DownloadService : Service() {
+     ): Int {
+         if (!(application as App).infrastructureReady) return START_NOT_STICKY
+         // Every startForegroundService() call needs its own startForeground(), even while already in the foreground.
+-        if (enterForeground()) drainQueue(startId)
+-        return START_NOT_STICKY
++        if (!enterForeground()) return START_NOT_STICKY
++        starts.trySend(startId)
++        return START_STICKY
+     }
+ 
+     private fun enterForeground(): Boolean {
+@@ -55,10 +73,7 @@ class DownloadService : Service() {
+             foregroundStarted = true
+         } catch (e: RuntimeException) {
+             Timber.tag(TAG).w(e, "foreground download quota is unavailable")
+-            if (!foregroundStarted) {
+-                manager.onServiceUnavailable()
+-                stopSelf()
+-            }
++            if (!foregroundStarted) stopSelf()
+         }
+         return foregroundStarted
+     }
+@@ -69,7 +84,7 @@ class DownloadService : Service() {
+         startId: Int,
+         fgsType: Int,
+     ) {
+-        manager.onServiceUnavailable()
++        serviceScope.cancel()
+         ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
+         stopSelf()
+     }
+@@ -79,59 +94,15 @@ class DownloadService : Service() {
+         super.onDestroy()
+     }
+ 
+-    private fun drainQueue(startId: Int) {
+-        synchronized(drainLock) {
+-            latestStartId = startId
+-            if (drainJob?.isActive == true) {
+-                drainRequested = true
+-                return
+-            }
+-            drainRequested = false
+-            drainJob =
+-                serviceScope.launch {
+-                    (application as App).startup.await()
+-                    manager.resetInterruptedDownloads()
+-                    var completedStartId = 0
+-                    do {
+-                        while (isActive && manager.processNext()) {
+-                        }
+-                    } while (
+-                        synchronized(drainLock) {
+-                            if (drainRequested) {
+-                                drainRequested = false
+-                                true
+-                            } else {
+-                                drainJob = null
+-                                completedStartId = latestStartId
+-                                false
+-                            }
+-                        }
+-                    )
+-                    manager.flushQueue()
+-                    if (!manager.hasRunnableDownloads()) {
+-                        if (stopSelfResult(completedStartId)) {
+-                            ServiceCompat.stopForeground(this@DownloadService, ServiceCompat.STOP_FOREGROUND_REMOVE)
+-                        }
+-                    }
+-                }
+-        }
+-    }
+-
+     companion object {
+         private const val TAG = "DownloadService"
+ 
+-        fun start(context: Context): Boolean =
++        fun start(context: Context) {
+             try {
+                 ContextCompat.startForegr
+```
+
+**File**: `androidApp/src/main/kotlin/com/metrolist/android/playback/SongDownloadManager.kt` (modified, +46/-39)
+```diff
+@@ -114,19 +114,14 @@ class SongDownloadManager(
+         workerScope.launch {
+             queueRestored.await()
+             synchronized(queueLock) {
++                if (songId == null) cancellationRevision++
+                 writeQueue(changeDownloadQueueState(readQueue(), songId, DownloadQueueState.PAUSED))
+                 activeDownloads.values.filter { songId == null || it.songId == songId }.forEach { it.control.cancel() }
+             }
++            persistence.flush()
+             showAggregateNotification(force = true)
+         }
+ 
+-    internal fun onServiceUnavailable() {
+-        synchronized(queueLock) {
+-            writeQueue(changeDownloadQueueState(readQueue(), null, DownloadQueueState.PAUSED))
+-            activeDownloads.values.forEach { it.control.cancel() }
+-        }
+-    }
+-
+     fun resumeAll() = resume(null)
+ 
+     fun resume(songId: String?) =
+@@ -144,10 +139,11 @@ class SongDownloadManager(
+         workerScope.launch {
+             queueRestored.await()
+             synchronized(queueLock) {
+-                // Automatic batches skip this song's CANCELLED entry. Only Cancel all invalidates the batch.
++                // Automatic batches skip this song's CANCELLED entry without dropping the other songs.
+                 writeQueue(cancelDownloadQueue(readQueue(), song))
+                 activeDownloads[song.id]?.control?.cancel()
+             }
++            persistence.flush()
+             showAggregateNotification(force = true)
+         }
+ 
+@@ -163,31 +159,27 @@ class SongDownloadManager(
+         return audioCacheManager.clearDownloads()
+     }
+ 
+-    suspend fun download(song: SongItem): Boolean =
+-        withContext(Dispatchers.IO) {
+-            if (song.id.isBlank() || audioCacheManager.isDownloaded(song.id, readSpanProbe = true)) return@withContext false
+-            val added = enqueue(listOf(song))
+-            persistence.flush()
+-            if (added == 0) return@withContext false
+-            !hasRunnableDownloads() || DownloadService.start(context)
+-        }
++    suspend fun download(song: SongItem): Boolean = downloadAll(listOf(song)) > 0
+ 
+     suspend fun downloadAll(
+         songs: List<SongItem>,
+         playlistId: String? = null,
+-    ): Int =
+-        withContext(Dispatchers.IO) {
+-            val downloadedIds = audioCacheManager.downloadedIds(songs.map { it.id })
+-            val validSongs =
+-                songs
+-                    .filter { it.id.isNotBlank() }
+-                    .distinctBy { it.id }
+-                    .filterNot { it.id in downloadedIds }
+-            val added = enqueue(validSongs, playlistId?.let(::trackedDownloadPlaylistId))
+-            persistence.flush()
+-            if (added > 0 && hasRunnableDownloads() && !DownloadService.start(context)) return@withContext 0
+-            added
+-        }
++    ): Int {
++        // Leaving the requesting screen must not cancel the queue write or service start.
++        val revision = synchronized(queueLock) { cancellationRevision }
++        return workerScope
++            .async {
++                queueRestored.await()
++                val observed = readQueue()
++                val downloadedIds = audioCacheManager.downloadedIds(songs.map { it.id })
++                enqueue(
++                    pendingPlaylistDownloads(songs, downloadedIds),
++                    revision,
++                    manualPlaylistId = playlistId?.let(::trackedDownloadPlaylistId),
++                    observed = observed,
++                )
++            }.await()
++    }
+ 
+     suspend fun downloadMissing(
+         songs: List<SongItem>,
+@@ -239,12 +231,7 @@ class SongDownloadManager(
+         withContext(Dispatchers.IO) {
+             val downloadedIds = audioCacheManager.downloadedIds(songs.map { it.id })
+             val missing = pendingPlaylistDownloads(songs, downloadedIds)
+-            val added = enqueue(missing, subscription = subscription, syncRevision = revision)
+-            if (added > 0) {
+-                persistence.flush()
+-                if (hasRunnableDownloads() && !DownloadService.start(context)) return@withContext 0
+-            }
+-            added
++            enqueue(missing, revision, subscription = subscription)
+         }
+ 
+     fun isTrackingPlaylist(playlistId: String): Boolean = DownloadedPlaylists.contains(playlistId)
+@@ -254,6 +241,7 @@ class SongDownloadManager(
+     internal suspend fun resetInterruptedDownloads() {
+         queueRestored.await()
+         synchronized(queueLock) {
++            if (readQueue().none { it.state == DownloadQueueState.RUNNING }) return
+             writeQueue(
+                 readQueue().map {
+                     if (it.state == DownloadQueueState.RUNNING) {
+@@ -280,6 +268,7 @@ class SongDownloadManager(
+                 synchronized(queueLock) {
+                     val next =
+                         readQueue()
++                            .asSequence()
+                             .filter { it.state == DownloadQueueState.QUEUED && it.
+```
+
+**File**: `desktopApp/src/jvmMain/kotlin/com/metrolist/desktop/storage/DownloadManager.kt` (modified, +16/-4)
+```diff
+@@ -245,6 +245,10 @@ object DownloadManager {
+     // database, playback and the HTTP engine need them, so downloads get their own.
+     private val downloadDispatcher = Dispatchers.IO.limitedParallelism(6, "Downloads")
+     private val scope = CoroutineScope(downloadDispatcher + SupervisorJob())
++
++    // Finish accepted queue changes on exit without waiting for transfers or enrichment.
++    private val queueChanges = SupervisorJob(scope.coroutineContext[Job])
++    private val queueScope = CoroutineScope(Dispatchers.IO.limitedParallelism(1, "Download queue") + queueChanges)
+     private val downloadSemaphore = Semaphore(6)
+     private val transcodeSemaphore = Semaphore(2)
+     private val enrichmentSemaphore = Semaphore(6)
+@@ -931,7 +935,7 @@ object DownloadManager {
+                 deferredDownloadBatches.add(requestIds)
+                 downloadRequestGeneration to downloadRemovalRevision
+             }
+-        scope
++        queueScope
+             .launch {
+                 synchronized(metadataLock) {
+                     if (released || generation != downloadRequestGeneration ||
+@@ -1236,7 +1240,7 @@ object DownloadManager {
+ 
+     fun retryAllFailedDownloads() {
+         // Off the UI thread, because this saves the queue. It keeps the completed count.
+-        scope.launch {
++        queueScope.launch {
+             synchronized(metadataLock) {
+                 startDownloads(pendingSongs.filterKeys { _downloadStates.value[it] == DownloadState.FAILED }.values)
+             }
+@@ -1263,14 +1267,20 @@ object DownloadManager {
+                     songIds.filterTo(mutableSetOf()) {
+                         _downloadStates.value[it] == DownloadState.QUEUED || _downloadStates.value[it] == DownloadState.DOWNLOADING
+                     }
++                val deferred = songIds.filter { id -> !isDownloaded(id) && deferredDownloadBatches.any { id in it } }
++                if (deferred.isNotEmpty()) {
++                    val revision = ++downloadRemovalRevision
++                    deferred.forEach { downloadRemovalRevisions[it] = revision }
++                }
+                 if (unfinished.isNotEmpty()) deleteStoredDownloads(unfinished)
++                if (stoppedDownloadIds.addAll(unfinished + deferred)) saveStoppedDownloadIds()
+             }
+         }
+ 
+     fun deleteDownload(songId: String) = deleteDownloads(listOf(songId))
+ 
+     fun deleteDownloads(songIds: Collection<String>) {
+-        scope.launch {
++        queueScope.launch {
+             try {
+                 deleteDownloadsAndAwait(songIds)
+             } catch (e: CancellationException) {
+@@ -1351,7 +1361,9 @@ object DownloadManager {
+         }
+     }
+ 
+-    fun release() {
++    suspend fun release() {
++        queueChanges.complete()
++        queueChanges.join()
+         synchronized(metadataLock) {
+             released = true
+             activeJobs.values.forEach { it.cancel() }
+```
+
+**File**: `docs/audio-cache.md` (modified, +5/-1)
+```diff
+@@ -24,6 +24,10 @@ The song cache total includes these copies, and clearing the song cache deletes
+ 
+ Restore download queues before accepting mutations or draining work. Retain completed files when a later transfer or metadata write fails. Preserve existing destinations during replacement and migration. Reconcile missing files without replacing complete remote playlist membership with an offline snapshot.
+ 
++Android runs downloads in a foreground service that survives closing the activity. If Android kills the process, it can restart the service. When Android denies a start or ends background data sync, queued songs resume the next time the app comes to the foreground. Force-stopping the app requires opening it again.
++
++iOS requests background time while the queue runs. When that time expires, the app cancels the current transfer and retries it on return. After termination, the app restores the queue on launch. Paused and cancelled songs stay stopped on both mobile platforms. An interrupted song can restart from the beginning.
++
+ Android downloads allow up to three resource attempts. Desktop also allows three, but a client that YouTube refuses for the first time does not count, so every remaining client gets a try. HTTP rejections reach the stream resolver so it can exclude failed profiles and refresh rejected attestation. SABR downloads on Android and desktop report every attestation rejection to the resolver, also for streams that never had a token, and invalidate attestation before returning the rejection to the retry loop. After a web-token rejection, Android retries use automatic client selection so tokenless audio remains reachable.
+ 
+ Android retries cancellation from an individual stream request while the download worker remains active. Exhausted attempts mark the song failed and let the queue continue. Pause and Cancel also interrupt pending stream resolution. The application event log records download starts and failures.
+@@ -48,7 +52,7 @@ Desktop appends each finished download to `downloads-journal.jsonl` instead of r
+ 
+ When YouTube refuses the network with HTTP 429 or a block page, desktop downloads wait and try again every 15 seconds. The songs stay in the queue.
+ 
+-Desktop saves pending song requests before starting transfers. On restart, interrupted requests resume through the normal bounded retry path. Failed requests retain their Retry and Dismiss actions across restart only if they were saved; unsaved failures exist only in memory. Completed songs remain in the download catalog. Stop, Dismiss and removal clear the saved requests when their writes succeed. Stop still cancels work in the current process when writes fail, but requests may return after restart if both the queue rewrite and stopped-ID save fail. This preserves batch progress; an interrupted song's partial audio still downloads again from the beginning.
++Desktop saves pending song requests before starting transfers. A normal exit waits for pending queue changes and cancels transfers. On restart, interrupted requests resume through the normal bounded retry path. Failed requests retain their Retry and Dismiss actions across restart only if they were saved; unsaved failures exist only in memory. Completed songs remain in the download catalog. Stop, Dismiss and removal clear the saved requests when their writes succeed. Stop still cancels work in the current process when writes fail, but requests may return after restart if both the queue rewrite and stopped-ID save fail. This preserves batch progress; an interrupted song's partial audio still downloads again from the beginning.
+ 
+ If the desktop queue JSON is malformed, the app preserves it as a unique `download-queue-unreadable-*.json` file beside the queue and logs the filename before starting a fresh queue. Failed reads or failed preservation still block queue changes.
+ 
+```
+
+**File**: `shared/src/commonMain/kotlin/com/metrolist/shared/storage/IosDownloadQueue.kt` (modified, +6/-0)
+```diff
+@@ -27,6 +27,12 @@ internal class IosDownloadQueue(
+ 
+     fun values(): List<IosDownloadQueueRequest> = requests.values.toList()
+ 
++    fun nextQueued(): IosDownloadQueueRequest? =
++        requests.values
++            .asSequence()
++            .filter { it.state == AudioDownloadState.QUEUED }
++            .minByOrNull { it.enqueuedAt }
++
+     fun replace(queue: List<IosDownloadQueueRequest>) {
+         requests.clear()
+         queue.filterNot { it.state == AudioDownloadState.COMPLETED }.associateByTo(requests) { it.song.id }
+```
+
+**File**: `shared/src/iosMain/kotlin/com/metrolist/shared/storage/IosAudioDownloadManager.kt` (modified, +102/-69)
+```diff
+@@ -77,7 +77,9 @@ import platform.Foundation.NSFileSize
+ import platform.Foundation.NSFileSystemFreeSize
+ import platform.Foundation.NSFileType
+ import platform.Foundation.NSFileTypeRegular
++import platform.Foundation.NSNotificationCenter
+ import platform.Foundation.NSNumber
++import platform.Foundation.NSOperationQueue
+ import platform.Foundation.NSSearchPathForDirectoriesInDomains
+ import platform.Foundation.NSURL
+ import platform.Foundation.NSURLIsExcludedFromBackupKey
+@@ -88,6 +90,10 @@ import platform.Foundation.create
+ import platform.Foundation.fileHandleForUpdatingAtPath
+ import platform.Foundation.fileHandleForWritingAtPath
+ import platform.Foundation.seekToFileOffset
++import platform.UIKit.UIApplication
++import platform.UIKit.UIApplicationDidBecomeActiveNotification
++import platform.UIKit.UIApplicationState
++import platform.UIKit.UIBackgroundTaskInvalid
+ import kotlin.time.Clock
+ 
+ @OptIn(ExperimentalForeignApi::class, BetaInteropApi::class)
+@@ -128,7 +134,7 @@ class IosAudioDownloadManager(
+     internal val playbackCache = IosPlaybackCache(httpClient, managerScope, onFilesChanged = ::invalidateStorageUsage)
+     private val activeTransfers = mutableMapOf<String, Deferred<Unit>>()
+     private val ready = CompletableDeferred<Unit>()
+-    private var processor: Job? = null
++    private val queueStarts = Channel<Unit>(Channel.CONFLATED)
+     private var started = false
+     private lateinit var downloadQueue: IosDownloadQueue
+     private var queuePersistenceJob: Job? = null
+@@ -177,8 +183,9 @@ class IosAudioDownloadManager(
+                     downloadQueue = IosDownloadQueue(Settings.shared.downloadQueueJson)
+                     persistQueueLocked()
+                     ready.complete(Unit)
+-                    startProcessorLocked()
++                    queueStarts.trySend(Unit)
+                 }
++                managerScope.launch(Dispatchers.Main) { runDownloadQueue() }
+                 managerScope.launch {
+                     for (request in storageUsageRefreshes) {
+                         try {
+@@ -294,7 +301,7 @@ class IosAudioDownloadManager(
+                     }
+                 }
+             writeQueue(queue)
+-            startProcessorLocked()
++            queueStarts.trySend(Unit)
+         }
+     }
+ 
+@@ -614,98 +621,124 @@ class IosAudioDownloadManager(
+             val enqueued = downloadQueue.enqueue(candidates, downloaded, observed, preserveBlockedRequests, now())
+             if (enqueued > 0) {
+                 persistQueueLocked()
+-                startProcessorLocked()
++                queueStarts.trySend(Unit)
+             }
+             enqueued
+         }
+     }
+ 
+-    private fun startProcessorLocked() {
+-        if (managerJob.isActive && processor?.isActive != true) processor = managerScope.launch { processQueue() }
+-    }
++    private suspend fun runDownloadQueue() {
++        val application = UIApplication.sharedApplication
++        val center = NSNotificationCenter.defaultCenter
++        var expired = false
++        val observer =
++            center.addObserverForName(UIApplicationDidBecomeActiveNotification, null, NSOperationQueue.mainQueue) {
++                queueStarts.trySend(Unit)
++            }
++        var task = UIBackgroundTaskInvalid
+ 
+-    private suspend fun processQueue() {
+-        val thisJob = currentCoroutineContext()[Job]
++        fun endTask() {
++            if (task == UIBackgroundTaskInvalid) return
++            application.endBackgroundTask(task)
++            task = UIBackgroundTaskInvalid
++        }
+         try {
+-            while (true) {
+-                val next =
+-                    queueMutex.withLock {
+-                        val request =
+-                            readQueue().filter { it.state == IosDownloadQueueState.QUEUED }.minByOrNull { it.enqueuedAt }
+-                                ?: return
+-                        updateRequestLocked(
+-                            request.song.id,
+-                            persistImmediately = false,
+-                        ) { it.copy(state = IosDownloadQueueState.RUNNING, updatedAt = now(), lastError = null) }
+-                        val transfer = managerScope.async(start = CoroutineStart.LAZY) { downloadWithRefresh(request.song) }
+-                        activeTransfers[request.song.id] = transfer
+-                        request to transfer
++            for (start in queueStarts) {
++                if (expired && application.applicationState == UIApplicationState.UIApplicationStateBackground) continue
++                if (queueMutex.withLock { downloadQueue.nextQueued() == null }) continue
++                expired = false
++                var active: Deferred<Unit>? = null
++                task =
++                    application.beginBackgroundTaskWithName("MetrolistDownloads") {
++                        expired = true
++                        active?.cancel()
++                        endTask()
+                     }
+                 try {
+-                    next.secon
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6697** (2026-12-23): fix(settings): use theme colors for the global lyrics offset slider (@nyxiereal)
-- **PR #6695** (2026-12-22): chore(deps): upgrade libraries and build tools (@nyxiereal)
-- **PR #6694** (2026-12-22): fix(desktop): register the macOS run loop proxy in native images (@nyxiereal)
-- **PR #6693** (2026-12-22): ci: halve desktop native and iOS build times (@nyxiereal)
-- **PR #6691** (2026-12-22): fix(desktop): align navigation rail items to the top (@nyxiereal)
-- **PR #6690** (2026-12-22): fix(queue): keep the header and toolbar visible while scrolling (@nyxiereal)
+- **PR #7111** (2026-12-30): fix(player): shrink the cover on tap when restoring a canvas (@nyxiereal)
+- **PR #7110** (2026-12-30): feat(player): preview and customize the mini player on Android and iOS (@nyxiereal)
+- **PR #7109** (2026-12-30): fix(import): queue Spotify tracks and save progress in batches (@nyxiereal)
+- **PR #7108** (2026-12-30): feat(android-auto): group search results and keep their order while scrolling (@nyxiereal)
+- **PR #7106** (2026-12-30): feat(accessibility): add contrast, text size, motion and blur settings (@nyxiereal)
+- **PR #7104** (2026-12-30): feat(widget): add a customizable mini player on Android and iOS (@nyxiereal)
 
 ---
 
@@ -2052,32 +2443,33 @@ Nucleus shows its own fatal error dialog before rethrowing, so the automatic XWa
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ios): keep credentials available while the Keychain is locked
+## X. auth): restore Windows logins after temporary credential failures
 
 **RULE**:
-When implementing operations in `docs/development.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MetrolistGroup/Metrolist. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `desktopApp/src/jvmMain/kotlin/com/metrolist/desktop/Main.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MetrolistGroup/Metrolist. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0e58b80c`: ios): keep credentials available while the Keychain is locked. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `db179b83`: auth): restore Windows logins after temporary credential failures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/development.md`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `desktopApp/src/jvmMain/kotlin/com/metrolist/desktop/Main.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-iOS keeps every key in `secureSettingsKeys` in one Keychain item, so a restore or an account switch is saved completely or not at all. The item is readable after the first unlock that follows a restart. Until then secrets read as absent and `credentialsPending` is true, so do not treat a missing cookie as a sign-out.
-
+        if (!settings.credentialsPending) {
+        if (isLinux || settings.credentialsPending) {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        if (!settings.credentialsPending || (!isLinux && !OsUtil.isMac)) {
+        if (isLinux || OsUtil.isMac) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0e58b80c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `db179b83` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

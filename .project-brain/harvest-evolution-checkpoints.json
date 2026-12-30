@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T04:55:40.578Z",
+  "last_updated": "2026-12-30T05:09:53.253Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-30T00:42:22.459Z",
@@ -1433,7 +1433,7 @@
       "staged_for_review": 0
     },
     "hf-nvidia-nvidia-nemotron-3.5-super-vl-120b-a12b-nvfp4-learnings.md": {
-      "processed_at": "2026-12-22T02:12:35.352Z",
+      "processed_at": "2026-12-30T05:09:48.409Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3093,7 +3093,7 @@
       "staged_for_review": 1
     },
     "metrolistgroup-metrolist-learnings.md": {
-      "processed_at": "2026-12-23T04:52:10.014Z",
+      "processed_at": "2026-12-30T05:09:49.344Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3533,7 +3533,7 @@
       "staged_for_review": 1
     },
     "octodns-octodns-learnings.md": {
-      "processed_at": "2026-12-28T22:25:26.756Z",
+      "processed_at": "2026-12-30T05:09:51.073Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5513,7 +5513,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 14766,
+  "total_dossiers_evaluated": 14769,
   "total_canonical_promoted": 1286,
-  "total_staged_for_review": 10967
+  "total_staged_for_review": 10970
 }

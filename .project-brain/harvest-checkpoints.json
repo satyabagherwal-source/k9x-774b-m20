@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-30T04:55:30.296Z",
+  "last_updated": "2026-12-30T05:09:44.114Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -6081,14 +6081,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-helixdb-helix-db",
-      "content_hash": "f901d5be28279bfce7affe5ced662ea8a787f82747b15abf8fef8355fb200548",
-      "verified_at": "2026-12-28T19:19:37.274Z",
+      "content_hash": "f332ad480fffe66eaea4c4cdc050a5bc8aa3a3cd45ef46427b1ff6a12c2c1566",
+      "verified_at": "2026-12-30T05:09:44.113Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T19:19:37.274Z"
+      "last_updated": "2026-12-30T05:09:44.113Z"
     },
     "microsoft/fluentui": {
       "repository": "microsoft/fluentui",
@@ -8316,14 +8316,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-octodns-octodns",
-      "content_hash": "6c42cc642bd54fbb9e1db13408395bfcd8b6f8f2d2bbe7066f4c7c3dc20b71db",
-      "verified_at": "2026-12-28T22:25:14.306Z",
+      "content_hash": "8af98317d60b7c9af97f483e0ba9a5436b739b6f3adfc14b9fc735da52a4c732",
+      "verified_at": "2026-12-30T05:09:38.885Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T22:25:14.306Z"
+      "last_updated": "2026-12-30T05:09:38.885Z"
     },
     "Netflix/dynomite": {
       "repository": "Netflix/dynomite",
@@ -12441,14 +12441,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b-nvfp4",
-      "content_hash": "1a76dc69f675b9fa72d441cf5507f0e700931f60c55aaa5245e179df2e5187c4",
-      "verified_at": "2026-12-22T02:12:15.573Z",
+      "content_hash": "5c5ed432be36749dafa6ef7a2287128f1d635b35cc871db2d7db87b5e590e39e",
+      "verified_at": "2026-12-30T05:09:27.952Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T02:12:15.573Z"
+      "last_updated": "2026-12-30T05:09:27.952Z"
     },
     "SvenTiigi/WhatsNewKit": {
       "repository": "SvenTiigi/WhatsNewKit",
@@ -19086,14 +19086,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-metrolistgroup-metrolist",
-      "content_hash": "4c3079b2c1f986307ce36b0a0b77b3b18260e87c59d0ca9ba8c7fe3841cd1678",
-      "verified_at": "2026-12-23T04:51:53.658Z",
+      "content_hash": "ff0512b3c348c6798cac79a3cdad08d2c74a86bca7c69605d39d2e847c57489a",
+      "verified_at": "2026-12-30T05:09:35.911Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T04:51:53.658Z"
+      "last_updated": "2026-12-30T05:09:35.911Z"
     },
     "GanymedeNil/document.ai": {
       "repository": "GanymedeNil/document.ai",

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-30T04:55:40.222Z",
+  "last_updated": "2026-12-30T05:09:52.964Z",
   "total_verified_learnings": 9451,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42746,
+  "total_items": 42753,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -236906,8 +236906,8 @@
       "slug": "helixdb-helix-db",
       "platform": "github",
       "source_url": "https://github.com/HelixDB/helix-db",
-      "source_version": "79313511",
-      "content_hash": "f901d5be28279bfce7affe5ced662ea8a787f82747b15abf8fef8355fb200548",
+      "source_version": "05b26e53",
+      "content_hash": "f332ad480fffe66eaea4c4cdc050a5bc8aa3a3cd45ef46427b1ff6a12c2c1566",
       "dossier_path": "07_PROJECT_LEARNING/helixdb-helix-db-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/helixdb-helix-db-learnings.md",
       "promoted_rules": [
@@ -237035,6 +237035,11 @@
           "number": 16308,
           "title": "Move vector kernels, SimHash and bench fixtures into their own modules",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16563,
+          "title": "Hand the thread back during queries that never wait",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -237042,7 +237047,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T19:19:36.749Z",
+      "verified_at": "2026-12-30T05:09:43.663Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237084,10 +237089,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-helixdb-helix-db-architecture-intelligence-helixdb-helix-db-core-invariants.md",
       "title": "Architecture Intelligence: HelixDB/helix-db Core Invariants",
       "repository": "HelixDB/helix-db",
-      "source_version": "a32e6920",
-      "content_hash": "92f3ef50eaae522d279192ee70efa78a9e2e0f74c0ea187d1b79b70a2edb92bd",
+      "source_version": "05b26e53",
+      "content_hash": "3b0d7c254cc0615a0919b4f338f2a38fc48b4eb1e21dbd0ad4aae8972f8b3427",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T17:27:49.180Z"
+      "persisted_at": "2026-12-30T05:09:44.895Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-helixdb-helix-db": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-helixdb-helix-db",
@@ -237096,10 +237101,10 @@
       "relative_path": "08_VERIFICATION/helixdb-helix-db-verification-protocol-empirical-defect-shield-for-helixdb-helix.md",
       "title": "Verification Protocol: Empirical Defect Shield for HelixDB/helix-db",
       "repository": "HelixDB/helix-db",
-      "source_version": "79313511",
-      "content_hash": "03b490c11e0477355bcdfc9b725f976761949ca81975b6cfe891822b4f8818cf",
+      "source_version": "05b26e53",
+      "content_hash": "e9d1a4bbab443063f282ee8ca00dea54cc433e656643319444be18b6dc002047",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T19:19:38.725Z"
+      "persisted_at": "2026-12-30T05:09:45.293Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-venastine-research-xing4-0-29b-a4b-gguf-learn": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-venastine-research-xing4-0-29b-a4b-gguf-learn",
@@ -274550,8 +274555,8 @@
       "slug": "metrolistgroup-metrolist",
       "platform": "github",
       "source_url": "https://github.com/MetrolistGroup/Metrolist",
-      "source_version": "59287faa",
-      "content_hash": "4c3079b2c1f986307ce36b0a0b77b3b18260e87c59d0ca9ba8c7fe3841cd1678",
+      "source_version": "e009c9a0",
+      "content_hash": "ff0512b3c348c6798cac79a3cdad08d2c74a86bca7c69605d39d2e847c57489a",
       "dossier_path": "07_PROJECT_LEARNING/metrolistgroup-metrolist-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/metrolistgroup-metrolist-learnings.md",
       "promoted_rules": [
@@ -274609,6 +274614,11 @@
           "number": 15012,
           "title": "keep CDN DNS failures from blocking recovery",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16561,
+          "title": "restore Windows logins after temporary credential failures",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -274616,7 +274626,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T04:51:53.013Z",
+      "verified_at": "2026-12-30T05:09:35.379Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -274658,10 +274668,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-metrolistgroup-metrolist-architecture-intelligence-metrolistgroup-metrolist-core.md",
       "title": "Architecture Intelligence: MetrolistGroup/Metrolist Core Invariants",
       "repository": "MetrolistGroup/Metrolist",
-      "source_version": "59287faa",
-      "content_hash": "32e9f33700a72a94d9d485931638a35d47b8ae54a6f10f9bfd6e5d77f78ec4f8",
+      "source_version": "e009c9a0",
+      "content_hash": "7f9df9b7f85a098a3ee88bcb062a2bb813457b1ab710486a1203540896ee59a2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-23T04:51:54.469Z"
+      "persisted_at": "2026-12-30T05:09:36.758Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-metrolistgroup-metrolist": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-metrolistgroup-metrolist",
@@ -274670,10 +274680,10 @@
       "relative_path": "08_VERIFICATION/metrolistgroup-metrolist-verification-protocol-empirical-defect-shield-for-metro.md",
       "title": "Verification Protocol: Empirical Defect Shield for MetrolistGroup/Metrolist",
       "repository": "MetrolistGroup/Metrolist",
-      "source_version": "59287faa",
-      "content_hash": "7b0eee84c592eb0461eaa46a64cc54b912b734638acd97b3d6aa7283c2338ae8",
+      "source_version": "e009c9a0",
+      "content_hash": "3917b3bf80a4f14ff627649135794da049b881dadf56bc99063fac28092fc1b7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T04:51:54.939Z"
+      "persisted_at": "2026-12-30T05:09:37.154Z"
     },
     "learn-github-ehpanda-team-ehpanda": {
       "learning_id": "learn-github-ehpanda-team-ehpanda",
@@ -275041,9 +275051,9 @@
       "title": "Architecture Intelligence: metrolistgroup-metrolist-learnings Core Invariants",
       "repository": "metrolistgroup-metrolist-learnings",
       "source_version": "HEAD",
-      "content_hash": "4060017e9717ba71449825eddb1b479afe429406d13a5e74b08490949b88a84a",
+      "content_hash": "31a40e992cdf80ecb7db23d64f0973c53182ffd7152524e0a294787a7653340b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-23T04:52:12.557Z"
+      "persisted_at": "2026-12-30T05:09:50.362Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-metrolistgroup-metrolist-learn": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-metrolistgroup-metrolist-learn",
@@ -275053,9 +275063,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for metrolistgroup-metrolist-learnings",
       "repository": "metrolistgroup-metrolist-learnings",
       "source_version": "HEAD",
-      "content_hash": "86f7b1dba23e75967d8943ee8716839d0d326f5fd6b29f2357316043602bd1b0",
+      "content_hash": "dc385868dcb43d8a7d3502292f317f3038663de4357b7dd81abd81aedb2de859",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T04:52:12.965Z"
+      "persisted_at": "2026-12-30T05:09:50.698Z"
     },
     "domain_intelligence-architecture-intelligence-ehpanda-team-ehpanda-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-ehpanda-team-ehpanda-learnings-core-invariants",
@@ -302058,7 +302068,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4",
       "source_version": "hf-nvidia-nvidia-nemotron-3.5-super-vl-120b-a12b-nvfp4",
-      "content_hash": "1a76dc69f675b9fa72d441cf5507f0e700931f60c55aaa5245e179df2e5187c4",
+      "content_hash": "5c5ed432be36749dafa6ef7a2287128f1d635b35cc871db2d7db87b5e590e39e",
       "dossier_path": "07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-super-vl-120b-a12b-nvfp4-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-super-vl-120b-a12b-nvfp4-learnings.md",
       "promoted_rules": [],
@@ -302067,7 +302077,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T02:12:15.017Z",
+      "verified_at": "2026-12-30T05:09:27.435Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -302084,9 +302094,9 @@
       "title": "Research & Knowledge Intelligence: nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4 Core Invariants",
       "repository": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4",
       "source_version": "hf-nvidia-nvidia-nemotron-3.5-super-vl-120b-a12b-nvfp4",
-      "content_hash": "5be5aaa7af314e86968647d02bae89bca2d03b30acb13c30c19126a6ffaa74c8",
+      "content_hash": "331d18beaae9ac0b16b2ad5c789560a962a9c299455dce75f27c8b32f5858e2f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T02:12:15.953Z"
+      "persisted_at": "2026-12-30T05:09:28.364Z"
     },
     "rule-8980": {
       "learning_id": "rule-8980",
@@ -302134,9 +302144,9 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nvidia-nemotron-3.5-super-vl-120b-a12b-nvfp4-learnings Core Invariants",
       "repository": "hf-nvidia-nvidia-nemotron-3.5-super-vl-120b-a12b-nvfp4-learnings",
       "source_version": "HEAD",
-      "content_hash": "2fd3349527f1bf17ecbdc85eaf514357dcef35d51f8fbc2bf476aa08728a99a6",
+      "content_hash": "8f8f4e1bd3dbbfb5d2ba87f4529fd265a17f0ec27eb05f0c141eadc3fa72dcdc",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T02:12:35.844Z"
+      "persisted_at": "2026-12-30T05:09:48.919Z"
     },
     "learn-huggingface-mistralai-timestral-209m": {
       "learning_id": "learn-huggingface-mistralai-timestral-209m",
@@ -322049,8 +322059,8 @@
       "slug": "octodns-octodns",
       "platform": "github",
       "source_url": "https://github.com/octodns/octodns",
-      "source_version": "01ec548b",
-      "content_hash": "6c42cc642bd54fbb9e1db13408395bfcd8b6f8f2d2bbe7066f4c7c3dc20b71db",
+      "source_version": "5b13e852",
+      "content_hash": "8af98317d60b7c9af97f483e0ba9a5436b739b6f3adfc14b9fc735da52a4c732",
       "dossier_path": "07_PROJECT_LEARNING/octodns-octodns-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/octodns-octodns-learnings.md",
       "promoted_rules": [
@@ -322103,6 +322113,11 @@
           "number": 16329,
           "title": "Empirical Invariant Guard in 5716bb8b4a83463a8124d513de8000f2.md",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16562,
+          "title": "Empirical Invariant Guard in e5974b7b2ca247d0b0cda82366fbfac2.md",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -322110,7 +322125,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T22:25:13.682Z",
+      "verified_at": "2026-12-30T05:09:38.329Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -322152,10 +322167,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-octodns-octodns-technical-construction-intelligence-octodns-octodns-core-invaria.md",
       "title": "Technical Construction Intelligence: octodns/octodns Core Invariants",
       "repository": "octodns/octodns",
-      "source_version": "01ec548b",
-      "content_hash": "f359366292c22527c55af6755c4c8fb24f2e8191f484de57e6fb02915191cfc1",
+      "source_version": "5b13e852",
+      "content_hash": "f3f85dbb5c77185eddb37a18fe034e2b6c78011ef66c32baa44e2bdc190b1e77",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T22:25:15.400Z"
+      "persisted_at": "2026-12-30T05:09:39.672Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-octodns-octodns": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-octodns-octodns",
@@ -322164,10 +322179,10 @@
       "relative_path": "08_VERIFICATION/octodns-octodns-verification-protocol-empirical-defect-shield-for-octodns-octodn.md",
       "title": "Verification Protocol: Empirical Defect Shield for octodns/octodns",
       "repository": "octodns/octodns",
-      "source_version": "01ec548b",
-      "content_hash": "b69e0b162ca6ccb8f38ee0a7e6e232fb2d10ec2c7bf9ac110506ffd9f2fb35d4",
+      "source_version": "5b13e852",
+      "content_hash": "f48e4d5f2d4017ad5100fe549b761db449fe338185ba57ff5f15a425eefa0d14",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T22:25:15.848Z"
+      "persisted_at": "2026-12-30T05:09:40.014Z"
     },
     "rule-9313": {
       "learning_id": "rule-9313",
@@ -331192,9 +331207,9 @@
       "title": "Technical Construction Intelligence: octodns-octodns-learnings Core Invariants",
       "repository": "octodns-octodns-learnings",
       "source_version": "HEAD",
-      "content_hash": "fadcd36098510f930077210bfa0c2b8fb1ec6c40309109608fc4d5d1d11a8e2c",
+      "content_hash": "6235166c6eae9713e7851dd5a2284dcc7665615ed112dec0a8e6c1e6680e3365",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T22:25:29.034Z"
+      "persisted_at": "2026-12-30T05:09:52.621Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-octodns-octodns-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-octodns-octodns-learnings",
@@ -331204,9 +331219,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for octodns-octodns-learnings",
       "repository": "octodns-octodns-learnings",
       "source_version": "HEAD",
-      "content_hash": "de82ba1d900ed3b1e010bdb75f1e78a20072f1fd91ef393a3a201d0ddfc184cc",
+      "content_hash": "93b4bc1591b2d4da169f8dfce03faa3aa5ceee2d681b5295971ba9dd98cae270",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T22:25:29.469Z"
+      "persisted_at": "2026-12-30T05:09:52.964Z"
     },
     "domain_intelligence-quality-verification-intelligence-aleo-labs-protocol-snarkos-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-aleo-labs-protocol-snarkos-core-invariants",
@@ -603126,6 +603141,96 @@
       "content_hash": "98f2aaebb0175f6132860d715bef81864d16363588c8a0fb1159479a2a9b4f4a",
       "domain_letter": "H",
       "persisted_at": "2026-12-30T04:55:36.936Z"
+    },
+    "rule-16561": {
+      "learning_id": "rule-16561",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16561,
+      "title": "restore Windows logins after temporary credential failures",
+      "source_url": "https://github.com/MetrolistGroup/Metrolist",
+      "source_version": "e009c9a0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T05:09:35.379Z"
+    },
+    "candidate_directive-restore-windows-logins-after-temporary-credential-failures": {
+      "item_id": "candidate_directive-restore-windows-logins-after-temporary-credential-failures",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-E5M2-restore-windows-logins-after-temporary-credential-failures.md",
+      "title": "restore Windows logins after temporary credential failures",
+      "repository": "MetrolistGroup/Metrolist",
+      "source_version": "e009c9a0",
+      "content_hash": "8e48faf566cb8e237a01eb6f021141126de3e832492182319eab809313c73734",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-30T05:09:36.363Z"
+    },
+    "rule-16562": {
+      "learning_id": "rule-16562",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16562,
+      "title": "Empirical Invariant Guard in e5974b7b2ca247d0b0cda82366fbfac2.md",
+      "source_url": "https://github.com/octodns/octodns",
+      "source_version": "5b13e852",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T05:09:38.329Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-e5974b7b2ca247d0b0cda82366fbfac2-md": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-e5974b7b2ca247d0b0cda82366fbfac2-md",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EHUY-empirical-invariant-guard-in-e5974b7b2ca247d0b0cda82366fbfac2-md.md",
+      "title": "Empirical Invariant Guard in e5974b7b2ca247d0b0cda82366fbfac2.md",
+      "repository": "octodns-octodns-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7e3f14423fce8d9890a374403188010be39d40588748981ae717316b3a024e1e",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-30T05:09:52.234Z"
+    },
+    "rule-16563": {
+      "learning_id": "rule-16563",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16563,
+      "title": "Hand the thread back during queries that never wait",
+      "source_url": "https://github.com/HelixDB/helix-db",
+      "source_version": "05b26e53",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T05:09:43.663Z"
+    },
+    "candidate_directive-hand-the-thread-back-during-queries-that-never-wait": {
+      "item_id": "candidate_directive-hand-the-thread-back-during-queries-that-never-wait",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EBWJ-hand-the-thread-back-during-queries-that-never-wait.md",
+      "title": "Hand the thread back during queries that never wait",
+      "repository": "HelixDB/helix-db",
+      "source_version": "05b26e53",
+      "content_hash": "66e6b72c9ac81eaf1d9279f17b2fa271905c045ae8d3eb355b75cb14c3b167d0",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-30T05:09:44.517Z"
+    },
+    "candidate_directive-auth-restore-windows-logins-after-temporary-credential-failures": {
+      "item_id": "candidate_directive-auth-restore-windows-logins-after-temporary-credential-failures",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EG4B-auth-restore-windows-logins-after-temporary-credential-failures.md",
+      "title": "auth): restore Windows logins after temporary credential failures",
+      "repository": "metrolistgroup-metrolist-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b74c1bd74cf0185a7011968da4dd2cb1d211fa36bf1b94920c1d8a2f367dde26",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-30T05:09:49.980Z"
     }
   },
   "ai-builder-brain": {

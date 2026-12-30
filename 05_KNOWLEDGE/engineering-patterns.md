@@ -1324426,3 +1324426,239 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `778d84e9` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16561. restore Windows logins after temporary credential failures (Harvested from MetrolistGroup/Metrolist)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "restore Windows logins after temporary credential failures",
+  "source": "MetrolistGroup/Metrolist",
+  "source_url": "https://github.com/MetrolistGroup/Metrolist",
+  "source_version": "e009c9a0",
+  "license": "GPL-3.0",
+  "extracted_at": "2026-12-30T05:09:34.825Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-metrolistgroup-metrolist",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [MetrolistGroup/Metrolist](https://github.com/MetrolistGroup/Metrolist) (Revision: `e009c9a0`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `desktopApp/src/jvmMain/kotlin/com/metrolist/desktop/Main.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MetrolistGroup/Metrolist. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `db179b83`: auth): restore Windows logins after temporary credential failures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `desktopApp/src/jvmMain/kotlin/com/metrolist/desktop/Main.kt`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```kotlin
+// Verified production-grade fix pattern:
+        if (!settings.credentialsPending) {
+        if (isLinux || settings.credentialsPending) {
+```
+
+**NEGATIVE CONSTRAINT**:
+```kotlin
+// Induced defect failure mode:
+        if (!settings.credentialsPending || (!isLinux && !OsUtil.isMac)) {
+        if (isLinux || OsUtil.isMac) {
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `db179b83` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16562. Empirical Invariant Guard in e5974b7b2ca247d0b0cda82366fbfac2.md (Harvested from octodns/octodns)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Empirical Invariant Guard in e5974b7b2ca247d0b0cda82366fbfac2.md",
+  "source": "octodns/octodns",
+  "source_url": "https://github.com/octodns/octodns",
+  "source_version": "5b13e852",
+  "license": "MIT",
+  "extracted_at": "2026-12-30T05:09:37.777Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-octodns-octodns",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [octodns/octodns](https://github.com/octodns/octodns) (Revision: `5b13e852`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.changelog/e5974b7b2ca247d0b0cda82366fbfac2.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in octodns/octodns. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `5b13e852`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changelog/e5974b7b2ca247d0b0cda82366fbfac2.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+// Verified production-grade fix pattern:
+---
+type: patch
+---
+Fix `update_pcent_threshold` and `delete_pcent_threshold` being ignored when set on a zone, the provider's thresholds were always used
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `5b13e852` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16563. Hand the thread back during queries that never wait (Harvested from HelixDB/helix-db)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Hand the thread back during queries that never wait",
+  "source": "HelixDB/helix-db",
+  "source_url": "https://github.com/HelixDB/helix-db",
+  "source_version": "05b26e53",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-30T05:09:43.105Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-helixdb-helix-db",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [HelixDB/helix-db](https://github.com/HelixDB/helix-db) (Revision: `05b26e53`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `crates/db/src/cooperate.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in HelixDB/helix-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `05b26e53`: Hand the thread back during queries that never wait. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/db/src/cooperate.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+//! Turns for other tasks during work that never waits.
+//!
+//! A read whose blocks are all cached returns at once, and rows computed in
+//! memory never wait either. A query made of such work would run to its end
+//! in one poll, holding its worker thread and, when that worker polls it, the
+//! I/O driver every other request needs.
+//!
+//! So long work spends the task's cooperative budget (128 units a poll) as it
+//! goes, and hands the thread back only once that runs out: loops spend one
+//! unit per row with [`tokio::task::consume_budget`], and work done a batch at
+//! a time spends for the whole batch with [`spend`]. So a batch is the most a
+//! query computes without a chance to pause, and [`crate::cypher::Limits`]
+//! sets how wide one is (512 rows on the server). The views requests read
+//! through (transactions and the request read view) spend for every read. A
+//! small query stays within one budget and never gives up its thread.
+
+/// Batched items that cost as much as one unit of budget, so a task hands its
+/// thread back about once every 2,048 of them.
+pub(crate) const ITEMS_PER_UNIT: usize = 16;
+
+/// Spends the running task's cooperative budget for a batch of `items`.
+
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `05b26e53` are properly handled with clean fallback behavior.

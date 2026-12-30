@@ -3973,10 +3973,10 @@
     "repository": "HelixDB/helix-db",
     "platform": "github",
     "sourceUrl": "https://github.com/HelixDB/helix-db",
-    "sourceVersion": "79313511",
+    "sourceVersion": "05b26e53",
     "license": "Apache-2.0",
-    "contentHash": "f901d5be28279bfce7affe5ced662ea8a787f82747b15abf8fef8355fb200548",
-    "lastHarvestedAt": "2026-12-28T19:19:37.262Z",
+    "contentHash": "f332ad480fffe66eaea4c4cdc050a5bc8aa3a3cd45ef46427b1ff6a12c2c1566",
+    "lastHarvestedAt": "2026-12-30T05:09:44.103Z",
     "learningId": "learn-github-helixdb-helix-db"
   },
   "microsoft-fluentui": {
@@ -5463,10 +5463,10 @@
     "repository": "octodns/octodns",
     "platform": "github",
     "sourceUrl": "https://github.com/octodns/octodns",
-    "sourceVersion": "01ec548b",
+    "sourceVersion": "5b13e852",
     "license": "MIT",
-    "contentHash": "6c42cc642bd54fbb9e1db13408395bfcd8b6f8f2d2bbe7066f4c7c3dc20b71db",
-    "lastHarvestedAt": "2026-12-28T22:25:14.293Z",
+    "contentHash": "8af98317d60b7c9af97f483e0ba9a5436b739b6f3adfc14b9fc735da52a4c732",
+    "lastHarvestedAt": "2026-12-30T05:09:38.875Z",
     "learningId": "learn-github-octodns-octodns"
   },
   "netflix-dynomite": {
@@ -8275,8 +8275,8 @@
     "sourceUrl": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4",
     "sourceVersion": "hf-nvidia-nvidia-nemotron-3.5-super-vl-120b-a12b-nvfp4",
     "license": "Open-Source",
-    "contentHash": "1a76dc69f675b9fa72d441cf5507f0e700931f60c55aaa5245e179df2e5187c4",
-    "lastHarvestedAt": "2026-12-22T02:12:15.563Z",
+    "contentHash": "5c5ed432be36749dafa6ef7a2287128f1d635b35cc871db2d7db87b5e590e39e",
+    "lastHarvestedAt": "2026-12-30T05:09:27.942Z",
     "learningId": "learn-huggingface-nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b-nvfp4"
   },
   "sventiigi-whatsnewkit": {
@@ -12663,10 +12663,10 @@
     "repository": "MetrolistGroup/Metrolist",
     "platform": "github",
     "sourceUrl": "https://github.com/MetrolistGroup/Metrolist",
-    "sourceVersion": "59287faa",
+    "sourceVersion": "e009c9a0",
     "license": "GPL-3.0",
-    "contentHash": "4c3079b2c1f986307ce36b0a0b77b3b18260e87c59d0ca9ba8c7fe3841cd1678",
-    "lastHarvestedAt": "2026-12-23T04:51:53.526Z",
+    "contentHash": "ff0512b3c348c6798cac79a3cdad08d2c74a86bca7c69605d39d2e847c57489a",
+    "lastHarvestedAt": "2026-12-30T05:09:35.900Z",
     "learningId": "learn-github-metrolistgroup-metrolist"
   },
   "ganymedenil-document.ai": {

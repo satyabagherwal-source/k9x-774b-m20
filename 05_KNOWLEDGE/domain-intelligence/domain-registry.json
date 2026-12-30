@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T04:55:39.797Z",
+  "last_updated": "2026-12-30T05:09:52.621Z",
   "total_records": 5027,
   "domains": {
     "A": {
@@ -17263,8 +17263,8 @@
       "title": "Architecture Intelligence: HelixDB/helix-db Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-helixdb-helix-db-architecture-intelligence-helixdb-helix-db-core-invariants.md",
       "repository": "HelixDB/helix-db",
-      "content_hash": "92f3ef50eaae522d279192ee70efa78a9e2e0f74c0ea187d1b79b70a2edb92bd",
-      "created_at": "2026-12-22T17:27:49.180Z"
+      "content_hash": "3b0d7c254cc0615a0919b4f338f2a38fc48b4eb1e21dbd0ad4aae8972f8b3427",
+      "created_at": "2026-12-30T05:09:44.895Z"
     },
     "DOM-D-C8957CC0": {
       "record_id": "DOM-D-C8957CC0",
@@ -25772,8 +25772,8 @@
       "title": "Architecture Intelligence: MetrolistGroup/Metrolist Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-metrolistgroup-metrolist-architecture-intelligence-metrolistgroup-metrolist-core.md",
       "repository": "MetrolistGroup/Metrolist",
-      "content_hash": "32e9f33700a72a94d9d485931638a35d47b8ae54a6f10f9bfd6e5d77f78ec4f8",
-      "created_at": "2026-12-23T04:51:54.469Z"
+      "content_hash": "7f9df9b7f85a098a3ee88bcb062a2bb813457b1ab710486a1203540896ee59a2",
+      "created_at": "2026-12-30T05:09:36.758Z"
     },
     "domain_intelligence-architecture-intelligence-ehpanda-team-ehpanda-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ehpanda-team-ehpanda-core-invariants",
@@ -25799,8 +25799,8 @@
       "title": "Architecture Intelligence: metrolistgroup-metrolist-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-metrolistgroup-metrolist-learnings-architecture-intelligence-metrolistgroup-metr.md",
       "repository": "metrolistgroup-metrolist-learnings",
-      "content_hash": "4060017e9717ba71449825eddb1b479afe429406d13a5e74b08490949b88a84a",
-      "created_at": "2026-12-23T04:52:12.557Z"
+      "content_hash": "31a40e992cdf80ecb7db23d64f0973c53182ffd7152524e0a294787a7653340b",
+      "created_at": "2026-12-30T05:09:50.362Z"
     },
     "domain_intelligence-architecture-intelligence-ehpanda-team-ehpanda-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ehpanda-team-ehpanda-learnings-core-invariants",
@@ -30659,8 +30659,8 @@
       "title": "Research & Knowledge Intelligence: nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b-nvfp4-research-knowledge-intell.md",
       "repository": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4",
-      "content_hash": "5be5aaa7af314e86968647d02bae89bca2d03b30acb13c30c19126a6ffaa74c8",
-      "created_at": "2026-12-22T02:12:15.953Z"
+      "content_hash": "331d18beaae9ac0b16b2ad5c789560a962a9c299455dce75f27c8b32f5858e2f",
+      "created_at": "2026-12-30T05:09:28.364Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b",
@@ -30668,8 +30668,8 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nvidia-nemotron-3.5-super-vl-120b-a12b-nvfp4-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b-nvfp4-learnings-research-knowle.md",
       "repository": "hf-nvidia-nvidia-nemotron-3.5-super-vl-120b-a12b-nvfp4-learnings",
-      "content_hash": "2fd3349527f1bf17ecbdc85eaf514357dcef35d51f8fbc2bf476aa08728a99a6",
-      "created_at": "2026-12-22T02:12:35.844Z"
+      "content_hash": "8f8f4e1bd3dbbfb5d2ba87f4529fd265a17f0ec27eb05f0c141eadc3fa72dcdc",
+      "created_at": "2026-12-30T05:09:48.919Z"
     },
     "DOM-H-1449F81D": {
       "record_id": "DOM-H-1449F81D",
@@ -35374,8 +35374,8 @@
       "title": "Technical Construction Intelligence: octodns/octodns Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-octodns-octodns-technical-construction-intelligence-octodns-octodns-core-invaria.md",
       "repository": "octodns/octodns",
-      "content_hash": "f359366292c22527c55af6755c4c8fb24f2e8191f484de57e6fb02915191cfc1",
-      "created_at": "2026-12-28T22:25:15.400Z"
+      "content_hash": "f3f85dbb5c77185eddb37a18fe034e2b6c78011ef66c32baa44e2bdc190b1e77",
+      "created_at": "2026-12-30T05:09:39.672Z"
     },
     "DOM-D-9B951EAF": {
       "record_id": "DOM-D-9B951EAF",
@@ -37879,8 +37879,8 @@
       "title": "Technical Construction Intelligence: octodns-octodns-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-octodns-octodns-learnings-technical-construction-intelligence-octodns-octodns-le.md",
       "repository": "octodns-octodns-learnings",
-      "content_hash": "fadcd36098510f930077210bfa0c2b8fb1ec6c40309109608fc4d5d1d11a8e2c",
-      "created_at": "2026-12-28T22:25:29.034Z"
+      "content_hash": "6235166c6eae9713e7851dd5a2284dcc7665615ed112dec0a8e6c1e6680e3365",
+      "created_at": "2026-12-30T05:09:52.621Z"
     },
     "domain_intelligence-quality-verification-intelligence-aleo-labs-protocol-snarkos-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-aleo-labs-protocol-snarkos-core-invariants",
