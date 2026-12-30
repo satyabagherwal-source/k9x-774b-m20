@@ -22749,3 +22749,5 @@ Every entry in this ledger must capture:
 | `learn-github-fastapi-fastapi` | `https://github.com/tiangolo/fastapi` | `a9b888c8` | Multi-dimensional audit evidence | 2026-12-30T01:45:41.758Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `f0d226a7` | Multi-dimensional audit evidence | 2026-12-30T01:45:48.474Z |
 | `learn-github-doobidoo-mcp-memory-service` | `https://github.com/doobidoo/mcp-memory-service` | `28b758e8` | Multi-dimensional audit evidence | 2026-12-30T01:45:50.439Z |
+| `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `2989f9ca` | Multi-dimensional audit evidence | 2026-12-30T02:00:09.919Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `709b55b4` | Multi-dimensional audit evidence | 2026-12-30T02:00:14.622Z |

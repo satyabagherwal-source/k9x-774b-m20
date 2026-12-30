@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T01:46:03.010Z",
+  "last_updated": "2026-12-30T02:00:25.586Z",
   "directives": [
     {
       "id": "CD-001",
@@ -194922,14 +194922,14 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-AW6K",
+      "id": "CD-MVAP",
       "directive_title": "panels): show and drag the layer panel's scrollbars",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-AW6K-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-MVAP-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-29",
+      "date_staged": "2026-12-30",
       "domain_letter": "K"
     },
     {
@@ -205132,6 +205132,55 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-30",
       "domain_letter": "B"
+    },
+    {
+      "id": "CD-MR2D",
+      "directive_title": "report templates that could not run without an interactsh client",
+      "source_repo": "projectdiscovery-nuclei-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-MR2D-report-templates-that-could-not-run-without-an-interactsh-client.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-30",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-MTB0",
+      "directive_title": "Add ARC dataset for puzzle ea786f4a",
+      "source_repo": "nucleoidai-nucleoid-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-MTB0-add-arc-dataset-for-puzzle-ea786f4a.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-30",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-D9535D",
+      "directive_title": "report templates that could not run without an interactsh client",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "projectdiscovery-nuclei",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-D9535D-report-templates-that-could-not-run-with.md",
+      "staged_date": "2026-12-30"
+    },
+    {
+      "id": "CD-REV-4C005D",
+      "directive_title": "Add ARC dataset for puzzle ea786f4a",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "nucleoidai-nucleoid",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-4C005D-add-arc-dataset-for-puzzle-ea786f4a.md",
+      "staged_date": "2026-12-30"
+    },
+    {
+      "id": "CD-REV-5AB96D",
+      "directive_title": "panels): show and drag the layer panel's scrollbars",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-5AB96D-panels-show-and-drag-the-layer-panel-s-s.md",
+      "staged_date": "2026-12-30"
     }
   ]
 }

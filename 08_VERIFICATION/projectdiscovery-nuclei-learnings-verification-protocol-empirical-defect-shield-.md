@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-29T00:39:05.962Z",
+  "timestamp": "2026-12-30T02:00:19.880Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-projectdiscovery-nuclei-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [projectdiscovery-nuclei-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-29T00:39:05.962Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-30T02:00:19.880Z`  
 > **Learning ID**: `LEARN-EVO-projectdiscovery-nuclei-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source**: github ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
-> **Source Version**: `42800df2`  
+> **Source Version**: `2989f9ca`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T00:38:48.255Z  
+> **Timestamp**: 2026-12-30T02:00:07.935Z  
 > **Learning ID**: `learn-github-projectdiscovery-nuclei`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T00:38:48.248Z  
+> **Harvest Timestamp**: 2026-12-30T02:00:07.759Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Nuclei is a fast, customizable vulnerability scanner powered by the global security community and built on a simple YAML-based DSL, enabling collaboration to tackle trending vulnerabilities on the internet. It helps you find vulnerabilities in your applications, APIs, networks, DNS, and cloud configurations.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 34093 stars
+- **Stars / Engagement**: 34127 stars
 
 ---
 
@@ -2050,472 +2050,401 @@ func (w *WorkPool) resize(ctx context.Context, config WorkPoolConfig) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `42800df2` (2026-12-28)
-**Commit Message**: fix(js): preserve falsy return values in pooled execution (#9289)
+### Incident Patch 1: `2989f9ca` (2026-12-29)
+**Commit Message**: fix: report templates that could not run without an interactsh client (#9296)
 
-**File**: `pkg/js/compiler/pool.go` (modified, +20/-1)
+**File**: `internal/runner/runner.go` (modified, +16/-0)
 ```diff
-@@ -157,6 +157,7 @@ func executeWithPoolingProgram(ctx context.Context, p *goja.Program, args *Execu
- 	runtime := gojapool.Get().(*goja.Runtime)
+@@ -29,6 +29,7 @@ import (
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/loader/parser"
+ 	outputstats "github.com/projectdiscovery/nuclei/v3/pkg/output/stats"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/scan/events"
++	tmplexecutils "github.com/projectdiscovery/nuclei/v3/pkg/tmplexec/utils"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/utils/json"
+ 	uncoverlib "github.com/projectdiscovery/uncover"
+ 	pdcpauth "github.com/projectdiscovery/utils/auth/pdcp"
+@@ -992,6 +993,10 @@ func (r *Runner) RunEnumeration() error {
+ 	// positions dropped before the engine applies them.
+ 	r.applyInputsDigest()
  
- 	var buff bytes.Buffer
-+	var falsyReturn bool
- 	opts.exports = make(map[string]interface{})
++	// a new scan starts with no interactsh failures recorded: the count lives in
++	// the process-wide stats store, and this scan's summary must report its own
++	tmplexecutils.ResetInteractshUnavailable()
++
+ 	// display execution info like version , templates used etc
+ 	r.displayExecutionInfo(store)
  
- 	session := newSession(sessionConfig{
-@@ -174,6 +175,20 @@ func executeWithPoolingProgram(ctx context.Context, p *goja.Program, args *Execu
- 			_ = runtime.GlobalObject().Delete(exportToken)
- 		},
- 		finalizeResult: func(runtime *goja.Runtime, val goja.Value) (goja.Value, error) {
-+			if val == nil || goja.IsUndefined(val) || goja.IsNull(val) {
-+				return runtime.ToValue(buff.String()), nil
-+			}
-+			// Keep explicit falsy return values (false, 0, -0, NaN, 0n, "")
-+			// unstringified so result.ToBoolean() stays false instead of
-+			// flipping to true on strings like "false", "0", or "NaN".
-+			if !val.ToBoolean() {
-+				if buff.Len() == 0 {
-+					return val, nil
-+				}
-+				// a script that exported output keeps it in response, but its
-+				// falsy last value still makes the run unsuccessful
-+				falsyReturn = true
-+			}
- 			exported := val.Export()
- 			if exported != nil {
- 				// append last value to output
-@@ -195,7 +210,11 @@ func executeWithPoolingProgram(ctx context.Context, p *goja.Program, args *Execu
- 			gologger.Warning().Msgf("js runtime did not terminate after interrupt; abandoning it to avoid concurrent use: %s", err)
- 		},
+@@ -1085,6 +1090,17 @@ func (r *Runner) RunEnumeration() error {
+ 		}
+ 	}
+ 
++	// A template that could not run for want of an interaction URL is counted
++	// while the scan runs, so it is reported here rather than with the startup
++	// statistics: "no results found" must not stand in for "did not run". The
++	// cause goes with it, once, at the level the count below is printed at, so
++	// -silent shows both lines or neither: the per-request warning is hidden at
++	// the default verbosity.
++	if cause := tmplexecutils.InteractshUnavailableCause(); cause != "" {
++		gologger.Error().Label("WRN").Msgf("Could not get an interaction URL, so templates that need one cannot run: %s", cause)
++	}
++	stats.Display(templates.InteractshUnavailableStats)
++
+ 	// todo: error propagation without canonical straight error check is required by cloud?
+ 	// use safe dereferencing to avoid potential panics in case of previous unchecked errors
+ 	if v := ptrutil.Safe(results); !v.Load() {
+```
+
+**File**: `pkg/templates/cluster.go` (modified, +25/-0)
+```diff
+@@ -23,6 +23,7 @@ import (
+ 	protocolUtils "github.com/projectdiscovery/nuclei/v3/pkg/protocols/utils"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/scan"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/templates/types"
++	"github.com/projectdiscovery/nuclei/v3/pkg/tmplexec/utils"
+ 	cryptoutil "github.com/projectdiscovery/utils/crypto"
+ )
+ 
+@@ -350,6 +351,18 @@ func (e *ClusterExecuter) TemplateIDs(selection protocols.TemplateSelection) []s
+ 	return ids
+ }
+ 
++// noteInteractshUnavailable records every operator this target ran under its own
++// template ID when the error says the scan had no interactsh client, unless the
++// user turned interactsh off (-ni): then it is what they asked for.
++func (e *ClusterExecuter) noteInteractshUnavailable(err error, operators []*clusteredOperator) {
++	if e.options != nil && e.options.Options != nil && e.options.Options.NoInteractsh {
++		return
++	}
++	for _, operator := range operators {
++		utils.NoteInteractshUnavailable(operator.templateID, err)
++	}
++}
++
+ // TemplatePaths returns the paths of every member.
+ func (e *ClusterExecuter) TemplatePaths() []string {
+ 	paths := make([]string, 0, len(e.operators))
+@@ -460,6 +473,14 @@ func (e *ClusterExecuter) Execute(ctx *scan.ScanContext) (bool, error) {
+ 		}
  	})
--	return session.run()
-+	val, err := session.run()
-+	if err == nil && falsyReturn {
-+		opts.resultSuccess = false
-+	}
-+	return val, err
- }
  
- func registerExportHelpers(runtime *goja.Runtime, opts *ExecuteOptions, buff *bytes.Buffer) {
++	// A clustered request runs the protocol directly, so it never reaches the
++	// runner that records a template which could not run for want of an
++	// interaction URL. Each member is recorded under its own template ID: the
++	// summary names templates, and the cluster has no ID of its own.
++	if err != nil {
++		e.noteInteractshUnavailable(err, clusterOperators)
++	}
++
+ 	// Fallback: if callback was never called and matcher-status is enabled,
+ 	// write failure events for each operator in the cluster
+ 	if !callbackCalled.Load() && e.options.Options.MatcherStatus {
+@@ -558,6 +579,10 @@ func (e *ClusterExecuter) ExecuteWithResults(ctx *scan.ScanContext) ([]*output.R
+ 	})
+ 	if err != nil {
+ 		ctx.LogError(err)
++		// a clustered request runs the protocol directly, so it never reaches the
++		// runner that records a template which could not run for want of an
++		// interaction URL; each member is recorded under its own template ID
++		e.noteInteractshUnavailable(err, clusterOperators)
+ 	}
+ 
+ 	// The skip is logged on ctx above, so the caller does not warn about it as
 ```
 
-**File**: `pkg/js/compiler/pool_falsy_result_test.go` (added, +315/-0)
+**File**: `pkg/templates/cluster_interactsh_report_test.go` (added, +83/-0)
 ```diff
-@@ -0,0 +1,315 @@
-+package compiler
+@@ -0,0 +1,83 @@
++package templates //nolint:testpackage // it builds the unexported ClusterExecuter
 +
++//nolint:depguard // No depguard rules are configured, so its default list allows only the standard library.
 +import (
-+	"math"
-+	"math/big"
++	"context"
++	"errors"
++	"fmt"
 +	"testing"
-+	"time"
 +
-+	"github.com/projectdiscovery/goja"
++	"github.com/stretchr/testify/require"
++
++	"github.com/projectdiscovery/nuclei/v3/internal/tests/testutils"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/contextargs"
++	commoninteractsh "github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/interactsh"
++	"github.com/projectdiscovery/nuclei/v3/pkg/scan"
++	templateTypes "github.com/projectdiscovery/nuclei/v3/pkg/templates/types"
++	tmplexecutils "github.com/projectdiscovery/nuclei/v3/pkg/tmplexec/utils"
 +	"github.com/projectdiscovery/nuclei/v3/pkg/types"
-+	"github.com/stretchr/testify/require"
++	"github.com/projectdiscovery/nuclei/v3/pkg/utils/stats"
 +)
 +
-+func TestPooledFalsyReturnPreservesSuccessAndValue(t *testing.T) {
-+	run := func(t *testing.T, script string) ExecuteResult {
-+		t.Helper()
-+		compiled, err := SourceAutoMode(script, false)
-+		require.NoError(t, err)
-+		res, err := New().ExecuteWithOptions(t.Context(), compiled, NewExecuteArgs(), &ExecuteOptions{
-+			Source:          &script,
-+			TimeoutVariants: &types.Timeouts{JsCompilerExecutionTimeout: 5 * time.Second},
-+		})
-+		require.NoError(t, err)
-+		return res
-+	}
++// the key the summary reads, see tmplexec/utils
++const interactshUnavailableStatKey = "interactsh-unavailable-requests"
 +
-+	assertBigIntZero := func(t *testing.T, got any) {
-+		t.Helper()
-+		bi, ok := got.(*big.Int)
-+		require.True(t, ok, "expected *big.Int, got %T (%v)", got, got)
-+		require.Zero(t, bi.Sign())
-+	}
-+
-+	assertNaN := func(t *testing.T, got any) {
-+		t.Helper()
-+		f, ok := got.(float64)
-+		require.True(t, ok, "expected float64, got %T (%v)", got, got)
-+		require.True(t, math.IsNaN(f), "expected NaN, got %v", f)
-+	}
-+
-+	assertNegZero := func(t *testing.T, got any) {
-+		t.Helper()
-+		f, ok := got.(float64)
-+		require.True(t, ok, "expected float64, got %T (%v)", got, got)
-+		require.Equal(t, 0.0, f)
-+		require.True(t, math.Signbit(f), "expected negative zero, got %v", f)
-+	}
-+
-+	cases := []struct {
-+		name      string
-+		pooled    string
-+		nonPooled string
-+		wantTag   string
-+		checkResp func(t *testing.T, got any)
-+		// pooledResp, when set, is the response the pooled script must give:
-+		// output written with Export stays in it
-+		pooledResp any
-+	}{
-+		{
-+			name:      "false with ExportAs",
-+			pooled:    `ExportAs("tag", "v"); return false;`,
-+			nonPooled: `false;`,
-+			wantTag:   "v",
-+			checkResp: func(t *testing.T, got any) { require.Equal(t, false, got) },
-+		},
-+		{
-+			name:      "zero with ExportAs",
-+			pooled:    `ExportAs("tag", "v"); return 0;`,
-+			nonPooled: `0;`,
-+			wantTag:   "v",
-+			checkResp: func(t *testing.T, got any) { require.Equal(t, int64(0), got) },
-+		},
-+		{
-+			name:      "negative zero with ExportAs",
-+			pooled:    `ExportAs("tag", "v"); return -0;`,
-+			nonPooled: `-0;`,
-+			wantTag:   "v",
-+			checkResp: assertNegZero,
-+		},
-+		{
-+			name:      "NaN with ExportAs",
-+			pooled:    `ExportAs("tag", "v"); return NaN;`,
-+			nonPooled: `NaN;`,
-+			wantTag:   "v",
-+			checkResp: assertNaN,
-+		},
-+		{
-+			name:      "0n with ExportAs",
-+			pooled:    `ExportAs("tag", "v"); return 0n;`,
-+			nonPooled: `0n;`,
-+			wantTag:   "v",
-+			checkResp: assertBigIntZero,
-+		},
-+		{
-+			name:      "empty string with ExportAs",
-+			pooled:    `ExportAs("tag", "v"); return "";`,
-+			nonPooled: `"";`,
-+			wantTag:   "v",
-+			checkResp: func(t *testing.T, got any) { require.Equal(t, "", got) },
-+		},
-+		{
-+			name:      "false with Export only in comment",
-+			pooled:    "// Export check\nreturn false;",
-+			nonPooled: `false;`,
-+			checkResp: func(t *testing.T, got any) { require.Equal(t, false, got) },
-+		},
-+		{
-+			name:      "false with Export in untaken branch",
-+			pooled:    `if (false) { Export("never"); } return false;`,
-+			nonPooled: `false;`,
-+			checkResp: func(t *testing.T, got any) { require.Equal(t, false, got) },
-+		},
-+		{
-+			name:      "fulfilled falsy promise with ExportAs",
-+			pooled:    `ExportAs("tag", "v"); return Promise.resolve(false);`,
-+			nonPooled: `Promise.resolve(false);`,
-+			wantTag:   "v",
-+			checkResp: func(t *testing.T, got any) { require.Equal(t, false, got) },
-+		},
-+		{
-+			name:       "false after Export",
-+			pooled:     `Export("diag"); return false;`,
-+			nonPooled:  `false;`,
-+			checkResp:  func(t *testing.T, got any) { require.Equal(t, false, got) },
-+			pooledResp: "diagfalse",
-+		},
-+		{
-+			name:       "zero after Export",
-+			pooled:     `Export("diag"); return 0;`,
-+			nonPooled:  `0;`,
-+			checkResp:  func(t *testing.T, got any) { require.Equal(t, int64(0), got) },
-+			pooledResp: "diag0",
-+		},
-+		{
-+			name:       "NaN after Export",
-+			pooled:     `Export("diag"); return NaN;`,
-+			nonPooled:  `NaN;`,
-+			checkResp:  assertNaN,
-+			pooledResp: "diagNaN",
-+		},
-+		{
-+			name:       "0n after Export",
-+			pooled:     `Export("diag"); return 0n;`,
-+			nonPooled:  `0n;`,
-+			checkResp:  assertBigIntZero,
-+			pooledResp: `diag"0"`,
-+		},
-+		{
-+			name:       "empty string after Export",
-+			pooled:     `Export("diag"); return "";`,
-+			nonPooled:  `"";`,
-+			checkResp:  func(t *testing.T, got any) { require.Equal(t, "", got) },
-+			pooledResp: "diag",
-+		},
-+	}
-+
-+	for _, tc := range cases {
-+		t.Run(tc.name, func(t *testing.T) {
-+			nonPooledRes := run(t, tc.nonPooled)
-+			require.False(t, nonPooledRes.GetSuccess(), "non-pooled baseline should be falsy")
-+			tc.checkResp(t, nonPooledRes["response"])
-+
-+			pooledRes := run(t, tc.pooled)
-+			require.False(t, pooledRes.GetSuccess(), "pooled falsy return must not flip success to true")
-+			if tc.pool
-```
-
-**File**: `pkg/protocols/javascript/js_test.go` (modified, +81/-0)
-```diff
-@@ -347,6 +347,87 @@ func TestPreConditionWaitsForStreamLimit(t *testing.T) {
- 	require.Equal(t, int64(request.Requests()), progress.requests.Load())
- }
- 
-+// A pre-condition that enters the pooled runtime (for example via ExportAs or
-+// Export) must still gate the main script when it returns a falsy JS value.
++// A clustered request runs the protocol directly, so it never passes through the
++// runner that records a template which could not run for want of an interaction
++// URL. Each member has to be counted under its own template ID: the summary names
++// templates, and the cluster has no ID of its own.
 +//
-+//nolint:exhaustruct,exhaustruct_v5,paralleltest // fixtures keep zero-value defaults; the test options are global
-+func TestPreConditionPooledFalsyReturnSkipsMainScript(t *testing.T) {
-+	options := testutils.DefaultOptions.Copy()
-+	options.SetExecutionID(t.Name())
-+	testutils.Init(options)
-+	t.Cleanup(func() { testutils.Cleanup(options) })
++//nolint:exhaustruct,exhaustruct_v5,paralleltest // fixtures keep zero-value defaults
++func TestClusterReportsEveryMemberWithoutAnInteractshClient(t *testing.T) {
++	stats.NewEntry(interactshUnavailableStatKey, "Found %d template[s] that could not run without an interactsh client")
++	tmplexecutils.ResetInteractshUnavailable()
 +
-+	tests := []struct {
-+		name         string
-+		preCondition string
-+		wantMainRun  bool
-+	}{
-+		{
-+			name:         "false with ExportAs",
-+			preCondition: `ExportAs("probe", "checked"); return false;`,
-+		},
-+		{
-+			name:         "zero with ExportAs",
-+			preCondition: `ExportAs("probe", "checked"); return 0;`,
-+		},
-+		{
-+			name:         "NaN with ExportAs",
-+			preCondition: `ExportAs("probe", "checked"); return NaN;`,
-+		},
-+		{
-+			name:         "0n with ExportAs",
-+			preCondition: `ExportAs("probe", "checked"); return 0n;`,
-+		},
-+		{
-+			name:         "false with Export comment",
-+			preCondition: "// Export check\nreturn false;",
-+		},
-+		{
-+			name:         "false after Export",
-+			preCondition: `Export("banner"); return false;`,
-+		},
-+		{
-+			name:         "true with ExportAs runs main script",
-+			preCondition: `ExportAs("probe", "checked"); return true;`,
-+			wantMainRun:  true,
-+		},
++	failure := fmt.Errorf("could not evaluate helper expressions: %w",
++		commoninteractsh.ErrInteractshClientNotInitialized)
++	cluster := &ClusterExecuter{
++		requests:     failingRequest{err: failure},
++		templateType: templateTypes.HTTPProtocol,
++		operators:    []*clusteredOperator{{templateID: "a"}, {templateID: "b"}},
++		options:      &protocols.ExecutorOptions{Options: &types.Options{}, Output: testutils.NewMockOutputWriter(false)},
 +	}
++	input := contextargs.NewWithInput(context.Background(), "http://127.0.0.1")
 +
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			executorOptions := testutils.NewMockExecuterOptions(options, &testutils.TemplateInfo{ID: "pre-condition-pooled-falsy"})
-+			executorOptions.JsCompiler = templates.GetJsCompiler()
-+			executorOptions.Verified = true
-+			progress := &countingProgress{}
-+			executorOptions.Progress = progress
++	_, err := cluster.Execute(scan.NewScanContext(context.Background(), input))
++	require.Error(t, err)
++	require.True(t, errors.Is(err, commoninteractsh.ErrInteractshClientNotInitialized))
 +
-+			request := &javascript.Request{
-+				Args:         map[string]interface{}{},
-+				PreCondition: tt.preCondition,
-+				Code:         `"main-script-executed"`,
-+			}
-+			require.NoError(t, request.Compile(executorOptions))
-+
-+			var events []*output.InternalWrappedEvent
-+			target := contextargs.NewWithInput(context.Background(), "127.0.0.1:1")
-+			err := request.ExecuteWithResults(target, nil, nil, func(event *output.InternalWrappedEvent) {
-+				events = append(events, event)
-+			})
-+			require.NoError(t, err)
-+			require.Len(t, events, 1)
-+			require.Equal(t, int64(request.Requests()), progress.requests.Load())
-+
-+			if tt.wantMainRun {
-+				require.Equal(t, "main-script-executed", events[0].InternalEvent["response"])
-+				require.NotContains(t, events[0].InternalEvent, "error")
-+			} else {
-+				require.NotEqual(t, "main-script-executed", events[0].InternalEvent["response"])
-+				require.Contains(t, fmt.Sprint(events[0].InternalEvent["error"]), "pre-condition not satisfied")
-+			}
-+		})
-+	}
++	require.Equal(t, int64(2), stats.GetValue(interactshUnavailableStatKey),
++		"both members are counted, and the cluster is not counted as a third")
++	require.NotEmpty(t, tmplexecutils.InteractshUnavailableCause(), "the cause reaches the summary")
 +}
 +
- //nolint:exhaustruct,exhaustruct_v5,paralleltest // fixtures keep zero-value defaults; the test options are global
- func TestMatchedCountsEachPayloadResultOnce(t *testing.T) {
- 	options := testutils.DefaultOptions.Copy()
-```
-
----
-
-### Incident Patch 2: `1226d53d` (2026-12-28)
-**Commit Message**: fix(network): pass a context to the read that the exported helper makes (#9341)
-
-**File**: `pkg/protocols/network/request.go` (modified, +3/-1)
-```diff
-@@ -1037,7 +1037,9 @@ func ConnReadNWithTimeout(conn net.Conn, n int64, timeout time.Duration) ([]byte
- 	// matched against the first half. readExactly already collects a step's
- 	// prompt that way, with a short idle window after the first segment so a peer
- 	// that has finished talking does not hold the step for its whole timeout.
--	return readExactly(conn, n, timeout)
-+	// This helper is exported and carries no context of its own, so there is
-+	// nothing to cancel it with: the timeout is what bounds the read.
-+	return readExactly(context.Background(), conn, n, timeout)
- }
- 
- // markHostError checks if the error is a unreponsive host error and marks it
-```
-
----
-
-### Incident Patch 3: `f9279edc` (2026-12-28)
-**Commit Message**: fix(openapi): report a server URL that is relative and names no host (#9333)
-
-**File**: `pkg/input/formats/openapi/generator.go` (modified, +17/-0)
-```diff
-@@ -54,6 +54,7 @@ func GenerateRequestsFromSchema(schema *openapi3.T, opts formats.InputFormatOpti
- 		missingVarMap[param.Name] = struct{}{}
- 	}
- 
-+	usableServers := 0
- 	for _, serverURL := range schema.Servers {
- 		// A null entry in the `servers:` list decodes to a nil *Server, so skip
- 		// it rather than dereferencing it.
-@@ -66,6 +67,16 @@ func GenerateRequestsFromSchema(schema *openapi3.T, opts formats.InputFormatOpti
- 		if err != nil {
- 			return errors.Wrap(err, "could not parse server url")
- 		}
-+		// OAS allows a relative server URL such as "/v1", which only resolves
-+		// against the location the document is served from. A document read from
-+		// a file has no such location, so every request built from it would carry
-+		// no host: skip that server and say so, instead of generating nothing and
-+		// reporting success.
-+		if u.Scheme == "" || u.Host == "" {
-+			gologger.Warning().Msgf("openapi: skipping server %q: it is relative and names no host to send requests to\n", pathURL)
-+			continue
-+		}
-+		usableServers++
- 		baseURL := fmt.Sprintf("%s://%s", u.Scheme, u.Host)
- 		// A trailing slash, as in "https://host/", would double the slash in front of every path.
- 		serverPath := strings.TrimSuffix(u.Path, "/")
-@@ -103,6 +114,12 @@ func GenerateRequestsFromSchema(schema *openapi3.T, opts formats.InputFormatOpti
- 		}
- 	}
- 
-+	if usableServers == 0 {
-+		// A document whose only servers are relative names no host at all, which
-+		// is the same dead end as a document without servers.
-+		return errors.New("no servers with a host found in openapi schema")
++// With -ni the user turned interactsh off, so a clustered request without an
++// interaction URL is what they asked for: no member is counted and no cause is
++// recorded, and the request error is still returned.
++//
++//nolint:exhaustruct,exhaustruct_v5,paralleltest // fixtures keep zero-value defaults
++func TestClusterRecordsNothingWhenInteractshIsDisabled(t *testing.T) {
++	stats.NewEntry(interactshUnavailableStatKey, "Found %d template[s] that could not run without an interactsh client")
++	tmplexecutils.ResetInteractshUnavailable()
++
++	failure := fmt.Errorf("could not evaluate helper expressions: %w",
++		commoninteractsh.ErrInteractshClientNotInitialized)
++	cluster := &ClusterExecuter{
++		requests:     failingRequest{err: failure},
++		templateType: templateTypes.HTTPProtocol,
++		operators:    []*clusteredOperator{{templateID: "a"}, {templateID: "b"}},
++		options: &protocols.ExecutorOptions{
++			Options: &types.Options{NoInteractsh: true},
++			Output:  testutils.NewMockOutputWriter(false),
++		},
 +	}
++	input := contextargs.NewWithInput(context.Background(), "http://127.0.0.1")
 +
- 	if len(missingVarMap) > 0 && !opts.SkipFormatValidation {
- 		gologger.Error().Msgf("openapi: Found %d missing parameters, use -skip-format-validation flag to skip requests or update missing parameters generated in %s file,you can also specify these vars using -var flag in (key=value) format\n", len(missingVarMap), formats.DefaultVarDumpFileName)
- 		gologger.Verbose().Msgf("openapi: missing params: %+v", mapsutil.GetSortedKeys(missingVarMap))
++	_, err := cluster.Execute(scan.NewScanContext(context.Background(), input))
++	require.Error(t, err)
++	require.True(t, errors.Is(err, commoninteractsh.ErrInteractshClientNotInitialized))
++
++	require.Equal(t, int64(0), stats.GetValue(interactshUnavailableStatKey), "nothing is counted with -ni")
++	require.Empty(t, tmplexecutils.InteractshUnavailableCause(), "no cause is recorded with -ni")
++}
 ```
 
-**File**: `pkg/input/formats/openapi/server_url_test.go` (added, +76/-0)
+**File**: `pkg/templates/parser_stats.go` (modified, +3/-0)
 ```diff
-@@ -0,0 +1,76 @@
-+package openapi
-+
-+import (
+@@ -10,6 +10,9 @@ const (
+ 	SkippedUnverifiedJavascriptTemplateStats = "skipped-unverified-javascript-templates"
+ 	SkippedUnverifiedTemplateStats           = "skipped-unverified-templates"
+ 	SkippedWorkflowStepStats                 = "skipped-workflow-steps"
++	// InteractshUnavailableStats counts templates that could not run because the
++	// scan had no interactsh client, so their requests never left.
++	InteractshUnavailableStats = "interactsh-unavailable-requests"
+ 
+ 	ExcludedCodeTemplateStats           = "excluded-code-templates"
+ 	ExcludedDASTTemplateStats           = "excluded-dast-templates"
+```
+
+**File**: `pkg/templates/stats.go` (modified, +4/-0)
+```diff
+@@ -20,6 +20,10 @@ var templateStatEntries = []templateStatEntry{
+ 		name:        TemplateRuntimeWarningStats,
+ 		description: "Found %d templates with runtime error (use -validate flag for further examination)",
+ 	},
++	{
++		name:        InteractshUnavailableStats,
++		description: "Found %d template[s] that could not run without an interactsh client (check -iserver and network access to the OAST server)",
++	},
+ 	{
+ 		name:        SkippedUnverifiedCodeTemplateStats,
+ 		description: "Found %d unsigned or tampered code template (carefully examine before using it & use -sign flag to sign them)",
+```
+
+**File**: `pkg/tmplexec/flow/flow_error_contract_test.go` (modified, +71/-0)
+```diff
+@@ -9,6 +9,7 @@ import (
+ 	"net/http/httptest"
+ 	"os"
+ 	"path/filepath"
 +	"strings"
-+	"testing"
+ 	"sync/atomic"
+ 	"testing"
+ 
+@@ -18,9 +19,12 @@ import (
+ 	"github.com/stretchr/testify/require"
+ 
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/contextargs"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/interactsh"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/scan"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/templates"
++	tmplexecutils "github.com/projectdiscovery/nuclei/v3/pkg/tmplexec/utils"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/utils"
++	"github.com/projectdiscovery/nuclei/v3/pkg/utils/stats"
+ )
+ 
+ // flowOneRequestFailsTemplate runs a request that cannot connect and then a
+@@ -98,3 +102,70 @@ func TestFlowReportsFailedRequestOnce(t *testing.T) {
+ 	require.Contains(t, err.Error(), "got following errors while executing flow")
+ 	require.NotContains(t, logged.String(), "Could not execute request", "a flow does not warn per request")
+ }
 +
-+	"github.com/stretchr/testify/require"
++// flowNeedsInteractshTemplate sends one request that needs an interaction URL.
++const flowNeedsInteractshTemplate = `id: flow-needs-interactsh
 +
-+	"github.com/projectdiscovery/nuclei/v3/pkg/input/formats"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/input/types"
-+)
++info:
++  name: flow needs interactsh
++  author: test
++  severity: info
 +
-+// parseSpec runs the parser over spec and returns the request URLs it
-+// generated and the error it returned.
-+func parseSpec(t *testing.T, spec string) ([]string, error) {
-+	t.Helper()
-+	parser := New()
-+	parser.SetOptions(formats.InputFormatOptions{})
-+	var urls []string
-+	err := parser.Parse(strings.NewReader(spec), func(rr *types.RequestResponse) bool {
-+		urls = append(urls, rr.URL.String())
-+		return false
-+	}, "spec.yaml")
-+	return urls, err
++flow: |
++  http(1);
++
++http:
++  - method: GET
++    path:
++      - "%s/hit?cb={{interactsh-url}}"
++    matchers:
++      - type: status
++        status:
++          - 200
++`
++
++// A flow template whose request needs an interaction URL is counted as one that
++// could not run, unless the user turned interactsh off with -ni: then it is what
++// they asked for and the summary must not tell them to check -iserver.
++//
++//nolint:paralleltest // setup() fills a package-level executerOpts and the stats are process global
++func TestFlowCountsInteractshUnavailableUnlessDisabled(t *testing.T) {
++	server := httptest.NewServer(http.HandlerFunc(func(http.ResponseWriter, *http.Request) {}))
++	t.Cleanup(server.Close)
++
++	// http() runs every request of the protocol, http(1) the one with that id
++	for _, call := range []string{"http()", "http(1)"} {
++		for _, disabled := range []bool{true, false} {
++			setup()
++			tmplexecutils.ResetInteractshUnavailable()
++
++			opts := interactsh.DefaultOptions(nil, nil, nil)
++			opts.NoInteractsh = true
++			client, err := interactsh.New(opts)
++			require.NoError(t, err)
++			executerOpts.Interactsh = client
++			executerOpts.Options.NoInteractsh = disabled
++
++			body := strings.Replace(flowNeedsInteractshTemplate, "http(1);", call+";", 1)
++			path := filepath.Join(t.TempDir(), "flow-needs-interactsh.yaml")
++			require.NoError(t, os.WriteFile(path, fmt.Appendf(nil, body, server.URL), 0o600))
++
++			template, err := templates.Parse(path, nil, executerOpts)
++			require.NoError(t, err)
++			require.NoError(t, template.Executer.Compile())
++
++			ctx := scan.NewScanContext(context.Background(), contextargs.NewWithInput(context.Background(), server.URL))
++			_, _ = template.Executer.Execute(ctx)
++
++			want := int64(1)
++			if disabled {
++				want = 0
++			}
++			require.Equal(t, want, stats.GetValue(templates.InteractshUnavailableStats), "%s NoInteractsh=%v", call, disabled)
++			require.Equal(t, disabled, tmplexecutils.InteractshUnavailableCause() == "",
++				"the cause is recorded only when interactsh was not turned off, %s NoInteractsh=%v", call, disabled)
++		}
++	}
++
++	executerOpts.Options.NoInteractsh = false
 +}
+```
+
+**File**: `pkg/tmplexec/flow/flow_executor_test.go` (modified, +33/-0)
+```diff
+@@ -20,9 +20,12 @@ import (
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/progress"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/contextargs"
++	commoninteractsh "github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/interactsh"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/http/httpclientpool"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/scan"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/templates"
++	tmplexecutils "github.com/projectdiscovery/nuclei/v3/pkg/tmplexec/utils"
++	"github.com/projectdiscovery/nuclei/v3/pkg/utils/stats"
+ 	"github.com/projectdiscovery/ratelimit"
+ 	"github.com/stretchr/testify/require"
+ )
+@@ -471,3 +474,33 @@ func TestFlowRuntimeIsNotSharedAcrossTemplates(t *testing.T) {
+ 		require.True(t, execute("testcases/flow-runtime-second.yaml"), "second flow ran in a runtime changed by another template (run %d)", i)
+ 	}
+ }
 +
-+// OAS allows a relative server URL such as "/v1", which only resolves against
-+// the location the document is served from. A document read from a file has no
-+// such location, so every request built from it would carry no host. That used
-+// to generate nothing and report success.
-+func TestRelativeServerURLIsReported(t *testing.T) {
-+	urls, err := parseSpec(t, `openapi: 3.0.0
-+info: {title: t, version: "1"}
-+servers: [{url: "/v1"}]
-+paths:
-+  /items:
-+    get:
-+      responses:
-+        "200": {description: ok}
-+`)
-+	require.Empty(t, urls)
-+	require.Error(t, err, "a document whose only server is relative names no host")
-+	require.Contains(t, err.Error(), "no servers with a host")
-+}
++// A flow that calls http() with no id runs every block of the protocol through
++// a loop of its own, which used to return an interactsh-unavailable error
++// without recording it. The template then reported neither its count nor its
++// cause, and a scan against an unreachable OAST server read as "no results
++// found" for it.
++func TestFlowWithoutIdRecordsAnUnavailableInteractshClient(t *testing.T) {
++	setup()
++	stats.NewEntry("interactsh-unavailable-requests", "Found %d template[s] that could not run without an interactsh client")
++	tmplexecutils.ResetInteractshUnavailable()
 +
-+// A relative server does not stop the absolute servers of the same document.
-+func TestRelativeServerURLIsSkippedNextToAnAbsoluteOne(t *testing.T) {
-+	urls, err := parseSpec(t, `openapi: 3.0.0
-+info: {title: t, version: "1"}
-+servers:
-+  - {url: "/v1"}
-+  - {url: "https://api.example.com/v2"}
-+paths:
-+  /items:
-+    get:
-+      responses:
-+        "200": {description: ok}
-+`)
++	// a client whose initialization fails: the scan has one, and it cannot make
++	// an interaction URL
++	client, err := commoninteractsh.New(&commoninteractsh.Options{ServerURL: "http://127.0.0.1:1"})
 +	require.NoError(t, err)
-+	require.Equal(t, []string{"https://api.example.com/v2/items"}, urls)
-+}
++	executerOpts.Interactsh = client
++	defer client.Close()
 +
-+// An absolute server URL is unchanged.
-+func TestAbsoluteServerURLIsUsed(t *testing.T) {
-+	urls, err := parseSpec(t, `openapi: 3.0.0
-+info: {title: t, version: "1"}
-+servers: [{url: "https://api.example.com/v1/"}]
-+paths:
-+  /items:
-+    get:
-+      responses:
-+        "200": {description: ok}
-+`)
-+	require.NoError(t, err)
-+	require.Equal(t, []string{"https://api.example.com/v1/items"}, urls)
++	Template, err := templates.Parse("testcases/flow-no-id-interactsh-unavailable.yaml", nil, executerOpts)
++	require.Nil(t, err, "could not parse template")
++	require.NotEmpty(t, Template.Flow, "not a flow template")
++	require.Nil(t, Template.Executer.Compile(), "could not compile template")
++
++	input := contextargs.NewWithInput(context.Background(), "http://127.0.0.1:1")
++	_, _ = Template.Executer.Execute(scan.NewScanContext(context.Background(), input))
++
++	require.Equal(t, int64(1), stats.GetValue("interactsh-unavailable-requests"),
++		"the template that could not run is counted")
++	require.NotEmpty(t, tmplexecutils.InteractshUnavailableCause(), "the cause reaches the summary")
 +}
+```
+
+**File**: `pkg/tmplexec/flow/testcases/flow-no-id-interactsh-unavailable.yaml` (added, +18/-0)
+```diff
+@@ -0,0 +1,18 @@
++id: flow-no-id-interactsh-unavailable
++
++info:
++  name: Flow without an id that needs an interaction URL
++  author: pdteam
++  severity: info
++
++flow: http()
++
++http:
++  - method: GET
++    path:
++      - "{{BaseURL}}/?q={{interactsh-url}}"
++
++    matchers:
++      - type: word
++        words:
++          - "none"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #9341** (2026-12-28): fix(network): pass a context to the read that the exported helper makes (@hakarrr)
-- **PR #9339** (closed): fix(loader): take a cached parse under this run's syntax rules (@hakarrr)
-- **PR #9334** (closed): fix(index): keep a template the parse-time filter would keep (@hakarrr)
-- **PR #9333** (2026-12-28): fix(openapi): report a server URL that is relative and names no host (@hakarrr)
-- **PR #9329** (closed): fix(output): stop terminating a JSONL record twice through a fileWriter sink (@hakarrr)
-- **PR #9328** (2026-12-28): fix(automaticscan): read a tag against the id's words, not its case (@hakarrr)
+- **PR #9297** (2026-12-28): chore(deps): bump the modules group with 8 updates (@dependabot[bot])
+- **PR #9294** (closed): fix(resume): include checkpoint path in read and parse errors (@qianeric-backup)
+- **PR #9293** (2026-12-28): build(fuzz): make go-fuzz-dep available to go-fuzz-build (@antcybersec)
+- **PR #9291** (2026-12-28): fix(file): only run archives.Identify when archive mode is enabled (@jtoledo3970)
+- **PR #9289** (2026-12-28): fix(js): preserve falsy return values in pooled execution (@jtoledo3970)
+- **PR #9279** (closed): perf(input): index -exclude-targets and filter in a single pass (@naslouby-salahe)
 
 ---
 
@@ -2535,50 +2464,46 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. js): preserve falsy return values in pooled execution
+## X. report templates that could not run without an interactsh client
 
 **RULE**:
-When implementing operations in `pkg/js/compiler/pool.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/runner/runner.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `42800df2`: js): preserve falsy return values in pooled execution. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2989f9ca`: report templates that could not run without an interactsh client. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/js/compiler/pool.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/runner/runner.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	var falsyReturn bool
-			if val == nil || goja.IsUndefined(val) || goja.IsNull(val) {
-				return runtime.ToValue(buff.String()), nil
-			}
-			// Keep explicit falsy return values (false, 0, -0, NaN, 0n, "")
-			// unstringified so result.ToBoolean() stays false instead of
-			// flipping to true on strings like "false", "0", or "NaN".
-			if !val.ToBoolean() {
-				if buff.Len() == 0 {
-					return val, nil
-				}
-				// a script that exported output keeps it in response, but its
-				// falsy last value still makes the run unsuccessful
-				falsyReturn = true
-			}
-	val, err := session.run()
-	if err == nil && falsyReturn {
-		opts.resultSuccess = false
+	tmplexecutils "github.com/projectdiscovery/nuclei/v3/pkg/tmplexec/utils"
+	// a new scan starts with no interactsh failures recorded: the count lives in
+	// the process-wide stats store, and this scan's summary must report its own
+	tmplexecutils.ResetInteractshUnavailable()
+
+	// A template that could not run for want of an interaction URL is counted
+	// while the scan runs, so it is reported here rather than with the startup
+	// statistics: "no results found" must not stand in for "did not run". The
+	// cause goes with it, once, at the level the count below is printed at, so
+	// -silent shows both lines or neither: the per-request warning is hidden at
+	// the default verbosity.
+	if cause := tmplexecutils.InteractshUnavailableCause(); cause != "" {
+		gologger.Error().Label("WRN").Msgf("Could not get an interaction URL, so templates that need one cannot run: %s", cause)
 	}
-	return val, err
+	stats.Display(templates.InteractshUnavailableStats)
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	return session.run()
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `42800df2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2989f9ca` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

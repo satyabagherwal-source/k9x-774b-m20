@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-30T01:46:03.973Z",
+  "last_updated": "2026-12-30T02:00:26.298Z",
   "total_verified_learnings": 9450,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42672,
+  "total_items": 42676,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "b745c34db8a45039f6169c7f13f0930a4536acb89717f2d43c3d6e557aeca045",
+      "content_hash": "191c50316cda5e861de9d5257efe9f50751d2c0d710237d6b98a303aafc17ab6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T22:35:10.487Z"
+      "persisted_at": "2026-12-30T02:00:26.298Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -240188,8 +240188,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "a52547c8",
-      "content_hash": "271e155274bf3e0babf1c07fe4946e5200d54a91484e482409bf20c7b06c7e09",
+      "source_version": "709b55b4",
+      "content_hash": "19edea1a8ab2544066e0d35b5f87ea8709135f9560fb05b0cdfc1bf3cfad2cd1",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -241382,6 +241382,11 @@
           "number": 16522,
           "title": "Add ARC dataset for puzzle a740d043",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16535,
+          "title": "Add ARC dataset for puzzle ea786f4a",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241389,7 +241394,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T00:59:11.035Z",
+      "verified_at": "2026-12-30T02:00:14.188Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241443,10 +241448,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "a52547c8",
-      "content_hash": "1bb117cfaa7a09752dc453e34deb95351786a6c9db558fa9ea5b16fade01fce1",
+      "source_version": "709b55b4",
+      "content_hash": "d39e8db36b3a3be43cb7b181ee51ef23f7f8d9b7c9cfd5a15e25b1694d723759",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T00:59:13.572Z"
+      "persisted_at": "2026-12-30T02:00:16.115Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -242613,8 +242618,8 @@
       "slug": "projectdiscovery-nuclei",
       "platform": "github",
       "source_url": "https://github.com/projectdiscovery/nuclei",
-      "source_version": "42800df2",
-      "content_hash": "a1b59cf5c04cf538087a8e823f394cb39ccf6eb312457830fc54167524a7f066",
+      "source_version": "2989f9ca",
+      "content_hash": "9b8b2518939f0412f8135b888f0c5a89acad090f5f5622cf6adb19cd0d2e2d19",
       "dossier_path": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "promoted_rules": [
@@ -242937,6 +242942,11 @@
           "number": 16343,
           "title": "preserve falsy return values in pooled execution",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16534,
+          "title": "report templates that could not run without an interactsh client",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -242944,7 +242954,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T00:38:50.187Z",
+      "verified_at": "2026-12-30T02:00:09.430Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242986,10 +242996,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "42800df2",
-      "content_hash": "a8db4d8a0b1284e80fa42dd43f2fd8776dc7d9269821044f3be6bf09d4c4bd2a",
+      "source_version": "2989f9ca",
+      "content_hash": "017cffd9d256de917911076570917fb1fbd1aa62c064b929821b923d7ac65b3a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T00:38:52.062Z"
+      "persisted_at": "2026-12-30T02:00:10.707Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei",
@@ -242998,10 +243008,10 @@
       "relative_path": "08_VERIFICATION/projectdiscovery-nuclei-verification-protocol-empirical-defect-shield-for-projec.md",
       "title": "Verification Protocol: Empirical Defect Shield for projectdiscovery/nuclei",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "250d2c13",
-      "content_hash": "3596c69cc00bf67e0f3bccd0e100712ac68ac1b9f52c13526a239ba6b91a128d",
+      "source_version": "2989f9ca",
+      "content_hash": "cd7ab1025b929cf03e4901bfb6a4617ee8760a85026c78f2036bd99ebb9a3a11",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T16:34:36.342Z"
+      "persisted_at": "2026-12-30T02:00:11.055Z"
     },
     "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog": {
       "item_id": "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog",
@@ -243182,9 +243192,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "b032d71de43c04f33bf67eb6a590de11253d60aa43a7b6c5772ff79869cda7ca",
+      "content_hash": "38d1e789fa2d95b6ad592526964790f4fab1e6661975eb89eff9fa6bc0d33ea2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T22:05:52.803Z"
+      "persisted_at": "2026-12-30T02:00:24.010Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -243774,10 +243784,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "a52547c8",
-      "content_hash": "ba40773edfc91c97757b7a395901f3bbbf2908bf45cbd415cc13cce456a76c04",
+      "source_version": "709b55b4",
+      "content_hash": "fe217f1f99a226c9d07fce598082328ff89070267efad8c4741b1c05b187bf69",
       "domain_letter": "H",
-      "persisted_at": "2026-12-30T00:59:12.641Z"
+      "persisted_at": "2026-12-30T02:00:15.422Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -243799,9 +243809,9 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "0f00767a0f0dde542b9eaeda10162b5e9096a81e4abd062bd8bc7bfde4c04c23",
+      "content_hash": "f101b9710f112d00011a1a8578d3dc3c2e4eef05194401d4f26c6831c2ab69de",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T22:05:51.945Z"
+      "persisted_at": "2026-12-30T02:00:23.384Z"
     },
     "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
@@ -264175,9 +264185,9 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "repository": "projectdiscovery-nuclei-learnings",
       "source_version": "HEAD",
-      "content_hash": "fc7890586231d888b9f577b198831d9b865e9ad02a963a87db943b7e46104c96",
+      "content_hash": "e35b0678ef4f98374922447af12aad6e16d178c65c9ee182486b1c81b0534ae0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T00:39:06.780Z"
+      "persisted_at": "2026-12-30T02:00:20.475Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei-learni",
@@ -264187,9 +264197,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for projectdiscovery-nuclei-learnings",
       "repository": "projectdiscovery-nuclei-learnings",
       "source_version": "HEAD",
-      "content_hash": "d5856def005edb52fa98a8ce54e94eff4c7be1ee53f88df9f1cb64811d839e47",
+      "content_hash": "866d0c0f1064b6c62e6145b79b3b1a91908d1776ec3b11aac37d8f441a1a2d75",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T00:39:07.268Z"
+      "persisted_at": "2026-12-30T02:00:20.812Z"
     },
     "learn-huggingface-liquidai-lfm3-omni-2b": {
       "learning_id": "learn-huggingface-liquidai-lfm3-omni-2b",
@@ -377971,10 +377981,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "a52547c8",
-      "content_hash": "030cd27aaae4f56871fb4998f380320e58d637acc8a03d369a36a9ec7b3d6b07",
+      "source_version": "709b55b4",
+      "content_hash": "cded8790a97a7f262054ab0a2fc6d350eef173d2e282fc8d16603bd08a589ad1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-30T00:59:13.184Z"
+      "persisted_at": "2026-12-30T02:00:15.824Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -548565,9 +548575,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "36f16f67777530afaa9900b240b26359a55995e6a211ee69bea67cdd03986486",
+      "content_hash": "754267c841d351f794fa0d1de4f590d064064128c4dda1ac0e33fdaa8dd377d6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T22:05:52.404Z"
+      "persisted_at": "2026-12-30T02:00:23.721Z"
     },
     "learn-github-zseven-w-op-studio": {
       "learning_id": "learn-github-zseven-w-op-studio",
@@ -572296,9 +572306,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "368e3f08b42ecf24715c7b6a213c266d5f166499ed5dd721b220c90df1fcda9b",
+      "content_hash": "712d78dbd66ee6165707364912ce6313a786508100707b8842b84a28459b502a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T22:35:10.051Z"
+      "persisted_at": "2026-12-30T02:00:25.964Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -586688,13 +586698,13 @@
       "item_id": "candidate_directive-panels-show-and-drag-the-layer-panel-s-scrollbars",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-AW6K-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-MVAP-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
       "title": "panels): show and drag the layer panel's scrollbars",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "d0889292c462ee4747a4778d2b12eb8245dcb7300d6c26ae5d113fdac19f2ca5",
+      "content_hash": "1d3b42c033f48e5e8788c9bd287f03e555120b1354f5a665a44f04688d875a09",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T22:35:09.549Z"
+      "persisted_at": "2026-12-30T02:00:25.586Z"
     },
     "rule-16117": {
       "learning_id": "rule-16117",
@@ -602040,6 +602050,58 @@
       "content_hash": "33ca49c187ace878e2683693c15ef2dde08700948ae4d1901172f11c53812db0",
       "domain_letter": "B",
       "persisted_at": "2026-12-30T01:46:03.010Z"
+    },
+    "rule-16534": {
+      "learning_id": "rule-16534",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16534,
+      "title": "report templates that could not run without an interactsh client",
+      "source_url": "https://github.com/projectdiscovery/nuclei",
+      "source_version": "2989f9ca",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T02:00:09.430Z"
+    },
+    "candidate_directive-report-templates-that-could-not-run-without-an-interactsh-client": {
+      "item_id": "candidate_directive-report-templates-that-could-not-run-without-an-interactsh-client",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-MR2D-report-templates-that-could-not-run-without-an-interactsh-client.md",
+      "title": "report templates that could not run without an interactsh client",
+      "repository": "projectdiscovery-nuclei-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2c4749daea9429615c381a4973966df37d33b933a5f614187238f622b17b24f1",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-30T02:00:20.102Z"
+    },
+    "rule-16535": {
+      "learning_id": "rule-16535",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16535,
+      "title": "Add ARC dataset for puzzle ea786f4a",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "709b55b4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-30T02:00:14.188Z"
+    },
+    "candidate_directive-add-arc-dataset-for-puzzle-ea786f4a": {
+      "item_id": "candidate_directive-add-arc-dataset-for-puzzle-ea786f4a",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-MTB0-add-arc-dataset-for-puzzle-ea786f4a.md",
+      "title": "Add ARC dataset for puzzle ea786f4a",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "67801ab513cc20f95abaf35907bc39bc9ac975639ae6fc1b14fde61c7f168a32",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-30T02:00:23.005Z"
     }
   },
   "ai-builder-brain": {

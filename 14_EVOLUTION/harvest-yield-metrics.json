@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T01:45:50.447Z",
-  "total_cycles_completed": 21297,
-  "total_learnings_persisted": 21297,
-  "total_rules_promoted": 17880,
+  "last_updated": "2026-12-30T02:00:14.629Z",
+  "total_cycles_completed": 21299,
+  "total_learnings_persisted": 21299,
+  "total_rules_promoted": 17882,
   "history": [
-    {
-      "timestamp": "2026-12-29T03:26:33.695Z",
-      "repository": "joreilly/Confetti",
-      "learningId": "learn-github-joreilly-confetti",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-29T03:26:36.556Z",
-      "repository": "envoyproxy/envoy",
-      "learningId": "learn-github-envoyproxy-envoy",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-29T03:46:59.422Z",
       "repository": "mufeedvh/code2prompt",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-30T01:45:50.447Z",
       "repository": "doobidoo/mcp-memory-service",
       "learningId": "learn-github-doobidoo-mcp-memory-service",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T02:00:09.926Z",
+      "repository": "projectdiscovery/nuclei",
+      "learningId": "learn-github-projectdiscovery-nuclei",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T02:00:14.629Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

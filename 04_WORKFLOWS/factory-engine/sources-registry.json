@@ -86,8 +86,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-30T01:45:55.400Z",
-    "lastVerified": "2026-12-30T01:45:55.400Z",
+    "lastChecked": "2026-12-30T02:00:18.953Z",
+    "lastVerified": "2026-12-30T02:00:18.953Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -308,12 +308,12 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-30T00:59:09.186Z",
-    "lastVerified": "2026-12-30T00:59:09.186Z",
+    "lastChecked": "2026-12-30T02:00:12.627Z",
+    "lastVerified": "2026-12-30T02:00:12.627Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "271e155274bf3e0babf1c07fe4946e5200d54a91484e482409bf20c7b06c7e09",
+    "contentHash": "19edea1a8ab2544066e0d35b5f87ea8709135f9560fb05b0cdfc1bf3cfad2cd1",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -1814,22 +1814,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "projectdiscovery-nuclei": {
-    "name": "nuclei",
+    "name": "projectdiscovery/nuclei",
     "officialUrl": "https://github.com/projectdiscovery/nuclei",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-29T18:27:47.586Z",
-    "lastVerified": "2026-12-29T18:27:47.586Z",
+    "lastChecked": "2026-12-30T02:00:07.759Z",
+    "lastVerified": "2026-12-30T02:00:07.759Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-projectdiscovery-nuclei",
-    "contentHash": "a1b59cf5c04cf538087a8e823f394cb39ccf6eb312457830fc54167524a7f066",
+    "contentHash": "9b8b2518939f0412f8135b888f0c5a89acad090f5f5622cf6adb19cd0d2e2d19",
     "promotedRulesCount": 1,
-    "recentFixesCount": 11,
+    "recentFixesCount": 1,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "42800df2"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "lancedb-lancedb": {
     "name": "lancedb/lancedb",
@@ -3445,12 +3444,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "seekstorm-seekstorm": {
-    "name": "SeekStorm/SeekStorm",
+    "name": "SeekStorm",
     "officialUrl": "https://github.com/SeekStorm/SeekStorm",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T15:53:43.389Z",
-    "lastVerified": "2026-12-28T15:53:43.389Z",
+    "lastChecked": "2026-12-30T02:00:05.041Z",
+    "lastVerified": "2026-12-30T02:00:05.041Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-seekstorm-seekstorm",
@@ -3459,7 +3458,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "890be13a"
   },
   "nasiko-labs-nasiko": {
     "name": "Nasiko-Labs/nasiko",
@@ -4838,9 +4838,9 @@
   "encoredev-encore": {
     "name": "encore",
     "officialUrl": "https://github.com/encoredev/encore",
-    "lastChecked": "2026-12-28T19:34:00.285Z",
+    "lastChecked": "2026-12-30T02:00:00.068Z",
     "revisionIdentifier": "60eb09d2",
-    "lastVerified": "2026-12-28T19:34:00.285Z"
+    "lastVerified": "2026-12-30T02:00:00.068Z"
   },
   "skytable-skytable": {
     "name": "skytable",
@@ -7921,12 +7921,12 @@
     "lastVerified": "2026-12-28T01:46:10.157Z"
   },
   "astral-sh-ruff": {
-    "name": "astral-sh/ruff",
+    "name": "ruff",
     "officialUrl": "https://github.com/astral-sh/ruff",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T02:00:26.122Z",
-    "lastVerified": "2026-12-28T02:00:26.122Z",
+    "lastChecked": "2026-12-30T01:59:52.517Z",
+    "lastVerified": "2026-12-30T01:59:52.517Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-astral-sh-ruff",
@@ -7935,7 +7935,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "a9021780"
   },
   "hf-autotrust-jev-35b": {
     "name": "autotrust/AutoTrust-Decider-Pro-35B",
@@ -11778,5 +11779,19 @@
     "lastChecked": "2026-12-30T01:45:36.349Z",
     "revisionIdentifier": "7edfaa0f",
     "lastVerified": "2026-12-30T01:45:36.349Z"
+  },
+  "pallets-flask": {
+    "name": "flask",
+    "officialUrl": "https://github.com/pallets/flask",
+    "lastChecked": "2026-12-30T01:59:54.891Z",
+    "revisionIdentifier": "49943b5a",
+    "lastVerified": "2026-12-30T01:59:54.891Z"
+  },
+  "xotahal-react-native-material-ui": {
+    "name": "react-native-material-ui",
+    "officialUrl": "https://github.com/xotahal/react-native-material-ui",
+    "lastChecked": "2026-12-30T01:59:57.361Z",
+    "revisionIdentifier": "254006ae",
+    "lastVerified": "2026-12-30T01:59:57.361Z"
   }
 }

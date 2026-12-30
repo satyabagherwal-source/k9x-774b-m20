@@ -22716,3 +22716,5 @@
 | `CYCLE-20261230-3XBR` | `2026-12-30T01:45:41.751Z` | `fastapi/fastapi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16531` | Yes (`c81d679f...`) |
 | `CYCLE-20261230-42IC` | `2026-12-30T01:45:48.468Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16532` | Yes (`fbd74120...`) |
 | `CYCLE-20261230-4406` | `2026-12-30T01:45:50.406Z` | `doobidoo/mcp-memory-service` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16533` | Yes (`02730686...`) |
+| `CYCLE-20261230-MJ7C` | `2026-12-30T02:00:09.912Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16534` | Yes (`9b8b2518...`) |
+| `CYCLE-20261230-MMU0` | `2026-12-30T02:00:14.616Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16535` | Yes (`19edea1a...`) |
