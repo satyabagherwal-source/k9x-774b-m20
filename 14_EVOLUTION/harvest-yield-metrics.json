@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T19:05:15.956Z",
-  "total_cycles_completed": 21478,
-  "total_learnings_persisted": 21478,
-  "total_rules_promoted": 18024,
+  "last_updated": "2026-12-30T19:26:02.676Z",
+  "total_cycles_completed": 21480,
+  "total_learnings_persisted": 21480,
+  "total_rules_promoted": 18025,
   "history": [
-    {
-      "timestamp": "2026-12-30T00:27:47.154Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T00:42:01.734Z",
-      "repository": "Saffsanity/sill",
-      "learningId": "learn-github-saffsanity-sill",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-30T00:42:04.480Z",
       "repository": "aquasecurity/trivy",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-30T19:05:15.956Z",
       "repository": "goharbor/harbor",
       "learningId": "learn-github-goharbor-harbor",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T19:25:56.538Z",
+      "repository": "Pika-Labs/Pika-H3-Flex",
+      "learningId": "learn-huggingface-pika-labs-pika-h3-flex",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T19:26:02.676Z",
+      "repository": "metalbear-co/mirrord",
+      "learningId": "learn-github-metalbear-co-mirrord",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

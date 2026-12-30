@@ -3013,10 +3013,10 @@
     "repository": "metalbear-co/mirrord",
     "platform": "github",
     "sourceUrl": "https://github.com/metalbear-co/mirrord",
-    "sourceVersion": "2f818990",
+    "sourceVersion": "002770a3",
     "license": "MIT",
-    "contentHash": "c2bc236e89f3fa2579983ba425f4a92841aec149f701041c0a302e0f42d9c94a",
-    "lastHarvestedAt": "2026-12-28T19:34:00.049Z",
+    "contentHash": "dae48efc5cacb42fecbb0ce000bfff8c6bf3b7ab29d335da6db616f10cabab7e",
+    "lastHarvestedAt": "2026-12-30T19:26:02.668Z",
     "learningId": "learn-github-metalbear-co-mirrord"
   },
   "openkruise-kruise": {
@@ -11555,8 +11555,8 @@
     "sourceUrl": "https://huggingface.co/Pika-Labs/Pika-H3-Flex",
     "sourceVersion": "hf-pika-labs-pika-h3-flex",
     "license": "Open-Source",
-    "contentHash": "123f85f7defc39d78d21644f25d6edbf11089ea883befd25cfcc1d8881091042",
-    "lastHarvestedAt": "2026-12-22T14:59:40.949Z",
+    "contentHash": "583fe6073ad02204183de8cf539fef3f35e7459227bad4e0d38b27edf018dd11",
+    "lastHarvestedAt": "2026-12-30T19:25:56.529Z",
     "learningId": "learn-huggingface-pika-labs-pika-h3-flex"
   },
   "hf-liquidai-lfm3-audio-2b": {

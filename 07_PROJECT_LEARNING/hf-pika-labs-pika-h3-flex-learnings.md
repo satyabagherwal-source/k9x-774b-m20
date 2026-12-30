@@ -3,7 +3,7 @@
 > **Source Version**: `hf-pika-labs`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T14:59:39.861Z  
+> **Timestamp**: 2026-12-30T19:25:55.190Z  
 > **Learning ID**: `learn-huggingface-pika-labs-pika-h3-flex`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-pika-labs-pika-h3-flex-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/Pika-Labs/Pika-H3-Flex](https://huggingface.co/Pika-Labs/Pika-H3-Flex))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T14:59:39.855Z  
+> **Harvest Timestamp**: 2026-12-30T19:25:55.033Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: image-to-video
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 151702 downloads | 652 likes
+- **Stars / Engagement**: 145678 downloads | 663 likes
 
 ---
 

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T19:05:26.668Z",
+  "last_updated": "2026-12-30T19:26:14.264Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-30T19:05:23.763Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-30T05:38:23.785Z",
+      "processed_at": "2026-12-30T19:26:11.277Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -428,7 +428,7 @@
       "staged_for_review": 1
     },
     "metalbear-co-mirrord-learnings.md": {
-      "processed_at": "2026-12-28T19:34:08.069Z",
+      "processed_at": "2026-12-30T19:26:07.687Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -518,7 +518,7 @@
       "staged_for_review": 1
     },
     "hf-pika-labs-pika-h3-flex-learnings.md": {
-      "processed_at": "2026-12-22T15:00:40.606Z",
+      "processed_at": "2026-12-30T19:26:10.057Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5528,7 +5528,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 14886,
+  "total_dossiers_evaluated": 14889,
   "total_canonical_promoted": 1297,
-  "total_staged_for_review": 11046
+  "total_staged_for_review": 11048
 }

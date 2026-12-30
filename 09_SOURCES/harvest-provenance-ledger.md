@@ -22944,3 +22944,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-liconstudio-minimax-h3-vbvr` | `https://huggingface.co/LiconStudio/Minimax-H3-VBVR` | `hf-liconst` | Multi-dimensional audit evidence | 2026-12-30T19:05:06.510Z |
 | `learn-github-zulip-zulip` | `https://github.com/zulip/zulip` | `1476eb0b` | Multi-dimensional audit evidence | 2026-12-30T19:05:14.599Z |
 | `learn-github-goharbor-harbor` | `https://github.com/goharbor/harbor` | `9923b391` | Multi-dimensional audit evidence | 2026-12-30T19:05:15.949Z |
+| `learn-huggingface-pika-labs-pika-h3-flex` | `https://huggingface.co/Pika-Labs/Pika-H3-Flex` | `hf-pika-la` | Multi-dimensional audit evidence | 2026-12-30T19:25:56.529Z |
+| `learn-github-metalbear-co-mirrord` | `https://github.com/metalbear-co/mirrord` | `002770a3` | Multi-dimensional audit evidence | 2026-12-30T19:26:02.668Z |

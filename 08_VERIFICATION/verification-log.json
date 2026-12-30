@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261228-7KSJ",
-    "timestamp": "2026-12-28T08:45:05.923Z",
-    "repository": "Ontos-AI/knowhere",
-    "learningId": "learn-github-ontos-ai-knowhere",
-    "contentHash": "ab312f9fa3785f9e7fe2d8d2782ed5b1cebe8a4a0bb9c3fe32c25e4b8c31ea38",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261228-69H2",
-    "timestamp": "2026-12-28T09:12:04.214Z",
-    "repository": "giancarloerra/SocratiCode",
-    "learningId": "learn-github-giancarloerra-socraticode",
-    "contentHash": "3d9697c91a90ef6fc25718e5b43636784bb2cad27e579e8dfc1f2aa2f08852b3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261228-9C99",
     "timestamp": "2026-12-28T09:14:27.789Z",
     "repository": "beautifulrem/tdl-next",
@@ -7490,6 +7460,36 @@
     "repository": "goharbor/harbor",
     "learningId": "learn-github-goharbor-harbor",
     "contentHash": "8180b2c449952ac6276e9dd2e4ce7d7e5b4cc9e877aecc71eb4771a1cb72bcea",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-ZESP",
+    "timestamp": "2026-12-30T19:25:56.521Z",
+    "repository": "Pika-Labs/Pika-H3-Flex",
+    "learningId": "learn-huggingface-pika-labs-pika-h3-flex",
+    "contentHash": "583fe6073ad02204183de8cf539fef3f35e7459227bad4e0d38b27edf018dd11",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-ZJJ8",
+    "timestamp": "2026-12-30T19:26:02.660Z",
+    "repository": "metalbear-co/mirrord",
+    "learningId": "learn-github-metalbear-co-mirrord",
+    "contentHash": "dae48efc5cacb42fecbb0ce000bfff8c6bf3b7ab29d335da6db616f10cabab7e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
