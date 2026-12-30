@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T09:10:27.068Z",
-  "total_cycles_completed": 21379,
-  "total_learnings_persisted": 21379,
-  "total_rules_promoted": 17951,
+  "last_updated": "2026-12-30T09:40:00.850Z",
+  "total_cycles_completed": 21382,
+  "total_learnings_persisted": 21382,
+  "total_rules_promoted": 17953,
   "history": [
-    {
-      "timestamp": "2026-12-29T14:58:21.487Z",
-      "repository": "topoteretes/cognee",
-      "learningId": "learn-github-topoteretes-cognee",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-29T15:13:28.753Z",
-      "repository": "RDFLib/pySHACL",
-      "learningId": "learn-github-rdflib-pyshacl",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-29T15:13:37.527Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-29T15:13:53.730Z",
       "repository": "Ataraxy-Labs/sem",
@@ -1403,6 +1382,27 @@
       "repository": "unsloth/flint-GGUF",
       "learningId": "learn-huggingface-unsloth-flint-gguf",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T09:39:52.010Z",
+      "repository": "MiniMaxAI/MiniMax-M3.1-Flash",
+      "learningId": "learn-huggingface-minimaxai-minimax-m3-1-flash",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T09:39:55.564Z",
+      "repository": "stencil-hq/tern",
+      "learningId": "learn-github-stencil-hq-tern",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-30T09:40:00.850Z",
+      "repository": "mengangs/ipadn",
+      "learningId": "learn-github-mengangs-ipadn",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

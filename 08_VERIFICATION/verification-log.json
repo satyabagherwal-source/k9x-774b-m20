@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261227-I5P6",
-    "timestamp": "2026-12-27T22:09:28.410Z",
-    "repository": "orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
-    "learningId": "learn-huggingface-orcarouter-qwen3-8-flash-next-uncensored-gguf",
-    "contentHash": "352e91a53cef6046b749509fc7a073782412ef3fcad320aa7850c8d59c93436b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261227-IB83",
-    "timestamp": "2026-12-27T22:09:35.571Z",
-    "repository": "tw93/Mole",
-    "learningId": "learn-github-tw93-mole",
-    "contentHash": "09264a21994f1f7864e52bddf6ed946e3a2cce603fa39fac6dd5451c79cdb8ea",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261227-IHSC",
-    "timestamp": "2026-12-27T22:09:44.076Z",
-    "repository": "kividbio/kividb",
-    "learningId": "learn-github-kividbio-kividb",
-    "contentHash": "1f7d7fc999616a72f8f32aaf5cd24f664c8858005b419f43dad1664a06bbf49e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261227-2OE7",
     "timestamp": "2026-12-27T22:25:25.759Z",
     "repository": "autotrust/GEV-26B-Decide-NVFP4",
@@ -7492,6 +7447,51 @@
     "contentHash": "2c2b44bfa4787a071118628fc0db895ad758c5c53eba87608d464875183d9e64",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-1POB",
+    "timestamp": "2026-12-30T09:39:51.995Z",
+    "repository": "MiniMaxAI/MiniMax-M3.1-Flash",
+    "learningId": "learn-huggingface-minimaxai-minimax-m3-1-flash",
+    "contentHash": "a35d6ee7312cfecbb625937ef6dd5b0982abd6d263fc9598cba0711b86475a87",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-1SEZ",
+    "timestamp": "2026-12-30T09:39:55.547Z",
+    "repository": "stencil-hq/tern",
+    "learningId": "learn-github-stencil-hq-tern",
+    "contentHash": "3a3ae553ada7ab0e21a5010a74f2bfd69d39779c4682378170afb15cb9af5d5e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261230-1WHU",
+    "timestamp": "2026-12-30T09:40:00.834Z",
+    "repository": "mengangs/ipadn",
+    "learningId": "learn-github-mengangs-ipadn",
+    "contentHash": "19ddb1fc62aeb74714fbff0a3320a7460b0f6b0cb6ad6be339e0e4037ae08ae7",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-30T09:10:27.072Z",
+  "last_updated": "2026-12-30T09:40:00.855Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -15891,14 +15891,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-minimaxai-minimax-m3-1-flash",
-      "content_hash": "c2afe567dbc86d539edf2b5d09ef389ab74a052c45c96faeea6afcf5118ddf2e",
-      "verified_at": "2026-12-22T05:54:08.134Z",
+      "content_hash": "a35d6ee7312cfecbb625937ef6dd5b0982abd6d263fc9598cba0711b86475a87",
+      "verified_at": "2026-12-30T09:39:52.014Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T05:54:08.134Z"
+      "last_updated": "2026-12-30T09:39:52.014Z"
     },
     "NomaDamas/CozyClay": {
       "repository": "NomaDamas/CozyClay",
@@ -21966,14 +21966,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mengangs-ipadn",
-      "content_hash": "1095892be33f4489c1d1fceda9daaed23fa8c4bf84a7ce930d5803092dd6cf80",
-      "verified_at": "2026-12-09T09:09:33.526Z",
+      "content_hash": "19ddb1fc62aeb74714fbff0a3320a7460b0f6b0cb6ad6be339e0e4037ae08ae7",
+      "verified_at": "2026-12-30T09:40:00.854Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T09:09:33.526Z"
+      "last_updated": "2026-12-30T09:40:00.854Z"
     },
     "sergiogmn/Qwen4-35B-A3B-Cyber-GGUF": {
       "repository": "sergiogmn/Qwen4-35B-A3B-Cyber-GGUF",
@@ -23106,14 +23106,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-stencil-hq-tern",
-      "content_hash": "b8173ecfdb8e047b75afd5bfddaa5b61ac5afe1333608411bda5a5d2bacce3a2",
-      "verified_at": "2026-12-28T10:02:22.720Z",
+      "content_hash": "3a3ae553ada7ab0e21a5010a74f2bfd69d39779c4682378170afb15cb9af5d5e",
+      "verified_at": "2026-12-30T09:39:55.568Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T10:02:22.720Z"
+      "last_updated": "2026-12-30T09:39:55.568Z"
     },
     "HuggingFaceSwarms/SmolSwarm-9B": {
       "repository": "HuggingFaceSwarms/SmolSwarm-9B",

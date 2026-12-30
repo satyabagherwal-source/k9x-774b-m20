@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T09:11:17.562Z",
+  "last_updated": "2026-12-30T09:40:12.596Z",
   "total_records": 5039,
   "domains": {
     "A": {
@@ -31223,8 +31223,8 @@
       "title": "Research & Knowledge Intelligence: MiniMaxAI/MiniMax-M3.1-Flash Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-minimaxai-minimax-m3-1-flash-research-knowledge-intelligence-minimaxai-minima.md",
       "repository": "MiniMaxAI/MiniMax-M3.1-Flash",
-      "content_hash": "3e17c1ecaa7571b41063391ab6322138d3b840b97a70d9bc851b3f50c84cd956",
-      "created_at": "2026-12-22T05:54:08.599Z"
+      "content_hash": "6e53a0c91bfb294474f27bc3f8e0c3d4febb8f6f93f43d6a651f56961b6ec450",
+      "created_at": "2026-12-30T09:39:52.593Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-m3-1-flash-learnings-core-i": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-m3-1-flash-learnings-core-i",
@@ -31232,8 +31232,8 @@
       "title": "Research & Knowledge Intelligence: hf-minimaxai-minimax-m3.1-flash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-minimaxai-minimax-m3-1-flash-learnings-research-knowledge-intelligence-hf-min.md",
       "repository": "hf-minimaxai-minimax-m3.1-flash-learnings",
-      "content_hash": "1dc3cb6940d388efadd2cee393b5a37e8d48aff48f3ae2a212198bd5f12203ee",
-      "created_at": "2026-12-22T05:54:27.774Z"
+      "content_hash": "a4370ae3364b909015733e19ba485f4c65c0e436fa140d9a8a97ee4860cb762b",
+      "created_at": "2026-12-30T09:40:08.342Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-ggu": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-ggu",
@@ -65742,8 +65742,8 @@
       "title": "Technical Construction Intelligence: mengangs/ipadn Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-mengangs-ipadn-technical-construction-intelligence-mengangs-ipadn-core-invariant.md",
       "repository": "mengangs/ipadn",
-      "content_hash": "7d6528576e8bf825eedd4e6ec9b18c5bddec09355be55503f9609f9252a35420",
-      "created_at": "2026-12-09T09:09:34.056Z"
+      "content_hash": "e917f83b98de67041ee2eaa40818f2e5c04e71505c0a8a935ad17db6e7e7babf",
+      "created_at": "2026-12-30T09:40:01.871Z"
     },
     "domain_intelligence-technical-construction-intelligence-mengangs-ipadn-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-mengangs-ipadn-learnings-core-invariants",
@@ -65751,8 +65751,8 @@
       "title": "Technical Construction Intelligence: mengangs-ipadn-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-mengangs-ipadn-learnings-technical-construction-intelligence-mengangs-ipadn-lear.md",
       "repository": "mengangs-ipadn-learnings",
-      "content_hash": "c7b3f582652c95a8b43f506cbb20ba9ab26650e7b54cf3961e3ad30e7e63f93c",
-      "created_at": "2026-12-09T09:09:38.674Z"
+      "content_hash": "bcf83f2ee846f3c4ecb56cdb41717a98390ad2c66869a1cd6d9204bf2584297e",
+      "created_at": "2026-12-30T09:40:12.596Z"
     },
     "domain_intelligence-architecture-intelligence-hf-cloudflare-clairic-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-hf-cloudflare-clairic-learnings-core-invariants",
@@ -83159,8 +83159,8 @@
       "title": "Architecture Intelligence: stencil-hq/tern Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-stencil-hq-tern-architecture-intelligence-stencil-hq-tern-core-invariants.md",
       "repository": "stencil-hq/tern",
-      "content_hash": "53731d96c93f4e387d90387d4e3d6619723efd57d30aaa6695abbb8a769f6b19",
-      "created_at": "2026-12-28T10:02:23.526Z"
+      "content_hash": "4927152c241b13f152a9ae55ab690e48ca23fad0dd30a3c941f1c1d21c0870b0",
+      "created_at": "2026-12-30T09:39:56.596Z"
     },
     "domain_intelligence-architecture-intelligence-stencil-hq-tern-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-stencil-hq-tern-learnings-core-invariants",
@@ -83168,8 +83168,8 @@
       "title": "Architecture Intelligence: stencil-hq-tern-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-stencil-hq-tern-learnings-architecture-intelligence-stencil-hq-tern-learnings-co.md",
       "repository": "stencil-hq-tern-learnings",
-      "content_hash": "a1df16868606e3a5c9abb37ed1ecac50adb1b221b3cd5664d628b0626fd57e0b",
-      "created_at": "2026-12-28T10:02:31.659Z"
+      "content_hash": "d9029bd249e95c3a0c5d9d9c6d7337cd7207282245a28cca9f2ccab4d55e7849",
+      "created_at": "2026-12-30T09:40:06.801Z"
     },
     "DOM-D-A98CA79D": {
       "record_id": "DOM-D-A98CA79D",

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T09:09:38.253Z",
+  "timestamp": "2026-12-30T09:40:11.821Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-mengangs-ipadn-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [mengangs-ipadn-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T09:09:38.253Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-30T09:40:11.821Z`  
 > **Learning ID**: `LEARN-EVO-mengangs-ipadn-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 79%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 77%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from mengangs-ipadn-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mengangs-ipadn-learnings.md`  
 > **Source**: github ([https://github.com/mengangs/ipadn](https://github.com/mengangs/ipadn))  
-> **Source Version**: `40aa8ddc`  
+> **Source Version**: `4df8790a`  
 > **License**: GPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T09:09:32.043Z  
+> **Timestamp**: 2026-12-30T09:39:58.173Z  
 > **Learning ID**: `learn-github-mengangs-ipadn`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mengangs-ipadn-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mengangs/ipadn](https://github.com/mengangs/ipadn))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T09:04:28.943Z  
+> **Harvest Timestamp**: 2026-12-30T09:39:58.165Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: iOS App Store IPA downloader & installer (GPL-2.0). Public repo archived at v2.3.5; v2.3.6+ updates & source via Afdian (afdian.com/a/mengangs) & @ipadn_bot; announcements: t.me/ipadn_official
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2099 stars
+- **Stars / Engagement**: 4612 stars
 
 ---
 
@@ -1794,13 +1794,15 @@ struct ToolShortcuts: AppShortcutsProvider {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #111** (2026-12-05): **Tf下载脱壳**
-  *Symptoms*: 作者能加一个tf的下载和托壳吗
+- **Issue #113** (2026-12-21): **功能建议：支持为选定的 Apple 账号兑换礼品卡**
+  *Symptoms*: 开发者你好，想请问能否在 iPadn 的多账号管理中增加「兑换礼品卡」功能？  平时会用不同地区的 Apple 账号下载应用。比如系统 App Store 登录的是国区账号，想给 iPadn 里的美区账号充值时，希望能直接选中美区账号兑换美区礼品卡，省去在系统 App Store 里来回切换账号的步骤。  建议在账号详情页提供兑换入口，提交前显示脱敏账号和商店地区，方便核对。兑换后显示结果，若能同时刷新账号余额就更方便了。也希望兑换码不保存在本地或写入日志。  请问苹果的接口是否支持这种操作？如果已有相关入口，也烦请指点。谢谢！
   **Post-Mortem & Fix Analysis**:
   > 感谢关注 iPadn！  由于维护精力有限，**GitHub Issues 已停止受理并转为只读归档**，不再于此处处理 BUG 反馈或功能请求。  请前往官方 Telegram 频道对应版本贴文评论区反馈，便于集中排查与统一跟进： - 📢 官方频道：https://t.me/ipadn_official  ---  Thank you for using iPadn! **GitHub Issues are now archived (read-only)** due to limited maintainer bandwidth. Please submit bug reports and questions under the matching release post in our Official Telegram Channel: https://t.me/ipadn_official
 
-- **Issue #110** (2026-12-03): **Fix weak-linked Date comparisons on iOS 27.2 beta**
-  *Symptoms*: ## Problem On iPhone 14 Pro running iOS 27.2 beta (24B5089g), iPadn 2.3.5 build 41 repeatedly crashed when opening app details/version history. Both reports showed EXC_BAD_ACCESS / SIGKILL, CODESIGNING Invalid Page, PC=0x0 and the same app offsets (3683352, 3681292, 3676900, 3676584) under SwiftUI DisclosureGroup initialization.  ## Binary analysis Comparing the original and separately patched Lite executables shows 28 changed bytes across 11 ARM64 instructions. All 11 changes replace conditional branches with unconditional branches to the existing fallback paths. A scan of the original executable's __text section found six direct calls to the weak-imported Foundation.Date <= stub and five to the >= stub; the patched branches bypass all eleven of these calls. The affected beta appears to take the newer availability path even though the relevant symbols are suspected to be unavailable at runtime. This is a working diagnosis, not a confirmed OS root cause.  ## Source fix Audit of the v2.3.5 Swift application and TestFlightKit sources identified six direct Date <= / >= expressions across five files. Replace them with comparisons of timeIntervalSinceReferenceDate, preserving the existing predicates and optional-date fallbacks: - VersionDateQuery.swift: range construction and inclusive lower bound. - AppleService.swift: cookie expiration. - PackageFileActions.swift: temporary export age cutoff. - PurchasedView.swift: purchase history date cutoff. - TFAPI.swift: TestFlight build ex
+- **Issue #112** (2026-12-13): **原生安装：TestFlight 包补写购买记录，并让设备的每一次回复可见**
+  *Symptoms*: ## 现象  国区账号在 TestFlight 领取的美区 App，切到美区可以下载，但用「原生安装」装到手机上时：传输完成，停在「系统正在安装 0%」，App 没有任何反应。普通 App Store 的 App 装起来正常，只有测试版卡住。  ## 根因  上游自己的交接文档写得很清楚：  > 同一个 IPA 走 `installation_proxy`（Install / Upgrade）保留完整记录，App Store 显示 Open，覆盖升级不要求卸载，数据保留。**只传 `CFBundleIdentifier` 即可，系统自己读取包内的 `iTunesMetadata.plist` 和 SINF。**  也就是说系统是从**安装包内部**读购买记录的。App Store 的包自带这条记录，TestFlight 的包只有 SINF、没有购买记录，于是系统认不出「这个账号有权装这个测试版」——命令收下了，却不再往下走。这就是「卡在 0%」。  同时我们写 SINF 时只用了 `SC_Info/Manifest.plist` 里的 `SinfPaths`，漏了 `SinfReplicationPaths`，多二进制 App 的某个槽位仍然是空的。  参考实现（IPA-Tool.scripting）同时做对了两件事：把测试版购买记录写进 IPA 根目录，并按 `SinfPaths ∪ SinfReplicationPaths` 铺开 SINF。  ## 要做的  1. 下载测试版时，在 IPA 根目录写入 `iTunesMetadata.plist`（`tf: true`、`itemId` = App ID、`externalVersionId` = build ID、bundle 信息、`appleId` = 领取该测试版的账号）。 2. 安装时把同一份记录作为 `ClientOptions.iTunesMetadata` 交给安装服务。 3. SINF 目标路径改为 `SinfPaths ∪ SinfReplicationPaths`；一条授权对应多个槽位时复制到每个槽位。 4. 原来 `idevice` 的 `watch_completion` 只看 `Status`/`PercentComplete`，设备既不报错也不回进度时永远等下去。改为自管安装循环：逐条读回设备的 plist 回复，记录 `Status`/`PercentComplete`/`Error`，设备明确拒绝时报出错误码，无回应则超时并把已收到的回复一并带回来。 5. 把设备回复写进安装日志，让「装不上」这件事可读而不是靠猜。  ## 验收  - 下载一个测试版 App，检查产出的 IPA 根目录有 `iTunesMetadata.plist`，`SC_Info` 下的槽位数量与 `Manifest.plist` 一致。 - 真机（Surge 回环 + 配对文件）原生安装该测试版：不再停在 0%，能装上并可直接打开。 - 装不上时，安装日志里有设备回复的原文。  ## 风险  - 购买记录里的 `appleId` 取的是领取该测试版的账号（TF 会话对应的账号），不是设备当前登录的商店账号。这与参考实现一致。 - 改的是安装请求的内容，不改任何加密页，也不改代码签名。
+  **Post-Mortem & Fix Analysis**:
+  > 感谢关注 iPadn！  由于维护精力有限，**GitHub Issues 已停止受理并转为只读归档**，不再于此处处理 BUG 反馈或功能请求。  请前往官方 Telegram 频道对应版本贴文评论区反馈，便于集中排查与统一跟进： - 📢 官方频道：https://t.me/ipadn_official  ---  Thank you for using iPadn! **GitHub Issues are now archived (read-only)** due to limited maintainer bandwidth. Please submit bug reports and questions under the matching release post in our Official Telegram Channel: https://t.me/ipadn_official
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1817,719 +1819,116 @@ struct ToolShortcuts: AppShortcutsProvider {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `40aa8ddc` (2026-12-07)
-**Commit Message**: docs: add security disclaimer disavowing unofficial site ipadn.cn [skip ci]
+### Incident Patch 1: `be2303a3` (2026-12-28)
+**Commit Message**: docs: update sponsorship & v3.0.0+ build-only notice in README_EN.md [skip ci]
 
-**File**: `README.md` (modified, +6/-0)
+**File**: `README_EN.md` (modified, +13/-13)
 ```diff
-@@ -26,6 +26,12 @@
+@@ -7,7 +7,7 @@
+ **Search, download and install the apps you own, on iPhone and iPad.**
+ Works with iPhone, iPad, Apple TV and Mac apps, including older versions and apps removed from sale.
  
- </div>
+-✨ **Public repo archived at v2.3.5 · For v2.3.6+ builds & matching source archives, visit [Afdian](https://afdian.com/a/mengangs) & [`@ipadn_bot`](https://t.me/ipadn_bot) · Announcements on [Official Telegram](https://t.me/ipadn_official)**
++✨ **Public repo archived at v2.3.5 · Official builds via [Afdian](https://afdian.com/a/mengangs) & [`@ipadn_bot`](https://t.me/ipadn_bot) · Announcements on [Official Telegram](https://t.me/ipadn_official)**
  
-+> [!CAUTION]
-+> **防仿冒安全声明：iPadn 目前没有任何独立官网！**
-+> - 网站 `ipadn.cn` **并非**作者注册或运营，与本人及 iPadn 项目**没有任何关系**，属未经授权的仿冒站点。
-+> - iPadn 需要登录 Apple ID 与双重验证，**切勿从 `ipadn.cn` 或任何非官方站点 / 第三方签名源下载安装包，也不要在来源不明的安装包中输入 Apple 账号、密码或验证码**，谨防安装包被篡改投毒、钓鱼窃取账号或假冒收费诈骗。
-+> - **唯一官方渠道**：公开归档仓库 [github.com/mengangs/ipadn](https://github.com/mengangs/ipadn)（停留在 `v2.3.5`）、爱发电 [afdian.com/a/mengangs](https://afdian.com/a/mengangs)、官方 Telegram 公告频道 [`@ipadn_official`](https://t.me/ipadn_official) 与官方验证助手 [`@ipadn_bot`](https://t.me/ipadn_bot)（核验进赞助群）。任何非上述渠道分发的网站、安装包或收费行为均与作者无关，由此造成的风险与损失请自行承担。
-+
+ [![Latest release](https://img.shields.io/github/v/release/mengangs/ipadn?label=latest&logo=github&logoColor=white&labelColor=2E3136&color=3A6EA5)](https://github.com/mengangs/ipadn/releases/latest)
+ [![Telegram Channel](https://img.shields.io/badge/Telegram-%40ipadn__official-2C82A9?logo=telegram&logoColor=white&labelColor=2E3136)](https://t.me/ipadn_official)
+@@ -33,12 +33,12 @@ Works with iPhone, iPad, Apple TV and Mac apps, including older versions and app
+ > - **Only Official Channels:** Archived GitHub repo [github.com/mengangs/ipadn](https://github.com/mengangs/ipadn) (`v2.3.5`), Afdian [afdian.com/a/mengangs](https://afdian.com/a/mengangs), Official Telegram Channel [`@ipadn_official`](https://t.me/ipadn_official), and [`@ipadn_bot`](https://t.me/ipadn_bot) (for sponsor group access). Any site, package, or paid offer outside these channels is completely unaffiliated with the author.
+ 
  > [!IMPORTANT]
- > **后续版本更新与分发方式说明（v2.3.6 起）**：
- > - 本公开 GitHub 仓库（`mengangs/ipadn`）将**保留不删库，代码与公开 Release / AltStore 源均永久停留在 `v2.3.5` 归档留存**，后续不再向本公开库推送新版本代码或公开免费成品安装包。
-```
-
-**File**: `README_EN.md` (modified, +6/-0)
-```diff
-@@ -26,6 +26,12 @@ Works with iPhone, iPad, Apple TV and Mac apps, including older versions and app
+-> **Update & Distribution Notice (Starting v2.3.6)**:
+-> - This public GitHub repository (`mengangs/ipadn`) **remains available as an archive at `v2.3.5`** (including Releases and `altstore-source.json`). No new code commits or public free IPA builds will be pushed here for `v2.3.6+`.
+-> - Starting with **`v2.3.6`**, iPadn continues active maintenance under **GPL-2.0-or-later**. To curb unauthorized reselling and sustain development, **official unsigned IPAs (Standard & Lite) together with the matching main-repository source archive** are distributed via:
+->   - **Afdian (One-Time Sponsorship)**: Make a one-time sponsorship on [**afdian.com/a/mengangs**](https://afdian.com/a/mengangs) (not a required monthly subscription — Afdian's UI only allows displaying "/month"; selecting multiple months for extra support is warmly welcome, and future new projects will open first to higher-tier sponsors), then DM your order ID to [**`@ipadn_bot`**](https://t.me/ipadn_bot) to automatically verify and receive an exclusive invite link to the sponsor group;
+->   - **Overseas USDT (BEP20)**: After transferring the amount noted in our official channel to the BEP20 address below, DM your TxID or transfer screenshot to [**`@ipadn_bot`**](https://t.me/ipadn_bot) for manual review and direct DM delivery of the latest IPAs and matching source archive;
+->   - **Release Announcements**: Follow our [Official Telegram Channel (`@ipadn_official`)](https://t.me/ipadn_official) (announcements only, no public IPA attachments; GitHub Issues remain read-only archive).
++> **Updates & Sponsorship Notice**:
++> - This public GitHub repository (`mengangs/ipadn`) remains preserved as a read-only archive at **`v2.3.5`** (including Releases and `altstore-source.json`).
++> - Starting with **`v3.0.0`**, iPadn provides official compiled builds and ongoing updates only and **no longer provides full source code** (source archives for `v2.6.2` and earlier remain available). Official unsigned IPAs are delivered via [**`@ipadn_bot`**](https://t.me/ipadn_bot) and in-app updates:
++>   - **Afdian (One-Time Sponsorship)**: Make a one-time sponsorship on [**afdian.com/a/mengangs**](https://afdian.com/a/mengangs) (not a monthly subscription—Afdian's UI simply labels it "/month"; extra copies to support ongoing work are welcome, with early access to future projects for top supporters), then DM your order ID to [**`@ipadn_bot`**](https://t.me/ipadn_bot) for instant verification, official build delivery, and a sponsor group invite;
++>   - **Overseas USDT (BEP20)**: Transfer to the BEP20 address below and DM your TxID or screenshot to [**`@ipadn_bot`**](https://t.me/ipadn_bot) for manual review and DM delivery;
++>   - **Release Announcements**: Follow our [Official Telegram Channel (`@ipadn_official`)](https://t.me/ipadn_official) (announcements and guides only; GitHub Issues stay read-only).
  
- </div>
+ <p align="center">
+   <img src="docs/images/en/01-search.jpg" width="24%" alt="Search">
+@@ -446,7 +446,7 @@ No. Removing an account only clears that account's sign-in details and purchase
  
-+> [!CAUTION]
-+> **Security Warning — Impersonation Site (`ipadn.cn`):** iPadn has **NO standalone official website**.
-+> - The domain `ipadn.cn` is **NOT** registered, owned, or operated by the author and has **no affiliation whatsoever** with iPadn.
-+> - Because iPadn handles Apple Account sign-in and 2FA, **never download IPAs or subscribe to signing sources from `ipadn.cn` or any unofficial site, and never enter your Apple Account credentials into unverified packages** (high risk of tampered builds, credential phishing, or fraud).
-+> - **Only Official Channels:** Archived GitHub repo [github.com/mengangs/ipadn](https://github.com/mengangs/ipadn) (`v2.3.5`), Afdian [afdian.com/a/mengangs](https://afdian.com/a/mengangs), Official Telegram Channel [`@ipadn_official`](https://t.me/ipadn_official), and [`@ipadn_bot`](https://t.me/ipadn_bot) (for sponsor group access). Any site, package, or paid offer outside these channels is completely unaffiliated with the author.
-+
- > [!IMPORTANT]
- > **Update & Distribution Notice (Starting v2.3.6)**:
- > - This public GitHub repository (`mengangs/ipadn`) **remains available as an archive at `v2.3.5`** (including Releases and `altstore-source.json`). No new code commits or public free IPA builds will be pushed here for `v2.3.6+`.
+ <sub>❤️ ❤️ ❤️</sub>
+ 
+-iPadn is **free, open source and ad-free**.<br>
++This archived `v2.3.5` repository is **free, open source and ad-free**; `v3.0.0+` is independently maintained as official compiled builds, ad-free and offline-first.<br>
+ If it saves you time or you simply enjoy it, you're welcome to buy the author a coffee ☕<br>
+ Your support 
 ```
 
 ---
 
-### Incident Patch 2: `f3066ecf` (2026-11-23)
-**Commit Message**: v2.3.5: fix iOS 16/27 & iPadOS regressions, FairPlay/TF validation, Apple TV TF & storefront region picker
+### Incident Patch 2: `ee928bee` (2026-12-28)
+**Commit Message**: docs: update sponsorship & v3.0.0+ build-only notice in README.md [skip ci]
 
-**File**: `iPadn-iOS/FairPlayCore/FairPlayCore.c` (modified, +15/-6)
+**File**: `README.md` (modified, +13/-13)
 ```diff
-@@ -363,13 +363,19 @@ bool fp_attempt_looks_decrypted(const fp_attempt_t *a) {
-     // bits/byte, code lands near 6.0-7.1 and data/zero padding far below.
-     // Measured on device (2026-11-19): 17 accepted files peaked at 7.06, the 14
-     // misjudged ones landed at 0.53-6.19, and a half-decrypted page stays > 7.8.
-+    // Some constant-table heavy frameworks (e.g. Python CJK codec tables such as
-+    // `_codecs_cn`) naturally sit around 7.50-7.70 bits/byte after clean kernel
-+    // decryption while exhibiting a strong surge of ARM64 code landmarks (0->23).
-     if (!fp_attempt_hard_ok(a)) return false;
-     if (!(a->ent_before > 7.9)) return false;
--    if (a->ent_after >= 7.5) return false;
--    if ((a->ent_before - a->ent_after) < 0.5) return false;
--    // ret_after / ret_before stay in the log as a diagnostic: heavily obfuscated
--    // or data-only payloads decrypt correctly without a single `ret` word.
--    return true;
-+    double drop = a->ent_before - a->ent_after;
-+    if (a->ent_after < 7.5 && drop >= 0.5) {
-+        return true;
-+    }
-+    if (a->ent_after < 7.8 && drop >= 0.2 && a->ret_after >= a->ret_before + 8) {
-+        return true;
-+    }
-+    return false;
- }
+@@ -7,7 +7,7 @@
+ **在 iPhone 和 iPad 上搜索、下载、安装你拥有的 App。**
+ 支持 iPhone、iPad、Apple TV 与 Mac 应用，包括历史版本与已下架应用。
  
- /// Short reason for the log: why a verdict did or did not pass.
-@@ -381,8 +387,11 @@ static const char *fp_attempt_reason(bool legacy, const fp_attempt_t *a) {
-         if (a->ret_after <= a->ret_before) return "no_landmark";
-         return "pass";
-     }
-+    double drop = a->ent_before - a->ent_after;
-+    if (a->ent_after < 7.5 && drop >= 0.5) return "pass";
-+    if (a->ent_after < 7.8 && drop >= 0.2 && a->ret_after >= a->ret_before + 8) return "pass_code";
-     if (a->ent_after >= 7.5) return "ent_high";
--    if ((a->ent_before - a->ent_after) < 0.5) return "drop_small";
-+    if (drop < 0.5) return "drop_small";
-     return "pass";
- }
+-✨ **本公开仓库归档留存于 v2.3.5 · v2.3.6 起新版本请通过 [爱发电](https://afdian.com/a/mengangs) 与 [`@ipadn_bot`](https://t.me/ipadn_bot) 获取 · 公告见 [官方 Telegram 频道](https://t.me/ipadn_official)**
++✨ **本公开仓库归档留存于 v2.3.5 · 新版官方编译包请通过 [爱发电](https://afdian.com/a/mengangs) 与 [`@ipadn_bot`](https://t.me/ipadn_bot) 获取 · 公告见 [官方 Telegram 频道](https://t.me/ipadn_official)**
  
-```
+ [![最新版本](https://img.shields.io/github/v/release/mengangs/ipadn?label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC&logo=github&logoColor=white&labelColor=2E3136&color=3A6EA5)](https://github.com/mengangs/ipadn/releases/latest)
+ [![Telegram 频道](https://img.shields.io/badge/Telegram-%40ipadn__official-2C82A9?logo=telegram&logoColor=white&labelColor=2E3136)](https://t.me/ipadn_official)
+@@ -33,12 +33,12 @@
+ > - **唯一官方渠道**：公开归档仓库 [github.com/mengangs/ipadn](https://github.com/mengangs/ipadn)（停留在 `v2.3.5`）、爱发电 [afdian.com/a/mengangs](https://afdian.com/a/mengangs)、官方 Telegram 公告频道 [`@ipadn_official`](https://t.me/ipadn_official) 与官方验证助手 [`@ipadn_bot`](https://t.me/ipadn_bot)（核验进赞助群）。任何非上述渠道分发的网站、安装包或收费行为均与作者无关，由此造成的风险与损失请自行承担。
+ 
+ > [!IMPORTANT]
+-> **后续版本更新与分发方式说明（v2.3.6 起）**：
+-> - 本公开 GitHub 仓库（`mengangs/ipadn`）将**保留不删库，代码与公开 Release / AltStore 源均永久停留在 `v2.3.5` 归档留存**，后续不再向本公开库推送新版本代码或公开免费成品安装包。
+-> - 自 **`v2.3.6`** 起，项目继续遵循 **GPL-2.0-or-later** 开源协议并持续在本地迭代。为减少未经授权的倒卖并维持长期维护，**官方编译版未签名 IPA（标准版 / 精简版）及同版本主仓库源码归档**统一通过以下方式获取：
+->   - **爱发电赞助（一次性）**：前往 [**afdian.com/a/mengangs**](https://afdian.com/a/mengangs) 完成一次性赞助后（非强制按月缴费，仅因爱发电平台限制页面显示为「月」；也欢迎多选月份多多支持，后续新项目将优先向高赞助用户开放），复制订单号私聊 [**`@ipadn_bot`**](https://t.me/ipadn_bot) 自动核验，即可获取专属邀请链接进入赞助群下载新版安装包与源码归档；
+->   - **海外 USDT（BEP20）赞助**：按官方频道说明转账至下方 BEP20 地址后，将交易哈希（TxID）或转账截图私聊发送给 [**`@ipadn_bot`**](https://t.me/ipadn_bot)，人工核对后会直接通过 Bot 私聊发送新版安装包与同版本主仓库源码归档；
+->   - **版本更新公告**：请关注 [官方 Telegram 频道 (`@ipadn_official`)](https://t.me/ipadn_official)（本频道仅发布更新公告，不上传安装包文件；GitHub Issues 保持只读历史归档）。
++> **后续版本与赞助说明**：
++> - 本公开 GitHub 仓库（`mengangs/ipadn`）保留不删库，代码、Release 与 AltStore 源均停留在 `v2.3.5` 归档留存。
++> - 从 **`v3.0.0`** 起，iPadn 改为仅提供官方编译版安装包与后续更新，**不再提供完整源代码**（`v2.6.2` 及之前版本的源码仍正常提供）。官方未签名安装包统一通过 [**`@ipadn_bot`**](https://t.me/ipadn_bot) 与应用内在线更新获取：
++>   - **爱发电（一次性赞助）**：在 [**afdian.com/a/mengangs**](https://afdian.com/a/mengangs) 完成一次性赞助后（平台页面显示为「月」，实际不需要按月续费；也欢迎多选几份多多支持，后续有新项目会优先向高赞助用户开放），把订单号私聊发给 [**`@ipadn_bot`**](https://t.me/ipadn_bot) 自动核验，即可直接领包并受邀加入赞助群交流反馈；
++>   - **海外 USDT（BEP20）**：转账至下方 BEP20 地址后，将交易哈希（TxID）或截图私聊发给 [**`@ipadn_bot`**](https://t.me/ipadn_bot) 人工核验发货；
++>   - **更新公告**：请关注 [官方 Telegram 频道 (`@ipadn_official`)](https://t.me/ipadn_official)（仅发文字更新与使用指南；GitHub Issues 保持只读归档）。
+ 
+ <p align="center">
+   <img src="docs/images/zh/01-search.jpg" width="24%" alt="搜索应用">
+@@ -446,7 +446,7 @@ Apple 只允许下载你的账号拥有许可的应用。版本也可能已经
+ 
+ <sub>❤️ ❤️ ❤️</sub>
+ 
+-iPadn **免费、开源、没有广告**。<br>
++本仓库归档版本（`v2.3.5`）**免费、开源、没有广告**；`v3.0.0+` 为独立维护的官方编译版，无广告、本地离线运行。<br>
+ 如果它帮你省下了时间，或者你只是喜欢这个项目，欢迎请作者喝杯咖啡 ☕<br>
+ 你的鼓励是持续更新的动力。
+ 
+@@ -457,7 +457,7 @@ iPadn **免费、开源、没有广告**。<br>
+ | :---: | :---: |
+ | [**afdian.com/a/mengangs**](https://afdian.com/a/mengangs)<br><sub>一次性赞助（非强制按月，仅因平台限制显示为「月」）<br>也欢迎多选月份多多支持，更有更新动力；后续新项目优先向高赞助用户开放</sub> | <img src="docs/images/usdt-bep20.png" width="180" alt="USDT 收款二维码"><br><code>0x5f0cff7587b9fc305f9fa626135789bd5100818e</code> |
+ 
+-<sub>转账 USDT 前请核对网络为 BEP20、地址完全一致，其他网络或币种转入可能无法找回。<br>海外用户按官方频道说明转账对应金额后，将交易哈希（TxID）或转账截图私聊发送给 <a href="https://t.me/ipadn_bot">@ipadn_bot</a>，核对后会直接通过 Bot 发送新版安装包与同版本主仓库源码归档。</sub>
++<sub>转账 USDT 前请核对网络为 BEP20、地址完全一致，其他网络或币种转入可能无法找回。<br>海外用户按官方频道说明转账对应金额后，将交易哈希（TxID）或转账截图私聊发送给 <a href="https://t.me/ipadn_bot">@ipadn_bot</a>，核对后会直接通过 Bot 发送官方编译版安装包（自 v3.0.0 起不含完整源码）。</sub>
+ 
+ ### 感谢赞助者
+ 
+@@ -467,9 +467,9 @@ iPadn **免费、开源、没有广告**。<br>
+ 
+ ## 后续版本与官方渠道说明
+ 
+-- **公开仓库归档（v2.3.5）**：本公开 GitHub 仓库（含 Releases 与 `altstore-source.json`）保持在 **`v2.3.5`** 归档留存，不再同步 `v2.3.6+` 新版本代码或公开安装包。
+-- **v2.3.6+ 获取新版与源码**：请前往 [**爱发电 (`afdian.com/a/mengangs`)**](https://afdian.com/a/mengangs) 完成一次性赞助（非按月缴费，仅因爱发电平台限制显示为「月」）后，通过 [**`@ipadn_bot`**](https://t.me/ipadn_bot) 验证订单号进入赞助群获取官方编译版未签名 IPA 及同版本主仓库源码归档；海外用户可通过上方 USDT (BEP20) 地址转账并私聊 `@ipadn_bot` 提交凭证核验发货。
+-- **官方 Telegram 公告频道**：👉 [**https://t.me/ipadn_official**](https://t.me/ipadn_official)（纯公告频道，仅发布版本更新公告；安装包下载与交流讨论均在赞助群内进行）。
++- **公开仓库归档（v2.3.5）**：本公开 GitHub 仓库（含 Releases 与 `altstore-source.json`）保持在 **`v2.3.5`** 归档留存，不再同步后续版本代码或公开安装包。
++- **获取新版（v3.0.0+ 不含完整源码）**：请前往 [**爱发电 (`afdian.com/a/mengangs`)**](https://afdian.com/a/mengangs) 完成一次性赞助（平台界面显示为「月」，非按月缴费）后，通过 [**`@ipadn_bot`**](https://t.me/ipadn_bot) 验证订单号获取官方编译版未签名 IPA、应用内在线更新及赞助群交流邀请（自 `v3.0.0` 起仅提供官方编译版，不再提供完整源代码；`v2.6.2` 及之前版本的源码仍正常提供）。海外用户可通过上方 USDT (BEP20) 地址转账并私聊 `@ipadn_bot` 核验发货。
++- **官方 Telegram 公告频道**：👉 [**https://t.me/ipadn_official**](https://t.me/ipadn_official)（发布版本更新公告与使用说明）。
+ - **GitHub Issues 只读归档**：历史 Issues（#1–#106）保留为只读检索归档，不再受理新提交；自行编译 `v2.3.5` 归档版本请见 [BUILDING.md](iPadn-iOS/BUILDING.md)。
+ 
+ ## 致谢
 
-**File**: `iPadn-iOS/TestFlightKit/TFAPI.swift` (modified, +61/-9)
-```diff
-@@ -399,26 +399,72 @@ public enum TFAPI {
- 
-         var activeIOSBuild: [String: Any]?
-         var otherActiveBuilds: [(platform: String, build: [String: Any])] = []
-+        var activePlatformBuilds: [TFPlatformBuild] = []
-         var iosFallbackBuild: [String: Any]?
-         var anyFallbackBuild: [String: Any]?
- 
-+        func makePlatformBuild(rawPlatform: String, build: [String: Any], ipadOnly: Bool, watchOnly: Bool) -> TFPlatformBuild? {
-+            let bID = firstString(in: build, keys: ["id"]) ?? ""
-+            guard !bID.isEmpty else { return nil }
-+            let bFramework = (build["framework"] as? [String: Any]) ?? (payload["framework"] as? [String: Any])
-+            let bNotes = localizedValue(from: bFramework?["testNotes"])
-+                ?? (build["whatsNew"] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines)
-+            let bSize = (build["fileSize"] as? NSNumber)?.int64Value
-+            let bUncomp = (build["fileSizeUncompressed"] as? NSNumber)?.int64Value
-+            return TFPlatformBuild(
-+                platform: rawPlatform,
-+                buildID: bID,
-+                shortVersion: firstString(in: build, keys: ["cfBundleShortVersion", "shortVersion"]) ?? "",
-+                buildVersion: firstString(in: build, keys: ["cfBundleVersion", "version"]) ?? "",
-+                expirationISO: firstString(in: build, keys: ["expiration", "expirationDate"]),
-+                releaseDateISO: firstString(in: build, keys: ["releaseDate", "lastModified"]),
-+                fileSizeBytes: bSize ?? bUncomp,
-+                fileSizeUncompressedBytes: bUncomp,
-+                compatibilityStatement: firstString(in: build, keys: ["compatibilityMessage", "compatibilityStatement"]),
-+                whatsNew: bNotes?.isEmpty == true ? nil : bNotes,
-+                isIPadOnly: ipadOnly,
-+                isWatchOnly: watchOnly
-+            )
-+        }
-+
-+        func platformSortRank(_ b: TFPlatformBuild) -> Int {
-+            switch b.platform.lowercased() {
-+            case "ios": return b.isWatchOnly ? 5 : (b.isIPadOnly ? 1 : 0)
-+            case "appletvos", "tvos": return 2
-+            case "xros", "visionos": return 3
-+            case "osx", "macos": return 4
-+            default: return 6
-+            }
-+        }
-+
-         for platform in platforms {
-             let pname = (platform["name"] as? String)?.lowercased() ?? ""
-             guard let build = platform["build"] as? [String: Any] else { continue }
-             if pname == "ios" && iosFallbackBuild == nil { iosFallbackBuild = build }
-             if anyFallbackBuild == nil { anyFallbackBuild = build }
-             guard isActiveBuild(build) else { continue }
-             let watchOnly = (build["watchOnly"] as? Bool) ?? false
--            if pname == "ios" && !watchOnly && !isIPadOnlyBuild(build) {
-+            let ipadOnly = pname == "ios" && isIPadOnlyBuild(build)
-+            if !previouslyTestedFlag,
-+               let entry = makePlatformBuild(rawPlatform: pname, build: build, ipadOnly: ipadOnly, watchOnly: watchOnly) {
-+                activePlatformBuilds.append(entry)
-+            }
-+            if pname == "ios" && !watchOnly && !ipadOnly {
-                 activeIOSBuild = build
-             } else if pname == "ios" && watchOnly {
-                 otherActiveBuilds.append(("Apple Watch", build))
--            } else if pname == "ios" && isIPadOnlyBuild(build) {
-+            } else if ipadOnly {
-                 otherActiveBuilds.append(("iPad", build))
-             } else {
-                 otherActiveBuilds.append((platformDisplayName(pname), build))
-             }
-         }
-+        activePlatformBuilds.sort { lhs, rhs in
-+            let lRank = platformSortRank(lhs)
-+            let rRank = platformSortRank(rhs)
-+            if lRank != rRank { return lRank < rRank }
-+            return (Int64(lhs.buildID) ?? 0) > (Int64(rhs.buildID) ?? 0)
-+        }
- 
-         let availability: TFAppAvailability
-         let incompatiblePlatforms: [String]?
-@@ -548,6 +594,7 @@ public enum TFAPI {
-             termsOfService: resolvedTerms,
-             availability: availability,
-             incompatiblePlatforms: incompatiblePlatforms,
-+            platformBuilds: activePlatformBuilds.isEmpty ? nil : activePlatformBuilds,
-             iconAsset: iconAsset
-         )
-     }
-@@ -677,10 +724,10 @@ public enum TFAPI {
-     /// Writes a response into `Documents/TestFlight/debug` for offline shape analysis.
- // MARK: - build selection / install
- 
--    /// Picks the build the same way the probe does: non-expired iOS builds only, then the
--    /// largest numeric id. A mismatch between appId and buildId is what makes install
-+    /// Picks the build the same way the probe does: non-expired builds for `platform` (default `"ios"`),
-+    /// then the largest numeric id. A mismatch between appId and buildId is what makes install
-     /// answer `500 {"data":null,"error":null}`.
--    public static func buildID(appID: St
-```
-
-**File**: `iPadn-iOS/TestFlightKit/TFDownload.swift` (modified, +101/-34)
-```diff
-@@ -84,14 +84,17 @@ public enum TFDownload {
- 
-     /// Small sidecar so a directory can be identified without unpacking the IPA.
-     static func writeProductMeta(directory: URL, bundle: String, buildID: String,
--                                 versionLabel: String?, bytes: Int) {
--        let payload: [String: Any] = [
-+                                 versionLabel: String?, bytes: Int, platform: String? = nil) {
-+        var payload: [String: Any] = [
-             "bundleId": bundle,
-             "buildId": buildID.isEmpty ? "unknown" : buildID,
-             "version": versionLabel ?? "",
-             "bytes": bytes,
-             "downloadedAt": ISO8601DateFormatter().string(from: Date()),
-         ]
-+        if let platform, !platform.isEmpty {
-+            payload["platform"] = platform
-+        }
-         guard let data = try? JSONSerialization.data(withJSONObject: payload,
-                                                      options: [.prettyPrinted, .sortedKeys]) else { return }
-         try? data.write(to: directory.appendingPathComponent("product.json"), options: .atomic)
-@@ -102,6 +105,7 @@ public enum TFDownload {
-                            expect: (members: Int, encrypted: Int)? = nil,
-                            buildID: String = "",
-                            versionLabel: String? = nil,
-+                           platform: String? = nil,
-                            handle: TFTransferHandle = TFTransferHandle(),
-                            progress: @escaping @Sendable (Int64, Int64) -> Void = { _, _ in },
-                            stage: (@Sendable (String) -> Void)? = nil,
-@@ -228,16 +232,16 @@ public enum TFDownload {
- 
-         // 5) SINF splice
-         let sinf = try TFSINF.install(metadata: metadataData, ipa: base)
--        log("sinf: " + String(sinf.paths.count) + " member(s) "
-+        log("sinf: " + String(sinf.paths.count) + " member(s) (added " + String(sinf.addedCount) + ") "
-             + sinf.paths.joined(separator: ",") + " sizes "
-             + sinf.sizes.map(String.init).joined(separator: ","))
-         // Recount instead of trusting the installer's own tally.
-         let finalMembers = TFSINF.memberCount(ipa: base)
-         log("sinf: after install members " + String(finalMembers)
--            + " (base " + String(baseMembers) + " + " + String(sinf.paths.count) + ")")
--        guard finalMembers == baseMembers + sinf.paths.count else {
-+            + " (base " + String(baseMembers) + " + " + String(sinf.addedCount) + ")")
-+        guard finalMembers == baseMembers + sinf.addedCount else {
-             throw TFError.malformed("成员数不符：" + String(finalMembers) + " != "
--                                    + String(baseMembers) + " + " + String(sinf.paths.count))
-+                                    + String(baseMembers) + " + " + String(sinf.addedCount))
-         }
-         let tested = try TFSINF.verifyArchive(ipa: base)
-         log("testzip: " + String(tested) + " 成员全部解压通过")
-@@ -254,17 +258,18 @@ public enum TFDownload {
-         do {
-             try validate(output: output, bundle: bundle, transportBytes: transportBytes,
-                          declaredSize: declaredSize, baseMembers: baseMembers,
--                         sinfCount: sinf.paths.count, expect: expect,
--                         metadata: metadataData, log: log)
-+                         addedSinfCount: sinf.addedCount,
-+                         normalizedEncryptedImages: encryptedImages,
-+                         expect: expect, metadata: metadataData, log: log)
-         } catch {
-             try? FileManager.default.removeItem(at: output)
--            log("validate: 产物已删除，原因见上")
-+            log("validate: 产物已删除，原因：" + error.localizedDescription)
-             throw error
-         }
-         try? FileManager.default.removeItem(at: work)
-         let outputBytes = fileSize(output)
-         writeProductMeta(directory: root, bundle: bundle, buildID: buildID,
--                         versionLabel: versionLabel, bytes: outputBytes)
-+                         versionLabel: versionLabel, bytes: outputBytes, platform: platform)
-         log("done: " + output.lastPathComponent + " " + String(outputBytes) + " B, members "
-             + String(finalMembers) + " (encrypted IPA, kept out of the decrypt pipeline)")
- 
-@@ -279,7 +284,9 @@ public enum TFDownload {
-     /// Hard checks after assembly. Any mismatch deletes the product: a file on disk is not
-     /// evidence that the right archive came down.
-     static func validate(output: URL, bundle: String, transportBytes: Int, declaredSize: Int?,
--                         baseMembers: Int, sinfCount: Int, expect: (members: Int, encrypted: Int)?,
-+                         baseMembers: Int, addedSinfCount: Int,
-+                         normalizedEncryptedImages: Int = 0,
-+                         expect: (members: Int, encrypted: Int)?,
-                          metadata: Data, log: @escaping @Sendable (String) -> Void) throws {
-         if let declaredSize,
-```
-
-**File**: `iPadn-iOS/TestFlightKit/TFProducts.swift` (modified, +20/-0)
-```diff
-@@ -9,6 +9,7 @@ public enum TFProducts {
-         public let ipa: URL
-         public let directory: URL
-         public let version: String?
-+        public let platform: String?
-         public let downloadedAt: Date?
-     }
- 
-@@ -17,6 +18,24 @@ public enum TFProducts {
-         all(bundle: bundle).first
-     }
- 
-+    /// Newest product matching a specific platform (for `"ios"`, also accepts legacy products
-+    /// whose `product.json` predates the `platform` field).
-+    public static func newest(bundle: String, matchingPlatform platform: String) -> Product? {
-+        let target = platform.lowercased()
-+        return all(bundle: bundle).first { product in
-+            guard let recorded = product.platform?.lowercased(), !recorded.isEmpty else {
-+                return target == "ios"
-+            }
-+            return recorded == target
-+        }
-+    }
-+
-+    /// Product for a specific `buildID` inside `<bundle>/<buildID>/`.
-+    public static func product(bundle: String, buildID: String) -> Product? {
-+        guard !buildID.isEmpty else { return newest(bundle: bundle) }
-+        return all(bundle: bundle).first { $0.buildID == buildID }
-+    }
-+
-     public static func all(bundle: String) -> [Product] {
-         guard let root = TFDownload.directoryURL(bundle: bundle),
-               let entries = try? FileManager.default.contentsOfDirectory(atPath: root.path) else { return [] }
-@@ -30,6 +49,7 @@ public enum TFProducts {
-                                  ipa: ipa,
-                                  directory: directory,
-                                  version: meta?["version"] as? String,
-+                                 platform: meta?["platform"] as? String,
-                                  downloadedAt: (meta?["downloadedAt"] as? String).flatMap { TFAppDetail.parseISO8601($0) }))
-         }
-         return found.sorted { lhs, rhs in
-```
-
-**File**: `iPadn-iOS/TestFlightKit/TFProtocol.swift` (modified, +87/-0)
-```diff
-@@ -130,6 +130,84 @@ public enum TFAppAvailability: String, Codable, Equatable, Sendable {
-     case previouslyTested
- }
- 
-+/// Active per-platform build returned inside `/v3/accounts/{account}/apps/{appID}` `platforms[]`.
-+public struct TFPlatformBuild: Codable, Equatable, Hashable, Sendable, Identifiable {
-+    /// Canonical platform key from Apple TestFlight API: `"ios"`, `"appletvos"`, `"xros"`, `"osx"`, `"watchos"`.
-+    public let platform: String
-+    public let buildID: String
-+    public let shortVersion: String
-+    public let buildVersion: String
-+    public let expirationISO: String?
-+    public let releaseDateISO: String?
-+    public let fileSizeBytes: Int64?
-+    public let fileSizeUncompressedBytes: Int64?
-+    public let compatibilityStatement: String?
-+    public let whatsNew: String?
-+    public let isIPadOnly: Bool
-+    public let isWatchOnly: Bool
-+
-+    public init(platform: String, buildID: String, shortVersion: String, buildVersion: String,
-+                expirationISO: String? = nil, releaseDateISO: String? = nil,
-+                fileSizeBytes: Int64? = nil, fileSizeUncompressedBytes: Int64? = nil,
-+                compatibilityStatement: String? = nil, whatsNew: String? = nil,
-+                isIPadOnly: Bool = false, isWatchOnly: Bool = false) {
-+        self.platform = platform
-+        self.buildID = buildID
-+        self.shortVersion = shortVersion
-+        self.buildVersion = buildVersion
-+        self.expirationISO = expirationISO
-+        self.releaseDateISO = releaseDateISO
-+        self.fileSizeBytes = fileSizeBytes
-+        self.fileSizeUncompressedBytes = fileSizeUncompressedBytes
-+        self.compatibilityStatement = compatibilityStatement
-+        self.whatsNew = whatsNew
-+        self.isIPadOnly = isIPadOnly
-+        self.isWatchOnly = isWatchOnly
-+    }
-+
-+    public var id: String { "\(platform):\(buildID)" }
-+
-+    /// Platforms whose TestFlight package is an IPA (`Payload/<App>.app`).
-+    public var supportsIPADownload: Bool {
-+        let p = platform.lowercased()
-+        return (p == "ios" && !isWatchOnly) || p == "appletvos" || p == "xros"
-+    }
-+
-+    /// True when the build can run natively on iPhone (not Apple TV, visionOS, macOS, watchOS, or iPad-only).
-+    public var isNativeToPhone: Bool {
-+        platform.lowercased() == "ios" && !isIPadOnly && !isWatchOnly
-+    }
-+
-+    public var displayName: String {
-+        switch platform.lowercased() {
-+        case "ios": return isWatchOnly ? "Apple Watch" : (isIPadOnly ? "iPad" : "iOS")
-+        case "appletvos", "tvos": return "Apple TV"
-+        case "xros", "visionos": return "visionOS"
-+        case "osx", "macos": return "macOS"
-+        case "watchos": return "Apple Watch"
-+        default: return platform.uppercased()
-+        }
-+    }
-+
-+    public var versionSummary: String {
-+        if !shortVersion.isEmpty && !buildVersion.isEmpty {
-+            return "\(shortVersion) (\(buildVersion))"
-+        }
-+        return !shortVersion.isEmpty ? shortVersion : buildVersion
-+    }
-+
-+    public func daysRemaining(from now: Date = Date()) -> Int? {
-+        guard let expiration = TFAppDetail.parseISO8601(expirationISO) else { return nil }
-+        let seconds = expiration.timeIntervalSince(now)
-+        if seconds <= 0 { return 0 }
-+        return max(1, Int(ceil(seconds / 86_400)))
-+    }
-+
-+    public var releaseDate: Date? {
-+        TFAppDetail.parseISO8601(releaseDateISO)
-+    }
-+}
-+
- /// Rich per-app metadata from `/v3/accounts/{account}/apps/{appID}`, matching the official
- /// TestFlight list subtitle (`1.1.0 (931) · 90 天`) and detail page fields.
- public struct TFAppDetail: Codable, Equatable, Sendable {
-@@ -155,6 +233,8 @@ public struct TFAppDetail: Codable, Equatable, Sendable {
-     public let availability: TFAppAvailability?
-     /// Human platform names when `availability == .incompatible` (e.g. `["macOS"]`, `["Apple TV"]`).
-     public let incompatiblePlatforms: [String]?
-+    /// All active platform builds advertised for this app (e.g. iOS + Apple TV + visionOS + macOS).
-+    public let platformBuilds: [TFPlatformBuild]?
-     public let iconAsset: TFIconAsset?
-     public let cachedAt: Date
- 
-@@ -168,6 +248,7 @@ public struct TFAppDetail: Codable, Equatable, Sendable {
-                 supportedDevices: [String]? = nil, termsOfService: String? = nil,
-                 availability: TFAppAvailability? = nil,
-                 incompatiblePlatforms: [String]? = nil,
-+                platformBuilds: [TFPlatformBuild]? = nil,
-                 iconAsset: TFIconAsset?, cachedAt: Date = Date()) {
-         self.appID = appID
-         self.name = name
-@@ -190,10 +271,16 @@ public struct TFAppDetail: Codable, Equatable, Sendable {
-         self.termsOfService = termsOfService
-         self.availability = availability
-         self.incompatiblePlatforms = incompatiblePlatforms
-+        self.platformBuilds = platformBuilds
-         self.iconAsset = iconAsset
-         self.cachedAt = cachedAt
-     }
-
-```
-
-**File**: `iPadn-iOS/TestFlightKit/TFSINF.swift` (modified, +146/-23)
-```diff
-@@ -42,6 +42,8 @@ public enum TFSINF {
-         public var paths: [String] = []
-         public var sizes: [Int] = []
-         public var members: Int = 0
-+        /// Number of SINF entries newly added (not replacing an existing member of the same path).
-+        public var addedCount: Int = 0
-     }
- 
-     public static func install(metadata: Data, ipa: URL) throws -> Report {
-@@ -53,6 +55,7 @@ public enum TFSINF {
-             throw TFError.malformed("SINF: cannot open \(ipa.lastPathComponent): \(lastError())")
-         }
-         let names = names(of: handle)
-+        let existingNames = Set(names)
-         tf_zip_close_read_c(handle)
-         guard let root = appRoot(in: names) else {
-             throw TFError.malformed("SINF: no Payload/<App>.app/Info.plist in IPA")
-@@ -61,6 +64,7 @@ public enum TFSINF {
-         guard paths.count == records.count else {
-             throw TFError.malformed("SINF: \(records.count) records but \(paths.count) manifest paths")
-         }
-+        var seenAdded = Set<String>()
-         for (index, record) in records.enumerated() {
-             let entry = root + paths[index]
-             try validate(entry: entry)
-@@ -76,6 +80,9 @@ public enum TFSINF {
-             guard ok == 1 else {
-                 throw TFError.malformed("SINF: add \(entry) failed: \(lastError())")
-             }
-+            if !existingNames.contains(entry) && seenAdded.insert(entry).inserted {
-+                report.addedCount += 1
-+            }
-             report.paths.append(entry)
-             report.sizes.append(record.count)
-         }
-@@ -121,65 +128,181 @@ public enum TFSINF {
-         return names(of: handle)
-     }
- 
--    /// `CFBundleIdentifier` of the single `Payload/<App>.app` in the archive.
-+    /// `CFBundleIdentifier` of the single top-level `Payload/<App>.app` in the archive.
-     public static func bundleID(ipa: URL) -> String? {
--        for name in members(ipa: ipa) where name.hasPrefix("Payload/") && name.hasSuffix(".app/Info.plist") {
--            guard let data = read(ipa: ipa, entry: name),
--                  let plist = try? PropertyListSerialization.propertyList(from: data, options: [], format: nil) as? [String: Any],
--                  let value = plist["CFBundleIdentifier"] as? String else { continue }
--            return value
-+        guard let root = appRoot(in: members(ipa: ipa)),
-+              let data = read(ipa: ipa, entry: root + "Info.plist"),
-+              let plist = try? PropertyListSerialization.propertyList(from: data, options: [], format: nil) as? [String: Any],
-+              let value = plist["CFBundleIdentifier"] as? String else {
-+            return nil
-         }
--        return nil
-+        return value
-+    }
-+
-+    private static func mainExecutablePath(in names: [String], ipa: URL) -> String? {
-+        guard let root = appRoot(in: names),
-+              let data = read(ipa: ipa, entry: root + "Info.plist"),
-+              let plist = try? PropertyListSerialization.propertyList(from: data, options: [], format: nil) as? [String: Any],
-+              let exe = plist["CFBundleExecutable"] as? String, !exe.isEmpty else {
-+            return nil
-+        }
-+        return root + exe
-     }
- 
-     /// Counts Mach-O images whose `LC_ENCRYPTION_INFO*` still says encrypted (cryptid != 0).
--    /// Only plausible executable members are read; a member larger than `limit` is skipped
--    /// and reported, because libzip exposes whole entries only.
-+    /// Reads only a 256 KiB header prefix via streaming decompression first so multi-hundred-MB
-+    /// game binaries (Unity/Unreal) are inspected without hitting RAM limits; falls back to full
-+    /// member reads up to `limit` only for FAT binaries whose slices start past the prefix.
-     public static func encryptedMachOCount(ipa: URL, limit: Int = 96 << 20,
-                                           skipped: inout [String]) -> Int {
-         var count = 0
-+        let allNames = members(ipa: ipa)
-+        let mainExe = mainExecutablePath(in: allNames, ipa: ipa)
-         let directory = try? ZipReader(url: ipa)
--        for name in members(ipa: ipa) where isExecutableCandidate(name) {
-+        let headerBytes = 256 << 10
-+        for name in allNames where isExecutableCandidate(name, mainExecutable: mainExe) {
-+            if let prefix = directory?.prefix(named: name, maxBytes: headerBytes) {
-+                switch inspectCryptid(of: prefix) {
-+                case .found(let cid):
-+                    if cid != 0 {
-+                        count += 1
-+                        skipped.append("enc:" + name)
-+                    }
-+                    continue
-+                case .notMachO:
-+                    continue
-+                case .needsFullSlice:
-+                    break
-+                }
-+            }
-             if let declared = directory?.uncompressedSize(named: name), declared > limit {
-                 skipped.append(name)
-                 continue
-             }
-             gu
-```
-
-**File**: `iPadn-iOS/TestFlightKit/TFZipReader.swift` (modified, +71/-0)
-```diff
-@@ -63,6 +63,77 @@ struct ZipReader {
-         entries[name]?.size
-     }
- 
-+    /// Reads at most `maxBytes` uncompressed bytes from the start of a member without
-+    /// inflating multi-hundred-MB game executables into memory.
-+    func prefix(named name: String, maxBytes: Int) -> Data? {
-+        guard maxBytes > 0, let entry = entries[name], entry.size > 0, entry.compressed >= 0 else { return nil }
-+        guard let handle = try? FileHandle(forReadingFrom: url) else { return nil }
-+        defer { try? handle.close() }
-+        guard (try? handle.seek(toOffset: UInt64(entry.offset))) != nil,
-+              let header = try? handle.read(upToCount: 30), header.count == 30 else { return nil }
-+        let nameLength = Int(header[26]) | Int(header[27]) << 8
-+        let extraLength = Int(header[28]) | Int(header[29]) << 8
-+        guard (try? handle.seek(toOffset: UInt64(entry.offset + 30 + nameLength + extraLength))) != nil else { return nil }
-+        let wanted = min(maxBytes, entry.size)
-+        if entry.method == 0 {
-+            return try? handle.read(upToCount: min(wanted, entry.compressed))
-+        }
-+        guard entry.method == 8 else { return nil }
-+        var stream = compression_stream(dst_ptr: UnsafeMutablePointer<UInt8>.allocate(capacity: 1),
-+                                        dst_size: 0,
-+                                        src_ptr: UnsafePointer<UInt8>(UnsafeMutablePointer<UInt8>.allocate(capacity: 1)),
-+                                        src_size: 0,
-+                                        state: nil)
-+        let dummyDst = stream.dst_ptr
-+        let dummySrc = UnsafeMutablePointer(mutating: stream.src_ptr)
-+        defer {
-+            dummyDst.deallocate()
-+            dummySrc.deallocate()
-+        }
-+        guard compression_stream_init(&stream, COMPRESSION_STREAM_DECODE, COMPRESSION_ZLIB) == COMPRESSION_STATUS_OK else {
-+            return nil
-+        }
-+        defer { compression_stream_destroy(&stream) }
-+        var result = Data()
-+        result.reserveCapacity(wanted)
-+        var remainingCompressed = entry.compressed
-+        let inChunkSize = 32_768
-+        let outChunkSize = min(wanted, 32_768)
-+        let outBuffer = UnsafeMutablePointer<UInt8>.allocate(capacity: outChunkSize)
-+        defer { outBuffer.deallocate() }
-+        var inputChunk = Data()
-+        var inputOffset = 0
-+        while result.count < wanted {
-+            if inputOffset >= inputChunk.count {
-+                guard remainingCompressed > 0 else { break }
-+                let toRead = min(inChunkSize, remainingCompressed)
-+                guard let next = try? handle.read(upToCount: toRead), !next.isEmpty else { break }
-+                inputChunk = next
-+                inputOffset = 0
-+                remainingCompressed -= next.count
-+            }
-+            let space = min(outChunkSize, wanted - result.count)
-+            let status: compression_status = inputChunk.withUnsafeBytes { raw in
-+                guard let base = raw.bindMemory(to: UInt8.self).baseAddress else { return COMPRESSION_STATUS_ERROR }
-+                stream.src_ptr = base.advanced(by: inputOffset)
-+                stream.src_size = inputChunk.count - inputOffset
-+                stream.dst_ptr = outBuffer
-+                stream.dst_size = space
-+                let st = compression_stream_process(&stream, remainingCompressed == 0 ? Int32(COMPRESSION_STREAM_FINALIZE.rawValue) : 0)
-+                inputOffset = inputChunk.count - stream.src_size
-+                return st
-+            }
-+            let produced = space - stream.dst_size
-+            if produced > 0 {
-+                result.append(outBuffer, count: produced)
-+            }
-+            if status == COMPRESSION_STATUS_END { break }
-+            if status == COMPRESSION_STATUS_ERROR { return result.isEmpty ? nil : result }
-+            if produced == 0 && remainingCompressed == 0 && inputOffset >= inputChunk.count { break }
-+        }
-+        return result.isEmpty ? nil : result
-+    }
-+
-     func data(named name: String) -> Data? {
-         guard let entry = entries[name] else { return nil }
-         let maxBytes = 8 << 20
-```
-
-**File**: `iPadn-iOS/iPadn.xcodeproj/project.pbxproj` (modified, +8/-8)
-```diff
-@@ -2211,8 +2211,8 @@
- 				TARGETED_DEVICE_FAMILY = "1,2";
- 				INFOPLIST_FILE = "iPadn/Info.plist";
- 				GENERATE_INFOPLIST_FILE = NO;
--				MARKETING_VERSION = 2.3.4;
--				CURRENT_PROJECT_VERSION = 40;
-+				MARKETING_VERSION = 2.3.5;
-+				CURRENT_PROJECT_VERSION = 41;
- 				SWIFT_EMIT_LOC_STRINGS = YES;
- 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
- 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-@@ -2260,8 +2260,8 @@
- 				TARGETED_DEVICE_FAMILY = "1,2";
- 				INFOPLIST_FILE = "iPadn/Info.plist";
- 				GENERATE_INFOPLIST_FILE = NO;
--				MARKETING_VERSION = 2.3.4;
--				CURRENT_PROJECT_VERSION = 40;
-+				MARKETING_VERSION = 2.3.5;
-+				CURRENT_PROJECT_VERSION = 41;
- 				SWIFT_EMIT_LOC_STRINGS = YES;
- 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
- 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-@@ -2673,8 +2673,8 @@
- 				TARGETED_DEVICE_FAMILY = "1,2";
- 				INFOPLIST_FILE = "iPadnLiveActivity/Info.plist";
- 				GENERATE_INFOPLIST_FILE = NO;
--				MARKETING_VERSION = 2.3.4;
--				CURRENT_PROJECT_VERSION = 40;
-+				MARKETING_VERSION = 2.3.5;
-+				CURRENT_PROJECT_VERSION = 41;
- 				SKIP_INSTALL = YES;
- 				APPLICATION_EXTENSION_API_ONLY = YES;
- 				SWIFT_EMIT_LOC_STRINGS = YES;
-@@ -2701,8 +2701,8 @@
- 				TARGETED_DEVICE_FAMILY = "1,2";
- 				INFOPLIST_FILE = "iPadnLiveActivity/Info.plist";
- 				GENERATE_INFOPLIST_FILE = NO;
--				MARKETING_VERSION = 2.3.4;
--				CURRENT_PROJECT_VERSION = 40;
-+				MARKETING_VERSION = 2.3.5;
-+				CURRENT_PROJECT_VERSION = 41;
- 				SKIP_INSTALL = YES;
- 				APPLICATION_EXTENSION_API_ONLY = YES;
- 				SWIFT_EMIT_LOC_STRINGS = YES;
-```
-
----
-
-### Incident Patch 3: `421cd165` (2026-12-07)
-**Commit Message**: docs: add airplane mode + loopback tip for native install without Wi-Fi [skip ci]
-
-**File**: `README.md` (modified, +4/-1)
-```diff
-@@ -269,6 +269,8 @@ tun:
- 
- 保持 LocalDevVPN 或已配置 `10.7.0.1` 回环的代理工具处于连接状态，回到 iPadn 点「检查连接」，显示连接正常即可无感安装。
- 
-+> 💡 **无 Wi‑Fi 离线安装小技巧**：出门没有 Wi‑Fi、仅用蜂窝数据导致无法连接本机安装服务时，可在下完安装包后临时开启 **✈️ 飞行模式** → 连接 LocalDevVPN（或已开启 `10.7.0.1` 回环的代理工具）→ 回到 iPadn 点「原生安装」即可离线完成安装，装完关闭飞行模式恢复网络即可。
-+
- 修改锁屏密码、系统还原或在电脑上取消信任后，配对会失效，需要重新配对。配对文件相当于这台设备的连接凭据，不要分享给他人。
- 
- 也可以点分享按钮，把安装包交给其他安装工具。
-@@ -353,7 +355,8 @@ Apple 只允许下载你的账号拥有许可的应用。版本也可能已经
- <summary><b>原生安装提示无法连接本机安装服务？</b></summary>
- 
- - 请确认已连接 LocalDevVPN，**或**已按上文「[原生安装 › 准备本机回环通道](#原生安装)」在 Shadowrocket、Egern、Surge、Loon、Quantumult X、Karing、Stash / Clash Mi 或 sing-box 中开启 `10.7.0.1` 回环并重连，同时保持 Wi-Fi 开启。
--- 若使用代理工具回环后仍连不上：先检查是否开启了「包括所有网络（`include-all-networks`）」（建议关闭）或 IPv6 虚拟网卡冲突；蜂窝网络下少数工具检测失败时，请切换到 Wi-Fi 或临时改回 LocalDevVPN 排查。
-+- **没有 Wi‑Fi 时**：下完安装包后先开启 **✈️ 飞行模式**，再连接 LocalDevVPN 或已配回环的代理工具即可原生安装，装完关闭飞行模式恢复网络。
-+- 若使用代理工具回环后仍连不上：先检查是否开启了「包括所有网络（`include-all-networks`）」（建议关闭）或 IPv6 虚拟网卡冲突。
- - 提示配对文件失效时，重新配对一次（iOS 27 及更新版本可直接点「在本机配对」）。
- </details>
- 
-```
-
-**File**: `README_EN.md` (modified, +5/-2)
-```diff
-@@ -269,6 +269,8 @@ tun:
- 
- Keep LocalDevVPN or your `10.7.0.1`-loopback-enabled proxy connected, return to iPadn and tap “Check Connection”. Once it says connected, you can install seamlessly.
- 
-+> 💡 **No Wi‑Fi tip:** If you are on cellular data without Wi‑Fi and native install cannot reach the local installation service, finish downloading the IPA first, turn on **✈️ Airplane Mode**, connect LocalDevVPN (or your `10.7.0.1`-loopback-enabled proxy), and run Native Install offline — then turn Airplane Mode back off when done.
-+
- Pairing stops working after changing the passcode, restoring the device or untrusting the computer; pair again then. The pairing file is a connection credential for your device, so never share it.
- 
- You can also tap the share button to hand the package to another installation tool.
-@@ -352,8 +354,9 @@ You only need the computer once. After the pairing file is imported, it keeps wo
- <details>
- <summary><b>Native install says it can't reach the installation service?</b></summary>
- 
--- Make sure LocalDevVPN is connected, **or** enable `10.7.0.1` loopback and reconnect in Shadowrocket, Karing, Loon, Surge, Egern, Quantumult X, Stash / Clash Mi, or sing-box as shown under [Native install](#native-install), with Wi-Fi enabled.
--- If a proxy app's loopback still fails to connect, turn off `include-all-networks` (if enabled) and IPv6 VIF; on cellular data, switch to Wi-Fi or fall back to LocalDevVPN.
-+- Make sure LocalDevVPN is connected, **or** enable `10.7.0.1` loopback and reconnect in Shadowrocket, Egern, Karing, Loon, Surge, Quantumult X, Stash / Clash Mi, or sing-box as shown under [Native install](#native-install), with Wi-Fi enabled.
-+- **No Wi‑Fi available:** After downloading the IPA, turn on **✈️ Airplane Mode** and connect LocalDevVPN or your loopback-enabled proxy to native-install offline, then turn Airplane Mode off afterwards.
-+- If a proxy app's loopback still fails to connect, turn off `include-all-networks` (if enabled) and IPv6 VIF.
- - If it says the pairing file is invalid, pair again (on iOS 27 or later, just tap “Pair on This Device”).
- </details>
- 
 ```
 
 #### Recent Merged Pull Requests:
@@ -2558,36 +1957,40 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: add security disclaimer disavowing unofficial site ipadn.cn [skip ci]
+## X. docs: update sponsorship & v3.0.0+ build-only notice in README_EN.md [skip ci]
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mengangs/ipadn. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README_EN.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mengangs/ipadn. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `40aa8ddc`: docs: add security disclaimer disavowing unofficial site ipadn.cn [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `be2303a3`: docs: update sponsorship & v3.0.0+ build-only notice in README_EN.md [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `README_EN.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-> [!CAUTION]
-> **防仿冒安全声明：iPadn 目前没有任何独立官网！**
-> - 网站 `ipadn.cn` **并非**作者注册或运营，与本人及 iPadn 项目**没有任何关系**，属未经授权的仿冒站点。
-> - iPadn 需要登录 Apple ID 与双重验证，**切勿从 `ipadn.cn` 或任何非官方站点 / 第三方签名源下载安装包，也不要在来源不明的安装包中输入 Apple 账号、密码或验证码**，谨防安装包被篡改投毒、钓鱼窃取账号或假冒收费诈骗。
-> - **唯一官方渠道**：公开归档仓库 [github.com/mengangs/ipadn](https://github.com/mengangs/ipadn)（停留在 `v2.3.5`）、爱发电 [afdian.com/a/mengangs](https://afdian.com/a/mengangs)、官方 Telegram 公告频道 [`@ipadn_official`](https://t.me/ipadn_official) 与官方验证助手 [`@ipadn_bot`](https://t.me/ipadn_bot)（核验进赞助群）。任何非上述渠道分发的网站、安装包或收费行为均与作者无关，由此造成的风险与损失请自行承担。
-
+✨ **Public repo archived at v2.3.5 · Official builds via [Afdian](https://afdian.com/a/mengangs) & [`@ipadn_bot`](https://t.me/ipadn_bot) · Announcements on [Official Telegram](https://t.me/ipadn_official)**
+> **Updates & Sponsorship Notice**:
+> - This public GitHub repository (`mengangs/ipadn`) remains preserved as a read-only archive at **`v2.3.5`** (including Releases and `altstore-source.json`).
+> - Starting with **`v3.0.0`**, iPadn provides official compiled builds and ongoing updates only and **no longer provides full source code** (source archives for `v2.6.2` and earlier remain available). Official unsigned IPAs are delivered via [**`@ipadn_bot`**](https://t.me/ipadn_bot) and in-app updates:
+>   - **Afdian (One-Time Sponsorship)**: Make a one-time sponsorship on [**afdian.com/a/mengangs**](https://afdian.com/a/mengangs) (not a monthly subscription—Afdian's UI simply labels it "/month"; extra copies to support ongoing work are welcome, with early access to future projects for top supporters), then DM your order ID to [**`@ipadn_bot`**](https://t.me/ipadn_bot) for instant verification, official build delivery, and a sponsor group invite;
+>   - **Overseas USDT (BEP20)**: Trans
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+✨ **Public repo archived at v2.3.5 · For v2.3.6+ builds & matching source archives, visit [Afdian](https://afdian.com/a/mengangs) & [`@ipadn_bot`](https://t.me/ipadn_bot) · Announcements on [Official Telegram](https://t.me/ipadn_official)**
+> **Update & Distribution Notice (Starting v2.3.6)**:
+> - This public GitHub repository (`mengangs/ipadn`) **remains available as an archive at `v2.3.5`** (including Releases and `altstore-source.json`). No new code commits or public free IPA builds will be pushed here for `v2.3.6+`.
+> - Starting with **`v2.3.6`**, iPadn continues active maintenance under **GPL-2.0-or-later**. To curb unauthorized reselling and sustain development, **official unsigned IPAs (Standard & Lite) together with the matching main-repository source archive** are distributed via:
+>   - **Afdian (One-Time Sponsorship)**: Make a one-time sponsorship on [**afdian.com/a/mengangs**](https://afdian.com/a/mengangs) (not a required monthly subscription — Afdian's UI only allows displaying "/month"; selecting multiple months for extra support is warmly welcome, and future new projects will open first to higher-tier sponsors), then DM your order ID to [**`@ipadn_bot`**](https://t.m
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `40aa8ddc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `be2303a3` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

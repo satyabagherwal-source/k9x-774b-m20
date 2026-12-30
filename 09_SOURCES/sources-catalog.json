@@ -10575,8 +10575,8 @@
     "sourceUrl": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash",
     "sourceVersion": "hf-minimaxai-minimax-m3.1-flash",
     "license": "Open-Source",
-    "contentHash": "c2afe567dbc86d539edf2b5d09ef389ab74a052c45c96faeea6afcf5118ddf2e",
-    "lastHarvestedAt": "2026-12-22T05:54:08.123Z",
+    "contentHash": "a35d6ee7312cfecbb625937ef6dd5b0982abd6d263fc9598cba0711b86475a87",
+    "lastHarvestedAt": "2026-12-30T09:39:52.002Z",
     "learningId": "learn-huggingface-minimaxai-minimax-m3-1-flash"
   },
   "nomadamas-cozyclay": {
@@ -14513,10 +14513,10 @@
     "repository": "mengangs/ipadn",
     "platform": "github",
     "sourceUrl": "https://github.com/mengangs/ipadn",
-    "sourceVersion": "40aa8ddc",
+    "sourceVersion": "4df8790a",
     "license": "GPL-2.0",
-    "contentHash": "1095892be33f4489c1d1fceda9daaed23fa8c4bf84a7ce930d5803092dd6cf80",
-    "lastHarvestedAt": "2026-12-09T09:09:33.518Z",
+    "contentHash": "19ddb1fc62aeb74714fbff0a3320a7460b0f6b0cb6ad6be339e0e4037ae08ae7",
+    "lastHarvestedAt": "2026-12-30T09:40:00.841Z",
     "learningId": "learn-github-mengangs-ipadn"
   },
   "hf-sergiogmn-qwen4-35b-a3b-cyber-gguf": {
@@ -15263,10 +15263,10 @@
     "repository": "stencil-hq/tern",
     "platform": "github",
     "sourceUrl": "https://github.com/stencil-hq/tern",
-    "sourceVersion": "67f5e369",
+    "sourceVersion": "8f0e950f",
     "license": "MIT",
-    "contentHash": "b8173ecfdb8e047b75afd5bfddaa5b61ac5afe1333608411bda5a5d2bacce3a2",
-    "lastHarvestedAt": "2026-12-28T10:02:22.708Z",
+    "contentHash": "3a3ae553ada7ab0e21a5010a74f2bfd69d39779c4682378170afb15cb9af5d5e",
+    "lastHarvestedAt": "2026-12-30T09:39:55.554Z",
     "learningId": "learn-github-stencil-hq-tern"
   },
   "hf-huggingfaceswarms-smolswarm-9b": {

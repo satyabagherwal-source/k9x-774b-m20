@@ -22805,3 +22805,6 @@
 | `CYCLE-20261230-W08H` | `2026-12-30T09:07:26.129Z` | `sfu-db/connector-x` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16125` | Yes (`c7c4542c...`) |
 | `CYCLE-20261230-ZVU7` | `2026-12-30T09:10:27.055Z` | `unsloth/flint-GGUF` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16599, Rule 16600, Rule 16601` | Yes (`2c2b44bf...`) |
 | `CYCLE-2026-12-30-PROJ-EVOLVE` | `2026-12-30T09:11:09.999Z` | `hf-unsloth-flint-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-B98451C3` [Domain F] | Yes (`0b24ea3e...`) |
+| `CYCLE-20261230-1POB` | `2026-12-30T09:39:51.995Z` | `MiniMaxAI/MiniMax-M3.1-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-minimaxai-minimax-m3.1-flash-learnings.md` | Yes (`a35d6ee7...`) |
+| `CYCLE-20261230-1SEZ` | `2026-12-30T09:39:55.547Z` | `stencil-hq/tern` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16602` | Yes (`3a3ae553...`) |
+| `CYCLE-20261230-1WHU` | `2026-12-30T09:40:00.834Z` | `mengangs/ipadn` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16603` | Yes (`19ddb1fc...`) |

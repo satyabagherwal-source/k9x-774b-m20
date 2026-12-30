@@ -22838,3 +22838,6 @@ Every entry in this ledger must capture:
 | `learn-github-sfu-db-connector-x` | `https://github.com/sfu-db/connector-x` | `cebf6ada` | Multi-dimensional audit evidence | 2026-12-30T09:07:26.135Z |
 | `learn-huggingface-unsloth-flint-gguf` | `https://huggingface.co/unsloth/flint-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-30T09:10:27.061Z |
 | `learn-dom-f-b98451c3` | `project://hf-unsloth-flint-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-unsloth-flint-gguf-learnings.md` | 2026-12-30T09:11:09.999Z |
+| `learn-huggingface-minimaxai-minimax-m3-1-flash` | `https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash` | `hf-minimax` | Multi-dimensional audit evidence | 2026-12-30T09:39:52.002Z |
+| `learn-github-stencil-hq-tern` | `https://github.com/stencil-hq/tern` | `8f0e950f` | Multi-dimensional audit evidence | 2026-12-30T09:39:55.554Z |
+| `learn-github-mengangs-ipadn` | `https://github.com/mengangs/ipadn` | `4df8790a` | Multi-dimensional audit evidence | 2026-12-30T09:40:00.841Z |
