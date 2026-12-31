@@ -4,17 +4,17 @@
 {
   "source_repository": "milvus-io/milvus",
   "source_url": "https://github.com/milvus-io/milvus",
-  "source_version": "6f8ad495",
+  "source_version": "2e1c7b7b",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-20T18:24:40.776Z",
+  "timestamp": "2026-12-31T01:19:37.973Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-milvus-io-milvus",
   "canonical_classification": "agent_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [milvus-io/milvus](https://github.com/milvus-io/milvus) (Revision: `6f8ad495`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-20T18:24:40.776Z`  
+> **Provenance**: Harvested from [milvus-io/milvus](https://github.com/milvus-io/milvus) (Revision: `2e1c7b7b`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-31T01:19:37.973Z`  
 > **Learning ID**: `learn-github-milvus-io-milvus`
 
 
@@ -29,7 +29,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T18:24:38.604Z  
+> **Harvest Timestamp**: 2026-12-31T01:19:34.891Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -39,7 +39,7 @@ PROVENANCE_END -->
 - **Description**: Milvus is a high-performance, cloud-native vector database built for scalable vector ANN search
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 46916 stars
+- **Stars / Engagement**: 46971 stars
 
 ---
 
@@ -372,6 +372,7 @@ import (
 	"os"
 	"path/filepath"
 	"runtime/pprof"
+	"sync/atomic"
 	"time"
 
 	"github.com/cockroachdb/errors"
@@ -379,42 +380,77 @@ import (
 	"github.com/milvus-io/milvus/internal/util/sessionutil"
 	"github.com/milvus-io/milvus/pkg/v3/mlog"
 	"github.com/milvus-io/milvus/pkg/v3/util/conc"
+	"github.com/milvus-io/milvus/pkg/v3/util/merr"
 	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
 )
 
-var errStopTimeout = errors.New("stop timeout")
+const dumpPprofTimeout = 3 * time.Second
 
-// exitWhenStopTimeout stops a component with timeout and exit progress when timeout.
+var (
+	errStopTimeout   = errors.New("stop timeout")
+	dumpPprofRunning atomic.Bool
+	forceExit        = os.Exit
+)
+
 func exitWhenStopTimeout(stop func() error, timeout time.Duration) error {
-	err := stopWithTimeout(stop, timeout)
-	if errors.Is(err, errStopTimeout) {
-		start := time.Now()
-		dumpPprof()
-		mlog.Info(context.TODO(), "stop progress timeout, force exit",
-			mlog.FieldComponent(paramtable.GetRole()),
-			mlog.Duration("cost", time.Since(start)),
-			mlog.Err(err))
-		sessionutil.RevokeLeasesBeforeExit(time.Second)
-		mlog.Cleanup()
-		os.Exit(1)
-	}
-	return err
-}
-
-// stopWithTimeout stops a component with timeout.
-func stopWithTimeout(stop func() error, timeout time.Duration) error {
-	ctx, cancel := context.WithTimeout(context.Background(), timeout)
-	defer cancel()
-
 	future := conc.Go(func() (struct{}, error) {
 		return struct{}{}, stop()
 	})
+	if stopped, _ := waitForStop(future, timeout, nil); stopped {
+		return merr.Wrap(future.Err(), "failed to stop component")
+	}
+
+	start := time.Now()
+	dumpDone := startDumpPprofAsync()
+	stopped, dumpCompleted := waitForStop(future, dumpPprofTimeout, dumpDone)
+	if stopped {
+		stopErr := future.Err()
+		mlog.Info(context.TODO(), "stop finished during timeout diagnostics",
+			mlog.FieldComponent(paramtable.GetRole()),
+			mlog.Duration("cost", time.Since(start)),
+			mlog.Bool("dumpStarted", dumpDone != nil),
+			mlog.Err(stopErr))
+		return merr.Wrap(stopErr, "failed to stop component")
+	}
+
+	mlog.Info(context.TODO(), "stop progress timeout, force exit",
+		mlog.FieldComponent(paramtable.GetRole()),
+		mlog.Duration("cost", time.Since(start)),
+		mlog.Bool("dumpStarted", dumpDone != nil),
+		mlog.Bool("dumpCompleted", dumpCompleted),
+		mlog.Err(errStopTimeout))
+	sessionutil.RevokeLeasesBeforeExit(time.Second)
+	mlog.Cleanup()
+	forceExit(1)
+	return errStopTimeout
+}
+
+func waitForStop(future *conc.Future[struct{}], timeout time.Duration, dumpDone <-chan struct{}) (stopped, dumpCompleted bool) {
+	timer := time.NewTimer(timeout)
+	defer timer.Stop()
 	select {
 	case <-future.Inner():
-		return errors.Wrap(future.Err(), "failed to stop component")
-	case <-ctx.Done():
-		return errStopTimeout
+	case <-dumpDone:
+		dumpCompleted = true
+	case <-timer.C:
 	}
+	// Recheck without blocking: select may have picked another ready case.
+	return future.Done(), dumpCompleted
+}
+
+func startDumpPprofAsync() <-chan struct{} {
+	// All components clean and write the same directory. If a dump is already
+	// running, wait only for this component's stop or its diagnostic deadline.
+	if !dumpPprofRunning.CompareAndSwap(false, true) {
+		return nil
+	}
+	done := make(chan struct{})
+	go func() {
+		defer close(done)
+		defer dumpPprofRunning.Store(false)
+		dumpPprof()
+	}()
+	return done
 }
 
 // profileType defines the structure for each type of profile to be collected
@@ -1274,6 +1310,8 @@ func (stringField *StringFieldAccessor) SetVals(fieldData *schemapb.FieldData) {
 package agg
 
 import (
+	"slices"
+
 	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
 	"github.com/milvus-io/milvus/pkg/v3/util/merr"
 	"github.com/milvus-io/milvus/pkg/v3/util/typeutil"
@@ -1484,12 +1522,10 @@ func growSlice[T any](s []T, n, capacity int) []T {
 	if n <= len(s) {
 		return s
 	}
-	if n > cap(s) && capacity > n {
-		out := make([]T, n, capacity)
-		copy(out, s)
-		return out
-	}
-	return append(s, make([]T, n-len(s))...)
+	// Grow reserves additional slots. Only the observed groups become live.
+	s = slices.Grow(s, max(n, capacity)-len(s))
+	clear(s[len(s):n])
+	return s[:n]
 }
 
 ```
@@ -1500,11 +1536,13 @@ func growSlice[T any](s []T, n, capacity int) []T {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #57170** (2026-12-20): **[Bug]: CDC initialization retries without backoff after target failures**
-  *Symptoms*: ### Current Behavior  When a CDC replication target is unreachable or immediately rejects requests with errors such as `Unavailable` or permission denied, the channel replicator repeatedly retries initialization without any delay.  `StartReplication` calls `init()` in a loop and immediately continues when initialization fails. This can cause:  - High CPU usage in CDC initialization goroutines - Repeated warning logs - Excessive connection attempts and `GetReplicateInfo` RPCs - Amplified resource usage when many replication channels fail simultaneously  The stream reconnection path has backoff, but the initial setup path does not.  ### Expected Behavior  CDC initialization failures should be retried with bounded exponential backoff. The retry wait should:  - Be interruptible by the replication context - Increase after consecutive failures - Reset after initialization succeeds - Avoid flooding logs and target RPCs  ### Steps To Reproduce  1. Configure a CDC replication task with an unreachable target cluster or a target that immediately rejects requests. 2. Start the CDC replication task. 3. Observe the CDC process CPU usage, logs, and target connection/RPC requests. 4. Notice that initialization failures are retried continuously without a delay.  ### Additional Context  The initialization loop is in:  `internal/cdc/replication/replicatemanager/channel_replicator.go`  When `r.init()` returns an error, the loop logs the error and immediately executes `continue`. Initialization c
+- **Issue #57846** (2026-12-30): **fix: export snapshots whose segments share a text index build ID**
+  *Symptoms*: issue: #57824  Follow-up to #57830, which gives new compaction outputs their own text index build IDs. This PR covers the segments that already share one, including those written by 3.0. The two PRs are independent and can merge in either order.  Compactions used the plan ID as the text index build ID of every output segment. Snapshot export expected each build ID once, so it rejected the second segment with `duplicate build <id> in pinned snapshot manifests`. Retrying did not help.  Export now accepts a build ID that several segments or ranges report. It still fails if a segment reports a build ID that the snapshot does not list, or if a listed build ID is not found in any segment.  ### Behavior change to review  Export no longer rejects a vector or scalar index build ID that appears in two segments. The issue suggested keeping that check, but a range reports only a list of IDs, so keeping it would need a new field in the export response. I left it out because a repeated ID cannot mix up files: each index path is still checked against its own segment, and restore assigns new build IDs per segment.  ### Testing  - New `TestExportSegmentsSharingTextBuildID` exports two segments with one text build ID, as one range and as two. Both cases fail without the fix. It also checks that unknown and missing build IDs are still rejected. - `TestSummarySnapshotResolvesPinnedIndexesForRestoreAndExport` expected a repeated ID across shards to fail. It now expects success, and a failure for 
 
-- **Issue #57126** (2026-12-19): **fix: isolate vector deserialization from local file I/O and size workers by CPU**
-  *Symptoms*: issue: #51245  ## What changed  A streaming Knowhere `Deserialize` can wait on remote reads while occupying a local file worker. With the dedicated pool disabled, the same call can occupy an ASYNC_LOAD worker. This change keeps vector engine work separate from file staging.  - Run synchronous Knowhere calls on MIDDLE for on-demand vector loads, background warmup and reloads. During foreground warmup, use the executor driven by the waiting caller, which may already be a MIDDLE worker. Synchronous transport keeps the caller path. - Keep asynchronous read orchestration on ASYNC_LOAD and blocking local file operations such as directory creation and staging on the local file executor. - Group QueryNode disk writer settings under `queryNode.segcore.load.localFileIO`. The dedicated pool defaults to one worker per effective CPU core. All nine settings are internal (`Export: false`). Both shipped YAML templates omit the group. Explicit YAML overrides and live updates remain supported. - Serialize configuration reads and native updates to prevent delayed callbacks from applying stale snapshots. Reapply the current settings once after registering watchers so changes during startup are picked up. Read numeric settings directly so a delayed cache write for a legacy key cannot reinstall an old limit. Go logs the requested workers from the applied snapshot and C++ reports the effective count. - Apply the mode and buffer size together through `FileWriter::Configure`. Both buffered and direct
+- **Issue #57836** (2026-12-30): **[Bug]: Repeated column-group IDs overwrite earlier binlogs during load-info conversion. Confirmed...**
+  *Symptoms*: Discovered as a pre-existing defect during AI Code Review of PR #57720 (https://github.com/milvus-io/milvus/pull/57720), merge-base `f1f6e8e50d24`.  ### Location `internal/core/src/segcore/SegmentGrowingImpl.cpp:4592`  ### Summary Repeated column-group IDs overwrite earlier binlogs during load-info conversion. Confirmed unchanged from base and tracked in #57729 and #57735.  ### Context - Source PR: https://github.com/milvus-io/milvus/pull/57720 - Base commit checked: `f1f6e8e50d2461a79e8dd7edaa5ffd7786fe12ea` - Note: Auto-created from `Pre-existing issues` during AI Code Review; please verify and triage.  <!-- milvus-ai-preexisting:4c10ab00352b -->
+  **Post-Mortem & Fix Analysis**:
+  > Duplicate of #57729
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1521,1236 +1559,644 @@ func growSlice[T any](s []T, n, capacity int) []T {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `abd4c4d2` (2026-12-20)
-**Commit Message**: fix: propagate op_ctx cancellation in growing segment load (#57016)
-
-issue: #57006
-
-### Background
-
-`C.AsyncSegmentLoad` already creates a `milvus::OpContext` wired to the
-Go request's `folly::CancellationToken` and passes it to
-`SegmentGrowingImpl::Load(trace_ctx, &op_ctx)`. However,
-`SegmentGrowingImpl` ignored `op_ctx` cancellation across StorageV1,
-StorageV2, and StorageV3 (including a hardcoded `nullptr` passed to
-`ReadCellsAsync` and omitted `cancellation_token` in
-`LoadAdmissionController::AcquireAsync`). As a result, when a growing
-load timed out or was canceled, Go's `future.BlockAndLeakyGet()` had to
-wait until all in-flight C++ growing loads finished completely, causing
-multi-second cleanup tails and wasted object-storage reads.
-
-### Changes
-
-- **StorageV2** (`SegmentGrowingImpl.cpp`, `memory_planner.h`,
-`memory_planner.cpp`):
-- Add optional `milvus::OpContext* op_ctx = nullptr` to
-`LoadWithStrategy` and check `CheckCancellation` at entry, per file,
-before each block submission, inside each block worker before
-`MakeReader` and each `ReadNextRowGroup`, and before `channel->push`.
-- Add `CheckCancellation` in `load_column_group_data_internal` at entry,
-per column group, be
-
-**File**: `internal/core/src/segcore/MemoryPlannerFooterReuseTest.cpp` (modified, +139/-3)
-```diff
-@@ -14,16 +14,20 @@
- // See the License for the specific language governing permissions and
- // limitations under the License.
- #include <atomic>
-+#include <functional>
- #include <future>
- #include <memory>
-+#include <unordered_set>
- #include <vector>
- 
-+#include <folly/CancellationToken.h>
- #include <gtest/gtest.h>
- #include <arrow/api.h>
- #include <arrow/filesystem/localfs.h>
- #include <arrow/io/memory.h>
- #include <parquet/arrow/writer.h>
- 
-+#include "common/OpContext.h"
- #include "milvus-storage/common/constants.h"
- #include "segcore/memory_planner.h"
- #include "storage/KeyRetriever.h"
-@@ -42,6 +46,7 @@ struct ReadCounts {
-     std::atomic<int> data_reads{0};
-     std::atomic<bool> fail_reads{false};
-     std::atomic<bool> fail_opens{false};
-+    std::function<void()> on_data_read;
- };
- 
- class CountedInput : public arrow::io::RandomAccessFile {
-@@ -121,6 +126,9 @@ class CountedInput : public arrow::io::RandomAccessFile {
-             ++counts_->footer_reads;
-         } else {
-             ++counts_->data_reads;
-+            if (counts_->on_data_read) {
-+                counts_->on_data_read();
-+            }
-         }
-         return arrow::Status::OK();
-     }
-@@ -133,16 +141,21 @@ class CountedInput : public arrow::io::RandomAccessFile {
- class CountedFileSystem : public arrow::fs::SubTreeFileSystem {
-  public:
-     CountedFileSystem(std::shared_ptr<arrow::Buffer> data, std::string key)
-+        : CountedFileSystem(std::move(data),
-+                            std::vector<std::string>{std::move(key)}) {
-+    }
-+    CountedFileSystem(std::shared_ptr<arrow::Buffer> data,
-+                      std::vector<std::string> keys)
-         : arrow::fs::SubTreeFileSystem(
-               "", std::make_shared<arrow::fs::LocalFileSystem>()),
-           counts(std::make_shared<ReadCounts>()),
-           data_(std::move(data)),
--          key_(std::move(key)) {
-+          keys_(keys.begin(), keys.end()) {
-     }
-     using arrow::fs::SubTreeFileSystem::OpenInputFile;
-     arrow::Result<std::shared_ptr<arrow::io::RandomAccessFile>>
-     OpenInputFile(const std::string& path) override {
--        if (counts->fail_opens || path != key_) {
-+        if (counts->fail_opens || keys_.find(path) == keys_.end()) {
-             return arrow::Status::IOError("missing file: ", path);
-         }
-         ++counts->opens;
-@@ -156,7 +169,7 @@ class CountedFileSystem : public arrow::fs::SubTreeFileSystem {
- 
-  private:
-     std::shared_ptr<arrow::Buffer> data_;
--    std::string key_;
-+    std::unordered_set<std::string> keys_;
- };
- 
- const std::string kKey = "footer-reuse.parquet";
-@@ -307,5 +320,128 @@ TEST_F(MemoryPlannerFooterReuseTest, FactoryFailuresKeepContextReusable) {
-     EXPECT_EQ(fs_->counts->handles, 0);
- }
- 
-+TEST_F(MemoryPlannerFooterReuseTest, LoadWithStrategyPreCancelled) {
-+    folly::CancellationSource cancel_source;
-+    cancel_source.requestCancellation();
-+    milvus::OpContext op_ctx(cancel_source.getToken());
-+
-+    const int opens_before = fs_->counts->opens.load();
-+    const int data_reads_before = fs_->counts->data_reads.load();
-+    auto channel = std::make_shared<ArrowReaderChannel>(2);
-+
-+    try {
-+        LoadWithStrategy({kKey},
-+                         channel,
-+                         1024,
-+                         std::make_unique<ParallelDegreeSplitStrategy>(1),
-+                         {{0, 1, 2}},
-+                         fs_,
-+                         nullptr,
-+                         proto::common::LoadPriority::HIGH,
-+                         {prepared_},
-+                         &op_ctx);
-+        FAIL() << "expected ErrorCode::FollyCancel";
-+    } catch (const SegcoreError& e) {
-+        EXPECT_EQ(e.get_error_code(), ErrorCode::FollyCancel);
-+    }
-+
-+    std::shared_ptr<ArrowDataWrapper> wrapper;
-+    EXPECT_FALSE(channel->pop(wrapper));
-+    EXPECT_EQ(fs_->counts->opens.load(), opens_before);
-+    EXPECT_EQ(fs_->counts->data_reads.load(), data_reads_before);
-+    EXPECT_EQ(fs_->counts->handles.load(), 0);
-+}
-+
-+TEST_F(MemoryPlannerFooterReuseTest,
-+       LoadWithStrategyMidLoadCancelStopsRemainingPreparedFiles) {
-+    auto data = MakePackedFile();
-+    ASSERT_TRUE(data.ok()) << data.status();
-+    const std::vector<std::string> keys = {
-+        "file-0.parquet", "file-1.parquet", "file-2.parquet"};
-+    auto multi_fs =
-+        std::make_shared<CountedFileSystem>(data.ValueOrDie(), keys);
-+    PreparedParquetFiles prepared;
-+    prepared.reserve(keys.size());
-+    for (const auto& key : keys) {
-+        auto result = PreparedParquetFile::Open(
-+            multi_fs, key, storage::GetReaderProperties());
-+        ASSERT_TRUE(result.ok()) << result.status();
-+        prepared.push_back(std::move(result).ValueOrDie());
-+    }
-+    const int opens_after_prepare = multi_fs->counts->opens.load();
-+    ASSERT_EQ(opens_after_prepare, 3);
-+
-+    folly::CancellationSource cancel_source;
-+    multi_fs->counts->on_data_read = [&cancel_source]() {
-+        cancel_source.requestCancellation
-```
-
-**File**: `internal/core/src/segcore/SegmentGrowingImpl.cpp` (modified, +92/-8)
-```diff
-@@ -10,6 +10,7 @@
- // or implied. See the License for the specific language governing permissions and limitations under the License
- 
- #include <boost/iterator/counting_iterator.hpp>
-+#include <folly/OperationCancelled.h>
- #include <folly/ScopeGuard.h>
- #include "folly/coro/BlockingWait.h"
- #include "folly/coro/WithCancellation.h"
-@@ -2187,6 +2188,7 @@ SegmentGrowingImpl::LoadFieldData(const LoadFieldDataInfo& infos,
-                                   milvus::OpContext* op_ctx) {
-     milvus::OpContext fallback_ctx;
-     op_ctx = op_ctx ? op_ctx : &fallback_ctx;
-+    CheckCancellation(op_ctx, id_, "SegmentGrowingImpl::LoadFieldData()");
-     switch (infos.storage_version) {
-         case STORAGE_V2:
-             load_column_group_data_internal(infos, op_ctx);
-@@ -2200,6 +2202,8 @@ SegmentGrowingImpl::LoadFieldData(const LoadFieldDataInfo& infos,
- void
- SegmentGrowingImpl::load_field_data_internal(const LoadFieldDataInfo& infos,
-                                              milvus::OpContext* op_ctx) {
-+    CheckCancellation(
-+        op_ctx, id_, "SegmentGrowingImpl::load_field_data_internal()");
-     AssertInfo(infos.field_infos.find(TimestampFieldID.get()) !=
-                    infos.field_infos.end(),
-                "timestamps field data should be included");
-@@ -2222,8 +2226,14 @@ SegmentGrowingImpl::load_field_data_internal(const LoadFieldDataInfo& infos,
-     }
-     auto reserved_offset = PreInsert(num_rows);
-     auto pool = ThreadPools::GetMiddleLoadExecutor(op_ctx, infos.load_priority);
-+    const auto cancel_token =
-+        op_ctx ? op_ctx->cancellation_token : folly::CancellationToken{};
-     for (auto& [id, info] : infos.field_infos) {
-         auto field_id = FieldId(id);
-+        CheckCancellation(op_ctx,
-+                          id_,
-+                          field_id.get(),
-+                          "SegmentGrowingImpl::load_field_data_internal()");
- 
-         // Skip fields that have been dropped from schema (except system fields)
-         if (!SystemProperty::Instance().IsSystem(field_id) &&
-@@ -2293,13 +2303,20 @@ SegmentGrowingImpl::load_field_data_internal(const LoadFieldDataInfo& infos,
-                                                 insert_files,
-                                                 channel,
-                                                 infos.load_priority,
--                                                std::move(array_type)))
-+                                                std::move(array_type),
-+                                                cancel_token))
-                                .semi();
-+        auto drain_load =
-+            folly::makeGuard([&]() { storage::DrainFuture(load_future); });
- 
-         LOG_INFO("segment {} submits load field {} task to thread pool",
-                  this->get_segment_id(),
-                  field_id.get());
-         auto field_data = storage::CollectFieldDataChannel(channel);
-+        CheckCancellation(op_ctx,
-+                          id_,
-+                          field_id.get(),
-+                          "SegmentGrowingImpl::load_field_data_internal()");
-         load_field_data_common(
-             field_id, reserved_offset, field_data, primary_field_id, num_rows);
-         // Build geometry cache for GEOMETRY fields, matching both storage-v2
-@@ -2323,6 +2340,8 @@ SegmentGrowingImpl::load_field_data_internal(const LoadFieldDataInfo& infos,
-         }
-     }
- 
-+    CheckCancellation(
-+        op_ctx, id_, "SegmentGrowingImpl::load_field_data_internal()");
-     FillAbsentFieldsThrough(reserved_offset + num_rows);
-     CompleteGrowingRawRange(reserved_offset,
-                             reserved_offset + num_rows,
-@@ -2571,6 +2590,8 @@ SegmentGrowingImpl::load_field_data_common(
- void
- SegmentGrowingImpl::load_column_group_data_internal(
-     const LoadFieldDataInfo& infos, milvus::OpContext* op_ctx) {
-+    CheckCancellation(
-+        op_ctx, id_, "SegmentGrowingImpl::load_column_group_data_internal()");
-     auto schema = get_schema_snapshot();
-     AssertInfo(!LoadInfoHasTextField(infos, *schema),
-                "TEXT growing segment cannot be loaded from StorageV2 column "
-@@ -2589,6 +2610,11 @@ SegmentGrowingImpl::load_column_group_data_internal(
-     std::unordered_set<FieldId> loaded_function_outputs;
-     for (auto& [id, info] : infos.field_infos) {
-         auto column_group_id = FieldId(id);
-+        CheckCancellation(
-+            op_ctx,
-+            id_,
-+            column_group_id.get(),
-+            "SegmentGrowingImpl::load_column_group_data_internal()");
-         auto insert_files = info.insert_files;
-         storage::SortByPath(insert_files);
-         auto fs = milvus::segcore::GetDefaultArrowFileSystem();
-@@ -2608,6 +2634,11 @@ SegmentGrowingImpl::load_column_group_data_internal(
-         PreparedParquetFiles prepared_files;
-         prepared_files.reserve(insert_files.size());
-         for (const auto& file : insert_files) {
-+            CheckCancellation(
-+                op_ctx,
-+     
-```
-
-**File**: `internal/core/src/segcore/SegmentGrowingImpl.h` (modified, +3/-1)
-```diff
-@@ -930,6 +930,7 @@ class SegmentGrowingImpl : public SegmentGrowing {
-      * @param enable_async_load Use coroutine windows instead of HIGH-pool reads
-      * @param load_priority Resolved operation priority for async reads and admission
-      * @param load_executor Bound executor for async reads
-+     * @param op_ctx Optional operation context for cooperative cancellation
-      * @note Borrows the segment and arguments until the task completes.
-      * @return Map of field IDs to their corresponding field data vectors
-      */
-@@ -942,7 +943,8 @@ class SegmentGrowingImpl : public SegmentGrowing {
-         int64_t row_limit,
-         bool enable_async_load,
-         proto::common::LoadPriority load_priority,
--        folly::Executor::KeepAlive<> load_executor);
-+        folly::Executor::KeepAlive<> load_executor,
-+        milvus::OpContext* op_ctx = nullptr);
- 
-     void
-     InitializeStructElementOffsets();
-```
-
-**File**: `internal/core/src/segcore/SegmentGrowingStorageV2Test.cpp` (modified, +86/-0)
-```diff
-@@ -46,6 +46,8 @@
- #include "common/Types.h"
- #include "common/Utils.h"
- #include "common/protobuf_utils.h"
-+#include "common/OpContext.h"
-+#include "folly/CancellationToken.h"
- #include "folly/ScopeGuard.h"
- #include "gtest/gtest.h"
- #include "knowhere/comp/index_param.h"
-@@ -606,3 +608,87 @@ TEST_F(TestGrowingStorageV2, TestAllDataTypes) {
-     EXPECT_EQ(std::vector<float>(values.begin(), values.end()),
-               expected_vectors);
- }
-+
-+TEST_F(TestGrowingStorageV2, LoadPreCancelledSkipsStorageV1AndV2) {
-+    auto schema = std::make_shared<Schema>();
-+    auto pk = schema->AddDebugField("pk", DataType::INT64);
-+    auto vec = schema->AddDebugField(
-+        "vec", DataType::VECTOR_FLOAT, 4, knowhere::metric::L2);
-+    schema->set_primary_field_id(pk);
-+
-+    folly::CancellationSource cancel_source;
-+    cancel_source.requestCancellation();
-+    milvus::OpContext op_ctx(cancel_source.getToken());
-+    milvus::tracer::TraceContext trace_ctx;
-+
-+    // StorageV2 via SegmentGrowingImpl::Load with non-existent binlogs:
-+    // cancellation must abort before opening any Parquet file or reserving rows.
-+    {
-+        auto segment = CreateGrowingSegment(schema, empty_index_meta, 101);
-+        milvus::proto::segcore::SegmentLoadInfo load_info;
-+        load_info.set_collectionid(1);
-+        load_info.set_partitionid(2);
-+        load_info.set_segmentid(101);
-+        load_info.set_storageversion(STORAGE_V2);
-+        load_info.set_num_of_rows(10);
-+        auto* field_binlog = load_info.add_binlog_paths();
-+        field_binlog->set_fieldid(0);
-+        auto* binlog = field_binlog->add_binlogs();
-+        binlog->set_entries_num(10);
-+        binlog->set_log_path(path_ + "/nonexistent_v2.parquet");
-+        segment->SetLoadInfo(load_info);
-+
-+        try {
-+            segment->Load(trace_ctx, &op_ctx);
-+            FAIL() << "expected ErrorCode::FollyCancel for StorageV2";
-+        } catch (const SegcoreError& e) {
-+            EXPECT_EQ(e.get_error_code(), ErrorCode::FollyCancel);
-+        }
-+        EXPECT_EQ(segment->get_row_count(), 0);
-+    }
-+
-+    // StorageV1 via SegmentGrowingImpl::LoadFieldData with non-existent binlogs:
-+    // cancellation must abort before PreInsert or touching remote chunk manager.
-+    {
-+        auto segment_growing =
-+            CreateGrowingSegment(schema, empty_index_meta, 102);
-+        auto* segment =
-+            dynamic_cast<SegmentGrowingImpl*>(segment_growing.get());
-+        ASSERT_NE(segment, nullptr);
-+
-+        LoadFieldDataInfo load_info;
-+        load_info.storage_version = 0;
-+        load_info.field_infos = {
-+            {RowFieldID.get(),
-+             FieldBinlogInfo{RowFieldID.get(),
-+                             10,
-+                             {10},
-+                             {80},
-+                             false,
-+                             "",
-+                             {"/nonexistent_rowid"}}},
-+            {TimestampFieldID.get(),
-+             FieldBinlogInfo{TimestampFieldID.get(),
-+                             10,
-+                             {10},
-+                             {80},
-+                             false,
-+                             "",
-+                             {"/nonexistent_ts"}}},
-+            {pk.get(),
-+             FieldBinlogInfo{
-+                 pk.get(), 10, {10}, {80}, false, "", {"/nonexistent_pk"}}},
-+            {vec.get(),
-+             FieldBinlogInfo{
-+                 vec.get(), 10, {10}, {160}, false, "", {"/nonexistent_vec"}}},
-+        };
-+
-+        try {
-+            segment->LoadFieldData(load_info, &op_ctx);
-+            FAIL() << "expected ErrorCode::FollyCancel for StorageV1";
-+        } catch (const SegcoreError& e) {
-+            EXPECT_EQ(e.get_error_code(), ErrorCode::FollyCancel);
-+        }
-+        EXPECT_EQ(segment->get_row_count(), 0);
-+    }
-+}
-```
-
-**File**: `internal/core/src/segcore/SegmentGrowingTest.cpp` (modified, +133/-0)
-```diff
-@@ -804,6 +804,139 @@ TEST_P(GrowingManifestLoadTest, LoadStorageV3ManifestRejectsMissingDataFile) {
-     std::filesystem::remove_all(base_path);
- }
- 
-+TEST_P(GrowingManifestLoadTest, LoadStorageV3ManifestPreCancelled) {
-+    auto schema = std::make_shared<Schema>();
-+    AddStorageV3SystemFields(schema);
-+    auto pk = schema->AddDebugField("pk", DataType::INT64);
-+    schema->set_primary_field_id(pk);
-+
-+    auto base_path = (std::filesystem::path(TestLocalPath) /
-+                      (GetParam() ? "growing_recovery_precancelled_async"
-+                                  : "growing_recovery_precancelled_sync"))
-+                         .string();
-+    std::filesystem::remove_all(base_path);
-+    auto cleanup =
-+        folly::makeGuard([&] { std::filesystem::remove_all(base_path); });
-+    milvus::test::V3SegmentTestData test_data(
-+        schema, 1, 2, 1, TestLocalPath, base_path);
-+
-+    milvus::proto::segcore::SegmentLoadInfo load_info;
-+    load_info.set_collectionid(1);
-+    load_info.set_partitionid(2);
-+    load_info.set_segmentid(5);
-+    load_info.set_storageversion(STORAGE_V3);
-+    load_info.set_num_of_rows(test_data.TotalRows());
-+    load_info.set_manifest_path(test_data.ManifestPathJson());
-+    load_info.set_insert_channel("by-dev-rootcoord-dml_0_1v0");
-+
-+    auto segment =
-+        CreateGrowingSegment(schema, empty_index_meta, load_info.segmentid());
-+    segment->SetLoadInfo(load_info);
-+
-+    folly::CancellationSource cancel_source;
-+    cancel_source.requestCancellation();
-+    milvus::OpContext op_ctx(cancel_source.getToken());
-+    milvus::tracer::TraceContext trace_ctx;
-+    try {
-+        segment->Load(trace_ctx, &op_ctx);
-+        FAIL() << "expected ErrorCode::FollyCancel";
-+    } catch (const SegcoreError& error) {
-+        EXPECT_EQ(error.get_error_code(), ErrorCode::FollyCancel);
-+    }
-+    EXPECT_EQ(segment->get_row_count(), 0);
-+}
-+
-+TEST_P(GrowingManifestLoadTest,
-+       LoadStorageV3ManifestCancelledWhileWaitingForAdmission) {
-+    auto schema = std::make_shared<Schema>();
-+    AddStorageV3SystemFields(schema);
-+    auto pk = schema->AddDebugField("pk", DataType::INT64);
-+    constexpr int64_t dim = 4;
-+    auto vec = schema->AddDebugField(
-+        "vec", DataType::VECTOR_FLOAT, dim, knowhere::metric::L2);
-+    schema->set_primary_field_id(pk);
-+
-+    auto base_path = (std::filesystem::path(TestLocalPath) /
-+                      (GetParam() ? "growing_recovery_admission_cancel_async"
-+                                  : "growing_recovery_admission_cancel_sync"))
-+                         .string();
-+    std::filesystem::remove_all(base_path);
-+    auto cleanup =
-+        folly::makeGuard([&] { std::filesystem::remove_all(base_path); });
-+    milvus::test::V3SegmentTestData test_data(schema,
-+                                              2,
-+                                              3,
-+                                              1,
-+                                              TestLocalPath,
-+                                              base_path,
-+                                              "",
-+                                              /*file_per_batch=*/true);
-+
-+    milvus::proto::segcore::SegmentLoadInfo load_info;
-+    load_info.set_collectionid(1);
-+    load_info.set_partitionid(2);
-+    load_info.set_segmentid(6);
-+    load_info.set_storageversion(STORAGE_V3);
-+    load_info.set_priority(proto::common::LoadPriority::LOW);
-+    load_info.set_num_of_rows(test_data.TotalRows());
-+    load_info.set_manifest_path(test_data.ManifestPathJson());
-+    load_info.set_insert_channel("by-dev-rootcoord-dml_0_1v0");
-+
-+    auto segment =
-+        CreateGrowingSegment(schema, empty_index_meta, load_info.segmentid());
-+    segment->SetLoadInfo(load_info);
-+
-+    // Occupy the only admission slot so LoadColumnGroup blocks inside
-+    // ReadCellsAsync (async mode) or admission.AcquireAsync (sync mode).
-+    auto& admission = storage::LoadAdmissionController::GetInstance();
-+    admission.SetCapacitySlots(1);
-+    auto lease = folly::coro::blockingWait(
-+        admission.AcquireAsync({0, 1}, storage::LoadSchedulingPriority::High));
-+
-+    folly::CancellationSource cancel_source;
-+    milvus::OpContext op_ctx(cancel_source.getToken());
-+    milvus::tracer::TraceContext trace_ctx;
-+    auto load = std::async(std::launch::async,
-+                           [&] { segment->Load(trace_ctx, &op_ctx); });
-+    // Declared after load so stack unwinding on any early ASSERT_* failure
-+    // cancels and releases the admission slot before ~std::future waits.
-+    auto cleanup_load = folly::makeGuard([&] {
-+        cancel_source.requestCancellation();
-+        lease.Release();
-+    });
-+
-+    const auto deadline =
-+        std::chrono::steady_clock::now() + std::chrono::seconds(10);
-+    double pending = 0;
-+    do {
-+        admission.UpdateMetrics();
-+        pending = milvus::monitor::internal_load_admission_pending_requests_low
-+                      .Value() +
-+      
-```
-
-**File**: `internal/core/src/segcore/Utils.cpp` (modified, +12/-2)
-```diff
-@@ -1393,18 +1393,28 @@ void
- LoadFieldDatasFromRemote(const std::vector<std::string>& remote_files,
-                          FieldDataChannelPtr channel,
-                          milvus::proto::common::LoadPriority priority,
--                         std::optional<proto::schema::TypeSchema> array_type) {
-+                         std::optional<proto::schema::TypeSchema> array_type,
-+                         folly::CancellationToken cancel_token) {
-     try {
-+        if (cancel_token.isCancellationRequested()) {
-+            ThrowInfo(ErrorCode::FollyCancel,
-+                      "LoadFieldDatasFromRemote cancelled");
-+        }
-         auto rcm = storage::RemoteChunkManagerSingleton::GetInstance()
-                        .GetRemoteChunkManager();
-         auto codec_futures =
-             storage::GetObjectData(rcm.get(),
-                                    remote_files,
-                                    milvus::PriorityForLoad(priority),
-                                    true,
--                                   std::move(array_type));
-+                                   std::move(array_type),
-+                                   cancel_token);
-         storage::ProcessFuturesInOrder(
-             codec_futures, [&](std::unique_ptr<storage::DataCodec> codec) {
-+                if (cancel_token.isCancellationRequested()) {
-+                    ThrowInfo(ErrorCode::FollyCancel,
-+                              "LoadFieldDatasFromRemote cancelled");
-+                }
-                 channel->push(codec->GetFieldData());
-             });
-         channel->close();
-```
-
-**File**: `internal/core/src/segcore/Utils.h` (modified, +4/-1)
-```diff
-@@ -18,6 +18,8 @@
- #include <string>
- #include <vector>
- 
-+#include <folly/CancellationToken.h>
-+
- #include "common/FieldData.h"
- #include "common/QueryResult.h"
- #include "common/type_c.h"
-@@ -181,7 +183,8 @@ LoadFieldDatasFromRemote(
-     const std::vector<std::string>& remote_files,
-     FieldDataChannelPtr channel,
-     milvus::proto::common::LoadPriority priority,
--    std::optional<proto::schema::TypeSchema> array_type = std::nullopt);
-+    std::optional<proto::schema::TypeSchema> array_type = std::nullopt,
-+    folly::CancellationToken cancel_token = {});
- /**
-  * Returns an index pointing to the first element in the range [first, last) such that `value < element` is true
-  * (i.e. that is strictly greater than value), or last if no such element is found.
-```
-
-**File**: `internal/core/src/segcore/UtilsTest.cpp` (modified, +23/-0)
-```diff
-@@ -33,6 +33,7 @@
- #include "gtest/gtest.h"
- #include "knowhere/comp/index_param.h"
- #include "pb/schema.pb.h"
-+#include "storage/Util.h"
- #include "query/Utils.h"
- #include "segcore/AckResponder.h"
- #include "segcore/ConcurrentVector.h"
-@@ -762,3 +763,25 @@ TEST(UtilSegcore, CheckCancellationCancelAfterCheck) {
-     EXPECT_THROW(CheckCancellation(&op_ctx, 123, "TestOperation"),
-                  SegcoreError);
- }
-+
-+TEST(UtilSegcore, LoadFieldDatasFromRemotePreCancelled) {
-+    using namespace milvus;
-+    using namespace milvus::segcore;
-+
-+    folly::CancellationSource source;
-+    source.requestCancellation();
-+    auto channel = std::make_shared<FieldDataChannel>();
-+
-+    LoadFieldDatasFromRemote({"/nonexistent_remote_file"},
-+                             channel,
-+                             proto::common::LoadPriority::HIGH,
-+                             std::nullopt,
-+                             source.getToken());
-+
-+    try {
-+        (void)storage::CollectFieldDataChannel(channel);
-+        FAIL() << "expected ErrorCode::FollyCancel";
-+    } catch (const SegcoreError& e) {
-+        EXPECT_EQ(e.get_error_code(), ErrorCode::FollyCancel);
-+    }
-+}
-```
-
----
-
-### Incident Patch 2: `4fd29777` (2026-12-19)
-**Commit Message**: fix: isolate vector deserialization from local file I/O and size workers by CPU (#57126)
+### Incident Patch 1: `d7f3e1dc` (2026-12-30)
+**Commit Message**: fix: run vector engine loads on the waiting caller (#57175)
 
 issue: #51245
 
-## What changed
+Follow-up to #57126.
 
-A streaming Knowhere `Deserialize` can wait on remote reads while
-occupying a local file worker. With the dedicated pool disabled, the
-same call can occupy an ASYNC_LOAD worker. This change keeps vector
-engine work separate from file staging.
+## Why
 
-- Run synchronous Knowhere calls on MIDDLE for on-demand vector loads,
-background warmup and reloads. During foreground warmup, use the
-executor driven by the waiting caller, which may already be a MIDDLE
-worker. Synchronous transport keeps the caller path.
-- Keep asynchronous read orchestration on ASYNC_LOAD and blocking local
-file operations such as directory creation and staging on the local file
-executor.
-- Group QueryNode disk writer settings under
-`queryNode.segcore.load.localFileIO`. The dedicated pool defaults to one
-worker per effective CPU core. All nine settings are internal (`Export:
-false`). Both shipped YAML templates omit the group. Explicit YAML
-overrides and live updates remain supported.
-- Serialize configuration reads and native updates to prevent delayed
-callbacks from applying stale snapshots. Reapply 
+A cold vector pin on SEARCH waited for a MIDDLE worker to run Knowhere.
+A pin on MIDDLE could also queue behind other MIDDLE workers waiting for
+their own pins. Only the initial synchronous warmup reused its waiting
+caller.
 
-**File**: `configs/milvus.yaml` (modified, +0/-17)
+## Change
+
+Capture the executor driven by each pin or warmup before `RunLegacyLoad`
+switches to ASYNC_LOAD. `SemiInlineGet` and `blockingWait` let the
+waiting thread run the engine callback after suspension. This keeps
+direct SEARCH pins on SEARCH, MIDDLE pins on their own worker and
+prefetch work on the waiting prefetch worker. Both memory and disk
+loaders use this path.
+
+Blocking local file staging stays on the local file I/O pool. Knowhere
+may still block its caller on synchronous remote reads. Concurrent pins
+for the same cell still share the load initiated by the first caller.
+
+## Verification
+
+- Reproduced the thread mismatch on master for lazy SEARCH and MIDDLE
+pins. The regression test compares thread IDs and also covers
+synchronous warmup and prefetch.
+- Compiled the affected loaders and tests against existing native build
+artifacts. All 71 tests f
+
+**File**: `internal/core/src/index/LegacyIndexLoadTest.cpp` (modified, +14/-12)
 ```diff
-@@ -1470,23 +1470,6 @@ common:
-   # Valid values: [auto, avx512, avx2, avx, sse4_2]
-   # This configuration is only used by querynode and indexnode, it selects CPU instruction set for Searching and Index-building.
-   simdType: auto
--  # This parameter controls the write mode of the local disk, which is used to write temporary data downloaded from remote storage.
--  # Currently, only QueryNode uses 'common.diskWrite*' parameters. Support for other components will be added in the future.
--  # The options include 'direct' and 'buffered'. The default value is 'buffered'.
--  diskWriteMode: buffered
--  # Disk write buffer size in KB, used for both 'direct' and 'buffered' modes, default is 64KB.
--  # Current valid range is [4, 65536]. If the value is not aligned to 4KB, it will be rounded up to the nearest multiple of 4KB.
--  diskWriteBufferSizeKb: 64
--  diskWriteRateLimiter:
--    refillPeriodUs: 100000 # refill period in microseconds if disk rate limiter is enabled, default is 100000us (100ms)
--    avgKBps: 262144 # average kilobytes per second if disk rate limiter is enabled, default is 262144KB/s (256MB/s)
--    maxBurstKBps: 524288 # max burst kilobytes per second if disk rate limiter is enabled, default is 524288KB/s (512MB/s)
--    # amplification ratio for high priority tasks if disk rate limiter is enabled, value <= 0 means ratio limit is disabled.
--    # The ratio is the multiplication factor of the configured bandwidth.
--    # For example, if the rate limit is 100KB/s, and the high priority ratio is 2, then the high priority tasks will be limited to 200KB/s.
--    highPriorityRatio: -1
--    middlePriorityRatio: -1 # amplification ratio for middle priority tasks if disk rate limiter is enabled, value <= 0 means ratio limit is disabled
--    lowPriorityRatio: -1 # amplification ratio for low priority tasks if disk rate limiter is enabled, value <= 0 means ratio limit is disabled
-   security:
-     authorizationEnabled: false
-     # Whether the metrics port (default 9091) requires root HTTP Basic authentication
-```
-
-**File**: `docs/design-docs/async-load-sequence-ordering.md` (modified, +1/-1)
-```diff
-@@ -81,7 +81,7 @@ outcomes for `urgent`, `high` and `low`.
- ## MIDDLE and LocalFileIOPool executors
- 
- `ThreadPools::GetExecutor(MIDDLE)` and `LocalFileIOPool` (when
--`common.diskWriteNumThreads > 0`) use the same grouped priority/sequence queue
-+`queryNode.segcore.load.localFileIO.threadPoolSizeRatio > 0`) use the same grouped priority/sequence queue
- with independent registries, heaps and `32:8:1` weighted rounds, while
- retaining their existing thread factories, metrics and resize/drain lifecycles.
- Sealed segment field, column-group, index and JSON-stats submissions to
-```
-
-**File**: `docs/design-docs/design_docs/20260811-async-storage-v3-field-data-loading.md` (modified, +39/-11)
-```diff
-@@ -658,7 +658,7 @@ hop after the remote future completes.
- ### Mmap-backed fields
- 
- Mmap finalization creates local files and performs blocking write syscalls.
--`common.diskWriteNumThreads` defaults to Milvus's effective CPU count when unset.
-+`queryNode.segcore.load.localFileIO.threadPoolSizeRatio` defaults to one worker per effective CPU core.
- When the effective value is positive, the translator asks
- `LocalFileIOPool` for a keep-alive token only after the remote read succeeds and
- then schedules the complete finalization task there.
-@@ -678,10 +678,9 @@ file pool limits concurrency only for tasks submitted to it; synchronous callers
- outside the pool have no additional global write-concurrency limit. The existing
- disk write rate limiter and load priority remain in effect.
- 
--If `common.diskWriteNumThreads` is explicitly `0`, no dedicated local-file
-+If `queryNode.segcore.load.localFileIO.threadPoolSizeRatio` is explicitly `0`, no dedicated local-file
- executor exists and mmap finalization falls back to the async load executor.
--Positive overrides are preserved. The shipped YAML leaves this key unset so
--default async loads isolate blocking local writes without a separate override.
-+Positive ratios are multiplied by the effective CPU count and rounded up. The native pool allows more workers than CPU cores and caps the result at 1024 to limit accidental thread creation. Invalid or overflowing values use the default ratio of 1.
- 
- ## Cancellation and Failure Propagation
- 
-@@ -773,11 +772,40 @@ remote record batches are not considered consumed until the final
- | `queryNode.segcore.load.fieldData.readWindowSizeBytes` | `16777216` (16 MiB) | watched dynamically; non-positive values fall back to 16 MiB | target loaded bytes per contiguous read window |
- | `queryNode.segcore.load.admission.transientBudgetBytes` | unset: `2 GiB` with async enabled, otherwise `0` | refreshable; explicit values override the switch | QueryNode admitted transient bytes across load paths |
- | `queryNode.segcore.load.admission.slots` | unset: `20 × CPUNUM` with async enabled, otherwise `0` | refreshable; explicit values override the switch | QueryNode admitted, unfinished load windows, batches, index stream slices, and async metadata preparation operations |
--| `common.diskWriteNumThreads` | `CPUNUM` when unset | applied through disk-writer configuration | local mmap-finalization executor and write concurrency limit; explicit `0` disables both |
-+| `queryNode.segcore.load.localFileIO.threadPoolSizeRatio` | `1` | watched dynamically | dedicated local I/O workers per CPU core. Explicit `0` uses the async load executor |
-+
-+All keys in this table and the entire `queryNode.segcore.load.localFileIO`
-+group are internal. They are omitted from the shipped YAML and can be set
-+explicitly in custom configuration.
-+
-+Use the suffixes below under `queryNode.segcore.load.localFileIO` in custom
-+YAML or dynamic configuration. For example, set
-+`queryNode.segcore.load.localFileIO.threadPoolSizeRatio` to `0.5` for three
-+workers on six effective cores.
-+
-+| Legacy key | New suffix | Default |
-+|---|---|---|
-+| `common.diskWriteNumThreads` (ignored) | `threadPoolSizeRatio` | `1` worker per effective core |
-+| `common.diskWriteMode` | `writeMode` | `buffered` |
-+| `common.diskWriteBufferSizeKb` | `writeBufferSizeKb` | `64` KiB |
-+| `common.diskWriteRateLimiter.refillPeriodUs` | `rateLimiter.refillPeriodUs` | `100000` µs |
-+| `common.diskWriteRateLimiter.avgKBps` | `rateLimiter.avgKBps` | `262144` KiB/s |
-+| `common.diskWriteRateLimiter.maxBurstKBps` | `rateLimiter.maxBurstKBps` | `524288` KiB/s |
-+| `common.diskWriteRateLimiter.highPriorityRatio` | `rateLimiter.highPriorityRatio` | `-1` (disabled) |
-+| `common.diskWriteRateLimiter.middlePriorityRatio` | `rateLimiter.middlePriorityRatio` | `-1` (disabled) |
-+| `common.diskWriteRateLimiter.lowPriorityRatio` | `rateLimiter.lowPriorityRatio` | `-1` (disabled) |
-+
-+To preserve an old worker count, divide it by the effective CPU count and
-+set the ratio explicitly. Use zero to keep the dedicated pool disabled.
-+The other eight legacy keys still apply when the new value is missing or
-+equals its default. Remove the old keys when migrating.
-+
-+`writeBufferSizeKb` applies to each new sequential writer in both buffered
-+and direct modes. Values are clamped to 4–65536 KiB and rounded up to a
-+multiple of 4 KiB. Older buffered deployments could ignore an override.
-+Check existing overrides before upgrading because larger buffers increase
-+memory use per concurrent writer.
- 
--All six `queryNode.segcore.load` parameters and `common.diskWriteNumThreads`
--have `Export: false` and are absent from `milvus.yaml`. They remain available
--for explicit internal configuration.
- The previous `queryNode.segcore.storageV2` loading keys and `common` admission
- keys are removed without aliases; existing overrides must use the keys above.
- Async reads are enabled by default for supported loaders. Without explicit
-@@ -837,9 +865
-```
-
-**File**: `internal/core/src/index/LegacyIndexLoadTest.cpp` (modified, +70/-3)
-```diff
-@@ -16,6 +16,9 @@
- 
- #include "storage/AsyncLoadExecutor.h"
+@@ -18,7 +18,9 @@
  #include "index/test_utils/IndexCacheTestUtils.h"
-+#include "index/test_utils/TestArtifactIO.h"
-+#include "index/vector/VectorLoadExecution.h"
-+#include "folly/system/ThreadName.h"
+ #include "index/test_utils/TestArtifactIO.h"
+ #include "index/vector/VectorLoadExecution.h"
+-#include "folly/system/ThreadName.h"
++#include "futures/Executor.h"
++#include "storage/PrefetchThreadPool.h"
++#include "storage/ThreadPools.h"
  
  #include <gtest/gtest.h>
  #include <array>
-@@ -647,9 +650,12 @@ TEST_F(LegacyIndexLoadTest, SyncMaterializationUsesDirectIO) {
-     storage::V1RemoteSource source(context_, paths, {});
-     source.SetLoadContext(proto::common::LoadPriority::LOW, {});
-     const auto old_mode = storage::FileWriter::GetMode();
--    auto restore =
--        folly::makeGuard([&] { storage::FileWriter::SetMode(old_mode); });
--    storage::FileWriter::SetMode(storage::FileWriter::WriteMode::DIRECT);
-+    auto restore = folly::makeGuard([&] {
-+        storage::FileWriter::Configure(old_mode,
-+                                       storage::FileWriter::GetBufferSize());
-+    });
-+    storage::FileWriter::Configure(storage::FileWriter::WriteMode::DIRECT,
-+                                   storage::FileWriter::GetBufferSize());
-     auto read = [](const std::string& path) {
-         std::ifstream input(path, std::ios::binary);
-         return std::vector<uint8_t>(std::istreambuf_iterator<char>(input), {});
-@@ -1706,6 +1712,67 @@ TEST_F(LegacyIndexLoadTest, MidReadCancellationDrainsThenRetriesSameSlot) {
-     }
+@@ -1734,26 +1736,25 @@ TEST(VectorLoadExecutionTest, SkipOperationCancelledWhileQueued) {
+     EXPECT_FALSE(called);
  }
  
-+TEST(VectorLoadExecutionTest, SkipOperationCancelledWhileQueued) {
-+    struct CancelOnDispatch : folly::Executor {
-+        folly::CancellationSource source;
-+
-+        void
-+        add(folly::Func task) override {
-+            source.requestCancellation();
-+            task();
-+        }
-+    } executor;
-+    bool called = false;
-+    auto task = RunVectorEngineTask(&executor, [&] { called = true; });
-+    EXPECT_THROW(folly::coro::blockingWait(folly::coro::co_withCancellation(
-+                     executor.source.getToken(), std::move(task))),
-+                 SegcoreError);
-+    EXPECT_FALSE(called);
-+}
-+
-+TEST(VectorLoadExecutionTest, SyncWarmupReusesCallerAndLazyPinUsesMiddle) {
-+    TestArtifactData data;
-+    for (bool warmup : {true, false}) {
-+        auto cache = TestIndexCacheConfig();
-+        if (!warmup) {
-+            cache.meta.cache_warmup_policy =
-+                CacheWarmupPolicy::CacheWarmupPolicy_Disable;
-+        }
-+        const auto caller = std::this_thread::get_id();
-+        std::thread::id worker;
-+        std::string name;
-+        auto load = [&](storage::FileSource&,
-+                        const storage::LoadOptions&,
-+                        bool async,
-+                        folly::Executor* executor)
-+            -> folly::coro::Task<std::unique_ptr<KnowhereEngine>> {
-+            EXPECT_TRUE(async);
-+            auto deserialize = [&] {
-+                worker = std::this_thread::get_id();
-+                name = folly::getCurrentThreadName().value_or("");
-+                throw std::runtime_error("deserialize failed");
-+            };
-+            co_await RunVectorEngineTask(executor, deserialize);
-+            co_return nullptr;
-+        };
-+        auto attempt = [&] {
-+            auto slot = CreateVectorSlot(
-+                {std::make_shared<TestArtifactSource>(data), true},
-+                {},
-+                cache,
-+                nullptr,
-+                load);
-+            slot->PinAllCells(nullptr).get();
-+        };
-+        EXPECT_THROW(attempt(), std::runtime_error);
-+        if (warmup) {
-+            EXPECT_EQ(worker, caller);
-+        } else {
-+            EXPECT_TRUE(name.starts_with("MIDD_SEGC_POOL")) << name;
-+        }
-+    }
-+}
-+
- TEST_F(LegacyIndexLoadTest, VectorHeapAndMmapPreserveNullableAndAllNullRows) {
-     for (bool all_null : {false, true}) {
-         for (bool mmap : {false, true}) {
-```
-
-**File**: `internal/core/src/index/PackedIndexLoadTest.cpp` (modified, +12/-6)
-```diff
-@@ -222,9 +222,12 @@ TEST(ScalarIndexV3LoadTest, TypedStorageCleanupPrecedesFailedPlanCleanup) {
+-TEST(VectorLoadExecutionTest, SyncWarmupReusesCallerAndLazyPinUsesMiddle) {
++TEST(VectorLoadExecutionTest, WarmupAndLazyPinReuseWaitingCaller) {
+     TestArtifactData data;
+-    for (bool warmup : {true, false}) {
++    auto check = [&](bool warmup) {
+         auto cache = TestIndexCacheConfig();
+         if (!warmup) {
+             cache.meta.cache_warmup_policy =
+                 CacheWarmupPolicy::CacheWarmupPolicy_Disable;
+         }
+         const auto caller = std::this_thread::get_id();
+         std::thread::id worker;
+-        std::string name;
+         auto load = [&](storage::FileSource&,
+                         const storage::LoadOptions&,
+                         bool async,
+                         folly::Executor* executor)
+             -> folly::coro::Task<std::unique_ptr<KnowhereEngine>> {
+             EXPECT_TRUE(async);
++            EXPECT_NE(std::this_thread::get_id(), caller);
+             auto deserialize = [&] {
+                 worker = std::this_thread::get_id();
+-                name = folly::getCurrentThreadName().value_or("");
+                 throw std::runtime_error("deserialize failed");
+             };
+             co_await RunVectorEngineTask(executor, deserialize);
+@@ -1766,15 +1767,16 @@ TEST(VectorLoadExecutionTest, SyncWarmupReusesCallerAndLazyPinUsesMiddle) {
+                 cache,
+                 nullptr,
+                 load);
+-            slot->PinAllCells(nullptr).get();
++            cachinglayer::SemiInlineGet(slot->PinCells(nullptr, {0}));
+         };
+         EXPECT_THROW(attempt(), std::runtime_error);
+-        if (warmup) {
+-            EXPECT_EQ(worker, caller);
+-        } else {
+-            EXPECT_TRUE(name.starts_with("MIDD_SEGC_POOL")) << name;
+-        }
+-    }
++        EXPECT_EQ(worker, caller);
++    };
++    auto* middle = &ThreadPools::GetExecutor(MIDDLE);
++    folly::via(middle, [&] { check(true); }).get();
++    folly::via(futures::getSearchCPUExecutor(), [&] { check(false); }).get();
++    folly::via(middle, [&] { check(false); }).get();
++    folly::via(GetPrefetchThreadPool().get(), [&] { check(false); }).get();
+ }
  
- TEST(ScalarIndexV3AsyncTest, HeapAndMmapPreserveValuesAndNulls) {
-     const auto previous_mode = storage::FileWriter::GetMode();
--    auto restore_mode =
--        folly::makeGuard([&] { storage::FileWriter::SetMode(previous_mode); });
--    storage::FileWriter::SetMode(storage::FileWriter::WriteMode::DIRECT);
-+    auto restore_mode = folly::makeGuard([&] {
-+        storage::FileWriter::Configure(previous_mode,
-+                                       storage::FileWriter::GetBufferSize());
-+    });
-+    storage::FileWriter::Configure(storage::FileWriter::WriteMode::DIRECT,
-+                                   storage::FileWriter::GetBufferSize());
-     milvus::OpContext context;
-     context.runtime_load_priority = 1;
-     for (bool use_async : {false, true}) {
-@@ -748,9 +751,12 @@ TEST(ScalarIndexV3AsyncTest, CancelledPayloadDrainsAndPreparedLoaderRetries) {
- TEST(ScalarIndexV3LoadTest,
-      BitmapCreateDefersTargetsAndCreatesIndependentReaders) {
-     const auto old_mode = storage::FileWriter::GetMode();
--    auto restore_mode = folly::makeGuard(
--        [old_mode] { storage::FileWriter::SetMode(old_mode); });
--    storage::FileWriter::SetMode(storage::FileWriter::WriteMode::DIRECT);
-+    auto restore_mode = folly::makeGuard([old_mode] {
-+        storage::FileWriter::Configure(old_mode,
-+                                       storage::FileWriter::GetBufferSize());
-+    });
-+    storage::FileWriter::Configure(storage::FileWriter::WriteMode::DIRECT,
-+                                   storage::FileWriter::GetBufferSize());
-     const auto& backend =
-         ScalarReaderBackends().Get<std::string_view>("BitmapVarchar");
-     std::vector<std::string> values;
+ TEST_F(LegacyIndexLoadTest, VectorHeapAndMmapPreserveNullableAndAllNullRows) {
 ```
 
-**File**: `internal/core/src/index/vector/README.md` (modified, +7/-0)
+**File**: `internal/core/src/index/vector/README.md` (modified, +6/-6)
 ```diff
-@@ -41,6 +41,13 @@ operator schedules prefetch concurrently with filtering; merely creating a Reade
+@@ -41,12 +41,12 @@ operator schedules prefetch concurrently with filtering; merely creating a Reade
  the engine. The temporary prefetch Reader releases its pin at destruction, after which residency
  follows the cache policy.
  
-+With async reads, `RunLegacyLoad` schedules the load on ASYNC_LOAD. The vector loaders
-+send blocking file staging to LocalFileIOPool. Knowhere deserialization can synchronously
-+read remote streams, so background warmup and on-demand loads run engine calls on MIDDLE.
-+Foreground warmup uses the executor driven by the waiting caller, which can itself be
-+a MIDDLE worker. Later reloads use MIDDLE. A native call occupies its worker until it
-+returns, including time spent waiting for remote data.
-+
+-With async reads, `RunLegacyLoad` schedules the load on ASYNC_LOAD. The vector loaders
+-send blocking file staging to LocalFileIOPool. Knowhere deserialization can synchronously
+-read remote streams, so background warmup and on-demand loads run engine calls on MIDDLE.
+-Foreground warmup uses the executor driven by the waiting caller, which can itself be
+-a MIDDLE worker. Later reloads use MIDDLE. A native call occupies its worker until it
+-returns, including time spent waiting for remote data.
++With async reads, `RunLegacyLoad` schedules load orchestration on ASYNC_LOAD. The vector
++loaders send blocking file staging to LocalFileIOPool. Before switching to ASYNC_LOAD,
++each load captures the executor driven by the thread waiting for the pin or warmup.
++That thread runs the Knowhere calls, including synchronous remote reads. A direct search
++pin stays on SEARCH, a MIDDLE worker reuses its own thread, and prefetch or background
++warmup uses its waiting prefetch worker. Reloads use the caller of the new pin.
+ 
  A native lazy-loading backend manages its own data cache. Persisted loads with cache configuration
  use a non-evictable engine slot for loading admission and resident resource accounting; the slot
- does not evict the backend or its internal cache. Sparse vectors and VECTOR_ARRAY use the same
 ```
 
-**File**: `internal/core/src/index/vector/VectorDiskFamilyTest.cpp` (modified, +8/-3)
+**File**: `internal/core/src/index/vector/VectorLoadExecution.h` (modified, +4/-13)
 ```diff
-@@ -546,7 +546,8 @@ template <typename T>
- void
- RunOrdinaryDiskSearch(bool mmap,
-                       bool resident = false,
--                      bool defer_load = false) {
-+                      bool defer_load = false,
-+                      bool use_async_load = false) {
-     auto files = storage::LocalDirectory::CreateOwned(
-         "/tmp", "vector_disk_family_XXXXXX", "vector disk family test");
-     const auto raw_path = files->Path() + "/raw";
-@@ -558,7 +559,8 @@ RunOrdinaryDiskSearch(bool mmap,
-               opened,
-               {.mmap = mmap,
-                .tensor = resident ? values.data() : nullptr,
--               .defer_load = defer_load});
-+               .defer_load = defer_load,
-+               .use_async_load = use_async_load});
-     ASSERT_NE(opened.base, nullptr);
-     const auto* reader = dynamic_cast<const IVectorReader*>(opened.base.get());
-     ASSERT_NE(reader, nullptr);
-@@ -942,7 +944,10 @@ TEST(VectorDiskCacheTest, NativeLazyEngineUsesAdmissionAndResidentAccounting) {
- }
+@@ -27,7 +27,6 @@
+ #include "index/SingleCellIndexStorageTranslator.h"
+ #include "index/vector/KnowhereEngine.h"
+ #include "storage/EntryStreamUtils.h"
+-#include "storage/ThreadPools.h"
  
- TEST(VectorDiskFamilyTest, CachedFloatBuildLoadSearchAndRawCapability) {
--    RunOrdinaryDiskSearch<float>(false, false, true);
-+    for (bool async : {false, true}) {
-+        SCOPED_TRACE(async);
-+        RunOrdinaryDiskSearch<float>(false, false, true, async);
-+    }
- }
+ namespace milvus::index {
  
- TEST(VectorDiskFamilyTest, FloatBuildLoadSearchAndRawCapability) {
-```
-
-**File**: `internal/core/src/index/vector/VectorDiskLoader.cpp` (modified, +30/-65)
-```diff
-@@ -17,9 +17,7 @@
- #include "common/OpContext.h"
- #include "storage/LocalFileIOPool.h"
- #include "index/vector/VectorDiskLoader.h"
--#include "index/LegacyIndexLoad.h"
--#include "index/SingleCellIndexStorageTranslator.h"
--#include "cachinglayer/Manager.h"
-+#include "index/vector/VectorLoadExecution.h"
- #include "knowhere/index/index_factory.h"
- #include "index/vector/VectorLoadUtils.h"
- 
-@@ -334,6 +332,7 @@ MakeEngine(const RuntimeParams& params,
- // deserialize one reader.
- folly::coro::Task<std::unique_ptr<KnowhereEngine>>
- OpenEngine(bool use_async,
-+           folly::Executor* executor,
-            storage::FileSource& source,
-            const RuntimeParams& params,
-            const DiskOpenOptions& open_options,
-@@ -347,7 +346,7 @@ OpenEngine(bool use_async,
-     std::optional<KnowhereEngine> owned_engine;
-     bool stream_backend = false;
-     {
--        auto local_io = [&] {
-+        auto engine_task = [&] {
-             local_handle = source.OpenDiskEngineFiles(
-                 storage::DiskEngineFileMode::LocalFiles, plan.engine_names);
-             selected_handle = local_handle;
-@@ -367,11 +366,7 @@ OpenEngine(bool use_async,
-                 selected_handle = stream_handle;
-             }
-         };
--        if (use_async) {
--            co_await storage::RunLocalFileIOAsync(local_io, priority);
--        } else {
--            local_io();
--        }
-+        co_await RunVectorEngineTask(executor, engine_task);
-     }
-     auto& engine = *owned_engine;
-     const auto prefix = selected_handle->LocalPrefix();
-@@ -383,26 +378,24 @@ OpenEngine(bool use_async,
-             use_async, source, plan, params, prefix, validity_bytes);
-     }
- 
-+    auto import_validity =
-+        [&](const knowhere::LoadOptions& options) -> folly::coro::Task<void> {
-+        if (options.validity.has_value()) {
-+            auto engine_task = [&] {
-+                const auto status = engine.native_index.ImportValidity(
-+                    *options.validity, options.mmap);
-+                if (status != knowhere::Status::success) {
-+                    ThrowDeserializeError(status);
-+                }
-+            };
-+            co_await RunVectorEngineTask(executor, engine_task);
-+        }
-+    };
-     if (plan.state == ArtifactState::EmptyEmbeddingList) {
-         auto empty = co_await DecodeEmptyEmbeddingList(use_async, source);
-         engine.SetDim(empty.dim);
-         engine.SetEmptyEmbListOffsets(std::move(empty.offsets));
--        if (input.validity.has_value()) {
--            {
--                auto local_io = [&] {
--                    const auto status = engine.native_index.ImportValidity(
--                        *input.validity, input.mmap);
--                    if (status != knowhere::Status::success) {
--                        ThrowDeserializeError(status);
--                    }
--                };
--                if (use_async && params.id_map_mmap.Any()) {
--                    co_await storage::RunLocalFileIOAsync(local_io, priority);
--                } else {
--                    local_io();
--                }
--            }
--        }
-+        co_await import_validity(input);
-         ValidateLoadedDimension(params,
-                                 engine.Dim(),
-                                 DimensionSource::PersistedArtifact,
-@@ -414,22 +407,7 @@ OpenEngine(bool use_async,
-                       "dim");
-         }
-         engine.SetDim(*params.runtime_dim);
--        if (input.validity.has_value()) {
--            {
--                auto local_io = [&] {
--                    const auto status = engine.native_index.ImportValidity(
--                        *input.validity, input.mmap);
--                    if (status != knowhere::Status::success) {
--                        ThrowDeserializeError(status);
--                    }
--                };
--                if (use_async && params.id_map_mmap.Any()) {
--                    co_await storage::RunLocalFileIOAsync(local_io, priority);
--                } else {
--                    local_io();
--                }
--            }
--        }
-+        co_await import_validity(input);
-         ValidateLoadedDimension(params,
-                                 engine.Dim(),
-                                 DimensionSource::RuntimeMetadata,
-@@ -486,18 +464,14 @@ OpenEngine(bool use_async,
-                 needs_external_validity =
-                     requirements.value().needs_external_validity;
-             };
--            if (use_async) {
--                co_await storage::RunLocalFileIOAsync(inspect, priority);
+@@ -57,23 +56,16 @@ CreateVectorSlot(LegacyIndexSource source,
+                  Load load_engine) {
+     // Keep Knowhere reads on the source's pinned mode across warmup and reloads.
+     options.params[ENABLE_ASYNC_LOAD] = source.use_async;
+-    bool sync_warmup = cache.meta.cache_warmup_policy ==
+-                       CacheWarmupPolicy::CacheWarmupPolicy_Sync;
+     auto load = [source = std::move(source),
+                  options = std::move(options),
+-                 sync_warmup,
+                  load_engine](OpContext* ctx) mutable
+         -> folly::coro::Task<std::unique_ptr<KnowhereEngine>> {
+         folly::Executor::KeepAlive<> executor;
+         if (source.use_async) {
+-            // CreateCacheSlot drives synchronous warmup on its caller, which may
+-            // already occupy MIDDLE. Never queue back to that pool in this case.
+-            if (std::exchange(sync_warmup, false)) {
+-                executor = folly::getKeepAliveToken(
+-                    co_await folly::coro::co_current_executor);
 -            } else {
--                inspect();
+-                executor = ThreadPools::GetMiddleLoadExecutor(ctx);
 -            }
-+            co_await RunVectorEngineTask(executor, inspect);
-             if (needs_external_validity) {
-                 input = co_await ReadValidity(
-                     use_async, source, plan, params, prefix, validity_bytes);
-             }
++            // The waiting pin or warmup caller drives this executor even after
++            // RunLegacyLoad switches to ASYNC_LOAD. Don't requeue to its pool.
++            executor = folly::getKeepAliveToken(
++                co_await folly::coro::co_current_executor);
          }
-         {
--            auto local_io = [&] {
-+            auto engine_task = [&] {
-                 const auto status = engi
+         auto open = [&](storage::FileSource& files,
+                         const storage::LoadOptions& opts,
+@@ -83,7 +75,6 @@ CreateVectorSlot(LegacyIndexSource source,
+         co_return co_await RunLegacyLoad<std::unique_ptr<KnowhereEngine>>(
+             source, options, open, ctx);
+     };
+-    // RunLegacyLoad binds ASYNC_LOAD after we capture the warmup executor.
+     return cachinglayer::Manager::GetInstance().CreateCacheSlot<KnowhereEngine>(
+         std::make_unique<SingleCellIndexStorageTranslator<KnowhereEngine>>(
+             std::move(cache), /*use_async=*/false, std::move(load)),
 ```
 
 ---
 
-### Incident Patch 3: `6f8ad495` (2026-12-20)
-**Commit Message**: test: add growing segment reload regression tests for absent text match and geometry fields (#57045)
+### Incident Patch 2: `9591b151` (2026-12-30)
+**Commit Message**: fix: return a range error for invalid rows in compact nullable Go SDK columns (#57793)
 
-## Summary
+issue: #57792
 
-Add deterministic segcore regression unit tests on `master` for growing
-segment reload after schema evolution (related to #56915).
+### What changed
 
-On `master`, PR #53585 restructured growing indexes
-(`FillAbsentFieldsThrough` ->
-`CompleteGrowingRawRange(require_index_flush=true)` ->
-`PublishGrowingIndexesThroughRawReady` -> `FeedGrowingIndexRange` ->
-`growing_indexes_.FlushAll()`) so all three storage reload paths
-(StorageV1/V2/V3) and online `Reopen` already backfill text match
-indexes and `GEOMETRY` R-Tree indexes properly. This PR adds regression
-unit test coverage in `internal/core/unittest/test_schema_reopen.cpp` to
-prevent regressions on `master`, complementing the bugfix backports to
-`3.0` and `2.6`.
+`NewNullableColumnInt64("n", []int64{42}, []bool{false, true})` has two
+rows. Calling `Get(2)` panics because the getter indexes the compact row
+mapping before checking the range.
 
-### Tests Added (`internal/core/unittest/test_schema_reopen.cpp`)
-- `LoadGrowingBackfillsTextIndexWithDefaultValue`: verifies an absent
-nullable `VARCHAR` field with `default_value` and `enable_match=true`
-immediately matches all historical rows on growing reload and stays
-aligned for post-reload inserts.
-- `LoadGrowingBackfillsTextIndexNullableWithoutDefault`: verifies an
-absent 
+Leave out-of-bounds indices for the existing range check. In-range rows
+still go through the mapping, including the null sentinel. `MustValue`
+still panics on invalid input and now checks the upper bound explicitly.
 
-**File**: `internal/core/unittest/test_schema_reopen.cpp` (modified, +880/-0)
+### Tests
+
+- Added the public constructor case from #57792. On master at 1013a99,
+Get(2) panics. The index tests passed 100 times with this change,
+including the exact errors for Get(2) and Get(3).
+- The SDK query decoder returned range errors for all six invalid scalar
+reads across both validity encodings, up from zero. The three vector
+controls still returned errors. No live server was used.
+- On Linux from `client/`, `go test -tags dynamic,test -gcflags="all=-N
+-l" -count=1 ./...` passed in all 13 packages with tests. 2,023 tests
+and subtests passed, three skipped.
+- gofmt, go vet and lint on the review diff passed. The column package
+had the same four unrelated lint fi
+
+**File**: `client/column/generic_base.go` (modified, +3/-2)
 ```diff
-@@ -10,16 +10,25 @@
- // or implied. See the License for the specific language governing permissions and limitations under the License
- 
- #include <gtest/gtest.h>
-+#include <map>
- #include <memory>
- #include <numeric>
-+#include <optional>
-+#include <string>
- #include <vector>
- 
-+#include "common/Geometry.h"
-+#include "common/IndexMeta.h"
- #include "common/Schema.h"
- #include "common/Utils.h"
-+#include "index/Meta.h"
- #include "index/contracts/query/INullReader.h"
-+#include "index/contracts/query/ISpatialReader.h"
- #include "index/contracts/query/ITextMatchReader.h"
-+#include "knowhere/comp/index_param.h"
- #include "segcore/SegmentGrowingImpl.h"
- #include "test_utils/DataGen.h"
-+#include "test_utils/SegcoreConfigUtils.h"
- #include "test_utils/storage_test_utils.h"
- 
- using namespace milvus;
-@@ -307,3 +316,874 @@ TEST_F(SchemaReopenTest, ReopenBuildsTextIndexesForMultipleNewFields) {
-     ASSERT_NE(default_null_reader, nullptr);
-     EXPECT_EQ(default_null_reader->IsNotNull().count(), static_cast<size_t>(N));
+@@ -292,7 +292,8 @@ func (c *genericColumnBase[T]) Value(idx int) (T, error) {
  }
+ 
+ func (c *genericColumnBase[T]) valueIndex(idx int) int {
+-	if !c.nullable || c.sparseMode {
++	// Leave invalid row indices unchanged for the caller's range check.
++	if !c.nullable || c.sparseMode || idx < 0 || idx >= c.Len() {
+ 		return idx
+ 	}
+ 	return c.indexMapping[idx]
+@@ -304,7 +305,7 @@ func (c *genericColumnBase[T]) Data() []T {
+ 
+ func (c *genericColumnBase[T]) MustValue(idx int) T {
+ 	idx = c.valueIndex(idx)
+-	if idx < 0 || idx > c.Len() {
++	if idx < 0 || idx >= len(c.values) {
+ 		panic("index out of range")
+ 	}
+ 	return c.values[idx]
+```
+
+**File**: `client/column/generic_base_test.go` (modified, +23/-0)
+```diff
+@@ -89,6 +89,19 @@ func (s *GenericBaseSuite) TestIndexAccess() {
+ 	})
+ }
+ 
++func (s *GenericBaseSuite) TestCompactNullableRowBounds() {
++	col, err := NewNullableColumnInt64("n", []int64{42}, []bool{false, true})
++	s.Require().NoError(err)
 +
-+namespace {
-+
-+constexpr int64_t kTextCommitAfterTestMs = 60 * 60 * 1000;
-+
-+SegmentGrowingPtr
-+CreateGrowingSegmentWithTextCommitInterval(
-+    SchemaPtr schema,
-+    int64_t commit_interval_ms,
-+    IndexMetaPtr index_meta = milvus::empty_index_meta,
-+    int64_t segment_id = 1) {
-+    ScopedSegcoreConfigRestore restore;
-+    SegcoreConfig::default_config().set_growing_text_commit_interval_ms(
-+        commit_interval_ms);
-+    return CreateGrowingSegment(
-+        std::move(schema), std::move(index_meta), segment_id);
++	value, err := col.Get(1)
++	s.Require().NoError(err)
++	s.Equal(int64(42), value)
++	for _, idx := range []int{2, 3} {
++		_, err := col.Get(idx)
++		s.EqualError(err, fmt.Sprintf("index %d out of range[0, 2)", idx))
++	}
 +}
 +
-+void
-+AppendStringFieldData(InsertRecordProto* insert_record,
-+                      FieldId field_id,
-+                      const std::string& field_name,
-+                      DataType data_type,
-+                      const std::vector<std::string>& values,
-+                      const std::vector<bool>& valid_data) {
-+    auto* fd = insert_record->add_fields_data();
-+    fd->set_field_id(field_id.get());
-+    fd->set_field_name(field_name);
-+    fd->set_type(static_cast<proto::schema::DataType>(data_type));
-+    auto* scalars = fd->mutable_scalars();
-+    auto* strings = scalars->mutable_string_data();
-+    for (const auto& val : values) {
-+        strings->add_data(val);
-+    }
-+    for (bool v : valid_data) {
-+        scalars->add_valid_data(v);
-+    }
+ func (s *GenericBaseSuite) TestIndexAccess_Nullable() {
+ 	name := fmt.Sprintf("test_%d", rand.Intn(10))
+ 
+@@ -107,6 +120,16 @@ func (s *GenericBaseSuite) TestIndexAccess_Nullable() {
+ 		err := gb.ValidateNullable()
+ 		s.NoError(err)
+ 
++		for _, idx := range []int{-1, gb.Len()} {
++			_, err := gb.Get(idx)
++			s.Error(err)
++			_, err = gb.GetAsInt64(idx)
++			s.Error(err)
++			_, err = gb.Value(idx)
++			s.Error(err)
++			s.Panics(func() { gb.MustValue(idx) })
++		}
++
+ 		for idx, valid := range validData {
+ 			if valid {
+ 				v, err := gb.Value(idx)
+```
+
+---
+
+### Incident Patch 3: `a2c4a088` (2026-12-30)
+**Commit Message**: fix: validate mh_lsh_band when creating MINHASH_LSH indexes (#57747)
+
+issue: #47748
+
+## What changed
+
+Validate an explicitly supplied `mh_lsh_band` in the shared field-aware
+index validation path. Reject non-integers and non-positive values. For
+MinHash function output, reject more bands than hashes using the schema
+dimension checked by `ValidateMinHashFunction` (32 bits per hash). This
+also covers an inferred `num_hashes`.
+
+Keep the existing index default when the band is omitted. Raw binary
+signatures can have a different element width, so the function-specific
+upper bound applies only to function output. Non-divisor band counts
+within the valid range remain supported.
+
+Preserve the original numeric token inside nested JSON index parameters
+so a fractional band cannot round to a valid integer.
+
+## Regression coverage
+
+- Exercise boundary values, invalid values, nested JSON, omitted bands
+and raw binary signatures in `indexparamcheck`.
+- Re-enable the Python client cases for 0, -1 and 26 bands with 16
+hashes, and check the error code and message. Keep the positive test
+within the configured hash count.
+
+## Local verification
+
+The full `internal/util/indexparamcheck` package passed
+
+**File**: `internal/distributed/proxy/httpserver/request_v2.go` (modified, +7/-0)
+```diff
+@@ -933,6 +933,13 @@ type IndexParam struct {
+ 	Params     map[string]interface{} `json:"params"`
+ }
+ 
++// UnmarshalJSON preserves numeric literals in Params so a fractional value
++// cannot round to an integer before index validation.
++func (p *IndexParam) UnmarshalJSON(data []byte) error {
++	type plainIndexParam IndexParam
++	return json.UnmarshalUseNumber(data, (*plainIndexParam)(p))
 +}
 +
-+void
-+AppendGeometryFieldData(InsertRecordProto* insert_record,
-+                        FieldId field_id,
-+                        const std::string& field_name,
-+                        const std::vector<std::string>& wkb_values,
-+                        const std::vector<bool>& valid_data) {
-+    auto* fd = insert_record->add_fields_data();
-+    fd->set_field_id(field_id.get());
-+    fd->set_field_name(field_name);
-+    fd->set_type(proto::schema::DataType::Geometry);
-+    auto* scalars = fd->mutable_scalars();
-+    auto* geoms = scalars->mutable_geometry_data();
-+    for (const auto& wkb : wkb_values) {
-+        geoms->add_data(wkb);
-+    }
-+    for (bool v : valid_data) {
-+        scalars->add_valid_data(v);
-+    }
+ type IndexParamReq struct {
+ 	DbName         string       `json:"dbName"`
+ 	CollectionName string       `json:"collectionName" binding:"required"`
+```
+
+**File**: `internal/distributed/proxy/httpserver/utils_test.go` (modified, +43/-0)
+```diff
+@@ -32,6 +32,7 @@ import (
+ 	"github.com/bytedance/mockey"
+ 	"github.com/cockroachdb/errors"
+ 	"github.com/gin-gonic/gin"
++	"github.com/gin-gonic/gin/binding"
+ 	"github.com/prometheus/client_golang/prometheus/testutil"
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
+@@ -45,6 +46,7 @@ import (
+ 	"github.com/milvus-io/milvus/internal/proxy"
+ 	"github.com/milvus-io/milvus/internal/proxy/fieldvalidator"
+ 	"github.com/milvus-io/milvus/internal/proxy/metacache"
++	"github.com/milvus-io/milvus/internal/util/indexparamcheck"
+ 	"github.com/milvus-io/milvus/pkg/v3/common"
+ 	"github.com/milvus-io/milvus/pkg/v3/metrics"
+ 	"github.com/milvus-io/milvus/pkg/v3/proto/internalpb"
+@@ -4672,6 +4674,47 @@ func TestConvertToExtraParams(t *testing.T) {
+ 	}
+ }
+ 
++func TestMinHashBandRESTBinding(t *testing.T) {
++	paramtable.Init()
++	field := &schemapb.FieldSchema{
++		DataType:         schemapb.DataType_BinaryVector,
++		IsFunctionOutput: true,
++		TypeParams:       []*commonpb.KeyValuePair{{Key: common.DimKey, Value: "512"}},
++	}
++	for _, band := range []string{"1.0000000000000001", "1"} {
++		body := []byte(fmt.Sprintf(`{"collectionName":"docs","indexParams":[{
++			"fieldName":"signature","indexType":"MINHASH_LSH","metricType":"MHJACCARD",
++			"params":{"mh_lsh_band":%s}
++		}]}`, band))
++		var indexReq IndexParamReq
++		var collectionReq CollectionReq
++		require.NoError(t, binding.JSON.BindBody(body, &indexReq))
++		require.NoError(t, binding.JSON.BindBody(body, &collectionReq))
++
++		for name, indexes := range map[string][]IndexParam{
++			"CreateIndex":      indexReq.IndexParams,
++			"CreateCollection": collectionReq.IndexParams,
++		} {
++			t.Run(name+"/band="+band, func(t *testing.T) {
++				require.Len(t, indexes, 1)
++				extra, err := convertToExtraParams(indexes[0])
++				require.NoError(t, err)
++				params, err := indexparamcheck.ExpandIndexParams(extra)
++				require.NoError(t, err)
++				assert.Equal(t, band, params["mh_lsh_band"])
++
++				err = indexparamcheck.ValidateFieldIndexParams(field, params)
++				if band == "1" {
++					assert.NoError(t, err)
++					return
++				}
++				assert.ErrorIs(t, err, merr.ErrParameterInvalid)
++				assert.ErrorContains(t, err, "mh_lsh_band must be a positive integer")
++			})
++		}
++	}
 +}
 +
-+}  // namespace
+ func TestGenerateExpressionTemplate(t *testing.T) {
+ 	var mixedAns [][]byte
+ 
+```
+
+**File**: `internal/util/indexparamcheck/index_params_validation.go` (modified, +33/-2)
+```diff
+@@ -19,6 +19,7 @@ package indexparamcheck
+ import (
+ 	"encoding/json"
+ 	"fmt"
++	"strconv"
+ 	"strings"
+ 
+ 	"google.golang.org/protobuf/proto"
+@@ -325,7 +326,7 @@ func PrepareFunctionOutputIndexParams(functionType schemapb.FunctionType, field
+ 	return indexParamsMap, true, nil
+ }
+ 
+-// Keep the original decimal tokens for the block limits. Converting through
++// Keep the original decimal tokens for integer limits. Converting through
+ // float64 would turn e.g. 2097152 into 2.097152e+06 before integer validation.
+ // Other parameters retain the conversions used by funcutil.JSONToMap.
+ func expandJSONIndexParams(input string) (map[string]string, error) {
+@@ -335,7 +336,7 @@ func expandJSONIndexParams(input string) (map[string]string, error) {
+ 	}
+ 	params := make(map[string]string, len(fields))
+ 	for key, raw := range fields {
+-		if (key == SortBlockRowsKey || key == SortBlockBytesKey) && raw[0] != '"' {
++		if (key == SortBlockRowsKey || key == SortBlockBytesKey || key == minHashLSHBandKey) && raw[0] != '"' {
+ 			params[key] = string(raw)
+ 			continue
+ 		}
+@@ -446,6 +447,31 @@ func ValidateArrayIndexField(field *schemapb.FieldSchema) error {
+ 	return nil
+ }
+ 
++const minHashLSHBandKey = "mh_lsh_band"
 +
-+// #56915: Growing segment reload from binlogs written before AddField adds a
-+// nullable enable_match VARCHAR with default_value must backfill the growing
-+// text index for historical rows (and publish them immediately via FlushAll)
-+// and preserve doc-offset alignment for subsequent inserts.
-+TEST_F(SchemaReopenTest, LoadGrowingBackfillsTextIndexWithDefaultValue) {
-+    auto schema_v2 = std::make_shared<Schema>();
-+    schema_v2->AddDebugField(
-+        "vec", DataType::VECTOR_FLOAT, 128, knowhere::metric::L2);
-+    auto pk_fid = schema_v2->AddDebugField("pk", DataType::INT64);
-+    std::map<std::string, std::string> analyzer_params;
-+    DefaultValueType default_value;
-+    default_value.set_string_data("sample default text");
-+    auto text_fid =
-+        schema_v2->AddDebugVarcharField(FieldName("text_content"),
-+                                        DataType::VARCHAR,
-+                                        /*max_length=*/65535,
-+                                        /*nullable=*/true,
-+                                        /*enable_match=*/true,
-+                                        /*enable_analyzer=*/true,
-+                                        analyzer_params,
-+                                        std::make_optional(default_value));
-+    schema_v2->set_primary_field_id(pk_fid);
-+    schema_v2->set_schema_version(2);
++func validateMinHashLSHBand(field *schemapb.FieldSchema, params map[string]string) error {
++	raw, ok := params[minHashLSHBandKey]
++	if !ok {
++		return nil
++	}
++	band, err := strconv.ParseInt(raw, 10, 32)
++	if err != nil || band <= 0 {
++		return merr.WrapErrParameterInvalidMsg("mh_lsh_band must be a positive integer, got %q", raw)
++	}
++	// ValidateMinHashFunction enforces 32 bits per hash, even when num_hashes
++	// is inferred. User-supplied binary signatures can use other element widths.
++	if field.GetIsFunctionOutput() && field.GetDataType() == schemapb.DataType_BinaryVector {
++		dim, err := strconv.ParseInt(params[common.DimKey], 10, 64)
++		if err != nil || dim <= 0 || dim%32 != 0 {
++			return merr.WrapErrParameterInvalidMsg("invalid MinHash output dimension %q", params[common.DimKey])
++		}
++		if numHashes := dim / 32; band > numHashes {
++			return merr.WrapErrParameterInvalidMsg("mh_lsh_band (%d) must not exceed num_hashes (%d)", band, numHashes)
++		}
++	}
++	return nil
++}
 +
-+    auto segment =
-+        CreateGrowingSegmentWithTextCommitInterval(schema_v2, /*interval=*/0);
-+    auto* seg_impl = dynamic_cast<SegmentGrowingImpl*>(segment.get());
-+    ASSERT_NE(seg_impl, nullptr);
+ // ValidateFieldIndexParams runs the field-aware index validation that the
+ // create_index path applies (params size, checker existence, dimension
+ // fill+match, data-type compatibility, train-params validation), so the
+@@ -496,6 +522,11 @@ func ValidateFieldIndexParams(field *schemapb.FieldSchema, indexParamsMap map[st
+ 			return err
+ 		}
+ 	}
++	if indexType == "MINHASH_LSH" {
++		if err := validateMinHashLSHBand(field, indexParamsMap); err != nil {
++			return err
++		}
++	}
+ 
+ 	effectiveField := field
+ 	if effectiveDataType != field.GetDataType() {
+```
+
+**File**: `internal/util/indexparamcheck/index_params_validation_test.go` (modified, +66/-0)
+```diff
+@@ -344,6 +344,72 @@ func TestValidateVisibleIndexParamsCanonicalization(t *testing.T) {
+ 	assert.Error(t, ValidateVisibleIndexParams(false, map[string]string{common.IndexVisibleKey: "not_a_bool"}))
+ }
+ 
++func TestValidateFieldIndexParamsMinHashBand(t *testing.T) {
++	paramtable.Init()
++	field := &schemapb.FieldSchema{
++		DataType:         schemapb.DataType_BinaryVector,
++		IsFunctionOutput: true,
++		TypeParams:       []*commonpb.KeyValuePair{{Key: common.DimKey, Value: "512"}},
++	}
++	for _, tc := range []struct {
++		band    string
++		wantErr string
++	}{
++		{"1", ""},
++		{"6", ""},
++		{"16", ""},
++		{"0", "positive integer"},
++		{"-1", "positive integer"},
++		{"", "positive integer"},
++		{"1.5", "positive integer"},
++		{"bad", "positive integer"},
++		{"2147483648", "positive integer"},
++		{"17", "num_hashes (16)"},
++		{"26", "num_hashes (16)"},
++	} {
++		t.Run("band="+tc.band, func(t *testing.T) {
++			params := map[string]string{
++				common.IndexTypeKey:  "MINHASH_LSH",
++				common.MetricTypeKey: metric.MHJACCARD,
++				"mh_lsh_band":        tc.band,
++			}
++			err := ValidateFieldIndexParams(field, params)
++			if tc.wantErr == "" {
++				assert.NoError(t, err)
++				return
++			}
++			assert.ErrorIs(t, err, merr.ErrParameterInvalid)
++			assert.ErrorContains(t, err, "mh_lsh_band")
++			assert.ErrorContains(t, err, tc.wantErr)
++		})
++	}
 +
-+    constexpr int64_t N = 20;
-+    auto dataset = DataGen(schema_v1_, N, /*seed=*/21);
-+    LoadGeneratedDataIntoSegment(dataset, seg_impl);
-+    ASSERT_EQ(segment->get_row_count(), N);
++	t.Run("omitted band keeps the index default", func(t *testing.T) {
++		params := map[string]string{common.IndexTypeKey: "MINHASH_LSH", common.MetricTypeKey: metric.MHJACCARD}
++		assert.NoError(t, ValidateFieldIndexParams(field, params))
++		assert.NotContains(t, params, "mh_lsh_band")
++	})
 +
-+    milvus::OpContext op_ctx;
-+    auto pw = seg_impl->PinGrowingIndex(&op_ctx, text_fid);
-+    ASSERT_TRUE(static_cast<bool>(pw));
-+    EXP
++	t.Run("nested JSON band is not rounded to an integer", func(t *testing.T) {
++		params, err := ExpandIndexParams([]*commonpb.KeyValuePair{
++			{Key: common.IndexTypeKey, Value: "MINHASH_LSH"},
++			{Key: common.MetricTypeKey, Value: metric.MHJACCARD},
++			{Key: common.ParamsKey, Value: `{"mh_lsh_band":1.0000000000000001}`},
++		})
++		assert.NoError(t, err)
++		assert.ErrorContains(t, ValidateFieldIndexParams(field, params), "mh_lsh_band must be a positive integer")
++	})
++
++	t.Run("raw binary signatures may use narrower hashes", func(t *testing.T) {
++		raw := &schemapb.FieldSchema{DataType: schemapb.DataType_BinaryVector, TypeParams: field.TypeParams}
++		params := map[string]string{
++			common.IndexTypeKey: "MINHASH_LSH", common.MetricTypeKey: metric.MHJACCARD,
++			"mh_lsh_band": "32", "mh_element_bit_width": "8",
++		}
++		assert.NoError(t, ValidateFieldIndexParams(raw, params))
++	})
++}
++
+ func TestValidateFieldIndexParams(t *testing.T) {
+ 	paramtable.Init()
+ 
+```
+
+**File**: `tests/python_client/milvus_client/test_milvus_client_minhash.py` (modified, +12/-10)
+```diff
+@@ -486,7 +486,7 @@ def test_minhash_token_level_variations(self, token_level):
+         assert len(results[0]) <= 5
+ 
+     @pytest.mark.tags(CaseLabel.L1)
+-    @pytest.mark.parametrize("mh_lsh_band", [4, 8, 16, 32])
++    @pytest.mark.parametrize("mh_lsh_band", [1, 4, 8, default_num_hashes])
+     def test_minhash_index_band_variations(self, mh_lsh_band):
+         """
+         target: test MinHashLSH index with different band values
+@@ -5502,7 +5502,6 @@ def test_minhash_nonexistent_output_field(self):
+ 
+     @pytest.mark.tags(CaseLabel.L1)
+     @pytest.mark.parametrize("band_value", [0, -1])
+-    @pytest.mark.xfail(reason="Bug #47748: server does not validate mh_lsh_band values (0, -1, >num_hashes)")
+     def test_minhash_invalid_lsh_band(self, band_value):
+         """
+         target: test MINHASH_LSH index with invalid mh_lsh_band values
+@@ -5527,21 +5526,23 @@ def test_minhash_invalid_lsh_band(self, band_value):
+             )
+         )
+ 
++        self.create_collection(client, collection_name, schema=schema)
++
+         index_params = self.prepare_index_params(client)[0]
+         index_params.add_index(
+             field_name=default_minhash_field_name,
+             index_type="MINHASH_LSH",
+             metric_type="MHJACCARD",
+             params={"mh_lsh_band": band_value},
+         )
+-        self.create_collection(
++        err, _ = self.create_index(
+             client,
+             collection_name,
+-            schema=schema,
+             index_params=index_params,
+             check_task=CheckTasks.err_res,
+-            check_items={ct.err_code: 65535},
++            check_items={ct.err_code: 1100, ct.err_msg: "mh_lsh_band must be a positive integer"},
+         )
++        assert err.code == 1100
+ 
+     @pytest.mark.tags(CaseLabel.L2)
+     def test_minhash_search_wrong_metric_type(self):
+@@ -5597,12 +5598,11 @@ def test_minhash_search_wrong_metric_type(self):
+         )
+ 
+     @pytest.mark.tags(CaseLabel.L2)
+-    @pytest.mark.xfail(reason="Bug #47748: server does not validate mh_lsh_band values (0, -1, >num_hashes)")
+     def test_minhash_lsh_band_exceeds_num_hashes(self):
+         """
+         target: test mh_lsh_band value exceeding num_hashes
+         method: create index with mh_lsh_band > num_hashes
+-        expected: error raised - band must divide evenly or be valid
++        expected: index creation rejects more bands than hashes
+         """
+         client = self._client()
+         collection_name = cf.gen_collection_name_by_testcase_name()
+@@ -5622,21 +5622,23 @@ def test_minhash_lsh_band_exceeds_num_hashes(self):
+             )
+         )
+ 
++        self.create_collection(client, collection_name, schema=schema)
++
+         index_params = self.prepare_index_params(client)[0]
+         index_params.add_index(
+             field_name=default_minhash_field_name,
+             index_type="MINHASH_LSH",
+             metric_type="MHJACCARD",
+             params={"mh_lsh_band": default_num_hashes + 10},  # Exceeds num_hashes
+         )
+-        self.create_collection(
++        err, _ = self.create_index(
+             client,
+             collection_name,
+-            schema=schema,
+             index_params=index_params,
+             check_task=CheckTasks.err_res,
+-            check_items={ct.err_code: 65535},
++            check_items={ct.err_code: 1100, ct.err_msg: "must not exceed num_hashes"},
+         )
++        assert err.code == 1100
+ 
+ 
+ class TestMilvusClientMinHashEdgeCases(TestMilvusClientV2Base):
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #57126** (2026-12-19): fix: isolate vector deserialization from local file I/O and size workers by CPU (@sparknack)
-- **PR #57120** (closed): fix: list clients again when they resume after the info TTL (@AyusK4)
-- **PR #57111** (closed): fix: read zilliz model client config case-insensitively and make its timeouts configurable (@xiaofan-luan)
-- **PR #57107** (2026-12-18): fix: zilliz model client connect timeout, TLS config keys and configurable timeouts (@xiaofan-luan)
-- **PR #57104** (2026-12-18): enhance: [cp3.0] replace shared CGO Future cancellation monitoring with context callbacks (@sijie-ni-0214)
-- **PR #57101** (2026-12-18): enhance: use merr.Combine in import v3 failedHandler and gate CMEK import test stages (@xaxys)
+- **PR #57846** (closed): fix: export snapshots whose segments share a text index build ID (@xiaofan-luan)
+- **PR #57822** (2026-12-30): enhance: Enable configurable ZSTD compression by default for the Pulsar WAL (@tinswzy)
+- **PR #57809** (2026-12-30): build(deps): [hotfix-2.6.28] bump milvus-storage to e8466134 for EKS Pod Identity (@jiaqizho)
+- **PR #57808** (2026-12-30): build(deps): [2.6] bump milvus-storage to e8466134 for EKS Pod Identity (@jiaqizho)
+- **PR #57807** (2026-12-30): feat: support grep output shaping options -o and -M (@junjiejiangjjj)
+- **PR #57805** (2026-12-30): fix: use request timestamp for entity-level TTL physical time (@bigsheeper)
 
 ---
 
@@ -2770,62 +2216,55 @@ absent
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. propagate op_ctx cancellation in growing segment load
+## X. run vector engine loads on the waiting caller
 
 **RULE**:
-When implementing operations in `internal/core/src/segcore/MemoryPlannerFooterReuseTest.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/core/src/index/LegacyIndexLoadTest.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `abd4c4d2`: propagate op_ctx cancellation in growing segment load. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d7f3e1dc`: run vector engine loads on the waiting caller. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/core/src/segcore/MemoryPlannerFooterReuseTest.cpp`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/core/src/index/LegacyIndexLoadTest.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-#include <functional>
-#include <unordered_set>
-#include <folly/CancellationToken.h>
-#include "common/OpContext.h"
-    std::function<void()> on_data_read;
-            if (counts_->on_data_read) {
-                counts_->on_data_read();
-            }
-        : CountedFileSystem(std::move(data),
-                            std::vector<std::string>{std::move(key)}) {
-    }
-    CountedFileSystem(std::shared_ptr<arrow::Buffer> data,
-                      std::vector<std::string> keys)
-          keys_(keys.begin(), keys.end()) {
-        if (counts->fail_opens || keys_.find(path) == keys_.end()) {
-    std::unordered_set<std::string> keys_;
-TEST_F(MemoryPlannerFooterReuseTest, LoadWithStrategyPreCancelled) {
-    folly::CancellationSource cancel_source;
-    cancel_source.requestCancellation();
-    milvus::OpContext op_ctx(cancel_source.getToken());
-
-    const int opens_before = fs_->counts->opens.load();
-    const int data_reads_before = fs_->counts->data_reads.load();
-    auto channel = std::make_shared<ArrowReaderChannel>(2);
-
-    try {
-        LoadWithStrategy({kKey},
-                         channel,
-                         1024,
-                         std::make_unique<ParallelDegree
+#include "futures/Executor.h"
+#include "storage/PrefetchThreadPool.h"
+#include "storage/ThreadPools.h"
+TEST(VectorLoadExecutionTest, WarmupAndLazyPinReuseWaitingCaller) {
+    auto check = [&](bool warmup) {
+            EXPECT_NE(std::this_thread::get_id(), caller);
+            cachinglayer::SemiInlineGet(slot->PinCells(nullptr, {0}));
+        EXPECT_EQ(worker, caller);
+    };
+    auto* middle = &ThreadPools::GetExecutor(MIDDLE);
+    folly::via(middle, [&] { check(true); }).get();
+    folly::via(futures::getSearchCPUExecutor(), [&] { check(false); }).get();
+    folly::via(middle, [&] { check(false); }).get();
+    folly::via(GetPrefetchThreadPool().get(), [&] { check(false); }).get();
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-          key_(std::move(key)) {
-        if (counts->fail_opens || path != key_) {
-    std::string key_;
+#include "folly/system/ThreadName.h"
+TEST(VectorLoadExecutionTest, SyncWarmupReusesCallerAndLazyPinUsesMiddle) {
+    for (bool warmup : {true, false}) {
+        std::string name;
+                name = folly::getCurrentThreadName().value_or("");
+            slot->PinAllCells(nullptr).get();
+        if (warmup) {
+            EXPECT_EQ(worker, caller);
+        } else {
+            EXPECT_TRUE(name.starts_with("MIDD_SEGC_POOL")) << name;
+        }
+    }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `abd4c4d2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d7f3e1dc` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

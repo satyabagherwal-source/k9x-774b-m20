@@ -23016,3 +23016,5 @@ Every entry in this ledger must capture:
 | `learn-github-beclab-olares` | `https://github.com/beclab/Olares` | `1fed8272` | Multi-dimensional audit evidence | 2026-12-31T00:45:56.855Z |
 | `learn-huggingface-microsoft-mage-vl-cowork` | `https://huggingface.co/microsoft/Mage-VL-Cowork` | `hf-microso` | Multi-dimensional audit evidence | 2026-12-31T01:02:25.099Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `1b431490` | Multi-dimensional audit evidence | 2026-12-31T01:02:41.832Z |
+| `learn-huggingface-qwen-qwen3-embedding-0-6b` | `https://huggingface.co/Qwen/Qwen3-Embedding-0.6B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-31T01:19:22.025Z |
+| `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `2e1c7b7b` | Multi-dimensional audit evidence | 2026-12-31T01:19:37.379Z |

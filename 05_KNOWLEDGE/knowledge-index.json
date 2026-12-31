@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-31T01:02:52.174Z",
+  "last_updated": "2026-12-31T01:19:49.941Z",
   "total_verified_learnings": 9454,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43124,
+  "total_items": 43126,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "da64ef23c36ed2e63a001a5c4f22d1711afa2b1363af09019a021aa7d9abcd43",
+      "content_hash": "3bc5313eb9aa07631c9f04025c280712a984b9519bdf132f6790ecc050ca59c0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-30T23:18:43.597Z"
+      "persisted_at": "2026-12-31T01:19:49.558Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "4a92987f8f3eda61f26844c71d37a77668df20f1d888c6814dc0ce0f60f4c8f5",
+      "content_hash": "87c15e8ba52924fb9daf45e78021a6f502e7deb5332085adb438c4343fef5c36",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T23:18:44.024Z"
+      "persisted_at": "2026-12-31T01:19:49.941Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -114182,10 +114182,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-milvus-io-milvus-technical-construction-intelligence-milvus-io-milvus-core-invar.md",
       "title": "Technical Construction Intelligence: milvus-io/milvus Core Invariants",
       "repository": "milvus-io/milvus",
-      "source_version": "a6520fa2",
-      "content_hash": "10663b8b08421081f67208f30079981f0d70210aae53474f7985fa1b5198d2fc",
+      "source_version": "2e1c7b7b",
+      "content_hash": "94daee7c53d6e22d0d31ab8394d2ae129ea45d6b328c7aff6862401eb9762cf5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T00:42:20.050Z"
+      "persisted_at": "2026-12-31T01:19:38.477Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-milvus-io-milvus": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-milvus-io-milvus",
@@ -114194,10 +114194,10 @@
       "relative_path": "08_VERIFICATION/milvus-io-milvus-verification-protocol-empirical-defect-shield-for-milvus-io-mil.md",
       "title": "Verification Protocol: Empirical Defect Shield for milvus-io/milvus",
       "repository": "milvus-io/milvus",
-      "source_version": "9b82122c",
-      "content_hash": "f6604065c99bf694f1f7da062a341a09bab4d1ce16b8596c606fee1151a7af00",
+      "source_version": "2e1c7b7b",
+      "content_hash": "6523ad6c04f272585be0e3c74827e6671b1ac39358c030500bab38fc76a79d17",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T13:39:42.729Z"
+      "persisted_at": "2026-12-31T01:19:39.317Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-efficient-large-model-open-h3-regenerate-2k-l": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-efficient-large-model-open-h3-regenerate-2k-l",
@@ -114219,9 +114219,9 @@
       "title": "Technical Construction Intelligence: milvus-io-milvus-learnings Core Invariants",
       "repository": "milvus-io-milvus-learnings",
       "source_version": "HEAD",
-      "content_hash": "8cd434461bfe24b2eff55c5ff4eec5304b8e65796c74d40c4487d8b79fa6ab8b",
+      "content_hash": "bd669c3bbfbfb3312b0c409994e46a26d5ac071e1bdda5849810be30437c0fa9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T01:06:54.511Z"
+      "persisted_at": "2026-12-31T01:19:45.502Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-milvus-io-milvus-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-milvus-io-milvus-learnings",
@@ -114231,9 +114231,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for milvus-io-milvus-learnings",
       "repository": "milvus-io-milvus-learnings",
       "source_version": "HEAD",
-      "content_hash": "374ceea0cd652dc85b0b5397a05beabe27bc0d63ca6ca3c11b5239d1354662cd",
+      "content_hash": "dd70f87237a5456ef61cbea0d4b2aee2f05f59311b2467ec816e9dcfc6ece197",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T13:39:54.976Z"
+      "persisted_at": "2026-12-31T01:19:46.362Z"
     },
     "domain_intelligence-research-knowledge-intelligence-akatz-ai-minimax-h3-character-swap-lora-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-akatz-ai-minimax-h3-character-swap-lora-core-inv",
@@ -260985,8 +260985,8 @@
       "slug": "milvus-io-milvus",
       "platform": "github",
       "source_url": "https://github.com/milvus-io/milvus",
-      "source_version": "9b82122c",
-      "content_hash": "c48ae346c49fee6e7e153aa473e1ef0d50d9a672f092e582f70485b5b1ec1188",
+      "source_version": "2e1c7b7b",
+      "content_hash": "1636b4983c1e56462b4e4ab81e74bebdf546f6ccba94f03a521db12bcd3a9c7a",
       "dossier_path": "07_PROJECT_LEARNING/milvus-io-milvus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/milvus-io-milvus-learnings.md",
       "promoted_rules": [
@@ -261199,6 +261199,11 @@
           "number": 16436,
           "title": "preserve local file I/O worker priority when growing the pool",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16713,
+          "title": "run vector engine loads on the waiting caller",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -261206,7 +261211,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T13:39:40.662Z",
+      "verified_at": "2026-12-31T01:19:36.757Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -277552,9 +277557,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "995e2619462145380b86700ee54340b8a8af73431643506cabf0cdec97e9e686",
+      "content_hash": "80b4c7b136efb30f35b3f454e87c8bb2802a453572d122b1de012a2e0d469a30",
       "domain_letter": "D",
-      "persisted_at": "2026-12-30T23:18:43.147Z"
+      "persisted_at": "2026-12-31T01:19:49.117Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -297434,7 +297439,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Qwen/Qwen3-Embedding-0.6B",
       "source_version": "hf-qwen-qwen3-embedding-0.6b",
-      "content_hash": "d62dc1e66f42447f851bf3990af996646aaa573a6a9dc8d3163b943b1fa1d3ba",
+      "content_hash": "2a84668e7700891de8192695f92911ac727991f95745da10b4b5383fd89fba5e",
       "dossier_path": "07_PROJECT_LEARNING/hf-qwen-qwen3-embedding-0.6b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-qwen-qwen3-embedding-0.6b-learnings.md",
       "promoted_rules": [],
@@ -297443,7 +297448,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T21:12:08.738Z",
+      "verified_at": "2026-12-31T01:19:21.412Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -297460,9 +297465,9 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-Embedding-0.6B Core Invariants",
       "repository": "Qwen/Qwen3-Embedding-0.6B",
       "source_version": "hf-qwen-qwen3-embedding-0.6b",
-      "content_hash": "3f4710bed795d586f62043472a85f007717787b8c2c7075c7e3d69caa74fd6b4",
+      "content_hash": "e1b7931034b26be49194d5720ac25b3e045d6a1e44d1b066c3ed8fe6e4d2bcce",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T21:12:09.776Z"
+      "persisted_at": "2026-12-31T01:19:22.604Z"
     },
     "learn-github-laurent22-joplin": {
       "learning_id": "learn-github-laurent22-joplin",
@@ -297796,9 +297801,9 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-embedding-0.6b-learnings Core Invariants",
       "repository": "hf-qwen-qwen3-embedding-0.6b-learnings",
       "source_version": "HEAD",
-      "content_hash": "9913d8161616ffd4d238565c5c748e07b674b14758dd9a0205b8abd9726d96e9",
+      "content_hash": "b561e4f2e8146069edb154fb741cd581d52abcd0268b9127c78e6e9cb0eb643a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T21:12:30.112Z"
+      "persisted_at": "2026-12-31T01:19:43.328Z"
     },
     "candidate_directive-doc-update-security-threat-model": {
       "item_id": "candidate_directive-doc-update-security-threat-model",
@@ -552666,10 +552671,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/milvus-io-milvus-agent-contract-milvus-io-milvus-autonomous-specialist-persona.md",
       "title": "Agent Contract: milvus-io/milvus Autonomous Specialist Persona",
       "repository": "milvus-io/milvus",
-      "source_version": "6f8ad495",
-      "content_hash": "90dc798743f1dade1c6967bfcecda7c34153184dd1d352c6426221fec491a3e0",
+      "source_version": "2e1c7b7b",
+      "content_hash": "b89898dc0ea15a4b5714b3dd2e6622eda23df65102e97909b221fcf513862481",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T18:24:41.453Z"
+      "persisted_at": "2026-12-31T01:19:38.931Z"
     },
     "candidate_directive-windows-close-sqlite-store-before-temp-cleanup-and-de-flake-windows-parallel-e": {
       "item_id": "candidate_directive-windows-close-sqlite-store-before-temp-cleanup-and-de-flake-windows-parallel-e",
@@ -552739,9 +552744,9 @@
       "title": "Agent Contract: milvus-io-milvus-learnings Autonomous Specialist Persona",
       "repository": "milvus-io-milvus-learnings",
       "source_version": "HEAD",
-      "content_hash": "2e9323a0a531ca7924276de568841b8d6454f55d36c8a2c3512f341627010aeb",
+      "content_hash": "4aadd77fec7a264d62f4e8331467c6e8d648d27179fc4fc4eae7991ff7ac4e32",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T18:24:53.709Z"
+      "persisted_at": "2026-12-31T01:19:45.951Z"
     },
     "rule-15164": {
       "learning_id": "rule-15164",
@@ -601633,13 +601638,13 @@
       "item_id": "candidate_directive-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-AR4P-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-MHKX-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
       "title": "graph): clear rebuild stale names and skip unchanged resolution sweeps",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "f5bf1d5b7f85508aeb6484d6714c55aa8e60842df61542f63104d2b8bba61145",
+      "content_hash": "eb154b4e0be2e9d0a17338723401bd8e3bd686ac56b4541c423c6b9270ab976c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-30T23:18:42.650Z"
+      "persisted_at": "2026-12-31T01:19:48.611Z"
     },
     "rule-16498": {
       "learning_id": "rule-16498",
@@ -608667,6 +608672,32 @@
       "content_hash": "21d4c8414bb7a5cd2e138656151ced767c11713f7bde64924e2e77032a39122a",
       "domain_letter": "F",
       "persisted_at": "2026-12-31T01:02:48.894Z"
+    },
+    "rule-16713": {
+      "learning_id": "rule-16713",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16713,
+      "title": "run vector engine loads on the waiting caller",
+      "source_url": "https://github.com/milvus-io/milvus",
+      "source_version": "2e1c7b7b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T01:19:36.757Z"
+    },
+    "candidate_directive-run-vector-engine-loads-on-the-waiting-caller": {
+      "item_id": "candidate_directive-run-vector-engine-loads-on-the-waiting-caller",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-MERS-run-vector-engine-loads-on-the-waiting-caller.md",
+      "title": "run vector engine loads on the waiting caller",
+      "repository": "milvus-io-milvus-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9d5e6f45c0b3b13d41cc136c621896310baf6262f64a4ebf6a9c9869dc991d0a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T01:19:44.969Z"
     }
   },
   "ai-builder-brain": {

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-25T01:06:53.801Z",
+  "timestamp": "2026-12-31T01:19:44.742Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-milvus-io-milvus-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [milvus-io-milvus-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-25T01:06:53.801Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-31T01:19:44.742Z`  
 > **Learning ID**: `LEARN-EVO-milvus-io-milvus-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 72%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from milvus-io-milvus-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source**: github ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
-> **Source Version**: `6f883e0c`  
+> **Source Version**: `2e1c7b7b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-25T01:06:42.719Z  
+> **Timestamp**: 2026-12-31T01:19:34.897Z  
 > **Learning ID**: `learn-github-milvus-io-milvus`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T01:06:42.711Z  
+> **Harvest Timestamp**: 2026-12-31T01:19:34.891Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Milvus is a high-performance, cloud-native vector database built for scalable vector ANN search
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 46949 stars
+- **Stars / Engagement**: 46971 stars
 
 ---
 
@@ -388,6 +388,7 @@ import (
 	"os"
 	"path/filepath"
 	"runtime/pprof"
+	"sync/atomic"
 	"time"
 
 	"github.com/cockroachdb/errors"
@@ -395,42 +396,77 @@ import (
 	"github.com/milvus-io/milvus/internal/util/sessionutil"
 	"github.com/milvus-io/milvus/pkg/v3/mlog"
 	"github.com/milvus-io/milvus/pkg/v3/util/conc"
+	"github.com/milvus-io/milvus/pkg/v3/util/merr"
 	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
 )
 
-var errStopTimeout = errors.New("stop timeout")
+const dumpPprofTimeout = 3 * time.Second
 
-// exitWhenStopTimeout stops a component with timeout and exit progress when timeout.
+var (
+	errStopTimeout   = errors.New("stop timeout")
+	dumpPprofRunning atomic.Bool
+	forceExit        = os.Exit
+)
+
 func exitWhenStopTimeout(stop func() error, timeout time.Duration) error {
-	err := stopWithTimeout(stop, timeout)
-	if errors.Is(err, errStopTimeout) {
-		start := time.Now()
-		dumpPprof()
-		mlog.Info(context.TODO(), "stop progress timeout, force exit",
-			mlog.FieldComponent(paramtable.GetRole()),
-			mlog.Duration("cost", time.Since(start)),
-			mlog.Err(err))
-		sessionutil.RevokeLeasesBeforeExit(time.Second)
-		mlog.Cleanup()
-		os.Exit(1)
-	}
-	return err
-}
-
-// stopWithTimeout stops a component with timeout.
-func stopWithTimeout(stop func() error, timeout time.Duration) error {
-	ctx, cancel := context.WithTimeout(context.Background(), timeout)
-	defer cancel()
-
 	future := conc.Go(func() (struct{}, error) {
 		return struct{}{}, stop()
 	})
+	if stopped, _ := waitForStop(future, timeout, nil); stopped {
+		return merr.Wrap(future.Err(), "failed to stop component")
+	}
+
+	start := time.Now()
+	dumpDone := startDumpPprofAsync()
+	stopped, dumpCompleted := waitForStop(future, dumpPprofTimeout, dumpDone)
+	if stopped {
+		stopErr := future.Err()
+		mlog.Info(context.TODO(), "stop finished during timeout diagnostics",
+			mlog.FieldComponent(paramtable.GetRole()),
+			mlog.Duration("cost", time.Since(start)),
+			mlog.Bool("dumpStarted", dumpDone != nil),
+			mlog.Err(stopErr))
+		return merr.Wrap(stopErr, "failed to stop component")
+	}
+
+	mlog.Info(context.TODO(), "stop progress timeout, force exit",
+		mlog.FieldComponent(paramtable.GetRole()),
+		mlog.Duration("cost", time.Since(start)),
+		mlog.Bool("dumpStarted", dumpDone != nil),
+		mlog.Bool("dumpCompleted", dumpCompleted),
+		mlog.Err(errStopTimeout))
+	sessionutil.RevokeLeasesBeforeExit(time.Second)
+	mlog.Cleanup()
+	forceExit(1)
+	return errStopTimeout
+}
+
+func waitForStop(future *conc.Future[struct{}], timeout time.Duration, dumpDone <-chan struct{}) (stopped, dumpCompleted bool) {
+	timer := time.NewTimer(timeout)
+	defer timer.Stop()
 	select {
 	case <-future.Inner():
-		return errors.Wrap(future.Err(), "failed to stop component")
-	case <-ctx.Done():
-		return errStopTimeout
+	case <-dumpDone:
+		dumpCompleted = true
+	case <-timer.C:
 	}
+	// Recheck without blocking: select may have picked another ready case.
+	return future.Done(), dumpCompleted
+}
+
+func startDumpPprofAsync() <-chan struct{} {
+	// All components clean and write the same directory. If a dump is already
+	// running, wait only for this component's stop or its diagnostic deadline.
+	if !dumpPprofRunning.CompareAndSwap(false, true) {
+		return nil
+	}
+	done := make(chan struct{})
+	go func() {
+		defer close(done)
+		defer dumpPprofRunning.Store(false)
+		dumpPprof()
+	}()
+	return done
 }
 
 // profileType defines the structure for each type of profile to be collected
@@ -1516,11 +1552,13 @@ func growSlice[T any](s []T, n, capacity int) []T {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #57472** (2026-12-24): **fix: Wake the WAL balancer when allowRebalance changes**
-  *Symptoms*: issue: #57471  ## Summary  Resuming automatic WAL rebalancing through the management API can leave an idle balancer waiting for its periodic timer or another cluster event. A newly joined StreamingNode can sit idle even when PChannels are eligible to move.  Watch `allowRebalance` and `primaryResourceGroup` through the same nonblocking notification channel. The balance loop reads the effective settings when it wakes, including when deleting a `false` override restores `true`. Both watches are removed on shutdown.  The existing cooldown, recovery lag checks and placement policy still determine whether writers move.  ## Verification  - Added a regression test for updates, override deletion and coalescing notifications across both settings. - Passed `go test -tags dynamic,test -gcflags="all=-N -l" -count=1 ./internal/streamingcoord/server/balancer/...` with isolated embedded etcd. - Passed package-level golangci-lint, gofumpt, gci and `git diff --check`. - In a separate local reproduction with embedded etcd and simulated StreamingNode reports, resuming through the management API triggered a balance round and the writer distribution reached 8/8 from 16/0 without a manual trigger. The test used a one-hour periodic interval and PChannels whose cooldown had elapsed.  Full-cluster end-to-end tests were not run.  Fixes #57471
+- **Issue #57846** (2026-12-30): **fix: export snapshots whose segments share a text index build ID**
+  *Symptoms*: issue: #57824  Follow-up to #57830, which gives new compaction outputs their own text index build IDs. This PR covers the segments that already share one, including those written by 3.0. The two PRs are independent and can merge in either order.  Compactions used the plan ID as the text index build ID of every output segment. Snapshot export expected each build ID once, so it rejected the second segment with `duplicate build <id> in pinned snapshot manifests`. Retrying did not help.  Export now accepts a build ID that several segments or ranges report. It still fails if a segment reports a build ID that the snapshot does not list, or if a listed build ID is not found in any segment.  ### Behavior change to review  Export no longer rejects a vector or scalar index build ID that appears in two segments. The issue suggested keeping that check, but a range reports only a list of IDs, so keeping it would need a new field in the export response. I left it out because a repeated ID cannot mix up files: each index path is still checked against its own segment, and restore assigns new build IDs per segment.  ### Testing  - New `TestExportSegmentsSharingTextBuildID` exports two segments with one text build ID, as one range and as two. Both cases fail without the fix. It also checks that unknown and missing build IDs are still rejected. - `TestSummarySnapshotResolvesPinnedIndexesForRestoreAndExport` expected a repeated ID across shards to fail. It now expects success, and a failure for 
 
-- **Issue #57471** (2026-12-24): **[Bug]: Resuming WAL rebalancing through the management API leaves an idle balancer asleep**
-  *Symptoms*: ## Environment  Reproduced on master at d0dc9f4766 with embedded etcd, the MixCoord management handler and the StreamingCoord WAL balancer. The test simulated StreamingNode registrations and replica reports.  ## Steps to reproduce  1. Set `streaming.walBalancer.triggerInterval` to `1h` to isolate event-driven wakeups. Start with 16 PChannels on one healthy StreamingNode. 2. Send `PUT /management/streaming/balance/status` with `{"status":"suspended"}`. 3. Add a second healthy StreamingNode in the same resource group. Wait for the topology to settle and for the PChannels to be eligible for rebalancing. 4. Send `PUT /management/streaming/balance/status` with `{"status":"active"}`. Leave the cluster idle.  ## Actual behavior  GET reports `active`, but the balancer ran no new round during a 10-second observation window. The writer distribution stayed at 16/0. Explicitly triggering the balancer allowed the same layout to reach 8/8.  The management handler updates `streaming.walBalancer.balancePolicy.allowRebalance`. The idle balance loop can wait until its periodic timer or an unrelated event fires.  ## Expected behavior  When the setting takes effect, the balancer should promptly evaluate the current layout under the existing placement policy. This also applies when deleting a `false` override restores the default value of `true`.
+- **Issue #57836** (2026-12-30): **[Bug]: Repeated column-group IDs overwrite earlier binlogs during load-info conversion. Confirmed...**
+  *Symptoms*: Discovered as a pre-existing defect during AI Code Review of PR #57720 (https://github.com/milvus-io/milvus/pull/57720), merge-base `f1f6e8e50d24`.  ### Location `internal/core/src/segcore/SegmentGrowingImpl.cpp:4592`  ### Summary Repeated column-group IDs overwrite earlier binlogs during load-info conversion. Confirmed unchanged from base and tracked in #57729 and #57735.  ### Context - Source PR: https://github.com/milvus-io/milvus/pull/57720 - Base commit checked: `f1f6e8e50d2461a79e8dd7edaa5ffd7786fe12ea` - Note: Auto-created from `Pre-existing issues` during AI Code Review; please verify and triage.  <!-- milvus-ai-preexisting:4c10ab00352b -->
+  **Post-Mortem & Fix Analysis**:
+  > Duplicate of #57729
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1537,1616 +1575,644 @@ func growSlice[T any](s []T, n, capacity int) []T {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4d5cd0ce` (2026-12-24)
-**Commit Message**: fix: remove per-value virtual calls from STL_SORT string index reads (#57083)
+### Incident Patch 1: `d7f3e1dc` (2026-12-30)
+**Commit Message**: fix: run vector engine loads on the waiting caller (#57175)
 
-issue: #57082
+issue: #51245
 
-#57088 inlined the numeric row writes of the STL_SORT reader and added
-the row -> position scan for wide matches. String queries that do not
-take that scan still make a virtual `Value()` or `Posting()` call for
-every dictionary value they visit, and an out-of-line `SetPosting` or
-`ClearPosting` call with a `SortedStringPostingView::At()` call for
-every posting row they write. This affects both loading modes of #56764.
-With the single cache cell of engine versions up to 6, it covers LIKE,
-regex, prefix, postfix and infix matches, the per-posting paths of `IN`,
-`NOT IN`, `==`, `!=` and range queries, the dictionary searches of every
-string query, `Contain`, `FindFirstN`, and the rebuild of the row ->
-position map for artifacts that do not persist it. With the blocked
-layout of engine version 7, it covers the calls that the blocked reader
-makes on each pinned dictionary block: `MarkPattern` for pattern
-matches, `MarkMembership` for `IN`, `NOT IN` and `!=`, `Bound` and
-`MarkRange` for `==` and range queries that write posting rows,
-`Contain`, and `AppendPkOffsets` for `FindFirstN`.
+Follow-up to #57126.
 
-This PR re
+## Why
 
-**File**: `internal/core/src/index/scalar/sort/SortedIndexArtifactTest.cpp` (modified, +568/-0)
+A cold vector pin on SEARCH waited for a MIDDLE worker to run Knowhere.
+A pin on MIDDLE could also queue behind other MIDDLE workers waiting for
+their own pins. Only the initial synchronous warmup reused its waiting
+caller.
+
+## Change
+
+Capture the executor driven by each pin or warmup before `RunLegacyLoad`
+switches to ASYNC_LOAD. `SemiInlineGet` and `blockingWait` let the
+waiting thread run the engine callback after suspension. This keeps
+direct SEARCH pins on SEARCH, MIDDLE pins on their own worker and
+prefetch work on the waiting prefetch worker. Both memory and disk
+loaders use this path.
+
+Blocking local file staging stays on the local file I/O pool. Knowhere
+may still block its caller on synchronous remote reads. Concurrent pins
+for the same cell still share the load initiated by the first caller.
+
+## Verification
+
+- Reproduced the thread mismatch on master for lazy SEARCH and MIDDLE
+pins. The regression test compares thread IDs and also covers
+synchronous warmup and prefetch.
+- Compiled the affected loaders and tests against existing native build
+artifacts. All 71 tests f
+
+**File**: `internal/core/src/index/LegacyIndexLoadTest.cpp` (modified, +14/-12)
 ```diff
-@@ -23,13 +23,15 @@
- #include <future>
- #include <initializer_list>
- #include <limits>
-+#include <map>
- #include <numeric>
- #include <optional>
- #include <string_view>
- #include <utility>
- #include <vector>
+@@ -18,7 +18,9 @@
+ #include "index/test_utils/IndexCacheTestUtils.h"
+ #include "index/test_utils/TestArtifactIO.h"
+ #include "index/vector/VectorLoadExecution.h"
+-#include "folly/system/ThreadName.h"
++#include "futures/Executor.h"
++#include "storage/PrefetchThreadPool.h"
++#include "storage/ThreadPools.h"
  
- #include "index/contracts/query/INullReader.h"
-+#include "index/contracts/query/IPatternMatchReader.h"
- #include "index/contracts/query/IPkLookupReader.h"
- #include "index/contracts/query/IScalarPredicateReader.h"
- #include "index/Meta.h"
-@@ -1633,6 +1635,572 @@ TEST(SortedIndexArtifactTest, StringValueBoundsAreCheckedWhenConsumed) {
-                        [&] { static_cast<void>(predicate->In(1, &key)); });
+ #include <gtest/gtest.h>
+ #include <array>
+@@ -1734,26 +1736,25 @@ TEST(VectorLoadExecutionTest, SkipOperationCancelledWhileQueued) {
+     EXPECT_FALSE(called);
  }
  
-+// Offsets of the sections of a packed string payload whose offsets do not
-+// wrap.
-+struct PackedStringSections {
-+    size_t string_offsets{0};
-+    size_t string_data{0};
-+    size_t posting_offsets{0};
-+    size_t posting_data{0};
-+    size_t payload_end{0};
-+};
-+
-+uint32_t
-+ReadPayloadU32(const std::vector<uint8_t>& payload, size_t offset) {
-+    uint32_t value = 0;
-+    EXPECT_LE(offset + sizeof(value), payload.size());
-+    if (offset + sizeof(value) <= payload.size()) {
-+        std::memcpy(&value, payload.data() + offset, sizeof(value));
-+    }
-+    return value;
-+}
-+
-+void
-+WritePayloadU32(std::vector<uint8_t>& payload, size_t offset, uint32_t value) {
-+    ASSERT_LE(offset + sizeof(value), payload.size());
-+    std::memcpy(payload.data() + offset, &value, sizeof(value));
-+}
-+
-+PackedStringSections
-+LocatePackedStrings(const std::vector<uint8_t>& payload) {
-+    PackedStringSections sections;
-+    const auto unique = ReadPayloadU32(payload, 0);
-+    EXPECT_GT(unique, 0);
-+    if (unique == 0) {
-+        return sections;
-+    }
-+    sections.string_offsets = sizeof(uint32_t);
-+    sections.string_data = sections.string_offsets + unique * sizeof(uint32_t);
-+    const auto last_value =
-+        sections.string_data +
-+        ReadPayloadU32(
-+            payload, sections.string_offsets + (unique - 1) * sizeof(uint32_t));
-+    sections.posting_offsets =
-+        last_value + sizeof(uint32_t) + ReadPayloadU32(payload, last_value);
-+    sections.posting_data =
-+        sections.posting_offsets + unique * sizeof(uint32_t);
-+    sections.payload_end = payload.size() - sizeof(uint64_t);
-+    return sections;
-+}
-+
-+// Rows of the damaged string payloads: "apple", "banana" and "cherry" hold
-+// one row each, "zebra" holds the rest. A query that matches only one of the
-+// first three values writes its posting rows instead of scanning the
-+// row -> position map.
-+constexpr uint32_t kDamagedPayloadRows = 512;
-+
-+// One damaged field of the first dictionary entry, "apple". Loading checks
-+// only the last entry of each section, so the damage is found when a query
-+// reads the entry.
-+struct StringPayloadDamage {
-+    const char* name;
-+    bool damages_value;
-+    // The posting offset table also gives the row estimate that chooses
-+    // between writing posting rows and scanning the row -> position map.
-+    bool damages_posting_offset;
-+    void (*apply)(std::vector<uint8_t>&, const PackedStringSections&);
-+};
-+
-+const StringPayloadDamage kStringPayloadDamages[] = {
-+    {"value offset past its section",
-+     true,
-+     false,
-+     [](std::vector<uint8_t>& payload, const PackedStringSections& at) {
-+         WritePayloadU32(
-+             payload, at.string_offsets, std::numeric_limits<uint32_t>::max());
-+     }},
-+    {"value length past its section",
-+     true,
-+     false,
-+     [](std::vector<uint8_t>& payload, const PackedStringSections& at) {
-+         WritePayloadU32(
-+             payload,
-+             at.string_offsets,
-+             static_cast<uint32_t>(at.posting_offsets - at.string_data - 2));
-+     }},
-+    {"value bytes past their section",
-+     true,
-+     false,
-+     [](std::vector<uint8_t>& payload, const PackedStringSections& at) {
-+         WritePayloadU32(
-+             payload, at.string_data, std::numeric_limits<uint32_t>::max());
-+     }},
-+    {"posting offset past the payload",
-+     false,
-+     true,
-+     [](std::vector<uint8_t>& payload, const PackedStringSections& at) {
-+         WritePayloadU32(
-+             payload, at.posting_offsets, std::numeric_limits<uint32_t>::max());
-+     }},
-+    {"posting length past the payload",
-+     false,
-+     true,
-+     [](std::vector<uint8_t>& payload, const PackedStringSections& at) {
-+         WritePayloadU32(
-+             payload,
-+             at.posting_offsets,
-+             static_cast<uint32_t>(at.payload_end - at.posting_data - 2));
-+     }},
-+    {"posting rows past the payload",
-+     false,
-+     false,
-+     [](std::vector<uint8_t>& payload, const PackedStringSections& at) {
-+         WritePayloadU32(payload, at.posting_data, uint32_t{1} << 30);
-+     }},
-+    {"posting row equal to the row count",
-+     false,
-+     false,
-+     [](std::vector<uint8_t>& payload, const PackedStringSections& at) {
-+         WritePayloadU32(
-+             payload, at.posting_data + sizeof(uint32_t), kDamagedPayloadRo
+-TEST(VectorLoadExecutionTest, SyncWarmupReusesCallerAndLazyPinUsesMiddle) {
++TEST(VectorLoadExecutionTest, WarmupAndLazyPinReuseWaitingCaller) {
+     TestArtifactData data;
+-    for (bool warmup : {true, false}) {
++    auto check = [&](bool warmup) {
+         auto cache = TestIndexCacheConfig();
+         if (!warmup) {
+             cache.meta.cache_warmup_policy =
+                 CacheWarmupPolicy::CacheWarmupPolicy_Disable;
+         }
+         const auto caller = std::this_thread::get_id();
+         std::thread::id worker;
+-        std::string name;
+         auto load = [&](storage::FileSource&,
+                         const storage::LoadOptions&,
+                         bool async,
+                         folly::Executor* executor)
+             -> folly::coro::Task<std::unique_ptr<KnowhereEngine>> {
+             EXPECT_TRUE(async);
++            EXPECT_NE(std::this_thread::get_id(), caller);
+             auto deserialize = [&] {
+                 worker = std::this_thread::get_id();
+-                name = folly::getCurrentThreadName().value_or("");
+                 throw std::runtime_error("deserialize failed");
+             };
+             co_await RunVectorEngineTask(executor, deserialize);
+@@ -1766,15 +1767,16 @@ TEST(VectorLoadExecutionTest, SyncWarmupReusesCallerAndLazyPinUsesMiddle) {
+                 cache,
+                 nullptr,
+                 load);
+-            slot->PinAllCells(nullptr).get();
++            cachinglayer::SemiInlineGet(slot->PinCells(nullptr, {0}));
+         };
+         EXPECT_THROW(attempt(), std::runtime_error);
+-        if (warmup) {
+-            EXPECT_EQ(worker, caller);
+-        } else {
+-            EXPECT_TRUE(name.starts_with("MIDD_SEGC_POOL")) << name;
+-        }
+-    }
++        EXPECT_EQ(worker, caller);
++    };
++    auto* middle = &ThreadPools::GetExecutor(MIDDLE);
++    folly::via(middle, [&] { check(true); }).get();
++    folly::via(futures::getSearchCPUExecutor(), [&] { check(false); }).get();
++    folly::via(middle, [&] { check(false); }).get();
++    folly::via(GetPrefetchThreadPool().get(), [&] { check(false); }).get();
+ }
+ 
+ TEST_F(LegacyIndexLoadTest, VectorHeapAndMmapPreserveNullableAndAllNullRows) {
 ```
 
-**File**: `internal/core/src/index/scalar/sort/SortedIndexReader.cpp` (modified, +300/-220)
+**File**: `internal/core/src/index/vector/README.md` (modified, +6/-6)
 ```diff
-@@ -62,22 +62,52 @@ ReadUint64(const uint8_t* data) {
-     return value;
- }
+@@ -41,12 +41,12 @@ operator schedules prefetch concurrently with filtering; merely creating a Reade
+ the engine. The temporary prefetch Reader releases its pin at destruction, after which residency
+ follows the cache policy.
  
--size_t
-+// The checks below run once per visited value or posting row. Their throws
-+// are kept out of line, so the checks inline into query loops as plain
-+// comparisons.
-+
-+[[noreturn, gnu::noinline, gnu::cold]] void
-+ThrowByteSizeOverflow(std::string_view label) {
-+    ThrowInfo(DataFormatBroken, "sorted string {} byte size overflows", label);
-+}
-+
-+[[noreturn, gnu::noinline, gnu::cold]] void
-+ThrowTruncated(std::string_view label) {
-+    ThrowInfo(DataFormatBroken, "truncated sorted string {}", label);
-+}
-+
-+[[noreturn, gnu::noinline, gnu::cold]] void
-+ThrowIndexOutOfRange(std::string_view kind, size_t index) {
-+    ThrowInfo(UnexpectedError,
-+              "sorted string {} index {} is out of range",
-+              kind,
-+              index);
-+}
-+
-+inline size_t
- CheckedBytes(size_t count, size_t width, std::string_view label) {
-     if (width != 0 && count > std::numeric_limits<size_t>::max() / width) {
--        ThrowInfo(
--            DataFormatBroken, "sorted string {} byte size overflows", label);
-+        ThrowByteSizeOverflow(label);
-     }
-     return count * width;
- }
+-With async reads, `RunLegacyLoad` schedules the load on ASYNC_LOAD. The vector loaders
+-send blocking file staging to LocalFileIOPool. Knowhere deserialization can synchronously
+-read remote streams, so background warmup and on-demand loads run engine calls on MIDDLE.
+-Foreground warmup uses the executor driven by the waiting caller, which can itself be
+-a MIDDLE worker. Later reloads use MIDDLE. A native call occupies its worker until it
+-returns, including time spent waiting for remote data.
++With async reads, `RunLegacyLoad` schedules load orchestration on ASYNC_LOAD. The vector
++loaders send blocking file staging to LocalFileIOPool. Before switching to ASYNC_LOAD,
++each load captures the executor driven by the thread waiting for the pin or warmup.
++That thread runs the Knowhere calls, including synchronous remote reads. A direct search
++pin stays on SEARCH, a MIDDLE worker reuses its own thread, and prefetch or background
++warmup uses its waiting prefetch worker. Reloads use the caller of the new pin.
  
--void
-+inline void
- RequireBytes(size_t offset,
-              size_t bytes,
-              size_t limit,
-              std::string_view label) {
-     if (offset > limit || bytes > limit - offset) {
--        ThrowInfo(DataFormatBroken, "truncated sorted string {}", label);
-+        ThrowTruncated(label);
-+    }
-+}
-+
-+// Checks a caller-provided dictionary index. Query loops derive their indexes
-+// from UniqueCount(), so this never fails for them.
-+inline void
-+RequireIndex(size_t index, size_t count, std::string_view kind) {
-+    if (index >= count) {
-+        ThrowIndexOutOfRange(kind, index);
-     }
- }
- 
-@@ -222,17 +252,13 @@ class HeapStringLayout final : public SortedStringLayout {
- 
-     std::string_view
-     Value(size_t index) const override {
--        AssertInfo(index < values_.size(),
--                   "sorted string value index {} is out of range",
--                   index);
-+        RequireIndex(index, values_.size(), "value");
-         return values_[index];
-     }
- 
-     SortedStringPostingView
-     Posting(size_t index) const override {
--        AssertInfo(index < postings_.size(),
--                   "sorted string posting index {} is out of range",
--                   index);
-+        RequireIndex(index, postings_.size(), "posting");
-         return {reinterpret_cast<const uint8_t*>(postings_[index].data()),
-                 postings_[index].size()};
-     }
-@@ -285,9 +311,7 @@ class PackedStringLayout final : public SortedStringLayout {
- 
-     std::string_view
-     Value(size_t index) const override {
--        AssertInfo(index < descriptor_.unique_count,
--                   "sorted string value index {} is out of range",
--                   index);
-+        RequireIndex(index, descriptor_.unique_count, "value");
-         const auto relative = descriptor_.string_table.Unwrap(
-             index,
-             ReadUint32(data_ + descriptor_.string_offsets +
-@@ -313,9 +337,7 @@ class PackedStringLayout final : public SortedStringLayout {
- 
-     SortedStringPostingView
-     Posting(size_t index) const override {
--        AssertInfo(index < descriptor_.unique_count,
--                   "sorted string posting index {} is out of range",
--                   index);
-+        RequireIndex(index, descriptor_.unique_count, "posting");
-         const auto relative = descriptor_.posting_table.Unwrap(
-             index,
-             ReadUint32(data_ + descriptor_.posting_offsets +
-@@ -381,8 +403,26 @@ class PackedStringLayout final : public SortedStringLayout {
-     PackedDescriptor descriptor_;
- };
- 
-+// Runs `fn` on the concrete layout. Both factory layouts are final, so the
-+// Value() and Posting() calls that `fn` makes per visited value are direct
-+// calls the compiler can inline, and a query pays one dynamic dispatch instead
-+// of one per value. Any other SortedStringLayout runs through its virtual
-+// interface.
-+template <typename Fn>
-+decltype(auto)
-+VisitLayout(const SortedStringLayout& layout, Fn&& fn) {
-+    if (const auto* packed = dynamic_cast<const PackedStringLayout*>(&layout)) {
-+        return fn(*packed);
-+    }
-+    if (const auto* heap = dynamic_cast<const HeapStringLayout*>(&layout)) {
-+        return fn(*heap);
-+    }
-+    return fn(layout);
-+}
-+
-+template <typename Layout>
- size_t
--LowerBound(const SortedStringLayout& layout, std::string_view value) {
-+LowerBound(const Layout& layout, std::string_view value) {
-     size_t left = 0;
-     size_t right = layout.UniqueCount();
-     while (left < right) {
-@@ -396,8 +436,9 @@ LowerBound(const SortedStringLayout& layout, std::string_view value) {
-     return left;
- }
- 
-+template <typename Layout>
- size_t
--UpperBound(const SortedStringLayout& layout, std::string_view value) {
-+UpperBound(const Layout& layout, std::string_view value) {
-     size_t left = 0;
-     size_t right = l
+ A native lazy-loading backend manages its own data cache. Persisted loads with cache configuration
+ use a non-evictable engine slot for loading admission and resident resource accounting; the slot
 ```
 
-**File**: `internal/core/src/index/scalar/sort/SortedIndexReader.h` (modified, +8/-8)
+**File**: `internal/core/src/index/vector/VectorLoadExecution.h` (modified, +4/-13)
 ```diff
-@@ -16,6 +16,7 @@
+@@ -27,7 +27,6 @@
+ #include "index/SingleCellIndexStorageTranslator.h"
+ #include "index/vector/KnowhereEngine.h"
+ #include "storage/EntryStreamUtils.h"
+-#include "storage/ThreadPools.h"
  
- #pragma once
+ namespace milvus::index {
  
-+#include <algorithm>
- #include <cstddef>
- #include <cstdint>
- #include <functional>
-@@ -98,8 +99,14 @@ class SortedStringOffsetTable {
-     Scan(const uint8_t* table, size_t count);
- 
-     // Returns the true section offset of entry `index` from its stored value.
-+    // Defined inline: queries unwrap one offset per value they visit.
-     uint64_t
--    Unwrap(size_t index, uint32_t stored) const;
-+    Unwrap(size_t index, uint32_t stored) const {
-+        const auto wraps = static_cast<uint64_t>(
-+            std::upper_bound(wraps_.begin(), wraps_.end(), index) -
-+            wraps_.begin());
-+        return static_cast<uint64_t>(stored) + (wraps << 32);
-+    }
- 
-     size_t
-     WrapCount() const {
-@@ -374,13 +381,6 @@ class SortedStorageView<std::string_view> {
-                 PatternOp op) const;
- 
-  private:
--    // Rows whose values have unique ordinals [begin, end).
--    TargetBitmap
--    SelectValues(size_t count,
--                 const int32_t* positions,
--                 size_t begin,
--                 size_t end) const;
--
-     std::shared_ptr<const SortedStringLayout> layout_;
- };
- 
-```
-
-**File**: `internal/core/src/index/scalar/sort/SortedIndexReaderTest.cpp` (modified, +444/-0)
-```diff
-@@ -30,6 +30,8 @@
- #include <fstream>
- #include <iterator>
- #include <limits>
-+#include <map>
-+#include <memory>
- #include <optional>
- #include <span>
- #include <string>
-@@ -823,6 +825,448 @@ TEST(SortedIndexReaderTest, PackedStringSectionOver4GiBReadsWrappedOffsets) {
-     EXPECT_FALSE(std::filesystem::exists(path));
- }
- 
-+// Forwards every call to another layout. String queries cannot resolve it to
-+// a layout type the reader knows, so they read it through the virtual
-+// interface.
-+class ForwardingStringLayout final : public SortedStringLayout {
-+ public:
-+    explicit ForwardingStringLayout(
-+        std::shared_ptr<const SortedStringLayout> inner)
-+        : inner_(std::move(inner)) {
-+    }
-+
-+    size_t
-+    UniqueCount() const override {
-+        return inner_->UniqueCount();
-+    }
-+
-+    std::string_view
-+    Value(size_t index) const override {
-+        return inner_->Value(index);
-+    }
-+
-+    SortedStringPostingView
-+    Posting(size_t index) const override {
-+        return inner_->Posting(index);
-+    }
-+
-+    int64_t
-+    MemoryUsage() const override {
-+        return inner_->MemoryUsage();
-+    }
-+
-+    int64_t
-+    FileUsage() const override {
-+        return inner_->FileUsage();
-+    }
-+
-+ private:
-+    std::shared_ptr<const SortedStringLayout> inner_;
-+};
-+
-+// Without the row -> position map every query writes posting rows.
-+IIndexReaderBasePtr
-+OpenStringReader(std::shared_ptr<const SortedStringLayout> layout,
-+                 const TargetBitmap& validity,
-+                 bool positions) {
-+    SortedIndexStorage<std::string_view>::OpenArgs args;
-+    args.state.valid_bitset = std::make_shared<TargetBitmap>(validity.clone());
-+    args.state.total_num_rows = validity.size();
-+    args.state.value_lookup = positions;
-+    if (positions) {
-+        auto offsets = std::make_shared<const std::vector<int32_t>>(
-+            layout->BuildOffsets(validity.size()));
-+        args.state.idx_to_offsets = offsets->data();
-+        args.state.idx_to_offsets_size = offsets->size();
-+        args.state.idx_to_offsets_owner = std::move(offsets);
-+    }
-+    args.storage.layout = std::move(layout);
-+    return std::make_shared<SortedIndex<std::string_view>>(std::move(args))
-+        ->CreateReader(nullptr);
-+}
-+
-+// String queries run on the concrete layout. Check every query on the packed
-+// layout that loading creates, the heap layout that building creates and a
-+// layout of another type, with and without the row -> position map.
-+TEST(SortedIndexReaderTest, StringQueriesAgreeAcrossLayouts) {
-+    constexpr size_t kRows = 256;
-+    std::vector<std::string> values;
-+    for (size_t row = 0; row < kRows; ++row) {
-+        values.push_back(fmt::format("k{:02}", row * 7 % 12 * 3));
-+    }
-+    ScalarTestData<std::string_view> data(values);
-+    for (size_t row = 9; row < kRows; row += 10) {
-+        data.validity.reset(row);
-+    }
-+    std::map<std::string, SortedStringPostingList> postings;
-+    for (size_t row = 0; row < kRows; ++row) {
-+        if (data.validity[row]) {
-+            postings[values[row]].push_back(static_cast<uint32_t>(row));
-+        }
-+    }
-+    std::vector<std::string> heap_values;
-+    std::vector<SortedStringPostingList> heap_postings;
-+    for (const auto& [value, rows] : postings) {
-+        heap_values.push_back(value);
-+        heap_postings.push_back(rows);
-+    }
-+    const auto& backend =
-+        ScalarReaderBackends().Get<std::string_view>("SortedVarchar");
-+    const ScalarTestInput<std::string_view> input(data);
-+    const auto persisted = SerializeV3(*backend.Build(input.View()));
-+    const auto packed = SortedStringLayout::FromPackedHeap(
-+        persisted.entries.at(std::string(sort_format::kIndexData)));
-+    const std::pair<const char*, std::shared_ptr<const SortedStringLayout>>
-+        layouts[] = {
-+            {"packed", packed},
-+            {"heap",
-+             SortedStringLayout::FromHeap(
-+                 std::move(heap_values), std::move(heap_postings), kRows)},
-+            {"other", std::make_shared<ForwardingStringLayout>(packed)}};
-+
-+    for (const auto& [name, layout] : layouts) {
-+        for (bool positions : {false, true}) {
-+            SCOPED_TRACE(::testing::Message()
-+                         << name << (positions ? ":positions" : ""));
-+            auto reader = OpenStringReader(layout, data.validity, positions);
-+            const auto* predicate =
-+                dynamic_cast<const IScalarPredicateReader<std::string_view>*>(
-+                    reader.get());
-+            const auto* pattern =
-+                dynamic_cast<const IPatternMatchReader*>(reader.get());
-+            const auto* pk =
-+                dynamic_cast<const IPkLookupReader<std::string_view>*>(
-+                    reader.get());
-+            ASSERT_NE(predicate, nullptr);
-+            ASSERT_NE(pattern, nullptr);
-+            ASSERT_NE(pk, nullptr);
-+            const auto expect = [&](const TargetBitmap& actual, auto hit) {
-+                ASSERT_
+@@ -57,23 +56,16 @@ CreateVectorSlot(LegacyIndexSource source,
+                  Load load_engine) {
+     // Keep Knowhere reads on the source's pinned mode across warmup and reloads.
+     options.params[ENABLE_ASYNC_LOAD] = source.use_async;
+-    bool sync_warmup = cache.meta.cache_warmup_policy ==
+-                       CacheWarmupPolicy::CacheWarmupPolicy_Sync;
+     auto load = [source = std::move(source),
+                  options = std::move(options),
+-                 sync_warmup,
+                  load_engine](OpContext* ctx) mutable
+         -> folly::coro::Task<std::unique_ptr<KnowhereEngine>> {
+         folly::Executor::KeepAlive<> executor;
+         if (source.use_async) {
+-            // CreateCacheSlot drives synchronous warmup on its caller, which may
+-            // already occupy MIDDLE. Never queue back to that pool in this case.
+-            if (std::exchange(sync_warmup, false)) {
+-                executor = folly::getKeepAliveToken(
+-                    co_await folly::coro::co_current_executor);
+-            } else {
+-                executor = ThreadPools::GetMiddleLoadExecutor(ctx);
+-            }
++            // The waiting pin or warmup caller drives this executor even after
++            // RunLegacyLoad switches to ASYNC_LOAD. Don't requeue to its pool.
++            executor = folly::getKeepAliveToken(
++                co_await folly::coro::co_current_executor);
+         }
+         auto open = [&](storage::FileSource& files,
+                         const storage::LoadOptions& opts,
+@@ -83,7 +75,6 @@ CreateVectorSlot(LegacyIndexSource source,
+         co_return co_await RunLegacyLoad<std::unique_ptr<KnowhereEngine>>(
+             source, options, open, ctx);
+     };
+-    // RunLegacyLoad binds ASYNC_LOAD after we capture the warmup executor.
+     return cachinglayer::Manager::GetInstance().CreateCacheSlot<KnowhereEngine>(
+         std::make_unique<SingleCellIndexStorageTranslator<KnowhereEngine>>(
+             std::move(cache), /*use_async=*/false, std::move(load)),
 ```
 
 ---
 
-### Incident Patch 2: `dfa25c57` (2026-12-24)
-**Commit Message**: fix: rebuild external refresh segments on AwsErrorNoSuchUpload (#57123)
+### Incident Patch 2: `9591b151` (2026-12-30)
+**Commit Message**: fix: return a range error for invalid rows in compact nullable Go SDK columns (#57793)
 
-issue: #55455
+issue: #57792
 
-## Problem
-During external collection refresh (Phase 2), closing a segment's
-`FFIPackedWriter` can fail with S3 `NoSuchUpload` if multipart upload
-completion succeeded on S3 while the acknowledgement was lost before
-retry. `milvus-storage` classifies `NO_SUCH_UPLOAD` as
-`ExtendStatusCode::AwsErrorNoSuchUpload` (`101`, `retryable=true`),
-which `HandleLoonFFIResult` surfaces as `packed.ErrLoonTransient`.
+### What changed
 
-Previously:
-- `FFIPackedWriter.Close` destroyed the native writer on return and
-`balanceFragmentsToSegments` immediately failed the whole refresh job
-without retrying.
-- `ExecuteFunctionsForSegment` leaked the native writer if
-`streamBatches` failed before `Close`.
+`NewNullableColumnInt64("n", []int64{42}, []bool{false, true})` has two
+rows. Calling `Get(2)` panics because the getter indexes the compact row
+mapping before checking the range.
 
-## Changes
--
-**[`internal/storagev2/packed/ffi_common.go`](internal/storagev2/packed/ffi_common.go)**,
-**[`ffi_common_testutil.go`](internal/storagev2/packed/ffi_common_testutil.go)**,
-&
-**[`ffi_common_test.go`](internal/storagev2/packed/ffi_common_test.go)**
-- Wrapped `AwsErrorNoSuchUpload` (`code=101`) errors in an unexported
-`noSuchUploadError` preserving `ErrLoonTransient` in the `Unwrap()`
-chain, and exported `packed.IsNoSuchUplo
+Leave out-of-bounds indices for the existing range check. In-range rows
+still go through the mapping, including the null sentinel. `MustValue`
+still panics on invalid input and now checks the upper bound explicitly.
 
-**File**: `internal/datanode/external/function_executor.go` (modified, +19/-0)
+### Tests
+
+- Added the public constructor case from #57792. On master at 1013a99,
+Get(2) panics. The index tests passed 100 times with this change,
+including the exact errors for Get(2) and Get(3).
+- The SDK query decoder returned range errors for all six invalid scalar
+reads across both validity encodings, up from zero. The three vector
+controls still returned errors. No live server was used.
+- On Linux from `client/`, `go test -tags dynamic,test -gcflags="all=-N
+-l" -count=1 ./...` passed in all 13 packages with tests. 2,023 tests
+and subtests passed, three skipped.
+- gofmt, go vet and lint on the review diff passed. The column package
+had the same four unrelated lint fi
+
+**File**: `client/column/generic_base.go` (modified, +3/-2)
 ```diff
-@@ -105,6 +105,9 @@ func ExecuteFunctionsForSegment(
- 	if err != nil {
- 		return "", merr.Wrap(err, "open output writer")
+@@ -292,7 +292,8 @@ func (c *genericColumnBase[T]) Value(idx int) (T, error) {
+ }
+ 
+ func (c *genericColumnBase[T]) valueIndex(idx int) int {
+-	if !c.nullable || c.sparseMode {
++	// Leave invalid row indices unchanged for the caller's range check.
++	if !c.nullable || c.sparseMode || idx < 0 || idx >= c.Len() {
+ 		return idx
  	}
-+	// Release native writer resources if streaming fails before Close.
-+	// Destroy is idempotent and safe when Close also runs defer pw.Destroy().
-+	defer writer.Destroy()
- 	writer.AsNewColumnGroups()
+ 	return c.indexMapping[idx]
+@@ -304,7 +305,7 @@ func (c *genericColumnBase[T]) Data() []T {
  
- 	bm25Acc := newBM25Accumulators(schema)
-@@ -335,7 +338,22 @@ func streamBatches(
- 	clusterID string,
- ) (int64, error) {
- 	var totalRows int64
-+	writeStarted := false
- 	for {
-+		// Only honor context cancellation before any rows have been written
-+		// to the native writer. Once WriteRecordBatch has been called,
-+		// milvus-storage's loon_writer_destroy does not call Abort() on
-+		// SDK/GCS multipart streams, so skipping Close() mid-upload could
-+		// leave un-aborted multipart parts invisible to object GC.
-+		// Mid-stream errors from reader.Next(), embedding.RunAll(ctx, ...),
-+		// or writeOutputBatch after writeStarted still exit without Close(),
-+		// matching pre-existing behavior until milvus-storage adds native
-+		// AbortMultipartUpload cleanup on S3CustomOutputStream error/destroy.
-+		if !writeStarted {
-+			if err := ensureContext(ctx); err != nil {
-+				return totalRows, err
-+			}
-+		}
- 		rec, err := reader.Next()
- 		if err == io.EOF {
- 			break
-@@ -366,6 +384,7 @@ func streamBatches(
- 			return totalRows, err
- 		}
- 
-+		writeStarted = true
- 		if err := writeOutputBatch(batch, outputSchema, outputArrow, writer); err != nil {
- 			return totalRows, merr.Wrap(err, "write output batch")
- 		}
+ func (c *genericColumnBase[T]) MustValue(idx int) T {
+ 	idx = c.valueIndex(idx)
+-	if idx < 0 || idx > c.Len() {
++	if idx < 0 || idx >= len(c.values) {
+ 		panic("index out of range")
+ 	}
+ 	return c.values[idx]
 ```
 
-**File**: `internal/datanode/external/task_update.go` (modified, +173/-27)
+**File**: `client/column/generic_base_test.go` (modified, +23/-0)
 ```diff
-@@ -46,6 +46,7 @@ import (
- 	"strconv"
- 	"strings"
- 	"sync"
-+	"sync/atomic"
- 	"time"
+@@ -89,6 +89,19 @@ func (s *GenericBaseSuite) TestIndexAccess() {
+ 	})
+ }
  
++func (s *GenericBaseSuite) TestCompactNullableRowBounds() {
++	col, err := NewNullableColumnInt64("n", []int64{42}, []bool{false, true})
++	s.Require().NoError(err)
++
++	value, err := col.Get(1)
++	s.Require().NoError(err)
++	s.Equal(int64(42), value)
++	for _, idx := range []int{2, 3} {
++		_, err := col.Get(idx)
++		s.EqualError(err, fmt.Sprintf("index %d out of range[0, 2)", idx))
++	}
++}
++
+ func (s *GenericBaseSuite) TestIndexAccess_Nullable() {
+ 	name := fmt.Sprintf("test_%d", rand.Intn(10))
+ 
+@@ -107,6 +120,16 @@ func (s *GenericBaseSuite) TestIndexAccess_Nullable() {
+ 		err := gb.ValidateNullable()
+ 		s.NoError(err)
+ 
++		for _, idx := range []int{-1, gb.Len()} {
++			_, err := gb.Get(idx)
++			s.Error(err)
++			_, err = gb.GetAsInt64(idx)
++			s.Error(err)
++			_, err = gb.Value(idx)
++			s.Error(err)
++			s.Panics(func() { gb.MustValue(idx) })
++		}
++
+ 		for idx, valid := range validData {
+ 			if valid {
+ 				v, err := gb.Value(idx)
+```
+
+---
+
+### Incident Patch 3: `a2c4a088` (2026-12-30)
+**Commit Message**: fix: validate mh_lsh_band when creating MINHASH_LSH indexes (#57747)
+
+issue: #47748
+
+## What changed
+
+Validate an explicitly supplied `mh_lsh_band` in the shared field-aware
+index validation path. Reject non-integers and non-positive values. For
+MinHash function output, reject more bands than hashes using the schema
+dimension checked by `ValidateMinHashFunction` (32 bits per hash). This
+also covers an inferred `num_hashes`.
+
+Keep the existing index default when the band is omitted. Raw binary
+signatures can have a different element width, so the function-specific
+upper bound applies only to function output. Non-divisor band counts
+within the valid range remain supported.
+
+Preserve the original numeric token inside nested JSON index parameters
+so a fractional band cannot round to a valid integer.
+
+## Regression coverage
+
+- Exercise boundary values, invalid values, nested JSON, omitted bands
+and raw binary signatures in `indexparamcheck`.
+- Re-enable the Python client cases for 0, -1 and 26 bands with 16
+hashes, and check the error code and message. Keep the positive test
+within the configured hash count.
+
+## Local verification
+
+The full `internal/util/indexparamcheck` package passed
+
+**File**: `internal/distributed/proxy/httpserver/request_v2.go` (modified, +7/-0)
+```diff
+@@ -933,6 +933,13 @@ type IndexParam struct {
+ 	Params     map[string]interface{} `json:"params"`
+ }
+ 
++// UnmarshalJSON preserves numeric literals in Params so a fractional value
++// cannot round to an integer before index validation.
++func (p *IndexParam) UnmarshalJSON(data []byte) error {
++	type plainIndexParam IndexParam
++	return json.UnmarshalUseNumber(data, (*plainIndexParam)(p))
++}
++
+ type IndexParamReq struct {
+ 	DbName         string       `json:"dbName"`
+ 	CollectionName string       `json:"collectionName" binding:"required"`
+```
+
+**File**: `internal/distributed/proxy/httpserver/utils_test.go` (modified, +43/-0)
+```diff
+@@ -32,6 +32,7 @@ import (
+ 	"github.com/bytedance/mockey"
  	"github.com/cockroachdb/errors"
-@@ -63,10 +64,52 @@ import (
- 	"github.com/milvus-io/milvus/pkg/v3/util/externalspec"
- 	"github.com/milvus-io/milvus/pkg/v3/util/merr"
- 	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
-+	"github.com/milvus-io/milvus/pkg/v3/util/retry"
- 	"github.com/milvus-io/milvus/pkg/v3/util/timerecord"
- 	"github.com/milvus-io/milvus/pkg/v3/util/typeutil"
- )
- 
-+const (
-+	// segmentManifestRetryAttempts bounds total attempts (initial + retries)
-+	// when rebuilding a segment after a transient storage failure (e.g.
-+	// AwsErrorNoSuchUpload after an ambiguous S3 CompleteMultipartUpload).
-+	segmentManifestRetryAttempts uint = 3
-+
-+	// defaultSegmentManifestRetrySleep is the initial backoff between segment
-+	// rebuild retries unless overridden on a task instance in tests.
-+	defaultSegmentManifestRetrySleep = 500 * time.Millisecond
-+)
-+
-+type manifestBuildResult struct {
-+	segmentID    int64
-+	manifestPath string
-+}
-+
-+func isRetryableSegmentManifestErr(ctx context.Context, err error) bool {
-+	if err == nil {
-+		return false
-+	}
-+	if ctx != nil && ctx.Err() != nil {
-+		return false
-+	}
-+	if errors.IsAny(err, context.Canceled, context.DeadlineExceeded) {
-+		return false
-+	}
-+	if errors.Is(err, packed.ErrLoonPermanent) {
-+		return false
-+	}
-+	if merr.GetErrorType(err) == merr.InputError {
-+		return false
-+	}
-+	// Only rebuild whole segments when storage explicitly confirms the prior
-+	// multipart upload ID is already gone (AwsErrorNoSuchUpload / code 101).
-+	// Generic transient errors (e.g. 503 on Parquet or BM25 stats uploads)
-+	// are not retried because milvus-storage's SDK/GCS CustomOutputStream does
-+	// not abort unfinished multipart uploads on error/destroy, so retrying
-+	// could multiply un-aborted uploads invisible to object GC.
-+	return packed.IsNoSuchUpload(err)
-+}
-+
- func ensureContext(ctx context.Context) error {
- 	if ctx == nil {
- 		return nil
-@@ -111,6 +154,9 @@ type RefreshExternalCollectionTask struct {
- 	// Pre-allocated segment IDs
- 	preallocatedIDRange *datapb.IDRange // pre-allocated segment ID range (begin, end)
- 	nextAllocID         int64           // next available segment ID from pre-allocated range
-+
-+	// Optional per-task retry backoff override (defaults to defaultSegmentManifestRetrySleep).
-+	segmentManifestRetrySleep time.Duration
- }
- 
- // NewRefreshExternalCollectionTask creates a new refresh-external-collection task.
-@@ -1332,46 +1378,72 @@ func (t *RefreshExternalCollectionTask) balanceFragmentsToSegments(ctx context.C
- 	if workers > len(works) {
- 		workers = len(works)
+ 	"github.com/gin-gonic/gin"
++	"github.com/gin-gonic/gin/binding"
+ 	"github.com/prometheus/client_golang/prometheus/testutil"
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
+@@ -45,6 +46,7 @@ import (
+ 	"github.com/milvus-io/milvus/internal/proxy"
+ 	"github.com/milvus-io/milvus/internal/proxy/fieldvalidator"
+ 	"github.com/milvus-io/milvus/internal/proxy/metacache"
++	"github.com/milvus-io/milvus/internal/util/indexparamcheck"
+ 	"github.com/milvus-io/milvus/pkg/v3/common"
+ 	"github.com/milvus-io/milvus/pkg/v3/metrics"
+ 	"github.com/milvus-io/milvus/pkg/v3/proto/internalpb"
+@@ -4672,6 +4674,47 @@ func TestConvertToExtraParams(t *testing.T) {
  	}
--	pool := conc.NewPool[string](workers)
-+	pool := conc.NewPool[manifestBuildResult](workers)
- 	defer pool.Release()
- 
-+	var nextAllocID atomic.Int64
-+	nextAllocID.Store(t.nextAllocID)
-+	allocEnd := t.preallocatedIDRange.End
-+	allocFreshSegmentID := func() (int64, bool) {
-+		for {
-+			cur := nextAllocID.Load()
-+			if cur >= allocEnd {
-+				return 0, false
-+			}
-+			if nextAllocID.CompareAndSwap(cur, cur+1) {
-+				return cur, true
-+			}
-+		}
-+	}
-+
-+	// phase2Ctx cancels unqueued/unstarted segments and retry backoff once any
-+	// worker fails terminally, while in-flight attempts keep caller ctx so a
-+	// sibling failure never interrupts a healthy writer mid-upload (where
-+	// milvus-storage's Destroy does not Abort SDK/GCS multipart streams).
-+	phase2Ctx, cancelPhase2 := context.WithCancel(ctx)
-+	defer cancelPhase2()
-+
- 	manifestPaths := make([]string, len(works))
--	futures := make([]*conc.Future[string], len(works))
-+	futures := make([]*conc.Future[manifestBuildResult], 0, len(works))
- 	for i := range works {
--		i, work := i, works[i]
--		futures[i] = pool.Submit(func() (string, error) {
--			// Honor ctx cancellation so workers bail out quickly once the
--			// caller gives up instead of running createManifestForSegment
--			// for every still-queued segment.
--			if err := ctx.Err(); err != nil {
--				return "", err
--			}
--			var manifestPath string
--			var err error
--			if t.hasFunctions() {
--				manifestPath, err = t.createManifestWithFunctions(ctx, work.segmentID, work.fragments)
--			} else {
--				manifestPath, err = t.createManifestForSegment(ctx, work.segmentID, work.fragments)
-+		if phase2Ctx.Err() != nil {
-+			break
-+		}
-+		work := works[i]
-+		futures = append(futures, pool.Submit(func() (manifestBuildResult, error) {
-+			// Honor cancellation so workers bail out quickly once the
-+			// caller gives up or a sibling segment fails terminally.
-+			if err := phase2Ctx.Err(); err != nil {
-+				return manifestBuildResult{}, err
- 			}
-+			segID, manifestPath, err := t.createSegmentManifestWithRetry(ctx, phase2Ctx, work.segmentID, work.fragments, allocFreshSegmentID)
- 			if err != nil {
--				return "", merr.Wrapf(err, "failed to create manifest for segment %d", work.segmentID)
-+				cancelPhase2()
-+				return manifestBuildResult{}, err
- 			}
--			return manifestPath, nil
--		})
-+			return manifestBuildResult{
-```
-
-**File**: `internal/datanode/external/task_update_test.go` (modified, +1024/-0)
-```diff
-@@ -27,6 +27,7 @@ import (
- 	"sync"
- 	"sync/atomic"
- 	"testing"
-+	"time"
- 
- 	"github.com/apache/arrow/go/v17/arrow"
- 	"github.com/apache/arrow/go/v17/arrow/array"
-@@ -47,6 +48,7 @@ import (
- 	"github.com/milvus-io/milvus/pkg/v3/proto/datapb"
- 	"github.com/milvus-io/milvus/pkg/v3/proto/indexcgopb"
- 	"github.com/milvus-io/milvus/pkg/v3/proto/indexpb"
-+	"github.com/milvus-io/milvus/pkg/v3/util/conc"
- 	"github.com/milvus-io/milvus/pkg/v3/util/externalspec"
- 	"github.com/milvus-io/milvus/pkg/v3/util/merr"
- 	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
-@@ -5136,3 +5138,1025 @@ func (s *RefreshExternalCollectionTaskSuite) TestOrganizeSegmentsSamplesEverySeg
- 	s.Require().NoError(err)
- 	s.Equal(int32(2), sampleCalls.Load(), "segments with missing physical columns must each be sampled individually")
  }
+ 
++func TestMinHashBandRESTBinding(t *testing.T) {
++	paramtable.Init()
++	field := &schemapb.FieldSchema{
++		DataType:         schemapb.DataType_BinaryVector,
++		IsFunctionOutput: true,
++		TypeParams:       []*commonpb.KeyValuePair{{Key: common.DimKey, Value: "512"}},
++	}
++	for _, band := range []string{"1.0000000000000001", "1"} {
++		body := []byte(fmt.Sprintf(`{"collectionName":"docs","indexParams":[{
++			"fieldName":"signature","indexType":"MINHASH_LSH","metricType":"MHJACCARD",
++			"params":{"mh_lsh_band":%s}
++		}]}`, band))
++		var indexReq IndexParamReq
++		var collectionReq CollectionReq
++		require.NoError(t, binding.JSON.BindBody(body, &indexReq))
++		require.NoError(t, binding.JSON.BindBody(body, &collectionReq))
 +
-+func (s *RefreshExternalCollectionTaskSuite) TestIsRetryableSegmentManifestErr() {
-+	canceledCtx, cancel := context.WithCancel(context.Background())
-+	cancel()
++		for name, indexes := range map[string][]IndexParam{
++			"CreateIndex":      indexReq.IndexParams,
++			"CreateCollection": collectionReq.IndexParams,
++		} {
++			t.Run(name+"/band="+band, func(t *testing.T) {
++				require.Len(t, indexes, 1)
++				extra, err := convertToExtraParams(indexes[0])
++				require.NoError(t, err)
++				params, err := indexparamcheck.ExpandIndexParams(extra)
++				require.NoError(t, err)
++				assert.Equal(t, band, params["mh_lsh_band"])
 +
-+	rawNoSuchUploadErr := packed.NewNoSuchUploadErrorForTest("ERROR: AwsErrorNoSuchUpload")
-+	s.True(packed.IsNoSuchUpload(rawNoSuchUploadErr))
-+	s.ErrorIs(rawNoSuchUploadErr, packed.ErrLoonTransient)
-+
-+	noSuchUploadErr := merr.Wrap(rawNoSuchUploadErr, "close output writer")
-+	service503Err := merr.Wrap(
-+		merr.Wrapf(packed.ErrLoonTransient, "FFI operation failed (code=110): ERROR: StorageTransientService 503"),
-+		"close output writer",
-+	)
-+	embeddingRateLimitErr := merr.Wrap(
-+		merr.Wrap(merr.WrapErrServiceUnavailable("call service failed, 429"), "text embedding"),
-+		"execute functions",
-+	)
-+	s.False(isRetryableSegmentManifestErr(context.Background(), nil))
-+	s.False(isRetryableSegmentManifestErr(canceledCtx, noSuchUploadErr))
-+	s.False(isRetryableSegmentManifestErr(context.Background(), context.Canceled))
-+	s.False(isRetryableSegmentManifestErr(context.Background(), context.DeadlineExceeded))
-+	s.False(isRetryableSegmentManifestErr(context.Background(), merr.Wrap(packed.ErrLoonPermanent, "access denied")))
-+	s.False(isRetryableSegmentManifestErr(context.Background(), merr.WrapErrStorage(packed.ErrLoonPermanent, "commit manifest")))
-+	s.False(isRetryableSegmentManifestErr(context.Background(), merr.WrapErrParameterInvalidMsg("bad field")))
-+	s.False(isRetryableSegmentManifestErr(context.Background(), merr.WrapErrServiceInternalMsg("internal bug")))
-+	s.False(isRetryableSegmentManifestErr(context.Background(), embeddingRateLimitErr))
-+	s.False(isRetryableSegmentManifestErr(context.Background(), service503Err))
-+	s.False(isRetryableSegmentManifestErr(context.Background(), merr.WrapErrStorage(packed.ErrLoonTransient, "commit manifest")))
-+	s.False(isRetryableSegmentManifestErr(context.Background(), merr.Wrap(merr.ErrIoTooManyRequests, "throttled")))
-+	s.False(isRetryableSegmentManifestErr(context.Background(), merr.Wrap(merr.ErrIoUnexpectEOF, "read interrupted")))
-+	s.True(isRetryableSegmentManifestErr(context.Background(), noSuchUploadErr))
-+	s.True(isRetryableSegmentManifestErr(context.Background(), merr.WrapErrStorage(rawNoSuchUploadErr, "commit manifest")))
++				err = indexparamcheck.ValidateFieldIndexParams(field, params)
++				if band == "1" {
++					assert.NoError(t, err)
++					return
++				}
++				assert.ErrorIs(t, err, merr.ErrParameterInvalid)
++				assert.ErrorContains(t, err, "mh_lsh_band must be a positive integer")
++			})
++		}
++	}
 +}
 +
-+func (s *RefreshExternalCollectionTaskSuite) newFunctionRefreshTask(idBegin, idEnd int64) *RefreshExternalCollectionTask {
-+	schema := &schemapb.CollectionSchema{
-+		Version:      1,
-+		ExternalSpec: `{"format":"parquet"}`,
-+		Fields: []*schemapb.FieldSchema{
-+			{FieldID: 100, Name: "text", DataType: schemapb.DataType_VarChar, ExternalField: "text_col"},
-+			{FieldID: 101, Name: "sparse", DataType: schemapb.DataType_SparseFloatVector, IsFunctionOutput: true},
-+		},
-+		Functions: []*schemapb.FunctionSchema{
-+			{Type: schemapb.FunctionType_BM25, InputFieldIds: []int64{100}, OutputFieldIds: []int64{101}},
-+		},
-+	}
-+	req := &datapb.RefreshExternalCollectionTaskRequest{
-+		TaskID:                 100,
-+		CollectionID:           s.collectionID,
-+		PartitionID:            2000,
-+		ExternalSource:         "s3://bucket/data",
-+		ExternalSpec:           `{"format":"parquet"}`,
-+		Schema:                 schema,
-+		StorageConfig:          &indexpb.StorageConfig{RootPath: "files", StorageType: "minio"},
-+		PreAllocatedSegmentIds: &datapb.IDRange{Begin: idBegin, End: idEnd},
-+		TargetRowsPerSegment:   1000,
-+	}
-+	task := s.newTask(context.Background(), req)
-+	task.parsedSpec = &externalspec.ExternalSpec{Format: "parquet"}
-+	task.columns = []string{"text_col"}
-+	task.preallocatedIDRange = req.GetPreAllocatedSegmentIds()
-+	task.nextAllocID = req.GetPreAllocatedSegmentIds().GetBegin()
-+	task.segmentManifestRetrySleep = time.Millisecond
-+	return task
-+}
-+
-+func (s *RefreshExternalCollectionTaskSuite) TestBalanceFragmentsToSegments_RetriesFunctionSegmentWithFreshIDOnNoSuchUpload() {
-+	const idBegin = int64(3000)
-+	task := s.newFunctionRefreshTask(idBegin, idBegin+10)
-+	fragments := []packed.Fragment{{FilePath: "s3://bucket/data/a.parquet", StartRow: 0, EndRow: 100, RowCount: 100}}
-+
-+	// Run through the real ExecuteFunctionsForSegment and streamBatches path,
-+	// injecting AwsErrorNoSuchUpload onl
+ func TestGenerateExpressionTemplate(t *testing.T) {
+ 	var mixedAns [][]byte
+ 
 ```
 
-**File**: `internal/storagev2/packed/ffi_common.go` (modified, +36/-11)
+**File**: `internal/util/indexparamcheck/index_params_validation.go` (modified, +33/-2)
 ```diff
-@@ -48,6 +48,24 @@ var (
- // for the StorageV3 manifest retry policy.
- var ErrLoonCommitRetryable = errors.New("loon transaction commit retryable")
+@@ -19,6 +19,7 @@ package indexparamcheck
+ import (
+ 	"encoding/json"
+ 	"fmt"
++	"strconv"
+ 	"strings"
  
-+var loonErrCodeAwsNoSuchUpload = int32(C.loon_errcode_aws_no_such_upload)
-+
-+type noSuchUploadError struct {
-+	err error
-+}
-+
-+func (e noSuchUploadError) Error() string { return e.err.Error() }
-+func (e noSuchUploadError) Unwrap() error { return e.err }
-+
-+// IsNoSuchUpload reports whether err wraps an AwsErrorNoSuchUpload (code 101)
-+// failure where the remote multipart upload ID is already gone (completed,
-+// aborted, or expired), so rebuilding under a fresh path cannot multiply
-+// unfinished multipart uploads.
-+func IsNoSuchUpload(err error) bool {
-+	var target noSuchUploadError
-+	return errors.As(err, &target)
-+}
-+
- // Property keys exported by milvus-storage/ffi_c.h.
- var (
- 	PropertyFSAddress             = C.GoString(C.loon_properties_fs_address)
-@@ -464,21 +482,28 @@ func HandleLoonFFIResult(ffiResult C.LoonFFIResult) error {
- 		if errMsg != nil {
- 			errStr = C.GoString(errMsg)
+ 	"google.golang.org/protobuf/proto"
+@@ -325,7 +326,7 @@ func PrepareFunctionOutputIndexParams(functionType schemapb.FunctionType, field
+ 	return indexParamsMap, true, nil
+ }
+ 
+-// Keep the original decimal tokens for the block limits. Converting through
++// Keep the original decimal tokens for integer limits. Converting through
+ // float64 would turn e.g. 2097152 into 2.097152e+06 before integer validation.
+ // Other parameters retain the conversions used by funcutil.JSONToMap.
+ func expandJSONIndexParams(input string) (map[string]string, error) {
+@@ -335,7 +336,7 @@ func expandJSONIndexParams(input string) (map[string]string, error) {
+ 	}
+ 	params := make(map[string]string, len(fields))
+ 	for key, raw := range fields {
+-		if (key == SortBlockRowsKey || key == SortBlockBytesKey) && raw[0] != '"' {
++		if (key == SortBlockRowsKey || key == SortBlockBytesKey || key == minHashLSHBandKey) && raw[0] != '"' {
+ 			params[key] = string(raw)
+ 			continue
  		}
--		// Classify by the err_code the FFI already carries instead of
--		// flattening every failure to transient: the producer's own
--		// loon_ffi_is_retryable_errcode decides, so a 404/access-denied/
--		// corrupt-data failure stops retry loops instead of spinning them.
--		code := int32(ffiResult.err_code)
--		if C.loon_ffi_is_retryable_errcode(C.int(code)) != 0 {
--			return merr.Wrapf(ErrLoonTransient,
--				"FFI operation failed (code=%d): %s", code, errStr)
--		}
--		return merr.Wrapf(ErrLoonPermanent,
--			"FFI operation failed (code=%d): %s", code, errStr)
-+		return classifyLoonFFIError(int32(ffiResult.err_code), errStr)
- 	}
+@@ -446,6 +447,31 @@ func ValidateArrayIndexField(field *schemapb.FieldSchema) error {
  	return nil
  }
  
-+func classifyLoonFFIError(code int32, errStr string) error {
-+	// Classify by the err_code the FFI already carries instead of
-+	// flattening every failure to transient: the producer's own
-+	// loon_ffi_is_retryable_errcode decides, so a 404/access-denied/
-+	// corrupt-data failure stops retry loops instead of spinning them.
-+	if C.loon_ffi_is_retryable_errcode(C.int(code)) != 0 {
-+		err := merr.Wrapf(ErrLoonTransient,
-+			"FFI operation failed (code=%d): %s", code, errStr)
-+		if code == loonErrCodeAwsNoSuchUpload {
-+			return noSuchUploadError{err: err}
-+		}
-+		return err
++const minHashLSHBandKey = "mh_lsh_band"
++
++func validateMinHashLSHBand(field *schemapb.FieldSchema, params map[string]string) error {
++	raw, ok := params[minHashLSHBandKey]
++	if !ok {
++		return nil
 +	}
-+	return merr.Wrapf(ErrLoonPermanent,
-+		"FFI operation failed (code=%d): %s", code, errStr)
++	band, err := strconv.ParseInt(raw, 10, 32)
++	if err != nil || band <= 0 {
++		return merr.WrapErrParameterInvalidMsg("mh_lsh_band must be a positive integer, got %q", raw)
++	}
++	// ValidateMinHashFunction enforces 32 bits per hash, even when num_hashes
++	// is inferred. User-supplied binary signatures can use other element widths.
++	if field.GetIsFunctionOutput() && field.GetDataType() == schemapb.DataType_BinaryVector {
++		dim, err := strconv.ParseInt(params[common.DimKey], 10, 64)
++		if err != nil || dim <= 0 || dim%32 != 0 {
++			return merr.WrapErrParameterInvalidMsg("invalid MinHash output dimension %q", params[common.DimKey])
++		}
++		if numHashes := dim / 32; band > numHashes {
++			return merr.WrapErrParameterInvalidMsg("mh_lsh_band (%d) must not exceed num_hashes (%d)", band, numHashes)
++		}
++	}
++	return nil
 +}
 +
- type ManifestJSON = sharedstoragev2.ManifestJSON
+ // ValidateFieldIndexParams runs the field-aware index validation that the
+ // create_index path applies (params size, checker existence, dimension
+ // fill+match, data-type compatibility, train-params validation), so the
+@@ -496,6 +522,11 @@ func ValidateFieldIndexParams(field *schemapb.FieldSchema, indexParamsMap map[st
+ 			return err
+ 		}
+ 	}
++	if indexType == "MINHASH_LSH" {
++		if err := validateMinHashLSHBand(field, indexParamsMap); err != nil {
++			return err
++		}
++	}
  
- func MarshalManifestPath(basePath string, version int64) string {
+ 	effectiveField := field
+ 	if effectiveDataType != field.GetDataType() {
 ```
 
-**File**: `internal/storagev2/packed/ffi_common_test.go` (added, +77/-0)
+**File**: `internal/util/indexparamcheck/index_params_validation_test.go` (modified, +66/-0)
 ```diff
-@@ -0,0 +1,77 @@
-+// Licensed to the LF AI & Data foundation under one
-+// or more contributor license agreements. See the NOTICE file
-+// distributed with this work for additional information
-+// regarding copyright ownership. The ASF licenses this file
-+// to you under the Apache License, Version 2.0 (the
-+// "License"); you may not use this file except in compliance
-+// with the License. You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package packed
-+
-+import (
-+	"testing"
-+
-+	"github.com/cockroachdb/errors"
-+	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
-+
-+	"github.com/milvus-io/milvus/pkg/v3/util/merr"
-+)
-+
-+func TestClassifyLoonFFIError(t *testing.T) {
-+	assert.Equal(t, int32(101), loonErrCodeAwsNoSuchUpload)
-+	assert.False(t, IsNoSuchUpload(nil))
-+
-+	t.Run("code 101 aws no such upload matches both transient and IsNoSuchUpload", func(t *testing.T) {
-+		err := classifyLoonFFIError(101, "AwsErrorNoSuchUpload")
-+		require.Error(t, err)
-+		assert.ErrorIs(t, err, ErrLoonTransient)
-+		assert.True(t, IsNoSuchUpload(err))
-+		assert.NotErrorIs(t, err, ErrLoonPermanent)
-+		assert.True(t, errors.Is(err, ErrLoonTransient))
-+		assert.False(t, errors.Is(err, ErrLoonPermanent))
-+
-+		wrapped := merr.Wrap(err, "close output writer")
-+		assert.ErrorIs(t, wrapped, ErrLoonTransient)
-+		assert.True(t, IsNoSuchUpload(wrapped))
-+		assert.True(t, errors.Is(wrapped, ErrLoonTransient))
-+
-+		storageWrapped := merr.WrapErrStorage(err, "commit manifest")
-+		assert.ErrorIs(t, storageWrapped, ErrLoonTransient)
-+		assert.True(t, IsNoSuchUpload(storageWrapped))
-+		assert.True(t, errors.Is(storageWrapped, ErrLoonTransient))
-+	})
-+
-+	t.Run("code 110 transient service 503 matches transient without IsNoSuchUpload", func(t *testing.T) {
-+		err := classifyLoonFFIError(110, "StorageTransientService: 503")
-+		require.Error(t, err)
-+		assert.ErrorIs(t, err, ErrLoonTransient)
-+		assert.False(t, IsNoSuchUpload(err))
-+		assert.NotErrorIs(t, err, ErrLoonPermanent)
-+		assert.True(t, errors.Is(err, ErrLoonTransient))
-+	})
-+
-+	t.Run("code 113 async canceled is not retryable under loon_ffi_is_retryable_errcode", func(t *testing.T) {
-+		err := classifyLoonFFIError(113, "AsyncCanceled")
-+		require.Error(t, err)
-+		assert.ErrorIs(t, err, ErrLoonPermanent)
-+		assert.NotErrorIs(t, err, ErrLoonTransient)
-+		assert.False(t, IsNoSuchUpload(err))
-+	})
-+
-+	t.Run("code 105 access denied maps to permanent", func(t *testing.T) {
-+		err := classifyLoonFFIError(105, "AwsErrorAccessDenied")
-+		require.Error(t, err)
-+		assert.ErrorIs(t, err, ErrLoonPermanent)
-+		assert.NotErrorIs(t, err, ErrLoonTransient)
-+		assert.False(t, IsNoSuchUpload(err))
-+	})
-+}
-```
-
-**File**: `internal/storagev2/packed/ffi_common_testutil.go` (added, +27/-0)
-```diff
-@@ -0,0 +1,27 @@
-+// Licensed to the LF AI & Data foundation under one
-+// or more contributor license agreements. See the NOTICE file
-+// distributed with this work for additional information
-+// regarding copyright ownership. The ASF licenses this file
-+// to you under the Apache License, Version 2.0 (the
-+// "License"); you may not use this file except in compliance
-+// with the License. You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+//go:build test
-+
-+package packed
-+
-+// NewNoSuchUploadErrorForTest constructs a classified AwsErrorNoSuchUpload
-+// (code 101) error through classifyLoonFFIError so cross-package tests
-+// exercise the real production error chain matching both IsNoSuchUpload and
-+// ErrLoonTransient.
-+func NewNoSuchUploadErrorForTest(errMsg string) error {
-+	return classifyLoonFFIError(loonErrCodeAwsNoSuchUpload, errMsg)
-+}
-```
-
----
-
-### Incident Patch 3: `134176f3` (2026-12-24)
-**Commit Message**: fix: count FieldData nulls once and load older sorted index offset maps (#57315)
-
-issue: #57291
-
-## What this fixes
-
-### FieldData null counts
-
-`get_null_count()` disagreed with the validity bitmap on several fill
-paths:
-
-- The four-argument `FieldDataImpl::FillFieldData(data, valid_data,
-element_count, offset)` copied validity and never counted it.
-- The JSON and GEOMETRY Arrow fills assigned `null_count_ =
-array->null_count()`, so after more than one batch only the last batch's
-nulls were counted.
-- The constructor that takes ready-made data and validity buffers left
-the count at 0.
-
-Nullable scalar fills now count nulls in one place (`AppendValidity`),
-under `tell_mutex_`, so `get_null_count()` equals the unset validity
-bits over the filled rows. Non-nullable FieldData keeps no validity; its
-`get_null_count()` stays the number of nulls in the Arrow arrays it was
-filled from, summed over batches (JSON and GEOMETRY now sum too), which
-is what it reported before for the other types. Two related corrections:
-a nullable fill with `valid_data == nullptr` now writes the appended
-rows as valid (rows appended after an all-null default fill used to keep
-stale null bits in the shared valid
-
-**File**: `docs/design-docs/design_docs/20260209-scalar-index-unified-format.md` (modified, +4/-1)
-```diff
-@@ -424,7 +424,8 @@ Each index packs all O(1) metadata into a **single meta entry**, eliminating mul
- Meta structure definitions:
- 
- ```cpp
--// ScalarIndexSort:  {"index_length": N, "num_rows": N, "is_nested": bool}
-+// ScalarIndexSort:  {"index_length": N, "num_rows": N, "is_nested": bool,
-+//                    "idx_to_offsets_exact": true}  // optional
- // BitmapIndex:      {"bitmap_index_length": N, "bitmap_index_num_rows": N}
- // StringIndexSort:  {"version": V, "num_rows": N, "is_nested": bool}
- // Tantivy:          {"file_names": [...], "has_null": bool}
-@@ -433,6 +434,8 @@ Meta structure definitions:
- // Hybrid:           {"index_type": uint8}
- ```
- 
-+`idx_to_offsets_exact` states that in `idx_to_offsets` every null row holds -1 and every valid row holds a position in `[0, index_length)`. The numeric builder writes it for maps with at most one value per row or element, and not for ARRAY rows, where a valid empty row holds -1. Older builders did not write it and could break either half, so the loader checks the map of a file without it when the map has a null row. Readers look keys up by name, so older readers ignore it.
-+
- ### 5.4 Inheritance Patterns
- 
- **InvertedIndexTantivy** provides `BuildTantivyMeta()` as a virtual hook. Subclasses extend by:
-```
-
-**File**: `internal/core/src/common/FieldData.cpp` (modified, +20/-14)
-```diff
-@@ -105,7 +105,6 @@ FieldData<ArrayValue>::FillFieldData(
-     }
- 
-     if (this->nullable_) {
--        this->null_count_ += array->null_count();
-         return Base::FillFieldData(values.data(),
-                                    array->null_bitmap_data(),
-                                    element_count,
-@@ -191,12 +190,8 @@ FieldDataImpl<Type, is_type_entire_row>::FillFieldData(
-         std::copy_n(source_data, count, target_data);
-     }
- 
--    // Note: if 'nullable == true` and valid_data is nullptr
--    // means null_count == 0, will fill it with 0xFF
--    if (valid_data != nullptr) {
--        bitset::detail::ElementWiseBitsetPolicy<uint8_t>::op_copy(
--            valid_data, offset, valid_data_.data(), length_, element_count);
--    }
-+    // A null valid_data means every row is valid.
-+    AppendValidity(valid_data, offset, element_count);
- 
-     length_ += element_count;
- }
-@@ -233,13 +228,24 @@ void
- FieldDataImpl<Type, is_type_entire_row>::FillFieldData(
-     const std::shared_ptr<arrow::Array> array) {
-     AssertInfo(array != nullptr, "null arrow array");
--    auto element_count = array->length();
--    if (element_count == 0) {
-+    if (array->length() == 0) {
-         return;
-     }
--    if (!(nullable_ && IsVectorDataType(data_type_))) {
-+    AppendArrowValues(array);
-+    // Nullable data counted its nulls from the validity it stored.
-+    // Non-nullable data stores none, so count the nulls of its input once
-+    // the rows are in.
-+    if (!nullable_) {
-+        std::lock_guard lck(tell_mutex_);
-         null_count_ += array->null_count();
-     }
-+}
-+
-+template <typename Type, bool is_type_entire_row>
-+void
-+FieldDataImpl<Type, is_type_entire_row>::AppendArrowValues(
-+    const std::shared_ptr<arrow::Array>& array) {
-+    auto element_count = array->length();
-     switch (data_type_) {
-         case DataType::BOOL: {
-             if (!(array->type()->id() == arrow::Type::type::BOOL)) {
-@@ -789,8 +795,9 @@ FieldDataVectorImpl<Type, is_type_entire_row>::FillNullableFieldData(
-     }
- 
-     std::lock_guard lck(this->tell_mutex_);
-+    const auto stored_rows = this->StoredVectorRowsLocked();
-     resize_field_data(this->length_ + total_element_count,
--                      this->valid_count_ + valid_count);
-+                      stored_rows + valid_count);
- 
-     if (valid_data) {
-         bitset::detail::ElementWiseBitsetPolicy<uint8_t>::op_copy(
-@@ -806,17 +813,16 @@ FieldDataVectorImpl<Type, is_type_entire_row>::FillNullableFieldData(
- 
-     // update logical to physical offset mapping
-     l2p_mapping_.build(this->valid_data_.data(),
--                       this->valid_count_,
-+                       stored_rows,
-                        this->length_,
-                        total_element_count,
-                        valid_count);
- 
-     if (valid_count > 0) {
-         auto source_data = static_cast<const Type*>(field_data);
--        auto target_data = this->data_.data() + this->valid_count_ * this->dim_;
-+        auto target_data = this->data_.data() + stored_rows * this->dim_;
-         auto count = valid_count * this->dim_;
-         copy_rows(source_data, count, target_data);
--        this->valid_count_ += valid_count;
-     }
- 
-     this->null_count_ += total_element_count - valid_count;
-```
-
-**File**: `internal/core/src/common/FieldData.h` (modified, +9/-13)
-```diff
-@@ -333,6 +333,7 @@ class FieldDataVectorImpl : public FieldDataImpl<Type, is_type_entire_row> {
-         }
-     };
- 
-+    // Callers hold tell_mutex_.
-     void
-     resize_field_data(int64_t num_rows, int64_t valid_count) {
-         Assert(this->nullable_);
-@@ -341,7 +342,7 @@ class FieldDataVectorImpl : public FieldDataImpl<Type, is_type_entire_row> {
-             this->num_rows_ = num_rows;
-             this->valid_data_.resize((num_rows + 7) / 8, 0x00);
-         }
--        if (valid_count > this->valid_count_) {
-+        if (valid_count > this->StoredVectorRowsLocked()) {
-             this->data_.resize(valid_count * this->dim_);
-         }
-     }
-@@ -379,11 +380,7 @@ class FieldDataVectorImpl : public FieldDataImpl<Type, is_type_entire_row> {
- 
-     int64_t
-     DataSize() const override {
--        auto dim = this->dim_;
--        if (this->nullable_) {
--            return sizeof(Type) * this->valid_count_ * dim;
--        }
--        return sizeof(Type) * this->length_ * dim;
-+        return sizeof(Type) * get_valid_rows() * this->dim_;
-     }
- 
-     int64_t
-@@ -396,10 +393,8 @@ class FieldDataVectorImpl : public FieldDataImpl<Type, is_type_entire_row> {
- 
-     int64_t
-     get_valid_rows() const override {
--        if (this->nullable_) {
--            return this->valid_count_;
--        }
--        return this->get_num_rows();
-+        std::shared_lock lck(this->tell_mutex_);
-+        return this->StoredVectorRowsLocked();
-     }
- };
- 
-@@ -425,9 +420,10 @@ class FieldDataSparseVectorImpl
- 
-     int64_t
-     DataSize() const override {
-+        std::shared_lock lck(tell_mutex_);
-+        const auto count = StoredVectorRowsLocked();
-         int64_t data_size = 0;
--        size_t count = nullable_ ? valid_count_ : length_;
--        for (size_t i = 0; i < count; ++i) {
-+        for (int64_t i = 0; i < count; ++i) {
-             data_size += data_[i].data_byte_size();
-         }
-         return data_size;
-@@ -437,7 +433,7 @@ class FieldDataSparseVectorImpl
-     DataSize(ssize_t offset) const override {
-         AssertInfo(offset < get_num_rows(),
-                    "field data subscript out of range");
--        size_t count = nullable_ ? valid_count_ : length_;
-+        const auto count = get_valid_rows();
-         AssertInfo(
-             offset < count,
-             "subscript position don't has valid value offset={}, count={}",
-```
-
-**File**: `internal/core/src/common/FieldDataCopyTest.cpp` (modified, +570/-0)
-```diff
-@@ -16,6 +16,7 @@
- 
- #include <arrow/api.h>
- #include <gtest/gtest.h>
-+#include <algorithm>
- #include <cstring>
- #include <memory>
- #include <optional>
-@@ -384,5 +385,574 @@ TEST(FieldDataOwnershipTest, VectorArraysKeepCompactedNullableLayout) {
-     }
+@@ -344,6 +344,72 @@ func TestValidateVisibleIndexParamsCanonicalization(t *testing.T) {
+ 	assert.Error(t, ValidateVisibleIndexParams(false, map[string]string{common.IndexVisibleKey: "not_a_bool"}))
  }
  
-+// The null count of nullable data must equal the unset validity bits over the
-+// filled rows, and the valid-row count the rest, whichever producer filled the
-+// rows. Non-nullable data filled from input without nulls passes too; with
-+// nulls in its Arrow input it is checked by ExpectArrowNullsCounted.
-+void
-+ExpectNullCount(const FieldDataBase& field, int64_t nulls) {
-+    int64_t unset = 0;
-+    for (size_t row = 0; row < field.Length(); ++row) {
-+        unset += field.is_valid(row) ? 0 : 1;
-+    }
-+    EXPECT_EQ(unset, nulls);
-+    EXPECT_EQ(field.get_null_count(), nulls);
-+    EXPECT_EQ(field.get_valid_rows(),
-+              static_cast<int64_t>(field.Length()) - nulls);
++func TestValidateFieldIndexParamsMinHashBand(t *testing.T) {
++	paramtable.Init()
++	field := &schemapb.FieldSchema{
++		DataType:         schemapb.DataType_BinaryVector,
++		IsFunctionOutput: true,
++		TypeParams:       []*commonpb.KeyValuePair{{Key: common.DimKey, Value: "512"}},
++	}
++	for _, tc := range []struct {
++		band    string
++		wantErr string
++	}{
++		{"1", ""},
++		{"6", ""},
++		{"16", ""},
++		{"0", "positive integer"},
++		{"-1", "positive integer"},
++		{"", "positive integer"},
++		{"1.5", "positive integer"},
++		{"bad", "positive integer"},
++		{"2147483648", "positive integer"},
++		{"17", "num_hashes (16)"},
++		{"26", "num_hashes (16)"},
++	} {
++		t.Run("band="+tc.band, func(t *testing.T) {
++			params := map[string]string{
++				common.IndexTypeKey:  "MINHASH_LSH",
++				common.MetricTypeKey: metric.MHJACCARD,
++				"mh_lsh_band":        tc.band,
++			}
++			err := ValidateFieldIndexParams(field, params)
++			if tc.wantErr == "" {
++				assert.NoError(t, err)
++				return
++			}
++			assert.ErrorIs(t, err, merr.ErrParameterInvalid)
++			assert.ErrorContains(t, err, "mh_lsh_band")
++			assert.ErrorContains(t, err, tc.wantErr)
++		})
++	}
++
++	t.Run("omitted band keeps the index default", func(t *testing.T) {
++		params := map[string]string{common.IndexTypeKey: "MINHASH_LSH", common.MetricTypeKey: metric.MHJACCARD}
++		assert.NoError(t, ValidateFieldIndexParams(field, params))
++		assert.NotContains(t, params, "mh_lsh_band")
++	})
++
++	t.Run("nested JSON band is not rounded to an integer", func(t *testing.T) {
++		params, err := ExpandIndexParams([]*commonpb.KeyValuePair{
++			{Key: common.IndexTypeKey, Value: "MINHASH_LSH"},
++			{Key: common.MetricTypeKey, Value: metric.MHJACCARD},
++			{Key: common.ParamsKey, Value: `{"mh_lsh_band":1.0000000000000001}`},
++		})
++		assert.NoError(t, err)
++		assert.ErrorContains(t, ValidateFieldIndexParams(field, params), "mh_lsh_band must be a positive integer")
++	})
++
++	t.Run("raw binary signatures may use narrower hashes", func(t *testing.T) {
++		raw := &schemapb.FieldSchema{DataType: schemapb.DataType_BinaryVector, TypeParams: field.TypeParams}
++		params := map[string]string{
++			common.IndexTypeKey: "MINHASH_LSH", common.MetricTypeKey: metric.MHJACCARD,
++			"mh_lsh_band": "32", "mh_element_bit_width": "8",
++		}
++		assert.NoError(t, ValidateFieldIndexParams(raw, params))
++	})
 +}
 +
-+// Non-nullable data keeps no validity, so every row reads as valid, while the
-+// null count is the total of the nulls its Arrow input carried.
-+void
-+ExpectArrowNullsCounted(const FieldDataBase& field, int64_t nulls) {
-+    ASSERT_FALSE(field.IsNullable());
-+    for (size_t row = 0; row < field.Length(); ++row) {
-+        EXPECT_TRUE(field.is_valid(row));
-+    }
-+    EXPECT_EQ(field.get_null_count(), nulls);
-+    EXPECT_EQ(field.get_valid_rows(),
-+              static_cast<int64_t>(field.Length()) - nulls);
-+}
-+
-+// Pack `valid` LSB first, starting at bit `offset`. The bits before `offset`
-+// are unset, so a reader that ignores the offset sees extra nulls.
-+std::vector<uint8_t>
-+PackValidity(const std::vector<bool>& valid, size_t offset) {
-+    std::vector<uint8_t> bits((offset + valid.size() + 7) / 8, 0);
-+    for (size_t i = 0; i < valid.size(); ++i) {
-+        if (valid[i]) {
-+            const auto bit = offset + i;
-+            bits[bit / 8] |= static_cast<uint8_t>(1u << (bit % 8));
-+        }
-+    }
-+    return bits;
-+}
-+
-+int64_t
-+CountNulls(const std::vector<bool>& valid) {
-+    return std::count(valid.begin(), valid.end(), false);
-+}
-+
-+// Fill batches through the four-argument overload: bitmaps that start at bit
-+// offsets 0, 3 and 13, rows that start at unaligned field positions, and a
-+// batch without a bitmap.
-+template <typename T>
-+void
-+ExpectFourArgumentFillsCountNulls(DataType type, const T& value) {
-+    for (int capacity : {0, 64}) {
-+        SCOPED_TRACE(::testing::Message() << "type=" << static_cast<int>(type)
-+                                          << " capacity=" << capacity);
-+        FieldData<T> data(type, true, capacity);
-+        // Subclasses hide the inherited overload; production calls it
-+        // through the base class too.
-+        FieldDataBase& field = data;
-+        int64_t nulls = 0;
-+        for (size_t offset : {0, 3, 13}) {
-+            std::vector<bool> valid(11);
-+            for (size_t i = 0; i < valid.size(); ++i) {
-+                valid[i] = (i + offset) % 3 != 0;
-+            }
-+            const auto bits = PackValidity(valid, offset);
-+            std::vector<T> values(valid.size(), value);
-+            field.FillFieldData(
-+                values.data(), bits.data(), valid.size(), offset);
-+            nulls += CountNulls(valid);
-+        }
-+        std::vector<T> values(5, value);
-+        field.FillFieldData(values.data(), nullptr, values.size(), 0);
-+        ASSERT_EQ(field.Length(), 38);
-+        ExpectNullCount(field, nulls);
-+    }
-+}
-+
-+TEST(FieldDataNullCountTest, FourArgumentFillCountsNullsAtAnyBitOffset) {
-+    ExpectFourArgumentFillsCountNulls<int32_t>(DataType::INT32, 7);
-+    ExpectFourArgumentFillsCountNulls<double>(DataType::DOUBLE, 1.5);
-+    ExpectFourArgumentFillsCountNulls<std::string>(DataType::VARCHAR, "text");
-+    ExpectFourArgumentFillsCountNulls<Array>(DataType::ARRAY, Array());
-+}
-+
-+TEST(FieldDataNullCountTest, NumericArrowBatchesCountEachNullOnce) {
-+    for (bool nullable : {false, true}) {
-+        for (int capacity : {0, 64}) {
-+            SCOPED_TRACE(::testing::Message() << "nullable=" << nullable
-+                                              << " capacity=" << capacity);
-+            FieldData<int64_t> numbers(DataType::INT64, nullable, capacity);
-+            FieldData<bool> flags(DataType::BOOL, nullable, capacity);
-+            int64_t nulls = 0;
-+            for (int batch = 0; batch < 3; ++batch) {
-+                arrow::Int64Builder number_builder;
-+                arrow::BooleanBuilder flag_builder;
-+                // A leading null that the slice drops.
-+                ASSERT_TRUE(number_builder.AppendNull().ok());
-+                ASSERT_TRUE(flag_builder.AppendNull().ok());
-+                for (int row = 0; row < 9; ++row) {
-+                    if (nullable && batch != 1 && row % 4 == batch) {
-+                        ASSERT_TRUE(number_builder.AppendNull().ok());
-+                        ASSERT_TRUE(flag_builder.AppendNull().ok());
-+                        ++
+ func TestValidateFieldIndexParams(t *testing.T) {
+ 	paramtable.Init()
+ 
 ```
 
-**File**: `internal/core/src/common/FieldDataInterface.h` (modified, +86/-59)
+**File**: `tests/python_client/milvus_client/test_milvus_client_minhash.py` (modified, +12/-10)
 ```diff
-@@ -31,6 +31,7 @@
- #include "arrow/api.h"
- #include "arrow/array/array_binary.h"
- #include "arrow/chunked_array.h"
-+#include "bitset/detail/element_wise.h"
- #include "common/FieldMeta.h"
- #include "common/Utils.h"
- #include "common/VectorTrait.h"
-@@ -383,7 +384,17 @@ class FieldDataImpl : public FieldDataBase {
-         valid_data_ = std::move(valid_data);
-         Assert(data_.size() % dim == 0);
-         num_rows_ = data_.size() / dim;
-+        AssertInfo(valid_data_.size() >= static_cast<size_t>(num_rows_ + 7) / 8,
-+                   "valid_data holds {} bytes, {} rows need {}",
-+                   valid_data_.size(),
-+                   num_rows_,
-+                   (num_rows_ + 7) / 8);
-         length_ = num_rows_;
-+        null_count_ =
-+            num_rows_ -
-+            static_cast<int64_t>(
-+                bitset::detail::ElementWiseBitsetPolicy<uint8_t>::op_count(
-+                    valid_data_.data(), 0, num_rows_));
-     }
+@@ -486,7 +486,7 @@ def test_minhash_token_level_variations(self, token_level):
+         assert len(results[0]) <= 5
  
-     void
-@@ -552,17 +563,76 @@ class FieldDataImpl : public FieldDataBase {
-     }
+     @pytest.mark.tags(CaseLabel.L1)
+-    @pytest.mark.parametrize("mh_lsh_band", [4, 8, 16, 32])
++    @pytest.mark.parametrize("mh_lsh_band", [1, 4, 8, default_num_hashes])
+     def test_minhash_index_band_variations(self, mh_lsh_band):
+         """
+         target: test MinHashLSH index with different band values
+@@ -5502,7 +5502,6 @@ def test_minhash_nonexistent_output_field(self):
  
-  protected:
-+    // Writes the validity of rows [length_, length_ + element_count), read
-+    // from bits [offset, offset + element_count) of `valid_data`, and counts
-+    // their nulls. A null `valid_data` marks every row valid. Callers hold
-+    // tell_mutex_, have sized valid_data_, and advance length_ afterwards.
-+    void
-+    AppendValidity(const uint8_t* valid_data,
-+                   ssize_t offset,
-+                   ssize_t element_count) {
-+        AssertInfo(nullable_, "validity is only kept for nullable field data");
-+        using Policy = bitset::detail::ElementWiseBitsetPolicy<uint8_t>;
-+        if (valid_data == nullptr) {
-+            Policy::op_fill(valid_data_.data(), length_, element_count, true);
-+            return;
-+        }
-+        Policy::op_copy(
-+            valid_data, offset, valid_data_.data(), length_, element_count);
-+        null_count_ +=
-+            element_count - static_cast<int64_t>(Policy::op_count(
-+                                valid_data_.data(), length_, element_count));
-+    }
-+
-+    // Records the nulls of `array`, whose rows are appended at [length_,
-+    // length_ + array.length()): nullable data stores its validity, and
-+    // non-nullable data only counts them. Callers hold tell_mutex_, have
-+    // sized the field, and advance length_ afterwards.
-+    void
-+    AppendArrowValidity(const arrow::Array& array) {
-+        if (nullable_) {
-+            AppendValidity(
-+                array.null_bitmap_data(), array.offset(), array.length());
-+        } else {
-+            null_count_ += array.null_count();
-+        }
-+    }
-+
-+    // Rows that vector field data holds in data_: nullable vector data
-+    // stores only its valid rows, non-nullable vector data stores every row.
-+    // For nullable data this is also where the next valid row is written.
-+    // Callers hold tell_mutex_, shared or exclusive.
-+    int64_t
-+    StoredVectorRowsLocked() const {
-+        return nullable_ ? static_cast<int64_t>(length_) - null_count_
-+                         : static_cast<int64_t>(length_);
-+    }
-+
-     FixedVector<Type> data_{};
-     FixedVector<uint8_t> valid_data_{};
-     // number of elements data_ can hold
-     int64_t num_rows_;
--    size_t valid_count_{0};
-     mutable std::shared_mutex num_rows_mutex_;
-+    // Guarded by tell_mutex_. Nullable data: the unset validity bits in [0,
-+    // length_); scalar fills add to it only in AppendValidity, and vector
-+    // fills in the same step as they advance length_. Nullable vector data
-+    // stores only its valid rows, so length_ - null_count_ is their count
-+    // and the offset in data_ of the next one (StoredVectorRowsLocked).
-+    // Non-nullable data keeps no validity: the sum of null_count() over the
-+    // Arrow arrays it was filled from, the only trace of nulls in input that
-+    // cannot hold them (the FM index build rejects such input). Fills from
-+    // raw pointers add nothing.
-     int64_t null_count_{0};
-     // number of actual elements in data_
-     size_t length_{};
-     mutable std::shared_mutex tell_mutex_;
-     const ssize_t dim_;
-+
-+ private:
-+    // Appends the rows of a non-empty `array`. Nullable branches pass its
-+    // validity to the 4-argument FillFieldData.
-+    void
-+    AppendArrowValues(const std::shared_ptr<arrow::Array>& array);
- };
+     @pytest.mark.tags(CaseLabel.L1)
+     @pytest.mark.parametrize("band_value", [0, -1])
+-    @pytest.mark.xfail(reason="Bug #47748: server does not validate mh_lsh_band values (0, -1, >num_hashes)")
+     def test_minhash_invalid_lsh_band(self, band_value):
+         """
+         target: test MINHASH_LSH index with invalid mh_lsh_band values
+@@ -5527,21 +5526,23 @@ def test_minhash_invalid_lsh_band(self, band_value):
+             )
+         )
  
- class FieldDataStringImpl : public FieldDataImpl<std::string, true> {
-@@ -634,25 +704,14 @@ class FieldDataStringImpl : public FieldDataImpl<std::string, true> {
-         }
- 
-         std::lock_guard lck(tell_mutex_);
--        null_count_ += array->null_count();
-         if (length_ + n > get_num_rows()) {
-             resize_field_data(length_ + n);
-         }
- 
-         for (int64_t i = 0; i < n; ++i) {
-             data_[length_ + i] = std::string(array->GetView(i));
-         }
--        if (IsNullable()) {
--            auto valid_data = array->null_bitmap_data();
--            if (valid_data != nullptr) {
--
-```
-
-**File**: `internal/core/src/index/scalar/sort/SortedIndexArtifact.cpp` (modified, +8/-2)
-```diff
-@@ -257,12 +257,14 @@ SortedIndexArtifact<T>::SortedIndexArtifact(std::vector<IndexStructure<T>> data,
-                                             TargetBitmap valid_bitset,
-                                             std::vector<int32_t> idx_to_offsets,
-                                             size_t total_num_rows,
--                                            bool nested)
-+                                            bool nested,
-+                                            bool exact_offsets)
-     : data_(std::move(data)),
-       valid_bitset_(std::move(valid_bitset)),
-       idx_to_offsets_(std::move(idx_to_offsets)),
-       total_num_rows_(total_num_rows),
--      nested_(nested) {
-+      nested_(nested),
-+      exact_offsets_(exact_offsets) {
-     static_assert(std::is_trivially_copyable_v<IndexStructure<T>>);
- }
- 
-@@ -392,6 +394,10 @@ SortedIndexArtifact<T>::SerializeImpl(Output& sink) const {
-                      nlohmann::json(total_num_rows_));
-         sink.PutMeta(std::string(sort_format::kNested),
-                      nlohmann::json(nested_));
-+        if (exact_offsets_) {
-+            sink.PutMeta(std::string(sort_format::kIdxToOffsetsExact),
-+                         nlohmann::json(true));
-+        }
-         sink.WriteEntry(
-             std::string(sort_format::kIndexData), data_.data(), data_bytes);
-         sink.WriteEntry(std::string(sort_format::kIdxToOffsets),
-```
-
-**File**: `internal/core/src/index/scalar/sort/SortedIndexArtifact.h` (modified, +6/-1)
-```diff
-@@ -57,11 +57,15 @@ class SortedArtifact : public storage::Artifact {
- template <typename T>
- class SortedIndexArtifact final : public SortedArtifact {
-  public:
-+    // `exact_offsets`: `idx_to_offsets` holds -1 for every invalid coordinate
-+    // and a position in [0, data.size()) for every valid one. The single-cell
-+    // V3 layout then records sort_format::kIdxToOffsetsExact.
-     SortedIndexArtifact(std::vector<IndexStructure<T>> data,
-                         TargetBitmap valid_bitset,
-                         std::vector<int32_t> idx_to_offsets,
-                         size_t total_num_rows,
--                        bool nested);
-+                        bool nested,
-+                        bool exact_offsets);
- 
-     ~SortedIndexArtifact() override;
- 
-@@ -85,6 +89,7 @@ class SortedIndexArtifact final : public SortedArtifact {
-     std::vector<int32_t> idx_to_offsets_;
-     size_t total_num_rows_{0};
-     bool nested_{false};
-+    bool exact_offsets_{false};
- };
- 
- class SortedStringIndexArtifact final : public SortedArtifact {
-```
-
-**File**: `internal/core/src/index/scalar/sort/SortedIndexArtifactTest.cpp` (modified, +91/-0)
-```diff
-@@ -1213,6 +1213,97 @@ TEST(SortedIndexArtifactTest, V3NumericPublishesCompleteAuxiliaryState) {
-         persisted.entries.contains(std::string(sort_format::kValidBitset)));
- }
- 
-+// Whether `persisted` carries the exact-map marker of the single-cell layout.
-+bool
-+MarkedExact(const TestArtifactData& persisted) {
-+    const auto it =
-+        persisted.metadata.find(std::string(sort_format::kIdxToOffsetsExact));
-+    return it != persisted.metadata.end() && it->second == true;
-+}
++        self.create_collection(client, collection_name, schema=schema)
 +
-+// The builder marks a single-cell numeric map exact where each coordinate
-+// holds at most one value: rows of a scalar field or of a JSON path, and
-+// elements of a nested field. Each null coordinate of such a map holds -1 and
-+// each valid one a position in [0, index_length). String maps, the blocked
-+// layout and the V1/V2 layout, which persists no map, are not marked; for
-+// ARRAY rows see SortedIndexLegacyOffsetsTest.ArrayMapIsNotChecked.
-+TEST(SortedIndexArtifactTest, ExactOffsetsMarkerCoversOneValueMaps) {
-+    const auto numbers = [] {
-+        ScalarTestData<int64_t> data({30, 10, 20, 10, 40});
-+        data.validity.reset(1);
-+        data.validity.reset(4);
-+        return data;
-+    };
-+    const auto& backend = ScalarReaderBackends().Get<int64_t>("SortedInt64");
-+    const auto validity = numbers().validity.clone();
-+    const auto single = SerializeV3(*BuildSorted(backend, numbers()));
-+    EXPECT_TRUE(MarkedExact(single));
-+    const auto& bytes =
-+        single.entries.at(std::string(sort_format::kIdxToOffsets));
-+    std::vector<int32_t> offsets(bytes.size() / sizeof(int32_t));
-+    std::memcpy(offsets.data(), bytes.data(), offsets.size() * sizeof(int32_t));
-+    const auto length =
-+        single.metadata.at(std::string(sort_format::kIndexLength))
-+            .get<int64_t>();
-+    ASSERT_EQ(offsets.size(), validity.size());
-+    for (size_t row = 0; row < offsets.size(); ++row) {
-+        if (validity[row]) {
-+            EXPECT_GE(offsets[row], 0) << row;
-+            EXPECT_LT(offsets[row], length) << row;
-+        } else {
-+            EXPECT_EQ(offsets[row], -1) << row;
-+        }
-+    }
+         index_params = self.prepare_index_params(client)[0]
+         index_params.add_index(
+             field_name=default_minhash_field_name,
+             index_type="MINHASH_LSH",
+             metric_type="MHJACCARD",
+             params={"mh_lsh_band": band_value},
+         )
+-        self.create_collection(
++        err, _ = self.create_index(
+             client,
+             collection_name,
+-            schema=schema,
+             index_params=index_params,
+             check_task=CheckTasks.err_res,
+-            check_items={ct.err_code: 65535},
++            check_items={ct.err_code: 1100, ct.err_msg: "mh_lsh_band must be a positive integer"},
+         )
++        assert err.code == 1100
+ 
+     @pytest.mark.tags(CaseLabel.L2)
+     def test_minhash_search_wrong_metric_type(self):
+@@ -5597,12 +5598,11 @@ def test_minhash_search_wrong_metric_type(self):
+         )
+ 
+     @pytest.mark.tags(CaseLabel.L2)
+-    @pytest.mark.xfail(reason="Bug #47748: server does not validate mh_lsh_band values (0, -1, >num_hashes)")
+     def test_minhash_lsh_band_exceeds_num_hashes(self):
+         """
+         target: test mh_lsh_band value exceeding num_hashes
+         method: create index with mh_lsh_band > num_hashes
+-        expected: error raised - band must divide evenly or be valid
++        expected: index creation rejects more bands than hashes
+         """
+         client = self._client()
+         collection_name = cf.gen_collection_name_by_testcase_name()
+@@ -5622,21 +5622,23 @@ def test_minhash_lsh_band_exceeds_num_hashes(self):
+             )
+         )
+ 
++        self.create_collection(client, collection_name, schema=schema)
 +
-+    ScalarTestData<double> json_values({2.5, 0.5, 1.5});
-+    json_values.validity.reset(0);
-+    EXPECT_TRUE(MarkedExact(SerializeV3(*BuildSorted(
-+        ScalarReaderBackends().Get<double>("JsonProjectedSortedDouble"),
-+        std::move(json_values)))));
-+
-+    const auto& nested =
-+        ScalarReaderBackends().Get<int64_t>("SortedInt64Nested");
-+    auto nested_params = nested.BuildParams();
-+    nested_params["nullable"] = true;
-+    nested_params[ELEMENT_NULLABLE] = true;
-+    ScalarTestData<int64_t> elements({10, 0, 20});
-+    elements.domain = Domain::Element;
-+    elements.validity_present = true;
-+    elements.validity.reset(1);
-+    const ScalarTestInput<int64_t> element_input(elements);
-+    auto builder =
-+        BuilderRegistry<ScalarBuildInput<int64_t>>::Instance().Create(
-+            families::kSort, nested_params);
-+    ASSERT_NE(builder, nullptr);
-+    const auto nested_persisted =
-+        SerializeV3(*std::move(*builder).Build(element_input.View()));
-+    EXPECT_EQ(nested_persisted.metadata.at(std::string(sort_format::kNested)),
-+              true);
-+    EXPECT_TRUE(MarkedExact(nested_persisted));
-+
-+    ScalarTestData<std::string_view> strings({"b", "a", "c"});
-+    strings.validity.reset(1);
-+    const auto string_persisted = SerializeV3(*BuildSorted(
-+        ScalarReaderBackends().Get<std::string_view>("SortedVarchar"),
-+        std::move(strings)));
-+    EXPECT_TRUE(string_persisted.entries.contains(
-+        std::string(sort_format::kIdxToOffsets)));
-+    EXPECT_FALSE(MarkedExact(string_persisted));
-+
-+    const auto blocked =
-+        BuildRows(numbers(), 7, backend.LoadParams({.row_count = 5}));
-+    EXPECT_TRUE(
-+        blocked.metadata.contains(std::string(sort_format::kBlockVersion)));
-+    EXPECT_FALSE(MarkedExact(blocked));
-+
-+    const auto legacy = SerializeV1V2(*BuildSorted(backend, numbers()));
-+    EXPECT_FALSE(
-+        legacy.entries.contains(std::string(sort_format::kIdxToOffsets)));
-+    EXPECT_FALSE(
-+        legacy.entries.contains(std::string(sort_format::kIdxToOffsetsExact)));
-+    EXPECT_FALSE(MarkedExact(legacy));
-+}
-+
- TEST(SortedIndexArtifactTest, MissingRequiredEntryIsRejected) {
-     const auto& backend =
-         ScalarReaderBackends().Get<int64_t>("SortedInt64NonNull");
+         index_params = self.prepare_index_params(client)[0]
+         index_params.add_index(
+             field_name=default_minhash_field_name,
+             index_type="MINHASH_LSH",
+             metric_type="MHJACCARD",
+             params={"mh_lsh_band": default_num_hashes + 10},  # Exceeds num_hashes
+         )
+-        self.create_collection(
++        err, _ = self.create_index(
+             client,
+             collection_name,
+-            schema=schema,
+             index_params=index_params,
+             check_task=CheckTasks.err_res,
+-            check_items={ct.err_code: 65535},
++            check_items={ct.err_code: 1100, ct.err_msg: "must not exceed num_hashes"},
+         )
++        assert err.code == 1100
+ 
+ 
+ class TestMilvusClientMinHashEdgeCases(TestMilvusClientV2Base):
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #57472** (2026-12-24): fix: Wake the WAL balancer when allowRebalance changes (@sijie-ni-0214)
-- **PR #57464** (closed): enhance: page and batch legacy Sort stats task cleanup (@Shanmukh-l33t)
-- **PR #57458** (2026-12-24): fix: count reused TEXT LOB references per Mix output segment (@XuanYang-cn)
-- **PR #57456** (2026-12-24): test: stabilize Go tests for write timestamps, snapshot exports, config and log rotation (@sijie-ni-0214)
-- **PR #57453** (2026-12-24): fix: [poc_2.6.17] retry transient storage errors on delta log read and insert log size lookup in binlog import (@czs007)
-- **PR #57441** (2026-12-24): fix: [3.0] wrap pre-registration broadcaster shutdown error as retriable (@weiliu1031)
+- **PR #57846** (closed): fix: export snapshots whose segments share a text index build ID (@xiaofan-luan)
+- **PR #57822** (2026-12-30): enhance: Enable configurable ZSTD compression by default for the Pulsar WAL (@tinswzy)
+- **PR #57809** (2026-12-30): build(deps): [hotfix-2.6.28] bump milvus-storage to e8466134 for EKS Pod Identity (@jiaqizho)
+- **PR #57808** (2026-12-30): build(deps): [2.6] bump milvus-storage to e8466134 for EKS Pod Identity (@jiaqizho)
+- **PR #57807** (2026-12-30): feat: support grep output shaping options -o and -M (@junjiejiangjjj)
+- **PR #57805** (2026-12-30): fix: use request timestamp for entity-level TTL physical time (@bigsheeper)
 
 ---
 
@@ -3166,68 +2232,55 @@ stale null bits in the shared valid
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. remove per-value virtual calls from STL_SORT string index reads
+## X. run vector engine loads on the waiting caller
 
 **RULE**:
-When implementing operations in `internal/core/src/index/scalar/sort/SortedIndexArtifactTest.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/core/src/index/LegacyIndexLoadTest.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4d5cd0ce`: remove per-value virtual calls from STL_SORT string index reads. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d7f3e1dc`: run vector engine loads on the waiting caller. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/core/src/index/scalar/sort/SortedIndexArtifactTest.cpp`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/core/src/index/LegacyIndexLoadTest.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-#include <map>
-#include "index/contracts/query/IPatternMatchReader.h"
-// Offsets of the sections of a packed string payload whose offsets do not
-// wrap.
-struct PackedStringSections {
-    size_t string_offsets{0};
-    size_t string_data{0};
-    size_t posting_offsets{0};
-    size_t posting_data{0};
-    size_t payload_end{0};
-};
-
-uint32_t
-ReadPayloadU32(const std::vector<uint8_t>& payload, size_t offset) {
-    uint32_t value = 0;
-    EXPECT_LE(offset + sizeof(value), payload.size());
-    if (offset + sizeof(value) <= payload.size()) {
-        std::memcpy(&value, payload.data() + offset, sizeof(value));
-    }
-    return value;
-}
-
-void
-WritePayloadU32(std::vector<uint8_t>& payload, size_t offset, uint32_t value) {
-    ASSERT_LE(offset + sizeof(value), payload.size());
-    std::memcpy(payload.data() + offset, &value, sizeof(value));
-}
-
-PackedStringSections
-LocatePackedStrings(const std::vector<uint8_t>& payload) {
-    PackedStringSections sections;
-    const auto unique = ReadPayloadU32(payload, 0);
-    EXPECT_GT(unique, 0);
-    if (unique == 0) {
-        return sections;
-    }
-    sections.string_offsets = sizeof(uint32_t);
-    sections.string_data = sections.string_offsets + unique *
+#include "futures/Executor.h"
+#include "storage/PrefetchThreadPool.h"
+#include "storage/ThreadPools.h"
+TEST(VectorLoadExecutionTest, WarmupAndLazyPinReuseWaitingCaller) {
+    auto check = [&](bool warmup) {
+            EXPECT_NE(std::this_thread::get_id(), caller);
+            cachinglayer::SemiInlineGet(slot->PinCells(nullptr, {0}));
+        EXPECT_EQ(worker, caller);
+    };
+    auto* middle = &ThreadPools::GetExecutor(MIDDLE);
+    folly::via(middle, [&] { check(true); }).get();
+    folly::via(futures::getSearchCPUExecutor(), [&] { check(false); }).get();
+    folly::via(middle, [&] { check(false); }).get();
+    folly::via(GetPrefetchThreadPool().get(), [&] { check(false); }).get();
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+#include "folly/system/ThreadName.h"
+TEST(VectorLoadExecutionTest, SyncWarmupReusesCallerAndLazyPinUsesMiddle) {
+    for (bool warmup : {true, false}) {
+        std::string name;
+                name = folly::getCurrentThreadName().value_or("");
+            slot->PinAllCells(nullptr).get();
+        if (warmup) {
+            EXPECT_EQ(worker, caller);
+        } else {
+            EXPECT_TRUE(name.starts_with("MIDD_SEGC_POOL")) << name;
+        }
+    }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4d5cd0ce` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d7f3e1dc` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

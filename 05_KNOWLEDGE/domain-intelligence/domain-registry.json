@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T01:02:51.808Z",
+  "last_updated": "2026-12-31T01:19:49.117Z",
   "total_records": 5068,
   "domains": {
     "A": {
@@ -12095,8 +12095,8 @@
       "title": "Technical Construction Intelligence: milvus-io/milvus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-milvus-io-milvus-technical-construction-intelligence-milvus-io-milvus-core-invar.md",
       "repository": "milvus-io/milvus",
-      "content_hash": "10663b8b08421081f67208f30079981f0d70210aae53474f7985fa1b5198d2fc",
-      "created_at": "2026-12-28T00:42:20.050Z"
+      "content_hash": "94daee7c53d6e22d0d31ab8394d2ae129ea45d6b328c7aff6862401eb9762cf5",
+      "created_at": "2026-12-31T01:19:38.477Z"
     },
     "DOM-D-E7346FF5": {
       "record_id": "DOM-D-E7346FF5",
@@ -12155,8 +12155,8 @@
       "title": "Technical Construction Intelligence: milvus-io-milvus-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-milvus-io-milvus-learnings-technical-construction-intelligence-milvus-io-milvus-.md",
       "repository": "milvus-io-milvus-learnings",
-      "content_hash": "8cd434461bfe24b2eff55c5ff4eec5304b8e65796c74d40c4487d8b79fa6ab8b",
-      "created_at": "2026-12-25T01:06:54.511Z"
+      "content_hash": "bd669c3bbfbfb3312b0c409994e46a26d5ac071e1bdda5849810be30437c0fa9",
+      "created_at": "2026-12-31T01:19:45.502Z"
     },
     "domain_intelligence-research-knowledge-intelligence-akatz-ai-minimax-h3-character-swap-lora-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-akatz-ai-minimax-h3-character-swap-lora-core-inv",
@@ -26239,8 +26239,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "995e2619462145380b86700ee54340b8a8af73431643506cabf0cdec97e9e686",
-      "created_at": "2026-12-30T23:18:43.147Z"
+      "content_hash": "80b4c7b136efb30f35b3f454e87c8bb2802a453572d122b1de012a2e0d469a30",
+      "created_at": "2026-12-31T01:19:49.117Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -29312,8 +29312,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-Embedding-0.6B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-embedding-0-6b-research-knowledge-intelligence-qwen-qwen3-embeddin.md",
       "repository": "Qwen/Qwen3-Embedding-0.6B",
-      "content_hash": "3f4710bed795d586f62043472a85f007717787b8c2c7075c7e3d69caa74fd6b4",
-      "created_at": "2026-12-22T21:12:09.776Z"
+      "content_hash": "e1b7931034b26be49194d5720ac25b3e045d6a1e44d1b066c3ed8fe6e4d2bcce",
+      "created_at": "2026-12-31T01:19:22.604Z"
     },
     "domain_intelligence-technical-construction-intelligence-apache-shardingsphere-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-apache-shardingsphere-core-invariants",
@@ -29348,8 +29348,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-embedding-0.6b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-embedding-0-6b-learnings-research-knowledge-intelligence-hf-qwen-q.md",
       "repository": "hf-qwen-qwen3-embedding-0.6b-learnings",
-      "content_hash": "9913d8161616ffd4d238565c5c748e07b674b14758dd9a0205b8abd9726d96e9",
-      "created_at": "2026-12-22T21:12:30.112Z"
+      "content_hash": "b561e4f2e8146069edb154fb741cd581d52abcd0268b9127c78e6e9cb0eb643a",
+      "created_at": "2026-12-31T01:19:43.328Z"
     },
     "domain_intelligence-technical-construction-intelligence-rqlite-rqlite-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-rqlite-rqlite-core-invariants",

@@ -22983,3 +22983,5 @@
 | `CYCLE-20261231-EXV3` | `2026-12-31T00:45:56.847Z` | `beclab/Olares` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16711` | Yes (`5e8dbe22...`) |
 | `CYCLE-20261231-04EF` | `2026-12-31T01:02:25.095Z` | `microsoft/Mage-VL-Cowork` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-microsoft-mage-vl-cowork-learnings.md` | Yes (`44259dd8...`) |
 | `CYCLE-20261231-0HB7` | `2026-12-31T01:02:41.827Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16712` | Yes (`20e5d286...`) |
+| `CYCLE-20261231-LX29` | `2026-12-31T01:19:22.017Z` | `Qwen/Qwen3-Embedding-0.6B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-embedding-0.6b-learnings.md` | Yes (`2a84668e...`) |
+| `CYCLE-20261231-M8WS` | `2026-12-31T01:19:37.372Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16713` | Yes (`1636b498...`) |

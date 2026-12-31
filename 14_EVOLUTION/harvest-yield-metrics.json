@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T01:02:41.838Z",
-  "total_cycles_completed": 21548,
-  "total_learnings_persisted": 21548,
-  "total_rules_promoted": 18072,
+  "last_updated": "2026-12-31T01:19:37.388Z",
+  "total_cycles_completed": 21550,
+  "total_learnings_persisted": 21550,
+  "total_rules_promoted": 18073,
   "history": [
-    {
-      "timestamp": "2026-12-30T06:22:49.883Z",
-      "repository": "dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8",
-      "learningId": "learn-huggingface-dealignai-deepseek-v4-1-flash-1017-uncensored-fp8",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T06:22:52.210Z",
-      "repository": "erkamyaman/rust-anything",
-      "learningId": "learn-github-erkamyaman-rust-anything",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-30T06:22:58.905Z",
       "repository": "NihilDigit/piko",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-31T01:02:41.838Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T01:19:22.034Z",
+      "repository": "Qwen/Qwen3-Embedding-0.6B",
+      "learningId": "learn-huggingface-qwen-qwen3-embedding-0-6b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T01:19:37.388Z",
+      "repository": "milvus-io/milvus",
+      "learningId": "learn-github-milvus-io-milvus",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

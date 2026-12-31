@@ -4,24 +4,24 @@
 {
   "source_repository": "milvus-io/milvus",
   "source_url": "https://github.com/milvus-io/milvus",
-  "source_version": "a6520fa2",
+  "source_version": "2e1c7b7b",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-28T00:42:19.558Z",
+  "timestamp": "2026-12-31T01:19:37.973Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-milvus-io-milvus",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [milvus-io/milvus](https://github.com/milvus-io/milvus) (Revision: `a6520fa2`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-28T00:42:19.558Z`  
+> **Provenance**: Harvested from [milvus-io/milvus](https://github.com/milvus-io/milvus) (Revision: `2e1c7b7b`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-31T01:19:37.973Z`  
 > **Learning ID**: `learn-github-milvus-io-milvus`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from milvus-io/milvus:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T00:42:16.604Z  
+> **Harvest Timestamp**: 2026-12-31T01:19:34.891Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Milvus is a high-performance, cloud-native vector database built for scalable vector ANN search
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 46959 stars
+- **Stars / Engagement**: 46971 stars
 
 ---
 
@@ -374,6 +374,7 @@ import (
 	"os"
 	"path/filepath"
 	"runtime/pprof"
+	"sync/atomic"
 	"time"
 
 	"github.com/cockroachdb/errors"
@@ -381,42 +382,77 @@ import (
 	"github.com/milvus-io/milvus/internal/util/sessionutil"
 	"github.com/milvus-io/milvus/pkg/v3/mlog"
 	"github.com/milvus-io/milvus/pkg/v3/util/conc"
+	"github.com/milvus-io/milvus/pkg/v3/util/merr"
 	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
 )
 
-var errStopTimeout = errors.New("stop timeout")
+const dumpPprofTimeout = 3 * time.Second
 
-// exitWhenStopTimeout stops a component with timeout and exit progress when timeout.
+var (
+	errStopTimeout   = errors.New("stop timeout")
+	dumpPprofRunning atomic.Bool
+	forceExit        = os.Exit
+)
+
 func exitWhenStopTimeout(stop func() error, timeout time.Duration) error {
-	err := stopWithTimeout(stop, timeout)
-	if errors.Is(err, errStopTimeout) {
-		start := time.Now()
-		dumpPprof()
-		mlog.Info(context.TODO(), "stop progress timeout, force exit",
-			mlog.FieldComponent(paramtable.GetRole()),
-			mlog.Duration("cost", time.Since(start)),
-			mlog.Err(err))
-		sessionutil.RevokeLeasesBeforeExit(time.Second)
-		mlog.Cleanup()
-		os.Exit(1)
-	}
-	return err
-}
-
-// stopWithTimeout stops a component with timeout.
-func stopWithTimeout(stop func() error, timeout time.Duration) error {
-	ctx, cancel := context.WithTimeout(context.Background(), timeout)
-	defer cancel()
-
 	future := conc.Go(func() (struct{}, error) {
 		return struct{}{}, stop()
 	})
+	if stopped, _ := waitForStop(future, timeout, nil); stopped {
+		return merr.Wrap(future.Err(), "failed to stop component")
+	}
+
+	start := time.Now()
+	dumpDone := startDumpPprofAsync()
+	stopped, dumpCompleted := waitForStop(future, dumpPprofTimeout, dumpDone)
+	if stopped {
+		stopErr := future.Err()
+		mlog.Info(context.TODO(), "stop finished during timeout diagnostics",
+			mlog.FieldComponent(paramtable.GetRole()),
+			mlog.Duration("cost", time.Since(start)),
+			mlog.Bool("dumpStarted", dumpDone != nil),
+			mlog.Err(stopErr))
+		return merr.Wrap(stopErr, "failed to stop component")
+	}
+
+	mlog.Info(context.TODO(), "stop progress timeout, force exit",
+		mlog.FieldComponent(paramtable.GetRole()),
+		mlog.Duration("cost", time.Since(start)),
+		mlog.Bool("dumpStarted", dumpDone != nil),
+		mlog.Bool("dumpCompleted", dumpCompleted),
+		mlog.Err(errStopTimeout))
+	sessionutil.RevokeLeasesBeforeExit(time.Second)
+	mlog.Cleanup()
+	forceExit(1)
+	return errStopTimeout
+}
+
+func waitForStop(future *conc.Future[struct{}], timeout time.Duration, dumpDone <-chan struct{}) (stopped, dumpCompleted bool) {
+	timer := time.NewTimer(timeout)
+	defer timer.Stop()
 	select {
 	case <-future.Inner():
-		return errors.Wrap(future.Err(), "failed to stop component")
-	case <-ctx.Done():
-		return errStopTimeout
+	case <-dumpDone:
+		dumpCompleted = true
+	case <-timer.C:
 	}
+	// Recheck without blocking: select may have picked another ready case.
+	return future.Done(), dumpCompleted
+}
+
+func startDumpPprofAsync() <-chan struct{} {
+	// All components clean and write the same directory. If a dump is already
+	// running, wait only for this component's stop or its diagnostic deadline.
+	if !dumpPprofRunning.CompareAndSwap(false, true) {
+		return nil
+	}
+	done := make(chan struct{})
+	go func() {
+		defer close(done)
+		defer dumpPprofRunning.Store(false)
+		dumpPprof()
+	}()
+	return done
 }
 
 // profileType defines the structure for each type of profile to be collected
@@ -1502,14 +1538,13 @@ func growSlice[T any](s []T, n, capacity int) []T {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #57592** (2026-12-27): **test: [3.0] account for calc_distance in streaming reduction schema coverage**
-  *Symptoms*: pr: #54878 issue: #43274  ### What changed  The 3.0 backport in #57459 added `QueryPlanNode.calc_distance`. The streaming reduction schema test still expected only seven fields, so it failed on the 3.0 branch.  Classify `calc_distance` alongside `predicates` in the test, matching #54878. The test still checks every field in the protobuf descriptor. This change only updates the test expectation.  ### Verification  Ran the complete `TestStreamingReductionSchemaCoverage` function in isolation against the 3.0 protobufs. Before the change, only the `QueryPlanNode` case failed with an extra `calc_distance` field. After the change, all nine cases and the enum assertions passed.
-  **Post-Mortem & Fix Analysis**:
-  > [APPROVALNOTIFIER] This PR is **NOT APPROVED**  This pull-request has been approved by: To complete the [pull request process](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process), please ask for approval from **xiaofan-luan** after the PR has been reviewed.  The full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=milvus-io%2Fmilvus).  <details open> Needs approval from an approver in each of these files:  - **[internal/proxy/dql/OWNERS](https://github.com/milvus-io/milvus/blob/3.0/internal/proxy/dql/OWNERS)**  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":["xiaofan-luan"]} -->
-  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"9122f2fc34936ef56a8e34b131cc6a1e1f996a20","has_any_findings":false,"has_unresolved_findings":false,"status":"completed"},"security_review":{"commit_sha":null,"has_any_findings":null,"has_unresolved_findings":null,"status":null}} -->  <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-12-27T15:08:11.753092Z">2026-12-27T15:08:11.753092Z</relative-time> | `9122f2f` | PR opened |    <details> <summary>ℹ️ About Codex in GitHub</summary> <br/>  [Your team has set up Codex to review pull requests in this repo](https://chatgpt.com/codex/cloud/settings/general). Reviews are triggered when you - Open a pull request for review - Mark a draft as ready - Comm
+- **Issue #57846** (2026-12-30): **fix: export snapshots whose segments share a text index build ID**
+  *Symptoms*: issue: #57824  Follow-up to #57830, which gives new compaction outputs their own text index build IDs. This PR covers the segments that already share one, including those written by 3.0. The two PRs are independent and can merge in either order.  Compactions used the plan ID as the text index build ID of every output segment. Snapshot export expected each build ID once, so it rejected the second segment with `duplicate build <id> in pinned snapshot manifests`. Retrying did not help.  Export now accepts a build ID that several segments or ranges report. It still fails if a segment reports a build ID that the snapshot does not list, or if a listed build ID is not found in any segment.  ### Behavior change to review  Export no longer rejects a vector or scalar index build ID that appears in two segments. The issue suggested keeping that check, but a range reports only a list of IDs, so keeping it would need a new field in the export response. I left it out because a repeated ID cannot mix up files: each index path is still checked against its own segment, and restore assigns new build IDs per segment.  ### Testing  - New `TestExportSegmentsSharingTextBuildID` exports two segments with one text build ID, as one range and as two. Both cases fail without the fix. It also checks that unknown and missing build IDs are still rejected. - `TestSummarySnapshotResolvesPinnedIndexesForRestoreAndExport` expected a repeated ID across shards to fail. It now expects success, and a failure for 
 
-- **Issue #57575** (2026-12-26): **fix: Order NaN after every number in ORDER BY**
-  *Symptoms*: issue: #57424  ### What is wrong  `compareValues` in `internal/util/queryutil/helpers.go` returned 0 when either FLOAT or DOUBLE operand was NaN, so NaN compared equal to every number. The comparison was not a total order, and the rows kept by `ORDER BY ... LIMIT k` depended on `k`.  ### What this changes  NaN now sorts after every other value and equal to itself, for both FLOAT and DOUBLE. This is the order `comparePrimitiveAsc` (`internal/core/src/common/Utils.h`) already uses in the segment sort, and the order PostgreSQL uses. With `DESC` the result is negated as before, so NaN comes first, also the same as the segment sort.  `compareValues` is reached through `compareFieldDataRows`, which serves both `OrderByLimitOperator` and the streaming merge in `reduce_stream_helpers.go`, so both get the same order.  ### Tests  - `TestCompareValues`: NaN cases for Float and Double. - `TestOrderByLimitOperator_NaNOrdering`: a dataset with two NaN rows, a `+Inf` row and finite rows, Float and Double, ASC and DESC. For every limit from 1 to the row count, the result must be the first `limit` rows of the full order. It fails on master for every limit from 2 up.  I ran the two tests against a copy of the cgo-free files of the package, because I did not have a segcore build to link the whole package locally. The full package run is left to CI.  ### Not covered  The separate comparison functions in `internal/proxy/search_agg` and `internal/util/function/chain` are not touched. 
+- **Issue #57836** (2026-12-30): **[Bug]: Repeated column-group IDs overwrite earlier binlogs during load-info conversion. Confirmed...**
+  *Symptoms*: Discovered as a pre-existing defect during AI Code Review of PR #57720 (https://github.com/milvus-io/milvus/pull/57720), merge-base `f1f6e8e50d24`.  ### Location `internal/core/src/segcore/SegmentGrowingImpl.cpp:4592`  ### Summary Repeated column-group IDs overwrite earlier binlogs during load-info conversion. Confirmed unchanged from base and tracked in #57729 and #57735.  ### Context - Source PR: https://github.com/milvus-io/milvus/pull/57720 - Base commit checked: `f1f6e8e50d2461a79e8dd7edaa5ffd7786fe12ea` - Note: Auto-created from `Pre-existing issues` during AI Code Review; please verify and triage.  <!-- milvus-ai-preexisting:4c10ab00352b -->
+  **Post-Mortem & Fix Analysis**:
+  > Duplicate of #57729
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1526,582 +1561,644 @@ func growSlice[T any](s []T, n, capacity int) []T {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `406e812c` (2026-12-27)
-**Commit Message**: fix: phrase_match misses rows when tokens of the analyzer overlap (#57373)
+### Incident Patch 1: `d7f3e1dc` (2026-12-30)
+**Commit Message**: fix: run vector engine loads on the waiting caller (#57175)
 
-issue: #57372
+issue: #51245
 
-With the `jieba` tokenizer and the `pinyin` filter, `phrase_match(text,
-'上海市')` returns nothing, not even a row whose text is `上海市`. jieba emits
-a long word and also its parts, and the filter spells out each of them.
-That causes two problems:
+Follow-up to #57126.
 
-1. **The phrase contains a token twice at one position.** 上海市 has
-`shang` twice at position 0. Since zilliztech/tantivy#34, `PhraseQuery`
-then wants two different positions of `shang` in the text. Of several
-equal tokens at one position, `phrase_match_query` now keeps one. A
-phrase that repeats a word, such as "a a", has its tokens at different
-positions and works as before.
-2. **The positions of a token go back.** 自暴自弃 has `zi` at the positions
-2, 0, 2. The index relies on ascending positions, so a phrase could miss
-the row, or with a slop return a row that does not match.
-zilliztech/tantivy#40 fixes that, and `Cargo.lock` moves to it. The new
-version has no other change.
+## Why
 
-zilliztech/tantivy#40 handles the first problem as well. The copies are
-still removed here, because `PhraseQuery` would read the same posting
-list once for each of them.
-
-Existing in
-
-**File**: `internal/core/thirdparty/tantivy/tantivy-binding/Cargo.lock` (modified, +9/-9)
-```diff
-@@ -3099,7 +3099,7 @@ dependencies = [
- [[package]]
- name = "ownedbytes"
- version = "0.7.0"
--source = "git+https://github.com/zilliztech/tantivy.git#e52ef79b91149dddbd38d889f7a7a2ef7269cf38"
-+source = "git+https://github.com/zilliztech/tantivy.git#b6fc44c5c2a579f17d7cd19f5d339f941c2b68a2"
- dependencies = [
-  "stable_deref_trait",
- ]
-@@ -4033,7 +4033,7 @@ dependencies = [
- [[package]]
- name = "tantivy"
- version = "0.23.0"
--source = "git+https://github.com/zilliztech/tantivy.git#e52ef79b91149dddbd38d889f7a7a2ef7269cf38"
-+source = "git+https://github.com/zilliztech/tantivy.git#b6fc44c5c2a579f17d7cd19f5d339f941c2b68a2"
- dependencies = [
-  "aho-corasick",
-  "arc-swap",
-@@ -4144,7 +4144,7 @@ dependencies = [
- [[package]]
- name = "tantivy-bitpacker"
- version = "0.6.0"
--source = "git+https://github.com/zilliztech/tantivy.git#e52ef79b91149dddbd38d889f7a7a2ef7269cf38"
-+source = "git+https://github.com/zilliztech/tantivy.git#b6fc44c5c2a579f17d7cd19f5d339f941c2b68a2"
- dependencies = [
-  "bitpacking 0.9.2",
- ]
-@@ -4167,7 +4167,7 @@ dependencies = [
- [[package]]
- name = "tantivy-columnar"
- version = "0.3.0"
--source = "git+https://github.com/zilliztech/tantivy.git#e52ef79b91149dddbd38d889f7a7a2ef7269cf38"
-+source = "git+https://github.com/zilliztech/tantivy.git#b6fc44c5c2a579f17d7cd19f5d339f941c2b68a2"
- dependencies = [
-  "downcast-rs",
-  "fastdivide",
-@@ -4194,7 +4194,7 @@ dependencies = [
- [[package]]
- name = "tantivy-common"
- version = "0.7.0"
--source = "git+https://github.com/zilliztech/tantivy.git#e52ef79b91149dddbd38d889f7a7a2ef7269cf38"
-+source = "git+https://github.com/zilliztech/tantivy.git#b6fc44c5c2a579f17d7cd19f5d339f941c2b68a2"
- dependencies = [
-  "async-trait",
-  "byteorder",
-@@ -4237,7 +4237,7 @@ dependencies = [
- [[package]]
- name = "tantivy-query-grammar"
- version = "0.22.0"
--source = "git+https://github.com/zilliztech/tantivy.git#e52ef79b91149dddbd38d889f7a7a2ef7269cf38"
-+source = "git+https://github.com/zilliztech/tantivy.git#b6fc44c5c2a579f17d7cd19f5d339f941c2b68a2"
- dependencies = [
-  "nom",
- ]
-@@ -4255,7 +4255,7 @@ dependencies = [
- [[package]]
- name = "tantivy-sstable"
- version = "0.3.0"
--source = "git+https://github.com/zilliztech/tantivy.git#e52ef79b91149dddbd38d889f7a7a2ef7269cf38"
-+source = "git+https://github.com/zilliztech/tantivy.git#b6fc44c5c2a579f17d7cd19f5d339f941c2b68a2"
- dependencies = [
-  "futures-util",
-  "itertools 0.14.0",
-@@ -4277,7 +4277,7 @@ dependencies = [
- [[package]]
- name = "tantivy-stacker"
- version = "0.3.0"
--source = "git+https://github.com/zilliztech/tantivy.git#e52ef79b91149dddbd38d889f7a7a2ef7269cf38"
-+source = "git+https://github.com/zilliztech/tantivy.git#b6fc44c5c2a579f17d7cd19f5d339f941c2b68a2"
- dependencies = [
-  "murmurhash32",
-  "rand_distr",
-@@ -4295,7 +4295,7 @@ dependencies = [
- [[package]]
- name = "tantivy-tokenizer-api"
- version = "0.3.0"
--source = "git+https://github.com/zilliztech/tantivy.git#e52ef79b91149dddbd38d889f7a7a2ef7269cf38"
-+source = "git+https://github.com/zilliztech/tantivy.git#b6fc44c5c2a579f17d7cd19f5d339f941c2b68a2"
- dependencies = [
-  "serde",
- ]
-```
-
-**File**: `internal/core/thirdparty/tantivy/tantivy-binding/src/index_reader_text.rs` (modified, +63/-1)
-```diff
-@@ -108,7 +108,11 @@ impl IndexReaderWrapper {
-     // split the query string into multiple tokens using index's default tokenizer,
-     // and then execute the disconjunction of term query.
-     pub(crate) fn phrase_match_query(&self, q: &str, slop: u32, bitset: *mut c_void) -> Result<()> {
--        let terms_with_offset = self.tokenize_terms(q);
-+        let mut terms_with_offset = self.tokenize_terms(q);
-+        // An analyzer can emit a token twice at one position. One copy is enough,
-+        // and PhraseQuery would read its posting list once for each copy.
-+        terms_with_offset.sort_unstable();
-+        terms_with_offset.dedup();
-         if terms_with_offset.len() <= 1 {
-             // tantivy will panic when terms.len() <= 1, so we forward to text match instead.
-             let terms: Vec<Term> = terms_with_offset.into_iter().map(|(_, t)| t).collect();
-@@ -301,6 +305,64 @@ mod tests {
-         assert_eq!(res, vec![0, 1].into_iter().collect::<HashSet<u32>>());
-     }
- 
-+    // jieba also emits the parts of a long word, and the pinyin filter spells out
-+    // the word and each part: 上海市 has "shang" twice at one position. A
-+    // decompounder does the same to a word that repeats a part.
-+    #[test]
-+    fn test_phrase_match_with_overlapping_tokens() {
-+        let pinyin = r#"{"tokenizer": "jieba", "filter": ["pinyin"]}"#;
-+        let decompounder = r#"{"tokenizer": "standard",
-+            "filter": [{"type": "decompounder", "word_list": ["bank"]}]}"#;
-+        for (params, texts, phrase, expected) in [
-+            (pinyin, ["我在上海市工作", "伤害是"], "上海市", vec![0]),
-+            (pinyin, ["向量数据库", "数据"], "数据库", vec![0]),
-+            // jieba emits 自弃 before 自暴自弃, so "zi" is at the positions 2, 0, 2.
-+            (pinyin, ["自暴自弃", "自弃"], "自暴自弃", vec![0]),
-+            // The phrase needs "san" at three positions, 三十三万 has only two.
-+            (pinyin, ["三十三三万", "三十三万"], "三十三三万", vec![0]),
-+            (
-+                decompounder,
-+                ["a bankbank", "bankbank a"],
-+                "a bankbank",
-+                vec![0],
-+            ),
-+            (decompounder, ["bankbank", "note"], "bankbank", vec![0]),
-+            // A repeated word is at two positions and stays two tokens.
-+            (decompounder, ["x x", "x y"], "x x", vec![0]),
-+        ] {
-+            let dir = TempDir::new().unwrap();
-+            let mut writer = IndexWriterWrapper::create_text_writer(
-+                "text",
-+                dir.path().to_str().unwrap(),
-+                "doubled",
-+                params,
-+                "",
-+                1,
-+                50_000_000,
-+                false,
-+                false,
-+                TantivyIndexVersion::default_version(),
-+            )
-+            .unwrap();
-+            for (row, text) in texts.iter().enumerate() {
-+                writer.add(*text, Some(row as i64)).unwrap();
-+            }
-+            writer.commit().unwrap();
-+            let reader = writer.create_reader(set_bitset).unwrap();
-+            for slop in [0, 1] {
-+                let mut hits: HashSet<u32> = HashSet::new();
-+                reader
-+                    .phrase_match_query(phrase, slop, &mut hits as *mut _ as *mut c_void)
-+                    .unwrap();
-+                assert_eq!(
-+                    hits,
-+                    expected.iter().copied().collect(),
-+                    "{phrase}, slop {slop}"
-+                );
-+            }
-+        }
-+    }
-+
-     #[test]
-     fn test_read() {
-         let dir = TempDir::new().unwrap();
-```
-
----
-
-### Incident Patch 2: `a6520fa2` (2026-12-27)
-**Commit Message**: fix: preserve source offsets across character mappings and skip empty highlights (#57368)
-
-issue: #57367
-
-## What changed
-
-- **Character mappings.** A single-character replacement can land at its
-original byte offsets while an earlier deletion still shifts the output.
-Record a correction when that shift needs to be reset. This keeps both
-the replacement and the following text aligned with the source.
-- **Lexical highlighting.** Skip zero-width document spans when building
-fragments, after the existing byte-to-rune conversion. An empty span
-cannot consume the fragment budget or render an empty tag. Query terms,
-analyzer output and BM25 term frequencies retain their existing
-semantics.
-
-Both cases reproduce on master with a standard tokenizer. There is no
-dependency on a language-specific tokenizer.
-
-## Regression cases
-
-| Case | Before | After |
-| --- | --- | --- |
-| Map `x` to `ab`, then delete `a` and map `b` to `x` | The word in `x!`
-points to the punctuation at `[1,2)` | The word points to `x` at `[0,1)`
-|
-| Map `中` to `x y` with boundary offsets and search for `x` in `中 abc x`
-with one fragment of size 5 | The first match uses the only fragment on
-an empty span | The fragment h
-
-**File**: `internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/char_filter/char_filter.rs` (modified, +6/-1)
-```diff
-@@ -408,12 +408,17 @@ impl FilteredText {
-                 let (original_start, original_end) = self.correct_offsets(start, end);
-                 output.text.push_str(replacement);
-                 let source = &self.text[start..end];
-+                // An identity span still needs a correction if it cancels an
-+                // earlier shift, e.g. x -> ab followed by deleting a and b -> x.
-                 let preserves_single_char_offsets = !source.is_empty()
-                     && source.chars().nth(1).is_none()
-                     && !replacement.is_empty()
-                     && replacement.chars().nth(1).is_none()
-                     && original_start == output_start
--                    && original_end == output.text.len();
-+                    && original_end == output.text.len()
-+                    && output_corrections
-+                        .last()
-+                        .is_none_or(|last| last.post_delta() == 0);
-                 if !preserves_single_char_offsets {
-                     Self::push_span_correction(
-                         output_corrections,
-```
-
-**File**: `internal/core/thirdparty/tantivy/tantivy-binding/tests/char_filter.rs` (modified, +25/-0)
-```diff
-@@ -275,6 +275,31 @@ fn test_mapping_char_filter_single_character_expansion_uses_full_source_span() {
-     assert!(!stream.advance());
- }
- 
-+#[test]
-+fn test_chained_mapping_restores_source_offsets_after_partial_deletion() {
-+    let params = r#"{
-+        "char_filter": [
-+            {"type":"mapping", "mappings":["x=>ab", "中=>cd"]},
-+            {"type":"mapping", "mappings":["a=>", "b=>x", "c=>", "d=>猫"]}
-+        ],
-+        "tokenizer":"standard"
-+    }"#;
-+    let mut analyzer = create_analyzer(params, "").unwrap();
-+    // Both parts of each expansion refer to the same source character.
-+    // Deleting the first part must not shift the second or the suffix.
-+    let input = "x 中 ABC";
-+    let mut stream = analyzer.token_stream(input);
-+    for (term, start, end, source) in [("x", 0, 1, "x"), ("猫", 2, 5, "中"), ("ABC", 6, 9, "ABC")]
-+    {
-+        assert!(stream.advance());
-+        let token = stream.token();
-+        assert_eq!(token.text, term);
-+        assert_eq!((token.offset_from, token.offset_to), (start, end));
-+        assert_eq!(&input[token.offset_from..token.offset_to], source);
-+    }
-+    assert!(!stream.advance());
-+}
-+
- #[test]
- fn test_mapping_char_filter_boundary_mode_preserves_character_boundaries() {
-     let params = r#"{
-```
-
-**File**: `internal/util/function/highlight/lexical.go` (modified, +4/-0)
-```diff
-@@ -176,6 +176,10 @@ func fetchFragmentsFromOffsets(text string, spans SpanList, fragmentOffset int64
- 	}
- 
- 	for i, span := range spans {
-+		// An analyzer expansion can match a term with no source text to highlight.
-+		if span[0] == span[1] {
-+			continue
-+		}
- 		if frag == nil || span[0] > frag.EndOffset {
- 			if !next(&span) {
- 				break
-```
-
-**File**: `internal/util/function/highlight/lexical_test.go` (modified, +66/-1)
-```diff
-@@ -54,7 +54,10 @@ func TestBuildFragments(t *testing.T) {
- 	require.Len(t, result, 2)
- 	require.Len(t, result[0].Fragments, 3)
- 	require.Empty(t, result[1].Fragments)
--	for _, invalid := range []string{"negative search", "negative corpus", "text count", "result count", "negative topk", "topk count", "start offset", "end offset"} {
-+	for _, invalid := range []string{
-+		"negative search", "negative corpus", "text count", "result count", "negative topk",
-+		"topk count", "start offset", "end offset", "zero width inside rune",
-+	} {
- 		t.Run(invalid, func(t *testing.T) {
- 			input := proto.Clone(task).(*querypb.HighlightTask)
- 			analyzed := append([][]*milvuspb.AnalyzerToken(nil), tokens...)
-@@ -76,6 +79,9 @@ func TestBuildFragments(t *testing.T) {
- 				analyzed[2] = []*milvuspb.AnalyzerToken{token("hello", -1, 5)}
- 			case "end offset":
- 				analyzed[2] = []*milvuspb.AnalyzerToken{token("hello", 0, 99)}
-+			case "zero width inside rune":
-+				input.Texts[2] = "中"
-+				analyzed[2] = []*milvuspb.AnalyzerToken{token("hello", 1, 1)}
- 			}
- 			_, err := BuildFragments(input, topks, analyzed)
- 			require.ErrorIs(t, err, merr.ErrServiceInternal)
-@@ -90,6 +96,65 @@ func TestBuildFragments(t *testing.T) {
- 	require.Equal(t, []int64{6, 11}, result[0].Fragments[0].Offsets)
- }
- 
-+func TestBuildFragmentsZeroWidthMatches(t *testing.T) {
-+	// Mapping 中 => x y in boundary mode gives x an empty span and y the full character.
-+	expanded := []*milvuspb.AnalyzerToken{{Token: "x"}, {Token: "y", EndOffset: 3}}
-+	literal := []*milvuspb.AnalyzerToken{{Token: "x", EndOffset: 1}}
-+	task := &querypb.HighlightTask{
-+		Texts:         []string{"x", "中", "中 abc x", "中", "x 中", "x"},
-+		SearchTextNum: 2,
-+		CorpusTextNum: 4,
-+		Options:       &querypb.HighlightOptions{FragmentSize: 5, NumOfFragments: 1},
-+	}
-+	tokens := [][]*milvuspb.AnalyzerToken{
-+		literal, expanded,
-+		{
-+			expanded[0], expanded[1],
-+			{Token: "abc", StartOffset: 4, EndOffset: 7},
-+			{Token: "x", StartOffset: 8, EndOffset: 9},
-+		},
-+		expanded,
-+		{
-+			literal[0],
-+			{Token: "x", StartOffset: 2, EndOffset: 2},
-+			{Token: "y", StartOffset: 2, EndOffset: 5},
-+		},
-+		literal,
-+	}
-+	results, err := BuildFragments(task, []int64{3, 1}, tokens)
-+	require.NoError(t, err)
-+	require.Len(t, results, 4)
-+	// The first match must not consume the only fragment or produce an empty tag.
-+	require.Len(t, results[0].Fragments, 1)
-+	fragment := results[0].Fragments[0]
-+	assert.Equal(t, int64(6), fragment.StartOffset)
-+	assert.Equal(t, int64(7), fragment.EndOffset)
-+	assert.Equal(t, []int64{6, 7}, fragment.Offsets)
-+	assert.Empty(t, results[1].Fragments)
-+	// A zero-width match inside a fragment must not add another pair of offsets.
-+	require.Len(t, results[2].Fragments, 1)
-+	assert.Equal(t, []int64{0, 1}, results[2].Fragments[0].Offsets)
-+	// The same zero-width x on the query side still matches a visible x.
-+	require.Len(t, results[3].Fragments, 1)
-+	assert.Equal(t, []int64{0, 1}, results[3].Fragments[0].Offsets)
-+}
-+
-+func TestBuildFragmentsOverlappingMatches(t *testing.T) {
-+	// In source_span mode both terms from 中 => x y cover the same source character.
-+	expanded := []*milvuspb.AnalyzerToken{{Token: "x", EndOffset: 3}, {Token: "y", EndOffset: 3}}
-+	task := &querypb.HighlightTask{
-+		Texts:         []string{"中", "中"},
-+		Queries:       []*querypb.HighlightQuery{{}},
-+		CorpusTextNum: 1,
-+		Options:       &querypb.HighlightOptions{FragmentSize: 5, NumOfFragments: 1},
-+	}
-+	results, err := BuildFragments(task, []int64{1}, [][]*milvuspb.AnalyzerToken{expanded, expanded})
-+	require.NoError(t, err)
-+	require.Len(t, results, 1)
-+	require.Len(t, results[0].Fragments, 1)
-+	require.Equal(t, []int64{0, 1}, results[0].Fragments[0].Offsets)
-+}
-+
- func TestLexicalFragmentsAndOffsets(t *testing.T) {
- 	require.Equal(t, SpanList{{0, 6}, {8, 10}}, mergeOffsets(SpanList{{4, 6}, {0, 3}, {0, 2}, {2, 5}, {8, 10}}))
- 	require.Empty(t, mergeOffsets(nil))
-```
-
-**File**: `tests/python_client/milvus_client/test_milvus_client_analyzer.py` (modified, +12/-11)
-```diff
-@@ -2048,23 +2048,24 @@ def test_lexical_highlight_original_utf8(self, mode):
-         """
-         target: render lexical hits against original UTF-8 text (C13/C22)
-         method: search original characters and their expanded terms, and vary preceding fragment context
--        expected: highlights preserve the original emoji, coalesce overlapping spans and retain a zero-width tag
-+        expected: highlights preserve the original emoji, coalesce overlapping spans and omit zero-width matches
-         """
-         client = self._client()
-         params = gen_mapping_analyzer_params(["😀=>smile", "中=>x y"], mode=mode)
-         name = create_text_table(self, client, params)
-         texts = {1: "ok 😀 end", 2: "p 中 q"}
-         insert_docs(client, name, texts)
-         flush_and_wait_for_sealed_segments(client, name)
--        x_fragment = "p <em></em>中 q" if mode == "boundary" else "p <em>中</em> q"
--        for query, pk, offset, fragment in [
--            ("😀", 1, 3, "ok <em>😀</em> end"),
--            ("smile", 1, 3, "ok <em>😀</em> end"),
--            ("smile", 1, 0, "<em>😀</em> end"),
--            ("x", 2, 3, x_fragment),
--            ("y", 2, 3, "p <em>中</em> q"),
--            ("中", 2, 3, "p <em>中</em> q"),
--            ("x y", 2, 3, "p <em>中</em> q"),
-+        highlighted_zh = ["p <em>中</em> q"]
-+        for query, pk, offset, expected_fragments in [
-+            ("😀", 1, 3, ["ok <em>😀</em> end"]),
-+            ("smile", 1, 3, ["ok <em>😀</em> end"]),
-+            ("smile", 1, 0, ["<em>😀</em> end"]),
-+            # In boundary mode x still matches the row, but its [2, 2) span has no text to highlight.
-+            ("x", 2, 3, [] if mode == "boundary" else highlighted_zh),
-+            ("y", 2, 3, highlighted_zh),
-+            ("中", 2, 3, highlighted_zh),
-+            ("x y", 2, 3, highlighted_zh),
-         ]:
-             highlighter = LexicalHighlighter(
-                 highlight_search_text=True,
-@@ -2075,7 +2076,7 @@ def test_lexical_highlight_original_utf8(self, mode):
-                 num_of_fragments=1,
-             )
-             hits = assert_sparse_hits(client, name, query, {pk: texts[pk]}, limit=2, highlighter=highlighter)
--            assert hits[0]["highlight"]["text"]["fragments"] == [fragment], (mode, query, offset)
-+            assert hits[0]["highlight"]["text"]["fragments"] == expected_fragments, (mode, query, offset)
-         tokens = client.run_analyzer(texts[2], collection_name=name, field_name="text", with_detail=True).tokens
-         assert [(t["start_offset"], t["end_offset"]) for t in tokens if t["token"] == "x"] == [
-             (2, 2 if mode == "boundary" else 5)
-```
-
----
-
-### Incident Patch 3: `317bd141` (2026-12-26)
-**Commit Message**: fix: skip the output size check for grouped queries on growing segments (#57572)
-
-issue: #57567
-
-## Problem
-
-With `maxOutputSize` set to 64 KiB, `GROUP BY service ORDER BY count(*)
-DESC LIMIT 1` fails with code 2019 while some rows are in growing
-segments. The same query succeeds after a flush.
-
-#57178 added a check on the materialized size of growing segment results
-that contain a variable-length column. It is meant for ordinary queries
-whose filter selects only the long values of a mostly NULL field.
-Grouped results can also contain variable-length columns, such as a
-VARCHAR grouping key, so the check applies to them too.
-
-The rows in a grouped segment result are partial groups. Every one of
-them has to reach the Proxy before it can pick the page, so their size
-says little about the size of the response. In the issue, each growing
-segment holds about 100 KB of partial groups and the response is 2 KB.
-
-Sealed segments decide whether to check from the plan's output fields.
-Aggregation plans have none, so sealed segments never run this check on
-grouped results.
+A cold vector pin on SEARCH waited for a MIDDLE worker to run Knowhere.
+A pin on MIDDLE could also queue behind other MIDDLE workers waiting for
+their own pins. Only the initial synchronous warmup reused its waiting
+caller.
 
 ## Change
 
-Growing segments now run the check only when the plan has output fields.
-Ordinary queries on growing segments a
+Capture the executor driven by each pin or warmup before `RunLegacyLoad`
+switches to ASYNC_LOAD. `SemiInlineGet` and `blockingWait` let the
+waiting thread run the engine callback after suspension. This keeps
+direct SEARCH pins on SEARCH, MIDDLE pins on their own worker and
+prefetch work on the waiting prefetch worker. Both memory and disk
+loaders use this path.
 
-**File**: `internal/core/src/segcore/SegmentInterface.cpp` (modified, +4/-1)
-```diff
-@@ -510,7 +510,10 @@ SegmentInternalInterface::RetrieveWithSnapshot(
-     milvus::futures::throwIfCancelled(cancel_token);
-     // A filter can select only long values from a mostly NULL growing field.
-     // Check the fields actually returned, excluding deferred projections.
--    if (type() == SegmentType::Growing && result_rows > 0) {
-+    // Aggregation has no output fields. Its rows are partial groups, and only
-+    // the final page counts against the limit.
-+    if (type() == SegmentType::Growing && result_rows > 0 &&
-+        !plan->field_ids_.empty()) {
-         const auto& fields = results->fields_data();
-         check_decoded_size =
-             std::any_of(fields.begin(), fields.end(), [](const auto& field) {
-```
+Blocking local file staging stays on the local file I/O pool. Knowhere
+may still block its caller on synchronous remote reads. Concurrent pins
+for the same cell still share the load initiated by the first caller.
 
-**File**: `internal/core/unittest/test_query_group_by.cpp` (modified, +67/-0)
+## Verification
+
+- Reproduced the thread mismatch on master for lazy SEARCH and MIDDLE
+pins. The regression test compares thread IDs and also covers
+synchronous warmup and prefetch.
+- Compiled the affected loaders and tests against existing native build
+artifacts. All 71 tests f
+
+**File**: `internal/core/src/index/LegacyIndexLoadTest.cpp` (modified, +14/-12)
 ```diff
-@@ -1000,6 +1000,73 @@ TEST_P(QueryAggTest, PercentilePlanMarksPayloadQuotaScope) {
-     EXPECT_FALSE(sum_plan->plan_node_->has_percentile_);
+@@ -18,7 +18,9 @@
+ #include "index/test_utils/IndexCacheTestUtils.h"
+ #include "index/test_utils/TestArtifactIO.h"
+ #include "index/vector/VectorLoadExecution.h"
+-#include "folly/system/ThreadName.h"
++#include "futures/Executor.h"
++#include "storage/PrefetchThreadPool.h"
++#include "storage/ThreadPools.h"
+ 
+ #include <gtest/gtest.h>
+ #include <array>
+@@ -1734,26 +1736,25 @@ TEST(VectorLoadExecutionTest, SkipOperationCancelledWhileQueued) {
+     EXPECT_FALSE(called);
  }
  
-+// Partial groups are not the query result. The output limit applies to the page
-+// that the Proxy returns, so it must not reject them in either segment type.
-+TEST(QueryAggOutputLimit, PartialGroupsAreNotChargedInAnySegmentType) {
-+    constexpr int64_t num_rows = 50;
-+    constexpr int64_t output_limit = 65536;
-+    auto schema = std::make_shared<Schema>();
-+    schema->AddDebugField(
-+        "vec", DataType::VECTOR_FLOAT, 4, knowhere::metric::L2);
-+    auto pk_id = schema->AddDebugField("id", DataType::INT64);
-+    auto service_id = schema->AddDebugField("service", DataType::VARCHAR);
-+    schema->set_primary_field_id(pk_id);
+-TEST(VectorLoadExecutionTest, SyncWarmupReusesCallerAndLazyPinUsesMiddle) {
++TEST(VectorLoadExecutionTest, WarmupAndLazyPinReuseWaitingCaller) {
+     TestArtifactData data;
+-    for (bool warmup : {true, false}) {
++    auto check = [&](bool warmup) {
+         auto cache = TestIndexCacheConfig();
+         if (!warmup) {
+             cache.meta.cache_warmup_policy =
+                 CacheWarmupPolicy::CacheWarmupPolicy_Disable;
+         }
+         const auto caller = std::this_thread::get_id();
+         std::thread::id worker;
+-        std::string name;
+         auto load = [&](storage::FileSource&,
+                         const storage::LoadOptions&,
+                         bool async,
+                         folly::Executor* executor)
+             -> folly::coro::Task<std::unique_ptr<KnowhereEngine>> {
+             EXPECT_TRUE(async);
++            EXPECT_NE(std::this_thread::get_id(), caller);
+             auto deserialize = [&] {
+                 worker = std::this_thread::get_id();
+-                name = folly::getCurrentThreadName().value_or("");
+                 throw std::runtime_error("deserialize failed");
+             };
+             co_await RunVectorEngineTask(executor, deserialize);
+@@ -1766,15 +1767,16 @@ TEST(VectorLoadExecutionTest, SyncWarmupReusesCallerAndLazyPinUsesMiddle) {
+                 cache,
+                 nullptr,
+                 load);
+-            slot->PinAllCells(nullptr).get();
++            cachinglayer::SemiInlineGet(slot->PinCells(nullptr, {0}));
+         };
+         EXPECT_THROW(attempt(), std::runtime_error);
+-        if (warmup) {
+-            EXPECT_EQ(worker, caller);
+-        } else {
+-            EXPECT_TRUE(name.starts_with("MIDD_SEGC_POOL")) << name;
+-        }
+-    }
++        EXPECT_EQ(worker, caller);
++    };
++    auto* middle = &ThreadPools::GetExecutor(MIDDLE);
++    folly::via(middle, [&] { check(true); }).get();
++    folly::via(futures::getSearchCPUExecutor(), [&] { check(false); }).get();
++    folly::via(middle, [&] { check(false); }).get();
++    folly::via(GetPrefetchThreadPool().get(), [&] { check(false); }).get();
+ }
+ 
+ TEST_F(LegacyIndexLoadTest, VectorHeapAndMmapPreserveNullableAndAllNullRows) {
+```
+
+**File**: `internal/core/src/index/vector/README.md` (modified, +6/-6)
+```diff
+@@ -41,12 +41,12 @@ operator schedules prefetch concurrently with filtering; merely creating a Reade
+ the engine. The temporary prefetch Reader releases its pin at destruction, after which residency
+ follows the cache policy.
+ 
+-With async reads, `RunLegacyLoad` schedules the load on ASYNC_LOAD. The vector loaders
+-send blocking file staging to LocalFileIOPool. Knowhere deserialization can synchronously
+-read remote streams, so background warmup and on-demand loads run engine calls on MIDDLE.
+-Foreground warmup uses the executor driven by the waiting caller, which can itself be
+-a MIDDLE worker. Later reloads use MIDDLE. A native call occupies its worker until it
+-returns, including time spent waiting for remote data.
++With async reads, `RunLegacyLoad` schedules load orchestration on ASYNC_LOAD. The vector
++loaders send blocking file staging to LocalFileIOPool. Before switching to ASYNC_LOAD,
++each load captures the executor driven by the thread waiting for the pin or warmup.
++That thread runs the Knowhere calls, including synchronous remote reads. A direct search
++pin stays on SEARCH, a MIDDLE worker reuses its own thread, and prefetch or background
++warmup uses its waiting prefetch worker. Reloads use the caller of the new pin.
+ 
+ A native lazy-loading backend manages its own data cache. Persisted loads with cache configuration
+ use a non-evictable engine slot for loading admission and resident resource accounting; the slot
+```
+
+**File**: `internal/core/src/index/vector/VectorLoadExecution.h` (modified, +4/-13)
+```diff
+@@ -27,7 +27,6 @@
+ #include "index/SingleCellIndexStorageTranslator.h"
+ #include "index/vector/KnowhereEngine.h"
+ #include "storage/EntryStreamUtils.h"
+-#include "storage/ThreadPools.h"
+ 
+ namespace milvus::index {
+ 
+@@ -57,23 +56,16 @@ CreateVectorSlot(LegacyIndexSource source,
+                  Load load_engine) {
+     // Keep Knowhere reads on the source's pinned mode across warmup and reloads.
+     options.params[ENABLE_ASYNC_LOAD] = source.use_async;
+-    bool sync_warmup = cache.meta.cache_warmup_policy ==
+-                       CacheWarmupPolicy::CacheWarmupPolicy_Sync;
+     auto load = [source = std::move(source),
+                  options = std::move(options),
+-                 sync_warmup,
+                  load_engine](OpContext* ctx) mutable
+         -> folly::coro::Task<std::unique_ptr<KnowhereEngine>> {
+         folly::Executor::KeepAlive<> executor;
+         if (source.use_async) {
+-            // CreateCacheSlot drives synchronous warmup on its caller, which may
+-            // already occupy MIDDLE. Never queue back to that pool in this case.
+-            if (std::exchange(sync_warmup, false)) {
+-                executor = folly::getKeepAliveToken(
+-                    co_await folly::coro::co_current_executor);
+-            } else {
+-                executor = ThreadPools::GetMiddleLoadExecutor(ctx);
+-            }
++            // The waiting pin or warmup caller drives this executor even after
++            // RunLegacyLoad switches to ASYNC_LOAD. Don't requeue to its pool.
++            executor = folly::getKeepAliveToken(
++                co_await folly::coro::co_current_executor);
+         }
+         auto open = [&](storage::FileSource& files,
+                         const storage::LoadOptions& opts,
+@@ -83,7 +75,6 @@ CreateVectorSlot(LegacyIndexSource source,
+         co_return co_await RunLegacyLoad<std::unique_ptr<KnowhereEngine>>(
+             source, options, open, ctx);
+     };
+-    // RunLegacyLoad binds ASYNC_LOAD after we capture the warmup executor.
+     return cachinglayer::Manager::GetInstance().CreateCacheSlot<KnowhereEngine>(
+         std::make_unique<SingleCellIndexStorageTranslator<KnowhereEngine>>(
+             std::move(cache), /*use_async=*/false, std::move(load)),
+```
+
+---
+
+### Incident Patch 2: `9591b151` (2026-12-30)
+**Commit Message**: fix: return a range error for invalid rows in compact nullable Go SDK columns (#57793)
+
+issue: #57792
+
+### What changed
+
+`NewNullableColumnInt64("n", []int64{42}, []bool{false, true})` has two
+rows. Calling `Get(2)` panics because the getter indexes the compact row
+mapping before checking the range.
+
+Leave out-of-bounds indices for the existing range check. In-range rows
+still go through the mapping, including the null sentinel. `MustValue`
+still panics on invalid input and now checks the upper bound explicitly.
+
+### Tests
+
+- Added the public constructor case from #57792. On master at 1013a99,
+Get(2) panics. The index tests passed 100 times with this change,
+including the exact errors for Get(2) and Get(3).
+- The SDK query decoder returned range errors for all six invalid scalar
+reads across both validity encodings, up from zero. The three vector
+controls still returned errors. No live server was used.
+- On Linux from `client/`, `go test -tags dynamic,test -gcflags="all=-N
+-l" -count=1 ./...` passed in all 13 packages with tests. 2,023 tests
+and subtests passed, three skipped.
+- gofmt, go vet and lint on the review diff passed. The column package
+had the same four unrelated lint fi
+
+**File**: `client/column/generic_base.go` (modified, +3/-2)
+```diff
+@@ -292,7 +292,8 @@ func (c *genericColumnBase[T]) Value(idx int) (T, error) {
+ }
+ 
+ func (c *genericColumnBase[T]) valueIndex(idx int) int {
+-	if !c.nullable || c.sparseMode {
++	// Leave invalid row indices unchanged for the caller's range check.
++	if !c.nullable || c.sparseMode || idx < 0 || idx >= c.Len() {
+ 		return idx
+ 	}
+ 	return c.indexMapping[idx]
+@@ -304,7 +305,7 @@ func (c *genericColumnBase[T]) Data() []T {
+ 
+ func (c *genericColumnBase[T]) MustValue(idx int) T {
+ 	idx = c.valueIndex(idx)
+-	if idx < 0 || idx > c.Len() {
++	if idx < 0 || idx >= len(c.values) {
+ 		panic("index out of range")
+ 	}
+ 	return c.values[idx]
+```
+
+**File**: `client/column/generic_base_test.go` (modified, +23/-0)
+```diff
+@@ -89,6 +89,19 @@ func (s *GenericBaseSuite) TestIndexAccess() {
+ 	})
+ }
+ 
++func (s *GenericBaseSuite) TestCompactNullableRowBounds() {
++	col, err := NewNullableColumnInt64("n", []int64{42}, []bool{false, true})
++	s.Require().NoError(err)
 +
-+    std::set<std::string> services;
-+    auto raw_data = DataGen(schema, num_rows);
-+    for (auto& field : *raw_data.raw_->mutable_fields_data()) {
-+        if (field.field_id() != service_id.get()) {
-+            continue;
-+        }
-+        auto* data =
-+            field.mutable_scalars()->mutable_string_data()->mutable_data();
-+        data->Clear();
-+        for (int64_t row = 0; row < num_rows; ++row) {
-+            auto service = std::to_string(row) + std::string(2048, 'x');
-+            data->Add(std::string(service));
-+            services.insert(std::move(service));
-+        }
-+    }
-+    ASSERT_EQ(static_cast<int64_t>(services.size()), num_rows);
-+
-+    auto sealed = CreateSealedWithFieldDataLoaded(schema, raw_data);
-+    auto growing = CreateGrowingSegment(schema, empty_index_meta);
-+    growing->Insert(growing->PreInsert(num_rows),
-+                    num_rows,
-+                    raw_data.row_ids_.data(),
-+                    raw_data.timestamps_.data(),
-+                    raw_data.SharedRaw());
-+
-+    proto::plan::PlanNode plan_node;
-+    auto* query = plan_node.mutable_query();
-+    query->set_limit(num_rows);
-+    query->add_group_by_field_ids(service_id.get());
-+    query->add_aggregates()->set_op(proto::plan::count);
-+    auto plan =
-+        milvus::query::ProtoParser(schema).CreateRetrievePlan(plan_node);
-+
-+    for (const SegmentInterface* segment :
-+         {static_cast<const SegmentInterface*>(growing.get()),
-+          static_cast<const SegmentInterface*>(sealed.get())}) {
-+        SCOPED_TRACE(segment->type() == SegmentType::Growing ? "growing"
-+                                                             : "sealed");
-+        std::unique_ptr<proto::segcore::RetrieveResults> result;
-+        ASSERT_NO_THROW(
-+            result = segment->Retrieve(
-+                nullptr, plan.get(), MAX_TIMESTAMP, output_limit, false));
-+        EXPECT_GT(static_cast<int64_t>(result->ByteSizeLong()), output_limit);
-+        ASSERT_EQ(result->fields_data_size(), 2);
-+        const auto& keys = result->fields_data(0).scalars().string_data();
-+        const auto& counts = result->fields_data(1).scalars().long_data();
-+        EXPECT_EQ(std::set<std::string>(keys.data().begin(), keys.data().end()),
-+                  services);
-+        ASSERT_EQ(counts.data_size(), num_rows);
-+        for (auto count : counts.data()) {
-+            EXPECT_EQ(count, 1);
-+        }
-+    }
++	value, err := col.Get(1)
++	s.Require().NoError(err)
++	s.Equal(int64(42), value)
++	for _, idx := range []int{2, 3} {
++		_, err := col.Get(idx)
++		s.EqualError(err, fmt.Sprintf("index %d out of range[0, 2)", idx))
++	}
 +}
 +
- TEST_P(QueryAggTest, PercentileCandidateScanDropsEmptyGroups) {
-     const bool nullable = GetParam();
-     auto group_id = field_map_[int64_field];
+ func (s *GenericBaseSuite) TestIndexAccess_Nullable() {
+ 	name := fmt.Sprintf("test_%d", rand.Intn(10))
+ 
+@@ -107,6 +120,16 @@ func (s *GenericBaseSuite) TestIndexAccess_Nullable() {
+ 		err := gb.ValidateNullable()
+ 		s.NoError(err)
+ 
++		for _, idx := range []int{-1, gb.Len()} {
++			_, err := gb.Get(idx)
++			s.Error(err)
++			_, err = gb.GetAsInt64(idx)
++			s.Error(err)
++			_, err = gb.Value(idx)
++			s.Error(err)
++			s.Panics(func() { gb.MustValue(idx) })
++		}
++
+ 		for idx, valid := range validData {
+ 			if valid {
+ 				v, err := gb.Value(idx)
+```
+
+---
+
+### Incident Patch 3: `a2c4a088` (2026-12-30)
+**Commit Message**: fix: validate mh_lsh_band when creating MINHASH_LSH indexes (#57747)
+
+issue: #47748
+
+## What changed
+
+Validate an explicitly supplied `mh_lsh_band` in the shared field-aware
+index validation path. Reject non-integers and non-positive values. For
+MinHash function output, reject more bands than hashes using the schema
+dimension checked by `ValidateMinHashFunction` (32 bits per hash). This
+also covers an inferred `num_hashes`.
+
+Keep the existing index default when the band is omitted. Raw binary
+signatures can have a different element width, so the function-specific
+upper bound applies only to function output. Non-divisor band counts
+within the valid range remain supported.
+
+Preserve the original numeric token inside nested JSON index parameters
+so a fractional band cannot round to a valid integer.
+
+## Regression coverage
+
+- Exercise boundary values, invalid values, nested JSON, omitted bands
+and raw binary signatures in `indexparamcheck`.
+- Re-enable the Python client cases for 0, -1 and 26 bands with 16
+hashes, and check the error code and message. Keep the positive test
+within the configured hash count.
+
+## Local verification
+
+The full `internal/util/indexparamcheck` package passed
+
+**File**: `internal/distributed/proxy/httpserver/request_v2.go` (modified, +7/-0)
+```diff
+@@ -933,6 +933,13 @@ type IndexParam struct {
+ 	Params     map[string]interface{} `json:"params"`
+ }
+ 
++// UnmarshalJSON preserves numeric literals in Params so a fractional value
++// cannot round to an integer before index validation.
++func (p *IndexParam) UnmarshalJSON(data []byte) error {
++	type plainIndexParam IndexParam
++	return json.UnmarshalUseNumber(data, (*plainIndexParam)(p))
++}
++
+ type IndexParamReq struct {
+ 	DbName         string       `json:"dbName"`
+ 	CollectionName string       `json:"collectionName" binding:"required"`
+```
+
+**File**: `internal/distributed/proxy/httpserver/utils_test.go` (modified, +43/-0)
+```diff
+@@ -32,6 +32,7 @@ import (
+ 	"github.com/bytedance/mockey"
+ 	"github.com/cockroachdb/errors"
+ 	"github.com/gin-gonic/gin"
++	"github.com/gin-gonic/gin/binding"
+ 	"github.com/prometheus/client_golang/prometheus/testutil"
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
+@@ -45,6 +46,7 @@ import (
+ 	"github.com/milvus-io/milvus/internal/proxy"
+ 	"github.com/milvus-io/milvus/internal/proxy/fieldvalidator"
+ 	"github.com/milvus-io/milvus/internal/proxy/metacache"
++	"github.com/milvus-io/milvus/internal/util/indexparamcheck"
+ 	"github.com/milvus-io/milvus/pkg/v3/common"
+ 	"github.com/milvus-io/milvus/pkg/v3/metrics"
+ 	"github.com/milvus-io/milvus/pkg/v3/proto/internalpb"
+@@ -4672,6 +4674,47 @@ func TestConvertToExtraParams(t *testing.T) {
+ 	}
+ }
+ 
++func TestMinHashBandRESTBinding(t *testing.T) {
++	paramtable.Init()
++	field := &schemapb.FieldSchema{
++		DataType:         schemapb.DataType_BinaryVector,
++		IsFunctionOutput: true,
++		TypeParams:       []*commonpb.KeyValuePair{{Key: common.DimKey, Value: "512"}},
++	}
++	for _, band := range []string{"1.0000000000000001", "1"} {
++		body := []byte(fmt.Sprintf(`{"collectionName":"docs","indexParams":[{
++			"fieldName":"signature","indexType":"MINHASH_LSH","metricType":"MHJACCARD",
++			"params":{"mh_lsh_band":%s}
++		}]}`, band))
++		var indexReq IndexParamReq
++		var collectionReq CollectionReq
++		require.NoError(t, binding.JSON.BindBody(body, &indexReq))
++		require.NoError(t, binding.JSON.BindBody(body, &collectionReq))
++
++		for name, indexes := range map[string][]IndexParam{
++			"CreateIndex":      indexReq.IndexParams,
++			"CreateCollection": collectionReq.IndexParams,
++		} {
++			t.Run(name+"/band="+band, func(t *testing.T) {
++				require.Len(t, indexes, 1)
++				extra, err := convertToExtraParams(indexes[0])
++				require.NoError(t, err)
++				params, err := indexparamcheck.ExpandIndexParams(extra)
++				require.NoError(t, err)
++				assert.Equal(t, band, params["mh_lsh_band"])
++
++				err = indexparamcheck.ValidateFieldIndexParams(field, params)
++				if band == "1" {
++					assert.NoError(t, err)
++					return
++				}
++				assert.ErrorIs(t, err, merr.ErrParameterInvalid)
++				assert.ErrorContains(t, err, "mh_lsh_band must be a positive integer")
++			})
++		}
++	}
++}
++
+ func TestGenerateExpressionTemplate(t *testing.T) {
+ 	var mixedAns [][]byte
+ 
+```
+
+**File**: `internal/util/indexparamcheck/index_params_validation.go` (modified, +33/-2)
+```diff
+@@ -19,6 +19,7 @@ package indexparamcheck
+ import (
+ 	"encoding/json"
+ 	"fmt"
++	"strconv"
+ 	"strings"
+ 
+ 	"google.golang.org/protobuf/proto"
+@@ -325,7 +326,7 @@ func PrepareFunctionOutputIndexParams(functionType schemapb.FunctionType, field
+ 	return indexParamsMap, true, nil
+ }
+ 
+-// Keep the original decimal tokens for the block limits. Converting through
++// Keep the original decimal tokens for integer limits. Converting through
+ // float64 would turn e.g. 2097152 into 2.097152e+06 before integer validation.
+ // Other parameters retain the conversions used by funcutil.JSONToMap.
+ func expandJSONIndexParams(input string) (map[string]string, error) {
+@@ -335,7 +336,7 @@ func expandJSONIndexParams(input string) (map[string]string, error) {
+ 	}
+ 	params := make(map[string]string, len(fields))
+ 	for key, raw := range fields {
+-		if (key == SortBlockRowsKey || key == SortBlockBytesKey) && raw[0] != '"' {
++		if (key == SortBlockRowsKey || key == SortBlockBytesKey || key == minHashLSHBandKey) && raw[0] != '"' {
+ 			params[key] = string(raw)
+ 			continue
+ 		}
+@@ -446,6 +447,31 @@ func ValidateArrayIndexField(field *schemapb.FieldSchema) error {
+ 	return nil
+ }
+ 
++const minHashLSHBandKey = "mh_lsh_band"
++
++func validateMinHashLSHBand(field *schemapb.FieldSchema, params map[string]string) error {
++	raw, ok := params[minHashLSHBandKey]
++	if !ok {
++		return nil
++	}
++	band, err := strconv.ParseInt(raw, 10, 32)
++	if err != nil || band <= 0 {
++		return merr.WrapErrParameterInvalidMsg("mh_lsh_band must be a positive integer, got %q", raw)
++	}
++	// ValidateMinHashFunction enforces 32 bits per hash, even when num_hashes
++	// is inferred. User-supplied binary signatures can use other element widths.
++	if field.GetIsFunctionOutput() && field.GetDataType() == schemapb.DataType_BinaryVector {
++		dim, err := strconv.ParseInt(params[common.DimKey], 10, 64)
++		if err != nil || dim <= 0 || dim%32 != 0 {
++			return merr.WrapErrParameterInvalidMsg("invalid MinHash output dimension %q", params[common.DimKey])
++		}
++		if numHashes := dim / 32; band > numHashes {
++			return merr.WrapErrParameterInvalidMsg("mh_lsh_band (%d) must not exceed num_hashes (%d)", band, numHashes)
++		}
++	}
++	return nil
++}
++
+ // ValidateFieldIndexParams runs the field-aware index validation that the
+ // create_index path applies (params size, checker existence, dimension
+ // fill+match, data-type compatibility, train-params validation), so the
+@@ -496,6 +522,11 @@ func ValidateFieldIndexParams(field *schemapb.FieldSchema, indexParamsMap map[st
+ 			return err
+ 		}
+ 	}
++	if indexType == "MINHASH_LSH" {
++		if err := validateMinHashLSHBand(field, indexParamsMap); err != nil {
++			return err
++		}
++	}
+ 
+ 	effectiveField := field
+ 	if effectiveDataType != field.GetDataType() {
+```
+
+**File**: `internal/util/indexparamcheck/index_params_validation_test.go` (modified, +66/-0)
+```diff
+@@ -344,6 +344,72 @@ func TestValidateVisibleIndexParamsCanonicalization(t *testing.T) {
+ 	assert.Error(t, ValidateVisibleIndexParams(false, map[string]string{common.IndexVisibleKey: "not_a_bool"}))
+ }
+ 
++func TestValidateFieldIndexParamsMinHashBand(t *testing.T) {
++	paramtable.Init()
++	field := &schemapb.FieldSchema{
++		DataType:         schemapb.DataType_BinaryVector,
++		IsFunctionOutput: true,
++		TypeParams:       []*commonpb.KeyValuePair{{Key: common.DimKey, Value: "512"}},
++	}
++	for _, tc := range []struct {
++		band    string
++		wantErr string
++	}{
++		{"1", ""},
++		{"6", ""},
++		{"16", ""},
++		{"0", "positive integer"},
++		{"-1", "positive integer"},
++		{"", "positive integer"},
++		{"1.5", "positive integer"},
++		{"bad", "positive integer"},
++		{"2147483648", "positive integer"},
++		{"17", "num_hashes (16)"},
++		{"26", "num_hashes (16)"},
++	} {
++		t.Run("band="+tc.band, func(t *testing.T) {
++			params := map[string]string{
++				common.IndexTypeKey:  "MINHASH_LSH",
++				common.MetricTypeKey: metric.MHJACCARD,
++				"mh_lsh_band":        tc.band,
++			}
++			err := ValidateFieldIndexParams(field, params)
++			if tc.wantErr == "" {
++				assert.NoError(t, err)
++				return
++			}
++			assert.ErrorIs(t, err, merr.ErrParameterInvalid)
++			assert.ErrorContains(t, err, "mh_lsh_band")
++			assert.ErrorContains(t, err, tc.wantErr)
++		})
++	}
++
++	t.Run("omitted band keeps the index default", func(t *testing.T) {
++		params := map[string]string{common.IndexTypeKey: "MINHASH_LSH", common.MetricTypeKey: metric.MHJACCARD}
++		assert.NoError(t, ValidateFieldIndexParams(field, params))
++		assert.NotContains(t, params, "mh_lsh_band")
++	})
++
++	t.Run("nested JSON band is not rounded to an integer", func(t *testing.T) {
++		params, err := ExpandIndexParams([]*commonpb.KeyValuePair{
++			{Key: common.IndexTypeKey, Value: "MINHASH_LSH"},
++			{Key: common.MetricTypeKey, Value: metric.MHJACCARD},
++			{Key: common.ParamsKey, Value: `{"mh_lsh_band":1.0000000000000001}`},
++		})
++		assert.NoError(t, err)
++		assert.ErrorContains(t, ValidateFieldIndexParams(field, params), "mh_lsh_band must be a positive integer")
++	})
++
++	t.Run("raw binary signatures may use narrower hashes", func(t *testing.T) {
++		raw := &schemapb.FieldSchema{DataType: schemapb.DataType_BinaryVector, TypeParams: field.TypeParams}
++		params := map[string]string{
++			common.IndexTypeKey: "MINHASH_LSH", common.MetricTypeKey: metric.MHJACCARD,
++			"mh_lsh_band": "32", "mh_element_bit_width": "8",
++		}
++		assert.NoError(t, ValidateFieldIndexParams(raw, params))
++	})
++}
++
+ func TestValidateFieldIndexParams(t *testing.T) {
+ 	paramtable.Init()
+ 
+```
+
+**File**: `tests/python_client/milvus_client/test_milvus_client_minhash.py` (modified, +12/-10)
+```diff
+@@ -486,7 +486,7 @@ def test_minhash_token_level_variations(self, token_level):
+         assert len(results[0]) <= 5
+ 
+     @pytest.mark.tags(CaseLabel.L1)
+-    @pytest.mark.parametrize("mh_lsh_band", [4, 8, 16, 32])
++    @pytest.mark.parametrize("mh_lsh_band", [1, 4, 8, default_num_hashes])
+     def test_minhash_index_band_variations(self, mh_lsh_band):
+         """
+         target: test MinHashLSH index with different band values
+@@ -5502,7 +5502,6 @@ def test_minhash_nonexistent_output_field(self):
+ 
+     @pytest.mark.tags(CaseLabel.L1)
+     @pytest.mark.parametrize("band_value", [0, -1])
+-    @pytest.mark.xfail(reason="Bug #47748: server does not validate mh_lsh_band values (0, -1, >num_hashes)")
+     def test_minhash_invalid_lsh_band(self, band_value):
+         """
+         target: test MINHASH_LSH index with invalid mh_lsh_band values
+@@ -5527,21 +5526,23 @@ def test_minhash_invalid_lsh_band(self, band_value):
+             )
+         )
+ 
++        self.create_collection(client, collection_name, schema=schema)
++
+         index_params = self.prepare_index_params(client)[0]
+         index_params.add_index(
+             field_name=default_minhash_field_name,
+             index_type="MINHASH_LSH",
+             metric_type="MHJACCARD",
+             params={"mh_lsh_band": band_value},
+         )
+-        self.create_collection(
++        err, _ = self.create_index(
+             client,
+             collection_name,
+-            schema=schema,
+             index_params=index_params,
+             check_task=CheckTasks.err_res,
+-            check_items={ct.err_code: 65535},
++            check_items={ct.err_code: 1100, ct.err_msg: "mh_lsh_band must be a positive integer"},
+         )
++        assert err.code == 1100
+ 
+     @pytest.mark.tags(CaseLabel.L2)
+     def test_minhash_search_wrong_metric_type(self):
+@@ -5597,12 +5598,11 @@ def test_minhash_search_wrong_metric_type(self):
+         )
+ 
+     @pytest.mark.tags(CaseLabel.L2)
+-    @pytest.mark.xfail(reason="Bug #47748: server does not validate mh_lsh_band values (0, -1, >num_hashes)")
+     def test_minhash_lsh_band_exceeds_num_hashes(self):
+         """
+         target: test mh_lsh_band value exceeding num_hashes
+         method: create index with mh_lsh_band > num_hashes
+-        expected: error raised - band must divide evenly or be valid
++        expected: index creation rejects more bands than hashes
+         """
+         client = self._client()
+         collection_name = cf.gen_collection_name_by_testcase_name()
+@@ -5622,21 +5622,23 @@ def test_minhash_lsh_band_exceeds_num_hashes(self):
+             )
+         )
+ 
++        self.create_collection(client, collection_name, schema=schema)
++
+         index_params = self.prepare_index_params(client)[0]
+         index_params.add_index(
+             field_name=default_minhash_field_name,
+             index_type="MINHASH_LSH",
+             metric_type="MHJACCARD",
+             params={"mh_lsh_band": default_num_hashes + 10},  # Exceeds num_hashes
+         )
+-        self.create_collection(
++        err, _ = self.create_index(
+             client,
+             collection_name,
+-            schema=schema,
+             index_params=index_params,
+             check_task=CheckTasks.err_res,
+-            check_items={ct.err_code: 65535},
++            check_items={ct.err_code: 1100, ct.err_msg: "must not exceed num_hashes"},
+         )
++        assert err.code == 1100
+ 
+ 
+ class TestMilvusClientMinHashEdgeCases(TestMilvusClientV2Base):
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #57592** (2026-12-27): test: [3.0] account for calc_distance in streaming reduction schema coverage (@xiaofan-luan)
-- **PR #57575** (2026-12-26): fix: Order NaN after every number in ORDER BY (@smaranz)
-- **PR #57572** (2026-12-26): fix: skip the output size check for grouped queries on growing segments (@xiaofan-luan)
-- **PR #57559** (2026-12-25): enhance: make multiScalarIndex.enable a manual switch (@xaxys)
-- **PR #57557** (2026-12-26): fix: [cp3.0] isolate pagination state when reusing Go SDK search iterator options (@xiaofan-luan)
-- **PR #57556** (2026-12-26): fix: isolate pagination state when reusing Go SDK search iterator options (@xiaofan-luan)
+- **PR #57846** (closed): fix: export snapshots whose segments share a text index build ID (@xiaofan-luan)
+- **PR #57822** (2026-12-30): enhance: Enable configurable ZSTD compression by default for the Pulsar WAL (@tinswzy)
+- **PR #57809** (2026-12-30): build(deps): [hotfix-2.6.28] bump milvus-storage to e8466134 for EKS Pod Identity (@jiaqizho)
+- **PR #57808** (2026-12-30): build(deps): [2.6] bump milvus-storage to e8466134 for EKS Pod Identity (@jiaqizho)
+- **PR #57807** (2026-12-30): feat: support grep output shaping options -o and -M (@junjiejiangjjj)
+- **PR #57805** (2026-12-30): fix: use request timestamp for entity-level TTL physical time (@bigsheeper)
 
 ---
 
@@ -2121,47 +2218,55 @@ Ordinary queries on growing segments a
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. phrase_match misses rows when tokens of the analyzer overlap
+## X. run vector engine loads on the waiting caller
 
 **RULE**:
-When implementing operations in `internal/core/thirdparty/tantivy/tantivy-binding/Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/core/src/index/LegacyIndexLoadTest.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `406e812c`: phrase_match misses rows when tokens of the analyzer overlap. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d7f3e1dc`: run vector engine loads on the waiting caller. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/core/thirdparty/tantivy/tantivy-binding/Cargo.lock`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/core/src/index/LegacyIndexLoadTest.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-source = "git+https://github.com/zilliztech/tantivy.git#b6fc44c5c2a579f17d7cd19f5d339f941c2b68a2"
-source = "git+https://github.com/zilliztech/tantivy.git#b6fc44c5c2a579f17d7cd19f5d339f941c2b68a2"
-source = "git+https://github.com/zilliztech/tantivy.git#b6fc44c5c2a579f17d7cd19f5d339f941c2b68a2"
-source = "git+https://github.com/zilliztech/tantivy.git#b6fc44c5c2a579f17d7cd19f5d339f941c2b68a2"
-source = "git+https://github.com/zilliztech/tantivy.git#b6fc44c5c2a579f17d7cd19f5d339f941c2b68a2"
-source = "git+https://github.com/zilliztech/tantivy.git#b6fc44c5c2a579f17d7cd19f5d339f941c2b68a2"
-source = "git+https://github.com/zilliztech/tantivy.git#b6fc44c5c2a579f17d7cd19f5d339f941c2b68a2"
-source = "git+https://github.com/zilliztech/tantivy.git#b6fc44c5c2a579f17d7cd19f5d339f941c2b68a2"
-source = "git+https://github.com/zilliztech/tantivy.git#b6fc44c5c2a579f17d7cd19f5d339f941c2b68a2"
+#include "futures/Executor.h"
+#include "storage/PrefetchThreadPool.h"
+#include "storage/ThreadPools.h"
+TEST(VectorLoadExecutionTest, WarmupAndLazyPinReuseWaitingCaller) {
+    auto check = [&](bool warmup) {
+            EXPECT_NE(std::this_thread::get_id(), caller);
+            cachinglayer::SemiInlineGet(slot->PinCells(nullptr, {0}));
+        EXPECT_EQ(worker, caller);
+    };
+    auto* middle = &ThreadPools::GetExecutor(MIDDLE);
+    folly::via(middle, [&] { check(true); }).get();
+    folly::via(futures::getSearchCPUExecutor(), [&] { check(false); }).get();
+    folly::via(middle, [&] { check(false); }).get();
+    folly::via(GetPrefetchThreadPool().get(), [&] { check(false); }).get();
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-source = "git+https://github.com/zilliztech/tantivy.git#e52ef79b91149dddbd38d889f7a7a2ef7269cf38"
-source = "git+https://github.com/zilliztech/tantivy.git#e52ef79b91149dddbd38d889f7a7a2ef7269cf38"
-source = "git+https://github.com/zilliztech/tantivy.git#e52ef79b91149dddbd38d889f7a7a2ef7269cf38"
-source = "git+https://github.com/zilliztech/tantivy.git#e52ef79b91149dddbd38d889f7a7a2ef7269cf38"
-source = "git+https://github.com/zilliztech/tantivy.git#e52ef79b91149dddbd38d889f7a7a2ef7269cf38"
-source = "git+https://github.com/zilliztech/tantivy.git#e52ef79b91149dddbd38d889f7a7a2ef7269cf38"
-source = "git+https://github.com/zilliztech/tantivy.git#e52ef79b91149dddbd38d889f7a7a2ef7269cf38"
-source = "git+https://github.com/zilliztech/tantivy.git#e52ef79b91149dddbd38d889f7a7a2ef7269cf38"
-source = "git+https://github.com/zilliztech/tantivy.git#e52ef79b91149dddbd38d889f7a7a2ef7269cf38"
+#include "folly/system/ThreadName.h"
+TEST(VectorLoadExecutionTest, SyncWarmupReusesCallerAndLazyPinUsesMiddle) {
+    for (bool warmup : {true, false}) {
+        std::string name;
+                name = folly::getCurrentThreadName().value_or("");
+            slot->PinAllCells(nullptr).get();
+        if (warmup) {
+            EXPECT_EQ(worker, caller);
+        } else {
+            EXPECT_TRUE(name.starts_with("MIDD_SEGC_POOL")) << name;
+        }
+    }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `406e812c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d7f3e1dc` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

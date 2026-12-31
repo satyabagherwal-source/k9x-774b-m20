@@ -6673,10 +6673,10 @@
     "repository": "milvus-io/milvus",
     "platform": "github",
     "sourceUrl": "https://github.com/milvus-io/milvus",
-    "sourceVersion": "9b82122c",
+    "sourceVersion": "2e1c7b7b",
     "license": "Apache-2.0",
-    "contentHash": "c48ae346c49fee6e7e153aa473e1ef0d50d9a672f092e582f70485b5b1ec1188",
-    "lastHarvestedAt": "2026-12-29T13:39:41.202Z",
+    "contentHash": "1636b4983c1e56462b4e4ab81e74bebdf546f6ccba94f03a521db12bcd3a9c7a",
+    "lastHarvestedAt": "2026-12-31T01:19:37.379Z",
     "learningId": "learn-github-milvus-io-milvus"
   },
   "ynqa-jnv": {
@@ -11865,8 +11865,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen3-Embedding-0.6B",
     "sourceVersion": "hf-qwen-qwen3-embedding-0.6b",
     "license": "Open-Source",
-    "contentHash": "d62dc1e66f42447f851bf3990af996646aaa573a6a9dc8d3163b943b1fa1d3ba",
-    "lastHarvestedAt": "2026-12-22T21:12:09.222Z",
+    "contentHash": "2a84668e7700891de8192695f92911ac727991f95745da10b4b5383fd89fba5e",
+    "lastHarvestedAt": "2026-12-31T01:19:22.025Z",
     "learningId": "learn-huggingface-qwen-qwen3-embedding-0-6b"
   },
   "feder-cr-jobs_applier_ai_agent_aihawk": {

@@ -80,8 +80,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-31T00:17:35.126Z",
-    "lastVerified": "2026-12-31T00:17:35.126Z",
+    "lastChecked": "2026-12-31T01:19:33.058Z",
+    "lastVerified": "2026-12-31T01:19:33.058Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-31T01:02:46.301Z",
-    "lastVerified": "2026-12-31T01:02:46.301Z",
+    "lastChecked": "2026-12-31T01:19:42.292Z",
+    "lastVerified": "2026-12-31T01:19:42.292Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -446,14 +446,14 @@
     "officialUrl": "https://github.com/milvus-io/milvus",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-29T13:39:38.674Z",
-    "lastVerified": "2026-12-29T13:39:38.674Z",
+    "lastChecked": "2026-12-31T01:19:34.891Z",
+    "lastVerified": "2026-12-31T01:19:34.891Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-milvus-io-milvus",
-    "contentHash": "c48ae346c49fee6e7e153aa473e1ef0d50d9a672f092e582f70485b5b1ec1188",
+    "contentHash": "1636b4983c1e56462b4e4ab81e74bebdf546f6ccba94f03a521db12bcd3a9c7a",
     "promotedRulesCount": 1,
-    "recentFixesCount": 18,
+    "recentFixesCount": 13,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -768,8 +768,8 @@
     "officialUrl": "https://github.com/ChrispyBacon-dev/DockFlare",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-30T17:12:04.726Z",
-    "lastVerified": "2026-12-30T17:12:04.726Z",
+    "lastChecked": "2026-12-31T01:19:28.057Z",
+    "lastVerified": "2026-12-31T01:19:28.057Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-chrispybacon-dev-dockflare",
@@ -3034,16 +3034,16 @@
   "jhen0409-react-native-debugger": {
     "name": "react-native-debugger",
     "officialUrl": "https://github.com/jhen0409/react-native-debugger",
-    "lastChecked": "2026-12-26T21:49:53.983Z",
+    "lastChecked": "2026-12-31T01:19:23.567Z",
     "revisionIdentifier": "bd3435a4",
-    "lastVerified": "2026-12-26T21:49:53.983Z"
+    "lastVerified": "2026-12-31T01:19:23.567Z"
   },
   "sorintlab-stolon": {
     "name": "stolon",
     "officialUrl": "https://github.com/sorintlab/stolon",
-    "lastChecked": "2026-12-29T17:17:20.897Z",
+    "lastChecked": "2026-12-31T01:19:25.574Z",
     "revisionIdentifier": "bcea7a75",
-    "lastVerified": "2026-12-29T17:17:20.897Z"
+    "lastVerified": "2026-12-31T01:19:25.574Z"
   },
   "milvus-io-bootcamp": {
     "name": "bootcamp",
@@ -3546,9 +3546,9 @@
   "kuberwastaken-claurst": {
     "name": "claurst",
     "officialUrl": "https://github.com/Kuberwastaken/claurst",
-    "lastChecked": "2026-12-29T01:45:42.039Z",
+    "lastChecked": "2026-12-31T01:19:18.035Z",
     "revisionIdentifier": "79ab519c",
-    "lastVerified": "2026-12-29T01:45:42.039Z"
+    "lastVerified": "2026-12-31T01:19:18.035Z"
   },
   "hf-google-electra-base-discriminator": {
     "name": "google/electra-base-discriminator",
@@ -13691,6 +13691,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-microsoft-mage-vl-cowork",
     "contentHash": "44259dd8fda036297957c6e130320fcbca6f5f51ad8cdc152d2cc1d80563fe34",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-qwen-qwen3-embedding-0.6b": {
+    "name": "Qwen/Qwen3-Embedding-0.6B",
+    "officialUrl": "https://huggingface.co/Qwen/Qwen3-Embedding-0.6B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-31T01:19:20.639Z",
+    "lastVerified": "2026-12-31T01:19:20.639Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-qwen-qwen3-embedding-0-6b",
+    "contentHash": "2a84668e7700891de8192695f92911ac727991f95745da10b4b5383fd89fba5e",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

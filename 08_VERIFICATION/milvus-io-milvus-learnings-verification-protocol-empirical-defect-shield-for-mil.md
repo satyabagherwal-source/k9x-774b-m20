@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-29T13:39:53.763Z",
+  "timestamp": "2026-12-31T01:19:44.742Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-milvus-io-milvus-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [milvus-io-milvus-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-29T13:39:53.763Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-31T01:19:44.742Z`  
 > **Learning ID**: `LEARN-EVO-milvus-io-milvus-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source**: github ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
-> **Source Version**: `9b82122c`  
+> **Source Version**: `2e1c7b7b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T13:39:38.682Z  
+> **Timestamp**: 2026-12-31T01:19:34.897Z  
 > **Learning ID**: `learn-github-milvus-io-milvus`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T13:39:38.674Z  
+> **Harvest Timestamp**: 2026-12-31T01:19:34.891Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Milvus is a high-performance, cloud-native vector database built for scalable vector ANN search
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 46969 stars
+- **Stars / Engagement**: 46971 stars
 
 ---
 
@@ -1549,14 +1549,13 @@ func growSlice[T any](s []T, n, capacity int) []T {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #57757** (2026-12-29): **test: check REST cancel error offsets for requestIds**
-  *Symptoms*: issue: #56498 Related to #57551  ### What changed  After #57551, Sonic decodes `requestIds` separately to detect null elements. For `{"requestIds":[123]}`, the invalid number starts at byte 1 in `[123]` and byte 15 in the full request. The previous assertion required a full-request offset, causing [cancel-id-type to fail in CI](https://jenkins-milvus-ci.milvus.io/job/MILVUS-CI-V2-PR-PIPELINES/job/milvus-e2e-tcus-pipeline/7219/artifact/detail/r7219-dist-0/pytest/restful-v2.xml). A non-array value also reports a destination type of `[]*string` with the new decoder.  - Accept either offset origin for `requestIds` and check that the position falls within the malformed element in a mixed list. - Accept `[]string` and `[]*string` for non-array IDs. Keep the existing error code, named field and other field checks.  Only the REST v2 test assertions change.  ### Validation  - Ran eight existing pytest cases against a local HTTP harness with the previous and current Go request decoders using Sonic. All eight passed with each decoder. The harness wrapped decoder errors in the REST 1801 response. - Replayed the numeric ID and non-array cases 1,000 times each per decoder. Checked mixed IDs in both orders, escaped strings and negative cases for unrelated offsets and types. - Ruff lint and format checks and `git diff --check` passed.  Full cluster E2E is left to CI.
-  **Post-Mortem & Fix Analysis**:
-  > [APPROVALNOTIFIER] This PR is **NOT APPROVED**  This pull-request has been approved by: To complete the [pull request process](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process), please ask for approval from **xiaofan-luan** after the PR has been reviewed.  The full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=milvus-io%2Fmilvus).  <details open> Needs approval from an approver in each of these files:  - **[tests/OWNERS](https://github.com/milvus-io/milvus/blob/master/tests/OWNERS)**  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":["xiaofan-luan"]} -->
-  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"73e286f180d9064ece261889dac9a918f14652f3","has_any_findings":false,"has_unresolved_findings":false,"status":"completed"},"security_review":{"commit_sha":null,"has_any_findings":null,"has_unresolved_findings":null,"status":null}} -->  <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-12-29T08:50:15.039307Z">2026-12-29T08:50:15.039307Z</relative-time> | `73e286f` | PR opened |    <details> <summary>ℹ️ About Codex in GitHub</summary> <br/>  [Your team has set up Codex to review pull requests in this repo](https://chatgpt.com/codex/cloud/settings/general). Reviews are triggered when you - Open a pull request for review - Mark a draft as ready - Comm
+- **Issue #57846** (2026-12-30): **fix: export snapshots whose segments share a text index build ID**
+  *Symptoms*: issue: #57824  Follow-up to #57830, which gives new compaction outputs their own text index build IDs. This PR covers the segments that already share one, including those written by 3.0. The two PRs are independent and can merge in either order.  Compactions used the plan ID as the text index build ID of every output segment. Snapshot export expected each build ID once, so it rejected the second segment with `duplicate build <id> in pinned snapshot manifests`. Retrying did not help.  Export now accepts a build ID that several segments or ranges report. It still fails if a segment reports a build ID that the snapshot does not list, or if a listed build ID is not found in any segment.  ### Behavior change to review  Export no longer rejects a vector or scalar index build ID that appears in two segments. The issue suggested keeping that check, but a range reports only a list of IDs, so keeping it would need a new field in the export response. I left it out because a repeated ID cannot mix up files: each index path is still checked against its own segment, and restore assigns new build IDs per segment.  ### Testing  - New `TestExportSegmentsSharingTextBuildID` exports two segments with one text build ID, as one range and as two. Both cases fail without the fix. It also checks that unknown and missing build IDs are still rejected. - `TestSummarySnapshotResolvesPinnedIndexesForRestoreAndExport` expected a repeated ID across shards to fail. It now expects success, and a failure for 
 
-- **Issue #57756** (2026-12-29): **enhance: [3.0] support CMEK for Vortex columns and TEXT LOB storage**
-  *Symptoms*: issue: #57542 pr: #57543  ## Summary  Backport #57543 to 3.0 using the existing manifest reader, synchronous TEXT LOB cache and segment interfaces. The direct VortexColumn implementation remains specific to master.  - Pass the key retriever through sealed and growing segment TEXT reads and text index builds. Separate cached readers for plaintext and encrypted data. - Pass the cipher plugin context through the segment FFI, Go writers, compaction, manifest statistics and StorageV3 imports. Use the source keyset for snapshot reads, including explicit plaintext sources. - Exercise key rotation, missing or mismatched key contexts and transient KMS failures at open and during reads.  ## Storage dependency  Pinned to [milvus-storage#953](https://github.com/milvus-io/milvus-storage/pull/953), merged into `3.0` as `7f72d3904ff83fe3c87032a1ce8cc390ff417aab`. The merge has the same source tree as the previously tested PR head. CMake now uses the standard branch fetch configuration.  ## Verification  - Verified CMake FetchContent with both a fresh clone and an existing `2b00448b` checkout that lacked the new commit. Both resolved `7f72d390` from the official repository. Reconfigured Milvus core and reran 16 focused C++ tests with the existing binary, all passing. - Built milvus_core and all_tests locally. The existing SealedLazyIndexSlotTest.cpp needed GCC 12 for C++20 array make_shared on this GCC 11 host. - Passed the Go package suites for storagev2/packed, storage, util/importutilv2/b
+- **Issue #57836** (2026-12-30): **[Bug]: Repeated column-group IDs overwrite earlier binlogs during load-info conversion. Confirmed...**
+  *Symptoms*: Discovered as a pre-existing defect during AI Code Review of PR #57720 (https://github.com/milvus-io/milvus/pull/57720), merge-base `f1f6e8e50d24`.  ### Location `internal/core/src/segcore/SegmentGrowingImpl.cpp:4592`  ### Summary Repeated column-group IDs overwrite earlier binlogs during load-info conversion. Confirmed unchanged from base and tracked in #57729 and #57735.  ### Context - Source PR: https://github.com/milvus-io/milvus/pull/57720 - Base commit checked: `f1f6e8e50d2461a79e8dd7edaa5ffd7786fe12ea` - Note: Auto-created from `Pre-existing issues` during AI Code Review; please verify and triage.  <!-- milvus-ai-preexisting:4c10ab00352b -->
+  **Post-Mortem & Fix Analysis**:
+  > Duplicate of #57729
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1573,1077 +1572,644 @@ func growSlice[T any](s []T, n, capacity int) []T {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `29bbd82c` (2026-12-29)
-**Commit Message**: fix: preserve local file I/O worker priority when growing the pool (#57505)
+### Incident Patch 1: `d7f3e1dc` (2026-12-30)
+**Commit Message**: fix: run vector engine loads on the waiting caller (#57175)
 
 issue: #51245
-issue: #57526
 
-### Why this matters
-
-After an idle pool grows from one to two workers, Folly can defer
-creation of the second thread until a submission needs it. On Linux, a
-thread submitting at nice 19 can then pass that value to the new shared
-worker. Later requests can run on the same worker at nice 19.
-
-### Changes
-
-Grow the fixed-size pool on the configuration thread under Folly's
-thread-list lock. Keep the existing executor and scheduling queue. The
-new workers start before the new limits are published. Raising the
-minimum with the maximum also prevents idle workers from retiring and
-being recreated by submitters. Shrinking uses Folly's existing resize
-path.
-
-This relies on the pinned Folly implementation of addThreads, which
-rolls back a partial batch on thread creation failure. Recheck this
-behavior when upgrading Folly.
-
-### Verification
-
-- Added a Linux regression test that submits from a nice-19 thread
-before and after idle growth, with one worker occupied after growth.
-- A local fault injection probe forced thread creation to fail at
-startup and on the second additional worker dur
-
-**File**: `internal/core/src/storage/FileWriterTest.cpp` (modified, +44/-0)
-```diff
-@@ -9,6 +9,9 @@
- // is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express
- // or implied. See the License for the specific language governing permissions and limitations under the License
- 
-+#ifdef __linux__
-+#include <sys/resource.h>
-+#endif
- #include <gtest/gtest.h>
- #include <stdint.h>
- #include <algorithm>
-@@ -129,6 +132,47 @@ ReadFile(const std::string& filename) {
- 
- }  // namespace
- 
-+#ifdef __linux__
-+TEST_F(FileWriterTest, SharedWorkersDoNotInheritSubmitterNice) {
-+    using namespace std::chrono_literals;
-+    const int expected = getpriority(PRIO_PROCESS, 0);
-+    if (expected >= 19 || std::thread::hardware_concurrency() < 2) {
-+        GTEST_SKIP();
-+    }
-+    auto& pool = LocalFileIOPool::GetInstance();
-+    pool.Configure(1);
-+    auto submit_low = [&] {
-+        auto result = std::make_shared<std::promise<int>>();
-+        auto future = result->get_future();
-+        std::thread submitter([&] {
-+            ASSERT_EQ(setpriority(PRIO_PROCESS, 0, 19), 0);
-+            pool.GetExecutor()->add(
-+                [result] { result->set_value(getpriority(PRIO_PROCESS, 0)); });
-+        });
-+        submitter.join();
-+        ASSERT_EQ(future.wait_for(5s), std::future_status::ready);
-+        EXPECT_EQ(future.get(), expected);
-+    };
-+    submit_low();
-+
-+    // Grow while idle, then occupy one worker so the next submission
-+    // must run on the other one.
-+    pool.Configure(2);
-+    auto started = std::make_shared<std::promise<void>>();
-+    std::promise<void> release;
-+    auto gate = release.get_future().share();
-+    pool.GetExecutor()->add([started, gate] {
-+        started->set_value();
-+        gate.wait();
-+    });
-+    EXPECT_EQ(started->get_future().wait_for(5s), std::future_status::ready);
-+    submit_low();
-+    release.set_value();
-+    pool.Configure(1);
-+    pool.Configure(0);
-+}
-+#endif
-+
- TEST_F(FileWriterTest, BothWriteModesApplyConfiguredBufferSize) {
-     const CDiskWriteRateLimiterConfig limits{100000, 81920, 327680, -1, -1, -1};
-     ASSERT_EQ(InitDiskFileWriterConfig({"direct", 1024, 0, limits}).error_code,
-```
-
-**File**: `internal/core/src/storage/LoadScheduling.cpp` (modified, +21/-0)
-```diff
-@@ -483,6 +483,22 @@ class PriorityThreadPoolExecutor final : public folly::CPUThreadPoolExecutor {
-           use_sequence_queue_(use_sequence_queue) {
-     }
- 
-+    void
-+    ResizeFixed(size_t count) {
-+        if (count <= numThreads()) {
-+            setNumThreads(count);
-+            return;
-+        }
-+        // Folly setNumThreads only raises the maximum. A later submitter
-+        // could then spawn a worker with its own nice value. Grow under
-+        // Folly's lock and publish the new limit only after startup succeeds.
-+        std::unique_lock lock(threadListLock_);
-+        addThreads(count - numThreads());
-+        activeThreads_.store(count);
-+        minThreads_.store(count);
-+        maxThreads_.store(count);
-+    }
-+
-     void
-     SetWeights(std::array<size_t, 3> weights) {
-         if (use_sequence_queue_) {
-@@ -594,6 +610,11 @@ MakeLoadPriorityExecutor(std::pair<size_t, size_t> threads,
-         default_num_priorities);
- }
- 
-+void
-+ResizeFixedLoadExecutor(folly::CPUThreadPoolExecutor& executor, size_t count) {
-+    dynamic_cast<PriorityThreadPoolExecutor&>(executor).ResizeFixed(count);
-+}
-+
- void
- SetLoadPriorityExecutorWeights(folly::CPUThreadPoolExecutor& executor,
-                                std::array<size_t, 3> weights) {
-```
-
-**File**: `internal/core/src/storage/LoadScheduling.h` (modified, +5/-0)
-```diff
-@@ -43,6 +43,11 @@ MakeLoadPriorityExecutor(std::pair<size_t, size_t> threads,
-                          std::shared_ptr<folly::ThreadFactory> thread_factory,
-                          uint8_t default_num_priorities = 2);
- 
-+// For fixed-size pools from MakeLoadPriorityExecutor({n, n}, ...).
-+// Callers serialize resizes and handle disabling the pool separately.
-+void
-+ResizeFixedLoadExecutor(folly::CPUThreadPoolExecutor& executor, size_t count);
-+
- // Requires an executor returned by MakeLoadPriorityExecutor; default queues ignore weights.
- void
- SetLoadPriorityExecutorWeights(folly::CPUThreadPoolExecutor& executor,
-```
-
-**File**: `internal/core/src/storage/LocalFileIOPool.cpp` (modified, +1/-15)
-```diff
-@@ -83,21 +83,7 @@ LocalFileIOPool::Configure(const int worker_count) {
-     if (executor_to_resize != nullptr &&
-         executor_to_resize->numThreads() !=
-             static_cast<size_t>(effective_worker_count)) {
--        const auto old_worker_count = executor_to_resize->numThreads();
--        try {
--            executor_to_resize->setNumThreads(effective_worker_count);
--        } catch (...) {
--            const auto resize_error = std::current_exception();
--            try {
--                executor_to_resize->setNumThreads(old_worker_count);
--            } catch (const std::exception& rollback_error) {
--                LOG_ERROR(
--                    "Failed to restore local file I/O worker count to {}: {}",
--                    old_worker_count,
--                    rollback_error.what());
--            }
--            std::rethrow_exception(resize_error);
--        }
-+        ResizeFixedLoadExecutor(*executor_to_resize, effective_worker_count);
-     }
-     if (retired_executor != nullptr) {
-         retired_executor->join();
-```
-
----
-
-### Incident Patch 2: `0abcf271` (2026-12-29)
-**Commit Message**: fix: bound stop-timeout pprof dump and recheck stop before force exit (#57105)
-
-issue: #57121
+Follow-up to #57126.
 
 ## Why
 
-When a component stop exceeds `GracefulStopTimeout`,
-`exitWhenStopTimeout` discarded the in-flight stop future, blocked
-synchronously in an unbounded `dumpPprof()`, and unconditionally called
-`os.Exit(1)`. If stop finished during the dump, Standalone still
-force-killed live roles; on a genuine hang, unbounded pprof delayed
-lease revocation and failover. `MixCoord` also never marked itself
-`Abnormal` on shutdown, so readiness checks kept reporting `Healthy`
-while stopping.
+A cold vector pin on SEARCH waited for a MIDDLE worker to run Knowhere.
+A pin on MIDDLE could also queue behind other MIDDLE workers waiting for
+their own pins. Only the initial synchronous warmup reused its waiting
+caller.
 
-## What changed
+## Change
 
-- `cmd/components/util.go`: keep the in-flight stop `conc.Future` in
-`exitWhenStopTimeout`, bound timeout diagnostic waiting to `3s` with an
-async `dumpPprof()` guarded by `dumpPprofRunning`, recheck stop
-completion before force-exiting, log `dumpStarted` and `dumpCompleted`,
-wrap stop errors with `merr.Wrap`, and keep
-`sessionutil.RevokeLeasesBeforeExit(time.Second)` right before
-`os.Exit(1)`.
-- `internal/coordinator/mix_coord.go`: set `StateCode_Abnormal` at entry
-to `GracefulStop()` and `Stop()`, and guard the `StandBy -> Healthy`
-transition in `startAndUpdateHealthy()` with atomic CAS on `st
+Capture the executor driven by each pin or warmup before `RunLegacyLoad`
+switches to ASYNC_LOAD. `SemiInlineGet` and `blockingWait` let the
+waiting thread run the engine callback after suspension. This keeps
+direct SEARCH pins on SEARCH, MIDDLE pins on their own worker and
+prefetch work on the waiting prefetch worker. Both memory and disk
+loaders use this path.
 
-**File**: `cmd/components/util.go` (modified, +59/-23)
+Blocking local file staging stays on the local file I/O pool. Knowhere
+may still block its caller on synchronous remote reads. Concurrent pins
+for the same cell still share the load initiated by the first caller.
+
+## Verification
+
+- Reproduced the thread mismatch on master for lazy SEARCH and MIDDLE
+pins. The regression test compares thread IDs and also covers
+synchronous warmup and prefetch.
+- Compiled the affected loaders and tests against existing native build
+artifacts. All 71 tests f
+
+**File**: `internal/core/src/index/LegacyIndexLoadTest.cpp` (modified, +14/-12)
 ```diff
-@@ -6,49 +6,85 @@ import (
- 	"os"
- 	"path/filepath"
- 	"runtime/pprof"
-+	"sync/atomic"
- 	"time"
+@@ -18,7 +18,9 @@
+ #include "index/test_utils/IndexCacheTestUtils.h"
+ #include "index/test_utils/TestArtifactIO.h"
+ #include "index/vector/VectorLoadExecution.h"
+-#include "folly/system/ThreadName.h"
++#include "futures/Executor.h"
++#include "storage/PrefetchThreadPool.h"
++#include "storage/ThreadPools.h"
  
- 	"github.com/cockroachdb/errors"
- 
- 	"github.com/milvus-io/milvus/internal/util/sessionutil"
- 	"github.com/milvus-io/milvus/pkg/v3/mlog"
- 	"github.com/milvus-io/milvus/pkg/v3/util/conc"
-+	"github.com/milvus-io/milvus/pkg/v3/util/merr"
- 	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
- )
- 
--var errStopTimeout = errors.New("stop timeout")
-+const dumpPprofTimeout = 3 * time.Second
-+
-+var (
-+	errStopTimeout   = errors.New("stop timeout")
-+	dumpPprofRunning atomic.Bool
-+	forceExit        = os.Exit
-+)
- 
--// exitWhenStopTimeout stops a component with timeout and exit progress when timeout.
- func exitWhenStopTimeout(stop func() error, timeout time.Duration) error {
--	err := stopWithTimeout(stop, timeout)
--	if errors.Is(err, errStopTimeout) {
--		start := time.Now()
--		dumpPprof()
--		mlog.Info(context.TODO(), "stop progress timeout, force exit",
-+	future := conc.Go(func() (struct{}, error) {
-+		return struct{}{}, stop()
-+	})
-+	if stopped, _ := waitForStop(future, timeout, nil); stopped {
-+		return merr.Wrap(future.Err(), "failed to stop component")
-+	}
-+
-+	start := time.Now()
-+	dumpDone := startDumpPprofAsync()
-+	stopped, dumpCompleted := waitForStop(future, dumpPprofTimeout, dumpDone)
-+	if stopped {
-+		stopErr := future.Err()
-+		mlog.Info(context.TODO(), "stop finished during timeout diagnostics",
- 			mlog.FieldComponent(paramtable.GetRole()),
- 			mlog.Duration("cost", time.Since(start)),
--			mlog.Err(err))
--		sessionutil.RevokeLeasesBeforeExit(time.Second)
--		mlog.Cleanup()
--		os.Exit(1)
-+			mlog.Bool("dumpStarted", dumpDone != nil),
-+			mlog.Err(stopErr))
-+		return merr.Wrap(stopErr, "failed to stop component")
- 	}
--	return err
--}
- 
--// stopWithTimeout stops a component with timeout.
--func stopWithTimeout(stop func() error, timeout time.Duration) error {
--	ctx, cancel := context.WithTimeout(context.Background(), timeout)
--	defer cancel()
-+	mlog.Info(context.TODO(), "stop progress timeout, force exit",
-+		mlog.FieldComponent(paramtable.GetRole()),
-+		mlog.Duration("cost", time.Since(start)),
-+		mlog.Bool("dumpStarted", dumpDone != nil),
-+		mlog.Bool("dumpCompleted", dumpCompleted),
-+		mlog.Err(errStopTimeout))
-+	sessionutil.RevokeLeasesBeforeExit(time.Second)
-+	mlog.Cleanup()
-+	forceExit(1)
-+	return errStopTimeout
-+}
- 
--	future := conc.Go(func() (struct{}, error) {
--		return struct{}{}, stop()
--	})
-+func waitForStop(future *conc.Future[struct{}], timeout time.Duration, dumpDone <-chan struct{}) (stopped, dumpCompleted bool) {
-+	timer := time.NewTimer(timeout)
-+	defer timer.Stop()
- 	select {
- 	case <-future.Inner():
--		return errors.Wrap(future.Err(), "failed to stop component")
--	case <-ctx.Done():
--		return errStopTimeout
-+	case <-dumpDone:
-+		dumpCompleted = true
-+	case <-timer.C:
- 	}
-+	// Recheck without blocking: select may have picked another ready case.
-+	return future.Done(), dumpCompleted
-+}
-+
-+func startDumpPprofAsync() <-chan struct{} {
-+	// All components clean and write the same directory. If a dump is already
-+	// running, wait only for this component's stop or its diagnostic deadline.
-+	if !dumpPprofRunning.CompareAndSwap(false, true) {
-+		return nil
-+	}
-+	done := make(chan struct{})
-+	go func() {
-+		defer close(done)
-+		defer dumpPprofRunning.Store(false)
-+		dumpPprof()
-+	}()
-+	return done
+ #include <gtest/gtest.h>
+ #include <array>
+@@ -1734,26 +1736,25 @@ TEST(VectorLoadExecutionTest, SkipOperationCancelledWhileQueued) {
+     EXPECT_FALSE(called);
  }
  
- // profileType defines the structure for each type of profile to be collected
+-TEST(VectorLoadExecutionTest, SyncWarmupReusesCallerAndLazyPinUsesMiddle) {
++TEST(VectorLoadExecutionTest, WarmupAndLazyPinReuseWaitingCaller) {
+     TestArtifactData data;
+-    for (bool warmup : {true, false}) {
++    auto check = [&](bool warmup) {
+         auto cache = TestIndexCacheConfig();
+         if (!warmup) {
+             cache.meta.cache_warmup_policy =
+                 CacheWarmupPolicy::CacheWarmupPolicy_Disable;
+         }
+         const auto caller = std::this_thread::get_id();
+         std::thread::id worker;
+-        std::string name;
+         auto load = [&](storage::FileSource&,
+                         const storage::LoadOptions&,
+                         bool async,
+                         folly::Executor* executor)
+             -> folly::coro::Task<std::unique_ptr<KnowhereEngine>> {
+             EXPECT_TRUE(async);
++            EXPECT_NE(std::this_thread::get_id(), caller);
+             auto deserialize = [&] {
+                 worker = std::this_thread::get_id();
+-                name = folly::getCurrentThreadName().value_or("");
+                 throw std::runtime_error("deserialize failed");
+             };
+             co_await RunVectorEngineTask(executor, deserialize);
+@@ -1766,15 +1767,16 @@ TEST(VectorLoadExecutionTest, SyncWarmupReusesCallerAndLazyPinUsesMiddle) {
+                 cache,
+                 nullptr,
+                 load);
+-            slot->PinAllCells(nullptr).get();
++            cachinglayer::SemiInlineGet(slot->PinCells(nullptr, {0}));
+         };
+         EXPECT_THROW(attempt(), std::runtime_error);
+-        if (warmup) {
+-            EXPECT_EQ(worker, caller);
+-        } else {
+-            EXPECT_TRUE(name.starts_with("MIDD_SEGC_POOL")) << name;
+-        }
+-    }
++        EXPECT_EQ(worker, caller);
++    };
++    auto* middle = &ThreadPools::GetExecutor(MIDDLE);
++    folly::via(middle, [&] { check(true); }).get();
++    folly::via(futures::getSearchCPUExecutor(), [&] { check(false); }).get();
++    folly::via(middle, [&] { check(false); }).get();
++    folly::via(GetPrefetchThreadPool().get(), [&] { check(false); }).get();
+ }
+ 
+ TEST_F(LegacyIndexLoadTest, VectorHeapAndMmapPreserveNullableAndAllNullRows) {
 ```
 
-**File**: `cmd/components/util_test.go` (modified, +176/-21)
+**File**: `internal/core/src/index/vector/README.md` (modified, +6/-6)
 ```diff
-@@ -1,38 +1,193 @@
- package components
+@@ -41,12 +41,12 @@ operator schedules prefetch concurrently with filtering; merely creating a Reade
+ the engine. The temporary prefetch Reader releases its pin at destruction, after which residency
+ follows the cache policy.
  
- import (
-+	"sync"
-+	"sync/atomic"
- 	"testing"
-+	"testing/synctest"
- 	"time"
+-With async reads, `RunLegacyLoad` schedules the load on ASYNC_LOAD. The vector loaders
+-send blocking file staging to LocalFileIOPool. Knowhere deserialization can synchronously
+-read remote streams, so background warmup and on-demand loads run engine calls on MIDDLE.
+-Foreground warmup uses the executor driven by the waiting caller, which can itself be
+-a MIDDLE worker. Later reloads use MIDDLE. A native call occupies its worker until it
+-returns, including time spent waiting for remote data.
++With async reads, `RunLegacyLoad` schedules load orchestration on ASYNC_LOAD. The vector
++loaders send blocking file staging to LocalFileIOPool. Before switching to ASYNC_LOAD,
++each load captures the executor driven by the thread waiting for the pin or warmup.
++That thread runs the Knowhere calls, including synchronous remote reads. A direct search
++pin stays on SEARCH, a MIDDLE worker reuses its own thread, and prefetch or background
++warmup uses its waiting prefetch worker. Reloads use the caller of the new pin.
  
-+	"github.com/bytedance/mockey"
- 	"github.com/cockroachdb/errors"
- 	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
-+
-+	"github.com/milvus-io/milvus/internal/util/sessionutil"
-+	"github.com/milvus-io/milvus/pkg/v3/mlog"
-+	"github.com/milvus-io/milvus/pkg/v3/util/conc"
- )
- 
- func TestExitWithTimeout(t *testing.T) {
--	// only normal path can be tested.
--	targetErr := errors.New("stop error")
--	err := exitWhenStopTimeout(func() error {
--		time.Sleep(1 * time.Second)
--		return targetErr
--	}, 5*time.Second)
--	assert.ErrorIs(t, err, targetErr)
--}
-+	stopErr := errors.New("stop error")
-+	for _, tc := range []struct {
-+		name        string
-+		stopDelay   time.Duration
-+		stopErr     error
-+		blockStop   bool
-+		blockDump   bool
-+		wantErr     error
-+		wantElapsed time.Duration
-+		wantCalls   []string
-+	}{
-+		{name: "stop succeeds"},
-+		{name: "stop fails", stopErr: stopErr, wantErr: stopErr},
-+		{
-+			name: "stop succeeds during dump", stopDelay: 2 * time.Second, blockDump: true,
-+			wantElapsed: 2 * time.Second, wantCalls: []string{"dump"},
-+		},
-+		{
-+			name: "stop fails during dump", stopDelay: 2 * time.Second, stopErr: stopErr, blockDump: true,
-+			wantErr: stopErr, wantElapsed: 2 * time.Second, wantCalls: []string{"dump"},
-+		},
-+		{
-+			name: "dump finishes before stop", blockStop: true,
-+			wantErr: errStopTimeout, wantElapsed: time.Second,
-+			wantCalls: []string{"dump", "revoke", "cleanup", "exit"},
-+		},
-+		{
-+			name: "dump and stop both block", blockStop: true, blockDump: true,
-+			wantErr: errStopTimeout, wantElapsed: 4 * time.Second,
-+			wantCalls: []string{"dump", "revoke", "cleanup", "exit"},
-+		},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			synctest.Test(t, func(t *testing.T) {
-+				release := make(chan struct{})
-+				calls := make(chan string, 8)
-+				dump := mockey.Mock(dumpPprof).To(func() {
-+					calls <- "dump"
-+					if tc.blockDump {
-+						<-release
-+					}
-+				}).Build()
-+				defer dump.UnPatch()
-+				revoke := mockey.Mock(sessionutil.RevokeLeasesBeforeExit).To(func(timeout time.Duration) {
-+					assert.Equal(t, time.Second, timeout)
-+					calls <- "revoke"
-+				}).Build()
-+				defer revoke.UnPatch()
-+				cleanup := mockey.Mock(mlog.Cleanup).To(func() { calls <- "cleanup" }).Build()
-+				defer cleanup.UnPatch()
-+				originalExit := forceExit
-+				forceExit = func(code int) {
-+					assert.Equal(t, 1, code)
-+					calls <- "exit"
-+				}
-+				defer func() { forceExit = originalExit }()
-+				defer func() {
-+					close(release)
-+					synctest.Wait()
-+				}()
-+
-+				start := time.Now()
-+				err := exitWhenStopTimeout(func() error {
-+					if tc.blockStop {
-+						<-release
-+					}
-+					time.Sleep(tc.stopDelay)
-+					return tc.stopErr
-+				}, time.Second)
- 
--func TestStopWithTimeout(t *testing.T) {
--	ch := make(chan struct{})
--	stop := func() error {
--		<-ch
--		return nil
-+				assert.ErrorIs(t, err, tc.wantErr)
-+				assert.Equal(t, tc.wantElapsed, time.Since(start))
-+				synctest.Wait()
-+				var got []string
-+				for len(calls) > 0 {
-+					got = append(got, <-calls)
-+				}
-+				assert.Equal(t, tc.wantCalls, got)
-+			})
-+		})
- 	}
-+}
- 
--	err := stopWithTimeout(stop, 1*time.Second)
--	assert.ErrorIs(t, err, errStopTimeout)
-+func TestExitWithTimeout_ConcurrentTimeoutsDeduplicateDump(t *testing.T) {
-+	synctest.Test(t, func(t *testing.T) {
-+		releaseDump1 := make(chan struct{})
-+		releaseDump2 := make(chan struct{})
-+		releaseBlockedStop := make(chan struct{})
-+		var closePhase1 sync.Once
-+		unblockPhase1 := func() {
-+			closePhase1.Do(func() {
-+				close(releaseDump1)
-+				close(releaseBlockedStop)
-+			})
-+		}
-+		var dumpCalls atomic.Int32
-+		var exitCalls atomic.Int32
-+		var revokeCalls atomic.Int32
- 
--	targetErr := errors.New("stop error")
--	stop = func() error {
--		return targetErr
--	}
-+		dump := mockey.Mock(dumpPprof).To(func() {
-+			if dumpCalls.Add(1) == 1 {
-+				<-releaseDump1
-+				return
-+			}
-+			<-releaseDump2
-+		}).Build()
-+		defer dump.UnPatch()
-+		revoke := mockey.Mock(sessionutil.RevokeLeasesBeforeExit).To(func(timeout time.Duration) {
-+			assert.Equal(t, time.Second, timeout)
-+			revokeCalls.Add(1)
-+		}).Build()
-+		defer revoke.UnPatch()
-+		cleanup := mockey.Mock(mlog.Cleanup).Return().Build()
-+		defer cleanup.UnPatch()
-+		originalExit := forceExit
-+		forceExit = func(code int) {
-+			assert.Equal(t, 1, code)
-+			exitCalls.Add(1)
-+		}
-+		defer func() { forceExit = originalExit }()
-+		defer func() {
-+			unblockPhase1()
-+			close(releaseDump2)
-+			synctest.Wait()
-+		}()
-+
-+		errCh1 := make(chan error, 1)
-+		errCh2 := make(chan error, 1)
-+		go func() {
-+			errCh1 <- exitWhenStopTimeout(func() error {
-+				time.Sleep(2 * time.Second)
-+				return nil
-+			}, time.Second)
-+		}()
-+		go func() {
-+			errCh2 <- exitWhenStopTimeout(func() error {
-+				<-releaseBlockedStop
-+				return nil
-+			}, time.Second)
-+		}()
- 
--	err = stopWithTimeout(stop, 1*ti
+ A native lazy-loading backend manages its own data cache. Persisted loads with cache configuration
+ use a non-evictable engine slot for loading admission and resident resource accounting; the slot
 ```
 
-**File**: `internal/coordinator/mix_coord.go` (modified, +15/-7)
+**File**: `internal/core/src/index/vector/VectorLoadExecution.h` (modified, +4/-13)
 ```diff
-@@ -276,7 +276,9 @@ func (s *mixCoordImpl) enableExternalAccess() {
- 	RegisterWALCallbacks(s)
+@@ -27,7 +27,6 @@
+ #include "index/SingleCellIndexStorageTranslator.h"
+ #include "index/vector/KnowhereEngine.h"
+ #include "storage/EntryStreamUtils.h"
+-#include "storage/ThreadPools.h"
  
- 	// Only allocation RPCs can run until every callback is registered.
--	s.startAndUpdateHealthy()
-+	if !s.startAndUpdateHealthy() {
-+		return
-+	}
- 	s.recoveryBarrier.Ready()
- }
+ namespace milvus::index {
  
-@@ -313,12 +315,15 @@ func (s *mixCoordImpl) Start() error {
- 	return nil
- }
- 
--// startAndUpdateHealthy is the internal impl actually start mixcoord
--// it could be invoked by:
--// - `Start()` when enableActiveStandBy is false
--// - `activateFunc` when enableActiveStandBy is true
--func (s *mixCoordImpl) startAndUpdateHealthy() {
--	s.UpdateStateCode(commonpb.StateCode_Healthy)
-+// startAndUpdateHealthy transitions mixcoord from StandBy to Healthy and
-+// starts active-only background work. It returns false when shutdown has
-+// already moved the state out of StandBy.
-+func (s *mixCoordImpl) startAndUpdateHealthy() bool {
-+	if !s.stateCode.CompareAndSwap(int32(commonpb.StateCode_StandBy), int32(commonpb.StateCode_Healthy)) {
-+		mlog.Info(s.ctx, "skip mixCoord activation because state is no longer standby",
-+			mlog.String("state", s.GetStateCode().String()))
-+		return false
-+	}
- 	// task-creation feature counters (see internal/featureusage)
- 	featureusage.SetEnabled(Params.CommonCfg.FeatureUsageCountersEnabled.GetAsBool())
- 	s.startPosixCleanupTask()
-@@ -333,6 +338,7 @@ func (s *mixCoordImpl) startAndUpdateHealthy() {
- 	for _, fn := range fns {
- 		fn()
- 	}
-+	return true
- }
- 
- // OnActive runs fn once this replica is ACTIVE: sub-coordinators initialized,
-@@ -491,6 +497,7 @@ func (s *mixCoordImpl) posixCleanupLoop(ctx context.Context) {
- }
- 
- func (s *mixCoordImpl) Stop() error {
-+	s.UpdateStateCode(commonpb.StateCode_Abnormal)
- 	mlog.Info(s.ctx, "graceful stop")
- 	// Deferred, not done first: /management/* is how an operator drives a
- 	// drain, and unregistering up front would make this coordinator answer 503
-@@ -604,6 +611,7 @@ func (s *mixCoordImpl) GetStateCode() commonpb.StateCode {
- }
- 
- func (s *mixCoordImpl) GracefulStop() {
-+	s.UpdateStateCode(commonpb.StateCode_Abnormal)
- 	if s.streamingCoord != nil {
- 		s.streamingCoord.Stop()
- 		s.streamingCoord = nil
-```
-
-**File**: `internal/coordinator/mix_coord_test.go` (modified, +159/-0)
-```diff
-@@ -34,9 +34,11 @@ import (
- 	"github.com/milvus-io/milvus-proto/go-api/v3/milvuspb"
- 	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
- 	"github.com/milvus-io/milvus/internal/datacoord"
-+	internalhttp "github.com/milvus-io/milvus/internal/http"
- 	"github.com/milvus-io/milvus/internal/metacache"
- 	"github.com/milvus-io/milvus/internal/querycoordv2"
- 	"github.com/milvus-io/milvus/internal/rootcoord"
-+	streamingcoord "github.com/milvus-io/milvus/internal/streamingcoord/server"
- 	"github.com/milvus-io/milvus/internal/streamingcoord/server/broadcaster"
- 	"github.com/milvus-io/milvus/internal/streamingcoord/server/broadcaster/broadcast"
- 	"github.com/milvus-io/milvus/internal/util/dependency"
-@@ -165,6 +167,163 @@ func TestMixcoord_EnableActiveStandby(t *testing.T) {
- 	assert.NoError(t, err)
- }
- 
-+func TestMixCoord_StopMarksAbnormalBeforeCleanup(t *testing.T) {
-+	ctx, cancel := context.WithCancel(t.Context())
-+	defer cancel()
-+	core := &mixCoordImpl{
-+		ctx:              ctx,
-+		cancel:           cancel,
-+		streamingCoord:   &streamingcoord.Server{},
-+		queryCoordServer: &querycoordv2.Server{},
-+		rootcoordServer:  &rootcoord.Core{},
-+		session:          &sessionutil.Session{},
-+	}
-+	checks := 0
-+	checkAbnormal := func() {
-+		checks++
-+		states, err := core.GetComponentStates(t.Context(), &milvuspb.GetComponentStatesRequest{})
-+		require.NoError(t, err)
-+		assert.Equal(t, commonpb.StateCode_Abnormal, states.GetState().GetStateCode())
-+	}
-+	streamStop := mockey.Mock((*streamingcoord.Server).Stop).To(func(*streamingcoord.Server) {
-+		checkAbnormal()
-+	}).Build()
-+	defer streamStop.UnPatch()
-+	queryStop := mockey.Mock((*querycoordv2.Server).Stop).Return(nil).Build()
-+	defer queryStop.UnPatch()
-+	rootStop := mockey.Mock((*rootcoord.Core).Stop).Return(nil).Build()
-+	defer rootStop.UnPatch()
-+	verifier := mockey.Mock(internalhttp.RegisterManagementVerifier).Return().Build()
-+	defer verifier.UnPatch()
-+
-+	core.UpdateStateCode(commonpb.StateCode_Healthy)
-+	core.GracefulStop()
-+	require.Equal(t, 1, checks)
-+	assert.Equal(t, commonpb.StateCode_Abnormal, core.GetStateCode())
-+
-+	core.UpdateStateCode(commonpb.StateCode_Healthy)
-+	// Stop must mark the component unhealthy before it reaches GracefulStop.
-+	core.posixCleanupCancel = checkAbnormal
-+	require.NoError(t, core.Stop())
-+	require.Equal(t, 2, checks)
-+	assert.Equal(t, commonpb.StateCode_Abnormal, core.GetStateCode())
-+}
-+
-+func TestMixCoord_ActivationRespectsGracefulStop(t *testing.T) {
-+	paramtable.Init()
-+
-+	t.Run("skips activation when GracefulStop wins", func(t *testing.T) {
-+		ctx, cancel := context.WithCancel(t.Context())
-+		defer cancel()
-+		core := &mixCoordImpl{
-+			ctx:              ctx,
-+			cancel:           cancel,
-+			streamingCoord:   &streamingcoord.Server{},
-+			queryCoordServer: &querycoordv2.Server{},
-+			datacoordServer:  &datacoord.Server{},
-+			rootcoordServer:  &rootcoord.Core{},
-+			recoveryBarrier:  newRecoveryBarrier(),
-+		}
-+		core.UpdateStateCode(commonpb.StateCode_StandBy)
-+
-+		onActiveCalled := false
-+		core.OnActive(func() {
-+			onActiveCalled = true
-+		})
-+
-+		paused := make(chan struct{})
-+		resume := make(chan struct{})
-+		mgrRouteCalled := false
-+
-+		dcDDL := mockey.Mock(datacoord.RegisterDDLCallbacks).Return().Build()
-+		defer dcDDL.UnPatch()
-+		qcDDL := mockey.Mock(querycoordv2.RegisterDDLCallbacks).Return().Build()
-+		defer qcDDL.UnPatch()
-+		rcDDL := mockey.Mock(rootcoord.RegisterDDLCallbacks).Return().Build()
-+		defer rcDDL.UnPatch()
-+		walCB := mockey.Mock(RegisterWALCallbacks).To(func(*mixCoordImpl) {
-+			close(paused)
-+			<-resume
-+		}).Build()
-+		defer walCB.UnPatch()
-+		mgrRoute := mockey.Mock(RegisterMgrRoute).To(func(*mixCoordImpl) {
-+			mgrRouteCalled = true
-+		}).Build()
-+		defer mgrRoute.UnPatch()
-+		streamStop := mockey.Mock((*streamingcoord.Server).Stop).Return().Build()
-+		defer streamStop.UnPatch()
-+
-+		done := make(chan struct{})
-+		go func() {
-+			defer close(done)
-+			core.enableExternalAccess()
-+		}()
-+
-+		<-paused
-+		core.GracefulStop()
-+		require.Equal(t, commonpb.StateCode_Abnormal, core.GetStateCode())
-+
-+		close(resume)
-+		<-done
-+
-+		assert.Equal(t, commonpb.StateCode_Abnormal, core.GetStateCode())
-+		assert.False(t, onActiveCalled)
-+		assert.False(t, mgrRouteCalled)
-+		assert.Nil(t, core.posixCleanupCancel)
-+		core.OnActive(func() {
-+			onActiveCalled = true
-+		})
-+		assert.False(t, onActiveCalled)
-+
-+		select {
-+		case <-core.recoveryBarrier.ready:
-+			t.Fatal("recovery barrier should remain closed after shutdown")
-+		default:
-+		}
-+	})
-+
-+	t.Run("activates from StandBy when not stopped", func(t *testing.T) {
-+		ctx, cancel := context.WithCancel(t.Context())
-+		defer cancel()
-+		core := &mixCoordImpl{
-+			ctx:              ctx,
-+			cancel:           cancel,
-+			queryCoordServer: &querycoordv2.Server{},
-+			datacoordServer:  &datacoord.Server{},
-+			rootcoordServer:  &rootcoord.Core{},
-+			recoveryBarrier:  newRecoveryBarrier(),
-+		}
-+		defer core.stopPosixCleanupTask()
-+		core.UpdateStateCode(commo
+@@ -57,23 +56,16 @@ CreateVectorSlot(LegacyIndexSource source,
+                  Load load_engine) {
+     // Keep Knowhere reads on the source's pinned mode across warmup and reloads.
+     options.params[ENABLE_ASYNC_LOAD] = source.use_async;
+-    bool sync_warmup = cache.meta.cache_warmup_policy ==
+-                       CacheWarmupPolicy::CacheWarmupPolicy_Sync;
+     auto load = [source = std::move(source),
+                  options = std::move(options),
+-                 sync_warmup,
+                  load_engine](OpContext* ctx) mutable
+         -> folly::coro::Task<std::unique_ptr<KnowhereEngine>> {
+         folly::Executor::KeepAlive<> executor;
+         if (source.use_async) {
+-            // CreateCacheSlot drives synchronous warmup on its caller, which may
+-            // already occupy MIDDLE. Never queue back to that pool in this case.
+-            if (std::exchange(sync_warmup, false)) {
+-                executor = folly::getKeepAliveToken(
+-                    co_await folly::coro::co_current_executor);
+-            } else {
+-                executor = ThreadPools::GetMiddleLoadExecutor(ctx);
+-            }
++            // The waiting pin or warmup caller drives this executor even after
++            // RunLegacyLoad switches to ASYNC_LOAD. Don't requeue to its pool.
++            executor = folly::getKeepAliveToken(
++                co_await folly::coro::co_current_executor);
+         }
+         auto open = [&](storage::FileSource& files,
+                         const storage::LoadOptions& opts,
+@@ -83,7 +75,6 @@ CreateVectorSlot(LegacyIndexSource source,
+         co_return co_await RunLegacyLoad<std::unique_ptr<KnowhereEngine>>(
+             source, options, open, ctx);
+     };
+-    // RunLegacyLoad binds ASYNC_LOAD after we capture the warmup executor.
+     return cachinglayer::Manager::GetInstance().CreateCacheSlot<KnowhereEngine>(
+         std::make_unique<SingleCellIndexStorageTranslator<KnowhereEngine>>(
+             std::move(cache), /*use_async=*/false, std::move(load)),
 ```
 
 ---
 
-### Incident Patch 3: `0a9c9859` (2026-12-29)
-**Commit Message**: fix: cache DataNode ChunkManager by full StorageConfig with single-flight creation (#57604)
+### Incident Patch 2: `9591b151` (2026-12-30)
+**Commit Message**: fix: return a range error for invalid rows in compact nullable Go SDK columns (#57793)
 
-issue: #57601
+issue: #57792
 
-### Summary
+### What changed
 
-Enables and hardens `chunkMgrFactory` caching in
-`internal/datanode/chunk_mgr_factory.go` so DataNode RPCs reuse
-`storage.ChunkManager` instances instead of creating a fresh
-object-storage client on every task.
+`NewNullableColumnInt64("n", []int64{42}, []bool{false, true})` has two
+rows. Calling `Get(2)` panics because the getter indexes the compact row
+mapping before checking the range.
 
-### Root Cause
+Leave out-of-bounds indices for the existing range check. In-range rows
+still go through the mapping, including the null sentinel. `MustValue`
+still panics on invalid input and now checks the upper bound explicitly.
 
-`chunkMgrFactory.cached` and `cacheKey(...)` were declared and
-initialized in `internal/datanode/chunk_mgr_factory.go`, but
-`NewChunkManager` never read or wrote `cached`. Every DataNode RPC
-(`CompactionV2`, `PreImport`/`ImportV2`/`ImportV3`/`ReshardV3`,
-`CreateJobV2`, `CopySegment`, `PKIndex`, etc.) created a brand-new
-`ChunkManager`, causing repeated `BucketExists` calls, connection churn,
-and redundant cloud STS/IAM calls. Additionally, the unused
-`cacheKey(storageType, bucket, address)` omitted 13 other
-`StorageConfig` fields (including `RootPath` and credentials).
+### Tests
 
-### Key Changes
+- Added the public constructor case from #57792. On master at 1013a99,
+Get(2) panics. The index tests passed 100 times with this change,
+including the exact errors for Get(2) and Get(3).
+- The SDK query decoder returned range errors for all six invalid scalar
+reads across both validity encodings, up from zero. The three vector
+controls still returned errors. No live server was used.
+- On Linux from `client/`, `go test -tags dynamic,test -gcflags="all=-N
+-l" -count=1 ./...` passed in all 13 packages with tests. 2,023 tests
+and subtests passed, three skipped.
+- gofmt, go vet and lint on the review diff passed. The column package
+had the same four unrelated lint fi
 
-- **Full, secret-safe cache key**: Computes a length-prefixed SHA-256
-hex digest covering all 16 `*indexpb.StorageConfig` fields forwarded to
-`storage.NewChunkManagerFactory` (`StorageType`, `RootPath`, `Address`,
-`AccessKeyID`, `SecretAccessKey`, `UseSSL`,
-
-**File**: `internal/datanode/chunk_mgr_factory.go` (modified, +208/-7)
+**File**: `client/column/generic_base.go` (modified, +3/-2)
 ```diff
-@@ -18,29 +18,66 @@ package datanode
- 
- import (
- 	"context"
--	"fmt"
-+	"crypto/sha256"
-+	"encoding/binary"
-+	"encoding/hex"
-+	"sync"
-+
-+	"github.com/hashicorp/golang-lru/v2/simplelru"
-+	"google.golang.org/protobuf/proto"
- 
- 	"github.com/milvus-io/milvus/internal/storage"
- 	"github.com/milvus-io/milvus/pkg/v3/objectstorage"
- 	"github.com/milvus-io/milvus/pkg/v3/proto/indexpb"
--	"github.com/milvus-io/milvus/pkg/v3/util/typeutil"
-+	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
- )
- 
- type StorageFactory interface {
- 	NewChunkManager(ctx context.Context, config *indexpb.StorageConfig) (storage.ChunkManager, error)
+@@ -292,7 +292,8 @@ func (c *genericColumnBase[T]) Value(idx int) (T, error) {
  }
  
-+type chunkMgrCreateFunc func(ctx context.Context, config *indexpb.StorageConfig) (storage.ChunkManager, error)
-+
-+type chunkMgrFlight struct {
-+	done     chan struct{}
-+	cm       storage.ChunkManager
-+	err      error
-+	panicVal any
-+	waiters  int
-+	finished bool
-+	canceled bool
-+	cancel   context.CancelFunc
-+}
-+
- type chunkMgrFactory struct {
--	cached *typeutil.ConcurrentMap[string, storage.ChunkManager]
-+	mu       sync.Mutex
-+	cached   *simplelru.LRU[string, storage.ChunkManager]
-+	inflight map[string]*chunkMgrFlight
-+	createFn chunkMgrCreateFunc
+ func (c *genericColumnBase[T]) valueIndex(idx int) int {
+-	if !c.nullable || c.sparseMode {
++	// Leave invalid row indices unchanged for the caller's range check.
++	if !c.nullable || c.sparseMode || idx < 0 || idx >= c.Len() {
+ 		return idx
+ 	}
+ 	return c.indexMapping[idx]
+@@ -304,7 +305,7 @@ func (c *genericColumnBase[T]) Data() []T {
+ 
+ func (c *genericColumnBase[T]) MustValue(idx int) T {
+ 	idx = c.valueIndex(idx)
+-	if idx < 0 || idx > c.Len() {
++	if idx < 0 || idx >= len(c.values) {
+ 		panic("index out of range")
+ 	}
+ 	return c.values[idx]
+```
+
+**File**: `client/column/generic_base_test.go` (modified, +23/-0)
+```diff
+@@ -89,6 +89,19 @@ func (s *GenericBaseSuite) TestIndexAccess() {
+ 	})
  }
  
-+const defaultMaxCachedChunkManagers = 128
++func (s *GenericBaseSuite) TestCompactNullableRowBounds() {
++	col, err := NewNullableColumnInt64("n", []int64{42}, []bool{false, true})
++	s.Require().NoError(err)
 +
- func NewChunkMgrFactory() *chunkMgrFactory {
-+	return newChunkMgrFactory(defaultMaxCachedChunkManagers, defaultCreateChunkManager)
++	value, err := col.Get(1)
++	s.Require().NoError(err)
++	s.Equal(int64(42), value)
++	for _, idx := range []int{2, 3} {
++		_, err := col.Get(idx)
++		s.EqualError(err, fmt.Sprintf("index %d out of range[0, 2)", idx))
++	}
 +}
 +
-+func newChunkMgrFactory(maxSize int, createFn chunkMgrCreateFunc) *chunkMgrFactory {
-+	if maxSize <= 0 {
-+		maxSize = defaultMaxCachedChunkManagers
-+	}
-+	if createFn == nil {
-+		createFn = defaultCreateChunkManager
-+	}
-+	cached, _ := simplelru.NewLRU[string, storage.ChunkManager](maxSize, nil)
- 	return &chunkMgrFactory{
--		cached: typeutil.NewConcurrentMap[string, storage.ChunkManager](),
-+		cached:   cached,
-+		inflight: make(map[string]*chunkMgrFlight),
-+		createFn: createFn,
+ func (s *GenericBaseSuite) TestIndexAccess_Nullable() {
+ 	name := fmt.Sprintf("test_%d", rand.Intn(10))
+ 
+@@ -107,6 +120,16 @@ func (s *GenericBaseSuite) TestIndexAccess_Nullable() {
+ 		err := gb.ValidateNullable()
+ 		s.NoError(err)
+ 
++		for _, idx := range []int{-1, gb.Len()} {
++			_, err := gb.Get(idx)
++			s.Error(err)
++			_, err = gb.GetAsInt64(idx)
++			s.Error(err)
++			_, err = gb.Value(idx)
++			s.Error(err)
++			s.Panics(func() { gb.MustValue(idx) })
++		}
++
+ 		for idx, valid := range validData {
+ 			if valid {
+ 				v, err := gb.Value(idx)
+```
+
+---
+
+### Incident Patch 3: `a2c4a088` (2026-12-30)
+**Commit Message**: fix: validate mh_lsh_band when creating MINHASH_LSH indexes (#57747)
+
+issue: #47748
+
+## What changed
+
+Validate an explicitly supplied `mh_lsh_band` in the shared field-aware
+index validation path. Reject non-integers and non-positive values. For
+MinHash function output, reject more bands than hashes using the schema
+dimension checked by `ValidateMinHashFunction` (32 bits per hash). This
+also covers an inferred `num_hashes`.
+
+Keep the existing index default when the band is omitted. Raw binary
+signatures can have a different element width, so the function-specific
+upper bound applies only to function output. Non-divisor band counts
+within the valid range remain supported.
+
+Preserve the original numeric token inside nested JSON index parameters
+so a fractional band cannot round to a valid integer.
+
+## Regression coverage
+
+- Exercise boundary values, invalid values, nested JSON, omitted bands
+and raw binary signatures in `indexparamcheck`.
+- Re-enable the Python client cases for 0, -1 and 26 bands with 16
+hashes, and check the error code and message. Keep the positive test
+within the configured hash count.
+
+## Local verification
+
+The full `internal/util/indexparamcheck` package passed
+
+**File**: `internal/distributed/proxy/httpserver/request_v2.go` (modified, +7/-0)
+```diff
+@@ -933,6 +933,13 @@ type IndexParam struct {
+ 	Params     map[string]interface{} `json:"params"`
+ }
+ 
++// UnmarshalJSON preserves numeric literals in Params so a fractional value
++// cannot round to an integer before index validation.
++func (p *IndexParam) UnmarshalJSON(data []byte) error {
++	type plainIndexParam IndexParam
++	return json.UnmarshalUseNumber(data, (*plainIndexParam)(p))
++}
++
+ type IndexParamReq struct {
+ 	DbName         string       `json:"dbName"`
+ 	CollectionName string       `json:"collectionName" binding:"required"`
+```
+
+**File**: `internal/distributed/proxy/httpserver/utils_test.go` (modified, +43/-0)
+```diff
+@@ -32,6 +32,7 @@ import (
+ 	"github.com/bytedance/mockey"
+ 	"github.com/cockroachdb/errors"
+ 	"github.com/gin-gonic/gin"
++	"github.com/gin-gonic/gin/binding"
+ 	"github.com/prometheus/client_golang/prometheus/testutil"
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
+@@ -45,6 +46,7 @@ import (
+ 	"github.com/milvus-io/milvus/internal/proxy"
+ 	"github.com/milvus-io/milvus/internal/proxy/fieldvalidator"
+ 	"github.com/milvus-io/milvus/internal/proxy/metacache"
++	"github.com/milvus-io/milvus/internal/util/indexparamcheck"
+ 	"github.com/milvus-io/milvus/pkg/v3/common"
+ 	"github.com/milvus-io/milvus/pkg/v3/metrics"
+ 	"github.com/milvus-io/milvus/pkg/v3/proto/internalpb"
+@@ -4672,6 +4674,47 @@ func TestConvertToExtraParams(t *testing.T) {
  	}
  }
  
--func (m *chunkMgrFactory) NewChunkManager(ctx context.Context, config *indexpb.StorageConfig) (storage.ChunkManager, error) {
-+func defaultCreateChunkManager(ctx context.Context, config *indexpb.StorageConfig) (storage.ChunkManager, error) {
- 	chunkManagerFactory := storage.NewChunkManagerFactory(config.GetStorageType(),
- 		objectstorage.RootPath(config.GetRootPath()),
- 		objectstorage.Address(config.GetAddress()),
-@@ -62,6 +99,170 @@ func (m *chunkMgrFactory) NewChunkManager(ctx context.Context, config *indexpb.S
- 	return chunkManagerFactory.NewPersistentStorageChunkManager(ctx)
- }
- 
--func (m *chunkMgrFactory) cacheKey(storageType, bucket, address string) string {
--	return fmt.Sprintf("%s/%s/%s", storageType, bucket, address)
-+func (m *chunkMgrFactory) NewChunkManager(ctx context.Context, config *indexpb.StorageConfig) (storage.ChunkManager, error) {
-+	if err := ctx.Err(); err != nil {
-+		return nil, err
++func TestMinHashBandRESTBinding(t *testing.T) {
++	paramtable.Init()
++	field := &schemapb.FieldSchema{
++		DataType:         schemapb.DataType_BinaryVector,
++		IsFunctionOutput: true,
++		TypeParams:       []*commonpb.KeyValuePair{{Key: common.DimKey, Value: "512"}},
 +	}
++	for _, band := range []string{"1.0000000000000001", "1"} {
++		body := []byte(fmt.Sprintf(`{"collectionName":"docs","indexParams":[{
++			"fieldName":"signature","indexType":"MINHASH_LSH","metricType":"MHJACCARD",
++			"params":{"mh_lsh_band":%s}
++		}]}`, band))
++		var indexReq IndexParamReq
++		var collectionReq CollectionReq
++		require.NoError(t, binding.JSON.BindBody(body, &indexReq))
++		require.NoError(t, binding.JSON.BindBody(body, &collectionReq))
 +
-+	key := cacheKey(config)
++		for name, indexes := range map[string][]IndexParam{
++			"CreateIndex":      indexReq.IndexParams,
++			"CreateCollection": collectionReq.IndexParams,
++		} {
++			t.Run(name+"/band="+band, func(t *testing.T) {
++				require.Len(t, indexes, 1)
++				extra, err := convertToExtraParams(indexes[0])
++				require.NoError(t, err)
++				params, err := indexparamcheck.ExpandIndexParams(extra)
++				require.NoError(t, err)
++				assert.Equal(t, band, params["mh_lsh_band"])
 +
-+	m.mu.Lock()
-+	if cm, ok := m.cached.Get(key); ok {
-+		m.mu.Unlock()
-+		return cm, nil
-+	}
-+
-+	f, joining := m.inflight[key]
-+	if joining {
-+		f.waiters++
-+		m.mu.Unlock()
-+	} else {
-+		// Detach caller cancellation so one waiter timing out or finishing
-+		// cannot abort other waiters or poison a cached client whose
-+		// credential provider (e.g. GCP OAuth2 TokenSource) retains ctx.
-+		// Cancel only if creation fails or every waiter leaves before completion.
-+		createCtx, cancel := context.WithCancel(context.WithoutCancel(ctx))
-+		f = &chunkMgrFlight{
-+			done:    make(chan struct{}),
-+			waiters: 1,
-+			cancel:  cancel,
++				err = indexparamcheck.ValidateFieldIndexParams(field, params)
++				if band == "1" {
++					assert.NoError(t, err)
++					return
++				}
++				assert.ErrorIs(t, err, merr.ErrParameterInvalid)
++				assert.ErrorContains(t, err, "mh_lsh_band must be a positive integer")
++			})
 +		}
-+		m.inflight[key] = f
-+		m.mu.Unlock()
-+
-+		var configCopy *indexpb.StorageConfig
-+		if config != nil {
-+			configCopy = proto.Clone(config).(*indexpb.StorageConfig)
-+		}
-+
-+		go func() {
-+			var cm storage.ChunkManager
-+			var err error
-+			var recovered any
-+			func() {
-+				defer func() {
-+					if r := recover(); r != nil {
-+						recovered = r
-+					}
-+				}()
-+				cm, err = m.createFn(createCtx, configCopy)
-+			}()
-+
-+			m.mu.Lock()
-+			f.finished = true
-+			if recovered != nil {
-+				f.panicVal = recovered
-+				f.canceled = true
-+			} else if err != nil {
-+				f.err = err
-+				f.canceled = true
-+			} else if f.canceled {
-+				f.err = context.Canceled
-+			} else {
-+				m.cached.Add(key, cm)
-+				f.cm = cm
-+			}
-+			if m.inflight[key] == f {
-+				delete(m.inflight, key)
-+			}
-+			shouldCancel := f.canceled
-+			close(f.done)
-+			m.mu.Unlock()
-+
-+			if shouldCancel {
-+				cancel()
-+			}
-+		}()
-+	}
-+
-+	select {
-+	case <-f.done:
-+		if f.panicVal != nil {
-+			panic(f.panicVal)
-+		}
-+		if f.err != nil {
-+			return nil, f.err
-+		}
-+		return f.cm, nil
-+	case <-ctx.Done():
-+		m.mu.Lock()
-+		f.waiters--
-+		shouldCancel := !f.finished && f.waiters == 0
-+		if shouldCancel {
-+			f.canceled = true
-+			if m.inflight[key] == f {
-+				delete(m.inflight, key)
-+			}
-+		}
-+		m.mu.Unlock()
-+		if shouldCancel {
-+			f.cancel()
-+		}
-+		return nil, ctx.Err()
 +	}
 +}
 +
-+func cacheKey(config *indexpb.StorageConfig) string {
-+	h := sha256.New()
-+	var buf [8]byte
-+	writeString := func(s string) {
-+		binary.LittleEndian.PutUint64(buf[:], uint64
+ func TestGenerateExpressionTemplate(t *testing.T) {
+ 	var mixedAns [][]byte
+ 
 ```
 
-**File**: `internal/datanode/chunk_mgr_factory_test.go` (added, +572/-0)
+**File**: `internal/util/indexparamcheck/index_params_validation.go` (modified, +33/-2)
 ```diff
-@@ -0,0 +1,572 @@
-+// Licensed to the LF AI & Data foundation under one
-+// or more contributor license agreements. See the NOTICE file
-+// distributed with this work for additional information
-+// regarding copyright ownership. The ASF licenses this file
-+// to you under the Apache License, Version 2.0 (the
-+// "License"); you may not use this file except in compliance
-+// with the License. You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
+@@ -19,6 +19,7 @@ package indexparamcheck
+ import (
+ 	"encoding/json"
+ 	"fmt"
++	"strconv"
+ 	"strings"
+ 
+ 	"google.golang.org/protobuf/proto"
+@@ -325,7 +326,7 @@ func PrepareFunctionOutputIndexParams(functionType schemapb.FunctionType, field
+ 	return indexParamsMap, true, nil
+ }
+ 
+-// Keep the original decimal tokens for the block limits. Converting through
++// Keep the original decimal tokens for integer limits. Converting through
+ // float64 would turn e.g. 2097152 into 2.097152e+06 before integer validation.
+ // Other parameters retain the conversions used by funcutil.JSONToMap.
+ func expandJSONIndexParams(input string) (map[string]string, error) {
+@@ -335,7 +336,7 @@ func expandJSONIndexParams(input string) (map[string]string, error) {
+ 	}
+ 	params := make(map[string]string, len(fields))
+ 	for key, raw := range fields {
+-		if (key == SortBlockRowsKey || key == SortBlockBytesKey) && raw[0] != '"' {
++		if (key == SortBlockRowsKey || key == SortBlockBytesKey || key == minHashLSHBandKey) && raw[0] != '"' {
+ 			params[key] = string(raw)
+ 			continue
+ 		}
+@@ -446,6 +447,31 @@ func ValidateArrayIndexField(field *schemapb.FieldSchema) error {
+ 	return nil
+ }
+ 
++const minHashLSHBandKey = "mh_lsh_band"
 +
-+package datanode
-+
-+import (
-+	"context"
-+	"fmt"
-+	"os"
-+	"path/filepath"
-+	"sync"
-+	"sync/atomic"
-+	"testing"
-+	"time"
-+
-+	"github.com/cockroachdb/errors"
-+	"github.com/stretchr/testify/require"
-+	"google.golang.org/protobuf/proto"
-+
-+	"github.com/milvus-io/milvus/internal/storage"
-+	"github.com/milvus-io/milvus/pkg/v3/objectstorage"
-+	"github.com/milvus-io/milvus/pkg/v3/proto/indexpb"
-+	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
-+)
-+
-+func testBaseStorageConfig() *indexpb.StorageConfig {
-+	return &indexpb.StorageConfig{
-+		StorageType:       "remote",
-+		RootPath:          "files",
-+		Address:           "s3.example.com:443",
-+		AccessKeyID:       "AKIA_SECRET_KEY_ID_12345",
-+		SecretAccessKey:   "SUPER_SECRET_ACCESS_KEY_98765",
-+		UseSSL:            true,
-+		SslCACert:         "/etc/ssl/certs/custom-ca.pem",
-+		BucketName:        "milvus-bucket",
-+		UseIAM:            false,
-+		CloudProvider:     "aws",
-+		IAMEndpoint:       "https://sts.example.com",
-+		UseVirtualHost:    true,
-+		RequestTimeoutMs:  30000,
-+		Region:            "us-west-2",
-+		GcpCredentialJSON: `{"type":"service_account","project_id":"demo-proj","private_key":"SECRET_PEM"}`,
-+		SslTlsMinVersion:  "1.2",
++func validateMinHashLSHBand(field *schemapb.FieldSchema, params map[string]string) error {
++	raw, ok := params[minHashLSHBandKey]
++	if !ok {
++		return nil
 +	}
++	band, err := strconv.ParseInt(raw, 10, 32)
++	if err != nil || band <= 0 {
++		return merr.WrapErrParameterInvalidMsg("mh_lsh_band must be a positive integer, got %q", raw)
++	}
++	// ValidateMinHashFunction enforces 32 bits per hash, even when num_hashes
++	// is inferred. User-supplied binary signatures can use other element widths.
++	if field.GetIsFunctionOutput() && field.GetDataType() == schemapb.DataType_BinaryVector {
++		dim, err := strconv.ParseInt(params[common.DimKey], 10, 64)
++		if err != nil || dim <= 0 || dim%32 != 0 {
++			return merr.WrapErrParameterInvalidMsg("invalid MinHash output dimension %q", params[common.DimKey])
++		}
++		if numHashes := dim / 32; band > numHashes {
++			return merr.WrapErrParameterInvalidMsg("mh_lsh_band (%d) must not exceed num_hashes (%d)", band, numHashes)
++		}
++	}
++	return nil
 +}
 +
-+func newStubChunkManager(root string) storage.ChunkManager {
-+	return storage.NewLocalChunkManager(objectstorage.RootPath(root))
-+}
+ // ValidateFieldIndexParams runs the field-aware index validation that the
+ // create_index path applies (params size, checker existence, dimension
+ // fill+match, data-type compatibility, train-params validation), so the
+@@ -496,6 +522,11 @@ func ValidateFieldIndexParams(field *schemapb.FieldSchema, indexParamsMap map[st
+ 			return err
+ 		}
+ 	}
++	if indexType == "MINHASH_LSH" {
++		if err := validateMinHashLSHBand(field, indexParamsMap); err != nil {
++			return err
++		}
++	}
+ 
+ 	effectiveField := field
+ 	if effectiveDataType != field.GetDataType() {
+```
+
+**File**: `internal/util/indexparamcheck/index_params_validation_test.go` (modified, +66/-0)
+```diff
+@@ -344,6 +344,72 @@ func TestValidateVisibleIndexParamsCanonicalization(t *testing.T) {
+ 	assert.Error(t, ValidateVisibleIndexParams(false, map[string]string{common.IndexVisibleKey: "not_a_bool"}))
+ }
+ 
++func TestValidateFieldIndexParamsMinHashBand(t *testing.T) {
++	paramtable.Init()
++	field := &schemapb.FieldSchema{
++		DataType:         schemapb.DataType_BinaryVector,
++		IsFunctionOutput: true,
++		TypeParams:       []*commonpb.KeyValuePair{{Key: common.DimKey, Value: "512"}},
++	}
++	for _, tc := range []struct {
++		band    string
++		wantErr string
++	}{
++		{"1", ""},
++		{"6", ""},
++		{"16", ""},
++		{"0", "positive integer"},
++		{"-1", "positive integer"},
++		{"", "positive integer"},
++		{"1.5", "positive integer"},
++		{"bad", "positive integer"},
++		{"2147483648", "positive integer"},
++		{"17", "num_hashes (16)"},
++		{"26", "num_hashes (16)"},
++	} {
++		t.Run("band="+tc.band, func(t *testing.T) {
++			params := map[string]string{
++				common.IndexTypeKey:  "MINHASH_LSH",
++				common.MetricTypeKey: metric.MHJACCARD,
++				"mh_lsh_band":        tc.band,
++			}
++			err := ValidateFieldIndexParams(field, params)
++			if tc.wantErr == "" {
++				assert.NoError(t, err)
++				return
++			}
++			assert.ErrorIs(t, err, merr.ErrParameterInvalid)
++			assert.ErrorContains(t, err, "mh_lsh_band")
++			assert.ErrorContains(t, err, tc.wantErr)
++		})
++	}
 +
-+func TestChunkMgrFactoryCacheHit(t *testing.T) {
-+	var calls atomic.Int32
-+	factory := newChunkMgrFactory(16, func(_ context.Context, cfg *indexpb.StorageConfig) (storage.ChunkManager, error) {
-+		n := calls.Add(1)
-+		return newStubChunkManager(fmt.Sprintf("%s-%d", cfg.GetRootPath(), n)), nil
++	t.Run("omitted band keeps the index default", func(t *testing.T) {
++		params := map[string]string{common.IndexTypeKey: "MINHASH_LSH", common.MetricTypeKey: metric.MHJACCARD}
++		assert.NoError(t, ValidateFieldIndexParams(field, params))
++		assert.NotContains(t, params, "mh_lsh_band")
 +	})
 +
-+	cfg1 := testBaseStorageConfig()
-+	cfg2 := proto.Clone(cfg1).(*indexpb.StorageConfig)
++	t.Run("nested JSON band is not rounded to an integer", func(t *testing.T) {
++		params, err := ExpandIndexParams([]*commonpb.KeyValuePair{
++			{Key: common.IndexTypeKey, Value: "MINHASH_LSH"},
++			{Key: common.MetricTypeKey, Value: metric.MHJACCARD},
++			{Key: common.ParamsKey, Value: `{"mh_lsh_band":1.0000000000000001}`},
++		})
++		assert.NoError(t, err)
++		assert.ErrorContains(t, ValidateFieldIndexParams(field, params), "mh_lsh_band must be a positive integer")
++	})
 +
-+	cm1, err := factory.NewChunkManager(context.Background(), cfg1)
-+	require.NoError(t, err)
-+	cm2, err := factory.NewChunkManager(context.Background(), cfg2)
-+	require.NoError(t, err)
-+
-+	require.Same(t, cm1, cm2)
-+	require.Equal(t, int32(1), calls.Load())
-+
-+	// Nil config should not panic and should behave consistently with zero values.
-+	cmNil1, err := factory.NewChunkManager(context.Background(), nil)
-+	require.NoError(t, err)
-+	cmNil2, err := factory.NewChunkManager(context.Background(), &indexpb.StorageConfig{})
-+	require.NoError(t, err)
-+	require.Same(t, cmNil1, cmNil2)
-+	require.Equal(t, int32(2), calls.Load())
++	t.Run("raw binary signatures may use narrower hashes", func(t *testing.T) {
++		raw := &schemapb.FieldSchema{DataType: schemapb.DataType_BinaryVector, TypeParams: field.TypeParams}
++		params := map[string]string{
++			common.IndexTypeKey: "MINHASH_LSH", common.MetricTypeKey: metric.MHJACCARD,
++			"mh_lsh_band": "32", "mh_element_bit_width": "8",
++		}
++		assert.NoError(t, ValidateFieldIndexParams(raw, params))
++	})
 +}
 +
-+func TestChunkMgrFactoryCacheKeyAllFieldsDistinct(t *testing.T) {
-+	base := testBaseStorageConfig()
-+	baseKey := cacheKey(base)
+ func TestValidateFieldIndexParams(t *testing.T) {
+ 	paramtable.Init()
+ 
+```
+
+**File**: `tests/python_client/milvus_client/test_milvus_client_minhash.py` (modified, +12/-10)
+```diff
+@@ -486,7 +486,7 @@ def test_minhash_token_level_variations(self, token_level):
+         assert len(results[0]) <= 5
+ 
+     @pytest.mark.tags(CaseLabel.L1)
+-    @pytest.mark.parametrize("mh_lsh_band", [4, 8, 16, 32])
++    @pytest.mark.parametrize("mh_lsh_band", [1, 4, 8, default_num_hashes])
+     def test_minhash_index_band_variations(self, mh_lsh_band):
+         """
+         target: test MinHashLSH index with different band values
+@@ -5502,7 +5502,6 @@ def test_minhash_nonexistent_output_field(self):
+ 
+     @pytest.mark.tags(CaseLabel.L1)
+     @pytest.mark.parametrize("band_value", [0, -1])
+-    @pytest.mark.xfail(reason="Bug #47748: server does not validate mh_lsh_band values (0, -1, >num_hashes)")
+     def test_minhash_invalid_lsh_band(self, band_value):
+         """
+         target: test MINHASH_LSH index with invalid mh_lsh_band values
+@@ -5527,21 +5526,23 @@ def test_minhash_invalid_lsh_band(self, band_value):
+             )
+         )
+ 
++        self.create_collection(client, collection_name, schema=schema)
 +
-+	// Key must be a 64-character hex SHA-256 digest and never leak raw secrets.
-+	require.Len(t, baseKey, 64)
-+	require.NotContains(t, baseKey, base.GetAccessKeyID())
-+	require.NotContains(t, baseKey, base.GetSecretAccessKey())
-+	require.NotContains(t, baseKey, base.GetGcpCredentialJSON())
-+	require.NotContains(t, baseKey, "SECRET")
+         index_params = self.prepare_index_params(client)[0]
+         index_params.add_index(
+             field_name=default_minhash_field_name,
+             index_type="MINHASH_LSH",
+             metric_type="MHJACCARD",
+             params={"mh_lsh_band": band_value},
+         )
+-        self.create_collection(
++        err, _ = self.create_index(
+             client,
+             collection_name,
+-            schema=schema,
+             index_params=index_params,
+             check_task=CheckTasks.err_res,
+-            check_items={ct.err_code: 65535},
++            check_items={ct.err_code: 1100, ct.err_msg: "mh_lsh_band must be a positive integer"},
+         )
++        assert err.code == 1100
+ 
+     @pytest.mark.tags(CaseLabel.L2)
+     def test_minhash_search_wrong_metric_type(self):
+@@ -5597,12 +5598,11 @@ def test_minhash_search_wrong_metric_type(self):
+         )
+ 
+     @pytest.mark.tags(CaseLabel.L2)
+-    @pytest.mark.xfail(reason="Bug #47748: server does not validate mh_lsh_band values (0, -1, >num_hashes)")
+     def test_minhash_lsh_band_exceeds_num_hashes(self):
+         """
+         target: test mh_lsh_band value exceeding num_hashes
+         method: create index with mh_lsh_band > num_hashes
+-        expected: error raised - band must divide evenly or be valid
++        expected: index creation rejects more bands than hashes
+         """
+         client = self._client()
+         collection_name = cf.gen_collection_name_by_testcase_name()
+@@ -5622,21 +5622,23 @@ def test_minhash_lsh_band_exceeds_num_hashes(self):
+             )
+         )
+ 
++        self.create_collection(client, collection_name, schema=schema)
 +
-+	mutations := []struct {
-+		name   string
-+		mutate func(c *indexpb.StorageConfig)
-+	}{
-+		{"StorageType", func(c *indexpb.StorageConfig) { c.StorageType = "local" }},
-+		{"RootPath", func(c *indexpb.StorageConfig) { c.RootPath = "files-v2" }},
-+		{"Address", func(c *indexpb.StorageConfig) { c.Address = "s3.other.com:443" }},
-+		{"AccessKeyID", func(c *indexpb.StorageConfig) { c.AccessKeyID = "AKIA_ROTATED_KEY_ID" }},
-+		{"SecretAccessKey", func(c *indexpb.StorageConfig) { c.SecretAccessKey = "ROTATED_SECRET_KEY" }},
-+		{"UseSSL", func(c *indexpb.StorageConfig) { c.UseSSL = !c.UseSSL }},
-+		{"SslCACert", func(c *indexpb.StorageConfig) { c.SslCACert = "/etc/ssl/certs/other-ca.pem" }},
-+		{"BucketName", func(c *indexpb.StorageConfig) { c.BucketName = "milvus-bucket-2" }},
-+		{"UseIAM", func(c *indexpb.StorageConfig) { c.UseIAM = !c.UseIAM }},
-+		{"CloudProvider", func(c *indexpb.StorageConfig) { c.CloudProvider = "gcp" }},
-+		{"IAMEndpoint", func(c *indexpb.StorageConfig) { c.IAMEndpoint = "https://sts.other.com" }},
-+		{"UseVirtualHost", func(c *indexpb.StorageConfig) { c.UseVirtualHost = !c.UseVirtualHost }},
-+		{"RequestTimeoutMs", func(c *indexpb.StorageConfig) { c.RequestTimeoutMs = 60000 }},
-+		{"Region", func(c *indexpb.StorageConfig) { c.Region = "ap-southeast-1" }},
-+		{"GcpCredentialJSON", func(c *indexpb.Stor
+         index_params = self.prepare_index_params(client)[0]
+         index_params.add_index(
+             field_name=default_minhash_field_name,
+             index_type="MINHASH_LSH",
+             metric_type="MHJACCARD",
+             params={"mh_lsh_band": default_num_hashes + 10},  # Exceeds num_hashes
+         )
+-        self.create_collection(
++        err, _ = self.create_index(
+             client,
+             collection_name,
+-            schema=schema,
+             index_params=index_params,
+             check_task=CheckTasks.err_res,
+-            check_items={ct.err_code: 65535},
++            check_items={ct.err_code: 1100, ct.err_msg: "must not exceed num_hashes"},
+         )
++        assert err.code == 1100
+ 
+ 
+ class TestMilvusClientMinHashEdgeCases(TestMilvusClientV2Base):
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #57757** (2026-12-29): test: check REST cancel error offsets for requestIds (@xiaofan-luan)
-- **PR #57756** (2026-12-29): enhance: [3.0] support CMEK for Vortex columns and TEXT LOB storage (@ffacs)
-- **PR #57732** (2026-12-29): fix: restore C++ unit test compilation after the test utility header split (@congqixia)
-- **PR #57717** (closed): enhance: use committed manifests for Storage V3 segment file metadata (@xiaofan-luan)
-- **PR #57710** (2026-12-29): fix: [3.0] decode field stats centroids explicitly instead of relying on decoder merge (@liliu-z)
-- **PR #57701** (2026-12-29): fix: Use shared load admission in footer tests (@congqixia)
+- **PR #57846** (closed): fix: export snapshots whose segments share a text index build ID (@xiaofan-luan)
+- **PR #57822** (2026-12-30): enhance: Enable configurable ZSTD compression by default for the Pulsar WAL (@tinswzy)
+- **PR #57809** (2026-12-30): build(deps): [hotfix-2.6.28] bump milvus-storage to e8466134 for EKS Pod Identity (@jiaqizho)
+- **PR #57808** (2026-12-30): build(deps): [2.6] bump milvus-storage to e8466134 for EKS Pod Identity (@jiaqizho)
+- **PR #57807** (2026-12-30): feat: support grep output shaping options -o and -M (@junjiejiangjjj)
+- **PR #57805** (2026-12-30): fix: use request timestamp for entity-level TTL physical time (@bigsheeper)
 
 ---
 
@@ -2663,63 +2229,55 @@ hex digest covering all 16 `*indexpb.StorageConfig` fields forwarded to
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. preserve local file I/O worker priority when growing the pool
+## X. run vector engine loads on the waiting caller
 
 **RULE**:
-When implementing operations in `internal/core/src/storage/FileWriterTest.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/core/src/index/LegacyIndexLoadTest.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `29bbd82c`: preserve local file I/O worker priority when growing the pool. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d7f3e1dc`: run vector engine loads on the waiting caller. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/core/src/storage/FileWriterTest.cpp`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/core/src/index/LegacyIndexLoadTest.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-#ifdef __linux__
-#include <sys/resource.h>
-#endif
-#ifdef __linux__
-TEST_F(FileWriterTest, SharedWorkersDoNotInheritSubmitterNice) {
-    using namespace std::chrono_literals;
-    const int expected = getpriority(PRIO_PROCESS, 0);
-    if (expected >= 19 || std::thread::hardware_concurrency() < 2) {
-        GTEST_SKIP();
-    }
-    auto& pool = LocalFileIOPool::GetInstance();
-    pool.Configure(1);
-    auto submit_low = [&] {
-        auto result = std::make_shared<std::promise<int>>();
-        auto future = result->get_future();
-        std::thread submitter([&] {
-            ASSERT_EQ(setpriority(PRIO_PROCESS, 0, 19), 0);
-            pool.GetExecutor()->add(
-                [result] { result->set_value(getpriority(PRIO_PROCESS, 0)); });
-        });
-        submitter.join();
-        ASSERT_EQ(future.wait_for(5s), std::future_status::ready);
-        EXPECT_EQ(future.get(), expected);
+#include "futures/Executor.h"
+#include "storage/PrefetchThreadPool.h"
+#include "storage/ThreadPools.h"
+TEST(VectorLoadExecutionTest, WarmupAndLazyPinReuseWaitingCaller) {
+    auto check = [&](bool warmup) {
+            EXPECT_NE(std::this_thread::get_id(), caller);
+            cachinglayer::SemiInlineGet(slot->PinCells(nullptr, {0}));
+        EXPECT_EQ(worker, caller);
     };
-    submit_low();
-
-    // Grow while idle, then occupy one worker so the next submission
-    // must run on the other one.
-    pool.Configure(2);
-    auto started = std::make_shared<std::promise<void>>();
-    std::promise<void> release;
-    auto gate = release.get_future().share();
-    pool.GetExecut
+    auto* middle = &ThreadPools::GetExecutor(MIDDLE);
+    folly::via(middle, [&] { check(true); }).get();
+    folly::via(futures::getSearchCPUExecutor(), [&] { check(false); }).get();
+    folly::via(middle, [&] { check(false); }).get();
+    folly::via(GetPrefetchThreadPool().get(), [&] { check(false); }).get();
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+#include "folly/system/ThreadName.h"
+TEST(VectorLoadExecutionTest, SyncWarmupReusesCallerAndLazyPinUsesMiddle) {
+    for (bool warmup : {true, false}) {
+        std::string name;
+                name = folly::getCurrentThreadName().value_or("");
+            slot->PinAllCells(nullptr).get();
+        if (warmup) {
+            EXPECT_EQ(worker, caller);
+        } else {
+            EXPECT_TRUE(name.starts_with("MIDD_SEGC_POOL")) << name;
+        }
+    }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `29bbd82c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d7f3e1dc` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
