@@ -3293,10 +3293,10 @@
     "repository": "doobidoo/mcp-memory-service",
     "platform": "github",
     "sourceUrl": "https://github.com/doobidoo/mcp-memory-service",
-    "sourceVersion": "28b758e8",
+    "sourceVersion": "770c8f1a",
     "license": "Apache-2.0",
-    "contentHash": "02730686913d6b28199173626a8e67b0e3183aa1a79600cb1393e891bee8e2b8",
-    "lastHarvestedAt": "2026-12-30T01:45:50.439Z",
+    "contentHash": "8ef3049495bea064b4fe901c88890d01439c5a02a6c280bc9c9bda2a9cfabcf7",
+    "lastHarvestedAt": "2026-12-31T15:09:43.946Z",
     "learningId": "learn-github-doobidoo-mcp-memory-service"
   },
   "21st-dev-magic-mcp": {
@@ -5463,10 +5463,10 @@
     "repository": "octodns/octodns",
     "platform": "github",
     "sourceUrl": "https://github.com/octodns/octodns",
-    "sourceVersion": "5b13e852",
+    "sourceVersion": "47e928a3",
     "license": "MIT",
-    "contentHash": "8af98317d60b7c9af97f483e0ba9a5436b739b6f3adfc14b9fc735da52a4c732",
-    "lastHarvestedAt": "2026-12-30T05:09:38.875Z",
+    "contentHash": "2174b2730cae4549bc376811e73a50f8232ddc952b4a641cb25c1209be85ef10",
+    "lastHarvestedAt": "2026-12-31T15:09:39.824Z",
     "learningId": "learn-github-octodns-octodns"
   },
   "netflix-dynomite": {
@@ -6103,10 +6103,10 @@
     "repository": "callstack/agent-device",
     "platform": "github",
     "sourceUrl": "https://github.com/callstack/agent-device",
-    "sourceVersion": "feb52af8",
+    "sourceVersion": "a11fa3eb",
     "license": "MIT",
-    "contentHash": "04ae8fd5291743174dec471732810c503e5e588db8e6fc16c106914c4f825c1e",
-    "lastHarvestedAt": "2026-12-27T10:07:33.820Z",
+    "contentHash": "cbb73d56940279541e99a2f5a86007fadd2def3faa739ae78d9f29fcf106787f",
+    "lastHarvestedAt": "2026-12-31T15:09:37.634Z",
     "learningId": "learn-github-callstack-agent-device"
   },
   "open-policy-agent-opa": {
@@ -12605,8 +12605,8 @@
     "sourceUrl": "https://huggingface.co/Abiray/MiniMax-H3-Image-GGUF",
     "sourceVersion": "hf-abiray-minimax-h3-image-gguf",
     "license": "Open-Source",
-    "contentHash": "3e3c77d385936f5fe116a49f9394877db1fe21ee25c2c938742df1e70ea99d88",
-    "lastHarvestedAt": "2026-12-23T07:56:39.823Z",
+    "contentHash": "c53985884fa44a9af1f25fd66e41e2991477190c8dc99ffcc299cfc0aa5405e3",
+    "lastHarvestedAt": "2026-12-31T15:09:28.729Z",
     "learningId": "learn-huggingface-abiray-minimax-h3-image-gguf"
   },
   "tencent-loopforge": {
@@ -15868,5 +15868,15 @@
     "contentHash": "08ae64fa1adad997f4ba257fcf30bffa91d1c5af3f47fed46ebbaa8af7e561c9",
     "lastHarvestedAt": "2026-12-31T09:15:34.069Z",
     "learningId": "learn-github-fish2018-pansou"
+  },
+  "babysor-universalthroat": {
+    "repository": "babysor/UniversalThroat",
+    "platform": "github",
+    "sourceUrl": "https://github.com/babysor/UniversalThroat",
+    "sourceVersion": "a81a427e",
+    "license": "MIT",
+    "contentHash": "661fd87bd99ed4da4891aec0272cc484cf5551d834ac296b2b50ffb0d500d2be",
+    "lastHarvestedAt": "2026-12-31T15:09:26.885Z",
+    "learningId": "learn-github-babysor-universalthroat"
   }
 }

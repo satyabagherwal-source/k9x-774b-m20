@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-27T10:10:09.464Z",
+  "timestamp": "2026-12-31T15:09:55.788Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-callstack-agent-device-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [callstack-agent-device-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-27T10:10:09.464Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-31T15:09:55.788Z`  
 > **Learning ID**: `LEARN-EVO-callstack-agent-device-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/callstack-agent-device-learnings.md`  
 > **Source**: github ([https://github.com/callstack/agent-device](https://github.com/callstack/agent-device))  
-> **Source Version**: `feb52af8`  
+> **Source Version**: `a11fa3eb`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-27T10:07:31.324Z  
+> **Timestamp**: 2026-12-31T15:09:35.696Z  
 > **Learning ID**: `learn-github-callstack-agent-device`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/callstack-agent-device-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/callstack/agent-device](https://github.com/callstack/agent-device))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T10:07:31.316Z  
+> **Harvest Timestamp**: 2026-12-31T15:09:35.691Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Open source device layer for AI coding agents: a CLI, MCP server, and typed Node.js API to control mobile, web, TV, wearables, and desktop apps on devices and simulators, locally or in the cloud.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 5906 stars
+- **Stars / Engagement**: 5954 stars
 
 ---
 
@@ -326,17 +326,11 @@ const SCROLL_SCRIPT_FLAG_MAP = new Map<string, ScriptFlagEntry>([
 ]);
 
 /**
- * `wait`'s capture-scope flags (#3197): the command declares them
- * (`SELECTOR_SNAPSHOT_FLAGS`) and they are recorded, so the script grammar
- * recognizes them too. Otherwise they land inside the positional list and the
- * wait parser refuses the line as selector-shaped text. Long spellings only:
- * this is the spelling the writer emits for `wait`, so nothing the recorder can
- * write needs an alias, and matching `-d`/`-s` would reclassify realistic
- * waited text (`wait text -s so funny`) to buy almost nothing — the only line
- * losing its old reading is one whose whole token is a literal long flag word,
- * which a hand-written script can spell with the selector wrapped instead.
+ * `wait` and `is` record the same capture flags (#3197, #6070). Only the long
+ * forms are script flags. Reading the CLI aliases would change the meaning
+ * of literal text such as `wait text -s so funny`.
  */
-const WAIT_SCRIPT_FLAG_MAP = new Map<string, ScriptFlagEntry>([
+const SELECTOR_CAPTURE_FLAG_MAP = new Map<string, ScriptFlagEntry>([
   ['--raw', { key: 'snapshotRaw', kind: 'boolean' }],
   ['--depth', { key: 'snapshotDepth', kind: 'int' }],
   ['--scope', { key: 'snapshotScope', kind: 'string' }],
@@ -380,13 +374,14 @@ type ScriptFlagEntry = {
   max?: number;
 };
 
-/** The commands whose script line carries flags (`scroll`, `wait`, `find`, `alert`). */
-export type ScriptFlagCommand = 'scroll' | 'wait' | 'find' | 'alert';
+/** The commands whose script line carries flags from the parse tables. */
+export type ScriptFlagCommand = 'scroll' | 'wait' | 'is' | 'find' | 'alert';
 
 /** Which script flag tokens each flag-carrying command reads. */
 const SCRIPT_FLAG_MAPS: Record<ScriptFlagCommand, Map<string, ScriptFlagEntry>> = {
   scroll: SCROLL_SCRIPT_FLAG_MAP,
-  wait: WAIT_SCRIPT_FLAG_MAP,
+  wait: SELECTOR_CAPTURE_FLAG_MAP,
+  is: SELECTOR_CAPTURE_FLAG_MAP,
   find: FIND_SCRIPT_FLAG_MAP,
   alert: ALERT_SCRIPT_FLAG_MAP,
 };
@@ -444,6 +439,7 @@ function parseScriptFlagValue(
 export function parseReplayCommandFlags(
   command: ScriptFlagCommand,
   args: string[],
+  quoted?: readonly boolean[],
 ): { positionals: string[]; flags: SessionAction['flags'] } {
   const positionals: string[] = [];
   const flags: SessionAction['flags'] = {};
@@ -451,7 +447,7 @@ export function parseReplayCommandFlags(
 
   for (let index = 0; index < args.length; index += 1) {
     const token = args[index]!;
-    const entry = flagMap.get(token);
+    const entry = quoted?.[index] ? undefined : flagMap.get(token);
     if (entry === undefined) {
       positionals.push(token);
       continue;
@@ -491,7 +487,113 @@ export function formatScriptArg(value: string): string {
 }
 
 // Use for literal values such as device labels where leading/trailing whitespace must survive round-trips.
-export function 
+export function formatScriptStringLiteral(value: string): string {
+  return JSON.stringify(value);
+}
+
+// Preserve readable CLI-ish script output for ordinary tokens while still quoting whitespace.
+function formatScriptArgQuoteIfNeeded(value: string): string {
+  return formatScriptToken(value, isBareScriptToken);
+}
+
+function formatScriptToken(value: string, canStayBare: (value: string) => boolean): st
+```
+
+### Core Architecture Module: `packages/apple-runner/src/runner-device-state-enrichment.ts`
+```
+import { AppError, type AppErrorDetails } from '@agent-device/kernel/errors';
+import { isCommandTimeoutError } from './host.ts';
+import {
+  classifyRunnerStartupFailure,
+  RUNNER_STARTUP_FAILURE_REASONS,
+  type IosRunnerDeviceStates,
+  type RunnerStartupFailureReason,
+} from './runner-error-classification.ts';
+
+/**
+ * The device's turn on a startup failure (#2683, #2690 review), applied by the session's startup
+ * catch so it reaches every path that stops a runner before it serves a command: a cold build, a warm
+ * derived cache that fails at install, or an external xctestrun that never launches. The phone's own
+ * state rides along as `details.developerDiskImage` on all of them, because it is a fact whoever is
+ * reading this failure wants.
+ *
+ * It becomes the *reason* only when the failure carries no reason of its own and no rule row matched.
+ * `devicectl` reports the image only while the tunnel is up and the phone is booted, so an
+ * unavailable reading that reached here is a fact about the device rather than a snapshot of a sleeping
+ * phone — but a failure that already named a cause, or that a row looked at and declined to name one
+ * for, outranks a state that may have been cleared before the failure was written down. And a command
+ * the host killed at its own deadline says nothing about the device either: the build that never
+ * finished cannot have been refused for want of developer support, so a timeout outranks a state too.
+ * An error that is not an `AppError` comes back untouched: a cancellation and a foreign failure keep
+ * their identity.
+ */
+export function enrichRunnerStartupFailureWithDeviceStates(
+  error: unknown,
+  states: IosRunnerDeviceStates | undefined,
+): unknown {
+  if (!states || !(error instanceof AppError)) return error;
+  const details: AppErrorDetails = {
+    ...error.details,
+    developerDiskImage: states.developerDiskImage,
+  };
+  if (states.passcodeRequired !== undefined) details.passcodeRequired = states.passcodeRequired;
+  const unclaimed = claimedStartupFailureReason(error) === undefined;
+  if (
+    unclaimed &&
+    states.developerDiskImage === 'unavailable' &&
+    !startupFailureRuleMatched(error) &&
+    !startupFailureHostDeadlineHit(error)
+  ) {
+    details.reason = RUNNER_STARTUP_FAILURE_REASONS.deviceDeveloperDiskImageUnavailable.reason;
+    details.hint = states.developerDiskImageHint;
+  } else if (
+    states.passcodeRequired === true &&
+    (unclaimed || typeof error.details?.runnerConnectFailureReason === 'string')
+  ) {
+    details.hint = 'Unlock the device and retry.';
+  }
+  return new AppError(error.code, error.message, details, error.cause);
+}
+
+/**
+ * The reason a startup failure already carries, discounting the placeholder the classifier publishes
+ * when nothing proved a cause. Without this discount the build catch's own
+ * `build_failed_unclassified` would read as a claimed cause and silence the device everywhere.
+ */
+function claimedStartupFailureReason(error: AppError): RunnerStartupFailureReason | undefined {
+  const reason = error.details?.reason;
+  const unclassified = RUNNER_STARTUP_FAILURE_REASONS.buildFailedUnclassified.reason;
+  return typeof reason === 'string' && reason !== unclassified
+    ? (reason as RunnerStartupFailureReason)
+    : undefined;
+}
+
+/**
+ * Whether the host's own execution deadline ended the command behind this failure. A build the host
+ * killed at `buildTimeoutMs` reaches the startup catch as `build_failed_unclassified` with nothing
+ * matched, and an unavailable image sitting on the device would then be named as the cause of a build
+ * that was simply too slow (#2690 review). A catch that published a classification carries the answer
+ * in `details.startupHostDeadlineHit` for the same reason it carries `startupRuleMatched`: its wrapper
+ * buries the tool error a level too deep to inspect. A failure that never passed through such a catch
+ * is read here, where the exec's own `timeoutMs` detail is still in reach.
+ */
+function startupFailureHostDeadlineHit(error: AppError): boolean {
+  const published = error.details?.startupHostDeadlineHit;
+  return typeof published === 'boolean' ? published : isCommandTimeoutError(error);
+}
+
+/**
+ * Whether a rule row already reached this failure. A catch that published a classification carries its
+ * own answer in `details.startupRuleMatched`, because its wrapper keeps the tool's text one level too
+ * deep for the rows to read again — re-classifying the wrapper would report "nothing matched" for a
+ * failure whose cause a row had just declined to name (#2690 review). A failure that never passed
+ * through such a catch is classified here, which is the same answer its own publisher would have given.
+ */
+function startupFailureRuleMatched(error: AppError): boolean {
+  const published = error.details?.startupRuleMatched;
+  return typeof published === 'boolean' ? published : classifyRunnerStartupFailure(error).matched;
+}
+
 ```
 
 ### Core Architecture Module: `packages/apple-runner/src/runner-lifecycle.ts`
@@ -508,8 +610,11 @@ import {
 } from '@agent-device/kernel/errors';
 import type { DeviceInfo } from '@agent-device/kernel/device';
 import type { ReadinessPhase } from '@agent-device/contracts/wait';
-import { emitDiagnostic } from './host.ts';
-import { RUNNER_STARTUP_TIMEOUT_MS } from './runner-startup-transport.ts';
+import { emitDiagnostic, getRequestDeadlineMs } from './host.ts';
+import {
+  isPhysicalAppleRunnerDevice,
+  resolveDefaultRunnerStartupTimeoutMs,
+} from './runner-startup-transport.ts';
 import { RUNNER_COMMAND_TIMEOUT_MS } from './runner-transport.ts';
 import {
   type RunnerSession,
@@ -520,6 +625,7 @@ import {
   markRunnerSessionServed,
   readRunnerSessionLiveness,
 } from './runner-session.ts';
+import { normalizeRunnerStartupTimeoutMs } from './runner-session-types.ts';
 import {
   assertRunnerRequestActive,
   callerDeadlineExpired,
@@ -528,6 +634,7 @@ import {
   type RunnerCommand,
 } from './runner-contract.ts';
 import {
+  RUNNER_STARTUP_FAILURE_REASONS,
   isRetryableRunnerError,
   shouldRetainRunnerSession,
   isRunnerPreSendRefusal,
@@ -555,6 +662,8 @@ import {
   commitRunnerRecycle,
   hasRunnerRequestTouchedSession,
   markRunnerRequestTouchedSession,
+  readRunnerStartupFailure,
+  recordRunnerStartupFailure,
   runnerRecycleLedgerKey,
   tryBeginRunnerRecycle,
 } from './runner-recycle-ledger.ts';
@@ -638,6 +747,10 @@ async function runPrepareAttempt(params: {
   const { device, command, options, signal, attempt, recoveryReason, suspect } = params;
   const connectStartedAt = Date.now();
   assertRunnerStartAdmitsPreparation(device.id, options.startAdmission);
+  const prior = readRunnerStartupFailure(runnerRecycleLedgerKey(options, command), device.id);
+  if (prior?.blocksNewStart && readRunnerSessionLiveness(device.id)?.liveness !== 'ready') {
+    throw prior.error;
+  }
   let sessionPhaseTimeouts: PrepareDeadlinePhaseTimeouts;
   try {
     sessionPhaseTimeouts = readPrepareDeadlinePhaseTimeouts(options, 'runner_session');
@@ -716,6 +829,12 @@ async function handlePrepareHealthFailure(params: {
       }),
     };
   }
+  if (
+    options.prepareDeadline === undefined &&
+    isExhaustedPhysicalStartupFailure(device, session, appErr)
+  ) {
+    return await failExhaustedPhysicalStart(params, appErr, 'prepare_runner_health_failed');
+  }
   if (!shouldRetryPrepareRunnerHealthFailure(appErr)) {
     throw error;
   }
@@ -764,32 +883,7 @@ async function recoverBadCachedRunnerArtifact(params: {
     ...options,
     cleanStaleBundles: true,
     forceRunnerXctestrunRebuild: true,
-    ...readPrepareDeadlinePhaseTimeouts(options, 'runner_rebuild'),
-  });
-  const connectMs = Date.now() - connectStartedAt;
-  try {
-    const recovered = await runPrepareHealthCheck(
-      device,
-      rebuiltSession,
-      command,
-      options,
-      signal,
-      connectMs,
-      { recoveryReason: reason },
-    );
-    emitDiagnostic({
-      level: 'info',
-      phase: 'ios_runner_prepare_bad_cache_recovered',
-      data: {
-        command: command.command,
-        commandId: command.commandId,
-        sessionId: rebuiltSession.sessionId,
-        xctestrunPath: rebuiltSession.xctestrunArtifact?.xctestrunPath,
-        reason,
-      },
-    });
-    return recordPrepareResult(device, recovered);
-  } catch (err
+    ...readPrepareDeadlinePhaseTimeouts(options, 'r
 ```
 
 ### Core Architecture Module: `packages/capture-kit/src/app-log-redaction-worker.ts`
@@ -1454,62 +1548,17 @@ function foldPolicyFor(seed: NodeSeed): 'cursor-projected' | 'plain-viewport' {
 
 ```
 
-### Core Architecture Module: `packages/capture-kit/src/ios-snapshot-engine/conformance-harness.fixtures.ts`
-```
-import { execFileSync } from 'node:child_process';
-import fs from 'node:fs';
-import path from 'node:path';
-import { mkdtempForTestSync } from '../tmp-dir.fixtures.ts';
-import { shellQuoteIfNeeded } from '@agent-device/kernel/device-shell';
-import type { compareDifferentialCases } from './conformance-harness.ts';
-
-type DifferentialCase = Parameters<typeof compareDifferentialCases>[0][number];
-
-export function swiftToolchainAvailable(): boolean {
-  if (process.platform !== 'darwin') return false;
-  /* c8 ignore start */
-  try {
-    execFileSync('swift', ['--version'], { stdio: 'ignore' });
-    return true;
-  } catch {
-    return false;
-  }
-  /* c8 ignore stop */
-}
-
-export function writeDifferentialFailureArtifact(input: {
-  testCase: DifferentialCase;
-  seed: number;
-  counterexamplePath: string;
-}): { directory: string; casePath: string; replayCommand: string } {
-  const directory = mkdtempForTestSync('ios-snapshot-fuzz-');
-  const casePath = path.join(directory, 'case.json');
-  fs.writeFileSync(casePath, JSON.stringify({ cases: [input.testCase] }, null, 2) + '\n');
-  const replayCommand = [
-    'node --experimental-strip-types',
-    'packages/capture-kit/src/ios-snapshot-engine/replay.ts',
-    shellQuoteIfNeeded(casePath),
-  ].join(' ');
-  fs.writeFileSync(
-    path.join(directory, 'replay-command.txt'),
-    replayCommand + '\nseed=' + String(input.seed) + '\npath=' + input.counterexamplePath + '\n',
-  );
-  return { directory, casePath, replayCommand };
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6034** (2026-12-27): **Replay drops snapshot --depth=2 and silently accepts a missing or invalid depth**
-  *Symptoms*: A hand-written `.ad` snapshot step can capture more of the tree than requested. The CLI accepts `snapshot --depth=2 --raw` and sets both flags. Replay silently drops the depth limit. If the value is missing before `--raw`, replay drops both flags and proceeds.  ## Reproduction  On Linux with Node 24.22.3, from a checkout of main at b91562016468a82093a023aa04f606a739791a60 with dependencies installed, run the parser without a device.  ```sh node --input-type=module <<'JS' import { parseReplayScriptDetailed } from './packages/ad-script/src/index.ts'; for (const line of ['snapshot --depth=2 --raw','snapshot --depth --raw','snapshot -d -1','snapshot -d ""','snapshot -d 2.9 --raw','snapshot --depth 0']) {   try { console.log(line, JSON.stringify(parseReplayScriptDetailed(line).actions[0].flags)); }   catch (e) { console.log(line, e.code, e.message); } } JS ```  ## Actual output  ```text snapshot --depth=2 --raw {"snapshotRaw":true} snapshot --depth --raw {} snapshot -d -1 {} snapshot -d "" {"snapshotDepth":0} snapshot -d 2.9 --raw {"snapshotDepth":2,"snapshotRaw":true} snapshot --depth 0 {"snapshotDepth":0} ```  ## Expected behavior  Honor `--depth=2` just like `--depth 2` and `-d 2`, preserving neighboring flags. Report `INVALID_ARGS` for a missing, blank, nonnumeric, nonfinite or negative depth instead of silently changing the requested capture. Keep zero valid and round nonnegative fractions down as the CLI does. This concerns native `.ad` snapshot steps only. 
+- **Issue #6199** (2026-12-31): **Android type skips the requested --delay-ms after Enter in multiline text**
+  *Symptoms*: ## Reproduction  On `main` at 757da03c3b94793d182f1b974d9d3cd10a846c82, use the existing `withFakeAdb` fixture in `packages/platform-android/src/__tests__/text-input.test.ts`. Start Vitest's fake clock at 0, record `Date.now()` for each `shell input` call, and run `typeAndroid(device, '\na\n\nb\n', 50)` while advancing the timers.  | Input | Enter | a | Enter | Enter | b | Enter | | --- | ---: | ---: | ---: | ---: | ---: | ---: | | Observed (ms) | 50 | 50 | 100 | 150 | 150 | 200 | | Expected (ms) | 0 | 50 | 100 | 150 | 200 | 250 |  The first empty line consumes a delay before any input. The first character after Enter gets no delay. This measures host dispatch timing on Debian 13 with Node 24.22.3 and a fake ADB provider. No device was involved.  ## Expected behavior  Honor the explicit delay between each pair of text or Enter events. Leading, consecutive and trailing newlines should each send one Enter, with no wait before the first event or after the last. Preserve unpaced input when the delay is zero.  ## Dependencies  None. This is independent of the automatic pacing proposal in #6140. 
 
-- **Issue #6032** (2026-12-27): **test writes JUnit reports to a literal ~/ directory inside the project**
-  *Symptoms*: A successful `agent-device test` run can leave a CI collector looking in the wrong directory. The shell passes the tilde in `junit:~/reports/first.xml` through to the CLI because it occurs after `junit:`. The CLI treats it as a literal directory name, even though suite inputs and custom reporter paths recognize `~/`.  ## Reproduction  From a working directory distinct from the home directory, use a passing flow such as `login.ad` containing `wait 1`.  ```sh agent-device test login.ad --reporter 'junit:~/reports/first.xml' \   --report-junit '~/reports/alias.xml' --reporter junit:./reports/relative.xml --json ```  I reproduced this on Linux with Node 24.22.3 at b91562016468a82093a023aa04f606a739791a60, using the CLI entry point with an injected passing daemon response and isolated home and working directories.  ## Actual result  The CLI returns success. Both `first.xml` and `alias.xml` appear in `./~/reports/`. Only the relative report lands in the intended location.  ## Expected result  Both JUnit options should write these reports under `$HOME/reports/` on the CLI host without creating `./~/`. Ordinary relative and absolute destinations should keep working. No daemon changes are needed. 
+- **Issue #6196** (2026-12-31): **Android type and fill turn a literal %s into a space on the adb shell route**
+  *Symptoms*: ## Problem  The Android shell fallback sends a literal `%s` and a space identically when the two characters fall in one chunk. Android's [InputShellCommand.sendText](https://github.com/aosp-mirror/platform_frameworks_base/blob/main/services/core/java/com/android/server/input/InputShellCommand.java#L374-L388) decodes each `%s` as a space. Input can silently change depending on where the eight-character chunk boundary lands.  ## Reproduction  On `757da03c3b94793d182f1b974d9d3cd10a846c82`, use `withFakeAdb` in `packages/platform-android/src/__tests__/text-input.test.ts`. For each `shell input text` call, decode `args[3].replaceAll('%s', ' ')` separately, as in the delayed React Native test. Concatenate the results.  | Call | Actual text | Expected text | | --- | --- | --- | | `typeAndroid(device, '1234567%s %s%s')` | `"1234567%s   "` | `"1234567%s %s%s"` | | `fillAndroid(device, 10, 10, 'x=%s.')` | `"x= ."` | `"x=%s."` |  The first pair straddles two commands and survives. The next two become spaces.  I ran `pnpm exec vitest run packages/platform-android/src/__tests__/text-input.test.ts --maxWorkers=1` on Linux with Node 24.22.3 and two added regression cases. Both failed and the 13 existing tests passed. I also replayed the arguments through the AOSP decoding loop in Java 21. This is a host reproduction with fake ADB, without a device.  ## Expected behavior  Preserve literal `%s` in both commands, including consecutive pairs and pairs next to spaces. Keep the existing space enc
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1526,1387 +1575,1227 @@ export function writeDifferentialFailureArtifact(input: {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c5f77783` (2026-12-27)
-**Commit Message**: fix(ios-runner): name both bar titles when back cannot confirm a pop (#5469)
+### Incident Patch 1: `8c29bb98` (2026-12-29)
+**Commit Message**: fix(ios): give a retried alert accept the first attempt's budget (#6130)
 
-* refactor(ios-runner): compile the back button pop decision on the macOS host lane
+A retry of alert accept or dismiss after a typed absence got what was left of
+the 2 s retry window, at least 1.5 s, as its XCTest runner budget and
+watchdog. An attempt that meets the prompt has to find the button, press it
+and confirm the dismissal, which takes 1.5 to 1.8 s on an iOS 26.2 simulator,
+so the retry ended in ALERT_DEADLINE_EXCEEDED or MAIN_THREAD_TIMEOUT after the
+button had been pressed.
 
-The navigation bar back state, the pop check after the tap and the bar
-snapshot it reads are pure values, but they sat in the iOS-only block, so
-their logic test ran only in the nightly simulator suite. Move them, and that
-test, out of the block so the host lane runs it on every pull request. No
-code changes.
+Every attempt now gets the first attempt's budget. The retry window still
+bounds when an attempt may start.
 
-* fix(ios-runner): confirm a back button pop by a bar title change that holds
-
-Under backButtonDisplayMode .minimal on iOS 27, every back button reads
-"Back". A pop between two pushed screens then keeps the bar count, the
-back button count and the back button labels, so back pressed the
-button, the screen popped, and back answered BACK_SWIPE_UNVERIFIED. Only
-an unlabeled back button, such as the iPhone Duo's, had the bar titles in
-its state.
-
-The state now always holds the bar titles. Before the tap they must hold
-still only under an unlabeled button, so a labeled button under a bar
-that retitles itself is still pressed. After the tap a change of the bar
-count, the back button count or a label still confirms at once
-
-**File**: `apple/runner/AgentDeviceRunner/AgentDeviceRunner/AgentDeviceRunnerAppFixtures.m` (modified, +15/-1)
+**File**: `packages/contracts/src/alert-contract.ts` (modified, +5/-5)
 ```diff
-@@ -64,7 +64,7 @@ @interface AgentDeviceRunnerFixtureViewController : AgentDeviceRunnerViewControl
- // so the bar shows UIKit's system back button; the interactive pop is off, so only that button can
- // pop it. `--blocked-back` keeps that button but replaces its action, so pressing it navigates
- // nowhere. `--shifting-back` makes that press move the bar down instead, so the back button moves
--// without any navigation. `--ticking-title` counts the detail screen's title down every 0.2 s, as a timer does (`--fast-ticking-title`: every 0.02 s),
-+// without any navigation, and `--retitling-back` makes it change the title once instead. `--ticking-title` counts the detail screen's title down every 0.2 s, as a timer does (`--fast-ticking-title`: every 0.02 s),
- // so its bar changes without any navigation. `--custom-back-item` instead puts a bar button titled
- // "Back" on the root, which is not the system back button and must never be pressed.
- // `--floating-back` hides the bar's back button and floats an unlabeled one in the screen's content
-@@ -74,6 +74,9 @@ @interface AgentDeviceRunnerFixtureViewController : AgentDeviceRunnerViewControl
- // bottom of the detail screen, which is not the system back button; `--moving-content-back` also moves
- // it every 0.05 s; `--top-content-back` puts it just below the bar instead. The root's label reports
- // what happened. `--alert-back` makes the back press present an alert over the screen instead of popping.
-+// `--same-back-title` sets `backButtonDisplayMode = .minimal` on the root and the detail screen and
-+// pushes a third screen. On iOS 27 every such back button reads "Back", so a pop between the two
-+// pushed screens keeps the back button's label and only the bar title changes.
- @interface AgentDeviceBackNavigationFixture : UINavigationController <UINavigationControllerDelegate>
- @property(nonatomic, strong) UILabel *status;
- @property(nonatomic, strong) NSTimer *titleTimer;
-@@ -109,9 +112,12 @@ - (instancetype)initWithCustomBackItem:(BOOL)customBackItem blockedBack:(BOOL)bl
-     if (blockedBack) {
-       if (@available(iOS 16.0, *)) {
-         BOOL shifting = [NSProcessInfo.processInfo.arguments containsObject:@"--shifting-back"];
-+        BOOL retitling = [NSProcessInfo.processInfo.arguments containsObject:@"--retitling-back"];
-         __weak UINavigationController *weakSelf = self;
-+        __weak UIViewController *weakDetail = detail;
-         detail.navigationItem.backAction = [UIAction actionWithHandler:^(__kindof UIAction *action) {
-           if (shifting) weakSelf.additionalSafeAreaInsets = UIEdgeInsetsMake(30, 0, 0, 0);
-+          if (retitling) weakDetail.title = @"Unsaved changes";
-         }];
-       }
-     }
-@@ -192,6 +198,14 @@ - (instancetype)initWithCustomBackItem:(BOOL)customBackItem blockedBack:(BOOL)bl
-       }];
-     }
-     [self pushViewController:detail animated:NO];
-+    if ([NSProcessInfo.processInfo.arguments containsObject:@"--same-back-title"]) {
-+      root.navigationItem.backButtonDisplayMode = UINavigationItemBackButtonDisplayModeMinimal;
-+      detail.navigationItem.backButtonDisplayMode = UINavigationItemBackButtonDisplayModeMinimal;
-+      UIViewController *third = [UIViewController new];
-+      third.title = @"Third";
-+      third.view.backgroundColor = UIColor.systemIndigoColor;
-+      [self pushViewController:third animated:NO];
-+    }
-   }
-   return self;
- }
+@@ -2,11 +2,11 @@ import type { ReasonTable } from '@agent-device/kernel/errors';
+ 
+ export const ALERT_POLL_INTERVAL_MS = 300;
+ /**
+- * The minimum budget for a retry of `alert accept` or `alert dismiss` through the XCTest runner.
+- * A read cut off by the runner's main-thread watchdog is reported as `MAIN_THREAD_TIMEOUT`, not
+- * absence. Live late-prompt reads were accepted up to 1492 ms; three were cut off at 1502–1610 ms.
+- * It is also the floor of the budget `alert get` sends the runner. `alert wait` and the macOS
+- * helper do not use it.
++ * The floor of the budget `alert get` sends the XCTest runner. A read cut off by the runner's
++ * main-thread watchdog is reported as `MAIN_THREAD_TIMEOUT`, not absence. `alert accept`,
++ * `alert dismiss`, `alert wait` and the macOS helper do not use it: an accept or dismiss attempt
++ * also presses and confirms, which live runs measured at 1.5 to 1.8 s on a simulator, so it gets
++ * the action's own attempt budget instead.
+  */
+ export const ALERT_MIN_READ_BUDGET_MS = 1_500;
+ export const DEFAULT_ALERT_TIMEOUT_MS = 10_000;
 ```
 
-**File**: `apple/runner/AgentDeviceRunner/AgentDeviceRunnerUITests/RunnerTests+Models.swift` (modified, +6/-0)
+**File**: `packages/platform-apple/src/__tests__/alert.test.ts` (modified, +42/-6)
 ```diff
-@@ -846,13 +846,19 @@ struct ErrorPayload: Codable {
-   /// buttons' labels, so the caller can name one with `--label`.
-   var alertTitle: String? = nil
-   var alertButtons: [String]? = nil
-+  /// Only on an iOS `BACK_SWIPE_UNVERIFIED` after a back button tap whose only visible effect was a
-+  /// new navigation bar title: that title before the tap and after it.
-+  var barTitleBefore: String? = nil
-+  var barTitleAfter: String? = nil
-   private enum CodingKeys: String, CodingKey {
-     case code
-     case message
-     case hint
-     case dismissControls
-     case alertTitle
-     case alertButtons
-+    case barTitleBefore
-+    case barTitleAfter
-   }
- 
-   static func targetAppUnavailable(bundleId: String?) -> ErrorPayload {
-```
-
-**File**: `apple/runner/AgentDeviceRunner/AgentDeviceRunnerUITests/RunnerTests+Navigation.swift` (modified, +153/-89)
-```diff
-@@ -262,8 +262,8 @@ extension RunnerTests {
-     case .changed(let evidence):
-       trace.poppedBy = evidence
-       return .performed
--    case .unchanged: return .unconfirmed(Self.navigationBarBackUnverified)
--    case .hung: return .unconfirmed(Self.navigationBarBackHungConfirmation)
-+    case .unchanged(let retitle): return .unconfirmed(Self.navigationBarBackUnverified(retitle: retitle))
-+    case .hung(let retitle): return .unconfirmed(Self.navigationBarBackHungConfirmation(retitle: retitle))
-     }
-   }
- 
-@@ -294,62 +294,35 @@ extension RunnerTests {
-     }
-   }
- 
--  /// The number of navigation bars, the labels of the system back buttons in tree order, and the
--  /// frames of those buttons. The buttons' labels and frames must agree for a still bar before the tap.
--  /// Bar titles are part of the state only for a back button with no label, such as the iPhone Duo's
--  /// floating one, which shows no pop on its own: the state then holds each bar's title (its
--  /// identifier, which UIKit sets to the title, or its label when the identifier is empty), the titles
--  /// must agree before the tap, and a title change after it shows a pop. For a labeled button titles
--  /// are left out, because a bar can retitle itself, such as a countdown, without any navigation. The
--  /// state read decides this itself, so the state before the tap and each one after it follow one rule.
--  /// Limit: on the Duo no structural signal shows every pop (closed, the button and one bar stay after
--  /// a pop). So under an unlabeled button a bar that retitles itself can be misread as a pop: one that
--  /// retitles more slowly than the still check samples passes it, and after the tap a single changed
--  /// read counts as a pop for the whole confirmation window.
--  struct NavigationBarBackState: Equatable {
--    var barCount: Int
--    let backButtonLabels: [String]
--    let backButtonFrames: [CGRect]
--    var barTitles: [String] = []
--
--    var hasUnlabeledBackButton: Bool { backButtonLabels.contains(where: \.isEmpty) }
--
--    func hasSameButtons(as other: NavigationBarBackState) -> Bool {
--      backButtonLabels == other.backButtonLabels && backButtonFrames == other.backButtonFrames
--    }
--
--    /// Whether a pop can show in a later read of this rule: every back button has a label, or a bar
--    /// has a title. Without it a tap could not be confirmed, so it is not sent.
--    var canShowAPop: Bool { !hasUnlabeledBackButton || barTitles.contains { !$0.isEmpty } }
--  }
--
--  /// Whether the bar after the tap shows a pop: the bar count, the back button count, a back
--  /// button label, or, for a back button with no label, a bar title changed. Frames are left out: a
--  /// tap that navigates nowhere can still move the button, such as by a large-title collapse or a bar button that appears. A pop that keeps the
--  /// same back button labels and bar count answers unverified, except under an unlabeled button,
--  /// where a title change shows it.
--  static func navigationBarBackPopped(from before: NavigationBarBackState, to after: NavigationBarBackState) -> Bool {
--    after.barCount != before.barCount || after.backButtonLabels != before.backButtonLabels
--      || after.barTitles != before.barTitles
--  }
--
-   /// The pause between two reads of the bar, and how long reads may start, both before the tap
-   /// while the bar settles and after it while the pop is confirmed. Only a bar that never holds
-   /// still, or a tap that did not navigate, spends the whole budget.
-   static let navigationBarBackReadInterval: TimeInterval = 0.05
-   static let navigationBarBackReadBudgetMs = 1000.0
- 
--  static let navigationBarBackUnverified = ErrorPayload(
--    code: RunnerWireErrorCode.backSwipeUnverified,
--    message: "back pressed the navigation bar back button, but the navigation bar's back buttons did not change within 1 s or on one more read after it. This is an unknown outcome.",
--    hint: "Take a snapshot to see where the app is."
--  )
-+  /// `retitle` is the bar title change the reads after the tap saw, when it was the only change.
-+  static func navigationBarBackUnverified(retitle: NavigationBarRetitle?) -> ErrorPayload {
-+    let change = retitle.map { " Only the bar title changed, from \"\($0.before)\" to \"\($0.after)\"." } ?? ""
-+    return ErrorPayload(
-+      code: RunnerWireErrorCode.backSwipeUnverified,
-+      message: "back pressed the navigation bar back button, but the navigation bar's back buttons did not change within 1 s or on one more read after it.\(change) This is an unknown outcome.",
-+      hint: "Take a snapshot to see where the app is.",
-+      barTitleBefore: retitle?.before,
-+      barTitleAfter: retitle?.after
-+    )
-+  }
- 
--  static let navigationBarBackHungConfirmation = ErrorPayload(
--    code: RunnerWireErrorCode.backSwipeUnverified,
--    message: "back pressed the navigation bar back button, but an XCTest query on the navigation bar hung afterwards. This is an unknown outcome.",
--    hint: "Take a snapsh
-```
-
-**File**: `apple/runner/AgentDeviceRunner/AgentDeviceRunnerUITests/UnitTests/RunnerTests+ModelsTests.swift` (modified, +3/-1)
-```diff
-@@ -12,7 +12,9 @@ extension RunnerTests {
-       retryableFailure: .targetAppUnavailable,
-       dismissControls: [DismissControlPayload(label: "Close", identifier: "close", pressBy: .label)],
-       alertTitle: "Allow notifications?",
--      alertButtons: ["Don’t Allow", "Allow"]
-+      alertButtons: ["Don’t Allow", "Allow"],
-+      barTitleBefore: "Third",
-+      barTitleAfter: "Detail"
-     )
-     let encoded = try JSONEncoder().encode(payload)
-     let object = try XCTUnwrap(JSONSerialization.jsonObject(with: encoded) as? [String: Any])
-```
-
-**File**: `apple/runner/AgentDeviceRunner/AgentDeviceRunnerUITests/UnitTests/RunnerTests+NavigationTests.swift` (modified, +154/-27)
-```diff
-@@ -135,6 +135,42 @@ extension RunnerTests {
-     XCTAssertTrue(["moving", "unreadable"].contains(lastNavigationBarBackTraceForTesting?.found ?? ""), "the lookup never holds still")
-   }
- 
-+  /// Back buttons under `backButtonDisplayMode = .minimal` all read "Back" on iOS 27, so a pop between
-+  /// two pushed screens changes only the bar title. That is no proof of a pop, so back reports an
-+  /// unknown outcome with both titles.
-+  @MainActor
-+  func testInAppBackReportsBothBarTitlesWhenTheBackButtonKeepsItsLabel() throws {
-+    guard #available(iOS 27.0, *) else { throw XCTSkip("the minimal back button reads \"Back\" as measured on iOS 27") }
-+    _ = try launchBackNavigationFixture(["--agent-device-back-navigation-bar", "--same-back-title"])
-+    defer { endBackFixture() }
-+
-+    try assertBackReportsARetitle(from: "Third", to: "Detail")
-+    XCTAssertTrue(app.navigationBars["Detail"].exists, "the screen did pop")
-+  }
-+
-+  @MainActor
-+  private func assertBackReportsARetitle(from before: String, to after: String) throws {
-+    guard case .unconfirmed(let payload) = try performInAppBack(app: app) else {
-+      return XCTFail("a bar title change alone must not confirm a back button tap")
-+    }
-+    XCTAssertEqual(payload.code, RunnerWireErrorCode.backSwipeUnverified)
-+    XCTAssertEqual(payload.barTitleBefore, before)
-+    XCTAssertEqual(payload.barTitleAfter, after)
-+    XCTAssertTrue(payload.message.contains("Only the bar title changed, from \"\(before)\" to \"\(after)\"."), payload.message)
-+    XCTAssertEqual(lastNavigationBarBackTraceForTesting?.pressed, true)
-+    XCTAssertEqual(lastNavigationBarBackTraceForTesting?.confirmed, "no")
-+  }
-+
-+  /// A labeled back button under a bar that retitles itself every 0.02 s is still pressed: only an
-+  /// unlabeled button needs still titles.
-+  @MainActor
-+  func testInAppBackPressesALabeledBackButtonUnderAFastTickingBarTitle() throws {
-+    let status = try launchBackNavigationFixture(["--agent-device-back-navigation-bar", "--fast-ticking-title"])
-+    defer { endBackFixture() }
-+
-+    try assertBackPressesTheButtonAndPops(status, "a labeled back button under a ticking bar title must be pressed")
-+  }
-+
-   /// An in-content button identified `BackButton` is no candidate: the bar's own back button is still
-   /// the one pressed, not counted as ambiguous.
-   @MainActor
-@@ -252,6 +288,18 @@ extension RunnerTests {
-     XCTAssertEqual(app.navigationBars.buttons.matching(identifier: Self.navigationBarBackButtonIdentifier).count, 1)
-   }
- 
-+  /// A screen that refuses to close and changes its title once, which then holds, is not a navigation:
-+  /// back reports an unknown outcome with both titles.
-+  @MainActor
-+  func testInAppBackDoesNotCreditAHeldRetitleToABlockedBackButton() throws {
-+    guard #available(iOS 16.0, *) else { throw XCTSkip("UINavigationItem.backAction needs iOS 16") }
-+    _ = try launchBackNavigationFixture(["--agent-device-back-navigation-bar", "--blocked-back", "--retitling-back"])
-+    defer { endBackFixture() }
-+
-+    try assertBackReportsARetitle(from: "Detail", to: "Unsaved changes")
-+    XCTAssertEqual(app.navigationBars.buttons.matching(identifier: Self.navigationBarBackButtonIdentifier).count, 1)
-+  }
-+
-   /// A back button that only moves after the tap is not a navigation: a tap that navigates nowhere
-   /// but shifts the bar, as a large-title collapse does, reports an unknown outcome.
-   @MainActor
-@@ -333,6 +381,26 @@ extension RunnerTests {
-     XCTAssertEqual(lastNavigationBarBackTraceForTesting?.confirmed, "hung")
-   }
- 
-+  /// A title change read before a query hangs is still reported with the hung answer.
-+  @MainActor
-+  func testInAppBackKeepsTheRetitleReadBeforeAHungQuery() throws {
-+    guard #available(iOS 16.0, *) else { throw XCTSkip("UINavigationItem.backAction needs iOS 16") }
-+    _ = try launchBackNavigationFixture(["--agent-device-back-navigation-bar", "--blocked-back", "--retitling-back"])
-+    defer { endBackFixture() }
-+    defer { navigationBarQueryForTesting = nil }
-+
-+    let outcome = try expectingHungQueryRecorded {
-+      navigationBarQueryForTesting = { $0 == .finalConfirmation ? Self.hungQueryIssue : nil }
-+      return try performInAppBack(app: app)
-+    }
-+
-+    guard case .unconfirmed(let payload) = outcome else { return XCTFail("a hung confirmation must not read as performed") }
-+    XCTAssertEqual(payload.code, RunnerWireErrorCode.backSwipeUnverified)
-+    XCTAssertEqual(payload.barTitleBefore, "Detail")
-+    XCTAssertEqual(payload.barTitleAfter, "Unsaved changes")
-+    XCTAssertEqual(lastNavigationBarBackTraceForTesting?.confirmed, "hung")
-+  }
-+
-   /// A pop that the back buttons alone show sends no bar query, so a bar query that would fail or hang
-   /// after the tap cannot turn it unverified.
-   @MainActor
-@@ -943,33 +1011,6 @@ extension RunnerTests {
-     XCTAssertTrue(Self.navigationBarBackState(state, holdsButton: snapshotButton, geometry: fullScreen))
-   }
- 
--  /// After the tap, only 
-```
-
-**File**: `apple/runner/RUNNER_PROTOCOL.md` (modified, +17/-11)
-```diff
-@@ -155,27 +155,33 @@ synthesized tap only when all of these hold:
- No other button counts, whatever its label.
- 
- The state is the number of navigation bars, the labels of the candidates in tree order,
--and the frames of those buttons. The runner reads one XCTest snapshot per button. Bar titles are not
--part of the state, because a bar can retitle itself (a countdown) without navigating. One exception
--applies: a state with a candidate that has no label, such as the Duo's, also holds the title of
--each bar. The title is the bar's identifier, which UIKit sets to the title, or its label when the
--identifier is empty. The label of such a button cannot show a pop. The state read applies this rule
--itself, so the state before the tap and each state after it follow it. The state before the tap must
-+the frames of those buttons, and the title of each bar. The runner reads one XCTest snapshot per
-+button. For a labeled button, bar titles are not evidence of a pop, because a bar can retitle itself
-+(a countdown) without navigating. A
-+candidate that has no label, such as the Duo's, cannot show a pop by its label, so its bar titles
-+count. The title is the bar's identifier, which UIKit sets to the title, or its label when the
-+identifier is empty. The state before the tap must
- hold still: the bar count and, with an unlabeled button, the titles must agree between the first
- round and the live read, so a title that changes on its own is never still. When such a state has no
- non-empty title, the pop could not be confirmed, so nothing is tapped and the runner swipes
- (`found=unprovable`). After the tap the runner reads that state again with a 0.05 s pause between
--reads. Only these changes from the state read before the tap answer `ok`: the number of bars, the
--number of `BackButton` buttons (such as none at the root), a `BackButton` label, or, for an
-+reads. Only these changes from the state read before the tap answer `ok`: the number of bars,
-+the number of `BackButton` buttons (such as none at the root), a `BackButton` label, or, for an
- unlabeled button, a bar title. Each read takes the `BackButton` buttons first. When the candidates'
- labels before the tap are not a subsequence of every `BackButton` label in tree order, no bars can
- keep them, so the read answers `ok` without a bar query, and a bar read that would fail or hang
- cannot turn that answer into `BACK_SWIPE_UNVERIFIED`.
-+When only a bar title changed under a labeled button, the read is never evidence of a pop. The
-+runner answers `BACK_SWIPE_UNVERIFIED` with `barTitleBefore` and `barTitleAfter`, and the message names
-+both. They are the text the first changed bar shows, before the tap and in the last readable read after
-+it, also when a later query hangs. Both keys are absent when the bar did not show one title in each read. Under
-+`backButtonDisplayMode = .minimal` on iOS 27, every back button reads "Back", so a pop between two
-+pushed screens changes nothing else. A screen that refuses to close and retitles itself reads the
-+same. The daemon publishes both titles in `details`.
- Frames are left out after the tap, because a tap that navigates nowhere can still move the button
- (a large-title collapse, a bar button that appears). A pop that keeps the same `BackButton` labels
--and bar count, such as one between two screens whose back buttons have the same title, answers
--`BACK_SWIPE_UNVERIFIED`; so can a pop on a back button whose title updates itself, misread as a
--navigation. Under an unlabeled button the same misread applies to a bar that retitles itself:
-+and bar count answers `BACK_SWIPE_UNVERIFIED`; so can a pop on a back button whose title
-+updates itself, misread as a navigation. Under an unlabeled button the same misread applies to a bar that retitles itself:
- after the tap, any single changed title read within the confirmation window answers `ok`. No change, or reads that fail, answer `BACK_SWIPE_UNVERIFIED`; a delivered tap is
- never followed by the swipe. Before and after the tap, reads start for up to 1 s each, checked
- before each button's snapshot and each bar's snapshot; the live read before the tap counts as a read of
-```
-
-**File**: `packages/apple-runner/src/__tests__/runner-contract-response.test.ts` (modified, +23/-0)
-```diff
-@@ -176,3 +176,26 @@ test('VoiceOver refuses to read while it cannot verify the session app owns the
-   assert.equal(error.details?.reason, 'voiceover_app_not_foreground');
-   assert.equal(error.details?.dispatched, 'no');
+@@ -183,7 +183,7 @@ test('an exhausted accept carries the scoped-snapshot fallback the agent needs n
+   assert.match(String(error.details?.hint), /scoped snapshot/i);
  });
-+
-+describe('back bar titles', () => {
-+  const titles = { barTitleBefore: 'Product', barTitleAfter: 'Automation' };
-+  const refusal = (code: string, error: object) =>
-+    buildRunnerResponseError({ ok: false, error: { code, message: 'back', ...error } }).details;
-+
-+  test('an unverified back publishes the title before and after the tap', () => {
-+    const details = refusal('BACK_SWIPE_UNVERIFIED', titles);
-+    assert.equal(details?.reason, 'back_swipe_unverified');
-+    assert.equal(details?.barTitleBefore, 'Product');
-+    assert.equal(details?.barTitleAfter, 'Automation');
-+  });
-+
-+  test('another code, or a missing title, publishes neither', () => {
-+    for (const details of [
-+      refusal('BACK_SWIPE_NO_CHANGE', titles),
-+      refusal('BACK_SWIPE_UNVERIFIED', { barTitleBefore: 'Product' }),
-+    ]) {
-+      assert.equal(details !== undefined && 'barTitleBefore' in details, false);
-+      assert.equal(details !== undefined && 'barTitleAfter' in details, false);
-+    }
-+  });
+ 
+-test('an action gives every retry at least the minimum read budget', async () => {
++test('an action gives every retry the first attempt budget', async () => {
+   vi.useFakeTimers();
+   mockRunner.mockRejectedValue(runnerAbsence());
+ 
+@@ -202,9 +202,45 @@ test('an action gives every retry at least the minimum read budget', async () =>
+   await outcome;
+   const budgets = mockRunner.mock.calls.map((call) => (call[1] as { timeoutMs: number }).timeoutMs);
+   assert.ok(budgets.length >= 2, 'the act loop never retried');
+-  for (const budget of budgets.slice(1)) {
+-    assert.ok(budget >= ALERT_MIN_READ_BUDGET_MS, `retry started with only ${budget} ms`);
+-  }
++  assert.deepEqual(new Set(budgets), new Set([DEFAULT_ALERT_TIMEOUT_MS]));
 +});
-```
-
-**File**: `packages/apple-runner/src/runner-contract.ts` (modified, +20/-0)
-```diff
-@@ -511,6 +511,8 @@ export type RunnerResponsePayload = {
-     dismissControls?: unknown;
-     alertTitle?: unknown;
-     alertButtons?: unknown;
-+    barTitleBefore?: unknown;
-+    barTitleAfter?: unknown;
-   };
-   data?: unknown;
- };
-@@ -581,6 +583,23 @@ export function readAlertChoiceRefusal(
-   };
- }
- 
-+/**
-+ * The navigation bar title before and after an iOS `back` tap, when that title was the only change
-+ * the runner saw. A screen that refuses to close can retitle its bar too, so the outcome stays
-+ * unknown. Other codes, and a pair with a missing title, publish nothing.
-+ */
-+function readBackBarTitles(
-+  runnerErrorCode: string | undefined,
-+  error: RunnerResponsePayload['error'],
-+  scrubText: (text: string) => string,
-+): Readonly<{ barTitleBefore?: string; barTitleAfter?: string }> {
-+  if (runnerErrorCode !== ('BACK_SWIPE_UNVERIFIED' satisfies RunnerTableErrorCode)) return {};
-+  const before = error?.barTitleBefore;
-+  const after = error?.barTitleAfter;
-+  if (typeof before !== 'string' || typeof after !== 'string') return {};
-+  return { barTitleBefore: scrubText(before), barTitleAfter: scrubText(after) };
-+}
 +
- /** The refusal hint once dismiss controls are known; the runner's own hint otherwise. */
- function backDismissHint(controls: readonly BackDismissControl[]): string | undefined {
-   const [only] = controls;
-@@ -643,6 +662,7 @@ export function buildRunnerResponseError(
-     ...classification.details,
-     ...(dismissControls.length > 0 ? { dismissControls } : {}),
-     ...readAlertChoiceRefusal(runnerErrorCode, payload.error),
-+    ...readBackBarTitles(runnerErrorCode, payload.error, text),
-     xcodebuild: {
-       exitCode: 1,
-       stdout: '',
-```
-
----
-
-### Incident Patch 2: `fea3e832` (2026-12-27)
-**Commit Message**: fix(ios): verify the target above an oversized accessibility child (#5744)
-
-* test(ios): pin the receiver chain past an oversized hidden child (#5533)
-
-* fix(ios): read the receiver walk past an unnamed cover that overflows the target (#5533)
-
-* fix(ios): confirm the parent run past an unnamed cover by target identity only (#5533)
-
-* fix(ios): require the target's own position for the parent run past a cover (#5533)
-
-* refactor(daemon): extract the reachable reading and the past-cover check from the classifier (#5744)
-
-* test(ios): factor the cover-lab probe and pin the hit evidence (#5744)
-
-* test(ios): pin the walk stop at a named cover (#5744)
-
-* fix(ios): trim cover names the way the classifier does and correct the run docs (#5744)
-
-* docs(ios): say the named overlay ends the search and name the run bound (#5744)
-
-* docs(adr): note the refusal-path cost of the past-cover reads (#5744)
-
-* fix(ios): confirm a press by the accessibility element that owns the touch
-
-The first accessibility element on the live walk is what the snapshot lists
-for the touch. It confirms a label-only target under its own oversized child,
-and a link drawn by its paragraph. A parent that only shares the 
-
-**File**: `apple/runner/AgentDeviceRunner/AgentDeviceRunner/AgentDeviceRunnerAppFixtures.m` (modified, +82/-0)
-```diff
-@@ -630,6 +630,70 @@ - (void)updateTextEntryWriteBackStatus {
-                      (unsigned long)self.textEntryTotalEdits];
- }
- 
-+// One 18x18 container carrying an identity, with an accessibility-hidden 18x18 decoration box
-+// inside it that holds a 23.6x23.6 glyph centered on the container: the glyph overflows the
-+// container by 2.8 pt on every side, so the hit test at the container's centre answers the glyph,
-+// which carries no identity of its own. The container takes the tap through its gesture
-+// recognizer, as a Pressable takes a tap on its own decoration. `withOverlay` adds an independent
-+// 60x60 control over the container's centre, so the overlay, not the container, receives the tap.
-+- (void)addCoverLabContainerWithIdentifier:(NSString *)identifier
-+                                     label:(NSString *)label
-+                                   originY:(CGFloat)originY
-+                               withOverlay:(BOOL)withOverlay {
-+  UIView *container = [[UIView alloc] initWithFrame:CGRectMake(40, originY, 18, 18)];
-+  container.isAccessibilityElement = YES;
-+  container.accessibilityIdentifier = identifier;
-+  container.accessibilityLabel = label;
-+  [container addGestureRecognizer:[[UITapGestureRecognizer alloc]
-+                                      initWithTarget:self
-+                                      action:@selector(agentDeviceCoverLabContainerTapped:)]];
-+  [self.view addSubview:container];
-+
-+  UIView *decoration = [[UIView alloc] initWithFrame:CGRectMake(0, 0, 18, 18)];
-+  decoration.accessibilityElementsHidden = YES;
-+  [container addSubview:decoration];
-+
-+  UIView *glyph = [[UIView alloc] initWithFrame:CGRectMake(-2.8, -2.8, 23.6, 23.6)];
-+  glyph.layer.borderColor = UIColor.separatorColor.CGColor;
-+  glyph.layer.borderWidth = 0.42;
-+  [decoration addSubview:glyph];
-+
-+  if (withOverlay) {
-+    UIView *overlay = [[UIView alloc] initWithFrame:CGRectMake(19, originY - 21, 60, 60)];
-+    overlay.isAccessibilityElement = YES;
-+    overlay.accessibilityIdentifier = @"cover-lab-overlay";
-+    overlay.accessibilityLabel = @"Cover lab overlay";
-+    [overlay addGestureRecognizer:[[UITapGestureRecognizer alloc]
-+                                      initWithTarget:self
-+                                      action:@selector(agentDeviceCoverLabOverlayTapped:)]];
-+    [self.view addSubview:overlay];
-+  }
-+}
-+
-+// A 40x40 container with an identifier and a tap handler that is no accessibility element. Its small
-+// accessible text sits in an unnamed 46x46 wrapper that overflows the container by 3 pt on every side.
-+- (void)addCoverLabTextContainer {
-+  UIView *container = [[UIView alloc] initWithFrame:CGRectMake(120, 200, 40, 40)];
-+  container.accessibilityIdentifier = @"cover-lab-text-container";
-+  [container addGestureRecognizer:[[UITapGestureRecognizer alloc]
-+                                      initWithTarget:self
-+                                      action:@selector(agentDeviceCoverLabContainerTapped:)]];
-+  UIView *wrapper = [[UIView alloc] initWithFrame:CGRectMake(-3, -3, 46, 46)];
-+  UILabel *text = [[UILabel alloc] initWithFrame:CGRectMake(13, 13, 20, 20)];
-+  text.text = @"Go";
-+  [wrapper addSubview:text];
-+  [container addSubview:wrapper];
-+  [self.view addSubview:container];
-+}
-+
-+- (void)agentDeviceCoverLabContainerTapped:(UITapGestureRecognizer *)recognizer {
-+  self.label.text = @"container tapped";
-+}
-+
-+- (void)agentDeviceCoverLabOverlayTapped:(UITapGestureRecognizer *)recognizer {
-+  self.label.text = @"overlay tapped";
-+}
-+
- - (void)presentAlertFixtureReplacement:(BOOL)replacement {
-   NSArray<NSString *> *arguments = NSProcessInfo.processInfo.arguments;
-   BOOL sameTitle = [arguments containsObject:@"--agent-device-alert-same-title"];
-@@ -1185,6 +1249,24 @@ - (void)viewDidLoad {
-     }
-   }
- 
-+  // `--agent-device-cover-lab` builds the #5533 descendant shape twice: an 18x18 container whose
-+  // accessibility-hidden decoration overflows it by a 23.6x23.6 glyph, once alone, where the
-+  // glyph is the target's own child, and once under an independent overlay control, whose name
-+  // ends the search before any parent run is read.
-+  if ([NSProcessInfo.processInfo.arguments containsObject:@"--agent-device-cover-lab"]) {
-+    self.label.accessibilityIdentifier = @"cover-lab-status";
-+    self.label.text = @"cover lab";
-+    [self addCoverLabContainerWithIdentifier:@"cover-lab-descendant"
-+                                       label:@"Cover lab descendant"
-+                                     originY:200
-+                                 withOverlay:NO];
-+    [self addCoverLabContainerWithIdentifier:@"cover-lab-overlay-target"
-+                                       label:@"Cover lab overlay target"
-+                                     originY:320
-+                                 withOverlay:YES];
-+    [self addCoverLabTextContainer];
-+  }
-+
-   if ([NSProcessInfo.processInfo.arguments containsObject:@"--agent-device-text-entry-regression"]) {
-     BOOL di
-```
-
-**File**: `apple/runner/AgentDeviceRunner/AgentDeviceRunnerUITests/RunnerAXSnapshotBridge.h` (modified, +15/-6)
-```diff
-@@ -111,18 +111,27 @@ FOUNDATION_EXPORT NSString *const RunnerAXSnapshotCustomActionsBlockedKey;
- 
- /// The element that testmanagerd hit-tests at a screen point, then its accessibility ancestors,
- /// nearest first. Each entry holds `rect` and, when set, `identifier`, `label`, `automationType`
--/// (`XCUIElement.ElementType` raw value), and `isRemote` (when the element belongs to a process
--/// other than `appProcessID`). While no remote element has been seen, the walk ends at the first
-+/// (`XCUIElement.ElementType` raw value), `isElement` (whether it is an accessibility element; absent
-+/// when unreported), and `isRemote` (when the element belongs to a process other than
-+/// `appProcessID`). While no remote element has been seen, the walk ends at the first
- /// element larger than `targetFrame` that holds it; once a remote element is seen, it keeps
--/// walking up through in-process ancestors to the root so host offsets match snapshots. Call it
--/// on the main thread. Nil when the hit test or any read fails, when the walk visits
--/// `RunnerAXTouchReceiverMaxElements` (128) elements without ending, or when it does not end
--/// within one second.
-+/// walking up through in-process ancestors to the root so host offsets match snapshots. When the
-+/// element that holds the target has no identifier or label, the walk reads up to
-+/// `RunnerAXTouchReceiverPastCoverReads` (8) more parents, because the target's own child can
-+/// overflow it (#5533). That run is best-effort: a failed read or the deadline ends it, and the
-+/// elements read so far still answer. Call it on the main thread. Nil when the hit test or a read
-+/// before that run fails, when the walk visits `RunnerAXTouchReceiverMaxElements` (128) elements
-+/// without ending, or when it does not end within one second.
- + (nullable NSArray<NSDictionary<NSString *, id> *> *)touchReceiverChainAtPoint:(CGPoint)point
-                                                                     targetFrame:(CGRect)targetFrame
-                                                                    appProcessID:(NSInteger)appProcessID
-   NS_SWIFT_NAME(touchReceiverChain(at:targetFrame:appProcessID:));
- 
-+/// Whether an attribute value carries a name: an NSString that trims to something. The walk uses
-+/// it so a whitespace-only identifier or label does not end the search past a cover, matching the
-+/// classifier's trimmed comparison.
-++ (BOOL)hasNormalizedText:(nullable id)value NS_SWIFT_NAME(hasNormalizedText(_:));
-+
- /// The frontier-extension loop, exposed for the runner unit bundle: a frontier whose element
- /// vanished or whose re-rooted request fails must count as missed, never as drained.
- + (nullable NSDictionary *)extendSnapshotFrontiers:(NSMutableArray<RunnerAXSnapshotFrontier *> *)frontiers
-```
-
-**File**: `apple/runner/AgentDeviceRunner/AgentDeviceRunnerUITests/RunnerAXSnapshotBridge.m` (modified, +45/-4)
-```diff
-@@ -37,6 +37,12 @@
- static const NSUInteger RunnerAXTouchReceiverMaxElements = 128;
- // Points by which an element's frame may miss the target's and still hold it.
- static const CGFloat RunnerAXTouchReceiverFrameTolerance = 1.0;
-+// Parent reads the walk makes past an unnamed element that holds a larger-than-target frame: the
-+// target's own overflowing child can be that element (#5533), and the target then sits above it.
-+// Bounded so a real cover above the target stays a short read; at the bound the run is cut short
-+// and the chain still answers — a target reached within the reads made is still confirmed, and one
-+// beyond them leaves the refusal the cover earned.
-+static const NSUInteger RunnerAXTouchReceiverPastCoverReads = 8;
- 
- // The AX call is a synchronous XPC round trip that cannot be cancelled once issued, so the
- // timeout above only frees the caller — the call keeps running. Containment needs both parts:
-@@ -833,27 +839,37 @@ + (nullable NSDictionary *)attributes:(NSArray<NSString *> *)attributes
-   NSString *elementTypeKey = @"XC_kAXXCAttributeElementType";
-   NSString *automationTypeKey = @"XC_kAXXCAttributeAutomationType";
-   NSString *elementBaseTypeKey = @"XC_kAXXCAttributeElementBaseType";
-+  NSString *isElementKey = @"XC_kAXXCAttributeIsElement";
-   NSArray *attributes = @[
-     identifierKey,
-     labelKey,
-     frameKey,
-     parentKey,
-     elementTypeKey,
-     automationTypeKey,
-+    isElementKey,
-   ];
-   // One deadline bounds the hit test and every read of the walk.
-   NSDate *deadline = [NSDate dateWithTimeIntervalSinceNow:RunnerAXTouchReceiverTimeout];
-   NSMutableArray<NSDictionary<NSString *, id> *> *chain = [NSMutableArray array];
-   NSString *stage = @"limit";
-   BOOL seenRemote = NO;
-+  BOOL pastCover = NO;
-+  NSUInteger pastCoverReads = 0;
-   id current = [self elementAtPoint:point before:deadline];
-   if (nil == current) {
-     stage = @"hit-test";
-   }
-   while (nil != current && chain.count < RunnerAXTouchReceiverMaxElements) {
-+    if (pastCover && ++pastCoverReads > RunnerAXTouchReceiverPastCoverReads) {
-+      return chain;
++// A live simulator run: the tap that raises a permission prompt and `alert accept` go back to
++// back, the first attempt answers absence in 80 ms, and the retry needs 1.6 to 1.7 s to find the
++// button, press it and confirm the dismissal. The runner ends an attempt at its budget.
++test('a retry that meets the prompt has the budget to press it and confirm the dismissal', async () => {
++  vi.useFakeTimers();
++  const pressAndConfirmMs = 1_700;
++  mockRunner.mockImplementation(async (_device, command) => {
++    if (mockRunner.mock.calls.length === 1) {
++      await new Promise((resolve) => setTimeout(resolve, 80));
++      throw runnerAbsence();
 +    }
-     NSDictionary *values = [self attributes:attributes ofElement:current before:deadline];
-     CGRect frame = CGRectNull;
-     if (nil == values || ![self readFrame:values[frameKey] into:&frame]) {
-+      if (pastCover) {
-+        return chain;
-+      }
-       stage = deadline.timeIntervalSinceNow <= 0 ? @"timeout" : @"read";
-       break;
-     }
-@@ -884,6 +900,10 @@ + (nullable NSDictionary *)attributes:(NSArray<NSString *> *)attributes
-     if (isRemote) {
-       entry[@"isRemote"] = @YES;
-     }
-+    id isElement = values[isElementKey];
-+    if ([isElement isKindOfClass:NSNumber.class]) {
-+      entry[@"isElement"] = @([isElement boolValue]);
++    const budgetMs = (command as { timeoutMs: number }).timeoutMs;
++    await new Promise((resolve) => setTimeout(resolve, Math.min(budgetMs, pressAndConfirmMs)));
++    if (budgetMs < pressAndConfirmMs) {
++      throw new AppError('ALERT_DEADLINE_EXCEEDED', 'alert accept exhausted its deadline', {
++        runnerErrorCode: 'ALERT_DEADLINE_EXCEEDED',
++        dispatched: 'unknown',
++      });
 +    }
-     // Metal-backed virtual accessibility trees (such as PHPickerViewController's grid canvas)
-     // hit-test to an unnamed MTKView whose AX parent is the identified UIAccessibilityElement
-     // container holding the virtual targets. Record that container so admission can confirm
-@@ -920,20 +940,41 @@ + (nullable NSDictionary *)attributes:(NSArray<NSString *> *)attributes
-       }
-     }
-     [chain addObject:entry];
-+    if (nil == parent || [parent isKindOfClass:NSNull.class]) {
-+      return chain;
-+    }
-     // While no remote element has been seen, stop at the first element larger than `targetFrame`
-     // that holds it. Once a remote element is seen, keep walking up through in-process ancestors
--    // so the snapshot rule sees any non-fullscreen host behind a full-screen bridge.
--    if ((!seenRemote && [self frame:frame holdsLargerThanTargetFrame:targetFrame]) || nil == parent ||
--        [parent isKindOfClass:NSNull.class]) {
--      return chain;
-+    // so the snapshot rule sees any non-fullscreen host behind a full-screen bridge. An unnamed
-+    // element can be the target's own overflowing child (#5533), so a bounded parent run follows
-+    // it. Whether that run holds the target is the classifier's call, made from identity.
-+    if (!seenRemote && !pastCover && [self frame:frame holdsLargerThanTargetFrame:targetFrame]) {
-+      if ([self hasNormalizedText:identifier] || [self hasNormalizedText:label]) {
-+        return chain;
-+      }
-+      pastCover = YES;
-     }
-     current = parent;
-   }
-+  if (pastCover) {
-+    return chain;
-+  }
-   NSLog(@"AGENT_DEVICE_RUNNER_TOUCH_RECEIVER_FAILED stage=%@ read=%lu", stage,
-         (unsigned long)chain.count);
-   return nil;
- }
- 
-+// The walk's name test, matching the classifier's normalizedText: a value that trims to nothing is
-+// no name, so a whitespace-only identifier or label does not end the search past a cover.
-++ (BOOL)hasNormalizedText:(nullable id)value
-+{
-+  if (![value isKindOfClass:NSString.class]) {
-+    return NO;
-+  }
-+  return [[(NSString *)value stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet]
-+             length] > 0;
-+}
++    return { message: 'accepted' };
++  });
 +
- + (BOOL)readFrame:(id)value into:(CGRect *)fra
-```
-
-**File**: `apple/runner/AgentDeviceRunner/AgentDeviceRunnerUITests/RunnerTests+Interaction.swift` (modified, +32/-12)
-```diff
-@@ -539,8 +539,9 @@ extension RunnerTests {
-     )
-   }
- 
--  /// The pre-dispatch touch receiver read: what testmanagerd hit-tests at the tap point, walked up to
--  /// the first element that holds the target's frame. Snapshot rects and tap points are in the app's
-+  /// The pre-dispatch touch receiver read: what testmanagerd hit-tests at the tap point, walked up
-+  /// to the first element that holds the target's frame, plus a bounded parent run past an unnamed
-+  /// such element (#5533). Snapshot rects and tap points are in the app's
-   /// space and the hit test is in screen space, so the read is measured only while the app fills
-   /// the screen.
-   @MainActor
-@@ -561,26 +562,34 @@ extension RunnerTests {
-       at: point,
-       targetFrame: targetFrame,
-       appProcessID: appPid
--    ), let elements = Self.normalizedTouchReceiverChain(
-+    ), let reading = Self.normalizedTouchReceiverReading(
-       chain,
-       targetFrame: targetFrame,
-       viewport: .reported(box: fullScreenFrame, interfaceOrientation: interfaceOrientation)
-     ) {
--      return Response(ok: true, data: DataPayload(receiverRead: "measured", receiverChain: elements))
-+      return Response(
-+        ok: true,
-+        data: DataPayload(
-+          receiverRead: "measured",
-+          receiverChain: reading.chain,
-+          receiverPastCover: reading.pastCover.isEmpty ? nil : reading.pastCover
-+        )
-+      )
-     }
- #endif
-     return Response(ok: true, data: DataPayload(receiverRead: "failed"))
-   }
- 
-   /// Normalizes a hit-first `touchReceiver` chain through `SnapshotGeometrySpace.normalized` so
-   /// remote elements are compared in the same screen space as the published target rect, then
--  /// truncates at the first normalized frame that holds `targetFrame` and is larger than it.
--  static func normalizedTouchReceiverChain(
-+  /// splits it after the first normalized frame that holds `targetFrame` and is larger than it. What
-+  /// follows an unnamed cover is the parent run past it (#5533); a named cover has none.
-+  static func normalizedTouchReceiverReading(
-     _ chain: [[String: Any]],
-     targetFrame: CGRect,
-     viewport: SnapshotViewport
--  ) -> [TouchReceiverElementPayload]? {
--    if chain.isEmpty { return [] }
-+  ) -> (chain: [TouchReceiverElementPayload], pastCover: [TouchReceiverElementPayload])? {
-+    if chain.isEmpty { return ([], []) }
-     let decoded = chain.compactMap(TouchReceiverElementPayload.init)
-     guard decoded.count == chain.count else { return nil }
-     let rawNodes = chain.reversed().enumerated().map { position, entry -> RawAXNode in
-@@ -610,6 +619,7 @@ extension RunnerTests {
-     let tolerance: CGFloat = 1.0
-     var result: [TouchReceiverElementPayload] = []
-     result.reserveCapacity(decoded.count)
-+    var cover: Int?
-     for (element, node) in zip(decoded, normalized.reversed()) {
-       let dx = node.rect.x - element.rect.x
-       let dy = node.rect.y - element.rect.y
-@@ -630,16 +640,26 @@ extension RunnerTests {
-           identifier: element.identifier,
-           label: element.label,
-           rect: node.rect,
--          virtualContainer: shiftedContainer
-+          virtualContainer: shiftedContainer,
-+          isElement: element.isElement,
-+          type: node.type.isEmpty ? nil : node.type
-         )
-       )
--      if frameHoldsLargerThan(node.rect.cgRect, targetFrame: targetFrame, tolerance: tolerance) {
--        break
-+      if cover == nil, frameHoldsLargerThan(node.rect.cgRect, targetFrame: targetFrame, tolerance: tolerance) {
-+        cover = result.count - 1
-       }
-     }
--    return result
-+    guard let cover else { return (result, []) }
-+    let chain = Array(result[...cover])
-+    guard !RunnerAXSnapshotBridge.hasNormalizedText(result[cover].identifier),
-+      !RunnerAXSnapshotBridge.hasNormalizedText(result[cover].label)
-+    else { return (chain, []) }
-+    return (chain, Array(result[(cover + 1)...].prefix(touchReceiverPastCoverReads)))
-   }
- 
-+  /// `RunnerAXTouchReceiverPastCoverReads`. A remote walk reads to the root, so the run is cut here.
-+  private static let touchReceiverPastCoverReads = 8
-+
-   private static func frameHoldsLargerThan(
-     _ frame: CGRect,
-     targetFrame: CGRect,
-```
-
-**File**: `apple/runner/AgentDeviceRunner/AgentDeviceRunnerUITests/RunnerTests+Models.swift` (modified, +16/-2)
-```diff
-@@ -653,8 +653,12 @@ struct DataPayload: Codable {
-   /// not fill the screen, or `failed` when the hit test or a read failed.
-   var receiverRead: String?
-   /// The element hit-tested at the point, then its ancestors, nearest first, up to the first
--  /// one whose frame holds the target's frame.
-+  /// one whose frame holds the target's frame. The chain never grows past that element.
-   var receiverChain: [TouchReceiverElementPayload]?
-+  /// The bounded parent run read past an unnamed element that holds the target's frame (#5533):
-+  /// a child of the target can overflow it, and the target then sits above the cover. Reported
-+  /// apart from `receiverChain`, which keeps exactly the walk that ends at the cover.
-+  var receiverPastCover: [TouchReceiverElementPayload]?
- }
- 
- private func decodeTouchReceiverRect(_ raw: Any?) -> SnapshotRect? {
-@@ -694,17 +698,25 @@ struct TouchReceiverElementPayload: Codable, Equatable {
-   let label: String?
-   let rect: SnapshotRect
-   let virtualContainer: TouchReceiverVirtualContainerPayload?
-+  /// Whether this is an accessibility element, which hides its descendants. Nil when unreported.
-+  let isElement: Bool?
-+  /// The element type as snapshots publish it. Nil when unreported.
-+  let type: String?
- 
-   init(
-     identifier: String?,
-     label: String?,
-     rect: SnapshotRect,
--    virtualContainer: TouchReceiverVirtualContainerPayload? = nil
-+    virtualContainer: TouchReceiverVirtualContainerPayload? = nil,
-+    isElement: Bool? = nil,
-+    type: String? = nil
-   ) {
-     self.identifier = identifier
-     self.label = label
-     self.rect = rect
-     self.virtualContainer = virtualContainer
-+    self.isElement = isElement
-+    self.type = type
-   }
- 
-   init?(_ entry: [String: Any]) {
-@@ -715,6 +727,8 @@ struct TouchReceiverElementPayload: Codable, Equatable {
-     self.virtualContainer = (entry["virtualContainer"] as? [String: Any]).flatMap(
-       TouchReceiverVirtualContainerPayload.init
-     )
-+    self.isElement = entry["isElement"] as? Bool
-+    self.type = nil
-   }
- }
- 
-```
-
-**File**: `apple/runner/AgentDeviceRunner/AgentDeviceRunnerUITests/UnitTests/RunnerTests+InteractionTests.swift` (modified, +135/-6)
-```diff
-@@ -352,6 +352,133 @@ extension RunnerTests {
-       XCTAssertEqual(response.data?.receiverRead, "measured")
-       let chain = try XCTUnwrap(response.data?.receiverChain)
-       XCTAssertTrue(chain.contains { $0.label == element.label }, "\(chain)")
-+      XCTAssertTrue(chain.contains { $0.isElement == true }, "\(chain)")
-+    }
-+
-+    /// Probes the centre of the cover-lab container with `identifier`: the measured chain that
-+    /// ends at the first element holding the target frame, the parent run past an unnamed cover,
-+    /// and the target frame the probe means to reach.
-+    @MainActor
-+    func measuredCoverLabReading(
-+      identifier: String
-+    ) throws -> (
-+      chain: [TouchReceiverElementPayload],
-+      pastCover: [TouchReceiverElementPayload]?,
-+      targetFrame: CGRect
-+    ) {
-+      let container = app.descendants(matching: .any)[identifier]
-+      XCTAssertTrue(container.waitForFixtureExistence(timeout: appExistenceTimeout))
-+      let targetFrame = container.frame
-+      let response = probeTouchReceiver(
-+        app: app,
-+        point: CGPoint(x: targetFrame.midX, y: targetFrame.midY),
-+        targetFrame: targetFrame
-+      )
-+      XCTAssertEqual(response.data?.receiverRead, "measured")
-+      return (
-+        try XCTUnwrap(response.data?.receiverChain),
-+        response.data?.receiverPastCover,
-+        targetFrame
-+      )
-+    }
-+
-+    /// #5533: a child that overflows its container and is hidden from accessibility answers the hit
-+    /// test at the container's centre. The walk reports the bounded parent run past that unnamed
-+    /// cover apart from the chain, and the run reaches the container that carries the target's
-+    /// identity.
-+    @MainActor
-+    func testTouchReceiverReadPastAnOversizedHiddenChildReachesItsContainer() throws {
-+      app.launchArguments = ["--agent-device-cover-lab"]
-+      app.launch()
-+      defer {
-+        invalidateCachedTarget(reason: "unit_test_cleanup")
-+        app.terminate()
-+      }
-+      let (chain, pastCover, targetFrame) = try measuredCoverLabReading(
-+        identifier: "cover-lab-descendant"
-+      )
-+      let hit = try XCTUnwrap(chain.first)
-+      // Explicit evidence the hit is the overflowing glyph: it holds the container's frame and is
-+      // larger, carries no identifier, and the run past it is nonempty.
-+      XCTAssertTrue(
-+        hit.rect.cgRect.contains(targetFrame),
-+        "the hit must hold the target frame: \(hit.rect)"
-+      )
-+      XCTAssertGreaterThan(hit.rect.width, targetFrame.width)
-+      XCTAssertGreaterThan(hit.rect.height, targetFrame.height)
-+      XCTAssertNil(hit.identifier, "the hit is the overflowing glyph: \(chain)")
-+      XCTAssertEqual(hit.isElement, false, "a hidden glyph reports that it is no accessibility element: \(chain)")
-+      let run = try XCTUnwrap(pastCover)
-+      XCTAssertFalse(run.isEmpty)
-+      XCTAssertEqual(chain.count, 1, "the chain keeps exactly the walk that ends at the cover: \(chain)")
-+      XCTAssertTrue(
-+        run.contains { $0.identifier == "cover-lab-descendant" && $0.isElement == true },
-+        "the parent run must reach the container above the glyph: \(run)"
-+      )
-+    }
-+
-+    /// An accessible text inside the overflowing wrapper does not end the walk: the identified
-+    /// container that takes the tap sits above the wrapper.
-+    @MainActor
-+    func testTouchReceiverReadPastAnOversizedWrapperWithAccessibleTextReachesItsContainer() throws {
-+      app.launchArguments = ["--agent-device-cover-lab"]
-+      app.launch()
-+      defer {
-+        invalidateCachedTarget(reason: "unit_test_cleanup")
-+        app.terminate()
-+      }
-+      XCTAssertTrue(app.staticTexts["Go"].waitForFixtureExistence(timeout: appExistenceTimeout))
-+      let response = probeTouchReceiver(
-+        app: app, point: CGPoint(x: 140, y: 220), targetFrame: CGRect(x: 120, y: 200, width: 40, height: 40))
-+      let chain = try XCTUnwrap(response.data?.receiverChain)
-+      XCTAssertEqual(chain.first?.label, "Go", "\(chain)")
-+      XCTAssertEqual(chain.first?.isElement, true, "\(chain)")
-+      XCTAssertEqual(chain.last?.rect, SnapshotRect(x: 117, y: 197, width: 46, height: 46), "\(chain)")
-+      XCTAssertEqual(response.data?.receiverPastCover?.first?.identifier, "cover-lab-text-container")
-+    }
-+
-+    /// The same shape under a named independent overlay: the walk ends at that named cover, so no
-+    /// parent run is read at all, and the press stays refused as covered.
-+    @MainActor
-+    func testTouchReceiverReadPastAnOversizedHiddenChildStopsAtAnIndependentOverlay() throws {
-+      app.launchArguments = ["--agent-device-cover-lab"]
-+      app.launch()
-+      defer {
-+        invalidateCachedTarget(reason: "unit_test_cleanup")
-+        app.terminate()
-+      }
-+      let (chain, pastCover, targetFrame) = try measuredCoverLabReading(
-+        identifier: "cover-lab-overlay-target"
-+      )
-+      let hit = try XCTUnwrap(chain.first)
-+      // The overlay holds 
-```
-
-**File**: `docs/adr/0039-pre-dispatch-admission.md` (modified, +3/-2)
-```diff
-@@ -44,7 +44,8 @@ The touch receiver read is the one exception to this rule ([#5367](https://githu
- On an iPhone or iPad, simulator or physical, each press or click on a daemon-resolved element target gets one live hit test at the tap point, idle or not.
- Long-press, fill and hover do not run the read, so their no-growth rule below holds.
- Document order is not z-order, so no capture shows what covers the target. Only a live hit test shows it.
--The read walks from the hit element up to the first element that holds the target, not the whole tree.
-+The read walks from the hit element up to the first element that holds the target, not the whole tree. When that element carries no identity of its own, the walk reads a bounded parent run past it — at most eight parent reads: the target's own overflowing child can hold the target's frame, and stopping there refused a press whose touch reaches the target (#5533). The run is reported apart from the walked chain and confirms the target only through a matching nonempty identifier at the target's own position within the capture band; a label alone never confirms it, because a common parent above an independent overlay can carry the target's label. Every entry below the matched target, in the chain and in the run, must be proven no accessibility element or be static text, or the run confirms nothing: a control there takes the touch itself. So an identified container whose accessible child is an image or another non-text element is still refused, as on main. The first accessibility element of the walk is the exception ([#5758](https://github.com/callstack/agent-device/issues/5758)): it hides its descendants from the snapshot, so it is what the snapshot lists for the touch. It confirms the target when it has the target's identifier, label and position. A common parent is a container, not an accessibility element, so it confirms nothing. An element that does not report which it is ends the search. Static text draws its inline links and buttons, so a hit on the captured parent text confirms them. The live hit must be static text with the same label, hold the captured text, and report no other identifier. The bound, the 128-element total, a failed probe read, or the deadline cut the run short: the reading answers with the chain and the partial run, so a truncated run still confirms the target when it reached it, and one that did not leaves the refusal the cover earned. The run costs at most eight extra bounded reads. They run before a press refuses under an unnamed cover (scrim, modal backdrop, plain overlay), and also on an uncovered press inside a larger unnamed view. There they added about 2 ms per press on a simulator, and the walk keeps reading ancestors past an element with another nonempty identifier even though the classifier cuts the run there; the physical-device cost of those reads is unmeasured.
-+Accepted limits: the read proves which element the snapshot would list, not which handler runs. A second control with the target's label and frame, and no other identifier, confirms the target. So does a nested control without an identifier that is hidden from accessibility and handles the press itself. Both hold with and without an oversized child. An independent text overlay that repeats the paragraph's whole text at the same position is taken for the paragraph, like a replacement control. A link that moved inside unchanged text also confirms, because the hit reports the text's frame and not the link's.
- On a physical iPhone over Wi-Fi, the read took a median of 25 ms (max 30, N=13) against a median tap of 943 ms ([#5370](https://github.com/callstack/agent-device/pull/5370)).
- 
- **Receiver verdicts.** Another receiver refuses with `target_covered`. A nested touch control refuses with `target_not_hittable` instead, because revealing it is the recovery.
-@@ -75,4 +76,4 @@ The read and the tap are separate runner requests, so an overlay that appears be
- Presses that skip admission, including coordinate presses, get no receiver read.
- Partial custom covers (#4347) are detected at the tap point on an iPhone or iPad only. Safe regions for coordinate-authored trajectories stay open. Admission gives them a place but does not solve them.
- 
--Decision history: 2026-12-03, the cost rule gained the touch receiver exception ([#5367](https://github.com/callstack/agent-device/issues/5367)), because no capture shows z-order. 2026-12-04, the read extends to physical iPhones and iPads after hardware measurement.
-+Decision history: 2026-12-03, the cost rule gained the touch receiver exception ([#5367](https://github.com/callstack/agent-device/issues/5367)), because no capture shows z-order. 2026-12-04, the read extends to physical iPhones and iPads after hardware measurement. 2026-12-19, the walk reads a bounded parent run past an unnamed cover, so a target's overflowing child no longer refuses as covered ([#5533](https://github.com/callstack/agent-device/issues/5533)). 2026-12-27, the fir
-```
-
-**File**: `examples/test-app/app/cover-lab.tsx` (added, +10/-0)
-```diff
-@@ -0,0 +1,10 @@
-+import { AppFrame } from '../src/components';
-+import { CoverLabScreen } from '../src/screens/CoverLabScreen';
-+
-+export default function CoverLabRoute() {
-+  return (
-+    <AppFrame>
-+      <CoverLabScreen />
-+    </AppFrame>
++  const outcome = actOnAppleAlert(
++    IOS_SIMULATOR,
++    runnerOptions,
++    'accept',
++    undefined,
++    process.env,
++  ).then(
++    (value) => value,
++    (error: unknown) => error,
 +  );
-+}
++  await vi.advanceTimersByTimeAsync(5_000);
++
++  assert.deepEqual(await outcome, { message: 'accepted' });
++  assert.equal(mockRunner.mock.calls.length, 2);
+ });
+ 
+ test('a runner action still reaches a prompt that appears 0.8 s into its window', async () => {
+@@ -229,7 +265,7 @@ test('a runner action still reaches a prompt that appears 0.8 s into its window'
+ 
+   assert.deepEqual(await outcome, { accepted: true });
+   const lastRead = mockRunner.mock.calls.at(-1)?.[1] as { timeoutMs: number };
+-  assert.ok(lastRead.timeoutMs >= ALERT_MIN_READ_BUDGET_MS);
++  assert.equal(lastRead.timeoutMs, DEFAULT_ALERT_TIMEOUT_MS);
+ });
+ 
+ test('a slow first action read still retries within the two-second window', async () => {
+@@ -259,7 +295,7 @@ test('a slow first action read still retries within the two-second window', asyn
+   const retryCall = mockRunner.mock.calls[1];
+   assert.ok(retryCall);
+   const retry = retryCall[1] as { timeoutMs: number };
+-  assert.equal(retry.timeoutMs, ALERT_MIN_READ_BUDGET_MS);
++  assert.equal(retry.timeoutMs, DEFAULT_ALERT_TIMEOUT_MS);
+ });
+ 
+ // The whole point of typing absence: a backend that failed for any other reason must not be
+```
+
+**File**: `packages/platform-apple/src/alert.ts` (modified, +7/-10)
+```diff
+@@ -209,9 +209,11 @@ export async function awaitAppleAlert(
+  *
+  * A labeled accept or dismiss retries absence only, never an unreadable prompt.
+  *
+- * Retries start within `ALERT_ACTION_RETRY_MS`. Each XCTest runner retry gets at least
+- * `ALERT_MIN_READ_BUDGET_MS` to avoid cutting alert acquisition short, so an in-flight retry
+- * can finish after the retry window. The macOS helper ignores the read budget.
++ * Retries start within `ALERT_ACTION_RETRY_MS`. That window bounds when an attempt may start, not
++ * how long it may run: a retry that meets the prompt has to find its button, press it and confirm
++ * the dismissal, the same work as a first attempt, so every XCTest runner attempt gets the same
++ * budget and an in-flight retry can finish after the retry window. An attempt that finds no alert
++ * answers in tens of milliseconds whatever its budget. The macOS helper ignores the budget.
+  */
+ export async function actOnAppleAlert(
+   device: DeviceInfo,
+@@ -221,17 +223,12 @@ export async function actOnAppleAlert(
+   env: Readonly<EnvMap>,
+ ): Promise<Record<string, unknown>> {
+   const runAlert = runAppleAlert(device, runnerOptions, options, env);
+-  const runnerTimeoutMs = isIosFamily(device) ? DEFAULT_ALERT_TIMEOUT_MS : ALERT_ACTION_RETRY_MS;
++  const attemptBudgetMs = isIosFamily(device) ? DEFAULT_ALERT_TIMEOUT_MS : ALERT_ACTION_RETRY_MS;
+   const start = Date.now();
+   let lastError: unknown;
+-  let firstAttempt = true;
+   while (Date.now() - start < ALERT_ACTION_RETRY_MS) {
+     try {
+-      const budgetMs = firstAttempt
+-        ? runnerTimeoutMs
+-        : Math.max(remainingBudgetMs(start, ALERT_ACTION_RETRY_MS), ALERT_MIN_READ_BUDGET_MS);
+-      firstAttempt = false;
+-      return await runAlert(action, budgetMs);
++      return await runAlert(action, attemptBudgetMs);
+     } catch (error) {
+       lastError = error;
+       if (!isAlertRetriableError(error)) break;
 ```
 
 ---
 
-### Incident Patch 3: `feb52af8` (2026-12-27)
-**Commit Message**: fix(daemon): release a device claim that no session holds on close (#5888)
+### Incident Patch 2: `8c087149` (2026-12-30)
+**Commit Message**: fix(android): export playable recording chunks when another chunk is lost (#6129)
 
-* fix(daemon): name a working recovery for a device claim that no session holds
+* fix(android): recover playable recording chunks after a missing MP4 index
 
-* fix(daemon): release a device claim that no session holds on close
+Continue collecting after confirmed container loss and report the playable files before a retry can overwrite them. Keep incomplete sets out of the export journal and preserve the single-chunk reboot proof.
 
-* fix(daemon): free an abandoned device claim only through close
+Fixes #6126
 
-* fix(daemon): name the exact device in the printed close and free the claim after a live session
+* fix(android): deliver playable chunks through the recording export
+
+Keep the original device marker for cleanup and journal the compacted export count and warning for retries. Distinguish confirmed chunk loss from failed transfers, incomplete size probes and unreadable MP4s.
+
+Fixes #6126
+
+* fix(android): simplify chunk collection and verify partial export replay
+
+Count playable copies and preserve a single lost-chunk error for the reboot check after collection. Exercise the daemon stop twice and verify the export is in place before cleanup.
+
+Refs #6126
+
+---------
+
+Co-authored-by: PLASMA-FR <[REDACTED_EMAIL]>
+
+**File**: `docs/adr/0024-screen-recording-provable-signal.md` (modified, +2/-0)
+```diff
+@@ -186,6 +186,8 @@ A path marked retirable still needs its manifest until retirement completes.
+ **Checkpoints mark durable, valid artifacts; they never mark attempts.**
+ `collected` is recorded only after the collected copy passes the playability sniff (`ftyp` + `moov`, the existing video check in `packages/capture-kit/src/recording/video.ts`).
+ Thus a pull of a not-yet-finalized MP4 leaves no checkpoint.
++For a multi-chunk Android recording, collection may omit a chunk only if every size probe finds it empty or absent, or every pull succeeds and confirms a missing video container.
++To deliver recoverable video to local and remote callers, the checkpoint must contain at least one playable chunk and preserve a warning naming every omitted device file.
+ `finalized` is recorded after the export is written.
+ Step 1 records its observation.
+ But step 1 is **re-attempted on every retry while the observation is `unconfirmed` and no export is committed**.
+```
+
+**File**: `packages/capture-kit/src/recording/mp4-atoms.ts` (modified, +16/-13)
+```diff
+@@ -18,16 +18,22 @@ export type Mp4Atom = Readonly<{
+ 
+ /** Locates a box by its ancestor-to-leaf type path, for example `['moov', 'mvhd']`. */
+ export function findMp4Atom(filePath: string, names: readonly string[]): Mp4Atom | undefined {
++  try {
++    return readMp4Atom(filePath, names);
++  } catch {
++    return undefined;
++  }
++}
++
++/** Like findMp4Atom, but an incomplete read cannot establish that a box is absent. */
++export function readMp4Atom(filePath: string, names: readonly string[]): Mp4Atom | undefined {
+   if (names.length === 0) return undefined;
+-  let fd: number | undefined;
++  const fd = fs.openSync(filePath, 'r');
+   try {
+-    fd = fs.openSync(filePath, 'r');
+     const root: Mp4Atom = { type: '', offset: 0, headerSize: 0, size: fs.fstatSync(fd).size };
+     return findDescendant(fd, root, names, 0);
+-  } catch {
+-    return undefined;
+   } finally {
+-    if (fd !== undefined) fs.closeSync(fd);
++    fs.closeSync(fd);
+   }
+ }
+ 
+@@ -67,16 +73,16 @@ function* childAtoms(fd: number, container: Mp4Atom): Generator<Mp4Atom> {
+       return;
+     offset += atom.size;
+   }
++  if (offset + ATOM_HEADER_BYTES <= end) throw new Error('MP4 box scan limit reached');
+ }
+ 
+ function readAtomHeader(fd: number, offset: number, end: number): Mp4Atom | undefined {
+   const header = readBytes(fd, offset, ATOM_HEADER_BYTES);
+-  if (!header) return undefined;
+   let size = header.readUInt32BE(0);
+   let headerSize = ATOM_HEADER_BYTES;
+   if (size === 1) {
++    if (offset + ATOM_HEADER_BYTES + EXTENDED_SIZE_BYTES > end) return undefined;
+     const extended = readBytes(fd, offset + ATOM_HEADER_BYTES, EXTENDED_SIZE_BYTES);
+-    if (!extended) return undefined;
+     size = Number(extended.readBigUInt64BE(0));
+     headerSize += EXTENDED_SIZE_BYTES;
+   }
+@@ -89,11 +95,8 @@ function readAtomHeader(fd: number, offset: number, end: number): Mp4Atom | unde
+   };
+ }
+ 
+-function readBytes(fd: number, offset: number, length: number): Buffer | undefined {
++function readBytes(fd: number, offset: number, length: number): Buffer {
+   const buffer = Buffer.alloc(length);
+-  try {
+-    return fs.readSync(fd, buffer, 0, length, offset) === length ? buffer : undefined;
+-  } catch {
+-    return undefined;
+-  }
++  if (fs.readSync(fd, buffer, 0, length, offset) !== length) throw new Error('Short MP4 box read');
++  return buffer;
+ }
+```
+
+**File**: `packages/capture-kit/src/recording/video.test.ts` (modified, +20/-0)
+```diff
+@@ -98,6 +98,26 @@ test('each validator resolution after one settles runs the cache check again, pe
+   ).toEqual(['/cache/one', '/cache/one', '/cache/two']);
+ });
+ 
++test('a failed MP4 read cannot prove that a pulled file has no video', async () => {
++  const mp4 = writeFixture('unreadable.mp4', Buffer.concat([ftyp, moov]));
++  const read = vi.spyOn(fs, 'readSync').mockImplementationOnce(() => {
++    throw new Error('I/O failure');
++  });
++  try {
++    await expect(hasVideoContainer(mp4)).rejects.toMatchObject({ code: 'COMMAND_FAILED' });
++  } finally {
++    read.mockRestore();
++  }
++});
++
++test('exhausting the MP4 scan budget does not prove that the index is absent', async () => {
++  const mp4 = writeFixture(
++    'many-boxes.mp4',
++    Buffer.concat([ftyp, ...Array(32).fill(mp4Atom('free', Buffer.alloc(0))), moov]),
++  );
++  await expect(hasVideoContainer(mp4)).rejects.toMatchObject({ code: 'COMMAND_FAILED' });
++});
++
+ test('callers share one validator compile, and each waits for it within its own budget', async () => {
+   // A cold compile on a loaded CI runner outlasted a fixed 30 s wait while record stop had most of
+   // its 70 s finalization budget left. A caller without a deadline that starts the compile first must
+```
+
+**File**: `packages/capture-kit/src/recording/video.ts` (modified, +18/-7)
+```diff
+@@ -250,7 +250,16 @@ function isSwiftVideoValidatorUnavailable(stderr: string, stdout: string): boole
+  * spawns nothing, which is what lets a stop check a copy before it trusts it (ADR 0024 2.3).
+  */
+ export async function hasVideoContainer(filePath: string): Promise<boolean> {
+-  return (await readVideoContainerKind(filePath)) !== undefined;
++  try {
++    return (await inspectVideoContainer(filePath)) !== undefined;
++  } catch (error) {
++    throw new AppError(
++      'COMMAND_FAILED',
++      'Could not read the recording container',
++      { retriable: true },
++      error,
++    );
++  }
+ }
+ 
+ /**
+@@ -262,14 +271,16 @@ export async function readVideoContainerKind(
+   filePath: string,
+ ): Promise<'mp4' | 'webm' | undefined> {
+   try {
+-    const stats = fs.statSync(filePath);
+-    if (!stats.isFile() || stats.size <= 0) {
+-      return undefined;
+-    }
++    return await inspectVideoContainer(filePath);
+   } catch {
+     return undefined;
+   }
++}
+ 
++async function inspectVideoContainer(filePath: string): Promise<'mp4' | 'webm' | undefined> {
++  const stats = fs.statSync(filePath);
++  if (!stats.isFile()) throw new Error('Recording is not a regular file');
++  if (stats.size <= 0) return undefined;
+   if (filePath.toLowerCase().endsWith('.webm')) {
+     return hasPlayableWebmStructure(filePath) ? 'webm' : undefined;
+   }
+@@ -279,8 +290,8 @@ export async function readVideoContainerKind(
+ // Loaded on the first validated file rather than on import: this scan is what a recording
+ // completion asks for, and nothing that merely imports this module should evaluate it.
+ async function isMp4Container(filePath: string): Promise<boolean> {
+-  const { findMp4Atom } = await import('./mp4-atoms.ts');
++  const { readMp4Atom } = await import('./mp4-atoms.ts');
+   return (
+-    findMp4Atom(filePath, ['ftyp']) !== undefined && findMp4Atom(filePath, ['moov']) !== undefined
++    readMp4Atom(filePath, ['ftyp']) !== undefined && readMp4Atom(filePath, ['moov']) !== undefined
+   );
+ }
+```
+
+**File**: `packages/command-surface/src/recording/index.ts` (modified, +1/-0)
+```diff
+@@ -133,6 +133,7 @@ export const recordCommandFacet = defineCommandFacet({
+     searchHint: 'mp4',
+     cliDetail: [
+       'MP4 verification setup starts in the background before recording output preparation, without delaying capture. If setup exceeds the stop budget, details.reason is video_validator_compile_timeout (retriable); run record stop again while setup continues. Hosts without xcrun keep container-only MP4 completion. Other compilation failures, or an unavailable validator executable or AVFoundation during verification, return video_validator_unavailable. A Swift helper cache that is not private to this user returns swift_cache_untrusted. When details.ancestor is the configured cache root or a directory above it that the group or other users can write, remove that write access (chmod g-w,o-w) from that directory. When it is v3 or a directory inside it (bin, home or module-cache), do not chmod it: that clears the refusal but keeps whatever was written while it was open. Set AGENT_DEVICE_SWIFT_CACHE_DIR to a new directory only you can write, or remove that directory yourself; agent-device never deletes it. When details.exposure is untrusted_developer_dir, the DEVELOPER_DIR selection is refused; it is checked only when a Swift helper compiles, and a cached helper is reused without checking it: restart the daemon with DEVELOPER_DIR unset, or set DEVELOPER_DIR to an empty value for one local command to select the system default, or point it at an Xcode Contents/Developer directory, given as an absolute path, that root or you own along with every directory above it. Repair the reported failure and retry record stop; a failed compile is retried on the next start or stop. The default --scope app requires an active app session from open <app>; use --scope device/system to explicitly request whole-screen recording where the selected backend supports it. Android record start publishes a durable device manifest, recordings longer than the 180s adb screenrecord limit are returned as multiple MP4 chunks while the daemon stays alive, and daemon-restart recovery uses only manifest-owned chunks. When the device encoder refuses the native screen size, record start retries once at a reduced size (same aspect ratio, longer side at most 1280) and succeeds if that recorder starts. A startup refusal that remains returns COMMAND_FAILED with reason android_screenrecord_startup_failed, and details.stderr carries the message the native recorder printed. That message is the verdict of the device, so report it to the device manufacturer; agent-device has no alternative Android recording backend. Android screenrecord encodes a frame only when the screen changes, so a clip can end at the last frame the recorder encoded instead of at record stop; durationMs is host wall clock from record start until the export finished, and capturedDurationMs reports the video timeline when it can be measured, with a warning naming how much of the window that video covers. An Android manifest left by an unreachable recording is retired on the next start once its recorders are proven gone; one still owned refuses with non-retriable DEVICE_IN_USE and reason native_recovery_evidence_open naming the session to run record stop for, and a recorder that is still writing an artifact refuses with DEVICE_IN_USE and reason native_recording_artifact_claimed, which clears itself once that recorder ends at the 180s limit. HarmonyOS supports whole-screen recording on physical devices only: use --scope device/system; --fps, --quality, and --hide-touches are unsupported. If a HarmonyOS export goes missing or becomes unreadable while cleanup is pending, retry record stop in the same session to recover it from the device. If stop reports manual-recovery-required, recover the recording before retrying. Use --quality to choose medium or high export quality on supported backends. The touch overlay renders at most 30 frames a second, or at --fps when lower; a lower --fps makes record stop faster on a long recording, and an overlay export that runs past its budget returns the raw video with an overlayWarning. A watchOS simulator records the same way an iOS simulator does: the host runs simctl recordVideo, so the watch needs no runner recorder and the export keeps the resolution of the watch. An iOS simulator host recording lock returns non-retriable DEVICE_IN_USE with reason apple_simulator_recording_busy. Stop the recording in its owning session; if a dead recorder left the host locked, ask the host operator to restart the CoreSimulator stream service. A physical iPhone or iPad on a USB cable of this Mac records the USB screen-capture source of the device near 60 fps when both recording transports belong to this host; otherwise it records runner screenshots (help physical-device). A USB capture recording learns the capture source of a device when every other device with its name has a learned source and the store in ~/.agent-device can be written, and later recordin
+```
+
+**File**: `packages/platform-android/src/recording/chunks.ts` (modified, +57/-15)
+```diff
+@@ -1,6 +1,6 @@
+ import type { PlatformRuntimeHost } from '@agent-device/contracts/platform-runtime-operations';
+ import { provesAndroidScreenRecordTermination } from '@agent-device/contracts/screen-recording-runtime-host';
+-import { AppError } from '@agent-device/kernel/errors';
++import { AppError, asAppError } from '@agent-device/kernel/errors';
+ import type { NativePathDisposition } from '@agent-device/contracts/recording-native-path';
+ import {
+   SCREEN_RECORDING_OUTPUT_REASONS,
+@@ -133,13 +133,19 @@ export async function stopOwnedChunks(
+ export async function waitForStableArtifacts(
+   transport: Transport,
+   chunks: readonly NativeChunk[],
+-): Promise<void> {
++): Promise<ReadonlySet<number>> {
++  const empty = new Set<number>();
+   for (const chunk of chunks) {
+     const observed = await observeArtifactSize(transport, chunk);
+-    if (observed === 'empty') throw new AndroidRecordingArtifactLost(chunk.remotePath);
++    if (observed === 'empty') empty.add(chunk.index);
+     if (observed === 'unsettled')
+-      throw new Error(`Android recording artifact is not stable: ${chunk.remotePath}`);
++      throw new AppError(
++        'COMMAND_FAILED',
++        `Android recording artifact is not stable: ${chunk.remotePath}`,
++        { retriable: true },
++      );
+   }
++  return empty;
+ }
+ 
+ /**
+@@ -199,15 +205,47 @@ export async function pullChunks(
+   chunks: readonly NativeChunk[],
+   outputPath: string,
+   sniff: (hostPath: string) => Promise<void>,
+-): Promise<void> {
+-  for (const [offset, chunk] of chunks.entries()) {
+-    await pullPlayableChunk(
+-      transport,
+-      chunk.remotePath,
+-      chunkPathAt(outputPath, offset + 1),
+-      sniff,
+-    );
++  empty: ReadonlySet<number> = new Set(),
++): Promise<Readonly<{ count: number; warning: string; rejectedCopy?: string }> | undefined> {
++  const lost: { index: number; error: AndroidRecordingArtifactLost }[] = [];
++  let count = 0;
++  let failure: AppError | undefined;
++  let rejectedCopy: string | undefined;
++  for (const { index, remotePath } of chunks) {
++    // Reserve a slot only for a playable copy, even when a failed pull will require a retry.
++    const hostPath = chunkPathAt(outputPath, count + 1);
++    try {
++      if (empty.has(index)) throw new AndroidRecordingArtifactLost(remotePath);
++      await pullPlayableChunk(transport, remotePath, hostPath, sniff);
++      count += 1;
++      rejectedCopy = undefined;
++    } catch (error) {
++      if (error instanceof AndroidRecordingArtifactLost) {
++        lost.push({ index, error });
++        rejectedCopy = error.hostPath ?? rejectedCopy;
++      } else {
++        const cause = asAppError(error, 'COMMAND_FAILED');
++        failure ??= new AppError(
++          cause.code,
++          `Android recording ${remotePath}: ${cause.message}`,
++          { ...cause.details, remotePath },
++          cause,
++        );
++      }
++    }
+   }
++  if (failure) throw failure;
++  const [firstLoss] = lost;
++  if (!firstLoss) return undefined;
++  if (chunks.length === 1) throw firstLoss.error;
++  const missing = lost.map(({ index, error }) => `chunk ${index} (${error.remotePath})`);
++  const warning = `No playable video in Android recording ${missing.join(', ')}.`;
++  if (count === 0)
++    throw new AppError('COMMAND_FAILED', warning, {
++      reason: SCREEN_RECORDING_OUTPUT_REASONS.unplayable.reason,
++      retriable: true,
++    });
++  return { count, warning, rejectedCopy };
+ }
+ 
+ /**
+@@ -217,15 +255,17 @@ export async function pullChunks(
+  * run, and a copy a validator could not confirm in time, are not this loss. `hostPath` is the copy
+  * the pulls wrote, the only host file this collection owns.
+  */
+-export class AndroidRecordingArtifactLost extends Error {
++export class AndroidRecordingArtifactLost extends AppError {
+   readonly remotePath: string;
+   readonly hostPath: string | undefined;
+ 
+   constructor(remotePath: string, hostPath?: string) {
+     super(
++      'COMMAND_FAILED',
+       hostPath === undefined
+         ? `Android recording artifact holds no video: ${remotePath}`
+-        : 'failed to retrieve playable Android recording',
++        : `failed to retrieve playable Android recording: ${remotePath}`,
++      { reason: SCREEN_RECORDING_OUTPUT_REASONS.unplayable.reason, remotePath, retriable: true },
+     );
+     this.name = 'AndroidRecordingArtifactLost';
+     this.remotePath = remotePath;
+@@ -345,7 +385,9 @@ async function pullPlayableChunk(
+     if (attempt + 1 < PLAYABLE_PULL_ATTEMPTS) await delay(PLAYABLE_PULL_INTERVAL_MS);
+   }
+   if (everyCopyHadNoContainer) throw new AndroidRecordingArtifactLost(remotePath, outputPath);
+-  throw new Error('failed to retrieve playable Android recording');
++  throw new AppError('COMMAND_FAILED', 'failed to retrieve playable Android recording', {
++    retriable: true,
++  });
+ }
+ 
+ /** Whether the host's container check refused the copy as no video, by its typed reason. */
+```
+
+**File**: `packages/platform-android/src/recording/finalize.test.ts` (modified, +244/-4)
+```diff
+@@ -1,14 +1,22 @@
+ import fs from 'node:fs';
+ import path from 'node:path';
+-import { expect, test } from 'vitest';
++import { expect, onTestFinished, test, vi } from 'vitest';
++import { normalizeError } from '@agent-device/kernel/errors';
+ import type { DurableCaptureProgress } from '@agent-device/contracts/durable-resource';
+ import type { JsonObject } from '@agent-device/contracts/client';
+ import { mp4Atom, mp4MovieHeader } from '@agent-device/capture-kit/recording-mp4-fixtures';
+ import { mkdtempForTestSync } from '../__tests__/test-utils/tmp-dir.ts';
+-import { finalizeAndroidRecording } from './finalize.ts';
++import { finalizeAndroidRecording, finishFromJournal, journaledChunkCount } from './finalize.ts';
++import { localRuntimeOwner } from '@agent-device/contracts/platform-runtime';
++import { bindAndroidScreenRecordingRuntime } from './runtime.ts';
+ import { recordingFileStore } from '@agent-device/capture-kit/recording-artifact-fixtures';
+-import { androidRecordingDevice, recordingHost, recordingInput } from './fixtures.ts';
+-import { createNativeManifest, type NativeManifest } from './manifest.ts';
++import {
++  androidRecordingDevice,
++  noVideoContainerRefusal,
++  recordingHost,
++  recordingInput,
++} from './fixtures.ts';
++import { createNativeManifest, decodeNativeManifest, type NativeManifest } from './manifest.ts';
+ import { snapshot } from './live-snapshot.ts';
+ 
+ const REMOTE_CHUNK = '/sdcard/agent-device-recording-1.mp4';
+@@ -96,6 +104,238 @@ test('serves the export from a copy of the collected chunk and retires the copy'
+   expect(files.exists('/tmp/capture.collected.mp4')).toBe(false);
+ });
+ 
++type ChunkState = 'playable' | 'empty' | 'absent' | 'no index' | 'pull failed' | 'unverified';
++
++async function recordingWithChunks(states: ChunkState[]) {
++  const files = recordingFileStore();
++  const paths = states.map((_, index) => `/sdcard/agent-device-recording-${index + 1}.mp4`);
++  const removed: string[] = [];
++  const pulls: string[] = [];
++  let marker = '';
++  const complete = vi.fn(async () => ({}));
++  const host = recordingHost({
++    files,
++    size: async (remotePath: string) => {
++      const state = states[paths.indexOf(remotePath)];
++      if (state === 'absent') return undefined;
++      return state === 'empty' ? 0 : 4096;
++    },
++    pullPlayable: async ({ remotePath }: { remotePath: string }) => {
++      pulls.push(remotePath);
++      const state = states[paths.indexOf(remotePath)];
++      return {
++        stdout: '',
++        stderr: '',
++        exitCode: state === 'pull failed' ? 1 : 0,
++        playable: state === 'playable',
++      };
++    },
++    finalize: {
++      complete,
++      sniff: async ({ outputPath }: { outputPath: string }) => {
++        if (states[paths.indexOf(pulls.at(-1)!)] === 'no index')
++          throw noVideoContainerRefusal(outputPath);
++      },
++    },
++    writeManifest: async ({ contents }: { contents: string }) => {
++      marker = contents;
++    },
++    remove: async (remotePath: string) => {
++      removed.push(remotePath);
++      return true;
++    },
++  });
++  const transport = await host.screenRecording.android.resolve(androidRecordingDevice);
++  const manifest = journal();
++  const input = { ...recordingInput(), clientOutputPath: '/client/capture.mp4' };
++  const recording = snapshot(input, 1);
++  const evidence = { ...evidenceFor(paths), clientOutputPath: input.clientOutputPath };
++  vi.useFakeTimers();
++  onTestFinished(() => {
++    vi.useRealTimers();
++  });
++  const stop = async () => {
++    const result = finalizeAndroidRecording({
++      host,
++      transport,
++      evidence,
++      manifestPath: '/sdcard/agent-device-recording-active.json',
++      recording,
++      startedAtMs: 1,
++      progress: manifest.progress(),
++    }).catch((error: unknown) => normalizeError(error));
++    await vi.runAllTimersAsync();
++    return await result;
++  };
++  return {
++    files,
++    paths,
++    removed,
++    pulls,
++    complete,
++    stop,
++    marker: () => decodeNativeManifest(marker),
++    host,
++    recording,
++    manifest,
++  };
++}
++
++test.each(['empty', 'absent', 'no index'] as const)(
++  'exports chunk 2 when chunk 1 is %s',
++  async (loss) => {
++    const subject = await recordingWithChunks([loss, 'playable']);
++    const { paths, files, removed, complete } = subject;
++    const result = await subject.stop();
++    expect(result).toMatchObject({
++      status: 'completed',
++      result: {
++        outPath: '/tmp/capture.mp4',
++        clientOutPath: '/client/capture.mp4',
++        warning: expect.stringContaining(paths[0]!),
++      },
++    });
++    expect(subject.pulls).toEqual(
++      loss === 'no index' ? [paths[0], paths[0], paths[0], paths[1]] : [paths[1]],
++    );
++    expect(complete).toHaveBeenCalledWith(expect.objectContaining({ showTouches: false }));
++    expect([...files.files.keys()]).toEqual(['/tmp/capture.mp4']);
++    expect(removed).toEqual(paths);
++    expect(subject.marker()?.completion?.outPath).toBe('/tmp/capture.m
+```
+
+**File**: `packages/platform-android/src/recording/finalize.ts` (modified, +43/-13)
+```diff
+@@ -109,6 +109,9 @@ async function stopAndExportAndroidRecording(
+ ): Promise<FinishOutcome<ScreenRecordingCompletion>> {
+   const { host, transport, evidence, recording, startedAtMs, progress } = params;
+   let reachedLimit = params.reachedLimit === true;
++  let empty: ReadonlySet<number> | undefined;
++  let chunkCount = journaledChunkCount(progress?.learned) ?? evidence.chunks.length;
++  let lossWarning = journaledLossWarning(progress?.learned);
+   const outcome = await stopAndExportScreenRecording({
+     snapshot: recording,
+     progress,
+@@ -121,7 +124,7 @@ async function stopAndExportAndroidRecording(
+         const activeRecorderAlreadyGone = await stopOwnedChunks(transport, evidence.chunks);
+         reachedLimit =
+           (activeRecorderAlreadyGone && params.activeRecorderRetired !== true) || reachedLimit;
+-        await waitForStableArtifacts(transport, evidence.chunks);
++        empty = await waitForStableArtifacts(transport, evidence.chunks);
+         return {
+           observation: { recorder: 'confirmed' },
+           ...(reachedLimit ? { warning: PLATFORM_LIMIT_WARNING } : {}),
+@@ -130,30 +133,46 @@ async function stopAndExportAndroidRecording(
+       // Each chunk is pulled until its host copy plays, which is the playability check for the pulled
+       // set; the finalizer checks the export once more because that is the file the caller is served.
+       collect: async (collectedPath) => {
+-        await pullChunks(transport, evidence.chunks, collectedPath, (hostPath) =>
+-          host.screenRecording.finalize.sniff({ outputPath: hostPath }),
++        // A retry may resume after the stop but before a successful collection.
++        const partial = await pullChunks(
++          transport,
++          evidence.chunks,
++          collectedPath,
++          (hostPath) => host.screenRecording.finalize.sniff({ outputPath: hostPath }),
++          empty ?? (await waitForStableArtifacts(transport, evidence.chunks)),
+         );
+-        // The set's size is a host fact a stop with no marker left needs to finish it.
+-        progress?.record({ [COLLECTED_CHUNKS_KEY]: evidence.chunks.length });
++        if (partial?.rejectedCopy) await host.screenRecording.outputs.remove(partial.rejectedCopy);
++        chunkCount = partial?.count ?? evidence.chunks.length;
++        lossWarning = partial?.warning;
++        progress?.record({
++          [COLLECTED_CHUNKS_KEY]: chunkCount,
++          [LOSS_WARNING_KEY]: lossWarning ?? null,
++        });
+       },
+       finalize: ({ collectedPath, exportPath, stoppedAtMs }) =>
+         exportCollectedChunks({
+           host,
+-          chunkCount: evidence.chunks.length,
++          chunkCount,
++          lossWarning,
+           recording,
+           startedAtMs,
+           stoppedAtMs,
+           collectedPath,
+           exportPath,
+         }),
+-      discard: (collectedPath) =>
+-        discardCollectedChunks(host, collectedPath, evidence.chunks.length),
++      discard: (collectedPath) => discardCollectedChunks(host, collectedPath, chunkCount),
+     },
+   });
+   return await recordCompletionAndDisposeChunks(params, outcome);
+ }
+ 
+ const COLLECTED_CHUNKS_KEY = 'androidCollectedChunks';
++const LOSS_WARNING_KEY = 'androidChunkLossWarning';
++
++function journaledLossWarning(learned: JsonObject | undefined): string | undefined {
++  const warning = learned?.[LOSS_WARNING_KEY];
++  return typeof warning === 'string' ? warning : undefined;
++}
+ 
+ /**
+  * How many chunks the journaled stop collected or exported, when its record holds that fact: the
+@@ -195,6 +214,7 @@ export async function finishFromJournal(
+         exportCollectedChunks({
+           host,
+           chunkCount,
++          lossWarning: journaledLossWarning(params.progress?.learned),
+           recording,
+           startedAtMs: params.startedAtMs,
+           stoppedAtMs,
+@@ -213,6 +233,7 @@ async function exportCollectedChunks(
+   params: Readonly<{
+     host: PlatformRuntimeHost;
+     chunkCount: number;
++    lossWarning: string | undefined;
+     recording: ScreenRecordingLiveSnapshot;
+     startedAtMs: number;
+     stoppedAtMs: number;
+@@ -227,7 +248,8 @@ async function exportCollectedChunks(
+     exportClientPath: recording.clientOutPath,
+     count: chunkCount,
+   });
+-  const chunked = files.length > 1;
++  // Even a single surviving clip can start late in the gesture timeline.
++  const chunked = files.length > 1 || params.lossWarning !== undefined;
+   let finalization: Awaited<
+     ReturnType<PlatformRuntimeHost['screenRecording']['finalize']['complete']>
+   >;
+@@ -255,7 +277,14 @@ async function exportCollectedChunks(
+     startedAtMs: params.startedAtMs,
+     stoppedAtMs: params.stoppedAtMs,
+   });
+-  return finalizationFromExport({ finalization, captured, recording, chunked, files });
++  return finalizationFromExport({
++    finalization,
++    captured,
++    recording,
++    chunked,
++    files,
++    lossWarning: params.lossWarning,
++  });
+ }
+ 
+ async function copyCollectedChunksToExport(
+@@ -290,14 +31
+```
+
+---
+
+### Incident Patch 3: `e76f6fc4` (2026-12-29)
+**Commit Message**: fix(apple-runner): surface UI Automation hint on physical automation-mode timeout and testmanagerd stall (#6063)
+
+* fix(apple-runner): detect physical testmanagerd control-session stalls on connect timeout
+
+* refactor(apple-runner): extract resolveRunnerConnectCause and sync error-reasons doc
+
+* fix(apple-runner): lazily detect stalled iOS testmanagerd only on connect timeout
+
+* refactor(apple-runner): keep connect-error complexity within fallow budget and cover hint table
+
+* docs(apple-runner): document testmanagerd_control_session_stalled in installation and CLI help
+
+* fix(apple-runner): unify UI Automation timeout and testmanagerd stall under one advice-only reason
+
+* refactor(apple-runner): name the rule for returning the last connect error
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-* fix(daemon): keep the printed close on its device under a session lock
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* fix(daemon): print the platform with the device and release only the exact claim
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* fix(daemon): keep the printed close from moving to another session on every platform
+* refactor(apple-runner): keep the last-error rule inside the connect error builder
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ---------
 
+Co-authored-by: baekjosh <[REDACTED_EMAIL]>
 Co-authored-by: Michał Pierzchała <[REDACTED_EMAIL]>
 Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-**File**: `packages/contracts/src/device-inventory.ts` (modified, +2/-1)
+**File**: `packages/apple-runner/src/__tests__/runner-device-readiness.test.ts` (modified, +2/-4)
 ```diff
-@@ -154,7 +154,8 @@ function deviceInventoryGroupForDevice(device: DeviceInfo): DeviceInventoryGroup
-  * device. Replay reads them to tell an infrastructure conflict from a script failure.
-  */
- export const DEVICE_CLAIM_CONFLICT_REASONS = {
--  // A live session in another workspace or daemon owns the device.
-+  // A live session in another workspace or daemon owns the device, or a failed operation left a
-+  // claim that its running daemon can still release.
-   liveOwner: { reason: 'DEVICE_CLAIM_LIVE_OWNER' },
-   // The owner is reclaimable (its process exited, or a newer daemon replaced it, even if the replaced daemon still runs), and its resources still need settling before the claim is released.
-   recoveryPending: { reason: 'DEVICE_CLAIM_RECOVERY_PENDING' },
-```
-
-**File**: `packages/daemon-contracts/src/daemon-registration.ts` (modified, +7/-0)
-```diff
-@@ -317,3 +317,10 @@ export function isSupersededDaemonOwner(owner: OwnerIdentity & { stateDir: strin
-   const registered = readRegisteredDaemonIdentity(resolveDaemonPaths(owner.stateDir).infoPath);
-   return registered !== null && ownerIdentityDiffers(registered, owner);
- }
-+
-+/** Whether a client that addresses `owner`'s state dir reaches that daemon. */
-+export function isDaemonOwnerReachable(owner: OwnerIdentity & { stateDir: string }): boolean {
-+  if (owner.pid === process.pid) return true;
-+  const registered = readRegisteredDaemonIdentity(resolveDaemonPaths(owner.stateDir).infoPath);
-+  return registered !== null && !ownerIdentityDiffers(registered, owner);
-+}
-```
-
-**File**: `packages/daemon-contracts/src/device-claim-inspection.ts` (modified, +53/-6)
-```diff
-@@ -3,6 +3,7 @@ import path from 'node:path';
- import type { EnvMap } from '@agent-device/kernel/source-value';
+@@ -8,10 +8,8 @@ import type {
+   IosPhysicalDeviceRunnerControl,
+ } from '../runner-physical-device.ts';
+ import { preflightIosRunnerDeviceReadiness } from '../runner-device-readiness.ts';
+-import {
+-  RUNNER_DEVICE_READINESS_FAILURE_REASONS,
+-  enrichRunnerStartupFailureWithDeviceStates,
+-} from '../runner-error-classification.ts';
++import { RUNNER_DEVICE_READINESS_FAILURE_REASONS } from '../runner-error-classification.ts';
++import { enrichRunnerStartupFailureWithDeviceStates } from '../runner-device-state-enrichment.ts';
+ import { IOS_DEVICE, IOS_SIMULATOR, MACOS_DEVICE } from './device-fixtures.ts';
  import {
-   canonicalDeviceId,
-+  deviceIdentityFlag,
-   devicesOverlap,
-   hostDeviceIdOf,
-   matchesPlatformSelector,
-@@ -16,15 +17,57 @@ import {
-   readHostProcessIdentityObservationsAsync,
- } from '@agent-device/host-kit/process';
- 
--import { isSupersededDaemonOwner } from './daemon-registration.ts';
-+import { isDaemonOwnerReachable, isSupersededDaemonOwner } from './daemon-registration.ts';
- import { resolveDeviceClaimRoot } from '@agent-device/host-kit/path-resolution';
- import { claimFileNameMatchesDeviceSelector } from './device-claim-paths.ts';
--import { decodeStoredDeviceClaimResult, type DeviceClaim } from './device-claim-record.ts';
-+import {
-+  decodeStoredDeviceClaimResult,
-+  isAbandonedDeviceClaim,
-+  type DeviceClaim,
-+} from './device-claim-record.ts';
- 
- export const INCONSISTENT_DEVICE_CLAIM_RECOVERY_NOTE =
-   'No supported automatic repair; inspect or move this file only after all users stopped.';
- 
--export type DeviceClaimClassification = OwnerLiveness | 'inconsistent' | 'owner-daemon-superseded';
-+/**
-+ * The `close` that releases an abandoned claim, addressed to its recorded session and device in the
-+ * owning daemon. It also ends a session of that name on that device, and is refused while the name
-+ * belongs to a session elsewhere. Undefined where no client can reach that daemon, or where it would
-+ * refuse the caller.
-+ */
-+export function abandonedDeviceClaimReleaseCommand(
-+  claim: DeviceClaim,
-+  quoteWord: (value: string) => string,
-+): string | undefined {
-+  const owner = {
-+    pid: claim.ownerPid,
-+    startTime: claim.ownerStartTime,
-+    stateDir: claim.stateDir,
-+  };
-+  if (!claim.unleasedLocal || !isDaemonOwnerReachable(owner)) return undefined;
-+  const { family, id } = claim.device;
-+  const identityFlag = deviceIdentityFlag(family);
-+  return [
-+    'agent-device close',
-+    // The explicit platform overrides an environment default that would refuse the device flag.
-+    `--platform ${family}`,
-+    ...(identityFlag ? [`--${identityFlag} ${quoteWord(id)}`] : []),
-+    // A strip lock from the environment would move the close to a live session on another platform.
-+    '--session-lock reject',
-+    `--session ${quoteWord(claim.session)}`,
-+    `--state-dir ${quoteWord(claim.stateDir)}`,
-+  ].join(' ');
-+}
-+
-+/**
-+ * Whose the device is. `live` holds it for a session or a running request; `abandoned` holds it for
-+ * neither, in a daemon that can still release it.
-+ */
-+export type DeviceClaimClassification =
-+  | OwnerLiveness
-+  | 'abandoned'
-+  | 'inconsistent'
-+  | 'owner-daemon-superseded';
- 
- /** One inspected claim file. */
- export type InspectedDeviceClaim = {
-@@ -272,9 +315,10 @@ function classifyInspectedClaim(
-   // release it. #2031: a replaced daemon keeps running and keeps its claim, but
-   // clients reach the successor published for its state dir instead, so the
-   // claim names a session no `session list` reports and no `close` can reach.
--  const superseded =
--    liveness === 'live' && isSupersededDaemonOwner({ ...owner, stateDir: claim.stateDir });
--  return { ...entry, classification: superseded ? 'owner-daemon-superseded' : liveness };
-+  if (liveness !== 'live') return { ...entry, classification: liveness };
-+  if (isSupersededDaemonOwner({ ...owner, stateDir: claim.stateDir }))
-+    return { ...entry, classification: 'owner-daemon-superseded' };
-+  return { ...entry, classification: isAbandonedDeviceClaim(claim) ? 'abandoned' : 'live' };
- }
- 
- /** Claims hidden by the default status view and exposed through `device status --stale`. */
-@@ -288,6 +332,7 @@ export function deviceClaimRequiresStaleInspection(
-     case 'owner-daemon-superseded':
-       return true;
-     case 'live':
-+    case 'abandoned':
-     case 'unknown':
-     case 'inconsistent':
-       return false;
-@@ -312,6 +357,7 @@ const DEVICE_CLAIM_REFUSAL_REASONS: Readonly<
-   Record<DeviceClaimClassification, DeviceClaimRefusalReason>
- > = Object.freeze({
-   live: 'live-owner',
-+  abandoned: 'live-owner',
-   'owner-process-reused': 'owner-pid-reused',
-   'owner-state-dir-gone': 'owner-process-still-running',
-   unknown: 'owner-liveness-unknown',
-@@ -349,6 +395,7 @@ export function deviceClaimOwnerCannotRelease(classification: DeviceClaimClassif
-     case 'owner-daemon-superseded':
-       return true;
-     case 'live':
-+    case 'abandoned':
-     case 'owner-process-reused':
-     case 'owner-state-dir-gone':
-     case 'unknown':
+   deviceReadinessFixtures,
 ```
 
-**File**: `packages/daemon-contracts/src/device-claim-record.ts` (modified, +5/-0)
+**File**: `packages/apple-runner/src/__tests__/runner-startup-failure-fixtures.ts` (modified, +32/-0)
 ```diff
-@@ -68,6 +68,11 @@ export type DeviceClaimSessionOwnership = {
-   ownerStartTime: string | null;
- };
+@@ -450,6 +450,38 @@ export const RUNNER_STARTUP_FAILURE_FIXTURES: readonly RunnerStartupFailureFixtu
+     ].join('\n'),
+     note: 'Sanitized runner.log excerpt from a physical iPhone run where NWListener failed to bind the desired port with EADDRINUSE and xcodebuild exited early.',
+   },
++  {
++    id: 'automation-mode-enable-timeout',
++    reason: 'runner_automation_mode_stalled',
++    site: 'launch-test-without-building',
++    xcodeVersion: 'Xcode 27.3 (iOS 18.7.11 physical device)',
++    provenance: 'reported-log-excerpt',
++    output: [
++      '2026-12-27 23:36:09.665885-0800 AgentDeviceRunnerUITests-Runner[603:16866] [Default] Running tests...',
++      '2026-12-27 23:37:09.821247-0800 AgentDeviceRunnerUITests-Runner[603:16866] [Default] Failed to initialize for UI testing: Error Domain=com.apple.dt.XCTest.XCTFuture Code=1000 "Timed out while enabling automation mode." UserInfo={NSLocalizedDescription=Timed out while enabling automation mode.}',
++      'Testing failed:',
++      '\tAgentDeviceRunnerUITests-Runner (603) encountered an error (The test runner failed to initialize for UI testing. (Underlying Error: Timed out while enabling automation mode.))',
++      '** TEST EXECUTE FAILED **',
++      '',
++    ].join('\n'),
++    note: 'Sanitized runner.log excerpt from a physical iPhone launch where XCTest waited 60 s for UI Automation approval and exited before the 75 s connect deadline.',
++  },
++  {
++    id: 'testmanagerd-control-session-stalled',
++    reason: 'runner_automation_mode_stalled',
++    site: 'launch-test-without-building',
++    xcodeVersion: 'Xcode 27.3 (iOS 18.7.11 physical device)',
++    provenance: 'reported-log-excerpt',
++    output: [
++      '14:23:52.878 xcodebuild[2300:7245528] Successfully connected to service com.apple.dt.testmanagerd.remote on Core Device device TestPhone (Connected, iOS 18.7.11 22H384, 00000000-0000-0000-0000-000000000000)',
++      '14:23:52.879 xcodebuild[2300:7245528] Successfully connected to testmanagerd',
++      '14:23:52.879 xcodebuild[2300:7245528] Initiating control session with IDE capabilities: <XCTCapabilities: 0x798a978780>: {',
++      '    "report crashes capability" = 3;',
++      '}',
++      '',
++    ].join('\n'),
++    note: 'Sanitized testmanagerd.log excerpt from a timed-out physical iPhone launch where testmanagerd accepted the connection and never replied to control-session initiation before the connect deadline.',
++  },
+ ];
  
-+/** An abandoned claim holds the device for nobody, so it grants no authority and fences no daemon. */
-+export function isAbandonedDeviceClaim(claim: DeviceClaim): boolean {
-+  return claim.abandonedAtMs !== undefined;
-+}
-+
- /** The ownership token carried by a persisted claim record. */
- export function ownershipFromClaim(claim: DeviceClaim): DeviceClaimSessionOwnership {
-   return {
+ export function buildForTestingFixtures(): RunnerStartupFailureFixture[] {
 ```
 
-**File**: `packages/daemon-contracts/src/device-claim-settlement.ts` (modified, +1/-5)
+**File**: `packages/apple-runner/src/__tests__/runner-testmanagerd-stall.test.ts` (added, +320/-0)
 ```diff
-@@ -21,6 +21,7 @@ import {
- } from './device-claim-reboot.ts';
- import { resolveDeviceClaimPath } from './device-claim-paths.ts';
- import {
-+  isAbandonedDeviceClaim,
-   ownershipFromClaim,
-   type DeviceClaim,
-   type DeviceClaimOwnerKind,
-@@ -219,11 +220,6 @@ export function isClaimOwnedByThisDaemon(
-   );
- }
- 
--/** An abandoned claim holds the device for nobody, so it grants no authority and fences no daemon. */
--export function isAbandonedDeviceClaim(claim: DeviceClaim): boolean {
--  return claim.abandonedAtMs !== undefined;
--}
--
- export function isAbandonedClaimOfThisDaemon(
-   claim: DeviceClaim,
-   stateDir: string,
-```
-
-**File**: `packages/daemon-contracts/src/device-claims.ts` (modified, +21/-1)
-```diff
-@@ -34,13 +34,13 @@ import { resolveDeviceClaimRoot } from '@agent-device/host-kit/path-resolution';
- import { canonicalLocalDeviceKey, resolveDeviceClaimPath } from './device-claim-paths.ts';
- import {
-   DEVICE_CLAIM_SCHEMA_VERSION,
-+  isAbandonedDeviceClaim,
-   ownershipFromClaim,
-   transientDeviceClaimSession,
-   type DeviceClaim,
-   type DeviceClaimSessionOwnership,
- } from './device-claim-record.ts';
- import {
--  isAbandonedDeviceClaim,
-   isAbandonedClaimOfThisDaemon,
-   isClaimOwnedByThisDaemon,
-   inspectExistingClaimSettlement,
-@@ -59,6 +59,7 @@ export {
- export { withDeviceClaimLockHeld } from './device-claim-store.ts';
- export {
-   INCONSISTENT_DEVICE_CLAIM_RECOVERY_NOTE,
-+  abandonedDeviceClaimReleaseCommand,
-   deviceClaimOwnerCannotRelease,
-   deviceClaimRefusalReason,
-   deviceClaimRequiresStaleInspection,
-@@ -71,6 +72,7 @@ export type {
-   DeviceClaimSelectors,
-   InspectedDeviceClaim,
- } from './device-claim-inspection.ts';
-+export { ownershipFromClaim } from './device-claim-record.ts';
- export type { DeviceClaim } from './device-claim-record.ts';
- export type { TakenOverDeviceClaim } from './device-claim-reboot.ts';
- export type { DeviceClaimReconciler } from './device-claim-settlement.ts';
-@@ -655,6 +657,8 @@ export type DeviceClaimStaleReleaseOutcome = {
-   session?: string;
-   workspace?: string;
-   stateDir?: string;
-+  /** The refused claim, for a caller that names its recovery. */
-+  claim?: DeviceClaim;
- };
- 
- /**
-@@ -693,6 +697,7 @@ async function releaseInspectedStaleClaim(
-           session: claim.session,
-           workspace: claim.workspace,
-           stateDir: claim.stateDir,
-+          claim,
-         }
-       : {}),
-   };
-@@ -804,6 +809,21 @@ export async function abandonDeviceClaim(
-   );
- }
- 
-+/** The claims this daemon abandoned under one session address, which its `close` may clear. */
-+export function findAbandonedDeviceClaims(params: {
-+  session: string;
-+  stateDir: string;
-+  selectors: DeviceClaimSelectors;
-+  env: EnvMap;
-+}): DeviceClaim[] {
-+  const owner = readCurrentOwnerIdentity();
-+  return readDeviceClaimEntries(params.selectors, params.env).flatMap(({ claim }) =>
-+    claim?.session === params.session && isAbandonedClaimOfThisDaemon(claim, params.stateDir, owner)
-+      ? [claim]
-+      : [],
-+  );
-+}
-+
- /**
-  * What a renewal found when the claim was no longer the one this session holds: the record that
-  * took the device, or nothing at all when the claim is gone.
-```
-
-**File**: `packages/daemon/src/core/session-selector.ts` (modified, +2/-1)
-```diff
-@@ -2,6 +2,7 @@ import type { CommandFlags } from '@agent-device/contracts/command';
- import { AppError } from '@agent-device/kernel/errors';
- import type { SessionRef, SessionState } from './session-state.ts';
- import {
-+  isApplePlatform,
-   isIosFamily,
-   isSerialAddressablePlatform,
-   matchesDeviceNameSelector,
-@@ -63,7 +64,7 @@ export function listSessionSelectorConflicts(
-     mismatches.push({ key: 'target', value: flags.target });
-   }
- 
--  if (flags.udid && (!isIosFamily(device) || flags.udid !== device.id)) {
-+  if (flags.udid && (!isApplePlatform(device.platform) || flags.udid !== device.id)) {
-     mismatches.push({ key: 'udid', value: flags.udid });
-   }
- 
-```
-
-**File**: `packages/daemon/src/resources/device/__tests__/device-claim-conflict.test.ts` (modified, +51/-0)
-```diff
-@@ -1,13 +1,16 @@
- import assert from 'node:assert/strict';
- import crypto from 'node:crypto';
+@@ -0,0 +1,320 @@
++import assert from 'node:assert/strict';
++import fs from 'node:fs';
 +import path from 'node:path';
- import { test } from 'vitest';
-+import { mkdtempForTestSync, publishDaemonRegistration } from '@agent-device/test-kit';
- import { hostAppDevice, type DeviceInfo } from '@agent-device/kernel/device';
- import {
-   buildDeviceClaimConflictError,
-   buildDeviceClaimInspectionCommand,
- } from '../device-claim-conflict.ts';
- import {
-   INCONSISTENT_DEVICE_CLAIM_RECOVERY_NOTE,
-+  type DeviceClaim,
-   type InspectedDeviceClaim,
- } from '@agent-device/daemon-contracts/device-claims';
- 
-@@ -191,3 +194,51 @@ test('unreadable unknown claim conflict surfaces path and read error without man
-   assert.ok(String(response.error.hint).includes(filePath));
-   assert.ok(String(response.error.hint).includes(readError));
- });
++import { afterEach, beforeEach, test, vi } from 'vitest';
++import { AppError } from '@agent-device/kernel/errors';
++import { IOS_DEVICE, IOS_SIMULATOR, MACOS_DEVICE } from './device-fixtures.ts';
++import { buildFixtureById } from './runner-startup-failure-fixtures.ts';
++import { mkdtempForTestSync } from './tmp-dir.ts';
++import { readPhysicalTestmanagerdLog } from '../runner-testmanagerd-stall.ts';
++import { runnerLaunchLogClassificationDetails } from '../runner-device-set.ts';
++import {
++  classifyRunnerStartupFailure,
++  RUNNER_STARTUP_FAILURE_REASONS,
++  shouldRebuildCachedRunnerArtifact,
++  shouldRestartRunnerBeforeCommandSend,
++  shouldRetryRunnerConnectError,
++} from '../runner-error-classification.ts';
++import type { LocalRunnerLaunchResources } from '../runner-disposal.ts';
++import {
++  buildLocalRunnerEarlyExitError,
++  waitForRunner,
++  type RunnerConnectionSession,
++} from '../runner-startup-transport.ts';
 +
-+function abandonedConflict(overrides: Partial<DeviceClaim> = {}): InspectedDeviceClaim {
-+  const entry = conflict('abandoned');
-+  const stateDir = path.join(mkdtempForTestSync('agent-device-claim-conflict-'), 'state dir');
-+  publishDaemonRegistration(stateDir, { pid: 4242, startTime: 'start' });
-+  return { ...entry, claim: { ...entry.claim!, stateDir, unleasedLocal: true, ...overrides } };
++const EXPECTED_HINT =
++  'Check the phone for a UI Automation prompt and retry. Reboot the phone if it happens again.';
++
++const AUTOMATION_MODE_TIMEOUT_LOG = buildFixtureById('automation-mode-enable-timeout').output;
++const STALLED_TESTMANAGERD_LOG = buildFixtureById('testmanagerd-control-session-stalled').output;
++const HEALTHY_TESTMANAGERD_LOG = [
++  STALLED_TESTMANAGERD_LOG,
++  '14:15:07.109 xcodebuild[97990:7229166] Got reply to control session initiation request (result:error): <XCTCapabilities: 0x752cdd40a0>: {',
++  '    "authorize test session capability" = 1;',
++  '}: (null)',
++].join('\n');
++
++function writeXcresultTestmanagerdLog(params: {
++  derivedPath: string;
++  bundleName: string;
++  deviceDirName: string;
++  content: string;
++  mtimeMs?: number;
++}): string {
++  const bundleDir = path.join(params.derivedPath, 'Logs', 'Test', params.bundleName);
++  const diagDir = path.join(bundleDir, 'Staging', '1_Test', 'Diagnostics', params.deviceDirName);
++  fs.mkdirSync(diagDir, { recursive: true });
++  const logPath = path.join(diagDir, 'testmanagerd.log');
++  fs.writeFileSync(logPath, params.content, 'utf8');
++  if (params.mtimeMs !== undefined) {
++    const mtime = new Date(params.mtimeMs);
++    fs.utimesSync(logPath, mtime, mtime);
++    fs.utimesSync(bundleDir, mtime, mtime);
++  }
++  return logPath;
 +}
 +
-+test.each([
-+  [
-+    'an Android device',
-+    { family: 'android', id: 'emulator-5554' },
-+    '--platform android --serial emulator-5554',
-+  ],
-+  [
-+    'an iOS simulator',
-+    { family: 'apple', appleOs: 'ios', id: 'SIM-1' },
-+    '--platform apple --udid SIM-1',
-+  ],
-+  [
-+    'a Mac',
-+    { family: 'apple', appleOs: 'macos', id: 'host-macos-local' },
-+    '--platform apple --udid host-macos-local',
-+  ],
-+  ['a web session', { family: 'web', id: 'agent-browser:session:checkout' }, '--platform web'],
-+] as const)('an abandoned claim of %s names the close that releases it', (_label, target, flag) => {
-+  const abandoned = abandonedConflict({ device: { name: 'x', kind: 'device', ...target } });
-+  const visible = buildDeviceClaimConflictError(device, abandoned, () => true);
-+  const hidden = buildDeviceClaimConflictError(device, abandoned, () => false);
-+  assert.ok(!visible.ok && !hidden.ok);
-+  const command = `agent-device close ${flag} --session-lock reject --session checkout --state-dir '${abandoned.claim!.stateDir}'`;
-+  assert.deepEqual(visible.error.details?.recovery, { command });
-+  assert.equal(
-+    visible.error.hint,
-+    `Release the claim with: ${command} (this also ends a session of that name on this device)`,
-+  );
-+  assert.doesNotMatch(visible.error.message, /owned by/);
-+  assert.doesNotMatch(JSON.stringify(hidden.error), /state dir|agent-device close/);
++function makePhysicalSession(derivedPath: string, createdAtMs: number): RunnerConnectionSession {
++  const local = { lease: { createdAtMs } } as unknown as LocalRunnerLaunchResources;
++  return {
++    device: IOS_DEVICE,
++    state: 'starting',
++    runnerLogPath: path.join(derivedPath, 'runner.log'),
++    xctestrunArtifact: {
++      xctestrunPath: path.join(derivedPath, 'AgentDeviceRunner.xctestrun'),
++      derived: derivedPath,
++      artifact: 'valid',
++      buildMs: 0,
++      xctestrunPathSource: 'manifest',
++      cache: 'external',
++    },
++    launch: {
++      exited: false,
++      finished: new Promise<void>(() => {}),
++      output: Promise.resolve(),
++      isRunning: () => true,
++      waitForExit: async () => false,
++      terminate: async () => {},
++      cleanup: async () => {},
++      readLogTail: () => 'Command line invocation:\n  xcodebuild test-without-building\n',
++      earlyExitError: async () => new AppError('COMMAND_FAILED', 'early exit'),
++      local,
++    },
++  };
++}
++
++beforeEach(() => {
++  vi.restoreAllMocks();
 +});
 +
-+test.each([
-+  ['a leased caller took', { unleasedLocal: undefined }],
-+  ['an unregistered daemon holds', { stateDir: '/state/unregistered' }],
-+] as const)('an abandoned claim %s names no close', (_label, overrides) => {
-+  const response = buildDeviceClaimConflictError(device, abandonedConflict(overrides), () => true);
-+  assert.ok(!response.ok);
-+  assert.match(String(response.error.hint), /^Inspect the owner with: agent-device device status/);
++afterEach(() => {
++  vi.unstubAllGlobals();
++  vi.restoreAllMocks();
 +});
++
++test('classifyRunnerStartupFailure matches stalled testmanagerd.log and rejects replied logs', () => {
++  const stalled = classifyRunnerStartupFailure(
++    new AppError('COMMAND_FAILED', 'Runner did not accept connection', {
++      stderr: STALLED_TESTMANAGERD_LOG,
++    }),
++  );
++  assert.equal(stalled.matched, true);
++  assert.equal(stalled.reason, RUNNER_STARTUP_FAILURE_REASONS.automationModeStalled.reason);
++  assert.equal(stalled.hint, EXPECTED_HINT);
++  assert.ok(stalled.messageSuffix);
++
++  const healthy = classifyRunnerStartupFailure(
++    new AppError('COMMAND_FAILED', 'Runner did not accept connection', {
++      stderr: HEALTHY_TESTMANAGERD_LOG,
++    }),
++  );
++  assert.equal(healthy.matched, false);
++  assert.equal(healthy.reason, RUNNER_STARTUP_FAILURE_REASONS.buildFailedUnclassified.reason);
++
++  const partial = classifyRunnerStartupFailure(
++    new AppError('COMMAND_FAILED', 'Runner did not accept connection', {
++      stderr: 'Successfully connected to testmanagerd\n',
++    }),
++  );
++  assert.equal(partial.matched, false);
++});
++
++test('classifyRunnerStartupFailure matches automation-mode enable timeout only on physical iPhone/iPad', () => {
++  const physical = classifyRunnerStartupFailure(
++    new AppError('COMMAND_FAILED', 'Runner did not accept connection (xcodebuild exited early)', {
++      stderr: AUTOMATION_MODE_TIMEOUT_LOG,
++      ...runnerLaunchLogClassificationDetails(IOS_DEVICE),
++    }),
++  );
++  assert.equal(physica
+```
+
+**File**: `packages/apple-runner/src/__tests__/runner-xctestrun-startup-failure-reasons.test.ts` (modified, +2/-1)
+```diff
+@@ -9,13 +9,13 @@ import type { DeviceInfo } from '@agent-device/kernel/device';
+ import type { ExecResult } from '@agent-device/host-kit/command';
+ import { createRunnerPhaseBudget, ensureXctestrunArtifact } from '../runner-xctestrun.ts';
+ import {
+-  enrichRunnerStartupFailureWithDeviceStates,
+   RUNNER_DEVICE_READINESS_FAILURE_REASONS,
+   RUNNER_ERROR_RULES,
+   classifyRunnerStartupFailure,
+   RUNNER_STARTUP_FAILURE_REASONS,
+   type RunnerStartupFailureReason,
+ } from '../runner-error-classification.ts';
++import { enrichRunnerStartupFailureWithDeviceStates } from '../runner-device-state-enrichment.ts';
+ import { assertDevToolsSecurityForIosRunner } from '../runner-dev-tools-security.ts';
+ import { STUBBED_APPLE_TOOLCHAIN } from './apple-toolchain-fixtures.ts';
+ import { IOS_DEVICE } from './device-fixtures.ts';
+@@ -72,6 +72,7 @@ const HINT_FOR_REASON: Record<RunnerStartupFailureReason, string> = {
+   device_developer_mode_disabled: IOS_DEVICE_DEVELOPER_MODE_OFF_HINT,
+   device_developer_disk_image_unavailable: IOS_DEVICE_DEVELOPER_DISK_IMAGE_HINT,
+   runner_listener_port_in_use: 'already in use',
++  runner_automation_mode_stalled: 'UI Automation prompt',
+   build_failed_unclassified: 'clean:xcuitest',
+ };
+ 
+```
+
+**File**: `packages/apple-runner/src/runner-device-set.ts` (modified, +12/-3)
+```diff
+@@ -1,4 +1,4 @@
+-import type { DeviceInfo } from '@agent-device/kernel/device';
++import { isHandheldAppleDevice, type DeviceInfo } from '@agent-device/kernel/device';
+ import { simulatorAddressFor } from './host.ts';
+ import { readRunnerXcodeVersion } from './runner-toolchain-identity.ts';
+ 
+@@ -52,6 +52,15 @@ export function runnerSimulatorSetFailureDetails(
+  */
+ export function runnerLaunchLogClassificationDetails(
+   device: DeviceInfo,
+-): RunnerSimulatorSetFailureDetails & { simulatorUdid: string } {
+-  return { ...runnerSimulatorSetFailureDetails(device), simulatorUdid: device.id };
++): RunnerSimulatorSetFailureDetails & {
++  simulatorUdid: string;
++  isPhysicalHandheldAppleDevice?: true;
++} {
++  return {
++    ...runnerSimulatorSetFailureDetails(device),
++    simulatorUdid: device.id,
++    ...(device.kind === 'device' && isHandheldAppleDevice(device)
++      ? { isPhysicalHandheldAppleDevice: true }
++      : {}),
++  };
+ }
+```
+
+**File**: `packages/apple-runner/src/runner-device-state-enrichment.ts` (added, +92/-0)
+```diff
+@@ -0,0 +1,92 @@
++import { AppError, type AppErrorDetails } from '@agent-device/kernel/errors';
++import { isCommandTimeoutError } from './host.ts';
++import {
++  classifyRunnerStartupFailure,
++  RUNNER_STARTUP_FAILURE_REASONS,
++  type IosRunnerDeviceStates,
++  type RunnerStartupFailureReason,
++} from './runner-error-classification.ts';
++
++/**
++ * The device's turn on a startup failure (#2683, #2690 review), applied by the session's startup
++ * catch so it reaches every path that stops a runner before it serves a command: a cold build, a warm
++ * derived cache that fails at install, or an external xctestrun that never launches. The phone's own
++ * state rides along as `details.developerDiskImage` on all of them, because it is a fact whoever is
++ * reading this failure wants.
++ *
++ * It becomes the *reason* only when the failure carries no reason of its own and no rule row matched.
++ * `devicectl` reports the image only while the tunnel is up and the phone is booted, so an
++ * unavailable reading that reached here is a fact about the device rather than a snapshot of a sleeping
++ * phone — but a failure that already named a cause, or that a row looked at and declined to name one
++ * for, outranks a state that may have been cleared before the failure was written down. And a command
++ * the host killed at its own deadline says nothing about the device either: the build that never
++ * finished cannot have been refused for want of developer support, so a timeout outranks a state too.
++ * An error that is not an `AppError` comes back untouched: a cancellation and a foreign failure keep
++ * their identity.
++ */
++export function enrichRunnerStartupFailureWithDeviceStates(
++  error: unknown,
++  states: IosRunnerDeviceStates | undefined,
++): unknown {
++  if (!states || !(error instanceof AppError)) return error;
++  const details: AppErrorDetails = {
++    ...error.details,
++    developerDiskImage: states.developerDiskImage,
++  };
++  if (states.passcodeRequired !== undefined) details.passcodeRequired = states.passcodeRequired;
++  const unclaimed = claimedStartupFailureReason(error) === undefined;
++  if (
++    unclaimed &&
++    states.developerDiskImage === 'unavailable' &&
++    !startupFailureRuleMatched(error) &&
++    !startupFailureHostDeadlineHit(error)
++  ) {
++    details.reason = RUNNER_STARTUP_FAILURE_REASONS.deviceDeveloperDiskImageUnavailable.reason;
++    details.hint = states.developerDiskImageHint;
++  } else if (
++    states.passcodeRequired === true &&
++    (unclaimed || typeof error.details?.runnerConnectFailureReason === 'string')
++  ) {
++    details.hint = 'Unlock the device and retry.';
++  }
++  return new AppError(error.code, error.message, details, error.cause);
++}
++
++/**
++ * The reason a startup failure already carries, discounting the placeholder the classifier publishes
++ * when nothing proved a cause. Without this discount the build catch's own
++ * `build_failed_unclassified` would read as a claimed cause and silence the device everywhere.
++ */
++function claimedStartupFailureReason(error: AppError): RunnerStartupFailureReason | undefined {
++  const reason = error.details?.reason;
++  const unclassified = RUNNER_STARTUP_FAILURE_REASONS.buildFailedUnclassified.reason;
++  return typeof reason === 'string' && reason !== unclassified
++    ? (reason as RunnerStartupFailureReason)
++    : undefined;
++}
++
++/**
++ * Whether the host's own execution deadline ended the command behind this failure. A build the host
++ * killed at `buildTimeoutMs` reaches the startup catch as `build_failed_unclassified` with nothing
++ * matched, and an unavailable image sitting on the device would then be named as the cause of a build
++ * that was simply too slow (#2690 review). A catch that published a classification carries the answer
++ * in `details.startupHostDeadlineHit` for the same reason it carries `startupRuleMatched`: its wrapper
++ * buries the tool error a level too deep to inspect. A failure that never passed through such a catch
++ * is read here, where the exec's own `timeoutMs` detail is still in reach.
++ */
++function startupFailureHostDeadlineHit(error: AppError): boolean {
++  const published = error.details?.startupHostDeadlineHit;
++  return typeof published === 'boolean' ? published : isCommandTimeoutError(error);
++}
++
++/**
++ * Whether a rule row already reached this failure. A catch that published a classification carries its
++ * own answer in `details.startupRuleMatched`, because its wrapper keeps the tool's text one level too
++ * deep for the rows to read again — re-classifying the wrapper would report "nothing matched" for a
++ * failure whose cause a row had just declined to name (#2690 review). A failure that never passed
++ * through such a catch is classified here, which is the same answer its own publisher would have given.
++ */
++function startupFailureRuleMatched(error: AppError): boolean {
++  const published = error.details?.startupRuleMatched;
++  return typeof published === 'boolean' ? published : classifyRun
+```
+
+**File**: `packages/apple-runner/src/runner-error-classification.ts` (modified, +48/-97)
+```diff
+@@ -6,7 +6,6 @@ import {
+   type DispatchDisclosure,
+   type ReasonTable,
+ } from '@agent-device/kernel/errors';
+-import { isCommandTimeoutError } from './host.ts';
+ import type {
+   IosDeveloperDiskImageState,
+   IosDeveloperModeState,
+@@ -63,6 +62,8 @@ type RunnerErrorMatch = {
+   foreignMessageIncludesAll?: readonly string[];
+   /** Every entry must appear in lowercased runnerToolText (message plus tool stdout/stderr). */
+   toolTextIncludesAll?: readonly string[];
++  /** No entry may appear in lowercased runnerToolText. */
++  toolTextExcludesAny?: readonly string[];
+   /** Every entry must appear in the SAME line of lowercased runnerToolText (#2688 review). */
+   toolTextLineIncludesAll?: readonly string[];
+   /** Required details evidence beyond code/message. */
+@@ -185,6 +186,8 @@ export const RUNNER_STARTUP_FAILURE_REASONS = {
+   deviceDeveloperDiskImageUnavailable: { reason: 'device_developer_disk_image_unavailable' },
+   // The runner's listener failed to bind its assigned port because that port was already in use.
+   listenerPortInUse: { reason: 'runner_listener_port_in_use' },
++  // Physical iPhone or iPad stalled while enabling UI Automation or initiating the testmanagerd control session.
++  automationModeStalled: { reason: 'runner_automation_mode_stalled' },
+   /** An unclassified build is not evidence of a signing problem, so the hint names none. */
+   // The runner did not start and no rule proves a cause; the hint gives the cache-recovery steps.
+   buildFailedUnclassified: { reason: 'build_failed_unclassified' },
+@@ -241,13 +244,21 @@ type RunnerErrorRule = {
+ };
+ 
+ /**
+- * The advice the provisioning-profile rows share (#2688). Named once so the three rows that require a
+- * different complaint cannot drift into three different fixes for one lever.
++ * Advice shared across multiple rule rows so rows pointing at the same user action cannot drift
++ * (#2688): the three provisioning-profile complaints, and the two physical UI Automation stall
++ * checks (launch-log automation-mode timeout and `testmanagerd.log` control-session stall).
+  */
+-const PROFILE_UNUSABLE: RunnerErrorRule['buildFailure'] = {
+-  reason: RUNNER_STARTUP_FAILURE_REASONS.signingProvisioningProfileMissing.reason,
+-  hint: 'Install/select a valid iOS provisioning profile, or set AGENT_DEVICE_IOS_PROVISIONING_PROFILE.',
+-};
++const SHARED_STARTUP_FAILURES = {
++  profileUnusable: {
++    reason: RUNNER_STARTUP_FAILURE_REASONS.signingProvisioningProfileMissing.reason,
++    hint: 'Install/select a valid iOS provisioning profile, or set AGENT_DEVICE_IOS_PROVISIONING_PROFILE.',
++  },
++  automationModeStalled: {
++    reason: RUNNER_STARTUP_FAILURE_REASONS.automationModeStalled.reason,
++    hint: 'Check the phone for a UI Automation prompt and retry. Reboot the phone if it happens again.',
++    messageSuffix: () => 'physical iOS device stalled while starting UI automation',
++  },
++} satisfies Record<string, NonNullable<RunnerErrorRule['buildFailure']>>;
+ 
+ const NO_RETRY: RunnerErrorVerdicts = {
+   retryable: false,
+@@ -469,6 +480,29 @@ export const RUNNER_ERROR_RULES: readonly RunnerErrorRule[] = [
+           : undefined,
+     },
+   },
++  {
++    // XCTest waits up to 60 s for UI Automation approval on a physical iPhone/iPad, then logs this
++    // sentence and exits before the 75 s connect deadline (#6062). Retries stay enabled.
++    reason: 'automation_mode_enable_timeout',
++    match: {
++      toolTextIncludesAll: ['timed out while enabling automation mode'],
++      details: (details) => details.isPhysicalHandheldAppleDevice === true,
++    },
++    verdicts: {},
++    buildFailure: SHARED_STARTUP_FAILURES.automationModeStalled,
++  },
++  {
++    // Physical iOS testmanagerd accepted the CoreDevice connection and received control-session
++    // initiation without replying before the connect deadline. Retries stay enabled because
++    // testmanagerd can recover on its own without a reboot.
++    reason: 'testmanagerd_control_session_stalled',
++    match: {
++      toolTextIncludesAll: ['successfully connected to testmanagerd', 'initiating control session'],
++      toolTextExcludesAny: ['got reply to control session'],
++    },
++    verdicts: {},
++    buildFailure: SHARED_STARTUP_FAILURES.automationModeStalled,
++  },
+   {
+     // A scoped set's simulator is reachable to xcodebuild only through `-DVTSimulatorSetLocation`, a
+     // private Xcode user default; an Xcode that stops reading it finds no simulator with that id.
+@@ -555,7 +589,7 @@ export const RUNNER_ERROR_RULES: readonly RunnerErrorRule[] = [
+     reason: 'signing_no_profiles_for_bundle_id',
+     match: { toolTextIncludesAll: ['no profiles for'] },
+     verdicts: {},
+-    buildFailure: PROFILE_UNUSABLE,
++    buildFailure: SHARED_STARTUP_FAILURES.profileUnusable,
+   },
+   // A profile named in the tool's output is only evidence when the output also says what is wrong with
+   // that profile, in the same line (#2688 review). One bare `provisioning profile` substring was the
+@@ -571
+```
+
+**File**: `packages/apple-runner/src/runner-session.ts` (modified, +1/-1)
+```diff
+@@ -40,7 +40,7 @@ import {
+   RUNNER_ERROR_REASONS,
+   type RunnerEndpoint,
+ } from './runner-contract.ts';
+-import { enrichRunnerStartupFailureWithDeviceStates } from './runner-error-classification.ts';
++import { enrichRunnerStartupFailureWithDeviceStates } from './runner-device-state-enrichment.ts';
+ import { isRunnerReadinessProbeCommand } from './runner-command-traits.ts';
+ import {
+   prepareRunnerLeaseForStartup,
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6041** (2026-12-27): fix(capture): reject negative structured depth and align replay path handling (@thymikee)
-- **PR #6040** (2026-12-27): fix(replay): prevent Maestro exports from overwriting the input script (@PLASMA-FR)
-- **PR #6039** (2026-12-27): fix(limrun): forward the requested app ID through the Android app state read (@thymikee)
-- **PR #6036** (2026-12-27): fix(android): stop scroll --until when another app is in the foreground (@thymikee)
-- **PR #6035** (2026-12-27): fix(replay): preserve and validate snapshot depth in .ad scripts (@PLASMA-FR)
-- **PR #6033** (2026-12-27): fix(test): expand home paths for JUnit reports (@PLASMA-FR)
+- **PR #6207** (2026-12-31): perf(recording): skip idle frames when burning touches into a recording (@thymikee)
+- **PR #6206** (2026-12-31): fix(ios): keep the state of list rows in snapshot -i (@nomanr)
+- **PR #6203** (2026-12-31): perf(android): poll the recorder exit every 100 ms on record stop (@thymikee)
+- **PR #6202** (2026-12-31): fix(maestro): preserve all type arguments in replay exports (@PLASMA-FR)
+- **PR #6200** (2026-12-31): fix(android): honor --delay-ms across newlines in text entry (@PLASMA-FR)
+- **PR #6197** (2026-12-31): fix(android): preserve literal %s in adb text input (@PLASMA-FR)
 
 ---
 
@@ -2926,45 +2815,39 @@ Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ios-runner): name both bar titles when back cannot confirm a pop
+## X. ios): give a retried alert accept the first attempt's budget
 
 **RULE**:
-When implementing operations in `apple/runner/AgentDeviceRunner/AgentDeviceRunner/AgentDeviceRunnerAppFixtures.m`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in callstack/agent-device. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/contracts/src/alert-contract.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in callstack/agent-device. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c5f77783`: ios-runner): name both bar titles when back cannot confirm a pop. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8c29bb98`: ios): give a retried alert accept the first attempt's budget. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apple/runner/AgentDeviceRunner/AgentDeviceRunner/AgentDeviceRunnerAppFixtures.m`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/contracts/src/alert-contract.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-// without any navigation, and `--retitling-back` makes it change the title once instead. `--ticking-title` counts the detail screen's title down every 0.2 s, as a timer does (`--fast-ticking-title`: every 0.02 s),
-// `--same-back-title` sets `backButtonDisplayMode = .minimal` on the root and the detail screen and
-// pushes a third screen. On iOS 27 every such back button reads "Back", so a pop between the two
-// pushed screens keeps the back button's label and only the bar title changes.
-        BOOL retitling = [NSProcessInfo.processInfo.arguments containsObject:@"--retitling-back"];
-        __weak UIViewController *weakDetail = detail;
-          if (retitling) weakDetail.title = @"Unsaved changes";
-    if ([NSProcessInfo.processInfo.arguments containsObject:@"--same-back-title"]) {
-      root.navigationItem.backButtonDisplayMode = UINavigationItemBackButtonDisplayModeMinimal;
-      detail.navigationItem.backButtonDisplayMode = UINavigationItemBackButtonDisplayModeMinimal;
-      UIViewController *third = [UIViewController new];
-      third.title = @"Third";
-      third.view.backgroundColor = UIColor.systemIndigoColor;
-      [self pushViewController:third animated:NO];
-    }
+ * The floor of the budget `alert get` sends the XCTest runner. A read cut off by the runner's
+ * main-thread watchdog is reported as `MAIN_THREAD_TIMEOUT`, not absence. `alert accept`,
+ * `alert dismiss`, `alert wait` and the macOS helper do not use it: an accept or dismiss attempt
+ * also presses and confirms, which live runs measured at 1.5 to 1.8 s on a simulator, so it gets
+ * the action's own attempt budget instead.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// without any navigation. `--ticking-title` counts the detail screen's title down every 0.2 s, as a timer does (`--fast-ticking-title`: every 0.02 s),
+ * The minimum budget for a retry of `alert accept` or `alert dismiss` through the XCTest runner.
+ * A read cut off by the runner's main-thread watchdog is reported as `MAIN_THREAD_TIMEOUT`, not
+ * absence. Live late-prompt reads were accepted up to 1492 ms; three were cut off at 1502–1610 ms.
+ * It is also the floor of the budget `alert get` sends the runner. `alert wait` and the macOS
+ * helper do not use it.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c5f77783` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8c29bb98` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

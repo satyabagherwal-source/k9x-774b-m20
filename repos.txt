@@ -6356,3 +6356,7 @@ https://github.com/erkamyaman/sleepytoken
 # --- Automatically Discovered by AI Scout Engine [2026-12-31T09:11:55.213Z] ---
 # [HIGH-PERF-SYSTEMS] fish2018/pansou (9275 score) - PanSou 是一款基于 Rust 构建的高性能、轻量级、可扩展的开源网盘资源聚合搜索引擎。支持 Telegram 多频道与多插件并发搜索，集成智能排序去重、多
 https://github.com/fish2018/pansou
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-31T15:09:19.127Z] ---
+# [AI-AGENTS] babysor/UniversalThroat (20231 score) - A voice you can play — real-time 3D physical vocal tract in Rust & WASM.
+https://github.com/babysor/UniversalThroat

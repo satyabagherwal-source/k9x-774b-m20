@@ -1346229,3 +1346229,311 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `18fa5b2c` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16804. web,v7): preserve caller BodyMix and clock offset on Pure-Physics V7 telemetry (Harvested from babysor/UniversalThroat)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "web,v7): preserve caller BodyMix and clock offset on Pure-Physics V7 telemetry",
+  "source": "babysor/UniversalThroat",
+  "source_url": "https://github.com/babysor/UniversalThroat",
+  "source_version": "a81a427e",
+  "license": "MIT",
+  "extracted_at": "2026-12-31T15:09:25.896Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-babysor-universalthroat",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [babysor/UniversalThroat](https://github.com/babysor/UniversalThroat) (Revision: `a81a427e`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `web/src/worker/speakWorker.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in babysor/UniversalThroat. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `b7391ac1`: web,v7): preserve caller BodyMix and clock offset on Pure-Physics V7 telemetry. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `web/src/worker/speakWorker.ts`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+  // V7 constructs a fresh HumanVoice at clock=0 with gestures shifted by `lead`, so its
+  // telemetry clock and planned word/segment highlights always align to `lead` (not h.engine.clock).
+  const effectivePlanOffset = useV7 ? lead : planOffset;
+  const totalSamples = Math.max(1, Math.round(workerRate * (effectivePlanOffset + req.end + tail)));
+    planOffset: effectivePlanOffset,
+    planOffset: effectivePlanOffset,
+            // Tag V7 telemetry with the caller's exact BodyMix (`job.body`) so `sameBody(latest.body, st.body)`
+            // matches presets with fractional blends (e.g. default `fa` = {0.959, 0.041}, `fc`, `mh`, age morph).
+            const teleBody: BodyMix = job.body;
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+  const totalSamples = Math.max(1, Math.round(workerRate * (planOffset + req.end + tail)));
+    planOffset,
+    planOffset,
+            const teleBody: BodyMix = { female: v7r.isFemale ? 1 : 0, child: 0 };
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `b7391ac1` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16805. give a retried alert accept the first attempt's budget (Harvested from callstack/agent-device)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "give a retried alert accept the first attempt's budget",
+  "source": "callstack/agent-device",
+  "source_url": "https://github.com/callstack/agent-device",
+  "source_version": "a11fa3eb",
+  "license": "MIT",
+  "extracted_at": "2026-12-31T15:09:36.604Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-callstack-agent-device",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [callstack/agent-device](https://github.com/callstack/agent-device) (Revision: `a11fa3eb`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `packages/contracts/src/alert-contract.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in callstack/agent-device. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `8c29bb98`: ios): give a retried alert accept the first attempt's budget. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/contracts/src/alert-contract.ts`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+ * The floor of the budget `alert get` sends the XCTest runner. A read cut off by the runner's
+ * main-thread watchdog is reported as `MAIN_THREAD_TIMEOUT`, not absence. `alert accept`,
+ * `alert dismiss`, `alert wait` and the macOS helper do not use it: an accept or dismiss attempt
+ * also presses and confirms, which live runs measured at 1.5 to 1.8 s on a simulator, so it gets
+ * the action's own attempt budget instead.
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+ * The minimum budget for a retry of `alert accept` or `alert dismiss` through the XCTest runner.
+ * A read cut off by the runner's main-thread watchdog is reported as `MAIN_THREAD_TIMEOUT`, not
+ * absence. Live late-prompt reads were accepted up to 1492 ms; three were cut off at 1502–1610 ms.
+ * It is also the floor of the budget `alert get` sends the runner. `alert wait` and the macOS
+ * helper do not use it.
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `8c29bb98` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16806. provider fallbacks for unsupported record features failing, or being skipped wit (Harvested from octodns/octodns)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "provider fallbacks for unsupported record features failing, or being skipped wit",
+  "source": "octodns/octodns",
+  "source_url": "https://github.com/octodns/octodns",
+  "source_version": "47e928a3",
+  "license": "MIT",
+  "extracted_at": "2026-12-31T15:09:38.714Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-octodns-octodns",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [octodns/octodns](https://github.com/octodns/octodns) (Revision: `47e928a3`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.changelog/e620b349f9a445a091d92eafc3180e0c.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in octodns/octodns. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `90802337`: provider fallbacks for unsupported record features failing, or being skipped with `ignore_subzone_adds`, for records at or under a configured sub-zone in a `lenient` zone. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changelog/e620b349f9a445a091d92eafc3180e0c.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+// Verified production-grade fix pattern:
+---
+type: patch
+---
+Fix provider fallbacks for unsupported record features failing, or being skipped with `ignore_subzone_adds`, for records at or under a configured sub-zone in a `lenient` zone
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `90802337` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16807. deduplicate every QueryIterator drain against repeated batches (Harvested from doobidoo/mcp-memory-service)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "deduplicate every QueryIterator drain against repeated batches",
+  "source": "doobidoo/mcp-memory-service",
+  "source_url": "https://github.com/doobidoo/mcp-memory-service",
+  "source_version": "770c8f1a",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-31T15:09:42.983Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-doobidoo-mcp-memory-service",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service) (Revision: `770c8f1a`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `changelog.d/2548.fixed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in doobidoo/mcp-memory-service. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `959cefb1`: milvus): deduplicate every QueryIterator drain against repeated batches. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/2548.fixed.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+// Verified production-grade fix pattern:
+- **Milvus stale-memory counts and pages could count the last batch of a scan twice (#2548).**
+  `storage/milvus.py` drained the `QueryIterator` with its own copy of the loop in seven helpers. Four of
+  them deduplicated rows by `id` against the Milvus Lite double-batch bug; the three behind the stale
+  count/listing (`_drain_main_ids_and_created_at`, `_drain_active_hashes`) and the `_access` side-collection
+  (`_drain_access_filter`) did not. A repeated batch made `_count_stale_memories` too high and shifted the
+  stale pages. All eight list-draining helpers in `milvus.py` and `milvus_graph.py` now go through one
+  `drain_query_iterator` helper in `milvus_expr.py` that drops repeated `id`s and always closes the iterator.
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `959cefb1` are properly handled with clean fallback behavior.

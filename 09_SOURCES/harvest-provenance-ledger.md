@@ -23154,3 +23154,8 @@ Every entry in this ledger must capture:
 | `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `69bf822f` | Multi-dimensional audit evidence | 2026-12-31T14:35:23.515Z |
 | `learn-huggingface-conceptcountry-qwen-concept-27b` | `https://huggingface.co/ConceptCountry/qwen-concept-27b` | `hf-concept` | Multi-dimensional audit evidence | 2026-12-31T14:54:45.236Z |
 | `learn-github-dnscontrol-dnscontrol` | `https://github.com/DNSControl/dnscontrol` | `e0e2d51b` | Multi-dimensional audit evidence | 2026-12-31T14:54:55.785Z |
+| `learn-github-babysor-universalthroat` | `https://github.com/babysor/UniversalThroat` | `a81a427e` | Multi-dimensional audit evidence | 2026-12-31T15:09:26.885Z |
+| `learn-huggingface-abiray-minimax-h3-image-gguf` | `https://huggingface.co/Abiray/MiniMax-H3-Image-GGUF` | `hf-abiray-` | Multi-dimensional audit evidence | 2026-12-31T15:09:28.729Z |
+| `learn-github-callstack-agent-device` | `https://github.com/callstack/agent-device` | `a11fa3eb` | Multi-dimensional audit evidence | 2026-12-31T15:09:37.634Z |
+| `learn-github-octodns-octodns` | `https://github.com/octodns/octodns` | `47e928a3` | Multi-dimensional audit evidence | 2026-12-31T15:09:39.824Z |
+| `learn-github-doobidoo-mcp-memory-service` | `https://github.com/doobidoo/mcp-memory-service` | `770c8f1a` | Multi-dimensional audit evidence | 2026-12-31T15:09:43.946Z |

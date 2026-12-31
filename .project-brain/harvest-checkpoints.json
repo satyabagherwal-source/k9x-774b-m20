@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-31T14:54:55.795Z",
+  "last_updated": "2026-12-31T15:09:43.956Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5061,14 +5061,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-doobidoo-mcp-memory-service",
-      "content_hash": "02730686913d6b28199173626a8e67b0e3183aa1a79600cb1393e891bee8e2b8",
-      "verified_at": "2026-12-30T01:45:50.451Z",
+      "content_hash": "8ef3049495bea064b4fe901c88890d01439c5a02a6c280bc9c9bda2a9cfabcf7",
+      "verified_at": "2026-12-31T15:09:43.955Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T01:45:50.451Z"
+      "last_updated": "2026-12-31T15:09:43.955Z"
     },
     "21st-dev/magic-mcp": {
       "repository": "21st-dev/magic-mcp",
@@ -8316,14 +8316,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-octodns-octodns",
-      "content_hash": "8af98317d60b7c9af97f483e0ba9a5436b739b6f3adfc14b9fc735da52a4c732",
-      "verified_at": "2026-12-30T05:09:38.885Z",
+      "content_hash": "2174b2730cae4549bc376811e73a50f8232ddc952b4a641cb25c1209be85ef10",
+      "verified_at": "2026-12-31T15:09:39.834Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T05:09:38.885Z"
+      "last_updated": "2026-12-31T15:09:39.834Z"
     },
     "Netflix/dynomite": {
       "repository": "Netflix/dynomite",
@@ -9276,14 +9276,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-callstack-agent-device",
-      "content_hash": "04ae8fd5291743174dec471732810c503e5e588db8e6fc16c106914c4f825c1e",
-      "verified_at": "2026-12-27T10:07:33.834Z",
+      "content_hash": "cbb73d56940279541e99a2f5a86007fadd2def3faa739ae78d9f29fcf106787f",
+      "verified_at": "2026-12-31T15:09:37.642Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T10:07:33.834Z"
+      "last_updated": "2026-12-31T15:09:37.642Z"
     },
     "open-policy-agent/opa": {
       "repository": "open-policy-agent/opa",
@@ -19011,14 +19011,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-abiray-minimax-h3-image-gguf",
-      "content_hash": "3e3c77d385936f5fe116a49f9394877db1fe21ee25c2c938742df1e70ea99d88",
-      "verified_at": "2026-12-23T07:56:39.836Z",
+      "content_hash": "c53985884fa44a9af1f25fd66e41e2991477190c8dc99ffcc299cfc0aa5405e3",
+      "verified_at": "2026-12-31T15:09:28.738Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T07:56:39.836Z"
+      "last_updated": "2026-12-31T15:09:28.738Z"
     },
     "Tencent/LoopForge": {
       "repository": "Tencent/LoopForge",
@@ -24014,6 +24014,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-31T09:15:34.082Z"
+    },
+    "babysor/UniversalThroat": {
+      "repository": "babysor/UniversalThroat",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-babysor-universalthroat",
+      "content_hash": "661fd87bd99ed4da4891aec0272cc484cf5551d834ac296b2b50ffb0d500d2be",
+      "verified_at": "2026-12-31T15:09:26.896Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-31T15:09:26.896Z"
     }
   },
   "repos": {

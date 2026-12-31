@@ -23121,3 +23121,8 @@
 | `CYCLE-20261231-1M2C` | `2026-12-31T14:35:23.508Z` | `matrixorigin/matrixone` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16802` | Yes (`d5a52296...`) |
 | `CYCLE-20261231-QIGE` | `2026-12-31T14:54:45.230Z` | `ConceptCountry/qwen-concept-27b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-conceptcountry-qwen-concept-27b-learnings.md` | Yes (`48a6f012...`) |
 | `CYCLE-20261231-QQLG` | `2026-12-31T14:54:55.780Z` | `DNSControl/dnscontrol` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16803` | Yes (`48a016d8...`) |
+| `CYCLE-20261231-9EQM` | `2026-12-31T15:09:26.878Z` | `babysor/UniversalThroat` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16804` | Yes (`661fd87b...`) |
+| `CYCLE-20261231-9G5V` | `2026-12-31T15:09:28.723Z` | `Abiray/MiniMax-H3-Image-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-abiray-minimax-h3-image-gguf-learnings.md` | Yes (`c5398588...`) |
+| `CYCLE-20261231-9N17` | `2026-12-31T15:09:37.627Z` | `callstack/agent-device` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16805` | Yes (`cbb73d56...`) |
+| `CYCLE-20261231-9OQ1` | `2026-12-31T15:09:39.817Z` | `octodns/octodns` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16806` | Yes (`2174b273...`) |
+| `CYCLE-20261231-9RWK` | `2026-12-31T15:09:43.940Z` | `doobidoo/mcp-memory-service` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16807` | Yes (`8ef30494...`) |

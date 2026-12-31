@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T14:55:05.875Z",
-  "total_records": 5111,
+  "last_updated": "2026-12-31T15:09:56.377Z",
+  "total_records": 5113,
   "domains": {
     "A": {
       "total": 66,
@@ -1773,12 +1773,14 @@
       ]
     },
     "E": {
-      "total": 4,
+      "total": 6,
       "record_ids": [
         "DOM-E-D288C96D",
         "DOM-E-5B37AC18",
         "DOM-E-DB6AB3E1",
-        "DOM-E-2813242A"
+        "DOM-E-2813242A",
+        "domain_intelligence-creative-intelligence-babysor-universalthroat-core-invariants",
+        "domain_intelligence-creative-intelligence-babysor-universalthroat-learnings-core-invariants"
       ]
     },
     "F": {
@@ -16061,8 +16063,8 @@
       "title": "Technical Construction Intelligence: doobidoo/mcp-memory-service Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-technical-construction-intelligence-doobidoo-mcp-mem.md",
       "repository": "doobidoo/mcp-memory-service",
-      "content_hash": "9b1d5f50195458a1787eba13a055185613bb78e9a7bc31b7a5af27fec8ad9566",
-      "created_at": "2026-12-30T01:45:51.454Z"
+      "content_hash": "a4ee7f480ea4797a7c716a6983e977a09cb1806cc38fcc273f76a190b5692d44",
+      "created_at": "2026-12-31T15:09:44.709Z"
     },
     "DOM-D-0BBA6E16": {
       "record_id": "DOM-D-0BBA6E16",
@@ -19897,8 +19899,8 @@
       "title": "Technical Construction Intelligence: callstack/agent-device Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-callstack-agent-device-technical-construction-intelligence-callstack-agent-devic.md",
       "repository": "callstack/agent-device",
-      "content_hash": "3a85cf9a52964fec2387f848f1e50e7c298c19b4b83002ae0f05b53cb52d6542",
-      "created_at": "2026-12-24T15:00:13.629Z"
+      "content_hash": "ba5af3f8c0c60e71188e0ee0e1bcbe091546d14c6366a5a10abdeff80201570d",
+      "created_at": "2026-12-31T15:09:38.467Z"
     },
     "domain_intelligence-content-information-intelligence-apache-pinot-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-apache-pinot-core-invariants",
@@ -19975,8 +19977,8 @@
       "title": "Technical Construction Intelligence: callstack-agent-device-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-callstack-agent-device-learnings-technical-construction-intelligence-callstack-a.md",
       "repository": "callstack-agent-device-learnings",
-      "content_hash": "1704edb9078948a28740c2407f06c64f518d09917fac1773059dc77869e290b4",
-      "created_at": "2026-12-24T15:00:26.263Z"
+      "content_hash": "8ebd0037fe6c340a1337894b9d755a5a66bc5094c91a0a0f7158e93649e92694",
+      "created_at": "2026-12-31T15:09:56.377Z"
     },
     "domain_intelligence-research-knowledge-intelligence-canberkkkkkk-ema-lightning-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-canberkkkkkk-ema-lightning-core-invariants",
@@ -23900,8 +23902,8 @@
       "title": "Research & Knowledge Intelligence: Abiray/MiniMax-H3-Image-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abiray-minimax-h3-image-gguf-research-knowledge-intelligence-abiray-minimax-h.md",
       "repository": "Abiray/MiniMax-H3-Image-GGUF",
-      "content_hash": "aec01227891ecbf82bb06c46acd6842f1c7eae25e7df021381c38687fc5bea97",
-      "created_at": "2026-12-23T07:56:40.431Z"
+      "content_hash": "d898aeebf3766f4a2146a557195235b0066826c64fd547a38185cccfffddcbfe",
+      "created_at": "2026-12-31T15:09:29.106Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomi-research-xiaomi-ocr-0-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomi-research-xiaomi-ocr-0-core-invariants",
@@ -23978,8 +23980,8 @@
       "title": "Research & Knowledge Intelligence: hf-abiray-minimax-h3-image-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abiray-minimax-h3-image-gguf-learnings-research-knowledge-intelligence-hf-abi.md",
       "repository": "hf-abiray-minimax-h3-image-gguf-learnings",
-      "content_hash": "e6ff95c5d360c36ca5a1efad03857545a36298853d1e083162ca5f58df6928b3",
-      "created_at": "2026-12-23T07:57:41.639Z"
+      "content_hash": "18899036820c731ee275c512ffddc9438f04f33e056a85b31c1bf354477c77ea",
+      "created_at": "2026-12-31T15:09:54.944Z"
     },
     "DOM-D-29746EF6": {
       "record_id": "DOM-D-29746EF6",
@@ -35458,8 +35460,8 @@
       "title": "Technical Construction Intelligence: octodns/octodns Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-octodns-octodns-technical-construction-intelligence-octodns-octodns-core-invaria.md",
       "repository": "octodns/octodns",
-      "content_hash": "f3f85dbb5c77185eddb37a18fe034e2b6c78011ef66c32baa44e2bdc190b1e77",
-      "created_at": "2026-12-30T05:09:39.672Z"
+      "content_hash": "bd31b27da6ccc96fe21cb06542891fe70c781281515066fcbaa13ddee04031b1",
+      "created_at": "2026-12-31T15:09:40.609Z"
     },
     "DOM-D-9B951EAF": {
       "record_id": "DOM-D-9B951EAF",
@@ -93425,6 +93427,24 @@
       "confidence": 0.75,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-31T14:18:02.755Z"
+    },
+    "domain_intelligence-creative-intelligence-babysor-universalthroat-core-invariants": {
+      "record_id": "domain_intelligence-creative-intelligence-babysor-universalthroat-core-invariants",
+      "domain_letter": "E",
+      "title": "Creative Intelligence: babysor/UniversalThroat Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-E-babysor-universalthroat-creative-intelligence-babysor-universalthroat-core-invar.md",
+      "repository": "babysor/UniversalThroat",
+      "content_hash": "7d5aee952db9ef5f5cd989053d39c141a77d675f687b095883b0a68fd783bc97",
+      "created_at": "2026-12-31T15:09:27.705Z"
+    },
+    "domain_intelligence-creative-intelligence-babysor-universalthroat-learnings-core-invariants": {
+      "record_id": "domain_intelligence-creative-intelligence-babysor-universalthroat-learnings-core-invariants",
+      "domain_letter": "E",
+      "title": "Creative Intelligence: babysor-universalthroat-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-E-babysor-universalthroat-learnings-creative-intelligence-babysor-universalthroat-.md",
+      "repository": "babysor-universalthroat-learnings",
+      "content_hash": "ea527a2420d2900815820293b0ca67b781b91114eb1c4ae013ada4cbcb84b04d",
+      "created_at": "2026-12-31T15:09:53.865Z"
     }
   }
 }

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/octodns-octodns-learnings.md`  
 > **Source**: github ([https://github.com/octodns/octodns](https://github.com/octodns/octodns))  
-> **Source Version**: `5b13e852`  
+> **Source Version**: `47e928a3`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-30T05:09:36.736Z  
+> **Timestamp**: 2026-12-31T15:09:37.759Z  
 > **Learning ID**: `learn-github-octodns-octodns`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/octodns-octodns-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/octodns/octodns](https://github.com/octodns/octodns))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T05:09:36.731Z  
+> **Harvest Timestamp**: 2026-12-31T15:09:37.753Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1023,446 +1023,381 @@ if __name__ == '__main__':
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5b13e852` (2026-12-29)
-**Commit Message**: Merge pull request #1586 from zaidazmi/fix-zone-change-thresholds
+### Incident Patch 1: `90802337` (2026-12-31)
+**Commit Message**: Fix provider fallbacks for unsupported record features failing, or being skipped with `ignore_subzone_adds`, for records at or under a configured sub-zone in a `lenient` zone
 
-Fix update and delete thresholds being ignored when set on a zone
-
-**File**: `.changelog/e5974b7b2ca247d0b0cda82366fbfac2.md` (added, +4/-0)
+**File**: `.changelog/e620b349f9a445a091d92eafc3180e0c.md` (added, +4/-0)
 ```diff
 @@ -0,0 +1,4 @@
 +---
 +type: patch
 +---
-+Fix `update_pcent_threshold` and `delete_pcent_threshold` being ignored when set on a zone, the provider's thresholds were always used
++Fix provider fallbacks for unsupported record features failing, or being skipped with `ignore_subzone_adds`, for records at or under a configured sub-zone in a `lenient` zone
 ```
 
-**File**: `octodns/provider/base.py` (modified, +2/-0)
+**File**: `octodns/provider/base.py` (modified, +14/-5)
 ```diff
-@@ -1076,6 +1076,8 @@ def plan(self, desired, processors=[], lenient=False):
-         existing = Zone(
-             desired.name,
-             desired.sub_zones,
-+            update_pcent_threshold=desired.update_pcent_threshold,
-+            delete_pcent_threshold=desired.delete_pcent_threshold,
-             validators=desired.validators_config,
-         )
-         exists = self.populate(existing, target=True, lenient=True)
-```
-
-**File**: `tests/test_octodns_manager.py` (modified, +25/-0)
-```diff
-@@ -2640,6 +2640,31 @@ def test_zone_threshold(self):
-             self.assertIsNone(zone_with_defaults.update_pcent_threshold)
-             self.assertIsNone(zone_with_defaults.delete_pcent_threshold)
+@@ -228,7 +228,10 @@ def _process_desired_zone(self, desired):
+            - May modify ``desired`` directly.
+            - Must not modify records directly; ``record.copy()`` should be called,
+              the results of which can be modified, and then ``Zone.add_record()``
+-             may be used with ``replace=True``.
++             may be used with ``replace=True`` and ``lenient=True``. Without
++             ``lenient`` the zone's sub-zone checks may reject the replacement
++             or, with ``ignore_subzone_adds``, silently keep the original, even
++             though the zone has already accepted that record.
+            - May call ``Zone.remove_record()`` to remove records from ``desired``.
+            - Must call :meth:`supports_warn_or_except` with information about any
+              changes that are made to have them logged or throw errors depending
+@@ -247,6 +250,8 @@ def _process_desired_zone(self, desired):
+              check that has no fallback, skip it for such records.
+         '''
  
-+    def test_zone_threshold_sync(self):
-+        with TemporaryDirectory() as tmpdir:
-+            environ['YAML_TMP_DIR'] = tmpdir.dirname
++        # replacements are added with lenient=True since the zone has already
++        # accepted the original, see above
+         for record in desired.records:
+             if not self.supports(record):
+                 msg = f'{record._type} records not supported for {record.fqdn}'
+@@ -275,7 +280,9 @@ def _process_desired_zone(self, desired):
+                             for pool in record.dynamic.pools.values():
+                                 for value in pool.data['values']:
+                                     value['status'] = 'obey'
+-                            desired.add_record(record, replace=True)
++                            desired.add_record(
++                                record, replace=True, lenient=True
++                            )
+ 
+                     if not self.SUPPORTS_DYNAMIC_SUBNETS:
+                         subnet_rules = []
+@@ -328,14 +335,16 @@ def _process_desired_zone(self, desired):
+                                     )
+                                 del pools[pool]
+ 
+-                            desired.add_record(record, replace=True)
++                            desired.add_record(
++                                record, replace=True, lenient=True
++                            )
+                 else:
+                     msg = f'dynamic records not supported for {record.fqdn}'
+                     fallback = 'falling back to simple record'
+                     self.supports_warn_or_except(msg, fallback, record=record)
+                     record = record.copy()
+                     record.dynamic = None
+-                    desired.add_record(record, replace=True)
++                    desired.add_record(record, replace=True, lenient=True)
+             elif (
+                 record._type == 'PTR'
+                 and len(record.values) > 1
+@@ -347,7 +356,7 @@ def _process_desired_zone(self, desired):
+                 self.supports_warn_or_except(msg, fallback, record=record)
+                 record = record.copy()
+                 record.values = [record.value]
+-                desired.add_record(record, replace=True)
++                desired.add_record(record, replace=True, lenient=True)
+ 
+         record = desired.root_ns
+         if self.SUPPORTS_ROOT_NS:
+```
+
+**File**: `tests/test_octodns_provider_base.py` (modified, +105/-0)
+```diff
+@@ -2716,6 +2716,111 @@ def test_supports_warn_or_except_record(self):
+         )
+ 
+ 
++class TestBaseProviderSubzoneFallbacks(TestCase):
++    # Records at or under a configured sub-zone that were let into the zone by
++    # its lenient setting, not their own, get fallbacks like any other record
 +
-+            manager = Manager(get_config_filename('zone-threshold.yaml'))
-+            zones = ['unit.tests.']
-+            manager.sync(dry_run=False, eligible_zones=zones)
++    class DynamicProvider(HelperProvider):
++        SUPPORTS_DYNAMIC = True
++        SUPPORTS_DYNAMIC_SUBNETS = False
++        SUPPORTS_POOL_VALUE_STATUS = False
 +
-+            # add records to the target that the source doesn't have, more
-+            # than the zone's 10% and less than the provider's 30%
-+            filename = join(tmpdir.dirname, 'unit.tests.yaml')
-+            with open(filename, 'a') as fh:
-+                for i in range(4):
-+                    fh.write(f'zz{i}:\n  type: A\n  value: 1.2.3.4\n')
++    def _check(self, provider_class, data, warning, check):
++        for name, ignore_subzone_adds in product(
++            ('sub', 'www.sub'), (False, True)
++        ):
++            with self.subTest(
++                name=name, ignore_subzone_adds=ignore_subzone_adds
++            ):
++                zone = Zone(
++                    'unit.tests.',
++                    ['sub'],
++                    ignore_subzone_adds=ignore_subzone_adds,
++                )
++                record = Record.new(zone, name, data)
++                # this is what sources do when the zone is lenient
++                zone.add_record(record, lenient=True)
++                before = record.data
 +
-+            with self.assertRaises(UnsafePlan) as ctx:
-+                manager.sync(dry_run=False, eligible_zones=zones)
-+            self.assertIn('[unit.tests.] Too many deletes', str(ctx.exception))
-+            self.assertIn('is over 10.00%', str(ctx.exception))
++                provider = provider_class()
++                with self.assertLogs('HelperProvider', level='WARNING') as lc:
++                    plan = provider.plan(zone, lenient=True)
++                self.assertTrue(
++                    any(warning in line for line in lc.output), lc.output
++                )
++                self.assertEqual(1, len(plan.changes))
++                self.assertIsInstance(plan.changes[0], Create)
++                check(plan.changes[0].new)
 +
-+            # force still gets it done
++                # the source zone's record isn't touched
++                self.assertEqual({record}, zone.records)
++                self.assertEqual(before, record.data)
++
++                # strict_supports still wins
++                provider.strict_supports = True
++                with self.assertRaises(SupportsException):
++                    provider.plan(zone, lenient=True)
++
++    def _dynamic(self, value, rule):
++        return {
++            'type': 'A',
++            'ttl': 60,
++            'value': '1.2.3.4',
++            'dynamic': {
++                'pools': {
++                    'one': {'values': [value]},
++                    'two': {'values': [{'value': '2.2.2.2'}]},
++                },
++                'rules': [{'pool': 'one', **rule}, {'pool': 'two'}],
++            },
++        }
++
++    def test_dynamic(self):
++        def check(record):
++            self.assertFalse(record.dynamic)
++            self.assertEqual(['1.2.3.4'], record.values)
++
++        self._check(
++            HelperProvider,
++            self._dynamic({'value': '1.1.1.1'}, {'geos': ['EU']}),
++            'dynamic records not supported',
++            check,
++        )
++
++    def test_multi_value_ptr(self):
++        self._check(
++            HelperProvider,
++            {'type': 'PTR', 'ttl': 60, 'values': ['a.tests.', 'b.tests.']},
++            'multi-value PTR records not supported',
++            lambda record: self.assertEqual(['a.tests.'], record.values),
++        )
++
++    def test_pool_status(self):
++        def check(record):
 +            self.assertEqual(
-+                4, manager.sync(dry_run=False, eligible_zones=zones, force=True)
++                'obey', record.dynamic.pools['one'].data['values'][0]['status']
 +            )
 +
-     def test_zone_dnssec(self):
-         with TemporaryDirectory() as tmpdir:
-             environ['YAML_TMP_DIR'] = tmpdir.dirname
-```
-
-**File**: `tests/test_octodns_provider_base.py` (modified, +54/-0)
-```diff
-@@ -215,6 +215,60 @@ def populate(self, zone, target=False, lenient=False):
-             provider.captured_zone.disabled_record_validators,
-         )
- 
-+    def test_plan_zone_thresholds(self):
-+        def add_records(zone, count, value='1.2.3.4'):
-+            for i in range(count):
-+                data = {'ttl': 60, 'type': 'A', 'value': value}
-+                zone.add_record(Record.new(zone, f'www{i}', data), replace=True)
++        self._check(
++            self.DynamicProvider,
++            self._dynamic(
++                {'value': '1.1.1.1', 'status': 'up'}, {'geos': ['EU']}
++            ),
++            '"status" flag used in pools one',
++            check,
++        )
 +
-+        class PopulateProvider(HelperProvider):
-+            SUPPORTS_GEO = False
++    def test_subnet_rules(self):
++        self._check(
++            self.DynamicProvider,
++            self._dynamic({'value': '1.1.1.1'}, {'subnets': ['10.1.0.0/16']}),
++            'rule 1 contains unsupported subnet matching',
++            lambda record: self.assertEqual(
++                [{'pool': 'two'}], [r.data for r in record.dynamic.rules]
++            ),
++        )
 +
-+            def populate(self, zone, target=False, lenient=False):
-+                add_records(zone, 10)
-+                return True
 +
-+        provider = PopulateProvider([])
-+
-+        def plan_updates(count, **thresholds):
-+            desired = Zone('unit.tests.', [], **thresholds)
-+            add_records(desired, 10)
-+            add_records(desired, count, value='5.6.7.8')
-+            return provider.plan(desired)
-+
-+        def plan_deletes(count, **thresholds):
-+            desired = Zone('unit.tests.', [], **thresholds)
-+            add_records(desired, 10 - count)
-+            return provider.plan(desired)
-+
-+        for plan, name in (
-+            (plan_updates, 'update_pcent_threshold'),
-+            (plan_deletes, 'delete_pcent_threshold'),
-+        ):
-+            for threshold, allowed, expected in (
-+                # not set on the zone, the provider's 30% applies
-+                (None, 3, '40.00% is over 30.00%'),
-+                # tighter than the provider's
-+                (0.1, 1, '20.00% is over 10.00%'),
-+                # looser than the provider's
-+                (0.5, 5, '60.00% is over 50.00%'),
-+            ):
-+                thresholds = {name: threshold}
-+                plan(allowed, **thresholds).raise_if_unsafe()
-+                with self.assertRaises(UnsafePlan) as ctx:
-+                    plan(allowed + 1, **thresholds).raise_if_unsafe()
-+                self.assertIn(expected, str(ctx.exception))
-+
-+            # 0 is a threshold too, nothing is allowed
-+            with self.assertRaises(UnsafePlan) as ctx:
-+                plan(1, **{name: 0}).raise_if_unsafe()
-+            self.assertIn('10.00% is over 0.00%', str(ctx.exception))
-+
-+        # each one is independent, the provider's is used for the other
-+        plan = plan_updates(1, delete_pcent_threshold=0.1)
-+        self.assertEqual(0.3, plan.update_pcent_threshold)
-+        self.assertEqual(0.1, plan.delete_pcent_threshold)
-+
-     def test_plan_meta(self):
-         class HasMetaProvider(HelperProvider):
-             def _plan_meta(self, *args, **kwargs):
+ class TestBaseProviderSupportsRootNs(TestCase):
+     class Provider(BaseProvider):
+         log = getLogger('Provider')
 ```
 
 ---
 
-### Incident Patch 2: `024a61a4` (2026-12-29)
-**Commit Message**: Merge branch 'main' into fix-zone-change-thresholds
+### Incident Patch 2: `d216d99f` (2026-12-30)
+**Commit Message**: Merge pull request #1590 from praffulomg/fix/auto-arpa-sub-zones
 
-**File**: `.changelog/2a111d1521de4ae5aac4a37f63a2bf59.md` (added, +4/-0)
+Fix auto_arpa failing when an arpa zone and one of its sub-zones are both configured
+
+**File**: `.changelog/4ddc8477f9d949819c0dba2aa3e69bf8.md` (added, +4/-0)
 ```diff
 @@ -0,0 +1,4 @@
 +---
 +type: patch
 +---
-+Fix `SpfDnsLookupProcessor` ignoring SPF mechanisms and modifiers written with uppercase letters
++Fix `auto_arpa` failing with `SubzoneRecordException` when an `arpa.` zone and one of its sub-zones are both configured, `PTR` records are now only added to the most specific zone
 ```
 
-**File**: `.changelog/480d371c697e47169a252aaa21fe860e.md` (added, +4/-0)
+**File**: `docs/auto_arpa.md` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,4 @@
-+---
-+type: patch
-+---
-+Fix `MailZoneValidator` reporting SPF records that use `redirect=` as not terminating with `~all` or `-all`
+@@ -46,7 +46,7 @@ In order to add `PTR` records for a zone the `auto-arpa` source should be added
+     - ...
+ ```
+ 
+-The above will add `PTR` records for any `A` records previously seen with IP addresses 10.0.0.*.
++The above will add `PTR` records for any `A` records previously seen with IP addresses 10.0.0.*. When a more specific zone is configured as well, e.g. both `0.10.in-addr.arpa.` and `0.0.10.in-addr.arpa.`, each `PTR` record is only added to the most specific one.
+ 
+ ## Example
+ 
 ```
 
-**File**: `.changelog/b93744bdfd19411691df96c9b5e9d2f6.md` (added, +4/-0)
+**File**: `octodns/processor/arpa.py` (modified, +3/-2)
 ```diff
-@@ -0,0 +1,4 @@
-+---
-+type: patch
-+---
-+Fix `auto_arpa` not creating the `PTR` record of a zone that is a single address, e.g. `4.3.2.1.in-addr.arpa.`
-```
-
-**File**: `octodns/processor/arpa.py` (modified, +2/-1)
-```diff
-@@ -98,7 +98,8 @@ def populate(self, zone, target=False, lenient=False):
+@@ -98,8 +98,9 @@ def populate(self, zone, target=False, lenient=False):
          zone_name = zone.name
          n = len(zone_name) + 1
          for arpa, fqdns in self._records.items():
--            if arpa.endswith(f'.{zone_name}'):
-+            # the zone itself can be an address, when a single one is delegated
-+            if arpa == zone_name or arpa.endswith(f'.{zone_name}'):
+-            # the zone itself can be an address, when a single one is delegated
+-            if arpa == zone_name or arpa.endswith(f'.{zone_name}'):
++            # the zone itself can be an address, when a single one is delegated,
++            # and addresses under a configured sub-zone belong to that zone
++            if zone.owns('PTR', arpa):
                  name = arpa[:-n]
                  # Note: this takes a list of (priority, ttl, fqdn) tuples and returns the ordered and uniqified list of fqdns.
                  fqdns = self._order_and_unique_fqdns(fqdns, self.max_auto_arpa)
 ```
 
-**File**: `octodns/processor/spf.py` (modified, +2/-1)
+**File**: `tests/test_octodns_processor_arpa.py` (modified, +36/-0)
 ```diff
-@@ -101,7 +101,8 @@ def _check_dns_lookups(
-         if spf is None:
-             return lookups
- 
--        terms = spf[len('v=spf1 ') :].split(' ')
-+        # Mechanism and modifier names are case-insensitive, https://datatracker.ietf.org/doc/html/rfc7208#section-4.6.1
-+        terms = spf[len('v=spf1 ') :].lower().split(' ')
-         has_all = any(term.lstrip('+-~?') == 'all' for term in terms)
- 
-         for term in terms:
-```
-
-**File**: `octodns/zone/mail.py` (modified, +14/-8)
-```diff
-@@ -38,9 +38,9 @@ class MailZoneValidator(ZoneValidator):
-       or a user-supplied ``single_mx_regexes`` pattern are exempt from this
-       check.
-     - Presence of an SPF record at the apex.
--    - SPF record terminates with ~all or -all.
-+    - SPF record terminates with ~all or -all, or has a redirect= and no all.
-     - Presence of a DMARC record at _dmarc.
--    - Each sub-domain with MX has an SPF record terminating with ~all or -all.
-+    - Each sub-domain with MX has an SPF record that meets the same criteria.
- 
-     'no-mail' mode enforces:
- 
-@@ -128,6 +128,16 @@ def _extract_spf(self, txt_record, multi_msg):
-             )
-         return values[0], reason
- 
-+    def _is_terminated(self, spf_value):
-+        if spf_value.endswith((' -all', ' ~all')):
-+            return True
-+        # The domain that's redirected to provides the all. A redirect is
-+        # ignored when there's an all here, https://datatracker.ietf.org/doc/html/rfc7208#section-5.1
-+        terms = spf_value.split()
-+        return any(t.startswith('redirect=') for t in terms) and not any(
-+            t.lstrip('+-~?') == 'all' for t in terms
-+        )
+@@ -449,3 +449,39 @@ def test_wildcard_below_name(self):
+         self.assertEqual(
+             ['wildcard.sub.unit.tests.', 'www.unit.tests.'], ptr.values
+         )
 +
-     def _parse_dmarc_tags(self, dmarc_value):
-         if not dmarc_value:
-             return {}
-@@ -181,9 +191,7 @@ def _validate_mail(
-                     validator_id=self.id,
-                 )
-             )
--        elif not (
--            apex_spf_value.endswith(' -all') or apex_spf_value.endswith(' ~all')
--        ):
-+        elif not self._is_terminated(apex_spf_value):
-             reasons.append(
-                 ValidationReason(
-                     f'SPF record at the apex of "{zone.decoded_name}" should terminate with "~all" or "-all"',
-@@ -319,9 +327,7 @@ def _validate_subdomain(self, zone, mx_record, mode):
-                         validator_id=self.id,
-                     )
-                 )
--            elif not (
--                spf_value.endswith(' -all') or spf_value.endswith(' ~all')
--            ):
-+            elif not self._is_terminated(spf_value):
-                 reasons.append(
-                     ValidationReason(
-                         f'SPF record at "{mx_record.decoded_fqdn}" should terminate with "~all" or "-all"',
-```
-
-**File**: `tests/test_octodns_processor_arpa.py` (modified, +31/-0)
-```diff
-@@ -244,6 +244,37 @@ def test_address_boundaries(self):
-         aa.populate(arpa)
-         self.assertEqual(0, len(arpa.records))
- 
-+    def test_zone_is_address(self):
++    def test_sub_zones(self):
 +        zone = Zone('unit.tests.', [])
-+        for name, _type, value in (
-+            ('mail', 'A', '1.2.3.4'),
-+            ('www', 'A', '1.2.3.4'),
-+            ('other', 'A', '1.2.3.14'),
-+            ('mail', 'AAAA', '2601:642:500:e210:62f8:1dff:feb8:947a'),
++        for name, value in (
++            ('single', '10.0.4.7'),
++            ('sub', '10.0.2.7'),
++            ('www', '10.0.3.7'),
 +        ):
-+            data = {'ttl': 32, 'type': _type, 'value': value}
-+            zone.add_record(Record.new(zone, name, data))
-+
++            record = Record.new(
++                zone, name, {'ttl': 32, 'type': 'A', 'value': value}
++            )
++            zone.add_record(record)
 +        aa = AutoArpa('auto-arpa')
 +        aa.process_source_zone(zone, [])
 +
-+        # a single address is delegated, its PTR is at the root of the zone
-+        arpa = Zone('4.3.2.1.in-addr.arpa.', [])
-+        aa.populate(arpa)
-+        (ptr,) = arpa.records
-+        self.assertEqual('', ptr.name)
-+        self.assertEqual('4.3.2.1.in-addr.arpa.', ptr.fqdn)
-+        self.assertEqual(['mail.unit.tests.', 'www.unit.tests.'], ptr.values)
-+
-+        arpa = Zone(
-+            'a.7.4.9.8.b.e.f.f.f.d.1.8.f.2.6.0.1.2.e.0.0.5.0.2.4.6.0.1.0.6.2.ip6.arpa.',
-+            [],
-+        )
-+        aa.populate(arpa)
-+        (ptr,) = arpa.records
-+        self.assertEqual('', ptr.name)
-+        self.assertEqual(['mail.unit.tests.'], ptr.values)
-+
-     def test_single_value_A_with_space(self):
-         zone = Zone('unit.tests.', [])
- 
-```
-
-**File**: `tests/test_octodns_processor_spf.py` (modified, +48/-0)
-```diff
-@@ -444,6 +444,54 @@ def build_zone(value):
-                 processor.process_source_zone(zone, None)
-             resolver_mock.assert_called_once_with('example.com', 'TXT')
- 
-+    @patch('dns.resolver.resolve')
-+    def test_processor_ignores_case(self, resolver_mock):
-+        processor = SpfDnsLookupProcessor('test')
-+
-+        def build_zone(value):
-+            zone = Zone('unit.tests.', [])
-+            zone.add_record(
-+                Record.new(
-+                    zone, '', {'type': 'TXT', 'ttl': 86400, 'value': value}
-+                )
-+            )
-+            return zone
-+
-+        # 10 lookups is fine
-+        mechanisms = 'A MX:example.com ' * 5
-+        zone = build_zone(f'v=spf1 {mechanisms}IP4:192.0.2.0/24 -ALL')
-+        self.assertEqual(zone, processor.process_source_zone(zone, None))
-+
-+        # 11 is too many
-+        zone = build_zone(f'v=spf1 {mechanisms}Exists:example.com -ALL')
-+        with self.assertRaises(SpfDnsLookupException):
-+            processor.process_source_zone(zone, None)
-+
-+        # ptr is deprecated
-+        zone = build_zone('v=spf1 PTR ~all')
-+        with self.assertRaises(SpfValueException):
-+            processor.process_source_zone(zone, None)
-+
-+        # includes and redirects are followed
-+        txt_value_mock = MagicMock()
-+        txt_value_mock.to_text.return_value = f'"v=spf1 {mechanisms}-all"'
-+        resolver_mock.return_value = [txt_value_mock]
-+        for value in (
-+            'v=spf1 Include:example.com ~all',
-+            'v=spf1 REDIRECT=example.com',
++        # each address goes to the most specific zone that's configured
++        for name, sub_zones, expected in (
++            (
++                '0.10.in-addr.arpa.',
++                {'2', '7.4'},
++                {'7.3.0.10.in-addr.arpa.': ['www.unit.tests.']},
++            ),
++            (
++                '2.0.10.in-addr.arpa.',
++                set(),
++                {'7.2.0.10.in-addr.arpa.': ['sub.unit.tests.']},
++            ),
++            (
++                '7.4.0.10.in-addr.arpa.',
++                set(),
++                {'7.4.0.10.in-addr.arpa.': ['single.unit.tests.']},
++            ),
 +        ):
-+            resolver_mock.reset_mock()
-+            zone = build_zone(value)
-+            with self.assertRaises(SpfDnsLookupException):
-+                processor.process_source_zone(zone, None)
-+            resolver_mock.assert_called_once_with('example.com', 'TXT')
-+
-+        # a redirect is ignored when there's an all
-+        resolver_mock.reset_mock()
-+        zone = build_zone('v=spf1 Redirect=example.com -ALL')
-+        self.assertEqual(zone, processor.process_source_zone(zone, None))
-+        resolver_mock.assert_not_called()
-+
-     @patch('dns.resolver.resolve')
-     def test_processor_include_with_macro(self, resolver_mock):
-         processor = SpfDnsLookupProcessor('test')
++            arpa = Zone(name, sub_zones)
++            aa.populate(arpa)
++            self.assertEqual(expected, {r.fqdn: r.values for r in arpa.records})
 ```
 
 ---
 
-### Incident Patch 3: `f51b4e81` (2026-12-29)
-**Commit Message**: Merge pull request #1583 from praffulomg/fix/spf-term-case
+### Incident Patch 3: `a8ec92e9` (2026-12-30)
+**Commit Message**: Fix auto_arpa failing when an arpa zone and its sub-zone are both configured
 
-Fix SpfDnsLookupProcessor ignoring SPF terms with uppercase letters
-
-**File**: `.changelog/2a111d1521de4ae5aac4a37f63a2bf59.md` (added, +4/-0)
+**File**: `.changelog/4ddc8477f9d949819c0dba2aa3e69bf8.md` (added, +4/-0)
 ```diff
 @@ -0,0 +1,4 @@
 +---
 +type: patch
 +---
-+Fix `SpfDnsLookupProcessor` ignoring SPF mechanisms and modifiers written with uppercase letters
++Fix `auto_arpa` failing with `SubzoneRecordException` when an `arpa.` zone and one of its sub-zones are both configured, `PTR` records are now only added to the most specific zone
 ```
 
-**File**: `octodns/processor/spf.py` (modified, +2/-1)
+**File**: `docs/auto_arpa.md` (modified, +1/-1)
 ```diff
-@@ -101,7 +101,8 @@ def _check_dns_lookups(
-         if spf is None:
-             return lookups
+@@ -46,7 +46,7 @@ In order to add `PTR` records for a zone the `auto-arpa` source should be added
+     - ...
+ ```
  
--        terms = spf[len('v=spf1 ') :].split(' ')
-+        # Mechanism and modifier names are case-insensitive, https://datatracker.ietf.org/doc/html/rfc7208#section-4.6.1
-+        terms = spf[len('v=spf1 ') :].lower().split(' ')
-         has_all = any(term.lstrip('+-~?') == 'all' for term in terms)
+-The above will add `PTR` records for any `A` records previously seen with IP addresses 10.0.0.*.
++The above will add `PTR` records for any `A` records previously seen with IP addresses 10.0.0.*. When a more specific zone is configured as well, e.g. both `0.10.in-addr.arpa.` and `0.0.10.in-addr.arpa.`, each `PTR` record is only added to the most specific one.
  
-         for term in terms:
+ ## Example
+ 
 ```
 
-**File**: `tests/test_octodns_processor_spf.py` (modified, +48/-0)
+**File**: `octodns/processor/arpa.py` (modified, +3/-2)
 ```diff
-@@ -444,6 +444,54 @@ def build_zone(value):
-                 processor.process_source_zone(zone, None)
-             resolver_mock.assert_called_once_with('example.com', 'TXT')
- 
-+    @patch('dns.resolver.resolve')
-+    def test_processor_ignores_case(self, resolver_mock):
-+        processor = SpfDnsLookupProcessor('test')
+@@ -98,8 +98,9 @@ def populate(self, zone, target=False, lenient=False):
+         zone_name = zone.name
+         n = len(zone_name) + 1
+         for arpa, fqdns in self._records.items():
+-            # the zone itself can be an address, when a single one is delegated
+-            if arpa == zone_name or arpa.endswith(f'.{zone_name}'):
++            # the zone itself can be an address, when a single one is delegated,
++            # and addresses under a configured sub-zone belong to that zone
++            if zone.owns('PTR', arpa):
+                 name = arpa[:-n]
+                 # Note: this takes a list of (priority, ttl, fqdn) tuples and returns the ordered and uniqified list of fqdns.
+                 fqdns = self._order_and_unique_fqdns(fqdns, self.max_auto_arpa)
+```
+
+**File**: `tests/test_octodns_processor_arpa.py` (modified, +36/-0)
+```diff
+@@ -449,3 +449,39 @@ def test_wildcard_below_name(self):
+         self.assertEqual(
+             ['wildcard.sub.unit.tests.', 'www.unit.tests.'], ptr.values
+         )
 +
-+        def build_zone(value):
-+            zone = Zone('unit.tests.', [])
-+            zone.add_record(
-+                Record.new(
-+                    zone, '', {'type': 'TXT', 'ttl': 86400, 'value': value}
-+                )
-+            )
-+            return zone
-+
-+        # 10 lookups is fine
-+        mechanisms = 'A MX:example.com ' * 5
-+        zone = build_zone(f'v=spf1 {mechanisms}IP4:192.0.2.0/24 -ALL')
-+        self.assertEqual(zone, processor.process_source_zone(zone, None))
-+
-+        # 11 is too many
-+        zone = build_zone(f'v=spf1 {mechanisms}Exists:example.com -ALL')
-+        with self.assertRaises(SpfDnsLookupException):
-+            processor.process_source_zone(zone, None)
-+
-+        # ptr is deprecated
-+        zone = build_zone('v=spf1 PTR ~all')
-+        with self.assertRaises(SpfValueException):
-+            processor.process_source_zone(zone, None)
-+
-+        # includes and redirects are followed
-+        txt_value_mock = MagicMock()
-+        txt_value_mock.to_text.return_value = f'"v=spf1 {mechanisms}-all"'
-+        resolver_mock.return_value = [txt_value_mock]
-+        for value in (
-+            'v=spf1 Include:example.com ~all',
-+            'v=spf1 REDIRECT=example.com',
++    def test_sub_zones(self):
++        zone = Zone('unit.tests.', [])
++        for name, value in (
++            ('single', '10.0.4.7'),
++            ('sub', '10.0.2.7'),
++            ('www', '10.0.3.7'),
 +        ):
-+            resolver_mock.reset_mock()
-+            zone = build_zone(value)
-+            with self.assertRaises(SpfDnsLookupException):
-+                processor.process_source_zone(zone, None)
-+            resolver_mock.assert_called_once_with('example.com', 'TXT')
++            record = Record.new(
++                zone, name, {'ttl': 32, 'type': 'A', 'value': value}
++            )
++            zone.add_record(record)
++        aa = AutoArpa('auto-arpa')
++        aa.process_source_zone(zone, [])
 +
-+        # a redirect is ignored when there's an all
-+        resolver_mock.reset_mock()
-+        zone = build_zone('v=spf1 Redirect=example.com -ALL')
-+        self.assertEqual(zone, processor.process_source_zone(zone, None))
-+        resolver_mock.assert_not_called()
-+
-     @patch('dns.resolver.resolve')
-     def test_processor_include_with_macro(self, resolver_mock):
-         processor = SpfDnsLookupProcessor('test')
++        # each address goes to the most specific zone that's configured
++        for name, sub_zones, expected in (
++            (
++                '0.10.in-addr.arpa.',
++                {'2', '7.4'},
++                {'7.3.0.10.in-addr.arpa.': ['www.unit.tests.']},
++            ),
++            (
++                '2.0.10.in-addr.arpa.',
++                set(),
++                {'7.2.0.10.in-addr.arpa.': ['sub.unit.tests.']},
++            ),
++            (
++                '7.4.0.10.in-addr.arpa.',
++                set(),
++                {'7.4.0.10.in-addr.arpa.': ['single.unit.tests.']},
++            ),
++        ):
++            arpa = Zone(name, sub_zones)
++            aa.populate(arpa)
++            self.assertEqual(expected, {r.fqdn: r.values for r in arpa.records})
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1592** (2026-12-31): Fix provider fallbacks for sub-zone records in lenient zones (@ross)
+- **PR #1590** (2026-12-30): Fix auto_arpa failing when an arpa zone and one of its sub-zones are both configured (@praffulomg)
+- **PR #1589** (2026-12-30): Fix YamlProvider splitting a TXT string under values into characters (@praffulomg)
 - **PR #1586** (2026-12-29): Fix update and delete thresholds being ignored when set on a zone (@zaidazmi)
 - **PR #1585** (closed): Fix zone-level `update_pcent_threshold` and `delete_pcent_threshold` being ignored when planning (@jinwovo)
-- **PR #1583** (2026-12-29): Fix SpfDnsLookupProcessor ignoring SPF terms with uppercase letters (@praffulomg)
-- **PR #1582** (2026-12-29): Fix auto_arpa not creating the PTR record of a zone that is a single address (@praffulomg)
-- **PR #1581** (2026-12-29): Fix MailZoneValidator reporting SPF records that use redirect= as not terminated (@praffulomg)
-- **PR #1580** (2026-12-28): Accept SSHFP algorithm 6, Ed448 (@himavanthkar)
+- **PR #1584** (2026-12-30): Reject empty URLFWD path and target under strict (@AadityaBhuree)
 
 ---
 
@@ -1482,16 +1417,16 @@ Fix SpfDnsLookupProcessor ignoring SPF terms with uppercase letters
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in e5974b7b2ca247d0b0cda82366fbfac2.md
+## X. provider fallbacks for unsupported record features failing, or being skipped wit
 
 **RULE**:
-When implementing operations in `.changelog/e5974b7b2ca247d0b0cda82366fbfac2.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in octodns/octodns. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changelog/e620b349f9a445a091d92eafc3180e0c.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in octodns/octodns. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5b13e852`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `90802337`: provider fallbacks for unsupported record features failing, or being skipped with `ignore_subzone_adds`, for records at or under a configured sub-zone in a `lenient` zone. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changelog/e5974b7b2ca247d0b0cda82366fbfac2.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changelog/e620b349f9a445a091d92eafc3180e0c.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
@@ -1499,7 +1434,7 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 ---
 type: patch
 ---
-Fix `update_pcent_threshold` and `delete_pcent_threshold` being ignored when set on a zone, the provider's thresholds were always used
+Fix provider fallbacks for unsupported record features failing, or being skipped with `ignore_subzone_adds`, for records at or under a configured sub-zone in a `lenient` zone
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1509,4 +1444,4 @@ Fix `update_pcent_threshold` and `delete_pcent_threshold` being ignored when set
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5b13e852` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `90802337` are properly handled with clean fallback behavior.

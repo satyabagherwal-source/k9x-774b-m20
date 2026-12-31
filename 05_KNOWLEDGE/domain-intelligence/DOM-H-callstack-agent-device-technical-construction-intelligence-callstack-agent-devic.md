@@ -4,24 +4,24 @@
 {
   "source_repository": "callstack/agent-device",
   "source_url": "https://github.com/callstack/agent-device",
-  "source_version": "2fc626a0",
+  "source_version": "a11fa3eb",
   "license": "MIT",
-  "timestamp": "2026-12-24T15:00:13.104Z",
+  "timestamp": "2026-12-31T15:09:38.084Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-callstack-agent-device",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [callstack/agent-device](https://github.com/callstack/agent-device) (Revision: `2fc626a0`).  
-> **License**: MIT | **Timestamp**: `2026-12-24T15:00:13.104Z`  
+> **Provenance**: Harvested from [callstack/agent-device](https://github.com/callstack/agent-device) (Revision: `a11fa3eb`).  
+> **License**: MIT | **Timestamp**: `2026-12-31T15:09:38.084Z`  
 > **Learning ID**: `learn-github-callstack-agent-device`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), B (Product Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), F (Design Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 75%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from callstack/agent-device:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/callstack-agent-device-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/callstack/agent-device](https://github.com/callstack/agent-device))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T15:00:10.588Z  
+> **Harvest Timestamp**: 2026-12-31T15:09:35.691Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Open source device layer for AI coding agents: a CLI, MCP server, and typed Node.js API to control mobile, web, TV, wearables, and desktop apps on devices and simulators, locally or in the cloud.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 5879 stars
+- **Stars / Engagement**: 5954 stars
 
 ---
 
@@ -315,17 +315,11 @@ const SCROLL_SCRIPT_FLAG_MAP = new Map<string, ScriptFlagEntry>([
 ]);
 
 /**
- * `wait`'s capture-scope flags (#3197): the command declares them
- * (`SELECTOR_SNAPSHOT_FLAGS`) and they are recorded, so the script grammar
- * recognizes them too. Otherwise they land inside the positional list and the
- * wait parser refuses the line as selector-shaped text. Long spellings only:
- * this is the spelling the writer emits for `wait`, so nothing the recorder can
- * write needs an alias, and matching `-d`/`-s` would reclassify realistic
- * waited text (`wait text -s so funny`) to buy almost nothing — the only line
- * losing its old reading is one whose whole token is a literal long flag word,
- * which a hand-written script can spell with the selector wrapped instead.
+ * `wait` and `is` record the same capture flags (#3197, #6070). Only the long
+ * forms are script flags. Reading the CLI aliases would change the meaning
+ * of literal text such as `wait text -s so funny`.
  */
-const WAIT_SCRIPT_FLAG_MAP = new Map<string, ScriptFlagEntry>([
+const SELECTOR_CAPTURE_FLAG_MAP = new Map<string, ScriptFlagEntry>([
   ['--raw', { key: 'snapshotRaw', kind: 'boolean' }],
   ['--depth', { key: 'snapshotDepth', kind: 'int' }],
   ['--scope', { key: 'snapshotScope', kind: 'string' }],
@@ -369,13 +363,14 @@ type ScriptFlagEntry = {
   max?: number;
 };
 
-/** The commands whose script line carries flags (`scroll`, `wait`, `find`, `alert`). */
-export type ScriptFlagCommand = 'scroll' | 'wait' | 'find' | 'alert';
+/** The commands whose script line carries flags from the parse tables. */
+export type ScriptFlagCommand = 'scroll' | 'wait' | 'is' | 'find' | 'alert';
 
 /** Which script flag tokens each flag-carrying command reads. */
 const SCRIPT_FLAG_MAPS: Record<ScriptFlagCommand, Map<string, ScriptFlagEntry>> = {
   scroll: SCROLL_SCRIPT_FLAG_MAP,
-  wait: WAIT_SCRIPT_FLAG_MAP,
+  wait: SELECTOR_CAPTURE_FLAG_MAP,
+  is: SELECTOR_CAPTURE_FLAG_MAP,
   find: FIND_SCRIPT_FLAG_MAP,
   alert: ALERT_SCRIPT_FLAG_MAP,
 };
@@ -433,6 +428,7 @@ function parseScriptFlagValue(
 export function parseReplayCommandFlags(
   command: ScriptFlagCommand,
   args: string[],
+  quoted?: readonly boolean[],
 ): { positionals: string[]; flags: SessionAction['flags'] } {
   const positionals: string[] = [];
   const flags: SessionAction['flags'] = {};
@@ -440,7 +436,7 @@ export function parseReplayCommandFlags(
 
   for (let index = 0; index < args.length; index += 1) {
     const token = args[index]!;
-    const entry = flagMap.get(token);
+    const entry = quoted?.[index] ? undefined : flagMap.get(token);
     if (entry === undefined) {
       positionals.push(token);
       continue;
@@ -480,7 +476,113 @@ export function formatScriptArg(value: string): string {
 }
 
 // Use for literal values such as device labels where leading/trailing whitespace must survive round-trips.
-export function 
+export function formatScriptStringLiteral(value: string): string {
+  return JSON.stringify(value);
+}
+
+// Preserve readable CLI-ish script output for ordinary tokens while still quoting whitespace.
+function formatScriptArgQuoteIfNeeded(value: string): string {
+  return formatScriptToken(value, isBareScriptToken);
+}
+
+function formatScriptToken(value: string, canStayBare: (value: string) => boolean): st
+```
+
+### Core Architecture Module: `packages/apple-runner/src/runner-device-state-enrichment.ts`
+```
+import { AppError, type AppErrorDetails } from '@agent-device/kernel/errors';
+import { isCommandTimeoutError } from './host.ts';
+import {
+  classifyRunnerStartupFailure,
+  RUNNER_STARTUP_FAILURE_REASONS,
+  type IosRunnerDeviceStates,
+  type RunnerStartupFailureReason,
+} from './runner-error-classification.ts';
+
+/**
+ * The device's turn on a startup failure (#2683, #2690 review), applied by the session's startup
+ * catch so it reaches every path that stops a runner before it serves a command: a cold build, a warm
+ * derived cache that fails at install, or an external xctestrun that never launches. The phone's own
+ * state rides along as `details.developerDiskImage` on all of them, because it is a fact whoever is
+ * reading this failure wants.
+ *
+ * It becomes the *reason* only when the failure carries no reason of its own and no rule row matched.
+ * `devicectl` reports the image only while the tunnel is up and the phone is booted, so an
+ * unavailable reading that reached here is a fact about the device rather than a snapshot of a sleeping
+ * phone — but a failure that already named a cause, or that a row looked at and declined to name one
+ * for, outranks a state that may have been cleared before the failure was written down. And a command
+ * the host killed at its own deadline says nothing about the device either: the build that never
+ * finished cannot have been refused for want of developer support, so a timeout outranks a state too.
+ * An error that is not an `AppError` comes back untouched: a cancellation and a foreign failure keep
+ * their identity.
+ */
+export function enrichRunnerStartupFailureWithDeviceStates(
+  error: unknown,
+  states: IosRunnerDeviceStates | undefined,
+): unknown {
+  if (!states || !(error instanceof AppError)) return error;
+  const details: AppErrorDetails = {
+    ...error.details,
+    developerDiskImage: states.developerDiskImage,
+  };
+  if (states.passcodeRequired !== undefined) details.passcodeRequired = states.passcodeRequired;
+  const unclaimed = claimedStartupFailureReason(error) === undefined;
+  if (
+    unclaimed &&
+    states.developerDiskImage === 'unavailable' &&
+    !startupFailureRuleMatched(error) &&
+    !startupFailureHostDeadlineHit(error)
+  ) {
+    details.reason = RUNNER_STARTUP_FAILURE_REASONS.deviceDeveloperDiskImageUnavailable.reason;
+    details.hint = states.developerDiskImageHint;
+  } else if (
+    states.passcodeRequired === true &&
+    (unclaimed || typeof error.details?.runnerConnectFailureReason === 'string')
+  ) {
+    details.hint = 'Unlock the device and retry.';
+  }
+  return new AppError(error.code, error.message, details, error.cause);
+}
+
+/**
+ * The reason a startup failure already carries, discounting the placeholder the classifier publishes
+ * when nothing proved a cause. Without this discount the build catch's own
+ * `build_failed_unclassified` would read as a claimed cause and silence the device everywhere.
+ */
+function claimedStartupFailureReason(error: AppError): RunnerStartupFailureReason | undefined {
+  const reason = error.details?.reason;
+  const unclassified = RUNNER_STARTUP_FAILURE_REASONS.buildFailedUnclassified.reason;
+  return typeof reason === 'string' && reason !== unclassified
+    ? (reason as RunnerStartupFailureReason)
+    : undefined;
+}
+
+/**
+ * Whether the host's own execution deadline ended the command behind this failure. A build the host
+ * killed at `buildTimeoutMs` reaches the startup catch as `build_failed_unclassified` with nothing
+ * matched, and an unavailable image sitting on the device would then be named as the cause of a build
+ * that was simply too slow (#2690 review). A catch that published a classification carries the answer
+ * in `details.startupHostDeadlineHit` for the same reason it carries `startupRuleMatched`: its wrapper
+ * buries the tool error a level too deep to inspect. A failure that never passed through such a catch
+ * is read here, where the exec's own `timeoutMs` detail is still in reach.
+ */
+function startupFailureHostDeadlineHit(error: AppError): boolean {
+  const published = error.details?.startupHostDeadlineHit;
+  return typeof published === 'boolean' ? published : isCommandTimeoutError(error);
+}
+
+/**
+ * Whether a rule row already reached this failure. A catch that published a classification carries its
+ * own answer in `details.startupRuleMatched`, because its wrapper keeps the tool's text one level too
+ * deep for the rows to read again — re-classifying the wrapper would report "nothing matched" for a
+ * failure whose cause a row had just declined to name (#2690 review). A failure that never passed
+ * through such a catch is classified here, which is the same answer its own publisher would have given.
+ */
+function startupFailureRuleMatched(error: AppError): boolean {
+  const published = error.details?.startupRuleMatched;
+  return typeof published === 'boolean' ? published : classifyRunnerStartupFailure(error).matched;
+}
+
 ```
 
 ### Core Architecture Module: `packages/apple-runner/src/runner-lifecycle.ts`
@@ -497,8 +599,11 @@ import {
 } from '@agent-device/kernel/errors';
 import type { DeviceInfo } from '@agent-device/kernel/device';
 import type { ReadinessPhase } from '@agent-device/contracts/wait';
-import { emitDiagnostic } from './host.ts';
-import { RUNNER_STARTUP_TIMEOUT_MS } from './runner-startup-transport.ts';
+import { emitDiagnostic, getRequestDeadlineMs } from './host.ts';
+import {
+  isPhysicalAppleRunnerDevice,
+  resolveDefaultRunnerStartupTimeoutMs,
+} from './runner-startup-transport.ts';
 import { RUNNER_COMMAND_TIMEOUT_MS } from './runner-transport.ts';
 import {
   type RunnerSession,
@@ -509,6 +614,7 @@ import {
   markRunnerSessionServed,
   readRunnerSessionLiveness,
 } from './runner-session.ts';
+import { normalizeRunnerStartupTimeoutMs } from './runner-session-types.ts';
 import {
   assertRunnerRequestActive,
   callerDeadlineExpired,
@@ -517,6 +623,7 @@ import {
   type RunnerCommand,
 } from './runner-contract.ts';
 import {
+  RUNNER_STARTUP_FAILURE_REASONS,
   isRetryableRunnerError,
   shouldRetainRunnerSession,
   isRunnerPreSendRefusal,
@@ -544,6 +651,8 @@ import {
   commitRunnerRecycle,
   hasRunnerRequestTouchedSession,
   markRunnerRequestTouchedSession,
+  readRunnerStartupFailure,
+  recordRunnerStartupFailure,
   runnerRecycleLedgerKey,
   tryBeginRunnerRecycle,
 } from './runner-recycle-ledger.ts';
@@ -627,6 +736,10 @@ async function runPrepareAttempt(params: {
   const { device, command, options, signal, attempt, recoveryReason, suspect } = params;
   const connectStartedAt = Date.now();
   assertRunnerStartAdmitsPreparation(device.id, options.startAdmission);
+  const prior = readRunnerStartupFailure(runnerRecycleLedgerKey(options, command), device.id);
+  if (prior?.blocksNewStart && readRunnerSessionLiveness(device.id)?.liveness !== 'ready') {
+    throw prior.error;
+  }
   let sessionPhaseTimeouts: PrepareDeadlinePhaseTimeouts;
   try {
     sessionPhaseTimeouts = readPrepareDeadlinePhaseTimeouts(options, 'runner_session');
@@ -705,6 +818,12 @@ async function handlePrepareHealthFailure(params: {
       }),
     };
   }
+  if (
+    options.prepareDeadline === undefined &&
+    isExhaustedPhysicalStartupFailure(device, session, appErr)
+  ) {
+    return await failExhaustedPhysicalStart(params, appErr, 'prepare_runner_health_failed');
+  }
   if (!shouldRetryPrepareRunnerHealthFailure(appErr)) {
     throw error;
   }
@@ -753,32 +872,7 @@ async function recoverBadCachedRunnerArtifact(params: {
     ...options,
     cleanStaleBundles: true,
     forceRunnerXctestrunRebuild: true,
-    ...readPrepareDeadlinePhaseTimeouts(options, 'runner_rebuild'),
-  });
-  const connectMs = Date.now() - connectStartedAt;
-  try {
-    const recovered = await runPrepareHealthCheck(
-      device,
-      rebuiltSession,
-      command,
-      options,
-      signal,
-      connectMs,
-      { recoveryReason: reason },
-    );
-    emitDiagnostic({
-      level: 'info',
-      phase: 'ios_runner_prepare_bad_cache_recovered',
-      data: {
-        command: command.command,
-        commandId: command.commandId,
-        sessionId: rebuiltSession.sessionId,
-        xctestrunPath: rebuiltSession.xctestrunArtifact?.xctestrunPath,
-        reason,
-      },
-    });
-    return recordPrepareResult(device, recovered);
-  } catch (err
+    ...readPrepareDeadlinePhaseTimeouts(options, 'r
 ```
 
 ### Core Architecture Module: `packages/capture-kit/src/app-log-redaction-worker.ts`
@@ -1443,62 +1537,17 @@ function foldPolicyFor(seed: NodeSeed): 'cursor-projected' | 'plain-viewport' {
 
 ```
 
-### Core Architecture Module: `packages/capture-kit/src/ios-snapshot-engine/conformance-harness.fixtures.ts`
-```
-import { execFileSync } from 'node:child_process';
-import fs from 'node:fs';
-import path from 'node:path';
-import { mkdtempForTestSync } from '../tmp-dir.fixtures.ts';
-import { shellQuoteIfNeeded } from '@agent-device/kernel/device-shell';
-import type { compareDifferentialCases } from './conformance-harness.ts';
-
-type DifferentialCase = Parameters<typeof compareDifferentialCases>[0][number];
-
-export function swiftToolchainAvailable(): boolean {
-  if (process.platform !== 'darwin') return false;
-  /* c8 ignore start */
-  try {
-    execFileSync('swift', ['--version'], { stdio: 'ignore' });
-    return true;
-  } catch {
-    return false;
-  }
-  /* c8 ignore stop */
-}
-
-export function writeDifferentialFailureArtifact(input: {
-  testCase: DifferentialCase;
-  seed: number;
-  counterexamplePath: string;
-}): { directory: string; casePath: string; replayCommand: string } {
-  const directory = mkdtempForTestSync('ios-snapshot-fuzz-');
-  const casePath = path.join(directory, 'case.json');
-  fs.writeFileSync(casePath, JSON.stringify({ cases: [input.testCase] }, null, 2) + '\n');
-  const replayCommand = [
-    'node --experimental-strip-types',
-    'packages/capture-kit/src/ios-snapshot-engine/replay.ts',
-    shellQuoteIfNeeded(casePath),
-  ].join(' ');
-  fs.writeFileSync(
-    path.join(directory, 'replay-command.txt'),
-    replayCommand + '\nseed=' + String(input.seed) + '\npath=' + input.counterexamplePath + '\n',
-  );
-  return { directory, casePath, replayCommand };
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5910** (2026-12-24): **Restore XCTest Nightly for the iPhone fill focus read budget**
-  *Symptoms*: The iPhone full suite failed on [December 23](https://github.com/callstack/agent-device/actions/runs/51248000497/job/158300196539) and [December 24](https://github.com/callstack/agent-device/actions/runs/51510072769/job/159189098490). Both runs counted 18 field reads against the limit of 17 in `testFillThatRaisesTheSoftwareKeyboardReusesTheReadThatConfirmedFocus` at `RunnerTests+TextEntryLatencyTests.swift:193`.  The assertion runs after the software keyboard appears, the field contains the requested text and the focus log confirms one poll. Identify the extra read on that route. Check whether the runner rereads the field or the fixture counts unrelated accessibility work.  Keep the one-poll focus proof, the typed value and the read budget. Demonstrate that the test catches a redundant field read and that the iPhone suite passes with the fix. No dependency on a physical phone.
+- **Issue #6199** (2026-12-31): **Android type skips the requested --delay-ms after Enter in multiline text**
+  *Symptoms*: ## Reproduction  On `main` at 757da03c3b94793d182f1b974d9d3cd10a846c82, use the existing `withFakeAdb` fixture in `packages/platform-android/src/__tests__/text-input.test.ts`. Start Vitest's fake clock at 0, record `Date.now()` for each `shell input` call, and run `typeAndroid(device, '\na\n\nb\n', 50)` while advancing the timers.  | Input | Enter | a | Enter | Enter | b | Enter | | --- | ---: | ---: | ---: | ---: | ---: | ---: | | Observed (ms) | 50 | 50 | 100 | 150 | 150 | 200 | | Expected (ms) | 0 | 50 | 100 | 150 | 200 | 250 |  The first empty line consumes a delay before any input. The first character after Enter gets no delay. This measures host dispatch timing on Debian 13 with Node 24.22.3 and a fake ADB provider. No device was involved.  ## Expected behavior  Honor the explicit delay between each pair of text or Enter events. Leading, consecutive and trailing newlines should each send one Enter, with no wait before the first event or after the last. Preserve unpaced input when the delay is zero.  ## Dependencies  None. This is independent of the automatic pacing proposal in #6140. 
 
-- **Issue #5908** (2026-12-24): **Replay rejects a recorded .ad header when the device name ends in a space**
-  *Symptoms*: ## Problem  A valid recorded `.ad` header can prevent replay and local Maestro export. The session writer [quotes the device name as a JSON string](https://github.com/callstack/agent-device/blob/17b98ad60ae49e2bff0d54cece28c95eff73928e/packages/daemon/src/core/session-script-writer.ts#L535). When the name ends in a space, the metadata reader accepts the field, but the action parser treats the closing quote as the start of another argument and rejects the whole script.  ## Reproduction  I used Debian 13, Node 24.22.3 and `17b98ad60ae49e2bff0d54cece28c95eff73928e` with the built CLI and locally packed `@agent-device/maestro` 0.22.12-dev. No device or SDK is needed.  ```sh cat >example.ad <<'AD' context platform=android device="Pixel QA " kind=emulator theme=unknown open com.example.app --relaunch click text="Continue" AD node bin/agent-device.mjs replay export example.ad --json ```  Exit 1. The response contains this error.  ```text INVALID_ARGS Invalid replay script line: context platform=android device="Pixel QA " kind=emulator theme=unknown ```  Removing the one space before the closing quote gives exit 0 and a Maestro flow with `launchApp` and `tapOn`. I also reproduced the same error through `parseReplayInput` without a plugin.  ## Expected behavior  Both spellings should export the same flow. The parser should keep the declared platform and the action line numbers, treat the quoted name as metadata, and still reject broken quotes in action arguments. This is separate from
+- **Issue #6196** (2026-12-31): **Android type and fill turn a literal %s into a space on the adb shell route**
+  *Symptoms*: ## Problem  The Android shell fallback sends a literal `%s` and a space identically when the two characters fall in one chunk. Android's [InputShellCommand.sendText](https://github.com/aosp-mirror/platform_frameworks_base/blob/main/services/core/java/com/android/server/input/InputShellCommand.java#L374-L388) decodes each `%s` as a space. Input can silently change depending on where the eight-character chunk boundary lands.  ## Reproduction  On `757da03c3b94793d182f1b974d9d3cd10a846c82`, use `withFakeAdb` in `packages/platform-android/src/__tests__/text-input.test.ts`. For each `shell input text` call, decode `args[3].replaceAll('%s', ' ')` separately, as in the delayed React Native test. Concatenate the results.  | Call | Actual text | Expected text | | --- | --- | --- | | `typeAndroid(device, '1234567%s %s%s')` | `"1234567%s   "` | `"1234567%s %s%s"` | | `fillAndroid(device, 10, 10, 'x=%s.')` | `"x= ."` | `"x=%s."` |  The first pair straddles two commands and survives. The next two become spaces.  I ran `pnpm exec vitest run packages/platform-android/src/__tests__/text-input.test.ts --maxWorkers=1` on Linux with Node 24.22.3 and two added regression cases. Both failed and the 13 existing tests passed. I also replayed the arguments through the AOSP decoding loop in Java 21. This is a host reproduction with fake ADB, without a device.  ## Expected behavior  Preserve literal `%s` in both commands, including consecutive pairs and pairs next to spaces. Keep the existing space enc
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1515,1128 +1564,1227 @@ export function writeDifferentialFailureArtifact(input: {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8e92761e` (2026-12-24)
-**Commit Message**: fix(open): report a confirmed app exit after initial snapshot failure (#5901)
+### Incident Patch 1: `8c29bb98` (2026-12-29)
+**Commit Message**: fix(ios): give a retried alert accept the first attempt's budget (#6130)
 
-* fix(open): report a confirmed app exit after initial snapshot failure
+A retry of alert accept or dismiss after a typed absence got what was left of
+the 2 s retry window, at least 1.5 s, as its XCTest runner budget and
+watchdog. An attempt that meets the prompt has to find the button, press it
+and confirm the dismissal, which takes 1.5 to 1.8 s on an iOS 26.2 simulator,
+so the retry ended in ALERT_DEADLINE_EXCEEDED or MAIN_THREAD_TIMEOUT after the
+button had been pressed.
 
-Keep the session open. Read the named app state only after capture fails, and suggest crash or log diagnostics the target supports. Android checks ActivityManager package importance so a background app cannot be mistaken for an exit.
+Every attempt now gets the first attempt's budget. The retry window still
+bounds when an attempt may start.
 
-* fix(open): preserve launch guidance for unresolved URL prompts
-
-* fix(open): point confirmed app exits to crash evidence
-
-* fix(open): confirm exit on system-only Android snapshots
-
-* fix(open): confirm an Android exit from the system's exit records
-
-A missing process also describes an app that never started, and the capture
-after a crash shows the launcher or the app behind it. Read the exit records
-of the launch when the snapshot does not show the app, and end the wait of
-am start -W, which does not return while the crash dialog is up.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* fix(open): prove an Android exit or keep the result, and limit the launch wait
-
-A pending-launch watch could end a healthy launch, and an exit record alone
-could describe an earlier process, another user or a rec
-
-**File**: `packages/command-surface/src/management/app.ts` (modified, +2/-2)
+**File**: `packages/contracts/src/alert-contract.ts` (modified, +5/-5)
 ```diff
-@@ -45,7 +45,7 @@ const appsCommandMetadata = defineFieldCommandMetadata(
+@@ -2,11 +2,11 @@ import type { ReasonTable } from '@agent-device/kernel/errors';
  
- const openCommandMetadata = defineFieldCommandMetadata(
-   'open',
--  'Boot the selected device when needed, then open an app, deep link, or URL in a session. With a known app, start with open: an open with an app, URL, or surface returns the initial interactive snapshot with refs (or initialSnapshotError: then run snapshot); set snapshot false to skip it. An open with no target sets up the device and session and captures nothing. Do not probe with devices or apps first; list them only for an unknown app id, and never guess one. The app or URL inputs select the foreground automation target. Remote daemons refuse file: URLs in open targets and launch URLs with reason REMOTE_HOST_INPUT_DENIED. Local web content is supported over HTTP(S).',
-+  'Boot the selected device when needed, then open an app, deep link, or URL in a session. With a known app, start with open: an open with an app, URL, or surface returns the initial interactive snapshot with refs (or initialSnapshotError: see warning); set snapshot false to skip it. An open with no target sets up the device and session and captures nothing. Do not probe with devices or apps first; list them only for an unknown app id, and never guess one. The app or URL inputs select the foreground automation target. Remote daemons refuse file: URLs in open targets and launch URLs with reason REMOTE_HOST_INPUT_DENIED. Local web content is supported over HTTP(S).',
-   {
-     app: stringField('App name, bundle id, package, or URL.'),
-     url: stringField('Optional URL passed with an app shell.'),
-@@ -216,7 +216,7 @@ export const openCommandFacet = defineCommandFacet({
-     summary: 'Open an app, deep link or URL, save replays',
-     searchHint: 'relaunch',
-     cliDetail:
--      "Use --platform android --serial apksim:<instance> to run a trusted APK or installed package on the daemon host with the experimental Android CLI simulator (ANDROID_CLI_APKSIM=1). Remote daemons and leased sessions reject APKSim requests. If another process already runs that package on the instance, a plain open attaches without a restart, and close leaves the app running. Attach before you open a link in it. An app that another agent-device daemon launched returns DEVICE_IN_USE. Launches are headless by default. Use --launch-args=--window for a window. APKSim reads intent extras from --launch-args, one word per flag: --launch-args=--es --launch-args=route --launch-args=settings passes the string extra route=settings. It reads --es KEY VALUE, --ez KEY true|false and --ei KEY INT32. An extra with a missing key or value, or a value of the wrong type, returns INVALID_ARGS. Other extra types return UNSUPPORTED_OPERATION. APKSim opens a URL only in the app: use open <package> <url>, or open <url> after the app is open. If the app has no activity for the URL, open fails with reason android_apksim_link_not_opened. Intent extras cannot be combined with a URL. Use --platform to bind URL/deep-link opens to the target platform. For local or Limrun iOS simulator initial stdout/stderr, put --launch-console <path> on this open command, for example agent-device open \"Agent Device Tester\" --platform ios --launch-console artifacts/launch-console.log. Expo Go/dev-client shells accept host + URL, for example agent-device open \"Expo Go\" exp://127.0.0.1:8081 --platform ios. iOS supports --surface app|springboard (SpringBoard targets the Home Screen and system UI without launching an app). macOS also supports --surface app|frontmost-app|desktop|menubar. Start Metro in the project directory, then run open <app> --metro-port 8085 there. It verifies /status and the project root, then forwards localhost:8085 on Android ADB or Limrun iOS until close or disconnect. --no-metro-reverse keeps localhost and verification but leaves the route to you. An explicit --metro-host or --bundle-url skips Metro verification and forwarding. Android still reverses a localhost URL unless --no-metro-reverse covers its port. --metro-host/--metro-port/--bundle-url choose the app's Metro server and save that address for later metro reload calls in the same session. A fresh open without Metro hints clears an older same-name binding; close also clears it. --launch-url supplies the app's launch URL; it does not select the reload server. A later open without these flags applies the hints and launch URL again only when it opens the same app; it opens another app without them. An open that passes hints for another app also removes the earlier hints from the app an earlier open applied them to. On Android with local Metro or on an iOS simulator without --launch-url, open connects a detected Expo development client through its expo-development-client URL, with disableAutoLaunch=1 so the dev menu stays closed at launch; Expo also saves that as the app's show-at-launch setting. The app must declare a single exp+<slug> scheme that no other installed app owns. If detection is inc
+ export const ALERT_POLL_INTERVAL_MS = 300;
+ /**
+- * The minimum budget for a retry of `alert accept` or `alert dismiss` through the XCTest runner.
+- * A read cut off by the runner's main-thread watchdog is reported as `MAIN_THREAD_TIMEOUT`, not
+- * absence. Live late-prompt reads were accepted up to 1492 ms; three were cut off at 1502–1610 ms.
+- * It is also the floor of the budget `alert get` sends the runner. `alert wait` and the macOS
+- * helper do not use it.
++ * The floor of the budget `alert get` sends the XCTest runner. A read cut off by the runner's
++ * main-thread watchdog is reported as `MAIN_THREAD_TIMEOUT`, not absence. `alert accept`,
++ * `alert dismiss`, `alert wait` and the macOS helper do not use it: an accept or dismiss attempt
++ * also presses and confirms, which live runs measured at 1.5 to 1.8 s on a simulator, so it gets
++ * the action's own attempt budget instead.
+  */
+ export const ALERT_MIN_READ_BUDGET_MS = 1_500;
+ export const DEFAULT_ALERT_TIMEOUT_MS = 10_000;
 ```
 
-**File**: `packages/contracts/src/app-state-runtime.ts` (modified, +7/-5)
+**File**: `packages/platform-apple/src/__tests__/alert.test.ts` (modified, +42/-6)
 ```diff
-@@ -1,17 +1,19 @@
- import type { AppleApplicationState } from '@agent-device/kernel/snapshot';
- import type { LocalInteractorOperationResolver } from './interactor-operation-binding.ts';
- 
--/** Which app a session-scoped read is about; the Android foreground read needs nothing. */
--export type AppStateRuntimeInput = Readonly<{ appBundleId?: string }>;
-+/**
-+ * A named app requests its live state. Android answers it only for one launch, which
-+ * `launchedAtMs` of the open outcome identifies. An unscoped Android read asks for the foreground app.
-+ */
-+export type AppStateRuntimeInput = Readonly<{ appBundleId?: string; launchedAtMs?: number }>;
- 
- /** Neutral foreground identity returned by a selected platform/provider runtime. */
- export type AppStateRuntimeResult = Readonly<{
-   package?: string;
-   activity?: string;
-   /**
--   * Apple: how the app named by the input is running, as a live runner reads it. It says nothing
--   * about which app is frontmost; a session app in a background state has left the foreground.
--   * Absent when no runner session is live to ask, so the read never starts one.
-+   * Apple reports the named app's state from an already live runner. Android reports only
-+   * `notRunning`, when the system recorded that the process of the named launch ended by itself.
-    */
-   applicationState?: AppleApplicationState;
- }>;
-```
-
-**File**: `packages/contracts/src/application-lifecycle-runtime-plan.ts` (modified, +7/-0)
-```diff
-@@ -27,11 +27,18 @@ export function resolveOpenApplicationRuntimeUse(input: {
-     : openApplicationRuntimeUse;
- }
- 
-+/** An initial capture that failed or does not show the app can need a live state read and recovery guidance. */
-+export const openSnapshotFailureUse = defineUse({
-+  required: [],
-+  conditional: ['appState', 'pullDebugCrashes', 'appLogStart'],
-+});
-+
- export const openApplicationRuntimePlanUses = Object.freeze([
-   openApplicationRuntimeUse,
-   openApplicationWithRuntimeHintApplyUse,
-   openApplicationWithRuntimeHintClearUse,
-   openApplicationWithRuntimeHintApplyAndClearUse,
-+  openSnapshotFailureUse,
- ] as const);
- 
- /** The normal lifecycle binding used by close when no native runtime-hint cleanup is pending. */
-```
-
-**File**: `packages/contracts/src/application-lifecycle-runtime.ts` (modified, +2/-0)
-```diff
-@@ -289,6 +289,8 @@ export type LaunchConfirmationAbsent = Readonly<{
- type OpenApplicationOutcomeBase = Readonly<{
-   /** The app the open reached. The daemon reads it only when the input carried no `appBundleId`. */
-   appBundleId?: string;
-+  /** `performance.now()` at the launch, from an owner whose `appState` can tell how it ended. */
-+  launchedAtMs?: number;
-   /** The owner dispatched a URL without identifying its handler. */
-   urlHandlerUnknown?: true;
-   /** Launching the app before sending a URL can restart a running instance. */
-```
-
-**File**: `packages/daemon/src/sessions/session-lifecycle/internal/__tests__/session-open-snapshot.test.ts` (modified, +254/-0)
-```diff
-@@ -14,6 +14,7 @@ import {
-   makeSessionStore,
-   makeSession,
-   makeAndroidEmulator,
-+  makeAppleSimulator,
- } from './session-open-runtime.fixtures.ts';
- import { AppError } from '@agent-device/kernel/errors';
- import type { DaemonRequest } from '../../../../core/daemon-request.ts';
-@@ -24,6 +25,7 @@ import {
- 
- const inspectFacts = vi.fn();
- const bindDevice = vi.fn();
-+const LAUNCHED_AT_MS = 1_750_000_000_000;
- let sessionStore: ReturnType<typeof makeSessionStore>;
- let ref: ReturnType<typeof sessionStore.publish>;
- 
-@@ -76,6 +78,7 @@ test('passes a failed open response through untouched', async () => {
-     ref,
-     logPath: '/tmp/daemon.log',
-     sessionStore,
-+    launchedAtMs: LAUNCHED_AT_MS,
-     openResponse: failedOpenResponse,
-     inspectFacts,
-     bindDevice,
-@@ -94,6 +97,7 @@ test('skips target activation after an unreadable tvOS launch probe', async () =
-     ref: sessionStore.publish('tv', makeSession('tv', TVOS_SIMULATOR)),
-     logPath: '/tmp/daemon.log',
-     sessionStore,
-+    launchedAtMs: LAUNCHED_AT_MS,
-     openResponse,
-     inspectFacts,
-     bindDevice,
-@@ -114,6 +118,7 @@ test('attaches the initial INTERACTIVE snapshot by delegating to the existing sn
-     ref,
-     logPath: '/tmp/daemon.log',
-     sessionStore,
-+    launchedAtMs: LAUNCHED_AT_MS,
-     openResponse: okOpenResponse,
-     inspectFacts,
-     bindDevice,
-@@ -143,6 +148,252 @@ test('attaches the initial INTERACTIVE snapshot by delegating to the existing sn
-   });
+@@ -183,7 +183,7 @@ test('an exhausted accept carries the scoped-snapshot fallback the agent needs n
+   assert.match(String(error.details?.hint), /scoped snapshot/i);
  });
  
-+function openedApp(
-+  target = 'com.example.app',
-+  confirmation?: Record<string, unknown>,
-+  address = 'demo',
-+  device: Parameters<typeof makeSession>[1] = makeAppleSimulator(),
-+  launchedAtMs: number | null = LAUNCHED_AT_MS,
-+) {
-+  sessionStore = makeSessionStore();
-+  const appBundleId = 'com.example.app';
-+  const opened = sessionStore.publish(address, {
-+    ...makeSession(address, device),
-+    appBundleId,
+-test('an action gives every retry at least the minimum read budget', async () => {
++test('an action gives every retry the first attempt budget', async () => {
+   vi.useFakeTimers();
+   mockRunner.mockRejectedValue(runnerAbsence());
+ 
+@@ -202,9 +202,45 @@ test('an action gives every retry at least the minimum read budget', async () =>
+   await outcome;
+   const budgets = mockRunner.mock.calls.map((call) => (call[1] as { timeoutMs: number }).timeoutMs);
+   assert.ok(budgets.length >= 2, 'the act loop never retried');
+-  for (const budget of budgets.slice(1)) {
+-    assert.ok(budget >= ALERT_MIN_READ_BUDGET_MS, `retry started with only ${budget} ms`);
+-  }
++  assert.deepEqual(new Set(budgets), new Set([DEFAULT_ALERT_TIMEOUT_MS]));
++});
++
++// A live simulator run: the tap that raises a permission prompt and `alert accept` go back to
++// back, the first attempt answers absence in 80 ms, and the retry needs 1.6 to 1.7 s to find the
++// button, press it and confirm the dismissal. The runner ends an attempt at its budget.
++test('a retry that meets the prompt has the budget to press it and confirm the dismissal', async () => {
++  vi.useFakeTimers();
++  const pressAndConfirmMs = 1_700;
++  mockRunner.mockImplementation(async (_device, command) => {
++    if (mockRunner.mock.calls.length === 1) {
++      await new Promise((resolve) => setTimeout(resolve, 80));
++      throw runnerAbsence();
++    }
++    const budgetMs = (command as { timeoutMs: number }).timeoutMs;
++    await new Promise((resolve) => setTimeout(resolve, Math.min(budgetMs, pressAndConfirmMs)));
++    if (budgetMs < pressAndConfirmMs) {
++      throw new AppError('ALERT_DEADLINE_EXCEEDED', 'alert accept exhausted its deadline', {
++        runnerErrorCode: 'ALERT_DEADLINE_EXCEEDED',
++        dispatched: 'unknown',
++      });
++    }
++    return { message: 'accepted' };
 +  });
-+  return composeOpenWithInitialSnapshot({
-+    createCommandSurface: fakeCreateCommandSurface,
-+    platformServices: daemonPlatformServicesFixture(),
-+    req: baseRequest({
-+      session: address,
-+      positionals: confirmation ? [target, 'demo://cart'] : [target],
-+    }),
-+    ref: opened,
-+    logPath: '/tmp/daemon.log',
-+    sessionStore,
-+    launchedAtMs: launchedAtMs ?? undefined,
-+    openResponse: {
-+      ok: true,
-+      data: {
-+        session: address,
-+        appBundleId,
-+        ...confirmation,
-+        warnings: [confirmation ? 'Check with alert get' : 'earlier'],
-+      },
-+    },
-+    inspectFacts,
-+    bindDevice,
-+  });
-+}
 +
-+const captureError = {
-+  code: 'COMMAND_FAILED',
-+  message: 'capture failed',
-+  hint: 'Retry snapshot -i',
-+  diagnosticId: 'diag-1',
-+  details: { reason: 'runner_unavailable', phase: 'capture' },
-+};
++  const outcome = actOnAppleAlert(
++    IOS_SIMULATOR,
++    runnerOptions,
++    'accept',
++    undefined,
++    process.env,
++  ).then(
++    (value) => value,
++    (error: unknown) => error,
++  );
++  await vi.advanceTimersByTimeAsync(5_000);
 +
-+test.each([
-+  [true, false, 'demo', 'Run agent-device debug crashes --session demo'],
-+  [
-+    false,
-+    true,
-+    'default',
-+    'Run agent-device logs clear --restart --session default, then agent-device open com.example.app --relaunch --session default, then agent-device logs path --session default (or agent-device logs read --session default for a remote daemon).',
-+  ],
-+  [false, false, 'demo', undefined],
-+] as const)(
-+  'a confirmed exit recommends only admitted evidence (crashes=%s, logs=%s, session=%s)',
-+  async (crashes, logs, address, hint) => {
-+    dispatchSnapshotViaRuntime.mockResolvedValue({ ok: false, error: captureError });
-+    const appState = vi.fn(async () => ({ applicationState: 'notRunning' }));
-+    bindDevice.mockResolvedValue({
-+      operations: { appState },
-+      facts: {
-+        pullDebugCrashes: { available: crashes },
-+        appLogStart: { available: logs },
-+      },
-+    });
-+    const result = await openedApp(undefined, undefined, address);
-+    expect(appState).toHaveBeenCalledExactlyOnceWith({
-+      appBundleId: 'com.example.app',
-+      launchedAtMs: LAUNCHED_AT_MS,
-+    });
-+    expect(result).toMatchObject({
-+      ok: true,
-+      data: {
-+        warnings: [
-+          'earlier',
-+          hint
-+            ? `The session is open, but the app exited after launch. ${hint}`
-+            : 'The session is open, but the app exited after launch.',
-+        ],
-+        initialSnapshotError: {
-+          ...captureError,
-+          hint,
-+          details: {
-+            phase: 'capture',
-+            reason: 'app_exited_after_launch',
-+            snapshotReason: 'runner_unavailable',
-+          },
-+        },
-+      },
-+    });
-+    expect(sessionStore.get(address)?.appBundleId).toBe('com.example.app');
-+  },
-+);
-+
-+test('a thrown capture error also reports a confirmed exit without a prior reason', async () => {
-+  dispatchSnapshotViaRuntime.mockRejectedValue(new AppError('COMMAND_FAILED', 'capture failed'));
-+  bindDevice.mockResolvedValue({
-+    operations: { appState: async () => ({ applicationState: 'notRunning' }) },
-+    facts: { pullDebugCrashes: { available: true }, appLogStart: { available: false } },
-+  })
++  assert.deepEqual(await outcome, { message: 'accepted' });
++  assert.equal(mockRunner.mock.calls.length, 2);
+ });
+ 
+ test('a runner action still reaches a prompt that appears 0.8 s into its window', async () => {
+@@ -229,7 +265,7 @@ test('a runner action still reaches a prompt that appears 0.8 s into its window'
+ 
+   assert.deepEqual(await outcome, { accepted: true });
+   const lastRead = mockRunner.mock.calls.at(-1)?.[1] as { timeoutMs: number };
+-  assert.ok(lastRead.timeoutMs >= ALERT_MIN_READ_BUDGET_MS);
++  assert.equal(lastRead.timeoutMs, DEFAULT_ALERT_TIMEOUT_MS);
+ });
+ 
+ test('a slow first action read still retries within the two-second window', async () => {
+@@ -259,7 +295,7 @@ test('a slow first action read still retries within the two-second window', asyn
+   const retryCall = mockRunner.mock.calls[1];
+   assert.ok(retryCall);
+   const retry = retryCall[1] as { timeoutMs: number };
+-  assert.equal(retry.timeoutMs, ALERT_MIN_READ_BUDGET_MS);
++  assert.equal(retry.timeoutMs, DEFAULT_ALERT_TIMEOUT_MS);
+ });
+ 
+ // The whole point of typing absence: a backend that failed for any other reason must not be
 ```
 
-**File**: `packages/daemon/src/sessions/session-lifecycle/internal/session-open-execution.ts` (modified, +7/-1)
+**File**: `packages/platform-apple/src/alert.ts` (modified, +7/-10)
 ```diff
-@@ -99,7 +99,12 @@ const OPEN_CLAIM_REASONS = {
- } as const satisfies ReasonTable<'open'>;
- 
- export type SessionOpenResult =
--  | Readonly<{ type: 'opened'; response: DaemonResponse; ref: SessionRef }>
-+  | Readonly<{
-+      type: 'opened';
-+      response: DaemonResponse;
-+      ref: SessionRef;
-+      launchedAtMs: number | undefined;
-+    }>
-   | Readonly<{ type: 'response'; response: DaemonResponse }>;
- 
- type OpenTiming = OpenApplicationTiming & { totalDurationMs?: number };
-@@ -466,6 +471,7 @@ async function dispatchAndPublishOpen(
-   return {
-     type: 'opened',
-     ref: nextRef,
-+    launchedAtMs: outcome.launchedAtMs,
-     response: {
-       ok: true,
-       data: { ...openResult, ...forward.report },
-```
-
-**File**: `packages/daemon/src/sessions/session-lifecycle/internal/session-open-snapshot.ts` (modified, +141/-35)
-```diff
-@@ -1,6 +1,14 @@
- import type { DaemonResponse } from '@agent-device/kernel/contracts';
- import type { DaemonPlatformServices } from '../../../core/platform-services.ts';
--import { normalizeError, type NormalizedError } from '@agent-device/kernel/errors';
-+import {
-+  normalizeError,
-+  type NormalizedError,
-+  type ReasonTable,
-+} from '@agent-device/kernel/errors';
-+import { shellQuoteIfNeeded } from '@agent-device/kernel/device-shell';
-+import { readSerializedSnapshotCaptureAnnotations } from '@agent-device/contracts/capture';
-+import { isDeepLinkTarget } from '@agent-device/contracts/command';
-+import { openSnapshotFailureUse } from '@agent-device/contracts/application-lifecycle-runtime-plan';
- import type { CreateDaemonCommandSurface } from '@agent-device/contracts/daemon-command-surface';
- import { dispatchSnapshotViaRuntime } from '../../snapshot-runtime.ts';
- import type { SessionRef } from '../../../core/session-state.ts';
-@@ -13,6 +21,11 @@ import type {
- import { isTvOsDevice } from '@agent-device/kernel/device';
- import { readResponseWarnings } from '@agent-device/kernel/success-text';
- 
-+const OPEN_SNAPSHOT_REASONS = {
-+  // The initial snapshot failed or did not show the app, and the platform confirmed that the app exited. The session remains open.
-+  exited: { reason: 'app_exited_after_launch' },
-+} as const satisfies ReasonTable<'open'>;
-+
- /**
-  * Whether an open returns its first interactive snapshot. An open that names an app, a URL, a
-  * surface, or a relaunch of the session app produces a screen the caller acts on next. An open with
-@@ -24,40 +37,33 @@ export function openComposesInitialSnapshot(req: DaemonRequest): boolean {
-   return Boolean(req.positionals?.[0] || req.flags?.surface || req.flags?.relaunch);
- }
- 
--/**
-- * Once `handleOpenCommand` has opened the session, attach an initial
-- * interactive snapshot by delegating to the EXISTING `snapshot` runtime dispatch
-- * (`dispatchSnapshotViaRuntime`) — the same ref-issuing, session-store-updating path
-- * `agent-device snapshot -i` uses. This is deliberately composition, not a new capture
-- * pipeline: refs, snapshot lineage, and ref-frame activation all come from the one
-- * capture path already trusted for `snapshot`.
-- *
-- * #1670 P1: a capture failure must never mask the successful open — the session exists
-- * either way, and returning the capture error made a retry of the open fail
-- * with "close the current session first". Open success + snapshot failure returns
-- * `ok: true` with an explicit `initialSnapshotError` detail and a rendered warning
-- * telling the caller the session IS open and how to capture manually.
-- */
--export async function composeOpenWithInitialSnapshot(params: {
-+type OpenSnapshotParams = {
-   createCommandSurface: CreateDaemonCommandSurface;
-   req: DaemonRequest;
-   ref: SessionRef;
-   logPath: string;
-   sessionStore: SessionStore;
-   openResponse: DaemonResponse;
-+  launchedAtMs: number | undefined;
-   inspectFacts: InspectDeviceRuntimeFacts;
-   platformServices: DaemonPlatformServices;
-   bindDevice: BindDeviceRuntime;
--}): Promise<DaemonResponse> {
-+};
-+
-+/** Use the same ref-issuing path as snapshot -i. A failed capture must preserve the open session (#1670). */
-+export async function composeOpenWithInitialSnapshot(
-+  params: OpenSnapshotParams,
-+): Promise<DaemonResponse> {
-   const { req, ref, logPath, sessionStore, openResponse } = params;
-   if (!openResponse.ok) return openResponse;
-   // A snapshot can launch the stopped target without its URL while PineBoard is still presenting.
-   if (openResponse.data?.launchConfirmationProbeFailure && isTvOsDevice(ref.session.device)) {
-     return openResponse;
-   }
- 
-+  let snapshotResponse: DaemonResponse;
-   try {
--    const snapshotResponse = await dispatchSnapshotViaRuntime({
-+    snapshotResponse = await dispatchSnapshotViaRuntime({
-       createCommandSurface: params.createCommandSurface,
-       req: {
-         ...req,
-@@ -76,38 +82,138 @@ export async function composeOpenWithInitialSnapshot(params: {
-       platformServices: params.platformServices,
-       bindDevice: params.bindDevice,
-     });
--    if (!snapshotResponse.ok)
--      return openWithInitialSnapshotFailure(openResponse.data, snapshotResponse.error);
--    return {
--      ok: true,
--      data: { ...openResponse.data, snapshot: snapshotResponse.data },
--    };
-   } catch (error) {
--    // The dispatch can also THROW (capture/runner exceptions are rethrown after
--    // the runtime's own handling). An escaped rejection would fail the whole
--    // open after the session was created — the exact masking this composition
--    // exists to prevent — so a thrown capture failure gets the same
--    // successful-open contract as a returned one.
--    return openWithInitialSnapshotFailure(openResponse.data, normalizeError(error));
-+    snapshotResponse = { ok: false, error: normalizeError(error) };
-+  }
-+  if (snapshotResponse.ok) {
-+    return openWithCapturedSnapshot(params, openResponse
-```
-
-**File**: `packages/daemon/src/sessions/session-lifecycle/internal/session-open.ts` (modified, +1/-0)
-```diff
-@@ -418,5 +418,6 @@ export async function handleSessionOpenCommands(
-     bindDevice: requireRuntimeBinding(params.bindDevice),
-     openResponse,
-     ref: result.ref,
-+    launchedAtMs: result.launchedAtMs,
-   });
- }
+@@ -209,9 +209,11 @@ export async function awaitAppleAlert(
+  *
+  * A labeled accept or dismiss retries absence only, never an unreadable prompt.
+  *
+- * Retries start within `ALERT_ACTION_RETRY_MS`. Each XCTest runner retry gets at least
+- * `ALERT_MIN_READ_BUDGET_MS` to avoid cutting alert acquisition short, so an in-flight retry
+- * can finish after the retry window. The macOS helper ignores the read budget.
++ * Retries start within `ALERT_ACTION_RETRY_MS`. That window bounds when an attempt may start, not
++ * how long it may run: a retry that meets the prompt has to find its button, press it and confirm
++ * the dismissal, the same work as a first attempt, so every XCTest runner attempt gets the same
++ * budget and an in-flight retry can finish after the retry window. An attempt that finds no alert
++ * answers in tens of milliseconds whatever its budget. The macOS helper ignores the budget.
+  */
+ export async function actOnAppleAlert(
+   device: DeviceInfo,
+@@ -221,17 +223,12 @@ export async function actOnAppleAlert(
+   env: Readonly<EnvMap>,
+ ): Promise<Record<string, unknown>> {
+   const runAlert = runAppleAlert(device, runnerOptions, options, env);
+-  const runnerTimeoutMs = isIosFamily(device) ? DEFAULT_ALERT_TIMEOUT_MS : ALERT_ACTION_RETRY_MS;
++  const attemptBudgetMs = isIosFamily(device) ? DEFAULT_ALERT_TIMEOUT_MS : ALERT_ACTION_RETRY_MS;
+   const start = Date.now();
+   let lastError: unknown;
+-  let firstAttempt = true;
+   while (Date.now() - start < ALERT_ACTION_RETRY_MS) {
+     try {
+-      const budgetMs = firstAttempt
+-        ? runnerTimeoutMs
+-        : Math.max(remainingBudgetMs(start, ALERT_ACTION_RETRY_MS), ALERT_MIN_READ_BUDGET_MS);
+-      firstAttempt = false;
+-      return await runAlert(action, budgetMs);
++      return await runAlert(action, attemptBudgetMs);
+     } catch (error) {
+       lastError = error;
+       if (!isAlertRetriableError(error)) break;
 ```
 
 ---
 
-### Incident Patch 2: `b9f0cb1d` (2026-12-24)
-**Commit Message**: fix(build): share plugin lookup and report source changes during staging (#5941)
+### Incident Patch 2: `8c087149` (2026-12-30)
+**Commit Message**: fix(android): export playable recording chunks when another chunk is lost (#6129)
 
-* refactor(plugins): share provider inventory lookup between connect and build
+* fix(android): recover playable recording chunks after a missing MP4 index
 
-* fix(build): reject short Git records and report replaced source parents as changes
+Continue collecting after confirmed container loss and report the playable files before a retry can overwrite them. Keep incomplete sets out of the export journal and preserve the single-chunk reboot proof.
 
-* refactor(build): centralize plugin loading failures in provider policy
+Fixes #6126
 
-**File**: `packages/plugins/src/connection.ts` (modified, +2/-23)
+* fix(android): deliver playable chunks through the recording export
+
+Keep the original device marker for cleanup and journal the compacted export count and warning for retries. Distinguish confirmed chunk loss from failed transfers, incomplete size probes and unreadable MP4s.
+
+Fixes #6126
+
+* fix(android): simplify chunk collection and verify partial export replay
+
+Count playable copies and preserve a single lost-chunk error for the reboot check after collection. Exercise the daemon stop twice and verify the export is in place before cleanup.
+
+Refs #6126
+
+---------
+
+Co-authored-by: PLASMA-FR <[REDACTED_EMAIL]>
+
+**File**: `docs/adr/0024-screen-recording-provable-signal.md` (modified, +2/-0)
 ```diff
-@@ -1,4 +1,3 @@
--import { AppError } from '@agent-device/kernel/errors';
- import type { ConnectionProviderCapabilities } from '@agent-device/contracts/remote';
- import { resolveUserConfigPath } from '@agent-device/host-kit/path-resolution';
- import type { PluginInventoryEntry } from '@agent-device/contracts/plugin-inventory';
-@@ -55,28 +54,8 @@ export async function primePluginConnections(
-   });
- }
- 
--export async function pluginBuilder(provider: string, env: NodeJS.ProcessEnv) {
--  try {
--    await primePluginConnections(env);
--  } catch (error) {
--    return { kind: 'load-failed', error } as const;
--  }
--  const build = primed.get(resolveUserConfigPath(env))?.builders.get(provider);
--  if (build) return { kind: 'ready', build } as const;
--  const inventory = pluginConnectionInventory(env);
--  const entry =
--    inventory.find((item) => item.provider === provider) ??
--    inventory.find(
--      (item) =>
--        item.state === 'failed' && item.package === undefined && item.provider === undefined,
--    );
--  if (entry?.state === 'active') return { kind: 'no-builder' } as const;
--  if (entry?.state !== 'failed') return { kind: 'absent' } as const;
--  const { error } = entry;
--  return {
--    kind: 'load-failed',
--    error: new AppError('COMMAND_FAILED', error.message, { reason: error.reason }, error),
--  } as const;
-+export function primedPluginBuilder(provider: string, env: NodeJS.ProcessEnv) {
-+  return primed.get(resolveUserConfigPath(env))?.builders.get(provider);
- }
- 
- /** Drops the primed store, so the next prime reads a plugin set that this process changed. */
+@@ -186,6 +186,8 @@ A path marked retirable still needs its manifest until retirement completes.
+ **Checkpoints mark durable, valid artifacts; they never mark attempts.**
+ `collected` is recorded only after the collected copy passes the playability sniff (`ftyp` + `moov`, the existing video check in `packages/capture-kit/src/recording/video.ts`).
+ Thus a pull of a not-yet-finalized MP4 leaves no checkpoint.
++For a multi-chunk Android recording, collection may omit a chunk only if every size probe finds it empty or absent, or every pull succeeds and confirms a missing video container.
++To deliver recoverable video to local and remote callers, the checkpoint must contain at least one playable chunk and preserve a warning naming every omitted device file.
+ `finalized` is recorded after the export is written.
+ Step 1 records its observation.
+ But step 1 is **re-attempted on every retry while the observation is `unconfirmed` and no export is committed**.
 ```
 
-**File**: `src/cli/commands/__tests__/build.test.ts` (modified, +32/-2)
+**File**: `packages/capture-kit/src/recording/mp4-atoms.ts` (modified, +16/-13)
 ```diff
-@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
+@@ -18,16 +18,22 @@ export type Mp4Atom = Readonly<{
+ 
+ /** Locates a box by its ancestor-to-leaf type path, for example `['moov', 'mvhd']`. */
+ export function findMp4Atom(filePath: string, names: readonly string[]): Mp4Atom | undefined {
++  try {
++    return readMp4Atom(filePath, names);
++  } catch {
++    return undefined;
++  }
++}
++
++/** Like findMp4Atom, but an incomplete read cannot establish that a box is absent. */
++export function readMp4Atom(filePath: string, names: readonly string[]): Mp4Atom | undefined {
+   if (names.length === 0) return undefined;
+-  let fd: number | undefined;
++  const fd = fs.openSync(filePath, 'r');
+   try {
+-    fd = fs.openSync(filePath, 'r');
+     const root: Mp4Atom = { type: '', offset: 0, headerSize: 0, size: fs.fstatSync(fd).size };
+     return findDescendant(fd, root, names, 0);
+-  } catch {
+-    return undefined;
+   } finally {
+-    if (fd !== undefined) fs.closeSync(fd);
++    fs.closeSync(fd);
+   }
+ }
+ 
+@@ -67,16 +73,16 @@ function* childAtoms(fd: number, container: Mp4Atom): Generator<Mp4Atom> {
+       return;
+     offset += atom.size;
+   }
++  if (offset + ATOM_HEADER_BYTES <= end) throw new Error('MP4 box scan limit reached');
+ }
+ 
+ function readAtomHeader(fd: number, offset: number, end: number): Mp4Atom | undefined {
+   const header = readBytes(fd, offset, ATOM_HEADER_BYTES);
+-  if (!header) return undefined;
+   let size = header.readUInt32BE(0);
+   let headerSize = ATOM_HEADER_BYTES;
+   if (size === 1) {
++    if (offset + ATOM_HEADER_BYTES + EXTENDED_SIZE_BYTES > end) return undefined;
+     const extended = readBytes(fd, offset + ATOM_HEADER_BYTES, EXTENDED_SIZE_BYTES);
+-    if (!extended) return undefined;
+     size = Number(extended.readBigUInt64BE(0));
+     headerSize += EXTENDED_SIZE_BYTES;
+   }
+@@ -89,11 +95,8 @@ function readAtomHeader(fd: number, offset: number, end: number): Mp4Atom | unde
+   };
+ }
+ 
+-function readBytes(fd: number, offset: number, length: number): Buffer | undefined {
++function readBytes(fd: number, offset: number, length: number): Buffer {
+   const buffer = Buffer.alloc(length);
+-  try {
+-    return fs.readSync(fd, buffer, 0, length, offset) === length ? buffer : undefined;
+-  } catch {
+-    return undefined;
+-  }
++  if (fs.readSync(fd, buffer, 0, length, offset) !== length) throw new Error('Short MP4 box read');
++  return buffer;
+ }
+```
+
+**File**: `packages/capture-kit/src/recording/video.test.ts` (modified, +20/-0)
+```diff
+@@ -98,6 +98,26 @@ test('each validator resolution after one settles runs the cache check again, pe
+   ).toEqual(['/cache/one', '/cache/one', '/cache/two']);
+ });
+ 
++test('a failed MP4 read cannot prove that a pulled file has no video', async () => {
++  const mp4 = writeFixture('unreadable.mp4', Buffer.concat([ftyp, moov]));
++  const read = vi.spyOn(fs, 'readSync').mockImplementationOnce(() => {
++    throw new Error('I/O failure');
++  });
++  try {
++    await expect(hasVideoContainer(mp4)).rejects.toMatchObject({ code: 'COMMAND_FAILED' });
++  } finally {
++    read.mockRestore();
++  }
++});
++
++test('exhausting the MP4 scan budget does not prove that the index is absent', async () => {
++  const mp4 = writeFixture(
++    'many-boxes.mp4',
++    Buffer.concat([ftyp, ...Array(32).fill(mp4Atom('free', Buffer.alloc(0))), moov]),
++  );
++  await expect(hasVideoContainer(mp4)).rejects.toMatchObject({ code: 'COMMAND_FAILED' });
++});
++
+ test('callers share one validator compile, and each waits for it within its own budget', async () => {
+   // A cold compile on a loaded CI runner outlasted a fixed 30 s wait while record stop had most of
+   // its 70 s finalization budget left. A caller without a deadline that starts the compile first must
+```
+
+**File**: `packages/capture-kit/src/recording/video.ts` (modified, +18/-7)
+```diff
+@@ -250,7 +250,16 @@ function isSwiftVideoValidatorUnavailable(stderr: string, stdout: string): boole
+  * spawns nothing, which is what lets a stop check a copy before it trusts it (ADR 0024 2.3).
+  */
+ export async function hasVideoContainer(filePath: string): Promise<boolean> {
+-  return (await readVideoContainerKind(filePath)) !== undefined;
++  try {
++    return (await inspectVideoContainer(filePath)) !== undefined;
++  } catch (error) {
++    throw new AppError(
++      'COMMAND_FAILED',
++      'Could not read the recording container',
++      { retriable: true },
++      error,
++    );
++  }
+ }
+ 
+ /**
+@@ -262,14 +271,16 @@ export async function readVideoContainerKind(
+   filePath: string,
+ ): Promise<'mp4' | 'webm' | undefined> {
+   try {
+-    const stats = fs.statSync(filePath);
+-    if (!stats.isFile() || stats.size <= 0) {
+-      return undefined;
+-    }
++    return await inspectVideoContainer(filePath);
+   } catch {
+     return undefined;
+   }
++}
+ 
++async function inspectVideoContainer(filePath: string): Promise<'mp4' | 'webm' | undefined> {
++  const stats = fs.statSync(filePath);
++  if (!stats.isFile()) throw new Error('Recording is not a regular file');
++  if (stats.size <= 0) return undefined;
+   if (filePath.toLowerCase().endsWith('.webm')) {
+     return hasPlayableWebmStructure(filePath) ? 'webm' : undefined;
+   }
+@@ -279,8 +290,8 @@ export async function readVideoContainerKind(
+ // Loaded on the first validated file rather than on import: this scan is what a recording
+ // completion asks for, and nothing that merely imports this module should evaluate it.
+ async function isMp4Container(filePath: string): Promise<boolean> {
+-  const { findMp4Atom } = await import('./mp4-atoms.ts');
++  const { readMp4Atom } = await import('./mp4-atoms.ts');
+   return (
+-    findMp4Atom(filePath, ['ftyp']) !== undefined && findMp4Atom(filePath, ['moov']) !== undefined
++    readMp4Atom(filePath, ['ftyp']) !== undefined && readMp4Atom(filePath, ['moov']) !== undefined
+   );
+ }
+```
+
+**File**: `packages/command-surface/src/recording/index.ts` (modified, +1/-0)
+```diff
+@@ -133,6 +133,7 @@ export const recordCommandFacet = defineCommandFacet({
+     searchHint: 'mp4',
+     cliDetail: [
+       'MP4 verification setup starts in the background before recording output preparation, without delaying capture. If setup exceeds the stop budget, details.reason is video_validator_compile_timeout (retriable); run record stop again while setup continues. Hosts without xcrun keep container-only MP4 completion. Other compilation failures, or an unavailable validator executable or AVFoundation during verification, return video_validator_unavailable. A Swift helper cache that is not private to this user returns swift_cache_untrusted. When details.ancestor is the configured cache root or a directory above it that the group or other users can write, remove that write access (chmod g-w,o-w) from that directory. When it is v3 or a directory inside it (bin, home or module-cache), do not chmod it: that clears the refusal but keeps whatever was written while it was open. Set AGENT_DEVICE_SWIFT_CACHE_DIR to a new directory only you can write, or remove that directory yourself; agent-device never deletes it. When details.exposure is untrusted_developer_dir, the DEVELOPER_DIR selection is refused; it is checked only when a Swift helper compiles, and a cached helper is reused without checking it: restart the daemon with DEVELOPER_DIR unset, or set DEVELOPER_DIR to an empty value for one local command to select the system default, or point it at an Xcode Contents/Developer directory, given as an absolute path, that root or you own along with every directory above it. Repair the reported failure and retry record stop; a failed compile is retried on the next start or stop. The default --scope app requires an active app session from open <app>; use --scope device/system to explicitly request whole-screen recording where the selected backend supports it. Android record start publishes a durable device manifest, recordings longer than the 180s adb screenrecord limit are returned as multiple MP4 chunks while the daemon stays alive, and daemon-restart recovery uses only manifest-owned chunks. When the device encoder refuses the native screen size, record start retries once at a reduced size (same aspect ratio, longer side at most 1280) and succeeds if that recorder starts. A startup refusal that remains returns COMMAND_FAILED with reason android_screenrecord_startup_failed, and details.stderr carries the message the native recorder printed. That message is the verdict of the device, so report it to the device manufacturer; agent-device has no alternative Android recording backend. Android screenrecord encodes a frame only when the screen changes, so a clip can end at the last frame the recorder encoded instead of at record stop; durationMs is host wall clock from record start until the export finished, and capturedDurationMs reports the video timeline when it can be measured, with a warning naming how much of the window that video covers. An Android manifest left by an unreachable recording is retired on the next start once its recorders are proven gone; one still owned refuses with non-retriable DEVICE_IN_USE and reason native_recovery_evidence_open naming the session to run record stop for, and a recorder that is still writing an artifact refuses with DEVICE_IN_USE and reason native_recording_artifact_claimed, which clears itself once that recorder ends at the 180s limit. HarmonyOS supports whole-screen recording on physical devices only: use --scope device/system; --fps, --quality, and --hide-touches are unsupported. If a HarmonyOS export goes missing or becomes unreadable while cleanup is pending, retry record stop in the same session to recover it from the device. If stop reports manual-recovery-required, recover the recording before retrying. Use --quality to choose medium or high export quality on supported backends. The touch overlay renders at most 30 frames a second, or at --fps when lower; a lower --fps makes record stop faster on a long recording, and an overlay export that runs past its budget returns the raw video with an overlayWarning. A watchOS simulator records the same way an iOS simulator does: the host runs simctl recordVideo, so the watch needs no runner recorder and the export keeps the resolution of the watch. An iOS simulator host recording lock returns non-retriable DEVICE_IN_USE with reason apple_simulator_recording_busy. Stop the recording in its owning session; if a dead recorder left the host locked, ask the host operator to restart the CoreSimulator stream service. A physical iPhone or iPad on a USB cable of this Mac records the USB screen-capture source of the device near 60 fps when both recording transports belong to this host; otherwise it records runner screenshots (help physical-device). A USB capture recording learns the capture source of a device when every other device with its name has a learned source and the store in ~/.agent-device can be written, and later recordin
+```
+
+**File**: `packages/platform-android/src/recording/chunks.ts` (modified, +57/-15)
+```diff
+@@ -1,6 +1,6 @@
+ import type { PlatformRuntimeHost } from '@agent-device/contracts/platform-runtime-operations';
+ import { provesAndroidScreenRecordTermination } from '@agent-device/contracts/screen-recording-runtime-host';
+-import { AppError } from '@agent-device/kernel/errors';
++import { AppError, asAppError } from '@agent-device/kernel/errors';
+ import type { NativePathDisposition } from '@agent-device/contracts/recording-native-path';
+ import {
+   SCREEN_RECORDING_OUTPUT_REASONS,
+@@ -133,13 +133,19 @@ export async function stopOwnedChunks(
+ export async function waitForStableArtifacts(
+   transport: Transport,
+   chunks: readonly NativeChunk[],
+-): Promise<void> {
++): Promise<ReadonlySet<number>> {
++  const empty = new Set<number>();
+   for (const chunk of chunks) {
+     const observed = await observeArtifactSize(transport, chunk);
+-    if (observed === 'empty') throw new AndroidRecordingArtifactLost(chunk.remotePath);
++    if (observed === 'empty') empty.add(chunk.index);
+     if (observed === 'unsettled')
+-      throw new Error(`Android recording artifact is not stable: ${chunk.remotePath}`);
++      throw new AppError(
++        'COMMAND_FAILED',
++        `Android recording artifact is not stable: ${chunk.remotePath}`,
++        { retriable: true },
++      );
+   }
++  return empty;
+ }
+ 
+ /**
+@@ -199,15 +205,47 @@ export async function pullChunks(
+   chunks: readonly NativeChunk[],
+   outputPath: string,
+   sniff: (hostPath: string) => Promise<void>,
+-): Promise<void> {
+-  for (const [offset, chunk] of chunks.entries()) {
+-    await pullPlayableChunk(
+-      transport,
+-      chunk.remotePath,
+-      chunkPathAt(outputPath, offset + 1),
+-      sniff,
+-    );
++  empty: ReadonlySet<number> = new Set(),
++): Promise<Readonly<{ count: number; warning: string; rejectedCopy?: string }> | undefined> {
++  const lost: { index: number; error: AndroidRecordingArtifactLost }[] = [];
++  let count = 0;
++  let failure: AppError | undefined;
++  let rejectedCopy: string | undefined;
++  for (const { index, remotePath } of chunks) {
++    // Reserve a slot only for a playable copy, even when a failed pull will require a retry.
++    const hostPath = chunkPathAt(outputPath, count + 1);
++    try {
++      if (empty.has(index)) throw new AndroidRecordingArtifactLost(remotePath);
++      await pullPlayableChunk(transport, remotePath, hostPath, sniff);
++      count += 1;
++      rejectedCopy = undefined;
++    } catch (error) {
++      if (error instanceof AndroidRecordingArtifactLost) {
++        lost.push({ index, error });
++        rejectedCopy = error.hostPath ?? rejectedCopy;
++      } else {
++        const cause = asAppError(error, 'COMMAND_FAILED');
++        failure ??= new AppError(
++          cause.code,
++          `Android recording ${remotePath}: ${cause.message}`,
++          { ...cause.details, remotePath },
++          cause,
++        );
++      }
++    }
+   }
++  if (failure) throw failure;
++  const [firstLoss] = lost;
++  if (!firstLoss) return undefined;
++  if (chunks.length === 1) throw firstLoss.error;
++  const missing = lost.map(({ index, error }) => `chunk ${index} (${error.remotePath})`);
++  const warning = `No playable video in Android recording ${missing.join(', ')}.`;
++  if (count === 0)
++    throw new AppError('COMMAND_FAILED', warning, {
++      reason: SCREEN_RECORDING_OUTPUT_REASONS.unplayable.reason,
++      retriable: true,
++    });
++  return { count, warning, rejectedCopy };
+ }
+ 
+ /**
+@@ -217,15 +255,17 @@ export async function pullChunks(
+  * run, and a copy a validator could not confirm in time, are not this loss. `hostPath` is the copy
+  * the pulls wrote, the only host file this collection owns.
+  */
+-export class AndroidRecordingArtifactLost extends Error {
++export class AndroidRecordingArtifactLost extends AppError {
+   readonly remotePath: string;
+   readonly hostPath: string | undefined;
+ 
+   constructor(remotePath: string, hostPath?: string) {
+     super(
++      'COMMAND_FAILED',
+       hostPath === undefined
+         ? `Android recording artifact holds no video: ${remotePath}`
+-        : 'failed to retrieve playable Android recording',
++        : `failed to retrieve playable Android recording: ${remotePath}`,
++      { reason: SCREEN_RECORDING_OUTPUT_REASONS.unplayable.reason, remotePath, retriable: true },
+     );
+     this.name = 'AndroidRecordingArtifactLost';
+     this.remotePath = remotePath;
+@@ -345,7 +385,9 @@ async function pullPlayableChunk(
+     if (attempt + 1 < PLAYABLE_PULL_ATTEMPTS) await delay(PLAYABLE_PULL_INTERVAL_MS);
+   }
+   if (everyCopyHadNoContainer) throw new AndroidRecordingArtifactLost(remotePath, outputPath);
+-  throw new Error('failed to retrieve playable Android recording');
++  throw new AppError('COMMAND_FAILED', 'failed to retrieve playable Android recording', {
++    retriable: true,
++  });
+ }
+ 
+ /** Whether the host's container check refused the copy as no video, by its typed reason. */
+```
+
+**File**: `packages/platform-android/src/recording/finalize.test.ts` (modified, +244/-4)
+```diff
+@@ -1,14 +1,22 @@
  import fs from 'node:fs';
  import path from 'node:path';
- import { afterEach, expect, test, vi } from 'vitest';
--import { runCmd, runCmdSync } from '@agent-device/host-kit/command';
-+import { runCmd, runCmdSync, withCommandExecutorOverride } from '@agent-device/host-kit/command';
- import {
-   mkdtempForTestSync,
-   pluginSource,
-@@ -60,6 +60,17 @@ test('keeps ignored tracked Xcode settings without marking clean CRLF conversion
-   assert.deepEqual(settings, { path: 'Debug.xcconfig', bytes: 3, edited: false });
+-import { expect, test } from 'vitest';
++import { expect, onTestFinished, test, vi } from 'vitest';
++import { normalizeError } from '@agent-device/kernel/errors';
+ import type { DurableCaptureProgress } from '@agent-device/contracts/durable-resource';
+ import type { JsonObject } from '@agent-device/contracts/client';
+ import { mp4Atom, mp4MovieHeader } from '@agent-device/capture-kit/recording-mp4-fixtures';
+ import { mkdtempForTestSync } from '../__tests__/test-utils/tmp-dir.ts';
+-import { finalizeAndroidRecording } from './finalize.ts';
++import { finalizeAndroidRecording, finishFromJournal, journaledChunkCount } from './finalize.ts';
++import { localRuntimeOwner } from '@agent-device/contracts/platform-runtime';
++import { bindAndroidScreenRecordingRuntime } from './runtime.ts';
+ import { recordingFileStore } from '@agent-device/capture-kit/recording-artifact-fixtures';
+-import { androidRecordingDevice, recordingHost, recordingInput } from './fixtures.ts';
+-import { createNativeManifest, type NativeManifest } from './manifest.ts';
++import {
++  androidRecordingDevice,
++  noVideoContainerRefusal,
++  recordingHost,
++  recordingInput,
++} from './fixtures.ts';
++import { createNativeManifest, decodeNativeManifest, type NativeManifest } from './manifest.ts';
+ import { snapshot } from './live-snapshot.ts';
+ 
+ const REMOTE_CHUNK = '/sdcard/agent-device-recording-1.mp4';
+@@ -96,6 +104,238 @@ test('serves the export from a copy of the collected chunk and retires the copy'
+   expect(files.exists('/tmp/capture.collected.mp4')).toBe(false);
  });
  
-+test('refuses incomplete Git attribute records', async () => {
-+  const { preview } = checkout({ app: 'source' });
-+  await withCommandExecutorOverride(
-+    (_, args) => {
-+      if (args.includes('check-attr'))
-+        return Promise.resolve({ stdout: 'app\0filter\0', stderr: '', exitCode: 0 });
++type ChunkState = 'playable' | 'empty' | 'absent' | 'no index' | 'pull failed' | 'unverified';
++
++async function recordingWithChunks(states: ChunkState[]) {
++  const files = recordingFileStore();
++  const paths = states.map((_, index) => `/sdcard/agent-device-recording-${index + 1}.mp4`);
++  const removed: string[] = [];
++  const pulls: string[] = [];
++  let marker = '';
++  const complete = vi.fn(async () => ({}));
++  const host = recordingHost({
++    files,
++    size: async (remotePath: string) => {
++      const state = states[paths.indexOf(remotePath)];
++      if (state === 'absent') return undefined;
++      return state === 'empty' ? 0 : 4096;
 +    },
-+    () => assert.rejects(preview(), { details: { reason: 'build_git_unavailable' } }),
-+  );
-+});
++    pullPlayable: async ({ remotePath }: { remotePath: string }) => {
++      pulls.push(remotePath);
++      const state = states[paths.indexOf(remotePath)];
++      return {
++        stdout: '',
++        stderr: '',
++        exitCode: state === 'pull failed' ? 1 : 0,
++        playable: state === 'playable',
++      };
++    },
++    finalize: {
++      complete,
++      sniff: async ({ outputPath }: { outputPath: string }) => {
++        if (states[paths.indexOf(pulls.at(-1)!)] === 'no index')
++          throw noVideoContainerRefusal(outputPath);
++      },
++    },
++    writeManifest: async ({ contents }: { contents: string }) => {
++      marker = contents;
++    },
++    remove: async (remotePath: string) => {
++      removed.push(remotePath);
++      return true;
++    },
++  });
++  const transport = await host.screenRecording.android.resolve(androidRecordingDevice);
++  const manifest = journal();
++  const input = { ...recordingInput(), clientOutputPath: '/client/capture.mp4' };
++  const recording = snapshot(input, 1);
++  const evidence = { ...evidenceFor(paths), clientOutputPath: input.clientOutputPath };
++  vi.useFakeTimers();
++  onTestFinished(() => {
++    vi.useRealTimers();
++  });
++  const stop = async () => {
++    const result = finalizeAndroidRecording({
++      host,
++      transport,
++      evidence,
++      manifestPath: '/sdcard/agent-device-recording-active.json',
++      recording,
++      startedAtMs: 1,
++      progress: manifest.progress(),
++    }).catch((error: unknown) => normalizeError(error));
++    await vi.runAllTimersAsync();
++    return await result;
++  };
++  return {
++    files,
++    paths,
++    removed,
++    pulls,
++    complete,
++    stop,
++    marker: () => decodeNativeManifest(marker),
++    host,
++    recording,
++    manifest,
++  };
++}
 +
- test('excludes files with global ident attributes and tracked secrets but keeps Google app configuration', async () => {
-   const config = { 'GoogleService-Info.plist': 'apple', 'google-services.json': 'android' };
-   const secrets = { id_ecdsa: 'x', '.envrc': 'x', 'prod.env': 'x', 'credentials.json': 'x' };
-@@ -671,7 +682,11 @@ test('stages internal links and omits links to excluded files', async () => {
-     ]);
-     assert.deepEqual(fs.readdirSync(dir).sort(), ['app', 'chain', 'nested']);
++test.each(['empty', 'absent', 'no index'] as const)(
++  'exports chunk 2 when chunk 1 is %s',
++  async (loss) => {
++    const subject = await recordingWithChunks([loss, 'playable']);
++    const { paths, files, removed, complete } = subject;
++    const result = await subject.stop();
++    expect(result).toMatchObject({
++      status: 'completed',
++      result: {
++        outPath: '/tmp/capture.mp4',
++        clientOutPath: '/client/capture.mp4',
++        warning: expect.stringContaining(paths[0]!),
++      },
++    });
++    expect(subject.pulls).toEqual(
++      loss === 'no index' ? [paths[0], paths[0], paths[0], paths[1]] : [paths[1]],
++    );
++    expect(complete).toHaveBeenCalledWith(expect.objectContaining({ showTouches: false }));
++    expect([...files.files.keys()]).toEqual(['/tmp/capture.mp4']);
++    expect(removed).toEqual(paths);
++    expect(subject.marker()?.completion?.outPath).toBe('/tmp/capture.m
+```
+
+**File**: `packages/platform-android/src/recording/finalize.ts` (modified, +43/-13)
+```diff
+@@ -109,6 +109,9 @@ async function stopAndExportAndroidRecording(
+ ): Promise<FinishOutcome<ScreenRecordingCompletion>> {
+   const { host, transport, evidence, recording, startedAtMs, progress } = params;
+   let reachedLimit = params.reachedLimit === true;
++  let empty: ReadonlySet<number> | undefined;
++  let chunkCount = journaledChunkCount(progress?.learned) ?? evidence.chunks.length;
++  let lossWarning = journaledLossWarning(progress?.learned);
+   const outcome = await stopAndExportScreenRecording({
+     snapshot: recording,
+     progress,
+@@ -121,7 +124,7 @@ async function stopAndExportAndroidRecording(
+         const activeRecorderAlreadyGone = await stopOwnedChunks(transport, evidence.chunks);
+         reachedLimit =
+           (activeRecorderAlreadyGone && params.activeRecorderRetired !== true) || reachedLimit;
+-        await waitForStableArtifacts(transport, evidence.chunks);
++        empty = await waitForStableArtifacts(transport, evidence.chunks);
+         return {
+           observation: { recorder: 'confirmed' },
+           ...(reachedLimit ? { warning: PLATFORM_LIMIT_WARNING } : {}),
+@@ -130,30 +133,46 @@ async function stopAndExportAndroidRecording(
+       // Each chunk is pulled until its host copy plays, which is the playability check for the pulled
+       // set; the finalizer checks the export once more because that is the file the caller is served.
+       collect: async (collectedPath) => {
+-        await pullChunks(transport, evidence.chunks, collectedPath, (hostPath) =>
+-          host.screenRecording.finalize.sniff({ outputPath: hostPath }),
++        // A retry may resume after the stop but before a successful collection.
++        const partial = await pullChunks(
++          transport,
++          evidence.chunks,
++          collectedPath,
++          (hostPath) => host.screenRecording.finalize.sniff({ outputPath: hostPath }),
++          empty ?? (await waitForStableArtifacts(transport, evidence.chunks)),
+         );
+-        // The set's size is a host fact a stop with no marker left needs to finish it.
+-        progress?.record({ [COLLECTED_CHUNKS_KEY]: evidence.chunks.length });
++        if (partial?.rejectedCopy) await host.screenRecording.outputs.remove(partial.rejectedCopy);
++        chunkCount = partial?.count ?? evidence.chunks.length;
++        lossWarning = partial?.warning;
++        progress?.record({
++          [COLLECTED_CHUNKS_KEY]: chunkCount,
++          [LOSS_WARNING_KEY]: lossWarning ?? null,
++        });
+       },
+       finalize: ({ collectedPath, exportPath, stoppedAtMs }) =>
+         exportCollectedChunks({
+           host,
+-          chunkCount: evidence.chunks.length,
++          chunkCount,
++          lossWarning,
+           recording,
+           startedAtMs,
+           stoppedAtMs,
+           collectedPath,
+           exportPath,
+         }),
+-      discard: (collectedPath) =>
+-        discardCollectedChunks(host, collectedPath, evidence.chunks.length),
++      discard: (collectedPath) => discardCollectedChunks(host, collectedPath, chunkCount),
+     },
    });
--  vi.spyOn(fs.promises, 'readlink').mockRejectedValueOnce({ code: 'ENOENT' });
-+  const readlink = fs.promises.readlink;
-+  vi.spyOn(fs.promises, 'readlink').mockImplementationOnce(async (file) => {
-+    fs.unlinkSync(file);
-+    return readlink(file);
-+  });
-   await assert.rejects(preview(), sourceChanged('alias'));
- });
+   return await recordCompletionAndDisposeChunks(params, outcome);
+ }
  
-@@ -713,6 +728,21 @@ test.each(['saved', 'reverted', 'modified', 'deleted'])(
-   },
- );
- 
-+test('can retry when a parent becomes a regular file during the copy', async () => {
-+  const { cwd, git, write, preview } = checkout();
-+  const parent = path.join(cwd, 'sub');
-+  fs.mkdirSync(parent);
-+  write('sub/b', 'source');
-+  git('add', 'sub/b');
-+  const copy = fs.promises.copyFile;
-+  vi.spyOn(fs.promises, 'copyFile').mockImplementationOnce(async (...args) => {
-+    await copy(...args);
-+    fs.renameSync(parent, parent + '.moved');
-+    write('sub', 'replacement');
-+  });
-+  await assert.rejects(preview(), sourceChanged('sub/b'));
-+});
+ const COLLECTED_CHUNKS_KEY = 'androidCollectedChunks';
++const LOSS_WARNING_KEY = 'androidChunkLossWarning';
 +
- test('refuses a parent replaced by a link to the moved directory during staging', async () => {
-   const { cwd, git, write, preview } = checkout({ a: 'first' });
-   const parent = path.join(cwd, 'sub');
-```
-
-**File**: `src/cli/commands/build-run.ts` (modified, +6/-14)
-```diff
-@@ -1,17 +1,11 @@
- import { randomUUID } from 'node:crypto';
- import type { CliFlags } from '@agent-device/contracts/command';
- import { registerDiagnosticSensitiveValue } from '@agent-device/host-kit/diagnostics';
--import { unavailableProviderPluginError } from '../connection/provider-policy.ts';
-+import { loadProviderPlugin } from '../connection/provider-policy.ts';
- import { settleWithin } from '@agent-device/host-kit/settle-within';
--import {
--  AppError,
--  errorMessage,
--  PLUGIN_INSTALLATION_REASONS,
--  type ReasonTable,
--} from '@agent-device/kernel/errors';
-+import { AppError, errorMessage, type ReasonTable } from '@agent-device/kernel/errors';
- import type { AgentDeviceClient } from '@agent-device/command-surface';
- import { prepareVerification, VERIFICATION } from './build-verify.ts';
--import { pluginBuilder } from '@agent-device/plugins/connection';
- import type { BuildContext, BuildSupport } from '@agent-device/plugins/contract';
- import { writeStderr } from '../process-exit.ts';
- import type { BuildCleanup, Preview } from './build-source.ts';
-@@ -108,24 +102,22 @@ export function checkBuildPlatform(flags: CliFlags) {
- }
- 
- async function resolveBuilder(builder: string, env: NodeJS.ProcessEnv, key: string) {
--  const lookup = await pluginBuilder(builder, env);
-+  const lookup = await loadProviderPlugin(builder, env);
-   if (lookup.kind === 'ready') return lookup.build;
-   if (lookup.kind === 'no-builder')
-     throw new AppError('INVALID_ARGS', `The ${builder} plugin does not support builds.`, {
-       ...JOB.provider,
-       hint: 'Run agent-device plugins list and update the plugin, or choose a builder that supports builds.',
-     });
--  const policy = unavailableProviderPluginError(builder, env);
--  const repair =
--    policy?.details?.reason === PLUGIN_INSTALLATION_REASONS.unavailable.reason ? policy : undefined;
-+  const policy = lookup.catalogError();
-   const list = 'Run agent-device plugins list --json to see why a plugin is missing or failed.';
-   if (lookup.kind === 'load-failed') {
-     const { message, cause, pluginReason } = pluginFailure(lookup.error, key);
-     const text = `Could not load builder ${builder}. ${message}`;
--    const hint = repair?.details?.hint ?? list;
-+    const hint = policy?.details?.hint ?? list;
-     throw new AppError('COMMAND_FAILED', text, { ...JOB.load, pluginReason, hint }, cause);
-   }
--  if (repair) throw repair;
-+  if (lookup.kind === 'unavailable') throw policy;
-   const hint = [policy?.details?.hint, list].filter(Boolean).join('\n');
-   throw new AppError(
-     policy?.code ?? 'INVALID_ARGS',
-```
-
-**File**: `src/cli/commands/build-source.ts` (modified, +22/-11)
-```diff
-@@ -8,6 +8,7 @@ import {
-   createRequestCanceledError,
-   type ReasonTable,
- } from '@agent-device/kernel/errors';
-+import { isRecord } from '@agent-device/kernel/record';
- import type { HostEnvironment } from '@agent-device/kernel/source-value';
- import { writeStderr } from '../process-exit.ts';
- 
-@@ -94,6 +95,14 @@ function parseIndex(index: string) {
-   return { tracked, hidden };
- }
- 
-+function* parseAttributes(output: string) {
-+  const fields = output.split('\0');
-+  if (fields.pop() !== '' || fields.length % 3 !== 0)
-+    throw new AppError('INVALID_ARGS', 'Incomplete Git attribute record.', BUILD_REASONS.git);
-+  for (let i = 0; i < fields.length; i += 3)
-+    yield { path: fields[i]!, attribute: fields[i + 1]!, value: fields[i + 2]! };
++function journaledLossWarning(learned: JsonObject | undefined): string | undefined {
++  const warning = learned?.[LOSS_WARNING_KEY];
++  return typeof warning === 'string' ? warning : undefined;
 +}
-+
- async function sourceIndex(host: HostEnvironment, signal: AbortSignal, named: Set<string>) {
-   const top = await git(host, signal, ['rev-parse', '--show-toplevel']);
-   const root = top.replace(process.platform === 'win32' ? /\r?\n$/ : /\n$/, '');
-@@ -108,11 +117,9 @@ async function sourceIndex(host: HostEnvironment, signal: AbortSignal, named: Se
-     git(repo, signal, ['--no-optional-locks', 'status', '--ignore-submodules=all', ...statusFlags]),
-     git(repo, signal, attrs, [...tracked, ''].join('\0')),
-   ]);
--  const fields = attributes.split('\0');
--  for (let i = 0; i < fields.length - 1; i += 3) {
--    const value = fields[i + 2];
-+  for (const { path, attribute, value } of parseAttributes(attributes)) {
-     if (value === 'unset' || value === 'unspecified') continue;
--    if (fields[i + 1] !== 'filter' || value !== 'lfs') hidden.add(fields[i]!);
-+    if (attribute !== 'filter' || value !== 'lfs') hidden.add(path);
-   }
-   const changed = new Set([...named].filter((file) => !tracked.has(file)));
-   const untracked: string[] = [];
-@@ -124,8 +131,16 @@ async function sourceIndex(host: HostEnvironment, signal: AbortSignal, named: Se
-   return { root, entries, changed, hidden, untracked };
- }
- 
-+function errno(error: unknown) {
-+  return isRecord(error) && typeof error.code === 'string' ? error.code : '';
-+}
-+
- function sourceStat(source: string) {
--  return lstatSync(source, { bigint: true, throwIfNoEntry: false });
-+  try {
-+    return lstatSync(source, { bigint: true, throwIfNoEntry: false });
-+  } catch (error) {
-+    if (errno(error) !== 'ENOTDIR') throw error;
-+  }
- }
- 
- function inspect(root: string, file: string) {
-@@ -183,8 +198,7 @@ async function keepLink(root: string, link: Link) {
-     checkTarget(root, await fs.realpath(dest), link.path);
-     return true;
-   } catch (error) {
--    if (!['ENOENT', 'ELOOP', 'ENOTDIR'].includes((error as NodeJS.ErrnoException).code ?? ''))
--      throw error;
-+    if (!['ENOENT', 'ELOOP', 'ENOTDIR'].includes(errno(error))) throw error;
-     await fs.unlink(dest);
-     for (let dir = path.dirname(dest); dir !== root; dir = path.dirname(dir)) {
-       if ((await fs.readdir(dir)).length) break;
-@@ -228,12 +242,9 @@ async function stageEntry(
-   try {
-     if (stat.isSymbolicLink()) target = await readLink(root, file);
-     else await fs.copyFile(source, dest, constants.COPYFILE_EXCL);
--  } catch (error) {
--    if ((error as NodeJS.ErrnoException).code === 'ENOENT') sourceChanged(file);
-+  } finally {
-     checkSource(file, stat, sourceStat(source));
--    throw error;
-   }
--  checkSource(file, stat, sourceStat(source));
-   if (target !== undefined) return { target };
-   const pointer = /^version https:\/\/git-lfs\.github\.com\/spec\/v1\r?\n/;
-   if (stat.size <= 1024n && pointer.test(await fs.readFile(dest, 'utf8')))
-```
-
-**File**: `src/cli/connection/provider-policy.test.ts` (modified, +10/-0)
-```diff
-@@ -121,6 +121,16 @@ test('a v2 plugin declares its capabilities in code, so they are read once the s
-   assert.deepEqual(connectionProviderCapabilities('example-v2', env), connection);
- });
- 
-+test('connect keeps catalog guidance when the selected provider fails to load', async () => {
-+  const { home, env } = pluginHome();
-+  selectPlugin(home, '@agent-device/limrun', 'throw new Error("broken module");', {
-+    claims: { apiVersion: 3, provider: 'limrun' },
-+  });
-+  await expect(primeProviderConnection('limrun', env)).rejects.toMatchObject({
-+    details: { reason: 'plugin-unavailable', hint: expect.stringContaining('plugins list --json') },
-+  });
-+});
-+
- test('a store plugin that fails to load is named where an unknown connect provider is refused', async () => {
-   const { home, env } = pluginHome();
-   selectPlugin(home, 'broken-v2', 'throw new Error("import failed");');
-```
-
-**File**: `src/cli/connection/provider-policy.ts` (modified, +45/-27)
-```diff
-@@ -2,6 +2,7 @@ import { canonicalLeaseProvider } from '@agent-device/kernel/contracts';
- import type { ConnectionProviderCapabilities } from '@agent-device/contracts/remote';
- import {
-   pluginConnectionInventory,
-+  primedPluginBuilder,
-   pluginConnectionCapabilities,
-   pluginLoadFailures,
-   pluginConnectionNames,
-@@ -91,7 +92,7 @@ export async function primeProviderConnection(
-   if (provider === undefined || ROUTING_PROVIDER_IDENTITIES.includes(provider)) return;
-   await primePluginConnections(env);
-   if (pluginConnectionCapabilities(provider, env) !== undefined) return;
--  const unavailable = unavailableProviderPluginError(provider, env);
-+  const unavailable = providerPlugin(provider, env).catalogError();
-   if (unavailable) throw unavailable;
- }
- 
-@@ -119,8 +120,6 @@ export async function readConnectProvider(
-   if (isConnectProviderName(provider, env)) {
-     return provider;
-   }
--  const pluginError = unavailableProviderPluginError(provider, env);
--  if (pluginError) throw pluginError;
-   throw new AppError(
-     'INVALID_ARGS',
-     `Unknown connect provider: ${provider}. Supported providers: ${connectProviderNamesForError(env)}.`,
-@@ -164,12 +163,9 @@ export async function admitProviderForRoute(
-   route: ProviderRoute,
-   env: NodeJS.ProcessEnv = process.env,
- ): Promise<void> {
--  if (provider === undefined || ROUTING_PROVIDER_IDENTITIES.includes(provider)) return;
--  await primePluginConnections(env);
--  if (route !== 'drives-connection') return;
--  if (pluginConnectionCapabilities(provider, env) !== undefined) return;
--  const unavailable = unavailableProviderPluginError(provider, env);
--  if (unavailable) throw unavailable;
-+  if (route === 'drives-connection') return primeProviderConnection(provider, env);
-+  if (provider !== undefined && !ROUTING_PROVIDER_IDENTITIES.includes(provider))
-+    await primePluginConnections(env);
- }
  
  /**
-@@ -186,20 +182,38 @@ export function providerRouteForConnection(options: {
-     : 'drives-connection';
+  * How many chunks the journaled stop collected or exported, when its record holds that fact: the
+@@ -195,6 +214,7 @@ export async function finishFromJournal(
+         exportCollectedChunks({
+           host,
+           chunkCount,
++          lossWarning: journaledLossWarning(params.progress?.learned),
+           recording,
+           startedAtMs: params.startedAtMs,
+           stoppedAtMs,
+@@ -213,6 +233,7 @@ async function exportCollectedChunks(
+   params: Readonly<{
+     host: PlatformRuntimeHost;
+     chunkCount: number;
++    lossWarning: string | undefined;
+     recording: ScreenRecordingLiveSnapshot;
+     startedAtMs: number;
+     stoppedAtMs: number;
+@@ -227,7 +248,8 @@ async function exportCollectedChunks(
+     exportClientPath: recording.clientOutPath,
+     count: chunkCount,
+   });
+-  const chunked = files.length > 1;
++  // Even a single surviving clip can start late in the gesture timeline.
++  const chunked = files.length > 1 || params.lossWarning !== undefined;
+   let finalization: Awaited<
+     ReturnType<PlatformRuntimeHost['screenRecording']['finalize']['complete']>
+   >;
+@@ -255,7 +277,14 @@ async function exportCollectedChunks(
+     startedAtMs: params.startedAtMs,
+     stoppedAtMs: params.stoppedAtMs,
+   });
+-  return finalizationFromExport({ finalization, captured, recording, chunked, files });
++  return finalizationFromExport({
++    finalization,
++    captured,
++    recording,
++    chunked,
++    files,
++    lossWarning: params.lossWarning,
++  });
  }
  
--export function unavailableProviderPluginError(
--  provider: string,
--  env: NodeJS.ProcessEnv,
--): AppError | undefined {
-+export function loadProviderPlugin(provider: string, env: NodeJS.ProcessEnv) {
-+  return primePluginConnections(env).then(
-+    () => providerPlugin(provider, env),
-+    (error: unknown) => ({ kind: 'load-failed', error, catalogError: () => undefined }) as const,
-+  );
-+}
-+
-+function providerPlugin(provider: string, env: NodeJS.ProcessEnv) {
-   const declaration = getProviderPluginDeclaration(provider);
--  if (!declaration) return undefined;
-   const inventory = pluginConnectionInventory(env);
-+  const claimed = inventory.find((entry) => entry.provider === provider);
-   const selected = inventory.find(
--    (entry) => entry.package === declaration.package || entry.provider === provider,
-+    (entry) =>
-+      entry.provider === provider || (declaration && entry.package === declaration.package),
-   );
-   const failures = pluginLoadFailures(env).filter(
-     (entry) => entry === selected || entry.package === undefined,
-   );
--  if (selected || failures.length > 0) {
-+  const installed = selected !== undefined || failures.length > 0;
-+  const catalogError = () => {
-+    if (!declaration) return;
-+    if (!installed)
-+      return new AppError(
-+        'UNSUPPORTED_OPERATION',
-+        `${declaration.label} requires the ${declaration.package} plugin.`,
-+        {
-+          reason: PLUGIN_INSTALLATION_REASONS.notInstalled.reason,
-+          provider,
-+          package: declaration.package,
-+          ...pluginInstallationHint(declaration, readVersion()),
-+        },
-+      );
-     const registrySelection =
-       selected?.source === 'store' && selected.package === declaration.package
-         ? readRegistryPluginSelection(env, declaration.package)
-@@ -214,17 +228,21 @@ export function unavailableProviderPluginError(
-       ...(failures.length > 0 ? { failedPlugins: failures } : {}),
-       hint: `Run agent-device plugins list --json to inspect the plugin and fix its configuration.${repair} Then retry your original command.`,
-     });
--  }
--  return new AppError(
--    'UNSUPPORTED_OPERATION',
--    `${declaration.label} requires the ${declaration.package} plugin.`,
--    {
--      reason: PLUGIN_INSTALLATION_REASONS.notInstalled.reason,
--      provider,
--      package: declaration.package,
--      ...pluginInstallationHint(declaration, readVersion()),
--    },
--  );
-+  };
-+  const build = primedPluginBuilder(provider, env);
-+  if (build) return { kind: 'ready', build, catalogError } as const;
-+  if (claimed?.state === 'active') return { kind: 'no-builder', catalogError } as const;
-+  const error = (
-+    claimed ?? failures.find((f) => f.package === undefined && f.provider === undefined)
-+  )?.error;
-+  if (error)
-+    return {
-+      kind: 'load-failed',
-+      error: new AppError('COMMAND_FAILED', error.message, { reason: error.reason }, error),
-+      catalogError,
-+    } as const;
-+  if (declaration && installed) return { kin
+ async function copyCollectedChunksToExport(
+@@ -290,14 +31
 ```
 
 ---
 
-### Incident Patch 3: `f2e16c48` (2026-12-24)
-**Commit Message**: fix(host-kit): read processes through perl when macOS refuses ps (#5933)
+### Incident Patch 3: `e76f6fc4` (2026-12-29)
+**Commit Message**: fix(apple-runner): surface UI Automation hint on physical automation-mode timeout and testmanagerd stall (#6063)
 
-* fix(host-kit): read processes through perl when macOS refuses ps
+* fix(apple-runner): detect physical testmanagerd control-session stalls on connect timeout
 
-A sandbox refuses the setuid /bin/ps, so no process identity was
-readable: daemon start stalled for 60 s, and daemon stop and recording
-stop could not confirm what they own. When macOS refuses to start ps, the
-process owner now reads the same rows through /usr/bin/perl and sysctl.
-If both are refused, daemon start and stop fail at once with
-process-table-refused.
+* refactor(apple-runner): extract resolveRunnerConnectCause and sync error-reasons doc
 
-Fixes #2376
+* fix(apple-runner): lazily detect stalled iOS testmanagerd only on connect timeout
 
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+* refactor(apple-runner): keep connect-error complexity within fallow budget and cover hint table
 
-* fix(host-kit): judge fallback process reads as strictly as ps reads
+* docs(apple-runner): document testmanagerd_control_session_stalled in installation and CLI help
 
-The fallback now prints the counted arguments exactly as ps does, and an
-argument read the host withholds is no command for a named pid. It
-accepts only complete records of the requested process, and checks its
-own row before it trusts the whole list. A daemon start carries the
-refusal from its birth read instead of a separate probe, and stop and
-replacement meet it before they change any state.
+* fix(apple-runner): unify UI Automation timeout and testmanagerd stall under one advice-only reason
+
+* refactor(apple-runner): name the rule for returning the last connect error
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-* fix(host-kit): prove the fallback reader on its own record in every run
+* refactor(apple-runner): keep the last-error rule inside the connect error builder
 
-Named reads check the record
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-**File**: `packages/daemon-client/src/__tests__/daemon-client-ensure-explicit-lifecycle.test.ts` (modified, +24/-0)
+---------
+
+Co-authored-by: baekjosh <[REDACTED_EMAIL]>
+Co-authored-by: Michał Pierzchała <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `packages/apple-runner/src/__tests__/runner-device-readiness.test.ts` (modified, +2/-4)
 ```diff
-@@ -6,6 +6,7 @@ import { closeLoopbackServer, skipWhenLoopbackUnavailable } from '@agent-device/
- import { AppError } from '@agent-device/kernel/errors';
- import { DAEMON_TEARDOWN_GRACE_MS } from '@agent-device/daemon-contracts/daemon-process';
- import { DAEMON_QUIESCE_COMMAND } from '@agent-device/daemon-contracts/daemon-resolution';
-+import * as hostProcess from '@agent-device/host-kit/process';
- import { isProcessAlive } from '@agent-device/host-kit/process';
- import { readVersion } from '@agent-device/host-kit/version';
+@@ -8,10 +8,8 @@ import type {
+   IosPhysicalDeviceRunnerControl,
+ } from '../runner-physical-device.ts';
+ import { preflightIosRunnerDeviceReadiness } from '../runner-device-readiness.ts';
+-import {
+-  RUNNER_DEVICE_READINESS_FAILURE_REASONS,
+-  enrichRunnerStartupFailureWithDeviceStates,
+-} from '../runner-error-classification.ts';
++import { RUNNER_DEVICE_READINESS_FAILURE_REASONS } from '../runner-error-classification.ts';
++import { enrichRunnerStartupFailureWithDeviceStates } from '../runner-device-state-enrichment.ts';
+ import { IOS_DEVICE, IOS_SIMULATOR, MACOS_DEVICE } from './device-fixtures.ts';
  import {
-@@ -424,6 +425,29 @@ test('ensureDaemon replaces an incompatible idle daemon through a fenced quiesce
-   }
- });
+   deviceReadinessFixtures,
+```
+
+**File**: `packages/apple-runner/src/__tests__/runner-startup-failure-fixtures.ts` (modified, +32/-0)
+```diff
+@@ -450,6 +450,38 @@ export const RUNNER_STARTUP_FAILURE_FIXTURES: readonly RunnerStartupFailureFixtu
+     ].join('\n'),
+     note: 'Sanitized runner.log excerpt from a physical iPhone run where NWListener failed to bind the desired port with EADDRINUSE and xcodebuild exited early.',
+   },
++  {
++    id: 'automation-mode-enable-timeout',
++    reason: 'runner_automation_mode_stalled',
++    site: 'launch-test-without-building',
++    xcodeVersion: 'Xcode 27.3 (iOS 18.7.11 physical device)',
++    provenance: 'reported-log-excerpt',
++    output: [
++      '2026-12-27 23:36:09.665885-0800 AgentDeviceRunnerUITests-Runner[603:16866] [Default] Running tests...',
++      '2026-12-27 23:37:09.821247-0800 AgentDeviceRunnerUITests-Runner[603:16866] [Default] Failed to initialize for UI testing: Error Domain=com.apple.dt.XCTest.XCTFuture Code=1000 "Timed out while enabling automation mode." UserInfo={NSLocalizedDescription=Timed out while enabling automation mode.}',
++      'Testing failed:',
++      '\tAgentDeviceRunnerUITests-Runner (603) encountered an error (The test runner failed to initialize for UI testing. (Underlying Error: Timed out while enabling automation mode.))',
++      '** TEST EXECUTE FAILED **',
++      '',
++    ].join('\n'),
++    note: 'Sanitized runner.log excerpt from a physical iPhone launch where XCTest waited 60 s for UI Automation approval and exited before the 75 s connect deadline.',
++  },
++  {
++    id: 'testmanagerd-control-session-stalled',
++    reason: 'runner_automation_mode_stalled',
++    site: 'launch-test-without-building',
++    xcodeVersion: 'Xcode 27.3 (iOS 18.7.11 physical device)',
++    provenance: 'reported-log-excerpt',
++    output: [
++      '14:23:52.878 xcodebuild[2300:7245528] Successfully connected to service com.apple.dt.testmanagerd.remote on Core Device device TestPhone (Connected, iOS 18.7.11 22H384, 00000000-0000-0000-0000-000000000000)',
++      '14:23:52.879 xcodebuild[2300:7245528] Successfully connected to testmanagerd',
++      '14:23:52.879 xcodebuild[2300:7245528] Initiating control session with IDE capabilities: <XCTCapabilities: 0x798a978780>: {',
++      '    "report crashes capability" = 3;',
++      '}',
++      '',
++    ].join('\n'),
++    note: 'Sanitized testmanagerd.log excerpt from a timed-out physical iPhone launch where testmanagerd accepted the connection and never replied to control-session initiation before the connect deadline.',
++  },
+ ];
  
-+test('ensureDaemon asks no daemon to leave when the process table is refused', async (t) => {
-+  if (!(await withLoopback(t))) return;
-+  const { stateDir, paths } = stateDirAndPaths();
-+  const stale = await startScriptedDaemon(draining);
-+  const { child } = await registerDaemon(paths, {
-+    httpPort: stale.port,
-+    version: '0.0.0-stale',
-+    capabilities: ['quiesce'],
-+  });
-+  const refusal = new Error('refused');
-+  vi.spyOn(hostProcess, 'assertProcessTableNotRefused').mockImplementation(() => {
-+    throw refusal;
-+  });
-+  try {
-+    await assert.rejects(ensureDaemon({ stateDir, daemonTransport: 'http' }), refusal);
-+    assert.deepEqual(stale.rpcCommands, []);
-+    assert.equal(isProcessAlive(child.pid), true);
-+    assert.equal(spawn.mock.calls.length, 0);
-+  } finally {
-+    await closeLoopbackServer(stale.server);
+ export function buildForTestingFixtures(): RunnerStartupFailureFixture[] {
+```
+
+**File**: `packages/apple-runner/src/__tests__/runner-testmanagerd-stall.test.ts` (added, +320/-0)
+```diff
+@@ -0,0 +1,320 @@
++import assert from 'node:assert/strict';
++import fs from 'node:fs';
++import path from 'node:path';
++import { afterEach, beforeEach, test, vi } from 'vitest';
++import { AppError } from '@agent-device/kernel/errors';
++import { IOS_DEVICE, IOS_SIMULATOR, MACOS_DEVICE } from './device-fixtures.ts';
++import { buildFixtureById } from './runner-startup-failure-fixtures.ts';
++import { mkdtempForTestSync } from './tmp-dir.ts';
++import { readPhysicalTestmanagerdLog } from '../runner-testmanagerd-stall.ts';
++import { runnerLaunchLogClassificationDetails } from '../runner-device-set.ts';
++import {
++  classifyRunnerStartupFailure,
++  RUNNER_STARTUP_FAILURE_REASONS,
++  shouldRebuildCachedRunnerArtifact,
++  shouldRestartRunnerBeforeCommandSend,
++  shouldRetryRunnerConnectError,
++} from '../runner-error-classification.ts';
++import type { LocalRunnerLaunchResources } from '../runner-disposal.ts';
++import {
++  buildLocalRunnerEarlyExitError,
++  waitForRunner,
++  type RunnerConnectionSession,
++} from '../runner-startup-transport.ts';
++
++const EXPECTED_HINT =
++  'Check the phone for a UI Automation prompt and retry. Reboot the phone if it happens again.';
++
++const AUTOMATION_MODE_TIMEOUT_LOG = buildFixtureById('automation-mode-enable-timeout').output;
++const STALLED_TESTMANAGERD_LOG = buildFixtureById('testmanagerd-control-session-stalled').output;
++const HEALTHY_TESTMANAGERD_LOG = [
++  STALLED_TESTMANAGERD_LOG,
++  '14:15:07.109 xcodebuild[97990:7229166] Got reply to control session initiation request (result:error): <XCTCapabilities: 0x752cdd40a0>: {',
++  '    "authorize test session capability" = 1;',
++  '}: (null)',
++].join('\n');
++
++function writeXcresultTestmanagerdLog(params: {
++  derivedPath: string;
++  bundleName: string;
++  deviceDirName: string;
++  content: string;
++  mtimeMs?: number;
++}): string {
++  const bundleDir = path.join(params.derivedPath, 'Logs', 'Test', params.bundleName);
++  const diagDir = path.join(bundleDir, 'Staging', '1_Test', 'Diagnostics', params.deviceDirName);
++  fs.mkdirSync(diagDir, { recursive: true });
++  const logPath = path.join(diagDir, 'testmanagerd.log');
++  fs.writeFileSync(logPath, params.content, 'utf8');
++  if (params.mtimeMs !== undefined) {
++    const mtime = new Date(params.mtimeMs);
++    fs.utimesSync(logPath, mtime, mtime);
++    fs.utimesSync(bundleDir, mtime, mtime);
 +  }
++  return logPath;
++}
++
++function makePhysicalSession(derivedPath: string, createdAtMs: number): RunnerConnectionSession {
++  const local = { lease: { createdAtMs } } as unknown as LocalRunnerLaunchResources;
++  return {
++    device: IOS_DEVICE,
++    state: 'starting',
++    runnerLogPath: path.join(derivedPath, 'runner.log'),
++    xctestrunArtifact: {
++      xctestrunPath: path.join(derivedPath, 'AgentDeviceRunner.xctestrun'),
++      derived: derivedPath,
++      artifact: 'valid',
++      buildMs: 0,
++      xctestrunPathSource: 'manifest',
++      cache: 'external',
++    },
++    launch: {
++      exited: false,
++      finished: new Promise<void>(() => {}),
++      output: Promise.resolve(),
++      isRunning: () => true,
++      waitForExit: async () => false,
++      terminate: async () => {},
++      cleanup: async () => {},
++      readLogTail: () => 'Command line invocation:\n  xcodebuild test-without-building\n',
++      earlyExitError: async () => new AppError('COMMAND_FAILED', 'early exit'),
++      local,
++    },
++  };
++}
++
++beforeEach(() => {
++  vi.restoreAllMocks();
 +});
 +
- test.for([
++afterEach(() => {
++  vi.unstubAllGlobals();
++  vi.restoreAllMocks();
++});
++
++test('classifyRunnerStartupFailure matches stalled testmanagerd.log and rejects replied logs', () => {
++  const stalled = classifyRunnerStartupFailure(
++    new AppError('COMMAND_FAILED', 'Runner did not accept connection', {
++      stderr: STALLED_TESTMANAGERD_LOG,
++    }),
++  );
++  assert.equal(stalled.matched, true);
++  assert.equal(stalled.reason, RUNNER_STARTUP_FAILURE_REASONS.automationModeStalled.reason);
++  assert.equal(stalled.hint, EXPECTED_HINT);
++  assert.ok(stalled.messageSuffix);
++
++  const healthy = classifyRunnerStartupFailure(
++    new AppError('COMMAND_FAILED', 'Runner did not accept connection', {
++      stderr: HEALTHY_TESTMANAGERD_LOG,
++    }),
++  );
++  assert.equal(healthy.matched, false);
++  assert.equal(healthy.reason, RUNNER_STARTUP_FAILURE_REASONS.buildFailedUnclassified.reason);
++
++  const partial = classifyRunnerStartupFailure(
++    new AppError('COMMAND_FAILED', 'Runner did not accept connection', {
++      stderr: 'Successfully connected to testmanagerd\n',
++    }),
++  );
++  assert.equal(partial.matched, false);
++});
++
++test('classifyRunnerStartupFailure matches automation-mode enable timeout only on physical iPhone/iPad', () => {
++  const physical = classifyRunnerStartupFailure(
++    new AppError('COMMAND_FAILED', 'Runner did not accept connection (xcodebuild exited early)', {
++      stderr: AUTOMATION_MODE_TIMEOUT_LOG,
++      ...runnerLaunchLogClassificationDetails(IOS_DEVICE),
++    }),
++  );
++  assert.equal(physica
+```
+
+**File**: `packages/apple-runner/src/__tests__/runner-xctestrun-startup-failure-reasons.test.ts` (modified, +2/-1)
+```diff
+@@ -9,13 +9,13 @@ import type { DeviceInfo } from '@agent-device/kernel/device';
+ import type { ExecResult } from '@agent-device/host-kit/command';
+ import { createRunnerPhaseBudget, ensureXctestrunArtifact } from '../runner-xctestrun.ts';
+ import {
+-  enrichRunnerStartupFailureWithDeviceStates,
+   RUNNER_DEVICE_READINESS_FAILURE_REASONS,
+   RUNNER_ERROR_RULES,
+   classifyRunnerStartupFailure,
+   RUNNER_STARTUP_FAILURE_REASONS,
+   type RunnerStartupFailureReason,
+ } from '../runner-error-classification.ts';
++import { enrichRunnerStartupFailureWithDeviceStates } from '../runner-device-state-enrichment.ts';
+ import { assertDevToolsSecurityForIosRunner } from '../runner-dev-tools-security.ts';
+ import { STUBBED_APPLE_TOOLCHAIN } from './apple-toolchain-fixtures.ts';
+ import { IOS_DEVICE } from './device-fixtures.ts';
+@@ -72,6 +72,7 @@ const HINT_FOR_REASON: Record<RunnerStartupFailureReason, string> = {
+   device_developer_mode_disabled: IOS_DEVICE_DEVELOPER_MODE_OFF_HINT,
+   device_developer_disk_image_unavailable: IOS_DEVICE_DEVELOPER_DISK_IMAGE_HINT,
+   runner_listener_port_in_use: 'already in use',
++  runner_automation_mode_stalled: 'UI Automation prompt',
+   build_failed_unclassified: 'clean:xcuitest',
+ };
+ 
+```
+
+**File**: `packages/apple-runner/src/runner-device-set.ts` (modified, +12/-3)
+```diff
+@@ -1,4 +1,4 @@
+-import type { DeviceInfo } from '@agent-device/kernel/device';
++import { isHandheldAppleDevice, type DeviceInfo } from '@agent-device/kernel/device';
+ import { simulatorAddressFor } from './host.ts';
+ import { readRunnerXcodeVersion } from './runner-toolchain-identity.ts';
+ 
+@@ -52,6 +52,15 @@ export function runnerSimulatorSetFailureDetails(
+  */
+ export function runnerLaunchLogClassificationDetails(
+   device: DeviceInfo,
+-): RunnerSimulatorSetFailureDetails & { simulatorUdid: string } {
+-  return { ...runnerSimulatorSetFailureDetails(device), simulatorUdid: device.id };
++): RunnerSimulatorSetFailureDetails & {
++  simulatorUdid: string;
++  isPhysicalHandheldAppleDevice?: true;
++} {
++  return {
++    ...runnerSimulatorSetFailureDetails(device),
++    simulatorUdid: device.id,
++    ...(device.kind === 'device' && isHandheldAppleDevice(device)
++      ? { isPhysicalHandheldAppleDevice: true }
++      : {}),
++  };
+ }
+```
+
+**File**: `packages/apple-runner/src/runner-device-state-enrichment.ts` (added, +92/-0)
+```diff
+@@ -0,0 +1,92 @@
++import { AppError, type AppErrorDetails } from '@agent-device/kernel/errors';
++import { isCommandTimeoutError } from './host.ts';
++import {
++  classifyRunnerStartupFailure,
++  RUNNER_STARTUP_FAILURE_REASONS,
++  type IosRunnerDeviceStates,
++  type RunnerStartupFailureReason,
++} from './runner-error-classification.ts';
++
++/**
++ * The device's turn on a startup failure (#2683, #2690 review), applied by the session's startup
++ * catch so it reaches every path that stops a runner before it serves a command: a cold build, a warm
++ * derived cache that fails at install, or an external xctestrun that never launches. The phone's own
++ * state rides along as `details.developerDiskImage` on all of them, because it is a fact whoever is
++ * reading this failure wants.
++ *
++ * It becomes the *reason* only when the failure carries no reason of its own and no rule row matched.
++ * `devicectl` reports the image only while the tunnel is up and the phone is booted, so an
++ * unavailable reading that reached here is a fact about the device rather than a snapshot of a sleeping
++ * phone — but a failure that already named a cause, or that a row looked at and declined to name one
++ * for, outranks a state that may have been cleared before the failure was written down. And a command
++ * the host killed at its own deadline says nothing about the device either: the build that never
++ * finished cannot have been refused for want of developer support, so a timeout outranks a state too.
++ * An error that is not an `AppError` comes back untouched: a cancellation and a foreign failure keep
++ * their identity.
++ */
++export function enrichRunnerStartupFailureWithDeviceStates(
++  error: unknown,
++  states: IosRunnerDeviceStates | undefined,
++): unknown {
++  if (!states || !(error instanceof AppError)) return error;
++  const details: AppErrorDetails = {
++    ...error.details,
++    developerDiskImage: states.developerDiskImage,
++  };
++  if (states.passcodeRequired !== undefined) details.passcodeRequired = states.passcodeRequired;
++  const unclaimed = claimedStartupFailureReason(error) === undefined;
++  if (
++    unclaimed &&
++    states.developerDiskImage === 'unavailable' &&
++    !startupFailureRuleMatched(error) &&
++    !startupFailureHostDeadlineHit(error)
++  ) {
++    details.reason = RUNNER_STARTUP_FAILURE_REASONS.deviceDeveloperDiskImageUnavailable.reason;
++    details.hint = states.developerDiskImageHint;
++  } else if (
++    states.passcodeRequired === true &&
++    (unclaimed || typeof error.details?.runnerConnectFailureReason === 'string')
++  ) {
++    details.hint = 'Unlock the device and retry.';
++  }
++  return new AppError(error.code, error.message, details, error.cause);
++}
++
++/**
++ * The reason a startup failure already carries, discounting the placeholder the classifier publishes
++ * when nothing proved a cause. Without this discount the build catch's own
++ * `build_failed_unclassified` would read as a claimed cause and silence the device everywhere.
++ */
++function claimedStartupFailureReason(error: AppError): RunnerStartupFailureReason | undefined {
++  const reason = error.details?.reason;
++  const unclassified = RUNNER_STARTUP_FAILURE_REASONS.buildFailedUnclassified.reason;
++  return typeof reason === 'string' && reason !== unclassified
++    ? (reason as RunnerStartupFailureReason)
++    : undefined;
++}
++
++/**
++ * Whether the host's own execution deadline ended the command behind this failure. A build the host
++ * killed at `buildTimeoutMs` reaches the startup catch as `build_failed_unclassified` with nothing
++ * matched, and an unavailable image sitting on the device would then be named as the cause of a build
++ * that was simply too slow (#2690 review). A catch that published a classification carries the answer
++ * in `details.startupHostDeadlineHit` for the same reason it carries `startupRuleMatched`: its wrapper
++ * buries the tool error a level too deep to inspect. A failure that never passed through such a catch
++ * is read here, where the exec's own `timeoutMs` detail is still in reach.
++ */
++function startupFailureHostDeadlineHit(error: AppError): boolean {
++  const published = error.details?.startupHostDeadlineHit;
++  return typeof published === 'boolean' ? published : isCommandTimeoutError(error);
++}
++
++/**
++ * Whether a rule row already reached this failure. A catch that published a classification carries its
++ * own answer in `details.startupRuleMatched`, because its wrapper keeps the tool's text one level too
++ * deep for the rows to read again — re-classifying the wrapper would report "nothing matched" for a
++ * failure whose cause a row had just declined to name (#2690 review). A failure that never passed
++ * through such a catch is classified here, which is the same answer its own publisher would have given.
++ */
++function startupFailureRuleMatched(error: AppError): boolean {
++  const published = error.details?.startupRuleMatched;
++  return typeof published === 'boolean' ? published : classifyRun
+```
+
+**File**: `packages/apple-runner/src/runner-error-classification.ts` (modified, +48/-97)
+```diff
+@@ -6,7 +6,6 @@ import {
+   type DispatchDisclosure,
+   type ReasonTable,
+ } from '@agent-device/kernel/errors';
+-import { isCommandTimeoutError } from './host.ts';
+ import type {
+   IosDeveloperDiskImageState,
+   IosDeveloperModeState,
+@@ -63,6 +62,8 @@ type RunnerErrorMatch = {
+   foreignMessageIncludesAll?: readonly string[];
+   /** Every entry must appear in lowercased runnerToolText (message plus tool stdout/stderr). */
+   toolTextIncludesAll?: readonly string[];
++  /** No entry may appear in lowercased runnerToolText. */
++  toolTextExcludesAny?: readonly string[];
+   /** Every entry must appear in the SAME line of lowercased runnerToolText (#2688 review). */
+   toolTextLineIncludesAll?: readonly string[];
+   /** Required details evidence beyond code/message. */
+@@ -185,6 +186,8 @@ export const RUNNER_STARTUP_FAILURE_REASONS = {
+   deviceDeveloperDiskImageUnavailable: { reason: 'device_developer_disk_image_unavailable' },
+   // The runner's listener failed to bind its assigned port because that port was already in use.
+   listenerPortInUse: { reason: 'runner_listener_port_in_use' },
++  // Physical iPhone or iPad stalled while enabling UI Automation or initiating the testmanagerd control session.
++  automationModeStalled: { reason: 'runner_automation_mode_stalled' },
+   /** An unclassified build is not evidence of a signing problem, so the hint names none. */
+   // The runner did not start and no rule proves a cause; the hint gives the cache-recovery steps.
+   buildFailedUnclassified: { reason: 'build_failed_unclassified' },
+@@ -241,13 +244,21 @@ type RunnerErrorRule = {
+ };
+ 
+ /**
+- * The advice the provisioning-profile rows share (#2688). Named once so the three rows that require a
+- * different complaint cannot drift into three different fixes for one lever.
++ * Advice shared across multiple rule rows so rows pointing at the same user action cannot drift
++ * (#2688): the three provisioning-profile complaints, and the two physical UI Automation stall
++ * checks (launch-log automation-mode timeout and `testmanagerd.log` control-session stall).
+  */
+-const PROFILE_UNUSABLE: RunnerErrorRule['buildFailure'] = {
+-  reason: RUNNER_STARTUP_FAILURE_REASONS.signingProvisioningProfileMissing.reason,
+-  hint: 'Install/select a valid iOS provisioning profile, or set AGENT_DEVICE_IOS_PROVISIONING_PROFILE.',
+-};
++const SHARED_STARTUP_FAILURES = {
++  profileUnusable: {
++    reason: RUNNER_STARTUP_FAILURE_REASONS.signingProvisioningProfileMissing.reason,
++    hint: 'Install/select a valid iOS provisioning profile, or set AGENT_DEVICE_IOS_PROVISIONING_PROFILE.',
++  },
++  automationModeStalled: {
++    reason: RUNNER_STARTUP_FAILURE_REASONS.automationModeStalled.reason,
++    hint: 'Check the phone for a UI Automation prompt and retry. Reboot the phone if it happens again.',
++    messageSuffix: () => 'physical iOS device stalled while starting UI automation',
++  },
++} satisfies Record<string, NonNullable<RunnerErrorRule['buildFailure']>>;
+ 
+ const NO_RETRY: RunnerErrorVerdicts = {
+   retryable: false,
+@@ -469,6 +480,29 @@ export const RUNNER_ERROR_RULES: readonly RunnerErrorRule[] = [
+           : undefined,
+     },
+   },
++  {
++    // XCTest waits up to 60 s for UI Automation approval on a physical iPhone/iPad, then logs this
++    // sentence and exits before the 75 s connect deadline (#6062). Retries stay enabled.
++    reason: 'automation_mode_enable_timeout',
++    match: {
++      toolTextIncludesAll: ['timed out while enabling automation mode'],
++      details: (details) => details.isPhysicalHandheldAppleDevice === true,
++    },
++    verdicts: {},
++    buildFailure: SHARED_STARTUP_FAILURES.automationModeStalled,
++  },
++  {
++    // Physical iOS testmanagerd accepted the CoreDevice connection and received control-session
++    // initiation without replying before the connect deadline. Retries stay enabled because
++    // testmanagerd can recover on its own without a reboot.
++    reason: 'testmanagerd_control_session_stalled',
++    match: {
++      toolTextIncludesAll: ['successfully connected to testmanagerd', 'initiating control session'],
++      toolTextExcludesAny: ['got reply to control session'],
++    },
++    verdicts: {},
++    buildFailure: SHARED_STARTUP_FAILURES.automationModeStalled,
++  },
    {
-     name: 'a request in flight',
-```
-
-**File**: `packages/daemon-client/src/__tests__/daemon-client-lifecycle-server-mode.test.ts` (modified, +25/-0)
-```diff
-@@ -16,10 +16,12 @@ import {
- } from '@agent-device/test-kit';
- import { AppError } from '@agent-device/kernel/errors';
- import type { EnvMap } from '@agent-device/kernel/source-value';
-+import * as hostProcess from '@agent-device/host-kit/process';
- import { isProcessAlive, readProcessStartTime } from '@agent-device/host-kit/process';
- import { readVersion } from '@agent-device/host-kit/version';
- import { resolveDaemonPaths } from '@agent-device/daemon-contracts/daemon-resolution';
- import {
-+  ensureStartedDaemon,
-   resolveClientSettings,
-   resolveLocalDaemonSettings,
-   type DaemonClientSettings,
-@@ -318,3 +320,26 @@ test.for([
-     fs.rmSync(stateDir, { recursive: true, force: true });
+     // A scoped set's simulator is reachable to xcodebuild only through `-DVTSimulatorSetLocation`, a
+     // private Xcode user default; an Xcode that stops reading it finds no simulator with that id.
+@@ -555,7 +589,7 @@ export const RUNNER_ERROR_RULES: readonly RunnerErrorRule[] = [
+     reason: 'signing_no_profiles_for_bundle_id',
+     match: { toolTextIncludesAll: ['no profiles for'] },
+     verdicts: {},
+-    buildFailure: PROFILE_UNUSABLE,
++    buildFailure: SHARED_STARTUP_FAILURES.profileUnusable,
    },
- );
-+
-+test('a takeover refuses before it announces or retires when the process table is refused', async () => {
-+  const stateDir = mkdtempForTestSync('agent-device-refused-takeover-');
-+  const paths = resolveDaemonPaths(stateDir);
-+  writeDaemonRecord(stateDir, { port: 1, transport: 'socket' });
-+  const refusal = new Error('refused');
-+  const refused = vi.spyOn(hostProcess, 'assertProcessTableNotRefused').mockImplementation(() => {
-+    throw refusal;
-+  });
-+  const onTakeover = vi.fn();
-+  const settings = settingsFor({ stateDir });
-+  try {
-+    await assert.rejects(
-+      ensureStartedDaemon({ ...settings, retireIncompatibleContender: true, onTakeover }),
-+      refusal,
-+    );
-+  } finally {
-+    refused.mockRestore();
-+  }
-+  assert.equal(onTakeover.mock.calls.length, 0);
-+  assert.equal(spawn.mock.calls.length, 0);
-+  assert.equal(fs.existsSync(paths.infoPath), true);
-+});
+   // A profile named in the tool's output is only evidence when the output also says what is wrong with
+   // that profile, in the same line (#2688 review). One bare `provisioning profile` substring was the
+@@ -571
 ```
 
-**File**: `packages/daemon-client/src/__tests__/daemon-client-startup-race.test.ts` (modified, +39/-0)
+**File**: `packages/apple-runner/src/runner-session.ts` (modified, +1/-1)
 ```diff
-@@ -213,6 +213,45 @@ test('a synchronous private startup failure removes its never-started owned dire
-   assert.equal(spawn.mock.calls.length, 1);
- });
- 
-+test.for(['shared', 'private'])(
-+  'a refused process table ends a %s start at once and leaves no daemon',
-+  async (scope) => {
-+    const refusal = new AppError('COMMAND_FAILED', 'refused', { reason: 'process-table-refused' });
-+    let launched: { exited: Promise<ExecDetachedExit> } | undefined;
-+    let stateDir = '';
-+    spawn.mockImplementation(
-+      planRegisteredDaemonLaunches([
-+        (options) => {
-+          stateDir = String(options?.env?.AGENT_DEVICE_STATE_DIR);
-+          return {
-+            kind: 'registered',
-+            paths: resolveDaemonPaths(stateDir),
-+            fields: fields(1),
-+            observe(child) {
-+              launched = child;
-+            },
-+          };
-+        },
-+      ]),
-+    );
-+    vi.mocked(readProcessStartTime).mockImplementation((_pid, throwRefusal) => {
-+      if (throwRefusal) throw refusal;
-+      return null;
-+    });
-+    const shared = resolveDaemonPaths(mkdtempForTestSync('daemon-start-refused-'));
-+    const input =
-+      scope === 'shared'
-+        ? request(shared)
-+        : { session: 'default', command: 'test', positionals: [], flags: {} };
-+    await assert.rejects(sendToDaemon(input), refusal).finally(() => {
-+      vi.mocked(readProcessStartTime).mockReset();
-+    });
-+    assert.equal(spawn.mock.calls.length, 1);
-+    assert.equal((await launched!.exited).signal, 'SIGKILL');
-+    assert.equal(fs.existsSync(stateDir), scope === 'shared');
-+  },
-+);
-+
- test.for(['early exit', 'timeout'] as const)(
-   'a private startup $0 retires its owned directory after joining the child',
-   async (failure) => {
-```
-
-**File**: `packages/daemon-client/src/__tests__/daemon-client-stop.test.ts` (modified, +24/-0)
-```diff
-@@ -1,6 +1,7 @@
- import fs from 'node:fs';
- import { spawn } from 'node:child_process';
- import { once } from 'node:events';
-+import * as hostProcess from '@agent-device/host-kit/process';
- import { readProcessStartTime } from '@agent-device/host-kit/process';
- import { afterEach, expect, test, vi } from 'vitest';
- import { mkdtempForTestSync, createTestHostEnvironment } from '@agent-device/test-kit';
-@@ -131,3 +132,26 @@ test.each([
-     }
-   },
- );
-+
-+test.each(['live', 'exited'])(
-+  'a refused process table stops nothing and removes nothing for a daemon that is %s',
-+  async (state) => {
-+    const paths = resolveDaemonPaths(mkdtempForTestSync('agent-device-stop-refused-'));
-+    const pid = state === 'live' ? process.pid : 2 ** 31 - 2;
-+    const record = JSON.stringify({ pid, ownership: 'detached', processStartTime: 'posix:1000' });
-+    fs.writeFileSync(paths.infoPath, record);
-+    const refusal = new Error('refused');
-+    vi.spyOn(hostProcess, 'assertProcessTableNotRefused').mockImplementation(() => {
-+      throw refusal;
-+    });
-+    const signals = vi.spyOn(process, 'kill');
-+    await expect(
-+      stopRecordedDaemon(readDaemonStopIdentity(paths.infoPath), {
-+        paths,
-+        host: createTestHostEnvironment(),
-+      }),
-+    ).rejects.toBe(refusal);
-+    expect(signals.mock.calls.filter(([, signal]) => signal !== 0)).toEqual([]);
-+    expect(fs.readFileSync(paths.infoPath, 'utf8')).toBe(record);
-+  },
-+);
-```
-
-**File**: `packages/daemon-client/src/daemon-client-ensure.ts` (modified, +2/-0)
-```diff
-@@ -9,6 +9,7 @@ import {
-   waitForDaemonExit,
- } from '@agent-device/daemon-contracts/daemon-process';
- import { recoverAbandonedDaemonRegistration } from '@agent-device/daemon-contracts/daemon-registration-owner';
-+import { assertProcessTableNotRefused } from '@agent-device/host-kit/process';
- import { sleep } from '@agent-device/host-kit/retry';
- import { AppError } from '@agent-device/kernel/errors';
- import { DAEMON_TRANSPORT_REASONS } from './daemon-client-transport-reasons.ts';
-@@ -126,6 +127,7 @@ async function ensureOnce(
-       // registered daemon, and a settings pair that cannot produce a usable daemon is not a reason to
-       // end one. The `reuse` and `connectDenied` answers above left it alone already.
-       assertServerModeAnswersClientTransport(settings);
-+      assertProcessTableNotRefused();
-       return decision.cause === 'unreachable'
-         ? await replaceUnreachable(settings, info, onStart)
-         : await replaceIncompatible(settings, info, onStart);
-```
-
-**File**: `packages/daemon-client/src/daemon-client-startup.ts` (modified, +4/-0)
-```diff
-@@ -3,8 +3,10 @@ import { AppError, normalizeError, type NormalizedError } from '@agent-device/ke
- import type { EnvMap, HostEnvironment } from '@agent-device/kernel/source-value';
- import { inspectProcessLock, type ProcessLockInspection } from '@agent-device/host-kit/file';
+@@ -40,7 +40,7 @@ import {
+   RUNNER_ERROR_REASONS,
+   type RunnerEndpoint,
+ } from './runner-contract.ts';
+-import { enrichRunnerStartupFailureWithDeviceStates } from './runner-error-classification.ts';
++import { enrichRunnerStartupFailureWithDeviceStates } from './runner-device-state-enrichment.ts';
+ import { isRunnerReadinessProbeCommand } from './runner-command-traits.ts';
  import {
-+  assertProcessTableNotRefused,
-   classifyOwnerLiveness,
-   isProcessAlive,
-+  isProcessTableRefused,
-   readProcessIdentityFacts,
-   judgeProcessIdentity,
- } from '@agent-device/host-kit/process';
-@@ -215,6 +217,7 @@ export async function readReusableLocalDaemon(
-   // it may not retire was refused above. This is the first point a takeover would end the registered
-   // daemon, and a configuration that cannot produce a usable one is not a reason to end it.
-   assertServerModeAnswersClientTransport(settings);
-+  assertProcessTableNotRefused();
-   const notice = {
-     stateDir: settings.paths.baseDir,
-     previous: { pid: existing.pid, ...(existing.version ? { version: existing.version } : {}) },
-@@ -575,6 +578,7 @@ async function recoverFailedDaemonLaunch(
-         observed: null,
-         lockTimeoutMs: 0,
-       });
-+  if (isProcessTableRefused(error)) throw error;
-   return {
-     cleanup,
-     startError: normalizeError(error).message,
-```
-
-**File**: `packages/daemon-client/src/daemon-client-stop.ts` (modified, +3/-1)
-```diff
-@@ -17,7 +17,7 @@ import {
-   ownerRefusal,
-   type DaemonStopResult,
- } from '@agent-device/daemon-contracts/daemon-stop';
--import type { OwnerIdentity } from '@agent-device/host-kit/process';
-+import { assertProcessTableNotRefused, type OwnerIdentity } from '@agent-device/host-kit/process';
- import { shellQuoteIfNeeded } from '@agent-device/kernel/device-shell';
- import { AppError, type ReasonTable } from '@agent-device/kernel/errors';
- import { daemonRecordUnreadableError } from './daemon-lifecycle-errors.ts';
-@@ -58,6 +58,8 @@ export async function stopRecordedDaemon(
-     throw daemonCleanRefusedForUnprovenOwner(target.paths, record);
-   }
-   if (record.ownership === 'unreadable') throw daemonRecordUnreadableError(target.paths);
-+  // Retirement can remove state on a dead pid alone, so a refusal has to end the stop before it.
-+  if (record.identity) assertProcessTableNotRefused();
-   let stopped: DaemonStopResult;
-   try {
-     stopped = await stopDaemon({
-```
-
-**File**: `packages/daemon-contracts/src/daemon-registration-owner.ts` (modified, +10/-2)
-```diff
-@@ -24,6 +24,7 @@ import {
-   readCurrentOwnerIdentity,
-   readProcessIdentityFacts,
-   readProcessStartTime,
-+  signalPidsBestEffort,
-   type OwnerIdentity,
- } from '@agent-device/host-kit/process';
- import {
-@@ -409,7 +410,6 @@ export function launchDaemonProcess(
-       }),
-       joined: false,
-     };
--    if (owned) owned.startups.push(startup);
-     void monitored.exited.then(() => {
-       startup.joined = true;
-       // A settled exit leaves the probe nothing to feed; an in-flight CIM query is the one
-@@ -432,8 +432,16 @@ export function launchDaemonProcess(
-         () => {},
-       );
-     } else {
--      startup.startTime = readProcessStartTime(monitored.pid) ?? undefined;
-+      try {
-+        startup.startTime = readProcessStartTime(monitored.pid, true) ?? undefined;
-+      } catch (error) {
-+        // Nobody could prove this child is ready or stop it later. Node has not reaped it since the
-+        // spawn above, so its pid still names it. A failed signal must not hide the refusal.
-+        signalPidsBestEffort([monitored.pid], 'SIGKILL');
-+        throw error;
-+      }
-     }
-+    if (owned) owned.startups.push(startup);
-     return startup.launch;
-   } finally {
-     fs.closeSync(logFd);
+   prepareRunnerLeaseForStartup,
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5942** (2026-12-24): fix(connect): keep booking advice when cleanup is unconfirmed (@thymikee)
-- **PR #5941** (2026-12-24): fix(build): share plugin lookup and report source changes during staging (@thymikee)
-- **PR #5940** (2026-12-24): refactor(daemon): model a launched child's birth as one state (@thymikee)
-- **PR #5938** (2026-12-24): feat(website): count DeviceRouter launch banner clicks in GA4 (@thymikee)
-- **PR #5936** (2026-12-24): fix(webdriver): read the iOS Selected trait from Appium page source (@sohammondal)
-- **PR #5935** (2026-12-24): docs(website): link the DeviceRouter announcement to early access (@thymikee)
+- **PR #6207** (2026-12-31): perf(recording): skip idle frames when burning touches into a recording (@thymikee)
+- **PR #6206** (2026-12-31): fix(ios): keep the state of list rows in snapshot -i (@nomanr)
+- **PR #6203** (2026-12-31): perf(android): poll the recorder exit every 100 ms on record stop (@thymikee)
+- **PR #6202** (2026-12-31): fix(maestro): preserve all type arguments in replay exports (@PLASMA-FR)
+- **PR #6200** (2026-12-31): fix(android): honor --delay-ms across newlines in text entry (@PLASMA-FR)
+- **PR #6197** (2026-12-31): fix(android): preserve literal %s in adb text input (@PLASMA-FR)
 
 ---
 
@@ -2656,32 +2804,39 @@ Named reads check the record
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. open): report a confirmed app exit after initial snapshot failure
+## X. ios): give a retried alert accept the first attempt's budget
 
 **RULE**:
-When implementing operations in `packages/command-surface/src/management/app.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in callstack/agent-device. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/contracts/src/alert-contract.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in callstack/agent-device. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8e92761e`: open): report a confirmed app exit after initial snapshot failure. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8c29bb98`: ios): give a retried alert accept the first attempt's budget. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/command-surface/src/management/app.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/contracts/src/alert-contract.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  'Boot the selected device when needed, then open an app, deep link, or URL in a session. With a known app, start with open: an open with an app, URL, or surface returns the initial interactive snapshot with refs (or initialSnapshotError: see warning); set snapshot false to skip it. An open with no target sets up the device and session and captures nothing. Do not probe with devices or apps first; list them only for an unknown app id, and never guess one. The app or URL inputs select the foreground automation target. Remote daemons refuse file: URLs in open targets and launch URLs with reason REMOTE_HOST_INPUT_DENIED. Local web content is supported over HTTP(S).',
+ * The floor of the budget `alert get` sends the XCTest runner. A read cut off by the runner's
+ * main-thread watchdog is reported as `MAIN_THREAD_TIMEOUT`, not absence. `alert accept`,
+ * `alert dismiss`, `alert wait` and the macOS helper do not use it: an accept or dismiss attempt
+ * also presses and confirms, which live runs measured at 1.5 to 1.8 s on a simulator, so it gets
+ * the action's own attempt budget instead.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-  'Boot the selected device when needed, then open an app, deep link, or URL in a session. With a known app, start with open: an open with an app, URL, or surface returns the initial interactive snapshot with refs (or initialSnapshotError: then run snapshot); set snapshot false to skip it. An open with no target sets up the device and session and captures nothing. Do not probe with devices or apps first; list them only for an unknown app id, and never guess one. The app or URL inputs select the foreground automation target. Remote daemons refuse file: URLs in open targets and launch URLs with reason REMOTE_HOST_INPUT_DENIED. Local web content is supported over HTTP(S).',
-      "Use --platform android --serial apksim:<instance> to run a trusted APK or installed package on the daemon host with the experimental Android CLI simulator (ANDROID_CLI_APKSIM=1). Remote daemons and leased sessions reject APKSim requests. If another process already runs that package on the instance, a plain open attaches without a restart, and close leaves the app running. Attach before you open a link in it. An app that another agent-device daemon launched returns DEVICE_IN_USE. Launches are headless by defa
+ * The minimum budget for a retry of `alert accept` or `alert dismiss` through the XCTest runner.
+ * A read cut off by the runner's main-thread watchdog is reported as `MAIN_THREAD_TIMEOUT`, not
+ * absence. Live late-prompt reads were accepted up to 1492 ms; three were cut off at 1502–1610 ms.
+ * It is also the floor of the budget `alert get` sends the runner. `alert wait` and the macOS
+ * helper do not use it.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8e92761e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8c29bb98` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
