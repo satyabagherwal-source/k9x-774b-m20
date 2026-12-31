@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-29T07:04:21.665Z",
+  "timestamp": "2026-12-31T07:34:55.095Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-grpc-grpc-rust-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [grpc-grpc-rust-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-29T07:04:21.665Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-31T07:34:55.095Z`  
 > **Learning ID**: `LEARN-EVO-grpc-grpc-rust-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 58%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from grpc-grpc-rust-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md`  
 > **Source**: github ([https://github.com/grpc/grpc-rust](https://github.com/grpc/grpc-rust))  
-> **Source Version**: `43679483`  
+> **Source Version**: `f942524b`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T07:03:59.384Z  
+> **Timestamp**: 2026-12-31T07:34:43.900Z  
 > **Learning ID**: `learn-github-grpc-grpc-rust`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/grpc/grpc-rust](https://github.com/grpc/grpc-rust))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T07:03:59.211Z  
+> **Harvest Timestamp**: 2026-12-31T07:34:43.895Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A native gRPC client & server implementation with async/await support.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12673 stars
+- **Stars / Engagement**: 12672 stars
 
 ---
 
@@ -2230,11 +2230,11 @@ pub fn generate_rnd_string(string_size: usize) -> Result<String, Box<dyn std::er
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #3175** (2026-12-30): **grpc: remove avoidable unsafe code from metadata**
+  *Symptoms*: Fixes #3161  This removes three `unsafe` blocks from the metadata module:  - `MetadataMap::from_headers`: decoded binary values are now built with the safe constructor. Binary metadata may hold any bytes, so there is nothing to validate. - `Debug` for metadata values: printable bytes are written one by one, so the two `from_utf8_unchecked` calls are gone. The output is unchanged.  As agreed in the issue, `into_headers` keeps the unchecked conversion. Its new `SAFETY` comment explains why that is sound.  I extended the metadata benchmark with `from_headers` and `Debug` formatting. `from_headers` is not public, so the whole benchmark now needs the `__unstable` feature:  `cargo bench -p grpc --features __unstable --bench metadata`  Median times, averaged over two alternating runs:  | Benchmark | Before | After | |---|---|---| | from_headers, 5 entries | 862 ns | 863 ns | | from_headers, 10 entries | 1643 ns | 1643 ns | | from_headers, 20 entries | 4163 ns | 4277 ns | | Debug, printable, 16 bytes | 151 ns | 212 ns | | Debug, printable, 256 bytes | 492 ns | 1786 ns | | Debug, escaped, 16 bytes | 852 ns | 834 ns | | Debug, escaped, 256 bytes | 9070 ns | 8719 ns |  The difference at 20 entries is within the noise I saw in the unaffected benchmarks. Those show no consistent change. 
+
 - **Issue #3169** (2026-12-29): **grpc: fail RPCs instead of panicking on invalid channel targets**
   *Symptoms*: Contributes to: #2768  `ChannelBuilder::build()` panics if the target URI is invalid or no resolver is registered for its scheme. With RLS, the target of the out-of-band channel to the lookup service is part of the configuration sent by the control plane, so a bad config could panic the client. This PR avoids that: the channel is still created, but its RPCs fail with `UNAVAILABLE` and an error that names the target.  ## Behavior  - **Invalid targets:** The channel uses the existing `NopResolver` to report the error, as the built-in resolvers already do for targets they reject. It goes to `TRANSIENT_FAILURE` when it leaves idle. - **Wait-for-ready RPCs:** These also fail immediately, since the target can never work and they could otherwise hang forever. `NopResolver::new_with_err` now sets a config selector that fails every RPC. This also applies to targets rejected by the built-in resolvers, such as `unix://authority/path`, where these RPCs used to be queued. - **Targets without a scheme:** Targets such as `localhost:50051` used to panic and now fail RPCs. The `Channel::builder` docs said that they use `dns` by default, but this was never implemented, so I've removed that.  ## Alternatives considered  - **Return a `Result` from `build()`:** This reports the problem earlier, as Go does, but changes the API and makes every caller handle the error. C++ takes the same approach as this PR, returning a "lame" channel that fails all RPCs. 
-
-- **Issue #3165** (2026-12-23): **grpc: add a ProducerSet to InternalSubchannel**
-  *Symptoms*: InternalSubchannel now owns a ProducerSet and provides it as an attribute, so watches can find it.  State changes are passed to producers as the subchannel state changes.  Producers are provided an invoker with a weak subchannel reference to avoid a reference cycle.  The channel also creates a health checking service name watch (from service config), and gives each subchannel a receiver to use its producers.  It isn't updated by the channel yet, though.  ---  FYI, still to come is:  - Forward the service config's health check service name - The health producer implementation - The grpc-health crate implementing the proto stuff - The grpc-orca crate implementing the ORCA producer  
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2251,237 +2251,231 @@ pub fn generate_rnd_string(string_size: usize) -> Result<String, Box<dyn std::er
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `43679483` (2026-12-29)
-**Commit Message**: grpc: fail RPCs instead of panicking on invalid channel targets (#3169)
+### Incident Patch 1: `f942524b` (2026-12-30)
+**Commit Message**: grpc: remove avoidable unsafe code from metadata (#3175)
 
-Contributes to: #2768
+Fixes #3161
 
-`ChannelBuilder::build()` panics if the target URI is invalid or no
-resolver is registered for its scheme. With RLS, the target of the
-out-of-band channel to the lookup service is part of the configuration
-sent by the control plane, so a bad config could panic the client. This
-PR avoids that: the channel is still created, but its RPCs fail with
-`UNAVAILABLE` and an error that names the target.
+This removes three `unsafe` blocks from the metadata module:
 
-## Behavior
+- `MetadataMap::from_headers`: decoded binary values are now built with
+the safe constructor. Binary metadata may hold any bytes, so there is
+nothing to validate.
+- `Debug` for metadata values: printable bytes are written one by one,
+so the two `from_utf8_unchecked` calls are gone. The output is
+unchanged.
 
-- **Invalid targets:** The channel uses the existing `NopResolver` to
-report the error, as the built-in resolvers already do for targets they
-reject. It goes to `TRANSIENT_FAILURE` when it leaves idle.
-- **Wait-for-ready RPCs:** These also fail immediately, since the target
-can never work and they could otherwise hang forever.
-`NopResolver::new_with_err` now sets a config selector that fails every
-RPC. This also applies to targets rejected by the built-in resolvers,
-such as `unix://authority/path`, where these RPCs used to be queued.
-- **Targets without a scheme:** Targets such as `localhost:50051` used
-to panic and now fail RPCs. The `Channel::builder` docs said that they
-use `dns` b
+As agreed in the issue, `into_headers` keeps the unchecked conversion.
+Its new `SAFETY` comment explains why that is sound.
 
-**File**: `grpc/src/client/channel.rs` (modified, +153/-18)
+I extended the metadata benchmark with `from_headers` and `Debug`
+formatting. `from_headers` is not public, so the whole benchmark now
+needs the `__unstable` feature:
+
+`cargo bench -p grpc --features __unstable --bench metadata`
+
+Median times, averaged over two alternating runs:
+
+| Benchmark | Before | After |
+|---|---|---|
+| from_headers, 5 entries | 862 ns | 863 ns |
+| from_headers, 10 entries | 1643 ns | 1643 ns |
+| from_headers, 20 entries | 4163 ns | 4277 ns |
+| Debug, printable, 16 bytes | 151 ns | 212 ns |
+| Debug, printable, 256 bytes | 492 ns | 1786 ns |
+| Debug, escaped, 16 bytes | 852 ns | 834 ns |
+| Debug, escaped
+
+**File**: `grpc/Cargo.toml` (modified, +1/-0)
 ```diff
-@@ -26,7 +26,6 @@
+@@ -68,6 +68,7 @@ tonic-prost = { workspace = true }
+ [[bench]]
+ name = "metadata"
+ harness = false
++required-features = ["__unstable"]
  
- use core::panic;
- use std::error::Error;
--use std::str::FromStr;
- use std::sync::Arc;
- use std::time::Duration;
- use std::time::Instant;
-@@ -73,6 +72,7 @@ use crate::client::load_balancing::subchannel::SubchannelState;
- use crate::client::load_balancing::subchannel_sharing::SubchannelSharing;
- use crate::client::load_balancing::{self};
- use crate::client::name_resolution::EndpointAddress;
-+use crate::client::name_resolution::NopResolver;
- use crate::client::name_resolution::ResolverBuilder;
- use crate::client::name_resolution::ResolverUpdate;
- use crate::client::name_resolution::Target;
-@@ -127,11 +127,9 @@ impl Channel {
-     ///
-     /// The [target name](https://github.com/grpc/grpc/blob/master/doc/naming.md)
-     /// is a fully qualified, self contained URI defined by [rfc3986](https://datatracker.ietf.org/doc/html/rfc3986).
--    /// The target's scheme determines the name resolver used. If none is
--    /// detected the default name resolver ("dns") is used, unless overridden
--    /// by the user. Valid examples of target names include:
-+    /// The target's scheme determines the name resolver used. Valid examples of
-+    /// target names include:
-     ///
--    /// "foo.googleapis.com:8080"
-     /// "dns:///foo.googleapis.com:8080"
-     /// "dns:///foo.googleapis.com"
-     /// "dns:///10.0.0.213:8080"
-@@ -140,6 +138,10 @@ impl Channel {
-     /// "dns://8.8.8.8/foo.googleapis.com"
-     /// "zookeeper://zk.example.com:9900/example_service"
-     ///
-+    /// If the target is not a valid URI, or no name resolver is registered for
-+    /// its scheme, the channel is still created, but its RPCs fail with an
-+    /// `UNAVAILABLE` status describing the problem.
-+    ///
-     /// Credentials must implement the [`ChannelCredentials`] trait.
-     ///
-     /// The runtime is used for all I/O, timers, and background tasks. Runtime
-@@ -273,27 +275,25 @@ impl ChannelBuilder {
-         // The design of PersistentChannel and how and where it is initialized
-         // will be finalized with the 'Internal Channel Design' with
-         // consideration for:
--        // - error handling (inc. always-failing resolvers due to invalid targets))
-+        // - error handling
-         // - testing (inc. credential and transport configuration)
- 
--        // TODO(nathanielford): Return errors here instead of panicking.
--        let target = Target::from_str(self.target.as_str()).unwrap();
--        let resolver_builder = global_registry().get(target.scheme()).unwrap();
--        let resolver_builder = proxy_resolver::Builder::new_arc(resolver_builder);
-+        let resolver_config = ResolverConfig::from_target(&self.target);
- 
--        let authority = self
--            .authority
--            .unwrap_or_else(|| resolver_builder.default_authority(&target).to_owned());
-+        let authority = self.authority.unwrap_or_else(|| match &resolver_config {
-+            Ok(config) => config.builder.default_authority(&config.target),
-+            // Never used: a channel without a resolver makes no connections.
-+            Err(_) => String::new(),
-+        });
-         let security_opts = SecurityOpts {
-             credentials: self.credentials,
-             authority: Authority::from_host_port_str(&authority),
-             handshake_info: ClientHandshakeInfo::default(),
-         };
-         let active_channel_builder = ActiveChannelBuilder {
--            target,
-             security_opts,
-             runtime: self.runtime.clone(),
--            resolver_builder,
-+            resolver_config,
-         };
-         let persistent = PersistentChannel {
-             idle: IdleManager::new(
-@@ -388,15 +388,40 @@ impl Invoke for PersistentChannel {
-     }
- }
- 
-+/// A channel's parsed target and the builder of the resolver that handles it.
-+struct ResolverConfig {
-+    target: Target,
-+    builder: Arc<dyn ResolverBuilder>,
-+}
-+
-+impl ResolverConfig {
-+    /// Parses `target` and finds the resolver registered for its scheme.
-+    fn from_target(target: &str) -> Result<Self, String> {
-+        let parsed: Target = target
-+            .parse()
-+            .map_err(|err| format!("invalid target URI {target:?}: {err}"))?;
-+        let builder = global_registry().get(parsed.scheme()).ok_or_else(|| {
-+            format!(
-+                "no resolver registered for scheme {:?} of target URI {target:?}",
-+                parsed.scheme()
-+            )
-+        })?;
-+        Ok(Self {
-+            target: parsed,
-+            builder: proxy_resolver::Builder::new_arc(builder),
-+        })
-+    }
-+}
-+
- /// Configuration used to build an [`ActiveChannel`] when exiting idle.
- struct ActiveChannelBuilder {
-     // Configuration
--    target: Target,
-     security_opts: SecurityOpts,
-     runtime: GrpcRuntime,
- 
-     // Inferred Configuration
--    resolver_builder: Arc<dyn ResolverBuilder>,
-+    /// If this is an error, the channel fails RPCs with it.
-+    resolver_config: Result<ResolverConfig, String>,
- }
- 
- impl ActiveStateBuilder fo
+ [[bench]]
+ name = "call_options"
 ```
 
-**File**: `grpc/src/client/name_resolution/mod.rs` (modified, +31/-6)
+**File**: `grpc/benches/metadata.rs` (modified, +43/-0)
 ```diff
-@@ -40,9 +40,14 @@ use percent_encoding::percent_decode_str;
- use percent_encoding::utf8_percent_encode;
- use url::Url;
- 
-+use crate::StatusCodeError;
-+use crate::StatusError;
- use crate::attributes::AnyAttribute;
- use crate::attributes::Attributes;
- use crate::attributes::RawAttributes;
-+use crate::client::name_resolution::config_selector::ConfigSelector;
-+use crate::client::name_resolution::config_selector::RpcConfig;
-+use crate::client::name_resolution::config_selector::SelectConfigOptions;
- use crate::client::service_config::ParseResult;
- use crate::client::service_config::ServiceConfig;
- use crate::core::ArcAddress;
-@@ -442,7 +447,7 @@ impl Display for EndpointAddress {
- // A resolver that returns the same result every time its work method is called.
- // It can be used to return an error to the channel when a resolver fails to
- // build.
--struct NopResolver {
-+pub(crate) struct NopResolver {
-     pub update: Option<ResolverUpdate>,
+@@ -27,6 +27,9 @@ use std::hint::black_box;
+ use criterion::Criterion;
+ use criterion::criterion_group;
+ use criterion::criterion_main;
++use grpc::__unstable::metadata::metadata_map_from_headers;
++use grpc::__unstable::metadata::metadata_map_into_headers;
++use grpc::metadata::BinaryMetadataValue;
+ use grpc::metadata::MetadataKey;
+ use grpc::metadata::MetadataMap;
+ use grpc::metadata::MetadataValue;
+@@ -188,11 +191,51 @@ fn bench_metadata_map_iter(c: &mut Criterion) {
+     group.finish();
  }
  
-@@ -457,13 +462,17 @@ impl Resolver for NopResolver {
- }
- 
- impl NopResolver {
--    fn new_with_err(err: String, options: ResolverOptions) -> Box<dyn Resolver> {
-+    /// Returns a resolver that permanently fails with `err`. All RPCs fail,
-+    /// including wait-for-ready ones, as waiting can't help.
-+    pub(crate) fn new_with_err(err: String, options: ResolverOptions) -> Box<dyn Resolver> {
-         options.work_scheduler.schedule_work();
-+        let update = ResolverUpdate {
-+            endpoints: Err(err.clone()),
-+            ..Default::default()
++fn bench_metadata_map_from_headers(c: &mut Criterion) {
++    let mut group = c.benchmark_group("metadata_map_from_headers");
++
++    for size in [5, 10, 20].iter() {
++        let mut map = MetadataMap::with_capacity(*size);
++        for i in 0..*size {
++            let key_str = format!("x-header-{}-bin", i);
++            let key = MetadataKey::from_bytes(key_str.as_bytes()).unwrap();
++            map.insert_bin(key, BinaryMetadataValue::from_bytes(b"value"));
 +        }
-+        .with_config_selector(Arc::new(FailingConfigSelector { error: err }));
-         Box::new(NopResolver {
--            update: Some(ResolverUpdate {
--                endpoints: Err(err),
--                ..Default::default()
--            }),
-+            update: Some(update),
-         })
-     }
- 
-@@ -481,6 +490,22 @@ impl NopResolver {
-     }
- }
- 
-+/// Fails RPCs before the LB pick so even wait-for-ready calls fail when
-+/// `NopResolver` reports a permanent error.
-+#[derive(Debug)]
-+struct FailingConfigSelector {
-+    error: String,
-+}
++        let headers = metadata_map_into_headers(map);
 +
-+impl ConfigSelector for FailingConfigSelector {
-+    fn select_config(&self, _options: SelectConfigOptions<'_>) -> Result<RpcConfig, StatusError> {
-+        Err(StatusError::new(
-+            StatusCodeError::Unavailable,
-+            self.error.clone(),
-+        ))
++        group.bench_with_input(format!("grpc_metadata_map_{}", size), size, |b, _| {
++            b.iter(|| metadata_map_from_headers(black_box(&headers)).unwrap());
++        });
 +    }
++    group.finish();
 +}
 +
- #[cfg(test)]
- mod test {
-     use std::collections::HashMap;
++fn bench_metadata_value_debug(c: &mut Criterion) {
++    let mut group = c.benchmark_group("metadata_value_debug");
++
++    for size in [16, 256].iter() {
++        let mut printable = BinaryMetadataValue::from_bytes(&vec![b'a'; *size]);
++        printable.set_sensitive(false);
++        group.bench_with_input(format!("printable_{}", size), size, |b, _| {
++            b.iter(|| format!("{:?}", black_box(&printable)));
++        });
++
++        let mut escaped = BinaryMetadataValue::from_bytes(&vec![0xff; *size]);
++        escaped.set_sensitive(false);
++        group.bench_with_input(format!("escaped_{}", size), size, |b, _| {
++            b.iter(|| format!("{:?}", black_box(&escaped)));
++        });
++    }
++    group.finish();
++}
++
+ criterion_group!(
+     benches,
+     bench_metadata_map_insert,
+     bench_metadata_map_append,
+     bench_metadata_map_get,
+     bench_metadata_map_iter,
++    bench_metadata_map_from_headers,
++    bench_metadata_value_debug,
+ );
+ criterion_main!(benches);
+```
+
+**File**: `grpc/src/metadata/map.rs` (modified, +22/-6)
+```diff
+@@ -178,8 +178,8 @@ impl MetadataMap {
+                 let b = Binary::decode(value.as_bytes(), private::SealedToken).map_err(|e| {
+                     format!("failed to decode base64 value for key '{key_str}': {e}")
+                 })?;
+-                let mv = unsafe { MetadataValue::<Binary>::from_shared_unchecked(b) };
+-                ret.push((key.clone(), mv.into_inner()));
++                // Binary metadata may hold any bytes, there is nothing to validate.
++                ret.push((key.clone(), UnencodedHeaderValue::from_bytes(b)));
+             }
+         }
+ 
+@@ -199,10 +199,13 @@ impl MetadataMap {
+             } else {
+                 MetadataValue::<Ascii>::encode(value.into_bytes())
+             };
+-            // gRPC's validation is stricter than HTTP/2.
+-            unsafe {
+-                ret.append(key, HeaderValue::from_maybe_shared_unchecked(bytes));
+-            }
++            // SAFETY: `bytes` only contains visible ASCII characters and spaces,
++            // which are always valid in an HTTP header value. Binary values were
++            // just base64 encoded. ASCII values were validated when the
++            // `MetadataValue` was created, or the caller of the unsafe
++            // `MetadataValue::from_shared_unchecked` guaranteed their validity.
++            let value = unsafe { HeaderValue::from_maybe_shared_unchecked(bytes) };
++            ret.append(key, value);
+         }
+         ret
+     }
+@@ -1455,6 +1458,19 @@ mod tests {
+         assert!(result.is_err());
+     }
+ 
++    #[test]
++    fn test_headers_round_trip_all_valid_bytes() {
++        let ascii: Vec<u8> = (0x21..=0x7e).collect();
++        let binary: Vec<u8> = (0..=255).collect();
++        let mut map = MetadataMap::new();
++        map.insert("x-ascii", MetadataValue::try_from(&ascii[..]).unwrap());
++        map.insert_bin("x-binary-bin", MetadataValue::from_bytes(&binary));
++
++        let map = MetadataMap::from_headers(&map.into_headers()).unwrap();
++        assert_eq!(map.get("x-ascii").unwrap().as_bytes(), &ascii[..]);
++        assert_eq!(map.get_bin("x-binary-bin").unwrap().as_bytes(), &binary[..]);
++    }
++
+     #[test]
+     fn test_into_headers() {
+         let mut map = MetadataMap::new();
+```
+
+**File**: `grpc/src/metadata/value.rs` (modified, +17/-15)
+```diff
+@@ -98,23 +98,15 @@ impl Debug for UnencodedHeaderValue {
+             f.write_str("Sensitive")
+         } else {
+             f.write_str("\"")?;
+-            let mut from = 0;
+-            let bytes = self.as_bytes();
+-            for (i, &b) in bytes.iter().enumerate() {
+-                if !is_visible_ascii(b) || b == b'"' {
+-                    if from != i {
+-                        f.write_str(unsafe { str::from_utf8_unchecked(&bytes[from..i]) })?;
+-                    }
+-                    if b == b'"' {
+-                        f.write_str("\\\"")?;
+-                    } else {
+-                        write!(f, "\\x{:x}", b)?;
+-                    }
+-                    from = i + 1;
++            for &b in self.as_bytes() {
++                if b == b'"' {
++                    f.write_str("\\\"")?;
++                } else if is_visible_ascii(b) {
++                    f.write_char(char::from(b))?;
++                } else {
++                    write!(f, "\\x{:x}", b)?;
+                 }
+             }
+-
+-            f.write_str(unsafe { str::from_utf8_unchecked(&bytes[from..]) })?;
+             f.write_str("\"")
+         }
+     }
+@@ -756,6 +748,16 @@ mod test {
+         }
+     }
+ 
++    #[test]
++    fn test_debug_escapes_non_printable_bytes() {
++        let mut val = BinaryMetadataValue::from_bytes(b"\x00a\tb\"\x7f\xf0\x9f\xa6\x80c");
++        val.set_sensitive(false);
++        assert_eq!(
++            format!("{val:?}"),
++            "\"\\x0a\tb\\\"\\x7f\\xf0\\x9f\\xa6\\x80c\""
++        );
++    }
++
+     #[test]
+     fn test_valid_metadata_values() {
+         assert!(MetadataValue::<Ascii>::try_from("".as_bytes()).is_err());
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3175** (2026-12-30): grpc: remove avoidable unsafe code from metadata (@Feriman22)
 - **PR #3169** (2026-12-29): grpc: fail RPCs instead of panicking on invalid channel targets (@arjan-bal)
 - **PR #3165** (2026-12-23): grpc: add a ProducerSet to InternalSubchannel (@dfawley)
 - **PR #3164** (2026-12-23): grpc: wait for the server's initial SETTINGS before reporting READY (@dfawley)
 - **PR #3163** (2026-12-24): Configure workspace lint to grpc's preferences (@ejona86)
 - **PR #3162** (2026-12-22): grpc: use exponential backoff between subchannel connection attempts (@dfawley)
-- **PR #3157** (2026-12-21): grpc-alts: add missing space in README (@dfawley)
 
 ---
 
@@ -2501,73 +2495,31 @@ use `dns` b
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. grpc: fail RPCs instead of panicking on invalid channel targets
+## X. grpc: remove avoidable unsafe code from metadata
 
 **RULE**:
-When implementing operations in `grpc/src/client/channel.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in grpc/grpc-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `grpc/Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in grpc/grpc-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `43679483`: grpc: fail RPCs instead of panicking on invalid channel targets. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f942524b`: grpc: remove avoidable unsafe code from metadata. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `grpc/src/client/channel.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `grpc/Cargo.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use crate::client::name_resolution::NopResolver;
-    /// The target's scheme determines the name resolver used. Valid examples of
-    /// target names include:
-    /// If the target is not a valid URI, or no name resolver is registered for
-    /// its scheme, the channel is still created, but its RPCs fail with an
-    /// `UNAVAILABLE` status describing the problem.
-    ///
-        // - error handling
-        let resolver_config = ResolverConfig::from_target(&self.target);
-        let authority = self.authority.unwrap_or_else(|| match &resolver_config {
-            Ok(config) => config.builder.default_authority(&config.target),
-            // Never used: a channel without a resolver makes no connections.
-            Err(_) => String::new(),
-        });
-            resolver_config,
-/// A channel's parsed target and the builder of the resolver that handles it.
-struct ResolverConfig {
-    target: Target,
-    builder: Arc<dyn ResolverBuilder>,
-}
-
-impl ResolverConfig {
-    /// Parses `target` and finds the resolver registered for its scheme.
-    fn from_target(target: &str) -> Result<Self, String> {
-        let parsed: Target = target
-            .parse()
-            .map_err(|err| form
+required-features = ["__unstable"]
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use std::str::FromStr;
-    /// The target's scheme determines the name resolver used. If none is
-    /// detected the default name resolver ("dns") is used, unless overridden
-    /// by the user. Valid examples of target names include:
-    /// "foo.googleapis.com:8080"
-        // - error handling (inc. always-failing resolvers due to invalid targets))
-        // TODO(nathanielford): Return errors here instead of panicking.
-        let target = Target::from_str(self.target.as_str()).unwrap();
-        let resolver_builder = global_registry().get(target.scheme()).unwrap();
-        let resolver_builder = proxy_resolver::Builder::new_arc(resolver_builder);
-        let authority = self
-            .authority
-            .unwrap_or_else(|| resolver_builder.default_authority(&target).to_owned());
-            target,
-            resolver_builder,
-    target: Target,
-    resolver_builder: Arc<dyn ResolverBuilder>,
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `43679483` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f942524b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

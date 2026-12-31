@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T07:17:59.496Z",
+  "last_updated": "2026-12-31T07:34:58.842Z",
   "total_records": 5082,
   "domains": {
     "A": {
@@ -12832,8 +12832,8 @@
       "title": "Architecture Intelligence: grpc/grpc-rust Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-grpc-grpc-rust-architecture-intelligence-grpc-grpc-rust-core-invariants.md",
       "repository": "grpc/grpc-rust",
-      "content_hash": "eeb3d1ad84eca4fbac4326ae572d62c34eb6ba72ddc8c9f609b52842c7261d08",
-      "created_at": "2026-12-29T07:04:03.131Z"
+      "content_hash": "e1cf2309f421a1cc151a196715bdc1b8428706eb366a7b7179d78f73e794b797",
+      "created_at": "2026-12-31T07:34:46.364Z"
     },
     "domain_intelligence-content-information-intelligence-mattermost-mattermost-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-mattermost-mattermost-core-invariants",
@@ -12868,8 +12868,8 @@
       "title": "Architecture Intelligence: grpc-grpc-rust-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-grpc-grpc-rust-learnings-architecture-intelligence-grpc-grpc-rust-learnings-core.md",
       "repository": "grpc-grpc-rust-learnings",
-      "content_hash": "780c717f35dd85eb74d45b9cda6c3f980bdb708c801e85d7d8a0a07518b703b4",
-      "created_at": "2026-12-29T07:04:22.424Z"
+      "content_hash": "f215ba9aa65af99433c5f13e58818cdaec7cee5dc4f0aa6d4f126b6b0b3ecca4",
+      "created_at": "2026-12-31T07:34:55.656Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-",
@@ -23742,8 +23742,8 @@
       "title": "Research & Knowledge Intelligence: tencent/Qwen3.8-27B-DSpine-b16 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tencent-qwen3-8-27b-dspine-b16-research-knowledge-intelligence-tencent-qwen3-.md",
       "repository": "tencent/Qwen3.8-27B-DSpine-b16",
-      "content_hash": "c62d59a6b7d0ebc6f7bbae5f358fb9598b6916644a1e5075ab979916a5c80324",
-      "created_at": "2026-12-23T02:19:44.995Z"
+      "content_hash": "3795d93a67653b1b05ec857379fb018ec6c0f9e9143f20eb74a6313b242af885",
+      "created_at": "2026-12-31T07:34:43.834Z"
     },
     "DOM-D-B5A599C0": {
       "record_id": "DOM-D-B5A599C0",
@@ -23793,8 +23793,8 @@
       "title": "Research & Knowledge Intelligence: hf-tencent-qwen3.8-27b-dspine-b16-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tencent-qwen3-8-27b-dspine-b16-learnings-research-knowledge-intelligence-hf-t.md",
       "repository": "hf-tencent-qwen3.8-27b-dspine-b16-learnings",
-      "content_hash": "b9f54c6ecf9a14f584deab9c4480c24505c0829969e92fa4fe43633a5d212d86",
-      "created_at": "2026-12-23T02:20:45.927Z"
+      "content_hash": "5b667216ff14a4f39ba9edf4b18e6d218499d30eb3fff3d49004d31abb93765e",
+      "created_at": "2026-12-31T07:34:56.855Z"
     },
     "domain_intelligence-research-knowledge-intelligence-fusioncow-sulphur-3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-fusioncow-sulphur-3-core-invariants",
@@ -26253,8 +26253,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "18b64b6893e3a7f358d5494630e5e2c9d8822ed514d2eecbeeab3d18898700aa",
-      "created_at": "2026-12-31T05:01:44.140Z"
+      "content_hash": "b50eae3b11f428f726d2282c09204f63da9214f38efc0d9db106432aebafdd23",
+      "created_at": "2026-12-31T07:34:58.842Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",

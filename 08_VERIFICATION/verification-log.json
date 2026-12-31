@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261229-NVTE",
-    "timestamp": "2026-12-29T05:57:29.426Z",
-    "repository": "aleo-labs-protocol/snarkOS",
-    "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "0d6fbb7304d50a0519261a7e9a6b43442c777fee40808ef68fa544093eca7ff7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-NZSL",
-    "timestamp": "2026-12-29T05:57:34.581Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "6f5a7a9b3d84682555d22a6d71e30e50281eb448a743fd6dc8dd1ebbf450e6e2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261229-6VG4",
     "timestamp": "2026-12-29T06:12:15.412Z",
     "repository": "actix/actix-web",
@@ -7490,6 +7460,36 @@
     "repository": "authelia/authelia",
     "learningId": "learn-github-authelia-authelia",
     "contentHash": "545514c143fa9bef3a5ee702386600127a29f479bc7a324df0fba6433ec8eabe",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-0MPM",
+    "timestamp": "2026-12-31T07:34:43.450Z",
+    "repository": "tencent/Qwen3.8-27B-DSpine-b16",
+    "learningId": "learn-huggingface-tencent-qwen3-8-27b-dspine-b16",
+    "contentHash": "9f44f063d2372efa608d38039256cedf684d7f7c6920cedf23651279b7b38337",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-0OE6",
+    "timestamp": "2026-12-31T07:34:45.630Z",
+    "repository": "grpc/grpc-rust",
+    "learningId": "learn-github-grpc-grpc-rust",
+    "contentHash": "ec45cc6615cca5c66c8b98288128cd8788e6e93e3442635b8e178941c9c03f42",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

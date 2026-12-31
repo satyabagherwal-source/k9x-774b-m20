@@ -5393,10 +5393,10 @@
     "repository": "grpc/grpc-rust",
     "platform": "github",
     "sourceUrl": "https://github.com/grpc/grpc-rust",
-    "sourceVersion": "43679483",
+    "sourceVersion": "f942524b",
     "license": "MIT",
-    "contentHash": "26cedc33c2d96797352322440c2352ae875c9c84905c688cb9c2625fccd291a4",
-    "lastHarvestedAt": "2026-12-29T07:04:02.066Z",
+    "contentHash": "ec45cc6615cca5c66c8b98288128cd8788e6e93e3442635b8e178941c9c03f42",
+    "lastHarvestedAt": "2026-12-31T07:34:45.634Z",
     "learningId": "learn-github-grpc-grpc-rust"
   },
   "crazycodeboy-react-native-splash-screen": {
@@ -12265,8 +12265,8 @@
     "sourceUrl": "https://huggingface.co/tencent/Qwen3.8-27B-DSpine-b16",
     "sourceVersion": "hf-tencent-qwen3.8-27b-dspine-b16",
     "license": "Open-Source",
-    "contentHash": "d57473393499edf885dab89f169fc3d113c6795109cf82e0c3a06784e301737a",
-    "lastHarvestedAt": "2026-12-23T02:19:44.399Z",
+    "contentHash": "9f44f063d2372efa608d38039256cedf684d7f7c6920cedf23651279b7b38337",
+    "lastHarvestedAt": "2026-12-31T07:34:43.454Z",
     "learningId": "learn-huggingface-tencent-qwen3-8-27b-dspine-b16"
   },
   "hf-videorebirthai-hyperflow-h3-flash": {

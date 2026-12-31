@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T07:17:58.938Z",
+  "last_updated": "2026-12-31T07:34:58.390Z",
   "directives": [
     {
       "id": "CD-001",
@@ -204183,11 +204183,11 @@
       "domain_letter": "I"
     },
     {
-      "id": "CD-JVJ3",
+      "id": "CD-0Y8M",
       "directive_title": "graph): clear rebuild stale names and skip unchanged resolution sweeps",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-JVJ3-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-0Y8M-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-31",
@@ -209532,6 +209532,37 @@
       "source_repo": "oceanbase-oceanbase",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-E2F1E6-oceanbase-builds-on-ubuntu-26-04.md",
+      "staged_date": "2026-12-31"
+    },
+    {
+      "id": "CD-0OOV",
+      "directive_title": "remove avoidable unsafe code from metadata",
+      "source_repo": "grpc/grpc-rust",
+      "source_commit": "f942524b",
+      "staged_file": "11_INBOX/candidate-directives/CD-0OOV-remove-avoidable-unsafe-code-from-metadata.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-31",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-0VTE",
+      "directive_title": "grpc: remove avoidable unsafe code from metadata",
+      "source_repo": "grpc-grpc-rust-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-0VTE-grpc-remove-avoidable-unsafe-code-from-metadata.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-31",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-8C0643",
+      "directive_title": "graph): clear rebuild stale names and skip unchanged resolution sweeps",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-8C0643-graph-clear-rebuild-stale-names-and-skip.md",
       "staged_date": "2026-12-31"
     }
   ]

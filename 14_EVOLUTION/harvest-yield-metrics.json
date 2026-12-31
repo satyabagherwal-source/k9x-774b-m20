@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T07:17:39.639Z",
-  "total_cycles_completed": 21612,
-  "total_learnings_persisted": 21612,
-  "total_rules_promoted": 18111,
+  "last_updated": "2026-12-31T07:34:45.640Z",
+  "total_cycles_completed": 21614,
+  "total_learnings_persisted": 21614,
+  "total_rules_promoted": 18112,
   "history": [
-    {
-      "timestamp": "2026-12-30T13:08:09.900Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T13:56:06.480Z",
-      "repository": "facebook/stem-fission",
-      "learningId": "learn-huggingface-facebook-stem-fission",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-30T13:56:09.277Z",
       "repository": "XHToken/Spark-X2.6-4B-GGUF",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-31T07:17:39.639Z",
       "repository": "authelia/authelia",
       "learningId": "learn-github-authelia-authelia",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T07:34:43.460Z",
+      "repository": "tencent/Qwen3.8-27B-DSpine-b16",
+      "learningId": "learn-huggingface-tencent-qwen3-8-27b-dspine-b16",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T07:34:45.640Z",
+      "repository": "grpc/grpc-rust",
+      "learningId": "learn-github-grpc-grpc-rust",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

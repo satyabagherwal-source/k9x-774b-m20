@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-31T07:17:39.645Z",
+  "last_updated": "2026-12-31T07:34:45.643Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8211,14 +8211,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-grpc-grpc-rust",
-      "content_hash": "26cedc33c2d96797352322440c2352ae875c9c84905c688cb9c2625fccd291a4",
-      "verified_at": "2026-12-29T07:04:02.078Z",
+      "content_hash": "ec45cc6615cca5c66c8b98288128cd8788e6e93e3442635b8e178941c9c03f42",
+      "verified_at": "2026-12-31T07:34:45.642Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T07:04:02.078Z"
+      "last_updated": "2026-12-31T07:34:45.642Z"
     },
     "crazycodeboy/react-native-splash-screen": {
       "repository": "crazycodeboy/react-native-splash-screen",
@@ -18456,14 +18456,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-tencent-qwen3-8-27b-dspine-b16",
-      "content_hash": "d57473393499edf885dab89f169fc3d113c6795109cf82e0c3a06784e301737a",
-      "verified_at": "2026-12-23T02:19:44.413Z",
+      "content_hash": "9f44f063d2372efa608d38039256cedf684d7f7c6920cedf23651279b7b38337",
+      "verified_at": "2026-12-31T07:34:43.463Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T02:19:44.413Z"
+      "last_updated": "2026-12-31T07:34:43.463Z"
     },
     "VideoRebirthAI/hyperflow-h3-flash": {
       "repository": "VideoRebirthAI/hyperflow-h3-flash",

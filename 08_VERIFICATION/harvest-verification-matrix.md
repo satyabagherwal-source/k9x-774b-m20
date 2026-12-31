@@ -23051,3 +23051,5 @@
 | `CYCLE-20261231-EC5E` | `2026-12-31T07:17:23.330Z` | `autotrust/Qwen3.8-Flash-Next-E384-FP4-V2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-qwen3.8-flash-next-e384-fp4-v2-learnings.md` | Yes (`0f11dd3b...`) |
 | `CYCLE-20261231-EO0L` | `2026-12-31T07:17:38.709Z` | `oceanbase/oceanbase` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16746` | Yes (`f526c238...`) |
 | `CYCLE-20261231-EOPW` | `2026-12-31T07:17:39.620Z` | `authelia/authelia` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16747` | Yes (`545514c1...`) |
+| `CYCLE-20261231-0MPM` | `2026-12-31T07:34:43.450Z` | `tencent/Qwen3.8-27B-DSpine-b16` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tencent-qwen3.8-27b-dspine-b16-learnings.md` | Yes (`9f44f063...`) |
+| `CYCLE-20261231-0OE6` | `2026-12-31T07:34:45.630Z` | `grpc/grpc-rust` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16748` | Yes (`ec45cc66...`) |
