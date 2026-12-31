@@ -23132,3 +23132,4 @@ Every entry in this ledger must capture:
 | `learn-github-meshery-meshery` | `https://github.com/meshery/meshery` | `f1582b42` | Multi-dimensional audit evidence | 2026-12-31T12:23:23.551Z |
 | `learn-huggingface-meituan-longcat-longcat-2-5` | `https://huggingface.co/meituan-longcat/LongCat-2.5` | `hf-meituan` | Multi-dimensional audit evidence | 2026-12-31T12:26:35.364Z |
 | `learn-dom-h-8072f0ab` | `project://hf-meituan-longcat-longcat-2.5` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-meituan-longcat-longcat-2.5-learnings.md` | 2026-12-31T12:27:13.792Z |
+| `learn-huggingface-chatrlabs-qwen-image-2-1-uncensored-omni-quantized` | `https://huggingface.co/chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized` | `hf-chatrla` | Multi-dimensional audit evidence | 2026-12-31T12:47:38.309Z |

@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T12:26:35.371Z",
-  "total_cycles_completed": 21651,
-  "total_learnings_persisted": 21651,
+  "last_updated": "2026-12-31T12:47:38.317Z",
+  "total_cycles_completed": 21652,
+  "total_learnings_persisted": 21652,
   "total_rules_promoted": 18156,
   "history": [
-    {
-      "timestamp": "2026-12-30T17:12:15.361Z",
-      "repository": "ytsaurus/ytsaurus",
-      "learningId": "learn-github-ytsaurus-ytsaurus",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-30T17:12:16.491Z",
       "repository": "NucleoidAI/Nucleoid",
@@ -1403,6 +1396,13 @@
       "repository": "meituan-longcat/LongCat-2.5",
       "learningId": "learn-huggingface-meituan-longcat-longcat-2-5",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T12:47:38.317Z",
+      "repository": "chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
+      "learningId": "learn-huggingface-chatrlabs-qwen-image-2-1-uncensored-omni-quantized",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

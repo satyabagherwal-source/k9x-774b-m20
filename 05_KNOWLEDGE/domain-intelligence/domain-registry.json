@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T12:27:20.348Z",
+  "last_updated": "2026-12-31T12:47:55.996Z",
   "total_records": 5107,
   "domains": {
     "A": {
@@ -16135,8 +16135,8 @@
       "title": "Research & Knowledge Intelligence: chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-chatrlabs-qwen-image-2-1-uncensored-omni-quantized-research-knowledge-intelli.md",
       "repository": "chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
-      "content_hash": "94c35d27070fe0bfe1fb08b4f9cf7443b894f947c4b834391de84ca3998d3d3f",
-      "created_at": "2026-12-23T05:47:41.608Z"
+      "content_hash": "ee738576d5895c992239b4aa8053a87bb0df877bcdf4351abaac9a4d59ce9f83",
+      "created_at": "2026-12-31T12:47:38.813Z"
     },
     "domain_intelligence-research-knowledge-intelligence-meta-llama-llama-2-7b-chat-hf-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-meta-llama-llama-2-7b-chat-hf-core-invariants",
@@ -16153,8 +16153,8 @@
       "title": "Research & Knowledge Intelligence: hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-chatrlabs-qwen-image-2-1-uncensored-omni-quantized-learnings-research-knowled.md",
       "repository": "hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized-learnings",
-      "content_hash": "1701287f0baeffca0a12456816c03a3aa28a2e85ab3ee476dd6d7d29b0e64934",
-      "created_at": "2026-12-23T05:48:43.230Z"
+      "content_hash": "001fafb556896ed80c700b05205e0de72df8fca14184d79e28399dd06c61e238",
+      "created_at": "2026-12-31T12:47:49.936Z"
     },
     "DOM-J-2672FCA2": {
       "record_id": "DOM-J-2672FCA2",
@@ -26278,8 +26278,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "2e95bd12f455644f0518203d8896c333230a6b091df4da04f7f83b3583f4be2c",
-      "created_at": "2026-12-31T11:45:29.828Z"
+      "content_hash": "2e98645139345091ab50afbe7829aa4882860fa7620f4e37958c6e4d093998b0",
+      "created_at": "2026-12-31T12:47:55.996Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -30094,8 +30094,8 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-zulip-zulip-learnings-human-need-intelligence-zulip-zulip-learnings-core-invaria.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "f888598d26da0afaeb26b037ea1f900a0b58d114d426d4f4e7d9d1013fd7d40a",
-      "created_at": "2026-12-31T11:29:22.392Z"
+      "content_hash": "4e1ada9daa9ca7a31ef4b15cf3d2f1aa13a52ab5feef4cc6ce54ac2df16e4a59",
+      "created_at": "2026-12-31T12:47:52.461Z"
     },
     "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants",

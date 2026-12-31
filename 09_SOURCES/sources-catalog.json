@@ -12495,8 +12495,8 @@
     "sourceUrl": "https://huggingface.co/chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
     "sourceVersion": "hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized",
     "license": "Open-Source",
-    "contentHash": "b04c590e176f92d4f5ba9478c52e2016acd7a640aeafa5a0fa580a950b10f06c",
-    "lastHarvestedAt": "2026-12-23T05:47:41.130Z",
+    "contentHash": "614937363a8455ae0bd09f70f551961ba20301b1a5d14a2275d137013887c8f6",
+    "lastHarvestedAt": "2026-12-31T12:47:38.309Z",
     "learningId": "learn-huggingface-chatrlabs-qwen-image-2-1-uncensored-omni-quantized"
   },
   "hf-edge0-edge0-145b-nvfp4": {

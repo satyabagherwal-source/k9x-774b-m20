@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261229-SG1B",
-    "timestamp": "2026-12-29T10:40:58.415Z",
-    "repository": "oracle-devrel/oracle-ai-developer-hub",
-    "learningId": "learn-github-oracle-devrel-oracle-ai-developer-hub",
-    "contentHash": "228d4877abd0029f5c2db92086045c2606cf1c6cc3b4abccf122e95534cfad98",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261229-KD6Z",
     "timestamp": "2026-12-29T11:02:41.099Z",
     "repository": "remarkjs/remark",
@@ -7492,6 +7477,21 @@
     "contentHash": "c204b3fb85796876ade274b8fb73911c6ba0776f1cddb5b778c6bffca5675c9f",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-71EL",
+    "timestamp": "2026-12-31T12:47:38.205Z",
+    "repository": "chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
+    "learningId": "learn-huggingface-chatrlabs-qwen-image-2-1-uncensored-omni-quantized",
+    "contentHash": "614937363a8455ae0bd09f70f551961ba20301b1a5d14a2275d137013887c8f6",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

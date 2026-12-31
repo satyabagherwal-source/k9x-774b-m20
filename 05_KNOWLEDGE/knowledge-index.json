@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-31T12:27:20.745Z",
+  "last_updated": "2026-12-31T12:47:56.923Z",
   "total_verified_learnings": 9460,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "2c673e7d5b434b593d65499a5fea06c125c01c1e33d867fdd558bfa733cddfc7",
+      "content_hash": "1a26e76cf35dd37b35992be81ab66fdba35fb8cfff9026b88cfc4f41458a59b2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-31T11:45:30.162Z"
+      "persisted_at": "2026-12-31T12:47:56.471Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "09b077eb1c6598e2837da92c50ce35bcf93c1271091e22c43cbf255be61a9e76",
+      "content_hash": "0bf37c4e37e34f2688d4d68949a35d831bb1b03cdd27d166f997e70bfc964e51",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T11:45:30.454Z"
+      "persisted_at": "2026-12-31T12:47:56.923Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "a3a158a745bcab7c47095ade8d0c41b474d59bf376f495126639a53958c4b5ff",
+      "content_hash": "486532fd7929ad38635d74df2cbdbdcce85c04ff37a00924bd56b921d86872cd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T11:29:23.429Z"
+      "persisted_at": "2026-12-31T12:47:53.384Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -232731,7 +232731,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
       "source_version": "hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized",
-      "content_hash": "b04c590e176f92d4f5ba9478c52e2016acd7a640aeafa5a0fa580a950b10f06c",
+      "content_hash": "614937363a8455ae0bd09f70f551961ba20301b1a5d14a2275d137013887c8f6",
       "dossier_path": "07_PROJECT_LEARNING/hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized-learnings.md",
       "promoted_rules": [],
@@ -232740,7 +232740,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T05:47:40.588Z",
+      "verified_at": "2026-12-31T12:47:37.646Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -232757,9 +232757,9 @@
       "title": "Research & Knowledge Intelligence: chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized Core Invariants",
       "repository": "chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
       "source_version": "hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized",
-      "content_hash": "94c35d27070fe0bfe1fb08b4f9cf7443b894f947c4b834391de84ca3998d3d3f",
+      "content_hash": "ee738576d5895c992239b4aa8053a87bb0df877bcdf4351abaac9a4d59ce9f83",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T05:47:41.608Z"
+      "persisted_at": "2026-12-31T12:47:38.813Z"
     },
     "learn-huggingface-meta-llama-llama-2-7b-chat-hf": {
       "learning_id": "learn-huggingface-meta-llama-llama-2-7b-chat-hf",
@@ -232824,9 +232824,9 @@
       "title": "Research & Knowledge Intelligence: hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized-learnings Core Invariants",
       "repository": "hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized-learnings",
       "source_version": "HEAD",
-      "content_hash": "1701287f0baeffca0a12456816c03a3aa28a2e85ab3ee476dd6d7d29b0e64934",
+      "content_hash": "001fafb556896ed80c700b05205e0de72df8fca14184d79e28399dd06c61e238",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T05:48:43.230Z"
+      "persisted_at": "2026-12-31T12:47:49.936Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-llama-2-7b-chat-hf-learnings-core-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-llama-2-7b-chat-hf-learnings-core-",
@@ -277814,9 +277814,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "2e95bd12f455644f0518203d8896c333230a6b091df4da04f7f83b3583f4be2c",
+      "content_hash": "2e98645139345091ab50afbe7829aa4882860fa7620f4e37958c6e4d093998b0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-31T11:45:29.828Z"
+      "persisted_at": "2026-12-31T12:47:55.996Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -300620,9 +300620,9 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "f888598d26da0afaeb26b037ea1f900a0b58d114d426d4f4e7d9d1013fd7d40a",
+      "content_hash": "4e1ada9daa9ca7a31ef4b15cf3d2f1aa13a52ab5feef4cc6ce54ac2df16e4a59",
       "domain_letter": "A",
-      "persisted_at": "2026-12-31T11:29:22.392Z"
+      "persisted_at": "2026-12-31T12:47:52.461Z"
     },
     "candidate_directive-mito2-wait-for-a-stopped-region-s-checkpoint-before-reopening-it": {
       "item_id": "candidate_directive-mito2-wait-for-a-stopped-region-s-checkpoint-before-reopening-it",
@@ -476823,9 +476823,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "e47f216826ac0e67fce1bdb1bbdfd58322a7286e9b2e7c98463357ee044bddac",
+      "content_hash": "955a6b9491fec84e8954ec80d6e93c5dcfd7da8cb91a1e95345935cec57c2bba",
       "domain_letter": "A",
-      "persisted_at": "2026-12-31T11:29:22.926Z"
+      "persisted_at": "2026-12-31T12:47:52.958Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -601960,13 +601960,13 @@
       "item_id": "candidate_directive-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-Z4A5-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-7EP1-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
       "title": "graph): clear rebuild stale names and skip unchanged resolution sweeps",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "ae778d151f2d46f4187a8cf62c03524d8b33a75eea7fb9f7a496c38b520801be",
+      "content_hash": "9a9748dca18af2d1c9023732527acc8aa8f8117ff28227d2b14db17893360c66",
       "domain_letter": "D",
-      "persisted_at": "2026-12-31T11:45:29.455Z"
+      "persisted_at": "2026-12-31T12:47:55.430Z"
     },
     "rule-16498": {
       "learning_id": "rule-16498",
@@ -607523,13 +607523,13 @@
       "item_id": "candidate_directive-triage-bot-fix-crash-on-inline-comments-without-a-user",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-EDLY-triage-bot-fix-crash-on-inline-comments-without-a-user.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-7C0W-triage-bot-fix-crash-on-inline-comments-without-a-user.md",
       "title": "triage-bot: Fix crash on inline comments without a user.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "42d3bd48d9eabbb3be15e40105290a5989275eedd66056ee9e18713fa1c48b62",
+      "content_hash": "eaf7dd7d20acbb2659fbda744711f78cbe367161ca7e979ed4efee901a485db8",
       "domain_letter": "A",
-      "persisted_at": "2026-12-31T11:29:21.766Z"
+      "persisted_at": "2026-12-31T12:47:51.968Z"
     },
     "rule-16669": {
       "learning_id": "rule-16669",
