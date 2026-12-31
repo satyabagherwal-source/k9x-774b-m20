@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-31T18:12:52.172Z",
+  "updated_at": "2026-12-31T18:25:43.525Z",
   "stats": {
-    "total_discovered": 25122,
-    "approved_pending_harvest": 23906,
+    "total_discovered": 25129,
+    "approved_pending_harvest": 23911,
     "harvested_count": 0,
-    "rejected_count": 1216,
+    "rejected_count": 1218,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 23875,
+      "COMMUNITY_AND_EXPERT": 23882,
       "OFFICIAL_DOCUMENTATION": 721,
       "STANDARDS_AND_SPECIFICATIONS": 281,
       "ENGINEERING_BLOGS": 16,
@@ -544207,6 +544207,146 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/juicedata-juicefs-learnings.md",
         "fileName": "juicedata-juicefs-learnings.md"
+      }
+    },
+    "SRC-81E7B6A7C888": {
+      "id": "SRC-81E7B6A7C888",
+      "url": "https://linear.app/materializeinc/issue/SQL-1038",
+      "title": "https://linear.app/materializeinc/issue/SQL-1038",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T18:25:42.289Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/materializeinc-materialize-learnings.md",
+        "fileName": "materializeinc-materialize-learnings.md"
+      }
+    },
+    "SRC-2D84CF5FE391": {
+      "id": "SRC-2D84CF5FE391",
+      "url": "https://linear.app/materializeinc/issue/SQL-805",
+      "title": "https://linear.app/materializeinc/issue/SQL-805",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T18:25:42.476Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/materializeinc-materialize-learnings.md",
+        "fileName": "materializeinc-materialize-learnings.md"
+      }
+    },
+    "SRC-E25DB8E5EC55": {
+      "id": "SRC-E25DB8E5EC55",
+      "url": "https://linear.app/materializeinc/issue/SQL-953",
+      "title": "https://linear.app/materializeinc/issue/SQL-953",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T18:25:42.703Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/materializeinc-materialize-learnings.md",
+        "fileName": "materializeinc-materialize-learnings.md"
+      }
+    },
+    "SRC-D2C937E3C324": {
+      "id": "SRC-D2C937E3C324",
+      "url": "https://linear.app/materializeinc/issue/CPU-367",
+      "title": "https://linear.app/materializeinc/issue/CPU-367",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T18:25:42.887Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/materializeinc-materialize-learnings.md",
+        "fileName": "materializeinc-materialize-learnings.md"
+      }
+    },
+    "SRC-BF64A78CF6F2": {
+      "id": "SRC-BF64A78CF6F2",
+      "url": "http://toxiproxy:8474/proxies",
+      "title": "http://toxiproxy:8474/proxies",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-31T18:25:43.065Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/materializeinc-materialize-learnings.md",
+        "fileName": "materializeinc-materialize-learnings.md"
+      }
+    },
+    "SRC-CF7F7E557C7F": {
+      "id": "SRC-CF7F7E557C7F",
+      "url": "http://toxiproxy:8474/proxies/clusterd2_storagectl/toxics",
+      "title": "http://toxiproxy:8474/proxies/clusterd2_storagectl/toxics",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-31T18:25:43.273Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/materializeinc-materialize-learnings.md",
+        "fileName": "materializeinc-materialize-learnings.md"
+      }
+    },
+    "SRC-2A28A56AC610": {
+      "id": "SRC-2A28A56AC610",
+      "url": "https://buildkite.com/materialize/test/builds/147978",
+      "title": "https://buildkite.com/materialize/test/builds/147978",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T18:25:43.525Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/materializeinc-materialize-learnings.md",
+        "fileName": "materializeinc-materialize-learnings.md"
       }
     }
   }

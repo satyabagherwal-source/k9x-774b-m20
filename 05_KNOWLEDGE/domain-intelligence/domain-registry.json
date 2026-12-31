@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T18:12:55.803Z",
+  "last_updated": "2026-12-31T18:25:47.380Z",
   "total_records": 5119,
   "domains": {
     "A": {
@@ -17184,8 +17184,8 @@
       "title": "Architecture Intelligence: MaterializeInc/materialize Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-materializeinc-materialize-architecture-intelligence-materializeinc-materialize-.md",
       "repository": "MaterializeInc/materialize",
-      "content_hash": "db63baec2471da9935154ca14b12b3b444d11327cc6ef982beb61d2230cdc7dd",
-      "created_at": "2026-12-30T04:55:31.059Z"
+      "content_hash": "d88c6b728dedd28018c45be050dd9e815aff341e8a1e97e5bc5b02e4c9561509",
+      "created_at": "2026-12-31T18:25:35.845Z"
     },
     "DOM-K-C3DCBF34": {
       "record_id": "DOM-K-C3DCBF34",
@@ -18882,8 +18882,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "a0b85c0b6307b5d9b8a2b217f6b5a3533f40a84599b7c6cd0997c58d029c9261",
-      "created_at": "2026-12-31T17:15:21.600Z"
+      "content_hash": "e9fb9a0e12d873e40907c741e373d5db39c5dbfdb6b23a6550832f83b95fe7a0",
+      "created_at": "2026-12-31T18:25:37.210Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18942,8 +18942,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "bf5df1b84156269a6784289229c0aaaf8335f1c8ff9ffa94c9bf69232c305edb",
-      "created_at": "2026-12-31T17:15:28.617Z"
+      "content_hash": "e366e01a724dca471cfefa26c3c2ce0d5313ac2f1816f43fc72f1cda08bc1425",
+      "created_at": "2026-12-31T18:25:47.380Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -25169,8 +25169,8 @@
       "title": "Architecture Intelligence: materializeinc-materialize-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-materializeinc-materialize-learnings-architecture-intelligence-materializeinc-ma.md",
       "repository": "materializeinc-materialize-learnings",
-      "content_hash": "fdc4713624b56f8e5edf5879b6f00b11358e7014514a1b9c4c601fb0006ccc01",
-      "created_at": "2026-12-25T18:37:33.813Z"
+      "content_hash": "4b21332168c957f2d55c47a00cd04900b06beef488ed5e3f0c7b9583c7e19b5b",
+      "created_at": "2026-12-31T18:25:44.363Z"
     },
     "domain_intelligence-architecture-intelligence-mlua-rs-mlua-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mlua-rs-mlua-core-invariants",
@@ -31144,8 +31144,8 @@
       "title": "Research & Knowledge Intelligence: sensenova/SenseNova-Loop-9B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sensenova-sensenova-loop-9b-research-knowledge-intelligence-sensenova-senseno.md",
       "repository": "sensenova/SenseNova-Loop-9B",
-      "content_hash": "75f0330a4c4a8dd354e0232f53222a48c58675d1232f65a9fa5542189d97f6b9",
-      "created_at": "2026-12-23T12:22:43.657Z"
+      "content_hash": "78dd79ed889df497a46a7250b2c3f967a44b081b193ea5e55f78cd5fa192231c",
+      "created_at": "2026-12-31T18:25:18.816Z"
     },
     "domain_intelligence-research-knowledge-intelligence-internscience-sage-a1-5-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-internscience-sage-a1-5-core-invariants",
@@ -31213,8 +31213,8 @@
       "title": "Research & Knowledge Intelligence: hf-sensenova-sensenova-loop-9b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sensenova-sensenova-loop-9b-learnings-research-knowledge-intelligence-hf-sens.md",
       "repository": "hf-sensenova-sensenova-loop-9b-learnings",
-      "content_hash": "113343d1f19b59fe4e5761e48de994c0747f3ed07b83724c2e5a57fbd5bd2016",
-      "created_at": "2026-12-23T12:23:02.669Z"
+      "content_hash": "b092f1e8b268f47217e2da75a3d163dd5d0a3f37cfa9005f6eb3ab455d83331c",
+      "created_at": "2026-12-31T18:25:41.526Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-internscience-sage-a1-5-learnings-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-internscience-sage-a1-5-learnings-core-invari",

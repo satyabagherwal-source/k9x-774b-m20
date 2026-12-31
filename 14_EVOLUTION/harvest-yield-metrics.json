@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T18:12:45.034Z",
-  "total_cycles_completed": 21700,
-  "total_learnings_persisted": 21700,
-  "total_rules_promoted": 18191,
+  "last_updated": "2026-12-31T18:25:36.405Z",
+  "total_cycles_completed": 21703,
+  "total_learnings_persisted": 21703,
+  "total_rules_promoted": 18193,
   "history": [
-    {
-      "timestamp": "2026-12-30T21:04:07.638Z",
-      "repository": "Efficient-Large-Model/Open-H3-Regenerate-2K",
-      "learningId": "learn-huggingface-efficient-large-model-open-h3-regenerate-2k",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T21:04:09.989Z",
-      "repository": "Kuddev/pebrel",
-      "learningId": "learn-github-kuddev-pebrel",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T21:04:18.729Z",
-      "repository": "higress-group/higress",
-      "learningId": "learn-github-higress-group-higress",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-30T21:04:22.633Z",
       "repository": "cilium/cilium",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-31T18:12:45.034Z",
       "repository": "juicedata/juicefs",
       "learningId": "learn-github-juicedata-juicefs",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T18:25:18.418Z",
+      "repository": "sensenova/SenseNova-Loop-9B",
+      "learningId": "learn-huggingface-sensenova-sensenova-loop-9b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T18:25:35.035Z",
+      "repository": "MaterializeInc/materialize",
+      "learningId": "learn-github-materializeinc-materialize",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T18:25:36.405Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

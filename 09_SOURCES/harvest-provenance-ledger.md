@@ -23185,3 +23185,6 @@ Every entry in this ledger must capture:
 | `learn-github-argoproj-argo-workflows` | `https://github.com/argoproj/argo-workflows` | `f36a86d1` | Multi-dimensional audit evidence | 2026-12-31T17:48:08.597Z |
 | `learn-huggingface-xtools-at-deepseek-v4-pro-qwen3-5-4b-uncensored-heretic` | `https://huggingface.co/xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic` | `hf-xtools-` | Multi-dimensional audit evidence | 2026-12-31T18:12:34.238Z |
 | `learn-github-juicedata-juicefs` | `https://github.com/juicedata/juicefs` | `8118e01a` | Multi-dimensional audit evidence | 2026-12-31T18:12:45.027Z |
+| `learn-huggingface-sensenova-sensenova-loop-9b` | `https://huggingface.co/sensenova/SenseNova-Loop-9B` | `hf-senseno` | Multi-dimensional audit evidence | 2026-12-31T18:25:18.412Z |
+| `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `6c2346c5` | Multi-dimensional audit evidence | 2026-12-31T18:25:35.029Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `bb34cd1b` | Multi-dimensional audit evidence | 2026-12-31T18:25:36.400Z |

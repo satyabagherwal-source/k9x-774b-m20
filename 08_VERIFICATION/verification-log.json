@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261229-MD5C",
-    "timestamp": "2026-12-29T17:36:08.976Z",
-    "repository": "zama-ai/tfhe-rs",
-    "learningId": "learn-github-zama-ai-tfhe-rs",
-    "contentHash": "bd354c689c97d368acec55db88f0568bed1eac8b2a401a651b8f5e9bc29cfe4b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-MH1Y",
-    "timestamp": "2026-12-29T17:36:14.038Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "d9783b43c6ee1f8c1261ee8a6a32a21a7c50e320392b8f6570a33b500473b866",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-9WVY",
-    "timestamp": "2026-12-29T17:54:27.646Z",
-    "repository": "google/closure-compiler",
-    "learningId": "learn-github-google-closure-compiler",
-    "contentHash": "005c233c93085acf57b76ae85dd5a1e4cdcbe4811287be7bc1d06f19f8e61a00",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261229-9XQU",
     "timestamp": "2026-12-29T17:54:28.758Z",
     "repository": "wzh4869/AppPorts",
@@ -7490,6 +7445,51 @@
     "repository": "juicedata/juicefs",
     "learningId": "learn-github-juicedata-juicefs",
     "contentHash": "7ef62eb511663732c42be40f93c23b27bf8d418e1352db5088446238a57c8c39",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-9A9W",
+    "timestamp": "2026-12-31T18:25:18.404Z",
+    "repository": "sensenova/SenseNova-Loop-9B",
+    "learningId": "learn-huggingface-sensenova-sensenova-loop-9b",
+    "contentHash": "11233befe31f44768b8f0510381fab99c1ff35ca7af3a3915e6bea849c9ea72d",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-9N3K",
+    "timestamp": "2026-12-31T18:25:35.024Z",
+    "repository": "MaterializeInc/materialize",
+    "learningId": "learn-github-materializeinc-materialize",
+    "contentHash": "5ea9bfed304f36a597217425ebadcb83fc10a25e1433b713907e71b5987bdf4b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-9O5N",
+    "timestamp": "2026-12-31T18:25:36.395Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "4b47c3f1b92b0ed04f7ee57b74e859cfb18e1ad2ef6d801b082b3cc5a99cbd73",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-31T18:12:45.037Z",
+  "last_updated": "2026-12-31T18:25:36.409Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "8b3dfad1e31acc84a3f5d299948b7dc4614ed5b35b2ebadb4974156c8025e8d6",
-      "verified_at": "2026-12-31T17:15:20.802Z",
+      "content_hash": "4b47c3f1b92b0ed04f7ee57b74e859cfb18e1ad2ef6d801b082b3cc5a99cbd73",
+      "verified_at": "2026-12-31T18:25:36.409Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-31T17:15:20.802Z"
+      "last_updated": "2026-12-31T18:25:36.409Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -6006,14 +6006,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-materializeinc-materialize",
-      "content_hash": "2d2a45716089e786c01ebaf4c9dd64580a6735054ea53260dba329ade046149c",
-      "verified_at": "2026-12-30T04:55:30.182Z",
+      "content_hash": "5ea9bfed304f36a597217425ebadcb83fc10a25e1433b713907e71b5987bdf4b",
+      "verified_at": "2026-12-31T18:25:35.038Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T04:55:30.182Z"
+      "last_updated": "2026-12-31T18:25:35.038Z"
     },
     "react-bootstrap/react-bootstrap": {
       "repository": "react-bootstrap/react-bootstrap",
@@ -19296,14 +19296,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-sensenova-sensenova-loop-9b",
-      "content_hash": "19af3564fbaad334a04c083f30f2cd83e4c8cbb0d03bb9fe443803badd841eb5",
-      "verified_at": "2026-12-23T12:22:43.231Z",
+      "content_hash": "11233befe31f44768b8f0510381fab99c1ff35ca7af3a3915e6bea849c9ea72d",
+      "verified_at": "2026-12-31T18:25:18.421Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T12:22:43.231Z"
+      "last_updated": "2026-12-31T18:25:18.421Z"
     },
     "MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored": {
       "repository": "MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored",

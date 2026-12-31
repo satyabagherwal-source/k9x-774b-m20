@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "b0d69074",
+    "sourceVersion": "bb34cd1b",
     "license": "Apache-2.0",
-    "contentHash": "8b3dfad1e31acc84a3f5d299948b7dc4614ed5b35b2ebadb4974156c8025e8d6",
-    "lastHarvestedAt": "2026-12-31T17:15:20.788Z",
+    "contentHash": "4b47c3f1b92b0ed04f7ee57b74e859cfb18e1ad2ef6d801b082b3cc5a99cbd73",
+    "lastHarvestedAt": "2026-12-31T18:25:36.400Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -3923,10 +3923,10 @@
     "repository": "MaterializeInc/materialize",
     "platform": "github",
     "sourceUrl": "https://github.com/MaterializeInc/materialize",
-    "sourceVersion": "778d84e9",
+    "sourceVersion": "6c2346c5",
     "license": "NOASSERTION",
-    "contentHash": "2d2a45716089e786c01ebaf4c9dd64580a6735054ea53260dba329ade046149c",
-    "lastHarvestedAt": "2026-12-30T04:55:30.174Z",
+    "contentHash": "5ea9bfed304f36a597217425ebadcb83fc10a25e1433b713907e71b5987bdf4b",
+    "lastHarvestedAt": "2026-12-31T18:25:35.029Z",
     "learningId": "learn-github-materializeinc-materialize"
   },
   "react-bootstrap-react-bootstrap": {
@@ -12805,8 +12805,8 @@
     "sourceUrl": "https://huggingface.co/sensenova/SenseNova-Loop-9B",
     "sourceVersion": "hf-sensenova-sensenova-loop-9b",
     "license": "Open-Source",
-    "contentHash": "19af3564fbaad334a04c083f30f2cd83e4c8cbb0d03bb9fe443803badd841eb5",
-    "lastHarvestedAt": "2026-12-23T12:22:43.220Z",
+    "contentHash": "11233befe31f44768b8f0510381fab99c1ff35ca7af3a3915e6bea849c9ea72d",
+    "lastHarvestedAt": "2026-12-31T18:25:18.412Z",
     "learningId": "learn-huggingface-sensenova-sensenova-loop-9b"
   },
   "hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored": {

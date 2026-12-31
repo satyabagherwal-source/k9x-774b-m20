@@ -4,24 +4,24 @@
 {
   "source_repository": "MaterializeInc/materialize",
   "source_url": "https://github.com/MaterializeInc/materialize",
-  "source_version": "778d84e9",
+  "source_version": "6c2346c5",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-30T04:55:30.595Z",
+  "timestamp": "2026-12-31T18:25:35.443Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-materializeinc-materialize",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [MaterializeInc/materialize](https://github.com/MaterializeInc/materialize) (Revision: `778d84e9`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-30T04:55:30.595Z`  
+> **Provenance**: Harvested from [MaterializeInc/materialize](https://github.com/MaterializeInc/materialize) (Revision: `6c2346c5`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-31T18:25:35.443Z`  
 > **Learning ID**: `learn-github-materializeinc-materialize`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), C (Market & Business Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 51%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), C (Market & Business Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from MaterializeInc/materialize:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/materializeinc-materialize-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/MaterializeInc/materialize](https://github.com/MaterializeInc/materialize))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T04:55:28.479Z  
+> **Harvest Timestamp**: 2026-12-31T18:25:33.199Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The live data layer for apps and AI agents. Create up-to-the-second views into your business, just using SQL
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 6427 stars
+- **Stars / Engagement**: 6426 stars
 
 ---
 
@@ -1095,11 +1095,11 @@ export function splitWorkerCpuRows(rows: WorkerCpuRow[]) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #41868** (2026-12-29): **ssh: upgrade bundled OpenSSH client to 10.7p2**
-  *Symptoms*: Upgrades the statically linked `ssh` client shipped in the `environmentd`, `clusterd`, `materialized` and `prod-base` images from OpenSSH 10.6p2 to 10.7p2. Materialize uses it for SSH tunnel connections.  ### Motivation  10.7 is a large upstream bug fix release that includes security fixes ([release notes](https://www.openssh.com/releasenotes.html)). The most serious client bug it fixes is in multiplexing with `-O proxy`, which our tunnel code does not use. We do pick up the ControlMaster and connect-timeout fixes.  ### Risks  * **Untrusted host keys:** 10.7 refuses ControlMaster port forwards when `StrictHostKeyChecking=no` lets a connection continue past a changed host key. Tunnels use that setting with `UserKnownHostsFile=/dev/null`, so a bastion's key is always new, never changed, and forwarding still works. * **Key exchange order:** the classical fallbacks now prefer NIST P-384 and P-521 over curve25519. Bastions without post-quantum key exchange may negotiate a different algorithm than before. * **Rollback:** revert this PR.  `V_10_7_P1` and `V_10_7_P2` are the same commit. Upstream's binary reports `10.7p2`, so the pin uses that tag.  ### Verification  * Built the image on arm64 against the pinned AWS-LC. `ssh -V` reports `OpenSSH_10.7p2, AWS-LC 4.2.0`. * Opened a ControlMaster to the `ssh-bastion-host` base image with the options the `openssh` crate passes, deleted the private key, added a local forward over the control socket, and read data through it. * The existing
+- **Issue #41891** (2026-12-31): **repr: Don't store JSON numbers that can't be read back**
+  *Symptoms*: `pack_serde_json` read some numbers from the `serde_json::Value` as `f64`. That changed the digits of a few, and stored others although they are out of range for `jsonb`, so that reading them back panicked. It also rejected integers that don't fit into 64 bits, and stored numbers closer to 0 than about 1e-77 as 0. Go through text instead, like a cast to `jsonb`, which accepts these integers and rejects everything out of range. This affects webhooks, and Avro sources with JSON in a map or in a reordered field.  `INSPECT SHARD` now returns float stats as strings, since they can be out of range for `jsonb` too.  Data that is already stored is not repaired: - An out-of-range number still panics, on read and when persist computes stats for it, which crashes `environmentd` for webhooks. - If the digits of a number in an Avro upsert key changed, the key no longer matches the stored row after the upgrade. Updates and deletes then leave the old row in place. Upsert values are not affected.  Closes: [SQL-1038](https://linear.app/materializeinc/issue/SQL-1038) 
 
-- **Issue #41867** (2026-12-29): **docs: add M.1-pico to the M.1 cluster size table**
-  *Symptoms*: Adds `M.1-pico` (0.09 credits per hour, 13 GiB) to the M.1 cluster size table. Follow-up to #41864.  - https://preview.materialize.com/materialize/41867/sql/create-cluster/ - https://preview.materialize.com/materialize/41867/sql/alter-cluster/ - https://preview.materialize.com/materialize/41867/sql/create-cluster-replica/  🤖 Generated with [Claude Code](https://claude.com/claude-code)
+- **Issue #41886** (2026-12-31): **design: sandboxed compression codecs**
+  *Symptoms*: ### Motivation  We link several compression libraries written in C and C++, and they share an address space with the rest of the process. This design proposes a structural bound: a defect inside a codec stays in that codec and surfaces as an ordinary decoding error. It is defense in depth, not a response to a specific defect.  Related work on Wasmtime: #40133 (jq) and #39790 (user-defined functions).  ### Description  This PR contains only the design doc. In short:  * The C codecs are compiled to WebAssembly and run in Wasmtime. A Rust shim exports each codec's original C API, so `parquet`, `async-compression` and librdkafka do not change. * RocksDB keeps native zstd. * The module is compiled during our build, so shipped binaries need Wasmtime's runtime but not Cranelift. * A Cargo feature, off by default, controls the build. A feature flag, off by default in production, controls the rollout.  Feedback would help most on these points:  1. **Cost.** In a prototype, zstd decompression at 16 KB and up ran at 748 to 929 MB/s on one core, 1.7x slower than native zstd built with gcc. The doc has the details and the limits of these numbers. 2. **Sharing Wasmtime.** Codecs, jq and user-defined functions would use one version with separate engine configurations. 3. **Carrying a small zstd patch.** zstd picks its 32-bit code paths on WebAssembly. The patch raised decompression throughput by about 30%.  ### Verification  The doc describes a standalone prototype and its measurements. It 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1116,344 +1116,310 @@ export function splitWorkerCpuRows(rows: WorkerCpuRow[]) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `778d84e9` (2026-12-30)
-**Commit Message**: ci: Detect crashed test threads (#41852)
+### Incident Patch 1: `c9fa3c78` (2026-12-30)
+**Commit Message**: expr: Type string_agg as nullable with a FILTER or an empty frame (#41809)
 
-Python only prints an exception that ends a `Thread`, so the test can
-still pass. `ci-annotate-errors` now matches these tracebacks.
+`string_agg` over a NOT NULL column was typed NOT NULL even where it
+returns NULL: for a group whose rows are all rejected by a FILTER, and
+for an empty window frame. A materialized view with such a column panics
+its replica on the first NULL and again after every restart. In queries
+`IS NULL` returned false and COALESCE failed with an internal error.
 
-Threads in three Cluster tests crashed unnoticed:
+The column of an existing view becomes nullable with the upgrade. An
+existing Iceberg sink on such a view then stalls with a schema mismatch,
+which is [SQL-805](https://linear.app/materializeinc/issue/SQL-805).
 
-* `test_read_frontier_advancement` and `test_github_10102`
-([example](https://buildkite.com/materialize/test/builds/147840#01a2b9f2-e9a1-4492-81c1-e5b1854adab6))
-expect an error text that #37403 changed.
-* `test_http_race_condition`
-([example](https://buildkite.com/materialize/test/builds/147632#01a29b0c-c11b-495c-a9c5-19db5c9372a5))
-sometimes loses workers, because `requests` raises a `ConnectionError`
-when a timeout hits while reading the body.
+Caused by #8160, for window frames by #22270
+
+Closes: [SQL-953](https://linear.app/materializeinc/issue/SQL-953)
 
 Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-**File**: `misc/python/materialize/cli/ci_annotate_errors.py` (modified, +2/-0)
+**File**: `src/catalog/tests/snapshots/builtin_registry.json` (modified, +1/-1)
 ```diff
-@@ -134,6 +134,8 @@
-     # sql logic tests
-     | Rewrite\ SLT\ files\ locally\ with:\ [\s\S]*? ^EOF$
-     | ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d+Z\s+thread\ '.*?'\ panicked\ at\ .*\n.*
-+    # Python only prints an exception that ends a thread, the test can still pass
-+    | ^Exception\ in\ thread\ .*:\nTraceback[\s\S]*? ^\w
-     # rdkafka assertions
-     | Assertion\ `.*'\ failed\.
-     | Invalid\ data\ in\ source\ errors,\ saw\ retractions
+@@ -66,7 +66,7 @@
+     "MinUInt64": {"ignores_multiplicity":true,"propagates_nonnull_constraint":true,"can_fuse_with_unnest_list":false,"default":"Null","identity_datum":"Null","input_types":["UInt64:NotNull"],"output_type":"UInt64:NotNull","output_type_on_nullable_input":"UInt64:Null","reduction_type":"Hierarchical"},
+     "Rank": {"ignores_multiplicity":false,"propagates_nonnull_constraint":false,"can_fuse_with_unnest_list":true,"default":"Null","identity_datum":"List([])","input_types":["Record { fields: [(ColumnName(\"f0\"), SqlColumnType { scalar_type: List { element_type: Record { fields: [(ColumnName(\"f0\"), SqlColumnType { scalar_type: Int32, nullable: false })], custom_id: None }, custom_id: None }, nullable: false }), (ColumnName(\"f1\"), SqlColumnType { scalar_type: Date, nullable: false })], custom_id: None }:NotNull"],"output_type":"List { element_type: Record { fields: [(ColumnName(\"?rank?\"), SqlColumnType { scalar_type: Int64, nullable: false }), (ColumnName(\"?orig_row?\"), SqlColumnType { scalar_type: Record { fields: [(ColumnName(\"f0\"), SqlColumnType { scalar_type: Int32, nullable: false })], custom_id: None }, nullable: false })], custom_id: None }, custom_id: None }:NotNull","output_type_on_nullable_input":"List { element_type: Record { fields: [(ColumnName(\"?rank?\"), SqlColumnType { scalar_type: Int64, nullable: false }), (ColumnName(\"?orig_row?\"), SqlColumnType { scalar_type: Record { fields: [(ColumnName(\"f0\"), SqlColumnType { scalar_type: Int32, nullable: false })], custom_id: None }, nullable: false })], custom_id: None }, custom_id: None }:Null","reduction_type":"Basic"},
+     "RowNumber": {"ignores_multiplicity":false,"propagates_nonnull_constraint":false,"can_fuse_with_unnest_list":true,"default":"Null","identity_datum":"List([])","input_types":["Record { fields: [(ColumnName(\"f0\"), SqlColumnType { scalar_type: List { element_type: Record { fields: [(ColumnName(\"f0\"), SqlColumnType { scalar_type: Int32, nullable: false })], custom_id: None }, custom_id: None }, nullable: false }), (ColumnName(\"f1\"), SqlColumnType { scalar_type: Date, nullable: false })], custom_id: None }:NotNull"],"output_type":"List { element_type: Record { fields: [(ColumnName(\"?row_number?\"), SqlColumnType { scalar_type: Int64, nullable: false }), (ColumnName(\"?orig_row?\"), SqlColumnType { scalar_type: Record { fields: [(ColumnName(\"f0\"), SqlColumnType { scalar_type: Int32, nullable: false })], custom_id: None }, nullable: false })], custom_id: None }, custom_id: None }:NotNull","output_type_on_nullable_input":"List { element_type: Record { fields: [(ColumnName(\"?row_number?\"), SqlColumnType { scalar_type: Int64, nullable: false }), (ColumnName(\"?orig_row?\"), SqlColumnType { scalar_type: Record { fields: [(ColumnName(\"f0\"), SqlColumnType { scalar_type: Int32, nullable: false })], custom_id: None }, nullable: false })], custom_id: None }, custom_id: None }:Null","reduction_type":"Basic"},
+-    "StringAgg": {"ignores_multiplicity":false,"propagates_nonnull_constraint":true,"can_fuse_with_unnest_list":false,"default":"Null","identity_datum":"Null","input_types":["Record { fields: [(ColumnName(\"f0\"), SqlColumnType { scalar_type: Record { fields: [(ColumnName(\"f0\"), SqlColumnType { scalar_type: String, nullable: false }), (ColumnName(\"f1\"), SqlColumnType { scalar_type: String, nullable: false })], custom_id: None }, nullable: false }), (ColumnName(\"f1\"), SqlColumnType { scalar_type: Date, nullable: false })], custom_id: None }:NotNull"],"output_type":"String:NotNull","output_type_on_nullable_input":"String:NotNull","reduction_type":"Basic"},
++    "StringAgg": {"ignores_multiplicity":false,"propagates_nonnull_constraint":true,"can_fuse_with_unnest_list":false,"default":"Null","identity_datum":"Null","input_types":["Record { fields: [(ColumnName(\"f0\"), SqlColumnType { scalar_type: Record { fields: [(ColumnName(\"f0\"), SqlColumnType { scalar_type: String, nullable: false }), (ColumnName(\"f1\"), SqlColumnType { scalar_type: String, nullable: false })], custom_id: None }, nullable: false }), (ColumnName(\"f1\"), SqlColumnType { scalar_type: Date, nullable: false })], custom_id: None }:NotNull"],"output_type":"String:NotNull","output_type_on_nullable_input":"String:Null","reduction_type":"Basic"},
+     "StringAgg[nullable_value]": {"ignores_multiplicity":false,"propagates_nonnull_constraint":true,"can_fuse_with_unnest_list":false,"default":"Null","identity_datum":"Null","input_types":["Record { fields: [(ColumnName(\"f0\"), SqlColumnType { scalar_type: Record { fields: [(ColumnName(\"f0\"), SqlColumnType { scalar_type: String, nullable: true }), (ColumnName(\"f1\"), SqlColumnType { scalar_type: String, nullable: false })], custom_id: None }, nullable: false }), (ColumnName(\"f1\"), SqlColumnType { scalar_type: Date, nullable: false })], custom_id: None }:NotNull"],"output_type":"String:Null","output_type_on_nullable_input":"String:Null","reduction_type":"Basic"},
+     "SumFloat32
 ```
 
-**File**: `test/cluster/mzcompose.py` (modified, +3/-3)
+**File**: `src/catalog/tests/snapshots/builtin_registry_digests.json` (modified, +1/-1)
 ```diff
-@@ -6620,7 +6620,7 @@ def worker() -> None:
-                     headers={"content-type": "application/json"},
-                     timeout=timeout,
-                 )
--            except requests.exceptions.ReadTimeout:
-+            except requests.exceptions.RequestException:
-                 continue
-             assert result.status_code == 200, result
- 
-@@ -6771,7 +6771,7 @@ def subscribe():
-         except DatabaseError as exc:
-             assert (
-                 exc.diag.message_primary
--                == 'query could not complete because relation "materialize.public.mv2" was dropped'
-+                == "relation 'materialize.public.mv2' was dropped"
-             )
- 
-     subscribe_thread = Thread(target=subscribe)
-@@ -9004,7 +9004,7 @@ def subscribe():
-         except DatabaseError as exc:
-             assert (
-                 exc.diag.message_primary
--                == 'query could not complete because relation "materialize.public.mv" was dropped'
-+                == "relation 'materialize.public.mv' was dropped"
-             ), exc
- 
-     subscribe_thread = Thread(target=subscribe)
+@@ -1,3 +1,3 @@
+ {
+-  "1": "sha256:7f06542cc16616ddb50235dc5f9be44db762d8b924408e0ec177855b9b244dce"
++  "1": "sha256:06910dae2ea1627a5ed0f194e32884435cf86763c5b0328f1ccdb2355466c600"
+ }
+```
+
+**File**: `src/expr/src/relation/func.rs` (modified, +7/-4)
+```diff
+@@ -2933,12 +2933,15 @@ impl AggregateFunc {
+         // null in the presence of null inputs.
+         let nullable = match self {
+             AggregateFunc::Count => false,
+-            // Use the nullability of the underlying column being aggregated, not the Records wrapping it
++            // Use the nullability of the underlying column being aggregated, and of the Records wrapping it
+             AggregateFunc::StringAgg { .. } => match input_type.scalar_type {
+-                // The outer Record wraps the input in the first position, and any ORDER BY expressions afterwards
++                // The outer Record wraps the input in the first position, and any ORDER BY expressions afterwards.
++                // Window aggregates pass it as nullable, because a frame can be empty.
+                 SqlScalarType::Record { fields, .. } => match &fields[0].1.scalar_type {
+-                    // The inner Record is a (value, separator) tuple
+-                    SqlScalarType::Record { fields, .. } => fields[0].1.nullable,
++                    // The inner Record is a (value, separator) tuple, or NULL if FILTER rejects the row
++                    SqlScalarType::Record { fields: tuple, .. } => {
++                        input_type.nullable || fields[0].1.nullable || tuple[0].1.nullable
++                    }
+                     _ => unreachable!(),
+                 },
+                 _ => unreachable!(),
+```
+
+**File**: `src/transform/src/column_knowledge.rs` (modified, +2/-0)
+```diff
+@@ -428,6 +428,8 @@ impl ColumnKnowledge {
+                                 knowledge
+                             }
+                             AggregateFunc::Count => DatumKnowledge::any(false),
++                            // The input Record is not NULL, even if the value in it is.
++                            AggregateFunc::StringAgg { .. } => DatumKnowledge::top(),
+                             _ => {
+                                 // The remaining aggregates are non-null if
+                                 // their inputs are non-null. This is correct
+```
+
+**File**: `test/sqllogictest/github-3256.slt` (modified, +38/-0)
+```diff
+@@ -46,3 +46,41 @@ query T
+ SELECT attnotnull FROM pg_catalog.pg_attribute WHERE attname = 'nonnull_string_agg'
+ ----
+ true
++
++# Check that string_agg is nullable, and NULL if a FILTER rejects all rows of a group, even if the input is not null
++statement ok
++CREATE TABLE repro3(f1 int, f2 string NOT NULL);
++
++statement ok
++INSERT INTO repro3 VALUES (1, 'a'), (1, 'b'), (2, 'b');
++
++query ITTBB
++SELECT
++  f1,
++  string_agg(f2, ',') FILTER (WHERE f2 = 'a'),
++  coalesce(string_agg(f2, ',') FILTER (WHERE f2 = 'a'), 'none'),
++  string_agg(f2, ',') FILTER (WHERE f2 = 'a') IS NULL,
++  string_agg(NULL::string, ',') IS NULL
++FROM repro3 GROUP BY f1 ORDER BY f1
++----
++1  a  a  false  true
++2  NULL  none  true  true
++
++# Check the same for an empty window frame. Without the filter on f2 the type is nullable anyway
++query ITTB
++SELECT f1, f2, s, s IS NULL FROM (
++  SELECT f1, f2, string_agg(f2, ',') OVER (PARTITION BY f1 ORDER BY f2 ROWS BETWEEN 2 PRECEDING AND 1 PRECEDING) s FROM repro3
++) WHERE f2 < 'c' ORDER BY f1, f2
++----
++1  a  NULL  true
++1  b  a  false
++2  b  NULL  true
++
++statement ok
++CREATE MATERIALIZED VIEW repro3_mv AS SELECT f1, string_agg(f2, ',') FILTER (WHERE f2 = 'a') FROM repro3 GROUP BY f1;
++
++query IT
++SELECT * FROM repro3_mv ORDER BY f1
++----
++1  a
++2  NULL
 ```
 
 ---
 
-### Incident Patch 2: `e49141af` (2026-12-29)
-**Commit Message**: docs: update the default size of the quickstart cluster (#41864)
+### Incident Patch 2: `966460a4` (2026-12-30)
+**Commit Message**: storage: Fix COPY FROM hanging on late worker reconciliation (#41835)
 
-### Motivation
+Each worker decided on its own which oneshot ingestions to drop. A
+worker that reconciled after worker 0 had already started a new
+ingestion took it for a stale one and dropped its part of the dataflow,
+so the COPY never completed.
 
-New regions in Materialize Cloud now start with an `M.1-pico`
-`quickstart` cluster, at 0.09 credits per hour. The docs still say
-`25cc`, at 0.25.
+Broadcast drops from worker 0 through the internal command channel, like
+`RunOneshotIngestion`, so that all workers see both in the same order.
 
-Part of [CLO-607](https://linear.app/materializeinc/issue/CLO-607).
-
-### Description
-
-* The cluster pages give the default size of `quickstart` for each
-deployment: `M.1-pico` in Materialize Cloud and `25cc` in Self-Managed
-Materialize, where the Helm chart's
-`operator.clusters.defaultSizes.default` is unchanged.
-* Both free trial examples use `M.1-pico` for `quickstart`. The
-three-cluster total goes from 1.75 to 1.59 credits per hour, and
-`quickstart` alone from 0.25 to 0.09.
-
-The cluster size tables do not list `M.1-pico` yet. That is not part of
-this change.
-
-### Verification
-
-Docs only. No tests were added.
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
----------
+Closes: [CPU-367](https://linear.app/materializeinc/issue/CPU-367)
 
 Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-**File**: `doc/user/content/clusters/system-clusters.md` (modified, +4/-3)
+**File**: `src/storage/src/internal_control.rs` (modified, +2/-0)
 ```diff
-@@ -18,9 +18,10 @@ experience as well as support system administration tasks.
- 
- ### `quickstart` cluster
- 
--A cluster named `quickstart` with a size of `25cc` and a replication factor of
--`1` will be pre-installed in every environment. You can modify or drop this
--cluster at any time.
-+A cluster named `quickstart` with a replication factor of `1` will be
-+pre-installed in every environment. Its default size is `M.1-pico` in
-+Materialize Cloud and `25cc` in Self-Managed Materialize. You can modify or drop
-+this cluster at any time.
- 
- {{< note >}}
- The default value for the `cluster` session parameter is `quickstart`.
+@@ -111,6 +111,8 @@ pub enum InternalStorageCommand {
+         /// Description of the oneshot ingestion.
+         request: OneshotIngestionRequest,
+     },
++    /// Drop a oneshot ingestion dataflow.
++    DropOneshotIngestion(uuid::Uuid),
+     /// Render a sink dataflow.
+     RunSinkDataflow(
+         GlobalId,
 ```
 
-**File**: `doc/user/content/materialize-cloud/free-trials.md` (modified, +4/-4)
+**File**: `src/storage/src/storage_state.rs` (modified, +12/-4)
 ```diff
-@@ -35,9 +35,9 @@ Cluster     | Size      | Replication factor | Credits per hour
- ------------|-----------|--------------------|-----------------
- `ingest`    | `50cc`    | 1                  | 0.5
- `compute`   | `50cc`    | 2                  | 1 (0.5 each)
--`quickstart`| `25cc`    | 1                  | 0.25
-+`quickstart`| `M.1-pico`| 1                  | 0.09
+@@ -882,6 +882,10 @@ impl<'w> Worker<'w> {
+                     request,
+                 );
+             }
++            InternalStorageCommand::DropOneshotIngestion(ingestion_id) => {
++                let prev = self.storage_state.oneshot_ingestions.remove(&ingestion_id);
++                info!(%ingestion_id, existed = %prev.is_some(), "dropping oneshot ingestion");
++            }
+             InternalStorageCommand::RunSinkDataflow(sink_id, sink_description) => {
+                 info!(
+                     "worker {}/{} trying to (re-)start sink {sink_id}",
+@@ -1608,9 +1612,13 @@ impl StorageState {
+         }
+     }
  
--In this case, your credit consumption rate would be 1.75 credits per hour, which
-+In this case, your credit consumption rate would be 1.59 credits per hour, which
- is under the rate limit of 4 credits per hour.
- 
- ### How long does a free trial last?
-@@ -62,12 +62,12 @@ SELECT sum(s.credits_per_hour) AS credit_consumption_rate
- 
- For example, if you start your free trial by following the [getting started guide](/get-started/quickstart),
- or if you otherwise only use the pre-installed `quickstart` cluster
--(`25cc`), you will end up consuming `.25` credit per hour:
-+(`M.1-pico`), you will end up consuming `.09` credit per hour:
- 
- ```nofmt
-  credit_consumption_rate
- -------------------------
--                     .25
-+                     .09
- (1 row)
- ```
- 
+-    /// Drop the identified oneshot ingestion from the storage state.
+-    fn drop_oneshot_ingestion(&mut self, ingestion_id: uuid::Uuid) {
+-        let prev = self.oneshot_ingestions.remove(&ingestion_id);
+-        info!(%ingestion_id, existed = %prev.is_some(), "dropping oneshot ingestion");
++    /// Drop the identified oneshot ingestion on all workers.
++    fn drop_oneshot_ingestion(&self, ingestion_id: uuid::Uuid) {
++        // Sequenced with `RunOneshotIngestion`, so a worker that reconciles late can't drop an
++        // ingestion that worker 0 just started.
++        if self.timely_worker_index == 0 {
++            self.internal_cmd_tx
++                .send(InternalStorageCommand::DropOneshotIngestion(ingestion_id));
++        }
+     }
+ }
 ```
 
-**File**: `doc/user/content/sql/create-cluster.md` (modified, +3/-2)
+**File**: `test/cluster/mzcompose.py` (modified, +52/-0)
 ```diff
-@@ -18,8 +18,9 @@ menu:
- ### Initial state
+@@ -2576,6 +2576,58 @@ def workflow_test_drop_during_reconciliation(c: Composition) -> None:
+                 """))
  
- Each Materialize region initially contains a [pre-installed cluster](/sql/show-clusters/#pre-installed-clusters)
--named `quickstart` with a size of `25cc` and a replication factor of `1`. You
--can drop or alter this cluster to suit your needs.
-+named `quickstart` with a replication factor of `1`. Its default size is
-+`M.1-pico` in Materialize Cloud and `25cc` in Self-Managed Materialize. You can
-+drop or alter this cluster to suit your needs.
  
- ### Choosing a cluster
- 
-```
-
-**File**: `doc/user/content/sql/show-clusters.md` (modified, +4/-3)
-```diff
-@@ -41,9 +41,10 @@ pre-installed.
- 
- ### `quickstart` cluster
- 
--A cluster named `quickstart` with a size of `25cc` and a replication factor of
--`1` will be pre-installed in every environment. You can modify or drop this
--cluster at any time.
-+A cluster named `quickstart` with a replication factor of `1` will be
-+pre-installed in every environment. Its default size is `M.1-pico` in
-+Materialize Cloud and `25cc` in Self-Managed Materialize. You can modify or drop
-+this cluster at any time.
- 
- {{< note >}}
- The default value for the `cluster` session parameter is `quickstart`.
++def workflow_test_oneshot_ingestion_late_reconciliation(c: Composition) -> None:
++    """Test COPY FROM when a worker reconciles after worker 0 started the ingestion."""
++
++    with c.override(
++        Clusterd(name="clusterd1", workers=1, process_names=["clusterd1", "clusterd2"]),
++        Clusterd(
++            name="clusterd2",
++            workers=1,
++            process_names=["clusterd1", "clusterd2"],
++            # Disable GRPC host checking, we connect through a proxy.
++            environment_extra=["CLUSTERD_GRPC_HOST="],
++        ),
++        Minio(additional_directories=["copyfroms3"]),
++    ):
++        c.up(
++            "materialized",
++            "clusterd1",
++            "clusterd2",
++            "minio",
++            "toxiproxy",
++            Service("testdrive", idle=True),
++        )
++
++        # Delay clusterd2's reconciliation past the start of the ingestion.
++        c.testdrive(dedent("""
++                $ http-request method=POST url=http://toxiproxy:8474/proxies content-type=application/json
++                {"name": "clusterd2_storagectl", "listen": "0.0.0.0:2100", "upstream": "clusterd2:2100"}
++
++                $ http-request method=POST url=http://toxiproxy:8474/proxies/clusterd2_storagectl/toxics content-type=application/json
++                {"type": "latency", "stream": "upstream", "attributes": {"latency": 1000}}
++
++                $ s3-file-upload bucket=copyfroms3 key=data.csv
++                1
++
++                $ s3-set-presigned-url bucket=copyfroms3 key=data.csv var-name=url
++
++                > CREATE TABLE t (a int)
++
++                > CREATE CLUSTER cluster1 REPLICAS (replica1 (
++                    STORAGECTL ADDRESSES ['clusterd1:2100', 'toxiproxy:2100'],
++                    STORAGE ADDRESSES ['clusterd1:2103', 'clusterd2:2103'],
++                    COMPUTECTL ADDRESSES ['clusterd1:2101', 'clusterd2:2101'],
++                    COMPUTE ADDRESSES ['clusterd1:2102', 'clusterd2:2102'],
++                    WORKERS 1))
++
++                > COPY INTO t FROM '${url}' (FORMAT CSV)
++
++                > SELECT * FROM t
++                1
++                """))
++
++
+ def workflow_test_mz_subscriptions(c: Composition) -> None:
+     """
+     Test that in-progress subscriptions are reflected in
 ```
 
 ---
 
-### Incident Patch 3: `dfe6376a` (2026-12-29)
-**Commit Message**: Fix flip_activities view in quickstart tutorial and test (#41859)
+### Incident Patch 3: `72ac78de` (2026-12-31)
+**Commit Message**: ci: Fix the persist metric count and check skill metrics in bin/lint (#41883)
 
-### Motivation
+Run the skill lint immediately after catalog generation. This covers
+skill-only PRs, avoids racing the catalog rewrite, and keeps skill
+failures out of docs deployment.
 
-`quickstart.td` [failed when it ran across midnight
-UTC](https://buildkite.com/materialize/test/builds/147861#01a2bf12-3fdc-4b51-9ce1-61f01d1adde1),
-because it checks `timeframe_days`, which counts midnights. The failure
-also showed that the `flip_activities` view is wrong. The `datediff`
-arguments were swapped, and nothing required the sale to come after the
-purchase. The one flip the test expected was a user who sold first and
-bought 33 seconds later.
+Alternative to #39929
+Follow-up to #41779
+Noticed in https://buildkite.com/materialize/test/builds/147978
 
-### Description
-
-#38865 fixed this view in the docs. This applies the same fix to the
-Console's quickstart tutorial and to `quickstart.td`.
-
-The test's generator now emits more rows, because the old data contained
-no real flip. The test checks one real flip and one sale before purchase
-that must not count. It leaves out `timeframe_days`, since a real flip
-can also span midnight.
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
----------
-
-Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
-Co-authored-by: Dennis Felsing <[REDACTED_EMAIL]>
-
-**File**: `console/src/platform/shell/Tutorial.tsx` (modified, +3/-2)
+**File**: `.agents/skills/mz-release-signoff/scripts/lint_metrics.py` (modified, +1/-1)
 ```diff
-@@ -750,13 +750,14 @@ SELECT w2.seller as flipper_id,
-        w2.amount AS sold_amount,
-        w1.amount AS purchased_amount,
-        w2.amount - w1.amount AS diff_amount,
--       datediff('days', w2.bid_time, w1.bid_time)
-+       datediff('days', w1.bid_time, w2.bid_time)
-           AS timeframe_days
- FROM winning_bids AS w1
- JOIN winning_bids AS w2
-   ON w1.buyer = w2.seller AND w1.item = w2.item
- WHERE w2.amount > w1.amount
--  AND datediff('days',w2.bid_time,w1.bid_time) < 8
-+  AND w2.bid_time > w1.bid_time
-+  AND datediff('days', w1.bid_time, w2.bid_time) < 8
- ;`}
-                 title="Create a view flip_activities"
-               />
+@@ -187,7 +187,7 @@ def referenced():
+     "SKILL.md": 18,
+     "adapter.md": 35,
+     "compute.md": 31,
+-    "persist.md": 84,
++    "persist.md": 85,
+     "reference-dashboards.md": 26,
+     "sources-and-sinks.md": 63,
+ }
 ```
 
-**File**: `test/testdrive/quickstart.td` (modified, +25/-21)
+**File**: `ci/test/lint-docs.sh` (modified, +0/-1)
 ```diff
-@@ -7,15 +7,15 @@
- # the Business Source License, use of this software will be governed
- # by the Apache License, Version 2.0.
+@@ -28,6 +28,5 @@ echo "<!doctype html>" > ci/www/public/index.html
+ try htmltest -s ci/www/public -c doc/user/.htmltest.yml
+ try ci/test/lint-docs-catalog.sh
+ try ci/test/lint-metrics-catalog.sh
+-try ci/test/lint-skill-metrics.sh
  
--# This test verifies the Quickstart page works: https://materialize.com/docs/get-started/quickstart/
-+# This test verifies the Console's quickstart tutorial works: console/src/platform/shell/Tutorial.tsx
- # Uses shared compute+storage cluster
- #
--# Deviations from the page, and why:
-+# Deviations from the tutorial, and why:
- #
--# - The generator runs with (TICK INTERVAL '0.05s', UP TO 1000) instead of the
--#   page's (TICK INTERVAL '1s', AS OF 100000), so the dataset is finite and the
--#   row contents are deterministic under the generator's fixed RNG seed.
--# - All five auction relations get a table, not just the page's `auctions` and
-+# - The generator runs with (TICK INTERVAL '0.01s', UP TO 4000) instead of the
-+#   tutorial's (TICK INTERVAL '1s', AS OF 100000), so the dataset is finite and
-+#   the row contents are deterministic under the generator's fixed RNG seed.
-+# - All five auction relations get a table, not just the tutorial's `auctions` and
- #   `bids`, to keep coverage of ingesting every relation of a multi-output
- #   source.
- # - `auctions.end_time` is wall-clock derived (generation time + 10s), so
-@@ -36,7 +36,7 @@ $ set-sql-timeout duration=60s
- > CREATE SOURCE auction_house
-   IN CLUSTER quickstart_tutorial
-   FROM LOAD GENERATOR AUCTION
--  (TICK INTERVAL '0.05s', UP TO 1000)
-+  (TICK INTERVAL '0.01s', UP TO 4000)
+ try_status_report
+```
+
+**File**: `ci/test/lint-main/checks/check-generation.sh` (modified, +1/-0)
+```diff
+@@ -20,5 +20,6 @@ cd "$(dirname "$0")/../../../.."
+ try bin/gen-completion check
+ try bin/gen-lints
+ try bin/gen-metrics-catalog
++try ci/test/lint-skill-metrics.sh
  
- > CREATE TABLE accounts FROM SOURCE auction_house (REFERENCE accounts);
- > CREATE TABLE auctions FROM SOURCE auction_house (REFERENCE auctions);
-@@ -101,21 +101,22 @@ Target cluster: quickstart_tutorial
- 44 719 4 96 "Best Pizza in Town" 2822
- 62 3016 6 77 "Best Pizza in Town" 2500
- 
--# Step 5: auction flipping activity. Buying an item and reselling the same item
--# at a higher price within 8 days.
-+# Step 5: auction flipping activity. Buying an item and then reselling the same
-+# item at a higher price within 8 days.
- > CREATE VIEW flip_activities AS
-   SELECT w2.seller as flipper_id,
-          w2.item AS item,
-          w2.amount AS sold_amount,
-          w1.amount AS purchased_amount,
-          w2.amount - w1.amount AS diff_amount,
--         datediff('days', w2.bid_time, w1.bid_time) AS timeframe_days
-+         datediff('days', w1.bid_time, w2.bid_time) AS timeframe_days
-    FROM  winning_bids AS w1
-      JOIN winning_bids AS w2
-        ON w1.buyer = w2.seller
-           AND w1.item = w2.item
-    WHERE w2.amount > w1.amount
--     AND datediff('days', w2.bid_time, w1.bid_time) < 8
-+     AND w2.bid_time > w1.bid_time
-+     AND datediff('days', w1.bid_time, w2.bid_time) < 8
- 
- # Indexes on the complete join keys, so the self-join does not have to form
- # every pair of rows sharing an `item` before filtering on buyer/seller.
-@@ -127,8 +128,8 @@ Target cluster: quickstart_tutorial
- ? EXPLAIN OPTIMIZED PLAN AS VERBOSE TEXT FOR SELECT * FROM flip_activities
- Explained Query:
-   Project (#1, #5, #10, #3, #15, #14)
--    Filter (#14 < 8) AND (#10{amount} > #3{amount})
--      Map (datediff("days", #11{bid_time}, #4{bid_time}), (#10{amount} - #3{amount}))
-+    Filter (#14 < 8) AND (#10{amount} > #3{amount}) AND (#11{bid_time} > #4{bid_time})
-+      Map (datediff("days", #4{bid_time}, #11{bid_time}), (#10{amount} - #3{amount}))
-         Join on=(#1{buyer} = #13{seller} AND #5{item} = #12{item}) type=differential
-           ArrangeBy keys=[[#5{item}, #1{buyer}]]
-             ReadIndex on=winning_bids wins_by_item_buyer=[differential join]
-@@ -149,12 +150,15 @@ Target cluster: quickstart_tutorial
- > SELECT count(*) FROM flip_activities WHERE sold_amount <= purchased_amount
- 0
- 
--# The generated data contains exactly one flip, even once every auction has
--# ended: user 2646 bought a "City Bar Crawl" for 46 and resold it for 99. Since
--# `flip_activities` is append-only here and never exceeds this one row, matching
--# the full view is stable rather than a race against ingestion.
--> SELECT * FROM flip_activities
--2646 "City Bar Crawl" 99 46 53 0
-+# User 1396 bought a "Best Pizza in Town" for 73 and later resold it for 97.
-+# User 2330 sold a "City Bar Crawl" for 89 before buying one for 69, which is not
-+# a flip. Both of 2330's auctions end before 1396's flip shows up. User 2646 also
-+# sells before buying, but only 5 seconds apart, so a stalled generator can turn
-+# that into a flip and the check leaves it out. `timeframe_days` is left out
-+# because `datediff` counts midnights, so it is 1 when midnight UTC falls between
-+# the two bids.
-+> SELECT flipper_id, item, sold_amount, purchased_amount, diff_amount FROM flip_activities WHERE flipper_id IN (1396, 2330)
-+1396 "Best Pizza in Town" 97 73 24
- 
- # Only `known_flippers` can flag a flipper in this dataset. The single flip
- # activity does not reach the view's `HAVING count(*) >= 2` threshold.
-@@ -181,11 +185,11 @@ $ set-regex match=\d{13,20} replacement=<TIMESTAMP>
- # is outside the generator's user id range (1.
+ try_status_report
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #41868** (2026-12-29): ssh: upgrade bundled OpenSSH client to 10.7p2 (@jasonhernandez)
-- **PR #41867** (2026-12-29): docs: add M.1-pico to the M.1 cluster size table (@val-materialize)
-- **PR #41865** (2026-12-29): console: say new regions start with an M.1-pico quickstart cluster (@tonydu-mz)
-- **PR #41864** (2026-12-29): docs: update the default size of the quickstart cluster (@tonydu-mz)
-- **PR #41859** (2026-12-29): Fix flip_activities view in quickstart tutorial and test (@tonydu-mz)
-- **PR #41858** (closed): ci: Retry a git checkout that takes longer than 3 minutes (@tonydu-mz)
+- **PR #41891** (2026-12-31): repr: Don't store JSON numbers that can't be read back (@def-)
+- **PR #41886** (closed): design: sandboxed compression codecs (@jasonhernandez)
+- **PR #41885** (2026-12-31): compute: avoid redundant command clones during reconciliation (@def-)
+- **PR #41883** (2026-12-31): ci: Fix the persist metric count and check skill metrics in bin/lint (@def-)
+- **PR #41882** (2026-12-31): deps: use the Rust flate2 backend for mysql_async (@jasonhernandez)
+- **PR #41878** (2026-12-31): mzcompose: Remove stale correction spill override (@def-)
 
 ---
 
@@ -1473,32 +1439,31 @@ Co-authored-by: Dennis Felsing <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: Detect crashed test threads
+## X. expr: Type string_agg as nullable with a FILTER or an empty frame
 
 **RULE**:
-When implementing operations in `misc/python/materialize/cli/ci_annotate_errors.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MaterializeInc/materialize. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/catalog/tests/snapshots/builtin_registry.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MaterializeInc/materialize. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `778d84e9`: ci: Detect crashed test threads. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c9fa3c78`: expr: Type string_agg as nullable with a FILTER or an empty frame. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `misc/python/materialize/cli/ci_annotate_errors.py`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/catalog/tests/snapshots/builtin_registry.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    # Python only prints an exception that ends a thread, the test can still pass
-    | ^Exception\ in\ thread\ .*:\nTraceback[\s\S]*? ^\w
+    "StringAgg": {"ignores_multiplicity":false,"propagates_nonnull_constraint":true,"can_fuse_with_unnest_list":false,"default":"Null","identity_datum":"Null","input_types":["Record { fields: [(ColumnName(\"f0\"), SqlColumnType { scalar_type: Record { fields: [(ColumnName(\"f0\"), SqlColumnType { scalar_type: String, nullable: false }), (ColumnName(\"f1\"), SqlColumnType { scalar_type: String, nullable: false })], custom_id: None }, nullable: false }), (ColumnName(\"f1\"), SqlColumnType { scalar_type: Date, nullable: false })], custom_id: None }:NotNull"],"output_type":"String:NotNull","output_type_on_nullable_input":"String:Null","reduction_type":"Basic"},
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    "StringAgg": {"ignores_multiplicity":false,"propagates_nonnull_constraint":true,"can_fuse_with_unnest_list":false,"default":"Null","identity_datum":"Null","input_types":["Record { fields: [(ColumnName(\"f0\"), SqlColumnType { scalar_type: Record { fields: [(ColumnName(\"f0\"), SqlColumnType { scalar_type: String, nullable: false }), (ColumnName(\"f1\"), SqlColumnType { scalar_type: String, nullable: false })], custom_id: None }, nullable: false }), (ColumnName(\"f1\"), SqlColumnType { scalar_type: Date, nullable: false })], custom_id: None }:NotNull"],"output_type":"String:NotNull","output_type_on_nullable_input":"String:NotNull","reduction_type":"Basic"},
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `778d84e9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c9fa3c78` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -23152,3 +23152,6 @@
 | `CYCLE-20261231-XHQN` | `2026-12-31T17:48:08.591Z` | `argoproj/argo-workflows` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16822` | Yes (`1834c80c...`) |
 | `CYCLE-20261231-SWMU` | `2026-12-31T18:12:34.230Z` | `xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xtools-at-deepseek-v4-pro-qwen3.5-4b-uncensored-heretic-learnings.md` | Yes (`8830d5f1...`) |
 | `CYCLE-20261231-T4YK` | `2026-12-31T18:12:45.020Z` | `juicedata/juicefs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16823` | Yes (`7ef62eb5...`) |
+| `CYCLE-20261231-9A9W` | `2026-12-31T18:25:18.404Z` | `sensenova/SenseNova-Loop-9B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sensenova-sensenova-loop-9b-learnings.md` | Yes (`11233bef...`) |
+| `CYCLE-20261231-9N3K` | `2026-12-31T18:25:35.024Z` | `MaterializeInc/materialize` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16824` | Yes (`5ea9bfed...`) |
+| `CYCLE-20261231-9O5N` | `2026-12-31T18:25:36.395Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16825` | Yes (`4b47c3f1...`) |

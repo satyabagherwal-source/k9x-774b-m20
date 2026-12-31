@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-31T18:12:56.151Z",
+  "last_updated": "2026-12-31T18:25:48.114Z",
   "total_verified_learnings": 9461,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43452,
+  "total_items": 43456,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -236773,8 +236773,8 @@
       "slug": "materializeinc-materialize",
       "platform": "github",
       "source_url": "https://github.com/MaterializeInc/materialize",
-      "source_version": "ad7671e5",
-      "content_hash": "65ef25349bd20e13b8ab252e291da8cb9162b97fa101cc88e781db1ef0497a75",
+      "source_version": "6c2346c5",
+      "content_hash": "5ea9bfed304f36a597217425ebadcb83fc10a25e1433b713907e71b5987bdf4b",
       "dossier_path": "07_PROJECT_LEARNING/materializeinc-materialize-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/materializeinc-materialize-learnings.md",
       "promoted_rules": [
@@ -236992,6 +236992,11 @@
           "number": 16306,
           "title": "hide Create New when the org is blocked or has no environment",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16824,
+          "title": "Type string_agg as nullable with a FILTER or an empty frame",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -236999,7 +237004,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T19:03:05.083Z",
+      "verified_at": "2026-12-31T18:25:34.470Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237041,10 +237046,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-materializeinc-materialize-architecture-intelligence-materializeinc-materialize-.md",
       "title": "Architecture Intelligence: MaterializeInc/materialize Core Invariants",
       "repository": "MaterializeInc/materialize",
-      "source_version": "778d84e9",
-      "content_hash": "db63baec2471da9935154ca14b12b3b444d11327cc6ef982beb61d2230cdc7dd",
+      "source_version": "6c2346c5",
+      "content_hash": "d88c6b728dedd28018c45be050dd9e815aff341e8a1e97e5bc5b02e4c9561509",
       "domain_letter": "G",
-      "persisted_at": "2026-12-30T04:55:31.059Z"
+      "persisted_at": "2026-12-31T18:25:35.845Z"
     },
     "agent_contract-agent-contract-materializeinc-materialize-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-materializeinc-materialize-autonomous-specialist-persona",
@@ -237053,10 +237058,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/materializeinc-materialize-agent-contract-materializeinc-materialize-autonomous-.md",
       "title": "Agent Contract: MaterializeInc/materialize Autonomous Specialist Persona",
       "repository": "MaterializeInc/materialize",
-      "source_version": "778d84e9",
-      "content_hash": "95ce8a0e7205165ea2d1cbe2bbe9d57a3f89e68457c8b01b0b71514699f96373",
+      "source_version": "6c2346c5",
+      "content_hash": "46b7fd3445b7a891cc2648c527ce7278c703c87b838b2a453c940567de8f8a76",
       "domain_letter": "G",
-      "persisted_at": "2026-12-30T04:55:31.701Z"
+      "persisted_at": "2026-12-31T18:25:36.335Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-materializeinc-materialize": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-materializeinc-materialize",
@@ -241914,10 +241919,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "b0d69074",
-      "content_hash": "310c5e531ce1d7932f1458cc2cee33a6f08a1f0ef570456ac7eb05fc9a197df3",
+      "source_version": "bb34cd1b",
+      "content_hash": "c4c41444d3c96d4cffa2335f5d50620942eda06b22fcc84192c0c85250bba625",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T17:15:22.401Z"
+      "persisted_at": "2026-12-31T18:25:37.918Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -243678,9 +243683,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "4d5480db3fde6ff3976fb557b19b9de1e8bf36ce4b1445863a0097866adcec9b",
+      "content_hash": "bf6925c27b417736bc8726faff2497ac86c4766569b0cb2f42b0cd8b4a7bd6c8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T17:15:29.424Z"
+      "persisted_at": "2026-12-31T18:25:48.114Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -244275,10 +244280,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "b0d69074",
-      "content_hash": "a0b85c0b6307b5d9b8a2b217f6b5a3533f40a84599b7c6cd0997c58d029c9261",
+      "source_version": "bb34cd1b",
+      "content_hash": "e9fb9a0e12d873e40907c741e373d5db39c5dbfdb6b23a6550832f83b95fe7a0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-31T17:15:21.600Z"
+      "persisted_at": "2026-12-31T18:25:37.210Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -244300,9 +244305,9 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "bf5df1b84156269a6784289229c0aaaf8335f1c8ff9ffa94c9bf69232c305edb",
+      "content_hash": "e366e01a724dca471cfefa26c3c2ce0d5313ac2f1816f43fc72f1cda08bc1425",
       "domain_letter": "H",
-      "persisted_at": "2026-12-31T17:15:28.617Z"
+      "persisted_at": "2026-12-31T18:25:47.380Z"
     },
     "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
@@ -272854,9 +272859,9 @@
       "title": "Architecture Intelligence: materializeinc-materialize-learnings Core Invariants",
       "repository": "materializeinc-materialize-learnings",
       "source_version": "HEAD",
-      "content_hash": "fdc4713624b56f8e5edf5879b6f00b11358e7014514a1b9c4c601fb0006ccc01",
+      "content_hash": "4b21332168c957f2d55c47a00cd04900b06beef488ed5e3f0c7b9583c7e19b5b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T18:37:33.813Z"
+      "persisted_at": "2026-12-31T18:25:44.363Z"
     },
     "agent_contract-agent-contract-materializeinc-materialize-learnings-autonomous-specialist-person": {
       "item_id": "agent_contract-agent-contract-materializeinc-materialize-learnings-autonomous-specialist-person",
@@ -272866,9 +272871,9 @@
       "title": "Agent Contract: materializeinc-materialize-learnings Autonomous Specialist Persona",
       "repository": "materializeinc-materialize-learnings",
       "source_version": "HEAD",
-      "content_hash": "056902d441a5952864bf36178584ab72bb5ab5b0834285305c344613897a1e45",
-      "domain_letter": "D",
-      "persisted_at": "2026-12-28T19:03:26.445Z"
+      "content_hash": "6a9ca748cd3ddc380abf5bca8d3f7c0eac8d69ca033e4740eec71dbd5e761efd",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-31T18:25:44.748Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-materializeinc-materialize-lea": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-materializeinc-materialize-lea",
@@ -272878,9 +272883,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for materializeinc-materialize-learnings",
       "repository": "materializeinc-materialize-learnings",
       "source_version": "HEAD",
-      "content_hash": "fa87c7ff5b61551b412dd2d42950ff02e3ae36259bd93f0bc8625592cfb3777e",
+      "content_hash": "4693f9e596da660436ca536efdac79d876233917a4f4141daa6993c88fe88891",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T19:03:26.858Z"
+      "persisted_at": "2026-12-31T18:25:45.079Z"
     },
     "learn-github-mlua-rs-mlua": {
       "learning_id": "learn-github-mlua-rs-mlua",
@@ -304922,7 +304927,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/sensenova/SenseNova-Loop-9B",
       "source_version": "hf-sensenova-sensenova-loop-9b",
-      "content_hash": "19af3564fbaad334a04c083f30f2cd83e4c8cbb0d03bb9fe443803badd841eb5",
+      "content_hash": "11233befe31f44768b8f0510381fab99c1ff35ca7af3a3915e6bea849c9ea72d",
       "dossier_path": "07_PROJECT_LEARNING/hf-sensenova-sensenova-loop-9b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-sensenova-sensenova-loop-9b-learnings.md",
       "promoted_rules": [],
@@ -304931,7 +304936,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T12:22:42.691Z",
+      "verified_at": "2026-12-31T18:25:18.012Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -304948,9 +304953,9 @@
       "title": "Research & Knowledge Intelligence: sensenova/SenseNova-Loop-9B Core Invariants",
       "repository": "sensenova/SenseNova-Loop-9B",
       "source_version": "hf-sensenova-sensenova-loop-9b",
-      "content_hash": "75f0330a4c4a8dd354e0232f53222a48c58675d1232f65a9fa5542189d97f6b9",
+      "content_hash": "78dd79ed889df497a46a7250b2c3f967a44b081b193ea5e55f78cd5fa192231c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T12:22:43.657Z"
+      "persisted_at": "2026-12-31T18:25:18.816Z"
     },
     "learn-huggingface-internscience-sage-a1-5": {
       "learning_id": "learn-huggingface-internscience-sage-a1-5",
@@ -305131,9 +305136,9 @@
       "title": "Research & Knowledge Intelligence: hf-sensenova-sensenova-loop-9b-learnings Core Invariants",
       "repository": "hf-sensenova-sensenova-loop-9b-learnings",
       "source_version": "HEAD",
-      "content_hash": "113343d1f19b59fe4e5761e48de994c0747f3ed07b83724c2e5a57fbd5bd2016",
+      "content_hash": "b092f1e8b268f47217e2da75a3d163dd5d0a3f37cfa9005f6eb3ab455d83331c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T12:23:02.669Z"
+      "persisted_at": "2026-12-31T18:25:41.526Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-internscience-sage-a1-5-learnings-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-internscience-sage-a1-5-learnings-core-invari",
@@ -379090,10 +379095,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "b0d69074",
-      "content_hash": "14a3a08e6bed88bf45f3d8695387113c025ed2cd0ff000e2e120119818e68dbf",
+      "source_version": "bb34cd1b",
+      "content_hash": "247c3e7b06fb25884601a462edd1addf3d3b4429e9b946ed5f6f325cd7941bb7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-31T17:15:22.079Z"
+      "persisted_at": "2026-12-31T18:25:37.600Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -549814,9 +549819,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "b2214002d11304ce9a3cb76113a90784132a0c6fcb6c957bb5a483d01d5393a8",
+      "content_hash": "0e43a101bd17f879a72d2c3bfa9530daba8655958d60651d5502e63682c0a010",
       "domain_letter": "H",
-      "persisted_at": "2026-12-31T17:15:29.022Z"
+      "persisted_at": "2026-12-31T18:25:47.769Z"
     },
     "learn-github-zseven-w-op-studio": {
       "learning_id": "learn-github-zseven-w-op-studio",
@@ -613469,6 +613474,56 @@
       "content_hash": "e727feaf6419f186fc596a217bc0e5ae45c1c7c55d2f55c9c1126732621d20bc",
       "domain_letter": "G",
       "persisted_at": "2026-12-31T18:12:52.687Z"
+    },
+    "rule-16824": {
+      "learning_id": "rule-16824",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16824,
+      "title": "Type string_agg as nullable with a FILTER or an empty frame",
+      "source_url": "https://github.com/MaterializeInc/materialize",
+      "source_version": "6c2346c5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T18:25:34.470Z"
+    },
+    "candidate_directive-type-string_agg-as-nullable-with-a-filter-or-an-empty-frame": {
+      "item_id": "candidate_directive-type-string_agg-as-nullable-with-a-filter-or-an-empty-frame",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9NF7-type-string_agg-as-nullable-with-a-filter-or-an-empty-frame.md",
+      "title": "Type string_agg as nullable with a FILTER or an empty frame",
+      "repository": "MaterializeInc/materialize",
+      "source_version": "6c2346c5",
+      "content_hash": "1c886b0a1f7ae539abfdd0777ff1b4d86cdc0e69b8352fb17bbfff9fa2ba9251",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-31T18:25:35.444Z"
+    },
+    "candidate_directive-add-arc-dataset-for-puzzle-a65b410d": {
+      "item_id": "candidate_directive-add-arc-dataset-for-puzzle-a65b410d",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9WCE-add-arc-dataset-for-puzzle-a65b410d.md",
+      "title": "Add ARC dataset for puzzle a65b410d",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "564595bdbbee3da36f98fef781f36bf0d6d80b3e834a04df4603e3a309cde491",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T18:25:47.007Z"
+    },
+    "candidate_directive-expr-type-string_agg-as-nullable-with-a-filter-or-an-empty-frame": {
+      "item_id": "candidate_directive-expr-type-string_agg-as-nullable-with-a-filter-or-an-empty-frame",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9U11-expr-type-string_agg-as-nullable-with-a-filter-or-an-empty-frame.md",
+      "title": "expr: Type string_agg as nullable with a FILTER or an empty frame",
+      "repository": "materializeinc-materialize-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9bc07902fad79d2e12e151d24ca718b3b9681c2544d77b266adf47f2b95db82a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-31T18:25:44.005Z"
     }
   },
   "ai-builder-brain": {
