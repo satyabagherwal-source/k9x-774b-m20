@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T03:48:53.863Z",
+  "last_updated": "2026-12-31T04:03:32.024Z",
   "total_records": 5068,
   "domains": {
     "A": {
@@ -18675,8 +18675,8 @@
       "title": "Research & Knowledge Intelligence: dosco-graphjin-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-learnings-research-knowledge-intelligence-dosco-graphjin-learning.md",
       "repository": "dosco-graphjin-learnings",
-      "content_hash": "698f906f318ccd0d9fffebd44d38cbe42dcaa3eb7897cd0c362689a465008b93",
-      "created_at": "2026-12-28T10:45:01.628Z"
+      "content_hash": "1a7db3ab4f49e063bf10254f6a91632bca6c77102013a10c6618dd6e2c6e07d9",
+      "created_at": "2026-12-31T04:03:30.215Z"
     },
     "domain_intelligence-technical-construction-intelligence-react-metro-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-react-metro-core-invariants",
@@ -25693,8 +25693,8 @@
       "title": "Research & Knowledge Intelligence: webAI-Official/TwIL-8B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-webai-official-twil-8b-research-knowledge-intelligence-webai-official-twil-8b.md",
       "repository": "webAI-Official/TwIL-8B",
-      "content_hash": "550344850b13f871b30cd0149b57ab10500c0e18ff70a602868afe4738cb1310",
-      "created_at": "2026-12-22T23:24:53.931Z"
+      "content_hash": "60da18cfa8d2e661a80b71ad85c160fa1de7b87517acbcab7c8c2c4bbe03333e",
+      "created_at": "2026-12-31T04:03:09.504Z"
     },
     "domain_intelligence-content-information-intelligence-etcd-io-etcd-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-etcd-io-etcd-core-invariants",
@@ -25753,8 +25753,8 @@
       "title": "Research & Knowledge Intelligence: hf-webai-official-twil-8b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-webai-official-twil-8b-learnings-research-knowledge-intelligence-hf-webai-off.md",
       "repository": "hf-webai-official-twil-8b-learnings",
-      "content_hash": "c20cc7bdc022a967a16cd1f119e1273602e5e781a96c8b51d0432e565f19f381",
-      "created_at": "2026-12-22T23:25:08.799Z"
+      "content_hash": "cf2c29d7adfd0c1b2578a756e69dfa92017e48e2e59055d978afe36531adcd0c",
+      "created_at": "2026-12-31T04:03:28.630Z"
     },
     "DOM-H-20A56733": {
       "record_id": "DOM-H-20A56733",
@@ -41344,8 +41344,8 @@
       "title": "Quality & Verification Intelligence: clockworklabs/SpacetimeDB Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-clockworklabs-spacetimedb-quality-verification-intelligence-clockworklabs-spacet.md",
       "repository": "clockworklabs/SpacetimeDB",
-      "content_hash": "9f147ea67d6dbc94e5ec561768a2cfdc8dd31e80a7ebe68cba814b9a8a836142",
-      "created_at": "2026-12-10T12:20:29.534Z"
+      "content_hash": "1068b538f8a5db715f63d087d2056f2c5adb6f100559613b90ab307fb9c38eb9",
+      "created_at": "2026-12-31T04:03:24.700Z"
     },
     "domain_intelligence-quality-verification-intelligence-clockworklabs-spacetimedb-learnings-core-invar": {
       "record_id": "domain_intelligence-quality-verification-intelligence-clockworklabs-spacetimedb-learnings-core-invar",
@@ -41353,8 +41353,8 @@
       "title": "Quality & Verification Intelligence: clockworklabs-spacetimedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-clockworklabs-spacetimedb-learnings-quality-verification-intelligence-clockworkl.md",
       "repository": "clockworklabs-spacetimedb-learnings",
-      "content_hash": "ba8ba491df7b542c20bbf581c5e1e2a8e7e41d9e4a62b2c48cd8aaf1d5502754",
-      "created_at": "2026-11-21T23:06:18.715Z"
+      "content_hash": "987014c7182cd2a9373885c2785263077490fde82cb70d98f353d3b11494b26f",
+      "created_at": "2026-12-31T04:03:32.024Z"
     },
     "domain_intelligence-quality-verification-intelligence-tailscale-tailscale-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-tailscale-tailscale-core-invariants",
@@ -41770,10 +41770,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-dosco-deeporg-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "repository": "dosco/deeporg",
-      "content_hash": "de0f40a367922bc31c1351f8c0d6a0a97c695ae03623890b9adc79f36e5be75a",
-      "created_at": "2026-12-30T13:08:04.831Z"
+      "content_hash": "85b28c19111fe7f2c534791b66473a3dd75afe53d0841a46e547d4c33331e961",
+      "created_at": "2026-12-31T04:03:20.123Z"
     },
     "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants",

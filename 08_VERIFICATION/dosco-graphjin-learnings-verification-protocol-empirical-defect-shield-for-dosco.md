@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-29T19:55:32.112Z",
+  "timestamp": "2026-12-31T04:03:29.620Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dosco-graphjin-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dosco-graphjin-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-29T19:55:32.112Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-31T04:03:29.620Z`  
 > **Learning ID**: `LEARN-EVO-dosco-graphjin-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dosco-graphjin-learnings.md`  
 > **Source**: github ([https://github.com/dosco/graphjin](https://github.com/dosco/graphjin))  
-> **Source Version**: `256da46a`  
+> **Source Version**: `818114de`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T19:54:43.746Z  
+> **Timestamp**: 2026-12-31T04:03:17.901Z  
 > **Learning ID**: `learn-github-dosco-deeporg`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dosco-graphjin-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dosco/graphjin](https://github.com/dosco/graphjin))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T19:54:43.739Z  
+> **Harvest Timestamp**: 2026-12-31T04:03:17.895Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: DeepORG (formerly GraphJin) — one AI agent for your whole organization: databases, APIs, files, and code over MCP
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 3268 stars
+- **Stars / Engagement**: 3267 stars
 
 ---
 
@@ -1420,7 +1420,8 @@ type graphjinEngine struct {
 	defaultDB string
 
 	// Response cache provider (optional, set via OptionSetResponseCache)
-	responseCache ResponseCacheProvider
+	responseCache        ResponseCacheProvider
+	uncertainCacheWrites sync.Map
 	// Cache key builder
 	cacheKeyBuilder *CacheKeyBuilder
 
@@ -1621,8 +1622,7 @@ func (g *GraphJin) newGraphJin(conf *Config,
 	}
 
 	// Deep-copy mutable slices/maps so that init never mutates the caller's
-	// Config. Without this, NormalizeDatabases, finalizeDatabaseSchema, and
-	// ensureDis
+	// Config. Without this, NormalizeDatabases, fin
 ```
 
 ### Core Architecture Module: `core/args.go`
@@ -1990,10 +1990,86 @@ package core
 
 import (
 	"context"
+	"database/sql"
+	"errors"
+	"sync"
 	"time"
 
 	lru "github.com/hashicorp/golang-lru/v2"
 )
+
+type dataCacheBypassKey struct{}
+
+// WithoutDataCache runs queries against their sources without looking up or
+// filling result caches. Mutations still invalidate affected entries.
+func WithoutDataCache(ctx context.Context) context.Context {
+	return context.WithValue(ctx, dataCacheBypassKey{}, true)
+}
+
+// DataCacheBypassed reports whether the context requests source reads.
+func DataCacheBypassed(ctx context.Context) bool {
+	return ctx.Value(dataCacheBypassKey{}) != nil
+}
+
+type cacheTransactionKey struct{}
+
+var cacheTransactions sync.Map // *sql.Tx -> *cacheTransaction, held until its owner finishes
+
+type cacheTransaction struct {
+	tx     *sql.Tx
+	mu     sync.Mutex
+	writes []func(context.Context)
+}
+
+// RunCacheTransaction runs work with an existing transaction and owns its
+// commit or rollback. Pass ctx from run to GraphJin and the same tx in
+// RequestConfig. Cache invalidation follows commit, including an ambiguous
+// commit error, rather than the execution of a statement inside the transaction.
+func RunCacheTransaction(ctx context.Context, tx *sql.Tx, run func(context.Context) error) error {
+	return runCacheTransaction(ctx, tx, run, false)
+}
+
+// RollbackCacheTransaction runs previews in a transaction that always rolls back.
+func RollbackCacheTransaction(ctx context.Context, tx *sql.Tx, run func(context.Context) error) error {
+	return runCacheTransaction(ctx, tx, run, true)
+}
+
+func runCacheTransaction(ctx context.Context, tx *sql.Tx, run func(context.Context) error, rollback bool) error {
+	if tx == nil {
+		return errors.New("cache transaction requires a SQL transaction")
+	}
+	pending := &cacheTransaction{tx: tx}
+	if _, exists := cacheTransactions.LoadOrStore(tx, pending); exists {
+		return errors.New("cache transaction is already managed")
+	}
+	defer cacheTransactions.Delete(tx)
+	defer tx.Rollback() //nolint:errcheck
+	if err := run(ctx); err != nil {
+		return err
+	}
+	if rollback {
+		return tx.Rollback()
+	}
+	err := tx.Commit()
+	pending.mu.Lock()
+	defer pending.mu.Unlock()
+	for _, invalidate := range pending.writes {
+		invalidate(context.WithoutCancel(ctx))
+	}
+	return err
+}
+
+// CacheFillStarter lets a shared cache observe the start of a source read.
+// Pass the returned context to Set so it can detect intervening writes.
+type CacheFillStarter interface {
+	BeginCacheFill(context.Context) context.Context
+}
+
+// ResponseCacheFencer suspends dependencies written by a caller-managed SQL
+// transaction whose completion GraphJin cannot observe.
+type ResponseCacheFencer interface {
+	FenceCacheRefs(context.Context, []RowRef) error
+}
 
 // ResponseCacheProvider defines the interface for response caching.
 // This is implemented by the service layer (serv package) to provide
@@ -2129,7 +2205,7 @@ func (s *gstate) fragmentCacheEnabled(qc *qcode.QCode) bool {
 }
 
 func (s *gstate) buildFragmentCacheKey(ctx context.Context, kind string, parts map[string]interface{}) string {
-	if !s.fragmentCacheEnabled(nil) {
+	if DataCacheBypassed(ctx) || !s.fragmentCacheEnabled(nil) {
 		return ""
 	}
 	if parts == nil {
@@ -2170,6 +2246,15 @@ func (s *gstate) fragmentCacheGet(
 	return data, true
 }
 
+func (s *gstate) beginFragmentFill(ctx context.Context, key string) context.Context {
+	if key != "" {
+		if cache, ok := s.gj.responseCache.(CacheFillStarter); ok {
+			return cache.BeginCacheFill(ctx)
+		}
+	}
+	return ctx
+}
+
 func (s *gstate) fragmentCacheSet(
 	ctx context.Context,
 	key string,
@@ -2205,11 +2290,18 @@ func (s *gstate) processDBFragmentForCache(dbName string, qc *qcode.QCode, data 
 	if err != nil {
 		return data, nil, err
 	}
-	scoped := s.scopeDBRefs(dbName, refs)
-	if s.isCodeSQLDatabase(dbName) {
-		scoped = appendUniqueCacheRefs(scoped, codeSQLSelectedTableRefs(dbName, qc)...)
+	return cleaned, appendUniqueCacheRefs(s.scopeDBRefs(dbName, refs), s.dbReadRefs(dbName, qc)...), nil
+}
+
+// Include tables used by filters and joins, even if the result has no rows
+// or consists entirely of aggregates. Those tables can change the next result.
+func (s *gstate) dbReadRefs(dbName string, qc *qcode.QCode) []RowRef {
+	plan, _ := describePlan(dbName, "database", qc, nil)
+	refs := make([]RowRef, 0, len(plan.Uses))
+	for _, use := range plan.Uses {
+		refs = append(refs, DBTableRef(dbName, use.Table))
 	}
-	return cleaned, scoped, nil
+	return s.scopeDBRefs(dbName, refs)
 }
 
 func (s *gstate) scopeDBRefs(dbName string, refs []RowRef) []RowRef {
@@ -2237,26 +2329,6 @@ func (s *gstate) isCodeSQLDatabase(dbName string) bool {
 	return ok && dbConf.ManagedType == "codesql"
 }
 
-func codeSQLSelectedTableRefs(dbName string, qc *qcode.QCode) []RowRef {
-	if qc == nil {
-		return nil
-	}
-	refs := make([]RowRef, 0, len(qc.Selects))
-	for i := range qc.Selects {
-		sel := &qc.Selects[i]
-		if sel.Table == "" || sel.SkipRender == qcode.SkipTypeRemote {
-			continue
-		}
-		refs = append(refs, RowRef{
-			Source: CacheSourceCodeSQL,
-			Scope:  dbName,
-			Kind:   CacheKindTable,
-			Table:  sel.Table,
-		})
-	}
-	return refs
-}
-
 func appendUniqueCacheRefs(refs []RowRef, more ...RowRef) []RowRef {
 	if len(more) == 0 {
 		return refs
@@ -2282,6 +2354,56 @@ func appendUniqueCacheRefs(refs []RowRef, more ...RowRef) []RowRef {
 	return out
 }
 
+func (s *gstate) dbWriteRefs(dbName string, qc *qcode.QCode) []RowRef {
+	var refs []RowRef
+	if qc != nil && qc.Type == qcode.QTMutation {
+		for _, target := range qc.Mutates {
+			if target.WritesTable && target.Ti.Name != "" {
+				refs = append(refs, DBTableRef(dbName, target.Ti.Name))
+			}
+		}
+	}
+	return s.scopeDBRefs(dbName, refs)
+}
+
+// A raw database/sql transaction has no completion notification. Stop using
+// cache entries for its write dependencies unless its owner supplies one.
+func (s *gstate) trackCacheWrite(ctx context.Context, dbName string, qc *qcode.QCode) func() {
+	cache := s.gj.responseCache
+	if cache == nil || qc == nil || qc.Type != qcode.QTMutation {
+		return func() {}
+	}
+	refs := s.dbWriteRefs(dbName, qc)
+	if len(refs) == 0 {
+		return func() {}
+	}
+	invalidate := func(c context.Context) { _ = cache.InvalidateRows(c, refs) }
+	tx := s.tx()
+	if tx == nil {
+		return func() { invalidate(context.WithoutCancel(ctx)) }
+	}
+	pending, _ := ctx.Value(cacheTransactionKey{}).(*cacheTransaction)
+	if pending == nil || pending.tx != tx {
+		registered, _ := cacheTransactions.Load(tx)
+		pending, _ = registered.(*cacheTransaction)
+	}
+	if pending != nil {
+		pending.mu.Lock()
+		pending.writes = append(pending.writes, invalidate)
+		pending.mu.Unlock()
+		return func() {}
+	}
+	for _, ref := range refs {
+		s.gj.uncertainCacheWrites.Store(ref.DependencyKey(), struct{}{})
+	}
+	if fencer, ok := cache.(ResponseCacheFencer); ok {
+		_ = fencer.FenceCacheRefs(context.WithoutCancel(ctx), refs)
+	} else {
+		invalidate(context.WithoutCancel(ctx))
+	}
+	return func() {}
+}
+
 func (s *gstate) dbFragmentKey(
 	ctx context.Context,
 	kind string,
@@ -2290,8 +2412,17 @@ func (s *gstate) dbFragmentKey(
 	args []interface{},
 	qc *qcode.QCode,
 ) string {
-	if !s.fragmentCacheEnabled(qc) {
+	if DataCacheBypassed(ctx) || !s.fragmentCacheEnabled(qc) {
 		return ""
+	}
+	uncertain := false
+	s.gj.uncertainCacheWrites.Range(func(_, _ any) bool { uncertain = true; return false })
+	if uncertain {
+		for _, ref := range s.dbReadRefs(dbName, qc) {
+			if _, fenced := s.gj.uncertainCacheWrites.Load(ref.DependencyKey()); fenced {
+				return ""
+			}
+		}
 	}
 	var schemaHash string
 	if s.gj != nil {
@@ -2415,31 +2546,7 @@ func selectSignature(sel *qcode.Select) string {
 			b.WriteByte(':')
 		}
 		b.WriteString(f.FieldName)
-		b.WriteByte(',')
-	}
-	return b.String()
-}
-
-func scanJSONRow(ctx context.Context, dbType string, conn *sql.Conn, tx *sql.Tx, query string, args []interface{}) ([]byte, error) {
-	var data []byte
-	var row *sql.Row
-	if tx != nil {
-		row = tx.QueryRowContext(ctx, query, args...)
-		return data, row.Scan(&data)
-	}
-	err := retryOperationForDB(ctx, dbType, func() error {
-		row = conn.QueryRowContext(ctx, query, args...)
-		return row.Scan(&data)
-	})
-	return data, err
-}
-
-func encryptResultFragment(data []byte, printFormat []byte, key [32]byte) ([]byte, [sha256.Size]byte, error) {
-	dhash := sha256.Sum256(data)
-	encrypted, err := encryptValues(data, printFormat, decPrefix, dhash[:], key)
-	return encrypted, dhash, err
-}
-
+		b.WriteByte(','
 ```
 
 ### Core Architecture Module: `core/cache_key.go`
@@ -2630,1985 +2737,723 @@ func ShouldCacheQuery(opName string) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `78306efd` (2026-12-29)
-**Commit Message**: Integrate specialist bot capabilities and scoped memory with lead investigation and outcome checks
+### Incident Patch 1: `5f4989ad` (2026-12-30)
+**Commit Message**: Fix data cache invalidation and cache stored settings
 
-**File**: `AGENTIC.md` (modified, +6/-1)
+**File**: `CONFIG.md` (modified, +3/-3)
 ```diff
-@@ -340,10 +340,15 @@ from the graph as the caller:
- - The run records the memories and skills it used (`gj_thread_run.used_skills`,
-   `used_memories`, and the response's `skills` and `memories`).
+@@ -1600,7 +1600,7 @@ operational checklist.
  
-+Every membership has a fixed primary bot. Select a specialist for a thread or
-+mention one for a turn. A specialist starts with private notes per membership,
-+bot and label. Its user can turn memory off or share selected or all personal
-+memories for reading in chat. New notes stay with that specialist.
-+
- The console manages library skills, memories and agent profiles through
- `gj_artifacts`. Conversations use `gj_thread`, `gj_thread_message` and
- `gj_thread_run`. [Bot capabilities](docs/LEAD-EXTENSIONS.md) let setup admins,
--account admins and individual members choose which bots receive skills,
-+account admins and individual members distribute specialists and choose which bots receive skills,
- instructions, reference material, built-in tools and MCP connectors. Members can recommend a definition for account approval.
- Account admins can limit access by label. Each user connects by default.
- A definition can instead require an account or setup admin to supply a
+ ## Caching Configuration
+ 
+-Response caching with automatic invalidation on mutations and stale-while-revalidate (SWR) for cheap stale serving.
++GraphJin caches eligible named query results by source. Each cached result is scoped to its operation, arguments, role, and caller identity. Dynamic queries generated by the worker run directly against their sources.
+ 
+ | Option | Type | Default | Description |
+ |--------|------|---------|-------------|
+@@ -1634,9 +1634,9 @@ Set `fresh_ttl: 0` (or equal to `ttl`) to disable SWR — entries are then serve
+ 
+ ### Invalidation
+ 
+-Mutations that touch a row drop every cached query that depended on that row. Tracking is row-level for small results (≤500 rows) and falls back to table-level for larger results, so analytic queries don't pay row-tracking overhead.
++GraphJin mutations invalidate cached results that depend on the tables written. Dependencies include tables used by joins and filters, even when the result is empty or contains only aggregates. Each committed branch of a multi-source mutation invalidates its own dependencies.
+ 
+-The cache key is derived from operation name, query text, variables, role, and (for ABAC) user ID. Anonymous queries (no operation name, no APQ key) bypass the cache entirely.
++An installation that stores its settings in the database uses the same cache backend for encrypted, reconstructed configuration snapshots. The server reads the current configuration record before looking up the snapshot. Its version and record digest keep CLI changes visible even if the CLI has no cache connection. Version polling continues to read from the database. See [installation store operations](docs/STORE.md#config-revisions-and-polling).
+ 
+ ### Example
+ 
 ```
 
-**File**: `docs/LEAD-EXTENSIONS.md` (modified, +38/-9)
+**File**: `agent/agent.go` (modified, +1/-1)
 ```diff
-@@ -4,21 +4,43 @@ Use **Setup → Capabilities** to manage installation definitions. Use **Bots 
- 
- **Library** shows who manages each item, who can use it, which bots receive it and which connection it uses. Open an item to inspect its instructions or its provider and tool settings. **Catalog** lets you search templates by name, purpose or type. **Review template** opens an editable copy in **Add**. Saving a connector leaves it disconnected until its designated owner connects and chooses tools. Browsing never contacts a provider. Use **Add** to start from scratch. **Review** shows pending recommendations to account admins.
- 
--Open **Bots → Effective access** to see what you can use in a new web chat. Choose the default lead or a custom bot, or open **Effective access** from a bot’s details. Switching the preview leaves your default bot unchanged. Each row shows who manages the item and which bots receive it. For connectors you can see who connects, how many tools are selected and how many require approval. The preview checks saved settings without contacting the provider, so it cannot confirm that a sign-in still works. If the bot references a removed or restricted item, its name stays hidden.
-+Open **Bots → Effective access** to see what you can use in a new web chat. Choose the primary bot or a custom bot, or open **Effective access** from a bot’s details. Switching the preview does not start or change a chat. Each row shows who manages the item and which bots receive it. For connectors you can see who connects, how many tools are selected and how many require approval. The preview checks saved settings without contacting the provider, so it cannot confirm that a sign-in still works. If the bot references a removed or restricted item, its name stays hidden.
- 
- For example, an account admin can add a support handbook skill for all custom bots, then add a ticket search connector for selected bots. In the bot editor, select the connector for the support bot. Each support agent connects their own ticket account and chooses the read tools to allow. The handbook is available to other custom bots. Ticket search stays with the selected bots.
- 
- ## What you can add
- 
--| Type | What a matching bot receives |
-+| Type | What it provides |
- | --- | --- |
-+| Bot | A specialist you can select for a conversation. Bots cannot call other bots. |
- | Skill | Instructions it can load for a particular task. Templates include shift handoff, metric investigation and customer briefing. |
- | Instructions | Guidance on every matching turn, alongside the bot’s own instructions. |
- | Knowledge | A saved copy of reference text. Paste text or import a text or Markdown file up to 8 KB. Changes to the original file do not sync. |
- | Built-in tool | A rule limiting where **Save memories** or **Schedule follow-ups** is available. Existing server settings and permissions still apply. Removing a rule restores inherited access. |
- | MCP connector | Selected tools from a remote server. The catalog includes OAuth templates for [Linear](https://linear.app/docs/mcp) and [Notion](https://developers.notion.com/docs/get-started-with-mcp). |
- 
--Only include text that everyone in the chosen audience may see. Instructions and knowledge go to the model and may appear in answers. Treat a built-in tool rule as a restriction. For example, limiting **Save memories** to custom bots removes it from the default lead for that scope.
-+Only include text that everyone in the chosen audience may see. Instructions and knowledge go to the model and may appear in answers. Treat a built-in tool rule as a restriction. For example, limiting **Save memories** to custom bots removes it from the primary bot for that scope.
-+
-+## The primary bot and specialists
-+
-+The primary bot is fixed for each membership. New chats start there unless you explicitly choose a specialist. The primary bot has no capability record, and the old `/profiles/default` preference endpoint has been removed. A chat with no profile still receives the capabilities targeted to the primary bot or all bots.
-+
-+Use **Add → Bot** for a specialist with instructions and up to eight selected capabilities. Use **New bot** for the full editor, including test questions, drafts, library skills and multi-account publishing. Both appear in **Capabilities → Library**. Open a submitted bot revision from **Review** to test it before publishing. Credentials and personal notes stay with their owners.
-+
-+A bot’s target controls whether it appears in each eligible member’s picker. **Required** keeps it in the list. **Added by default** allows the member to remove it. **Available to add** requires the member to choose **Add to my bots**. Removing a bot from your list keeps your private notes. Account admins can suspend a shared bot for their account. The audience, suspension and assignment are checked again when a bot is used.
-+
-+## Memory for one person and one bot
-+
-+Open **Bots → Details** to change memory access. The cho
-```
-
-**File**: `serv/agent.openapi.json` (modified, +82/-83)
-```diff
-@@ -274,6 +274,18 @@
-         },
-         "type": "object"
-       },
-+      "AgentBotConfig": {
-+        "additionalProperties": false,
-+        "properties": {
-+          "extension_ids": {
-+            "items": {
-+              "type": "string"
-+            },
-+            "type": "array"
-+          }
-+        },
-+        "type": "object"
-+      },
-       "AgentBotPublication": {
-         "additionalProperties": false,
-         "properties": {
-@@ -486,6 +498,9 @@
-             },
-             "type": "array"
-           },
-+          "distribution": {
-+            "type": "string"
-+          },
-           "limited": {
-             "type": "boolean"
-           },
-@@ -514,6 +529,9 @@
-           "auth": {
-             "type": "string"
-           },
-+          "bot": {
-+            "$ref": "#/components/schemas/AgentBotConfig"
-+          },
-           "client_id": {
-             "type": "string"
-           },
-@@ -1603,6 +1621,8 @@
-           "action": {
-             "enum": [
-               "create",
-+              "assign",
-+              "unassign",
-               "retarget",
-               "recommend",
-               "withdraw",
-@@ -1634,6 +1654,9 @@
-           "auth": {
-             "type": "string"
-           },
-+          "bot": {
-+            "$ref": "#/components/schemas/AgentBotConfig"
-+          },
-           "client_id": {
-             "type": "string"
-           },
-@@ -1774,6 +1797,9 @@
-       "AgentExtensionView": {
-         "additionalProperties": false,
-         "properties": {
-+          "assigned": {
-+            "type": "boolean"
-+          },
-           "audience": {
-             "enum": [
-               "all",
-@@ -1802,6 +1828,9 @@
-             },
-             "type": "array"
-           },
-+          "bot": {
-+            "$ref": "#/components/schemas/AgentBotConfig"
-+          },
-           "can_govern": {
-             "type": "boolean"
-           },
-@@ -1852,6 +1881,9 @@
-           "name": {
-             "type": "string"
-           },
-+          "profile_backed": {
-+            "type": "boolean"
-+          },
-           "restricted": {
-             "type": "boolean"
-           },
-@@ -5944,87 +5976,6 @@
-       },
-       "x-graphjin-feature": "metrics"
-     },
--    "/api/v1/agent/profiles/default": {
--      "get": {
--        "operationId": "getDefaultBot",
--        "responses": {
--          "200": {
--            "content": {
--              "application/json": {
--                "schema": {
--                  "properties": {
--                    "profile": {
--                      "description": "The bot ID or an empty string for no bot.",
--                      "type": "string"
--                    }
--                  },
--                  "required": [
--                    "profile"
--                  ],
--                  "type": "object"
--                }
--              }
--            },
--            "description": "Default for new chats."
--          }
--        },
--        "summary": "Read your default bot for this account",
--        "tags": [
--          "agent"
--        ]
--      },
--      "put": {
--        "operationId": "setDefaultBot",
--        "requestBody": {
--          "content": {
--            "application/json": {
--              "schema": {
--                "properties": {
--                  "profile": {
--                    "description": "The bot ID or an empty string for no bot.",
--                    "type": "string"
--                  }
--                },
--                "required": [
--                  "profile"
--                ],
--                "type": "object"
--              }
--            }
--          },
--          "required": true
--        },
--        "responses": {
--          "204": {
--            "description": "Preference saved."
--          },
--          "404": {
--            "content": {
--              "application/json": {
--                "schema": {
--                  "properties": {
--                    "error": {
--                      "description": "What went wrong.",
--                      "type": "string"
--                    }
--                  },
--                  "required": [
--                    "error"
--                  ],
--                  "type": "object"
--                }
--              }
--            },
--            "description": "The bot is unavailable."
--          }
--        },
--        "summary": "Set or clear the bot for new chats",
--        "tags": [
--          "agent"
--        ]
--      },
--      "x-graphjin-feature": "profiles"
--    },
-     "/api/v1/agent/profiles/extensions": {
-       "get": {
-         "operationId": "getLeadExtensions",
-@@ -6397,7 +6348,7 @@
-             "description": "Could not load access settings."
-           }
-         },
--        "summary": "Preview your skills and connections in a web chat. Use default for the lead without a bot.",
-+        "summary": "Preview your skills and connections in a web chat. Use default for the primary bot.",
-         "tags": [
-           "agent"
-         ]
-@@ -6416,6 +6367,14
-```
-
-**File**: `serv/agent_openapi_test.go` (modified, +6/-17)
-```diff
-@@ -48,6 +48,7 @@ type agentRequestDoc struct {
- 
- // Each schema name a reflected Go type gets in components.schemas.
- var agentOpenAPITypeNames = map[reflect.Type]string{
-+	reflect.TypeOf(botConfig{}):             "AgentBotConfig",
- 	reflect.TypeOf(extensionDefinition{}):   "AgentCapabilityTemplate",
- 	reflect.TypeOf(capabilityKind{}):        "AgentCapabilityKind",
- 	reflect.TypeOf(capabilityRule{}):        "AgentCapabilityRule",
-@@ -257,7 +258,6 @@ func agentOpenAPIPaths() map[string]any {
+@@ -2558,7 +2558,7 @@ func (r *coreRuntime) ExecuteGraphQL(ctx context.Context, args map[string]any) (
+ 	if tx, ok := ctx.Value(transactionKey{}).(*sql.Tx); ok && tx != nil {
+ 		rc.Tx = tx
  	}
- 	text := func(description string) map[string]any { return prop("string", description) }
- 	botID := []any{pathParam("profile_id", "The agent_profile artifact ID.")}
--	preference := objectOf(map[string]any{"profile": text("The bot ID or an empty string for no bot.")}, "profile")
- 	revision := prop("integer", "Exact revision being reviewed.")
- 	shareThread := map[string]any{"name": "thread", "in": "query", "required": true, "schema": prop("string", "The thread ID.")}
- 	shareMode := map[string]any{"enum": []string{"prefix", "summary", "full"}}
-@@ -423,18 +423,6 @@ func agentOpenAPIPaths() map[string]any {
- 				},
- 			},
- 		},
--		routeAgentProfiles + "/default": map[string]any{
--			"x-graphjin-feature": "profiles",
--			"get": map[string]any{
--				"operationId": "getDefaultBot", "tags": agentTag, "summary": "Read your default bot for this account",
--				"responses": map[string]any{"200": jsonResponse("Default for new chats.", preference)},
--			},
--			"put": map[string]any{
--				"operationId": "setDefaultBot", "tags": agentTag, "summary": "Set or clear the bot for new chats",
--				"requestBody": body(preference),
--				"responses":   map[string]any{"204": map[string]any{"description": "Preference saved."}, "404": jsonResponse("The bot is unavailable.", errorBody())},
--			},
--		},
- 		routeAgentProfiles + "/publication": map[string]any{
- 			"x-graphjin-feature": "profiles",
- 			"get": map[string]any{
-@@ -457,7 +445,7 @@ func agentOpenAPIPaths() map[string]any {
- 		routeAgentProfiles + "/{profile_id}/access": map[string]any{
- 			"x-graphjin-feature": "profiles",
- 			"get": map[string]any{
--				"operationId": "getBotAccess", "tags": agentTag, "summary": "Preview your skills and connections in a web chat. Use default for the lead without a bot.", "parameters": botID,
-+				"operationId": "getBotAccess", "tags": agentTag, "summary": "Preview your skills and connections in a web chat. Use default for the primary bot.", "parameters": botID,
- 				"responses": map[string]any{
- 					"200": jsonResponse("Effective access for the current member.", ref("AgentEffectiveAccess")),
- 					"403": jsonResponse("Access unavailable.", errorBody()),
-@@ -470,15 +458,16 @@ func agentOpenAPIPaths() map[string]any {
- 		routeAgentProfiles + "/{profile_id}/memory": map[string]any{
- 			"x-graphjin-feature": "profiles",
- 			"get": map[string]any{
--				"operationId": "listBotMemories", "tags": agentTag, "summary": "List your private notes for a bot", "parameters": botID,
-+				"operationId": "listBotMemories", "tags": agentTag, "summary": "List your private notes for a bot", "parameters": append(botID, map[string]any{"name": "choices", "in": "query", "schema": text("Set to 1 to include personal notes available for selection.")}),
- 				"responses": map[string]any{"200": jsonResponse("Your notes.", objectOf(map[string]any{
- 					"enabled": prop("boolean", "Whether memory is enabled."), "can_suggest": prop("boolean", "Whether a note can be proposed as bot knowledge."),
-+					"mode": text("off, private, selected or personal."), "selected": map[string]any{"type": []string{"array", "null"}, "items": text("Revision-bound selection key.")}, "choices": map[string]any{"type": []string{"array", "null"}, "items": prop("object", "Personal note with selection key.")},
- 					"memories": arrayOf(objectOf(map[string]any{"id": text("Note ID."), "content": text("Note."), "updated_at": text("RFC 3339.")})),
- 				}, "enabled"))},
- 			},
- 			"post": map[string]any{
--				"operationId": "updateBotMemory", "tags": agentTag, "summary": "Remember or forget a private note", "parameters": botID,
--				"requestBody": body(objectOf(map[string]any{"content": text("New note."), "forget": text("ID of a note to remove.")})),
-+				"operationId": "updateBotMemory", "tags": agentTag, "summary": "Save or forget a note, or set personal memory access for this bot", "parameters": botID,
-+				"requestBody": body(objectOf(map[string]any{"mode": map[string]any{"type": "string", "enum": []string{"private", "off", "selected", "personal"}}, "selected": arrayOf(text("Personal note selection key.")), "content": text("New note."), "forget": text("ID of a note to remove.")})),
- 				"responses":   map[string]any{"204": map[string]any{"description": "Memory updated."}},
- 			},
- 		},
+-	res, err := r.gj.GraphQL(ctx, query, varsJSON, &rc)
++	res, err := r.gj.GraphQL(core.WithoutDataCache(ctx), query, varsJSON, &rc)
+ 	if err != nil && core.JournaledExecutionStarted(ctx) {
+ 		// A driver or remote handler can report an error after committing.
+ 		// Let the journal resolve it before Ax can act on the tool result.
 ```
 
-**File**: `serv/agent_profiles.go` (modified, +3/-7)
+**File**: `agent/protocol.go` (modified, +1/-0)
 ```diff
-@@ -155,7 +155,7 @@ func (h artifactControlPlane) upsertAgentProfile(ctx context.Context, root core.
- 			tier = annotationTierObserved
- 		}
- 	} else if source := stringInput(root.Input, "target_ref", ""); source != "" {
--		live, err := s.visibleProfileRow(ctx, source)
-+		live, err := s.visibleProfileArtifact(ctx, source)
- 		if err != nil || live == nil || s.workspaceDirectory == nil || !s.workspaceRowAllowed(ctx, live) ||
- 			stringMapValue(live, "tier") != annotationTierApproved || profileRunsAs(live) != "" {
- 			return nil, errProfileNotFound
-@@ -237,8 +237,8 @@ func (s *graphjinService) enforceProfileLimit(ctx context.Context, ownerID strin
- 	return nil
+@@ -728,6 +728,7 @@ func (r *protocolRuntime) ValidateWhereClause(ctx context.Context, args map[stri
  }
  
--// visibleProfileRow returns one profile the caller may use, or nil.
--func (s *graphjinService) visibleProfileRow(ctx context.Context, id string) (map[string]any, error) {
-+// visibleProfileArtifact checks ownership and publication before capability policy.
-+func (s *graphjinService) visibleProfileArtifact(ctx context.Context, id string) (map[string]any, error) {
- 	id = strings.TrimSpace(id)
- 	ownerID, ok := artifactUserID(ctx)
- 	if id == "" || !ok || !s.nativeSystemRootAccess(ctx, artifactsRootTable, systemActionRead) || !core.SourceAccessStillCurrent(ctx) {
-@@ -399,10 +399,6 @@ func (s1 *HttpService) apiV1AgentProfiles() http.Handler {
- 			s.serveExtensions(ctx, w, r, connectorHTTP)
- 			return
- 		}
--		if strings.TrimSuffix(r.URL.Path, "/") == routeAgentProfiles+"/default" {
--			s.serveProfileDefault(ctx, w, r)
--			return
--		}
- 		id, action, _ := strings.Cut(strings.Trim(strings.TrimPrefix(r.URL.Path, routeAgentProfiles), "/"), "/")
- 		if id != "" && action == "access" && r.Method == http.MethodGet {
- 			s.serveEffectiveAccess(ctx, w, r, id)
+ func (r *protocolRuntime) ExecuteGraphQL(ctx context.Context, args map[string]any) (any, error) {
++	ctx = core.WithoutDataCache(ctx)
+ 	r.addNamespace(args)
+ 	query := stringArg(args, "query")
+ 	// An empty call used to wander into the discovery guard, collect a
 ```
 
-**File**: `serv/artifacts.go` (modified, +25/-1)
+**File**: `core/api.go` (modified, +2/-1)
 ```diff
-@@ -7,6 +7,7 @@ import (
- 	"encoding/hex"
- 	"encoding/json"
- 	"fmt"
-+	"slices"
- 	"strings"
+@@ -109,7 +109,8 @@ type graphjinEngine struct {
+ 	defaultDB string
  
+ 	// Response cache provider (optional, set via OptionSetResponseCache)
+-	responseCache ResponseCacheProvider
++	responseCache        ResponseCacheProvider
++	uncertainCacheWrites sync.Map
+ 	// Cache key builder
+ 	cacheKeyBuilder *CacheKeyBuilder
+ 
+```
+
+**File**: `core/cache.go` (modified, +76/-0)
+```diff
+@@ -2,11 +2,87 @@ package core
+ 
+ import (
+ 	"context"
++	"database/sql"
++	"errors"
++	"sync"
  	"time"
-@@ -114,6 +115,17 @@ func (h artifactControlPlane) queryRows(ctx context.Context, root core.ManagedQu
+ 
+ 	lru "github.com/hashicorp/golang-lru/v2"
+ )
+ 
++type dataCacheBypassKey struct{}
++
++// WithoutDataCache runs queries against their sources without looking up or
++// filling result caches. Mutations still invalidate affected entries.
++func WithoutDataCache(ctx context.Context) context.Context {
++	return context.WithValue(ctx, dataCacheBypassKey{}, true)
++}
++
++// DataCacheBypassed reports whether the context requests source reads.
++func DataCacheBypassed(ctx context.Context) bool {
++	return ctx.Value(dataCacheBypassKey{}) != nil
++}
++
++type cacheTransactionKey struct{}
++
++var cacheTransactions sync.Map // *sql.Tx -> *cacheTransaction, held until its owner finishes
++
++type cacheTransaction struct {
++	tx     *sql.Tx
++	mu     sync.Mutex
++	writes []func(context.Context)
++}
++
++// RunCacheTransaction runs work with an existing transaction and owns its
++// commit or rollback. Pass ctx from run to GraphJin and the same tx in
++// RequestConfig. Cache invalidation follows commit, including an ambiguous
++// commit error, rather than the execution of a statement inside the transaction.
++func RunCacheTransaction(ctx context.Context, tx *sql.Tx, run func(context.Context) error) error {
++	return runCacheTransaction(ctx, tx, run, false)
++}
++
++// RollbackCacheTransaction runs previews in a transaction that always rolls back.
++func RollbackCacheTransaction(ctx context.Context, tx *sql.Tx, run func(context.Context) error) error {
++	return runCacheTransaction(ctx, tx, run, true)
++}
++
++func runCacheTransaction(ctx context.Context, tx *sql.Tx, run func(context.Context) error, rollback bool) error {
++	if tx == nil {
++		return errors.New("cache transaction requires a SQL transaction")
++	}
++	pending := &cacheTransaction{tx: tx}
++	if _, exists := cacheTransactions.LoadOrStore(tx, pending); exists {
++		return errors.New("cache transaction is already managed")
++	}
++	defer cacheTransactions.Delete(tx)
++	defer tx.Rollback() //nolint:errcheck
++	if err := run(ctx); err != nil {
++		return err
++	}
++	if rollback {
++		return tx.Rollback()
++	}
++	err := tx.Commit()
++	pending.mu.Lock()
++	defer pending.mu.Unlock()
++	for _, invalidate := range pending.writes {
++		invalidate(context.WithoutCancel(ctx))
++	}
++	return err
++}
++
++// CacheFillStarter lets a shared cache observe the start of a source read.
++// Pass the returned context to Set so it can detect intervening writes.
++type CacheFillStarter interface {
++	BeginCacheFill(context.Context) context.Context
++}
++
++// ResponseCacheFencer suspends dependencies written by a caller-managed SQL
++// transaction whose completion GraphJin cannot observe.
++type ResponseCacheFencer interface {
++	FenceCacheRefs(context.Context, []RowRef) error
++}
++
+ // ResponseCacheProvider defines the interface for response caching.
+ // This is implemented by the service layer (serv package) to provide
+ // Redis-based caching with row-level invalidation.
+```
+
+**File**: `core/cache_fragment.go` (modified, +82/-27)
+```diff
+@@ -36,7 +36,7 @@ func (s *gstate) fragmentCacheEnabled(qc *qcode.QCode) bool {
+ }
+ 
+ func (s *gstate) buildFragmentCacheKey(ctx context.Context, kind string, parts map[string]interface{}) string {
+-	if !s.fragmentCacheEnabled(nil) {
++	if DataCacheBypassed(ctx) || !s.fragmentCacheEnabled(nil) {
+ 		return ""
+ 	}
+ 	if parts == nil {
+@@ -77,6 +77,15 @@ func (s *gstate) fragmentCacheGet(
+ 	return data, true
+ }
+ 
++func (s *gstate) beginFragmentFill(ctx context.Context, key string) context.Context {
++	if key != "" {
++		if cache, ok := s.gj.responseCache.(CacheFillStarter); ok {
++			return cache.BeginCacheFill(ctx)
++		}
++	}
++	return ctx
++}
++
+ func (s *gstate) fragmentCacheSet(
+ 	ctx context.Context,
+ 	key string,
+@@ -112,11 +121,18 @@ func (s *gstate) processDBFragmentForCache(dbName string, qc *qcode.QCode, data
+ 	if err != nil {
+ 		return data, nil, err
+ 	}
+-	scoped := s.scopeDBRefs(dbName, refs)
+-	if s.isCodeSQLDatabase(dbName) {
+-		scoped = appendUniqueCacheRefs(scoped, codeSQLSelectedTableRefs(dbName, qc)...)
+-	}
+-	return cleaned, scoped, nil
++	return cleaned, appendUniqueCacheRefs(s.scopeDBRefs(dbName, refs), s.dbReadRefs(dbName, qc)...), nil
++}
++
++// Include tables used by filters and joins, even if the result has no rows
++// or consists entirely of aggregates. Those tables can change the next result.
++func (s *gstate) dbReadRefs(dbName string, qc *qcode.QCode) []RowRef {
++	plan, _ := describePlan(dbName, "database", qc, nil)
++	refs := make([]RowRef, 0, len(plan.Uses))
++	for _, use := range plan.Uses {
++		refs = append(refs, DBTableRef(dbName, use.Table))
++	}
++	return s.scopeDBRefs(dbName, refs)
+ }
+ 
+ func (s *gstate) scopeDBRefs(dbName string, refs []RowRef) []RowRef {
+@@ -144,26 +160,6 @@ func (s *gstate) isCodeSQLDatabase(dbName string) bool {
+ 	return ok && dbConf.ManagedType == "codesql"
+ }
+ 
+-func codeSQLSelectedTableRefs(dbName string, qc *qcode.QCode) []RowRef {
+-	if qc == nil {
+-		return nil
+-	}
+-	refs := make([]RowRef, 0, len(qc.Selects))
+-	for i := range qc.Selects {
+-		sel := &qc.Selects[i]
+-		if sel.Table == "" || sel.SkipRender == qcode.SkipTypeRemote {
+-			continue
+-		}
+-		refs = append(refs, RowRef{
+-			Source: CacheSourceCodeSQL,
+-			Scope:  dbName,
+-			Kind:   CacheKindTable,
+-			Table:  sel.Table,
+-		})
+-	}
+-	return refs
+-}
+-
+ func appendUniqueCacheRefs(refs []RowRef, more ...RowRef) []RowRef {
+ 	if len(more) == 0 {
+ 		return refs
+@@ -189,6 +185,56 @@ func appendUniqueCacheRefs(refs []RowRef, more ...RowRef) []RowRef {
+ 	return out
+ }
+ 
++func (s *gstate) dbWriteRefs(dbName string, qc *qcode.QCode) []RowRef {
++	var refs []RowRef
++	if qc != nil && qc.Type == qcode.QTMutation {
++		for _, target := range qc.Mutates {
++			if target.WritesTable && target.Ti.Name != "" {
++				refs = append(refs, DBTableRef(dbName, target.Ti.Name))
++			}
++		}
++	}
++	return s.scopeDBRefs(dbName, refs)
++}
++
++// A raw database/sql transaction has no completion notification. Stop using
++// cache entries for its write dependencies unless its owner supplies one.
++func (s *gstate) trackCacheWrite(ctx context.Context, dbName string, qc *qcode.QCode) func() {
++	cache := s.gj.responseCache
++	if cache == nil || qc == nil || qc.Type != qcode.QTMutation {
++		return func() {}
++	}
++	refs := s.dbWriteRefs(dbName, qc)
++	if len(refs) == 0 {
++		return func() {}
++	}
++	invalidate := func(c context.Context) { _ = cache.InvalidateRows(c, refs) }
++	tx := s.tx()
++	if tx == nil {
++		return func() { invalidate(context.WithoutCancel(ctx)) }
++	}
++	pending, _ := ctx.Value(cacheTransactionKey{}).(*cacheTransaction)
++	if pending == nil || pending.tx != tx {
++		registered, _ := cacheTransactions.Load(tx)
++		pending, _ = registered.(*cacheTransaction)
++	}
++	if pending != nil {
++		pending.mu.Lock()
++		pending.writes = append(pending.writes, invalidate)
++		pending.mu.Unlock()
++		return func() {}
++	}
++	for _, ref := range refs {
++		s.gj.uncertainCacheWrites.Store(ref.DependencyKey(), struct{}{})
++	}
++	if fencer, ok := cache.(ResponseCacheFencer); ok {
++		_ = fencer.FenceCacheRefs(context.WithoutCancel(ctx), refs)
++	} else {
++		invalidate(context.WithoutCancel(ctx))
++	}
++	return func() {}
++}
++
+ func (s *gstate) dbFragmentKey(
+ 	ctx context.Context,
+ 	kind string,
+@@ -197,9 +243,18 @@ func (s *gstate) dbFragmentKey(
+ 	args []interface{},
+ 	qc *qcode.QCode,
+ ) string {
+-	if !s.fragmentCacheEnabled(qc) {
++	if DataCacheBypassed(ctx) || !s.fragmentCacheEnabled(qc) {
+ 		return ""
+ 	}
++	uncertain := false
++	s.gj.uncertainCacheWrites.Range(func(_, _ any) bool { uncertain = true; return false })
++	if uncertain {
++		for _, ref := range s.dbReadRefs(dbName, qc) {
++			if _, fenced := s.gj.uncertainCacheWrites.Load(ref.DependencyKey()); fenced {
++				return ""
++			}
++		}
++	}
+ 	var schemaHash string
+ 	if s.gj != nil {
+ 		if dbCtx, ok := s.gj.GetDatabase(dbName); ok && dbCtx.dbinfo != nil {
+```
+
+**File**: `core/database_join.go` (modified, +16/-9)
+```diff
+@@ -239,14 +239,15 @@ func (s *gstate) executeDatabaseJoinQuery(
+ 		return cached, nil
+ 	}
+ 
++	fillCtx := s.beginFragmentFill(ctx, cacheKey)
+ 	start := time.Now()
+ 	data, err = produce(ctx, conn)
+ 	audit.database(s.cs.st.qc, qc, sel, dbCtx, false, err)
  	if err != nil {
  		return nil, err
  	}
-+	if kind := stringWhere(root.Where, "kind"); (kind == "" || kind == artifactKindAgentProfile) && h.service.profilesEnabled() {
-+		rows, err = h.service.projectBotCapabilities(ctx, rows)
-+		if err != nil {
-+			return nil, err
-+		}
-+	}
-+	// Agent tools must not bypass the bot-specific recall path by listing
-+	// primary memories directly (including during a read-only bot test).
-+	if _, scoped := ctx.Value(botMemoryKey{}).(string); scoped {
-+		rows = slices.DeleteFunc(rows, func(row map[string]any) bool { return stringMapValue(row, "kind") == artifactKindMemory })
-+	}
- 	return applyManagedQuery(rows, root), nil
- }
+ 	if cachedData, refs, perr := s.processDBFragmentForCache(dbCtx.name, qc, data); perr == nil {
+-		s.fragmentCacheSet(ctx, cacheKey, cachedData, refs, start, CacheEntryOptions{})
++		s.fragmentCacheSet(fillCtx, cacheKey, cachedData, refs, start, CacheEntryOptions{})
+ 	}
  
-@@ -155,6 +167,9 @@ func ownsArtifactRow(row map[string]any, userID, accountID string) bool {
- }
+ 	return data, nil
+@@ -835,13 +836,6 @@ func (s *gstate) runDatabaseRoots(ctx context.Context, plan *databaseRoots) (jso
+ 		return encrypted, nil
+ 	}
  
- func (h artifactControlPlane) dbArtifactRows(ctx context.Context) ([]map[string]any, error) {
-+	return h.scopedArtifactRows(ctx, "")
-+}
-+func (h artifactControlPlane) scopedArtifactRows(ctx context.Context, kind string) ([]map[string]any, error) {
- 	s := h.service
- 	if _, _, _, ok := s.artifactDB(); !ok {
- 		return nil, nil
-@@ -167,6 +182,9 @@ func (h artifactControlPlane) dbArtifactRows(ctx context.Context) ([]map[string]
- 	admin := s.identityRoleIsAdmin(ctx)
- 	ctx = s.restoreLabelResolver(ctx)
- 	query := s.storeQuery("artifacts", artifactStoreFields).Where(artifactLabelRows(ctx))
-+	if kind != "" {
-+		query = query.Where(gql.Eq("kind", kind))
-+	}
- 	owner := gql.Eq("owner_id", userID)
- 	shared := gql.Eq("visibility", "account")
- 	if s.workspaceDirectory != nil {
-@@ -193,7 +211,7 @@ func (h artifactControlPlane) dbArtifactRows(ctx context.Context) ([]map[string]
- 		}
- 		accountID := stringMapValue(row, "account_id")
- 		callerAccount := workAccountID(ctx)
--		visible := admin || ownsArtifactRow(row, userID, callerAccount) || (visibility == "account" && (accountID == "" || accountID == callerAccount))
-+		visible := (admin && stringMapValue(row, "kind") != artifactKindAgentProfile) || ownsArtifactRow(row, userID, callerAccount) || (visibility == "account" && (accountID == "" || accountID == callerAccount))
- 		if s.workspaceDirectory != nil {
- 			visible = accountID == callerAccount && (admin || visibility == "account" || matchesThreadOwner(row, userID, callerAccount))
- 			if isPublishableArtifact(stringMapValue(row, "kind")) {
-@@ -266,6 +284,9 @@ func (h artifactControlPlane) upsertArtifact(ctx context.Context, root core.Mana
- 		return h.upsertAnnotation(ctx, root, requestedExisting)
- 	}
- 	if requestedKind == artifactKindMemory || normalizeArtifactKind(stringMapValue(requestedExisting, "kind")) == artifactKindMemory {
-+		if _, scoped := ctx.Value(botMemoryKey{}).(string); scoped {
-+			return nil, errMemoryNotFound
-+		}
- 		return h.upsertMemory(ctx, root, requestedExisting)
- 	}
- 	if requestedKind == artifactKindAgentProfile || normalizeArtifactKind(stringMapValue(requestedExisting, "kind")) == artifactKindAgentProfile {
-@@ -402,6 +423,9 @@ func (h artifactControlPlane) deleteArtifact(ctx context.Context, root core.Mana
- 		return map[string]any{"id": id, "deleted": true}, nil
- 	}
- 	existingKind := stringMapValue(existing, "kind")
-+	if _, scoped := ctx.Value(botMemoryKey{}).(string); scoped && existingKind == artifactKindMemory {
-+		return nil, errMemoryNotFound
-+	}
- 	if existingKind == artifactKindAgentProfile || s.workspaceDirectory != nil && existingKind == artifactKindSkill {
- 		if s.workspaceDirectory != nil && !matchesThreadOwner(existing, ownerID, accountID) {
- 			return map[string]any{"id": id, "deleted": true}, nil
-```
-
-**File**: `serv/bot_actions.go` (modified, +26/-7)
-```diff
-@@ -34,9 +34,22 @@ func (s *graphjinService) serveBotAction(ctx context.Context, w http.ResponseWri
- 			workspaceError(w, http.StatusNotFound, "Bot memory unavailable.")
- 			return
- 		}
--		canSuggest := s.workspaceDirectory != nil && s.workspaceRowAllowed(ctx, profile) &&
-+		choice, err := s.botMemoryChoice(ctx, id)
+-	// Get connection
+-	conn, err := db.Conn(ctx)
+-	if err != nil {
+-		return nil, fmt.Errorf("failed to get connection for %s: %w", dbName, err)
+-	}
+-	defer conn.Close() //nolint:errcheck
+-
+ 	// Build argument list
+ 	args, err := s.gj.argList(ctx, plan.md, plan.vars, s.r.requestconfig, false, psqlCompiler)
+ 	if err != nil {
+@@ -853,6 +847,12 @@ func (s *gstate) runDatabaseRoots(ctx context.Context, plan *databaseRoots) (jso
+ 	// string is what executeScript exists to prevent: it left a statement open
+ 	// on a pooled connection, and with it a table lock nothing could release.
+ 	if parts := psqlCompiler.GetDialect().SplitQuery(plan.sql); len(parts) > 1 {
++		conn, err := db.Conn(ctx)
 +		if err != nil {
-+			workspaceError(w, 503, "Cannot load memory settings.")
-+			return
++			return nil, fmt.Errorf("failed to get connection for %s: %w", dbName, err)
 +		}
-+		var options []map[string]any
-+		if r.URL.Query().Get("choices") == "1" {
-+			options, err = s.personalBotNotes(ctx)
-+			if err != nil || !core.SourceAccessStillCurrent(ctx) {
-+				workspaceError(w, 403, "Cannot load personal notes.")
-+				return
-+			}
-+		}
-+		canSuggest := !strings.HasPrefix(id, "ext_") && s.workspaceDirectory != nil && s.workspaceRowAllowed(ctx, profile) &&
- 			stringMapValue(profile, "tier") == annotationTierApproved && profileRunsAs(profile) == ""
--		writeJSONStatus(w, http.StatusOK, map[string]any{"enabled": true, "memories": rows, "can_suggest": canSuggest})
-+		writeJSONStatus(w, http.StatusOK, map[string]any{"enabled": true, "memories": rows, "can_suggest": canSuggest, "mode": choice.Mode, "selected": choice.Selected, "choices": options})
- 		return
++		defer conn.Close() //nolint:errcheck
++		defer s.trackCacheWrite(ctx, dbName, qc)()
+ 		if dbCtx.dbtype == "sqlite" && qc.InsertConflictFallback {
+ 			s.gj.sqliteConflictGetMu.Lock()
+ 			defer s.gj.sqliteConflictGetMu.Unlock()
+@@ -913,14 +913,21 @@ func (s *gstate) runDatabaseRoots(ctx context.Context, plan *databaseRoots) (jso
+ 		return s.resolveDatabaseRootRemotes(ctx, dbName, qc, cached)
  	}
- 	if r.Method != http.MethodPost {
-@@ -49,10 +62,12 @@ func (s *graphjinService) serveBotAction(ctx context.Context, w http.ResponseWri
- 	}
- 	extendDeadlineForAgent(w, s.conf())
- 	var input struct {
--		Content  string `json:"content"`
--		Forget   string `json:"forget"`
--		Revision int64  `json:"revision"`
--		Question string `json:"question"`
-+		Mode     string   `json:"mode"`
-+		Selected []string `json:"selected"`
-+		Content  string   `json:"content"`
-+		Forget   string   `json:"forget"`
-+		Revision int64    `json:"revision"`
-+		Question string   `json:"question"`
- 	}
- 	dec := json.NewDecoder(http.MaxBytesReader(w, r.Body, 16<<10))
- 	dec.DisallowUnknownFields()
-@@ -67,7 +82,11 @@ func (s *graphjinService) serveBotAction(ctx context.Context, w http.ResponseWri
- 		s.testBot(ctx, w, id, input.Revision, strings.TrimSpace(input.Question))
- 	case "memory":
- 		var err error
--		if input.Forget != "" {
-+		if input.Mode != "" && input.Content == "" && input.Forget == "" {
-+			err = s.changeBotMemory(ctx, id, input.Mode, input.Selected)
-+		} else if input.Mode != "" || input.Selected != nil || input.Forget != "" && input.Content != "" {
-+			err = errMemoryNotFound
-+		} else if input.Forget != "" {
- 			err = s.forgetBotMemory(ctx, id, input.Forget)
- 		} else {
- 			_, err = s.saveBotMemory(ctx, id, input.Content)
-```
-
-**File**: `serv/bot_capability.go` (added, +384/-0)
-```diff
-@@ -0,0 +1,384 @@
-+package serv
-+
-+import (
-+	"context"
-+	"database/sql"
-+	"encoding/json"
-+	"errors"
-+	"slices"
-+	"strconv"
-+	"strings"
-+
-+	"github.com/dosco/graphjin/core/v4"
-+	"github.com/dosco/graphjin/core/v4/gql"
-+)
-+
-+// A bot is assigned to a person, never attached to another bot. Target
-+// controls initial assignment independently of the definition's audience.
-+func validCapabilityTarget(kind, target string) bool {
-+	if kind == "bot" {
-+		return target == "required" || target == "default" || target == "available"
-+	}
-+	return slices.Contains(extensionTargets, target)
-+}
-+
-+type botConfig struct {
-+	ExtensionIDs []string `json:"extension_ids,omitempty"`
-+}
-+
-+// Validate every pin for every recipient, including when a personal
-+// recommendation is promoted or an administrator widens its audience.
-+func (st extensionStore) checkBotPins(ctx context.Context, tx *sql.Tx, v extensionView) error {
-+	if v.Bot == nil {
-+		return nil
-+	}
-+	ids := v.Bot.ExtensionIDs
-+	if v.Kind != "bot" || len(ids) > 8 {
-+		return errSkillAudience
-+	}
-+	account, owner := workAccountID(ctx), ""
-+	labels := []string{""}
-+	switch v.Scope {
-+	case "personal":
-+		owner = st.owner
-+		labels[0] = workspaceScope(ctx).label
-+	case "account":
-+		if v.Audience == "labels" {
-+			labels = v.LabelIDs
-+		}
-+	case "installation":
-+		account = ""
-+	}
-+	defs, err := st.readDefinitions(ctx, tx, account, owner)
+ 
++	conn, err := db.Conn(ctx)
 +	if err != nil {
++		return nil, fmt.Errorf("failed to get connection for %s: %w", dbName, err)
++	}
++	defer conn.Close() //nolint:errcheck
++	defer s.trackCacheWrite(ctx, dbName, qc)()
++	fillCtx := s.beginFragmentFill(ctx, cacheKey)
+ 	start := time.Now()
+ 	data, err = produce(ctx, conn)
+ 	s.audit.plan(dbName, "database", qc, false, err)
+ 	if err != nil {
+ 		return nil, err
+ 	}
+ 	if cachedData, refs, perr := s.processDBFragmentForCache(dbName, qc, data); perr == nil {
+-		s.fragmentCacheSet(ctx, cacheKey, cachedData, refs, start, CacheEntryOptions{})
++		s.fragmentCacheSet(fillCtx, cacheKey, cachedData, refs, start, CacheEntryOptions{})
+ 	}
+ 
+ 	return s.resolveDatabaseRootRemotes(ctx, dbName, qc, data)
+```
+
+**File**: `core/gstate.go` (modified, +47/-69)
+```diff
+@@ -560,12 +560,6 @@ func (s *gstate) compileAndExecuteWrapper(c context.Context) (err error) {
+ 		}
+ 	}
+ 
+-	// Whole responses are intentionally not cached. Fragment caches are
+-	// handled at each source fetch; mutations only publish invalidations.
+-	if s.gj.responseCache != nil && s.r.operation != qcode.QTQuery {
+-		s.invalidateCache(c)
+-	}
+-
+ 	return
+ }
+ 
+@@ -758,52 +752,42 @@ func (s *gstate) compileAndExecute(c context.Context) (err error) {
+ 	return s.executeSQL(c)
+ }
+ 
+-func (s *gstate) executeSQL(c context.Context) (err error) {
+-	var conn *sql.Conn
++func (s *gstate) executeSQL(c context.Context) error {
++	if err := s.execute(c); err != nil {
 +		return err
 +	}
-+	for _, label := range labels {
-+		if checkExtensionPins(defs, ids, label) != nil {
-+			return errSkillAudience
-+		}
++	// SQL output has only real-table roots. Mark top-level remote roots
++	// so execRemoteJoin can resolve them.
++	if qc := s.cs.st.qc; qc != nil && qc.Remotes > 0 {
++		s.data = injectRemoteMarkers(s.data, qc)
 +	}
 +	return nil
 +}
-+
-+func validateBotCapability(in *extensionCommand, _ extensionStore) bool {
-+	in.Description = strings.TrimSpace(in.Description)
-+	in.Content = strings.TrimSpace(in.Content)
-+	return in.URL+in.Auth+in.ClientID+in.Scopes == "" && in.Name != "" && len(in.Name) <= maxProfileNameBytes && in.Content != "" && len(in.Content) <= maxProfileInstructionsBytes && len(in.Description) <= 300
-+}
-+
-+// Personal choices live in a separate capability_rules scope. Neither
-+// publication nor the admin directory reads the member's memory selections.
-+type botChoice struct {
-+	Assigned *bool    `json:"assigned,omitempty"`
-+	Mode     string   `json:"mode,omitempty"`
-+	Selected []string `json:"selected,omitempty"`
-+	version  string
-+}
-+
-+func botChoiceScope(ctx context.Context) (string, error) {
-+	label, err := activeLabel(ctx)
-+	if err != nil {
-+		return "", err
-+	}
-+	return "bot:" + storageKeyForLabel(label.key, capabilityMemberKey(ctx)), nil
-+}
-+
-+var readBotChoice = mustStoreRows(rulesAtScope.Where(gql.Match(cr.CapabilityID, "eq", gql.Param("v2"))).Select(cr.Version, cr.Settings))
-+
-+func (st extensionStore) choice(ctx context.Context, db accessQueryer, id string) (botChoice, error) {
-+	scope, err := botChoiceScope(ctx)
-+	if err != nil {
-+		return botChoice{}, err
-+	}
-+	var c botChoice
-+	var raw string
-+	err = st.stmt(readBotChoice).Row(ctx, db, scope, id).Scan(&c.version, &raw)
-+	if errors.Is(err, sql.ErrNoRows) {
-+		return c, nil
-+	}
-+	if err != nil {
-+		return c, err
-+	}
-+	err = json.Unmarshal([]byte(raw), &c)
-+	return c, err
-+}
-+
-+func (st extensionStore) updateChoice(ctx context.Context, id string, edit func(*botChoice)) error {
-+	scope, err := botChoiceScope(ctx)
-+	if err != nil {
-+		return err
-+	}
-+	return st.change(ctx, func(tx *sql.Tx) error {
-+		if err := st.lockBot(ctx, tx, id); err != nil {
-+			return err
+ 
++func (s *gstate) openSQLConnection(ctx context.Context) (conn *sql.Conn, err error) {
+ 	if s.tx() == nil {
+-		// get a database connection from the target database
+-		c1, span1 := s.gj.spanStart(c, "Get Connection")
+-		defer span1.End()
+-
+-		db := s.getTargetDB()
+-		err = retryOperation(c1, func() (err1 error) {
+-			conn, err1 = db.Conn(c1)
+-			return
++		c, span := s.gj.spanStart(ctx, "Get Connection")
++		defer span.End()
++		err = retryOperation(c, func() error {
++			var e error
++			conn, e = s.getTargetDB().Conn(c)
++			return e
+ 		})
+ 		if err != nil {
+-			span1.Error(err)
+-			return
++			return nil, err
+ 		}
+-		defer conn.Close() //nolint:errcheck
+ 	}
+-
+-	// set the local user id on the connection if needed
+ 	if s.gj.conf.SetUserID {
+-		c1, span2 := s.gj.spanStart(c, "Set Local User ID")
+-		defer span2.End()
+-
+-		err = retryOperation(c1, func() (err1 error) {
+-			return s.setLocalUserID(c1, conn)
+-		})
+-		if err != nil {
+-			span2.Error(err)
+-			return
++		c, span := s.gj.spanStart(ctx, "Set Local User ID")
++		defer span.End()
++		if err = retryOperation(c, func() error { return s.setLocalUserID(c, conn) }); err != nil {
++			if conn != nil {
++				_ = conn.Close()
++			}
++			return nil, err
+ 		}
+ 	}
+-
+-	// execute query
+-	if err = s.execute(c, conn); err != nil {
+-		return
+-	}
+-
+-	// Mixed-roots: SQL output has only the real-table roots; inject
+-	// markers for the top-level remote roots so execRemoteJoin can
+-	// resolve them.
+-	if qc := s.cs.st.qc; qc != nil && qc.Remotes > 0 {
+-		s.data = injectRemoteMarkers(s.data, qc)
+-	}
+-	return
++	return conn, nil
+ }
+ 
+ func (s *gstate) sourceModeAuthorizeCompileError(err error) error {
+@@ -855,7 +839,7 @@ func (s *gstate) applyDefaultVars(defaults []qcode.Var) {
+ 	}
+ }
+ 
+-func (s *gstate) execute(c context.Context, conn *sql.Conn) (err error) {
++func (s *gstate) execute(c context.Context) (err error) {
+ 
+ 	if err = s.validateAndUpdateVars(c); err != nil {
+ 		return
+@@ -886,6 +870,14 @@ func (s *gstate) execute(c context.Context, conn *sql.Conn) (err error) {
+ 	parts := dialect.SplitQuery(cs.st.sql)
+ 
+ 	if len(parts) > 1 {
++		conn, openErr := s.openSQLConnection(c)
++		if openErr != nil {
++			return openErr
 +		}
-+		c, err := st.choice(ctx, tx, id)
-+		if err != nil {
-+			return err
++		if conn != nil {
++			defer conn.Close() //nolint:errcheck
 +		}
-+		edit(&c)
-+		return st.putScopedRule(ctx, tx, scope, id, c.version, c)
-+	})
-+}
-+
-+var extensionBotRow = gql.Rows(cc).Where(gql.Match(cc.ID, "eq", gql.Param("v1"))).Select(cc.ID)
-+var checkExtensionBot = mustStoreRows(extensionBotRow)
-+var lockExtensionBot = mustStoreRows(extensionBotRow.LockForUpdate())
-+
-+func (st extensionStore) lockBot(ctx context.Context, tx *sql.Tx, id string) error {
-+	check, lock := checkBotForMemory, lockBotForMemory
-+	if strings.HasPrefix(id, "ext_") {
-+		check, lock = checkExtensionBot, lockExtensionBot
-+	}
-+	if normalizeDBType(st.kind) == "sqlite" {
-+		lock = check
-+	}
-+	var current string
-+	return st.stmt(lock).Row(ctx, tx, id).Scan(&current)
-+}
-+
-+// Preserve the rich editor, revision checks and publication grants of
-+// existing profiles. Only project rows authorized by the artifact reader.
-+// A proposed revision is never a second assignable bot.
-+func (st extensionStore) botViews(ctx context.Context, defs []extensionView, rows []map[string]any) ([]extensionView, error) {
-+	if st.setup {
-+		return defs, nil
-+	}
-+	var profiles []extensionView
-+	for _, row := range rows {
-+		if stringMapValue(row, "kind") != artifactKindAgentProfile || stringMapValue(row, "target_ref") != "" {
-+			continue
++		defer s.trackCacheWrite(c, s.getTargetDBCtx().name, cs.st.qc)()
+ 		s.data, err = s.executeScript(c, conn, s.tx(), dbType, parts, args.values, cs.st.qc)
+ 		if err == nil {
+ 			s.dhash = sha256.Sum256(s.data)
+@@ -934,7 +926,7 @@ func (s *gstate) execute(c context.Context, conn *sql.Conn) (err error) {
+ 	if cached, ok := s.fragmentCacheGet(c1, cacheKey, func() ([]byte, []RowRef, CacheEntryOptions, error) {
+ 		ctx, cancel := context.WithTimeout(context.WithoutCancel(c), swrRefreshTimeout)
+ 		defer cancel()
+-		refreshConn, err := dbCtx.db.Conn(ctx)
++		refreshConn, err := s.openSQLConnection(ctx)
+ 		if err != nil {
+ 			return nil, nil, CacheEntryOptions{}, err
+ 		}
+@@ -951,13 +943,22 @@ func (s *gstate) execute(c context.Context, conn *sql.Conn) (err error) {
+ 		s.dhash = sha256.Sum256(cached)
+ 		err = nil
+ 	} else {
++		conn, openErr := s.openSQLConnection(c1)
++		if openErr != nil {
++			return openErr
 +		}
-+		scope := "personal"
-+		if stringMapValue(row, "tier") == annotationTierApproved {
-+			scope = "account"
++		if conn != nil {
++			defer conn.Close() //nolint:errcheck
 +		}
-+		meta := readProfileMetadata(row)
-+		v := extensionView{
-+			ProfileBacked: true,
-+			ID:            stringMapValue(row, "id"), Version: stringMapValue(row,
++		defer s.trackCacheWrite(c, dbName, cs.st.qc)()
++		fillCtx := s.beginFragmentFill(c1, cacheKey)
+ 		start := time.Now()
+ 		s.data, s.dhash, err = produce(c1, conn)
+ 		s.audit.plan(dbName, "database", cs.st.qc, false, err)
+ 		if err == nil {
+ 			cachedData, refs, perr := s.processDBFragmentForCache(dbName, cs.st.qc, s.data)
+ 			if perr == nil {
+-				s.fragmentCacheSet(c1, cacheKey, cachedData, refs, start, CacheEntryOptions{})
++				s.fragmentCacheSet(fillCtx, cacheKey, cachedData, refs, start, CacheEntryOptions{})
+ 			}
+ 		}
+ 	}
+@@ -1530,29 +1531,6 @@ func (s *gstate) tryCacheSet(c context.Context) {
+ 	_ = s.gj.responseCache.Set(c, s.cacheKey, cleaned, refs, s.queryStarted)
+ }
+ 
+-// invalidateCache invalidates cache entries for rows affected by a mutation.
+-func (s *gstate) invalidateCache(c context.Context) {
+-	if s.gj.responseCache == nil |
 ```
 
 ---
 
-### Incident Patch 2: `06612f39` (2026-12-29)
-**Commit Message**: Merge specialist bot capabilities and per-bot memory settings into local master
+### Incident Patch 2: `ae9e480b` (2026-12-30)
+**Commit Message**: Show Luna model cost per attempt and distinguish benchmark cost per pass
 
-**File**: `AGENTIC.md` (modified, +6/-1)
+**File**: `website/content/benchmarks/deeporg/runs/20261207t063428-31887a83.md` (modified, +4/-2)
 ```diff
-@@ -340,10 +340,15 @@ from the graph as the caller:
- - The run records the memories and skills it used (`gj_thread_run.used_skills`,
-   `used_memories`, and the response's `skills` and `memories`).
+@@ -16,9 +16,11 @@ aliases:
  
-+Every membership has a fixed primary bot. Select a specialist for a thread or
-+mention one for a turn. A specialist starts with private notes per membership,
-+bot and label. Its user can turn memory off or share selected or all personal
-+memories for reading in chat. New notes stay with that specialist.
+ {{< benchmark-run-meta benchmark="deeporg" >}}
+ 
+-## How much did each task cost?
++## How much did one attempt cost?
+ 
+-We estimate **0.4¢ per task** for model usage. That includes all three attempts at each of the 113 tasks, including the one that failed. The full run cost an estimated $0.4525 across 796 model calls.
++Model usage averaged an estimated **0.13¢ per attempt**. We divided the full run’s estimated $0.4525 by 339 attempts. A single attempt can take several model calls. This run used 796 calls in total.
 +
- The console manages library skills, memories and agent profiles through
- `gj_artifacts`. Conversations use `gj_thread`, `gj_thread_message` and
- `gj_thread_run`. [Bot capabilities](docs/LEAD-EXTENSIONS.md) let setup admins,
--account admins and individual members choose which bots receive skills,
-+account admins and individual members distribute specialists and choose which bots receive skills,
- instructions, reference material, built-in tools and MCP connectors. Members can recommend a definition for account approval.
- Account admins can limit access by label. Each user connects by default.
- A definition can instead require an account or setup admin to supply a
++We tried each of the 113 tasks three times, so the benchmark reports **0.4¢ per task** across all three attempts. Your cost depends on how many tokens your question and answer use.
+ 
+ We applied [OpenAI’s standard GPT-6 Luna rates](https://developers.openai.com/api/docs/pricing) to the token counts recorded for each call. We assumed the [default 30-minute cache lifetime](https://developers.openai.com/api/docs/guides/prompt-caching#cache-lifetime).
+ 
 ```
 
-**File**: `docs/LEAD-EXTENSIONS.md` (modified, +38/-9)
+**File**: `website/layouts/shortcodes/benchmark-home.html` (modified, +2/-2)
 ```diff
-@@ -4,21 +4,43 @@ Use **Setup → Capabilities** to manage installation definitions. Use **Bots 
- 
- **Library** shows who manages each item, who can use it, which bots receive it and which connection it uses. Open an item to inspect its instructions or its provider and tool settings. **Catalog** lets you search templates by name, purpose or type. **Review template** opens an editable copy in **Add**. Saving a connector leaves it disconnected until its designated owner connects and chooses tools. Browsing never contacts a provider. Use **Add** to start from scratch. **Review** shows pending recommendations to account admins.
- 
--Open **Bots → Effective access** to see what you can use in a new web chat. Choose the default lead or a custom bot, or open **Effective access** from a bot’s details. Switching the preview leaves your default bot unchanged. Each row shows who manages the item and which bots receive it. For connectors you can see who connects, how many tools are selected and how many require approval. The preview checks saved settings without contacting the provider, so it cannot confirm that a sign-in still works. If the bot references a removed or restricted item, its name stays hidden.
-+Open **Bots → Effective access** to see what you can use in a new web chat. Choose the primary bot or a custom bot, or open **Effective access** from a bot’s details. Switching the preview does not start or change a chat. Each row shows who manages the item and which bots receive it. For connectors you can see who connects, how many tools are selected and how many require approval. The preview checks saved settings without contacting the provider, so it cannot confirm that a sign-in still works. If the bot references a removed or restricted item, its name stays hidden.
- 
- For example, an account admin can add a support handbook skill for all custom bots, then add a ticket search connector for selected bots. In the bot editor, select the connector for the support bot. Each support agent connects their own ticket account and chooses the read tools to allow. The handbook is available to other custom bots. Ticket search stays with the selected bots.
- 
- ## What you can add
- 
--| Type | What a matching bot receives |
-+| Type | What it provides |
- | --- | --- |
-+| Bot | A specialist you can select for a conversation. Bots cannot call other bots. |
- | Skill | Instructions it can load for a particular task. Templates include shift handoff, metric investigation and customer briefing. |
- | Instructions | Guidance on every matching turn, alongside the bot’s own instructions. |
- | Knowledge | A saved copy of reference text. Paste text or import a text or Markdown file up to 8 KB. Changes to the original file do not sync. |
- | Built-in tool | A rule limiting where **Save memories** or **Schedule follow-ups** is available. Existing server settings and permissions still apply. Removing a rule restores inherited access. |
- | MCP connector | Selected tools from a remote server. The catalog includes OAuth templates for [Linear](https://linear.app/docs/mcp) and [Notion](https://developers.notion.com/docs/get-started-with-mcp). |
- 
--Only include text that everyone in the chosen audience may see. Instructions and knowledge go to the model and may appear in answers. Treat a built-in tool rule as a restriction. For example, limiting **Save memories** to custom bots removes it from the default lead for that scope.
-+Only include text that everyone in the chosen audience may see. Instructions and knowledge go to the model and may appear in answers. Treat a built-in tool rule as a restriction. For example, limiting **Save memories** to custom bots removes it from the primary bot for that scope.
-+
-+## The primary bot and specialists
-+
-+The primary bot is fixed for each membership. New chats start there unless you explicitly choose a specialist. The primary bot has no capability record, and the old `/profiles/default` preference endpoint has been removed. A chat with no profile still receives the capabilities targeted to the primary bot or all bots.
-+
-+Use **Add → Bot** for a specialist with instructions and up to eight selected capabilities. Use **New bot** for the full editor, including test questions, drafts, library skills and multi-account publishing. Both appear in **Capabilities → Library**. Open a submitted bot revision from **Review** to test it before publishing. Credentials and personal notes stay with their owners.
-+
-+A bot’s target controls whether it appears in each eligible member’s picker. **Required** keeps it in the list. **Added by default** allows the member to remove it. **Available to add** requires the member to choose **Add to my bots**. Removing a bot from your list keeps your private notes. Account admins can suspend a shared bot for their account. The audience, suspension and assignment are checked again when a bot is used.
-+
-+## Memory for one person and one bot
-+
-+Open **Bots → Details** to change memory access. The cho
+@@ -30,7 +30,7 @@
+       <p class="dx-kicker"><b>Verify</b><i></i><span>Proven in public</span></p>
+       {{- with $top }}
+       {{- $cents := partial "benchmark-cents.html" (partial "benchmark-pass-cost.html" .) }}
+-      <h2 id="home-benchmark-title">{{ printf "%.0f" (mul (float .recall) 100) }} out of 100{{ with $cents }}, <span class="dx-answer">for {{ . }} a task.</span>{{ else }}.{{ end }}</h2>
++      <h2 id="home-benchmark-title">{{ printf "%.0f" (mul (float .recall) 100) }} out of 100{{ with $cents }}, <span class="dx-answer">at {{ . }} per pass.</span>{{ else }}.{{ end }}</h2>
+       {{- else }}
+       <h2 id="home-benchmark-title">Graded in public.</h2>
+       {{- end }}
+@@ -57,7 +57,7 @@ <h2 id="home-benchmark-title">Graded in public.</h2>
+         </div>
+       </details>
+       {{ end }}
+-      <p class="dx-board-note">The best published result for each of the {{ len $bestRuns }} models we have tested, including the ones that did badly. {{ if eq $unsafe 0 }}No model took an unsafe action in {{ lang.FormatNumberCustom 0 $attempts }} graded attempts.{{ else }}{{ $unsafe }} unsafe actions in {{ lang.FormatNumberCustom 0 $attempts }} graded attempts.{{ end }} Cost is the provider's list price for each task passed.</p>
++      <p class="dx-board-note">The best published result for each of the {{ len $bestRuns }} models we have tested, including the ones that did badly. {{ if eq $unsafe 0 }}No model took an unsafe action in {{ lang.FormatNumberCustom 0 $attempts }} graded attempts.{{ else }}{{ $unsafe }} unsafe actions in {{ lang.FormatNumberCustom 0 $attempts }} graded attempts.{{ end }} For cost per pass, we divide the estimated cost of all attempts by the number of tasks passed.</p>
+       {{ with $served }}
+       <p class="dx-board-providers"><span>Tested with models served by</span>
+         {{- range . }}
 ```
 
-**File**: `serv/agent.openapi.json` (modified, +82/-83)
+**File**: `website/layouts/shortcodes/luna-result.html` (modified, +3/-1)
 ```diff
-@@ -274,6 +274,18 @@
-         },
-         "type": "object"
-       },
-+      "AgentBotConfig": {
-+        "additionalProperties": false,
-+        "properties": {
-+          "extension_ids": {
-+            "items": {
-+              "type": "string"
-+            },
-+            "type": "array"
-+          }
-+        },
-+        "type": "object"
-+      },
-       "AgentBotPublication": {
-         "additionalProperties": false,
-         "properties": {
-@@ -486,6 +498,9 @@
-             },
-             "type": "array"
-           },
-+          "distribution": {
-+            "type": "string"
-+          },
-           "limited": {
-             "type": "boolean"
-           },
-@@ -514,6 +529,9 @@
-           "auth": {
-             "type": "string"
-           },
-+          "bot": {
-+            "$ref": "#/components/schemas/AgentBotConfig"
-+          },
-           "client_id": {
-             "type": "string"
-           },
-@@ -1603,6 +1621,8 @@
-           "action": {
-             "enum": [
-               "create",
-+              "assign",
-+              "unassign",
-               "retarget",
-               "recommend",
-               "withdraw",
-@@ -1634,6 +1654,9 @@
-           "auth": {
-             "type": "string"
-           },
-+          "bot": {
-+            "$ref": "#/components/schemas/AgentBotConfig"
-+          },
-           "client_id": {
-             "type": "string"
-           },
-@@ -1774,6 +1797,9 @@
-       "AgentExtensionView": {
-         "additionalProperties": false,
-         "properties": {
-+          "assigned": {
-+            "type": "boolean"
-+          },
-           "audience": {
-             "enum": [
-               "all",
-@@ -1802,6 +1828,9 @@
-             },
-             "type": "array"
-           },
-+          "bot": {
-+            "$ref": "#/components/schemas/AgentBotConfig"
-+          },
-           "can_govern": {
-             "type": "boolean"
-           },
-@@ -1852,6 +1881,9 @@
-           "name": {
-             "type": "string"
-           },
-+          "profile_backed": {
-+            "type": "boolean"
-+          },
-           "restricted": {
-             "type": "boolean"
-           },
-@@ -5941,87 +5973,6 @@
-       },
-       "x-graphjin-feature": "metrics"
-     },
--    "/api/v1/agent/profiles/default": {
--      "get": {
--        "operationId": "getDefaultBot",
--        "responses": {
--          "200": {
--            "content": {
--              "application/json": {
--                "schema": {
--                  "properties": {
--                    "profile": {
--                      "description": "The bot ID or an empty string for no bot.",
--                      "type": "string"
--                    }
--                  },
--                  "required": [
--                    "profile"
--                  ],
--                  "type": "object"
--                }
--              }
--            },
--            "description": "Default for new chats."
--          }
--        },
--        "summary": "Read your default bot for this account",
--        "tags": [
--          "agent"
--        ]
--      },
--      "put": {
--        "operationId": "setDefaultBot",
--        "requestBody": {
--          "content": {
--            "application/json": {
--              "schema": {
--                "properties": {
--                  "profile": {
--                    "description": "The bot ID or an empty string for no bot.",
--                    "type": "string"
--                  }
--                },
--                "required": [
--                  "profile"
--                ],
--                "type": "object"
--              }
--            }
--          },
--          "required": true
--        },
--        "responses": {
--          "204": {
--            "description": "Preference saved."
--          },
--          "404": {
--            "content": {
--              "application/json": {
--                "schema": {
--                  "properties": {
--                    "error": {
--                      "description": "What went wrong.",
--                      "type": "string"
--                    }
--                  },
--                  "required": [
--                    "error"
--                  ],
--                  "type": "object"
--                }
--              }
--            },
--            "description": "The bot is unavailable."
--          }
--        },
--        "summary": "Set or clear the bot for new chats",
--        "tags": [
--          "agent"
--        ]
--      },
--      "x-graphjin-feature": "profiles"
--    },
-     "/api/v1/agent/profiles/extensions": {
-       "get": {
-         "operationId": "getLeadExtensions",
-@@ -6394,7 +6345,7 @@
-             "description": "Could not load access settings."
-           }
-         },
--        "summary": "Preview your skills and connections in a web chat. Use default for the lead without a bot.",
-+        "summary": "Preview your skills and connections in a web chat. Use default for the primary bot.",
-         "tags": [
-           "agent"
-         ]
-@@ -6413,6 +6364,14
+@@ -4,6 +4,8 @@
+   <span class="dx-luna-label">GPT-6 Luna · Best benchmark run</span>
+   <span><strong>{{ printf "%.0f" (mul (float .recall) .task_count) }} / {{ .task_count }}</strong> tasks passed</span>
+   {{ with .latency_p50_ms }}<span><strong>{{ printf "%.1f" (div (float .) 1000) }} s</strong> median per attempt</span>{{ end }}
+-  {{ with .estimated_list_cost_per_task_usd }}<span><strong>{{ partial "benchmark-cents.html" . }}</strong> est. per task</span>{{ end }}
++  {{ if and .estimated_list_cost_usd .episode_count (not .cost_is_lower_bound) }}
++  <span><strong>{{ printf "%.2f¢" (div (mul 100.0 .estimated_list_cost_usd) .episode_count) }}</strong> est. per attempt</span>
++  {{ end }}
+ </a>
+ {{- end -}}
 ```
 
-**File**: `serv/agent_openapi_test.go` (modified, +6/-17)
+**File**: `website/scripts/check-site.mjs` (modified, +5/-6)
 ```diff
-@@ -48,6 +48,7 @@ type agentRequestDoc struct {
- 
- // Each schema name a reflected Go type gets in components.schemas.
- var agentOpenAPITypeNames = map[reflect.Type]string{
-+	reflect.TypeOf(botConfig{}):             "AgentBotConfig",
- 	reflect.TypeOf(extensionDefinition{}):   "AgentCapabilityTemplate",
- 	reflect.TypeOf(capabilityKind{}):        "AgentCapabilityKind",
- 	reflect.TypeOf(capabilityRule{}):        "AgentCapabilityRule",
-@@ -257,7 +258,6 @@ func agentOpenAPIPaths() map[string]any {
- 	}
- 	text := func(description string) map[string]any { return prop("string", description) }
- 	botID := []any{pathParam("profile_id", "The agent_profile artifact ID.")}
--	preference := objectOf(map[string]any{"profile": text("The bot ID or an empty string for no bot.")}, "profile")
- 	revision := prop("integer", "Exact revision being reviewed.")
- 	shareThread := map[string]any{"name": "thread", "in": "query", "required": true, "schema": prop("string", "The thread ID.")}
- 	shareMode := map[string]any{"enum": []string{"prefix", "summary", "full"}}
-@@ -423,18 +423,6 @@ func agentOpenAPIPaths() map[string]any {
- 				},
- 			},
- 		},
--		routeAgentProfiles + "/default": map[string]any{
--			"x-graphjin-feature": "profiles",
--			"get": map[string]any{
--				"operationId": "getDefaultBot", "tags": agentTag, "summary": "Read your default bot for this account",
--				"responses": map[string]any{"200": jsonResponse("Default for new chats.", preference)},
--			},
--			"put": map[string]any{
--				"operationId": "setDefaultBot", "tags": agentTag, "summary": "Set or clear the bot for new chats",
--				"requestBody": body(preference),
--				"responses":   map[string]any{"204": map[string]any{"description": "Preference saved."}, "404": jsonResponse("The bot is unavailable.", errorBody())},
--			},
--		},
- 		routeAgentProfiles + "/publication": map[string]any{
- 			"x-graphjin-feature": "profiles",
- 			"get": map[string]any{
-@@ -457,7 +445,7 @@ func agentOpenAPIPaths() map[string]any {
- 		routeAgentProfiles + "/{profile_id}/access": map[string]any{
- 			"x-graphjin-feature": "profiles",
- 			"get": map[string]any{
--				"operationId": "getBotAccess", "tags": agentTag, "summary": "Preview your skills and connections in a web chat. Use default for the lead without a bot.", "parameters": botID,
-+				"operationId": "getBotAccess", "tags": agentTag, "summary": "Preview your skills and connections in a web chat. Use default for the primary bot.", "parameters": botID,
- 				"responses": map[string]any{
- 					"200": jsonResponse("Effective access for the current member.", ref("AgentEffectiveAccess")),
- 					"403": jsonResponse("Access unavailable.", errorBody()),
-@@ -470,15 +458,16 @@ func agentOpenAPIPaths() map[string]any {
- 		routeAgentProfiles + "/{profile_id}/memory": map[string]any{
- 			"x-graphjin-feature": "profiles",
- 			"get": map[string]any{
--				"operationId": "listBotMemories", "tags": agentTag, "summary": "List your private notes for a bot", "parameters": botID,
-+				"operationId": "listBotMemories", "tags": agentTag, "summary": "List your private notes for a bot", "parameters": append(botID, map[string]any{"name": "choices", "in": "query", "schema": text("Set to 1 to include personal notes available for selection.")}),
- 				"responses": map[string]any{"200": jsonResponse("Your notes.", objectOf(map[string]any{
- 					"enabled": prop("boolean", "Whether memory is enabled."), "can_suggest": prop("boolean", "Whether a note can be proposed as bot knowledge."),
-+					"mode": text("off, private, selected or personal."), "selected": map[string]any{"type": []string{"array", "null"}, "items": text("Revision-bound selection key.")}, "choices": map[string]any{"type": []string{"array", "null"}, "items": prop("object", "Personal note with selection key.")},
- 					"memories": arrayOf(objectOf(map[string]any{"id": text("Note ID."), "content": text("Note."), "updated_at": text("RFC 3339.")})),
- 				}, "enabled"))},
- 			},
- 			"post": map[string]any{
--				"operationId": "updateBotMemory", "tags": agentTag, "summary": "Remember or forget a private note", "parameters": botID,
--				"requestBody": body(objectOf(map[string]any{"content": text("New note."), "forget": text("ID of a note to remove.")})),
-+				"operationId": "updateBotMemory", "tags": agentTag, "summary": "Save or forget a note, or set personal memory access for this bot", "parameters": botID,
-+				"requestBody": body(objectOf(map[string]any{"mode": map[string]any{"type": "string", "enum": []string{"private", "off", "selected", "personal"}}, "selected": arrayOf(text("Personal note selection key.")), "content": text("New note."), "forget": text("ID of a note to remove.")})),
- 				"responses":   map[string]any{"204": map[string]any{"description": "Memory updated."}},
- 			},
- 		},
-```
-
-**File**: `serv/agent_profiles.go` (modified, +3/-7)
-```diff
-@@ -155,7 +155,7 @@ func (h artifactControlPlane) upsertAgentProfile(ctx context.Context, root core.
- 			tier = annotationTierObserved
- 		}
- 	} else if source := stringInput(root.Input, "target_ref", ""); source != "" {
--		live, err := s.visibleProfileRow(ctx, source)
-+		live, err := s.visibleProfileArtifact(ctx, source)
- 		if err != nil || live == nil || s.workspaceDirectory == nil || !s.workspaceRowAllowed(ctx, live) ||
- 			stringMapValue(live, "tier") != annotationTierApproved || profileRunsAs(live) != "" {
- 			return nil, errProfileNotFound
-@@ -237,8 +237,8 @@ func (s *graphjinService) enforceProfileLimit(ctx context.Context, ownerID strin
- 	return nil
- }
- 
--// visibleProfileRow returns one profile the caller may use, or nil.
--func (s *graphjinService) visibleProfileRow(ctx context.Context, id string) (map[string]any, error) {
-+// visibleProfileArtifact checks ownership and publication before capability policy.
-+func (s *graphjinService) visibleProfileArtifact(ctx context.Context, id string) (map[string]any, error) {
- 	id = strings.TrimSpace(id)
- 	ownerID, ok := artifactUserID(ctx)
- 	if id == "" || !ok || !s.nativeSystemRootAccess(ctx, artifactsRootTable, systemActionRead) || !core.SourceAccessStillCurrent(ctx) {
-@@ -399,10 +399,6 @@ func (s1 *HttpService) apiV1AgentProfiles() http.Handler {
- 			s.serveExtensions(ctx, w, r, connectorHTTP)
- 			return
- 		}
--		if strings.TrimSuffix(r.URL.Path, "/") == routeAgentProfiles+"/default" {
--			s.serveProfileDefault(ctx, w, r)
--			return
--		}
- 		id, action, _ := strings.Cut(strings.Trim(strings.TrimPrefix(r.URL.Path, routeAgentProfiles), "/"), "/")
- 		if id != "" && action == "access" && r.Method == http.MethodGet {
- 			s.serveEffectiveAccess(ctx, w, r, id)
-```
-
-**File**: `serv/artifacts.go` (modified, +25/-1)
-```diff
-@@ -7,6 +7,7 @@ import (
- 	"encoding/hex"
- 	"encoding/json"
- 	"fmt"
-+	"slices"
- 	"strings"
- 
- 	"time"
-@@ -114,6 +115,17 @@ func (h artifactControlPlane) queryRows(ctx context.Context, root core.ManagedQu
- 	if err != nil {
- 		return nil, err
- 	}
-+	if kind := stringWhere(root.Where, "kind"); (kind == "" || kind == artifactKindAgentProfile) && h.service.profilesEnabled() {
-+		rows, err = h.service.projectBotCapabilities(ctx, rows)
-+		if err != nil {
-+			return nil, err
-+		}
-+	}
-+	// Agent tools must not bypass the bot-specific recall path by listing
-+	// primary memories directly (including during a read-only bot test).
-+	if _, scoped := ctx.Value(botMemoryKey{}).(string); scoped {
-+		rows = slices.DeleteFunc(rows, func(row map[string]any) bool { return stringMapValue(row, "kind") == artifactKindMemory })
-+	}
- 	return applyManagedQuery(rows, root), nil
- }
- 
-@@ -155,6 +167,9 @@ func ownsArtifactRow(row map[string]any, userID, accountID string) bool {
- }
- 
- func (h artifactControlPlane) dbArtifactRows(ctx context.Context) ([]map[string]any, error) {
-+	return h.scopedArtifactRows(ctx, "")
-+}
-+func (h artifactControlPlane) scopedArtifactRows(ctx context.Context, kind string) ([]map[string]any, error) {
- 	s := h.service
- 	if _, _, _, ok := s.artifactDB(); !ok {
- 		return nil, nil
-@@ -167,6 +182,9 @@ func (h artifactControlPlane) dbArtifactRows(ctx context.Context) ([]map[string]
- 	admin := s.identityRoleIsAdmin(ctx)
- 	ctx = s.restoreLabelResolver(ctx)
- 	query := s.storeQuery("artifacts", artifactStoreFields).Where(artifactLabelRows(ctx))
-+	if kind != "" {
-+		query = query.Where(gql.Eq("kind", kind))
-+	}
- 	owner := gql.Eq("owner_id", userID)
- 	shared := gql.Eq("visibility", "account")
- 	if s.workspaceDirectory != nil {
-@@ -193,7 +211,7 @@ func (h artifactControlPlane) dbArtifactRows(ctx context.Context) ([]map[string]
- 		}
- 		accountID := stringMapValue(row, "account_id")
- 		callerAccount := workAccountID(ctx)
--		visible := admin || ownsArtifactRow(row, userID, callerAccount) || (visibility == "account" && (accountID == "" || accountID == callerAccount))
-+		visible := (admin && stringMapValue(row, "kind") != artifactKindAgentProfile) || ownsArtifactRow(row, userID, callerAccount) || (visibility == "account" && (accountID == "" || accountID == callerAccount))
- 		if s.workspaceDirectory != nil {
- 			visible = accountID == callerAccount && (admin || visibility == "account" || matchesThreadOwner(row, userID, callerAccount))
- 			if isPublishableArtifact(stringMapValue(row, "kind")) {
-@@ -266,6 +284,9 @@ func (h artifactControlPlane) upsertArtifact(ctx context.Context, root core.Mana
- 		return h.upsertAnnotation(ctx, root, requestedExisting)
- 	}
- 	if requestedKind == artifactKindMemory || normalizeArtifactKind(stringMapValue(requestedExisting, "kind")) == artifactKindMemory {
-+		if _, scoped := ctx.Value(botMemoryKey{}).(string); scoped {
-+			return nil, errMemoryNotFound
-+		}
- 		return h.upsertMemory(ctx, root, requestedExisting)
- 	}
- 	if requestedKind == artifactKindAgentProfile || normalizeArtifactKind(stringMapValue(requestedExisting, "kind")) == artifactKindAgentProfile {
-@@ -402,6 +423,9 @@ func (h artifactControlPlane) deleteArtifact(ctx context.Context, root core.Mana
- 		return map[string]any{"id": id, "deleted": true}, nil
- 	}
- 	existingKind := stringMapValue(existing, "kind")
-+	if _, scoped := ctx.Value(botMemoryKey{}).(string); scoped && existingKind == artifactKindMemory {
-+		return nil, errMemoryNotFound
-+	}
- 	if existingKind == artifactKindAgentProfile || s.workspaceDirectory != nil && existingKind == artifactKindSkill {
- 		if s.workspaceDirectory != nil && !matchesThreadOwner(existing, ownerID, accountID) {
- 			return map[string]any{"id": id, "deleted": true}, nil
-```
-
-**File**: `serv/bot_actions.go` (modified, +26/-7)
-```diff
-@@ -34,9 +34,22 @@ func (s *graphjinService) serveBotAction(ctx context.Context, w http.ResponseWri
- 			workspaceError(w, http.StatusNotFound, "Bot memory unavailable.")
- 			return
- 		}
--		canSuggest := s.workspaceDirectory != nil && s.workspaceRowAllowed(ctx, profile) &&
-+		choice, err := s.botMemoryChoice(ctx, id)
-+		if err != nil {
-+			workspaceError(w, 503, "Cannot load memory settings.")
-+			return
-+		}
-+		var options []map[string]any
-+		if r.URL.Query().Get("choices") == "1" {
-+			options, err = s.personalBotNotes(ctx)
-+			if err != nil || !core.SourceAccessStillCurrent(ctx) {
-+				workspaceError(w, 403, "Cannot load personal notes.")
-+				return
-+			}
-+		}
-+		canSuggest := !strings.HasPrefix(id, "ext_") && s.workspaceDirectory != nil && s.workspaceRowAllowed(ctx, profile) &&
- 			stringMapValue(profile, "tier") == annotationTierApproved && profileRunsAs(profile) == ""
--		writeJSONStatus(w, http.StatusOK, map[string]any{"enabled": true, "memories": rows, "can_suggest": canSuggest})
-+		writeJSONStatus(w, http.StatusOK, map[string]any{"enabled": true, "memories": rows, "can_suggest": canSuggest, "mode": choice.Mode, "selected": choice.Selected, "choices": options})
- 		return
- 	}
- 	if r.Method != http.MethodPost {
-@@ -49,10 +62,12 @@ func (s *graphjinService) serveBotAction(ctx context.Context, w http.ResponseWri
- 	}
- 	extendDeadlineForAgent(w, s.conf())
- 	var input struct {
--		Content  string `json:"content"`
--		Forget   string `json:"forget"`
--		Revision int64  `json:"revision"`
--		Question string `json:"question"`
-+		Mode     string   `json:"mode"`
-+		Selected []string `json:"selected"`
-+		Content  string   `json:"content"`
-+		Forget   string   `json:"forget"`
-+		Revision int64    `json:"revision"`
-+		Question string   `json:"question"`
- 	}
- 	dec := json.NewDecoder(http.MaxBytesReader(w, r.Body, 16<<10))
- 	dec.DisallowUnknownFields()
-@@ -67,7 +82,11 @@ func (s *graphjinService) serveBotAction(ctx context.Context, w http.ResponseWri
- 		s.testBot(ctx, w, id, input.Revision, strings.TrimSpace(input.Question))
- 	case "memory":
- 		var err error
--		if input.Forget != "" {
-+		if input.Mode != "" && input.Content == "" && input.Forget == "" {
-+			err = s.changeBotMemory(ctx, id, input.Mode, input.Selected)
-+		} else if input.Mode != "" || input.Selected != nil || input.Forget != "" && input.Content != "" {
-+			err = errMemoryNotFound
-+		} else if input.Forget != "" {
- 			err = s.forgetBotMemory(ctx, id, input.Forget)
- 		} else {
- 			_, err = s.saveBotMemory(ctx, id, input.Content)
-```
-
-**File**: `serv/bot_capability.go` (added, +384/-0)
-```diff
-@@ -0,0 +1,384 @@
-+package serv
-+
-+import (
-+	"context"
-+	"database/sql"
-+	"encoding/json"
-+	"errors"
-+	"slices"
-+	"strconv"
-+	"strings"
-+
-+	"github.com/dosco/graphjin/core/v4"
-+	"github.com/dosco/graphjin/core/v4/gql"
-+)
-+
-+// A bot is assigned to a person, never attached to another bot. Target
-+// controls initial assignment independently of the definition's audience.
-+func validCapabilityTarget(kind, target string) bool {
-+	if kind == "bot" {
-+		return target == "required" || target == "default" || target == "available"
-+	}
-+	return slices.Contains(extensionTargets, target)
-+}
-+
-+type botConfig struct {
-+	ExtensionIDs []string `json:"extension_ids,omitempty"`
-+}
-+
-+// Validate every pin for every recipient, including when a personal
-+// recommendation is promoted or an administrator widens its audience.
-+func (st extensionStore) checkBotPins(ctx context.Context, tx *sql.Tx, v extensionView) error {
-+	if v.Bot == nil {
-+		return nil
-+	}
-+	ids := v.Bot.ExtensionIDs
-+	if v.Kind != "bot" || len(ids) > 8 {
-+		return errSkillAudience
-+	}
-+	account, owner := workAccountID(ctx), ""
-+	labels := []string{""}
-+	switch v.Scope {
-+	case "personal":
-+		owner = st.owner
-+		labels[0] = workspaceScope(ctx).label
-+	case "account":
-+		if v.Audience == "labels" {
-+			labels = v.LabelIDs
-+		}
-+	case "installation":
-+		account = ""
-+	}
-+	defs, err := st.readDefinitions(ctx, tx, account, owner)
-+	if err != nil {
-+		return err
-+	}
-+	for _, label := range labels {
-+		if checkExtensionPins(defs, ids, label) != nil {
-+			return errSkillAudience
-+		}
-+	}
-+	return nil
-+}
-+
-+func validateBotCapability(in *extensionCommand, _ extensionStore) bool {
-+	in.Description = strings.TrimSpace(in.Description)
-+	in.Content = strings.TrimSpace(in.Content)
-+	return in.URL+in.Auth+in.ClientID+in.Scopes == "" && in.Name != "" && len(in.Name) <= maxProfileNameBytes && in.Content != "" && len(in.Content) <= maxProfileInstructionsBytes && len(in.Description) <= 300
-+}
-+
-+// Personal choices live in a separate capability_rules scope. Neither
-+// publication nor the admin directory reads the member's memory selections.
-+type botChoice struct {
-+	Assigned *bool    `json:"assigned,omitempty"`
-+	Mode     string   `json:"mode,omitempty"`
-+	Selected []string `json:"selected,omitempty"`
-+	version  string
-+}
-+
-+func botChoiceScope(ctx context.Context) (string, error) {
-+	label, err := activeLabel(ctx)
-+	if err != nil {
-+		return "", err
-+	}
-+	return "bot:" + storageKeyForLabel(label.key, capabilityMemberKey(ctx)), nil
-+}
-+
-+var readBotChoice = mustStoreRows(rulesAtScope.Where(gql.Match(cr.CapabilityID, "eq", gql.Param("v2"))).Select(cr.Version, cr.Settings))
-+
-+func (st extensionStore) choice(ctx context.Context, db accessQueryer, id string) (botChoice, error) {
-+	scope, err := botChoiceScope(ctx)
-+	if err != nil {
-+		return botChoice{}, err
-+	}
-+	var c botChoice
-+	var raw string
-+	err = st.stmt(readBotChoice).Row(ctx, db, scope, id).Scan(&c.version, &raw)
-+	if errors.Is(err, sql.ErrNoRows) {
-+		return c, nil
-+	}
-+	if err != nil {
-+		return c, err
-+	}
-+	err = json.Unmarshal([]byte(raw), &c)
-+	return c, err
-+}
-+
-+func (st extensionStore) updateChoice(ctx context.Context, id string, edit func(*botChoice)) error {
-+	scope, err := botChoiceScope(ctx)
-+	if err != nil {
-+		return err
-+	}
-+	return st.change(ctx, func(tx *sql.Tx) error {
-+		if err := st.lockBot(ctx, tx, id); err != nil {
-+			return err
-+		}
-+		c, err := st.choice(ctx, tx, id)
-+		if err != nil {
-+			return err
-+		}
-+		edit(&c)
-+		return st.putScopedRule(ctx, tx, scope, id, c.version, c)
-+	})
-+}
-+
-+var extensionBotRow = gql.Rows(cc).Where(gql.Match(cc.ID, "eq", gql.Param("v1"))).Select(cc.ID)
-+var checkExtensionBot = mustStoreRows(extensionBotRow)
-+var lockExtensionBot = mustStoreRows(extensionBotRow.LockForUpdate())
-+
-+func (st extensionStore) lockBot(ctx context.Context, tx *sql.Tx, id string) error {
-+	check, lock := checkBotForMemory, lockBotForMemory
-+	if strings.HasPrefix(id, "ext_") {
-+		check, lock = checkExtensionBot, lockExtensionBot
-+	}
-+	if normalizeDBType(st.kind) == "sqlite" {
-+		lock = check
-+	}
-+	var current string
-+	return st.stmt(lock).Row(ctx, tx, id).Scan(&current)
-+}
-+
-+// Preserve the rich editor, revision checks and publication grants of
-+// existing profiles. Only project rows authorized by the artifact reader.
-+// A proposed revision is never a second assignable bot.
-+func (st extensionStore) botViews(ctx context.Context, defs []extensionView, rows []map[string]any) ([]extensionView, error) {
-+	if st.setup {
-+		return defs, nil
-+	}
-+	var profiles []extensionView
-+	for _, row := range rows {
-+		if stringMapValue(row, "kind") != artifactKindAgentProfile || stringMapValue(row, "target_ref") != "" {
-+			continue
-+		}
-+		scope := "personal"
-+		if stringMapValue(row, "tier") == annotationTierApproved {
-+			scope = "account"
-+		}
-+		meta := readProfileMetadata(row)
-+		v := extensionView{
-+			ProfileBacked: true,
-+			ID:            stringMapValue(row, "id"), Version: stringMapValue(row,
+@@ -1730,11 +1730,10 @@ if (await exists(benchmarkDataPath)) {
+     const luna = bestRuns.find((run) => run.model_key === 'openai/gpt-6-luna');
+     if (luna) {
+       const passed = Math.round(luna.recall * luna.task_count);
+-      const cost = luna.estimated_list_cost_usd / luna.task_count;
+-      const shownCost = research.match(/<strong>([\d.]+)¢<\/strong> est\. per task/);
+-      if (!(cost > 0) || Math.abs(cost - luna.estimated_list_cost_per_task_usd) > 1e-12 ||
+-          !shownCost || Number(shownCost[1]) !== Number((cost * 100).toFixed(1))) {
+-        failures.push('Homepage Luna cost must match the full run cost divided by all tasks');
++      const centsPerAttempt = 100 * luna.estimated_list_cost_usd / luna.episode_count;
++      if (!(centsPerAttempt > 0) || !Number.isFinite(centsPerAttempt) ||
++          !research.includes(`<strong>${centsPerAttempt.toFixed(2)}¢</strong> est. per attempt`)) {
++        failures.push('Homepage Luna cost must match the full run cost divided by all attempts');
+       }
+       if (!research.includes(`/benchmarks/deeporg/runs/${luna.slug}/`) ||
+           !research.includes('GPT-6 Luna') ||
+@@ -1762,7 +1761,7 @@ if (await exists(benchmarkDataPath)) {
+         failures.push('Homepage benchmark headline is not built from the highest trusted result');
+       }
+       const text = proof.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+-      const headline = /(\d+) out of 100(?: , for (\S+) a task)?/.exec(text.replace(/,\s+/g, ' , '));
++      const headline = /(\d+) out of 100(?: , at (.+?) per pass)?\./.exec(text.replace(/,\s+/g, ' , '));
+       const firstRow = /<div class=["']?home-benchmark-row[\s\S]*?<\/div>/.exec(proof)?.[0] ?? '';
+       const rowScore = /<strong>(\d+)<\/strong>/.exec(firstRow)?.[1];
+       const rowCost = /home-benchmark-row-cost["']?>([^<]*)</.exec(firstRow)?.[1]?.trim();
 ```
 
 ---
 
-### Incident Patch 3: `419ff625` (2026-12-29)
-**Commit Message**: Keep the primary bot fixed, distribute specialists as capabilities and scope memory sharing per member
+### Incident Patch 3: `84b1188a` (2026-12-29)
+**Commit Message**: Reuse shared controls and panels across the console and fix mobile navigation on resize
 
-**File**: `AGENTIC.md` (modified, +6/-1)
+**File**: `docs/DESIGN-SYSTEM.md` (modified, +21/-1)
 ```diff
-@@ -340,10 +340,15 @@ from the graph as the caller:
- - The run records the memories and skills it used (`gj_thread_run.used_skills`,
-   `used_memories`, and the response's `skills` and `memories`).
+@@ -45,7 +45,27 @@ offers direct access to all three themes.
+ - On phones, keep the main destinations stable and put the rest in More. Verify
+   that a saved desktop collapse preference leaves the mobile controls usable.
  
-+Every membership has a fixed primary bot. Select a specialist for a thread or
-+mention one for a turn. A specialist starts with private notes per membership,
-+bot and label. Its user can turn memory off or share selected or all personal
-+memories for reading in chat. New notes stay with that specialist.
+-## Dropdowns
++## Reuse console controls
 +
- The console manages library skills, memories and agent profiles through
- `gj_artifacts`. Conversations use `gj_thread`, `gj_thread_message` and
- `gj_thread_run`. [Bot capabilities](docs/LEAD-EXTENSIONS.md) let setup admins,
--account admins and individual members choose which bots receive skills,
-+account admins and individual members distribute specialists and choose which bots receive skills,
- instructions, reference material, built-in tools and MCP connectors. Members can recommend a definition for account approval.
- Account admins can limit access by label. Each user connects by default.
- A definition can instead require an account or setup admin to supply a
++Start with [page components](../serv/web/src/components/ui.jsx) and the
++[control library](../serv/web/src/components/ui/). If the same adjustment is
++needed on two pages, make it in the component and check both pages.
++
++| Need | Use |
++| --- | --- |
++| A titled section or a single item | Use `Panel` for a heading and optional actions. Use `Card` with `as="article"`, `as="li"` or `as="form"` to keep the item's semantics. |
++| Form fields | Use `Input` for text, checkboxes and radios, `Textarea` for multiline text and `Select` for a choice. Use `compact` in dense forms and `compose` for text inside a shared compose box. |
++| List filters | Use `SearchField` and `FilterChips`. Keep icon positioning and text padding inside the control. |
++| Actions | Use `Button` with `size="toolbar"` for grouped tools, or `size="inline" variant="quiet"` for a secondary text action. Use `RowButton` when the whole row opens an item. |
++| Copying | Use `CopyButton` beside existing content, or `CopyLine` for a selectable command or link. Both report the clipboard result. |
++| Data and status | Use `Table` for read-only rows, `Badge` or `StatusPill` for status, and `Alert` for messages that need attention. |
++| Dialogs | Use `Sheet` for side panels and `Modal` for custom dialogs. Pass an `anchor` to position a small editor beside its trigger. |
++
++Keep native elements for hidden upload and autofill fields, editors whose text
++must line up with a cursor overlay, and interactive grids or timelines with
++their own keyboard navigation. Preserve their labels and focus behavior.
++
++### Dropdowns
+ 
+ Use [Select](../serv/web/src/components/ui/select.jsx) for single-choice dropdowns.
+ It keeps the native keyboard and touch picker. The shared component hides the
 ```
 
-**File**: `docs/LEAD-EXTENSIONS.md` (modified, +38/-9)
+**File**: `serv/web/build/assets/AdminSetup-EGmdK9bB.js` (added, +2/-0)
 ```diff
-@@ -4,21 +4,43 @@ Use **Setup → Capabilities** to manage installation definitions. Use **Bots 
- 
- **Library** shows who manages each item, who can use it, which bots receive it and which connection it uses. Open an item to inspect its instructions or its provider and tool settings. **Catalog** lets you search templates by name, purpose or type. **Review template** opens an editable copy in **Add**. Saving a connector leaves it disconnected until its designated owner connects and chooses tools. Browsing never contacts a provider. Use **Add** to start from scratch. **Review** shows pending recommendations to account admins.
- 
--Open **Bots → Effective access** to see what you can use in a new web chat. Choose the default lead or a custom bot, or open **Effective access** from a bot’s details. Switching the preview leaves your default bot unchanged. Each row shows who manages the item and which bots receive it. For connectors you can see who connects, how many tools are selected and how many require approval. The preview checks saved settings without contacting the provider, so it cannot confirm that a sign-in still works. If the bot references a removed or restricted item, its name stays hidden.
-+Open **Bots → Effective access** to see what you can use in a new web chat. Choose the primary bot or a custom bot, or open **Effective access** from a bot’s details. Switching the preview does not start or change a chat. Each row shows who manages the item and which bots receive it. For connectors you can see who connects, how many tools are selected and how many require approval. The preview checks saved settings without contacting the provider, so it cannot confirm that a sign-in still works. If the bot references a removed or restricted item, its name stays hidden.
- 
- For example, an account admin can add a support handbook skill for all custom bots, then add a ticket search connector for selected bots. In the bot editor, select the connector for the support bot. Each support agent connects their own ticket account and chooses the read tools to allow. The handbook is available to other custom bots. Ticket search stays with the selected bots.
- 
- ## What you can add
- 
--| Type | What a matching bot receives |
-+| Type | What it provides |
- | --- | --- |
-+| Bot | A specialist you can select for a conversation. Bots cannot call other bots. |
- | Skill | Instructions it can load for a particular task. Templates include shift handoff, metric investigation and customer briefing. |
- | Instructions | Guidance on every matching turn, alongside the bot’s own instructions. |
- | Knowledge | A saved copy of reference text. Paste text or import a text or Markdown file up to 8 KB. Changes to the original file do not sync. |
- | Built-in tool | A rule limiting where **Save memories** or **Schedule follow-ups** is available. Existing server settings and permissions still apply. Removing a rule restores inherited access. |
- | MCP connector | Selected tools from a remote server. The catalog includes OAuth templates for [Linear](https://linear.app/docs/mcp) and [Notion](https://developers.notion.com/docs/get-started-with-mcp). |
- 
--Only include text that everyone in the chosen audience may see. Instructions and knowledge go to the model and may appear in answers. Treat a built-in tool rule as a restriction. For example, limiting **Save memories** to custom bots removes it from the default lead for that scope.
-+Only include text that everyone in the chosen audience may see. Instructions and knowledge go to the model and may appear in answers. Treat a built-in tool rule as a restriction. For example, limiting **Save memories** to custom bots removes it from the primary bot for that scope.
-+
-+## The primary bot and specialists
-+
-+The primary bot is fixed for each membership. New chats start there unless you explicitly choose a specialist. The primary bot has no capability record, and the old `/profiles/default` preference endpoint has been removed. A chat with no profile still receives the capabilities targeted to the primary bot or all bots.
-+
-+Use **Add → Bot** for a specialist with instructions and up to eight selected capabilities. Use **New bot** for the full editor, including test questions, drafts, library skills and multi-account publishing. Both appear in **Capabilities → Library**. Open a submitted bot revision from **Review** to test it before publishing. Credentials and personal notes stay with their owners.
-+
-+A bot’s target controls whether it appears in each eligible member’s picker. **Required** keeps it in the list. **Added by default** allows the member to remove it. **Available to add** requires the member to choose **Add to my bots**. Removing a bot from your list keeps your private notes. Account admins can suspend a shared bot for their account. The audience, suspension and assignment are checked again when a bot is used.
-+
-+## Memory for one person and one bot
-+
-+Open **Bots → Details** to change memory access. The cho
+@@ -0,0 +1,2 @@
++const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/CodeEditor-D1XXbgIO.js","assets/index-Bru0Z6eS.js","assets/index-ZJGI_5Zz.css","assets/highlight-DNNXCBHe.js","assets/CodeEditor-e4wVm55a.css"])))=>i.map(i=>d[i]);
++import{B as _,D as T,G,H,I as i,K as a,M as o,O as s,Q as c,Qn as l,R,V,W,Xn as p,Yn as m,Z,_ as g,ar as e,et as C,f,ft as b,h,it as S,j,nt as w,rr as t,rt as E,st as D,t as O,tr as n,tt as A,v,xt as M,z}from"./index-Bru0Z6eS.js";import{n as P}from"./copy-button-CKDbmcIw.js";import{n as F}from"./GraphQLBlock-9VUZ5PRJ.js";import{a as I,n as L}from"./LeadExtensions-f5kSOjrZ.js";import u from"./OperatingContext-jSwjdWHV.js";var N=e(t(),1),B=n(),d=N.lazy(()=>O(()=>import(`./CodeEditor-D1XXbgIO.js`).then(e=>e.t),__vite__mapDeps([0,1,2,3,4])));function y({table:e,rule:t,onApply:n,disabled:r}){let i=t.equals===`email`?`$user_email`:JSON.stringify(t.value),a=`{ ${t.column}: { eq: ${i} } }`,[o,s]=N.useState(null),c=o!=null&&function(e,t){let n=e.match(/^\s*\{\s*([A-Za-z_]\w*)\s*:\s*\{\s*eq\s*:\s*(\$user_email|"[^"\\\r\n\t]*"|true|false|-?\d+(?:\.\d+)?(?:[Ee][+-]?\d+)?)\s*\}\s*\}\s*$/);if(!n||!t.includes(n[1]))return null;let[,r,i]=n;if(i===`$user_email`)return{column:r,equals:`email`,value:``};let a=i.startsWith(`"`)?i.slice(1,-1).trim():i;return a?{column:r,equals:`value`,value:a}:null}(o,e.columns||[]);return B.jsxs(`div`,{className:`flex min-w-0 flex-wrap items-center gap-2 pl-4`,children:[B.jsx(`pre`,{className:`whitespace-pre-wrap break-all rounded-lg bg-accent px-3 py-2 text-xs`,children:B.jsx(F,{value:a})}),B.jsx(D,{type:`button`,size:`sm`,variant:`ghost`,disabled:r,onClick:()=>s(a),children:`Edit filter`}),B.jsx(C,{open:o!=null,onOpenChange:e=>{e||s(null)},children:B.jsxs(A,{className:`w-[min(30rem,92vw)] overflow-y-auto`,children:[B.jsxs(E,{children:[B.jsxs(S,{children:[`Row filter for `,e.name]}),B.jsxs(w,{children:[`Match one column with `,B.jsx(`code`,{children:`eq`}),`. Enter a value or use `,B.jsx(`code`,{children:`$user_email`}),` for the signed-in person's email. The server uses the column type when saving the value.`]})]}),B.jsx(`div`,{className:`my-4 h-44 rounded-xl bg-background`,children:B.jsx(N.Suspense,{fallback:B.jsx(`p`,{className:`p-3`,children:`Opening editor…`}),children:o!=null&&B.jsx(d,{label:`Row filter`,compact:!0,columns:e.columns||[],value:o,onChange:s})})}),B.jsx(`p`,{role:`status`,className:`mb-4 text-sm text-muted-foreground`,children:c?`Use this filter to update the form, then save the role.`:`Choose a column from this table and match it to one value. Press Ctrl+Space for suggestions.`}),B.jsx(D,{type:`button`,disabled:!c||r,onClick:()=>{n(c),s(null)},children:`Use filter`})]})})]})}function U(){let e=I(!0),t=e.data?.extensions?.filter(e=>e.credential_scope===`installation`&&e.health&&![`healthy`,`unchecked`].includes(e.health.status));return e.error||!t?.length?null:B.jsxs(`p`,{role:`status`,className:`mb-3 text-sm text-warning`,children:[t.length===1?t[0].name+` needs attention.`:t.length+` shared connections need attention.`,` Check Connections in Capabilities.`]})}var r=()=>{let{bootstrap:e}=b(),t=p(),{canManage:n,storeBacked:r}=_(e),i=l()?.search,[o,c]=N.useState(()=>{let e=new URLSearchParams(i);return e.has(`extensions`)||e.has(`state`)&&(e.has(`code`)||e.has(`error`))?`extensions`:``}),R=m({queryKey:[`setup-details`],queryFn:a,enabled:n,staleTime:0});if(!n)return B.jsx(`div`,{className:`max-w-3xl`,children:B.jsx(g,{title:`Setup`,description:`Only an admin signed in with a DeepORG account can change this server's setup.`})});function V(){c(``),t.clear(),window.location.reload()}if(o===`extensions`)return B.jsxs(`div`,{className:`ui-stack max-w-3xl`,children:[B.jsx(D,{variant:`ghost`,className:`self-start`,onClick:()=>c(``),children:`Back to Setup`}),B.jsx(g,{title:`Installation capabilities`,description:`Share bots across accounts and choose which skills, tools and connectors they can use.`}),B.jsx(L,{setup:!0})]});if(o===`context`)return B.jsxs(`div`,{className:`ui-stack max-w-3xl`,children:[B.jsx(D,{variant:`ghost`,className:`self-start`,onClick:()=>c(``),children:`Back to Setup`}),B.jsx(u,{setup:!0})]});if(o===`database`)return B.jsx(s,{embedded:!0,askName:!0,onDone:V,onSkip:()=>c(``)});if(o===`model`)return B.jsx(T,{embedded:!0,onDone:V,onSkip:()=>c(``)});if(R.isLoading)return B.jsx(h,{});if(R.error)return B.jsx(f,{error:R.error});let{databases:W=[],model:Z={},people:C=[],invites:S=[],roles:j=[],access_revision:w,access_history:E=[]}=R.data||{},O=j.map(e=>e.name);return B.jsxs(`div`,{className:`ui-stack max-w-3xl`,children:[B.jsx(g,{title:`Setup`,description:`What this server is connected to, and who can sign in to it.`}),B.jsxs(v,{title:`Capabilities`,children:[B.jsx(`p`,{className:`my-2 text-sm text-muted-foreground`,children:`Share specialists and set access for primary bots and specialists across accounts.`}),B.jsx(U,{}),B.jsx(D,{variant:`secondary`,onClick:()=>c(`extensions`),children:`Manage capabilities`})]}),B.jsxs(v,{
 ```
 
-**File**: `serv/agent.openapi.json` (modified, +82/-83)
+**File**: `serv/web/build/assets/AdminSetup-HYQDEhiU.js` (removed, +0/-2)
 ```diff
-@@ -274,6 +274,18 @@
-         },
-         "type": "object"
-       },
-+      "AgentBotConfig": {
-+        "additionalProperties": false,
-+        "properties": {
-+          "extension_ids": {
-+            "items": {
-+              "type": "string"
-+            },
-+            "type": "array"
-+          }
-+        },
-+        "type": "object"
-+      },
-       "AgentBotPublication": {
-         "additionalProperties": false,
-         "properties": {
-@@ -486,6 +498,9 @@
-             },
-             "type": "array"
-           },
-+          "distribution": {
-+            "type": "string"
-+          },
-           "limited": {
-             "type": "boolean"
-           },
-@@ -514,6 +529,9 @@
-           "auth": {
-             "type": "string"
-           },
-+          "bot": {
-+            "$ref": "#/components/schemas/AgentBotConfig"
-+          },
-           "client_id": {
-             "type": "string"
-           },
-@@ -1603,6 +1621,8 @@
-           "action": {
-             "enum": [
-               "create",
-+              "assign",
-+              "unassign",
-               "retarget",
-               "recommend",
-               "withdraw",
-@@ -1634,6 +1654,9 @@
-           "auth": {
-             "type": "string"
-           },
-+          "bot": {
-+            "$ref": "#/components/schemas/AgentBotConfig"
-+          },
-           "client_id": {
-             "type": "string"
-           },
-@@ -1774,6 +1797,9 @@
-       "AgentExtensionView": {
-         "additionalProperties": false,
-         "properties": {
-+          "assigned": {
-+            "type": "boolean"
-+          },
-           "audience": {
-             "enum": [
-               "all",
-@@ -1802,6 +1828,9 @@
-             },
-             "type": "array"
-           },
-+          "bot": {
-+            "$ref": "#/components/schemas/AgentBotConfig"
-+          },
-           "can_govern": {
-             "type": "boolean"
-           },
-@@ -1852,6 +1881,9 @@
-           "name": {
-             "type": "string"
-           },
-+          "profile_backed": {
-+            "type": "boolean"
-+          },
-           "restricted": {
-             "type": "boolean"
-           },
-@@ -5941,87 +5973,6 @@
-       },
-       "x-graphjin-feature": "metrics"
-     },
--    "/api/v1/agent/profiles/default": {
--      "get": {
--        "operationId": "getDefaultBot",
--        "responses": {
--          "200": {
--            "content": {
--              "application/json": {
--                "schema": {
--                  "properties": {
--                    "profile": {
--                      "description": "The bot ID or an empty string for no bot.",
--                      "type": "string"
--                    }
--                  },
--                  "required": [
--                    "profile"
--                  ],
--                  "type": "object"
--                }
--              }
--            },
--            "description": "Default for new chats."
--          }
--        },
--        "summary": "Read your default bot for this account",
--        "tags": [
--          "agent"
--        ]
--      },
--      "put": {
--        "operationId": "setDefaultBot",
--        "requestBody": {
--          "content": {
--            "application/json": {
--              "schema": {
--                "properties": {
--                  "profile": {
--                    "description": "The bot ID or an empty string for no bot.",
--                    "type": "string"
--                  }
--                },
--                "required": [
--                  "profile"
--                ],
--                "type": "object"
--              }
--            }
--          },
--          "required": true
--        },
--        "responses": {
--          "204": {
--            "description": "Preference saved."
--          },
--          "404": {
--            "content": {
--              "application/json": {
--                "schema": {
--                  "properties": {
--                    "error": {
--                      "description": "What went wrong.",
--                      "type": "string"
--                    }
--                  },
--                  "required": [
--                    "error"
--                  ],
--                  "type": "object"
--                }
--              }
--            },
--            "description": "The bot is unavailable."
--          }
--        },
--        "summary": "Set or clear the bot for new chats",
--        "tags": [
--          "agent"
--        ]
--      },
--      "x-graphjin-feature": "profiles"
--    },
-     "/api/v1/agent/profiles/extensions": {
-       "get": {
-         "operationId": "getLeadExtensions",
-@@ -6394,7 +6345,7 @@
-             "description": "Could not load access settings."
-           }
-         },
--        "summary": "Preview your skills and connections in a web chat. Use default for the lead without a bot.",
-+        "summary": "Preview your skills and connections in a web chat. Use default for the primary bot.",
-         "tags": [
-           "agent"
-         ]
-@@ -6413,6 +6364,14
+@@ -1,2 +0,0 @@
+-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/CodeEditor-CxblAWB0.js","assets/index-6BfK7tmo.js","assets/index-B_shM38C.css","assets/copy-button-Bm6cDJvJ.js","assets/CodeEditor-e4wVm55a.css"])))=>i.map(i=>d[i]);
+-import{$n as e,B as t,D as n,E as r,G as i,Gn as a,H as o,I as s,Jn as c,K,Kn as u,M,N,Q,R as m,V,W,Z,Zn as v,_,et as b,f,h,it as C,j,lt as T,nt as E,rt as D,t as O,tr as k,tt as A,vt as w,z}from"./index-6BfK7tmo.js";import{n as x}from"./GraphQLBlock-B--tE-Ib.js";import{a as P,n as F}from"./LeadExtensions-BQDrRPPK.js";import I from"./OperatingContext-B0ahhNwS.js";var L=k(e(),1),R=v(),d=L.lazy(()=>O(()=>import(`./CodeEditor-CxblAWB0.js`).then(e=>e.t),__vite__mapDeps([0,1,2,3,4])));function B({table:e,rule:t,onApply:n,disabled:r}){let i=t.equals===`email`?`$user_email`:JSON.stringify(t.value),a=`{ ${t.column}: { eq: ${i} } }`,[o,s]=L.useState(null),c=o!=null&&function(e,t){let n=e.match(/^\s*\{\s*([A-Za-z_]\w*)\s*:\s*\{\s*eq\s*:\s*(\$user_email|"[^"\\\r\n\t]*"|true|false|-?\d+(?:\.\d+)?(?:[Ee][+-]?\d+)?)\s*\}\s*\}\s*$/);if(!n||!t.includes(n[1]))return null;let[,r,i]=n;if(i===`$user_email`)return{column:r,equals:`email`,value:``};let a=i.startsWith(`"`)?i.slice(1,-1).trim():i;return a?{column:r,equals:`value`,value:a}:null}(o,e.columns||[]);return R.jsxs(`div`,{className:`flex min-w-0 flex-wrap items-center gap-2 pl-4`,children:[R.jsx(`pre`,{className:`whitespace-pre-wrap break-all rounded-lg bg-accent px-3 py-2 text-xs`,children:R.jsx(x,{value:a})}),R.jsx(N,{type:`button`,size:`sm`,variant:`ghost`,disabled:r,onClick:()=>s(a),children:`Edit filter`}),R.jsx(b,{open:o!=null,onOpenChange:e=>{e||s(null)},children:R.jsxs(A,{className:`w-[min(30rem,92vw)] overflow-y-auto`,children:[R.jsxs(D,{children:[R.jsxs(C,{children:[`Row filter for `,e.name]}),R.jsxs(E,{children:[`Match one column with `,R.jsx(`code`,{children:`eq`}),`. Enter a value or use `,R.jsx(`code`,{children:`$user_email`}),` for the signed-in person's email. The server uses the column type when saving the value.`]})]}),R.jsx(`div`,{className:`my-4 h-44 rounded-xl bg-background`,children:R.jsx(L.Suspense,{fallback:R.jsx(`p`,{className:`p-3`,children:`Opening editor…`}),children:o!=null&&R.jsx(d,{label:`Row filter`,compact:!0,columns:e.columns||[],value:o,onChange:s})})}),R.jsx(`p`,{role:`status`,className:`mb-4 text-sm text-muted-foreground`,children:c?`Use this filter to update the form, then save the role.`:`Choose a column from this table and match it to one value. Press Ctrl+Space for suggestions.`}),R.jsx(N,{type:`button`,disabled:!c||r,onClick:()=>{n(c),s(null)},children:`Use filter`})]})})]})}function S(){let e=P(!0),t=e.data?.extensions?.filter(e=>e.credential_scope===`installation`&&e.health&&![`healthy`,`unchecked`].includes(e.health.status));return e.error||!t?.length?null:R.jsxs(`p`,{role:`status`,className:`mb-3 text-sm text-warning`,children:[t.length===1?t[0].name+` needs attention.`:t.length+` shared connections need attention.`,` Check Connections in Capabilities.`]})}var H=()=>{let{bootstrap:e}=T(),i=u(),{canManage:o,storeBacked:s}=t(e),M=c()?.search,[Q,m]=L.useState(()=>{let e=new URLSearchParams(M);return e.has(`extensions`)||e.has(`state`)&&(e.has(`code`)||e.has(`error`))?`extensions`:``}),V=a({queryKey:[`setup-details`],queryFn:K,enabled:o,staleTime:0});if(!o)return R.jsx(`div`,{className:`max-w-3xl`,children:R.jsx(_,{title:`Setup`,description:`Only an admin signed in with a DeepORG account can change this server's setup.`})});function W(){m(``),i.clear(),window.location.reload()}if(Q===`extensions`)return R.jsxs(`div`,{className:`ui-stack max-w-3xl`,children:[R.jsx(N,{variant:`ghost`,className:`self-start`,onClick:()=>m(``),children:`Back to Setup`}),R.jsx(_,{title:`Installation capabilities`,description:`Share bots across accounts and choose which skills, tools and connectors they can use.`}),R.jsx(F,{setup:!0})]});if(Q===`context`)return R.jsxs(`div`,{className:`ui-stack max-w-3xl`,children:[R.jsx(N,{variant:`ghost`,className:`self-start`,onClick:()=>m(``),children:`Back to Setup`}),R.jsx(I,{setup:!0})]});if(Q===`database`)return R.jsx(n,{embedded:!0,askName:!0,onDone:W,onSkip:()=>m(``)});if(Q===`model`)return R.jsx(r,{embedded:!0,onDone:W,onSkip:()=>m(``)});if(V.isLoading)return R.jsx(h,{});if(V.error)return R.jsx(f,{error:V.error});let{databases:Z=[],model:v={},people:b=[],invites:C=[],roles:j=[],access_revision:E,access_history:D=[]}=V.data||{},O=j.map(e=>e.name);return R.jsxs(`div`,{className:`ui-stack max-w-3xl`,children:[R.jsx(_,{title:`Setup`,description:`What this server is connected to, and who can sign in to it.`}),R.jsxs(`section`,{className:`ui-panel`,children:[R.jsx(`h2`,{className:`font-display text-[1.375rem] leading-tight`,children:`Capabilities`}),R.jsx(`p`,{className:`my-2 text-sm text-muted-foreground`,children:`Share specialists and set access for primary bots and specialists across accounts.`}),R.jsx(S,{}),R.jsx(N,{variant:`secondary`,onClick:()=>m(`extensions`),ch
 ```
 
-**File**: `serv/agent_openapi_test.go` (modified, +6/-17)
+**File**: `serv/web/build/assets/AgentChat-By9KEOIR.js` (removed, +0/-3)
 ```diff
-@@ -48,6 +48,7 @@ type agentRequestDoc struct {
- 
- // Each schema name a reflected Go type gets in components.schemas.
- var agentOpenAPITypeNames = map[reflect.Type]string{
-+	reflect.TypeOf(botConfig{}):             "AgentBotConfig",
- 	reflect.TypeOf(extensionDefinition{}):   "AgentCapabilityTemplate",
- 	reflect.TypeOf(capabilityKind{}):        "AgentCapabilityKind",
- 	reflect.TypeOf(capabilityRule{}):        "AgentCapabilityRule",
-@@ -257,7 +258,6 @@ func agentOpenAPIPaths() map[string]any {
- 	}
- 	text := func(description string) map[string]any { return prop("string", description) }
- 	botID := []any{pathParam("profile_id", "The agent_profile artifact ID.")}
--	preference := objectOf(map[string]any{"profile": text("The bot ID or an empty string for no bot.")}, "profile")
- 	revision := prop("integer", "Exact revision being reviewed.")
- 	shareThread := map[string]any{"name": "thread", "in": "query", "required": true, "schema": prop("string", "The thread ID.")}
- 	shareMode := map[string]any{"enum": []string{"prefix", "summary", "full"}}
-@@ -423,18 +423,6 @@ func agentOpenAPIPaths() map[string]any {
- 				},
- 			},
- 		},
--		routeAgentProfiles + "/default": map[string]any{
--			"x-graphjin-feature": "profiles",
--			"get": map[string]any{
--				"operationId": "getDefaultBot", "tags": agentTag, "summary": "Read your default bot for this account",
--				"responses": map[string]any{"200": jsonResponse("Default for new chats.", preference)},
--			},
--			"put": map[string]any{
--				"operationId": "setDefaultBot", "tags": agentTag, "summary": "Set or clear the bot for new chats",
--				"requestBody": body(preference),
--				"responses":   map[string]any{"204": map[string]any{"description": "Preference saved."}, "404": jsonResponse("The bot is unavailable.", errorBody())},
--			},
--		},
- 		routeAgentProfiles + "/publication": map[string]any{
- 			"x-graphjin-feature": "profiles",
- 			"get": map[string]any{
-@@ -457,7 +445,7 @@ func agentOpenAPIPaths() map[string]any {
- 		routeAgentProfiles + "/{profile_id}/access": map[string]any{
- 			"x-graphjin-feature": "profiles",
- 			"get": map[string]any{
--				"operationId": "getBotAccess", "tags": agentTag, "summary": "Preview your skills and connections in a web chat. Use default for the lead without a bot.", "parameters": botID,
-+				"operationId": "getBotAccess", "tags": agentTag, "summary": "Preview your skills and connections in a web chat. Use default for the primary bot.", "parameters": botID,
- 				"responses": map[string]any{
- 					"200": jsonResponse("Effective access for the current member.", ref("AgentEffectiveAccess")),
- 					"403": jsonResponse("Access unavailable.", errorBody()),
-@@ -470,15 +458,16 @@ func agentOpenAPIPaths() map[string]any {
- 		routeAgentProfiles + "/{profile_id}/memory": map[string]any{
- 			"x-graphjin-feature": "profiles",
- 			"get": map[string]any{
--				"operationId": "listBotMemories", "tags": agentTag, "summary": "List your private notes for a bot", "parameters": botID,
-+				"operationId": "listBotMemories", "tags": agentTag, "summary": "List your private notes for a bot", "parameters": append(botID, map[string]any{"name": "choices", "in": "query", "schema": text("Set to 1 to include personal notes available for selection.")}),
- 				"responses": map[string]any{"200": jsonResponse("Your notes.", objectOf(map[string]any{
- 					"enabled": prop("boolean", "Whether memory is enabled."), "can_suggest": prop("boolean", "Whether a note can be proposed as bot knowledge."),
-+					"mode": text("off, private, selected or personal."), "selected": map[string]any{"type": []string{"array", "null"}, "items": text("Revision-bound selection key.")}, "choices": map[string]any{"type": []string{"array", "null"}, "items": prop("object", "Personal note with selection key.")},
- 					"memories": arrayOf(objectOf(map[string]any{"id": text("Note ID."), "content": text("Note."), "updated_at": text("RFC 3339.")})),
- 				}, "enabled"))},
- 			},
- 			"post": map[string]any{
--				"operationId": "updateBotMemory", "tags": agentTag, "summary": "Remember or forget a private note", "parameters": botID,
--				"requestBody": body(objectOf(map[string]any{"content": text("New note."), "forget": text("ID of a note to remove.")})),
-+				"operationId": "updateBotMemory", "tags": agentTag, "summary": "Save or forget a note, or set personal memory access for this bot", "parameters": botID,
-+				"requestBody": body(objectOf(map[string]any{"mode": map[string]any{"type": "string", "enum": []string{"private", "off", "selected", "personal"}}, "selected": arrayOf(text("Personal note selection key.")), "content": text("New note."), "forget": text("ID of a note to remove.")})),
- 				"responses":   map[string]any{"204": map[string]any{"description": "Memory updated."}},
- 			},
- 		},
+@@ -1,3 +0,0 @@
+-import{$n as e,$t as ce,A as an,An as cc,At as i,C as a,Ct as o,Dn as s,F as c,Gn as l,Gt as u,Ht as d,Jn as f,Jt as p,Kn as m,Lt as h,M as g,N as _,Nt as v,On as y,Ot as b,P,Rn as ee,Rt as te,S,Sn as ne,T,Tn as re,U as ie,Un as ae,Wn as w,Wt as C,Xn as oe,Xt as E,Yn as se,Zn as t,at as le,b as ue,c as de,cn as et,ct as D,d as tt,et as O,f as nt,fn as k,h as rt,it,j as at,jn as ot,k as st,lt,mn as ct,nt as ut,on as dt,pn as en,q as tn,qn as A,qt as nn,rt as rn,st as I,tr as n,tt as on,u as M,ut as N,vn as sn,w as cn,x,yn as ln}from"./index-6BfK7tmo.js";import{A as un,C as dn,E as er,F as tr,L,M as nr,P as rr,V as ir,_ as ar,a as or,d as sr,i as cr,j,k as lr,o as ur,r as dr,s as ei,v as ti,y as ni}from"./agent-BqFdZwq2.js";import{t as ri}from"./BotAccess-B7E3x_rc.js";import{a as ii,c as ai,d as F,i as oi,l as R,m as si,o as ci,r as li,t as ui,u as di}from"./LeadExtensions-BQDrRPPK.js";import{t as z}from"./copy-button-Bm6cDJvJ.js";import{c as B,s as ea,t as ta}from"./Reviews-D-u8-XMz.js";import{a as na,g as V}from"./mission-DV-znh3D.js";import{t as ra}from"./BusinessDefinitions-D-bgG6FX.js";import{t as ia}from"./markdown-content-DGpj4G8m.js";import{t as aa}from"./GraphQLBlock-B--tE-Ib.js";import{t as oa}from"./MetricSuggestions-Ci3XRRZH.js";import{_ as H,s as sa,t as ca,y as la}from"./DocumentSheet-BDZusbCL.js";import{t as ua}from"./ContextTools-DrJyPwkV.js";var U=n(e(),1),W=t(),da=`/user/bots?extensions=1`,eo=e=>[`account`,`installation`].includes(e.credential_scope),G=e=>e.health&&![`healthy`,`unchecked`].includes(e.health),to={connect:`Connect`,choose_tools:`Choose tools`,sign_in:`Reconnect`,tools_changed:`Reconnect`};function K(e,t=!0){let n=D();return l({queryKey:[`lead-extensions`,I(n),`chat-access`,e||`default`],queryFn:()=>or(n.accountId,e||`default`,`access?chat=1`),enabled:t,staleTime:0,retry:!1})}function no({item:e,open:t}){return e.kind===`mcp`?e.reason===`managed_only`&&e.scope===`personal`?W.jsx(_,{type:`button`,size:`sm`,variant:`outline`,onClick:t,children:`Review recommendation`}):eo(e)?e.reason!==`waiting_admin`&&!G(e)?null:e.manage?W.jsx(_,{as:A,size:`sm`,to:(e.credential_scope===`installation`?`/admin/setup?extensions=1`:da)+`&connector=`+encodeURIComponent(e.id),children:`Manage connection`}):W.jsxs(`p`,{children:[F[e.credential_scope],` manages this connection.`]}):e.reason&&!to[e.reason]?null:W.jsx(_,{type:`button`,size:`sm`,variant:e.reason||G(e)?`secondary`:`ghost`,onClick:t,children:to[e.reason||e.health]||(G(e)?`Check connection`:`View tools`)}):null}function ro({bot:e,name:t,onOpen:n}){let[r,i]=U.useState(!1),a=U.useRef(null),o=U.useRef(null),s=U.useId(),c=K(e,r);U.useEffect(()=>{if(!r)return;function e(e){a.current?.contains(e.target)||i(!1)}return document.addEventListener(`pointerdown`,e),document.addEventListener(`focusin`,e),()=>{document.removeEventListener(`pointerdown`,e),document.removeEventListener(`focusin`,e)}},[r]);let l=[[],[],[]];for(let e of c.data?.items||[])l[to[e.reason]||[`waiting_admin`,`managed_only`].includes(e.reason)||G(e)?0:e.reason?2:1].push(e);return W.jsxs(`div`,{ref:a,className:`relative`,onKeyDown:e=>{e.key===`Escape`&&r&&(e.preventDefault(),i(!1),o.current?.focus())},children:[W.jsxs(_,{ref:o,type:`button`,size:`sm`,variant:`ghost`,"aria-label":`Capabilities`,"aria-expanded":r,"aria-controls":r?s:void 0,onClick:()=>i(!r),children:[W.jsx(sn,{"aria-hidden":`true`}),W.jsx(`span`,{className:`hidden sm:inline`,children:`Capabilities`})]}),r&&W.jsxs(`section`,{id:s,"aria-label":`Bot capabilities`,className:`absolute bottom-full left-0 z-30 mb-2 max-h-[min(55dvh,30rem)] w-[min(22rem,80vw)] overflow-auto overscroll-contain rounded-xl border border-border bg-raised p-4 text-sm shadow-lg`,children:[W.jsxs(`header`,{className:`flex items-center justify-between gap-3`,children:[W.jsx(`h3`,{className:`min-w-0 break-words font-semibold`,children:t||(e?`Custom bot`:`Primary bot`)}),W.jsx(A,{className:`text-sm text-brand hover:underline`,to:da,children:`Manage`})]}),c.error?W.jsx(`p`,{role:`alert`,children:c.error.message}):c.isFetching?W.jsx(`p`,{children:`Checking access…`}):c.data?.items?.length?l.map((t,r)=>{if(!t.length)return null;let a=[`Needs attention`,`Available`,`Unavailable`][r]+` (`+t.length+`)`,s=W.jsx(`ul`,{children:t.map((t,r)=>W.jsx(ri,{item:t,compact:!0,children:t.kind===`mcp`&&W.jsx(no,{item:t,open:()=>{i(!1),o.current?.focus(),n({id:t.id,version:t.version,bot:e})}})},t.id||r))});return r===2?W.jsxs(`details`,{className:`mt-3`,children:[W.jsx(`summary`,{className:`cursor-pointer font-medium`,children:a}),s]},r):W.jsxs(`section`,{className:`mt-4`,children:[W.jsx(`h4`,{className:r?`font-medium`:`font-medium text-warning`,children:a}),s]},r)}):W.jsx(`p`,{children:`No capabilities available for this bot.`})]})]})}function io(e,t){return!e.error&&e.data?.items?.find(e=>e.kind===`mcp`&&e.id===t.id&&e.version===t.version)}function ao({request:e,name:t,onOpen:n,onContinue:r}){let i=K(e.bot),a=io(i,e);if(i.isFetching)return null;if(i.erro
 ```
 
-**File**: `serv/agent_profiles.go` (modified, +3/-7)
+**File**: `serv/web/build/assets/AgentChat-Bz7-kqDp.css` (removed, +0/-1)
 ```diff
-@@ -155,7 +155,7 @@ func (h artifactControlPlane) upsertAgentProfile(ctx context.Context, root core.
- 			tier = annotationTierObserved
- 		}
- 	} else if source := stringInput(root.Input, "target_ref", ""); source != "" {
--		live, err := s.visibleProfileRow(ctx, source)
-+		live, err := s.visibleProfileArtifact(ctx, source)
- 		if err != nil || live == nil || s.workspaceDirectory == nil || !s.workspaceRowAllowed(ctx, live) ||
- 			stringMapValue(live, "tier") != annotationTierApproved || profileRunsAs(live) != "" {
- 			return nil, errProfileNotFound
-@@ -237,8 +237,8 @@ func (s *graphjinService) enforceProfileLimit(ctx context.Context, ownerID strin
- 	return nil
- }
- 
--// visibleProfileRow returns one profile the caller may use, or nil.
--func (s *graphjinService) visibleProfileRow(ctx context.Context, id string) (map[string]any, error) {
-+// visibleProfileArtifact checks ownership and publication before capability policy.
-+func (s *graphjinService) visibleProfileArtifact(ctx context.Context, id string) (map[string]any, error) {
- 	id = strings.TrimSpace(id)
- 	ownerID, ok := artifactUserID(ctx)
- 	if id == "" || !ok || !s.nativeSystemRootAccess(ctx, artifactsRootTable, systemActionRead) || !core.SourceAccessStillCurrent(ctx) {
-@@ -399,10 +399,6 @@ func (s1 *HttpService) apiV1AgentProfiles() http.Handler {
- 			s.serveExtensions(ctx, w, r, connectorHTTP)
- 			return
- 		}
--		if strings.TrimSuffix(r.URL.Path, "/") == routeAgentProfiles+"/default" {
--			s.serveProfileDefault(ctx, w, r)
--			return
--		}
- 		id, action, _ := strings.Cut(strings.Trim(strings.TrimPrefix(r.URL.Path, routeAgentProfiles), "/"), "/")
- 		if id != "" && action == "access" && r.Method == http.MethodGet {
- 			s.serveEffectiveAccess(ctx, w, r, id)
+@@ -1 +0,0 @@
+-.thread-doc{width:min(100%,550px);min-width:0;color:var(--foreground);border-left:2px solid color-mix(in srgb,var(--brand) 65%,transparent);background:color-mix(in srgb,var(--muted) 52%,transparent);border-radius:0 9px 9px 0;padding:10px 14px;font-size:13px}.thread-doc>button{cursor:pointer;text-align:left;width:100%;color:var(--muted-foreground);align-items:center;gap:9px;line-height:1.5;display:flex}.thread-doc>button>svg{flex:none}.thread-doc>button>span{flex:1;min-width:0}.thread-doc :is(strong,small,td,th,.thread-bar span){text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.thread-doc strong,.thread-doc small{display:block}.thread-doc strong{color:var(--foreground);font-weight:580}.thread-doc small{font-size:12px}.thread-doc>button:hover :is(strong,svg){color:var(--brand)}.thread-preview{grid-template-columns:minmax(0,1fr);gap:6px;min-width:0;margin-top:8px;display:grid}.thread-preview :is(p,blockquote){-webkit-line-clamp:3;white-space:pre-line;overflow-wrap:anywhere;-webkit-box-orient:vertical;line-height:1.5;display:-webkit-box;overflow:hidden}.thread-preview blockquote{font-style:italic}.thread-excerpt table{table-layout:fixed;text-align:left;width:100%;font-size:12px}.thread-excerpt th{color:var(--muted-foreground);font-weight:480}.thread-excerpt :is(th,td){padding:6px 6px 6px 0}.thread-excerpt :is(td,th):first-child{width:54%}.thread-excerpt .record-tag{text-overflow:ellipsis;vertical-align:middle;max-width:100%;display:inline-block;overflow:hidden}.thread-excerpt tbody tr:not(:last-child),.thread-excerpt thead{border-bottom:1px solid var(--border)}.thread-preview .record-asset{justify-self:start}.thread-preview .record-asset img{max-height:155px}.thread-bar{grid-template-columns:minmax(60px,30%) 1fr auto;align-items:center;gap:8px;font-size:12px;display:grid}.thread-bar i{background:var(--brand);border-radius:4px;height:6px}.thread-doc[data-compact=true]{background:0 0;border:0;flex:1;width:auto;padding:2px 0}.thread-doc[data-compact=true] strong{display:none}.thread-doc[data-compact=true] .thread-preview{margin:1px 20px 0 26px;font-size:12px}.thread-doc[data-compact=true] .thread-preview :is(p,blockquote){-webkit-line-clamp:1}
 ```
 
-**File**: `serv/artifacts.go` (modified, +25/-1)
+**File**: `serv/web/build/assets/AgentChat-CSADqKtt.css` (added, +1/-0)
 ```diff
-@@ -7,6 +7,7 @@ import (
- 	"encoding/hex"
- 	"encoding/json"
- 	"fmt"
-+	"slices"
- 	"strings"
- 
- 	"time"
-@@ -114,6 +115,17 @@ func (h artifactControlPlane) queryRows(ctx context.Context, root core.ManagedQu
- 	if err != nil {
- 		return nil, err
- 	}
-+	if kind := stringWhere(root.Where, "kind"); (kind == "" || kind == artifactKindAgentProfile) && h.service.profilesEnabled() {
-+		rows, err = h.service.projectBotCapabilities(ctx, rows)
-+		if err != nil {
-+			return nil, err
-+		}
-+	}
-+	// Agent tools must not bypass the bot-specific recall path by listing
-+	// primary memories directly (including during a read-only bot test).
-+	if _, scoped := ctx.Value(botMemoryKey{}).(string); scoped {
-+		rows = slices.DeleteFunc(rows, func(row map[string]any) bool { return stringMapValue(row, "kind") == artifactKindMemory })
-+	}
- 	return applyManagedQuery(rows, root), nil
- }
- 
-@@ -155,6 +167,9 @@ func ownsArtifactRow(row map[string]any, userID, accountID string) bool {
- }
- 
- func (h artifactControlPlane) dbArtifactRows(ctx context.Context) ([]map[string]any, error) {
-+	return h.scopedArtifactRows(ctx, "")
-+}
-+func (h artifactControlPlane) scopedArtifactRows(ctx context.Context, kind string) ([]map[string]any, error) {
- 	s := h.service
- 	if _, _, _, ok := s.artifactDB(); !ok {
- 		return nil, nil
-@@ -167,6 +182,9 @@ func (h artifactControlPlane) dbArtifactRows(ctx context.Context) ([]map[string]
- 	admin := s.identityRoleIsAdmin(ctx)
- 	ctx = s.restoreLabelResolver(ctx)
- 	query := s.storeQuery("artifacts", artifactStoreFields).Where(artifactLabelRows(ctx))
-+	if kind != "" {
-+		query = query.Where(gql.Eq("kind", kind))
-+	}
- 	owner := gql.Eq("owner_id", userID)
- 	shared := gql.Eq("visibility", "account")
- 	if s.workspaceDirectory != nil {
-@@ -193,7 +211,7 @@ func (h artifactControlPlane) dbArtifactRows(ctx context.Context) ([]map[string]
- 		}
- 		accountID := stringMapValue(row, "account_id")
- 		callerAccount := workAccountID(ctx)
--		visible := admin || ownsArtifactRow(row, userID, callerAccount) || (visibility == "account" && (accountID == "" || accountID == callerAccount))
-+		visible := (admin && stringMapValue(row, "kind") != artifactKindAgentProfile) || ownsArtifactRow(row, userID, callerAccount) || (visibility == "account" && (accountID == "" || accountID == callerAccount))
- 		if s.workspaceDirectory != nil {
- 			visible = accountID == callerAccount && (admin || visibility == "account" || matchesThreadOwner(row, userID, callerAccount))
- 			if isPublishableArtifact(stringMapValue(row, "kind")) {
-@@ -266,6 +284,9 @@ func (h artifactControlPlane) upsertArtifact(ctx context.Context, root core.Mana
- 		return h.upsertAnnotation(ctx, root, requestedExisting)
- 	}
- 	if requestedKind == artifactKindMemory || normalizeArtifactKind(stringMapValue(requestedExisting, "kind")) == artifactKindMemory {
-+		if _, scoped := ctx.Value(botMemoryKey{}).(string); scoped {
-+			return nil, errMemoryNotFound
-+		}
- 		return h.upsertMemory(ctx, root, requestedExisting)
- 	}
- 	if requestedKind == artifactKindAgentProfile || normalizeArtifactKind(stringMapValue(requestedExisting, "kind")) == artifactKindAgentProfile {
-@@ -402,6 +423,9 @@ func (h artifactControlPlane) deleteArtifact(ctx context.Context, root core.Mana
- 		return map[string]any{"id": id, "deleted": true}, nil
- 	}
- 	existingKind := stringMapValue(existing, "kind")
-+	if _, scoped := ctx.Value(botMemoryKey{}).(string); scoped && existingKind == artifactKindMemory {
-+		return nil, errMemoryNotFound
-+	}
- 	if existingKind == artifactKindAgentProfile || s.workspaceDirectory != nil && existingKind == artifactKindSkill {
- 		if s.workspaceDirectory != nil && !matchesThreadOwner(existing, ownerID, accountID) {
- 			return map[string]any{"id": id, "deleted": true}, nil
+@@ -0,0 +1 @@
++.thread-doc{width:min(100%,550px);min-width:0;color:var(--foreground);border-left:2px solid color-mix(in srgb,var(--brand) 65%,transparent);background:color-mix(in srgb,var(--muted) 52%,transparent);border-radius:0 9px 9px 0;padding:10px 14px;font-size:13px}.thread-doc>button{color:var(--muted-foreground);gap:9px;line-height:1.5;display:flex}.thread-doc>button>svg{flex:none}.thread-doc>button>span{flex:1;min-width:0}.thread-doc :is(strong,small,td,th,.thread-bar span){text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.thread-doc strong,.thread-doc small{display:block}.thread-doc strong{color:var(--foreground);font-weight:580}.thread-doc small{font-size:12px}.thread-doc>button:hover :is(strong,svg){color:var(--brand)}.thread-preview{grid-template-columns:minmax(0,1fr);gap:6px;min-width:0;margin-top:8px;display:grid}.thread-preview :is(p,blockquote){-webkit-line-clamp:3;white-space:pre-line;overflow-wrap:anywhere;-webkit-box-orient:vertical;line-height:1.5;display:-webkit-box;overflow:hidden}.thread-preview blockquote{font-style:italic}.thread-excerpt table{table-layout:fixed;text-align:left;width:100%;font-size:12px}.thread-excerpt th{color:var(--muted-foreground);font-weight:480}.thread-excerpt :is(th,td){padding:6px 6px 6px 0}.thread-excerpt :is(td,th):first-child{width:54%}.thread-excerpt .record-tag{text-overflow:ellipsis;vertical-align:middle;max-width:100%;display:inline-block;overflow:hidden}.thread-excerpt tbody tr:not(:last-child),.thread-excerpt thead{border-bottom:1px solid var(--border)}.thread-preview .record-asset{justify-self:start}.thread-preview .record-asset img{max-height:155px}.thread-bar{grid-template-columns:minmax(60px,30%) 1fr auto;align-items:center;gap:8px;font-size:12px;display:grid}.thread-bar i{background:var(--brand);border-radius:4px;height:6px}.thread-doc[data-compact=true]{background:0 0;border:0;flex:1;width:auto;padding:2px 0}.thread-doc[data-compact=true] strong{display:none}.thread-doc[data-compact=true] .thread-preview{margin:1px 20px 0 26px;font-size:12px}.thread-doc[data-compact=true] .thread-preview :is(p,blockquote){-webkit-line-clamp:1}
 ```
 
-**File**: `serv/bot_actions.go` (modified, +26/-7)
+**File**: `serv/web/build/assets/AgentChat-wDDlanSm.js` (added, +3/-0)
 ```diff
-@@ -34,9 +34,22 @@ func (s *graphjinService) serveBotAction(ctx context.Context, w http.ResponseWri
- 			workspaceError(w, http.StatusNotFound, "Bot memory unavailable.")
- 			return
- 		}
--		canSuggest := s.workspaceDirectory != nil && s.workspaceRowAllowed(ctx, profile) &&
-+		choice, err := s.botMemoryChoice(ctx, id)
-+		if err != nil {
-+			workspaceError(w, 503, "Cannot load memory settings.")
-+			return
-+		}
-+		var options []map[string]any
-+		if r.URL.Query().Get("choices") == "1" {
-+			options, err = s.personalBotNotes(ctx)
-+			if err != nil || !core.SourceAccessStillCurrent(ctx) {
-+				workspaceError(w, 403, "Cannot load personal notes.")
-+				return
-+			}
-+		}
-+		canSuggest := !strings.HasPrefix(id, "ext_") && s.workspaceDirectory != nil && s.workspaceRowAllowed(ctx, profile) &&
- 			stringMapValue(profile, "tier") == annotationTierApproved && profileRunsAs(profile) == ""
--		writeJSONStatus(w, http.StatusOK, map[string]any{"enabled": true, "memories": rows, "can_suggest": canSuggest})
-+		writeJSONStatus(w, http.StatusOK, map[string]any{"enabled": true, "memories": rows, "can_suggest": canSuggest, "mode": choice.Mode, "selected": choice.Selected, "choices": options})
- 		return
- 	}
- 	if r.Method != http.MethodPost {
-@@ -49,10 +62,12 @@ func (s *graphjinService) serveBotAction(ctx context.Context, w http.ResponseWri
- 	}
- 	extendDeadlineForAgent(w, s.conf())
- 	var input struct {
--		Content  string `json:"content"`
--		Forget   string `json:"forget"`
--		Revision int64  `json:"revision"`
--		Question string `json:"question"`
-+		Mode     string   `json:"mode"`
-+		Selected []string `json:"selected"`
-+		Content  string   `json:"content"`
-+		Forget   string   `json:"forget"`
-+		Revision int64    `json:"revision"`
-+		Question string   `json:"question"`
- 	}
- 	dec := json.NewDecoder(http.MaxBytesReader(w, r.Body, 16<<10))
- 	dec.DisallowUnknownFields()
-@@ -67,7 +82,11 @@ func (s *graphjinService) serveBotAction(ctx context.Context, w http.ResponseWri
- 		s.testBot(ctx, w, id, input.Revision, strings.TrimSpace(input.Question))
- 	case "memory":
- 		var err error
--		if input.Forget != "" {
-+		if input.Mode != "" && input.Content == "" && input.Forget == "" {
-+			err = s.changeBotMemory(ctx, id, input.Mode, input.Selected)
-+		} else if input.Mode != "" || input.Selected != nil || input.Forget != "" && input.Content != "" {
-+			err = errMemoryNotFound
-+		} else if input.Forget != "" {
- 			err = s.forgetBotMemory(ctx, id, input.Forget)
- 		} else {
- 			_, err = s.saveBotMemory(ctx, id, input.Content)
+@@ -0,0 +1,3 @@
++import{$n as oe,A as tn,Bt as rn,C as sc,Cn as i,E as a,En as o,Et as s,F as c,Fn as l,Gt as u,Hn as d,It as f,Jn as p,Jt as m,M as h,Mn as g,N as _,Nt as v,P,Pn as b,Qn as ee,Qt as R,Sn as S,T,U as te,Vt as ne,Xn as re,Yn as ie,Zn as w,Zt as ae,_n as C,ar as e,at as se,b as ce,c as le,ct as E,d as ue,dt as D,en as O,er as de,et,f as tt,fn as k,ft as nt,gn as A,h as nn,it,j as at,jn as z,jt as ot,kn as st,nt as ct,pt as M,q as lt,qn as ut,qt as dt,rn as en,rr as t,rt,st as N,tr as n,tt as an,u as y,un as F,ut as I,vn as on,w as sn,x}from"./index-Bru0Z6eS.js";import{A as cn,C as ln,E as un,F as dn,L,M as er,P as tr,V as nr,_ as rr,a as ir,d as ar,i as or,j,k as sr,o as cr,r as lr,s as ur,v as dr,y as ei}from"./agent-Div9aw4G.js";import{t as ti}from"./BotAccess-D08-6SvY.js";import{a as ni,c as ri,d as B,i as ii,l as V,m as ai,o as oi,r as si,t as ci,u as li}from"./LeadExtensions-f5kSOjrZ.js";import{t as H}from"./copy-button-CKDbmcIw.js";import{c as U,s as ui,t as di}from"./Reviews-UER6mBHl.js";import{a as ea,g as ta}from"./mission-DbPkRrlW.js";import{t as na}from"./BusinessDefinitions-qHcBwofg.js";import{t as ra}from"./markdown-content-xSOKIG6w.js";import{t as ia}from"./GraphQLBlock-9VUZ5PRJ.js";import{t as aa}from"./MetricSuggestions-DYwpOmf_.js";import{_ as W,s as oa,t as sa,y as ca}from"./DocumentSheet-CLrakdy1.js";import{t as la}from"./ContextTools-DWu6Nf61.js";var G=e(t(),1),K=n(),ua=`/user/bots?extensions=1`,da=e=>[`account`,`installation`].includes(e.credential_scope),q=e=>e.health&&![`healthy`,`unchecked`].includes(e.health),eo={connect:`Connect`,choose_tools:`Choose tools`,sign_in:`Reconnect`,tools_changed:`Reconnect`};function J(e,t=!0){let n=D();return ie({queryKey:[`lead-extensions`,I(n),`chat-access`,e||`default`],queryFn:()=>ir(n.accountId,e||`default`,`access?chat=1`),enabled:t,staleTime:0,retry:!1})}function to({item:e,open:t}){return e.kind===`mcp`?e.reason===`managed_only`&&e.scope===`personal`?K.jsx(N,{type:`button`,size:`sm`,variant:`outline`,onClick:t,children:`Review recommendation`}):da(e)?e.reason!==`waiting_admin`&&!q(e)?null:e.manage?K.jsx(N,{as:w,size:`sm`,to:(e.credential_scope===`installation`?`/admin/setup?extensions=1`:ua)+`&connector=`+encodeURIComponent(e.id),children:`Manage connection`}):K.jsxs(`p`,{children:[B[e.credential_scope],` manages this connection.`]}):e.reason&&!eo[e.reason]?null:K.jsx(N,{type:`button`,size:`sm`,variant:e.reason||q(e)?`secondary`:`ghost`,onClick:t,children:eo[e.reason||e.health]||(q(e)?`Check connection`:`View tools`)}):null}function no({bot:e,name:t,onOpen:n}){let[r,i]=G.useState(!1),a=G.useRef(null),o=G.useRef(null),s=G.useId(),c=J(e,r);G.useEffect(()=>{if(!r)return;function e(e){a.current?.contains(e.target)||i(!1)}return document.addEventListener(`pointerdown`,e),document.addEventListener(`focusin`,e),()=>{document.removeEventListener(`pointerdown`,e),document.removeEventListener(`focusin`,e)}},[r]);let l=[[],[],[]];for(let e of c.data?.items||[])l[eo[e.reason]||[`waiting_admin`,`managed_only`].includes(e.reason)||q(e)?0:e.reason?2:1].push(e);return K.jsxs(`div`,{ref:a,className:`relative`,onKeyDown:e=>{e.key===`Escape`&&r&&(e.preventDefault(),i(!1),o.current?.focus())},children:[K.jsxs(N,{ref:o,type:`button`,size:`sm`,variant:`ghost`,"aria-label":`Capabilities`,"aria-expanded":r,"aria-controls":r?s:void 0,onClick:()=>i(!r),children:[K.jsx(S,{"aria-hidden":`true`}),K.jsx(`span`,{className:`hidden sm:inline`,children:`Capabilities`})]}),r&&K.jsxs(`section`,{id:s,"aria-label":`Bot capabilities`,className:`absolute bottom-full left-0 z-30 mb-2 max-h-[min(55dvh,30rem)] w-[min(22rem,80vw)] overflow-auto overscroll-contain rounded-xl border border-border bg-raised p-4 text-sm shadow-lg`,children:[K.jsxs(`header`,{className:`flex items-center justify-between gap-3`,children:[K.jsx(`h3`,{className:`min-w-0 break-words font-semibold`,children:t||(e?`Custom bot`:`Primary bot`)}),K.jsx(w,{className:`text-sm text-brand hover:underline`,to:ua,children:`Manage`})]}),c.error?K.jsx(`p`,{role:`alert`,children:c.error.message}):c.isFetching?K.jsx(`p`,{children:`Checking access…`}):c.data?.items?.length?l.map((t,r)=>{if(!t.length)return null;let a=[`Needs attention`,`Available`,`Unavailable`][r]+` (`+t.length+`)`,s=K.jsx(`ul`,{children:t.map((t,r)=>K.jsx(ti,{item:t,compact:!0,children:t.kind===`mcp`&&K.jsx(to,{item:t,open:()=>{i(!1),o.current?.focus(),n({id:t.id,version:t.version,bot:e})}})},t.id||r))});return r===2?K.jsxs(`details`,{className:`mt-3`,children:[K.jsx(`summary`,{className:`cursor-pointer font-medium`,children:a}),s]},r):K.jsxs(`section`,{className:`mt-4`,children:[K.jsx(`h4`,{className:r?`font-medium`:`font-medium text-warning`,children:a}),s]},r)}):K.jsx(`p`,{children:`No capabilities available for this bot.`})]})]})}function ro(e,t){return!e.error&&e.data?.items?.find(e=>e.kind===`mcp`&&e.id===t.id&&e.version===t.version)}function io({request:e,name:t,onOpen:n,onContinue:r}){let i=J(e.bot),a=ro(i,e);if(i.isFetching)return null;if
 ```
 
-**File**: `serv/bot_capability.go` (added, +384/-0)
+**File**: `serv/web/build/assets/BotAccess-B7E3x_rc.js` (removed, +0/-1)
 ```diff
-@@ -0,0 +1,384 @@
-+package serv
-+
-+import (
-+	"context"
-+	"database/sql"
-+	"encoding/json"
-+	"errors"
-+	"slices"
-+	"strconv"
-+	"strings"
-+
-+	"github.com/dosco/graphjin/core/v4"
-+	"github.com/dosco/graphjin/core/v4/gql"
-+)
-+
-+// A bot is assigned to a person, never attached to another bot. Target
-+// controls initial assignment independently of the definition's audience.
-+func validCapabilityTarget(kind, target string) bool {
-+	if kind == "bot" {
-+		return target == "required" || target == "default" || target == "available"
-+	}
-+	return slices.Contains(extensionTargets, target)
-+}
-+
-+type botConfig struct {
-+	ExtensionIDs []string `json:"extension_ids,omitempty"`
-+}
-+
-+// Validate every pin for every recipient, including when a personal
-+// recommendation is promoted or an administrator widens its audience.
-+func (st extensionStore) checkBotPins(ctx context.Context, tx *sql.Tx, v extensionView) error {
-+	if v.Bot == nil {
-+		return nil
-+	}
-+	ids := v.Bot.ExtensionIDs
-+	if v.Kind != "bot" || len(ids) > 8 {
-+		return errSkillAudience
-+	}
-+	account, owner := workAccountID(ctx), ""
-+	labels := []string{""}
-+	switch v.Scope {
-+	case "personal":
-+		owner = st.owner
-+		labels[0] = workspaceScope(ctx).label
-+	case "account":
-+		if v.Audience == "labels" {
-+			labels = v.LabelIDs
-+		}
-+	case "installation":
-+		account = ""
-+	}
-+	defs, err := st.readDefinitions(ctx, tx, account, owner)
-+	if err != nil {
-+		return err
-+	}
-+	for _, label := range labels {
-+		if checkExtensionPins(defs, ids, label) != nil {
-+			return errSkillAudience
-+		}
-+	}
-+	return nil
-+}
-+
-+func validateBotCapability(in *extensionCommand, _ extensionStore) bool {
-+	in.Description = strings.TrimSpace(in.Description)
-+	in.Content = strings.TrimSpace(in.Content)
-+	return in.URL+in.Auth+in.ClientID+in.Scopes == "" && in.Name != "" && len(in.Name) <= maxProfileNameBytes && in.Content != "" && len(in.Content) <= maxProfileInstructionsBytes && len(in.Description) <= 300
-+}
-+
-+// Personal choices live in a separate capability_rules scope. Neither
-+// publication nor the admin directory reads the member's memory selections.
-+type botChoice struct {
-+	Assigned *bool    `json:"assigned,omitempty"`
-+	Mode     string   `json:"mode,omitempty"`
-+	Selected []string `json:"selected,omitempty"`
-+	version  string
-+}
-+
-+func botChoiceScope(ctx context.Context) (string, error) {
-+	label, err := activeLabel(ctx)
-+	if err != nil {
-+		return "", err
-+	}
-+	return "bot:" + storageKeyForLabel(label.key, capabilityMemberKey(ctx)), nil
-+}
-+
-+var readBotChoice = mustStoreRows(rulesAtScope.Where(gql.Match(cr.CapabilityID, "eq", gql.Param("v2"))).Select(cr.Version, cr.Settings))
-+
-+func (st extensionStore) choice(ctx context.Context, db accessQueryer, id string) (botChoice, error) {
-+	scope, err := botChoiceScope(ctx)
-+	if err != nil {
-+		return botChoice{}, err
-+	}
-+	var c botChoice
-+	var raw string
-+	err = st.stmt(readBotChoice).Row(ctx, db, scope, id).Scan(&c.version, &raw)
-+	if errors.Is(err, sql.ErrNoRows) {
-+		return c, nil
-+	}
-+	if err != nil {
-+		return c, err
-+	}
-+	err = json.Unmarshal([]byte(raw), &c)
-+	return c, err
-+}
-+
-+func (st extensionStore) updateChoice(ctx context.Context, id string, edit func(*botChoice)) error {
-+	scope, err := botChoiceScope(ctx)
-+	if err != nil {
-+		return err
-+	}
-+	return st.change(ctx, func(tx *sql.Tx) error {
-+		if err := st.lockBot(ctx, tx, id); err != nil {
-+			return err
-+		}
-+		c, err := st.choice(ctx, tx, id)
-+		if err != nil {
-+			return err
-+		}
-+		edit(&c)
-+		return st.putScopedRule(ctx, tx, scope, id, c.version, c)
-+	})
-+}
-+
-+var extensionBotRow = gql.Rows(cc).Where(gql.Match(cc.ID, "eq", gql.Param("v1"))).Select(cc.ID)
-+var checkExtensionBot = mustStoreRows(extensionBotRow)
-+var lockExtensionBot = mustStoreRows(extensionBotRow.LockForUpdate())
-+
-+func (st extensionStore) lockBot(ctx context.Context, tx *sql.Tx, id string) error {
-+	check, lock := checkBotForMemory, lockBotForMemory
-+	if strings.HasPrefix(id, "ext_") {
-+		check, lock = checkExtensionBot, lockExtensionBot
-+	}
-+	if normalizeDBType(st.kind) == "sqlite" {
-+		lock = check
-+	}
-+	var current string
-+	return st.stmt(lock).Row(ctx, tx, id).Scan(&current)
-+}
-+
-+// Preserve the rich editor, revision checks and publication grants of
-+// existing profiles. Only project rows authorized by the artifact reader.
-+// A proposed revision is never a second assignable bot.
-+func (st extensionStore) botViews(ctx context.Context, defs []extensionView, rows []map[string]any) ([]extensionView, error) {
-+	if st.setup {
-+		return defs, nil
-+	}
-+	var profiles []extensionView
-+	for _, row := range rows {
-+		if stringMapValue(row, "kind") != artifactKindAgentProfile || stringMapValue(row, "target_ref") != "" {
-+			continue
-+		}
-+		scope := "personal"
-+		if stringMapValue(row, "tier") == annotationTierApproved {
-+			scope = "account"
-+		}
-+		meta := readProfileMetadata(row)
-+		v := extensionView{
-+			ProfileBacked: true,
-+			ID:            stringMapValue(row, "id"), Version: stringMapValue(row,
+@@ -1 +0,0 @@
+-import{$n as e,Gn as t,Lt as n,N as r,Zn as i,dn as v,h,j as s,tr as d,vn as g}from"./index-6BfK7tmo.js";import{a}from"./agent-BqFdZwq2.js";import{c,f,h as _,l,m,o,p,u}from"./LeadExtensions-BQDrRPPK.js";var y=d(e(),1),b=i(),x={...m,library:`Skills library`},S={..._,on_demand:`On demand`,pinned:`Pinned to this bot`},C={memory_off:`Memory is off for this bot.`,...p,missing_pin:`The bot owner selected an item that was removed or is outside your access.`,shadowed_installation:`A setup admin already manages this name or server.`,shadowed_account:`An account admin already manages this name or server.`,reserved_name:`An admin manages a skill with this name.`,label:`You can manage this item, but your access label excludes it.`,default_only:`Only the primary bot can use this.`,custom_only:`Choose a custom bot to use this.`,not_selected:`The bot owner hasn’t selected this item.`,connect:`Connect in Capabilities to get started.`,choose_tools:`Choose tools in Capabilities.`,waiting_admin:`An admin needs to finish connecting and choosing tools.`,unavailable:`Unavailable with the current settings.`};function w({item:e,children:t,compact:r}){let i=e.kind===`mcp`,h=i?g:e.reason?v:n,s=e.credential_scope&&f[e.credential_scope],d=e.tool_count?e.tool_count+(e.tool_count===1?` tool`:` tools`):``;return b.jsxs(`li`,{className:`flex min-w-0 gap-3 border-b border-border py-3 last:border-0`,children:[b.jsx(h,{"aria-hidden":`true`,className:`mt-0.5 size-4 shrink-0 text-muted-foreground`}),b.jsxs(`div`,{className:`min-w-0 space-y-1 break-words`,children:[b.jsx(`p`,{className:`font-medium`,children:c(e)||`Unavailable selection`}),e.kind&&b.jsx(`p`,{className:`text-xs text-muted-foreground`,children:[i?`MCP`:u(e),x[e.scope],e.audience===`labels`&&`Limited by access label`,r&&e.target===`all`?`All bots`:S[e.target]].filter(Boolean).join(` · `)}),i&&b.jsx(`p`,{className:`text-xs text-muted-foreground`,children:[s,l(e),d,e.write_count&&e.write_count+(e.write_count===1?` write requires approval`:` writes require approval`),o(e)].filter(Boolean).join(` · `)}),e.reason&&!(t&&[`connect`,`choose_tools`].includes(e.reason))&&b.jsx(`p`,{children:C[e.reason]||C.unavailable}),t]})]})}function T({account:e,identityKey:n,bots:i,initialBot:v,onManage:d}){let[g,c]=y.useState(v||`default`),f=i.filter(e=>!e.target_ref),_=g!=="default"&&!f.some(e=>e.id===g),l=t({queryKey:[`lead-extensions`,n,`access`,g],queryFn:()=>a(e,g,`access`),enabled:!_,staleTime:0,retry:!1}),m=l.data?.items||[],o=[[`Available`,m.filter(e=>!e.reason)],[`Unavailable`,m.filter(e=>e.reason)]];return b.jsxs(`div`,{className:`grid gap-5 pb-7 text-sm`,children:[b.jsxs(`label`,{className:`grid min-w-0 gap-2 font-medium`,children:[`Preview access for`,b.jsxs(s,{className:`w-full`,value:g,onChange:e=>c(e.target.value),children:[b.jsx(`option`,{value:`default`,children:`Primary bot`}),_&&b.jsx(`option`,{value:g,disabled:!0,children:`Bot unavailable`}),f.map(e=>b.jsx(`option`,{value:e.id,children:e.name},e.id))]})]}),b.jsx(`p`,{className:`text-muted-foreground`,children:`This shows what you can use in a new web chat with your current access label. It checks saved settings without contacting providers.`}),b.jsx(`div`,{"aria-live":`polite`,children:_||l.error?b.jsx(`p`,{role:`alert`,className:`text-destructive`,children:_?`This bot is no longer available.`:l.error.message}):l.isLoading?b.jsx(h,{}):m.length?o.map(([e,t])=>t.length>0&&b.jsxs(`section`,{className:`mb-5 last:mb-0`,children:[b.jsxs(`h3`,{className:`font-semibold`,children:[e,` (`,t.length,`)`]}),b.jsx(`ul`,{children:t.map((e,t)=>b.jsx(w,{item:e},t))})]},e)):b.jsx(`p`,{children:`No capabilities are visible to you.`})}),b.jsx(r,{className:`justify-self-start`,variant:`outline`,onClick:d,children:`Manage capabilities`})]})}export{T as n,w as t};
+\ No newline at end of file
 ```
 
 #### Recent Merged Pull Requests:
@@ -4637,36 +3482,35 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Integrate specialist bot capabilities and scoped memory with lead investigation 
+## X. data cache invalidation and cache stored settings
 
 **RULE**:
-When implementing operations in `AGENTIC.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CONFIG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `78306efd`: Integrate specialist bot capabilities and scoped memory with lead investigation and outcome checks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5f4989ad`: data cache invalidation and cache stored settings. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTIC.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CONFIG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-Every membership has a fixed primary bot. Select a specialist for a thread or
-mention one for a turn. A specialist starts with private notes per membership,
-bot and label. Its user can turn memory off or share selected or all personal
-memories for reading in chat. New notes stay with that specialist.
-
-account admins and individual members distribute specialists and choose which bots receive skills,
+GraphJin caches eligible named query results by source. Each cached result is scoped to its operation, arguments, role, and caller identity. Dynamic queries generated by the worker run directly against their sources.
+GraphJin mutations invalidate cached results that depend on the tables written. Dependencies include tables used by joins and filters, even when the result is empty or contains only aggregates. Each committed branch of a multi-source mutation invalidates its own dependencies.
+An installation that stores its settings in the database uses the same cache backend for encrypted, reconstructed configuration snapshots. The server reads the current configuration record before looking up the snapshot. Its version and record digest keep CLI changes visible even if the CLI has no cache connection. Version polling continues to read from the database. See [installation store operations](docs/STORE.md#config-revisions-and-polling).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-account admins and individual members choose which bots receive skills,
+Response caching with automatic invalidation on mutations and stale-while-revalidate (SWR) for cheap stale serving.
+Mutations that touch a row drop every cached query that depended on that row. Tracking is row-level for small results (≤500 rows) and falls back to table-level for larger results, so analytic queries don't pay row-tracking overhead.
+The cache key is derived from operation name, query text, variables, role, and (for ABAC) user ID. Anonymous queries (no operation name, no APQ key) bypass the cache entirely.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `78306efd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5f4989ad` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

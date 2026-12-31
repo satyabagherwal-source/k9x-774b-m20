@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-31T03:48:54.757Z",
+  "last_updated": "2026-12-31T04:03:32.356Z",
   "total_verified_learnings": 9454,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43157,
+  "total_items": 43159,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -213344,8 +213344,8 @@
       "slug": "clockworklabs-spacetimedb",
       "platform": "github",
       "source_url": "https://github.com/clockworklabs/SpacetimeDB",
-      "source_version": "cd7e1e91",
-      "content_hash": "20e59ff68412cffbdaab8929531dfe2c92afa6e9eaa3b16538d19637d54ded7f",
+      "source_version": "20337f55",
+      "content_hash": "4bcefec7083d37520fc5fa0883d127034f3daa1da66a36a996690b6316045cf6",
       "dossier_path": "07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md",
       "promoted_rules": [
@@ -213478,6 +213478,11 @@
           "number": 16449,
           "title": "support cross-bundle Range instances in index scans",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16726,
+          "title": "Update StackBench dependencies with open security advisories",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -213485,7 +213490,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T16:31:05.486Z",
+      "verified_at": "2026-12-31T04:03:23.435Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -213539,10 +213544,10 @@
       "relative_path": "08_VERIFICATION/clockworklabs-spacetimedb-verification-protocol-empirical-defect-shield-for-cloc.md",
       "title": "Verification Protocol: Empirical Defect Shield for clockworklabs/SpacetimeDB",
       "repository": "clockworklabs/SpacetimeDB",
-      "source_version": "cd7e1e91",
-      "content_hash": "fe3de7eecac2bd11594f10748cc6a4cbf29b232e854f159344dae920ceaac290",
+      "source_version": "20337f55",
+      "content_hash": "cc2aacfef1bd8dd79eb5a329ee1549105afe97cdb1cf7a8406b96812f66e8569",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T16:31:07.726Z"
+      "persisted_at": "2026-12-31T04:03:25.039Z"
     },
     "candidate_directive-interop-update-server-rs-to-run-in-the-vanilla-interop-harness": {
       "item_id": "candidate_directive-interop-update-server-rs-to-run-in-the-vanilla-interop-harness",
@@ -243615,9 +243620,9 @@
       "title": "Research & Knowledge Intelligence: dosco-graphjin-learnings Core Invariants",
       "repository": "dosco-graphjin-learnings",
       "source_version": "HEAD",
-      "content_hash": "698f906f318ccd0d9fffebd44d38cbe42dcaa3eb7897cd0c362689a465008b93",
+      "content_hash": "1a7db3ab4f49e063bf10254f6a91632bca6c77102013a10c6618dd6e2c6e07d9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-28T10:45:01.628Z"
+      "persisted_at": "2026-12-31T04:03:30.215Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-graphjin-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-graphjin-learnings",
@@ -243627,9 +243632,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dosco-graphjin-learnings",
       "repository": "dosco-graphjin-learnings",
       "source_version": "HEAD",
-      "content_hash": "3bae1f2ab8c0147edeaade1705f3e81cb88542d8d93f19dafe4babf95a47dad7",
+      "content_hash": "908460a90a9d8a5b7e30afa4a48fbdf7a4b960ce55743c07d49a229dab46e323",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T19:55:33.178Z"
+      "persisted_at": "2026-12-31T04:03:30.546Z"
     },
     "learn-github-react-metro": {
       "learning_id": "learn-github-react-metro",
@@ -274629,7 +274634,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/webAI-Official/TwIL-8B",
       "source_version": "hf-webai-official-twil-8b",
-      "content_hash": "ce189cee4062e2c212d1ab4f33293ebd74d50c55adb6555b03da87bbd71462c8",
+      "content_hash": "db67e4e5101a4f073083c4b4deaefc263948ded29338e981cb5ba4befa9307d5",
       "dossier_path": "07_PROJECT_LEARNING/hf-webai-official-twil-8b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-webai-official-twil-8b-learnings.md",
       "promoted_rules": [],
@@ -274638,7 +274643,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T23:24:53.151Z",
+      "verified_at": "2026-12-31T04:03:08.641Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -274655,9 +274660,9 @@
       "title": "Research & Knowledge Intelligence: webAI-Official/TwIL-8B Core Invariants",
       "repository": "webAI-Official/TwIL-8B",
       "source_version": "hf-webai-official-twil-8b",
-      "content_hash": "550344850b13f871b30cd0149b57ab10500c0e18ff70a602868afe4738cb1310",
+      "content_hash": "60da18cfa8d2e661a80b71ad85c160fa1de7b87517acbcab7c8c2c4bbe03333e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T23:24:53.931Z"
+      "persisted_at": "2026-12-31T04:03:09.504Z"
     },
     "rule-8669": {
       "learning_id": "rule-8669",
@@ -274882,9 +274887,9 @@
       "title": "Research & Knowledge Intelligence: hf-webai-official-twil-8b-learnings Core Invariants",
       "repository": "hf-webai-official-twil-8b-learnings",
       "source_version": "HEAD",
-      "content_hash": "c20cc7bdc022a967a16cd1f119e1273602e5e781a96c8b51d0432e565f19f381",
+      "content_hash": "cf2c29d7adfd0c1b2578a756e69dfa92017e48e2e59055d978afe36531adcd0c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T23:25:08.799Z"
+      "persisted_at": "2026-12-31T04:03:28.630Z"
     },
     "candidate_directive-python-preserve-stored-memory-json-value-types": {
       "item_id": "candidate_directive-python-preserve-stored-memory-json-value-types",
@@ -305935,9 +305940,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for clockworklabs-spacetimedb-learnings",
       "repository": "clockworklabs-spacetimedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "afe2c3521a3820b3dfd2bc8af399d0b4c09f4089f24d55d2cef2bf412f27133c",
+      "content_hash": "530e191d4cc02c8dd2d6c523bdc5d99272d788449b7a1b7e342f5b59430a0d05",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T16:32:01.423Z"
+      "persisted_at": "2026-12-31T04:03:32.356Z"
     },
     "learn-huggingface-ornith-ai-ornith-1-5-122b": {
       "learning_id": "learn-huggingface-ornith-ai-ornith-1-5-122b",
@@ -340315,13 +340320,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "dosco/deeporg",
       "repository": "dosco/deeporg",
-      "slug": "dosco-deeporg",
+      "slug": "dosco-graphjin",
       "platform": "github",
-      "source_url": "https://github.com/dosco/deeporg",
-      "source_version": "69814355",
-      "content_hash": "db0b93ec9b903e5ec82b6d73c876c4640b72e8bb916f89472760ba867255b592",
-      "dossier_path": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
+      "source_url": "https://github.com/dosco/graphjin",
+      "source_version": "818114de",
+      "content_hash": "16fc14c713786d6698007fd8bb3db9f7d8e2f78f4986d73792c4cde869371354",
+      "dossier_path": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
       "promoted_rules": [
         {
           "number": 8489,
@@ -340526,7 +340531,7 @@
         {
           "number": 16624,
           "title": "data cache invalidation and cache stored settings",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -340534,7 +340539,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T13:08:03.298Z",
+      "verified_at": "2026-12-31T04:03:18.895Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -340559,13 +340564,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-deeporg",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/dosco-deeporg-verification-protocol-empirical-defect-shield-for-dosco-deeporg.md",
+      "relative_path": "08_VERIFICATION/dosco-graphjin-verification-protocol-empirical-defect-shield-for-dosco-deeporg.md",
       "title": "Verification Protocol: Empirical Defect Shield for dosco/deeporg",
       "repository": "dosco/deeporg",
-      "source_version": "8faae1b3",
-      "content_hash": "b62e9cf7a2933ff14dcfdf2fc1a1649bd54db32225f8e47dd11ff73a16df19cd",
+      "source_version": "818114de",
+      "content_hash": "99634e69c30614f3408ee43e97cb557979f9f06421c493f60b32b4337d1a7dc0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T04:51:37.208Z"
+      "persisted_at": "2026-12-31T04:03:20.477Z"
     },
     "rule-9688": {
       "learning_id": "rule-9688",
@@ -347445,10 +347450,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-clockworklabs-spacetimedb-quality-verification-intelligence-clockworklabs-spacet.md",
       "title": "Quality & Verification Intelligence: clockworklabs/SpacetimeDB Core Invariants",
       "repository": "clockworklabs/SpacetimeDB",
-      "source_version": "46478461",
-      "content_hash": "9f147ea67d6dbc94e5ec561768a2cfdc8dd31e80a7ebe68cba814b9a8a836142",
+      "source_version": "20337f55",
+      "content_hash": "1068b538f8a5db715f63d087d2056f2c5adb6f100559613b90ab307fb9c38eb9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T12:20:29.534Z"
+      "persisted_at": "2026-12-31T04:03:24.700Z"
     },
     "domain_intelligence-quality-verification-intelligence-clockworklabs-spacetimedb-learnings-core-invar": {
       "item_id": "domain_intelligence-quality-verification-intelligence-clockworklabs-spacetimedb-learnings-core-invar",
@@ -347458,9 +347463,9 @@
       "title": "Quality & Verification Intelligence: clockworklabs-spacetimedb-learnings Core Invariants",
       "repository": "clockworklabs-spacetimedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "ba8ba491df7b542c20bbf581c5e1e2a8e7e41d9e4a62b2c48cd8aaf1d5502754",
+      "content_hash": "987014c7182cd2a9373885c2785263077490fde82cb70d98f353d3b11494b26f",
       "domain_letter": "K",
-      "persisted_at": "2026-11-21T23:06:18.715Z"
+      "persisted_at": "2026-12-31T04:03:32.024Z"
     },
     "candidate_directive-run-the-simulator-built-with-optimizations": {
       "item_id": "candidate_directive-run-the-simulator-built-with-optimizations",
@@ -348585,13 +348590,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-dosco-deeporg-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
       "repository": "dosco/deeporg",
-      "source_version": "69814355",
-      "content_hash": "de0f40a367922bc31c1351f8c0d6a0a97c695ae03623890b9adc79f36e5be75a",
+      "source_version": "818114de",
+      "content_hash": "85b28c19111fe7f2c534791b66473a3dd75afe53d0841a46e547d4c33331e961",
       "domain_letter": "D",
-      "persisted_at": "2026-12-30T13:08:04.831Z"
+      "persisted_at": "2026-12-31T04:03:20.123Z"
     },
     "rule-9885": {
       "learning_id": "rule-9885",
@@ -605911,14 +605916,14 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 16624,
       "title": "data cache invalidation and cache stored settings",
-      "source_url": "https://github.com/dosco/deeporg",
-      "source_version": "69814355",
+      "source_url": "https://github.com/dosco/graphjin",
+      "source_version": "818114de",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-30T13:08:03.298Z"
+      "verified_at": "2026-12-31T04:03:18.895Z"
     },
     "rule-16625": {
       "learning_id": "rule-16625",
@@ -605950,13 +605955,13 @@
       "item_id": "candidate_directive-data-cache-invalidation-and-cache-stored-settings",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-HPTQ-data-cache-invalidation-and-cache-stored-settings.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-GZP4-data-cache-invalidation-and-cache-stored-settings.md",
       "title": "data cache invalidation and cache stored settings",
-      "repository": "dosco-deeporg-learnings",
+      "repository": "dosco-graphjin-learnings",
       "source_version": "HEAD",
-      "content_hash": "1f493f282414070ad0eb6f4135e5f20b12e4704c8815bb8d6827d56d5b49374a",
+      "content_hash": "227a4fe5ee6c1b6deaa90aea3f27d43db9464e3230f3234f96b408a530a052b9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-30T13:08:15.999Z"
+      "persisted_at": "2026-12-31T04:03:29.849Z"
     },
     "learn-huggingface-facebook-stem-fission": {
       "learning_id": "learn-huggingface-facebook-stem-fission",
@@ -609147,6 +609152,32 @@
       "content_hash": "be3bb25eae9395ceb1a02aea9d7b0eba45401ed13355b98e72b21e0e58605681",
       "domain_letter": "H",
       "persisted_at": "2026-12-31T03:48:50.272Z"
+    },
+    "rule-16726": {
+      "learning_id": "rule-16726",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16726,
+      "title": "Update StackBench dependencies with open security advisories",
+      "source_url": "https://github.com/clockworklabs/SpacetimeDB",
+      "source_version": "20337f55",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T04:03:23.435Z"
+    },
+    "candidate_directive-update-stackbench-dependencies-with-open-security-advisories": {
+      "item_id": "candidate_directive-update-stackbench-dependencies-with-open-security-advisories",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-H12X-update-stackbench-dependencies-with-open-security-advisories.md",
+      "title": "Update StackBench dependencies with open security advisories",
+      "repository": "clockworklabs-spacetimedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "cebc9975687bac9843505ad5e353cd19683df86ec51fc162bc952084f3588540",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-31T04:03:31.641Z"
     }
   },
   "ai-builder-brain": {

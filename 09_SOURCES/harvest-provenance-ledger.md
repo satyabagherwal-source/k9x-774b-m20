@@ -23042,3 +23042,6 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `375cfbc5` | Multi-dimensional audit evidence | 2026-12-31T03:26:29.491Z |
 | `learn-huggingface-microsoft-florence-2-base` | `https://huggingface.co/microsoft/Florence-2-base` | `hf-microso` | Multi-dimensional audit evidence | 2026-12-31T03:48:32.828Z |
 | `learn-github-koderover-zadig` | `https://github.com/koderover/zadig` | `97a7e106` | Multi-dimensional audit evidence | 2026-12-31T03:48:43.415Z |
+| `learn-huggingface-webai-official-twil-8b` | `https://huggingface.co/webAI-Official/TwIL-8B` | `hf-webai-o` | Multi-dimensional audit evidence | 2026-12-31T04:03:09.085Z |
+| `learn-github-dosco-deeporg` | `https://github.com/dosco/graphjin` | `818114de` | Multi-dimensional audit evidence | 2026-12-31T04:03:19.318Z |
+| `learn-github-clockworklabs-spacetimedb` | `https://github.com/clockworklabs/SpacetimeDB` | `20337f55` | Multi-dimensional audit evidence | 2026-12-31T04:03:23.928Z |

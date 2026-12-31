@@ -3693,10 +3693,10 @@
     "repository": "dosco/deeporg",
     "platform": "github",
     "sourceUrl": "https://github.com/dosco/graphjin",
-    "sourceVersion": "256da46a",
+    "sourceVersion": "818114de",
     "license": "Apache-2.0",
-    "contentHash": "56de9790c32a4f1b6dc665c8e1f32e24c2e3c018e0134b81d7880cd35e6d380b",
-    "lastHarvestedAt": "2026-12-29T19:54:45.813Z",
+    "contentHash": "16fc14c713786d6698007fd8bb3db9f7d8e2f78f4986d73792c4cde869371354",
+    "lastHarvestedAt": "2026-12-31T04:03:19.318Z",
     "learningId": "learn-github-dosco-deeporg"
   },
   "gravitl-netmaker": {
@@ -7053,10 +7053,10 @@
     "repository": "clockworklabs/SpacetimeDB",
     "platform": "github",
     "sourceUrl": "https://github.com/clockworklabs/SpacetimeDB",
-    "sourceVersion": "cd7e1e91",
+    "sourceVersion": "20337f55",
     "license": "NOASSERTION",
-    "contentHash": "20e59ff68412cffbdaab8929531dfe2c92afa6e9eaa3b16538d19637d54ded7f",
-    "lastHarvestedAt": "2026-12-29T16:31:06.116Z",
+    "contentHash": "4bcefec7083d37520fc5fa0883d127034f3daa1da66a36a996690b6316045cf6",
+    "lastHarvestedAt": "2026-12-31T04:03:23.928Z",
     "learningId": "learn-github-clockworklabs-spacetimedb"
   },
   "apollographql-apollo-kotlin": {
@@ -12065,8 +12065,8 @@
     "sourceUrl": "https://huggingface.co/webAI-Official/TwIL-8B",
     "sourceVersion": "hf-webai-official-twil-8b",
     "license": "Open-Source",
-    "contentHash": "ce189cee4062e2c212d1ab4f33293ebd74d50c55adb6555b03da87bbd71462c8",
-    "lastHarvestedAt": "2026-12-22T23:24:53.532Z",
+    "contentHash": "db67e4e5101a4f073083c4b4deaefc263948ded29338e981cb5ba4befa9307d5",
+    "lastHarvestedAt": "2026-12-31T04:03:09.085Z",
     "learningId": "learn-huggingface-webai-official-twil-8b"
   },
   "hf-unsloth-qwen3.8-flash-next-gguf": {

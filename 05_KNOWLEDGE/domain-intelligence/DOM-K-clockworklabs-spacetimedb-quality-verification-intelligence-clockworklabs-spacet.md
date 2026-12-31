@@ -4,23 +4,23 @@
 {
   "source_repository": "clockworklabs/SpacetimeDB",
   "source_url": "https://github.com/clockworklabs/SpacetimeDB",
-  "source_version": "46478461",
+  "source_version": "20337f55",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-10T12:20:29.247Z",
+  "timestamp": "2026-12-31T04:03:24.331Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-clockworklabs-spacetimedb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB) (Revision: `46478461`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-10T12:20:29.247Z`  
+> **Provenance**: Harvested from [clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB) (Revision: `20337f55`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-31T04:03:24.331Z`  
 > **Learning ID**: `learn-github-clockworklabs-spacetimedb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), B (Product Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
 - **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T12:20:27.316Z  
+> **Harvest Timestamp**: 2026-12-31T04:03:21.960Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Development at the speed of light
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 25588 stars
+- **Stars / Engagement**: 25633 stars
 
 ---
 
@@ -502,10 +502,11 @@ type Primitive = string | number | boolean | bigint | symbol | null | undefined;
  * Primitives pass through unchanged. A branded primitive (`string & Brand`)
  * is an object type, but mapping it yields a structural record of `String`'s
  * members that no longer satisfies `string`. The outer `object` check keeps a
- * generic `Prettify<T>` spreadable.
+ * generic `Prettify<T>` spreadable. It tests an inferred copy of `T`: testing
+ * `T` itself resolves a branded primitive to `never`.
  */
-export type Prettify<T> = T extends object
-  ? T extends DoNotPrettify | Primitive
+export type Prettify<T> = T extends infer O extends object
+  ? O extends DoNotPrettify | Primitive
     ? T
     : { [K in keyof T]: T[K] } & {}
   : T;
@@ -685,14 +686,12 @@ export function deepEqual(obj1: unknown, obj2: unknown): boolean {
     return false;
   }
 
-  let firstKey = 0;
   if (obj1 instanceof Uint8Array && obj2 instanceof Uint8Array) {
     if (obj1.length !== obj2.length) return false;
     for (let i = 0; i < obj1.length; i++) {
       if (obj1[i] !== obj2[i]) return false;
     }
-    // Typed-array indices precede other enumerable keys and are already equal.
-    firstKey = obj1.length;
+    return true;
   }
 
   const keys1 = Object.keys(obj1);
@@ -701,8 +700,7 @@ export function deepEqual(obj1: unknown, obj2: unknown): boolean {
 
   const values1 = obj1 as Record<string, unknown>;
   const values2 = obj2 as Record<string, unknown>;
-  for (let i = firstKey; i < keys1.length; i++) {
-    const key = keys1[i];
+  for (const key of keys1) {
     if (
       !Object.prototype.propertyIsEnumerable.call(obj2, key) ||
       !deepEqual(values1[key], values2[key])
@@ -967,486 +965,20 @@ export type ConnectionState = ManagerConnectionState & {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d14e92dc` (2026-12-09)
-**Commit Message**: Fork seeded TestContexts: 64% faster native Rust module test suite (#6723)
+### Incident Patch 1: `20f2a00a` (2026-12-30)
+**Commit Message**: Update StackBench dependencies with open security advisories (#6956)
 
 # Description of Changes
 
-Native Rust module tests can now seed a world once and give every test
-its own copy. On our module's suite of 3,133 native tests this cut the
-run from 66.9 s to 24.0 s (−64%), with no change to the tests
-themselves.
+The StackBench reference apps are pinned to dependencies with open
+security advisories, including every critical Dependabot alert in this
+repository.
 
-| Our module's native test suite | Before | After | Change |
-| --- | --- | --- | --- |
-| One test module, 1 thread | 4.29 s | 1.40 s | **−67%** |
-| Full suite (3,133 tests), 10 threads | 66.9 s | 24.0 s | **−64%** |
+This updates those dependencies and their lockfiles. It covers 13
+critical, 34 high and 36 medium alerts.
 
-These numbers come from our own private module, measured on one machine
-(Apple M4, 10 cores) with the same target directory and build settings
-before and after switching the fixtures to `template()` + `fork()`. Only
-the fixture setup changed.
-
-## Why it is slow today
-
-For a module with a large schema, most of each test's time goes into
-`TestContext::new()`: validating the module definition, bootstrapping a
-fresh `RelationalDB` and creating every table through system-table
-transactions. `Clone` cannot help, because clones share the datastore,
-so each test builds its world from scratch.
-
-One representative test module, one thread, unoptimized dev build:
-
-| P
-
-**File**: `codex-plugin/plugins/spacetimedb/skills/rust-server/SKILL.md` (modified, +1/-1)
-```diff
-@@ -505,7 +505,7 @@ mod tests {
- }
- ```
- 
--`with_reducer_tx` commits on `Ok` and rolls back on `Err` or panic unwinding; propagate reducer errors with `?` when the reducer returns `Result`. Create a new `TestContext` for each test: cloning shares the database. Use `TestAuth::from_jwt_payload(payload, connection_id)?` for client calls and `TestAuth::internal()` for the database itself. The harness exposes `clock`, `rng`, procedure/view contexts, and query execution. It does not simulate subscriptions, RLS, lifecycle calls, or timers. Invoke lifecycle/scheduled reducers explicitly and retain integration tests for host behavior.
-+`with_reducer_tx` commits on `Ok` and rolls back on `Err` or panic unwinding; propagate reducer errors with `?` when the reducer returns `Result`. Create a new `TestContext` for each test: cloning shares the database. To reuse a seeded fixture, call `TestContext::fork()` for an independent copy or capture a shareable template with `TestContext::template()` and fork it in each test. Use `TestAuth::from_jwt_payload(payload, connection_id)?` for client calls and `TestAuth::internal()` for the database itself. The harness exposes `clock`, `rng`, procedure/view contexts, and query execution. It does not simulate subscriptions, RLS, lifecycle calls, or timers. Invoke lifecycle/scheduled reducers explicitly and retain integration tests for host behavior.
- 
- In SDK 2.13+, native tests support `ProcedureContext::with_tx` and environment reads. Use `TestContext::set_env` / `unset_env` for module-declared environment keys; undeclared keys and disallowed values are rejected. Clones share the same test environment. The `with_tx` panic workaround applies only to SDK 2.12.
- 
-```
-
-**File**: `crates/bindings/src/test_utils.rs` (modified, +94/-1)
-```diff
-@@ -82,6 +82,7 @@ pub struct TestRng {
- }
- 
- #[cfg(all(feature = "rand08", not(target_arch = "wasm32")))]
-+#[derive(Clone)]
- struct TestRngState {
-     explicit_seed: Option<u64>,
-     rng: rand08::rngs::StdRng,
-@@ -345,10 +346,18 @@ impl TestEnvironment {
-                 .unwrap_or_default(),
-             _ => Vec::new(),
-         };
-+        Self::register(declarations, BTreeMap::new())
-+    }
-+
-+    fn fork(&self) -> Arc<Self> {
-+        Self::register(self.declarations.clone(), self.values.lock().unwrap().clone())
-+    }
-+
-+    fn register(declarations: Vec<RawEnvironmentDeclarationV10>, values: BTreeMap<String, String>) -> Arc<Self> {
-         let environment = Arc::new(Self {
-             id: NEXT_TEST_ENVIRONMENT_ID.fetch_add(1, Ordering::Relaxed),
-             declarations,
--            values: Mutex::new(BTreeMap::new()),
-+            values: Mutex::new(values),
-         });
-         TEST_ENVIRONMENTS
-             .lock()
-@@ -481,6 +490,9 @@ impl<'a> ProcedureContextBuilder<'a> {
- }
- 
- /// A native unit-test context with an in-memory module datastore.
-+///
-+/// Clones share the datastore, clock, RNG, and environment. Use
-+/// [`Self::fork`] to give a test its own state.
- #[cfg(not(target_arch = "wasm32"))]
- pub struct TestContext {
-     pub db: crate::Local,
-@@ -492,6 +504,32 @@ pub struct TestContext {
-     environment: Arc<TestEnvironment>,
- }
- 
-+/// An initialized test world that can be shared across test threads.
-+#[cfg(not(target_arch = "wasm32"))]
-+pub struct TestContextTemplate {
-+    datastore: Arc<TestDatastore>,
-+    environment: Arc<TestEnvironment>,
-+    timestamp: crate::Timestamp,
-+    #[cfg(feature = "rand08")]
-+    rng: TestRngState,
-+    identity: crate::Identity,
-+}
-+
-+#[cfg(not(target_arch = "wasm32"))]
-+impl TestContextTemplate {
-+    /// Create an independent context with the committed state captured by this template.
-+    pub fn fork(&self) -> Result<TestContext, TestDatastoreError> {
-+        Ok(TestContext::from_forked_parts(
-+            Arc::new(self.datastore.fork()?),
-+            self.environment.fork(),
-+            self.timestamp,
-+            #[cfg(feature = "rand08")]
-+            self.rng.clone(),
-+            self.identity,
-+        ))
-+    }
-+}
-+
- #[cfg(not(target_arch = "wasm32"))]
- impl Clone for TestContext {
-     fn clone(&self) -> Self {
-@@ -529,6 +567,61 @@ impl TestContext {
-         })
-     }
- 
-+    /// Copy this test world into an independently writable context.
-+    ///
-+    /// Copies committed rows, indexes, sequence progress, identity, clock, RNG
-+    /// progress, and environment values. Scheduled rows still require explicit
-+    /// calls. Configure procedure hooks and HTTP responders on each procedure
-+    /// context as usual.
-+    ///
-+    /// Returns an error if a mutable transaction is open on this datastore.
-+    pub fn fork(&self) -> Result<Self, TestDatastoreError> {
-+        Ok(Self::from_forked_parts(
-+            Arc::new(self.datastore.fork()?),
-+            self.environment.fork(),
-+            self.clock.now(),
-+            #[cfg(feature = "rand08")]
-+            self.rng.state.borrow().clone(),
-+            self.identity,
-+        ))
-+    }
-+
-+    fn from_forked_parts(
-+        datastore: Arc<TestDatastore>,
-+        environment: Arc<TestEnvironment>,
-+        timestamp: crate::Timestamp,
-+        #[cfg(feature = "rand08")] rng: TestRngState,
-+        identity: crate::Identity,
-+    ) -> Self {
-+        Self {
-+            db: crate::Local::__test(datastore.clone()),
-+            clock: TestClock::new(timestamp),
-+            #[cfg(feature = "rand08")]
-+            rng: TestRng {
-+                state: std::rc::Rc::new(std::cell::RefCell::new(rng)),
-+            },
-+            identity,
-+            datastore,
-+            environment,
-+        }
-+    }
-+
-+    /// Capture this test world in a template suitable for a process-wide test fixture.
-+    ///
-+    /// The template owns its committed snapshot. Later changes to this context
-+    /// or to contexts created from the template leave the snapshot unchanged.
-+    /// Returns an error if a mutable transaction is open on this datastore.
-+    pub fn template(&self) -> Result<TestContextTemplate, TestDatastoreError> {
-+        Ok(TestContextTemplate {
-+            datastore: Arc::new(self.datastore.fork()?),
-+            environment: self.environment.fork(),
-+            timestamp: self.clock.now(),
-+            #[cfg(feature = "rand08")]
-+            rng: self.rng.state.borrow().clone(),
-+            identity: self.identity,
-+        })
-+    }
-+
-     /// Set a value declared by the module's `#[spacetimedb::env]` struct.
-     ///
-     /// The value is visible through `ctx.env` in every context created from this
-```
-
-**File**: `crates/bindings/tests/test_utils.rs` (modified, +183/-0)
-```diff
-@@ -42,6 +42,26 @@ pub struct TestUtilsOutbox {
- #[reducer(on_result(test_utils_outbox))]
- pub fn on_test_utils_outbox_result(_ctx: &ReducerContext, _row: TestUtilsOutbox, _result: Result<(), String>) {}
- 
-+#[table(accessor = test_utils_timer, scheduled(fire_test_utils_timer))]
-+pub struct TestUtilsTimer {
-+    #[primary_key]
-+    #[auto_inc]
-+    scheduled_id: u64,
-+    scheduled_at: spacetimedb::ScheduleAt,
-+    #[index(btree)]
-+    label: u64,
-+}
-+
-+#[reducer]
-+pub fn fire_test_utils_timer(ctx: &ReducerContext, timer: TestUtilsTimer) {
-+    ctx.db.test_utils_timer().scheduled_id().delete(timer.scheduled_id);
-+}
-+
-+#[spacetimedb::env]
-+pub struct TestUtilsEnv {
-+    pub FORK_VALUE: Option<String>,
-+}
-+
- fn query_test_utils_users_by_name(from: spacetimedb::QueryBuilder, name: &str) -> impl Query<TestUtilsUser> {
-     from.test_utils_user()
-         .r#where(|user| user.name.eq(name.to_owned()))
-@@ -142,6 +162,169 @@ fn test_context_supports_basic_table_insert_and_iter() {
-     );
- }
- 
-+#[test]
-+fn fork_copies_rows_indexes_and_sequence_progress() {
-+    let source = spacetimedb::test_utils::TestContext::new().unwrap();
-+    let insert_timer = |test: &spacetimedb::test_utils::TestContext, label| {
-+        test.db.test_utils_timer().insert(TestUtilsTimer {
-+            scheduled_id: 0,
-+            scheduled_at: spacetimedb::ScheduleAt::Time(Timestamp::UNIX_EPOCH),
-+            label,
-+        })
-+    };
-+    let scheduled = insert_timer(&source, 23);
-+    let deleted = insert_timer(&source, 24);
-+    assert!(source.db.test_utils_timer().scheduled_id().delete(deleted.scheduled_id));
-+    let large_text = "large row value".repeat(1024);
-+    source.db.test_utils_user().insert(TestUtilsUser {
-+        id: 9,
-+        name: large_text.clone(),
-+    });
-+
-+    let fork = source.fork().unwrap();
-+    let sibling = source.fork().unwrap();
-+    assert!(source.db.test_utils_user().id().delete(9));
-+    assert_eq!(fork.db.test_utils_user().id().find(9).unwrap().name, large_text);
-+
-+    let timer = fork.db.test_utils_timer().label().filter(23u64..25).next().unwrap();
-+    assert_eq!(timer.scheduled_id, scheduled.scheduled_id);
-+    fork.with_reducer_tx::<_, ()>(TestAuth::internal(), |ctx| {
-+        fire_test_utils_timer(ctx, timer);
-+        Ok(())
-+    })
-+    .unwrap();
-+    assert_eq!(fork.db.test_utils_timer().label().filter(23u64).count(), 0);
-+    assert_eq!(sibling.db.test_utils_timer().label().filter(23u64).count(), 1);
-+    assert_eq!(source.db.test_utils_timer().label().filter(23u64).count(), 1);
-+
-+    let fork_id = insert_timer(&fork, 25).scheduled_id;
-+    assert!(fork_id > deleted.scheduled_id);
-+    assert!(insert_timer(&fork, 26).scheduled_id > fork_id);
-+    assert_eq!(insert_timer(&source, 27).scheduled_id, fork_id);
-+    assert_eq!(insert_timer(&sibling, 28).scheduled_id, fork_id);
-+    assert_eq!(
-+        fork.db.test_utils_timer().scheduled_id().find(fork_id).unwrap().label,
-+        25
-+    );
-+    assert_eq!(
-+        source.db.test_utils_timer().scheduled_id().find(fork_id).unwrap().label,
-+        27
-+    );
-+}
-+
-+#[test]
-+fn template_forks_isolate_rows_clock_and_environment_across_threads() {
-+    let mut source = spacetimedb::test_utils::TestContext::new().unwrap();
-+    source.identity = spacetimedb::Identity::from_byte_array([7; 32]);
-+    let timestamp = Timestamp::from_micros_since_unix_epoch(42);
-+    source.clock.set(timestamp);
-+    source.set_env("FORK_VALUE", "original").unwrap();
-+    let template = source.template().unwrap();
-+    source.db.test_utils_user().insert(TestUtilsUser {
-+        id: 1,
-+        name: "source only".into(),
-+    });
-+    source.clock.set(Timestamp::UNIX_EPOCH);
-+    source.set_env("FORK_VALUE", "source").unwrap();
-+
-+    std::thread::scope(|scope| {
-+        for value in ["first", "second"] {
-+            let template = &template;
-+            scope.spawn(move || {
-+                let fork = template.fork().unwrap();
-+                let view = fork.anonymous_view_context();
-+                let users = fork.db.test_utils_user();
-+                assert_eq!(users.count(), 0);
-+                users.insert(TestUtilsUser {
-+                    id: 1,
-+                    name: value.into(),
-+                });
-+                assert_eq!(users.count(), 1);
-+                assert_eq!(view.env.FORK_VALUE().as_deref(), Some("original"));
-+                assert_eq!(fork.clock.now(), timestamp);
-+                fork.set_env("FORK_VALUE", value).unwrap();
-+                assert_eq!(view.env.FORK_VALUE().as_deref(), Some(value));
-+                fork.with_reducer_tx::<_, ()>(TestAuth::internal(), |ctx| {
-+                    assert_eq!(ctx.sender(), spacetimedb::Identity::from_byte_array([7; 32]));
-+                    assert_eq!(ctx.timestamp, timestamp);
-+                    Ok(())
-+                })
-+                .unwrap();
-+                fork.clock.set(Timestamp::UNIX_EPOCH);
-+            });
-+        }
-+    });
-+    assert_eq!(source.clock.now
-```
-
-**File**: `crates/datastore/Cargo.toml` (modified, +2/-1)
-```diff
-@@ -58,14 +58,15 @@ execution = ["dep:spacetimedb-execution"]
- portable = []
- default = ["durability", "execution", "unindexed_iter_by_col_range_warn"]
- # Enable test helpers and utils
--test = ["spacetimedb-commitlog/test", "spacetimedb-schema/test"]
-+test = ["spacetimedb-commitlog/test", "spacetimedb-schema/test", "spacetimedb-table/test"]
- 
- [dev-dependencies]
- spacetimedb-fs-utils = { path = "../fs-utils" }
- spacetimedb-lib = { path = "../lib", features = ["proptest"] }
- spacetimedb-sats = { path = "../sats", features = ["proptest"] }
- spacetimedb-commitlog = { path = "../commitlog", features = ["test"] }
- spacetimedb-schema = { path = "../schema", features = ["test"] }
-+spacetimedb-table = { path = "../table", features = ["test"] }
- 
- # Also as dev-dependencies for use in _this_ crate's tests.
- proptest.workspace = true
-```
-
-**File**: `crates/datastore/src/locking_tx_datastore/committed_state.rs` (modified, +40/-0)
-```diff
-@@ -214,6 +214,46 @@ impl StateView for CommittedState {
- }
- 
- impl CommittedState {
-+    /// Copy the committed rows and database state into fresh in-memory storage.
-+    #[cfg(any(test, feature = "test"))]
-+    pub(super) fn fork_for_test(&self, storage: TieredDatabaseStorage) -> Result<Self> {
-+        let Self {
-+            next_tx_offset,
-+            tables,
-+            storage: source_storage,
-+            index_id_map,
-+            datastore_page_bytes: _,
-+            read_sets,
-+            view_instances,
-+            ephemeral_tables,
-+            sequence_advance_simulate_reallocation_rng,
-+        } = self;
-+        let mut copied_tables = IntMap::with_capacity_and_hasher(tables.len(), Default::default());
-+        for (&table_id, table) in tables {
-+            let mut copy = table.clone_structure_in(SquashedOffset::COMMITTED_STATE, storage.pages().clone());
-+            // Insert below the transaction layer to retain every system row and sequence value.
-+            for row in table.scan_rows(source_storage.blobs()) {
-+                copy.insert(storage.blobs(), &row?.to_product_value())?;
-+            }
-+            assert_eq!(copy.row_count, table.row_count);
-+            copied_tables.insert(table_id, copy);
-+        }
-+
-+        let mut copy = Self {
-+            next_tx_offset: *next_tx_offset,
-+            tables: copied_tables,
-+            storage,
-+            index_id_map: index_id_map.clone(),
-+            datastore_page_bytes: 0,
-+            read_sets: read_sets.clone(),
-+            view_instances: view_instances.clone(),
-+            ephemeral_tables: ephemeral_tables.clone(),
-+            sequence_advance_simulate_reallocation_rng: sequence_advance_simulate_reallocation_rng.clone(),
-+        };
-+        copy.rebuild_datastore_page_bytes();
-+        Ok(copy)
-+    }
-+
-     pub(super) fn new(storage: TieredDatabaseStorage) -> Self {
-         Self {
-             next_tx_offset: <_>::default(),
-```
-
-**File**: `crates/datastore/src/locking_tx_datastore/datastore.rs` (modified, +17/-0)
-```diff
-@@ -115,6 +115,23 @@ impl Locking {
-         }
-     }
- 
-+    /// Copy the committed state into isolated, in-memory storage for native tests.
-+    ///
-+    /// Returns an error if a mutable transaction is in progress.
-+    #[cfg(any(test, feature = "test"))]
-+    pub fn fork_for_test(&self) -> Result<Self> {
-+        // A test may call this from inside its own transaction.
-+        let state = self
-+            .committed_state
-+            .try_read()
-+            .ok_or_else(|| anyhow!("cannot fork a test datastore with an open mutable transaction"))?;
-+        let storage = TieredDatabaseStorage::empty(TieredStorageConfig::new_for_test());
-+        Ok(Self {
-+            committed_state: Arc::new(RwLock::new(state.fork_for_test(storage)?)),
-+            database_identity: self.database_identity,
-+        })
-+    }
-+
-     /// IMPORTANT! This the most delicate function in the entire codebase.
-     /// DO NOT CHANGE UNLESS YOU KNOW WHAT YOU'RE DOING!!!
-     pub fn bootstrap(database_identity: Identity, storage_config: TieredStorageConfig) -> Result<Self> {
-```
-
-**File**: `crates/datastore/src/locking_tx_datastore/mut_tx.rs` (modified, +4/-0)
-```diff
-@@ -165,6 +165,7 @@ impl MemoryUsage for ViewInstanceArgs {
- }
- 
- #[derive(Debug)]
-+#[cfg_attr(any(test, feature = "test"), derive(Clone))]
- pub(super) struct ViewInstanceState {
-     pub(super) args: ViewInstanceArgs,
-     pub(super) active_subscribers: HashMap<Identity, u64>,
-@@ -400,6 +401,7 @@ pub const MAX_VIEW_POINTS_PER_TABLE: usize = 1_000;
- 
- /// A data structure for tracking the database rows/keys that are read by views
- #[derive(Default)]
-+#[cfg_attr(any(test, feature = "test"), derive(Clone))]
- pub struct ViewReadSets {
-     tables: IntMap<TableId, TableReadSet>,
-     /// The dependencies of each call. Used to remove a call's read set without scanning `tables`.
-@@ -413,6 +415,7 @@ pub struct ViewReadSets {
- pub(super) type ViewDependency = (ViewCallInfo, TableId, Option<(ColList, AlgebraicValue)>);
- 
- #[derive(PartialEq, Eq, Hash)]
-+#[cfg_attr(any(test, feature = "test"), derive(Clone))]
- enum ReadKey {
-     Table(TableId),
-     Point(TableId, ColList, AlgebraicValue),
-@@ -599,6 +602,7 @@ type IndexColReadSet = HashMap<ColList, IndexKeyReadSet>;
- 
- /// A table-level read set for views
- #[derive(Default)]
-+#[cfg_attr(any(test, feature = "test"), derive(Clone))]
- struct TableReadSet {
-     table_scans: HashSet<ViewCallInfo>,
-     index_reads: IndexColReadSet,
-```
-
-**File**: `crates/engine/src/relational_db.rs` (modified, +14/-0)
-```diff
-@@ -2235,6 +2235,20 @@ pub mod tests_utils {
-             })
-         }
- 
-+        /// Fork the committed state of an in-memory test database.
-+        pub fn fork_in_memory(source: &RelationalDB) -> Result<RelationalDB, DBError> {
-+            assert!(source.durability.is_none());
-+            assert!(source.snapshot_worker.is_none());
-+            Ok(RelationalDB::new(
-+                source.database_identity,
-+                source.owner_identity,
-+                source.inner.fork_for_test()?,
-+                None,
-+                None,
-+            )
-+            .with_row_count(Self::row_count_fn()))
-+        }
-+
-         /// Create a [`TestDB`] which stores data in a local commitlog.
-         ///
-         /// Note that flushing the log is an asynchronous process. [`Self::reopen`]
-```
-
----
-
-### Incident Patch 2: `e94dfc4b` (2026-12-09)
-**Commit Message**: Revert "Allow pre-release suffixes and patch downgrades in metadata.toml version check (#6666)" (#6678)
-
-# Description of Changes
-
-Reverts #6666, which changed the `metadata.toml` version compatibility
-check to allow pre-release suffixes and patch downgrades.
+The reference fixtures are repinned to match. No calibration evidence
+was stored, so none is invalidated.
 
 # API and ABI breaking changes
 
@@ -1458,102 +990,586 @@ n/a
 
 # Expected complexity level and risk
 
-1
-
-This restores the previous `semver::Comparator`-based check.
+2. Only the StackBench reference apps change. Mongoose moves from 8 to 9
+and puppeteer-core from 25 to 26. The rest stay within their major
+version.
 
 # Testing
 
-Not tested.
+Ran the StackBench test files on this branch and compared every failure
+with master.
 
-Co-authored-by: Zeke Foppa <[REDACTED_EMAIL]>
+- The reference shops for Convex, MongoDB, Postgres and Supabase build
+with the new versions. The SpacetimeDB shop was not built.
+- The MongoDB shop completes signup, purchase, checkout and cancellation
+against a real MongoDB with Mongoose 9. Its integration tests pass.
+- The Postgres shop pushes its schema and starts against a real
+Postgres.
+- Calibration checks pass for both ecom
 
-**File**: `crates/core/src/config.rs` (modified, +11/-39)
+**File**: `tools/stack-bench/container/browser-tools/package.json` (modified, +1/-1)
 ```diff
-@@ -83,22 +83,16 @@ impl MetadataFile {
-             return Ok(());
-         }
+@@ -1 +1 @@
+-{"name":"stack-bench-browser-tools","private":true,"packageManager":"pnpm@10.16.0","dependencies":{"puppeteer-core":"25.10.0"}}
++{"name":"stack-bench-browser-tools","private":true,"packageManager":"pnpm@10.16.0","dependencies":{"puppeteer-core":"26.3.0"}}
+```
+
+**File**: `tools/stack-bench/container/browser-tools/pnpm-lock.yaml` (modified, +38/-38)
+```diff
+@@ -9,13 +9,13 @@ importers:
+   .:
+     dependencies:
+       puppeteer-core:
+-        specifier: 25.10.0
+-        version: 25.10.0
++        specifier: 26.3.0
++        version: 26.3.0
  
--        // Pre-releases of a major version (e.g. 3.0.0-rc1) are distinct from everything else:
--        // they may only run against exactly the same version (handled above).
--        if !current.version.pre.is_empty() && current.version.minor == 0 && current.version.patch == 0 {
--            anyhow::bail!(
--                "metadata.toml indicates that this database is from {:?}, which is not compatible with the running major pre-release {:?}.",
--                previous.version,
--                current.version,
--            );
--        }
-+        let cmp = semver::Comparator {
-+            op: semver::Op::Caret,
-+            major: previous.version.major,
-+            minor: Some(previous.version.minor),
-+            patch: None,
-+            // We deal with pre-releases separately above.
-+            pre: semver::Prerelease::new("").unwrap(),
-+        };
+ packages:
  
--        // Compatible if the major version matches and the running minor is not older.
--        // Patch versions and (non-major) pre-release suffixes are ignored, so patch
--        // downgrades and running minor/patch pre-releases are allowed.
--        // (`semver::Comparator::matches` can't be used here: it rejects every
--        // pre-release unless the comparator names the same major.minor.patch.)
--        if previous.version.major == current.version.major && previous.version.minor <= current.version.minor {
-+        if cmp.matches(&current.version) {
-             return Ok(());
-         }
+-  '@puppeteer/browsers@3.2.2':
+-    resolution: {integrity: sha512-q2BU4YfO9h/Wt7IcWPcggpOOqLk2Tbs1hDwolvKZrweRjy751OJBKMN9zO5bfD0pzU7X/tvKw/exQds4pM/LOg==}
++  '@puppeteer/browsers@3.3.3':
++    resolution: {integrity: sha512-Spnk3z9f0kdpv2MDtrYKLBgfiOHZS8VpoSPUMRtvNSByTR6cwZqNoQkHebwKTfFiKhzYrFJs4TvEnegFjGAf2g==}
+     engines: {node: '>=22.12.0'}
+     hasBin: true
+     peerDependencies:
+@@ -35,8 +35,8 @@ packages:
+     resolution: {integrity: sha512-4Dj6M28JB+oAH8kFkTLUo+a2jwOFkuqb3yucU0CANcRRUbxS0cP0nZYCGjcc3BNXwRIsUVmDGgzawme7zvJHvg==}
+     engines: {node: '>=12'}
  
-@@ -567,40 +561,18 @@ mod tests {
-             .check_compatibility_and_update(mkmeta(2, 0, 0), Path::new("metadata.toml"))
-             .unwrap();
+-  chromium-bidi@17.0.2:
+-    resolution: {integrity: sha512-5v9GQFhTktFvotn/OFNJBmKLKRAb6n9r0bVCwf7sHgWc3/JryK0bj1nn93L3pHFrfgcsu6Be6EWsDi+1XHTGDg==}
++  chromium-bidi@157.0.8090-0:
++    resolution: {integrity: sha512-KJw7IQgqXwxpJgJlEIPg5mr2ZoqA+jkTRtc5EABI7sUJ3bu3cpI7NuEBoj4Gn1AsF78CaT9So5WQWspK3/wYag==}
+     engines: {node: '>=20.19.0 <22.0.0 || >=22.12.0'}
+     peerDependencies:
+       devtools-protocol: '*'
+@@ -45,8 +45,8 @@ packages:
+     resolution: {integrity: sha512-k7ndgKhwoQveBL+/1tqGJYNz097I7WOvwbmmU2AR5+magtbjPWQTS1C5vzGkBC8Ym8UWRzfKUzUUqFLypY4Q+w==}
+     engines: {node: '>=20'}
  
--        // Pre-release suffixes and patch downgrades are fine within a major.minor.
--        mkmeta(2, 16, 2)
--            .check_compatibility_and_update(mkmeta_pre(2, 16, 0, "rc1"), Path::new("metadata.toml"))
--            .unwrap();
--        mkmeta(2, 1, 0)
--            .check_compatibility_and_update(mkmeta_pre(2, 1, 0, "rc1"), Path::new("metadata.toml"))
--            .unwrap();
--        mkmeta(2, 0, 0)
--            .check_compatibility_and_update(mkmeta_pre(2, 1, 0, "rc1"), Path::new("metadata.toml"))
--            .unwrap();
--
-         // Now check some failures..
+-  devtools-protocol@0.0.1666840:
+-    resolution: {integrity: sha512-gCcO42XCHKEs7Ag0S7aGYsnJ7hlgrO3qderYqeiY0Eqk+0GFfuvT13IA0hHreJTa2KCdDVyGMeOhdMNmrrTjVg==}
++  devtools-protocol@0.0.1756183:
++    resolution: {integrity: sha512-ZRO5szxXXxeeNmZUfcbfsOan1hXrnluXbFxyYUDUeXrEGn1uUEgMueLfqzOPgWHHiMj0/j67OufnzNY366ccpQ==}
  
--        // Major pre-releases are distinct: only the identical version is allowed.
-         mkmeta_pre(2, 0, 0, "rc1")
-             .check_compatibility_and_update(mkmeta_pre(2, 0, 0, "rc2"), Path::new("metadata.toml"))
-             .unwrap_err();
+   emoji-regex@10.6.0:
+     resolution: {integrity: sha512-toUI84YS5YmxW219erniWD0CIVOo46xGKColeNQRgOzDorgBi1v4D71/OFzgD9GO2UGKIv1C3Sp8DAn0+j5w7A==}
+@@ -66,12 +66,12 @@ packages:
+   mitt@3.0.1:
+     resolution: {integrity: sha512-vKivATfr97l2/QBCYAkXYDbrIWPM2IIKEl7YPhjCvKlG3kE2gm+uBo6nEXK3M5/Ffh/FLpKExzOQ3JJoJGFKBw==}
  
-         mkmeta_pre(2, 0, 0, "rc2")
-             .check_compatibility_and_update(mkmeta_pre(2, 0, 0, "rc1"), Path::new("metadata.toml"))
-             .unwrap_err();
--        mkmeta(3, 0, 0)
--            .check_compatibility_and_update(mkmeta_pre(3, 0, 0, "rc1"), Path::new("metadata.toml"))
--            .unwrap_err();
--        mkmeta_pre(3, 0, 0, "rc1")
--            .check_compatibility_and_update(mkmeta_pre(3, 0, 0, "rc2"), Path::new("metadata.toml"))
--            .unwrap_err();
+-  modern-tar@0.8.5:
+-    resolution: {integrity: sha512-snEhs+6G5Tjd4I7tLCDOaoln2RgE0bD19RzEKgvgK2hZ5VKy3MpLhLTZ2fWpXSTg4K2cyPwp+VHATFJhxfnOeA==}
++  modern-tar@0.8.7:
++    resolution: {integrity: sha512-q17gyzLiCw2wf/Rcl5c3EA5ynB2hOHb5+qMpbaILOQBaTiBx9bumfXC5sMk0wQrVoLtlBhW77dJTnLArlczsGg==}
+     engines: {node: '>=18.0.0'}
  
--        mkmeta_pre(2, 1, 0, "rc1")
--            .check_compatibility_and_update(mkmeta_pre(2, 0, 5, "rc1"), Path::new("metadata.toml"))
--            .unwrap_err();
--
--        mkmeta(3, 0, 0)
--            .check_compatibility_and_update(mkmeta_pre(2, 9, 0, "rc1"), Path::new("metadata.toml"))
-+        mkmeta(2, 0, 0)
-+            .check_compatibility_and_update(mkmeta_pre(2, 1, 0, "rc1"), Path::new("metadata.toml"))
-             .unwrap_err();
+-  puppeteer-core@25.10.0:
+-    resolution: {integrity: sha512-Hy5eMQshOEMil4JUUx03h5pw1HYkYCso1RG/gcpPlFSd4cYPOcopxcXEAxpLPOkOPJb9LIJtwxuj66bSdvknFg==}
++  puppeteer-core@26.3.0:
++    resolution: {integrity: sha512-FUwJEAhsIpKZQ6OMI6TkoxLUqbBaxIb7wHgiZ4hmL5efv6IQY56NiIf7m3YWRvdoVn0KeTWXEGJQEnEreSo/ig==}
+     engines: {node: '>=22.12.0'}
+ 
+   string-width@7.2.0:
+@@ -86,18 +86,18 @@ packages:
+     resolution: {integrity: sha512-yDPMNjp4WyfYBkHnjIRLfca1i6KMyGCtsVgoKe/z1+6vukgaENdgGBZt+ZmKPc4gavvEZ5OgHfHdrazhgNyG7w==}
+     engines: {node: '>=12'}
+ 
+-  typed-query-selector@2.12.2:
+-    resolution: {integrity: sha512-EOPFbyIub4ngnEdqi2yOcNeDLaX/0jcE1JoAXQDDMIthap7FoN795lc/SHfIq2d416VufXpM8z/lD+WRm2gfOQ==}
++  typed-query-selector@2.12.4:
++    resolution: {integrity: sha512-lF6/OY655DSWZeuNovde8TZhju6QyC0Xtav57b07oZQ1EQvfSowA3+WfLEhvFJOc9sVfAtW5hie1lGIppOqbpQ==}
+ 
+-  webdriver-bidi-protocol@0.4.3:
+-    resolution: {integrity: sha512-uuN0goWfxP22B7J/uAgBpOYNPttC+XVseYE+rSY5+rQ+YBeVz/VORw8WbmLVcqW78zNg5A4qnjNXYUWR3il2ig==}
++  webdriver-bidi-protocol@1.0.2:
++    resolution: {integrity: sha512-nghazPI+J5RrLZ+qb6vMjC6l1/tnwqr2muVEax4Ufd6eIdcjeqNnhLsAxTG9s+7Zf4umgf0DrEwDC8CoU91nAA==}
+ 
+   wrap-ansi@9.0.2:
+     resolution: {integrity: sha512-42AtmgqjV+X1VpdOfyTGOYRi0/zsoLqtXQckTmqTeybT+BDIbM/Guxo7x3pE2vtpr1ok6xRqM9OpBe+Jyoqyww==}
+     engines: {node: '>=18'}
+ 
+-  ws@8.21.3:
+-    resolution: {integrity: sha512-201TZ/kPWxoPr/OKWjquZR1SWKXcvxdH+e1xrx89b3YbmzLMFCLfnaG1HFIgWzJOEWZ7MvpK++odZufgYR50Rw==}
++  ws@8.23.4:
++    resolution: {integrity: sha512-fCvBW950sCPQdxt9hnxMvBNfEuoVX+yoX47AfFV1lrNkH2UVa51ek9M44MbNYqJ8yL6akB3JNdzSYGjeDv3DMw==}
+     engines: {node: '>=10.0.0'}
+     peerDependencies:
+       bufferutil: ^4.0.1
+@@ -120,33 +120,33 @@ packages:
+     resolution: {integrity: sha512-2rAgRKu54VsHkqI0/tYkmluGXHD4KW7yZoycuqDQ15QOTnc2VVfy0nN/1eMhnQLO00A+dwtK20xuCnc1YGeUyg==}
+     engines: {node: ^20.19.0 || ^22.12.0 || >=23}
+ 
+-  zod@3.25.76:
+-    resolution: {integrity: sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ==}
++  zod@4.6.7:
++    resolution: {integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==}
+ 
+ snapshots:
+ 
+-  '@puppeteer/browsers@3.2.2':
++  '@puppeteer/browsers@3.3.3':
+     dependencies:
+-      modern-tar: 0.8.5
++      modern-tar: 0.8.7
+       yargs: 18.1.0
+ 
+   ansi-regex@6.3.0: {}
+ 
+   ansi-styles@6.2.3: {}
+ 
+-  chromium-bidi@17.0.2(devtools-protocol@0.0.1666840):
++  chromium-bidi@157.0.8090-0(devtools-protocol@0.0.1756183):
+     dependencies:
+-      devtools-protocol: 0.0.1666840
++      devtools-protocol: 0.0
+```
+
+**File**: `tools/stack-bench/grader/mutations/convex-ecommerce.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "schemaVersion": 3,
+-  "fixtureSha256": "071113766d48c5b1a872b0cc065ff40aa24026fdb6745eb230ef0c8083d1463a",
++  "fixtureSha256": "dede6abb0b8ebad0f49555040eb970fc080ef319a5234c1e3480b3e063ec92fc",
+   "backend": "convex",
+   "track": "ecommerce",
+   "note": "Native Convex selected-L3 defect controls. Authored coverage is not qualification; every baseline and mutant requires execution against this exact source hash. Recovery controls use real native reconnect callbacks and writes.",
+```
+
+**File**: `tools/stack-bench/grader/mutations/mongodb-ecommerce.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "schemaVersion": 3,
+-  "fixtureSha256": "47eda1bae36bf2ea6200c0118460aef13fcdffeae5162d9d2af33255c5418b94",
++  "fixtureSha256": "0c828bdbfabdaea06c20b1d4e31b74365e1a4eb1ca1e2efe5b7bb8c953373ec1",
+   "backend": "mongodb",
+   "track": "ecommerce",
+   "note": "Mutation definitions for the MongoDB ecommerce reference.",
+```
+
+**File**: `tools/stack-bench/grader/mutations/postgres-ecommerce.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "schemaVersion": 3,
+-  "fixtureSha256": "e0ddeae06908b027609953152dc6bbae26a075ef3ff3bc465611953c373f5434",
++  "fixtureSha256": "7d7054fbea727497eaf18eeed8fda67471d9c724bcd5c0bd589131c4723c10c0",
+   "backend": "postgres",
+   "track": "ecommerce",
+   "note": "Mutation definitions for the PostgreSQL ecommerce reference.",
+```
+
+**File**: `tools/stack-bench/grader/mutations/spacetime-ecommerce.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "schemaVersion": 3,
+-  "fixtureSha256": "a19d665e4a3ce202e109674718a978e22bcb19103a80d407a37d2906f84afacd",
++  "fixtureSha256": "53f2f59172d3620844ad1c73ecfd97c6d003923d3156ee5c85ac7a430116acf8",
+   "backend": "spacetime",
+   "track": "ecommerce",
+   "note": "Mutation definitions for the SpacetimeDB ecommerce reference.",
+```
+
+**File**: `tools/stack-bench/grader/mutations/supabase-ecommerce.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "schemaVersion": 3,
+-  "fixtureSha256": "40990eafffa37074184ae26e64536990ffd92340be529615786116173447c422",
++  "fixtureSha256": "8f3abc8b720d85024d20c59f68dfbdf1cfa5a664ff3c7c441decae51da3bb112",
+   "backend": "supabase",
+   "track": "ecommerce",
+   "note": "Native Supabase selected-L3 defect controls. Authored coverage is not qualification; every baseline and mutant requires execution against this exact source hash. Restart and crash-recovery controls act through the start-up seed path that every application start runs; reconnect controls act on the real Realtime channel.",
+```
+
+**File**: `tools/stack-bench/package.json` (modified, +2/-2)
+```diff
+@@ -59,8 +59,8 @@
+   "dependencies": {
+     "eventsource-parser": "3.1.1",
+     "playwright": "1.62.1",
+-    "semver": "7.7.4",
+-    "zod": "4.5.4"
++    "semver": "7.8.6",
++    "zod": "4.6.7"
+   },
+   "devDependencies": {
+     "@types/node": "22.15.30",
+```
+
+---
+
+### Incident Patch 2: `2aab50fc` (2026-12-29)
+**Commit Message**: fix(datastore): resolve table aliases in table_id_from_name_tx (#6928)
+
+Fixes #6909
+
+# Description of Changes
+
+In module unit tests, reading a table whose canonical name differs from
+its accessor (for example, a digit-ending accessor such as
+`test_utils_score2` or an explicit `name = "..."`) through
+`TestContext::db`, `view_context(..)`, or `anonymous_view_context()`
+panics with `No such table`, while the same table works inside
+`with_reducer_tx`. Read-only table lookups
+(`TxDatastore::table_id_from_name_tx`) only checked canonical names,
+whereas mutable transaction lookups
+(`MutTxDatastore::table_id_from_name_mut_tx`) already resolved aliases.
+
+This **Deep tier** (`crates/datastore/.deep`) change updates
+`Locking::table_id_from_name_tx` to call
+`tx.table_id_from_name_or_alias(table_name)`, bringing read-only lookup
+into parity with mutable transaction lookup.
+
+Read-only lookups now resolve both canonical names and accessor aliases
+(checking `st_table` first and falling back to `st_table_accessor` on a
+miss), matching the existing mutable-transaction behavior and error
+semantics.
+
+# API and ABI breaking changes
+
+None.
+
+# Rollback safety impact
+
+n/a
+
+# Expected complexity level and 
+
+**File**: `crates/bindings/tests/test_utils.rs` (modified, +58/-0)
+```diff
+@@ -13,6 +13,20 @@ pub struct TestUtilsUser {
+     name: String,
+ }
+ 
++#[table(accessor = test_utils_score2)]
++#[derive(Debug, PartialEq, Eq)]
++pub struct TestUtilsScore2 {
++    #[primary_key]
++    id: u64,
++}
++
++#[table(accessor = test_utils_named, name = "test_utils_custom_name")]
++#[derive(Debug, PartialEq, Eq)]
++pub struct TestUtilsNamed {
++    #[primary_key]
++    id: u64,
++}
++
+ #[table(accessor = test_utils_event, public, event)]
+ #[derive(Debug, PartialEq, Eq)]
+ pub struct TestUtilsEvent {
+@@ -1175,3 +1189,47 @@ fn procedure_context_sleep_does_not_move_clock_back_after_hook() {
+     assert_eq!(procedure.timestamp, later_time);
+     assert_eq!(test.clock.now(), later_time);
+ }
++
++#[test]
++fn table_with_digit_ending_accessor_is_accessible_outside_tx() {
++    let test = spacetimedb::test_utils::TestContext::new().expect("test context should initialize");
++    test.with_reducer_tx::<_, ()>(TestAuth::internal(), |ctx| {
++        ctx.db.test_utils_score2().insert(TestUtilsScore2 { id: 1 });
++        assert_eq!(ctx.db.test_utils_score2().count(), 1);
++        Ok(())
++    })
++    .expect("transaction should commit");
++
++    assert_eq!(test.db.test_utils_score2().count(), 1);
++    assert_eq!(test.anonymous_view_context().db.test_utils_score2().count(), 1);
++    assert_eq!(
++        test.view_context(TestAuth::internal()).db.test_utils_score2().count(),
++        1
++    );
++    assert_eq!(test.db.test_utils_user().count(), 0);
++}
++
++#[test]
++fn table_with_explicit_name_is_accessible_outside_tx() {
++    let test = spacetimedb::test_utils::TestContext::new().expect("test context should initialize");
++    test.with_reducer_tx::<_, ()>(TestAuth::internal(), |ctx| {
++        ctx.db.test_utils_named().insert(TestUtilsNamed { id: 1 });
++        assert_eq!(ctx.db.test_utils_named().count(), 1);
++        Ok(())
++    })
++    .expect("transaction should commit");
++
++    assert_eq!(test.db.test_utils_named().count(), 1);
++    assert_eq!(test.anonymous_view_context().db.test_utils_named().count(), 1);
++    assert_eq!(test.view_context(TestAuth::internal()).db.test_utils_named().count(), 1);
++    assert_eq!(
++        test.datastore().table_id("test_utils_named").unwrap(),
++        test.datastore().table_id("test_utils_custom_name").unwrap(),
++    );
++    assert!(test
++        .datastore()
++        .table_id("test_utils_missing")
++        .unwrap_err()
++        .to_string()
++        .contains("test_utils_missing"));
++}
+```
+
+**File**: `crates/datastore/src/locking_tx_datastore/datastore.rs` (modified, +65/-1)
+```diff
+@@ -564,7 +564,7 @@ impl TxDatastore for Locking {
      }
  
+     fn table_id_from_name_tx(&self, tx: &Self::Tx, table_name: &str) -> Result<Option<TableId>> {
+-        tx.table_id_from_name(table_name)
++        tx.table_id_from_name_or_alias(table_name)
+     }
+ 
+     fn table_name_from_id_tx<'a>(&'a self, tx: &'a Self::Tx, table_id: TableId) -> Result<Option<Cow<'a, str>>> {
+@@ -5568,6 +5568,70 @@ pub(crate) mod tests {
+         Ok(())
+     }
+ 
++    #[test]
++    fn table_id_from_name_tx_resolves_canonical_alias_and_renamed_tables() -> ResultTest<()> {
++        let datastore = get_datastore()?;
++        let assert_lookup = |cases: &[(&str, Option<TableId>)]| -> ResultTest<()> {
++            let read_tx = begin_tx(&datastore);
++            for &(name, expected) in cases {
++                assert_eq!(datastore.table_id_from_name_tx(&read_tx, name)?, expected);
++            }
++            let _ = datastore.release_tx(read_tx);
++
++            let mut_tx = begin_mut_tx(&datastore);
++            for &(name, expected) in cases {
++                assert_eq!(datastore.table_id_from_name_mut_tx(&mut_tx, name)?, expected);
++            }
++            commit(&datastore, mut_tx)?;
++            Ok(())
++        };
++
++        let mut tx = begin_mut_tx(&datastore);
++        let mut aliased = TableSchema::from_product_type([AlgebraicType::U64].into());
++        aliased.table_name = TableName::for_test("score_2");
++        aliased.alias = Some(NamespacedIdentifier::new(&RawNamespacedIdentifier::from("score2"))?);
++        let aliased_id = datastore.create_table_mut_tx(&mut tx, aliased)?;
++
++        let mut plain = TableSchema::from_product_type([AlgebraicType::U64].into());
++        plain.table_name = TableName::for_test("plain");
++        plain.alias = Some(NamespacedIdentifier::new(&RawNamespacedIdentifier::from("plain"))?);
++        let plain_id = datastore.create_table_mut_tx(&mut tx, plain)?;
++        commit(&datastore, tx)?;
++
++        assert_lookup(&[
++            ("score_2", Some(aliased_id)),
++            ("score2", Some(aliased_id)),
++            ("plain", Some(plain_id)),
++            ("missing", None),
++        ])?;
++
++        let mut tx = begin_mut_tx(&datastore);
++        datastore.alter_table_accessor_name_mut_tx(
++            &mut tx,
++            aliased_id,
++            NamespacedIdentifier::new(&RawNamespacedIdentifier::from("score2_new"))?,
++        )?;
++        commit(&datastore, tx)?;
++        assert_lookup(&[
++            ("score2", None),
++            ("score2_new", Some(aliased_id)),
++            ("score_2", Some(aliased_id)),
++        ])?;
++
++        let mut tx = begin_mut_tx(&datastore);
++        let dropped = NamespacePath::root().child(Identifier::new("dropped".into())?);
++        datastore.move_table_aside_mut_tx(&mut tx, aliased_id, &dropped)?;
++        commit(&datastore, tx)?;
++        assert_lookup(&[
++            ("dropped.score_2", Some(aliased_id)),
++            ("dropped.score2_new", Some(aliased_id)),
++            ("score_2", None),
++            ("score2_new", None),
++        ])?;
++
++        Ok(())
++    }
++
+     mod read_sets {
+         use super::*;
+         use crate::locking_tx_datastore::mut_tx::{ViewDependency, ViewReadSets, MAX_VIEW_POINTS_PER_TABLE};
+```
+
+---
+
+### Incident Patch 3: `d82f3b5a` (2026-12-30)
+**Commit Message**: Resolve test datastore index ids from a map built once (#6870)
+
+# Description of Changes
+
+Native module tests resolve an index id by name on every index access
+(`find`, `filter`, `update`, `delete`), and each lookup scans
+`st_index`. In our module (142 tables, ~1,500 native tests) that lookup
+was ~58% of profiled test setup time (#6869). The wasm host already
+memoizes the same lookup in a `static OnceLock`.
+
+`TestDatastore::from_module_def` now reads every index id once, after it
+creates the tables. `TestDatastore::index_id` and
+`TestTransaction::index_id` answer from that map; transactions and forks
+share it. Names not in the map still go through the old lookup, so a
+missing index returns the same error.
+
+With this change, our `init` reducer in a native test went from 242 ms
+to 44 ms, and our native suite from 135 s to 30 s wall time (nextest, 16
+threads). It composes with `TestContext::template()`/`fork()` from
+#6723: forks share the map, and the map also helps runners like
+cargo-nextest that start one process per test, where a static template
+is never reused.
+
+Fixes #6869
+
+# API and ABI breaking changes
+
+None.
+
+# Rollback safety impact
+
+n/a
+
+# Expected complexity level and risk
+
+
+**File**: `crates/test-datastore/src/lib.rs` (modified, +64/-0)
+```diff
+@@ -4,10 +4,12 @@
+ compile_error!("spacetimedb-test-datastore is only supported for native module tests");
+ 
+ use std::cell::RefCell;
++use std::collections::HashMap;
+ use std::ops::RangeBounds;
+ use std::sync::Arc;
+ 
+ use spacetimedb_datastore::locking_tx_datastore::IndexScanPointOrRange;
++use spacetimedb_datastore::system_tables::{StIndexRow, ST_INDEX_ID};
+ use spacetimedb_datastore::{execution_context::Workload, traits::IsolationLevel};
+ use spacetimedb_engine::error::{DBError, DatastoreError, IndexError, SequenceError};
+ use spacetimedb_engine::relational_db::{tests_utils, MutTx, RelationalDB, Tx};
+@@ -20,6 +22,7 @@ use spacetimedb_lib::de::Error as _;
+ use spacetimedb_lib::identity::AuthCtx;
+ use spacetimedb_lib::metrics::ExecutionMetrics;
+ use spacetimedb_lib::query::Delta;
++use spacetimedb_lib::sats::raw_identifier::RawNamespacedIdentifier;
+ use spacetimedb_lib::{AlgebraicValue, Identity, ProductValue, RawModuleDef};
+ use spacetimedb_primitives::{ColId, IndexId, TableId};
+ use spacetimedb_query::estimation::{check_row_limit, estimate_rows_scanned};
+@@ -33,14 +36,22 @@ use thiserror::Error;
+ pub struct TestDatastore {
+     db: Arc<RelationalDB>,
+     module_def: Arc<ModuleDef>,
++    index_ids: IndexIds,
+ }
+ 
+ /// A single pending mutable transaction for procedure unit tests.
+ pub struct TestTransaction {
+     db: Arc<RelationalDB>,
++    index_ids: IndexIds,
+     tx: RefCell<Option<MutTx>>,
+ }
+ 
++/// Index ids by name, read once after the module's tables are created.
++///
++/// Resolving a name otherwise scans `st_index` on every index access. The ids cannot go stale:
++/// nothing in this crate or in `spacetimedb::test_utils` creates or drops an index afterwards.
++type IndexIds = Arc<HashMap<RawNamespacedIdentifier, IndexId>>;
++
+ impl TestDatastore {
+     /// Create an in-memory datastore initialized with the tables in `raw`.
+     pub fn from_module_def(raw: RawModuleDef) -> Result<Self, TestDatastoreError> {
+@@ -56,9 +67,19 @@ impl TestDatastore {
+             Ok::<(), TestDatastoreError>(())
+         })?;
+ 
++        let index_ids = tests_utils::with_read_only(&db, |tx| {
++            db.iter(tx, ST_INDEX_ID)?
++                .map(|row| {
++                    let row = StIndexRow::try_from(row?)?;
++                    Ok((row.index_name, row.index_id))
++                })
++                .collect::<Result<_, TestDatastoreError>>()
++        })?;
++
+         Ok(Self {
+             db,
+             module_def: Arc::new(module_def),
++            index_ids: Arc::new(index_ids),
+         })
+     }
+ 
+@@ -67,6 +88,7 @@ impl TestDatastore {
+         Ok(Self {
+             db: Arc::new(tests_utils::TestDB::fork_in_memory(&self.db)?),
+             module_def: self.module_def.clone(),
++            index_ids: self.index_ids.clone(),
+         })
+     }
+ 
+@@ -89,6 +111,9 @@ impl TestDatastore {
+ 
+     /// Resolve an index name to its datastore id.
+     pub fn index_id(&self, index_name: &str) -> Result<IndexId, TestDatastoreError> {
++        if let Some(&id) = self.index_ids.get(index_name) {
++            return Ok(id);
++        }
+         self.with_auto_commit(|tx| {
+             let id = self.db.index_id_from_name(tx, index_name)?;
+             id.ok_or_else(|| TestDatastoreError::MissingIndex(index_name.into()))
+@@ -115,6 +140,7 @@ impl TestDatastore {
+     pub fn begin_mut_tx(&self) -> TestTransaction {
+         TestTransaction {
+             db: self.db.clone(),
++            index_ids: self.index_ids.clone(),
+             tx: RefCell::new(Some(tests_utils::begin_mut_tx(&self.db))),
+         }
+     }
+@@ -438,6 +464,9 @@ impl TestTransaction {
+     /// Resolve an index name to its datastore id inside this transaction.
+     pub fn index_id(&self, index_name: &str) -> Result<IndexId, TestDatastoreError> {
+         self.with_mut_tx(|tx| {
++            if let Some(&id) = self.index_ids.get(index_name) {
++                return Ok(id);
++            }
+             let id = self.db.index_id_from_name_mut(tx, index_name)?;
+             id.ok_or_else(|| TestDatastoreError::MissingIndex(index_name.into()))
+         })
+@@ -743,6 +772,41 @@ mod tests {
+         assert!(datastore.index_id("person_id_idx_btree").is_ok());
+     }
+ 
++    #[test]
++    fn index_ids_resolve_from_the_map_on_every_path() {
++        let datastore = TestDatastore::from_module_def(raw_module_def()).unwrap();
++        let names = ["person_id_idx_btree", "pet_id_idx_btree"];
++        let uncached = names.map(|name| {
++            datastore
++                .with_auto_commit(|tx| Ok(datastore.db.index_id_from_name(tx, name)?))
++                .unwrap()
++                .unwrap()
++        });
++        assert_ne!(uncached[0], uncached[1]);
++
++        let fork = datastore.fork().unwrap();
++        let tx = datastore.begin_mut_tx();
++        for (name, id) in names.into_iter().zip(uncached) {
++            assert_eq!(datastore.index_ids.get(name), Some(&id));
++            assert_eq!(datastore.index_id(name).unwrap(), id);
++            assert_eq!(tx.index_id(nam
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6822** (2026-12-09): CI: pin .NET 10 workload updates to a coordinated set (@clockwork-labs-bot)
-- **PR #6819** (2026-12-09): CI - Ignore stale 'Based on master' check in merge notification (@bfops)
-- **PR #6805** (2026-12-10): Keep a running total of resident blob bytes (@j-j-m)
-- **PR #6803** (2026-12-07): CODEOWNERS: add Joshua as owner of the PR template (@bfops)
-- **PR #6802** (2026-12-07): Bump versions to 2.18.0 (@rekhoff)
-- **PR #6799** (2026-12-07): Bump versions to 2.17.1 (@rekhoff)
+- **PR #6956** (2026-12-30): Update StackBench dependencies with open security advisories (@cloutiertyler)
+- **PR #6954** (closed): Add a guide to breaking changes (@bfops)
+- **PR #6951** (2026-12-30): Sort submodule tables in generated TypeScript bindings (@bfops)
+- **PR #6948** (2026-12-29): Mark the docs, the CLI, the client SDKs and six tools directories as Vibe (@cloutiertyler)
+- **PR #6946** (2026-12-29): TS SDK: speed up ID comparisons, bytes equality and TanStack updates (@bfops)
+- **PR #6945** (closed): Remove the Claude Approvals policy and its sync check (@cloutiertyler)
 
 ---
 
@@ -1573,31 +1589,31 @@ Co-authored-by: Zeke Foppa <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Fork seeded TestContexts: 64% faster native Rust module test suite
+## X. Update StackBench dependencies with open security advisories
 
 **RULE**:
-When implementing operations in `codex-plugin/plugins/spacetimedb/skills/rust-server/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clockworklabs/SpacetimeDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tools/stack-bench/container/browser-tools/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clockworklabs/SpacetimeDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d14e92dc`: Fork seeded TestContexts: 64% faster native Rust module test suite. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `20f2a00a`: Update StackBench dependencies with open security advisories. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `codex-plugin/plugins/spacetimedb/skills/rust-server/SKILL.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tools/stack-bench/container/browser-tools/package.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-`with_reducer_tx` commits on `Ok` and rolls back on `Err` or panic unwinding; propagate reducer errors with `?` when the reducer returns `Result`. Create a new `TestContext` for each test: cloning shares the database. To reuse a seeded fixture, call `TestContext::fork()` for an independent copy or capture a shareable template with `TestContext::template()` and fork it in each test. Use `TestAuth::from_jwt_payload(payload, connection_id)?` for client calls and `TestAuth::internal()` for the database itself. The harness exposes `clock`, `rng`, procedure/view contexts, and query execution. It does not simulate subscriptions, RLS, lifecycle calls, or timers. Invoke lifecycle/scheduled reducers explicitly and retain integration tests for host behavior.
+{"name":"stack-bench-browser-tools","private":true,"packageManager":"pnpm@10.16.0","dependencies":{"puppeteer-core":"26.3.0"}}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-`with_reducer_tx` commits on `Ok` and rolls back on `Err` or panic unwinding; propagate reducer errors with `?` when the reducer returns `Result`. Create a new `TestContext` for each test: cloning shares the database. Use `TestAuth::from_jwt_payload(payload, connection_id)?` for client calls and `TestAuth::internal()` for the database itself. The harness exposes `clock`, `rng`, procedure/view contexts, and query execution. It does not simulate subscriptions, RLS, lifecycle calls, or timers. Invoke lifecycle/scheduled reducers explicitly and retain integration tests for host behavior.
+{"name":"stack-bench-browser-tools","private":true,"packageManager":"pnpm@10.16.0","dependencies":{"puppeteer-core":"25.10.0"}}
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d14e92dc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `20f2a00a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

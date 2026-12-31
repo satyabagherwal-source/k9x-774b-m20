@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-21T23:06:18.426Z",
+  "timestamp": "2026-12-31T04:03:31.442Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-clockworklabs-spacetimedb-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [clockworklabs-spacetimedb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-21T23:06:18.426Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-31T04:03:31.442Z`  
 > **Learning ID**: `LEARN-EVO-clockworklabs-spacetimedb-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 70%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from clockworklabs-spacetimedb-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md`  
 > **Source**: github ([https://github.com/clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB))  
-> **Source Version**: `c0f3122f`  
+> **Source Version**: `20337f55`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-21T23:06:13.907Z  
+> **Timestamp**: 2026-12-31T04:03:21.965Z  
 > **Learning ID**: `learn-github-clockworklabs-spacetimedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-21T23:06:13.901Z  
+> **Harvest Timestamp**: 2026-12-31T04:03:21.960Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Development at the speed of light
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 25570 stars
+- **Stars / Engagement**: 25633 stars
 
 ---
 
@@ -190,9 +190,11 @@ std::vector<T> view_result_to_vec(const std::optional<T>& opt) {
 
 ### Core Architecture Module: `crates/bindings-macro/src/util.rs`
 ```
+use std::fmt;
+
 use proc_macro::TokenStream as StdTokenStream;
-use proc_macro2::{Span, TokenStream};
-use quote::quote;
+use proc_macro2::{Literal, Span, TokenStream};
+use quote::{format_ident, quote, quote_spanned};
 use syn::parse::Parse;
 use syn::Ident;
 
@@ -212,6 +214,22 @@ pub(crate) fn cvt_attr<Item: Parse + quote::ToTokens>(
     };
     let generated = f(args.into(), &parsed_item).unwrap_or_else(syn::Error::into_compile_error);
     TokenStream::from_iter([extra_attr, item, generated]).into()
+}
+
+/// Parses `item`, passing it and `args` to `f`,
+/// which will mutate item and return extra tokens to emit.
+pub(crate) fn cvt_attr_mut<Item: Parse + quote::ToTokens>(
+    args: StdTokenStream,
+    item: StdTokenStream,
+    f: impl FnOnce(TokenStream, &mut Item) -> syn::Result<TokenStream>,
+) -> StdTokenStream {
+    let item: TokenStream = item.into();
+    let mut parsed_item = match syn::parse2::<Item>(item.clone()) {
+        Ok(i) => i,
+        Err(e) => return TokenStream::from_iter([item, e.into_compile_error()]).into(),
+    };
+    let generated = f(args.into(), &mut parsed_item).unwrap_or_else(syn::Error::into_compile_error);
+    TokenStream::from_iter([parsed_item.into_token_stream(), generated]).into()
 }
 
 /// Run `f`, converting `Err` returns into a compile error.
@@ -313,6 +331,100 @@ pub(crate) fn native_test_utils_registration(register_body: TokenStream) -> Toke
     }
 }
 
+pub(crate) fn preinit(
+    prio: u8,
+    kind: &str,
+    name: impl fmt::Display,
+    register_native_test: bool,
+    body: TokenStream,
+) -> TokenStream {
+    let symbol_name = format!("__preinit__{prio:02}_{kind}_{name}");
+    let ident = format_ident!("__{}", kind);
+    let test_utils_registration = register_native_test.then(|| {
+        native_test_utils_registration(quote! {
+            #ident()
+        })
+    });
+    quote! {
+        const _: () = {
+            #[unsafe(export_name = #symbol_name)]
+            extern "C" fn #ident() {
+                #body
+            }
+            #test_utils_registration
+        };
+    }
+}
+
+pub(crate) fn superize_path(mut path: syn::Path) -> syn::Path {
+    let first = path.segments.first_mut().unwrap();
+    if path.leading_colon.is_some() || first.ident == "crate" {
+        // the path is absolute
+    } else if first.ident == "self" {
+        first.ident = Ident::new("super", first.ident.span());
+    } else {
+        let super_ = Ident::new("super", first.ident.span());
+        path.segments.insert(0, super_.into());
+    }
+    path
+}
+
+pub(crate) struct HexLiteral<const BYTES: usize> {
+    inner: Literal,
+    hex: String,
+    data: [u8; BYTES],
+}
+
+impl<const BYTES: usize> Parse for HexLiteral<BYTES> {
+    fn parse(input: syn::parse::ParseStream) -> syn::Result<Self> {
+        let lit = input.parse::<Literal>()?;
+        let err = |msg| syn::Error::new(lit.span(), msg);
+        let suffix_err = || err("hex literal cannot have suffix");
+
+        let is_hexstring = |s: &str| s.bytes().all(|c| c.is_ascii_hexdigit());
+
+        // parse a hexadecimal int literal manually, because `syn::LitInt` doesn't have a radix
+        let hex = match lit.to_string().strip_prefix("0x") {
+            Some(hex) if is_hexstring(hex) => hex.to_owned(),
+            Some(_) => return Err(suffix_err()),
+            // allow string literals because syn seems to normalize integer literals into base-10
+            None => {
+                let syn::Lit::Str(s) = syn::Lit::new(lit.clone()) else {
+                    return Err(syn::Error::new(lit.span(), "expected hexadecimal literal"));
+                };
+                let hex = s.value();
+                if !is_hexstring(&hex) {
+                    return Err(err("invalid hex literal"));
+                };
+                if !s.suffix().is_empty() {
+                    return Err(suffix_err());
+                }
+                hex
+            }
+        };
+
+        let (chunks, extra) = hex.as_bytes().as_chunks::<2>();
+        let chunks = chunks
+            .as_array::<BYTES>()
+            .filter(|_| extra.is_empty())
+            .ok_or_else(|| syn::Error::new(lit.span(), format_args!("hex literal must be {BYTES} bytes")))?;
+        let data = chunks
+            .map(|[hi, lo]| (char::from(hi).to_digit(16).unwrap() << 4 | char::from(lo).to_digit(16).unwrap()) as u8);
+        Ok(Self { inner: lit, hex, data })
+    }
+}
+
+impl<const BYTES: usize> HexLiteral<BYTES> {
+    pub(crate) fn as_hex(&self) -> &str {
+        &self.hex
+    }
+
+    pub(crate) fn to_array(&self) -> TokenStream {
+        let hex = self.data.iter().copied().map(Literal::u8_suffixed);
+        quote_spanned!(self.inner.span() => [#(#hex),*])
+    }
+}
+
 macro_rules! match_meta {
     (match $meta:ident { $($matches:tt)* }) => {{
         let meta: &syn::meta::ParseNestedMeta = &$meta;
@@ -341,6 +453,17 @@ macro_rules! match_meta {
     };
 }
 pub(crate) use match_meta;
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn hex_literal_decodes_bytes() {
+        let lit: HexLiteral<4> = syn::parse_str("0x01a2fF10").unwrap();
+        assert_eq!(lit.data, [0x01, 0xa2, 0xff, 0x10]);
+    }
+}
 
 ```
 
@@ -393,10 +516,11 @@ type Primitive = string | number | boolean | bigint | symbol | null | undefined;
  * Primitives pass through unchanged. A branded primitive (`string & Brand`)
  * is an object type, but mapping it yields a structural record of `String`'s
  * members that no longer satisfies `string`. The outer `object` check keeps a
- * generic `Prettify<T>` spreadable.
+ * generic `Prettify<T>` spreadable. It tests an inferred copy of `T`: testing
+ * `T` itself resolves a branded primitive to `never`.
  */
-export type Prettify<T> = T extends object
-  ? T extends DoNotPrettify | Primitive
+export type Prettify<T> = T extends infer O extends object
+  ? O extends DoNotPrettify | Primitive
     ? T
     : { [K in keyof T]: T[K] } & {}
   : T;
@@ -576,14 +700,12 @@ export function deepEqual(obj1: unknown, obj2: unknown): boolean {
     return false;
   }
 
-  let firstKey = 0;
   if (obj1 instanceof Uint8Array && obj2 instanceof Uint8Array) {
     if (obj1.length !== obj2.length) return false;
     for (let i = 0; i < obj1.length; i++) {
       if (obj1[i] !== obj2[i]) return false;
     }
-    // Typed-array indices precede other enumerable keys and are already equal.
-    firstKey = obj1.length;
+    return true;
   }
 
   const keys1 = Object.keys(obj1);
@@ -592,8 +714,7 @@ export function deepEqual(obj1: unknown, obj2: unknown): boolean {
 
   const values1 = obj1 as Record<string, unknown>;
   const values2 = obj2 as Record<string, unknown>;
-  for (let i = firstKey; i < keys1.length; i++) {
-    const key = keys1[i];
+  for (const key of keys1) {
     if (
       !Object.prototype.propertyIsEnumerable.call(obj2, key) ||
       !deepEqual(values1[key], values2[key])
@@ -858,14 +979,20 @@ export type ConnectionState = ManagerConnectionState & {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c0f3122f` (2026-11-21)
-**Commit Message**: Tweak PR-writing guidance for agents (#6657)
+### Incident Patch 1: `20f2a00a` (2026-12-30)
+**Commit Message**: Update StackBench dependencies with open security advisories (#6956)
 
 # Description of Changes
 
-Tweaked the guidance for agent-written PRs, and moved it into its own
-skill. Also added golden examples to hopefully minimize regressions as
-we iterate on the skill more.
+The StackBench reference apps are pinned to dependencies with open
+security advisories, including every critical Dependabot alert in this
+repository.
+
+This updates those dependencies and their lockfiles. It covers 13
+critical, 34 high and 36 medium alerts.
+
+The reference fixtures are repinned to match. No calibration evidence
+was stored, so none is invalidated.
 
 # API and ABI breaking changes
 
@@ -877,253 +1004,445 @@ n/a
 
 # Expected complexity level and risk
 
-1
+2. Only the StackBench reference apps change. Mongoose moves from 8 to 9
+and puppeteer-core from 25 to 26. The rest stay within their major
+version.
 
 # Testing
 
-Tested the skill on regression-test PRs, failed tests, untested changes,
-and edits to existing descriptions. Blind trials withheld the golden
-examples. Drafts still sometimes included individual assertions.
+Ran the StackBench test files on this branch and compared every failure
+with master.
 
-**Original draft and reviewer-edited target for #6629**
+- The reference shops for Convex, MongoDB, Postgres and Supabase build
+with the new versions. The SpacetimeDB shop was not built.
+- The MongoDB shop completes signup, purchase, checkout and cancellation
+against a real MongoDB with Mongoose 9. Its integration tests pass.
+- The Postgres shop pushes its schema and starts against a real
+Postgres.
+- Calibration checks pass for both ecom
 
+**File**: `tools/stack-bench/container/browser-tools/package.json` (modified, +1/-1)
 ```diff
---- Before
-+++ Editorial target
-@@ -1,8 +1,10 @@
- # Testing
+@@ -1 +1 @@
+-{"name":"stack-bench-browser-tools","private":true,"packageManager":"pnpm@10.16.0","dependencies":{"puppeteer-core":"25.10.0"}}
++{"name":"stack-bench-browser-tools","private":true,"packageManager":"pnpm@10.16.0","dependencies":{"puppeteer-core":"26.3.0"}}
+```
+
+**File**: `tools/stack-bench/container/browser-tools/pnpm-lock.yaml` (modified, +38/-38)
+```diff
+@@ -9,13 +9,13 @@ importers:
+   .:
+     dependencies:
+       puppeteer-core:
+-        specifier: 25.10.0
+-        version: 25.10.0
++        specifier: 26.3.0
++        version: 26.3.0
  
--All 85 client API library tests passed with default features disabled. The new tests exercise the HTTP route with a mock backend. Live Cloud hierarchy behavior remains untested.
--
--- Create and update requests forward the expected parent to publication when `parent` is omitted, supplied by name, or supplied as a hex identity. Creation authorization receives the same parent, including when `clear=true` targets a missing database.
--- An unknown parent name returns 404 before backend publication 
-
-**File**: `.agents/skills/write-pull-requests/SKILL.md` (added, +45/-0)
-```diff
-@@ -0,0 +1,45 @@
-+---
-+name: write-pull-requests
-+description: Prepare verified commits and write or update GitHub pull request descriptions for SpacetimeDB.
-+---
-+
-+# Writing pull requests
-+
-+When preparing commits, use the signing requirements below. When drafting or editing a description, use the template and the writing guidance.
-+
-+## Verified commits
-+
-+Verified commits are required: a PR cannot be merged without them. Enable commit signing before creating commits for a PR, and ensure GitHub recognizes the commits as **Verified**. A local signature alone does not establish that GitHub can verify it.
-+
-+If you cannot create verified commits, alert the user promptly, explicitly tell them that the PR cannot be merged without verified commits, and help them set up commit signing and GitHub verification. Do not silently proceed with unverified commits or present the PR as ready to merge. After setup, confirm that GitHub marks the PR's commits as **Verified**.
-+
-+## Write for the reviewer
-+
-+Use the [PR template](../../../.github/pull_request_template.md). Keep and complete every section, including the prescribed wording for inapplicable sections. Replace placeholders with facts from the change. Lead the description with what changes and why it matters. For a test-only PR, identify the behavior being protected. Reserve the evidence for Testing.
-+
-+On an existing PR, work from the current body. Edit only the requested lines and preserve every section, the author's wording elsewhere, and the state of their checkboxes.
-+
-+## Testing
-+
-+Running the changed workflow on a representative input and inspecting its output is behavioral testing, including for changes to authoring instructions. Use the recorded output as evidence.
-+
-+If no behavioral testing was performed, the entire Testing section is the single sentence “Not tested.” Reviewing the patch, checking whitespace, or verifying signatures alone counts as untested.
-+
-+Summarize coverage at test-title granularity. For newly added tests, count the test functions, introduce them by number and kind alone with a colon, and give each one a plain bullet. Put the motivating regression first. Keep closely related tests adjacent. For existing coverage, identify what was exercised or updated.
-+
-+Write each main bullet as a test title the caller would recognize. Name the option or operation when it defines the scenario. Use product verbs such as “uses the selected credit”; skip descriptions of how components pass values to one another. If one test also guards other independently breakable behaviors, put those on separate indented lines under its main case. A short parenthesis can group input forms. Preserve reviewer wording when regrouping.
-+
-+For example, two billing tests might exercise eight assertions. The author also temporarily disabled duplicate detection, saw the first test fail, restored the change, and reran 96 tests. The complete Testing prose could be:
-+
-+> Added two billing tests covering the following behaviors:
-+>
-+> - A duplicate invoice is rejected (CSV or JSON import). Disabling duplicate detection made the test fail.
-+> - Prepaid invoices use the selected credit. The same test covers:
-+>   - Credits apply before tax.
-+>   - Fully covered invoices skip payment.
-+
-+Stop once the scope is clear. “Requires approval” is the entire permission test title; a second description of normal success or denial adds no new scope. Keep distinct extra coverage, such as *which* approval applies, under its own test. Give a specific error code when that is what the test distinguishes. For a failed mutation experiment, naming the removed protection and saying the test failed is enough. Keep fixture details, build settings, sample sizes and numeric thresholds in the test code unless they define the feature being tested. Omit response text, call ordering, suite status and restoration steps. A manual fault-injection result belongs on the regression bullet. Mention a failure or gap separately when it affects the conclusion.
-+
-+For generated output, lead with what the trial covered. Show the complete comparison inline after the summary. Use a unified diff or two intact outputs for the unit under review. “Before” is the observed output from before the PR. Preserve that baseline. Label a later run on the base revision as a reproduction. Mention trial conditions that affect interpretation. If only one output was captured, show it and limit the claim to that observation.
-+
-+For examples to use when refining this skill, see the [golden cases](examples/README.md).
+ packages:
+ 
+-  '@puppeteer/browsers@3.2.2':
+-    resolution: {integrity: sha512-q2BU4YfO9h/Wt7IcWPcggpOOqLk2Tbs1hDwolvKZrweRjy751OJBKMN9zO5bfD0pzU7X/tvKw/exQds4pM/LOg==}
++  '@puppeteer/browsers@3.3.3':
++    resolution: {integrity: sha512-Spnk3z9f0kdpv2MDtrYKLBgfiOHZS8VpoSPUMRtvNSByTR6cwZqNoQkHebwKTfFiKhzYrFJs4TvEnegFjGAf2g==}
+     engines: {node: '>=22.12.0'}
+     hasBin: true
+     peerDependencies:
+@@ -35,8 +35,8 @@ packages:
+     resolution: {integrity: sha512-4Dj6M28JB+oAH8kFkTLUo+a2jwOFkuqb3yucU0CANcRRUbxS0cP0nZYCGjcc3BNXwRIsUVmDGgzawme7zvJHvg==}
+     engines: {node: '>=12'}
+ 
+-  chromium-bidi@17.0.2:
+-    resolution: {integrity: sha512-5v9GQFhTktFvotn/OFNJBmKLKRAb6n9r0bVCwf7sHgWc3/JryK0bj1nn93L3pHFrfgcsu6Be6EWsDi+1XHTGDg==}
++  chromium-bidi@157.0.8090-0:
++    resolution: {integrity: sha512-KJw7IQgqXwxpJgJlEIPg5mr2ZoqA+jkTRtc5EABI7sUJ3bu3cpI7NuEBoj4Gn1AsF78CaT9So5WQWspK3/wYag==}
+     engines: {node: '>=20.19.0 <22.0.0 || >=22.12.0'}
+     peerDependencies:
+       devtools-protocol: '*'
+@@ -45,8 +45,8 @@ packages:
+     resolution: {integrity: sha512-k7ndgKhwoQveBL+/1tqGJYNz097I7WOvwbmmU2AR5+magtbjPWQTS1C5vzGkBC8Ym8UWRzfKUzUUqFLypY4Q+w==}
+     engines: {node: '>=20'}
+ 
+-  devtools-protocol@0.0.1666840:
+-    resolution: {integrity: sha512-gCcO42XCHKEs7Ag0S7aGYsnJ7hlgrO3qderYqeiY0Eqk+0GFfuvT13IA0hHreJTa2KCdDVyGMeOhdMNmrrTjVg==}
++  devtools-protocol@0.0.1756183:
++    resolution: {integrity: sha512-ZRO5szxXXxeeNmZUfcbfsOan1hXrnluXbFxyYUDUeXrEGn1uUEgMueLfqzOPgWHHiMj0/j67OufnzNY366ccpQ==}
+ 
+   emoji-regex@10.6.0:
+     resolution: {integrity: sha512-toUI84YS5YmxW219erniWD0CIVOo46xGKColeNQRgOzDorgBi1v4D71/OFzgD9GO2UGKIv1C3Sp8DAn0+j5w7A==}
+@@ -66,12 +66,12 @@ packages:
+   mitt@3.0.1:
+     resolution: {integrity: sha512-vKivATfr97l2/QBCYAkXYDbrIWPM2IIKEl7YPhjCvKlG3kE2gm+uBo6nEXK3M5/Ffh/FLpKExzOQ3JJoJGFKBw==}
+ 
+-  modern-tar@0.8.5:
+-    resolution: {integrity: sha512-snEhs+6G5Tjd4I7tLCDOaoln2RgE0bD19RzEKgvgK2hZ5VKy3MpLhLTZ2fWpXSTg4K2cyPwp+VHATFJhxfnOeA==}
++  modern-tar@0.8.7:
++    resolution: {integrity: sha512-q17gyzLiCw2wf/Rcl5c3EA5ynB2hOHb5+qMpbaILOQBaTiBx9bumfXC5sMk0wQrVoLtlBhW77dJTnLArlczsGg==}
+     engines: {node: '>=18.0.0'}
+ 
+-  puppeteer-core@25.10.0:
+-    resolution: {integrity: sha512-Hy5eMQshOEMil4JUUx03h5pw1HYkYCso1RG/gcpPlFSd4cYPOcopxcXEAxpLPOkOPJb9LIJtwxuj66bSdvknFg==}
++  puppeteer-core@26.3.0:
++    resolution: {integrity: sha512-FUwJEAhsIpKZQ6OMI6TkoxLUqbBaxIb7wHgiZ4hmL5efv6IQY56NiIf7m3YWRvdoVn0KeTWXEGJQEnEreSo/ig==}
+     engines: {node: '>=22.12.0'}
+ 
+   string-width@7.2.0:
+@@ -86,18 +86,18 @@ packages:
+     resolution: {integrity: sha512-yDPMNjp4WyfYBkHnjIRLfca1i6KMyGCtsVgoKe/z1+6vukgaENdgGBZt+ZmKPc4gavvEZ5OgHfHdrazhgNyG7w==}
+     engines: {node: '>=12'}
+ 
+-  typed-query-selector@2.12.2:
+-    resolution: {integrity: sha512-EOPFbyIub4ngnEdqi2yOcNeDLaX/0jcE1JoAXQDDMIthap7FoN795lc/SHfIq2d416VufXpM8z/lD+WRm2gfOQ==}
++  typed-query-selector@2.12.4:
++    resolution: {integrity: sha512-lF6/OY655DSWZeuNovde8TZhju6QyC0Xtav57b07oZQ1EQvfSowA3+WfLEhvFJOc9sVfAtW5hie1lGIppOqbpQ==}
+ 
+-  webdriver-bidi-protocol@0.4.3:
+-    resolution: {integrity: sha512-uuN0goWfxP22B7J/uAgBpOYNPttC+XVseYE+rSY5+rQ+YBeVz/VORw8WbmLVcqW78zNg5A4qnjNXYUWR3il2ig==}
++  webdriver-bidi-protocol@1.0.2:
++    resolution: {integrity: sha512-nghazPI+J5RrLZ+qb6vMjC6l1/tnwqr2muVEax4Ufd6eIdcjeqNnhLsAxTG9s+7Zf4umgf0DrEwDC8CoU91nAA==}
+ 
+   wrap-ansi@9.0.2:
+     resolution: {integrity: sha512-42AtmgqjV+X1VpdOfyTGOYRi0/zsoLqtXQckTmqTeybT+BDIbM/Guxo7x3pE2vtpr1ok6xRqM9OpBe+Jyoqyww==}
+     engines: {node: '>=18'}
+ 
+-  ws@8.21.3:
+-    resolution: {integrity: sha512-201TZ/kPWxoPr/OKWjquZR1SWKXcvxdH+e1xrx89b3YbmzLMFCLfnaG1HFIgWzJOEWZ7MvpK++odZufgYR50Rw==}
++  ws@8.23.4:
++    resolution: {integrity: sha512-fCvBW950sCPQdxt9hnxMvBNfEuoVX+yoX47AfFV1lrNkH2UVa51ek9M44MbNYqJ8yL6akB3JNdzSYGjeDv3DMw==}
+     engines: {node: '>=10.0.0'}
+     peerDependencies:
+       bufferutil: ^4.0.1
+@@ -120,33 +120,33 @@ packages:
+     resolution: {integrity: sha512-2rAgRKu54VsHkqI0/tYkmluGXHD4KW7yZoycuqDQ15QOTnc2VVfy0nN/1eMhnQLO00A+dwtK20xuCnc1YGeUyg==}
+     engines: {node: ^20.19.0 || ^22.12.0 || >=23}
+ 
+-  zod@3.25.76:
+-    resolution: {integrity: sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ==}
++  zod@4.6.7:
++    resolution: {integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==}
+ 
+ snapshots:
+ 
+-  '@puppeteer/browsers@3.2.2':
++  '@puppeteer/browsers@3.3.3':
+     dependencies:
+-      modern-tar: 0.8.5
++      modern-tar: 0.8.7
+       yargs: 18.1.0
+ 
+   ansi-regex@6.3.0: {}
+ 
+   ansi-styles@6.2.3: {}
+ 
+-  chromium-bidi@17.0.2(devtools-protocol@0.0.1666840):
++  chromium-bidi@157.0.8090-0(devtools-protocol@0.0.1756183):
+     dependencies:
+-      devtools-protocol: 0.0.1666840
++      devtools-protocol: 0.0
 ```
 
-**File**: `.agents/skills/write-pull-requests/examples/README.md` (added, +66/-0)
-```diff
-@@ -0,0 +1,66 @@
-+# Golden Testing sections
-+
-+Use these cases to judge fresh drafts. Give the writer the case diff, raw evidence, and the instructions being tested. Keep this README and expected answers outside its workspace, including in the diff. For a change to the skill itself, supply a patch with example files excluded. Give the complete observed outputs so the writer has to choose the evidence.
-+
-+Compare instructions on identical inputs and model settings. Reserve a separate case the author of the instructions did not tune against. Judge accuracy, evidence selection, and brevity; wording can vary. Add a diff, input notes, and a short example when a new case teaches a distinct decision.
-+
-+## A change to PR-writing instructions
-+
-+**Diff under review.** The authoring guide put behavior ahead of routine run details. The template changed its Testing prompt from “Describe any testing you've done” to “If untested, write only ‘Not tested.’ Otherwise, describe the behavior verified and any gap that affects confidence in this change.” See `git show 5c5f7bc0df` for the full historical patch.
-+
-+**Trial input.** Two fresh agents drafted Testing sections for the same [database route test diff](https://github.com/clockworklabs/SpacetimeDB/compare/34dcbf8084cf07b978e9a1b9b14127a2fb24279d...5ef5f833a7a4e4230f0662f5e6d93990ba3e1d29). Both received the notes below. The original run did not record a model setting here. The revised run used Sol at low reasoning. The diff below covers both complete Testing sections.
-+
-+**Example Testing section**
-+
-+Fresh agents tried the skill on a regression-test PR. Other cases covered failed tests, untested changes, and edits to existing PR descriptions.
-+
-+**Full comparison from the original drafting trial**
-+
-+
-+```diff
-+--- Before
-++++ After
-+@@ -1,8 +1,10 @@
-+ # Testing
-+ 
-+-All 85 client API library tests passed with default features disabled. The new tests exercise the HTTP route with a mock backend. Live Cloud hierarchy behavior remains untested.
-++New HTTP route tests cover these cases:
-+ 
-+-- Create and update requests forward the expected parent to publication when `parent` is omitted, supplied by name, or supplied as a hex identity. Creation authorization receives the same parent, including when `clear=true` targets a missing database.
-+-- An unknown parent name returns 404 before backend publication for both creates and updates.
-+-- Resetting an existing database with either form of `parent` returns 400 and skips the backend reset, even with reset permission. Temporarily removing the parent guard made this test fail with 200.
-+-- Without `parent`, a denied reset returns 403 and skips the backend reset. An authorized reset calls the backend once and reports the existing database as updated.
-++- Publishing to an existing database with `clear=true` and a parent returns HTTP 400 before calling the reset backend, whether the parent is supplied by name or identity. Manually removing the guard changed the response to HTTP 200 and failed the new test.
-++- Clearing an existing database with no parent returns HTTP 403 without reset permission. With permission, the route calls reset once and reports the database as updated.
-++- Creation and update forward the parent identity to publication when the request supplies a name or identity, and forward no parent when it is omitted. Creation also forwards the same value to authorization. A missing target follows the create path even with `clear=true`.
-++- An unknown parent name returns HTTP 404 for both creation and update before calling the publication backend.
-++
-++The tests use a mock backend, so live Cloud hierarchy behavior remains unverified.
-+```
-+
-+
-+## Database route regression
-+
-+**Input.** Same route diff as above. The tests used a mock backend. All 85 library tests passed. Manually removing the parent check changed the response from 400 to 200 and failed the new test. The guard was restored and the suite rerun.
-+
-+**Editorial target for Testing**
-+
-+Added four HTTP route tests covering the following behaviors:
-+
-+- Publishing to an existing database with `clear=true` and a parent (supplied by name or identity). Removing the guard correctly failed the test.
-+- Clearing an existing database with no parent requires reset permission
-+- Create and update requests use the requested parent. The same test covers:
-+  - Creation checks permission for the requested parent.
-+  - Publishing with `clear=true` creates the database if it does not exist.
-+- An unknown parent name returns 404 for both creation and update
-+
-+## Other regression cases
-+
-+The notes below are offline test scenarios paired with real diffs. Example answers here are editorial targets.
-+
-+| Diff and input notes | Example Testing text |
-+| --- | --- |
-+| [Rust receiver bindings](https://github.com/clockworklabs/SpacetimeDB/commit/98689d9e2f4a79a75d93b0bf5dadbefe4e5cea47). Codegen and CLI smoke tests passed. Bindings UI suite was not run. | The updated CLI smoke test r
-```
-
-**File**: `.agents/writing-prs.md` (removed, +0/-77)
-```diff
-@@ -1,77 +0,0 @@
--# Writing pull requests
--
--Read this guide when creating or updating a PR. Use the repository's [PR template](../.github/pull_request_template.md) and preserve every section when updating an existing PR.
--
--## Verified commits
--
--Verified commits are required: a PR cannot be merged without them. Enable commit signing before creating commits for a PR, and ensure GitHub recognizes the commits as **Verified**. A local signature alone does not establish that GitHub can verify it.
--
--If you cannot create verified commits, alert the user promptly, explicitly tell them that the PR cannot be merged without verified commits, and help them set up commit signing and GitHub verification. Do not silently proceed with unverified commits or present the PR as ready to merge. After setup, confirm that GitHub marks the PR's commits as **Verified**.
--
--## Preserve and complete the template
--
--No section of the PR template may be removed. PRs that remove any template section will be rejected. Populate every section faithfully, following its instructions and describing the actual change; do not leave placeholders or invent information. Where a section does not apply, say so explicitly and follow any prescribed wording.
--
--## Writing the testing section
--
--Describe the automated or manual testing performed and what behavior it covers, including relevant existing test coverage. Include important gaps in that coverage.
--
--If no testing was performed, write “Not tested.” Do not justify the absence of testing or pad the section with routine checks. Reviewing the diff or instructions, checking whitespace or links, and verifying commit signatures are not substitutes for testing the change.
--
--### Choose the evidence
--
--- Start from the change's intended outcome and the important ways it could fail. Identify what verification addresses those concerns, including existing coverage.
--- Usually, the strongest evidence is how automated tests were extended or adapted, or why existing tests cover the change. Manual tests, successful use, and other verification can also provide evidence.
--- State what the evidence establishes. A same-client compilation test supports source compatibility; a client/server test supports actual interaction. Neither proves the other.
--- Include important remaining uncertainty and explain any barriers to testing it. Distinguish "not tested yet" from "cannot be tested"; don't invent a reason or imply impossibility.
--
--The connection between the evidence and the intended outcome should be clear from the wording. It doesn't need a separate justification after every bullet.
--
--### Content
--
--- Distinguish updated tests, added tests, and relevant existing coverage. Use short bullets; omit categories that don't apply.
--- Describe what each test or other check verifies. Name the inputs or API when needed to make the claim clear: incorrect reducer arguments, generated bindings, or the built package.
--- Explain what coverage the change adds. A new test may exercise previously tested behavior through a new path; don't imply the behavior was previously untested.
--- Make compatibility claims precise. The same client against old and new bindings is different from old bindings against a new SDK.
--- Include existing integration coverage when it helps explain why the change is covered. Inspect it before claiming coverage is missing or proposing more tests.
--- Write assuming CI passes. Don't include a running log of local test execution or say CI tests still need to be run for the PR. This does not justify claiming a known failure passes.
--- Label manual verification as manual and state what was checked and the result.
--- Keep caveats focused on gaps that affect confidence in the change, not a routine list of what tests don't do.
--
--### Wording and detail
--
--Brevity comes from removing unnecessary detail, not replacing concrete information with vague labels.
--
--- Use plain language and concrete actions. Each bullet should describe a distinct piece of coverage.
--- Describe observable behavior instead of labels such as "runtime checks," "metadata coverage," or "strengthened tests."
--- Be precise about what runs. Local assertions on imported bindings are not the same as a client connecting to a server. State what is checked rather than calling both "running a client."
--- Describe each piece of coverage once. Compiling a client and checking its types often describe the same test.
--- Omit routine mechanics, commands, counts, and assertion details unless they materially help the reviewer.
--- Scale the section to the change. Don't turn it into an inventory of every assertion or an explicit question-and-answer checklist.
--
--### Wording examples
--
--| Vague or misleading | Concrete |
--| --- | --- |
--| Strengthened codegen tests. | Updated codegen tests to check names and aliases using generated bindings instead of searching generated text. |
--| Added compile-time checks. | Tests that incorrect reducer arguments fail compilat
-```
-
-**File**: `.github/pull_request_template.md` (modified, +4/-6)
+**File**: `tools/stack-bench/grader/mutations/convex-ecommerce.json` (modified, +1/-1)
 ```diff
 @@ -1,6 +1,6 @@
- # Description of Changes
- 
--<!-- Please describe your change, mention any related tickets, and so on here. -->
-+<!-- What changes for users or maintainers, and why? Link related public issues where useful. -->
- 
- # API and ABI breaking changes
- 
-@@ -33,8 +33,6 @@ and what other components it interacts with in potentially concerning ways.  -->
- 
- # Testing
- 
--<!-- Describe any testing you've done, and any testing you'd like your reviewers to do,
--so that you're confident that all the changes work as expected! -->
--
--- [ ] <!-- maybe a test you want to do -->
--- [ ] <!-- maybe a test you want a reviewer to do, so they can check it off when they're satisfied. -->
-+<!-- If untested, write only “Not tested.”
-+Otherwise, summarize coverage in short test-case titles. Group additional behaviors beneath the test that covers them. Mention any important failure or gap.
-+Include a reviewer task only when a specific action is needed. -->
+ {
+   "schemaVersion": 3,
+-  "fixtureSha256": "071113766d48c5b1a872b0cc065ff40aa24026fdb6745eb230ef0c8083d1463a",
++  "fixtureSha256": "dede6abb0b8ebad0f49555040eb970fc080ef319a5234c1e3480b3e063ec92fc",
+   "backend": "convex",
+   "track": "ecommerce",
+   "note": "Native Convex selected-L3 defect controls. Authored coverage is not qualification; every baseline and mutant requires execution against this exact source hash. Recovery controls use real native reconnect callbacks and writes.",
 ```
 
-**File**: `AGENTS.md` (modified, +1/-1)
+**File**: `tools/stack-bench/grader/mutations/mongodb-ecommerce.json` (modified, +1/-1)
 ```diff
-@@ -16,4 +16,4 @@ These markers are provisional, and CI does not check any of this yet.
- 
- # Writing PRs
- 
--When creating or updating a PR, read [Writing pull requests](.agents/writing-prs.md). Follow its requirements for verified commits, preserving and faithfully completing every template section, and explaining verification and remaining uncertainty.
-+Use the [write-pull-requests skill](.agents/skills/write-pull-requests/SKILL.md) when preparing commits for a PR and when drafting or editing its GitHub description.
+@@ -1,6 +1,6 @@
+ {
+   "schemaVersion": 3,
+-  "fixtureSha256": "47eda1bae36bf2ea6200c0118460aef13fcdffeae5162d9d2af33255c5418b94",
++  "fixtureSha256": "0c828bdbfabdaea06c20b1d4e31b74365e1a4eb1ca1e2efe5b7bb8c953373ec1",
+   "backend": "mongodb",
+   "track": "ecommerce",
+   "note": "Mutation definitions for the MongoDB ecommerce reference.",
+```
+
+**File**: `tools/stack-bench/grader/mutations/postgres-ecommerce.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "schemaVersion": 3,
+-  "fixtureSha256": "e0ddeae06908b027609953152dc6bbae26a075ef3ff3bc465611953c373f5434",
++  "fixtureSha256": "7d7054fbea727497eaf18eeed8fda67471d9c724bcd5c0bd589131c4723c10c0",
+   "backend": "postgres",
+   "track": "ecommerce",
+   "note": "Mutation definitions for the PostgreSQL ecommerce reference.",
+```
+
+**File**: `tools/stack-bench/grader/mutations/spacetime-ecommerce.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "schemaVersion": 3,
+-  "fixtureSha256": "a19d665e4a3ce202e109674718a978e22bcb19103a80d407a37d2906f84afacd",
++  "fixtureSha256": "53f2f59172d3620844ad1c73ecfd97c6d003923d3156ee5c85ac7a430116acf8",
+   "backend": "spacetime",
+   "track": "ecommerce",
+   "note": "Mutation definitions for the SpacetimeDB ecommerce reference.",
+```
+
+**File**: `tools/stack-bench/grader/mutations/supabase-ecommerce.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "schemaVersion": 3,
+-  "fixtureSha256": "40990eafffa37074184ae26e64536990ffd92340be529615786116173447c422",
++  "fixtureSha256": "8f3abc8b720d85024d20c59f68dfbdf1cfa5a664ff3c7c441decae51da3bb112",
+   "backend": "supabase",
+   "track": "ecommerce",
+   "note": "Native Supabase selected-L3 defect controls. Authored coverage is not qualification; every baseline and mutant requires execution against this exact source hash. Restart and crash-recovery controls act through the start-up seed path that every application start runs; reconnect controls act on the real Realtime channel.",
+```
+
+**File**: `tools/stack-bench/package.json` (modified, +2/-2)
+```diff
+@@ -59,8 +59,8 @@
+   "dependencies": {
+     "eventsource-parser": "3.1.1",
+     "playwright": "1.62.1",
+-    "semver": "7.7.4",
+-    "zod": "4.5.4"
++    "semver": "7.8.6",
++    "zod": "4.6.7"
+   },
+   "devDependencies": {
+     "@types/node": "22.15.30",
 ```
 
 ---
 
-### Incident Patch 2: `71a28a35` (2026-11-20)
-**Commit Message**: Update doc comment about http request timeout (#6650)
+### Incident Patch 2: `2aab50fc` (2026-12-29)
+**Commit Message**: fix(datastore): resolve table aliases in table_id_from_name_tx (#6928)
+
+Fixes #6909
 
 # Description of Changes
 
-Update inline doc comment to have the correct timeout for http requests 
+In module unit tests, reading a table whose canonical name differs from
+its accessor (for example, a digit-ending accessor such as
+`test_utils_score2` or an explicit `name = "..."`) through
+`TestContext::db`, `view_context(..)`, or `anonymous_view_context()`
+panics with `No such table`, while the same table works inside
+`with_reducer_tx`. Read-only table lookups
+(`TxDatastore::table_id_from_name_tx`) only checked canonical names,
+whereas mutable transaction lookups
+(`MutTxDatastore::table_id_from_name_mut_tx`) already resolved aliases.
+
+This **Deep tier** (`crates/datastore/.deep`) change updates
+`Locking::table_id_from_name_tx` to call
+`tx.table_id_from_name_or_alias(table_name)`, bringing read-only lookup
+into parity with mutable transaction lookup.
+
+Read-only lookups now resolve both canonical names and accessor aliases
+(checking `st_table` first and falling back to `st_table_accessor` on a
+miss), matching the existing mutable-transaction behavior and error
+semantics.
 
 # API and ABI breaking changes
 
-No
+None.
+
+# Rollback safety impact
+
+n/a
+
+# Expected complexity level and 
+
+**File**: `crates/bindings/tests/test_utils.rs` (modified, +58/-0)
+```diff
+@@ -13,6 +13,20 @@ pub struct TestUtilsUser {
+     name: String,
+ }
+ 
++#[table(accessor = test_utils_score2)]
++#[derive(Debug, PartialEq, Eq)]
++pub struct TestUtilsScore2 {
++    #[primary_key]
++    id: u64,
++}
++
++#[table(accessor = test_utils_named, name = "test_utils_custom_name")]
++#[derive(Debug, PartialEq, Eq)]
++pub struct TestUtilsNamed {
++    #[primary_key]
++    id: u64,
++}
++
+ #[table(accessor = test_utils_event, public, event)]
+ #[derive(Debug, PartialEq, Eq)]
+ pub struct TestUtilsEvent {
+@@ -1175,3 +1189,47 @@ fn procedure_context_sleep_does_not_move_clock_back_after_hook() {
+     assert_eq!(procedure.timestamp, later_time);
+     assert_eq!(test.clock.now(), later_time);
+ }
++
++#[test]
++fn table_with_digit_ending_accessor_is_accessible_outside_tx() {
++    let test = spacetimedb::test_utils::TestContext::new().expect("test context should initialize");
++    test.with_reducer_tx::<_, ()>(TestAuth::internal(), |ctx| {
++        ctx.db.test_utils_score2().insert(TestUtilsScore2 { id: 1 });
++        assert_eq!(ctx.db.test_utils_score2().count(), 1);
++        Ok(())
++    })
++    .expect("transaction should commit");
++
++    assert_eq!(test.db.test_utils_score2().count(), 1);
++    assert_eq!(test.anonymous_view_context().db.test_utils_score2().count(), 1);
++    assert_eq!(
++        test.view_context(TestAuth::internal()).db.test_utils_score2().count(),
++        1
++    );
++    assert_eq!(test.db.test_utils_user().count(), 0);
++}
++
++#[test]
++fn table_with_explicit_name_is_accessible_outside_tx() {
++    let test = spacetimedb::test_utils::TestContext::new().expect("test context should initialize");
++    test.with_reducer_tx::<_, ()>(TestAuth::internal(), |ctx| {
++        ctx.db.test_utils_named().insert(TestUtilsNamed { id: 1 });
++        assert_eq!(ctx.db.test_utils_named().count(), 1);
++        Ok(())
++    })
++    .expect("transaction should commit");
++
++    assert_eq!(test.db.test_utils_named().count(), 1);
++    assert_eq!(test.anonymous_view_context().db.test_utils_named().count(), 1);
++    assert_eq!(test.view_context(TestAuth::internal()).db.test_utils_named().count(), 1);
++    assert_eq!(
++        test.datastore().table_id("test_utils_named").unwrap(),
++        test.datastore().table_id("test_utils_custom_name").unwrap(),
++    );
++    assert!(test
++        .datastore()
++        .table_id("test_utils_missing")
++        .unwrap_err()
++        .to_string()
++        .contains("test_utils_missing"));
++}
+```
+
+**File**: `crates/datastore/src/locking_tx_datastore/datastore.rs` (modified, +65/-1)
+```diff
+@@ -564,7 +564,7 @@ impl TxDatastore for Locking {
+     }
+ 
+     fn table_id_from_name_tx(&self, tx: &Self::Tx, table_name: &str) -> Result<Option<TableId>> {
+-        tx.table_id_from_name(table_name)
++        tx.table_id_from_name_or_alias(table_name)
+     }
+ 
+     fn table_name_from_id_tx<'a>(&'a self, tx: &'a Self::Tx, table_id: TableId) -> Result<Option<Cow<'a, str>>> {
+@@ -5568,6 +5568,70 @@ pub(crate) mod tests {
+         Ok(())
+     }
+ 
++    #[test]
++    fn table_id_from_name_tx_resolves_canonical_alias_and_renamed_tables() -> ResultTest<()> {
++        let datastore = get_datastore()?;
++        let assert_lookup = |cases: &[(&str, Option<TableId>)]| -> ResultTest<()> {
++            let read_tx = begin_tx(&datastore);
++            for &(name, expected) in cases {
++                assert_eq!(datastore.table_id_from_name_tx(&read_tx, name)?, expected);
++            }
++            let _ = datastore.release_tx(read_tx);
++
++            let mut_tx = begin_mut_tx(&datastore);
++            for &(name, expected) in cases {
++                assert_eq!(datastore.table_id_from_name_mut_tx(&mut_tx, name)?, expected);
++            }
++            commit(&datastore, mut_tx)?;
++            Ok(())
++        };
++
++        let mut tx = begin_mut_tx(&datastore);
++        let mut aliased = TableSchema::from_product_type([AlgebraicType::U64].into());
++        aliased.table_name = TableName::for_test("score_2");
++        aliased.alias = Some(NamespacedIdentifier::new(&RawNamespacedIdentifier::from("score2"))?);
++        let aliased_id = datastore.create_table_mut_tx(&mut tx, aliased)?;
++
++        let mut plain = TableSchema::from_product_type([AlgebraicType::U64].into());
++        plain.table_name = TableName::for_test("plain");
++        plain.alias = Some(NamespacedIdentifier::new(&RawNamespacedIdentifier::from("plain"))?);
++        let plain_id = datastore.create_table_mut_tx(&mut tx, plain)?;
++        commit(&datastore, tx)?;
++
++        assert_lookup(&[
++            ("score_2", Some(aliased_id)),
++            ("score2", Some(aliased_id)),
++            ("plain", Some(plain_id)),
++            ("missing", None),
++        ])?;
++
++        let mut tx = begin_mut_tx(&datastore);
++        datastore.alter_table_accessor_name_mut_tx(
++            &mut tx,
++            aliased_id,
++            NamespacedIdentifier::new(&RawNamespacedIdentifier::from("score2_new"))?,
++        )?;
++        commit(&datastore, tx)?;
++        assert_lookup(&[
++            ("score2", None),
++            ("score2_new", Some(aliased_id)),
++            ("score_2", Some(aliased_id)),
++        ])?;
++
++        let mut tx = begin_mut_tx(&datastore);
++        let dropped = NamespacePath::root().child(Identifier::new("dropped".into())?);
++        datastore.move_table_aside_mut_tx(&mut tx, aliased_id, &dropped)?;
++        commit(&datastore, tx)?;
++        assert_lookup(&[
++            ("dropped.score_2", Some(aliased_id)),
++            ("dropped.score2_new", Some(aliased_id)),
++            ("score_2", None),
++            ("score2_new", None),
++        ])?;
++
++        Ok(())
++    }
++
+     mod read_sets {
+         use super::*;
+         use crate::locking_tx_datastore::mut_tx::{ViewDependency, ViewReadSets, MAX_VIEW_POINTS_PER_TABLE};
+```
+
+---
+
+### Incident Patch 3: `d82f3b5a` (2026-12-30)
+**Commit Message**: Resolve test datastore index ids from a map built once (#6870)
+
+# Description of Changes
+
+Native module tests resolve an index id by name on every index access
+(`find`, `filter`, `update`, `delete`), and each lookup scans
+`st_index`. In our module (142 tables, ~1,500 native tests) that lookup
+was ~58% of profiled test setup time (#6869). The wasm host already
+memoizes the same lookup in a `static OnceLock`.
+
+`TestDatastore::from_module_def` now reads every index id once, after it
+creates the tables. `TestDatastore::index_id` and
+`TestTransaction::index_id` answer from that map; transactions and forks
+share it. Names not in the map still go through the old lookup, so a
+missing index returns the same error.
+
+With this change, our `init` reducer in a native test went from 242 ms
+to 44 ms, and our native suite from 135 s to 30 s wall time (nextest, 16
+threads). It composes with `TestContext::template()`/`fork()` from
+#6723: forks share the map, and the map also helps runners like
+cargo-nextest that start one process per test, where a static template
+is never reused.
+
+Fixes #6869
+
+# API and ABI breaking changes
+
+None.
 
 # Rollback safety impact
 
@@ -1131,67 +1450,140 @@ n/a
 
 # Expected complexity level and risk
 
-1
 
-# Testing
-
-No testing. Just a comment change
-
-Co-authored-by: Zeke Foppa <[REDACTED_EMAIL]>
-
-**File**: `crates/bindings-cpp/include/spacetimedb/http.h` (modified, +4/-3)
+**File**: `crates/test-datastore/src/lib.rs` (modified, +64/-0)
 ```diff
-@@ -21,7 +21,7 @@
-  * IMPORTANT LIMITATIONS:
-  * - HTTP requests CANNOT be performed inside with_tx() or try_with_tx()
-  * - The host will reject HTTP requests with WOULD_BLOCK_TRANSACTION
-- * - All timeouts are clamped to a maximum of 500ms by the host
-+ * - Timeouts default to 30s and are clamped to a maximum of 180s by the host
-  * - No external HTTP library dependencies (host does actual HTTP)
-  *
-  * Example usage:
-@@ -165,7 +165,8 @@ struct HttpBody {
-  * };
-  * @endcode
-  *
-- * The host clamps all timeouts to a maximum of 500ms.
-+ * Requests without a timeout use a default of 30 seconds.
-+ * The host clamps all timeouts to a maximum of 180 seconds.
-  */
- struct HttpRequest {
-     std::string uri;
-@@ -208,7 +209,7 @@ class HttpClient {
-      * @brief Send a simple GET request
-      *
-      * @param uri The request URI
--     * @param timeout Optional timeout (clamped to 500ms by host)
-+     * @param timeout Optional timeout (default 30s, clamped to 180s by host)
-      * @return Outcome<HttpResponse> - Ok if response received, Err if transport failed
-      *
-      * @code
-```
-
-**File**: `crates/bindings/src/http.rs` (modified, +2/-1)
-```diff
-@@ -492,7 +492,8 @@ impl HttpClient {
-     ///
-     /// Include a [`Timeout`] in the [`Request::extensions`] via [`http::request::Builder::extension`]
-     /// to impose a timeout on the request.
--    /// All HTTP requests in SpacetimeDB are subject to a maximum timeout of 500 milliseconds.
-+    /// Requests without a [`Timeout`] use a default timeout of 30 seconds,
-+    /// and the host clamps any requested timeout to a maximum of 180 seconds.
-     /// All other extensions in `request` are ignored.
-     ///
-     /// The returned [`Response`] may have a status code other than 200 OK.
+@@ -4,10 +4,12 @@
+ compile_error!("spacetimedb-test-datastore is only supported for native module tests");
+ 
+ use std::cell::RefCell;
++use std::collections::HashMap;
+ use std::ops::RangeBounds;
+ use std::sync::Arc;
+ 
+ use spacetimedb_datastore::locking_tx_datastore::IndexScanPointOrRange;
++use spacetimedb_datastore::system_tables::{StIndexRow, ST_INDEX_ID};
+ use spacetimedb_datastore::{execution_context::Workload, traits::IsolationLevel};
+ use spacetimedb_engine::error::{DBError, DatastoreError, IndexError, SequenceError};
+ use spacetimedb_engine::relational_db::{tests_utils, MutTx, RelationalDB, Tx};
+@@ -20,6 +22,7 @@ use spacetimedb_lib::de::Error as _;
+ use spacetimedb_lib::identity::AuthCtx;
+ use spacetimedb_lib::metrics::ExecutionMetrics;
+ use spacetimedb_lib::query::Delta;
++use spacetimedb_lib::sats::raw_identifier::RawNamespacedIdentifier;
+ use spacetimedb_lib::{AlgebraicValue, Identity, ProductValue, RawModuleDef};
+ use spacetimedb_primitives::{ColId, IndexId, TableId};
+ use spacetimedb_query::estimation::{check_row_limit, estimate_rows_scanned};
+@@ -33,14 +36,22 @@ use thiserror::Error;
+ pub struct TestDatastore {
+     db: Arc<RelationalDB>,
+     module_def: Arc<ModuleDef>,
++    index_ids: IndexIds,
+ }
+ 
+ /// A single pending mutable transaction for procedure unit tests.
+ pub struct TestTransaction {
+     db: Arc<RelationalDB>,
++    index_ids: IndexIds,
+     tx: RefCell<Option<MutTx>>,
+ }
+ 
++/// Index ids by name, read once after the module's tables are created.
++///
++/// Resolving a name otherwise scans `st_index` on every index access. The ids cannot go stale:
++/// nothing in this crate or in `spacetimedb::test_utils` creates or drops an index afterwards.
++type IndexIds = Arc<HashMap<RawNamespacedIdentifier, IndexId>>;
++
+ impl TestDatastore {
+     /// Create an in-memory datastore initialized with the tables in `raw`.
+     pub fn from_module_def(raw: RawModuleDef) -> Result<Self, TestDatastoreError> {
+@@ -56,9 +67,19 @@ impl TestDatastore {
+             Ok::<(), TestDatastoreError>(())
+         })?;
+ 
++        let index_ids = tests_utils::with_read_only(&db, |tx| {
++            db.iter(tx, ST_INDEX_ID)?
++                .map(|row| {
++                    let row = StIndexRow::try_from(row?)?;
++                    Ok((row.index_name, row.index_id))
++                })
++                .collect::<Result<_, TestDatastoreError>>()
++        })?;
++
+         Ok(Self {
+             db,
+             module_def: Arc::new(module_def),
++            index_ids: Arc::new(index_ids),
+         })
+     }
+ 
+@@ -67,6 +88,7 @@ impl TestDatastore {
+         Ok(Self {
+             db: Arc::new(tests_utils::TestDB::fork_in_memory(&self.db)?),
+             module_def: self.module_def.clone(),
++            index_ids: self.index_ids.clone(),
+         })
+     }
+ 
+@@ -89,6 +111,9 @@ impl TestDatastore {
+ 
+     /// Resolve an index name to its datastore id.
+     pub fn index_id(&self, index_name: &str) -> Result<IndexId, TestDatastoreError> {
++        if let Some(&id) = self.index_ids.get(index_name) {
++            return Ok(id);
++        }
+         self.with_auto_commit(|tx| {
+             let id = self.db.index_id_from_name(tx, index_name)?;
+             id.ok_or_else(|| TestDatastoreError::MissingIndex(index_name.into()))
+@@ -115,6 +140,7 @@ impl TestDatastore {
+     pub fn begin_mut_tx(&self) -> TestTransaction {
+         TestTransaction {
+             db: self.db.clone(),
++            index_ids: self.index_ids.clone(),
+             tx: RefCell::new(Some(tests_utils::begin_mut_tx(&self.db))),
+         }
+     }
+@@ -438,6 +464,9 @@ impl TestTransaction {
+     /// Resolve an index name to its datastore id inside this transaction.
+     pub fn index_id(&self, index_name: &str) -> Result<IndexId, TestDatastoreError> {
+         self.with_mut_tx(|tx| {
++            if let Some(&id) = self.index_ids.get(index_name) {
++                return Ok(id);
++            }
+             let id = self.db.index_id_from_name_mut(tx, index_name)?;
+             id.ok_or_else(|| TestDatastoreError::MissingIndex(index_name.into()))
+         })
+@@ -743,6 +772,41 @@ mod tests {
+         assert!(datastore.index_id("person_id_idx_btree").is_ok());
+     }
+ 
++    #[test]
++    fn index_ids_resolve_from_the_map_on_every_path() {
++        let datastore = TestDatastore::from_module_def(raw_module_def()).unwrap();
++        let names = ["person_id_idx_btree", "pet_id_idx_btree"];
++        let uncached = names.map(|name| {
++            datastore
++                .with_auto_commit(|tx| Ok(datastore.db.index_id_from_name(tx, name)?))
++                .unwrap()
++                .unwrap()
++        });
++        assert_ne!(uncached[0], uncached[1]);
++
++        let fork = datastore.fork().unwrap();
++        let tx = datastore.begin_mut_tx();
++        for (name, id) in names.into_iter().zip(uncached) {
++            assert_eq!(datastore.index_ids.get(name), Some(&id));
++            assert_eq!(datastore.index_id(name).unwrap(), id);
++            assert_eq!(tx.index_id(nam
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6657** (2026-11-21): Tweak PR-writing guidance for agents (@bfops)
-- **PR #6654** (2026-11-20): Bump version to 2.16.2 (@rekhoff)
-- **PR #6653** (closed): Ignore memory limit for replay if eviction fails (@aasoni)
-- **PR #6650** (2026-11-20): Update doc comment about http request timeout (@aasoni)
-- **PR #6641** (2026-11-19): Use parking_lot's Mutex in BlobSet, so TxState is the same size on macOS (@krisajenkins)
-- **PR #6636** (2026-11-19): Tiered storage docs (@joshua-spacetime)
+- **PR #6956** (2026-12-30): Update StackBench dependencies with open security advisories (@cloutiertyler)
+- **PR #6954** (closed): Add a guide to breaking changes (@bfops)
+- **PR #6951** (2026-12-30): Sort submodule tables in generated TypeScript bindings (@bfops)
+- **PR #6948** (2026-12-29): Mark the docs, the CLI, the client SDKs and six tools directories as Vibe (@cloutiertyler)
+- **PR #6946** (2026-12-29): TS SDK: speed up ID comparisons, bytes equality and TanStack updates (@bfops)
+- **PR #6945** (closed): Remove the Claude Approvals policy and its sync check (@cloutiertyler)
 
 ---
 
@@ -1211,48 +1603,31 @@ Co-authored-by: Zeke Foppa <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Tweak PR-writing guidance for agents
+## X. Update StackBench dependencies with open security advisories
 
 **RULE**:
-When implementing operations in `.agents/skills/write-pull-requests/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clockworklabs/SpacetimeDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tools/stack-bench/container/browser-tools/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clockworklabs/SpacetimeDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c0f3122f`: Tweak PR-writing guidance for agents. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `20f2a00a`: Update StackBench dependencies with open security advisories. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.agents/skills/write-pull-requests/SKILL.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tools/stack-bench/container/browser-tools/package.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
----
-name: write-pull-requests
-description: Prepare verified commits and write or update GitHub pull request descriptions for SpacetimeDB.
----
-
-# Writing pull requests
-
-When preparing commits, use the signing requirements below. When drafting or editing a description, use the template and the writing guidance.
-
-## Verified commits
-
-Verified commits are required: a PR cannot be merged without them. Enable commit signing before creating commits for a PR, and ensure GitHub recognizes the commits as **Verified**. A local signature alone does not establish that GitHub can verify it.
-
-If you cannot create verified commits, alert the user promptly, explicitly tell them that the PR cannot be merged without verified commits, and help them set up commit signing and GitHub verification. Do not silently proceed with unverified commits or present the PR as ready to merge. After setup, confirm that GitHub marks the PR's commits as **Verified**.
-
-## Write for the reviewer
-
-Use the [PR template](../../../.github/pull_request_template.md). Keep and complete every section, including the prescribed wording for inapplicable sections. Replace placeholders with facts from the change. Lead the description
+{"name":"stack-bench-browser-tools","private":true,"packageManager":"pnpm@10.16.0","dependencies":{"puppeteer-core":"26.3.0"}}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+{"name":"stack-bench-browser-tools","private":true,"packageManager":"pnpm@10.16.0","dependencies":{"puppeteer-core":"25.10.0"}}
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c0f3122f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `20f2a00a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

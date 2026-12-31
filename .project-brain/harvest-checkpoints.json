@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-31T03:48:43.428Z",
+  "last_updated": "2026-12-31T04:03:23.938Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10626,14 +10626,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-clockworklabs-spacetimedb",
-      "content_hash": "20e59ff68412cffbdaab8929531dfe2c92afa6e9eaa3b16538d19637d54ded7f",
-      "verified_at": "2026-12-29T16:31:06.130Z",
+      "content_hash": "4bcefec7083d37520fc5fa0883d127034f3daa1da66a36a996690b6316045cf6",
+      "verified_at": "2026-12-31T04:03:23.938Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T16:31:06.130Z"
+      "last_updated": "2026-12-31T04:03:23.938Z"
     },
     "apollographql/apollo-kotlin": {
       "repository": "apollographql/apollo-kotlin",
@@ -18156,14 +18156,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-webai-official-twil-8b",
-      "content_hash": "ce189cee4062e2c212d1ab4f33293ebd74d50c55adb6555b03da87bbd71462c8",
-      "verified_at": "2026-12-22T23:24:53.542Z",
+      "content_hash": "db67e4e5101a4f073083c4b4deaefc263948ded29338e981cb5ba4befa9307d5",
+      "verified_at": "2026-12-31T04:03:09.095Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T23:24:53.542Z"
+      "last_updated": "2026-12-31T04:03:09.095Z"
     },
     "unsloth/Qwen3.8-Flash-Next-GGUF": {
       "repository": "unsloth/Qwen3.8-Flash-Next-GGUF",
@@ -19776,14 +19776,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dosco-deeporg",
-      "content_hash": "db0b93ec9b903e5ec82b6d73c876c4640b72e8bb916f89472760ba867255b592",
-      "verified_at": "2026-12-30T13:08:03.920Z",
+      "content_hash": "16fc14c713786d6698007fd8bb3db9f7d8e2f78f4986d73792c4cde869371354",
+      "verified_at": "2026-12-31T04:03:19.329Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T13:08:03.920Z"
+      "last_updated": "2026-12-31T04:03:19.329Z"
     },
     "openai/clip-vit-large-patch14": {
       "repository": "openai/clip-vit-large-patch14",

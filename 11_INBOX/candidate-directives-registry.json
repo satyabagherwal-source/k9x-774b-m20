@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T03:48:53.274Z",
+  "last_updated": "2026-12-31T04:03:31.641Z",
   "directives": [
     {
       "id": "CD-001",
@@ -206855,14 +206855,14 @@
       "domain_letter": "F"
     },
     {
-      "id": "CD-HPTQ",
+      "id": "CD-GZP4",
       "directive_title": "data cache invalidation and cache stored settings",
-      "source_repo": "dosco-deeporg-learnings",
+      "source_repo": "dosco-graphjin-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-HPTQ-data-cache-invalidation-and-cache-stored-settings.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-GZP4-data-cache-invalidation-and-cache-stored-settings.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-30",
+      "date_staged": "2026-12-31",
       "domain_letter": "D"
     },
     {
@@ -209029,6 +209029,35 @@
       "source_repo": "zvec-ai-zvec-grep",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-EA5A4C-graph-clear-rebuild-stale-names-and-skip.md",
+      "staged_date": "2026-12-31"
+    },
+    {
+      "id": "CD-H12X",
+      "directive_title": "Update StackBench dependencies with open security advisories",
+      "source_repo": "clockworklabs-spacetimedb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-H12X-update-stackbench-dependencies-with-open-security-advisories.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-31",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-F45D93",
+      "directive_title": "data cache invalidation and cache stored settings",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "dosco-graphjin",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F45D93-data-cache-invalidation-and-cache-stored.md",
+      "staged_date": "2026-12-31"
+    },
+    {
+      "id": "CD-REV-C82027",
+      "directive_title": "Update StackBench dependencies with open security advisories",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "clockworklabs-spacetimedb",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-C82027-update-stackbench-dependencies-with-open.md",
       "staged_date": "2026-12-31"
     }
   ]

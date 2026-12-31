@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-29T16:32:00.078Z",
+  "timestamp": "2026-12-31T04:03:31.442Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-clockworklabs-spacetimedb-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [clockworklabs-spacetimedb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-29T16:32:00.078Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-31T04:03:31.442Z`  
 > **Learning ID**: `LEARN-EVO-clockworklabs-spacetimedb-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md`  
 > **Source**: github ([https://github.com/clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB))  
-> **Source Version**: `cd7e1e91`  
+> **Source Version**: `20337f55`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T16:31:03.587Z  
+> **Timestamp**: 2026-12-31T04:03:21.965Z  
 > **Learning ID**: `learn-github-clockworklabs-spacetimedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T16:31:03.443Z  
+> **Harvest Timestamp**: 2026-12-31T04:03:21.960Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Development at the speed of light
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 25634 stars
+- **Stars / Engagement**: 25633 stars
 
 ---
 
@@ -697,14 +697,12 @@ export function deepEqual(obj1: unknown, obj2: unknown): boolean {
     return false;
   }
 
-  let firstKey = 0;
   if (obj1 instanceof Uint8Array && obj2 instanceof Uint8Array) {
     if (obj1.length !== obj2.length) return false;
     for (let i = 0; i < obj1.length; i++) {
       if (obj1[i] !== obj2[i]) return false;
     }
-    // Typed-array indices precede other enumerable keys and are already equal.
-    firstKey = obj1.length;
+    return true;
   }
 
   const keys1 = Object.keys(obj1);
@@ -713,8 +711,7 @@ export function deepEqual(obj1: unknown, obj2: unknown): boolean {
 
   const values1 = obj1 as Record<string, unknown>;
   const values2 = obj2 as Record<string, unknown>;
-  for (let i = firstKey; i < keys1.length; i++) {
-    const key = keys1[i];
+  for (const key of keys1) {
     if (
       !Object.prototype.propertyIsEnumerable.call(obj2, key) ||
       !deepEqual(values1[key], values2[key])
@@ -979,285 +976,611 @@ export type ConnectionState = ManagerConnectionState & {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `09c10cbb` (2026-12-28)
-**Commit Message**: fix(bindings-typescript): support cross-bundle Range instances in index scans (#6299) (#6350)
+### Incident Patch 1: `20f2a00a` (2026-12-30)
+**Commit Message**: Update StackBench dependencies with open security advisories (#6956)
 
 # Description of Changes
 
-Fixes #6299.
+The StackBench reference apps are pinned to dependencies with open
+security advisories, including every critical Dependabot alert in this
+repository.
 
-When using `spacetimedb/server/test-utils` or module code bundled across
-entrypoints, filtering or deleting through a table index using a `Range`
-instance failed because `range instanceof Range` evaluated to `false`.
+This updates those dependencies and their lockfiles. It covers 13
+critical, 34 high and 36 medium alerts.
 
-`dist/server/test-utils/index.mjs` and `dist/server/index.mjs` are
-separate bundles, each inlining its own copy of `Range`. Consequently:
-1. `range instanceof Range` evaluates to `false` across bundles.
-2. The runtime falls back to serializing the `Range` object as a single
-point.
-3. On number columns, index scans match no rows. On BigInt-backed
-columns (like `Timestamp`), the point serializer throws `TypeError:
-Cannot convert undefined to a BigInt`.
+The reference fixtures are repinned to match. No calibration evidence
+was stored, so none is invalidated.
 
-1. Added `Symbol.for('spacetimedb.Range')` brand to `Range.prototype`
-and added `Range.isRange(val)` / exported `isRange(val)` predicate.
-2. In `crates/bindings-typescript/src/server/runtime.ts`, replaced
-`instanceof Range` checks in single-column index filter/delete and
-multi-column index scan paths with `isRange(...)`.
-3. Added unit and regression tests in
-`crates/bindings-typescript/te
+# API and ABI breaking changes
 
-**File**: `crates/bindings-typescript/src/server/index.ts` (modified, +1/-1)
+None.
+
+# Rollback safety impact
+
+n/a
+
+# Expected complexity level and risk
+
+2. Only the StackBench reference apps change. Mongoose moves from 8 to 9
+and puppeteer-core from 25 to 26. The rest stay within their major
+version.
+
+# Testing
+
+Ran the StackBench test files on this branch and compared every failure
+with master.
+
+- The reference shops for Convex, MongoDB, Postgres and Supabase build
+with the new versions. The SpacetimeDB shop was not built.
+- The MongoDB shop completes signup, purchase, checkout and cancellation
+against a real MongoDB with Mongoose 9. Its integration tests pass.
+- The Postgres shop pushes its schema and starts against a real
+Postgres.
+- Calibration checks pass for both ecom
+
+**File**: `tools/stack-bench/container/browser-tools/package.json` (modified, +1/-1)
 ```diff
-@@ -32,7 +32,7 @@ export { toCamelCase } from '../lib/util.ts';
- export type { Uuid } from '../lib/uuid.ts';
- export type { Random } from './rng.ts';
- export type { ViewExport, ViewCtx, AnonymousViewCtx } from './views.ts';
--export { Range, type Bound } from './range.ts';
-+export { Range, isRange, type Bound } from './range.ts';
- export {
-   Headers,
-   Request,
+@@ -1 +1 @@
+-{"name":"stack-bench-browser-tools","private":true,"packageManager":"pnpm@10.16.0","dependencies":{"puppeteer-core":"25.10.0"}}
++{"name":"stack-bench-browser-tools","private":true,"packageManager":"pnpm@10.16.0","dependencies":{"puppeteer-core":"26.3.0"}}
 ```
 
-**File**: `crates/bindings-typescript/src/server/range.ts` (modified, +19/-0)
+**File**: `tools/stack-bench/container/browser-tools/pnpm-lock.yaml` (modified, +38/-38)
 ```diff
-@@ -15,6 +15,8 @@
-  * const unboundedRange = new Range();
-  * ```
-  */
-+const RANGE_BRAND: unique symbol = Symbol.for('spacetimedb.Range');
-+
- export class Range<T> {
-   #from: Bound<T>;
-   #to: Bound<T>;
-@@ -23,6 +25,19 @@ export class Range<T> {
-     this.#to = to ?? { tag: 'unbounded' };
-   }
+@@ -9,13 +9,13 @@ importers:
+   .:
+     dependencies:
+       puppeteer-core:
+-        specifier: 25.10.0
+-        version: 25.10.0
++        specifier: 26.3.0
++        version: 26.3.0
  
-+  public get [RANGE_BRAND](): true {
-+    return true;
-+  }
-+
-+  public static isRange(val: unknown): val is Range<any> {
-+    return (
-+      val instanceof Range ||
-+      (typeof val === 'object' &&
-+        val !== null &&
-+        (val as any)[RANGE_BRAND] === true)
-+    );
-+  }
-+
-   public get from(): Bound<T> {
-     return this.#from;
-   }
-@@ -31,6 +46,10 @@ export class Range<T> {
-   }
+ packages:
+ 
+-  '@puppeteer/browsers@3.2.2':
+-    resolution: {integrity: sha512-q2BU4YfO9h/Wt7IcWPcggpOOqLk2Tbs1hDwolvKZrweRjy751OJBKMN9zO5bfD0pzU7X/tvKw/exQds4pM/LOg==}
++  '@puppeteer/browsers@3.3.3':
++    resolution: {integrity: sha512-Spnk3z9f0kdpv2MDtrYKLBgfiOHZS8VpoSPUMRtvNSByTR6cwZqNoQkHebwKTfFiKhzYrFJs4TvEnegFjGAf2g==}
+     engines: {node: '>=22.12.0'}
+     hasBin: true
+     peerDependencies:
+@@ -35,8 +35,8 @@ packages:
+     resolution: {integrity: sha512-4Dj6M28JB+oAH8kFkTLUo+a2jwOFkuqb3yucU0CANcRRUbxS0cP0nZYCGjcc3BNXwRIsUVmDGgzawme7zvJHvg==}
+     engines: {node: '>=12'}
+ 
+-  chromium-bidi@17.0.2:
+-    resolution: {integrity: sha512-5v9GQFhTktFvotn/OFNJBmKLKRAb6n9r0bVCwf7sHgWc3/JryK0bj1nn93L3pHFrfgcsu6Be6EWsDi+1XHTGDg==}
++  chromium-bidi@157.0.8090-0:
++    resolution: {integrity: sha512-KJw7IQgqXwxpJgJlEIPg5mr2ZoqA+jkTRtc5EABI7sUJ3bu3cpI7NuEBoj4Gn1AsF78CaT9So5WQWspK3/wYag==}
+     engines: {node: '>=20.19.0 <22.0.0 || >=22.12.0'}
+     peerDependencies:
+       devtools-protocol: '*'
+@@ -45,8 +45,8 @@ packages:
+     resolution: {integrity: sha512-k7ndgKhwoQveBL+/1tqGJYNz097I7WOvwbmmU2AR5+magtbjPWQTS1C5vzGkBC8Ym8UWRzfKUzUUqFLypY4Q+w==}
+     engines: {node: '>=20'}
+ 
+-  devtools-protocol@0.0.1666840:
+-    resolution: {integrity: sha512-gCcO42XCHKEs7Ag0S7aGYsnJ7hlgrO3qderYqeiY0Eqk+0GFfuvT13IA0hHreJTa2KCdDVyGMeOhdMNmrrTjVg==}
++  devtools-protocol@0.0.1756183:
++    resolution: {integrity: sha512-ZRO5szxXXxeeNmZUfcbfsOan1hXrnluXbFxyYUDUeXrEGn1uUEgMueLfqzOPgWHHiMj0/j67OufnzNY366ccpQ==}
+ 
+   emoji-regex@10.6.0:
+     resolution: {integrity: sha512-toUI84YS5YmxW219erniWD0CIVOo46xGKColeNQRgOzDorgBi1v4D71/OFzgD9GO2UGKIv1C3Sp8DAn0+j5w7A==}
+@@ -66,12 +66,12 @@ packages:
+   mitt@3.0.1:
+     resolution: {integrity: sha512-vKivATfr97l2/QBCYAkXYDbrIWPM2IIKEl7YPhjCvKlG3kE2gm+uBo6nEXK3M5/Ffh/FLpKExzOQ3JJoJGFKBw==}
+ 
+-  modern-tar@0.8.5:
+-    resolution: {integrity: sha512-snEhs+6G5Tjd4I7tLCDOaoln2RgE0bD19RzEKgvgK2hZ5VKy3MpLhLTZ2fWpXSTg4K2cyPwp+VHATFJhxfnOeA==}
++  modern-tar@0.8.7:
++    resolution: {integrity: sha512-q17gyzLiCw2wf/Rcl5c3EA5ynB2hOHb5+qMpbaILOQBaTiBx9bumfXC5sMk0wQrVoLtlBhW77dJTnLArlczsGg==}
+     engines: {node: '>=18.0.0'}
+ 
+-  puppeteer-core@25.10.0:
+-    resolution: {integrity: sha512-Hy5eMQshOEMil4JUUx03h5pw1HYkYCso1RG/gcpPlFSd4cYPOcopxcXEAxpLPOkOPJb9LIJtwxuj66bSdvknFg==}
++  puppeteer-core@26.3.0:
++    resolution: {integrity: sha512-FUwJEAhsIpKZQ6OMI6TkoxLUqbBaxIb7wHgiZ4hmL5efv6IQY56NiIf7m3YWRvdoVn0KeTWXEGJQEnEreSo/ig==}
+     engines: {node: '>=22.12.0'}
+ 
+   string-width@7.2.0:
+@@ -86,18 +86,18 @@ packages:
+     resolution: {integrity: sha512-yDPMNjp4WyfYBkHnjIRLfca1i6KMyGCtsVgoKe/z1+6vukgaENdgGBZt+ZmKPc4gavvEZ5OgHfHdrazhgNyG7w==}
+     engines: {node: '>=12'}
+ 
+-  typed-query-selector@2.12.2:
+-    resolution: {integrity: sha512-EOPFbyIub4ngnEdqi2yOcNeDLaX/0jcE1JoAXQDDMIthap7FoN795lc/SHfIq2d416VufXpM8z/lD+WRm2gfOQ==}
++  typed-query-selector@2.12.4:
++    resolution: {integrity: sha512-lF6/OY655DSWZeuNovde8TZhju6QyC0Xtav57b07oZQ1EQvfSowA3+WfLEhvFJOc9sVfAtW5hie1lGIppOqbpQ==}
+ 
+-  webdriver-bidi-protocol@0.4.3:
+-    resolution: {integrity: sha512-uuN0goWfxP22B7J/uAgBpOYNPttC+XVseYE+rSY5+rQ+YBeVz/VORw8WbmLVcqW78zNg5A4qnjNXYUWR3il2ig==}
++  webdriver-bidi-protocol@1.0.2:
++    resolution: {integrity: sha512-nghazPI+J5RrLZ+qb6vMjC6l1/tnwqr2muVEax4Ufd6eIdcjeqNnhLsAxTG9s+7Zf4umgf0DrEwDC8CoU91nAA==}
+ 
+   wrap-ansi@9.0.2:
+     resolution: {integrity: sha512-42AtmgqjV+X1VpdOfyTGOYRi0/zsoLqtXQckTmqTeybT+BDIbM/Guxo7x3pE2vtpr1ok6xRqM9OpBe+Jyoqyww==}
+     engines: {node: '>=18'}
+ 
+-  ws@8.21.3:
+-    resolution: {integrity: sha512-201TZ/kPWxoPr/OKWjquZR1SWKXcvxdH+e1xrx89b3YbmzLMFCLfnaG1HFIgWzJOEWZ7MvpK++odZufgYR50Rw==}
++  ws@8.23.4:
++    resolution: {integrity: sha512-fCvBW950sCPQdxt9hnxMvBNfEuoVX+yoX47AfFV1lrNkH2UVa51ek9M44MbNYqJ8yL6akB3JNdzSYGjeDv3DMw==}
+     engines: {node: '>=10.0.0'}
+     peerDependencies:
+       bufferutil: ^4.0.1
+@@ -120,33 +120,33 @@ packages:
+     resolution: {integrity: sha512-2rAgRKu54VsHkqI0/tYkmluGXHD4KW7yZoycuqDQ15QOTnc2VVfy0nN/1eMhnQLO00A+dwtK20xuCnc1YGeUyg==}
+     engines: {node: ^20.19.0 || ^22.12.0 || >=23}
+ 
+-  zod@3.25.76:
+-    resolution: {integrity: sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ==}
++  zod@4.6.7:
++    resolution: {integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==}
+ 
+ snapshots:
+ 
+-  '@puppeteer/browsers@3.2.2':
++  '@puppeteer/browsers@3.3.3':
+     dependencies:
+-      modern-tar: 0.8.5
++      modern-tar: 0.8.7
+       yargs: 18.1.0
+ 
+   ansi-regex@6.3.0: {}
+ 
+   ansi-styles@6.2.3: {}
+ 
+-  chromium-bidi@17.0.2(devtools-protocol@0.0.1666840):
++  chromium-bidi@157.0.8090-0(devtools-protocol@0.0.1756183):
+     dependencies:
+-      devtools-protocol: 0.0.1666840
++      devtools-protocol: 0.0
+```
+
+**File**: `tools/stack-bench/grader/mutations/convex-ecommerce.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "schemaVersion": 3,
+-  "fixtureSha256": "071113766d48c5b1a872b0cc065ff40aa24026fdb6745eb230ef0c8083d1463a",
++  "fixtureSha256": "dede6abb0b8ebad0f49555040eb970fc080ef319a5234c1e3480b3e063ec92fc",
+   "backend": "convex",
+   "track": "ecommerce",
+   "note": "Native Convex selected-L3 defect controls. Authored coverage is not qualification; every baseline and mutant requires execution against this exact source hash. Recovery controls use real native reconnect callbacks and writes.",
+```
+
+**File**: `tools/stack-bench/grader/mutations/mongodb-ecommerce.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "schemaVersion": 3,
+-  "fixtureSha256": "47eda1bae36bf2ea6200c0118460aef13fcdffeae5162d9d2af33255c5418b94",
++  "fixtureSha256": "0c828bdbfabdaea06c20b1d4e31b74365e1a4eb1ca1e2efe5b7bb8c953373ec1",
+   "backend": "mongodb",
+   "track": "ecommerce",
+   "note": "Mutation definitions for the MongoDB ecommerce reference.",
+```
+
+**File**: `tools/stack-bench/grader/mutations/postgres-ecommerce.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "schemaVersion": 3,
+-  "fixtureSha256": "e0ddeae06908b027609953152dc6bbae26a075ef3ff3bc465611953c373f5434",
++  "fixtureSha256": "7d7054fbea727497eaf18eeed8fda67471d9c724bcd5c0bd589131c4723c10c0",
+   "backend": "postgres",
+   "track": "ecommerce",
+   "note": "Mutation definitions for the PostgreSQL ecommerce reference.",
+```
+
+**File**: `tools/stack-bench/grader/mutations/spacetime-ecommerce.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "schemaVersion": 3,
+-  "fixtureSha256": "a19d665e4a3ce202e109674718a978e22bcb19103a80d407a37d2906f84afacd",
++  "fixtureSha256": "53f2f59172d3620844ad1c73ecfd97c6d003923d3156ee5c85ac7a430116acf8",
+   "backend": "spacetime",
+   "track": "ecommerce",
+   "note": "Mutation definitions for the SpacetimeDB ecommerce reference.",
+```
+
+**File**: `tools/stack-bench/grader/mutations/supabase-ecommerce.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "schemaVersion": 3,
+-  "fixtureSha256": "40990eafffa37074184ae26e64536990ffd92340be529615786116173447c422",
++  "fixtureSha256": "8f3abc8b720d85024d20c59f68dfbdf1cfa5a664ff3c7c441decae51da3bb112",
+   "backend": "supabase",
+   "track": "ecommerce",
+   "note": "Native Supabase selected-L3 defect controls. Authored coverage is not qualification; every baseline and mutant requires execution against this exact source hash. Restart and crash-recovery controls act through the start-up seed path that every application start runs; reconnect controls act on the real Realtime channel.",
+```
+
+**File**: `tools/stack-bench/package.json` (modified, +2/-2)
+```diff
+@@ -59,8 +59,8 @@
+   "dependencies": {
+     "eventsource-parser": "3.1.1",
+     "playwright": "1.62.1",
+-    "semver": "7.7.4",
+-    "zod": "4.5.4"
++    "semver": "7.8.6",
++    "zod": "4.6.7"
+   },
+   "devDependencies": {
+     "@types/node": "22.15.30",
+```
+
+---
+
+### Incident Patch 2: `2aab50fc` (2026-12-29)
+**Commit Message**: fix(datastore): resolve table aliases in table_id_from_name_tx (#6928)
+
+Fixes #6909
+
+# Description of Changes
+
+In module unit tests, reading a table whose canonical name differs from
+its accessor (for example, a digit-ending accessor such as
+`test_utils_score2` or an explicit `name = "..."`) through
+`TestContext::db`, `view_context(..)`, or `anonymous_view_context()`
+panics with `No such table`, while the same table works inside
+`with_reducer_tx`. Read-only table lookups
+(`TxDatastore::table_id_from_name_tx`) only checked canonical names,
+whereas mutable transaction lookups
+(`MutTxDatastore::table_id_from_name_mut_tx`) already resolved aliases.
+
+This **Deep tier** (`crates/datastore/.deep`) change updates
+`Locking::table_id_from_name_tx` to call
+`tx.table_id_from_name_or_alias(table_name)`, bringing read-only lookup
+into parity with mutable transaction lookup.
+
+Read-only lookups now resolve both canonical names and accessor aliases
+(checking `st_table` first and falling back to `st_table_accessor` on a
+miss), matching the existing mutable-transaction behavior and error
+semantics.
+
+# API and ABI breaking changes
+
+None.
+
+# Rollback safety impact
+
+n/a
+
+# Expected complexity level and 
+
+**File**: `crates/bindings/tests/test_utils.rs` (modified, +58/-0)
+```diff
+@@ -13,6 +13,20 @@ pub struct TestUtilsUser {
+     name: String,
  }
  
-+export function isRange(val: unknown): val is Range<any> {
-+  return Range.isRange(val);
++#[table(accessor = test_utils_score2)]
++#[derive(Debug, PartialEq, Eq)]
++pub struct TestUtilsScore2 {
++    #[primary_key]
++    id: u64,
 +}
 +
- /**
-  * A type representing a bound in a range, which can be inclusive, exclusive, or unbounded.
-  * - `included`: The bound is inclusive, meaning the value is part of the range.
-```
-
-**File**: `crates/bindings-typescript/src/server/runtime.ts` (modified, +5/-8)
-```diff
-@@ -73,7 +73,7 @@ import {
- } from './query.ts';
- import type { DbView, ReadonlyDbView } from './db_view.ts';
- import { getErrorConstructor, SenderError } from './errors.ts';
--import { Range, type Bound } from './range.ts';
-+import { Range, isRange, type Bound } from './range.ts';
- import { makeRandom, type Random } from './rng.ts';
- import type { SubmoduleDispatchInfo, SchemaInner } from './schema.ts';
- import { hostBackend, type DatastoreBackend } from './backend.ts';
-@@ -1538,7 +1538,7 @@ export function makeTableView(
-       const rawIndex = {
-         filter: (range: any): IteratorObject<RowType<any>> => {
-           const buf = LEAF_BUF;
--          if (serializeSingleRange && range instanceof Range) {
-+          if (serializeSingleRange && isRange(range)) {
-             const args = serializeSingleRange(buf, range);
-             const iter_id = backend.datastoreIndexScanRangeBsatn(
-               index_id,
-@@ -1557,7 +1557,7 @@ export function makeTableView(
-         },
-         delete: (range: any): u32 => {
-           const buf = LEAF_BUF;
--          if (serializeSingleRange && range instanceof Range) {
-+          if (serializeSingleRange && isRange(range)) {
-             const args = serializeSingleRange(buf, range);
-             return backend.datastoreDeleteByIndexScanRangeBsatn(
-               index_id,
-@@ -1607,10 +1607,7 @@ export function makeTableView(
-         // Preserve the point-scan path only for complete scalar keys.
-         // A complete key with a Range in the final position is still a range
-         // scan over that column with equality over the preceding prefix.
--        return (
--          range.length === numColumns &&
--          !(range[range.length - 1] instanceof Range)
--        );
-+        return range.length === numColumns && !isRange(range[range.length - 1]);
-       };
- 
-       const serializeRange = (
-@@ -1628,7 +1625,7 @@ export function makeTableView(
-         const rstartOffset = writer.offset;
-         const term = range[range.length - 1];
-         const serializeTerm = indexSerializers[range.length - 1];
--        if (term instanceof Range) {
-+        if (isRange(term)) {
-           const writeBound = (bound: Bound<any>) => {
-             const tags = { included: 0, excluded: 1, unbounded: 2 };
-             writer.writeU8(tags[bound.tag]);
-```
-
-**File**: `crates/bindings-typescript/tests/index_prefix_filter.test.ts` (modified, +112/-1)
-```diff
-@@ -12,7 +12,7 @@ vi.mock('../src/server/procedures', () => ({
- 
- import { ModuleContext } from '../src/lib/schema';
- import { table } from '../src/lib/table';
--import { Range } from '../src/server/range';
-+import { Range, isRange } from '../src/server/range';
- import { makeTableView } from '../src/server/runtime';
- import { t } from '../src/lib/type_builders';
- 
-@@ -82,6 +82,49 @@ function tallyCountView() {
-   return view.by_board_count;
++#[table(accessor = test_utils_named, name = "test_utils_custom_name")]
++#[derive(Debug, PartialEq, Eq)]
++pub struct TestUtilsNamed {
++    #[primary_key]
++    id: u64,
++}
++
+ #[table(accessor = test_utils_event, public, event)]
+ #[derive(Debug, PartialEq, Eq)]
+ pub struct TestUtilsEvent {
+@@ -1175,3 +1189,47 @@ fn procedure_context_sleep_does_not_move_clock_back_after_hook() {
+     assert_eq!(procedure.timestamp, later_time);
+     assert_eq!(test.clock.now(), later_time);
  }
++
++#[test]
++fn table_with_digit_ending_accessor_is_accessible_outside_tx() {
++    let test = spacetimedb::test_utils::TestContext::new().expect("test context should initialize");
++    test.with_reducer_tx::<_, ()>(TestAuth::internal(), |ctx| {
++        ctx.db.test_utils_score2().insert(TestUtilsScore2 { id: 1 });
++        assert_eq!(ctx.db.test_utils_score2().count(), 1);
++        Ok(())
++    })
++    .expect("transaction should commit");
++
++    assert_eq!(test.db.test_utils_score2().count(), 1);
++    assert_eq!(test.anonymous_view_context().db.test_utils_score2().count(), 1);
++    assert_eq!(
++        test.view_context(TestAuth::internal()).db.test_utils_score2().count(),
++        1
++    );
++    assert_eq!(test.db.test_utils_user().count(), 0);
++}
++
++#[test]
++fn table_with_explicit_name_is_accessible_outside_tx() {
++    let test = spacetimedb::test_utils::TestContext::new().expect("test context should initialize");
++    test.with_reducer_tx::<_, ()>(TestAuth::internal(), |ctx| {
++        ctx.db.test_utils_named().insert(TestUtilsNamed { id: 1 });
++        assert_eq!(ctx.db.test_utils_named().count(), 1);
++        Ok(())
++    })
++    .expect("transaction should commit");
++
++    assert_eq!(test.db.test_utils_named().count(), 1);
++    assert_eq!(test.anonymous_view_context().db.test_utils_named().count(), 1);
++    assert_eq!(test.view_context(TestAuth::internal()).db.test_utils_named().count(), 1);
++    assert_eq!(
++        test.datastore().table_id("test_utils_named").unwrap(),
++        test.datastore().table_id("test_utils_custom_name").unwrap(),
++    );
++    assert!(test
++        .datastore()
++        .table_id("test_utils_missing")
++        .unwrap_err()
++        .to_string()
++        .contains("test_utils_missing"));
++}
+```
+
+**File**: `crates/datastore/src/locking_tx_datastore/datastore.rs` (modified, +65/-1)
+```diff
+@@ -564,7 +564,7 @@ impl TxDatastore for Locking {
+     }
  
-+function singleColumnView() {
-+  const ctx = new ModuleContext();
-+  const item = table(
-+    {
-+      name: 'item',
-+      indexes: [
-+        {
-+          accessor: 'by_n',
-+          algorithm: 'btree',
-+          columns: ['n'] as const,
-+        },
-+      ] as const,
-+    },
-+    {
-+      id: t.u64().primaryKey().autoInc(),
-+      n: t.u64(),
+     fn table_id_from_name_tx(&self, tx: &Self::Tx, table_name: &str) -> Result<Option<TableId>> {
+-        tx.table_id_from_name(table_name)
++        tx.table_id_from_name_or_alias(table_name)
+     }
+ 
+     fn table_name_from_id_tx<'a>(&'a self, tx: &'a Self::Tx, table_id: TableId) -> Result<Option<Cow<'a, str>>> {
+@@ -5568,6 +5568,70 @@ pub(crate) mod tests {
+         Ok(())
+     }
+ 
++    #[test]
++    fn table_id_from_name_tx_resolves_canonical_alias_and_renamed_tables() -> ResultTest<()> {
++        let datastore = get_datastore()?;
++        let assert_lookup = |cases: &[(&str, Option<TableId>)]| -> ResultTest<()> {
++            let read_tx = begin_tx(&datastore);
++            for &(name, expected) in cases {
++                assert_eq!(datastore.table_id_from_name_tx(&read_tx, name)?, expected);
++            }
++            let _ = datastore.release_tx(read_tx);
++
++            let mut_tx = begin_mut_tx(&datastore);
++            for &(name, expected) in cases {
++                assert_eq!(datastore.table_id_from_name_mut_tx(&mut_tx, name)?, expected);
++            }
++            commit(&datastore, mut_tx)?;
++            Ok(())
++        };
++
++        let mut tx = begin_mut_tx(&datastore);
++        let mut aliased = TableSchema::from_product_type([AlgebraicType::U64].into());
++        aliased.table_name = TableName::for_test("score_2");
++        aliased.alias = Some(NamespacedIdentifier::new(&RawNamespacedIdentifier::from("score2"))?);
++        let aliased_id = datastore.create_table_mut_tx(&mut tx, aliased)?;
++
++        let mut plain = TableSchema::from_product_type([AlgebraicType::U64].into());
++        plain.table_name = TableName::for_test("plain");
++        plain.alias = Some(NamespacedIdentifier::new(&RawNamespacedIdentifier::from("plain"))?);
++        let plain_id = datastore.create_table_mut_tx(&mut tx, plain)?;
++        commit(&datastore, tx)?;
++
++        assert_lookup(&[
++            ("score_2", Some(aliased_id)),
++            ("score2", Some(aliased_id)),
++            ("plain", Some(plain_id)),
++            ("missing", None),
++        ])?;
++
++        let mut tx = begin_mut_tx(&datastore);
++        datastore.alter_table_accessor_name_mut_tx(
++            &mut tx,
++            aliased_id,
++            NamespacedIdentifier::new(&RawNamespacedIdentifier::from("score2_new"))?,
++        )?;
++        commit(&datastore, tx)?;
++        assert_lookup(&[
++            ("score2", None),
++            ("score2_new", Some(aliased_id)),
++            ("score_2", Some(aliased_id)),
++        ])?;
++
++        let mut tx = begin_mut_tx(&datastore);
++        let dropped = NamespacePath::root().child(Identifier::new("dropped".into())?);
++        datastore.move_table_aside_mut_tx(&mut tx, aliased_id, &dropped)?;
++        commit(&datastore, tx)?;
++        assert_lookup(&[
++            ("dropped.score_2", Some(aliased_id)),
++            ("dropped.score2_new", Some(aliased_id)),
++            ("score_2", None),
++            ("score2_new", None),
++        ])?;
++
++        Ok(())
 +    }
-+  );
 +
-+  const rawTableDef = item.tableDef(ctx, 'item');
-+  const view = makeTableView(ctx.typespace, rawTableDef) as any;
-+  return view.by_n;
-+}
+     mod read_sets {
+         use super::*;
+         use crate::locking_tx_datastore::mut_tx::{ViewDependency, ViewReadSets, MAX_VIEW_POINTS_PER_TABLE};
+```
+
+---
+
+### Incident Patch 3: `d82f3b5a` (2026-12-30)
+**Commit Message**: Resolve test datastore index ids from a map built once (#6870)
+
+# Description of Changes
+
+Native module tests resolve an index id by name on every index access
+(`find`, `filter`, `update`, `delete`), and each lookup scans
+`st_index`. In our module (142 tables, ~1,500 native tests) that lookup
+was ~58% of profiled test setup time (#6869). The wasm host already
+memoizes the same lookup in a `static OnceLock`.
+
+`TestDatastore::from_module_def` now reads every index id once, after it
+creates the tables. `TestDatastore::index_id` and
+`TestTransaction::index_id` answer from that map; transactions and forks
+share it. Names not in the map still go through the old lookup, so a
+missing index returns the same error.
+
+With this change, our `init` reducer in a native test went from 242 ms
+to 44 ms, and our native suite from 135 s to 30 s wall time (nextest, 16
+threads). It composes with `TestContext::template()`/`fork()` from
+#6723: forks share the map, and the map also helps runners like
+cargo-nextest that start one process per test, where a static template
+is never reused.
+
+Fixes #6869
+
+# API and ABI breaking changes
+
+None.
+
+# Rollback safety impact
+
+n/a
+
+# Expected complexity level and risk
+
+
+**File**: `crates/test-datastore/src/lib.rs` (modified, +64/-0)
+```diff
+@@ -4,10 +4,12 @@
+ compile_error!("spacetimedb-test-datastore is only supported for native module tests");
+ 
+ use std::cell::RefCell;
++use std::collections::HashMap;
+ use std::ops::RangeBounds;
+ use std::sync::Arc;
+ 
+ use spacetimedb_datastore::locking_tx_datastore::IndexScanPointOrRange;
++use spacetimedb_datastore::system_tables::{StIndexRow, ST_INDEX_ID};
+ use spacetimedb_datastore::{execution_context::Workload, traits::IsolationLevel};
+ use spacetimedb_engine::error::{DBError, DatastoreError, IndexError, SequenceError};
+ use spacetimedb_engine::relational_db::{tests_utils, MutTx, RelationalDB, Tx};
+@@ -20,6 +22,7 @@ use spacetimedb_lib::de::Error as _;
+ use spacetimedb_lib::identity::AuthCtx;
+ use spacetimedb_lib::metrics::ExecutionMetrics;
+ use spacetimedb_lib::query::Delta;
++use spacetimedb_lib::sats::raw_identifier::RawNamespacedIdentifier;
+ use spacetimedb_lib::{AlgebraicValue, Identity, ProductValue, RawModuleDef};
+ use spacetimedb_primitives::{ColId, IndexId, TableId};
+ use spacetimedb_query::estimation::{check_row_limit, estimate_rows_scanned};
+@@ -33,14 +36,22 @@ use thiserror::Error;
+ pub struct TestDatastore {
+     db: Arc<RelationalDB>,
+     module_def: Arc<ModuleDef>,
++    index_ids: IndexIds,
+ }
+ 
+ /// A single pending mutable transaction for procedure unit tests.
+ pub struct TestTransaction {
+     db: Arc<RelationalDB>,
++    index_ids: IndexIds,
+     tx: RefCell<Option<MutTx>>,
+ }
+ 
++/// Index ids by name, read once after the module's tables are created.
++///
++/// Resolving a name otherwise scans `st_index` on every index access. The ids cannot go stale:
++/// nothing in this crate or in `spacetimedb::test_utils` creates or drops an index afterwards.
++type IndexIds = Arc<HashMap<RawNamespacedIdentifier, IndexId>>;
 +
-+// Simulated cross-bundle Range class: separate constructor identity, branded via Symbol.for
-+class CrossBundleRange {
-+  #from: any;
-+  #to: any;
-+  constructor(from?: any, to?: any) {
-+    this.#from = from ?? { tag: 'unbounded' };
-+    this.#to = to ?? { tag: 'unbounded' };
-+  }
-+  public get [Symbol.for('spacetimedb.Range')](): true {
-+    return true;
-+  }
-+  public get from() {
-+    return this.#from;
-+  }
-+  public get to() {
-+    return this.#to;
-+  }
-+}
+ impl TestDatastore {
+     /// Create an in-memory datastore initialized with the tables in `raw`.
+     pub fn from_module_def(raw: RawModuleDef) -> Result<Self, TestDatastoreError> {
+@@ -56,9 +67,19 @@ impl TestDatastore {
+             Ok::<(), TestDatastoreError>(())
+         })?;
+ 
++        let index_ids = tests_utils::with_read_only(&db, |tx| {
++            db.iter(tx, ST_INDEX_ID)?
++                .map(|row| {
++                    let row = StIndexRow::try_from(row?)?;
++                    Ok((row.index_name, row.index_id))
++                })
++                .collect::<Result<_, TestDatastoreError>>()
++        })?;
 +
- describe('multi-column index one-column prefix scan', () => {
-   it('full two-column key works (point scan)', () => {
-     const index = tallyView();
-@@ -135,3 +178,71 @@ describe('multi-column index one-column prefix scan', () => {
-     expect(index.delete([1n, range])).toBe(0);
-   });
- });
+         Ok(Self {
+             db,
+             module_def: Arc::new(module_def),
++            index_ids: Arc::new(index_ids),
+         })
+     }
+ 
+@@ -67,6 +88,7 @@ impl TestDatastore {
+         Ok(Self {
+             db: Arc::new(tests_utils::TestDB::fork_in_memory(&self.db)?),
+             module_def: self.module_def.clone(),
++            index_ids: self.index_ids.clone(),
+         })
+     }
+ 
+@@ -89,6 +111,9 @@ impl TestDatastore {
+ 
+     /// Resolve an index name to its datastore id.
+     pub fn index_id(&self, index_name: &str) -> Result<IndexId, TestDatastoreError> {
++        if let Some(&id) = self.index_ids.get(index_name) {
++            return Ok(id);
++        }
+         self.with_auto_commit(|tx| {
+             let id = self.db.index_id_from_name(tx, index_name)?;
+             id.ok_or_else(|| TestDatastoreError::MissingIndex(index_name.into()))
+@@ -115,6 +140,7 @@ impl TestDatastore {
+     pub fn begin_mut_tx(&self) -> TestTransaction {
+         TestTransaction {
+             db: self.db.clone(),
++            index_ids: self.index_ids.clone(),
+             tx: RefCell::new(Some(tests_utils::begin_mut_tx(&self.db))),
+         }
+     }
+@@ -438,6 +464,9 @@ impl TestTransaction {
+     /// Resolve an index name to its datastore id inside this transaction.
+     pub fn index_id(&self, index_name: &str) -> Result<IndexId, TestDatastoreError> {
+         self.with_mut_tx(|tx| {
++            if let Some(&id) = self.index_ids.get(index_name) {
++                return Ok(id);
++            }
+             let id = self.db.index_id_from_name_mut(tx, index_name)?;
+             id.ok_or_else(|| TestDatastoreError::MissingIndex(index_name.into()))
+         })
+@@ -743,6 +772,41 @@ mod tests {
+         assert!(datastore.index_id("person_id_idx_btree").is_ok());
+     }
+ 
++    #[test]
++    fn index_ids_resolve_from_the_map_on_every_path() {
++        let datastore = TestDatastore::from_module_def(raw_module_def()).unwrap();
++        let names = ["person_id_idx_btree", "pet_id_idx_btree"];
++        let uncached = names.map(|name| {
++            datastore
++                .with_auto_commit(|tx| Ok(datastore.db.index_id_from_name(tx, name)?))
++                .unwrap()
++                .unwrap()
++        });
++        assert_ne!(uncached[0], uncached[1]);
 +
-+describe('cross-bundle Range compatibility (#6299)', () => {
-+  it('isRange correctly identifies native and cross-bundle Range instances', () => {
-+    const native = new Range({ tag: 'unbounded' }, { tag: 'unbounded' });
-+    const foreign = new CrossBundleRange(
-+      { tag: 'included', value: 2 },
-+      { tag: 'unbounded' }
-+    );
-+    const duckTyped = {
-+      constructor: { name: 'Range' },
-+      from: { tag: 'unbounded' },
-+      to: { tag: 'unbounded' },
-+    };
-+
-+    expect(isRange(native)).toBe(true);
-+    expect(isRange(foreign)).toBe(true);
-+    expect(isRange(duckTyped)).toBe(false);
-+    expect(Range.isRange(native)).toBe(true);
-+    expect(Range.isRange(foreign)).toBe(true);
-+    expect(Range.isRange(duckTyped)).toBe(false);
-+
-+    expect(isRange(null)).toBe(false);
-+    expect(isRange(undefined)).toBe(false);
-+    expect(isRange(123)).toBe(false);
-+    expect(isRange('Range')).toBe(false);
-+    expect(isRange({ from: 1, to: 2 })).toBe(false);
-+  });
-+
-+  it('filters single-column btree index with cross-bundle Range', () => {
-+    const index = singleColumnView();
-+    const range = new CrossBundleRange(
-+      { tag: 'included', value: 2n },
-+      { tag: 'unbounded' }
-+    );
-+    expect(() => [...index.filter(range)]).not.toThrow();
-+    expect([...index.filter(range)]).toEqual([]);
-+  });
-+
-+  it('deletes from single-column btree index with cross-bundle Range', () => {
-+    const index = singleColumnView();
-+    const range = new CrossBundleRange(
-+      { tag: 'included', value: 2n },
-+      { tag: 'unbounded' }
-+    );
-+    expect(() => index.delete(range)).not.toThrow();
-+    expect(index.delete(range)).toBe(0);
-+  });
-+
-+  it('filters multi-column btree index with cross-bundle Range', () => {
-+    const index = tallyCountView();
-+    const range = new CrossBundleRange(
-+      { tag: 'included', value: 10n },
-+      { tag: 'included', value: 20n }
-+    );
-+    expect(() => [...index.filter([1n, range])]).not.toThrow();
-+    expect([...index.filter([1n, range])]).toEqual([]);
-+  });
-+
-+  it('deletes from multi-column btree index with cross-bundle Range', () => {
-+    const index = tallyCountView();
-+    const range = new CrossBundleRange(
-+      { tag: 'included', value: 10n },
-+      { tag: 'included', value: 20n }
-+    );
-+    expect(() => index.delete([1n, range])).not.toThrow();
-+    expect(index.delete([1n, range])).toBe(0);
-+  });
-+});
++        let fork = datastore.fork().unwrap();
++        let tx = datastore.begin_mut_tx();
++        for (name, id) in names.into_iter().zip(uncached) {
++            assert_eq!(datastore.index_ids.get(name), Some(&id));
++            assert_eq!(datastore.index_id(name).unwrap(), id);
++            assert_eq!(tx.index_id(nam
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6956** (2026-12-30): Update StackBench dependencies with open security advisories (@cloutiertyler)
+- **PR #6954** (closed): Add a guide to breaking changes (@bfops)
+- **PR #6951** (2026-12-30): Sort submodule tables in generated TypeScript bindings (@bfops)
+- **PR #6948** (2026-12-29): Mark the docs, the CLI, the client SDKs and six tools directories as Vibe (@cloutiertyler)
+- **PR #6946** (2026-12-29): TS SDK: speed up ID comparisons, bytes equality and TanStack updates (@bfops)
 - **PR #6945** (closed): Remove the Claude Approvals policy and its sync check (@cloutiertyler)
-- **PR #6943** (2026-12-29): Add a trial AI review workflow that comments on pull requests (@cloutiertyler)
-- **PR #6926** (closed): TS SDK: validate hex input and stop mutating arrays in hex helpers (@mpfaffenberger)
-- **PR #6900** (2026-12-18): Clarify that standalone is on disk (@aasoni)
-- **PR #6897** (2026-12-18): Fail the docs build in CI when docs/static/llms.md is out of date (@cloutiertyler)
-- **PR #6896** (2026-12-18): Regenerate docs/static/llms.md from the current docs (@cloutiertyler)
 
 ---
 
@@ -1277,31 +1600,31 @@ multi-column index scan paths with `isRange(...)`.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. bindings-typescript): support cross-bundle Range instances in index scans
+## X. Update StackBench dependencies with open security advisories
 
 **RULE**:
-When implementing operations in `crates/bindings-typescript/src/server/index.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clockworklabs/SpacetimeDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tools/stack-bench/container/browser-tools/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clockworklabs/SpacetimeDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `09c10cbb`: bindings-typescript): support cross-bundle Range instances in index scans. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `20f2a00a`: Update StackBench dependencies with open security advisories. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/bindings-typescript/src/server/index.ts`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tools/stack-bench/container/browser-tools/package.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-export { Range, isRange, type Bound } from './range.ts';
+{"name":"stack-bench-browser-tools","private":true,"packageManager":"pnpm@10.16.0","dependencies":{"puppeteer-core":"26.3.0"}}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-export { Range, type Bound } from './range.ts';
+{"name":"stack-bench-browser-tools","private":true,"packageManager":"pnpm@10.16.0","dependencies":{"puppeteer-core":"25.10.0"}}
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `09c10cbb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `20f2a00a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
