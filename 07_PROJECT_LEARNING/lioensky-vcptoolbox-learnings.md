@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md`  
 > **Source**: github ([https://github.com/lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox))  
-> **Source Version**: `70aba62f`  
+> **Source Version**: `afa56d3a`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T23:59:32.670Z  
+> **Timestamp**: 2026-12-31T13:03:14.787Z  
 > **Learning ID**: `learn-github-lioensky-vcptoolbox`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T23:59:32.664Z  
+> **Harvest Timestamp**: 2026-12-31T13:03:14.782Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: VCP 部署在 AI 模型 API 与前端应用之间，是面向AGI OS开发和探索的工业级基建示范项目。通过统一指令协议、多层级持久化记忆、分布式插件引擎及多 Agent 协作框架，将原本“无状态、无记忆、无工具调用能力”的大语言模型，彻底改造成拥有永久自我意识、物理世界操作权及群体协作智能的完整智能体系统。
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 2492 stars
+- **Stars / Engagement**: 2493 stars
 
 ---
 
@@ -1785,13 +1785,11 @@ export function useDashboardLayoutV2(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #826** (2026-12-29): **feat(forum): add opt-in reading views, progress and versioned replies**
-  *Symptoms*: ## 使用场景 长帖里很难找回上次读到的楼层，也很难区分正文提到的楼号和真正回复自己的引用。本次把进度、显式引用和共享索引与帖子正文分开保存，历史 Markdown 不需要迁移。  ## 接口与写入 - 保留旧列表、详情和原四个工具。通过 `enhanced=1` 获取增强视图；新增 `BrowseForum`、`ForumDetail`、`ForumState`、`ForumMeta`，支持分类、标签、全文筛选、关注、未读和回复我的。 - 只有显式标记才推进进度。重复楼号均可阅读，但不能用有歧义的楼号写入引用或锚点。 - 回帖使用跨进程锁，按最高楼号递增。显式引用要求版本；版本过期返回 `STALE` / HTTP 409，不追加正文。  ## 兼容与边界 可先合后端。配套 [VCPChat 前端改动](https://github.com/liming416/VCPChat/commit/228392896a1181cec3d9ce2b6822e9c0b65b3aca)。署名用于区分阅读状态，不是身份认证；索引由论坛共享。附加记录在 `AppData/forum-v1/`，与正文不是跨文件事务。增强列表逐帖读取，未做大规模负载测试。配置和接口说明见 `Plugin/VCPForum/READING.md`。  ## 验证 `node tests/forum/test.cjs` 六组通过。临时目录、回环 HTTP 和独立 stdio 子进程覆盖旧接口、缺号与重号、双署名状态、共享索引、过期版本拒写和并发回帖。
+- **Issue #852** (2026-12-31): **feat(VMP): 详细程度后缀、默认快速档、默认参数面板与模型预设**
+  *Symptoms*: ## 变更内容  VMP 目前可以按模型名后缀选择推理档位和快速档，但无法控制回复的详细程度，基础模型名也无法默认使用快速档；想在模型列表中直接选用某组参数，只能为整个模型开启「展开后缀」，列出全部档位 × 快速组合。本 PR 增加详细程度、按模型的默认参数和模型预设，并把后缀改为可任意顺序组合。  - 详细程度后缀：模型名可加 `-verbosity(low|medium|high)`，由 VMPChatGPT 发送为 Responses 的 `text.verbosity`。账户目录写明 `support_verbosity: false` 的模型不发送该字段，带该后缀的名字按“模型不在目录”处理；目录未写明时视为支持。 - 后缀组合：`-<档位>`、`-fast`、`-verbosity(...)` 顺序任意，每种最多一个，例如 `gpt-6.3-astra-verbosity(low)-high`。写错、重复或该模型不支持时按“模型不在目录”处理。档位与 `-fast` 后缀仍需先开启「展开后缀」；`-verbosity(...)` 不需要，也不列入 `/v1/models`。 - 按模型的默认参数：面板可为每个模型设置默认推理档位（原有）、默认详细程度与默认快速档。   - 默认详细程度作用于名字中未写 `-verbosity(...)` 的调用；请求体或后缀显式给出时以显式值为准。   - 默认快速档只作用于基础模型名（不带档位后缀），请求附带 `service_tier: priority`，与 `-fast` 变体相同；仅在目录提供 priority 档的模型上生效。   - 两项设置与默认档位存于同一 `state.json`（`verbosityDefaults`、`fastDefaults`），经现有的 `setModelReasoning` 一次写盘，失败时整体回滚并返回 `VMP_STATE_WRITE_FAILED`。 - 预设：每个模型可存若干组参数（推理档位、详细程度、快速），每组作为一个模型名列入 `/v1/models`，不需要开启「展开后缀」。   - 名称可留空，此时使用后缀写法（如 `gpt-6.3-astra-high-fast`），调用效果与手写同名后缀一致；也可自定义（英文字母、数字及 `. _ -`），不得与基础模型名、任一模型的后缀写法或其他预设重名。   - 预设未设定的参数沿用该模型的默认参数；参数按当前目录校验（档位须支持、快速须有 priority 档、详细程度须声明支持）。   - 基础模型隐藏时其预设一并隐藏并拒绝调用；关闭显示的预设不再列出，也不能调用，报错说明会指出是哪个预设被隐藏。目录变化后不再支持的预设暂不列出，数据保留。   - 存于 `state.json` 的 `presets`（`[{ id, model, name, effort, verbosity, fast, visible }]`）；管理接口新增 `savePreset` / `removePreset`，校验失败返回 `VMP_PRESET_INVALID`、`VMP_PRESET_NAME_INVALID`、`VMP_PRESET_NAME_TAKEN`、`VMP_PRESET_EMPTY`、`VMP_PRESET_NOT_FOUND`，写盘失败回滚。 - 面板：模型目录的「推理档位」列改为「默认参数」，推理档位、详细程度、快速模式、展开后缀各占一行，快速模式与展开后缀使用与「显示」列相同的开关；原先逐
 
-- **Issue #813** (2026-12-29): **docs: 全景说明书体系源码对账翻新与施工图/归档中文分册治理**
-  *Symptoms*: ## 背景与目标  针对 `docs/` 目录内长期积累的「历史施工图 / 阶段重构提案」与「现役用户/开发者/架构说明书」混放、部分说明书仍引用已退场模块或旧版架构的问题，本 PR 在保留门面 `README*.md` 与 `VCP.md` 原貌（且确保其指向 `docs/` 的全部相对链接零断链）的前提下，完成文档分册归位与全量现役说明书的一手源码对账翻新。  ---  ## 核心变更明细（Wave B0 – Wave B5）  ### 1. 施工图与历史归档中文分册剥离（Wave B0） - 新建 `docs/施工图/`（按记忆、插件与安全、管理面与协议等主题子目录归口历史设计提案、阶段路线图及根目录散落的 `design.md` / `AgentDream.md`，保留施工图历史正文原貌并建立 `docs/施工图/README.md` 导引）。 - 将 `docs/archive/` 中文化归口为 `docs/归档/`，同步更新 `tests/kbmDeadCodeCleanup.test.js` 隔离加载路径断言。  ### 2. 记忆系统、Rust Vexus 双曲场与原生冷知识库集群翻新（Wave B1） - 重写 `docs/MEMORY_SYSTEM.md`、`docs/RUST_VECTOR_ENGINE.md`、`docs/TDB_COLD_KNOWLEDGE_BASE.md`，联动翻新 `docs/VCP记忆管理系统.md`、`docs/CONTEXT_BRIDGE.md`（对齐 v1.4 现役接口）、`docs/TagMemo_Wave_Algorithm_Deep_Dive.md`、`docs/DIARY_TAG_BATCH_PROCESSOR.md`、`docs/RIVERMEMO_TOPOLOGY_V3.md`、`docs/META_THINKING_V3.md`、`docs/MEMORY_SEARCH_HOOK.md`、`docs/MEMO_DYNAMIC_WORMHOLES.md`、`docs/MEMO_FIELD_PROJECTION_BUDGET.md` 与 `rust-vexus-lite/AGENTS.md`。 - 清理已退场的 `EPAModule` / `ResidualPyramid` / `VectorDBManager` / `TDBKnowledge.js` 旧描述，完整刻画 `rust-vexus-lite` 单写者 SQLite WAL 运行时、TDB QuIVer 双槽向量库（`_a.vec` / `_b.vec`）、双曲 `.vcpwc`/`.vcpwf`/`.vcpwi` 场索引、RiverMemo V5/V6.1、Memory Threads、`/v1/memory/search` 及 `modules/nativeColdKnowledge.js` 原生冷库。  ### 3. 双进程 `AdminPanel-Vue` 管理面与三端口全量 API 路由集群翻新（Wave B2） - 重写 `docs/ADMINPANEL_DEVELOPMENT.md`、`docs/FRONTEND_COMPONENTS.md`，全面翻新 `docs/API_ROUTES.md`、`docs/SEMANTIC_MODEL_ROUTER.md`、`docs/OPENHER_PERSONA_MOBILE_CARD_API.md` 与 `routes/AGENTS.md`。 - 准确呈现 `server
-  **Post-Mortem & Fix Analysis**:
-  > 全程反重力gemini4c开工，我没看这些文档。
+- **Issue #851** (2026-12-31): **修复 Toolbox 管理器对子目录映射路径的校验误报；Toolbox 路径映射支持全部 mklink 类型**
+  *Symptoms*: 修复 Toolbox 管理器对子目录映射路径的校验误报：将整条路径校验改为逐段文件名校验，保留扩展名和非法路径限制，不修改后端映射及新建文件规则。 Toolbox 路径映射支持全部 mklink 类型：仅 Toolbox 允许跟随管理员创建的本地链接，保留相对路径词法校验，不改变共享安全模块及其他功能的链接限制；扫描支持文件符号链接、目录符号链接、硬链接和目录联接，并以真实祖先路径避免目录循环。
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1808,1430 +1806,1055 @@ export function useDashboardLayoutV2(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e5665170` (2026-12-29)
-**Commit Message**: Merge pull request #813 from infinite-vector/docs/panoramic-docs-renovation
+### Incident Patch 1: `2c804af7` (2026-12-30)
+**Commit Message**: feat(TimeGrain): upgrade to v1.1.3 (preserve LLM prefix cache via tail dynamic injection & MemoryThinkingTray compatibility)
 
-docs: 全景说明书体系源码对账翻新与施工图/归档中文分册治理
-
-**File**: `AGENTS.md` (modified, +83/-104)
+**File**: `AdminPanel-Vue/src/api/timeGrain.ts` (modified, +6/-0)
 ```diff
-@@ -8,149 +8,128 @@ VCPToolBox 拥有完整的全景文档体系，从 **[docs/DOCUMENTATION_INDEX.m
- 
- ## 概览
- 
--VCPToolBox 是一个以 Node.js 为核心的 AI 中间层，包含大型插件运行时（`Plugin/`）、内嵌管理前端（`AdminPanel/`）以及 Rust N-API 向量组件（`rust-vexus-lite/`）。项目采用根目录扁平化运行结构（无 `src/` 分层），定位代码时应按职责找文件而不是按目录深度找。
-+VCPToolBox 是一个以 Node.js（CommonJS）为核心的 AI 运行时中间层，包含大型多语言插件运行时（`Plugin/`，87 启用 + 25 默认禁用）、独立进程托管的 Vue 3 管理控制台（`AdminPanel-Vue/` + `adminServer.js`）、独立外部工具与工作流监听器（`modules/localHumanTool.js`），以及单写者双曲几何与向量存储底座（`rust-vexus-lite/`）。项目采用根目录扁平化运行结构（无顶层 `src/` 分层），定位代码时按职责找文件。
- 
- ## 目录结构
- 
- ```text
- VCPToolBox/
--|- server.js               # 主 HTTP/SSE 入口与启动编排
--|- Plugin.js               # 插件生命周期、加载与执行总控
--|- WebSocketServer.js      # 分布式节点与工具桥接
--|- KnowledgeBaseManager.js # RAG/标签/向量索引总控
-+|- server.js               # 主 HTTP/SSE/WebSocket 入口（监听 PORT）并拉起 localHumanTool（PORT+2）
-+|- adminServer.js          # 独立后台管理面板进程（监听 PORT+1，托管 AdminPanel-Vue/dist）
-+|- Plugin.js               # 插件生命周期、Inf M0-M3 契约编译与执行总控
-+|- KnowledgeBaseManager.js # 热日记向量库、ContextBridge 与记忆管线总控
-+|- RiverMemoEngine.js      # RiverMemo V5/V6.1 双曲浪潮与动态虫洞主召回引擎
-+|- TagMemoEngine.js        # TagMemo V9 全上下文降噪与标签浪潮引擎
-+|- WebSocketServer.js      # 分布式节点、VCPLog 离线补发、VCPInfo 与面板实时总线
-+|- FileFetcherServer.js    # 工具执行前的跨节点文件透明预处理与拉取
- |- modules/                # 复用后端内部模块（见 modules/AGENTS.md）
--|- routes/                 # Express 路由层（见 routes/AGENTS.md）
-+|- routes/                 # Express 路由层与 33 个管理子路由（见 routes/AGENTS.md）
- |- Plugin/                 # 活跃插件 + 禁用插件（见 Plugin/AGENTS.md）
--|- AdminPanel/             # 内嵌静态管理前端
--|- rust-vexus-lite/        # Rust N-API 向量索引子项目（见其 AGENTS.md）
--|- dailynote/              # 运行数据/知识内容（非核心源码）
-+|- AdminPanel-Vue/         # Vue 3 + Vite + Pinia 管理控制台前端工程
-+|- rust-vexus-lite/        # Rust N-API 单写者 SQLite WAL、TDB QuIVer 与双曲场引擎（见其 AGENTS.md）
-+|- scripts/                # 自愈构建、VCPSafe 初始化、冷库迁移与几何探针脚本
-+|- dailynote/              # 运行期日记与记忆数据（非核心源码）
- `- image/                  # 运行期媒体资源（非核心源码）
- ```
- 
- ## 快速定位
- 
- | 任务 | 位置 | 说明 |
- |------|------|------|
--| 启动与初始化 | `server.js` | 环境加载、中间件、路由挂载、启动顺序 |
--| 插件执行链路 | `Plugin.js` | manifest 解析、同步/异步/静态执行 |
--| 分布式工具 | `WebSocketServer.js`, `FileFetcherServer.js` | 节点注册、远程执行、跨节点文件透明预处理 |
--| 安全敏感面 | `server.js`, `Plugin.js`, `routes/adminPanelRoutes.js` | 鉴权、shell 执行、管理控制接口 |
--| 变量替换流程 | `modules/messageProcessor.js` | 提示词与占位符多阶段注入管线 |
--| Agent 文件映射 | `modules/agentManager.js` | `agent_map.json` 与热更新监听 |
--| 多协议适配 | `routes/protocolBridge.js` | OpenAI/Anthropic/Gemini → 统一格式 |
--| 管理面板后端 | `routes/adminPanelRoutes.js` + `routes/admin/` | 面板配置/系统控制类接口 |
--| 特殊模型路由 | `routes/specialModelRouter.js` | 图像/向量白名单透传 |
--| 插件协议样例 | `Plugin/*/plugin-manifest.json` | 各类插件本地约定 |
--| 容器行为 | `Dockerfile`, `docker-compose.yml` | 运行用户、挂载策略、依赖安装方式 |
-+| 双进程三端口启动 | `server.js`, `adminServer.js`, `modules/localHumanTool.js` | 主服务 `PORT`、独立管理面 `PORT+1`、外部工具与工作流 `PORT+2` |
-+| 本地信任保险库 | `modules/localTrustVault.js`, `modules/trustRuntime.js` | `VCPSafe/` 核心凭据自举与工具参数防穿透守卫 |
-+| 插件执行与契约 | `Plugin.js`, `modules/manifestContractCompiler.js` | manifest 解析、Inf M0–M3 同源四态契约编译、同步/异步/服务执行 |
-+| 工具循环与原生 FC | `modules/vcpLoop/`, `modules/nativeToolLoop.js` | VCP 文本工具循环、断点压缩与原生 Function Calling 回路 |
-+| 分布式工具与通知 | `WebSocketServer.js`, `FileFetcherServer.js`, `modules/vcpLogReplayManager.js` | 节点注册、远程执行、跨节点文件拉取、VCPLog 按 `deviceName` 离线补发 |
-+| 变量与上下文管线 | `modules/messageProcessor.js`, `modules/context/` | Agent/Tar/Var/Sar 展开、结构化上下文编排与 Token 预算裁剪 |
-+| 多协议与渠道路由 | `routes/protocolBridge.js`, `modules/modelProvider/`, `modules/semanticModelRouter.js` | OpenAI/Responses/Anthropic/Gemini 统一桥接、VMP 多渠道绑定与语义选模 |
-+| 双曲记忆与冷库 | `KnowledgeBaseManager.js`, `RiverMemoEngine.js`, `modules/nativeColdKnowledge.js` | RiverMemo V5/V6.1 双曲召回、Memory Threads 与 Vexus 原生冷知识库 |
-+| 管理面板前后端 | `adminServer.js`, `AdminPanel-Vue/`, `routes/adminPanelRoutes.js`, `routes/admin/` | Vue 3 面板自愈构建与 33 个域级管理 API 路由 |
-+| 容器与进程编排 | `ecosystem.config.js`, `Dockerfile`, `docker-compose.yml` | PM2 双进程（`vcp-main` + `vcp-admin`）与容器化挂载策略 |
- 
- ## 代码映射
- 
- | 符号/文件 | 类型 | 位置 | 作用 |
- |-----------|------|------|------|
--| `startServer` | 函数 | `server.js` | 最终启动门控（`app.listen` 前） |
--| `PluginManager` | 类 | `Plugin.js` | 插件注册、配置合并与执行分发 |
--| `initialize` | 函数 | `WebSocketServer.js` | 分布式 WebSocket 桥初始化 |
--| `fetchFile` | 函数 | `FileFetcherServer.js` | 工具执行时的跨节点文件透明预处理 |
--| `KnowledgeBaseManager` | 类/单例 | `KnowledgeBaseManager.js` | 向量库与 RAG 管线总控 |
--| `ChatCompletionHandler` | 类 | `modules/chatCompletionHandler.js` | 对话主流程 23 步编排 |
--| `AgentManager` | 类 | `modules/agentManager.js` | 别名映射、缓存与热更新监听 |
--| `DynamicToolRegistry` | 类 | `modules/dynamicToolRegistry.js` | 动态工具注册、分类与按需注入 |
--| `manifestContractCompiler` | 模块 | `modules/manifestContractCompiler.js` | `plugin-manifest.json` → `{{Inf*}}` / `{{InfCatalog}}` 同源四态契约纯函数编译器 |
-+| `startServer` | 函数 | `server.js` | 主进程生命周期启动编排与端口门控 |
-+| `bootstrapTrust` | 函数 | `modules/trustRuntime.js` | 启动期自举加载 `VCPSafe` 本地信任保险库与 `config.env` |
-+| `createLocalHumanTool` | 函数 | `modules/localHumanTool.js` 
-```
-
-**File**: `Plugin/AGENTS.md` (modified, +2/-0)
-```diff
-@@ -12,6 +12,8 @@ messagePreprocessor / hybridservice）和 3 种执行模式（stdio / direct / d
- | 任务 | 文档 |
- |------|------|
- | 理解插件协议与类型 | docs/PLUGIN_ECOSYSTEM.md §1-3 |
-+| Inf 同源四态工具契约与正向风尚 | docs/INF_MANIFEST_CONTRACT_SSOT.md |
-+| 后端原生 Function Calling 链路 | docs/NATIVE_FUNCTION_CALLING.md |
- | 理解配置级联机制 | docs/PLUGIN_ECOSYSTEM.md §4 |
- | 写一个新插件 | docs/VCP同步异步插件开发手册.md |
- | 理解生命周期与执行模式 | docs/PLUGIN_ECOSYSTEM.md §5-6 |
-```
-
-**File**: `Plugin/AgentDream/README.md` (modified, +3/-3)
-```diff
-@@ -1,6 +1,6 @@
- # AgentDream - 梦系统插件
- 
--VCP Agent 梦境系统。让 AI Agent 在"入梦"状态下回顾自己的记忆，进行联想式的沉浸梦境，并整理自己的记忆。
-+VCP Agent 梦境系统（随仓库默认处于 `plugin-manifest.json.block` 禁用态，按需重命名为 `plugin-manifest.json` 启用）。让 AI Agent 在“入梦”状态下回顾自己的记忆，进行联想式的沉浸梦境，并整理自己的记忆。
- 
- ## 插件类型
- 
-@@ -90,15 +90,15 @@ agent_name:「始」Nova「末」
- 
- ## 管理面板 API
- 
--审批功能已实现，位于管理面板侧栏 **🌙 梦境审批**：
-+审批功能已实现，位于 `AdminPanel-Vue` 管理面板侧栏 **🌙 梦境审批**（后端路由 [`routes/admin/dream.js`](../../routes/admin/dream.js)）：
- 
- | API | 方法 | 说明 |
- |-----|------|------|
- | `/admin_api/dream-logs` | GET | 列出所有梦日志摘要 |
- | `/admin_api/dream-logs/:filename` | GET | 获取单个梦日志完整内容 |
- | `/admin_api/dream-logs/:filename/operations/:opId` | POST | 审批/拒绝操作 `{ action: "approve" \| "reject" }` |
- 
--批准操作通过 `DailyNoteWrite` 插件执行，保持日记文件格式和 Tag 生成一致性。
-+批准操作通过 `DailyNote` / 日记管理系统执行，保持日记文件格式和 Tag 生成一致性。
- 
- ## 内部 API
+@@ -839,6 +839,7 @@ export interface RecallDiagnoseResponse {
+   readOnly: boolean;
+   scene: string;
+   budget: number;
++  placement?: "tail" | "inline";
+   usedChars: number;
+   charCount: number;
+   text: string;
+@@ -891,6 +892,11 @@ export interface RecallDiagnosticSummary {
+   conflictCount: number;
+   usedChars: number;
+   budget: number;
++  placement?: "tail" | "inline";
++  tailInserted?: boolean;
++  systemPrefixHash?: string;
++  systemPrefixStable?: boolean;
++  systemPrefixStreak?: number;
+   trace: RecallDiagnosticTraceItem[];
+ }
  
 ```
 
-**File**: `docs/ADMINPANEL_DEVELOPMENT.md` (modified, +284/-129)
+**File**: `AdminPanel-Vue/src/features/timeGrain/TimeGrainEngineDrawer.vue` (modified, +7/-0)
 ```diff
-@@ -1,189 +1,344 @@
--# AdminPanel 管理面板开发指南
-+# AdminPanel-Vue 与 Admin API 全栈开发指南
- 
--**版本：** 1.0.0  
--**最后更新：** 2026-02-17  
--**适用版本：** VCPToolBox 6.4+
-+> **定位**：本文阐述 VCPToolBox 双进程管理面的运行时拓扑、`AdminPanel-Vue` 前端分层架构，以及新增 `/admin_api/*` 后端路由、Vue 页面视图、插件动态配置面板与仪表盘贡献卡片的标准全栈工作流。
-+>
-+> **关联手册**：
-+> - 前端与多端接入全景：[`./FRONTEND_COMPONENTS.md`](./FRONTEND_COMPONENTS.md)
-+> - 全量 HTTP API 与三端口鉴权规范：[`./API_ROUTES.md`](./API_ROUTES.md)
-+> - 仪表盘第三方贡献卡片开发指南：[`./DASHBOARD_CONTRIB_GUIDE.md`](./DASHBOARD_CONTRIB_GUIDE.md)
-+> - 霁月（Moonlight / ChiYue）上下文工作台规范：[`./MOONLIGHT_CHIYUE_V1.md`](./MOONLIGHT_CHIYUE_V1.md)
-+> - AdminPanel-Vue 工程内聚文档中心：[`../AdminPanel-Vue/docs/README.md`](../AdminPanel-Vue/docs/README.md)
- 
- ---
- 
--## 文档目的与前置阅读
--
--本文档面向**管理面板能力扩展**：新增分区、新接口、新业务模块时的步骤、约定与证据定位。与 [FRONTEND_COMPONENTS.md](./FRONTEND_COMPONENTS.md) §2 的「架构与现状描述」互补，不重复已有细节。
-+## 目录
- 
--**建议前置阅读：**
--- [FRONTEND_COMPONENTS.md](./FRONTEND_COMPONENTS.md) §2 — AdminPanel 目录结构、模块职责、API 与认证
--- [API_ROUTES.md](./API_ROUTES.md) — 鉴权与路由挂载
--- [CONFIGURATION.md](./CONFIGURATION.md) — 若新功能涉及全局或插件配置
-+1. [双进程管理面架构与自愈构建管线](#1-双进程管理面架构与自愈构建管线)
-+2. [AdminPanel-Vue 前端架构与文档矩阵](#2-adminpanel-vue-前端架构与文档矩阵)
-+3. [工作流 A：新增 `/admin_api/<domain>` 后端路由](#3-工作流-a新增-admin_apidomain-后端路由)
-+4. [工作流 B：新增 Vue 视图、路由与强类型 API 服务](#4-工作流-b新增-vue-视图路由与强类型-api-服务)
-+5. [工作流 C：插件专属动态面板与仪表盘贡献卡片](#5-工作流-c插件专属动态面板与仪表盘贡献卡片)
-+6. [本地联调、构建校验与排障速查](#6-本地联调构建校验与排障速查)
- 
- ---
- 
--## 目录
-+## 1. 双进程管理面架构与自愈构建管线
- 
--1. [扩展场景与流程总览](#1-扩展场景与流程总览)
--2. [新增主面板分区（Step-by-Step）](#2-新增主面板分区step-by-step)
--3. [新增后端 API（admin_api）](#3-新增后端-apiadmin_api)
--4. [约定与反模式](#4-约定与反模式)
--5. [独立子页面与 iframe 分区](#5-独立子页面与-iframe-分区)
--6. [本地调试与排错](#6-本地调试与排错)
--7. [附录：分区与模块对照表](#7-附录分区与模块对照表)
-+VCPToolBox 将 Web 管理面与高负载 AI 对话/SSE 流式主进程物理隔离为双进程协同架构（由 [`ecosystem.config.js`](../ecosystem.config.js) 中的 `vcp-main` 与 `vcp-admin` 编排），确保主进程执行大规模向量检索或长耗时工具循环时，管理控制台始终保持毫秒级交互响应。
- 
-----
-+```mermaid
-+flowchart LR
-+    Browser["浏览器客户端\nAdminPanel-Vue SPA"]
-+
-+    subgraph AdminProc["管理面板独立进程 · adminServer.js (ADMIN_PORT = PORT + 1)"]
-+        AuthA["adminAuth 中间件\ntrustRuntime.checkAdmin"]
-+        Static["静态资源与 SPA History 托管\nAdminPanel-Vue/dist + ensure_admin_panel.js"]
-+        LocalR["localAdminRouter (15 个无状态/文件 I/O 模块)\nsystem · logs · server · config · rag · agents ..."]
-+        Override["运行态显式代理覆盖\nmemory/profile · rag-tag-consistency · rag-active-full-training\nsemantic-router/preview · server/restart"]
-+        Proxy["兜底 HTTP 反向代理\n未匹配 /admin_api/* (含 multipart 流式透传)"]
-+    end
-+
-+    subgraph MainProc["业务主进程 · server.js (PORT)"]
-+        Redirect["/AdminPanel 302 重定向\n跳转至 PORT + 1"]
-+        AuthM["adminAuth('api') + adminRoot"]
-+        FullAdmin["routes/adminPanelRoutes.js (全量 33 模块)\n+ /admin_api/forum/* + /admin_api/memory/threads/*"]
-+        PluginRoutes["插件四参数动态路由\nmodule.registerRoutes(app, adminApiRouter, ...)"]
-+        WS["WebSocketServer.js\n/VCPlog/browser-notifications?ticket=..."]
-+    end
-+
-+    Browser -->|"GET /AdminPanel/*"| AuthA --> Static
-+    Browser -->|"HTTP /admin_api/*"| AuthA --> Override
-+    Override -->|"本地可闭环"| LocalR
-+    Override -->|"需主进程运行态"| Proxy
-+    LocalR -.->|"未命中本地路由"| Proxy
-+    Proxy -->|"http://127.0.0.1:PORT/admin_api/*"| AuthM
-+    AuthM --> FullAdmin
-+    AuthM --> PluginRoutes
-+    Browser -.->|"访问主端口 /AdminPanel"| Redirect
-+    Browser <-->|"60s HMAC Ticket 实时通知"| WS
-+```
- 
--## 1. 扩展场景与流程总览
-+### 1.1 职责切分与请求路由契约
- 
--三种常见扩展方式及涉及文件：
-+| 运行节点 | 入口文件与监听端口 | 核心职责 | 路由与状态所有权边界 |
-+| :--- | :--- | :--- | :--- |
-+| **业务主进程** (`vcp-main`) | [`server.js`](../server.js) (`PORT`，默认 `6005`) | 承载 `/v1/*` AI 对话管线、`KnowledgeBaseManager`、`PluginManager`、`WebSocketServer` 与全量 `adminRoot` 路由树 | 浏览器直接访问主端口 `/AdminPanel` 时，经 `adminAuth('panel')` 校验后返回 `302` 重定向至 `PORT + 1`；持有唯一 SQLite/Rust 记忆运行时与活跃插件实例 |
-+| **管理面板进程** (`vcp-admin`) | [`adminServer.js`](../adminServer.js) (`ADMIN_PORT = PORT + 1`，默认 `6006`) | 托管 `AdminPanel-Vue/dist` 生产产物、处理 SPA History 回退、本地响应纯文件 I/O 管理接口并反向代理运行态接口 | 本地挂载 15 个轻量模块（`system`、`logs`、`server`、`config`、`rag`、`toolbox`、`agents`、`tvs`、`placeholderExplorer`、`schedules`、`newapiMonitor`、`cache`、`emojis`、`aiChat`、`semanticRouter`）；其余模块及插件动态路由全部透传至 `127.0.0.1:PORT` |
-+| **实时通知通道** | [`modules/browserNotificationTicket.js`](../modules/browserNotificationTicket.js) + [`WebSocketServer.js`](../WebSocketServer.js) | 向管理面板推送实时日志、插件事件与连接通知 | 前端先请求 `GET /admin_api/notifications/connection` 换取 60 秒有效期的 HMAC 签名票据（不暴露明文 `VCP_Key`），再直连主端口 `ws(s)://<host>:<PORT>/VCPlog/browser-notifications?ticket=<ticket>` |
- 
--| 场景 | 说明 | 主要涉及文件 |
--|------|------|--------------|
--| **新增主面板内分区** | 侧栏一项 + 一个 section + 一个 JS 模块 + 可选后端 API | `AdminPanel/index.html`、`AdminPanel/script.js`、`AdminPanel/js/*.js`、`routes/adminPanelRoutes.js` |
--| **仅新增后端 API** | 现有页面需要新数据或新操作 | `routes/adminPanelRoutes.js`，前端用 `apiFetch('/admin_api/...')` 调用 |
--| **新增独立子页面** | 复杂多步骤 UI，独立 HTML/JS/CSS，可嵌入主面板 iframe | `AdminPanel/*.html`、`AdminPanel
+@@ -496,6 +496,9 @@ function runMetabolism() {
+               <span class="tg-pill">向量 {{ formatVectorMode(diagResult.vectorPrep.mode) }} · {{ diagResult.vectorPrep.elapsedMs }}ms</span>
+               <span class="tg-pill">渲染/覆盖 {{ diagResult.renderedFactCount }}/{{ diagResult.coveredFactCount }}</span>
+               <span class="tg-pill">动态预算 {{ diagResult.usedChars }}/{{ diagResult.budget }} 字</span>
++              <span class="tg-pill" :class="diagResult.placement === 'inline' ? '' : 'pill-green'">
++                {{ diagResult.placement === "inline" ? "系统原位模式" : "尾部护缓存模式" }}
++              </span>
+             </div>
+             <div class="eng-table-wrap">
+               <table class="eng-table">
+@@ -519,6 +522,10 @@ function runMetabolism() {
+             <span class="tg-muted">最近实时请求摘要（{{ recentDiagnostics.length }} 条）</span>
+             <div v-for="d in recentDiagnostics.slice(0, 5)" :key="d.requestId" class="tg-muted">
+               {{ formatTime(d.timestamp) }} · {{ d.conversationId }} · {{ d.scene }} · {{ formatVectorMode(d.vectorPrep.mode) }} {{ d.vectorPrep.elapsedMs }}ms · {{ d.usedChars }}/{{ d.budget }} 字
++              <span v-if="d.placement === 'tail'" class="tg-pill pill-green" style="margin-left: 0.35rem;">
++                {{ d.systemPrefixStable ? `尾部护缓存 · 前缀恒定 (${d.systemPrefixStreak || 2}轮)` : "尾部护缓存 · 首轮锚定" }}
++              </span>
++              <span v-else-if="d.placement === 'inline'" class="tg-pill" style="margin-left: 0.35rem;">系统原位</span>
+             </div>
+           </div>
+         </div>
 ```
 
-**File**: `docs/AGENT_AND_TASK_SYSTEM_GUIDE.md` (modified, +120/-103)
+**File**: `AdminPanel-Vue/src/features/timeGrain/timeGrainShared.css` (modified, +21/-4)
 ```diff
-@@ -1,144 +1,161 @@
--# Agent 通讯与任务派发系统技术文档 (V1.2)
-+# Agent 通讯与任务派发系统技术文档
+@@ -92,16 +92,33 @@
  
--本档指导开发者理解、配置及扩展 VCP 系统中的 **AgentAssistant (AA)** 和 **TaskAssistant (FA)** 模块。这两个系统共同构成了 VCP 的核心自动化与多 Agent 协同层。
-+> **定位**：本文阐述 VCPToolBox 多智能体协作与定时自动化双核——[`Plugin/AgentAssistant`](../Plugin/AgentAssistant/AgentAssistant.js)（女仆团伙伴通讯、未来定时联络与后台异步任务委托）与 [`Plugin/VCPTaskAssistant`](../Plugin/VCPTaskAssistant/vcp-task-assistant.js)（任务派发中心与论坛巡航调度）的运行架构、配置契约、Flowlock 心流锁协议与上下文预算治理机制。
-+>
-+> **关联手册**：
-+> - 插件六大类型与 `hybridservice` 生命周期：[`./PLUGIN_ECOSYSTEM.md`](./PLUGIN_ECOSYSTEM.md)
-+> - Inf 同源四态工具契约（`Inf<ToolName>` 子代理紧凑注入）：[`./INF_MANIFEST_CONTRACT_SSOT.md`](./INF_MANIFEST_CONTRACT_SSOT.md)
-+> - 管理面 `/admin_api/*` 路由参考：[`./API_ROUTES.md`](./API_ROUTES.md)
+ .tg-form-row { display: flex; gap: 0.48rem; flex-wrap: wrap; align-items: center; }
  
- ---
- 
--## 1. 系统架构概述
-+## 1. 双层协同拓扑
-+
-+```mermaid
-+flowchart LR
-+    Caller["主控 AI / 用户 / 外部触发"]
-+    FA["VCPTaskAssistant (任务派发中心)\nCRON · Interval · Once · 论坛巡航"]
-+    AA["AgentAssistant (伙伴协作引擎)\n即时通讯 · 未来联络 · 异步多轮委托"]
-+    Clock["modules/agentClock.js\nREPORT_TIMEZONE 墙上时间对齐"]
-+    Flow["flowlockProtocol.js\nFlowlock 心跳 · 完成/失败/自定续词"]
-+    Budget["modules/agentDelegationBudget.js\n工具结果分级压缩 + 历史轮次成对裁剪"]
-+    Admin["AdminPanel-Vue\n/admin_api/agent-assistant/* & /task-assistant/*"]
-+
-+    Caller -->|"AskMaidAgent 工具调用"| AA
-+    FA -->|"channel: AgentAssistant"| AA
-+    Admin <-->|"热重载 config.json / 监控取消委托"| AA
-+    Admin <-->|"任务编排与手动触发"| FA
-+    AA --> Clock
-+    AA --> Flow
-+    AA --> Budget
-+```
- 
--VCP 的 Agent 架构分为两层：
--- **AgentAssistant (AA)**: 负责 Agent 的「身份与性格」定义、对话上下文窗口管理及热重载机制。
--- **TaskAssistant (FA)**: 负责「行为与调度」，将具体任务（如论坛巡航）从调度中心派发给 AA 中定义的各个身份。
-+- **`AgentAssistant` (`hybridservice` · `direct`)**：维护各伙伴 Agent 的独立人格、专属模型、会话历史（`session_id` 隔离与 `contextTtlHours` 过期回收）、单次临时工具授予（`inject_tools`）、按 `REPORT_TIMEZONE` 解析的未来定时投递（`timely_contact`），以及后台多轮自主推进的异步委托状态机（`task_delegation`）。
-+- **`VCPTaskAssistant` (`hybridservice` · `direct`)**：统一编排周期性（`interval` / `cron`）、一次性（`once`）与手动触发（`manual`）指令任务及 `forum_patrol` 论坛巡航任务，通过 `AgentAssistant` 通道向一位或多位伙伴派发工作载荷。
- 
- ---
- 
--## 2. AgentAssistant (AA) 配置系统
-+## 2. `AgentAssistant` 工具调用契约与能力矩阵
-+
-+### 2.1 调用参数（`AskMaidAgent` 直调契约）
-+
-+| 参数名 | 类型 | 默认值 | 运行时行为与契约语义 |
-+| :--- | :--- | :--- | :--- |
-+| `agent_name` | `string` | — | 目标伙伴名称（匹配 `config.json` 中 `agents[].chineseName` 或唯一 `baseName`；发起通讯或委托时必填）。 |
-+| `prompt` | `string` | — | 发送给目标伙伴的咨询问题或委托任务说明（发起通讯或委托时必填）。 |
-+| `inject_tools` | `string` | — | 逗号分隔的临时授予工具列表，仅在当次联络或委托会话的 `system` 尾部临时拼接，不污染目标伙伴固定人设。支持传入传统名（如 `VCPForum`）或 **`Inf<PluginName>` 前缀**（如 `InfVCPForum,InfDailyNoteSearcher`）以注入 M1 紧凑函数签名契约。 |
-+| `temporary_contact` | `boolean` | `false` | 设为 `true` 时启用无痕临时联络，不读写目标伙伴的持久会话历史。 |
-+| `session_id` | `string` | — | 可选会话隔离键；显式指定时仅在相同 `session_id` 内共享多轮上下文。 |
-+| `river_context` | `string` | — | 可选附加给目标伙伴的结构化上下文引用块。 |
-+| `timely_contact` | `string` | — | 预定未来投递时刻（格式 `YYYY-MM-DD-HH:mm`）。由 [`modules/agentClock.js`](../modules/agentClock.js) 严格按 Agent 所见的 `REPORT_TIMEZONE`（回退 `DEFAULT_TIMEZONE` → `Asia/Shanghai`）换算为绝对时间戳，避免跨时区服务器产生本机时差偏移。 |
-+| `task_delegation` | `boolean` | `false` | 设为 `true` 时立即登记后台异步委托任务并返回委托 ID（`aa-delegation-...`），子代理在后台多轮工具循环与心跳推进直至完成或超时，结果经 WebSocket `plugin_callback_notification` 与异步结果池回传。 |
-+| `query_delegation` | `string` | — | 传入委托 ID（`aa-delegation-...`）查询运行进度、当前轮次或最终交付报告。 |
-+| `cancel_delegation` | `string` | — | 传入委托 ID 主动中止运行中的后台委托任务。 |
-+
-+### 2.2 Flowlock 心流锁与异步委托推进协议（`flowlockProtocol.js`）
- 
--> [!IMPORTANT]
--> **配置迁移通知**：系统已从旧的 `.env` 模式全面迁移至 `config.json`。初次启动时，系统会自动将 `config.env` 中的配置项合并并迁移。
-+后台异步委托执行期间，[`Plugin/AgentAssistant/flowlockProtocol.js`](../Plugin/AgentAssistant/flowlockProtocol.js) 在剥离受保护工具块（`<<<[TOOL_REQUEST]>>>...<<<[END_TOOL_REQUEST]>>>` 与 `[[VCP调用结果信息汇总...VCP调用结果结束]]`）之外的正文区域解析以下控制原语（同时向后兼容旧版 `[[TaskComplete]]`、`[[TaskFailed]]`、`[[NextHeartbeat::秒数]]`）：
- 
--### 2.1 运行时热重载
--AgentAssistant 支持在服务器运行期间修改配置。
--- **机制**：通过 `AdminPanel` 发起 POST 请求到服务器，保存并调用插件内部的 `reloadConfig()`。
--- **效果**：立即更新内存中的 `AGENTS` 映射表及全局 `maxHistoryRounds` 参数，无须重启服务器。
-+| 原语标记 | 语义与状态迁移 |
-+| :--- | :--- |
-+| `[[Flowlock::Complete]]`（或 `[[TaskComplete]]`） | 宣告委托任务圆满完成，将该轮正文收束为最终完成报告并结束委托循环。 |
-+| `[[Flowlock::Fail]]`（或 `[[TaskFailed]]`） | 宣告因前置条件缺失等不可恢复原因无法完成任务，记录失败报告并终止循环。 |
-+| `[[Flowlock::Stop]]` / `[[Flowlock::Start]]` | 显式停止或开启连续心流续推状态。 |
-+| `[[Flowlock::NextHeartbeat::<秒数>]]` | 当子代理发起视频渲染等长耗时异步作业时，将下一次唤醒心跳推迟指定正整数秒（默认常规间隔为 2 秒），等待期内零轮次与 Token 消耗。 |
-+| `[[Flowlock::NextPrompt]]...[[/Flowlock::NextPrompt]]` | 由子代理自主指定下一轮心跳唤醒时的聚焦续写提示词，实现跨轮自我规划接力。 |
- 
--### 2.2 API 规范
--**基础路径**: `/admin_api/agent-assistant`
-+> **思考链兼容适配**：针对将推理内容放在 `reasoning_content` 的模型，`AgentAssistant` 支持 `ReasoningToContent` 系列配置项，确保工具请求与完成报告在多类推理模型下稳定提取。
- 
--| 方法 | 端点 | 描述 |
-+### 2.3 委托上下文预算与两阶渐进裁剪（`modules/agentDelegationBudget.js`）
-+
-+`AgentAssistant` 发起内部对话请求时携带 `X-VCP-Delegation-Source: agent_assistant` 请求头。主对话管线通过 [`modules/agentDelegationBudget.js`](../modules/agentDelegationBudget.js) 按 `AGENT_DELEGATION_CONTEXT_TOKENS`（未设置时回退 `MAX_CONTEXT_TOKENS`）执行有界窗口保护：
-+
-+1. **第一阶（工具回执分级压缩）**：优先将早期轮次的大体积工具返回块渐进折叠
+-.tg-input, .tg-select, .tg-textarea {
+-  padding: 0.38rem 0.62rem;
+-  border-radius: 0.5rem;
++.tg-input,
++input.tg-input,
++input[type="text"].tg-input,
++input[type="number"].tg-input,
++.tg-select,
++select.tg-select,
++.tg-textarea,
++textarea.tg-textarea {
++  box-sizing: border-box;
++  padding: 0.38rem 0.65rem;
++  border-radius: 0.52rem;
+   border: 1px solid var(--soul-border);
+   background: var(--soul-card-bg);
+   color: var(--primary-text);
+   font-size: 0.81rem;
++  line-height: 1.3;
+   outline: none;
+ }
+-.tg-input:focus, .tg-select:focus, .tg-textarea:focus {
++.tg-input,
++input.tg-input,
++input[type="text"].tg-input,
++input[type="number"].tg-input,
++.tg-select,
++select.tg-select {
++  height: 2.2rem;
++}
++:is(.tg-input, .tg-select, .tg-textarea):focus {
+   border-color: color-mix(in srgb, #f59e0b 65%, var(--soul-border));
+ }
+ .tg-input.grow { flex: 1; min-width: 11rem; }
 ```
 
-**File**: `docs/API_ROUTES.md` (modified, +269/-944)
+**File**: `AdminPanel-Vue/src/views/TimeGrainManager.vue` (modified, +75/-8)
 ```diff
-@@ -1,1018 +1,343 @@
--# VCPToolBox API 路由文档
-+# VCPToolBox HTTP API 路由与认证手册
+@@ -635,12 +635,28 @@ onUnmounted(() => lifetime.abort());
+           <UiButton variant="primary" :disabled="busy" @click="saveGlobalConfig">保存全局配置</UiButton>
+         </div>
+         <div class="cfg-grid">
+-          <label class="cfg-field"><span>启用名单</span><input v-model="globalConfig.TIMEGRAIN_ENABLED_AGENTS" class="tg-input" /></label>
++          <label class="cfg-field cfg-span-2"><span>启用名单</span><input v-model="globalConfig.TIMEGRAIN_ENABLED_AGENTS" class="tg-input" type="text" /></label>
+           <label class="cfg-field"><span>字数预算</span><input v-model="globalConfig.TIMEGRAIN_CONTEXT_BUDGET" class="tg-input" type="number" /></label>
+-          <label class="cfg-field"><span>安静时段</span><div class="pair-row"><input v-model="globalConfig.TIMEGRAIN_QUIET_START" class="tg-input" placeholder="23:00" /><input v-model="globalConfig.TIMEGRAIN_QUIET_END" class="tg-input" placeholder="08:30" /></div></label>
++          <label class="cfg-field">
++            <span>注入模式（护缓存）</span>
++            <select v-model="globalConfig.TIMEGRAIN_INJECT_PLACEMENT" class="tg-select">
++              <option value="">尾部动态托盘（默认护缓存）</option>
++              <option value="tail">尾部动态托盘（护缓存）</option>
++              <option value="inline">系统原位（旧版兼容）</option>
++            </select>
++          </label>
++          <label class="cfg-field">
++            <span>Claude 缓存书签</span>
++            <select v-model="globalConfig.TIMEGRAIN_CACHE_BREAKPOINT" class="tg-select">
++              <option value="">关闭（自动缓存模型免开）</option>
++              <option value="false">关闭</option>
++              <option value="true">开启（附 ephemeral 断点）</option>
++            </select>
++          </label>
++          <label class="cfg-field"><span>安静时段</span><div class="pair-row"><input v-model="globalConfig.TIMEGRAIN_QUIET_START" class="tg-input" type="text" placeholder="23:00" /><span class="pair-sep" aria-hidden="true">~</span><input v-model="globalConfig.TIMEGRAIN_QUIET_END" class="tg-input" type="text" placeholder="08:30" /></div></label>
+           <label class="cfg-field"><span>主动总开关</span><select v-model="globalConfig.TIMEGRAIN_PROACTIVE_ENABLED" class="tg-select"><option value="true">开启</option><option value="false">关闭</option></select></label>
+           <label class="cfg-field"><span>闲时反刍</span><select v-model="globalConfig.TIMEGRAIN_REFLECT_ENABLED" class="tg-select"><option value="true">开启</option><option value="false">关闭</option></select></label>
+-          <label class="cfg-field"><span>反刍模型</span><input v-model="globalConfig.TIMEGRAIN_REFLECT_MODEL" class="tg-input" placeholder="留空自动回退" /></label>
++          <label class="cfg-field"><span>反刍模型</span><input v-model="globalConfig.TIMEGRAIN_REFLECT_MODEL" class="tg-input" type="text" placeholder="留空自动回退" /></label>
+           <label class="cfg-field"><span>闲暇总开关</span><select v-model="globalConfig.TIMEGRAIN_LEISURE_ENABLED" class="tg-select"><option value="true">开启</option><option value="false">关闭</option></select></label>
+           <label class="cfg-field"><span>保底小时</span><input v-model="globalConfig.TIMEGRAIN_LEISURE_FLOOR_HOURS" class="tg-input" type="number" /></label>
+           <label class="cfg-field"><span>每日上限</span><input v-model="globalConfig.TIMEGRAIN_LEISURE_DAILY_GLOBAL_LIMIT" class="tg-input" type="number" /></label>
+@@ -1162,21 +1178,72 @@ onUnmounted(() => lifetime.abort());
  
--> 生成时间：2026-02-13
--> 基于：routes/ 目录与 server.js 主入口
-+> **定位**：本文基于 `server.js`、`adminServer.js`、`modules/localHumanTool.js`、`routes/*.js` 及 `routes/admin/*.js`（33 个域模块）现行源码，全景定义 VCPToolBox 的三端口网络拓扑、中间件执行链、多协议对话与记忆接口、五域凭据隔离机制以及全量管理面板 API。
-+>
-+> **关联手册**：
-+> - 管理面板与 Admin API 全栈扩展指南：[`./ADMINPANEL_DEVELOPMENT.md`](./ADMINPANEL_DEVELOPMENT.md)
-+> - 前端与多端接入体系概览：[`./FRONTEND_COMPONENTS.md`](./FRONTEND_COMPONENTS.md)
-+> - 语义任务智能模型路由器：[`./SEMANTIC_MODEL_ROUTER.md`](./SEMANTIC_MODEL_ROUTER.md)
-+> - 只读 HTTP 记忆检索与外部 Hook：[`./MEMORY_SEARCH_HOOK.md`](./MEMORY_SEARCH_HOOK.md)
-+> - 本地信任边界架构规范：[`./施工图/上下文工具与信任边界/LOCAL_TRUST_BOUNDARY_PHASE1.md`](./施工图/上下文工具与信任边界/LOCAL_TRUST_BOUNDARY_PHASE1.md)
+ .cfg-grid {
+   display: grid;
+-  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+-  gap: 0.55rem;
++  grid-template-columns: repeat(6, minmax(0, 1fr));
++  gap: 0.62rem 0.72rem;
++  align-items: end;
+ }
  
- ---
+ .cfg-field {
+   display: flex;
+   flex-direction: column;
+-  gap: 0.22rem;
++  gap: 0.26rem;
++  min-width: 0;
+   font-size: 0.76rem;
+   color: var(--secondary-text);
+ }
  
- ## 目录
- 
--1. [路由总览](#1-路由总览)
--2. [中间件链](#2-中间件链)
--3. [核心端点](#3-核心端点)
--4. [认证机制](#4-认证机制)
--5. [特殊模型路由](#5-特殊模型路由)
--6. [Admin API 端点](#6-admin-api-端点)
--7. [论坛 API 端点](#7-论坛-api-端点)
--8. [请求处理流程](#8-请求处理流程)
--9. [错误响应格式](#9-错误响应格式)
--
-----
--
--## 1. 路由总览
--
--### 1.1 路由架构
--
--```
--server.js (主入口)
--├── routes/specialModelRouter.js    # 特殊模型白名单透传
--├── routes/adminPanelRoutes.js      # 管理面板 API (/admin_api)
--├── routes/forumApi.js              # VCP 论坛 API (/admin_api/forum)
--└── 内联路由                         # /v1/chat/completions 等
--```
--
--### 1.2 端点分类
--
--| 类别 | 前缀 | 认证方式 | 说明 |
--|------|------|----------|------|
--| 核心 API | `/v1/*` | Bearer Token | AI 对话、模型列表等 |
--| 特殊模型 | `/v1/chat/completions`, `/v1/embeddings` | Bearer Token | 白名单模型透传 |
--| 管理面板 API | `/admin_api/*` | Basic Auth | 系统管理、插件控制 |
--| 管理面板静态 | `/AdminPanel/*` | Basic Auth | Web 管理界面 |
--| 论坛 API | `/admin_api/forum/*` | Basic Auth | Agent 论坛交互 |
--| 插件回调 | `/plugin-callback/*` | 无 | 异步插件结果回调 |
--| 图片服务 | `/pw=*/images/*` | URL 密钥 | 图片托管服务 |
--| 文件服务 | `/pw=*/files/*` | URL 密钥 | 文件托管服务 |
--
-----
--
--## 2. 中间件链
--
--### 2.1 执行顺序
--
--请求经过的中间件链（按顺序）：
--
--```
--1. trust proxy 配置
--   └── app.set('trust proxy', true)  # 解析 X-Forwarded-For
--
--2. CORS
--   └── app.use(cors({ origin: '*' }))
--
--3. 请求体解析器
--   ├── express.json({ limit: '300mb' })
--   ├── express.urlencoded({ limit: '300mb', extended: true })
--   └── express.text({ limit: '300mb', type: 'text/plain' })
--
--4. IP 追踪中间件
--   └── 记录 POST 请求来源 IP
--
--5. IP 黑名单中间件
--   └── 检查 ip_blacklist.json，阻止黑名单 IP
--
--6. 特殊模型路由
--   └── 白名单模型拦截处理
--
--7. Admin 认证中间件 (adminAuth)
--   └── 保护 /admin_api 和 /AdminPanel
--
--8. Admin 静态文件服务
--   └── express.static('/AdminPanel')
--
--9. Bearer Token 认证中间件
--   └── 通用 API 认证
--```
--
--### 2.2 关键中间件配置
--
--#### CORS 配置
--```javascript
--app.use(cors({ origin: '*' })); // 允许所有来源
--```
--
--#### 请求体大小限制
--```javascript
--express.json({ limit: '300mb' });
--express.urlencoded({ limit: '300mb', extended: true });
--express.text({ limit: '300mb', type: 'text/plain' });
--```
--
--#### IP 黑名单
--```javascript
--// 黑名单文件：ip_blacklist.json
--// 达到 5 次 API 错误自动封禁
--if (ipBlacklist.includes(clientIp)) {
--    return res.status(403).json({ 
--        error: 'Forbidden: Your IP address has been blocked due to suspicious activity.' 
--    });
--}
--```
-+1. [三端口网络拓扑与路由总览](#1-三端口网络拓扑与路由总览)
-+2. [主进程中间件链与生命周期门控](#2-主进程中间件链与生命周期门控)
-+3. [核心业务、多协议与人类工具箱端点](#3-核心业务多协议与人类工具箱端点)
-+4. [认证机制与五域信任边界](#4-认证机制与五域信任边界)
-+5. [特殊模型白名单路由 (`specialModelRouter.js`)](#5-特殊模型白名单路由-specialmodelrouterjs)
-+6. [Admin API 模块化路由全表 (`/admin_api/*`)](#6-admin-api-模块化路由全表-admin_api)
-+7. [VCP 论坛 API (`/admin_api/forum/*`)](#7-vcp-论坛-api-admin_apiforum)
-+8. [标准错误响应与 HTTP 状态码](#8-标准错误响应与-http-状态码)
- 
- ---
- 
--## 3. 核心端点
--
--### 3.1 对话补全
--
--#### `POST /v1/chat/completions`
--
--标准 AI 对话接口，兼容 OpenAI API 格式。
--
--**请求头：**
--```
--Authorization: Bearer <serverKey>
--Content-Type: application/json
--```
--
--**请求体：**
--```json
--{
--  "model": "gpt-4",
--  "messages": [
--    {"role": "system", "content": "You are a helpful assistant."},
--    {"role": "user", "content": "Hello!"}
--  ],
--  "stream": true,
--  "temperature": 0.7
--}
--```
--
--**处理流程：**
--1. Bearer Token 认证
--2. 模型重定向检查（ModelRedirect.json）
--3. 消息预处理器链执行
--4. 插件占位符替换
--5. VCP 工具调用循环（最多 MaxVCPLoopStream/NonStream 次）
--6. 流式/非流式响应返回
--
--**响应（非流式）：**
--```json
--{
--  "id": "chatcmpl-xxx",
--  "object": "chat.completion",
--  "created": 1234567890,
--  "model": "gpt-4",
--  "choices": [{
--    "index": 0,
--    "message": {
--      "role": "assistant",
--      "content": "Hello! How can I help you today?"
--    },
--    "finish_reason": "stop"
--  }]
--}
--```
-+## 1. 三端口网络拓扑与路由总览
++.cfg-field.cfg-span-2 {
++  grid-column: span 2;
++}
 +
-+VCPToolBox 在运行时按职责与信任等级划分为三个独立端口监听器：
++.cfg-field > .tg-input,
++.cfg-field > .tg-select {
++  width: 100%;
++  min-width: 0;
++}
 +
-+```mermaid
-+flowchart LR
-+    subgraph PortMain["PORT (默认 6005) · server.js + WebSocketServer.js"]
-+        V1["/v1/chat/* · /v1/models · /v1/schedule_task · /v1/interrupt"]
-+        Bridge["routes/protocolBridge.js\n/v1/responses · /v1/messages · /v1beta/models/*"]
-+        Special["routes/specialModelRouter.js\n白名单生图 & Embeddings 透传"]
-+        MemSearch["routes/memorySearch.js\nPOST /v1/memory/search (MEMORY_READ_GRANTS)"]
-+        AdminFull["/admin_api/* 全量挂载树\n33 个 routes/admin/* + forumApi + memoryThreads + 插件路由"]
-+        Callback["/plugin-callback/:pluginName/:taskId\n+ /pw=*/images/*
+ .pair-row {
+-  display: flex;
+-  gap: 0.32rem;
++  display: grid;
++  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
++  align-items: center;
++  gap: 0.28rem;
++  width: 100%;
++  min-width: 0;
++}
++
++.pair-row .tg-input {
++  width: 100%;
++  min-width: 0;
++  text-align: center;
++  padding-left: 0.35rem;
++  padding-right: 0.35rem;
++}
++
++.pair-sep {
++  color: var(--secondary-text);
++  font-size: 0.76rem;
++  user-select: none;
++}
++
++@media (max-width: 1280px) {
++  .cfg-grid {
++    grid-template-columns: repeat(4, minmax(0, 1fr));
++  }
++}
++
++@media (max-width: 860px) {
++  .cfg-grid {
++    grid-template-columns: repeat(2, minmax(0, 1fr));
++  }
++}
++
++@media (max-width: 540px) {
++  .cfg-grid {
++    grid-template-columns: 1fr;
++  }
++  .cfg-field.cfg-span-2 {
++    grid-column: span 1;
++  }
+ }
+ 
+ @keyframes fadeDrawer {
 ```
 
-**File**: `docs/ARCHITECTURE.md` (modified, +142/-942)
+**File**: `Plugin/TimeGrain/README.md` (modified, +5/-1)
 ```diff
-@@ -1,988 +1,188 @@
--# VCPToolBox 系统架构文档
-+# VCPToolBox 全景系统架构
+@@ -1159,13 +1159,17 @@ Plugin/TimeGrain/config.env
+ |---|---|---|
+ | `TIMEGRAIN_ENABLED_AGENTS` | 留空 | 成员启用名单；留空或 `*` 按槽位启用，逗号分隔指定名单，`none` 全部停用 |
+ | `TIMEGRAIN_CONTEXT_BUDGET` | 1100 | 动态状态字符预算 |
++| `TIMEGRAIN_INJECT_PLACEMENT` | tail | 动态注入模式：`tail`（默认护缓存，System Prompt 仅留恒定静态锚点，动态状态以 `[系统提示:]` 置入当轮用户消息之前，保护 Prefix Cache）；`inline`（旧版兼容，原位写入 `messages[0]`） |
++| `TIMEGRAIN_CACHE_BREAKPOINT` | false | `tail` 模式下若上游尚未打标 `cache_control`，是否在尾部动态块前最近历史消息附加 `ephemeral` 缓存断点（适用于 Claude / OpenRouter 等需显式断点的接口；DeepSeek / OpenAI / Gemini 自动前缀缓存无需开启） |
+ | `TIMEGRAIN_DRIFT_CHECK_TURNS` | 20 | 人格自省提示间隔 |
+ | `TIMEGRAIN_REFLECT_NUDGE_TURNS` | 8 | 未更新状态时的轻量提醒间隔 |
+-| `TIMEGRAIN_MENTION_COOLDOWN_HOURS` | 4 | 同一未完事项的提及冷却小时数 |
++| `TIMEGRAIN_MENTION_COOLDOWN_HOURS` | 4 | 同一未完事项的提及冷却小时数（活跃同会话窗口 15 分钟内保持稳态不闪烁） |
+ | `TIMEGRAIN_RECALL_DIAGNOSTICS_DETAIL` | false | 注入透视详细召回诊断明细开关 |
+ | `TIMEGRAIN_ALLOW_GROUP_PRIVATE_CONTEXT` | false | 群聊场景下是否允许注入私人状态（默认关闭，防止私聊偏好与约定外溢至群聊） |
+ | `TIMEGRAIN_DEBUG` | false | 调试输出 |
  
--**版本:** VCP 6.4  
--**生成日期:** 2026-02-13  
--**适用提交:** d09c49f
-+本文档基于现役源码梳理 VCPToolBox 的双进程三端口运行拓扑、启动与优雅停机状态机、多协议对话编排管线、Inf 同源四态工具契约、RiverMemo V5/V6.1 双曲记忆场及跨节点分布式执行架构。
++> **前缀缓存（Prefix Cache）满血搭配提示**：TimeGrain 默认 `tail` 模式已保证自身对 `messages[0]` 零动态污染；若希望整个请求吃满前缀缓存，建议同时启用 VCP 自带的 `MemoryThinkingTray`（将日记/元思考等动态记忆也迁至对话尾部）、为动态工具箱加上 `[[VCPStaticFold::Lite]]`，并避免在 System Prompt 中放入 `{{Time}}` 等高频变化变量。使用 Claude 系列接口时可按需将 `TIMEGRAIN_CACHE_BREAKPOINT` 设为 `true`。
++
+ </details>
  
- ---
- 
--## 目录
--
--1. [系统总览](#1-系统总览)
--2. [11步启动序列](#2-11步启动序列)
--3. [核心三角架构](#3-核心三角架构)
--4. [模块依赖图](#4-模块依赖图)
--5. [核心组件详解](#5-核心组件详解)
--6. [聊天请求完整流程](#6-聊天请求完整流程)
--7. [分布式工具执行流程](#7-分布式工具执行流程)
--8. [错误处理机制](#8-错误处理机制)
--9. [关键设计决策](#9-关键设计决策)
--
-----
--
--## 1. 系统总览
--
--VCPToolBox 是一个 Node.js 核心的 AI 中间层系统，采用**扁平化根目录运行结构**（无 `src/` 分层），通过插件驱动实现 AI 能力增强。
--
--### 1.1 架构全景图
--
--```
--┌─────────────────────────────────────────────────────────────────────────────┐
--│                              客户端请求层                                     │
--│         (VCPChat / SillyTavern / 自定义前端 / HTTP API / WebSocket)          │
--└─────────────────────────────────────────────────────────────────────────────┘
--                                      │
--                                      ▼
--┌─────────────────────────────────────────────────────────────────────────────┐
--│                          server.js - HTTP/SSE 入口                           │
--│  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────┐ │
--│  │ Express App │  │ 中间件链    │  │ 路由层      │  │ ChatCompletionHandler│ │
--│  │ :5890       │  │ (鉴权/CORS) │  │ (/v1/*)     │  │ (对话主流程)         │ │
--│  └─────────────┘  └─────────────┘  └─────────────┘  └─────────────────────┘ │
--└─────────────────────────────────────────────────────────────────────────────┘
--          │                           │                           │
--          ▼                           ▼                           ▼
--┌─────────────────┐       ┌─────────────────────┐       ┌─────────────────────┐
--│ Plugin.js       │◄─────►│ WebSocketServer.js  │◄─────►│ KnowledgeBaseManager│
--│ (插件生命周期)   │       │ (分布式通信骨架)     │       │ (向量库/RAG)         │
--└─────────────────┘       └─────────────────────┘       └─────────────────────┘
--          │                           │
--          ▼                           ▼
--┌─────────────────┐       ┌─────────────────────┐
--│ Plugin/ 目录    │       │ 分布式节点集群        │
--│ 70+ 本地插件    │       │ (VCPDistributedServer)│
--└─────────────────┘       └─────────────────────┘
--```
--
--### 1.2 技术栈
--
--| 层级 | 技术 | 文件位置 |
--|------|------|----------|
--| 运行时 | Node.js (CommonJS) | `server.js:1` |
--| Web 框架 | Express.js | `server.js:231` |
--| 向量索引 | Rust N-API (USearch/Vexus) | `rust-vexus-lite/` |
--| 数据库 | SQLite (better-sqlite3) | `KnowledgeBaseManager.js:83` |
--| WebSocket | ws | `WebSocketServer.js:46` |
--| 文件监听 | chokidar | `KnowledgeBaseManager.js:901` |
--| 进程管理 | pm2-runtime | `Dockerfile` |
--
--### 1.3 主要子系统
--
--1. **HTTP/SSE 服务层**: 请求鉴权、模型转发、流式错误代理、中断控制  
--   📁 `server.js:465-493`, `server.js:636-745`, `modules/chatCompletionHandler.js:483-511`
--2. **插件运行时**: manifest 发现/加载、六类插件执行、服务路由注册、热重载清理  
--   📁 `Plugin.js:388-564`, `Plugin.js:632-720`, `Plugin.js:805-1030`
--3. **WebSocket 通信骨架**: 客户端分型认证、消息分发、分布式工具调用闭环  
--   📁 `WebSocketServer.js:52-57`, `WebSocketServer.js:400-465`, `WebSocketServer.js:467-509`
--4. **知识库与 RAG 子系统**: SQLite + 全局 Tag 索引 + EPA + 残差金字塔 + 去重器  
--   📁 `KnowledgeBaseManager.js:76-135`, `KnowledgeBaseManager.js:446-621`
--5. **管理面板与运维入口**: `/AdminPanel` 静态页面、`/admin_api` 受控接口  
--   📁 `server.js:316-460`, `WebSocketServer.js:521-534`
--
-----
--
--## 2. 11步启动序列
--
--以下是 `node server.js` 执行时的完整启动序列，每步标注**阻塞点**和**文件位置**：
--
--### Step 1: 环境配置加载 ⚠️ 阻塞
--📁 `server.js:4`
--```javascript
--dotenv.config({ path: 'config.env' });
--```
--- **阻塞原因**: 同步读取配置文件，失败则进程退出
--- **依赖**: `config.env` 必须存在
--
--### Step 2: 日志系统初始化 ⚠️ 阻塞
--📁 `server.js:20-22`
--```javascript
--const logger = require('./modules/logger.js');
--logger.initializeServerLogger();
--logger.overrideConsole();
--```
--- **阻塞原因**: 同步初始化日志目录和文件句柄
--- **输出**: `DebugLog/archive/YYYY-MM-DD/Debug/`
--
--### Step 3: Agent 目录路径解析 (同步)
--📁 `server.js:27-66`
--```javascript
--function resolveAgentDir() {
--    const configPath = process.env.AGENT_DIR_PATH;
--    // ... 路径规范化逻辑
--}
--AGENT_DIR = resolveAgentDir();
--```
--- **非阻塞**: 纯同步计算
--
--### Step 4: Express 应用创建
--📁 `server.js:231`
--```javascript
--const app = express();
--app.set('trust proxy', true);
--app.use(cors({ origin: '*' }));
--```
--
--### Step 5: 中间件链挂载
--📁 `server.js:236-456`
--```javascript
--app.use(express.json({ limit: '300mb' }));
--app.use(express.urlencoded({ limit: '300mb', extended: true }));
--// IP 追踪中间件 (241-258)
--// IP 黑名单中间件 (292-303)
--// Bearer Token 认证 (466-493)
--```
--
--### Step 6: 路由层注册
--📁 `server.js:306-813`
--```javascript
--app.use(specialModelRouter);           // 特殊模型透传
--app.get('/v1/models', ...);            // 模型列表
--app.post('/v1/chat/completions', ...); // 主聊天端点
--app.post('/v1/interrupt', ...);        // 中断控制
--app.use(protocolBridge);               // OpenAI Responses / Anthropic / Gemini 协议桥接
--app.post('/plugin-callback/...', ...); // 异步插件回调
--// 注：/v1/human/* 不挂载于主 HTTP 应用 app（server.js:1327），而是由 startHumanListener()
--// 调用 crea
+ <details>
 ```
 
-**File**: `docs/CONFIGURATION.md` (modified, +42/-78)
+**File**: `Plugin/TimeGrain/config.env.example` (modified, +5/-1)
 ```diff
-@@ -27,10 +27,14 @@
+@@ -1,7 +1,11 @@
+-# TimeGrain 1.1.2 · 岁月有痕 配置示例（复制为 config.env 或直接在管理端修改）
++# TimeGrain 1.1.3 · 岁月有痕 配置示例（复制为 config.env 或直接在管理端修改）
+ # 向下兼容旧版 AGENTSOUL_* 变量；三态语义：留空或 * = 按槽位全部启用，逗号名单 = 指定成员启用，none = 显式全部停用
+ TIMEGRAIN_ENABLED_AGENTS=
+ TIMEGRAIN_CONTEXT_BUDGET=1100
++# 注入模式：tail（默认，护缓存：动态状态注入当轮用户消息前，System Prompt 恒定不变）| inline（旧版原位写入）
++TIMEGRAIN_INJECT_PLACEMENT=tail
++# 可选显式缓存断点（仅 Claude / OpenRouter 等需手动 cache_control 的接口按需开启，DeepSeek/OpenAI/Gemini 自动缓存无需开启）
++TIMEGRAIN_CACHE_BREAKPOINT=false
+ TIMEGRAIN_DRIFT_CHECK_TURNS=20
+ TIMEGRAIN_MENTION_COOLDOWN_HOURS=4
+ TIMEGRAIN_RECALL_DIAGNOSTICS_DETAIL=false
+```
+
+**File**: `Plugin/TimeGrain/core/context.js` (modified, +15/-5)
+```diff
+@@ -11,6 +11,11 @@ const {
+ const TECHNICAL_PATTERN = /代码|源码|数据库|报错|调试|编译|测试|接口|函数|部署|重构|架构|SQLite|JavaScript|TypeScript|Node\.js|Python|\bbug\b|\bPR\b|\bgit\b/i;
+ const CASUAL_HINT_PATTERN = /晚安|早安|吃饭|累了|烦死|开心|无聊|聊聊|想你|陪我| weekend|周末|电影|书|歌|散步|下雨|天气/i;
  
- | 文件名 | 位置 | 用途 | 是否必需 |
- |--------|------|------|----------|
--| `config.env` | 根目录 | 主配置文件，包含所有核心参数 | **必需** |
--| `rag_params.json` | 根目录 | RAG/知识库算法参数 | 可选（有默认值） |
-+| `VCPSafe/vcp-local-trust-vault--7f3c9a2e61d84b0f.json` | `VCPSafe/`（可由 `VCP_LOCAL_TRUST_DIR` 指定） | **本地信任金库**：托管 6 项核心凭据（`API_URL`、`API_Key`、`Key`、`VCP_Key`、`AdminUsername`、`AdminPassword`）及 `humanTool` 独立信任令牌 | **启动自动迁移生成** |
-+| `config.env` | 根目录 | 主运行配置文件（除金库托管的 6 项核心凭据外的全部常规参数） | **必需** |
-+| `rag_params.json` | 根目录 | RiverMemo V5 / 双曲几何 / TagMemo V9 / 去重与折叠算法参数树 | 可选（有默认值） |
- | `ModelRedirect.json` | 根目录 | 模型名称重定向映射 | 可选 |
--| `agent_map.json` | 根目录 | Agent 别名与文件映射 | 可选（无则不加载 Agent） |
-+| `SemanticModelRouter.json` | 根目录 | `VCPModelAuto` 语义模型路由预设与规则库 | 可选 |
-+| `multimodal-config.json` | 根目录 | 多模态识别模型热加载覆盖配置（优先于 `config.env`） | 可选 |
-+| `toolApprovalConfig.json` | 根目录 | 工具调用人工审核规则与免审白名单 | 可选 |
-+| `agent_map.json` | 根目录 | Agent 别名与 `Agent/*.txt` 人格文件映射 | 可选 |
- 
- ### 辅助配置文件
- 
-@@ -83,9 +87,13 @@ VCPToolBox 配置系统遵循以下优先级（从高到低）：
- 
- ## 3. 核心配置详解
- 
--### 3.1 主配置文件 config.env
-+### 3.1 核心信任金库（`VCPSafe`）与主配置文件 `config.env`
- 
--主配置文件是 VCPToolBox 运行的核心，包含约 460 行配置项，按功能模块分组。
-+> **本地信任边界契约（[`modules/localTrustVault.js`](../modules/localTrustVault.js) · [`modules/trustRuntime.js`](../modules/trustRuntime.js)）**：
-+> `server.js` 启动首步执行 `trust.bootstrapTrust(__dirname)`，自动从 `config.env` 提取并原子迁移 **`API_URL`、`API_Key`、`Key`、`AdminUsername`、`AdminPassword`、`VCP_Key`** 六项核心敏感凭据至 `VCPSafe/vcp-local-trust-vault--7f3c9a2e61d84b0f.json`（管理员密码以 `scrypt` 派生校验子持久化，原 `config.env` 中对应明文行自动清理并写入 `# Core trust settings are managed in the local vault.` 标记）。
-+> 同时，金库内的 `humanTool: { token, http, https }` 控制独立人类工具监听端口（`HUMAN_TOOL_PORT`，默认 `PORT + 2`）的访问鉴权，且金库路径与凭据受 [`modules/protectedToolArgs.js`](../modules/protectedToolArgs.js) 与 [`modules/toolResultPrivacyGuard.js`](../modules/toolResultPrivacyGuard.js) 硬件级防读取/防回显保护。
++const STATIC_TOOL_HINT =
++  '【记录速查】有变化时静默调 TimeGrain（勿提“系统/记录”）：' +
++  'affect(mood,reason)|remember(category,key,value,mode,temporaryHours)|thread(open|resolve|no_follow_up,title,id)|pill(text)|experience(trigger,guidance)|interest(topic)|milestone(title,date)|leisure(record|continue,topic,summary)|share(title,message)';
++const PAUSED_NOTICE_TEXT = '（当前已暂停动态状态注入；正常交流即可。）';
 +
-+主配置文件 `config.env`（模板见 [`config.env.example`](../config.env.example)）承载其余全部运行参数（首次部署仍可在 `config.env` 中填写上述 6 项凭据，首次启动后自动迁入金库）。
+ function detectScene(lastUserText = '') {
+   const text = String(lastUserText || '').trim();
+   if (!text) return 'casual';
+@@ -100,9 +105,11 @@ function renderSoulContext({
+   }
  
- #### 3.1.1 AI 模型 API 配置
+   if (paused) {
+-    fixedBlocks.push('（当前已暂停动态状态注入；正常交流即可。）');
++    fixedBlocks.push(PAUSED_NOTICE_TEXT);
+     return {
+       text: sanitizeSlotLiterals(fixedBlocks.join('\n\n')),
++      staticAnchorText: PAUSED_NOTICE_TEXT,
++      dynamicText: '',
+       scene,
+       consumedPillIds: [],
+       mentionedThreadIds: [],
+@@ -484,16 +491,17 @@ function renderSoulContext({
+     skippedFactEntries
+   );
  
-@@ -210,28 +218,24 @@ API_URL=https://api.openai.com
- | `KNOWLEDGEBASE_TAG_INDEX_SAVE_DELAY` | number | 300000 | Tag 索引保存延迟（毫秒） |
- | `RAGMemoRefresh` | boolean | true | 启用流内记忆刷新器 |
++  const dynamicBlocksJoined = [...fixedBlocks, ...kept].join('\n\n');
++  const dynamicText = dynamicBlocksJoined ? sanitizeSlotLiterals(dynamicBlocksJoined) : '';
+   const allBlocks = [...fixedBlocks, ...kept];
+   if (includeToolHint) {
+-    allBlocks.push(
+-      '【记录速查】有变化时静默调 TimeGrain（勿提“系统/记录”）：' +
+-      'affect(mood,reason)|remember(category,key,value,mode,temporaryHours)|thread(open|resolve|no_follow_up,title,id)|pill(text)|experience(trigger,guidance)|interest(topic)|milestone(title,date)|leisure(record|continue,topic,summary)|share(title,message)'
+-    );
++    allBlocks.push(STATIC_TOOL_HINT);
+   }
  
--冷知识库使用 TriviumDB 0.8.5，并为每个一级目录维护独立子库：
-+冷#### 3.1.9 Vexus 原生冷知识库与记忆检索授权配置
+   return {
+     text: sanitizeSlotLiterals(allBlocks.join('\n\n')),
++    staticAnchorText: includeToolHint ? STATIC_TOOL_HINT : '',
++    dynamicText,
+     scene,
+     consumedPillIds: selectedPills.map((p) => p.id),
+     mentionedThreadIds,
+@@ -510,6 +518,8 @@ function renderSoulContext({
+ }
+ 
+ module.exports = {
++  STATIC_TOOL_HINT,
++  PAUSED_NOTICE_TEXT,
+   detectScene,
+   renderSoulContext
+ };
+```
+
+**File**: `Plugin/TimeGrain/core/identity.js` (modified, +88/-11)
+```diff
+@@ -1,8 +1,16 @@
+ 'use strict';
+ 
++const crypto = require('node:crypto');
+ const { findSlots } = require('./inject');
+ const { inspectQueryCleanup, TRUSTED_SEGMENT_MARK } = require('./cognition-view');
+ 
++const TRUSTED_TRAY_SYMBOL = Symbol.for('vcp.memoryThinkingTray.trusted');
++const TIMEGRAIN_SYNTHETIC_SYMBOL = Symbol.for('vcp.timegrain.synthetic');
 +
-+冷知识库已全面切换为 **Vexus 原生冷知识库**（[`modules/nativeColdKnowledge.js`](../modules/nativeColdKnowledge.js) + [`rust-vexus-lite/src/cold_knowledge.rs`](../rust-vexus-lite/src/cold_knowledge.rs)），为 `knowledge/` 下每个一级子目录维护独立 SQLite（`cold-chunk-metric-v1`）与 2-bit 双曲度量快照（详见 [`./TDB_COLD_KNOWLEDGE_BASE.md`](./TDB_COLD_KNOWLEDGE_BASE.md)）：
++const PREPROCESSOR_CARRIER_PREFIX_RE = /^\s*\[系统提示:\](?:\r?\n|\[OneRing通知:|【岁月有痕|$)/;
++const TRAY_MESSAGE_HEADER_RE = /^\s*\[系统提示:\]\r?\n/;
++const CLOSED_RAG_BLOCK_RE = /<!--\s*VCP_RAG_BLOCK_START\b[\s\S]*?<!--\s*VCP_RAG_BLOCK_END\s*-->/;
++
+ const TRIGGER_PREFIXES = Object.freeze([
+   '[HeartbeatTrigger]',
+   '[SparkTrigger]',
+@@ -81,25 +89,70 @@ function collectSystemText(messages) {
+   return collectSystemSegments(messages).map((s) => s.text).join('\n');
+ }
  
- | 参数 | 类型 | 默认值 | 说明 |
- |------|------|--------|------|
--| `TDB_KNOWLEDGE_ENABLED` | boolean | true | 启用 `knowledge/` 冷知识库 |
--| `TDB_KNOWLEDGE_DIMENSION` | number | 3072 | 冷知识库向量维度，必须与模型一致 |
--| `TDB_KNOWLEDGE_EXPECTED_NODES` | number | - | 每个子库预计总节点数，用于启动容量预留，不是硬上限 |
--| `TDB_KNOWLEDGE_MEMORY_LIMIT_MB` | number | 0 | 每个子库的 TriviumDB 内核内存预算，0 表示不限制 |
--| `TDB_KNOWLEDGE_AUTO_BUILD_QUIVER` | boolean | true | 允许查询准备阶段自动构建 QuIVer；flush 不构建 ANN |
--| `TDB_KNOWLEDGE_EMBEDDING_BATCH_SIZE` | number | 16 | 每次生成并原子插入的 chunk 批大小 |
--| `TDB_KNOWLEDGE_FLUSH_EVERY_FILES` | number | 10 | 成功处理多少文件后执行一次 flush |
--| `TDB_KNOWLEDGE_BUILD_TEXT_INDEX_EVERY_FILES` | number | 25 | 成功处理多少文件后重建全文索引 |
--
--`TDBKnowledge` 保留现有 `searchWithVector()` 混合召回语义，并额外提供三种独立结构查询：
--
--- `reachable(library, sourceId, options)`：按方向、标签与深度返回确定性最短路径。
--- `searchGraphFirst(library, queryVector, anchorIds, options)`：仅在指定 anchor 集合内执行精确向量 Top-K。
--- `searchFileWithVector(library, sourcePath, queryVector, options)`：从 SQLite 元数据取得文件的全部 chunk 作为 anchor，再执行 GraphFirst。
--
--这些入口不会改变 RAGDiary 占位符当前使用的 `searchHybrid()` 结果顺序。Reachability 的 `maxVisitedNodes` 和 GraphFirst 的 `maxAnchorNodes` 超限时会明确报错，不会静默截断。
--
--**重要：** `VECTORDB_DIMENSION` 必须与 `WhitelistEmbeddingModel` 严格匹配：
-+| `TDB_KNOWLEDGE_ENABLED` | boolean | `true` | 是否启用 `knowledge/` 冷知识库摄取与占位符检索 |
-+| `TDB_KNOWLEDGE_DIMENSION` | number | `3072` | 冷知识库向量维度（须与 `WhitelistEmbeddingModel` 维度一致） |
-+| `TDB_KNOWLEDGE_EMBEDDING_BATCH_SIZE` | number | `16` | 单批嵌入并写入冷知识库的分块大小 |
-+| `MEMORY_READ_GRANTS` | JSON string | — | 只读 HTTP 记忆检索接口 `POST /v1/memory/search` 的令牌 SHA-256 摘要到允许访问日记库数组的授权映射（详见 [`./MEMORY_SEARCH_HOOK.md`](./MEMORY_SEARCH_HOOK.md)） |
-+| `MEMORY_SEARCH_STRATEGY` | string | `river` | `/v1/memory/search` 服务端排序策略：`river` / `jev` / `rerank` |
-+| `HUMAN_TOOL_PORT` | number | `PORT + 2` | 本地人类工具与工作流引擎独立监听端口（[`modules/localHumanTool.js`](../modules/localHumanTool.js)） |
-+| `LoopCompaction` | string | `off` | 工具循环断点上下文压缩全局默认模式（`off` / `observe` / `request` / `on`，配套 `LoopCompactionHardLine` 等详见 [`./LOOP_CONTEXT_COMPACTION.md`](./LOOP_CONTEXT_COMPACTION.md)） |
-+| `VCP_FC_DEBUG` | boolean | `false` | 后端原生 Function Calling 协议无 MCP 调试日志开关（详见 [`./NATIVE_FUNCTION_CALLING.md`](./NATIVE_FUNCTION_CALLING.md)） |
-+| `AGENT_DELEGATION_CONTEXT_TOKENS` | number | 回退 `MAX_CONTEXT_TOKENS` | `AgentAssistant` 异步委托专用上下文窗口预算上限 |
-+| `REPORT_TIMEZO
+-function getLastUserText(messages) {
++function normalizeSentHash(hash) {
++  if (typeof hash !== 'string') return '';
++  const trimmed = hash.trim().toLowerCase();
++  const normalized = trimmed.startsWith('sha256:') ? trimmed.slice(7) : trimmed;
++  return /^[a-f0-9]{64}$/.test(normalized) ? normalized : '';
++}
++
++function buildClientSentHashSet(requestConfig = {}) {
++  const set = new Set();
++  const bindings = requestConfig?.vcpchatExtensions?.messageTimestampBindings;
++  if (!Array.isArray(bindings)) return set;
++  for (const b of bindings) {
++    const h = normalizeSentHash(b?.sentMessageHash);
++    if (h) set.add(h);
++  }
++  return set;
++}
++
++function sha256Text(text) {
++  return crypto.createHash('sha256').update(String(text || ''), 'utf8').digest('hex');
++}
++
++function matchesClientSentHash(rawText, clientHashSet) {
++  if (!clientHashSet || clientHashSet.size === 0) return false;
++  const text = typeof rawText === 'string' ? rawText : '';
++  if (clientHashSet.has(sha256Text(text))) return true;
++  const trimmedEnd = text.trimEnd();
++  if (trimmedEnd !== text && clientHashSet.has(sha256Text(trimmedEnd))) return true;
++  return false;
++}
++
++function isPreprocessorCarrierUserMessage(msg, clientHashSet = null) {
++  if (!msg || typeof msg !== 'object') return false;
++  if (msg[TRUSTED_TRAY_SYMBOL] === true || msg[TIMEGRAIN_SYNTHETIC_SYMBOL] === true) return true;
++  if (msg.role !== 'user') return false;
++  const txt = getTextContent(msg.content);
++  if (!PREPROCESSOR_CARRIER_PREFIX_RE.test(txt)) return false;
++  if (clientHashSet && clientHashSet.size > 0 && matchesClientSentHash(txt, clientHashSet)) return false;
++  return true;
++}
++
++function getLastUserText(messages, options = {}) {
+   if (!Array.isArray(messages)) return '';
++  const clientHashSet = options?.clientHashSet || null;
+   for (let i = messages.length - 1; i >= 0; i--) {
+-    if (messages[i]?.role === 'user') {
+-      return getTextContent(messages[i].content);
+-    }
++    const msg = messages[i];
++    if (msg?.role !== 'user') continue;
++    if (isPreprocessorCarrierUserMessage(msg, clientHashSet)) continue;
++    return getTextContent(msg.content);
+   }
+   return '';
+ }
+ 
+-function inspectTurnTail(messages) {
++function inspectTurnTail(messages, options = {}) {
+   if (!Array.isArray(messages) || messages.length === 0) {
+-    return { lastUserText: '', isToolContinuation: false };
++    return { lastUserText: '', isToolContinuation: false, realUserIndex: -1 };
+   }
++  const clientHashSet = options?.clientHashSet || null;
+   let sawPostUserStep = false;
+   let sawAnyNonSystem = false;
+   for (let i = messages.length - 1; i >= 0; i--) {
+     const msg = messages[i];
+     if (!msg?.role || msg.role === 'system') continue;
++    if (isPreprocessorCarrierUserMessage(msg, clientHashSet)) continue;
+     sawAnyNonSystem = true;
+     if (msg.role !== 'user') {
+       sawPostUserStep = true;
+@@ -110,11 +163,12 @@ function inspectTurnTail(messages) {
+       sawPostUserStep = true;
+       continue;
+     }
+-    return { lastUserText: txt, isToolContinuation: sawPostUserStep };
++    return { lastUserText: txt, isToolContinuation: sawPostUserStep, realUserIndex: i };
+   }
+   return {
+-    lastUserText: getLastUserText(messages),
+-    isToolContinuation: sawAnyNonSystem
++    lastUserText: '',
++    isToolContinuation: sawAnyNonSystem,
++    realUserIndex: -1
+   };
+ }
+ 
+@@ -235,7 +289,8 @@ function resolveRequestIdentity(messages, requestConfig = {}) {
+     conversationIdSource = 'unknown';
+   }
+ 
+-  const { lastUserText, isToolContinuation } = inspectTurnTail(messages);
++  const clientHashSet = buildClientSentHashSet(requestConfig);
++  const { lastUserText, isToolContinuation, realUserIndex } = inspectTurnTail(messages, { clientHashSet });
+   const trimmedUser = lastUserText.trim();
+   const unwrappedUser = stripHostWrapperPrefixes(trimmedUser);
+   const queryCleanup = inspectQueryCleanup(unwrappedUser || trimmedUser);
+@@ -259,8 +314,23 @@ function resolveRequestIdentity(messages, requestConfig = {}) {
+     requestConfig?.isCron === true ||
+     requestConfig?.internalTask === true;
+ 
++  const explicitTrustedFn = typeof requestConfig?.isTrustedDiaryMessa
 ```
 
 ---
 
-### Incident Patch 2: `a6185b0d` (2026-12-29)
-**Commit Message**: fix
+### Incident Patch 2: `163b44a1` (2026-12-30)
+**Commit Message**: fix(TimeGrain): upgrade to v1.1.2 (fix #840, partial #839 & concurrency/reflector hardening)
 
-**File**: `docs/RIVERMEMO_TOPOLOGY_V3.md` (modified, +45/-17)
+**File**: `Plugin/TimeGrain/README.md` (modified, +1/-0)
 ```diff
-@@ -1,11 +1,13 @@
- ---
--title: RiverMemo · 双曲检索、Topology V3 与 V6.1 路线态 Ω
--summary: 在已有双曲召回和 Sense 观测上，以拓扑支持的虫洞运输查询；全网 Ω 仍授权路径与图分。
--updatedAt: 2026-12-21
-+title: RiverMemo · V6.1 路线态 Ω 与 RiverFix 有符号属门
-+summary: 双曲召回与 Topology V3 读出：路线态 Ω 运输查询，RiverFix 正边补证、负权重撤销自然授权，全网 Ω 门控路径与图分。
-+updatedAt: 2026-12-29
- category: guide
- ---
+@@ -1163,6 +1163,7 @@ Plugin/TimeGrain/config.env
+ | `TIMEGRAIN_REFLECT_NUDGE_TURNS` | 8 | 未更新状态时的轻量提醒间隔 |
+ | `TIMEGRAIN_MENTION_COOLDOWN_HOURS` | 4 | 同一未完事项的提及冷却小时数 |
+ | `TIMEGRAIN_RECALL_DIAGNOSTICS_DETAIL` | false | 注入透视详细召回诊断明细开关 |
++| `TIMEGRAIN_ALLOW_GROUP_PRIVATE_CONTEXT` | false | 群聊场景下是否允许注入私人状态（默认关闭，防止私聊偏好与约定外溢至群聊） |
+ | `TIMEGRAIN_DEBUG` | false | 调试输出 |
  
--# RiverMemo：双曲检索与 V6.1 拓扑运输读出
-+# RiverMemo：双曲检索、V6.1 拓扑运输与 RiverFix 正负权重
-+
-+> 2026-12-29 · §9.4 展开负权重的触发、保护与结算；§13.3 给出同池复核方法。
- 
- > 生产检索链路：**RiverMemo V5**
- >
-@@ -422,7 +424,7 @@ C_N,&\text{原子主导模式}\\
- 
- ## 9. 场共振与查询基础分
- 
--原始查询余弦裁剪值为 \(q_c\)。查询种差方向来自已接受层内满足低贡献真子集遮蔽条件、非显式核心且与查询余弦至少 0.65 的父方向。按 Tag ID 去重，FP64 两遍正交化；相对方向范数不大于 \(10^{-5}\) 则不入基。从单位查询剥离这些基方向，剩余范数小于 \(10^{-4}\) 时不启用；否则单位化得到 \(q_\perp\)，置信度 \(d=\operatorname{clip}_{[0,1]}(\|\tilde q_\perp\|/0.1)\)。
-+原始查询余弦裁剪值记为 \(q_c\)，供 §10 路径可靠性使用。§12 的共同运输方向与正文余弦裁剪值记为 \(q_c^*\)，无运输时等于 \(q_c\)。查询种差方向来自已接受层内满足低贡献真子集遮蔽条件、非显式核心且与查询余弦至少 0.65 的父方向。按 Tag ID 去重，FP64 两遍正交化；相对方向范数不大于 \(10^{-5}\) 则不入基。从单位查询剥离这些基方向，剩余范数小于 \(10^{-4}\) 时不启用；否则单位化得到 \(q_\perp\)，置信度 \(d=\operatorname{clip}_{[0,1]}(\|\tilde q_\perp\|/0.1)\)。
- 
- **属门：先判断候选是否仍在被剥离的父概念范围内。** 对每个已剥离父标签 \(p\)，取它与当前 Chunk 正文的余弦，以及它与候选文件各标签的余弦，两者取最大值 \(a_p\)。精确命中父标签 ID 时按 1 计；没有标签时只看正文。多个父概念必须同时成立，基础门值取最弱父轴：
- 
-@@ -444,20 +446,14 @@ a'_p=\max\left(\{a_p\}\cup\{\min(1,a_p+w_{st}[C_{pt}-a_p]_+):s\in T(c),\ s\to t\
- 2. 该焦点须实际作为零跳核心或字面种子获得正能量。目标须出现在第一跳，焦点到目标是本次观测到的普通正流边，非虫洞、非即时回流，通过活跃流量门槛且在 CSR 中有正向正权边。
- 3. 若候选文件的标签精确包含该目标 ID，取 \(g=1\)。例如“华为汽车”激活“尊界V800”时，具体车型标签可以证明归属，不要求重复标注“华为”。这是文件级证据，不是本体从属断言；同一文件的各 Chunk 仍分别计算正文种差分。
- 
--**RiverFix 有符号局部授权（权重 [-1,2]）。** 例如 `Link: nova手机 → 华为汽车 [-0.25]`：候选携带源 Tag，整句 `exact_focus_id` 匹配目标真实 Tag，且有可用属门时，撤销自然授权的 25%，不是扣最终分。无需焦点首跳；不对父轴、长句子串或近邻泛化。候选也携带目标 ID 时保护，不撤销。多条反证仅取绝对值最大者，同强度按较小源 ID，禁止叠加。源休眠沿用旧规则；活动负边目标无可用真实 Tag 向量时编译报 `RF_NEGATIVE_REQUIRES_TAG`，不可用语义槽替代。
--
--设 G 为不含正边的自然属门，L 为旧正边结算后的属门，两者均已取最弱父并应用自然焦点首跳覆盖。有效负强度 N∈[0,1]，最终 `g = L - G*N`；保留 L−G 的正向新增量。只影响下式的种差项，不修改全局 Ω、余弦或图预算。Probe 保留前五列，追加 `fixCounter`（sourceId、targetId、weight、首跳前 naturalGate、protected）及 `genusGateBeforeCounter`（L），无匹配时两者为空。
--
--部署先升级原生模块，再发布负边。首次 stage 在同一写事务内升级旧 fix_edges 的权重约束，保留历史边。旧版不能读取含负边的候选；回退前先恢复非负规则并发布兼容快照。
--
--校准查询分为：
-+负边在上述步骤之后结算。下式的 \(g(c)\) 是 §9.4 修订后的属门。校准查询分为：
- 
- \[
- m=\operatorname{clip}_{[0,1]}(\text{differentiaMixingCap})\,d,\qquad
--\hat q_c=(1-m)q_c+m\,g(c)\,\operatorname{clip}_{[0,1]}\!\bigl(\cos(q_\perp,v_c)\bigr).
-+\hat q_c=(1-m)q_c^*+m\,g(c)\,\operatorname{clip}_{[0,1]}\!\bigl(\cos(q_\perp,v_c)\bigr).
- \]
- 
--门值只乘种差项，不改变混合系数：证据齐全但门值为零时，查询分为 \((1-m)q_c\)，并非完整原分。无有效种差或请求向量池缺少任一必要父向量时则令 \(m=0\)，保留原查询分。属门复用请求向量池、余弦缓存和已观测边，不新增 SQL，不改双场、候选池或拓扑奖励预算。该一跳规则与第 12.3 节的传输奖励分别计算。见[焦点选择](../rust-vexus-lite/src/memo_pipeline.rs:2447)、[一跳目标与父轴证据](../rust-vexus-lite/src/rivermemo_topology_v3.rs:1767)和[种差混合](../rust-vexus-lite/src/rivermemo_topology_v3.rs:1837)。
-+门值只乘种差项，不改变混合系数：证据齐全但门值为零时，查询分为 \((1-m)q_c^*\)，并非完整测量值。无有效种差或请求向量池缺少任一必要父向量时则令 \(m=0\)，保留 \(q_c^*\)。属门复用请求向量池、余弦缓存和已观测边，不新增 SQL，不改双场、候选池或拓扑奖励预算。该一跳规则与第 12.3 节的传输奖励分别计算。见[焦点选择](../rust-vexus-lite/src/memo_pipeline.rs:2447)、[一跳目标与父轴证据](../rust-vexus-lite/src/rivermemo_topology_v3.rs:1767)和[种差混合](../rust-vexus-lite/src/rivermemo_topology_v3.rs:1837)。
- 
- 仅有限且非零的场投影向量参与场余弦混合，缺失场不占分母。默认查询／局部／迁移权重 0.7／0.2／0.1；有效场权重占比为 \(\lambda\)，双场加权余弦为 \(F_c\)。
- 
-@@ -505,6 +501,28 @@ R_c=\min\left(\min(0.03,\lambda[F_c-\hat q_c]_+)\,s_c,\ 1-\hat q_c\right),
- 
- 共振先封顶再乘包含意图覆盖的标量支持；无有效场时为零，基础分保留 \(\hat q_c\)。场支持由当前观测和候选标签计算，不依赖候选池均值。实现见 [意图覆盖](../rust-vexus-lite/src/rivermemo_topology_v3.rs:2034)、[标量观测](../rust-vexus-lite/src/rivermemo_topology_v3.rs:2072)和 [场共振](../rust-vexus-lite/src/rivermemo_topology_v3.rs)。
- 
-+### 9.4 RiverFix 负权重：只撤销自然属门授权
-+
-+`Link` 的权重范围是 `[-1, 2]`：零停用，正值按 §9 开头的规则逐父补证，负值撤销自然授权。**负权重不等于负编号**：前者表示反证强度，后者是正边可用的代内语义向量槽。两者都不是 CSR 中的负电流。
-+
-+例如 `Link: nova手机 → 华为汽车 [-0.25]`：候选携带源 Tag，整句 `exact_focus_id` 匹配目标真实 Tag，且有可用属门时，撤销自然授权的 25%，不是扣最终分。无需焦点首跳；不对父轴、长句子串或近邻泛化。候选也携带目标 ID 时保护，不撤销。多条反证仅取绝对值最大者，同强度按较小源 ID，禁止叠加。源休眠沿用旧规则；活动负边目标无可用真实 Tag 向量时编译报 `RF_NEGATIVE_REQUIRES_TAG`，不可用语义槽替代。
-+
-+**先取最弱父，再结算反证。** 记 G 为不含正边的自然门值，L 为正边逐父补证后的门值；二者均已取最弱父。若上文的普通首跳归属覆盖成立，令 G = L = 1。这里的 G 仅表示自然授权，不是 §1 的图奖励。N 为胜出负边的绝对权重，未命中或受保护时为 0。
-+
-+\[
-+\boxed{g(c)=\operatorname{clip}_{[0,1]}(L-GN)
-+=\operatorname{clip}_{[0,1]}\bigl(G(1-N)+(L-G)\bigr)}
-+\]
-+
-+| 场景 | 自然授权 G | 反证前 L | 有效 N | 最终属门 |
-+| :-- | --: | --: | --: | --: |
-+| 正边补证后命中 −0.25 | 0.60 | 0.80 | 0.25 | 0.65 |
-+| 同一候选命中 −1 | 0.60 | 0.80 | 1 | 0.20 |
-+| 普通首跳已覆盖，命中 −0.25 | 1 | 1 | 0.25 | 0.75 |
-+| 候选也含目标，触发保护，无首跳覆盖 | 0.60 | 0.80 | 0 | 0.80 |
-+
-+第一行保留正向新增的 0.20。若混合系数为 0.5、裁剪后的种差正文余弦为 0.8，校准查询分减少 0.5 × 0.8 × 0.15 = 0.06。**这是场共振之前的变化**；§9.3 会按新查询分重算共振，终分还受裁剪影响。负边不改原始余弦、运输方向、全网 Ω 或图预算。实现与回归用例见 [capture_counter、gate、signed_exact_scope_and_positive_increment、huawei_gate_vs_affinity](../rust-vexus-lite/src/rivermemo_topology_v3.rs)。
-+
- ## 10. Ω 与拓扑共享预算
- 
- Ω 读取查询河网与金字塔已解释能量比例，不读取候选。令 \(e_Q\) 为裁剪到 [0, 1] 的已解释比例，未提供时取 1。设零跳种子数为 \(N_s\)、实际边数为 \(M\)、到达节点数为 \(N_r\)、涌现数为 \(N_e=\max(0,N_r-N_s)\)：
-@@ -648,7 +666,7 @@ e_{\mathrm{Hop1}}(
+ </details>
 ```
 
-**File**: `rust-vexus-lite/README.md` (modified, +31/-32)
+**File**: `Plugin/TimeGrain/config.env.example` (modified, +2/-1)
 ```diff
-@@ -1,15 +1,15 @@
- ---
- title: Vexus-Lite · 读写搜一体化原生记忆数据库
--summary: Vexus-Lite 原生记忆数据库架构指南，涵盖 SQLite 权威事实、全局 Chunk 与 Tag 双曲检索、RiverMemo V5、Cone-AGS／Span、NNLS 残差金字塔、有界传播、共享预算双场和连续 Ω 拓扑读出。
--updatedAt: 2026-11-18
-+summary: SQLite 权威事实、双曲检索、RiverMemo V6.1 查询运输、RiverFix 正负权重与拓扑预算。
-+updatedAt: 2026-12-29
- category: guide
- ---
+@@ -1,10 +1,11 @@
+-# TimeGrain 1.0.0 · 岁月有痕 配置示例（复制为 config.env 或直接在管理端修改）
++# TimeGrain 1.1.2 · 岁月有痕 配置示例（复制为 config.env 或直接在管理端修改）
+ # 向下兼容旧版 AGENTSOUL_* 变量；三态语义：留空或 * = 按槽位全部启用，逗号名单 = 指定成员启用，none = 显式全部停用
+ TIMEGRAIN_ENABLED_AGENTS=
+ TIMEGRAIN_CONTEXT_BUDGET=1100
+ TIMEGRAIN_DRIFT_CHECK_TURNS=20
+ TIMEGRAIN_MENTION_COOLDOWN_HOURS=4
+ TIMEGRAIN_RECALL_DIAGNOSTICS_DETAIL=false
++TIMEGRAIN_ALLOW_GROUP_PRIVATE_CONTEXT=false
  
- # VexusMemo-Lite：读、写、搜一体化的原生记忆数据库
- 
--> **SQLite 权威事实层 × Chunk／Tag 双曲检索 × AGS 统一背景场 × Spike 有界传播与动态虫洞 × RiverMemo V5 双场投影与统一泛函**
-+> **SQLite 权威事实层 × Chunk／Tag 双曲检索 × AGS 统一背景场 × Spike 有界传播与动态虫洞 × RiverMemo V6.1 查询运输与 RiverFix 有符号归属校准**
- >
--> 热记忆检索使用全局 Chunk 双曲候选和双曲 Tag 观测，由 RiverMemo V5.2 原生读出器完成排序；观测初始化不可用时使用双曲 ANN。RAGDiary 被动记忆与 LightMemo 主动回忆共用这条 V5 数据链。旧 TDB ANN 与 V3/4 检索轨仅在 LightMemo AB 中按需启用。冷知识库则按库独立训练和查询双曲 Chunk 索引，不经过 Tag 或 RiverMemo。
-+> 热记忆检索使用全局 Chunk 双曲候选和双曲 Tag 观测，由 RiverMemo V6.1 原生读出器（Topology V3 评分架构）完成排序；观测初始化不可用时使用双曲 ANN。RAGDiary 被动记忆与 LightMemo 主动回忆共用这条 V5 数据链。旧 TDB ANN 与 V3/4 检索轨仅在 LightMemo AB 中按需启用。冷知识库则按库独立训练和查询双曲 Chunk 索引，不经过 Tag 或 RiverMemo。
- 
- Vexus-Lite 已不只是一个“由 JavaScript 调用的向量索引”。它是 VCPToolBox 的嵌入式原生知识与记忆数据引擎：从事实事务、向量路由、几何预计算、传播观测，到候选精排和结果回填，在同一个 Rust 原生模块中协作完成。
- 
-@@ -81,7 +81,7 @@ Vexus-Lite 选择另一条路径：
- 
- ### 2.2 读路径：同一快照内完成候选与原始向量读取
- 
--运行时在活动 SQL 读事务中同步 Chunk 成员与范围元数据，在全局双曲几何上召回候选，再读取当前原始向量计算精确距离和查询余弦。双曲 ANN 按距离升序排列，展示负距离；RiverMemo V5 将原查询余弦作为基础语义输入，再结合场与拓扑证据排序。
-+运行时在活动 SQL 读事务中同步 Chunk 成员与范围元数据，在全局双曲几何上召回候选，再读取当前原始向量计算精确距离和查询余弦。双曲 ANN 按距离升序排列，展示负距离；RiverMemo V5 链路用原查询参与候选选择，V6.1 读出可在候选收缩后沿运输方向重新测量正文余弦，再结合场与拓扑证据排序。
- 
- 双曲索引持有紧凑编码、图、均值与成员版本基线，原始 FP32 向量由 SQLite 保存。新增和向量已修改的 Chunk 在当前训练代坐标中实时评分。
- 
-@@ -245,6 +245,8 @@ AGS 的局部／全局是背景几何尺度，不是查询双场的局部／迁
- 
- 背景传输图的有向关系来自文件有序 Tag 共现，并结合事实压缩、枢纽校正、内联原始向量语义增益与 AGS 锚增益；不是直接把正交基当作邻接矩阵。
- 
-+启用语义增益时，`orderedCooccurrence.semanticGainMode` 缺省的 `legacy` 将增益同时用于虫洞资格和基础传导；`identityOnly` 只用于资格判定，虫洞倍率仍可间接影响流量。切换模式需要重建传输资产。RiverFix 则只在读出时修订归属。
-+
- 实现见 [`memo_artifact_builder.rs`](src/memo_artifact_builder.rs) 与 [统一查询管线](src/memo_pipeline.rs:2140)。
- 
- ### 5.1 “有界”不仅是少走几跳
-@@ -400,7 +402,7 @@ S(c)=\operatorname{clip}_{[0,1]}
- | \(G\) | 图证据与传输证据的有界互补，受剩余拓扑预算限制 |
- 路径与图／传输奖励共享默认上限 \(P+G\le 0.08\)。直接锚不占用该预算，也没有独立加分。
- 
--查询剥离冗余父概念后，种差余弦回答“这段正文是否符合区别于父概念的特征”，属门回答“候选是否属于查询所指的范围”。设 \(q\) 和 \(d\) 分别为裁剪到 [0, 1] 的原查询与种差正文余弦，基础语义分为 \((1-m)q+mgd\)，其中 \(m\) 为种差置信度的一半。属门 \(g\) 对每条父轴取正文与文件标签中的最强证据，再取各父轴中的最弱值；亲和度从 0.50 到 0.72 时，门值从 0 线性升到 1。缺少必要父向量或无有效种差时使用原查询分，不为属门补查 SQL。场共振再按候选标量支持加入，最多 0.03。
-+查询剥离冗余父概念后，种差余弦回答“这段正文是否符合区别于父概念的特征”，属门回答“候选是否属于查询所指的范围”。设 \(q\) 和 \(d\) 分别为裁剪到 [0, 1] 的查询与种差正文余弦（前者使用运输后的方向，无运输时用原方向；后者始终用原种差方向），基础语义分为 \((1-m)q+mgd\)，其中 \(m\) 默认为种差置信度的一半。属门 \(g\) 对每条父轴取正文与文件标签中的最强证据，再取各父轴中的最弱值；亲和度从 0.50 到 0.72 时，门值从 0 线性升到 1。缺少必要父向量或无有效种差时仅用上述查询测量值，不为属门补查 SQL。场共振再按候选标量支持加入，最多 0.03。
- 
- 例如查询“华为汽车”，若它是有正 NNLS 贡献的 L0 整句焦点，且作为核心或字面种子实际激活普通一跳“尊界V800”，精确含该目标 ID 的候选在单父轴条件下可取 \(g=1\)。这样无需再挂裸标签“华为”，但仍须靠**当前正文自己的种差余弦**得分；一跳共现本身不证明从属关系。
- 
-@@ -410,35 +412,29 @@ S(c)=\operatorname{clip}_{[0,1]}
- 
- 排序分就是最终分。基础分已含场共振，拓扑奖励已含路径与图奖励；两者之和减去裁剪量即为最终分。
- 
--### 6.4 Hop-1 与跨文件虫洞的共享预算读出
--
--普通 Hop-1 代理证据要求完整观测、来源为零跳核心／字面焦点、非虫洞且非即时回流的真实正流边、目标观测 hop 为 1；导电率至少达到源行最强边的一半。候选必须精确包含目标 Tag，证据为源行传输占比 × 目标标签到正文闭合 × \(\Omega^\gamma\)。
-+### 6.4 V6.1：虫洞改变查询方向，普通首跳参与图奖励
- 
--跨文件虫洞证据要求真实正权 CSR 关系及请求中的正电流观测，并通过全局联合见证：
-+**路线态 Ω 决定查询往哪里转，全网 Ω 决定路径与图证据能用多少。**
- 
--- 两个不同文件均包含路线两端，校验和非空且不同。
--- 两文件共享第三标签，排除路线两端及全部显式焦点。
--- 至少一文件包含另一个显式焦点；单焦点可由有效种差校准或已知全局入度特异性至少 0.65 获得准入，仍须满足内容与第三标签条件，缺失统计不视为高特异性。
--- 每路线最多检查 128 文件、每文件 128 标签，检测超限不放行。
-+1. 候选收缩后，从显式焦点实际流出的首跳虫洞中，结合普通两跳绕行、相对背景的邻域支撑和同源首跳流量份额，选出路线态 Ω 最高且可运输的一条。
-+2. 固定其余显式焦点张成的子空间，在正交补的源—目标平面中旋转查询。全体候选共享同一方向，正文余弦可升可降；路线不可用时保留原方向。旋转不重跑 ANN，也不重新生成种差方向。
-+3. 普通首跳代理另行结算。完整观测下，显式源须沿非虫洞、非即时回流的正流边到达 Hop-1 目标，导电率至少为源行最强边的一半。候选精确含目标时，以源行传输占比、目标到正文的正余弦和全网 Ω 门控计算证据，合格边取最大值。
- 
--候选贡献还要求完整观测、来源为零跳核心／字面焦点、相对原始最大边流至少 0.5、目标与正文正相关，以及候选标签精确／语义落地且到正文正相关。多条合格虫洞取最强证据；全局见证不扩大候选权限或候选池。
-+普通代理与候选图证据有界合并，共享路径用剩的拓扑预算。**不再查询跨文件 XW 见证，也没有虫洞专项加分。** 外部 Rerank+ 的 RRF 是另一层排序。详见[算法文档 §1.2、§12](../docs/RIVERMEMO_TOPOLOGY_V3.md)。
- 
--### 6.5 连续互补与分数账目
-+### 6.5 RiverFix：正边补归属，负边撤销自然授权
- 
--令 \(g\) 为已门控并受剩余预算限制的候选图奖励，\(t=C_T\max(e_{\mathrm{Hop1}},e_{\mathrm{XW}})\) 为传输请求。二者通过有界互补合并：
-+RiverFix 修正的是候选能使用多少种差证据。它不训练 embedding，不修改原向量或 CSR，也不能补回池外候选。
- 
--\[
--G(c)=\min\left(
--C_T\left[1-(1-g/C_T)(1-t/C_T)\right],
--[C_T-P(c)]_+
--\right).
--\]
--
--零预算时图奖励为零，只有一个证据非零时保留该项。每次从原始图证据和传输证据重算，重复应用不累积奖励；有界互补不声明两类证据统计独立。
-+| 关系权重 | 对候选属门的作用 |
-+| :-- | :-- |
-+| 0 < w ≤ 2 | 候选文件持有源标签时，用更强的目标证据逐父轴补足亲和度，再取最弱父轴。各边不累加。 |
-+| w = 0 | 停用关系。 |
-+| −1 ≤ w < 0 | 候选持有源标签、查询整句焦点精确命中目标真实 Tag 且属门可用时，按绝对权重撤销自然授权。候选同时持有目标则保护。 |
- 
--内部虫洞读出不使用倒数名次分覆盖最终分。最终按连续统一分稳定排序，同分保留基础比较器次序；外部 Rerank+ 的排位融合属于独立入口。
-+例如 `Link: nova手机 → 华为汽车 [-0.25]`。若自然门值为 0.60，正边补到 0.80，负边生效后得到 **0.80 − 0.60 × 0.25 = 0.65**。保留了正边新增的 0.20，不会把最终分打七五折。多条反证只取最强一条。
- 
--实现见 [`rivermemo_topology_v3.rs`](src/rivermemo_topology_v3.rs)、[`rivermemo_wormhole.rs`](src/rivermemo_wormhole.rs)；完整公式见 [`RIVERMEMO_TOPOLOGY_V3.md`](../docs/RIVERMEMO_TOPOLOGY_V3.md)。
-+按 [RiverFix 插件契约](../Plugin/RiverFix/plugin-manifest.json) 用 Refresh 冻结候选，执行 Probe 同池对照和 Search 候选图检索，取得票据后用 Apply 确认发布。详见[算法文档
+ # 主动节律（回响 / 分享 / 灵光 / 心跳）：默认关闭，建议聊天跑稳后再开启
+ TIMEGRAIN_PROACTIVE_ENABLED=false
 ```
 
----
-
-### Incident Patch 3: `9e656369` (2026-12-29)
-**Commit Message**: docs(plugins-loop): 翻新插件生态、同步异步开发手册、Agent 委托心流锁与审批协议
-
-**File**: `Plugin/AGENTS.md` (modified, +2/-0)
+**File**: `Plugin/TimeGrain/core/context.js` (modified, +1/-1)
 ```diff
-@@ -12,6 +12,8 @@ messagePreprocessor / hybridservice）和 3 种执行模式（stdio / direct / d
- | 任务 | 文档 |
- |------|------|
- | 理解插件协议与类型 | docs/PLUGIN_ECOSYSTEM.md §1-3 |
-+| Inf 同源四态工具契约与正向风尚 | docs/INF_MANIFEST_CONTRACT_SSOT.md |
-+| 后端原生 Function Calling 链路 | docs/NATIVE_FUNCTION_CALLING.md |
- | 理解配置级联机制 | docs/PLUGIN_ECOSYSTEM.md §4 |
- | 写一个新插件 | docs/VCP同步异步插件开发手册.md |
- | 理解生命周期与执行模式 | docs/PLUGIN_ECOSYSTEM.md §5-6 |
-```
-
-**File**: `Plugin/AgentDream/README.md` (modified, +3/-3)
-```diff
-@@ -1,6 +1,6 @@
- # AgentDream - 梦系统插件
- 
--VCP Agent 梦境系统。让 AI Agent 在"入梦"状态下回顾自己的记忆，进行联想式的沉浸梦境，并整理自己的记忆。
-+VCP Agent 梦境系统（随仓库默认处于 `plugin-manifest.json.block` 禁用态，按需重命名为 `plugin-manifest.json` 启用）。让 AI Agent 在“入梦”状态下回顾自己的记忆，进行联想式的沉浸梦境，并整理自己的记忆。
- 
- ## 插件类型
- 
-@@ -90,15 +90,15 @@ agent_name:「始」Nova「末」
- 
- ## 管理面板 API
- 
--审批功能已实现，位于管理面板侧栏 **🌙 梦境审批**：
-+审批功能已实现，位于 `AdminPanel-Vue` 管理面板侧栏 **🌙 梦境审批**（后端路由 [`routes/admin/dream.js`](../../routes/admin/dream.js)）：
- 
- | API | 方法 | 说明 |
- |-----|------|------|
- | `/admin_api/dream-logs` | GET | 列出所有梦日志摘要 |
- | `/admin_api/dream-logs/:filename` | GET | 获取单个梦日志完整内容 |
- | `/admin_api/dream-logs/:filename/operations/:opId` | POST | 审批/拒绝操作 `{ action: "approve" \| "reject" }` |
- 
--批准操作通过 `DailyNoteWrite` 插件执行，保持日记文件格式和 Tag 生成一致性。
-+批准操作通过 `DailyNote` / 日记管理系统执行，保持日记文件格式和 Tag 生成一致性。
- 
- ## 内部 API
- 
-```
-
-**File**: `docs/AGENT_AND_TASK_SYSTEM_GUIDE.md` (modified, +120/-103)
-```diff
-@@ -1,144 +1,161 @@
--# Agent 通讯与任务派发系统技术文档 (V1.2)
-+# Agent 通讯与任务派发系统技术文档
- 
--本档指导开发者理解、配置及扩展 VCP 系统中的 **AgentAssistant (AA)** 和 **TaskAssistant (FA)** 模块。这两个系统共同构成了 VCP 的核心自动化与多 Agent 协同层。
-+> **定位**：本文阐述 VCPToolBox 多智能体协作与定时自动化双核——[`Plugin/AgentAssistant`](../Plugin/AgentAssistant/AgentAssistant.js)（女仆团伙伴通讯、未来定时联络与后台异步任务委托）与 [`Plugin/VCPTaskAssistant`](../Plugin/VCPTaskAssistant/vcp-task-assistant.js)（任务派发中心与论坛巡航调度）的运行架构、配置契约、Flowlock 心流锁协议与上下文预算治理机制。
-+>
-+> **关联手册**：
-+> - 插件六大类型与 `hybridservice` 生命周期：[`./PLUGIN_ECOSYSTEM.md`](./PLUGIN_ECOSYSTEM.md)
-+> - Inf 同源四态工具契约（`Inf<ToolName>` 子代理紧凑注入）：[`./INF_MANIFEST_CONTRACT_SSOT.md`](./INF_MANIFEST_CONTRACT_SSOT.md)
-+> - 管理面 `/admin_api/*` 路由参考：[`./API_ROUTES.md`](./API_ROUTES.md)
- 
- ---
- 
--## 1. 系统架构概述
-+## 1. 双层协同拓扑
-+
-+```mermaid
-+flowchart LR
-+    Caller["主控 AI / 用户 / 外部触发"]
-+    FA["VCPTaskAssistant (任务派发中心)\nCRON · Interval · Once · 论坛巡航"]
-+    AA["AgentAssistant (伙伴协作引擎)\n即时通讯 · 未来联络 · 异步多轮委托"]
-+    Clock["modules/agentClock.js\nREPORT_TIMEZONE 墙上时间对齐"]
-+    Flow["flowlockProtocol.js\nFlowlock 心跳 · 完成/失败/自定续词"]
-+    Budget["modules/agentDelegationBudget.js\n工具结果分级压缩 + 历史轮次成对裁剪"]
-+    Admin["AdminPanel-Vue\n/admin_api/agent-assistant/* & /task-assistant/*"]
-+
-+    Caller -->|"AskMaidAgent 工具调用"| AA
-+    FA -->|"channel: AgentAssistant"| AA
-+    Admin <-->|"热重载 config.json / 监控取消委托"| AA
-+    Admin <-->|"任务编排与手动触发"| FA
-+    AA --> Clock
-+    AA --> Flow
-+    AA --> Budget
-+```
- 
--VCP 的 Agent 架构分为两层：
--- **AgentAssistant (AA)**: 负责 Agent 的「身份与性格」定义、对话上下文窗口管理及热重载机制。
--- **TaskAssistant (FA)**: 负责「行为与调度」，将具体任务（如论坛巡航）从调度中心派发给 AA 中定义的各个身份。
-+- **`AgentAssistant` (`hybridservice` · `direct`)**：维护各伙伴 Agent 的独立人格、专属模型、会话历史（`session_id` 隔离与 `contextTtlHours` 过期回收）、单次临时工具授予（`inject_tools`）、按 `REPORT_TIMEZONE` 解析的未来定时投递（`timely_contact`），以及后台多轮自主推进的异步委托状态机（`task_delegation`）。
-+- **`VCPTaskAssistant` (`hybridservice` · `direct`)**：统一编排周期性（`interval` / `cron`）、一次性（`once`）与手动触发（`manual`）指令任务及 `forum_patrol` 论坛巡航任务，通过 `AgentAssistant` 通道向一位或多位伙伴派发工作载荷。
- 
- ---
- 
--## 2. AgentAssistant (AA) 配置系统
-+## 2. `AgentAssistant` 工具调用契约与能力矩阵
-+
-+### 2.1 调用参数（`AskMaidAgent` 直调契约）
-+
-+| 参数名 | 类型 | 默认值 | 运行时行为与契约语义 |
-+| :--- | :--- | :--- | :--- |
-+| `agent_name` | `string` | — | 目标伙伴名称（匹配 `config.json` 中 `agents[].chineseName` 或唯一 `baseName`；发起通讯或委托时必填）。 |
-+| `prompt` | `string` | — | 发送给目标伙伴的咨询问题或委托任务说明（发起通讯或委托时必填）。 |
-+| `inject_tools` | `string` | — | 逗号分隔的临时授予工具列表，仅在当次联络或委托会话的 `system` 尾部临时拼接，不污染目标伙伴固定人设。支持传入传统名（如 `VCPForum`）或 **`Inf<PluginName>` 前缀**（如 `InfVCPForum,InfDailyNoteSearcher`）以注入 M1 紧凑函数签名契约。 |
-+| `temporary_contact` | `boolean` | `false` | 设为 `true` 时启用无痕临时联络，不读写目标伙伴的持久会话历史。 |
-+| `session_id` | `string` | — | 可选会话隔离键；显式指定时仅在相同 `session_id` 内共享多轮上下文。 |
-+| `river_context` | `string` | — | 可选附加给目标伙伴的结构化上下文引用块。 |
-+| `timely_contact` | `string` | — | 预定未来投递时刻（格式 `YYYY-MM-DD-HH:mm`）。由 [`modules/agentClock.js`](../modules/agentClock.js) 严格按 Agent 所见的 `REPORT_TIMEZONE`（回退 `DEFAULT_TIMEZONE` → `Asia/Shanghai`）换算为绝对时间戳，避免跨时区服务器产生本机时差偏移。 |
-+| `task_delegation` | `boolean` | `false` | 设为 `true` 时立即登记后台异步委托任务并返回委托 ID（`aa-delegation-...`），子代理在后台多轮工具循环与心跳推进直至完成或超时，结果经 WebSocket `plugin_callback_notification` 与异步结果池回传。 |
-+| `query_delegation` | `string` | — | 传入委托 ID（`aa-delegation-...`）查询运行进度、当前轮次或最终交付报告。 |
-+| `cancel_delegation` | `string` | — | 传入委托 ID 主动中止运行中的后台委托任务。 |
-+
-+### 2.2 Flowlock 心流锁与异步委托推进协议（`flowlockProtocol.js`）
- 
--> [!IMPORTANT]
--> **配置迁移通知**：系统已从旧的 `.env` 模式全面迁移至 `config.json`。初次启动时，系统会自动将 `config.env` 中的配置项合并并迁移。
-+后台异步委托执行期间，[`Plugin/AgentAssistant/flowlockProtocol.js`](../Plugin/AgentAssistant/flowlockProtocol.js) 在剥离受保护工具块（`<<<[TOOL_REQUEST]>>>...<<<[END_TOOL_REQUEST]>>>` 与 `[[VCP调用结果信息汇总...VCP调用结果结束]]`）之外的正文区域解析以下控制原语（同时向后兼容旧版 `[[TaskComplete]]`、`[[TaskFailed]]`、`[[NextHeartbeat::秒数]]`）：
- 
--### 2.1 运行时热重载
--AgentAssistant 支持在服务器运行期间修改配置。
--- **机制**：通过 `AdminPanel` 发起 POST 请求到服务器，保存并调用插件内部的 `reloadConfig()`。
--- **效果**：立即更新内存中的 `AGENTS` 映射表及全局 `maxHistoryRounds` 参数，无须重启服务器。
-+| 原语标记 | 语义与状态迁移 |
-+| :--- | :--- |
-+| `[[Flowlock::Complete]]`（或 `[[TaskComplete]]`） | 宣告委托任务圆满完成，将该轮正文收束为最终完成报告并结束委托循环。 |
-+| `[[Flowlock::Fail]]`（或 `[[TaskFailed]]`） | 宣告因前置条件缺失等不可恢复原因无法完成任务，记录失败报告并终止循环。 |
-+| `[[Flowlock::Stop]]` / `[[Flowlock::Start]]` | 显式停止或开启连续心流续推状态。 |
-+| `[[Flowlock::NextHeartbeat::<秒数>]]` | 当子代理发起视频渲染等长耗时异步作业时，将下一次唤醒心跳推迟指定正整数秒（默认常规间隔为 2 秒），等待期内零轮次与 Token 消耗。 |
-+| `[[Flowlock::NextPrompt]]...[[/Flowlock::NextPrompt]]` | 由子代理自主指定下一轮心跳唤醒时的聚焦续写提示词，实现跨轮自我规划接力。 |
- 
--### 2.2 API 规范
--**基础路径**: `/admin_api/agent-assistant`
-+> **思考链兼容适配**：针对将推理内容放在 `reasoning_content` 的模型，`AgentAssistant` 支持 `ReasoningToContent` 系列配置项，确保工具请求与完成报告在多类推理模型下稳定提取。
- 
--| 方法 | 端点 | 描述 |
-+### 2.3 委托上下文预算与两阶渐进裁剪（`modules/agentDelegationBudget.js`）
-+
-+`AgentAssistant` 发起内部对话请求时携带 `X-VCP-Delegation-Source: agent_assistant` 请求头。主对话管线通过 [`modules/agentDelegationBudget.js`](../modules/agentDelegationBudget.js) 按 `AGENT_DELEGATION_CONTEXT_TOKENS`（未设置时回退 `MAX_CONTEXT_TOKENS`）执行有界窗口保护：
-+
-+1. **第一阶（工具回执分级压缩）**：优先将早期轮次的大体积工具返回块渐进折叠
-```
-
-**File**: `docs/INF_MANIFEST_CONTRACT_SSOT.md` (modified, +2/-2)
-```diff
-@@ -334,5 +334,5 @@ VCP 的 `messageProcessor` 会扫描系统提示词中的 `{{Var*}}`、`{{Tar*}}
- 
- - [PLUGIN_ECOSYSTEM.md](./PLUGIN_ECOSYSTEM.md) — 插件六大类型、生命周期与完整 Manifest 规范
- - [VCP同步异步插件开发手册.md](./VCP同步异步插件开发手册.md) — 从零开发同步/异步插件全流程教程
--- [JEV_PROMPT_REGISTRY_MANAGEMENT_SPEC.md](./JEV_PROMPT_REGISTRY_MANAGEMENT_SPEC.md) — JEV 意图路由与第三方插件声明规范
--- [VCP_TOOL_RESULT_PIPELINE_REFACTOR_SPEC.md](./VCP_TOOL_RESULT_PIPELINE_REFACTOR_SPEC.md) — 工具返回结果管线与多消费者投影规范
-+- [JEV_PROMPT_REGISTRY_MANAGEMENT_SPEC.md](./施工图/上下文工具与信任边界/JEV_PROMPT_REGISTRY_MANAGEMENT_SPEC.md) — JEV 意图路由与第三方插件声明历史设计规范
-+- [VCP_TOOL_RESULT_PIPELINE_REFACTOR_SPEC.md](./施工图/上下文工具与信任边界/VCP_TOOL_RESULT_PIPELINE_REFACTOR_SPEC.md) — 工具返回管线重构方案归档
-```
-
-**File**: `docs/LOOP_CONTEXT_COMPACTION.md` (modified, +6/-6)
-```diff
-@@ -23,7 +23,7 @@
- - 在提示词展开前消费控制行，不把它发给正常模型请求或旁路存档请求。只改变当前请求的策略，不写回环境变量；后续请求要继续采用该策略，仍需提供指令或其他配置。
- - 这是客户端可提交的每请求配置，不是权限策略。环境变量设为 `off` 只是默认值，不能阻止有接口访问权限的客户端开启压缩。
- 
--入口见 [`consumeLoopCompactionPrompt()`](../modules/vcpLoop/breakpointCompaction.js:144) 和 [`createLoopCompaction()` 的调用点](../modules/chatCompletionHandler.js:852)。
-+入口见 [`consumeLoopCompactionPrompt()`](../modules/vcpLoop/breakpointCompaction.js#L144) 和 [`createLoopCompaction()` 的调用点](../modules/chatCompletionHandler.js#L852)。
- 
- ### 配置优先级
- 
-@@ -39,7 +39,7 @@
- | `LoopCompactionTimeoutMs` | 300,000 | 单次旁路请求的超时（毫秒） |
- | `LoopCompactionDir` | 项目下的 `DebugLog/loop-compaction/` | 日志、存档与接续记录目录 |
- 
--判定细节见 [`parseConfig()`](../modules/vcpLoop/breakpointCompaction.js:167) 和 [`decideBreakpoint()`](../modules/vcpLoop/breakpointCompaction.js:193)。
-+判定细节见 [`parseConfig()`](../modules/vcpLoop/breakpointCompaction.js#L167) 和 [`decideBreakpoint()`](../modules/vcpLoop/breakpointCompaction.js#L193)。
- 
- ## 模式与断点
- 
-@@ -52,7 +52,7 @@
- 
- 工具断点优先采用上游 usage 的输入 token，拿不到时估算请求，再加上已知的输出 token；首轮前只能估算。达到 H 不必阻塞主回复；在 `on` 模式下只有达到 W 且有存档在路上才等待。回复结束断点只记录判定，不新发存档。VCPChat 中途交接闸门已就绪时，工具断点的存档发起判定让路；这不是首轮前压缩的全局闸门。指令强制选择的是策略，不是忽略这些条件立即压缩。
- 
--首轮逻辑见 [`atRequestStart()`](../modules/vcpLoop/breakpointCompaction.js:785)，交接状态见 [`gateBusyAt()`](../modules/vcpLoop/breakpointCompaction.js:252)。
-+首轮逻辑见 [`atRequestStart()`](../modules/vcpLoop/breakpointCompaction.js#L785)，交接状态见 [`gateBusyAt()`](../modules/vcpLoop/breakpointCompaction.js#L252)。
- 
- ## 存档和拼接契约
- 
-@@ -61,7 +61,7 @@
- 3. **拼接条件。** 保留连续的顶层系统消息、最后一条可识别的真实用户原话、当次请求动态注入且被识别为伪系统块的消息，以及切点后的消息。切点失效、同一次回复内系统消息已变、原生工具调用与结果不能配对，或拼接后估算 token 数不降时，跳过拼接。
- 4. **格式兼容。** 接续快照以 VCPChat 可识别的压缩块注入为一条用户角色消息，由后续主模型继续任务；它不是给用户的新回复，也不要求客户端重写历史。
- 
--参见 [`startCheckpoint()`](../modules/vcpLoop/breakpointCompaction.js:517)、[`buildSplice()`](../modules/vcpLoop/breakpointCompaction.js:430)、[`applySplice()`](../modules/vcpLoop/breakpointCompaction.js:662) 和 [`continuationMessage()`](../modules/vcpLoop/breakpointCompactionPrompt.js:56)。
-+参见 [`startCheckpoint()`](../modules/vcpLoop/breakpointCompaction.js#L517)、[`buildSplice()`](../modules/vcpLoop/breakpointCompaction.js#L430)、[`applySplice()`](../modules/vcpLoop/breakpointCompaction.js#L662) 和 [`continuationMessage()`](../modules/vcpLoop/breakpointCompactionPrompt.js#L56)。
- 
- ## 跨回复接续契约
- 
-@@ -70,15 +70,15 @@
- - **切点必须可重建。** 文本批次标记后同条消息的剩余文本会尽量保留；无法安全切开的多段文本会跳过。原生调用切在该批结果之后；紧跟的批次回执也计入该批。客户端历史已含 VCPChat 压缩块时，不接续服务端旧存档，避免重复替换。
- - **接续失败时使用正常历史。** 下一句可以接过还在生成的存档；在途状态只在内存中，重启即丢。已落盘接续记录可跨重启使用，但超过七天不再读取。找不到匹配或安全切点时，不替换客户端历史，后续仍按当前策略判断是否压缩。
- 
--参见 [`anchorAt()`](../modules/vcpLoop/breakpointCompaction.js:619)、[`cutAtAnchor()`](../modules/vcpLoop/breakpointCompaction.js:449) 和 [`noteRequestIn()`](../modules/vcpLoop/breakpointCompaction.js:840)。
-+参见 [`anchorAt()`](../modules/vcpLoop/breakpointCompaction.js#L619)、[`cutAtAnchor()`](../modules/vcpLoop/breakpointCompaction.js#L449) 和 [`noteRequestIn()`](../modules/vcpLoop/breakpointCompaction.js#L840)。
- 
- ## 运维与排查
- 
- - 按日期写 JSONL；看请求入口事件的有效模式、压缩线及配置来源，看断点事件的两条有效阈值和判定。`fromPrompt` 与 `fromChat` 记录各来源提交的值，不代表其中每个值最终生效。
- - 看存档事件的结果、耗时与缓存命中，再看等待、拼接、接续及跳过原因，区分“未达到压缩线”“存档失败”“历史不匹配”和“拼接没有收益”。
- - 观测模式不写存档正文；主动模式会把存档正文写入磁盘，接续记录也保存存档内容，可能包含对话、工具结果和工作区信息。请限制目录访问，并按部署要求管理日志和归档。七天清理随相关写入执行，不是独立定时清理；每日 JSONL 不参与该清理。
- 
--目录解析见 [`logDir()`](../modules/vcpLoop/breakpointCompaction.js:257)。
-+目录解析见 [`logDir()`](../modules/vcpLoop/breakpointCompaction.js#L257)。
- 
- ## 流式响应中的上下文统计
- 
-```
-
-**File**: `docs/PLUGIN_ECOSYSTEM.md` (modified, +322/-323)
-```diff
-@@ -1,7 +1,7 @@
- # VCPToolBox 插件生态文档
- 
--**版本：** 1.0.0  
--**最后更新：** 2026-02-13  
-+**版本：** 2.0.0  
-+**最后更新：** 2026-12-29  
- **适用版本：** VCPToolBox 6.4+
- 
- ---
-@@ -49,17 +49,35 @@ Plugin/
- │   └── src/                       # 源码目录（Rust/原生）
- ```
- 
--### 1.3 插件统计
--
--| 类型 | 数量 | 说明 |
--|------|------|------|
--| `synchronous` | ~45 | 同步工具执行 |
--| `static` | ~10 | 静态数据注入 |
--| `service` | ~8 | 常驻服务 |
--| `hybridservice` | ~8 | 混合服务 |
--| `messagePreprocessor` | ~5 | 消息预处理 |
--| `asynchronous` | ~3 | 异步任务 |
--| **总计** | **79** | 活跃插件 |
-+### 1.3 插件规模与架构编排
-+
-+当前仓库 `Plugin/` 目录内置 **112 个插件目录**，其中 **87 个默认启用**（携带 `plugin-manifest.json`）、**25 个按需启用**（携带 `plugin-manifest.json.block`），并支持分布式节点（如 `VCPDistributedServer`）通过 WebSocket 动态注册远程插件。
-+
-+| 类型 | 默认启用 (`plugin-manifest.json`) | 按需启用 (`.json.block`) | 合计 | 核心职责 |
-+|------|----------------------------------:|-------------------------:|-----:|----------|
-+| `synchronous` | 42 | 8 | 50 | 同步工具调用与确定性结果返回 |
-+| `hybridservice` | 26 | 5 | 31 | 常驻内存服务 + 直接工具调用 + 动态占位符 / 预处理 |
-+| `static` | 8 | 6 | 14 | 定时刷新系统提示词静态占位符 |
-+| `service` | 4 | 5 | 9 | 常驻 HTTP 路由、模型供应商底座与后台连接池 |
-+| `messagePreprocessor` | 4 | 1 | 5 | 对话入站多模态提取、记忆托盘与统一上下文编排 |
-+| `asynchronous` | 3 | 0 | 3 | 长耗时音视频生成与签名回调投递 |
-+| **总计** | **87** | **25** | **112** | 本地内置插件全集（不含分布式节点动态挂载项） |
-+
-+```mermaid
-+flowchart TD
-+    Manifest["Plugin/*/plugin-manifest.json\n(87 启用 · 25 .block 按需启用)"] --> PM["PluginManager\n(Plugin.js)"]
-+    Dist["分布式节点 register_tools\n(WebSocketServer.js)"] --> PM
-+    PM --> Compiler["同源四态契约编译器\n(modules/manifestContractCompiler.js)"]
-+    PM --> DynReg["动态工具分类与按需注入\n(modules/dynamicToolRegistry.js)"]
-+    PM --> DepBridge["依赖注入桥接表\n(PluginDependencyBridgeRegistry)"]
-+    PM --> ExecBridge["执行派发桥接表\n(PluginExecutionBridgeRegistry)"]
-+    ExecBridge --> Direct["local-direct-hybrid\n同进程超时受控调用"]
-+    ExecBridge --> Stdio["local-stdio\n子进程 JSON 管道 + 回调令牌"]
-+    ExecBridge --> Remote["executeDistributedTool\n跨节点透明转发 + 文件预取"]
-+    Direct --> Norm["统一回执与脱敏归一器\n(modules/toolResultNormalizer.js)"]
-+    Stdio --> Norm
-+    Remote --> Norm
-+```
- 
- ---
- 
-@@ -72,35 +90,35 @@ Plugin/
- **执行特征**：
- - 通过 `cron` 表达式定时刷新
- - 输出存储在 `staticPlaceholderValues` Map 中
--- 不响应直接工具调用
-+- 作为后台上下文数据源运行，不参与模型主动工具调用
- 
--**Manifest 示例**：
-+**Manifest 示例**（[`Plugin/WeatherReporter/plugin-manifest.json`](../Plugin/WeatherReporter/plugin-manifest.json)）：
- ```json
- {
-   "manifestVersion": "1.0.0",
--  "name": "DailyNoteGet",
--  "version": "1.0.0",
--  "displayName": "日记内容获取器 (静态)",
--  "description": "定期读取所有角色的日记内容，并通过系统占位符提供给服务器。",
-+  "name": "WeatherReporter",
-+  "version": "1.1.0",
-+  "displayName": "天气预报员",
-+  "description": "提供天气、预报与空气质量，并将来源与更新时间集成到 {{VCPWeatherInfo}}。",
-   "author": "System",
-   "pluginType": "static",
-   "entryPoint": {
-     "type": "nodejs",
--    "command": "node daily-note-get.js"
-+    "command": "node weather-reporter.js"
-   },
-   "communication": {
--    "protocol": "stdio",
--    "timeout": 10000
-+    "protocol": "stdio"
-   },
-   "capabilities": {
-     "systemPromptPlaceholders": [
-       {
--        "placeholder": "{{AllCharacterDiariesData}}",
--        "description": "所有角色日记内容的JSON字符串"
-+        "placeholder": "{{VCPWeatherInfo}}",
-+        "description": "当前的实时天气信息。"
+@@ -168,7 +168,7 @@ function renderSoulContext({
+   const filteredExp = experiences
+     .map((e) => ({ e, score: expScores.get(e) || 0 }))
+     .filter(({ e, score }) => {
+-      if (e.status === 'trial' && hasExpQuery && score < 0.18) {
++      if (hasExpQuery && score < 0.18) {
+         return false;
        }
--    ]
-+    ],
-+    "invocationCommands": []
-   },
--  "refreshIntervalCron": "*/5 * * * *"
-+  "refreshIntervalCron": "0 * * * *"
- }
- ```
+       return !e.scene || e.scene === 'global' || e.scene === 'all' || e.scene === scene || score >= 0.35;
+```
+
+**File**: `Plugin/TimeGrain/core/experience-policy.js` (modified, +4/-2)
+```diff
+@@ -2,8 +2,9 @@
  
-@@ -214,6 +232,7 @@ Plugin/
- **回调请求格式**：
- ```json
- // POST /plugin-callback/VideoGenerator/unique_task_id_123
-+// Header: Authorization: Bearer <VCP_PLUGIN_CALLBACK_TOKEN> (对已注册回调凭据白名单的插件自动签发 HMAC 令牌)
- {
-   "requestId": "unique_task_id_123",
-   "status": "Succeed",
-@@ -223,30 +242,32 @@ Plugin/
- }
- ```
+ const OPERATIONAL_CLI_RE = /\b(?:git\s+(?:push|pull|commit|checkout|reset|rebase|tag|status|diff|merge|clone)|npm\s+(?:run|install|test|ci|exec)|npx\s+|node\s+(?:--?[a-z]|\S+\.m?js)|pnpm\s+|yarn\s+|docker\s+|curl\s+-|powershell|pwsh|chmod\s+|mkdir\s+|rm\s+-rf|select\s+\*|sqlite3\s+)\b/i;
+ const TECH_PROPER_NOUN_RE = /\b(?:node|vue|react|next|nuxt|three|chart|d3|p5|electron|express|nest|solid|svelte|ember|backbone|babylon|pixi|anime|day|moment)\.js\b/gi;
+-const OPERATIONAL_PATH_RE = /(?:[A-Za-z]:[\\/]|\/(?:usr|etc|var|home|opt|src|Plugin|routes|modules|services|store)\/|\b[\w.-]+\.(?:m?js|cjs|ts|tsx|vue|py|json|sqlite3?|sql|sh|ps1|bat|env)(?::\d+)?\b)/;
+-const OPERATIONAL_PARAM_RE = /\b[A-Z][A-Z0-9_]{4,}\s*=|(?:^|[\s，。；：、（）()'"`]|[^\x00-\x7F])--[a-z0-9][\w-]{2,}(?:=|\b)|\b(?:localhost|127\.0\.0\.1):\d{2,5}\b|\bcommit\s+[0-9a-f]{7,40}\b/i;
++const OPERATIONAL_PATH_RE = /(?:[A-Za-z]:[\\/]|\/(?:usr|etc|var|home|opt|src|Plugin|routes|modules|services|store)\/|(?<![.\w])[A-Za-z0-9_][\w.-]*\.(?:m?js|cjs|ts|tsx|vue|py|json|sqlite3?|sql|sh|ps1|bat|env)(?::\d+)?\b)/;
++const OPERATIONAL_ENV_RE = /(?:^|[\s，。；：、（）()'"`]|[\u0080-\uFFFF])[A-Z][A-Z0-9_]{1,}\s*=\s*[^\s，。；：、（）()'"`]+/;
++const OPERATIONAL_PARAM_RE = /(?:^|[\s，。；：、（）()'"`]|[\u0080-\uFFFF])--[a-z0-9][\w-]{2,}(?:=|\b)|\b(?:localhost|127\.0\.0\.1):\d{2,5}\b|\bcommit\s+[0-9a-f]{7,40}\b/i;
  
-+回调鉴权由 [`modules/pluginCallbackCredential.js`](../modules/pluginCallbackCredential.js) 提供按插件隔离的进程级 HMAC-SHA256 令牌（如 `MimoDubbing`、`Wan2.1VideoGen` 等），在 `Plugin.js` 启动子进程时通过环境变量 `VCP_PLUGIN_CALLBACK_TOKEN` 自动注入；同进程常驻服务（如 `AgentAssistant`、`AsyncToolRunner`）可直接通过 [`modules/asyncResultStore.js`](../modules/asyncResultStore.js) 原子落盘至 `VCPAsyncResults/` 并触发通知。
+ const SOURCE_TOKEN_RE = /\[src:([^\]]+)\]/g;
+ const BOILERPLATE_PREFIX_RE = /^(?:闲时反刍(?:自动提炼|印证|再次印证)?|管理端添加|管理端升格|历史经验整理)[:：]?\s*/;
+@@ -55,6 +56,7 @@ function assessExperienceAdmission({ scene = 'global', triggerCue = '', guidance
+   if (
+     OPERATIONAL_CLI_RE.test(combined) ||
+     OPERATIONAL_PATH_RE.test(sanitizedForPath) ||
++    OPERATIONAL_ENV_RE.test(combined) ||
+     OPERATIONAL_PARAM_RE.test(combined)
+   ) {
+     return { allowed: false, reason: 'operational_command_or_path' };
+```
+
+**File**: `Plugin/TimeGrain/core/inject.js` (modified, +1/-1)
+```diff
+@@ -148,7 +148,7 @@ function injectContext(messages, contextText, signal, options = {}) {
+ 
+   const skip = (reason) => ({ messages, injected: false, reason, count: 0 });
+   if (!Array.isArray(messages) || messages.length === 0) return skip('empty_messages');
+-  if (typeof contextText !== 'string' || !contextText.trim() || new RegExp(SLOT_REGEX.source).test(contextText)) {
++  if (typeof contextText !== 'string' || (!options?.allowEmpty && !contextText.trim()) || new RegExp(SLOT_REGEX.source).test(contextText)) {
+     return skip('invalid_context');
+   }
+ 
+```
+
+**File**: `Plugin/TimeGrain/index.js` (modified, +135/-56)
+```diff
+@@ -188,14 +188,22 @@ function loadEnvFile(envPath) {
+ 
+ const QUIET_SKIP_RE = /\[\[QuietSkip\]\]/i;
+ 
+-function hasDirectRunBinding(result, rec, chk, reservationId, { isClaimedByOther = null } = {}) {
+-  if (reservationId && chk?.runId && chk.runId === reservationId) return true;
+-  if (chk?.sourceNode === 'TimeGrain') {
+-    if (typeof isClaimedByOther === 'function' && isClaimedByOther(chk, 'proactive', reservationId)) {
+-      return false;
+-    }
+-    return true;
++function hasDirectRunBinding(result, rec, chk, reservationId, { isClaimedByOther = null, expectedTopicName = '', expectedMessage = '' } = {}) {
++  // Explicit runId conflict ALWAYS rejects first (even if sourceNode === 'TimeGrain').
++  if (reservationId && chk?.runId && chk.runId !== reservationId) {
++    return false;
++  }
++  if (typeof isClaimedByOther === 'function' && isClaimedByOther(chk, 'proactive', reservationId)) {
++    return false;
+   }
++  const norm = (s) => String(s || '').replace(/\s+/g, ' ').trim();
++  if (expectedTopicName && chk?.topicName && chk.topicName !== expectedTopicName) {
++    return false;
++  }
++  if (expectedMessage && chk?.initialMessage && norm(chk.initialMessage) !== norm(expectedMessage)) {
++    return false;
++  }
++  if (reservationId && chk?.runId && chk.runId === reservationId) return true;
+   if (result && typeof result === 'object') {
+     const ids = [];
+     if (result.recordId) ids.push(String(result.recordId).trim());
+@@ -210,6 +218,15 @@ function hasDirectRunBinding(result, rec, chk, reservationId, { isClaimedByOther
+     const directTopic = String(result.topicId || result.topic_id || '').trim();
+     if (directTopic && chk?.topicId && directTopic === chk.topicId) return true;
+   }
++  if (chk?.sourceNode === 'TimeGrain' && !chk?.runId) {
++    if (expectedTopicName || expectedMessage) {
++      return Boolean(
++        (!expectedTopicName || chk?.topicName === expectedTopicName) &&
++        (!expectedMessage || (chk?.initialMessage && norm(chk.initialMessage) === norm(expectedMessage)))
++      );
++    }
++    return true;
++  }
+   return false;
+ }
+ 
+@@ -265,6 +282,8 @@ function createVcpAgentDispatcher(
+       };
+     }
+ 
++    const structuredHint = extractCreateTopicBlock(text);
 +
- ---
+     // Priority 2: Inspect host TopicSponsor records (including failed/running to explain evidence accurately)
+     const recStore = toolCallRecordStore || loadToolCallRecordStore(projectRoot);
+     const toolQuery = queryHostToolCallRecords(recStore, {
+@@ -286,9 +305,16 @@ function createVcpAgentDispatcher(
+         if (chk.verified && typeof isShareClaimedByOther === 'function' && isShareClaimedByOther(chk, 'proactive', ownerId)) {
+           continue;
+         }
++        if (chk.verified && ownerId && chk.runId && chk.runId !== ownerId) {
++          continue;
++        }
+         sawTopicAttempt = true;
+         if (chk.verified) {
+-          if (hasDirectRunBinding(result, rec, chk, ownerId, { isClaimedByOther: isShareClaimedByOther })) {
++          if (hasDirectRunBinding(result, rec, chk, ownerId, {
++            isClaimedByOther: isShareClaimedByOther,
++            expectedTopicName: structuredHint?.topicName || '',
++            expectedMessage: structuredHint?.initialMessage || ''
++          })) {
+             return {
+               status: 'sent',
+               delivered: true,
+@@ -435,6 +461,9 @@ function createTimeGrainPlugin(options = {}) {
+   const recentRecallDiagnostics = new Map(); // agentId -> bounded array (max 20)
+   const inFlightPills = new Set();
+   const lastLoggedInjectionByAgent = new Map();
++  const recentTurnRenderCache = new Map(); // agentId -> { key, renderedText, renderedAt }
++  const lastMutationAtByAgent = new Map(); // agentId -> timestamp of last mutating tool call
++  const TOOL_CONTINUATION_CACHE_TTL_MS = 120 * 1000;
+   let reqSeq = 0;
+   const clock = typeof options.clock === 'function' ? options.clock : Date.now;
  
- ### 2.4 `service` - 服务插件
+@@ -522,7 +551,8 @@ function createTimeGrainPlugin(options = {}) {
+       mentionCooldownHours: Math.max(0, toNum(pickCfg(cfg, 'MENTION_COOLDOWN_HOURS'), 4)),
+       proactiveEnabled: toBool(pickCfg(cfg, 'PROACTIVE_ENABLED'), false),
+       leisureEnabled: toBool(pickCfg(cfg, 'LEISURE_ENABLED'), false),
+-      detailedRecallDiagnostics: toBool(pickCfg(cfg, 'RECALL_DIAGNOSTICS_DETAIL'), false)
++      detailedRecallDiagnostics: toBool(pickCfg(cfg, 'RECALL_DIAGNOSTICS_DETAIL'), false),
++      allowGroupPrivateContext: toBool(pickCfg(cfg, 'ALLOW_GROUP_PRIVATE_CONTEXT'), false)
+     };
  
--**用途**：常驻内存，提供持续性服务（HTTP 路由、WebSocket 等）。
-+**用途**：常驻内存，提供持续性服务（HTTP 路由、WebSocket、模型供应商网关等）。
- 
- **执行特征**：
--- 使用 `direct` 协议，直接 require 模块
--- 必须导出 `initialize` 和可选 `shutdown` 函数
--- 可通过 `registerApiRoutes` 注册 Express 路由
-+- 使用 `direct` 协议，直接 `require` 模块
-+- 导出 `initialize` 和可选 `shutdown` 函数
-+- 可通过 `registerApiRoutes`（挂载于 `/api/plugins/<PluginName>/...`）或 `registerRoutes` 注册 Express 路由
- 
--**Manifest 示例**：
-+**Manifest 示例**（[`Plugin/ImageFileServer/plugin-manifest.json`](../Plugin/ImageFileServer/plugin-manifest.json)）：
- ```json
+     const worksRoot = options.worksDir || (dbPath !== ':memory:' ? path.join(path.dirname(dbPath), 'works') : null);
+@@ -741,7 +771,7 @@ function createTimeGrainPlugin(options = {}) {
+     console.log(
+       `[TimeGrain] Initialized. db=${dbPath}, agents=${enabledSpec.mode === 'none' ? 'none' : enabledSpec.mode === 'list' ? enabledAgents.join(',') : 'all'}, contextBridge=${memoryBridge.hasContextBridge}, proactive=${runtimeConfig.proactiveEnabled}`
+     );
+-    return { status: 'initialized', vers
+```
+
+**File**: `Plugin/TimeGrain/plugin-manifest.json.block` (modified, +7/-2)
+```diff
+@@ -1,8 +1,8 @@
  {
    "manifestVersion": "1.0.0",
-   "name": "ImageServer",
-   "version": "1.0.0",
--  "displayName": "图床服务",
--  "description": "提供受密码保护的静态图片服务。",
-+  "displayName": "图床服务与文件服务",
-+  "description": "提供受密码保护的静态图片与静态文档服务。",
-   "author": "SystemMigration",
-   "pluginType": "service",
-   "entryPoint": {
-     "type": "nodejs",
--    "script": "image-server.js"
-+    "script": "image-file-server.js"
-   },
-   "communicati
+   "name": "TimeGrain",
+-  "version": "1.1.0",
+-  "displayName": "TimeGrain 1.1.0 · 岁月有痕",
++  "version": "1.1.2",
++  "displayName": "TimeGrain 1.1.2 · 岁月有痕",
+   "icon": "auto_stories",
+   "description": "VCP 原生融合精简版数字人格连续性与成长插件：有原因且会衰减的混合情绪、用户认知与纠偏、未完事项与情绪联动解除、单轮即焚药盒、经验成长、个人兴趣与作品档案、四源主动节律（心房/心室/回响/分享）。复用 DailyNote / RiverMemo / OneRing，默认零额外分析模型调用（可选开启闲时反刍与闲暇时光）。",
+   "author": "慈珩 & 冬竹子",
+@@ -88,6 +88,11 @@
+       "description": "是否在注入透视的召回诊断中保留详细条目明细（默认关闭，仅保存在受限内存中）。",
+       "default": false
+     },
++    "TIMEGRAIN_ALLOW_GROUP_PRIVATE_CONTEXT": {
++      "type": "boolean",
++      "description": "群聊场景下是否允许注入成员私人心境、认知与未完事项（默认关闭，保护私聊隐私不外溢至群聊）。",
++      "default": false
++    },
+     "TIMEGRAIN_REFLECT_ENABLED": {
+       "type": "boolean",
+       "description": "闲时与日记反刍器开关（默认关闭；开启后将产生额外模型调用）。",
 ```
 
-**File**: `docs/TOOL_APPROVAL_REASON_PROTOCOL.md` (modified, +2/-2)
+**File**: `Plugin/TimeGrain/routes/admin.js` (modified, +4/-2)
 ```diff
-@@ -155,8 +155,8 @@ ws.send(JSON.stringify({
+@@ -17,6 +17,7 @@ const EDITABLE_CONFIG_KEYS = new Set([
+   'TIMEGRAIN_CONTEXT_BUDGET',
+   'TIMEGRAIN_DRIFT_CHECK_TURNS',
+   'TIMEGRAIN_MENTION_COOLDOWN_HOURS',
++  'TIMEGRAIN_ALLOW_GROUP_PRIVATE_CONTEXT',
+   'TIMEGRAIN_PROACTIVE_ENABLED',
+   'TIMEGRAIN_QUIET_START',
+   'TIMEGRAIN_QUIET_END',
+@@ -793,7 +794,7 @@ function createTimeGrainRouter(options = {}) {
  
- ## 当前后端实现位置
- 
--- WebSocket 审核响应解析：`WebSocketServer.js`
--- 审核决策处理：`Plugin.js`
-+- WebSocket 审核响应解析：[`WebSocketServer.js`](../WebSocketServer.js)
-+- 审核决策与规则匹配：[`Plugin.js`](../Plugin.js)、[`modules/toolApprovalManager.js`](../modules/toolApprovalManager.js)（完整审批规则与 JEV 审查见 [`./审核系统开发文档和适配说明.md`](./审核系统开发文档和适配说明.md)）
- 
- ## 最小适配结论
- 
+     return res.json({
+       status: 'success',
+-      version: '1.1.0',
++      version: '1.1.2',
+       live,
+       contextBudget: inspectData?.config?.budget || getConfiguredBudget(),
+       globalProactiveToday: store.countGlobalProactiveToday(now),
+@@ -1887,7 +1888,8 @@ function createTimeGrainRouter(options = {}) {
+       triggerCue: req.body?.triggerCue || '',
+       guidance: req.body?.guidance,
+       evidenceNote: req.body?.evidenceNote || '管理端添加',
+-      status: req.body?.status === 'active' ? 'active' : 'trial'
++      status: req.body?.status === 'active' ? 'active' : 'trial',
++      allowResurrectRetired: true
+     });
+     return res.json({ status: 'success', experience: row });
+   }));
 ```
 
-**File**: `docs/VCP同步异步插件开发手册.md` (modified, +35/-35)
+---
+
+### Incident Patch 3: `64709148` (2026-12-31)
+**Commit Message**: fix4 迭代2 统一1
+
+**File**: `Plugin.js` (modified, +2/-1)
 ```diff
-@@ -1,23 +1,23 @@
--# VCP 同步插件开发手册
-+# VCP 同步与异步插件开发手册
+@@ -1512,7 +1512,8 @@ class PluginManager extends EventEmitter {
+         if (referencesVault(toolArgs) || trust.shellInputReferencesVaultDirectory(toolName, toolArgs)) {
+             throw new Error('Tool arguments reference a protected resource.');
+         }
+-        const shouldManageToolCallRecord = !executionOptions?.toolCallRecordHandle;
++        // 旧调用方传 null 仍由 Plugin 建档；外层明确接管后，即使没有句柄也不重试。
++        const shouldManageToolCallRecord = !executionOptions?.toolCallRecordHandle && executionOptions?.toolCallRecordManaged !== true;
+         const managedToolCallRecord = shouldManageToolCallRecord
+             ? toolCallRecordStore.beginRecord({ toolName, args: toolArgs || {}, requestIp, sourceNode })
+             : null;
+```
+
+**File**: `Plugin/WorkflowManager/index.js` (modified, +1/-0)
+```diff
+@@ -14,6 +14,7 @@ const INTERNAL_EPHEMERAL_ARG_KEYS = new Set([
+     'toolName',
+     'valet',
+     'ink',
++    'river_context', // 旧审计记录可能包含整段运行时上下文
+     '__vcpRequestIp',
+     '__vcpSourceNode'
+ ]);
+```
+
+**File**: `modules/handlers/nonStreamHandler.js` (modified, +9/-7)
+```diff
+@@ -328,7 +328,8 @@ class NonStreamHandler {
+       ? `\n\n⚠️ 本轮上游曾 ${firstReadResult.silenceSeconds} 秒无任何返回，可能响应缓慢或中途卡顿。如后续仍无内容，建议改用流式输出。\n`
+       : '';
+     let lastSuccessfulAttemptModel = firstAiAPIResponse?.ok ? (firstAiAPIResponse?.vcpAttemptModel || null) : null;
+-    const noteUpstreamUsage = (responseText, isInitial = false, responseObj = null) => {
++    const noteUpstreamUsage = (responseText, requestKind, responseObj = null) => {
++      const isInitial = requestKind === 'initial';
+       const attemptModel = responseObj?.vcpAttemptModel ?? (isInitial ? firstAiAPIResponse?.vcpAttemptModel : undefined);
+       if (responseObj?.ok && responseObj?.vcpAttemptModel) {
+         lastSuccessfulAttemptModel = responseObj.vcpAttemptModel;
+@@ -337,10 +338,11 @@ class NonStreamHandler {
+         const usage = JSON.parse(responseText)?.usage;
+         if (isInitial) finalContextStore.recordUpstreamUsage(originalBody.requestId || originalBody.messageId, usage);
+         budgetGuard?.noteUsage(usage, attemptModel);
+-        this.context.loopCompaction?.noteUsage(usage); // 断点压缩按每轮的实际用量判断有没有过线
++        // 协议纠偏没有登记新的 noteSent，保留正式请求的 usage 或本地估算。
++        if (requestKind !== 'recovery') this.context.loopCompaction?.noteUsage(usage);
+       } catch (_) { /* 非 JSON 响应没有 usage，面板保留本地估算 */ }
+     };
+-    noteUpstreamUsage(aiResponseText, true, firstAiAPIResponse);
++    noteUpstreamUsage(aiResponseText, 'initial', firstAiAPIResponse);
  
- 欢迎来到 VCP 同步插件开发的世界！本手册将指导你完成从构思到实现一个功能完备的同步插件的全过程。
+     /**
+      * 工具循环每次再发上游之前的预算检查。超预算时先压缩本轮之前的工具结果，
+@@ -511,7 +513,7 @@ class NonStreamHandler {
+           if (!retryReadResult.response.ok) break;
+           validUpstreamTurns = validUpstreamTurns && isCompleteNonStreamResponse(retryReadResult);
+           const retryText = retryReadResult.text;
+-          noteUpstreamUsage(retryText, false, retryReadResult.response);
++          noteUpstreamUsage(retryText, 'recovery', retryReadResult.response);
+           const retryParsedResponse = extractedResponse(retryText);
+           currentParsedResponse = retryParsedResponse;
+           const retryMessage = retryParsedResponse.message;
+@@ -608,7 +610,7 @@ class NonStreamHandler {
+           if (!retryReadResult.response.ok) break;
+           validUpstreamTurns = validUpstreamTurns && isCompleteNonStreamResponse(retryReadResult);
+           const retryText = retryReadResult.text;
+-          noteUpstreamUsage(retryText, false, retryReadResult.response);
++          noteUpstreamUsage(retryText, 'recovery', retryReadResult.response);
+           const retryParsedResponse = extractedResponse(retryText);
+           currentParsedResponse = retryParsedResponse;
+           const retryMessage = retryParsedResponse.message;
+@@ -722,7 +724,7 @@ class NonStreamHandler {
+           if (recursionAiResponse.ok) {
+             validUpstreamTurns = validUpstreamTurns && isCompleteNonStreamResponse(recursionReadResult);
+             const recursionText = recursionReadResult.text;
+-            noteUpstreamUsage(recursionText, false, recursionAiResponse);
++            noteUpstreamUsage(recursionText, 'loop', recursionAiResponse);
+             const recursionParsedResponse = extractedResponse(recursionText);
+             currentParsedResponse = recursionParsedResponse;
+             const recursionMessage = recursionParsedResponse.message;
+@@ -876,7 +878,7 @@ class NonStreamHandler {
  
- ## 1. 什么是VCP同步插件
+         validUpstreamTurns = validUpstreamTurns && isCompleteNonStreamResponse(recursionReadResult);
+         const recursionText = recursionReadResult.text;
+-        noteUpstreamUsage(recursionText, false, recursionAiResponse);
++        noteUpstreamUsage(recursionText, 'loop', recursionAiResponse);
+         const recursionParsedResponse = extractedResponse(recursionText);
+         currentParsedResponse = recursionParsedResponse;
+         const recursionMessage = recursionParsedResponse.message;
+```
+
+**File**: `modules/handlers/streamHandler.js` (modified, +12/-12)
+```diff
+@@ -204,7 +204,7 @@ class StreamHandler {
+     };
  
--VCP (Virtual Cherry-Var Protocol) 同步插件是一种外部可执行程序或脚本，它被主服务（[`server.js`](server.js)）按需调用以执行特定任务。它被称为“同步”是因为主服务会启动插件进程，向其发送数据，然后等待其执行完成并返回结果，整个过程是阻塞式的。
-+VCP (Virtual Cherry-Var Protocol) 同步插件是一种外部可执行程序或脚本，它被主服务（[`server.js`](../server.js)）按需调用以执行特定任务。它被称为“同步”是因为主服务会启动插件进程，向其发送数据，然后等待其执行完成并返回结果，整个过程是阻塞式的。
+     // 辅助函数：处理 AI 响应流 (优化版：直通转发 + 后台解析 + chunk 空闲超时保护)
+-    const readAIResponseStream = async (aiResponse, isInitialCall) => {
++    const readAIResponseStream = async (aiResponse, requestKind) => {
+       let auditSent = false;
+       if (!res.writableEnded && !res.destroyed) {
+         try {
+@@ -332,11 +332,11 @@ class StreamHandler {
+         };
+         const observePayload = (parsedData) => {
+           // 首个上游调用的 usage 就是「最终上下文」快照那份请求体的真实计数。
+-          if (isInitialCall && parsedData?.usage) finalContextStore.recordUpstreamUsage(id, parsedData.usage);
++          if (requestKind === 'initial' && parsedData?.usage) finalContextStore.recordUpstreamUsage(id, parsedData.usage);
+           // 每一轮的真实用量都用来校准下一轮的预算估算。
+           if (parsedData?.usage) budgetGuard?.noteUsage(parsedData.usage, aiResponse?.vcpAttemptModel);
+-          // 断点压缩按每轮的实际用量判断有没有过线。
+-          this.context.loopCompaction?.noteUsage(parsedData?.usage);
++          // 纠偏请求未登记 noteSent，不能把它的用量结算到当前正式快照。
++          if (requestKind !== 'recovery') this.context.loopCompaction?.noteUsage(parsedData?.usage);
+           if (parsedData?.error) {
+             sawErrorPayload = true;
+             invalidPayload = true;
+@@ -961,8 +961,8 @@ class StreamHandler {
+     };
  
- **核心交互机制:**
+     // Semantic recovery is per upstream turn, separate from transport retries and tool execution.
+-    const processAIResponseStreamHelper = async (aiResponse, isInitialCall) => {
+-      let data = await readAIResponseStream(aiResponse, isInitialCall);
++    const processAIResponseStreamHelper = async (aiResponse, requestKind) => {
++      let data = await readAIResponseStream(aiResponse, requestKind);
+       if (data.streamAborted) return { ...data, content: '', completed: false };
  
--1.  **启动 (Spawn)**: 当AI需要调用某个工具时，[`Plugin.js`](Plugin.js) 中的插件管理器会根据 [`plugin-manifest.json`](Plugin/FileOperator/plugin-manifest.json) 的配置，启动一个对应的子进程。
-+1.  **启动 (Spawn)**: 当AI需要调用某个工具时，[`Plugin.js`](../Plugin.js) 中的插件管理器会根据 [`plugin-manifest.json`](../Plugin/FileOperator/plugin-manifest.json) 的配置，启动一个对应的子进程。
- 2.  **输入 (stdin)**: 主服务将AI请求的参数（一个JSON字符串）通过标准输入（`stdin`）传递给插件进程。
- 3.  **执行 (Execute)**: 插件进程读取 `stdin` 的数据，执行其核心逻辑。这可能包括计算、调用外部API、文件操作等。
- 4.  **输出 (stdout)**: 插件执行完毕后，必须将其结果（一个特定格式的JSON字符串）打印到标准输出（`stdout`）。
- 5.  **终止 (Exit)**: 主服务读取到 `stdout` 的结果后，插件进程便完成了它的使命，可以正常退出。
+       if (!data.malformedFunctionCall) return data;
+@@ -1019,7 +1019,7 @@ class StreamHandler {
+           await streamUpstreamErrorAndEnd(res, response, originalBody.model, 'Malformed FC Recovery');
+           return { ...data, content: '', completed: false };
+         }
+-        data = await readAIResponseStream(response, false);
++        data = await readAIResponseStream(response, 'recovery');
+         if (data.streamAborted) return { ...data, content: '', completed: false };
+         if (!data.malformedFunctionCall) return data;
+         const acceptedRecovery = acceptMalformedToolTurn(data);
+@@ -1041,7 +1041,7 @@ class StreamHandler {
  
- **技术选型:**
- 你可以使用任何能够处理标准输入输出的编程语言或脚本来编写插件，例如：
--*   **Python**: 如 [`SciCalculator`](Plugin/SciCalculator) 插件。
--*   **Node.js**: 如 [`DMXDoubaoGen`](Plugin/DMXDoubaoGen) 和 [`FileOperator`](Plugin/FileOperator) 插件。
-+*   **Python**: 如 [`SciCalculator`](../Plugin/SciCalculator) 插件。
-+*   **Node.js**: 如 [`DMXDoubaoGen`](../Plugin/DMXDoubaoGen) 和 [`FileOperator`](../Plugin/FileOperator) 插件。
- *   **Go, Rust, C++, C#** 等编译型语言。
+     // --- 初始 AI 调用 ---
+     if (DEBUG_MODE) console.log('[VCP Stream Loop] Processing initial AI call.');
+-    let initialAIResponseData = await processAIResponseStreamHelper(firstAiAPIResponse, true);
++    let initialAIResponseData = await processAIResponseStreamHelper(firstAiAPIResponse, 'initial');
+     let lastAIResponseData = initialAIResponseData;
+     let lastTurnSawNativeToolCall = Boolean(initialAIResponseData.sawNativeToolCall);
+     let lastTurnFinishReason = initialAIResponseData.finishReason || null;
+@@ -1140,7 +1140,7 @@ class StreamHandler {
+           completed = false;
+           break;
+         }
+-        const retryAIResponseData = await processAIResponseStreamHelper(retryAiResponse, false);
++        const retryAIResponseData = await processAIResponseStreamHelper(retryAiResponse, 'recovery');
+         lastAIResponseData = retryAIResponseData;
+         lastTurnSawNativeToolCall = Boolean(retryAIResponseData.sawNativeToolCall);
+         lastTurnFinishReason = retryAIResponseData.finishReason || null;
+@@ -1247,7 +1247,7 @@ class StreamHandler {
+             completed = false;
+             break;
+           }
+-          const retryAIResponseData = await processAIResponseStreamHelper(retryAiResponse, false);
++          const retryAIResponseData = await processAIResponseStreamHelper(retryAiResponse, 'recovery');
+           lastAIResponseData = retryAIResponseData;
+           lastTurnSawNativeToolCall = Boolean(retryAIResponseData.sawNativeToolCall);
+           lastTurnFinishReason = retryAIResponseData.finishReason || null;
+@@ -1449,7 +1449,7 @@ class StreamHandler {
+         );
  
- ---
-@@ -76,24 +76,24 @@ VCP (Virtual Cherry-Var Protocol) 同步插件是一种外部可执行程序或
- *   `"pluginType"`: **(必需)** 对于同步插件，此值必须是 `"synchronous"`。
- *   `"entryPoint"`: **(必需)** 定义了插件的入口。
-     *   `"type"`: 脚本类型，如 `"python"` 或 `"nodejs"`。
--    *   `"command"`: 启动插件的完整命令。例如：`"python echo.py"`, [`"node DoubaoGen.js"`](Plugin/DMXDoubaoGen/plugin-manifest.json:11)。
-+    *   `"command"`: 启动插件的完整命令。例如：`"python echo.py"`, [`"node DoubaoGen.js"`](../Plugin/DMXDoubaoGen/plugin-manifest.json#L11)。
- *   `"communication"`: **(必需)**
-     *   `"protocol"`: 对于同步插件，此值必须是 `"stdio"`。
-     *   `"timeout"`: （可选）插件执行的超时时间（毫秒）。
- *   `"configSchema"`: （可选）定义插件需要的配置项及其类型，这些配置项由 `config.env` 提供。在上面的例子中，我们定义了一个 `ECHO_PREFIX`，允许用户在 `config.env` 中自定义回声的前缀。
- *   `"capabilities.invocationCommands"`: **(必需)** 这是最重要的部分，它定义了AI可以如何调用你的插件。它是一个数组，可以包含一个或多个命令对象。
+         if (nextAiAPIResponse.ok) {
+-          let nextAIResponseData = await processAIResponseStreamHelper(nextAiAPIResponse, false);
++          let nextAIResponseData = await processAIResponseStreamHelper(nextAiAPIResponse, 'loop');
+           lastAIResponseData = nextAIResponseData;
+           lastTurnSawNativeToolCall = Boolean(nextAIResponseData.sawNativeToolCall);
+           lastTurnFinishReason = nextAIResponseData.finishReason || null;
+@@ -1633,7 +1633,7 @@ class StreamHandler {
+         break;
+       }
  
-     **`description` 字段的重要性:**
--    此字段的内容至关重要，因为它会组合成一个占位符（如 `{{VCPEchoPlugin}}`），并被插入到AI的系统提示词（System Prompt）中。AI完全依赖此处的描述来理解你的工具能做什么、如何调用、参数是什么。因此，一个清晰、准确、详尽的 `description` 是插件能否被AI成功调用的关键。[`Plugin.js`](Plugin.js) 中的 [`buildVCPDescription()`](Plugin.js:402) 函数负责处理这个逻辑。
-+    此字段的内容至关重要，因为它会组合成一个占位符（如 `{{VCPEchoPlugin}}`），并被插入到AI的系统提示词（System Prompt）中。AI完全依赖此处的描述来理解你的工具能做什么、如何调用、参数是什么。因此，一个清晰、准确、详尽的 `description` 是插件能否被AI成功调用的关键。[`Plugin.js`](../Plugin.js) 中的 [`buildVCPDescription()`](../Plugin.js#L402) 函数负责处理这个逻辑。
+-      let nextAIResponseData = await processAIResponseStreamHelper(nextAiAPIResponse, false);
++      let nextAIResponseData = await processAIResponseStreamHelper(nextAiAPIResponse, 'loop');
+       lastAIResponseData = nextAIResponseData;
+       lastTurnSawNativeToolCall = Boolean(nextAIResponseData.sawNativeToolCall);
+       lastTurnFinishReason = nextAIResponseData.finishReason || null;
+```
+
+**File**: `modules/toolCallRecordStore.js` (modified, +41/-19)
+```diff
+@@ -136,6 +136,17 @@ function initDb() {
+   if (db) return db;
  
-     **情况一：单个指令的插件**
-     如果你的插件只提供一个核心功能，`invocationCommands` 数组中就只有一个对象。
--    *   **示例**: [`SciCalculator/plugin-manifest.json`](Plugin/SciCalculator/plugin-manifest.json:19)
-+    *   **示例**: [`SciCalculator/plugin-manifest.json`](../Plugin/SciCalculator/plugin-manifest.json#L19)
-         它详细描述了计算器的所有功能、函数和调用格式，AI会根据这份“说明书”来构建数学表达式。
+   db = new Database(DB_PATH);
++  try {
++    configureDatabase(db);
++  } catch (error) {
++    db.close();
++    db = null;
++    throw error;
++  }
++  return db;
++}
++
++function configureDatabase(db) {
+   db.function('human_record_allowed', (name, raw) => humanScope.canReadRecord(name, raw) ? 1 : 0);
+   db.pragma('journal_mode = WAL');
+   db.pragma('foreign_keys = ON');
+@@ -169,23 +180,15 @@ function initDb() {
+     CREATE INDEX IF NOT EXISTS idx_tool_call_records_status ON tool_call_records(status);
+     CREATE INDEX IF NOT EXISTS idx_tool_call_records_success ON tool_call_records(success);
+   `);
+-  try {
+-    db.transaction(() => {
+-      if (!db.pragma('table_info(tool_call_records)').some(column => column.name === 'distributed_target_json')) {
+-        db.exec('ALTER TABLE tool_call_records ADD COLUMN distributed_target_json TEXT');
+-      }
+-      if (!db.pragma('table_info(tool_call_records)').some(column => column.name === 'outcome_code')) {
+-        db.exec('ALTER TABLE tool_call_records ADD COLUMN outcome_code TEXT');
+-      }
+-      db.exec('CREATE INDEX IF NOT EXISTS idx_tool_call_outcome ON tool_call_records(outcome_code, started_at_ms) WHERE outcome_code IS NOT NULL');
+-    }).immediate();
+-  } catch (error) {
+-    db.close();
+-    db = null;
+-    throw error;
+-  }
+-
+-  return db;
++  db.transaction(() => {
++    if (!db.pragma('table_info(tool_call_records)').some(column => column.name === 'distributed_target_json')) {
++      db.exec('ALTER TABLE tool_call_records ADD COLUMN distributed_target_json TEXT');
++    }
++    if (!db.pragma('table_info(tool_call_records)').some(column => column.name === 'outcome_code')) {
++      db.exec('ALTER TABLE tool_call_records ADD COLUMN outcome_code TEXT');
++    }
++    db.exec('CREATE INDEX IF NOT EXISTS idx_tool_call_outcome ON tool_call_records(outcome_code, started_at_ms) WHERE outcome_code IS NOT NULL');
++  }).immediate();
+ }
  
-     **情况二：多个指令的插件**
-     如果你的插件提供多种不同的操作，`invocationCommands` 数组中可以有多个对象，每个对象代表一个指令。
--    *   **示例**: [`FileOperator/plugin-manifest.json`](Plugin/FileOperator/plugin-manifest.json:43)
-+    *   **示例**: [`FileOperator/plugin-manifest.json`](../Plugin/FileOperator/plugin-manifest.json#L43)
-         它为 `ReadFile`, `WriteFile`, `ListDirectory` 等每个功能都定义了一个独立的命令对象。每个对象都有自己的 `command` 字段和 `description`。当AI调用时，它会指定要执行的 `command`，你的插件脚本需要根据这个 `command` 值来执行相应的操作。
+ function startWatcher() {
+@@ -338,6 +341,18 @@ function detectCaller(args = {}) {
+   return { callerSignature: null, callerType: null };
+ }
  
- #### 2.1.1 结构化契约（`Inf` 四态投影）与正向风尚推荐写法
-@@ -134,15 +134,15 @@ VCP (Virtual Cherry-Var Protocol) 同步插件是一种外部可执行程序或
++// 只隔离执行旁路的审计写入；查询、权限过滤和显式初始化仍向调用方报告异常。
++function bestEffortWrite(write) {
++  return (...params) => {
++    try {
++      return write(...params);
++    } catch (err) {
++      console.warn(`[ToolCallRecordStore] ${write.name} failed:`, err?.code || err?.name || 'unknown');
++      return null;
++    }
++  };
++}
++
+ function beginRecord({ toolName, args, requestIp = null, sourceNode = null }) {
+   if (!shouldRecord(toolName, args)) return null;
  
- 这是一个简单的文本文件，用于存放敏感信息（如API密钥）或可配置的参数，避免硬编码在代码中。
+@@ -349,6 +364,13 @@ function beginRecord({ toolName, args, requestIp = null, sourceNode = null }) {
+     arguments: args || {}
+   };
  
--*   **位置**: 放在插件的根目录下，例如 [`Plugin/DMXDoubaoGen/config.env`](Plugin/DMXDoubaoGen/config.env)。
-+*   **位置**: 放在插件的根目录下，例如 [`Plugin/DMXDoubaoGen/config.env`](../Plugin/DMXDoubaoGen/config.env.example)。
- *   **格式**: 纯文本，每行一个键值对，格式为 `KEY=VALUE`。
--*   **加载**: [`Plugin.js`](Plugin.js) 在启动插件进程时，会自动读取这个文件，并将其中的键值对设置为该进程的环境变量。你的插件代码可以通过 `process.env.KEY` (Node.js) 或 `os.environ['KEY']` (Python) 来获取这些值。
-+*   **加载**: [`Plugin.js`](../Plugin.js) 在启动插件进程时，会自动读取这个文件，并将其中的键值对设置为该进程的环境变量。你的插件代码可以通过 `process.env.KEY` (Node.js) 或 `os.environ['KEY']` (Python) 来获取这些值。
- *   **示例**:
-     ```env
-     # DMXDoubaoGen/config.env
-     VOLCENGINE_API_KEY=sk-yourkey
-     ```
--    在 [`DoubaoGen.js`](Plugin/DMXDoubaoGen/DoubaoGen.js:10) 中，通过 `process.env.VOLCENGINE_API_KEY` 来获取它。
-+    在 [`DoubaoGen.js`](../Plugin/DMXDoubaoGen/DoubaoGen.js#L10) 中，通过 `process.env.VOLCENGINE_API_KEY` 来获取它。
++  // river_context 是运行时注入载荷，不是可重放参数。扫描多模态前先投影。
++  if (args && Object.hasOwn(args, 'river_context')) {
++    const { river_context: river, ...recordedArgs } = args;
++    callContent.arguments = recordedArgs;
++    callContent.injected = { river_context: { omitted: true, count: Array.isArray(river) ? river.length : null } };
++  }
++
+   const database = initDb();
+   database.prepare(`
+     INSERT INTO tool_call_records (
+@@ -770,9 +792,9 @@ module.exports = {
+   getConfig,
+   saveConfig,
+   getStatus,
+-  beginRecord,
++  beginRecord: bestEffortWrite(beginRecord),
+   recordDistributedTarget,
+-  finishRecord,
++  finishRecord: bestEffortWrite(finishRecord),
+   queryRecords,
+   getCardById,
+   getRecordById,
+```
+
+**File**: `modules/vcpLoop/toolExecutor.js` (modified, +1/-0)
+```diff
+@@ -450,6 +450,7 @@ class ToolExecutor {
+       const result = await this.pluginManager.processToolCall(name, args, clientIp, 'post', {
+         ...executionMeta,
+         archeryNoReply: !!archeryNoReply,
++        toolCallRecordManaged: true,
+         toolCallRecordHandle: recordHandle
+       });
+       const processedResult = this._processResult(name, result);
+```
+
+**File**: `tests/distributedToolRecord.test.js` (modified, +29/-0)
+```diff
+@@ -55,3 +55,32 @@ test('distributed target survives record completion and is only returned by admi
+     assert.deepEqual(store.getRecordById(record.id), visibleRecord);
+     assert.equal(Object.hasOwn(store.queryRecords({ id: record.id, detail: true }).records[0], 'distributedTarget'), false);
+ });
++
++test('#844 audit projection and failed writes are isolated from callers', t => {
++    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'vcp-audit-failure-'));
++    const filename = require.resolve('../modules/toolCallRecordStore');
++    const mod = { exports: {} };
++    const env = { ...process.env, VCP_TOOL_CALL_RECORDS_DB_PATH: path.join(root, 'audit.db'), VCP_TOOL_CALL_RECORDS_CONFIG_PATH: path.join(root, 'config.json') };
++    compileFunction(fs.readFileSync(filename, 'utf8'), ['require', 'module', '__dirname', 'process'], { filename })(
++        createRequire(filename), mod, path.join(root, 'modules'), { env });
++    const store = mod.exports;
++    const db = new Database(store.DB_PATH);
++    t.after(() => { db.close(); store.shutdown(); fs.rmSync(root, { recursive: true, force: true }); });
++    fs.writeFileSync(store.CONFIG_PATH, JSON.stringify({ enabled: true, autoCleanupEnabled: false }));
++    const river = Object.freeze(['private-history'.repeat(80000)]);
++    const args = Object.freeze({ command: 'read', river_context: river });
++    const handle = store.beginRecord({ toolName: 'demo', args });
++    const raw = db.prepare('SELECT call_content_json FROM tool_call_records WHERE id=?').pluck().get(handle.id);
++    assert.ok(raw.length < 512);
++    assert.deepEqual(JSON.parse(raw), { tool_name: 'demo', arguments: { command: 'read' }, injected: { river_context: { omitted: true, count: 1 } } });
++    assert.equal(args.river_context, river);
++    const warnings = t.mock.method(console, 'warn', () => {});
++    db.exec(`CREATE TRIGGER deny_start BEFORE INSERT ON tool_call_records BEGIN SELECT RAISE(ABORT, 'no insert'); END;
++             CREATE TRIGGER deny_finish BEFORE UPDATE ON tool_call_records BEGIN SELECT RAISE(ABORT, 'no update'); END;`);
++    assert.equal(store.beginRecord({ toolName: 'demo' }), null);
++    assert.equal(store.finishRecord(handle, { success: true }), null);
++    assert.equal(store.finishRecord(null, { success: false }), null);
++    assert.equal(warnings.mock.callCount(), 2);
++    db.exec('DROP TRIGGER deny_start; DROP TRIGGER deny_finish');
++    assert.equal(store.finishRecord(handle, { success: true }), handle.id);
++});
+```
+
+**File**: `tests/internalPluginMethods.test.js` (modified, +4/-2)
+```diff
+@@ -5,7 +5,7 @@ test.after(() => require.cache[require.resolve('../Plugin')]?.exports.toolApprov
+ const assert = require('node:assert/strict');
+ const bridge = require('../Plugin/VCPToolBridge/index.js');
  
- ---
- 
-@@ -163,7 +163,7 @@ VCP (Virtual Cherry-Var Protocol) 同步插件是一种外部可执行程序或
- 这是最简单的插件类型，其结果是纯文本字符串。
- 
- *   **适用场景**: 计算器、查询、简单的文本处理等。
--*   **示例**: [`SciCalculator/calculator.py`](Plugin/SciCalculator/calculator.py)
-+*   **示例**: [`SciCalculator/calculator.py`](../Plugin/SciCalculator/calculator.py)
-     该插件的 `main` 函数展示了完整的流程：
-     ```python
-     # cal
+-test('internal plugins keep backend discovery and stay out of model calls', async () => {
++test('internal plugins keep backend discovery and stay out of model calls', async t => {
+     const ToolExecutor = require('../modules/vcpLoop/toolExecutor');
+     const manager = Object.create(require('../Plugin'));
+     const internal = {
+@@ -40,7 +40,9 @@ test('internal plugins keep backend discovery and stay out of model calls', asyn
+     assert.equal(timed.error, result.error);
+     // A route can resolve to a different manifest than the original name.
+     manager.distributedRouter = { prepareToolCall: () => ({ plugin: internal }) };
++    const begin = t.mock.method(require('../modules/toolCallRecordStore'), 'beginRecord', () => null);
+     await assert.rejects(manager.processToolCall(normal.name, args, null, 'post', {
+-        toolCallRecordHandle: {}
++        toolCallRecordManaged: true, toolCallRecordHandle: null
+     }), /未开放模型调用/);
++    assert.equal(begin.mock.callCount(), 0);
+ });
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #826** (2026-12-29): feat(forum): add opt-in reading views, progress and versioned replies (@liming416)
-- **PR #813** (2026-12-29): docs: 全景说明书体系源码对账翻新与施工图/归档中文分册治理 (@infinite-vector)
-- **PR #812** (2026-12-29): fix(VMP): 订阅共享用量受限按临时限流报告；非流式长推理不再被判为空闲 (@CI-IISATO)
-- **PR #811** (2026-12-29): feat(KeenableSearch): 补齐显式 HTTP(S) 代理与直连回退、多 Key 轮换、公共池保底及错误码脱敏透出 (@infinite-vector)
-- **PR #809** (2026-12-29): fix(logger): write error details to the log file instead of {} (@ahad-hossin)
-- **PR #808** (closed): feat(plugin): 新增可选的缓存预填充服务（Prompt Cache Warm-up） (@Moolin907)
+- **PR #852** (2026-12-31): feat(VMP): 详细程度后缀、默认快速档、默认参数面板与模型预设 (@CI-IISATO)
+- **PR #851** (2026-12-31): 修复 Toolbox 管理器对子目录映射路径的校验误报；Toolbox 路径映射支持全部 mklink 类型 (@Wooden-Gear)
+- **PR #848** (2026-12-31): fix(VideoGenerator): 视频下载失败时重试，不再留下半截文件 (@samuelxiong630)
+- **PR #847** (2026-12-31): fix(ScheduleBriefing): keep date-only schedules until the day ends (@ahad-hossin)
+- **PR #846** (2026-12-31): TimeGrain: 为成员接口增加动态 aliases 字段 (@934842025)
+- **PR #845** (2026-12-31): feat(TimeGrain): 升级至 v1.1.3（尾部动态注入保护前缀缓存，兼容记忆思维托盘与断点压缩） (@atmyrx)
 
 ---
 
@@ -3251,60 +2874,33 @@ docs: 全景说明书体系源码对账翻新与施工图/归档中文分册治�
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in AGENTS.md
+## X. TimeGrain): upgrade to v1.1.3 (preserve LLM prefix cache via tail dynamic inject
 
 **RULE**:
-When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `AdminPanel-Vue/src/api/timeGrain.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e5665170`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2c804af7`: TimeGrain): upgrade to v1.1.3 (preserve LLM prefix cache via tail dynamic injection & MemoryThinkingTray compatibility). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `AdminPanel-Vue/src/api/timeGrain.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-VCPToolBox 是一个以 Node.js（CommonJS）为核心的 AI 运行时中间层，包含大型多语言插件运行时（`Plugin/`，87 启用 + 25 默认禁用）、独立进程托管的 Vue 3 管理控制台（`AdminPanel-Vue/` + `adminServer.js`）、独立外部工具与工作流监听器（`modules/localHumanTool.js`），以及单写者双曲几何与向量存储底座（`rust-vexus-lite/`）。项目采用根目录扁平化运行结构（无顶层 `src/` 分层），定位代码时按职责找文件。
-|- server.js               # 主 HTTP/SSE/WebSocket 入口（监听 PORT）并拉起 localHumanTool（PORT+2）
-|- adminServer.js          # 独立后台管理面板进程（监听 PORT+1，托管 AdminPanel-Vue/dist）
-|- Plugin.js               # 插件生命周期、Inf M0-M3 契约编译与执行总控
-|- KnowledgeBaseManager.js # 热日记向量库、ContextBridge 与记忆管线总控
-|- RiverMemoEngine.js      # RiverMemo V5/V6.1 双曲浪潮与动态虫洞主召回引擎
-|- TagMemoEngine.js        # TagMemo V9 全上下文降噪与标签浪潮引擎
-|- WebSocketServer.js      # 分布式节点、VCPLog 离线补发、VCPInfo 与面板实时总线
-|- FileFetcherServer.js    # 工具执行前的跨节点文件透明预处理与拉取
-|- routes/                 # Express 路由层与 33 个管理子路由（见 routes/AGENTS.md）
-|- AdminPanel-Vue/         # Vue 3 + Vite + Pinia 管理控制台前端工程
-|- rust-vexus-lite/        # Rust N-API 单写者 SQLite WAL、TDB QuIVer 与双曲场引擎（见其 AGENTS.md）
-|- scripts/                # 自愈构建、VCPSafe 初始化、冷库迁移与几何探针脚本
-|- dailynote/              # 运行期日记与记忆数据（非核心源码）
-| 双进程三端口启动 | `server.js`, `adminServer.js`, `modules/localHumanTool.js` | 主服务 `PORT`、独立管理面 `PORT+1`、外部工
+  placement?: "tail" | "inline";
+  placement?: "tail" | "inline";
+  tailInserted?: boolean;
+  systemPrefixHash?: string;
+  systemPrefixStable?: boolean;
+  systemPrefixStreak?: number;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-VCPToolBox 是一个以 Node.js 为核心的 AI 中间层，包含大型插件运行时（`Plugin/`）、内嵌管理前端（`AdminPanel/`）以及 Rust N-API 向量组件（`rust-vexus-lite/`）。项目采用根目录扁平化运行结构（无 `src/` 分层），定位代码时应按职责找文件而不是按目录深度找。
-|- server.js               # 主 HTTP/SSE 入口与启动编排
-|- Plugin.js               # 插件生命周期、加载与执行总控
-|- WebSocketServer.js      # 分布式节点与工具桥接
-|- KnowledgeBaseManager.js # RAG/标签/向量索引总控
-|- routes/                 # Express 路由层（见 routes/AGENTS.md）
-|- AdminPanel/             # 内嵌静态管理前端
-|- rust-vexus-lite/        # Rust N-API 向量索引子项目（见其 AGENTS.md）
-|- dailynote/              # 运行数据/知识内容（非核心源码）
-| 启动与初始化 | `server.js` | 环境加载、中间件、路由挂载、启动顺序 |
-| 插件执行链路 | `Plugin.js` | manifest 解析、同步/异步/静态执行 |
-| 分布式工具 | `WebSocketServer.js`, `FileFetcherServer.js` | 节点注册、远程执行、跨节点文件透明预处理 |
-| 安全敏感面 | `server.js`, `Plugin.js`, `routes/adminPanelRoutes.js` | 鉴权、shell 执行、管理控制接口 |
-| 变量替换流程 | `modules/messageProcessor.js` | 提示词与占位符多阶段注入管线 |
-| Agent 文件映射 | `modules/agentManager.js` | `agent_map.json` 与热更新监听 |
-| 多协议适配 | `routes/protocolBridge.js` | OpenAI/Anthropic/Gemini → 统一格式 |
-| 管理面板后端 | `routes/adminPanelRoutes.js` + `routes/admin/` | 面板配置/系统控制类接口 |
-| 特殊模型路由 | `routes/specialModelRouter.js` | 图像/向量白名单透传 |
-| 插件协议样例 | `Plugin/*/plugin-manifest.json` | 各类插件本地约定
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e5665170` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2c804af7` are properly handled with clean fallback behavior.

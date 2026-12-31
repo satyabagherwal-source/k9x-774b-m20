@@ -23100,3 +23100,6 @@
 | `CYCLE-20261231-FYZG` | `2026-12-31T12:26:35.356Z` | `meituan-longcat/LongCat-2.5` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16786, Rule 16787, Rule 16788` | Yes (`c204b3fb...`) |
 | `CYCLE-2026-12-31-PROJ-EVOLVE` | `2026-12-31T12:27:13.792Z` | `hf-meituan-longcat-longcat-2.5` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-8072F0AB` [Domain H] | Yes (`8c59cf78...`) |
 | `CYCLE-20261231-71EL` | `2026-12-31T12:47:38.205Z` | `chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized-learnings.md` | Yes (`61493736...`) |
+| `CYCLE-20261231-QTM1` | `2026-12-31T13:03:01.225Z` | `Edge0/Edge0-145B-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-edge0-edge0-145b-nvfp4-learnings.md` | Yes (`804e38ea...`) |
+| `CYCLE-20261231-QVSG` | `2026-12-31T13:03:04.048Z` | `ntex-rs/ntex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16789` | Yes (`41f19721...`) |
+| `CYCLE-20261231-R5U3` | `2026-12-31T13:03:17.067Z` | `lioensky/VCPToolBox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16790` | Yes (`9a2cf202...`) |

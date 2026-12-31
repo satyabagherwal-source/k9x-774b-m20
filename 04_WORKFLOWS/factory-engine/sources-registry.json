@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-31T12:47:48.981Z",
-    "lastVerified": "2026-12-31T12:47:48.981Z",
+    "lastChecked": "2026-12-31T13:03:21.637Z",
+    "lastVerified": "2026-12-31T13:03:21.637Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -183,8 +183,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-31T11:44:11.138Z",
-    "lastVerified": "2026-12-31T11:44:11.138Z",
+    "lastChecked": "2026-12-31T13:03:11.911Z",
+    "lastVerified": "2026-12-31T13:03:11.911Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1440,9 +1440,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-12-31T03:48:38.583Z",
+    "lastChecked": "2026-12-31T13:03:07.291Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-12-31T03:48:38.583Z"
+    "lastVerified": "2026-12-31T13:03:07.291Z"
   },
   "valeriansaliou-sonic": {
     "name": "sonic",
@@ -3109,14 +3109,14 @@
     "officialUrl": "https://github.com/lioensky/VCPToolBox",
     "sourceType": "github",
     "technology": "JavaScript",
-    "lastChecked": "2026-12-29T23:59:32.664Z",
-    "lastVerified": "2026-12-29T23:59:32.664Z",
+    "lastChecked": "2026-12-31T13:03:14.782Z",
+    "lastVerified": "2026-12-31T13:03:14.782Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-lioensky-vcptoolbox",
-    "contentHash": "0d8eedb26ffa3bba5f22fdfd8b519bc798e96a629c61493d96677349ff886917",
+    "contentHash": "9a2cf202b16729d7ec77f953ebd81dc41b6c0b0f0456b56591cd1da4e7cb5e43",
     "promotedRulesCount": 1,
-    "recentFixesCount": 10,
+    "recentFixesCount": 15,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5231,9 +5231,9 @@
   "benoitvallon-react-native-nw-react-calculator": {
     "name": "react-native-nw-react-calculator",
     "officialUrl": "https://github.com/benoitvallon/react-native-nw-react-calculator",
-    "lastChecked": "2026-12-27T07:07:26.392Z",
+    "lastChecked": "2026-12-31T13:03:02.236Z",
     "revisionIdentifier": "4f9628fa",
-    "lastVerified": "2026-12-27T07:07:26.392Z"
+    "lastVerified": "2026-12-31T13:03:02.236Z"
   },
   "bridgecrewio-checkov": {
     "name": "checkov",
@@ -5305,9 +5305,9 @@
   "orange-cyberdefense-goad": {
     "name": "GOAD",
     "officialUrl": "https://github.com/Orange-Cyberdefense/GOAD",
-    "lastChecked": "2026-12-30T03:13:51.299Z",
+    "lastChecked": "2026-12-31T13:03:04.808Z",
     "revisionIdentifier": "74af01eb",
-    "lastVerified": "2026-12-30T03:13:51.299Z"
+    "lastVerified": "2026-12-31T13:03:04.808Z"
   },
   "cockroachdb-cockroach": {
     "name": "cockroach",
@@ -5628,14 +5628,14 @@
     "officialUrl": "https://github.com/ntex-rs/ntex",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-29T11:46:49.675Z",
-    "lastVerified": "2026-12-29T11:46:49.675Z",
+    "lastChecked": "2026-12-31T13:03:01.722Z",
+    "lastVerified": "2026-12-31T13:03:01.722Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-ntex-rs-ntex",
-    "contentHash": "cbed2b33392e66ed7e18fd7880c80ea4ccf1212373a04838bf2e00c287ec18e3",
-    "promotedRulesCount": 0,
-    "recentFixesCount": 4,
+    "contentHash": "41f19721baac295ad32485a2b5dd6c97fb0670092a60c0bd86bbd02e2d5cb38c",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -14427,6 +14427,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-chatrlabs-qwen-image-2-1-uncensored-omni-quantized",
     "contentHash": "614937363a8455ae0bd09f70f551961ba20301b1a5d14a2275d137013887c8f6",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-edge0-edge0-145b-nvfp4": {
+    "name": "Edge0/Edge0-145B-NVFP4",
+    "officialUrl": "https://huggingface.co/Edge0/Edge0-145B-NVFP4",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-31T13:02:59.992Z",
+    "lastVerified": "2026-12-31T13:02:59.992Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-edge0-edge0-145b-nvfp4",
+    "contentHash": "804e38eaea3ba0cab78a8b90ea454c3bddec59b1e710e59b7aa6daf55f92c46f",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

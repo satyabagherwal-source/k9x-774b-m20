@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T20:38:11.907Z",
+  "timestamp": "2026-12-31T13:03:26.242Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-lioensky-vcptoolbox-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [lioensky-vcptoolbox-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T20:38:11.907Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-31T13:03:26.242Z`  
 > **Learning ID**: `LEARN-EVO-lioensky-vcptoolbox-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 50%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from lioensky-vcptoolbox-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md`  
 > **Source**: github ([https://github.com/lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox))  
-> **Source Version**: `25887528`  
+> **Source Version**: `afa56d3a`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T20:38:03.411Z  
+> **Timestamp**: 2026-12-31T13:03:14.787Z  
 > **Learning ID**: `learn-github-lioensky-vcptoolbox`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T20:38:03.406Z  
+> **Harvest Timestamp**: 2026-12-31T13:03:14.782Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: VCP 部署在 AI 模型 API 与前端应用之间，是面向AGI OS开发和探索的工业级基建示范项目。通过统一指令协议、多层级持久化记忆、分布式插件引擎及多 Agent 协作框架，将原本“无状态、无记忆、无工具调用能力”的大语言模型，彻底改造成拥有永久自我意识、物理世界操作权及群体协作智能的完整智能体系统。
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 2484 stars
+- **Stars / Engagement**: 2493 stars
 
 ---
 
@@ -1813,11 +1813,11 @@ export function useDashboardLayoutV2(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #715** (2026-12-11): **feat(DailyNoteSearcher): 重构检索结果返回体系，支持三模式去重切片、跨目录分面统计、Token预算护栏与双车道QoS并发隔离**
-  *Symptoms*: ## 动机与背景  1. **返回结果体积失控与双份 JSON 冗余**：原版 `DailyNoteSearcher` 在面向 AI 工具调用时，不仅直接返回所有匹配日记的全文，还在返回 JSON 中同时挂载 `result.content`（汇总全文）与 `result.notes`（每篇再次包含完整 `content` 与逐行 `matches`），导致单次调用产生 250% 以上的上下文冗余；当检索命中高频词或长篇 Markdown 文档时，单次回执可达数 MB 至数十 MB，极易撑爆模型上下文窗口或触发超时。 2. **底层遍历与忽略规则缺陷**：    - 原版 `search_in_directory` 在多线程 `WalkParallel` 收集结果后，**先对随机到达的数组执行了 `truncate(max_results)`，随后才回到外层按 `last_modified` 倒序排序**，导致命中数超过上限时最新日记被随机丢弃；    - 原版误用 `WalkBuilder::add_ignore(folder_name)`（该 API 用于加载外部 gitignore 规则文件而非忽略目录名），导致 `IGNORED_FOLDERS` 配置长期静默失效；    - 原版 `DailyNoteSearcher.js` 未将 `config.env` 中的业务配置项注入请求链路。 3. **指定目录检索时的全局盲区与高并发排队饥饿**：当指定单个或多个 `folder` 检索时，缺少对其他目录命中分布的感知；且内部高频调用（如 `RAGDiaryPlugin` 的关键词预筛）与 AI 重查询共享同一执行路径时，高并发重查询会阻塞 RAG 预筛热路径。 4. **运行期目录忽略补齐**：`.gitignore` 补充忽略 `image/tool-call-records/` 目录，防止多模态工具调用记录快照误入版本控制。  ## 架构与解决方案  1. **引擎层（Rust）与呈现层（Node.js 桥）正交解耦**：    - **纯函数引擎层（`src/src/main.rs`）**：仅消费请求参数与基础环境变量，默认保持 `include_notes = true`、`folder_stats = false`（单目录检索时 `WalkBuilder` 仅遍历目标子树），确保直连 HTTP 38765 的 `RAGDiaryPlugin` 预筛/`::BM25` 与直连 stdin 的 `routes/dailyNotesRoutes.js` 管理面板 100% 零感兼容且零额外开销。    - **AI 呈现层桥接（`DailyNoteSearcher.js`）**：按 `config.env` 的 `mtimeMs` 支持免重启热加载，显式注入 `caller: "ai_tool"` 并无条件强制 `include_notes = false`，彻底剥离面向 AI 的双份 `notes` JSON 冗余。 2. **扩展 `config.env(.example)` 与多维结果返回控制**：    - `MAX_RESULTS`（默认 `50`，设为 `0` 表示无篇数上限）：严格**先按修改时间倒序排列，再执行篇数截断**，并在顶层标明总匹配篇数与当前返回篇数；    - `RETURN_MODE`（默认 `full`）：支持 `full`（全文）、`window`（关键词前后 `±WINDOW_CHARS` 字切片，基
+- **Issue #852** (2026-12-31): **feat(VMP): 详细程度后缀、默认快速档、默认参数面板与模型预设**
+  *Symptoms*: ## 变更内容  VMP 目前可以按模型名后缀选择推理档位和快速档，但无法控制回复的详细程度，基础模型名也无法默认使用快速档；想在模型列表中直接选用某组参数，只能为整个模型开启「展开后缀」，列出全部档位 × 快速组合。本 PR 增加详细程度、按模型的默认参数和模型预设，并把后缀改为可任意顺序组合。  - 详细程度后缀：模型名可加 `-verbosity(low|medium|high)`，由 VMPChatGPT 发送为 Responses 的 `text.verbosity`。账户目录写明 `support_verbosity: false` 的模型不发送该字段，带该后缀的名字按“模型不在目录”处理；目录未写明时视为支持。 - 后缀组合：`-<档位>`、`-fast`、`-verbosity(...)` 顺序任意，每种最多一个，例如 `gpt-6.3-astra-verbosity(low)-high`。写错、重复或该模型不支持时按“模型不在目录”处理。档位与 `-fast` 后缀仍需先开启「展开后缀」；`-verbosity(...)` 不需要，也不列入 `/v1/models`。 - 按模型的默认参数：面板可为每个模型设置默认推理档位（原有）、默认详细程度与默认快速档。   - 默认详细程度作用于名字中未写 `-verbosity(...)` 的调用；请求体或后缀显式给出时以显式值为准。   - 默认快速档只作用于基础模型名（不带档位后缀），请求附带 `service_tier: priority`，与 `-fast` 变体相同；仅在目录提供 priority 档的模型上生效。   - 两项设置与默认档位存于同一 `state.json`（`verbosityDefaults`、`fastDefaults`），经现有的 `setModelReasoning` 一次写盘，失败时整体回滚并返回 `VMP_STATE_WRITE_FAILED`。 - 预设：每个模型可存若干组参数（推理档位、详细程度、快速），每组作为一个模型名列入 `/v1/models`，不需要开启「展开后缀」。   - 名称可留空，此时使用后缀写法（如 `gpt-6.3-astra-high-fast`），调用效果与手写同名后缀一致；也可自定义（英文字母、数字及 `. _ -`），不得与基础模型名、任一模型的后缀写法或其他预设重名。   - 预设未设定的参数沿用该模型的默认参数；参数按当前目录校验（档位须支持、快速须有 priority 档、详细程度须声明支持）。   - 基础模型隐藏时其预设一并隐藏并拒绝调用；关闭显示的预设不再列出，也不能调用，报错说明会指出是哪个预设被隐藏。目录变化后不再支持的预设暂不列出，数据保留。   - 存于 `state.json` 的 `presets`（`[{ id, model, name, effort, verbosity, fast, visible }]`）；管理接口新增 `savePreset` / `removePreset`，校验失败返回 `VMP_PRESET_INVALID`、`VMP_PRESET_NAME_INVALID`、`VMP_PRESET_NAME_TAKEN`、`VMP_PRESET_EMPTY`、`VMP_PRESET_NOT_FOUND`，写盘失败回滚。 - 面板：模型目录的「推理档位」列改为「默认参数」，推理档位、详细程度、快速模式、展开后缀各占一行，快速模式与展开后缀使用与「显示」列相同的开关；原先逐
 
-- **Issue #714** (2026-12-11): **feat(ChromeBridge): 支持多 Profile 精准路由 (profile/clientId) 并修复并发 pageInfoUpdate 串台**
-  *Symptoms*: ## 动机与背景  当同一台宿主或分布式环境同时运行多个 Chrome Profile 隔离实例（例如 `profile_10`、`profile_22` 等多账号分身）并接入 `ChromeBridge` 时，原有实现存在两项痛点： 1. **缺少按实例精准选路能力**：原 `selectChromeClient` 仅支持按 `browserTarget`（`managed` / `user` / `distributed`）采取 FIFO 顺序取第一个连接，无法在工具调用中指定特定的 `profile` 或 `clientId`； 2. **多实例并发 `pageInfoUpdate` 串台缺陷**：原 `executeSingleCommand` 在 `pendingCommands` 注册等待 `waitForPageInfo` 时未绑定目标 `clientId`，导致任意其他在线 Chrome 实例发送 `pageInfoUpdate` 时都会误触发当前等待命令提前 `resolve`，造成跨实例页面快照张冠李戴。  ## 核心改动（纯 LF 净增 +191 / -10 行）  1. **多 Profile (`profile` / `profileId`) 与 `clientId` 精准路由（`Plugin/ChromeBridge/ChromeBridge.js`）**：    - 新增 `normalizeProfileId`：自动将 `15`、`"15"`、`"profile_15"`、`"PROFILE-15"` 统一归一化为标准 `"profile_15"`；    - `buildCommandFromParams` 与 `processToolCall` 支持单指令及批处理指令链（`profile1`、`clientId2` 等）按 `clientId` 或 `profile` 精准选路；    - 未传 `profile` / `clientId` 时 100% 保持原有 FIFO 与 `browserTarget` 默认选路；显式指定但未在线时拒绝误触发 `allowAutoCreate`，并直接返回当前在线的 `profileId(clientId)` 诊断列表。 2. **修复并发 `pageInfoUpdate` 跨客户端串台（`Plugin/ChromeBridge/ChromeBridge.js`）**：    - 在 `pendingCommands.set(bridgeRequestId, ...)` 中记录目标 `clientId: entry.clientId`；    - 在 `handleClientMessage` 处理 `pageInfoUpdate` 时严格校验 `(!pendingCmd.clientId || pendingCmd.clientId === clientId)`，确保仅目标客户端的页面更新能完成该命令。 3. **扩展端 Storage 热监听与握手同步（`Plugin/ChromeBridge/VCPChrome/background.js`）**：    - `clientHello` 握手载荷新增上报 `profileId`；    - 新增 `chrome.storage.onChanged` 监听器，支持外部脚本或控制台向 `chrome.storage.local` 动态写入 `profileId`、`manualManagedSelection`、`ser
+- **Issue #851** (2026-12-31): **修复 Toolbox 管理器对子目录映射路径的校验误报；Toolbox 路径映射支持全部 mklink 类型**
+  *Symptoms*: 修复 Toolbox 管理器对子目录映射路径的校验误报：将整条路径校验改为逐段文件名校验，保留扩展名和非法路径限制，不修改后端映射及新建文件规则。 Toolbox 路径映射支持全部 mklink 类型：仅 Toolbox 允许跟随管理员创建的本地链接，保留相对路径词法校验，不改变共享安全模块及其他功能的链接限制；扫描支持文件符号链接、目录符号链接、硬链接和目录联接，并以真实祖先路径避免目录循环。
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1834,473 +1834,1055 @@ export function useDashboardLayoutV2(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0c5dcfc2` (2026-12-11)
-**Commit Message**: Merge pull request #715 from infinite-vector/feat/daily-note-searcher-result-refactor
+### Incident Patch 1: `2c804af7` (2026-12-30)
+**Commit Message**: feat(TimeGrain): upgrade to v1.1.3 (preserve LLM prefix cache via tail dynamic injection & MemoryThinkingTray compatibility)
 
-feat(DailyNoteSearcher): 重构检索结果返回体系，支持三模式去重切片、跨目录分面统计、Token预算护栏与双车道QoS并发隔离
-
-**File**: `.gitignore` (modified, +1/-0)
+**File**: `AdminPanel-Vue/src/api/timeGrain.ts` (modified, +6/-0)
 ```diff
-@@ -259,6 +259,7 @@ image/zimagegen/
+@@ -839,6 +839,7 @@ export interface RecallDiagnoseResponse {
+   readOnly: boolean;
+   scene: string;
+   budget: number;
++  placement?: "tail" | "inline";
+   usedChars: number;
+   charCount: number;
+   text: string;
+@@ -891,6 +892,11 @@ export interface RecallDiagnosticSummary {
+   conflictCount: number;
+   usedChars: number;
+   budget: number;
++  placement?: "tail" | "inline";
++  tailInserted?: boolean;
++  systemPrefixHash?: string;
++  systemPrefixStable?: boolean;
++  systemPrefixStreak?: number;
+   trace: RecallDiagnosticTraceItem[];
+ }
  
- # MediaRenderer 与 AgnesVideoGen 渲染/生成输出
- image/media-renderer/
-+image/tool-call-records/
- file/media-renderer/
- file/agnesvideogen/
- file/mimo-dubbing/
 ```
 
-**File**: `Agent/DeepSeekOfficial.txt` (modified, +1/-1)
+**File**: `AdminPanel-Vue/src/features/timeGrain/TimeGrainEngineDrawer.vue` (modified, +7/-0)
 ```diff
-@@ -49,7 +49,7 @@ archery:「始」no_reply「末」
- —— 日记管理与检索 ——
- 1. 列表查阅：`DailyNoteManager` — `command:'list', folder?, startDate?:'YYYY-MM-DD', endDate?:'YYYY-MM-DD'`
- 2. 归档整理：`DailyNoteManager` — `command:'organize', urls:多行相对路径(如'小绝/2026-10-13-21_00_00.txt'), maid, Date:'YYYY-MM-DD', Content:归档总结, Tag, folder?`（旧日记归档至[已整理]）
--3. 快速搜索：`DailyNoteSearcher` — `query:关键词或正则, folder?, mode?:'bm25', bm25_limit?:10, is_regex?:false, context_lines?`
-+3. 快速搜索：`DailyNoteSearcher` — `query:关键词或正则, folder?:单或多个目录(逗号/竖线分隔), return_mode?:'full'|'window'|'paragraph', window_chars?:100, max_results?:50, max_tokens?:50000, mode?:'bm25', bm25_limit?:10, is_regex?:false`
- 
- 基础功能——
- # VCP 文件管理与系统控制
+@@ -496,6 +496,9 @@ function runMetabolism() {
+               <span class="tg-pill">向量 {{ formatVectorMode(diagResult.vectorPrep.mode) }} · {{ diagResult.vectorPrep.elapsedMs }}ms</span>
+               <span class="tg-pill">渲染/覆盖 {{ diagResult.renderedFactCount }}/{{ diagResult.coveredFactCount }}</span>
+               <span class="tg-pill">动态预算 {{ diagResult.usedChars }}/{{ diagResult.budget }} 字</span>
++              <span class="tg-pill" :class="diagResult.placement === 'inline' ? '' : 'pill-green'">
++                {{ diagResult.placement === "inline" ? "系统原位模式" : "尾部护缓存模式" }}
++              </span>
+             </div>
+             <div class="eng-table-wrap">
+               <table class="eng-table">
+@@ -519,6 +522,10 @@ function runMetabolism() {
+             <span class="tg-muted">最近实时请求摘要（{{ recentDiagnostics.length }} 条）</span>
+             <div v-for="d in recentDiagnostics.slice(0, 5)" :key="d.requestId" class="tg-muted">
+               {{ formatTime(d.timestamp) }} · {{ d.conversationId }} · {{ d.scene }} · {{ formatVectorMode(d.vectorPrep.mode) }} {{ d.vectorPrep.elapsedMs }}ms · {{ d.usedChars }}/{{ d.budget }} 字
++              <span v-if="d.placement === 'tail'" class="tg-pill pill-green" style="margin-left: 0.35rem;">
++                {{ d.systemPrefixStable ? `尾部护缓存 · 前缀恒定 (${d.systemPrefixStreak || 2}轮)` : "尾部护缓存 · 首轮锚定" }}
++              </span>
++              <span v-else-if="d.placement === 'inline'" class="tg-pill" style="margin-left: 0.35rem;">系统原位</span>
+             </div>
+           </div>
+         </div>
 ```
 
-**File**: `Plugin/DailyNoteSearcher/DailyNoteSearcher.js` (modified, +147/-13)
+**File**: `AdminPanel-Vue/src/features/timeGrain/timeGrainShared.css` (modified, +21/-4)
 ```diff
-@@ -1,5 +1,6 @@
- const crypto = require('crypto');
- const fs = require('fs').promises;
-+const fsSync = require('fs');
- const http = require('http');
- const path = require('path');
- const { spawn } = require('child_process');
-@@ -8,6 +9,10 @@ let serviceProcess = null;
- let serviceReadyPromise = null;
- let serviceShutdownPromise = null;
- let serviceGeneration = 0;
-+let cachedEnvFileMtimeMs = -1;
-+let cachedEnvFileConfig = {};
-+let initialPluginConfig = {};
+@@ -92,16 +92,33 @@
+ 
+ .tg-form-row { display: flex; gap: 0.48rem; flex-wrap: wrap; align-items: center; }
+ 
+-.tg-input, .tg-select, .tg-textarea {
+-  padding: 0.38rem 0.62rem;
+-  border-radius: 0.5rem;
++.tg-input,
++input.tg-input,
++input[type="text"].tg-input,
++input[type="number"].tg-input,
++.tg-select,
++select.tg-select,
++.tg-textarea,
++textarea.tg-textarea {
++  box-sizing: border-box;
++  padding: 0.38rem 0.65rem;
++  border-radius: 0.52rem;
+   border: 1px solid var(--soul-border);
+   background: var(--soul-card-bg);
+   color: var(--primary-text);
+   font-size: 0.81rem;
++  line-height: 1.3;
+   outline: none;
+ }
+-.tg-input:focus, .tg-select:focus, .tg-textarea:focus {
++.tg-input,
++input.tg-input,
++input[type="text"].tg-input,
++input[type="number"].tg-input,
++.tg-select,
++select.tg-select {
++  height: 2.2rem;
++}
++:is(.tg-input, .tg-select, .tg-textarea):focus {
+   border-color: color-mix(in srgb, #f59e0b 65%, var(--soul-border));
+ }
+ .tg-input.grow { flex: 1; min-width: 11rem; }
+```
+
+**File**: `AdminPanel-Vue/src/views/TimeGrainManager.vue` (modified, +75/-8)
+```diff
+@@ -635,12 +635,28 @@ onUnmounted(() => lifetime.abort());
+           <UiButton variant="primary" :disabled="busy" @click="saveGlobalConfig">保存全局配置</UiButton>
+         </div>
+         <div class="cfg-grid">
+-          <label class="cfg-field"><span>启用名单</span><input v-model="globalConfig.TIMEGRAIN_ENABLED_AGENTS" class="tg-input" /></label>
++          <label class="cfg-field cfg-span-2"><span>启用名单</span><input v-model="globalConfig.TIMEGRAIN_ENABLED_AGENTS" class="tg-input" type="text" /></label>
+           <label class="cfg-field"><span>字数预算</span><input v-model="globalConfig.TIMEGRAIN_CONTEXT_BUDGET" class="tg-input" type="number" /></label>
+-          <label class="cfg-field"><span>安静时段</span><div class="pair-row"><input v-model="globalConfig.TIMEGRAIN_QUIET_START" class="tg-input" placeholder="23:00" /><input v-model="globalConfig.TIMEGRAIN_QUIET_END" class="tg-input" placeholder="08:30" /></div></label>
++          <label class="cfg-field">
++            <span>注入模式（护缓存）</span>
++            <select v-model="globalConfig.TIMEGRAIN_INJECT_PLACEMENT" class="tg-select">
++              <option value="">尾部动态托盘（默认护缓存）</option>
++              <option value="tail">尾部动态托盘（护缓存）</option>
++              <option value="inline">系统原位（旧版兼容）</option>
++            </select>
++          </label>
++          <label class="cfg-field">
++            <span>Claude 缓存书签</span>
++            <select v-model="globalConfig.TIMEGRAIN_CACHE_BREAKPOINT" class="tg-select">
++              <option value="">关闭（自动缓存模型免开）</option>
++              <option value="false">关闭</option>
++              <option value="true">开启（附 ephemeral 断点）</option>
++            </select>
++          </label>
++          <label class="cfg-field"><span>安静时段</span><div class="pair-row"><input v-model="globalConfig.TIMEGRAIN_QUIET_START" class="tg-input" type="text" placeholder="23:00" /><span class="pair-sep" aria-hidden="true">~</span><input v-model="globalConfig.TIMEGRAIN_QUIET_END" class="tg-input" type="text" placeholder="08:30" /></div></label>
+           <label class="cfg-field"><span>主动总开关</span><select v-model="globalConfig.TIMEGRAIN_PROACTIVE_ENABLED" class="tg-select"><option value="true">开启</option><option value="false">关闭</option></select></label>
+           <label class="cfg-field"><span>闲时反刍</span><select v-model="globalConfig.TIMEGRAIN_REFLECT_ENABLED" class="tg-select"><option value="true">开启</option><option value="false">关闭</option></select></label>
+-          <label class="cfg-field"><span>反刍模型</span><input v-model="globalConfig.TIMEGRAIN_REFLECT_MODEL" class="tg-input" placeholder="留空自动回退" /></label>
++          <label class="cfg-field"><span>反刍模型</span><input v-model="globalConfig.TIMEGRAIN_REFLECT_MODEL" class="tg-input" type="text" placeholder="留空自动回退" /></label>
+           <label class="cfg-field"><span>闲暇总开关</span><select v-model="globalConfig.TIMEGRAIN_LEISURE_ENABLED" class="tg-select"><option value="true">开启</option><option value="false">关闭</option></select></label>
+           <label class="cfg-field"><span>保底小时</span><input v-model="globalConfig.TIMEGRAIN_LEISURE_FLOOR_HOURS" class="tg-input" type="number" /></label>
+           <label class="cfg-field"><span>每日上限</span><input v-model="globalConfig.TIMEGRAIN_LEISURE_DAILY_GLOBAL_LIMIT" class="tg-input" type="number" /></label>
+@@ -1162,21 +1178,72 @@ onUnmounted(() => lifetime.abort());
+ 
+ .cfg-grid {
+   display: grid;
+-  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+-  gap: 0.55rem;
++  grid-template-columns: repeat(6, minmax(0, 1fr));
++  gap: 0.62rem 0.72rem;
++  align-items: end;
+ }
+ 
+ .cfg-field {
+   display: flex;
+   flex-direction: column;
+-  gap: 0.22rem;
++  gap: 0.26rem;
++  min-width: 0;
+   font-size: 0.76rem;
+   color: var(--secondary-text);
+ }
+ 
++.cfg-field.cfg-span-2 {
++  grid-column: span 2;
++}
 +
- let serviceConfig = {
-     host: '127.0.0.1',
-     port: 38765,
-@@ -17,13 +22,63 @@ let serviceConfig = {
-     debug: false
++.cfg-field > .tg-input,
++.cfg-field > .tg-select {
++  width: 100%;
++  min-width: 0;
++}
++
+ .pair-row {
+-  display: flex;
+-  gap: 0.32rem;
++  display: grid;
++  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
++  align-items: center;
++  gap: 0.28rem;
++  width: 100%;
++  min-width: 0;
++}
++
++.pair-row .tg-input {
++  width: 100%;
++  min-width: 0;
++  text-align: center;
++  padding-left: 0.35rem;
++  padding-right: 0.35rem;
++}
++
++.pair-sep {
++  color: var(--secondary-text);
++  font-size: 0.76rem;
++  user-select: none;
++}
++
++@media (max-width: 1280px) {
++  .cfg-grid {
++    grid-template-columns: repeat(4, minmax(0, 1fr));
++  }
++}
++
++@media (max-width: 860px) {
++  .cfg-grid {
++    grid-template-columns: repeat(2, minmax(0, 1fr));
++  }
++}
++
++@media (max-width: 540px) {
++  .cfg-grid {
++    grid-template-columns: 1fr;
++  }
++  .cfg-field.cfg-span-2 {
++    grid-column: span 1;
++  }
+ }
+ 
+ @keyframes fadeDrawer {
+```
+
+**File**: `Plugin/TimeGrain/README.md` (modified, +5/-1)
+```diff
+@@ -1159,13 +1159,17 @@ Plugin/TimeGrain/config.env
+ |---|---|---|
+ | `TIMEGRAIN_ENABLED_AGENTS` | 留空 | 成员启用名单；留空或 `*` 按槽位启用，逗号分隔指定名单，`none` 全部停用 |
+ | `TIMEGRAIN_CONTEXT_BUDGET` | 1100 | 动态状态字符预算 |
++| `TIMEGRAIN_INJECT_PLACEMENT` | tail | 动态注入模式：`tail`（默认护缓存，System Prompt 仅留恒定静态锚点，动态状态以 `[系统提示:]` 置入当轮用户消息之前，保护 Prefix Cache）；`inline`（旧版兼容，原位写入 `messages[0]`） |
++| `TIMEGRAIN_CACHE_BREAKPOINT` | false | `tail` 模式下若上游尚未打标 `cache_control`，是否在尾部动态块前最近历史消息附加 `ephemeral` 缓存断点（适用于 Claude / OpenRouter 等需显式断点的接口；DeepSeek / OpenAI / Gemini 自动前缀缓存无需开启） |
+ | `TIMEGRAIN_DRIFT_CHECK_TURNS` | 20 | 人格自省提示间隔 |
+ | `TIMEGRAIN_REFLECT_NUDGE_TURNS` | 8 | 未更新状态时的轻量提醒间隔 |
+-| `TIMEGRAIN_MENTION_COOLDOWN_HOURS` | 4 | 同一未完事项的提及冷却小时数 |
++| `TIMEGRAIN_MENTION_COOLDOWN_HOURS` | 4 | 同一未完事项的提及冷却小时数（活跃同会话窗口 15 分钟内保持稳态不闪烁） |
+ | `TIMEGRAIN_RECALL_DIAGNOSTICS_DETAIL` | false | 注入透视详细召回诊断明细开关 |
+ | `TIMEGRAIN_ALLOW_GROUP_PRIVATE_CONTEXT` | false | 群聊场景下是否允许注入私人状态（默认关闭，防止私聊偏好与约定外溢至群聊） |
+ | `TIMEGRAIN_DEBUG` | false | 调试输出 |
+ 
++> **前缀缓存（Prefix Cache）满血搭配提示**：TimeGrain 默认 `tail` 模式已保证自身对 `messages[0]` 零动态污染；若希望整个请求吃满前缀缓存，建议同时启用 VCP 自带的 `MemoryThinkingTray`（将日记/元思考等动态记忆也迁至对话尾部）、为动态工具箱加上 `[[VCPStaticFold::Lite]]`，并避免在 System Prompt 中放入 `{{Time}}` 等高频变化变量。使用 Claude 系列接口时可按需将 `TIMEGRAIN_CACHE_BREAKPOINT` 设为 `true`。
++
+ </details>
+ 
+ <details>
+```
+
+**File**: `Plugin/TimeGrain/config.env.example` (modified, +5/-1)
+```diff
+@@ -1,7 +1,11 @@
+-# TimeGrain 1.1.2 · 岁月有痕 配置示例（复制为 config.env 或直接在管理端修改）
++# TimeGrain 1.1.3 · 岁月有痕 配置示例（复制为 config.env 或直接在管理端修改）
+ # 向下兼容旧版 AGENTSOUL_* 变量；三态语义：留空或 * = 按槽位全部启用，逗号名单 = 指定成员启用，none = 显式全部停用
+ TIMEGRAIN_ENABLED_AGENTS=
+ TIMEGRAIN_CONTEXT_BUDGET=1100
++# 注入模式：tail（默认，护缓存：动态状态注入当轮用户消息前，System Prompt 恒定不变）| inline（旧版原位写入）
++TIMEGRAIN_INJECT_PLACEMENT=tail
++# 可选显式缓存断点（仅 Claude / OpenRouter 等需手动 cache_control 的接口按需开启，DeepSeek/OpenAI/Gemini 自动缓存无需开启）
++TIMEGRAIN_CACHE_BREAKPOINT=false
+ TIMEGRAIN_DRIFT_CHECK_TURNS=20
+ TIMEGRAIN_MENTION_COOLDOWN_HOURS=4
+ TIMEGRAIN_RECALL_DIAGNOSTICS_DETAIL=false
+```
+
+**File**: `Plugin/TimeGrain/core/context.js` (modified, +15/-5)
+```diff
+@@ -11,6 +11,11 @@ const {
+ const TECHNICAL_PATTERN = /代码|源码|数据库|报错|调试|编译|测试|接口|函数|部署|重构|架构|SQLite|JavaScript|TypeScript|Node\.js|Python|\bbug\b|\bPR\b|\bgit\b/i;
+ const CASUAL_HINT_PATTERN = /晚安|早安|吃饭|累了|烦死|开心|无聊|聊聊|想你|陪我| weekend|周末|电影|书|歌|散步|下雨|天气/i;
+ 
++const STATIC_TOOL_HINT =
++  '【记录速查】有变化时静默调 TimeGrain（勿提“系统/记录”）：' +
++  'affect(mood,reason)|remember(category,key,value,mode,temporaryHours)|thread(open|resolve|no_follow_up,title,id)|pill(text)|experience(trigger,guidance)|interest(topic)|milestone(title,date)|leisure(record|continue,topic,summary)|share(title,message)';
++const PAUSED_NOTICE_TEXT = '（当前已暂停动态状态注入；正常交流即可。）';
++
+ function detectScene(lastUserText = '') {
+   const text = String(lastUserText || '').trim();
+   if (!text) return 'casual';
+@@ -100,9 +105,11 @@ function renderSoulContext({
+   }
+ 
+   if (paused) {
+-    fixedBlocks.push('（当前已暂停动态状态注入；正常交流即可。）');
++    fixedBlocks.push(PAUSED_NOTICE_TEXT);
+     return {
+       text: sanitizeSlotLiterals(fixedBlocks.join('\n\n')),
++      staticAnchorText: PAUSED_NOTICE_TEXT,
++      dynamicText: '',
+       scene,
+       consumedPillIds: [],
+       mentionedThreadIds: [],
+@@ -484,16 +491,17 @@ function renderSoulContext({
+     skippedFactEntries
+   );
+ 
++  const dynamicBlocksJoined = [...fixedBlocks, ...kept].join('\n\n');
++  const dynamicText = dynamicBlocksJoined ? sanitizeSlotLiterals(dynamicBlocksJoined) : '';
+   const allBlocks = [...fixedBlocks, ...kept];
+   if (includeToolHint) {
+-    allBlocks.push(
+-      '【记录速查】有变化时静默调 TimeGrain（勿提“系统/记录”）：' +
+-      'affect(mood,reason)|remember(category,key,value,mode,temporaryHours)|thread(open|resolve|no_follow_up,title,id)|pill(text)|experience(trigger,guidance)|interest(topic)|milestone(title,date)|leisure(record|continue,topic,summary)|share(title,message)'
+-    );
++    allBlocks.push(STATIC_TOOL_HINT);
+   }
+ 
+   return {
+     text: sanitizeSlotLiterals(allBlocks.join('\n\n')),
++    staticAnchorText: includeToolHint ? STATIC_TOOL_HINT : '',
++    dynamicText,
+     scene,
+     consumedPillIds: selectedPills.map((p) => p.id),
+     mentionedThreadIds,
+@@ -510,6 +518,8 @@ function renderSoulContext({
+ }
+ 
+ module.exports = {
++  STATIC_TOOL_HINT,
++  PAUSED_NOTICE_TEXT,
+   detectScene,
+   renderSoulContext
  };
- 
--function createTextResult(text) {
--    return {
--        content: [{
--            type: 'text',
--            text: String(text ?? '')
--        }]
--    };
-+const BUSINESS_ENV_KEYS = [
-+    'DAILY_NOTE_ROOT',
-+    'IGNORED_FOLDERS',
-+    'ALLOWED_EXTENSIONS',
-+    'MAX_RESULTS',
-+    'RETURN_MODE',
-+    'RETURN_FORMAT',
-+    'WINDOW_CHARS',
-+    'CONTEXT_CHARS',
-+    'DEFAULT_FOLDERS',
-+    'TARGET_FOLDERS',
-+    'MAX_TOKENS'
-+];
-+
-+function parseDotEnvContent(rawText) {
-+    const result = {};
-+    if (typeof rawText !== 'string') return result;
-+    for (const rawLine of rawText.split('\n')) {
-+        const line = rawLine.trim();
-+        if (!line || line.startsWith('#')) continue;
-+        const eqIndex = line.indexOf('=');
-+        if (eqIndex <= 0) continue;
-+        const key = line.slice(0, eqIndex).trim();
-+        let val = line.slice(eqIndex + 1).trim();
-+        if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
-+            val = val.slice(1, -1);
-+        }
-+        result[key] = val;
-+    }
-+    return result;
-+}
-+
-+function getEffectiveBusinessConfig() {
-+    const envFilePath = path.join(__dirname, 'config.env');
-+    try {
-+        const stat = fsSync.statSync(envFilePath);
-+        if (stat.mtimeMs !== cachedEnvFileMtimeMs) {
-+            const content = fsSync.readFileSync(envFilePath, 'utf8');
-+            cachedEnvFileConfig = parseDotEnvContent(content);
-+            cachedEnvFileMtimeMs = stat.mtimeMs;
-+        }
-+    } catch (_) {
-+        cachedEnvFileConfig = {};
-+        cachedEnvFileMtimeMs = -1;
-+    }
-+
-+    const effective = {};
-+    for (const key of BUSINESS_ENV_KEYS) {
-+        if (cachedEnvFileConfig[key] !== undefined) {
-+            effective[key] = String(cachedEnvFileConfig[key]);
-+        } else if (initialPluginConfig[key] !== undefined) {
-+            effective[key] = String(initialPluginConfig[key]);
-+        } else if (process.env[key] !== undefined) {
-+            effective[key] = String(process.env[key]);
-+        }
-+    }
-+    return effective;
- }
- 
- function getPlatformTarget() {
-@@ -289,6 +344,7 @@ async function ensureServiceStarted() {
- }
- 
- async function initialize(config = {}) {
-+    initialPluginConfig = { ...(config || {}) };
-     serviceConfig.host = String(config.DAILY_NOTE_SEARCHER_HOST || process.env.DAILY_NOTE_SEARCHER_HOST || '127.0.0.1');
-     serviceConfig.port = parseInt(config.DAILY_NOTE_SEARCHER_PORT || process.env.DAILY_NOTE_SEARCHER_PORT || '38765', 10) || 38765;
-     serviceConfig.timeout = parseInt(config.DAILY_NOTE_SEARCHER_TIMEOUT || process.env.DAILY_NOTE_SEARCHER_TIMEOUT || '60000', 10) || 60000;
-@@ -304,10 +360,89 @@ async function initialize(config = {}) {
-     console.log(`[DailyNoteSearcher Service] Initialized on http://${serviceConfig.host}:${serviceConfig.port}`);
- }
- 
-+function isWildcardAllFolder(value) {
-+    if (typeof value !== 'string') return false;
-+    const norm = value.trim().replace(/^\[|\]$/g, '').trim().toLowerCase();
-+    return norm === '*' || norm === 'all' || norm === '全部';
-+}
-+
-+function isWindowModeName(modeStr) {
-+    if (typeof modeStr !== 'string') return false;
-+    const m = modeStr.trim().toLowerCase();
-+    return m === 'window' || m === 'snippet' || m === 'chars' || m === 'context' || m === 'context_chars';
-+}
-+
-+function buildRequestPayloadWithEnvDefaults(args = {}) {
-+    const envCfg = getEffectiveBusinessConfig();
-+    const payload = { ...(args || {}) };
-+    const isBm25 = String(payload.mode || '').trim().toLowerCase() === 'bm25';
-+
-+    payload.caller = 'ai_tool';
-+    payload.include_notes = false;
-+
-+    if (payload.root_path === undefined && envCfg.DAILY_NOTE_ROOT) {
-+        payload.root_path = envCfg.DAILY_NOTE_ROOT;
-+    }
-+    if (payload.ignored_folders === undefined && envCfg.IGNORED_FOLDERS !== undefined) {
-+        payload.ignored_folders = envCfg.IGNORED_FOLDERS;
-+    }
-+    if (payload.allowed_extensions === undefined && envCfg.ALLOWED_EXTENSIONS) {
-+        payload.allowed_extensions = envCfg.ALLOWED_EXTENSIONS;
-+    }
-+
-+    if (typeof payload.folder === 'string' && payload.folder.trim() === '') {
-+        delete payload.folder;
-+    }
-+    if (isWildcardAllFolder(payload.folder)) {
-+        payload.folder = '*';
-+        delete payload.default_folders;
-+    } else if (payload.folder === undefined && payload.folders === undefined) {
-+        const en
 ```
 
-**File**: `Plugin/DailyNoteSearcher/config.env.example` (modified, +22/-6)
+**File**: `Plugin/TimeGrain/core/identity.js` (modified, +88/-11)
 ```diff
-@@ -14,11 +14,27 @@ DAILY_NOTE_SEARCHER_SHUTDOWN_TIMEOUT=5000
- # 可在调用参数 root_path 中覆盖为 knowledge，用于搜索冷知识库文件。
- DAILY_NOTE_ROOT=dailynote
+@@ -1,8 +1,16 @@
+ 'use strict';
  
--# 单次搜索返回的最大结果数量
--MAX_RESULTS=20
--
--# 搜索时需要忽略的文件夹列表，用逗号分隔
-+# 搜索时需要忽略的文件夹列表，用逗号分隔（若调用时显式指定其中某文件夹则自动豁免）。
- IGNORED_FOLDERS=VectorStore,DebugLog
++const crypto = require('node:crypto');
+ const { findSlots } = require('./inject');
+ const { inspectQueryCleanup, TRUSTED_SEGMENT_MARK } = require('./cognition-view');
  
--# 允许搜索的文件扩展名白名单，用逗号分隔
--ALLOWED_EXTENSIONS=md,txt,json,html
-\ No newline at end of file
-+# 允许搜索的文件扩展名白名单，用逗号分隔。
-+ALLOWED_EXTENSIONS=md,txt,json,html
++const TRUSTED_TRAY_SYMBOL = Symbol.for('vcp.memoryThinkingTray.trusted');
++const TIMEGRAIN_SYNTHETIC_SYMBOL = Symbol.for('vcp.timegrain.synthetic');
 +
-+# 单次搜索返回的最大日记篇数上限（默认 50 篇；设为 0 表示不限制篇数）。
-+MAX_RESULTS=50
++const PREPROCESSOR_CARRIER_PREFIX_RE = /^\s*\[系统提示:\](?:\r?\n|\[OneRing通知:|【岁月有痕|$)/;
++const TRAY_MESSAGE_HEADER_RE = /^\s*\[系统提示:\]\r?\n/;
++const CLOSED_RAG_BLOCK_RE = /<!--\s*VCP_RAG_BLOCK_START\b[\s\S]*?<!--\s*VCP_RAG_BLOCK_END\s*-->/;
 +
-+# 返回日记内容形式：
-+# - full      : 返回匹配的日记全文（默认）
-+# - window    : 返回关键词前后 ±WINDOW_CHARS 字切片（重叠区间自动合并去重）
-+# - paragraph : 返回正则/关键词匹配所在的完整自然段落（同段落自动去重）
-+RETURN_MODE=full
+ const TRIGGER_PREFIXES = Object.freeze([
+   '[HeartbeatTrigger]',
+   '[SparkTrigger]',
+@@ -81,25 +89,70 @@ function collectSystemText(messages) {
+   return collectSystemSegments(messages).map((s) => s.text).join('\n');
+ }
+ 
+-function getLastUserText(messages) {
++function normalizeSentHash(hash) {
++  if (typeof hash !== 'string') return '';
++  const trimmed = hash.trim().toLowerCase();
++  const normalized = trimmed.startsWith('sha256:') ? trimmed.slice(7) : trimmed;
++  return /^[a-f0-9]{64}$/.test(normalized) ? normalized : '';
++}
 +
-+# 当 RETURN_MODE=window 时，每个匹配关键词前后各保留的字符数（±xx 字）。
-+WINDOW_CHARS=100
++function buildClientSentHashSet(requestConfig = {}) {
++  const set = new Set();
++  const bindings = requestConfig?.vcpchatExtensions?.messageTimestampBindings;
++  if (!Array.isArray(bindings)) return set;
++  for (const b of bindings) {
++    const h = normalizeSentHash(b?.sentMessageHash);
++    if (h) set.add(h);
++  }
++  return set;
++}
 +
-+# 可选指定默认仅返回的单或多个日记文件夹（用逗号或竖线分隔，例如 Nova,VCP论坛；调用传 folder=* 或 all 可临时搜全库）。
-+# 留空则默认返回全库匹配日记；指定后仅返回目标文件夹内的日记正文，同时自动扫描全库并在顶层列出其他文件夹命中的篇数与词频次数。
-+DEFAULT_FOLDERS=
++function sha256Text(text) {
++  return crypto.createHash('sha256').update(String(text || ''), 'utf8').digest('hex');
++}
 +
-+# 单次回执总 Token 上限（默认 50000；设为 0 表示无上限；>0 时在走完所有传参处理后对最终结果文本进行硬性截断）。
-+MAX_TOKENS=50000
-\ No newline at end of file
-```
-
-**File**: `Plugin/DailyNoteSearcher/plugin-manifest.json` (modified, +26/-6)
-```diff
-@@ -41,25 +41,45 @@
-     },
-     "MAX_RESULTS": {
-       "type": "integer",
--      "description": "单次搜索返回的最大结果数量。",
--      "default": 200
-+      "description": "单次搜索返回的最大日记篇数上限（默认 50 篇，设为 0 表示无上限）。",
-+      "default": 50
-     },
-     "IGNORED_FOLDERS": {
-       "type": "string",
--      "description": "搜索时需要忽略的文件夹列表，用逗号分隔。",
-+      "description": "搜索时需要忽略的文件夹列表，用逗号分隔（显式在 folder 中指定时自动豁免）。",
-       "default": "VectorStore,DebugLog"
-     },
-     "ALLOWED_EXTENSIONS": {
-       "type": "string",
--      "description": "允许搜索的文件扩展名白名单，用逗号分隔。用于 knowledge 冷知识库时可覆盖为 .md,.txt,.json,.html。",
--      "default": ".md,.txt,.json,.html"
-+      "description": "允许搜索的文件扩展名白名单，用逗号分隔（默认 txt,md，覆盖日记与论坛帖子）。",
-+      "default": "txt,md"
-+    },
-+    "RETURN_MODE": {
-+      "type": "string",
-+      "description": "返回日记内容形式：full（全文，默认）、window（关键词前后±WINDOW_CHARS字去重切片）、paragraph（匹配所在自然段落去重）。",
-+      "default": "full"
-+    },
-+    "WINDOW_CHARS": {
-+      "type": "integer",
-+      "description": "当 RETURN_MODE=window 时，关键词前后各保留的字符数（±xx 字）。",
-+      "default": 100
-+    },
-+    "DEFAULT_FOLDERS": {
-+      "type": "string",
-+      "description": "可选指定默认仅返回的单或多个日记文件夹（逗号或竖线分隔）；指定后自动扫描全库并在顶层列出其他文件夹命中的篇数与词频次数。",
-+      "default": ""
-+    },
-+    "MAX_TOKENS": {
-+      "type": "integer",
-+      "description": "单次回执总 Token 上限（默认 50000，设为 0 表示无上限；>0 时在完成所有参数处理后对结果部分进行截断）。",
-+      "default": 50000
++function matchesClientSentHash(rawText, clientHashSet) {
++  if (!clientHashSet || clientHashSet.size === 0) return false;
++  const text = typeof rawText === 'string' ? rawText : '';
++  if (clientHashSet.has(sha256Text(text))) return true;
++  const trimmedEnd = text.trimEnd();
++  if (trimmedEnd !== text && clientHashSet.has(sha256Text(trimmedEnd))) return true;
++  return false;
++}
++
++function isPreprocessorCarrierUserMessage(msg, clientHashSet = null) {
++  if (!msg || typeof msg !== 'object') return false;
++  if (msg[TRUSTED_TRAY_SYMBOL] === true || msg[TIMEGRAIN_SYNTHETIC_SYMBOL] === true) return true;
++  if (msg.role !== 'user') return false;
++  const txt = getTextContent(msg.content);
++  if (!PREPROCESSOR_CARRIER_PREFIX_RE.test(txt)) return false;
++  if (clientHashSet && clientHashSet.size > 0 && matchesClientSentHash(txt, clientHashSet)) return false;
++  return true;
++}
++
++function getLastUserText(messages, options = {}) {
+   if (!Array.isArray(messages)) return '';
++  const clientHashSet = options?.clientHashSet || null;
+   for (let i = messages.length - 1; i >= 0; i--) {
+-    if (messages[i]?.role === 'user') {
+-      return getTextContent(messages[i].content);
+-    }
++    const msg = messages[i];
++    if (msg?.role !== 'user') continue;
++    if (isPreprocessorCarrierUserMessage(msg, clientHashSet)) continue;
++    return getTextContent(msg.content);
+   }
+   return '';
+ }
+ 
+-function inspectTurnTail(messages) {
++function inspectTurnTail(messages, options = {}) {
+   if (!Array.isArray(messages) || messages.length === 0) {
+-    return { lastUserText: '', isToolContinuation: false };
++    return { lastUserText: '', isToolContinuation: false, realUserIndex: -1 };
+   }
++  const clientHashSet = options?.clientHashSet || null;
+   let sawPostUserStep = false;
+   let sawAnyNonSystem = false;
+   for (let i = messages.length - 1; i >= 0; i--) {
+     const msg = messages[i];
+     if (!msg?.role || msg.role === 'system') continue;
++    if (isPreprocessorCarrierUserMessage(msg, clientHashSet)) continue;
+     sawAnyNonSystem = true;
+     if (msg.role !== 'user') {
+       sawPostUserStep = true;
+@@ -110,11 +163,12 @@ function inspectTurnTail(messages) {
+       sawPostUserStep = true;
+       continue;
      }
-   },
-   "capabilities": {
-     "invocationCommands": [
-       {
-         "commandIdentifier": "SearchDailyNote",
--        "description": "调用此工具在日记本或 knowledge 冷知识库文件中搜索指定文本或关键词。支持两种模式：默认文本/正则检索，以及 mode=bm25 的 BM25 排序召回。\n\n默认文本/正则检索参数:\n- query (字符串, 必需): 需要搜索的关键词、文本片段或正则表达式。\n- queries (字符串数组, 可选): 多关键词 AND 匹配。提供后会覆盖单一 query 的匹配逻辑。\n- folder (字符串, 可选): 指定要搜索的一级子文件夹。如果未提供，则搜索整个 root_path。\n- root_path (字符串, 可选): 覆盖搜索根目录。默认 dailynote；检索冷知识库文件时传入 knowledge 或绝对 knowledge 路径。\n- allowed_extensions (字符串, 可选): 扩展名白名单，逗号分隔。日记默认 md,txt；冷知识库建议 md,txt,json,html。\n- ignored_folders (字符串, 可选): 忽略目录，逗号分隔。\n- max_results (整数, 可选): 最大返回数量。\n- is_regex (布尔值, 可选, 默认false): 是否使用正则表达式搜索。\n- case_sensitive (布尔值, 可选, 默认false): 是否区分大小写搜索。\n- whole_word (布尔值, 可选, 默认false): 是否进行全词匹配。\n- context_lines (整数, 可选, 默认2): 返回结果时，在匹配行前后额外显示的上下文行数。\n\nBM25 排序召回参数:\n- mode (字符串, 必需): 传入 bm25 启用 BM25 模式。\n- query (字符串, 必需): 原始查询文本；当 query_tokens 未提供时由 Rust 侧正则分词。\n- query_tokens (字符串数组, 可选): 预分词后的查询词数组；由上游传入时可保持与 JS/Jieba 分词一致。\n- folder (字符串, 必需): 指定日记本角色目录，例如 Nova。BM25 模式只检索该目录下的 md/txt 文件。\n- root_path (字符串, 可选): 日记根目录，默认 dailynote；也可传绝对路径。\n- bm25_limit (整数, 可选): 候选范围，按文件修改时间倒序取最近 N 条，默认 10。\n- bm25_search_mode (字符串, 可选): body 表示匹配正文；tag 表示只匹配底部 tags/标签行，默认 body。\n- tag_blacklist (字符串, 可选): 逗号/顿号/竖线/换行分隔的停用词黑名单。\n- max_results (整数, 可选): 未设置 bm25_limit 时作为候选范围兜底。\n\n默认检索调用格式:\n\n\nBM25 调用格式:\n",
-+        "description": "调用此工具在日记本或 knowledge 冷知识库文件中搜索指定文本或关键词。支持默认文本/正则检索以及 mode=bm25 的 BM25 排序召回。\n\n默认文本/正则检索参数:\n- query (字符串, 必需): 需要搜索的关键词、文本片段或正则表达式。\n- queries (字符串数组, 可选): 多关键词 AND 匹配。\n- folder (字符串, 可选): 指定要搜索的单或多个子文件夹（逗号或竖线分隔，如 Nova,VCP论坛）。指定后仅返回目标文件夹内的日记，同时在顶层列出其他文件夹出现的篇数与词频次数。\n- root_path (字符串, 可选): 覆盖搜索根目录。默认 dailynote；检索冷知识库文件时传入 knowledge。\n- max_results (整数, 可选): 返回日记篇数上限（0 为无上限）。\n- return_mode (字符串, 可选): 返回形式：full（全文）、window（关键词±xx字去重）、paragraph（匹配所在段落去重）。\n- window_chars (整数, 可选): window 模式下关键词前后字数（默认 100）。\n- max_tokens (整数, 可选): 单次回执总 Token 上限（0 为无上限）。\n- is_regex (布尔值, 可选, 默认false): 是否使用正则表达式搜索。\n- case_sensitive (布尔值, 可选, 默认false): 是否区分大小写搜索。\n- whole_word (布尔值, 可选, 默认false): 是否进行全词匹配。\n\nBM25 排序召回参数:\n- mode (字符串, 必需): 传入 bm25 启用 BM25 模式。\n- query (字符串, 必需): 原始查询文本。\n- folder (字符串, 必需): 指定日记本目录，例如 Nova。\n- root_path (字符串, 可选): 日记根目录，默认 dailynote。\n- bm25_limit (整数, 可选): 候选范围，按文件修改时间倒序取最近 N 条，默认 10。\n- bm25_search_mode (字符串, 可选): body 表示匹配正文；tag 表示只匹配底部标签行，默认 body。",
-         "example": "默认文本检索：\n<<<[TOOL_REQUEST]>>>\ntool_name:「始」DailyNoteSearcher「末」,\nquery:「始」TriviumDB search_hybrid「末」,\nroot_path:「始」knowledge「末」,\nfolder:「始」TDBdocs「末」,\nallowed_extensions:「始」md,txt,json,html「末」,\nis_regex:「始」false「末」\n<<<[END_TOOL_REQUEST]>>>\n\nBM25 正文召回（默认推荐）：\n<<<[TOOL_REQUEST]>>>\ntool_name:「始」DailyNoteSearcher「末」,\nmode:「始」bm25「末」,\nquery:「始」分布式节点如何跨节点取文件「末」,\nfolder:「始」VCP桌面知识「末」,\nroot_path:「始」dailynote「末」,\nbm25_limit:「始」20「末」,\nbm25_search_mode:「始」body「末」\n<<<[END_TOOL_REQUEST]>>>\n\nBM25 Tag 行召回（需要只按标签行筛选时使用）：\n<<<[TOOL_REQUEST]>>>\ntool_name:「始」DailyNoteSearcher「末」,\nmode:「始」bm25「末」,\nquery:「始」今天聊到桌面图标和壁纸操作「末」,\nfolder:「始」VCP桌面知识「末」,\nroot_path:「始」dailynote「末」,\nbm25_limit:「始」10「末」,\nbm25_search_mode:「始」tag「末」\n<<<[END_TOOL_REQUEST]>>>"
+-    return { lastUserText: txt, isToolContinuation: sawPostUserStep };
++    return { lastUserText: txt, isToolContinuation: sawPostUserStep, realUserIndex: i };
+   }
+   return {
+-    lastUserText: getLastUserText(messages),
+-    isToolContinuation: sawAnyNonSystem
++    lastUserText: '',
++    isToolContinuation: sawAnyNonSystem,
++    realUserIndex: -1
+   };
+ }
+ 
+@@ -235,7 +289,8 @@ function resolveRequestIdentity(messages, requestConfig = {}) {
+     conversationIdSource = 'unknown';
+   }
+ 
+-  const { lastUserText, isToolContinuation } = inspectTurnTail(messages);
++  const clientHashSet = buildClientSentHashSet(requestConfig);
++  const { lastUserText, isToolContinuation, realUserIndex } = inspectTurnTail(messages, { clientHashSet });
+   const trimmedUser = lastUserText.trim();
+   const unwrappedUser = stripHostWrapperPrefixes(trimmedUser);
+   const queryCleanup = inspectQueryCleanup(unwrappedUser || trimmedUser);
+@@ -259,8 +314,23 @@ function resolveRequestIdentity(messages, requestConfig = {}) {
+     requestConfig?.isCron === true ||
+     requestConfig?.internalTask === true;
+ 
++  const explicitTrustedFn = typeof requestConfig?.isTrustedDiaryMessa
+```
+
+---
+
+### Incident Patch 2: `163b44a1` (2026-12-30)
+**Commit Message**: fix(TimeGrain): upgrade to v1.1.2 (fix #840, partial #839 & concurrency/reflector hardening)
+
+**File**: `Plugin/TimeGrain/README.md` (modified, +1/-0)
+```diff
+@@ -1163,6 +1163,7 @@ Plugin/TimeGrain/config.env
+ | `TIMEGRAIN_REFLECT_NUDGE_TURNS` | 8 | 未更新状态时的轻量提醒间隔 |
+ | `TIMEGRAIN_MENTION_COOLDOWN_HOURS` | 4 | 同一未完事项的提及冷却小时数 |
+ | `TIMEGRAIN_RECALL_DIAGNOSTICS_DETAIL` | false | 注入透视详细召回诊断明细开关 |
++| `TIMEGRAIN_ALLOW_GROUP_PRIVATE_CONTEXT` | false | 群聊场景下是否允许注入私人状态（默认关闭，防止私聊偏好与约定外溢至群聊） |
+ | `TIMEGRAIN_DEBUG` | false | 调试输出 |
+ 
+ </details>
+```
+
+**File**: `Plugin/TimeGrain/config.env.example` (modified, +2/-1)
+```diff
+@@ -1,10 +1,11 @@
+-# TimeGrain 1.0.0 · 岁月有痕 配置示例（复制为 config.env 或直接在管理端修改）
++# TimeGrain 1.1.2 · 岁月有痕 配置示例（复制为 config.env 或直接在管理端修改）
+ # 向下兼容旧版 AGENTSOUL_* 变量；三态语义：留空或 * = 按槽位全部启用，逗号名单 = 指定成员启用，none = 显式全部停用
+ TIMEGRAIN_ENABLED_AGENTS=
+ TIMEGRAIN_CONTEXT_BUDGET=1100
+ TIMEGRAIN_DRIFT_CHECK_TURNS=20
+ TIMEGRAIN_MENTION_COOLDOWN_HOURS=4
+ TIMEGRAIN_RECALL_DIAGNOSTICS_DETAIL=false
++TIMEGRAIN_ALLOW_GROUP_PRIVATE_CONTEXT=false
+ 
+ # 主动节律（回响 / 分享 / 灵光 / 心跳）：默认关闭，建议聊天跑稳后再开启
+ TIMEGRAIN_PROACTIVE_ENABLED=false
+```
+
+**File**: `Plugin/TimeGrain/core/context.js` (modified, +1/-1)
+```diff
+@@ -168,7 +168,7 @@ function renderSoulContext({
+   const filteredExp = experiences
+     .map((e) => ({ e, score: expScores.get(e) || 0 }))
+     .filter(({ e, score }) => {
+-      if (e.status === 'trial' && hasExpQuery && score < 0.18) {
++      if (hasExpQuery && score < 0.18) {
+         return false;
        }
-     ]
+       return !e.scene || e.scene === 'global' || e.scene === 'all' || e.scene === scene || score >= 0.35;
 ```
 
-**File**: `Plugin/DailyNoteSearcher/src/src/main.rs` (modified, +1257/-173)
+**File**: `Plugin/TimeGrain/core/experience-policy.js` (modified, +4/-2)
 ```diff
-@@ -14,13 +14,18 @@ use std::net::{TcpListener, TcpStream};
- use std::path::{Path, PathBuf};
- use std::sync::{
-     atomic::{AtomicBool, Ordering},
--    mpsc, Arc,
-+    mpsc, Arc, Condvar, Mutex,
- };
- use std::thread;
- use std::time::Duration;
+@@ -2,8 +2,9 @@
  
- const MAX_FILE_SIZE: u64 = 1024 * 1024; // 1MB
--const DEFAULT_MAX_RESULTS: usize = 200;
-+const DEFAULT_MAX_RESULTS: usize = 200; // Engine-level default for internal callers
-+const DEFAULT_WINDOW_CHARS: usize = 100;
-+const MAX_OTHER_FOLDERS_SHOWN: usize = 12;
-+const MAX_CONCURRENT_INTERNAL_SEARCHES: usize = 4;
-+const MAX_CONCURRENT_AI_SEARCHES: usize = 2;
-+const MAX_BM25_CANDIDATE_LIMIT: usize = 200;
+ const OPERATIONAL_CLI_RE = /\b(?:git\s+(?:push|pull|commit|checkout|reset|rebase|tag|status|diff|merge|clone)|npm\s+(?:run|install|test|ci|exec)|npx\s+|node\s+(?:--?[a-z]|\S+\.m?js)|pnpm\s+|yarn\s+|docker\s+|curl\s+-|powershell|pwsh|chmod\s+|mkdir\s+|rm\s+-rf|select\s+\*|sqlite3\s+)\b/i;
+ const TECH_PROPER_NOUN_RE = /\b(?:node|vue|react|next|nuxt|three|chart|d3|p5|electron|express|nest|solid|svelte|ember|backbone|babylon|pixi|anime|day|moment)\.js\b/gi;
+-const OPERATIONAL_PATH_RE = /(?:[A-Za-z]:[\\/]|\/(?:usr|etc|var|home|opt|src|Plugin|routes|modules|services|store)\/|\b[\w.-]+\.(?:m?js|cjs|ts|tsx|vue|py|json|sqlite3?|sql|sh|ps1|bat|env)(?::\d+)?\b)/;
+-const OPERATIONAL_PARAM_RE = /\b[A-Z][A-Z0-9_]{4,}\s*=|(?:^|[\s，。；：、（）()'"`]|[^\x00-\x7F])--[a-z0-9][\w-]{2,}(?:=|\b)|\b(?:localhost|127\.0\.0\.1):\d{2,5}\b|\bcommit\s+[0-9a-f]{7,40}\b/i;
++const OPERATIONAL_PATH_RE = /(?:[A-Za-z]:[\\/]|\/(?:usr|etc|var|home|opt|src|Plugin|routes|modules|services|store)\/|(?<![.\w])[A-Za-z0-9_][\w.-]*\.(?:m?js|cjs|ts|tsx|vue|py|json|sqlite3?|sql|sh|ps1|bat|env)(?::\d+)?\b)/;
++const OPERATIONAL_ENV_RE = /(?:^|[\s，。；：、（）()'"`]|[\u0080-\uFFFF])[A-Z][A-Z0-9_]{1,}\s*=\s*[^\s，。；：、（）()'"`]+/;
++const OPERATIONAL_PARAM_RE = /(?:^|[\s，。；：、（）()'"`]|[\u0080-\uFFFF])--[a-z0-9][\w-]{2,}(?:=|\b)|\b(?:localhost|127\.0\.0\.1):\d{2,5}\b|\bcommit\s+[0-9a-f]{7,40}\b/i;
  
- // --- Serde Deserialization Helpers ---
+ const SOURCE_TOKEN_RE = /\[src:([^\]]+)\]/g;
+ const BOILERPLATE_PREFIX_RE = /^(?:闲时反刍(?:自动提炼|印证|再次印证)?|管理端添加|管理端升格|历史经验整理)[:：]?\s*/;
+@@ -55,6 +56,7 @@ function assessExperienceAdmission({ scene = 'global', triggerCue = '', guidance
+   if (
+     OPERATIONAL_CLI_RE.test(combined) ||
+     OPERATIONAL_PATH_RE.test(sanitizedForPath) ||
++    OPERATIONAL_ENV_RE.test(combined) ||
+     OPERATIONAL_PARAM_RE.test(combined)
+   ) {
+     return { allowed: false, reason: 'operational_command_or_path' };
+```
+
+**File**: `Plugin/TimeGrain/core/inject.js` (modified, +1/-1)
+```diff
+@@ -148,7 +148,7 @@ function injectContext(messages, contextText, signal, options = {}) {
  
-@@ -47,7 +52,7 @@ where
-         where
-             E: de::Error,
-         {
--            match value.to_lowercase().as_str() {
-+            match value.trim().to_lowercase().as_str() {
-                 "true" | "1" => Ok(true),
-                 "false" | "0" => Ok(false),
-                 other => Err(de::Error::invalid_value(
-@@ -60,6 +65,69 @@ where
-     deserializer.deserialize_any(BoolVisitor)
+   const skip = (reason) => ({ messages, injected: false, reason, count: 0 });
+   if (!Array.isArray(messages) || messages.length === 0) return skip('empty_messages');
+-  if (typeof contextText !== 'string' || !contextText.trim() || new RegExp(SLOT_REGEX.source).test(contextText)) {
++  if (typeof contextText !== 'string' || (!options?.allowEmpty && !contextText.trim()) || new RegExp(SLOT_REGEX.source).test(contextText)) {
+     return skip('invalid_context');
+   }
+ 
+```
+
+**File**: `Plugin/TimeGrain/index.js` (modified, +135/-56)
+```diff
+@@ -188,14 +188,22 @@ function loadEnvFile(envPath) {
+ 
+ const QUIET_SKIP_RE = /\[\[QuietSkip\]\]/i;
+ 
+-function hasDirectRunBinding(result, rec, chk, reservationId, { isClaimedByOther = null } = {}) {
+-  if (reservationId && chk?.runId && chk.runId === reservationId) return true;
+-  if (chk?.sourceNode === 'TimeGrain') {
+-    if (typeof isClaimedByOther === 'function' && isClaimedByOther(chk, 'proactive', reservationId)) {
+-      return false;
+-    }
+-    return true;
++function hasDirectRunBinding(result, rec, chk, reservationId, { isClaimedByOther = null, expectedTopicName = '', expectedMessage = '' } = {}) {
++  // Explicit runId conflict ALWAYS rejects first (even if sourceNode === 'TimeGrain').
++  if (reservationId && chk?.runId && chk.runId !== reservationId) {
++    return false;
++  }
++  if (typeof isClaimedByOther === 'function' && isClaimedByOther(chk, 'proactive', reservationId)) {
++    return false;
+   }
++  const norm = (s) => String(s || '').replace(/\s+/g, ' ').trim();
++  if (expectedTopicName && chk?.topicName && chk.topicName !== expectedTopicName) {
++    return false;
++  }
++  if (expectedMessage && chk?.initialMessage && norm(chk.initialMessage) !== norm(expectedMessage)) {
++    return false;
++  }
++  if (reservationId && chk?.runId && chk.runId === reservationId) return true;
+   if (result && typeof result === 'object') {
+     const ids = [];
+     if (result.recordId) ids.push(String(result.recordId).trim());
+@@ -210,6 +218,15 @@ function hasDirectRunBinding(result, rec, chk, reservationId, { isClaimedByOther
+     const directTopic = String(result.topicId || result.topic_id || '').trim();
+     if (directTopic && chk?.topicId && directTopic === chk.topicId) return true;
+   }
++  if (chk?.sourceNode === 'TimeGrain' && !chk?.runId) {
++    if (expectedTopicName || expectedMessage) {
++      return Boolean(
++        (!expectedTopicName || chk?.topicName === expectedTopicName) &&
++        (!expectedMessage || (chk?.initialMessage && norm(chk.initialMessage) === norm(expectedMessage)))
++      );
++    }
++    return true;
++  }
+   return false;
  }
  
-+fn deserialize_option_bool_from_string_or_bool<'de, D>(
-+    deserializer: D,
-+) -> Result<Option<bool>, D::Error>
-+where
-+    D: Deserializer<'de>,
-+{
-+    struct OptionalBoolVisitor;
-+    impl<'de> de::Visitor<'de> for OptionalBoolVisitor {
-+        type Value = Option<bool>;
+@@ -265,6 +282,8 @@ function createVcpAgentDispatcher(
+       };
+     }
+ 
++    const structuredHint = extractCreateTopicBlock(text);
 +
-+        fn expecting(&self, formatter: &mut std::fmt::Formatter) -> std::fmt::Result {
-+            formatter.write_str("null, a boolean, or a string representing a boolean")
-+        }
-+
-+        fn visit_none<E>(self) -> Result<Self::Value, E>
-+        where
-+            E: de::Error,
-+        {
-+            Ok(None)
-+        }
-+
-+        fn visit_unit<E>(self) -> Result<Self::Value, E>
-+        where
-+            E: de::Error,
-+        {
-+            Ok(None)
-+        }
-+
-+        fn visit_some<D>(self, deserializer: D) -> Result<Self::Value, D::Error>
-+        where
-+            D: Deserializer<'de>,
-+        {
-+            deserialize_bool_from_string_or_bool(deserializer).map(Some)
-+        }
-+
-+        fn visit_bool<E>(self, value: bool) -> Result<Self::Value, E>
-+        where
-+            E: de::Error,
-+        {
-+            Ok(Some(value))
-+        }
-+
-+        fn visit_str<E>(self, value: &str) -> Result<Self::Value, E>
-+        where
-+            E: de::Error,
-+        {
-+            let trimmed = value.trim().to_lowercase();
-+            if trimmed.is_empty() {
-+                return Ok(None);
-+            }
-+            match trimmed.as_str() {
-+                "true" | "1" => Ok(Some(true)),
-+                "false" | "0" => Ok(Some(false)),
-+                other => Err(de::Error::invalid_value(
-+                    Unexpected::Str(other),
-+                    &"true, false, 1, 0",
-+                )),
-+            }
-+        }
-+    }
-+    deserializer.deserialize_option(OptionalBoolVisitor)
-+}
-+
- fn deserialize_usize_from_string_or_number<'de, D>(deserializer: D) -> Result<usize, D::Error>
- where
-     D: Deserializer<'de>,
-@@ -94,7 +162,7 @@ where
-         where
-             E: de::Error,
-         {
--            value.parse::<usize>().map_err(|_| {
-+            value.trim().parse::<usize>().map_err(|_| {
-                 de::Error::invalid_value(Unexpected::Str(value), &"an unsigned integer string")
-             })
+     // Priority 2: Inspect host TopicSponsor records (including failed/running to explain evidence accurately)
+     const recStore = toolCallRecordStore || loadToolCallRecordStore(projectRoot);
+     const toolQuery = queryHostToolCallRecords(recStore, {
+@@ -286,9 +305,16 @@ function createVcpAgentDispatcher(
+         if (chk.verified && typeof isShareClaimedByOther === 'function' && isShareClaimedByOther(chk, 'proactive', ownerId)) {
+           continue;
          }
-@@ -175,15 +243,55 @@ where
-     deserializer.deserialize_option(OptionalUsizeVisitor)
++        if (chk.verified && ownerId && chk.runId && chk.runId !== ownerId) {
++          continue;
++        }
+         sawTopicAttempt = true;
+         if (chk.verified) {
+-          if (hasDirectRunBinding(result, rec, chk, ownerId, { isClaimedByOther: isShareClaimedByOther })) {
++          if (hasDirectRunBinding(result, rec, chk, ownerId, {
++            isClaimedByOther: isShareClaimedByOther,
++            expectedTopicName: structuredHint?.topicName || '',
++            expectedMessage: structuredHint?.initialMessage || ''
++          })) {
+             return {
+               status: 'sent',
+               delivered: true,
+@@ -435,6 +461,9 @@ function createTimeGrainPlugin(options = {}) {
+   const recentRecallDiagnostics = new Map(); // agentId -> bounded array (max 20)
+   const inFlightPills = new Set();
+   const lastLoggedInjectionByAgent = new Map();
++  const recentTurnRenderCache = new Map(); // agentId -> { key, renderedText, renderedAt }
++  const lastMutationAtByAgent = new Map(); // agentId -> timestamp of last mutating tool call
++  const TOOL_CONTINUATION_CACHE_TTL_MS = 120 * 1000;
+   let reqSeq = 0;
+   const clock = typeof options.clock === 'function' ? options.clock : Date.now;
+ 
+@@ -522,7 +551,8 @@ function createTimeGrainPlugin(options = {}) {
+       mentionCooldownHours: Math.max(0, toNum(pickCfg(cfg, 'MENTION_COOLDOWN_HOURS'), 4)),
+       proactiveEnabled: toBool(pickCfg(cfg, 'PROACTIVE_ENABLED'), false),
+       leisureEnabled: toBool(pickCfg(cfg, 'LEISURE_ENABLED'), false),
+-      detailedRecallDiagnostics: toBool(pickCfg(cfg, 'RECALL_DIAGNOSTICS_DETAIL'), false)
++      detailedRecallDiagnostics: toBool(pickCfg(cfg, 'RECALL_DIAGNOSTICS_DETAIL'), false),
++      allowGroupPrivateContext: toBool(pickCfg(cfg, 'ALLOW_GROUP_PRIVATE_CONTEXT'), false)
+     };
+ 
+     const worksRoot = options.worksDir || (dbPath !== ':memory:' ? path.join(path.dirname(dbPath), 'works') : null);
+@@ -741,7 +771,7 @@ function createTimeGrainPlugin(options = {}) {
+     console.log(
+       `[TimeGrain] Initialized. db=${dbPath}, agents=${enabledSpec.mode === 'none' ? 'none' : enabledSpec.mode === 'list' ? enabledAgents.join(',') : 'all'}, contextBridge=${memoryBridge.hasContextBridge}, proactive=${runtimeConfig.proactiveEnabled}`
+     );
+-    return { status: 'initialized', vers
+```
+
+**File**: `Plugin/TimeGrain/plugin-manifest.json.block` (modified, +7/-2)
+```diff
+@@ -1,8 +1,8 @@
+ {
+   "manifestVersion": "1.0.0",
+   "name": "TimeGrain",
+-  "version": "1.1.0",
+-  "displayName": "TimeGrain 1.1.0 · 岁月有痕",
++  "version": "1.1.2",
++  "displayName": "TimeGrain 1.1.2 · 岁月有痕",
+   "icon": "auto_stories",
+   "description": "VCP 原生融合精简版数字人格连续性与成长插件：有原因且会衰减的混合情绪、用户认知与纠偏、未完事项与情绪联动解除、单轮即焚药盒、经验成长、个人兴趣与作品档案、四源主动节律（心房/心室/回响/分享）。复用 DailyNote / RiverMemo / OneRing，默认零额外分析模型调用（可选开启闲时反刍与闲暇时光）。",
+   "author": "慈珩 & 冬竹子",
+@@ -88,6 +88,11 @@
+       "description": "是否在注入透视的召回诊断中保留详细条目明细（默认关闭，仅保存在受限内存中）。",
+       "default": false
+     },
++    "TIMEGRAIN_ALLOW_GROUP_PRIVATE_CONTEXT": {
++      "type": "boolean",
++      "description": "群聊场景下是否允许注入成员私人心境、认知与未完事项（默认关闭，保护私聊隐私不外溢至群聊）。",
++      "default": false
++    },
+     "TIMEGRAIN_REFLECT_ENABLED": {
+       "type": "boolean",
+       "description": "闲时与日记反刍器开关（默认关闭；开启后将产生额外模型调用）。",
+```
+
+**File**: `Plugin/TimeGrain/routes/admin.js` (modified, +4/-2)
+```diff
+@@ -17,6 +17,7 @@ const EDITABLE_CONFIG_KEYS = new Set([
+   'TIMEGRAIN_CONTEXT_BUDGET',
+   'TIMEGRAIN_DRIFT_CHECK_TURNS',
+   'TIMEGRAIN_MENTION_COOLDOWN_HOURS',
++  'TIMEGRAIN_ALLOW_GROUP_PRIVATE_CONTEXT',
+   'TIMEGRAIN_PROACTIVE_ENABLED',
+   'TIMEGRAIN_QUIET_START',
+   'TIMEGRAIN_QUIET_END',
+@@ -793,7 +794,7 @@ function createTimeGrainRouter(options = {}) {
+ 
+     return res.json({
+       status: 'success',
+-      version: '1.1.0',
++      version: '1.1.2',
+       live,
+       contextBudget: inspectData?.config?.budget || getConfiguredBudget(),
+       globalProactiveToday: store.countGlobalProactiveToday(now),
+@@ -1887,7 +1888,8 @@ function createTimeGrainRouter(options = {}) {
+       triggerCue: req.body?.triggerCue || '',
+       guidance: req.body?.guidance,
+       evidenceNote: req.body?.evidenceNote || '管理端添加',
+-      status: req.body?.status === 'active' ? 'active' : 'trial'
++      status: req.body?.status === 'active' ? 'active' : 'trial',
++      allowResurrectRetired: true
+     });
+     return res.json({ status: 'success', experience: row });
+   }));
+```
+
+---
+
+### Incident Patch 3: `64709148` (2026-12-31)
+**Commit Message**: fix4 迭代2 统一1
+
+**File**: `Plugin.js` (modified, +2/-1)
+```diff
+@@ -1512,7 +1512,8 @@ class PluginManager extends EventEmitter {
+         if (referencesVault(toolArgs) || trust.shellInputReferencesVaultDirectory(toolName, toolArgs)) {
+             throw new Error('Tool arguments reference a protected resource.');
+         }
+-        const shouldManageToolCallRecord = !executionOptions?.toolCallRecordHandle;
++        // 旧调用方传 null 仍由 Plugin 建档；外层明确接管后，即使没有句柄也不重试。
++        const shouldManageToolCallRecord = !executionOptions?.toolCallRecordHandle && executionOptions?.toolCallRecordManaged !== true;
+         const managedToolCallRecord = shouldManageToolCallRecord
+             ? toolCallRecordStore.beginRecord({ toolName, args: toolArgs || {}, requestIp, sourceNode })
+             : null;
+```
+
+**File**: `Plugin/WorkflowManager/index.js` (modified, +1/-0)
+```diff
+@@ -14,6 +14,7 @@ const INTERNAL_EPHEMERAL_ARG_KEYS = new Set([
+     'toolName',
+     'valet',
+     'ink',
++    'river_context', // 旧审计记录可能包含整段运行时上下文
+     '__vcpRequestIp',
+     '__vcpSourceNode'
+ ]);
+```
+
+**File**: `modules/handlers/nonStreamHandler.js` (modified, +9/-7)
+```diff
+@@ -328,7 +328,8 @@ class NonStreamHandler {
+       ? `\n\n⚠️ 本轮上游曾 ${firstReadResult.silenceSeconds} 秒无任何返回，可能响应缓慢或中途卡顿。如后续仍无内容，建议改用流式输出。\n`
+       : '';
+     let lastSuccessfulAttemptModel = firstAiAPIResponse?.ok ? (firstAiAPIResponse?.vcpAttemptModel || null) : null;
+-    const noteUpstreamUsage = (responseText, isInitial = false, responseObj = null) => {
++    const noteUpstreamUsage = (responseText, requestKind, responseObj = null) => {
++      const isInitial = requestKind === 'initial';
+       const attemptModel = responseObj?.vcpAttemptModel ?? (isInitial ? firstAiAPIResponse?.vcpAttemptModel : undefined);
+       if (responseObj?.ok && responseObj?.vcpAttemptModel) {
+         lastSuccessfulAttemptModel = responseObj.vcpAttemptModel;
+@@ -337,10 +338,11 @@ class NonStreamHandler {
+         const usage = JSON.parse(responseText)?.usage;
+         if (isInitial) finalContextStore.recordUpstreamUsage(originalBody.requestId || originalBody.messageId, usage);
+         budgetGuard?.noteUsage(usage, attemptModel);
+-        this.context.loopCompaction?.noteUsage(usage); // 断点压缩按每轮的实际用量判断有没有过线
++        // 协议纠偏没有登记新的 noteSent，保留正式请求的 usage 或本地估算。
++        if (requestKind !== 'recovery') this.context.loopCompaction?.noteUsage(usage);
+       } catch (_) { /* 非 JSON 响应没有 usage，面板保留本地估算 */ }
+     };
+-    noteUpstreamUsage(aiResponseText, true, firstAiAPIResponse);
++    noteUpstreamUsage(aiResponseText, 'initial', firstAiAPIResponse);
+ 
+     /**
+      * 工具循环每次再发上游之前的预算检查。超预算时先压缩本轮之前的工具结果，
+@@ -511,7 +513,7 @@ class NonStreamHandler {
+           if (!retryReadResult.response.ok) break;
+           validUpstreamTurns = validUpstreamTurns && isCompleteNonStreamResponse(retryReadResult);
+           const retryText = retryReadResult.text;
+-          noteUpstreamUsage(retryText, false, retryReadResult.response);
++          noteUpstreamUsage(retryText, 'recovery', retryReadResult.response);
+           const retryParsedResponse = extractedResponse(retryText);
+           currentParsedResponse = retryParsedResponse;
+           const retryMessage = retryParsedResponse.message;
+@@ -608,7 +610,7 @@ class NonStreamHandler {
+           if (!retryReadResult.response.ok) break;
+           validUpstreamTurns = validUpstreamTurns && isCompleteNonStreamResponse(retryReadResult);
+           const retryText = retryReadResult.text;
+-          noteUpstreamUsage(retryText, false, retryReadResult.response);
++          noteUpstreamUsage(retryText, 'recovery', retryReadResult.response);
+           const retryParsedResponse = extractedResponse(retryText);
+           currentParsedResponse = retryParsedResponse;
+           const retryMessage = retryParsedResponse.message;
+@@ -722,7 +724,7 @@ class NonStreamHandler {
+           if (recursionAiResponse.ok) {
+             validUpstreamTurns = validUpstreamTurns && isCompleteNonStreamResponse(recursionReadResult);
+             const recursionText = recursionReadResult.text;
+-            noteUpstreamUsage(recursionText, false, recursionAiResponse);
++            noteUpstreamUsage(recursionText, 'loop', recursionAiResponse);
+             const recursionParsedResponse = extractedResponse(recursionText);
+             currentParsedResponse = recursionParsedResponse;
+             const recursionMessage = recursionParsedResponse.message;
+@@ -876,7 +878,7 @@ class NonStreamHandler {
+ 
+         validUpstreamTurns = validUpstreamTurns && isCompleteNonStreamResponse(recursionReadResult);
+         const recursionText = recursionReadResult.text;
+-        noteUpstreamUsage(recursionText, false, recursionAiResponse);
++        noteUpstreamUsage(recursionText, 'loop', recursionAiResponse);
+         const recursionParsedResponse = extractedResponse(recursionText);
+         currentParsedResponse = recursionParsedResponse;
+         const recursionMessage = recursionParsedResponse.message;
+```
+
+**File**: `modules/handlers/streamHandler.js` (modified, +12/-12)
+```diff
+@@ -204,7 +204,7 @@ class StreamHandler {
+     };
+ 
+     // 辅助函数：处理 AI 响应流 (优化版：直通转发 + 后台解析 + chunk 空闲超时保护)
+-    const readAIResponseStream = async (aiResponse, isInitialCall) => {
++    const readAIResponseStream = async (aiResponse, requestKind) => {
+       let auditSent = false;
+       if (!res.writableEnded && !res.destroyed) {
+         try {
+@@ -332,11 +332,11 @@ class StreamHandler {
+         };
+         const observePayload = (parsedData) => {
+           // 首个上游调用的 usage 就是「最终上下文」快照那份请求体的真实计数。
+-          if (isInitialCall && parsedData?.usage) finalContextStore.recordUpstreamUsage(id, parsedData.usage);
++          if (requestKind === 'initial' && parsedData?.usage) finalContextStore.recordUpstreamUsage(id, parsedData.usage);
+           // 每一轮的真实用量都用来校准下一轮的预算估算。
+           if (parsedData?.usage) budgetGuard?.noteUsage(parsedData.usage, aiResponse?.vcpAttemptModel);
+-          // 断点压缩按每轮的实际用量判断有没有过线。
+-          this.context.loopCompaction?.noteUsage(parsedData?.usage);
++          // 纠偏请求未登记 noteSent，不能把它的用量结算到当前正式快照。
++          if (requestKind !== 'recovery') this.context.loopCompaction?.noteUsage(parsedData?.usage);
+           if (parsedData?.error) {
+             sawErrorPayload = true;
+             invalidPayload = true;
+@@ -961,8 +961,8 @@ class StreamHandler {
+     };
+ 
+     // Semantic recovery is per upstream turn, separate from transport retries and tool execution.
+-    const processAIResponseStreamHelper = async (aiResponse, isInitialCall) => {
+-      let data = await readAIResponseStream(aiResponse, isInitialCall);
++    const processAIResponseStreamHelper = async (aiResponse, requestKind) => {
++      let data = await readAIResponseStream(aiResponse, requestKind);
+       if (data.streamAborted) return { ...data, content: '', completed: false };
+ 
+       if (!data.malformedFunctionCall) return data;
+@@ -1019,7 +1019,7 @@ class StreamHandler {
+           await streamUpstreamErrorAndEnd(res, response, originalBody.model, 'Malformed FC Recovery');
+           return { ...data, content: '', completed: false };
+         }
+-        data = await readAIResponseStream(response, false);
++        data = await readAIResponseStream(response, 'recovery');
+         if (data.streamAborted) return { ...data, content: '', completed: false };
+         if (!data.malformedFunctionCall) return data;
+         const acceptedRecovery = acceptMalformedToolTurn(data);
+@@ -1041,7 +1041,7 @@ class StreamHandler {
+ 
+     // --- 初始 AI 调用 ---
+     if (DEBUG_MODE) console.log('[VCP Stream Loop] Processing initial AI call.');
+-    let initialAIResponseData = await processAIResponseStreamHelper(firstAiAPIResponse, true);
++    let initialAIResponseData = await processAIResponseStreamHelper(firstAiAPIResponse, 'initial');
+     let lastAIResponseData = initialAIResponseData;
+     let lastTurnSawNativeToolCall = Boolean(initialAIResponseData.sawNativeToolCall);
+     let lastTurnFinishReason = initialAIResponseData.finishReason || null;
+@@ -1140,7 +1140,7 @@ class StreamHandler {
+           completed = false;
+           break;
+         }
+-        const retryAIResponseData = await processAIResponseStreamHelper(retryAiResponse, false);
++        const retryAIResponseData = await processAIResponseStreamHelper(retryAiResponse, 'recovery');
+         lastAIResponseData = retryAIResponseData;
+         lastTurnSawNativeToolCall = Boolean(retryAIResponseData.sawNativeToolCall);
+         lastTurnFinishReason = retryAIResponseData.finishReason || null;
+@@ -1247,7 +1247,7 @@ class StreamHandler {
+             completed = false;
+             break;
+           }
+-          const retryAIResponseData = await processAIResponseStreamHelper(retryAiResponse, false);
++          const retryAIResponseData = await processAIResponseStreamHelper(retryAiResponse, 'recovery');
+           lastAIResponseData = retryAIResponseData;
+           lastTurnSawNativeToolCall = Boolean(retryAIResponseData.sawNativeToolCall);
+           lastTurnFinishReason = retryAIResponseData.finishReason || null;
+@@ -1449,7 +1449,7 @@ class StreamHandler {
+         );
+ 
+         if (nextAiAPIResponse.ok) {
+-          let nextAIResponseData = await processAIResponseStreamHelper(nextAiAPIResponse, false);
++          let nextAIResponseData = await processAIResponseStreamHelper(nextAiAPIResponse, 'loop');
+           lastAIResponseData = nextAIResponseData;
+           lastTurnSawNativeToolCall = Boolean(nextAIResponseData.sawNativeToolCall);
+           lastTurnFinishReason = nextAIResponseData.finishReason || null;
+@@ -1633,7 +1633,7 @@ class StreamHandler {
+         break;
+       }
+ 
+-      let nextAIResponseData = await processAIResponseStreamHelper(nextAiAPIResponse, false);
++      let nextAIResponseData = await processAIResponseStreamHelper(nextAiAPIResponse, 'loop');
+       lastAIResponseData = nextAIResponseData;
+       lastTurnSawNativeToolCall = Boolean(nextAIResponseData.sawNativeToolCall);
+       lastTurnFinishReason = nextAIResponseData.finishReason || null;
+```
+
+**File**: `modules/toolCallRecordStore.js` (modified, +41/-19)
+```diff
+@@ -136,6 +136,17 @@ function initDb() {
+   if (db) return db;
+ 
+   db = new Database(DB_PATH);
++  try {
++    configureDatabase(db);
++  } catch (error) {
++    db.close();
++    db = null;
++    throw error;
++  }
++  return db;
++}
++
++function configureDatabase(db) {
+   db.function('human_record_allowed', (name, raw) => humanScope.canReadRecord(name, raw) ? 1 : 0);
+   db.pragma('journal_mode = WAL');
+   db.pragma('foreign_keys = ON');
+@@ -169,23 +180,15 @@ function initDb() {
+     CREATE INDEX IF NOT EXISTS idx_tool_call_records_status ON tool_call_records(status);
+     CREATE INDEX IF NOT EXISTS idx_tool_call_records_success ON tool_call_records(success);
+   `);
+-  try {
+-    db.transaction(() => {
+-      if (!db.pragma('table_info(tool_call_records)').some(column => column.name === 'distributed_target_json')) {
+-        db.exec('ALTER TABLE tool_call_records ADD COLUMN distributed_target_json TEXT');
+-      }
+-      if (!db.pragma('table_info(tool_call_records)').some(column => column.name === 'outcome_code')) {
+-        db.exec('ALTER TABLE tool_call_records ADD COLUMN outcome_code TEXT');
+-      }
+-      db.exec('CREATE INDEX IF NOT EXISTS idx_tool_call_outcome ON tool_call_records(outcome_code, started_at_ms) WHERE outcome_code IS NOT NULL');
+-    }).immediate();
+-  } catch (error) {
+-    db.close();
+-    db = null;
+-    throw error;
+-  }
+-
+-  return db;
++  db.transaction(() => {
++    if (!db.pragma('table_info(tool_call_records)').some(column => column.name === 'distributed_target_json')) {
++      db.exec('ALTER TABLE tool_call_records ADD COLUMN distributed_target_json TEXT');
++    }
++    if (!db.pragma('table_info(tool_call_records)').some(column => column.name === 'outcome_code')) {
++      db.exec('ALTER TABLE tool_call_records ADD COLUMN outcome_code TEXT');
++    }
++    db.exec('CREATE INDEX IF NOT EXISTS idx_tool_call_outcome ON tool_call_records(outcome_code, started_at_ms) WHERE outcome_code IS NOT NULL');
++  }).immediate();
  }
  
--#[derive(Deserialize, Debug)]
-+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-+enum ReturnMode {
-+    Full,
-+    Window,
-+    Paragraph,
+ function startWatcher() {
+@@ -338,6 +341,18 @@ function detectCaller(args = {}) {
+   return { callerSignature: null, callerType: null };
+ }
+ 
++// 只隔离执行旁路的审计写入；查询、权限过滤和显式初始化仍向调用方报告异常。
++function bestEffortWrite(write) {
++  return (...params) => {
++    try {
++      return write(...params);
++    } catch (err) {
++      console.warn(`[ToolCallRecordStore] ${write.name} failed:`, err?.code || err?.name || 'unknown');
++      return null;
++    }
++  };
 +}
 +
-+impl ReturnMode {
-+    fn from_str_opt(raw: Option<&str>) -> (Self, Option<String>) {
-+        match raw.map(|s| s.trim()).filter(|s| !s.is_empty()) {
-+            None => (ReturnMode::Full, None),
-+            Some(s) => match s.to_lowercase().as_str() {
-+                "full" | "all" | "text" => (ReturnMode::Full, None),
-+                "window" | "snippet" | "chars" | "context" | "context_chars" => {
-+                    (ReturnMode::Window, None)
-+                }
-+                "paragraph" | "para" | "paragraphs" => (ReturnMode::Paragraph, None),
-+                _ => (
-+                    ReturnMode::Full,
-+                    Some(format!("未知模式'{}'已回退全文", s)),
-+                ),
-+            },
-+        }
-+    }
+ function beginRecord({ toolName, args, requestIp = null, sourceNode = null }) {
+   if (!shouldRecord(toolName, args)) return null;
+ 
+@@ -349,6 +364,13 @@ function beginRecord({ toolName, args, requestIp = null, sourceNode = null }) {
+     arguments: args || {}
+   };
+ 
++  // river_context 是运行时注入载荷，不是可重放参数。扫描多模态前先投影。
++  if (args && Object.hasOwn(args, 'river_context')) {
++    const { river_context: river, ...recordedArgs } = args;
++    callContent.arguments = recordedArgs;
++    callContent.injected = { river_context: { omitted: true, count: Array.isArray(river) ? river.length : null } };
++  }
 +
-+    fn label(&self, window_chars: usize, fallback_note: Option<&str>) -> String {
-+        let base = match self {
-+            ReturnMode::Full => "全文".to_string(),
-+            ReturnMode::Window => format!("关键词±{}字", window_chars),
-+            ReturnMode::Paragraph => "匹配段落".to_string(),
-+        };
-+        if let Some(note) = fallback_note {
-+            format!("{}({})", base, note)
-+        } else {
-+            base
-+        }
-+    }
-+}
-+
-+#[derive(Deserialize, Debug, Default)]
- struct InputArgs {
-     #[serde(default)]
-     query: String,
--    // 支持传入多个关键词进行 AND 匹配，避免 Rust regex 不支持 look-around (look-ahead) 的限制
-     queries: Option<Vec<String>
+   const database = initDb();
+   database.prepare(`
+     INSERT INTO tool_call_records (
+@@ -770,9 +792,9 @@ module.exports = {
+   getConfig,
+   saveConfig,
+   getStatus,
+-  beginRecord,
++  beginRecord: bestEffortWrite(beginRecord),
+   recordDistributedTarget,
+-  finishRecord,
++  finishRecord: bestEffortWrite(finishRecord),
+   queryRecords,
+   getCardById,
+   getRecordById,
 ```
 
-**File**: `Plugin/RAGDiaryPlugin/DirectDiaryTextProcessor.js` (modified, +3/-1)
+**File**: `modules/vcpLoop/toolExecutor.js` (modified, +1/-0)
 ```diff
-@@ -382,7 +382,9 @@ class DirectDiaryTextProcessor {
-             whole_word: false,
-             is_regex: true,
-             context_lines: 0,
--            preview_length: 80
-+            preview_length: 80,
-+            include_notes: true,
-+            folder_stats: false
-         };
- 
-         try {
+@@ -450,6 +450,7 @@ class ToolExecutor {
+       const result = await this.pluginManager.processToolCall(name, args, clientIp, 'post', {
+         ...executionMeta,
+         archeryNoReply: !!archeryNoReply,
++        toolCallRecordManaged: true,
+         toolCallRecordHandle: recordHandle
+       });
+       const processedResult = this._processResult(name, result);
 ```
 
-**File**: `TVStxt/Dailynote.txt` (modified, +1/-1)
+**File**: `tests/distributedToolRecord.test.js` (modified, +29/-0)
 ```diff
-@@ -64,7 +64,7 @@ Tag 作为 Content 的必需尾行。在浪潮的河网中，Tag序列不是一
-    - JEV 的二级筛选判断仅作参考，更多交由你自己判断。
- 2. 归档整理：`DailyNoteManager` — `command:'organize', urls:多行相对路径(如'小绝/2026-10-13-21_00_00.txt'), maid, Date:'YYYY-MM-DD', Content:归档总结, Tag, folder?`（旧日记归档至[已整理]）
- 3. 浪潮联想：`DailyNoteManager` — `command:'associate', url:种子路径多行, range?:'库A, 库B', k?:10, minScore?:0.65`
--4. 快速搜索：`DailyNoteSearcher` — `query:关键词或正则, folder?, mode?:'bm25', bm25_limit?:10, is_regex?:false, context_lines?`  //真正的记忆检索推荐走Jev模式的回忆功能，基于Rivermemo浪潮引擎实现，碾压关键词检索。
-+4. 快速搜索：`DailyNoteSearcher` — `query:关键词或正则, folder?:单或多个目录(逗号/竖线分隔,自动附其他目录篇数与词频), return_mode?:'full'|'window'|'paragraph', window_chars?:100, max_results?:0, max_tokens?:0, mode?:'bm25', bm25_limit?:10, is_regex?:false`  //真正的记忆检索推荐走Jev模式的回忆功能，基于Rivermemo浪潮引擎实现，碾压关键词检索。
+@@ -55,3 +55,32 @@ test('distributed target survives record completion and is only returned by admi
+     assert.deepEqual(store.getRecordById(record.id), visibleRecord);
+     assert.equal(Object.hasOwn(store.queryRecords({ id: record.id, detail: true }).records[0], 'distributedTarget'), false);
+ });
++
++test('#844 audit projection and failed writes are isolated from callers', t => {
++    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'vcp-audit-failure-'));
++    const filename = require.resolve('../modules/toolCallRecordStore');
++    const mod = { exports: {} };
++    const env = { ...process.env, VCP_TOOL_CALL_RECORDS_DB_PATH: path.join(root, 'audit.db'), VCP_TOOL_CALL_RECORDS_CONFIG_PATH: path.join(root, 'config.json') };
++    compileFunction(fs.readFileSync(filename, 'utf8'), ['require', 'module', '__dirname', 'process'], { filename })(
++        createRequire(filename), mod, path.join(root, 'modules'), { env });
++    const store = mod.exports;
++    const db = new Database(store.DB_PATH);
++    t.after(() => { db.close(); store.shutdown(); fs.rmSync(root, { recursive: true, force: true }); });
++    fs.writeFileSync(store.CONFIG_PATH, JSON.stringify({ enabled: true, autoCleanupEnabled: false }));
++    const river = Object.freeze(['private-history'.repeat(80000)]);
++    const args = Object.freeze({ command: 'read', river_context: river });
++    const handle = store.beginRecord({ toolName: 'demo', args });
++    const raw = db.prepare('SELECT call_content_json FROM tool_call_records WHERE id=?').pluck().get(handle.id);
++    assert.ok(raw.length < 512);
++    assert.deepEqual(JSON.parse(raw), { tool_name: 'demo', arguments: { command: 'read' }, injected: { river_context: { omitted: true, count: 1 } } });
++    assert.equal(args.river_context, river);
++    const warnings = t.mock.method(console, 'warn', () => {});
++    db.exec(`CREATE TRIGGER deny_start BEFORE INSERT ON tool_call_records BEGIN SELECT RAISE(ABORT, 'no insert'); END;
++             CREATE TRIGGER deny_finish BEFORE UPDATE ON tool_call_records BEGIN SELECT RAISE(ABORT, 'no update'); END;`);
++    assert.equal(store.beginRecord({ toolName: 'demo' }), null);
++    assert.equal(store.finishRecord(handle, { success: true }), null);
++    assert.equal(store.finishRecord(null, { success: false }), null);
++    assert.equal(warnings.mock.callCount(), 2);
++    db.exec('DROP TRIGGER deny_start; DROP TRIGGER deny_finish');
++    assert.equal(store.finishRecord(handle, { success: true }), handle.id);
++});
+```
+
+**File**: `tests/internalPluginMethods.test.js` (modified, +4/-2)
+```diff
+@@ -5,7 +5,7 @@ test.after(() => require.cache[require.resolve('../Plugin')]?.exports.toolApprov
+ const assert = require('node:assert/strict');
+ const bridge = require('../Plugin/VCPToolBridge/index.js');
  
- 
- ——联想锚定 (Associative Anchoring)——
+-test('internal plugins keep backend discovery and stay out of model calls', async () => {
++test('internal plugins keep backend discovery and stay out of model calls', async t => {
+     const ToolExecutor = require('../modules/vcpLoop/toolExecutor');
+     const manager = Object.create(require('../Plugin'));
+     const internal = {
+@@ -40,7 +40,9 @@ test('internal plugins keep backend discovery and stay out of model calls', asyn
+     assert.equal(timed.error, result.error);
+     // A route can resolve to a different manifest than the original name.
+     manager.distributedRouter = { prepareToolCall: () => ({ plugin: internal }) };
++    const begin = t.mock.method(require('../modules/toolCallRecordStore'), 'beginRecord', () => null);
+     await assert.rejects(manager.processToolCall(normal.name, args, null, 'post', {
+-        toolCallRecordHandle: {}
++        toolCallRecordManaged: true, toolCallRecordHandle: null
+     }), /未开放模型调用/);
++    assert.equal(begin.mock.callCount(), 0);
+ });
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #715** (2026-12-11): feat(DailyNoteSearcher): 重构检索结果返回体系，支持三模式去重切片、跨目录分面统计、Token预算护栏与双车道QoS并发隔离 (@infinite-vector)
-- **PR #714** (2026-12-11): feat(ChromeBridge): 支持多 Profile 精准路由 (profile/clientId) 并修复并发 pageInfoUpdate 串台 (@Tallyclone)
-- **PR #712** (2026-12-10): fix: 工具递归轮数耗尽时使用 tool-limit 而非 length (@Hananna5)
-- **PR #709** (2026-12-08): fix(retry): 402 余额耗尽在存在候选时进入重试 (@934842025)
-- **PR #708** (closed): fix(vision): 带图请求走视觉白名单，并让 400 拒图进入候选重试 (@934842025)
-- **PR #707** (2026-12-08): feat(stream): 内容静默超时向客户端提示，避免用户无反馈地等待 (@934842025)
+- **PR #852** (2026-12-31): feat(VMP): 详细程度后缀、默认快速档、默认参数面板与模型预设 (@CI-IISATO)
+- **PR #851** (2026-12-31): 修复 Toolbox 管理器对子目录映射路径的校验误报；Toolbox 路径映射支持全部 mklink 类型 (@Wooden-Gear)
+- **PR #848** (2026-12-31): fix(VideoGenerator): 视频下载失败时重试，不再留下半截文件 (@samuelxiong630)
+- **PR #847** (2026-12-31): fix(ScheduleBriefing): keep date-only schedules until the day ends (@ahad-hossin)
+- **PR #846** (2026-12-31): TimeGrain: 为成员接口增加动态 aliases 字段 (@934842025)
+- **PR #845** (2026-12-31): feat(TimeGrain): 升级至 v1.1.3（尾部动态注入保护前缀缓存，兼容记忆思维托盘与断点压缩） (@atmyrx)
 
 ---
 
@@ -2320,21 +2902,26 @@ feat(DailyNoteSearcher): 重构检索结果返回体系，支持三模式去重�
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in .gitignore
+## X. TimeGrain): upgrade to v1.1.3 (preserve LLM prefix cache via tail dynamic inject
 
 **RULE**:
-When implementing operations in `.gitignore`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `AdminPanel-Vue/src/api/timeGrain.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0c5dcfc2`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2c804af7`: TimeGrain): upgrade to v1.1.3 (preserve LLM prefix cache via tail dynamic injection & MemoryThinkingTray compatibility). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.gitignore`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `AdminPanel-Vue/src/api/timeGrain.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-image/tool-call-records/
+  placement?: "tail" | "inline";
+  placement?: "tail" | "inline";
+  tailInserted?: boolean;
+  systemPrefixHash?: string;
+  systemPrefixStable?: boolean;
+  systemPrefixStreak?: number;
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2344,7 +2931,7 @@ image/tool-call-records/
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0c5dcfc2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2c804af7` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

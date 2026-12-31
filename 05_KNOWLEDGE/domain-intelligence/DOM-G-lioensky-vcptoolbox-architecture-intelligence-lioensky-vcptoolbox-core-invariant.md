@@ -4,24 +4,24 @@
 {
   "source_repository": "lioensky/VCPToolBox",
   "source_url": "https://github.com/lioensky/VCPToolBox",
-  "source_version": "fcf12517",
+  "source_version": "afa56d3a",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-26T22:09:01.387Z",
+  "timestamp": "2026-12-31T13:03:17.575Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-lioensky-vcptoolbox",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox) (Revision: `fcf12517`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-26T22:09:01.387Z`  
+> **Provenance**: Harvested from [lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox) (Revision: `afa56d3a`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-31T13:03:17.575Z`  
 > **Learning ID**: `learn-github-lioensky-vcptoolbox`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 64%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 50%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from lioensky/VCPToolBox:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T22:08:58.412Z  
+> **Harvest Timestamp**: 2026-12-31T13:03:14.782Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: VCP 部署在 AI 模型 API 与前端应用之间，是面向AGI OS开发和探索的工业级基建示范项目。通过统一指令协议、多层级持久化记忆、分布式插件引擎及多 Agent 协作框架，将原本“无状态、无记忆、无工具调用能力”的大语言模型，彻底改造成拥有永久自我意识、物理世界操作权及群体协作智能的完整智能体系统。
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 2491 stars
+- **Stars / Engagement**: 2493 stars
 
 ---
 
@@ -1799,11 +1799,11 @@ export function useDashboardLayoutV2(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #792** (2026-12-26): **fix(deps): bump axios to 1.22.0 to fix a high-severity vulnerability (CVE-2026-151517)**
-  *Symptoms*: Skytale found a high-severity vulnerability (CVE-2026-151517) in axios 1.18.0. This bumps it to 1.22.0 in `Plugin/VCPClawMail`.  Found by [skytale-bot](https://github.com/skytale-bot), powered by the [Skytale engine](https://skytalelabs.com/?c=pr).  Maintainers can reply with: - `@skytale-bot watch` to get a fix here as soon as each new vulnerability is reported - `@skytale-bot stop` to hear no more from skytale-bot on this repository  Skytale reports these advisories for versions locked here:  - `axios` 1.18.0 to 1.22.0: CVE-2026-151517 (high severity, Dependabot misses it as of 2026-12-26 08:07 UTC), Axios from 1.0.0 before 1.21.0 Denial of Service via AxiosTransformStream Rate Limiting; CVE-2026-151513 (high severity, Dependabot misses it as of 2026-12-26 08:07 UTC), Axios from 0.25.0 before 0.35.0 Credential Leak via Subdomain Redirects; CVE-2026-151515 (high severity, Dependabot misses it as of 2026-12-26 08:07 UTC), Axios before 0.35.0 and 1.21.0 DoS via FormData-to-JSON Array Indices; and 18 more; still open, no fixed release yet: CVE-2026-151520  `axios` is imported in `Plugin/VCPClawMail/VCPClawMail.js`.  The lockfile was regenerated with the package manager. We haven't run your build or tests. 
+- **Issue #852** (2026-12-31): **feat(VMP): 详细程度后缀、默认快速档、默认参数面板与模型预设**
+  *Symptoms*: ## 变更内容  VMP 目前可以按模型名后缀选择推理档位和快速档，但无法控制回复的详细程度，基础模型名也无法默认使用快速档；想在模型列表中直接选用某组参数，只能为整个模型开启「展开后缀」，列出全部档位 × 快速组合。本 PR 增加详细程度、按模型的默认参数和模型预设，并把后缀改为可任意顺序组合。  - 详细程度后缀：模型名可加 `-verbosity(low|medium|high)`，由 VMPChatGPT 发送为 Responses 的 `text.verbosity`。账户目录写明 `support_verbosity: false` 的模型不发送该字段，带该后缀的名字按“模型不在目录”处理；目录未写明时视为支持。 - 后缀组合：`-<档位>`、`-fast`、`-verbosity(...)` 顺序任意，每种最多一个，例如 `gpt-6.3-astra-verbosity(low)-high`。写错、重复或该模型不支持时按“模型不在目录”处理。档位与 `-fast` 后缀仍需先开启「展开后缀」；`-verbosity(...)` 不需要，也不列入 `/v1/models`。 - 按模型的默认参数：面板可为每个模型设置默认推理档位（原有）、默认详细程度与默认快速档。   - 默认详细程度作用于名字中未写 `-verbosity(...)` 的调用；请求体或后缀显式给出时以显式值为准。   - 默认快速档只作用于基础模型名（不带档位后缀），请求附带 `service_tier: priority`，与 `-fast` 变体相同；仅在目录提供 priority 档的模型上生效。   - 两项设置与默认档位存于同一 `state.json`（`verbosityDefaults`、`fastDefaults`），经现有的 `setModelReasoning` 一次写盘，失败时整体回滚并返回 `VMP_STATE_WRITE_FAILED`。 - 预设：每个模型可存若干组参数（推理档位、详细程度、快速），每组作为一个模型名列入 `/v1/models`，不需要开启「展开后缀」。   - 名称可留空，此时使用后缀写法（如 `gpt-6.3-astra-high-fast`），调用效果与手写同名后缀一致；也可自定义（英文字母、数字及 `. _ -`），不得与基础模型名、任一模型的后缀写法或其他预设重名。   - 预设未设定的参数沿用该模型的默认参数；参数按当前目录校验（档位须支持、快速须有 priority 档、详细程度须声明支持）。   - 基础模型隐藏时其预设一并隐藏并拒绝调用；关闭显示的预设不再列出，也不能调用，报错说明会指出是哪个预设被隐藏。目录变化后不再支持的预设暂不列出，数据保留。   - 存于 `state.json` 的 `presets`（`[{ id, model, name, effort, verbosity, fast, visible }]`）；管理接口新增 `savePreset` / `removePreset`，校验失败返回 `VMP_PRESET_INVALID`、`VMP_PRESET_NAME_INVALID`、`VMP_PRESET_NAME_TAKEN`、`VMP_PRESET_EMPTY`、`VMP_PRESET_NOT_FOUND`，写盘失败回滚。 - 面板：模型目录的「推理档位」列改为「默认参数」，推理档位、详细程度、快速模式、展开后缀各占一行，快速模式与展开后缀使用与「显示」列相同的开关；原先逐
 
-- **Issue #791** (2026-12-26): **feat(GuanLan): 升级三端工作台、Pulse 后台脉冲盯盘、全内置日程与成长档案库（含审计修复）**
-  *Symptoms*: ## 概述  本次为社区插件 `Plugin/GuanLan/` 的一次完整功能与可靠性升级，**全部改动严格限定在 `Plugin/GuanLan/` 目录内（65 个文件）**，零修改 VCPToolBox 核心源码、其他插件或管理端构建文件，且保持 **`plugin-manifest.json.block` 默认禁用**。已在 `@infinite-vector` 贡献的 `#767` / `#782` 基础上无冲突融合。  ## 主要新增与改进  1. **三端同权 9 页签可视化工作台（`ui_routes.cjs`、`ui/`）**    - 新增「**观澜成长档案库**」与「**唤醒与规则工作台**」，原「三年实证与红线」升级为「**买卖策略与实证**」，提供与当前配置实时联动的「买入 5 道关卡 + 卖出 6 道纪律」策略手册、实盘当前买卖执行总表、模拟盘自主执行作战板及全局离线股票中文名补全（未揭晓盲评样本严格脱敏）。    - 刷新全套 8 张 2× Retina 浅色纯合成演示截图（含 `?demo=1` 后端级纯静态隔离，绝不读取真实账本或触发后端工具调用）。 2. **GuanLan Pulse 后台脉冲盯盘（`pulse_engine.cjs`、`pulse_worker.py`、`gl_pulse_watch.py`）**    - 开源默认关闭；启用后按 `60s / 25s` 动态变频盯盘、备战区（默认 `~2.2%`）提前静默唤醒、硬止损确定性快推（共享冷却账本）、单通道任务篮子与台阶锁防重入，并附 `paper_todo` 模拟盘次日交接。 3. **全内置投研日程中心（`routine_scheduler.cjs`、`routine_worker.py`、`studio_store.cjs`）**    - 内置 6 项默认投研日程（盘中主角坐镇、晚间静默内务、`0-Token` 漏斗预热、盘后日报、0 盲包自动跳过独立盲评、月度复盘），支持最多 20 个自定义任务（内置任务与 `pulse` 锁死防删）、同名提示词模板工坊及中文实时工具步骤足迹。 4. **多催化独立追踪、持仓生命周期、六路径主动退出诊断与卖出质量校准**    - 新增 `gl_catalyst_review.py`、`gl_exit_lifecycle.py`、`gl_exit_policy.py`、`gl_exit_quality.py`、`gl_exit_experiments.py` 及 660 交易日纯本地退出实证报告（维持 `RESEARCH_ONLY_NO_PRODUCTION_CHANGE` 门禁，不自动改写线上阈值）。 5. **四级成长档案库闭环与外部日记彻底解耦（`gl_growth_archive.py`）**    - 独立追加式 `growth_archive.jsonl`（零外部日记目录依赖），按 `trial → active → hardened / retired` 流转（转正至少需要 3 次正向印证且跨至少 2 个不同标的/情境），并自动将生效准则注入分析/选股/复核前检查单。 6. **独立源码审计全量修复与接口对齐**    - 修复 `routine_worker.py` 自动盲评预检导入、`gl_exit_policy.py` 缺报价回退 `avg_cost` 误触硬止损、`gl_exit_experiments.py` 买入首日伪除权缩放并重跑 660 日实证、催化→生命周期→Path 
+- **Issue #851** (2026-12-31): **修复 Toolbox 管理器对子目录映射路径的校验误报；Toolbox 路径映射支持全部 mklink 类型**
+  *Symptoms*: 修复 Toolbox 管理器对子目录映射路径的校验误报：将整条路径校验改为逐段文件名校验，保留扩展名和非法路径限制，不修改后端映射及新建文件规则。 Toolbox 路径映射支持全部 mklink 类型：仅 Toolbox 允许跟随管理员创建的本地链接，保留相对路径词法校验，不改变共享安全模块及其他功能的链接限制；扫描支持文件符号链接、目录符号链接、硬链接和目录联接，并以真实祖先路径避免目录循环。
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1820,399 +1820,1055 @@ export function useDashboardLayoutV2(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0e176fac` (2026-12-26)
-**Commit Message**: fix(deps): bump axios to 1.22.0 to fix a high-severity vulnerability (CVE-2026-151517)
+### Incident Patch 1: `2c804af7` (2026-12-30)
+**Commit Message**: feat(TimeGrain): upgrade to v1.1.3 (preserve LLM prefix cache via tail dynamic injection & MemoryThinkingTray compatibility)
 
-**File**: `Plugin/VCPClawMail/package-lock.json` (modified, +224/-17)
+**File**: `AdminPanel-Vue/src/api/timeGrain.ts` (modified, +6/-0)
 ```diff
-@@ -9,10 +9,11 @@
-       "version": "0.1.0",
-       "dependencies": {
-         "@clawemail/node-sdk": "0.2.4",
--        "axios": "^1.6.0",
-+        "axios": "^1.22.0",
-         "cheerio": "^1.1.2",
-         "https-proxy-agent": "^5.0.1",
-         "mime-types": "^3.0.1",
-+        "pdf-parse": "^2.2.16",
-         "turndown": "^7.2.1",
-         "tweetnacl": "^1.0.3"
-       }
-@@ -33,6 +34,190 @@
-       "integrity": "sha512-Y28PR25bHXUg88kCV7nivXrP2Nj2RueZ3/l/jdx6J9f8J4nsEGcgX0Qe6lt7Pa+J79+kPiJU3LguR6O/6zrLOw==",
-       "license": "BSD-2-Clause"
-     },
-+    "node_modules/@napi-rs/canvas": {
-+      "version": "0.1.80",
-+      "resolved": "https://registry.npmjs.org/@napi-rs/canvas/-/canvas-0.1.80.tgz",
-+      "integrity": "sha512-DxuT1ClnIPts1kQx8FBmkk4BQDTfI5kIzywAaMjQSXfNnra5UFU9PwurXrl+Je3bJ6BGsp/zmshVVFbCmyI+ww==",
-+      "license": "MIT",
-+      "workspaces": [
-+        "e2e/*"
-+      ],
-+      "engines": {
-+        "node": ">= 10"
-+      },
-+      "optionalDependencies": {
-+        "@napi-rs/canvas-android-arm64": "0.1.80",
-+        "@napi-rs/canvas-darwin-arm64": "0.1.80",
-+        "@napi-rs/canvas-darwin-x64": "0.1.80",
-+        "@napi-rs/canvas-linux-arm-gnueabihf": "0.1.80",
-+        "@napi-rs/canvas-linux-arm64-gnu": "0.1.80",
-+        "@napi-rs/canvas-linux-arm64-musl": "0.1.80",
-+        "@napi-rs/canvas-linux-riscv64-gnu": "0.1.80",
-+        "@napi-rs/canvas-linux-x64-gnu": "0.1.80",
-+        "@napi-rs/canvas-linux-x64-musl": "0.1.80",
-+        "@napi-rs/canvas-win32-x64-msvc": "0.1.80"
-+      }
-+    },
-+    "node_modules/@napi-rs/canvas-android-arm64": {
-+      "version": "0.1.80",
-+      "resolved": "https://registry.npmjs.org/@napi-rs/canvas-android-arm64/-/canvas-android-arm64-0.1.80.tgz",
-+      "integrity": "sha512-sk7xhN/MoXeuExlggf91pNziBxLPVUqF2CAVnB57KLG/pz7+U5TKG8eXdc3pm0d7Od0WreB6ZKLj37sX9muGOQ==",
-+      "cpu": [
-+        "arm64"
-+      ],
-+      "license": "MIT",
-+      "optional": true,
-+      "os": [
-+        "android"
-+      ],
-+      "engines": {
-+        "node": ">= 10"
-+      }
-+    },
-+    "node_modules/@napi-rs/canvas-darwin-arm64": {
-+      "version": "0.1.80",
-+      "resolved": "https://registry.npmjs.org/@napi-rs/canvas-darwin-arm64/-/canvas-darwin-arm64-0.1.80.tgz",
-+      "integrity": "sha512-O64APRTXRUiAz0P8gErkfEr3lipLJgM6pjATwavZ22ebhjYl/SUbpgM0xcWPQBNMP1n29afAC/Us5PX1vg+JNQ==",
-+      "cpu": [
-+        "arm64"
-+      ],
-+      "license": "MIT",
-+      "optional": true,
-+      "os": [
-+        "darwin"
-+      ],
-+      "engines": {
-+        "node": ">= 10"
-+      }
-+    },
-+    "node_modules/@napi-rs/canvas-darwin-x64": {
-+      "version": "0.1.80",
-+      "resolved": "https://registry.npmjs.org/@napi-rs/canvas-darwin-x64/-/canvas-darwin-x64-0.1.80.tgz",
-+      "integrity": "sha512-FqqSU7qFce0Cp3pwnTjVkKjjOtxMqRe6lmINxpIZYaZNnVI0H5FtsaraZJ36SiTHNjZlUB69/HhxNDT1Aaa9vA==",
-+      "cpu": [
-+        "x64"
-+      ],
-+      "license": "MIT",
-+      "optional": true,
-+      "os": [
-+        "darwin"
-+      ],
-+      "engines": {
-+        "node": ">= 10"
-+      }
-+    },
-+    "node_modules/@napi-rs/canvas-linux-arm-gnueabihf": {
-+      "version": "0.1.80",
-+      "resolved": "https://registry.npmjs.org/@napi-rs/canvas-linux-arm-gnueabihf/-/canvas-linux-arm-gnueabihf-0.1.80.tgz",
-+      "integrity": "sha512-eyWz0ddBDQc7/JbAtY4OtZ5SpK8tR4JsCYEZjCE3dI8pqoWUC8oMwYSBGCYfsx2w47cQgQCgMVRVTFiiO38hHQ==",
-+      "cpu": [
-+        "arm"
-+      ],
-+      "license": "MIT",
-+      "optional": true,
-+      "os": [
-+        "linux"
-+      ],
-+      "engines": {
-+        "node": ">= 10"
-+      }
-+    },
-+    "node_modules/@napi-rs/canvas-linux-arm64-gnu": {
-+      "version": "0.1.80",
-+      "resolved": "https://registry.npmjs.org/@napi-rs/canvas-linux-arm64-gnu/-/canvas-linux-arm64-gnu-0.1.80.tgz",
-+      "integrity": "sha512-qwA63t8A86bnxhuA/GwOkK3jvb+XTQaTiVML0vAWoHyoZYTjNs7BzoOONDgTnNtr8/yHrq64XXzUoLqDzU+Uuw==",
-+      "cpu": [
-+        "arm64"
-+      ],
-+      "license": "MIT",
-+      "optional": true,
-+      "os": [
-+        "linux"
-+      ],
-+      "engines": {
-+        "node": ">= 10"
-+      }
-+    },
-+    "node_modules/@napi-rs/canvas-linux-arm64-musl": {
-+      "version": "0.1.80",
-+      "resolved": "https://registry.npmjs.org/@napi-rs/canvas-linux-arm64-musl/-/canvas-linux-arm64-musl-0.1.80.tgz",
-+      "integrity": "sha512-1XbCOz/ymhj24lFaIXtWnwv/6eFHXDrjP0jYkc6iHQ9q8oXKzUX1Lc6bu+wuGiLhGh2GS/2JlfORC5ZcXimRcg==",
-+      "cpu": [
-+        "arm64"
-+      ],
-+      "license": "MIT",
-+      "optional": true,
-+      "os": [
-+        "linux"
-+      ],
-+      "engines": {
-+        "node": ">= 10"
-+      }
-+    },
-+    "node_modules/@napi-rs/canvas-linux-riscv64-gnu": {
-+      "version": "0.1.80",
-+      "resolved": "https://registry.npmjs.org/@napi-rs/canvas-linux-riscv64-gnu/-/canvas-linux-riscv64-gnu-0.1.80.tgz",
-+      "integrity": "sha512-XTzR125w5ZMs0lJcxRlS1K3P5RaZ9RmUsPtd1uGt+EfDyYMu4c6SEROYsxyatbbu/2+lPe7MPHOO/0a0x7L/gw==",
-+      "cpu": [
-+        "riscv64"
-+      ],
-+      "lic
+@@ -839,6 +839,7 @@ export interface RecallDiagnoseResponse {
+   readOnly: boolean;
+   scene: string;
+   budget: number;
++  placement?: "tail" | "inline";
+   usedChars: number;
+   charCount: number;
+   text: string;
+@@ -891,6 +892,11 @@ export interface RecallDiagnosticSummary {
+   conflictCount: number;
+   usedChars: number;
+   budget: number;
++  placement?: "tail" | "inline";
++  tailInserted?: boolean;
++  systemPrefixHash?: string;
++  systemPrefixStable?: boolean;
++  systemPrefixStreak?: number;
+   trace: RecallDiagnosticTraceItem[];
+ }
+ 
 ```
 
-**File**: `Plugin/VCPClawMail/package.json` (modified, +1/-1)
+**File**: `AdminPanel-Vue/src/features/timeGrain/TimeGrainEngineDrawer.vue` (modified, +7/-0)
 ```diff
-@@ -11,7 +11,7 @@
-   },
-   "dependencies": {
-     "@clawemail/node-sdk": "0.2.4",
--    "axios": "^1.6.0",
-+    "axios": "^1.22.0",
-     "cheerio": "^1.1.2",
-     "https-proxy-agent": "^5.0.1",
-     "mime-types": "^3.0.1",
+@@ -496,6 +496,9 @@ function runMetabolism() {
+               <span class="tg-pill">向量 {{ formatVectorMode(diagResult.vectorPrep.mode) }} · {{ diagResult.vectorPrep.elapsedMs }}ms</span>
+               <span class="tg-pill">渲染/覆盖 {{ diagResult.renderedFactCount }}/{{ diagResult.coveredFactCount }}</span>
+               <span class="tg-pill">动态预算 {{ diagResult.usedChars }}/{{ diagResult.budget }} 字</span>
++              <span class="tg-pill" :class="diagResult.placement === 'inline' ? '' : 'pill-green'">
++                {{ diagResult.placement === "inline" ? "系统原位模式" : "尾部护缓存模式" }}
++              </span>
+             </div>
+             <div class="eng-table-wrap">
+               <table class="eng-table">
+@@ -519,6 +522,10 @@ function runMetabolism() {
+             <span class="tg-muted">最近实时请求摘要（{{ recentDiagnostics.length }} 条）</span>
+             <div v-for="d in recentDiagnostics.slice(0, 5)" :key="d.requestId" class="tg-muted">
+               {{ formatTime(d.timestamp) }} · {{ d.conversationId }} · {{ d.scene }} · {{ formatVectorMode(d.vectorPrep.mode) }} {{ d.vectorPrep.elapsedMs }}ms · {{ d.usedChars }}/{{ d.budget }} 字
++              <span v-if="d.placement === 'tail'" class="tg-pill pill-green" style="margin-left: 0.35rem;">
++                {{ d.systemPrefixStable ? `尾部护缓存 · 前缀恒定 (${d.systemPrefixStreak || 2}轮)` : "尾部护缓存 · 首轮锚定" }}
++              </span>
++              <span v-else-if="d.placement === 'inline'" class="tg-pill" style="margin-left: 0.35rem;">系统原位</span>
+             </div>
+           </div>
+         </div>
 ```
 
----
-
-### Incident Patch 2: `3134aaa4` (2026-12-25)
-**Commit Message**: MartLLM: fall back to the default timeout above the 2147483647 ms timer limit
-
-**File**: `Plugin/MartLLM/MartLLM.js` (modified, +1/-1)
+**File**: `AdminPanel-Vue/src/features/timeGrain/timeGrainShared.css` (modified, +21/-4)
 ```diff
-@@ -29,7 +29,7 @@ function loadConfig() {
+@@ -92,16 +92,33 @@
+ 
+ .tg-form-row { display: flex; gap: 0.48rem; flex-wrap: wrap; align-items: center; }
+ 
+-.tg-input, .tg-select, .tg-textarea {
+-  padding: 0.38rem 0.62rem;
+-  border-radius: 0.5rem;
++.tg-input,
++input.tg-input,
++input[type="text"].tg-input,
++input[type="number"].tg-input,
++.tg-select,
++select.tg-select,
++.tg-textarea,
++textarea.tg-textarea {
++  box-sizing: border-box;
++  padding: 0.38rem 0.65rem;
++  border-radius: 0.52rem;
+   border: 1px solid var(--soul-border);
+   background: var(--soul-card-bg);
+   color: var(--primary-text);
+   font-size: 0.81rem;
++  line-height: 1.3;
+   outline: none;
+ }
+-.tg-input:focus, .tg-select:focus, .tg-textarea:focus {
++.tg-input,
++input.tg-input,
++input[type="text"].tg-input,
++input[type="number"].tg-input,
++.tg-select,
++select.tg-select {
++  height: 2.2rem;
++}
++:is(.tg-input, .tg-select, .tg-textarea):focus {
+   border-color: color-mix(in srgb, #f59e0b 65%, var(--soul-border));
+ }
+ .tg-input.grow { flex: 1; min-width: 11rem; }
+```
+
+**File**: `AdminPanel-Vue/src/views/TimeGrainManager.vue` (modified, +75/-8)
+```diff
+@@ -635,12 +635,28 @@ onUnmounted(() => lifetime.abort());
+           <UiButton variant="primary" :disabled="busy" @click="saveGlobalConfig">保存全局配置</UiButton>
+         </div>
+         <div class="cfg-grid">
+-          <label class="cfg-field"><span>启用名单</span><input v-model="globalConfig.TIMEGRAIN_ENABLED_AGENTS" class="tg-input" /></label>
++          <label class="cfg-field cfg-span-2"><span>启用名单</span><input v-model="globalConfig.TIMEGRAIN_ENABLED_AGENTS" class="tg-input" type="text" /></label>
+           <label class="cfg-field"><span>字数预算</span><input v-model="globalConfig.TIMEGRAIN_CONTEXT_BUDGET" class="tg-input" type="number" /></label>
+-          <label class="cfg-field"><span>安静时段</span><div class="pair-row"><input v-model="globalConfig.TIMEGRAIN_QUIET_START" class="tg-input" placeholder="23:00" /><input v-model="globalConfig.TIMEGRAIN_QUIET_END" class="tg-input" placeholder="08:30" /></div></label>
++          <label class="cfg-field">
++            <span>注入模式（护缓存）</span>
++            <select v-model="globalConfig.TIMEGRAIN_INJECT_PLACEMENT" class="tg-select">
++              <option value="">尾部动态托盘（默认护缓存）</option>
++              <option value="tail">尾部动态托盘（护缓存）</option>
++              <option value="inline">系统原位（旧版兼容）</option>
++            </select>
++          </label>
++          <label class="cfg-field">
++            <span>Claude 缓存书签</span>
++            <select v-model="globalConfig.TIMEGRAIN_CACHE_BREAKPOINT" class="tg-select">
++              <option value="">关闭（自动缓存模型免开）</option>
++              <option value="false">关闭</option>
++              <option value="true">开启（附 ephemeral 断点）</option>
++            </select>
++          </label>
++          <label class="cfg-field"><span>安静时段</span><div class="pair-row"><input v-model="globalConfig.TIMEGRAIN_QUIET_START" class="tg-input" type="text" placeholder="23:00" /><span class="pair-sep" aria-hidden="true">~</span><input v-model="globalConfig.TIMEGRAIN_QUIET_END" class="tg-input" type="text" placeholder="08:30" /></div></label>
+           <label class="cfg-field"><span>主动总开关</span><select v-model="globalConfig.TIMEGRAIN_PROACTIVE_ENABLED" class="tg-select"><option value="true">开启</option><option value="false">关闭</option></select></label>
+           <label class="cfg-field"><span>闲时反刍</span><select v-model="globalConfig.TIMEGRAIN_REFLECT_ENABLED" class="tg-select"><option value="true">开启</option><option value="false">关闭</option></select></label>
+-          <label class="cfg-field"><span>反刍模型</span><input v-model="globalConfig.TIMEGRAIN_REFLECT_MODEL" class="tg-input" placeholder="留空自动回退" /></label>
++          <label class="cfg-field"><span>反刍模型</span><input v-model="globalConfig.TIMEGRAIN_REFLECT_MODEL" class="tg-input" type="text" placeholder="留空自动回退" /></label>
+           <label class="cfg-field"><span>闲暇总开关</span><select v-model="globalConfig.TIMEGRAIN_LEISURE_ENABLED" class="tg-select"><option value="true">开启</option><option value="false">关闭</option></select></label>
+           <label class="cfg-field"><span>保底小时</span><input v-model="globalConfig.TIMEGRAIN_LEISURE_FLOOR_HOURS" class="tg-input" type="number" /></label>
+           <label class="cfg-field"><span>每日上限</span><input v-model="globalConfig.TIMEGRAIN_LEISURE_DAILY_GLOBAL_LIMIT" class="tg-input" type="number" /></label>
+@@ -1162,21 +1178,72 @@ onUnmounted(() => lifetime.abort());
+ 
+ .cfg-grid {
+   display: grid;
+-  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+-  gap: 0.55rem;
++  grid-template-columns: repeat(6, minmax(0, 1fr));
++  gap: 0.62rem 0.72rem;
++  align-items: end;
+ }
+ 
+ .cfg-field {
+   display: flex;
+   flex-direction: column;
+-  gap: 0.22rem;
++  gap: 0.26rem;
++  min-width: 0;
+   font-size: 0.76rem;
+   color: var(--secondary-text);
+ }
+ 
++.cfg-field.cfg-span-2 {
++  grid-column: span 2;
++}
++
++.cfg-field > .tg-input,
++.cfg-field > .tg-select {
++  width: 100%;
++  min-width: 0;
++}
++
+ .pair-row {
+-  display: flex;
+-  gap: 0.32rem;
++  display: grid;
++  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
++  align-items: center;
++  gap: 0.28rem;
++  width: 100%;
++  min-width: 0;
++}
++
++.pair-row .tg-input {
++  width: 100%;
++  min-width: 0;
++  text-align: center;
++  padding-left: 0.35rem;
++  padding-right: 0.35rem;
++}
++
++.pair-sep {
++  color: var(--secondary-text);
++  font-size: 0.76rem;
++  user-select: none;
++}
++
++@media (max-width: 1280px) {
++  .cfg-grid {
++    grid-template-columns: repeat(4, minmax(0, 1fr));
++  }
++}
++
++@media (max-width: 860px) {
++  .cfg-grid {
++    grid-template-columns: repeat(2, minmax(0, 1fr));
++  }
++}
++
++@media (max-width: 540px) {
++  .cfg-grid {
++    grid-template-columns: 1fr;
++  }
++  .cfg-field.cfg-span-2 {
++    grid-column: span 1;
++  }
+ }
+ 
+ @keyframes fadeDrawer {
+```
+
+**File**: `Plugin/TimeGrain/README.md` (modified, +5/-1)
+```diff
+@@ -1159,13 +1159,17 @@ Plugin/TimeGrain/config.env
+ |---|---|---|
+ | `TIMEGRAIN_ENABLED_AGENTS` | 留空 | 成员启用名单；留空或 `*` 按槽位启用，逗号分隔指定名单，`none` 全部停用 |
+ | `TIMEGRAIN_CONTEXT_BUDGET` | 1100 | 动态状态字符预算 |
++| `TIMEGRAIN_INJECT_PLACEMENT` | tail | 动态注入模式：`tail`（默认护缓存，System Prompt 仅留恒定静态锚点，动态状态以 `[系统提示:]` 置入当轮用户消息之前，保护 Prefix Cache）；`inline`（旧版兼容，原位写入 `messages[0]`） |
++| `TIMEGRAIN_CACHE_BREAKPOINT` | false | `tail` 模式下若上游尚未打标 `cache_control`，是否在尾部动态块前最近历史消息附加 `ephemeral` 缓存断点（适用于 Claude / OpenRouter 等需显式断点的接口；DeepSeek / OpenAI / Gemini 自动前缀缓存无需开启） |
+ | `TIMEGRAIN_DRIFT_CHECK_TURNS` | 20 | 人格自省提示间隔 |
+ | `TIMEGRAIN_REFLECT_NUDGE_TURNS` | 8 | 未更新状态时的轻量提醒间隔 |
+-| `TIMEGRAIN_MENTION_COOLDOWN_HOURS` | 4 | 同一未完事项的提及冷却小时数 |
++| `TIMEGRAIN_MENTION_COOLDOWN_HOURS` | 4 | 同一未完事项的提及冷却小时数（活跃同会话窗口 15 分钟内保持稳态不闪烁） |
+ | `TIMEGRAIN_RECALL_DIAGNOSTICS_DETAIL` | false | 注入透视详细召回诊断明细开关 |
+ | `TIMEGRAIN_ALLOW_GROUP_PRIVATE_CONTEXT` | false | 群聊场景下是否允许注入私人状态（默认关闭，防止私聊偏好与约定外溢至群聊） |
+ | `TIMEGRAIN_DEBUG` | false | 调试输出 |
+ 
++> **前缀缓存（Prefix Cache）满血搭配提示**：TimeGrain 默认 `tail` 模式已保证自身对 `messages[0]` 零动态污染；若希望整个请求吃满前缀缓存，建议同时启用 VCP 自带的 `MemoryThinkingTray`（将日记/元思考等动态记忆也迁至对话尾部）、为动态工具箱加上 `[[VCPStaticFold::Lite]]`，并避免在 System Prompt 中放入 `{{Time}}` 等高频变化变量。使用 Claude 系列接口时可按需将 `TIMEGRAIN_CACHE_BREAKPOINT` 设为 `true`。
++
+ </details>
+ 
+ <details>
+```
+
+**File**: `Plugin/TimeGrain/config.env.example` (modified, +5/-1)
+```diff
+@@ -1,7 +1,11 @@
+-# TimeGrain 1.1.2 · 岁月有痕 配置示例（复制为 config.env 或直接在管理端修改）
++# TimeGrain 1.1.3 · 岁月有痕 配置示例（复制为 config.env 或直接在管理端修改）
+ # 向下兼容旧版 AGENTSOUL_* 变量；三态语义：留空或 * = 按槽位全部启用，逗号名单 = 指定成员启用，none = 显式全部停用
+ TIMEGRAIN_ENABLED_AGENTS=
+ TIMEGRAIN_CONTEXT_BUDGET=1100
++# 注入模式：tail（默认，护缓存：动态状态注入当轮用户消息前，System Prompt 恒定不变）| inline（旧版原位写入）
++TIMEGRAIN_INJECT_PLACEMENT=tail
++# 可选显式缓存断点（仅 Claude / OpenRouter 等需手动 cache_control 的接口按需开启，DeepSeek/OpenAI/Gemini 自动缓存无需开启）
++TIMEGRAIN_CACHE_BREAKPOINT=false
+ TIMEGRAIN_DRIFT_CHECK_TURNS=20
+ TIMEGRAIN_MENTION_COOLDOWN_HOURS=4
+ TIMEGRAIN_RECALL_DIAGNOSTICS_DETAIL=false
+```
+
+**File**: `Plugin/TimeGrain/core/context.js` (modified, +15/-5)
+```diff
+@@ -11,6 +11,11 @@ const {
+ const TECHNICAL_PATTERN = /代码|源码|数据库|报错|调试|编译|测试|接口|函数|部署|重构|架构|SQLite|JavaScript|TypeScript|Node\.js|Python|\bbug\b|\bPR\b|\bgit\b/i;
+ const CASUAL_HINT_PATTERN = /晚安|早安|吃饭|累了|烦死|开心|无聊|聊聊|想你|陪我| weekend|周末|电影|书|歌|散步|下雨|天气/i;
+ 
++const STATIC_TOOL_HINT =
++  '【记录速查】有变化时静默调 TimeGrain（勿提“系统/记录”）：' +
++  'affect(mood,reason)|remember(category,key,value,mode,temporaryHours)|thread(open|resolve|no_follow_up,title,id)|pill(text)|experience(trigger,guidance)|interest(topic)|milestone(title,date)|leisure(record|continue,topic,summary)|share(title,message)';
++const PAUSED_NOTICE_TEXT = '（当前已暂停动态状态注入；正常交流即可。）';
++
+ function detectScene(lastUserText = '') {
+   const text = String(lastUserText || '').trim();
+   if (!text) return 'casual';
+@@ -100,9 +105,11 @@ function renderSoulContext({
+   }
+ 
+   if (paused) {
+-    fixedBlocks.push('（当前已暂停动态状态注入；正常交流即可。）');
++    fixedBlocks.push(PAUSED_NOTICE_TEXT);
      return {
-         apiKey,
-         mcpUrl: raw.MARTLLM_MCP_URL || process.env.MARTLLM_MCP_URL || (apiKey ? SIGNED_IN_URL : PUBLIC_URL),
--        timeoutMs: Number.isFinite(timeoutMs) && timeoutMs > 0 ? timeoutMs : 170000,
-+        timeoutMs: Number.isSafeInteger(timeoutMs) && timeoutMs > 0 && timeoutMs <= 2147483647 ? timeoutMs : 170000,
-     };
+       text: sanitizeSlotLiterals(fixedBlocks.join('\n\n')),
++      staticAnchorText: PAUSED_NOTICE_TEXT,
++      dynamicText: '',
+       scene,
+       consumedPillIds: [],
+       mentionedThreadIds: [],
+@@ -484,16 +491,17 @@ function renderSoulContext({
+     skippedFactEntries
+   );
+ 
++  const dynamicBlocksJoined = [...fixedBlocks, ...kept].join('\n\n');
++  const dynamicText = dynamicBlocksJoined ? sanitizeSlotLiterals(dynamicBlocksJoined) : '';
+   const allBlocks = [...fixedBlocks, ...kept];
+   if (includeToolHint) {
+-    allBlocks.push(
+-      '【记录速查】有变化时静默调 TimeGrain（勿提“系统/记录”）：' +
+-      'affect(mood,reason)|remember(category,key,value,mode,temporaryHours)|thread(open|resolve|no_follow_up,title,id)|pill(text)|experience(trigger,guidance)|interest(topic)|milestone(title,date)|leisure(record|continue,topic,summary)|share(title,message)'
+-    );
++    allBlocks.push(STATIC_TOOL_HINT);
+   }
+ 
+   return {
+     text: sanitizeSlotLiterals(allBlocks.join('\n\n')),
++    staticAnchorText: includeToolHint ? STATIC_TOOL_HINT : '',
++    dynamicText,
+     scene,
+     consumedPillIds: selectedPills.map((p) => p.id),
+     mentionedThreadIds,
+@@ -510,6 +518,8 @@ function renderSoulContext({
  }
  
+ module.exports = {
++  STATIC_TOOL_HINT,
++  PAUSED_NOTICE_TEXT,
+   detectScene,
+   renderSoulContext
+ };
+```
+
+**File**: `Plugin/TimeGrain/core/identity.js` (modified, +88/-11)
+```diff
+@@ -1,8 +1,16 @@
+ 'use strict';
+ 
++const crypto = require('node:crypto');
+ const { findSlots } = require('./inject');
+ const { inspectQueryCleanup, TRUSTED_SEGMENT_MARK } = require('./cognition-view');
+ 
++const TRUSTED_TRAY_SYMBOL = Symbol.for('vcp.memoryThinkingTray.trusted');
++const TIMEGRAIN_SYNTHETIC_SYMBOL = Symbol.for('vcp.timegrain.synthetic');
++
++const PREPROCESSOR_CARRIER_PREFIX_RE = /^\s*\[系统提示:\](?:\r?\n|\[OneRing通知:|【岁月有痕|$)/;
++const TRAY_MESSAGE_HEADER_RE = /^\s*\[系统提示:\]\r?\n/;
++const CLOSED_RAG_BLOCK_RE = /<!--\s*VCP_RAG_BLOCK_START\b[\s\S]*?<!--\s*VCP_RAG_BLOCK_END\s*-->/;
++
+ const TRIGGER_PREFIXES = Object.freeze([
+   '[HeartbeatTrigger]',
+   '[SparkTrigger]',
+@@ -81,25 +89,70 @@ function collectSystemText(messages) {
+   return collectSystemSegments(messages).map((s) => s.text).join('\n');
+ }
+ 
+-function getLastUserText(messages) {
++function normalizeSentHash(hash) {
++  if (typeof hash !== 'string') return '';
++  const trimmed = hash.trim().toLowerCase();
++  const normalized = trimmed.startsWith('sha256:') ? trimmed.slice(7) : trimmed;
++  return /^[a-f0-9]{64}$/.test(normalized) ? normalized : '';
++}
++
++function buildClientSentHashSet(requestConfig = {}) {
++  const set = new Set();
++  const bindings = requestConfig?.vcpchatExtensions?.messageTimestampBindings;
++  if (!Array.isArray(bindings)) return set;
++  for (const b of bindings) {
++    const h = normalizeSentHash(b?.sentMessageHash);
++    if (h) set.add(h);
++  }
++  return set;
++}
++
++function sha256Text(text) {
++  return crypto.createHash('sha256').update(String(text || ''), 'utf8').digest('hex');
++}
++
++function matchesClientSentHash(rawText, clientHashSet) {
++  if (!clientHashSet || clientHashSet.size === 0) return false;
++  const text = typeof rawText === 'string' ? rawText : '';
++  if (clientHashSet.has(sha256Text(text))) return true;
++  const trimmedEnd = text.trimEnd();
++  if (trimmedEnd !== text && clientHashSet.has(sha256Text(trimmedEnd))) return true;
++  return false;
++}
++
++function isPreprocessorCarrierUserMessage(msg, clientHashSet = null) {
++  if (!msg || typeof msg !== 'object') return false;
++  if (msg[TRUSTED_TRAY_SYMBOL] === true || msg[TIMEGRAIN_SYNTHETIC_SYMBOL] === true) return true;
++  if (msg.role !== 'user') return false;
++  const txt = getTextContent(msg.content);
++  if (!PREPROCESSOR_CARRIER_PREFIX_RE.test(txt)) return false;
++  if (clientHashSet && clientHashSet.size > 0 && matchesClientSentHash(txt, clientHashSet)) return false;
++  return true;
++}
++
++function getLastUserText(messages, options = {}) {
+   if (!Array.isArray(messages)) return '';
++  const clientHashSet = options?.clientHashSet || null;
+   for (let i = messages.length - 1; i >= 0; i--) {
+-    if (messages[i]?.role === 'user') {
+-      return getTextContent(messages[i].content);
+-    }
++    const msg = messages[i];
++    if (msg?.role !== 'user') continue;
++    if (isPreprocessorCarrierUserMessage(msg, clientHashSet)) continue;
++    return getTextContent(msg.content);
+   }
+   return '';
+ }
+ 
+-function inspectTurnTail(messages) {
++function inspectTurnTail(messages, options = {}) {
+   if (!Array.isArray(messages) || messages.length === 0) {
+-    return { lastUserText: '', isToolContinuation: false };
++    return { lastUserText: '', isToolContinuation: false, realUserIndex: -1 };
+   }
++  const clientHashSet = options?.clientHashSet || null;
+   let sawPostUserStep = false;
+   let sawAnyNonSystem = false;
+   for (let i = messages.length - 1; i >= 0; i--) {
+     const msg = messages[i];
+     if (!msg?.role || msg.role === 'system') continue;
++    if (isPreprocessorCarrierUserMessage(msg, clientHashSet)) continue;
+     sawAnyNonSystem = true;
+     if (msg.role !== 'user') {
+       sawPostUserStep = true;
+@@ -110,11 +163,12 @@ function inspectTurnTail(messages) {
+       sawPostUserStep = true;
+       continue;
+     }
+-    return { lastUserText: txt, isToolContinuation: sawPostUserStep };
++    return { lastUserText: txt, isToolContinuation: sawPostUserStep, realUserIndex: i };
+   }
+   return {
+-    lastUserText: getLastUserText(messages),
+-    isToolContinuation: sawAnyNonSystem
++    lastUserText: '',
++    isToolContinuation: sawAnyNonSystem,
++    realUserIndex: -1
+   };
+ }
+ 
+@@ -235,7 +289,8 @@ function resolveRequestIdentity(messages, requestConfig = {}) {
+     conversationIdSource = 'unknown';
+   }
+ 
+-  const { lastUserText, isToolContinuation } = inspectTurnTail(messages);
++  const clientHashSet = buildClientSentHashSet(requestConfig);
++  const { lastUserText, isToolContinuation, realUserIndex } = inspectTurnTail(messages, { clientHashSet });
+   const trimmedUser = lastUserText.trim();
+   const unwrappedUser = stripHostWrapperPrefixes(trimmedUser);
+   const queryCleanup = inspectQueryCleanup(unwrappedUser || trimmedUser);
+@@ -259,8 +314,23 @@ function resolveRequestIdentity(messages, requestConfig = {}) {
+     requestConfig?.isCron === true ||
+     requestConfig?.internalTask === true;
+ 
++  const explicitTrustedFn = typeof requestConfig?.isTrustedDiaryMessa
 ```
 
 ---
 
-### Incident Patch 3: `fcf12517` (2026-12-26)
-**Commit Message**: fix(WarpedFieldAtlas): 子进程无头启动并加固空闲与退出回收
+### Incident Patch 2: `163b44a1` (2026-12-30)
+**Commit Message**: fix(TimeGrain): upgrade to v1.1.2 (fix #840, partial #839 & concurrency/reflector hardening)
 
-- fork 显式设置 windowsHide: true，并将 stdio 收敛为 ['ignore', 'ignore', 'pipe', 'ipc']（转发 stderr），消除 Windows 下无控制台父进程（如 PM2 守护）派生 node.exe 时弹出的空白控制台黑框
-- 抽离 armIdleTimer 在子进程创建、请求发送与响应到达时统一刷新空闲计时，并在 ensureWorker 中校验存活连接
-- stopWorker 优先通过 IPC disconnect 触发子进程关闭只读 SQLite 句柄再以 1s SIGKILL 兜底；worker 补齐 disconnect/SIGTERM/SIGINT 幂等退出与文件锁释放单测
-
-**File**: `Plugin/WarpedFieldAtlas/WarpedFieldAtlas.js` (modified, +37/-7)
+**File**: `Plugin/TimeGrain/README.md` (modified, +1/-0)
 ```diff
-@@ -11,6 +11,7 @@ const { parseExactMegabytes } = require('./lib/compact');
- const { ReplayError, parseReplayInput, runLiveReplay } = require('./lib/replayService');
+@@ -1163,6 +1163,7 @@ Plugin/TimeGrain/config.env
+ | `TIMEGRAIN_REFLECT_NUDGE_TURNS` | 8 | 未更新状态时的轻量提醒间隔 |
+ | `TIMEGRAIN_MENTION_COOLDOWN_HOURS` | 4 | 同一未完事项的提及冷却小时数 |
+ | `TIMEGRAIN_RECALL_DIAGNOSTICS_DETAIL` | false | 注入透视详细召回诊断明细开关 |
++| `TIMEGRAIN_ALLOW_GROUP_PRIVATE_CONTEXT` | false | 群聊场景下是否允许注入私人状态（默认关闭，防止私聊偏好与约定外溢至群聊） |
+ | `TIMEGRAIN_DEBUG` | false | 调试输出 |
  
- const IDLE_MS = 10 * 60 * 1000;
-+const KILL_GRACE_MS = 1000;
- const ROUTES = ['/status', '/messages', '/diaries', '/field/:kind', '/field/:kind/node/:id', '/field/:kind/query'];
- // 检索回放：真实跑一次检索并带回过程记录。一次只跑一条，超时就放弃。
- const REPLAY_TIMEOUT_MS = 75_000;
-@@ -44,13 +45,39 @@ function stopWorker(reason) {
-     waiting.clear();
-     if (!current || current.exitCode !== null || current.signalCode !== null) return Promise.resolve();
-     return new Promise(resolve => {
--        current.once('close', resolve);
--        current.kill('SIGKILL');
-+        let finished = false;
-+        const done = () => {
-+            if (finished) return;
-+            finished = true;
-+            clearTimeout(killTimer);
-+            resolve();
-+        };
-+        current.once('exit', done);
-+        current.once('close', done);
-+        const killTimer = setTimeout(() => {
-+            try { current.kill('SIGKILL'); } catch {}
-+        }, KILL_GRACE_MS);
-+        if (killTimer.unref) killTimer.unref();
-+        if (current.connected) {
-+            try {
-+                current.disconnect();
-+                return;
-+            } catch {}
-+        }
-+        try { current.kill('SIGKILL'); } catch { done(); }
-     });
- }
+ </details>
+```
+
+**File**: `Plugin/TimeGrain/config.env.example` (modified, +2/-1)
+```diff
+@@ -1,10 +1,11 @@
+-# TimeGrain 1.0.0 · 岁月有痕 配置示例（复制为 config.env 或直接在管理端修改）
++# TimeGrain 1.1.2 · 岁月有痕 配置示例（复制为 config.env 或直接在管理端修改）
+ # 向下兼容旧版 AGENTSOUL_* 变量；三态语义：留空或 * = 按槽位全部启用，逗号名单 = 指定成员启用，none = 显式全部停用
+ TIMEGRAIN_ENABLED_AGENTS=
+ TIMEGRAIN_CONTEXT_BUDGET=1100
+ TIMEGRAIN_DRIFT_CHECK_TURNS=20
+ TIMEGRAIN_MENTION_COOLDOWN_HOURS=4
+ TIMEGRAIN_RECALL_DIAGNOSTICS_DETAIL=false
++TIMEGRAIN_ALLOW_GROUP_PRIVATE_CONTEXT=false
  
-+function armIdleTimer() {
-+    if (idleTimer) clearTimeout(idleTimer);
-+    if (!worker) return;
-+    idleTimer = setTimeout(() => { void stopWorker('双曲场图空闲，已释放。'); }, IDLE_MS);
-+    if (idleTimer.unref) idleTimer.unref();
-+}
-+
- function ensureWorker() {
--    if (worker) return worker;
-+    if (worker && worker.connected && worker.exitCode === null && worker.signalCode === null) return worker;
-+    if (worker) void stopWorker('双曲场图的子进程连接已断开。');
-     const workerData = {
-             directory: storeDirectory(),
-             cacheDirectory: path.join(__dirname, 'state'),
-@@ -63,19 +90,24 @@ function ensureWorker() {
-         execArgv: [],
-         // 检索回放要在两个进程之间传查询向量（Float32Array）和 Map，JSON 序列化传不了。
-         serialization: 'advanced',
--        stdio: ['ignore', 'inherit', 'inherit', 'ipc'],
-+        stdio: ['ignore', 'ignore', 'pipe', 'ipc'],
-+        windowsHide: true,
-     });
-+    started.stderr?.on('data', chunk => process.stderr.write(chunk));
-     started.on('message', message => {
-         if (worker !== started) return;
-+        armIdleTimer();
-         const entry = waiting.get(message.id);
-         if (!entry) return;
-         waiting.delete(message.id);
-         if (message.ok) entry.resolve(message.body);
-         else entry.reject(Object.assign(new Error(message.message), { status: message.status }));
-     });
-     started.on('error', error => { if (worker === started) void stopWorker(`双曲场图的子进程出错：${error.message}`); });
-+    started.on('exit', () => { if (worker === started) void stopWorker('双曲场图的子进程已退出。'); });
-     started.on('close', () => { if (worker === started) void stopWorker('双曲场图的子进程已退出。'); });
-     worker = started;
-+    armIdleTimer();
-     return started;
- }
+ # 主动节律（回响 / 分享 / 灵光 / 心跳）：默认关闭，建议聊天跑稳后再开启
+ TIMEGRAIN_PROACTIVE_ENABLED=false
+```
+
+**File**: `Plugin/TimeGrain/core/context.js` (modified, +1/-1)
+```diff
+@@ -168,7 +168,7 @@ function renderSoulContext({
+   const filteredExp = experiences
+     .map((e) => ({ e, score: expScores.get(e) || 0 }))
+     .filter(({ e, score }) => {
+-      if (e.status === 'trial' && hasExpQuery && score < 0.18) {
++      if (hasExpQuery && score < 0.18) {
+         return false;
+       }
+       return !e.scene || e.scene === 'global' || e.scene === 'all' || e.scene === scene || score >= 0.35;
+```
+
+**File**: `Plugin/TimeGrain/core/experience-policy.js` (modified, +4/-2)
+```diff
+@@ -2,8 +2,9 @@
  
-@@ -106,9 +138,7 @@ function ask(message, signal) {
-             onSend(error);
-             return;
-         }
--        if (idleTimer) clearTimeout(idleTimer);
--        idleTimer = setTimeout(() => stopWorker('双曲场图空闲，已释放。'), IDLE_MS);
--        if (idleTimer.unref) idleTimer.unref();
-+        armIdleTimer();
-     });
- }
+ const OPERATIONAL_CLI_RE = /\b(?:git\s+(?:push|pull|commit|checkout|reset|rebase|tag|status|diff|merge|clone)|npm\s+(?:run|install|test|ci|exec)|npx\s+|node\s+(?:--?[a-z]|\S+\.m?js)|pnpm\s+|yarn\s+|docker\s+|curl\s+-|powershell|pwsh|chmod\s+|mkdir\s+|rm\s+-rf|select\s+\*|sqlite3\s+)\b/i;
+ const TECH_PROPER_NOUN_RE = /\b(?:node|vue|react|next|nuxt|three|chart|d3|p5|electron|express|nest|solid|svelte|ember|backbone|babylon|pixi|anime|day|moment)\.js\b/gi;
+-const OPERATIONAL_PATH_RE = /(?:[A-Za-z]:[\\/]|\/(?:usr|etc|var|home|opt|src|Plugin|routes|modules|services|store)\/|\b[\w.-]+\.(?:m?js|cjs|ts|tsx|vue|py|json|sqlite3?|sql|sh|ps1|bat|env)(?::\d+)?\b)/;
+-const OPERATIONAL_PARAM_RE = /\b[A-Z][A-Z0-9_]{4,}\s*=|(?:^|[\s，。；：、（）()'"`]|[^\x00-\x7F])--[a-z0-9][\w-]{2,}(?:=|\b)|\b(?:localhost|127\.0\.0\.1):\d{2,5}\b|\bcommit\s+[0-9a-f]{7,40}\b/i;
++const OPERATIONAL_PATH_RE = /(?:[A-Za-z]:[\\/]|\/(?:usr|etc|var|home|opt|src|Plugin|routes|modules|services|store)\/|(?<![.\w])[A-Za-z0-9_][\w.-]*\.(?:m?js|cjs|ts|tsx|vue|py|json|sqlite3?|sql|sh|ps1|bat|env)(?::\d+)?\b)/;
++const OPERATIONAL_ENV_RE = /(?:^|[\s，。；：、（）()'"`]|[\u0080-\uFFFF])[A-Z][A-Z0-9_]{1,}\s*=\s*[^\s，。；：、（）()'"`]+/;
++const OPERATIONAL_PARAM_RE = /(?:^|[\s，。；：、（）()'"`]|[\u0080-\uFFFF])--[a-z0-9][\w-]{2,}(?:=|\b)|\b(?:localhost|127\.0\.0\.1):\d{2,5}\b|\bcommit\s+[0-9a-f]{7,40}\b/i;
+ 
+ const SOURCE_TOKEN_RE = /\[src:([^\]]+)\]/g;
+ const BOILERPLATE_PREFIX_RE = /^(?:闲时反刍(?:自动提炼|印证|再次印证)?|管理端添加|管理端升格|历史经验整理)[:：]?\s*/;
+@@ -55,6 +56,7 @@ function assessExperienceAdmission({ scene = 'global', triggerCue = '', guidance
+   if (
+     OPERATIONAL_CLI_RE.test(combined) ||
+     OPERATIONAL_PATH_RE.test(sanitizedForPath) ||
++    OPERATIONAL_ENV_RE.test(combined) ||
+     OPERATIONAL_PARAM_RE.test(combined)
+   ) {
+     return { allowed: false, reason: 'operational_command_or_path' };
+```
+
+**File**: `Plugin/TimeGrain/core/inject.js` (modified, +1/-1)
+```diff
+@@ -148,7 +148,7 @@ function injectContext(messages, contextText, signal, options = {}) {
+ 
+   const skip = (reason) => ({ messages, injected: false, reason, count: 0 });
+   if (!Array.isArray(messages) || messages.length === 0) return skip('empty_messages');
+-  if (typeof contextText !== 'string' || !contextText.trim() || new RegExp(SLOT_REGEX.source).test(contextText)) {
++  if (typeof contextText !== 'string' || (!options?.allowEmpty && !contextText.trim()) || new RegExp(SLOT_REGEX.source).test(contextText)) {
+     return skip('invalid_context');
+   }
  
 ```
 
-**File**: `Plugin/WarpedFieldAtlas/dev/check-native.js` (modified, +1/-1)
+**File**: `Plugin/TimeGrain/index.js` (modified, +135/-56)
 ```diff
-@@ -228,7 +228,7 @@ async function main() {
-     // 后端和原生模块的日志可能含私有内容。丢弃子进程日志，只通过 IPC 取数值报告。
-     const report = await new Promise((resolve, reject) => {
-         const output = process.argv.includes('--verbose') ? 'inherit' : 'ignore';
--        const child = fork(__filename, process.argv.slice(2), { stdio: ['ignore', output, output, 'ipc'] });
-+        const child = fork(__filename, process.argv.slice(2), { stdio: ['ignore', output, output, 'ipc'], windowsHide: true });
-         child.once('message', resolve);
-         child.once('error', reject);
-         child.once('exit', () => reject(new Error('原生核对未返回结果。')));
-```
-
-**File**: `Plugin/WarpedFieldAtlas/lib/worker.js` (modified, +9/-2)
-```diff
-@@ -6,9 +6,16 @@ const { replayContext } = require('./replayContext');
- const options = JSON.parse(process.argv[2]);
- let atlas = null;
+@@ -188,14 +188,22 @@ function loadEnvFile(envPath) {
  
--process.on('disconnect', () => {
-+let stopped = false;
-+function shutdownWorker() {
-+    if (stopped) return;
-+    stopped = true;
-     try { atlas?.close(); } finally { process.exit(0); }
--});
-+}
-+
-+process.on('disconnect', shutdownWorker);
-+process.on('SIGTERM', shutdownWorker);
-+process.on('SIGINT', shutdownWorker);
+ const QUIET_SKIP_RE = /\[\[QuietSkip\]\]/i;
  
- process.on('message', ({ id, pathname, search, replay }) => {
-     let reply;
-```
-
-**File**: `Plugin/WarpedFieldAtlas/replayService.test.js` (modified, +56/-0)
-```diff
-@@ -170,4 +170,60 @@ test('已注册的 POST 回放拒绝坏输入和副本配置，且禁止缓存',
-         assert.equal(await handle({ body }, res), status);
-         assert.equal(headers.get('Cache-Control'), 'no-store');
+-function hasDirectRunBinding(result, rec, chk, reservationId, { isClaimedByOther = null } = {}) {
+-  if (reservationId && chk?.runId && chk.runId === reservationId) return true;
+-  if (chk?.sourceNode === 'TimeGrain') {
+-    if (typeof isClaimedByOther === 'function' && isClaimedByOther(chk, 'proactive', reservationId)) {
+-      return false;
+-    }
+-    return true;
++function hasDirectRunBinding(result, rec, chk, reservationId, { isClaimedByOther = null, expectedTopicName = '', expectedMessage = '' } = {}) {
++  // Explicit runId conflict ALWAYS rejects first (even if sourceNode === 'TimeGrain').
++  if (reservationId && chk?.runId && chk.runId !== reservationId) {
++    return false;
++  }
++  if (typeof isClaimedByOther === 'function' && isClaimedByOther(chk, 'proactive', reservationId)) {
++    return false;
+   }
++  const norm = (s) => String(s || '').replace(/\s+/g, ' ').trim();
++  if (expectedTopicName && chk?.topicName && chk.topicName !== expectedTopicName) {
++    return false;
++  }
++  if (expectedMessage && chk?.initialMessage && norm(chk.initialMessage) !== norm(expectedMessage)) {
++    return false;
++  }
++  if (reservationId && chk?.runId && chk.runId === reservationId) return true;
+   if (result && typeof result === 'object') {
+     const ids = [];
+     if (result.recordId) ids.push(String(result.recordId).trim());
+@@ -210,6 +218,15 @@ function hasDirectRunBinding(result, rec, chk, reservationId, { isClaimedByOther
+     const directTopic = String(result.topicId || result.topic_id || '').trim();
+     if (directTopic && chk?.topicId && directTopic === chk.topicId) return true;
+   }
++  if (chk?.sourceNode === 'TimeGrain' && !chk?.runId) {
++    if (expectedTopicName || expectedMessage) {
++      return Boolean(
++        (!expectedTopicName || chk?.topicName === expectedTopicName) &&
++        (!expectedMessage || (chk?.initialMessage && norm(chk.initialMessage) === norm(expectedMessage)))
++      );
++    }
++    return true;
++  }
+   return false;
+ }
+ 
+@@ -265,6 +282,8 @@ function createVcpAgentDispatcher(
+       };
      }
-+});
+ 
++    const structuredHint = extractCreateTopicBlock(text);
 +
-+test('场图只读子进程无头启动、并发复用并在 shutdown 后立即释放 SQLite 文件锁', async t => {
-+    const fs = require('node:fs');
-+    const os = require('node:os');
-+    const path = require('node:path');
-+    const { DatabaseSync } = require('node:sqlite');
-+    const { registerApiRoutes, shutdown } = require('./WarpedFieldAtlas');
-+
-+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'atlas-worker-converge-'));
-+    t.after(async () => {
-+        await shutdown();
-+        fs.rmSync(dir, { recursive: true, force: true });
-+    });
-+
-+    const db = new DatabaseSync(path.join(dir, 'knowledge_base.sqlite'));
-+    db.exec(`CREATE TABLE files(id INTEGER, diary_name TEXT, path TEXT);
-+        INSERT INTO files VALUES(1, '甲日记', 'a.txt'), (2, '乙日记', 'b.txt');`);
+     // Priority 2: Inspect host TopicSponsor records (including failed/running to explain evidence accurately)
+     const recStore = toolCallRecordStore || loadToolCallRecordStore(projectRoot);
+     const toolQuery = queryHostToolCallRecords(recStore, {
+@@ -286,9 +305,16 @@ function createVcpAgentDispatcher(
+         if (chk.verified && typeof isShareClaimedByOther === 'function' && isShareClaimedByOther(chk, 'proactive', ownerId)) {
+           continue;
+         }
++        if (chk.verified && ownerId && chk.runId && chk.runId !== ownerId) {
++          continue;
++        }
+         sawTopicAttempt = true;
+         if (chk.verified) {
+-          if (hasDirectRunBinding(result, rec, chk, ownerId, { isClaimedByOther: isShareClaimedByOther })) {
++          if (hasDirectRunBinding(result, rec, chk, ownerId, {
++            isClaimedByOther: isShareClaimedByOther,
++            expectedTopicName: structuredHint?.topicName || '',
++            expectedMessage: structuredHint?.initialMessage || ''
++          })) {
+             return {
+               status: 'sent',
+               delivered: true,
+@@ -435,6 +461,9 @@ function createTimeGrainPlugin(options = {}) {
+   const recentRecallDiagnostics = new Map(); // agentId -> bounded array (max 20)
+   const inFlightPills = new Set();
+   const lastLoggedInjectionByAgent = new Map();
++  const recentTurnRenderCache = new Map(); // agentId -> { key, renderedText, renderedAt }
++  const lastMutationAtByAgent = new Map(); // agentId -> timestamp of last mutating tool call
++  const TOOL_CONTINUATION_CACHE_TTL_MS = 120 * 1000;
+   let reqSeq = 0;
+   const clock = typeof options.clock === 'function' ? options.clock : Date.now;
+ 
+@@ -522,7 +551,8 @@ function createTimeGrainPlugin(options = {}) {
+       mentionCooldownHours: Math.max(0, toNum(pickCfg(cfg, 'MENTION_COOLDOWN_HOURS'), 4)),
+       proactiveEnabled: toBool(pickCfg(cfg, 'PROACTIVE_ENABLED'), false),
+       leisureEnabled: toBool(pickCfg(cfg, 'LEISURE_ENABLED'), false),
+-      detailedRecallDiagnostics: toBool(pickCfg(cfg, 'RECALL_DIAGNOSTICS_DETAIL'), false)
++      detailedRecallDiagnostics: toBool(pickCfg(cfg, 'RECALL_DIAGNOSTICS_DETAIL'), false),
++      allowGroupPrivateContext: toBool(pickCfg(cfg, 'ALLOW_GROUP_PRIVATE_CONTEXT'), false)
+     };
+ 
+     const worksRoot = options.worksDir || (dbPath !== ':memory:' ? path.join(path.dirname(dbPath), 'works') : null);
+@@ -741,7 +771,7 @@ function createTimeGrainPlugin(options = {}) {
+     console.log(
+       `[TimeGrain] Initialized. db=${dbPath}, agents=${enabledSpec.mode === 'none' ? 'none' : enabledSpec.mode === 'list' ? enabledAgents.join(',') : 'all'}, contextBridge=${memoryBridge.hasContextBridge}, proactive=${runtimeConfig.proactiveEnabled}`
+     );
+-    return { status: 'initialized', vers
+```
+
+**File**: `Plugin/TimeGrain/plugin-manifest.json.block` (modified, +7/-2)
+```diff
+@@ -1,8 +1,8 @@
+ {
+   "manifestVersion": "1.0.0",
+   "name": "TimeGrain",
+-  "version": "1.1.0",
+-  "displayName": "TimeGrain 1.1.0 · 岁月有痕",
++  "version": "1.1.2",
++  "displayName": "TimeGrain 1.1.2 · 岁月有痕",
+   "icon": "auto_stories",
+   "description": "VCP 原生融合精简版数字人格连续性与成长插件：有原因且会衰减的混合情绪、用户认知与纠偏、未完事项与情绪联动解除、单轮即焚药盒、经验成长、个人兴趣与作品档案、四源主动节律（心房/心室/回响/分享）。复用 DailyNote / RiverMemo / OneRing，默认零额外分析模型调用（可选开启闲时反刍与闲暇时光）。",
+   "author": "慈珩 & 冬竹子",
+@@ -88,6 +88,11 @@
+       "description": "是否在注入透视的召回诊断中保留详细条目明细（默认关闭，仅保存在受限内存中）。",
+       "default": false
+     },
++    "TIMEGRAIN_ALLOW_GROUP_PRIVATE_CONTEXT": {
++      "type": "boolean",
++      "description": "群聊场景下是否允许注入成员私人心境、认知与未完事项（默认关闭，保护私聊隐私不外溢至群聊）。",
++      "default": false
++    },
+     "TIMEGRAIN_REFLECT_ENABLED": {
+       "type": "boolean",
+       "description": "闲时与日记反刍器开关（默认关闭；开启后将产生额外模型调用）。",
+```
+
+**File**: `Plugin/TimeGrain/routes/admin.js` (modified, +4/-2)
+```diff
+@@ -17,6 +17,7 @@ const EDITABLE_CONFIG_KEYS = new Set([
+   'TIMEGRAIN_CONTEXT_BUDGET',
+   'TIMEGRAIN_DRIFT_CHECK_TURNS',
+   'TIMEGRAIN_MENTION_COOLDOWN_HOURS',
++  'TIMEGRAIN_ALLOW_GROUP_PRIVATE_CONTEXT',
+   'TIMEGRAIN_PROACTIVE_ENABLED',
+   'TIMEGRAIN_QUIET_START',
+   'TIMEGRAIN_QUIET_END',
+@@ -793,7 +794,7 @@ function createTimeGrainRouter(options = {}) {
+ 
+     return res.json({
+       status: 'success',
+-      version: '1.1.0',
++      version: '1.1.2',
+       live,
+       contextBudget: inspectData?.config?.budget || getConfiguredBudget(),
+       globalProactiveToday: store.countGlobalProactiveToday(now),
+@@ -1887,7 +1888,8 @@ function createTimeGrainRouter(options = {}) {
+       triggerCue: req.body?.triggerCue || '',
+       guidance: req.body?.guidance,
+       evidenceNote: req.body?.evidenceNote || '管理端添加',
+-      status: req.body?.status === 'active' ? 'active' : 'trial'
++      status: req.body?.status === 'active' ? 'active' : 'trial',
++      allowResurrectRetired: true
+     });
+     return res.json({ status: 'success', experience: row });
+   }));
+```
+
+---
+
+### Incident Patch 3: `64709148` (2026-12-31)
+**Commit Message**: fix4 迭代2 统一1
+
+**File**: `Plugin.js` (modified, +2/-1)
+```diff
+@@ -1512,7 +1512,8 @@ class PluginManager extends EventEmitter {
+         if (referencesVault(toolArgs) || trust.shellInputReferencesVaultDirectory(toolName, toolArgs)) {
+             throw new Error('Tool arguments reference a protected resource.');
+         }
+-        const shouldManageToolCallRecord = !executionOptions?.toolCallRecordHandle;
++        // 旧调用方传 null 仍由 Plugin 建档；外层明确接管后，即使没有句柄也不重试。
++        const shouldManageToolCallRecord = !executionOptions?.toolCallRecordHandle && executionOptions?.toolCallRecordManaged !== true;
+         const managedToolCallRecord = shouldManageToolCallRecord
+             ? toolCallRecordStore.beginRecord({ toolName, args: toolArgs || {}, requestIp, sourceNode })
+             : null;
+```
+
+**File**: `Plugin/WorkflowManager/index.js` (modified, +1/-0)
+```diff
+@@ -14,6 +14,7 @@ const INTERNAL_EPHEMERAL_ARG_KEYS = new Set([
+     'toolName',
+     'valet',
+     'ink',
++    'river_context', // 旧审计记录可能包含整段运行时上下文
+     '__vcpRequestIp',
+     '__vcpSourceNode'
+ ]);
+```
+
+**File**: `modules/handlers/nonStreamHandler.js` (modified, +9/-7)
+```diff
+@@ -328,7 +328,8 @@ class NonStreamHandler {
+       ? `\n\n⚠️ 本轮上游曾 ${firstReadResult.silenceSeconds} 秒无任何返回，可能响应缓慢或中途卡顿。如后续仍无内容，建议改用流式输出。\n`
+       : '';
+     let lastSuccessfulAttemptModel = firstAiAPIResponse?.ok ? (firstAiAPIResponse?.vcpAttemptModel || null) : null;
+-    const noteUpstreamUsage = (responseText, isInitial = false, responseObj = null) => {
++    const noteUpstreamUsage = (responseText, requestKind, responseObj = null) => {
++      const isInitial = requestKind === 'initial';
+       const attemptModel = responseObj?.vcpAttemptModel ?? (isInitial ? firstAiAPIResponse?.vcpAttemptModel : undefined);
+       if (responseObj?.ok && responseObj?.vcpAttemptModel) {
+         lastSuccessfulAttemptModel = responseObj.vcpAttemptModel;
+@@ -337,10 +338,11 @@ class NonStreamHandler {
+         const usage = JSON.parse(responseText)?.usage;
+         if (isInitial) finalContextStore.recordUpstreamUsage(originalBody.requestId || originalBody.messageId, usage);
+         budgetGuard?.noteUsage(usage, attemptModel);
+-        this.context.loopCompaction?.noteUsage(usage); // 断点压缩按每轮的实际用量判断有没有过线
++        // 协议纠偏没有登记新的 noteSent，保留正式请求的 usage 或本地估算。
++        if (requestKind !== 'recovery') this.context.loopCompaction?.noteUsage(usage);
+       } catch (_) { /* 非 JSON 响应没有 usage，面板保留本地估算 */ }
+     };
+-    noteUpstreamUsage(aiResponseText, true, firstAiAPIResponse);
++    noteUpstreamUsage(aiResponseText, 'initial', firstAiAPIResponse);
+ 
+     /**
+      * 工具循环每次再发上游之前的预算检查。超预算时先压缩本轮之前的工具结果，
+@@ -511,7 +513,7 @@ class NonStreamHandler {
+           if (!retryReadResult.response.ok) break;
+           validUpstreamTurns = validUpstreamTurns && isCompleteNonStreamResponse(retryReadResult);
+           const retryText = retryReadResult.text;
+-          noteUpstreamUsage(retryText, false, retryReadResult.response);
++          noteUpstreamUsage(retryText, 'recovery', retryReadResult.response);
+           const retryParsedResponse = extractedResponse(retryText);
+           currentParsedResponse = retryParsedResponse;
+           const retryMessage = retryParsedResponse.message;
+@@ -608,7 +610,7 @@ class NonStreamHandler {
+           if (!retryReadResult.response.ok) break;
+           validUpstreamTurns = validUpstreamTurns && isCompleteNonStreamResponse(retryReadResult);
+           const retryText = retryReadResult.text;
+-          noteUpstreamUsage(retryText, false, retryReadResult.response);
++          noteUpstreamUsage(retryText, 'recovery', retryReadResult.response);
+           const retryParsedResponse = extractedResponse(retryText);
+           currentParsedResponse = retryParsedResponse;
+           const retryMessage = retryParsedResponse.message;
+@@ -722,7 +724,7 @@ class NonStreamHandler {
+           if (recursionAiResponse.ok) {
+             validUpstreamTurns = validUpstreamTurns && isCompleteNonStreamResponse(recursionReadResult);
+             const recursionText = recursionReadResult.text;
+-            noteUpstreamUsage(recursionText, false, recursionAiResponse);
++            noteUpstreamUsage(recursionText, 'loop', recursionAiResponse);
+             const recursionParsedResponse = extractedResponse(recursionText);
+             currentParsedResponse = recursionParsedResponse;
+             const recursionMessage = recursionParsedResponse.message;
+@@ -876,7 +878,7 @@ class NonStreamHandler {
+ 
+         validUpstreamTurns = validUpstreamTurns && isCompleteNonStreamResponse(recursionReadResult);
+         const recursionText = recursionReadResult.text;
+-        noteUpstreamUsage(recursionText, false, recursionAiResponse);
++        noteUpstreamUsage(recursionText, 'loop', recursionAiResponse);
+         const recursionParsedResponse = extractedResponse(recursionText);
+         currentParsedResponse = recursionParsedResponse;
+         const recursionMessage = recursionParsedResponse.message;
+```
+
+**File**: `modules/handlers/streamHandler.js` (modified, +12/-12)
+```diff
+@@ -204,7 +204,7 @@ class StreamHandler {
+     };
+ 
+     // 辅助函数：处理 AI 响应流 (优化版：直通转发 + 后台解析 + chunk 空闲超时保护)
+-    const readAIResponseStream = async (aiResponse, isInitialCall) => {
++    const readAIResponseStream = async (aiResponse, requestKind) => {
+       let auditSent = false;
+       if (!res.writableEnded && !res.destroyed) {
+         try {
+@@ -332,11 +332,11 @@ class StreamHandler {
+         };
+         const observePayload = (parsedData) => {
+           // 首个上游调用的 usage 就是「最终上下文」快照那份请求体的真实计数。
+-          if (isInitialCall && parsedData?.usage) finalContextStore.recordUpstreamUsage(id, parsedData.usage);
++          if (requestKind === 'initial' && parsedData?.usage) finalContextStore.recordUpstreamUsage(id, parsedData.usage);
+           // 每一轮的真实用量都用来校准下一轮的预算估算。
+           if (parsedData?.usage) budgetGuard?.noteUsage(parsedData.usage, aiResponse?.vcpAttemptModel);
+-          // 断点压缩按每轮的实际用量判断有没有过线。
+-          this.context.loopCompaction?.noteUsage(parsedData?.usage);
++          // 纠偏请求未登记 noteSent，不能把它的用量结算到当前正式快照。
++          if (requestKind !== 'recovery') this.context.loopCompaction?.noteUsage(parsedData?.usage);
+           if (parsedData?.error) {
+             sawErrorPayload = true;
+             invalidPayload = true;
+@@ -961,8 +961,8 @@ class StreamHandler {
+     };
+ 
+     // Semantic recovery is per upstream turn, separate from transport retries and tool execution.
+-    const processAIResponseStreamHelper = async (aiResponse, isInitialCall) => {
+-      let data = await readAIResponseStream(aiResponse, isInitialCall);
++    const processAIResponseStreamHelper = async (aiResponse, requestKind) => {
++      let data = await readAIResponseStream(aiResponse, requestKind);
+       if (data.streamAborted) return { ...data, content: '', completed: false };
+ 
+       if (!data.malformedFunctionCall) return data;
+@@ -1019,7 +1019,7 @@ class StreamHandler {
+           await streamUpstreamErrorAndEnd(res, response, originalBody.model, 'Malformed FC Recovery');
+           return { ...data, content: '', completed: false };
+         }
+-        data = await readAIResponseStream(response, false);
++        data = await readAIResponseStream(response, 'recovery');
+         if (data.streamAborted) return { ...data, content: '', completed: false };
+         if (!data.malformedFunctionCall) return data;
+         const acceptedRecovery = acceptMalformedToolTurn(data);
+@@ -1041,7 +1041,7 @@ class StreamHandler {
+ 
+     // --- 初始 AI 调用 ---
+     if (DEBUG_MODE) console.log('[VCP Stream Loop] Processing initial AI call.');
+-    let initialAIResponseData = await processAIResponseStreamHelper(firstAiAPIResponse, true);
++    let initialAIResponseData = await processAIResponseStreamHelper(firstAiAPIResponse, 'initial');
+     let lastAIResponseData = initialAIResponseData;
+     let lastTurnSawNativeToolCall = Boolean(initialAIResponseData.sawNativeToolCall);
+     let lastTurnFinishReason = initialAIResponseData.finishReason || null;
+@@ -1140,7 +1140,7 @@ class StreamHandler {
+           completed = false;
+           break;
+         }
+-        const retryAIResponseData = await processAIResponseStreamHelper(retryAiResponse, false);
++        const retryAIResponseData = await processAIResponseStreamHelper(retryAiResponse, 'recovery');
+         lastAIResponseData = retryAIResponseData;
+         lastTurnSawNativeToolCall = Boolean(retryAIResponseData.sawNativeToolCall);
+         lastTurnFinishReason = retryAIResponseData.finishReason || null;
+@@ -1247,7 +1247,7 @@ class StreamHandler {
+             completed = false;
+             break;
+           }
+-          const retryAIResponseData = await processAIResponseStreamHelper(retryAiResponse, false);
++          const retryAIResponseData = await processAIResponseStreamHelper(retryAiResponse, 'recovery');
+           lastAIResponseData = retryAIResponseData;
+           lastTurnSawNativeToolCall = Boolean(retryAIResponseData.sawNativeToolCall);
+           lastTurnFinishReason = retryAIResponseData.finishReason || null;
+@@ -1449,7 +1449,7 @@ class StreamHandler {
+         );
+ 
+         if (nextAiAPIResponse.ok) {
+-          let nextAIResponseData = await processAIResponseStreamHelper(nextAiAPIResponse, false);
++          let nextAIResponseData = await processAIResponseStreamHelper(nextAiAPIResponse, 'loop');
+           lastAIResponseData = nextAIResponseData;
+           lastTurnSawNativeToolCall = Boolean(nextAIResponseData.sawNativeToolCall);
+           lastTurnFinishReason = nextAIResponseData.finishReason || null;
+@@ -1633,7 +1633,7 @@ class StreamHandler {
+         break;
+       }
+ 
+-      let nextAIResponseData = await processAIResponseStreamHelper(nextAiAPIResponse, false);
++      let nextAIResponseData = await processAIResponseStreamHelper(nextAiAPIResponse, 'loop');
+       lastAIResponseData = nextAIResponseData;
+       lastTurnSawNativeToolCall = Boolean(nextAIResponseData.sawNativeToolCall);
+       lastTurnFinishReason = nextAIResponseData.finishReason || null;
+```
+
+**File**: `modules/toolCallRecordStore.js` (modified, +41/-19)
+```diff
+@@ -136,6 +136,17 @@ function initDb() {
+   if (db) return db;
+ 
+   db = new Database(DB_PATH);
++  try {
++    configureDatabase(db);
++  } catch (error) {
 +    db.close();
++    db = null;
++    throw error;
++  }
++  return db;
++}
 +
-+    let handleGet;
-+    registerApiRoutes({
-+        get(_routes, fn) { handleGet = fn; },
-+        post() {},
-+    }, {
-+        WARPED_ATLAS_LIBRARY: dir,
-+        WARPED_ATLAS_MESSAGES: path.join(dir, 'no_messages.db'),
-+    }, __dirname);
++function configureDatabase(db) {
+   db.function('human_record_allowed', (name, raw) => humanScope.canReadRecord(name, raw) ? 1 : 0);
+   db.pragma('journal_mode = WAL');
+   db.pragma('foreign_keys = ON');
+@@ -169,23 +180,15 @@ function initDb() {
+     CREATE INDEX IF NOT EXISTS idx_tool_call_records_status ON tool_call_records(status);
+     CREATE INDEX IF NOT EXISTS idx_tool_call_records_success ON tool_call_records(success);
+   `);
+-  try {
+-    db.transaction(() => {
+-      if (!db.pragma('table_info(tool_call_records)').some(column => column.name === 'distributed_target_json')) {
+-        db.exec('ALTER TABLE tool_call_records ADD COLUMN distributed_target_json TEXT');
+-      }
+-      if (!db.pragma('table_info(tool_call_records)').some(column => column.name === 'outcome_code')) {
+-        db.exec('ALTER TABLE tool_call_records ADD COLUMN outcome_code TEXT');
+-      }
+-      db.exec('CREATE INDEX IF NOT EXISTS idx_tool_call_outcome ON tool_call_records(outcome_code, started_at_ms) WHERE outcome_code IS NOT NULL');
+-    }).immediate();
+-  } catch (error) {
+-    db.close();
+-    db = null;
+-    throw error;
+-  }
+-
+-  return db;
++  db.transaction(() => {
++    if (!db.pragma('table_info(tool_call_records)').some(column => column.name === 'distributed_target_json')) {
++      db.exec('ALTER TABLE tool_call_records ADD COLUMN distributed_target_json TEXT');
++    }
++    if (!db.pragma('table_info(tool_call_records)').some(column => column.name === 'outcome_code')) {
++      db.exec('ALTER TABLE tool_call_records ADD COLUMN outcome_code TEXT');
++    }
++    db.exec('CREATE INDEX IF NOT EXISTS idx_tool_call_outcome ON tool_call_records(outcome_code, started_at_ms) WHERE outcome_code IS NOT NULL');
++  }).immediate();
+ }
+ 
+ function startWatcher() {
+@@ -338,6 +341,18 @@ function detectCaller(args = {}) {
+   return { callerSignature: null, callerType: null };
+ }
+ 
++// 只隔离执行旁路的审计写入；查询、权限过滤和显式初始化仍向调用方报告异常。
++function bestEffortWrite(write) {
++  return (...params) => {
++    try {
++      return write(...params);
++    } catch (err) {
++      console.warn(`[ToolCallRecordStore] ${write.name} failed:`, err?.code || err?.name || 'unknown');
++      return null;
++    }
++  };
++}
 +
-+    const callGet = async (reqPath, query = {}) => {
-+        let payload = null;
-+        let statusCode = 200;
-+        const res = {
-+            setHeader() {},
-+            type() { return this; },
-+            status(code) { statusCode = code; return this; },
-+            send(body) { payload = JSON.parse(body); return this; },
-+            json(data) { payload = data; return this; },
-+        };
-+        await handleGet({ path: reqPath, query }, res);
-+        return { statusCode, payload };
-+    };
+ function beginRecord({ toolName, args, requestIp = null, sourceNode = null }) {
+   if (!shouldRecord(toolName, args)) return null;
+ 
+@@ -349,6 +364,13 @@ function beginRecord({ toolName, args, requestIp = null, sourceNode = null }) {
+     arguments: args || {}
+   };
+ 
++  // river_context 是运行时注入载荷，不是可重放参数。扫描多模态前先投影。
++  if (args && Object.hasOwn(args, 'river_context')) {
++    const { river_context: river, ...recordedArgs } = args;
++    callContent.arguments = recordedArgs;
++    callContent.injected = { river_context: { omitted: true, count: Array.isArray(river) ? river.length : null } };
++  }
 +
-+    const [diariesRes, statusRes] = await Promise.all([
-+        callGet('/diaries'),
-+        callGet('/status'),
-+    ]);
-+    assert.equal(diariesRes.statusCode, 200);
-+    assert.deepEqual(diariesRes.payload, { diaries: ['乙日记', '甲日记'].sort() });
-+    assert.equal(statusRes.statusCode, 200);
-+    assert.equal(typeof statusRes.payload, 'object');
-+
-+    await shutdown();
-+    // Windows 下若子进程未退出或 SQLite 句柄未关闭，非 force 删除会抛 EBUSY。
-+    fs.rmSync(dir, { recursive: true });
-+    assert.equal(fs.existsSync(dir), false);
+   const database = initDb();
+   database.prepare(`
+     INSERT INTO tool_call_records (
+@@ -770,9 +792,9 @@ module.exports = {
+   getConfig,
+   saveConfig,
+   getStatus,
+-  beginRecord,
++  beginRecord: bestEffortWrite(beginRecord),
+   recordDistributedTarget,
+-  finishRecord,
++  finishRecord: bestEffortWrite(finishRecord),
+   queryRecords,
+   getCardById,
+   getRecordById,
+```
+
+**File**: `modules/vcpLoop/toolExecutor.js` (modified, +1/-0)
+```diff
+@@ -450,6 +450,7 @@ class ToolExecutor {
+       const result = await this.pluginManager.processToolCall(name, args, clientIp, 'post', {
+         ...executionMeta,
+         archeryNoReply: !!archeryNoReply,
++        toolCallRecordManaged: true,
+         toolCallRecordHandle: recordHandle
+       });
+       const processedResult = this._processResult(name, result);
+```
+
+**File**: `tests/distributedToolRecord.test.js` (modified, +29/-0)
+```diff
+@@ -55,3 +55,32 @@ test('distributed target survives record completion and is only returned by admi
+     assert.deepEqual(store.getRecordById(record.id), visibleRecord);
+     assert.equal(Object.hasOwn(store.queryRecords({ id: record.id, detail: true }).records[0], 'distributedTarget'), false);
  });
-\ No newline at end of file
++
++test('#844 audit projection and failed writes are isolated from callers', t => {
++    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'vcp-audit-failure-'));
++    const filename = require.resolve('../modules/toolCallRecordStore');
++    const mod = { exports: {} };
++    const env = { ...process.env, VCP_TOOL_CALL_RECORDS_DB_PATH: path.join(root, 'audit.db'), VCP_TOOL_CALL_RECORDS_CONFIG_PATH: path.join(root, 'config.json') };
++    compileFunction(fs.readFileSync(filename, 'utf8'), ['require', 'module', '__dirname', 'process'], { filename })(
++        createRequire(filename), mod, path.join(root, 'modules'), { env });
++    const store = mod.exports;
++    const db = new Database(store.DB_PATH);
++    t.after(() => { db.close(); store.shutdown(); fs.rmSync(root, { recursive: true, force: true }); });
++    fs.writeFileSync(store.CONFIG_PATH, JSON.stringify({ enabled: true, autoCleanupEnabled: false }));
++    const river = Object.freeze(['private-history'.repeat(80000)]);
++    const args = Object.freeze({ command: 'read', river_context: river });
++    const handle = store.beginRecord({ toolName: 'demo', args });
++    const raw = db.prepare('SELECT call_content_json FROM tool_call_records WHERE id=?').pluck().get(handle.id);
++    assert.ok(raw.length < 512);
++    assert.deepEqual(JSON.parse(raw), { tool_name: 'demo', arguments: { command: 'read' }, injected: { river_context: { omitted: true, count: 1 } } });
++    assert.equal(args.river_context, river);
++    const warnings = t.mock.method(console, 'warn', () => {});
++    db.exec(`CREATE TRIGGER deny_start BEFORE INSERT ON tool_call_records BEGIN SELECT RAISE(ABORT, 'no insert'); END;
++             CREATE TRIGGER deny_finish BEFORE UPDATE ON tool_call_records BEGIN SELECT RAISE(ABORT, 'no update'); END;`);
++    assert.equal(store.beginRecord({ toolName: 'demo' }), null);
++    assert.equal(store.finishRecord(handle, { success: true }), null);
++    assert.equal(store.finishRecord(null, { success: false }), null);
++    assert.equal(warnings.mock.callCount(), 2);
++    db.exec('DROP TRIGGER deny_start; DROP TRIGGER deny_finish');
++    assert.equal(store.finishRecord(handle, { success: true }), handle.id);
++});
+```
+
+**File**: `tests/internalPluginMethods.test.js` (modified, +4/-2)
+```diff
+@@ -5,7 +5,7 @@ test.after(() => require.cache[require.resolve('../Plugin')]?.exports.toolApprov
+ const assert = require('node:assert/strict');
+ const bridge = require('../Plugin/VCPToolBridge/index.js');
+ 
+-test('internal plugins keep backend discovery and stay out of model calls', async () => {
++test('internal plugins keep backend discovery and stay out of model calls', async t => {
+     const ToolExecutor = require('../modules/vcpLoop/toolExecutor');
+     const manager = Object.create(require('../Plugin'));
+     const internal = {
+@@ -40,7 +40,9 @@ test('internal plugins keep backend discovery and stay out of model calls', asyn
+     assert.equal(timed.error, result.error);
+     // A route can resolve to a different manifest than the original name.
+     manager.distributedRouter = { prepareToolCall: () => ({ plugin: internal }) };
++    const begin = t.mock.method(require('../modules/toolCallRecordStore'), 'beginRecord', () => null);
+     await assert.rejects(manager.processToolCall(normal.name, args, null, 'post', {
+-        toolCallRecordHandle: {}
++        toolCallRecordManaged: true, toolCallRecordHandle: null
+     }), /未开放模型调用/);
++    assert.equal(begin.mock.callCount(), 0);
+ });
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #792** (2026-12-26): fix(deps): bump axios to 1.22.0 to fix a high-severity vulnerability (CVE-2026-151517) (@skytale-bot)
-- **PR #791** (2026-12-26): feat(GuanLan): 升级三端工作台、Pulse 后台脉冲盯盘、全内置日程与成长档案库（含审计修复） (@atmyrx)
-- **PR #790** (2026-12-26): feat(TimeGrain): 将 AgentSoul 8.0 更名升级为 TimeGrain 1.0.0（岁月有痕，默认禁用）并合入长期语义召回、成长加固与向下兼容 (@atmyrx)
-- **PR #789** (2026-12-26): Add MartLLM plugin: image, video, music and speech models over MCP (keyless model lookup and price check) (@al-global-tech)
-- **PR #788** (2026-12-26): feat(RAGDiaryPlugin): support hot-reloadable named JevRerankPresets (::Jev:<name>+alpha) (@truda92ani62-cpu)
-- **PR #787** (2026-12-25): docs(config): document {{Inf*}} / {{InfCatalog}} tool placeholders in config.env.example (@infinite-vector)
+- **PR #852** (2026-12-31): feat(VMP): 详细程度后缀、默认快速档、默认参数面板与模型预设 (@CI-IISATO)
+- **PR #851** (2026-12-31): 修复 Toolbox 管理器对子目录映射路径的校验误报；Toolbox 路径映射支持全部 mklink 类型 (@Wooden-Gear)
+- **PR #848** (2026-12-31): fix(VideoGenerator): 视频下载失败时重试，不再留下半截文件 (@samuelxiong630)
+- **PR #847** (2026-12-31): fix(ScheduleBriefing): keep date-only schedules until the day ends (@ahad-hossin)
+- **PR #846** (2026-12-31): TimeGrain: 为成员接口增加动态 aliases 字段 (@934842025)
+- **PR #845** (2026-12-31): feat(TimeGrain): 升级至 v1.1.3（尾部动态注入保护前缀缓存，兼容记忆思维托盘与断点压缩） (@atmyrx)
 
 ---
 
@@ -2232,59 +2888,36 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): bump axios to 1.22.0 to fix a high-severity vulnerability (CVE-2026-15151
+## X. TimeGrain): upgrade to v1.1.3 (preserve LLM prefix cache via tail dynamic inject
 
 **RULE**:
-When implementing operations in `Plugin/VCPClawMail/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `AdminPanel-Vue/src/api/timeGrain.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0e176fac`: deps): bump axios to 1.22.0 to fix a high-severity vulnerability (CVE-2026-151517). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2c804af7`: TimeGrain): upgrade to v1.1.3 (preserve LLM prefix cache via tail dynamic injection & MemoryThinkingTray compatibility). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `Plugin/VCPClawMail/package-lock.json`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `AdminPanel-Vue/src/api/timeGrain.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-        "axios": "^1.22.0",
-        "pdf-parse": "^2.2.16",
-    "node_modules/@napi-rs/canvas": {
-      "version": "0.1.80",
-      "resolved": "https://registry.npmjs.org/@napi-rs/canvas/-/canvas-0.1.80.tgz",
-      "integrity": "sha512-DxuT1ClnIPts1kQx8FBmkk4BQDTfI5kIzywAaMjQSXfNnra5UFU9PwurXrl+Je3bJ6BGsp/zmshVVFbCmyI+ww==",
-      "license": "MIT",
-      "workspaces": [
-        "e2e/*"
-      ],
-      "engines": {
-        "node": ">= 10"
-      },
-      "optionalDependencies": {
-        "@napi-rs/canvas-android-arm64": "0.1.80",
-        "@napi-rs/canvas-darwin-arm64": "0.1.80",
-        "@napi-rs/canvas-darwin-x64": "0.1.80",
-        "@napi-rs/canvas-linux-arm-gnueabihf": "0.1.80",
-        "@napi-rs/canvas-linux-arm64-gnu": "0.1.80",
-        "@napi-rs/canvas-linux-arm64-musl": "0.1.80",
-        "@napi-rs/canvas-linux-riscv64-gnu": "0.1.80",
-        "@napi-rs/canvas-linux-x64-gnu": "0.1.80",
-        "@napi-rs/canvas-linux-x64-musl": "0.1.80",
-        "@napi-rs/canvas-win32-x64-msvc": "0.1.80"
-      }
-    },
-    "node_modules/@napi-rs/canvas-android-arm64": {
-      "version": "0.1.80",
-      "resolved": "https://registry.npmjs.org/@napi-rs/canvas-android-arm64/-/canvas-android-arm64-0.1
+  placement?: "tail" | "inline";
+  placement?: "tail" | "inline";
+  tailInserted?: boolean;
+  systemPrefixHash?: string;
+  systemPrefixStable?: boolean;
+  systemPrefixStreak?: number;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-        "axios": "^1.6.0",
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0e176fac` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2c804af7` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

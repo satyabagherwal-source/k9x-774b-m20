@@ -23133,3 +23133,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-meituan-longcat-longcat-2-5` | `https://huggingface.co/meituan-longcat/LongCat-2.5` | `hf-meituan` | Multi-dimensional audit evidence | 2026-12-31T12:26:35.364Z |
 | `learn-dom-h-8072f0ab` | `project://hf-meituan-longcat-longcat-2.5` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-meituan-longcat-longcat-2.5-learnings.md` | 2026-12-31T12:27:13.792Z |
 | `learn-huggingface-chatrlabs-qwen-image-2-1-uncensored-omni-quantized` | `https://huggingface.co/chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized` | `hf-chatrla` | Multi-dimensional audit evidence | 2026-12-31T12:47:38.309Z |
+| `learn-huggingface-edge0-edge0-145b-nvfp4` | `https://huggingface.co/Edge0/Edge0-145B-NVFP4` | `hf-edge0-e` | Multi-dimensional audit evidence | 2026-12-31T13:03:01.231Z |
+| `learn-github-ntex-rs-ntex` | `https://github.com/ntex-rs/ntex` | `cf3f79fd` | Multi-dimensional audit evidence | 2026-12-31T13:03:04.056Z |
+| `learn-github-lioensky-vcptoolbox` | `https://github.com/lioensky/VCPToolBox` | `afa56d3a` | Multi-dimensional audit evidence | 2026-12-31T13:03:17.073Z |

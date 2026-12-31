@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T12:47:55.430Z",
+  "last_updated": "2026-12-31T13:03:26.442Z",
   "directives": [
     {
       "id": "CD-001",
@@ -210258,6 +210258,48 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-DED368-graph-clear-rebuild-stale-names-and-skip.md",
       "staged_date": "2026-12-31"
+    },
+    {
+      "id": "CD-RAIU",
+      "directive_title": "Hold the first request in A until after the cancel in canceled_tickets",
+      "source_repo": "ntex-rs-ntex-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-RAIU-hold-the-first-request-in-a-until-after-the-cancel-in-canceled_tickets.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-31",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-R686",
+      "directive_title": "upgrade to v1.1.3 (preserve LLM prefix cache via tail dynamic inject",
+      "source_repo": "lioensky/VCPToolBox",
+      "source_commit": "afa56d3a",
+      "staged_file": "11_INBOX/candidate-directives/CD-R686-upgrade-to-v1-1-3-preserve-llm-prefix-cache-via-tail-dynamic-inject.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-31",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-700893",
+      "directive_title": "Hold the first request in A until after the cancel in canceled_tickets",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "ntex-rs-ntex",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-700893-hold-the-first-request-in-a-until-after-.md",
+      "staged_date": "2026-12-31"
+    },
+    {
+      "id": "CD-RD2H",
+      "directive_title": "TimeGrain): upgrade to v1.1.3 (preserve LLM prefix cache via tail dynamic inject",
+      "source_repo": "lioensky-vcptoolbox-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-RD2H-timegrain-upgrade-to-v1-1-3-preserve-llm-prefix-cache-via-tail-dynamic-inject.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-31",
+      "domain_letter": "G"
     }
   ]
 }

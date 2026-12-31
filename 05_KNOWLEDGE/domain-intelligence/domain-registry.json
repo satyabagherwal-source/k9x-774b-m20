@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T12:47:55.996Z",
+  "last_updated": "2026-12-31T13:03:26.992Z",
   "total_records": 5107,
   "domains": {
     "A": {
@@ -14078,8 +14078,8 @@
       "title": "Architecture Intelligence: ntex-rs/ntex Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ntex-rs-ntex-architecture-intelligence-ntex-rs-ntex-core-invariants.md",
       "repository": "ntex-rs/ntex",
-      "content_hash": "0789583b35b5cc8a505cb0bcc81c12460e7ee2fb0c640130d9588c3439ef97a1",
-      "created_at": "2026-12-29T11:46:51.640Z"
+      "content_hash": "27ce77a9e45c7009b84ae3d76a25fde8157b80db0990cb3b57bdd24befebb043",
+      "created_at": "2026-12-31T13:03:05.181Z"
     },
     "domain_intelligence-design-intelligence-callstack-react-native-paper-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-callstack-react-native-paper-core-invariants",
@@ -14114,8 +14114,8 @@
       "title": "Architecture Intelligence: ntex-rs-ntex-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ntex-rs-ntex-learnings-architecture-intelligence-ntex-rs-ntex-learnings-core-inv.md",
       "repository": "ntex-rs-ntex-learnings",
-      "content_hash": "afd13360c4ce391086deca26e85f189d0cbfdad87e2122109073c687862f230e",
-      "created_at": "2026-12-29T11:47:10.873Z"
+      "content_hash": "4b4dffcca8a14001a065db7731dac9d86d9d2526f5df449b4db030a56490c4a2",
+      "created_at": "2026-12-31T13:03:23.605Z"
     },
     "DOM-D-B528111D": {
       "record_id": "DOM-D-B528111D",
@@ -17016,8 +17016,8 @@
       "title": "Research & Knowledge Intelligence: Edge0/Edge0-145B-NVFP4 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-edge0-145b-nvfp4-research-knowledge-intelligence-edge0-edge0-145b-nvfp4.md",
       "repository": "Edge0/Edge0-145B-NVFP4",
-      "content_hash": "d6117cd3f8016477878ed3c1349b2c188b5fab82c1e965c300537b0222610fb7",
-      "created_at": "2026-12-23T06:04:06.263Z"
+      "content_hash": "a57acb2f94d0e3b10fa132236e76cc6521cbf480ab605f317296abbb498265cb",
+      "created_at": "2026-12-31T13:03:01.782Z"
     },
     "domain_intelligence-technical-construction-intelligence-wcandillon-react-native-skia-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-wcandillon-react-native-skia-core-invariants",
@@ -17076,8 +17076,8 @@
       "title": "Research & Knowledge Intelligence: hf-edge0-edge0-145b-nvfp4-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-edge0-145b-nvfp4-learnings-research-knowledge-intelligence-hf-edge0-edg.md",
       "repository": "hf-edge0-edge0-145b-nvfp4-learnings",
-      "content_hash": "9cb560cb164346d444378bcfdad7eab5a14815051adec99414ff4faf8dd9e07a",
-      "created_at": "2026-12-23T06:04:28.383Z"
+      "content_hash": "6ca083773612fbf3d27b12032dbb458988114d6c1b613f542fa10a4adfad7fe9",
+      "created_at": "2026-12-31T13:03:25.307Z"
     },
     "DOM-D-302F93C6": {
       "record_id": "DOM-D-302F93C6",
@@ -37090,8 +37090,8 @@
       "title": "Architecture Intelligence: lioensky/VCPToolBox Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-lioensky-vcptoolbox-architecture-intelligence-lioensky-vcptoolbox-core-invariant.md",
       "repository": "lioensky/VCPToolBox",
-      "content_hash": "1bfec217a77014cb2b14fb42cbf2e8303d265d0bdc20b0e04f231a75a1e7f305",
-      "created_at": "2026-12-26T22:09:01.921Z"
+      "content_hash": "54b527e6ba9300afdf94061faf1e013f2a6ac8a84ecd98055f508983cb115c6c",
+      "created_at": "2026-12-31T13:03:18.066Z"
     },
     "domain_intelligence-technical-construction-intelligence-lapce-lapce-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-lapce-lapce-learnings-core-invariants",
@@ -37108,8 +37108,8 @@
       "title": "Architecture Intelligence: lioensky-vcptoolbox-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-lioensky-vcptoolbox-learnings-architecture-intelligence-lioensky-vcptoolbox-lear.md",
       "repository": "lioensky-vcptoolbox-learnings",
-      "content_hash": "be002b1fa18e64a34d83420fc57786d3dce3625278c7360b21a25aa8c442780f",
-      "created_at": "2026-12-11T20:38:12.420Z"
+      "content_hash": "930fdaa96750faef989a814d5c02d660d10be40928894e8ba3421a31e6e617d6",
+      "created_at": "2026-12-31T13:03:26.992Z"
     },
     "domain_intelligence-human-need-intelligence-koderover-zadig-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-koderover-zadig-core-invariants",

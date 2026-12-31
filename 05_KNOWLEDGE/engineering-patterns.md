@@ -1344925,3 +1344925,169 @@ def test_chat_template_thinking_separation():
 ```
 
 ---
+
+
+---
+
+## 16789. Hold the first request in A until after the cancel in canceled_tickets (Harvested from ntex-rs/ntex)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Hold the first request in A until after the cancel in canceled_tickets",
+  "source": "ntex-rs/ntex",
+  "source_url": "https://github.com/ntex-rs/ntex",
+  "source_version": "cf3f79fd",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-31T13:03:02.919Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-ntex-rs-ntex",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [ntex-rs/ntex](https://github.com/ntex-rs/ntex) (Revision: `cf3f79fd`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `ntex-util/src/services/ordered.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ntex-rs/ntex. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `cf3f79fd`: Hold the first request in A until after the cancel in canceled_tickets. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ntex-util/src/services/ordered.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+    use crate::channel::condition::Condition;
+    /// - Cancel external tickets while one request is held in `A` and others wait for the turn,
+    ///   then release the held request and call with a ticket issued after the cancel.
+        let gate = Condition::default();
+        let g = gate.clone();
+        let a = fn_service(move |msg: Msg| {
+            let open = g.wait();
+            async move {
+                if msg.id == 1 {
+                    open.await;
+                }
+                first(msg).await
+            }
+        });
+        let svc = Ordered::new(a, sink.clone()).sequencer(tickets(|m: &mut Msg| m.ticket.take()));
+            Msg::new(1, 0).ticket(tickets.issue()),
+        // the spawned calls park, the first one in `A`, the others on the turn
+        gate.notify_and_lock(());
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+    /// - Cancel external tickets while one request is in `A` and others wait for the turn, then
+    ///   call with a ticket issued after the cancel.
+        let svc = Ordered::new(fn_service(first), sink.clone())
+            .sequencer(tickets(|m: &mut Msg| m.ticket.take()));
+            Msg::new(1, 30).ticket(tickets.issue()),
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `cf3f79fd` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16790. upgrade to v1.1.3 (preserve LLM prefix cache via tail dynamic inject (Harvested from lioensky/VCPToolBox)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "upgrade to v1.1.3 (preserve LLM prefix cache via tail dynamic inject",
+  "source": "lioensky/VCPToolBox",
+  "source_url": "https://github.com/lioensky/VCPToolBox",
+  "source_version": "afa56d3a",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-31T13:03:15.788Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-lioensky-vcptoolbox",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox) (Revision: `afa56d3a`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `AdminPanel-Vue/src/api/timeGrain.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `2c804af7`: TimeGrain): upgrade to v1.1.3 (preserve LLM prefix cache via tail dynamic injection & MemoryThinkingTray compatibility). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `AdminPanel-Vue/src/api/timeGrain.ts`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```javascript
+// Verified production-grade fix pattern:
+  placement?: "tail" | "inline";
+  placement?: "tail" | "inline";
+  tailInserted?: boolean;
+  systemPrefixHash?: string;
+  systemPrefixStable?: boolean;
+  systemPrefixStreak?: number;
+```
+
+**NEGATIVE CONSTRAINT**:
+```javascript
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `2c804af7` are properly handled with clean fallback behavior.

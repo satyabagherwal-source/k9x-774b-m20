@@ -2993,10 +2993,10 @@
     "repository": "lioensky/VCPToolBox",
     "platform": "github",
     "sourceUrl": "https://github.com/lioensky/VCPToolBox",
-    "sourceVersion": "70aba62f",
+    "sourceVersion": "afa56d3a",
     "license": "NOASSERTION",
-    "contentHash": "0d8eedb26ffa3bba5f22fdfd8b519bc798e96a629c61493d96677349ff886917",
-    "lastHarvestedAt": "2026-12-29T23:59:33.854Z",
+    "contentHash": "9a2cf202b16729d7ec77f953ebd81dc41b6c0b0f0456b56591cd1da4e7cb5e43",
+    "lastHarvestedAt": "2026-12-31T13:03:17.073Z",
     "learningId": "learn-github-lioensky-vcptoolbox"
   },
   "megabit-blazorise": {
@@ -5793,10 +5793,10 @@
     "repository": "ntex-rs/ntex",
     "platform": "github",
     "sourceUrl": "https://github.com/ntex-rs/ntex",
-    "sourceVersion": "0d6ff798",
+    "sourceVersion": "cf3f79fd",
     "license": "Apache-2.0",
-    "contentHash": "cbed2b33392e66ed7e18fd7880c80ea4ccf1212373a04838bf2e00c287ec18e3",
-    "lastHarvestedAt": "2026-12-29T11:46:50.790Z",
+    "contentHash": "41f19721baac295ad32485a2b5dd6c97fb0670092a60c0bd86bbd02e2d5cb38c",
+    "lastHarvestedAt": "2026-12-31T13:03:04.056Z",
     "learningId": "learn-github-ntex-rs-ntex"
   },
   "learnapollo-learnapollo": {
@@ -12505,8 +12505,8 @@
     "sourceUrl": "https://huggingface.co/Edge0/Edge0-145B-NVFP4",
     "sourceVersion": "hf-edge0-edge0-145b-nvfp4",
     "license": "Open-Source",
-    "contentHash": "337fa27dab33a236e34ae7d1b24b2a17e50dda49007eb373d29df3bc56933533",
-    "lastHarvestedAt": "2026-12-23T06:04:05.711Z",
+    "contentHash": "804e38eaea3ba0cab78a8b90ea454c3bddec59b1e710e59b7aa6daf55f92c46f",
+    "lastHarvestedAt": "2026-12-31T13:03:01.231Z",
     "learningId": "learn-huggingface-edge0-edge0-145b-nvfp4"
   },
   "lingyired-status-trio": {

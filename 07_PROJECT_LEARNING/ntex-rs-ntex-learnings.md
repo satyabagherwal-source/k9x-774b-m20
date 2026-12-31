@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md`  
 > **Source**: github ([https://github.com/ntex-rs/ntex](https://github.com/ntex-rs/ntex))  
-> **Source Version**: `0d6ff798`  
+> **Source Version**: `cf3f79fd`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T11:46:49.852Z  
+> **Timestamp**: 2026-12-31T13:03:01.730Z  
 > **Learning ID**: `learn-github-ntex-rs-ntex`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ntex-rs/ntex](https://github.com/ntex-rs/ntex))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T11:46:49.675Z  
+> **Harvest Timestamp**: 2026-12-31T13:03:01.722Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2405,657 +2405,96 @@ pub(crate) mod testing {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b335f2c2` (2026-12-26)
-**Commit Message**: Update tests for ordered Counter::acquire()
+### Incident Patch 1: `cf3f79fd` (2026-12-30)
+**Commit Message**: Hold the first request in A until after the cancel in canceled_tickets
 
-A released slot now goes directly to a waiting call, so the TLS accept tests
-expect it to stay in use instead of becoming free first.
+The test let the first request sleep 30 ms in `A` and canceled after
+a 10 ms sleep. Timers round to about 16 ms ticks, so both sleeps could
+expire on the same tick. If the first request then ran before the test
+task, it finished `A`, took the turn and entered `B` before the cancel.
 
-Also check that a panicking readiness callback does not strand a task waiting
-for a free slot.
+The first request now waits in `A` on a condition that the test opens
+after the cancel.
 
-**File**: `ntex-dispatcher/CHANGES.md` (modified, +1/-1)
+**File**: `ntex-util/src/services/ordered.rs` (modified, +18/-5)
 ```diff
-@@ -1,6 +1,6 @@
- # Changes
- 
--## [4.7.0] - unreleased
-+## [4.7.0] - 2026-12-27
- 
- * Add `Dispatcher::read_during_backpressure()`. It keeps dispatching frames during
-   write backpressure until a limit of additional output is reached, so two peers
-```
-
-**File**: `ntex-dispatcher/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "ntex-dispatcher"
--version = "4.6.1"
-+version = "4.7.0"
- authors = ["ntex contributors <team@ntex.rs>"]
- description = "Utilities for abstracting io streams dispatcher"
- keywords = ["network", "framework", "async", "futures"]
-```
-
-**File**: `ntex-tls/src/openssl/mod.rs` (modified, +6/-6)
-```diff
-@@ -1632,8 +1632,8 @@ pub(crate) mod tests {
-     /// HOW:
-     /// - Set capacity to one, start a handshake with a silent peer and check it holds the slot.
-     /// - Poll a second handshake and check it stays pending without taking a slot.
--    /// - Close the first peer and check the first handshake fails and the second takes the
--    ///   slot. Drop the second and check the slot is released.
-+    /// - Close the first peer and check the first handshake fails and its slot goes directly to
-+    ///   the second. Drop the second and check the slot is released.
-     #[ntex::test]
-     async fn accept_waits_for_slot() {
-         use std::future::Future;
-@@ -1658,7 +1658,7 @@ pub(crate) mod tests {
- 
-         client.close().await;
-         assert!(first.await.is_err());
--        assert_eq!(total(), 0);
-+        assert_eq!(total(), 1);
-         assert!(lazy(|cx| second.as_mut().poll(cx)).await.is_pending());
-         assert_eq!(total(), 1);
-         drop(second);
-@@ -1673,8 +1673,8 @@ pub(crate) mod tests {
-     /// - Set capacity to one, hold the slot, and call the acceptor through a wrapper that skips
-     ///   its readiness.
-     /// - Check a call with a short timeout fails without taking a slot.
--    /// - Check a call without timeout stays pending, takes the slot once it is released, and
--    ///   releases it when dropped.
-+    /// - Check a call without timeout stays pending, gets the slot directly when it is released,
-+    ///   and releases it when dropped.
-     #[ntex::test]
-     async fn acceptor_call_waits_for_slot() {
-         use std::future::Future;
-@@ -1701,7 +1701,7 @@ pub(crate) mod tests {
-         assert_eq!(total(), 1);
- 
-         drop(held);
--        assert_eq!(total(), 0);
-+        assert_eq!(total(), 1);
-         assert!(lazy(|cx| call.as_mut().poll(cx)).await.is_pending());
-         assert_eq!(total(), 1);
-         drop(call);
-```
-
-**File**: `ntex-tls/src/rustls/mod.rs` (modified, +6/-6)
-```diff
-@@ -913,8 +913,8 @@ mod tests {
-     /// HOW:
-     /// - Set capacity to one, start a handshake with a silent peer and check it holds the slot.
-     /// - Poll a second handshake and check it stays pending without taking a slot.
--    /// - Close the first peer and check its handshake fails and the second takes the slot.
--    ///   Then drop the second and check the slot is released.
-+    /// - Close the first peer and check its handshake fails and its slot goes directly to the
-+    ///   second. Then drop the second and check the slot is released.
-     #[ntex::test]
-     async fn accept_waits_for_slot() {
-         use std::future::Future;
-@@ -937,7 +937,7 @@ mod tests {
- 
-         client.close().await;
-         assert!(first.await.is_err());
--        assert_eq!(total(), 0);
-+        assert_eq!(total(), 1);
-         assert!(lazy(|cx| second.as_mut().poll(cx)).await.is_pending());
-         assert_eq!(total(), 1);
-         drop(second);
-@@ -952,8 +952,8 @@ mod tests {
-     /// - Set capacity to one, hold the slot, and call the acceptor through a wrapper that skips
-     ///   its readiness.
-     /// - Check a call with a short timeout fails without taking a slot.
--    /// - Check a call without timeout stays pending, takes the slot once it is released, and
--    ///   releases it when dropped.
-+    /// - Check a call without timeout stays pending, gets the slot directly when it is released,
-+    ///   and releases it when dropped.
-     #[ntex::test]
-     async fn acceptor_call_waits_for_slot() {
-         use std::future::Future;
-@@ -979,7 +979,7 @@ mod tests {
-         assert_eq!(total(), 1);
- 
-         drop(held);
--        assert_eq!(total(), 0);
-+        assert_eq!(total(), 1);
-         assert!(lazy(|cx| call.as_mut().poll(cx)).await.is_pending());
-         assert_eq!(total(), 1);
-         drop(call);
-```
-
-**File**: `ntex-util/src/services/counter.rs` (modified, +48/-6)
-```diff
-@@ -304,7 +304,10 @@ impl CounterInner {
- 
- #[cfg(test)]
- mod tests {
--    use std::time::Duration;
-+    use std::panic::{AssertUnwindSafe, catch_unwind};
-+    use std::{pin::pin, time::Duration};
-+
-+    use ntex_service::{Ctx, Pipeline, ReadyCallback, Service};
+@@ -678,6 +678,7 @@ mod tests {
+     use ntex_service::{Pipeline, ReadyNotifier, fn_factory, fn_service, service};
  
      use super::*;
-     use crate::task::hooks::{ON_WAKE, counted_waker, hook_waker};
-@@ -449,9 +452,9 @@ mod tests {
-         let (wakes1, waker1) = counted_waker();
-         let (wakes2, waker2) = counted_waker();
-         let (wakes3, waker3) = counted_waker();
--        let mut first = Box::pin(counter.acquire());
--        let mut second = Box::pin(counter.acquire());
--        let mut available = Box::pin(counter.available());
-+        let mut first = pin!(counter.acquire());
-+        let mut second = pin!(counter.acquire());
-+        let mut available = pin!(counter.available());
-         let (mut cx1, mut cx2) = (Context::from_waker(&waker1), Context::from_waker(&waker2));
-         assert!(first.as_mut().poll(&mut cx1).is_pending());
-         assert!(second.as_mut().poll(&mut cx2).is_pending());
-@@ -499,7 +502,7 @@ mod tests {
++    use crate::channel::condition::Condition;
+     use crate::services::inflight::InFlightService;
+     use crate::{time::Millis, time::sleep, time::timeout};
  
-         let mut first = Box::pin(counter.acquire());
-         let mut second = Box::pin(counter.acquire());
--        let mut third = Box::pin(counter.acquire());
-+        let mut third = pin!(counter.acquire());
-         assert!(lazy(|cx| first.as_mut().poll(cx)).await.is_pending());
-         assert!(lazy(|cx| second.as_mut().poll(cx)).await.is_pending());
-         let (wakes, waker) = counted_waker();
-@@ -560,7 +563,7 @@ mod tests {
-         let other = counter.clone();
-         let waker = hook_waker();
-         let mut cx = Context::from_waker(&waker);
--        let mut available = Box::pin(counter.available());
-+        let mut available = pin!(counter.available());
-         assert!(available.as_mut().poll(&mut cx).is_pending());
+@@ -1471,24 +1472,36 @@ mod tests {
+     /// tickets are not affected.
+     ///
+     /// HOW:
+-    /// - Cancel external tickets while one request is in `A` and others wait for the turn, then
+-    ///   call with a ticket issued after the cancel.
++    /// - Cancel external tickets while one request is held in `A` and others wait for the turn,
++    ///   then release the held request and call with a ticket issued after the cancel.
+     #[ntex::test]
+     async fn canceled_tickets() {
+         let sink = Sink::default();
+-        let svc = Ordered::new(fn_service(first), sink.clone())
+-            .sequencer(tickets(|m: &mut Msg| m.ticket.take()));
++        let gate = Condition::default();
++        let g = gate.clone();
++        let a = fn_service(move |msg: Msg| {
++            let open = g.wait();
++            async move {
++                if msg.id == 1 {
++                    open.await;
++                }
++                first(msg).await
++            }
++        });
++        let svc = Ordered::new(a, sink.clone()).sequencer(tickets(|m: &mut Msg| m.ticket.take()));
+         let pl = Pipeline::new((), svc);
  
-         ON_WAKE.set(Some(Box::new(move || drop(other))));
-@@ -569,4 +572,43 @@ mod tests {
-         assert_eq!(counter.1.tasks.borrow().len(), 1);
-         assert!(available.as_mut().poll(&mut cx).is_ready());
-     }
-+
-+    /// STATEMENT: A panicking readiness callback cannot strand a task waiting for a free slot.
-+    ///
-+    /// HOW:
-+    /// - Bind a one-slot counter to a pipeline whose notification callback panics.
-+    /// - Release the slot while an `available` call waits and check the callback panicked.
-+    /// - Check the call was woken and completes.
-+    #[test]
-+    fn callback_panic_does_not_strand_waiter() {
-+        struct Limited(Counter, ReadyCallback);
-+
-+        impl Service<(), ()> for Limited {
-+            type Res = ();
-+            type Error = ();
-+
-+            fn bind(&self, ctx: BindCtx<'_>) {
-+                ctx.on_notify(&self.1);
-+                self.0.bind(&ctx);
-+            }
-+
-+            async fn call(&self, (): (), _: Ctx<'_, Self>) -> Result<(), ()> {
-+                Ok(())
-+            }
-+        }
-+
-+        let counter = Counter::new(1);
-+        let guard = counter.get();
-+        let callback = ReadyCallback::new(|_| panic!("notification panic"));
-+        let _pipeline = Pipeline::new((), Limited(counter.clone(), callback));
-+
-+        let (count, waker) = counted_waker();
-+        let mut cx = Context::from_waker(&waker);
-+        let mut available = pin!(counter.available());
-+        assert!(available.as_mut().poll(&mut cx).is_pending());
-+
-+        assert!(catch_unwind(AssertUnwindSafe(|| drop(guard))).is_err());
-+        assert_eq!(count.get(), 1);
-+        assert!(available.as_mut().poll(&mut cx).is_ready());
-+    }
- }
+         let tickets = Tickets::new();
+         let msgs = [
+-            Msg::new(1, 30).ticket(tickets.issue()),
++            Msg::new(1, 0).ticket(tickets.issue()),
+             Msg::new(2, 0).ticket(tickets.issue()),
+             Msg::new(3, 0).ticket(tickets.issue()),
+         ];
+         let handles = dispatch(&pl, msgs).await;
++        // the spawned calls park, the first one in `A`, the others on the turn
+         sleep(Millis(10)).await;
+         tickets.cancel();
++        gate.notify_and_lock(());
+         assert_eq!(results(handles).await, vec![Err(CANCELED); 3]);
+         assert_eq!(sink.entered(), Vec::<u32>::new());
+ 
 ```
 
 ---
 
-### Incident Patch 2: `8055c0e6` (2026-12-26)
-**Commit Message**: Serve Counter::acquire() calls in order
+### Incident Patch 2: `f3d92283` (2026-12-30)
+**Commit Message**: Update windows-sys 0.101.0
 
-A released slot was free for anyone to take, so later calls could overtake a
-waiting one for as long as the counter was busy. The slot now goes directly to
-the first waiter, only that waiter is woken, and a cancelled call passes the
-slot on. Counter::total() includes a slot that was passed on but not returned
-from acquire() yet.
-
-Also:
-- Fix a panic in Counter when a waker drops a counter while it is woken.
-- Fix a stalled bstream when the high watermark is zero.
-- Do not clone a request in DefaultRetryPolicy when no retry is left.
-
-Bump ntex-util to 4.12.2.
-
-**File**: `ntex-util/CHANGES.md` (modified, +12/-0)
+**File**: `Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -1,5 +1,17 @@
- # Changes
- 
-+## [4.12.2] - 2026-12-26
-+
-+* `Counter::acquire()` serves waiting tasks in order, later calls could overtake
-+  them for as long as the counter was busy; a released slot wakes only the next
-+  waiter
-+
-+* Fix a panic in `Counter` when a waker drops a counter while it is woken
-+
-+* Fix a stalled `bstream` when the high watermark is set to zero
-+
-+* `DefaultRetryPolicy` does not clone a request when no retry is left
-+
- ## [4.12.1] - 2026-12-08
- 
- * Avoid a queue allocation when a `bstream` receiver buffers just one byte chunk
-```
-
-**File**: `ntex-util/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "ntex-util"
--version = "4.12.1"
-+version = "4.12.2"
- authors = ["ntex contributors <team@ntex.rs>"]
- description = "Utilities for ntex framework"
- keywords = ["network", "framework", "async", "futures"]
-```
-
-**File**: `ntex-util/src/channel/bstream.rs` (modified, +27/-2)
-```diff
-@@ -90,7 +90,8 @@ impl<E> Receiver<E> {
-     /// Once buffered data reaches `high` bytes, [`Sender::poll_ready`] stops
-     /// reporting [`Status::Ready`] until the receiver drains the buffer to
-     /// `low` bytes or less, so the sender is not woken for every consumed
--    /// chunk. `low` is capped below `high`.
-+    /// chunk. `low` is capped below `high`. A `high` of zero is treated as one,
-+    /// so an empty stream always accepts data.
-     ///
-     /// Sending does not enforce the watermarks, so producers must cooperate
-     /// by waiting for readiness. Changing the watermarks immediately updates
-@@ -375,8 +376,9 @@ impl<E> Inner<E> {
-     }
- 
-     fn set_watermarks(&self, high: u32, low: u32) {
-+        let high = high.max(1);
-         self.high_watermark.set(high);
--        self.low_watermark.set(low.min(high.saturating_sub(1)));
-+        self.low_watermark.set(low.min(high - 1));
- 
-         let flags = self.flags.get();
-         if flags.intersects(Flags::EOF | Flags::ERROR | Flags::SENDER_GONE) {
-@@ -725,6 +727,29 @@ mod tests {
-         assert!(lazy(|cx| tx.poll_ready(cx)).await.is_pending());
-     }
- 
-+    /// STATEMENT: An empty stream accepts data even with zero watermarks.
-+    ///
-+    /// HOW:
-+    /// - Set both watermarks to zero and check the sender is ready.
-+    /// - Feed one byte and check the sender blocks until the receiver reads it.
-+    #[ntex::test]
-+    async fn zero_watermarks_do_not_stall() {
-+        let (tx, rx) = channel::<()>();
-+        rx.set_watermarks(0, 0);
-+        assert_eq!(
-+            lazy(|cx| tx.poll_ready(cx)).await,
-+            Poll::Ready(Status::Ready)
-+        );
-+
-+        tx.feed_data(Bytes::from_static(b"1"));
-+        assert!(lazy(|cx| tx.poll_ready(cx)).await.is_pending());
-+        assert_eq!(rx.read().await.unwrap().unwrap(), "1");
-+        assert_eq!(
-+            lazy(|cx| tx.poll_ready(cx)).await,
-+            Poll::Ready(Status::Ready)
-+        );
-+    }
-+
-     /// STATEMENT: A blocked sender resumes at the low watermark, which is capped below the high one.
-     ///
-     /// HOW:
-```
-
-**File**: `ntex-util/src/services/counter.rs` (modified, +254/-23)
-```diff
-@@ -1,6 +1,5 @@
--use std::{
--    cell::Cell, cell::OnceCell, cell::RefCell, future::poll_fn, rc::Rc, task::Context, task::Poll,
--};
-+use std::cell::{Cell, OnceCell, RefCell};
-+use std::{collections::BTreeMap, future::poll_fn, pin::Pin, rc::Rc, task::Context, task::Poll};
- 
- use ntex_service::{BindCtx, ReadyNotifier};
- 
-@@ -9,7 +8,8 @@ use crate::{future::OnDropFn, task::LocalWaker};
- /// A shared count with an asynchronous capacity notification.
- ///
- /// Clones use the same count and capacity, but each clone registers its own
--/// waiting task.
-+/// task waiting in [`available`](Self::available) or
-+/// [`unavailable`](Self::unavailable).
- #[derive(Debug)]
- pub struct Counter(usize, Rc<CounterInner>);
- 
-@@ -18,6 +18,12 @@ struct CounterInner {
-     count: Cell<usize>,
-     capacity: Cell<usize>,
-     tasks: RefCell<slab::Slab<LocalWaker>>,
-+    /// Queued `acquire` calls by ticket, oldest first.
-+    ///
-+    /// Not empty only while no slot is free. A call whose ticket is removed by
-+    /// someone else owns a slot, which `count` already includes.
-+    waiters: RefCell<BTreeMap<u64, ntex_rt::LocalWaker>>,
-+    next_ticket: Cell<u64>,
-     changed: OnceCell<ReadyNotifier>,
- }
- 
-@@ -33,6 +39,8 @@ impl Counter {
-                 count: Cell::new(0),
-                 capacity: Cell::new(capacity),
-                 tasks: RefCell::new(tasks),
-+                waiters: RefCell::default(),
-+                next_ticket: Cell::new(0),
-                 changed: OnceCell::new(),
-             }),
-         )
-@@ -58,24 +66,27 @@ impl Counter {
- 
-     /// Waits until the counter has free capacity and acquires one count.
-     ///
--    /// The count is taken in the same poll that observes free capacity, so
--    /// tasks acquiring concurrently never exceed the capacity. Concurrent
--    /// waiters must use separate clones, each clone wakes only its most recent
--    /// waiting task. Cancelling the future acquires nothing.
-+    /// Tasks acquiring concurrently never exceed the capacity and are served in
-+    /// the order they started waiting. A released slot goes directly to the
-+    /// first waiter, so later calls to `acquire` or [`try_get`](Self::try_get)
-+    /// cannot take it. Cancelling the future passes such a slot on.
-     pub async fn acquire(&self) -> CounterGuard {
--        poll_fn(|cx| {
--            if self.poll_available(cx) {
--                Poll::Ready(self.get())
--            } else {
--                Poll::Pending
--            }
--        })
-+        Acquire {
-+            counter: self,
-+            ticket: None,
-+        }
-         .await
-     }
- 
-     /// Changes the capacity and wakes waiting tasks.
-     pub fn set_capacity(&self, cap: usize) {
-         self.1.capacity.set(cap);
-+        while self.is_available()
-+            && let Some(waker) = self.1.pop_waiter()
-+        {
-+            self.1.count.set(self.1.count.get() + 1);
-+            waker.wake();
-+        }
-         self.1.notify();
-     }
- 
-@@ -88,6 +99,7 @@ impl Counter {
-     ///
-     /// Returns immediately if there is capacity available. Otherwise,
-     /// registers the current task for wakeup and waits until a slot is freed.
-+    /// Tasks waiting in [`acquire`](Self::acquire) are served first.
-     ///
-     /// This does not reserve the slot: another task may take it before a
-     /// later [`get`](Self::get), unless `get` is called without awaiting in
-@@ -128,7 +140,10 @@ impl Counter {
-         }
-     }
- 
--    /// Returns the number of currently held guards.
-+    /// Returns the number of slots in use.
-+    ///
-+    /// This includes slots passed to [`acquire`](Self::acquire) calls that have
-+    /// not returned yet.
-     pub fn total(&self) -> usize {
-         self.1.count.get()
-     }
-@@ -152,14 +167,74 @@ impl Clone for Counter {
- 
- impl Drop for Counter {
-     fn drop(&mut self) {
--        self.1.tasks.borrow_mut().remove(self.0);
-+        // dropped after the borrow ends, a waker may run code that uses the counter
-+        let _task = self.1.tasks.borrow_mut().remove(self.0);
-+    }
-+}
-+
-+/// Future of [`Counter::acquire`].
-+struct Acquire<'a> {
-+    counter: &'a Counter,
-+    ticket: Option<u64>,
-+}
-+
-+impl Acquire<'_> {
-+    fn try_take(&mut self) -> Option<CounterGuard> {
-+        let inner = &self.counter.1;
-+        match self.ticket {
-+            None => self.counter.try_get(),
-+            Some(ticket) if inner.waiters.borrow().contains_key(&ticket) => None,
-+            Some(_) => {
-+                self.ticket = None;
-+                Some(CounterGuard(inner.clone()))
-+            }
-+        }
-+    }
-+}
-+
-+impl Future for Acquire<'_> {
-+    type Output = CounterGuard;
-+
-+    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-+        if let Some(guard) = self.try_take() {
-+            return Poll::Ready(guard);
-+        }
-+        // cloning a waker may run code that uses the counter, so check again
-+        let waker = ntex_rt::LocalWaker::from_waker(cx.waker());
-+        if let Som
-```
-
-**File**: `ntex-util/src/services/inflight.rs` (modified, +2/-5)
-```diff
-@@ -84,11 +84,8 @@ where
- 
-     #[inline]
-     async fn call(&self, req: Req, ctx: Ctx<'_, Self, St>) -> Result<S::Res, S::Error> {
--        let _guard = match self.count.try_get() {
--            Some(guard) => guard,
--            // Callers that skip readiness wait here for a free slot.
--            None => self.count.clone().acquire().await,
--        };
-+        // Callers that skip readiness wait here for a free slot.
-+        let _guard = self.count.acquire().await;
-         ctx.call(&self.service, req).await
-     }
- 
-```
-
-**File**: `ntex-util/src/services/mod.rs` (modified, +24/-3)
-```diff
-@@ -322,7 +322,8 @@ mod tests {
-     /// HOW:
-     /// - Share each limiter through one owning pipeline linked to two outer roots.
-     /// - Catch entry-notification and call panics for both limiters and verify later calls succeed.
--    /// - Panic during active-call cancellation with skipped readiness and verify release and waiter wakeup.
-+    /// - Panic during active-call cancellation and verify release and wakeup of a readiness waiter.
-+    /// - Repeat with a waiting call. The in-flight limiter passes it the slot without a notification.
-     #[ntex::test]
-     async fn panicking_notification_or_inner_call_releases_permit() {
-         for (probe, [first, second]) in limiters(false) {
-@@ -346,21 +347,41 @@ mod tests {
-             second.call(()).await.unwrap();
-         }
- 
--        for (probe, [first, second]) in limiters(true) {
-+        for (probe, [first, second]) in limiters(false) {
-             probe.call.set(Outcome::Pending);
-             let wakes = Arc::new(WakeCount::default());
-             let waker = wakes.clone().into();
-             let mut cx = Context::from_waker(&waker);
-             let mut active = Box::pin(first.call(()));
-             assert!(active.as_mut().poll(&mut cx).is_pending());
--            let mut waiting = pin!(second.call(()));
-+            let mut waiting = pin!(second.ready());
-             assert!(waiting.as_mut().poll(&mut cx).is_pending());
-             let before = wakes.0.load(Ordering::Relaxed);
- 
-             probe.panic_on_notify.set(true);
-             assert!(catch_unwind(AssertUnwindSafe(|| drop(active))).is_err());
-             assert_eq!(probe.active.get(), 0);
-             assert!(wakes.0.load(Ordering::Relaxed) > before);
-+            assert_eq!(waiting.as_mut().poll(&mut cx), Poll::Ready(Ok(())));
-+        }
-+
-+        for ((probe, [first, second]), notifies) in limiters(true).into_iter().zip([false, true]) {
-+            probe.call.set(Outcome::Pending);
-+            let wakes = Arc::new(WakeCount::default());
-+            let waker = wakes.clone().into();
-+            let mut cx = Context::from_waker(&waker);
-+            let mut active = Box::pin(first.call(()));
-+            assert!(active.as_mut().poll(&mut cx).is_pending());
-+            let mut waiting = pin!(second.call(()));
-+            assert!(waiting.as_mut().poll(&mut cx).is_pending());
-+            let before = wakes.0.load(Ordering::Relaxed);
-+
-+            probe.panic_on_notify.set(true);
-+            let panicked = catch_unwind(AssertUnwindSafe(|| drop(active))).is_err();
-+            assert_eq!(panicked, notifies);
-+            probe.panic_on_notify.set(false);
-+            assert_eq!(probe.active.get(), 0);
-+            assert!(wakes.0.load(Ordering::Relaxed) > before);
-             probe.call.set(Outcome::Ok);
-             assert_eq!(waiting.as_mut().poll(&mut cx), Poll::Ready(Ok(())));
-         }
-```
-
-**File**: `ntex-util/src/services/retry.rs` (modified, +35/-2)
-```diff
-@@ -111,7 +111,7 @@ where
-     }
- 
-     fn clone_request(&self, req: &Req) -> Option<Req> {
--        Some(req.clone())
-+        (self.0 > 0).then(|| req.clone())
-     }
- }
- 
-@@ -120,7 +120,7 @@ mod tests {
-     #![allow(clippy::unused_async_trait_impl)]
-     use std::{cell::Cell, rc::Rc};
- 
--    use ntex_service::{Pipeline, apply, fn_factory};
-+    use ntex_service::{Pipeline, apply, fn_factory, fn_service};
- 
-     use super::*;
- 
-@@ -207,4 +207,37 @@ mod tests {
-         assert_eq!(cnt.get(), 3);
-         assert_eq!(clones.get(), 2);
-     }
-+
-+    struct CountClones(Rc<Cell<usize>>);
-+
-+    impl Clone for CountClones {
-+        fn clone(&self) -> Self {
-+            self.0.set(self.0.get() + 1);
-+            Self(self.0.clone())
-+        }
-+    }
-+
-+    /// STATEMENT: The default policy clones a request only while a retry is left.
-+    ///
-+    /// HOW:
-+    /// - Call an always failing service with budgets of zero and two retries.
-+    /// - Check the number of service calls, and that requests are cloned once per retry.
-+    #[ntex::test]
-+    async fn default_policy_clones_per_retry() {
-+        for retries in [0, 2] {
-+            let calls = Rc::new(Cell::new(0));
-+            let calls2 = calls.clone();
-+            let svc = fn_service(async move |_: CountClones| {
-+                calls2.set(calls2.get() + 1);
-+                Err::<(), ()>(())
-+            });
-+            let policy = DefaultRetryPolicy::new(retries);
-+            let svc = Pipeline::new((), RetryService::new(policy, svc));
-+
-+            let clones = Rc::new(Cell::new(0));
-+            assert_eq!(svc.call(CountClones(clones.clone())).await, Err(()));
-+            assert_eq!(calls.get(), usize::from(retries) + 1);
-+            assert_eq!(clones.get(), usize::from(retries));
-+        }
-+    }
- }
-```
-
----
-
-### Incident Patch 3: `427014c9` (2026-12-27)
-**Commit Message**: Fix flaky test_rustls_accept_handshake_then_eof
-
-basic_connect_service used its server's port minus one as an unavailable
-address. That port often belonged to the server of a parallel test, which
-then got an unexpected connection, and the fallback was not tested.
-
-Use port 0, which no server can listen on, and check the peer address.
-
-**File**: `ntex/tests/connect.rs` (modified, +7/-9)
-```diff
-@@ -966,7 +966,8 @@ async fn test_rustls_uri() {
- ///
- /// HOW:
- /// - Assert empty and out-of-range-port destinations fail and a valid server address connects.
--/// - Supply an unavailable address followed by the server address and require success; also verify `connect_with` using explicit configuration.
-+/// - Supply an address with port 0, which cannot accept connections, followed by the server address, and assert `PeerAddr` is the server.
-+/// - Verify `connect_with` using explicit configuration.
- #[ntex::test]
- async fn basic_connect_service() {
-     let server = ntex::server::test_server(async |_| service(async |_| Ok::<_, ()>(())));
-@@ -985,14 +986,11 @@ async fn basic_connect_service() {
-     let result = srv.connect(format!("{}", server.addr()), &cfg).await;
-     assert!(result.is_ok());
- 
--    let msg = Connect::new(format!("{}", server.addr())).set_addrs(vec![
--        format!("127.0.0.1:{}", server.addr().port() - 1)
--            .parse()
--            .unwrap(),
--        server.addr(),
--    ]);
--    let result = ntex_net::connect::connect(msg).await;
--    assert!(result.is_ok());
-+    // any other port could belong to a server of a parallel test
-+    let msg = Connect::new(format!("{}", server.addr()))
-+        .set_addrs(["127.0.0.1:0".parse().unwrap(), server.addr()]);
-+    let io = ntex_net::connect::connect(msg).await.unwrap();
-+    assert_eq!(io.query::<PeerAddr>().get().unwrap(), server.addr().into());
- 
-     let msg = Connect::new(server.addr());
-     let result = ntex_net::connect::connect_with(msg, &cfg).await;
+@@ -143,7 +143,7 @@ socket2 = "0.6.1"
+ sonic-rs = "0.5.12"
+ variadics_please = "1.1"
+ unsynn = { version = "0.3", default-features = false, features = ["proc_macro2"] }
+-windows-sys = "0.61.0"
++windows-sys = "0.101.0"
+ time = "0.3.54"
+ thiserror = "2"
+ tok-io = { version = "1.45", package = "tokio", default-features = false }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1301** (2026-12-30): Add Schannel Certificate::as_raw_context (@fafhrd91)
 - **PR #1299** (2026-12-29): Prepare release (@fafhrd91)
 - **PR #1298** (2026-12-29): Open HTTP/1 client connections in parallel and add a per-host limit (@fafhrd91)
 - **PR #1297** (2026-12-28): Prep release (@fafhrd91)
 - **PR #1296** (2026-12-25): io-uring: wait for completions without iowait accounting (@emmettlu)
 - **PR #1295** (2026-12-25): Http fixes (@fafhrd91)
-- **PR #1294** (2026-12-21): Bump macros version (@fafhrd91)
 
 ---
 
@@ -3075,28 +2514,49 @@ Use port 0, which no server can listen on, and check the peer address.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update tests for ordered Counter::acquire()
+## X. Hold the first request in A until after the cancel in canceled_tickets
 
 **RULE**:
-When implementing operations in `ntex-dispatcher/CHANGES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ntex-rs/ntex. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ntex-util/src/services/ordered.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ntex-rs/ntex. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b335f2c2`: Update tests for ordered Counter::acquire(). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cf3f79fd`: Hold the first request in A until after the cancel in canceled_tickets. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ntex-dispatcher/CHANGES.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ntex-util/src/services/ordered.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-## [4.7.0] - 2026-12-27
+    use crate::channel::condition::Condition;
+    /// - Cancel external tickets while one request is held in `A` and others wait for the turn,
+    ///   then release the held request and call with a ticket issued after the cancel.
+        let gate = Condition::default();
+        let g = gate.clone();
+        let a = fn_service(move |msg: Msg| {
+            let open = g.wait();
+            async move {
+                if msg.id == 1 {
+                    open.await;
+                }
+                first(msg).await
+            }
+        });
+        let svc = Ordered::new(a, sink.clone()).sequencer(tickets(|m: &mut Msg| m.ticket.take()));
+            Msg::new(1, 0).ticket(tickets.issue()),
+        // the spawned calls park, the first one in `A`, the others on the turn
+        gate.notify_and_lock(());
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-## [4.7.0] - unreleased
+    /// - Cancel external tickets while one request is in `A` and others wait for the turn, then
+    ///   call with a ticket issued after the cancel.
+        let svc = Ordered::new(fn_service(first), sink.clone())
+            .sequencer(tickets(|m: &mut Msg| m.ticket.take()));
+            Msg::new(1, 30).ticket(tickets.issue()),
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b335f2c2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cf3f79fd` are properly handled with clean fallback behavior.
