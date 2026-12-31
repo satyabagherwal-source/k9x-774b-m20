@@ -23014,3 +23014,5 @@ Every entry in this ledger must capture:
 | `learn-github-meilisearch-meilisearch` | `https://github.com/meilisearch/meilisearch` | `e324d79e` | Multi-dimensional audit evidence | 2026-12-31T00:31:40.091Z |
 | `learn-huggingface-abenzerps-qwen-image-2-1-turbo-quantized` | `https://huggingface.co/abenzerps/Qwen-Image-2.1-Turbo-Quantized` | `hf-abenzer` | Multi-dimensional audit evidence | 2026-12-31T00:45:46.892Z |
 | `learn-github-beclab-olares` | `https://github.com/beclab/Olares` | `1fed8272` | Multi-dimensional audit evidence | 2026-12-31T00:45:56.855Z |
+| `learn-huggingface-microsoft-mage-vl-cowork` | `https://huggingface.co/microsoft/Mage-VL-Cowork` | `hf-microso` | Multi-dimensional audit evidence | 2026-12-31T01:02:25.099Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `1b431490` | Multi-dimensional audit evidence | 2026-12-31T01:02:41.832Z |

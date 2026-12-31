@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261228-NTX7",
-    "timestamp": "2026-12-28T21:33:33.883Z",
-    "repository": "slatedb/slatedb",
-    "learningId": "learn-github-slatedb-slatedb",
-    "contentHash": "0dc11e1e4c946322a05e0344e15a67a172f83219bddd9c9db1cb3ca6264d42a5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261228-NW0T",
-    "timestamp": "2026-12-28T21:33:36.605Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "e05178d531ab376098f0d548040dcef20cda7fe28b528bd13d0c138aaabc5079",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261228-9PSW",
     "timestamp": "2026-12-28T21:50:34.976Z",
     "repository": "obytes/react-native-template-obytes",
@@ -7490,6 +7460,36 @@
     "repository": "beclab/Olares",
     "learningId": "learn-github-beclab-olares",
     "contentHash": "5e8dbe2236dc6e0b313e0b371def39e559b1817472374cf13b82336633651606",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-04EF",
+    "timestamp": "2026-12-31T01:02:25.095Z",
+    "repository": "microsoft/Mage-VL-Cowork",
+    "learningId": "learn-huggingface-microsoft-mage-vl-cowork",
+    "contentHash": "44259dd8fda036297957c6e130320fcbca6f5f51ad8cdc152d2cc1d80563fe34",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-0HB7",
+    "timestamp": "2026-12-31T01:02:41.827Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "20e5d2862862afe15ec56d1e1c8b1fcea7899196f1c1b8b6f2daf65bee8072c8",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

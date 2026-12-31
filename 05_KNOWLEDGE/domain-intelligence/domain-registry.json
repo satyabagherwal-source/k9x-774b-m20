@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T00:46:06.720Z",
+  "last_updated": "2026-12-31T01:02:51.808Z",
   "total_records": 5068,
   "domains": {
     "A": {
@@ -28525,8 +28525,8 @@
       "title": "Research & Knowledge Intelligence: microsoft/Mage-VL-Cowork Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-microsoft-mage-vl-cowork-research-knowledge-intelligence-microsoft-mage-vl-co.md",
       "repository": "microsoft/Mage-VL-Cowork",
-      "content_hash": "136d2f20eca87be031d8931dfed22c69983fc444e3b17e51196d4ddface9efb1",
-      "created_at": "2026-12-22T20:57:07.975Z"
+      "content_hash": "f264b7e54cb4d98f95f05d8b76875d072e0cc430c784c087770e6df898810f63",
+      "created_at": "2026-12-31T01:02:25.537Z"
     },
     "domain_intelligence-architecture-intelligence-sweetpad-dev-sweetpad-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-sweetpad-dev-sweetpad-core-invariants",
@@ -28543,8 +28543,8 @@
       "title": "Research & Knowledge Intelligence: hf-microsoft-mage-vl-cowork-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-microsoft-mage-vl-cowork-learnings-research-knowledge-intelligence-hf-microso.md",
       "repository": "hf-microsoft-mage-vl-cowork-learnings",
-      "content_hash": "16d4e7b4707a0d8c60d3fcdaad024b0858978ce1d131ab487f4407fb487190d8",
-      "created_at": "2026-12-22T20:57:22.289Z"
+      "content_hash": "37c7ddfde7862ac99b49149017c8ec775b816f8e7a3e9637cc9f5f2014587d70",
+      "created_at": "2026-12-31T01:02:46.956Z"
     },
     "domain_intelligence-architecture-intelligence-sweetpad-dev-sweetpad-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-sweetpad-dev-sweetpad-learnings-core-invariants",
@@ -45075,8 +45075,8 @@
       "title": "Design Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-nucleoidai-nucleoid-design-intelligence-nucleoidai-nucleoid-core-invariants.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "85da69a42d729be801f9b5a789f01afb64c717083bdc7213cbf97da07d2cd079",
-      "created_at": "2026-12-30T05:23:59.532Z"
+      "content_hash": "91bbc73295cd90d9847deb388fb9463847342e83474f08f3bc234e21516d5079",
+      "created_at": "2026-12-31T01:02:42.584Z"
     },
     "domain_intelligence-design-intelligence-nucleoidai-nucleoid-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-nucleoidai-nucleoid-learnings-core-invariants",
@@ -45084,8 +45084,8 @@
       "title": "Design Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-nucleoidai-nucleoid-learnings-design-intelligence-nucleoidai-nucleoid-learnings-.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "daaf543159a7c1301625dd588c600c783b79bed67650f27884ffb8c291ac9e9d",
-      "created_at": "2026-12-24T06:42:48.237Z"
+      "content_hash": "4ebed32b07cff9103023200c40a4d8b49dbfa17a6acc4b9289db97f75054c650",
+      "created_at": "2026-12-31T01:02:49.271Z"
     },
     "domain_intelligence-architecture-intelligence-nihildigit-piko-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nihildigit-piko-core-invariants",
@@ -86164,8 +86164,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "4ae04cf95d3493517cee50b0b2c82a7904646b58e91f10fdd2e5157c2f91098d",
-      "created_at": "2026-12-31T00:46:06.720Z"
+      "content_hash": "056cbe3b34e8ca138e467beeedb73c33db2fa04ac6e232f8d1013c6161084d5d",
+      "created_at": "2026-12-31T01:02:51.808Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",

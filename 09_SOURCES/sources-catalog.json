@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "6c5488a5",
+    "sourceVersion": "1b431490",
     "license": "Apache-2.0",
-    "contentHash": "b2ee73c611ba4d1f7473eab348441686b2b777796dbb5cb8c474ad512a70206f",
-    "lastHarvestedAt": "2026-12-30T23:04:17.043Z",
+    "contentHash": "20e5d2862862afe15ec56d1e1c8b1fcea7899196f1c1b8b6f2daf65bee8072c8",
+    "lastHarvestedAt": "2026-12-31T01:02:41.832Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -11855,8 +11855,8 @@
     "sourceUrl": "https://huggingface.co/microsoft/Mage-VL-Cowork",
     "sourceVersion": "hf-microsoft-mage-vl-cowork",
     "license": "Open-Source",
-    "contentHash": "b47675eef00ea520762b1f113da97e94aeca86a99e522467c4e265238eab433f",
-    "lastHarvestedAt": "2026-12-22T20:57:07.493Z",
+    "contentHash": "44259dd8fda036297957c6e130320fcbca6f5f51ad8cdc152d2cc1d80563fe34",
+    "lastHarvestedAt": "2026-12-31T01:02:25.099Z",
     "learningId": "learn-huggingface-microsoft-mage-vl-cowork"
   },
   "hf-qwen-qwen3-embedding-0.6b": {

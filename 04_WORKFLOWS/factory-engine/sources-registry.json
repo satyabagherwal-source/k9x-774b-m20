@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-31T00:46:00.865Z",
-    "lastVerified": "2026-12-31T00:46:00.865Z",
+    "lastChecked": "2026-12-31T01:02:46.301Z",
+    "lastVerified": "2026-12-31T01:02:46.301Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -333,27 +333,26 @@
   "run-llama-llama_index": {
     "name": "llama_index",
     "officialUrl": "https://github.com/run-llama/llama_index",
-    "lastChecked": "2026-12-29T13:18:01.231Z",
+    "lastChecked": "2026-12-31T01:02:34.023Z",
     "revisionIdentifier": "84453fa8",
-    "lastVerified": "2026-12-29T13:18:01.231Z"
+    "lastVerified": "2026-12-31T01:02:34.023Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "Nucleoid",
+    "name": "NucleoidAI/Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-31T00:03:48.100Z",
-    "lastVerified": "2026-12-31T00:03:48.100Z",
+    "lastChecked": "2026-12-31T01:02:40.215Z",
+    "lastVerified": "2026-12-31T01:02:40.215Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "b2ee73c611ba4d1f7473eab348441686b2b777796dbb5cb8c474ad512a70206f",
+    "contentHash": "20e5d2862862afe15ec56d1e1c8b1fcea7899196f1c1b8b6f2daf65bee8072c8",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "6c5488a5"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "lapce-lapce": {
     "name": "lapce/lapce",
@@ -662,12 +661,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "defguard-defguard": {
-    "name": "DefGuard/defguard",
+    "name": "defguard",
     "officialUrl": "https://github.com/DefGuard/defguard",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-30T16:46:13.740Z",
-    "lastVerified": "2026-12-30T16:46:13.740Z",
+    "lastChecked": "2026-12-31T01:02:31.514Z",
+    "lastVerified": "2026-12-31T01:02:31.514Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-defguard-defguard",
@@ -676,7 +675,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "544de3be"
   },
   "topoteretes-cognee": {
     "name": "topoteretes/cognee",
@@ -2979,16 +2979,16 @@
   "leecade-react-native-swiper": {
     "name": "react-native-swiper",
     "officialUrl": "https://github.com/leecade/react-native-swiper",
-    "lastChecked": "2026-12-26T21:34:22.147Z",
+    "lastChecked": "2026-12-31T01:02:26.662Z",
     "revisionIdentifier": "98cc9060",
-    "lastVerified": "2026-12-26T21:34:22.147Z"
+    "lastVerified": "2026-12-31T01:02:26.662Z"
   },
   "taubyte-tau": {
     "name": "tau",
     "officialUrl": "https://github.com/taubyte/tau",
-    "lastChecked": "2026-12-29T17:00:55.815Z",
+    "lastChecked": "2026-12-31T01:02:29.001Z",
     "revisionIdentifier": "59816f6f",
-    "lastVerified": "2026-12-29T17:00:55.815Z"
+    "lastVerified": "2026-12-31T01:02:29.001Z"
   },
   "xerj-org-xerj": {
     "name": "xerj-org/xerj",
@@ -3481,9 +3481,9 @@
   "sigoden-aichat": {
     "name": "aichat",
     "officialUrl": "https://github.com/sigoden/aichat",
-    "lastChecked": "2026-12-29T01:31:04.642Z",
+    "lastChecked": "2026-12-31T01:02:21.515Z",
     "revisionIdentifier": "82976d34",
-    "lastVerified": "2026-12-29T01:31:04.642Z"
+    "lastVerified": "2026-12-31T01:02:21.515Z"
   },
   "hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2": {
     "name": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
@@ -13674,6 +13674,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-turbo-quantized",
     "contentHash": "7bda7ffdb95d75f85ca93c775c02fd77304d65514e3e9a154c3173a16383a946",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-microsoft-mage-vl-cowork": {
+    "name": "microsoft/Mage-VL-Cowork",
+    "officialUrl": "https://huggingface.co/microsoft/Mage-VL-Cowork",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-31T01:02:24.132Z",
+    "lastVerified": "2026-12-31T01:02:24.132Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-microsoft-mage-vl-cowork",
+    "contentHash": "44259dd8fda036297957c6e130320fcbca6f5f51ad8cdc152d2cc1d80563fe34",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

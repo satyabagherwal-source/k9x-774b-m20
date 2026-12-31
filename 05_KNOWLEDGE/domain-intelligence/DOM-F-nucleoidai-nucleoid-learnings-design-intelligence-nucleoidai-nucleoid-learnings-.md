@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-24T06:42:47.685Z",
+  "timestamp": "2026-12-31T01:02:48.731Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nucleoidai-nucleoid-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nucleoidai-nucleoid-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-24T06:42:47.685Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-31T01:02:48.731Z`  
 > **Learning ID**: `LEARN-EVO-nucleoidai-nucleoid-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain F (Design Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from nucleoidai-nucleoid-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `963f2313`  
+> **Source Version**: `1b431490`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-24T06:42:39.001Z  
+> **Timestamp**: 2026-12-31T01:02:40.219Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T06:42:38.996Z  
+> **Harvest Timestamp**: 2026-12-31T01:02:40.215Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Logic Language 🌱🐋🌍
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 775 stars
+- **Stars / Engagement**: 777 stars
 
 ---
 
@@ -67,16 +67,17 @@ The following architectural invariants have been empirically discovered and reco
 
 ### Core Architecture Module: `arc/agentic/src/conductor/opencode-worker.ts`
 ```
+import { mkdirSync } from "node:fs";
 import { registerHooks } from "node:module";
-import { parentPort, workerData } from "node:worker_threads";
-import { messageOf } from "../core/errors.ts";
-import { describe, EventReader, PROGRESS_EVENTS } from "./opencode-events.ts";
-import type { HostReport, HostRequest, HostSettings } from "./opencode-host.ts";
-
-/**
- * The thread that hosts OpenCode for `OpenCodeHost`: one OpenCode, one
- * session, and one message after another.
- */
+import { join } from "node:path";
+import { readReasoning } from "./agent.ts";
+import {
+  describe,
+  EventReader,
+  PROGRESS_EVENTS,
+  REASONING_EVENTS,
+} from "./opencode-events.ts";
+import { report, serve, settings } from "./worker.ts";
 
 registerHooks({
   resolve(specifier, context, next) {
@@ -97,66 +98,70 @@ const workbench = "arc";
 /** How many seconds OpenCode may take to reach the workbench. */
 const connectLimit = 30;
 
-if (!parentPort) {
-  throw new Error("This module runs in a worker thread");
-}
-const run = parentPort;
-const { config, directory, database, agent, model } =
-  workerData as HostSettings;
+const { config, directory, home, agent, model, reasoning } = settings;
+const { id, providerID, variant } = Model.Ref.parse(model);
 const location = { directory };
+const data: string = join(home, "data", "opencode");
+mkdirSync(data, { recursive: true });
 
 const opencode = await OpenCode.create({
-  // Only the agent's directory configures OpenCode: neither the working
-  // directory nor Claude Code's files do.
-  config: { directory: config, project: false, claude: false },
+  // Only the agent's directory and the run's settings configure OpenCode:
+  // neither the working directory nor Claude Code's files do.
+  config: {
+    directory: config,
+    project: false,
+    claude: false,
+    ...(reasoning ? { content: JSON.stringify(reasoningModel()) } : {}),
+  },
   instructions: { claude: false },
-  database: { path: database },
+  database: { path: join(data, "opencode.db") },
   // The configuration names the model, and the agent has no files to watch.
   models: { fetch: false },
   fs: { filewatcher: false },
   fetch: inOrder(process.env.ARC_WORKBENCH_URL),
 });
 
-const { id, providerID, variant } = Model.Ref.parse(model);
+if (reasoning && !(await declaresModel())) {
+  throw new Error(`it does not know the model ${model}`);
+}
 const { id: sessionID } = await opencode.sessions.create({
   title,
   agent,
   model: { id, providerID, ...(variant === undefined ? {} : { variant }) },
   location,
 });
-report({ type: "event", event: { type: "session", session: sessionID } });
+report({ type: "session", session: sessionID });
 
 const reader = new EventReader();
 let connected = false;
-let turn: Promise<void> | undefined;
 
-run.on("message", (request: HostRequest) => {
-  if (request.type === "prompt") {
-    turn = answer(request.text);
-  } else {
-    void close();
-  }
-});
-
-async function answer(text: string): Promise<void> {
-  let error: string | undefined;
-  try {
+serve({
+  converse: async (text: string) => {
     if (!connected) {
       await connect();
       connected = true;
     }
     await converse(text);
-  } catch (reason) {
-    error = messageOf(reason);
-  }
-  report({ type: "stopped", error });
+  },
+  interrupt: async () => {
+    await opencode.sessions.interrupt({ sessionID });
+  },
+  close: () => opencode.close(),
+});
+
+function reasoningModel(): object {
+  const body = readReasoning(config);
+  return { providers: { [providerID]: { models: { [id]: { body } } } } };
 }
 
-async function close(): Promise<void> {
-  await opencode.sessions.interrupt({ sessionID }).catch(() => undefined);
-  await turn;
-  await opencode.close();
-  run.close();
+async function declaresModel(): Promise<boolean> {
+  const sources = await opencode.config.get({ location });
+  return sources.some(
+    (source) =>
+      source.type === "document" &&
+      source.path !== undefined &&
+      source.info.providers?.[providerID]?.models?.[id] !== undefined,
+  );
 }
 
 /**
@@ -193,6 +198,7 @@ async function converse(text: string): Promise<void> {
   const events = opencode.events.subscribe({
     types: [
       ...PROGRESS_EVENTS,
+      ...(reasoning ? REASONING_EVENTS : []),
       "permission.asked",
       "session.execution.succeeded",
       "session.execution.failed",
@@ -228,12 +234,8 @@ async function converse(text: string): Promise<void> {
           message: "permission_not_granted",
         });
         break;
-      default: {
-        const progress = reader.read(event);
-        if (progress) {
-          report({ type: "event", event: progress });
-        }
-      }
+      default:
+        reader.read(event).forEach(report);
     }
   }
   throw new Error("it ended the conversation's events early");
@@ -258,7 +260,442 @@ function inOrder(address: string | undefined): typeof fetch {
   };
 }
 
-function report(message: HostReport): void {
+```
+
+### Core Architecture Module: `arc/agentic/src/conductor/pi-worker.ts`
+```
+import { join } from "node:path";
+import {
+  createAgentSession,
+  createExtensionRuntime,
+  defineTool,
+  ModelRuntime,
+  SessionManager,
+  SettingsManager,
+  type ResourceLoader,
+} from "@earendil-works/pi-coding-agent";
+import { CallToolResultSchema } from "@modelcontextprotocol/sdk/types.js";
+import {
+  composePrompt,
+  parseModel,
+  readAgent,
+  readReasoning,
+} from "./agent.ts";
+import { EventReader } from "./pi-events.ts";
+import { callLimit, connect } from "./workbench.ts";
+import { report, serve, settings } from "./worker.ts";
+
+const toolPrefix = "arc_";
+
+const retries = 6;
+
+const { config, directory, home, agent, model, reasoning } = settings;
+const { steps, instructions } = readAgent(config, agent);
+
+const modelRuntime = await ModelRuntime.create({
+  authPath: join(home, "auth.json"),
+  modelsPath: join(config, "pi.json"),
+  modelsStorePath: join(home, "models-store.json"),
+});
+const invalid: string | undefined = modelRuntime.getError();
+if (invalid !== undefined) {
+  throw new Error(invalid);
+}
+const { provider, id } = parseModel(model);
+const known = modelRuntime.getModel(provider, id);
+if (!known) {
+  throw new Error(`it does not know the model ${model}`);
+}
+const prompt: string = composePrompt(
+  instructions,
+  { provider, id, name: known.name },
+  directory,
+);
+
+const { client, tools } = await connect();
+
+const resourceLoader: ResourceLoader = {
+  getExtensions: () => ({
+    extensions: [],
+    errors: [],
+    runtime: createExtensionRuntime(),
+  }),
+  getSkills: () => ({ skills: [], diagnostics: [] }),
+  getPrompts: () => ({ prompts: [], diagnostics: [] }),
+  getThemes: () => ({ themes: [], diagnostics: [] }),
+  getAgentsFiles: () => ({ agentsFiles: [] }),
+  getSystemPrompt: () => prompt,
+  getSystemPromptSource: () => undefined,
+  getAppendSystemPrompt: () => [],
+  getAppendSystemPromptSources: () => [],
+  extendResources: () => undefined,
+  reload: () => Promise.resolve(),
+};
+
+const { session } = await createAgentSession({
+  cwd: directory,
+  agentDir: home,
+  modelRuntime,
+  model: reasoning
+    ? {
+        ...known,
+        samplingParams: {
+          ...known.samplingParams,
+          ...readReasoning(config),
+        },
+      }
+    : known,
+  thinkingLevel: "off",
+  resourceLoader,
+  sessionManager: SessionManager.create(directory, join(home, "sessions")),
+  settingsManager: SettingsManager.inMemory({
+    cacheWarming: "off",
+    retry: { maxRetries: retries },
+  }),
+  noTools: "builtin",
+  customTools: tools.map(({ name, description = "", inputSchema }) =>
+    defineTool({
+      name: `${toolPrefix}${name}`,
+      label: name,
+      description,
+      parameters: inputSchema,
+      executionMode: "sequential",
+      execute: async (_call, input, signal) => {
+        const { content } = CallToolResultSchema.parse(
+          await client.callTool(
+            { name, arguments: input as Record<string, unknown> },
+            undefined,
+            { timeout: callLimit, ...(signal ? { signal } : {}) },
+          ),
+        );
+        return {
+          content: content.flatMap((part) =>
+            part.type === "text" ? [{ type: "text", text: part.text }] : [],
+          ),
+          details: undefined,
+        };
+      },
+    }),
+  ),
+});
+report({ type: "session", session: session.sessionId });
+
+const reader = new EventReader();
+let requests = 0;
+let interrupted = false;
+session.subscribe((event) => {
+  if (event.type === "message_update" && !reasoning) {
+    return;
+  }
+  reader
+    .read(event)
+    .filter(({ type }) => !interrupted || type !== "tool_failed")
+    .forEach(report);
+  if (
+    event.type === "turn_end" &&
+    event.message.role === "assistant" &&
+    event.message.stopReason !== "error"
+  ) {
+    requests += 1;
+    if (requests === steps) {
+      void interrupt();
+    }
+  }
+});
+
+serve({
+  converse: async (text: string) => {
+    requests = 0;
+    interrupted = false;
+    await session.prompt(text, { expandPromptTemplates: false });
+    const answer = session.messages.findLast(
+      (message) => message.role === "assistant",
+    );
+    if (answer?.stopReason === "error") {
+      throw new Error(answer.errorMessage ?? "the model request failed");
+    }
+  },
+  interrupt,
+  close: async () => {
+    session.dispose();
+    await client.close();
+  },
+});
+
+async function interrupt(): Promise<void> {
+  interrupted = true;
+  await session.abort();
+}
+
+```
+
+### Core Architecture Module: `arc/agentic/src/conductor/qwen-code-worker.ts`
+```
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { PassThrough } from "node:stream";
+import {
+  query,
+  type SDKResultMessage,
+  type SDKSystemMessage,
+  type SDKUserMessage,
+} from "@qwen-code/sdk";
+import * as z from "zod";
+import { messageOf } from "../core/errors.ts";
+import { parse } from "../core/validation.ts";
+import {
+  composePrompt,
+  parseModel,
+  readAgent,
+  readReasoning,
+} from "./agent.ts";
+import { EventReader } from "./qwen-code-events.ts";
+import { callLimit, connect } from "./workbench.ts";
+import { report, serve, settings } from "./worker.ts";
+
+const workbench = "arc";
+
+const toolPrefix = `mcp__${workbench}__`;
+
+const Configuration = z.looseObject({
+  modelProviders: z.record(
+    z.string(),
+    z.array(
+      z.looseObject({
+        id: z.string(),
+        name: z.string().optional(),
+        generationConfig: z
+          .looseObject({ extra_body: z.looseObject({}).prefault({}) })
+          .prefault({}),
+      }),
+    ),
+  ),
+  modelPricing: z
+    .record(
+      z.string(),
+      z.looseObject({
+        inputPerMillionTokens: z.number(),
+        cachedInputPerMillionTokens: z.number().optional(),
+        outputPerMillionTokens: z.number(),
+      }),
+    )
+    .default({}),
+});
+
+const { config, directory, agent, model, reasoning } = settings;
+const { steps, instructions } = readAgent(config, agent);
+
+const file: string = join(config, "qwen-code.json");
+const configuration = parse(
+  Configuration,
+  JSON.parse(readFileSync(file, "utf8")),
+  file,
+);
+const { provider, id } = parseModel(model);
+const known = configuration.modelProviders[provider]?.find(
+  (candidate) => candidate.id === id,
+);
+if (!known) {
+  throw new Error(`it does not know the model ${model}`);
+}
+
+const { client, tools } = await connect();
+await client.close();
+known.generationConfig.extra_body.tools = tools.map(
+  ({ name, description, inputSchema }) => ({
+    type: "function",
+    function: {
+      name: `${toolPrefix}${name}`,
+      description,
+      parameters: inputSchema,
+      strict: false,
+    },
+  }),
+);
+
+if (reasoning) {
+  Object.assign(known.generationConfig.extra_body, readReasoning(config));
+}
+
+const project: string = join(directory, ".qwen");
+const systemSettings: string = join(tmpdir(), "qwen-code.json");
+mkdirSync(project, { recursive: true });
+writeFileSync(join(project, ".env"), "");
+writeFileSync(join(project, "output-language.md"), "");
+writeFileSync(systemSettings, JSON.stringify(configuration));
+
+const { ARC_WORKBENCH_URL = "", ARC_WORKBENCH_TOKEN = "" } = process.env;
+const messages = new PassThrough({ objectMode: true });
+const conversation = query({
+  prompt: messages as AsyncIterable<SDKUserMessage>,
+  options: {
+    cwd: directory,
+    env: { QWEN_CODE_SYSTEM_SETTINGS_PATH: systemSettings },
+    model: id,
+    permissionMode: "default",
+    includePartialMessages: reasoning,
+    systemPrompt: composePrompt(
+      instructions.replaceAll("arc_", toolPrefix),
+      { provider, id, name: known.name ?? id },
+      directory,
+    ),
+    mcpServers: {
+      [workbench]: {
+        httpUrl: ARC_WORKBENCH_URL,
+        headers: { Authorization: `Bearer ${ARC_WORKBENCH_TOKEN}` },
+        timeout: callLimit,
+        trust: true,
+      },
+    },
+  },
+});
+
+const reader = new EventReader(steps, configuration.modelPricing[id]);
+let turn: PromiseWithResolvers<void> | undefined;
+let interrupted = false;
+let session: string | undefined;
+void follow();
+
+serve({
+  converse: async (text: string) => {
+    reader.begin();
+    interrupted = false;
+    turn = Promise.withResolvers<void>();
+    messages.write({
+      type: "user",
+      session_id: "",
+      parent_tool_use_id: null,
+      message: { role: "user", content: text },
+    } satisfies SDKUserMessage);
+    await turn.promise;
+  },
+  interrupt,
+  close: () => conversation.close(),
+});
+
+async function follow(): Promise<void> {
+  try {
+    for await (const message of conversation) {
+      reader
+        .read(message)
+        .filter(({ type }) => !interrupted || type !== "tool_failed")
+        .forEach(report);
+      if (message.type === "system" && message.subtype === "init") {
+        open(message);
+      } else if (message.type === "result") {
+        settle(message);
+      } else if (reader.exhausted && !interrupted) {
+        await interrupt();
+      }
+    }
+    turn?.reject(new Error("it ended before the agent did"));
+  } catch (error) {
+    turn?.reject(new Error(messageOf(error), { cause: error }));
+  }
+}
+
+function open({
+  session_id,
+  tools: offered = [],
+  mcp_servers = [],
+}: SDKSystemMessage): void {
+  const status: string | undefined = mcp_servers.find(
+    ({ name }) => name === workbench,
+  )?.status;
+  const foreign: string[] = offered.filter(
+    (name: string) => !name.startsWith(toolPrefix),
+  );
+  if (status !== "connected") {
+    throw new Error(`it cannot reach the workbench: ${status ?? "unknown"}`);
+  }
+  if (foreign.length > 0) {
+    throw new Error(`it offers tools of its own: ${foreign.join(", ")}`);
+  }
+  if (session !== session_id) {
+    session = session_id;
+    report({ type: "session", session });
+  }
+}
+
+function settle(result: SDKResultMessage): void {
+  if (result.is_error && !interrupted) {
+    turn?.reject(new Error(result.error?.message ?? result.subtype));
+  } else {
+    turn?.resolve();
+  }
+}
+
+async function interrupt(): Promise<void> {
+  interrupted = true;
+  await conversation.interrupt();
+}
+
+```
+
+### Core Architecture Module: `arc/agentic/src/conductor/worker.ts`
+```
+import { parentPort, workerData } from "node:worker_threads";
+import { messageOf } from "../core/errors.ts";
+import type { AgentEvent } from "./conductor.ts";
+import type { HostReport, HostRequest, HostSettings } from "./host.ts";
+
+export interface Session {
+  converse(text: string): Promise<void>;
+  interrupt(): Promise<void>;
+  close(): Promise<void>;
+}
+
+if (!parentPort) {
+  throw new Error("This module runs in a worker thread");
+}
+const run = parentPort;
+const opened = Promise.withResolvers<Session>();
+let turn: Promise<void> | undefined;
+
+export const settings = workerData as HostSettings;
+
+run.on("message", (request: HostRequest) => {
+  switch (request.type) {
+    case "prompt":
+      turn = answer(request.text);
+      break;
+    case "close":
+      void close();
+      break;
+    case "stop":
+      process.exit(1);
+  }
+});
+
+export function serve(session: Session): void {
+  opened.resolve(session);
+}
+
+export function report(event: AgentEvent): void {
+  send({ type: "event", event });
+}
+
+async function answer(text: string): Promise<void> {
+  let error: string | undefined;
+  try {
+    const session: Session = await opened.promise;
+    await session.converse(text);
+  } catch (reason) {
+    error = messageOf(reason);
+  }
+  send({ type: "stopped", error });
+}
+
+async function close(): Promise<void> {
+  const session: Session = await opened.promise;
+  await session.interrupt().catch(() => undefined);
+  await turn;
+  await session.close();
+  run.close();
+}
+
+function send(message: HostReport): void {
   run.postMessage(message);
 }
 
@@ -479,117 +916,6 @@ export function retry<This>(policy: RetryPolicy<This>) {
 
 ```
 
-### Core Architecture Module: `arc/agentic/src/core/decorators/serialized.ts`
-```
-import type { AsyncMethod, MethodContext } from "./method.ts";
-
-/**
- * Lets one call of an async method run at a time on each instance. Calls that
- * arrive meanwhile wait their turn and run in the order they arrived, whether
- * the calls before them succeeded or threw.
- */
-export function serialized<This extends object, Args extends unknown[], Return>(
-  method: AsyncMethod<This, Args, Return>,
-  _context: MethodContext<This, Args, Promise<Return>>,
-): AsyncMethod<This, Args, Return> {
-  const tails = new WeakMap<This, Promise<void>>();
-
-  return function (this: This, ...args: Args): Promise<Return> {
-    const previous: Promise<void> = tails.get(this) ?? Promise.resolve();
-    const result: Promise<Return> = previous.then(() =>
-      method.apply(this, args),
-    );
-    tails.set(
-      this,
-      result.then(
-        () => undefined,
-        () => undefined,
-      ),
-    );
-    return result;
-  };
-}
-
-```
-
-### Core Architecture Module: `arc/agentic/src/core/decorators/timed.ts`
-```
-import type { AsyncMethod, MethodContext } from "./method.ts";
-
-/**
- * Measures an async method that succeeds and hands the instance, the elapsed
- * milliseconds and the result to the report. A method that throws reports
- * nothing.
- */
-export function timed<This, Return>(
-  report: (self: This, milliseconds: number, result: Return) => void,
-) {
-  return function <Args extends unknown[]>(
-    method: AsyncMethod<This, Args, Return>,
-    _context: MethodContext<This, Args, Promise<Return>>,
-  ): AsyncMethod<This, Args, Return> {
-    return async function (this: This, ...args: Args): Promise<Return> {
-      const startedAt: number = performance.now();
-      const result: Return = await method.apply(this, args);
-      report(this, performance.now() - startedAt, result);
-      return result;
-    };
-  };
-}
-
-```
-
-### Core Architecture Module: `arc/agentic/src/core/errors.ts`
-```
-/** Reads the message of whatever a `catch` clause received. */
-export function messageOf(error: unknown): string {
-  return error instanceof Error ? error.message : String(error);
-}
-
-/**
- * Each error class names itself on its prototype rather than in a field, so
- * the name is already there when the stack trace is captured.
- */
-
-/** The configuration file or a command-line argument is unusable. */
-export class ConfigError extends Error {
-  static {
-    this.prototype.name = "ConfigError";
-  }
-}
-
-/** What is known about a failed Nucleoid run. */
-export interface NucleoidReport {
-  /** What Nucleoid printed about the failure. */
-  readonly diagnostic?: string | undefined;
-  /** The program that failed. */
-  readonly program?: string | undefined;
-}
-
-/** The Nucleoid executable failed, or printed something that is not a result. */
-export class NucleoidError extends Error {
-  static {
-    this.prototype.name = "NucleoidError";
-  }
-
-  constructor(
-    message: string,
-    readonly report: NucleoidReport = {},
-    options?: ErrorOptions,
-  ) {
-    super(message, options);
-  }
-}
-
-/** The agent that manages the flow failed, or stopped without a prediction. */
-export class AgentError extends Error {
-  static {
-    this.prototype.name = "AgentError";
-  }
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -617,351 +943,337 @@ export class AgentError extends Error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `963f2313` (2026-12-24)
-**Commit Message**: Add ARC dataset for puzzle aedd82e4
+### Incident Patch 1: `1b431490` (2026-12-31)
+**Commit Message**: Add ARC dataset for puzzle 77fdfe62
 
-The dataset annotates the puzzle's four training pairs and its test pair,
-16 figure instances. Each object is one whole figure whose cells touch
-through edges, and one rule states the transformation: a figure that is a
-single cell, kind l7544, becomes color 1. Larger figures keep their color.
+The dataset annotates the puzzle's three original training pairs and its
+test pair with one world model. Lines of color 1 frame a picture in
+color 8, and each corner cell of the grid has a color of its own. The
+output is the picture alone, each quarter in the color of the corner
+cell on its side. The picture, the lines and each corner cell are one
+object each.
 
-The README gains the dataset's paragraph and its counts of datasets with
-and without a validation rule follow. The puzzle joins ARC_PUZZLES and
-becomes the solver's default, dataset.pdf is regenerated, and
-ARC-NUC-aedd82e4.md records the progress. The dataset grammar already
-derives the dataset, so arc.ebnf is unchanged.
+- arc/dataset/dataset.77fdfe62.json: 4 pairs with 24 instances, canvas
+  FIT, one validation of the corner cells and one quote, its message.
+- arc/README.md: its paragraphs and the counts that go with them.
+- arc/dataset.pdf: regenerated, 103 datasets.
+- .github/workflows/arc.yml: the puzzle joins the reporting list.
+- arc/agentic/arc.config.json: 77fdfe62 is the default puzzle.
+- arc/docs/ARC-NUC-77fdfe62.md: the progress record.
 
-No NUC was requested. The quote-free NUC for the datasets' remaining quotes
-was not started, because the invocation had no strategy policy.
+The dataset grammar already covers it: all 1,483 programs derive, and
+each of its 117 narrowings refuses one. The dataset needs no Nucleoid
+enhancement. The Rejected NUC 279 already proposes the bare spellings of
+the datasets' quotes, so the round started no NUC.
 
-One run of the static solver exited with status 7, a difference of 7, so it
-is not an exact match. Two checks on that solver's training objects are
-suggested in the record and not applied.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01AJtz8eAoo2bFN1uDqRkTTG
+The scored run of agentic with OpenCode is an exact match, exit status
+0. Ten further runs are exa
 
 **File**: `.github/workflows/arc.yml` (modified, +1/-0)
 ```diff
-@@ -49,6 +49,7 @@ env:
-     6fa7a44f
-     dae9d2b5
-     fafffa47
-+    aedd82e4
+@@ -141,6 +141,7 @@ env:
+     cf98881b
+     3ac3eb23
+     c59eb873
++    77fdfe62
  
  defaults:
    run:
 ```
 
-**File**: `arc/README.md` (modified, +77/-2)
+**File**: `arc/README.md` (modified, +104/-36)
 ```diff
-@@ -643,7 +643,7 @@ and the rules only read. The property was called `tag` until 24-Nov-2026.
+@@ -602,10 +602,12 @@ object of none of that dataset's kinds. `dataset.f76d97a5.json` also selects its
+ kinds by color, and its last rule holds for every object but its figure, the
+ ground included. `dataset.d90796e8.json` compares colors to find the cells that
+ react with each other, and a cell of any other color stays, so none of its
+-objects is unknown. None of these seven datasets has a use case, which a dataset
+-gets only at the user's request. The rules of every other puzzle dataset compare
+-no object's color with a training color, and of those only
+-`dataset.27a28665.json` has a use case.
++objects is unknown. `dataset.77fdfe62.json` selects its kinds by color too, and
++an object that has neither the color of its picture nor that of its lines is a
++corner cell, so there none is unknown either. None of these eight datasets has a
++use case, which a dataset gets only at the user's request. The rules of every
++other puzzle dataset compare no object's color with a training color, and of
++those only `dataset.27a28665.json` has a use case.
+ `document()` includes a puzzle's own dataset in that puzzle's
+ runs, so a run of a puzzle that has a dataset receives its expected test
+ output in the few-shot context. That is intended: the datasets are being
+@@ -720,7 +722,7 @@ hold a single item, as the `joints` of the first piece of every chain in
+ `dataset.234bbc79.json`, or none, as the `holes` of the wall in
+ `dataset.f2829549.json`.
+ 
+-This paragraph holds for thirty-five of the 102 datasets; the next ones describe
++This paragraph holds for thirty-five of the 103 datasets; the next ones describe
+ `dataset.27a28665.json`, `dataset.746b3537.json`, `dataset.b1948b0a.json`,
+ `dataset.4c4377d9.json`, `dataset.49d1d64f.json`, `dataset.d511f180.json`,
+ `dataset.88a62173.json`, `dataset.9dfd6313.json`, `dataset.a79310a0.json`,
+@@ -742,8 +744,9 @@ This paragraph holds for thirty-five of the 102 datasets; the next ones describe
+ `dataset.b8cdaf2b.json`, `dataset.05269061.json`, `dataset.ff28f65a.json`,
+ `dataset.496994bd.json`, `dataset.bbc9ae5d.json`, `dataset.7447852a.json`,
+ `dataset.760b3cac.json`, `dataset.29c11459.json`, `dataset.db3e9e38.json`,
+-`dataset.995c5fa3.json`, `dataset.cf98881b.json`, `dataset.3ac3eb23.json` and
+-`dataset.c59eb873.json`, whose rules select the kind.
++`dataset.995c5fa3.json`, `dataset.cf98881b.json`, `dataset.3ac3eb23.json`,
++`dataset.c59eb873.json` and `dataset.77fdfe62.json`, whose rules select the
++kind.
+ Every class takes `kind: str = 'default'` first. The constructor starts with
+ `this.kind is kind`, then assigns `x`, `y`, `width`, `height`, `orientation`,
+ `volume` and any descriptive properties in parameter order. The default names
+@@ -1660,11 +1663,22 @@ is a single point as well.
+ `dataset.46442a0e.json`, word for word. Its outputs enlarge the input grid from
+ its top-left corner, and that needs no more than an object that ends on its
+ canvas. As for `dataset.67e8384a.json`, a rule that asked for a picture that
+-fills its grid would leave the solver's synthesized copies undrawn. No other
+-dataset selects its kinds by rule.
++fills its grid would leave the solver's synthesized copies undrawn.
++
++`dataset.77fdfe62.json` selects its three kinds by color. Each of its inputs
++shows a picture in a frame of lines, and one cell in each corner of the grid:
++
++```nuc
++$Object.kind is l3397 if $Object.color@first is 8 else l4830 if $Object.color@first is 1 else l7544
++```
++
++`l3397`, the region that is repainted, is the picture, `l4830`, a new code, the
++frame, two rows and two columns that cross, and `l7544`, a single point, a
++corner cell of any other color. The color is read with `@first` because the
++transformation changes it. No other dataset selects its kinds by rule.
  
  A dataset has a validation rule only when its transformation depends on an
- assumption that a correctly measured object can still break. Twelve of the
--34 datasets have one. It opens their `declarations` as a class-level `if`
-+35 datasets have one. It opens their `declarations` as a class-level `if`
- without a kind guard and throws when an input object breaks the assumption.
- For example, a block must reach the edge that its mirror image lies against:
+-assumption that a correctly measured object can still break. Fifty of the 102
++assumption that a correctly measured object can still break. Fifty of the 103
+ datasets have one; `dataset.a87f7484.json` alone has two. Such a rule opens
+ their `declarations` as a class-level `if` without a kind guard and throws when
+ an input object breaks the assumption; only in `dataset.746b3537.json`,
+@@ -1742,7 +1756,7 @@ pattern leaves empty, and `dataset.ea786f4a.json` a single one, for the only
+ cell of its box that a plate leaves empty. The solver measures `volume` from the
+ object's cells but cannot measure these lists.
  
-@@ -668,7 +668,7 @@ third is a descriptive list that a rule reads: `dataset.25d8a9c8.json`,
- The solver measures `volume` from the object's cells but cannot measure these
- lists.
- 
--The other twenty-two datasets, the four genesis datasets among them, have no
-+The other twenty-three datasets, the four genesis datasets among them, have no
+-The other fifty-two datasets, the four genesis datasets among them, have no
++The other fifty-three datasets, the four genesis datasets among them, have no
  validation rule, because a check there would state no such assumption. At the
  user's request, a dataset never gets a rule merely to have one. A check that
  could never fail is left out: the solver measures `x`, `y`, `width`, `height`
-@@ -2568,6 +2568,81 @@ colors keep their places on the canvas in every pair, so `corner_colors`, not
- `orientation`, records them. The test pair follows the training pairs at the
- same level and is annotated by the same rules.
- 
-+`dataset.aedd82e4.json` annotates the four exact original training pairs from
-+`data\training\aedd82e4.json`, in order, followed by its test pair, in the
-+single canonical `dataset\dataset.aedd82e4.json`, sixteen figure instances in
-+total (2, 3, 3, and 3 per training pair and 5 in the test pair). Every input
-+and output retains its original canvas, colors, positions, and zero cells: 3 by
-+3, 4 by 4, 5 by 4, and 3 by 3 in the training pairs and 5 by 4 in the test
-+pair, rows by columns. Each input shows a few color-2 figures on a background
-+of zero cells, and its output leaves the whole scene in place and recolors only
-+the lone cells: every figure of a single cell turns color 1, 6 of the 11
-+training figures, while every larger figure keeps color 2. Each object is one
-+whole figure, the unit seen first, whose cells touch through edges, listed in
-+reading order of each figure's first cell: a 2 by 2 block and a point in the
-+first training pair; a T of four cells and two points in the second; a C of
-+five cells, a point, and a row of three cells in the third; and a corner of
-+three cells and two points in the fourth. Cells that touch only at a corner
-+belong to separate figures, which the first and fourth training pairs settle:
-+each of their points touches another figure at a corner, so joining cells
-+across corners would make either input one figure of five cells, with no point
-+left to turn. The single cell decides, not the rank by size: the row of three
-+in the third training pair is smaller than the C, yet it keeps its color. The
-+training pairs alone also fit turning the smallest figures of each pair,
-+because every training input holds a point, and turning every figure of fewer
-+than three cells, because no training figure has two; the rule names the point,
-+the only sort of figure that changes in any training pair, a choice fixed from
-+the training pairs before the test pair was read. The class takes the optional
-+`kind` first, then the standard entries `x`, `y`, `width`, `height`,
-+`orientation`, and `volume`, then `color` as its only descriptive scalar, as in
-+`dataset.9565186b.json`, with no cell list, output color, or canvas size.
-+`width` and `height` are the column and row counts of the figure's bounding
-+box, from 1 and 1 for a point to 3 and 2 for the T and 2 and 3 for the C, and
-+`volume` is its number of cells, 1 to 5. Kinds identify the geometry, and here
-+they carry the one distinction that the transformation makes: a figure of one
-+cell takes `kind=l7544`, a single point, as in `dataset.0ca9ddb6.json`,
-+`dataset.a85d4709.json`, `dataset.a9f96cdd.json`, `dataset.d037b0a7.json`, and
-+`dataset.curve.json`, and a figure of two or more cells takes `kind=l9100`, a
-+single shape, as in `dataset.28bf18c6.json` and `dataset.9565186b.json`,
-+whatever its outline, because every larger figure stays as it is. Every
-+implementation passes its figure's kind first, as in
-+`kind=l7544, x=0, y=2, width=1, height=1, orientation=0, volume=1, color=2` for
-+the first training pair's point, so no instance takes the default. One
-+conditional class-level rule, `if $Object.kind is l7544:` with the body
-+`$Object.color is 1`, states the whole transformation: every point is color 1.
-+Its condition uses the comparison `is` of [NUC 86](../docs/nuc-0086.md) and
-+reads the live kind, which never changes, because no rule assigns `kind`. It
-+needs no test of `volume`, which would only restate the kind, and no `else`,
-+which would only restate the color that the larger figures already have, and it
-+reads no color, so the rule rewrites `color` without an `@first` anchor. Each
-+point chang
+@@ -1756,7 +1770,7 @@ for an object of another kind, which otherwise keeps its input state or, as
+ transforms each object on its own needs no relation bet
 ```
 
-**File**: `arc/arc.config.json` (modified, +1/-1)
+**File**: `arc/agentic/arc.config.json` (modified, +1/-1)
 ```diff
-@@ -1,3 +1,3 @@
+@@ -1,5 +1,5 @@
  {
--  "puzzle_id": "9af7a82c"
-+  "puzzle_id": "aedd82e4"
- }
+-  "puzzle_id": "c59eb873",
++  "puzzle_id": "77fdfe62",
+   "paths": {
+     "puzzles": "../data/training",
+     "datasets": "../dataset",
 ```
 
-**File**: `arc/dataset/dataset.aedd82e4.json` (added, +383/-0)
+**File**: `arc/dataset/dataset.77fdfe62.json` (added, +619/-0)
 ```diff
-@@ -0,0 +1,383 @@
+@@ -0,0 +1,619 @@
 +{
-+  "class_declaration": "class Object(kind: str = 'default', x: int, y: int, width: int, height: int, orientation: int, volume: int, color: int):\n    this.kind is kind\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.color is color",
++  "class_declaration": "class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int, color: int):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.color is color",
 +  "declarations": [
-+    "if $Object.kind is l7544:\n    $Object.color is 1"
++    "$Object.kind is l3397 if $Object.color@first is 8 else l4830 if $Object.color@first is 1 else l7544",
++    "if $Object.kind is l7544 and $Object.volume@first is not 1:\n    throw 'Corner {{$Object.id}} must be a single cell'",
++    "if $Object.kind is l3397:\n    $Object.color is Object.filter(corner => corner.kind is l7544).sortBy(corner => corner.y * canvas_width + corner.x).map(corner => corner.color).chunk(2)\n    $Object.middle is [canvas_width / 2 - 2, canvas_height / 2 - 2]\n    $Object.x is $Object.x@first - 2\n    $Object.y is $Object.y@first - 2\nelse:\n    $Object.volume is 0"
 +  ],
-+  "output_canvas": "EXACT",
++  "output_canvas": "FIT",
 +  "dataset": [
 +    {
 +      "input_matrix": [
-+        [0, 2, 2],
-+        [0, 2, 2],
-+        [2, 0, 0]
++        [2, 1, 0, 0, 0, 0, 1, 3],
++        [1, 1, 1, 1, 1, 1, 1, 1],
++        [0, 1, 0, 8, 0, 0, 1, 0],
++        [0, 1, 8, 8, 0, 8, 1, 0],
++        [0, 1, 0, 0, 8, 0, 1, 0],
++        [0, 1, 8, 0, 8, 8, 1, 0],
++        [1, 1, 1, 1, 1, 1, 1, 1],
++        [4, 1, 0, 0, 0, 0, 1, 6]
 +      ],
 +      "output_matrix": [
-+        [0, 2, 2],
-+        [0, 2, 2],
-+        [1, 0, 0]
++        [0, 2, 0, 0],
++        [2, 2, 0, 3],
++        [0, 0, 6, 0],
++        [4, 0, 6, 6]
 +      ],
 +      "instances": [
 +        {
-+          "instance_name": "o01bbd82a457c",
++          "instance_name": "ofce0f5b60862",
 +          "input_instance_matrix": [
-+            [0, 2, 2],
-+            [0, 2, 2],
-+            [0, 0, 0]
++            [2, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0]
 +          ],
 +          "output_instance_matrix": [
-+            [0, 2, 2],
-+            [0, 2, 2],
-+            [0, 0, 0]
++            [0, 0, 0, 0],
++            [0, 0, 0, 0],
++            [0, 0, 0, 0],
++            [0, 0, 0, 0]
 +          ],
-+          "implementation": "o01bbd82a457c is Object(kind=l9100, x=1, y=0, width=2, height=2, orientation=0, volume=4, color=2)",
-+          "input_value": {"color":2,"height":2,"id":"o01bbd82a457c","kind":"l9100","orientation":0,"volume":4,"width":2,"x":1,"y":0},
-+          "output_value": {"color":2,"height":2,"id":"o01bbd82a457c","kind":"l9100","orientation":0,"volume":4,"width":2,"x":1,"y":0}
++          "implementation": "ofce0f5b60862 is Object(x=0, y=0, width=1, height=1, orientation=0, volume=1, color=2)",
++          "input_value": {"color":2,"height":1,"id":"ofce0f5b60862","orientation":0,"volume":1,"width":1,"x":0,"y":0},
++          "output_value": {"color":2,"height":1,"id":"ofce0f5b60862","kind":"l7544","orientation":0,"volume":0,"width":1,"x":0,"y":0}
 +        },
 +        {
-+          "instance_name": "o1e6daad96638",
++          "instance_name": "oe83aa1641aa9",
 +          "input_instance_matrix": [
-+            [0, 0, 0],
-+            [0, 0, 0],
-+            [2, 0, 0]
++            [0, 1, 0, 0, 0, 0, 1, 0],
++            [1, 1, 1, 1, 1, 1, 1, 1],
++            [0, 1, 0, 0, 0, 0, 1, 0],
++            [0, 1, 0, 0, 0, 0, 1, 0],
++            [0, 1, 0, 0, 0, 0, 1, 0],
++            [0, 1, 0, 0, 0, 0, 1, 0],
++            [1, 1, 1, 1, 1, 1, 1, 1],
++            [0, 1, 0, 0, 0, 0, 1, 0]
 +          ],
 +          "output_instance_matrix": [
-+            [0, 0, 0],
-+            [0, 0, 0],
-+            [1, 0, 0]
++            [0, 0, 0, 0],
++            [0, 0, 0, 0],
++            [0, 0, 0, 0],
++            [0, 0, 0, 0]
 +          ],
-+          "implementation": "o1e6daad96638 is Object(kind=l7544, x=0, y=2, width=1, height=1, orientation=0, volume=1, color=2)",
-+          "input_value": {"color":2,"height":1,"id":"o1e6daad96638","kind":"l7544","orientation":0,"volume":1,"width":1,"x":0,"y":2},
-+          "output_value": {"color":1,"height":1,"id":"o1e6daad96638","kind":"l7544","orientation":0,"volume":1,"width":1,"x":0,"y":2}
-+        }
-+      ]
-+    },
-+    {
-+      "input_matrix": [
-+        [2, 2, 2, 0],
-+        [0, 2, 0, 0],
-+        [0, 0, 0, 2],
-+        [0, 2, 0, 0]
-+      ],
-+      "output_matrix": [
-+        [2, 2, 2, 0],
-+        [0, 2, 0, 0],
-+        [0, 0, 0, 1],
-+        [0, 1, 0, 0]
-+      ],
-+      "instances": [
++          "implementation": "oe83aa1641aa9 is Object(x=0, y=0, width=8, height=8, orientation=0, volume=28, color=1)",
++          "input_value": {"color":1,"height":8,"id":"oe83aa1641aa9","orientation":0,"volume":28,"width":8,"x":0,"y":0},
++          "output_value": {"color":1,"height":8,"id":"oe83aa1641aa9","kind":"l4830","orientation":0,"volume":0,"width":8,"x":0,"y":0}
++        },
 +        {
-+          "instance_name": "oc6ed74e5dc57",
++          "instance_name": "oe97bf9e4121d",
 +          "input_instance_matrix": [
-+            [2, 2, 2, 0],
++            [0, 0, 0, 0, 0, 0, 0, 3],
++            [0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0]
++          ],
++          "output_instance_matrix": [
++            [0, 0, 0, 0],
++            [0, 0, 0, 0],
++            [0, 0, 0, 0],
++            [0, 0, 0, 0]
++          ],
++          "implementation": "oe97bf9e4121d is Object(x=7, y=0, width=1, height=1, orientation=0, volume=1, color=3)",
++          "input_value": {"color":3,"height":1,"id":"oe97bf9e4121d","orientation":0,"volume":1,"width":1,"x":7,"y":0},
++          "output_value": {"color":3,"height":1,"id":"oe97bf9e4121d","kind":"l7544","orientation":0,"volume":0,"width":1,"x":7,"y":0}
++        },
++        {
++          "instance_name": "o299eac2d9cf4",
++          "input_instance_matrix": [
++            [0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 8, 0, 0, 0, 0],
++            [0, 0, 8, 8, 0, 8, 0, 0],
++            [0, 0, 0, 0, 8, 0, 0, 0],
++            [0, 0, 8, 0, 8, 8, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0]
++          ],
++          "output_instance_matrix": [
 +            [0, 2, 0, 0],
-+            [0, 0, 0, 0],
-+            [0, 0, 0, 0]
++            [2, 2, 0, 3],
++            [0, 0, 6, 0],
++            [4, 0, 6, 6]
 +          ],
-+          "output_instance_matrix": [
-+            [2, 2, 2, 0],
-+            [0, 2, 0, 0],
-+            [0, 0, 0, 0],
-+            [0, 0, 0, 0]
-+          ],
-+          "implementation": "oc6ed74e5dc57 is Object(kind=l9100, x=0, y=0, width=3, height=2, orientation=0, volume=4, color=2)",
-+          "input_value": {"color":2,"height":2,"id":"oc6ed74e5dc57","kind":"l9100","orientation":0,"volume":4,"width":3,"x":0,"y":0},
-+          "output_value": {"color":2,"height":2,"id":"oc6ed74e5dc57","kind":"l9100","orientation":0,"volume":4,"width":3,"x":0,"y":0}
-+        },
-+        {
-+          "instance_name": "o25501b8d9ec6",
-+          "input_instance_matrix": [
-+            [0, 0, 0, 0],
-+            [0, 0, 0, 0],
-+            [0, 0, 0, 2],
-+            [0, 0, 0, 0]
-+          ],
-+          "output_instance_matrix": [
-+            [0, 0, 0, 0],
-+            [0, 0, 0, 0],
-+            [0, 0, 0, 1],
-+            [0, 0, 0, 0]
-+          ],
-+          "implementation": "o25501b8d9ec6 is Object(kind=l7544, x=3, y=2, width=1, height=1, orientation=0, volume=1, color=2)",
-+          "input_value": {"color":2,"height":1,"id":"o25501b8d9ec6","kind":"l7544","orientation":0,"volume":1,"width":1,"x":3,"y":2},
-+          "output_value": {"color":1,"height":1,"id":"o25501b8d9ec6","kind":"l7544","orientation":0,"volume":1,"width":1,"x":3,"y":2}
-+        },
-+        {
-+          "instance_name": "o1f38b55f168b",
-+          "input_instance_matrix": [
-+            [0, 0, 0, 0],
-+            [0, 0, 0, 0],
-+            [0, 0, 0, 0],
-+            [0, 2, 0, 0]
-+          ],
-+          "output_instance_matrix": [
-+            [0, 0, 0, 0],
-+            [0, 0, 0, 0],
-+            [0, 0, 0, 0],
-+            [0, 1, 0, 0]
-+          ],
-+          "implementation": "o1f38b55f168b is Object(kind=l7544, x=1, y=3, width=1, height=1, orientation=0, volume=1, color=2)",
-+          "input_value": {"color":2,"height":1,"id":"o1f38b55f168b","kind":"l7544","orientation":0,"volume":1,"width":1,"x":1,"y":3},
-+          "output_value": {"color":1,"height":1,"id":"o1f38b55f168b","kind":"l7544","orientation":0,"volume":1,"width":1,"x":1,"y":3}
-+        }
-+      ]
-+    },
-+    {
-+      "input_matrix": [
-+        [2, 2, 0, 0],
-+        [0, 2, 0, 0],
-+        [2, 2, 0, 2],
-+        [0, 0, 0, 0],
-+        [0, 2, 2, 2]
-+      ],
-+      "output_matri
++          "implementation": "o299eac2d9cf4 is Object(x=2, y=2
 ```
 
-**File**: `arc/docs/ARC-NUC-aedd82e4.md` (added, +157/-0)
+**File**: `arc/docs/ARC-NUC-77fdfe62.md` (added, +211/-0)
 ```diff
-@@ -0,0 +1,157 @@
-+# ARC-NUC-aedd82e4 -- Lone Cell Recoloring
+@@ -0,0 +1,211 @@
++# ARC-NUC-77fdfe62 -- Framed Picture in Its Corner Colors
 +
-+Progress record for ARC training puzzle `aedd82e4`: its instruction dataset,
-+the solver and Nucleoid changes it needed, its runs, and what is still open.
++Progress record for ARC training puzzle `77fdfe62`: its instruction dataset, the
++solver and Nucleoid changes it needed, its runs, and what is still open.
 +
 +| Item | Status |
 +| --- | --- |
-+| Puzzle | [`data/training/aedd82e4.json`](../data/training/aedd82e4.json) |
-+| Instruction dataset | [`dataset.aedd82e4.json`](../dataset/dataset.aedd82e4.json): the puzzle's 4 original training pairs and its test pair, 16 figure instances; committed with this record |
-+| Output canvas | `EXACT` |
-+| Nucleoid enhancements | None requested, so no proposal strategy was selected and strategy learning did not apply; the rule uses the `is` assignments of [NUC 93](../../docs/nuc-0093.md) and the `is` comparison of [NUC 86](../../docs/nuc-0086.md); the quote-free NUC that the datasets' quotes call for was not started, because the invocation had no strategy policy (`strategy_policy_required`) |
-+| Solver changes | None applied; two checks on the training objects of the `static` solver are suggested, not applied |
-+| Solver runs | 1 local run of `static` on 24-Dec-2026: exit 7, difference 7, not an exact match |
-+| Updated | 24-Dec-2026 |
++| Puzzle | [`data/training/77fdfe62.json`](../data/training/77fdfe62.json) |
++| Instruction dataset | [`dataset.77fdfe62.json`](../dataset/dataset.77fdfe62.json): the puzzle's 3 original training pairs and its test pair, 24 instances, six per pair: a picture, the lines that frame it, and four corner cells, whose colors the picture takes by quarters; committed with this record |
++| Output canvas | `FIT` |
++| Nucleoid enhancements | None requested, so no proposal strategy was selected and strategy learning did not apply; the rules use `sortBy` of [NUC 105](../../docs/nuc-0105.md), `chunk` of [NUC 184](../../docs/nuc-0184.md), the `is` assignments of [NUC 93](../../docs/nuc-0093.md), the conditional words of [NUC 94](../../docs/nuc-0094.md), the `is` and `is not` comparisons of [NUC 86](../../docs/nuc-0086.md), the `@first` anchors of [NUC 53](../../docs/nuc-0053.md) and [NUC 55](../../docs/nuc-0055.md), and the interpolated message of [NUC 187](../../docs/nuc-0187.md); no quote-free NUC was started, because the Rejected [NUC 279](../../docs/nuc-0279.md) already proposes the bare spellings of the datasets' quotes |
++| Solver changes | None applied; one suggested, that a practice pair counts only when something was drawn right in it |
++| Solver runs | 11 local runs of `agentic` on 30-Dec-2026 (UTC), the scored run and ten further runs, all exact matches |
++| Updated | 31-Dec-2026 |
 +
 +## Puzzle
 +
-+Each training input shows two or three color-2 figures on a background of 0.
-+The canvases are 3 by 3, 4 by 4, 5 by 4, and 3 by 3, rows by columns. Cells
-+that touch through an edge belong to one figure. The output keeps the canvas
-+and every figure's place, and recolors only the figures that are a single
-+cell, from 2 to 1. Every larger figure, of three to five cells in training,
-+keeps color 2. Six of the eleven training figures are single cells.
++Each training input is a square grid of 8, 6, and 8 rows. Two rows and two
++columns of color 1, each one cell in from an edge, frame a picture in color 8.
++Each corner cell of the grid has a color of its own. The output is the picture
++alone. Each quarter of it has the color of the corner cell on its side.
 +
-+Cells that touch only at a corner belong to separate figures, which the first
-+and fourth training pairs settle. Joining cells across corners would turn
-+either input into one figure of five cells, with no lone cell left to recolor.
-+The second and third pairs have no contact at a corner alone.
-+
-+The training pairs also fit two other readings: that the smallest figures of
-+each grid change, because every training input holds a lone cell, and that
-+every figure of fewer than three cells changes, because no training figure has
-+two. The dataset names the lone cell, the only sort of figure that changes in
-+any pair. The arc-dataset worker fixed that choice from the training pairs
-+before it read the test pair, and it reported that the same rule reproduces
-+that pair.
-+
-+`/arc-purposal` chose this puzzle by default: among the 370 training puzzles
-+other than the genesis puzzle `3aa6fb7a` and those with a dataset, its largest
-+training matrix has the fewest cells, 20, with 108 cells in all its training
-+matrices. No other puzzle ties with it on the first measure.
++`/arc-dataset` chose this puzzle by default, among the 302 training puzzles
++other than the genesis puzzle `3aa6fb7a` and those with a dataset. Several of
++them share the smallest largest training matrix, 64 cells. Of these, this puzzle
++has the fewest training cells in all, 200.
 +
 +## Gestalt overview
 +
-+- **Whole grid.** A small empty ground with two or three color-2 figures,
-+  which together reach all four edges of the canvas.
-+- **Figures.** Each figure reads as one whole: a square block, a T, a C, a
-+  corner, a row of three cells, or a lone cell.
-+- **Relations.** The figures stand apart. No two share an edge, though some
-+  touch at a corner. Being a lone cell or not is what sets them apart, and no
-+  figure's change depends on another figure.
-+- **Change.** The scene stays in place. Every lone cell turns from color 2 to
-+  color 1, and nothing else changes.
-+- **World model.** One object per whole figure, the level seen first, so no
-+  finer model was needed. A lone cell is an object because it is a whole
-+  figure, not because the model goes down to cells.
++- **Whole grid.** An input is a small picture in a frame of lines, with one
++  colored cell in each corner of the grid. The output is only the picture, in up
++  to four colors.
++- **Figures.** The picture, the lines, and four single corner cells.
++- **Relations.** The lines enclose the picture. Each corner cell stands on the
++  side of one quarter of it.
++- **Change.** Lines and corner cells leave. The picture keeps its shape and
++  takes the four corner colors, quarter by quarter.
++- **World model.** One object for each figure seen first: the picture, the
++  lines as a whole, and each corner cell. Nothing finer was needed.
 +
 +## Dataset
 +
-+The dataset holds the four original training pairs in source order, followed
-+at the same level by the puzzle's test pair, which the same rule annotates.
-+Every figure is one instance of `Object`, with the standard entries and `color`
-+as its only descriptive property. One conditional class-level rule states the
-+whole transformation:
++The dataset holds the three original training pairs in source order, followed at
++the same level by the puzzle's test pair, which the same rules annotate. The
++class takes the six standard entries and the object's `color`:
 +
 +```nuc
-+class Object(kind: str = 'default', x: int, y: int, width: int, height: int, orientation: int, volume: int, color: int):
++class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int, color: int):
 +
-+if $Object.kind is l7544:
-+    $Object.color is 1
++$Object.kind is l3397 if $Object.color@first is 8 else l4830 if $Object.color@first is 1 else l7544
++
++if $Object.kind is l7544 and $Object.volume@first is not 1:
++    throw 'Corner {{$Object.id}} must be a single cell'
++
++if $Object.kind is l3397:
++    $Object.color is Object.filter(corner => corner.kind is l7544).sortBy(corner => corner.y * canvas_width + corner.x).map(corner => corner.color).chunk(2)
++    $Object.middle is [canvas_width / 2 - 2, canvas_height / 2 - 2]
++    $Object.x is $Object.x@first - 2
++    $Object.y is $Object.y@first - 2
++else:
++    $Object.volume is 0
 +```
 +
-+The kinds carry the one distinction that the puzzle makes, and both are
-+reused. `l7544` is a single point, as in `dataset.0ca9ddb6.json`, and takes
-+every lone cell. `l9100` is a single shape, as in `dataset.28bf18c6.json`, and
-+takes every figure of two or more cells, whatever its outline, because all of
-+them stay as they are. The rule tests no `volume`, which would only restate
-+the kind, and has no `else`, which would only restate the color that larger
-+figures already have.
++The rules follow the user's order for a world model: the model states only an
++object's properties, the rules decide its kind from them, and only then does the
++kind transform the object.
 +
-+Each lone cell changes on its own, so the rule needs no population operation
-+such as `filter` or `some`. The dataset has no validation rule: no relation
-+between figures enters the rule, and a check that a point has one cell would
-+only restate its kind. The outputs keep the input's canvas, so the dataset is
-+`EXACT`. The class default `'default'` is its only quote. The
-+[README](../README.md#instruction-data
++- **Kinds.** The color decides: `l3397` is the picture, `l4830` the lines, a new
++  code, and `l7544` a single corner cell of any other color.
++- **Colors.** One statement collects the corner cells in reading order and
++  arranges their colors as two rows of two, such as `[[2, 3], [4, 6]]`. The
++  picture's `color` becomes this table.
++- **Middle.** The column and the row of the output where the right and the lower
++  quarters begin. With it the state settles the color of every cell.
++- **Place.** The picture moves two cells left and up, since the frame leaves.
++- **Validation.** A corner cell must be a single cell. The check refuses an
++  object described with several colors, and two corner cells described as one.
++- **Quotes.** One, the message of that check. Its bare spelling raises
++  `ReferenceError`.
++
++The [README](../README.md#instruction-datasets) describes the dataset in full.
++
++### What the training p
 ```
 
 #### Recent Merged Pull Requests:
@@ -990,13 +1302,13 @@ Claude-Session: https://claude.ai/code/session_01AJtz8eAoo2bFN1uDqRkTTG
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add ARC dataset for puzzle aedd82e4
+## X. Add ARC dataset for puzzle 77fdfe62
 
 **RULE**:
 When implementing operations in `.github/workflows/arc.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `963f2313`: Add ARC dataset for puzzle aedd82e4. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1b431490`: Add ARC dataset for puzzle 77fdfe62. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/arc.yml`.
@@ -1004,7 +1316,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    aedd82e4
+    77fdfe62
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1014,7 +1326,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `963f2313` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1b431490` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
