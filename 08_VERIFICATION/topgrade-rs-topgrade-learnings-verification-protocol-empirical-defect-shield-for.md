@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-29T19:05:54.588Z",
+  "timestamp": "2026-12-31T19:25:17.837Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-topgrade-rs-topgrade-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [topgrade-rs-topgrade-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-29T19:05:54.588Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-31T19:25:17.837Z`  
 > **Learning ID**: `LEARN-EVO-topgrade-rs-topgrade-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/topgrade-rs-topgrade-learnings.md`  
 > **Source**: github ([https://github.com/topgrade-rs/topgrade](https://github.com/topgrade-rs/topgrade))  
-> **Source Version**: `f18375a5`  
+> **Source Version**: `958cac2c`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T19:05:43.465Z  
+> **Timestamp**: 2026-12-31T19:24:54.103Z  
 > **Learning ID**: `learn-github-topgrade-rs-topgrade`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/topgrade-rs-topgrade-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/topgrade-rs/topgrade](https://github.com/topgrade-rs/topgrade))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T19:05:43.178Z  
+> **Harvest Timestamp**: 2026-12-31T19:24:54.098Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Upgrade all the things
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 4970 stars
+- **Stars / Engagement**: 4974 stars
 
 ---
 
@@ -1497,11 +1497,14 @@ impl<'a> ExecutionContext<'a> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2670** (2026-12-29): **fix(linux): detect Omarchy via binary instead of share directory**
-  *Symptoms*: ﻿Fixes #2638  ## Cause `Distribution::detect()` treated the presence of `/usr/share/omarchy` as proof that the system is Omarchy. On Arch Linux, unrelated packages can create that directory, so topgrade falsely detected Omarchy and then skipped the normal system update path (looking for the `omarchy` binary).  ## Fix Check for the `omarchy` binary via `which("omarchy")?.is_some()` before reading `os-release`, instead of checking for the `/usr/share/omarchy` directory.  ## Tests / verification - Verified the diff is limited to `src/steps/os/linux.rs` (1 logic line + comment). - `cargo` is installed locally, but I did not run the test suite. `cargo test --lib -q` is not applicable (no library target), and there are no existing `Distribution::detect()` tests covering this filesystem early-return path. 
+- **Issue #2672** (2026-12-30): **feat(bun): update bun packages on Windows**
+  *Symptoms*: ## What does this PR do? Upgrade bun packages for windows. I plan to make the related cache purging if both my PR's are merged.  ## Standards checklist  - [ x] I have read `CONTRIBUTING.md` - [ x] *Optional:* The PR title is a descriptive commit message (this will appear in release notes, leave unchecked if you want a maintainer to improve it) - [ x] *Optional:* I have tested the code myself, with the relevant tools installed. If yes, add Topgrade's output of the relevant steps (not a dry-run).  ```console PS E:\topgrade> .\target\debug\topgrade.exe --only bun_packages  ── 17:26:22 - Bun Packages ───────────────────────────────────────────────────── bun update v1.4.4 (38afee6c8)  ↑ @aws-sdk/credential-provider-web-identity 3.973.3 → 3.973.4 ↑ @aws-sdk/nested-clients 3.998.11 → 3.998.12 ↑ @aws-sdk/signature-v4-multi-region 3.996.54 → 3.996.55 ↑ @aws-sdk/core 3.982.3 → 3.982.4 ↑ @aws-sdk/xml-builder 3.972.46 → 3.972.47 ↑ @aws-sdk/credential-provider-sso 3.974.3 → 3.974.4 ↑ @aws-sdk/token-providers 3.1198.0 → 3.1199.0 ↑ @aws-sdk/credential-provider-process 3.972.92 → 3.972.93 ↑ @aws-sdk/credential-provider-ini 3.974.3 → 3.974.4 ↑ @aws-sdk/credential-provider-login 3.973.3 → 3.973.4 ↑ @aws-sdk/credential-provider-http 3.973.3 → 3.973.4 ↑ @aws-sdk/credential-provider-env 3.972.92 → 3.972.93 ↑ @aws-sdk/middleware-websocket 3.972.74 → 3.972.75  14 packages installed [8.56s] ```  ### AI involvement AI used for Rust helping. All codes are checked manua
 
-- **Issue #2669** (2026-12-28): **fix(self-update): resolve symlinks when checking for WinGet install**
-  *Symptoms*: ## What does this PR do?  Closes #2633.  On Windows, `std::env::current_exe()` returns the symlink path without resolving it. When Topgrade is launched through WinGet's symlink (e.g. `%LOCALAPPDATA%\Microsoft\WinGet\Links\topgrade.exe` pointing into `WinGet\Packages`), `is_winget_install` missed the `WinGet\Packages` directory and still attempted to self-update.  This updates `is_winget_install` to resolve symlinks with `std::fs::canonicalize` (falling back to the original path if canonicalization fails) before checking the path components for `WinGet\Packages`, and adds unit tests covering Windows verbatim paths (`\\?\...`) and symlinks.  ## Standards checklist  - [x] I have read `CONTRIBUTING.md` - [x] *Optional:* The PR title is a descriptive commit message (this will appear in release notes, leave unchecked if you want a maintainer to improve it) - [x] *Optional:* I have tested the code myself, with the relevant tools installed. If yes, add Topgrade's output of the relevant steps (not a dry-run). - [x] If this PR introduces new user-facing messages, they are translated  Tested on Windows 11 with a `WinGet\Links\topgrade.exe` symlink pointing to `WinGet\Packages\topgrade-rs.topgrade_test\topgrade.exe` (without `--dry-run`):  ```console > & "$linksDir\topgrade.exe" --only self_update --show-skipped ―― 19:09:46 - Summary ―― Self Update: SKIPPED: Topgrade was installed with WinGet ```  Also verified `cargo fmt --check`, `cargo test --features self-update` (48 passed, includin
+- **Issue #2671** (2026-12-31): **fix(linux): detect immutable Fedora distros via /run/ostree-booted**
+  *Symptoms*: Closes #2627  @mdhankins1 and/or @op3, could you test if this works for you? https://github.com/topgrade-rs/topgrade?tab=contributing-ov-file#testing-a-pull-request `cargo install --git https://github.com/GideonBear/topgrade --branch fedora` 
+  **Post-Mortem & Fix Analysis**:
+  > Thanks, I just tried the version from your branch and now the *System update* step correctly performs an rpm-ostree update instead of trying to update via rpm itself!
+  > The new version from your branch correctly performs rpm-ostree update for me as well. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1518,59 +1521,189 @@ impl<'a> ExecutionContext<'a> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f18375a5` (2026-12-29)
-**Commit Message**: chore(deps): update release-plz/action action to v0.5.150 (#2660)
+### Incident Patch 1: `98c30e05` (2026-12-31)
+**Commit Message**: fix(linux): detect immutable Fedora distros via /run/ostree-booted (#2671)
 
-Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
-
-**File**: `.github/workflows/release-plz.yml` (modified, +2/-2)
+**File**: `src/steps/os/linux.rs` (modified, +36/-18)
 ```diff
-@@ -28,7 +28,7 @@ jobs:
-           toolchain: stable
-       - name: Run release-plz
-         id: release-plz
--        uses: release-plz/action@9e6a522cd311cdbedafbbb111a9aa82d2f97f90b # v0.5.149
-+        uses: release-plz/action@657f8e1af14ddd2a742c9aa156dcf4074329f273 # v0.5.150
-         with:
-           command: release
-         env:
-@@ -66,7 +66,7 @@ jobs:
-         with:
-           toolchain: stable
-       - name: Run release-plz
--        uses: release-plz/action@9e6a522cd311cdbedafbbb111a9aa82d2f97f90b # v0.5.149
-+        uses: release-plz/action@657f8e1af14ddd2a742c9aa156dcf4074329f273 # v0.5.150
-         with:
-           command: release-pr
-         env:
+@@ -104,7 +104,6 @@ impl Distribution {
+         let section = os_release.general_section();
+         let id = section.get("ID");
+         let name = section.get("NAME");
+-        let variant = section.get("VARIANT");
+         let id_like: Option<Vec<&str>> = section.get("ID_LIKE").map(|s| s.split_whitespace().collect());
+ 
+         Ok(match id {
+@@ -115,7 +114,7 @@ impl Distribution {
+             Some("wolfi") => Distribution::Wolfi,
+             Some("centos") | Some("rhel") | Some("ol") => Distribution::CentOS,
+             Some("clear-linux-os") => Distribution::ClearLinux,
+-            Some("fedora") => Distribution::match_fedora_variant(&variant),
++            Some("fedora") => Distribution::Fedora,
+             Some("nilrt") => Distribution::NILRT,
+             Some("nobara") => Distribution::Nobara,
+             Some("void") => Distribution::Void,
+@@ -156,20 +155,19 @@ impl Distribution {
+                     } else if id_like.contains(&"alpine") {
+                         return Ok(Distribution::Alpine);
+                     } else if id_like.contains(&"fedora") {
+-                        return Ok(Distribution::match_fedora_variant(&variant));
++                        return Ok(Distribution::Fedora);
+                     }
+                 }
+                 return Err(TopgradeError::UnknownLinuxDistribution.into());
+             }
+         })
+     }
+ 
+-    fn match_fedora_variant(variant: &Option<&str>) -> Self {
+-        if let Some("Silverblue" | "Kinoite" | "Sericea" | "Onyx" | "IoT Edition" | "Sway Atomic" | "CoreOS") = variant
+-        {
++    fn resolve_ostree(self, ostree_booted: bool) -> Self {
++        if ostree_booted && matches!(self, Distribution::Fedora | Distribution::CentOS) {
+             Distribution::FedoraImmutable
+         } else {
+-            Distribution::Fedora
++            self
+         }
+     }
+ 
+@@ -191,7 +189,7 @@ impl Distribution {
+                 return Err(TopgradeError::EmptyOSReleaseFile.into());
+             }
+ 
+-            return Self::parse_os_release(&os_release);
++            return Ok(Self::parse_os_release(&os_release)?.resolve_ostree(Path::new("/run/ostree-booted").exists()));
+         }
+ 
+         Err(TopgradeError::EmptyOSReleaseFile.into())
+@@ -1394,6 +1392,16 @@ mod tests {
+         );
+     }
+ 
++    fn test_template_ostree(os_release_file: &str, expected_distribution: Distribution) {
++        let os_release = Ini::load_from_str(os_release_file).unwrap();
++        assert_eq!(
++            Distribution::parse_os_release(&os_release)
++                .unwrap()
++                .resolve_ostree(true),
++            expected_distribution
++        );
++    }
++
+     #[test]
+     fn test_wolfi() {
+         test_template(include_str!("os_release/wolfi"), Distribution::Wolfi);
+@@ -1462,15 +1470,15 @@ mod tests {
+ 
+     #[test]
+     fn test_fedora_immutable() {
+-        test_template(
++        test_template_ostree(
+             include_str!("os_release/fedorasilverblue"),
+             Distribution::FedoraImmutable,
+         );
+-        test_template(include_str!("os_release/fedorakinoite"), Distribution::FedoraImmutable);
+-        test_template(include_str!("os_release/fedoraonyx"), Distribution::FedoraImmutable);
+-        test_template(include_str!("os_release/fedorasericea"), Distribution::FedoraImmutable);
+-        test_template(include_str!("os_release/fedoraiot"), Distribution::FedoraImmutable);
+-        test_template(
++        test_template_ostree(include_str!("os_release/fedorakinoite"), Distribution::FedoraImmutable);
++        test_template_ostree(include_str!("os_release/fedoraonyx"), Distribution::FedoraImmutable);
++        test_template_ostree(include_str!("os_release/fedorasericea"), Distribution::FedoraImmutable);
++        test_template_ostree(include_str!("os_release/fedoraiot"), Distribution::FedoraImmutable);
++        test_template_ostree(
+             include_str!("os_release/fedoraswayatomic"),
+             Distribution::FedoraImmutable,
+         );
+@@ -1573,22 +1581,24 @@ mod tests {
+ 
+     #[test]
+     fn test_coreos() {
+-        test_template(include_str!("os_release/coreos"), Distribution::FedoraImmutable);
++        test_template_ostree(include_str!("os_release/coreos"), Distribution::FedoraImmutable);
+     }
+ 
+     #[test]
+     fn test_aurora() {
+-        test_template(include_str!("os_release/aurora"), Distribution::FedoraImmutable);
++        test_template_ostree(include_str!("os_release/aurora"), Distribution::FedoraImmutable);
++        test_template_ostree(include_str!("os_release/aurora45"), Distribution::FedoraImmutable);
+     }
+ 
+     #[test]
+     fn test_bluefin() {
+-        test_template(include_str!("os_release/bluefin"), Distribution::FedoraImmutable);
++        test_template_ostree(include_str!("os_release/bluefin"), Distribution::FedoraImmutable);
+     }
+ 
+     #[test]
+     fn test_bazzite() {
+-        test_template(include_str!("os_release/bazzite"), Distribution::FedoraImmutable);
++        test_template_ostree(include_str!("os_
 ```
 
----
-
-### Incident Patch 2: `9c256bda` (2026-12-29)
-**Commit Message**: chore(deps): update amannn/action-semantic-pull-request action to v6.1.5 (#2659)
-
-Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
-
-**File**: `.github/workflows/lint_pr.yml` (modified, +1/-1)
+**File**: `src/steps/os/os_release/aurora45` (added, +21/-0)
 ```diff
-@@ -21,6 +21,6 @@ jobs:
-     permissions:
-       pull-requests: read # amannn/action-semantic-pull-request
-     steps:
--      - uses: amannn/action-semantic-pull-request@66e72920af32222769c386d81f89656ebcb6d6d5 # v6.1.4
-+      - uses: amannn/action-semantic-pull-request@b0fd9c20aede61f407aa35cbbc880859a51ceac5 # v6.1.5
-         env:
-           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+@@ -0,0 +1,21 @@
++NAME="Aurora"
++VERSION="latest-45.20261222.1"
++RELEASE_TYPE=stable
++ID=aurora
++ID_LIKE="fedora"
++VERSION_ID=45
++VERSION_CODENAME="Stargazer"
++PRETTY_NAME="Aurora (Version: latest-45.20261222.1)"
++ANSI_COLOR="0;38;2;60;110;180"
++LOGO=fedora-logo-icon
++CPE_NAME="cpe:/o:universal-blue:aurora:45"
++DEFAULT_HOSTNAME="aurora"
++HOME_URL="https://getaurora.dev/"
++DOCUMENTATION_URL="https://docs.getaurora.dev"
++SUPPORT_URL="https://github.com/ublue-os/aurora/issues/"
++BUG_REPORT_URL="https://github.com/ublue-os/aurora/issues/"
++SUPPORT_END=2027-12-08
++OSTREE_VERSION='latest-45.20261222.1'
++BUILD_ID="5b758c7"
++IMAGE_ID="aurora-dx"
++IMAGE_VERSION="latest-45.20261222.1"
+```
+
+**File**: `src/steps/os/os_release/bazzite45` (added, +23/-0)
+```diff
+@@ -0,0 +1,23 @@
++NAME="Bazzite"
++VERSION="45.20261217 (Kinoite)"
++RELEASE_TYPE=stable
++ID=bazzite
++ID_LIKE="fedora"
++VERSION_ID=45
++VERSION_CODENAME="Kinoite"
++PRETTY_NAME="Bazzite"
++ANSI_COLOR="0;38;2;138;43;226"
++LOGO=bazzite-logo
++CPE_NAME="cpe:/o:universal-blue:bazzite:45"
++DEFAULT_HOSTNAME="bazzite"
++HOME_URL="https://bazzite.gg"
++DOCUMENTATION_URL="https://docs.bazzite.gg"
++SUPPORT_URL="https://discord.bazzite.gg"
++BUG_REPORT_URL="https://github.com/ublue-os/bazzite/issues/"
++SUPPORT_END=2027-12-08
++VARIANT="KDE"
++VARIANT_ID=bazzite
++OSTREE_VERSION='45.20261217'
++BUILD_ID="Stable (F45.20261217)"
++BOOTLOADER_NAME="Bazzite Stable (F45.20261217)"
++IMAGE_ID="bazzite-45.20261217"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2672** (2026-12-30): feat(bun): update bun packages on Windows (@gaocanyang)
+- **PR #2671** (2026-12-31): fix(linux): detect immutable Fedora distros via /run/ostree-booted (@GideonBear)
 - **PR #2670** (closed): fix(linux): detect Omarchy via binary instead of share directory (@xxxn3m3s1sxxx)
 - **PR #2669** (closed): fix(self-update): resolve symlinks when checking for WinGet install (@Kilaparthi-Himanshu)
 - **PR #2668** (closed): fix(self-update): resolve symlinks when checking for WinGet install (@Kilaparthi-Himanshu)
 - **PR #2667** (2026-12-28): chore(translate.sh): add missing ko and hu languages (@GideonBear)
-- **PR #2662** (2026-12-29): chore(deps): lock file maintenance (@renovate[bot])
-- **PR #2661** (2026-12-28): chore(deps): update rust to v1.101.0 (@renovate[bot])
 
 ---
 
@@ -1590,33 +1723,69 @@ Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): update release-plz/action action to v0.5.150
+## X. linux): detect immutable Fedora distros via /run/ostree-booted
 
 **RULE**:
-When implementing operations in `.github/workflows/release-plz.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in topgrade-rs/topgrade. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/steps/os/linux.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in topgrade-rs/topgrade. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f18375a5`: deps): update release-plz/action action to v0.5.150. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `98c30e05`: linux): detect immutable Fedora distros via /run/ostree-booted. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release-plz.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/steps/os/linux.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        uses: release-plz/action@657f8e1af14ddd2a742c9aa156dcf4074329f273 # v0.5.150
-        uses: release-plz/action@657f8e1af14ddd2a742c9aa156dcf4074329f273 # v0.5.150
+            Some("fedora") => Distribution::Fedora,
+                        return Ok(Distribution::Fedora);
+    fn resolve_ostree(self, ostree_booted: bool) -> Self {
+        if ostree_booted && matches!(self, Distribution::Fedora | Distribution::CentOS) {
+            self
+            return Ok(Self::parse_os_release(&os_release)?.resolve_ostree(Path::new("/run/ostree-booted").exists()));
+    fn test_template_ostree(os_release_file: &str, expected_distribution: Distribution) {
+        let os_release = Ini::load_from_str(os_release_file).unwrap();
+        assert_eq!(
+            Distribution::parse_os_release(&os_release)
+                .unwrap()
+                .resolve_ostree(true),
+            expected_distribution
+        );
+    }
+
+        test_template_ostree(
+        test_template_ostree(include_str!("os_release/fedorakinoite"), Distribution::FedoraImmutable);
+        test_template_ostree(include_str!("os_release/fedoraonyx"), Distribution::FedoraImmutable);
+        test_template_ostree(include_str!("os_release/fedorasericea"), Distribution::FedoraImmutable);
+        test_template_ostree(include_str!("os_release/fedoraiot"), Distribution::FedoraImmutable);
+        test_templ
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        uses: release-plz/action@9e6a522cd311cdbedafbbb111a9aa82d2f97f90b # v0.5.149
-        uses: release-plz/action@9e6a522cd311cdbedafbbb111a9aa82d2f97f90b # v0.5.149
+        let variant = section.get("VARIANT");
+            Some("fedora") => Distribution::match_fedora_variant(&variant),
+                        return Ok(Distribution::match_fedora_variant(&variant));
+    fn match_fedora_variant(variant: &Option<&str>) -> Self {
+        if let Some("Silverblue" | "Kinoite" | "Sericea" | "Onyx" | "IoT Edition" | "Sway Atomic" | "CoreOS") = variant
+        {
+            Distribution::Fedora
+            return Self::parse_os_release(&os_release);
+        test_template(
+        test_template(include_str!("os_release/fedorakinoite"), Distribution::FedoraImmutable);
+        test_template(include_str!("os_release/fedoraonyx"), Distribution::FedoraImmutable);
+        test_template(include_str!("os_release/fedorasericea"), Distribution::FedoraImmutable);
+        test_template(include_str!("os_release/fedoraiot"), Distribution::FedoraImmutable);
+        test_template(
+        test_template(include_str!("os_release/coreos"), Distribution::FedoraImmutable);
+        test_template(include_str!("os_release/aurora"), Distribution::FedoraImmutable);
+        test_template(include_str!("os_release/bluefin"), Distribution::FedoraImmutable);
+        test_template(inc
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f18375a5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `98c30e05` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

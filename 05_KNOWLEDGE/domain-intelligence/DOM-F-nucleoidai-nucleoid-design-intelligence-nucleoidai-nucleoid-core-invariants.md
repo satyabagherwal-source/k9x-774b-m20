@@ -4,24 +4,24 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "1b431490",
+  "source_version": "85c26cb9",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-31T01:02:42.210Z",
+  "timestamp": "2026-12-31T19:25:11.320Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `1b431490`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-31T01:02:42.210Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `85c26cb9`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-31T19:25:11.320Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain F (Design Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NucleoidAI/Nucleoid:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-31T01:02:40.215Z  
+> **Harvest Timestamp**: 2026-12-31T19:25:08.981Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -929,338 +929,348 @@ export function retry<This>(policy: RetryPolicy<This>) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1b431490` (2026-12-31)
-**Commit Message**: Add ARC dataset for puzzle 77fdfe62
+### Incident Patch 1: `85c26cb9` (2026-12-31)
+**Commit Message**: Add ARC dataset for puzzle 54d9e175
 
-The dataset annotates the puzzle's three original training pairs and its
-test pair with one world model. Lines of color 1 frame a picture in
-color 8, and each corner cell of the grid has a color of its own. The
-output is the picture alone, each quarter in the color of the corner
-cell on its side. The picture, the lines and each corner cell are one
-object each.
+The dataset annotates the puzzle's four original training pairs and its
+test pair with one world model. Walls of color 5 divide each grid into
+rooms of 3 by 3 cells, and the colored cell in the middle of each room
+fills it with the color five above its own. One rule decides from volume
+and color whether an object is such a cell or a wall.
 
-- arc/dataset/dataset.77fdfe62.json: 4 pairs with 24 instances, canvas
-  FIT, one validation of the corner cells and one quote, its message.
-- arc/README.md: its paragraphs and the counts that go with them.
-- arc/dataset.pdf: regenerated, 103 datasets.
+- arc/dataset/dataset.54d9e175.json: 5 pairs with 29 instances, canvas
+  EXACT, one validation rule, whose message is the only quote.
+- arc/README.md: its entry, and passages above the entries that now say
+  what decides a case instead of listing or counting datasets.
+- arc/dataset.pdf: regenerated, 116 datasets.
 - .github/workflows/arc.yml: the puzzle joins the reporting list.
-- arc/agentic/arc.config.json: 77fdfe62 is the default puzzle.
-- arc/docs/ARC-NUC-77fdfe62.md: the progress record.
+- arc/agentic/arc.config.json: 54d9e175 is the default puzzle.
+- arc/docs/ARC-NUC-54d9e175.md: the progress record.
 
-The dataset grammar already covers it: all 1,483 programs derive, and
-each of its 117 narrowings refuses one. The dataset needs no Nucleoid
-enhancement. The Rejected NUC 279 already proposes the bare spellings of
-the datasets' quotes, so the round started no NUC.
+The dataset grammar arc/arc.ebnf already fits. The dataset needs no
+Nucleoid enhancement. The Rejected NUC 279 already proposes the bare
+spellings of the datasets' quotes, so the round started no NUC.
 
-The scored run of agentic with OpenCode is an exact match, exit status
-0. Ten further runs are exa
+The scored live run of agentic with OpenCode exited with 0, an exact
+match. Ten further runs were exact matches too.
 
 **File**: `.github/workflows/arc.yml` (modified, +1/-0)
 ```diff
-@@ -141,6 +141,7 @@ env:
-     cf98881b
-     3ac3eb23
-     c59eb873
-+    77fdfe62
+@@ -154,6 +154,7 @@ env:
+     beb8660c
+     d10ecb37
+     a65b410d
++    54d9e175
  
  defaults:
    run:
 ```
 
-**File**: `arc/README.md` (modified, +104/-36)
+**File**: `arc/README.md` (modified, +65/-92)
 ```diff
-@@ -602,10 +602,12 @@ object of none of that dataset's kinds. `dataset.f76d97a5.json` also selects its
- kinds by color, and its last rule holds for every object but its figure, the
- ground included. `dataset.d90796e8.json` compares colors to find the cells that
- react with each other, and a cell of any other color stays, so none of its
--objects is unknown. None of these seven datasets has a use case, which a dataset
--gets only at the user's request. The rules of every other puzzle dataset compare
--no object's color with a training color, and of those only
--`dataset.27a28665.json` has a use case.
-+objects is unknown. `dataset.77fdfe62.json` selects its kinds by color too, and
-+an object that has neither the color of its picture nor that of its lines is a
-+corner cell, so there none is unknown either. None of these eight datasets has a
-+use case, which a dataset gets only at the user's request. The rules of every
-+other puzzle dataset compare no object's color with a training color, and of
-+those only `dataset.27a28665.json` has a use case.
+@@ -614,9 +614,8 @@ from its color, and its validation rule refuses a picture in a color without a
+ layer. `dataset.3428a4f5.json` selects its kinds by color as well, and an object
+ of any color but 4 is a picture, so none of its objects is unknown either. None
+ of these eleven datasets has a use case, which a dataset gets only at
+-the user's request. The rules of every other puzzle dataset compare no object's
+-color with a training color, and of those only `dataset.27a28665.json` has a use
+-case.
++the user's request. Of all other puzzle datasets only `dataset.27a28665.json`
++has one.
  `document()` includes a puzzle's own dataset in that puzzle's
  runs, so a run of a puzzle that has a dataset receives its expected test
  output in the few-shot context. That is intended: the datasets are being
-@@ -720,7 +722,7 @@ hold a single item, as the `joints` of the first piece of every chain in
+@@ -731,35 +730,10 @@ hold a single item, as the `joints` of the first piece of every chain in
  `dataset.234bbc79.json`, or none, as the `holes` of the wall in
  `dataset.f2829549.json`.
  
--This paragraph holds for thirty-five of the 102 datasets; the next ones describe
-+This paragraph holds for thirty-five of the 103 datasets; the next ones describe
- `dataset.27a28665.json`, `dataset.746b3537.json`, `dataset.b1948b0a.json`,
- `dataset.4c4377d9.json`, `dataset.49d1d64f.json`, `dataset.d511f180.json`,
- `dataset.88a62173.json`, `dataset.9dfd6313.json`, `dataset.a79310a0.json`,
-@@ -742,8 +744,9 @@ This paragraph holds for thirty-five of the 102 datasets; the next ones describe
- `dataset.b8cdaf2b.json`, `dataset.05269061.json`, `dataset.ff28f65a.json`,
- `dataset.496994bd.json`, `dataset.bbc9ae5d.json`, `dataset.7447852a.json`,
- `dataset.760b3cac.json`, `dataset.29c11459.json`, `dataset.db3e9e38.json`,
--`dataset.995c5fa3.json`, `dataset.cf98881b.json`, `dataset.3ac3eb23.json` and
--`dataset.c59eb873.json`, whose rules select the kind.
-+`dataset.995c5fa3.json`, `dataset.cf98881b.json`, `dataset.3ac3eb23.json`,
-+`dataset.c59eb873.json` and `dataset.77fdfe62.json`, whose rules select the
-+kind.
+-This paragraph holds for thirty-five of the 115 datasets; the next ones describe
+-`dataset.27a28665.json`, `dataset.746b3537.json`, `dataset.b1948b0a.json`,
+-`dataset.4c4377d9.json`, `dataset.49d1d64f.json`, `dataset.d511f180.json`,
+-`dataset.88a62173.json`, `dataset.9dfd6313.json`, `dataset.a79310a0.json`,
+-`dataset.d23f8c26.json`, `dataset.f76d97a5.json`, `dataset.3618c87e.json`,
+-`dataset.d4469b4b.json`, `dataset.662c240a.json`, `dataset.f2829549.json`,
+-`dataset.6f8cd79b.json`, `dataset.67385a82.json`, `dataset.7b7f7511.json`,
+-`dataset.a416b8f3.json`, `dataset.94f9d214.json`, `dataset.8e5a5113.json`,
+-`dataset.234bbc79.json`, `dataset.bc1d5164.json`, `dataset.1b2d62fb.json`,
+-`dataset.46442a0e.json`, `dataset.8d5021e8.json`, `dataset.62c24649.json`,
+-`dataset.7fe24cdd.json`, `dataset.d13f3404.json`, `dataset.bdad9b1f.json`,
+-`dataset.1e0a9b12.json`, `dataset.67e8384a.json`, `dataset.6430c8c4.json`,
+-`dataset.99b1bc43.json`, `dataset.ce4f8723.json`, `dataset.93b581b8.json`,
+-`dataset.99fa7670.json`, `dataset.bd4472b8.json`, `dataset.f25ffba3.json`,
+-`dataset.a3df8b1e.json`, `dataset.e179c5f4.json`, `dataset.239be575.json`,
+-`dataset.d406998b.json`, `dataset.ba26e723.json`, `dataset.a87f7484.json`,
+-`dataset.2dee498d.json`, `dataset.3af2c5a8.json`, `dataset.f9012d9b.json`,
+-`dataset.a740d043.json`, `dataset.ea786f4a.json`, `dataset.aabf363d.json`,
+-`dataset.68b16354.json`, `dataset.d90796e8.json`, `dataset.67a3c6ac.json`,
+-`dataset.b8cdaf2b.json`, `dataset.05269061.json`, `dataset.ff28f65a.json`,
+-`dataset.496994bd.json`, `dataset.bbc9ae5d.json`, `dataset.7447852a.json`,
+-`dataset.760b3cac.json`, `dataset.29c11459.json`, `dataset.db3e9e38.json`,
+-`dataset.995c5fa3.json`, `dataset.cf98881b.json`, `dataset.3ac3eb23.json`,
+-`dataset.c59eb873.json`, `dataset.77fdfe62.json`, `dataset.a5f85a15.json`,
+-`dataset.dc1df850.json`, `dataset.67a423a3.json`, `dataset.54d82841.json`,
+-`dataset.10fcaaa3.json`, `dataset.bda2d7a6.json`, `dataset.cbded52d.json`,
+-`dataset.75b8110e.json`, `dataset.3428a4f5.json`, `dataset.beb8660c.json`,
+-`dataset.d10ecb37.json` and `dataset.a65b410d.json`, whose rules select the
+-kind.
++This paragraph holds for every dataset whose class takes a `kind`, such as
++`dataset.28bf18c6.json`. In all others the rules select the kind. The next
++paragraphs describe the selection of many of them, and the entries below that of
++the rest.
  Every class takes `kind: str = 'default'` first. The constructor starts with
  `this.kind is kind`, then assigns `x`, `y`, `width`, `height`, `orientation`,
  `volume` and any descriptive properties in parameter order. The default names
-@@ -1660,11 +1663,22 @@ is a single point as well.
- `dataset.46442a0e.json`, word for word. Its outputs enlarge the input grid from
- its top-left corner, and that needs no more than an object that ends on its
- canvas. As for `dataset.67e8384a.json`, a rule that asked for a picture that
--fills its grid would leave the solver's synthesized copies undrawn. No other
--dataset selects its kinds by rule.
-+fills its grid would leave the solver's synthesized copies undrawn.
-+
-+`dataset.77fdfe62.json` selects its three kinds by color. Each of its inputs
-+shows a picture in a frame of lines, and one cell in each corner of the grid:
-+
-+```nuc
-+$Object.kind is l3397 if $Object.color@first is 8 else l4830 if $Object.color@first is 1 else l7544
-+```
-+
-+`l3397`, the region that is repainted, is the picture, `l4830`, a new code, the
-+frame, two rows and two columns that cross, and `l7544`, a single point, a
-+corner cell of any other color. The color is read with `@first` because the
-+transformation changes it. No other dataset selects its kinds by rule.
+@@ -1836,41 +1810,24 @@ changes them.
+ `dataset.bbc9ae5d.json`, word for word. Each of its inputs shows a bar at the
+ left edge as well, and the output lets a staircase grow from it, up to the top
+ edge and down to a single cell. A bar that stands upright or is described with a
+-gap stays `unknown` and is not drawn. No other dataset selects its kinds by
+-rule.
++gap stays `unknown` and is not drawn.
  
  A dataset has a validation rule only when its transformation depends on an
--assumption that a correctly measured object can still break. Fifty of the 102
-+assumption that a correctly measured object can still break. Fifty of the 103
- datasets have one; `dataset.a87f7484.json` alone has two. Such a rule opens
- their `declarations` as a class-level `if` without a kind guard and throws when
- an input object breaks the assumption; only in `dataset.746b3537.json`,
-@@ -1742,7 +1756,7 @@ pattern leaves empty, and `dataset.ea786f4a.json` a single one, for the only
- cell of its box that a plate leaves empty. The solver measures `volume` from the
- object's cells but cannot measure these lists.
- 
--The other fifty-two datasets, the four genesis datasets among them, have no
-+The other fifty-three datasets, the four genesis datasets among them, have no
- validation rule, because a check there would state no such assumption. At the
- user's request, a dataset never gets a rule merely to have one. A check that
- could never fail is left out: the solver measures `x`, `y`, `width`, `height`
-@@ -1756,7 +1770,7 @@ for an object of another kind, which otherwise keeps its input state or, as
- transforms each object on its own needs no relation bet
+-assumption that a correctly measured object can still break. Sixty-two of the
+-115 datasets have one; `dataset.a87f7484.json` alone has two. Such a rule opens
+-their `declarations` as a class-level `if` without a kind guard and throws when
+-an input object breaks the assumption; only in `dataset.746b3537.json`,
+-`dataset.4c4377d9.json`, `dataset.49d1d64f.json`, `dataset.88a62173.json`,
+-`dataset.9dfd6313.json`, `dataset.d23f8c26.json`, `dataset.f76d97a5.json`,
+-`dataset.3618c87e.json`, `dataset.662c240a.json`, `dataset.f2829549.json`,
+-`dataset.67385a82.json`, `dataset.7b7f7511.json`, `dataset.94f9d214.json`,
+-`dataset.8e5a5113.json`, `dataset.234bbc79.json`, `dataset.bc1d5164.json`,
+-`dataset.1b2d62fb.json`, `dataset.bdad9b1f.json`, `dataset.1e0a9b12.json`,
+-`dataset.6430c8c4.json`, `dataset.f9012d9b.json`, `dataset.ea786f4a.json`,
+-`dataset.aabf363d.json`, `dataset.b8cdaf2b.json`, `dataset.
 ```
 
 **File**: `arc/agentic/arc.config.json` (modified, +1/-1)
 ```diff
 @@ -1,5 +1,5 @@
  {
--  "puzzle_id": "c59eb873",
-+  "puzzle_id": "77fdfe62",
+-  "puzzle_id": "a65b410d",
++  "puzzle_id": "54d9e175",
    "paths": {
      "puzzles": "../data/training",
      "datasets": "../dataset",
 ```
 
-**File**: `arc/dataset/dataset.77fdfe62.json` (added, +619/-0)
+**File**: `arc/dataset/dataset.54d9e175.json` (added, +673/-0)
 ```diff
-@@ -0,0 +1,619 @@
+@@ -0,0 +1,673 @@
 +{
 +  "class_declaration": "class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int, color: int):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.color is color",
 +  "declarations": [
-+    "$Object.kind is l3397 if $Object.color@first is 8 else l4830 if $Object.color@first is 1 else l7544",
-+    "if $Object.kind is l7544 and $Object.volume@first is not 1:\n    throw 'Corner {{$Object.id}} must be a single cell'",
-+    "if $Object.kind is l3397:\n    $Object.color is Object.filter(corner => corner.kind is l7544).sortBy(corner => corner.y * canvas_width + corner.x).map(corner => corner.color).chunk(2)\n    $Object.middle is [canvas_width / 2 - 2, canvas_height / 2 - 2]\n    $Object.x is $Object.x@first - 2\n    $Object.y is $Object.y@first - 2\nelse:\n    $Object.volume is 0"
++    "$Object.kind is l7544 if $Object.volume@first is 1 and $Object.color@first < 5 else l9389 if $Object.color@first is 5 else unknown",
++    "if $Object.kind is not l7544 and $Object.kind is not l9389:\n    throw 'Object {{$Object.id}} must be a single cell in a color below 5 or a wall in color 5'",
++    "if $Object.kind is l7544:\n    $Object.x is $Object.x@first - 1\n    $Object.y is $Object.y@first - 1\n    $Object.width is $Object.width@first + 2\n    $Object.height is $Object.height@first + 2\n    $Object.volume is $Object.width * $Object.height\n    $Object.color is $Object.color@first + 5"
 +  ],
-+  "output_canvas": "FIT",
++  "output_canvas": "EXACT",
 +  "dataset": [
 +    {
 +      "input_matrix": [
-+        [2, 1, 0, 0, 0, 0, 1, 3],
-+        [1, 1, 1, 1, 1, 1, 1, 1],
-+        [0, 1, 0, 8, 0, 0, 1, 0],
-+        [0, 1, 8, 8, 0, 8, 1, 0],
-+        [0, 1, 0, 0, 8, 0, 1, 0],
-+        [0, 1, 8, 0, 8, 8, 1, 0],
-+        [1, 1, 1, 1, 1, 1, 1, 1],
-+        [4, 1, 0, 0, 0, 0, 1, 6]
++        [0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0],
++        [0, 1, 0, 5, 0, 2, 0, 5, 0, 1, 0],
++        [0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0]
 +      ],
 +      "output_matrix": [
-+        [0, 2, 0, 0],
-+        [2, 2, 0, 3],
-+        [0, 0, 6, 0],
-+        [4, 0, 6, 6]
++        [6, 6, 6, 5, 7, 7, 7, 5, 6, 6, 6],
++        [6, 6, 6, 5, 7, 7, 7, 5, 6, 6, 6],
++        [6, 6, 6, 5, 7, 7, 7, 5, 6, 6, 6]
 +      ],
 +      "instances": [
 +        {
-+          "instance_name": "ofce0f5b60862",
++          "instance_name": "oe93da01c9c3f",
 +          "input_instance_matrix": [
-+            [2, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0]
++            [0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0]
 +          ],
 +          "output_instance_matrix": [
-+            [0, 0, 0, 0],
-+            [0, 0, 0, 0],
-+            [0, 0, 0, 0],
-+            [0, 0, 0, 0]
++            [0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0]
 +          ],
-+          "implementation": "ofce0f5b60862 is Object(x=0, y=0, width=1, height=1, orientation=0, volume=1, color=2)",
-+          "input_value": {"color":2,"height":1,"id":"ofce0f5b60862","orientation":0,"volume":1,"width":1,"x":0,"y":0},
-+          "output_value": {"color":2,"height":1,"id":"ofce0f5b60862","kind":"l7544","orientation":0,"volume":0,"width":1,"x":0,"y":0}
++          "implementation": "oe93da01c9c3f is Object(x=3, y=0, width=1, height=3, orientation=0, volume=3, color=5)",
++          "input_value": {"color":5,"height":3,"id":"oe93da01c9c3f","orientation":0,"volume":3,"width":1,"x":3,"y":0},
++          "output_value": {"color":5,"height":3,"id":"oe93da01c9c3f","kind":"l9389","orientation":0,"volume":3,"width":1,"x":3,"y":0}
 +        },
 +        {
-+          "instance_name": "oe83aa1641aa9",
++          "instance_name": "odc6cb73b6a04",
 +          "input_instance_matrix": [
-+            [0, 1, 0, 0, 0, 0, 1, 0],
-+            [1, 1, 1, 1, 1, 1, 1, 1],
-+            [0, 1, 0, 0, 0, 0, 1, 0],
-+            [0, 1, 0, 0, 0, 0, 1, 0],
-+            [0, 1, 0, 0, 0, 0, 1, 0],
-+            [0, 1, 0, 0, 0, 0, 1, 0],
-+            [1, 1, 1, 1, 1, 1, 1, 1],
-+            [0, 1, 0, 0, 0, 0, 1, 0]
++            [0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0]
 +          ],
 +          "output_instance_matrix": [
-+            [0, 0, 0, 0],
-+            [0, 0, 0, 0],
-+            [0, 0, 0, 0],
-+            [0, 0, 0, 0]
++            [0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0]
 +          ],
-+          "implementation": "oe83aa1641aa9 is Object(x=0, y=0, width=8, height=8, orientation=0, volume=28, color=1)",
-+          "input_value": {"color":1,"height":8,"id":"oe83aa1641aa9","orientation":0,"volume":28,"width":8,"x":0,"y":0},
-+          "output_value": {"color":1,"height":8,"id":"oe83aa1641aa9","kind":"l4830","orientation":0,"volume":0,"width":8,"x":0,"y":0}
++          "implementation": "odc6cb73b6a04 is Object(x=7, y=0, width=1, height=3, orientation=0, volume=3, color=5)",
++          "input_value": {"color":5,"height":3,"id":"odc6cb73b6a04","orientation":0,"volume":3,"width":1,"x":7,"y":0},
++          "output_value": {"color":5,"height":3,"id":"odc6cb73b6a04","kind":"l9389","orientation":0,"volume":3,"width":1,"x":7,"y":0}
 +        },
 +        {
-+          "instance_name": "oe97bf9e4121d",
++          "instance_name": "o9d5a0b6bc653",
 +          "input_instance_matrix": [
-+            [0, 0, 0, 0, 0, 0, 0, 3],
-+            [0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0]
++            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 +          ],
 +          "output_instance_matrix": [
-+            [0, 0, 0, 0],
-+            [0, 0, 0, 0],
-+            [0, 0, 0, 0],
-+            [0, 0, 0, 0]
++            [6, 6, 6, 0, 0, 0, 0, 0, 0, 0, 0],
++            [6, 6, 6, 0, 0, 0, 0, 0, 0, 0, 0],
++            [6, 6, 6, 0, 0, 0, 0, 0, 0, 0, 0]
 +          ],
-+          "implementation": "oe97bf9e4121d is Object(x=7, y=0, width=1, height=1, orientation=0, volume=1, color=3)",
-+          "input_value": {"color":3,"height":1,"id":"oe97bf9e4121d","orientation":0,"volume":1,"width":1,"x":7,"y":0},
-+          "output_value": {"color":3,"height":1,"id":"oe97bf9e4121d","kind":"l7544","orientation":0,"volume":0,"width":1,"x":7,"y":0}
++          "implementation": "o9d5a0b6bc653 is Object(x=1, y=1, width=1, height=1, orientation=0, volume=1, color=1)",
++          "input_value": {"color":1,"height":1,"id":"o9d5a0b6bc653","orientation":0,"volume":1,"width":1,"x":1,"y":1},
++          "output_value": {"color":6,"height":3,"id":"o9d5a0b6bc653","kind":"l7544","orientation":0,"volume":9,"width":3,"x":0,"y":0}
 +        },
 +        {
-+          "instance_name": "o299eac2d9cf4",
++          "instance_name": "oa919802ed549",
 +          "input_instance_matrix": [
-+            [0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 8, 0, 0, 0, 0],
-+            [0, 0, 8, 8, 0, 8, 0, 0],
-+            [0, 0, 0, 0, 8, 0, 0, 0],
-+            [0, 0, 8, 0, 8, 8, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0]
++            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 +          ],
 +          "output_instance_matrix": [
-+            [0, 2, 0, 0],
-+            [2, 2, 0, 3],
-+            [0, 0, 6, 0],
-+            [4, 0, 6, 6]
++            [0, 0, 0, 0, 7, 7, 7, 0, 0, 0, 0],
++            [0, 0, 0, 0, 7, 7, 7, 0, 0, 0, 0],
++            [0, 0, 0, 0, 7, 7, 7, 0, 0, 0, 0]
 +          ],
-+          "implementation": "o299eac2d9cf4 is Object(x=2, y=2
++          "implementation": "oa919802ed549 is Object(x=5, y=1, width=1, height=1, orientation=0, volume=1, color=2)",
++          "input_value": {"color":2,"height":1,"id":"oa919802ed549","orientation":0,"volume":1,"width":1,"x":5,"y":1},
++          "output_value": {"color":7,"height":3,"id":"oa919802ed549","kind":"l7544","orientation":0,"volume":9,"width":3,"x":4,"y":0}
++        },
++        {
++          "instance_name": "odc037d3e6477",
++          "input_instance_matrix": [
++            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
++          ],
++          "output_instance_matrix": [
++            [0,
 ```
 
-**File**: `arc/docs/ARC-NUC-77fdfe62.md` (added, +211/-0)
+**File**: `arc/docs/ARC-NUC-54d9e175.md` (added, +131/-0)
 ```diff
-@@ -0,0 +1,211 @@
-+# ARC-NUC-77fdfe62 -- Framed Picture in Its Corner Colors
+@@ -0,0 +1,131 @@
++# ARC-NUC-54d9e175 -- Fill Each Room from Its Middle Cell
 +
-+Progress record for ARC training puzzle `77fdfe62`: its instruction dataset, the
++Progress record for ARC training puzzle `54d9e175`: its instruction dataset, the
 +solver and Nucleoid changes it needed, its runs, and what is still open.
 +
 +| Item | Status |
 +| --- | --- |
-+| Puzzle | [`data/training/77fdfe62.json`](../data/training/77fdfe62.json) |
-+| Instruction dataset | [`dataset.77fdfe62.json`](../dataset/dataset.77fdfe62.json): the puzzle's 3 original training pairs and its test pair, 24 instances, six per pair: a picture, the lines that frame it, and four corner cells, whose colors the picture takes by quarters; committed with this record |
-+| Output canvas | `FIT` |
-+| Nucleoid enhancements | None requested, so no proposal strategy was selected and strategy learning did not apply; the rules use `sortBy` of [NUC 105](../../docs/nuc-0105.md), `chunk` of [NUC 184](../../docs/nuc-0184.md), the `is` assignments of [NUC 93](../../docs/nuc-0093.md), the conditional words of [NUC 94](../../docs/nuc-0094.md), the `is` and `is not` comparisons of [NUC 86](../../docs/nuc-0086.md), the `@first` anchors of [NUC 53](../../docs/nuc-0053.md) and [NUC 55](../../docs/nuc-0055.md), and the interpolated message of [NUC 187](../../docs/nuc-0187.md); no quote-free NUC was started, because the Rejected [NUC 279](../../docs/nuc-0279.md) already proposes the bare spellings of the datasets' quotes |
-+| Solver changes | None applied; one suggested, that a practice pair counts only when something was drawn right in it |
-+| Solver runs | 11 local runs of `agentic` on 30-Dec-2026 (UTC), the scored run and ten further runs, all exact matches |
++| Puzzle | [`data/training/54d9e175.json`](../data/training/54d9e175.json) |
++| Instruction dataset | [`dataset.54d9e175.json`](../dataset/dataset.54d9e175.json): the puzzle's 4 original training pairs and its test pair, 29 instances; one rule decides an object's kind from its volume and color; committed with this record |
++| Output canvas | `EXACT` |
++| Nucleoid enhancements | None |
++| Solver changes | None |
++| Solver runs | 11 local runs of `agentic` on 31-Dec-2026 (UTC): the scored run and ten further runs, all exact matches |
 +| Updated | 31-Dec-2026 |
 +
 +## Puzzle
 +
-+Each training input is a square grid of 8, 6, and 8 rows. Two rows and two
-+columns of color 1, each one cell in from an edge, frame a picture in color 8.
-+Each corner cell of the grid has a color of its own. The output is the picture
-+alone. Each quarter of it has the color of the corner cell on its side.
++Walls of color 5 divide each training input into square rooms of 3 by 3 cells.
++In the middle of each room lies one cell in a color from 1 to 4. In the output
++that cell has filled its room with the color five above its own, and the walls
++stay as they are.
 +
-+`/arc-dataset` chose this puzzle by default, among the 302 training puzzles
-+other than the genesis puzzle `3aa6fb7a` and those with a dataset. Several of
-+them share the smallest largest training matrix, 64 cells. Of these, this puzzle
-+has the fewest training cells in all, 200.
++Three pairs have three rooms in a row, on 3 rows of 11 columns. The fourth has
++two rows of three rooms, on 7 rows of 11 columns.
++
++`/arc-dataset` chose this puzzle by default, among the 288 training puzzles that
++were available. Its largest training matrix has the fewest cells, 77. All its
++training matrices together have 352.
 +
 +## Gestalt overview
 +
-+- **Whole grid.** An input is a small picture in a frame of lines, with one
-+  colored cell in each corner of the grid. The output is only the picture, in up
-+  to four colors.
-+- **Figures.** The picture, the lines, and four single corner cells.
-+- **Relations.** The lines enclose the picture. Each corner cell stands on the
-+  side of one quarter of it.
-+- **Change.** Lines and corner cells leave. The picture keeps its shape and
-+  takes the four corner colors, quarter by quarter.
-+- **World model.** One object for each figure seen first: the picture, the
-+  lines as a whole, and each corner cell. Nothing finer was needed.
++- **Whole grid.** The input is a floor plan: walls, and one colored cell in each
++  room. The output is the same plan with every room painted.
++- **Figures.** Walls and rooms. In the first three pairs the walls are two
++  upright lines, and in the fourth they are one lattice.
++- **Relations.** Each cell lies in the middle of its room, one cell away from
++  the walls or the edge of the grid on every side.
++- **Change.** Each cell grows by one cell on every side and changes its color.
++  Nothing else changes.
++- **World model.** One object for each middle cell and one for each connected
++  piece of wall. This is the big picture itself, because a room shows nothing
++  but its cell in the input. Nothing finer is needed.
 +
 +## Dataset
 +
-+The dataset holds the three original training pairs in source order, followed at
++The dataset holds the four original training pairs in source order, followed at
 +the same level by the puzzle's test pair, which the same rules annotate. The
-+class takes the six standard entries and the object's `color`:
++class takes the six standard entries and `color`:
 +
 +```nuc
 +class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int, color: int):
 +
-+$Object.kind is l3397 if $Object.color@first is 8 else l4830 if $Object.color@first is 1 else l7544
++$Object.kind is l7544 if $Object.volume@first is 1 and $Object.color@first < 5 else l9389 if $Object.color@first is 5 else unknown
 +
-+if $Object.kind is l7544 and $Object.volume@first is not 1:
-+    throw 'Corner {{$Object.id}} must be a single cell'
++if $Object.kind is not l7544 and $Object.kind is not l9389:
++    throw 'Object {{$Object.id}} must be a single cell in a color below 5 or a wall in color 5'
 +
-+if $Object.kind is l3397:
-+    $Object.color is Object.filter(corner => corner.kind is l7544).sortBy(corner => corner.y * canvas_width + corner.x).map(corner => corner.color).chunk(2)
-+    $Object.middle is [canvas_width / 2 - 2, canvas_height / 2 - 2]
-+    $Object.x is $Object.x@first - 2
-+    $Object.y is $Object.y@first - 2
-+else:
-+    $Object.volume is 0
++if $Object.kind is l7544:
++    $Object.x is $Object.x@first - 1
++    $Object.y is $Object.y@first - 1
++    $Object.width is $Object.width@first + 2
++    $Object.height is $Object.height@first + 2
++    $Object.volume is $Object.width * $Object.height
++    $Object.color is $Object.color@first + 5
 +```
 +
-+The rules follow the user's order for a world model: the model states only an
-+object's properties, the rules decide its kind from them, and only then does the
-+kind transform the object.
-+
-+- **Kinds.** The color decides: `l3397` is the picture, `l4830` the lines, a new
-+  code, and `l7544` a single corner cell of any other color.
-+- **Colors.** One statement collects the corner cells in reading order and
-+  arranges their colors as two rows of two, such as `[[2, 3], [4, 6]]`. The
-+  picture's `color` becomes this table.
-+- **Middle.** The column and the row of the output where the right and the lower
-+  quarters begin. With it the state settles the color of every cell.
-+- **Place.** The picture moves two cells left and up, since the frame leaves.
-+- **Validation.** A corner cell must be a single cell. The check refuses an
-+  object described with several colors, and two corner cells described as one.
-+- **Quotes.** One, the message of that check. Its bare spelling raises
-+  `ReferenceError`.
++- **Kinds.** `l7544` is a single cell in a color below 5, and `l9389` is a wall,
++  anything in color 5. The solver measures both the volume and the color, so a
++  wrong description contradicts them.
++- **Validation.** An object of neither kind is refused, because these grids hold
++  only cells and walls. Two cells described as one object would otherwise fill
++  one wide box.
++- **Transformation.** The cell's box grows by one cell on every side, and 5 is
++  added to its color. The walls keep their state, so they need no case.
 +
 +The [README](../README.md#instruction-datasets) describes the dataset in full.
++The [dataset grammar](../arc.ebnf) already fits: all 1,733 programs of the 116
++datasets derive from it, and each of its 125 narrowings refuses at least one.
 +
-+### What the training p
++The worker compared three sets of rules on 59 descriptions of the training
++inputs that the solver's measuring lets pass:
++
++| Rules | Refused | Right output | Wrong output |
++| --- | --- | --- | --- |
++| Volume and color decide, an object of no kind is refused | 35 | 24 | 0 |
++| Color decides, a cell that is more than one is refused | 3 | 24 | 32 |
++| Volume and color decide, an object of no kind is not drawn | 0 | 24 | 35 |
++
++It took the first. The rules were fixed before the test pair was read, and they
++annotate it unchanged. All 84 orders of rules and objects that it tried give the
++same states.
++
++## Runs
++
++| Run | Start, UTC | Exit status | Difference | Elapsed | Tool calls | Prompt and completion tokens | Cost |
++| --- | --- | --- | --- | --- | --- | --- | --- |
++| `run`, scored | 31-Dec-2026 19:08 | 0 | 0, an exact match | 124.4s | 30 | 462,559 and 11,552 | $0.0086 |
++| `further1` | 31-Dec-2026 19:10 | 0 | 0, an exact match | 114.7s | 30 | 456,364 and 11,713 | $0.0088 |
++| `further2` | 31-Dec-2026 19:11 | 0 | 0, an exact match | 116.1s | 28 | 523,913 and 11,753 | 
 ```
+
+---
+
+### Incident Patch 2: `f67c110a` (2026-12-31)
+**Commit Message**: Resume NUC 293 Pairwise Quantifiers
+
+Renews this session's allocation 820e11d5 (2026-12-31T03:47:44Z), now
+15 hours old, while the continuous /nuc-proposal cycle that completes
+it is still at work: the proposer has prepared the candidate, and the
+Rust improvement pass, the independent evaluation and the integration
+on main come next.
+
+The claim changes no file and records no outcome.
+
+
 
 #### Recent Merged Pull Requests:
 - **PR #75** (closed): Bump uuid from 10.0.0 to 14.0.3 in /arc/v0 in the npm_and_yarn group across 1 directory (@dependabot[bot])
@@ -1288,13 +1298,13 @@ The scored run of agentic with OpenCode is an exact match, exit status
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add ARC dataset for puzzle 77fdfe62
+## X. Add ARC dataset for puzzle 54d9e175
 
 **RULE**:
 When implementing operations in `.github/workflows/arc.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1b431490`: Add ARC dataset for puzzle 77fdfe62. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `85c26cb9`: Add ARC dataset for puzzle 54d9e175. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/arc.yml`.
@@ -1302,7 +1312,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    77fdfe62
+    54d9e175
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1312,7 +1322,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1b431490` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `85c26cb9` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

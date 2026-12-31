@@ -23196,3 +23196,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-apple-fastframes-l` | `https://huggingface.co/apple/FastFrames-L` | `hf-apple-f` | Multi-dimensional audit evidence | 2026-12-31T19:10:23.862Z |
 | `learn-github-domcyrus-rustnet` | `https://github.com/domcyrus/rustnet` | `ad7344c0` | Multi-dimensional audit evidence | 2026-12-31T19:10:25.831Z |
 | `learn-github-kotest-kotest` | `https://github.com/kotest/kotest` | `aeaeade1` | Multi-dimensional audit evidence | 2026-12-31T19:10:31.579Z |
+| `learn-huggingface-tencent-hy4-flash` | `https://huggingface.co/tencent/Hy4-flash` | `hf-tencent` | Multi-dimensional audit evidence | 2026-12-31T19:24:53.051Z |
+| `learn-github-topgrade-rs-topgrade` | `https://github.com/topgrade-rs/topgrade` | `958cac2c` | Multi-dimensional audit evidence | 2026-12-31T19:24:56.059Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `85c26cb9` | Multi-dimensional audit evidence | 2026-12-31T19:25:10.914Z |

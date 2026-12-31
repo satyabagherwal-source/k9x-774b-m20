@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T19:10:31.585Z",
-  "total_cycles_completed": 21711,
-  "total_learnings_persisted": 21711,
-  "total_rules_promoted": 18197,
+  "last_updated": "2026-12-31T19:25:10.921Z",
+  "total_cycles_completed": 21714,
+  "total_learnings_persisted": 21714,
+  "total_rules_promoted": 18199,
   "history": [
-    {
-      "timestamp": "2026-12-30T21:55:30.224Z",
-      "repository": "kubeedge/kubeedge",
-      "learningId": "learn-github-kubeedge-kubeedge",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T21:55:39.665Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T22:00:12.857Z",
-      "repository": "burner22/numbat",
-      "learningId": "learn-huggingface-burner22-numbat",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-30T22:15:11.150Z",
       "repository": "Edge0/Audio8-TTS-Realistic-Air",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-31T19:10:31.585Z",
       "repository": "kotest/kotest",
       "learningId": "learn-github-kotest-kotest",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T19:24:53.059Z",
+      "repository": "tencent/Hy4-flash",
+      "learningId": "learn-huggingface-tencent-hy4-flash",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T19:24:56.065Z",
+      "repository": "topgrade-rs/topgrade",
+      "learningId": "learn-github-topgrade-rs-topgrade",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T19:25:10.921Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

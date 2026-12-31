@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "bb34cd1b",
+    "sourceVersion": "85c26cb9",
     "license": "Apache-2.0",
-    "contentHash": "4b47c3f1b92b0ed04f7ee57b74e859cfb18e1ad2ef6d801b082b3cc5a99cbd73",
-    "lastHarvestedAt": "2026-12-31T18:25:36.400Z",
+    "contentHash": "fe1f2eebae61f21bc0156eb0bc81d79d9dd618f231305e52f67cca9250ca701a",
+    "lastHarvestedAt": "2026-12-31T19:25:10.914Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -6863,10 +6863,10 @@
     "repository": "topgrade-rs/topgrade",
     "platform": "github",
     "sourceUrl": "https://github.com/topgrade-rs/topgrade",
-    "sourceVersion": "f18375a5",
+    "sourceVersion": "958cac2c",
     "license": "GPL-3.0",
-    "contentHash": "fbd26ea1142279d2a84f32cb4e9fd2599f924fd5c3d69f820a289bd4ed3354bd",
-    "lastHarvestedAt": "2026-12-29T19:05:45.473Z",
+    "contentHash": "a51c49c9b1eece4cb04fa74495acaeb597f5145df616214d626cd1278ff8c9f4",
+    "lastHarvestedAt": "2026-12-31T19:24:56.059Z",
     "learningId": "learn-github-topgrade-rs-topgrade"
   },
   "lucide-icons-lucide": {
@@ -12855,8 +12855,8 @@
     "sourceUrl": "https://huggingface.co/tencent/Hy4-flash",
     "sourceVersion": "hf-tencent-hy4-flash",
     "license": "Open-Source",
-    "contentHash": "8a34ca25c093cdf31c3642de0c87985c9412fb7c37de41d99922dd84d56f44cb",
-    "lastHarvestedAt": "2026-12-23T13:44:04.752Z",
+    "contentHash": "2a4b24469bbbe9d203281fd76c51456a7bde05b95bd36a233d77c051b6f84a3e",
+    "lastHarvestedAt": "2026-12-31T19:24:53.051Z",
     "learningId": "learn-huggingface-tencent-hy4-flash"
   },
   "eclipse-theia-theia": {

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T19:10:43.572Z",
-  "total_records": 5119,
+  "last_updated": "2026-12-31T19:25:22.062Z",
+  "total_records": 5121,
   "domains": {
     "A": {
       "total": 66,
@@ -4523,7 +4523,7 @@
       ]
     },
     "J": {
-      "total": 114,
+      "total": 116,
       "record_ids": [
         "DOM-J-C14FC2D6",
         "DOM-J-B305372A",
@@ -4638,7 +4638,9 @@
         "DOM-J-2FEA93A3",
         "DOM-J-E85E7523",
         "domain_intelligence-search-distribution-intelligence-komi-store-komi-store-core-invariants",
-        "domain_intelligence-search-distribution-intelligence-komi-store-komi-store-learnings-core-invariants"
+        "domain_intelligence-search-distribution-intelligence-komi-store-komi-store-learnings-core-invariants",
+        "domain_intelligence-search-distribution-intelligence-topgrade-rs-topgrade-core-invariants",
+        "domain_intelligence-search-distribution-intelligence-topgrade-rs-topgrade-learnings-core-invariants"
       ]
     },
     "K": {
@@ -33243,8 +33245,8 @@
       "title": "Research & Knowledge Intelligence: tencent/Hy4-flash Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tencent-hy4-flash-research-knowledge-intelligence-tencent-hy4-flash-core-inva.md",
       "repository": "tencent/Hy4-flash",
-      "content_hash": "a330c9d8c800be2f166452f08231364f3ef9617084c3407b329cb6b42f5250a2",
-      "created_at": "2026-12-23T13:44:05.250Z"
+      "content_hash": "0edaa1e80f46ceb5e67f8fbae0c647c2e008418067fc8b4ce60430da9060de44",
+      "created_at": "2026-12-31T19:24:53.454Z"
     },
     "DOM-D-C631C795": {
       "record_id": "DOM-D-C631C795",
@@ -33294,8 +33296,8 @@
       "title": "Research & Knowledge Intelligence: hf-tencent-hy4-flash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tencent-hy4-flash-learnings-research-knowledge-intelligence-hf-tencent-hy4-fl.md",
       "repository": "hf-tencent-hy4-flash-learnings",
-      "content_hash": "11114402e2b3ea2407a38126b3c108a96ac5ea7f597296b19ec0138a218b3648",
-      "created_at": "2026-12-23T13:44:21.761Z"
+      "content_hash": "085be53ef052726ce27a564a7c5d23add80d367cfebb4ed8eaf2323a54fc506a",
+      "created_at": "2026-12-31T19:25:19.508Z"
     },
     "domain_intelligence-design-intelligence-o2sh-onefetch-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-o2sh-onefetch-core-invariants",
@@ -45126,8 +45128,8 @@
       "title": "Design Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-nucleoidai-nucleoid-design-intelligence-nucleoidai-nucleoid-core-invariants.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "91bbc73295cd90d9847deb388fb9463847342e83474f08f3bc234e21516d5079",
-      "created_at": "2026-12-31T01:02:42.584Z"
+      "content_hash": "698dc99207f11b21301e116b215aa8b8679748a63cfa0610901eeeeddd4519d4",
+      "created_at": "2026-12-31T19:25:11.685Z"
     },
     "domain_intelligence-design-intelligence-nucleoidai-nucleoid-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-nucleoidai-nucleoid-learnings-core-invariants",
@@ -45135,8 +45137,8 @@
       "title": "Design Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-nucleoidai-nucleoid-learnings-design-intelligence-nucleoidai-nucleoid-learnings-.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "4ebed32b07cff9103023200c40a4d8b49dbfa17a6acc4b9289db97f75054c650",
-      "created_at": "2026-12-31T01:02:49.271Z"
+      "content_hash": "f37136a1141fe0b0c9f9cca51922e67e733cd2c5fbd2960452a8f6dadf157ab0",
+      "created_at": "2026-12-31T19:25:22.062Z"
     },
     "domain_intelligence-architecture-intelligence-nihildigit-piko-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nihildigit-piko-core-invariants",
@@ -93563,6 +93565,24 @@
       "repository": "hf-nex-agi-nex-n2.6-learnings",
       "content_hash": "312e61328b7d7432f481e67b2b0af3dba00c96d112ff352f453c62ba5ad16183",
       "created_at": "2026-12-31T17:01:26.125Z"
+    },
+    "domain_intelligence-search-distribution-intelligence-topgrade-rs-topgrade-core-invariants": {
+      "record_id": "domain_intelligence-search-distribution-intelligence-topgrade-rs-topgrade-core-invariants",
+      "domain_letter": "J",
+      "title": "Search & Distribution Intelligence: topgrade-rs/topgrade Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-topgrade-rs-topgrade-search-distribution-intelligence-topgrade-rs-topgrade-core-.md",
+      "repository": "topgrade-rs/topgrade",
+      "content_hash": "54439998e85bcf0e536950e611196602b189b1e0a7890af553eddd59a3c0a590",
+      "created_at": "2026-12-31T19:24:56.845Z"
+    },
+    "domain_intelligence-search-distribution-intelligence-topgrade-rs-topgrade-learnings-core-invariants": {
+      "record_id": "domain_intelligence-search-distribution-intelligence-topgrade-rs-topgrade-learnings-core-invariants",
+      "domain_letter": "J",
+      "title": "Search & Distribution Intelligence: topgrade-rs-topgrade-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-topgrade-rs-topgrade-learnings-search-distribution-intelligence-topgrade-rs-topg.md",
+      "repository": "topgrade-rs-topgrade-learnings",
+      "content_hash": "f8485030fe6812d31c11bcf48f06fe06bf1e613e1eee5e9da1708a513044da3b",
+      "created_at": "2026-12-31T19:25:18.389Z"
     }
   }
 }

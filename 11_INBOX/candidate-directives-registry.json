@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T19:10:43.158Z",
+  "last_updated": "2026-12-31T19:25:21.698Z",
   "directives": [
     {
       "id": "CD-001",
@@ -211186,6 +211186,48 @@
       "source_repo": "kotest-kotest",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-48FFFF-honor-the-standard-required-keyword-when.md",
+      "staged_date": "2026-12-31"
+    },
+    {
+      "id": "CD-DZ4N",
+      "directive_title": "detect immutable Fedora distros via /run/ostree-booted",
+      "source_repo": "topgrade-rs/topgrade",
+      "source_commit": "958cac2c",
+      "staged_file": "11_INBOX/candidate-directives/CD-DZ4N-detect-immutable-fedora-distros-via-run-ostree-booted.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-31",
+      "domain_letter": "J"
+    },
+    {
+      "id": "CD-EILD",
+      "directive_title": "Add ARC dataset for puzzle 54d9e175",
+      "source_repo": "nucleoidai-nucleoid-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-EILD-add-arc-dataset-for-puzzle-54d9e175.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-31",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-EFRQ",
+      "directive_title": "linux): detect immutable Fedora distros via /run/ostree-booted",
+      "source_repo": "topgrade-rs-topgrade-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-EFRQ-linux-detect-immutable-fedora-distros-via-run-ostree-booted.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-31",
+      "domain_letter": "J"
+    },
+    {
+      "id": "CD-REV-F6825D",
+      "directive_title": "Add ARC dataset for puzzle 54d9e175",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "nucleoidai-nucleoid",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F6825D-add-arc-dataset-for-puzzle-54d9e175.md",
       "staged_date": "2026-12-31"
     }
   ]

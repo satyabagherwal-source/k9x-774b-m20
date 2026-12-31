@@ -23163,3 +23163,6 @@
 | `CYCLE-20261231-V9TD` | `2026-12-31T19:10:23.857Z` | `apple/FastFrames-L` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-apple-fastframes-l-learnings.md` | Yes (`84072eb1...`) |
 | `CYCLE-20261231-VBC2` | `2026-12-31T19:10:25.826Z` | `domcyrus/rustnet` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md` | Yes (`1adb9967...`) |
 | `CYCLE-20261231-VFRQ` | `2026-12-31T19:10:31.574Z` | `kotest/kotest` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16829` | Yes (`042670aa...`) |
+| `CYCLE-20261231-DWHG` | `2026-12-31T19:24:53.044Z` | `tencent/Hy4-flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tencent-hy4-flash-learnings.md` | Yes (`2a4b2446...`) |
+| `CYCLE-20261231-DYT0` | `2026-12-31T19:24:56.052Z` | `topgrade-rs/topgrade` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16830` | Yes (`a51c49c9...`) |
+| `CYCLE-20261231-EA9O` | `2026-12-31T19:25:10.908Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16831` | Yes (`fe1f2eeb...`) |

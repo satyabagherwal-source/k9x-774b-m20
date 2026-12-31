@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-31T19:10:43.967Z",
+  "last_updated": "2026-12-31T19:25:22.678Z",
   "total_verified_learnings": 9461,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43466,
+  "total_items": 43473,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -240559,8 +240559,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "b0d69074",
-      "content_hash": "8b3dfad1e31acc84a3f5d299948b7dc4614ed5b35b2ebadb4974156c8025e8d6",
+      "source_version": "85c26cb9",
+      "content_hash": "fe1f2eebae61f21bc0156eb0bc81d79d9dd618f231305e52f67cca9250ca701a",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -241863,6 +241863,11 @@
           "number": 16820,
           "title": "Add ARC dataset for puzzle beb8660c",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16831,
+          "title": "Add ARC dataset for puzzle 54d9e175",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241870,7 +241875,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-31T17:15:20.310Z",
+      "verified_at": "2026-12-31T19:25:10.503Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241924,10 +241929,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "bb34cd1b",
-      "content_hash": "c4c41444d3c96d4cffa2335f5d50620942eda06b22fcc84192c0c85250bba625",
+      "source_version": "85c26cb9",
+      "content_hash": "a46b6d89e71a3e54d9f0fc8e26b14d0ea2c3a1972274be82fd32be5b7364ce87",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T18:25:37.918Z"
+      "persisted_at": "2026-12-31T19:25:12.357Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -243688,9 +243693,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "bf6925c27b417736bc8726faff2497ac86c4766569b0cb2f42b0cd8b4a7bd6c8",
+      "content_hash": "926220612f8cb5db56b1ccfe4751fa96b4939a630982023703ad9e3d7b323205",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T18:25:48.114Z"
+      "persisted_at": "2026-12-31T19:25:22.678Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -276708,8 +276713,8 @@
       "slug": "topgrade-rs-topgrade",
       "platform": "github",
       "source_url": "https://github.com/topgrade-rs/topgrade",
-      "source_version": "f18375a5",
-      "content_hash": "fbd26ea1142279d2a84f32cb4e9fd2599f924fd5c3d69f820a289bd4ed3354bd",
+      "source_version": "958cac2c",
+      "content_hash": "a51c49c9b1eece4cb04fa74495acaeb597f5145df616214d626cd1278ff8c9f4",
       "dossier_path": "07_PROJECT_LEARNING/topgrade-rs-topgrade-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/topgrade-rs-topgrade-learnings.md",
       "promoted_rules": [
@@ -276782,6 +276787,11 @@
           "number": 16471,
           "title": "update release-plz/action action to v0.5.150",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16830,
+          "title": "detect immutable Fedora distros via /run/ostree-booted",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -276789,7 +276799,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T19:05:44.835Z",
+      "verified_at": "2026-12-31T19:24:55.565Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -276843,10 +276853,10 @@
       "relative_path": "08_VERIFICATION/topgrade-rs-topgrade-verification-protocol-empirical-defect-shield-for-topgrade-.md",
       "title": "Verification Protocol: Empirical Defect Shield for topgrade-rs/topgrade",
       "repository": "topgrade-rs/topgrade",
-      "source_version": "f18375a5",
-      "content_hash": "8b1dbfe4859a0c75d46d8d4069f41f75f1c7f44c843b4923d095d4460f08b44e",
+      "source_version": "958cac2c",
+      "content_hash": "579cea2db89db046a9f7e4e29a07420b22a71609abe36e20076d5aeeac132f48",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T19:05:46.821Z"
+      "persisted_at": "2026-12-31T19:24:57.181Z"
     },
     "rule-8682": {
       "learning_id": "rule-8682",
@@ -276894,9 +276904,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for topgrade-rs-topgrade-learnings",
       "repository": "topgrade-rs-topgrade-learnings",
       "source_version": "HEAD",
-      "content_hash": "9124ff6bf4b86ca4006371c4cfa845f599a4abbbf7b65d8a1126f9be619db229",
+      "content_hash": "5c098f4e7e5ba2cf6ced4d18deaab075edebe493fc04902dfbbff49e8e7a0f33",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T19:05:55.647Z"
+      "persisted_at": "2026-12-31T19:25:18.712Z"
     },
     "learn-huggingface-comfy-org-relayvsr": {
       "learning_id": "learn-huggingface-comfy-org-relayvsr",
@@ -315464,7 +315474,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/tencent/Hy4-flash",
       "source_version": "hf-tencent-hy4-flash",
-      "content_hash": "8a34ca25c093cdf31c3642de0c87985c9412fb7c37de41d99922dd84d56f44cb",
+      "content_hash": "2a4b24469bbbe9d203281fd76c51456a7bde05b95bd36a233d77c051b6f84a3e",
       "dossier_path": "07_PROJECT_LEARNING/hf-tencent-hy4-flash-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-tencent-hy4-flash-learnings.md",
       "promoted_rules": [],
@@ -315473,7 +315483,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T13:44:04.122Z",
+      "verified_at": "2026-12-31T19:24:52.584Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -315490,9 +315500,9 @@
       "title": "Research & Knowledge Intelligence: tencent/Hy4-flash Core Invariants",
       "repository": "tencent/Hy4-flash",
       "source_version": "hf-tencent-hy4-flash",
-      "content_hash": "a330c9d8c800be2f166452f08231364f3ef9617084c3407b329cb6b42f5250a2",
+      "content_hash": "0edaa1e80f46ceb5e67f8fbae0c647c2e008418067fc8b4ce60430da9060de44",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T13:44:05.250Z"
+      "persisted_at": "2026-12-31T19:24:53.454Z"
     },
     "rule-9157": {
       "learning_id": "rule-9157",
@@ -315540,9 +315550,9 @@
       "title": "Research & Knowledge Intelligence: hf-tencent-hy4-flash-learnings Core Invariants",
       "repository": "hf-tencent-hy4-flash-learnings",
       "source_version": "HEAD",
-      "content_hash": "11114402e2b3ea2407a38126b3c108a96ac5ea7f597296b19ec0138a218b3648",
+      "content_hash": "085be53ef052726ce27a564a7c5d23add80d367cfebb4ed8eaf2323a54fc506a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T13:44:21.761Z"
+      "persisted_at": "2026-12-31T19:25:19.508Z"
     },
     "learn-github-o2sh-onefetch": {
       "learning_id": "learn-github-o2sh-onefetch",
@@ -366032,10 +366042,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-nucleoidai-nucleoid-design-intelligence-nucleoidai-nucleoid-core-invariants.md",
       "title": "Design Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "1b431490",
-      "content_hash": "91bbc73295cd90d9847deb388fb9463847342e83474f08f3bc234e21516d5079",
+      "source_version": "85c26cb9",
+      "content_hash": "698dc99207f11b21301e116b215aa8b8679748a63cfa0610901eeeeddd4519d4",
       "domain_letter": "F",
-      "persisted_at": "2026-12-31T01:02:42.584Z"
+      "persisted_at": "2026-12-31T19:25:11.685Z"
     },
     "domain_intelligence-design-intelligence-nucleoidai-nucleoid-learnings-core-invariants": {
       "item_id": "domain_intelligence-design-intelligence-nucleoidai-nucleoid-learnings-core-invariants",
@@ -366045,9 +366055,9 @@
       "title": "Design Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "4ebed32b07cff9103023200c40a4d8b49dbfa17a6acc4b9289db97f75054c650",
+      "content_hash": "f37136a1141fe0b0c9f9cca51922e67e733cd2c5fbd2960452a8f6dadf157ab0",
       "domain_letter": "F",
-      "persisted_at": "2026-12-31T01:02:49.271Z"
+      "persisted_at": "2026-12-31T19:25:22.062Z"
     },
     "learn-github-nihildigit-piko": {
       "learning_id": "learn-github-nihildigit-piko",
@@ -379115,10 +379125,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "bb34cd1b",
-      "content_hash": "247c3e7b06fb25884601a462edd1addf3d3b4429e9b946ed5f6f325cd7941bb7",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-31T18:25:37.600Z"
+      "source_version": "85c26cb9",
+      "content_hash": "45a7e6ecc4965721c6721095a81de382df852835774ac27ed16f7ae61704718b",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-31T19:25:12.072Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -549839,9 +549849,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "0e43a101bd17f879a72d2c3bfa9530daba8655958d60651d5502e63682c0a010",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-31T18:25:47.769Z"
+      "content_hash": "13db0d33b3fea0f6416626b304292ae7d19dc99feca59e3dc7fa7b9a7376d2c8",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-31T19:25:22.393Z"
     },
     "learn-github-zseven-w-op-studio": {
       "learning_id": "learn-github-zseven-w-op-studio",
@@ -613672,6 +613682,94 @@
       "content_hash": "db994219357ca522cd20c3ca0317122d25d3464d8516164497b1d345cb186211",
       "domain_letter": "A",
       "persisted_at": "2026-12-31T19:10:38.730Z"
+    },
+    "rule-16830": {
+      "learning_id": "rule-16830",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16830,
+      "title": "detect immutable Fedora distros via /run/ostree-booted",
+      "source_url": "https://github.com/topgrade-rs/topgrade",
+      "source_version": "958cac2c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T19:24:55.565Z"
+    },
+    "candidate_directive-detect-immutable-fedora-distros-via-run-ostree-booted": {
+      "item_id": "candidate_directive-detect-immutable-fedora-distros-via-run-ostree-booted",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DZ4N-detect-immutable-fedora-distros-via-run-ostree-booted.md",
+      "title": "detect immutable Fedora distros via /run/ostree-booted",
+      "repository": "topgrade-rs/topgrade",
+      "source_version": "958cac2c",
+      "content_hash": "f4023e9a94bd58ff46203cbe8c3a08a6c14b761ba030589940c92840de7b579a",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-31T19:24:56.472Z"
+    },
+    "domain_intelligence-search-distribution-intelligence-topgrade-rs-topgrade-core-invariants": {
+      "item_id": "domain_intelligence-search-distribution-intelligence-topgrade-rs-topgrade-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-topgrade-rs-topgrade-search-distribution-intelligence-topgrade-rs-topgrade-core-.md",
+      "title": "Search & Distribution Intelligence: topgrade-rs/topgrade Core Invariants",
+      "repository": "topgrade-rs/topgrade",
+      "source_version": "958cac2c",
+      "content_hash": "54439998e85bcf0e536950e611196602b189b1e0a7890af553eddd59a3c0a590",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-31T19:24:56.845Z"
+    },
+    "rule-16831": {
+      "learning_id": "rule-16831",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16831,
+      "title": "Add ARC dataset for puzzle 54d9e175",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "85c26cb9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T19:25:10.503Z"
+    },
+    "candidate_directive-add-arc-dataset-for-puzzle-54d9e175": {
+      "item_id": "candidate_directive-add-arc-dataset-for-puzzle-54d9e175",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EILD-add-arc-dataset-for-puzzle-54d9e175.md",
+      "title": "Add ARC dataset for puzzle 54d9e175",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2d01b2afd88ca9ec0d540f7269d2dbc5e5c967caf1b7816d9a64f8e52c61ae63",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-31T19:25:21.698Z"
+    },
+    "candidate_directive-linux-detect-immutable-fedora-distros-via-run-ostree-booted": {
+      "item_id": "candidate_directive-linux-detect-immutable-fedora-distros-via-run-ostree-booted",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EFRQ-linux-detect-immutable-fedora-distros-via-run-ostree-booted.md",
+      "title": "linux): detect immutable Fedora distros via /run/ostree-booted",
+      "repository": "topgrade-rs-topgrade-learnings",
+      "source_version": "HEAD",
+      "content_hash": "07cd360317ed77ea63c23b406ed96959477663846294f6702348f460a8cc4241",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-31T19:25:18.039Z"
+    },
+    "domain_intelligence-search-distribution-intelligence-topgrade-rs-topgrade-learnings-core-invariants": {
+      "item_id": "domain_intelligence-search-distribution-intelligence-topgrade-rs-topgrade-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-topgrade-rs-topgrade-learnings-search-distribution-intelligence-topgrade-rs-topg.md",
+      "title": "Search & Distribution Intelligence: topgrade-rs-topgrade-learnings Core Invariants",
+      "repository": "topgrade-rs-topgrade-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f8485030fe6812d31c11bcf48f06fe06bf1e613e1eee5e9da1708a513044da3b",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-31T19:25:18.389Z"
     }
   },
   "ai-builder-brain": {
