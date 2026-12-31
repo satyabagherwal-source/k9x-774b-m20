@@ -6233,10 +6233,10 @@
     "repository": "yvgude/lean-ctx",
     "platform": "github",
     "sourceUrl": "https://github.com/yvgude/lean-ctx",
-    "sourceVersion": "87a313b3",
+    "sourceVersion": "eb77eb6a",
     "license": "Apache-2.0",
-    "contentHash": "5dac58ea5567298711d8b057a974f1361f53c91d8385f9e91c5203383c81ad22",
-    "lastHarvestedAt": "2026-12-29T14:37:40.352Z",
+    "contentHash": "23fb5214fa61c7a902b43996717446093eec85f94616bf9552d7e3403761d19c",
+    "lastHarvestedAt": "2026-12-31T15:47:11.689Z",
     "learningId": "learn-github-yvgude-lean-ctx"
   },
   "gkd-kit-gkd": {
@@ -12695,8 +12695,8 @@
     "sourceUrl": "https://huggingface.co/IFM/PAN2",
     "sourceVersion": "hf-ifm-pan2",
     "license": "Open-Source",
-    "contentHash": "cdec2048a13f4f2d2e7d13a3af704bc8f32d4bd137fe54667ddb8de327ee1587",
-    "lastHarvestedAt": "2026-12-23T09:05:15.779Z",
+    "contentHash": "edd95b3488690d680deafcc332ff2dbd6b73b6617e35377c01976a8a7bbc2607",
+    "lastHarvestedAt": "2026-12-31T15:48:57.360Z",
     "learningId": "learn-huggingface-ifm-pan2"
   },
   "hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf": {

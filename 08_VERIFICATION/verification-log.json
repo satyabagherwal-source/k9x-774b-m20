@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261229-ZFZ4",
-    "timestamp": "2026-12-29T14:58:21.472Z",
-    "repository": "topoteretes/cognee",
-    "learningId": "learn-github-topoteretes-cognee",
-    "contentHash": "e78139b21b0b4992c1916bf98f851c54b477ea06e9e6200e2c05b031d3abe078",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-IW0Z",
-    "timestamp": "2026-12-29T15:13:28.739Z",
-    "repository": "RDFLib/pySHACL",
-    "learningId": "learn-github-rdflib-pyshacl",
-    "contentHash": "79c12b43abde30bd2b5c6bc4b96e17f3247dcb9f39e0e7cdf169081a9f05488e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261229-J2SQ",
     "timestamp": "2026-12-29T15:13:37.514Z",
     "repository": "NucleoidAI/Nucleoid",
@@ -7492,6 +7462,36 @@
     "contentHash": "bd5933e2af6a3a8d0528b37830b6eb841008ec08ec8cfc321e1d7d46174a8a8f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-LY9U",
+    "timestamp": "2026-12-31T15:47:11.682Z",
+    "repository": "yvgude/lean-ctx",
+    "learningId": "learn-github-yvgude-lean-ctx",
+    "contentHash": "23fb5214fa61c7a902b43996717446093eec85f94616bf9552d7e3403761d19c",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-O7T5",
+    "timestamp": "2026-12-31T15:48:57.353Z",
+    "repository": "IFM/PAN2",
+    "learningId": "learn-huggingface-ifm-pan2",
+    "contentHash": "edd95b3488690d680deafcc332ff2dbd6b73b6617e35377c01976a8a7bbc2607",
+    "status": "VERIFIED",
+    "promotedRulesCount": 2,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

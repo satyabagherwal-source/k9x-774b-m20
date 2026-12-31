@@ -23162,3 +23162,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-autotrust-autotrust-decider-pro-vision-27b` | `https://huggingface.co/autotrust/AutoTrust-Decider-Pro-Vision-27B` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-31T15:29:15.366Z |
 | `learn-github-checkmarx-kics` | `https://github.com/Checkmarx/kics` | `8eeb08a1` | Multi-dimensional audit evidence | 2026-12-31T15:29:26.512Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `db77dec4` | Multi-dimensional audit evidence | 2026-12-31T15:29:32.028Z |
+| `learn-github-yvgude-lean-ctx` | `https://github.com/yvgude/lean-ctx` | `eb77eb6a` | Multi-dimensional audit evidence | 2026-12-31T15:47:11.689Z |
+| `learn-huggingface-ifm-pan2` | `https://huggingface.co/IFM/PAN2` | `hf-ifm-pan` | Multi-dimensional audit evidence | 2026-12-31T15:48:57.360Z |

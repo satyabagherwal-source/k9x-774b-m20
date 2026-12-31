@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T15:29:46.821Z",
+  "last_updated": "2026-12-31T15:49:10.616Z",
   "total_records": 5113,
   "domains": {
     "A": {
@@ -43543,8 +43543,8 @@
       "title": "Technical Construction Intelligence: yvgude/lean-ctx Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yvgude-lean-ctx-technical-construction-intelligence-yvgude-lean-ctx-core-invaria.md",
       "repository": "yvgude/lean-ctx",
-      "content_hash": "aa6f3bb9a80bdf8b9bb4299033f6c9e7ff2b47dd2a29bad13b9144bb7381493c",
-      "created_at": "2026-12-29T14:37:41.239Z"
+      "content_hash": "77996bd4b47fb13156c0d678d181d0d617311454bcaadd3564cade731ba10d7e",
+      "created_at": "2026-12-31T15:47:13.041Z"
     },
     "domain_intelligence-technical-construction-intelligence-yvgude-lean-ctx-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-yvgude-lean-ctx-learnings-core-invariants",
@@ -43552,8 +43552,8 @@
       "title": "Technical Construction Intelligence: yvgude-lean-ctx-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yvgude-lean-ctx-learnings-technical-construction-intelligence-yvgude-lean-ctx-le.md",
       "repository": "yvgude-lean-ctx-learnings",
-      "content_hash": "e7090bd201bb27f86d202b0babb1e24fe6ee371246f496fcec6161dde9158792",
-      "created_at": "2026-12-29T14:38:02.989Z"
+      "content_hash": "2cfd03f4902acd1a25591b06b1a5c8942bac5e5f8b516316ac774f4fcafde006",
+      "created_at": "2026-12-31T15:49:04.850Z"
     },
     "domain_intelligence-architecture-intelligence-prometheus-prometheus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-prometheus-prometheus-core-invariants",
@@ -77530,8 +77530,8 @@
       "title": "Technical Construction Intelligence: IFM/PAN2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-ifm-pan2-technical-construction-intelligence-ifm-pan2-core-invariants.md",
       "repository": "IFM/PAN2",
-      "content_hash": "4ed747686db01c7e7b697f2598453e5e8a93e8abc708950cf247f9a71a5f2974",
-      "created_at": "2026-12-17T09:43:45.328Z"
+      "content_hash": "9d7f9a2689a2f5276c2e95f486e81f8ec3857e02f3748a58b747fba01e88cbd9",
+      "created_at": "2026-12-31T15:48:58.326Z"
     },
     "domain_intelligence-technical-construction-intelligence-hf-ifm-pan2-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-hf-ifm-pan2-learnings-core-invariants",
@@ -77539,8 +77539,8 @@
       "title": "Technical Construction Intelligence: hf-ifm-pan2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-ifm-pan2-learnings-technical-construction-intelligence-hf-ifm-pan2-learnings-.md",
       "repository": "hf-ifm-pan2-learnings",
-      "content_hash": "1a6c60d5465d9ea96fe0c3c9769c0acf7d1b9ed0843d75b8041d5a2eeddcd88f",
-      "created_at": "2026-12-17T09:43:50.285Z"
+      "content_hash": "0a3c1556eb327ee4ef3982e3f62bc5fe8a973bc078af5552b08e526c5df53530",
+      "created_at": "2026-12-31T15:49:07.502Z"
     },
     "domain_intelligence-quality-verification-intelligence-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggre": {
       "record_id": "domain_intelligence-quality-verification-intelligence-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggre",
@@ -86209,8 +86209,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "31c396d52394d00a0876e835faf4fb685565971a357c74cff6f3eebf28bda56a",
-      "created_at": "2026-12-31T14:04:31.232Z"
+      "content_hash": "5beaade11697465ca74023b6f4480c4d6cc13943c5fd48d2a96f68ca0d0f0001",
+      "created_at": "2026-12-31T15:49:10.616Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",

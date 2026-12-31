@@ -54,9 +54,9 @@
   "gravitl-netmaker": {
     "name": "netmaker",
     "officialUrl": "https://github.com/gravitl/netmaker",
-    "lastChecked": "2026-12-31T06:10:27.893Z",
+    "lastChecked": "2026-12-31T15:47:16.734Z",
     "revisionIdentifier": "33388992",
-    "lastVerified": "2026-12-31T06:10:27.893Z"
+    "lastVerified": "2026-12-31T15:47:16.734Z"
   },
   "mintplex-labs-anything-llm": {
     "name": "Mintplex-Labs/anything-llm",
@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-31T15:29:36.697Z",
-    "lastVerified": "2026-12-31T15:29:36.697Z",
+    "lastChecked": "2026-12-31T15:49:02.230Z",
+    "lastVerified": "2026-12-31T15:49:02.230Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -280,9 +280,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-31T14:35:20.041Z",
+    "lastChecked": "2026-12-31T15:47:21.744Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-31T14:35:20.041Z"
+    "lastVerified": "2026-12-31T15:47:21.744Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -3684,9 +3684,9 @@
   "supervc-stack-vectorchord": {
     "name": "VectorChord",
     "officialUrl": "https://github.com/supervc-stack/VectorChord",
-    "lastChecked": "2026-12-30T02:18:00.248Z",
+    "lastChecked": "2026-12-31T15:47:19.228Z",
     "revisionIdentifier": "0768657e",
-    "lastVerified": "2026-12-30T02:18:00.248Z"
+    "lastVerified": "2026-12-31T15:47:19.228Z"
   },
   "mfontanini-presenterm": {
     "name": "presenterm",
@@ -5810,9 +5810,9 @@
   "gitpoint-git-point": {
     "name": "git-point",
     "officialUrl": "https://github.com/gitpoint/git-point",
-    "lastChecked": "2026-12-27T11:07:51.968Z",
+    "lastChecked": "2026-12-31T15:47:12.031Z",
     "revisionIdentifier": "3f015344",
-    "lastVerified": "2026-12-27T11:07:51.968Z"
+    "lastVerified": "2026-12-31T15:47:12.031Z"
   },
   "checkmarx-kics": {
     "name": "Checkmarx/kics",
@@ -5892,9 +5892,9 @@
   "snyk-driftctl": {
     "name": "driftctl",
     "officialUrl": "https://github.com/snyk/driftctl",
-    "lastChecked": "2026-12-30T05:38:07.459Z",
+    "lastChecked": "2026-12-31T15:47:14.684Z",
     "revisionIdentifier": "724f896a",
-    "lastVerified": "2026-12-30T05:38:07.459Z"
+    "lastVerified": "2026-12-31T15:47:14.684Z"
   },
   "pingcap-talent-plan": {
     "name": "talent-plan",
@@ -6169,12 +6169,12 @@
     "officialUrl": "https://github.com/yvgude/lean-ctx",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-29T14:37:38.594Z",
-    "lastVerified": "2026-12-29T14:37:38.594Z",
+    "lastChecked": "2026-12-31T15:47:10.331Z",
+    "lastVerified": "2026-12-31T15:47:10.331Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-yvgude-lean-ctx",
-    "contentHash": "5dac58ea5567298711d8b057a974f1361f53c91d8385f9e91c5203383c81ad22",
+    "contentHash": "23fb5214fa61c7a902b43996717446093eec85f94616bf9552d7e3403761d19c",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -14618,6 +14618,23 @@
     "learningId": "learn-huggingface-autotrust-autotrust-decider-pro-vision-27b",
     "contentHash": "3e7b02439e48d2a64c11ae56497421775a31e404bc77243779e4a64ec546d4dd",
     "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-ifm-pan2": {
+    "name": "IFM/PAN2",
+    "officialUrl": "https://huggingface.co/IFM/PAN2",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-31T15:47:09.335Z",
+    "lastVerified": "2026-12-31T15:47:09.335Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-ifm-pan2",
+    "contentHash": "edd95b3488690d680deafcc332ff2dbd6b73b6617e35377c01976a8a7bbc2607",
+    "promotedRulesCount": 2,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",
