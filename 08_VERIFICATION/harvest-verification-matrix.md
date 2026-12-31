@@ -23103,3 +23103,6 @@
 | `CYCLE-20261231-QTM1` | `2026-12-31T13:03:01.225Z` | `Edge0/Edge0-145B-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-edge0-edge0-145b-nvfp4-learnings.md` | Yes (`804e38ea...`) |
 | `CYCLE-20261231-QVSG` | `2026-12-31T13:03:04.048Z` | `ntex-rs/ntex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16789` | Yes (`41f19721...`) |
 | `CYCLE-20261231-R5U3` | `2026-12-31T13:03:17.067Z` | `lioensky/VCPToolBox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16790` | Yes (`9a2cf202...`) |
+| `CYCLE-20261231-HJEJ` | `2026-12-31T13:23:47.707Z` | `Xudong-Huang/may` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16791` | Yes (`20bdbca9...`) |
+| `CYCLE-20261231-HPRO` | `2026-12-31T13:23:55.956Z` | `gocd/gocd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16792` | Yes (`254bafb7...`) |
+| `CYCLE-20261231-JEOV` | `2026-12-31T13:25:14.911Z` | `DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf-learnings.md` | Yes (`595500c6...`) |

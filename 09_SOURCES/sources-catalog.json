@@ -5163,10 +5163,10 @@
     "repository": "gocd/gocd",
     "platform": "github",
     "sourceUrl": "https://github.com/gocd/gocd",
-    "sourceVersion": "ab4c344e",
+    "sourceVersion": "c2265959",
     "license": "Apache-2.0",
-    "contentHash": "35352ad8344541d578043eb409a161a03625e2708faaa65389267b30d58e6eb3",
-    "lastHarvestedAt": "2026-12-30T03:30:49.066Z",
+    "contentHash": "254bafb7db73402497f0a7c92d1ac63592c9a0cddb19252373cea6fb6f022462",
+    "lastHarvestedAt": "2026-12-31T13:23:55.962Z",
     "learningId": "learn-github-gocd-gocd"
   },
   "citusdata-citus": {
@@ -5893,10 +5893,10 @@
     "repository": "Xudong-Huang/may",
     "platform": "github",
     "sourceUrl": "https://github.com/Xudong-Huang/may",
-    "sourceVersion": "592a8cad",
+    "sourceVersion": "ef41d339",
     "license": "Apache-2.0",
-    "contentHash": "04527a4a3ebb3bc7cb90a01eaf069ab67ebaae66ab2c2e28e96ff091dd7cd376",
-    "lastHarvestedAt": "2026-12-29T12:08:53.585Z",
+    "contentHash": "20bdbca9e3825459673d13d8cfa090eb1ff3f8d27cdac31114a960a8e3557abb",
+    "lastHarvestedAt": "2026-12-31T13:23:47.715Z",
     "learningId": "learn-github-xudong-huang-may"
   },
   "rcbyr-keen-slider": {
@@ -12525,8 +12525,8 @@
     "sourceUrl": "https://huggingface.co/DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF",
     "sourceVersion": "hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf",
     "license": "Open-Source",
-    "contentHash": "38720fe343eea5d48e817f00a2564b1f8a95dd07e6e40fc4cd9823fa7543c20d",
-    "lastHarvestedAt": "2026-12-23T06:29:13.617Z",
+    "contentHash": "595500c6f65ad80e9f61aaf0f388d589876bbef5f3018f1cfc974091d1e5cc09",
+    "lastHarvestedAt": "2026-12-31T13:25:14.918Z",
     "learningId": "learn-huggingface-davidau-qwen3-5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf"
   },
   "hf-laion-clap-htsat-fused": {

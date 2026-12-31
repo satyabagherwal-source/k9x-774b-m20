@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T13:03:26.992Z",
+  "last_updated": "2026-12-31T13:25:22.890Z",
   "total_records": 5107,
   "domains": {
     "A": {
@@ -11501,8 +11501,8 @@
       "title": "Technical Construction Intelligence: gocd/gocd Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gocd-gocd-technical-construction-intelligence-gocd-gocd-core-invariants.md",
       "repository": "gocd/gocd",
-      "content_hash": "a9772cfa4ede524cbb8566fab705e8d44c956e06bc7801e3277d80caa3584a28",
-      "created_at": "2026-12-30T03:30:49.675Z"
+      "content_hash": "d809ed3b99d95dd89f4f598b37fb04ec660373873aa7b7cb22e22da020f4aa58",
+      "created_at": "2026-12-31T13:23:56.723Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants",
@@ -11579,8 +11579,8 @@
       "title": "Technical Construction Intelligence: gocd-gocd-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gocd-gocd-learnings-technical-construction-intelligence-gocd-gocd-learnings-core.md",
       "repository": "gocd-gocd-learnings",
-      "content_hash": "d76bf1b01518b608267a2dbab4f53f7003f0e0f26897bbb694cce1db8815052e",
-      "created_at": "2026-12-30T03:31:49.003Z"
+      "content_hash": "c4894a9a1cd88f83cf05598e5c5591c07aea5056aa9aa2625af923afd03fef69",
+      "created_at": "2026-12-31T13:25:22.890Z"
     },
     "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants",
@@ -14183,8 +14183,8 @@
       "title": "Architecture Intelligence: Xudong-Huang/may Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-xudong-huang-may-architecture-intelligence-xudong-huang-may-core-invariants.md",
       "repository": "Xudong-Huang/may",
-      "content_hash": "a62919aa001e107678a2034b2522efa77aa76272f43642231d850ff15080279a",
-      "created_at": "2026-12-29T12:08:54.825Z"
+      "content_hash": "0ee80a1b2e4bdcf73319d09a1755765e673786821499fb4865ff5371e5e7ffd3",
+      "created_at": "2026-12-31T13:23:48.501Z"
     },
     "domain_intelligence-technical-construction-intelligence-faridsafi-react-native-gifted-chat-core-inva": {
       "record_id": "domain_intelligence-technical-construction-intelligence-faridsafi-react-native-gifted-chat-core-inva",
@@ -14219,8 +14219,8 @@
       "title": "Architecture Intelligence: xudong-huang-may-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-xudong-huang-may-learnings-architecture-intelligence-xudong-huang-may-learnings-.md",
       "repository": "xudong-huang-may-learnings",
-      "content_hash": "61451f2d96aa0a2f813b6c6d35a438a19c36abf613087dcc5c4aa498b06f89e2",
-      "created_at": "2026-12-29T12:09:07.522Z"
+      "content_hash": "2a09337f049648bce1c39b72844f2532f135c06b9ec769c212ab634247c8271c",
+      "created_at": "2026-12-31T13:25:19.710Z"
     },
     "DOM-D-6F87F39B": {
       "record_id": "DOM-D-6F87F39B",
@@ -42280,8 +42280,8 @@
       "title": "Research & Knowledge Intelligence: DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-davidau-qwen3-5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-g.md",
       "repository": "DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF",
-      "content_hash": "cb7240691762154709256a390ab3be5c29754c08f698a1a082b28eb60c1ccc16",
-      "created_at": "2026-12-23T06:29:14.073Z"
+      "content_hash": "5198524fe20997af42c090bf580feeb715b47b629e531f674b0f80acf986f9ee",
+      "created_at": "2026-12-31T13:25:15.318Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-davidau-qwen3-5-9b-the-defiant-fable-uncensor": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-davidau-qwen3-5-9b-the-defiant-fable-uncensor",
@@ -42289,8 +42289,8 @@
       "title": "Research & Knowledge Intelligence: hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-davidau-qwen3-5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-g.md",
       "repository": "hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf-learnings",
-      "content_hash": "4c09dced283e4bd7bd9c6acfe9aa2917db81a09c849d02a6818705cbd7798fa2",
-      "created_at": "2026-12-23T06:29:27.680Z"
+      "content_hash": "62091de9864135b8ed1855fd5a9c119d2f720b3a2e1a6e8e08ae04d226d33f22",
+      "created_at": "2026-12-31T13:25:20.874Z"
     },
     "domain_intelligence-architecture-intelligence-xevrion-hatchzip-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-xevrion-hatchzip-core-invariants",

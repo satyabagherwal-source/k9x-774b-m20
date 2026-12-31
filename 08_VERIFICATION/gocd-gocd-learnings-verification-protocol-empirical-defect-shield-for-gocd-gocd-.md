@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-28T20:45:20.190Z",
+  "timestamp": "2026-12-31T13:25:22.300Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-gocd-gocd-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [gocd-gocd-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-28T20:45:20.190Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-31T13:25:22.300Z`  
 > **Learning ID**: `LEARN-EVO-gocd-gocd-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gocd-gocd-learnings.md`  
 > **Source**: github ([https://github.com/gocd/gocd](https://github.com/gocd/gocd))  
-> **Source Version**: `64e49df3`  
+> **Source Version**: `c2265959`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-28T20:45:12.531Z  
+> **Timestamp**: 2026-12-31T13:23:54.089Z  
 > **Learning ID**: `learn-github-gocd-gocd`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gocd-gocd-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gocd/gocd](https://github.com/gocd/gocd))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T20:45:12.365Z  
+> **Harvest Timestamp**: 2026-12-31T13:23:54.084Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: GoCD - Continuous Delivery server main repository
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 7447 stars
+- **Stars / Engagement**: 7448 stars
 
 ---
 
@@ -905,123 +905,508 @@ export class CommentRenderWidget extends MithrilViewComponent<Attrs> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bd059854` (2026-12-28)
-**Commit Message**: refactor: group security related system properties
+### Incident Patch 1: `2a0d9e2f` (2026-12-27)
+**Commit Message**: fix: wait for config to be migrated before using it from newly loaded plugins
+
+Plugins load on a background thread during startup. Initializing config repositories for a newly loaded plugin reads the config, which
+could load it from disk at the same time as the main thread was migrating it. If the config did not yet have a serverId, each thread
+generated its own, and the server could fail to start.
+
+The existing check that config was loaded did not work, as listeners are notified of an empty placeholder config when they register.
 
 Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
 
-**File**: `base/src/main/java/com/thoughtworks/go/util/SystemEnvironment.java` (modified, +7/-7)
+**File**: `server/src/main/java/com/thoughtworks/go/config/CachedGoConfig.java` (modified, +16/-2)
 ```diff
-@@ -125,6 +125,13 @@ public class SystemEnvironment implements Serializable, ConfigDirProvider {
-     public static final GoSystemProperty<Integer> GO_SERVER_SESSION_TIMEOUT_IN_SECONDS = new GoIntSystemProperty("go.server.session.timeout.seconds", (int) DAYS.toSeconds(14));
-     public static final GoSystemProperty<Integer> GO_SERVER_SESSION_COOKIE_MAX_AGE_IN_SECONDS = new GoIntSystemProperty("go.sessioncookie.maxage.seconds", (int) DAYS.toSeconds(14));
-     public static final GoSystemProperty<Boolean> GO_SERVER_SESSION_COOKIE_SECURE = new GoBooleanSystemProperty("go.sessioncookie.secure", false);
-+    public static final GoSystemProperty<Boolean> REAUTHENTICATION_ENABLED = new GoBooleanSystemProperty("go.security.reauthentication.enabled", true);
-+    public static final GoSystemProperty<Long> REAUTHENTICATION_TIME_INTERVAL_IN_MILLIS = new GoLongSystemProperty("go.security.reauthentication.interval", MINUTES.toMillis(30));
-+    public static final GoSystemProperty<Boolean> ENABLE_HSTS_HEADER = new GoBooleanSystemProperty("gocd.enable.hsts.header", false);
-+    public static final GoSystemProperty<Long> HSTS_HEADER_MAX_AGE_IN_SECONDS = new GoLongSystemProperty("gocd.hsts.header.max.age", DAYS.toSeconds(365));
-+    public static final GoSystemProperty<Boolean> HSTS_HEADER_INCLUDE_SUBDOMAINS = new GoBooleanSystemProperty("gocd.hsts.header.include.subdomains", false);
-+    public static final GoSystemProperty<Boolean> HSTS_HEADER_PRELOAD = new GoBooleanSystemProperty("gocd.hsts.header.preload", false);
-+    public static final GoSystemProperty<Long> EPHEMERAL_AUTO_REGISTER_KEY_EXPIRY_IN_MILLIS = new GoLongSystemProperty("gocd.ephemeral.auto.register.key.expiry.millis", MINUTES.toMillis(30));
-     public static final GoSystemProperty<String> AGENT_EXTRA_PROPERTIES = new GoStringSystemProperty("gocd.agent.extra.properties", "");
-     public static final GoSystemProperty<Long> JMS_LISTENER_BACKOFF_TIME_IN_MILLIS = new GoLongSystemProperty("go.jms.listener.backoff.time.in.milliseconds", SECONDS.toMillis(5));
+@@ -33,6 +33,7 @@
  
-@@ -157,8 +164,6 @@ public class SystemEnvironment implements Serializable, ConfigDirProvider {
-     public static final GoSystemProperty<Integer> CONFIG_MATERIAL_POST_UPDATE_LISTENERS = new GoIntSystemProperty("config.material.post.update.threads", 2);
+ import java.util.ArrayList;
+ import java.util.List;
++import java.util.concurrent.CompletableFuture;
  
-     public static final GoSystemProperty<String> GO_SERVER_MODE = new GoStringSystemProperty("go.server.mode", "production");
--    public static final GoSystemProperty<Boolean> REAUTHENTICATION_ENABLED = new GoBooleanSystemProperty("go.security.reauthentication.enabled", true);
--    public static final GoSystemProperty<Long> REAUTHENTICATION_TIME_INTERVAL_IN_MILLIS = new GoLongSystemProperty("go.security.reauthentication.interval", MINUTES.toMillis(30));
-     public static final GoSystemProperty<Boolean> CONSOLE_OUT_TO_STDOUT = new GoBooleanSystemProperty("go.console.stdout", false);
-     private static final GoSystemProperty<String> CONSOLE_LOG_CHARSET = new GoStringSystemProperty("go.console.log.charset", "utf-8");
-     public static final GoSystemProperty<Integer> CONSOLE_LOG_MAX_LINE_LENGTH = new GoIntSystemProperty("go.console.log.max.line.length", 1_000_000);
-@@ -173,11 +178,6 @@ public class SystemEnvironment implements Serializable, ConfigDirProvider {
-     private static final GoSystemProperty<Boolean> ENABLE_ANALYTICS_ONLY_FOR_ADMINS = new GoBooleanSystemProperty("go.enable.analytics.only.for.admins", false);
-     public static final GoSystemProperty<Long> NOTIFICATION_PLUGIN_MESSAGES_TTL_IN_MILLIS = new GoLongSystemProperty("plugins.notification.message.ttl.millis", MINUTES.toMillis(2));
+ import static com.thoughtworks.go.server.service.GoConfigService.INVALID_CRUISE_CONFIG_XML;
+ import static com.thoughtworks.go.util.ExceptionUtils.bomb;
+@@ -49,6 +50,7 @@ public class CachedGoConfig {
+     private final MaintenanceModeService maintenanceModeService;
+     private final ServerHealthService serverHealthService;
+     private final List<ConfigChangedListener> listeners = new ArrayList<>();
++    private final CompletableFuture<Void> configMigrated = new CompletableFuture<>();
+     private volatile CruiseConfig currentConfig;
+     private volatile CruiseConfig currentConfigForEdit;
+     private volatile CruiseConfig mergedCurrentConfigForEdit;
+@@ -138,9 +140,21 @@ public synchronized ConfigSaveState writeFullConfigWithLock(FullConfigUpdateComm
+         return saveResult.getConfigSaveState();
+     }
  
--    public static final GoSystemProperty<Boolean> ENABLE_HSTS_HEADER = new GoBooleanSystemProperty("gocd.enable.hsts.header", false);
--    public static final GoSystemProperty<Long> HSTS_HEADER_MAX_AGE_IN_SECONDS = new GoLongSystemProperty("gocd.hsts.header.max.age", DAYS.toSeconds(365));
--    public static final GoSystemProperty<Boolean> HSTS_HEADER_INCLUDE_SUBDOMAINS = new GoBooleanSystemProperty("gocd.hsts.header.include.subdomains", false);
--    public static final GoSystemProperty<Boolean> HSTS_HEADER_PRELOAD = new GoBooleanSystemProperty("gocd.hsts.header.preload", false);
--    public static final GoSystemProperty<Long> EPHEMERAL_AUTO_REGISTER_KEY_EXPIRY_IN_MILLIS = new GoLongSystemProperty("gocd.ephemeral.auto.register.key.expiry.millis", MINUTES.toMillis(30));
-     public static final GoSystemProperty<Float> MDU_EXPONENTIAL_BACKOFF_MULTIPLIER = new GoFloatSystemProperty("gocd.mdu.exponential.backoff.multiplier", 1.5f);
+-    public synchronized void upgradeConfig() {
++    public synchronized void tryMigrateConfig() {
++        // if migration fails, the migrator logs the error and shuts down the server
+         GoConfigHolder goConfigHolder = goConfigMigrator.migrate();
+-        saveValidConfigToCacheAndNotifyConfigChangeListeners(goConfigHolder);
++        if (goConfigHolder != null) {
++            saveValidConfigToCacheAndNotifyConfigChangeListeners(goConfigHolder);
++            configMigrated.complete(null);
++        }
++    }
++
++    /**
++     * Blocks until config has been migrated during startup. Must not be called by the thread which migrates config,
++     * including from config listeners.
++     */
++    public void awaitConfigMigration() {
++        configMigrated.join();
+     }
  
-     public static final GoSystemProperty<Boolean> START_IN_MAINTENANCE_MODE = new GoBooleanSystemProperty("gocd.server.start.in.maintenance.mode", false);
+     public synchronized ConfigSaveState writeWithLock(UpdateConfigCommand updateConfigCommand) {
+```
+
+**File**: `server/src/main/java/com/thoughtworks/go/config/GoConfigDao.java` (modified, +4/-0)
+```diff
+@@ -112,6 +112,10 @@ public GoConfigValidity checkConfigFileValid() {
+         return cachedConfigService.checkConfigFileValid();
+     }
+ 
++    public void awaitConfigMigration() {
++        cachedConfigService.awaitConfigMigration();
++    }
++
+     public void registerListener(ConfigChangedListener listener) {
+         cachedConfigService.registerListener(listener);
+     }
+```
+
+**File**: `server/src/main/java/com/thoughtworks/go/server/initializers/ApplicationInitializer.java` (modified, +1/-1)
+```diff
+@@ -145,7 +145,7 @@ public void onApplicationEvent(ContextRefreshedEvent contextRefreshedEvent) {
+ 
+             AgentXmlToDBMigration.dataSource = dataSource;
+ 
+-            cachedGoConfig.upgradeConfig();
++            cachedGoConfig.tryMigrateConfig();
+             cachedGoConfig.loadConfigIfNull();
+             goConfigService.initialize();
+             entityHashingService.initialize();
+```
+
+**File**: `server/src/main/java/com/thoughtworks/go/server/service/ConfigRepositoryInitializer.java` (modified, +11/-35)
+```diff
+@@ -16,7 +16,6 @@
+ 
+ package com.thoughtworks.go.server.service;
+ 
+-import com.thoughtworks.go.config.CruiseConfig;
+ import com.thoughtworks.go.config.GoConfigRepoConfigDataSource;
+ import com.thoughtworks.go.config.materials.MaterialConfigs;
+ import com.thoughtworks.go.config.materials.Materials;
+@@ -26,7 +25,6 @@
+ import com.thoughtworks.go.domain.materials.Material;
+ import com.thoughtworks.go.domain.materials.MaterialConfig;
+ import com.thoughtworks.go.domain.materials.Modification;
+-import com.thoughtworks.go.listener.ConfigChangedListener;
+ import com.thoughtworks.go.plugin.infra.PluginChangeListener;
+ import com.thoughtworks.go.plugin.infra.PluginManager;
+ import com.thoughtworks.go.plugin.infra.plugininfo.GoPluginDescriptor;
+@@ -38,46 +36,32 @@
+ import org.springframework.stereotype.Service;
+ 
+ import java.io.File;
+-import java.util.concurrent.ConcurrentLinkedQueue;
+-import java.util.concurrent.atomic.AtomicBoolean;
+ 
+ import static com.thoughtworks.go.plugin.domain.common.PluginConstants.CONFIG_REPO_EXTENSION;
+ 
+ /**
+  * Understands initializing config repositories. Loads the configurations from the last checked out modification on server startup.
+  */
+ @Service
+-public class ConfigRepositoryInitializer implements ConfigChangedListener, PluginChangeListener {
++public class ConfigRepositoryInitializer implements PluginChangeListener {
+     private static final Logger LOGGER = LoggerFactory.getLogger(ConfigRepositoryInitializer.class);
+ 
+     private final PluginManager pluginManager;
+     private final ConfigRepoService configRepoService;
+     private final MaterialRepository materialRepository;
+     private final GoConfigRepoConfigDataSource goConfigRepoConfigDataSource;
+-
+-    private final AtomicBoolean isConfigLoaded = new AtomicBoolean(false);
+-
+-    // list of config repo plugins which are loaded, but not yet processed. Once processed, these plugins will be removed from the list.
+-    private final ConcurrentLinkedQueue<String> pluginsQueue = new ConcurrentLinkedQueue<>();
++    private final GoConfigService goConfigService;
+ 
+     @Autowired
+     public ConfigRepositoryInitializer(PluginManager pluginManager, ConfigRepoService configRepoService, MaterialRepository materialRepository, GoConfigRepoConfigDataSource goConfigRepoConfigDataSource, GoConfigService goConfigService, SystemEnvironment systemEnvironment) {
+         this.pluginManager = pluginManager;
+         this.configRepoService = configRepoService;
+         this.materialRepository = materialRepository;
+         this.goConfigRepoConfigDataSource = goConfigRepoConfigDataSource;
++        this.goConfigService = goConfigService;
+ 
+         if (systemEnvironment.shouldInitializeConfigRepositoriesOnStartup()) {
+             this.pluginManager.addPluginChangeListener(this);
+-            goConfigService.register(this);
+-        }
+-    }
+-
+-    @Override
+-    public void onConfigChange(CruiseConfig newCruiseConfig) {
+-        // mark config loaded only once!
+-        if (this.isConfigLoaded.compareAndSet(false, true)) {
+-            this.initializeConfigRepositories();
+         }
+     }
+ 
+@@ -87,8 +71,8 @@ public void pluginLoaded(GoPluginDescriptor pluginDescriptor) {
+         boolean isConfigRepoPlugin = pluginManager.isPluginOfType(CONFIG_REPO_EXTENSION, pluginId);
+ 
+         if (isConfigRepoPlugin) {
+-            pluginsQueue.add(pluginId);
+-            this.initializeConfigRepositories();
++            goConfigService.awaitConfigMigration();
++            initializeConfigRepositories(pluginId);
+         }
+     }
+ 
+@@ -97,20 +81,12 @@ public void pluginUnLoaded(GoPluginDescriptor pluginDescriptor) {
+         //do nothing
+     }
+ 
+-    private void initializeConfigRepositories() {
+-        // do nothing if the cruise config is not loaded yet..
+-        if (!this.isConfigLoaded.get()) {
+-            return;
+-        }
+-
+-        for (String pluginId; (pluginId = pluginsQueue.poll()) != null; ) {
+-            LOGGER.info("[Config Repository Initializer] Start initializing the config repositories for plugin '{}' ", pluginId);
+-            String finalPluginId = pluginId;
+-            this.configRepoService.getConfigRepos().stream()
+-                    .filter(configRepoConfig -> configRepoConfig.getPluginId().equalsIgnoreCase(finalPluginId))
+-                    .forEach(this::initializeConfigRepository);
+-            LOGGER.info("[Config Repository Initializer] Done initializing the config repositories for plugin '{}' ", pluginId);
+-        }
++    private void initializeConfigRepositories(String pluginId) {
++        LOGGER.info("[Config Repository Initializer] Start initializing the config repositories for plugin '{}' ", pluginId);
++        this.configRepoService.getConfigRepos().stream()
++                .filter(configRepoConfig -> configRepoConfig.getPluginId().equalsIgnoreCase(pluginId))
++                .forEach(this::initializeConfigRepository);
++        LOGGER.info("[Config Repository Initializer] Done initializing the config repositorie
+```
+
+**File**: `server/src/main/java/com/thoughtworks/go/server/service/ElasticAgentInformationMigratorImpl.java` (modified, +2/-0)
+```diff
+@@ -72,6 +72,8 @@ private boolean migrate(GoPluginDescriptor pluginDescriptor) {
+             return true;
+         }
+ 
++        goConfigService.awaitConfigMigration();
++
+         LOG.debug("Migrating elastic agent configurations for plugin with id: '{}'", pluginId);
+         Plugin plugin = pluginSqlMapDao.findPlugin(pluginId);
+         String pluginConfiguration = plugin.getConfiguration();
+```
+
+**File**: `server/src/main/java/com/thoughtworks/go/server/service/GoConfigService.java` (modified, +4/-0)
+```diff
+@@ -142,6 +142,10 @@ public CruiseConfig getCurrentConfig() {
+         return cruiseConfig();
+     }
+ 
++    public void awaitConfigMigration() {
++        goConfigDao.awaitConfigMigration();
++    }
++
+     public CruiseConfig getConfigForEditing() {
+         return goConfigDao.loadForEditing();
+     }
+```
+
+**File**: `server/src/test/java/com/thoughtworks/go/config/CachedGoConfigTest.java` (modified, +18/-4)
+```diff
+@@ -28,6 +28,8 @@
+ import org.mockito.Mock;
+ import org.mockito.junit.jupiter.MockitoExtension;
+ 
++import java.time.Duration;
++
+ import static com.thoughtworks.go.config.CaseInsensitiveString.cis;
+ import static org.assertj.core.api.Assertions.assertThat;
+ import static org.mockito.Mockito.*;
+@@ -181,14 +183,26 @@ public void shouldUpdateCachesPostWriteFullConfigWithLock() {
+     }
+ 
+     @Test
+-    public void shouldUpgradeConfigFile() {
+-        cachedGoConfig.upgradeConfig();
++    public void shouldMigrateConfigFile() {
++        cachedGoConfig.tryMigrateConfig();
+ 
+         verify(goConfigMigrator).migrate();
+     }
+ 
+     @Test
+-    public void shouldUpdateCachesPostConfigUpgrade() {
++    public void shouldOnlyStopWaitingForMigrationOnceItSucceeds() throws Exception {
++        Thread waiter = Thread.startVirtualThread(cachedGoConfig::awaitConfigMigration);
++
++        cachedGoConfig.tryMigrateConfig();
++        assertThat(waiter.join(Duration.ofMillis(100))).isFalse();
++
++        when(goConfigMigrator.migrate()).thenReturn(configHolder);
++        cachedGoConfig.tryMigrateConfig();
++        assertThat(waiter.join(Duration.ofSeconds(10))).isTrue();
++    }
++
++    @Test
++    public void shouldUpdateCachesPostConfigMigration() {
+         BasicCruiseConfig config = mock(BasicCruiseConfig.class);
+         BasicCruiseConfig configForEdit = mock(BasicCruiseConfig.class);
+         BasicCruiseConfig mergedConfigForEdit = mock(BasicCruiseConfig.class);
+@@ -197,7 +211,7 @@ public void shouldUpdateCachesPostConfigUpgrade() {
+ 
+         when(goConfigMigrator.migrate()).thenReturn(goConfigHolder);
+ 
+-        cachedGoConfig.upgradeConfig();
++        cachedGoConfig.tryMigrateConfig();
+ 
+         assertThat(cachedGoConfig.currentConfig()).isEqualTo(config);
+         assertThat(cachedGoConfig.loadForEditing()).isEqualTo(configForEdit);
+```
+
+**File**: `server/src/test/java/com/thoughtworks/go/server/initializers/ApplicationInitializerTest.java` (modified, +1/-1)
+```diff
+@@ -163,7 +163,7 @@ public void shouldRunConfigCipherUpdaterBeforeInitializationOfOtherConfigRelated
+         InOrder inOrder = inOrder(configElementImplementationRegistrar, configRepository, goFileConfigDataSource, cachedGoConfig, goConfigService);
+         inOrder.verify(configElementImplementationRegistrar).initialize();
+         inOrder.verify(configRepository).initialize();
+-        inOrder.verify(cachedGoConfig).upgradeConfig();
++        inOrder.verify(cachedGoConfig).tryMigrateConfig();
+         inOrder.verify(cachedGoConfig).loadConfigIfNull();
+         inOrder.verify(goConfigService).initialize();
+     }
 ```
 
 ---
 
-### Incident Patch 2: `e98ad264` (2026-12-28)
-**Commit Message**: chore: update SECURITY.md
+### Incident Patch 2: `4f6fad5a` (2026-12-31)
+**Commit Message**: fix: keep locks on config repository pipelines when the server restarts
 
-**File**: `SECURITY.md` (modified, +4/-4)
+Config repositories load after the main config, so their pipelines looked deleted during startup and had their locks released. Now only pipelines which have been seen in config since startup are treated as deleted.
+
+Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
+
+**File**: `server/src/main/java/com/thoughtworks/go/server/service/PipelineLockService.java` (modified, +8/-1)
 ```diff
-@@ -27,10 +27,10 @@ This represents the oldest versions which have **no known exploitable vulnerabil
+@@ -15,6 +15,7 @@
+  */
+ package com.thoughtworks.go.server.service;
  
- | Without known vulns               | Version                                              |
- |-----------------------------------|------------------------------------------------------|
--| No >= **critical** severity vulns | >= [`24.5.0`](https://www.gocd.org/releases/#24-5-0) |
--| No >= **high** severity vulns     | >= [`26.1.0`](https://www.gocd.org/releases/#26-1-0) |
--| No >= **medium** severity vulns   | >= [`26.1.0`](https://www.gocd.org/releases/#26-1-0) |
--| No known vulns of any severity    | >= [`26.1.0`](https://www.gocd.org/releases/#26-1-0) |
-+| No >= **critical** severity vulns | >= [`26.3.0`](https://www.gocd.org/releases/#26-3-0) |
-+| No >= **high** severity vulns     | >= [`26.3.0`](https://www.gocd.org/releases/#26-3-0) |
-+| No >= **medium** severity vulns   | >= [`26.3.0`](https://www.gocd.org/releases/#26-3-0) |
-+| No known vulns of any severity    | >= [`26.3.0`](https://www.gocd.org/releases/#26-3-0) |
++import com.thoughtworks.go.config.CaseInsensitiveString;
+ import com.thoughtworks.go.config.CruiseConfig;
+ import com.thoughtworks.go.config.PipelineConfig;
+ import com.thoughtworks.go.domain.Pipeline;
+@@ -32,6 +33,8 @@
+ import org.springframework.transaction.support.TransactionSynchronization;
  
- Please note that this does *not* mean that there are zero potential vulnerabilities known from GoCD's dependencies
- in this or subsequent versions. However where such vulnerabilities exist, none have been confirmed to be exploitable via GoCD
+ import java.util.List;
++import java.util.Set;
++import java.util.concurrent.ConcurrentHashMap;
+ import java.util.concurrent.CopyOnWriteArrayList;
+ 
+ import static com.thoughtworks.go.config.CaseInsensitiveString.cis;
+@@ -45,6 +48,7 @@ public class PipelineLockService implements ConfigChangedListener {
+     private final GoConfigService goConfigService;
+     private final PipelineStateDao pipelineStateDao;
+     private final List<PipelineLockStatusChangeListener> listeners = new CopyOnWriteArrayList<>();
++    private final Set<CaseInsensitiveString> pipelinesSeenInConfig = ConcurrentHashMap.newKeySet();
+ 
+     @Autowired
+     public PipelineLockService(GoConfigService goConfigService, PipelineStateDao pipelineStateDao) {
+@@ -61,6 +65,7 @@ protected EntityConfigChangedListener<PipelineConfig> pipelineConfigChangedListe
+         return new EntityConfigChangedListener<>() {
+             @Override
+             public void onEntityConfigChange(PipelineConfig pipelineConfig) {
++                pipelinesSeenInConfig.add(pipelineConfig.name());
+                 for (String lockedPipeline : pipelineStateDao.lockedPipelines()) {
+                     if (pipelineConfig.name().equals(cis(lockedPipeline)) && !pipelineConfig.isLockable()) {
+                         unlock(lockedPipeline);
+@@ -113,8 +118,10 @@ public boolean canScheduleStageInPipeline(PipelineIdentifier pipeline) {
+ 
+     @Override
+     public void onConfigChange(CruiseConfig newCruiseConfig) {
++        pipelinesSeenInConfig.addAll(newCruiseConfig.getAllPipelineNames());
+         for (String lockedPipeline : pipelineStateDao.lockedPipelines()) {
+-            if (!newCruiseConfig.hasPipelineNamed(cis(lockedPipeline)) || !newCruiseConfig.isPipelineLockable(lockedPipeline)) {
++            // pipelines not seen since startup may be from config repositories which have not loaded yet
++            if (pipelinesSeenInConfig.contains(cis(lockedPipeline)) && !(newCruiseConfig.hasPipelineNamed(cis(lockedPipeline)) && newCruiseConfig.isPipelineLockable(lockedPipeline))) {
+                 unlock(lockedPipeline);
+             }
+         }
+```
+
+**File**: `server/src/test/java/com/thoughtworks/go/server/service/PipelineLockServiceTest.java` (modified, +25/-0)
+```diff
+@@ -23,6 +23,8 @@
+ import com.thoughtworks.go.domain.Pipeline;
+ import com.thoughtworks.go.domain.PipelineState;
+ import com.thoughtworks.go.domain.StageIdentifier;
++import com.thoughtworks.go.helper.GoConfigMother;
++import com.thoughtworks.go.helper.PipelineConfigMother;
+ import com.thoughtworks.go.helper.PipelineMother;
+ import com.thoughtworks.go.listener.ConfigChangedListener;
+ import com.thoughtworks.go.listener.EntityConfigChangedListener;
+@@ -149,15 +151,37 @@ public void shouldUnlockAnyCurrentlyLockedPipelinesThatAreNoLongerLockable() {
+         when(cruiseConfig.isPipelineLockable("mingle")).thenReturn(true);
+         when(cruiseConfig.hasPipelineNamed(cis("twist"))).thenReturn(true);
+         when(cruiseConfig.isPipelineLockable("twist")).thenReturn(false);
++        when(cruiseConfig.getAllPipelineNames()).thenReturn(List.of(cis("mingle"), cis("twist")));
+ 
+         pipelineLockService.onConfigChange(cruiseConfig);
+ 
+         verify(pipelineStateDao, never()).unlockPipeline(eq("mingle"), any());
+         verify(pipelineStateDao).unlockPipeline(eq("twist"), any());
+     }
+ 
++    @Test
++    public void shouldNotUnlockPipelinesNotSeenInConfigSinceStartup() {
++        when(pipelineStateDao.lockedPipelines()).thenReturn(List.of("mingle"));
++
++        pipelineLockService.onConfigChange(new BasicCruiseConfig());
++
++        verify(pipelineStateDao, never()).unlockPipeline(any(), any());
++    }
++
++    @Test
++    public void shouldUnlockPipelineAddedIndividuallyWhenItNoLongerExists() {
++        EntityConfigChangedListener<PipelineConfig> changedListener = getPipelineConfigEntityConfigChangedListener();
++        changedListener.onEntityConfigChange(PipelineConfigMother.pipelineConfig("mingle"));
++        when(pipelineStateDao.lockedPipelines()).thenReturn(List.of("mingle"));
++
++        pipelineLockService.onConfigChange(new BasicCruiseConfig());
++
++        verify(pipelineStateDao).unlockPipeline(eq("mingle"), any());
++    }
++
+     @Test
+     public void shouldUnlockAnyCurrentlyLockedPipelinesThatNoLongerExist() {
++        pipelineLockService.onConfigChange(GoConfigMother.configWithPipelines("mingle", "twist"));
+         CruiseConfig cruiseConfig = mock(BasicCruiseConfig.class);
+ 
+         when(pipelineStateDao.lockedPipelines()).thenReturn(List.of("mingle", "twist"));
+@@ -284,6 +308,7 @@ public void shouldNotNotifyListenersIfUnlockFails() {
+ 
+     @Test
+     public void shouldNotifyListenersAfterPipelineIsUnlockedUponConfigChange() {
++        pipelineLockService.onConfigChange(GoConfigMother.configWithPipelines("pipeline1"));
+         PipelineLockStatusChangeListener lockStatusChangeListener = mock(PipelineLockStatusChangeListener.class);
+         CruiseConfig cruiseConfig = mock(BasicCruiseConfig.class);
+ 
 ```
 
 ---
 
-### Incident Patch 3: `64e49df3` (2026-12-28)
-**Commit Message**: build(deps-ui-dev): bump regexp_parser (#14936)
+### Incident Patch 3: `32c83826` (2026-12-31)
+**Commit Message**: fix(ui): omit cleared material names from pipeline saves (#14881)
 
-Bumps [regexp_parser](https://github.com/ammar/regexp_parser) from 2.13.4 to 2.14.0.
-- [Changelog](https://github.com/ammar/regexp_parser/blob/master/CHANGELOG.md)
-- [Commits](https://github.com/ammar/regexp_parser/compare/v2.13.4...v2.14.0)
+* Omit cleared material names from pipeline saves
 
----
-updated-dependencies:
-- dependency-name: regexp_parser
-  dependency-version: 2.14.0
-  dependency-type: indirect
-  update-type: version-update:semver-minor
-...
+Clearing an optional material name in the pipeline editor should remove it,
+not send it as an empty string for server validation. Keep nonempty names.
+Add a regression against the pipeline update payload for named SVN and Git materials.
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+* refactor: remove redundant clean-up of empty material names and destinations
 
-**File**: `server/src/main/webapp/WEB-INF/rails/Gemfile.lock` (modified, +2/-2)
+MaterialAttributes.toJSON() now omits both when empty.
+
+Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
+
+* refactor: check for empty material destinations in the same way as names
+
+Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: Chad Wilson <[REDACTED_EMAIL]>
+Co-authored-by: Claude Code <[REDACTED_EMAIL]>
+
+**File**: `server/src/main/webapp/WEB-INF/rails/webpack/models/materials/types.ts` (modified, +7/-13)
 ```diff
-@@ -123,7 +123,7 @@ GEM
-       tsort (>= 0.2)
-       zeitwerk (~> 2.6)
-     rake (13.4.2)
--    regexp_parser (2.13.4)
-+    regexp_parser (2.14.0)
-     rspec-core (3.13.7)
-       rspec-support (~> 3.13.0)
-     rspec-expectations (3.13.6)
-@@ -235,7 +235,7 @@ CHECKSUMS
-   rails-html-sanitizer (1.7.2) sha256=a21ef45b7a6639fc8e2282473c547514cb86ae271616162a946bf89148fa2424
-   railties (7.2.4) sha256=e4b754edc7b42c9f3d6cc3048832efe634d727aa59093a03bf8a78096917f121
-   rake (13.4.2) sha256=cb825b2bd5f1f8e91ca37bddb4b9aaf345551b4731da62949be002fa89283701
--  regexp_parser (2.13.4) sha256=1d0547814f57e6f00946957bd0ca201bc42f42cfb08eee89df60998aedcd8a3b
-+  regexp_parser (2.14.0) sha256=60e5a6d8b164c8d679f4526682ebcba51d6c8e2cd0f372d2999885d46704c476
-   rspec-core (3.13.7) sha256=c64ff16d9788119805cbc6a3f4b6d87cc22417c2d25976a3330de136896b5469
-   rspec-expectations (3.13.6) sha256=bf538ca6d367ff5b0d85a87fdb5c0c6038f2cd1308a0eeba07476caa02d22f35
-   rspec-mocks (3.13.9) sha256=ea5c7ff3054a6098ca6039aacef80aec69d5a8a3ef80be8fc88337359b672a30
+@@ -143,17 +143,7 @@ export class Material extends ValidatableMixin {
+   }
+ 
+   toApiPayload() {
+-    const raw = JsonUtils.toSnakeCasedObject(this);
+-
+-    if (!raw.attributes.name) {
+-      delete raw.attributes.name; // collapse empty string as undefined to avoid blowing up
+-    }
+-
+-    if (!raw.attributes.destination) {
+-      delete raw.attributes.destination; // collapse empty string as undefined to avoid blowing up
+-    }
+-
+-    return raw;
++    return JsonUtils.toSnakeCasedObject(this);
+   }
+ 
+   pacConfigFiles(pluginId: string) {
+@@ -263,9 +253,13 @@ export abstract class MaterialAttributes extends ValidatableMixin {
+   }
+ 
+   toJSON() {
+-    const serialized  = _.assign({}, this);
++    const serialized: Partial<this> = _.assign({}, this);
++    if (!this.name()) {
++      delete serialized.name;
++    }
++
+     const destination = _.get(serialized, "destination") as Stream<string> | undefined;
+-    if (_.isEmpty(destination) || _.isEmpty(destination())) {
++    if (!destination || !destination()) {
+       // @ts-ignore
+       delete serialized.destination; // collapse empty string as undefined to avoid blowing up
+     }
+```
+
+**File**: `server/src/main/webapp/WEB-INF/rails/webpack/models/pipeline_configs/spec/pipeline_config_spec.ts` (modified, +13/-1)
+```diff
+@@ -17,7 +17,7 @@
+ import {SparkRoutes} from "helpers/spark_routes";
+ import {EnvironmentVariable, EnvironmentVariables} from "models/environment_variables/types";
+ import {Filter} from "models/maintenance_mode/material";
+-import {GitMaterialAttributes, Material, PluggableScmMaterialAttributes} from "models/materials/types";
++import {GitMaterialAttributes, Material, PluggableScmMaterialAttributes, SvnMaterialAttributes} from "models/materials/types";
+ import {Job} from "models/pipeline_configs/job";
+ import {PipelineParameter} from "models/pipeline_configs/parameter";
+ import {Materials, PipelineConfig, Timer, TrackingTool} from "models/pipeline_configs/pipeline_config";
+@@ -29,6 +29,18 @@ describe("PipelineConfig model", () => {
+                                          new GitMaterialAttributes(undefined, true, "https://github.com/gocd/gocd"))];
+   const defaultStages    = [new Stage("stage1", [new Job("job1", [new ExecTask("echo", [])])])];
+ 
++  it("should omit a cleared material name when saving a pipeline", () => {
++    const svn = new SvnMaterialAttributes("old-name", true, "https://example.com/svn");
++    const git = new GitMaterialAttributes("keep-name", true, "https://example.com/repo");
++    const config = new PipelineConfig("pipeline", [new Material("svn", svn), new Material("git", git)], defaultStages);
++
++    svn.name("");
++
++    const [svnPayload, gitPayload] = config.toPutApiPayload().materials;
++    expect(Object.keys(svnPayload.attributes)).not.toContain("name");
++    expect(gitPayload.attributes.name).toBe("keep-name");
++  });
++
+   it("should include a name", () => {
+     let pip = new PipelineConfig("name", defaultMaterials, defaultStages).withGroup("foo");
+     expect(pip.isValid()).toBe(true);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14936** (2026-12-28): build(deps-ui-dev): bump regexp_parser from 2.13.4 to 2.14.0 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
-- **PR #14935** (2026-12-28): feat: clarify where secret references can be used in job environment variables (@chadlwilson)
-- **PR #14934** (2026-12-28): chore: ignore unnecessary id when creating notification filters (@chadlwilson)
-- **PR #14932** (2026-12-28): feat: clarify approval, disabling and deletion of agents (@chadlwilson)
-- **PR #14931** (2026-12-28): build(deps-ui-dev): fix loading of webpack config with webpack-cli 8 (@chadlwilson)
-- **PR #14930** (2026-12-28): build(deps): bump org.apache.activemq:activemq-broker from 6.4.0 to 6.4.1 (@dependabot[bot])
+- **PR #14964** (2026-12-31): test: wait for all schedule checks to finish when auto-scheduling pipelines (@chadlwilson)
+- **PR #14960** (closed): build(deps-ui): bump ws from 8.23.1 to 8.23.4 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
+- **PR #14959** (2026-12-31): fix: log out deleted users instead of failing with a 500 (@costajohnt)
+- **PR #14957** (2026-12-30): build(deps): bump com.bucket4j:bucket4j_jdk17-core from 8.23.0 to 8.24.0 (@dependabot[bot])
+- **PR #14953** (2026-12-29): perf: avoid reading pipeline locks when finding stage history (@chadlwilson)
+- **PR #14950** (2026-12-29): test: load Rails routes before running specs (@chadlwilson)
 
 ---
 
@@ -1041,43 +1426,47 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. group security related system properties
+## X. wait for config to be migrated before using it from newly loaded plugins
 
 **RULE**:
-When implementing operations in `base/src/main/java/com/thoughtworks/go/util/SystemEnvironment.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gocd/gocd. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `server/src/main/java/com/thoughtworks/go/config/CachedGoConfig.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gocd/gocd. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bd059854`: group security related system properties. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2a0d9e2f`: wait for config to be migrated before using it from newly loaded plugins. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `base/src/main/java/com/thoughtworks/go/util/SystemEnvironment.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/src/main/java/com/thoughtworks/go/config/CachedGoConfig.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-    public static final GoSystemProperty<Boolean> REAUTHENTICATION_ENABLED = new GoBooleanSystemProperty("go.security.reauthentication.enabled", true);
-    public static final GoSystemProperty<Long> REAUTHENTICATION_TIME_INTERVAL_IN_MILLIS = new GoLongSystemProperty("go.security.reauthentication.interval", MINUTES.toMillis(30));
-    public static final GoSystemProperty<Boolean> ENABLE_HSTS_HEADER = new GoBooleanSystemProperty("gocd.enable.hsts.header", false);
-    public static final GoSystemProperty<Long> HSTS_HEADER_MAX_AGE_IN_SECONDS = new GoLongSystemProperty("gocd.hsts.header.max.age", DAYS.toSeconds(365));
-    public static final GoSystemProperty<Boolean> HSTS_HEADER_INCLUDE_SUBDOMAINS = new GoBooleanSystemProperty("gocd.hsts.header.include.subdomains", false);
-    public static final GoSystemProperty<Boolean> HSTS_HEADER_PRELOAD = new GoBooleanSystemProperty("gocd.hsts.header.preload", false);
-    public static final GoSystemProperty<Long> EPHEMERAL_AUTO_REGISTER_KEY_EXPIRY_IN_MILLIS = new GoLongSystemProperty("gocd.ephemeral.auto.register.key.expiry.millis", MINUTES.toMillis(30));
+import java.util.concurrent.CompletableFuture;
+    private final CompletableFuture<Void> configMigrated = new CompletableFuture<>();
+    public synchronized void tryMigrateConfig() {
+        // if migration fails, the migrator logs the error and shuts down the server
+        if (goConfigHolder != null) {
+            saveValidConfigToCacheAndNotifyConfigChangeListeners(goConfigHolder);
+            configMigrated.complete(null);
+        }
+    }
+
+    /**
+     * Blocks until config has been migrated during startup. Must not be called by the thread which migrates config,
+     * including from config listeners.
+     */
+    public void awaitConfigMigration() {
+        configMigrated.join();
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-    public static final GoSystemProperty<Boolean> REAUTHENTICATION_ENABLED = new GoBooleanSystemProperty("go.security.reauthentication.enabled", true);
-    public static final GoSystemProperty<Long> REAUTHENTICATION_TIME_INTERVAL_IN_MILLIS = new GoLongSystemProperty("go.security.reauthentication.interval", MINUTES.toMillis(30));
-    public static final GoSystemProperty<Boolean> ENABLE_HSTS_HEADER = new GoBooleanSystemProperty("gocd.enable.hsts.header", false);
-    public static final GoSystemProperty<Long> HSTS_HEADER_MAX_AGE_IN_SECONDS = new GoLongSystemProperty("gocd.hsts.header.max.age", DAYS.toSeconds(365));
-    public static final GoSystemProperty<Boolean> HSTS_HEADER_INCLUDE_SUBDOMAINS = new GoBooleanSystemProperty("gocd.hsts.header.include.subdomains", false);
-    public static final GoSystemProperty<Boolean> HSTS_HEADER_PRELOAD = new GoBooleanSystemProperty("gocd.hsts.header.preload", false);
-    public static final GoSystemProperty<Long> EPHEMERAL_AUTO_REGISTER_KEY_EXPIRY_IN_MILLIS = new GoLongSystemProperty("gocd.ephemeral.auto.register.key.expiry.millis", MINUTES.toMillis(30));
+    public synchronized void upgradeConfig() {
+        saveValidConfigToCacheAndNotifyConfigChangeListeners(goConfigHolder);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bd059854` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2a0d9e2f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-31T13:03:17.085Z",
+  "last_updated": "2026-12-31T13:25:14.928Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7866,14 +7866,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gocd-gocd",
-      "content_hash": "35352ad8344541d578043eb409a161a03625e2708faaa65389267b30d58e6eb3",
-      "verified_at": "2026-12-30T03:30:49.079Z",
+      "content_hash": "254bafb7db73402497f0a7c92d1ac63592c9a0cddb19252373cea6fb6f022462",
+      "verified_at": "2026-12-31T13:23:55.972Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T03:30:49.079Z"
+      "last_updated": "2026-12-31T13:23:55.972Z"
     },
     "citusdata/citus": {
       "repository": "citusdata/citus",
@@ -8961,14 +8961,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-xudong-huang-may",
-      "content_hash": "04527a4a3ebb3bc7cb90a01eaf069ab67ebaae66ab2c2e28e96ff091dd7cd376",
-      "verified_at": "2026-12-29T12:08:53.601Z",
+      "content_hash": "20bdbca9e3825459673d13d8cfa090eb1ff3f8d27cdac31114a960a8e3557abb",
+      "verified_at": "2026-12-31T13:23:47.724Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T12:08:53.601Z"
+      "last_updated": "2026-12-31T13:23:47.724Z"
     },
     "rcbyr/keen-slider": {
       "repository": "rcbyr/keen-slider",
@@ -18846,14 +18846,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-davidau-qwen3-5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf",
-      "content_hash": "38720fe343eea5d48e817f00a2564b1f8a95dd07e6e40fc4cd9823fa7543c20d",
-      "verified_at": "2026-12-23T06:29:13.628Z",
+      "content_hash": "595500c6f65ad80e9f61aaf0f388d589876bbef5f3018f1cfc974091d1e5cc09",
+      "verified_at": "2026-12-31T13:25:14.927Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T06:29:13.628Z"
+      "last_updated": "2026-12-31T13:25:14.927Z"
     },
     "laion/clap-htsat-fused": {
       "repository": "laion/clap-htsat-fused",

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-31T13:03:27.540Z",
+  "last_updated": "2026-12-31T13:25:23.223Z",
   "total_verified_learnings": 9460,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43362,
+  "total_items": 43367,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113294,10 +113294,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gocd-gocd-technical-construction-intelligence-gocd-gocd-core-invariants.md",
       "title": "Technical Construction Intelligence: gocd/gocd Core Invariants",
       "repository": "gocd/gocd",
-      "source_version": "ab4c344e",
-      "content_hash": "a9772cfa4ede524cbb8566fab705e8d44c956e06bc7801e3277d80caa3584a28",
+      "source_version": "c2265959",
+      "content_hash": "d809ed3b99d95dd89f4f598b37fb04ec660373873aa7b7cb22e22da020f4aa58",
       "domain_letter": "H",
-      "persisted_at": "2026-12-30T03:30:49.675Z"
+      "persisted_at": "2026-12-31T13:23:56.723Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd",
@@ -113306,10 +113306,10 @@
       "relative_path": "08_VERIFICATION/gocd-gocd-verification-protocol-empirical-defect-shield-for-gocd-gocd.md",
       "title": "Verification Protocol: Empirical Defect Shield for gocd/gocd",
       "repository": "gocd/gocd",
-      "source_version": "64e49df3",
-      "content_hash": "1a77a3fe28a9b39646396cd2c13235ffabef1f3fa17526d4f9eab7325cde8523",
+      "source_version": "c2265959",
+      "content_hash": "1485e800c094f307cb12ee171ecc0617da34ad7de1873d166a720d9685cdc204",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T20:45:15.648Z"
+      "persisted_at": "2026-12-31T13:23:57.099Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants",
@@ -113367,9 +113367,9 @@
       "title": "Technical Construction Intelligence: gocd-gocd-learnings Core Invariants",
       "repository": "gocd-gocd-learnings",
       "source_version": "HEAD",
-      "content_hash": "d76bf1b01518b608267a2dbab4f53f7003f0e0f26897bbb694cce1db8815052e",
+      "content_hash": "c4894a9a1cd88f83cf05598e5c5591c07aea5056aa9aa2625af923afd03fef69",
       "domain_letter": "H",
-      "persisted_at": "2026-12-30T03:31:49.003Z"
+      "persisted_at": "2026-12-31T13:25:22.890Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd-learnings",
@@ -113379,9 +113379,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for gocd-gocd-learnings",
       "repository": "gocd-gocd-learnings",
       "source_version": "HEAD",
-      "content_hash": "f7afa6eb97a6b00f725ef4504f70ea41e867224a7d9059b70f3469170946becb",
+      "content_hash": "0a75d66a29a577d0e557b5a01cbcdd46046704b407efd5239fac7a90ce72b455",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T20:45:21.083Z"
+      "persisted_at": "2026-12-31T13:25:23.223Z"
     },
     "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants",
@@ -221816,8 +221816,8 @@
       "slug": "xudong-huang-may",
       "platform": "github",
       "source_url": "https://github.com/Xudong-Huang/may",
-      "source_version": "592a8cad",
-      "content_hash": "04527a4a3ebb3bc7cb90a01eaf069ab67ebaae66ab2c2e28e96ff091dd7cd376",
+      "source_version": "ef41d339",
+      "content_hash": "20bdbca9e3825459673d13d8cfa090eb1ff3f8d27cdac31114a960a8e3557abb",
       "dossier_path": "07_PROJECT_LEARNING/xudong-huang-may-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/xudong-huang-may-learnings.md",
       "promoted_rules": [
@@ -221890,6 +221890,11 @@
           "number": 16424,
           "title": "fix lazy head-block init data race found by Miri",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16791,
+          "title": "restore smallvec 2.0.0 dependency",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -221897,7 +221902,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T12:08:52.821Z",
+      "verified_at": "2026-12-31T13:23:47.218Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -221939,10 +221944,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-xudong-huang-may-architecture-intelligence-xudong-huang-may-core-invariants.md",
       "title": "Architecture Intelligence: Xudong-Huang/may Core Invariants",
       "repository": "Xudong-Huang/may",
-      "source_version": "592a8cad",
-      "content_hash": "a62919aa001e107678a2034b2522efa77aa76272f43642231d850ff15080279a",
+      "source_version": "ef41d339",
+      "content_hash": "0ee80a1b2e4bdcf73319d09a1755765e673786821499fb4865ff5371e5e7ffd3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T12:08:54.825Z"
+      "persisted_at": "2026-12-31T13:23:48.501Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-xudong-huang-may": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-xudong-huang-may",
@@ -221951,10 +221956,10 @@
       "relative_path": "08_VERIFICATION/xudong-huang-may-verification-protocol-empirical-defect-shield-for-xudong-huang-.md",
       "title": "Verification Protocol: Empirical Defect Shield for Xudong-Huang/may",
       "repository": "Xudong-Huang/may",
-      "source_version": "52ef96d3",
-      "content_hash": "e303fc67c25a8cff93f3b4257a838156acd3ee53f9a101259a048ddb02be9071",
+      "source_version": "ef41d339",
+      "content_hash": "1361c6e46adbbada9e96c63c29ea5af63cd5974288a83828ccc323a5c3ab3175",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T10:40:47.763Z"
+      "persisted_at": "2026-12-31T13:23:48.866Z"
     },
     "learn-github-faridsafi-react-native-gifted-chat": {
       "learning_id": "learn-github-faridsafi-react-native-gifted-chat",
@@ -222345,9 +222350,9 @@
       "title": "Architecture Intelligence: xudong-huang-may-learnings Core Invariants",
       "repository": "xudong-huang-may-learnings",
       "source_version": "HEAD",
-      "content_hash": "61451f2d96aa0a2f813b6c6d35a438a19c36abf613087dcc5c4aa498b06f89e2",
+      "content_hash": "2a09337f049648bce1c39b72844f2532f135c06b9ec769c212ab634247c8271c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T12:09:07.522Z"
+      "persisted_at": "2026-12-31T13:25:19.710Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-xudong-huang-may-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-xudong-huang-may-learnings",
@@ -222357,9 +222362,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for xudong-huang-may-learnings",
       "repository": "xudong-huang-may-learnings",
       "source_version": "HEAD",
-      "content_hash": "a58c4932dd1de774178245469b081af5ad3adc90f7c1d708a0b603bbe4bd33ba",
+      "content_hash": "1e592e43af7aa383939f5f8280062f6ec73b9e343926f3c3c34915b99f7634eb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T12:09:08.096Z"
+      "persisted_at": "2026-12-31T13:25:20.038Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-amazon-chronos-2-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-amazon-chronos-2-learnings-core-invariants",
@@ -238572,7 +238577,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF",
       "source_version": "hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf",
-      "content_hash": "38720fe343eea5d48e817f00a2564b1f8a95dd07e6e40fc4cd9823fa7543c20d",
+      "content_hash": "595500c6f65ad80e9f61aaf0f388d589876bbef5f3018f1cfc974091d1e5cc09",
       "dossier_path": "07_PROJECT_LEARNING/hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf-learnings.md",
       "promoted_rules": [
@@ -238612,7 +238617,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T06:29:13.073Z",
+      "verified_at": "2026-12-31T13:25:14.477Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -256251,8 +256256,8 @@
       "slug": "gocd-gocd",
       "platform": "github",
       "source_url": "https://github.com/gocd/gocd",
-      "source_version": "ab4c344e",
-      "content_hash": "35352ad8344541d578043eb409a161a03625e2708faaa65389267b30d58e6eb3",
+      "source_version": "c2265959",
+      "content_hash": "254bafb7db73402497f0a7c92d1ac63592c9a0cddb19252373cea6fb6f022462",
       "dossier_path": "07_PROJECT_LEARNING/gocd-gocd-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gocd-gocd-learnings.md",
       "promoted_rules": [
@@ -256450,6 +256455,11 @@
           "number": 16317,
           "title": "group security related system properties",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16792,
+          "title": "wait for config to be migrated before using it from newly loaded plugins",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -256457,7 +256467,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T03:30:48.505Z",
+      "verified_at": "2026-12-31T13:23:55.546Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -350621,9 +350631,9 @@
       "title": "Research & Knowledge Intelligence: DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF Core Invariants",
       "repository": "DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF",
       "source_version": "hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf",
-      "content_hash": "cb7240691762154709256a390ab3be5c29754c08f698a1a082b28eb60c1ccc16",
+      "content_hash": "5198524fe20997af42c090bf580feeb715b47b629e531f674b0f80acf986f9ee",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T06:29:14.073Z"
+      "persisted_at": "2026-12-31T13:25:15.318Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-davidau-qwen3-5-9b-the-defiant-fable-uncensor": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-davidau-qwen3-5-9b-the-defiant-fable-uncensor",
@@ -350633,9 +350643,9 @@
       "title": "Research & Knowledge Intelligence: hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf-learnings Core Invariants",
       "repository": "hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "4c09dced283e4bd7bd9c6acfe9aa2917db81a09c849d02a6818705cbd7798fa2",
+      "content_hash": "62091de9864135b8ed1855fd5a9c119d2f720b3a2e1a6e8e08ae04d226d33f22",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T06:29:27.680Z"
+      "persisted_at": "2026-12-31T13:25:20.874Z"
     },
     "candidate_directive-nuc-132-rust-string-boundary-method-aliases": {
       "item_id": "candidate_directive-nuc-132-rust-string-boundary-method-aliases",
@@ -612140,6 +612150,70 @@
       "content_hash": "d00012ad15ef931774f0600b64a246d72420ae3670399b7abf387d32b367c926",
       "domain_letter": "G",
       "persisted_at": "2026-12-31T13:03:26.442Z"
+    },
+    "rule-16791": {
+      "learning_id": "rule-16791",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16791,
+      "title": "restore smallvec 2.0.0 dependency",
+      "source_url": "https://github.com/Xudong-Huang/may",
+      "source_version": "ef41d339",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T13:23:47.218Z"
+    },
+    "candidate_directive-restore-smallvec-2-0-0-dependency": {
+      "item_id": "candidate_directive-restore-smallvec-2-0-0-dependency",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HJPX-restore-smallvec-2-0-0-dependency.md",
+      "title": "restore smallvec 2.0.0 dependency",
+      "repository": "Xudong-Huang/may",
+      "source_version": "ef41d339",
+      "content_hash": "ade2013f582833ac72ca6adc3bf1b2cb1eb8aebed83401682a4257efd5987a78",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-31T13:23:48.118Z"
+    },
+    "rule-16792": {
+      "learning_id": "rule-16792",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16792,
+      "title": "wait for config to be migrated before using it from newly loaded plugins",
+      "source_url": "https://github.com/gocd/gocd",
+      "source_version": "c2265959",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T13:23:55.546Z"
+    },
+    "candidate_directive-wait-for-config-to-be-migrated-before-using-it-from-newly-loaded-plugins": {
+      "item_id": "candidate_directive-wait-for-config-to-be-migrated-before-using-it-from-newly-loaded-plugins",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JKJJ-wait-for-config-to-be-migrated-before-using-it-from-newly-loaded-plugins.md",
+      "title": "wait for config to be migrated before using it from newly loaded plugins",
+      "repository": "gocd-gocd-learnings",
+      "source_version": "HEAD",
+      "content_hash": "98ed6e9cf26032a04fd1b1e17e8629d4d6a4a7e853a204610280e6b1acf7eddf",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T13:25:22.495Z"
+    },
+    "candidate_directive-build-restore-smallvec-2-0-0-dependency": {
+      "item_id": "candidate_directive-build-restore-smallvec-2-0-0-dependency",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JI45-build-restore-smallvec-2-0-0-dependency.md",
+      "title": "build): restore smallvec 2.0.0 dependency",
+      "repository": "xudong-huang-may-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e28d43164f07a80513a623ad09cf951186466ac6ac06c99ad010cef9feac7fdb",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-31T13:25:19.350Z"
     }
   },
   "ai-builder-brain": {

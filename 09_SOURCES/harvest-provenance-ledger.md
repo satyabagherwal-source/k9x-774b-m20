@@ -23136,3 +23136,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-edge0-edge0-145b-nvfp4` | `https://huggingface.co/Edge0/Edge0-145B-NVFP4` | `hf-edge0-e` | Multi-dimensional audit evidence | 2026-12-31T13:03:01.231Z |
 | `learn-github-ntex-rs-ntex` | `https://github.com/ntex-rs/ntex` | `cf3f79fd` | Multi-dimensional audit evidence | 2026-12-31T13:03:04.056Z |
 | `learn-github-lioensky-vcptoolbox` | `https://github.com/lioensky/VCPToolBox` | `afa56d3a` | Multi-dimensional audit evidence | 2026-12-31T13:03:17.073Z |
+| `learn-github-xudong-huang-may` | `https://github.com/Xudong-Huang/may` | `ef41d339` | Multi-dimensional audit evidence | 2026-12-31T13:23:47.715Z |
+| `learn-github-gocd-gocd` | `https://github.com/gocd/gocd` | `c2265959` | Multi-dimensional audit evidence | 2026-12-31T13:23:55.962Z |
+| `learn-huggingface-davidau-qwen3-5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf` | `https://huggingface.co/DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF` | `hf-davidau` | Multi-dimensional audit evidence | 2026-12-31T13:25:14.918Z |

@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-31T13:03:21.637Z",
-    "lastVerified": "2026-12-31T13:03:21.637Z",
+    "lastChecked": "2026-12-31T13:25:18.181Z",
+    "lastVerified": "2026-12-31T13:25:18.181Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -281,9 +281,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-31T12:00:35.073Z",
+    "lastChecked": "2026-12-31T13:23:56.270Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-31T12:00:35.073Z"
+    "lastVerified": "2026-12-31T13:23:56.270Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1492,9 +1492,9 @@
   "lunasec-io-lunasec": {
     "name": "lunasec",
     "officialUrl": "https://github.com/lunasec-io/lunasec",
-    "lastChecked": "2026-12-31T04:03:15.452Z",
+    "lastChecked": "2026-12-31T13:23:52.354Z",
     "revisionIdentifier": "c6bb0762",
-    "lastVerified": "2026-12-31T04:03:15.452Z"
+    "lastVerified": "2026-12-31T13:23:52.354Z"
   },
   "seaql-sea-orm": {
     "name": "SeaQL/sea-orm",
@@ -3172,9 +3172,9 @@
   "vearch-vearch": {
     "name": "vearch",
     "officialUrl": "https://github.com/vearch/vearch",
-    "lastChecked": "2026-12-30T00:12:33.825Z",
+    "lastChecked": "2026-12-31T13:23:53.571Z",
     "revisionIdentifier": "bae78b18",
-    "lastVerified": "2026-12-30T00:12:33.825Z"
+    "lastVerified": "2026-12-31T13:23:53.571Z"
   },
   "orf-gping": {
     "name": "gping",
@@ -5298,9 +5298,9 @@
   "learnapollo-learnapollo": {
     "name": "learnapollo",
     "officialUrl": "https://github.com/learnapollo/learnapollo",
-    "lastChecked": "2026-12-27T07:21:30.194Z",
+    "lastChecked": "2026-12-31T13:23:46.177Z",
     "revisionIdentifier": "dea1677e",
-    "lastVerified": "2026-12-27T07:21:30.194Z"
+    "lastVerified": "2026-12-31T13:23:46.177Z"
   },
   "orange-cyberdefense-goad": {
     "name": "GOAD",
@@ -5352,14 +5352,14 @@
     "officialUrl": "https://github.com/gocd/gocd",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-30T03:30:47.806Z",
-    "lastVerified": "2026-12-30T03:30:47.806Z",
+    "lastChecked": "2026-12-31T13:23:54.084Z",
+    "lastVerified": "2026-12-31T13:23:54.084Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-gocd-gocd",
-    "contentHash": "35352ad8344541d578043eb409a161a03625e2708faaa65389267b30d58e6eb3",
-    "promotedRulesCount": 0,
-    "recentFixesCount": 12,
+    "contentHash": "254bafb7db73402497f0a7c92d1ac63592c9a0cddb19252373cea6fb6f022462",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 13,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5703,12 +5703,12 @@
     "officialUrl": "https://github.com/Xudong-Huang/may",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-29T12:08:50.707Z",
-    "lastVerified": "2026-12-29T12:08:50.707Z",
+    "lastChecked": "2026-12-31T13:23:45.515Z",
+    "lastVerified": "2026-12-31T13:23:45.515Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-xudong-huang-may",
-    "contentHash": "04527a4a3ebb3bc7cb90a01eaf069ab67ebaae66ab2c2e28e96ff091dd7cd376",
+    "contentHash": "20bdbca9e3825459673d13d8cfa090eb1ff3f8d27cdac31114a960a8e3557abb",
     "promotedRulesCount": 1,
     "recentFixesCount": 2,
     "closedIssuesCount": 1,
@@ -14444,6 +14444,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-edge0-edge0-145b-nvfp4",
     "contentHash": "804e38eaea3ba0cab78a8b90ea454c3bddec59b1e710e59b7aa6daf55f92c46f",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf": {
+    "name": "DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF",
+    "officialUrl": "https://huggingface.co/DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-31T13:23:43.929Z",
+    "lastVerified": "2026-12-31T13:23:43.929Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-davidau-qwen3-5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf",
+    "contentHash": "595500c6f65ad80e9f61aaf0f388d589876bbef5f3018f1cfc974091d1e5cc09",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
