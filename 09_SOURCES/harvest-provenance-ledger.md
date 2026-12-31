@@ -23159,3 +23159,6 @@ Every entry in this ledger must capture:
 | `learn-github-callstack-agent-device` | `https://github.com/callstack/agent-device` | `a11fa3eb` | Multi-dimensional audit evidence | 2026-12-31T15:09:37.634Z |
 | `learn-github-octodns-octodns` | `https://github.com/octodns/octodns` | `47e928a3` | Multi-dimensional audit evidence | 2026-12-31T15:09:39.824Z |
 | `learn-github-doobidoo-mcp-memory-service` | `https://github.com/doobidoo/mcp-memory-service` | `770c8f1a` | Multi-dimensional audit evidence | 2026-12-31T15:09:43.946Z |
+| `learn-huggingface-autotrust-autotrust-decider-pro-vision-27b` | `https://huggingface.co/autotrust/AutoTrust-Decider-Pro-Vision-27B` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-31T15:29:15.366Z |
+| `learn-github-checkmarx-kics` | `https://github.com/Checkmarx/kics` | `8eeb08a1` | Multi-dimensional audit evidence | 2026-12-31T15:29:26.512Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `db77dec4` | Multi-dimensional audit evidence | 2026-12-31T15:29:32.028Z |

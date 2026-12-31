@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-30T03:46:16.211Z",
+  "timestamp": "2026-12-31T15:29:45.997Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dathere-qsv-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dathere-qsv-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-30T03:46:16.211Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-31T15:29:45.997Z`  
 > **Learning ID**: `LEARN-EVO-dathere-qsv-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dathere-qsv-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `eddce439`  
+> **Source Version**: `db77dec4`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-30T03:46:03.666Z  
+> **Timestamp**: 2026-12-31T15:29:29.527Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T03:46:03.660Z  
+> **Harvest Timestamp**: 2026-12-31T15:29:29.519Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2252,254 +2252,251 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f3ebbd9b` (2026-12-30)
-**Commit Message**: fix(foreach): quote arguments in the dry-run output (#5281)
+### Incident Patch 1: `db77dec4` (2026-12-31)
+**Commit Message**: fix(tojsonl): keep each column's type when column names repeat (#5293)
 
-* fix(foreach): quote arguments in the dry-run output
+* fix(tojsonl): keep each column's type when column names repeat
+
+The inferred types were kept in a map keyed by column name but read by
+position. A repeated name left fewer types than columns, so the columns after
+it got the type of a later one, and the last ones had none and were written as
+null. A text column could get a number's type and be written without quotes,
+which isn't valid JSON.
+
+infer_schema_from_stats now returns one entry per column. schema still collects
+them into a map, so its output doesn't change. Columns that share a name aren't
+read as booleans, because the value list used for that is kept by name.
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-* docs(changelog): add PR number
+* docs(changelog): cite #5293
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* docs(tojsonl): note the boolean change and fix the duplicate-name warning
+
+The warning said duplicate names collapse onto a single key. That is true of
+schema, but tojsonl writes both keys.
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ---------
 
+Co-authored-by: fearlessbearman <[REDACTED_EMAIL]>
 Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
+Co-aut
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -46,6 +46,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- 
- ### Changed
- 
-+- `foreach --dry-run` quotes arguments that have spaces or other special characters, so the preview shows where each argument ends. It printed `rm my file.txt` for a file named `my file.txt`, and a saved dry run used as a script deleted `my` and `file.txt`. It now prints `rm 'my file.txt'`. The quoting is for a POSIX shell (`sh`), also on Windows. Arguments that need no quotes are printed as before. ([#5281](https://github.com/dathere/qsv/pull/5281))
- - `validate` lists the allowed values, with their `title`s, when a cell matches none of the coded values in a `oneOf` or `anyOf`: `9 is not one of 1 (Active), 2 (Offline) or null` instead of `9 is not valid under any of the schemas listed in the 'oneOf' keyword`. Scripts that match the old text need updating ([#5280](https://github.com/dathere/qsv/pull/5280), part of [#5269](https://github.com/dathere/qsv/issues/5269)).
- - `diff` now uses [`qsv-diff`](https://crates.io/crates/qsv-diff) 0.2, our fork of `csv-diff`, which has the speedup and several of the `diff` fixes in this release ([#5244](https://github.com/dathere/qsv/pull/5244)).
- - `diff` compares CSVs faster, because `qsv-diff` passes rows between threads in batches of 256. In its own benchmarks, comparing two 1M-row, 9-column CSVs took 13 to 29% less time, with the same peak memory. Output is unchanged ([qsv-diff#13](https://github.com/dathere/qsv-diff/pull/13), [#5243](https://github.com/dathere/qsv/pull/5243)).
+@@ -152,6 +152,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - `split --chunks` on an indexed CSV no longer fails with "invalid record index" when the rows fill fewer chunks than requested (e.g. 10 rows in 6 chunks). It could stop before writing every row: 1,000 rows in 300 chunks left some of them out. It now writes the same files as without an index ([#5232](https://github.com/dathere/qsv/pull/5232)).
+ - `stats --weight --percentiles` no longer returns the value one rank too high when a percentile falls exactly on a cumulative-weight boundary. Float rounding made the target slightly too large (`0.07 × 100` is `7.000000000000001`), so with unit weights on 1..100, p7, p14, p28, p55 and p56 returned 8, 15, 29, 56 and 57. The target is now the smaller of `p / 100 × total` and `p × total / 100`, which is exact for integer weights, and p100 is the total weight itself. With fractional weights a percentile on an exact boundary can still land one rank late, because the running sum of the weights rounds too ([#5226](https://github.com/dathere/qsv/pull/5226), fixes [#5225](https://github.com/dathere/qsv/issues/5225)).
+ - `cat rowskey` now stops before writing a record with non-empty fields beyond its own file’s header. It used to silently discard those values. Use `--flexible` to keep that behavior. Extra empty fields are still ignored, short records are padded, and `--no-headers` keeps every field ([#5220](https://github.com/dathere/qsv/pull/5220)).
++- `tojsonl`: if two columns had the same name, the columns after them got each other's types and the last ones were written as `null`, with exit code 0. A text column could also get a number's type and be written without quotes (`"note":first`), which isn't valid JSON. Every column now keeps its own type and values. Columns that share a name are no longer converted to booleans ([#5293](https://github.com/dathere/qsv/pull/5293)).
+ - `tojsonl` no longer turns a two-value text column into booleans when one value is `1`, `t`, `true`, `y` or `yes`. Any other text was treated like an empty value, so `1`/`pending` became `true`/`false` and `pending` was lost. An empty value still counts as false, but literal text such as `NULL` or `N/A` no longer does: `1`/`NULL` and `y`/`NA` columns, which used to become booleans, now stay strings ([#5233](https://github.com/dathere/qsv/pull/5233)).
+ - `tojsonl` writes `00` in an integer column as `0`. It was written as is, which isn't valid JSON ([#5233](https://github.com/dathere/qsv/pull/5233)).
+ - `rename --pairwise` no longer renames columns by position when it can't use the pairs. With `id,dob` as headers, `--pairwise ID,birthdate` relabeled both columns instead of reporting that there is no `ID` column. It is now an error when none of the old names exist, or when the number of names is odd. If only some are missing, the rest are still renamed, and a warning lists the ones that were skipped. Quoted names that contain commas now work too, e.g. `--pairwise '"Name, full",name'` ([#5246](https://github.com/dathere/qsv/pull/5246)).
 ```
 
-**File**: `docs/help/foreach.md` (modified, +1/-1)
+**File**: `src/cmd/schema.rs` (modified, +14/-12)
 ```diff
-@@ -73,7 +73,7 @@ qsv foreach --help
- |--------|------|-------------|--------|
- | &nbsp;`‑u,`<br>`‑‑unify`&nbsp; | flag | If the output of the executed command is a CSV, unify the result by skipping headers on each subsequent command. Does not work when --dry-run is true. The first child's CSV header row becomes canonical; later children are expected to produce the same schema. |  |
- | &nbsp;`‑c,`<br>`‑‑new‑column`&nbsp; | string | If unifying, add a new column with given name and copying the value of the current input file line. |  |
--| &nbsp;`‑‑dry‑run`&nbsp; | string | If set to true (the default for safety reasons), the commands are sent to stdout instead of executing them. If set to a file, the commands will be written to the specified text file instead of executing them. The file is only created after all flag validation succeeds, so a conflicting flag combination will not truncate an existing file. Only if set to false will the commands be actually executed. | `true` |
-+| &nbsp;`‑‑dry‑run`&nbsp; | string | If set to true (the default for safety reasons), the commands are sent to stdout instead of executing them. If set to a file, the commands will be written to the specified text file instead of executing them. The file is only created after all flag validation succeeds, so a conflicting flag combination will not truncate an existing file. Arguments with spaces or other special characters are quoted for a POSIX shell (sh), so the file can be run as a script. Only if set to false will the commands be actually executed. | `true` |
+@@ -237,7 +237,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+     // build schema for each field by their inferred type, min/max value/length, and unique values
+     let mut properties_map: Map<String, Value> =
+         match infer_schema_from_stats(&args, &input_filename, false, true) {
+-            Ok(map) => map,
++            Ok(fields) => fields.into_iter().collect(),
+             Err(e) => {
+                 return fail_clierror!(
+                     "Failed to infer schema via stats and frequency from {input_filename}: {e}"
+@@ -310,8 +310,9 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+     Ok(())
+ }
  
- <a name="common-options"></a>
+-/// Builds JSON MAP object that corresponds to the "properties" object of JSON Schema (Draft
+-/// 2020-12) by looking at CSV value stats Supported JSON Schema validation vocabularies:
++/// Builds the entries of the "properties" object of JSON Schema (Draft 2020-12), one per CSV column
++/// and in column order, by looking at CSV value stats. Columns that share a name each get an entry.
++/// Supported JSON Schema validation vocabularies:
+ ///  * type
+ ///    - "null", "boolean", "number", "integer", or "string", with built-in support for date/datetime
+ ///      as "string" with "format" constraint (<https://json-schema.org/draft/2020-12/json-schema-validation#section-7.3.1>)
+@@ -326,13 +327,14 @@ pub fn infer_schema_from_stats(
+     input_filename: &str,
+     quiet: bool,
+     infer_unicode_lengths: bool,
+-) -> CliResult<Map<String, Value>> {
++) -> CliResult<Vec<(String, Value)>> {
+     // invoke cmd::stats
+     let (csv_fields, csv_stats) = util::get_stats_records(args, StatsMode::Schema)?;
  
+     // Name-keyed outputs (this command's JSON Schema `properties`, and tojsonl's JSON
+     // objects — both reach here via this shared fn) cannot represent two columns sharing a
+-    // name: the duplicates silently collapse onto a single key. Warn (once per duplicated
++    // name: schema keeps only the last one, and tojsonl writes both keys, of which most JSON
++    // parsers keep only the last. Warn (once per duplicated
+     // name) so the result isn't trusted blindly. Only meaningful when headers are in use
+     // (with --no-headers the "names" are the first data row).
+     if !quiet && !args.flag_no_headers {
+@@ -348,8 +350,8 @@ pub fn infer_schema_from_stats(
+         }
+         if !dupes.is_empty() {
+             wwarn!(
+-                "Duplicate column name(s) detected ({}). Name-keyed output collapses them onto a \
+-                 single key, so the result is unreliable for these columns.",
++                "Duplicate column name(s) detected ({}). Name-keyed output can't tell them apart, \
++                 so the result is unreliable for these columns.",
+                 dupes.join(", ")
+             );
+         }
+@@ -386,8 +388,8 @@ pub fn infer_schema_from_stats(
+     };
+     let unicode_lengths = unicode_length_bounds(args, &unicode_columns)?;
+ 
+-    // map holds "properties" object of json schema
+-    let mut properties_map: Map<String, Value> = Map::with_capacity(csv_fields.len());
++    // the entries of the "properties" object of the json schema, one per column
++    let mut properties: Vec<(String, Value)> = Vec::with_capacity(csv_fields.len());
+ 
+     // amortize memory allocations
+     let mut field_map: Map<String, Value> = Map::with_capacity(10);
+@@ -398,7 +400,7 @@ pub fn infer_schema_from_stats(
+     let mut col_null_count;
+     let empty_string = String::new();
+ 
+-    // generate definition for each CSV column/field and add to properties_map
++    // generate definition for each CSV column/field and add to properties
+     for (i, csv_field) in csv_fields.iter().enumerate() {
+         // convert csv header to string
+         header_string = convert_to_string(csv_field)?;
+@@ -632,10 +634,10 @@ pub fn infer_schema_from_stats(
+         }
+ 
+         // add current field definition to properties map
+-        properties_map.insert(header_string, Value::Object(field_map.clone()));
++        properties.push((header_string, Value::Object(field_map.clone())));
+     }
+ 
+-    Ok(properties_map)
++    Ok(properties)
+ }
+ 
+ /// (min, max) length in characters of each column in `columns`, keyed by column index.
 ```
 
-**File**: `src/cmd/foreach.rs` (modified, +35/-6)
+**File**: `src/cmd/tojsonl.rs` (modified, +14/-5)
 ```diff
-@@ -69,6 +69,8 @@ foreach options:
-                                text file instead of executing them. The file is only created
-                                after all flag validation succeeds, so a conflicting flag
-                                combination will not truncate an existing file.
-+                               Arguments with spaces or other special characters are quoted
-+                               for a POSIX shell (sh), so the file can be run as a script.
-                                Only if set to false will the commands be actually executed.
-                                [default: true]
+@@ -49,6 +49,7 @@ Common options:
+ "#;
  
-@@ -84,6 +86,7 @@ Common options:
- #[cfg(target_family = "unix")]
- use std::os::unix::ffi::OsStringExt;
  use std::{
-+    borrow::Cow,
-     ffi::OsString,
-     io::{self, BufReader, BufWriter, Write},
-     process::{Command, Stdio},
-@@ -114,6 +117,31 @@ struct Args {
-     flag_progressbar: bool,
- }
++    collections::HashSet,
+     fmt::Write,
+     fs::File,
+     io::{self, BufWriter, Write as IoWrite},
+@@ -61,7 +62,7 @@ use rayon::{
+     prelude::IntoParallelRefIterator,
+ };
+ use serde::Deserialize;
+-use serde_json::{Map, Value};
++use serde_json::Value;
+ use strum_macros::EnumString;
  
-+/// Quote an argument for a POSIX shell, so dry-run output shows where each argument ends and
-+/// can be run as a script. Arguments that need no quotes are returned as they are.
-+fn sh_quote(arg: &[u8], is_program: bool) -> Cow<'_, [u8]> {
-+    let is_plain = |b: &u8| {
-+        b.is_ascii_alphanumeric()
-+            || b"_-./:@%+,".contains(b)
-+            // `A=b` in place of the program would be a variable assignment
-+            || (*b == b'=' && !is_program)
-+    };
-+    if !arg.is_empty() && arg.iter().all(is_plain) {
-+        return Cow::Borrowed(arg);
-+    }
-+    let mut quoted = Vec::with_capacity(arg.len() + 2);
-+    quoted.push(b'\'');
-+    for &b in arg {
-+        if b == b'\'' {
-+            quoted.extend_from_slice(br"'\''");
-+        } else {
-+            quoted.push(b);
-+        }
-+    }
-+    quoted.push(b'\'');
-+    Cow::Owned(quoted)
-+}
+ use super::schema::infer_schema_from_stats;
+@@ -166,9 +167,9 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+         flag_output:          None,
+     };
+     // build schema for each field by their inferred type, min/max value/length, and unique values
+-    let properties_map: Map<String, Value> =
++    let fields =
+         match infer_schema_from_stats(&schema_args, &input_filename, args.flag_quiet, false) {
+-            Ok(map) => map,
++            Ok(fields) => fields,
+             Err(e) => {
+                 return fail_clierror!("Failed to infer field types: {e}");
+             },
+@@ -205,9 +206,17 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+ 
+     let mut lowercase_buffer = String::new();
+ 
++    // columns that share a name also share an enum, so it can't tell if they're boolean
++    let mut seen = HashSet::with_capacity(fields.len());
++    let duplicate_names: HashSet<&str> = fields
++        .iter()
++        .map(|(name, _)| name.as_str())
++        .filter(|name| !seen.insert(*name))
++        .collect();
 +
- /// Strip outer matching quotes if present. The splitter regex guarantees that
- /// quoted tokens have the same opening and closing quote character, so a
- /// one-byte check on each end is enough — no second regex pass.
-@@ -245,7 +273,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-         }
-         let current_value = &record[column_index];
+     // create a vec lookup about inferred field data types
+     let mut field_type_vec: Vec<JsonlType> = Vec::with_capacity(headers.len());
+-    for (_field_name, field_def) in &properties_map {
++    for (field_name, field_def) in &fields {
+         let Some(field_map) = field_def.as_object() else {
+             return fail!("Cannot create field map");
+         };
+@@ -216,7 +225,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
  
--        let mut command_pieces: Vec<Vec<u8>> = if value_is_command {
-+        let command_pieces: Vec<Vec<u8>> = if value_is_command {
-             splitter_pattern
-                 .find_iter(current_value)
-                 .map(|token| strip_outer_quotes(token.as_bytes()).to_vec())
-@@ -276,11 +304,12 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-         }
+         // log::debug!("prelim_type: {prelim_type} field_values_enum: {field_values_enum:?}");
  
-         if is_dry_run {
--            // a command without arguments still gets the space after the program
--            if command_pieces.len() == 1 {
--                command_pieces.push(Vec::new());
--            }
--            dry_run_file.write_all(&command_pieces.join(&b' '))?;
-+            let quoted: Vec<Cow<[u8]>> = command_pieces
-+                .iter()
-+                .enumerate()
-+                .map(|(i, piece)| sh_quote(piece, i == 0))
-+                .collect();
-+            dry_run_file.write_all(&quoted.join(&b' '))?;
-             dry_run_file.write_all(b"\n")?;
-             continue;
-         }
+-        if !no_boolean {
++        if !no_boolean && !duplicate_names.contains(field_name.as_str()) {
+             // check if a field has a boolean data type
+             // by checking its enum constraint
+             if let Some(domain) = field_values_enum
 ```
 
-**File**: `tests/test_foreach.rs` (modified, +76/-9)
+**File**: `tests/test_tojsonl.rs` (modified, +26/-1)
 ```diff
-@@ -30,8 +30,8 @@ fn foreach_dry_run() {
-     cmd.arg("name").arg("echo 'NAME = {}'").arg("data.csv");
- 
-     let got: String = wrk.stdout(&mut cmd);
--    let expected = r#"echo NAME = John
--echo NAME = Mary"#;
-+    let expected = r#"echo 'NAME = John'
-+echo 'NAME = Mary'"#;
-     assert_eq!(got, expected);
+@@ -828,7 +828,7 @@ fn tojsonl_4410_legacy_cache_missing_field_key() {
+ #[test]
+ #[serial]
+ fn tojsonl_duplicate_headers_warns() {
+-    // Duplicate column names collapse into a single JSON key; warn the user.
++    // Most JSON parsers keep only one of the duplicate keys; warn the user.
+     let wrk = Workdir::new("tojsonl_duplicate_headers_warns");
+     wrk.create(
+         "in.csv",
+@@ -857,6 +857,31 @@ fn tojsonl_duplicate_headers_warns() {
+     );
  }
  
-@@ -71,8 +71,8 @@ fn foreach_multiple_braces_dry_run() {
-         .args(["--dry-run", "true"]);
- 
-     let got: String = wrk.stdout(&mut cmd);
--    let expected = r#"echo NAME = John, John, John
--echo NAME = Mary, Mary, Mary"#;
-+    let expected = r#"echo 'NAME = John, John, John'
-+echo 'NAME = Mary, Mary, Mary'"#;
-     assert_eq!(got, expected);
- }
- 
-@@ -126,10 +126,10 @@ fn foreach_special_chars_1171_dry_run() {
-         .args(["--dry-run", "true"]);
- 
-     let got: String = wrk.stdout(&mut cmd);
--    let expected = r#"echo dig +short omadhina.co.NA a
--echo dig +short https://www.google.com a
--echo dig +short www.apple.com a
--echo dig +short https://civic-data-ecosystem.github.io a"#;
-+    let expected = r#"echo 'dig +short omadhina.co.NA a'
-+echo 'dig +short https://www.google.com a'
-+echo 'dig +short www.apple.com a'
-+echo 'dig +short https://civic-data-ecosystem.github.io a'"#;
- 
-     assert_eq!(got, expected);
- }
-@@ -545,7 +545,7 @@ fn foreach_value_is_the_command() {
-     let mut cmd = wrk.command("foreach");
-     cmd.arg("cmd").arg("{}").arg("data.csv");
-     let got: String = wrk.stdout_on_success(&mut cmd);
--    assert_eq!(got, "echo a b c");
-+    assert_eq!(got, "echo 'a b' c");
- }
- 
- // The empty value used to be left out, so "last" became the first argument.
-@@ -563,3 +563,70 @@ fn foreach_empty_value_is_an_empty_argument() {
-     let got: String = wrk.stdout(&mut cmd);
-     assert_eq!(got, "[][last]");
- }
-+
-+// A saved dry run has to do the same as the real run when it's used as a script.
 +#[test]
-+#[cfg(target_family = "unix")]
-+fn foreach_dry_run_file_runs_as_script() {
-+    let wrk = Workdir::new("foreach_dry_run_file_runs_as_script");
++fn tojsonl_duplicate_headers_keep_types_and_values() {
++    // types were looked up by position in a map keyed by name, so after a duplicate name each
++    // column got the type of a later one (`"note":first`) and the last columns were written as null
++    let wrk = Workdir::new("tojsonl_duplicate_headers_keep_types_and_values");
 +    wrk.create(
-+        "data.csv",
++        "in.csv",
 +        vec![
-+            svec!["v"],
-+            svec!["my file.txt"],
-+            svec!["it's"],
-+            svec![""],
-+            svec!["$HOME `id` $(id)"],
-+            svec!["a; echo b > c & d | e"],
-+            svec!["*"],
-+            svec!["~"],
-+            svec!["#x"],
-+            svec!["say \"hi\" \\"],
-+            svec!["café"],
-+            svec!["two\nlines"],
-+            svec!["k=v"],
++            svec!["id", "note", "note", "n", "city"],
++            svec!["1", "x", "true", "5", "Halifax"],
++            svec!["2", "y", "false", "6", "Dartmouth"],
++            svec!["3", "z", "true", "7", ""],
 +        ],
 +    );
-+    let command = r#"printf '[%s]' {} "a b" x{}y end"#;
 +
-+    let mut cmd = wrk.command("foreach");
-+    cmd.args(["v", command, "data.csv", "--dry-run", "false"]);
-+    let real: String = wrk.stdout(&mut cmd);
++    let mut cmd = wrk.command("tojsonl");
++    cmd.arg("in.csv");
 +
-+    let mut cmd = wrk.command("foreach");
-+    cmd.args(["v", command, "data.csv", "--dry-run", "dryrun.sh"]);
-+    wrk.assert_success(&mut cmd);
-+
-+    let mut sh = std::process::Command::new("sh");
-+    sh.arg("dryrun.sh").current_dir(wrk.path("."));
-+    let script: String = wrk.stdout(&mut sh);
-+
-+    assert!(real.starts_with("[my file.txt][a b][xmy file.txty][end]"));
-+    assert_eq!(script, real);
++    let got: String = wrk.stdout_on_success(&mut cmd);
++    let expected = r#"{"id":1,"note":"x","note":"true","n":5,"city":"Halifax"}
++{"id":2,"note":"y","note":"false","n":6,"city":"Dartmouth"}
++{"id":3,"note":"z","note":"true","n":7,"city":null}"#;
++    assert_eq!(got, expected);
 +}
 +
-+#[test]
-+fn foreach_dry_run_quotes_only_when_needed() {
-+    let wrk = Workdir::new("foreach_dry_run_quotes_only_when_needed");
-+    wrk.create(
-+        "data.csv",
-+        vec![
-+            svec!["v"],
-+            svec!["file.txt"],
-+            svec!["my file.txt"],
-+            svec!["k=v"],
-+            svec![""],
-+        ],
-+    );
-+    let mut cmd = wrk.command("foreach");
-+    cmd.args(["v", "rm {}", "data.csv"]);
-+
-+    let got: String = wrk.stdout(&mut cmd);
-+    assert_eq!(got, "rm file.txt\nrm 'my file.txt'\nrm k=v\nrm ''");
-+
-+    // `A=b` as the program would be a variable assignment
-+    let mut cmd = wrk.command("foreach");
-+    cmd.args(["v", "{} x", "data.csv"]);
-+    let got = wrk.output(&mut cmd);
-+    assert!(String::from_utf8_lossy(&got.stdout).contains("'k=v' x"));
-+}
+ #[test]
+ fn tojsonl_stdin_default_delimiter_env() {
+     // piped stdin is copied to a temp `stdin.csv`; its made-up extension must not force a
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5293** (2026-12-31): fix(tojsonl): keep each column's type when column names repeat (@fearlessbearman)
+- **PR #5289** (2026-12-30): fix(frequency): list every column of an indexed CSV with no data rows (@dayfarer)
 - **PR #5288** (2026-12-30): feat(viz): show the labels of coded values in the Data Dictionary (@jqnatividad)
 - **PR #5287** (2026-12-30): feat(writestat): read value labels and number types from standard JSON Schemas (@jqnatividad)
-- **PR #5281** (2026-12-30): fix(foreach): quote arguments in the dry-run output (@prygw)
-- **PR #5280** (2026-12-30): feat(validate): read cells by their coded values' types and list the codes in errors (@jqnatividad)
-- **PR #5279** (2026-12-29): fix(sample): don't crash when the --timeseries interval is too large (@dayfarer)
-- **PR #5278** (2026-12-29): build: bump MSRV to 1.101, set trim-paths and install.profile (@jqnatividad)
+- **PR #5286** (2026-12-30): fix(viz): keep keyboard focus out of the closed data drawer (@zzylos)
+- **PR #5284** (2026-12-30): fix(viz): name the data drawer and table for screen readers (@zzylos)
 
 ---
 
@@ -2519,13 +2516,13 @@ Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. foreach): quote arguments in the dry-run output
+## X. tojsonl): keep each column's type when column names repeat
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f3ebbd9b`: foreach): quote arguments in the dry-run output. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `db77dec4`: tojsonl): keep each column's type when column names repeat. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2533,7 +2530,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `foreach --dry-run` quotes arguments that have spaces or other special characters, so the preview shows where each argument ends. It printed `rm my file.txt` for a file named `my file.txt`, and a saved dry run used as a script deleted `my` and `file.txt`. It now prints `rm 'my file.txt'`. The quoting is for a POSIX shell (`sh`), also on Windows. Arguments that need no quotes are printed as before. ([#5281](https://github.com/dathere/qsv/pull/5281))
+- `tojsonl`: if two columns had the same name, the columns after them got each other's types and the last ones were written as `null`, with exit code 0. A text column could also get a number's type and be written without quotes (`"note":first`), which isn't valid JSON. Every column now keeps its own type and values. Columns that share a name are no longer converted to booleans ([#5293](https://github.com/dathere/qsv/pull/5293)).
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2543,7 +2540,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f3ebbd9b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `db77dec4` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

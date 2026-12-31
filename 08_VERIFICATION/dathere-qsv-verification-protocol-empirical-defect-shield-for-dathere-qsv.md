@@ -4,22 +4,22 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "1fda35be",
+  "source_version": "db77dec4",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-30T22:33:09.745Z",
+  "timestamp": "2026-12-31T15:29:32.549Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `1fda35be`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-30T22:33:09.745Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `db77dec4`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-31T15:29:32.549Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `dathere/qsv` (Commit: `1fda35be`)
+- **Target Repository**: `dathere/qsv` (Commit: `db77dec4`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T22:33:06.962Z  
+> **Harvest Timestamp**: 2026-12-31T15:29:29.519Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3943 stars
+- **Stars / Engagement**: 3942 stars
 
 ---
 
@@ -2235,239 +2235,251 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1fda35be` (2026-12-30)
-**Commit Message**: deps: bump actix; syn; reqwest; hyper; jaq; serde_json; lock file
+### Incident Patch 1: `db77dec4` (2026-12-31)
+**Commit Message**: fix(tojsonl): keep each column's type when column names repeat (#5293)
 
-**File**: `Cargo.lock` (modified, +71/-70)
+* fix(tojsonl): keep each column's type when column names repeat
+
+The inferred types were kept in a map keyed by column name but read by
+position. A repeated name left fewer types than columns, so the columns after
+it got the type of a later one, and the last ones had none and were written as
+null. A text column could get a number's type and be written without quotes,
+which isn't valid JSON.
+
+infer_schema_from_stats now returns one entry per column. schema still collects
+them into a map, so its output doesn't change. Columns that share a name aren't
+read as booleans, because the value list used for that is kept by name.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* docs(changelog): cite #5293
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* docs(tojsonl): note the boolean change and fix the duplicate-name warning
+
+The warning said duplicate names collapse onto a single key. That is true of
+schema, but tojsonl writes both keys.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: fearlessbearman <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
+Co-aut
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -33,9 +33,9 @@ dependencies = [
+@@ -152,6 +152,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - `split --chunks` on an indexed CSV no longer fails with "invalid record index" when the rows fill fewer chunks than requested (e.g. 10 rows in 6 chunks). It could stop before writing every row: 1,000 rows in 300 chunks left some of them out. It now writes the same files as without an index ([#5232](https://github.com/dathere/qsv/pull/5232)).
+ - `stats --weight --percentiles` no longer returns the value one rank too high when a percentile falls exactly on a cumulative-weight boundary. Float rounding made the target slightly too large (`0.07 × 100` is `7.000000000000001`), so with unit weights on 1..100, p7, p14, p28, p55 and p56 returned 8, 15, 29, 56 and 57. The target is now the smaller of `p / 100 × total` and `p × total / 100`, which is exact for integer weights, and p100 is the total weight itself. With fractional weights a percentile on an exact boundary can still land one rank late, because the running sum of the weights rounds too ([#5226](https://github.com/dathere/qsv/pull/5226), fixes [#5225](https://github.com/dathere/qsv/issues/5225)).
+ - `cat rowskey` now stops before writing a record with non-empty fields beyond its own file’s header. It used to silently discard those values. Use `--flexible` to keep that behavior. Extra empty fields are still ignored, short records are padded, and `--no-headers` keeps every field ([#5220](https://github.com/dathere/qsv/pull/5220)).
++- `tojsonl`: if two columns had the same name, the columns after them got each other's types and the last ones were written as `null`, with exit code 0. A text column could also get a number's type and be written without quotes (`"note":first`), which isn't valid JSON. Every column now keeps its own type and values. Columns that share a name are no longer converted to booleans ([#5293](https://github.com/dathere/qsv/pull/5293)).
+ - `tojsonl` no longer turns a two-value text column into booleans when one value is `1`, `t`, `true`, `y` or `yes`. Any other text was treated like an empty value, so `1`/`pending` became `true`/`false` and `pending` was lost. An empty value still counts as false, but literal text such as `NULL` or `N/A` no longer does: `1`/`NULL` and `y`/`NA` columns, which used to become booleans, now stay strings ([#5233](https://github.com/dathere/qsv/pull/5233)).
+ - `tojsonl` writes `00` in an integer column as `0`. It was written as is, which isn't valid JSON ([#5233](https://github.com/dathere/qsv/pull/5233)).
+ - `rename --pairwise` no longer renames columns by position when it can't use the pairs. With `id,dob` as headers, `--pairwise ID,birthdate` relabeled both columns instead of reporting that there is no `ID` column. It is now an error when none of the old names exist, or when the number of names is odd. If only some are missing, the rest are still renamed, and a warning lists the ones that were skipped. Quoted names that contain commas now work too, e.g. `--pairwise '"Name, full",name'` ([#5246](https://github.com/dathere/qsv/pull/5246)).
+```
+
+**File**: `src/cmd/schema.rs` (modified, +14/-12)
+```diff
+@@ -237,7 +237,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+     // build schema for each field by their inferred type, min/max value/length, and unique values
+     let mut properties_map: Map<String, Value> =
+         match infer_schema_from_stats(&args, &input_filename, false, true) {
+-            Ok(map) => map,
++            Ok(fields) => fields.into_iter().collect(),
+             Err(e) => {
+                 return fail_clierror!(
+                     "Failed to infer schema via stats and frequency from {input_filename}: {e}"
+@@ -310,8 +310,9 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+     Ok(())
+ }
  
- [[package]]
- name = "actix-http"
--version = "3.25.0"
-+version = "3.25.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "cd2eecd86556e54ac1e95b9b675ec8297b5cda0b7c2ed95924a8b3b75128f889"
-+checksum = "770448076ead16092c394daa258635742e5f4eb923234426cd7afa8bd2836aa8"
- dependencies = [
-  "actix-codec",
-  "actix-service",
-@@ -128,9 +128,9 @@ dependencies = [
+-/// Builds JSON MAP object that corresponds to the "properties" object of JSON Schema (Draft
+-/// 2020-12) by looking at CSV value stats Supported JSON Schema validation vocabularies:
++/// Builds the entries of the "properties" object of JSON Schema (Draft 2020-12), one per CSV column
++/// and in column order, by looking at CSV value stats. Columns that share a name each get an entry.
++/// Supported JSON Schema validation vocabularies:
+ ///  * type
+ ///    - "null", "boolean", "number", "integer", or "string", with built-in support for date/datetime
+ ///      as "string" with "format" constraint (<https://json-schema.org/draft/2020-12/json-schema-validation#section-7.3.1>)
+@@ -326,13 +327,14 @@ pub fn infer_schema_from_stats(
+     input_filename: &str,
+     quiet: bool,
+     infer_unicode_lengths: bool,
+-) -> CliResult<Map<String, Value>> {
++) -> CliResult<Vec<(String, Value)>> {
+     // invoke cmd::stats
+     let (csv_fields, csv_stats) = util::get_stats_records(args, StatsMode::Schema)?;
  
- [[package]]
- name = "actix-web"
--version = "4.25.1"
-+version = "4.25.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "d82180843804990ce7f31dea01e07b6f0be55fcf85c73df0711513a90c5bc94f"
-+checksum = "cc77d9274732f8d16e2a9da3386a342121fd079681132c6713a4ef0321f1aaf7"
- dependencies = [
-  "actix-codec",
-  "actix-http",
-@@ -669,7 +669,7 @@ dependencies = [
-  "rustc-hash",
-  "serde",
-  "serde_derive",
-- "syn 3.0.12",
-+ "syn 3.0.13",
- ]
+     // Name-keyed outputs (this command's JSON Schema `properties`, and tojsonl's JSON
+     // objects — both reach here via this shared fn) cannot represent two columns sharing a
+-    // name: the duplicates silently collapse onto a single key. Warn (once per duplicated
++    // name: schema keeps only the last one, and tojsonl writes both keys, of which most JSON
++    // parsers keep only the last. Warn (once per duplicated
+     // name) so the result isn't trusted blindly. Only meaningful when headers are in use
+     // (with --no-headers the "names" are the first data row).
+     if !quiet && !args.flag_no_headers {
+@@ -348,8 +350,8 @@ pub fn infer_schema_from_stats(
+         }
+         if !dupes.is_empty() {
+             wwarn!(
+-                "Duplicate column name(s) detected ({}). Name-keyed output collapses them onto a \
+-                 single key, so the result is unreliable for these columns.",
++                "Duplicate column name(s) detected ({}). Name-keyed output can't tell them apart, \
++                 so the result is unreliable for these columns.",
+                 dupes.join(", ")
+             );
+         }
+@@ -386,8 +388,8 @@ pub fn infer_schema_from_stats(
+     };
+     let unicode_lengths = unicode_length_bounds(args, &unicode_columns)?;
  
- [[package]]
-@@ -718,9 +718,9 @@ dependencies = [
+-    // map holds "properties" object of json schema
+-    let mut properties_map: Map<String, Value> = Map::with_capacity(csv_fields.len());
++    // the entries of the "properties" object of the json schema, one per column
++    let mut properties: Vec<(String, Value)> = Vec::with_capacity(csv_fields.len());
  
- [[package]]
- name = "async-compression"
--version = "0.4.56"
-+version = "0.4.57"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "022ce9f20484ed9d4edb3cbaaac943594d0f7b655399bd3c263e2ee19f8012cf"
-+checksum = "58e3bbe438e8211a5e23a8c2b89080a7cd774f0586bfd417683e303d70282afe"
- dependencies = [
-  "compression-codecs",
-  "compression-core",
-@@ -764,7 +764,7 @@ checksum = "1e479a42d1e9018dfd6bc42c7c719078ec5a9f697a53520cbdf076569af6fcf9"
- dependencies = [
-  "proc-macro2",
-  "quote",
-- "syn 3.0.12",
-+ "syn 3.0.13",
- ]
+     // amortize memory allocations
+     let mut field_map: Map<String, Value> = Map::with_capacity(10);
+@@ -398,7 +400,7 @@ pub fn infer_schema_from_stats(
+     let mut col_null_count;
+     let empty_string = String::new();
  
- [[package]]
-@@ -802,7 +802,7 @@ dependencies = [
-  "manyhow",
-  "proc-macro2",
-  "quote",
-- "syn 3.0.12",
-+ "syn 3.0.13",
- ]
+-    // generate definition for each CSV column/field and add to properties_map
++    // generate definition for each CSV column/field and add to properties
+     for (i, csv_field) in csv_fields.iter().enumerate() {
+         // convert csv header to string
+         header_string = convert_to_string(csv_field)?;
+@@ -632,10 +634,10 @@ pub fn infer_schema_from_stats(
+         }
  
- [[package]]
-@@ -818,7 +818,7 @@ dependencies = [
-  "proc-macro2",
-  "quote",
-  "quote-use",
-- "syn 3.0.12",
-+ "syn 3.0.13",
- ]
+         // add current field definition to properties map
+-        properties_map.insert(header_string, Value::Object(field_map.clone()));
++        properties.push((header_string, Value::Object(field_map.clone())));
+     }
  
- [[package]]
-@@ -1076,7 +1076,7 @@ dependencies = [
-  "proc-macro-crate",
-  "proc-macro2",
-  "quote",
-- "syn 3.0.12",
-+ "syn 3.0.13",
- ]
+-    Ok(properties_map)
++    Ok(properties)
+ }
  
- [[package]]
-@@ -1158,7 +1158,7 @@ checksum = "46d07918caa9eeaaf06b7873925c53a61daac173539b4f7715090745e44e4e69"
- dependencies = [
-  "proc-macro2",
-  "quote",
-- "syn 3.0.12",
-+ "syn 3.0.13",
- ]
+ /// (min, max) length in characters of each column in `columns`, keyed by column index.
+```
+
+**File**: `src/cmd/tojsonl.rs` (modified, +14/-5)
+```diff
+@@ -49,6 +49,7 @@ Common options:
+ "#;
  
- [[package]]
-@@ -1184,7 +1184,7 @@ checksum = "6a1f896587b6f2c069c73d2f0913e2d590c3990285cd2f0b6aa02b786b4c679c"
- dependencies = [
-  "proc-macro2",
-  "quote",
-- "syn 3.0.12",
-+ "syn 3.0.13",
- ]
+ use std::{
++    collections::HashSet,
+     fmt::Write,
+     fs::File,
+     io::{self, BufWriter, Write as IoWrite},
+@@ -61,7 +62,7 @@ use rayon::{
+     prelude::IntoParallelRefIterator,
+ };
+ use serde::Deserialize;
+-use serde_json::{Map, Value};
++use serde_json::Value;
+ use strum_macros::EnumString;
  
- [[package]]
-@@ -1253,7 +1253,7 @@ dependencies = [
-  "proc-macro-crate",
-  "proc-macro2",
-  "quote",
-- "syn 3.0.12",
-+ "syn 3.0.13",
- ]
+ use super::schema::infer_schema_from_stats;
+@@ -166,9 +167,9 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+         flag_output:          None,
+     };
+     // build schema for each field by their inferred type, min/max value/length, and unique values
+-    let properties_map: Map<String, Value> =
++    let fields =
+         match infer_schema_from_stats(&schema_args, &input_filename, args.flag_quiet, false) {
+-            Ok(map) => map,
++            Ok(fields) => fields,
+             Err(e) => {
+                 return fail_clierror!("Failed to infer field types: {e}");
+             },
+@@ -205,9 +206,17 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
  
- [[package]]
-@@ -1507,9 +1507,9 @@ dependencies = [
+     let mut lowercase_buffer = String::new();
  
- [[package]]
- name = "compression-codecs"
--version = "0.4.51"
-+version = "0.4.52"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "f8dde1fa129667fe35041b341a520283f2315fb3022d11fd5b36a38344f0e38d"
-+checksum = "6ba363fec45cbd5944413bb1d1db2672c881e72b75a0a05961ed721a855bce97"
- dependencies = [
-  "brotli",
-  "compression-core",
-@@ -2100,7 +2100,7 @@ dependencies = [
-  "proc-macro2",
-  "quote",
-  "strsim",
-- "syn 3.0.12",
-+ "syn 3.0.13",
- ]
++    // columns that share a name also share an enum, so it can't tell if they're boolean
++    let mut seen = HashSet::with_capacity(fields.len());
++    let duplicate_names: HashSet<&str> = fields
++        .iter()
++        .map(|(name, _)| name.as_str())
++        .filter(|name| !seen.insert(*name))
++        .collect();
++
+     // create a vec lookup about inferred field data types
+     let mut field_type_vec: Vec<JsonlType> = Vec::with_capacity(headers.len());
+-    for (_field_name, field_def) in &properties_map {
++    for (field_name, field_def) in &fields {
+         let Some(field_map) = field_def.as_object() else {
+             return fail!("Cannot create field map");
+         };
+@@ -216,7 +225,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
  
- [[package]]
-@@ -2122,7 +2122,7 @@ checksum = "2ac7135c3ef02b2f7833bbeb1be5ba7f966dcde8a87c6b87f65a778d71a02785"
- dependencies = [
-  "darling_core 0.24.1",
-  "quote",
-- "syn 3.0.12",
-+ "syn 3.0.13",
- ]
+         // log::debug!("prelim_type: {prelim_type} field_values_enum: {field_values_enum:?}");
  
- [[package]]
-@@ -2258,7 +2258,7 @@ checksum = "de6c008369e0bc4e26f385874b8d1da517112b4ebe2f8e6b1e3331c781039d71"
- dependencies = [
-  "proc-macro2",
-  "quote",
-- "syn 3.0.12",
-+ "syn 3.0.13",
- ]
+-        if !no_boolean {
++        if !no_boolean && !duplicate_names.contains(field_name.as_str()) {
+             // check if a field has a boolean data type
+             // by checking its enum constraint
+             if let Some(domain) = field_values_enum
+```
+
+**File**: `tests/test_tojsonl.rs` (modified, +26/-1)
+```diff
+@@ -828,7 +828,7 @@ fn tojsonl_4410_legacy_cache_missing_field_key() {
+ #[test]
+ #[serial]
+ fn tojsonl_duplicate_headers_warns() {
+-    // Duplicate column names collapse into a single JSON key; warn the user.
++    // Most JSON parsers keep only one of the duplicate keys; warn the user.
+     let wrk = Workdir::new("tojsonl_duplicate_headers_warns");
+     wrk.create(
+         "in.csv",
+@@ -857,6 +857,31 @@ fn tojsonl_duplicate_headers_warns() {
+     );
+ }
  
- [[package]]
-@@ -2272,7 +2272,7 @@ dependencies = [
-  "dsl_auto_type",
-  "proc-macro2",
-  "quote",
-- "syn 3.0.12",
-+ "syn 3.0.13",
- ]
- 
- [[package]]
-@@ -2281,7 +2281,7 @@ version = "0.4.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "d05c7977b58892eda3f17d46fd57fb23e865d1e54f59b224a6cc09935013747c"
- dependencies = [
-- "syn 3.0.12",
-+ "syn 3.0.13",
- ]
- 
- [[package]]
-@@ -2357,7 +2357,7 @@ checksum = "c6232dd377dcc64799954cbd3a9bb882e9cdc1308ccd87b1c098f1fb2eaf82a8"
- dependencies = [
-  "proc-macro2",
-  "quote",
-- "syn 3.0.12",
-+ "syn 3.0.13",
- ]
- 
- [[package]]
-@@ -2419,7 +2419,7 @@ dependencies = [
-  "heck",
-  "proc-macro2",
-  "quote",
-- "syn 3.0.12",
-+ "syn 3.0.13",
- ]
- 
- [[package]]
-@@ -3007,7 +3007,7 @@ checksum = "9fb9654ba8355388abeb8dcb4fc62f511300867002afc858860463bdd9fe0c44"
- dependencies = [
-  "proc-macro2",
-  "quote",
-- "syn 3.0.12",
-+ "syn 3.0.13",
- ]
- 
- [[package]]
-@@ -3184,7 +3184,7 @@ checksum = "28f0daa179069133df60523e0f59d0a6bd2d3db9ccae01b630896d269c4a802e"
- dependencies = [
-  "attribute-derive",
-  "quote",
-- "syn 3.0.12",
-+ "syn 3.0.13",
- ]
- 
- [[package]]
-@@ -3440,7 +3440,7 @@ checksum = "f1966622962302c79db357eb51f3ef711f31f484722dabda3fb1874d5edd82eb"
- dependencies = [
-  "proc-macro2",
-  "quote",
-- "syn 3.0.12",
-+ "syn 3.0.13",
- ]
- 
- [[package]]
-@@ -3640,9 +3640,9 @@ dependencies = [
- 
- [[package]]
- name = "hyper-util"
--version = "0.1.22"
-+version = "0.1.23"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "94af64f0498600fb68aac31ebe9a148489f3f12b989fc22072be2b82368e268a"
-+checksum = "3ed6bc133d1596e01ed1c7cffec4c4e3cf6de9ff0e22bd3e805c8997
++#[test]
++fn tojsonl_duplicate_headers_keep_types_and_values() {
++    // types were looked up by position in a map keyed by name, so after a duplicate name each
++    // column got the type of a later one (`"note":first`) and the last columns were written as null
++    let wrk = Workdir::new("tojsonl_duplicate_headers_keep_types_and_values");
++    wrk.create(
++        "in.csv",
++        vec![
++            svec!["id", "note", "note", "n", "city"],
++            svec!["1", "x", "true", "5", "Halifax"],
++            svec!["2", "y", "false", "6", "Dartmouth"],
++            svec!["3", "z", "true", "7", ""],
++        ],
++    );
++
++    let mut cmd = wrk.command("tojsonl");
++    cmd.arg("in.csv");
++
++    let got: String = wrk.stdout_on_success(&mut cmd);
++    let expected = r#"{"id":1,"note":"x","note":"true","n":5,"city":"Halifax"}
++{"id":2,"note":"y","note":"false","n":6,"city":"Dartmouth"}
++{"id":3,"note":"z","note":"true","n":7,"city":null}"#;
++    assert_eq!(got, expected);
++}
++
+ #[test]
+ fn tojsonl_stdin_default_delimiter_env() {
+     // piped stdin is copied to a temp `stdin.csv`; its made-up extension must not force a
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5293** (2026-12-31): fix(tojsonl): keep each column's type when column names repeat (@fearlessbearman)
 - **PR #5289** (2026-12-30): fix(frequency): list every column of an indexed CSV with no data rows (@dayfarer)
 - **PR #5288** (2026-12-30): feat(viz): show the labels of coded values in the Data Dictionary (@jqnatividad)
 - **PR #5287** (2026-12-30): feat(writestat): read value labels and number types from standard JSON Schemas (@jqnatividad)
 - **PR #5286** (2026-12-30): fix(viz): keep keyboard focus out of the closed data drawer (@zzylos)
 - **PR #5284** (2026-12-30): fix(viz): name the data drawer and table for screen readers (@zzylos)
-- **PR #5283** (2026-12-30): fix(partition, split): refuse to overwrite the input file (@prygw)
 
 ---
 
@@ -2487,85 +2499,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps: bump actix; syn; reqwest; hyper; jaq; serde_json; lock file
+## X. tojsonl): keep each column's type when column names repeat
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1fda35be`: deps: bump actix; syn; reqwest; hyper; jaq; serde_json; lock file. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `db77dec4`: tojsonl): keep each column's type when column names repeat. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "3.25.1"
-checksum = "770448076ead16092c394daa258635742e5f4eb923234426cd7afa8bd2836aa8"
-version = "4.25.2"
-checksum = "cc77d9274732f8d16e2a9da3386a342121fd079681132c6713a4ef0321f1aaf7"
- "syn 3.0.13",
-version = "0.4.57"
-checksum = "58e3bbe438e8211a5e23a8c2b89080a7cd774f0586bfd417683e303d70282afe"
- "syn 3.0.13",
- "syn 3.0.13",
- "syn 3.0.13",
- "syn 3.0.13",
- "syn 3.0.13",
- "syn 3.0.13",
- "syn 3.0.13",
-version = "0.4.52"
-checksum = "6ba363fec45cbd5944413bb1d1db2672c881e72b75a0a05961ed721a855bce97"
- "syn 3.0.13",
- "syn 3.0.13",
- "syn 3.0.13",
- "syn 3.0.13",
- "syn 3.0.13",
- "syn 3.0.13",
- "syn 3.0.13",
- "syn 3.0.13",
- "syn 3.0.13",
- "syn 3.0.13",
-version = "0.1.23"
-checksum = "3ed6bc133d1596e01ed1c7cffec4c4e3cf6de9ff0e22bd3e805c8997
+- `tojsonl`: if two columns had the same name, the columns after them got each other's types and the last ones were written as `null`, with exit code 0. A text column could also get a number's type and be written without quotes (`"note":first`), which isn't valid JSON. Every column now keeps its own type and values. Columns that share a name are no longer converted to booleans ([#5293](https://github.com/dathere/qsv/pull/5293)).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "3.25.0"
-checksum = "cd2eecd86556e54ac1e95b9b675ec8297b5cda0b7c2ed95924a8b3b75128f889"
-version = "4.25.1"
-checksum = "d82180843804990ce7f31dea01e07b6f0be55fcf85c73df0711513a90c5bc94f"
- "syn 3.0.12",
-version = "0.4.56"
-checksum = "022ce9f20484ed9d4edb3cbaaac943594d0f7b655399bd3c263e2ee19f8012cf"
- "syn 3.0.12",
- "syn 3.0.12",
- "syn 3.0.12",
- "syn 3.0.12",
- "syn 3.0.12",
- "syn 3.0.12",
- "syn 3.0.12",
-version = "0.4.51"
-checksum = "f8dde1fa129667fe35041b341a520283f2315fb3022d11fd5b36a38344f0e38d"
- "syn 3.0.12",
- "syn 3.0.12",
- "syn 3.0.12",
- "syn 3.0.12",
- "syn 3.0.12",
- "syn 3.0.12",
- "syn 3.0.12",
- "syn 3.0.12",
- "syn 3.0.12",
- "syn 3.0.12",
-version = "0.1.22"
-checksum = "94af64f0498600fb68aac31ebe9a148489f3f12b989fc22072be2b82368e268a"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1fda35be` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `db77dec4` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

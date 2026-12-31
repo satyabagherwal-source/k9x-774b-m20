@@ -23126,3 +23126,6 @@
 | `CYCLE-20261231-9N17` | `2026-12-31T15:09:37.627Z` | `callstack/agent-device` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16805` | Yes (`cbb73d56...`) |
 | `CYCLE-20261231-9OQ1` | `2026-12-31T15:09:39.817Z` | `octodns/octodns` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16806` | Yes (`2174b273...`) |
 | `CYCLE-20261231-9RWK` | `2026-12-31T15:09:43.940Z` | `doobidoo/mcp-memory-service` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16807` | Yes (`8ef30494...`) |
+| `CYCLE-20261231-YVRY` | `2026-12-31T15:29:15.358Z` | `autotrust/AutoTrust-Decider-Pro-Vision-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-autotrust-decider-pro-vision-27b-learnings.md` | Yes (`3e7b0243...`) |
+| `CYCLE-20261231-Z4DK` | `2026-12-31T15:29:26.504Z` | `Checkmarx/kics` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16808` | Yes (`8c9acd66...`) |
+| `CYCLE-20261231-Z8MS` | `2026-12-31T15:29:32.020Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16809` | Yes (`bd5933e2...`) |

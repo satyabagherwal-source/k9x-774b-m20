@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T15:09:56.377Z",
+  "last_updated": "2026-12-31T15:29:46.821Z",
   "total_records": 5113,
   "domains": {
     "A": {
@@ -15170,8 +15170,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "2bef89162e40093e47f155ac4e43687f0b0576b698812b055895eece91edd4f4",
-      "created_at": "2026-12-30T22:33:10.218Z"
+      "content_hash": "a8c281ee16e79344ee9670abb9e81a9d141886a5938d94fbd6cf242c83553a4c",
+      "created_at": "2026-12-31T15:29:33.107Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -15239,8 +15239,8 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-learnings-architecture-intelligence-dathere-qsv-learnings-core-invar.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "cf45cf708f5056ffd47c4c2bacd0eeef6ceecdf56cda04ff25f497315c6e0f07",
-      "created_at": "2026-12-30T03:46:16.790Z"
+      "content_hash": "67633b6c6609522c088c221c8d5228bdadab524d1f168a482571b8cfeb137216",
+      "created_at": "2026-12-31T15:29:46.821Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants",
@@ -19681,10 +19681,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-vision-27b-core-",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: autotrust/AutoTrust-Decider-Pro-Vision-27B Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-jev-27b-vl-research-knowledge-intelligence-autotrust-autotrust-deci.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-autotrust-decider-pro-vision-27b-research-knowledge-intelligence-au.md",
       "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
-      "content_hash": "4c67ea958aa3cad836ed39a196b1a094b89d7b74af7123c3ae461db9ee04a46c",
-      "created_at": "2026-12-27T20:02:33.898Z"
+      "content_hash": "5f7bac10250642c89130b2587ed5479766a0429c2c3291027a87e80526ed9131",
+      "created_at": "2026-12-31T15:29:15.897Z"
     },
     "domain_intelligence-technical-construction-intelligence-tokio-rs-tokio-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tokio-rs-tokio-learnings-core-invariants",
@@ -24656,8 +24656,8 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-autotrust-decider-pro-vision-27b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-autotrust-decider-pro-vision-27b-learnings-research-knowledge-intel.md",
       "repository": "hf-autotrust-autotrust-decider-pro-vision-27b-learnings",
-      "content_hash": "90a6ee8bd0b9f171203feee8033768ea4981271d24b66f54725361137827507c",
-      "created_at": "2026-12-23T08:45:05.402Z"
+      "content_hash": "f3c54c0b90624bd05fd641aabf957e1409e06697a06319c8ef62bad0025da9d2",
+      "created_at": "2026-12-31T15:29:37.653Z"
     },
     "domain_intelligence-technical-construction-intelligence-chocoford-excalidrawz-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-chocoford-excalidrawz-learnings-core-invaria",
@@ -46621,8 +46621,8 @@
       "title": "Research & Knowledge Intelligence: Checkmarx/kics Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-checkmarx-kics-research-knowledge-intelligence-checkmarx-kics-core-invariants.md",
       "repository": "Checkmarx/kics",
-      "content_hash": "ad8050b141bd63d40a13f60e76eb3694f2e8be5bc7a8ba204804eb2aae944a49",
-      "created_at": "2026-12-22T02:12:27.229Z"
+      "content_hash": "15392870dfd8b20017047870fbfad82d8853fbd999eb2023f2b5a948cbca62e1",
+      "created_at": "2026-12-31T15:29:27.657Z"
     },
     "domain_intelligence-research-knowledge-intelligence-checkmarx-kics-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-checkmarx-kics-learnings-core-invariants",
@@ -46630,8 +46630,8 @@
       "title": "Research & Knowledge Intelligence: checkmarx-kics-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-checkmarx-kics-learnings-research-knowledge-intelligence-checkmarx-kics-learning.md",
       "repository": "checkmarx-kics-learnings",
-      "content_hash": "6c78fdab680e85cfeb3c4906216b7faed918cb6e48cdda10c4a40dccf2b1971c",
-      "created_at": "2026-12-22T02:13:14.654Z"
+      "content_hash": "9f07c77f5385e91273841b1b40afed3ca2e796ee807602e823e0bad41d68827a",
+      "created_at": "2026-12-31T15:29:41.031Z"
     },
     "domain_intelligence-technical-construction-intelligence-xcodesorg-xcodesapp-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-xcodesorg-xcodesapp-core-invariants",

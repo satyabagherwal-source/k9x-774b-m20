@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-31T15:09:56.963Z",
+  "last_updated": "2026-12-31T15:29:47.334Z",
   "total_verified_learnings": 9461,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43410,
+  "total_items": 43415,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112142,10 +112142,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "1fda35be",
-      "content_hash": "bb004a90635225bdcff87e4f63f34dc3218d6450738e4e7edd5a98ceb1d47de2",
+      "source_version": "db77dec4",
+      "content_hash": "9eef8565a19e36e9bc4984f84f671ff6898790da25e0f6c72dc2f2520d561008",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T22:33:10.687Z"
+      "persisted_at": "2026-12-31T15:29:33.675Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -112179,9 +112179,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dathere-qsv-learnings",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "112b80290fd3413bf282c648f68fe74b92b9e54064f1cc6c93335afc6ded2841",
+      "content_hash": "7296f8ba446d2abdb37208a745f9d83c67e07d374e676eb6d50e822d1d40c73e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T03:46:17.128Z"
+      "persisted_at": "2026-12-31T15:29:47.334Z"
     },
     "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels": {
       "item_id": "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels",
@@ -225188,8 +225188,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "5a19a175",
-      "content_hash": "eb6898f5c19c40af4ff5b33ecc38601381ab060329a27a8db9e6bdce62c384a8",
+      "source_version": "db77dec4",
+      "content_hash": "bd5933e2af6a3a8d0528b37830b6eb841008ec08ec8cfc321e1d7d46174a8a8f",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -225917,6 +225917,11 @@
           "number": 16625,
           "title": "sort CSV mode column by column, in the same order as sort",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16809,
+          "title": "keep each column's type when column names repeat",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -225924,7 +225929,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T13:08:09.352Z",
+      "verified_at": "2026-12-31T15:29:31.388Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227802,10 +227807,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "1fda35be",
-      "content_hash": "2bef89162e40093e47f155ac4e43687f0b0576b698812b055895eece91edd4f4",
+      "source_version": "db77dec4",
+      "content_hash": "a8c281ee16e79344ee9670abb9e81a9d141886a5938d94fbd6cf242c83553a4c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-30T22:33:10.218Z"
+      "persisted_at": "2026-12-31T15:29:33.107Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -227875,9 +227880,9 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "cf45cf708f5056ffd47c4c2bacd0eeef6ceecdf56cda04ff25f497315c6e0f07",
+      "content_hash": "67633b6c6609522c088c221c8d5228bdadab524d1f168a482571b8cfeb137216",
       "domain_letter": "G",
-      "persisted_at": "2026-12-30T03:46:16.790Z"
+      "persisted_at": "2026-12-31T15:29:46.821Z"
     },
     "learn-huggingface-qwen-qwen3-8-flash-next": {
       "learning_id": "learn-huggingface-qwen-qwen3-8-flash-next",
@@ -248449,13 +248454,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-vision-27b-core-",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-jev-27b-vl-research-knowledge-intelligence-autotrust-autotrust-deci.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-autotrust-decider-pro-vision-27b-research-knowledge-intelligence-au.md",
       "title": "Research & Knowledge Intelligence: autotrust/AutoTrust-Decider-Pro-Vision-27B Core Invariants",
       "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
-      "source_version": "hf-autotrust-jev-27b-vl",
-      "content_hash": "4c67ea958aa3cad836ed39a196b1a094b89d7b74af7123c3ae461db9ee04a46c",
+      "source_version": "hf-autotrust-autotrust-decider-pro-vision-27b",
+      "content_hash": "5f7bac10250642c89130b2587ed5479766a0429c2c3291027a87e80526ed9131",
       "domain_letter": "D",
-      "persisted_at": "2026-12-27T20:02:33.898Z"
+      "persisted_at": "2026-12-31T15:29:15.897Z"
     },
     "candidate_directive-ci-remove-atomics-flags-from-wasm32-wasip1-job": {
       "item_id": "candidate_directive-ci-remove-atomics-flags-from-wasm32-wasip1-job",
@@ -270459,7 +270464,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/autotrust/AutoTrust-Decider-Pro-Vision-27B",
       "source_version": "hf-autotrust-autotrust-decider-pro-vision-27b",
-      "content_hash": "adab1905fe634f8e471beaa671528fe87d03d09e91a027ed0a0c8af26bf5693b",
+      "content_hash": "3e7b02439e48d2a64c11ae56497421775a31e404bc77243779e4a64ec546d4dd",
       "dossier_path": "07_PROJECT_LEARNING/hf-autotrust-autotrust-decider-pro-vision-27b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-autotrust-autotrust-decider-pro-vision-27b-learnings.md",
       "promoted_rules": [
@@ -270479,7 +270484,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T08:44:58.378Z",
+      "verified_at": "2026-12-31T15:29:14.721Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -270753,9 +270758,9 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-autotrust-decider-pro-vision-27b-learnings Core Invariants",
       "repository": "hf-autotrust-autotrust-decider-pro-vision-27b-learnings",
       "source_version": "HEAD",
-      "content_hash": "90a6ee8bd0b9f171203feee8033768ea4981271d24b66f54725361137827507c",
+      "content_hash": "f3c54c0b90624bd05fd641aabf957e1409e06697a06319c8ef62bad0025da9d2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T08:45:05.402Z"
+      "persisted_at": "2026-12-31T15:29:37.653Z"
     },
     "domain_intelligence-technical-construction-intelligence-chocoford-excalidrawz-learnings-core-invaria": {
       "item_id": "domain_intelligence-technical-construction-intelligence-chocoford-excalidrawz-learnings-core-invaria",
@@ -372843,8 +372848,8 @@
       "slug": "checkmarx-kics",
       "platform": "github",
       "source_url": "https://github.com/Checkmarx/kics",
-      "source_version": "535abc54",
-      "content_hash": "1e67228adc2158590af98c6c1f6bba0e3dc6105f9cd1f19c7c502b7e902c684c",
+      "source_version": "8eeb08a1",
+      "content_hash": "8c9acd66181bd53d81e119ee07bd8b8bef62ef3a96f59feefe3d27c94eb1e70b",
       "dossier_path": "07_PROJECT_LEARNING/checkmarx-kics-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/checkmarx-kics-learnings.md",
       "promoted_rules": [
@@ -372882,6 +372887,11 @@
           "number": 15376,
           "title": "update dockerfile parser arg and env resolution",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16808,
+          "title": "race condition on inspector tests",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -372889,7 +372899,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T02:12:26.058Z",
+      "verified_at": "2026-12-31T15:29:25.804Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -372931,10 +372941,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-checkmarx-kics-research-knowledge-intelligence-checkmarx-kics-core-invariants.md",
       "title": "Research & Knowledge Intelligence: Checkmarx/kics Core Invariants",
       "repository": "Checkmarx/kics",
-      "source_version": "535abc54",
-      "content_hash": "ad8050b141bd63d40a13f60e76eb3694f2e8be5bc7a8ba204804eb2aae944a49",
+      "source_version": "8eeb08a1",
+      "content_hash": "15392870dfd8b20017047870fbfad82d8853fbd999eb2023f2b5a948cbca62e1",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T02:12:27.229Z"
+      "persisted_at": "2026-12-31T15:29:27.657Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-checkmarx-kics": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-checkmarx-kics",
@@ -372943,10 +372953,10 @@
       "relative_path": "08_VERIFICATION/checkmarx-kics-verification-protocol-empirical-defect-shield-for-checkmarx-kics.md",
       "title": "Verification Protocol: Empirical Defect Shield for Checkmarx/kics",
       "repository": "Checkmarx/kics",
-      "source_version": "535abc54",
-      "content_hash": "c0d39e2cdcd727f6b8a77c1e575e6a37fdc57db289756d8c9da456724dfd142a",
+      "source_version": "8eeb08a1",
+      "content_hash": "d9540adbbba6573d1f794686904977100074e576e8b974226334e68a7c6e6a03",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T02:12:27.543Z"
+      "persisted_at": "2026-12-31T15:29:28.235Z"
     },
     "candidate_directive-update-readme-md": {
       "item_id": "candidate_directive-update-readme-md",
@@ -372968,9 +372978,9 @@
       "title": "Research & Knowledge Intelligence: checkmarx-kics-learnings Core Invariants",
       "repository": "checkmarx-kics-learnings",
       "source_version": "HEAD",
-      "content_hash": "6c78fdab680e85cfeb3c4906216b7faed918cb6e48cdda10c4a40dccf2b1971c",
+      "content_hash": "9f07c77f5385e91273841b1b40afed3ca2e796ee807602e823e0bad41d68827a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T02:13:14.654Z"
+      "persisted_at": "2026-12-31T15:29:41.031Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-checkmarx-kics-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-checkmarx-kics-learnings",
@@ -372980,9 +372990,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for checkmarx-kics-learnings",
       "repository": "checkmarx-kics-learnings",
       "source_version": "HEAD",
-      "content_hash": "ffa61f7025726804e1d9c6fff86bcbd891eefc3f819b40abf374dba7c8a560b3",
+      "content_hash": "99a77b056d81e763aee834df64badc45d9ed591f8407f603d053f6baa3745ca5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T02:13:15.013Z"
+      "persisted_at": "2026-12-31T15:29:41.537Z"
     },
     "rule-10440": {
       "learning_id": "rule-10440",
@@ -612852,6 +612862,70 @@
       "content_hash": "91b2808aebf044ddafd669ebc35c511a5d6012d295c0b0e9815245aeed6f56ac",
       "domain_letter": "H",
       "persisted_at": "2026-12-31T15:09:55.990Z"
+    },
+    "rule-16808": {
+      "learning_id": "rule-16808",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16808,
+      "title": "race condition on inspector tests",
+      "source_url": "https://github.com/Checkmarx/kics",
+      "source_version": "8eeb08a1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T15:29:25.804Z"
+    },
+    "candidate_directive-race-condition-on-inspector-tests": {
+      "item_id": "candidate_directive-race-condition-on-inspector-tests",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZF3S-race-condition-on-inspector-tests.md",
+      "title": "race condition on inspector tests",
+      "repository": "checkmarx-kics-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7c09f601678244d84ee4067692daf090d52ac0361bc17f5b105998158baf92f5",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-31T15:29:40.409Z"
+    },
+    "rule-16809": {
+      "learning_id": "rule-16809",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16809,
+      "title": "keep each column's type when column names repeat",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "db77dec4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T15:29:31.388Z"
+    },
+    "candidate_directive-keep-each-column-s-type-when-column-names-repeat": {
+      "item_id": "candidate_directive-keep-each-column-s-type-when-column-names-repeat",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Z91G-keep-each-column-s-type-when-column-names-repeat.md",
+      "title": "keep each column's type when column names repeat",
+      "repository": "dathere/qsv",
+      "source_version": "db77dec4",
+      "content_hash": "fd1a326ab9deaf1b3dae4ce8402e5a94f4bf57083b0740606702137793110b20",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-31T15:29:32.550Z"
+    },
+    "candidate_directive-tojsonl-keep-each-column-s-type-when-column-names-repeat": {
+      "item_id": "candidate_directive-tojsonl-keep-each-column-s-type-when-column-names-repeat",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZJM5-tojsonl-keep-each-column-s-type-when-column-names-repeat.md",
+      "title": "tojsonl): keep each column's type when column names repeat",
+      "repository": "dathere-qsv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6c99f5aed6a54d914b726abbea99335ce4e66625cadf31c759312d64c53e87a0",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-31T15:29:46.255Z"
     }
   },
   "ai-builder-brain": {

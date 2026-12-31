@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261229-8UBF",
-    "timestamp": "2026-12-29T14:37:40.347Z",
-    "repository": "yvgude/lean-ctx",
-    "learningId": "learn-github-yvgude-lean-ctx",
-    "contentHash": "5dac58ea5567298711d8b057a974f1361f53c91d8385f9e91c5203383c81ad22",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-978S",
-    "timestamp": "2026-12-29T14:37:57.100Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "893b4d41a153cb4817625932a271a7aae503264f5fd59306e59d4f34bd943ed4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-Z5PE",
-    "timestamp": "2026-12-29T14:58:08.162Z",
-    "repository": "RDFLib/rdflib",
-    "learningId": "learn-github-rdflib-rdflib",
-    "contentHash": "cfdf2863a11720dfb45d8c3001aa1b66c5ac204c21b7222ee0073318e00a0ff9",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261229-ZFZ4",
     "timestamp": "2026-12-29T14:58:21.472Z",
     "repository": "topoteretes/cognee",
@@ -7490,6 +7445,51 @@
     "repository": "doobidoo/mcp-memory-service",
     "learningId": "learn-github-doobidoo-mcp-memory-service",
     "contentHash": "8ef3049495bea064b4fe901c88890d01439c5a02a6c280bc9c9bda2a9cfabcf7",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-YVRY",
+    "timestamp": "2026-12-31T15:29:15.358Z",
+    "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
+    "learningId": "learn-huggingface-autotrust-autotrust-decider-pro-vision-27b",
+    "contentHash": "3e7b02439e48d2a64c11ae56497421775a31e404bc77243779e4a64ec546d4dd",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-Z4DK",
+    "timestamp": "2026-12-31T15:29:26.504Z",
+    "repository": "Checkmarx/kics",
+    "learningId": "learn-github-checkmarx-kics",
+    "contentHash": "8c9acd66181bd53d81e119ee07bd8b8bef62ef3a96f59feefe3d27c94eb1e70b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-Z8MS",
+    "timestamp": "2026-12-31T15:29:32.020Z",
+    "repository": "dathere/qsv",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "bd5933e2af6a3a8d0528b37830b6eb841008ec08ec8cfc321e1d7d46174a8a8f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

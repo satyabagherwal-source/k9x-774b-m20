@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-31T15:09:48.124Z",
-    "lastVerified": "2026-12-31T15:09:48.124Z",
+    "lastChecked": "2026-12-31T15:29:36.697Z",
+    "lastVerified": "2026-12-31T15:29:36.697Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -179,22 +179,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "dathere-qsv": {
-    "name": "qsv",
+    "name": "dathere/qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-31T14:17:28.324Z",
-    "lastVerified": "2026-12-31T14:17:28.324Z",
+    "lastChecked": "2026-12-31T15:29:29.519Z",
+    "lastVerified": "2026-12-31T15:29:29.519Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
-    "contentHash": "3d9e5f358fe6559d1798d92971c939b7292491c3287821acbe37a738afbc480f",
+    "contentHash": "bd5933e2af6a3a8d0528b37830b6eb841008ec08ec8cfc321e1d7d46174a8a8f",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "1fda35be"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -2081,9 +2080,9 @@
   "tailscale-tailscale": {
     "name": "tailscale",
     "officialUrl": "https://github.com/tailscale/tailscale",
-    "lastChecked": "2026-12-31T05:53:25.998Z",
+    "lastChecked": "2026-12-31T15:29:21.292Z",
     "revisionIdentifier": "b3c6c817",
-    "lastVerified": "2026-12-31T05:53:25.998Z"
+    "lastVerified": "2026-12-31T15:29:21.292Z"
   },
   "oceanbase-oceanbase": {
     "name": "oceanbase/oceanbase",
@@ -3621,8 +3620,8 @@
     "officialUrl": "https://github.com/SeekStorm/SeekStorm",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-30T02:00:05.041Z",
-    "lastVerified": "2026-12-30T02:00:05.041Z",
+    "lastChecked": "2026-12-31T15:29:24.057Z",
+    "lastVerified": "2026-12-31T15:29:24.057Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-seekstorm-seekstorm",
@@ -5746,9 +5745,9 @@
   "xinthink-react-native-material-kit": {
     "name": "react-native-material-kit",
     "officialUrl": "https://github.com/xinthink/react-native-material-kit",
-    "lastChecked": "2026-12-27T10:40:31.775Z",
+    "lastChecked": "2026-12-31T15:29:16.560Z",
     "revisionIdentifier": "3a1c7a7e",
-    "lastVerified": "2026-12-27T10:40:31.775Z"
+    "lastVerified": "2026-12-31T15:29:16.560Z"
   },
   "octodns-octodns": {
     "name": "octodns/octodns",
@@ -5816,11 +5815,21 @@
     "lastVerified": "2026-12-27T11:07:51.968Z"
   },
   "checkmarx-kics": {
-    "name": "kics",
+    "name": "Checkmarx/kics",
     "officialUrl": "https://github.com/Checkmarx/kics",
-    "lastChecked": "2026-12-30T05:23:45.888Z",
-    "revisionIdentifier": "535abc54",
-    "lastVerified": "2026-12-30T05:23:45.888Z"
+    "sourceType": "github",
+    "technology": "Open Policy Agent",
+    "lastChecked": "2026-12-31T15:29:24.037Z",
+    "lastVerified": "2026-12-31T15:29:24.037Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-checkmarx-kics",
+    "contentHash": "8c9acd66181bd53d81e119ee07bd8b8bef62ef3a96f59feefe3d27c94eb1e70b",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 7,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "starrocks-starrocks": {
     "name": "StarRocks/starrocks",
@@ -6113,9 +6122,9 @@
   "golutra-golutra": {
     "name": "golutra",
     "officialUrl": "https://github.com/golutra/golutra",
-    "lastChecked": "2026-12-29T14:18:30.576Z",
+    "lastChecked": "2026-12-31T15:29:11.306Z",
     "revisionIdentifier": "52dbff2b",
-    "lastVerified": "2026-12-29T14:18:30.576Z"
+    "lastVerified": "2026-12-31T15:29:11.306Z"
   },
   "hf-nomic-ai-nomic-embed-text-v1.5": {
     "name": "nomic-ai/nomic-embed-text-v1.5",
@@ -14594,6 +14603,23 @@
     "promotedRulesCount": 1,
     "recentFixesCount": 13,
     "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-autotrust-autotrust-decider-pro-vision-27b": {
+    "name": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
+    "officialUrl": "https://huggingface.co/autotrust/AutoTrust-Decider-Pro-Vision-27B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-31T15:29:13.905Z",
+    "lastVerified": "2026-12-31T15:29:13.905Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-autotrust-autotrust-decider-pro-vision-27b",
+    "contentHash": "3e7b02439e48d2a64c11ae56497421775a31e404bc77243779e4a64ec546d4dd",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
   }
