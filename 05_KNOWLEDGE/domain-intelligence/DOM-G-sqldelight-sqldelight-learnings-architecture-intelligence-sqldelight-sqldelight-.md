@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-27T16:30:36.374Z",
+  "timestamp": "2026-12-31T18:42:22.924Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-sqldelight-sqldelight-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [sqldelight-sqldelight-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-27T16:30:36.374Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-31T18:42:22.924Z`  
 > **Learning ID**: `LEARN-EVO-sqldelight-sqldelight-learnings`
 
 
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sqldelight-sqldelight-learnings.md`  
 > **Source**: github ([https://github.com/sqldelight/sqldelight](https://github.com/sqldelight/sqldelight))  
-> **Source Version**: `7f48ef21`  
+> **Source Version**: `ad1637c2`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-27T16:26:43.445Z  
+> **Timestamp**: 2026-12-31T18:42:06.644Z  
 > **Learning ID**: `learn-github-sqldelight-sqldelight`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sqldelight-sqldelight-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sqldelight/sqldelight](https://github.com/sqldelight/sqldelight))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T16:26:43.336Z  
+> **Harvest Timestamp**: 2026-12-31T18:42:06.640Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -537,31 +537,31 @@ expect fun createDefaultWebWorkerDriver(): SqlDriver
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7f48ef21` (2026-12-27)
-**Commit Message**: Update softprops/action-gh-release action to v3.1.0 (#6428)
+### Incident Patch 1: `ad1637c2` (2026-12-31)
+**Commit Message**: Update dependency com.google.testparameterinjector:test-parameter-injector to v1.26 (#6432)
 
 Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
-**File**: `.github/workflows/Release.yml` (modified, +1/-1)
+**File**: `gradle/libs.versions.toml` (modified, +1/-1)
 ```diff
-@@ -137,7 +137,7 @@ jobs:
-         uses: ffurrer2/extract-release-notes@273da39a24fb7db106a35526c8162815faffd31d # v3.1.0
+@@ -80,7 +80,7 @@ sqliter = { module = "co.touchlab:sqliter-driver", version.ref = "sqliter" }
+ stately-concurrency = { module = "co.touchlab:stately-concurrency", version = "2.1.0" }
  
-       - name: Create release
--        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
-+        uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0
-         with:
-           body: ${{ steps.release_notes.outputs.release_notes }}
-         env:
+ testhelp = { module = "co.touchlab:testhelp", version = "0.6.13" }
+-testParameterInjector = { module = "com.google.testparameterinjector:test-parameter-injector", version = "1.25" }
++testParameterInjector = { module = "com.google.testparameterinjector:test-parameter-injector", version = "1.26" }
+ 
+ r2dbc = { module = "io.r2dbc:r2dbc-spi", version = "1.0.0.RELEASE" }
+ testContainers-mysql = { module = "org.testcontainers:mysql", version.ref = "testContainers" }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6432** (2026-12-31): Update dependency com.google.testparameterinjector:test-parameter-injector to v1.26 (@renovate[bot])
 - **PR #6428** (2026-12-27): Update softprops/action-gh-release action to v3.1.0 (@renovate[bot])
 - **PR #6425** (2026-12-22): Get rid of Burst (@JakeWharton)
 - **PR #6424** (2026-12-21): Publish wasm-wasi targets (@swankjesse)
 - **PR #6423** (2026-12-20): Update agp to v9.5.3 (@renovate[bot])
 - **PR #6422** (2026-12-20): Update softprops/action-gh-release action to v3.0.6 (@renovate[bot])
-- **PR #6421** (2026-12-18): Update gradle/actions action to v6.5.0 (@renovate[bot])
 
 ---
 
@@ -581,31 +581,31 @@ Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update softprops/action-gh-release action to v3.1.0
+## X. Update dependency com.google.testparameterinjector:test-parameter-injector to v1
 
 **RULE**:
-When implementing operations in `.github/workflows/Release.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sqldelight/sqldelight. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `gradle/libs.versions.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sqldelight/sqldelight. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7f48ef21`: Update softprops/action-gh-release action to v3.1.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ad1637c2`: Update dependency com.google.testparameterinjector:test-parameter-injector to v1.26. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/Release.yml`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `gradle/libs.versions.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-        uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0
+testParameterInjector = { module = "com.google.testparameterinjector:test-parameter-injector", version = "1.26" }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
+testParameterInjector = { module = "com.google.testparameterinjector:test-parameter-injector", version = "1.25" }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7f48ef21` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ad1637c2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

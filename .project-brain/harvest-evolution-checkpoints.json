@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T18:25:48.428Z",
+  "last_updated": "2026-12-31T18:42:26.673Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-31T12:47:50.532Z",
@@ -173,7 +173,7 @@
       "staged_for_review": 1
     },
     "sqldelight-sqldelight-learnings.md": {
-      "processed_at": "2026-12-27T16:30:33.926Z",
+      "processed_at": "2026-12-31T18:42:22.086Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2473,7 +2473,7 @@
       "staged_for_review": 0
     },
     "helixdb-helix-db-learnings.md": {
-      "processed_at": "2026-12-28T19:19:42.023Z",
+      "processed_at": "2026-12-31T18:42:24.652Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3348,7 +3348,7 @@
       "staged_for_review": 1
     },
     "hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored-learnings.md": {
-      "processed_at": "2026-12-23T12:48:02.440Z",
+      "processed_at": "2026-12-31T18:42:20.886Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5563,7 +5563,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 15120,
+  "total_dossiers_evaluated": 15123,
   "total_canonical_promoted": 1316,
-  "total_staged_for_review": 11212
+  "total_staged_for_review": 11215
 }

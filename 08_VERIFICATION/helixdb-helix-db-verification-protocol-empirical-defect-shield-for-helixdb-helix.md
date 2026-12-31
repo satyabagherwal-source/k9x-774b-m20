@@ -4,22 +4,22 @@
 {
   "source_repository": "HelixDB/helix-db",
   "source_url": "https://github.com/HelixDB/helix-db",
-  "source_version": "05b26e53",
+  "source_version": "78f183a8",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-30T05:09:44.516Z",
+  "timestamp": "2026-12-31T18:42:16.562Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-helixdb-helix-db",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [HelixDB/helix-db](https://github.com/HelixDB/helix-db) (Revision: `05b26e53`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-30T05:09:44.516Z`  
+> **Provenance**: Harvested from [HelixDB/helix-db](https://github.com/HelixDB/helix-db) (Revision: `78f183a8`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-31T18:42:16.562Z`  
 > **Learning ID**: `learn-github-helixdb-helix-db`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `HelixDB/helix-db` (Commit: `05b26e53`)
+- **Target Repository**: `HelixDB/helix-db` (Commit: `78f183a8`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/helixdb-helix-db-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/HelixDB/helix-db](https://github.com/HelixDB/helix-db))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T05:09:42.116Z  
+> **Harvest Timestamp**: 2026-12-31T18:42:13.809Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: HelixDB is an OLTP graph database with native vector and full-text search built in Rust on Object Storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 6415 stars
+- **Stars / Engagement**: 6420 stars
 
 ---
 
@@ -2067,311 +2067,627 @@ pub(super) fn validate_body(family: QueueFamily, body: &[u8]) -> Result<(), Enco
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `05b26e53` (2026-12-28)
-**Commit Message**: Hand the thread back during queries that never wait (#1495)
+### Incident Patch 1: `78f183a8` (2026-12-31)
+**Commit Message**: Return 400 for invalid search counts and send literal query vectors as f32 (#1504)
 
-SlateDB now fetches single blocks inline instead of on a task of their own.
-With cached data nothing in a query waits any more, so a heavy one ran in a
-single poll and held its worker thread, and at times the I/O driver, until it
-ended: small reads beside it stalled for seconds.
+Two bugs found while building hybrid search (#1434). Both also affect
+plain vector search, and the first one text search too. No stored data
+changes.
 
-Long work now spends the task's cooperative budget as it goes: reads in the
-views requests read through, row work a batch at a time (cooperate::spend),
-and the loops that build rows, expand and write. A small query stays within
-one budget and never gives up its thread.
+## 1. A bad count in a parameter returned 500
 
-No stored data, results or query plans change.
+A search `k` or hybrid `limit` now fails the same way whether it is a
+literal or a parameter:
 
-**File**: `crates/db/src/cooperate.rs` (added, +45/-0)
+| Parameter value | Before | After |
+|---|---|---|
+| `0` | `500 invalid_query` | `400 invalid_search_result_count` |
+| negative, or not an integer | `500 invalid_query` | `400
+invalid_search_result_count_expression` |
+
+This covers vector, text and hybrid search, over an index or over the
+current stream. Planning and the interpreter now check a count with one
+function, so they cannot drift apart:
+
 ```diff
-@@ -0,0 +1,45 @@
-+//! Turns for other tasks during work that never waits.
-+//!
-+//! A read whose blocks are all cached returns at once, and rows computed in
-+//! memory never wait either. A query made of such work would run to its end
-+//! in one poll, holding its worker thread and, when that worker polls it, the
-+//! I/O driver every other request needs.
-+//!
-+//! So long work spends the task's cooperative budget (128 units a poll) as it
-+//! goes, and hands the thread back only once that runs out: loops spend one
-+//! unit per row with [`tokio::task::consume_budget`], and work done a batch at
-+//! a time spends for the whole batch with [`spend`]. So a batch is the most a
-+//! query computes without a chance to pause, and [`crate::cypher::Limits`]
-+//! sets how wide one is (512 rows on the server). The views requests read
-+//! through (transactions and the request read view) spend for every read. A
-+//! small query stays within one budget and never gives up its thread.
-+
-+/// Batched items that cost as much as one unit of budget, so a task hands its
-+/// thread back about once every 2,048 of them.
-+pub(crate) const ITEMS_PER_UNIT: usize = 16;
-+
-+/// Spends the running task's cooperative budget for a batch of `items`.
-+pub(crate) async fn spend(items: usize) {
-+    for _ in 0..items.div_ceil(ITEMS_PER_UNIT) {
-+        tokio::task::consume_budget().await;
-+    }
-+}
-+
-+#[cfg(test)]
-+mod tests {
-+    use super::*;
-+    use futures::FutureExt as _;
-+
-+    #[tokio::test]
-+    async fn a_batch_hands_the_thread_back_once_its_budget_is_spent() {
-+        // Each `now_or_never` below polls within this test's own budget.
-+        for (items, finishes) in [(0, true), (1, true), (512, true), (1 << 20, false)] {
-+            tokio::task::yield_now().await;
-+            assert_eq!(
-+                spend(items).now_or_never().is_some(),
-+                finishes,
-+                "{items} items"
-+            );
-+        }
-+    }
-+}
+ planning a literal
+-  own check
++  SearchLimitPlan::count
+ reading a parameter
+-  own check -> HelixDbError::Query (500)
++  SearchLimitPlan::count -> the literal's planner error (400)
 ```
 
-**File**: `crates/db/src/execution/interpreter/access/expand.rs` (modified, +6/-0)
+## 2. The TypeScript and Python `With` searches rejected plain number
+lists
+
 ```diff
-@@ -303,6 +303,12 @@ impl<'db> ExecutionContext<'db> {
-             for (row, ids) in window.iter().zip(parents) {
-                 for id in ids? {
-                     self.check_execution_deadline()?;
-+                    if expanded
-+                        .len()
-+                        .is_multiple_of(crate::cooperate::ITEMS_PER_UNIT)
-+                    {
-+                        tokio::task::consume_budget().await;
-+                    }
-                     let mut next = row.clone();
-                     next.set_current(match plan.output {
-                         ir::ExpandOutput::Nodes => ElementRef::Node(id),
+ vectorSearchNodesWith("Doc", "embedding", [1, 0], param("k"))
+-  query_vector: { i64_array: [1, 0] }    rejected by the server
++  query_vec
+
+**File**: `crates/ast/src/error_code.rs` (modified, +1/-1)
+```diff
+@@ -50,7 +50,7 @@ pub enum QueryErrorCode {
+     /// A search result count is zero, a hybrid arm `k` is above 800, or a
+     /// hybrid limit exceeds its arms' counts summed.
+     InvalidSearchResultCount,
+-    /// A search result-count expression has the wrong shape.
++    /// A search result count is negative or not an integer.
+     InvalidSearchResultCountExpression,
+     /// A search query input has the wrong shape.
+     InvalidSearchInput,
 ```
 
-**File**: `crates/db/src/execution/interpreter/access/tests/expand.rs` (modified, +17/-16)
+**File**: `crates/db/src/execution/interpreter/access/hybrid_search.rs` (modified, +12/-3)
 ```diff
-@@ -1004,22 +1004,23 @@ mod whole_value {
-                         .collect::<Vec<_>>();
-                     for row_bytes in [0, 1, sizes[0], sizes[0] + sizes[1], 512, usize::MAX] {
-                         let before = budget.reads();
--                        let expanded = context
--                            .expansion_batch(
--                                rows,
--                                &plan,
--                                label.as_ref(),
--                                Some(Bound {
--                                    ids: usize::MAX,
--                                    row_bytes,
--                                }),
--                                &Scans::default(),
--                            )
--                            .await
--                            .unwrap()
--                            .into_iter()
--                            .map(Result::unwrap)
--                            .collect::<Vec<_>>();
-+                        // Without pauses: one lets concurrent point gets past
-+                        // the bound start, which are read and dropped.
-+                        let expanded = tokio::task::unconstrained(context.expansion_batch(
-+                            rows,
-+                            &plan,
-+                            label.as_ref(),
-+                            Some(Bound {
-+                                ids: usize::MAX,
-+                                row_bytes,
-+                            }),
-+                            &Scans::default(),
-+                        ))
-+                        .await
-+                        .unwrap()
-+                        .into_iter()
-+                        .map(Result::unwrap)
-+                        .collect::<Vec<_>>();
-                         let reads = budget.reads();
-                         let case = format!("{plan:?} {write_scope} {row_bytes}");
-                         assert!(!expanded.is_empty(), "{case}");
-```
-
-**File**: `crates/db/src/execution/interpreter/mutation/node.rs` (modified, +2/-0)
-```diff
-@@ -602,6 +602,7 @@ impl<'db> ExecutionContext<'db> {
-             selected = &[];
-             for edge_id in observed_edges.edge_ids() {
-                 self.check_execution_deadline()?;
-+                tokio::task::consume_budget().await;
-                 self.delete_edge_observed(
-                     txn,
-                     edge_id,
-@@ -616,6 +617,7 @@ impl<'db> ExecutionContext<'db> {
-             let staged = rows.keys().copied().collect::<Vec<_>>();
-             for (node_id, row) in rows {
-                 self.check_execution_deadline()?;
-+                tokio::task::consume_budget().await;
-                 let transition = GraphMutationTransition::delete(
-                     self.tenant_scope,
-                     GraphEntity::node(node_id),
-```
-
-**File**: `crates/db/src/execution/interpreter/mutation/ops.rs` (modified, +10/-0)
-```diff
-@@ -85,6 +85,7 @@ impl<'db> ExecutionContext<'db> {
-         let mut rows_and_properties = Vec::with_capacity(rows.len());
-         for row in rows {
-             self.check_execution_deadline()?;
-+            tokio::task::consume_budget().await;
-             let properties = self
-                 .node_create_properties(&row, label, assignments)
-                 .await?;
-@@ -95,6 +96,7 @@ impl<'db> ExecutionContext<'db> {
- 
-         for ((row, properties), id) in rows_and_properties.into_iter().zip(ids) {
-             self.check_execution_deadline()?;
-+            tokio::task::consume_budget().await;
-             self.store_node(&scope.txn, id, properties, &mut scope.index_context)
-                 .await?;
- 
-@@ -146,6 +148,7 @@ impl<'db> ExecutionContext<'db> {
-         let mut source_rows_and_properties = Vec::with_capacity(source_rows.len());
-         for (row, from) in source_rows {
-             self.check_execution_deadline()?;
-+            tokio::task::consume_budget().await;
-             let properties = self
-                 .edge_create_properties(&row, label, assignments)
-                 .await?;
-@@ -179,9 +182,11 @@ impl<'db> ExecutionContext<'db> {
- 
-         for (row, from, properties) in source_rows_and_properties {
-             self.check_execution_deadline()?;
-+            tokio::task::consume_budget().await;
-             endpoint_existence.require(from)?;
-             for to in &targets {
-                 self.check_execution_deadline()?;
-+                tokio::task::consume_budget().await;
-                 endpoint_existence.require(*to)?;
-                 let edge_id = next_edge_id;
-                 next_edge_id += 1;
-@@ -215,6 +220,7 @@ impl<'db> ExecutionContext<'db> {
-         let mut values = Vec::with_capacity(rows.len());
-         for row in &rows {
-             self.check_execution_deadline()?;
-+            tokio::task::consume_budget().await;
-             values.push(self.property_input_value(row, value).await?);
-         }
-         let mut scope = self.take_or_begin_write_scope().await?;
-@@ -239,6 +245,7 @@ impl<'db> ExecutionContext<'db> {
- 
-         for (row, value) in rows.iter().zip(values) {
-             self.check_execution_deadline()?;
-+            tokio::task::consume_budget().await;
-             let property = Property::new(name.as_ref(), value);
-             match row.current.as_ref() {
-                 Some(ElementRef::Node(node_id)) => {
-@@ -308,6 +315,7 @@ impl<'db> ExecutionContext<'db> {
- 
-         for row in &rows {
-             self.check_execution_deadline()?;
-+            tokio::task::consume_budget().await;
-             match row.current.as_ref() {
-                 Some(ElementRef::Node(node_id)) => {
-                     let final_row = self
-@@ -423,6 +431,7 @@ impl<'db> ExecutionContext<'db> {
-             .collect::<Vec<_>>();
-         for edge_id in edge_ids {
-             self.check_execution_deadline()?;
-+            tokio::task::consume_budget().await;
-             self.delete_edge_observed(
-                 &scope.txn,
-                 edge_id,
-@@ -466,6 +475,7 @@ impl<'db> ExecutionContext<'db> {
-             .await?;
-         for edge_id in edge_ids {
-             self.check_execution_deadline()?;
-+            tokio::task::consume_budget().await;
-             self.delete_edge_observed(
-                 &scope.txn,
-                 edge_id,
-```
-
-**File**: `crates/db/src/execution/interpreter/pull/mod.rs` (modified, +5/-0)
-```diff
-@@ -154,7 +154,12 @@ impl ExecutionContext<'_> {
-     ) -> Result<ExecutionValue> {
-         let mut source = source::Source::new(self, source::Plan::Access(plan))?;
-         let mut out = ExecutionValue::Stream(Vec::new());
-+        let mut items = 0_usize;
-         while let Some(item) = Box::pin(source.next(self)).await? {
-+            if items.is_multiple_of(crate::cooperate::ITEMS_PER_UNIT) {
-+                tokio::task::consume_budget().await;
-+            }
-+            items += 1;
-             value::append(&mut out, item)?;
-         }
-         Ok(out)
-```
-
-**File**: `crates/db/src/execution/interpreter/pull/poll.rs` (modified, +7/-0)
-```diff
-@@ -20,6 +20,13 @@ impl<'a> Cursor<'a> {
-         Box::pin(async move {
-             loop {
-                 ctx.check_execution_deadline()?;
-+                // Rows already in memory never wait.
-+                if self
-+                    .produced_rows
-+                    .is_multiple_of(crate::cooperate::ITEMS_PER_UNIT)
-+                {
-+                    tokio::task::consume_budget().await;
-+                }
-                 // Each node kind polls in its own boxed future, so every level
-                 // of a cursor tree costs this loop and that one kind's frame
-                 // on the stack, never the temporaries of every kind.
-```
-
-**File**: `crates/db/src/execution/interpreter/read_view.rs` (modified, +5/-0)
-```diff
-@@ -246,13 +246,16 @@ impl crate::index_lifecycle::repository::LayoutView for StableRequestReadView {
+@@ -8,7 +8,9 @@
+ //!   the sum of both `k`s; a value bound through a parameter that breaks either
+ //!   rule fails with the same [`error::PlannerError::InvalidHybridSearch`] a
+ //!   literal gets (`invalid_search_result_count`, HTTP 400). A parameter that
+-//!   is not a positive integer fails like the single searches. Nothing is
++//!   is zero, negative or not an integer also fails as its literal does:
++//!   `invalid_search_result_count` for zero, and
++//!   `invalid_search_result_count_expression` for the rest. Nothing is
+ //!   clamped.
+ //! - **Demand isolation.** Each arm ranks exactly its own `k` results; the
+ //!   downstream demand and `limit` only truncate the fused list, so a later
+@@ -232,7 +234,10 @@ impl ExecutionContext<'_> {
+             self.hybrid_arm_k(text).await?,
+         ];
+         let arms = arm_ks.iter().map(|k| k.get()).sum::<usize>();
+-        let limit = self.search_limit(plan.limit()).await?.get();
++        let limit = self
++            .search_limit(plan.limit(), error::PlannerError::hybrid_search_limit)
++            .await?
++            .get();
+         if limit > arms {
+             return Err(HelixDbError::Planner(
+                 error::PlannerError::InvalidHybridSearch(
+@@ -244,7 +249,11 @@ impl ExecutionContext<'_> {
      }
+ 
+     async fn hybrid_arm_k(&self, arm: ir::RankArmRef<'_>) -> Result<NonZeroUsize> {
+-        let k = self.search_limit(arm.k()).await?;
++        let k = self
++            .search_limit(arm.k(), |error| {
++                error::PlannerError::search_result_count(arm.kind(), error)
++            })
++            .await?;
+         if k.get() > ir::MAX_SEARCH_RESULT_COUNT {
+             return Err(HelixDbError::Planner(
+                 error::PlannerError::InvalidHybridSearch(
+```
+
+**File**: `crates/db/src/execution/interpreter/access/search/dispatch.rs` (modified, +9/-5)
+```diff
+@@ -2,7 +2,7 @@
+ 
+ use std::sync::Arc;
+ 
+-use helix_planner::ir;
++use helix_planner::{catalog, ir};
+ 
+ use super::limits::SearchReadLimit;
+ use super::tenant::{validate_text_search_tenant, validate_vector_search_tenant};
+@@ -127,9 +127,11 @@ impl<'db> ExecutionContext<'db> {
+         // before pending overlays shrink the physical candidate set, so pending
+         // work never lifts it. See `effective_restricted_vector_search_limit`.
+         let (k, candidates) = match scope {
+-            VectorSearchScope::Unrestricted(limit) => {
+-                (self.effective_search_limit(limit).await?, None)
+-            }
++            VectorSearchScope::Unrestricted(limit) => (
++                self.effective_search_limit(catalog::SearchIndexKind::Vector, limit)
++                    .await?,
++                None,
++            ),
+             VectorSearchScope::Restricted(read) => {
+                 let k = self
+                     .effective_restricted_vector_search_limit(read.limit)
+@@ -234,7 +236,9 @@ impl<'db> ExecutionContext<'db> {
+         let tenant_value = self.search_tenant_value(&access.index.tenant).await?;
+         validate_text_search_tenant(&definition, &access.index.tenant, tenant_value.as_ref())?;
+         let query = self.search_query_text(access.query_text).await?;
+-        let k = self.effective_search_limit(limit).await?;
++        let k = self
++            .effective_search_limit(catalog::SearchIndexKind::Text, limit)
++            .await?;
+ 
+         let generation = self
+             .managed_text_generation(&definition, tenant_value.as_ref())
+```
+
+**File**: `crates/db/src/execution/interpreter/access/search/input.rs` (modified, +54/-31)
+```diff
+@@ -1,6 +1,6 @@
+ //! Search query input and limit evaluation contracts.
+ 
+-use helix_planner::ir;
++use helix_planner::{error, ir};
+ 
+ use super::tenant::search_eval_row;
+ use super::*;
+@@ -50,31 +50,21 @@ impl<'db> ExecutionContext<'db> {
+     }
+ 
+     /// A search count: a literal as written, or an expression evaluated
+-    /// once, which must be a positive `i64`.
++    /// once, which must be a positive `i64`. `invalid` turns any other value
++    /// into the error planning gives a literal one.
+     pub(in crate::execution::interpreter::access) async fn search_limit(
+         &self,
+         limit: &ir::SearchLimitPlan,
++        invalid: impl FnOnce(ir::SearchLimitPlanError) -> error::PlannerError,
+     ) -> Result<std::num::NonZeroUsize> {
+         match limit {
+             ir::SearchLimitPlan::Literal(limit) => Ok(*limit),
+             ir::SearchLimitPlan::Expr(expr) => {
+                 let value = self
+                     .eval_expr_plan(&search_eval_row(), expr.expression_plan())
+-                    .await?
+-                    .as_i64()
+-                    .ok_or_else(|| {
+-                        HelixDbError::Query(
+-                            "search limit expression must evaluate to an i64".to_string(),
+-                        )
+-                    })?;
+-                usize::try_from(value)
+-                    .ok()
+-                    .and_then(std::num::NonZeroUsize::new)
+-                    .ok_or_else(|| {
+-                        HelixDbError::Query(format!(
+-                            "search limit expression returned non-positive value {value}"
+-                        ))
+-                    })
++                    .await?;
++                ir::SearchLimitPlan::count(value.as_i64())
++                    .map_err(|error| HelixDbError::Planner(invalid(error)))
+             }
+         }
+     }
+@@ -151,6 +141,7 @@ pub(in crate::execution::interpreter::access) fn validate_query_vector(
+ mod tests {
+     use helix_ast::expr::Expr;
+     use helix_ast::value::PropertyValue;
++    use helix_planner::catalog;
+     use helix_planner::context::ParamBindings;
+ 
+     use super::super::super::super::test_support;
+@@ -212,7 +203,8 @@ mod tests {
+                 .with_value(test_support::name("text_number"), 7_i64)
+                 .with_value(test_support::name("text_empty"), String::new())
+                 .with_value(test_support::name("limit_bool"), true)
+-                .with_value(test_support::name("limit_zero"), 0_i64),
++                .with_value(test_support::name("limit_zero"), 0_i64)
++                .with_value(test_support::name("limit_negative"), -1_i64),
+         );
+ 
+         let vector = ir::VectorQueryInputPlan::Expr(
+@@ -230,7 +222,17 @@ mod tests {
+ 
+         let limit =
+             ir::SearchLimitPlan::Expr(ir::SearchLimitExprPlan::new(Expr::param("limit")).unwrap());
+-        assert_eq!(context.search_limit(&limit).await.unwrap().get(), 7);
++        let vector_count = |error| {
++            error::PlannerError::search_result_count(catalog::SearchIndexKind::Vector, error)
++        };
++        assert_eq!(
++            context
++                .search_limit(&limit, vector_count)
++                .await
++                .unwrap()
++                .get(),
++            7
++        );
+ 
+         let text_number = ir::TextQueryInputPlan::Expr(
+             ir::SearchQueryExprPlan::new(Expr::param("text_number")).unwrap(),
+@@ -248,20 +250,41 @@ mod tests {
+             Err(HelixDbError::Query(message)) if message.contains("must not be empty")
+         ));
+ 
+-        let limit_bool = ir::SearchLimitPlan::Expr(
+-            ir::SearchLimitExprPlan::new(Expr::param("limit_bool")).unwrap(),
+-        );
+-        assert!(matches!(
+-            context.search_limit(&limit_bool).await,
+-            Err(HelixDbError::Query(message)) if message.contains("must evaluate to an i64")
+-        ));
+-
+-        let limit_zero = ir::SearchLimitPlan::Expr(
+-            ir::SearchLimitExprPlan::new(Expr::param("limit_zero")).unwrap(),
++        // A count that is not a positive integer fails as a literal one does
++        // at planning.
++        let not_an_integer = || error::PlannerError::InvalidSearchResultCountExpression {
++            kind: catalog::SearchIndexKind::Vector,
++            expected: ir::SearchLimitExpected::PositiveInteger,
++        };
++        for (parameter, expected) in [
++            ("limit_bool", not_an_integer()),
++            ("limit_negative", not_an_integer()),
++            (
++                "limit_zero",
++                error::PlannerError::InvalidSearchResultCount {
++                    kind: catalog::SearchIndexKind::Vector,
++                    actual: 0,
++                },
++            ),
++        ] {
++            let limit = ir::SearchLimitPlan::Expr(
++                ir::SearchLimitExprPlan::new(Expr::param(parameter)).unwrap(),
++            );
++            let error = context
++                .search_limit(&limit, vector_count)
++                .await
++    
+```
+
+**File**: `crates/db/src/execution/interpreter/access/search/limits.rs` (modified, +12/-3)
+```diff
+@@ -1,6 +1,6 @@
+ //! Search read-limit composition contracts.
+ 
+-use helix_planner::{ir, properties};
++use helix_planner::{catalog, error, ir, properties};
+ 
+ use super::*;
+ 
+@@ -29,10 +29,15 @@ impl<'db> ExecutionContext<'db> {
+     /// `access_limit` first, then applies `DEFAULT_MAX_SEARCH_RESULT_COUNT`.
+     pub(in crate::execution::interpreter::access::search) async fn effective_search_limit(
+         &self,
++        kind: catalog::SearchIndexKind,
+         limit: SearchReadLimit<'_>,
+     ) -> Result<usize> {
+         Ok(limited_search_k(
+-            self.search_limit(limit.search_limit).await?.get(),
++            self.search_limit(limit.search_limit, |error| {
++                error::PlannerError::search_result_count(kind, error)
++            })
++            .await?
++            .get(),
+             limit.access_limit,
+         ))
+     }
+@@ -58,7 +63,11 @@ impl<'db> ExecutionContext<'db> {
+         limit: SearchReadLimit<'_>,
+     ) -> Result<usize> {
+         Ok(access_limited_k(
+-            self.search_limit(limit.search_limit).await?.get(),
++            self.search_limit(limit.search_limit, |error| {
++                error::PlannerError::search_result_count(catalog::SearchIndexKind::Vector, error)
++            })
++            .await?
++            .get(),
+             limit.access_limit,
+         ))
+     }
+```
+
+**File**: `crates/db/src/execution/interpreter/access/tests/hybrid_search.rs` (modified, +73/-51)
+```diff
+@@ -1227,39 +1227,47 @@ async fn parameter_bounds_are_checked_when_read() {
+     let error = query_hits(&db, skipped, strong, &[("vk", int(0)), ("tk", int(4))])
+         .await
+         .expect_err("a zero k past the window");
+-    assert!(matches!(error, HelixDbError::Query(_)), "{error:?}");
++    let zero_k = |kind| PlannerError::InvalidSearchResultCount { kind, actual: 0 };
++    assert!(
++        matches!(
++            &error,
++            HelixDbError::Planner(actual)
++                if *actual == zero_k(catalog::SearchIndexKind::Vector)
++        ),
++        "{error:?}"
++    );
+ 
+-    // Breaking a hybrid count rule fails with the typed error a literal gets;
+-    // a value that is not a positive integer fails like the single searches.
+-    let vk_801 = ir::HybridSearchPlanError::ArmCountExceeded {
++    // Breaking a count rule fails with the typed error a literal gets.
++    let hybrid = PlannerError::InvalidHybridSearch;
++    let vk_801 = hybrid(ir::HybridSearchPlanError::ArmCountExceeded {
+         kind: catalog::SearchIndexKind::Vector,
+         actual: 801,
+-    };
+-    let tk_801 = ir::HybridSearchPlanError::ArmCountExceeded {
++    });
++    let tk_801 = hybrid(ir::HybridSearchPlanError::ArmCountExceeded {
+         kind: catalog::SearchIndexKind::Text,
+         actual: 801,
+-    };
+-    let limit_8 = ir::HybridSearchPlanError::LimitExceedsArms { limit: 8, arms: 7 };
+-    for (shape, params, hybrid) in [
++    });
++    let limit_8 = hybrid(ir::HybridSearchPlanError::LimitExceedsArms { limit: 8, arms: 7 });
++    for (shape, params, expected) in [
+         (
+             "vector k above 800",
+             [("vk", int(801)), ("tk", int(4)), ("limit", int(5))],
+-            Some(&vk_801),
++            vk_801,
+         ),
+         (
+             "text k above 800",
+             [("vk", int(3)), ("tk", int(801)), ("limit", int(5))],
+-            Some(&tk_801),
++            tk_801,
+         ),
+         (
+             "zero k",
+             [("vk", int(0)), ("tk", int(4)), ("limit", int(1))],
+-            None,
++            zero_k(catalog::SearchIndexKind::Vector),
+         ),
+         (
+             "limit above the arms",
+             [("vk", int(3)), ("tk", int(4)), ("limit", int(8))],
+-            Some(&limit_8),
++            limit_8,
+         ),
+         (
+             "non-integer limit",
+@@ -1268,26 +1276,30 @@ async fn parameter_bounds_are_checked_when_read() {
+                 ("tk", int(4)),
+                 ("limit", query::QueryValue::String("5".into())),
+             ],
+-            None,
++            hybrid(ir::HybridSearchPlanError::LimitExpression {
++                expected: ir::SearchLimitExpected::PositiveInteger,
++            }),
++        ),
++        (
++            "negative limit",
++            [("vk", int(3)), ("tk", int(4)), ("limit", int(-1))],
++            hybrid(ir::HybridSearchPlanError::LimitExpression {
++                expected: ir::SearchLimitExpected::PositiveInteger,
++            }),
++        ),
++        (
++            "zero limit",
++            [("vk", int(3)), ("tk", int(4)), ("limit", int(0))],
++            hybrid(ir::HybridSearchPlanError::NonPositiveLimit),
+         ),
+     ] {
+         let error = query_hits(&db, search(), strong, &params)
+             .await
+             .expect_err(shape);
+-        match hybrid {
+-            Some(expected) => assert!(
+-                matches!(
+-                    &error,
+-                    HelixDbError::Planner(PlannerError::InvalidHybridSearch(actual))
+-                        if actual == expected
+-                ),
+-                "{shape}: {error:?}"
+-            ),
+-            None => assert!(
+-                matches!(error, HelixDbError::Query(_)),
+-                "{shape}: {error:?}"
+-            ),
+-        }
++        assert!(
++            matches!(&error, HelixDbError::Planner(actual) if *actual == expected),
++            "{shape}: {error:?}"
++        );
+     }
+     let error = query_hits(&db, search(), strong, &[("vk", int(3)), ("tk", int(4))])
+         .await
+@@ -1826,27 +1838,36 @@ async fn within_parameters_are_read_only_for_a_non_empty_input() {
+     let error = query_hits(&db, skipped, strong, &[("vk", int(0)), ("tk", int(4))])
+         .await
+         .expect_err("a zero k past the window");
+-    assert!(matches!(error, HelixDbError::Query(_)), "{error:?}");
+-    let vk_801 = ir::HybridSearchPlanError::ArmCountExceeded {
++    let zero_k = |kind| PlannerError::InvalidSearchResultCount { kind, actual: 0 };
++    assert!(
++        matches!(
++            &error,
++            HelixDbError::Planner(actual)
++                if *actual == zero_k(catalog::SearchIndexKind::Vector)
++        ),
++        "{error:?}"
++    );
++    let hybrid = PlannerError::InvalidHybridSearch;
++    let vk_801 = hybrid(ir::HybridSearchPlanError::ArmCountExceeded {
+         kind: catalog::SearchIndexKind::Vector,
+         actual: 801,
+-    };
+-    let limit_8 = ir::HybridSearchPlanError::LimitExceedsArms { limit: 8, arms: 7 };
+-    for (shape
+```
+
+**File**: `crates/db/tests/production_contracts.rs` (modified, +28/-8)
+```diff
+@@ -4056,21 +4056,31 @@ async fn public_query_boundary_covers_dynamic_text_search_inputs() {
+         ))
+         .await
+         .unwrap_err();
+-    assert!(
+-        error.to_string().contains("must evaluate to an i64"),
++    assert_eq!(
++        error.error_code(),
++        helix_ast::error_code::QueryErrorCode::InvalidSearchResultCountExpression,
+         "{error}"
+     );
++    assert_eq!(
++        error.to_string(),
++        "planner error: text search result count must be positive integer"
++    );
+     let error = db
+         .query(bound_search(
+             QueryValue::String("alpha".to_owned()),
+             QueryValue::I64(0),
+         ))
+         .await
+         .unwrap_err();
+-    assert!(
+-        error.to_string().contains("non-positive value 0"),
++    assert_eq!(
++        error.error_code(),
++        helix_ast::error_code::QueryErrorCode::InvalidSearchResultCount,
+         "{error}"
+     );
++    assert_eq!(
++        error.to_string(),
++        "planner error: text search result count must be positive, got 0"
++    );
+     let error = db
+         .query(
+             dynamic_search().with_parameter_value("query", QueryValue::String("alpha".to_owned())),
+@@ -10768,10 +10778,15 @@ async fn public_query_boundary_rejects_invalid_dynamic_vector_search_inputs() {
+         )
+         .await
+         .unwrap_err();
+-    assert!(
+-        error.to_string().contains("must evaluate to an i64"),
++    assert_eq!(
++        error.error_code(),
++        helix_ast::error_code::QueryErrorCode::InvalidSearchResultCountExpression,
+         "{error}"
+     );
++    assert_eq!(
++        error.to_string(),
++        "planner error: vector search result count must be positive integer"
++    );
+     let error = db
+         .query(
+             dynamic_search(
+@@ -10782,10 +10797,15 @@ async fn public_query_boundary_rejects_invalid_dynamic_vector_search_inputs() {
+         )
+         .await
+         .unwrap_err();
+-    assert!(
+-        error.to_string().contains("non-positive value 0"),
++    assert_eq!(
++        error.error_code(),
++        helix_ast::error_code::QueryErrorCode::InvalidSearchResultCount,
+         "{error}"
+     );
++    assert_eq!(
++        error.to_string(),
++        "planner error: vector search result count must be positive, got 0"
++    );
+     db.close().await.unwrap();
  }
  
-+/// Point and batched reads spend cooperative budget, as [`crate::cooperate`]
-+/// explains; a scan's iterator does so itself.
- #[async_trait::async_trait]
- impl DbReadOps for StableRequestReadView {
-     async fn get_with_options<K: AsRef<[u8]> + Send>(
-         &self,
-         key: K,
-         options: &slatedb::config::ReadOptions,
-     ) -> std::result::Result<Option<bytes::Bytes>, slatedb::Error> {
-+        tokio::task::consume_budget().await;
-         match self {
-             Self::ReaderSnapshot { snapshot, .. } | Self::WriterSnapshot { snapshot, .. } => {
-                 snapshot.get_with_options(key, options).await
-@@ -265,6 +268,7 @@ impl DbReadOps for StableRequestReadView {
-         key: K,
-         options: &slatedb::config::ReadOptions,
-     ) -> std::result::Result<Option<slatedb::KeyValue>, slatedb::Error> {
-+        tokio::task::consume_budget().await;
-         match self {
-             Self::ReaderSnapshot { snapshot, .. } | Self::WriterSnapshot { snapshot, .. } => {
-                 snapshot.get_key_value_with_options(key, options).await
-@@ -280,6 +284,7 @@ impl DbReadOps for StableRequestReadView {
-     where
-         K: AsRef<[u8]> + Send + Sync,
-     {
-+        crate::cooperate::spend(keys.len()).await;
-         match self {
-             Self::ReaderSnapshot { snapshot, .. } | Self::WriterSnapshot { snapshot, .. } => {
-                 snapshot.multi_get_with_options(keys, options).await
+```
+
+**File**: `crates/db/tests/production_contracts/hybrid_search.rs` (modified, +26/-13)
+```diff
+@@ -4,11 +4,11 @@
+ //! runs. A hybrid step returns exactly the reciprocal rank fusion of the
+ //! vector and BM25 searches it names, as those searches answer in the same
+ //! request: rows carry `$rrf_score`, plus `$distance` / `$score` from the arms
+-//! that found them, in sorted key order. Counts that break the hybrid count
+-//! rules fail with `invalid_search_result_count`, whether literal or bound
+-//! through parameters; a parameter that is not a positive integer fails with
+-//! `invalid_query` like the single searches. Tenant-scoped indexes created
+-//! through DDL partition both arms, and results survive a disk reopen.
++//! that found them, in sorted key order. A count outside the hybrid count
++//! rules fails with `invalid_search_result_count`, and one that is negative or
++//! not an integer with `invalid_search_result_count_expression`, whether
++//! literal or bound through parameters. Tenant-scoped indexes created through
++//! DDL partition both arms, and results survive a disk reopen.
+ 
+ use std::collections::BTreeMap;
+ use std::num::NonZeroUsize;
+@@ -557,10 +557,11 @@ async fn bindings_after_a_hybrid_step_project_its_scores() {
+     db.close().await.expect("hybrid fixture closes");
+ }
+ 
+-/// The source and prefiltered forms share one validation contract: counts
+-/// that break the hybrid count rules fail with `invalid_search_result_count`,
+-/// whether literal (at planning) or bound through parameters (when read). A
+-/// parameter that is not a positive integer fails with `invalid_query`.
++/// The source and prefiltered forms share one validation contract: a count
++/// outside the hybrid count rules fails with `invalid_search_result_count`,
++/// and one that is negative or not an integer with
++/// `invalid_search_result_count_expression`, whether literal (at planning) or
++/// bound through parameters (when read).
+ #[tokio::test]
+ async fn hybrid_counts_fail_with_the_search_result_count_codes() {
+     let db = open_seeded("hybrid-count-errors", None).await;
+@@ -681,8 +682,20 @@ async fn hybrid_counts_fail_with_the_search_result_count_codes() {
+             (
+                 "zero text k",
+                 [int(4), int(0), int(1)],
+-                QueryErrorCode::InvalidQuery,
+-                "non-positive value 0",
++                QueryErrorCode::InvalidSearchResultCount,
++                "text search result count must be positive, got 0",
++            ),
++            (
++                "negative vector k",
++                [int(-1), int(4), int(1)],
++                QueryErrorCode::InvalidSearchResultCountExpression,
++                "vector search result count must be positive integer",
++            ),
++            (
++                "zero limit",
++                [int(4), int(5), int(0)],
++                QueryErrorCode::InvalidSearchResultCount,
++                "hybrid search limit must be positive, got 0",
+             ),
+             (
+                 "limit above the arms",
+@@ -693,8 +706,8 @@ async fn hybrid_counts_fail_with_the_search_result_count_codes() {
+             (
+                 "string limit",
+                 [int(4), int(5), QueryValue::String("5".to_owned())],
+-                QueryErrorCode::InvalidQuery,
+-                "must evaluate to an i64",
++                QueryErrorCode::InvalidSearchResultCountExpression,
++                "hybrid search limit must be positive integer",
+             ),
+         ] {
+             let [vk, tk, limit] = params;
+```
+
+---
+
+### Incident Patch 2: `6b7e55f8` (2026-12-31)
+**Commit Message**: Name the exact codes invalid search counts fail with
+
+**File**: `crates/ast/src/error_code.rs` (modified, +1/-1)
+```diff
+@@ -50,7 +50,7 @@ pub enum QueryErrorCode {
+     /// A search result count is zero, a hybrid arm `k` is above 800, or a
+     /// hybrid limit exceeds its arms' counts summed.
+     InvalidSearchResultCount,
+-    /// A search result-count expression has the wrong shape.
++    /// A search result count is negative or not an integer.
+     InvalidSearchResultCountExpression,
+     /// A search query input has the wrong shape.
+     InvalidSearchInput,
+```
+
+**File**: `crates/db/src/execution/interpreter/access/hybrid_search.rs` (modified, +5/-2)
+```diff
+@@ -7,8 +7,11 @@
+ //!   `k` must be at most [`ir::MAX_SEARCH_RESULT_COUNT`] and `limit` at most
+ //!   the sum of both `k`s; a value bound through a parameter that breaks either
+ //!   rule fails with the same [`error::PlannerError::InvalidHybridSearch`] a
+-//!   literal gets (`invalid_search_result_count`, HTTP 400). So does a
+-//!   parameter that is not a positive integer. Nothing is clamped.
++//!   literal gets (`invalid_search_result_count`, HTTP 400). A parameter that
++//!   is zero, negative or not an integer also fails as its literal does:
++//!   `invalid_search_result_count` for zero, and
++//!   `invalid_search_result_count_expression` for the rest. Nothing is
++//!   clamped.
+ //! - **Demand isolation.** Each arm ranks exactly its own `k` results; the
+ //!   downstream demand and `limit` only truncate the fused list, so a later
+ //!   `limit(1)` returns the best fused row, not the best row of one arm.
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1504** (2026-12-31): Return 400 for invalid search counts and send literal query vectors as f32 (@xav-db)
+- **PR #1501** (2026-12-30): Open writers faster: walk tenants' index queues 16 at a time (@xav-db)
 - **PR #1495** (2026-12-28): Hand the thread back during queries that never wait (@xav-db)
 - **PR #1494** (2026-12-27): Vector search reads in batches and learns what to skip from each query (HEL-1145) (@xav-db)
 - **PR #1493** (2026-12-27): Keep vectors, and copies of them, within reach of search (HEL-1117) (@xav-db)
 - **PR #1492** (2026-12-27): Report write conflicts as transaction errors in the UniFFI bindings (@xav-db)
-- **PR #1491** (2026-12-27): Retry unique key claims on every transaction conflict (@xav-db)
-- **PR #1490** (2026-12-27): Pin SlateDB: batch reads seek to each key (@xav-db)
 
 ---
 
@@ -2391,52 +2707,31 @@ No stored data, results or query plans change.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Hand the thread back during queries that never wait
+## X. Return 400 for invalid search counts and send literal query vectors as f32
 
 **RULE**:
-When implementing operations in `crates/db/src/cooperate.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in HelixDB/helix-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/ast/src/error_code.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in HelixDB/helix-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `05b26e53`: Hand the thread back during queries that never wait. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `78f183a8`: Return 400 for invalid search counts and send literal query vectors as f32. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/db/src/cooperate.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/ast/src/error_code.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-//! Turns for other tasks during work that never waits.
-//!
-//! A read whose blocks are all cached returns at once, and rows computed in
-//! memory never wait either. A query made of such work would run to its end
-//! in one poll, holding its worker thread and, when that worker polls it, the
-//! I/O driver every other request needs.
-//!
-//! So long work spends the task's cooperative budget (128 units a poll) as it
-//! goes, and hands the thread back only once that runs out: loops spend one
-//! unit per row with [`tokio::task::consume_budget`], and work done a batch at
-//! a time spends for the whole batch with [`spend`]. So a batch is the most a
-//! query computes without a chance to pause, and [`crate::cypher::Limits`]
-//! sets how wide one is (512 rows on the server). The views requests read
-//! through (transactions and the request read view) spend for every read. A
-//! small query stays within one budget and never gives up its thread.
-
-/// Batched items that cost as much as one unit of budget, so a task hands its
-/// thread back about once every 2,048 of them.
-pub(crate) const ITEMS_PER_UNIT: usize = 16;
-
-/// Spends the running task's cooperative budget for a batch of `items`.
-
+    /// A search result count is negative or not an integer.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    /// A search result-count expression has the wrong shape.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `05b26e53` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `78f183a8` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

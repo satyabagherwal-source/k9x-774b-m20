@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261229-9XQU",
-    "timestamp": "2026-12-29T17:54:28.758Z",
-    "repository": "wzh4869/AppPorts",
-    "learningId": "learn-github-wzh4869-appports",
-    "contentHash": "083e85fe1fcb7295c9e84c399934ccb8a51bdbdf2c1142a3f9887814f4d8a883",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-A46A",
-    "timestamp": "2026-12-29T17:54:37.090Z",
-    "repository": "SeaQL/sea-orm",
-    "learningId": "learn-github-seaql-sea-orm",
-    "contentHash": "8fe02d3ae539a8baf8eed7d4f9fc9a1b4f9ccd308f85df8ef052a610b149957b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-SRK3",
-    "timestamp": "2026-12-29T18:09:07.203Z",
-    "repository": "domcyrus/rustnet",
-    "learningId": "learn-github-domcyrus-rustnet",
-    "contentHash": "c9e9e124eb9ad2c416ed9675bad5475347efe02c2470e60007c98f543a9356d0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261229-STVE",
     "timestamp": "2026-12-29T18:09:10.202Z",
     "repository": "sveltejs/svelte",
@@ -7490,6 +7445,51 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "4b47c3f1b92b0ed04f7ee57b74e859cfb18e1ad2ef6d801b082b3cc5a99cbd73",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-URQ6",
+    "timestamp": "2026-12-31T18:42:00.798Z",
+    "repository": "MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored",
+    "learningId": "learn-huggingface-moonmath-ai-deepseek-v4-1-flash-1017-uncensored",
+    "contentHash": "637a1f29dcba65b2354c6eec3034ed1e34b9ada252abe84bccf1c3eddebf1d30",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-UXV1",
+    "timestamp": "2026-12-31T18:42:08.749Z",
+    "repository": "sqldelight/sqldelight",
+    "learningId": "learn-github-sqldelight-sqldelight",
+    "contentHash": "789d02047753045d17c29bb4bc5ca1498c22edb333e266b6ca600218da7a5c56",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-V3HH",
+    "timestamp": "2026-12-31T18:42:16.037Z",
+    "repository": "HelixDB/helix-db",
+    "learningId": "learn-github-helixdb-helix-db",
+    "contentHash": "97a2f16c8590b381e9947813044a54a74037c9879b8df08a49fe8d6efe8bb3f4",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

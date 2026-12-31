@@ -23188,3 +23188,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-sensenova-sensenova-loop-9b` | `https://huggingface.co/sensenova/SenseNova-Loop-9B` | `hf-senseno` | Multi-dimensional audit evidence | 2026-12-31T18:25:18.412Z |
 | `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `6c2346c5` | Multi-dimensional audit evidence | 2026-12-31T18:25:35.029Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `bb34cd1b` | Multi-dimensional audit evidence | 2026-12-31T18:25:36.400Z |
+| `learn-huggingface-moonmath-ai-deepseek-v4-1-flash-1017-uncensored` | `https://huggingface.co/MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored` | `hf-moonmat` | Multi-dimensional audit evidence | 2026-12-31T18:42:00.805Z |
+| `learn-github-sqldelight-sqldelight` | `https://github.com/sqldelight/sqldelight` | `ad1637c2` | Multi-dimensional audit evidence | 2026-12-31T18:42:08.755Z |
+| `learn-github-helixdb-helix-db` | `https://github.com/HelixDB/helix-db` | `78f183a8` | Multi-dimensional audit evidence | 2026-12-31T18:42:16.043Z |

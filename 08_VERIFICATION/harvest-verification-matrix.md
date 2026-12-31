@@ -23155,3 +23155,6 @@
 | `CYCLE-20261231-9A9W` | `2026-12-31T18:25:18.404Z` | `sensenova/SenseNova-Loop-9B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sensenova-sensenova-loop-9b-learnings.md` | Yes (`11233bef...`) |
 | `CYCLE-20261231-9N3K` | `2026-12-31T18:25:35.024Z` | `MaterializeInc/materialize` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16824` | Yes (`5ea9bfed...`) |
 | `CYCLE-20261231-9O5N` | `2026-12-31T18:25:36.395Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16825` | Yes (`4b47c3f1...`) |
+| `CYCLE-20261231-URQ6` | `2026-12-31T18:42:00.798Z` | `MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored-learnings.md` | Yes (`637a1f29...`) |
+| `CYCLE-20261231-UXV1` | `2026-12-31T18:42:08.749Z` | `sqldelight/sqldelight` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16826` | Yes (`789d0204...`) |
+| `CYCLE-20261231-V3HH` | `2026-12-31T18:42:16.037Z` | `HelixDB/helix-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16827` | Yes (`97a2f16c...`) |

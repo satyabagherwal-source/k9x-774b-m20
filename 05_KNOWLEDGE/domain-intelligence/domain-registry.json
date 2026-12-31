@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T18:25:47.380Z",
+  "last_updated": "2026-12-31T18:42:25.774Z",
   "total_records": 5119,
   "domains": {
     "A": {
@@ -17355,8 +17355,8 @@
       "title": "Architecture Intelligence: HelixDB/helix-db Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-helixdb-helix-db-architecture-intelligence-helixdb-helix-db-core-invariants.md",
       "repository": "HelixDB/helix-db",
-      "content_hash": "3b0d7c254cc0615a0919b4f338f2a38fc48b4eb1e21dbd0ad4aae8972f8b3427",
-      "created_at": "2026-12-30T05:09:44.895Z"
+      "content_hash": "dbe2dbfde095e0a69c92d34757871fee4981e48acfb8f17b04d0d320f16c033c",
+      "created_at": "2026-12-31T18:42:17.041Z"
     },
     "DOM-D-C8957CC0": {
       "record_id": "DOM-D-C8957CC0",
@@ -17415,8 +17415,8 @@
       "title": "Architecture Intelligence: helixdb-helix-db-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-helixdb-helix-db-learnings-architecture-intelligence-helixdb-helix-db-learnings-.md",
       "repository": "helixdb-helix-db-learnings",
-      "content_hash": "16dcf0601ef943e9fef05623000e5fd4e33af87b0b5dcb8d43872d99546fe354",
-      "created_at": "2026-12-22T17:28:02.048Z"
+      "content_hash": "59350b8a98015ffa4c0f1298480fc7f21c9af3627396114a578ada9260e8681a",
+      "created_at": "2026-12-31T18:42:25.774Z"
     },
     "domain_intelligence-technical-construction-intelligence-lingyired-status-trio-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-lingyired-status-trio-core-invariants",
@@ -20796,8 +20796,8 @@
       "title": "Architecture Intelligence: sqldelight/sqldelight Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sqldelight-sqldelight-architecture-intelligence-sqldelight-sqldelight-core-invar.md",
       "repository": "sqldelight/sqldelight",
-      "content_hash": "e76b17dfbb63fa44d3425c99fecf35609c8a4ca8bac1020fcab6a769ca85ad98",
-      "created_at": "2026-12-27T16:26:46.469Z"
+      "content_hash": "ca5f75b8e4f6316f2935879cbb773ed74edea9245b9c0d832412313de0673be7",
+      "created_at": "2026-12-31T18:42:09.784Z"
     },
     "domain_intelligence-architecture-intelligence-vespa-engine-vespa-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-vespa-engine-vespa-core-invariants",
@@ -20866,8 +20866,8 @@
       "title": "Architecture Intelligence: sqldelight-sqldelight-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sqldelight-sqldelight-learnings-architecture-intelligence-sqldelight-sqldelight-.md",
       "repository": "sqldelight-sqldelight-learnings",
-      "content_hash": "38dea278cfc4f6fa9a6e23bfe92862827f0101a1631ec7c02ad81cedb709cc2f",
-      "created_at": "2026-12-27T16:30:37.115Z"
+      "content_hash": "7057c96f584c4ef726b8f3ace3ce9b1c91ad9e4ef6b3e792b6782d3f76faa4ff",
+      "created_at": "2026-12-31T18:42:23.637Z"
     },
     "domain_intelligence-architecture-intelligence-vespa-engine-vespa-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-vespa-engine-vespa-learnings-core-invariants",
@@ -31465,8 +31465,8 @@
       "title": "Research & Knowledge Intelligence: MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-moonmath-ai-deepseek-v4-1-flash-1017-uncensored-research-knowledge-intelligen.md",
       "repository": "MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored",
-      "content_hash": "7b1a9a7f526617571e345d0ab89082620f410cf4c42027a066a317f568a30185",
-      "created_at": "2026-12-23T12:47:48.160Z"
+      "content_hash": "0abf587e04b583d27af65c600f8e53325b3d885955a7ec78fc23655cd582dea3",
+      "created_at": "2026-12-31T18:42:01.311Z"
     },
     "domain_intelligence-research-knowledge-intelligence-huggingfacebio-carbon-x-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-huggingfacebio-carbon-x-core-invariants",
@@ -31492,8 +31492,8 @@
       "title": "Research & Knowledge Intelligence: hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-moonmath-ai-deepseek-v4-1-flash-1017-uncensored-learnings-research-knowledge-.md",
       "repository": "hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored-learnings",
-      "content_hash": "ecf86c31db076c7a81ec87ca119a026a9ecd9a252d7cdbf6a18b19e39e3f3252",
-      "created_at": "2026-12-23T12:48:03.090Z"
+      "content_hash": "ad8e938a451c40eca8a55b3d4406eceb20cdbdba707f15c4a23cb752ca72551a",
+      "created_at": "2026-12-31T18:42:21.500Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-huggingfacebio-carbon-x-learnings-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-huggingfacebio-carbon-x-learnings-core-invari",

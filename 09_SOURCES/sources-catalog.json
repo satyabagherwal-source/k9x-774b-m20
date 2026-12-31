@@ -3973,10 +3973,10 @@
     "repository": "HelixDB/helix-db",
     "platform": "github",
     "sourceUrl": "https://github.com/HelixDB/helix-db",
-    "sourceVersion": "05b26e53",
+    "sourceVersion": "78f183a8",
     "license": "Apache-2.0",
-    "contentHash": "f332ad480fffe66eaea4c4cdc050a5bc8aa3a3cd45ef46427b1ff6a12c2c1566",
-    "lastHarvestedAt": "2026-12-30T05:09:44.103Z",
+    "contentHash": "97a2f16c8590b381e9947813044a54a74037c9879b8df08a49fe8d6efe8bb3f4",
+    "lastHarvestedAt": "2026-12-31T18:42:16.043Z",
     "learningId": "learn-github-helixdb-helix-db"
   },
   "microsoft-fluentui": {
@@ -6693,10 +6693,10 @@
     "repository": "sqldelight/sqldelight",
     "platform": "github",
     "sourceUrl": "https://github.com/sqldelight/sqldelight",
-    "sourceVersion": "7f48ef21",
+    "sourceVersion": "ad1637c2",
     "license": "Apache-2.0",
-    "contentHash": "3e334752fa08c59285db9be9cf119aecc0e6b03af6509803aa21fdf2c4c8a13f",
-    "lastHarvestedAt": "2026-12-27T16:26:45.470Z",
+    "contentHash": "789d02047753045d17c29bb4bc5ca1498c22edb333e266b6ca600218da7a5c56",
+    "lastHarvestedAt": "2026-12-31T18:42:08.755Z",
     "learningId": "learn-github-sqldelight-sqldelight"
   },
   "kubernetes-sigs-aws-load-balancer-controller": {
@@ -12815,8 +12815,8 @@
     "sourceUrl": "https://huggingface.co/MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored",
     "sourceVersion": "hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored",
     "license": "Open-Source",
-    "contentHash": "c39e4d79732e7b027a7e00efcabb478024b41dc010cf59e0623e60c1ce6d493a",
-    "lastHarvestedAt": "2026-12-23T12:47:47.584Z",
+    "contentHash": "637a1f29dcba65b2354c6eec3034ed1e34b9ada252abe84bccf1c3eddebf1d30",
+    "lastHarvestedAt": "2026-12-31T18:42:00.805Z",
     "learningId": "learn-huggingface-moonmath-ai-deepseek-v4-1-flash-1017-uncensored"
   },
   "hf-harness-hub-qwen3.8-27b-pi-adapted": {

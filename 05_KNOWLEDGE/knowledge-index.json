@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-31T18:25:48.114Z",
+  "last_updated": "2026-12-31T18:42:26.250Z",
   "total_verified_learnings": 9461,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43456,
+  "total_items": 43460,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -237206,8 +237206,8 @@
       "slug": "helixdb-helix-db",
       "platform": "github",
       "source_url": "https://github.com/HelixDB/helix-db",
-      "source_version": "05b26e53",
-      "content_hash": "f332ad480fffe66eaea4c4cdc050a5bc8aa3a3cd45ef46427b1ff6a12c2c1566",
+      "source_version": "78f183a8",
+      "content_hash": "97a2f16c8590b381e9947813044a54a74037c9879b8df08a49fe8d6efe8bb3f4",
       "dossier_path": "07_PROJECT_LEARNING/helixdb-helix-db-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/helixdb-helix-db-learnings.md",
       "promoted_rules": [
@@ -237340,6 +237340,11 @@
           "number": 16563,
           "title": "Hand the thread back during queries that never wait",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16827,
+          "title": "Return 400 for invalid search counts and send literal query vectors as f32",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -237347,7 +237352,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T05:09:43.663Z",
+      "verified_at": "2026-12-31T18:42:15.403Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237389,10 +237394,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-helixdb-helix-db-architecture-intelligence-helixdb-helix-db-core-invariants.md",
       "title": "Architecture Intelligence: HelixDB/helix-db Core Invariants",
       "repository": "HelixDB/helix-db",
-      "source_version": "05b26e53",
-      "content_hash": "3b0d7c254cc0615a0919b4f338f2a38fc48b4eb1e21dbd0ad4aae8972f8b3427",
+      "source_version": "78f183a8",
+      "content_hash": "dbe2dbfde095e0a69c92d34757871fee4981e48acfb8f17b04d0d320f16c033c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-30T05:09:44.895Z"
+      "persisted_at": "2026-12-31T18:42:17.041Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-helixdb-helix-db": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-helixdb-helix-db",
@@ -237401,10 +237406,10 @@
       "relative_path": "08_VERIFICATION/helixdb-helix-db-verification-protocol-empirical-defect-shield-for-helixdb-helix.md",
       "title": "Verification Protocol: Empirical Defect Shield for HelixDB/helix-db",
       "repository": "HelixDB/helix-db",
-      "source_version": "05b26e53",
-      "content_hash": "e9d1a4bbab443063f282ee8ca00dea54cc433e656643319444be18b6dc002047",
+      "source_version": "78f183a8",
+      "content_hash": "07b3a4a3e5fbf0ed438df774a7dc7beaec9e6bb1b86621426e0dfb4d923b49c4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T05:09:45.293Z"
+      "persisted_at": "2026-12-31T18:42:17.512Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-venastine-research-xing4-0-29b-a4b-gguf-learn": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-venastine-research-xing4-0-29b-a4b-gguf-learn",
@@ -237438,9 +237443,9 @@
       "title": "Architecture Intelligence: helixdb-helix-db-learnings Core Invariants",
       "repository": "helixdb-helix-db-learnings",
       "source_version": "HEAD",
-      "content_hash": "16dcf0601ef943e9fef05623000e5fd4e33af87b0b5dcb8d43872d99546fe354",
+      "content_hash": "59350b8a98015ffa4c0f1298480fc7f21c9af3627396114a578ada9260e8681a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T17:28:02.048Z"
+      "persisted_at": "2026-12-31T18:42:25.774Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-helixdb-helix-db-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-helixdb-helix-db-learnings",
@@ -237450,9 +237455,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for helixdb-helix-db-learnings",
       "repository": "helixdb-helix-db-learnings",
       "source_version": "HEAD",
-      "content_hash": "e8e7d4602b5fadb222daafd3efa4ca3c1496aa4d37e95eedcd1f95afc0e2c58d",
+      "content_hash": "9733ff6e5062a584109d27e3bf99978da37e6b52404f6de39038d5fe895a1aa9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T19:19:43.667Z"
+      "persisted_at": "2026-12-31T18:42:26.250Z"
     },
     "learn-github-lingyired-status-trio": {
       "learning_id": "learn-github-lingyired-status-trio",
@@ -253963,8 +253968,8 @@
       "slug": "sqldelight-sqldelight",
       "platform": "github",
       "source_url": "https://github.com/sqldelight/sqldelight",
-      "source_version": "7f48ef21",
-      "content_hash": "3e334752fa08c59285db9be9cf119aecc0e6b03af6509803aa21fdf2c4c8a13f",
+      "source_version": "ad1637c2",
+      "content_hash": "789d02047753045d17c29bb4bc5ca1498c22edb333e266b6ca600218da7a5c56",
       "dossier_path": "07_PROJECT_LEARNING/sqldelight-sqldelight-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sqldelight-sqldelight-learnings.md",
       "promoted_rules": [
@@ -253992,6 +253997,11 @@
           "number": 16169,
           "title": "Update softprops/action-gh-release action to v3.1.0",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16826,
+          "title": "Update dependency com.google.testparameterinjector:test-parameter-injector to v1",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -253999,7 +254009,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T16:26:44.950Z",
+      "verified_at": "2026-12-31T18:42:08.226Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -254041,10 +254051,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sqldelight-sqldelight-architecture-intelligence-sqldelight-sqldelight-core-invar.md",
       "title": "Architecture Intelligence: sqldelight/sqldelight Core Invariants",
       "repository": "sqldelight/sqldelight",
-      "source_version": "7f48ef21",
-      "content_hash": "e76b17dfbb63fa44d3425c99fecf35609c8a4ca8bac1020fcab6a769ca85ad98",
+      "source_version": "ad1637c2",
+      "content_hash": "ca5f75b8e4f6316f2935879cbb773ed74edea9245b9c0d832412313de0673be7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-27T16:26:46.469Z"
+      "persisted_at": "2026-12-31T18:42:09.784Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sqldelight-sqldelight": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sqldelight-sqldelight",
@@ -254053,10 +254063,10 @@
       "relative_path": "08_VERIFICATION/sqldelight-sqldelight-verification-protocol-empirical-defect-shield-for-sqldelig.md",
       "title": "Verification Protocol: Empirical Defect Shield for sqldelight/sqldelight",
       "repository": "sqldelight/sqldelight",
-      "source_version": "7f48ef21",
-      "content_hash": "17c2a7268c06aac1c89a7d5cc10605bb7c952f87bf3c32c355e22e2111c843c0",
+      "source_version": "ad1637c2",
+      "content_hash": "8e2b17fbe0ad07cbeefa53c94fb309db9fd88ed1e0405f3101e407452faccf6f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T16:26:47.027Z"
+      "persisted_at": "2026-12-31T18:42:10.335Z"
     },
     "learn-github-vespa-engine-vespa": {
       "learning_id": "learn-github-vespa-engine-vespa",
@@ -254505,9 +254515,9 @@
       "title": "Architecture Intelligence: sqldelight-sqldelight-learnings Core Invariants",
       "repository": "sqldelight-sqldelight-learnings",
       "source_version": "HEAD",
-      "content_hash": "38dea278cfc4f6fa9a6e23bfe92862827f0101a1631ec7c02ad81cedb709cc2f",
+      "content_hash": "7057c96f584c4ef726b8f3ace3ce9b1c91ad9e4ef6b3e792b6782d3f76faa4ff",
       "domain_letter": "G",
-      "persisted_at": "2026-12-27T16:30:37.115Z"
+      "persisted_at": "2026-12-31T18:42:23.637Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sqldelight-sqldelight-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sqldelight-sqldelight-learning",
@@ -254517,9 +254527,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sqldelight-sqldelight-learnings",
       "repository": "sqldelight-sqldelight-learnings",
       "source_version": "HEAD",
-      "content_hash": "406de7ff921efde9a9654bdc4d911a6dabcc285e24d4308a1f6b076b43a4e6e8",
+      "content_hash": "bdb60e94f4ef52da59450f2d75177edd50c2274423b5b8e6dd5d173f72cf55db",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T16:30:37.595Z"
+      "persisted_at": "2026-12-31T18:42:24.140Z"
     },
     "domain_intelligence-architecture-intelligence-vespa-engine-vespa-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-vespa-engine-vespa-learnings-core-invariants",
@@ -306628,7 +306638,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored",
       "source_version": "hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored",
-      "content_hash": "c39e4d79732e7b027a7e00efcabb478024b41dc010cf59e0623e60c1ce6d493a",
+      "content_hash": "637a1f29dcba65b2354c6eec3034ed1e34b9ada252abe84bccf1c3eddebf1d30",
       "dossier_path": "07_PROJECT_LEARNING/hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored-learnings.md",
       "promoted_rules": [],
@@ -306637,7 +306647,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T12:47:47.069Z",
+      "verified_at": "2026-12-31T18:42:00.156Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -306654,9 +306664,9 @@
       "title": "Research & Knowledge Intelligence: MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored Core Invariants",
       "repository": "MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored",
       "source_version": "hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored",
-      "content_hash": "7b1a9a7f526617571e345d0ab89082620f410cf4c42027a066a317f568a30185",
+      "content_hash": "0abf587e04b583d27af65c600f8e53325b3d885955a7ec78fc23655cd582dea3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T12:47:48.160Z"
+      "persisted_at": "2026-12-31T18:42:01.311Z"
     },
     "learn-huggingface-huggingfacebio-carbon-x": {
       "learning_id": "learn-huggingface-huggingfacebio-carbon-x",
@@ -306733,9 +306743,9 @@
       "title": "Research & Knowledge Intelligence: hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored-learnings Core Invariants",
       "repository": "hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored-learnings",
       "source_version": "HEAD",
-      "content_hash": "ecf86c31db076c7a81ec87ca119a026a9ecd9a252d7cdbf6a18b19e39e3f3252",
+      "content_hash": "ad8e938a451c40eca8a55b3d4406eceb20cdbdba707f15c4a23cb752ca72551a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T12:48:03.090Z"
+      "persisted_at": "2026-12-31T18:42:21.500Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-huggingfacebio-carbon-x-learnings-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-huggingfacebio-carbon-x-learnings-core-invari",
@@ -613524,6 +613534,58 @@
       "content_hash": "9bc07902fad79d2e12e151d24ca718b3b9681c2544d77b266adf47f2b95db82a",
       "domain_letter": "G",
       "persisted_at": "2026-12-31T18:25:44.005Z"
+    },
+    "rule-16826": {
+      "learning_id": "rule-16826",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16826,
+      "title": "Update dependency com.google.testparameterinjector:test-parameter-injector to v1",
+      "source_url": "https://github.com/sqldelight/sqldelight",
+      "source_version": "ad1637c2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T18:42:08.226Z"
+    },
+    "candidate_directive-update-dependency-com-google-testparameterinjector-test-parameter-injector-to-v1": {
+      "item_id": "candidate_directive-update-dependency-com-google-testparameterinjector-test-parameter-injector-to-v1",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-V8YH-update-dependency-com-google-testparameterinjector-test-parameter-injector-to-v1.md",
+      "title": "Update dependency com.google.testparameterinjector:test-parameter-injector to v1",
+      "repository": "sqldelight-sqldelight-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c254ae461cc8189b2c976512a2599db53e6f4ef64f57c95b06ce58f5f83fc2ea",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-31T18:42:23.130Z"
+    },
+    "rule-16827": {
+      "learning_id": "rule-16827",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16827,
+      "title": "Return 400 for invalid search counts and send literal query vectors as f32",
+      "source_url": "https://github.com/HelixDB/helix-db",
+      "source_version": "78f183a8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T18:42:15.403Z"
+    },
+    "candidate_directive-return-400-for-invalid-search-counts-and-send-literal-query-vectors-as-f32": {
+      "item_id": "candidate_directive-return-400-for-invalid-search-counts-and-send-literal-query-vectors-as-f32",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VAM4-return-400-for-invalid-search-counts-and-send-literal-query-vectors-as-f32.md",
+      "title": "Return 400 for invalid search counts and send literal query vectors as f32",
+      "repository": "helixdb-helix-db-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ea515bb368c64faa40ab5e24282ca0f5e56bdb3f1b73ab7aaf27c022c2f0bad9",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-31T18:42:25.277Z"
     }
   },
   "ai-builder-brain": {

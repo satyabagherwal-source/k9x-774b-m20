@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-31T18:25:36.409Z",
+  "last_updated": "2026-12-31T18:42:16.056Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -6081,14 +6081,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-helixdb-helix-db",
-      "content_hash": "f332ad480fffe66eaea4c4cdc050a5bc8aa3a3cd45ef46427b1ff6a12c2c1566",
-      "verified_at": "2026-12-30T05:09:44.113Z",
+      "content_hash": "97a2f16c8590b381e9947813044a54a74037c9879b8df08a49fe8d6efe8bb3f4",
+      "verified_at": "2026-12-31T18:42:16.055Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T05:09:44.113Z"
+      "last_updated": "2026-12-31T18:42:16.055Z"
     },
     "microsoft/fluentui": {
       "repository": "microsoft/fluentui",
@@ -10101,14 +10101,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sqldelight-sqldelight",
-      "content_hash": "3e334752fa08c59285db9be9cf119aecc0e6b03af6509803aa21fdf2c4c8a13f",
-      "verified_at": "2026-12-27T16:26:45.481Z",
+      "content_hash": "789d02047753045d17c29bb4bc5ca1498c22edb333e266b6ca600218da7a5c56",
+      "verified_at": "2026-12-31T18:42:08.766Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T16:26:45.481Z"
+      "last_updated": "2026-12-31T18:42:08.766Z"
     },
     "kubernetes-sigs/aws-load-balancer-controller": {
       "repository": "kubernetes-sigs/aws-load-balancer-controller",
@@ -19311,14 +19311,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-moonmath-ai-deepseek-v4-1-flash-1017-uncensored",
-      "content_hash": "c39e4d79732e7b027a7e00efcabb478024b41dc010cf59e0623e60c1ce6d493a",
-      "verified_at": "2026-12-23T12:47:47.596Z",
+      "content_hash": "637a1f29dcba65b2354c6eec3034ed1e34b9ada252abe84bccf1c3eddebf1d30",
+      "verified_at": "2026-12-31T18:42:00.816Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T12:47:47.596Z"
+      "last_updated": "2026-12-31T18:42:00.816Z"
     },
     "harness-hub/Qwen3.8-27B-pi-adapted": {
       "repository": "harness-hub/Qwen3.8-27B-pi-adapted",
