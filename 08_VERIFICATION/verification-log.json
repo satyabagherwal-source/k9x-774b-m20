@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261229-MNHO",
-    "timestamp": "2026-12-29T12:28:26.604Z",
-    "repository": "fission/fission",
-    "learningId": "learn-github-fission-fission",
-    "contentHash": "a880ff6b8253a3f4edf5dd36e7ac41d001cf934f6ae73b5f724cc6dd31ff6a35",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-MSMK",
-    "timestamp": "2026-12-29T12:28:33.260Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "3707014382462474ae8d6b434c466400cd84731482a889b8242e0ca2683a1dbb",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-R5PD",
-    "timestamp": "2026-12-29T12:31:56.833Z",
-    "repository": "axios/axios",
-    "learningId": "learn-github-axios-axios",
-    "contentHash": "50b1db6e944463626075a086077625b8a0c08a274b581e0f8c048f3b922eded1",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261229-S3IH",
     "timestamp": "2026-12-29T13:00:40.265Z",
     "repository": "psf/requests",
@@ -7490,6 +7445,51 @@
     "repository": "nezhahq/nezha",
     "learningId": "learn-github-nezhahq-nezha",
     "contentHash": "ec3864a90e1a195908a284b4f36b15fcb47928bfa6a2d27fe73269a6d7dbab3b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-EBNV",
+    "timestamp": "2026-12-31T14:17:16.939Z",
+    "repository": "deepseek-ai/DeepSeek-V3.2",
+    "learningId": "learn-huggingface-deepseek-ai-deepseek-v3-2",
+    "contentHash": "e1a25bd4ca9e3c6ca9b0ec1b1c134c5253f5f21addb0e43d75d3c06ca7e0cd0d",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-EDYD",
+    "timestamp": "2026-12-31T14:17:19.909Z",
+    "repository": "u-root/u-root",
+    "learningId": "learn-github-u-root-u-root",
+    "contentHash": "69c1467fb253eee64d102c74a8c796cd56d70bef7af61aa027b96809ebecc727",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-EI37",
+    "timestamp": "2026-12-31T14:17:25.267Z",
+    "repository": "react-native-webrtc/react-native-webrtc",
+    "learningId": "learn-github-react-native-webrtc-react-native-webrtc",
+    "contentHash": "664a0119e862a5f54776646c637165887191b3049907f40c79a5670707feccec",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

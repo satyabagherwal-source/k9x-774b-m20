@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-31T14:04:18.060Z",
+  "last_updated": "2026-12-31T14:17:25.282Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9051,14 +9051,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-react-native-webrtc-react-native-webrtc",
-      "content_hash": "888fc1c61f0f6afdc8c21d870425fa0e753459fc17b4610009fef32b788dd719",
-      "verified_at": "2026-12-04T06:57:24.402Z",
+      "content_hash": "664a0119e862a5f54776646c637165887191b3049907f40c79a5670707feccec",
+      "verified_at": "2026-12-31T14:17:25.282Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T06:57:24.402Z"
+      "last_updated": "2026-12-31T14:17:25.282Z"
     },
     "rook/rook": {
       "repository": "rook/rook",
@@ -9186,14 +9186,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-u-root-u-root",
-      "content_hash": "3e699e3539aba1c4afe45e18a591eade12b340433c9dc995f731eef95f2a7479",
-      "verified_at": "2026-12-29T13:17:54.031Z",
+      "content_hash": "69c1467fb253eee64d102c74a8c796cd56d70bef7af61aa027b96809ebecc727",
+      "verified_at": "2026-12-31T14:17:19.924Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T13:17:54.031Z"
+      "last_updated": "2026-12-31T14:17:19.924Z"
     },
     "shoutem/ui": {
       "repository": "shoutem/ui",
@@ -18906,14 +18906,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-deepseek-ai-deepseek-v3-2",
-      "content_hash": "e25fb56ebe136c6cf048d06e3d4fb75c63c5031ac705030072871ff8b0744a27",
-      "verified_at": "2026-12-23T07:11:04.197Z",
+      "content_hash": "e1a25bd4ca9e3c6ca9b0ec1b1c134c5253f5f21addb0e43d75d3c06ca7e0cd0d",
+      "verified_at": "2026-12-31T14:17:16.961Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T07:11:04.197Z"
+      "last_updated": "2026-12-31T14:17:16.961Z"
     },
     "higurashi-ai/Haru-4B": {
       "repository": "higurashi-ai/Haru-4B",

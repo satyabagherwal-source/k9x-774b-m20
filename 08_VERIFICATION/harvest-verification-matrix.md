@@ -23112,3 +23112,7 @@
 | `CYCLE-2026-12-31-PROJ-EVOLVE` | `2026-12-31T13:49:20.884Z` | `hf-laion-clap-htsat-fused` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-AA712CAA` [Domain H] | Yes (`c8000386...`) |
 | `CYCLE-20261231-XK3G` | `2026-12-31T14:04:14.716Z` | `adventists-ai/Sophon-Realtime-v1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-adventists-ai-sophon-realtime-v1-learnings.md` | Yes (`eaf999be...`) |
 | `CYCLE-20261231-XMNU` | `2026-12-31T14:04:18.042Z` | `nezhahq/nezha` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16798` | Yes (`ec3864a9...`) |
+| `CYCLE-20261231-EBNV` | `2026-12-31T14:17:16.939Z` | `deepseek-ai/DeepSeek-V3.2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v3.2-learnings.md` | Yes (`e1a25bd4...`) |
+| `CYCLE-20261231-EDYD` | `2026-12-31T14:17:19.909Z` | `u-root/u-root` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16799` | Yes (`69c1467f...`) |
+| `CYCLE-20261231-EI37` | `2026-12-31T14:17:25.267Z` | `react-native-webrtc/react-native-webrtc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16800` | Yes (`664a0119...`) |
+| `CYCLE-2026-12-31-PROJ-EVOLVE` | `2026-12-31T14:18:02.816Z` | `react-native-webrtc-react-native-webrtc` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-39B8E695` [Domain H] | Yes (`3c7fa9db...`) |

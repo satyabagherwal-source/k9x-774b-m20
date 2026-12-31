@@ -23145,3 +23145,7 @@ Every entry in this ledger must capture:
 | `learn-dom-h-aa712caa` | `project://hf-laion-clap-htsat-fused` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-laion-clap-htsat-fused-learnings.md` | 2026-12-31T13:49:20.884Z |
 | `learn-huggingface-adventists-ai-sophon-realtime-v1` | `https://huggingface.co/adventists-ai/Sophon-Realtime-v1` | `hf-adventi` | Multi-dimensional audit evidence | 2026-12-31T14:04:14.723Z |
 | `learn-github-nezhahq-nezha` | `https://github.com/nezhahq/nezha` | `84a466cd` | Multi-dimensional audit evidence | 2026-12-31T14:04:18.049Z |
+| `learn-huggingface-deepseek-ai-deepseek-v3-2` | `https://huggingface.co/deepseek-ai/DeepSeek-V3.2` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-31T14:17:16.944Z |
+| `learn-github-u-root-u-root` | `https://github.com/u-root/u-root` | `e6b78b41` | Multi-dimensional audit evidence | 2026-12-31T14:17:19.914Z |
+| `learn-github-react-native-webrtc-react-native-webrtc` | `https://github.com/react-native-webrtc/react-native-webrtc` | `619fe758` | Multi-dimensional audit evidence | 2026-12-31T14:17:25.272Z |
+| `learn-dom-h-39b8e695` | `project://react-native-webrtc-react-native-webrtc` | `619fe758` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-native-webrtc-react-native-webrtc-learnings.md` | 2026-12-31T14:18:02.816Z |

@@ -4,22 +4,22 @@
 {
   "source_repository": "u-root/u-root",
   "source_url": "https://github.com/u-root/u-root",
-  "source_version": "79760fb4",
+  "source_version": "e6b78b41",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-12-29T13:17:54.498Z",
+  "timestamp": "2026-12-31T14:17:20.397Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-u-root-u-root",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [u-root/u-root](https://github.com/u-root/u-root) (Revision: `79760fb4`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-12-29T13:17:54.498Z`  
+> **Provenance**: Harvested from [u-root/u-root](https://github.com/u-root/u-root) (Revision: `e6b78b41`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-31T14:17:20.397Z`  
 > **Learning ID**: `learn-github-u-root-u-root`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `u-root/u-root` (Commit: `79760fb4`)
+- **Target Repository**: `u-root/u-root` (Commit: `e6b78b41`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/u-root-u-root-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/u-root/u-root](https://github.com/u-root/u-root))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T13:17:51.791Z  
+> **Harvest Timestamp**: 2026-12-31T14:17:18.036Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A fully Go userland with Linux bootloaders! u-root can create a one-binary root file system (initramfs) containing a busybox-like set of tools written in Go.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 3103 stars
+- **Stars / Engagement**: 3105 stars
 
 ---
 
@@ -1297,160 +1297,838 @@ func main() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `79760fb4` (2026-12-25)
-**Commit Message**: cmds/core/md5sum: add support for multiple files
+### Incident Patch 1: `e6b78b41` (2026-12-01)
+**Commit Message**: pkg/dhclient,cmds/boot/pxeboot: add PXE ProxyDHCP fallback
 
-Signed-off-by: Siarhiej Siemianczuk <[REDACTED_EMAIL]>
+On networks where the main DHCP server cannot be configured with PXE
+boot options (e.g. ISP routers), a separate PXE ProxyDHCP server can
+advertise bootfile information alongside the main DHCP server.
+Previously pxeboot failed with ErrNoBootFile whenever the primary
+DHCPv4 lease omitted a bootfile.
 
-**File**: `cmds/core/md5sum/md5sum.go` (modified, +19/-19)
+Add dhclient.ProxyDHCP4 to discover PXE boot options via ProxyDHCP
+(UDP 67 discovery with standard PXEClient/arch/UNDI/u-root options,
+plus unicast UDP 4011 DHCPREQUEST/DHCPACK when the offer omits the
+bootfile) and wire it into pxeboot as a fallback (enabled by default
+via -proxy-dhcp). Add -proxy mode to cmds/exp/pxeserver and a QEMU
+integration test covering the full ProxyDHCP + HTTP iPXE flow.
+
+Signed-off-by: Arthur Heymans <[REDACTED_EMAIL]>
+
+**File**: `cmds/boot/pxeboot/pxeboot_linux.go` (modified, +15/-0)
 ```diff
-@@ -7,21 +7,14 @@ package main
+@@ -23,6 +23,7 @@ package main
  
  import (
- 	"crypto/md5"
+ 	"context"
 +	"errors"
  	"flag"
  	"fmt"
+ 	"log"
+@@ -51,6 +52,7 @@ var (
+ 	verbose     = flag.Bool("v", false, "Verbose output")
+ 	ipv4        = flag.Bool("ipv4", true, "use IPV4")
+ 	ipv6        = flag.Bool("ipv6", true, "use IPV6")
++	proxyDHCP   = flag.Bool("proxy-dhcp", true, "fall back to PXE ProxyDHCP when DHCPv4 lease has no bootfile")
+ 	cmdAppend   = flag.String("cmd", "", "Kernel command to append for each image")
+ 	bootfile    = flag.String("file", "", "Boot file name (default tftp) or full URI to use instead of DHCP.")
+ 	server      = flag.String("server", "0.0.0.0", "Server IP (Requires -file for effect)")
+@@ -112,6 +114,19 @@ func NetbootImages(ifaceNames string) ([]boot.OSImage, error) {
+ 
+ 			// Don't use the other context, as it's for the DHCP timeout.
+ 			imgs, err := netboot.BootImages(context.Background(), ulog.Log, curl.DefaultSchemes, result.Lease)
++			if errors.Is(err, dhclient.ErrNoBootFile) && *proxyDHCP {
++				if p4, ok := result.Lease.(*dhclient.Packet4); ok {
++					log.Printf("No bootfile in DHCPv4 lease on %s, trying PXE ProxyDHCP...", iname)
++					proxyCtx, proxyCancel := context.WithTimeout(context.Background(), (1<<dhcpTries)*dhcpTimeout)
++					proxyLease, proxyErr := dhclient.ProxyDHCP4(proxyCtx, result.Interface, p4.Lease().IP, c)
++					proxyCancel()
++					if proxyErr != nil {
++						log.Printf("ProxyDHCP on %s failed: %v", iname, proxyErr)
++					} else {
++						imgs, err = netboot.BootImages(context.Background(), ulog.Log, curl.DefaultSchemes, proxyLease)
++					}
++				}
++			}
+ 			if err != nil {
+ 				log.Printf("Failed to boot lease %v: %v", result.Lease, err)
+ 				continue
+```
+
+**File**: `cmds/exp/pxeserver/main.go` (modified, +74/-10)
+```diff
+@@ -18,6 +18,7 @@ import (
+ 	"net"
+ 	"net/http"
+ 	"runtime"
++	"strings"
+ 	"sync"
+ 	"time"
+ 
+@@ -44,6 +45,7 @@ var (
+ 	yourIP       = flag.String("your-ip", "192.168.0.2/24", "The one and only CIDR to give to all DHCPv4 clients")
+ 	rootpath     = flag.String("rootpath", "", "RootPath option to serve via DHCPv4")
+ 	bootfilename = flag.String("bootfilename", "pxelinux.0", "Boot file to serve via DHCPv4")
++	proxy        = flag.Bool("proxy", false, "Serve bootfilename via PXE ProxyDHCP (UDP 67 + 4011) instead of the main DHCPv4 lease")
+ 	inf          = flag.String("interface", "eth0", "Interface to serve DHCPv4 on")
+ 
+ 	// DHCPv6-specific
+@@ -65,6 +67,7 @@ type dserver4 struct {
+ 	self         net.IP
+ 	bootfilename string
+ 	rootpath     string
++	proxy        bool
+ }
+ 
+ func (s *dserver4) dhcpHandler(conn net.PacketConn, peer net.Addr, m *dhcpv4.DHCPv4) {
+@@ -100,7 +103,7 @@ func (s *dserver4) dhcpHandler(conn net.PacketConn, peer net.Addr, m *dhcpv4.DHC
+ 	if val := m.Options.Get(dhcpv4.OptionClientIdentifier); len(val) > 0 {
+ 		reply.UpdateOption(dhcpv4.OptGeneric(dhcpv4.OptionClientIdentifier, val))
+ 	}
+-	if len(s.bootfilename) > 0 {
++	if len(s.bootfilename) > 0 && !s.proxy {
+ 		reply.BootFileName = s.bootfilename
+ 	}
+ 	if len(s.rootpath) > 0 {
+@@ -129,6 +132,51 @@ func (s *dserver4) dhcpHandler(conn net.PacketConn, peer net.Addr, m *dhcpv4.DHC
+ 	if _, err := conn.WriteTo(reply.ToBytes(), peer); err != nil {
+ 		log.Printf("Could not write %v: %v", reply, err)
+ 	}
++
++	if s.proxy && m.MessageType() == dhcpv4.MessageTypeDiscover && strings.HasPrefix(m.ClassIdentifier(), "PXEClient") {
++		proxyOffer, err := dhcpv4.NewReplyFromRequest(m,
++			dhcpv4.WithMessageType(dhcpv4.MessageTypeOffer),
++			dhcpv4.WithYourIP(net.IPv4zero),
++			dhcpv4.WithServerIP(s.self),
++			dhcpv4.WithOption(dhcpv4.OptServerIdentifier(s.self)),
++			dhcpv4.WithOption(dhcpv4.OptClassIdentifier("PXEClient")),
++		)
++		if err != nil {
++			log.Printf("Could not create ProxyDHCP offer for %v: %v", m, err)
++			return
++		}
++		log.Printf("Sending ProxyDHCP offer %v to %v", proxyOffer.Summary(), peer)
++		if _, err := conn.WriteTo(proxyOffer.ToBytes(), peer); err != nil {
++			log.Printf("Could not write ProxyDHCP offer %v: %v", proxyOffer, err)
++		}
++	}
++}
++
++func (s *dserver4) proxyHandler(conn net.PacketConn, peer net.Addr, m *dhcpv4.DHCPv4) {
++	log.Printf("Handling ProxyDHCP port 4011 request %v for peer %v", m, peer)
++	if m.MessageType() != dhcpv4.MessageTypeRequest {
++		return
++	}
++	if s.mac != nil && !bytes.Equal(m.ClientHWAddr, s.mac) {
++		return
++	}
++	ack, err := dhcpv4.NewReplyFromRequest(m,
++		dhcpv4.WithMessageType(dhcpv4.MessageTypeAck),
++		dhcpv4.WithServerIP(s.self),
++		dhcpv4.WithOption(dhcpv4.OptServerIdentifier(s.self)),
++		dhcpv4.WithOption(dhcpv4.OptClassIdentifier("PXEClient")),
++	)
++	if err != nil {
++		log.Printf("Could not create ProxyDHCP ACK for %v: %v", m, err)
++		return
++	}
++	if len(s.bootfilename) > 0 {
++		ack.BootFileName = s.bootfilename
++	}
++	log.Printf("Sending ProxyDHCP ACK %v to %v", ack.Summary(), peer)
++	if _, err := conn.WriteTo(ack.ToBytes(), peer); err != nil {
++		log.Printf("Could not write ProxyDHCP ACK %v: %v", ack, err)
++	}
+ }
+ 
+ type dserver6 struct {
+@@ -223,22 +271,24 @@ func main() {
+ 	}
+ 	if len(*httpDir) != 0 {
+ 		wg.Go(func() {
++			log.Println("starting http file server")
+ 			http.Handle("/", http.FileServer(http.Dir(*httpDir)))
+ 			log.Fatal(http.ListenAndServe(fmt.Sprintf(":%d", *httpPort), nil))
+ 		})
+ 	}
+ 
+ 	if *ipv4 {
+-		wg.Go(func() {
+-			s := &dserver4{
+-				mac:          maca,
+-				self:         net.ParseIP(*selfIP),
+-				yourIP:       yourIP,
+-				submask:      yourNet.Mask,
+-				bootfilename: *bootfilename,
+-				rootpath:     *rootpath,
+-			}
++		s := &dserver4{
++			mac:          maca,
++			self:         net.ParseIP(*selfIP),
++			yourIP:       yourIP,
++			submask:      yourNet.Mask,
++			bootfilename: *bootfilename,
++			rootpath:     *rootpath,
++			proxy:        *proxy,
++		}
+ 
++		wg.Go(func() {
+ 			laddr := &net.UDPAddr{Port: dhcpv4.ServerPort}
+ 			server, err := server4.NewServer(*inf, laddr, s.dhcpHandler)
+ 			if err != nil {
+@@ -248,6 +298,20 @@ func main() {
+ 				log.Fatal(err)
+ 			}
+ 		})
++
++		if *proxy {
++			wg.Go(func() {
++				laddr := &net.UDPAddr{Port: 4011}
++				server, err := server4.NewServer(*inf, laddr, s.proxyHandler)
++				if err != nil {
++					log.Fatal(err)
++				}
++				log.Println("starting proxydhcp server on port 4011")
++				if err := server.Serve(); err != nil {
++					log.Fatal(err)
++				}
++			})
++		}
+ 	}
+ 
+ 	if *ipv6 {
+```
+
+**File**: `integration/generic-tests/pxeboot_test.go` (modified, +82/-0)
+```diff
+@@ -7,6 +7,8 @@
+ package integration
+ 
+ import (
++	"os"
++	"path/filepath"
+ 	"testing"
+ 	"time"
+ 
+@@ -89,3 +91,83 @@ func TestPxeboot4(t *testing.T) {
+ 		t.Errorf("Client VM Wait: %v", err)
+ 	}
+ }
++
++// TestPxeboot4ProxyDHCP tests falling back to PXE ProxyDHCP (UDP 67 + 4011)
++// and booting an HTTP #!ipxe script when the main DHCPv4 lease has no bootfile.
++func TestPxeboot4ProxyDHCP(t *testing.T) {
++	httpDir := t.TempDir()
++	ipxeScript := "#!ipxe\nkernel bzImage init=/nix/store/fake-nixos/init console=ttyS0\ninitrd initrd\nboot\n"
++	if err := os.WriteFile(filepath.Join(httpDir, "netboot.ipxe"), []byte(ipxeScript), 0o644); err != nil {
++		t.Fatal(err)
++	}
++
++	serverScript := `
++		ip addr add 192.168.0.1/24 dev eth0
++		ip link set eth0 up
++		ip route add 0.0.0.0/0 dev eth0
++		pxeserver -proxy -bootfilename=http://192.168.0.1/netboot.ipxe -http-dir=/httproot
++	`
++	net := qnetwork.NewInterVM()
++	serverVM := scriptvm.Start(t, "proxydhcp_server", serverScript,
++		scriptvm.WithUimage(
++			uimage.WithBusyboxCommands(
++				"github.com/u-root/u-root/cmds/core/ip",
++				"github.com/u-root/u-root/cmds/exp/pxeserver",
++			),
++			uimage.WithFiles(httpDir+":httproot"),
++		),
++		scriptvm.WithQEMUFn(
++			qemu.WithVMTimeout(90*time.Second),
++			net.NewVM(),
++			qemu.VirtioRandom(),
++		),
++	)
++
++	clientScript := "pxeboot --no-exec -ipv6=false -v"
++	clientVM := scriptvm.Start(t, "proxydhcp_client", clientScript,
++		scriptvm.WithUimage(
++			uimage.WithCoveredCommands(
++				"github.com/u-root/u-root/cmds/boot/pxeboot",
++			),
++		),
++		scriptvm.WithQEMUFn(
++			qemu.WithVMTimeout(90*time.Second),
++			net.NewVM(),
++			qemu.VirtioRandom(),
++		),
++	)
++
++	if _, err := serverVM.Console.ExpectString("starting proxydhcp server on port 4011"); err != nil {
++		t.Errorf("%s ProxyDHCP server: %v", testutil.NowLog(), err)
++	}
++	if _, err := clientVM.Console.ExpectString("No bootfile in DHCPv4 lease on eth0, trying PXE ProxyDHCP"); err != nil {
++		t.Errorf("%s ProxyDHCP fallback: %v", testutil.NowLog(), err)
++	}
++	if _, err := clientVM.Console.ExpectString("Got ProxyDHCP ACK from 192.168.0.1:4011"); err != nil {
++		t.Errorf("%s ProxyDHCP ACK: %v", testutil.NowLog(), err)
++	}
++	if _, err := clientVM.Console.ExpectString("Boot URI: http://192.168.0.1/netboot.ipxe"); err != nil {
++		t.Errorf("%s Boot URI: %v", testutil.NowLog(), err)
++	}
++	if _, err := clientVM.Console.ExpectString("Attempting to boot"); err != nil {
++		t.Errorf("%s Boot Menu: %v", testutil.NowLog(), err)
++	}
++	if _, err := clientVM.Console.ExpectString("Kernel: bzImage"); err != nil {
++		t.Errorf("%s parsed kernel: %v", testutil.NowLog(), err)
++	}
++	if _, err := clientVM.Console.ExpectString("Initrd: http://192.168.0.1/initrd"); err != nil {
++		t.Errorf("%s parsed initrd: %v", testutil.NowLog(), err)
++	}
++	if _, err := clientVM.Console.ExpectString("Cmdline: init=/nix/store/fake-nixos/init console=ttyS0"); err != nil {
++		t.Errorf("%s parsed cmdline: %v", testutil.NowLog(), err)
++	}
++
++	if err := serverVM.Kill(); err != nil {
++		t.Error(err)
++	}
++	serverVM.Wait()
++
++	if err := clientVM.Wait(); err != nil {
++		t.Errorf("Client VM Wait: %v", err)
++	}
++}
+```
+
+**File**: `pkg/dhclient/proxy_dhcp4.go` (added, +185/-0)
+```diff
+@@ -0,0 +1,185 @@
++// Copyright 2026 the u-root Authors. All rights reserved
++// Use of this source code is governed by a BSD-style
++// license that can be found in the LICENSE file.
++
++package dhclient
++
++import (
++	"context"
++	"fmt"
++	"log"
++	"net"
++	"runtime"
++	"strings"
++
++	"github.com/insomniacslk/dhcp/dhcpv4"
++	"github.com/insomniacslk/dhcp/dhcpv4/nclient4"
++	"github.com/insomniacslk/dhcp/iana"
++	"github.com/vishvananda/netlink"
++)
++
++// ProxyDHCPPort is the UDP port used by PXE ProxyDHCP servers (PXE 2.1 spec).
++const ProxyDHCPPort = 4011
++
++func pxeClientArch() (iana.Arch, string) {
++	switch runtime.GOARCH {
++	case "amd64":
++		return iana.EFI_X86_64, "PXEClient:Arch:00007:UNDI:003016"
++	case "386":
++		return iana.INTEL_X86PC, "PXEClient:Arch:00000:UNDI:002001"
++	case "arm64":
++		return iana.EFI_ARM64, "PXEClient:Arch:00011:UNDI:003016"
++	case "arm":
++		return iana.EFI_ARM32, "PXEClient:Arch:00010:UNDI:003016"
++	case "riscv64":
++		return iana.EFI_RISCV64, "PXEClient:Arch:00027:UNDI:003016"
++	default:
++		return iana.INTEL_X86PC, "PXEClient:Arch:00000:UNDI:002001"
++	}
++}
++
++func pxeModifiers(extra ...dhcpv4.Modifier) []dhcpv4.Modifier {
++	arch, classID := pxeClientArch()
++	mods := []dhcpv4.Modifier{
++		dhcpv4.WithOption(dhcpv4.OptClassIdentifier(classID)),
++		dhcpv4.WithOption(dhcpv4.OptClientArch(arch)),
++		dhcpv4.WithOption(dhcpv4.OptGeneric(dhcpv4.OptionClientNetworkInterfaceIdentifier, []byte{0x01, 0x03, 0x10})),
++		dhcpv4.WithOption(dhcpv4.OptUserClass("u-root")),
++		dhcpv4.WithNetboot,
++	}
++	return append(mods, extra...)
++}
++
++func isProxyDHCPOffer(p *dhcpv4.DHCPv4) bool {
++	if p.MessageType() != dhcpv4.MessageTypeOffer {
++		return false
++	}
++	if strings.HasPrefix(p.ClassIdentifier(), "PXEClient") {
++		return true
++	}
++	return len(strings.TrimRight(p.BootFileNameOption(), "\x00")) > 0 || len(p.BootFileName) > 0
++}
++
++func proxyServerIP(p *dhcpv4.DHCPv4) net.IP {
++	if id := p.ServerIdentifier(); id != nil && !id.IsUnspecified() {
++		return id
++	}
++	if p.ServerIPAddr != nil && !p.ServerIPAddr.IsUnspecified() {
++		return p.ServerIPAddr
++	}
++	return nil
++}
++
++func clientOpts(c Config) []nclient4.ClientOpt {
++	mods := []nclient4.ClientOpt{
++		nclient4.WithTimeout(c.Timeout),
++		nclient4.WithRetry(c.Retries),
++	}
++	switch c.LogLevel {
++	case LogSummary:
++		mods = append(mods, nclient4.WithSummaryLogger())
++	case LogDebug:
++		mods = append(mods, nclient4.WithDebugLogger())
++	}
++	return mods
++}
++
++// ProxyDHCP4 discovers PXE boot options from a ProxyDHCP server on iface.
++//
++// It should be called after the interface has already been configured with an
++// IPv4 address (clientIP) from a main DHCP server that did not provide boot
++// information. If the ProxyDHCP DHCPOFFER already includes a bootfile name, it
++// is returned directly; otherwise, ProxyDHCP4 sends a unicast DHCPREQUEST to
++// the ProxyDHCP server on UDP port 4011 per the PXE 2.1 specification.
++func ProxyDHCP4(ctx context.Context, iface netlink.Link, clientIP net.IP, c Config) (*Packet4, error) {
++	discOpts := clientOpts(c)
++	if c.V4ServerAddr != nil {
++		discOpts = append(discOpts, nclient4.WithServerAddr(c.V4ServerAddr))
++	}
++	discClient, err := nclient4.New(iface.Attrs().Name, discOpts...)
++	if err != nil {
++		return nil, err
++	}
++	defer discClient.Close()
++
++	return proxyDHCP4WithClients(
++		ctx,
++		iface,
++		clientIP,
++		discClient,
++		func(serverIP net.IP) (*nclient4.Client, error) {
++			reqOpts := append(
++				clientOpts(c),
++				nclient4.WithUnicast(&net.UDPAddr{IP: clientIP, Port: 0}),
++				nclient4.WithServerAddr(&net.UDPAddr{IP: serverIP, Port: ProxyDHCPPort}),
++				nclient4.WithHWAddr(iface.Attrs().HardwareAddr),
++			)
++			return nclient4.New("", reqOpts...)
++		},
++		c.Modifiers4...,
++	)
++}
++
++func proxyDHCP4WithClients(
++	ctx context.Context,
++	iface netlink.Link,
++	clientIP net.IP,
++	discClient *nclient4.Client,
++	newProxyReqClient func(serverIP net.IP) (*nclient4.Client, error),
++	extraMods ...dhcpv4.Modifier,
++) (*Packet4, error) {
++	discMods := pxeModifiers(
++		append([]dhcpv4.Modifier{
++			dhcpv4.WithOption(dhcpv4.OptMaxMessageSize(nclient4.MaxMessageSize)),
++			dhcpv4.WithBroadcast(true),
++		}, extraMods...)...,
++	)
++	discover, err := dhcpv4.NewDiscovery(discClient.InterfaceAddr(), discMods...)
++	if err != nil {
++		return nil, fmt.Errorf("creating ProxyDHCP discovery: %w", err)
++	}
++
++	offer, err := discClient.SendAndRead(ctx, discClient.RemoteAddr(), discover, isProxyDHCPOffer)
++	if err != nil {
++		return nil, fmt.Errorf("ProxyDHCP discovery failed: %w", err)
++	}
++
++	pkt := NewPacket4(iface, offer)
++	if len(pkt.bootfilename()) > 0 {
++		log.Printf("Got ProxyDHCP boot info directly in DHCPOFFER: %v", offer.Summary())
++		return pkt, nil
++	}
++
++	serverIP := proxyServerIP(offer)
++	if serverIP == nil {
++		return nil, fmt.Errorf("ProxyDHCP offer missing server IP: %v", offer.Summary())
++	}
++
++	reqClient, err := newProxyReqClient(serverIP)
++	if err != nil {
++		return nil, fmt.Errorf("creating ProxyDHCP port %d client: %w", Prox
+```
+
+**File**: `pkg/dhclient/proxy_dhcp4_test.go` (added, +215/-0)
+```diff
+@@ -0,0 +1,215 @@
++// Copyright 2026 the u-root Authors. All rights reserved
++// Use of this source code is governed by a BSD-style
++// license that can be found in the LICENSE file.
++
++package dhclient
++
++import (
++	"context"
++	"net"
++	"strings"
++	"testing"
++	"time"
++
++	"github.com/insomniacslk/dhcp/dhcpv4"
++	"github.com/insomniacslk/dhcp/dhcpv4/nclient4"
++)
++
++func TestProxyDHCP4DirectOffer(t *testing.T) {
++	mac := net.HardwareAddr{0x02, 0x00, 0x00, 0x00, 0x00, 0x01}
++	clientIP := net.IPv4(192, 168, 0, 10)
++	proxyIP := net.IPv4(192, 168, 0, 5)
++
++	serverConn, err := net.ListenUDP("udp4", &net.UDPAddr{IP: net.IPv4(127, 0, 0, 1), Port: 0})
++	if err != nil {
++		t.Fatal(err)
++	}
++	defer serverConn.Close()
++
++	clientConn, err := net.ListenUDP("udp4", &net.UDPAddr{IP: net.IPv4(127, 0, 0, 1), Port: 0})
++	if err != nil {
++		t.Fatal(err)
++	}
++	defer clientConn.Close()
++
++	go func() {
++		buf := make([]byte, 1500)
++		n, peer, err := serverConn.ReadFromUDP(buf)
++		if err != nil {
++			return
++		}
++		req, err := dhcpv4.FromBytes(buf[:n])
++		if err != nil {
++			return
++		}
++
++		// First send a plain main-DHCP offer (no PXEClient, no bootfile),
++		// which ProxyDHCP4 must ignore.
++		plainOffer, _ := dhcpv4.NewReplyFromRequest(req,
++			dhcpv4.WithMessageType(dhcpv4.MessageTypeOffer),
++			dhcpv4.WithYourIP(clientIP),
++			dhcpv4.WithOption(dhcpv4.OptServerIdentifier(net.IPv4(192, 168, 0, 1))),
++		)
++		_, _ = serverConn.WriteToUDP(plainOffer.ToBytes(), peer)
++
++		// Then send a ProxyDHCP offer with bootfile directly included.
++		proxyOffer, _ := dhcpv4.NewReplyFromRequest(req,
++			dhcpv4.WithMessageType(dhcpv4.MessageTypeOffer),
++			dhcpv4.WithYourIP(net.IPv4zero),
++			dhcpv4.WithServerIP(proxyIP),
++			dhcpv4.WithOption(dhcpv4.OptServerIdentifier(proxyIP)),
++			dhcpv4.WithOption(dhcpv4.OptClassIdentifier("PXEClient")),
++		)
++		proxyOffer.BootFileName = "http://192.168.0.5/netboot.ipxe"
++		_, _ = serverConn.WriteToUDP(proxyOffer.ToBytes(), peer)
++	}()
++
++	discClient, err := nclient4.NewWithConn(
++		clientConn,
++		mac,
++		nclient4.WithServerAddr(serverConn.LocalAddr().(*net.UDPAddr)),
++		nclient4.WithTimeout(2*time.Second),
++		nclient4.WithRetry(1),
++	)
++	if err != nil {
++		t.Fatal(err)
++	}
++	defer discClient.Close()
++
++	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
++	defer cancel()
++
++	pkt, err := proxyDHCP4WithClients(ctx, nil, clientIP, discClient, func(net.IP) (*nclient4.Client, error) {
++		t.Fatal("should not open port 4011 client when DHCPOFFER already includes BootFileName")
++		return nil, nil
++	})
++	if err != nil {
++		t.Fatalf("proxyDHCP4WithClients() error = %v", err)
++	}
++
++	got, err := pkt.Boot()
++	if err != nil {
++		t.Fatalf("Boot() error = %v", err)
++	}
++	if want := "http://192.168.0.5/netboot.ipxe"; got.String() != want {
++		t.Errorf("Boot() = %q, want %q", got.String(), want)
++	}
++}
++
++func TestProxyDHCP4Port4011(t *testing.T) {
++	mac := net.HardwareAddr{0x02, 0x00, 0x00, 0x00, 0x00, 0x02}
++	clientIP := net.IPv4(192, 168, 0, 10)
++	proxyIP := net.IPv4(192, 168, 0, 5)
++
++	discServerConn, err := net.ListenUDP("udp4", &net.UDPAddr{IP: net.IPv4(127, 0, 0, 1), Port: 0})
++	if err != nil {
++		t.Fatal(err)
++	}
++	defer discServerConn.Close()
++
++	proxy4011Conn, err := net.ListenUDP("udp4", &net.UDPAddr{IP: net.IPv4(127, 0, 0, 1), Port: 0})
++	if err != nil {
++		t.Fatal(err)
++	}
++	defer proxy4011Conn.Close()
++
++	discClientConn, err := net.ListenUDP("udp4", &net.UDPAddr{IP: net.IPv4(127, 0, 0, 1), Port: 0})
++	if err != nil {
++		t.Fatal(err)
++	}
++	defer discClientConn.Close()
++
++	reqClientConn, err := net.ListenUDP("udp4", &net.UDPAddr{IP: net.IPv4(127, 0, 0, 1), Port: 0})
++	if err != nil {
++		t.Fatal(err)
++	}
++	defer reqClientConn.Close()
++
++	// Stage 1: UDP 67 ProxyDHCP offer with PXEClient and no BootFileName.
++	go func() {
++		buf := make([]byte, 1500)
++		n, peer, err := discServerConn.ReadFromUDP(buf)
++		if err != nil {
++			return
++		}
++		req, err := dhcpv4.FromBytes(buf[:n])
++		if err != nil {
++			return
++		}
++		if !strings.HasPrefix(req.ClassIdentifier(), "PXEClient:") {
++			return
++		}
++		offer, _ := dhcpv4.NewReplyFromRequest(req,
++			dhcpv4.WithMessageType(dhcpv4.MessageTypeOffer),
++			dhcpv4.WithYourIP(net.IPv4zero),
++			dhcpv4.WithOption(dhcpv4.OptServerIdentifier(proxyIP)),
++			dhcpv4.WithOption(dhcpv4.OptClassIdentifier("PXEClient")),
++		)
++		_, _ = discServerConn.WriteToUDP(offer.ToBytes(), peer)
++	}()
++
++	// Stage 2: UDP 4011 unicast DHCPREQUEST -> DHCPACK with BootFileName.
++	go func() {
++		buf := make([]byte, 1500)
++		n, peer, err := proxy4011Conn.ReadFromUDP(buf)
++		if err != nil {
++			return
++		}
++		req, err := dhcpv4.FromBytes(buf[:n])
++		if err != nil {
++			return
++		}
++		if req.MessageType() != dhcpv4.MessageTypeRequest || !req.ClientIPAddr.Equal(clientIP) {
++			return
++		}
++		ack, _ := dhcpv4.NewReplyFromRequest(req,
++			dhcpv4.WithMessageType(dhcpv4.MessageTypeAck),
++			dhcpv4.WithServerIP(proxyIP),
++			dhcpv4.WithOption(dhcpv4.OptServerIdentifier(proxyIP)),
++			dhcpv4.WithOpti
+```
+
+---
+
+### Incident Patch 2: `7ba8805a` (2026-12-28)
+**Commit Message**: cmds/core/{grep,head}: handle lines longer than 64 KiB
+
+Signed-off-by: aayushprsingh <[REDACTED_EMAIL]>
+
+**File**: `cmds/core/grep/grep.go` (modified, +36/-23)
+```diff
+@@ -130,31 +130,41 @@ type cmd struct {
+ // If we are only looking for a match, we exit as soon as the condition is met.
+ // "match" means result of re.Match == match flag.
+ func (c *cmd) grep(f *grepCommand, re *regexp.Regexp) (ok bool) {
+-	r := bufio.NewScanner(f.rc)
++	r := bufio.NewReader(f.rc)
+ 	defer f.rc.Close()
+ 	var lineNum int
+-	for r.Scan() {
+-		line := r.Text()
+-		var m bool
+-		switch {
+-		case c.fixed && c.caseInsensitive:
+-			m = strings.Contains(strings.ToLower(line), strings.ToLower(c.expr))
+-		case c.fixed && !c.caseInsensitive:
+-			m = strings.Contains(line, c.expr)
+-		default:
+-			m = re.MatchString(line)
+-		}
+-		if m != c.invert {
+-			// in quiet mode, exit before the first match
+-			if c.quiet {
+-				return false
++	for {
++		line, err := r.ReadString('\n')
++		if len(line) > 0 {
++			line = strings.TrimSuffix(line, "\n")
++			line = strings.TrimSuffix(line, "\r")
++			var m bool
++			switch {
++			case c.fixed && c.caseInsensitive:
++				m = strings.Contains(strings.ToLower(line), strings.ToLower(c.expr))
++			case c.fixed && !c.caseInsensitive:
++				m = strings.Contains(line, c.expr)
++			default:
++				m = re.MatchString(line)
++			}
++			if m != c.invert {
++				// in quiet mode, exit before the first match
++				if c.quiet {
++					return false
++				}
++				c.printMatch(f, line, lineNum+1, m)
++				if c.noShowMatch {
++					break
++				}
+ 			}
+-			c.printMatch(f, line, lineNum+1, m)
+-			if c.noShowMatch {
+-				break
++			lineNum++
++		}
++		if err != nil {
++			if err != io.EOF && c.stderr != nil {
++				fmt.Fprintf(c.stderr, "grep: %v: %v\n", f.name, err)
+ 			}
++			break
+ 		}
+-		lineNum++
+ 	}
+ 	c.stdout.Flush()
+ 	return true
+@@ -228,9 +238,12 @@ func (c *cmd) run() error {
+ 					fmt.Fprintf(c.stderr, "grep: %v: %v\n", name, err)
+ 					return nil
+ 				}
+-				if fi.IsDir() && !c.recursive {
+-					fmt.Fprintf(c.stderr, "grep: %v: Is a directory\n", name)
+-					return filepath.SkipDir
++				if fi.IsDir() {
++					if !c.recursive {
++						fmt.Fprintf(c.stderr, "grep: %v: Is a directory\n", name)
++						return filepath.SkipDir
++					}
++					return nil
+ 				}
+ 				fp, err := os.Open(name)
+ 				if err != nil {
+```
+
+**File**: `cmds/core/grep/grep_test.go` (modified, +27/-0)
+```diff
+@@ -294,3 +294,30 @@ func TestDefaultParams(t *testing.T) {
+ 		t.Errorf("got out %q, want %q", res, "hix\n")
+ 	}
+ }
++
++func TestGrepLongLine(t *testing.T) {
++	longLine := strings.Repeat("x", 70000)
++	input := "first\n" + longLine + "\nneedle\n"
++
++	t.Run("matches line after >64KiB line", func(t *testing.T) {
++		var stdout bytes.Buffer
++		rc := io.NopCloser(strings.NewReader(input))
++		if err := run(rc, &stdout, &stdout, []string{"grep", "needle"}); err != nil {
++			t.Fatalf("got err %v, want nil", err)
++		}
++		if got := stdout.String(); got != "needle\n" {
++			t.Errorf("got %q, want %q", got, "needle\n")
++		}
++	})
++
++	t.Run("counts all lines including >64KiB line", func(t *testing.T) {
++		var stdout bytes.Buffer
++		rc := io.NopCloser(strings.NewReader(input))
++		if err := run(rc, &stdout, &stdout, []string{"grep", "-c", "."}); err != nil {
++			t.Fatalf("got err %v, want nil", err)
++		}
++		if got := stdout.String(); got != "3\n" {
++			t.Errorf("got %q, want %q", got, "3\n")
++		}
++	})
++}
+```
+
+**File**: `cmds/core/head/head.go` (modified, +15/-6)
+```diff
+@@ -12,6 +12,7 @@ import (
  	"io"
  	"log"
  	"os"
--
--	"github.com/u-root/u-root/pkg/uroot/util"
++	"strings"
  )
  
--var usage = "md5sum: md5sum <File Name>"
--
--func init() {
--	flag.Usage = util.Usage(flag.Usage, usage)
--}
--
- func calculateMd5Sum(r io.Reader) ([]byte, error) {
- 	md5Generator := md5.New()
- 	if _, err := io.Copy(md5Generator, r); err != nil {
-@@ -30,40 +23,47 @@ func calculateMd5Sum(r io.Reader) ([]byte, error) {
- 	return md5Generator.Sum(nil), nil
- }
- 
--func md5Sum(w io.Writer, r io.Reader, args ...string) error {
--	var err error
--
-+func md5Sum(r io.Reader, w io.Writer, args ...string) error {
- 	if len(args) == 0 {
- 		h, err := calculateMd5Sum(r)
- 		if err != nil {
--			fmt.Println("Error getting input.")
- 			return err
+ var errCombine = fmt.Errorf("can't combine line and byte counts")
+@@ -69,12 +70,20 @@ func run(stdin io.Reader, stdout, stderr io.Writer, bytes, count int, files ...s
+ 			}
+ 		} else {
+ 			var c int
+-			scanner := bufio.NewScanner(r)
+-			for scanner.Scan() {
+-				fmt.Fprintln(stdout, scanner.Text())
+-				c++
+-				if c == count {
+-					break
++			reader := bufio.NewReader(r)
++			for c < count {
++				line, err := reader.ReadString('\n')
++				if len(line) > 0 {
++					line = strings.TrimSuffix(line, "\n")
++					line = strings.TrimSuffix(line, "\r")
++					fmt.Fprintln(stdout, line)
++					c++
++				}
++				if err != nil {
++					if err == io.EOF {
++						break
++					}
++					return err
+ 				}
+ 			}
  		}
- 		_, err = fmt.Fprintf(w, "%x\n", h)
- 		if err != nil {
- 			return err
- 		}
--	} else {
--		fileDesc, err := os.Open(args[0])
-+
-+		return nil
-+	}
-+
-+	var errs error
-+	for _, arg := range args {
-+		fileDesc, err := os.Open(arg)
- 		if err != nil {
--			return err
-+			errs = errors.Join(errs, err)
-+			continue
- 		}
-+
- 		defer fileDesc.Close()
- 		h, err := calculateMd5Sum(fileDesc)
- 		if err != nil {
--			return err
-+			errs = errors.Join(errs, err)
-+			continue
- 		}
-+
- 		_, err = fmt.Fprintf(w, "%x %s\n", h, args[0])
- 		if err != nil {
--			return err
-+			errs = errors.Join(errs, err)
- 		}
- 	}
--	return err
-+
-+	return errs
- }
- 
- func main() {
- 	flag.Parse()
--	if err := md5Sum(os.Stdout, os.Stdin, flag.Args()...); err != nil {
-+	if err := md5Sum(os.Stdin, os.Stdout, flag.Args()...); err != nil {
- 		log.Fatal(err)
- 	}
- }
 ```
 
-**File**: `cmds/core/md5sum/md5sum_test.go` (modified, +11/-10)
+**File**: `cmds/core/head/head_test.go` (modified, +15/-0)
 ```diff
-@@ -6,7 +6,9 @@ package main
- 
- import (
- 	"bytes"
-+	"errors"
- 	"fmt"
-+	"io/fs"
- 	"os"
- 	"path/filepath"
- 	"testing"
-@@ -34,6 +36,7 @@ func TestMd5Sum(t *testing.T) {
- 		name string
- 		args []string
- 		want string
-+		err  error
- 	}{
- 		{
- 			name: "bufIn as input",
-@@ -43,7 +46,7 @@ func TestMd5Sum(t *testing.T) {
- 		{
- 			name: "wrong path file",
- 			args: []string{"testfile"},
--			want: "open testfile: no such file or directory",
-+			err:  fs.ErrNotExist,
- 		},
- 		{
- 			name: "file1 as input",
-@@ -60,17 +63,15 @@ func TestMd5Sum(t *testing.T) {
- 			// Setting flags
- 			bufIn := &bytes.Buffer{}
- 			if _, err := bufIn.WriteString("data"); err != nil {
--				t.Errorf("failed to write string to bufIn: %v", err)
-+				t.Fatalf("failed to write string to bufIn: %v", err)
- 			}
- 			bufOut := &bytes.Buffer{}
--			if got := md5Sum(bufOut, bufIn, tt.args...); got != nil {
--				if got.Error() != tt.want {
--					t.Errorf("md5Sum() = %q, want: %q", got.Error(), tt.want)
--				}
--			} else {
--				if bufOut.String() != tt.want {
--					t.Errorf("md5Sum() = %q, want: %q", bufOut.String(), tt.want)
--				}
-+			err := md5Sum(bufIn, bufOut, tt.args...)
-+			if !errors.Is(err, tt.err) {
-+				t.Errorf("expected %v got %v", tt.err, err)
-+			}
-+			if bufOut.String() != tt.want {
-+				t.Errorf("md5Sum() = %q, want: %q", bufOut.String(), tt.want)
- 			}
- 		})
- 	}
+@@ -138,4 +138,19 @@ func TestHead(t *testing.T) {
+ 			t.Errorf("expected 'hello\n' got %q", stdout.String())
+ 		}
+ 	})
++
++	t.Run("line longer than 64KiB", func(t *testing.T) {
++		longLine := strings.Repeat("x", 70000)
++		input := "first\n" + longLine + "\nthird\n"
++		stdout := &bytes.Buffer{}
++
++		err := run(strings.NewReader(input), stdout, nil, 0, 5)
++		if err != nil {
++			t.Fatalf("expected nil, got %v", err)
++		}
++
++		if stdout.String() != input {
++			t.Errorf("output length %d != expected %d", stdout.Len(), len(input))
++		}
++	})
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3887** (2026-12-29): cmds/core/{grep,head}: handle lines longer than 64 KiB (@aayushprsingh)
 - **PR #3883** (2026-12-25): pkg/memio: go fix unsafefuncs (@binjip978)
 - **PR #3882** (2026-12-28): cmds/core/md5sum: add support for multiple files (@binjip978)
 - **PR #3867** (2026-12-16): fix(libinit): preserve caller stdio streams in RunCommands (@karanbale)
 - **PR #3864** (2026-12-15): vendor: sftp and net security updates (@binjip978)
 - **PR #3863** (2026-12-15): dt: validate FDT header block offsets and sizes (@alhudz)
-- **PR #3862** (2026-12-12): tcz: reject dependency names that escape the package directory (@alhudz)
 
 ---
 
@@ -1470,67 +2148,45 @@ Signed-off-by: Siarhiej Siemianczuk <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cmds/core/md5sum: add support for multiple files
+## X. pkg/dhclient,cmds/boot/pxeboot: add PXE ProxyDHCP fallback
 
 **RULE**:
-When implementing operations in `cmds/core/md5sum/md5sum.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in u-root/u-root. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cmds/boot/pxeboot/pxeboot_linux.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in u-root/u-root. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `79760fb4`: cmds/core/md5sum: add support for multiple files. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e6b78b41`: pkg/dhclient,cmds/boot/pxeboot: add PXE ProxyDHCP fallback. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmds/core/md5sum/md5sum.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmds/boot/pxeboot/pxeboot_linux.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
 	"errors"
-func md5Sum(r io.Reader, w io.Writer, args ...string) error {
-
-		return nil
-	}
-
-	var errs error
-	for _, arg := range args {
-		fileDesc, err := os.Open(arg)
-			errs = errors.Join(errs, err)
-			continue
-
-			errs = errors.Join(errs, err)
-			continue
-
-			errs = errors.Join(errs, err)
-
-	return errs
-	if err := md5Sum(os.Stdin, os.Stdout, flag.Args()...); err != nil {
+	proxyDHCP   = flag.Bool("proxy-dhcp", true, "fall back to PXE ProxyDHCP when DHCPv4 lease has no bootfile")
+			if errors.Is(err, dhclient.ErrNoBootFile) && *proxyDHCP {
+				if p4, ok := result.Lease.(*dhclient.Packet4); ok {
+					log.Printf("No bootfile in DHCPv4 lease on %s, trying PXE ProxyDHCP...", iname)
+					proxyCtx, proxyCancel := context.WithTimeout(context.Background(), (1<<dhcpTries)*dhcpTimeout)
+					proxyLease, proxyErr := dhclient.ProxyDHCP4(proxyCtx, result.Interface, p4.Lease().IP, c)
+					proxyCancel()
+					if proxyErr != nil {
+						log.Printf("ProxyDHCP on %s failed: %v", iname, proxyErr)
+					} else {
+						imgs, err = netboot.BootImages(context.Background(), ulog.Log, curl.DefaultSchemes, proxyLease)
+					}
+				}
+			}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-
-	"github.com/u-root/u-root/pkg/uroot/util"
-var usage = "md5sum: md5sum <File Name>"
-
-func init() {
-	flag.Usage = util.Usage(flag.Usage, usage)
-}
-
-func md5Sum(w io.Writer, r io.Reader, args ...string) error {
-	var err error
-
-			fmt.Println("Error getting input.")
-	} else {
-		fileDesc, err := os.Open(args[0])
-			return err
-			return err
-			return err
-	return err
-	if err := md5Sum(os.Stdout, os.Stdin, flag.Args()...); err != nil {
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `79760fb4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e6b78b41` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -5953,10 +5953,10 @@
     "repository": "react-native-webrtc/react-native-webrtc",
     "platform": "github",
     "sourceUrl": "https://github.com/react-native-webrtc/react-native-webrtc",
-    "sourceVersion": "bc3d2942",
+    "sourceVersion": "619fe758",
     "license": "MIT",
-    "contentHash": "888fc1c61f0f6afdc8c21d870425fa0e753459fc17b4610009fef32b788dd719",
-    "lastHarvestedAt": "2026-12-04T06:57:24.390Z",
+    "contentHash": "664a0119e862a5f54776646c637165887191b3049907f40c79a5670707feccec",
+    "lastHarvestedAt": "2026-12-31T14:17:25.272Z",
     "learningId": "learn-github-react-native-webrtc-react-native-webrtc"
   },
   "rook-rook": {
@@ -6043,10 +6043,10 @@
     "repository": "u-root/u-root",
     "platform": "github",
     "sourceUrl": "https://github.com/u-root/u-root",
-    "sourceVersion": "79760fb4",
+    "sourceVersion": "e6b78b41",
     "license": "BSD-3-Clause",
-    "contentHash": "3e699e3539aba1c4afe45e18a591eade12b340433c9dc995f731eef95f2a7479",
-    "lastHarvestedAt": "2026-12-29T13:17:54.020Z",
+    "contentHash": "69c1467fb253eee64d102c74a8c796cd56d70bef7af61aa027b96809ebecc727",
+    "lastHarvestedAt": "2026-12-31T14:17:19.914Z",
     "learningId": "learn-github-u-root-u-root"
   },
   "shoutem-ui": {
@@ -12565,8 +12565,8 @@
     "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2",
     "sourceVersion": "hf-deepseek-ai-deepseek-v3.2",
     "license": "Open-Source",
-    "contentHash": "e25fb56ebe136c6cf048d06e3d4fb75c63c5031ac705030072871ff8b0744a27",
-    "lastHarvestedAt": "2026-12-23T07:11:04.183Z",
+    "contentHash": "e1a25bd4ca9e3c6ca9b0ec1b1c134c5253f5f21addb0e43d75d3c06ca7e0cd0d",
+    "lastHarvestedAt": "2026-12-31T14:17:16.944Z",
     "learningId": "learn-huggingface-deepseek-ai-deepseek-v3-2"
   },
   "hf-higurashi-ai-haru-4b": {

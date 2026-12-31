@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-31T14:04:27.247Z",
+  "updated_at": "2026-12-31T14:18:06.658Z",
   "stats": {
-    "total_discovered": 25046,
-    "approved_pending_harvest": 23833,
+    "total_discovered": 25061,
+    "approved_pending_harvest": 23845,
     "harvested_count": 0,
-    "rejected_count": 1213,
+    "rejected_count": 1216,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 23800,
+      "COMMUNITY_AND_EXPERT": 23815,
       "OFFICIAL_DOCUMENTATION": 720,
       "STANDARDS_AND_SPECIFICATIONS": 281,
       "ENGINEERING_BLOGS": 16,
@@ -542556,6 +542556,315 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nezhahq-nezha-learnings.md",
         "fileName": "nezhahq-nezha-learnings.md"
+      }
+    },
+    "SRC-ED2E6C0E519C": {
+      "id": "SRC-ED2E6C0E519C",
+      "url": "http://192.168.0.1/netboot.ipxe",
+      "title": "http://192.168.0.1/netboot.ipxe",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-31T14:17:30.091Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/u-root-u-root-learnings.md",
+        "fileName": "u-root-u-root-learnings.md"
+      }
+    },
+    "SRC-8E3E8F9E171D": {
+      "id": "SRC-8E3E8F9E171D",
+      "url": "http://192.168.0.1/initrd",
+      "title": "http://192.168.0.1/initrd",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-31T14:17:30.379Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/u-root-u-root-learnings.md",
+        "fileName": "u-root-u-root-learnings.md"
+      }
+    },
+    "SRC-88768204CC37": {
+      "id": "SRC-88768204CC37",
+      "url": "http://192.168.0.5/netboot.ipxe",
+      "title": "http://192.168.0.5/netboot.ipxe",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-31T14:17:30.616Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/u-root-u-root-learnings.md",
+        "fileName": "u-root-u-root-learnings.md"
+      }
+    },
+    "SRC-2A1C8E7A4D30": {
+      "id": "SRC-2A1C8E7A4D30",
+      "url": "https://claude.ai/code/session_013tgo3CT4yGbXR96YWQRhFH",
+      "title": "https://claude.ai/code/session_013tgo3CT4yGbXR96YWQRhFH",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T14:18:03.706Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-native-webrtc-react-native-webrtc-learnings.md",
+        "fileName": "react-native-webrtc-react-native-webrtc-learnings.md"
+      }
+    },
+    "SRC-6BB0C69CC8B6": {
+      "id": "SRC-6BB0C69CC8B6",
+      "url": "https://github.com/babel/babel/commits/v7.29.21/packages/babel-core",
+      "title": "https://github.com/babel/babel/commits/v7.29.21/packages/babel-core",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T14:18:04.311Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-native-webrtc-react-native-webrtc-learnings.md",
+        "fileName": "react-native-webrtc-react-native-webrtc-learnings.md"
+      }
+    },
+    "SRC-6A3A949C527A": {
+      "id": "SRC-6A3A949C527A",
+      "url": "https://registry.npmjs.org/@ampproject/remapping/-/remapping-2.1.2.tgz",
+      "title": "https://registry.npmjs.org/@ampproject/remapping/-/remapping-2.1.2.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T14:18:04.576Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-native-webrtc-react-native-webrtc-learnings.md",
+        "fileName": "react-native-webrtc-react-native-webrtc-learnings.md"
+      }
+    },
+    "SRC-003A5CA0AB9D": {
+      "id": "SRC-003A5CA0AB9D",
+      "url": "https://registry.npmjs.org/@babel/code-frame/-/code-frame-7.29.0.tgz",
+      "title": "https://registry.npmjs.org/@babel/code-frame/-/code-frame-7.29.0.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T14:18:04.818Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-native-webrtc-react-native-webrtc-learnings.md",
+        "fileName": "react-native-webrtc-react-native-webrtc-learnings.md"
+      }
+    },
+    "SRC-49BA9CAB10E7": {
+      "id": "SRC-49BA9CAB10E7",
+      "url": "https://registry.npmjs.org/@babel/code-frame/-/code-frame-7.29.20.tgz",
+      "title": "https://registry.npmjs.org/@babel/code-frame/-/code-frame-7.29.20.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T14:18:05.038Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-native-webrtc-react-native-webrtc-learnings.md",
+        "fileName": "react-native-webrtc-react-native-webrtc-learnings.md"
+      }
+    },
+    "SRC-B12E759B80D7": {
+      "id": "SRC-B12E759B80D7",
+      "url": "https://registry.npmjs.org/@babel/compat-data/-/compat-data-7.17.7.tgz",
+      "title": "https://registry.npmjs.org/@babel/compat-data/-/compat-data-7.17.7.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T14:18:05.270Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-native-webrtc-react-native-webrtc-learnings.md",
+        "fileName": "react-native-webrtc-react-native-webrtc-learnings.md"
+      }
+    },
+    "SRC-DEEB47FB412F": {
+      "id": "SRC-DEEB47FB412F",
+      "url": "https://registry.npmjs.org/@babel/compat-data/-/compat-data-7.29.17.tgz",
+      "title": "https://registry.npmjs.org/@babel/compat-data/-/compat-data-7.29.17.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T14:18:05.485Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-native-webrtc-react-native-webrtc-learnings.md",
+        "fileName": "react-native-webrtc-react-native-webrtc-learnings.md"
+      }
+    },
+    "SRC-B7F0356F3B77": {
+      "id": "SRC-B7F0356F3B77",
+      "url": "https://registry.npmjs.org/@babel/core/-/core-7.17.7.tgz",
+      "title": "https://registry.npmjs.org/@babel/core/-/core-7.17.7.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T14:18:05.703Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-native-webrtc-react-native-webrtc-learnings.md",
+        "fileName": "react-native-webrtc-react-native-webrtc-learnings.md"
+      }
+    },
+    "SRC-AB5A8287AA0C": {
+      "id": "SRC-AB5A8287AA0C",
+      "url": "https://registry.npmjs.org/@babel/core/-/core-7.29.21.tgz",
+      "title": "https://registry.npmjs.org/@babel/core/-/core-7.29.21.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T14:18:05.935Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-native-webrtc-react-native-webrtc-learnings.md",
+        "fileName": "react-native-webrtc-react-native-webrtc-learnings.md"
+      }
+    },
+    "SRC-5F733FECAFA9": {
+      "id": "SRC-5F733FECAFA9",
+      "url": "https://registry.npmjs.org/@babel/generator/-/generator-7.29.1.tgz",
+      "title": "https://registry.npmjs.org/@babel/generator/-/generator-7.29.1.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T14:18:06.153Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-native-webrtc-react-native-webrtc-learnings.md",
+        "fileName": "react-native-webrtc-react-native-webrtc-learnings.md"
+      }
+    },
+    "SRC-3BBCE2E1DCDA": {
+      "id": "SRC-3BBCE2E1DCDA",
+      "url": "https://registry.npmjs.org/@babel/generator/-/generator-7.29.21.tgz",
+      "title": "https://registry.npmjs.org/@babel/generator/-/generator-7.29.21.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T14:18:06.370Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-native-webrtc-react-native-webrtc-learnings.md",
+        "fileName": "react-native-webrtc-react-native-webrtc-learnings.md"
+      }
+    },
+    "SRC-5609B822CB3B": {
+      "id": "SRC-5609B822CB3B",
+      "url": "https://registry.npmjs.org/@babel/helper-compilation-targets/-/helper-compilation-targets-7.17.7.tgz",
+      "title": "https://registry.npmjs.org/@babel/helper-compilation-targets/-/helper-compilation-targets-7.17.7.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T14:18:06.658Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-native-webrtc-react-native-webrtc-learnings.md",
+        "fileName": "react-native-webrtc-react-native-webrtc-learnings.md"
       }
     }
   }

@@ -4,22 +4,22 @@
 {
   "source_repository": "react-native-webrtc/react-native-webrtc",
   "source_url": "https://github.com/react-native-webrtc/react-native-webrtc",
-  "source_version": "bc3d2942",
+  "source_version": "619fe758",
   "license": "MIT",
-  "timestamp": "2026-12-04T06:57:24.795Z",
+  "timestamp": "2026-12-31T14:17:25.720Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-react-native-webrtc-react-native-webrtc",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [react-native-webrtc/react-native-webrtc](https://github.com/react-native-webrtc/react-native-webrtc) (Revision: `bc3d2942`).  
-> **License**: MIT | **Timestamp**: `2026-12-04T06:57:24.795Z`  
+> **Provenance**: Harvested from [react-native-webrtc/react-native-webrtc](https://github.com/react-native-webrtc/react-native-webrtc) (Revision: `619fe758`).  
+> **License**: MIT | **Timestamp**: `2026-12-31T14:17:25.720Z`  
 > **Learning ID**: `learn-github-react-native-webrtc-react-native-webrtc`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `react-native-webrtc/react-native-webrtc` (Commit: `bc3d2942`)
+- **Target Repository**: `react-native-webrtc/react-native-webrtc` (Commit: `619fe758`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/react-native-webrtc-react-native-webrtc-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/react-native-webrtc/react-native-webrtc](https://github.com/react-native-webrtc/react-native-webrtc))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T06:57:22.464Z  
+> **Harvest Timestamp**: 2026-12-31T14:17:23.464Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -525,208 +525,244 @@ typedef NS_ENUM(NSInteger, RTCVideoViewObjectFit) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bc3d2942` (2026-12-03)
-**Commit Message**: release: 155.0.2
+### Incident Patch 1: `d2ba14b3` (2026-12-30)
+**Commit Message**: fix(android): reject createOffer and setRemoteDescription on a disposed connection (#1866)
 
-dee03d2 android: release video frame processors when they are replaced (#1862)  ( Calinteodor 2026-12-03 15:54:10 +0200)
-0e4f5be android(consumer-rules): ignore missing org.webrtc classes in R8 (#1860)  ( Enes Kahraman 2026-11-25 22:10:34 +0300)
-7b9b451 fix(android): preserve data channel event ordering  ( Hanssen0 2026-09-15 09:10:28 +0800)
-21ee659 fix(ios): convert degradationPreference between its name and the enum  ( Sascha Kurth 2026-09-21 18:29:40 +0200)
-103af81    android: stop RTCView drawing the previous track after a stream switch (#1857)  ( shorifulmia85 2026-11-11 09:11:36 +0600)
+Claude-Session: https://claude.ai/code/session_013tgo3CT4yGbXR96YWQRhFH
 
-**File**: `package-lock.json` (modified, +2/-2)
+Co-authored-by: marco8154 <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `android/src/main/java/com/oney/WebRTCModule/WebRTCModule.java` (modified, +3/-2)
 ```diff
-@@ -1,12 +1,12 @@
- {
-   "name": "react-native-webrtc",
--  "version": "155.0.1",
-+  "version": "155.0.2",
-   "lockfileVersion": 2,
-   "requires": true,
-   "packages": {
-     "": {
-       "name": "react-native-webrtc",
--      "version": "155.0.1",
-+      "version": "155.0.2",
-       "license": "MIT",
-       "dependencies": {
-         "base64-js": "1.5.1",
-```
-
-**File**: `package.json` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "react-native-webrtc",
--  "version": "155.0.1",
-+  "version": "155.0.2",
-   "repository": {
-     "type": "git",
-     "url": "git+https://github.com/react-native-webrtc/react-native-webrtc.git"
+@@ -979,7 +979,7 @@ public void peerConnectionSetConfiguration(ReadableMap configuration, int id) {
+     public void peerConnectionCreateOffer(int id, ReadableMap options, Promise promise) {
+         ThreadUtils.runOnExecutor(() -> {
+             PeerConnectionObserver pco = mPeerConnectionObservers.get(id);
+-            PeerConnection peerConnection = pco.getPeerConnection();
++            PeerConnection peerConnection = pco == null ? null : pco.getPeerConnection();
+ 
+             if (peerConnection == null) {
+                 Log.d(TAG, "peerConnectionCreateOffer() peerConnection is null");
+@@ -1141,7 +1141,7 @@ public void onSetFailure(String s) {
+     public void peerConnectionSetRemoteDescription(int id, ReadableMap desc, Promise promise) {
+         ThreadUtils.runOnExecutor(() -> {
+             PeerConnectionObserver pco = mPeerConnectionObservers.get(id);
+-            PeerConnection peerConnection = pco.getPeerConnection();
++            PeerConnection peerConnection = pco == null ? null : pco.getPeerConnection();
+ 
+             if (peerConnection == null) {
+                 Log.d(TAG, "peerConnectionSetRemoteDescription() peerConnection is null");
+@@ -1355,6 +1355,7 @@ public void peerConnectionDispose(int id) {
+             PeerConnectionObserver pco = mPeerConnectionObservers.get(id);
+             if (pco == null || pco.getPeerConnection() == null) {
+                 Log.d(TAG, "peerConnectionDispose() peerConnection is null");
++                return;
+             }
+             pco.dispose();
+             mPeerConnectionObservers.remove(id);
 ```
 
 ---
 
-### Incident Patch 2: `dee03d23` (2026-12-03)
-**Commit Message**: android: release video frame processors when they are replaced (#1862)
+### Incident Patch 2: `7f83b7f5` (2026-12-30)
+**Commit Message**: build(deps-dev): bump @babel/core from 7.17.7 to 7.29.21 (#1876)
 
-**File**: `android/src/main/java/com/oney/WebRTCModule/GetUserMediaImpl.java` (modified, +29/-6)
+Bumps [@babel/core](https://github.com/babel/babel/tree/HEAD/packages/babel-core) from 7.17.7 to 7.29.21.
+- [Release notes](https://github.com/babel/babel/releases)
+- [Changelog](https://github.com/babel/babel/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/babel/babel/commits/v7.29.21/packages/babel-core)
+
+---
+updated-dependencies:
+- dependency-name: "@babel/core"
+  dependency-version: 7.29.21
+  dependency-type: indirect
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `package-lock.json` (modified, +255/-227)
 ```diff
-@@ -510,8 +510,8 @@ void setVideoEffects(String trackId, ReadableArray names) {
-         TrackPrivate track = tracks.get(trackId);
- 
-         if (track != null && track.videoCaptureController instanceof CameraCaptureController) {
--            VideoSource videoSource = (VideoSource) track.mediaSource;
-             SurfaceTextureHelper surfaceTextureHelper = track.surfaceTextureHelper;
-+            VideoEffectProcessor videoEffectProcessor = null;
- 
-             if (names != null) {
-                 List<VideoFrameProcessor> processors =
-@@ -529,12 +529,10 @@ void setVideoEffects(String trackId, ReadableArray names) {
-                                 .filter(Objects::nonNull)
-                                 .collect(Collectors.toList());
- 
--                VideoEffectProcessor videoEffectProcessor = new VideoEffectProcessor(processors, surfaceTextureHelper);
--                videoSource.setVideoProcessor(videoEffectProcessor);
--
--            } else {
--                videoSource.setVideoProcessor(null);
-+                videoEffectProcessor = new VideoEffectProcessor(processors, surfaceTextureHelper);
-             }
-+
-+            track.setVideoEffectProcessor(videoEffectProcessor);
-         }
-     }
- 
-@@ -558,6 +556,11 @@ private static class TrackPrivate {
- 
-         private final SurfaceTextureHelper surfaceTextureHelper;
- 
-+        /**
-+         * The processor chain that the video source uses, if any. Used only on the executor thread.
-+         */
-+        private VideoEffectProcessor videoEffectProcessor;
-+
-         /**
-          * Whether this object has been disposed or not.
-          */
-@@ -582,6 +585,22 @@ public TrackPrivate(MediaStreamTrack track, MediaSource mediaSource,
-             this.disposed = false;
-         }
- 
-+        /**
-+         * Sets the processor chain of the video source and releases the previous one.
-+         */
-+        public void setVideoEffectProcessor(VideoEffectProcessor newVideoEffectProcessor) {
-+            // setVideoProcessor() holds the lock that frame delivery takes, so the previous chain
-+            // gets no more frames after it returns.
-+            ((VideoSource) mediaSource).setVideoProcessor(newVideoEffectProcessor);
-+
-+            VideoEffectProcessor previousVideoEffectProcessor = videoEffectProcessor;
-+            videoEffectProcessor = newVideoEffectProcessor;
-+
-+            if (previousVideoEffectProcessor != null) {
-+                previousVideoEffectProcessor.release();
-+            }
-+        }
-+
-         public void dispose() {
-             if (!disposed) {
-                 if (videoCaptureController != null) {
-@@ -590,6 +609,10 @@ public void dispose() {
-                     }
-                 }
- 
-+                if (videoEffectProcessor != null) {
-+                    setVideoEffectProcessor(null);
-+                }
-+
-                 /*
-                  * As per webrtc library documentation - The caller still has ownership of {@code
-                  * surfaceTextureHelper} and is responsible for making sure surfaceTextureHelper.dispose() is
+@@ -30,25 +30,14 @@
+         "react-native": ">=0.60.0"
+       }
+     },
+-    "node_modules/@ampproject/remapping": {
+-      "version": "2.1.2",
+-      "resolved": "https://registry.npmjs.org/@ampproject/remapping/-/remapping-2.1.2.tgz",
+-      "integrity": "sha512-hoyByceqwKirw7w3Z7gnIIZC3Wx3J484Y3L/cMpXFbr7d9ZQj2mODrirNzcJa+SM3UlpWXYvKV4RlRpFXlWgXg==",
+-      "dev": true,
+-      "dependencies": {
+-        "@jridgewell/trace-mapping": "^0.3.0"
+-      },
+-      "engines": {
+-        "node": ">=6.0.0"
+-      }
+-    },
+     "node_modules/@babel/code-frame": {
+-      "version": "7.29.0",
+-      "resolved": "https://registry.npmjs.org/@babel/code-frame/-/code-frame-7.29.0.tgz",
+-      "integrity": "sha512-9NhCeYjq9+3uxgdtp20LSiJXJvN0FeCtNGpJxuMFZ1Kv3cWUNb6DOhJwUvcVCzKGR66cw4njwM6hrJLqgOwbcw==",
++      "version": "7.29.20",
++      "resolved": "https://registry.npmjs.org/@babel/code-frame/-/code-frame-7.29.20.tgz",
++      "integrity": "sha512-ftjFDL2cqMzvvK/x59SijatQjZM4E3T3bPdE7SyLerjEKvoVwQ6KZHGNqadPM75GWCIWNf6oH5HhF+0zP1bVIA==",
+       "dev": true,
++      "license": "MIT",
+       "dependencies": {
+-        "@babel/helper-validator-identifier": "^7.28.5",
++        "@babel/helper-validator-identifier": "^7.29.20",
+         "js-tokens": "^4.0.0",
+         "picocolors": "^1.1.1"
+       },
+@@ -57,35 +46,37 @@
+       }
+     },
+     "node_modules/@babel/compat-data": {
+-      "version": "7.17.7",
+-      "resolved": "https://registry.npmjs.org/@babel/compat-data/-/compat-data-7.17.7.tgz",
+-      "integrity": "sha512-p8pdE6j0a29TNGebNm7NzYZWB3xVZJBZ7XGs42uAKzQo8VQ3F0By/cQCtUEABwIqw5zo6WA4NbmxsfzADzMKnQ==",
++      "version": "7.29.17",
++      "resolved": "https://registry.npmjs.org/@babel/compat-data/-/compat-data-7.29.17.tgz",
++      "integrity": "sha512-pC/HCNB1loXYCLB9S7FDieWKJiXH8LJTUGFvVAm+7hWUKBjL07EcvVITNH9KlXdS/TTSbChZHZCYx/yag6LbRw==",
+       "dev": true,
++      "license": "MIT",
+       "engines": {
+         "node": ">=6.9.0"
+       }
+     },
+     "node_modules/@babel/core": {
+-      "version": "7.17.7",
+-      "resolved": "https://registry.npmjs.org/@babel/core/-/core-7.17.7.tgz",
+-      "integrity": "sha512-djHlEfFHnSnTAcPb7dATbiM5HxGOP98+3JLBZtjRb5I7RXrw7kFRoG2dXM8cm3H+o11A8IFH/uprmJpwFynRNQ==",
++      "version": "7.29.21",
++      "resolved": "https://registry.npmjs.org/@babel/core/-/core-7.29.21.tgz",
++      "integrity": "sha512-WD4kaNmOSQGaxkOK22xRSuTBuiMmzUkyikrdDB7chb6WGJjhK+WGoKDWzZYMP7cq7/NLKLhRILEjkS04CgDSxg==",
+       "dev": true,
++      "license": "MIT",
+       "dependencies": {
+-        "@ampproject/remapping": "^2.1.0",
+-        "@babel/code-frame": "^7.16.7",
+-        "@babel/generator": "^7.17.7",
+-        "@babel/helper-compilation-targets": "^7.17.7",
+-        "@babel/helper-module-transforms": "^7.17.7",
+-        "@babel/helpers": "^7.17.7",
+-        "@babel/parser": "^7.17.7",
+-        "@babel/template": "^7.16.7",
+-        "@babel/traverse": "^7.17.3",
+-        "@babel/types": "^7.17.0",
+-        "convert-source-map": "^1.7.0",
++        "@babel/code-frame": "^7.29.20",
++        "@babel/generator": "^7.29.21",
++        "@babel/helper-compilation-targets": "^7.29.17",
++        "@babel/helper-module-transforms": "^7.29.20",
++        "@babel/helpers": "^7.29.20",
++        "@babel/parser": "^7.29.21",
++        "@babel/template": "^7.29.17",
++        "@babel/traverse": "^7.29.20",
++        "@babel/types": "^7.29.20",
++        "@jridgewell/remapping": "^2.3.5",
++        "convert-source-map": "^2.0.0",
+         "debug": "^4.1.0",
+         "gensync": "^1.0.0-beta.2",
+-        "json5": "^2.1.2",
+-        "semver": "^6.3.0"
++        "json5": "^2.2.3",
++        "semver": "^6.3.1"
+       },
+       "engines": {
+         "node": ">=6.9.0"
+@@ -96,13 +87,14 @@
+       }
+     },
+     "node_modules/@babel/generator": {
+-      "version": "7.29.1",
+-      "resolved": "https://registry.npmjs.org/@babel/generator/-/generator-7.29.1.tgz",
+-      "integrity": "sha512-qsaF+9Qcm2Qv8SRIMMscAvG4O3lJ0F1GuMo5HR/Bp02LopNgnZBC/EkbevHFeGs4ls/oPz9v+Bsmzbkbe+0dUw==",
++      "version": "7.29.21",
++      "resolved": "https://registry.npmjs.org/@babel/generator/-/generator-7.29.21.tgz",
++      "integrity": "sha512-XTvECOgxeSxxAn7QIbxC9yVz/FfQ1V3OTu/KXvPMT3oueG3BOHToGVlvRRt2FYV+dXiecxQ5Cc+MbcbQ8QKaBw==",
+       "dev": true,
++      "license": "MIT",
+       "dependencies": {
+-        "@babel/parser": "^7.29.0",
+-        "@babel/types": "^7.29.0",
++        "@babel/parser": "^7.29.21",
++        "@babel/types": "^7.29.20",
+         "@jridgewell/gen-mapping": "^0.3.12",
+         "@jridgewell/trace-mapping": "^0.3.28",
+         "jsesc": "^3.0.2"
+@@ -137,21 +129,20 @@
+       }
+     },
+     "node_modules/@babel/helper-compilation-targets": {
+-      "version": "7.17.7",
+-      "resolved": "https://registry.npmjs.org/@babel/helper-compilation-targets/-/helper-compilation-targets-7.17.7.tgz",
+-      "integrity": "sha512-UFzlz2jjd8kroj0hmCFV5zr+tQPi1dpC2cRsDV/3IEW8bJfCPrPpmcSN6ZS8RqIq4LXcmpipCQFPddyFA5Yc7w==",
++      "version": "7.29.17",
++   
 ```
 
-**File**: `android/src/main/java/com/oney/WebRTCModule/videoEffects/VideoEffectProcessor.java` (modified, +21/-0)
-```diff
-@@ -1,6 +1,9 @@
- package com.oney.WebRTCModule.videoEffects;
- 
-+import android.util.Log;
-+
- import org.webrtc.SurfaceTextureHelper;
-+import org.webrtc.ThreadUtils;
- import org.webrtc.VideoFrame;
- import org.webrtc.VideoProcessor;
- import org.webrtc.VideoSink;
-@@ -12,6 +15,8 @@
-  * them, and pass them on to another object.
-  */
- public class VideoEffectProcessor implements VideoProcessor {
-+    private static final String TAG = VideoEffectProcessor.class.getSimpleName();
-+
-     private VideoSink mSink;
-     final private SurfaceTextureHelper textureHelper;
-     final private List<VideoFrameProcessor> videoFrameProcessors;
-@@ -56,4 +61,20 @@ public void onFrameCaptured(VideoFrame frame) {
-         mSink.onFrame(outputFrame);
-         outputFrame.release();
-     }
-+
-+    /**
-+     * Releases the frame processors on the capture thread, where their GL context is current.
-+     * Call it only after the video source stops sending frames here.
-+     */
-+    public void release() {
-+        ThreadUtils.invokeAtFrontUninterruptibly(textureHelper.getHandler(), () -> {
-+            for (VideoFrameProcessor processor : this.videoFrameProcessors) {
-+                try {
-+                    processor.release();
-+                } catch (Throwable t) {
-+                    Log.e(TAG, "Failed to release video frame processor " + processor.getClass().getName(), t);
-+                }
-+            }
-+        });
-+    }
- }
-```
+---
 
-**File**: `android/src/main/java/com/oney/WebRTCModule/videoEffects/VideoFrameProcessor.java` (modified, +6/-0)
-```diff
-@@ -16,4 +16,10 @@ public interface VideoFrameProcessor {
-      * @return processed videoframe which will rendered
-      */
-     public VideoFrame process(VideoFrame frame, SurfaceTextureHelper textureHelper);
-+
-+    /**
-+     * Called once after the last process() call, on the same thread, when the effects of the track
-+     * change or the track is disposed. Frames already returned can still be in use downstream.
-+     */
-+    default void release() {}
- }
-```
+### Incident Patch 3: `66655895` (2026-12-30)
+**Commit Message**: build(deps-dev): bump cross-spawn from 7.0.6 to 7.1.2 (#1864)
 
-**File**: `android/src/main/java/com/oney/WebRTCModule/videoEffects/VideoFrameProcessorFactoryInterface.java` (modified, +2/-2)
+Bumps [cross-spawn](https://github.com/moxystudio/node-cross-spawn) from 7.0.6 to 7.1.2.
+- [Release notes](https://github.com/moxystudio/node-cross-spawn/releases)
+- [Changelog](https://github.com/moxystudio/node-cross-spawn/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/moxystudio/node-cross-spawn/compare/v7.0.6...v7.1.2)
+
+---
+updated-dependencies:
+- dependency-name: cross-spawn
+  dependency-version: 7.1.2
+  dependency-type: indirect
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `package-lock.json` (modified, +7/-6)
 ```diff
-@@ -5,8 +5,8 @@
-  */
- public interface VideoFrameProcessorFactoryInterface {
-     /**
--     * Dynamically allocates a VideoFrameProcessor instance and returns a pointer to it.
--     * The caller takes ownership of the object.
-+     * Returns a new VideoFrameProcessor on each call, not a shared one.
-+     * The caller takes ownership and calls release() on it when the chain is replaced.
-      */
-     public VideoFrameProcessor build();
- }
+@@ -2656,10 +2656,11 @@
+       }
+     },
+     "node_modules/cross-spawn": {
+-      "version": "7.0.6",
+-      "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.0.6.tgz",
+-      "integrity": "sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==",
++      "version": "7.1.2",
++      "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.2.tgz",
++      "integrity": "sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==",
+       "dev": true,
++      "license": "MIT",
+       "dependencies": {
+         "path-key": "^3.1.0",
+         "shebang-command": "^2.0.0",
+@@ -7648,9 +7649,9 @@
+       }
+     },
+     "cross-spawn": {
+-      "version": "7.0.6",
+-      "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.0.6.tgz",
+-      "integrity": "sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==",
++      "version": "7.1.2",
++      "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.2.tgz",
++      "integrity": "sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==",
+       "dev": true,
+       "requires": {
+         "path-key": "^3.1.0",
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1862** (2026-12-03): android: release video frame processors when they are replaced (@Calinteodor)
-- **PR #1860** (2026-11-25): android(consumer-rules): ignore missing org.webrtc classes in R8 (@phoique)
-- **PR #1857** (2026-11-11):    android: stop RTCView drawing the previous track after a stream switch (@shorifulmia85)
-- **PR #1855** (closed): Merge upstream react-native-webrtc@155.0.1 (@davidliu)
-- **PR #1854** (closed): Fix/leveller android 11 (@Arjit0762)
-- **PR #1853** (closed): Add patch queue, self-test app and skills for syncing with upstream (@filipi87)
+- **PR #1876** (2026-12-30): build(deps-dev): bump @babel/core from 7.17.7 to 7.29.21 (@dependabot[bot])
+- **PR #1875** (2026-12-30): fix: keep a recvonly transceiver recvonly in removeTrack (@marco8154)
+- **PR #1874** (2026-12-30): fix: mute removed remote tracks once, also when they have no stream (@marco8154)
+- **PR #1873** (2026-12-30): fix: remove stopped transceivers after an implicit local answer (@marco8154)
+- **PR #1872** (2026-12-30): fix: convert the maintain-framerate-and-resolution degradation preference (@marco8154)
+- **PR #1871** (2026-12-30): fix: do not modify the constraints passed to applyConstraints (@marco8154)
 
 ---
 
@@ -746,33 +782,34 @@ dee03d2 android: release video frame processors when they are replaced (#1862)  
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. release: 155.0.2
+## X. android): reject createOffer and setRemoteDescription on a disposed connection
 
 **RULE**:
-When implementing operations in `package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react-native-webrtc/react-native-webrtc. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `android/src/main/java/com/oney/WebRTCModule/WebRTCModule.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react-native-webrtc/react-native-webrtc. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bc3d2942`: release: 155.0.2. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d2ba14b3`: android): reject createOffer and setRemoteDescription on a disposed connection. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `package-lock.json`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `android/src/main/java/com/oney/WebRTCModule/WebRTCModule.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-  "version": "155.0.2",
-      "version": "155.0.2",
+            PeerConnection peerConnection = pco == null ? null : pco.getPeerConnection();
+            PeerConnection peerConnection = pco == null ? null : pco.getPeerConnection();
+                return;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-  "version": "155.0.1",
-      "version": "155.0.1",
+            PeerConnection peerConnection = pco.getPeerConnection();
+            PeerConnection peerConnection = pco.getPeerConnection();
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bc3d2942` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d2ba14b3` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

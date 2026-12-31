@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T14:04:31.232Z",
-  "total_records": 5110,
+  "last_updated": "2026-12-31T14:18:08.419Z",
+  "total_records": 5111,
   "domains": {
     "A": {
       "total": 66,
@@ -2790,7 +2790,7 @@
       ]
     },
     "H": {
-      "total": 1411,
+      "total": 1412,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4202,7 +4202,8 @@
         "domain_intelligence-technical-construction-intelligence-hf-meituan-longcat-longcat-2-5-learnings-cor",
         "domain_intelligence-technical-construction-intelligence-laion-clap-htsat-fused-core-invariants",
         "DOM-H-AA712CAA",
-        "domain_intelligence-technical-construction-intelligence-hf-laion-clap-htsat-fused-learnings-core-inv"
+        "domain_intelligence-technical-construction-intelligence-hf-laion-clap-htsat-fused-learnings-core-inv",
+        "DOM-H-39B8E695"
       ]
     },
     "I": {
@@ -14519,8 +14520,8 @@
       "title": "Technical Construction Intelligence: u-root/u-root Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-u-root-u-root-technical-construction-intelligence-u-root-u-root-core-invariants.md",
       "repository": "u-root/u-root",
-      "content_hash": "468b107b8752a74048cc22ee20fe84c24cdf1cf3d572ad28432512df42ea632a",
-      "created_at": "2026-12-29T13:17:55.020Z"
+      "content_hash": "2b8c925b5741dd5f78d15d07d7f08d69d1f50d957a3e9ea2912c7e7e5bf501c1",
+      "created_at": "2026-12-31T14:17:20.910Z"
     },
     "domain_intelligence-technical-construction-intelligence-openreplay-openreplay-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-openreplay-openreplay-core-invariants",
@@ -14546,8 +14547,8 @@
       "title": "Technical Construction Intelligence: u-root-u-root-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-u-root-u-root-learnings-technical-construction-intelligence-u-root-u-root-learni.md",
       "repository": "u-root-u-root-learnings",
-      "content_hash": "20de769a3fce8dbd3fa5be080e5f4097af836285f36cac96fb73c200b41cfb22",
-      "created_at": "2026-12-29T13:18:15.630Z"
+      "content_hash": "33eaef5265354a5ab9f4cfcfac435337dda2a0059816aaf9f45875273125faeb",
+      "created_at": "2026-12-31T14:17:31.499Z"
     },
     "DOM-D-AB4CCCBB": {
       "record_id": "DOM-D-AB4CCCBB",
@@ -18015,8 +18016,8 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-V3.2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v3-2-research-knowledge-intelligence-deepseek-ai-deepsee.md",
       "repository": "deepseek-ai/DeepSeek-V3.2",
-      "content_hash": "cc0a2e15d2311f56cb79399938b38b09336fdaacd8c952cc452238aadfaef5a1",
-      "created_at": "2026-12-23T07:11:04.690Z"
+      "content_hash": "98e088f5b4f166a822f8ff557379b9d9247a5bccf52e6352a8e1da42d33108b7",
+      "created_at": "2026-12-31T14:17:17.389Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openai-community-gpt2-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-openai-community-gpt2-core-invariants",
@@ -18084,8 +18085,8 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-v3.2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v3-2-learnings-research-knowledge-intelligence-hf-deepse.md",
       "repository": "hf-deepseek-ai-deepseek-v3.2-learnings",
-      "content_hash": "bdbc76555b08b7539b37afe8e06e4571758178a24d817c839a026c873f2b1eec",
-      "created_at": "2026-12-23T07:11:18.927Z"
+      "content_hash": "5448db46d95bb01040d2a2a1bbe95d1db9492aa54762027c2262faca2018f217",
+      "created_at": "2026-12-31T14:17:32.765Z"
     },
     "DOM-D-E4E3EE21": {
       "record_id": "DOM-D-E4E3EE21",
@@ -19542,8 +19543,8 @@
       "title": "Technical Construction Intelligence: react-native-webrtc/react-native-webrtc Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-native-webrtc-react-native-webrtc-technical-construction-intelligence-reac.md",
       "repository": "react-native-webrtc/react-native-webrtc",
-      "content_hash": "6822325749d09763f08fd845877231164a0b736e9040a54f247feee2b9ff68c5",
-      "created_at": "2026-12-04T06:57:25.195Z"
+      "content_hash": "7ec7e6e2a06ad4ac505f2f5f373bb6f4bf96cb5009c6dc03ae4e0a94f8d6bb95",
+      "created_at": "2026-12-31T14:17:26.190Z"
     },
     "domain_intelligence-quality-verification-intelligence-astral-sh-ruff-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-astral-sh-ruff-learnings-core-invariants",
@@ -19653,8 +19654,8 @@
       "title": "Technical Construction Intelligence: react-native-webrtc-react-native-webrtc-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-native-webrtc-react-native-webrtc-learnings-technical-construction-intelli.md",
       "repository": "react-native-webrtc-react-native-webrtc-learnings",
-      "content_hash": "277ebef292747f591a7d3e9567ea894b3103dbb8a132b630d10fa2ee9d0f3bbb",
-      "created_at": "2026-12-04T06:58:11.014Z"
+      "content_hash": "7647da03f9492c7f078ad90935098954648afb70a0f420cc2352c46748c56eeb",
+      "created_at": "2026-12-31T14:18:08.419Z"
     },
     "domain_intelligence-technical-construction-intelligence-tokio-rs-tokio-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tokio-rs-tokio-core-invariants",
@@ -93382,6 +93383,48 @@
       "repository": "hf-laion-clap-htsat-fused-learnings",
       "content_hash": "df20fcb9764b851f2677c8aab46b792210f81f562401207fbea5c15d5cc46af1",
       "created_at": "2026-12-31T13:49:22.978Z"
+    },
+    "DOM-H-39B8E695": {
+      "record_id": "DOM-H-39B8E695",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        }
+      ],
+      "title": "android): reject createOffer and setRemoteDescription on a disposed connection",
+      "content": "When implementing operations in `android/src/main/java/com/oney/WebRTCModule/WebRTCModule.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react-native-webrtc/react-native-webrtc. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "3c7fa9db3a780b7be4102e0c7ae9f7abb458b350008324127404bf29b84949b0",
+      "summary": "Prevents defects observed in production commit `d2ba14b3`: android): reject createOffer and setRemoteDescription on a disposed connection. U -> When implementing operations in `android/src/main/java/com/oney/WebRTCModule/WebRTCModule.java`, engineers MUST enforce rigorous boundary va",
+      "provenance": {
+        "source_uri": "project://react-native-webrtc-react-native-webrtc/react-native-webrtc-react-native-webrtc-learnings.md",
+        "source_version": "619fe758",
+        "observed_at": "2026-12-31T14:17:23.469Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (react-native-webrtc-react-native-webrtc)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of react-native-webrtc-react-native-webrtc"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-31T14:18:02.755Z"
     }
   }
 }
