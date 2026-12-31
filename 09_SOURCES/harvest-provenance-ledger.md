@@ -23022,3 +23022,6 @@ Every entry in this ledger must capture:
 | `learn-github-nasiko-labs-nasiko` | `https://github.com/Nasiko-Labs/nasiko` | `c5bea53e` | Multi-dimensional audit evidence | 2026-12-31T01:39:03.737Z |
 | `learn-github-runanywhereai-runanywhere-sdks` | `https://github.com/RunanywhereAI/runanywhere-sdks` | `24152334` | Multi-dimensional audit evidence | 2026-12-31T01:39:09.396Z |
 | `learn-huggingface-nvidia-deepseek-v4-1-flash-1017-nvfp4` | `https://huggingface.co/nvidia/DeepSeek-V4.1-Flash-1017-NVFP4` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-31T01:53:11.570Z |
+| `learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf` | `https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-12-31T02:13:43.987Z |
+| `learn-github-i18next-react-i18next` | `https://github.com/i18next/react-i18next` | `b089e854` | Multi-dimensional audit evidence | 2026-12-31T02:13:52.065Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `3e2acb75` | Multi-dimensional audit evidence | 2026-12-31T02:14:02.898Z |

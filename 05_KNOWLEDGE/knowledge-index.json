@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-31T01:53:28.660Z",
+  "last_updated": "2026-12-31T02:14:16.574Z",
   "total_verified_learnings": 9454,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43131,
+  "total_items": 43136,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -229791,8 +229791,8 @@
       "slug": "i18next-react-i18next",
       "platform": "github",
       "source_url": "https://github.com/i18next/react-i18next",
-      "source_version": "d03d5c1b",
-      "content_hash": "2e5a2af9cfbde3de52f0b6dd8abe06a9e9ecf9129e493c2ad0f96a899e64fd2b",
+      "source_version": "b089e854",
+      "content_hash": "0ecd04267ed7d187b16f61ba557507c590bcb43a5e123f858cbbdfe2fc4aadef",
       "dossier_path": "07_PROJECT_LEARNING/i18next-react-i18next-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/i18next-react-i18next-learnings.md",
       "promoted_rules": [
@@ -229830,6 +229830,11 @@
           "number": 16089,
           "title": "match the whole name when looking for a self-closing tag",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16716,
+          "title": "let parent={null} override defaultTransParent again",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -229837,7 +229842,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-26T22:51:17.843Z",
+      "verified_at": "2026-12-31T02:13:51.388Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -229879,10 +229884,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-i18next-react-i18next-technical-construction-intelligence-i18next-react-i18next-.md",
       "title": "Technical Construction Intelligence: i18next/react-i18next Core Invariants",
       "repository": "i18next/react-i18next",
-      "source_version": "d03d5c1b",
-      "content_hash": "b9c381b190160c6215de6bc3f78e6c4bf2557adf9b6cf38b049bcfedda190620",
+      "source_version": "b089e854",
+      "content_hash": "775e4e9a2c4818d719389c531ec6afe1f2d151aff3585b5f6cab19d213fcbafa",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T22:51:19.489Z"
+      "persisted_at": "2026-12-31T02:13:53.218Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-i18next-react-i18next": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-i18next-react-i18next",
@@ -229891,10 +229896,10 @@
       "relative_path": "08_VERIFICATION/i18next-react-i18next-verification-protocol-empirical-defect-shield-for-i18next-.md",
       "title": "Verification Protocol: Empirical Defect Shield for i18next/react-i18next",
       "repository": "i18next/react-i18next",
-      "source_version": "d03d5c1b",
-      "content_hash": "86486c016220f03cda99ab2423bc14046f4cd45c674d40609b80d556539223df",
+      "source_version": "b089e854",
+      "content_hash": "851feb506b136c8078cfd5c3011b60806171bd059da3233694c7318c6dce16d7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T22:51:19.914Z"
+      "persisted_at": "2026-12-31T02:13:53.707Z"
     },
     "learn-github-siderolabs-talos": {
       "learning_id": "learn-github-siderolabs-talos",
@@ -230891,9 +230896,9 @@
       "title": "Technical Construction Intelligence: i18next-react-i18next-learnings Core Invariants",
       "repository": "i18next-react-i18next-learnings",
       "source_version": "HEAD",
-      "content_hash": "4c26421a5f6a07d0879a8f669553a75284efdb5aedf5a37ee90fb9489270be3e",
+      "content_hash": "67fb4d7708e6877d5792e7ac353412d0a74e4a097de562c33be3e4658e78005d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T22:51:32.920Z"
+      "persisted_at": "2026-12-31T02:14:11.644Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-i18next-react-i18next-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-i18next-react-i18next-learning",
@@ -230903,9 +230908,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for i18next-react-i18next-learnings",
       "repository": "i18next-react-i18next-learnings",
       "source_version": "HEAD",
-      "content_hash": "12604abdca2564aabc130a80c1048fca0c65861cfc7a84d5cafbec21a2a29cb0",
+      "content_hash": "a71e1607e9a443aa9345b00b786eb0ba1ef4cd06beba87dcc18412b0bfc4e239",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T22:51:33.339Z"
+      "persisted_at": "2026-12-31T02:14:12.117Z"
     },
     "domain_intelligence-technical-construction-intelligence-siderolabs-talos-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-siderolabs-talos-learnings-core-invariants",
@@ -240338,8 +240343,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "1b431490",
-      "content_hash": "20e5d2862862afe15ec56d1e1c8b1fcea7899196f1c1b8b6f2daf65bee8072c8",
+      "source_version": "3e2acb75",
+      "content_hash": "7f00ab1dca7ad2e849947028a0bb078bc51955dd39f940880deb8d64e13de470",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -241602,6 +241607,11 @@
           "number": 16712,
           "title": "Add ARC dataset for puzzle 77fdfe62",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16717,
+          "title": "Add ARC dataset for puzzle a5f85a15",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241609,7 +241619,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-31T01:02:41.429Z",
+      "verified_at": "2026-12-31T02:14:02.339Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241663,10 +241673,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "1b431490",
-      "content_hash": "e72053b8c136d833e246f534c5e7db8d99c49132da71694c6365b84afd30c766",
+      "source_version": "3e2acb75",
+      "content_hash": "774e6531cca23b76f61c7745f247100f7cb7afa4018f47a64b0be21f64ac7eda",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T01:02:43.412Z"
+      "persisted_at": "2026-12-31T02:14:04.996Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -243407,9 +243417,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "22e5ad19116e58883587c229d103f283c1668d3c7b655631a2cd0d2ab2f4d6bf",
+      "content_hash": "da47079b121f11c0b44c6055e68874c3d5e3085e525d6241deefa8ed40e3cf33",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T01:02:49.984Z"
+      "persisted_at": "2026-12-31T02:14:16.574Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -243999,10 +244009,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "6c5488a5",
-      "content_hash": "c1aa38345a91f81b2a8ed6291e605f2e7b5decc3feee6b99419415d5691af849",
+      "source_version": "3e2acb75",
+      "content_hash": "11f2d79c42079c16d32a42486d84ae587988023f9092a3fcb072b839b3ba92af",
       "domain_letter": "H",
-      "persisted_at": "2026-12-30T23:04:17.844Z"
+      "persisted_at": "2026-12-31T02:14:04.025Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -244024,9 +244034,9 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "4b8750749031c6af0bcc07d252059b523f969a7e042fb80e16e20dd569b97a45",
+      "content_hash": "9d6a8867d65b96216d561400e4068639899f5f5fe0ef3ab780d1c937fabe6452",
       "domain_letter": "H",
-      "persisted_at": "2026-12-30T22:00:24.562Z"
+      "persisted_at": "2026-12-31T02:14:15.675Z"
     },
     "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
@@ -305588,13 +305598,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf-learnings-research-knowledg.md",
-      "title": "Research & Knowledge Intelligence: hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings Core Invariants",
-      "repository": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf-learnings-research-kn.md",
+      "title": "Research & Knowledge Intelligence: hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf-learnings Core Invariants",
+      "repository": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "dc46b590899492e129a4d9a876ffbb6c2b31ff9f159539d30e4f857ee6f1de2c",
+      "content_hash": "3101b568b6b706dc8bb61a30c4a492ccd1f5afefdb06e559ffbf550d3c1bcdce",
       "domain_letter": "D",
-      "persisted_at": "2026-12-30T10:05:29.631Z"
+      "persisted_at": "2026-12-31T02:14:09.121Z"
     },
     "domain_intelligence-architecture-intelligence-weaviate-weaviate-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-weaviate-weaviate-learnings-core-invariants",
@@ -305783,7 +305793,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF",
       "source_version": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf",
-      "content_hash": "121f809215bf16647aeed2614655c5dde6cc7aac201092744d0b044747ece3f0",
+      "content_hash": "d15e569f6bf08431eeabf7ff5d0e2df48991805462fd3160529df477c49d99e1",
       "dossier_path": "07_PROJECT_LEARNING/hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf-learnings.md",
       "promoted_rules": [],
@@ -305792,7 +305802,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T21:55:22.756Z",
+      "verified_at": "2026-12-31T02:13:43.400Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -305809,9 +305819,9 @@
       "title": "Research & Knowledge Intelligence: ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF Core Invariants",
       "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF",
       "source_version": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf",
-      "content_hash": "59c9306ba465411873b0ccd8cce0f522f356c09594d4f1a9c1aeb36526bf7271",
+      "content_hash": "70dc48cb5a10f0a0ba9708d5045d13c3310852f925f657e8984ab81af8801bae",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T21:55:23.853Z"
+      "persisted_at": "2026-12-31T02:13:44.664Z"
     },
     "rule-9024": {
       "learning_id": "rule-9024",
@@ -378641,10 +378651,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "1b431490",
-      "content_hash": "570e9fdde17e8c712cece30163175daa70d43c17fb0b5fb2668ec0e61e92e26a",
-      "domain_letter": "F",
-      "persisted_at": "2026-12-31T01:02:43.062Z"
+      "source_version": "3e2acb75",
+      "content_hash": "b8580036adba5e91a521a4e85950eaf775d54bf39a6473dcf361f48444cec933",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T02:14:04.589Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -549345,9 +549355,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "81cb67808adad80fa8f05baf7749134a6f4f4636a3092778837325a2d5de7309",
-      "domain_letter": "F",
-      "persisted_at": "2026-12-31T01:02:49.651Z"
+      "content_hash": "7256c34e908ac260bc5c351303b8eaf30348661dfdd546d3e162fd2ad7dd09a9",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T02:14:16.145Z"
     },
     "learn-github-zseven-w-op-studio": {
       "learning_id": "learn-github-zseven-w-op-studio",
@@ -608772,6 +608782,70 @@
       "content_hash": "089e00c79f5b9a714a85a6dff095412ff1f7099fd35d1717e05018f38559c9c5",
       "domain_letter": "H",
       "persisted_at": "2026-12-31T01:39:18.002Z"
+    },
+    "rule-16716": {
+      "learning_id": "rule-16716",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16716,
+      "title": "let parent={null} override defaultTransParent again",
+      "source_url": "https://github.com/i18next/react-i18next",
+      "source_version": "b089e854",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T02:13:51.388Z"
+    },
+    "candidate_directive-let-parent-null-override-defaulttransparent-again": {
+      "item_id": "candidate_directive-let-parent-null-override-defaulttransparent-again",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-K0Q3-let-parent-null-override-defaulttransparent-again.md",
+      "title": "let parent={null} override defaultTransParent again",
+      "repository": "i18next/react-i18next",
+      "source_version": "b089e854",
+      "content_hash": "e1a3e0f974ad7a8d189edafbf746f9d6ba56fd4cbb591adf40bacd72d03639f0",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T02:13:52.685Z"
+    },
+    "rule-16717": {
+      "learning_id": "rule-16717",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16717,
+      "title": "Add ARC dataset for puzzle a5f85a15",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "3e2acb75",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T02:14:02.339Z"
+    },
+    "candidate_directive-add-arc-dataset-for-puzzle-a5f85a15": {
+      "item_id": "candidate_directive-add-arc-dataset-for-puzzle-a5f85a15",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KI1R-add-arc-dataset-for-puzzle-a5f85a15.md",
+      "title": "Add ARC dataset for puzzle a5f85a15",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4d0ac6a1bc5d8f97a29f76a28b6b0fa887a6075447a8ee08f35a845f808ee18d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T02:14:15.136Z"
+    },
+    "candidate_directive-trans-let-parent-null-override-defaulttransparent-again": {
+      "item_id": "candidate_directive-trans-let-parent-null-override-defaulttransparent-again",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KEXS-trans-let-parent-null-override-defaulttransparent-again.md",
+      "title": "Trans): let parent={null} override defaultTransParent again",
+      "repository": "i18next-react-i18next-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8dbd43aa2e757249f8a438c1033cd379b36fee8c33898700f6d9320c97d37ef4",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T02:14:11.104Z"
     }
   },
   "ai-builder-brain": {

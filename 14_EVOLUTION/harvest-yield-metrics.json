@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T01:53:11.577Z",
-  "total_cycles_completed": 21554,
-  "total_learnings_persisted": 21554,
-  "total_rules_promoted": 18075,
+  "last_updated": "2026-12-31T02:14:02.908Z",
+  "total_cycles_completed": 21557,
+  "total_learnings_persisted": 21557,
+  "total_rules_promoted": 18077,
   "history": [
-    {
-      "timestamp": "2026-12-30T06:55:14.888Z",
-      "repository": "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",
-      "learningId": "learn-huggingface-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T06:55:21.611Z",
-      "repository": "apache/maka",
-      "learningId": "learn-github-apache-maka",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T06:55:23.520Z",
-      "repository": "oshai/kotlin-logging",
-      "learningId": "learn-github-oshai-kotlin-logging",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-30T07:10:11.993Z",
       "repository": "orcarouter/OrcaCyber-Nano-1.0",
@@ -1403,6 +1382,27 @@
       "repository": "nvidia/DeepSeek-V4.1-Flash-1017-NVFP4",
       "learningId": "learn-huggingface-nvidia-deepseek-v4-1-flash-1017-nvfp4",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T02:13:43.998Z",
+      "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF",
+      "learningId": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T02:13:52.074Z",
+      "repository": "i18next/react-i18next",
+      "learningId": "learn-github-i18next-react-i18next",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T02:14:02.908Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

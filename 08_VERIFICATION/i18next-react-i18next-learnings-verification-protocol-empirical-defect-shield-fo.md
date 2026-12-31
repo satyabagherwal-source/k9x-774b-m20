@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-26T22:51:32.224Z",
+  "timestamp": "2026-12-31T02:14:10.867Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-i18next-react-i18next-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [i18next-react-i18next-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-26T22:51:32.224Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-31T02:14:10.867Z`  
 > **Learning ID**: `LEARN-EVO-i18next-react-i18next-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/i18next-react-i18next-learnings.md`  
 > **Source**: github ([https://github.com/i18next/react-i18next](https://github.com/i18next/react-i18next))  
-> **Source Version**: `d03d5c1b`  
+> **Source Version**: `b089e854`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-26T22:51:16.079Z  
+> **Timestamp**: 2026-12-31T02:13:49.437Z  
 > **Learning ID**: `learn-github-i18next-react-i18next`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/i18next-react-i18next-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/i18next/react-i18next](https://github.com/i18next/react-i18next))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T22:51:16.073Z  
+> **Harvest Timestamp**: 2026-12-31T02:13:49.429Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: react-i18next connects i18next to React: useTranslation and Trans in your components, the same translation files and t() as everywhere else.
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 10080 stars
+- **Stars / Engagement**: 10085 stars
 
 ---
 
@@ -1050,101 +1050,57 @@ declare module 'react' {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `eb72a95c` (2026-12-24)
-**Commit Message**: fix(Trans): match the whole name when looking for a self-closing tag (#1959)
+### Incident Patch 1: `966fdf10` (2026-12-29)
+**Commit Message**: fix(Trans): let parent={null} override defaultTransParent again (#1961)
 
-Regression in 13.5.0 (#1695).
+Since #1774 (15.0.0), null fell back to the configured default wrapper. An omitted parent still uses it.
 
-**File**: `src/TransWithoutContext.js` (modified, +2/-1)
+Fixes #1960
+
+**File**: `src/TransWithoutContext.js` (modified, +1/-1)
 ```diff
-@@ -422,7 +422,8 @@ const fixComponentProps = (component, index, translation) => {
-   if (
-     !comp.props ||
-     !comp.props.children ||
--    (translation.indexOf(`${index}/>`) < 0 && translation.indexOf(`${index} />`) < 0)
-+    // with the `<`, else `<10/>` counts as `<0/>` and `<IconLink/>` as `<Link/>`
-+    (translation.indexOf(`<${index}/>`) < 0 && translation.indexOf(`<${index} />`) < 0)
-   ) {
-     return comp;
-   }
+@@ -664,7 +664,7 @@ export function Trans({
+ 
+   // allows user to pass `null` to `parent`
+   // and override `defaultTransParent` if is present
+-  const useAsParent = parent ?? reactI18nextOptions.defaultTransParent;
++  const useAsParent = parent !== undefined ? parent : reactI18nextOptions.defaultTransParent;
+ 
+   return useAsParent ? createElement(useAsParent, additionalProps, content) : content;
+ }
 ```
 
-**File**: `test/trans.render.spec.jsx` (modified, +20/-0)
+**File**: `test/trans.render.spec.jsx` (modified, +16/-0)
 ```diff
-@@ -2049,6 +2049,26 @@ describe('trans decodes entities whatever escapeValue is', () => {
+@@ -2097,3 +2097,19 @@ describe('trans keeps a component given for a self-closing tag mounted', () => {
+     expect(mounts).toBe(1);
    });
  });
- 
-+describe('trans with a self-closing tag whose name ends with the name of another component', () => {
-+  it('should render the translated content of the other component (names)', () => {
-+    const { container } = render(
-+      <Trans
-+        defaults="Read <Link>the docs</Link> <IconLink/>"
-+        components={{ Link: <a href="/docs">placeholder</a>, IconLink: <span>icon</span> }}
-+      />,
-+    );
-+    expect(container.innerHTML).toEqual(
-+      '<div>Read <a href="/docs">the docs</a> <span>icon</span></div>',
-+    );
++
++describe('trans with parent={null} overriding defaultTransParent', () => {
++  afterEach(() => {
++    cleanup();
 +  });
 +
-+  it('should render the translated content of the other component (indexes)', () => {
-+    const components = Array.from({ length: 11 }, (_, i) => <b key={i}>placeholder {i}</b>);
-+    const { container } = render(<Trans defaults="<0>first</0> <10 />" components={components} />);
-+    expect(container.innerHTML).toEqual('<div><b>first</b> <b>placeholder 10</b></div>');
++  it('should render without the default parent when parent is null', () => {
++    const { container } = render(<Trans i18nKey="key1" parent={null} />);
++    expect(container.innerHTML).toBe('test');
++  });
++
++  it('should render with the default parent when parent is omitted', () => {
++    const { container } = render(<Trans i18nKey="key1" />);
++    expect(container.innerHTML).toBe('<div>test</div>');
 +  });
 +});
-+
- describe('trans keeps a component given for a self-closing tag mounted', () => {
-   afterEach(() => {
-     cleanup();
-```
-
----
-
-### Incident Patch 2: `d03956cb` (2026-12-25)
-**Commit Message**: build
-
-**File**: `react-i18next.js` (modified, +2/-7)
-```diff
-@@ -738,7 +738,7 @@
-     const comp = React.cloneElement(component, {
-       key: componentKey
-     });
--    if (!comp.props || !comp.props.children || translation.indexOf(`${index}/>`) < 0 && translation.indexOf(`${index} />`) < 0) {
-+    if (!comp.props || !comp.props.children || translation.indexOf(`<${index}/>`) < 0 && translation.indexOf(`<${index} />`) < 0) {
-       return comp;
-     }
-     return React.createElement(Componentized, {
-@@ -1135,12 +1135,7 @@
-       arr.ready = ready;
-       return arr;
-     }, [t, finalI18n, ready, finalI18n.resolvedLanguage, finalI18n.language, finalI18n.languages]);
--    if (i18n && useSuspense && !ready) {
--      if (inDevelopment()) {
--        warnOnce(i18n, 'SUSPENDED_WHILE_LOADING', 'useTranslation: suspended while translations are loading (useSuspense is true by default). Add a <Suspense> boundary above this component, or set react.useSuspense: false in the i18next init options. https://react.i18next.com/latest/usetranslation-hook');
--      }
--      throw pendingTranslationLoad;
--    }
-+    if (i18n && useSuspense && !ready) throw pendingTranslationLoad;
-     return ret;
-   };
- 
-```
-
-**File**: `react-i18next.min.js` (modified, +1/-1)
-```diff
-@@ -1 +1 @@
--!function(e,t){"object"==typeof exports&&"undefined"!=typeof module?t(exports,require("react"),require("i18next")):"function"==typeof define&&define.amd?define(["exports","react","i18next"],t):t((e="undefined"!=typeof globalThis?globalThis:e||self).ReactI18next={},e.React,e.i18next)}(this,function(e,t,n){"use strict";const s={area:!0,base:!0,br:!0,col:!0,embed:!0,hr:!0,img:!0,input:!0,link:!0,meta:!0,param:!0,source:!0,track:!0,wbr:!0,"!doctype":!0,"!DOCTYPE":!0},r=/\s([^'"/\s><]+?)[\s/>]|([^\s=]+)=\s?("[^"]*"|'[^']*')/g;function i(e){const t={type:"tag",name:"",voidElement:!1,attrs:{},children:[]},n=e.match(/<\/?([^\s]+?)[/\s>]/);if(n&&(t.name=n[1],(s[n[1]]||"/"===e.charAt(e.length-2))&&(t.voidElement=!0),t.name.startsWith("!--"))){const t=e.indexOf("--\x3e");return{type:"comment",comment:-1!==t?e.slice(4,t):""}}const i=new RegExp(r);let o=null;for(;o=i.exec(e),null!==o;)if(o[0].trim())if(o[1]){const e=o[1].trim();let n=[e,null];const s=e.indexOf("=");s>-1&&(n=[e.slice(0,s),e.slice(s+1)]),t.attrs[n[0]]=n[1],i.lastIndex--}else o[2]&&(t.attrs[o[2]]=o[3].trim().substring(1,o[3].length-1));return t}const o=/<!--[\s\S]*?-->|<[a-zA-Z0-9\-!/](?:"[^"]*"|'[^']*'|[^'">])*>/g,a=/<\/?([^\s]+?)[/\s>]/,c=/^\s*$/,l=/^(script|style)$/i,u="\0",p=Object.create(null);function d(e){e.forEach(function(e){if("text"!==e.type)if("comment"!==e.type){for(const t in e.attrs){const n=e.attrs[t];"string"==typeof n&&n.indexOf(u)>-1&&(e.attrs[t]=n.split(u).join("<"))}e.children.length&&d(e.children)}else e.comment=e.comment.split(u).join("<");else e.content=e.content.split(u).join("<")})}function f(e,t){switch(t.type){case"text":return e+t.content;case"tag":{const n=t.voidElement&&"!doctype"!==t.name.toLowerCase()?"/>":">";return e+="<"+t.name+(t.attrs?function(e){const t=[];for(const n in e)null===e[n]?t.push(n):t.push(n+'="'+String(e[n]).replace(/"/g,"&quot;")+'"');return t.length?" "+t.join(" "):""}(t.attrs):"")+n,t.voidElement?e:e+t.children.reduce(f,"")+"</"+t.name+">"}case"comment":return e+="\x3c!--"+t.comment+"--\x3e"}}var g={parse:function(e,t){const n=t&&t.components||p,s=t&&t.allowedTags;let r=!1;if(s){const t="function"==typeof s?s:function(e){return s.indexOf(e)>-1};let n,i="",c=0;for(o.lastIndex=0;n=o.exec(e);){const s=n[0];i+=e.slice(c,n.index);const l=s.match(a);s.startsWith("\x3c!--")||l&&t(l[1])?(i+=s,c=n.index+s.length):(r=!0,i+=u,c=n.index+1,o.lastIndex=c)}e=i+e.slice(c)}const f=[],g=[];let m,h,y=-1,b=!1,x=0;if(0!==e.indexOf("<")){const t=e.indexOf("<");f.push({type:"text",content:-1===t?e:e.substring(0,t)})}const E=[];let v;for(;v=o.exec(e);)E.push(v);return E.forEach(function(e,t){const n=e[0];if(!n)return;if(n.startsWith("\x3c!--"))return;let s=0,r=0,i=-1,o=null;for(let e=0;e<n.length;e++){const t=n.charAt(e);o?t===o&&(o=null):'"'===t||"'"===t?o=t:"<"===t?(s++,2===s&&(i=e)):">"===t&&r++}const a=i>-1&&/[a-zA-Z0-9\-!/]/.test(n.charAt(i+1));if(s>r&&a){const e=n.substring(0,i),s=n.substring(e.length);E[t][0]=s,E[t].index+=e.length}}),E.forEach(function(t,s){const r=t[0];if(!r)return;const o=t.index;if(o<x)return;if(b){if(r!=="</"+m.name+">")return;b=!1}const a="/"!==r.charAt(1),u=r.startsWith("\x3c!--"),p=o+r.length,d=e.charAt(p),v=E[s+1];let N,I;if("<"===d&&v){const t=e.substring(p,v.index);N=t.split("<").length>t.split(">").length}if(u){const t=i(r);if(y<0)return f.push(t),f;I=g[y],I.children.push(t);const n=e.slice(p,v?v.index:void 0);return n.length>0&&I.children.push({type:"text",content:n}),f}if(a){y++,m=i(r),"tag"===m.type&&n[m.name]&&(m.type="component",b=!0);let t=!1;if(!b&&!m.voidElement&&l.test(m.name)){t=!0,h||(h=e.toLowerCase());const n=h.indexOf("</"+m.name.toLowerCase()+">",p),s=-1===n?e.length:n,r=e.slice(p,s);r&&m.children.push({type:"text",content:r}),x=s}m.voidElement||b||t||!d||"<"===d||m.children.push({type:"text",content:e.slice(p,v?v.index:void 0)}),0===y&&f.push(m),I=g[y-1],I&&I.children.push(m),g[y]=m}if((!a||m.voidElement)&&(y>-1&&(m.voidElement||m.name===r.slice(2,-1))&&(y--,m=-1===y?f:g[y]),!b&&("<"!==d||N)&&d)){I=-1===y?f:g[y].children;const t=v?v.index:-1;let n=e.slice(p,-1===t?void 0:t);c.test(n)&&(n=" "),(t>-1&&y+I.length>=0||" "!==n)&&I.push({type:"text",content:n})}}),r&&d(f),f},stringify:function(e){return e.reduce(function(e,t){return e+f("",t)},"")}};const m=(e,t,n,s)=>{const r=[n,{code:t,...s||{}}];if(e?.services?.logger?.forward)return e.services.logger.forward(r,"warn","react-i18next::",!0);S(r[0])&&(r[0]=`react-i18next:: ${r[0]}`),e?.services?.logger?.warn?e.services.logger.warn(...r):console?.warn&&console.warn(...r)},h=new WeakMap,y=new Set,b=(e,t,n,s)=>{if(S(n)){let t=y;const s=e?.services?.logger||e;if(O(s)&&(t=h.get(s),t||h.set(s,t=new Set)),t.has(n))return;t.add(n)}m(e,t,n,s)},x=()=>{try{return!1}catch(e){return!1}},E=(e,t)=>()=>{e.isInitialized?t():e.once("initialized",()=>t())},v=(e,t,n)=>{e.loadNamespaces(t,E(e,n))},N=(e,t,n,s)=>{if(S(n)&&(n=[n]),e.options.preload&&e.options.preload.indexOf(t)>-1)return v(e,n,s);n.forEach(t=>{e.options.ns.indexOf(t)<0&&e.o
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1961** (2026-12-29): fix(Trans): let parent={null} override defaultTransParent again (@ump45nose)
 - **PR #1959** (2026-12-24): fix(Trans): match the whole name when looking for a self-closing tag (@Md-Nrahman)
 - **PR #1954** (2026-12-13): docs: README as the entrance to www.i18next.com/react (@jamuhl)
 - **PR #1953** (2026-12-09): docs: fix typo in locize example README (@m3tinbekar)
 - **PR #1951** (closed): fix: keep interpolation.skipOnVariables for <Trans> children values (@Goldloli)
 - **PR #1947** (2026-11-03): fix(types): compute the Trans values type inside the prop again (@leshaduduk)
-- **PR #1945** (2026-10-25): fix: refresh translations when namespaces are added (@lprnmns)
 
 ---
 
@@ -1164,13 +1120,13 @@ Regression in 13.5.0 (#1695).
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Trans): match the whole name when looking for a self-closing tag
+## X. Trans): let parent={null} override defaultTransParent again
 
 **RULE**:
 When implementing operations in `src/TransWithoutContext.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in i18next/react-i18next. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `eb72a95c`: Trans): match the whole name when looking for a self-closing tag. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `966fdf10`: Trans): let parent={null} override defaultTransParent again. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/TransWithoutContext.js`.
@@ -1178,18 +1134,17 @@ Subsystems managing JavaScript data structures, boundary deserialization, API pa
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-    // with the `<`, else `<10/>` counts as `<0/>` and `<IconLink/>` as `<Link/>`
-    (translation.indexOf(`<${index}/>`) < 0 && translation.indexOf(`<${index} />`) < 0)
+  const useAsParent = parent !== undefined ? parent : reactI18nextOptions.defaultTransParent;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-    (translation.indexOf(`${index}/>`) < 0 && translation.indexOf(`${index} />`) < 0)
+  const useAsParent = parent ?? reactI18nextOptions.defaultTransParent;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `eb72a95c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `966fdf10` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

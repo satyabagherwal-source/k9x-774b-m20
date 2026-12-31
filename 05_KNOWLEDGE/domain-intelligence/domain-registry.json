@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T01:53:28.024Z",
+  "last_updated": "2026-12-31T02:14:15.675Z",
   "total_records": 5068,
   "domains": {
     "A": {
@@ -15764,8 +15764,8 @@
       "title": "Technical Construction Intelligence: i18next/react-i18next Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-i18next-react-i18next-technical-construction-intelligence-i18next-react-i18next-.md",
       "repository": "i18next/react-i18next",
-      "content_hash": "b9c381b190160c6215de6bc3f78e6c4bf2557adf9b6cf38b049bcfedda190620",
-      "created_at": "2026-12-26T22:51:19.489Z"
+      "content_hash": "775e4e9a2c4818d719389c531ec6afe1f2d151aff3585b5f6cab19d213fcbafa",
+      "created_at": "2026-12-31T02:13:53.218Z"
     },
     "domain_intelligence-technical-construction-intelligence-siderolabs-talos-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-siderolabs-talos-core-invariants",
@@ -15886,8 +15886,8 @@
       "title": "Technical Construction Intelligence: i18next-react-i18next-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-i18next-react-i18next-learnings-technical-construction-intelligence-i18next-reac.md",
       "repository": "i18next-react-i18next-learnings",
-      "content_hash": "4c26421a5f6a07d0879a8f669553a75284efdb5aedf5a37ee90fb9489270be3e",
-      "created_at": "2026-12-26T22:51:32.920Z"
+      "content_hash": "67fb4d7708e6877d5792e7ac353412d0a74e4a097de562c33be3e4658e78005d",
+      "created_at": "2026-12-31T02:14:11.644Z"
     },
     "domain_intelligence-technical-construction-intelligence-siderolabs-talos-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-siderolabs-talos-learnings-core-invariants",
@@ -18831,8 +18831,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "c1aa38345a91f81b2a8ed6291e605f2e7b5decc3feee6b99419415d5691af849",
-      "created_at": "2026-12-30T23:04:17.844Z"
+      "content_hash": "11f2d79c42079c16d32a42486d84ae587988023f9092a3fcb072b839b3ba92af",
+      "created_at": "2026-12-31T02:14:04.025Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18891,8 +18891,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "4b8750749031c6af0bcc07d252059b523f969a7e042fb80e16e20dd569b97a45",
-      "created_at": "2026-12-30T22:00:24.562Z"
+      "content_hash": "9d6a8867d65b96216d561400e4068639899f5f5fe0ef3ab780d1c937fabe6452",
+      "created_at": "2026-12-31T02:14:15.675Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -31276,11 +31276,11 @@
     "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-",
       "domain_letter": "D",
-      "title": "Research & Knowledge Intelligence: hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf-learnings-research-knowledg.md",
-      "repository": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings",
-      "content_hash": "dc46b590899492e129a4d9a876ffbb6c2b31ff9f159539d30e4f857ee6f1de2c",
-      "created_at": "2026-12-30T10:05:29.631Z"
+      "title": "Research & Knowledge Intelligence: hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf-learnings-research-kn.md",
+      "repository": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf-learnings",
+      "content_hash": "3101b568b6b706dc8bb61a30c4a492ccd1f5afefdb06e559ffbf550d3c1bcdce",
+      "created_at": "2026-12-31T02:14:09.121Z"
     },
     "domain_intelligence-architecture-intelligence-weaviate-weaviate-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-weaviate-weaviate-learnings-core-invariants",
@@ -31333,8 +31333,8 @@
       "title": "Research & Knowledge Intelligence: ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf-research-knowledge-in.md",
       "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF",
-      "content_hash": "59c9306ba465411873b0ccd8cce0f522f356c09594d4f1a9c1aeb36526bf7271",
-      "created_at": "2026-12-22T21:55:23.853Z"
+      "content_hash": "70dc48cb5a10f0a0ba9708d5045d13c3310852f925f657e8984ab81af8801bae",
+      "created_at": "2026-12-31T02:13:44.664Z"
     },
     "domain_intelligence-technical-construction-intelligence-clockworklabs-spacetimedb-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-clockworklabs-spacetimedb-core-invariants",

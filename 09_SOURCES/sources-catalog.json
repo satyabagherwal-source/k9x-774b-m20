@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "1b431490",
+    "sourceVersion": "3e2acb75",
     "license": "Apache-2.0",
-    "contentHash": "20e5d2862862afe15ec56d1e1c8b1fcea7899196f1c1b8b6f2daf65bee8072c8",
-    "lastHarvestedAt": "2026-12-31T01:02:41.832Z",
+    "contentHash": "7f00ab1dca7ad2e849947028a0bb078bc51955dd39f940880deb8d64e13de470",
+    "lastHarvestedAt": "2026-12-31T02:14:02.898Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -4103,10 +4103,10 @@
     "repository": "i18next/react-i18next",
     "platform": "github",
     "sourceUrl": "https://github.com/i18next/react-i18next",
-    "sourceVersion": "d03d5c1b",
+    "sourceVersion": "b089e854",
     "license": "MIT",
-    "contentHash": "2e5a2af9cfbde3de52f0b6dd8abe06a9e9ecf9129e493c2ad0f96a899e64fd2b",
-    "lastHarvestedAt": "2026-12-26T22:51:18.448Z",
+    "contentHash": "0ecd04267ed7d187b16f61ba557507c590bcb43a5e123f858cbbdfe2fc4aadef",
+    "lastHarvestedAt": "2026-12-31T02:13:52.065Z",
     "learningId": "learn-github-i18next-react-i18next"
   },
   "clastix-kamaji": {
@@ -11905,8 +11905,8 @@
     "sourceUrl": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF",
     "sourceVersion": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf",
     "license": "Open-Source",
-    "contentHash": "121f809215bf16647aeed2614655c5dde6cc7aac201092744d0b044747ece3f0",
-    "lastHarvestedAt": "2026-12-22T21:55:23.261Z",
+    "contentHash": "d15e569f6bf08431eeabf7ff5d0e2df48991805462fd3160529df477c49d99e1",
+    "lastHarvestedAt": "2026-12-31T02:13:43.987Z",
     "learningId": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf"
   },
   "matthart1983-netwatch": {

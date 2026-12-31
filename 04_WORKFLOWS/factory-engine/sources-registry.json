@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-31T01:53:22.856Z",
-    "lastVerified": "2026-12-31T01:53:22.856Z",
+    "lastChecked": "2026-12-31T02:14:07.985Z",
+    "lastVerified": "2026-12-31T02:14:07.985Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -342,12 +342,12 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-31T01:02:40.215Z",
-    "lastVerified": "2026-12-31T01:02:40.215Z",
+    "lastChecked": "2026-12-31T02:14:00.410Z",
+    "lastVerified": "2026-12-31T02:14:00.410Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "20e5d2862862afe15ec56d1e1c8b1fcea7899196f1c1b8b6f2daf65bee8072c8",
+    "contentHash": "7f00ab1dca7ad2e849947028a0bb078bc51955dd39f940880deb8d64e13de470",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -588,9 +588,9 @@
   "qdrant-qdrant": {
     "name": "qdrant",
     "officialUrl": "https://github.com/qdrant/qdrant",
-    "lastChecked": "2026-12-29T14:37:47.281Z",
+    "lastChecked": "2026-12-31T02:13:52.792Z",
     "revisionIdentifier": "59dc45d1",
-    "lastVerified": "2026-12-29T14:37:47.281Z"
+    "lastVerified": "2026-12-31T02:13:52.792Z"
   },
   "iii-hq-iii": {
     "name": "iii-hq/iii",
@@ -1015,9 +1015,9 @@
   "mimblewimble-grin": {
     "name": "grin",
     "officialUrl": "https://github.com/mimblewimble/grin",
-    "lastChecked": "2026-12-30T18:12:26.495Z",
+    "lastChecked": "2026-12-31T02:13:49.715Z",
     "revisionIdentifier": "f3cb6f80",
-    "lastVerified": "2026-12-30T18:12:26.495Z"
+    "lastVerified": "2026-12-31T02:13:49.715Z"
   },
   "chroma-core-chroma": {
     "name": "chroma",
@@ -3201,14 +3201,14 @@
     "officialUrl": "https://github.com/i18next/react-i18next",
     "sourceType": "github",
     "technology": "JavaScript",
-    "lastChecked": "2026-12-26T22:51:16.073Z",
-    "lastVerified": "2026-12-26T22:51:16.073Z",
+    "lastChecked": "2026-12-31T02:13:49.429Z",
+    "lastVerified": "2026-12-31T02:13:49.429Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-i18next-react-i18next",
-    "contentHash": "2e5a2af9cfbde3de52f0b6dd8abe06a9e9ecf9129e493c2ad0f96a899e64fd2b",
+    "contentHash": "0ecd04267ed7d187b16f61ba557507c590bcb43a5e123f858cbbdfe2fc4aadef",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3216,9 +3216,9 @@
   "kumahq-kuma": {
     "name": "kuma",
     "officialUrl": "https://github.com/kumahq/kuma",
-    "lastChecked": "2026-12-29T18:09:09.278Z",
+    "lastChecked": "2026-12-31T02:13:47.552Z",
     "revisionIdentifier": "2af6f363",
-    "lastVerified": "2026-12-29T18:09:09.278Z"
+    "lastVerified": "2026-12-31T02:13:47.552Z"
   },
   "vasu-devs-justhireme": {
     "name": "vasu-devs/JustHireMe",
@@ -3710,12 +3710,12 @@
     "lastVerified": "2026-12-30T02:42:34.732Z"
   },
   "vi-websocat": {
-    "name": "vi/websocat",
+    "name": "websocat",
     "officialUrl": "https://github.com/vi/websocat",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-29T02:43:28.456Z",
-    "lastVerified": "2026-12-29T02:43:28.456Z",
+    "lastChecked": "2026-12-31T02:13:39.680Z",
+    "lastVerified": "2026-12-31T02:13:39.680Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-vi-websocat",
@@ -3724,7 +3724,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "1eadccc6"
   },
   "hf-qwen-qwen3-0.6b": {
     "name": "Qwen/Qwen3-0.6B",
@@ -13742,6 +13743,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-nvidia-deepseek-v4-1-flash-1017-nvfp4",
     "contentHash": "6a84acfe310c01a982ae1436392e7f4fe24ce4ac3a61bf0f25766a2669885a00",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf": {
+    "name": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF",
+    "officialUrl": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-31T02:13:42.509Z",
+    "lastVerified": "2026-12-31T02:13:42.509Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf",
+    "contentHash": "d15e569f6bf08431eeabf7ff5d0e2df48991805462fd3160529df477c49d99e1",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

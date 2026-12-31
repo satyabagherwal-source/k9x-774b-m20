@@ -22989,3 +22989,6 @@
 | `CYCLE-20261231-B8VN` | `2026-12-31T01:39:03.731Z` | `Nasiko-Labs/nasiko` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16714` | Yes (`e4c96ccf...`) |
 | `CYCLE-20261231-BD8U` | `2026-12-31T01:39:09.390Z` | `RunanywhereAI/runanywhere-sdks` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16715` | Yes (`29237a67...`) |
 | `CYCLE-20261231-TF2I` | `2026-12-31T01:53:11.562Z` | `nvidia/DeepSeek-V4.1-Flash-1017-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-deepseek-v4.1-flash-1017-nvfp4-learnings.md` | Yes (`6a84acfe...`) |
+| `CYCLE-20261231-JU0B` | `2026-12-31T02:13:43.979Z` | `ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf-learnings.md` | Yes (`d15e569f...`) |
+| `CYCLE-20261231-K08P` | `2026-12-31T02:13:52.057Z` | `i18next/react-i18next` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16716` | Yes (`0ecd0426...`) |
+| `CYCLE-20261231-K8LN` | `2026-12-31T02:14:02.891Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16717` | Yes (`7f00ab1d...`) |
