@@ -23112,3 +23112,6 @@ Every entry in this ledger must capture:
 | `learn-github-aquasecurity-trivy` | `https://github.com/aquasecurity/trivy` | `acbef9ad` | Multi-dimensional audit evidence | 2026-12-31T10:00:48.972Z |
 | `learn-dom-h-1a6cc6e9` | `project://hf-cactus-compute-mirage` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-cactus-compute-mirage-learnings.md` | 2026-12-31T10:01:29.627Z |
 | `learn-dom-d-66b871e3` | `project://aquasecurity-trivy` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md` | 2026-12-31T10:02:16.131Z |
+| `learn-github-ontos-ai-knowhere` | `https://github.com/Ontos-AI/knowhere` | `c808745d` | Multi-dimensional audit evidence | 2026-12-31T10:15:56.853Z |
+| `learn-github-pulumi-pulumi` | `https://github.com/pulumi/pulumi` | `3d18064e` | Multi-dimensional audit evidence | 2026-12-31T10:15:58.414Z |
+| `learn-huggingface-comfy-org-relayvsr` | `https://huggingface.co/Comfy-Org/RelayVSR` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-31T10:16:22.074Z |

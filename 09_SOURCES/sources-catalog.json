@@ -2293,10 +2293,10 @@
     "repository": "Ontos-AI/knowhere",
     "platform": "github",
     "sourceUrl": "https://github.com/Ontos-AI/knowhere",
-    "sourceVersion": "85078df7",
+    "sourceVersion": "c808745d",
     "license": "Apache-2.0",
-    "contentHash": "20c8984eca421cb9806e087d57c324ac38be9b6e430cfcd375d8a12e7f527efb",
-    "lastHarvestedAt": "2026-12-29T22:05:33.890Z",
+    "contentHash": "ad2200d481f16fdcd621202c1dc2954d5604355a1cd437f3b0ffd9d10c564c94",
+    "lastHarvestedAt": "2026-12-31T10:15:56.853Z",
     "learningId": "learn-github-ontos-ai-knowhere"
   },
   "bitterbot-ai-bitterbot-desktop": {
@@ -4713,10 +4713,10 @@
     "repository": "pulumi/pulumi",
     "platform": "github",
     "sourceUrl": "https://github.com/pulumi/pulumi",
-    "sourceVersion": "e1064086",
+    "sourceVersion": "3d18064e",
     "license": "Apache-2.0",
-    "contentHash": "5229f3b288be37352487a431bb3b6f43875d82581a527a12c8928dcedaa39cdc",
-    "lastHarvestedAt": "2026-12-30T00:59:04.029Z",
+    "contentHash": "bb6ab0b91d86c3fdb5065df20731a8a9720389ec450a86ebbd4ea4b2150efb48",
+    "lastHarvestedAt": "2026-12-31T10:15:58.414Z",
     "learningId": "learn-github-pulumi-pulumi"
   },
   "sqlpage-sqlpage": {
@@ -12365,8 +12365,8 @@
     "sourceUrl": "https://huggingface.co/Comfy-Org/RelayVSR",
     "sourceVersion": "hf-comfy-org-relayvsr",
     "license": "Open-Source",
-    "contentHash": "56c0d02a414102e5b589e062bb4d231a1ded189f61b66abf6b90c91357a46676",
-    "lastHarvestedAt": "2026-12-23T03:50:14.435Z",
+    "contentHash": "8d1a564885768a26c0f827ee74d1fb0d11652fcbae9dc46e3f282fa27afa9967",
+    "lastHarvestedAt": "2026-12-31T10:16:22.074Z",
     "learningId": "learn-huggingface-comfy-org-relayvsr"
   },
   "hf-zyphra-zonos3-mini": {

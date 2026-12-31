@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261229-4X4B",
-    "timestamp": "2026-12-29T08:02:42.731Z",
-    "repository": "Open-Source-Legal/OpenContracts",
-    "learningId": "learn-github-open-source-legal-opencontracts",
-    "contentHash": "b2a1d699d34dbfc2e86fc1bdf0729059f8aa4386d651a77f46b008fabe976023",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-5COV",
-    "timestamp": "2026-12-29T08:03:02.911Z",
-    "repository": "timm/tf_efficientnetv2_s.in21k_ft_in1k",
-    "learningId": "learn-huggingface-timm-tf_efficientnetv2_s-in21k_ft_in1k",
-    "contentHash": "152f633155f8b829842f5db5a45694b8a573b0b3382a6bd2326063b6b256edab",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-5QFK",
-    "timestamp": "2026-12-29T08:03:20.720Z",
-    "repository": "fb55/htmlparser2",
-    "learningId": "learn-github-fb55-htmlparser2",
-    "contentHash": "60d0613f114d506622f940188574181e55f0a1ad934c1451452396ee513ff883",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261229-3U04",
     "timestamp": "2026-12-29T08:29:51.652Z",
     "repository": "inikulin/parse5",
@@ -7492,6 +7447,51 @@
     "contentHash": "641886287e4cef4328b93626675115cc409475c57b43ede8db8a6e41cd04eef4",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-RYR5",
+    "timestamp": "2026-12-31T10:15:56.849Z",
+    "repository": "Ontos-AI/knowhere",
+    "learningId": "learn-github-ontos-ai-knowhere",
+    "contentHash": "ad2200d481f16fdcd621202c1dc2954d5604355a1cd437f3b0ffd9d10c564c94",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-RZYI",
+    "timestamp": "2026-12-31T10:15:58.410Z",
+    "repository": "pulumi/pulumi",
+    "learningId": "learn-github-pulumi-pulumi",
+    "contentHash": "bb6ab0b91d86c3fdb5065df20731a8a9720389ec450a86ebbd4ea4b2150efb48",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-SI7P",
+    "timestamp": "2026-12-31T10:16:22.069Z",
+    "repository": "Comfy-Org/RelayVSR",
+    "learningId": "learn-huggingface-comfy-org-relayvsr",
+    "contentHash": "8d1a564885768a26c0f827ee74d1fb0d11652fcbae9dc46e3f282fa27afa9967",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

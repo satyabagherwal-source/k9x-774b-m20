@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-31T10:02:23.494Z",
+  "last_updated": "2026-12-31T10:16:31.004Z",
   "total_verified_learnings": 9460,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43315,
+  "total_items": 43320,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -224384,8 +224384,8 @@
       "slug": "ontos-ai-knowhere",
       "platform": "github",
       "source_url": "https://github.com/Ontos-AI/knowhere",
-      "source_version": "85078df7",
-      "content_hash": "20c8984eca421cb9806e087d57c324ac38be9b6e430cfcd375d8a12e7f527efb",
+      "source_version": "c808745d",
+      "content_hash": "ad2200d481f16fdcd621202c1dc2954d5604355a1cd437f3b0ffd9d10c564c94",
       "dossier_path": "07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md",
       "promoted_rules": [
@@ -224538,6 +224538,11 @@
           "number": 16257,
           "title": "Empirical Invariant Guard in directory.py",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16773,
+          "title": "isolate foreground timing and distinguish cancelled connections",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -224545,7 +224550,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T22:05:33.373Z",
+      "verified_at": "2026-12-31T10:15:56.401Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224599,10 +224604,10 @@
       "relative_path": "08_VERIFICATION/ontos-ai-knowhere-verification-protocol-empirical-defect-shield-for-ontos-ai-kno.md",
       "title": "Verification Protocol: Empirical Defect Shield for Ontos-AI/knowhere",
       "repository": "Ontos-AI/knowhere",
-      "source_version": "85078df7",
-      "content_hash": "a6e8a7ce41440bcd936bc2dfe2ee61e594e08306659b5514f942ee4c30414b0a",
+      "source_version": "c808745d",
+      "content_hash": "7a62873e6203a19b737fa27735b8480ff5cb98cf5a1990cb262857c150dcf5ea",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T22:05:35.396Z"
+      "persisted_at": "2026-12-31T10:15:58.295Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-meta-llama-3-8b-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-meta-llama-3-8b-learnings-core-inv",
@@ -224636,9 +224641,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ontos-ai-knowhere-learnings",
       "repository": "ontos-ai-knowhere-learnings",
       "source_version": "HEAD",
-      "content_hash": "10a9dd8836f803db3d15ae825a1170f12489c8a3c14cfc40649e9f4dfaa876c4",
+      "content_hash": "c3b3f7d2aec604112136c333c1f15b35ac7385c19563993b5b377364306503e0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T22:05:48.906Z"
+      "persisted_at": "2026-12-31T10:16:31.004Z"
     },
     "learn-github-gardener-gardener": {
       "learning_id": "learn-github-gardener-gardener",
@@ -252705,8 +252710,8 @@
       "slug": "pulumi-pulumi",
       "platform": "github",
       "source_url": "https://github.com/pulumi/pulumi",
-      "source_version": "e1064086",
-      "content_hash": "5229f3b288be37352487a431bb3b6f43875d82581a527a12c8928dcedaa39cdc",
+      "source_version": "3d18064e",
+      "content_hash": "bb6ab0b91d86c3fdb5065df20731a8a9720389ec450a86ebbd4ea4b2150efb48",
       "dossier_path": "07_PROJECT_LEARNING/pulumi-pulumi-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pulumi-pulumi-learnings.md",
       "promoted_rules": [
@@ -252874,6 +252879,11 @@
           "number": 15947,
           "title": "expand exclusion rule for replacing dependent targeted resources",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16774,
+          "title": "ci lint: increase timeout",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -252881,7 +252891,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T00:59:03.486Z",
+      "verified_at": "2026-12-31T10:15:57.936Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -252923,10 +252933,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pulumi-pulumi-content-information-intelligence-pulumi-pulumi-core-invariants.md",
       "title": "Content & Information Intelligence: pulumi/pulumi Core Invariants",
       "repository": "pulumi/pulumi",
-      "source_version": "e1064086",
-      "content_hash": "f72f15673ca657421c17dae5fdc866cd757b7a9ce36687cf2e70036eb40d76ed",
+      "source_version": "3d18064e",
+      "content_hash": "023a606e516238b8e85ccb5244a59a8b2dffc73e6d6335de90ef1eca5aa1982f",
       "domain_letter": "I",
-      "persisted_at": "2026-12-30T00:59:05.138Z"
+      "persisted_at": "2026-12-31T10:15:59.202Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pulumi-pulumi": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pulumi-pulumi",
@@ -252935,10 +252945,10 @@
       "relative_path": "08_VERIFICATION/pulumi-pulumi-verification-protocol-empirical-defect-shield-for-pulumi-pulumi.md",
       "title": "Verification Protocol: Empirical Defect Shield for pulumi/pulumi",
       "repository": "pulumi/pulumi",
-      "source_version": "e1064086",
-      "content_hash": "6132d237176355e9b23ac3883f1d9794616eddc8f16da793802d2dcc9570aa7e",
+      "source_version": "3d18064e",
+      "content_hash": "1ec2c196a3ddea0dd2064eed94d9bad60a47abc708a1ab0432301987f1b607c6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T00:59:05.586Z"
+      "persisted_at": "2026-12-31T10:15:59.670Z"
     },
     "learn-github-ytsaurus-ytsaurus": {
       "learning_id": "learn-github-ytsaurus-ytsaurus",
@@ -253233,9 +253243,9 @@
       "title": "Content & Information Intelligence: pulumi-pulumi-learnings Core Invariants",
       "repository": "pulumi-pulumi-learnings",
       "source_version": "HEAD",
-      "content_hash": "b16827a36a20796bc4e4f93b6cfa83c15ae55cbed25957999edf964e022eefb7",
+      "content_hash": "9a0151d89b33502e89686e74f505399e6e802e6860af614e1a979f4c6722951a",
       "domain_letter": "I",
-      "persisted_at": "2026-12-30T00:59:34.490Z"
+      "persisted_at": "2026-12-31T10:16:28.957Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pulumi-pulumi-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pulumi-pulumi-learnings",
@@ -253245,9 +253255,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for pulumi-pulumi-learnings",
       "repository": "pulumi-pulumi-learnings",
       "source_version": "HEAD",
-      "content_hash": "f113cee14b44b0c70e17b910fe465fd4b0c93282bd2091d83cd42abfda5c4594",
+      "content_hash": "81583476dff92f66058d9833c0f8fe8e4b6bde6c8d16d80fe599c18a5bae0701",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T00:59:34.933Z"
+      "persisted_at": "2026-12-31T10:16:29.373Z"
     },
     "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-learnings-core-invariants",
@@ -276711,7 +276721,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Comfy-Org/RelayVSR",
       "source_version": "hf-comfy-org-relayvsr",
-      "content_hash": "56c0d02a414102e5b589e062bb4d231a1ded189f61b66abf6b90c91357a46676",
+      "content_hash": "8d1a564885768a26c0f827ee74d1fb0d11652fcbae9dc46e3f282fa27afa9967",
       "dossier_path": "07_PROJECT_LEARNING/hf-comfy-org-relayvsr-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-comfy-org-relayvsr-learnings.md",
       "promoted_rules": [],
@@ -276720,7 +276730,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T03:50:13.935Z",
+      "verified_at": "2026-12-31T10:16:21.622Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -276737,9 +276747,9 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/RelayVSR Core Invariants",
       "repository": "Comfy-Org/RelayVSR",
       "source_version": "hf-comfy-org-relayvsr",
-      "content_hash": "0641c4792d1fb0d1678237885e492a849476b1e6dc846870bb71ca81174c4d34",
+      "content_hash": "5c9217cd9d41bc75b53fd7db1b81af771d001545ae300f235cc8569658fc34a4",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T03:50:14.898Z"
+      "persisted_at": "2026-12-31T10:16:22.466Z"
     },
     "learn-github-medialab-xan": {
       "learning_id": "learn-github-medialab-xan",
@@ -277055,9 +277065,9 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-relayvsr-learnings Core Invariants",
       "repository": "hf-comfy-org-relayvsr-learnings",
       "source_version": "HEAD",
-      "content_hash": "4baa21786b151ce312bcbd6869be82698a159af44eaae9df5a215349e5f7e6fd",
+      "content_hash": "704010c5c7395cdbde2c76fef020f39c9745333ccbeb9a515b4539cd0b17b27d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T03:50:34.511Z"
+      "persisted_at": "2026-12-31T10:16:26.116Z"
     },
     "domain_intelligence-architecture-intelligence-rickclephas-kmp-nativecoroutines-learnings-core-invari": {
       "item_id": "domain_intelligence-architecture-intelligence-rickclephas-kmp-nativecoroutines-learnings-core-invari",
@@ -348973,9 +348983,9 @@
       "title": "Technical Construction Intelligence: ontos-ai-knowhere-learnings Core Invariants",
       "repository": "ontos-ai-knowhere-learnings",
       "source_version": "HEAD",
-      "content_hash": "28652f9d32949f0eadf525b1ccb9c1183b04bba47ce9db0f27448088ff77a283",
+      "content_hash": "67c798486557b65da513f598640575286bb32fe6c7b94eadf9b242ae27fa62cc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T18:34:19.433Z"
+      "persisted_at": "2026-12-31T10:16:30.621Z"
     },
     "rule-9889": {
       "learning_id": "rule-9889",
@@ -611450,6 +611460,70 @@
       "content_hash": "0c94459ba95c7795f07f237023fa8a2795ff31c994aa802f6b17e26ce08aebcb",
       "domain_letter": "H",
       "persisted_at": "2026-12-31T10:02:22.999Z"
+    },
+    "rule-16773": {
+      "learning_id": "rule-16773",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16773,
+      "title": "isolate foreground timing and distinguish cancelled connections",
+      "source_url": "https://github.com/Ontos-AI/knowhere",
+      "source_version": "c808745d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T10:15:56.401Z"
+    },
+    "candidate_directive-isolate-foreground-timing-and-distinguish-cancelled-connections": {
+      "item_id": "candidate_directive-isolate-foreground-timing-and-distinguish-cancelled-connections",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RZ2Q-isolate-foreground-timing-and-distinguish-cancelled-connections.md",
+      "title": "isolate foreground timing and distinguish cancelled connections",
+      "repository": "Ontos-AI/knowhere",
+      "source_version": "c808745d",
+      "content_hash": "d013fc58d2b1dec9453fa1e50b8ce8ba8315145f6c33bd1348f48644d02706b1",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T10:15:57.267Z"
+    },
+    "rule-16774": {
+      "learning_id": "rule-16774",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16774,
+      "title": "ci lint: increase timeout",
+      "source_url": "https://github.com/pulumi/pulumi",
+      "source_version": "3d18064e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T10:15:57.936Z"
+    },
+    "candidate_directive-ci-lint-increase-timeout": {
+      "item_id": "candidate_directive-ci-lint-increase-timeout",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SN9Q-ci-lint-increase-timeout.md",
+      "title": "ci lint: increase timeout",
+      "repository": "pulumi-pulumi-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7cbb1753bb2b1dc2e207c87e5e388c179db53e14406303fdcd1fbb0448504ecc",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-31T10:16:28.623Z"
+    },
+    "candidate_directive-api-isolate-foreground-timing-and-distinguish-cancelled-connections": {
+      "item_id": "candidate_directive-api-isolate-foreground-timing-and-distinguish-cancelled-connections",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SOJV-api-isolate-foreground-timing-and-distinguish-cancelled-connections.md",
+      "title": "api): isolate foreground timing and distinguish cancelled connections",
+      "repository": "ontos-ai-knowhere-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c4340377deb251c814ff2a92eaefcd9a2b31af0aad2950432f25fc114b7a4cee",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T10:16:30.284Z"
     }
   },
   "ai-builder-brain": {

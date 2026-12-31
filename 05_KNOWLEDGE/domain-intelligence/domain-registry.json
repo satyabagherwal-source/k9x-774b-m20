@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T10:02:22.999Z",
+  "last_updated": "2026-12-31T10:16:30.621Z",
   "total_records": 5101,
   "domains": {
     "A": {
@@ -20508,8 +20508,8 @@
       "title": "Content & Information Intelligence: pulumi/pulumi Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pulumi-pulumi-content-information-intelligence-pulumi-pulumi-core-invariants.md",
       "repository": "pulumi/pulumi",
-      "content_hash": "f72f15673ca657421c17dae5fdc866cd757b7a9ce36687cf2e70036eb40d76ed",
-      "created_at": "2026-12-30T00:59:05.138Z"
+      "content_hash": "023a606e516238b8e85ccb5244a59a8b2dffc73e6d6335de90ef1eca5aa1982f",
+      "created_at": "2026-12-31T10:15:59.202Z"
     },
     "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-core-invariants",
@@ -20577,8 +20577,8 @@
       "title": "Content & Information Intelligence: pulumi-pulumi-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pulumi-pulumi-learnings-content-information-intelligence-pulumi-pulumi-learnings.md",
       "repository": "pulumi-pulumi-learnings",
-      "content_hash": "b16827a36a20796bc4e4f93b6cfa83c15ae55cbed25957999edf964e022eefb7",
-      "created_at": "2026-12-30T00:59:34.490Z"
+      "content_hash": "9a0151d89b33502e89686e74f505399e6e802e6860af614e1a979f4c6722951a",
+      "created_at": "2026-12-31T10:16:28.957Z"
     },
     "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-learnings-core-invariants",
@@ -26086,8 +26086,8 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/RelayVSR Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-relayvsr-research-knowledge-intelligence-comfy-org-relayvsr-core-in.md",
       "repository": "Comfy-Org/RelayVSR",
-      "content_hash": "0641c4792d1fb0d1678237885e492a849476b1e6dc846870bb71ca81174c4d34",
-      "created_at": "2026-12-23T03:50:14.898Z"
+      "content_hash": "5c9217cd9d41bc75b53fd7db1b81af771d001545ae300f235cc8569658fc34a4",
+      "created_at": "2026-12-31T10:16:22.466Z"
     },
     "domain_intelligence-technical-construction-intelligence-medialab-xan-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-medialab-xan-core-invariants",
@@ -26122,8 +26122,8 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-relayvsr-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-relayvsr-learnings-research-knowledge-intelligence-hf-comfy-org-rel.md",
       "repository": "hf-comfy-org-relayvsr-learnings",
-      "content_hash": "4baa21786b151ce312bcbd6869be82698a159af44eaae9df5a215349e5f7e6fd",
-      "created_at": "2026-12-23T03:50:34.511Z"
+      "content_hash": "704010c5c7395cdbde2c76fef020f39c9745333ccbeb9a515b4539cd0b17b27d",
+      "created_at": "2026-12-31T10:16:26.116Z"
     },
     "domain_intelligence-architecture-intelligence-rickclephas-kmp-nativecoroutines-learnings-core-invari": {
       "record_id": "domain_intelligence-architecture-intelligence-rickclephas-kmp-nativecoroutines-learnings-core-invari",
@@ -41866,8 +41866,8 @@
       "title": "Technical Construction Intelligence: Ontos-AI/knowhere Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ontos-ai-knowhere-technical-construction-intelligence-ontos-ai-knowhere-core-inv.md",
       "repository": "Ontos-AI/knowhere",
-      "content_hash": "c01789ff04e70b9dc6e9db4bdac65f21b8e68456f78a21a7ee34bf0c6d16a166",
-      "created_at": "2026-12-14T18:34:13.040Z"
+      "content_hash": "eb1570b6a96c14244ac00bce85a2cf319cb2e41de743a2784db82a5da6a533cf",
+      "created_at": "2026-12-31T10:15:57.725Z"
     },
     "domain_intelligence-technical-construction-intelligence-ontos-ai-knowhere-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-ontos-ai-knowhere-learnings-core-invariants",
@@ -41875,8 +41875,8 @@
       "title": "Technical Construction Intelligence: ontos-ai-knowhere-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ontos-ai-knowhere-learnings-technical-construction-intelligence-ontos-ai-knowher.md",
       "repository": "ontos-ai-knowhere-learnings",
-      "content_hash": "28652f9d32949f0eadf525b1ccb9c1183b04bba47ce9db0f27448088ff77a283",
-      "created_at": "2026-12-14T18:34:19.433Z"
+      "content_hash": "67c798486557b65da513f598640575286bb32fe6c7b94eadf9b242ae27fa62cc",
+      "created_at": "2026-12-31T10:16:30.621Z"
     },
     "domain_intelligence-technical-construction-intelligence-giancarloerra-socraticode-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-giancarloerra-socraticode-core-invariants",

@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T10:00:48.979Z",
-  "total_cycles_completed": 21633,
-  "total_learnings_persisted": 21633,
-  "total_rules_promoted": 18140,
+  "last_updated": "2026-12-31T10:16:22.080Z",
+  "total_cycles_completed": 21636,
+  "total_learnings_persisted": 21636,
+  "total_rules_promoted": 18142,
   "history": [
-    {
-      "timestamp": "2026-12-30T15:44:34.851Z",
-      "repository": "LiquidAI/LFM3-1.7B",
-      "learningId": "learn-huggingface-liquidai-lfm3-1-7b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T15:44:43.618Z",
-      "repository": "laurent22/joplin",
-      "learningId": "learn-github-laurent22-joplin",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T15:44:45.185Z",
-      "repository": "open-policy-agent/gatekeeper",
-      "learningId": "learn-github-open-policy-agent-gatekeeper",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-30T15:44:51.524Z",
       "repository": "ydb-platform/ydb",
@@ -1403,6 +1382,27 @@
       "repository": "aquasecurity/trivy",
       "learningId": "learn-github-aquasecurity-trivy",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T10:15:56.859Z",
+      "repository": "Ontos-AI/knowhere",
+      "learningId": "learn-github-ontos-ai-knowhere",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T10:15:58.420Z",
+      "repository": "pulumi/pulumi",
+      "learningId": "learn-github-pulumi-pulumi",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T10:16:22.080Z",
+      "repository": "Comfy-Org/RelayVSR",
+      "learningId": "learn-huggingface-comfy-org-relayvsr",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

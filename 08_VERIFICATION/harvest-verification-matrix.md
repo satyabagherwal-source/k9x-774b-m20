@@ -23079,3 +23079,6 @@
 | `CYCLE-20261231-8I85` | `2026-12-31T10:00:48.965Z` | `aquasecurity/trivy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16770, Rule 16771, Rule 16772` | Yes (`64188628...`) |
 | `CYCLE-2026-12-31-PROJ-EVOLVE` | `2026-12-31T10:01:29.627Z` | `hf-cactus-compute-mirage` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-1A6CC6E9` [Domain H] | Yes (`1c53589f...`) |
 | `CYCLE-2026-12-31-PROJ-EVOLVE` | `2026-12-31T10:02:16.131Z` | `aquasecurity-trivy` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-66B871E3` [Domain D] | Yes (`4c48595a...`) |
+| `CYCLE-20261231-RYR5` | `2026-12-31T10:15:56.849Z` | `Ontos-AI/knowhere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16773` | Yes (`ad2200d4...`) |
+| `CYCLE-20261231-RZYI` | `2026-12-31T10:15:58.410Z` | `pulumi/pulumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16774` | Yes (`bb6ab0b9...`) |
+| `CYCLE-20261231-SI7P` | `2026-12-31T10:16:22.069Z` | `Comfy-Org/RelayVSR` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-relayvsr-learnings.md` | Yes (`8d1a5648...`) |

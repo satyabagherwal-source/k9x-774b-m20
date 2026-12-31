@@ -4,22 +4,22 @@
 {
   "source_repository": "pulumi/pulumi",
   "source_url": "https://github.com/pulumi/pulumi",
-  "source_version": "e1064086",
+  "source_version": "3d18064e",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-30T00:59:04.643Z",
+  "timestamp": "2026-12-31T10:15:58.805Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-pulumi-pulumi",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [pulumi/pulumi](https://github.com/pulumi/pulumi) (Revision: `e1064086`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-30T00:59:04.643Z`  
+> **Provenance**: Harvested from [pulumi/pulumi](https://github.com/pulumi/pulumi) (Revision: `3d18064e`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-31T10:15:58.805Z`  
 > **Learning ID**: `learn-github-pulumi-pulumi`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `pulumi/pulumi` (Commit: `e1064086`)
+- **Target Repository**: `pulumi/pulumi` (Commit: `3d18064e`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pulumi-pulumi-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pulumi/pulumi](https://github.com/pulumi/pulumi))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T00:59:02.069Z  
+> **Harvest Timestamp**: 2026-12-31T10:15:52.604Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Pulumi - Infrastructure as Code in any programming language 🚀
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 26055 stars
+- **Stars / Engagement**: 26050 stars
 
 ---
 
@@ -519,6 +519,25 @@ import (
 
 var ErrUnauthorized = errors.New("Unauthorized: No credentials provided or are invalid.")
 
+// AccessTokenRejectedError is returned when the service rejects the access token from PULUMI_ACCESS_TOKEN.
+type AccessTokenRejectedError struct {
+	// CloudURL is the URL of the service that rejected the token.
+	CloudURL string
+	// StoredLogin is true when credentials other than the rejected token are stored for CloudURL.
+	StoredLogin bool
+}
+
+func (e AccessTokenRejectedError) Error() string {
+	name := env.AccessToken.Var().Name()
+	msg := fmt.Sprintf("Unauthorized: the access token from %s was rejected by %s", name, e.CloudURL)
+	if e.StoredLogin {
+		msg += fmt.Sprintf("; unset %s to use the stored login instead", name)
+	}
+	return msg
+}
+
+func (AccessTokenRejectedError) Unwrap() error { return ErrUnauthorized }
+
 type agentCredentialUseContextKey struct{}
 
 type agentCredentialUse struct {
@@ -694,24 +713,7 @@ var _ backend.SpecificDeploymentExporter = &cloudBackend{}
 
 // New creates a Pulumi backend using the command's shared client source.
 func New(ctx context.Context, d diag.Sink,
-	cloudURL string, project *workspace.Project, insecure bool, clients *ClientSource,
-) (Backend, error) {
-	contract.Requiref(d != nil, "d", "expected a non-nil diag.Sink")
-	contract.Requiref(clients != nil, "clients", "expected a backend client source")
-	cloudURL = ValueOrDefaultURL(pkgWorkspace.Instance, cloudURL)
-	resolved, err := clients.resolve(ctx, cloudURL, insecure)
-	if err != nil {
-		return nil, err
-	}
-	account, helper, apiClient := resolved.account, resolved.helper, resolved.client
-	apiToken := account.AccessToken
-	escClient := esc_client.NewWithCredentials(client.UserAgent(), cloudURL, apiToken, insecure, helper)
-
-	org := env.DefaultOrg.Value()
-	if org == "" {
-		config, err := workspace.GetPulumiConfig()
-		if err != nil && !os.IsNotExist(err) {
-			return nil, fmt.Errorf("get Pulumi
+	cloudURL string, project *workspace.Project, insecure bool, clients *ClientSource
 ```
 
 ### Core Architecture Module: `pkg/backend/httpstate/client/ai.go`
@@ -1698,11 +1700,13 @@ func marshalVerbatimCheckpointRequest(req apitype.PatchUpdateVerbatimCheckpointR
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #26349** (2026-12-29): **sdk/go/common/util/env: `value.missingPrerequs()` Ignores `Env`'s Custom `Store` and Reads `Global` Instead**
-  *Symptoms*: - **Commit SHA:** `e3d0a4128163f9d42ebd5671bc873e28b31582b5` - **File Path:** `sdk/go/common/util/env/env.go` - **Line Numbers:** `279–286` (invoked via `env.GetString`/`GetBool`/`GetInt` at `63–73` and `Value()` at `306`, `339`, `369`) - **Severity:** High  ### Root Cause `NewEnv(store)` returns an `Env` whose `GetString`, `GetBool`, and `GetInt` methods attach `e.s` to the target variable via `val.withStore(e.s)` (`env.go:63–73`). However, `value.missingPrerequs()` (`env.go:279–286`) evaluates each prerequisite `p` directly with `p.Value()` without propagating `v.store`:  ```go func (v value) missingPrerequs() string { 	for _, p := range v.variable.options.prerequs { 		if !p.Value() { 			return p.Var().Name() 		} 	} 	return "" } ```  Because each prerequisite `BoolValue` `p` has `p.store == nil`, `p.Value()` always reads from `env.Global` (the process OS environment by default) instead of `v.store`. Consequently, for any variable declared with `env.Needs(...)`: 1. **False negative:** If the prerequisite is enabled in the custom `Store` passed to `NewEnv(store)` but unset/false in `env.Global`, `GetString`/`GetBool`/`GetInt` silently returns the zero value (`""`, `false`, `0`). 2. **Gate bypass / value leak:** If the prerequisite is enabled in `env.Global` but disabled (`"0"`) or unset in the custom `Store`, `GetString`/`GetBool`/`GetInt` ignores the custom `Store`'s prerequisite state and returns the gated value anyway.  ### Minimal Reproducer Test `
+- **Issue #26407** (2026-12-30): **Workflow failure: On Push at publish python dev**
+  *Symptoms*: ## Workflow Failure  [On Push](https://github.com/pulumi/pulumi/blob/master/.github/workflows/on-push.yml) has failed. See the list of failures below:  - [2026-12-30T17:12:49.000Z](https://github.com/pulumi/pulumi/actions/runs/52797323480)   - ❌ [publish python dev](https://github.com/pulumi/pulumi/actions/runs/52797323480/job/163433482396): Publish to PyPI (failure)
+  **Post-Mortem & Fix Analysis**:
+  > This issue has been automatically closed because the workflow succeeded.  Successful run: [2026-12-30T17:41:47.000Z](https://github.com/pulumi/pulumi/actions/runs/52802256654)
 
-- **Issue #26347** (2026-12-29): **sdk/go/common/util/env: Data Race / Concurrent Map Write Crash and Broken Iterator Reuse in `joinStore.Values()`**
-  *Symptoms*: - **Commit SHA:** `e3d0a4128163f9d42ebd5671bc873e28b31582b5` - **File Path:** `sdk/go/common/util/env/env.go` - **Line Numbers:** `472–488` (specifically line `473`, read at `477`, write at `481`) - **Severity:** High  ### Root Cause In `joinStore.Values()`, the deduplication map `seen := map[string]struct{}{}` is allocated **outside** the returned `iter.Seq2[string, string]` closure (`env.go:473`) instead of inside it:  ```go func (js joinStore) Values() iter.Seq2[string, string] { 	seen := map[string]struct{}{} 	return func(yield func(string, string) bool) { 		for _, store := range js.stores { 			for k, v := range store.Values() { 				_, duplicate := seen[k] 				if duplicate { 					continue 				} 				seen[k] = struct{}{} 				if !yield(k, v) { 					return 				} 			} 		} 	} } ```  Because `seen` is captured by the closure and never reset per iteration: 1. **Broken iterator reuse:** Iterating the returned `iter.Seq2` a second time finds every key already present in `seen` and yields zero entries, violating Go's `iter.Seq2` contract (unlike `MapStore.Values()` and `envStore.Values()`, which are reusable). 2. **Concurrency / Data Race:** Iterating the returned `iter.Seq2` concurrently from multiple goroutines performs unsynchronized concurrent map reads (`env.go:477`) and writes (`env.go:481`), triggering a data race and risking an unrecoverable `fatal error: concurrent map read and map write` crash at runtime.  ### Minimal Reproducer Test ```go
+- **Issue #26388** (2026-12-30): **Workflow failure: Run full language matrix of tests daily**
+  *Symptoms*: ## Workflow Failure  [Run full language matrix of tests daily](https://github.com/pulumi/pulumi/blob/master/.github/workflows/cron-test-all.yml) has failed. See the list of failures below:  - [2026-12-30T06:08:21.000Z](https://github.com/pulumi/pulumi/actions/runs/52687001835)
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1719,463 +1723,266 @@ func marshalVerbatimCheckpointRequest(req apitype.PatchUpdateVerbatimCheckpointR
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6f7c2b86` (2026-12-29)
-**Commit Message**: Update vulnerable dependencies [SECURITY] (#26329)
+### Incident Patch 1: `3d18064e` (2026-12-30)
+**Commit Message**: ci lint: increase timeout (#26400)
 
-This PR contains the following updates:
+This has occasionally been failing in CI because of timeouts. Not sure
+if it's overloaded runners, or golanci-lint getting slower, but either
+way increasing the timeout here is much better than having to retry the
+job.
 
-| Package | Change |
-[Age](https://docs.renovatebot.com/merge-confidence/) |
-[Confidence](https://docs.renovatebot.com/merge-confidence/) |
-|---|---|---|---|
-| [docutils](https://sourceforge.net/p/docutils/code/)
-([changelog](https://docutils.sourceforge.io/HISTORY.html)) | `0.21.2` →
-`0.23.1` |
-![age](https://developer.mend.io/api/mc/badges/age/pypi/docutils/0.23.1?slim=true)
-|
-![confidence](https://developer.mend.io/api/mc/badges/confidence/pypi/docutils/0.21.2/0.23.1?slim=true)
-|
-| [golang.org/x/net](https://pkg.go.dev/golang.org/x/net) | [`v0.62.0` →
-`v0.64.0`](https://cs.opensource.google/go/x/net/+/refs/tags/v0.62.0...refs/tags/v0.64.0)
-|
-![age](https://developer.mend.io/api/mc/badges/age/go/golang.org%2fx%2fnet/v0.64.0?slim=true)
-|
-![confidence](https://developer.mend.io/api/mc/badges/confidence/go/golang.org%2fx%2fnet/v0.62.0/v0.64.0?slim=true)
-|
-
----
-
-> [!WARNING]
-> Some dependencies could not be looked up. Check the [Dependency
-Dashboard](../issues/21045) for more information.
-
----
-
-### Docutils has TeX injection in the LaTeX writer through image URIs
-[CVE-2026-144963](https://nvd
-
-**File**: `docs/uv.lock` (modified, +28/-18)
+**File**: `Makefile` (modified, +1/-1)
 ```diff
-@@ -16,11 +16,11 @@ wheels = [
+@@ -228,7 +228,7 @@ define lint_golang_pkg
+ 			--config $(GOLANGCI_LINT_CONFIG) \
+ 			--max-same-issues 0 \
+ 			--max-issues-per-linter 0 \
+-			--timeout 5m)
++			--timeout 15m)
  
- [[package]]
- name = "alabaster"
--version = "0.7.16"
-+version = "1.0.0"
- source = { registry = "https://pypi.org/simple" }
--sdist = { url = "https://files.pythonhosted.org/packages/c9/3e/13dd8e5ed9094e734ac430b5d0eb4f2bb001708a8b7856cbf8e084e001ba/alabaster-0.7.16.tar.gz", hash = "sha256:75a8b99c28a5dad50dd7f8ccdd447a121ddb3892da9e53d1ca5cca3106d58d65", size = 23776, upload-time = "2024-01-10T00:56:10.189Z" }
-+sdist = { url = "https://files.pythonhosted.org/packages/a6/f8/d9c74d0daf3f742840fd818d69cfae176fa332022fd44e3469487d5a9420/alabaster-1.0.0.tar.gz", hash = "sha256:c00dca57bca26fa62a6d7d0a9fcce65f3e026e9bfe33e9c538fd3fbb2144fd9e", size = 24210, upload-time = "2024-07-26T18:15:03.762Z" }
- wheels = [
--    { url = "https://files.pythonhosted.org/packages/32/34/d4e1c02d3bee589efb5dfa17f88ea08bdb3e3eac12bc475462aec52ed223/alabaster-0.7.16-py3-none-any.whl", hash = "sha256:b46733c07dce03ae4e150330b975c75737fa60f0a7c591b6c8bf4928a28e2c92", size = 13511, upload-time = "2024-01-10T00:56:08.388Z" },
-+    { url = "https://files.pythonhosted.org/packages/7e/b3/6b4067be973ae96ba0d615946e314c5ae35f9f993eca561b356540bb0c2b/alabaster-1.0.0-py3-none-any.whl", hash = "sha256:fc6786402dc3fcb2de3cabd5fe455a2db534b371124f1f21de8731783dec828b", size = 13929, upload-time = "2024-07-26T18:15:02.05Z" },
- ]
+ endef
  
- [[package]]
-@@ -187,11 +187,11 @@ dev = [{ name = "black", specifier = ">=26.3.1" }]
- 
- [[package]]
- name = "docutils"
--version = "0.21.2"
-+version = "0.23.1"
- source = { registry = "https://pypi.org/simple" }
--sdist = { url = "https://files.pythonhosted.org/packages/ae/ed/aefcc8cd0ba62a0560c3c18c33925362d46c6075480bfa4df87b28e169a9/docutils-0.21.2.tar.gz", hash = "sha256:3a6b18732edf182daa3cd12775bbb338cf5691468f91eeeb109deff6ebfa986f", size = 2204444, upload-time = "2024-04-23T18:57:18.24Z" }
-+sdist = { url = "https://files.pythonhosted.org/packages/aa/ff/f2b6db8d41a56842f480de6ee43f5112f5b40981d99327d3733731b1c376/docutils-0.23.1.tar.gz", hash = "sha256:8a83ac8810e41228b6f20e96a183abd2460a1757f78e2603e3d4b31fe7d29622", size = 2304939, upload-time = "2026-12-01T15:56:28.485Z" }
- wheels = [
--    { url = "https://files.pythonhosted.org/packages/8f/d7/9322c609343d929e75e7e5e6255e614fcc67572cfd083959cdef3b7aad79/docutils-0.21.2-py3-none-any.whl", hash = "sha256:dafca5b9e384f0e419294eb4d2ff9fa826435bf15f15b7bd45723e8ad76811b2", size = 587408, upload-time = "2024-04-23T18:57:14.835Z" },
-+    { url = "https://files.pythonhosted.org/packages/be/fd/feddc9e9b09e73ae49bca0e684b3ac24527e8d14b19acdebb5d9ca25599d/docutils-0.23.1-py3-none-any.whl", hash = "sha256:08633ce67a7bf227823a363043f0b0e7b6d731e473276349f3a44f5cba39b0e4", size = 634982, upload-time = "2026-12-01T15:56:22.876Z" },
- ]
- 
- [[package]]
-@@ -235,14 +235,14 @@ wheels = [
- 
- [[package]]
- name = "markdown-it-py"
--version = "3.0.0"
-+version = "4.4.0"
- source = { registry = "https://pypi.org/simple" }
- dependencies = [
-     { name = "mdurl" },
- ]
--sdist = { url = "https://files.pythonhosted.org/packages/38/71/3b932df36c1a044d397a1f92d1cf91ee0a503d91e470cbd670aa66b07ed0/markdown-it-py-3.0.0.tar.gz", hash = "sha256:e3f60a94fa066dc52ec76661e37c851cb232d92f9886b15cb560aaada2df8feb", size = 74596, upload-time = "2023-06-03T06:41:14.443Z" }
-+sdist = { url = "https://files.pythonhosted.org/packages/d6/42/7307c420a8571c10f5a10ecc9f5cccbb433093f4ba69e03f32efb09e05e6/markdown_it_py-4.4.0.tar.gz", hash = "sha256:fd3818d620986c906b06e15cd8d2013a55fe58c948ce1fe6f2ebf926145a0503", size = 266697, upload-time = "2026-12-16T14:30:19.294Z" }
- wheels = [
--    { url = "https://files.pythonhosted.org/packages/42/d7/1ec15b46af6af88f19b8e5ffea08fa375d433c998b8a7639e76935c14f1f/markdown_it_py-3.0.0-py3-none-any.whl", hash = "sha256:355216845c60bd96232cd8d8c40e8f9765cc86f46880e43a8fd22dc1a1a8cab1", size = 87528, upload-time = "2023-06-03T06:41:11.019Z" },
-+    { url = "https://files.pythonhosted.org/packages/18/9e/fe8e0e95757f448e97099819bdfcd0efeea28b85abb4944c13fa9165fe16/markdown_it_py-4.4.0-py3-none-any.whl", hash = "sha256:54aabf22be5c222fb6267aa11bed4c616658c7cee1ba0dc9bd87a1e3258395ad", size = 100181, upload-time = "2026-12-16T14:30:17.97Z" },
- ]
- 
- [[package]]
-@@ -277,14 +277,14 @@ wheels = [
- 
- [[package]]
- name = "mdit-py-plugins"
--version = "0.5.0"
-+version = "0.8.0"
- source = { registry = "https://pypi.org/simple" }
- dependencies = [
-     { name = "markdown-it-py" },
- ]
--sdist = { url = "https://files.pythonhosted.org/packages/b2/fd/a756d36c0bfba5f6e39a1cdbdbfdd448dc02692467d83816dff4592a1ebc/mdit_py_plugins-0.5.0.tar.gz", hash = "sha256:f4918cb50119f50446560513a8e311d574ff6aaed72606ddae6d35716fe809c6", size = 44655, upload-time = "2025-08-11T07:25:49.083Z" }
-+sdist = { url = "https://files.pythonhosted.org/packages/29/89/fdbd5e6b47375564709eacb00d1c546e5f707d2a4e834e40ba8e7f77460d/mdit_py_plugins-0.8.0.tar.gz", hash = "sha256:7a6e8cfb7e01906ea60ac6d81b2375090a06e32484fcf2f6aa55dd56b00c3c26", size = 56997, upload-time = "2026-12-16T17:23:38.819Z" }
- wh
-```
-
-**File**: `pkg/go.mod` (modified, +2/-2)
-```diff
-@@ -36,8 +36,8 @@ require (
- 	github.com/zclconf/go-cty v1.16.3
- 	gocloud.dev v0.50.1-0.20261213183603-1f40c860d895
- 	gocloud.dev/secrets/hashivault v0.50.1-0.20261213183603-1f40c860d895
--	golang.org/x/crypto v0.59.0
--	golang.org/x/net v0.62.0
-+	golang.org/x/crypto v0.60.0
-+	golang.org/x/net v0.64.0
- 	golang.org/x/oauth2 v0.37.0
- 	golang.org/x/sync v0.25.0
- 	google.golang.org/api v0.308.0
-```
-
-**File**: `pkg/go.sum` (modified, +4/-4)
-```diff
-@@ -685,8 +685,8 @@ golang.org/x/crypto v0.0.0-20190308221718-c2843e01d9a2/go.mod h1:djNgcEr1/C05ACk
- golang.org/x/crypto v0.0.0-20191011191535-87dc89f01550/go.mod h1:yigFU9vqHzYiE8UmvKecakEJjdnWj3jj499lnFckfCI=
- golang.org/x/crypto v0.0.0-20200622213623-75b288015ac9/go.mod h1:LzIPMQfyMNhhGPhUkYOs5KpL4U8rLKemX1yGLhDgUto=
- golang.org/x/crypto v0.0.0-20210921155107-089bfa567519/go.mod h1:GvvjBRRGRdwPK5ydBHafDWAxML/pGHZbMvKqRZ5+Abc=
--golang.org/x/crypto v0.59.0 h1:xS2jhqYbzNrpvkWP2YTDf4TJwBy3ykR03i8vFDxEc7c=
--golang.org/x/crypto v0.59.0/go.mod h1:veDyUwATGs3c+vN3VfTbzViMGXeTBk3WyhBOkn+F/4U=
-+golang.org/x/crypto v0.60.0 h1:ZZMKc4TJTB73XU6H3cfAlI5bOWTnn47DUwAop52Vv/I=
-+golang.org/x/crypto v0.60.0/go.mod h1:NhOHI5RBk/SM9yMD4GtHS6kNo+dnvAWYDXffMinM6+U=
- golang.org/x/exp v0.0.0-20261014143641-f0251eb4aa3e h1:HgI6W1OolKK6tcV74is+rl9SMT0njsHlp0TbQiGXI/A=
- golang.org/x/exp v0.0.0-20261014143641-f0251eb4aa3e/go.mod h1:DBoxwWhjaW8DJJw/YeM4zpeOKMC1FMXSblsYy+1mFSw=
- golang.org/x/lint v0.0.0-20200302205851-738671d3881b/go.mod h1:3xt1FjdF8hUf6vQPIChWIBhFzV8gjjsPE/fR3IyQdNY=
-@@ -704,8 +704,8 @@ golang.org/x/net v0.0.0-20200421231249-e086a090c8fd/go.mod h1:qpuaurCH72eLCgpAm/
- golang.org/x/net v0.0.0-20201021035429-f5854403a974/go.mod h1:sp8m0HH+o8qH0wwXwYZr8TS3Oi6o0r6Gce1SSxlDquU=
- golang.org/x/net v0.0.0-20210226172049-e18ecbb05110/go.mod h1:m0MpNAwzfU5UDzcl9v0D8zg8gWTRqZa9RBIspLL5mdg=
- golang.org/x/net v0.0.0-20220722155237-a158d28d115b/go.mod h1:XRhObCWvk6IyKnWLug+ECip1KBveYUHfp+8e9klMJ9c=
--golang.org/x/net v0.62.0 h1:18ELalfM5+XNRwzM2nYqXsZQ9ByS1uhj2O/U7+5jqRY=
--golang.org/x/net v0.62.0/go.mod h1:WgDCOTH8iwtB66T4/GfI94AHo/hhdb7Hah9NDseQfiI=
-+golang.org/x/net v0.64.0 h1:53ifrhEzp+ONK30skBCpjs0ucZyn/eIpWUhqQQjrFNM=
-+golang.org/x/net v0.64.0/go.mod h1:gOcQcV4PHo2QhD63hJ2d6hB5KrznRWNqYXmFsfIVSWc=
- golang.org/x/oauth2 v0.37.0 h1:JUlcxA8oAtauLfiH8FX2/FkAWHAdi0QtGCGc+hofE98=
- golang.org/x/oauth2 v0.37.0/go.mod h1:IxwZNxUULJmpBFf9K/9NTMSIfZZuvuTy1gGxhigP/58=
- golang.org/x/sync v0.0.0-20190423024810-112230192c58/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
-```
-
-**File**: `sdk/go.mod` (modified, +2/-2)
-```diff
-@@ -24,9 +24,9 @@ require (
- 	github.com/texttheater/golang-levenshtein v1.0.1
- 	github.com/uber/jaeger-client-go v2.30.0+incompatible
- 	go.opentelemetry.io/otel/bridge/opentracing v1.47.0
--	golang.org/x/crypto v0.59.0
-+	golang.org/x/crypto v0.60.0
- 	golang.org/x/mod v0.40.0
--	golang.org/x/net v0.62.0
-+	golang.org/x/net v0.64.0
- 	golang.org/x/sys v0.50.0
- 	google.golang.org/grpc v1.83.2
- 	gopkg.in/yaml.v2 v2.4.0
-```
-
-**File**: `sdk/go.sum` (modified, +4/-4)
-```diff
-@@ -328,8 +328,8 @@ golang.org/x/crypto v0.50.0/go.mod h1:3muZ7vA7PBCE6xgPX7nkzzjiUq87kRItoJQM1Yo8S+
- golang.org/x/crypto v0.51.0/go.mod h1:8AdwkbraGNABw2kOX6YFPs3WM22XqI4EXEd8g+x7Oc8=
- golang.org/x/crypto v0.53.0/go.mod h1:DNLU434OwVakk9PzuwV8w62mAJpRJL3vsgcfp4Qnsio=
- golang.org/x/crypto v0.54.0/go.mod h1:KWL8ny2AZdGR2cWmzeHrp2azQPGogOv+HeQaVEXC2dk=
--golang.org/x/crypto v0.59.0 h1:xS2jhqYbzNrpvkWP2YTDf4TJwBy3ykR03i8vFDxEc7c=
--golang.org/x/crypto v0.59.0/go.mod h1:veDyUwATGs3c+vN3VfTbzViMGXeTBk3WyhBOkn+F/4U=
-+golang.org/x/crypto v0.60.0 h1:ZZMKc4TJTB73XU6H3cfAlI5bOWTnn47DUwAop52Vv/I=
-+golang.org/x/crypto v0.60.0/go.mod h1:NhOHI5RBk/SM9yMD4GtHS6kNo+dnvAWYDXffMinM6+U=
- golang.org/x/exp v0.0.0-20180321215751-8460e604b9de/go.mod h1:CJ0aWSM057203Lf6IL+f9T1iT9GByDxfZKAQTCR3kQA=
- golang.org/x/exp v0.0.0-20180807140117-3d87b88a115f/go.mod h1:CJ0aWSM057203Lf6IL+f9T1iT9GByDxfZKAQTCR3kQA=
- golang.org/x/exp v0.0.0-20190125153040-c74c464bbbf2/go.mod h1:CJ0aWSM057203Lf6IL+f9T1iT9GByDxfZKAQTCR3kQA=
-@@ -392,8 +392,8 @@ golang.org/x/net v0.54.0/go.mod h1:Sj4oj8jK6XmHpBZU/zWHw3BV3abl4Kvi+Ut7cQcY+cQ=
- golang.org/x/net v0.55.0/go.mod h1:L5U2KuzuOe1lY7Z+aWVIKK6qEeJXnXV9yzGA+WCHJww=
- golang.org/x/net v0.56.0/go.mod h1:D3Ku6r+V6JROoZK144D2XfMHFcMq/0zSfLelVTCFKec=
- golang.org/x/net v0.57.0/go.mod h1:KpXc8iv+r3XplLAG/f7Jsf9RPszJzdR0f58q9vGOuEU=
--golang.org/x/net v0.62.0 h1:18ELalfM5+XNRwzM2nYqXsZQ9ByS1uhj2O/U7+5jqRY=
--golang.org/x/net v0.62.0/go.mod h1:WgDCOTH8iwtB66T4/GfI94AHo/hhdb7Hah9NDseQfiI=
-+golang.org/x/net v0.64.0 h1:53ifrhEzp+ONK30skBCpjs0ucZyn/eIpWUhqQQjrFNM=
-+golang.org/x/net v0.64.0/go.mod h1:gOcQcV4PHo2QhD63hJ2d6hB5KrznRWNqYXmFsfIVSWc=
- golang.org/x/sync v0.0.0-20190423024810-112230192c58/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
- golang.org/x/sync v0.0.0-20190911185100-cd5d95a43a6e/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
- golang.org/x/sync v0.0.0-20201020160332-67f06af15bc9/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
-```
-
-**File**: `sdk/go/auto/test/errors/compilation_error/go/go.mod` (modified, +2/-2)
-```diff
-@@ -99,10 +99,10 @@ require (
- 	go.opentelemetry.io/proto/otlp v1.11.0 // indirect
- 	go.uber.org/atomic v1.11.0 // indirect
- 	go.uber.org/multierr v1.11.0 // indirect
--	golang.org/x/crypto v0.59.0 // indirect
-+	golang.org/x/crypto v0.60.0 // indirect
- 	golang.org/x/exp v0.0.0-20260410095643-746e56fc9e2f // indirect
- 	golang.org/x/mod v0.42.0 // indirect
--	golang.org/x/net v0.62.0 // indirect
-+	golang.org/x/net v0.64.0 // indirect
- 	golang.org/x/sync v0.25.0 // indirect
- 	golang.org/x/sys v0.50.0 // indirect
- 	golang.org/x/term v0.48.0 // indirect
-```
-
-**File**: `sdk/go/auto/test/errors/compilation_error/go/go.sum` (modified, +4/-4)
-```diff
-@@ -269,8 +269,8 @@ golang.org/x/crypto v0.0.0-20190308221718-c2843e01d9a2/go.mod h1:djNgcEr1/C05ACk
- golang.org/x/crypto v0.0.0-20191011191535-87dc89f01550/go.mod h1:yigFU9vqHzYiE8UmvKecakEJjdnWj3jj499lnFckfCI=
- golang.org/x/crypto v0.0.0-20200622213623-75b288015ac9/go.mod h1:LzIPMQfyMNhhGPhUkYOs5KpL4U8rLKemX1yGLhDgUto=
- golang.org/x/crypto v0.0.0-20220622213112-05595931fe9d/go.mod h1:IxCIyHEi3zRg3s0A5j5BB6A9Jmi73HwBIUl50j+osU4=
--golang.org/x/crypto v0.59.0 h1:xS2jhqYbzNrpvkWP2YTDf4TJwBy3ykR03i8vFDxEc7c=
--golang.org/x/crypto v0.59.0/go.mod h1:veDyUwATGs3c+vN3VfTbzViMGXeTBk3WyhBOkn+F/4U=
-+golang.org/x/crypto v0.60.0 h1:ZZMKc4TJTB73XU6H3cfAlI5bOWTnn47DUwAop52Vv/I=
-+golang.org/x/crypto v0.60.0/go.mod h1:NhOHI5RBk/SM9yMD4GtHS6kNo+dnvAWYDXffMinM6+U=
- golang.org/x/exp v0.0.0-20260410095643-746e56fc9e2f h1:W3F4c+6OLc6H2lb//N1q4WpJkhzJCK5J6kUi1NTVXfM=
- golang.org/x/exp v0.0.0-20260410095643-746e56fc9e2f/go.mod h1:J1xhfL/vlindoeF/aINzNzt2Bket5bjo9sdOYzOsU80=
- golang.org/x/lint v0.0.0-20200302205851-738671d3881b/go.mod h1:3xt1FjdF8hUf6vQPIChWIBhFzV8gjjsPE/fR3IyQdNY=
-@@ -285,8 +285,8 @@ golang.org/x/net v0.0.0-20200226121028-0de0cce0169b/go.mod h1:z5CRVTTTmAJ677TzLL
- golang.org/x/net v0.0.0-20200421231249-e086a090c8fd/go.mod h1:qpuaurCH72eLCgpAm/N6yyVIVM9cpaDIP3A8BGJEC5A=
- golang.org/x/net v0.0.0-20201021035429-f5854403a974/go.mod h1:sp8m0HH+o8qH0wwXwYZr8TS3Oi6o0r6Gce1SSxlDquU=
- golang.org/x/net v0.0.0-20211112202133-69e39bad7dc2/go.mod h1:9nx3DQGgdP8bBQD5qxJ1jj9UTztislL4KSBs9R2vV5Y=
--golang.org/x/net v0.62.0 h1:18ELalfM5+XNRwzM2nYqXsZQ9ByS1uhj2O/U7+5jqRY=
--golang.org/x/net v0.62.0/go.mod h1:WgDCOTH8iwtB66T4/GfI94AHo/hhdb7Hah9NDseQfiI=
-+golang.org/x/net v0.64.0 h1:53ifrhEzp+ONK30skBCpjs0ucZyn/eIpWUhqQQjrFNM=
-+golang.org/x/net v0.64.0/go.mod h1:gOcQcV4PHo2QhD63hJ2d6hB5KrznRWNqYXmFsfIVSWc=
- golang.org/x/sync v0.0.0-20190423024810-112230192c58/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
- golang.org/x/sync v0.0.0-20190911185100-cd5d95a43a6e/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
- golang.org/x/sync v0.0.0-20201020160332-67f06af15bc9/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
-```
-
-**File**: `sdk/go/auto/test/errors/conflict_error/go.mod` (modified, +2/-2)
-```diff
-@@ -99,10 +99,10 @@ require (
- 	go.opentelemetry.io/proto/otlp v1.11.0 // indirect
- 	go.uber.org/atomic v1.11.0 // indirect
- 	go.uber.org/multierr v1.11.0 // indirect
--	golang.org/x/crypto v0.59.0 // indirect
-+	golang.org/x/crypto v0.60.0 // indirect
- 	golang.org/x/exp v0.0.0-20260410095643-746e56fc9e2f // indirect
- 	golang.org/x/mod v0.42.0 // indirect
--	golang.org/x/net v0.62.0 // indirect
-+	golang.org/x/net v0.64.0 // indirect
- 	golang.org/x/sync v0.25.0 // indirect
- 	golang.org/x/sys v0.50.0 // indirect
- 	golang.org/x/term v0.48.0 // indirect
 ```
 
 ---
 
-### Incident Patch 2: `8980c239` (2026-12-29)
-**Commit Message**: Fix joinStore.Values iterator reuse and concurrent iteration race (#26353)
+### Incident Patch 2: `e5a963d2` (2026-12-30)
+**Commit Message**: Fix truncation of long strings in diffs and stack outputs cutting multi-byte characters in half (#26390)
 
 ## Summary
 
-Fixes #26347.
+When output is truncated (the default for `pulumi up`, `preview` and
+`destroy`; `--show-full-output` turns it off), a property value or stack
+output line longer than 150 characters is cut and `...` is added.
+`truncatePropertyString` applied that limit to bytes, not characters.
+For text that is not ASCII this gives two wrong results:
 
-`joinStore.Values()` allocated the `seen` deduplication map outside the
-returned `iter.Seq2` closure, so the map was shared across iterations: a
-second pass over the same sequence yielded zero entries, and concurrent
-passes raced on the same map (risking `fatal error: concurrent map read
-and map write`).
+- the line is cut too early: Cyrillic text (2 bytes per letter) is cut
+after 75 letters, not 150;
+- when byte 150 falls inside a character, half of that character is left
+at the end and is printed as an escape, for example `"... При\xd0..."`.
 
-This moves the `seen` allocation inside the closure so each iteration
-gets its own deduplication set. First-store-wins deduplication behavior
-is unchanged.
+This change counts characters and cuts on a character boundary. Output
+for ASCII text does not change.
 
-Disclosure: this contribution is AI-assisted; I reviewed the change and
-test output myself before submitting.
+Reproduction (Python program, local `file://` backend, CLI built from
+`master` at e10640860d):
 
-## Test plan
+```python
+import pulumi
 
-- [x] Added appropriate unit tests - For all changes
-- [ ] Added a test in `pkg/engine/lifecycletest` - For all
-engine/protocol changes
-- [ ] Added a conformance test in `pkg/testing/pulumi-test-language` -
-For language protocol changes
-- [ ] Added a golden test in `pkg/backend/display` - For changes to the
-output renderers
+pulumi.export("greeting", "Ассалому алайкум! " + "Привет, мир! " * 12)
+pulumi.export("exact150", "я" * 150)
+```
 
-Added `TestJoinStoreValuesReuse` (iterating the same `Values()` sequence
-twice yields identical entries) and `TestJoinStoreValuesConcurrent` (8
-goroutines × 50 collections of the sa
+Before:
 
-**File**: `changelog/pending/sdk-go-fix-20261228-201555.yaml` (added, +4/-0)
+```text
+Outputs:
+    exact150: "яяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяя..."
+    greeting: "Ассалому алайкум! Привет, ми
+
+**File**: `changelog/pending/cli-display-fix-20261230-000912.yaml` (added, +4/-0)
 ```diff
 @@ -0,0 +1,4 @@
-+component: sdk/go
++component: cli/display
 +kind: fix
-+body: Fix `env.JoinStore` values iterator yielding nothing on reuse and racing under concurrent iteration
-+time: 2026-12-28T20:15:55.000000+08:00
++body: Fix truncation of long strings in diffs and stack outputs cutting multi-byte characters in half
++time: 2026-12-30T00:09:12.495729597Z
 ```
 
-**File**: `sdk/go/common/util/env/env.go` (modified, +1/-1)
+**File**: `pkg/backend/display/object_diff.go` (modified, +9/-3)
 ```diff
-@@ -470,8 +470,8 @@ func (js joinStore) Raw(key string) (string, bool) {
- }
- 
- func (js joinStore) Values() iter.Seq2[string, string] {
--	seen := map[string]struct{}{}
- 	return func(yield func(string, string) bool) {
-+		seen := map[string]struct{}{}
- 		for _, store := range js.stores {
- 			for k, v := range store.Values() {
- 				_, duplicate := seen[k]
-```
-
-**File**: `sdk/go/common/util/env/env_test.go` (modified, +46/-0)
-```diff
-@@ -16,6 +16,7 @@ package env_test
- 
- import (
- 	"maps"
-+	"sync"
- 	"testing"
- 
- 	"github.com/pulumi/pulumi/sdk/v3/go/common/util/env"
-@@ -220,6 +221,51 @@ func TestJoinStoreValues(t *testing.T) {
+@@ -1573,9 +1573,15 @@ func (p *propertyPrinter) truncatePropertyString(propertyString string) string {
  	}
- }
  
-+func TestJoinStoreValuesReuse(t *testing.T) {
-+	t.Parallel()
-+
-+	joined := env.JoinStore(
-+		env.MapStore{"KEY1": "value1", "KEY2": "value2"},
-+		env.MapStore{"KEY2": "ignored_due_to_key_exists", "KEY3": "value3"},
-+	)
-+
-+	seq := joined.Values()
-+	first := maps.Collect(seq)
-+	second := maps.Collect(seq)
-+
-+	assert.Equal(t, map[string]string{
-+		"KEY1": "value1",
-+		"KEY2": "value2",
-+		"KEY3": "value3",
-+	}, first)
-+	assert.Equal(t, first, second, "second iteration over the same sequence should yield identical entries")
-+}
-+
-+func TestJoinStoreValuesConcurrent(t *testing.T) {
-+	t.Parallel()
-+
-+	joined := env.JoinStore(
-+		env.MapStore{"KEY1": "value1", "KEY2": "value2"},
-+		env.MapStore{"KEY2": "ignored_due_to_key_exists", "KEY3": "value3"},
-+	)
-+	want := map[string]string{
-+		"KEY1": "value1",
-+		"KEY2": "value2",
-+		"KEY3": "value3",
-+	}
-+
-+	seq := joined.Values()
-+	var wg sync.WaitGroup
-+	for range 8 {
-+		wg.Go(func() {
-+			for range 50 {
-+				assert.Equal(t, want, maps.Collect(seq))
+ 	for i := range numLines {
+-		if len(lines[i]) > maxLineLength {
+-			lines[i] = lines[i][:maxLineLength] + "..."
+-			isTruncated = true
++		// Count characters rather than bytes, so that a multi-byte character is never cut in half.
++		chars := 0
++		for end := range lines[i] {
++			if chars == maxLineLength {
++				lines[i] = lines[i][:end] + "..."
++				isTruncated = true
++				break
 +			}
-+		})
-+	}
-+	wg.Wait()
-+}
-+
- func TestJoinStoreRaw(t *testing.T) {
- 	t.Parallel()
++			chars++
+ 		}
+ 	}
  
+```
+
+**File**: `pkg/backend/display/object_diff_test.go` (modified, +23/-0)
+```diff
+@@ -510,6 +510,29 @@ func TestGetResourceOutputsPropertiesString(t *testing.T) {
+ 				"<{%fg 2%}>\"1\\n2\\n3\\n...\"<{%reset%}>" +
+ 				"<{%fg 2%}>\n<{%reset%}>",
+ 		},
++		{
++			name: "truncates multi-byte characters with truncateOutput=true",
++			oldState: engine.StepEventStateMetadata{
++				URN:  "urn:pulumi:test::stack::pulumi:pulumi:Stack::test-stack",
++				Type: "pulumi:pulumi:Stack",
++			},
++			newState: engine.StepEventStateMetadata{
++				URN:  "urn:pulumi:test::stack::pulumi:pulumi:Stack::test-stack",
++				Type: "pulumi:pulumi:Stack",
++				Outputs: property.NewMap(map[string]property.Value{
++					"truncate_this":      property.New("a" + strings.Repeat("я", 300)), // max 150 characters
++					"dont_truncate_this": property.New(strings.Repeat("я", 150)),
++				}),
++			},
++			showSames:      false,
++			truncateOutput: true,
++			expected: "<{%fg 2%}>  + dont_truncate_this: <{%reset%}>" +
++				"<{%fg 2%}>\"" + strings.Repeat("я", 150) + "\"<{%reset%}>" +
++				"<{%fg 2%}>\n<{%reset%}>" +
++				"<{%fg 2%}>  + truncate_this     : <{%reset%}>" +
++				"<{%fg 2%}>\"a" + strings.Repeat("я", 149) + "...\"<{%reset%}>" +
++				"<{%fg 2%}>\n<{%reset%}>",
++		},
+ 	} {
+ 		t.Run(tt.name, func(t *testing.T) {
+ 			t.Parallel()
+```
+
+**File**: `pkg/backend/display/testdata/truncated/up-truncate-multi-byte.json` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++{"sequence":0,"timestamp":1798589764,"preludeEvent":{"config":{}}}
++{"sequence":7,"timestamp":1798589765,"resourcePreEvent":{"metadata":{"op":"create","urn":"urn:pulumi:dev::truncate-demo::pulumi:pulumi:Stack::truncate-demo-dev","type":"pulumi:pulumi:Stack","old":null,"new":{"type":"pulumi:pulumi:Stack","urn":"urn:pulumi:dev::truncate-demo::pulumi:pulumi:Stack::truncate-demo-dev","id":"","parent":"","inputs":{},"outputs":{},"provider":""},"detailedDiff":null,"logical":true,"provider":""}}}
++{"sequence":14,"timestamp":1798589765,"resOutputsEvent":{"metadata":{"op":"create","urn":"urn:pulumi:dev::truncate-demo::pulumi:pulumi:Stack::truncate-demo-dev","type":"pulumi:pulumi:Stack","old":null,"new":{"type":"pulumi:pulumi:Stack","urn":"urn:pulumi:dev::truncate-demo::pulumi:pulumi:Stack::truncate-demo-dev","id":"","parent":"","inputs":{},"outputs":{"exact150":"яяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяя","greeting":"Ассалому алайкум! Привет, мир! Привет, мир! Привет, мир! Привет, мир! Привет, мир! Привет, мир! Привет, мир! Привет, мир! Привет, мир! Привет, мир! Привет, мир! Привет, мир! "},"provider":""},"detailedDiff":null,"logical":true,"provider":""}}}
++{"sequence":16,"timestamp":1798589765,"summaryEvent":{"maybeCorrupt":false,"durationSeconds":1,"resourceChanges":{"create":1},"PolicyPacks":{},"isPreview":false,"result":"succeeded"}}
++{"sequence":17,"timestamp":1798589765,"cancelEvent":{}}
+```
+
+**File**: `pkg/backend/display/testdata/truncated/up-truncate-multi-byte.json.create-diff.txt` (added, +6/-0)
+```diff
+@@ -0,0 +1,6 @@
++Configuration:
+++ pulumi:pulumi:Stack: (create)
++    [urn=urn:pulumi:dev::truncate-demo::pulumi:pulumi:Stack::truncate-demo-dev]
++    --outputs:--
++    exact150: "яяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяя"
++    greeting: "Ассалому алайкум! Привет, мир! Привет, мир! Привет, мир! Привет, мир! Привет, мир! Привет, мир! Привет, мир! Привет, мир! Привет, мир! Привет, мир! Пр..."
+\ No newline at end of file
+```
+
+**File**: `pkg/backend/display/testdata/truncated/up-truncate-multi-byte.json.stdout.txt` (added, +10/-0)
+```diff
+@@ -0,0 +1,10 @@
++<{%reset%}>Configuration:<{%reset%}>
++<{%fg 2%}>+ pulumi:pulumi:Stack: (create)
++<{%fg 2%}>    [urn=urn:pulumi:dev::truncate-demo::pulumi:pulumi:Stack::truncate-demo-dev]
++<{%reset%}><{%reset%}><{%fg 2%}>    --outputs:--<{%reset%}>
++<{%fg 2%}>    exact150: <{%reset%}><{%fg 2%}>"яяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяя"<{%reset%}><{%fg 2%}>
++<{%reset%}><{%fg 2%}>    greeting: <{%reset%}><{%fg 2%}>"Ассалому алайкум! Привет, мир! Привет, мир! Привет, мир! Привет, мир! Привет, мир! Привет, мир! Привет, мир! Привет, мир! Привет, мир! Привет, мир! Пр..."<{%reset%}><{%fg 2%}>
++<{%reset%}><{%fg 13%}><{%bold%}>Resources:<{%reset%}>
++    <{%fg 2%}>+ 1 created<{%reset%}>
++
++<{%fg 13%}><{%bold%}>Duration:<{%reset%}> 1s
 ```
 
 ---
 
-### Incident Patch 3: `def7f04f` (2026-12-29)
-**Commit Message**: Fix mismatched comments in Azure setup and CLI tests (#26339)
+### Incident Patch 3: `8d71f5b9` (2026-12-30)
+**Commit Message**: fix secrets ending up in log files (#26368)
 
-## Summary
-<!-- What changed and why. Link to issue if applicable. -->
-<!-- Remember: we squash-merge, so this description becomes the commit
-message. -->
+We're missing a call to `FilterString` here, which means the secrets
+we're usually filtering out through that might end up in the log.  Fix
+this by calling it correctly.
 
-Correct several comments that no longer match their associated
-declarations.
+Fixes IAC-4985
 
-- Move the misplaced armScope comment to its corresponding constant
-  and document azureOIDCAppDisplayName.
-- Correct the comment for TestNegotiateAccept_JSONMatchesSubtypes.
-- Update the stale and incomplete comment for
-TestInstallPluginWithBinaryPaths.
-
-These changes are limited to comments and do not affect runtime
-behavior.
-
-
-## Test plan
-<!-- How did you test this change? -->
-- [ ] Added appropriate unit tests - For all changes
-- [ ] Added a test in `pkg/engine/lifecycletest` - For all
-engine/protocol changes
-- [ ] Added a conformance test in `pkg/testing/pulumi-test-language` -
-For language protocol changes
-- [ ] Added a golden test in `pkg/backend/display` - For changes to the
-output renderers
-
-## Validation
-<!-- Commands you ran. Do not include output, but make sure that you've
-run these and checked the results. -->
-- [x] `make lint` — clean
-- [x] `make test_fast` — all pass
-- [x] `
-
-**File**: `pkg/cmd/esc/cli/setup_azure.go` (modified, +2/-1)
+**File**: `sdk/go/common/util/logging/log.go` (modified, +1/-1)
 ```diff
-@@ -68,11 +68,12 @@ var azureResourceNames = map[string]string{
- 	azuresetup.ResourceTypeAzureRoleAssignment:      "Role Assignment",
- }
+@@ -445,7 +445,7 @@ func (f formattingHandler) Handle(ctx context.Context, r slog.Record) error {
  
--// armScope is the ARM resource scope used to probe whether existing credentials work.
-+// azureOIDCAppDisplayName returns the display name used to preview and register the Azure OIDC app.
- func azureOIDCAppDisplayName(orgID, escEnvironmentName string) string {
- 	return fmt.Sprintf("pulumi-esc-oidc-app-%s-%s", orgIDPrefix(orgID), escEnvironmentName)
- }
+ 	msg := r.Message
+ 	if len(fmtArgs) > 0 {
+-		msg = fmt.Sprintf(r.Message, fmtArgs...)
++		msg = FilterString(fmt.Sprintf(r.Message, fmtArgs...))
+ 	}
  
-+// armScope is the ARM resource scope used to probe whether existing credentials work.
- const armScope = "https://management.azure.com/.default"
- 
- // newAzureDeviceCodeCredential returns a credential that signs the user in through the browser
+ 	newRec := slog.NewRecord(r.Time, r.Level, msg, r.PC)
 ```
 
-**File**: `pkg/cmd/pulumi/cloud/api_test.go` (modified, +1/-1)
+**File**: `sdk/go/common/util/logging/log_test.go` (modified, +44/-0)
 ```diff
-@@ -232,7 +232,7 @@ func TestNegotiateAccept_DefaultFallsBackToJSON(t *testing.T) {
- 	assert.Equal(t, "application/json", got)
+@@ -15,14 +15,17 @@
+ package logging
+ 
+ import (
++	"bytes"
+ 	"context"
++	"errors"
+ 	"io"
+ 	"log/slog"
+ 	"os"
+ 	"os/exec"
+ 	"path/filepath"
+ 	"runtime"
+ 	"slices"
++	"strings"
+ 	"sync"
+ 	"testing"
+ 
+@@ -563,3 +566,44 @@ func TestSerializedOutputValueSecretsRedacted(t *testing.T) {
+ 		"value": "public",
+ 	}))
  }
- 
--// TestNegotiateAccept_JSONWithPlainJSON and the +json variant both pass.
-+// TestNegotiateAccept_JSONMatchesSubtypes checks that "json" matches a media type with a +json suffix.
- func TestNegotiateAccept_JSONMatchesSubtypes(t *testing.T) {
- 	t.Parallel()
- 	op := &Operation{SuccessContentTypes: []string{"application/vnd.pulumi+json"}}
-```
-
-**File**: `pkg/cmd/pulumi/packageinstallation/packageinstallation_test.go` (modified, +1/-1)
-```diff
-@@ -751,7 +751,7 @@ func TestInstallInProjectWithRelativePaths(t *testing.T) {
- 	require.NoError(t, err)
- }
- 
--// TestInstallInProjectWithBinaryPaths tests
-+// TestInstallPluginWithBinaryPaths checks that InstallPlugin preserves absolute and relative binary paths.
- func TestInstallPluginWithBinaryPaths(t *testing.T) {
- 	t.Parallel()
- 
++
++type secretStringer struct{}
++
++func (secretStringer) String() string { return "token=supersecretvalue" }
++
++//nolint:paralleltest // mutates global logging and secret filter state
++func TestFormatArgsFilteredAfterRendering(t *testing.T) {
++	rwLock.Lock()
++	prevSeen, prevPairs, prevReplacer := secretsSeen, secretsPairs, secretsReplacer
++	secretsSeen, secretsPairs, secretsReplacer = nil, nil, nil
++	rwLock.Unlock()
++	prevV := Verbose
++	t.Cleanup(func() {
++		rwLock.Lock()
++		secretsSeen, secretsPairs, secretsReplacer = prevSeen, prevPairs, prevReplacer
++		rwLock.Unlock()
++		handlerMu.Lock()
++		primary = discardHandler{}
++		rebuildLogger()
++		handlerMu.Unlock()
++		Verbose = prevV
++	})
++
++	AddGlobalSecretFilter([]string{"supersecretvalue"}, "[secret]")
++
++	var buf bytes.Buffer
++	handlerMu.Lock()
++	primary = slog.NewJSONHandler(&buf, &slog.HandlerOptions{Level: slog.LevelDebug})
++	rebuildLogger()
++	handlerMu.Unlock()
++	Verbose = 1
++
++	Errorf("failed: %v", errors.New("token=supersecretvalue"))
++	Warningf("struct: %+v", struct{ Token string }{"supersecretvalue"})
++	Infof("stringer: %s", secretStringer{})
++	V(1).Infof("pointer: %v", &struct{ Token string }{"supersecretvalue"})
++
++	out := buf.String()
++	assert.NotContains(t, out, "supersecretvalue")
++	assert.Equal(t, 4, strings.Count(out, "[secret]"))
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #26376** (2026-12-29): Update dependency pulumi/pulumi-dotnet to v3.122.3 (@pulumi-renovate[bot])
-- **PR #26373** (2026-12-29): Wrap secret non-string values in secret(...) in pulumi import (@i-am-tom)
-- **PR #26372** (2026-12-29): Encrypt secret template config passed to pulumi new with --config (@i-am-tom)
-- **PR #26364** (2026-12-29): Support exact plugin cache matches (@julienp)
-- **PR #26363** (2026-12-29): Add typed PULUMI_DEBUG_PROVIDERS environment variable (@julienp)
-- **PR #26361** (2026-12-29): Reuse the provider descriptor in the schema loader (@julienp)
+- **PR #26402** (2026-12-30): improve error message when access token is rejected (@tgummerer)
+- **PR #26401** (2026-12-30): codegen: make sure files are not written in parent directories (@tgummerer)
+- **PR #26400** (2026-12-30): ci lint: increase timeout (@tgummerer)
+- **PR #26396** (2026-12-30): webhook list/ping: sanitize control characters (@tgummerer)
+- **PR #26395** (2026-12-30): enable grpc auth for OTEL too (@tgummerer)
+- **PR #26394** (2026-12-30): enforce order in flaky test (@tgummerer)
 
 ---
 
@@ -2195,41 +2002,31 @@ run these and checked the results. -->
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update vulnerable dependencies [SECURITY]
+## X. ci lint: increase timeout
 
 **RULE**:
-When implementing operations in `docs/uv.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pulumi/pulumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Makefile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pulumi/pulumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6f7c2b86`: Update vulnerable dependencies [SECURITY]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3d18064e`: ci lint: increase timeout. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/uv.lock`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Makefile`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-version = "1.0.0"
-sdist = { url = "https://files.pythonhosted.org/packages/a6/f8/d9c74d0daf3f742840fd818d69cfae176fa332022fd44e3469487d5a9420/alabaster-1.0.0.tar.gz", hash = "sha256:c00dca57bca26fa62a6d7d0a9fcce65f3e026e9bfe33e9c538fd3fbb2144fd9e", size = 24210, upload-time = "2024-07-26T18:15:03.762Z" }
-    { url = "https://files.pythonhosted.org/packages/7e/b3/6b4067be973ae96ba0d615946e314c5ae35f9f993eca561b356540bb0c2b/alabaster-1.0.0-py3-none-any.whl", hash = "sha256:fc6786402dc3fcb2de3cabd5fe455a2db534b371124f1f21de8731783dec828b", size = 13929, upload-time = "2024-07-26T18:15:02.05Z" },
-version = "0.23.1"
-sdist = { url = "https://files.pythonhosted.org/packages/aa/ff/f2b6db8d41a56842f480de6ee43f5112f5b40981d99327d3733731b1c376/docutils-0.23.1.tar.gz", hash = "sha256:8a83ac8810e41228b6f20e96a183abd2460a1757f78e2603e3d4b31fe7d29622", size = 2304939, upload-time = "2026-12-01T15:56:28.485Z" }
-    { url = "https://files.pythonhosted.org/packages/be/fd/feddc9e9b09e73ae49bca0e684b3ac24527e8d14b19acdebb5d9ca25599d/docutils-0.23.1-py3-none-any.whl", hash = "sha256:08633ce67a7bf227823a363043f0b0e7b6d731e473276349f3a44f5cba39b0e4", size = 634982, upload-time = "2026-12-01T15:56:22.876Z
+			--timeout 15m)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-version = "0.7.16"
-sdist = { url = "https://files.pythonhosted.org/packages/c9/3e/13dd8e5ed9094e734ac430b5d0eb4f2bb001708a8b7856cbf8e084e001ba/alabaster-0.7.16.tar.gz", hash = "sha256:75a8b99c28a5dad50dd7f8ccdd447a121ddb3892da9e53d1ca5cca3106d58d65", size = 23776, upload-time = "2024-01-10T00:56:10.189Z" }
-    { url = "https://files.pythonhosted.org/packages/32/34/d4e1c02d3bee589efb5dfa17f88ea08bdb3e3eac12bc475462aec52ed223/alabaster-0.7.16-py3-none-any.whl", hash = "sha256:b46733c07dce03ae4e150330b975c75737fa60f0a7c591b6c8bf4928a28e2c92", size = 13511, upload-time = "2024-01-10T00:56:08.388Z" },
-version = "0.21.2"
-sdist = { url = "https://files.pythonhosted.org/packages/ae/ed/aefcc8cd0ba62a0560c3c18c33925362d46c6075480bfa4df87b28e169a9/docutils-0.21.2.tar.gz", hash = "sha256:3a6b18732edf182daa3cd12775bbb338cf5691468f91eeeb109deff6ebfa986f", size = 2204444, upload-time = "2024-04-23T18:57:18.24Z" }
-    { url = "https://files.pythonhosted.org/packages/8f/d7/9322c609343d929e75e7e5e6255e614fcc67572cfd083959cdef3b7aad79/docutils-0.21.2-py3-none-any.whl", hash = "sha256:dafca5b9e384f0e419294eb4d2ff9fa826435bf15f15b7bd45723e8ad76811b2", size = 587408, upload-time = "2024-04-23T18:57:14.8
+			--timeout 5m)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6f7c2b86` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3d18064e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

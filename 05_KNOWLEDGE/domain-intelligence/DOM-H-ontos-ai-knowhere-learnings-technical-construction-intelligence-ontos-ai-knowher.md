@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-14T18:34:18.782Z",
+  "timestamp": "2026-12-31T10:16:30.097Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-ontos-ai-knowhere-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [ontos-ai-knowhere-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-14T18:34:18.782Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-31T10:16:30.097Z`  
 > **Learning ID**: `LEARN-EVO-ontos-ai-knowhere-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ontos-ai-knowhere-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md`  
 > **Source**: github ([https://github.com/Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere))  
-> **Source Version**: `84a2d464`  
+> **Source Version**: `c808745d`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T18:34:10.022Z  
+> **Timestamp**: 2026-12-31T10:15:55.127Z  
 > **Learning ID**: `learn-github-ontos-ai-knowhere`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T18:34:10.014Z  
+> **Harvest Timestamp**: 2026-12-31T10:15:54.933Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Knowhere extracts, parses, and outputs structured chunks ready for AI Agents and RAG.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 4334 stars
+- **Stars / Engagement**: 4452 stars
 
 ---
 
@@ -146,6 +146,43 @@ def upgrade() -> None:
 
 def downgrade() -> None:
     raise RuntimeError("Retain stable milestone identity for compatible backend rollback")
+
+```
+
+### Core Architecture Module: `apps/api/alembic/versions/7f9d3b5c2a10_add_grep_coverage_state.py`
+```
+"""Record the hourly grep coverage check on each physical grep index."""
+
+from collections.abc import Sequence
+
+import sqlalchemy as sa
+from alembic import op
+
+revision: str = "7f9d3b5c2a10"
+down_revision: str | None = "6e8c2a4b19f0"
+branch_labels: Sequence[str] | None = None
+depends_on: Sequence[str] | None = None
+
+_TABLE: str = "grep_namespace_indexes"
+_COLUMNS: tuple[str, ...] = ("checked_at", "incomplete_since")
+
+
+def _getColumns() -> set[str]:
+    return {str(column["name"]) for column in sa.inspect(op.get_bind()).get_columns(_TABLE)}
+
+
+def upgrade() -> None:
+    existing: set[str] = _getColumns()
+    for name in _COLUMNS:
+        if name not in existing:
+            op.add_column(_TABLE, sa.Column(name, sa.DateTime(timezone=True), nullable=True))
+
+
+def downgrade() -> None:
+    existing: set[str] = _getColumns()
+    for name in reversed(_COLUMNS):
+        if name in existing:
+            op.drop_column(_TABLE, name)
 
 ```
 
@@ -961,59 +998,17 @@ class LoggingMiddleware:
 
 ```
 
-### Core Architecture Module: `apps/api/app/core/middleware/telemetry.py`
-```
-"""Anonymous aggregate telemetry middleware."""
-
-from __future__ import annotations
-
-import time
-
-from starlette.types import ASGIApp, Message, Receive, Scope, Send
-
-from shared.services.telemetry.api_metrics import ApiRequestTelemetryMetrics
-
-
-class ApiTelemetryMiddleware:
-    """Record bounded API request metrics without request payloads or raw paths."""
-
-    def __init__(self, app: ASGIApp, *, metrics: ApiRequestTelemetryMetrics) -> None:
-        self.app = app
-        self.metrics = metrics
-
-    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
-        if scope["type"] != "http":
-            await self.app(scope, receive, send)
-            return
-
-        status_code = 500
-        started_at = time.perf_counter()
-
-        async def send_wrapper(message: Message) -> None:
-            nonlocal status_code
-            if message["type"] == "http.response.start":
-                status_code = int(message.get("status", 500))
-            await send(message)
-
-        try:
-            await self.app(scope, receive, send_wrapper)
-        finally:
-            elapsed_ms = (time.perf_counter() - started_at) * 1000
-            self.metrics.record(status_code=status_code, latency_ms=elapsed_ms)
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #638** (2026-12-17): **[Bug] corpus.outline returns no sections after progressive document parsing completes**
+  *Symptoms*: ## Affected area  Worker, document parsing, retrieval and REST API  ## Summary  After progressive whole-document enrichment succeeds, `corpus.outline` can keep reporting “still being structured” for the active revision. The response is HTTP 200 with no tool error, zero rows, zero references and no continuation. A caller can read the text and still never see the directory.  Expected behavior is to expose the published sections once finalization succeeds. A document that genuinely has only a text baseline should keep its current in-progress response.  ## Reproduction steps  1. In an isolated namespace using progressive ingestion and additive publication, upload a Markdown document with several distinct top-level headings and body text under each. A small document that fits on one page is sufficient. 2. Once the baseline is readable, use `corpus.grep` and `corpus.read` to read a matching chunk. Wait for whole-document enrichment to finish. Check that the active revision has published sections and that progressive finalization and enhancement both report `complete`. 3. Call `POST /api/v2/retrieval/tools/invoke` with the following body, substituting the document ID. Repeat without `limit`.  ```json {   "tool": "corpus.outline",   "arguments": {     "scope": [{ "document_id": "<document-id>" }],     "limit": 50   } } ```  4. Observe the empty response and `payload.details.enrichment_status = "text"`. In paginated mode, `payload.details.nextCursor` is null.  ## Evidence  Reproduced 
+
 - **Issue #618** (2026-12-10): **[Bug]: PDF ingestion aborts when TOC extraction rejects the confirmed start page**
   *Symptoms*: ### Affected area  Worker, document parsing  ### What happened  A PDF processed with the Page Memory track failed during document profiling before indexing began. The TOC confirmation pass accepted page 2 as the start. The extraction pass scanned pages 2–6, classified page 2 as non-TOC, and returned 23 TOC entries from page 3. The boundary check stopped at page 2 and discarded all 23 entries. The job surfaced as an `UNKNOWN` parse failure.  ```text RuntimeError: VLM TOC extractor returned no entries for confirmed TOC pages ```  ### What I expected  When the two passes disagree on the start page, the worker should recover a verified TOC start or continue with the existing no-TOC behavior so the PDF can finish parsing and become searchable.  ### Reproduction steps  Use a PDF profiling fixture with stubbed VLM responses to reproduce the sequence observed in the worker logs.  1. Return page 2 as the confirmed TOC start. 2. For the extraction batch over pages 2–6, mark page 3 as TOC with entries and mark pages 2, 4, 5, and 6 as non-TOC. 3. Run Page Memory profiling. The boundary check keeps zero TOC entries, and the document-processing job fails before indexing.  ### Additional context  Observed on a hosted production retry on December 9, 2026. Related issue #321 records a JSON decoding error with the same final exception.
-
-- **Issue #501** (2026-11-06): **[Bug]: V2 full ingestion omits page images for short scanned PDFs**
-  *Symptoms*: ## Affected area  REST API, Worker, Document parsing  ## Summary  A one-page, image-only PDF without a table of contents completed a V2 full ingestion job with status `done`. Knowhere classified it as scanned, then used the whole-document path. The result contained one `page` chunk with an empty body, zero page images, and no page asset references. A downstream agent received no content from which to read the scanned fields.  Scanned PDFs should use page-based processing regardless of page count and expose readable page images with page references. A short, text-based PDF without a table of contents can continue to use the whole-document path.  ## Reproduction steps  1. Create a one-page PDF containing only a raster image with legible synthetic text. Use a PDF without a table of contents or a selectable text layer. 2. Submit it through `POST /v2/jobs` with `ingestion_mode: "full"` and complete the file upload. 3. Wait for `done`, then inspect the result archive and published document chunks. Check whether the page chunk contains a page image reference and whether the referenced image is readable.  ## Acceptance criteria  - A one-page scanned PDF produces a readable image for page 1, with its reference available in the published chunks and its image included in the result archive. - Scanned PDFs use page-based processing on both sides of the five-page threshold. - A short, text-based PDF without a table of contents still returns its original text through the whole-document pat
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1030,509 +1025,840 @@ class ApiTelemetryMiddleware:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `84a2d464` (2026-12-14)
-**Commit Message**: Fuse retrieval channels by equal-weight reciprocal rank (#628)
+### Incident Patch 1: `752fb8fe` (2026-12-31)
+**Commit Message**: fix(api): isolate foreground timing and distinguish cancelled connections
 
-Knowhere merged its retrieval lists with 1 / (60 + rank) and unequal
-weights (path 1, content 2, page image 1.5), and the lexical channel's
-weight 3 reused the path and content weights a second time. A page found
-only by its image scored below the twelfth lexical hit, so it never
-reached Hipo whenever the lexical channel filled its slots.
+Exclude detached activity and hit statistics from the request clock. Record successful connections, failed attempts and reused checkouts separately. Exercise mixed reuse and cancellation as well as a contending background task.
 
-All three merges now add 1 / rank (rank counted from 1) with every list
-weighted equally, as Memento and Hipo already do: path and content in
-the PostgreSQL map-unit scorer, the same pair in the native lexical
-backend, and the lexical and page-image channels. The constants and the
-NAV_MAP_* / NAV_DISCOVERY_* overrides they fed are removed.
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `apps/api/tests/unit/test_additive_visual_discovery.py` (modified, +38/-0)
+**File**: `apps/api/tests/contract/test_retrieval_timing.py` (modified, +100/-31)
 ```diff
-@@ -91,6 +91,44 @@ async def visual(db: AsyncSession, **kwargs: object) -> visual_discovery.Discove
-     assert similarity == {"both": 0.64, "words-only": None, "page-only": 0.58}
+@@ -2,12 +2,15 @@
+ 
+ import asyncio
+ import time
+-from collections.abc import Iterator
++from collections.abc import AsyncIterator, Iterator
+ from unittest.mock import AsyncMock, Mock
+ 
+ import pytest
++import pytest_asyncio
+ from loguru import logger
++from sqlalchemy import text
+ from sqlalchemy.engine import make_url
++from sqlalchemy.ext.asyncio import AsyncEngine
+ from starlette.types import ASGIApp, Receive, Scope, Send
+ 
+ from shared.testing.contract_runtime import PostgreSQLProcess, get_contract_database_url
+@@ -99,11 +102,10 @@ async def reject(scope: Scope, receive: Receive, send: Send) -> None:
+     assert not rejected["cancelled"] and rejected["stages"] == {}
  
  
-+@pytest.mark.asyncio
-+async def test_page_only_hit_survives_a_full_text_channel(monkeypatch: pytest.MonkeyPatch) -> None:
-+    """Text and page channels weigh equally: a page-only first hit outranks lower text hits."""
-+    monkeypatch.setattr(visual_discovery.settings, "KNOWHERE_LEXICAL_BACKEND", "opensearch")
-+    monkeypatch.setattr(visual_discovery.settings, "VISUAL_RETRIEVAL_ENABLED", True)
-+
-+    async def text(db: AsyncSession, **kwargs: object) -> visual_discovery.DiscoveryResult:
-+        return visual_discovery.DiscoveryResult(status="discovery_done", payload={"fused_rows": [
-+            {"document_id": "doc", "chunk_id": "both", "chunk_type": "text"},
-+            {"document_id": "doc", "chunk_id": "words-second", "chunk_type": "text"},
-+            {"document_id": "doc", "chunk_id": "words-third", "chunk_type": "text"},
-+        ]}, latency_ms=1)
-+
-+    async def canSearch(db: AsyncSession, **kwargs: object) -> bool:
-+        return True
-+
-+    async def visual(db: AsyncSession, **kwargs: object) -> visual_discovery.DiscoveryResult:
-+        return visual_discovery.DiscoveryResult(status="discovery_done", payload={"fused_rows": [
-+            {"document_id": "doc", "chunk_id": "page-only", "chunk_type": "text", "page_similarity": 0.61},
-+            {"document_id": "doc", "chunk_id": "both", "chunk_type": "text", "page_similarity": 0.55},
-+        ]}, latency_ms=1)
-+
-+    monkeypatch.setattr(visual_discovery, "map_unit_discovery", text)
-+    monkeypatch.setattr(visual_discovery, "has_visual_query_embeddings", canSearch)
-+    monkeypatch.setattr(visual_discovery, "visual_page_discovery", visual)
-+    engine = create_async_engine("postgresql+asyncpg://unused:unused@127.0.0.1:1/unused")
+-@pytest.mark.asyncio
+-async def test_connection_creation_reuse_and_contention(
+-    monkeypatch: pytest.MonkeyPatch, records: list[dict], postgresql_proc: PostgreSQLProcess
+-) -> None:
+-    from sqlalchemy import text
++@pytest_asyncio.fixture
++async def engine(
++    monkeypatch: pytest.MonkeyPatch, postgresql_proc: PostgreSQLProcess
++) -> AsyncIterator[AsyncEngine]:
+     from shared.core import database as database_module
+ 
+     url = make_url(get_contract_database_url(postgresql_proc)).set(database="postgres")
+@@ -112,36 +114,103 @@ async def test_connection_creation_reuse_and_contention(
+     monkeypatch.setattr(database_module.settings, "DB_MAX_OVERFLOW", 0)
+     monkeypatch.setattr(database_module, "is_async_database_pool_disabled", False)
+     engine = database_module._createApiEngine(statementTimeoutMs=3000, commandTimeoutSeconds=3)
 +    try:
-+        async with AsyncSession(engine) as session:
-+            result = await visual_discovery.hybrid_discovery(session, user_id="user",
-+                namespace="equal-channels", query="a chart", top_k=3)
++        yield engine
 +    finally:
 +        await engine.dispose()
+ 
 +
-+    rows = result.payload["fused_rows"]
-+    assert [row["chunk_id"] for row in rows] == ["both", "page-only", "words-second"]
-+    assert [row["score"] for row in rows] == pytest.approx([1.5, 1.0, 0.5])
++@pytest.mark.asyncio
++async def test_connection_creation_reuse_and_contention(
++    engine: AsyncEngine, records: list[dict]
++) -> None:
+     async def query(scope: Scope, receive: Receive, send: Send) -> None:
+         async with engine.connect() as connection:
+             assert await connection.scalar(text("select 1")) == 1
+         await send({"type": "http.response.start", "status": 200})
+ 
+-    try:
+-        await request(query)
+-        await request(query)
+-        async with engine.connect():
+-            waiting = asyncio.create_task(request(query))
+-            await asyncio.sleep(0.06)
+-            assert not waiting.done()
+-        await asyncio.wait_for(waiting, timeout=3)
+-        cold, warm, contended = records
+-        assert cold["connect_count"] == 1 and cold["connect_ms"] > 0
+-        assert cold["pool_wait_count"] == warm["pool_wait_count"] == 0
+-        assert warm["connect_count"] == contended["connect_count"] == 0
+-        assert warm["checkout_count"] == 1 and warm["sql_ms"] > 0
+-        assert warm["stages"]["outside_stages"]["sql_max_ms"] > 0
+-        assert contended["pool_wait_count"] == 1 and contended["pool_wait_ms"] >= 40
++    await request(query)
++    await request(query)
++    async with engine.connect():
++        waiting = asyncio.create_task(request(query))
++        await asyncio.sleep(0.06)
++        assert not waiting.done()
++    await asyncio.wait_for(waiting, timeout=3)
++    cold, warm, contended = records
++    assert cold["connect_count"] == 1 and cold["connect_ms"] > 0
++    assert cold["reuse_count"] == cold["connect_failed_count"] == 0
++    assert warm["reuse_count"] == contended["reuse_count"] == 1
++    assert cold["pool_wait_count"] == warm["pool_wait_count"] == 0
++    assert warm["connect_count"] == contended["connect_count"] == 0
++    assert warm["checkout_count"] == 1 and warm["sql_ms"] > 0
++    assert warm["stages"]["outside_stages"]["sql_max_ms"] > 0
++    assert contended["pool_wait_count"] == 1 and contended["pool_wait_ms"] >= 40
++    async with engine.connect():
++        cancelled = asyncio.create_task(request(query))
++        await asyncio.sleep(0.03)
++        cancelled.cancel()
++        with pytest.raises(asyncio.CancelledError):
++            await cancelled
++    assert records[-1]["cancelled"] and records[-1]["pool_wait_count"] == 1
++    assert records[-1]["checkout_count"] == records[-1]["connect_count"] == 0
++    await request(query)
++    assert records[-1]["pool_wait_count"] == 0
 +
 +
- @pytest.mark.asyncio
- async def test_public_response_names_the_page_embedding_model_only_with_page_similarity() -> None:
-     from shared.services.ai.embedding import resolve_embedding_model
++@pytest.mark.asyncio
++async def test_cancelled_connect_is_separate_from_successful_reuse(
++    engine: AsyncEngine, records: list[dict], monkeypatch: pytest.MonkeyPatch
++) -> None:
++    async with engine.connect():
++        pass
++
++    async def query(scope: Scope, receive: Receive, send: Send) -> None:
++        async with engine.connect() as connection:
++            assert await connection.scalar(text("select 1")) == 1
++        await engine.dispose()
++        monkeypatch.setattr(engine.sync_engine.dialect, "connect", Mock(side_effect=asyncio.CancelledError))
+         async with engine.connect():
+-            cancelled = asyncio.create_task(request(query))
+-            await asyncio.sleep(0.03)
+-            cancelled.cancel()
+-            with pytest.raises(asyncio.CancelledError):
+-                await cancelled
+-        assert records[-1]["cancelled"] and records[-1]["pool_wait_count"
 ```
 
-**File**: `packages/shared-python/shared/services/retrieval/lexical/searchplan.py` (modified, +3/-2)
+**File**: `packages/shared-python/shared/core/database_timing.py` (modified, +14/-3)
 ```diff
-@@ -111,8 +111,9 @@ def fuseChannels(bodies: tuple[object, object], *, buildIds: tuple[str, ...] | N
-                         native.source.model_dump(exclude={"buildId"})
-                     ),
-                     buildId=native.source.buildId,
--                    score=(previous.score if previous else 0)
--                    + (1 if channelNumber == 0 else 2) / (60 + rank + 1),
-+                    # Reciprocal rank fusion: 1 / rank (rank counted from 1),
-+                    # path and content channels weighted equally.
-+                    score=(previous.score if previous else 0) + 1 / (rank + 1),
-                     pathRank=rank
-                     if channelNumber == 0
-                     else previous.pathRank
+@@ -48,15 +48,26 @@ def connect(
+             return None
+         started = perf_counter()
+         try:
+-            return dialect.connect(*args, **params)
+-        finally:
+-            timing.add("connect", started)
++            connection = dialect.connect(*args, **params)
++        except BaseException:
++            # Include driver cancellation, then propagate it without alteration.
++            timing.add("connect_failed", started)
++            raise
++        timing.add("connect", started)
++        return connection
+ 
+     @event.listens_for(engine, "checkout")
+     def checkout(connection: object, record: ConnectionPoolEntry, proxy: PoolProxiedConnection) -> None:
++        # SQLAlchemy clears info when the physical connection is replaced.
++        # A warm-up or background task can be the first borrower.
++        reused = "knowhere_checked_out" in record.info
++        if not reused:
++            record.info["knowhere_checked_out"] = True
+         timing = current_timing()
+         if timing is not None:
+             timing.totals["checkout_count"] = timing.totals.get("checkout_count", 0) + 1
++            if reused:
++                timing.totals["reuse_count"] = timing.totals.get("reuse_count", 0) + 1
+ 
+     @event.listens_for(engine, "before_cursor_execute")
+     def start_sql(connection: object, cursor: object, statement: str, parameters: object,
 ```
 
-**File**: `packages/shared-python/shared/services/retrieval/scoring/knowhere_hybrid.py` (modified, +5/-39)
+**File**: `packages/shared-python/shared/core/retrieval_timing.py` (modified, +12/-1)
 ```diff
-@@ -9,17 +9,12 @@
- from __future__ import annotations
- 
- import math
--import os
- from dataclasses import dataclass
- from collections.abc import Callable, Generator
--from typing import Dict, List, Mapping, Optional, Sequence, Tuple
-+from typing import Dict, List, Mapping, Optional, Sequence
- 
- from shared.services.retrieval.publication_preparation_cache import PublicationPreparationCache
- 
--RRF_K = 60
--CHANNEL_WEIGHT_PATH = 1.0
--CHANNEL_WEIGHT_CONTENT = 2.0
--CHANNEL_WEIGHT_VISUAL = 1.5
- # Persisted map-unit token format. Bump when tokenizer semantics change.
- # v1: character-level CJK regex. v2: word-level jieba (text_utils).
- MAP_UNIT_INDEX_FORMAT_VERSION = 2
-@@ -87,29 +82,6 @@ def build_term_search_text(content: str, *, path_text: Optional[str] = None) ->
-     return combined
+@@ -59,6 +59,16 @@ def current_timing() -> _RequestTiming | None:
+     return timing if timing is not None and not timing.closed else None
  
  
--def map_channel_weights() -> Tuple[float, float]:
--    """Path and content weights for persisted map scoring."""
--    path_w = float(
--        os.environ.get(
--            "NAV_MAP_CHANNEL_WEIGHT_PATH",
--            os.environ.get(
--                "NAV_DISCOVERY_CHANNEL_WEIGHT_PATH", str(CHANNEL_WEIGHT_PATH)
--            ),
--        ).strip()
--        or CHANNEL_WEIGHT_PATH
--    )
--    content_w = float(
--        os.environ.get(
--            "NAV_MAP_CHANNEL_WEIGHT_CONTENT",
--            os.environ.get(
--                "NAV_DISCOVERY_CHANNEL_WEIGHT_CONTENT", str(CHANNEL_WEIGHT_CONTENT)
--            ),
--        ).strip()
--        or CHANNEL_WEIGHT_CONTENT
--    )
--    return path_w, content_w
--
--
- def _score_streaming_units(
-     units: Sequence["_StreamingManyUnit"],
-     *,
-@@ -138,19 +110,13 @@ def _score_streaming_units(
-     ]
-     path_rows.sort(key=lambda item: (-item[0], item[1]))
-     content_rows.sort(key=lambda item: (-item[0], item[1]))
--    path_weight, content_weight = map_channel_weights()
--    rrf_k = int(
--        os.environ.get(
--            "NAV_MAP_RRF_K",
--            os.environ.get("NAV_DISCOVERY_RRF_K", str(RRF_K)),
--        ).strip()
--        or RRF_K
--    )
-+    # Reciprocal rank fusion: each list adds 1 / rank (rank counted from 1),
-+    # both lists weighted equally.
-     fused: Dict[str, float] = {unit_id: 0.0 for unit_id in unit_ids}
-     for rank, (_score, unit_id) in enumerate(path_rows):
--        fused[unit_id] = fused.get(unit_id, 0.0) + path_weight / (rrf_k + rank + 1)
-+        fused[unit_id] = fused.get(unit_id, 0.0) + 1.0 / (rank + 1)
-     for rank, (_score, unit_id) in enumerate(content_rows):
--        fused[unit_id] = fused.get(unit_id, 0.0) + content_weight / (rrf_k + rank + 1)
-+        fused[unit_id] = fused.get(unit_id, 0.0) + 1.0 / (rank + 1)
-     return {unit_id: round(score, 6) for unit_id, score in fused.items()}
- 
- 
++@contextmanager
++def exclude_background_timing() -> Iterator[None]:
++    """Keep unrelated trace context when spawning work outside the response path."""
++    token = _request.set(None)
++    try:
++        yield
++    finally:
++        _request.reset(token)
++
++
+ def measure_stage(
+     name: str,
+ ) -> Callable[
+@@ -116,7 +126,8 @@ def sample() -> None:
+         lag = max(timing.maximum_lag, loop.time() - deadline)
+         totals = {key: round(value, 2) for key, value in timing.totals.items()}
+         totals.setdefault("checkout_count", 0)
+-        for operation in ("connect", "pool_wait", "acquire", "sql"):
++        totals.setdefault("reuse_count", 0)
++        for operation in ("connect", "connect_failed", "pool_wait", "acquire", "sql"):
+             totals.setdefault(operation + "_count", 0)
+             totals.setdefault(operation + "_ms", 0)
+         status_code = 499 if cancelled else status()
 ```
 
-**File**: `packages/shared-python/shared/services/retrieval/search/visual_discovery.py` (modified, +4/-13)
+**File**: `packages/shared-python/shared/services/retrieval/stats/recorder.py` (modified, +3/-1)
 ```diff
-@@ -28,12 +28,6 @@
-     normalize_chunk_type,
- )
- from shared.services.retrieval.lexical.scope import LexicalScope
--from shared.services.retrieval.scoring.knowhere_hybrid import (
--    CHANNEL_WEIGHT_CONTENT,
--    CHANNEL_WEIGHT_PATH,
--    CHANNEL_WEIGHT_VISUAL,
--    RRF_K,
--)
- from shared.services.retrieval.search.map_unit_discovery import (
-     DiscoveryResult,
-     _as_metadata_dict,
-@@ -738,16 +732,15 @@ async def runVisual(visualDb: AsyncSession) -> DiscoveryResult:
-         visual_result.has_unhydrated_hits = lexical_result.has_unhydrated_hits
-         return visual_result
+@@ -8,6 +8,7 @@
+ from loguru import logger
+ from sqlalchemy.ext.asyncio import AsyncSession
  
--    lexical_weight = CHANNEL_WEIGHT_PATH + CHANNEL_WEIGHT_CONTENT
-+    # Reciprocal rank fusion: each channel adds 1 / rank (rank counted from 1),
-+    # the lexical and visual channels weighted equally.
-     rrf_scores: dict[tuple[str, str], float] = {}
-     rows_by_key: dict[tuple[str, str], dict[str, Any]] = {}
++from shared.core.retrieval_timing import exclude_background_timing
+ from shared.services.retrieval.stats.active_days import record_active_day, utc_day
+ from shared.services.retrieval.stats.service import record_document_usage, record_retrieval_hits
  
-     for rank, row in enumerate(lexical_rows):
-         key = _stored_chunk_key(row)
-         rows_by_key[key] = dict(row)
--        rrf_scores[key] = rrf_scores.get(key, 0.0) + lexical_weight / (
--            RRF_K + rank + 1
--        )
-+        rrf_scores[key] = rrf_scores.get(key, 0.0) + 1.0 / (rank + 1)
+@@ -52,7 +53,8 @@ def schedule_active_day_update(*, user_id: str, namespace: str) -> None:
  
-     for rank, row in enumerate(visual_rows):
-         key = _stored_chunk_key(row)
-@@ -757,9 +750,7 @@ async def runVisual(visualDb: AsyncSession) -> DiscoveryResult:
-             _copy_matched_page_nums(rows_by_key[key], row)
-             if "page_similarity" in row:
-                 rows_by_key[key]["page_similarity"] = row["page_similarity"]
--        rrf_scores[key] = rrf_scores.get(key, 0.0) + CHANNEL_WEIGHT_VISUAL / (
--            RRF_K + rank + 1
--        )
-+        rrf_scores[key] = rrf_scores.get(key, 0.0) + 1.0 / (rank + 1)
- 
-     ranked_keys = sorted(
-         rrf_scores,
-```
-
-**File**: `packages/shared-python/shared/tests/test_opensearch_lexical_index.py` (modified, +2/-1)
-```diff
-@@ -55,7 +55,8 @@ def test_written_build_is_search_visible_without_a_manual_refresh() -> None:
-         assert hits[0].unit.unitId == "unit-first"
-         assert hits[0].unit.revisionId == "revision-first"
-         assert hits[0].buildId == "build-first"
--        assert hits[0].score == pytest.approx(3 / 61)
-+        # First in both the path and content channels: 1 / 1 + 1 / 1.
-+        assert hits[0].score == pytest.approx(2.0)
-     finally:
-         response: httpx.Response = httpx.delete(
-             f"{endpoint}/{index.indexName}", timeout=15, trust_env=False
-```
-
-**File**: `packages/shared-python/shared/tests/test_retrieval_rank_fusion.py` (added, +82/-0)
-```diff
-@@ -0,0 +1,82 @@
-+"""Path and content rankings fuse by equal-weight reciprocal rank (1 / rank)."""
-+
-+from __future__ import annotations
-+
-+import pytest
-+
-+from shared.services.retrieval.lexical.searchplan import NativeSearchPlan
-+from shared.services.retrieval.scoring.knowhere_hybrid import (
-+    PersistedBm25Stats,
-+    PersistedScoreCorpus,
-+    PersistedScoreUnit,
-+    score_persisted_corpus_many,
-+)
-+
-+
-+def _unit(unit_id: str, *, path: int, content: int) -> PersistedScoreUnit:
-+    return PersistedScoreUnit(
-+        unit_id=unit_id,
-+        path_length=4,
-+        content_length=4,
-+        path_frequencies={"chart": path} if path else {},
-+        content_frequencies={"chart": content} if content else {},
-+    )
-+
-+
-+def _stats(document_frequency: int) -> PersistedBm25Stats:
-+    return PersistedBm25Stats(
-+        document_count=5,
-+        total_length=20,
-+        document_frequency={"chart": document_frequency},
-+        average_idf=1.0,
-+    )
-+
-+
-+def test_persisted_scorer_weights_path_and_content_equally() -> None:
-+    corpus = PersistedScoreCorpus(
-+        units=[
-+            _unit("both", path=2, content=2),
-+            _unit("path-only", path=1, content=0),
-+            _unit("content-only", path=0, content=1),
-+            _unit("neither", path=0, content=0),
-+        ],
-+        path_stats=_stats(2),
-+        content_stats=_stats(2),
-+    )
-+
-+    scores = score_persisted_corpus_many(corpus, ["chart"])["chart"]
-+
-+    assert scores == {"both": 2.0, "path-only": 0.5, "content-only": 0.5, "neither": 0.0}
-+
-+
-+def _channel(*unit_ids: str) -> dict[str, object]:
-+    return {
-+        "timed_out": False,
-+        "_shards": {"failed": 0},
-+        "hits": {"hits": [
-+            {
-+                "_id": unit_id,
-+                "_score": 1.0,
-+                "_source": {
-+                    "documentId": "doc",
-+                    "revisionId": "revision",
-+                    "unitId": unit_id,
-+                    "sectionId": f"section-{unit_id}",
-+                    "buildId": "build",
-+                },
-+            }
-+            for unit_id in unit_ids
-+        ]},
-+    }
-+
-+
-+def test_native_channels_weight_path_and_content_equally() -> None:
-+    hits = NativeSearchPlan.fuseChannels(
-+        (_channel("both", "path-only"), _channel("both", "content-only")),
-+        buildIds=("build",),
-+        limit=10,
-+    )
-+
-+    scores = {hit.unit.unitId: hit.score for hit in hits}
-+    assert scores == pytest.approx({"both": 2.0, "path-only": 0.5, "content-only": 0.5})
-+    assert hits[0].unit.unitId == "both"
+ def _schedule_best_effort(record: Callable[[AsyncSession], Awaitable[Any]], *, name: str) -> None:
+     try:
+-        task = asyncio.create_task(_record_best_effort(record), name=name)
++        with exclude_background_timing():
++            task = asyncio.create_task(_record_best_effort(record), name=name)
+         _pending_retrieval_hit_stat_tasks.add(task)
+         task.add_done_callback(_finalize_retrieval_hit_stats_task)
+     except Exception as exc:
 ```
 
 ---
 
-### Incident Patch 2: `d732bafb` (2026-12-13)
-**Commit Message**: Return the page-image similarity with each visual hit (#627)
+### Incident Patch 2: `b9abd84d` (2026-12-31)
+**Commit Message**: feat(api): trace retrieval stages, database waits and event loop lag
 
-Retrieval already computed the cosine similarity of the query with each
-page image, but only a rank-based score that is rescaled within one call
-left the service. Keep the similarity of a chunk's best page as
-page_similarity through fusion, ranking and assembly, return it on each
-result, and name the embedding model that produced it once in the
-response as page_embedding_model. Results without a page-image score do
-not carry either field.
+Emit one request-scoped timing event for successful, failed and cancelled retrievals. Separate physical connections from queue waits and cover contention with a real PostgreSQL pool.
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `apps/api/app/api/v1/routes/retrieval.py` (modified, +13/-1)
+**File**: `apps/api/app/api/v1/routes/retrieval.py` (modified, +2/-0)
 ```diff
-@@ -179,7 +179,12 @@ class RetrievalQueryResponse(BaseModel):
+@@ -10,6 +10,7 @@
+ from pydantic import BaseModel, Field, field_validator
+ from sqlalchemy.ext.asyncio import AsyncSession
+ 
++from shared.core.retrieval_timing import measure_stage
+ from shared.core.database import get_db
+ from shared.models.schemas.llm_config import LLMConfig
+ from shared.models.schemas.retrieval_namespace import normalize_retrieval_namespace
+@@ -214,6 +215,7 @@ class RetrievalQueryResponse(BaseModel):
      )
-     results: list[dict] = Field(
-         default_factory=list,
--        description="Raw path chunks for debug. Content keeps placeholders; composed parts live on evidence.",
-+        description=(
-+            "Raw path chunks for debug. Content keeps placeholders; composed parts live on evidence. "
-+            "A chunk found by page-image search carries page_similarity: the cosine similarity of "
-+            "the query with its best page image, comparable across calls with the same "
-+            "page_embedding_model. score is rescaled within one call and is not."
-+        ),
-     )
-     stop_reason: str | None = None
-     failure_reason: str | None = None
-@@ -198,6 +203,13 @@ class RetrievalQueryResponse(BaseModel):
-             "tokens_used."
-         ),
-     )
-+    page_embedding_model: str | None = Field(
-+        default=None,
-+        description=(
-+            "Present when a result carries page_similarity: the embedding "
-+            "model that compared the query with the page images."
-+        ),
-+    )
  
  
++@measure_stage("handler")
  async def execute_retrieval_query(
+     payload: RetrievalQueryRequest,
+     current_user: CurrentUser,
 ```
 
-**File**: `apps/api/tests/unit/test_additive_visual_discovery.py` (modified, +69/-0)
+**File**: `apps/api/app/core/middleware/telemetry.py` (modified, +10/-1)
 ```diff
-@@ -38,3 +38,72 @@ async def visual(db: AsyncSession, **kwargs: object) -> visual_discovery.Discove
-             assert [row["chunk_id"] for row in result.payload["fused_rows"]] == ["matching-page"]
-     finally:
-         await engine.dispose()
+@@ -3,9 +3,11 @@
+ from __future__ import annotations
+ 
+ import time
++from contextlib import nullcontext
+ 
+ from starlette.types import ASGIApp, Message, Receive, Scope, Send
+ 
++from shared.core.retrieval_timing import current_timing, observe_retrieval
+ from shared.services.telemetry.api_metrics import ApiRequestTelemetryMetrics
+ 
+ 
+@@ -28,10 +30,17 @@ async def send_wrapper(message: Message) -> None:
+             nonlocal status_code
+             if message["type"] == "http.response.start":
+                 status_code = int(message.get("status", 500))
++                if (timing := current_timing()) is not None:
++                    timing.totals["response_start_ms"] = (time.perf_counter() - timing.started) * 1000
+             await send(message)
+ 
++        is_query = scope.get("method") == "POST" and scope.get("path", "").rstrip("/") in {
++            "/v1/retrieval/query", "/v2/retrieval/query",
++            "/api/v1/retrieval/query", "/api/v2/retrieval/query",
++        }
+         try:
+-            await self.app(scope, receive, send_wrapper)
++            with observe_retrieval(lambda: status_code) if is_query else nullcontext():
++                await self.app(scope, receive, send_wrapper)
+         finally:
+             elapsed_ms = (time.perf_counter() - started_at) * 1000
+             self.metrics.record(status_code=status_code, latency_ms=elapsed_ms)
+```
+
+**File**: `apps/api/tests/contract/test_retrieval_timing.py` (added, +147/-0)
+```diff
+@@ -0,0 +1,147 @@
++"""Request timing at the API boundary, including unsuccessful requests."""
++
++import asyncio
++import time
++from collections.abc import Iterator
++from unittest.mock import AsyncMock, Mock
++
++import pytest
++from loguru import logger
++from sqlalchemy.engine import make_url
++from starlette.types import ASGIApp, Receive, Scope, Send
++
++from shared.testing.contract_runtime import PostgreSQLProcess, get_contract_database_url
 +
 +
-+class _VisualRow:
-+    def __init__(self, **mapping: object) -> None:
-+        self._mapping = mapping
-+
-+
-+def test_visual_hit_keeps_its_best_page_similarity() -> None:
-+    rows = visual_discovery._aggregate_visual_page_hits([
-+        _VisualRow(document_id="doc", chunk_id="scan", page_num=3, similarity=0.71),
-+        _VisualRow(document_id="doc", chunk_id="scan", page_num=4, similarity=0.52),
-+    ])
-+
-+    assert len(rows) == 1
-+    assert rows[0]["page_similarity"] == 0.71
-+    assert rows[0]["matched_page_nums"] == [3, 4]
-+
-+
-+@pytest.mark.asyncio
-+async def test_fusion_keeps_page_similarity_only_on_visual_hits(monkeypatch: pytest.MonkeyPatch) -> None:
-+    monkeypatch.setattr(visual_discovery.settings, "KNOWHERE_LEXICAL_BACKEND", "opensearch")
-+    monkeypatch.setattr(visual_discovery.settings, "VISUAL_RETRIEVAL_ENABLED", True)
-+
-+    async def text(db: AsyncSession, **kwargs: object) -> visual_discovery.DiscoveryResult:
-+        return visual_discovery.DiscoveryResult(status="discovery_done", payload={"fused_rows": [
-+            {"document_id": "doc", "chunk_id": "both", "chunk_type": "text"},
-+            {"document_id": "doc", "chunk_id": "words-only", "chunk_type": "text"},
-+        ]}, latency_ms=1)
-+
-+    async def canSearch(db: AsyncSession, **kwargs: object) -> bool:
-+        return True
-+
-+    async def visual(db: AsyncSession, **kwargs: object) -> visual_discovery.DiscoveryResult:
-+        return visual_discovery.DiscoveryResult(status="discovery_done", payload={"fused_rows": [
-+            {"document_id": "doc", "chunk_id": "both", "chunk_type": "text", "page_similarity": 0.64},
-+            {"document_id": "doc", "chunk_id": "page-only", "chunk_type": "text", "page_similarity": 0.58},
-+        ]}, latency_ms=1)
-+
-+    monkeypatch.setattr(visual_discovery, "map_unit_discovery", text)
-+    monkeypatch.setattr(visual_discovery, "has_visual_query_embeddings", canSearch)
-+    monkeypatch.setattr(visual_discovery, "visual_page_discovery", visual)
-+    engine = create_async_engine("postgresql+asyncpg://unused:unused@127.0.0.1:1/unused")
++@pytest.fixture
++def records() -> Iterator[list[dict]]:
++    entries: list[dict] = []
++    sink = logger.add(
++        lambda message: entries.append(message.record["extra"]),
++        filter=lambda record: record["message"].startswith("Retrieval timing"),
++    )
 +    try:
-+        async with AsyncSession(engine) as session:
-+            result = await visual_discovery.hybrid_discovery(session, user_id="user",
-+                namespace="similarity", query="a chart", top_k=5)
++        yield entries
 +    finally:
-+        await engine.dispose()
++        logger.remove(sink)
 +
-+    similarity = {row["chunk_id"]: row.get("page_similarity") for row in result.payload["fused_rows"]}
-+    assert similarity == {"both": 0.64, "words-only": None, "page-only": 0.58}
++
++async def request(app: ASGIApp, path: str = "/v2/retrieval/query") -> AsyncMock:
++    from app.core.middleware.telemetry import ApiTelemetryMiddleware
++
++    send = AsyncMock()
++    middleware = ApiTelemetryMiddleware(app, metrics=Mock())
++    scope: Scope = {"type": "http", "method": "POST", "path": path, "query_string": b"private"}
++    await middleware(scope, AsyncMock(), send)
++    return send
 +
 +
 +@pytest.mark.asyncio
-+async def test_public_response_names_the_page_embedding_model_only_with_page_similarity() -> None:
-+    from shared.services.ai.embedding import resolve_embedding_model
++async def test_completed_query_measures_blocking_and_preserves_response(records: list[dict]) -> None:
++    async def respond(scope: Scope, receive: Receive, send: Send) -> None:
++        from shared.services.retrieval.execution.response_projection import project_public_retrieval_response
++
++        result = await project_public_retrieval_response({"query": "private", "results": []})
++        assert result["query"] == "private" and result["results"] == []
++        time.sleep(0.09)  # Block through one sampling deadline without yielding.
++        await send({"type": "http.response.start", "status": 200})
++        await send({"type": "http.response.body", "body": b"private"})
++
++    send = await request(respond)
++    send.assert_awaited_with({"type": "http.response.body", "body": b"private"})
++    [entry] = records
++    assert entry["status_code"] == 200
++    assert entry["elapsed_ms"] >= 85
++    assert 85 <= entry["response_start_ms"] <= entry["elapsed_ms"]
++    assert entry["loop_lag_max_ms"] >= 30
++    assert entry["stages"]["projection"]["count"] == 1
++    assert "private" not in str(entry)
++
++
++@pytest.mark.asyncio
++async def test_cancelled_query_records_partial_work_and_propagates(
++    records: list[dict], monkeypatch: pytest.MonkeyPatch
++) -> None:
++    from shared.services.retrieval.execution import response_projection
++
++    monkeypatch.setattr(
++        response_projection, "enrich_rows_with_retrieval_asset_url", AsyncMock(side_effect=asyncio.CancelledError)
++    )
++
++    async def cancel(scope: Scope, receive: Receive, send: Send) -> None:
++        await response_projection.project_public_retrieval_response({"results": []})
++
++    for path in ("/health", "/v1/retrieval/query"):
++        with pytest.raises(asyncio.CancelledError):
++            await request(cancel, path)
++    [entry] = records
++    assert entry["cancelled"] is True
++    assert entry["status_code"] == 499
++    assert entry["stages"]["projection"]["end_ms"] <= entry["elapsed_ms"]
++
++
++@pytest.mark.asyncio
++async def test_disconnect_and_overlapping_requests_have_independent_stages(records: list[dict]) -> None:
 +    from shared.services.retrieval.execution.response_projection import project_public_retrieval_response
 +
-+    scored = await project_public_retrieval_response({"results": [
-+        {"chunk_id": "page", "chunk_type": "text", "content": "x", "page_similarity": 0.6},
-+        {"chunk_id": "words", "chunk_type": "text", "content": "y"},
-+    ]})
-+    unscored = await project_public_retrieval_response({"results": [
-+        {"chunk_id": "words", "chunk_type": "text", "content": "y"},
-+    ]})
++    async def disconnect(scope: Scope, receive: Receive, send: Send) -> None:
++        await asyncio.create_task(project_public_retrieval_response({"results": []}))
++        await send({"type": "http.response.start", "status": 499})
 +
-+    assert [row.get("page_similarity") for row in scored["results"]] == [0.6, None]
-+    assert scored["page_embedding_model"] == resolve_embedding_model()
-+    assert "page_embedding_model" not in unscored
++    async def reject(scope: Scope, receive: Receive, send: Send) -> None:
++        await asyncio.sleep(0)
++        await send({"type": "http.response.start", "status": 403})
++
++    await asyncio.gather(request(disconnect), request(reject))
++    cancelled, rejected = sorted(records, key=lambda item: -item["status_code"])
++    assert cancelled["event"] == "retrieval.query.timing" and cancelled["cancelled"]
++    assert cancelled["stages"]["projection"]["count"] == 1
++    assert not rejected["cancelled"] and rejected["stages"] == {}
++
++
++@pytest.mark.asyncio
++async def test_connection_creation_reuse_and_contention(
++    monkeypatch: pytest.MonkeyPatch, records: list[dict], postgresql_proc: PostgreSQLProcess
++) -> None:
++    from sqlalchemy import text
++    from shared.core import database as database_module
++
++    url = make_url(get_contract_database_url(postgresql_proc)).set(database="postgres")
++    monkeypatch.setattr(database_module.settings, "DATABASE_URL", url.render_as_string(hide_password=False))
++    monkeypatch.setattr(database_module.settings, "DB_POOL_SIZE", 1)
++    monkeypatch.setattr(database_module.settings, "DB_MAX_OVERFLOW", 0)
++    monkeypatch.setattr(database_module, "is_async_database_pool_disabled", False)
++    engine = database_module._createApiEngine(statementTimeoutMs=3000, c
 ```
 
-**File**: `packages/shared-python/shared/services/retrieval/execution/response_projection.py` (modified, +4/-0)
+**File**: `packages/shared-python/shared/core/database.py` (modified, +4/-0)
 ```diff
-@@ -2,6 +2,7 @@
+@@ -17,6 +17,7 @@
  
- from typing import Any
+ from shared.core.config import settings
+ from shared.core.constants import ProcessingConstants
++from shared.core.database_timing import TimedQueuePool, observe_database
  
-+from shared.services.ai.embedding import resolve_embedding_model
- from shared.services.retrieval.hydration.assets import enrich_rows_with_retrieval_asset_url
- from shared.services.retrieval.hydration.row_utils import (
-     PUBLIC_RESULT_FIELDS,
-@@ -60,4 +61,7 @@ async def project_public_retrieval_response(response: dict[str, Any]) -> dict[st
-         public_results.append(public_row)
+ logger = logging.getLogger(__name__)
  
-     public_response['results'] = public_results
-+    if any('page_similarity' in row for row in public_results):
-+        # Names the embedding model that produced every ``page_similarity``.
-+        public_response['page_embedding_model'] = resolve_embedding_model()
-     return public_response
+@@ -54,6 +55,7 @@ def _async_engine_options(
+     else:
+         options.update(
+             {
++                "poolclass": TimedQueuePool,
+                 "pool_size": settings.DB_POOL_SIZE,
+                 "max_overflow": settings.DB_MAX_OVERFLOW,
+                 "pool_timeout": settings.DB_POOL_TIMEOUT,
+@@ -73,6 +75,8 @@ def _createApiEngine(
+         ),
+     )
+ 
++    observe_database(apiEngine.sync_engine)
++
+     @event.listens_for(apiEngine.sync_engine, "begin")
+     def applyTransactionTimeouts(connection: Connection) -> None:
+         # Pooled PostgreSQL connections can ignore the driver's startup settings.
 ```
 
-**File**: `packages/shared-python/shared/services/retrieval/hydration/row_utils.py` (modified, +1/-0)
+**File**: `packages/shared-python/shared/core/database_timing.py` (added, +83/-0)
 ```diff
-@@ -19,6 +19,7 @@
-     'content',
-     'content_source',
-     'score',
-+    'page_similarity',
-     'importance',
-     'asset_url',
-     'source_chunk_path',
+@@ -0,0 +1,83 @@
++"""Measure async retrieval database work without recording statements or arguments."""
++
++from time import perf_counter
++
++from sqlalchemy import event
++from sqlalchemy.engine import Dialect, Engine, ExceptionContext, ExecutionContext
++from sqlalchemy.pool import AsyncAdaptedQueuePool, ConnectionPoolEntry, PoolProxiedConnection
++from sqlalchemy.util.queue import AsyncAdaptedQueue
++
++from shared.core.retrieval_timing import current_timing
++
++
++class _ObservedQueue(AsyncAdaptedQueue[ConnectionPoolEntry]):
++    def get(self, block: bool = True, timeout: float | None = None) -> ConnectionPoolEntry:
++        timing = current_timing()
++        if timing is None or not block or not self.empty():
++            return super().get(block, timeout)
++        started = perf_counter()
++        try:
++            return super().get(block, timeout)
++        finally:
++            timing.add("pool_wait", started)
++
++
++class TimedQueuePool(AsyncAdaptedQueuePool):
++    # SQLAlchemy 2.0 checkout events fire only after queueing, connecting and pinging.
++    # Observe the actual blocking queue get, including cancelled and timed-out waits.
++    _queue_class = _ObservedQueue
++
++    def connect(self) -> PoolProxiedConnection:
++        timing = current_timing()
++        if timing is None:
++            return super().connect()
++        started = perf_counter()
++        try:
++            return super().connect()
++        finally:
++            timing.add("acquire", started)
++
++
++def observe_database(engine: Engine) -> None:
++    @event.listens_for(engine, "do_connect")
++    def connect(
++        dialect: Dialect, record: ConnectionPoolEntry, args: list[object], params: dict[str, object]
++    ) -> object:
++        timing = current_timing()
++        if timing is None:
++            return None
++        started = perf_counter()
++        try:
++            return dialect.connect(*args, **params)
++        finally:
++            timing.add("connect", started)
++
++    @event.listens_for(engine, "checkout")
++    def checkout(connection: object, record: ConnectionPoolEntry, proxy: PoolProxiedConnection) -> None:
++        timing = current_timing()
++        if timing is not None:
++            timing.totals["checkout_count"] = timing.totals.get("checkout_count", 0) + 1
++
++    @event.listens_for(engine, "before_cursor_execute")
++    def start_sql(connection: object, cursor: object, statement: str, parameters: object,
++                  context: ExecutionContext, executemany: bool) -> None:
++        timing = current_timing()
++        if timing is not None:
++            timing.active_statements[id(context)] = perf_counter()
++
++    def finish_sql(context: ExecutionContext | None) -> None:
++        timing = current_timing()
++        if timing is None or context is None:
++            return
++        started = timing.active_statements.pop(id(context), None)
++        if started is not None:
++            timing.add("sql", started)
++
++    @event.listens_for(engine, "after_cursor_execute")
++    def complete_sql(connection: object, cursor: object, statement: str, parameters: object,
++                     context: ExecutionContext, executemany: bool) -> None:
++        finish_sql(context)
++
++    @event.listens_for(engine, "handle_error")
++    def fail_sql(error: ExceptionContext) -> None:
++        finish_sql(error.execution_context)
 ```
 
-**File**: `packages/shared-python/shared/services/retrieval/search/visual_discovery.py` (modified, +7/-0)
+**File**: `packages/shared-python/shared/core/logging.py` (modified, +1/-0)
 ```diff
-@@ -145,6 +145,10 @@ def _aggregate_visual_page_hits(raw_rows: Sequence[Any]) -> list[dict[str, Any]]
-         if existing is None:
-             row["chunk_metadata"] = _as_metadata_dict(row.get("chunk_metadata"))
-             row["score"] = similarity
-+            # Rows arrive nearest first, so the first page of a chunk is its best.
-+            # ``score`` is later rescaled within this call; this keeps the cosine
-+            # similarity itself so callers can compare it across calls.
-+            row["page_similarity"] = similarity
-             row["matched_page_nums"] = list(page_nums)
-             groups[key] = row
-             primaries.append(row)
-@@ -529,6 +533,7 @@ async def visual_page_discovery(
-                 seen_ids.add(key)
-                 item = dict(target)
-                 item["score"] = score
-+                item["page_similarity"] = primary["page_similarity"]
-                 if scope.has_inline_build_pins:
-                     item["visual_build_id"] = primary["build_id"]
-                     item["uses_inline_build"] = True
-@@ -750,6 +755,8 @@ async def runVisual(visualDb: AsyncSession) -> DiscoveryResult:
-             rows_by_key[key] = dict(row)
-         else:
-             _copy_matched_page_nums(rows_by_key[key], row)
-+            if "page_similarity" in row:
-+                rows_by_key[key]["page_similarity"] = row["page_similarity"]
-         rrf_scores[key] = rrf_scores.get(key, 0.0) + CHANNEL_WEIGHT_VISUAL / (
-             RRF_K + rank + 1
-         )
+@@ -58,6 +58,7 @@ class LogEvent(Enum):
+     RETRIEVAL_QUERY_ROUTER_DECISION = "retrieval.query_router.decision"
+     RETRIEVAL_QUERY_ROUTER_FALLBACK = "retrieval.query_router.fallback"
+     RETRIEVAL_QUERY_COMPLETE = "retrieval.query.complete"
++    RETRIEVAL_QUERY_TIMING = "retrieval.query.timing"
+ 
+     S3_WEBHOOK_EVENT = "s3.webhook"
+ 
+```
+
+**File**: `packages/shared-python/shared/core/retrieval_timing.py` (added, +134/-0)
+```diff
+@@ -0,0 +1,134 @@
++"""One bounded timing record per retrieval request. Parallel intervals overlap."""
++
++import asyncio
++from collections.abc import Awaitable, Callable, Coroutine, Iterator
++from contextlib import contextmanager
++from contextvars import ContextVar
++from dataclasses import dataclass, field
++from functools import wraps
++from time import perf_counter
++from typing import ParamSpec, TypeVar
++
++from loguru import logger
++
++from shared.core.logging import LogEvent
++
++_SAMPLE_SECONDS = 0.05
++_Parameters = ParamSpec("_Parameters")
++_Result = TypeVar("_Result")
++
++
++@dataclass
++class _RequestTiming:
++    started: float = field(default_factory=perf_counter)
++    stages: dict[str, dict[str, float]] = field(default_factory=dict)
++    totals: dict[str, float] = field(default_factory=dict)
++    active_statements: dict[int, float] = field(default_factory=dict)
++    maximum_lag: float = 0
++    closed: bool = False
++
++    def add(self, name: str, started: float, *, stage: bool = False) -> None:
++        if self.closed:
++            return
++        end = perf_counter()
++        elapsed = (end - started) * 1000
++        if stage:
++            values = self.stages.setdefault(name, {})
++            offset = (started - self.started) * 1000
++            values["start_ms"] = min(values.get("start_ms", offset), offset)
++            values["end_ms"] = round((end - self.started) * 1000, 2)
++        else:
++            values = self.totals
++        prefix = "" if stage else name + "_"
++        values[prefix + "count"] = values.get(prefix + "count", 0) + 1
++        values[prefix + "ms"] = values.get(prefix + "ms", 0) + elapsed
++        if not stage:
++            current = self.stages.setdefault(_stage.get(), {})
++            current[name + "_ms"] = current.get(name + "_ms", 0) + elapsed
++            if name == "sql":
++                current["sql_count"] = current.get("sql_count", 0) + 1
++                current["sql_max_ms"] = max(current.get("sql_max_ms", 0), elapsed)
++
++
++_request: ContextVar[_RequestTiming | None] = ContextVar("retrieval_timing", default=None)
++_stage: ContextVar[str] = ContextVar("retrieval_stage", default="outside_stages")
++
++
++def current_timing() -> _RequestTiming | None:
++    timing = _request.get()
++    return timing if timing is not None and not timing.closed else None
++
++
++def measure_stage(
++    name: str,
++) -> Callable[
++    [Callable[_Parameters, Awaitable[_Result]]],
++    Callable[_Parameters, Coroutine[object, object, _Result]],
++]:
++    """Use fixed stage names. Nested SQL is charged to its innermost task-local stage."""
++    def decorate(
++        function: Callable[_Parameters, Awaitable[_Result]],
++    ) -> Callable[_Parameters, Coroutine[object, object, _Result]]:
++        @wraps(function)
++        async def measured(*args: _Parameters.args, **kwargs: _Parameters.kwargs) -> _Result:
++            timing = current_timing()
++            if timing is None:
++                return await function(*args, **kwargs)
++            token = _stage.set(name)
++            started = perf_counter()
++            try:
++                return await function(*args, **kwargs)
++            finally:
++                _stage.reset(token)
++                timing.add(name, started, stage=True)
++
++        return measured
++
++    return decorate
++
++
++@contextmanager
++def observe_retrieval(status: Callable[[], int]) -> Iterator[None]:
++    timing = _RequestTiming()
++    token = _request.set(timing)
++    loop = asyncio.get_running_loop()
++    deadline = loop.time() + _SAMPLE_SECONDS
++    cancelled = False
++
++    def sample() -> None:
++        nonlocal handle, deadline
++        now = loop.time()
++        timing.maximum_lag = max(timing.maximum_lag, now - deadline)
++        deadline = now + _SAMPLE_SECONDS
++        handle = loop.call_at(deadline, sample)
++
++    handle = loop.call_at(deadline, sample)
++    try:
++        yield
++    except asyncio.CancelledError:
++        cancelled = True
++        raise
++    finally:
++        handle.cancel()
++        _request.reset(token)
++        timing.closed = True
++        # A blocking handler can finish before the overdue callback runs.
++        lag = max(timing.maximum_lag, loop.time() - deadline)
++        totals = {key: round(value, 2) for key, value in timing.totals.items()}
++        totals.setdefault("checkout_count", 0)
++        for operation in ("connect", "pool_wait", "acquire", "sql"):
++            totals.setdefault(operation + "_count", 0)
++            totals.setdefault(operation + "_ms", 0)
++        status_code = 499 if cancelled else status()
++        logger.bind(
++            event=LogEvent.RETRIEVAL_QUERY_TIMING.value,
++            status_code=status_code,
++            cancelled=status_code == 499,
++            elapsed_ms=round((perf_counter() - timing.started) * 1000, 2),
++            loop_lag_max_ms=round(lag * 1000, 2),
++            stages={
++                name: {key: round(value, 2) for key, value in values.items()}
++                for name, values in timing.st
+```
+
+**File**: `packages/shared-python/shared/services/retrieval/execution/plan.py` (modified, +4/-0)
+```diff
+@@ -9,6 +9,7 @@
+ from sqlalchemy import select
+ from sqlalchemy.ext.asyncio import AsyncConnection, AsyncEngine, AsyncSession
+ 
++from shared.core.retrieval_timing import measure_stage
+ from shared.core.config import settings
+ from shared.core.exceptions.domain_exceptions import ConflictException, UnavailableException
+ from shared.core.logging import LogEvent
+@@ -162,6 +163,7 @@ async def _capture_postgresql_epoch(request: RetrievalQuery) -> int:
+             raise LexicalIndexError("PostgreSQL retrieval is gated or another backend is selected", isRetryable=True)
+         return epoch
+ 
++    @measure_stage("native")
+     async def _execute_native(
+         self, request: RetrievalQuery, *, can_retry_classic: bool = True,
+     ) -> dict[str, Any]:
+@@ -437,6 +439,7 @@ async def _execute_with_overrides(
+         return await project_public_retrieval_response(outcome.response)
+ 
+ 
++@measure_stage("cache_read")
+ async def _read_cached_response(
+     *,
+     user_id: str,
+@@ -473,6 +476,7 @@ async def _read_cached_response(
+     return cache_version, None
+ 
+ 
++@measure_stage("cache_write")
+ async def _write_cached_response(
+     *,
+     user_id: str,
+```
+
+---
+
+### Incident Patch 3: `e59fdc8b` (2026-12-31)
+**Commit Message**: fix(retrieval): supply page similarity and check section ranking boundaries
+
+**File**: `apps/api/tests/contract/test_visual_page_ranking_contract.py` (modified, +28/-13)
+```diff
+@@ -237,27 +237,38 @@ def _coarse_hit(section: str, page: int) -> dict[str, Any]:
+ def test_section_lookups_share_one_ranking_query_and_keep_separate_limits(
+     engine: Engine,
+ ) -> None:
++    # With page 1 hidden, pages 2..200 take the first 199 prefix places.
++    # Pages 201 and 202 beat all of them on full vectors. Only 201 qualifies.
+     _seed_document(
+         engine,
+         vectors_by_page={
+-            page: _vector_with_similarity(1.0 - page * 0.003)
+-            for page in range(1, 231)
++            **{
++                page: _vector({0: 1.0, _PREFIX_DIMENSIONS + 1: 1.0 + page * 0.01})
++                for page in range(1, 201)
++            },
++            201: _vector_with_similarity(0.9),
++            202: _vector_with_similarity(0.8),
++            **{page: _vector_with_similarity(0.1) for page in range(203, 231)},
+         },
+         second_section_pages=(229, 230),
+         hidden_pages=(1,),
+     )
+-    rows = [
+-        _coarse_hit("First", 2), _coarse_hit("First", 11),
+-        _coarse_hit("First", 12), _coarse_hit("Second", 230),
++    rows: list[dict[str, Any]] = [
++        _coarse_hit("First", 10),
++        _coarse_hit("First", 11),
++        _coarse_hit("First", 201),
++        _coarse_hit("First", 202),
++        _coarse_hit("Second", 230),
+     ]
+-    query_count = _lookup_section_pages(rows)
+-    assert [row.get("matched_page_nums") for row in rows] == [[2], [11], None, [230]]
++    query_count: int = _lookup_section_pages(rows)
++    assert [row.get("matched_page_nums") for row in rows] == [[10], None, [201], None, [230]]
+     # Allow an existence check and one ranking query across all requested sections.
+     assert 1 <= query_count <= 2
+ 
+ 
++@pytest.mark.parametrize("parent_first", [False, True])
+ def test_overlapping_sections_keep_last_match_and_narrow_text_to_visible_pages(
+-    engine: Engine,
++    engine: Engine, parent_first: bool,
+ ) -> None:
+     _seed_document(
+         engine,
+@@ -278,17 +289,21 @@ def test_overlapping_sections_keep_last_match_and_narrow_text_to_visible_pages(
+                WHERE id = 'row-10'"""
+         ))
+ 
+-    child = _coarse_hit("First / Child", 10)
++    child: dict[str, Any] = _coarse_hit("First / Child", 10)
+     child["chunk_metadata"]["page_texts"] = [
+         {"page_num": 10, "text": "earlier"},
+         {"page_num": 11, "text": "later"},
+     ]
+-    # The child ranks both pages. The subsequent parent has nine closer pages
++    # The child ranks both pages. The parent has nine closer pages
+     # and room only for page 11, even though the prefix prefers page 10.
+-    rows = [child, _coarse_hit("First", 1), _coarse_hit("First / Child", 11)]
++    parent: dict[str, Any] = _coarse_hit("First", 1)
++    shared: dict[str, Any] = _coarse_hit("First / Child", 11)
++    rows: list[dict[str, Any]] = [parent, child, shared] if parent_first else [child, parent, shared]
+     _lookup_section_pages(rows)
+-    assert [row["matched_page_nums"] for row in rows] == [[11], [1], [11]]
+-    assert child["content"] == "later"
++    assert parent["matched_page_nums"] == [1]
++    assert shared["matched_page_nums"] == [11]
++    assert child["matched_page_nums"] == ([11, 10] if parent_first else [11])
++    assert child["content"] == ("earlier\n\nlater" if parent_first else "later")
+ 
+ 
+ @pytest.mark.parametrize(
+```
+
+**File**: `packages/shared-python/shared/services/retrieval/search/visual_page_ranking.py` (modified, +3/-2)
+```diff
+@@ -186,7 +186,7 @@ def build_section_page_search_sql(filters: VisualPageFilters) -> str:
+     all its chunks in the same order as separate searches. The caller already
+     has their content, so only the identities and page matches travel back.
+     """
+-    section_filters = replace(filters, section_clauses="""
++    section_filters: VisualPageFilters = replace(filters, section_clauses="""
+         AND dc.document_id = target.document_id
+         AND (ds.section_path = target.section_path
+              OR ds.section_path LIKE target.section_path || ' / %')
+@@ -212,7 +212,8 @@ def build_section_page_search_sql(filters: VisualPageFilters) -> str:
+             ),
+             {_NEAREST_PAGES},
+             {_TOP_PAGES}
+-            SELECT tp.page_num, tp.distance, {filters.attempt_columns}
++            SELECT tp.page_num, tp.distance, 1.0 - tp.distance AS similarity,
++                   {filters.attempt_columns}
+                    dc.document_id, dc.chunk_id, dc.sort_order,
+                    {filters.visual_build} AS visual_build_id
+             FROM top_pages tp
+```
+
+**File**: `packages/shared-python/shared/tests/test_required_query_embedding.py` (modified, +3/-2)
+```diff
+@@ -106,7 +106,7 @@ def page_row(page: int) -> Mock:
+             "document_id": "d", "chunk_id": f"p{page}", "page_num": page, "similarity": 0.9,
+         })
+ 
+-    database_results = [
++    database_results: list[Mock] = [
+         has_embeddings,
+         Mock(all=Mock(return_value=[page_row(5)])),
+         has_embeddings,
+@@ -188,13 +188,14 @@ async def test_section_lighting_does_not_copy_pages_from_another_build(
+     }
+     monkeypatch.setattr(visual_discovery.settings, "VISUAL_RETRIEVAL_ENABLED", True)
+     monkeypatch.setattr(visual_discovery, "embed_query", Mock(return_value=[0.25, 0.5]))
+-    database = Mock(execute=AsyncMock(side_effect=[
++    database: Mock = Mock(execute=AsyncMock(side_effect=[
+         Mock(scalar=Mock(return_value=True)),
+         Mock(all=Mock(return_value=[Mock(position=1, _mapping={
+             "document_id": "document",
+             "chunk_id": "shared-chunk",
+             "visual_build_id": "later-build",
+             "page_num": 7,
++            "similarity": 0.9,
+         })])),
+     ]))
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #629** (2026-12-14): chore: promote main to staging (equal-weight rank fusion, page-first visual ranking) (@EricNGOntos)
-- **PR #628** (2026-12-14): Fuse retrieval channels by equal-weight reciprocal rank (@EricNGOntos)
-- **PR #627** (2026-12-13): Return the page-image similarity with each visual hit (@EricNGOntos)
-- **PR #626** (2026-12-13): Rank page embeddings before reading chunk bodies (@EricNGOntos)
-- **PR #625** (2026-12-13): Protect worker leases, stream result archives and refund expired jobs (@suguanYang)
-- **PR #624** (2026-12-12): Validate BYOK endpoints and retry only transient failures (@suguanYang)
+- **PR #742** (2026-12-31): perf(retrieval): batch section page lookups using visible page keys (@suguanYang)
+- **PR #741** (2026-12-31): Trace retrieval stages, database waits and event loop lag (@suguanYang)
+- **PR #738** (2026-12-30): Hotfix: include existing Alembic history in the table reuse release (@suguanYang)
+- **PR #737** (2026-12-30): Hotfix: reuse parsed tables within an agent episode on v1.2.110 (@suguanYang)
+- **PR #732** (2026-12-30): perf(retrieval): reuse parsed tables within an agent episode (@suguanYang)
+- **PR #731** (2026-12-30): Bound parallel verification during frozen grep handover (@suguanYang)
 
 ---
 
@@ -1552,49 +1878,87 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Fuse retrieval channels by equal-weight reciprocal rank
+## X. api): isolate foreground timing and distinguish cancelled connections
 
 **RULE**:
-When implementing operations in `apps/api/tests/unit/test_additive_visual_discovery.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ontos-AI/knowhere. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/api/tests/contract/test_retrieval_timing.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ontos-AI/knowhere. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `84a2d464`: Fuse retrieval channels by equal-weight reciprocal rank. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `752fb8fe`: api): isolate foreground timing and distinguish cancelled connections. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/api/tests/unit/test_additive_visual_discovery.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/api/tests/contract/test_retrieval_timing.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
+from collections.abc import AsyncIterator, Iterator
+import pytest_asyncio
+from sqlalchemy import text
+from sqlalchemy.ext.asyncio import AsyncEngine
+@pytest_asyncio.fixture
+async def engine(
+    monkeypatch: pytest.MonkeyPatch, postgresql_proc: PostgreSQLProcess
+) -> AsyncIterator[AsyncEngine]:
+    try:
+        yield engine
+    finally:
+        await engine.dispose()
+
 @pytest.mark.asyncio
-async def test_page_only_hit_survives_a_full_text_channel(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Text and page channels weigh equally: a page-only first hit outranks lower text hits."""
-    monkeypatch.setattr(visual_discovery.settings, "KNOWHERE_LEXICAL_BACKEND", "opensearch")
-    monkeypatch.setattr(visual_discovery.settings, "VISUAL_RETRIEVAL_ENABLED", True)
-
-    async def text(db: AsyncSession, **kwargs: object) -> visual_discovery.DiscoveryResult:
-        return visual_discovery.DiscoveryResult(status="discovery_done", payload={"fused_rows": [
-            {"document_id": "doc", "chunk_id": "both", "chunk_type": "text"},
-            {"document_id": "doc", "chunk_id": "words-second", "chunk_type": "text"},
-            {"document_id": "doc", "chunk_id": "words-third", "chunk_type": "text"},
-        ]}, latency_ms=1)
-
-    async def canSearch(db: AsyncSession, **kwargs: object) -> bool:
-        return True
-
-    async def visual(db: AsyncSession, **kwargs: object) -> visual_discovery.DiscoveryResult:
-        return visual_discovery.DiscoveryResult(status="discovery_done", payload={"fused_rows": [
-            {"document_id": "doc", "chunk_id": "page-onl
+async def test_connection_creation_reuse_and_contention(
+    engine: AsyncEngine, records: list[dict]
+) -> None:
+    await request(query)
+    await request(query)
+    async with engine.connect():
+        waiting = asyncio.create_task(request(query))
+        await asyncio.sleep(0.06)
+        assert not waiting.done()
+    await asyncio.wait_for(waiting, timeout=3)
+    cold, warm, contended = records
+    assert cold["connect_count"] == 1 and cold["connect_ms"] > 0
+    assert cold["reuse_count"] == cold["connect_failed_count"] == 0
+    assert warm["reuse_count"] == contended["reuse_count"] == 1
+    assert cold["pool_wait_count"] == warm["pool_wait_count"] == 0
+    assert warm["connect_count"] == contended["connect_count"] == 0
+    assert warm["checkout_count"] == 1 and warm["sql_ms"] > 0
+    assert wa
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+from collections.abc import Iterator
+@pytest.mark.asyncio
+async def test_connection_creation_reuse_and_contention(
+    monkeypatch: pytest.MonkeyPatch, records: list[dict], postgresql_proc: PostgreSQLProcess
+) -> None:
+    from sqlalchemy import text
+    try:
+        await request(query)
+        await request(query)
+        async with engine.connect():
+            waiting = asyncio.create_task(request(query))
+            await asyncio.sleep(0.06)
+            assert not waiting.done()
+        await asyncio.wait_for(waiting, timeout=3)
+        cold, warm, contended = records
+        assert cold["connect_count"] == 1 and cold["connect_ms"] > 0
+        assert cold["pool_wait_count"] == warm["pool_wait_count"] == 0
+        assert warm["connect_count"] == contended["connect_count"] == 0
+        assert warm["checkout_count"] == 1 and warm["sql_ms"] > 0
+        assert warm["stages"]["outside_stages"]["sql_max_ms"] > 0
+        assert contended["pool_wait_count"] == 1 and contended["pool_wait_ms"] >= 40
+            cancelled = asyncio.create_task(request(query))
+            await asyncio.sleep(0.03)
+            cancelled.cancel()
+            with pytest.raises(asyncio.CancelledError):
+      
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `84a2d464` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `752fb8fe` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
