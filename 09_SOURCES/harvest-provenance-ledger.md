@@ -23199,3 +23199,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-tencent-hy4-flash` | `https://huggingface.co/tencent/Hy4-flash` | `hf-tencent` | Multi-dimensional audit evidence | 2026-12-31T19:24:53.051Z |
 | `learn-github-topgrade-rs-topgrade` | `https://github.com/topgrade-rs/topgrade` | `958cac2c` | Multi-dimensional audit evidence | 2026-12-31T19:24:56.059Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `85c26cb9` | Multi-dimensional audit evidence | 2026-12-31T19:25:10.914Z |
+| `learn-huggingface-kormo-vl-kormo-web-11b` | `https://huggingface.co/KORMo-VL/KORMo-Web-11B` | `hf-kormo-v` | Multi-dimensional audit evidence | 2026-12-31T19:40:30.836Z |
+| `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `b5f03be9` | Multi-dimensional audit evidence | 2026-12-31T19:40:49.489Z |

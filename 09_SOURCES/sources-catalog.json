@@ -2303,10 +2303,10 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "sourceVersion": "274b728a",
+    "sourceVersion": "b5f03be9",
     "license": "MIT",
-    "contentHash": "76f93594f35ea2aa352955a560fa48eb21447b516975a52f741c9db4ad92803e",
-    "lastHarvestedAt": "2026-12-31T04:44:32.201Z",
+    "contentHash": "e6a1fbaec4c176254411b91e4a58d83055bd2be53ceb8b7c25d32e416e8be7f5",
+    "lastHarvestedAt": "2026-12-31T19:40:49.489Z",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop"
   },
   "adobe-react-spectrum": {
@@ -12875,8 +12875,8 @@
     "sourceUrl": "https://huggingface.co/KORMo-VL/KORMo-Web-11B",
     "sourceVersion": "hf-kormo-vl-kormo-web-11b",
     "license": "Open-Source",
-    "contentHash": "ac3b63edcf94e0bed68d42d3bb5fbf2f20a1e0fe7dcb5d7bc8383bbdd480c861",
-    "lastHarvestedAt": "2026-12-23T13:55:36.891Z",
+    "contentHash": "3fb03728c16e8c644069da0d625ea1fe88a07a29a484dc7c52bd075420186513",
+    "lastHarvestedAt": "2026-12-31T19:40:30.836Z",
     "learningId": "learn-huggingface-kormo-vl-kormo-web-11b"
   },
   "software-mansion-argent": {

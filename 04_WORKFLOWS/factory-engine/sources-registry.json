@@ -76,30 +76,29 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "bitterbot-ai-bitterbot-desktop": {
-    "name": "bitterbot-desktop",
+    "name": "Bitterbot-AI/bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-31T18:42:11.676Z",
-    "lastVerified": "2026-12-31T18:42:11.676Z",
+    "lastChecked": "2026-12-31T19:40:47.192Z",
+    "lastVerified": "2026-12-31T19:40:47.192Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-    "contentHash": "76f93594f35ea2aa352955a560fa48eb21447b516975a52f741c9db4ad92803e",
+    "contentHash": "e6a1fbaec4c176254411b91e4a58d83055bd2be53ceb8b7c25d32e416e8be7f5",
     "promotedRulesCount": 1,
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "274b728a"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-31T19:25:15.177Z",
-    "lastVerified": "2026-12-31T19:25:15.177Z",
+    "lastChecked": "2026-12-31T19:40:54.092Z",
+    "lastVerified": "2026-12-31T19:40:54.092Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -935,8 +934,8 @@
     "officialUrl": "https://github.com/rustls/rustls",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-31T11:02:21.763Z",
-    "lastVerified": "2026-12-31T11:02:21.763Z",
+    "lastChecked": "2026-12-31T19:40:36.640Z",
+    "lastVerified": "2026-12-31T19:40:36.640Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustls-rustls",
@@ -4509,9 +4508,9 @@
   "qovery-replibyte": {
     "name": "Replibyte",
     "officialUrl": "https://github.com/Qovery/Replibyte",
-    "lastChecked": "2026-12-30T06:10:55.253Z",
+    "lastChecked": "2026-12-31T19:40:39.079Z",
     "revisionIdentifier": "5504db91",
-    "lastVerified": "2026-12-30T06:10:55.253Z"
+    "lastVerified": "2026-12-31T19:40:39.079Z"
   },
   "kucherenko-jscpd": {
     "name": "kucherenko/jscpd",
@@ -6694,9 +6693,9 @@
   "iconoir-icons-iconoir": {
     "name": "iconoir",
     "officialUrl": "https://github.com/iconoir-icons/iconoir",
-    "lastChecked": "2026-12-27T18:08:11.661Z",
+    "lastChecked": "2026-12-31T19:40:31.717Z",
     "revisionIdentifier": "39834e3f",
-    "lastVerified": "2026-12-27T18:08:11.661Z"
+    "lastVerified": "2026-12-31T19:40:31.717Z"
   },
   "linkerd-linkerd2": {
     "name": "linkerd2",
@@ -6769,8 +6768,8 @@
     "officialUrl": "https://github.com/opentofu/opentofu",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-30T10:05:20.569Z",
-    "lastVerified": "2026-12-30T10:05:20.569Z",
+    "lastChecked": "2026-12-31T19:40:34.245Z",
+    "lastVerified": "2026-12-31T19:40:34.245Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-opentofu-opentofu",
@@ -7073,9 +7072,9 @@
   "medialab-xan": {
     "name": "xan",
     "officialUrl": "https://github.com/medialab/xan",
-    "lastChecked": "2026-12-29T19:23:42.458Z",
+    "lastChecked": "2026-12-31T19:40:26.498Z",
     "revisionIdentifier": "ad810073",
-    "lastVerified": "2026-12-29T19:23:42.458Z"
+    "lastVerified": "2026-12-31T19:40:26.498Z"
   },
   "hf-autotrust-jev-27b-vl": {
     "name": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
@@ -14866,6 +14865,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-tencent-hy4-flash",
     "contentHash": "2a4b24469bbbe9d203281fd76c51456a7bde05b95bd36a233d77c051b6f84a3e",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-kormo-vl-kormo-web-11b": {
+    "name": "KORMo-VL/KORMo-Web-11B",
+    "officialUrl": "https://huggingface.co/KORMo-VL/KORMo-Web-11B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-31T19:40:29.420Z",
+    "lastVerified": "2026-12-31T19:40:29.420Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-kormo-vl-kormo-web-11b",
+    "contentHash": "3fb03728c16e8c644069da0d625ea1fe88a07a29a484dc7c52bd075420186513",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

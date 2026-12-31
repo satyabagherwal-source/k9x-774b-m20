@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T19:25:22.062Z",
+  "last_updated": "2026-12-31T19:41:00.358Z",
   "total_records": 5121,
   "domains": {
     "A": {
@@ -21399,8 +21399,8 @@
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "content_hash": "fd61acab9d14a548af904140afda94e40283f13c67227489aadf35919e31a7f3",
-      "created_at": "2026-12-31T04:44:33.013Z"
+      "content_hash": "6c028abb2f8d35a46e84f28d2ffbf18548f4427fab8f56b5f558f216fb8287ad",
+      "created_at": "2026-12-31T19:40:50.512Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -26292,8 +26292,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "2fa19f58a12f4f256b810c6f3f5de02e4e4779e47210c37abbdd877dba503a42",
-      "created_at": "2026-12-31T17:48:19.014Z"
+      "content_hash": "ea36b20a8b7aa814b75e9bd27e00278982f5febb8403ab4cf62aad5cbac7625f",
+      "created_at": "2026-12-31T19:41:00.358Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -31011,8 +31011,8 @@
       "title": "Architecture Intelligence: bitterbot-ai-bitterbot-desktop-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-learnings-architecture-intelligence-bitterbot-ai-.md",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
-      "content_hash": "e4b169ab12c1375471d7ce71ceed035df308ae5989efb44f295342b9dfdb8d4d",
-      "created_at": "2026-12-30T01:13:57.320Z"
+      "content_hash": "b1928c00e98c9156f6fa917ced77cf589980cb19e966f2dad3da4a92555a39d7",
+      "created_at": "2026-12-31T19:40:57.254Z"
     },
     "domain_intelligence-research-knowledge-intelligence-lodestones-kromoss-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-lodestones-kromoss-core-invariants",
@@ -34094,8 +34094,8 @@
       "title": "Research & Knowledge Intelligence: KORMo-VL/KORMo-Web-11B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-kormo-vl-kormo-web-11b-research-knowledge-intelligence-kormo-vl-kormo-web-11b.md",
       "repository": "KORMo-VL/KORMo-Web-11B",
-      "content_hash": "27df731c0476630e16cb33ec3e68c9d5ac892f24b1064eb63292f73cc955ccb6",
-      "created_at": "2026-12-23T13:55:37.260Z"
+      "content_hash": "724a90d0351513f5d0055773453c7de3aa0ada309d131d2f6b00d60e1fe20b2a",
+      "created_at": "2026-12-31T19:40:31.343Z"
     },
     "DOM-D-E01F5E82": {
       "record_id": "DOM-D-E01F5E82",
@@ -34145,8 +34145,8 @@
       "title": "Research & Knowledge Intelligence: hf-kormo-vl-kormo-web-11b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-kormo-vl-kormo-web-11b-learnings-research-knowledge-intelligence-hf-kormo-vl-.md",
       "repository": "hf-kormo-vl-kormo-web-11b-learnings",
-      "content_hash": "b4a5788599ff0231caa01f9ceb0328c48453730866710d228c6d4cb7b7c76bee",
-      "created_at": "2026-12-23T13:55:58.333Z"
+      "content_hash": "242dd9909795c821e29ac7794193db6feee7e44fdf297e26a13a753871833c4c",
+      "created_at": "2026-12-31T19:40:54.993Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen-image-2-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen-image-2-1-core-invariants",

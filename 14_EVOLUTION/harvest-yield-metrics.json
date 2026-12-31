@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T19:25:10.921Z",
-  "total_cycles_completed": 21714,
-  "total_learnings_persisted": 21714,
-  "total_rules_promoted": 18199,
+  "last_updated": "2026-12-31T19:40:49.497Z",
+  "total_cycles_completed": 21716,
+  "total_learnings_persisted": 21716,
+  "total_rules_promoted": 18200,
   "history": [
-    {
-      "timestamp": "2026-12-30T22:15:11.150Z",
-      "repository": "Edge0/Audio8-TTS-Realistic-Air",
-      "learningId": "learn-huggingface-edge0-audio8-tts-realistic-air",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T22:15:12.644Z",
-      "repository": "1jehuang/jcode",
-      "learningId": "learn-github-1jehuang-jcode",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-30T22:15:25.817Z",
       "repository": "volcengine/OpenViking",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-31T19:25:10.921Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T19:40:30.845Z",
+      "repository": "KORMo-VL/KORMo-Web-11B",
+      "learningId": "learn-huggingface-kormo-vl-kormo-web-11b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T19:40:49.497Z",
+      "repository": "Bitterbot-AI/bitterbot-desktop",
+      "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
