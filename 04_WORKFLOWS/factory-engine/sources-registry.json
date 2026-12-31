@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-31T23:13:53.284Z",
-    "lastVerified": "2026-12-31T23:13:53.284Z",
+    "lastChecked": "2026-12-31T23:30:35.451Z",
+    "lastVerified": "2026-12-31T23:30:35.451Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -281,9 +281,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-31T22:21:20.243Z",
+    "lastChecked": "2026-12-31T23:30:23.502Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-31T22:21:20.243Z"
+    "lastVerified": "2026-12-31T23:30:23.502Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -575,9 +575,9 @@
   "projectcontour-contour": {
     "name": "contour",
     "officialUrl": "https://github.com/projectcontour/contour",
-    "lastChecked": "2026-12-30T16:05:21.232Z",
+    "lastChecked": "2026-12-31T23:30:16.298Z",
     "revisionIdentifier": "bca22474",
-    "lastVerified": "2026-12-30T16:05:21.232Z"
+    "lastVerified": "2026-12-31T23:30:16.298Z"
   },
   "hashicorp-boundary": {
     "name": "boundary",
@@ -2080,9 +2080,9 @@
   "tailscale-tailscale": {
     "name": "tailscale",
     "officialUrl": "https://github.com/tailscale/tailscale",
-    "lastChecked": "2026-12-31T15:29:21.292Z",
+    "lastChecked": "2026-12-31T23:30:19.136Z",
     "revisionIdentifier": "b3c6c817",
-    "lastVerified": "2026-12-31T15:29:21.292Z"
+    "lastVerified": "2026-12-31T23:30:19.136Z"
   },
   "oceanbase-oceanbase": {
     "name": "oceanbase/oceanbase",
@@ -5379,14 +5379,14 @@
     "officialUrl": "https://github.com/apache/shardingsphere",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-30T10:48:23.564Z",
-    "lastVerified": "2026-12-30T10:48:23.564Z",
+    "lastChecked": "2026-12-31T23:30:28.738Z",
+    "lastVerified": "2026-12-31T23:30:28.738Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-apache-shardingsphere",
-    "contentHash": "43ac50ecf550700e425300d725e7805413adb7542b942f5ae3d99a97c4038111",
+    "contentHash": "17ed8f6d8c380662888609389c4c283425a9694a9beb144c0ddf8adfbf2a9709",
     "promotedRulesCount": 1,
-    "recentFixesCount": 5,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -7535,12 +7535,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "arkivanov-decompose": {
-    "name": "arkivanov/Decompose",
+    "name": "Decompose",
     "officialUrl": "https://github.com/arkivanov/Decompose",
     "sourceType": "github",
     "technology": "Kotlin",
-    "lastChecked": "2026-12-27T21:55:05.231Z",
-    "lastVerified": "2026-12-27T21:55:05.231Z",
+    "lastChecked": "2026-12-31T23:30:13.951Z",
+    "lastVerified": "2026-12-31T23:30:13.951Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-arkivanov-decompose",
@@ -7549,7 +7549,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "83babf42"
   },
   "vcaesar-riot": {
     "name": "riot",
@@ -7845,14 +7846,14 @@
     "officialUrl": "https://github.com/agent-of-empires/agent-of-empires",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-29T23:46:41.135Z",
-    "lastVerified": "2026-12-29T23:46:41.135Z",
+    "lastChecked": "2026-12-31T23:30:14.326Z",
+    "lastVerified": "2026-12-31T23:30:14.326Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-agent-of-empires-agent-of-empires",
-    "contentHash": "a50afa9093da804b773e06ae78012dbda76aa7e1101dfbe8f2a8817ba4072824",
+    "contentHash": "633532f84326ddee4e981d20c77b02347c524f5a356ed88edf742329ac694378",
     "promotedRulesCount": 1,
-    "recentFixesCount": 17,
+    "recentFixesCount": 19,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -15144,6 +15145,23 @@
     "learningId": "learn-huggingface-angelslim-hy4-flash-gguf",
     "contentHash": "84b963c30c61d14efe85b60ec77b5b3ffa87cd2a3635a0a17c84c08442b60ea4",
     "promotedRulesCount": 3,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-apple-depthpro2": {
+    "name": "apple/DepthPro2",
+    "officialUrl": "https://huggingface.co/apple/DepthPro2",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-31T23:30:11.527Z",
+    "lastVerified": "2026-12-31T23:30:11.527Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-apple-depthpro2",
+    "contentHash": "672350fe68e3c40673cf8124561ae7abcea43f4df85cf0cf63838429c089dc14",
+    "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",

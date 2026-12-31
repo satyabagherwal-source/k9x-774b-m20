@@ -23238,3 +23238,6 @@ Every entry in this ledger must capture:
 | `learn-github-mobilenativefoundation-store` | `https://github.com/MobileNativeFoundation/Store` | `83ef1a05` | Multi-dimensional audit evidence | 2026-12-31T22:54:13.649Z |
 | `learn-huggingface-angelslim-hy4-flash-gguf` | `https://huggingface.co/AngelSlim/Hy4-flash-GGUF` | `hf-angelsl` | Multi-dimensional audit evidence | 2026-12-31T23:13:47.807Z |
 | `learn-dom-j-95c40bf5` | `project://hf-angelslim-hy4-flash-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-angelslim-hy4-flash-gguf-learnings.md` | 2026-12-31T23:14:35.391Z |
+| `learn-huggingface-apple-depthpro2` | `https://huggingface.co/apple/DepthPro2` | `hf-apple-d` | Multi-dimensional audit evidence | 2026-12-31T23:30:12.823Z |
+| `learn-github-agent-of-empires-agent-of-empires` | `https://github.com/agent-of-empires/agent-of-empires` | `14af34dc` | Multi-dimensional audit evidence | 2026-12-31T23:30:16.600Z |
+| `learn-github-apache-shardingsphere` | `https://github.com/apache/shardingsphere` | `94581ae8` | Multi-dimensional audit evidence | 2026-12-31T23:30:30.941Z |

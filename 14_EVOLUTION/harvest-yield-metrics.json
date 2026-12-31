@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T23:13:47.816Z",
-  "total_cycles_completed": 21750,
-  "total_learnings_persisted": 21750,
-  "total_rules_promoted": 18223,
+  "last_updated": "2026-12-31T23:30:30.949Z",
+  "total_cycles_completed": 21753,
+  "total_learnings_persisted": 21753,
+  "total_rules_promoted": 18225,
   "history": [
-    {
-      "timestamp": "2026-12-31T01:39:00.344Z",
-      "repository": "moonshotai/Kimi-K3.1-Pro",
-      "learningId": "learn-huggingface-moonshotai-kimi-k3-1-pro",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T01:39:03.744Z",
-      "repository": "Nasiko-Labs/nasiko",
-      "learningId": "learn-github-nasiko-labs-nasiko",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T01:39:09.403Z",
-      "repository": "RunanywhereAI/runanywhere-sdks",
-      "learningId": "learn-github-runanywhereai-runanywhere-sdks",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-31T01:53:11.577Z",
       "repository": "nvidia/DeepSeek-V4.1-Flash-1017-NVFP4",
@@ -1403,6 +1382,27 @@
       "repository": "AngelSlim/Hy4-flash-GGUF",
       "learningId": "learn-huggingface-angelslim-hy4-flash-gguf",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T23:30:12.831Z",
+      "repository": "apple/DepthPro2",
+      "learningId": "learn-huggingface-apple-depthpro2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T23:30:16.607Z",
+      "repository": "agent-of-empires/agent-of-empires",
+      "learningId": "learn-github-agent-of-empires-agent-of-empires",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T23:30:30.949Z",
+      "repository": "apache/shardingsphere",
+      "learningId": "learn-github-apache-shardingsphere",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

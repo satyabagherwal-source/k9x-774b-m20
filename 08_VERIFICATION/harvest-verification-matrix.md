@@ -23205,3 +23205,6 @@
 | `CYCLE-20261231-V4AX` | `2026-12-31T22:54:13.641Z` | `MobileNativeFoundation/Store` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/mobilenativefoundation-store-learnings.md` | Yes (`fe407d71...`) |
 | `CYCLE-20261231-KAAF` | `2026-12-31T23:13:47.799Z` | `AngelSlim/Hy4-flash-GGUF` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16849, Rule 16850, Rule 16851` | Yes (`84b963c3...`) |
 | `CYCLE-2026-12-31-PROJ-EVOLVE` | `2026-12-31T23:14:35.391Z` | `hf-angelslim-hy4-flash-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-J-95C40BF5` [Domain J] | Yes (`8f9a4275...`) |
+| `CYCLE-20261231-5EC0` | `2026-12-31T23:30:12.816Z` | `apple/DepthPro2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-apple-depthpro2-learnings.md` | Yes (`672350fe...`) |
+| `CYCLE-20261231-5H8Y` | `2026-12-31T23:30:16.594Z` | `agent-of-empires/agent-of-empires` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16852` | Yes (`633532f8...`) |
+| `CYCLE-20261231-5SBB` | `2026-12-31T23:30:30.935Z` | `apache/shardingsphere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16853` | Yes (`17ed8f6d...`) |

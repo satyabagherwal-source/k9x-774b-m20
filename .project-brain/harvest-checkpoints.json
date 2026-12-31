@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-31T23:13:47.821Z",
+  "last_updated": "2026-12-31T23:30:30.953Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7432,14 +7432,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-shardingsphere",
-      "content_hash": "43ac50ecf550700e425300d725e7805413adb7542b942f5ae3d99a97c4038111",
-      "verified_at": "2026-12-30T10:48:26.091Z",
+      "content_hash": "17ed8f6d8c380662888609389c4c283425a9694a9beb144c0ddf8adfbf2a9709",
+      "verified_at": "2026-12-31T23:30:30.953Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T10:48:26.091Z"
+      "last_updated": "2026-12-31T23:30:30.953Z"
     },
     "sharkdp/pastel": {
       "repository": "sharkdp/pastel",
@@ -11212,14 +11212,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-agent-of-empires-agent-of-empires",
-      "content_hash": "a50afa9093da804b773e06ae78012dbda76aa7e1101dfbe8f2a8817ba4072824",
-      "verified_at": "2026-12-29T23:46:43.412Z",
+      "content_hash": "633532f84326ddee4e981d20c77b02347c524f5a356ed88edf742329ac694378",
+      "verified_at": "2026-12-31T23:30:16.610Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T23:46:43.412Z"
+      "last_updated": "2026-12-31T23:30:16.610Z"
     },
     "NativeScript/NativeScript": {
       "repository": "NativeScript/NativeScript",
@@ -19717,14 +19717,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-apple-depthpro2",
-      "content_hash": "314f827eda2f6c5c9490838404a5bb0b15580da325178a33b0682b396f9bb8b9",
-      "verified_at": "2026-12-17T17:54:32.185Z",
+      "content_hash": "672350fe68e3c40673cf8124561ae7abcea43f4df85cf0cf63838429c089dc14",
+      "verified_at": "2026-12-31T23:30:12.834Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T17:54:32.185Z"
+      "last_updated": "2026-12-31T23:30:12.834Z"
     },
     "OVHaiLLM/Olala-v1.0-mini-7A1B": {
       "repository": "OVHaiLLM/Olala-v1.0-mini-7A1B",

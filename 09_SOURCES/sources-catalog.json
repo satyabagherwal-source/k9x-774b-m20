@@ -4873,10 +4873,10 @@
     "repository": "apache/shardingsphere",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/shardingsphere",
-    "sourceVersion": "538c388f",
+    "sourceVersion": "94581ae8",
     "license": "Apache-2.0",
-    "contentHash": "43ac50ecf550700e425300d725e7805413adb7542b942f5ae3d99a97c4038111",
-    "lastHarvestedAt": "2026-12-30T10:48:26.077Z",
+    "contentHash": "17ed8f6d8c380662888609389c4c283425a9694a9beb144c0ddf8adfbf2a9709",
+    "lastHarvestedAt": "2026-12-31T23:30:30.941Z",
     "learningId": "learn-github-apache-shardingsphere"
   },
   "sharkdp-pastel": {
@@ -7443,10 +7443,10 @@
     "repository": "agent-of-empires/agent-of-empires",
     "platform": "github",
     "sourceUrl": "https://github.com/agent-of-empires/agent-of-empires",
-    "sourceVersion": "82476168",
+    "sourceVersion": "14af34dc",
     "license": "MIT",
-    "contentHash": "a50afa9093da804b773e06ae78012dbda76aa7e1101dfbe8f2a8817ba4072824",
-    "lastHarvestedAt": "2026-12-29T23:46:43.401Z",
+    "contentHash": "633532f84326ddee4e981d20c77b02347c524f5a356ed88edf742329ac694378",
+    "lastHarvestedAt": "2026-12-31T23:30:16.600Z",
     "learningId": "learn-github-agent-of-empires-agent-of-empires"
   },
   "nativescript-nativescript": {
@@ -13085,8 +13085,8 @@
     "sourceUrl": "https://huggingface.co/apple/DepthPro2",
     "sourceVersion": "hf-apple-depthpro2",
     "license": "Open-Source",
-    "contentHash": "314f827eda2f6c5c9490838404a5bb0b15580da325178a33b0682b396f9bb8b9",
-    "lastHarvestedAt": "2026-12-17T17:54:32.164Z",
+    "contentHash": "672350fe68e3c40673cf8124561ae7abcea43f4df85cf0cf63838429c089dc14",
+    "lastHarvestedAt": "2026-12-31T23:30:12.823Z",
     "learningId": "learn-huggingface-apple-depthpro2"
   },
   "hf-ovhaillm-olala-v1.0-mini-7a1b": {

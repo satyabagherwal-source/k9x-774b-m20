@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-31T23:14:35.733Z",
+  "updated_at": "2026-12-31T23:30:36.046Z",
   "stats": {
-    "total_discovered": 25201,
-    "approved_pending_harvest": 23980,
+    "total_discovered": 25202,
+    "approved_pending_harvest": 23981,
     "harvested_count": 0,
     "rejected_count": 1221,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 23952,
+      "COMMUNITY_AND_EXPERT": 23953,
       "OFFICIAL_DOCUMENTATION": 723,
       "STANDARDS_AND_SPECIFICATIONS": 281,
       "ENGINEERING_BLOGS": 16,
@@ -545910,6 +545910,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-angelslim-hy4-flash-gguf-learnings.md",
         "fileName": "hf-angelslim-hy4-flash-gguf-learnings.md"
+      }
+    },
+    "SRC-4D74DA6D36D9": {
+      "id": "SRC-4D74DA6D36D9",
+      "url": "https://github.com/agent-of-empires/agent-of-empires/pull/5368",
+      "title": "https://github.com/agent-of-empires/agent-of-empires/pull/5368",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T23:30:36.046Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md",
+        "fileName": "agent-of-empires-agent-of-empires-learnings.md"
       }
     }
   }

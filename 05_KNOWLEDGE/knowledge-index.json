@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-31T23:14:48.050Z",
+  "last_updated": "2026-12-31T23:30:41.044Z",
   "total_verified_learnings": 9463,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43540,
+  "total_items": 43545,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -242766,8 +242766,8 @@
       "slug": "agent-of-empires-agent-of-empires",
       "platform": "github",
       "source_url": "https://github.com/agent-of-empires/agent-of-empires",
-      "source_version": "82476168",
-      "content_hash": "a50afa9093da804b773e06ae78012dbda76aa7e1101dfbe8f2a8817ba4072824",
+      "source_version": "14af34dc",
+      "content_hash": "633532f84326ddee4e981d20c77b02347c524f5a356ed88edf742329ac694378",
       "dossier_path": "07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md",
       "promoted_rules": [
@@ -242910,6 +242910,11 @@
           "number": 16511,
           "title": "let attach wait out the Daemon's own short locks",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16852,
+          "title": "retain attested native conversations",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -242917,7 +242922,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T23:46:42.882Z",
+      "verified_at": "2026-12-31T23:30:15.982Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242959,10 +242964,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-agent-of-empires-agent-of-empires-architecture-intelligence-agent-of-empires-age.md",
       "title": "Architecture Intelligence: agent-of-empires/agent-of-empires Core Invariants",
       "repository": "agent-of-empires/agent-of-empires",
-      "source_version": "82476168",
-      "content_hash": "e0fbc971b6d2d4883289d55edf348dcd34f61a6bacd26558f2fa3e3129269260",
+      "source_version": "14af34dc",
+      "content_hash": "687d10e19175fa4904b0c595a49faf378aa304adcb8fa5b6476dbd01b5754d8b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T23:46:44.268Z"
+      "persisted_at": "2026-12-31T23:30:17.666Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-agent-of-empires-agent-of-empi": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-agent-of-empires-agent-of-empi",
@@ -242972,9 +242977,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for agent-of-empires-agent-of-empires-learnings",
       "repository": "agent-of-empires-agent-of-empires-learnings",
       "source_version": "HEAD",
-      "content_hash": "c120c0de01ac07522c7ba23b8414c8175501abf9d23e626b9db2fd241f861cfb",
+      "content_hash": "57a5a00c901fc3f3de98737e44c629a1cfd06c510af560e7a26dd1b180820d80",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T23:46:59.918Z"
+      "persisted_at": "2026-12-31T23:30:37.683Z"
     },
     "learn-github-koderover-zadig": {
       "learning_id": "learn-github-koderover-zadig",
@@ -243584,9 +243589,9 @@
       "title": "Architecture Intelligence: agent-of-empires-agent-of-empires-learnings Core Invariants",
       "repository": "agent-of-empires-agent-of-empires-learnings",
       "source_version": "HEAD",
-      "content_hash": "d9cd97f053cab4557336e7d1e504e2023227543a584be297823ac3b29b90528f",
+      "content_hash": "87e79f6016267c98e2562eff6e8256f6f02446c12355bb1c300598191ea9fcb0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T23:46:59.566Z"
+      "persisted_at": "2026-12-31T23:30:37.201Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-intfloat-multilingual-e5-small-learnings-core": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-intfloat-multilingual-e5-small-learnings-core",
@@ -275584,8 +275589,8 @@
       "slug": "apache-shardingsphere",
       "platform": "github",
       "source_url": "https://github.com/apache/shardingsphere",
-      "source_version": "538c388f",
-      "content_hash": "43ac50ecf550700e425300d725e7805413adb7542b942f5ae3d99a97c4038111",
+      "source_version": "94581ae8",
+      "content_hash": "17ed8f6d8c380662888609389c4c283425a9694a9beb144c0ddf8adfbf2a9709",
       "dossier_path": "07_PROJECT_LEARNING/apache-shardingsphere-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/apache-shardingsphere-learnings.md",
       "promoted_rules": [
@@ -275758,6 +275763,11 @@
           "number": 16610,
           "title": "Align GitHub Actions matrix limits, job timeouts and display names",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16853,
+          "title": "metadata refresh and synchronization for quoted schema names",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -275765,7 +275775,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T10:48:25.512Z",
+      "verified_at": "2026-12-31T23:30:30.306Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -275819,10 +275829,10 @@
       "relative_path": "08_VERIFICATION/apache-shardingsphere-verification-protocol-empirical-defect-shield-for-apache-s.md",
       "title": "Verification Protocol: Empirical Defect Shield for apache/shardingsphere",
       "repository": "apache/shardingsphere",
-      "source_version": "538c388f",
-      "content_hash": "245d9e0c9ba86c1593851b1f4f8a3e9df761bed864707e33a8bf0badc37c872c",
+      "source_version": "94581ae8",
+      "content_hash": "97b77fe982aa4297447d5120c5d01be3958424d0032c21817bf03bf05c8f9621",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T10:48:27.783Z"
+      "persisted_at": "2026-12-31T23:30:32.462Z"
     },
     "candidate_directive-desktop-register-java-rmi-marshalledobject-for-native-clipboard-reflection": {
       "item_id": "candidate_directive-desktop-register-java-rmi-marshalledobject-for-native-clipboard-reflection",
@@ -275904,9 +275914,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for apache-shardingsphere-learnings",
       "repository": "apache-shardingsphere-learnings",
       "source_version": "HEAD",
-      "content_hash": "5987901a8ee2ede55ac66c42b7b459318452ef242bec65554f33e4b3d017ec4c",
+      "content_hash": "e8eb242134a37de1b4204bb78f1db72575e8351d70b302b16de6b00f42e97bde",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T00:03:48.659Z"
+      "persisted_at": "2026-12-31T23:30:41.044Z"
     },
     "learn-huggingface-liconstudio-minimax-h3-vbvr": {
       "learning_id": "learn-huggingface-liconstudio-minimax-h3-vbvr",
@@ -298145,10 +298155,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-shardingsphere-technical-construction-intelligence-apache-shardingsphere-.md",
       "title": "Technical Construction Intelligence: apache/shardingsphere Core Invariants",
       "repository": "apache/shardingsphere",
-      "source_version": "3e824ece",
-      "content_hash": "fd3851ab64d243445c94e868b3fb720a5b909ffca9df586f30793df4b47129d7",
+      "source_version": "94581ae8",
+      "content_hash": "a81e12b1fd6d0160884c54693ffa8b76b5383e1e9dd1ef64f3de2338f6546fab",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T00:03:38.230Z"
+      "persisted_at": "2026-12-31T23:30:31.996Z"
     },
     "rule-8907": {
       "learning_id": "rule-8907",
@@ -315355,9 +315365,9 @@
       "title": "Technical Construction Intelligence: apache-shardingsphere-learnings Core Invariants",
       "repository": "apache-shardingsphere-learnings",
       "source_version": "HEAD",
-      "content_hash": "47ae458208e6f02e664ec7540fa72f0690867998ded0c00091e3814fdd7571cc",
+      "content_hash": "7d54b26082a1fa95c314ac0adacb66bf566bdc3b74f0fc2b836762eb21d0140c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T00:03:48.290Z"
+      "persisted_at": "2026-12-31T23:30:40.578Z"
     },
     "rule-9152": {
       "learning_id": "rule-9152",
@@ -336756,7 +336766,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/apple/DepthPro2",
       "source_version": "hf-apple-depthpro2",
-      "content_hash": "314f827eda2f6c5c9490838404a5bb0b15580da325178a33b0682b396f9bb8b9",
+      "content_hash": "672350fe68e3c40673cf8124561ae7abcea43f4df85cf0cf63838429c089dc14",
       "dossier_path": "07_PROJECT_LEARNING/hf-apple-depthpro2-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-apple-depthpro2-learnings.md",
       "promoted_rules": [],
@@ -336765,7 +336775,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T17:54:31.716Z",
+      "verified_at": "2026-12-31T23:30:12.247Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -336782,9 +336792,9 @@
       "title": "Research & Knowledge Intelligence: apple/DepthPro2 Core Invariants",
       "repository": "apple/DepthPro2",
       "source_version": "hf-apple-depthpro2",
-      "content_hash": "11d78bc9602d59b1a3858122b6b162a813a2553e1f6775250ccd885cb2cc9efc",
+      "content_hash": "b16749edb7bea6a3be2cd2c51c597317fa1a9a8b8e9b1b2313fe9d68a4e23325",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T17:54:32.671Z"
+      "persisted_at": "2026-12-31T23:30:13.355Z"
     },
     "learn-huggingface-ovhaillm-olala-v1-0-mini-7a1b": {
       "learning_id": "learn-huggingface-ovhaillm-olala-v1-0-mini-7a1b",
@@ -336885,9 +336895,9 @@
       "title": "Research & Knowledge Intelligence: hf-apple-depthpro2-learnings Core Invariants",
       "repository": "hf-apple-depthpro2-learnings",
       "source_version": "HEAD",
-      "content_hash": "802e7e53f549fe6fed8c5253c43d2362690039867b16912511426a7a3c029894",
+      "content_hash": "6cdf139c54ac7c7cc3e4ae85f9a1cea7c7158a0913b2c5a96fc45cd933d2c246",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T17:54:57.811Z"
+      "persisted_at": "2026-12-31T23:30:38.768Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ovhaillm-olala-v1-0-mini-7a1b-learnings-core-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ovhaillm-olala-v1-0-mini-7a1b-learnings-core-",
@@ -614743,6 +614753,70 @@
       "content_hash": "42e048d1ed6c6ba555915bf8b83e2cb35945642048b4e89704e7410828c32e07",
       "domain_letter": "K",
       "persisted_at": "2026-12-31T23:14:38.932Z"
+    },
+    "rule-16852": {
+      "learning_id": "rule-16852",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16852,
+      "title": "retain attested native conversations",
+      "source_url": "https://github.com/agent-of-empires/agent-of-empires",
+      "source_version": "14af34dc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T23:30:15.982Z"
+    },
+    "candidate_directive-retain-attested-native-conversations": {
+      "item_id": "candidate_directive-retain-attested-native-conversations",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5HNE-retain-attested-native-conversations.md",
+      "title": "retain attested native conversations",
+      "repository": "agent-of-empires/agent-of-empires",
+      "source_version": "14af34dc",
+      "content_hash": "4136f2505acbc1591b029a14ff7467093af1291849aabee2b587b4154a172a9b",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-31T23:30:17.116Z"
+    },
+    "rule-16853": {
+      "learning_id": "rule-16853",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16853,
+      "title": "metadata refresh and synchronization for quoted schema names",
+      "source_url": "https://github.com/apache/shardingsphere",
+      "source_version": "94581ae8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T23:30:30.306Z"
+    },
+    "candidate_directive-metadata-refresh-and-synchronization-for-quoted-schema-names": {
+      "item_id": "candidate_directive-metadata-refresh-and-synchronization-for-quoted-schema-names",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5ZBS-metadata-refresh-and-synchronization-for-quoted-schema-names.md",
+      "title": "metadata refresh and synchronization for quoted schema names",
+      "repository": "apache-shardingsphere-learnings",
+      "source_version": "HEAD",
+      "content_hash": "551748cdd8c29106972742b984ea77f3280c39ee5bd2b8ff4bf522866612dfe5",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-31T23:30:40.025Z"
+    },
+    "candidate_directive-acp-retain-attested-native-conversations": {
+      "item_id": "candidate_directive-acp-retain-attested-native-conversations",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5WRW-acp-retain-attested-native-conversations.md",
+      "title": "acp): retain attested native conversations",
+      "repository": "agent-of-empires-agent-of-empires-learnings",
+      "source_version": "HEAD",
+      "content_hash": "29c41814396533099d83b4b0b07eeeb77124759959402b9bee5658514056258e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-31T23:30:36.718Z"
     }
   },
   "ai-builder-brain": {

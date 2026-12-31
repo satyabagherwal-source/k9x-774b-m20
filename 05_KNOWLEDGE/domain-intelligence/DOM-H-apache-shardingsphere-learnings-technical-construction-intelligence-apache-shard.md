@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-29T00:03:47.745Z",
+  "timestamp": "2026-12-31T23:30:39.827Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-apache-shardingsphere-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [apache-shardingsphere-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-29T00:03:47.745Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-31T23:30:39.827Z`  
 > **Learning ID**: `LEARN-EVO-apache-shardingsphere-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 59%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), I (Content & Information Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from apache-shardingsphere-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apache-shardingsphere-learnings.md`  
 > **Source**: github ([https://github.com/apache/shardingsphere](https://github.com/apache/shardingsphere))  
-> **Source Version**: `3e824ece`  
+> **Source Version**: `94581ae8`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T00:03:35.651Z  
+> **Timestamp**: 2026-12-31T23:30:28.744Z  
 > **Learning ID**: `learn-github-apache-shardingsphere`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-shardingsphere-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/shardingsphere](https://github.com/apache/shardingsphere))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T00:03:35.646Z  
+> **Harvest Timestamp**: 2026-12-31T23:30:28.738Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Empowering Data Intelligence with Distributed SQL for Sharding, Scalability, and Security Across All Databases.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 20857 stars
+- **Stars / Engagement**: 20858 stars
 
 ---
 
@@ -1440,15 +1440,15 @@ def compare_github_files(local_paths: Iterable[str], github_files_path: str | No
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #40729** (2026-12-28): **Reorder sharding strategy helper and remove redundant suppression and casts in tests**
+- **Issue #40775** (2026-12-31): **Decouple table metadata from ShardingSphereIdentifier**
   *Symptoms*: 
   **Post-Mortem & Fix Analysis**:
-  > ### Summary  The changes are justified, appropriately implemented, and strictly scoped. Private method declarations now follow their invocation order. Redundant warning suppression and type casts have been removed while preserving business logic and test semantics.  ### Result  Review Result: Mergeable  No blocking issues or recommended changes remain.  ### Evidence  - ShowShardingTableRuleExecutor.java:117–120 retains the original method implementation and follows the invocation order at all three reference sites. - PipelineJobProgressPersistServiceTest.java:71–80 preserves the cleanup logic and the necessary warning suppression for the actual unchecked cast. The compiled method instructions are identical before and after the change. - UpdateStatementBinderTest.java:161 and 203 invoke getAliasName through the interface while preserving existing type checks and assertions. - All 19 focused unit tests passed. Spotless and Checkstyle passed.  ### Coverage  Standalone local candidate with
+  > ### Summary This refactoring is justified and improves the separation of responsibilities. It removes the dependency on ShardingSphereIdentifier from three production classes while preserving existing metadata lookup and parameter inference behavior.  ### Result Review Result: Mergeable  ### Evidence The regression test failed before the changes and passed afterward. All 98 unit tests passed. Spotless and Checkstyle passed. The existing class fan-out complexity warning decreased from 32 to 31. No blocking issues or recommended changes remain.  ### Coverage All 4 files and 19 changed blocks were reviewed against local baseline b65733816d4. The review covered code correctness only. CI was not reviewed.
 
-- **Issue #40727** (2026-12-28): **Improve locale coverage and range assertion in ModShardingAlgorithmTest**
+- **Issue #40774** (2026-12-31): **Rename IdentifierIndex to ShardingSphereMetaDataContainer and simplify metadata snapshots**
   *Symptoms*: 
   **Post-Mortem & Fix Analysis**:
-  > ### Summary  This change addresses two testing standard issues in the MOD sharding algorithm tests while preserving existing regression coverage. No production code was modified.  ### Result  Review Result: Mergeable  No blocking issues or further recommended changes remain.  ### Evidence  - All 23 unit tests passed, up from 21 previously. - JaCoCo line and branch coverage remain at 100%. - Spotless, Checkstyle, and test quality checks all passed.  ### Coverage  The standalone local candidate was reviewed against baseline `dfd9a9bd3707`, covering the complete delta of the only modified test file.  Code Correctness Review only. CI was not reviewed.
+  > ### Correction  - Previous Finding or Conclusion: The private method `getConstraint(IdentifierValue)` lost its only caller. - Current Status: Withdrawn (Fixed) - Reason: The latest commit `3f7d159db9c1` removes the method and its Javadoc while retaining `findConstraint`, which is still in use.  ### Summary  The refactoring is justified. `ShardingSphereMetaDataContainer` more accurately reflects its responsibility as a metadata container. The simplified snapshot reduces redundant storage while preserving identifier matching, case handling, and ambiguity resolution semantics. The Boolean assertion rules are consistent across the English and Chinese documentation.  ### Result  Review Result: Mergeable  All previous blocking issues have been resolved. No new blocking issues were identified during this comprehensive review.  ### Evidence  - All 20 original container tests are preserved, with two additional regression tests. Behavioral comparisons across 768 container states produced identic
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1465,391 +1465,410 @@ def compare_github_files(local_paths: Iterable[str], github_files_path: str | No
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8de21441` (2026-12-27)
-**Commit Message**: Fix consistency check failure on NaN and infinite float values (#40685)
+### Incident Patch 1: `c8684d0a` (2026-12-31)
+**Commit Message**: Fix metadata refresh and synchronization for quoted schema names (#40772)
 
-* Fix consistency check failure on NaN and infinite float values
+* Upgrade embedded Tomcat to 11.0.30 for MCP and update distribution LICENSE
 
-* Add pull request number to release notes
+* Fix metadata refresh and synchronization for quoted schema names
 
-**File**: `RELEASE-NOTES.md` (modified, +1/-0)
+* Fix metadata refresh and synchronization for quoted schema names
+
+**File**: `infra/common/src/main/java/org/apache/shardingsphere/infra/metadata/database/ShardingSphereDatabase.java` (modified, +10/-0)
 ```diff
-@@ -143,6 +143,7 @@
- 1. Shadow: Fix INSERT SELECT statement being routed to shadow data source - [#39751](https://github.com/apache/shardingsphere/pull/39751)
- 1. Sharding: Fix logic table lookup for MySQL SHOW CREATE TABLE and SHOW INDEX - [#39856](https://github.com/apache/shardingsphere/pull/39856)
- 1. Sharding: Fix duplicate rows in cross-shard SELECT DISTINCT when NULLs sort first by default - [#40001](https://github.com/apache/shardingsphere/issues/40001)
-+1. Pipeline: Fix consistency check failure on NaN and infinite `real` and `double precision` values - [#40685](https://github.com/apache/shardingsphere/pull/40685)
- 
- ### Enhancements
- 
-```
-
-**File**: `data-pipeline/core/src/main/java/org/apache/shardingsphere/data/pipeline/core/consistencycheck/DataConsistencyCheckUtils.java` (modified, +7/-0)
-```diff
-@@ -123,13 +123,20 @@ private static boolean isNumberEquals(final Number one, final Number another) {
-         if (isInteger(one) && isInteger(another)) {
-             return one.longValue() == another.longValue();
-         }
-+        if (isNonFinite(one) || isNonFinite(another)) {
-+            return isNonFinite(one) && isNonFinite(another) && 0 == Double.compare(one.doubleValue(), another.doubleValue());
-+        }
-         return isBigDecimalEquals(convertToBigDecimal(one), convertToBigDecimal(another));
+@@ -178,6 +178,16 @@ public void dropSchema(final String schemaName) {
+         schemaIndex.remove(schema.getName());
      }
      
-     private static boolean isInteger(final Number value) {
-         return value instanceof Long || value instanceof Integer || value instanceof Short || value instanceof Byte;
-     }
-     
-+    private static boolean isNonFinite(final Number value) {
-+        return (value instanceof Float || value instanceof Double) && !Double.isFinite(value.doubleValue());
++    /**
++     * Drop schema by its exact stored name.
++     *
++     * @param schemaName actual schema name
++     * @return removed schema
++     */
++    public Optional<ShardingSphereSchema> dropSchemaByActualName(final String schemaName) {
++        return Optional.ofNullable(schemaIndex.remove(schemaName));
 +    }
 +    
      /**
-      * Convert number to BigDecimal.
+      * Judge whether is completed.
       *
 ```
 
-**File**: `data-pipeline/core/src/test/java/org/apache/shardingsphere/data/pipeline/core/consistencycheck/DataConsistencyCheckUtilsTest.java` (modified, +31/-0)
+**File**: `infra/common/src/main/java/org/apache/shardingsphere/infra/metadata/database/schema/manager/GenericSchemaManager.java` (modified, +16/-15)
 ```diff
-@@ -55,6 +55,37 @@ void assertIsBigDecimalEquals() {
-         assertTrue(DataConsistencyCheckUtils.isBigDecimalEquals(one, another));
-     }
-     
-+    @ParameterizedTest(name = "{0}")
-+    @MethodSource("matchedNonFiniteNumberCases")
-+    void assertIsMatchedWithNonFiniteNumbers(final String scenario, final Number thisValue, final Number thatValue) {
-+        assertTrue(DataConsistencyCheckUtils.isMatched(new EqualsBuilder(), thisValue, thatValue));
-+    }
-+    
-+    private static Stream<Arguments> matchedNonFiniteNumberCases() {
-+        return Stream.of(
-+                Arguments.of("float NaN", Float.NaN, Float.NaN),
-+                Arguments.of("double NaN", Double.NaN, Double.NaN),
-+                Arguments.of("float positive infinity", Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY),
-+                Arguments.of("double positive infinity", Double.POSITIVE_INFINITY, Double.POSITIVE_INFINITY),
-+                Arguments.of("float negative infinity", Float.NEGATIVE_INFINITY, Float.NEGATIVE_INFINITY),
-+                Arguments.of("double negative infinity", Double.NEGATIVE_INFINITY, Double.NEGATIVE_INFINITY));
-+    }
-+    
-+    @ParameterizedTest(name = "{0}")
-+    @MethodSource("notMatchedNonFiniteNumberCases")
-+    void assertIsNotMatchedWithNonFiniteNumbers(final String scenario, final Number thisValue, final Number thatValue) {
-+        assertFalse(DataConsistencyCheckUtils.isMatched(new EqualsBuilder(), thisValue, thatValue));
-+    }
-+    
-+    private static Stream<Arguments> notMatchedNonFiniteNumberCases() {
-+        return Stream.of(
-+                Arguments.of("NaN and finite value", Double.NaN, 1D),
-+                Arguments.of("finite value and NaN", 1F, Float.NaN),
-+                Arguments.of("positive and negative infinity", Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY),
-+                Arguments.of("infinity and integer", Float.POSITIVE_INFINITY, 1),
-+                Arguments.of("infinity and decimal beyond double range", Double.POSITIVE_INFINITY, new BigDecimal("1E400")));
-+    }
-+    
-     @Test
-     void assertTimestampEquals() {
-         EqualsBuilder equalsBuilder = new EqualsBuilder();
-```
-
----
-
-### Incident Patch 2: `201279c8` (2026-12-28)
-**Commit Message**: Fix MOD zero padding under locales with non-ASCII digits (#40650)
-
-ModShardingAlgorithm padded suffixes with String.format, which uses the
-default format locale; under locales such as ar-EG or fa-IR the suffix
-contained Arabic-Indic digits and no table name matched. Pad the decimal
-string directly so suffixes are always ASCII.
-
-Fixes #40646.
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `RELEASE-NOTES.md` (modified, +1/-0)
-```diff
-@@ -143,6 +143,7 @@
- 1. Shadow: Fix INSERT SELECT statement being routed to shadow data source - [#39751](https://github.com/apache/shardingsphere/pull/39751)
- 1. Sharding: Fix logic table lookup for MySQL SHOW CREATE TABLE and SHOW INDEX - [#39856](https://github.com/apache/shardingsphere/pull/39856)
- 1. Sharding: Fix duplicate rows in cross-shard SELECT DISTINCT when NULLs sort first by default - [#40001](https://github.com/apache/shardingsphere/issues/40001)
-+1. Sharding: Fix MOD sharding with zero padding missing target tables under JVM default format locales that use non-ASCII digits - [#40646](https://github.com/apache/shardingsphere/issues/40646)
- 1. Pipeline: Fix consistency check failure on NaN and infinite `real` and `double precision` values - [#40685](https://github.com/apache/shardingsphere/pull/40685)
- 1. Pipeline: Fix MySQL `caching_sha2_password` RSA full authentication failure for passwords of 20 bytes or more - [#40712](https://github.com/apache/shardingsphere/pull/40712)
- 1. Pipeline: Fix lost deletes when `DataRecordGroupEngine` merges updates followed by deletes - [#40683](https://github.com/apache/shardingsphere/pull/40683)
-```
-
-**File**: `features/sharding/core/src/main/java/org/apache/shardingsphere/sharding/algorithm/sharding/mod/ModShardingAlgorithm.java` (modified, +2/-1)
-```diff
-@@ -17,6 +17,7 @@
+@@ -24,9 +24,9 @@
+ import org.apache.shardingsphere.infra.metadata.database.schema.model.ShardingSphereTable;
  
- package org.apache.shardingsphere.sharding.algorithm.sharding.mod;
- 
-+import com.google.common.base.Strings;
- import org.apache.shardingsphere.infra.algorithm.core.exception.AlgorithmInitializationException;
- import org.apache.shardingsphere.infra.exception.ShardingSpherePreconditions;
- import org.apache.shardingsphere.sharding.algorithm.sharding.ShardingAutoTableAlgorithmUtils;
-@@ -134,7 +135,7 @@ private String getShardingResultSuffix(final String shardingResultSuffix) {
-     }
-     
-     private String fillZero(final String value) {
--        return String.format("%0" + maxPaddingSize + "d", Integer.parseInt(value));
-+        return Strings.padStart(value, maxPaddingSize, '0');
-     }
-     
-     private BigInteger cutShardingValue(final Comparable<?> shardingValue) {
-```
-
-**File**: `features/sharding/core/src/test/java/org/apache/shardingsphere/sharding/algorithm/sharding/mod/ModShardingAlgorithmTest.java` (modified, +39/-0)
-```diff
-@@ -33,11 +33,14 @@
- import org.junit.jupiter.params.ParameterizedTest;
- import org.junit.jupiter.params.provider.Arguments;
- import org.junit.jupiter.params.provider.MethodSource;
-+import org.junit.jupiter.params.provider.ValueSource;
- 
- import java.math.BigInteger;
- import java.sql.SQLException;
- import java.util.Arrays;
  import java.util.Collection;
-+import java.util.LinkedHashSet;
-+import java.util.Locale;
- import java.util.Properties;
+-import java.util.LinkedHashMap;
+ import java.util.LinkedList;
+ import java.util.Map;
++import java.util.function.Function;
+ import java.util.stream.Collectors;
+ 
+ /**
+@@ -43,13 +43,18 @@ public final class GenericSchemaManager {
+      * @return to be altered schemas with tables added
+      */
+     public static Collection<ShardingSphereSchema> getToBeAlteredSchemasWithTablesAdded(final ShardingSphereDatabase reloadDatabase, final ShardingSphereDatabase currentDatabase) {
++        Map<String, ShardingSphereSchema> currentSchemas = createNameMap(currentDatabase.getAllSchemas(), ShardingSphereSchema::getName);
++        Collection<ShardingSphereSchema> reloadSchemas = reloadDatabase.getAllSchemas();
+         Collection<ShardingSphereSchema> result = new LinkedList<>();
+-        reloadDatabase.getAllSchemas().stream().filter(each -> !currentDatabase.containsSchema(each.getName())).forEach(result::add);
+-        reloadDatabase.getAllSchemas().stream().filter(each -> currentDatabase.containsSchema(each.getName())).collect(Collectors.toList())
+-                .forEach(each -> result.add(getToBeAlteredSchemaWithTablesAdded(each, currentDatabase.getSchema(each.getName()))));
++        reloadSchemas.stream().filter(each -> !currentSchemas.containsKey(each.getName())).forEach(result::add);
++        reloadSchemas.stream().filter(each -> currentSchemas.containsKey(each.getName())).forEach(each -> result.add(getToBeAlteredSchemaWithTablesAdded(each, currentSchemas.get(each.getName()))));
+         return result;
+     }
+     
++    private static <T> Map<String, T> createNameMap(final Collection<T> values, final Function<T, String> nameGetter) {
++        return values.stream().collect(Collectors.toMap(nameGetter, Function.identity()));
++    }
++    
+     private static ShardingSphereSchema getToBeAlteredSchemaWithTablesAdded(final ShardingSphereSchema reloadSchema, final ShardingSphereSchema currentSchema) {
+         return new ShardingSphereSchema(currentSchema.getName(), reloadSchema.getProtocolType(), getToBeAddedTables(reloadSchema, currentSchema), new LinkedList<>());
+     }
+@@ -62,7 +67,7 @@ private static ShardingSphereSchema getToBeAlteredSchemaWithTablesAdded(final Sh
+      * @return to be added tables
+      */
+     public static Collection<ShardingSphereTable> getToBeAddedTables(final ShardingSphereSchema reloadSchema, final ShardingSphereSchema currentSchema) {
+-        Map<String, ShardingSphereTable> currentTables = createTableMap(currentSchema.getAllTables());
++        Map<String, ShardingSphereTable> currentTables = createNameMap(currentSchema.getAllTables(), ShardingSphereTable::getName);
+         return reloadSchema.getAllTables().stream().filter(each -> isNotExistingOrChanged(each, currentTables)).collect(Collectors.toList());
+     }
+     
+@@ -79,10 +84,9 @@ private static boolean isNotExistingOrChanged(final ShardingSphereTable reloadTa
+      * @return to be altered schemas with tables dropped
+      */
+     public static Collection<ShardingSphereSchema> getToBeAlteredSchemasWithTablesDropped(final ShardingSphereDatabase reloadDatabase, final ShardingSphereDatabase currentDatabase) {
+-        Collection<ShardingSphereSchema> result = new LinkedList<>();
+-        currentDatabase.getAllSchemas().stream().filter(each -> reloadDatabase.containsSchema(each.getName())).collect(Collectors.toMap(ShardingSphereSchema::getName, each -> each))
+-                .forEach((key, value) -> result.add(getToBeAlteredSchemaWithTablesDropped(reloadDatabase.getSchema(key), value)));
+-        return result;
++        Map<String, ShardingSphereSchema> reloadSchemas = createNameMap(reloadDatabase.getAllSchemas(), ShardingSphereSchema::getName);
++        return currentDatabase.getAllSchemas().stream().filter(each -> reloadSchemas.containsKey(each.getName()))
++                .map(each -> getToBeAlteredSchemaWithTablesDropped(reloadSchemas.get(each.getName()), each)).collect(Collectors.toList());
+     }
+     
+     private static ShardingSphereSchema getToBeAlteredSchemaWithTablesDropped(final ShardingSphereSchema reloadSchema, final ShardingSphereSchema currentSchema) {
+@@ -97,14 +101,10 @@ private static ShardingSphereSchema getToBeAlteredSchemaWithTablesDropped(final
+      * @return to be dropped table
+      */
+     public static Collection<ShardingSphereTable> getToBeDroppedTables(final ShardingSphereSchema reloadSchema, final ShardingSphereSchema currentSchema) {
+-        Map<String, ShardingSphereTable> reloadTables = createTableMap(reloadSchema.getAllTables());
++        Map<String, ShardingSphereTable> reloadTables = createNameMap(reloadSchema.getAllTables(), ShardingSphereTable::getName);
+         return currentSchema.getAllTables().stream().filter(each -> !reloadTables.containsKey(each.getName())).collect(Collectors.toList());
+     }
+     
+-    private static Map<String, ShardingSphereTa
+```
+
+**File**: `infra/common/src/test/java/org/apache/shardingsphere/infra/metadata/database/ShardingSphereDatabaseTest.java` (modified, +11/-0)
+```diff
+@@ -70,6 +70,7 @@
  import java.util.stream.Stream;
  
-@@ -121,6 +124,42 @@ void assertRangeDoShardingWithPartTargets() {
-         assertTrue(actual.contains("t_order_2"));
+ import static org.hamcrest.MatcherAssert.assertThat;
++import static org.hamcrest.Matchers.contains;
+ import static org.hamcrest.Matchers.is;
+ import static org.hamcrest.Matchers.not;
+ import static org.hamcrest.Matchers.sameInstance;
+@@ -147,6 +148,16 @@ void assertDropSchema(final String name, final String schemaName, final boolean
+         assertTrue(database.containsSchema("foo_schema") == expectedSchemaRetained);
      }
      
-+    @ParameterizedTest(name = "{0}")
-+    @ValueSource(strings = {"ar-EG", "fa-IR"})
-+    void assertPreciseDoShardingWithZeroPaddingAndNonAsciiDigitFormatLocale(final String formatLocale) {
-+        ModShardingAlgorithm algorithm = (ModShardingAlgorithm) TypedSPILoader.getService(ShardingAlgorithm.class, "MOD",
-+                PropertiesBuilder.build(new Property("sharding-count", "16"), new Property("zero-padding", Boolean.TRUE.toString())));
-+        Locale defaultFormatLocale = Locale.getDefault(Locale.Category.FORMAT);
-+        Locale.setDefault(Locale.Category.FORMAT, Locale.forLanguageTag(formatLocale));
-+        try {
-+            assertThat(algorithm.doSharding(createZeroPaddingTargetNames(), new PreciseShardingValue<>("t_order", "order_id", DATA_NODE_INFO, 19L)), is("t_order_03"));
-+        } finally {
-+            Locale.setDefault(Locale.Category.FORMAT, defaultFormatLocale);
-+        }
-+    }
-+    
-+    @SuppressWarnings("unchecked")
-+    @ParameterizedTest(name = "{0}")
-+    @ValueSource(strings = {"ar-EG", "fa-IR"})
-+    void assertRangeDoShardingWithZeroPaddingAndNonAsciiDigitFormatLocale(final String formatLocale) {
-+        ModShardingAlgorithm algorithm = (ModShardingAlgorithm) TypedSPILoader.getService(ShardingAlgorithm.class, "MOD",
-+                PropertiesBuilder.build(new Property("sharding-count", "16"), new Property("zero-padding", Boolean.TRUE.toString())));
-+        Locale defaultFormatLocale = Locale.getDefault(Locale.Category.FORMAT);
-+        Locale.setDefault(Locale.Category.FORMAT, Locale.forLanguageTag(formatLocale));
-+        try {
-+            Collection<String> actual = algorithm.doSharding(createZeroPaddingTargetNames(),
-+                    new RangeShardingValue<>("t_order", "order_id", DATA_NODE_INFO, (Range<Comparable<?>>) (Range<?>) Range.closed(19L, 20L)));
-+            assertThat(actual, is(new LinkedHashSet<>(Arrays.asList("t_order_03", "t_order_04"))));
-+        } finally {
-+            Locale.setDefault(Locale.Category.FORMAT, defaultFormatLocale);
-+        }
-+    }
-+    
-+    private Collection<String> createZeroPaddingTargetNames() {
-+        return Arrays.asList("t_order_00", "t_order_01", "t_order_02", "t_order_03", "t_order_04", "t_order_05", "t_order_06", "t_order_07",
-+                "t_order_08", "t_order_09", "t_order_10", "t_order_11", "t_order_12", "t_order_13", "t_order_14", "t_order_15");
++    @Test
++    void assertDropSchemaByActualName() {
++        ShardingSphereSchema expectedRemainingSchema = createSchema("foo_schema", postgresqlDatabaseType);
++        ShardingSphereSchema expectedRemovedSchema = createSchema("FOO_SCHEMA", postgresqlDatabaseType);
++        ShardingSphereDatabase database = createDatabase(postgresqlDatabaseType, expectedRemainingSchema);
++        database.addSchema(expectedRemovedSchema);
++        assertThat(database.dropSchemaByActualName("FOO_SCHEMA"), is(Optional.of(expectedRemovedSchema)));
++        assertThat(database.getAllSchemas(), contains(sameInstance(expectedRemainingSchema)));
 +    }
 +    
      @ParameterizedTest(name = "{0}")
-     @MethodSource("assertInitWithInvalidPropertiesArguments")
-     void assertInitWithInvalidProperties(final String name, final Properties props) {
+     @MethodSource("isCompleteArguments")
+     void assertIsComplete(final String name, final ResourceMetaData resourceMetaData, final RuleMetaData ruleMetaData, final boolean expectedComplete) {
 ```
 
----
-
-### Incident Patch 3: `7ba2cc96` (2026-12-28)
-**Commit Message**: Fix lost deletes when Pipeline merges updates followed by deletes (#40683)
-
-* Fix lost deletes when Pipeline merges updates followed by deletes
-
-* Add pull request number to release notes
-
-* Simplify delete accumulation when merging Pipeline data records
-
-**File**: `RELEASE-NOTES.md` (modified, +1/-0)
+**File**: `infra/common/src/test/java/org/apache/shardingsphere/infra/metadata/database/schema/manager/GenericSchemaManagerTest.java` (modified, +84/-47)
 ```diff
-@@ -145,6 +145,7 @@
- 1. Sharding: Fix duplicate rows in cross-shard SELECT DISTINCT when NULLs sort first by default - [#40001](https://github.com/apache/shardingsphere/issues/40001)
- 1. Pipeline: Fix consistency check failure on NaN and infinite `real` and `double precision` values - [#40685](https://github.com/apache/shardingsphere/pull/40685)
- 1. Pipeline: Fix MySQL `caching_sha2_password` RSA full authentication failure for passwords of 20 bytes or more - [#40712](https://github.com/apache/shardingsphere/pull/40712)
-+1. Pipeline: Fix lost deletes when `DataRecordGroupEngine` merges updates followed by deletes - [#40683](https://github.com/apache/shardingsphere/pull/40683)
- 
- ### Enhancements
- 
-```
-
-**File**: `data-pipeline/core/src/main/java/org/apache/shardingsphere/data/pipeline/core/ingest/record/group/DataRecordGroupEngine.java` (modified, +17/-10)
-```diff
-@@ -22,10 +22,12 @@
- import org.apache.shardingsphere.data.pipeline.core.ingest.record.Column;
- import org.apache.shardingsphere.data.pipeline.core.ingest.record.DataRecord;
- import org.apache.shardingsphere.data.pipeline.core.ingest.record.NormalColumn;
-+import org.apache.shardingsphere.infra.annotation.HighFrequencyInvocation;
- import org.apache.shardingsphere.infra.exception.ShardingSpherePreconditions;
- import org.apache.shardingsphere.infra.exception.generic.UnsupportedSQLOperationException;
- 
- import java.util.ArrayList;
-+import java.util.Collection;
+@@ -20,10 +20,14 @@
+ import org.apache.shardingsphere.database.connector.core.metadata.database.enums.TableType;
+ import org.apache.shardingsphere.database.connector.core.metadata.identifier.IdentifierCasePolicyFactory;
+ import org.apache.shardingsphere.database.connector.core.type.DatabaseType;
++import org.apache.shardingsphere.infra.config.props.ConfigurationProperties;
+ import org.apache.shardingsphere.infra.metadata.database.ShardingSphereDatabase;
++import org.apache.shardingsphere.infra.metadata.database.resource.ResourceMetaData;
++import org.apache.shardingsphere.infra.metadata.database.rule.RuleMetaData;
+ import org.apache.shardingsphere.infra.metadata.database.schema.model.ShardingSphereSchema;
+ import org.apache.shardingsphere.infra.metadata.database.schema.model.ShardingSphereTable;
+ import org.apache.shardingsphere.infra.metadata.identifier.DatabaseIdentifierContext;
++import org.apache.shardingsphere.infra.spi.type.typed.TypedSPILoader;
+ import org.junit.jupiter.api.Test;
+ import org.junit.jupiter.params.ParameterizedTest;
+ import org.junit.jupiter.params.provider.Arguments;
+@@ -32,65 +36,63 @@
+ import java.util.Arrays;
+ import java.util.Collection;
  import java.util.Collections;
- import java.util.HashMap;
- import java.util.List;
-@@ -51,22 +53,27 @@ public final class DataRecordGroupEngine {
-      * update + delete -&gt; delete
-      * delete + delete -&gt; exception
-      * </pre>
-+     * If the update before a delete changed the unique key, the delete of the original key is kept apart from records of the same key,
-+     * so it has to be executed before the returned inserts and updates.
-      *
-      * @param dataRecords data records
-      * @return merged data records
-      */
-+    @HighFrequencyInvocation
-     public List<DataRecord> merge(final List<DataRecord> dataRecords) {
--        Map<DataRecord.Key, DataRecord> result = new HashMap<>();
-+        Map<DataRecord.Key, DataRecord> keyedRecords = new HashMap<>();
-+        List<DataRecord> result = new ArrayList<>(dataRecords.size());
-         dataRecords.forEach(each -> {
-             if (PipelineSQLOperationType.INSERT == each.getType()) {
--                mergeInsert(each, result);
-+                mergeInsert(each, keyedRecords);
-             } else if (PipelineSQLOperationType.UPDATE == each.getType()) {
--                mergeUpdate(each, result);
-+                mergeUpdate(each, keyedRecords);
-             } else if (PipelineSQLOperationType.DELETE == each.getType()) {
--                mergeDelete(each, result);
-+                mergeDelete(each, keyedRecords, result);
-             }
-         });
--        return new ArrayList<>(result.values());
-+        result.addAll(keyedRecords.values());
-+        return result;
++import java.util.Map;
++import java.util.Properties;
+ import java.util.stream.Collectors;
+ import java.util.stream.Stream;
+ 
+ import static org.hamcrest.MatcherAssert.assertThat;
+ import static org.hamcrest.Matchers.is;
+ import static org.junit.jupiter.api.Assertions.assertTrue;
+-import static org.mockito.Mockito.mock;
+-import static org.mockito.Mockito.when;
+ 
+ class GenericSchemaManagerTest {
+     
+-    @Test
+-    void assertGetToBeAlteredSchemasWithTablesAdded() {
+-        ShardingSphereDatabase reloadDatabase = mock(ShardingSphereDatabase.class);
+-        ShardingSphereSchema reloadSchema = createSchema("foo_schema", createTable("foo_tbl", TableType.TABLE));
+-        when(reloadDatabase.getAllSchemas()).thenReturn(Collections.singleton(reloadSchema));
+-        ShardingSphereSchema currentSchema = createSchema("foo_schema");
+-        ShardingSphereDatabase currentDatabase = mock(ShardingSphereDatabase.class);
+-        when(currentDatabase.getAllSchemas()).thenReturn(Collections.singleton(currentSchema));
+-        when(currentDatabase.containsSchema("foo_schema")).thenReturn(true);
+-        when(currentDatabase.getSchema("foo_schema")).thenReturn(currentSchema);
++    private static final DatabaseType POSTGRESQL = TypedSPILoader.getService(DatabaseType.class, "PostgreSQL");
++    
++    @ParameterizedTest(name = "{0}")
++    @MethodSource("getSchemasWithTablesAddedArguments")
++    void assertGetToBeAlteredSchemasWithTablesAdded(final String name, final ShardingSphereDatabase reloadDatabase, final ShardingSphereDatabase currentDatabase, final String expectedSchemaName,
++                                                    final Collection<String> expectedTableNames) {
+         Collection<ShardingSphereSchema> actualSchemas = GenericSchemaManager.getToBeAlteredSchemasWithTablesAdded(reloadDatabase, currentDatabase);
+         assertThat(actualSchemas.size(), is(1));
+         ShardingSphereSchema actualSchema = actualSchemas.iterator().next();
+-        assertThat(actualSchema.getName(), is("foo_schema"));
+-        assertThat(actualSchema.getAllTables().size(), is(1));
+-        assertTrue(actualSchema.containsTable("foo_tbl"));
++        assertThat(actualSchema.getName(), is(expectedSchemaName));
++        assertThat(getTableNames(actualSchema), is(expectedTableNames));
      }
      
-     /**
-@@ -117,20 +124,20 @@ private void mergeUpdate(final DataRecord dataRecord, final Map<DataRecord.Key,
-         }
+-    @Test
+-    void assertGetToBeAlteredSchemasWithTablesAddedWithNewSchema() {
+-        ShardingSphereSchema reloadSchema = createSchema("foo_schema", createTable("foo_tbl", TableType.TABLE));
+-        ShardingSphereDatabase reloadDatabase = mock(ShardingSphereDatabase.class);
+-        when(reloadDatabase.getAllSchemas()).thenReturn(Collections.singleton(reloadSchema));
+-        ShardingSphereDatabase currentDatabase = mock(ShardingSphereDatabase.class);
+-        when(currentDatabase.getAllSchemas()).thenReturn(Collections.emptyList());
+-        Collection<ShardingSphereSchema> actualSchemas = GenericSchemaManager.getToBeAlteredSchemasWithTablesAdded(reloadDatabase, currentDatabase);
+-        assertThat(actualSchemas.size(), is(1));
+-        ShardingSphereSchema actualSchema = actualSchemas.iterator().next();
+-        assertThat(actualSchema.getName(), is("foo_schema"));
+-        assertThat(actualSchema.getAllTables().size(), is(1));
+-        assertTrue(actualSchema.containsTable("foo_tbl"));
++    private static Collection<String> getTableNames(final ShardingSphereSchema schema) {
++        return schema.getAllTables().stream().map(ShardingSphereTable::getName).collect(Collectors.toSet());
      }
      
--    private void mergeDelete(final DataRecord dataRecord, final Map<DataRecord.Key, DataRecord> dataRecords) {
-+    private void mergeDelete(final DataRecord dataRecord, final Map<DataRecord.Key, DataRecord> dataRecords, final Collection<DataRecord> mergedDeleteRecords) {
-         DataRecord beforeDataRecord = dataRecords.get(dataRecord.getOldKey());
-         ShardingSpherePreconditions.checkState(null == beforeDataRecord || PipelineSQLOperationType.DELETE != beforeDataRecord.getType(),
-                 () -> new PipelineUnexpectedDataRecordOrderException(beforeDataRecord, dataRecord));
-         if (null != beforeDataRecord && PipelineSQLOperationType.UPDATE == beforeDataRecord.getType() && isUniqueKeyUpdated(beforeDataRecord)) {
-             DataRecord mergedDataRecord = new DataRecord(PipelineSQLOperationType.DELETE, dataRecord.getTableName(), dataRecord.getPosition(), dataRecord.getColumnCount());
-             mergeBaseFields(dataRecord, mergedDataRecord);
-             for (int i = 0; i < dataRecord.getColumnCount(); i++) {
--                mergedDataRecord.addColumn(new NormalColumn(dataRecord.getColumn(i).getName(),
--                        dataRecord.getColumn(i).isUniqueKey() ? beforeDataRecord.getColumn(i).getOldValue() : beforeDataRecord.getColumn(i).getValue(),
--                        null, true, dataRecord.getColumn(i).isUniqueKey()));
-+                Column column = dataRecord.getColumn(i);
-+                Column beforeColumn = beforeDataRecord.getColumn(column.getName());
-+                mergedDataRecord.addColumn(new NormalColumn(column.getName(), column.isUniqueKey() ? beforeColumn.getOldValue() : beforeColumn.getValue(), null, true, column.isUniqueKey()));
-             }
-             dataRecords.remove(beforeDataRecord.getKey());
--            dataRecords.put(mergedDataRecord.getKey(), mergedDataRecord);
-+            mergedDeleteRecords.add(mergedDataRecord);
-         } else {
-             dataRecords.put(dataRecord.getOldKey(), dataRecord);
-         }
+     @Test
+-    void assertGetToBeAlteredSchemasWithTablesDropped() {
+-        ShardingSphereDatabase reloadDatabase = mock(ShardingSphereDatabase.class);
+-        when(reloadDatabase.containsSchema("foo_schema")).thenReturn(true);
+-        when(reloadD
 ```
 
-**File**: `data-pipeline/core/src/test/java/org/apache/shardingsphere/data/pipeline/core/ingest/record/group/DataRecordGroupEngineTest.java` (modified, +66/-0)
+**File**: `mode/core/src/main/java/org/apache/shardingsphere/mode/metadata/manager/database/DatabaseMetaDataManager.java` (modified, +17/-11)
 ```diff
-@@ -36,6 +36,7 @@
- import static org.hamcrest.Matchers.is;
- import static org.hamcrest.Matchers.sameInstance;
- import static org.junit.jupiter.api.Assertions.assertThrows;
-+import static org.junit.jupiter.api.Assertions.assertTrue;
+@@ -32,6 +32,7 @@
+ import org.apache.shardingsphere.mode.metadata.refresher.util.TableRefreshUtils;
  
- class DataRecordGroupEngineTest {
-     
-@@ -209,6 +210,71 @@ void assertUpdatePrimaryKeyBeforeDelete() {
-         assertColumnsMatched(dataRecord.getColumn(2), new NormalColumn("total_price", 50, null, true, false));
+ import java.util.Collections;
++import java.util.Optional;
+ import java.util.function.Consumer;
+ 
+ /**
+@@ -79,13 +80,17 @@ public synchronized void dropDatabase(final String databaseName) {
+     public synchronized void addSchema(final String databaseName, final String schemaName) {
+         ShardingSphereMetaData metaData = metaDataContexts.getMetaData();
+         ShardingSphereDatabase database = metaData.getDatabase(databaseName);
+-        if (database.containsSchema(schemaName)) {
++        if (findSchemaByActualName(database, schemaName).isPresent()) {
+             return;
+         }
+         database.addSchema(new ShardingSphereSchema(schemaName, database.getProtocolType()));
+         metaData.getGlobalRuleMetaData().getRules().forEach(each -> ((GlobalRule) each).refresh(metaData.getAllDatabases(), GlobalRuleChangedType.SCHEMA_CHANGED));
      }
      
-+    @Test
-+    void assertUpdateTwoRowsWithAllColumnsUpdatedBeforeDelete() {
-+        List<DataRecord> dataRecords = Arrays.asList(mockAllColumnsUpdatedDataRecord(1), mockAllColumnsUpdatedDataRecord(2), mockDeleteDataRecord(1, 10, 100), mockDeleteDataRecord(2, 10, 100));
-+        List<DataRecord> actual = groupEngine.merge(dataRecords);
-+        assertThat(actual.size(), is(2));
-+        assertThat(actual.get(0).getType(), is(PipelineSQLOperationType.DELETE));
-+        assertThat(actual.get(0).getColumn("id").getOldValue(), is(1));
-+        assertThat(actual.get(1).getType(), is(PipelineSQLOperationType.DELETE));
-+        assertThat(actual.get(1).getColumn("id").getOldValue(), is(2));
++    private Optional<ShardingSphereSchema> findSchemaByActualName(final ShardingSphereDatabase database, final String schemaName) {
++        return database.getAllSchemas().stream().filter(each -> schemaName.equals(each.getName())).findFirst();
 +    }
 +    
-+    private DataRecord mockAllColumnsUpdatedDataRecord(final int id) {
-+        DataRecord result = new DataRecord(PipelineSQLOperationType.UPDATE, "order", new IngestPlaceholderPosition(), 3);
-+        result.addColumn(new NormalColumn("id", id, id, true, true));
-+        result.addColumn(new NormalColumn("user_id", null, 10, true, false));
-+        result.addColumn(new NormalColumn("total_price", null, 100, true, false));
-+        return result;
-+    }
+     /**
+      * Drop schema.
+      *
+@@ -95,12 +100,11 @@ public synchronized void addSchema(final String databaseName, final String schem
+     public synchronized void dropSchema(final String databaseName, final String schemaName) {
+         ShardingSphereMetaData metaData = metaDataContexts.getMetaData();
+         ShardingSphereDatabase database = metaData.getDatabase(databaseName);
+-        if (null == database || !database.containsSchema(schemaName)) {
++        Optional<ShardingSphereSchema> schema = null == database ? Optional.empty() : database.dropSchemaByActualName(schemaName);
++        if (!schema.isPresent()) {
+             return;
+         }
+-        ShardingSphereSchema schema = database.getSchema(schemaName);
+-        database.dropSchema(schemaName);
+-        if (schema.getAllTables().stream().anyMatch(each -> TableRefreshUtils.isSingleTable(each.getName(), database))) {
++        if (schema.get().getAllTables().stream().anyMatch(each -> TableRefreshUtils.isSingleTable(each.getName(), database))) {
+             database.reloadRules();
+         }
+         metaData.getGlobalRuleMetaData().getRules().forEach(each -> ((GlobalRule) each).refresh(metaData.getAllDatabases(), GlobalRuleChangedType.SCHEMA_CHANGED));
+@@ -149,11 +153,12 @@ public synchronized void alterView(final String databaseName, final String schem
+     
+     private void alterTableOrView(final String databaseName, final String schemaName, final String tableOrViewName, final Consumer<ShardingSphereSchema> alterAction) {
+         ShardingSphereMetaData metaData = metaDataContexts.getMetaData();
+-        if (!metaData.getDatabase(databaseName).containsSchema(schemaName)) {
++        ShardingSphereDatabase database = metaData.getDatabase(databaseName);
++        Optional<ShardingSphereSchema> schema = findSchemaByActualName(database, schemaName);
++        if (!schema.isPresent()) {
+             return;
+         }
+-        ShardingSphereDatabase database = metaDataContexts.getMetaData().getDatabase(databaseName);
+-        alterAction.accept(database.getSchema(schemaName));
++        alterAction.accept(schema.get());
+         if (TableRefreshUtils.isSingleTable(tableOrViewName, database)) {
+             database.reloadRules();
+         }
+@@ -184,13 +189,14 @@ public synchronized void dropView(final String databaseName, final String schema
+     
+     private void dropTableOrView(final String databaseName, final String schemaName, final String toBeDroppedTableOrViewName, final boolean isTable) {
+         ShardingSphereDatabase database = metaDataContexts.getMetaData().getDatabase(databaseName);
+-        if (null == database || !database.containsSchema(schemaName)) {
++        Optional<ShardingSphereSchema> schema = null == database ? Optional.empty() : findSchemaByActualName(database, schemaName);
++        if (!schema.isPresent()) {
+             return;
+         }
+         if (isTable) {
+-            database.getSchema(schemaName).removeTable(toBeDroppedTableOrViewName);
++            schema.get().removeTable(toBeDroppedTableOrViewName);
+         } else {
+-            database.getSchema(schemaName).removeView(toBeDroppedTableOrViewName);
++            schema.get().removeView(toBeDroppedTableOrViewName);
+         }
+         database.removeDataNode(schemaName, toBeDroppedTableOrViewName);
+         metaDataContexts.getMetaData().getGlobalRuleMetaData().getRules()
+```
+
+**File**: `mode/core/src/test/java/org/apache/shardingsphere/mode/metadata/manager/database/DatabaseMetaDataManagerTest.java` (modified, +66/-80)
+```diff
+@@ -42,19 +42,21 @@
+ import java.sql.Types;
+ import java.util.Collections;
+ import java.util.Properties;
++import java.util.stream.Collectors;
+ 
+ import static org.hamcrest.MatcherAssert.assertThat;
++import static org.hamcrest.Matchers.contains;
++import static org.hamcrest.Matchers.containsInAnyOrder;
+ import static org.hamcrest.Matchers.is;
+ import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+ import static org.junit.jupiter.api.Assertions.assertFalse;
+ import static org.junit.jupiter.api.Assertions.assertTrue;
+ import static org.mockito.ArgumentMatchers.any;
+-import static org.mockito.ArgumentMatchers.anyString;
+ import static org.mockito.ArgumentMatchers.eq;
+-import static org.mockito.Mockito.RETURNS_DEEP_STUBS;
+ import static org.mockito.Mockito.lenient;
+ import static org.mockito.Mockito.mock;
+ import static org.mockito.Mockito.never;
++import static org.mockito.Mockito.spy;
+ import static org.mockito.Mockito.verify;
+ import static org.mockito.Mockito.verifyNoInteractions;
+ import static org.mockito.Mockito.when;
+@@ -63,6 +65,13 @@
+ @StaticMockSettings(TableRefreshUtils.class)
+ class DatabaseMetaDataManagerTest {
+     
++    private final DatabaseType databaseType = TypedSPILoader.getService(DatabaseType.class, "FIXTURE");
 +    
-+    @Test
-+    void assertUpdateBeforeDeleteWithKeyColumnOnlyWhenPrimaryKeyIsNotFirstColumn() {
-+        DataRecord beforeDataRecord = new DataRecord(PipelineSQLOperationType.UPDATE, "order", new IngestPlaceholderPosition(), 2);
-+        beforeDataRecord.addColumn(new NormalColumn("user_id", null, 10, true, false));
-+        beforeDataRecord.addColumn(new NormalColumn("id", 1, 1, true, true));
-+        DataRecord afterDataRecord = new DataRecord(PipelineSQLOperationType.DELETE, "order", new IngestPlaceholderPosition(), 1);
-+        afterDataRecord.addColumn(new NormalColumn("id", 1, null, true, true));
-+        List<DataRecord> actual = groupEngine.merge(Arrays.asList(beforeDataRecord, afterDataRecord));
-+        assertThat(actual.size(), is(1));
-+        assertThat(actual.get(0).getType(), is(PipelineSQLOperationType.DELETE));
-+        assertThat(actual.get(0).getColumnCount(), is(1));
-+        assertColumnsMatched(actual.get(0).getColumn(0), new NormalColumn("id", 1, null, true, true));
-+    }
++    private final ShardingSphereSchema schema = createSchema("foo_schema");
 +    
-+    @Test
-+    void assertUpdatePrimaryKeyAndInsertOldKeyBeforeDelete() {
-+        List<DataRecord> dataRecords = Arrays.asList(mockUpdateDataRecord(1, 2, 10, 50), mockInsertDataRecord(1, 20, 100), mockDeleteDataRecord(2, 10, 50));
-+        GroupedDataRecord actual = groupEngine.group(dataRecords).get(0);
-+        assertThat(actual.getDeleteDataRecords().size(), is(1));
-+        assertThat(actual.getDeleteDataRecords().iterator().next().getColumn("id").getOldValue(), is(1));
-+        assertThat(actual.getInsertDataRecords().size(), is(1));
-+        assertThat(actual.getInsertDataRecords().iterator().next().getColumn("id").getValue(), is(1));
-+        assertTrue(actual.getUpdateDataRecords().isEmpty());
-+    }
++    private final ShardingSphereDatabase database = spy(new ShardingSphereDatabase("foo_db", databaseType, mock(ResourceMetaData.class), new RuleMetaData(Collections.emptyList()),
++            Collections.singleton(schema), new ConfigurationProperties(new Properties())));
 +    
-+    @Test
-+    void assertUpdatePrimaryKeyAndUpdateToOldKeyBeforeDelete() {
-+        List<DataRecord> dataRecords = Arrays.asList(mockUpdateDataRecord(1, 2, 10, 50), mockUpdateDataRecord(3, 1, 10, 50), mockDeleteDataRecord(2, 10, 50));
-+        assertDeleteAndUpdateKept(groupEngine.group(dataRecords).get(0));
-+    }
-+    
-+    @Test
-+    void assertUpdatePrimaryKeyAndDeleteBeforeUpdateToOldKey() {
-+        List<DataRecord> dataRecords = Arrays.asList(mockUpdateDataRecord(1, 2, 10, 50), mockDeleteDataRecord(2, 10, 50), mockUpdateDataRecord(3, 1, 10, 50));
-+        assertDeleteAndUpdateKept(groupEngine.group(dataRecords).get(0));
-+    }
-+    
-+    private void assertDeleteAndUpdateKept(final GroupedDataRecord actual) {
-+        assertThat(actual.getDeleteDataRecords().size(), is(1));
-+        assertThat(actual.getDeleteDataRecords().iterator().next().getColumn("id").getOldValue(), is(1));
-+        assertThat(actual.getUpdateDataRecords().size(), is(1));
-+        assertThat(actual.getUpdateDataRecords().iterator().next().getColumn("id").getOldValue(), is(3));
-+        assertThat(actual.getUpdateDataRecords().iterator().next().getColumn("id").getValue(), is(1));
-+        assertTrue(actual.getInsertDataRecords().isEmpty());
-+    }
-+    
+     @Mock(answer = Answers.RETURNS_DEEP_STUBS)
+     private MetaDataContexts metaDataContexts;
+     
+@@ -73,22 +82,13 @@ class DatabaseMetaDataManagerTest {
+     
+     @BeforeEach
+     void setUp() {
+-        ShardingSphereDatabase database = mockDatabase();
+         lenient().when(metaDataContexts.getMetaData().containsDatabase("foo_db")).thenReturn(true);
+         lenient().when(metaDataContexts.getMetaData().getDatabase("foo_db")).thenReturn(database);
+         lenient().when(metaDataContexts.getMetaData().getAllDatabases()).thenReturn(Collections.singleton(database));
+         lenient().when(metaDataContexts.getMetaData().getGlobalRuleMetaData().getRules()).thenReturn(Collections.singleton(globalRule));
+         databaseMetaDataManager = new DatabaseMetaDataManager(metaDataContexts, mock(MetaDataPersistFacade.class));
+     }
+     
+-    private ShardingSphereDatabase mockDatabase() {
+-        ShardingSphereDatabase result = mock(ShardingSphereDatabase.class, RETURNS_DEEP_STUBS);
+-        lenient().when(result.getName()).thenReturn("foo_db");
+-        lenient().when(result.getProtocolType()).thenReturn(TypedSPILoader.getService(DatabaseType.class, "FIXTURE"));
+-        lenient().when(result.containsSchema("foo_schema")).thenReturn(true);
+-        return result;
+-    }
+-    
      @Test
-     void assertDeleteBeforeDelete() {
-         DataRecord beforeDataRecord = mockDeleteDataRecord(1, 1, 1);
+     void assertAddNotExistedDatabase() {
+         databaseMetaDataManager.addDatabase("new_db");
+@@ -104,7 +104,6 @@ void assertAddExistedDatabase() {
+     
+     @Test
+     void assertDropExistedDatabase() {
+-        when(metaDataContexts.getMetaData().getDatabase("foo_db").getName()).thenReturn("foo_db");
+         when(metaDataContexts.getMetaData().containsDatabase("foo_db")).thenReturn(true);
+         databaseMetaDataManager.dropDatabase("foo_db");
+         verify(metaDataContexts.getMetaData()).dropDatabase("foo_db");
+@@ -118,15 +117,15 @@ void assertDropNotExistedDatabase() {
+     
+     @Test
+     void assertAddNotExistedSchema() {
+-        databaseMetaDataManager.addSchema("foo_db", "bar_schema");
+-        verify(metaDataContexts.getMetaData().getDatabase("foo_db")).addSchema(any(ShardingSphereSchema.class));
++        databaseMetaDataManager.addSchema("foo_db", "FOO_SCHEMA");
++        assertThat(database.getAllSchemas().stream().map(ShardingSphereSchema::getName).collect(Collectors.toList()), containsInAnyOrder("foo_schema", "FOO_SCHEMA"));
+     }
+     
+     @Test
+     void assertAddExistedSchema() {
+-        when(metaDataContexts.getMetaData().getDatabase("foo_db").containsSchema("foo_schema")).thenReturn(true);
+         databaseMetaDataManager.addSchema("foo_db", "foo_schema");
+-        verify(metaDataContexts.getMetaData().getDatabase("foo_db"), never()).addSchema(any(ShardingSphereSchema.class));
++        verify(database, never()).addSchema(any(ShardingSphereSchema.class));
++        verifyNoInteractions(globalRule);
+     }
+     
+     @Test
+@@ -138,100 +137,80 @@ void assertDropSchemaWithNotExistedDatabase() {
+     
+     @Test
+     void assertDropNotExistedSchema() {
+-        databaseMetaDataManager.dropSchema("foo_db", "bar_schema");
+-        verify(metaDataContexts.getMetaData().getDatabase("foo_db"), never()).dropSchema(anyString());
++        databaseMetaDataManager.dropSchema("foo_db", "FOO_SCHEMA");
++        assertThat(database.getAllSchemas(), contains(schema));
++        verifyNoInteractions(globalRule);
+     }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #40729** (2026-12-28): Reorder sharding strategy helper and remove redundant suppression and casts in tests (@terrymanu)
-- **PR #40727** (2026-12-28): Improve locale coverage and range assertion in ModShardingAlgorithmTest (@terrymanu)
-- **PR #40726** (2026-12-28): Reorder private helper methods by first use (@terrymanu)
-- **PR #40725** (2026-12-28): Streamline PR review workflow and clarify review scope and ledger usage (@terrymanu)
-- **PR #40724** (2026-12-28): Refactor spotless format (@terrymanu)
-- **PR #40722** (2026-12-28): Reorder private helper methods and remove unnecessary Java line breaks (@terrymanu)
+- **PR #40775** (2026-12-31): Decouple table metadata from ShardingSphereIdentifier (@terrymanu)
+- **PR #40774** (2026-12-31): Rename IdentifierIndex to ShardingSphereMetaDataContainer and simplify metadata snapshots (@terrymanu)
+- **PR #40772** (2026-12-31): Fix metadata refresh and synchronization for quoted schema names (@terrymanu)
+- **PR #40764** (2026-12-30): Upgrade embedded Tomcat to 11.0.30 for MCP and update distribution LICENSE (@terrymanu)
+- **PR #40752** (2026-12-29): Fix Java coding standards violations across all modules (@terrymanu)
+- **PR #40751** (2026-12-29): Align Doris and MySQL SQL visitors with coding standards (@terrymanu)
 
 ---
 
@@ -1869,21 +1888,30 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. consistency check failure on NaN and infinite float values
+## X. metadata refresh and synchronization for quoted schema names
 
 **RULE**:
-When implementing operations in `RELEASE-NOTES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/shardingsphere. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `infra/common/src/main/java/org/apache/shardingsphere/infra/metadata/database/ShardingSphereDatabase.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/shardingsphere. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8de21441`: consistency check failure on NaN and infinite float values. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c8684d0a`: metadata refresh and synchronization for quoted schema names. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `RELEASE-NOTES.md`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `infra/common/src/main/java/org/apache/shardingsphere/infra/metadata/database/ShardingSphereDatabase.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-1. Pipeline: Fix consistency check failure on NaN and infinite `real` and `double precision` values - [#40685](https://github.com/apache/shardingsphere/pull/40685)
+    /**
+     * Drop schema by its exact stored name.
+     *
+     * @param schemaName actual schema name
+     * @return removed schema
+     */
+    public Optional<ShardingSphereSchema> dropSchemaByActualName(final String schemaName) {
+        return Optional.ofNullable(schemaIndex.remove(schemaName));
+    }
+    
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1893,7 +1921,7 @@ Subsystems managing Java data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8de21441` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c8684d0a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

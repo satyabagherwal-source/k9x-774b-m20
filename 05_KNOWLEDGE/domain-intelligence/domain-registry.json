@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T23:14:47.506Z",
+  "last_updated": "2026-12-31T23:30:40.578Z",
   "total_records": 5132,
   "domains": {
     "A": {
@@ -18463,8 +18463,8 @@
       "title": "Architecture Intelligence: agent-of-empires/agent-of-empires Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-agent-of-empires-agent-of-empires-architecture-intelligence-agent-of-empires-age.md",
       "repository": "agent-of-empires/agent-of-empires",
-      "content_hash": "e0fbc971b6d2d4883289d55edf348dcd34f61a6bacd26558f2fa3e3129269260",
-      "created_at": "2026-12-29T23:46:44.268Z"
+      "content_hash": "687d10e19175fa4904b0c595a49faf378aa304adcb8fa5b6476dbd01b5754d8b",
+      "created_at": "2026-12-31T23:30:17.666Z"
     },
     "domain_intelligence-architecture-intelligence-koderover-zadig-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-koderover-zadig-core-invariants",
@@ -18490,8 +18490,8 @@
       "title": "Architecture Intelligence: agent-of-empires-agent-of-empires-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-agent-of-empires-agent-of-empires-learnings-architecture-intelligence-agent-of-e.md",
       "repository": "agent-of-empires-agent-of-empires-learnings",
-      "content_hash": "d9cd97f053cab4557336e7d1e504e2023227543a584be297823ac3b29b90528f",
-      "created_at": "2026-12-29T23:46:59.566Z"
+      "content_hash": "87e79f6016267c98e2562eff6e8256f6f02446c12355bb1c300598191ea9fcb0",
+      "created_at": "2026-12-31T23:30:37.201Z"
     },
     "DOM-D-C580DAE3": {
       "record_id": "DOM-D-C580DAE3",
@@ -29385,8 +29385,8 @@
       "title": "Technical Construction Intelligence: apache/shardingsphere Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-shardingsphere-technical-construction-intelligence-apache-shardingsphere-.md",
       "repository": "apache/shardingsphere",
-      "content_hash": "fd3851ab64d243445c94e868b3fb720a5b909ffca9df586f30793df4b47129d7",
-      "created_at": "2026-12-29T00:03:38.230Z"
+      "content_hash": "a81e12b1fd6d0160884c54693ffa8b76b5383e1e9dd1ef64f3de2338f6546fab",
+      "created_at": "2026-12-31T23:30:31.996Z"
     },
     "domain_intelligence-technical-construction-intelligence-embassy-rs-embassy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-embassy-rs-embassy-core-invariants",
@@ -33247,8 +33247,8 @@
       "title": "Technical Construction Intelligence: apache-shardingsphere-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-shardingsphere-learnings-technical-construction-intelligence-apache-shard.md",
       "repository": "apache-shardingsphere-learnings",
-      "content_hash": "47ae458208e6f02e664ec7540fa72f0690867998ded0c00091e3814fdd7571cc",
-      "created_at": "2026-12-29T00:03:48.290Z"
+      "content_hash": "7d54b26082a1fa95c314ac0adacb66bf566bdc3b74f0fc2b836762eb21d0140c",
+      "created_at": "2026-12-31T23:30:40.578Z"
     },
     "domain_intelligence-research-knowledge-intelligence-tencent-hy4-flash-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-tencent-hy4-flash-core-invariants",
@@ -39183,8 +39183,8 @@
       "title": "Research & Knowledge Intelligence: apple/DepthPro2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-apple-depthpro2-research-knowledge-intelligence-apple-depthpro2-core-invarian.md",
       "repository": "apple/DepthPro2",
-      "content_hash": "11d78bc9602d59b1a3858122b6b162a813a2553e1f6775250ccd885cb2cc9efc",
-      "created_at": "2026-12-17T17:54:32.671Z"
+      "content_hash": "b16749edb7bea6a3be2cd2c51c597317fa1a9a8b8e9b1b2313fe9d68a4e23325",
+      "created_at": "2026-12-31T23:30:13.355Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ovhaillm-olala-v1-0-mini-7a1b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ovhaillm-olala-v1-0-mini-7a1b-core-invariants",
@@ -39243,8 +39243,8 @@
       "title": "Research & Knowledge Intelligence: hf-apple-depthpro2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-apple-depthpro2-learnings-research-knowledge-intelligence-hf-apple-depthpro2-.md",
       "repository": "hf-apple-depthpro2-learnings",
-      "content_hash": "802e7e53f549fe6fed8c5253c43d2362690039867b16912511426a7a3c029894",
-      "created_at": "2026-12-17T17:54:57.811Z"
+      "content_hash": "6cdf139c54ac7c7cc3e4ae85f9a1cea7c7158a0913b2c5a96fc45cd933d2c246",
+      "created_at": "2026-12-31T23:30:38.768Z"
     },
     "DOM-D-FE8131E1": {
       "record_id": "DOM-D-FE8131E1",

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md`  
 > **Source**: github ([https://github.com/agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires))  
-> **Source Version**: `82476168`  
+> **Source Version**: `14af34dc`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T23:46:41.314Z  
+> **Timestamp**: 2026-12-31T23:30:14.332Z  
 > **Learning ID**: `learn-github-agent-of-empires-agent-of-empires`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T23:46:41.135Z  
+> **Harvest Timestamp**: 2026-12-31T23:30:14.326Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Manage multiple Claude Code, OpenCode agents from either TUI or Web for easy access on mobile. Also supports Mistral Vibe, Codex CLI, Gemini CLI, Pi.dev, Copilot CLI, Factory Droid Coding.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 5514 stars
+- **Stars / Engagement**: 5517 stars
 
 ---
 
@@ -153,10 +153,11 @@ if __name__ == "__main__":
 //! The between-prompt command loop over an established session, including
 //! the driven conversation reset.
 
-use crate::acp::state::{Event, TurnIdentity};
+use crate::acp::state::Event;
 use agent_client_protocol::v1::schema::{
     CancelNotification, McpServer, NewSessionRequest, NewSessionResponse, SessionConfigId,
     SessionConfigOption, SessionConfigValueId, SessionId, SetSessionConfigOptionRequest,
+    SetSessionModeRequest,
 };
 use agent_client_protocol::v1::ConnectionTo;
 use agent_client_protocol::Agent;
@@ -171,39 +172,40 @@ use super::notifications::{now_ms, Shared};
 use crate::acp::acp_client::between_prompt::{
     between_prompt_stop_reason, BETWEEN_PROMPT_IDLE_CHECK_INTERVAL,
 };
-use crate::acp::acp_client::commands::{ClientCmd, ModeConfirmation, PromptInput};
+use crate::acp::acp_client::commands::{
+    ClientCmd, ForceStopOutcome, ModeConfirmation, QueuedClientCmd, QueuedPrompt,
+};
 use crate::acp::acp_client::config_options::{
     config_option_failure_event, config_options_event, dispatch_set_config_option,
     dispatch_set_mode, mode_config_id, model_config_values, model_option, modes_available_event,
     thought_level_config_id, ConfigOptionDispatchPurpose, SessionChannels,
 };
 use crate::acp::acp_client::control::DaemonControlClient;
-use crate::acp::acp_client::control::{control_outcome_reason, prompt_outcome_to_response};
 use crate::acp::acp_client::delete::handle_delete_session_cmd;
-use crate::acp::acp_client::errors::acp_internal_error;
 use crate::acp::acp_client::errors::AcpError;
+use crate::acp::acp_client::errors::{acp_internal_error, public_error_message};
 use crate::acp::acp_client::lifecycle::LifecycleEnvelope;
-use crate::acp::acp_client::pre_assignment::CarriedPrompts;
 use crate::acp::acp_client::rate_limit::{
     captured_rate_limit_reset, clear_captured_rejections, take_rate_limit_from_captured_rejection,
 };
 use crate::acp::acp_client::reset::{
     await_reset_request, ResetRequestError, ResetSessionOutcome, SESSION_RESET_IN_TASK_TIMEOUT,
 };
-use crate::acp::acp_client::session_identity::{ordered_session_request, SessionRequestError};
+use crate::acp::acp_client::session_identity::{spawn_native_request, OrderedRequestResult};
 use crate::acp::acp_client::turns::CancelOutcome;
 use crate::acp::aoe_meta::Primitive;
+use crate::acp::establishment::{
+    EstablishmentTarget, NativeEstablishmentReceipt, NativeOperationCorrelation,
+    NativeRequestContext, NativeRequestScope,
+};
+use crate::acp::event_sender::EventSender;
+use crate::acp::protocol::AcpOriginalRequestResult;
 
 pub(super) struct Session {
     pub(super) connection: ConnectionTo<Agent>,
     pub(super) shared: Arc<Shared>,
     pub(super) control: Option<Arc<DaemonControlClient>>,
-    /// Mirrors the ingress's committed identity, refreshed each iteration so
-    /// a reset's swap cannot be missed.
     pub(super) acp_session_id: SessionId,
-    /// The id came from storage rather than this agent, so a prompt
-    /// rejection may mean the agent dropped it (#3560).
-    pub(super) session_from_storage: bool,
     pub(super) channels: SessionChannels,
     pub(super) steering_capable: bool,
     pub(super) close_capable: bool,
@@ -215,173 +217,222 @@ pub(super) struct Session {
     pub(super) agent_cwd: PathBuf,
     /// Capability-filtered servers, forwarded again by a driven reset.
     pub(super) mcp_servers: Vec<McpServer>,
-    pub(super) cmd_rx: mpsc::Receiver<ClientCmd>,
+    pub(super) cmd_rx: mpsc::Receiver<QueuedClientCmd>,
     pub(super) lifecycle_rx: mpsc::Receiver<LifecycleEnvelope>,
     /// Steers the adapter handed back unconsumed, run as ordinary turns.
     /// Kept here rather than re-sent on the bounded channel this task drains.
-    pub(super) pending_prompts: VecDeque<PromptInput>,
-    /// Accepted before `cmd_rx`; stays shared until popped so a stop or a
-    /// second restart still sees what has not run.
-    pub(super) carried_prompts: CarriedPrompts,
+    pub(super) pending_prompts: VecDeque<QueuedPrompt>,
+    pub(super) pending_reset: Option<PendingReset>,
 }
 
-/// A named cancel whose control write failed: the turn is still live, so the
-/// caller is told the worker is not ready, never that the turn is gone.
-pub(super) fn control_write_failed(error: &agent_client_protocol::Error) -> AcpError {
-    warn!(target: "acp.protocol", %error, "named session/cancel was not written to the runner");
-    AcpError::NotRunning
+pub(super) struct PendingReset {
+    proposal: Arc<crate::acp::supervisor::LiveFreshProposal>,
+    original_scope: Option<NativeRequestContext>,
+    correlation: NativeOperationCorrelation,
+    text: String,
+    result: oneshot::Receiver<Result<CompletedReset, ResetFailure>>,
+    respond_to: Option<oneshot::Sender<ResetSessionOutcome>>,
+    deadline: tokio::time::Instant,
 }
 
-impl Session {
-    pub(super) async fn send_cancel(&self) -> Result<(), agent_client_protocol::Error> {
-        self.send_cancel_checked(false).await
-    }
+pub(super) struct CompletedReset {
+    response: NewSessionResponse,
+    receipt: Arc<NativeEstablishmentReceipt>,
+}
 
-    /// A cancel naming a turn must not report `Requested` for a frame the
-    /// runner never got, so its failed control write is an error. An
-    /// unconditional cancel ignores it.
-    pub(super) async fn send_cancel_for(
-        &self,
-        expect: Option<TurnIdentity>,
-    ) -> Result<(), agent_client_protocol::Error> {
-        self.send_cancel_checked(expect.is_some()).await
-    }
+pub(super) enum ResetFailure {
+    Busy,
+    Unknown(String),
+    Failed(String),
+}
 
-    async fn send_cancel_checked(&self, strict: bool) -> Result<(), agent_client_protocol::Error> {
-        #[cfg(test)]
-        let _gate = self.shared.cancel_send_gate.read().await;
-        match self.control.as_ref() {
-            Some(control) => match control.cancel().await {
-                Err(e) if strict => Err(acp_internal_error(e.to_string())),
-                _ => Ok(()),
-            },
-            None => self
-                .connection
-                .send_notification(CancelNotification::new(self.acp_session_id.clone())),
+impl From<String> for ResetFailure {
+    fn from(message: String) -> Self {
+        Self::Failed(message)
+    }
+}
+
+impl From<&str> for ResetFailure {
+    fn from(message: &str) -> Self {
+        Self::Failed(message.into())
+    }
+}
+
+pub(super) fn current_effect<T>(
+    context: &Option<NativeRequestContext>,
+    native: bool,
+    effect: impl FnOnce() -> T,
+) -> Result<T, agent_client_protocol::Error> {
+    match context {
+        Some(context) => {
+            let _guard = context.try_effect_guard().map_err(|error| {
+                acp_internal_error(format!(
+                    "NotIssued: native request permission unavailable: {error}"
+                ))
+            })?;
+            Ok(effect())
+        }
+        None if !native => Ok(effect()),
+        None => Err(acp_internal_error(
+            "NotIssued: native request context is missing".into(),
+        )),
+    }
+}
+
+pub(super) async fn current_effect_wait<T>(
+    context: Option<&NativeRequestContext>,
+    native: bool,
+    state: &super::ConnectionState,
+    effect: impl FnOnce() -> T,
+) -> Result<T, agent_client_protocol::Error> {
+    wait_for_effect_authority(context, native, state, false, effect).await
+}
+
+pub(super) async fn submitted_stop_effect_wait<T>(
+    context: Option<&NativeRequestContext>,
+    native: bool,
+    state: &super::ConnectionState,
+    effect: impl FnOnce() -> T,
+) -> Result<T, agent_client_protocol::Error> {
+    wait_for_effect_authority(context, native, state, true, effect).await
+}
+
+async fn wait_for_effect_authority<T>(
+    context: Option<&NativeRequestContext>,
+    native: bool,
+    state: &super::ConnectionState,
+    submitted_stop: bool,
+    effect: impl FnOnce() -> T,
+) -> Result<T, agent_client_protocol::Error> {
+    let Some(context) = context else {
+        return current_effect(&None, native, effect);
+    };
+    let mut deadline = None;
+    loop {
+        let guard = if submitted_stop {
+            context.try_turn_continuation_guard()
+        } else {
+            context.try_effect_guard()
+        };
+        let until = match guard {
+            Ok(_guard) => return Ok(effect()),
+            Err(error) => {
+                if !error.is::<crate::process::worker_registry::RegistryBusy>() {
+                    return Err(acp_internal_error(format!(
+                        "NotIssued: native request permission unavailable: {error}"
+                    )));
+                }
+                #[cfg(any(test, debug_assertions))]
+                if let Some(entered) = state.test_prompt_admission_busy.lock().unwrap().take() {
+                    let _ = entered.send(());
+                }
+                let until = *deadline.get_or_insert_with(|| {
+                    tokio::time::Instant::now() + std::time::Duration::from_secs(3)
+                });
+                if tokio::time::Instant::now() >= until {
+                    return Err(acp_internal_error(format!(
+                        "NotIssued: native request permission unavailable: {error}"
+                    )));
+                }
+                until
+            }
+        };
+        tokio::select! {
+            biased;
+            _ = state.wait_callback_end() => return Err(acp_internal_error("NotIssued: native prompt admission cancelled".into())),
+            _ = tokio::time::sleep_until((tokio::time::Instant::now() + std::time::Duration::from_millis(10)).min(until)) => {}
         }
     }
+}
 
-    /// A subagent session only honours `session/cancel` when it announced the
-    /// capability; the root turn is unaffected either way.
-    pub(super) async fn cancel_child(&self, session_id: String) -> bool {
-        let child = SessionId::from(session_id.clone());
-        if !self
-            .shared
-            .ingress
-            .child_route(&child)
-            .is_some_and(|route| route.cancel_capable)
-        {
-            return false;
+pub(super) fn scoped_sender(
+    shared: &Shared,
+    native: bool,
+    context: &Option<NativeRequestContext>,
+) -> EventSender {
+    if native {
+        shared.event_tx.with_context(context.clone().map(Arc::new))
+    } else {
+        shared.event_tx.clone()
+    }
+}
+
+pub(super) async fn publish_scoped(
+    shared: &Shared,
+    native: bool,
+    context: &Option<NativeRequestContext>,
+    sender: &EventSender,
+    event: Event,
+    available_only: bool,
+) -> bool {
+    let Ok(permit) = sender.reserve().await else {
+        return false;
+    };
+    let current = context
+        .as_ref()
+        .map(NativeRequestContext::try_effect_guard)
+        .transpose();
+    let stale = current
+        .as_ref()
+        .is_err_and(|error| !error.is::<crate::process::worker_registry::RegistryBusy>());
+    let permit = if stale || (native && context.is_none()) {
+        permit.historical()
+    } else {
+        permit
+    };
+    let send = || permit.send(event);
+    if available_only {
+        shared.connection_state.admit(send).is_ok()
+    } else {
+        send();
+        true
+    }
+}
+
+/// Publish only a claimed host terminal after an exact Stop was submitted.
+/// Keep the frozen scope queued; the writer must recheck the current row.
+pub(super) async fn publish_submitted_stop(
+    shared: &Shared,
+    context: &NativeRequestContext,
+    sender: &EventSender,
+    event: Event,
+) -> bool {
+    if !crate::acp::operation_effect::ControlKind::from_event(&event).is_submitted_stop_terminal() {
+        return false;
+    }
+    let Ok(permit) = sender.reserve().await else {
+        return false;
+    };
+    loop {
+        match context.stop_terminal_guard(true) {
+            Ok(_guard) => return shared.connection_state.admit(|| permit.send(event)).is_ok(),
+            Err(error) if error.is::<crate::process::worker_registry::RegistryBusy>() => {}
+            Err(_) => return false,
         }
-        match self.control.as_ref() {
-            Some(control) => control.cancel_session(session_id).await,
-            None => self
-                .connection
-                .send_notification(CancelNotification::new(child))
-                .is_ok(),
+        tokio::select! {
+            biased;
+            _ = shared.connection_state.wait_callback_end() => return false,
+            _ = tokio::time::sleep(super::prompt::AUTHORITY_RECHECK) => {}
         }
     }
+}
 
-    pub(super) fn dispatch_config_option(
-        &mut self,
-        config_id: String,
-        value: String,
-        remember: bool,
-    ) {
-        // A reset re-applies `default_model`, so it follows the live pick.
-        if self
-            .channels
-            .model_option
-            .as_ref()
-            .is_some_and(|option| option.id == config_id)
-        {
-            self.default_model = Some(value.clone());
-        }
-        if remember {
-            self.default_model_config
-                .insert(config_id.clone(), value.clone());
-        }
-        dispatch_set_config_option(
-            &self.connection,
-            &self.acp_session_id,
-            config_id,
-            value,
-            ConfigOptionDispatchPurpose::Generic,
-            self.shared.event_tx.clone(),
-            None,
-        );
+pub(super) fn require_operation(
+    context: &Option<NativeRequestContext>,
+    correlation: Option<NativeOperationCorrelation>,
+    native: bool,
+) -> Result<(), agent_client_protocol::Error> {
+    if !native {
+        return Ok(());
     }
-
-    pub(super) fn dispatch_mode(
-        &self,
-        mode_id: String,
-        while_prompting: bool,
-        confirmed: Option<ModeConfirmation>,
-    ) {
-        dispatch_set_mode(
-            &self.connection,
-            &self.acp_session_id,
-            mode_id,
-            &self.channels,
-            self.shared.event_tx.clone(),
-            while_prompting,
-            confirmed,
-        );
-    }
-
-    pub(super) async fn run(mut self) -> Result<(), agent_client_protocol::Error> {
-        // Only polled while parked between prompts, so the per-prompt
-        // watchdog stays the sole idle authority during a turn and this emit
-        // is serialized with every command.
-        let mut idle_tick = tokio::time::interval(BETWEEN_PROMPT_IDLE_CHECK_INTERVAL);
-        idle_tick.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Skip);
-        let shared = self.shared.clone();
-        let mut completion = shared.adopted_completion_tx.subscribe();
-        loop {
-            self.acp_session_id =
-                self.shared.ingress.current().ok_or_else(|| {
-                    acp_internal_error("native session is not established".into())
-                })?;
-            let cancel_deadline = *shared.cancel_deadline.lock().unwrap();
-            // Carried and fallback prompts go first. They wait while an adopted turn is
-            // outstanding, since sending now would supersede it; new prompts queue behind them.
-            let queued = if shared.adopted_turn_active.load(Ordering::Relaxed) {
-                None
-            } else {
-                self.carried_prompts
-                    .pop_front()
-                    .or_else(|| self.pending_prompts.pop_front())
-            };
-            let cmd = match queued {
-                Some(prompt) => Some(ClientCmd::Prompt(prompt)),
-                None => tokio::select! {
-                    biased;
-                    outcome = async {
-                        completion.wait_for(Option::is_some).await.expect("shared owns the completion sender").clone().unwrap()
-                    } => {
-                        let finished = self.finish_adopted_turn(outcome).await;
-                        shared.adopted_completion_tx.send_replace(None);
-                        shared.runner_completion_pending.store(false, Ordering::Release);
-                        shared.local_prompt_settled.notify_waiters();
-                        if finished? {
-                            break;
-                        }
-                        continue;
-                    }
-                    cmd = self.cmd_rx.recv() => cmd,
-                    _ = async {
-                        match cancel_deadline {
-                            Some(deadline) => tokio::time::sleep_until(deadline).await,
-                            None => std::future::pending().await,
-                        }
-                    } => {
-                        let owner = shared.turns.current();
-                        if shared.prompt_in_flight.swap(false, Ordering::Relaxed)
-                            && shared.terminal_claim.claim()
-                        {
-                            self.stand_down_idle_completion();
-                            *shared.cancel_deadline.lock().unwrap() = None;
-                            shared.publish_terminal(owner, "agent_unresponsive
+    let Some(context) = context else {
+        return Err(acp_internal_error(
+            "NotIssued: native operation context is missing".into(),
+        ));
+    };
+    if correlation.is_none()
+        || context.correlation() != correlation
+        || !matches!(&
 ```
 
 ### Core Architecture Module: `src/acp/acp_client/lifecycle.rs`
@@ -394,11 +445,15 @@ use crate::acp::state::Event;
 use agent_client_protocol::v1::schema::{
     CompactionStatus, ContentBlock, SessionUpdate, ToolCallContent, ToolCallStatus,
 };
+use std::collections::HashMap;
+use std::sync::Mutex;
 use tokio::sync::mpsc;
+use tokio::time::Instant;
 use tracing::trace;
 
 use super::raw_input::wakeup_event_from_raw;
 use super::update_events::{is_compact_completion, is_compact_failure, is_compact_start};
+use super::watchdog::OFF_PROTOCOL_WORK_GRACE_FLOOR;
 
 #[derive(Debug, Clone)]
 pub(crate) enum LifecycleSignal {
@@ -538,7 +593,7 @@ pub(crate) enum OffProtocolWorkKind {
 
 /// Ensures exactly one path publishes each turn's terminal event. Epochs allow
 /// a later turn to be claimed without letting an older path clear its state.
-pub(crate) struct TerminalClaim {
+pub struct TerminalClaim {
     state: std::sync::Mutex<TerminalState>,
 }
 
@@ -559,15 +614,16 @@ impl TerminalClaim {
         }
     }
 
-    pub(super) fn begin_turn(&self) {
+    pub fn begin_turn(&self) -> u64 {
         let mut state = self.state.lock().expect("terminal claim mutex poisoned");
         state.epoch += 1;
         state.claimed = false;
         state.failed = false;
+        state.epoch
     }
 
     /// Ambiguous output cannot mint another main terminal for a failed operation.
-    pub(super) fn begin_unowned_turn(&self) -> bool {
+    pub fn begin_unowned_turn(&self) -> bool {
         let mut state = self.state.lock().expect("terminal claim mutex poisoned");
         if state.failed {
             return false;
@@ -577,7 +633,7 @@ impl TerminalClaim {
         true
     }
 
-    pub(super) fn begin_remote_after_failure(&self) -> bool {
+    pub fn begin_remote_after_failure(&self) -> bool {
         let mut state = self.state.lock().expect("terminal claim mutex poisoned");
         if !state.failed {
             return false;
@@ -588,14 +644,14 @@ impl TerminalClaim {
         true
     }
 
-    pub(super) fn clear_failed_outcome(&self) {
+    pub fn clear_failed_outcome(&self) {
         self.state
             .lock()
             .expect("terminal claim mutex poisoned")
             .failed = false;
     }
 
-    pub(super) fn failed(&self) -> bool {
+    pub fn failed(&self) -> bool {
         self.state
             .lock()
             .expect("terminal claim mutex poisoned")
@@ -603,11 +659,11 @@ impl TerminalClaim {
     }
 
     /// `false` when another path already published this turn's terminal.
-    pub(super) fn claim(&self) -> bool {
+    pub fn claim(&self) -> bool {
         self.claim_outcome(false)
     }
 
-    pub(super) fn claim_failed(&self) -> bool {
+    pub fn claim_failed(&self) -> bool {
         self.claim_outcome(true)
     }
 
@@ -621,14 +677,36 @@ impl TerminalClaim {
         true
     }
 
-    pub(super) fn claimed(&self) -> bool {
+    /// Settle only the original local SDK slot, regardless of later row generation changes.
+    pub fn claim_epoch(&self, epoch: u64, failed: bool) -> bool {
+        let mut state = self.state.lock().expect("terminal claim mutex poisoned");
+        if state.epoch != epoch || state.claimed {
+            return false;
+        }
+        state.claimed = true;
+        state.failed = failed;
+        true
+    }
+
+    /// The closure must neither await nor reenter this claim.
+    pub fn with_current_epoch<T>(&self, epoch: u64, effect: impl FnOnce() -> T) -> Option<T> {
+        let state = self.state.lock().expect("terminal claim mutex poisoned");
+        (state.epoch == epoch).then(effect)
+    }
+
+    pub fn claimed(&self) -> bool {
         self.state
             .lock()
             .expect("terminal claim mutex poisoned")
             .claimed
     }
 
-    pub(super) fn current_turn(&self) -> u64 {
+    pub fn claimed_turn(&self) -> Option<u64> {
+        let state = self.state.lock().expect("terminal claim mutex poisoned");
+        state.claimed.then_some(state.epoch)
+    }
+
+    pub fn current_turn(&self) -> u64 {
         self.state
             .lock()
             .expect("terminal claim mutex poisoned")
@@ -636,39 +714,10 @@ impl TerminalClaim {
     }
 
     /// Closures only enqueue reserved events; neither closure may await or reenter this claim.
-    pub(super) fn claim_and_publish(
+    pub fn claim_and_publish(
         &self,
         epoch: u64,
-        eligible: impl FnOnce() -> bool,
-        publish: impl FnOnce(),
-    ) -> bool {
-        let mut state = self.state.lock().expect("terminal claim mutex poisoned");
-        if state.epoch != epoch || state.claimed || !eligible() {
-            return false;
-        }
-        state.claimed = true;
-        publish();
-        true
-    }
-}
-
-/// A signal tagged with the prompt epoch current when its notification
-/// arrived, so the prompt loop can discard signals from an earlier prompt.
-#[derive(Debug, Clone)]
-pub(crate) struct LifecycleEnvelope {
-    pub epoch: u64,
-    pub signal: LifecycleSignal,
-}
-
-/// Forward signals only while their prompt-loop consumer is active. Between
-/// prompts nothing drains the channel, so an awaited send would block every
-/// later notification.
-pub(super) async fn forward_lifecycle_signals(
-    prompt_active: bool,
-    tx: &mpsc::Sender<LifecycleEnvelope>,
-    epoch: u64,
-    lifecycle: Option<LifecycleSignal>,
-    wakeup: Optio
+        eligible: 
 ```
 
 ### Core Architecture Module: `src/acp/runner_lifecycle.rs`
@@ -682,7 +731,7 @@ use std::time::{Duration, Instant};
 use tokio_util::sync::CancellationToken;
 
 /// Registry generation and kernel birth identity of one runner.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]
 pub struct RunnerIdentity {
     pub pid: u32,
     pub generation: u64,
@@ -843,11 +892,21 @@ pub enum StopTerminal {
     Published,
 }
 
+#[repr(u8)]
+enum ChildWait {
+    Unowned,
+    Pending,
+    Reaped,
+}
+
 struct Construction {
     id: uuid::Uuid,
     cancellation: CancellationToken,
     retirement_authorized: std::sync::atomic::AtomicBool,
+    constructor_finished: std::sync::atomic::AtomicBool,
+    owned_child_wait: std::sync::atomic::AtomicU8,
     runner: Mutex<Option<RunnerIdentity>>,
+    retired_proxy_runners: Mutex<[Option<RunnerIdentity>; 2]>,
     scopes: Mutex<Vec<crate::process::worker_registry::ScopeOwnership>>,
     admission: Mutex<Option<crate::acp::supervisor::LaunchAdmission>>,
     prime: Mutex<PrimeOwnership>,
@@ -863,11 +922,14 @@ struct Construction {
     retire_previous: std::sync::atomic::AtomicBool,
     spawn_attestor:
         Mutex<Option<tokio::sync::mpsc::UnboundedSender<tokio::sync::oneshot::Sender<bool>>>>,
-    /// Wall-clock ms of admission, refreshed on install so a slow start
-    /// does not read as idle; atomic only so tests can backdate it.
+    /// Admission time, refreshed on installation so slow starts do not appear idle.
     idle_baseline_ms: std::sync::atomic::AtomicI64,
     /// Prompts admitted to this epoch; an idle stop observed before one is void.
     admissions: std::sync::atomic::AtomicU64,
+    #[cfg(any(test, debug_assertions))]
+    child_wait_completed: tokio::sync::watch::Sender<Option<bool>>,
+    original_constructor_obligations: std::sync::atomic::AtomicUsize,
+    original_constructor_notify: std::sync::OnceLock<Arc<tokio::sync::Notify>>,
     /// Admitted prompts whose publication has not settled yet.
     unsettled_admissions: std::sync::atomic::AtomicU64,
     /// A rate limit rejecting this launch belongs to its caller, which reads it from the error.
@@ -900,6 +962,13 @@ impl Default for Construction {
             admissions: std::sync::atomic::AtomicU64::new(0),
             unsettled_admissions: std::sync::atomic::AtomicU64::new(0),
             defers_rate_limit_rejection: std::sync::atomic::AtomicBool::new(false),
+            constructor_finished: std::sync::atomic::AtomicBool::new(false),
+            retired_proxy_runners: Mutex::default(),
+            #[cfg(any(test, debug_assertions))]
+            child_wait_completed: tokio::sync::watch::channel(None).0,
+            original_constructor_obligations: std::sync::atomic::AtomicUsize::new(usize::MAX),
+            original_constructor_notify: std::sync::OnceLock::new(),
+            owned_child_wait: std::sync::atomic::AtomicU8::new(ChildWait::Unowned as u8),
         }
     }
 }
@@ -928,40 +997,7 @@ pub(crate) struct StopDriver(Arc<Construction>);
 
 impl Drop for StopDriver {
     fn drop(&mut self) {
-        if let Some(stop) = self.0.exact_stop().as_mut() {
-            stop.driver_active = false;
-        }
-    }
-}
-
-impl std::fmt::Debug for Construction {
-    fn fmt(&self, fmt: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        fmt.debug_struct("Construction").finish_non_exhaustive()
-    }
-}
-
-impl PartialEq for Lease {
-    fn eq(&self, other: &Self) -> bool {
-        self.session_id == other.session_id
-            && self.epoch == other.epoch
-            && self.producer_id() == other.producer_id()
-    }
-}
-
-impl Eq for Lease {}
-pub(crate) struct AdapterRetirementRoute {
-    pub(crate) client: Arc<crate::acp::acp_client::AcpClient>,
-    pub(crate) identity: RunnerIdentity,
-    pub(crate) acp_id: String,
-    pub(crate) adapter: String,
-    pub(crate) gate: tokio::sync::Mutex<()>,
-    pub(crate) retired: std::sync::atomic::AtomicBool,
-}
-
-/// Holds an admission unsettled until its prompt's publication ends.
-pub struct AdmissionGuard(Arc<Construction>);
-
-impl Drop for Admis
+        if le
 ```
 
 ### Core Architecture Module: `src/acp/state.rs`
@@ -972,6 +1008,8 @@ use crate::daemon::PromptAttachmentRef;
 use crate::session::Status;
 use crate::time::Timestamp;
 use serde::{Deserialize, Serialize};
+use std::collections::HashMap;
+use std::sync::Arc;
 use thiserror::Error;
 
 use super::approvals::{Approval, ApprovalDecision, Nonce};
@@ -1015,7 +1053,7 @@ pub struct Todo {
 }
 
 /// Ends an `args_preview` that was cut at the ingest cap.
-pub(crate) const ARGS_CUT_MARKER: &str = "\u{2026}[truncated]";
+pub const ARGS_CUT_MARKER: &str = "\u{2026}[truncated]";
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct ToolCall {
@@ -1259,10 +1297,7 @@ pub const AUTH_STATUS_UPDATE_METHOD: &str = "_auth/status_update";
 #[serde(rename_all = "snake_case")]
 pub enum AuthStatusKind {
     Account,
-    ApiKey,
-    Gateway,
-    External,
-    /// The a
+    ApiK
 ```
 
 ### Core Architecture Module: `src/cli/hooks.rs`
@@ -1797,7 +1832,6 @@ pub mod file_watch;
 pub mod git;
 pub mod github;
 pub mod hooks;
-pub mod json_probe;
 pub mod logging;
 pub mod mcp_oauth;
 pub mod migrations;
@@ -2236,14 +2270,15 @@ pub(super) fn codex_group_aoe_flags(group: &dyn TableLike) -> Vec<bool> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #8422** (2026-12-29): **Copilot CLI: long tool runs show as idle, questions as running, the empty prompt as waiting**
-  *Symptoms*: ### What happened?  With Copilot CLI 1.0.129 in a terminal session, AoE shows the wrong status in three common situations:  | Copilot is | Its footer | AoE shows | Expected | | --- | --- | --- | --- | | running a tool, no output for 15 s | `◉ Running bash · 19s · 22.3 KiB ctrl+c interrupt` | idle | running | | asking a question | `↑/↓ select · enter accept · ctrl+d decline · esc cancel` | running | waiting | | at its empty prompt | `/ commands · ? help · tab next tab` | waiting | idle |  It's more than a display problem, because MCP `send` uses the same detection. It refuses a session at its empty prompt with `waiting`, and it types into an open question. I tested `send` against a script that prints these screens, not against a real Copilot session.  **Steps**  1. Start a terminal session with Copilot CLI and have it run `sleep 60`. After about 15 seconds without output, the footer changes from "Working" to "Running bash". 2. Have it ask you a multiple choice question and leave that open. 3. Answer it and let the turn finish, so Copilot is back at its empty prompt.  **Cause**  It's all in [`copilot.toml`](https://github.com/agent-of-empires/agent-of-empires/blob/v1.31.0/src/tmux/detect/manifests/copilot.toml):  - Tool run: `footer_activity` looks for "ctrl+c to interrupt", but the footer says "ctrl+c interrupt". "Working" still matches, so it only goes wrong once the footer changes to "Running bash". - Question: `footer_activity` takes "esc cancel" as running. That came with 
-
-- **Issue #8407** (2026-12-29): **Nix build of main is failing**
-  *Symptoms*: `nix build .#aoe-with-web` failed, so main does not build under Nix.  Run: https://github.com/agent-of-empires/agent-of-empires/actions/runs/52531377453 Commit: ca554abb8760dd1efe17a527efa33d91833bad37  Close this once a `Push to Cachix` run on main succeeds.
+- **Issue #8659** (2026-12-31): **bug(plugin): an unpinned newer release hides the newest featured update**
+  *Symptoms*: ## Problem For a featured plugin with no explicit ref, the update check and `aoe plugin update` only consider the latest GitHub release. When that release has no pin in this build, the check reports "up to date" and the update refuses it, although a newer pinned release than the installed one exists.  Seen on aoe 1.32.0 with agent-of-empires.desks: installed 0.27.0, newest pinned 0.30.0, latest release 0.31.0. `aoe plugin outdated` says up to date; a preview logs "release 0.31.0 is not pinned in this build's featured index; this build pins 0.30.0 as the newest".  ## Expected Both offer the newest pinned release that is newer than the installed one. Unpinned or mismatched trees are still refused.  _Drafted by omp (otari/worker)._
   **Post-Mortem & Fix Analysis**:
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated issue plan by CodeRabbit -->  <details> <summary>⚠️ Possible Duplicate Issue(s)</summary> <dl> <dd> <br>  - https://github.com/agent-of-empires/agent-of-empires/issues/6315 </dd> </dl> </details>  --- <details> <summary>📝 Issue Planner</summary> <dl> <dd> <br>  <sub>Check the box below or use the `@coderabbitai plan` command to generate an implementation plan and prompts that you can use with your favorite coding assistant.</sub>  - [ ] <!-- {"checkboxId":"8d4f2b9c-3e1a-4f7c-a9b2-d5e8f1c4a7b9"} --> Create Plan </dd> </dl> </details>  You can configure auto-planning by selecting labels in the issue_enrichment configuration.
-  > Failed again. `nix build .#aoe-with-web` failed, so main does not build under Nix.  Run: https://github.com/agent-of-empires/agent-of-empires/actions/runs/52532689952 Commit: d5113e063704ab650bb44e626252fce11a3da572
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated issue plan by CodeRabbit --> <details> <summary>🔗 Related PRs</summary> <dl> <dd> <br>  agent-of-empires/agent-of-empires#8255 - feat(plugins): deliver featured pin updates without an aoe release (`#7590`) [open] </dd> </dl> </details>  --- <details> <summary>📝 Issue Planner</summary> <dl> <dd> <br>  <sub>Check the box below or use the `@coderabbitai plan` command to generate an implementation plan and prompts that you can use with your favorite coding assistant.</sub>  - [ ] <!-- {"checkboxId":"8d4f2b9c-3e1a-4f7c-a9b2-d5e8f1c4a7b9"} --> Create Plan </dd> </dl> </details>  You can configure auto-planning by selecting labels in the issue_enrichment configuration.
+
+- **Issue #8647** (2026-12-31): **acp: four lock waits can stall recovery for every Session (follow-up to #5368)**
+  *Symptoms*: One Session holding a lock can stall the reconciliation pass for all others. Seen at `cacc57b0` ([review](https://github.com/agent-of-empires/agent-of-empires/pull/5368#pullrequestreview-6567503103)):  - `src/server/acp_reconciler/rate_limit.rs:910`, `mod.rs:1242,1280`: quota sweep and queued or scheduled work reach an unbounded `wait.settle()`. - `mod.rs:653`: `resume_deferred` waits on locks before the scope probe. - `mod.rs:735`: publishing a refusal waits for the lock again. - `idle.rs:292`: idle stop and terminal repair wait on pending publication.  This code is on `main` since #5368 merged (`95b632ac`).  Drafted by omp via back-and-forth with Seluj78. 
+  **Post-Mortem & Fix Analysis**:
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated issue plan by CodeRabbit --> <details> <summary>🔗 Related PRs</summary> <dl> <dd> <br>  agent-of-empires/agent-of-empires#7979 - fix(acp): let a delete cancel a resume that waits for its locks [merged] </dd> </dl> </details>  --- <details> <summary>📝 Issue Planner</summary> <dl> <dd> <br>  <sub>Check the box below or use the `@coderabbitai plan` command to generate an implementation plan and prompts that you can use with your favorite coding assistant.</sub>  - [ ] <!-- {"checkboxId":"8d4f2b9c-3e1a-4f7c-a9b2-d5e8f1c4a7b9"} --> Create Plan </dd> </dl> </details>  You can configure auto-planning by selecting labels in the issue_enrichment configuration.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2260,1022 +2295,866 @@ pub(super) fn codex_group_aoe_flags(group: &dyn TableLike) -> Vec<bool> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c455657a` (2026-12-29)
-**Commit Message**: fix(cli): let attach wait out the Daemon's own short locks (#8450)
+### Incident Patch 1: `95b632ac` (2026-12-31)
+**Commit Message**: fix(acp): retain attested native conversations (#5368)
 
-* fix(cli): let attach wait out the Daemon's own short locks
+* fix(acp): retain native conversations through recovery
 
-Since #8379, attach retried while the Daemon was busy before it chose a
-Session, but was refused at once when a lock was taken after that. The
-Daemon takes the same locks itself when it reloads or saves a status, so
-an attach right after another change could be refused. It now tries the
-chosen Session again for up to one second.
+Preserve option previews and permission plan metadata with retained ACP approval guards.
+Refs #5052, #5053, #5054.
 
-The attach e2e tests that block the handoff now stop with the command's
-message when it ends early, instead of timing out.
+* test(web): exercise authorized plan options and explicit draft resubmission
 
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+* test(acp): observe the original prompt commit before reattachment
 
-* fix(cli): let the attach retry limit apply only to new tries
+* test(web): restore lock-screen keyboard coverage surface
 
-The limit also ran over a request in progress, so it could cut off the
-second the Daemon now takes for the selected Session. The API docs say
-what the Daemon does in that second.
+* test(disk-watch): retain deterministic file-watch wake hook
 
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+* fix(acp): adapt main replay tests to PR event APIs
 
----------
+* fix(acp): preserve retained recovery across upgrade and teardown
 
-Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
+Restore upstream push revocation and sandbox fork coverage.
+Fence legacy replacement, native idle quota, failed switch and restart recovery, queued attachment rejection, and orphan Stop publication.
 
-**File**: `docs/api.md` (modified, +4/-1)
+* test(acp): capture live retained recovery and queue rejection
+
+* fix(acp): borrow only the lease when closing orphaned turns
+
+ResumeReservation holds Send-only deferred work. Validate the same construction lease after the journal read without borrowing the reservation across await.
+
+* fix(acp): retain live tool custody across foreground prompts
+
+Give the upgrade fixtures r
+
+**File**: `.github/workflows/nightly.yml` (modified, +3/-0)
 ```diff
-@@ -2207,7 +2207,10 @@ returns an epoch-bound target for an existing, running Terminal pane. It
- does not start a Session, run launch hooks or attach a tmux client.
- `409 attach_selection_busy` means no Session has been selected yet. The
- CLI briefly retries only that refusal, on the same Daemon and epoch.
--It does not retry `409 lifecycle_locked`, which can follow selection.
-+Once a Session is selected, the Daemon tries again for up to one second
-+while a lock it needs is taken, and checks the Session anew each time. If
-+the lock stays taken, it answers `409 lifecycle_locked`. The CLI does not
-+retry that.
- 
- The Daemon checks the profile and runtime epoch at admission. The CLI asks
- tmux to check the server PID and the session and pane IDs on the admitted
+@@ -229,6 +229,9 @@ jobs:
+         timeout-minutes: 8
+         with:
+           node-version: '22'
++      - name: Install ACP shim deps
++        working-directory: acp-worker/test-shim
++        run: npm ci
+       - name: Install runtime test prerequisites
+         run: sudo apt-get update && sudo apt-get install -y tmux bubblewrap iproute2 apparmor
+       - name: Enable isolated namespace tests
 ```
 
-**File**: `src/cli/session.rs` (modified, +9/-15)
+**File**: `.github/workflows/tests.yml` (modified, +7/-10)
 ```diff
-@@ -1575,24 +1575,18 @@ async fn admit_terminal_attach(
-     query: &crate::daemon::TerminalAttachQuery,
-     epoch: &str,
- ) -> Result<crate::daemon::TerminalAttachTarget, DaemonClientError> {
--    use std::time::Duration;
-+    use tokio::time::{sleep, Duration, Instant};
- 
--    let request = || daemon.terminal_attach_target(query, epoch);
--    let busy = match request().await {
--        Err(busy) if attach_selection_busy(&busy) => busy,
--        response => return response,
--    };
--    tokio::time::timeout(Duration::from_secs(1), async {
--        loop {
--            tokio::time::sleep(Duration::from_millis(100)).await;
--            match request().await {
--                Err(error) if attach_selection_busy(&error) => continue,
--                response => break response,
-+    // Limits only new tries: once a Session is selected, the Daemon may take its own second.
-+    let deadline = Instant::now() + Duration::from_secs(1);
-+    loop {
-+        match daemon.terminal_attach_target(query, epoch).await {
-+            Err(error) if attach_selection_busy(&error) && Instant::now() < deadline => {
-+                sleep(Duration::from_millis(100)).await;
-             }
-+            response => return response,
-         }
--    })
--    .await
--    .unwrap_or(Err(busy))
-+    }
- }
- 
- fn attach_selection_busy(error: &DaemonClientError) -> bool {
+@@ -76,8 +76,7 @@ jobs:
+     env:
+       # A missing required tool (tmux, node, jq, python3, curl, perl, ACP shim)
+       # fails its test instead of skipping it. Every leg installs or provides
+-      # the first four below; the ACP shim deps are only probed by the
+-      # integration tests that core-rest runs.
++      # the first four below; lib and integration tests also need the ACP shim.
+       AOE_REQUIRE_TOOLS: '1'
+     strategy:
+       fail-fast: false
+@@ -146,15 +145,10 @@ jobs:
+             userns,
+           }
+           PROFILE
+-      # tests/integration/acp_smoke.rs spawns the Node ACP shim under
+-      # acp-worker/test-shim/. The shim depends on @agentclientprotocol/sdk,
+-      # so its deps must be installed before the integration crate runs. Only
+-      # the core-rest leg runs the integration binary; the web-e2e leg uses
+-      # the fake ACP agent under web/tests/helpers/ instead, and bare-core does
+-      # not exercise the shim. Node here is a test-runtime dependency, not a
+-      # build one: core-rest's `cargo build` never invokes npm.
++      # The core-rest suite and the web-featured lib suite on merge queues
++      # launch the Node ACP shim. The web e2e tests use a separate fake agent.
+       - name: Install ACP shim deps
+-        if: matrix.leg == 'core-rest'
++        if: matrix.leg == 'core-rest' || (matrix.leg == 'web-e2e' && github.event_name == 'merge_group')
+         working-directory: acp-worker/test-shim
+         run: npm ci
+       # GitHub-hosted runners have 16 GB of memory and 3 GB of swap. rustc takes
+@@ -600,6 +594,9 @@ jobs:
+         timeout-minutes: 8
+         with:
+           node-version: '22'
++      - name: Install ACP shim deps
++        working-directory: acp-worker/test-shim
++        run: npm ci
+       - name: Machine (GitHub-hosted)
+         if: runner.environment == 'github-hosted'
+         run: sysctl machdep.cpu.brand_string hw.ncpu hw.memsize
 ```
 
-**File**: `src/server/api/sessions/ensure.rs` (modified, +48/-23)
+**File**: `acp-worker/test-shim/fake-proxy.mjs` (modified, +18/-15)
 ```diff
-@@ -402,28 +402,44 @@ pub async fn terminal_attach_target(
-             }
-         }
-     };
--    let Ok(lock) = state.instance_lock(&selected.id).await.try_lock_owned() else {
--        return attach_busy(ApiErrorCode::LifecycleLocked);
--    };
--    let response = tokio::task::spawn_blocking(move || {
--        let _guards = (namespace, lock);
--        match observe_terminal_attach_target(&state, &selected) {
--            Ok(target) => (
--                [
--                    (RUNTIME_EPOCH_HEADER, state.runtime.epoch()),
--                    ("cache-control", "no-store"),
--                ],
--                Json(target),
--            )
--                .into_response(),
--            Err(error) => attach_target_rejection(&state, &selected, error),
-+    let namespace = Arc::new(namespace);
-+    let selected = Arc::new(selected);
-+    let deadline = tokio::time::Instant::now() + ATTACH_BUSY_LIMIT;
-+    // The CLI cannot retry this: selecting by title again could find another Session.
-+    let observed = loop {
-+        let observed = match state.instance_lock(&selected.id).await.try_lock_owned() {
-+            Ok(lock) => {
-+                let (state, selected) = (state.clone(), selected.clone());
-+                let guards = (namespace.clone(), lock);
-+                tokio::task::spawn_blocking(move || {
-+                    let _guards = guards;
-+                    observe_terminal_attach_target(&state, &selected)
-+                })
-+                .await
-+                .unwrap_or_else(|error| Err(error.into()))
-+            }
-+            Err(_) => Err(AttachTargetBusy.into()),
-+        };
-+        match observed {
-+            Err(error)
-+                if error.is::<AttachTargetBusy>() && tokio::time::Instant::now() < deadline =>
-+            {
-+                tokio::time::sleep(ATTACH_BUSY_POLL).await;
-+            }
-+            observed => break observed,
-         }
--    })
--    .await;
--    response.unwrap_or_else(|error| {
--        tracing::warn!(target: "http.api.sessions", %error, "native attach admission task failed");
--        attach_target_unavailable()
--    })
-+    };
-+    match observed {
-+        Ok(target) => (
-+            [
-+                (RUNTIME_EPOCH_HEADER, state.runtime.epoch()),
-+                ("cache-control", "no-store"),
-+            ],
-+            Json(target),
-+        )
-+            .into_response(),
-+        Err(error) => attach_target_rejection(&state, &selected, error),
-+    }
+@@ -2,20 +2,22 @@
+ /**
+  * Fake plugin proxy for tests: `fake-proxy [flags] -- <adapter argv...>`.
+  * Spawns the adapter with piped stdio, forwards both directions, and adds
+- * `_meta.aoe.proxy` to the initialize result. Inherited fds and env pass through.
++ * `_meta.aoe.proxy` to the initialize result. Environment passes through.
+  * FAKE_PROXY_RECORD_DIR: writes argv.json (own argv), pid, adapter_pid, and
+  * env.json (AOE_PROXY_LAUNCH_CONFIG as received) there.
+  * FAKE_PROXY_MODE: "bad-hello" (wrong plugin_id), "no-hello" (no hello), "die"
+  * (exit 1 before spawning the adapter), "orphan-on-term" (SIGTERM exits without
+  * stopping the adapter); default is a valid hello.
++ * FAKE_PROXY_INHERIT_FD: pass this inherited descriptor at its original number.
+  * FAKE_PROXY_EMIT_FILE: each time that file appears, its lines are written to
+  * the client as the proxy's own frames and the file is removed. With
+  * FAKE_PROXY_EXIT_AFTER_EMIT set, the proxy then exits.
++ * FAKE_PROXY_KILL_FILE: kill this proxy when the test creates this file.
+  * FAKE_PROXY_HANDLES: comma-separated primitives the hello claims.
+  */
+ import { spawn } from "node:child_process";
+ import {
+-  fstatSync,
++  existsSync,
+   readFileSync,
+   renameSync,
+   rmSync,
+@@ -52,20 +54,15 @@ if (sep < 0) {
+   process.exit(2);
  }
- 
- fn attach_target_rejection(
-@@ -491,6 +507,10 @@ fn ambiguous_attach_target() -> axum::response::Response {
-     )
+ const [command, ...args] = argv.slice(sep + 1);
+-// Pass every open fd above 2 through at its own number (the sandbox env fd
+-// rides one); closed slots stay "ignore" so array index equals fd number.
+-const extraFds = [];
+-for (let fd = 3; fd < 16; fd++) {
+-  try {
+-    fstatSync(fd);
+-    extraFds.push(fd);
+-  } catch {
+-    extraFds.push("ignore");
+-  }
++// Only forward descriptors supplied by the test. An open descriptor can
++// belong to Node itself; macOS cannot pass libuv's kqueue to the adapter.
++const stdio = ["pipe", "pipe", "inherit"];
++if (process.env.FAKE_PROXY_INHERIT_FD !== undefined) {
++  const fd = Number(process.env.FAKE_PROXY_INHERIT_FD);
++  stdio[fd] = fd;
++  stdio.fill("ignore", 3, fd);
  }
+-const child = spawn(command, args, {
+-  stdio: ["pipe", "pipe", "inherit", ...extraFds],
+-});
++const child = spawn(command, args, { stdio });
  
-+/// Outlasts the Daemon's own reloads and status writes, which hold the same locks.
-+const ATTACH_BUSY_LIMIT: std::time::Duration = std::time::Duration::from_secs(1);
-+const ATTACH_BUSY_POLL: std::time::Duration = std::time::Duration::from_millis(50);
-+
- #[derive(Debug, thiserror::Error)]
- #[error("Terminal attach admission is busy")]
- struct AttachTargetBusy;
-@@ -1273,7 +1293,7 @@ mod tests {
-                 ),
-             )
-             .await
--            .expect("admission must not wait for an exclusion");
-+            .expect("admission must not wait long for an exclusion");
-             assert_eq!(response.headers()[ERROR_CODE_HEADER], expected.as_str());
-             assert!(state.profile_namespace.try_write().is_ok());
-         };
-@@ -1282,8 +1302,13 @@ mod tests {
-         admit(ApiErrorCode::AttachSelectionBusy).await;
-         drop(publication);
+ if (dir) publish("adapter_pid", String(child.pid));
  
--        let _instance = state.instance_lock(&identifier).await.lock_owned().await;
-+        let instance = state.instance_lock(&identifier).await.lock_owned().await;
-         admit(ApiErrorCode::LifecycleLocked).await;
-+
-+        // Released after the first try; the row was never stored, so the next one gets that far.
-+        tokio::join!(admit(ApiErrorCode::SessionNotFound), async {
-+            drop(instance)
-+        });
+@@ -114,6 +111,12 @@ if (emitFile) {
+     });
+   }, 20);
+ }
++const killFile = process.env.FAKE_PROXY_KILL_FILE;
++if (killFile) {
++  setInterval(() => {
++    if (existsSync(killFile)) process.kill(process.pid, "SIGKILL");
++  }, 20);
++}
+ child.on("exit", (code, signal) => process.exit(code ?? (signal ? 1 : 0)));
+ for (const sig of ["SIGTERM", "SIGINT"]) {
+   process.on(sig, () =>
+```
+
+**File**: `acp-worker/test-shim/shim.mjs` (modified, +8/-67)
+```diff
+@@ -260,11 +260,6 @@ async function handleNewSession(params) {
+ 
+ /** Scenarios whose turn parks until session/cancel. */
+ const PARKED_SCENARIOS = {
+-  // Wraps up its accounting (cost usage), then never answers: ends as prompt_complete.
+-  COST_THEN_SILENCE: [
+-    { sessionUpdate: "agent_message_chunk", content: { type: "text", text: "wedged response complete" } },
+-    usage(300, true),
+-  ],
+   // Goes silent with no cost marker: the watchdog orphans the turn.
+   SILENCE_NO_COST: [
+     { sessionUpdate: "agent_message_chunk", content: { type: "text", text: "wedged mid-response" } },
+@@ -287,32 +282,6 @@ const PARKED_SCENARIOS = {
+       content: textContent("Async agent launched successfully.\nagentId: async-test-1 (internal ID)"),
+     },
+   ],
+-  // A ScheduleWakeup whose interim update carries raw_input, then a cost marker
+-  // the wakeup suppression must override.
+-  WAKEUP_ORPHAN: [
+-    {
+-      sessionUpdate: "tool_call",
+-      toolCallId: "tc-wakeup-1",
+-      title: "ScheduleWakeup",
+-      kind: "other",
+-      status: "pending",
+-      rawInput: { delaySeconds: 60, reason: "test scheduled wakeup", prompt: "continue" },
+-    },
+-    {
+-      sessionUpdate: "tool_call_update",
+-      toolCallId: "tc-wakeup-1",
+-      status: "in_progress",
+-      title: "ScheduleWakeup",
+-      rawInput: { delaySeconds: 60, reason: "test scheduled wakeup", prompt: "continue" },
+-    },
+-    {
+-      sessionUpdate: "tool_call_update",
+-      toolCallId: "tc-wakeup-1",
+-      status: "completed",
+-      content: textContent("Next wakeup scheduled."),
+-    },
+-    usage(1200, true),
+-  ],
+ };
+ 
+ async function handlePrompt(params, client) {
+@@ -329,41 +298,13 @@ async function handlePrompt(params, client) {
+     notify({ sessionUpdate: "agent_message_chunk", content: { type: "text", text } });
+ 
+   // Checked in this order, as the scenarios' keywords are distinct.
+-  for (const keyword of ["COST_THEN_SILENCE", "SILENCE_NO_COST", "ASYNC_AGENT_ORPHAN"]) {
++  for (const keyword of ["SILENCE_NO_COST", "ASYNC_AGENT_ORPHAN"]) {
+     if (userText.includes(keyword)) {
+       for (const update of PARKED_SCENARIOS[keyword]) await notify(update);
+       return park();
+     }
+   }
+ 
+-  // A run_in_background Bash; WRAP_UP adds the cost marker that ends the
+-  // turn's accounting, so the turn recovers instead of staying suppressed.
+-  if (userText.includes("BACKGROUND_BASH_ORPHAN")) {
+-    await notify({
+-      sessionUpdate: "tool_call",
+-      toolCallId: "tc-bg-orphan-1",
+-      title: "Bash",
+-      kind: "execute",
+-      status: "pending",
+-      rawInput: { command: "sleep 600", run_in_background: true },
+-    });
+-    await notify({
+-      sessionUpdate: "tool_call_update",
+-      toolCallId: "tc-bg-orphan-1",
+-      status: "completed",
+-      content: textContent(
+-        "Command running in background with ID: btest-orphan-1. Output is being written to: /tmp/x",
+-      ),
+-    });
+-    if (userText.includes("WRAP_UP")) await notify(usage(1200, true));
+-    return park();
+-  }
+-
+-  if (userText.includes("WAKEUP_ORPHAN")) {
+-    for (const update of PARKED_SCENARIOS.WAKEUP_ORPHAN) await notify(update);
+-    return park();
+-  }
+-
+   // SLOW spaces the events so a test can observe mid-turn UI.
+   const pause = () => (userText.includes("SLOW") ? sleep(800) : undefined);
+ 
+@@ -404,9 +345,6 @@ async function handlePrompt(params, client) {
+   if (userText.includes("USAGE_AFTER_NO_COST")) {
+     await notify({ sessionUpdate: "usage_update", used: 300, size: 200000 });
+   }
+-  if (userText.includes("USAGE_OBSERVATION")) {
+-    return park();
+-  }
+ 
+   if (userText.includes("FS_READ_WRITE")) {
+     try {
+@@ -427,20 +365,23 @@ async function handlePrompt(params, client) {
+   }
+ 
+   if (userText.includes("TERMINAL_RUN")) {
++    let terminalMethod = "terminal/create";
+     try {
+-      const { terminalId } = await client.request("terminal/create", {
++      const { terminalId } = await client.request(terminalMethod, {
+         sessionId: params.sessionId,
+         command: "echo",
+         args: ["terminal-roundtrip-ok"],
+       });
+       const terminal = { sessionId: params.sessionId, terminalId };
+-      const exit = await client.request("terminal/wait_for_exit", terminal);
+-      const out = await client.request("terminal/output", terminal);
++      terminalMethod = "terminal/wait_for_exit";
++      const exit = await client.request(terminalMethod, terminal);
++      terminalMethod = "terminal/output";
++      const out = await client.request(terminalMethod, terminal);
+       const code = exit.exitCode ?? exit.exit_code ?? exit.exitStatus?.exitCode ?? "?";
+       await chunk(`terminal_output=${out.output.trim()};exit=${code}`);
+       await client.request("terminal/release", terminal).catch(() => {});
+     } catch (err) {
+-      await chunk(`terminal_error=${err.message ?? err}`);
++      await chunk(`terminal_error=${terminalMethod}: ${err.message ?? err}`);
+     }
+   }
+ 
+```
+
+**File**: `aoe-core/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -141,7 +141,7 @@ tempfile = "3.14"
+ which = "8.0"
+ 
+ # SQLite
+-rusqlite = "0.43"
++rusqlite = { version = "0.43", features = ["backup"] }
+ 
+ axum = { version = "0.8", features = ["ws"] }
+ # Cross-platform browser launcher: `aoe serve` startup, the plugin host's
+```
+
+**File**: `aoe-daemon-client/src/error.rs` (modified, +13/-1)
+```diff
+@@ -85,6 +85,10 @@ pub enum ApiErrorCode {
+     ImportRefused,
+     /// A structured session's worker did not come up, or was lost.
+     WorkerNotReady,
++    /// The agent connection could not accept an ACP request.
++    AcpConnectionUnavailable,
++    /// The Daemon could not read the current control state safely.
++    AcpControlStateUnavailable,
+     LaunchIndeterminate,
+     RestoredShellCollision,
+     ManagedResumeRefused(ManagedResumeCause),
+@@ -292,6 +296,8 @@ impl ApiErrorCode {
+             Self::ResumeTargetRefused => "resume_target_refused",
+             Self::ImportRefused => "import_refused",
+             Self::WorkerNotReady => "worker_not_ready",
++            Self::AcpConnectionUnavailable => "acp_connection_unavailable",
++            Self::AcpControlStateUnavailable => "control_state_unavailable",
+             Self::LaunchIndeterminate => "launch_indeterminate",
+             Self::RestoredShellCollision => "restored_shell_collision",
+             Self::ManagedResumeRefused(_) => "managed_resume_refused",
+@@ -429,6 +435,7 @@ impl ApiErrorCode {
+             | Self::RuntimeEpochMismatch
+             | Self::PinNamespaceBusy
+             | Self::ResumeFailed
++            | Self::AcpConnectionUnavailable
+             | Self::LaunchIndeterminate
+             | Self::RestoredShellCollision
+             | Self::ManagedResumeRefused(_)
+@@ -574,7 +581,8 @@ impl ApiErrorCode {
+             | Self::CleanupInventoryUnavailable
+             | Self::MaintenanceUnavailable
+             | Self::RenameNotApplied
+-            | Self::WorkerNotReady => StatusCode::SERVICE_UNAVAILABLE,
++            | Self::WorkerNotReady
++            | Self::AcpControlStateUnavailable => StatusCode::SERVICE_UNAVAILABLE,
+             Self::TerminalSwitchRefused(
+                 TerminalSwitchReason::HandoffPending | TerminalSwitchReason::ContextUnconfirmed,
+             ) => StatusCode::SERVICE_UNAVAILABLE,
+@@ -670,6 +678,8 @@ impl ApiErrorCode {
+             b"resume_target_refused" => Self::ResumeTargetRefused,
+             b"import_refused" => Self::ImportRefused,
+             b"worker_not_ready" => Self::WorkerNotReady,
++            b"acp_connection_unavailable" => Self::AcpConnectionUnavailable,
++            b"control_state_unavailable" => Self::AcpControlStateUnavailable,
+             b"launch_indeterminate" => Self::LaunchIndeterminate,
+             b"restored_shell_collision" => Self::RestoredShellCollision,
+             b"managed_resume_refused" => Self::ManagedResumeRefused(managed_resume_cause(headers)),
+@@ -1237,6 +1247,8 @@ mod tests {
+             ResumeTargetRefused,
+             ImportRefused,
+             WorkerNotReady,
++            AcpConnectionUnavailable,
++            AcpControlStateUnavailable,
+             ManagedResumeRefused(ManagedResumeCause::ExecutionContextUnattested),
+             LaunchIndeterminate,
+             RestoredShellCollision,
+```
+
+**File**: `aoe-daemon-client/src/runtime.rs` (modified, +1/-1)
+```diff
+@@ -4,7 +4,7 @@ use serde::{Deserialize, Serialize};
+ 
+ use super::{SessionResponse, SidebarView};
+ 
+-pub const RUNTIME_PROTOCOL_VERSION: u16 = 9;
++pub const RUNTIME_PROTOCOL_VERSION: u16 = 10;
+ pub const RUNTIME_EPOCH_HEADER: &str = "aoe-runtime-epoch";
+ pub const RUNTIME_REVISION_HEADER: &str = "aoe-runtime-revision";
+ 
+```
+
+**File**: `aoe-daemon-client/src/time.rs` (modified, +4/-0)
+```diff
+@@ -116,6 +116,10 @@ impl Timestamp {
+         self.0.unix_timestamp()
      }
  
-     #[tokio::test]
-```
-
-**File**: `tests/e2e/session_attach.rs` (modified, +5/-0)
-```diff
-@@ -548,6 +548,11 @@ fn block_handoff(h: &mut TuiTestHarness, id: &str) -> (ReleaseOnDrop, PathBuf) {
-     let handoff = ReleaseOnDrop(release);
-     attach_from_pty(h, id, &status);
-     wait_until(TIMEOUT, POLL, || {
-+        assert!(
-+            !status.exists(),
-+            "attach ended before the handoff: {}",
-+            tmux(h, &["capture-pane", "-pt", "=attach-client:"])
-+        );
-         entered
-             .is_file()
-             .then_some(())
++    pub fn subsec_nanos(self) -> u32 {
++        self.0.nanosecond()
++    }
++
+     /// Floors toward negative infinity, as chrono's `timestamp_millis` does.
+     pub fn as_millis(self) -> i64 {
+         self.0.unix_timestamp_nanos().div_euclid(1_000_000) as i64
 ```
 
 ---
 
-### Incident Patch 2: `d5ebe3df` (2026-12-29)
-**Commit Message**: fix(acp): give omp sessions MCP credentials by whole-value reference (#8430) (#8441)
+### Incident Patch 2: `4cd8e148` (2026-12-31)
+**Commit Message**: fix(session): require explicit terminal recovery (#5373)
 
-* fix(acp): give omp sessions MCP credentials by whole-value reference
+* test(acp): inherit managed prompt attribution fixtures
 
-omp acp replaces an MCP header or env value that is exactly an environment variable name
-with that variable's value. Reference style is now per agent profile (McpEnvRefs):
-Claude keeps Braced, omp gets WholeValue, and the minted variable carries the bearer for
-HTTP and the bare token for the stdio forwarder. Plugin servers, the built-in aoe server
-and OAuth proxy logins flow to omp sessions as they do to Claude Code.
+* test(acp): wait for qualified native loss on the socket
 
-Closes #8430
+* test(acp): inherit qualified socket loss synchronization
 
-* test(acp): cover omp whole-value references in plugin and launch tests
+* fix(acp): bound stack use while replaying native ingress
 
-Formatter-wrapped call sites and the new omp assertions left out of the
-previous commit.
+* fix(acp): inherit bounded replay stack use
 
-Refs #8430
+* test(acp): remove redundant borrows in runner fixtures
 
-* test(acp): cover omp whole-value proxy on the socket route
+* fix(session): reconcile evidence-based recovery with main
 
-Refs #8430
+* fix(acp): reconcile runtime loss handling with upstream runner lifecycle
 
-* fix(acp): tell the MCP guide omp gets plugin servers and update the omp tests
+* test(acp): inject identity callbacks only before the barrier
 
-The plugin-served servers guide still said other agents get none, and the
-foreign-entries test built a Braced fixture for omp. Both now follow the
-per-agent reference style.
+* fix(acp): reconcile owned retirement with upstream runner lifecycle
 
-Refs #8430
+* fix(acp): reconcile terminal handoff tests with main
 
-* fix(acp): keep omp stdio MCP servers from being shared across sessions
+* fix(acp): inherit the reconciled terminal handoff contract
 
-omp shares std
+* fix(acp): reconcile retained conversations and restore web formatting
 
-**File**: `docs/api.md` (modified, +9/-7)
+* fix(acp): inherit the reconciled retained conversation cut
+
+* test(acp): handle explicit approval refusal during requalification
+
+* fix(tmux): preserve physical pane identity under capture deadlines
+
+* fix(acp): inherit bounded captures and approval synchronization
+
+* fix(acp): inherit bounded captures and approval synchronization
+
+* 
+
+**File**: `aoe-daemon-client/src/error.rs` (modified, +36/-0)
 ```diff
-@@ -107,14 +107,16 @@ daemon-wide bearer keeps working unchanged. A session credential has the same
- authority as the daemon-wide bearer on `/mcp`: `list_sessions` is not scoped to the
- caller, so one session can list every session.
- 
--With `[mcp] enabled`, every Session AoE launches under an agent that expands
--`${VAR}` in MCP entries (Claude Code, `claude` and `claude-code`) gets an `aoe`
--entry pointing at `/mcp`, unless a server already holds that key. It carries a
--second credential, derived from the same secret but distinct from the one above:
-+With `[mcp] enabled`, every Session AoE launches under an agent that takes a
-+credential by reference in MCP entries (Claude Code, `claude` and `claude-code`,
-+and OMP, `omp`) gets an `aoe` entry pointing at `/mcp`, unless a server already
-+holds that key. It carries a second credential, derived from the same secret but
-+distinct from the one above:
- `hex(HMAC-SHA256(secret, "aoe-scoped-mcp-v1" ‖ len(session_id) ‖ session_id))`,
--sent with `X-AoE-Session`, by reference (`Authorization: Bearer ${AOE_PLUGIN_MCP_CRED_<id>}`),
--so the value lives in the agent's environment and not on its command line. Like
--the one above it works only while the session is neither archived nor trashed.
-+sent with `X-AoE-Session`, by reference (`Authorization: Bearer ${AOE_PLUGIN_MCP_CRED_<id>}`
-+for Claude Code, the bare `AOE_PLUGIN_MCP_CRED_AUTH_<id>` for OMP), so the value lives in
-+the agent's environment and not on its command line. Like the one above it works
-+only while the session is neither archived nor trashed.
- Unlike it, this one passes the passphrase login, from any source, on exactly
- `/mcp`, so a Session works under `--auth=passphrase` and `--behind-proxy`. Anyone
- holding the value can use it that way, including through a tunnel, which is why
-```
-
-**File**: `docs/development/internals/structured-view.md` (modified, +1/-1)
-```diff
-@@ -515,7 +515,7 @@ Claude-family provider changes restart the worker, preserve conversation and rea
- 
- ## Agent profiles
- 
--A profile holds capability gates, the card-classifier alias map, MCP prefixes and title separator, special-title patterns, the memory path regex, the free-text options (`free_text_options`), and the help the dashboard shows: the sign-in steps (`sign_in`), startup error hints (`startup_error_hints`) and whether a usage limit quotes the agent (`use_agent_wording`). `resolve_for` in `src/acp/agent_profiles.rs` takes it from the `[agent_integrations.profile]` declaration of the plugin that wins the tool (see Agent profile in `docs/plugin-api.md`; only a reserved-namespace plugin such as `aoe.claude` can supply the profile of a replaceable bundled fallback key (`claude`, `omp`), and no plugin can for other built-in keys; a user custom agent with the same name shadows the plugin tool and its profile), else from the core table in that file. Each session row sends it to clients as the versioned `agent_profile` object (`AgentProfileWire`, `v`); the web client reads it from the row and keeps no per-agent table. A plugin profile sets the presentation fields; one it omits takes a neutral default, not the core entry's value. The one-shot banner patterns, `native_config_agent`, `expands_mcp_env_refs`, `ignores_mcp_servers`, `loads_native_mcp_servers`, `silent_orphan_grace_floor` and the fullscreen probe stay daemon-only and come only from the core table. Prompt execution (reset and compact aliases, driven reset, queue batching, the YOLO mode at spawn and reset) and approval-mode classification (`classify_mode`) resolve the picked ACP agent through `resolve_session`, which returns the core profile for that agent id under the session's configured reset alias, the provenance of the registry row that launches it, and the `Execution` prompts run with: core's, with the execution fields of the launching row's own plugin profile applied only when that row is Builtin or Featured. A worker pins its `Execution` at spawn (`WorkerHandle::pinned`, also passed to the runner as `--execution`, which writes it into its first record before the adapter starts), and a reattach restores it from the record, falling back to core's under the session config for a record without one. A live runner not reattached yet is classified from its record the same way. A neutral-boot launch or respawn pins core's execution, since the adapter then runs without the plugin's proxy, and a respawn whose plugin row changed pins the current row's. Its prompts and its row's client profile read that pin, except that a worker launched through a custom agent's own `agent_acp_cmd` (recorded as `Execution::own_command`) takes the `agent_clear_alias` configured now (`live_execution`), since the daemon drives that reset itself, so a plugin change reaches it only on restart; a session with no worker resolves live. `client_profile` puts the same `Execution` on the client profile, so the payload shows what runs. Classification floors both core's YOLO mode id and the executed one as unattended, so a plugin can add a floor but never lift core's. An agent is reviewed only when its core entry carries the reviewed flag and core or a featured plugin runs it: a non-featured plugin takeover (a dev plugin in `aoe.*` included), the user's `agent_acp_cmd`, a custom tool that inherits an agent through `agent_detect_as` and a request key no row serves stay unreviewed. Changing its shape needs a `WIRE_VERSION` bump. An added field doesn't, since the wire reads a missing field as its default.
-+A profile holds capability gates, the card-classifier alias map, MCP prefixes and title separator, special-title patterns, the memory path regex, the free-text options (`free_text_options`), and the help the dashboard shows: the sign-in steps (`sign_in`), startup error hints (`startup_error_hints`) and whether a usage limit quotes the agent (`use_agent_wording`). `resolve_for` in `src/acp/agent_profiles.rs` takes it from the `[agent_integrations.profile]` declaration of the plugin that wins the tool (see Agent profile in `docs/plugin-api.md`; only a reserved-namespace plugin such as `aoe.claude` can supply the profile of a replaceable bundled fallback key (`claude`, `omp`), and no plugin can for other built-in keys; a user custom agent with the same name shadows the plugin tool and its profile), else from the core table in that file. Each session row sends it to clients as the versioned `agent_profile` object (`AgentProfileWire`, `v`); the web client reads it from the row and keeps no per-agent table. A plugin profile sets the presentation fields; one it omits takes a neutral default, not the core entry's value. The one-shot banner patterns, `native_config_agent`, `mcp_env_refs`, `ignores_mcp_servers`, `loads_native_mcp_servers`, `silent_orphan_grace_floor` and the fullscreen probe stay daemon-only and come only from the core table. Prompt execution (reset and compact aliases, 
-```
-
-**File**: `docs/guides/mcp-control.md` (modified, +2/-2)
-```diff
-@@ -75,7 +75,7 @@ The tools and their arguments are listed in the [HTTP API reference](../api.md#m
- 
- ## Sessions launched by AoE
- 
--With the setting on, a Session AoE launches under Claude Code gets the `aoe` server itself, with no `aoe mcp config` and no entry to paste. Its tools identify the Session (`whoami`), report to the Session that manages it (`send_to_parent`) and send to, read, wait on and create Sessions (`send`, `read_output`, `wait_for`, `create_session`, `list_sessions`), ask the user for a wider level, a link or an adoption (`request_access`, `request_link`, `request_adopt`, `find_session`), and answer approvals (`list_approvals`, `approve`), within the reach of its `mcp.access` level. A host Session gets the entry only when the daemon has an HTTP address a host can use: a loopback or wildcard bind, or a specific address with `--dangerously-allow-plaintext-remote`. Without one, the daemon withholds its URL and the Session gets no entry even with the setting on.
-+With the setting on, a Session AoE launches under Claude Code or OMP gets the `aoe` server itself, with no `aoe mcp config` and no entry to paste. Its tools identify the Session (`whoami`), report to the Session that manages it (`send_to_parent`) and send to, read, wait on and create Sessions (`send`, `read_output`, `wait_for`, `create_session`, `list_sessions`), ask the user for a wider level, a link or an adoption (`request_access`, `request_link`, `request_adopt`, `find_session`), and answer approvals (`list_approvals`, `approve`), within the reach of its `mcp.access` level. A host Session gets the entry only when the daemon has an HTTP address a host can use: a loopback or wildcard bind, or a specific address with `--dangerously-allow-plaintext-remote`. Without one, the daemon withholds its URL and the Session gets no entry even with the setting on.
- 
- ### How far a Session's tools reach
- 
-@@ -97,7 +97,7 @@ A leaked credential is as strong as everything its level reaches, because a prom
- 
- The entry carries a credential that belongs to that Session alone. Unlike the pasted token, it works under `--auth passphrase` and `--behind-proxy`, because the daemon accepts it without the passphrase login on `/mcp`. What it reaches is set by the Session's level above, and `suggest_session` is not offered. The details and the limits of that scope are in the [HTTP API reference](../api.md#mcp-server). Anyone who obtains the credential, for example from the agent's environment, can use it from any address that reaches the daemon, so treat a Session's environment as holding it.
- 
--A server you configured under the key `aoe` is left alone and no entry is added. To stop a Session getting the server, switch the key `aoe` off for a profile, project or Session, or globally, as described in [Switching servers on and off](mcp-servers.md#switching-servers-on-and-off). Agents other than Claude Code and terminal-view Sessions get no entry; connect those by hand as described above. A sandboxed Session cannot use `create_session`, since the Session it creates could run outside the sandbox. It gets the entry only over the sandbox HTTP address (a wildcard bind, `host.containers.internal` in the allowed hosts and plaintext remote access enabled, see [MCP Servers](mcp-servers.md)). The plugin socket does not carry `/mcp`, and AoE never forwards a daemon address or token into a sandbox, so a sandboxed Session without that address has no `aoe` server and cannot be connected by hand either.
-+A server you configured under the key `aoe` is left alone and no entry is added. To stop a Session getting the server, switch the key `aoe` off for a profile, project or Session, or globally, as described in [Switching servers on and off](mcp-servers.md#switching-servers-on-and-off). Terminal-view Sessions, and agents other than Claude Code and OMP, get no entry; connect those by hand as described above. A sandboxed Session cannot use `create_session`, since the Session it creates could run outside the sandbox. It gets the entry only over the sandbox HTTP address (a wildcard bind, `host.containers.internal` in the allowed hosts and plaintext remote access enabled, see [MCP Servers](mcp-servers.md)). The plugin socket does not carry `/mcp`, and AoE never forwards a daemon address or token into a sandbox, so a sandboxed Session without that address has no `aoe` server and cannot be connected by hand either.
- 
- ## Known limits
- 
-```
-
-**File**: `docs/guides/mcp-servers.md` (modified, +3/-3)
-```diff
-@@ -52,11 +52,11 @@ A plugin holding the `mcp.rewrite` capability can drop and replace servers per s
- 
- ## Plugin-served servers
- 
--With `[mcp] enabled`, Claude Code Sessions also get AoE's own `aoe` server, limited by its `[mcp] access` level, by default to the Session, the Sessions it started and its siblings; see [Controlling AoE over MCP](mcp-control.md#sessions-launched-by-aoe). It is not shown by `aoe mcp list` or the dashboard either.
-+With `[mcp] enabled`, Claude Code and OMP Sessions also get AoE's own `aoe` server, limited by its `[mcp] access` level, by default to the Session, the Sessions it started and its siblings; see [Controlling AoE over MCP](mcp-control.md#sessions-launched-by-aoe). It is listed under Built-in servers in `aoe mcp list` and in the dashboard's MCP controls, and switched like any other server.
- 
- A plugin holding the `mcp.serve` capability can offer MCP servers to your sessions. They appear in the agent as `<plugin id with . as _>__<server>`, for example `acme_tools__docs`, or under the bare server name if the plugin chooses, and their provenance is `plugin:<plugin id>`. A plugin entry replaces any entry of the same key from your own files; AoE notifies you when an offered entry does, but not when a rewrite hook replaces one. AoE forwards the agent's calls to the plugin and gives the agent a credential that opens only that server for that session.
- 
--They are listed and switchable as described in [Switching servers on and off](#switching-servers-on-and-off). Terminal-view sessions get none. They do not need `mcp.enabled`. Sandboxed sessions on Linux reach them through a socket AoE mounts into the container, with no setup. When a sandbox cannot use that socket (not Linux, a VM-backed runtime such as Docker Desktop, a container created before the mount, a container user that cannot open it, an image without `node`, or a container AoE could not check, which it treats as unable), it falls back to an HTTP address only when the daemon admits it (a wildcard bind, `host.containers.internal` allowed, and plaintext remote access enabled); otherwise AoE notifies you instead of dropping the servers silently. Limits, covered runtimes and the protocol are in the [Plugin API](../plugin-api.md#serving-mcp-servers-api_version--26). A rewrite hook sees these entries with credential references, not values. For Claude Code the credential value lives in the agent's environment (inherited by its child processes), not on its command line, and AoE does not forward it in any entry it did not create (a config file Claude Code loads itself is not covered, see the Plugin API); other agents get no plugin-served servers, and AoE notifies you, because a literal credential would show on their command line. Pi is the exception: its adapter never connects MCP servers, so Pi sessions get no plugin-served servers and no notice, and plugins are not asked to serve them. Details are in the Plugin API.
-+They are listed and switchable as described in [Switching servers on and off](#switching-servers-on-and-off). Terminal-view sessions get none. They do not need `mcp.enabled`. Sandboxed sessions on Linux reach them through a socket AoE mounts into the container, with no setup. When a sandbox cannot use that socket (not Linux, a VM-backed runtime such as Docker Desktop, a container created before the mount, a container user that cannot open it, an image without `node`, or a container AoE could not check, which it treats as unable), it falls back to an HTTP address only when the daemon admits it (a wildcard bind, `host.containers.internal` allowed, and plaintext remote access enabled); otherwise AoE notifies you instead of dropping the servers silently. Limits, covered runtimes and the protocol are in the [Plugin API](../plugin-api.md#serving-mcp-servers-api_version--26). A rewrite hook sees these entries with credential references, not values. For Claude Code and OMP the credential value lives in the agent's environment (inherited by its child processes; for OMP, a name containing `AUTH` keeps its stdio servers from being shared between sessions), not on its command line, and AoE does not forward it in any entry it did not create (a config file the agent loads itself, such as Claude Code's `~/.claude.json`, is not covered, see the Plugin API); other agents get no plugin-served servers, and AoE notifies you, because a literal credential would show on their command line. Pi is the exception: its adapter never connects MCP servers, so Pi sessions get no plugin-served servers and no notice, and plugins are not asked to serve them. Details are in the Plugin API.
- 
- ## Switching servers on and off
- 
-@@ -146,7 +146,7 @@ Which servers qualify:
- - Project-local servers log in with `aoe mcp login <name> --project <path-or-name>`; the dashboard and TUI cannot offer them yet. `-p/--profile` picks the profile whose servers are resolved; the TUI uses the profile it shows.
- - When several layers define a name, the definition session
-```
-
-**File**: `docs/plugin-api.md` (modified, +3/-3)
-```diff
-@@ -857,7 +857,7 @@ After AoE merges the MCP layers and before it hands the set to the agent, on eve
- 
- A server a plugin contributed carries `"plugin": "<plugin id>"`, so a hook can filter by who contributed it. AoE sets it, never a reply: on entries from `mcp.session.servers` (the serving plugin), and on entries an earlier hook added, full definitions and `serve` markers alike (that hook's plugin). A later hook that replaces the entry by name becomes its contributor, and a dropped entry loses it. User, project, agent-native and built-in servers never carry it, so the first hook sees it only on `mcp.session.servers` entries. `plugin` is accepted back on an `add` entry and ignored.
- 
--The hook request is built per hook, so every `mcp.rewrite` plugin sees the `mcp.session.servers` entries, not only the serving plugin. Their credential is a `${AOE_PLUGIN_MCP_CRED_<id>}` reference, never the value, and a reference only works in the entry AoE minted it for (see [Serving MCP servers](#serving-mcp-servers-api_version--26)), so a hook cannot obtain a working credential by copying, modifying or re-adding entries. `mcp.rewrite` is still a high-trust grant: a hook can add a stdio command that runs as you, or in the container, and read the agent's environment. This is defense in depth, not a boundary. Entries added with `serve` (below) are likewise never shown to any hook with a credential.
-+The hook request is built per hook, so every `mcp.rewrite` plugin sees the `mcp.session.servers` entries, not only the serving plugin. Their credential is a reference to an environment variable (`${AOE_PLUGIN_MCP_CRED_<id>}` for Claude Code, the bare `AOE_PLUGIN_MCP_CRED_AUTH_<id>` for OMP), never the value, and a reference only works in the entry AoE minted it for (see [Serving MCP servers](#serving-mcp-servers-api_version--26)), so a hook cannot obtain a working credential by copying, modifying or re-adding entries. `mcp.rewrite` is still a high-trust grant: a hook can add a stdio command that runs as you, or in the container, and read the agent's environment. This is defense in depth, not a boundary. Entries added with `serve` (below) are likewise never shown to any hook with a credential.
- 
- The `result` is an edit; unknown fields are rejected:
- 
-@@ -910,7 +910,7 @@ The host sends the worker these requests. All carry host-allocated string ids of
- 
- The agent receives each server under the key `<prefix>__<server>`, where `<prefix>` is the plugin id with `.` replaced by `_`, or under the bare `<server>` with `"prefix": false`. The entry points at `/mcp/plugins/<plugin id>/<server>` on the daemon and carries a credential derived for that session and server, plus an `X-AoE-Session` header; the credential opens only that endpoint and lives as long as its session; it is revoked only when the session is trashed or archived. Being scoped to one plugin server of one live session, it passes the passphrase login on that endpoint from any source, including through `--remote`, `--behind-proxy` or any tunnel, so anyone holding it can reach that endpoint without logging in. Sandboxes need this: Podman with pasta delivers their traffic with the host's address as source, which is not local. The daemon-wide token and plain session credentials still need the login from a non-local source. Policy rules or allowlists written against tool names must use the entry key: agents see tools as `mcp__<key>__<tool>`. Plugin entries replace user-layer entries of the same key, and AoE raises one notification per launch for each plugin that did, naming the replaced keys. The notice fires at launch before the rewrite hooks run, so a hook that later drops or replaces such a key can leave it looking stale. When two plugins produce the same key, an entry under its own plugin's prefix beats an unprefixed one, so no plugin can take another's namespace; otherwise the lowest plugin id keeps it, counting only servers that are switched on. The other plugin's entry is skipped and AoE notifies that plugin, naming the key. How they are listed and switched off is in the [MCP servers guide](guides/mcp-servers.md#switching-servers-on-and-off).
- 
--Credentials stay off the agent's command line where the agent allows it. An agent's MCP entries can end up on its process command line, which every local user can read, so a plugin entry carries the credential only as a reference: `Authorization: Bearer ${AOE_PLUGIN_MCP_CRED_<id>}` for `http`, `AOE_PLUGIN_MCP_TOKEN=${AOE_PLUGIN_MCP_CRED_<id>}` in the forwarder's `env`. `<id>` is a short hash of the credential itself, so it is unique per server and session, stable across respawns, and cannot be computed from public data such as plugin and server names. The value is set in the agent process's environment and the agent expands the reference itself. That environment is readable by you and not by other users, but every child of the agent inherits it: each tool or shell command and every stdio MCP server, in sandboxes too. This is no wide
-```
-
-**File**: `src/acp/agent_profiles.rs` (modified, +9/-6)
-```diff
-@@ -259,10 +259,10 @@ pub struct AgentProfile {
-     /// When true, the agent implements the ACP subagents RFD, so aoe declares
-     /// the client capability and each subagent arrives as a child session.
-     pub supports_subagents: bool,
--    /// The agent expands `${VAR}` in MCP entries from its own environment, so aoe can pass
--    /// plugin credentials as references and keep the values off the command line. Verified
--    /// for `claude-agent-acp` only; other agents get no plugin entries.
--    pub expands_mcp_env_refs: bool,
-+    /// How the agent takes a minted MCP credential from its own process environment, so aoe
-+    /// can pass credentials by reference and keep the values off the command line. Verified
-+    /// for `claude-agent-acp` and `omp acp`; other agents get no credentials.
-+    pub mcp_env_refs: Option<crate::acp::mcp_rewrite::McpEnvRefs>,
-     /// The adapter accepts `mcpServers` but never connects them, so withholding plugin
-     /// entries loses nothing and needs no notice.
-     pub ignores_mcp_servers: bool,
-@@ -461,7 +461,7 @@ impl AgentProfile {
-             emits_heartbeat_keepalives: false,
-             native_config_agent: None,
-             supports_subagents: false,
--            expands_mcp_env_refs: false,
-+            mcp_env_refs: None,
-             ignores_mcp_servers: false,
-             loads_native_mcp_servers: false,
-             todos: false,
-@@ -580,7 +580,7 @@ pub static CLAUDE: CoreProfile = LazyLock::new(|| {
-         p.execution.yolo_mode_id = Some("bypassPermissions".into());
-         p.native_config_agent = Some("claude");
-         p.supports_subagents = true;
--        p.expands_mcp_env_refs = true;
-+        p.mcp_env_refs = Some(crate::acp::mcp_rewrite::McpEnvRefs::Braced);
-         p.todos = true;
-         p.skills = true;
-         p.execution.legacy_mode_fallback = true;
-@@ -833,6 +833,9 @@ pub static OMP: CoreProfile = LazyLock::new(|| {
-         p.key = "omp".into();
-         p.execution.clear_aliases = strs(&["/new"]);
-         p.native_config_agent = Some("omp");
-+        // `omp acp` replaces a header or `env` value that is exactly an environment variable
-+        // name with that variable's value; `Bearer ${NAME}` stays literal.
-+        p.mcp_env_refs = Some(crate::acp::mcp_rewrite::McpEnvRefs::WholeValue);
-     })
- });
- 
-```
-
-**File**: `src/acp/mcp_config.rs` (modified, +17/-11)
-```diff
-@@ -120,9 +120,10 @@ pub fn drop_daemon_servers(
-         .collect()
- }
- 
--/// What happens to the `${NAME}` credential references aoe minted. A reference belongs to the
--/// one entry aoe minted it for, with its transport unchanged; it is never honoured anywhere
--/// else, and an entry that mentions the credential namespace without owning it is dropped.
-+/// What happens to the credential references aoe minted (see `McpEnvRefs`). A reference
-+/// belongs to the one entry aoe minted it for, with its transport unchanged; it is never
-+/// honoured anywhere else, and an entry that mentions the credential namespace without owning
-+/// it is dropped.
- #[derive(Clone, Copy)]
- pub enum PluginCredentials<'a> {
-     /// The agent expands references from its own environment: an owner's references pass
-@@ -247,14 +248,19 @@ fn mentions_credential_namespace(transport: &ProjectMcpTransport) -> bool {
-     }
- }
- 
--/// Whether any env or header value of `server` mentions `needle`.
--pub fn mentions(server: &McpServer, needle: &str) -> bool {
--    match server {
--        McpServer::Stdio(s) => s.env.iter().any(|e| e.value.contains(needle)),
--        McpServer::Http(s) => s.headers.iter().any(|h| h.value.contains(needle)),
--        McpServer::Sse(s) => s.headers.iter().any(|h| h.value.contains(needle)),
--        _ => false,
--    }
-+/// Whether any env or header value of `server` carries `refs`' reference to `name`.
-+pub fn references(
-+    server: &McpServer,
-+    refs: crate::acp::mcp_rewrite::McpEnvRefs,
-+    name: &str,
-+) -> bool {
-+    let values: Vec<&str> = match server {
-+        McpServer::Stdio(s) => s.env.iter().map(|e| e.value.as_str()).collect(),
-+        McpServer::Http(s) => s.headers.iter().map(|h| h.value.as_str()).collect(),
-+        McpServer::Sse(s) => s.headers.iter().map(|h| h.value.as_str()).collect(),
-+        _ => Vec::new(),
-+    };
-+    values.iter().any(|value| refs.references(value, name))
- }
- 
- fn to_env(env: BTreeMap<String, String>) -> Vec<EnvVariable> {
-```
-
-**File**: `src/acp/mcp_oauth_inject.rs` (modified, +80/-21)
-```diff
-@@ -156,7 +156,7 @@ pub fn inject_oauth_proxies(
-     logins: &OAuthLogins,
-     route: Result<ProxyRoute<'_>, Unrouted>,
-     session_id: &str,
--    agent_expands_vars: bool,
-+    refs: Option<crate::acp::mcp_rewrite::McpEnvRefs>,
- ) -> InjectedOAuth {
-     let mut out = InjectedOAuth::default();
-     if logins.is_empty() {
-@@ -168,11 +168,11 @@ pub fn inject_oauth_proxies(
-             out.servers.push(server);
-             continue;
-         };
--        if !agent_expands_vars {
-+        let Some(refs) = refs else {
-             out.skipped.push(server.def.name.clone());
-             out.servers.push(server);
-             continue;
--        }
-+        };
-         let route = match route {
-             Ok(route) => route,
-             Err(Unrouted::Host) => {
-@@ -194,7 +194,7 @@ pub fn inject_oauth_proxies(
-             out.headers_dropped
-                 .push(format!("{} ({})", server.def.name, names.join(", ")));
-         }
--        let (def, credential) = proxy_entry(server.def, &id, route, session_id);
-+        let (def, credential) = proxy_entry(server.def, &id, route, session_id, refs);
-         out.credentials.push(credential);
-         out.servers.push(ResolvedMcpServer { def, ..server });
-     }
-@@ -219,10 +219,13 @@ fn proxy_entry(
-     id: &McpAuthKeyId,
-     route: ProxyRoute<'_>,
-     session_id: &str,
-+    refs: crate::acp::mcp_rewrite::McpEnvRefs,
- ) -> (ProjectMcpServer, McpCredentialVar) {
-     let value = route.secret.oauth_proxy_credential_for(session_id, id);
--    let name = crate::plugin::mcp_serve::credential_var_name(&value);
--    let reference = format!("${{{name}}}");
-+    let minted = match route.route {
-+        PluginRoute::Socket => refs.stdio_env(&value),
-+        PluginRoute::Http(_) => refs.authorization(&value),
-+    };
-     let mut own: BTreeMap<String, String> = match &def.transport {
-         ProjectMcpTransport::Http { headers, .. } => headers
-             .iter()
-@@ -234,7 +237,7 @@ fn proxy_entry(
-     let transport = match route.route {
-         PluginRoute::Socket => {
-             let mut env: BTreeMap<String, String> = [
--                (socket::TOKEN_ENV.to_string(), reference),
-+                (socket::TOKEN_ENV.to_string(), minted.text.clone()),
-                 (socket::SESSION_ENV.to_string(), session_id.to_string()),
-             ]
-             .into();
-@@ -257,17 +260,12 @@ fn proxy_entry(
-         }
-         PluginRoute::Http(base_url) => {
-             let url = format!("{base_url}/mcp/oauth/{}", id.as_str());
--            own.insert("Authorization".to_string(), format!("Bearer {reference}"));
-+            own.insert("Authorization".to_string(), minted.text.clone());
-             own.insert("X-AoE-Session".to_string(), session_id.to_string());
-             ProjectMcpTransport::Http { url, headers: own }
-         }
-     };
--    let credential = McpCredentialVar {
--        name,
--        value,
--        owner: def.name.clone(),
--        expected: transport.clone(),
--    };
-+    let credential = McpCredentialVar::for_entry(def.name.clone(), transport.clone(), minted);
-     (
-         ProjectMcpServer {
-             name: def.name,
-@@ -391,6 +389,7 @@ pub mod test_support {
- mod tests {
-     use super::test_support::*;
-     use super::*;
-+    use crate::acp::mcp_rewrite::McpEnvRefs;
-     use crate::session::mcp::mcp_auth::McpAuthKey;
-     use crate::session::mcp::mcp_model::McpProvenance;
-     use crate::session::mcp::project_mcp::{ProjectMcpServer, ProjectMcpTransport};
-@@ -436,7 +435,8 @@ mod tests {
- 
-         fn inject(&self, servers: Vec<ResolvedMcpServer>, expands: bool) -> InjectedOAuth {
-             let logins = self.logins(self.dir.path());
--            inject_oauth_proxies(servers, &logins, self.route(), SESSION, expands)
-+            let refs = expands.then_some(crate::acp::mcp_rewrite::McpEnvRefs::Braced);
-+            inject_oauth_proxies(servers, &logins, self.route(), SESSION, refs)
-         }
-     }
- 
-@@ -496,7 +496,7 @@ mod tests {
-             headers: [
-                 (
-                     "Authorization".to_string(),
--                    format!("Bearer {}", var.reference()),
-+                    format!("Bearer ${{{}}}", var.name),
-                 ),
-                 ("X-AoE-Session".to_string(), SESSION.to_string()),
-             ]
-@@ -544,7 +544,13 @@ mod tests {
-                 route,
-                 secret: &fixture.secret,
-             });
--            inject_oauth_proxies(vec![entry()], &logins, route, SESSION, true)
-+            inject_oauth_proxies(
-+                vec![entry()],
-+                &logins,
-+                route,
-+                SESSION,
-+                Some(McpEnvRefs::Braced),
-+            )
-         };
- 
-         let out = inject(PluginRoute::Http(BASE));
-@@ -682,6 +688,41 @@ mod tests {
-         assert!(skipped_notice(&[]).is_none());
-     }
- 
-+    #[test]
-+    fn whole_value_agent_gets_a_socket_proxy_entry_with_the_bare_name() {
-+        let fixture = Fixture::new();
-+        fixture.log_in(&McpP
-```
-
----
-
-### Incident Patch 3: `f07711bf` (2026-12-29)
-**Commit Message**: fix(cli): attach to the pane admitted by the Daemon (#8379)
-
-* fix(cli): attach to the pane admitted by the Daemon
-
-- Keep native tmux handoff in the CLI and capture in the Daemon.
-- Refuse stopped sessions and changed pane targets without disk fallback.
-
-Refs #4852
-
-* fix(cli): refuse contended attach admission
-
-- Try title, lifecycle and profile flocks without holding a waiting worker.
-- Keep the strict bound-profile read and existing admission checks.
-
-* fix(cli): bind attach switches to their source pane
-
-- Use the admitted server to look up an exact source session and client.
-- Refuse linked panes before a same-queue native switch.
-
-* fix(cli): refuse attach during publication contention
-
-- Keep attach admission off the blocking publication and repair paths.
-- Prove the busy reply while the publication writer still holds its guard.
-
-* fix(cli): attach to archived panes left running
-
-- Keep archive status intact without relaxing launch or trash checks.
-- Cover exact same-client switching into an archived running pane.
-
-* fix(cli): attach to live shell panes without launching
-
-- Keep agent readiness for automatic input, not for interactive attach.
-- Cover an archived shell pane 
-
-**File**: `CONTEXT.md` (modified, +1/-1)
-```diff
-@@ -250,7 +250,7 @@ A scheduled re-invocation of an Agent, started by the Agent itself rather than b
- _Avoid_: monitor
- 
- **Attach**:
--Entering a Session's tmux pane from the TUI. Unrelated to attaching a Worktree to an existing branch.
-+Entering a Session's tmux pane from the TUI or CLI. Unrelated to attaching a Worktree to an existing branch.
- 
- **Live-send**:
- An attach mode that keeps the TUI on the home view and forwards keystrokes to whichever pane is on screen: agent, Paired terminal or Tool session.
-```
-
-**File**: `aoe-daemon-client/src/error.rs` (modified, +12/-1)
-```diff
-@@ -53,6 +53,8 @@ pub enum ApiErrorCode {
-     AgentExtensionRefused,
-     /// Another plugin operation holds the operation lock.
-     AgentExtensionBusy,
-+    /// Terminal attach could not read canonical state before selecting a Session.
-+    AttachSelectionBusy,
-     LifecycleLocked,
-     TrashIncomplete,
-     LifecycleSuperseded,
-@@ -189,6 +191,7 @@ pub enum ApiErrorCode {
-     /// The profile's default snooze duration is out of range.
-     InvalidSnoozeDuration,
-     SessionNotFound,
-+    AmbiguousSession,
-     /// The runtime serves no such surface (for example, a keys write to a worker's terminal).
-     SurfaceUnavailable,
-     ProjectNotFound,
-@@ -261,6 +264,7 @@ impl ApiErrorCode {
-             Self::LocalOwnerRequired => "local_owner_required",
-             Self::AgentExtensionRefused => "agent_extension_refused",
-             Self::AgentExtensionBusy => "agent_extension_busy",
-+            Self::AttachSelectionBusy => "attach_selection_busy",
-             Self::LifecycleLocked => "lifecycle_locked",
-             Self::TrashIncomplete => "trash_incomplete",
-             Self::LifecycleSuperseded => "lifecycle_superseded",
-@@ -364,6 +368,7 @@ impl ApiErrorCode {
-             Self::WorktreeRestoreFailed => "worktree_restore_failed",
-             Self::InvalidSnoozeDuration => "invalid_snooze_duration",
-             Self::SessionNotFound => "session_not_found",
-+            Self::AmbiguousSession => "ambiguous_session",
-             Self::SurfaceUnavailable => "surface_unavailable",
-             Self::ProjectNotFound => "project_not_found",
-             Self::ProfileNotFound => "profile_not_found",
-@@ -407,7 +412,8 @@ impl ApiErrorCode {
-             | Self::LocalOwnerRequired
-             | Self::CityhallMode
-             | Self::PullDisabled => StatusCode::FORBIDDEN,
--            Self::LifecycleLocked
-+            Self::AttachSelectionBusy
-+            | Self::LifecycleLocked
-             | Self::TrashIncomplete
-             | Self::LifecycleSuperseded
-             | Self::StaleTarget
-@@ -517,6 +523,7 @@ impl ApiErrorCode {
-             | Self::McpProjectRequired
-             | Self::McpLoginInvalid
-             | Self::SpeechAddressRefused
-+            | Self::AmbiguousSession
-             | Self::SurfaceUnavailable => StatusCode::BAD_REQUEST,
-             Self::SessionNotFound
-             | Self::ProjectNotFound
-@@ -624,6 +631,7 @@ impl ApiErrorCode {
-             b"local_owner_required" => Self::LocalOwnerRequired,
-             b"agent_extension_refused" => Self::AgentExtensionRefused,
-             b"agent_extension_busy" => Self::AgentExtensionBusy,
-+            b"attach_selection_busy" => Self::AttachSelectionBusy,
-             b"lifecycle_locked" => Self::LifecycleLocked,
-             b"trash_incomplete" => Self::TrashIncomplete,
-             b"lifecycle_superseded" => Self::LifecycleSuperseded,
-@@ -727,6 +735,7 @@ impl ApiErrorCode {
-             b"worktree_restore_failed" => Self::WorktreeRestoreFailed,
-             b"invalid_snooze_duration" => Self::InvalidSnoozeDuration,
-             b"session_not_found" => Self::SessionNotFound,
-+            b"ambiguous_session" => Self::AmbiguousSession,
-             b"surface_unavailable" => Self::SurfaceUnavailable,
-             b"project_not_found" => Self::ProjectNotFound,
-             b"profile_not_found" => Self::ProfileNotFound,
-@@ -1192,6 +1201,7 @@ mod tests {
-             LocalOwnerRequired,
-             AgentExtensionRefused,
-             AgentExtensionBusy,
-+            AttachSelectionBusy,
-             LifecycleLocked,
-             TrashIncomplete,
-             LifecycleSuperseded,
-@@ -1295,6 +1305,7 @@ mod tests {
-             PullDisabled,
-             InvalidSnoozeDuration,
-             SessionNotFound,
-+            AmbiguousSession,
-             SurfaceUnavailable,
-             ProjectNotFound,
-             ProfileNotFound,
-```
-
-**File**: `aoe-daemon-client/src/lib.rs` (modified, +43/-0)
-```diff
-@@ -85,6 +85,7 @@ enum ErrorDetails {
-     Default,
-     SetBase,
-     GuardedTerminalRestart,
-+    TerminalAttach,
- }
- 
- /// Failure from constructing or calling a [`DaemonClient`].
-@@ -686,6 +687,26 @@ impl DaemonClient {
-         self.request_mutation(self.http.post(url), epoch).await
-     }
- 
-+    pub async fn terminal_attach_target(
-+        &self,
-+        query: &TerminalAttachQuery,
-+        epoch: &str,
-+    ) -> Result<TerminalAttachTarget, DaemonClientError> {
-+        let url = format!("{}/terminal-attach", self.sessions_url);
-+        let response = self
-+            .request_response_with_peer(
-+                self.http
-+                    .get(url)
-+                    .query(query)
-+                    .header(RUNTIME_EPOCH_HEADER, epoch),
-+                None,
-+                ErrorDetails::TerminalAttach,
-+            )
-+            .await?;
-+        validate_receipt_epoch(response.headers(), epoch)?;
-+        decode_json(response).await
-+    }
-+
-     /// Prepare the agent pane; apply the receipt snapshot before using its target.
-     pub async fn ensure_agent(
-         &self,
-@@ -1659,6 +1680,28 @@ impl DaemonClient {
-         let status = response.status();
-         if !status.is_success() {
-             let code = ApiErrorCode::from_headers(status, response.headers(), false);
-+            if details == ErrorDetails::TerminalAttach {
-+                let (body, truncated) = if self.is_unix()
-+                    && !self.authenticated()
-+                    && matches!(
-+                        code,
-+                        Some(
-+                            ApiErrorCode::SessionNotRunning
-+                                | ApiErrorCode::SurfaceUnavailable
-+                                | ApiErrorCode::LaunchIndeterminate
-+                        )
-+                    ) {
-+                    self.read_error_body(&mut response).await?
-+                } else {
-+                    (String::new(), false)
-+                };
-+                return Err(DaemonClientError::Status {
-+                    status,
-+                    code,
-+                    body,
-+                    truncated,
-+                });
+@@ -874,6 +874,11 @@ fn managed_resume_cause(headers: &HeaderMap) -> ManagedResumeCause {
+             b"omp_transcript_binding_required" => ManagedResumeCause::OmpTranscriptBindingRequired,
+             b"codex_conversation_unverified" => ManagedResumeCause::CodexConversationUnverified,
+             b"fork_parent_missing" => ManagedResumeCause::ForkParentMissing,
++            b"previous_probe_failed" => ManagedResumeCause::PreviousProbeFailed,
++            b"previous_probe_failed_in_sandbox_transcript" => {
++                ManagedResumeCause::PreviousProbeFailedInSandboxTranscript
 +            }
-             if matches!(
-                 code,
-                 Some(
++            b"automatic_resume_disabled" => ManagedResumeCause::AutomaticResumeDisabled,
+             _ => ManagedResumeCause::ExecutionContextUnattested,
+         },
+         _ => ManagedResumeCause::ExecutionContextUnattested,
+@@ -1000,6 +1005,12 @@ pub enum ManagedResumeCause {
+     CodexConversationUnverified,
+     #[error("the parent of a fork with no conversation of its own is missing")]
+     ForkParentMissing,
++    #[error("the previous resume probe failed")]
++    PreviousProbeFailed,
++    #[error("the previous resume probe failed and the sandbox transcript cannot be rebound")]
++    PreviousProbeFailedInSandboxTranscript,
++    #[error("automatic resume is disabled")]
++    AutomaticResumeDisabled,
+     #[error("native execution context cannot be attested")]
+     ExecutionContextUnattested,
+ }
+@@ -1015,6 +1026,11 @@ impl ManagedResumeCause {
+             Self::OmpTranscriptBindingRequired => "omp_transcript_binding_required",
+             Self::CodexConversationUnverified => "codex_conversation_unverified",
+             Self::ForkParentMissing => "fork_parent_missing",
++            Self::PreviousProbeFailed => "previous_probe_failed",
++            Self::PreviousProbeFailedInSandboxTranscript => {
++                "previous_probe_failed_in_sandbox_transcript"
++            }
++            Self::AutomaticResumeDisabled => "automatic_resume_disabled",
+             Self::ExecutionContextUnattested => "execution_context_unattested",
+         }
+     }
+@@ -1055,6 +1071,20 @@ impl ManagedResumeCause {
+                 "its parent conversation is gone. Restore the parent, then retry.\n",
+                 fresh_recovery_footer!()
+             ),
++            Self::PreviousProbeFailed => recovery_message!(
++                "Managed resume refused: the previous resume probe failed.\n\
++                 A qualified persistent pin can be retried manually."
++            ),
++            Self::PreviousProbeFailedInSandboxTranscript => concat!(
++                "Managed resume refused: the previous resume probe failed.\n",
++                "AoE cannot rebind this sandbox transcript. The conversation was preserved.\n",
++                fresh_recovery_footer!()
++            ),
++            Self::AutomaticResumeDisabled => concat!(
++                "Managed resume refused: automatic resume is disabled by\n",
++                "session.auto_resume_on_restart. Enable it to allow automatic resume,\n",
++                "or start or restart the session manually."
++            ),
+             Self::ExecutionContextUnattested => recovery_message!(
+                 "Managed resume refused: execution context cannot be attested.\n\
+                  Restore the original agent configuration and store."
+@@ -1163,6 +1193,12 @@ mod tests {
+             ("pi_pinned_fork_unsupported", PiPinnedForkUnsupported),
+             ("codex_conversation_unverified", CodexConversationUnverified),
+             ("fork_parent_missing", ForkParentMissing),
++            (PreviousProbeFailed.as_str(), PreviousProbeFailed),
++            (
++                PreviousProbeFailedInSandboxTranscript.as_str(),
++                PreviousProbeFailedInSandboxTranscript,
++            ),
++            (AutomaticResumeDisabled.as_str(), AutomaticResumeDisabled),
+             ("execution_context_unattested", ExecutionContextUnattested),
+             ("secret-token", ExecutionContextUnattested),
+             (
 ```
 
-**File**: `aoe-daemon-client/src/runtime.rs` (modified, +3/-0)
+**File**: `aoe-daemon-client/src/runtime.rs` (modified, +1/-1)
 ```diff
-@@ -163,6 +163,9 @@ pub struct RuntimeInfo {
-     /// Supports Terminal start with selection fencing and physical pane admission.
-     #[serde(default)]
-     pub cli_terminal_start: bool,
-+    /// Supports local-only, running-only Terminal attach.
-+    #[serde(default)]
-+    pub cli_terminal_attach: bool,
-     /// Supports the Daemon-owned Terminal restart batch.
-     #[serde(default)]
-     pub cli_terminal_restart_all: bool,
+@@ -4,7 +4,7 @@ use serde::{Deserialize, Serialize};
+ 
+ use super::{SessionResponse, SidebarView};
+ 
+-pub const RUNTIME_PROTOCOL_VERSION: u16 = 10;
++pub const RUNTIME_PROTOCOL_VERSION: u16 = 11;
+ pub const RUNTIME_EPOCH_HEADER: &str = "aoe-runtime-epoch";
+ pub const RUNTIME_REVISION_HEADER: &str = "aoe-runtime-revision";
+ 
 ```
 
-**File**: `aoe-daemon-client/src/wire.rs` (modified, +17/-0)
+**File**: `aoe-daemon-client/src/tests.rs` (modified, +16/-0)
 ```diff
-@@ -1614,6 +1614,23 @@ pub struct TerminalTarget {
-     pub input_pane: Option<crate::LegacyToolObservation>,
+@@ -1044,12 +1044,20 @@ async fn managed_resume_refusal_does_not_reflect_private_bodies() {
+         (false, false, "omp_transcript_binding_required"),
+         (false, true, "omp_transcript_binding_required"),
+         (true, false, "omp_transcript_binding_required"),
++        (false, true, "previous_probe_failed"),
++        (false, true, "previous_probe_failed_in_sandbox_transcript"),
++        (true, false, "automatic_resume_disabled"),
+         (false, false, "secret-token"),
+     ] {
+         let expected = match cause {
+             "wrapper_contract_required" => ManagedResumeCause::WrapperContractRequired,
+             "pi_transcript_binding_required" => ManagedResumeCause::PiTranscriptBindingRequired,
+             "omp_transcript_binding_required" => ManagedResumeCause::OmpTranscriptBindingRequired,
++            "previous_probe_failed" => ManagedResumeCause::PreviousProbeFailed,
++            "previous_probe_failed_in_sandbox_transcript" => {
++                ManagedResumeCause::PreviousProbeFailedInSandboxTranscript
++            }
++            "automatic_resume_disabled" => ManagedResumeCause::AutomaticResumeDisabled,
+             _ => ManagedResumeCause::ExecutionContextUnattested,
+         };
+         let handler = move |req: Request<Incoming>| async move {
+@@ -1100,6 +1108,14 @@ async fn managed_resume_refusal_does_not_reflect_private_bodies() {
+             assert_eq!(message, expected.message());
+             assert!(!format!("{error:?}").contains("secret"));
+             assert!(!message.contains("secret"), "{message}");
++            if expected == ManagedResumeCause::PreviousProbeFailedInSandboxTranscript {
++                assert!(
++                    message.contains("set-session-id <session> \"\""),
++                    "{message}"
++                );
++                assert!(!message.contains("<native-id>"), "{message}");
++                assert!(!message.contains("--store"), "{message}");
++            }
+             if expected == ManagedResumeCause::WrapperContractRequired {
+                 assert!(message.contains("session.agent_execution_as"), "{message}");
+                 assert!(message.contains("session.agent_config_dir"), "{message}");
+```
+
+**File**: `aoe-daemon-client/src/wire.rs` (modified, +0/-10)
+```diff
+@@ -1332,7 +1332,6 @@ pub enum TerminalStartOutcome {
+     Started,
+     AssociationReplaced {
+         prior_session_id: String,
+-        after_failed_resume: bool,
+         #[serde(default, skip_serializing_if = "Option::is_none")]
+         resume_command: Option<String>,
+     },
+@@ -1372,12 +1371,6 @@ pub struct RestartOutcome {
+     pub lifecycle_generation: u64,
+     pub profile: String,
+     pub target: Option<TerminalTarget>,
+-    /// A guarded Terminal restart started fresh after a prior failed resume.
+-    #[serde(default, skip_serializing_if = "Option::is_none")]
+-    pub prior_session_id: Option<String>,
+-    /// The declared command that reopens `prior_session_id` in the agent, when one is declared.
+-    #[serde(default, skip_serializing_if = "Option::is_none")]
+-    pub resume_command: Option<String>,
  }
  
-+#[derive(Serialize, Deserialize)]
-+#[serde(deny_unknown_fields)]
-+pub struct TerminalAttachQuery {
-+    pub identifier: String,
-+    /// Empty selects the Daemon's default profile.
-+    pub profile: String,
-+}
-+
-+#[derive(Debug, Serialize, Deserialize)]
-+pub struct TerminalAttachTarget {
-+    pub id: String,
-+    pub profile: String,
-+    pub lifecycle_generation: u64,
-+    pub pane: crate::LegacyToolObservation,
-+    pub pane_birth: crate::ProcessBirthIdentity,
-+}
-+
  #[derive(Serialize, Deserialize)]
- pub struct UpdateArchiveBody {
-     pub archived: bool,
+@@ -1415,9 +1408,6 @@ pub struct RestartAllTarget {
+ pub enum RestartAllTargetOutcome {
+     Restarted {
+         generation: u64,
+-        prior_session_id: Option<String>,
+-        #[serde(default, skip_serializing_if = "Option::is_none")]
+-        resume_command: Option<String>,
+     },
+     Skipped,
+     Failed {
 ```
 
-**File**: `docs/api.md` (modified, +39/-0)
+**File**: `docs/api.md` (modified, +16/-11)
 ```diff
-@@ -2158,6 +2158,45 @@ agent and provider at delivery time.
- Saved prompts live in the session store. Builds that predate the feature can
- drop them when rewriting that store. See [Downgrading](upgrading.md#downgrading).
+@@ -1672,10 +1672,9 @@ The Daemon admits one lot at a time, bounds each `on_launch` hook to 30
+ seconds, and returns a receipt with one outcome per selected target. A hook
+ timeout fails that target without starting a replacement pane.
+ Disconnecting does not cancel the accepted lot. A confirmed restart refers
+-to the published launch generation and a live pane. If it started fresh
+-after a failed resume, the receipt reports the prior session ID and the
+-agent's declared recovery command when available. A session changed before
+-admission is skipped.
++to the published launch generation and a live pane. A failed target can report
++a [managed-resume cause](#native-mutation-completion) as its code.
++A session changed before admission is skipped.
+ A target refused because its lifecycle is busy has a definite failure, not
+ an unconfirmed result. A lost receipt is not evidence that no sessions
+ restarted. Inspect the same Daemon and profile before issuing another restart.
+@@ -1719,11 +1718,11 @@ The outgoing worker must exit before its replacement is admitted.
+ `aoe-runtime-epoch`, and the session must still be a Terminal session in that
+ source profile. A worker Session has no terminal surface, so a guarded restart
+ refuses it with `400` and `aoe-error-code: surface_unavailable` without changing
+-the session. It does not move the session. A guarded
+-restart that starts fresh after a previous resume failed includes
+-`outcome.prior_session_id`. When the agent declares a resume command, the outcome
+-also carries `resume_command`, the command that reopens the prior conversation;
+-otherwise the prior conversation remains in the agent's history.
++the session. The guard does not move the session.
++
++A previous resume failure can refuse restart with `409 managed_resume_refused`
++and cause `previous_probe_failed` or `previous_probe_failed_in_sandbox_transcript`;
++see [session recovery policy](guides/session-resume.md#pinning-or-resetting-a-conversation).
  
-+## CLI Terminal session attach
-+
-+`aoe session attach` requires a local Daemon that advertises
-+`cli_terminal_attach: true`. `GET /api/sessions/terminal-attach` takes
-+`identifier` and `profile` (empty for the Daemon's default) and requires the
-+current `AoE-Runtime-Epoch` header. The Daemon resolves the selector and
-+returns an epoch-bound target for an existing, running Terminal pane. It
-+does not start a Session, run launch hooks or attach a tmux client.
-+`409 attach_selection_busy` means no Session has been selected yet. The
-+CLI briefly retries only that refusal, on the same Daemon and epoch.
-+It does not retry `409 lifecycle_locked`, which can follow selection.
-+
-+The Daemon checks the profile and runtime epoch at admission. The CLI asks
-+tmux to check the server PID and the session and pane IDs on the admitted
-+socket in the same command queue as the attach. It never falls back to a
-+pane or session name. Attach refuses a stopped Session, a dead pane, an
-+unconfirmed launch, an ambiguous selector, a remote or unreachable Daemon,
-+and read-only or CityHall mode. It does not read Sessions from disk.
-+A Terminal Session left running by `archive --no-kill` stays archived.
-+A live pane can be attached even if its agent has returned to a shell.
-+
-+Inside tmux, attach switches the selected source session's most recently
-+active client, including in session groups. If that client has a private
-+active pane, run attach from outside tmux. Attach refuses when a modal
-+pane prevents selecting the admitted pane.
-+
-+Tmux refreshes the session environment, including `SSH_AUTH_SOCK` when
-+configured, if it can show that `update-environment` contains only literal
-+names outside `AOE_*`. Patterns, AoE metadata names, and older tmux
-+versions that cannot display the full list skip the refresh. This protects
-+the hidden environment used to identify the pane and capture conversations.
-+
-+This guarantees the exact pane, not a particular process incarnation inside
-+it. Process birth is checked before the native command. At the handoff,
-+tmux checks liveness and PID, but cannot distinguish a same-pane respawn
-+that reuses the same PID. A foreground command change alone does not
-+replace the pane. The Daemon owns conversation capture; detaching the
-+client does not stop it.
-+
- ## CLI Terminal session stop
+ ```json
+ { "command_override": "my-agent", "extra_args": "--verbose", "unsnooze": true }
+@@ -1810,7 +1809,8 @@ Before delivery, the HTTP endpoint removes bracketed-paste delimiters and remain
+ | `403` | `{"error": "read_only"}` | Server is in read-only mode |
+ | `404` | `{"error": "not_found"}` | No session with that id |
+ | `409` | `{"error": "session_not_running"}` | Session exists but the tmux pane is gone |
+-| `409` | `{"error": "resume_failed", "message": "...", "resume_session_id": "..."}` | Auto-revive tried to resume a stored conversation, but the pane exited during the probe. The ID and failure marker are preserved in this call; the next default revival can start fresh. |
++| `409` | `{"error": "resume_failed", "message": "...", "resume_session_id": "..."}` | Auto-revive attempted the stored conversation, but the pane exited during the probe. The ID, binding, and durable failure marker are preserved. The exit does not prove that native history was missing or never loaded. |
++| `409` | `{"error": "managed_resume_refused", "message": "..."}` | A retained failed probe prevents revival. No new native invocation occurs, and no input is sent to another conversation. |
+ | `409` | `{"error": "restored_shell_collision", "message": "..."}` | Automatic recovery could not safely free the managed tmux name. No input was sent. |
+ | `409` | `{"error": "session_transient", "status": "..."}` | Session is mid-lifecycle and cannot accept input yet |
+ | `409` | `{"error": "input_line_busy", "message": "..."}` | Claude Code's or Antigravity CLI's input box held text a person typed and had not sent for the whole 3 s wait, so nothing was typed. See below. |
+@@ -1820,7 +1820,7 @@ Before delivery, the HTTP endpoint removes bracketed-paste delimiters and remain
+ | `409` | `{"error": "sandbox_login_required", "message", "tool", "profile"?, "command"?}` | Reviving a sandbox needs the sandbox login of its agent (`sandbox.shared_credential = "separate_login"`); `tool` is the one to log in. `profile` is the profile the session runs under (pass it as `-p <profile>`, or in the login request's `profile`); `command` only when the session runs its own command for the tool and `aoe sandbox login --tool <tool>` alone would log in another file than the launch waits for (pass it as `--command <command>`). Terminal sessions have no queue, so the message is not kept; send it again after `aoe sandbox login --tool <tool>` |
+ | `500` | `{"error": "tmux_error"}` or `{"error": "internal"}` | Unexpected failure (logged server-side) |
  
- `aoe session stop` selects a Terminal session in the requested profile, or
+-After a prior failed resume probe, a default restart or send-driven revival can start a new conversation and deliver input there. The old native transcript is not deleted, but its AoE association is abandoned. `/ensure` reports this as `resume_outcome: "fresh_after_failed_resume"` with `prior_session_id`, a message and, when the agent declares a resume command and the id is safe to show, `resume_command` (for example `/resume <id>`), rather than claiming a successful resume.
 ```
 
-**File**: `src/acp/client/passphrase_session.rs` (modified, +1/-0)
+**File**: `docs/guides/session-resume.md` (modified, +13/-10)
 ```diff
-@@ -751,6 +751,7 @@ pub mod test_daemon {
-                 cli_no_sandbox: false,
-                 cli_terminal_stop: false,
-                 cli_terminal_start: false,
-+                cli_terminal_attach: false,
-                 cli_terminal_restart_all: false,
-                 cli_orphan_session_cleanup: false,
-                 cli_session_import_per_target: false,
+@@ -134,7 +134,7 @@ If a plugin launches the agent without declaring `resume`, AoE refuses to pin a
+ 
+ This records an assertion about the intended native target, separately from any observed conversation. The pin is sticky. If the execution context changes, restore it or explicitly rebind the intended conversation before retrying. Legacy IDs and IDs from old unqualified publishers remain unknown after migration; current configuration does not relabel them.
+ 
+-When a launch requests resume, AoE preserves an unknown stored ID and attempts it only when native execution resolves. A qualified capture can establish its binding. If the native resume probe fails, AoE preserves the ID, records a durable failure marker, and returns `resume_failed` without starting fresh in that call. The probe watches a host resume for about 2 seconds. A sandboxed resume of an agent whose detection can read idle from the screen, by a manifest rule other than its hook or title, is watched for up to 10 seconds, until the screen reads idle, because the agent starts inside the container after `docker exec` does. Other sandboxed agents get the host's probe.
++When a launch requests resume, AoE preserves an unknown stored ID and attempts it only when native execution resolves. A qualified capture can establish its binding. If the native resume probe fails, AoE preserves the ID and binding, records a durable failure marker, and returns `resume_failed` without starting fresh in that call. Pane exit does not prove that native history was missing or never loaded. A provider error while the agent is still running is not a failed resume probe. The probe watches a host resume for about 2 seconds. A sandboxed resume of an agent whose detection can read idle from the screen, by a manifest rule other than its hook or title, is watched for up to 10 seconds, until the screen reads idle, because the agent starts inside the container after `docker exec` does. Other sandboxed agents get the host's probe.
+ 
+ `launch_indeterminate` means AoE could not confirm that the agent is ready. This can happen when tmux cannot confirm which pane belongs to the launch or the pane still shows a shell at the readiness deadline. AoE preserves the existing runtime and conversation and does not send input or start fresh. Inspect the pane and restore tmux access before retrying. An explicit Stop remains available for an owned session.
+ 
+@@ -147,17 +147,18 @@ If ownership remains unproven, verify the original execution independently befor
+ 
+ A sandboxed resume that still has no idle-screen evidence at its deadline remains indeterminate even if the pane is alive. If the agent window is split or linked to another session, revival cannot safely replace it. Use Stop, then Start if you intend to stop the session and its panes.
+ 
+-Same-ID observations, including binding qualification and OMP launch confirmation, preserve the durable failure marker. Capturing a different ID clears it; an explicit `set-session-id` assertion or a successful launch can also clear it.
++Same-ID observations, including a Terminal handoff launch receipt and pane adoption,
++do not clear the durable failure marker. AoE clears it after the resume probe confirms
++the exact owned launch, after a qualified `set-session-id` assertion, or when it
++captures a different ID.
+ 
+-On the next orchestrated restart or send-driven revival under `Default`, a resume-capable conversation with that marker starts fresh instead of repeating the probe. This applies to both restart policies, including when `auto_resume_on_restart = false`. The fresh launch abandons the AoE association with the old conversation, not its native transcript. CLI restart reports the fresh result; sends may then reach the new conversation.
++With a retained failure marker, `Default` start or restart, automatic recovery, and send-driven revival refuse with `managed_resume_refused` and cause `previous_probe_failed`. AoE does not invoke the native agent again, choose fresh, or send the blocked input elsewhere. Attach only observes or attaches to an existing runtime; it does not replace it.
+ 
+-AoE reports this fresh result only after the new association, or the cleared association for an agent that publishes its own ID later, is durably committed. A publication failure refuses the launch instead of reporting fresh success with the old association still stored.
++To retry the original conversation, restore its original configuration and store, then run `aoe session set-session-id <session> <native-id>`. Use `--store` with the exact store or transcript where required. This qualified assertion clears the failure marker. Sandboxed Pi and OMP do not support rebinding a transcript this way; Start does not bypass the marker for them.
+ 
+-To retry the original conversation through the restart cascade, first restore its original configuration and store, then run `aoe session set-session-id <session> <native-id>`, using `--store` with the exact store or transcript wher
 ```
 
-**File**: `src/cli/session.rs` (modified, +188/-83)
+**File**: `docs/plugin-api.md` (modified, +7/-2)
 ```diff
-@@ -1524,34 +1524,138 @@ fn restart_terminal_refusal(error: DaemonClientError, id: &str) -> anyhow::Error
-     }
+@@ -167,7 +167,8 @@ deny = [{ kind = "literal", value = "n" }]
+ 
+ The example's `detection` requires `session.integration` in the manifest's capabilities. Every declaration type, `session_id` included, requires a nonblank `command`: the plugin must contribute the tool it captures for, because only the plugin that owns a tool may attribute an id to a session using it.
+ 
+-- `launch.aliases` are unique lowercase agent ids, distinct from the tool. `oneshot_flag` is one shell-safe flag or, from `api_version >= 76`, a bare subcommand such as `run`, and `model_flag` is a single shell-safe flag. `oneshot_flag_takes_prompt = true` says the one-shot flag takes the prompt as its value, so the host runs `<command> -p PROMPT --model MODEL`; without it the prompt comes last. It requires `api_version >= 48` and a `oneshot_flag`. `session_name_flag` is a single shell-safe flag of at most 128 bytes naming the agent's own session at launch, used when `session.name_agent_session` is on. The host injects it only for a directly attested host executable (agents without attested native execution get no flag) and only when the launch's `--help` advertises it. `oneshot_cheap_model` is one shell-safe model alias of at most 128 bytes, not starting with `-`, passed to `model_flag` for cheap one-shot calls such as titles. Both require `api_version >= 52`, and `oneshot_cheap_model` also requires `model_flag` and `oneshot_flag`. A `claude` takeover keeps `--name`, model selection and the `haiku` title default only if it declares `session_name_flag`, `model_flag` and `oneshot_cheap_model`. `resume_command` is the agent's in-session command that reopens a prior conversation, such as `/resume {id}`: one template of at most 128 bytes with exactly one `{id}`, spaces allowed, no other braces and no shell metacharacters. It requires `api_version >= 72`. The host fills in the id only when it is at most 128 bytes of letters, digits and `._:-`, and shows the result when a restart starts fresh after a failed resume; otherwise it shows the generic message. A `claude` takeover keeps this hint only if it declares `resume_command`. `instruction_flag` has one `{}` placeholder, as a whole argument or after `=`, and otherwise contains shell-safe words.
++- `launch.aliases` are unique lowercase agent ids, distinct from the tool. `oneshot_flag` is one shell-safe flag or, from `api_version >= 76`, a bare subcommand such as `run`, and `model_flag` is a single shell-safe flag. `oneshot_flag_takes_prompt = true` says the one-shot flag takes the prompt as its value, so the host runs `<command> -p PROMPT --model MODEL`; without it the prompt comes last. It requires `api_version >= 48` and a `oneshot_flag`. `session_name_flag` is a single shell-safe flag of at most 128 bytes naming the agent's own session at launch, used when `session.name_agent_session` is on. The host injects it only for a directly attested host executable (agents without attested native execution get no flag) and only when the launch's `--help` advertises it. `oneshot_cheap_model` is one shell-safe model alias of at most 128 bytes, not starting with `-`, passed to `model_flag` for cheap one-shot calls such as titles. Both require `api_version >= 52`, and `oneshot_cheap_model` also requires `model_flag` and `oneshot_flag`. A `claude` takeover keeps `--name`, model selection and the `haiku` title default only if it declares `session_name_flag`, `model_flag` and `oneshot_cheap_model`. `instruction_flag` has one `{}` placeholder, as a whole argument or after `=`, and otherwise contains shell-safe words.
+++- `launch.resume_command` is the agent's in-session command that reopens a prior conversation, such as `/resume {id}`: one template of at most 128 bytes with exactly one `{id}`, spaces allowed, no other braces and no shell metacharacters. It requires `api_version >= 72`. When a terminal Start reports that a fresh launch replaced the previous conversation association, it can include this hint. The host fills in the id only when it is at most 128 bytes of letters, digits and `._:-`. A `claude` takeover keeps this Start hint only if it declares `resume_command`. Restart outcomes do not include the hint. A failed resume does not start fresh; see [Pinning or resetting a conversation](guides/session-resume.md#pinning-or-resetting-a-conversation).
+ - `launch.managed_argv` lists the native arguments a managed conversation (one AoE resumes and attests) may carry in its command or extra arguments; any other argument makes the launch unmanaged. It requires `api_version >= 72`. `value_options` take one value, as `--opt value` or `--opt=value`; `switches` take none and refuse `=value`. `forbidden_subcommands` are refused as the final word where the backend rules read a final bare word as the startup prompt (Claude and Codex); elsewhere a bare word is refused, or sent as a turn when the agent declares `launch.startup_turns` or has OMP's capture rules. `selector_flags` pick a native conversation, so AoE injects n
+```
+
+**File**: `src/acp/protocol.rs` (modified, +3/-0)
+```diff
+@@ -556,6 +556,9 @@ pub struct TerminalSwitchRequest {
+     /// Refuse with `plan_changed` unless a new switch would do exactly this.
+     #[serde(default)]
+     pub expected: Option<TerminalExpected>,
++    /// With `fresh`, keep native history even if the failed-resume marker has changed.
++    #[serde(default)]
++    pub preserve_native_history: bool,
  }
  
--fn supervise_attach_capture(
--    inst: &mut Instance,
--    attach: impl FnOnce(&Instance) -> Result<()>,
--) -> Result<()> {
--    inst.maybe_start_poller();
--    let result = attach(inst);
--    inst.stop_and_flush_poller();
--    result
-+async fn attach_session(profile: &str, args: SessionIdArgs) -> Result<()> {
-+    if let Some(url) = std::env::var_os("AOE_DAEMON_URL") {
-+        anyhow::ensure!(
-+            url.to_str().is_some_and(|url| url.trim().is_empty()),
-+            "Terminal attach requires the local Daemon. Unset AOE_DAEMON_URL and try again."
-+        );
-+    }
-+    let endpoint = super::daemon_start::require_local_read_daemon().await?;
-+    anyhow::ensure!(
-+        endpoint.unix_path().is_some(),
-+        "Terminal attach requires the local Unix socket."
-+    );
-+    let daemon = crate::acp::client::HttpClient::new(endpoint)?
-+        .daemon_client()
-+        .await?;
-+    let info = daemon.runtime_info().await.map_err(refusal)?;
-+    anyhow::ensure!(
-+        info.protocol_version == RUNTIME_PROTOCOL_VERSION && info.cli_terminal_attach,
-+        "The running Daemon does not support Terminal attach. Run `aoe serve --restart`, \
-+         or restart its foreground process or service, then try again."
-+    );
-+    let query = crate::daemon::TerminalAttachQuery {
-+        identifier: args.identifier,
-+        profile: profile.to_owned(),
-+    };
-+    let target = admit_terminal_attach(&daemon, &query, &info.epoch)
-+        .await
-+        .map_err(|error| attach_refusal(error, &query.identifier))?;
-+    anyhow::ensure!(
-+        info.tmux_socket.as_deref() == Some(target.pane.server.socket.as_str()),
-+        "The Daemon's tmux socket changed. Nothing was attached."
-+    );
-+    anyhow::ensure!(
-+        profile.is_empty() || profile == target.profile,
-+        "The selected session's profile changed. Nothing was attached."
-+    );
-+    verify_terminal_socket(info.tmux_socket.as_deref(), "attached")?;
-+    crate::tmux::Session::attach_to_observed(&target).map_err(|error| {
-+        if error.is::<crate::tmux::InputTargetChanged>() {
-+            anyhow::anyhow!("The selected pane changed. Nothing was attached.")
-+        } else {
-+            error
-+        }
-+    })
+ /// `POST /api/sessions/{id}/acp/switch-agent` body.
+```
+
+---
+
+### Incident Patch 3: `2a3ddf58` (2026-12-30)
+**Commit Message**: fix(process): kill captured descendants when a runner settlement fails (#8582)
+
+* fix(process): kill captured descendants when settlement fails
+
+Send SIGKILL through the captured incarnation-bound handles before an error drops them.
+Keep both successful settlement exits unchanged. Cover an injected after-TERM error with a real setsid child that ignores TERM.
+
+Fixes #6227
+
+* test(process): keep settling when a cleanup handle is unavailable
+
+Remove the new pre-settlement handle assertion and preserve the fixture's optional cleanup guard.
+Observe child execution without requiring an extra handle before settlement. The error-path regression still fails without the cleanup fix.
+
+* style(process): format DescendantKillGuard grace deadline
+
+* fix(process): honor TERM grace during settlement cleanup
+
+Wait for the recorded post-TERM deadline before escalating captured descendants on error.
+
+* fix(process): skip a second TERM after a partial signal failure
+
+- Keep the PIDs a failed per-process TERM already reached, so settle and stop do not signal them again.
+
+**File**: `src/process/mod.rs` (modified, +140/-22)
+```diff
+@@ -2034,6 +2034,48 @@ struct Descendant {
+     handle: platform::ProcessHandle,
  }
  
--async fn attach_session(profile: &str, args: SessionIdArgs) -> Result<()> {
--    let storage = Storage::open_unwatched(profile)?;
--    let (instances, _) = storage.load_with_groups()?;
-+async fn admit_terminal_attach(
-+    daemon: &crate::daemon::DaemonClient,
-+    query: &crate::daemon::TerminalAttachQuery,
-+    epoch: &str,
-+) -> Result<crate::daemon::TerminalAttachTarget, DaemonClientError> {
-+    use std::time::Duration;
- 
--    let inst = super::resolve_session(&args.identifier, &instances)?;
--    bail_if_acp(inst, "attach")?;
--    let tmux_session = crate::tmux::Session::new(&inst.id, &inst.title)?;
-+    let request = || daemon.terminal_attach_target(query, epoch);
-+    let busy = match request().await {
-+        Err(busy) if attach_selection_busy(&busy) => busy,
-+        response => return response,
-+    };
-+    tokio::time::timeout(Duration::from_secs(1), async {
-+        loop {
-+            tokio::time::sleep(Duration::from_millis(100)).await;
-+            match request().await {
-+                Err(error) if attach_selection_busy(&error) => continue,
-+                response => break response,
++#[cfg(any(target_os = "linux", target_os = "macos"))]
++struct DescendantKillGuard<'a> {
++    descendants: &'a [Descendant],
++    grace_deadline: Instant,
++    armed: bool,
++}
++
++#[cfg(any(target_os = "linux", target_os = "macos"))]
++impl Drop for DescendantKillGuard<'_> {
++    fn drop(&mut self) {
++        if self.armed {
++            loop {
++                if self
++                    .descendants
++                    .iter()
++                    .all(|descendant| descendant.handle.physically_exited().unwrap_or(false))
++                {
++                    return;
++                }
++                let remaining = self
++                    .grace_deadline
++                    .saturating_duration_since(Instant::now());
++                if remaining.is_zero() {
++                    break;
++                }
++                std::thread::sleep(remaining.min(Duration::from_millis(25)));
++            }
++            let deadline = Instant::now() + Duration::from_secs(2);
++            for descendant in self.descendants {
++                let _ = descendant.handle.signal_owned(libc::SIGKILL, deadline);
 +            }
 +        }
-+    })
-+    .await
-+    .unwrap_or(Err(busy))
-+}
- 
--    if !tmux_session.exists() {
--        bail!(
--            "Session is not running. Start it first with: aoe session start {}",
--            args.identifier
--        );
--    }
-+fn attach_selection_busy(error: &DaemonClientError) -> bool {
-+    matches!(
-+        error,
-+        DaemonClientError::Status {
-+            code: Some(ApiErrorCode::AttachSelectionBusy),
-+            ..
-+        }
-+    )
++    }
 +}
 +
-+fn attach_refusal(error: DaemonClientError, identifier: &str) -> anyhow::Error {
-+    use reqwest::StatusCode;
++#[cfg(all(test, any(target_os = "linux", target_os = "macos")))]
++thread_local! {
++    static FAIL_SETTLE_AFTER_DESCENDANT_TERM: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
++    static FAIL_SETTLE_GROUP_TERM: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
++    static SETTLE_TERM_DEADLINE: std::cell::Cell<Option<Instant>> = const { std::cell::Cell::new(None) };
++}
++
+ /// Capture handles reserved by settlements in flight, so concurrent ones share the
+ /// daemon-wide descriptor headroom instead of each spending all of it.
+ #[cfg(any(target_os = "linux", target_os = "macos"))]
+@@ -2356,13 +2398,13 @@ impl RunnerProcessGuard {
+             self.capture_stop();
+             let mut stop = self.stop.lock();
+             let state = stop.as_mut().expect("initialized above");
+-            let result = self.signal_reporting(signal);
+-            let delivered = result.as_deref().unwrap_or(&[]);
++            let mut delivered = Vec::new();
++            let result = self.signal_reporting(signal, &mut delivered);
+             let deadline = Instant::now() + Duration::from_secs(2);
+             for descendant in &state.descendants {
+                 // A second TERM can cut short a shutdown the first one started.
+                 if signal == libc::SIGTERM
+-                    && (state.term_sent || self.signal_covers(descendant.pid, delivered))
++                    && (state.term_sent || self.signal_covers(descendant.pid, &delivered))
+                 {
+                     continue;
+                 }
+@@ -2382,27 +2424,30 @@ impl RunnerProcessGuard {
+             if signal == libc::SIGTERM {
+                 state.term_sent = true;
+             }
+-            result.map(|_| ())
++            result
+         }
+         #[cfg(not(any(target_os = "linux", target_os = "macos")))]
+         self.signal(signal)
+     }
  
--    let mut working = inst.clone();
--    working.source_profile = profile.to_string();
--    supervise_attach_capture(&mut working, |_| tmux_session.attach())
-+    let DaemonClientError::Status {
-+        status,
-+        code,
-+        body,
-+        truncated,
-+    } = error
-+    else {
-+        return refusal(error);
-+    };
-+    let message = match (code, status) {
-+        (Some(ApiErrorCode::SessionNotFound) | None, StatusCode::NOT_FOUND) => {
-+            return anyhow::anyhow!(
-+                "Session not found: {}. Run `aoe list` to see your sessions.",
-+                super::terminal_text(identifier)
-+            );
+     pub(crate) fn signal(&self, signal: i32) -> anyhow::Result<()> {
+-        self.signal_reporting(signal).map(|_| ())
++        self.signal_reporting(signal, &mut Vec::new())
+     }
+ 
+-    /// Signals the runner and returns the pids the per-process fallback actually delivered
+-    /// to. Empty on the group path, which reports no per-process delivery.
+-    fn signal_reporting(&self, signal: i32) -> anyhow::Result<Vec<u32>> {
+-        let mut delivered = Vec::new();
++    /// Signals the runner, adding to `delivered` the pids the per-process fallback reached,
++    /// even if it then fails. The group path reports no per-process delivery.
++    fn signal_reporting(&self, signal: i32, delivered: &mut Vec<u32>) -> anyhow::Result<()> {
++        #[cfg(all(test, any(target_os = "linux", target_os = "macos")))]
++        if signal == libc::SIGTERM && FAIL_SETTLE_GROUP_TERM.replace(false) {
++            anyhow::bail!("injected runner settlement group TERM failure");
 +        }
-+        (Some(ApiErrorCode::ProfileNotFound), _) =>
-+            "That profile does not exist. Run `aoe profile list` to see your profiles.",
-+        (Some(ApiErrorCode::RuntimeEpochMismatch), _) =>
-+            "The Daemon changed before attach. Nothing was attached. Try again.",
-+ 
+         if self.obsolete {
+-            return Ok(delivered);
++            return Ok(());
+         }
+         #[cfg(target_os = "linux")]
+         if let Some(anchor) = &self.group_anchor {
+             anchor.signal_group(signal)?;
+-            return Ok(delivered);
++            return Ok(());
+         }
+         #[cfg(any(target_os = "linux", target_os = "macos"))]
+         {
+@@ -2416,7 +2461,7 @@ impl RunnerProcessGuard {
+         }
+         #[cfg(not(any(target_os = "linux", target_os = "macos")))]
+         anyhow::bail!("incarnation-bound runner signalling unsupported: {signal}");
+-        Ok(delivered)
++        Ok(())
+     }
+ 
+     /// Whether the group TERM already reached `pid`. The group path reports no delivery, so
+@@ -2532,6 +2577,12 @@ impl RunnerProcessGuard {
+         #[cfg(any(target_os = "linux", target_os = "macos"))]
+         let (descendants, descendants_unproven) =
+       
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8462** (2026-12-29): test(plugin): cover sandboxed provider status and its pane fallback (@Seluj78)
-- **PR #8456** (2026-12-29): test: leave no sleep process behind the orphan scan tests (@Raj-Vaghela)
-- **PR #8450** (2026-12-29): fix(cli): let attach wait out the Daemon's own short locks (@njbrake)
-- **PR #8449** (2026-12-29): fix(acp): send text attachments as text resources instead of blobs (@cwrau)
-- **PR #8447** (2026-12-29): fix(web): use platform-specific path separator in env isolation check (@PedroCostinha)
-- **PR #8443** (2026-12-29): chore(plugins): pin featured plugin releases for agent-of-empires.desks (@agent-of-empires-bot)
+- **PR #8697** (2026-12-31): test(web): wait for published identity before terminal handoff (@Seluj78)
+- **PR #8695** (closed): test(tmux): wait for sleep exec before capturing tool_session retirement process tree (@AnityaLab)
+- **PR #8683** (2026-12-31): test(e2e): wait for the load capability in the structured fork test (@JoaoAnt42)
+- **PR #8681** (2026-12-31): fix(acp): defer contended sessions during reconciliation (@jerome-benoit)
+- **PR #8678** (2026-12-31): test(acp): guard macOS terminate_group capture against a stalled ps (@athal7)
+- **PR #8677** (closed): feat(sessions): record surface attachments and arbitrate the terminal writer (@athal7)
 
 ---
 
@@ -3295,31 +3174,30 @@ Refs #4852
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cli): let attach wait out the Daemon's own short locks
+## X. acp): retain attested native conversations
 
 **RULE**:
-When implementing operations in `docs/api.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in agent-of-empires/agent-of-empires. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/nightly.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in agent-of-empires/agent-of-empires. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c455657a`: cli): let attach wait out the Daemon's own short locks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `95b632ac`: acp): retain attested native conversations. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/api.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/nightly.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-Once a Session is selected, the Daemon tries again for up to one second
-while a lock it needs is taken, and checks the Session anew each time. If
-the lock stays taken, it answers `409 lifecycle_locked`. The CLI does not
-retry that.
+      - name: Install ACP shim deps
+        working-directory: acp-worker/test-shim
+        run: npm ci
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-It does not retry `409 lifecycle_locked`, which can follow selection.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c455657a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `95b632ac` are properly handled with clean fallback behavior.

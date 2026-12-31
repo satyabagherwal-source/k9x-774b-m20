@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261229-QUB0",
-    "timestamp": "2026-12-29T21:51:34.380Z",
-    "repository": "webdriverio/webdriverio",
-    "learningId": "learn-github-webdriverio-webdriverio",
-    "contentHash": "2046bac44cee54d1dede8c5907abd651d9d3c36d0e8b0e20afdc9ff12aec1b8a",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-R1Q8",
-    "timestamp": "2026-12-29T21:51:44.000Z",
-    "repository": "crate/crate",
-    "learningId": "learn-github-crate-crate",
-    "contentHash": "11836d41affc3a7b387cb758d448618b8362ca6c83ff175ec759660eddb922d0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-8MON",
-    "timestamp": "2026-12-29T22:05:24.311Z",
-    "repository": "DevExpress/testcafe",
-    "learningId": "learn-github-devexpress-testcafe",
-    "contentHash": "1f179db550b428ea7178432763d5ba98a81064947d6aaddde250bac2cc62f0bf",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261229-8U2K",
     "timestamp": "2026-12-29T22:05:33.884Z",
     "repository": "Ontos-AI/knowhere",
@@ -7492,6 +7447,51 @@
     "contentHash": "84b963c30c61d14efe85b60ec77b5b3ffa87cd2a3635a0a17c84c08442b60ea4",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-5EC0",
+    "timestamp": "2026-12-31T23:30:12.816Z",
+    "repository": "apple/DepthPro2",
+    "learningId": "learn-huggingface-apple-depthpro2",
+    "contentHash": "672350fe68e3c40673cf8124561ae7abcea43f4df85cf0cf63838429c089dc14",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-5H8Y",
+    "timestamp": "2026-12-31T23:30:16.594Z",
+    "repository": "agent-of-empires/agent-of-empires",
+    "learningId": "learn-github-agent-of-empires-agent-of-empires",
+    "contentHash": "633532f84326ddee4e981d20c77b02347c524f5a356ed88edf742329ac694378",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-5SBB",
+    "timestamp": "2026-12-31T23:30:30.935Z",
+    "repository": "apache/shardingsphere",
+    "learningId": "learn-github-apache-shardingsphere",
+    "contentHash": "17ed8f6d8c380662888609389c4c283425a9694a9beb144c0ddf8adfbf2a9709",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,
