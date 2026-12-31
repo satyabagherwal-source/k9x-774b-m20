@@ -4,17 +4,17 @@
 {
   "source_repository": "tw93/Mole",
   "source_url": "https://github.com/tw93/Mole",
-  "source_version": "ca6f5a30",
+  "source_version": "5f6f2e02",
   "license": "GPL-3.0",
-  "timestamp": "2026-12-27T22:09:35.986Z",
+  "timestamp": "2026-12-31T23:48:57.616Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tw93-mole",
   "canonical_classification": "agent_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tw93/Mole](https://github.com/tw93/Mole) (Revision: `ca6f5a30`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-12-27T22:09:35.986Z`  
+> **Provenance**: Harvested from [tw93/Mole](https://github.com/tw93/Mole) (Revision: `5f6f2e02`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-12-31T23:48:57.616Z`  
 > **Learning ID**: `learn-github-tw93-mole`
 
 
@@ -29,7 +29,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tw93-mole-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tw93/Mole](https://github.com/tw93/Mole))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T22:09:33.664Z  
+> **Harvest Timestamp**: 2026-12-31T23:48:56.025Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -39,7 +39,7 @@ PROVENANCE_END -->
 - **Description**: 🐹 Open-source Mac and PC cleaner. Keep your machine clean, light, and running like new. Fast CLI, plus native Mac and Windows apps.
 - **Primary Language / Ecosystem**: Shell
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 79245 stars
+- **Stars / Engagement**: 79563 stars
 
 ---
 
@@ -1206,7 +1206,7 @@ func moveToTrashViaFinder(absPath string) error {
 	ctx, cancel := context.WithTimeout(context.Background(), trashTimeout)
 	defer cancel()
 
-	cmd := exec.CommandContext(ctx, "osascript", "-e", script)
+	cmd := exec.CommandContext(ctx, "/usr/bin/osascript", "-e", script)
 	output, err := cmd.CombinedOutput()
 	if err != nil {
 		if ctx.Err() == context.DeadlineExceeded {
@@ -1228,18 +1228,14 @@ func validateTrashTarget(path string) error {
 	if resolvedPath, err := filepath.EvalSymlinks(path); err == nil && isProtectedAnalyzeDeletePath(resolvedPath) {
 		return fmt.Errorf("protected path cannot be deleted: %s", path)
 	}
+	if isMountPointPath(path) {
+		return fmt.Errorf("mount point cannot be deleted: %s", path)
+	}
 	return nil
 }
 
-func isProtectedAnalyzeDeletePath(path string) bool {
-	if path == "" {
-		return false
-	}
-
-	cleanPath := filepath.Clean(path)
-
-	// EDR / Darwin-cache protection is based on the absolute path and does not
-	// depend on HOME, so check 
+// isMountPointPath reports whether path is itself where a volume is mounted, as
+// a row of `mo analyze /Volumes` is. macOS ref
 ```
 
 ### Core Architecture Module: `cmd/analyze/format.go`
@@ -2118,995 +2114,481 @@ func jsonFileEntriesFromFileEntries(files []fileEntry) []jsonFileEntry {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `837d6ba8` (2026-12-27)
-**Commit Message**: fix(clean): match whitelist entries across the /private links
+### Incident Patch 1: `80601cc2` (2026-12-30)
+**Commit Message**: fix(purge): offer untouched node_modules installed by pnpm (#2828)
 
-/tmp, /var and /etc are links into /private and scans report either spelling, so an entry written /var/log/keep kept nothing under /private/var/log. A target under one spelling is now also asked under the other. The loader also refused /var/db entries as protected, although clean removes diagnostics and power logs there; it accepts them now.
+Exempt pnpm's post-record install files (.pnpm/lock.yaml, .pnpm-workspace-state-v1.json, and executable .bin shims) from the newer-than-marker check so untouched pnpm node_modules can be purged. Fixes #2827.
 
-Verified: check.sh --no-format and the full test.sh; the new tests fail on the old code. Independent review of the diff.
-Rollback: git revert this commit; the change only keeps more.
-
-**File**: `.claude/references/clean-details.md` (modified, +1/-0)
+**File**: `.claude/rules/purge-installer.md` (modified, +1/-1)
 ```diff
-@@ -20,4 +20,5 @@
- 
- - **Flutter and Next.js caches print one row per repository** (#2506): `_project_cache_clean_repository_rows` queues each path under its nearest Git repository, or under the package folder outside one, and cleans a row in one call named `Flutter build cache · <folder>`. A repository that holds `HOME` (dotfiles) is ignored, or every project would share one row. Rows are formed per scan root. They are cleaned before the Python groups, because a Python size timeout cancels the run and must not keep the caches found before it. The grouping only decides rows: every path keeps its own checks, and a refused one does not stop the rest of its repository. Locked by `clean_project_caches prints one Flutter and one Next.js row per repository`, `clean_project_caches ignores a dotfiles repository when HOME ends with a slash` and `clean_project_caches keeps a refused package and still cleans the rest of its repository` in `tests/clean_system_caches.bats`, and `project cache processing stops after a Python size timeout` in `tests/clean_dev_caches.bats`.
- - **A whitelist entry protects what it matches, everything below it, and every folder above it, globbed or not** (`is_path_whitelisted`, #2307). Deleting an ancestor would delete the protected path, so `/Users/*/Library/Caches/com.example.app` also keeps `/Users/alice/Library` and `/`, and a globbed segment keeps the folders it matches (`Xcode/* DeviceSupport/*/...` keeps `iOS DeviceSupport/17.4`). Siblings stay cleanable: a sibling prefix (`com.example.app-other`), a `*` that would have to span a slash, and a file beside the match that the last segment does not match (`cache/*.gem` does not keep `cache/readme.txt`). `**` matches zero or more segments and still requires its trailing suffix. An entry that is not a path (a bare `*`, `com.example.*`, `FINDER_METADATA`) never matches an absolute path, and extglob tokens and backslash escapes never widen a match. Locked by `is_path_whitelisted protects parent directories of whitelisted nested paths`, `is_path_whitelisted protects parent dirs of globbed Xcode DeviceSupport pattern`, `is_path_whitelisted protects both parents and children for mid-path glob patterns` and `is_path_whitelisted guards non-path globs, sibling prefixes, and caller variables` in `tests/manage_whitelist.bats`.
-+- **A target under `/tmp`, `/var` or `/etc` is matched under its `/private` spelling too, and the reverse** (`is_path_whitelisted`): the three are links into `/private`, scans report either spelling, and an entry written `/var/log/keep` kept nothing under `/private/var/log`. The target is respelled, not the entry, whose glob may sit in the segment that differs (`/private/*`, `/v*/log/keep`). `load_mole_whitelist` accepts `/var/db` entries, since clean removes diagnostics and power logs there. Locked by `is_path_whitelisted reads /tmp, /var and /etc as their /private targets`, `load_mole_whitelist keeps a /var/db entry that clean could otherwise remove` and `safe_find_delete keeps a file whitelisted through a /private alias` in `tests/manage_whitelist.bats`.
- - **Whitelist matching ignores ASCII letter case** (as `should_protect_path` does, I-158): APFS is case-insensitive, so an entry and a scanned path can spell one folder differently (an entry written with Mole's default spelling `~/Code`, a path reached under another spelling) and the entry must still keep it. In an entry with a bracket expression, each folder without one is folded and each folder with one matches exactly, since folding `[!A-Z]` or `[[:upper:]]` changes what it matches (so `~/Cod[e]/...` does not keep an on-disk `~/code`). The folded copy of `WHITELIST_PATTERNS` is keyed on the array's contents, because callers assign it directly. Locked by `is_path_whitelisted matches an entry spelled in a different letter case` and `is_path_whitelisted ignores letter case in the folders of a bracket entry that have no bracket` in `tests/manage_whitelist.bats`, and `clean_project_caches keeps a whitelisted cache found under a differently cased root` and `clean_project_caches keeps a cache whitelisted by a bracket entry spelled with another root case` in `tests/clean_system_caches.bats`.
-```
-
-**File**: `lib/core/app_protection.sh` (modified, +20/-0)
-```diff
-@@ -1092,7 +1092,27 @@ _mole_fold_whitelist_patterns() {
- # Check if a path is protected by whitelist patterns
- # Args: $1 - path to check
- # Returns: 0 if whitelisted, 1 if not
-+#
-+# /tmp, /var and /etc are links into /private, and scans report either
-+# spelling, so such a target is asked under both. The target is respelled
-+# rather than the entry, whose glob may sit in the very segment that differs
-+# (/private/*, /v*/log/keep).
- is_path_whitelisted() {
-+    _mole_spelling_whitelisted "$1" && return 0
-+    case "$1" in
-+        /[Tt][Mm][Pp] | /[Tt][Mm][Pp]/* | /[Vv][Aa][Rr] | /[Vv][Aa][Rr]/* | /[Ee][Tt][Cc] | /[Ee][Tt][Cc]/*)
-+            _mole_spelling_whitelisted "/private$1"
-+            ;;
-+        /[Pp][Rr][Ii][Vv][Aa][Tt][Ee]/[Tt][Mm][Pp] | /[Pp][Rr][Ii][Vv][Aa][Tt][Ee]/[Tt][Mm][Pp]/* | \
-+            /[Pp][Rr][Ii][Vv][Aa][Tt][Ee]/[Vv][Aa][Rr] | /[Pp][Rr][Ii][Vv][Aa][Tt][Ee]/[Vv][Aa][Rr]/* | \
-+            /[Pp][Rr][Ii][Vv][Aa][Tt][Ee]/[Ee][Tt][Cc] | /[Pp][Rr][Ii][Vv][Aa][Tt][Ee]/[Ee][Tt][Cc]/*)
-+            _mole_spelling_whitelisted "${1:8}"
-+            ;;
-+        *) return 1 ;;
-+    esac
-+}
-+
-+_mole_spelling_whitelisted() {
-     local target_path="$1"
-     [[ -z "$target_path" ]] && return 1
- 
-```
-
-**File**: `lib/core/base.sh` (modified, +3/-1)
-```diff
-@@ -629,8 +629,10 @@ load_mole_whitelist() {
-                 continue
-             fi
- 
-+            # /var/db is not refused: clean removes diagnostics and power logs
-+            # below it, so an entry there has something to keep.
-             case "$line" in
--                / | /System | /System/* | /bin | /bin/* | /sbin | /sbin/* | /usr/bin | /usr/bin/* | /usr/sbin | /usr/sbin/* | /etc | /etc/* | /var/db | /var/db/*)
-+                / | /System | /System/* | /bin | /bin/* | /sbin | /sbin/* | /usr/bin | /usr/bin/* | /usr/sbin | /usr/sbin/* | /etc | /etc/*)
-                     WHITELIST_WARNINGS+=("Protected system path: $line")
-                     continue
-                     ;;
-```
-
-**File**: `tests/manage_whitelist.bats` (modified, +76/-0)
-```diff
-@@ -936,6 +936,82 @@ EOF
-     }
- }
- 
-+@test "is_path_whitelisted reads /tmp, /var and /etc as their /private targets" {
-+    run env HOME="$HOME" PROJECT_ROOT="$PROJECT_ROOT" /bin/bash --noprofile --norc << 'EOF'
-+set -euo pipefail
-+source "$PROJECT_ROOT/lib/core/common.sh"
-+kept() {
-+    WHITELIST_PATTERNS=("$1")
-+    is_path_whitelisted "$2" || { echo "not kept: rule $1 target $2"; exit 1; }
-+}
-+cleaned() {
-+    WHITELIST_PATTERNS=("$1")
-+    ! is_path_whitelisted "$2" || { echo "kept: rule $1 target $2"; exit 1; }
-+}
-+kept /var/log/keep /private/var/log/keep/a.log
-+kept /var/log/keep /private/var/log
-+kept '/var/log/*.log' /private/var/log/app.log
-+kept '/var/folders/**/keep' /private/var/folders/zz/x/keep
-+kept '/var/log/ke[e]p' /private/var/log/keep
-+kept '/Var/log/ke[e]p' /private/var/log/keep
-+kept /VAR/log/keep /private/var/log/keep
-+kept /tmp /private/tmp/a
-+kept /tmp/keep/ /private/tmp/keep
-+kept /private/tmp/keep /tmp/keep/a
-+kept /private/tmp/keep /private/tmp/keep/a
-+kept /etc/keep /private/etc/keep
-+kept /private /var/log/x
-+kept '/private/*' /var/log/x
-+kept '/private/**/keep' /var/log/keep
-+kept '/private/v*/log/keep' /var/log/keep
-+kept '/v*/log/keep' /private/var/log/keep
-+kept '/[v]ar/log/keep' /private/var/log/keep
-+kept /var/log/keep /Private/VAR/log/keep
-+cleaned /tmp/keep /private/tmp/keep-other
-+cleaned /tmpfoo /private/tmpfoo
-+cleaned /variant/keep /private/variant/keep
-+cleaned /private/other/keep /other/keep
-+cleaned '/var/log/*.log' /private/var/log/app.txt
-+EOF
-+    [ "$status" -eq 0 ] || { echo "$output"; return 1; }
-+}
-+
-+@test "load_mole_whitelist keeps a /var/db entry that clean could otherwise remove" {
-+    mkdir -p "$HOME/.config/mole"
-+    printf '%s\n' '/var/db/powerlog/keep' '/etc/hosts' > "$HOME/.config/mole/whitelist"
-+    run env HOME="$HOME" PROJECT_ROOT="$PROJECT_ROOT" /bin/bash --noprofile --norc << 'EOF'
-+set -euo pipefail
-+source "$PROJECT_ROOT/lib/core/common.sh"
-+load_mole_whitelist "$HOME"
-+is_path_whitelisted /private/var/db/powerlog/keep/a || { echo "not kept"; exit 1; }
-+! is_path_whitelisted /private/var/db/powerlog/other || { echo "kept too much"; exit 1; }
-+printf '%s\n' "${WHITELIST_WARNINGS[@]}"
-+EOF
-+    [ "$status" -eq 0 ] || { echo "$output"; return 1; }
-+    [ "$output" = "Protected system path: /etc/hosts" ]
-+}
-+
-+@test "safe_find_delete keeps a file whitelisted through a /private alias" {
-+    # mktemp paths under /var/folders resolve to /private/var/folders.
-+    local real
-+    real="$(cd "$(mktemp -d "${TMPDIR:-/tmp}/mole-alias.XXXXXX")" && pwd -P)"
-+    [[ "$real" == /private/* ]] || skip "temporary folder is not behind /private"
-+    touch -t 202001010000 "$real/keep.log" "$real/old.log"
-+    run env HOME="$HOME" PROJECT_ROOT="$PROJECT_ROOT" REAL="$real" MOLE_TEST_NO_AUTH=1 /bin/bash --noprofile --norc << 'EOF'
-+set -euo pipefail
-+source "$PROJECT_ROOT/lib/core/common.sh"
-+WHITELIST_PATTERNS=("${REAL#/private}/keep.log")
-+safe_find_delete "$REAL" "*.log" 1 f
-+EOF
-+    local kept=0 gone=0
-+    [[ -f "$real/keep.log" ]] && kept=1
-+    [[ ! -e "$real/old.log" ]] && gone=1
-+    rm -rf "$real"
-+    [ "$status" -eq 0 ] || { echo "$output"; return 1; }
-+    [ "$kept" -eq 1 ] || return 1
-+    [ "$gone" -eq 1 ]
-+}
-+
- @test "is_path_whitelisted collapses slashes in whitelist entries too (#724)" {
-     local status
-     if HOME="$HOME" /bin/bash --noprofile --norc -c "
-```
-
----
-
-### Incident Patch 2: `b786e41a` (2026-12-26)
-**Commit Message**: fix(clean,uninstall): protect Siri caches and password managers, match ByHost exactly, and sync Dock removals
-
-Sync five safety fixes across Clean, Whitelist, and Uninstall:
-- Protect ~/Library/Caches/com.apple.siri.* caches so Apple Intelligence / Siri caches stay untouched during cleanup.
-- Add Buttercup, Enpass, Strongbox, and ProtonPass to password-manager data protection and orphan never-delete lists.
-- Match ~/Library/Preferences/ByHost/<bundle_id>.<host_id>.plist by exact owner instead of bundle-ID prefix so com.x.app never claims com.x.app.ce.<UUID>.plist.
-- Protect parent folders of literal bracketed directory whitelist entries across APFS letter case.
-- Continue Dock tile removal past entries without tile-type, normalize file://localhost and /System/Volumes/Data URLs, and sync com.apple.dock via defaults import before restarting Dock.
-
-**File**: `lib/clean/apps.sh` (modified, +3/-0)
-```diff
-@@ -912,6 +912,9 @@ readonly ORPHAN_NEVER_DELETE_PATTERNS=(
-     "*keepass*" "*KeePass*"
-     "*dashlane*" "*Dashlane*"
-     "*enpass*" "*Enpass*"
-+    "*buttercup*" "*Buttercup*"
-+    "*strongbox*" "*Strongbox*"
-+    "*protonpass*" "*ProtonPass*" "*proton.pass*"
-     "*ssh*" "*gpg*" "*gnupg*"
-     "com.apple.keychain*"
- )
-```
-
-**File**: `lib/core/app_protection.sh` (modified, +41/-3)
-```diff
-@@ -801,7 +801,8 @@ should_protect_path() {
-             */library/caches/familycircle | */library/caches/familycircle/* | \
-             */library/caches/com.apple.homekit | */library/caches/com.apple.homekit/* | \
-             */library/caches/com.apple.workflowkit.backgroundshortcutrunner.shortcutssandboxcache | */library/caches/com.apple.workflowkit.backgroundshortcutrunner.shortcutssandboxcache/* | \
--            */library/caches/com.apple.siriactionsd.shortcutssandboxcache | */library/caches/com.apple.siriactionsd.shortcutssandboxcache/*)
-+            */library/caches/com.apple.siriactionsd.shortcutssandboxcache | */library/caches/com.apple.siriactionsd.shortcutssandboxcache/* | \
-+            */library/caches/com.apple.siri.*)
-             return 0
-             ;;
-         # Google ID store and Clearcut queue. Deleting them while Gemini runs
-@@ -1165,6 +1166,16 @@ is_path_whitelisted() {
-                 if ((target_is_abs)); then
-                     [[ "$check_pattern" == /* ]] || continue
-                     if [[ "$pattern" == *\[* ]]; then
-+                        # A folder literally named with brackets (e.g.
-+                        # "<root>/[client] work/keep") must still protect its
-+                        # parents and itself even when APFS letter case differs.
-+                        local folded_literal_pattern
-+                        mole_ascii_lowercase folded_literal_pattern "$check_pattern"
-+                        if [[ "$folded_literal_pattern" == "$folded_target" ||
-+                            "$folded_literal_pattern" == "$folded_target"/* ||
-+                            "$folded_target" == "$folded_literal_pattern"/* ]]; then
-+                            return 0
-+                        fi
-                         # Folders without a bracket expression ignore case, as
-                         # in a plain entry. The plain folders before the first
-                         # wildcard are compared as one prefix, so fold them and
-@@ -1989,6 +2000,31 @@ JXA
-     printf '%s\n' "$probe_out"
- }
- 
-+# Match a ~/Library/Preferences/ByHost/<bundle_id>.<HOST_ID>.plist file only
-+# when its owner prefix before the trailing host UUID/MAC segment equals the
-+# exact bundle ID (case-insensitively), preventing prefix overlap such as
-+# com.x.app claiming com.x.app.ce.<UUID>.plist.
-+_mole_byhost_plist_matches_bundle_id() {
-+    local path="$1"
-+    local bundle_id="$2"
-+    [[ -n "$bundle_id" ]] || return 1
-+    local base="${path##*/}"
-+    [[ "$base" == *.plist ]] || return 1
-+    local stem="${base%.plist}"
-+    local host_suffix="${stem##*.}"
-+    [[ "$host_suffix" != "$stem" ]] || return 1
-+    local owner="${stem%.*}"
-+    # Host identifier is a hardware UUID (or hex MAC / fixture hex id), never
-+    # a product word such as "helper" or "pro".
-+    if [[ ! "$host_suffix" =~ ^[0-9A-Fa-f-]+$ ]]; then
-+        return 1
-+    fi
-+    local lower_owner lower_id
-+    mole_ascii_lowercase lower_owner "$owner"
-+    mole_ascii_lowercase lower_id "$bundle_id"
-+    [[ "$lower_owner" == "$lower_id" ]]
-+}
-+
- find_app_files() {
-     local bundle_id="$1"
-     local app_name="$2"
-@@ -2345,7 +2381,7 @@ find_app_files() {
-                 return "$discovery_scan_rc"
-             fi
-             while IFS= read -r -d '' pref; do
--                if mole_name_starts_with_bundle_id_boundary "$pref" "$bundle_id"; then
-+                if _mole_byhost_plist_matches_bundle_id "$pref" "$bundle_id"; then
-                     files_to_clean+=("$pref")
-                 fi
-             done < "$discovery_scan_file"
-@@ -2514,7 +2550,9 @@ find_app_files() {
-                     return "$discovery_scan_rc"
-                 fi
-                 while IFS= read -r -d '' embedded_candidate; do
--                    files_to_clean+=("$embedded_candidate")
-+                    if _mole_byhost_plist_matches_bundle_id "$embedded_candidate" "$embedded_id"; then
-+                        files_to_clean+=("$embedded_candidate")
-+                    fi
-                 done < "$discovery_scan_file"
-             fi
-         done <<< "$embedded_ids_output"
-```
-
-**File**: `lib/core/app_protection_data.sh` (modified, +9/-0)
-```diff
-@@ -258,6 +258,15 @@ readonly DATA_PROTECTED_BUNDLES=(
-     "com.keepassx.*"
-     "org.keepassx.*"
-     "org.keepassxc.*"
-+    "pw.buttercup.*"
-+    "in.sinew.Enpass*"
-+    "in.sinew.enpass*"
-+    "com.enpass.*"
-+    "com.strongbox.*"
-+    "com.strongboxsafe.*"
-+    "com.markmcguill.strongbox*"
-+    "ch.protonmail.pass*"
-+    "me.proton.pass*"
-     "com.authy.*"
-     "com.yubico.*"
- 
-```
-
-**File**: `lib/core/common.sh` (modified, +31/-9)
-```diff
-@@ -331,6 +331,30 @@ update_via_homebrew() {
- }
- 
- # Remove applications from Dock
-+_mole_dock_sync_cfprefsd() {
-+    local plist="$1"
-+    [[ -z "${BATS_TEST_TMPDIR:-}" && "${MOLE_TEST_MODE:-0}" != "1" && "${MOLE_TEST_NO_AUTH:-0}" != "1" ]] || return 0
-+    [[ -x /usr/bin/defaults ]] || return 0
-+    /usr/bin/defaults import com.apple.dock "$plist" 2> /dev/null || true
-+}
-+
-+_mole_normalize_dock_path() {
-+    local path="$1"
-+    path="${path%/}"
-+    if [[ "$path" == file://localhost/* ]]; then
-+        path="/${path#file://localhost/}"
-+        printf -v path '%b' "${path//\%/\\x}"
-+    elif [[ "$path" == file://* ]]; then
-+        path="${path#file://}"
-+        printf -v path '%b' "${path//\%/\\x}"
-+    fi
-+    path="${path%/}"
-+    if [[ "$path" == /System/Volumes/Data/* ]]; then
-+        path="/${path#/System/Volumes/Data/}"
-+    fi
-+    printf '%s' "$path"
-+}
-+
- remove_apps_from_dock() {
-     if [[ $# -eq 0 ]]; then
-         return 0
-@@ -383,27 +407,23 @@ remove_apps_from_dock() {
-             esac
-         fi
- 
-+        full_path=$(_mole_normalize_dock_path "$full_path")
-         [[ -z "$full_path" ]] && continue
- 
-         local dock_array
-         for dock_array in persistent-apps persistent-others recent-apps; do
-             local i=0
-             while true; do
--                local tile_type
--                tile_type=$(/usr/libexec/PlistBuddy -c "Print :$dock_array:$i:tile-type" "$plist" 2> /dev/null || echo "")
--                [[ -z "$tile_type" ]] && break
-+                /usr/libexec/PlistBuddy -c "Print :$dock_array:$i" "$plist" > /dev/null 2>&1 || break
- 
-                 local url dock_bundle_id
-                 url=$(/usr/libexec/PlistBuddy -c "Print :$dock_array:$i:tile-data:file-data:_CFURLString" "$plist" 2> /dev/null || echo "")
-                 dock_bundle_id=$(/usr/libexec/PlistBuddy -c "Print :$dock_array:$i:tile-data:bundle-identifier" "$plist" 2> /dev/null || echo "")
- 
-                 # Compare whole paths: /Applications/Foo.app is also a substring
-                 # of ~/Applications/Foo.app. Dock stores percent-encoded URLs.
--                local tile_path="${url%/}"
--                if [[ "$tile_path" == file://* ]]; then
--                    tile_path="${tile_path#file://}"
--                    printf -v tile_path '%b' "${tile_path//\%/\\x}"
--                fi
-+                local tile_path
-+                tile_path=$(_mole_normalize_dock_path "$url")
- 
-                 # A bundle ID match covers a tile left at an older location, but
-                 # not one that still opens another installed copy of the app.
-@@ -423,7 +443,9 @@ remove_apps_from_dock() {
-     done
- 
-     if [[ "$changed" == "true" ]]; then
--        # Restart Dock to apply changes from the plist
-+        # Push the updated plist into cfprefsd before restarting Dock so its
-+        # in-memory cache does not resurrect deleted tiles.
-+        _mole_dock_sync_cfprefsd "$plist"
-         killall Dock 2> /dev/null || true
-     fi
- }
-```
-
-**File**: `tests/manage_whitelist.bats` (modified, +17/-0)
-```diff
-@@ -1976,3 +1976,20 @@ SH
-     [ "$status" -eq 0 ] || { echo "$output"; return 1; }
-     [[ "$output" == *"E2E_PROTECTED_OK"* ]] || { echo "$output"; return 1; }
- }
-+
-+@test "is_path_whitelisted protects parent folders of a literal bracketed directory entry across case" {
-+    run env HOME="$HOME" PROJECT_ROOT="$PROJECT_ROOT" /bin/bash --noprofile --norc <<'SH'
-+set -euo pipefail
-+source "$PROJECT_ROOT/lib/core/base.sh"
-+source "$PROJECT_ROOT/lib/core/app_protection.sh"
-+
-+WHITELIST_PATTERNS=("/Users/alice/[Client] Work/keep")
-+is_path_whitelisted "/Users/alice/[Client] Work" || exit 11
-+is_path_whitelisted "/Users/alice/[client] work" || exit 12
-+is_path_whitelisted "/Users/alice/[client] work/keep" || exit 13
-+is_path_whitelisted "/Users/alice/[client] work/keep/sub" || exit 14
-+is_path_whitelisted "/Users/alice" || exit 15
-+! is_path_whitelisted "/Users/alice/[client] work/other" || exit 16
-+SH
-+    [ "$status" -eq 0 ] || { echo "status $status: $output"; return 1; }
-+}
-```
-
-**File**: `tests/uninstall_safety.bats` (modified, +59/-0)
-```diff
-@@ -2260,3 +2260,62 @@ EOF
-     [[ "$output" == *"$HOME/Library/Caches/Writer/Studio"* ]] || { echo "$output"; return 1; }
-     [[ "$output" != *"/Acme/Studio"* ]] || { echo "$output"; return 1; }
- }
-+
-+@test "should_protect_path protects Siri caches and expanded password managers" {
-+    run env HOME="$HOME" PROJECT_ROOT="$PROJECT_ROOT" /bin/bash --noprofile --norc <<'EOF'
-+set -euo pipefail
-+source "$PROJECT_ROOT/lib/core/common.sh"
-+
-+should_protect_path "$HOME/Library/Caches/com.apple.siri.flowtools" || exit 11
-+should_protect_path "$HOME/Library/Caches/com.apple.siri.flowtools/sub" || exit 12
-+should_protect_data "pw.buttercup.desktop" || exit 13
-+should_protect_data "in.sinew.Enpass-Desktop" || exit 14
-+should_protect_data "com.strongboxsafe.Strongbox" || exit 15
-+should_protect_data "ch.protonmail.pass.mac" || exit 16
-+EOF
-+    [ "$status" -eq 0 ] || { echo "status $status: $output"; return 1; }
-+}
-+
-+@test "find_app_files matches ByHost preferences by exact owner instead of bundle id prefix" {
-+    mkdir -p "$HOME/Library/Preferences/ByHost"
-+    touch "$HOME/Library/Preferences/ByHost/com.x.app.12345678-1234-1234-1234-1234567890AB.plist"
-+    touch "$HOME/Library/Preferences/ByHost/com.x.app.001122334455.plist"
-+    touch "$HOME/Library/Preferences/ByHost/com.x.app.ce.12345678-1234-1234-1234-1234567890AB.plist"
-+
-+    run env HOME="$HOME" PROJECT_ROOT="$PROJECT_ROOT" /bin/bash --noprofile --norc <<'EOF'
-+set -euo pipefail
-+source "$PROJECT_ROOT/lib/core/common.sh"
-+find_app_files "com.x.app" "AppX"
-+EOF
-+    [ "$status" -eq 0 ] || { echo "$output"; return 1; }
-+    [[ "$output" == *"com.x.app.12345678-1234-1234-1234-1234567890AB.plist"* ]] || { echo "$output"; return 1; }
-+    [[ "$output" == *"com.x.app.001122334455.plist"* ]] || { echo "$output"; return 1; }
-+    [[ "$output" != *"com.x.app.ce.12345678-1234-1234-1234-1234567890AB.plist"* ]] || { echo "$output"; return 1; }
-+}
-+
-+@test "dock cleanup continues past entries without tile-type, normalizes Data volume URLs, and syncs cfprefsd" {
-+    mkdir -p "$HOME/Library/Preferences"
-+    local dock="$HOME/Library/Preferences/com.apple.dock.plist"
-+    rm -f "$dock"
-+    /usr/libexec/PlistBuddy -c "Add :persistent-apps array" "$dock" > /dev/null
-+    /usr/libexec/PlistBuddy -c "Add :persistent-apps:0 dict" \
-+        -c "Add :persistent-apps:0:GUID integer 1" \
-+        "$dock" > /dev/null
-+    /usr/libexec/PlistBuddy -c "Add :persistent-apps:1:tile-type string file-tile" \
-+        -c "Add :persistent-apps:1:tile-data:bundle-identifier string company.thebrowser.Browser" \
-+        -c "Add :persistent-apps:1:tile-data:file-data:_CFURLString string file:///System/Volumes/Data/Applications/Arc.app" \
-+        "$dock" > /dev/null
-+
-+    run env HOME="$HOME" PROJECT_ROOT="$PROJECT_ROOT" /bin/bash --noprofile --norc <<'EOF'
-+set -euo pipefail
-+source "$PROJECT_ROOT/lib/core/common.sh"
-+_mole_dock_sync_cfprefsd() { echo "SYNCED:$1"; }
-+killall() { echo "KILLED:$*"; }
-+remove_apps_from_dock "/Applications/Arc.app|company.thebrowser.Browser"
-+/usr/bin/plutil -p "$HOME/Library/Preferences/com.apple.dock.plist"
-+EOF
-+    [ "$status" -eq 0 ] || { echo "$output"; return 1; }
-+    [[ "$output" == *"SYNCED:$HOME/Library/Preferences/com.apple.dock.plist"* ]] || { echo "$output"; return 1; }
-+    [[ "$output" == *"KILLED:Dock"* ]] || { echo "$output"; return 1; }
-+    [[ "$output" != *"Arc.app"* ]] || { echo "$output"; return 1; }
-+}
-```
-
----
-
-### Incident Patch 3: `8a084904` (2026-12-27)
-**Commit Message**: fix(status): read GPU usage from the driver on Apple Silicon (#2746)
-
-**File**: `cmd/status/metrics.go` (modified, +2/-2)
-```diff
-@@ -257,8 +257,6 @@ type Collector struct {
- 	defaultNetInterface string
- 	lastGPUAt           time.Time
- 	cachedGPU           []GPUStatus
--	lastGPUUsageAt      time.Time
--	cachedGPUUsage      float64
- 	prevDiskIO          map[string]disk.IOCountersStat
- 	lastDiskAt          time.Time
- 
-@@ -271,6 +269,7 @@ type Collector struct {
- 	hasProcessData    bool
- 	readDesktopPower  func() float64
- 	readFans          func() (count, rpm int)
-+	readGPUUsage      func() float64
- 	skipTUIUnused     bool
- 	diskTotals        diskTotalCache
- }
-@@ -336,6 +335,7 @@ func NewCollector(options ProcessWatchOptions) *Collector {
- 
- 		readDesktopPower: readSMCDesktopPower,
- 		readFans:         readSMCFans,
-+		readGPUUsage:     readGPUUsage,
- 	}
- 	c.primeNetworkCounters(time.Now())
- 	return c
-```
-
-**File**: `cmd/status/metrics_gpu.go` (modified, +11/-66)
-```diff
-@@ -4,8 +4,6 @@ import (
- 	"context"
- 	"encoding/json"
- 	"errors"
--	"os"
--	"regexp"
- 	"runtime"
- 	"strconv"
- 	"strings"
-@@ -16,14 +14,6 @@ import (
- const (
- 	systemProfilerTimeout = 4 * time.Second
- 	macGPUInfoTTL         = 10 * time.Minute
--	macGPUUsageTTL        = 5 * time.Second
--	powermetricsTimeout   = 2 * time.Second
--)
--
--// Regex for GPU usage parsing.
--var (
--	gpuActiveResidencyRe = regexp.MustCompile(`GPU HW active residency:\s+([\d.]+)%`)
--	gpuIdleResidencyRe   = regexp.MustCompile(`GPU idle residency:\s+([\d.]+)%`)
- )
- 
- type displaysProfilerReader struct {
-@@ -94,12 +84,11 @@ func (c *Collector) collectGPUWith(now time.Time, dp *displaysProfilerReader) ([
- 
- 		// Real-time GPU usage.
- 		if len(c.cachedGPU) > 0 {
--			usage := c.getMacGPUUsage(now)
- 			result := make([]GPUStatus, len(c.cachedGPU))
- 			copy(result, c.cachedGPU)
- 			// Apply usage to first GPU (Apple Silicon).
--			if len(result) > 0 {
--				result[0].Usage = usage
-+			if c.readGPUUsage != nil {
-+				result[0].Usage = c.readGPUUsage()
- 			}
- 			return result, nil
- 		}
-@@ -110,8 +99,9 @@ func (c *Collector) collectGPUWith(now time.Time, dp *displaysProfilerReader) ([
- 
- 	if !commandExists("nvidia-smi") {
- 		return []GPUStatus{{
--			Name: "No GPU metrics available",
--			Note: "Install nvidia-smi or use platform-specific metrics",
-+			Name:  "No GPU metrics available",
-+			Usage: -1,
-+			Note:  "Install nvidia-smi or use platform-specific metrics",
- 		}}, nil
- 	}
- 
-@@ -141,8 +131,9 @@ func (c *Collector) collectGPUWith(now time.Time, dp *displaysProfilerReader) ([
- 
- 	if len(gpus) == 0 {
- 		return []GPUStatus{{
--			Name: "GPU read failed",
--			Note: "Verify nvidia-smi availability",
-+			Name:  "GPU read failed",
-+			Usage: -1,
-+			Note:  "Verify nvidia-smi availability",
- 		}}, nil
- 	}
- 
-@@ -207,57 +198,11 @@ func readMacGPUInfoWith(dp *displaysProfilerReader) ([]GPUStatus, error) {
- 
- 	if len(gpus) == 0 {
- 		return []GPUStatus{{
--			Name: "GPU info unavailable",
--			Note: "Unable to parse system_profiler output",
-+			Name:  "GPU info unavailable",
-+			Usage: -1,
-+			Note:  "Unable to parse system_profiler output",
- 		}}, nil
- 	}
- 
- 	return gpus, nil
- }
--
--func (c *Collector) getMacGPUUsage(now time.Time) float64 {
--	if !c.lastGPUUsageAt.IsZero() && now.Sub(c.lastGPUUsageAt) < macGPUUsageTTL {
--		return c.cachedGPUUsage
--	}
--
--	usage := getMacGPUUsage()
--	c.cachedGPUUsage = usage
--	c.lastGPUUsageAt = now
--	return usage
--}
--
--// getMacGPUUsage reads GPU active residency from powermetrics.
--func getMacGPUUsage() float64 {
--	// powermetrics requires root privileges; avoid spawning a doomed subprocess.
--	if os.Geteuid() != 0 {
--		return -1
--	}
--	ctx, cancel := context.WithTimeout(context.Background(), powermetricsTimeout)
--	defer cancel()
--
--	// powermetrics may require root.
--	out, err := runCmd(ctx, "powermetrics", "--samplers", "gpu_power", "-i", "500", "-n", "1")
--	if err != nil {
--		return -1
--	}
--
--	// Parse "GPU HW active residency: X.XX%".
--	matches := gpuActiveResidencyRe.FindStringSubmatch(out)
--	if len(matches) >= 2 {
--		usage, err := strconv.ParseFloat(matches[1], 64)
--		if err == nil {
--			return usage
--		}
--	}
--
--	// Fallback: parse idle residency and derive active.
--	matchesIdle := gpuIdleResidencyRe.FindStringSubmatch(out)
--	if len(matchesIdle) >= 2 {
--		idle, err := strconv.ParseFloat(matchesIdle[1], 64)
--		if err == nil {
--			return 100.0 - idle
--		}
--	}
--
--	return -1
--}
-```
-
-**File**: `cmd/status/metrics_gpu_darwin_arm64.go` (added, +91/-0)
-```diff
-@@ -0,0 +1,91 @@
-+package main
-+
-+import "sync"
-+
-+// gpuAPI is the part of IOKit and CoreFoundation needed to read one number
-+// from the GPU driver's PerformanceStatistics dictionary.
-+type gpuAPI struct {
-+	matching func(string) uintptr
-+	service  func(uint32, uintptr) uint32
-+	release  func(uint32) int32
-+	property func(uint32, uintptr, uintptr, uint32) uintptr
-+
-+	newString    func(uintptr, string, uint32) uintptr
-+	typeID       func(uintptr) uintptr
-+	dictTypeID   func() uintptr
-+	numberTypeID func() uintptr
-+	dictValue    func(uintptr, uintptr) uintptr
-+	numberValue  func(uintptr, int, *int64) bool
-+	cfRelease    func(uintptr)
-+
-+	// CFString keys, created once and kept for the life of the process.
-+	statsKey, utilizationKey uintptr
-+}
-+
-+var loadGPUAPI = sync.OnceValue(func() *gpuAPI {
-+	const utf8 = 0x08000100 // kCFStringEncodingUTF8
-+	api := new(gpuAPI)
-+	if !bindFramework("/System/Library/Frameworks/IOKit.framework/IOKit", map[string]any{
-+		"IOServiceMatching":               &api.matching,
-+		"IOServiceGetMatchingService":     &api.service,
-+		"IOObjectRelease":                 &api.release,
-+		"IORegistryEntryCreateCFProperty": &api.property,
-+	}) || !bindFramework("/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation", map[string]any{
-+		"CFStringCreateWithCString": &api.newString,
-+		"CFGetTypeID":               &api.typeID,
-+		"CFDictionaryGetTypeID":     &api.dictTypeID,
-+		"CFNumberGetTypeID":         &api.numberTypeID,
-+		"CFDictionaryGetValue":      &api.dictValue,
-+		"CFNumberGetValue":          &api.numberValue,
-+		"CFRelease":                 &api.cfRelease,
-+	}) {
-+		return nil
-+	}
-+	api.statsKey = api.newString(0, "PerformanceStatistics", utf8)
-+	api.utilizationKey = api.newString(0, "Device Utilization %", utf8)
-+	if api.statsKey == 0 || api.utilizationKey == 0 {
-+		return nil
-+	}
-+	return api
-+})
-+
-+func readGPUUsage() float64 {
-+	api := loadGPUAPI()
-+	if api == nil {
-+		return -1
-+	}
-+	return api.usage()
-+}
-+
-+// usage returns the GPU's utilization in percent, or -1 when the driver does
-+// not report a valid one. 0 is a real reading: the GPU is idle. Apple Silicon
-+// has a single accelerator, so the first match is the GPU.
-+func (api *gpuAPI) usage() float64 {
-+	const sint64 = 4 // kCFNumberSInt64Type
-+	matching := api.matching("IOAccelerator")
-+	if matching == 0 {
-+		return -1
-+	}
-+	service := api.service(0, matching) // consumes matching
-+	if service == 0 {
-+		return -1
-+	}
-+	defer api.release(service)
-+	stats := api.property(service, api.statsKey, 0, 0)
-+	if stats == 0 {
-+		return -1
-+	}
-+	defer api.cfRelease(stats)
-+	if api.typeID(stats) != api.dictTypeID() {
-+		return -1
-+	}
-+	number := api.dictValue(stats, api.utilizationKey) // borrowed from stats
-+	if number == 0 || api.typeID(number) != api.numberTypeID() {
-+		return -1
-+	}
-+	var percent int64
-+	if !api.numberValue(number, sint64, &percent) || percent < 0 || percent > 100 {
-+		return -1
-+	}
-+	return float64(percent)
-+}
-```
-
-**File**: `cmd/status/metrics_gpu_darwin_arm64_test.go` (added, +128/-0)
-```diff
-@@ -0,0 +1,128 @@
-+package main
-+
-+import "testing"
-+
-+// fakeGPU serves one PerformanceStatistics value and records which references
-+// usage still holds. A map is a dictionary, an int64 is a number, and any other
-+// value has a type usage does not expect. Wrong names, keys, references or
-+// number types get no answer, as from the real frameworks.
-+func fakeGPU(hasService bool, stats any) (api *gpuAPI, held map[string]int) {
-+	const matchingRef, serviceRef, statsRef, valueRef = 1, 2, 3, 4
-+	const dictType, numberType, otherType = 10, 11, 12
-+	const statsKey, utilizationKey = 20, 21
-+	held = map[string]int{}
-+	value, hasValue := any(nil), false
-+	if dict, ok := stats.(map[string]any); ok {
-+		value, hasValue = dict["Device Utilization %"]
-+	}
-+	return &gpuAPI{
-+		statsKey:       statsKey,
-+		utilizationKey: utilizationKey,
-+		matching: func(class string) uintptr {
-+			if class != "IOAccelerator" {
-+				return 0
-+			}
-+			return matchingRef
-+		},
-+		service: func(_ uint32, matching uintptr) uint32 {
-+			if !hasService || matching != matchingRef {
-+				return 0
-+			}
-+			held["service"]++
-+			return serviceRef
-+		},
-+		release: func(ref uint32) int32 {
-+			if ref == serviceRef {
-+				held["service"]--
-+			}
-+			return 0
-+		},
-+		property: func(service uint32, key, _ uintptr, _ uint32) uintptr {
-+			if stats == nil || service != serviceRef || key != statsKey {
-+				return 0
-+			}
-+			held["stats"]++
-+			return statsRef
-+		},
-+		cfRelease: func(ref uintptr) {
-+			if ref == statsRef {
-+				held["stats"]--
-+			} else {
-+				held["borrowed"]--
-+			}
-+		},
-+		dictTypeID:   func() uintptr { return dictType },
-+		numberTypeID: func() uintptr { return numberType },
-+		typeID: func(ref uintptr) uintptr {
-+			current := stats
-+			if ref == valueRef {
-+				current = value
-+			}
-+			switch current.(type) {
-+			case map[string]any:
-+				return dictType
-+			case int64, float64:
-+				return numberType
-+			}
-+			return otherType
-+		},
-+		dictValue: func(dict, key uintptr) uintptr {
-+			if !hasValue || dict != statsRef || key != utilizationKey {
-+				return 0
-+			}
-+			return valueRef
-+		},
-+		numberValue: func(ref uintptr, numberType int, out *int64) bool {
-+			number, ok := value.(int64)
-+			if !ok || ref != valueRef || numberType != 4 { // kCFNumberSInt64Type
-+				return false
-+			}
-+			*out = number
-+			return true
-+		},
-+	}, held
-+}
-+
-+func TestGPUUsage(t *testing.T) {
-+	utilization := func(value any) any { return map[string]any{"Device Utilization %": value} }
-+	for _, tc := range []struct {
-+		name      string
-+		noService bool
-+		stats     any
-+		want      float64
-+	}{
-+		{name: "busy", stats: utilization(int64(59)), want: 59},
-+		{name: "idle", stats: utilization(int64(0)), want: 0},
-+		{name: "full", stats: utilization(int64(100)), want: 100},
-+		{name: "above range", stats: utilization(int64(101)), want: -1},
-+		{name: "negative", stats: utilization(int64(-1)), want: -1},
-+		{name: "number does not convert", stats: utilization(59.5), want: -1},
-+		{name: "value is not a number", stats: utilization("59"), want: -1},
-+		{name: "no utilization key", stats: map[string]any{"Tiler Utilization %": int64(59)}, want: -1},
-+		{name: "statistics are not a dictionary", stats: "59", want: -1},
-+		{name: "no statistics", want: -1},
-+		{name: "no accelerator", noService: true, want: -1},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			api, held := fakeGPU(!tc.noService, tc.stats)
-+			if got := api.usage(); got != tc.want {
-+				t.Errorf("usage = %v, want %v", got, tc.want)
-+			}
-+			for ref, count := range held {
-+				if count != 0 {
-+					t.Errorf("%s reference count is %d after the read, want 0", ref, count)
-+				}
-+			}
-+		})
-+	}
-+}
-+
-+// The driver may be absent in a VM, but the frameworks and symbols are not.
-+func TestLoadGPUAPI(t *testing.T) {
-+	if loadGPUAPI() == nil {
-+		t.Fatal("IOKit or CoreFoundation symbols did not resolve")
-+	}
-+	if got := readGPUUsage(); got < -1 || got > 100 {
-+		t.Errorf("usage = %v, want -1 to 100", got)
-+	}
-+}
-```
-
-**File**: `cmd/status/metrics_gpu_other.go` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+//go:build !darwin || !arm64
-+
-+package main
-+
-+func readGPUUsage() float64 { return -1 }
-```
-
-**File**: `cmd/status/metrics_gpu_test.go` (modified, +51/-0)
-```diff
-@@ -2,7 +2,10 @@ package main
- 
- import (
- 	"context"
-+	"runtime"
-+	"slices"
- 	"testing"
-+	"time"
- )
- 
- func TestReadMacGPUInfoUsesReadableVendor(t *testing.T) {
-@@ -36,3 +39,51 @@ func TestReadMacGPUInfoUsesReadableVendor(t *testing.T) {
- 		})
- 	}
- }
-+
-+func TestCollectGPUReadsUsageEveryTime(t *testing.T) {
-+	if runtime.GOOS != "darwin" {
-+		t.Skip("GPU usage is only read on darwin")
-+	}
-+	now := time.Now()
-+	usage := 0.0
-+	c := &Collector{
-+		cachedGPU:    []GPUStatus{{Name: "Apple M3 Max", Usage: -1, CoreCount: 40}},
-+		lastGPUAt:    now,
-+		readGPUUsage: func() float64 { return usage },
-+	}
-+	for _, usage = range []float64{0, 59, -1} {
-+		gpus, err := c.collectGPUWith(now, nil)
-+		if err != nil || len(gpus) != 1 || gpus[0].Usage != usage || gpus[0].CoreCount != 40 {
-+			t.Fatalf("GPUs = %+v, %v, want usage %v", gpus, err, usage)
-+		}
-+	}
-+}
-+
-+func TestGPUPlaceholdersReportNoUsage(t *testing.T) {
-+	origRunCmd, origCommandExists := runCmd, commandExists
-+	t.Cleanup(func() {
-+		runCmd, commandExists = origRunCmd, origCommandExists
-+	})
-+	for _, tc := range []struct {
-+		name     string
-+		tools    []string
-+		profiler string
-+	}{
-+		{name: "No GPU metrics available"},
-+		{name: "GPU read failed", tools: []string{"nvidia-smi"}},
-+		{name: "GPU info unavailable", tools: []string{"system_profiler"}, profiler: `{}`},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			if tc.profiler != "" && runtime.GOOS != "darwin" {
-+				t.Skip("system_profiler is only read on darwin")
-+			}
-+			commandExists = func(name string) bool { return slices.Contains(tc.tools, name) }
-+			runCmd = func(context.Context, string, ...string) (string, error) { return tc.profiler, nil }
-+
-+			gpus, err := new(Collector).collectGPUWith(time.Now(), nil)
-+			if err != nil || len(gpus) != 1 || gpus[0].Name != tc.name || gpus[0].Usage != -1 {
-+				t.Fatalf("GPUs = %+v, %v, want %q with usage -1", gpus, err, tc.name)
-+			}
-+		})
-+	}
-+}
-```
-
-**File**: `cmd/status/metrics_power_darwin_arm64.go` (modified, +20/-12)
-```diff
-@@ -36,28 +36,36 @@ type smcPowerAPI struct {
- 	call     func(uint32, uint32, *smcKeyData, uintptr, *smcKeyData, *uintptr) int32
- }
- 
--// Bind the system framework once. The release build has CGO_ENABLED=0.
--var loadSMCPowerAPI = sync.OnceValue(func() *smcPowerAPI {
--	lib, err := purego.Dlopen("/System/Library/Frameworks/IOKit.framework/IOKit", purego.RTLD_LAZY|purego.RTLD_LOCAL)
-+// bindFramework points each function at its symbol in a system framework, and
-+// reports whether all of them exist. The release build has CGO_ENABLED=0.
-+func bindFramework(path string, funcs map[string]any) bool {
-+	lib, err := purego.Dlopen(path, purego.RTLD_LAZY|purego.RTLD_LOCAL)
- 	if err != nil {
--		return nil
-+		return false
- 	}
-+	for name, fn := range funcs {
-+		addr, err := purego.Dlsym(lib, name)
-+		if err != nil {
-+			_ = purego.Dlclose(lib)
-+			return false
-+		}
-+		purego.RegisterFunc(fn, addr)
-+	}
-+	return true
-+}
-+
-+var loadSMCPowerAPI = sync.OnceValue(func() *smcPowerAPI {
- 	api := new(smcPowerAPI)
--	for name, fn := range map[string]any{
-+	if !bindFramework("/System/Library/Frameworks/IOKit.framework/IOKit", map[string]any{
- 		"IOServiceMatching":           &api.matching,
- 		"IOServiceGetMatchingService": &api.service,
- 		"IOObjectRelease":             &api.release,
- 		"mach_task_self":              &api.taskSelf,
- 		"IOServiceOpen":               &api.open,
- 		"IOServiceClose":              &api.close,
- 		"IOConnectCallStructMethod":   &api.call,
--	} {
--		addr, err := purego.Dlsym(lib, name)
--		if err != nil {
--			_ = purego.Dlclose(lib)
--			return nil
--		}
--		purego.RegisterFunc(fn, addr)
-+	}) {
-+		return nil
- 	}
- 	return api
- })
+@@ -25,7 +25,7 @@ paths:
+   - **An artifact a user LaunchAgent references is protected (#2133).** `purge_artifact_launch_agent_protected` reads `~/Library/LaunchAgents` once into a snapshot of `Program`, `ProgramArguments`, `WorkingDirectory` and path variables; an unreadable folder or a timed-out plist answers unknown. Discovery pins one snapshot per filter pass. The review recheck, the delete loop and the final guard reuse the snapshot until one bounded `stat` fingerprint (`run_with_timeout`) over the folder and its plists (device, inode, path, nanosecond mtime, ctime `%Fc`, size; `stat -L` for existing plists and `stat` prefixed `L:` for dangling symlinks so one broken link does not defeat caching) differs, so a plist written or chmodded between review and removal is still seen and a stalled symlink target fails closed (status 2); rereading every plist once a second made each selected folder pay about 1 s per check on a Mac with 60 agents. Locked by `purge discovery scans LaunchAgent plists once per filter pass`, `purge removal checks reread LaunchAgent plists only after the folder changes`, `LaunchAgent fingerprint tracks chmod changes and tolerates dangling plist symlinks` and `purge fails closed when LaunchAgents directory is unreadable` in `tests/purge_guards.bats`.
+   - A SwiftPM scratch root is `.build`, or a `--scratch-path` directory whose regular `CACHEDIR.TAG` names Swift Package Manager and whose name is no other purge target. Once it holds dependencies (non-empty `checkouts/` or `repositories/`), offering it whole trips the nested-repository guard and would force a network re-clone, so discovery offers its compiler and index outputs instead (`MOLE_SWIFTPM_BUILD_OUTPUT_DIRS`), one level further for an `index-build` that resolved its own dependencies, and leaves `checkouts/`, `repositories/`, `artifacts/`, `workspace-state.json` and other siblings alone. A file named `workspace-state.json` alone proves nothing, and a root with no dependencies stays one candidate. A whitelist entry on the scratch root also keeps its outputs: whitelist entries protect what they match and everything below it (#2307, `.claude/rules/clean.md` Whitelist), and the scratch root is still asked explicitly for the decomposed outputs. Each output passes authored-content checks plus project and `--scratch-path` process probes at discovery and at the final sink. Locked by `purge decomposes SwiftPM scratch roots with package checkouts into compiler output subdirs`, `purge never decomposes a non-SwiftPM target holding a workspace-state.json`, `purge keeps a dependency-free SwiftPM root as one candidate`, `purge decomposes an index-build holding its own checkouts`, `a whitelisted SwiftPM scratch root keeps its decomposed outputs` and `purge protects SwiftPM compiler output subdirs while project or scratch-path processes run` in `tests/purge_guards.bats`.
+   - **Lake package builds are reached below the depth limit.** Lake (Lean 4) clones each dependency into `<workspace>/.lake/packages/<name>`, a Git checkout, and builds it into that package's own `.lake/build`; Mathlib's is about 7 GB. Those folders sit three levels below the workspace's `.lake/build`, so from a root like `~/git-repos` the six-level walk offered a TauCeti checkout's 0.2 GB build and never its 7.6 GB of package builds (2026-12-02). When discovery emits a workspace's `.lake/build`, `lake_package_build_dirs` reads `lake-manifest.json` with `/usr/bin/plutil` under the scan deadline (checking `packagesDir == .lake/packages`, verifying `packages` is an array via `-extract packages raw -expect array`, rejecting package names with control characters, and extracting `packages.<i>.name` one index at a time, never the top-level workspace `name`) and lists each `.lake/packages/<name>/.lake/build` when `lakefile.lean` or `lakefile.toml` sits beside it. A manifest read that times out partway lists none of the builds, not the names read so far. Symlinked folders, the checkouts, `.lake` itself and `.lake/config` are never offered, and a workspace under a cloud-synced root lists nothing, because the walk's online-only prune never looked below its depth there. A package build the walk also reaches is emitted once (`_purge_lake_emit_once`). Each passes the same protection, activity and final-sink checks as any other candidate, and `lake exe cache get` or `lake build` restores it. Never convert the whole `packages` array: real manifests (Mathlib's among them) hold `"subDir": null`, plutil refuses to turn an array holding null into a property list, so a null-free fixture passes while a real workspace lists nothing. Locked by `purge offers the Lake package builds its manifest names below the depth limit, once each` in `tests/purge_guards.bats`.
+-  - `node_modules` also requires a readable project manifest, lockfile, and matching npm/pnpm/Yarn install record. Package files newer than that record remain protected, excluding the tool caches at the top of `node_modules`: the disposable
 ```
 
 **File**: `docs/incidents.md` (modified, +1/-0)
 ```diff
-@@ -317,3 +317,4 @@ when it was confirmed by reading the history, otherwise `unknown`.
- | I-280 | 2026-12-25 | `mo status` reported `fan_count` 0 and `fan_speed` 0 on an Apple Silicon MacBook Pro with both fans running, because `system_profiler` lists no fan there | unknown | 31323017 | field | `TestSMCFans`, `TestApplyFansKeepsProfilerSpeedWithoutSMCFans` |
- | I-281 | 2026-12-26 | `mo uninstall` missed `netbird.plist` when reviewing NetBird, leaving a loaded system daemon whose executable symlink led into the removed app (#2731) | unknown | 9eca57dc | unit | `find_app_system_files reviews case variants of the exact launchd name (#2731)`, `uninstall warns only for a loaded reviewed daemon pointing into the removed app (#2731)` |
- | I-282 | 2026-12-27 | A whitelist entry written as `/tmp/...`, `/var/...` or `/etc/...` did not protect the same item when a cleaner reached it as `/private/...`, and `/var/db` entries were refused, so `mo clean` could remove something the user asked to keep | unknown | 837d6ba8 | unit | `is_path_whitelisted reads /tmp, /var and /etc as their /private targets`, `load_mole_whitelist keeps a /var/db entry that clean could otherwise remove` |
-+| I-283 | 2026-12-26 | `mo status --json` always reported GPU `usage` -1 on Apple Silicon, because the value came from `powermetrics`, which needs root, and `mo` refuses to run as root | 6e70669f | 1ac2d25c | field | `TestGPUUsage`, `TestCollectGPUReadsUsageEveryTime` |
+@@ -354,3 +354,4 @@ when it was confirmed by reading the history, otherwise `unknown`.
+ | I-319 | 2026-12-30 | A protected product's folder under Library was not recognized when spelled with capitals, as `Backblaze` is | unknown | 4c97f323 | unit | `should_protect_path keeps a protected product's folders as the product spells them` |
+ | I-320 | 2026-12-30 | `mo clean` read a running app as closed when its process line named neither the vendor nor the bundle id, and cleaned the cache it was using | unknown | db81222a | unit | `cache owner probe finds a running app by its bundle id when the line names no vendor` |
+ | I-321 | 2026-12-30 | A cache or a download in progress reached through a linked folder was not seen as in use | unknown | db81222a | review | `a linked parent folder cannot hide a live cache or a transfer in progress`, `the clean preview leaves out what a linked parent folder keeps in the real run` |
++| I-322 | 2026-12-30 | pnpm finished an install by writing `.pnpm/lock.yaml`, `.bin` shims and `.pnpm-workspace-state-v1.json` after `.modules.yaml`, so `mo purge` took every pnpm `node_modules` for hand-edited and never offered it (#2827) | unknown | b98ab9fe | review | `purge node_modules ignores the files pnpm writes after its install record` |
+```
+
+**File**: `lib/clean/project.sh` (modified, +32/-15)
+```diff
+@@ -552,6 +552,33 @@ _purge_node_modules_marker() {
+     return 1
+ }
+ 
++# Sets _PURGE_NOT_EDIT_EXPR: find tests that leave out files nobody edited when
++# looking in node_modules $1 for files newer than its install record $2. Those
++# are Finder view metadata and the tool caches kept at the top of node_modules:
++# .cache, Vite's cacheDir .vite (vitest keeps its results there), Vite's bundled
++# configs in .vite-temp, and vitest's module cache .vitest-cache. Running the
++# tests once must not keep the folder. pnpm also writes after its own record:
++# its current lockfile, the workspace state and the executable shims directly in
++# .bin, which are regular files where npm makes links (#2827).
++_purge_not_edit_expression() {
++    local find_path="$1" marker="$2"
++    find_path="${find_path//\\/\\\\}"
++    find_path="${find_path//\*/\\*}"
++    find_path="${find_path//\?/\\?}"
++    find_path="${find_path//\[/\\[}"
++    _PURGE_NOT_EDIT_EXPR=(
++        ! -name '.DS_Store'
++        ! -path "$find_path/.cache/*" ! -path "$find_path/.vite/*"
++        ! -path "$find_path/.vite-temp/*" ! -path "$find_path/.vitest-cache/*"
++    )
++    [[ "${marker##*/}" == ".modules.yaml" ]] || return 0
++    _PURGE_NOT_EDIT_EXPR+=(
++        ! -path "$find_path/.pnpm/lock.yaml"
++        ! -path "$find_path/.pnpm-workspace-state-v1.json"
++        ! \( -perm -u+x -path "$find_path/.bin/*" ! -path "$find_path/.bin/*/*" \)
++    )
++}
++
+ purge_artifact_has_authored_content() {
+     local path="${1%/}"
+     local deadline="${2:-}"
+@@ -590,16 +617,10 @@ purge_artifact_has_authored_content() {
+         # Avoid -prune on the four disposable tool caches so nested .git
+         # directories or keypairs inside them are still caught, while excluding
+         # files under those caches from the -newer predicate.
+-        local find_path="$path"
+-        find_path="${find_path//\\/\\\\}"
+-        find_path="${find_path//\*/\\*}"
+-        find_path="${find_path//\?/\\?}"
+-        find_path="${find_path//\[/\\[}"
++        _purge_not_edit_expression "$path" "$node_marker"
+         evidence=$(run_with_timeout "$probe_timeout" /usr/bin/find "$path" \
+             "${authored[@]}" -print -quit -o \
+-            -type f ! -name '.DS_Store' -newer "$node_marker" \
+-            ! -path "$find_path/.cache/*" ! -path "$find_path/.vite/*" \
+-            ! -path "$find_path/.vite-temp/*" ! -path "$find_path/.vitest-cache/*" \
++            -type f -newer "$node_marker" "${_PURGE_NOT_EDIT_EXPR[@]}" \
+             -print -quit 2> /dev/null) || probe_rc=$?
+     else
+         evidence=$(run_with_timeout "$probe_timeout" /usr/bin/find "$path" \
+@@ -922,14 +943,10 @@ purge_node_modules_is_protected() {
+     fi
+     if [[ "${_PURGE_NODE_MODULES_NEWER_CLEAN:-}" != "$path" ]]; then
+         probe_timeout=$(_mole_timeout_with_deadline "$MOLE_TIMEOUT_HINT_SCAN_SEC" "$deadline") || return 2
+-        # Finder view metadata and the tool caches kept at the top of node_modules
+-        # are not package edits: .cache, Vite's cacheDir .vite (vitest keeps its
+-        # results there), Vite's bundled configs in .vite-temp, and vitest's module
+-        # cache .vitest-cache. Running the tests once must not keep the folder.
++        _purge_not_edit_expression "$path" "$marker"
+         evidence=$(run_with_timeout "$probe_timeout" /usr/bin/find "$path" \
+-            -type d \( -path "$path/.cache" -o -path "$path/.vite" -o -path "$path/.vite-temp" \
+-            -o -path "$path/.vitest-cache" \) -prune -o -type f ! -name '.DS_Store' \
+-            -newer "$marker" -print -quit 2> /dev/null) || rc=$?
++            -type f -newer "$marker" "${_PURGE_NOT_EDIT_EXPR[@]}" \
++            -print -quit 2> /dev/null) || rc=$?
+         [[ $rc -le 128 ]] || return "$rc"
+         [[ $rc -eq 0 ]] || return 2
+         [[ -z "$evidence" ]] || return 0
+```
+
+**File**: `tests/purge.bats` (modified, +66/-0)
+```diff
+@@ -223,6 +223,72 @@ EOF
+     [[ "$output" == $'baseline=1\nvite-caches=1\nnested-vite-dir=0\nlook-alike-name=0\npackage-edit=0' ]] || { echo "$output"; return 1; }
+ }
+ 
++@test "purge node_modules ignores the files pnpm writes after its install record" {
++    run env HOME="$HOME" PROJECT_ROOT="$PROJECT_ROOT" /bin/bash --noprofile --norc <<'EOF'
++set -euo pipefail
++source "$PROJECT_ROOT/lib/clean/project.sh"
++purge_artifact_in_use() { return 1; }
++purge_node_project_running() { return 1; }
++
++# Runs the full guard, then the node_modules check on its own walk.
++report_protection() {
++    local full=0 alone=0
++    is_protected_purge_artifact "$artifact" || full=$?
++    _PURGE_NODE_MODULES_NEWER_CLEAN=""
++    _PURGE_NODE_MODULES_NEWER_DIRTY=""
++    purge_node_modules_is_protected "$artifact" || alone=$?
++    printf '%s=%s,%s\n' "$1" "$full" "$alone"
++}
++install_project() {
++    artifact="$1/node_modules"
++    package="$artifact/.pnpm/example@1.0.0/node_modules/example"
++    mkdir -p "$package" "$artifact/.bin"
++    touch "$1/package.json" "$1/$2"
++    touch -t 202001010000 "$package/index.js"
++    touch -t 202001020000 "$artifact/$3"
++}
++after_record() { mkdir -p "$(dirname "$1")" && touch -t 202001020001 "$1"; }
++shim() { after_record "$1" && chmod +x "$1"; }
++
++# Brackets are glob characters to find -path.
++install_project "$HOME/www/pnpm[1]" pnpm-lock.yaml .modules.yaml
++# pnpm 9 writes the first two, pnpm 10 all three, pnpm 12 the first and last.
++after_record "$artifact/.pnpm/lock.yaml"
++shim "$artifact/.bin/example"
++after_record "$artifact/.pnpm-workspace-state-v1.json"
++report_protection install
++for edit in "$package/index.js" "$artifact/.pnpm/lock.yaml.bak" "$artifact/.bin/store/example/index.js" \
++    "$artifact/example/.bin/example" "$artifact/example/.pnpm-workspace-state-v1.json"; do
++    shim "$edit"
++    report_protection "${edit#"$artifact/"}"
++    touch -t 202001010000 "$edit"
++done
++after_record "$artifact/.bin/notes.txt"
++report_protection .bin/notes.txt
++touch -t 202001010000 "$artifact/.bin/notes.txt"
++report_protection restored
++
++# npm links its .bin entries, so a newer regular file there is not its own.
++install_project "$HOME/www/npm" package-lock.json .package-lock.json
++report_protection npm-install
++shim "$artifact/.bin/example"
++report_protection npm-bin
++EOF
++
++    [ "$status" -eq 0 ] || { echo "$output"; return 1; }
++    local expected='install=1,1
++.pnpm/example@1.0.0/node_modules/example/index.js=0,0
++.pnpm/lock.yaml.bak=0,0
++.bin/store/example/index.js=0,0
++example/.bin/example=0,0
++example/.pnpm-workspace-state-v1.json=0,0
++.bin/notes.txt=0,0
++restored=1,1
++npm-install=1,1
++npm-bin=0,0'
++    [[ "$output" == "$expected" ]] || { echo "$output"; return 1; }
++}
++
+ @test "mole_purge_is_cloud_synced_path matches only exact cloud roots and descendants" {
+ 	run env HOME="$HOME" PROJECT_ROOT="$PROJECT_ROOT" /bin/bash --noprofile --norc <<'EOF'
+ set -euo pipefail
+```
+
+---
+
+### Incident Patch 2: `10053c2b` (2026-12-31)
+**Commit Message**: perf(core): skip loading POSIX for non-terminal Perl timeouts on macOS (#2847)
+
+Avoid loading POSIX.pm for non-TTY macOS probes in run_with_timeout by using Perl built-in setpgrp, Darwin WNOHANG, and direct wait status decoding.
+
+**File**: `lib/core/timeout.sh` (modified, +38/-15)
+```diff
+@@ -277,8 +277,18 @@ run_with_timeout() {
+         "$MO_TIMEOUT_PERL_BIN" -e '
+             use strict;
+             use warnings;
+-            use POSIX qw(:sys_wait_h setpgid tcgetpgrp tcsetpgrp);
+-            use Time::HiRes qw(time sleep);
++            use Time::HiRes ();
++
++            # Loading POSIX costs more than many of the commands we time.
++            # With no terminal to hand off, macOS can use the built-in
++            # setpgrp (calls setpgid) and the Darwin WNOHANG value from sys/wait.h.
++            my $tty_fd = -t STDIN ? fileno(STDIN) : undef;
++            my $darwin_probe = $^O eq "darwin" && !defined $tty_fd;
++            unless ($darwin_probe) {
++                require POSIX;
++                POSIX->import(qw(:sys_wait_h setpgid tcgetpgrp tcsetpgrp));
++            }
++            my $nohang = $darwin_probe ? 1 : POSIX::WNOHANG();
+ 
+             my $duration = 0 + shift @ARGV;
+             $duration = 1 if $duration <= 0;
+@@ -292,7 +302,6 @@ run_with_timeout() {
+             # dead process group. Mole then no longer owns the terminal and the
+             # next prompt read stops on SIGTTIN (issue #1222/#1218).
+             my $my_pgrp = getpgrp();
+-            my $tty_fd = -t STDIN ? fileno(STDIN) : undef;
+             my $original_pgrp;
+             if (defined $tty_fd) {
+                 $original_pgrp = tcgetpgrp($tty_fd);
+@@ -310,9 +319,12 @@ run_with_timeout() {
+                 # terminal so nested sudo inside the wrapped command can reuse
+                 # the cached credential. setsid() would detach the tty and break
+                 # brew cask uninstall scripts that call sudo (issue #1003).
+-                # setpgid returns 0 on success (falsy in Perl), so it must not be
+-                # guarded with `or exit`; a rare failure only degrades group-kill.
+-                setpgid(0, 0);
++                # setpgid returns 0 on success. Never treat it as a Boolean.
++                if ($darwin_probe) {
++                    setpgrp(0, 0);
++                } else {
++                    setpgid(0, 0);
++                }
+                 exec @ARGV;
+                 exit 127;
+             }
+@@ -332,7 +344,11 @@ run_with_timeout() {
+             # to read, however, so hand the terminal to the child while it runs.
+             # Without this, nested sudo prints Password: and then stops on
+             # SIGTTIN until the timeout expires (issue #1201).
+-            setpgid($pid, $pid);
++            if ($darwin_probe) {
++                setpgrp($pid, $pid);
++            } else {
++                setpgid($pid, $pid);
++            }
+             my $tty_handed_off = 0;
+             if (defined $tty_fd && defined $original_pgrp) {
+                 local $SIG{TTOU} = "IGNORE";
+@@ -356,28 +372,35 @@ run_with_timeout() {
+                 my $sent = kill "TERM", -$pid;
+                 kill "TERM", $pid unless $sent;
+ 
+-                my $grace_deadline = time() + 2;
+-                while (time() < $grace_deadline) {
+-                    my $result = waitpid($pid, WNOHANG);
++                my $grace_deadline = Time::HiRes::time() + 2;
++                while (Time::HiRes::time() < $grace_deadline) {
++                    my $result = waitpid($pid, $nohang);
+                     return if $result == $pid || $result == -1;
+-                    sleep 0.1;
++                    Time::HiRes::sleep(0.1);
+                 }
+ 
+                 $sent = kill "KILL", -$pid;
+                 kill "KILL", $pid unless $sent;
+                 waitpid($pid, 0);
+             };
+ 
+-            my $deadline = time() + $duration;
++            my $deadline = Time::HiRes::time() + $duration;
+             # Short metadata probes should not each pay a 100ms polling wait.
+             # Back off to the existing cadence for long-running commands.
+             my $poll_interval = 0.01;
+ 
+             while (1) {
+-                my $result = waitpid($pid, WNOHANG);
++                my $result = waitpid($pid, $nohang);
+                 if ($result == $pid) {
+                     my $status = $?;
+                     $restore_tty->();
++                    if ($darwin_probe) {
++                        # Perl puts the exit code in the high byte of $?.
++                        # The low seven bits are the signal, or 127 for a stop.
++                        my $signal = $status & 127;
++                        exit 1 if $signal == 127;
++                        exit($signal ? 128 + $signal : $status >> 8);
++                    }
+                     if (WIFEXITED($status)) {
+                         exit WEXITSTATUS($status);
+                     }
+@@ -397,13 +420,13 @@ run_with_timeout() {
+                     exit $status;
+                 }
+ 
+-                if (time() >= $deadline) {
++                if (Time::HiRes::time() >= $deadline) {
+                     $terminate_child->();
+                     $restore_tty->();
+                     exit 124;
+                 }
+ 
+-                sleep $poll_interval;
++          
+```
+
+**File**: `tests/core_performance.bats` (modified, +28/-0)
+```diff
+@@ -17,6 +17,34 @@ setup() {
+     source "$PROJECT_ROOT/lib/core/base.sh"
+ }
+ 
++@test "Perl timeout backend skips POSIX for non-terminal macOS probes" {
++    [[ "$(uname -s)" == Darwin && -x /usr/bin/perl ]] || skip "macOS Perl required"
++    run /bin/bash --noprofile --norc <<'EOF'
++set -euo pipefail
++export MO_TIMEOUT_INITIALIZED=1 MO_TIMEOUT_BIN="" MO_TIMEOUT_PERL_BIN=/usr/bin/perl
++source "$PROJECT_ROOT/lib/core/timeout.sh"
++
++# Catch module loads without imposing a wall-clock threshold on CI.
++printf '%s\n' 'die "unexpected POSIX load";' > "$BATS_TEST_TMPDIR/POSIX.pm"
++export PERL5LIB="$BATS_TEST_TMPDIR"
++rc=0
++run_with_timeout 5 /usr/bin/perl -e '
++    exit 1 unless getpgrp() == $$;
++    print "ran\n";
++    exit 42;
++' < /dev/null || rc=$?
++[[ $rc -eq 42 ]] || exit 1
++rc=0
++run_with_timeout 5 /bin/sh -c 'kill -TERM "$$"' < /dev/null || rc=$?
++[[ $rc -eq 143 ]] || exit 1
++rc=0
++run_with_timeout 0.2 /bin/sleep 5 < /dev/null || rc=$?
++[[ $rc -eq 124 ]]
++EOF
++    [ "$status" -eq 0 ] || { printf '%s\n' "$output"; return 1; }
++    [[ "$output" == "ran" ]]
++}
++
+ @test "Perl timeout backend backs off short polls and preserves command status" {
+     [[ -x /usr/bin/perl ]] || skip "Perl fallback unavailable"
+     run /bin/bash --noprofile --norc <<'EOF'
+```
+
+---
+
+### Incident Patch 3: `f7313ba9` (2026-12-31)
+**Commit Message**: fix(uninstall): take the data of an app's own helper apps
+
+Electron apps keep helper apps in Contents/Frameworks, and their caches, HTTP
+storage, preferences and Darwin cache folder stayed after `mo uninstall`: only
+helpers under LoginItems and Preferences were read.
+
+A helper elsewhere in the bundle counts only when its id is `<bundle id>.helper`
+or continues it, so an app that embeds another product whole never claims that
+product's data.
+
+Verified: ./scripts/check.sh and the full Bats suite; the new case fails on the
+old code. Revert this commit to undo; removed data is in the Trash.
+
+**File**: `.claude/references/uninstall-details.md` (modified, +4/-0)
+```diff
+@@ -21,6 +21,10 @@
+ - The toolchain blocks in `find_app_files` (`lib/core/app_protection.sh`: Godot, Docker, Android Studio, JetBrains, VS Code, DevEco, Anki and the rest) key on the product's own bundle id or its publisher's exact id prefix, never on a word in the app name: `Godots`, a separate launcher, claimed `Application Support/Godot` with other games' saves, and `DockerBar` claimed `~/.docker`. Maestro Studio also accepts its exact name because its id is unconfirmed. Inside another app's shared folder, match the full publisher id (`raycast.*` and `tonka3000.raycast` in VS Code's `globalStorage`), never `*raycast*`. Locked by `find_app_files gives toolchain folders to the product's bundle id, never to a name that contains it`, `find_app_files keeps each toolchain product's own leftovers`, `find_app_files leaves the other VS Code channel's updater cache` and `find_app_files takes only Raycast's own VS Code extension storage` in `tests/uninstall_naming_variants.bats`. `Application Support/Godot` is also in the `--with-data` holdbacks, because `app_userdata/<Game>` keeps the saves of every Godot game on the Mac; locked by `--with-data holds back Godot's folder with the saves of every Godot game` in `tests/uninstall_review.bats`.
+ - IDE product-prefix scans accept only the exact product or a glued four-digit year plus dotted version; similarly named tools and backup folders stay. Locked by `uninstall preserves shared engine roots while keeping exact app caches` and `versioned IDE leftovers exclude similarly named products and backups` in `tests/uninstall_safety.bats`.
+ 
++## Helper App Data
++
++- `_mole_uninstall_embedded_bundle_ids` also reads helper apps outside `LoginItems` and `Preferences` (Electron keeps them in `Frameworks`), only when the id is `<bundle id>.helper` or continues it: an app may embed another product whole. Their `Caches`, `HTTPStorages` and preferences stayed after `mo uninstall` (user report 2026-12-31). The Darwin cache folder is taken for any embedded id under the app's own prefix. Locked by `find_app_files takes the app's own helper data and no other embedded app's`.
++
+ ## Code-Named Data Folders
+ 
+ - Feishu and Lark keep their data in a folder named after the code name, never the app name or bundle id, so a 3.3 GB `LarkShell` outlived `mo uninstall` (user report 2026-12-31). `mole_lark_data_folder` maps the exact bundle id to the exact leaf under `Application Support` and `Caches`: `com.electron.lark` to `LarkShell`, `com.larksuite.larkApp` to `LarkInternational`, a company's private build `com.dancesuite.dance.ka.<company>.mac` to `LarkShell-ka-<company>`. Never a `LarkShell*` wildcard: the builds install side by side. The App Store builds use their containers.
+```
+
+**File**: `lib/core/app_protection.sh` (modified, +17/-2)
+```diff
+@@ -1768,7 +1768,8 @@ _mole_uninstall_embedded_bundle_ids() {
+     fi
+ 
+     local -a embedded_ids=()
+-    local info bundle_root bundle_name ext embedded_id
++    local info bundle_root bundle_name ext embedded_id own_helper_only own_lower id_lower
++    mole_ascii_lowercase own_lower "$primary_bundle_id"
+     while IFS= read -r -d '' info; do
+         scanned=$((scanned + 1))
+         [[ $scanned -le $max_info_plists ]] || break
+@@ -1779,12 +1780,16 @@ _mole_uninstall_embedded_bundle_ids() {
+         # Extensions are ASCII; an unexpected byte only fails the match below.
+         mole_ascii_lowercase ext "${bundle_name##*.}"
+ 
++        # A helper app anywhere else (Electron keeps them in Frameworks) counts
++        # only under the app's own <bundle id>.helper name: an app may embed
++        # another product whole.
++        own_helper_only=false
+         case "$ext" in
+             xpc | appex) ;;
+             app)
+                 case "$bundle_root" in
+                     "$app_path/Contents/Library/LoginItems/"* | "$app_path/Contents/Preferences/"*) ;;
+-                    *) continue ;;
++                    *) own_helper_only=true ;;
+                 esac
+                 ;;
+             *) continue ;;
+@@ -1793,6 +1798,10 @@ _mole_uninstall_embedded_bundle_ids() {
+         embedded_id=$(plutil -extract CFBundleIdentifier raw "$info" 2> /dev/null || true)
+         mole_is_reverse_dns_bundle_id "$embedded_id" || continue
+         [[ "$embedded_id" == "$primary_bundle_id" ]] && continue
++        if [[ "$own_helper_only" == true ]]; then
++            mole_ascii_lowercase id_lower "$embedded_id"
++            [[ "$id_lower" == "$own_lower.helper" || "$id_lower" == "$own_lower.helper."* ]] || continue
++        fi
+         # Shared framework services are not owned by every app that embeds them.
+         case "$embedded_id" in
+             org.sparkle-project.*)
+@@ -2648,6 +2657,12 @@ find_app_files() {
+         fi
+         while IFS= read -r embedded_id; do
+             [[ -n "$embedded_id" ]] || continue
++            # The helper keeps a shader cache beside the app's in the user's
++            # Darwin cache root; the prefix keeps a shared service's out.
++            if [[ -n "${darwin_cache_root:-}" && "$embedded_id" == "$bundle_id".* &&
++                -e "$darwin_cache_root/$embedded_id" && ! -L "$darwin_cache_root/$embedded_id" ]]; then
++                files_to_clean+=("$darwin_cache_root/$embedded_id")
++            fi
+             for embedded_candidate in \
+                 "$HOME/Library/Application Scripts/$embedded_id" \
+                 "$HOME/Library/Application Support/FileProvider/$embedded_id" \
+```
+
+**File**: `tests/uninstall_naming_variants.bats` (modified, +32/-0)
+```diff
+@@ -229,6 +229,38 @@ EOF
+     [[ "$output" != *"tr forked"* ]]
+ }
+ 
++@test "find_app_files takes the app's own helper data and no other embedded app's" {
++    local app="$HOME/Applications/Helped.app" id
++    for id in com.example.helped.helper com.example.helped.Helper.GPU com.example.helped.other com.other.product; do
++        mkdir -p "$app/Contents/Frameworks/$id.app/Contents"
++        printf '<?xml version="1.0" encoding="UTF-8"?><plist version="1.0"><dict><key>CFBundleIdentifier</key><string>%s</string></dict></plist>\n' \
++            "$id" > "$app/Contents/Frameworks/$id.app/Contents/Info.plist"
++        mkdir -p "$HOME/Library/Caches/$id" "$HOME/Library/HTTPStorages/$id" "$HOME/darwin/C/$id"
++        mkdir -p "$HOME/Library/Preferences"
++        : > "$HOME/Library/Preferences/$id.plist"
++    done
++    # A name alone proves nothing: this helper is not in the bundle.
++    mkdir -p "$HOME/Library/Caches/com.example.helped.helper.absent"
++
++    run env HOME="$HOME" APP="$app" PROJECT_ROOT="$PROJECT_ROOT" /bin/bash --noprofile --norc <<'EOF'
++set -euo pipefail
++source "$PROJECT_ROOT/lib/core/common.sh"
++mole_darwin_user_cache_root() { printf '%s\n' "$HOME/darwin/C"; }
++find_app_files "com.example.helped" "Helped" "$APP"
++EOF
++
++    [ "$status" -eq 0 ] || return 1
++    for id in com.example.helped.helper com.example.helped.Helper.GPU; do
++        grep -Fxq "$HOME/Library/Caches/$id" <<< "$output" || return 1
++        grep -Fxq "$HOME/Library/HTTPStorages/$id" <<< "$output" || return 1
++        grep -Fxq "$HOME/Library/Preferences/$id.plist" <<< "$output" || return 1
++        grep -Fxq "$HOME/darwin/C/$id" <<< "$output" || return 1
++    done
++    [[ "$output" != *"com.example.helped.other"* ]] || return 1
++    [[ "$output" != *"com.other.product"* ]] || return 1
++    [[ "$output" != *"helper.absent"* ]]
++}
++
+ @test "find_app_files detects vendor-nested Application Support directories" {
+     mkdir -p "$HOME/Library/Application Support/Avid/Sibelius"
+     mkdir -p "$HOME/Library/Application Support/OtherVendor/Sibelius"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2750** (2026-12-27): fix(status): keep GPU clock counters out of process memory (@Kelpy2004)
-- **PR #2749** (2026-12-27): fix(completion): keep paths with spaces in one word in Bash (@lorenzespinosa)
-- **PR #2748** (2026-12-27): fix(status): keep Linux hardware capacities in sync with the dashboard (@taogezhizun)
-- **PR #2746** (2026-12-27): fix(status): read GPU usage from the driver on Apple Silicon (@jsiu93)
-- **PR #2744** (2026-12-27): fix(status): ignore send-only system tunnels (@r266-tech)
-- **PR #2743** (2026-12-27): perf(status): rank the top five processes in one allocation (@ningy904-debug)
+- **PR #2853** (2026-12-31): fix(analyze): refresh parent sizes after rescanning a folder on Windows (@taogezhizun)
+- **PR #2847** (2026-12-31): perf(core): skip loading POSIX for non-terminal Perl timeouts on macOS (@vengveng)
+- **PR #2846** (2026-12-31): perf(uninstall): skip tr when lowercasing names in the C locale (@vengveng)
+- **PR #2844** (2026-12-31): perf(uninstall): scan up to four package receipts at a time (@vengveng)
+- **PR #2843** (closed): feat(ai): add mo ai to audit and clean local AI tool caches, sessions, and stale daemons (@ctkqiang)
+- **PR #2842** (2026-12-31): fix(analyze): refresh parent sizes after rescanning a folder on Linux (@taogezhizun)
 
 ---
 
@@ -3120,37 +2602,6 @@ Sync five safety fixes across Clean, Whitelist, and Uninstall:
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. clean): match whitelist entries across the /private links
-
-**RULE**:
-When implementing operations in `.claude/references/clean-details.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tw93/Mole. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `837d6ba8`: clean): match whitelist entries across the /private links. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Shell data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/references/clean-details.md`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```shell
-// Verified production-grade fix pattern:
-- **A target under `/tmp`, `/var` or `/etc` is matched under its `/private` spelling too, and the reverse** (`is_path_whitelisted`): the three are links into `/private`, scans report either spelling, and an entry written `/var/log/keep` kept nothing under `/private/var/log`. The target is respelled, not the entry, whose glob may sit in the segment that differs (`/private/*`, `/v*/log/keep`). `load_mole_whitelist` accepts `/var/db` entries, since clean removes diagnostics and power logs there. Locked by `is_path_whitelisted reads /tmp, /var and /etc as their /private targets`, `load_mole_whitelist keeps a /var/db entry that clean could otherwise remove` and `safe_find_delete keeps a file whitelisted through a /private alias` in `tests/manage_whitelist.bats`.
-```
-
-**NEGATIVE CONSTRAINT**:
-```shell
-// Induced defect failure mode:
-// Defect-prone omission of boundary validation
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `837d6ba8` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

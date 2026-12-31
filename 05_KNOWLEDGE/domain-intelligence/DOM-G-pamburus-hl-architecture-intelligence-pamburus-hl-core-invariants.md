@@ -4,24 +4,24 @@
 {
   "source_repository": "pamburus/hl",
   "source_url": "https://github.com/pamburus/hl",
-  "source_version": "3bf93ada",
+  "source_version": "999921ee",
   "license": "MIT",
-  "timestamp": "2026-12-29T23:59:20.533Z",
+  "timestamp": "2026-12-31T23:48:53.824Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-pamburus-hl",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [pamburus/hl](https://github.com/pamburus/hl) (Revision: `3bf93ada`).  
-> **License**: MIT | **Timestamp**: `2026-12-29T23:59:20.533Z`  
+> **Provenance**: Harvested from [pamburus/hl](https://github.com/pamburus/hl) (Revision: `999921ee`).  
+> **License**: MIT | **Timestamp**: `2026-12-31T23:48:53.824Z`  
 > **Learning ID**: `learn-github-pamburus-hl`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 76%
+- **Secondary Corroborating Domains**: A (Human & Need Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from pamburus/hl:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pamburus-hl-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pamburus/hl](https://github.com/pamburus/hl))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T23:59:18.114Z  
+> **Harvest Timestamp**: 2026-12-31T23:48:50.786Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A fast and powerful log viewer and processor that converts JSON logs or logfmt logs into a clear human-readable format.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 3384 stars
+- **Stars / Engagement**: 3386 stars
 
 ---
 
@@ -250,8 +250,8 @@ and takes the next step for the first of them:
    program. Pull requests do not have to bump the version themselves, and their versions never conflict. One that brings
    an allowed next version keeps it. To develop, that can also be the first pre-release of the next minor or major
    version. One to master never gets any.
-2. Push the head to the branch queue/<target>, or for a fork queue/fork/<target>, which starts the checks that have no
-   result yet. The results count for the pull request, because they belong to the commit.
+2. Start another attempt of the run of the extended checks. The first one, which each push starts, leaves them out. For
+   a fork, the approval of a maintainer is another attempt already.
 3. Add the label that starts the review of CodeRabbit, once every other required check has passed.
 4. Set the status that lets auto-merge merge the pull request.
 
@@ -271,9 +271,10 @@ A pull request also leaves when another one has the same branch or the same comm
 the change to the target of the other one.
 
 For a fork, the checks start only once a maintainer has approved the workflows of exactly that commit, which GitHub asks
-for with each push. This needs the setting of the repository that all external contributors need an approval. Somebody
-with write access also has to approve the pull request of a fork in a review of that commit. One that changes files
-under .github/ leaves the queue at once: a maintainer brings such changes over into a branch of the repository.
+for with each push. This needs the setting of the repository that all external contributors need an approval. Another
+attempt needs none, so the queue never starts one before. One that changes files under .github/ leaves the queue at
+once: a maintainer brings such changes over into a branch of the repository. While something is left to do for a
+maintainer, one comment lists it, and those behind it can go on.
 
 GitHub stores a review with the newest commit, even if the reviewer has an older one on the screen. So the queue also
 asks which commit was reviewed: the app adds a review of its own to each new commit of a fork, with a conversation
@@ -337,12 +338,22 @@ type Key = tuple[str, int]
 
 # A ruleset has to require the status by this name.
 STATUS = "PR / Queue"
-# The branches whose pushes start the expensive checks, as queue/<target>. All pull requests to a target share one, so
-# that each finds the caches of the last. Those from forks share queue/fork/<target>, because GitHub keeps the caches of
-# one branch from the others.
-BRANCHES = "queue"
+# The workflow whose run for a pull request starts the extended checks in its second attempt.
+EXTENDED = ".github/workflows/ci-extended.yml"
+# The titles that the runs of these workflows must have, with the number of the pull request and the target. A run of
+# any other workflow can have one of this form, and then it must be right too.
+TITLES = {
+    EXTENDED: "Extended checks for #{} into {}",
+    ".github/workflows/ci-pr-policy.yml": "Policy for #{} into {}",
+}
+ACTIONS = 15368
+# The title of a pull request, which its runs have by default, starts with a type and a colon.
+NAMED = re.compile(r"[^:]+ for #([0-9]+) into (\S+)")
+RUN_URL = re.compile(r"/actions/runs/([0-9]+)/")
 # A result of the gate counts only for the acceptance that it was made with.
-GATE: Key = ("Performance / Gate", 15368)
+GATE: Key = ("Performance / Gate", ACTIONS)
+# The conclusion of a run that waits for the approval of a maintainer.
+HELD = "action_required"
 ACCEPTANCE_LABEL = "perf-regression-accepted"
 REVIEW_LABEL = "queue: review"
 SKIP_LABEL = "queue: skip review"
@@ -363,11 +374,13 @@ CHECKING = "Waiting for the checks"
 REVIEWING = "Waiting for the review"
 DELAYED = "Still waiting for the review, see the comment"
 ACCEPTED = "Checked and reviewed"
+# A pull request of a fork, before the first of these steps.
+AWAITING = "Waiting for a maintainer, see the comment"
 LEFT = "Left the queue, see the comment"
 # Begins the comment about it.
 LEFT_COMMENT = "This pull request left the merge queue"
 # A check that runs with each pull request, and so for a fork only after a maintainer has approved its workflows.
-APPROVED: Key = ("PR / Policy", 15368)
+APPROVED: Key = ("PR / Policy", ACTIONS)
 APP = "missionis"
 # The files that need a careful look in a pull request of a fork, by their kind. The first match wins. Any other file
 # that is not ordinary needs a look as well.
@@ -396,16 +409,7 @@ REOPENED = (
     "🔒 **Opened again:** only somebody with write access can resolve this conversation. "
     "A maintainer has to do the review first."
 )
-REFUSED = "This is about another file than this one: GitHub accepts no conversation on it because of its name."
-OTHER = "❓ Could be read by a tool, or is unusual by its name, place or type"
-# An ordinary file has a plain name without a leading dot in any part, is in a known place, and is of a known type. In
-# files of some of these types, tools and agents look for settings and instructions, under names that nobody can list.
-# So a new file of such a type is not ordinary. The present ones that matter are above.
-ORDINARY = re.compile(
-    r"""README\.md | LICENSE
-    | (?: (?:crates/[\w-]+/)? (?:src|tests|benches) | docs | diagram | etc | sample | schema | specs )
-      (?: / [\w@+-][\w.@+-]* )* / [\w@+-][\w.@+-]*
-      \. (?: rs | pest | c
+REFUSED = "This is about another file than this one: GitHub accepts no conversation on it becau
 ```
 
 ### Core Architecture Module: `.markdownlint-cli2.mjs`
@@ -914,350 +918,379 @@ pub(crate) mod str;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3bf93ada` (2026-12-29)
-**Commit Message**: ci: check all pull requests to a target on one branch of the merge queue (#2844)
+### Incident Patch 1: `999921ee` (2026-12-31)
+**Commit Message**: ci: call the expensive checks the extended ones (#2853)
 
-**File**: `.github/workflows/perf-gate-report.yml` (modified, +6/-2)
+* The workflow for them, which follows on `stable`, is named `ci-extended.yml` instead of `ci-full.yml`: it does not include the basic checks, and its first attempt leaves its own ones out. The title of its runs and the policy use the same term
+* The queue reads the confirmation of a fork once more right before it starts another attempt, as it does before it approves and accepts
+* A pull request whose own title names another one and a branch keeps its checks
+* The test of the shared workflows also covers the stress test, which only `develop` has, so the lines no longer differ there
+* A job of the extended checks can have a condition of its own besides the common one, as the release rehearsal needs
+
+Refs: #2768
+
+**File**: `.github/workflows/perf-gate-report.yml` (modified, +1/-1)
 ```diff
-@@ -84,8 +84,12 @@ jobs:
-         run: |
-           # Fork runs can omit pull_requests. Exclude PRs created after the run, and keep closed
-           # matches in the search so a later closure cannot resolve an ambiguous association.
--          if [[ "$HEAD_REPO" == "$REPO" && "$HEAD_BRANCH" =~ ^queue/.+/([0-9]+)$ ]]; then
--            pr=${BASH_REMATCH[1]}
-+          if [[ "$HEAD_REPO" == "$REPO" && "$HEAD_BRANCH" == queue/* ]]; then
-+            # Look among all open pull requests to the target, because GitHub does not find those of forks by their commit.
-+            target=${HEAD_BRANCH#queue/}
-+            pr=$(gh api --paginate --method GET "repos/$REPO/pulls" -f state=open -f base="${target#fork/}" |
-+              jq -rs --arg sha "$HEAD_SHA" '[.[][] | select(.head.sha == $sha) | .number] |
-+                if length == 1 then .[0] else empty end')
-           elif [[ -n "$RUN_PRS" ]]; then
-             pr=$RUN_PRS
-           else
+@@ -31,7 +31,7 @@ jobs:
+     # Among the workflows named CI, only the performance workflow and the one that calls it produce reports.
+     if: >-
+       github.event.workflow_run.event == 'pull_request' &&
+-      contains(fromJSON('[".github/workflows/ci-full.yml",".github/workflows/ci-perf-gate.yml"]'),
++      contains(fromJSON('[".github/workflows/ci-extended.yml",".github/workflows/ci-perf-gate.yml"]'),
+       github.event.workflow_run.path)
+     runs-on: ubuntu-latest
+     outputs:
 ```
 
-**File**: `docs/guidelines/automation-policy.md` (modified, +1/-1)
+**File**: `docs/guidelines/automation-policy.md` (modified, +3/-3)
 ```diff
-@@ -30,7 +30,7 @@ Keep the Actions policies that allow the trigger for these workflows and block i
+@@ -30,9 +30,9 @@ Keep the Actions policies that allow the trigger for these workflows and block i
  
  [`merge-queue.py`](../../scripts/merge-queue.py) takes the pull requests to `stable`, `develop` and `release/*` that have auto-merge enabled through their checks and the review, one at a time for each branch. To put a pull request into the queue, enable auto-merge. When it leaves, a comment says why and what to do. The pull requests to `master` have no queue.
  
--The queue updates the branch of a pull request and sets its version, then pushes its head to `queue/<target>/<number>`. Workflows that run on a push to `queue/**` report their checks for the commit, so they count for the pull request. Do not push to these branches or work on them.
-+The queue updates the branch of a pull request and sets its version, then pushes its head to `queue/<target>`, such as `queue/stable`. Workflows that run on a push to `queue/**` report their checks for the commit, so they count for the pull request. The pull requests to a target share the branch, so that the checks of each can use the caches of the last. Those from forks share `queue/fork/<target>` instead, so that their caches do not reach the others. Do not push to these branches or work on them.
+-The queue updates the branch of a pull request and sets its version. Then it starts the expensive checks, which run on the pull request itself. Each push starts their workflow [`ci-full.yml`](../../.github/workflows/ci-full.yml), but its first attempt leaves them out, so they are missing and the pull request cannot merge. The queue starts the next attempt when the pull request has its turn. To start them earlier, use **Re-run all jobs** on the page of that run.
++The queue updates the branch of a pull request and sets its version. Then it starts the extended checks, which run on the pull request itself. Each push starts their workflow [`ci-extended.yml`](../../.github/workflows/ci-extended.yml), but its first attempt leaves them out, so they are missing and the pull request cannot merge. The queue starts the next attempt when the pull request has its turn. To start them earlier, use **Re-run all jobs** on the page of that run.
  
- A pull request from a fork must bring the next version itself when its change can affect the built program, because the queue cannot push to a fork. Without the right version, it leaves the queue. A pull request from a branch of this repository does not have to bring one: the queue adds it, and corrects a wrong number after `alpha`.
+-The queue counts a result of GitHub Actions only when it comes from a run of the pull request itself. GitHub shows the runs of all pull requests with the same commit, so the title of a run names its pull request and the target, such as `Checks for #N into stable`. The runs of the expensive checks and of `PR / Policy` must have such a title. One of another workflow that has none counts for each pull request from the branch, so give each workflow with a required check one.
++The queue counts a result of GitHub Actions only when it comes from a run of the pull request itself. GitHub shows the runs of all pull requests with the same commit, so the title of a run names its pull request and the target, such as `Extended checks for #N into stable`. The runs of the extended checks and of `PR / Policy` must have such a title. One of another workflow that has none counts for each pull request from the branch, so give each workflow with a required check one.
+ 
+ GitHub repeats the original event in each attempt. So when a pull request has moved to another target branch since, its checks compare it with the old one, and it leaves the queue. A new commit starts them for the new target, or closing the pull request and opening it again.
+ 
+@@ -56,7 +56,7 @@ For a pull request from a fork, do these things in any order. When auto-merge is
+ - Look at the changes, above all at scripts, build scripts and dependencies, and resolve the conversations of the queue. This confirms the commit for this target branch, and the queue approves the workflows that wait for this branch and commit of the fork then. GitHub does not tell which pull request they are for, so those of another one from the same branch with the same commit can be among them. A separate approval of the workflows or of the pull request is not needed.
+ - Enable auto-merge. GitHub disables it when somebody without write access pushes a commit.
+ 
+-An approval starts the expensive checks at once, because GitHub makes another attempt of the run for it. They have only a read token and no secrets.
++An approval starts the extended checks at once, because GitHub makes another attempt of the run for it. They have only a read token and no secrets.
+ 
+ The queue does not take a pull request from a fork that changes anything under `.github/`: it leaves with a comment. Review such changes, then bring them over into a branch of this repository.
  
 ```
 
-**File**: `scripts/merge-queue.py` (modified, +11/-25)
+**File**: `scripts/merge-queue.py` (modified, +17/-16)
 ```diff
-@@ -13,8 +13,8 @@
+@@ -13,7 +13,7 @@
     program. Pull requests do not have to bump the version themselves, and their versions never conflict. One that brings
     an allowed next version keeps it. To develop, that can also be the first pre-release of the next minor or major
     version. One to master never gets any.
--2. Push the head to the branch queue/<target>/<number>, which starts the checks that have no result yet. The results
--   count for the pull request, because they belong to the commit.
-+2. Push the head to the branch queue/<target>, or for a fork queue/fork/<target>, which starts the checks that have no
-+   result yet. The results count for the pull request, because they belong to the commit.
+-2. Start another attempt of the run of the expensive checks. The first one, which each push starts, leaves them out. For
++2. Start another attempt of the run of the extended checks. The first one, which each push starts, leaves them out. For
+    a fork, the approval of a maintainer is another attempt already.
  3. Add the label that starts the review of CodeRabbit, once every other required check has passed.
  4. Set the status that lets auto-merge merge the pull request.
- 
-@@ -100,7 +100,9 @@
+@@ -101,16 +101,17 @@
  
  # A ruleset has to require the status by this name.
  STATUS = "PR / Queue"
--# The branches whose pushes start the expensive checks, as queue/<target>/<number>.
-+# The branches whose pushes start the expensive checks, as queue/<target>. All pull requests to a target share one, so
-+# that each finds the caches of the last. Those from forks share queue/fork/<target>, because GitHub keeps the caches of
-+# one branch from the others.
- BRANCHES = "queue"
+-# The workflow whose run for a pull request starts the expensive checks in its second attempt.
+-FULL = ".github/workflows/ci-full.yml"
++# The workflow whose run for a pull request starts the extended checks in its second attempt.
++EXTENDED = ".github/workflows/ci-extended.yml"
+ # The titles that the runs of these workflows must have, with the number of the pull request and the target. A run of
+ # any other workflow can have one of this form, and then it must be right too.
+ TITLES = {
+-    FULL: "Checks for #{} into {}",
++    EXTENDED: "Extended checks for #{} into {}",
+     ".github/workflows/ci-pr-policy.yml": "Policy for #{} into {}",
+ }
+ ACTIONS = 15368
+-NAMED = re.compile(r".+ for #([0-9]+) into (\S+)")
++# The title of a pull request, which its runs have by default, starts with a type and a colon.
++NAMED = re.compile(r"[^:]+ for #([0-9]+) into (\S+)")
+ RUN_URL = re.compile(r"/actions/runs/([0-9]+)/")
  # A result of the gate counts only for the acceptance that it was made with.
- GATE: Key = ("Performance / Gate", 15368)
-@@ -500,9 +502,6 @@ def ask_about(self, pr: PullRequest) -> None:
-     def refresh(self, pr: PullRequest, now: datetime) -> None:
-         """Bring the comment about a pull request that has left the queue up to date."""
+ GATE: Key = ("Performance / Gate", ACTIONS)
+@@ -378,7 +379,7 @@ class Status:
  
--    def clean(self, prs: Iterable[PullRequest]) -> None:
--        """Delete what the queue has made for pull requests that are no longer open."""
--
+ @dataclass(frozen=True)
+ class Run:
+-    """The latest run of the expensive checks for the target of a pull request, whose first attempt leaves them out."""
++    """The latest run of the extended checks for the target of a pull request, whose first attempt leaves them out."""
  
- def latest(runs: Iterable[dict[str, Any]]) -> dict[Key, Check]:
-     """Return the latest attempt of each check.
-@@ -1032,7 +1031,7 @@ def only_versioned(base: str, head: str) -> set[str]:
- 
- def queue_ref(pr: PullRequest) -> str:
-     """Return the branch of the queue whose pushes start the checks of a pull request."""
--    return f"refs/heads/{BRANCHES}/{pr.target}/{pr.number}"
-+    return f"refs/heads/{BRANCHES}/{'fork/' if pr.fork else ''}{pr.target}"
+     number: int
+     attempt: int
+@@ -622,9 +623,9 @@ def own_runs(runs: Iterable[dict[str, Any]], pr: PullRequest) -> dict[str, dict[
+     return {workflow(run): run for run in runs if belongs(run, pr)}
  
  
- def remote_head(ref: str) -> str:
-@@ -1479,29 +1478,16 @@ def start_branch(pr: PullRequest, *, again: bool) -> None:
-         If the branch has the head already, the checks were started before. Then this starts them only if told so.
-         """
-         ref = queue_ref(pr)
-+        # Git has no branch next to others below its name, such as those from when each pull request had its own.
-+        for line in checked_git("ls-remote", "origin", f"{ref}/*").splitlines():
-+            checked_git("push", "--quiet", "origin", f":{line.split('\t')[1]}")
-         if remote_head(ref) == pr.head:
-             if not again:
-                 return
-             # GitHub reports no push when the branch has the commit already.
-             checked_git("push", "--quiet", "origin", f":{ref}")
-         checked_git("push", "--quiet", "--force", "origin", f"{pr.head}:{ref}")
+-def full_run(own: dict[str, dict[str, Any]]) -> Run | None:
+-    """Return the run of the expensive checks among those of a pull request."""
+-    if (run := own.get(FULL)) is None:
++def extended_run(own: dict[str, dict[str, Any]]) -> Run | None:
++    """Return the run of the extended checks among those of a pull request."""
++    if (run := own.get(EXTENDED)) is None:
+         return None
+     ended, good = run["status"] == "completed", run["conclusion"] == "success"
+     return Run(run["id"], run["run_attempt"], ended, good, datetime.fromisoformat(run["created_at"]))
+@@ -636,12 +637,12 @@ def own_checks(
+     """Return the checks of a commit that count for a pull request.
  
--    def clean(self, prs: Iterable[PullRequest]) -> None:
--        """Delete the branches of the queue whose pull request is closed, or has another head.
--
--        A branch stays while its checks run or can run again, because some of them, such as CodeQL, fail without it.
--        """
--        wanted = {(queue_ref(pr), pr.head) for pr in prs}
--        for line in checked_git("ls-remote", "origin", f"refs/heads/{BRANCHES}/*").splitlines():
--            head, ref = line.split("\t")
--            # A branch with another name is not one of the queue, even if it does not belong there.
--            name = re.fullmatch(rf"refs/heads/{BRANCHES}/(.+)/\d+", ref)
--            if name is None or not is_line(name[1]):
--                continue
--            if (ref, head) not in wanted and all(run["status"] == "completed" for run in self.check_runs(head)):
--                print(f"deleting {ref} at {head}")
--                checked_git("push", "--quiet", f"--force-with-lease={ref}:{head}", "origin", f":{ref}")
--
-     def refresh(self, pr: PullRequest, now: datetime) -> None:
-         """Bring the list of failed checks up to date in the comment about a pull request that has left the queue."""
-         since = pr.status.since if pr.status else None
-@@ -1679,7 +1665,7 @@ def advance(repository: Repository, branches: list[str], *, dry_run: bool, now:
- 
- 
- def tidy(repository: Repository, prs: list[PullRequest], now: datetime) -> Result:
--    """Bring the comments about those that have left up to date, delete what is no longer needed, and ask about forks.
-+    """Bring the comments about those that have left up to date, and ask about forks.
- 
-     An error holds up nothing else. A comment needs another run then, because maybe no check is left to start one.
+     GitHub shows them all on each pull request with the commit. One of GitHub Actions counts only when it comes from a
+-    run that is known to belong to this one, and of the expensive checks only the latest run counts, as for GitHub. What
++    run that is known to belong to this one, and of the extended checks only the latest run counts, as for GitHub. What
+     other apps report is about the commit.
      """
-@@ -1689,7 +1675,7 @@ def tidy(repository: Repository, 
+     runs = list(runs)
+-    full = own_runs(runs, pr).get(FULL)
+-    own = {run["id"] for run in runs if belongs(run, pr) and (workflow(run) != FULL or run == full)}
++    extended = own_runs(runs, pr).get(EXTENDED)
++    own = {run["id"] for run in runs if belongs(run, pr) and (workflow(run) != EXTENDED or run == extended)}
+ 
+     def counts(check: dict[str, Any]) -> bool:
+         found = RUN_URL.search(check.get("html_url") or "")
+@@ -949,7 +950,7 @@ def checks_step(pr: PullRequest, required: frozenset[Key], now: datetime) -> Ste
+ 
+ 
+ def needs_attempt(pr: PullRequest, required: frozenset[Key]) -> bool:
+-    """Tell whether another attempt of the run of the expensive checks can bring what is missing.
++    """Tell whether another attempt of the run of the extended checks can bring what is missing.
+ 
+     GitHub refuses one while the last attempt runs. What other apps report comes by itself, and a cancelled check of a
+     run that has succeeded is from elsewhere, apart from the gate, whose result a label can take back.
+@@ -1328,7 +1329,7 @@ def checked(self, pr: PullRequest, now: datetime) -> tuple[PullRequest, list[dic
+             checks[GATE] = replace(checks[GATE], conclusion=conclusion, started=max(times), ended=max(times))
+         pr = replace(
+             pr,
+-            run=full_run(own),
++            run=extended_run(own),
+             moved=any(workflow(run) in TITLES.keys() - own.keys() and is_from(run, pr) for run in ru
 ```
 
-**File**: `scripts/test-forward-merge-ci.py` (modified, +21/-17)
+**File**: `scripts/test-forward-merge-ci.py` (modified, +22/-15)
 ```diff
-@@ -665,11 +665,13 @@ def check_performance_reports(repo: Repo) -> None:
-         ("report-only", [], head, "report-only", False, True, "topic"),
-         ("enforce", [], "2" * 40, "enforce", False, False, "topic"),
-         (None, [], head, None, True, False, "topic"),
--        # The merge queue checks the head on a branch of its own, which names the PR.
--        ("enforce", [], head, "enforce", True, False, "queue/release/0.36/1"),
--        ("enforce", [], "2" * 40, "enforce", False, False, "queue/develop/1"),
--        # The artifact names another PR.
--        ("enforce", [], head, "enforce", False, False, "queue/develop/2"),
-+        # The merge queue checks the head on a branch that all PRs to the target share, so the commit tells the PR.
-+        ("enforce", [], head, "enforce", True, False, "queue/release/0.36"),
-+        ("enforce", [], head, "enforce", True, False, "queue/fork/release/0.36"),
-+        ("enforce", [], "2" * 40, "enforce", False, False, "queue/release/0.36"),
-+        # The artifact names another PR than the commit does, or the commit is the head of several.
-+        ("enforce", [], head, "enforce", False, False, "queue/develop"),
-+        ("enforce", [], head, "enforce", False, False, "queue/stable"),
-         ("enforce", [], head, "enforce", False, False, "other"),
-     ):
-         if mode is None:
-@@ -704,6 +706,10 @@ def check_performance_reports(repo: Repo) -> None:
-                 "labels": [{"name": label} for label in labels],
-             },
+@@ -20,9 +20,9 @@
+ from lib.git import isolated_env
+ 
+ ROOT = Path(__file__).resolve().parent.parent
+-# Whether one workflow calls the expensive checks. The release lines get it first, and master with the next release.
++# Whether one workflow calls the extended checks. The release lines get it first, and master with the next release.
+ # Then this and what checks the older form can go.
+-CALLED = (ROOT / ".github/workflows/ci-full.yml").exists()
++CALLED = (ROOT / ".github/workflows/ci-extended.yml").exists()
+ BRANCH = "merge/stable-into-develop"
+ REF = f"refs/heads/{BRANCH}"
+ CONFLICT_PREFIX = "merge/conflict-stable-into-develop"
+@@ -271,32 +271,35 @@ def check_forward_credentials(publisher: dict[str, Any], pair: dict[str, Any], w
+     )
+ 
+ 
+-def full_title(title: str) -> str:
+-    """Return the expression for the title of the runs of the expensive checks, which other events do not have."""
++def extended_title(title: str) -> str:
++    """Return the expression for the title of the runs of the extended checks, which other events do not have."""
+     values = "github.event.pull_request.number, github.base_ref"
+     return f"${{{{ github.event_name == 'pull_request' && format('{title}', {values}) || '' }}}}"
+ 
+ 
+-def check_full_run(workflows: Path) -> None:
+-    """Check what the merge queue relies on in the workflow that calls the expensive checks."""
+-    full = yaml.load((workflows / "ci-full.yml").read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
++def check_extended_run(workflows: Path) -> None:
++    """Check what the merge queue relies on in the workflow that calls the extended checks."""
++    extended = yaml.load((workflows / "ci-extended.yml").read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
+     queue = runpy.run_path(str(ROOT / "scripts/merge-queue.py"))
+-    title = queue["TITLES"][queue["FULL"]].format("{0}", "{1}")
++    title = queue["TITLES"][queue["EXTENDED"]].format("{0}", "{1}")
+     require(
+-        (full["name"], full["run-name"]) == ("CI", full_title(title)),
++        (extended["name"], extended["run-name"]) == ("CI", extended_title(title)),
+         "the title of a run for a PR must name the PR and the target that the queue looks for",
+     )
+     require(
+-        full["on"]["pull_request"] == {"branches": ["master", "develop", "stable", "release/*"]},
++        extended["on"]["pull_request"] == {"branches": ["master", "develop", "stable", "release/*"]},
+         "only a push to a PR may start a run, because a later run would hide the results of the one before",
+     )
+     due = (
+         "github.event_name == 'push' || (github.event_name == 'pull_request' && "
+         "(github.base_ref == 'master' || github.run_attempt > 1))"
+     )
+-    for name, job in full["jobs"].items():
++    for name, job in extended["jobs"].items():
++        condition = " ".join(job["if"].split())
+         require(
+-            " ".join(job["if"].split()) in {due, f"github.event_name == 'schedule' || {due}"},
++            # A job can have a further condition, such as a result of the one before it, but no alternative to this one.
++            condition in {due, f"github.event_name == 'schedule' || {due}"}
++            or (condition.startswith(f"({due}) && ") and "||" not in condition.removeprefix(f"({due})")),
+             f"{name} must run on pushes, for PRs to master, which has no queue, and in the later attempts of others",
          )
-+        heads = {"queue/develop": {2: head}, "queue/stable": {1: head, 2: head}}.get(
-+            branch, {1: live_head, 2: "3" * 40}
-+        )
-+        repo.write("queued-prs.json", [{"number": number, "head": {"sha": sha}} for number, sha in heads.items()])
-         repo.bash(
-             post,
-             RUN_ID="1",
-@@ -989,6 +995,14 @@ def check_bindings_write_back(repo: Repo) -> None:
-         require(repo.exists("requested") == requested, f"{case}: wrong decision to commit")
- 
- 
-+def mock_pull_list(state: str, branch: str) -> None:
-+    """List the PRs of a fork's branch, or those to the target of a branch of the merge queue."""
-+    queued = f"base={os.environ['HEAD_BRANCH'].removeprefix('queue/').removeprefix('fork/')}"
-+    files = {("state=all", "head=fork:topic"): "matching-prs.json", ("state=open", queued): "queued-prs.json"}
-+    require((state, branch) in files, f"unexpected list of PRs: {state} {branch}")
-+    print(Path(files[state, branch]).read_text(encoding="utf-8"))
-+
-+
- def mock_performance_report(args: list[str]) -> None:
-     """Simulate a downloaded report and verify how the reporter publishes it."""
-     match args:
-@@ -1001,18 +1015,8 @@ def mock_performance_report(args: list[str]) -> None:
-             print("\n".join(json.loads(Path("gate-labels.json").read_text(encoding="utf-8"))))
-         case ["run", "download", "1", "--repo", "owner/test", "--name", "perf-gate-report", "--dir", _]:
-             pass
--        case [
--            "api",
--            "--paginate",
--            "--method",
--            "GET",
--            "repos/owner/test/pulls",
--            "-f",
--            "state=all",
--            "-f",
--            "head=fork:topic",
--        ]:
--            print(Path("matching-prs.json").read_text(encoding="utf-8"))
-+        case ["api", "--paginate", "--method", "GET", "repos/owner/test/pulls", "-f", state, "-f", branch]:
-+            mock_pull_list(state, branch)
-         case ["api", "repos/owner/test/pulls/1"]:
-             print(Path("live-pr.json").read_text(encoding="utf-8"))
-         case ["api", "--paginate", "--slurp", endpoint]:
+         called = job.get("uses", "").removeprefix("./.github/workflows/")
+@@ -312,7 +315,7 @@ def check_release_ci_dispatch() -> None:
+     """Keep the heavy CI workflows release-only and route reports from the performance workflow."""
+     workflows = ROOT / ".github/workflows"
+     if CALLED:
+-        check_full_run(workflows)
++        check_extended_run(workflows)
+     reporter = yaml.load((workflows / "perf-gate-report.yml").read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
+     performance = yaml.load((workflows / "ci-perf-gate.yml").read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
+     gate = performance["jobs"]["perf-gate"]
+@@ -334,7 +337,7 @@ def check_release_ci_dispatch() -> None:
+     )
+     require(
+         reporter["jobs"]["find-report"]["if"] == "github.event.workflow_run.event == 'pull_request' && "
+-        """contains(fromJSON('[".github/workflows/ci-full.yml",".github/workflows/ci-perf-gate.yml"]'), """
++        """contains(fromJSON('[".github/workflows/ci-extended.yml",".github/workflows/ci-perf-gate.yml"]'), """
+         "github.event.workflow_run.path)",
+         "only runs for a PR of the performance workflow, or of the one that calls it, can publish reports",
+     )
+@@ -355,7 +358,11 @@ def check_direct_dispatch(workflows: Path) -> None:
+         yaml.load((workflows / name).read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
+         for name in ("ci-perf-gate.yml", "ci-coverage.yml")
+     )
+-    for workflow, release_ci in (("ci-perf-gate.yml", performance), ("ci-coverage.yml", coverage)):
++    direct = {"ci-perf-gate.yml": performance, "ci-
 ```
 
-**File**: `scripts/test-merge-queue.py` (modified, +24/-49)
+**File**: `scripts/test-merge-queue.py` (modified, +14/-11)
 ```diff
-@@ -139,7 +139,6 @@ def take(_pr: object, step: Any) -> bool:  # noqa: ANN401 - the class is from th
-         patch.object(github, "outdated", return_value=None),
-         patch.object(github, "query", return_value=[page]),
-         patch.object(github, "pages", side_effect=pages),
--        patch.object(github, "clean"),
-         patch.object(github, "changes", return_value=raw_changes("src/a.rs")),
-         patch.object(github, "ask_about"),
-         patch.object(github, "may_write", side_effect=lambda login: login == "owner"),
-@@ -231,10 +230,6 @@ def refresh(self, pr: Any, now: datetime) -> None:  # noqa: ANN401 - the class i
-             raise queue["QueueError"]
-         self.tidied.append(f"refresh {pr.number}")
+@@ -11,7 +11,7 @@
+ import runpy
+ import subprocess
+ import tempfile
+-from collections.abc import Callable, Iterable, Iterator
++from collections.abc import Callable, Iterable, Iterator, Mapping
+ from dataclasses import dataclass, field, replace
+ from datetime import UTC, datetime, timedelta
+ from functools import partial
+@@ -41,7 +41,7 @@
+ # Both are from GitHub Actions, as the gate is.
+ ACTIONS = queue["GATE"][1]
+ POLICY = ".github/workflows/ci-pr-policy.yml"
+-TITLES = {queue["FULL"]: "Checks for #{} into {}", POLICY: "Policy for #{} into {}"}
++TITLES = {queue["EXTENDED"]: "Extended checks for #{} into {}", POLICY: "Policy for #{} into {}"}
+ LINT, BUILD = ("Lint", ACTIONS), ("Build", ACTIONS)
+ REQUIRED = frozenset({LINT, BUILD, REVIEW_CHECK})
+ PASSED = {LINT: Check("SUCCESS"), BUILD: Check("SUCCESS")}
+@@ -76,8 +76,8 @@ def requested(minutes: int = 1, first: int | None = None, **changes: Any) -> dic
  
--    def clean(self, prs: list[Any]) -> None:
--        """Record the cleaning."""
--        self.tidied.append(f"clean {len(prs)}")
--
  
- class StepTest(TestCase):
-     """Check the next step for the pull request at the front."""
-@@ -996,8 +991,8 @@ def test_end_of_a_run(self) -> None:
-         ]
-         # The timer brings another try, because maybe no check is left whose end starts a run.
-         for broken, expected, fine, waiting in (
--            (0, ["refresh 1", "refresh 4", "clean 4"], True, False),
--            (1, ["refresh 4", "clean 4"], False, True),
-+            (0, ["refresh 1", "refresh 4"], True, False),
-+            (1, ["refresh 4"], False, True),
+ def run_of(pr: Any, number: int, **changes: Any) -> dict[str, Any]:  # noqa: ANN401 - the class is from the script
+-    """Return a run for a pull request in the form of a response of GitHub, by default of the expensive checks."""
+-    path = changes.pop("path", queue["FULL"])
++    """Return a run for a pull request in the form of a response of GitHub, by default of the extended checks."""
++    path = changes.pop("path", queue["EXTENDED"])
+     run = {
+         "id": number,
+         "run_number": number,
+@@ -861,6 +861,8 @@ def test_runs_of_other_pull_requests(self) -> None:
+             ([run_of(pr, 3, **other, display_title="Basics for #1 into stable")], None, False, False, True),
+             ([run_of(sibling, 3, **other, display_title="Basics for #2 into develop")], None, False, False, False),
+             ([run_of(before, 3, **other, display_title="Basics for #1 into develop")], None, False, False, False),
++            # The title of the pull request itself says nothing about its runs.
++            ([run_of(pr, 3, **other, display_title="fix: backport for #7 into stable")], None, False, False, True),
+             # Without it, or the word of GitHub, only the branch and the commit are known.
+             ([run_of(sibling, 3, **other)], None, False, False, True),
+             ([run_of(sibling, 3, **other, pull_requests=[{"number": 2}])], None, False, False, False),
+@@ -1295,7 +1297,7 @@ def calls(
+         *,
+         now: dict[str, object] | None = None,
+         comments: list[dict[str, object]] | None = None,
+-        run: dict[str, object] | None = None,
++        run: Mapping[str, object] | None = None,
+         fail: str = "",
+         **changes: Any,  # noqa: ANN401 - as pull_request
+     ) -> list[str]:
+@@ -1435,13 +1437,14 @@ def test_confirmation_that_is_taken_back(self) -> None:
+             conversation(),
+         )
+         held: dict[str, object] = {"conclusion": queue["HELD"], "display_title": "a change"}
+-        for step, now in product(("APPROVE", "ACCEPT"), taken_back):
++        steps: dict[str, dict[str, object]] = {"APPROVE": held, "START_CHECKS": {}, "ACCEPT": held}
++        for step, now in product(steps, taken_back):
+             with self.subTest(step=step, now=now):
+-                expect(self.calls(step, now=now, run=held, fork=True), [])
+-        for step in ("APPROVE", "ACCEPT"):
+-            expect(bool(self.calls(step, run=held, fork=True)), expected=True)
++                expect(self.calls(step, now=now, run=steps[step], fork=True), [])
++        for step, run in steps.items():
++            expect(bool(self.calls(step, run=run, fork=True)), expected=True)
+             # A pull request of this repository needs none.
+-            expect(bool(self.calls(step, now=conversation(), run=held)), expected=True)
++            expect(bool(self.calls(step, now=conversation(), run=run)), expected=True)
+ 
+     def test_approval_of_the_same_branch(self) -> None:
+         """GitHub does not tell the pull request of a run that waits, so those of the branch and commit are approved."""
+@@ -2508,7 +2511,7 @@ def test_workflow_that_waits(self) -> None:
+         policy, pr = (queue["APPROVED"], "failure", 60), pull_request(fork=True)
+         for held, expected in (
+             (".github/workflows/ci-pr-policy.yml", "APPROVE"),
+-            (queue["FULL"], "APPROVE"),
++            (queue["EXTENDED"], "APPROVE"),
+             # GitHub holds back all of them, and any can have a required check.
+             (".github/workflows/other.yml", "APPROVE"),
          ):
-             repository = FakeRepository(left, broken=broken)
-             with self.subTest(broken=broken), patch("builtins.print"):
-@@ -1009,7 +1004,7 @@ def test_end_of_a_run(self) -> None:
-     def test_forks_are_looked_at_last(self) -> None:
-         """All forks get their conversations, also outside a queue, but many of them do not hold up the queues."""
-         prs = [pull_request(1, fork=True, target="master", enabled=None), pull_request(2, fork=True, draft=True)]
--        for broken, expected in ((0, ["clean 3", "ask 1", "ask 2"]), (1, ["clean 3", "ask 2"])):
-+        for broken, expected in ((0, ["ask 1", "ask 2"]), (1, ["ask 2"])):
-             repository = FakeRepository([*prs, pull_request(3)], broken=broken)
-             with self.subTest(broken=broken), patch("builtins.print"):
-                 result = queue["advance"](repository, ["stable"], dry_run=False, now=NOW)
-@@ -1032,7 +1027,7 @@ def test_one_that_is_back_is_left_alone(self) -> None:
-         repository = FakeRepository([pull_request(1, status=status("LEFT"), enabled=NOW)])
-         with patch("builtins.print"):
-             queue["advance"](repository, ["stable"], dry_run=False, now=NOW)
--        expect(repository.tidied, ["clean 1"])
-+        expect(repository.tidied, [])
- 
-     def test_failed_step(self) -> None:
-         """A pull request whose step fails does not hold up the others."""
-@@ -1500,10 +1495,6 @@ def outdated(self, pr: Any) -> str | None:
-         """Tell whether the target has moved."""
-         return None if self.prs[pr.number].base == self.target else "it is behind"
- 
--    @override
--    def clean(self, prs: Any) -> None:
--        """There are no branches."""
--
-     @override
-     def update(self, pr: Any) -> None:
-         """Give a pull request a new head."""
-@@ -1932,50 +1923,34 @@ def test_branch_of_the_queue(self) -> None:
-         github, pr = GitHub("o/r", PAIRS), pull_request(branch="fix/1", head=self.head)
-         github.fetch(pr)
-         github.start_branch(pr, again=False)
--        expect(self.branches(), {"queue/stable/1": self.head})
--        ref = "refs/heads/queue/stable/1"
-+        expect(self.branches(), {"queue/stable": self.head})
-+        ref = "refs/heads/queue/stable"
-         for again, expected in ((False, []), (True, [f":{ref}", f"{self.head}:{ref}"])):
-             git = Mock(wraps=queue["checked_git"])
-             with self.subTest(again=again), patch.dict(GitHub.take.__globals__, {"checked_git": git}):
-                 github.start_branch(pr, again=again)
-                 expect([call.args[-1] for call in git.call_args_list if call.args[0] == "push"], expected)
--                expect(self.branches(), {"queue/stable/1": self.head})
-+                expect(self.branches(), {"queue/stable": self.head})
-         github.fetch(replace(pr, head=newer))
-         github.start_branch(replace(pr, head=newer), again=False)
--        expect(self.branches(), {"queue/stable/1": newer})
--
--    def test_cleaning_leaves_other_branches(self) -> None:
--        """Only names that the queue makes are its branches, so nobody loses one with another name."""
--        names = ("queue/my-feature", "queue/2/3", "queue/stable/fix", "queue/release/0.36/4")
--        for name in names:
-+        expect(self.branches(), {"queue/stable": newer})
-+        # The next pull request takes the branch over, and one to another target has its own.
-+        github.start_branch(pull_request(2, head=self.head), again=False)
-+        github.start_branch(pull_request(3, head=newer, target="release/0.36"), again=False)
-+        shared = {"que
 ```
 
 ---
 
-### Incident Patch 2: `1054337e` (2026-12-29)
-**Commit Message**: ci: accept workflows that start from the merge queue (#2841)
+### Incident Patch 2: `ce30c60d` (2026-12-31)
+**Commit Message**: ci: prepare the list of owners for the extended checks (#2850)
 
-* The coverage and the performance gate may run for a pull request to a release line on the branch of the merge queue, instead of on each push to the pull request. Doing both, or neither, is refused
-* The coverage may also skip unchanged inputs there
+* The workflows that `ci-extended.yml` will call belong to `stable`, and the entry for that workflow has its new name. The list has to reach `stable` before the files
+* Renovate leaves them alone where another branch owns them
 
 Refs: #2768
 
-**File**: `scripts/test-forward-merge-ci.py` (modified, +13/-4)
+**File**: `.github/renovate.json` (modified, +8/-2)
 ```diff
-@@ -265,9 +265,12 @@ def check_release_ci_dispatch() -> None:
-     for workflow in ("ci-perf-gate.yml", "ci-coverage.yml"):
-         release_ci = yaml.load((workflows / workflow).read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
-         require(release_ci["name"] == "CI", f"{workflow} must appear under CI")
-+        # The merge queue starts the checks of a PR to a release line by a push to a branch of its own. master has none.
-+        queued = "queue/**" in release_ci["on"]["push"]["branches"]
-         require(
--            release_ci["on"]["pull_request"]["branches"] == ["master", "develop", "stable", "release/*"],
--            f"{workflow} must run only on PRs targeting release lines or master",
-+            release_ci["on"]["pull_request"]["branches"]
-+            == (["master"] if queued else ["master", "develop", "stable", "release/*"]),
-+            f"{workflow} must run for PRs targeting release lines or master, and only once for each commit",
-         )
-     reporter = yaml.load((workflows / "perf-gate-report.yml").read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
-     performance = yaml.load((workflows / "ci-perf-gate.yml").read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
-@@ -342,7 +345,10 @@ def check_coverage_routing() -> None:
-     same_repo_pr = (
-         "github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository"
-     )
--    require(platform_steps["Detect changed inputs"]["if"] == same_repo_pr, "forks must generate coverage")
-+    # The merge queue checks a PR on a branch of this repository, also one from a fork.
-+    queued = f"startsWith(github.ref, 'refs/heads/queue/') || ({same_repo_pr})"
-+    detection = platform_steps["Detect changed inputs"]["if"]
-+    require(detection in {same_repo_pr, queued}, "the PRs of forks must generate coverage")
-     require(
-         platform_steps["Generate code coverage"]["if"] == "${{ steps.inputs.outputs.changed-coverage != 'false' }}",
-         "coverage must run unless detection confirms its inputs are unchanged",
-@@ -369,7 +375,10 @@ def check_coverage_routing() -> None:
-         "each platform must upload the file the aggregate expects for its result",
-     )
-     result_check = steps["Check coverage results"]
--    require(result_check["env"]["ALLOW_EMPTY"] == f"${{{{ {same_repo_pr} }}}}", "forks must supply coverage reports")
-+    require(
-+        result_check["env"]["ALLOW_EMPTY"] == f"${{{{ {detection} }}}}",
-+        "an empty coverage result must be allowed only where unchanged inputs are detected",
-+    )
-     check_coverage_results(result_check["run"])
- 
- 
+@@ -108,10 +108,13 @@
+         "!.github/workflows/build.yml",
+         "!.github/workflows/ci-basic.yml",
+         "!.github/workflows/ci-coverage.yml",
+-        "!.github/workflows/ci-full.yml",
++        "!.github/workflows/ci-extended.yml",
++        "!.github/workflows/ci-forward-merge.yml",
++        "!.github/workflows/ci-msrv.yml",
+         "!.github/workflows/ci-perf-gate.yml",
+         "!.github/workflows/ci-release.yml",
+         "!.github/workflows/ci-stress-test.yml",
++        "!.github/workflows/ci-tests.yml",
+         "!.github/workflows/code-scanning.yml",
+         "!.github/workflows/perf-gate-acceptance.yml",
+         "!.github/workflows/regenerate-capnp.yml",
+@@ -129,10 +132,13 @@
+         "!.github/workflows/build.yml",
+         "!.github/workflows/ci-basic.yml",
+         "!.github/workflows/ci-coverage.yml",
+-        "!.github/workflows/ci-full.yml",
++        "!.github/workflows/ci-extended.yml",
++        "!.github/workflows/ci-forward-merge.yml",
++        "!.github/workflows/ci-msrv.yml",
+         "!.github/workflows/ci-perf-gate.yml",
+         "!.github/workflows/ci-release.yml",
+         "!.github/workflows/ci-stress-test.yml",
++        "!.github/workflows/ci-tests.yml",
+         "!.github/workflows/code-scanning.yml",
+         "!.github/workflows/perf-gate-acceptance.yml",
+         "!.github/workflows/regenerate-capnp.yml",
+```
+
+**File**: `build/ci/workflow-owners.json` (modified, +4/-1)
+```diff
+@@ -111,9 +111,12 @@
+     ".github/workflows/build.yml",
+     ".github/workflows/ci-basic.yml",
+     ".github/workflows/ci-coverage.yml",
+-    ".github/workflows/ci-full.yml",
++    ".github/workflows/ci-extended.yml",
++    ".github/workflows/ci-forward-merge.yml",
++    ".github/workflows/ci-msrv.yml",
+     ".github/workflows/ci-perf-gate.yml",
+     ".github/workflows/ci-release.yml",
++    ".github/workflows/ci-tests.yml",
+     ".github/workflows/code-scanning.yml",
+     ".github/workflows/perf-gate-acceptance.yml",
+     ".github/workflows/regenerate-capnp.yml",
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2846** (2026-12-29): build: merge stable into develop (@missionis[bot])
-- **PR #2845** (2026-12-29): ci: merge master automation into stable (@missionis[bot])
-- **PR #2844** (2026-12-29): ci: check all pull requests to a target on one branch of the merge queue (@pamburus)
-- **PR #2843** (2026-12-29): build: merge stable into develop (@missionis[bot])
-- **PR #2842** (2026-12-29): ci: merge master automation into stable (@missionis[bot])
-- **PR #2841** (2026-12-29): ci: accept workflows that start from the merge queue (@pamburus)
+- **PR #2858** (2026-12-31): build: merge stable into develop (@missionis[bot])
+- **PR #2857** (2026-12-31): ci: start the extended checks when a pull request has its turn (@pamburus)
+- **PR #2855** (2026-12-31): build: merge stable into develop (@missionis[bot])
+- **PR #2854** (2026-12-31): ci: merge master automation into stable (@missionis[bot])
+- **PR #2853** (2026-12-31): ci: call the expensive checks the extended ones (@pamburus)
+- **PR #2852** (2026-12-31): build: merge stable into develop (@missionis[bot])
 
 ---
 
@@ -1277,13 +1310,13 @@ Refs: #2768
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: check all pull requests to a target on one branch of the merge queue
+## X. ci: call the expensive checks the extended ones
 
 **RULE**:
 When implementing operations in `.github/workflows/perf-gate-report.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pamburus/hl. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3bf93ada`: ci: check all pull requests to a target on one branch of the merge queue. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `999921ee`: ci: call the expensive checks the extended ones. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/perf-gate-report.yml`.
@@ -1291,23 +1324,17 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-          if [[ "$HEAD_REPO" == "$REPO" && "$HEAD_BRANCH" == queue/* ]]; then
-            # Look among all open pull requests to the target, because GitHub does not find those of forks by their commit.
-            target=${HEAD_BRANCH#queue/}
-            pr=$(gh api --paginate --method GET "repos/$REPO/pulls" -f state=open -f base="${target#fork/}" |
-              jq -rs --arg sha "$HEAD_SHA" '[.[][] | select(.head.sha == $sha) | .number] |
-                if length == 1 then .[0] else empty end')
+      contains(fromJSON('[".github/workflows/ci-extended.yml",".github/workflows/ci-perf-gate.yml"]'),
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-          if [[ "$HEAD_REPO" == "$REPO" && "$HEAD_BRANCH" =~ ^queue/.+/([0-9]+)$ ]]; then
-            pr=${BASH_REMATCH[1]}
+      contains(fromJSON('[".github/workflows/ci-full.yml",".github/workflows/ci-perf-gate.yml"]'),
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3bf93ada` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `999921ee` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

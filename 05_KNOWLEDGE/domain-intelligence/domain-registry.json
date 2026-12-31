@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T23:30:40.578Z",
-  "total_records": 5132,
+  "last_updated": "2026-12-31T23:49:52.057Z",
+  "total_records": 5133,
   "domains": {
     "A": {
       "total": 66,
@@ -157,7 +157,7 @@
       ]
     },
     "D": {
-      "total": 1615,
+      "total": 1616,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1773,7 +1773,8 @@
         "DOM-D-E00DFF79",
         "domain_intelligence-research-knowledge-intelligence-agnes-ai-agnes-3-1-flash-core-invariants",
         "DOM-D-E5C09972",
-        "domain_intelligence-research-knowledge-intelligence-hf-agnes-ai-agnes-3-1-flash-learnings-core-invar"
+        "domain_intelligence-research-knowledge-intelligence-hf-agnes-ai-agnes-3-1-flash-learnings-core-invar",
+        "DOM-D-7B3DCBFD"
       ]
     },
     "E": {
@@ -18895,8 +18896,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "8ed4d148899e67c2d6cacdab6d1dd59efbc9e471669bf413e7d296949bd38c8d",
-      "created_at": "2026-12-31T22:39:24.595Z"
+      "content_hash": "df35e8270eda2f219be668c1b33453e671254ab178ffad68cec0caa934d6d1da",
+      "created_at": "2026-12-31T23:49:09.451Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -19009,8 +19010,8 @@
       "title": "Architecture Intelligence: rqlite/rqlite Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rqlite-rqlite-architecture-intelligence-rqlite-rqlite-core-invariants.md",
       "repository": "rqlite/rqlite",
-      "content_hash": "6764f51b60d36e88b0c992c64247e1bedb8f037f91cbf341c8c2530bb6b2133c",
-      "created_at": "2026-12-30T11:19:48.212Z"
+      "content_hash": "42364e4974bec57d7bc3146d80229ccbc8becd331899f9408fed6e91d14cdfed",
+      "created_at": "2026-12-31T23:49:07.512Z"
     },
     "domain_intelligence-research-knowledge-intelligence-higurashi-ai-haru-4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-higurashi-ai-haru-4b-core-invariants",
@@ -22313,8 +22314,8 @@
       "title": "Architecture Intelligence: tw93/Mole Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tw93-mole-architecture-intelligence-tw93-mole-core-invariants.md",
       "repository": "tw93/Mole",
-      "content_hash": "db35a127bc674b0c34800a5e96b5e9ee1f3f88ad606892b152905147d38afd6b",
-      "created_at": "2026-12-27T22:09:36.355Z"
+      "content_hash": "bf1bf96f12af0b6036426cab5140e745508dc2b5d38df609e8c33c4c5250468b",
+      "created_at": "2026-12-31T23:48:57.618Z"
     },
     "domain_intelligence-technical-construction-intelligence-vectifyai-pageindex-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-vectifyai-pageindex-core-invariants",
@@ -22382,8 +22383,8 @@
       "title": "Architecture Intelligence: tw93-mole-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tw93-mole-learnings-architecture-intelligence-tw93-mole-learnings-core-invariant.md",
       "repository": "tw93-mole-learnings",
-      "content_hash": "d973ed618180658c5180aa6661f7d7fed1a7137677e561bbeb4b57d070e146c1",
-      "created_at": "2026-12-27T22:09:50.074Z"
+      "content_hash": "b60b719a574af85488659e2db0b36ef8491effe89e2746166b5ff56d970818c7",
+      "created_at": "2026-12-31T23:49:52.057Z"
     },
     "domain_intelligence-research-knowledge-intelligence-pyannote-speaker-diarization-community-1-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-pyannote-speaker-diarization-community-1-core-in",
@@ -39192,8 +39193,8 @@
       "title": "Research & Knowledge Intelligence: OVHaiLLM/Olala-v1.0-mini-7A1B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ovhaillm-olala-v1-0-mini-7a1b-research-knowledge-intelligence-ovhaillm-olala-.md",
       "repository": "OVHaiLLM/Olala-v1.0-mini-7A1B",
-      "content_hash": "2d52fb01852083ee25d2be29031ba30ad014a9d16f58174ee28ded3958744082",
-      "created_at": "2026-12-17T18:14:05.708Z"
+      "content_hash": "0e073026117817813f347d875d5f1868e9e8d558a5bf8ffd07721af25b3cf50b",
+      "created_at": "2026-12-31T23:48:50.477Z"
     },
     "DOM-D-F2660B55": {
       "record_id": "DOM-D-F2660B55",
@@ -39294,8 +39295,8 @@
       "title": "Research & Knowledge Intelligence: hf-ovhaillm-olala-v1.0-mini-7a1b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ovhaillm-olala-v1-0-mini-7a1b-learnings-research-knowledge-intelligence-hf-ov.md",
       "repository": "hf-ovhaillm-olala-v1.0-mini-7a1b-learnings",
-      "content_hash": "d96c3cde39cfc76d83ca71b98e3ec4fd373ba7c18d20c3cf83ba5428890c1bdd",
-      "created_at": "2026-12-17T18:15:00.176Z"
+      "content_hash": "80299c9968ba3177141a5894987788523d11601d6b9883aec6f3923826faffc5",
+      "created_at": "2026-12-31T23:49:16.228Z"
     },
     "DOM-I-74EC8661": {
       "record_id": "DOM-I-74EC8661",
@@ -72694,8 +72695,8 @@
       "title": "Architecture Intelligence: pamburus/hl Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pamburus-hl-architecture-intelligence-pamburus-hl-core-invariants.md",
       "repository": "pamburus/hl",
-      "content_hash": "7719d466d74f48cdcaf80f1ef2b57ab1bb1dcd7902e3084714b195868aa95c94",
-      "created_at": "2026-12-29T23:59:20.941Z"
+      "content_hash": "f1f4cc06d5ed0de13e7f3399016e5add1d6ad225fc1c24806e068108056a5719",
+      "created_at": "2026-12-31T23:48:54.354Z"
     },
     "domain_intelligence-architecture-intelligence-pamburus-hl-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-pamburus-hl-learnings-core-invariants",
@@ -72703,8 +72704,8 @@
       "title": "Architecture Intelligence: pamburus-hl-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pamburus-hl-learnings-architecture-intelligence-pamburus-hl-learnings-core-invar.md",
       "repository": "pamburus-hl-learnings",
-      "content_hash": "e97d898f09580e10e80a9b5c2b5bb9c349730ecd561f6833084ecd2ebc94873e",
-      "created_at": "2026-12-29T23:59:41.290Z"
+      "content_hash": "de89715e3e9149fd6afb403a0aca50f7ccd7b13d212672a6ae23e09d398c57b2",
+      "created_at": "2026-12-31T23:49:14.785Z"
     },
     "domain_intelligence-content-information-intelligence-shayanabbas1-dbdelve-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-shayanabbas1-dbdelve-core-invariants",
@@ -93784,6 +93785,48 @@
       "repository": "hf-angelslim-hy4-flash-gguf-learnings",
       "content_hash": "dd0d58a7c62fc26896b309c02b1a8c396615380742b354de70a60b29d131b69d",
       "created_at": "2026-12-31T23:14:38.395Z"
+    },
+    "DOM-D-7B3DCBFD": {
+      "record_id": "DOM-D-7B3DCBFD",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): tw93/Mole",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tw93-mole-learnings.md`  \n> **Source**: github ([https://github.com/tw93/Mole](https://github.com/tw93/Mole))  \n> **Source Version**: `5f6f2e02`  \n> **License**: GPL-3.0  \n> **Synthesized By**: zero-clone-structural-synthesizer  \n> **Timestamp*",
+      "content_hash": "26894931a48936c8ff054576fb7f68fcfd5e97763b5e4f249a3aaa9fa9793454",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tw93-mole-learnings.md`  \n> **Source**: github ([https://github.com/tw93/Mole](https -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tw93-mole-learnings.md`  \n> **Source**: github ([https://github.com/tw93/Mole](https",
+      "provenance": {
+        "source_uri": "project://tw93-mole/tw93-mole-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-31T23:49:16.703Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (tw93-mole)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of tw93-mole"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-31T23:49:51.212Z"
     }
   }
 }

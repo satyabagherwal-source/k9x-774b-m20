@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "d7e91216",
+    "sourceVersion": "39a937a2",
     "license": "Apache-2.0",
-    "contentHash": "25dfe04ad2ca3f72337a08eb6e546ce5014c752ab4ea00cafe666bdc37238dae",
-    "lastHarvestedAt": "2026-12-31T22:39:23.509Z",
+    "contentHash": "6a428589bfaf17c1b78389d5973ad767c83684df18e40b72f99e30746ff5783b",
+    "lastHarvestedAt": "2026-12-31T23:49:08.534Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -4913,10 +4913,10 @@
     "repository": "rqlite/rqlite",
     "platform": "github",
     "sourceUrl": "https://github.com/rqlite/rqlite",
-    "sourceVersion": "e0133238",
+    "sourceVersion": "bdf28ae6",
     "license": "MIT",
-    "contentHash": "0ebc89e3d332fe6f019dbc49dd57f744f8269f165a848d31f3ed8869fbb7c05f",
-    "lastHarvestedAt": "2026-12-30T11:19:47.401Z",
+    "contentHash": "53b64eb1c8d900d8256f40814c70da9453f1f77cba67b1461b8294ec8eb67fc1",
+    "lastHarvestedAt": "2026-12-31T23:49:06.509Z",
     "learningId": "learn-github-rqlite-rqlite"
   },
   "arco-design-arco-design": {
@@ -7373,10 +7373,10 @@
     "repository": "tw93/Mole",
     "platform": "github",
     "sourceUrl": "https://github.com/tw93/Mole",
-    "sourceVersion": "ca6f5a30",
+    "sourceVersion": "5f6f2e02",
     "license": "GPL-3.0",
-    "contentHash": "09264a21994f1f7864e52bddf6ed946e3a2cce603fa39fac6dd5451c79cdb8ea",
-    "lastHarvestedAt": "2026-12-27T22:09:35.578Z",
+    "contentHash": "442d9ff936b0421db69e2df6a9b4e9040574e4aa512db6fa641bb06219b5cb1d",
+    "lastHarvestedAt": "2026-12-31T23:48:57.144Z",
     "learningId": "learn-github-tw93-mole"
   },
   "siderolabs-talos": {
@@ -7473,10 +7473,10 @@
     "repository": "pamburus/hl",
     "platform": "github",
     "sourceUrl": "https://github.com/pamburus/hl",
-    "sourceVersion": "3bf93ada",
+    "sourceVersion": "999921ee",
     "license": "MIT",
-    "contentHash": "f8ea40db851e90638a4469fca346bd3276083869b568e739610840b7a3366ff9",
-    "lastHarvestedAt": "2026-12-29T23:59:20.123Z",
+    "contentHash": "532c7bae7eb95717f55392d21a8f794ecc6d2d37e84580e351b5825179b09f06",
+    "lastHarvestedAt": "2026-12-31T23:48:53.245Z",
     "learningId": "learn-github-pamburus-hl"
   },
   "linkwarden-linkwarden": {
@@ -13095,8 +13095,8 @@
     "sourceUrl": "https://huggingface.co/OVHaiLLM/Olala-v1.0-mini-7A1B",
     "sourceVersion": "hf-ovhaillm-olala-v1.0-mini-7a1b",
     "license": "Open-Source",
-    "contentHash": "7ddcf4261a5fc381f24ea831a3ffc6a4b94bc3547bc103126330ba79f41e95d8",
-    "lastHarvestedAt": "2026-12-17T18:14:05.332Z",
+    "contentHash": "104bc9a812133a3ee920efee434da1fc278528419276ad536fa11540abae158a",
+    "lastHarvestedAt": "2026-12-31T23:48:50.004Z",
     "learningId": "learn-huggingface-ovhaillm-olala-v1-0-mini-7a1b"
   },
   "hf-thinkingmachines-inkling-2-mini": {

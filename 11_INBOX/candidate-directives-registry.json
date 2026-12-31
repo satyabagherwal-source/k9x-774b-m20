@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T23:30:40.025Z",
+  "last_updated": "2026-12-31T23:49:14.282Z",
   "directives": [
     {
       "id": "CD-001",
@@ -211768,6 +211768,50 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-1464D0-metadata-refresh-and-synchronization-for.md",
       "staged_date": "2026-12-31"
+    },
+    {
+      "id": "CD-TFB4",
+      "directive_title": "call the expensive checks the extended ones",
+      "source_repo": "pamburus/hl",
+      "source_commit": "999921ee",
+      "staged_file": "11_INBOX/candidate-directives/CD-TFB4-call-the-expensive-checks-the-extended-ones.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-31",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-TPHA",
+      "directive_title": "Empirical Invariant Guard in file.go",
+      "source_repo": "rqlite/rqlite",
+      "source_commit": "bdf28ae6",
+      "staged_file": "11_INBOX/candidate-directives/CD-TPHA-empirical-invariant-guard-in-file-go.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-31",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-TR0C",
+      "directive_title": "Look for conflicts after a pull, correct four outdated sentences",
+      "source_repo": "NucleoidAI/Nucleoid",
+      "source_commit": "39a937a2",
+      "staged_file": "11_INBOX/candidate-directives/CD-TR0C-look-for-conflicts-after-a-pull-correct-four-outdated-sentences.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-31",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-TV3D",
+      "directive_title": "ci: call the expensive checks the extended ones",
+      "source_repo": "pamburus-hl-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-TV3D-ci-call-the-expensive-checks-the-extended-ones.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-31",
+      "domain_letter": "G"
     }
   ]
 }

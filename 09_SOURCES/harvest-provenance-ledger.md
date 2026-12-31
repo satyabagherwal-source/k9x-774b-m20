@@ -23241,3 +23241,9 @@ Every entry in this ledger must capture:
 | `learn-huggingface-apple-depthpro2` | `https://huggingface.co/apple/DepthPro2` | `hf-apple-d` | Multi-dimensional audit evidence | 2026-12-31T23:30:12.823Z |
 | `learn-github-agent-of-empires-agent-of-empires` | `https://github.com/agent-of-empires/agent-of-empires` | `14af34dc` | Multi-dimensional audit evidence | 2026-12-31T23:30:16.600Z |
 | `learn-github-apache-shardingsphere` | `https://github.com/apache/shardingsphere` | `94581ae8` | Multi-dimensional audit evidence | 2026-12-31T23:30:30.941Z |
+| `learn-huggingface-ovhaillm-olala-v1-0-mini-7a1b` | `https://huggingface.co/OVHaiLLM/Olala-v1.0-mini-7A1B` | `hf-ovhaill` | Multi-dimensional audit evidence | 2026-12-31T23:48:50.004Z |
+| `learn-github-pamburus-hl` | `https://github.com/pamburus/hl` | `999921ee` | Multi-dimensional audit evidence | 2026-12-31T23:48:53.245Z |
+| `learn-github-tw93-mole` | `https://github.com/tw93/Mole` | `5f6f2e02` | Multi-dimensional audit evidence | 2026-12-31T23:48:57.144Z |
+| `learn-github-rqlite-rqlite` | `https://github.com/rqlite/rqlite` | `bdf28ae6` | Multi-dimensional audit evidence | 2026-12-31T23:49:06.509Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `39a937a2` | Multi-dimensional audit evidence | 2026-12-31T23:49:08.534Z |
+| `learn-dom-d-7b3dcbfd` | `project://tw93-mole` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tw93-mole-learnings.md` | 2026-12-31T23:49:51.309Z |

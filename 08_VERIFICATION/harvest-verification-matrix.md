@@ -23208,3 +23208,9 @@
 | `CYCLE-20261231-5EC0` | `2026-12-31T23:30:12.816Z` | `apple/DepthPro2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-apple-depthpro2-learnings.md` | Yes (`672350fe...`) |
 | `CYCLE-20261231-5H8Y` | `2026-12-31T23:30:16.594Z` | `agent-of-empires/agent-of-empires` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16852` | Yes (`633532f8...`) |
 | `CYCLE-20261231-5SBB` | `2026-12-31T23:30:30.935Z` | `apache/shardingsphere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16853` | Yes (`17ed8f6d...`) |
+| `CYCLE-20261231-TCCT` | `2026-12-31T23:48:49.997Z` | `OVHaiLLM/Olala-v1.0-mini-7A1B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ovhaillm-olala-v1.0-mini-7a1b-learnings.md` | Yes (`104bc9a8...`) |
+| `CYCLE-20261231-TEUU` | `2026-12-31T23:48:53.238Z` | `pamburus/hl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16854` | Yes (`532c7bae...`) |
+| `CYCLE-20261231-THV5` | `2026-12-31T23:48:57.137Z` | `tw93/Mole` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/tw93-mole-learnings.md` | Yes (`442d9ff9...`) |
+| `CYCLE-20261231-TP3A` | `2026-12-31T23:49:06.502Z` | `rqlite/rqlite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16855` | Yes (`53b64eb1...`) |
+| `CYCLE-20261231-TQNK` | `2026-12-31T23:49:08.528Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16856` | Yes (`6a428589...`) |
+| `CYCLE-2026-12-31-PROJ-EVOLVE` | `2026-12-31T23:49:51.309Z` | `tw93-mole` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-7B3DCBFD` [Domain D] | Yes (`26894931...`) |

@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-31T23:14:35.382Z",
+  "updated_at": "2026-12-31T23:49:51.302Z",
   "statistics": {
-    "total_nodes": 1336,
+    "total_nodes": 1337,
     "total_edges": 460,
     "domain_distribution": {
-      "D": 618,
+      "D": 619,
       "M": 1,
       "H": 364,
       "J": 46,
@@ -29771,6 +29771,28 @@
       ],
       "created_at": "2026-12-31T23:14:35.382Z",
       "updated_at": "2026-12-31T23:14:35.382Z"
+    },
+    "DOM-D-7B3DCBFD": {
+      "id": "DOM-D-7B3DCBFD",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): tw93/Mole",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tw93-mole-learnings.md`  \n> **Source**: github ([https://github.com/tw93/Mole](https -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tw93-mole-learnings.md`  \n> **Source**: github ([https://github.com/tw93/Mole](https",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://tw93-mole/tw93-mole-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-31T23:49:16.703Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (tw93-mole)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-31T23:49:51.302Z",
+      "updated_at": "2026-12-31T23:49:51.302Z"
     }
   },
   "edges": [

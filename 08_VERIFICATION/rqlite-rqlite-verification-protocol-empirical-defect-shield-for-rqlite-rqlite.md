@@ -4,22 +4,22 @@
 {
   "source_repository": "rqlite/rqlite",
   "source_url": "https://github.com/rqlite/rqlite",
-  "source_version": "e0133238",
+  "source_version": "bdf28ae6",
   "license": "MIT",
-  "timestamp": "2026-12-30T11:19:47.810Z",
+  "timestamp": "2026-12-31T23:49:07.007Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-rqlite-rqlite",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [rqlite/rqlite](https://github.com/rqlite/rqlite) (Revision: `e0133238`).  
-> **License**: MIT | **Timestamp**: `2026-12-30T11:19:47.810Z`  
+> **Provenance**: Harvested from [rqlite/rqlite](https://github.com/rqlite/rqlite) (Revision: `bdf28ae6`).  
+> **License**: MIT | **Timestamp**: `2026-12-31T23:49:07.007Z`  
 > **Learning ID**: `learn-github-rqlite-rqlite`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `rqlite/rqlite` (Commit: `e0133238`)
+- **Target Repository**: `rqlite/rqlite` (Commit: `bdf28ae6`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rqlite-rqlite-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rqlite/rqlite](https://github.com/rqlite/rqlite))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T11:19:45.380Z  
+> **Harvest Timestamp**: 2026-12-31T23:49:04.210Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The lightweight, fault-tolerant database built on SQLite. Designed to keep your data highly available with minimal effort.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 18043 stars
+- **Stars / Engagement**: 18048 stars
 
 ---
 
@@ -2075,11 +2075,14 @@ func forbiddenUses(file *ast.File, path string) []violation {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3235** (2026-12-30): **Remove unused Store and database state and redundant work**
-  *Symptoms*: Stop signaling the unused database apply target and scan the data directory once per scratch pattern. Keep startup-only values local to Open and omit unused schema and checkpoint metadata.  Correct the blocked TRUNCATE checkpoint and invalid backup tests, and remove the orphaned in-memory database fixture.  Assisted-by: OpenAI Codex 
+- **Issue #3249** (2026-12-31): **auto/file: check backup file exists before returning CurrentID**
+  *Symptoms*: If a local backup file is removed but its metadata remains, `CurrentID()` still returns the recorded ID. A restarted uploader can then skip creating a backup until the database index changes.  Check that the recorded backup file exists before returning its ID, and extend the existing filename test to cover missing files.  This is also relevant to the periodic reconciliation discussed in #3238, **although it addresses a separate condition.**  Validation: - `go test -race ./auto/file ./auto/backup` - `go vet ./...`  Investigated and tested with assistance from Codex.
+  **Post-Mortem & Fix Analysis**:
+  > Updated both, all local checks passed. Thanks for the review!
+  > Thanks.
 
-- **Issue #3234** (2026-12-29): **Roll back any open transactions before returning read-only connections to the pool**
-  *Symptoms*: 
+- **Issue #3248** (2026-12-31): **Explain PRAGMAs blocked by the SQLite authorizer**
+  *Symptoms*: Identify the denied PRAGMA using the connection policy and SQL scanner when SQLite returns SQLITE_AUTH. Preserve the SQLite codes and give execute, query, and unified requests the same explanation.  Assisted-by: OpenAI Codex 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2096,421 +2099,154 @@ func forbiddenUses(file *ast.File, path string) []violation {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `03d760d3` (2026-12-29)
-**Commit Message**: Bump Store test timeouts to 200ms
+### Incident Patch 1: `e74ae1f7` (2026-12-31)
+**Commit Message**: Merge pull request #3249 from Pika-Gopher/fix/backup-file-current-id
 
-Still seeing occasional elections during CI testing.
+auto/file: check backup file exists before returning CurrentID
 
-**File**: `store/store_test.go` (modified, +1/-1)
+**File**: `auto/file/file.go` (modified, +8/-1)
 ```diff
-@@ -25,7 +25,7 @@ import (
- 
- // testRaftTimeout is the Raft heartbeat, election, and leader-lease timeout
- // used by Stores created for testing.
--const testRaftTimeout = 150 * time.Millisecond
-+const testRaftTimeout = 200 * time.Millisecond
- 
- // Test_NonOpenStore tests that a non-open Store handles public methods correctly.
- func Test_NonOpenStore(t *testing.T) {
-```
-
----
-
-### Incident Patch 2: `0ba5f4cf` (2026-12-29)
-**Commit Message**: Set cluster client timeouts
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -8,6 +8,7 @@
- - [PR #3220](https://github.com/rqlite/rqlite/pull/3220): Centralize internal SQLite maintenance PRAGMAs.
- - [PR #3223](https://github.com/rqlite/rqlite/pull/3223): Decouple SQLite test setup from client PRAGMA permissions.
- - [PR #3218](https://github.com/rqlite/rqlite/pull/3218): Enforce separate SQLite PRAGMA allowlists for readers and writers.
-+- [PR #3228](https://github.com/rqlite/rqlite/pull/3228): Set cluster client connection timeout to 30 secs. Fixes issue [#3221](https://github.com/rqlite/rqlite/issues/3221). Thanks @joshdoesthis
- - [PR #3226](https://github.com/rqlite/rqlite/pull/3226): Remove all Recovery database files after node recovery. Fixes issue [#3225](https://github.com/rqlite/rqlite/issues/3225). Thanks @JasenKostelac, @ump45nose
- - [PR #3229](https://github.com/rqlite/rqlite/pull/3229): auto/restore: fix race in download byte accounting. Thanks @Pika-Gopher
- 
-```
-
-**File**: `cluster/DESIGN.md` (modified, +2/-2)
-```diff
-@@ -18,7 +18,7 @@ The wire format above the mux header is straightforward: an 8-byte little-endian
- 
- ## Service
- 
--`Service` (in `service.go`) is the receive side. It accepts mux-tagged connections, reads `proto.Command` messages off the wire, dispatches by `Type`, and writes responses. Each connection runs on its own goroutine and serves multiple commands in sequence — clients reuse connections from a pool, so request-per-connection would multiply handshake cost. A 30-second read deadline (`connTimeout`) is reset before each read so an idle or stalled client cannot hold a goroutine indefinitely.
-+`Service` (in `service.go`) is the receive side. It accepts mux-tagged connections, reads `proto.Command` messages off the wire, dispatches by `Type`, and writes responses. Each connection runs on its own goroutine and serves multiple commands in sequence — clients reuse connections from a pool, so request-per-connection would multiply handshake cost. A 60-second read deadline (`connTimeout`) is reset before each read as a safety net so a misbehaving or stalled client cannot hold a goroutine indefinitely.
- 
- The handler set:
- 
-@@ -42,7 +42,7 @@ A `SetLocal(nodeAddr, *Service)` shortcut lets the client serve `GetNodeMeta` fo
- 
- Every retry-eligible request goes through `Client.retry`: dial from the pool, write and read, return on success, mark the connection unusable on error, and send again only if the caller asked for retries. Zero retries means the command is sent once. The client cannot tell a reply that was lost from a command that was never acted on, so a caller asking for retries accepts that a write may be applied twice; the HTTP layer forwards with zero retries unless the user asks otherwise.
- 
--That rules out resending as the answer to a stale pool. When a remote node restarts, the local pool can hold dozens of connections that all look fine but are dead, and the write on each one succeeds -- only the read fails, which is exactly the lost-reply case above. So the pool catches staleness before anything is written. While a connection is idle in the pool a goroutine blocks reading from it; nothing is expected to arrive on an idle connection, so that read only returns when the remote side has gone away, and the connection is marked dead on the spot. `Get` stops the watcher and skips dead connections, so a pool full of them is drained in one call and followed by a single fresh dial. The remote `Service` closes connections idle for 30 seconds, and the same mechanism catches those.
-+That rules out resending as the answer to a stale pool. When a remote node restarts, the local pool can hold dozens of connections that all look fine but are dead, and the write on each one succeeds -- only the read fails, which is exactly the lost-reply case above. So the pool catches staleness before anything is written. While a connection is idle in the pool a goroutine blocks reading from it; nothing is expected to arrive on an idle connection, so that read only returns when the remote side has gone away or the pool's own idle timeout elapses, and the connection is closed and marked dead on the spot. `Get` stops the watcher and skips dead connections, so a pool full of them is drained in one call and followed by a single fresh dial. The client pool proactively closes connections idle for 30 seconds — well below the remote `Service`'s 60-second read deadline — so the client owns normal idle closes and never races an in-flight server FIN across high-latency links.
- 
- Cluster management operations (`Join`, `Notify`, `RemoveNode`, `Stepdown`) deliberately *do not* retry at this layer. Operator-initiated commands should fail visibly so the operator knows what happened, and higher layers (the `Bootstrapper`, the HTTP handler) are the right places to add policy-aware retries.
- 
-```
-
-**File**: `cluster/client.go` (modified, +8/-6)
-```diff
-@@ -71,8 +71,9 @@ func CredentialsFor(credStr *auth.CredentialsStore, username string) *proto.Cred
- 
- // Client allows communicating with a remote node.
- type Client struct {
--	dialer  Dialer
--	timeout time.Duration
-+	dialer      Dialer
-+	timeout     time.Duration
-+	maxIdleTime time.Duration
- 
- 	localMu       sync.RWMutex
- 	localNodeAddr string
-@@ -91,9 +92,10 @@ type Client struct {
- // higher-level code will usually retry these operations.
- func NewClient(dl Dialer, t time.Duration) *Client {
- 	return &Client{
--		dialer:  dl,
--		timeout: t,
--		pools:   make(map[string]pool.Pool),
-+		dialer:      dl,
-+		timeout:     t,
-+		maxIdleTime: DefaultClientPoolMaxIdleTime,
-+		pools:       make(map[string]pool.Pool),
- 	}
+@@ -197,7 +197,7 @@ func (c *Client) Upload(ctx context.Context, reader io.Reader, id string) (retEr
  }
  
-@@ -661,7 +663,7 @@ func (c *Client) dial(nodeAddr string) (net.Conn, error) {
+ // CurrentID returns the last backup ID in the directory, or an empty string
+-// if there is no metadata or the recorded filename doesn't match this client.
++// if metadata or the backup file is missing, or the filename does not match.
+ func (c *Client) CurrentID(ctx context.Context) (string, error) {
+ 	md, err := c.CurrentMetadata(ctx)
+ 	if err != nil {
+@@ -206,6 +206,13 @@ func (c *Client) CurrentID(ctx context.Context) (string, error) {
+ 	if md == nil || !c.matchesFilename(filepath.Base(md.Name)) {
+ 		return "", nil
+ 	}
++	path := filepath.Join(c.dir, filepath.Base(md.Name))
++	if fsutil.DirExists(path) {
++		return "", fmt.Errorf("backup path %s is a directory", path)
++	}
++	if !fsutil.FileExists(path) {
++		return "", nil
++	}
+ 	return md.ID, nil
+ }
  
- 			// New pool is needed for given address.
- 			factory := func() (net.Conn, error) { return c.dialer.Dial(nodeAddr, c.timeout) }
--			p, err := pool.NewChannelPool(maxPoolCapacity, factory)
-+			p, err := pool.NewChannelPool(maxPoolCapacity, factory, pool.WithMaxIdleTime(c.maxIdleTime))
- 			if err != nil {
- 				return err
- 			}
 ```
 
-**File**: `cluster/idle_timeouts.go` (added, +19/-0)
+**File**: `auto/file/file_test.go` (modified, +30/-0)
 ```diff
-@@ -0,0 +1,19 @@
-+package cluster
-+
-+import "time"
-+
-+const (
-+	// ServerReadTimeout is the maximum time to wait for data on a
-+	// connection. If no data is received within this period, the
-+	// connection is closed, protecting the service against misbehaving
-+	// or stalled clients. It is kept well above the client pool's idle
-+	// timeout (DefaultClientPoolMaxIdleTime) so clients close idle connections
-+	// first and avoid racing an in-flight server FIN.
-+	ServerReadTimeout = 60 * time.Second
-+
-+	// DefaultClientPoolMaxIdleTime is the maximum time a pooled connection may sit
-+	// idle before the client proactively closes it. It is kept well below the
-+	// service's ServerReadTimeout (60s) so the client initiates idle closes
-+	// first and never races an in-flight server FIN.
-+	DefaultClientPoolMaxIdleTime = 30 * time.Second
-+)
-```
-
-**File**: `cluster/idle_timeouts_test.go` (added, +211/-0)
-```diff
-@@ -0,0 +1,211 @@
-+package cluster
-+
-+import (
-+	"context"
-+	"io"
-+	"net"
-+	"sync"
-+	"testing"
-+	"time"
-+
-+	command "github.com/rqlite/rqlite/v10/command/proto"
-+)
-+
-+// Test_ClientIdleExpiryAvoidsServerTimeoutRace verifies that across a high-latency
-+// link, setting the client pool's idle timeout below the service's read timeout
-+// eliminates the race where a forwarded write collides with an in-flight server
-+// idle-timeout FIN and fails with EOF.
-+func Test_ClientIdleExpiryAvoidsServerTimeoutRace(t *testing.T) {
-+	ml := mustNewMockTransport()
-+	db := mustNewMockDatabase()
-+	db.executeFn = func(er *command.ExecuteRequest) ([]*command.ExecuteQueryResponse, uint64, error) {
-+		return nil, 1, nil
-+	}
-+	s := New(ml, db, mustNewMockManager(), mustNewMockCredentialStore())
-+	// Mirror the 1:2 production ratio (30s client vs 60s server) at fast test scale.
-+	s.connTimeout = 400 * time.Millisecond
-+	released := make(chan struct{}, 16)
-+	s.connReleased = func() { released <- struct{}{} }
-+	if err := s.Open(); err != nil {
-+		t.Fatalf("failed to open cluster service: %s", err)
-+	}
-+	defer s.Close()
-+
-+	// Add 80ms one-way latency (160ms RTT) so an unmitigated server close at
-+	// 400ms would create a 160ms failure window from ~240ms to 400ms idle.
-+	proxy := mustNewLatencyProxy(t, s.Addr(), 80*time.Millisecond)
-+	defer proxy.Close()
-+
-+	c := NewClient(&simpleDialer{}, 5*time.Second)
-+	c.maxIdleTime = 200 * time.Millisecond
-+
-+	// Wait spans covering reuse (<200ms), the client expiry boundary (~200ms),
-+	// the server's old race window (260ms..380ms), and past server timeout (450ms).
-+	waits := []time.Duration{
-+		50 * time.Millisecond,
-+		190 * time.Millisecond,
-+		210 * time.Millisecond,
-+		260 * time.Millisecond,
-+		320 * time.Millisecond,
-+		380 * time.Millisecond,
-+		450 * time.Millisecond,
-+	}
-+
-+	// Prime the pool with one connection.
-+	if _, _, err := c.Execute(context.Background(), executeRequestFromString("INSERT INTO foo VALUES (0)"),
-+		proxy.Addr(), nil, 5*time.Second, noRetries); err != nil {
-+		t.Fatalf("initial execute failed: %s", err)
-+	}
-+
-+	for _, wait := range waits {
-+		time.Sleep(wait)
-+		if _, _, err := c.Execute(context.Background(), executeRequestFromString("INSERT INTO foo VALUES (1)"),
-+			proxy.Addr(), nil, 5*time.Second, noRetries); err != nil {
-+			t.Fatalf("execute after %v idle failed: %s", wait, err)
-+		}
-+	}
-+
-+	// Verify the client proactively closes an idle connection and releases the
-+	// server's handler slot well before the server's own connTimeout fires.
-+	for len(released) > 0 {
-+		<-released
-+	}
-+	start := time.Now()
-+	select {
-+	case <-released:
-+		// Client closes at ~200ms + 80ms FIN transit (~280ms), well before
-+		// the server's 400ms connTimeout.
-+		if elapsed := time.Since(start); elapsed >= s.connTimeout {
-+			t.Fatalf("expected client to release server conn before server timeout (%v), took %v",
-+				s.connTimeout, elapsed)
-+		}
-+	case <-time.After(2 * time.Second):
-+		t.Fatal("server connection was not released after client idle timeout")
-+	}
-+}
-+
-+// latencyProxy forwards TCP streams and FINs with a fixed one-way delay in each
-+// direction, reproducing the in-flight FIN window seen on cross-region links.
-+type latencyProxy struct {
-+	ln     net.Listener
-+	target string
-+	delay  time.Duration
-+
-+	mu    sync.Mutex
-+	conns []net.Conn
-+}
-+
-+func mustNewLatencyProxy(t *testing.T, target string, delay time.Duration) *latencyProxy {
-+	t.Helper()
-+	ln, err := net.Listen("tcp", "127.0.0.1:0")
-+	if err != nil {
-+		t.Fatalf("failed to start latency proxy: %s", err)
-+	}
-+	p := &latencyProxy{
-+		ln:     ln,
-+		target: target,
-+		delay:  delay,
-+	}
-+	go p.serve()
-+	return p
-+}
-+
-+func (p *latencyProxy) Addr() string {
-+	return p.ln.Addr().String()
-+}
-+
-+func (p *latencyProxy) Close() error {
-+	err := p.ln.Close()
-+	p.mu.Lock()
-+	for _, c := range p.conns {
-+		c.Close()
-+	}
-+	p.conns = nil
-+	p.mu.Unlock()
-+	return err
-+}
-+
-+func (p *latencyProxy) track(c net.Conn) {
-+	p.mu.Lock()
-+	p.conns = append(p.conns, c)
-+	p.mu.Unlock()
-+}
-+
-+func (p *latencyProxy) serve() {
-+	for {
-+		down, err := p.ln.Accept()
-+		if err != nil {
-+			return
-+		}
-+		up, err := net.Dial("tcp", p.target)
-+		if err != nil {
-+			down.Close()
-+			continue
-+		}
-+		p.track(down)
-+		p.track(up)
-+		go func() {
-+			var wg sync.WaitGroup
-+			wg.Add(2)
-+			go func() {
-+				defer wg.Done()
-+				p.pipe(down, up)
-+			}()
-+			go func() {
-+				defer wg.Done()
-+				p.pipe(up, down)
-+			}()
-+			wg.Wait()
-+			down.Close()
-+			up.Close()
-+		}()
-+	}
-+}
-+
-+// pipe copies bytes from src to dst in order, delaying every chunk and the
-+// final half-close (FIN) by p.delay.
-+func (p *latencyProxy) pipe(src, dst net.Conn) {
-+	type chunk struct {
-+		due  time.Time
-+		data []byte
-+	}
-+	ch := make(chan chunk, 64)
-+	done := make(chan struct{})
-+	go func() {
-+		defer close(done)
-+		for item := range ch {
-+			if d := time.Until(item.due); d > 0 {
-+				time.Sleep(d)
-+			}
-+			if len(item.data) == 0 {
-+				if tc, ok := dst.(*net.TCPConn);
-```
-
-**File**: `cluster/service.go` (modified, +1/-7)
-```diff
-@@ -71,12 +71,6 @@ const (
- 	// MuxClusterHeader is the byte used to request internode cluster state information.
- 	MuxClusterHeader = 2 // Cluster state communications
- 
--	// connReadTimeout is the maximum time to wait for data on a
--	// connection. If no data is received within this period, the
--	// connection is closed, preventing stalled clients from holding
--	// goroutines indefinitely.
--	connReadTimeout = 30 * time.Second
--
- 	// maxConcurrentConns bounds the number of connections the service handles
- 	// concurrently, preventing connection floods from spawning unbounded goroutines.
- 	maxConcurrentConns = 512
-@@ -197,7 +191,7 @@ func New(ln net.Listener, db Database, m Manager, credentialStore CredentialStor
- 		mgr:             m,
- 		logger:          log.New(os.Stderr, "[cluster] ", log.LstdFlags),
- 		credentialStore: credentialStore,
--		connTimeout:     connReadTimeout,
-+		connTimeout:     ServerReadTimeout,
- 		connLimit:       maxConcurrentConns,
- 		maxRequestSize:  DefaultMaxRequestSize,
- 		open:            rsync.NewAtomicBool(),
-```
-
----
-
-### Incident Patch 3: `56fc0477` (2026-12-29)
-**Commit Message**: Remove unnecessary regression test
-
-**File**: `auto/restore/downloader_test.go` (modified, +0/-53)
-```diff
-@@ -7,8 +7,6 @@ import (
- 	"errors"
- 	"fmt"
- 	"io"
--	"os"
--	"sync"
+@@ -3,11 +3,14 @@ package file
+ import (
+ 	"bytes"
+ 	"context"
++	"fmt"
+ 	"os"
+ 	"path/filepath"
+ 	"strings"
  	"testing"
  	"time"
++
++	"github.com/rqlite/rqlite/v10/internal/fsutil"
  )
-@@ -69,57 +67,6 @@ func TestDownloader_Do(t *testing.T) {
+ 
+ func Test_NewClient(t *testing.T) {
+@@ -76,6 +79,33 @@ func Test_CurrentID_Filename(t *testing.T) {
  	}
  }
  
--// Test_CountingWriterAtConcurrent verifies that concurrent writes preserve
--// their contents and contribute all written bytes to the count.
--func Test_CountingWriterAtConcurrent(t *testing.T) {
--	const workers, writes = 8, 512
--	f, err := os.CreateTemp(t.TempDir(), "counting-writer")
--	if err != nil {
--		t.Fatal(err)
--	}
--	defer f.Close()
--
--	cw := &countingWriterAt{writerAt: f}
--	start := make(chan struct{})
--	errs := make(chan error, workers)
--	var wg sync.WaitGroup
--	for i := 0; i < workers; i++ {
--		wg.Add(1)
--		go func(i int) {
--			defer wg.Done()
--			<-start
--			data := []byte{byte(i + 1)}
--			for j := 0; j < writes; j++ {
--				n, err := cw.WriteAt(data, int64(i*writes+j))
--				if err != nil || n != len(data) {
--					errs <- fmt.Errorf("write returned %d bytes: %v", n, err)
--					return
--				}
--			}
--		}(i)
--	}
--	close(start)
--	wg.Wait()
--	close(errs)
--	for err := range errs {
--		t.Fatal(err)
--	}
--
--	if got, want := cw.count.Load(), int64(workers*writes); got != want {
--		t.Errorf("count = %d, want %d", got, want)
--	}
--	data, err := os.ReadFile(f.Name())
--	if err != nil {
--		t.Fatal(err)
--	}
--	for i := 0; i < workers; i++ {
--		want := bytes.Repeat([]byte{byte(i + 1)}, writes)
--		if len(data) < (i+1)*writes || !bytes.Equal(data[i*writes:(i+1)*writes], want) {
--			t.Fatalf("unexpected contents for writer %d", i)
--		}
--	}
--}
--
- type mockStorageClient struct {
- 	data  []byte
- 	error error
++// Test_CurrentID_MissingBackup verifies that metadata alone does not retain
++// the backup ID when the payload is missing, including in timestamped mode.
++func Test_CurrentID_MissingBackup(t *testing.T) {
++	for _, timestamp := range []bool{false, true} {
++		t.Run(fmt.Sprintf("timestamp=%t", timestamp), func(t *testing.T) {
++			c, err := NewClient(t.TempDir(), "backup.db", &Options{Timestamp: timestamp})
++			if err != nil {
++				t.Fatal(err)
++			}
++			if err := c.Upload(t.Context(), strings.NewReader("data"), "1"); err != nil {
++				t.Fatal(err)
++			}
++			md, err := c.CurrentMetadata(t.Context())
++			if err != nil || md == nil {
++				t.Fatalf("metadata = %v, error = %v", md, err)
++			}
++			if err := fsutil.Remove(md.Name); err != nil {
++				t.Fatal(err)
++			}
++			id, err := c.CurrentID(t.Context())
++			if err != nil || id != "" {
++				t.Fatalf("CurrentID = %q, error = %v; want empty ID and no error", id, err)
++			}
++		})
++	}
++}
++
+ func Test_Upload_Success(t *testing.T) {
+ 	dir := t.TempDir()
+ 	c, _ := NewClient(dir, "data.bin", nil)
+```
+
+---
+
+### Incident Patch 2: `2f90dba9` (2026-12-30)
+**Commit Message**: Fix race-triggering test
+
+**File**: `auto/backup/uploader_test.go` (modified, +7/-9)
+```diff
+@@ -115,21 +115,21 @@ func Test_UploaderDoubleUpload(t *testing.T) {
+ 	ResetStats()
+ 
+ 	uploadInterval := 100 * time.Millisecond
+-	clientCICalled := 0
+-	dataLICalled := 0
++	var clientCICalled atomic.Int64
++	var dataLICalled atomic.Int64
+ 
+ 	synctest.Test(t, func(t *testing.T) {
+ 		sc := &mockStorageClient{
+ 			currentIDFn: func(ctx context.Context) (string, error) {
+-				clientCICalled++
++				clientCICalled.Add(1)
+ 				return "0", nil
+ 			},
+ 		}
+ 
+ 		dp := &mockDataProvider{data: "my upload data"}
+ 		dp.lastIndexFn = func() (uint64, error) {
+-			dataLICalled++
+-			if dataLICalled == 1 {
++			dataLICalled.Add(1)
++			if dataLICalled.Load() == 1 {
+ 				return 1234, nil
+ 			}
+ 			return 5678, nil
+@@ -141,8 +141,7 @@ func Test_UploaderDoubleUpload(t *testing.T) {
+ 
+ 		// Ensure an upload attempt.
+ 		time.Sleep(uploadInterval + time.Millisecond)
+-		synctest.Wait()
+-		if got, exp := dataLICalled, 1; exp != got {
++		if got, exp := dataLICalled.Load(), int64(1); exp != got {
+ 			t.Fatalf("data provider last index called %d times, exp %d times", got, exp)
+ 		}
+ 		if numUploadsOK.Value() != 1 {
+@@ -153,8 +152,7 @@ func Test_UploaderDoubleUpload(t *testing.T) {
+ 		}
+ 
+ 		time.Sleep(uploadInterval + time.Millisecond)
+-		synctest.Wait()
+-		if got, exp := dataLICalled, 2; exp != got {
++		if got, exp := dataLICalled.Load(), int64(2); exp != got {
+ 			t.Fatalf("data provider last index called %d times, exp %d times", got, exp)
+ 		}
+ 		if numUploadsOK.Value() != 2 {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3235** (2026-12-30): Remove unused Store and database state and redundant work (@otoolep)
-- **PR #3234** (2026-12-29): Roll back any open transactions before returning read-only connections to the pool (@otoolep)
-- **PR #3232** (2026-12-29): Prevent CSRF on web console (@otoolep)
-- **PR #3231** (2026-12-29): Remove statement parsing from execute paths (@otoolep)
-- **PR #3230** (2026-12-29): Upgrade SQLite driver to v1.66.0 (@otoolep)
-- **PR #3229** (2026-12-29): auto/restore: fix race in download byte accounting (@Pika-Gopher)
+- **PR #3249** (2026-12-31): auto/file: check backup file exists before returning CurrentID (@Pika-Gopher)
+- **PR #3248** (closed): Explain PRAGMAs blocked by the SQLite authorizer (@otoolep)
+- **PR #3246** (2026-12-30): auto/file: check the backup filename before reusing an upload ID (@otoolep)
+- **PR #3245** (2026-12-30): Treat AUTOINCREMENT exhaustion as a statement error (@otoolep)
+- **PR #3243** (2026-12-30): Upgrade SQLite driver to v1.67.0 (@otoolep)
+- **PR #3242** (2026-12-30): Skip redundant prep of auto-backup data (@otoolep)
 
 ---
 
@@ -2530,31 +2266,38 @@ Still seeing occasional elections during CI testing.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Bump Store test timeouts to 200ms
+## X. Empirical Invariant Guard in file.go
 
 **RULE**:
-When implementing operations in `store/store_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rqlite/rqlite. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `auto/file/file.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rqlite/rqlite. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `03d760d3`: Bump Store test timeouts to 200ms. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e74ae1f7`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `store/store_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `auto/file/file.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-const testRaftTimeout = 200 * time.Millisecond
+// if metadata or the backup file is missing, or the filename does not match.
+	path := filepath.Join(c.dir, filepath.Base(md.Name))
+	if fsutil.DirExists(path) {
+		return "", fmt.Errorf("backup path %s is a directory", path)
+	}
+	if !fsutil.FileExists(path) {
+		return "", nil
+	}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-const testRaftTimeout = 150 * time.Millisecond
+// if there is no metadata or the recorded filename doesn't match this client.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `03d760d3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e74ae1f7` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

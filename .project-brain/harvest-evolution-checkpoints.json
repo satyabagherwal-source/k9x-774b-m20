@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T23:30:41.453Z",
+  "last_updated": "2026-12-31T23:49:52.979Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-31T22:03:01.656Z",
@@ -383,9 +383,9 @@
       "staged_for_review": 1
     },
     "tw93-mole-learnings.md": {
-      "processed_at": "2026-12-27T22:09:49.154Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-31T23:49:51.309Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "flux-iac-tofu-controller-learnings.md": {
       "processed_at": "2026-12-23T19:02:54.337Z",
@@ -3603,7 +3603,7 @@
       "staged_for_review": 0
     },
     "hf-ovhaillm-olala-v1.0-mini-7a1b-learnings.md": {
-      "processed_at": "2026-12-17T18:14:59.677Z",
+      "processed_at": "2026-12-31T23:49:15.651Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4858,7 +4858,7 @@
       "staged_for_review": 0
     },
     "pamburus-hl-learnings.md": {
-      "processed_at": "2026-12-29T23:59:40.154Z",
+      "processed_at": "2026-12-31T23:49:13.505Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5573,7 +5573,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 15177,
-  "total_canonical_promoted": 1319,
-  "total_staged_for_review": 11250
+  "total_dossiers_evaluated": 15180,
+  "total_canonical_promoted": 1320,
+  "total_staged_for_review": 11251
 }
