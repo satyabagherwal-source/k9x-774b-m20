@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261229-QRQI",
-    "timestamp": "2026-12-29T02:43:46.794Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "87e3adc5002c355b9f9c1ccbf7ee5551fce46948a9cf6ad98703774d2c1d3456",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-9IKP",
-    "timestamp": "2026-12-29T02:58:21.385Z",
-    "repository": "chrisbanes/skills",
-    "learningId": "learn-github-chrisbanes-skills",
-    "contentHash": "1c2b5c915abc151375c118cf0a874f8928c0b85b0f63d75b36858cd387de03c7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-9OEZ",
-    "timestamp": "2026-12-29T02:58:28.955Z",
-    "repository": "GreptimeTeam/greptimedb",
-    "learningId": "learn-github-greptimeteam-greptimedb",
-    "contentHash": "573c857a62d073f690eb0ad9e518418c03380e143ba6d5fe4473298917a94dcb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261229-9PT1",
     "timestamp": "2026-12-29T02:58:30.757Z",
     "repository": "opentofu/opentofu",
@@ -7490,6 +7445,51 @@
     "repository": "SeaQL/sea-orm",
     "learningId": "learn-github-seaql-sea-orm",
     "contentHash": "738ccfe4e39598eec0e6a844c304e0f2dd3e87b0b527060b781b13418b6d9a70",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-VOG9",
+    "timestamp": "2026-12-31T05:38:53.961Z",
+    "repository": "Viggle/Viggle-Remake",
+    "learningId": "learn-huggingface-viggle-viggle-remake",
+    "contentHash": "d31819d2beff9f87bd1c76fc41226f3e4bb0dbcc65b4cf80d23c651bb902f7ed",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-VVZC",
+    "timestamp": "2026-12-31T05:39:03.720Z",
+    "repository": "krakend/krakend-ce",
+    "learningId": "learn-github-krakend-krakend-ce",
+    "contentHash": "20d4ec31fa4d429d32f3e0feb601d6446bb11b5f917ac2463f87f200ba087c9e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-W1UU",
+    "timestamp": "2026-12-31T05:39:11.334Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "f9884dd4771d395bc1ad50a98aedbd9788225dde6728e0efad6cceab49c4340c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

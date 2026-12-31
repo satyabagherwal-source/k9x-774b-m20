@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "74f2ed95",
+    "sourceVersion": "1ee9b17f",
     "license": "Apache-2.0",
-    "contentHash": "36b68b5ab527b880959ac3b3b7b66c44aaae23a35500621c5f93a8ed624b3e0c",
-    "lastHarvestedAt": "2026-12-31T04:31:42.324Z",
+    "contentHash": "f9884dd4771d395bc1ad50a98aedbd9788225dde6728e0efad6cceab49c4340c",
+    "lastHarvestedAt": "2026-12-31T05:39:11.341Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -4013,10 +4013,10 @@
     "repository": "krakend/krakend-ce",
     "platform": "github",
     "sourceUrl": "https://github.com/krakend/krakend-ce",
-    "sourceVersion": "1f5e0954",
+    "sourceVersion": "e516d312",
     "license": "Apache-2.0",
-    "contentHash": "8f0678f37fac9263cfdad0bc12b82f82501f906775cbc0070a27ba517547c180",
-    "lastHarvestedAt": "2026-12-24T05:29:07.656Z",
+    "contentHash": "20d4ec31fa4d429d32f3e0feb601d6446bb11b5f917ac2463f87f200ba087c9e",
+    "lastHarvestedAt": "2026-12-31T05:39:03.728Z",
     "learningId": "learn-github-krakend-krakend-ce"
   },
   "trailbaseio-trailbase": {
@@ -12145,8 +12145,8 @@
     "sourceUrl": "https://huggingface.co/Viggle/Viggle-Remake",
     "sourceVersion": "hf-viggle-viggle-remake",
     "license": "Open-Source",
-    "contentHash": "b74537b0d04d34a300d01ad886db2d5a30bbb97da0342c08255c66d4ad71dbde",
-    "lastHarvestedAt": "2026-12-23T01:05:46.736Z",
+    "contentHash": "d31819d2beff9f87bd1c76fc41226f3e4bb0dbcc65b4cf80d23c651bb902f7ed",
+    "lastHarvestedAt": "2026-12-31T05:38:53.969Z",
     "learningId": "learn-huggingface-viggle-viggle-remake"
   },
   "alchaincyf-nuwa-skill": {

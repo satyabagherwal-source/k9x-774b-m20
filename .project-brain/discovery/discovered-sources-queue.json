@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-31T05:21:15.459Z",
+  "updated_at": "2026-12-31T05:39:18.584Z",
   "stats": {
-    "total_discovered": 24946,
-    "approved_pending_harvest": 23740,
+    "total_discovered": 24947,
+    "approved_pending_harvest": 23741,
     "harvested_count": 0,
     "rejected_count": 1206,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 23700,
+      "COMMUNITY_AND_EXPERT": 23701,
       "OFFICIAL_DOCUMENTATION": 720,
       "STANDARDS_AND_SPECIFICATIONS": 281,
       "ENGINEERING_BLOGS": 16,
@@ -540405,6 +540405,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aome510-spotify-player-learnings.md",
         "fileName": "aome510-spotify-player-learnings.md"
+      }
+    },
+    "SRC-1C6268562263": {
+      "id": "SRC-1C6268562263",
+      "url": "https://github.com/open-telemetry/opentelemetry-go/compare/v1.45.0...v1.48.0",
+      "title": "https://github.com/open-telemetry/opentelemetry-go/compare/v1.45.0...v1.48.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T05:39:18.584Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/krakend-krakend-ce-learnings.md",
+        "fileName": "krakend-krakend-ce-learnings.md"
       }
     }
   }

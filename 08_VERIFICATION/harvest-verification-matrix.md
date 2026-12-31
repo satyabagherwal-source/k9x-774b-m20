@@ -23028,3 +23028,6 @@
 | `CYCLE-20261231-8Q62` | `2026-12-31T05:21:03.098Z` | `wcandillon/react-native-skia` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16734` | Yes (`549b0bfc...`) |
 | `CYCLE-20261231-8VGV` | `2026-12-31T05:21:09.967Z` | `SeaQL/sea-orm` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16735` | Yes (`738ccfe4...`) |
 | `CYCLE-2026-12-31-PROJ-EVOLVE` | `2026-12-31T05:21:49.492Z` | `shopify-react-native-skia` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-81D4A16D` [Domain H] | Yes (`82c9453e...`) |
+| `CYCLE-20261231-VOG9` | `2026-12-31T05:38:53.961Z` | `Viggle/Viggle-Remake` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-viggle-viggle-remake-learnings.md` | Yes (`d31819d2...`) |
+| `CYCLE-20261231-VVZC` | `2026-12-31T05:39:03.720Z` | `krakend/krakend-ce` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`20d4ec31...`) |
+| `CYCLE-20261231-W1UU` | `2026-12-31T05:39:11.334Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16736` | Yes (`f9884dd4...`) |

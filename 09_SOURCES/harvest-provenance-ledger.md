@@ -23061,3 +23061,6 @@ Every entry in this ledger must capture:
 | `learn-github-wcandillon-react-native-skia` | `https://github.com/Shopify/react-native-skia` | `c993e330` | Multi-dimensional audit evidence | 2026-12-31T05:21:03.105Z |
 | `learn-github-seaql-sea-orm` | `https://github.com/SeaQL/sea-orm` | `47e203ab` | Multi-dimensional audit evidence | 2026-12-31T05:21:09.974Z |
 | `learn-dom-h-81d4a16d` | `project://shopify-react-native-skia` | `c993e330` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/shopify-react-native-skia-learnings.md` | 2026-12-31T05:21:49.492Z |
+| `learn-huggingface-viggle-viggle-remake` | `https://huggingface.co/Viggle/Viggle-Remake` | `hf-viggle-` | Multi-dimensional audit evidence | 2026-12-31T05:38:53.969Z |
+| `learn-github-krakend-krakend-ce` | `https://github.com/krakend/krakend-ce` | `e516d312` | Multi-dimensional audit evidence | 2026-12-31T05:39:03.728Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `1ee9b17f` | Multi-dimensional audit evidence | 2026-12-31T05:39:11.341Z |

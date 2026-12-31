@@ -3,7 +3,7 @@
 > **Source Version**: `hf-viggle-vi`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T01:05:45.683Z  
+> **Timestamp**: 2026-12-31T05:38:52.785Z  
 > **Learning ID**: `learn-huggingface-viggle-viggle-remake`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-viggle-viggle-remake-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/Viggle/Viggle-Remake](https://huggingface.co/Viggle/Viggle-Remake))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T01:05:45.366Z  
+> **Harvest Timestamp**: 2026-12-31T05:38:52.663Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: video-to-video
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 404499 downloads | 460 likes
+- **Stars / Engagement**: 439954 downloads | 465 likes
 
 ---
 

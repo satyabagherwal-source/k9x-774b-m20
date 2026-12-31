@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T05:21:53.145Z",
+  "last_updated": "2026-12-31T05:39:23.807Z",
   "total_records": 5074,
   "domains": {
     "A": {
@@ -18837,8 +18837,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "674b3171873ccc6fc1c59c0844038b95ded09e4ecf15e827b82e187a02965a2e",
-      "created_at": "2026-12-31T04:31:43.377Z"
+      "content_hash": "0b1dbe562d1b65e99879a87cefb9341f6f18054f4c1a87c132d082c0ba8578e4",
+      "created_at": "2026-12-31T05:39:12.404Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18897,8 +18897,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "5473d3dab748a1dc2af49255eefb9335fa26f036e8d60669c9a8ab0ccc3bb98b",
-      "created_at": "2026-12-31T04:31:51.262Z"
+      "content_hash": "c30f14b5e5f36399dcf261ac961d890983ad4fd875f1b6051630e4b8f02f2d84",
+      "created_at": "2026-12-31T05:39:23.807Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -28313,8 +28313,8 @@
       "title": "Research & Knowledge Intelligence: Viggle/Viggle-Remake Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-viggle-viggle-remake-research-knowledge-intelligence-viggle-viggle-remake-cor.md",
       "repository": "Viggle/Viggle-Remake",
-      "content_hash": "c0a55883150cb84ed63c50e90835c9cd3bd4795ceb03aaa6cc73d7a6fe4fc3ea",
-      "created_at": "2026-12-23T01:05:47.224Z"
+      "content_hash": "a315c0a18ed970b46e372375e136c78c48ec9790662fda784546569aa3030938",
+      "created_at": "2026-12-31T05:38:54.596Z"
     },
     "domain_intelligence-architecture-intelligence-typewhisper-typewhisper-mac-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-typewhisper-typewhisper-mac-core-invariants",
@@ -28331,8 +28331,8 @@
       "title": "Research & Knowledge Intelligence: hf-viggle-viggle-remake-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-viggle-viggle-remake-learnings-research-knowledge-intelligence-hf-viggle-vigg.md",
       "repository": "hf-viggle-viggle-remake-learnings",
-      "content_hash": "bca52c0250362b36895fba3f7faeb2b8d465b5004acb85fbe894a2ff2b381ced",
-      "created_at": "2026-12-23T01:06:03.026Z"
+      "content_hash": "3abf4e11f21d66af8edbc2b52ae3976a0125ddb1816feb3f0bff968c9491a266",
+      "created_at": "2026-12-31T05:39:17.211Z"
     },
     "domain_intelligence-architecture-intelligence-typewhisper-typewhisper-mac-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-typewhisper-typewhisper-mac-learnings-core-invariants",
@@ -28939,8 +28939,8 @@
       "title": "Architecture Intelligence: krakend/krakend-ce Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-krakend-krakend-ce-architecture-intelligence-krakend-krakend-ce-core-invariants.md",
       "repository": "krakend/krakend-ce",
-      "content_hash": "7feb9cf0af3fd1d9cc76a1695edb516eedf779a624087d7876dc102e873e2f2f",
-      "created_at": "2026-12-24T05:29:08.380Z"
+      "content_hash": "70d9dfbf398f35005f787ead64cb64c9bad1ab0f5d2d54cd0377f0df83707eea",
+      "created_at": "2026-12-31T05:39:04.807Z"
     },
     "domain_intelligence-architecture-intelligence-preactjs-preact-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-preactjs-preact-learnings-core-invariants",
@@ -28957,8 +28957,8 @@
       "title": "Architecture Intelligence: krakend-krakend-ce-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-krakend-krakend-ce-learnings-architecture-intelligence-krakend-krakend-ce-learni.md",
       "repository": "krakend-krakend-ce-learnings",
-      "content_hash": "a843800b6c2ae453baa915ca1d578e44dbbf8b81b2756ca09c7835e08963122a",
-      "created_at": "2026-12-24T05:29:19.520Z"
+      "content_hash": "6b0345c73d17060a137edd817f0e0e60e9a2a70cd530a5ba280680a4aa05061a",
+      "created_at": "2026-12-31T05:39:19.816Z"
     },
     "domain_intelligence-technical-construction-intelligence-qwikdev-qwik-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-qwikdev-qwik-core-invariants",

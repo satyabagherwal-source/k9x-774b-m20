@@ -97,8 +97,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-31T05:21:13.936Z",
-    "lastVerified": "2026-12-31T05:21:13.936Z",
+    "lastChecked": "2026-12-31T05:39:16.237Z",
+    "lastVerified": "2026-12-31T05:39:16.237Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -341,12 +341,12 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-31T04:31:40.103Z",
-    "lastVerified": "2026-12-31T04:31:40.103Z",
+    "lastChecked": "2026-12-31T05:39:08.909Z",
+    "lastVerified": "2026-12-31T05:39:08.909Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "36b68b5ab527b880959ac3b3b7b66c44aaae23a35500621c5f93a8ed624b3e0c",
+    "contentHash": "f9884dd4771d395bc1ad50a98aedbd9788225dde6728e0efad6cceab49c4340c",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -1578,9 +1578,9 @@
   "memvid-memvid": {
     "name": "memvid",
     "officialUrl": "https://github.com/memvid/memvid",
-    "lastChecked": "2026-12-29T18:09:13.945Z",
+    "lastChecked": "2026-12-31T05:39:02.669Z",
     "revisionIdentifier": "e6bd9f7b",
-    "lastVerified": "2026-12-29T18:09:13.945Z"
+    "lastVerified": "2026-12-31T05:39:02.669Z"
   },
   "cachix-devenv": {
     "name": "cachix/devenv",
@@ -2004,9 +2004,9 @@
   "trufflesecurity-trufflehog": {
     "name": "trufflehog",
     "officialUrl": "https://github.com/trufflesecurity/trufflehog",
-    "lastChecked": "2026-12-30T21:35:35.436Z",
+    "lastChecked": "2026-12-31T05:39:00.095Z",
     "revisionIdentifier": "de08ba54",
-    "lastVerified": "2026-12-30T21:35:35.436Z"
+    "lastVerified": "2026-12-31T05:39:00.095Z"
   },
   "oramasearch-orama": {
     "name": "orama",
@@ -3934,16 +3934,26 @@
   "margelo-react-native-mmkv": {
     "name": "react-native-mmkv",
     "officialUrl": "https://github.com/margelo/react-native-mmkv",
-    "lastChecked": "2026-12-27T01:50:37.494Z",
+    "lastChecked": "2026-12-31T05:38:55.360Z",
     "revisionIdentifier": "da64d5ae",
-    "lastVerified": "2026-12-27T01:50:37.494Z"
+    "lastVerified": "2026-12-31T05:38:55.360Z"
   },
   "krakend-krakend-ce": {
-    "name": "krakend-ce",
+    "name": "krakend/krakend-ce",
     "officialUrl": "https://github.com/krakend/krakend-ce",
-    "lastChecked": "2026-12-29T21:37:25.715Z",
-    "revisionIdentifier": "1f5e0954",
-    "lastVerified": "2026-12-29T21:37:25.715Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-31T05:39:02.031Z",
+    "lastVerified": "2026-12-31T05:39:02.031Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-krakend-krakend-ce",
+    "contentHash": "20d4ec31fa4d429d32f3e0feb601d6446bb11b5f917ac2463f87f200ba087c9e",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 4,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "pixeltable-pixeltable": {
     "name": "pixeltable/pixeltable",
@@ -4371,9 +4381,9 @@
   "sharkdp-pastel": {
     "name": "pastel",
     "officialUrl": "https://github.com/sharkdp/pastel",
-    "lastChecked": "2026-12-29T05:28:21.946Z",
+    "lastChecked": "2026-12-31T05:38:50.045Z",
     "revisionIdentifier": "01d4252a",
-    "lastVerified": "2026-12-29T05:28:21.946Z"
+    "lastVerified": "2026-12-31T05:38:50.045Z"
   },
   "hf-qwen-qwen3.8-flash-next": {
     "name": "Qwen/Qwen3.8-Flash-Next",
@@ -13995,5 +14005,22 @@
     "lastChecked": "2026-12-31T05:20:53.014Z",
     "revisionIdentifier": "hf-prunaai-p",
     "lastVerified": "2026-12-31T05:20:53.014Z"
+  },
+  "hf-viggle-viggle-remake": {
+    "name": "Viggle/Viggle-Remake",
+    "officialUrl": "https://huggingface.co/Viggle/Viggle-Remake",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-31T05:38:52.663Z",
+    "lastVerified": "2026-12-31T05:38:52.663Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-viggle-viggle-remake",
+    "contentHash": "d31819d2beff9f87bd1c76fc41226f3e4bb0dbcc65b4cf80d23c651bb902f7ed",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }
