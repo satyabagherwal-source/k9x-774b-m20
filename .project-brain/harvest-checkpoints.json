@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-31T09:33:58.922Z",
+  "last_updated": "2026-12-31T10:00:48.983Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3471,14 +3471,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-crate-crate",
-      "content_hash": "11836d41affc3a7b387cb758d448618b8362ca6c83ff175ec759660eddb922d0",
-      "verified_at": "2026-12-29T21:51:44.019Z",
+      "content_hash": "44930c27791a0d3ec83e6f6afcdb2299ba025039b81e81a2a26c8d608b7a41eb",
+      "verified_at": "2026-12-31T09:58:05.705Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T21:51:44.019Z"
+      "last_updated": "2026-12-31T09:58:05.705Z"
     },
     "NucleoidAI/Nucleoid": {
       "repository": "NucleoidAI/Nucleoid",
@@ -7116,14 +7116,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aquasecurity-trivy",
-      "content_hash": "9b55b22eac1d9b3ea971300f4a90e01f74526f25cc9b52df95f239d8d4ab1453",
-      "verified_at": "2026-12-30T00:42:04.483Z",
+      "content_hash": "641886287e4cef4328b93626675115cc409475c57b43ede8db8a6e41cd04eef4",
+      "verified_at": "2026-12-31T10:00:48.982Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T00:42:04.483Z"
+      "last_updated": "2026-12-31T10:00:48.982Z"
     },
     "sfu-db/connector-x": {
       "repository": "sfu-db/connector-x",
@@ -18561,14 +18561,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-cactus-compute-mirage",
-      "content_hash": "48877a9c0532dd205efa8a8dbef7a2e00fa02af9de4bbfecded1a6c297c847f3",
-      "verified_at": "2026-12-23T03:36:42.392Z",
+      "content_hash": "18a6d7cc1b21a0642dd690e22db7cba77d99b5bf2472c6559e2016d7078282ea",
+      "verified_at": "2026-12-31T10:00:35.893Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T03:36:42.392Z"
+      "last_updated": "2026-12-31T10:00:35.893Z"
     },
     "ConwayResearch/Underdog-Woof": {
       "repository": "ConwayResearch/Underdog-Woof",

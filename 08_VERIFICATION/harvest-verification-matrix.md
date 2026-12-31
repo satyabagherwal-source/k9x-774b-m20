@@ -23074,3 +23074,8 @@
 | `CYCLE-20261231-9ZW8` | `2026-12-31T09:33:58.904Z` | `LoyalAI/Underdog-Woof` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16763, Rule 16764` | Yes (`f26af376...`) |
 | `CYCLE-2026-12-31-PROJ-EVOLVE` | `2026-12-31T09:34:36.899Z` | `hf-conwayresearch-underdog-woof` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-5C7EA14A` [Domain H] | Yes (`db1b380f...`) |
 | `CYCLE-2026-12-31-PROJ-EVOLVE` | `2026-12-31T09:35:25.746Z` | `czy0729-bangumi` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-3C3E62FD` [Domain F] | Yes (`1de27d8b...`) |
+| `CYCLE-20261231-504X` | `2026-12-31T09:58:05.553Z` | `crate/crate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16765, Rule 16766` | Yes (`44930c27...`) |
+| `CYCLE-20261231-884K` | `2026-12-31T10:00:35.876Z` | `Cactus-Compute/mirage` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16767, Rule 16768, Rule 16769` | Yes (`18a6d7cc...`) |
+| `CYCLE-20261231-8I85` | `2026-12-31T10:00:48.965Z` | `aquasecurity/trivy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16770, Rule 16771, Rule 16772` | Yes (`64188628...`) |
+| `CYCLE-2026-12-31-PROJ-EVOLVE` | `2026-12-31T10:01:29.627Z` | `hf-cactus-compute-mirage` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-1A6CC6E9` [Domain H] | Yes (`1c53589f...`) |
+| `CYCLE-2026-12-31-PROJ-EVOLVE` | `2026-12-31T10:02:16.131Z` | `aquasecurity-trivy` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-66B871E3` [Domain D] | Yes (`4c48595a...`) |

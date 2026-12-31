@@ -23107,3 +23107,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-conwayresearch-underdog-woof` | `https://huggingface.co/ConwayResearch/Underdog-Woof` | `hf-conwayr` | Multi-dimensional audit evidence | 2026-12-31T09:33:58.911Z |
 | `learn-dom-h-5c7ea14a` | `project://hf-conwayresearch-underdog-woof` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-conwayresearch-underdog-woof-learnings.md` | 2026-12-31T09:34:36.899Z |
 | `learn-dom-f-3c3e62fd` | `project://czy0729-bangumi` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/czy0729-bangumi-learnings.md` | 2026-12-31T09:35:25.746Z |
+| `learn-github-crate-crate` | `https://github.com/crate/crate` | `d3dc826a` | Multi-dimensional audit evidence | 2026-12-31T09:58:05.560Z |
+| `learn-huggingface-cactus-compute-mirage` | `https://huggingface.co/Cactus-Compute/mirage` | `hf-cactus-` | Multi-dimensional audit evidence | 2026-12-31T10:00:35.883Z |
+| `learn-github-aquasecurity-trivy` | `https://github.com/aquasecurity/trivy` | `acbef9ad` | Multi-dimensional audit evidence | 2026-12-31T10:00:48.972Z |
+| `learn-dom-h-1a6cc6e9` | `project://hf-cactus-compute-mirage` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-cactus-compute-mirage-learnings.md` | 2026-12-31T10:01:29.627Z |
+| `learn-dom-d-66b871e3` | `project://aquasecurity-trivy` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md` | 2026-12-31T10:02:16.131Z |

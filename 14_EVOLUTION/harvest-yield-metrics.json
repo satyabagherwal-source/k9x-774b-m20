@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T09:33:58.918Z",
-  "total_cycles_completed": 21630,
-  "total_learnings_persisted": 21630,
-  "total_rules_promoted": 18132,
+  "last_updated": "2026-12-31T10:00:48.979Z",
+  "total_cycles_completed": 21633,
+  "total_learnings_persisted": 21633,
+  "total_rules_promoted": 18140,
   "history": [
-    {
-      "timestamp": "2026-12-30T15:27:03.018Z",
-      "repository": "ducaale/xh",
-      "learningId": "learn-github-ducaale-xh",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T15:27:08.269Z",
-      "repository": "appwrite/appwrite",
-      "learningId": "learn-github-appwrite-appwrite",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T15:27:16.523Z",
-      "repository": "GreptimeTeam/greptimedb",
-      "learningId": "learn-github-greptimeteam-greptimedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-30T15:44:34.851Z",
       "repository": "LiquidAI/LFM3-1.7B",
@@ -1403,6 +1382,27 @@
       "repository": "LoyalAI/Underdog-Woof",
       "learningId": "learn-huggingface-conwayresearch-underdog-woof",
       "promotedRulesCount": 2,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T09:58:05.701Z",
+      "repository": "crate/crate",
+      "learningId": "learn-github-crate-crate",
+      "promotedRulesCount": 2,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T10:00:35.891Z",
+      "repository": "Cactus-Compute/mirage",
+      "learningId": "learn-huggingface-cactus-compute-mirage",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T10:00:48.979Z",
+      "repository": "aquasecurity/trivy",
+      "learningId": "learn-github-aquasecurity-trivy",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

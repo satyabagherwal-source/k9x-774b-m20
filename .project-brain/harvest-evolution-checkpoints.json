@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T09:35:31.071Z",
+  "last_updated": "2026-12-31T10:02:23.832Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-31T01:53:26.390Z",
@@ -38,9 +38,9 @@
       "staged_for_review": 1
     },
     "hf-cactus-compute-mirage-learnings.md": {
-      "processed_at": "2026-12-23T03:37:03.185Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 0
+      "processed_at": "2026-12-31T10:01:29.627Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 1
     },
     "zoontek-react-native-permissions-learnings.md": {
       "processed_at": "2026-12-29T20:07:47.228Z",
@@ -988,9 +988,9 @@
       "staged_for_review": 1
     },
     "aquasecurity-trivy-learnings.md": {
-      "processed_at": "2026-12-30T00:42:19.512Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-31T10:02:16.132Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "clickhouse-clickhouse-learnings.md": {
       "processed_at": "2026-12-26T06:26:05.324Z",
@@ -1328,7 +1328,7 @@
       "staged_for_review": 1
     },
     "crate-crate-learnings.md": {
-      "processed_at": "2026-12-29T21:51:57.846Z",
+      "processed_at": "2026-12-31T10:02:19.160Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5558,7 +5558,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 15036,
-  "total_canonical_promoted": 1308,
-  "total_staged_for_review": 11152
+  "total_dossiers_evaluated": 15039,
+  "total_canonical_promoted": 1310,
+  "total_staged_for_review": 11154
 }

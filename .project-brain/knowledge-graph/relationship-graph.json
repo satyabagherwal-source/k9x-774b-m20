@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-31T09:35:25.740Z",
+  "updated_at": "2026-12-31T10:02:16.125Z",
   "statistics": {
-    "total_nodes": 1325,
+    "total_nodes": 1327,
     "total_edges": 457,
     "domain_distribution": {
-      "D": 614,
+      "D": 615,
       "M": 1,
-      "H": 360,
+      "H": 361,
       "J": 45,
       "K": 123,
       "L": 40,
@@ -29526,6 +29526,50 @@
       ],
       "created_at": "2026-12-31T09:35:25.740Z",
       "updated_at": "2026-12-31T09:35:25.740Z"
+    },
+    "DOM-H-1A6CC6E9": {
+      "id": "DOM-H-1A6CC6E9",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Hash Collision Thrashing in Sparse Level Memory (BUG-MIRAGE-02)",
+      "summary": "The hash stride was co-prime with the batch size but not co-prime with the total slot count ($18,432 = 2^{11} \\times 3^2$), leading to cycli -> Hash table slot counts that are composites of small primes ($2^n \\cdot 3^m$) require multi-round multiplicative hashing with prime offsets t",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-cactus-compute-mirage/hf-cactus-compute-mirage-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-31T10:00:54.033Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-cactus-compute-mirage)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-31T10:01:29.620Z",
+      "updated_at": "2026-12-31T10:01:29.620Z"
+    },
+    "DOM-D-66B871E3": {
+      "id": "DOM-D-66B871E3",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Premature Defaulting of GCP Firewall Ingress to Public Internet (BUG-TRIVY-12012)",
+      "summary": "The adapter evaluated the presence of `source_ranges` in isolation without checking the sibling attributes that satisfy the GCP firewall sou -> Default semantic fallbacks in IaC adapters must evaluate the logical disjunction of all mutually substitutable attributes before asserting a",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://aquasecurity-trivy/aquasecurity-trivy-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-31T10:01:32.371Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (aquasecurity-trivy)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-31T10:02:16.125Z",
+      "updated_at": "2026-12-31T10:02:16.125Z"
     }
   },
   "edges": [

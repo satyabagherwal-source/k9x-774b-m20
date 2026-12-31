@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261229-FRD1",
-    "timestamp": "2026-12-29T07:43:08.869Z",
-    "repository": "webrtc-rs/webrtc",
-    "learningId": "learn-github-webrtc-rs-webrtc",
-    "contentHash": "5aa92a66aefbc0f964f72e44a2c621476c92f09f3acaaf7be42e59535aab133e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-FVWA",
-    "timestamp": "2026-12-29T07:43:14.746Z",
-    "repository": "RevenueCat/purchases-ios",
-    "learningId": "learn-github-revenuecat-purchases-ios",
-    "contentHash": "373c199f0e7fc61164e3b5827d027fc77b208c8c7bcf5fcf2391a1d70c6d7cc0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-G3JP",
-    "timestamp": "2026-12-29T07:43:24.661Z",
-    "repository": "tursodatabase/turso",
-    "learningId": "learn-github-tursodatabase-turso",
-    "contentHash": "0eb184d38b9506687a0eb6f4bd332929d5ec7a9f650dd8833aa1b19e03f278c6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261229-4X4B",
     "timestamp": "2026-12-29T08:02:42.731Z",
     "repository": "Open-Source-Legal/OpenContracts",
@@ -7492,6 +7447,51 @@
     "contentHash": "f26af37600d389131264308383bad263b457ca3f2c86ce33c605e3b0f11852c2",
     "status": "VERIFIED",
     "promotedRulesCount": 2,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-504X",
+    "timestamp": "2026-12-31T09:58:05.553Z",
+    "repository": "crate/crate",
+    "learningId": "learn-github-crate-crate",
+    "contentHash": "44930c27791a0d3ec83e6f6afcdb2299ba025039b81e81a2a26c8d608b7a41eb",
+    "status": "VERIFIED",
+    "promotedRulesCount": 2,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-884K",
+    "timestamp": "2026-12-31T10:00:35.876Z",
+    "repository": "Cactus-Compute/mirage",
+    "learningId": "learn-huggingface-cactus-compute-mirage",
+    "contentHash": "18a6d7cc1b21a0642dd690e22db7cba77d99b5bf2472c6559e2016d7078282ea",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-8I85",
+    "timestamp": "2026-12-31T10:00:48.965Z",
+    "repository": "aquasecurity/trivy",
+    "learningId": "learn-github-aquasecurity-trivy",
+    "contentHash": "641886287e4cef4328b93626675115cc409475c57b43ede8db8a6e41cd04eef4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

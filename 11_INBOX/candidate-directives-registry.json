@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T09:35:29.354Z",
+  "last_updated": "2026-12-31T10:02:20.284Z",
   "directives": [
     {
       "id": "CD-001",
@@ -2171,15 +2171,15 @@
       "learning_id": "learn-github-h3js-h3"
     },
     {
-      "id": "CD-72ME",
+      "id": "CD-50KA",
       "directive_title": "Defect & Error Prevention (\"Galti Pakadna\")",
-      "source_type": "automated_harvester_candidate",
-      "source_repo": "autogluon/chronos-2",
-      "source_commit": "hf-autogluon",
-      "date_staged": "2026-10-20",
-      "status": "STAGED_FOR_VERIFICATION",
-      "reason": "Missing mandatory **WHY** technical rationale",
-      "learning_id": "learn-huggingface-autogluon-chronos-2"
+      "source_repo": "crate/crate",
+      "source_commit": "d3dc826a",
+      "staged_file": "11_INBOX/candidate-directives/CD-50KA-defect-error-prevention-galti-pakadna.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence (VAGUE_APPLICABILITY_SCOPE: Lacks explicit applicability conditions (WHEN TO APPLY); WHY: Missing technical rationale and root-cause justification; WHEN TO APPLY: Missing explicit triggering conditions)",
+      "date_staged": "2026-12-31",
+      "domain_letter": "M"
     },
     {
       "id": "CD-G4GB",
@@ -209840,6 +209840,108 @@
       "source_repo": "caviraoss-longmemory",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-5E1ED0-empirical-invariant-guard-in-changelog-m.md",
+      "staged_date": "2026-12-31"
+    },
+    {
+      "id": "CD-506M",
+      "directive_title": "Defect & Error Prevention (\"Galti Pakadna\")",
+      "source_type": "automated_harvester_candidate",
+      "source_repo": "crate/crate",
+      "source_commit": "d3dc826a",
+      "date_staged": "2026-12-31",
+      "status": "STAGED_FOR_VERIFICATION",
+      "reason": "Missing mandatory **WHY** technical rationale",
+      "learning_id": "learn-github-crate-crate",
+      "candidateDomain": "M",
+      "candidateDomainName": "Feedback & Evolution Intelligence",
+      "secondaryDomains": [],
+      "classificationConfidence": 0.6,
+      "intendedFolder": "05_KNOWLEDGE",
+      "intendedPath": "05_KNOWLEDGE/engineering-patterns.md",
+      "isUntrusted": false
+    },
+    {
+      "id": "CD-AGCC",
+      "directive_title": "Disjunctive Validation Decoupling for Aliased Scoped Symbols",
+      "source_repo": "crate-crate-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-AGCC-disjunctive-validation-decoupling-for-aliased-scoped-symbols.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-31",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-50K9",
+      "directive_title": "Disjunctive Validation Decoupling for Aliased Scoped Symbols",
+      "source_repo": "crate/crate",
+      "source_commit": "d3dc826a",
+      "staged_file": "11_INBOX/candidate-directives/CD-50K9-disjunctive-validation-decoupling-for-aliased-scoped-symbols.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-31",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-AE3H",
+      "directive_title": "Multi-Resource Association Slice Preservation Rule",
+      "source_repo": "aquasecurity-trivy-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-AE3H-multi-resource-association-slice-preservation-rule.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-31",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-AE3I",
+      "directive_title": "Dynamic Evaluation Value Knownness Proof Invariant",
+      "source_repo": "aquasecurity-trivy-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-AE3I-dynamic-evaluation-value-knownness-proof-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-31",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-5CECBC",
+      "directive_title": "2-Bit Coordinate Sign Inversion in Bounding Box Decoding (BUG-MIRAGE-01)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-cactus-compute-mirage",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-5CECBC-2-bit-coordinate-sign-inversion-in-bound.md",
+      "staged_date": "2026-12-31"
+    },
+    {
+      "id": "CD-9E3N",
+      "directive_title": "Bounded Dynamic Bucketing Invariant for Static Allocators",
+      "source_repo": "hf-cactus-compute-mirage-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-9E3N-bounded-dynamic-bucketing-invariant-for-static-allocators.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-31",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-9E3O",
+      "directive_title": "Vision Register Invariant for Asymmetric Depthwise Receptive Fields",
+      "source_repo": "hf-cactus-compute-mirage-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-9E3O-vision-register-invariant-for-asymmetric-depthwise-receptive-fields.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-31",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-94F785",
+      "directive_title": "ORDER BY Aggregate Expression Validation Leak and Alias Rejection (BUG-CRATE-20962)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "crate-crate",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-94F785-order-by-aggregate-expression-validation.md",
       "staged_date": "2026-12-31"
     }
   ]

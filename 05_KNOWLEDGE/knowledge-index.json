@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-31T09:35:30.236Z",
+  "last_updated": "2026-12-31T10:02:23.494Z",
   "total_verified_learnings": 9460,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43292,
+  "total_items": 43315,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -224034,8 +224034,8 @@
       "slug": "crate-crate",
       "platform": "github",
       "source_url": "https://github.com/crate/crate",
-      "source_version": "7ca603eb",
-      "content_hash": "11836d41affc3a7b387cb758d448618b8362ca6c83ff175ec759660eddb922d0",
+      "source_version": "d3dc826a",
+      "content_hash": "44930c27791a0d3ec83e6f6afcdb2299ba025039b81e81a2a26c8d608b7a41eb",
       "dossier_path": "07_PROJECT_LEARNING/crate-crate-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/crate-crate-learnings.md",
       "promoted_rules": [
@@ -224173,6 +224173,16 @@
           "number": 16499,
           "title": "`LimitDistinct` without limit or with NULL offset",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16765,
+          "title": "Invariant Scope Cleanup in AST Tree Walkers",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16766,
+          "title": "Disjunctive Validation Decoupling for Aliased Scoped Symbols",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -224180,7 +224190,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T21:51:43.480Z",
+      "verified_at": "2026-12-31T09:58:05.112Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224234,10 +224244,10 @@
       "relative_path": "08_VERIFICATION/crate-crate-verification-protocol-empirical-defect-shield-for-crate-crate.md",
       "title": "Verification Protocol: Empirical Defect Shield for crate/crate",
       "repository": "crate/crate",
-      "source_version": "7ca603eb",
-      "content_hash": "47da0fe5fd59ce97a7b2eb21ae1aa30990fc2afec81ddc3edd06bbd8a79fd97b",
+      "source_version": "d3dc826a",
+      "content_hash": "dba9c56ddb61a570f0981decaf880f4363444d7b5d70ec7f41f3f6eec9335c26",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T21:51:45.398Z"
+      "persisted_at": "2026-12-31T09:58:07.678Z"
     },
     "candidate_directive-ci-add-risc-v-64-kernel-and-ovmf-binaries-docker-push-action": {
       "item_id": "candidate_directive-ci-add-risc-v-64-kernel-and-ovmf-binaries-docker-push-action",
@@ -252277,8 +252287,8 @@
       "slug": "aquasecurity-trivy",
       "platform": "github",
       "source_url": "https://github.com/aquasecurity/trivy",
-      "source_version": "cbbf59b4",
-      "content_hash": "9b55b22eac1d9b3ea971300f4a90e01f74526f25cc9b52df95f239d8d4ab1453",
+      "source_version": "acbef9ad",
+      "content_hash": "641886287e4cef4328b93626675115cc409475c57b43ede8db8a6e41cd04eef4",
       "dossier_path": "07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md",
       "promoted_rules": [
@@ -252441,6 +252451,21 @@
           "number": 16520,
           "title": "check the root of OS pkgs when VEXing",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16770,
+          "title": "Disjunctive Multi-Attribute Identity Fallback Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16771,
+          "title": "Multi-Resource Association Slice Preservation Rule",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16772,
+          "title": "Dynamic Evaluation Value Knownness Proof Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -252448,7 +252473,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T00:42:03.969Z",
+      "verified_at": "2026-12-31T10:00:48.531Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -252490,10 +252515,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aquasecurity-trivy-technical-construction-intelligence-aquasecurity-trivy-core-i.md",
       "title": "Technical Construction Intelligence: aquasecurity/trivy Core Invariants",
       "repository": "aquasecurity/trivy",
-      "source_version": "cbbf59b4",
-      "content_hash": "2c092f10a445dc18a3766a2b66ad77c4826171814eeec96f4036f12c5ae901ca",
+      "source_version": "acbef9ad",
+      "content_hash": "ff873830ed4191106d2285ad6dbdf81991b5214e328f44f4554771b124326f11",
       "domain_letter": "H",
-      "persisted_at": "2026-12-30T00:42:05.279Z"
+      "persisted_at": "2026-12-31T10:00:50.610Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aquasecurity-trivy": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aquasecurity-trivy",
@@ -252502,10 +252527,10 @@
       "relative_path": "08_VERIFICATION/aquasecurity-trivy-verification-protocol-empirical-defect-shield-for-aquasecurit.md",
       "title": "Verification Protocol: Empirical Defect Shield for aquasecurity/trivy",
       "repository": "aquasecurity/trivy",
-      "source_version": "cbbf59b4",
-      "content_hash": "e3871f36683ce07a1eceef47feb5c2b4030bf11465bf8803b4348f457d13a141",
+      "source_version": "acbef9ad",
+      "content_hash": "da457f8c848be1ce385cf09d21f0d2e029dce623df3cc3278197a22a20b4dd0f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T00:42:05.630Z"
+      "persisted_at": "2026-12-31T10:00:50.962Z"
     },
     "rule-8524": {
       "learning_id": "rule-8524",
@@ -252601,9 +252626,9 @@
       "title": "Technical Construction Intelligence: aquasecurity-trivy-learnings Core Invariants",
       "repository": "aquasecurity-trivy-learnings",
       "source_version": "HEAD",
-      "content_hash": "0275d3deafdf50ebcc8071d99d07ee0fa2211f2d3bac90f7c3577f9a7e339dc1",
+      "content_hash": "484cb64b1979c1c0574c266451e8a43d6231131e3d3b0978dc57dc40f7cd574b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-30T00:42:21.721Z"
+      "persisted_at": "2026-12-31T10:02:18.300Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aquasecurity-trivy-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aquasecurity-trivy-learnings",
@@ -252613,9 +252638,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for aquasecurity-trivy-learnings",
       "repository": "aquasecurity-trivy-learnings",
       "source_version": "HEAD",
-      "content_hash": "790595113c5f4641a5e3ac49f615b7c36c6db680c55b5d51d08215287d6bc174",
+      "content_hash": "918661a6e02fc378779a73a6d33025c90d534129cb65b633879f16bf8030b319",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T00:42:22.070Z"
+      "persisted_at": "2026-12-31T10:02:18.716Z"
     },
     "learn-huggingface-autotrust-gev-26b-decide-nvfp4": {
       "learning_id": "learn-huggingface-autotrust-gev-26b-decide-nvfp4",
@@ -273667,16 +273692,32 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Cactus-Compute/mirage",
       "source_version": "hf-cactus-compute-mirage",
-      "content_hash": "48877a9c0532dd205efa8a8dbef7a2e00fa02af9de4bbfecded1a6c297c847f3",
+      "content_hash": "18a6d7cc1b21a0642dd690e22db7cba77d99b5bf2472c6559e2016d7078282ea",
       "dossier_path": "07_PROJECT_LEARNING/hf-cactus-compute-mirage-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-cactus-compute-mirage-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 16767,
+          "title": "Heterogeneous Sub-Byte Quantization Floor Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16768,
+          "title": "Bounded Dynamic Bucketing Invariant for Static Allocators",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16769,
+          "title": "Vision Register Invariant for Asymmetric Depthwise Receptive Fields",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T03:36:41.969Z",
+      "verified_at": "2026-12-31T10:00:35.448Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -319319,9 +319360,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for crate-crate-learnings",
       "repository": "crate-crate-learnings",
       "source_version": "HEAD",
-      "content_hash": "3f5a44b9f5098ca8d703b1c3a0c3ca86de2a058b0ea03b74c594cd5a23b5f9e3",
+      "content_hash": "9ae854423380738e1d29776b1cf0712e0c72293509986b1a764359de8c460f9e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T21:52:00.273Z"
+      "persisted_at": "2026-12-31T10:02:23.494Z"
     },
     "rule-9245": {
       "learning_id": "rule-9245",
@@ -611117,6 +611158,298 @@
       "content_hash": "9a900c7d2c3c84dfa142894a59f604bb1c25b3541d6cd2d8953ba1a900c893f2",
       "domain_letter": "H",
       "persisted_at": "2026-12-31T09:35:27.838Z"
+    },
+    "rule-16765": {
+      "learning_id": "rule-16765",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16765,
+      "title": "Invariant Scope Cleanup in AST Tree Walkers",
+      "source_url": "https://github.com/crate/crate",
+      "source_version": "d3dc826a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T09:58:05.112Z"
+    },
+    "rule-16766": {
+      "learning_id": "rule-16766",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16766,
+      "title": "Disjunctive Validation Decoupling for Aliased Scoped Symbols",
+      "source_url": "https://github.com/crate/crate",
+      "source_version": "d3dc826a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T09:58:05.112Z"
+    },
+    "candidate_directive-invariant-scope-cleanup-in-ast-tree-walkers": {
+      "item_id": "candidate_directive-invariant-scope-cleanup-in-ast-tree-walkers",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AGCC-invariant-scope-cleanup-in-ast-tree-walkers.md",
+      "title": "Invariant Scope Cleanup in AST Tree Walkers",
+      "repository": "crate-crate-learnings",
+      "source_version": "HEAD",
+      "content_hash": "13cb9251f779d8e0753bc59414ea96e02989139378ea27b4fdbbd1f4ea287b2f",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-31T10:02:19.837Z"
+    },
+    "candidate_directive-disjunctive-validation-decoupling-for-aliased-scoped-symbols": {
+      "item_id": "candidate_directive-disjunctive-validation-decoupling-for-aliased-scoped-symbols",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AGCC-disjunctive-validation-decoupling-for-aliased-scoped-symbols.md",
+      "title": "Disjunctive Validation Decoupling for Aliased Scoped Symbols",
+      "repository": "crate-crate-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f0afe5ad1eabe1b47c1ca3fcb0173982963f2156caecf83de87e0e3907995dca",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T10:02:20.284Z"
+    },
+    "candidate_directive-defect-error-prevention-galti-pakadna": {
+      "item_id": "candidate_directive-defect-error-prevention-galti-pakadna",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-50KA-defect-error-prevention-galti-pakadna.md",
+      "title": "Defect & Error Prevention (\"Galti Pakadna\")",
+      "repository": "crate/crate",
+      "source_version": "d3dc826a",
+      "content_hash": "102245b1753c31986ab6c34d08270c7870c3783deb92c158279305f16b662c61",
+      "domain_letter": "M",
+      "persisted_at": "2026-12-31T09:58:06.913Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-crate-crate-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-crate-crate-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-crate-crate-technical-construction-intelligence-crate-crate-core-invariants.md",
+      "title": "Technical Construction Intelligence: crate/crate Core Invariants",
+      "repository": "crate/crate",
+      "source_version": "d3dc826a",
+      "content_hash": "568511d2707a17dc892dedac827a365f38b00c2e54b99cafb63af096083c3589",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T09:58:07.322Z"
+    },
+    "rule-16767": {
+      "learning_id": "rule-16767",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16767,
+      "title": "Heterogeneous Sub-Byte Quantization Floor Invariant",
+      "source_url": "https://huggingface.co/Cactus-Compute/mirage",
+      "source_version": "hf-cactus-compute-mirage",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T10:00:35.448Z"
+    },
+    "rule-16768": {
+      "learning_id": "rule-16768",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16768,
+      "title": "Bounded Dynamic Bucketing Invariant for Static Allocators",
+      "source_url": "https://huggingface.co/Cactus-Compute/mirage",
+      "source_version": "hf-cactus-compute-mirage",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T10:00:35.448Z"
+    },
+    "rule-16769": {
+      "learning_id": "rule-16769",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16769,
+      "title": "Vision Register Invariant for Asymmetric Depthwise Receptive Fields",
+      "source_url": "https://huggingface.co/Cactus-Compute/mirage",
+      "source_version": "hf-cactus-compute-mirage",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T10:00:35.448Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-cactus-compute-mirage-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-cactus-compute-mirage-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-cactus-compute-mirage-technical-construction-intelligence-cactus-compute-mira.md",
+      "title": "Technical Construction Intelligence: Cactus-Compute/mirage Core Invariants",
+      "repository": "Cactus-Compute/mirage",
+      "source_version": "hf-cactus-compute-mirage",
+      "content_hash": "f17687e4a935737969218c980cda4b0714882043e5132df2da6386ff5de86976",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T10:00:36.788Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-cactus-compute-mirage": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cactus-compute-mirage",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-cactus-compute-mirage-verification-protocol-empirical-defect-shield-for-cactu.md",
+      "title": "Verification Protocol: Empirical Defect Shield for Cactus-Compute/mirage",
+      "repository": "Cactus-Compute/mirage",
+      "source_version": "hf-cactus-compute-mirage",
+      "content_hash": "5e0de9c51db8e70e4665c120ecb3f7dca32a8a4685e6aefed725c3a2a7d019a2",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-31T10:00:37.182Z"
+    },
+    "rule-16770": {
+      "learning_id": "rule-16770",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16770,
+      "title": "Disjunctive Multi-Attribute Identity Fallback Invariant",
+      "source_url": "https://github.com/aquasecurity/trivy",
+      "source_version": "acbef9ad",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T10:00:48.531Z"
+    },
+    "rule-16771": {
+      "learning_id": "rule-16771",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16771,
+      "title": "Multi-Resource Association Slice Preservation Rule",
+      "source_url": "https://github.com/aquasecurity/trivy",
+      "source_version": "acbef9ad",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T10:00:48.531Z"
+    },
+    "rule-16772": {
+      "learning_id": "rule-16772",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16772,
+      "title": "Dynamic Evaluation Value Knownness Proof Invariant",
+      "source_url": "https://github.com/aquasecurity/trivy",
+      "source_version": "acbef9ad",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T10:00:48.531Z"
+    },
+    "candidate_directive-disjunctive-multi-attribute-identity-fallback-invariant": {
+      "item_id": "candidate_directive-disjunctive-multi-attribute-identity-fallback-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AE3H-disjunctive-multi-attribute-identity-fallback-invariant.md",
+      "title": "Disjunctive Multi-Attribute Identity Fallback Invariant",
+      "repository": "aquasecurity-trivy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9b864db5901e42bb97e0644ad06e6ff36c2cca4b408bef6af6432b0ecfd12dae",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-31T10:02:16.926Z"
+    },
+    "candidate_directive-multi-resource-association-slice-preservation-rule": {
+      "item_id": "candidate_directive-multi-resource-association-slice-preservation-rule",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AE3H-multi-resource-association-slice-preservation-rule.md",
+      "title": "Multi-Resource Association Slice Preservation Rule",
+      "repository": "aquasecurity-trivy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c2f781d926dafa77292b5e2cf9064aff4ac7187709694d48a71a8764a7364468",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T10:02:17.381Z"
+    },
+    "candidate_directive-dynamic-evaluation-value-knownness-proof-invariant": {
+      "item_id": "candidate_directive-dynamic-evaluation-value-knownness-proof-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AE3I-dynamic-evaluation-value-knownness-proof-invariant.md",
+      "title": "Dynamic Evaluation Value Knownness Proof Invariant",
+      "repository": "aquasecurity-trivy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f2679768f78a9f6b2090d58fc64159173bc36c6962f63afdbf95351f0ec52c6a",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-31T10:02:17.850Z"
+    },
+    "candidate_directive-heterogeneous-sub-byte-quantization-floor-invariant": {
+      "item_id": "candidate_directive-heterogeneous-sub-byte-quantization-floor-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9E3N-heterogeneous-sub-byte-quantization-floor-invariant.md",
+      "title": "Heterogeneous Sub-Byte Quantization Floor Invariant",
+      "repository": "hf-cactus-compute-mirage-learnings",
+      "source_version": "HEAD",
+      "content_hash": "796f1abc1b8f06c7c7e1196f43aa4731d77219304f3adfbf18bf170a5251112a",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-31T10:01:30.277Z"
+    },
+    "candidate_directive-bounded-dynamic-bucketing-invariant-for-static-allocators": {
+      "item_id": "candidate_directive-bounded-dynamic-bucketing-invariant-for-static-allocators",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9E3N-bounded-dynamic-bucketing-invariant-for-static-allocators.md",
+      "title": "Bounded Dynamic Bucketing Invariant for Static Allocators",
+      "repository": "hf-cactus-compute-mirage-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1e7843980afc689582faca684f69647ed1d09a63e5777369011f3ba5e0e789ca",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-31T10:01:30.711Z"
+    },
+    "candidate_directive-vision-register-invariant-for-asymmetric-depthwise-receptive-fields": {
+      "item_id": "candidate_directive-vision-register-invariant-for-asymmetric-depthwise-receptive-fields",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9E3O-vision-register-invariant-for-asymmetric-depthwise-receptive-fields.md",
+      "title": "Vision Register Invariant for Asymmetric Depthwise Receptive Fields",
+      "repository": "hf-cactus-compute-mirage-learnings",
+      "source_version": "HEAD",
+      "content_hash": "71b2dcd6bcfc98404c749962fa69122e880aeb898f944cd5b0c94034859d2a07",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-31T10:01:31.173Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-cactus-compute-mirage-learnings-core-inva": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-hf-cactus-compute-mirage-learnings-core-inva",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-cactus-compute-mirage-learnings-technical-construction-intelligence-hf-cactus.md",
+      "title": "Technical Construction Intelligence: hf-cactus-compute-mirage-learnings Core Invariants",
+      "repository": "hf-cactus-compute-mirage-learnings",
+      "source_version": "HEAD",
+      "content_hash": "dcaa3c7864df7b13d9e6ee3f8791d44674b1111638b6c22b57d2ae5155226df2",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T10:01:31.619Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-cactus-compute-mirage-learn": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-cactus-compute-mirage-learn",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-cactus-compute-mirage-learnings-verification-protocol-empirical-defect-shield.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-cactus-compute-mirage-learnings",
+      "repository": "hf-cactus-compute-mirage-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7d79a2a5dea024137ccd4ca2e66f3071771ed15a6ee1cc46480b7814974d6a31",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-31T10:01:32.025Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-crate-crate-learnings-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-crate-crate-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-crate-crate-learnings-technical-construction-intelligence-crate-crate-learnings-.md",
+      "title": "Technical Construction Intelligence: crate-crate-learnings Core Invariants",
+      "repository": "crate-crate-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0c94459ba95c7795f07f237023fa8a2795ff31c994aa802f6b17e26ce08aebcb",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T10:02:22.999Z"
     }
   },
   "ai-builder-brain": {

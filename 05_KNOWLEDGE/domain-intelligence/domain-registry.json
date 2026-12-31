@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T09:35:29.812Z",
-  "total_records": 5095,
+  "last_updated": "2026-12-31T10:02:22.999Z",
+  "total_records": 5101,
   "domains": {
     "A": {
       "total": 66,
@@ -157,7 +157,7 @@
       ]
     },
     "D": {
-      "total": 1609,
+      "total": 1610,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1767,7 +1767,8 @@
         "domain_intelligence-research-knowledge-intelligence-vllm-sr-mobius-1-flash-core-invariants",
         "DOM-D-F2E8851A",
         "domain_intelligence-research-knowledge-intelligence-hf-vllm-sr-mobius-1-flash-learnings-core-invaria",
-        "DOM-D-B8541A94"
+        "DOM-D-B8541A94",
+        "DOM-D-66B871E3"
       ]
     },
     "E": {
@@ -2788,7 +2789,7 @@
       ]
     },
     "H": {
-      "total": 1398,
+      "total": 1403,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4187,7 +4188,12 @@
         "domain_intelligence-technical-construction-intelligence-fish2018-pansou-learnings-core-invariants",
         "domain_intelligence-technical-construction-intelligence-loyalai-underdog-woof-core-invariants",
         "DOM-H-5C7EA14A",
-        "domain_intelligence-technical-construction-intelligence-hf-conwayresearch-underdog-woof-learnings-co"
+        "domain_intelligence-technical-construction-intelligence-hf-conwayresearch-underdog-woof-learnings-co",
+        "domain_intelligence-technical-construction-intelligence-crate-crate-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-cactus-compute-mirage-core-invariants",
+        "DOM-H-1A6CC6E9",
+        "domain_intelligence-technical-construction-intelligence-hf-cactus-compute-mirage-learnings-core-inva",
+        "domain_intelligence-technical-construction-intelligence-crate-crate-learnings-core-invariants"
       ]
     },
     "I": {
@@ -20457,8 +20463,8 @@
       "title": "Technical Construction Intelligence: aquasecurity/trivy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aquasecurity-trivy-technical-construction-intelligence-aquasecurity-trivy-core-i.md",
       "repository": "aquasecurity/trivy",
-      "content_hash": "2c092f10a445dc18a3766a2b66ad77c4826171814eeec96f4036f12c5ae901ca",
-      "created_at": "2026-12-30T00:42:05.279Z"
+      "content_hash": "ff873830ed4191106d2285ad6dbdf81991b5214e328f44f4554771b124326f11",
+      "created_at": "2026-12-31T10:00:50.610Z"
     },
     "domain_intelligence-technical-construction-intelligence-tw93-pake-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tw93-pake-learnings-core-invariants",
@@ -20484,8 +20490,8 @@
       "title": "Technical Construction Intelligence: aquasecurity-trivy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aquasecurity-trivy-learnings-technical-construction-intelligence-aquasecurity-tr.md",
       "repository": "aquasecurity-trivy-learnings",
-      "content_hash": "0275d3deafdf50ebcc8071d99d07ee0fa2211f2d3bac90f7c3577f9a7e339dc1",
-      "created_at": "2026-12-30T00:42:21.721Z"
+      "content_hash": "484cb64b1979c1c0574c266451e8a43d6231131e3d3b0978dc57dc40f7cd574b",
+      "created_at": "2026-12-31T10:02:18.300Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-gev-26b-decide-nvfp4-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-gev-26b-decide-nvfp4-core-invariants",
@@ -93091,6 +93097,110 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-31T09:35:25.666Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-crate-crate-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-crate-crate-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: crate/crate Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-crate-crate-technical-construction-intelligence-crate-crate-core-invariants.md",
+      "repository": "crate/crate",
+      "content_hash": "568511d2707a17dc892dedac827a365f38b00c2e54b99cafb63af096083c3589",
+      "created_at": "2026-12-31T09:58:07.322Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-cactus-compute-mirage-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-cactus-compute-mirage-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: Cactus-Compute/mirage Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-cactus-compute-mirage-technical-construction-intelligence-cactus-compute-mira.md",
+      "repository": "Cactus-Compute/mirage",
+      "content_hash": "f17687e4a935737969218c980cda4b0714882043e5132df2da6386ff5de86976",
+      "created_at": "2026-12-31T10:00:36.788Z"
+    },
+    "DOM-H-1A6CC6E9": {
+      "record_id": "DOM-H-1A6CC6E9",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Hash Collision Thrashing in Sparse Level Memory (BUG-MIRAGE-02)",
+      "content": "Hash table slot counts that are composites of small primes ($2^n \\cdot 3^m$) require multi-round multiplicative hashing with prime offsets to avoid low-order bit cancellation.",
+      "content_hash": "1c53589f1884913a1d3b5f66adf201b93b4081b20a10b0e05c81a502d8a4884c",
+      "summary": "The hash stride was co-prime with the batch size but not co-prime with the total slot count ($18,432 = 2^{11} \\times 3^2$), leading to cycli -> Hash table slot counts that are composites of small primes ($2^n \\cdot 3^m$) require multi-round multiplicative hashing with prime offsets t",
+      "provenance": {
+        "source_uri": "project://hf-cactus-compute-mirage/hf-cactus-compute-mirage-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-31T10:00:54.033Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-cactus-compute-mirage)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`config.json` lines: `\"slots\": 18432, \"hashes\": 2, \"orders\": [2, 3], \"sites\": [3, 7], \"mhc\": 4`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-31T10:01:29.559Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-cactus-compute-mirage-learnings-core-inva": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-cactus-compute-mirage-learnings-core-inva",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-cactus-compute-mirage-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-cactus-compute-mirage-learnings-technical-construction-intelligence-hf-cactus.md",
+      "repository": "hf-cactus-compute-mirage-learnings",
+      "content_hash": "dcaa3c7864df7b13d9e6ee3f8791d44674b1111638b6c22b57d2ae5155226df2",
+      "created_at": "2026-12-31T10:01:31.619Z"
+    },
+    "DOM-D-66B871E3": {
+      "record_id": "DOM-D-66B871E3",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [],
+      "title": "Premature Defaulting of GCP Firewall Ingress to Public Internet (BUG-TRIVY-12012)",
+      "content": "Default semantic fallbacks in IaC adapters must evaluate the logical disjunction of all mutually substitutable attributes before asserting an open-world state.",
+      "content_hash": "4c48595aa80e4f54011857d5626957a6090643152d9b296dbfe455a65cdafa26",
+      "summary": "The adapter evaluated the presence of `source_ranges` in isolation without checking the sibling attributes that satisfy the GCP firewall sou -> Default semantic fallbacks in IaC adapters must evaluate the logical disjunction of all mutually substitutable attributes before asserting a",
+      "provenance": {
+        "source_uri": "project://aquasecurity-trivy/aquasecurity-trivy-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-31T10:01:32.371Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (aquasecurity-trivy)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `acbef9ad`, PR `#12012`, modified `networks.go` and `networks_test.go`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-31T10:02:16.052Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-crate-crate-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-crate-crate-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: crate-crate-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-crate-crate-learnings-technical-construction-intelligence-crate-crate-learnings-.md",
+      "repository": "crate-crate-learnings",
+      "content_hash": "0c94459ba95c7795f07f237023fa8a2795ff31c994aa802f6b17e26ce08aebcb",
+      "created_at": "2026-12-31T10:02:22.999Z"
     }
   }
 }
