@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T10:16:30.284Z",
+  "last_updated": "2026-12-31T10:40:59.631Z",
   "directives": [
     {
       "id": "CD-001",
@@ -209985,6 +209985,48 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-31",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-NI33",
+      "directive_title": "reject userinfo authorities, enforce first-wins cookies, and harden TLS &",
+      "source_repo": "salvo-rs/salvo",
+      "source_commit": "711cbac0",
+      "staged_file": "11_INBOX/candidate-directives/CD-NI33-reject-userinfo-authorities-enforce-first-wins-cookies-and-harden-tls.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-31",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-O6B2",
+      "directive_title": "Empirical Invariant Guard in tool-reference.md",
+      "source_repo": "giancarloerra-socraticode-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-O6B2-empirical-invariant-guard-in-tool-reference-md.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-31",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-O2ID",
+      "directive_title": "core): reject userinfo authorities, enforce first-wins cookies, and harden TLS &",
+      "source_repo": "salvo-rs-salvo-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-O2ID-core-reject-userinfo-authorities-enforce-first-wins-cookies-and-harden-tls.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-31",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-A53D1C",
+      "directive_title": "Empirical Invariant Guard in tool-reference.md",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "giancarloerra-socraticode",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-A53D1C-empirical-invariant-guard-in-tool-refere.md",
+      "staged_date": "2026-12-31"
     }
   ]
 }

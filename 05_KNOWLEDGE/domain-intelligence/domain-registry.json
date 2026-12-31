@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T10:16:30.621Z",
+  "last_updated": "2026-12-31T10:41:00.122Z",
   "total_records": 5101,
   "domains": {
     "A": {
@@ -13394,8 +13394,8 @@
       "title": "Technical Construction Intelligence: salvo-rs/salvo Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-salvo-rs-salvo-technical-construction-intelligence-salvo-rs-salvo-core-invariant.md",
       "repository": "salvo-rs/salvo",
-      "content_hash": "b4f5978391464078820553c84e62d823d4a8bce8d9b832fec0887b8fd478d8c6",
-      "created_at": "2026-12-29T09:21:25.109Z"
+      "content_hash": "23b7844d025b5eb621803ef1fc42fafc04f85a7b32faa5c27fe4f0957d77dae9",
+      "created_at": "2026-12-31T10:40:28.740Z"
     },
     "domain_intelligence-architecture-intelligence-zulip-zulip-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zulip-zulip-core-invariants",
@@ -13421,8 +13421,8 @@
       "title": "Technical Construction Intelligence: salvo-rs-salvo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-salvo-rs-salvo-learnings-technical-construction-intelligence-salvo-rs-salvo-lear.md",
       "repository": "salvo-rs-salvo-learnings",
-      "content_hash": "b42350df3507e7d7088fd0b2cef3ab560f3ef81cb26ff2fdfd27a98789634762",
-      "created_at": "2026-12-29T09:21:44.256Z"
+      "content_hash": "9a2683541c5f4312cd15303007347100aff57b27e409761291ca1ce97985ed15",
+      "created_at": "2026-12-31T10:40:55.201Z"
     },
     "DOM-D-A812096F": {
       "record_id": "DOM-D-A812096F",
@@ -27137,8 +27137,8 @@
       "title": "Research & Knowledge Intelligence: Zyphra/ZONOS3-Mini Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-zyphra-zonos3-mini-research-knowledge-intelligence-zyphra-zonos3-mini-core-in.md",
       "repository": "Zyphra/ZONOS3-Mini",
-      "content_hash": "238e3a90ebf80dd8aa391b929e1861c2a8811c43027925364305f102f2962798",
-      "created_at": "2026-12-23T04:05:26.929Z"
+      "content_hash": "8404c81afca41aa2da65bdb47a68e338dc378e75fb5127a950bf6e043b5fac64",
+      "created_at": "2026-12-31T10:40:23.884Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-zyphra-zonos3-mini-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-zyphra-zonos3-mini-learnings-core-invariants",
@@ -27146,8 +27146,8 @@
       "title": "Research & Knowledge Intelligence: hf-zyphra-zonos3-mini-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-zyphra-zonos3-mini-learnings-research-knowledge-intelligence-hf-zyphra-zonos3.md",
       "repository": "hf-zyphra-zonos3-mini-learnings",
-      "content_hash": "ab7024b763c01a8438f645372820ba198be20196f79b2d658d2dc4ac4dd8a50c",
-      "created_at": "2026-12-23T04:05:47.737Z"
+      "content_hash": "42927b16e91301c751254911985b763815cec36e72fe000476f7fd5e81768840",
+      "created_at": "2026-12-31T10:40:57.103Z"
     },
     "domain_intelligence-architecture-intelligence-louis-cfm-coucou-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-louis-cfm-coucou-learnings-core-invariants",
@@ -41884,8 +41884,8 @@
       "title": "Technical Construction Intelligence: giancarloerra/SocratiCode Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-giancarloerra-socraticode-technical-construction-intelligence-giancarloerra-socr.md",
       "repository": "giancarloerra/SocratiCode",
-      "content_hash": "0824ac2e2d3f6fc437f9248b5f7a323509cb16a0fe31d451847dfdcd6667cae8",
-      "created_at": "2026-12-29T22:18:15.778Z"
+      "content_hash": "ca39397a58913d5f3d5b3648ae583a4d538648f15a105ccdf1055988afeab6e2",
+      "created_at": "2026-12-31T10:40:43.195Z"
     },
     "domain_intelligence-technical-construction-intelligence-giancarloerra-socraticode-learnings-core-inv": {
       "record_id": "domain_intelligence-technical-construction-intelligence-giancarloerra-socraticode-learnings-core-inv",
@@ -41893,8 +41893,8 @@
       "title": "Technical Construction Intelligence: giancarloerra-socraticode-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-giancarloerra-socraticode-learnings-technical-construction-intelligence-giancarl.md",
       "repository": "giancarloerra-socraticode-learnings",
-      "content_hash": "df28a3f28a76d3b0306ba482e62d19a7c967b3b2518c70303f661aeb73fffcdd",
-      "created_at": "2026-12-29T22:18:20.334Z"
+      "content_hash": "6f1e8de48156ae8b2ac3a1b1146ff2f70737681acf712386e31812ab08da3700",
+      "created_at": "2026-12-31T10:41:00.122Z"
     },
     "domain_intelligence-technical-construction-intelligence-lingodotdev-lingo-dev-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-lingodotdev-lingo-dev-core-invariants",

@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T10:16:22.080Z",
-  "total_cycles_completed": 21636,
-  "total_learnings_persisted": 21636,
-  "total_rules_promoted": 18142,
+  "last_updated": "2026-12-31T10:40:42.156Z",
+  "total_cycles_completed": 21639,
+  "total_learnings_persisted": 21639,
+  "total_rules_promoted": 18144,
   "history": [
-    {
-      "timestamp": "2026-12-30T15:44:51.524Z",
-      "repository": "ydb-platform/ydb",
-      "learningId": "learn-github-ydb-platform-ydb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T15:44:52.996Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T16:05:17.550Z",
-      "repository": "tencent/Hy-SimulMT-30B-A3B-FP8",
-      "learningId": "learn-huggingface-tencent-hy-simulmt-30b-a3b-fp8",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-30T16:05:21.112Z",
       "repository": "sharkdp/bat",
@@ -1403,6 +1382,27 @@
       "repository": "Comfy-Org/RelayVSR",
       "learningId": "learn-huggingface-comfy-org-relayvsr",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T10:40:23.293Z",
+      "repository": "Zyphra/ZONOS3-Mini",
+      "learningId": "learn-huggingface-zyphra-zonos3-mini",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T10:40:27.692Z",
+      "repository": "salvo-rs/salvo",
+      "learningId": "learn-github-salvo-rs-salvo",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T10:40:42.156Z",
+      "repository": "giancarloerra/SocratiCode",
+      "learningId": "learn-github-giancarloerra-socraticode",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

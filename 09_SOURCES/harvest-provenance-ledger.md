@@ -23115,3 +23115,6 @@ Every entry in this ledger must capture:
 | `learn-github-ontos-ai-knowhere` | `https://github.com/Ontos-AI/knowhere` | `c808745d` | Multi-dimensional audit evidence | 2026-12-31T10:15:56.853Z |
 | `learn-github-pulumi-pulumi` | `https://github.com/pulumi/pulumi` | `3d18064e` | Multi-dimensional audit evidence | 2026-12-31T10:15:58.414Z |
 | `learn-huggingface-comfy-org-relayvsr` | `https://huggingface.co/Comfy-Org/RelayVSR` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-31T10:16:22.074Z |
+| `learn-huggingface-zyphra-zonos3-mini` | `https://huggingface.co/Zyphra/ZONOS3-Mini` | `hf-zyphra-` | Multi-dimensional audit evidence | 2026-12-31T10:40:23.283Z |
+| `learn-github-salvo-rs-salvo` | `https://github.com/salvo-rs/salvo` | `711cbac0` | Multi-dimensional audit evidence | 2026-12-31T10:40:27.684Z |
+| `learn-github-giancarloerra-socraticode` | `https://github.com/giancarloerra/SocratiCode` | `0f760df1` | Multi-dimensional audit evidence | 2026-12-31T10:40:42.147Z |

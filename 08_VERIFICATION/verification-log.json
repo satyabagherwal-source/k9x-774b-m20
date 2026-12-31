@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261229-3U04",
-    "timestamp": "2026-12-29T08:29:51.652Z",
-    "repository": "inikulin/parse5",
-    "learningId": "learn-github-inikulin-parse5",
-    "contentHash": "146e15ccb0ed94790c0e9c8ed57cfbbd442e529b3525ddf7c1c02ba6eb41a7ac",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-F3CC",
-    "timestamp": "2026-12-29T08:38:36.972Z",
-    "repository": "tickernelz/opencode-mem",
-    "learningId": "learn-github-tickernelz-opencode-mem",
-    "contentHash": "9889d9542f409a621321c9aa30f48b12e30aed29ef7973e07877c6089be14bfe",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-5VH5",
-    "timestamp": "2026-12-29T08:59:26.489Z",
-    "repository": "fb55/css-select",
-    "learningId": "learn-github-fb55-css-select",
-    "contentHash": "b02a10e7982ea31a7d222f7ddaacca0d998c65fa170725a47350093f4743932e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261229-5VU4",
     "timestamp": "2026-12-29T08:59:26.956Z",
     "repository": "0xCUB3/wBlock",
@@ -7492,6 +7447,51 @@
     "contentHash": "8d1a564885768a26c0f827ee74d1fb0d11652fcbae9dc46e3f282fa27afa9967",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-NE98",
+    "timestamp": "2026-12-31T10:40:23.276Z",
+    "repository": "Zyphra/ZONOS3-Mini",
+    "learningId": "learn-huggingface-zyphra-zonos3-mini",
+    "contentHash": "1b2dd99636803b05180b08c982943b04b29a3e87ccaebc55ca13a018e611ace8",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-NHNG",
+    "timestamp": "2026-12-31T10:40:27.676Z",
+    "repository": "salvo-rs/salvo",
+    "learningId": "learn-github-salvo-rs-salvo",
+    "contentHash": "443e506ec0fe6eca935191b37962fe4a311929cae9715f260c081adad27368f7",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-NST8",
+    "timestamp": "2026-12-31T10:40:42.140Z",
+    "repository": "giancarloerra/SocratiCode",
+    "learningId": "learn-github-giancarloerra-socraticode",
+    "contentHash": "de6ae3430e8ec4882e309c18244dd4d887bc16def75c32e8937ca0be65f4149a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

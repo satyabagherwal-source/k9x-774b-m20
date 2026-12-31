@@ -4,24 +4,24 @@
 {
   "source_repository": "giancarloerra/SocratiCode",
   "source_url": "https://github.com/giancarloerra/SocratiCode",
-  "source_version": "0041db34",
+  "source_version": "0f760df1",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-29T22:18:15.335Z",
+  "timestamp": "2026-12-31T10:40:42.709Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-giancarloerra-socraticode",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [giancarloerra/SocratiCode](https://github.com/giancarloerra/SocratiCode) (Revision: `0041db34`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-29T22:18:15.335Z`  
+> **Provenance**: Harvested from [giancarloerra/SocratiCode](https://github.com/giancarloerra/SocratiCode) (Revision: `0f760df1`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-31T10:40:42.709Z`  
 > **Learning ID**: `learn-github-giancarloerra-socraticode`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 79%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 76%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from giancarloerra/SocratiCode:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/giancarloerra-socraticode-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/giancarloerra/SocratiCode](https://github.com/giancarloerra/SocratiCode))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T22:18:12.942Z  
+> **Harvest Timestamp**: 2026-12-31T10:40:39.547Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Enterprise-grade (40m+ LOC) codebase intelligence, zero-setup, local & private Plugin/Skill/Extension or MCP: hybrid semantic search, polyglot dependency graphs, symbol-level impact analysis & call-flow, interactive HTML viewer, cross-project & branch-aware search, DB/API/infra knowledge. 61% less tokens, 84% fewer calls, 37x faster. Cloud in beta.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 3402 stars
+- **Stars / Engagement**: 3403 stars
 
 ---
 
@@ -983,755 +983,419 @@ main().catch((err) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cea7f41e` (2026-12-27)
-**Commit Message**: fix(watcher): release the original watch lock after a checkout change
+### Incident Patch 1: `5591b171` (2026-12-30)
+**Commit Message**: Merge pull request #235 from giancarloerra/fix/drain-manual-prune
 
-**File**: `src/services/watcher.ts` (modified, +10/-7)
+fix(index): keep writer locks until manual prune finishes during shutdown
+
+**File**: `skills/codebase-management/references/tool-reference.md` (modified, +1/-0)
 ```diff
-@@ -36,8 +36,8 @@ import {
- } from "./qdrant.js";
- import { assertNoReclamationBarrier } from "./reclamation-barrier.js";
+@@ -82,6 +82,7 @@ Inventory every stored project identity, and delete one only on an explicit, con
  
--/** Active subscriptions per project path */
--const subscriptions = new Map<string, AsyncSubscription>();
-+/** The checkout can change before stop. Release the identity locked at start. */
-+const subscriptions = new Map<string, AsyncSubscription & { projectId: string }>();
- 
- /** Debounce timers per project */
- const debounceTimers = new Map<string, NodeJS.Timeout>();
-@@ -247,8 +247,10 @@ export async function startWatching(
-     return true;
+ **Key behaviours:**
+ - **Report-only by default**; no candidate set is derived from path state, and there is no blanket apply
++- During shutdown, new deletions are refused. Active deletions keep their locks until they finish or fail. The inventory remains read-only.
+ - Path absence on this host is an observation, not proof of abandonment (shared stores)
+ - The token covers every collection and every metadata record; any change refuses the apply
+ - Refused while the identity is indexed, watched, graph-built or context-indexed here, while another local process holds any of its `index`/`watch`/`graph`/`context` locks, when a lock cannot be inspected, when a record reports indexing in progress, or when a barrier lock is lost before the delete
+```
+
+**File**: `src/services/indexer.ts` (modified, +10/-5)
+```diff
+@@ -2518,7 +2518,7 @@ export async function updateProjectIndex(
    }
+ }
  
-+  let projectId: string;
+-const activeRemovals = new Set<Promise<void>>();
++const activeRemovals = new Set<Promise<unknown>>();
+ let removalsStopped = false;
+ 
+ /** Shutdown must not release the barrier while a delete is still in flight. */
+@@ -2528,18 +2528,23 @@ export async function drainProjectRemovals(): Promise<void> {
+   await Promise.allSettled(activeRemovals);
+ }
+ 
+-/** Remove an entire project index. */
+-export async function removeProjectIndex(projectPath: string): Promise<void> {
++/** Keep direct removal and manual prune under their locks until each operation settles. */
++export async function runProjectRemoval<T>(remove: () => Promise<T>): Promise<T> {
+   if (removalsStopped) throw new Error("Cannot remove an index while the server is shutting down.");
+-  const removal = removeUnderBarrier(projectPath);
++  const removal = remove();
+   activeRemovals.add(removal);
    try {
--    await assertNoReclamationBarrier(projectIdFromPath(resolvedPath));
-+    projectId = projectIdFromPath(resolvedPath);
-+    await assertNoReclamationBarrier(projectId);
-   } catch (err) {
-     const message = `Refusing to watch: ${err instanceof Error ? err.message : String(err)}`;
-     logger.info(message, { projectPath: resolvedPath });
-@@ -258,7 +260,7 @@ export async function startWatching(
- 
-   // Acquire cross-process lock for watching, non-reentrantly: a watch lock
-   // this process already holds is another watcher's or reclamation's.
--  const lockAcquired = await acquireProjectLock(resolvedPath, "watch", undefined, { reentrant: false });
-+  const lockAcquired = await acquireProjectLock(resolvedPath, "watch", undefined, { reentrant: false, projectId });
-   if (!lockAcquired) {
-     logger.info("Another process is already watching this project, skipping", { projectPath: resolvedPath });
-     onProgress?.(`Another process is already watching ${resolvedPath}, skipping`);
-@@ -486,7 +488,8 @@ export async function startWatching(
-       },
-     );
- 
--    const subscription: AsyncSubscription = {
-+    const subscription = {
-+      projectId,
-       unsubscribe: async () => {
-         // Invalidate this closure before awaiting the native unsubscribe. An
-         // active update may finish during that await and must not schedule a
-@@ -503,7 +506,7 @@ export async function startWatching(
-     return true;
-   } catch (err) {
-     // Release lock if subscription failed
--    await releaseProjectLock(resolvedPath, "watch");
-+    await releaseProjectLock(resolvedPath, "watch", projectId);
-     const message = err instanceof Error ? err.message : String(err);
-     logger.error("Failed to start file watcher", { projectPath: resolvedPath, error: message });
-     onProgress?.(`Failed to start watching ${resolvedPath}: ${message}`);
-@@ -540,7 +543,7 @@ export async function stopWatching(projectPath: string): Promise<void> {
-       debounceTimers.delete(resolvedPath);
-     }
- 
--    await releaseProjectLock(resolvedPath, "watch");
-+    await releaseProjectLock(resolvedPath, "watch", subscription.projectId);
-     logger.info("File watcher stopped", { projectPath: resolvedPath });
-   }
- }
-```
-
-**File**: `tests/unit/watcher.test.ts` (modified, +9/-3)
-```diff
-@@ -163,7 +163,7 @@ describe("watcher (unit)", () => {
- 
-     it("acquires a cross-process lock", async () => {
-       await startWatching(TEST_PROJECT);
--      expect(mockAcquireProjectLock).toHaveBeenCalledWith(RESOLVED_PROJECT, "watch", undefined, { reentrant: false });
-+      expect(mockAcquireProjectLock).toHaveBeenCalledWith(RESOLVED_PROJECT, "watch", undefined, { reentrant: false, projectId: "test-project-id" });
-     });
- 
-     it("skips if already watching (idempotent)", async () => {
-@@ -197,7 +197,7 @@ describe("watcher (unit)", () => {
- 
-       expect(result).toBe(false);
-       expect(isWatching(TEST_PROJECT)).toBe(false);
--      expect(mockReleaseProjectLock).toHaveBeenCalledWith(RESOLVED_PROJECT, "watch");
-+      expect(mockReleaseProjectLock).toHaveBeenCalledWith(RESOLVED_PROJECT, "watch", "test-project-id");
-       expect(progress.some((m) => m.includes("Failed to start watching"))).toBe(true);
-     });
- 
-@@ -317,7 +317,13 @@ describe("watcher (unit)", () => {
-       await stopWatching(TEST_PROJECT);
-       expect(isWatching(TEST_PROJECT)).toBe(false);
-       expect(mockUnsubscribe).toHaveBeenCalled();
--      expect(mockReleaseProjectLock).toHaveBeenCalledWith(RESOLVED_PROJECT, "watch");
-+      expect(mockReleaseProjectLock).toHaveBeenCalledWith(RESOLVED_PROJECT, "watch", "test-project-id");
-+    });
-+
-+    it("releases the original watch lock after switching branches", async () => {
-+      await startWatching(TEST_PROJECT);
-+      await mockProjectIdFromPath.withImplementation(() => "other-branch", () => stopWatching(TEST_PROJECT));
-+      expect(mockReleaseProjectLock).toHaveBeenCalledExactlyOnceWith(RESOLVED_PROJECT, "watch", "test-project-id");
-     });
- 
-     it("does nothing for a non-watched project", async () => {
-```
-
----
-
-### Incident Patch 2: `ce5cf823` (2026-12-28)
-**Commit Message**: Merge pull request #232 from giancarloerra/fix/index-removal-locks
-
-fix(index): protect direct index removal from concurrent local writers
-
-**File**: `README.md` (modified, +1/-1)
-```diff
-@@ -1221,7 +1221,7 @@ Once connected, the following tools are available to your AI assistant:
- | `codebase_index` | Start indexing a codebase in the background (poll `codebase_status` for progress) |
- | `codebase_stop` | Gracefully stop an in-progress indexing operation (current batch finishes and checkpoints; resume with `codebase_index`) |
- | `codebase_update` | Incremental update — only re-indexes changed files |
--| `codebase_remove` | Remove a project's index (safely stops watcher, cancels in-flight indexing/update, waits for graph build) |
-+| `codebase_remove` | Stops the watcher, cancels indexing or updates and waits for graph builds before removing the index. If a lock is unavailable or lost, verify the current target before requesting removal again. |
- | `codebase_prune` | Inventory every stored project identity with its collections and metadata; delete one only by exact identity, fresh confirmation token and shared-store acknowledgement (see [Reclaiming stored identities](#reclaiming-stored-identities)) |
- | `codebase_watch` | Start/stop file watching — on start, catches up missed changes then watches for future ones |
- 
-```
-
-**File**: `skills/codebase-management/references/tool-reference.md` (modified, +9/-5)
-```diff
-@@ -37,7 +37,7 @@ Incrementally update an existing index. Only re-indexes changed files.
- **Key behaviours:**
- - Runs synchronously (blocking), unlike `codebase_index`
- - Only processes files changed since last index (via content hash comparison)
--- Auto-starts file watcher if not already active and `SOCRATICODE_WATCHER=auto`
-+- After a successful update, starts the file watcher if inactive and `SOCRATICODE_WATCHER=auto`. If a lock blocks the update, check the target and retry after the operation finishes.
- - Usually not needed if the file watcher is running
- - In `git` mode, explicitly refreshes working-tree edits without waiting for a ref/HEAD change
- 
-@@ -51,14 +51,18 @@ Remove a project's entire index from the vector database.
- |-----------|------|----------|---------|-------------|
- | `projectPath` | string | **yes** | — | Absolute path to the project directory |
- 
--**Returns:** Confirmation of removal.
-+**Returns:** Confirmation of removal, or a refusal if the index cannot be removed safely.
- 
- **Key behaviours:**
- - **Destructive** — cannot be undone
- - Safely stops file watcher (same-process and cross-process)
- - Cancels in-progress indexing and drains current batch
- - Waits for in-flight graph builds to finish before deletion
--- May refuse if indexing batch can't drain within 5 minutes (retry after)
-+- May refuse if an indexing batch cannot drain within 5 minutes or another local operation still holds a writer lock.
-+- Do not repeat an interrupted removal automatically. Use `codebase_prune` without `apply` to inspect the original project ID. Prune refuses to delete an in-progress checkpoint. Before requesting `codebase_remove` again, reselect the original checkout, verify its ID and get fresh confirmation. If you cannot verify the target, stop. The same path can select another branch, and the same ID can refer to a rebuilt index.
-+- After an interruption, indexed context may still be searchable even if the code index is gone. Check the context collection in the prune inventory before treating removal as complete.
-+- If removal is refused, refresh may already have stopped. To keep the index, wait for local operations to finish and run `codebase_update`. If its result or progress says the update was skipped, retry after the lock is released. Check `codebase_status` after a successful update. In manual mode, restart a previously running watcher with `codebase_watch` and `action: "start"`.
-+- For a shared index, stop writes on the other hosts before removal. Locks apply only on the current host.
- 
- ---
- 
-@@ -103,7 +107,7 @@ Gracefully stop an in-progress indexing operation.
- - Current batch finishes and checkpoints — all progress preserved
- - Re-run `codebase_index` to resume from where it left off
- - Handles both same-process and cross-process (orphan) indexing
--- Sends SIGTERM to orphan processes holding the lock
-+- Sends SIGTERM to an identified orphan indexer. If removal holds the lock or the owner cannot safely be identified, wait and retry `codebase_stop`.
- - Non-destructive — progress is never lost
- - In `git` mode, cancellation leaves an automatic refresh pending for retry; it does not disable the configured Git refresh policy
- 
-@@ -121,7 +125,7 @@ Start/stop/status of live file watching.
- **Returns:** Action result or list of watched projects.
- 
- **Key behaviours:**
--- `start`: Runs catch-up incremental update first, then starts debounced file watcher
-+- `start`: Runs catch-up first. If a lock blocks the update, the tool reports the skip and does not start a new watcher. Retry after the operation finishes.
- - `stop`: Stops same-process watcher (cross-process watchers unaffected)
- - `status`: Lists all watched projects including cross-process watchers
- - Detects if another process already watches the same project
-```
-
-**File**: `src/services/code-graph.ts` (modified, +22/-6)
-```diff
-@@ -47,9 +47,11 @@ import { createIgnoreFilter } from "./ignore.js";
- import { logger } from "./logger.js";
- import { gdscriptParserAvailable, setGdscriptParserAvailable } from "./parser-availability.js";
- import { deleteGraphData, describeQdrantError, getGraphMetadata, loadGraphData, loadGraphInputs, saveGraphData } from "./qdrant.js";
--import { assertNoReclamationBarrier, withWriterLock } from "./reclamation-barrier.js";
-+import { assertNoReclamationBarrier, type ReclamationBarrier, withWriterLock } from "./reclamation-barrier.js";
- import {
-+  cachedSymbolGraphGeneration,
-   dropSymbolGraphCache,
-+  dropSymbolGraphCacheGeneration,
-   SymbolGraphCache,
-   setSymbolGraphCache,
- } from "./symbol-graph-cache.js";
-@@ -677,14 +679,28 @@ export async function awaitGraphBuild(projectPath: string): Promise<void> {
- }
- 
- /** Remove a persisted code graph from Qdrant and clear cache */
--export async function removeGraph(projectPath: string): Promise<void> {
-+export async function removeGraph(projectPath: string, barrier?: ReclamationBarrier): Promise<void> {
-   const resolved = path.resolve(projectPath);
-   graphCache.delete(resolved);
--  const projectId = projectIdFromPath(resolved);
-+  const projectId = barrier?.projectId ?? projectIdFromPath(resolved);
-   const graphCollName = graphCollectionName(projectId);
--  await deleteGraphData(graphCollName);
--  await deleteSymbolGraphData(projectId);
--  dropSymbolGraphCache(projectId);
-+  await deleteGraphData(graphCollName, barrier);
-+  const removeSymbols = async () => {
-+    barrier?.assertHeld();
-+    const generation = cachedSymbolGraphGeneration(projectId);
-+    try {
-+      await deleteSymbolGraphData(projectId, barrier);
-+      barrier?.assertHeld();
-+    } catch (err) {
-+      // A replacement may already have published a new graph after lock loss.
-+      if (barrier?.isCompromised()) dropSymbolGraphCacheGeneration(projectId, generation);
-+      throw err;
-+    }
-+    dropSymbolGraphCache(projectId);
-+  };
-+  // Standalone removal must not queue behind a rebuild that started during deletion.
-+  if (barrier) await coordinateProject(projectId, removeSymbols);
-+  else await removeSymbols();
-   logger.info("Removed code graph", { projectPath: resolved });
- }
- 
-```
-
-**File**: `src/services/context-artifacts.ts` (modified, +5/-4)
-```diff
-@@ -55,7 +55,7 @@ import {
-   searchChunksWithFilter,
-   upsertPreEmbeddedChunks,
- } from "./qdrant.js";
--import { assertNoReclamationBarrier, withWriterLock } from "./reclamation-barrier.js";
-+import { assertNoReclamationBarrier, type ReclamationBarrier, withWriterLock } from "./reclamation-barrier.js";
- 
- /**
-  * Context tools historically provisioned Ollama but did not preflight external
-@@ -968,13 +968,14 @@ export async function searchArtifacts(
- /**
-  * Remove all context artifacts for a project.
-  */
--export async function removeAllArtifacts(projectPath: string): Promise<void> {
-+export async function removeAllArtifacts(projectPath: string, barrier?: ReclamationBarrier): Promise<void> {
-   const resolvedProject = path.resolve(projectPath);
--  const projectId = projectIdFromPath(resolvedProject);
-+  const projectId = barrier?.projectId ?? projectIdFromPath(resolvedProject);
-   const collection = contextCollectionName(projectId);
- 
-   await deleteCollection(collection);
--  await deleteContextMetadata(collection);
-+  barrier?.assertHeld();
-+  await deleteContextMetadata(collection, barrier);
- 
-   logger.info("Removed all context artifacts", { projectPath: resolvedProject });
- }
-```
-
-**File**: `src/services/indexer.ts` (modified, +56/-13)
-```diff
-@@ -71,7 +71,7 @@ import {
-   saveProjectMetadata,
-   upsertPreEmbeddedChunks,
- } from "./qdrant.js";
--import { assertNoReclamationBarrier } from "./reclamation-barrier.js";
-+import { acquireReclamationBarrier, assertNoReclamationBarrier, ReclamationBarrierError } from "./reclamation-barrier.js";
- 
- export const FILE_SCAN_BATCH = 50; // Number of files to scan/chunk in parallel (I/O only, no network)
- 
-@@ -1416,6 +1416,7 @@ export async function indexProject(
-   onProgress?: (message: string) => void,
-   extraExtensions?: Set<string>,
-   target?: GitRefreshTarget,
-+  reportSkipped = false,
- ): Promise<{ filesIndexed: number; chunksCreated: number; cancelled: boolean; skipped?: string }> {
-   // Register dynamic AST grammars for AST-aware chunking
-   ensureDynamicLanguages();
-@@ -1426,7 +1427,7 @@ export async function indexProject(
-   const reclaimed = await reclamationRefusal(resolvedPath, projectId);
-   if (reclaimed) {
-     onProgress?.(reclaimed);
--    return { filesIndexed: 0, chunksCreated: 0, cancelled: false, ...(target ? { skipped: reclaimed } : {}) };
-+    return { filesIndexed: 0, chunksCreated: 0, cancelled: false, ...(target || reportSkipped ? { skipped: reclaimed } : {}) };
-   }
- 
-   // Cross-process lock, taken non-reentrantly: a lock this process already
-@@ -1442,7 +1443,7 @@ export async function indexProject(
-     const msg = "Another process is already indexing this project, skipping";
-     logger.info(msg, { projectPath: resolvedPath });
-     onProgress?.(msg);
--    return { filesIndexed: 0, chunksCreated: 0, cancelled: false, ...(target ? { skipped: msg } : {}) };
-+    return { filesIndexed: 0, chunksCreated: 0, cancelled: false, ...(target || reportSkipped ? { skipped: msg } : {}) };
-   }
-   const signal = beginIndexCancellation(resolvedPath);
-   try {
-@@ -1945,6 +1946,8 @@ export async function updateProjectIndex(
-   onProgress?: (message: string) => void,
-   extraExtensions?: Set<string>,
-   target?: GitRefreshTarget,
-+  // Tool responses need the reason. Preserve the zero-count result for existing callers.
-+  reportSkipped = false,
- ): Promise<{ added: number; updated: number; removed: number; chunksCreated: number; cancelled: boolean; skipped?: string }> {
-   ensureDynamicLanguages();
- 
-@@ -1954,7 +1957,7 @@ export async function updateProjectIndex(
-   const reclaimed = await reclamationRefusal(resolvedPath, projectId);
-   if (reclaimed) {
-     onProgress?.(reclaimed);
--    return { added: 0, updated: 0, removed: 0, chunksCreated: 0, cancelled: false, ...(target ? { skipped: reclaimed } : {}) };
-+    return { added: 0, updated: 0, removed: 0, chunksCreated: 0, cancelled: false, ...(target || reportSkipped ? { skipped: reclaimed } : {}) };
-   }
- 
-   // Cross-process lock, taken non-reentrantly; the full-index fallback below
-@@ -1970,7 +1973,7 @@ export async function updateProjectIndex(
-     const msg = "Another process is already indexing this project, skipping";
-     logger.info(msg, { projectPath: resolvedPath });
-     onProgress?.(msg);
--    return { added: 0, updated: 0, removed: 0, chunksCreated: 0, cancelled: false, ...(target ? { skipped: msg } : {}) };
-+    return { added: 0, updated: 0, removed: 0, chunksCreated: 0, cancelled: false, ...(target || reportSkipped ? { skipped: msg } : {}) };
-   }
- 
-   const signal = beginIndexCancellation(resolvedPath);
-@@ -2515,18 +2518,58 @@ export async function updateProjectIndex(
+-    await removal;
++    return await removal;
+   } finally {
+     activeRemovals.delete(removal);
    }
  }
  
--/** Remove an entire project index */
-+const activeRemovals = new Set<Promise<void>>();
-+let removalsStopped = false;
-+
-+/** Shutdown must not release the barrier while a delete is still in flight. */
-+export async function drainProjectRemovals(): Promise<void> {
-+  removalsStopped = true;
-+  // The original callers receive any errors. Shutdown needs to wait for every finally block.
-+  await Promise.allSettled(activeRemovals);
-+}
-+
 +/** Remove an entire project index. */
- export async function removeProjectIndex(projectPath: string): Promise<void> {
-+  if (removalsStopped) throw new Error("Cannot remove an index while the server is shutting down.");
-+  const removal = removeUnderBarrier(projectPath);
-+  activeRemovals.add(removal);
-+  try {
-+    await removal;
-+  } finally {
-+    activeRemovals.delete(removal);
-+  }
++export function removeProjectIndex(projectPath: string): Promise<void> {
++  return runProjectRemoval(() => removeUnderBarrier(projectPath));
 +}
 +
-+async function removeUnderBarrier(projectPath: string): Promise<void> {
+ async function removeUnderBarrier(projectPath: string): Promise<void> {
    const resolvedPath = path.resolve(projectPath);
    const projectId = projectIdFromPath(resolvedPath);
-   const collection = collectionName(projectId);
--  await deleteCollection(collection);
--  await deleteProjectMetadata(collection);
--  // Also remove the code graph
--  await removeGraph(resolvedPath);
--  // Also remove context artifacts (if any)
--  await removeAllArtifacts(resolvedPath);
--  invalidateProjectHashesForIdentity(projectId);
-+  // A writer can outlive the stop timeout or start between the last check and deletion.
-+  const barrier = await acquireReclamationBarrier(projectId);
-+  if (!barrier) {
-+    throw new ReclamationBarrierError(projectId, [
-+  
 ```
 
-**File**: `src/services/lock.ts` (modified, +22/-7)
+**File**: `src/services/startup.ts` (modified, +2/-1)
 ```diff
-@@ -89,15 +89,16 @@ export async function acquireIdentityLock(
-   onCompromised?: (err: Error) => void | Promise<void>,
-   projectPath: string = projectId,
-   reentrant = true,
-+  publishPid = true,
- ): Promise<boolean> {
-   ensureLockDir();
+@@ -388,6 +388,7 @@ export async function awaitActiveIndexing(timeoutMs = 60_000): Promise<void> {
+ export async function gracefulShutdown(signal: string, closeServer?: () => Promise<void>): Promise<void> {
+   logger.info(`Received ${signal}, shutting down gracefully...`);
  
-   const key = identityLockKey(projectId, operation);
-   const filePath = lockFilePath(key);
++  const removals = drainProjectRemovals();
+   stopAllGitRefreshes();
+   await stopAutomaticCleanup();
  
--  // Ensure the file to lock exists (proper-lockfile requires it)
-+  // The lock file must exist before acquisition. Only the holder may publish a PID.
-   if (!fs.existsSync(filePath)) {
--    fs.writeFileSync(filePath, `${process.pid}\n`, "utf-8");
-+    fs.writeFileSync(filePath, "", { flag: "a" });
-   }
+@@ -398,7 +399,7 @@ export async function gracefulShutdown(signal: string, closeServer?: () => Promi
  
-   // A lock this process holds belongs to whoever took it; a non-reentrant caller must not adopt it.
-@@ -137,11 +138,22 @@ export async function acquireIdentityLock(
-       },
-     });
+   await awaitActiveIndexing();
+   await stopAllWatchers();
+-  await drainProjectRemovals();
++  await removals;
+   await releaseAllLocks();
  
--    // Always stamp our PID into the lock file after acquiring it — even if the file
--    // already existed with a stale PID from a prior run. getLockHolderPid reads this
--    // to identify which process currently owns the lock across process boundaries.
--    fs.writeFileSync(filePath, `${process.pid}\n`, "utf-8");
+   logger.info("Graceful shutdown complete");
+```
+
+**File**: `src/tools/index-tools.ts` (modified, +2/-2)
+```diff
+@@ -9,7 +9,7 @@ import type { InfraProgressCallback } from "../services/docker.js";
+ import { ensureQdrantReady, isDockerAvailable } from "../services/docker.js";
+ import { finishGitIndex, gitRefreshStatus, prepareGitIndex, stopGitRefresh, withGitRefreshNotice } from "../services/git-refresh.js";
+ import { ensureEffectiveEmbeddingReady } from "../services/index-profile.js";
+-import { getIndexingInProgressProjects, getIndexingProgress, indexProject, invalidateProjectHashesForIdentity, isIndexingInProgress, removeProjectIndex, requestCancellation, setIndexingProgress, updateProjectIndex } from "../services/indexer.js";
++import { getIndexingInProgressProjects, getIndexingProgress, indexProject, invalidateProjectHashesForIdentity, isIndexingInProgress, removeProjectIndex, requestCancellation, runProjectRemoval, setIndexingProgress, updateProjectIndex } from "../services/indexer.js";
+ import { isProjectIdentityLocked, isProjectLocked, terminateLockHolder } from "../services/lock.js";
+ import { logger } from "../services/logger.js";
+ import {
+@@ -493,7 +493,7 @@ export async function handleIndexTool(
+         ].join("\n");
+       }
+ 
+-      return reclaimProjectIdentity(identity, confirmationToken);
++      return runProjectRemoval(() => reclaimProjectIdentity(identity, confirmationToken));
+     }
+ 
+     case "codebase_stop": {
+```
+
+**File**: `tests/unit/reclamation-lock-orderings.test.ts` (modified, +36/-0)
+```diff
+@@ -57,6 +57,11 @@ vi.mock("../../src/services/qdrant.js", () => ({
+   loadContextIndexMetadata: vi.fn(async () => null),
+   upsertChunks: (...args: unknown[]) => storeWrites(...args),
+   upsertPreEmbeddedChunks: (...args: unknown[]) => storeWrites(...args),
++  getProjectReclamationInventory: async () => ({
++    entries: [{ identity, confirmationToken: "token", projectPath: project, resourceCollections: [], metadataRecords: [], manualInspectionReasons: [] }],
++    unrecognisedMetadata: [], unattributedCollections: [],
++  }),
++  removeProjectReclamationEntry: () => storeWrites(),
+   deleteFileChunks: (...args: unknown[]) => storeWrites(...args),
+   saveProjectMetadata: (...args: unknown[]) => storeWrites(...args),
+   deleteCollection: (...args: unknown[]) => storeWrites(...args),
+@@ -157,6 +162,37 @@ describe("direct index removal", () => {
+     expect(drained).toHaveBeenCalledOnce();
+   });
+ 
++  it.each(["success", "failure"])("keeps locks until manual prune settles during shutdown (%s)", async outcome => {
++    vi.resetModules();
++    const { handleIndexTool } = await import("../../src/tools/index-tools.js");
++    const { gracefulShutdown } = await import("../../src/services/startup.js");
++    const args = { apply: true, identity, confirmationToken: "token", acknowledgeNoRemoteWriters: true };
++    let finish!: () => void;
++    const pending = new Promise<void>((resolve) => { finish = resolve; });
++    storeWrites.mockImplementationOnce(async () => {
++      await pending;
++      if (outcome === "failure") throw new Error("delete failed");
++      return [];
++    });
++    const removal = handleIndexTool("codebase_prune", args);
++    const expected = outcome === "failure"
++      ? expect(removal).rejects.toThrow("delete failed")
++      : expect(removal).resolves.toContain(identity);
++    await vi.waitFor(() => expect(storeWrites).toHaveBeenCalledOnce());
++    const stopped = vi.fn();
++    const shutdown = gracefulShutdown("SIGTERM").then(stopped);
 +    try {
-+      fs.writeFileSync(filePath, publishPid ? `${process.pid}\n` : "", "utf-8");
-+    } catch (err) {
-+      try {
-+        await release();
-+      } catch (releaseError) {
-+        logger.warn("Failed to release project lock after PID write failure", {
-+          projectPath,
-+          operation,
-+          error: releaseError instanceof Error ? releaseError.message : String(releaseError),
-+        });
-+      }
-+      throw err;
-+    }
- 
-+    // Only publish at acquisition. A stale holder releasing late must not clear a successor's PID.
-     heldLocks.set(key, release);
-     logger.debug("Acquired project lock", { projectPath, operation, key });
-     return true;
-@@ -262,7 +274,8 @@ export async function isProjectIdentityLocked(projectId: string, operation: stri
- export async function getLockHolderPid(projectPath: string, operation: string): Promise<number | null> {
-   ensureLockDir();
- 
--  const key = lockKey(projectPath, operation);
-+  const projectId = projectIdFromPath(path.resolve(projectPath));
-+  const key = identityLockKey(projectId, operation);
-   const filePath = lockFilePath(key);
- 
-   if (!fs.existsSync(filePath)) return null;
-@@ -271,6 +284,8 @@ export async function getLockHolderPid(projectPath: string, operation: string):
-   try {
-     const locked = await lockfile.check(filePath, { stale: STALE_MS, realpath: false });
-     if (!locked) return null;
-+    // A deletion can hold these locks before it has cleared a previous writer's PID.
-+    if ((operation === "index" || operation === "watch") && await isProjectIdentityLocked(projectId, "prune")) return null;
-   } catch {
-     return null;
-   }
-```
-
-**File**: `src/services/qdrant.ts` (modified, +10/-3)
-```diff
-@@ -23,6 +23,7 @@ import {
- import { automaticCleanupEnabled, captureLocalIndexOwnership, parseLocalIndexOwnership } from "./local-index-ownership.js";
- import { logger } from "./logger.js";
- import { ensureQdrantClientCompatibility } from "./qdrant-client-compat.js";
-+import type { ReclamationBarrier } from "./reclamation-barrier.js";
- 
- const MAX_RETRIES = 3;
- const BASE_DELAY_MS = 500;
-@@ -1972,14 +1973,16 @@ function readLayoutFingerprints(files: unknown, destination: Map<string, string>
- 
- /** Delete project metadata.
-  * Errors are logged but not propagated (best-effort deletion). */
--export async function deleteProjectMetadata(collName: string): Promise<void> {
-+export async function deleteProjectMetadata(collName: string, barrier?: ReclamationBarrier): Promise<void> {
-   try {
-     await ensureMetadataCollection();
-     const qdrant = getClient();
-     const id = metadataPointId(collName);
-     logger.warn("Deleting project metadata", { collName });
-+    barrier?.assertHeld();
-     await qdrant.delete(METADATA_COLLECTION, { points: [id] });
-   } catch (err) {
-+    if (barrier?.isCompromised()) throw err;
-     logger.warn("deleteProjectMetadata failed (ignored)", {
-       collName,
-       error: err instanceof Error ? err.message : String(err),
-@@ -2150,14 +2153,16 @@ export async function loadGraphInputs(graphCollName: string): Promise<GraphInput
- 
- /** Delete graph data from metadata.
-  * Errors are logged but not propagated (best-effort deletion). */
--export async function deleteGraphData(graphCollName: string): Promise<void> {
-+export async function deleteGraphData(graphCollName: string, barrier?: ReclamationBarrier): Promise<void> {
-   try {
-     await ensureMetadataCollection();
-     const qdrant = getClient();
-     const id = metadataPointId(graphCollName);
-     logger.warn("Deleting graph data", { graphCollName });
-+    barrier?.assertHeld();
-     await qdrant.delete(METADATA_COLLECTION, { points: [id] });
-   } catch (err) {
-+    if (barrier?.isCompromised()) throw err;
-     logger.warn("deleteGraphData failed (ignored)", {
-       graphCollName,
-       error: err instanceof Error ? err.message : String(err),
-@@ -2279,14 +2284,16 @@ export async function getContextMetadata(contextCollName: string): Promise<{
- 
- /** Delete context artifact metadata.
-  * Errors are logged but not propagated (best-effort deletion). */
--export async function deleteContextMetadata(contextCollName: string): Promise<void> {
-+export async function deleteContextMetadata(contextCollName: string, barrier?: ReclamationBarrier): Promise<void> {
-   try {
-     await ensureMetadataCollection();
-     const qdrant = getClient();
-     const id = metadataPointId(contextCollName);
-     logger.warn("Deleting context metadata", { contextCollName });
-+    barrier?.assertHeld();
-     await qdrant.delete(METADATA_COLLECTION, { points: [id] });
-   } catch (err) {
-+    if (barrier?.isCompromised()) throw err;
-     logger.warn("deleteContextMetadata failed (ignored)", {
-       contextCollName,
-       error: err instanceof Error ? err.message : String(err),
-```
-
-**File**: `src/services/reclamation-barrier.ts` (modified, +28/-6)
-```diff
-@@ -17,8 +17,10 @@ export class ReclamationBarrierError extends Error {
-   constructor(
-     readonly projectId: string,
-     detail: string,
-+    cause?: unknown,
-   ) {
--    super(`Project ${projectId} is being reclaimed: ${detail}`);
-+    const reason = cause === undefined ? "" : ` Request failed: ${cause instanceof Error ? cause.message : String(cause)}`;
-+    super(`Project ${projectId} is being reclaimed: ${detail}${reason}`, cause === undefined ? undefined : { cause });
-     this.name = "ReclamationBarrierError";
-   }
- }
-@@ -50,6 +52,8 @@ export async function withWriterLock<T>(projectId: string, operation: WriterOper
- }
- 
- export interface ReclamationBarrier {
-+  readonly projectId: string;
-+  assertHeld(cause?: unknown): void;
-   /** True once proper-lockfile reported any barrier lock lost; the delete must not proceed. */
-   isCompromised(): boolean;
-   release(): Promise<void>;
-@@ -64,11 +68,15 @@ export async function acquireReclamationBarrier(projectId: string): Promise<Recl
-   heldBarriers.add(projectId);
- 
-   let compromised = false;
--  const acquired: string[] = [];
-+  const acquired = new Set<string>();
-   const undo = async () => {
--    heldBarriers.delete(projectId);
--    for (const operation of [...acquired].reverse()) {
--      await releaseIdentityLock(projectId, operation);
-+    try {
-+      for (const operation of [...operations].reverse()) {
-+        // Ownership can change while an earlier release is in flight.
-+        if (acquired.delete(operation)) await releaseIdentityLock(projectId, operation);
-+      }
++      await expect(handleIndexTool("codebase_prune", args)).rejects.toThrow(/shutting down/);
++      expect(await handleIndexTool("codebase_prune", {})).toContain(identity);
++      expect(await acquireIdentityLock(identity, "index", undefined, identity, false)).toBe(false);
++      expect(stopped).not.toHaveBeenCalled();
 +    } finally {
-+      heldBarriers.delete(projectId);
-     }
-   };
- 
-@@ -81,10 +89,13 @@ export async function acquireReclamationBarrier(projectId: string): Promise<Recl
-         operation,
-         (err) => {
-           compromised = true;
-+          acquired.delete(operation);
-           logger.warn("Reclamation barrier lock compromised", { projectId, operation, error: err.message });
-         },
-         projectId,
-         false,
-+        // Older clients signal the PID in an index or watch lock without checking for reclamation.
-+        operation !== "index" && operation !== "watch",
-       );
-     } catch (err) {
-       logger.warn("Reclamation barrier lock acquisition threw", {
-@@ -97,10 +108,21 @@ export async function acquireReclamationBarrier(projectId: string): Promise<Recl
-       await undo();
-       return null;
-     }
--    acquired.push(operation);
-+    acquired.add(operation);
-   }
- 
-   return {
-+    projectId,
-+    assertHeld(cause) {
-+      if (compromised) {
-+        throw new ReclamationBarrierError(projectId, [
-+          "removal lock lost. Removal may be incomplete. Do not retry automatically.",
-+          "Run codebase_prune without apply to inspect what remains for this project ID.",
-+          "Prune refuses an in-progress checkpoint. Verify the original project ID on the selected checkout and get fresh confirmation before requesting codebase_remove again.",
-+          "The branch may have changed or the index may have been rebuilt.",
-+        ].join(" "), cause);
-+      }
-+    },
-     isCompromised: () => compromised,
-     release: undo,
-   };
++      finish();
++      await Promise.all([shutdown, expected]);
++    }
++    expect(await acquireIdentityLock(identity, "index", undefined, identity, false)).toBe(true);
++  });
++
+   it("releases the acquired lock if it cannot clear the previous PID", async () => {
+     const file = path.join(LOCK_DIR, `${identity}-index`);
+     expect(await acquireIdentityLock(identity, "index")).toBe(true);
+```
+
+**File**: `tests/unit/remove-tools.test.ts` (modified, +1/-0)
+```diff
+@@ -48,6 +48,7 @@ vi.mock("../../src/services/indexer.js", () => ({
+   isIndexingInProgress: (...args: unknown[]) => mockIsIndexingInProgress(...(args as [string])),
+   requestCancellation: (...args: unknown[]) => mockRequestCancellation(...(args as [string])),
+   removeProjectIndex: (...args: unknown[]) => mockRemoveProjectIndex(...(args as [string])),
++  runProjectRemoval: (remove: () => Promise<string>) => remove(),
+   getIndexingProgress: (...args: unknown[]) => mockGetIndexingProgress(...(args as [string])),
+   setIndexingProgress: (...args: unknown[]) => mockSetIndexingProgress(...args),
+   indexProject: (...args: unknown[]) => mockIndexProject(...args),
 ```
 
 ---
 
-### Incident Patch 3: `43e424a4` (2026-12-27)
-**Commit Message**: fix(index): report blocked updates before starting a watcher
+### Incident Patch 2: `4d5c1138` (2026-12-27)
+**Commit Message**: fix(index): wait for manual prune before releasing shutdown locks
 
-**File**: `skills/codebase-management/references/tool-reference.md` (modified, +3/-2)
+**File**: `skills/codebase-management/references/tool-reference.md` (modified, +1/-0)
 ```diff
-@@ -37,7 +37,7 @@ Incrementally update an existing index. Only re-indexes changed files.
- **Key behaviours:**
- - Runs synchronously (blocking), unlike `codebase_index`
- - Only processes files changed since last index (via content hash comparison)
--- Auto-starts file watcher if not already active and `SOCRATICODE_WATCHER=auto`
-+- After a successful update, starts the file watcher if inactive and `SOCRATICODE_WATCHER=auto`. If a lock blocks the update, check the target and retry after the operation finishes.
- - Usually not needed if the file watcher is running
- - In `git` mode, explicitly refreshes working-tree edits without waiting for a ref/HEAD change
- 
-@@ -60,6 +60,7 @@ Remove a project's entire index from the vector database.
- - Waits for in-flight graph builds to finish before deletion
- - May refuse if an indexing batch cannot drain within 5 minutes or another local operation still holds a writer lock.
- - Do not repeat an interrupted removal automatically. Use `codebase_prune` without `apply` to inspect the original project ID. Prune refuses to delete an in-progress checkpoint. Before requesting `codebase_remove` again, reselect the original checkout, verify its ID and get fresh confirmation. If you cannot verify the target, stop. The same path can select another branch, and the same ID can refer to a rebuilt index.
-+- After an interruption, indexed context may still be searchable even if the code index is gone. Check the context collection in the prune inventory before treating removal as complete.
- - If removal is refused, refresh may already have stopped. To keep the index, wait for local operations to finish and run `codebase_update`. If its result or progress says the update was skipped, retry after the lock is released. Check `codebase_status` after a successful update. In manual mode, restart a previously running watcher with `codebase_watch` and `action: "start"`.
- - For a shared index, stop writes on the other hosts before removal. Locks apply only on the current host.
- 
-@@ -124,7 +125,7 @@ Start/stop/status of live file watching.
- **Returns:** Action result or list of watched projects.
+@@ -82,6 +82,7 @@ Inventory every stored project identity, and delete one only on an explicit, con
  
  **Key behaviours:**
--- `start`: Runs catch-up incremental update first, then starts debounced file watcher
-+- `start`: Runs catch-up first. If a lock blocks the update, the tool reports the skip and does not start a new watcher. Retry after the operation finishes.
- - `stop`: Stops same-process watcher (cross-process watchers unaffected)
- - `status`: Lists all watched projects including cross-process watchers
- - Detects if another process already watches the same project
+ - **Report-only by default**; no candidate set is derived from path state, and there is no blanket apply
++- During shutdown, new deletions are refused. Active deletions keep their locks until they finish or fail. The inventory remains read-only.
+ - Path absence on this host is an observation, not proof of abandonment (shared stores)
+ - The token covers every collection and every metadata record; any change refuses the apply
+ - Refused while the identity is indexed, watched, graph-built or context-indexed here, while another local process holds any of its `index`/`watch`/`graph`/`context` locks, when a lock cannot be inspected, when a record reports indexing in progress, or when a barrier lock is lost before the delete
 ```
 
-**File**: `src/services/indexer.ts` (modified, +4/-2)
+**File**: `src/services/indexer.ts` (modified, +10/-5)
 ```diff
-@@ -1945,6 +1945,8 @@ export async function updateProjectIndex(
-   onProgress?: (message: string) => void,
-   extraExtensions?: Set<string>,
-   target?: GitRefreshTarget,
-+  // Tool responses need the reason. Preserve the zero-count result for existing callers.
-+  reportSkipped = false,
- ): Promise<{ added: number; updated: number; removed: number; chunksCreated: number; cancelled: boolean; skipped?: string }> {
-   ensureDynamicLanguages();
- 
-@@ -1954,7 +1956,7 @@ export async function updateProjectIndex(
-   const reclaimed = await reclamationRefusal(resolvedPath, projectId);
-   if (reclaimed) {
-     onProgress?.(reclaimed);
--    return { added: 0, updated: 0, removed: 0, chunksCreated: 0, cancelled: false, ...(target ? { skipped: reclaimed } : {}) };
-+    return { added: 0, updated: 0, removed: 0, chunksCreated: 0, cancelled: false, ...(target || reportSkipped ? { skipped: reclaimed } : {}) };
+@@ -2518,7 +2518,7 @@ export async function updateProjectIndex(
    }
+ }
  
-   // Cross-process lock, taken non-reentrantly; the full-index fallback below
-@@ -1970,7 +1972,7 @@ export async function updateProjectIndex(
-     const msg = "Another process is already indexing this project, skipping";
-     logger.info(msg, { projectPath: resolvedPath });
-     onProgress?.(msg);
--    return { added: 0, updated: 0, removed: 0, chunksCreated: 0, cancelled: false, ...(target ? { skipped: msg } : {}) };
-+    return { added: 0, updated: 0, removed: 0, chunksCreated: 0, cancelled: false, ...(target || reportSkipped ? { skipped: msg } : {}) };
+-const activeRemovals = new Set<Promise<void>>();
++const activeRemovals = new Set<Promise<unknown>>();
+ let removalsStopped = false;
+ 
+ /** Shutdown must not release the barrier while a delete is still in flight. */
+@@ -2528,18 +2528,23 @@ export async function drainProjectRemovals(): Promise<void> {
+   await Promise.allSettled(activeRemovals);
+ }
+ 
+-/** Remove an entire project index. */
+-export async function removeProjectIndex(projectPath: string): Promise<void> {
++/** Keep direct removal and manual prune under their locks until each operation settles. */
++export async function runProjectRemoval<T>(remove: () => Promise<T>): Promise<T> {
+   if (removalsStopped) throw new Error("Cannot remove an index while the server is shutting down.");
+-  const removal = removeUnderBarrier(projectPath);
++  const removal = remove();
+   activeRemovals.add(removal);
+   try {
+-    await removal;
++    return await removal;
+   } finally {
+     activeRemovals.delete(removal);
    }
+ }
  
-   const signal = beginIndexCancellation(resolvedPath);
++/** Remove an entire project index. */
++export function removeProjectIndex(projectPath: string): Promise<void> {
++  return runProjectRemoval(() => removeUnderBarrier(projectPath));
++}
++
+ async function removeUnderBarrier(projectPath: string): Promise<void> {
+   const resolvedPath = path.resolve(projectPath);
+   const projectId = projectIdFromPath(resolvedPath);
 ```
 
-**File**: `src/tools/index-tools.ts` (modified, +5/-4)
+**File**: `src/services/startup.ts` (modified, +2/-1)
 ```diff
-@@ -355,7 +355,7 @@ export async function handleIndexTool(
-       const gitOperation = await prepareGitIndex(resolved, updateExtraExts.size > 0 ? updateExtraExts : undefined);
-       let result: Awaited<ReturnType<typeof updateProjectIndex>>;
-       try {
--        result = await updateProjectIndex(projectPath, onProgress, updateExtraExts.size > 0 ? updateExtraExts : undefined, gitOperation?.target);
-+        result = await updateProjectIndex(projectPath, onProgress, updateExtraExts.size > 0 ? updateExtraExts : undefined, gitOperation?.target, true);
-         await finishGitIndex(resolved, gitOperation, result);
-       } catch (err) {
-         await finishGitIndex(resolved, gitOperation, { cancelled: false, skipped: err instanceof Error ? err.message : String(err) });
-@@ -373,8 +373,8 @@ export async function handleIndexTool(
-         ...progressMessages,
-       ];
+@@ -388,6 +388,7 @@ export async function awaitActiveIndexing(timeoutMs = 60_000): Promise<void> {
+ export async function gracefulShutdown(signal: string, closeServer?: () => Promise<void>): Promise<void> {
+   logger.info(`Received ${signal}, shutting down gracefully...`);
  
--      // Auto-start watcher after successful update (not cancelled)
--      if (!result.cancelled && !isWatching(resolved)) {
-+      // Auto-start only after the update actually ran.
-+      if (!result.cancelled && !result.skipped && !isWatching(resolved)) {
-         const started = await startWatchingAutomatically(resolved);
-         if (started) {
-           logger.info("Auto-started file watcher after update", { projectPath: resolved });
-@@ -563,7 +563,8 @@ export async function handleIndexTool(
-         const resolved = path.resolve(projectPath);
-         let updateSummary = "";
-         try {
--          const result = await updateProjectIndex(resolved, onProgress);
-+          const result = await updateProjectIndex(resolved, onProgress, undefined, undefined, true);
-+          if (result.skipped) return `Watcher catch-up skipped: ${result.skipped}. Retry codebase_watch start after the operation finishes.`;
-           const changed = result.added + result.updated + result.removed;
-           if (changed > 0) {
-             updateSummary = `\nCaught up ${changed} change(s) since last session: ${result.added} added, ${result.updated} updated, ${result.removed} removed.`;
++  const removals = drainProjectRemovals();
+   stopAllGitRefreshes();
+   await stopAutomaticCleanup();
+ 
+@@ -398,7 +399,7 @@ export async function gracefulShutdown(signal: string, closeServer?: () => Promi
+ 
+   await awaitActiveIndexing();
+   await stopAllWatchers();
+-  await drainProjectRemovals();
++  await removals;
+   await releaseAllLocks();
+ 
+   logger.info("Graceful shutdown complete");
 ```
 
-**File**: `tests/unit/reclamation-lock-orderings.test.ts` (modified, +2/-0)
+**File**: `src/tools/index-tools.ts` (modified, +2/-2)
 ```diff
-@@ -358,6 +358,8 @@ describe("reclamation holds the writer's lock before the writer asks", () => {
-     const result = await updateProjectIndex(project);
+@@ -9,7 +9,7 @@ import type { InfraProgressCallback } from "../services/docker.js";
+ import { ensureQdrantReady, isDockerAvailable } from "../services/docker.js";
+ import { finishGitIndex, gitRefreshStatus, prepareGitIndex, stopGitRefresh, withGitRefreshNotice } from "../services/git-refresh.js";
+ import { ensureEffectiveEmbeddingReady } from "../services/index-profile.js";
+-import { getIndexingInProgressProjects, getIndexingProgress, indexProject, invalidateProjectHashesForIdentity, isIndexingInProgress, removeProjectIndex, requestCancellation, setIndexingProgress, updateProjectIndex } from "../services/indexer.js";
++import { getIndexingInProgressProjects, getIndexingProgress, indexProject, invalidateProjectHashesForIdentity, isIndexingInProgress, removeProjectIndex, requestCancellation, runProjectRemoval, setIndexingProgress, updateProjectIndex } from "../services/indexer.js";
+ import { isProjectIdentityLocked, isProjectLocked, terminateLockHolder } from "../services/lock.js";
+ import { logger } from "../services/logger.js";
+ import {
+@@ -493,7 +493,7 @@ export async function handleIndexTool(
+         ].join("\n");
+       }
  
-     expect(result).toEqual({ added: 0, updated: 0, removed: 0, chunksCreated: 0, cancelled: false });
-+    const reported = await updateProjectIndex(project, undefined, undefined, undefined, true);
-+    expect(reported.skipped).toContain("Another process is already indexing");
-     expect(storeWrites).not.toHaveBeenCalled();
-     expect(holdsIdentityLock(identity, "index")).toBe(true);
-     await releaseIdentityLock(identity, "index");
+-      return reclaimProjectIdentity(identity, confirmationToken);
++      return runProjectRemoval(() => reclaimProjectIdentity(identity, confirmationToken));
+     }
+ 
+     case "codebase_stop": {
 ```
 
-**File**: `tests/unit/reclamation-writers.test.ts` (modified, +6/-0)
+**File**: `tests/unit/reclamation-lock-orderings.test.ts` (modified, +36/-0)
 ```diff
-@@ -106,6 +106,12 @@ describe.each(refusals)("writers stop on %s", (_what, makeAnswer) => {
-     expect(mockAcquireProjectLock).not.toHaveBeenCalled();
+@@ -57,6 +57,11 @@ vi.mock("../../src/services/qdrant.js", () => ({
+   loadContextIndexMetadata: vi.fn(async () => null),
+   upsertChunks: (...args: unknown[]) => storeWrites(...args),
+   upsertPreEmbeddedChunks: (...args: unknown[]) => storeWrites(...args),
++  getProjectReclamationInventory: async () => ({
++    entries: [{ identity, confirmationToken: "token", projectPath: project, resourceCollections: [], metadataRecords: [], manualInspectionReasons: [] }],
++    unrecognisedMetadata: [], unattributedCollections: [],
++  }),
++  removeProjectReclamationEntry: () => storeWrites(),
+   deleteFileChunks: (...args: unknown[]) => storeWrites(...args),
+   saveProjectMetadata: (...args: unknown[]) => storeWrites(...args),
+   deleteCollection: (...args: unknown[]) => storeWrites(...args),
+@@ -157,6 +162,37 @@ describe("direct index removal", () => {
+     expect(drained).toHaveBeenCalledOnce();
    });
  
-+  it("reports the skip reason when a tool needs to distinguish refusal from a clean index", async () => {
-+    const result = await updateProjectIndex(project, undefined, undefined, undefined, true);
-+    expect(result.skipped).toContain(barrierAnswer?.message);
-+    expect(mockAcquireProjectLock).not.toHaveBeenCalled();
++  it.each(["success", "failure"])("keeps locks until manual prune settles during shutdown (%s)", async outcome => {
++    vi.resetModules();
++    const { handleIndexTool } = await import("../../src/tools/index-tools.js");
++    const { gracefulShutdown } = await import("../../src/services/startup.js");
++    const args = { apply: true, identity, confirmationToken: "token", acknowledgeNoRemoteWriters: true };
++    let finish!: () => void;
++    const pending = new Promise<void>((resolve) => { finish = resolve; });
++    storeWrites.mockImplementationOnce(async () => {
++      await pending;
++      if (outcome === "failure") throw new Error("delete failed");
++      return [];
++    });
++    const removal = handleIndexTool("codebase_prune", args);
++    const expected = outcome === "failure"
++      ? expect(removal).rejects.toThrow("delete failed")
++      : expect(removal).resolves.toContain(identity);
++    await vi.waitFor(() => expect(storeWrites).toHaveBeenCalledOnce());
++    const stopped = vi.fn();
++    const shutdown = gracefulShutdown("SIGTERM").then(stopped);
++    try {
++      await expect(handleIndexTool("codebase_prune", args)).rejects.toThrow(/shutting down/);
++      expect(await handleIndexTool("codebase_prune", {})).toContain(identity);
++      expect(await acquireIdentityLock(identity, "index", undefined, identity, false)).toBe(false);
++      expect(stopped).not.toHaveBeenCalled();
++    } finally {
++      finish();
++      await Promise.all([shutdown, expected]);
++    }
++    expect(await acquireIdentityLock(identity, "index", undefined, identity, false)).toBe(true);
 +  });
 +
-   it("startWatching answers false and takes no lock", async () => {
-     const progress: string[] = [];
-     expect(await startWatching(project, (message) => progress.push(message))).toBe(false);
+   it("releases the acquired lock if it cannot clear the previous PID", async () => {
+     const file = path.join(LOCK_DIR, `${identity}-index`);
+     expect(await acquireIdentityLock(identity, "index")).toBe(true);
 ```
 
-**File**: `tests/unit/remove-tools.test.ts` (modified, +17/-0)
+**File**: `tests/unit/remove-tools.test.ts` (modified, +1/-0)
 ```diff
-@@ -303,6 +303,23 @@ describe("manual indexing mode", () => {
-     expect(mockGetExistingGraph).not.toHaveBeenCalled();
-   });
- 
-+  it.each(["codebase_update", "codebase_watch"])("%s reports a blocked catch-up without starting a watcher", async (name) => {
-+    const skipped = "Refusing to index: project is being reclaimed";
-+    const refusal = { added: 0, updated: 0, removed: 0, chunksCreated: 0, cancelled: false, skipped };
-+    mockUpdateProjectIndex.mockResolvedValueOnce(refusal);
-+    const result = await handleIndexTool(name, { projectPath: TEST_PATH, action: "start" });
-+    expect(result).toContain(skipped);
-+    expect(result).not.toMatch(/Updated project index|already up to date|Started watching/);
-+    expect(mockStartWatchingAutomatically).not.toHaveBeenCalled();
-+    expect(mockStartWatching).not.toHaveBeenCalled();
-+  });
-+
-+  it("still starts the watcher after a successful catch-up with no changes", async () => {
-+    const result = await handleIndexTool("codebase_watch", { projectPath: TEST_PATH, action: "start" });
-+    expect(result).toContain("Index is already up to date.");
-+    expect(mockStartWatching).toHaveBeenCalledWith(TEST_PATH);
-+  });
-+
-   it("preserves post-update automatic watcher startup in the default mode", async () => {
-     const result = await handleIndexTool("codebase_update", {
-       projectPath: TEST_PATH,
+@@ -48,6 +48,7 @@ vi.mock("../../src/services/indexer.js", () => ({
+   isIndexingInProgress: (...args: unknown[]) => mockIsIndexingInProgress(...(args as [string])),
+   requestCancellation: (...args: unknown[]) => mockRequestCancellation(...(args as [string])),
+   removeProjectIndex: (...args: unknown[]) => mockRemoveProjectIndex(...(args as [string])),
++  runProjectRemoval: (remove: () => Promise<string>) => remove(),
+   getIndexingProgress: (...args: unknown[]) => mockGetIndexingProgress(...(args as [string])),
+   setIndexingProgress: (...args: unknown[]) => mockSetIndexingProgress(...args),
+   indexProject: (...args: unknown[]) => mockIndexProject(...args),
+```
+
+---
+
+### Incident Patch 3: `0f760df1` (2026-12-31)
+**Commit Message**: Merge pull request #236 from giancarloerra/fix/refresh-compatible-dependencies
+
+fix(deps): update undici, cross-spawn and hono within supported versions
+
+**File**: `package-lock.json` (modified, +10/-10)
+```diff
+@@ -41,7 +41,7 @@
+         "proper-lockfile": "^4.1.2",
+         "smol-toml": "^1.9.1",
+         "typescript": "^5.9.3",
+-        "undici": "^6.29.1",
++        "undici": "^6.29.2",
+         "web-tree-sitter": "^0.27.1",
+         "yaml": "^2.9.1",
+         "zod": "^4.6.7"
+@@ -3593,9 +3593,9 @@
+       }
+     },
+     "node_modules/cross-spawn": {
+-      "version": "7.0.6",
+-      "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.0.6.tgz",
+-      "integrity": "sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==",
++      "version": "7.1.2",
++      "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.2.tgz",
++      "integrity": "sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==",
+       "license": "MIT",
+       "dependencies": {
+         "path-key": "^3.1.0",
+@@ -4393,9 +4393,9 @@
+       }
+     },
+     "node_modules/hono": {
+-      "version": "4.13.16",
+-      "resolved": "https://registry.npmjs.org/hono/-/hono-4.13.16.tgz",
+-      "integrity": "sha512-AOLOEhvrV+iH92xXCnFr/5+3KjPKcI3xP63XJtX5spAnkznPdHijlIsUTpi7/9EhWqrTCekw5c5zh1K+YsVw7A==",
++      "version": "4.13.28",
++      "resolved": "https://registry.npmjs.org/hono/-/hono-4.13.28.tgz",
++      "integrity": "sha512-LasKPaq2ZPkVTAOZj374th7lD1UXJx3Pl6dBmGzMi1KAoLd9JIiRABP8mlA3oKKF5JQmVD3EtBMUjVY6CtCwtw==",
+       "license": "MIT",
+       "engines": {
+         "node": ">=16.9.0"
+@@ -6494,9 +6494,9 @@
+       }
+     },
+     "node_modules/undici": {
+-      "version": "6.29.1",
+-      "resolved": "https://registry.npmjs.org/undici/-/undici-6.29.1.tgz",
+-      "integrity": "sha512-EvRlUt/QqAEvXdQeRMYUfwOQsfzpDztykrG2owGEE/rBOBoYv9uF39ZzsNDh4lTFHhTr2XOZjKkYgueD12ZmGA==",
++      "version": "6.29.2",
++      "resolved": "https://registry.npmjs.org/undici/-/undici-6.29.2.tgz",
++      "integrity": "sha512-C+UmjyhIX6k9Mtr3VtxoPU6FmxV44MSEX/y/TSJG67OkAAYdrCUyBf9V9WGGejinKm/x3vj9CYCTmF5NV0cq2w==",
+       "license": "MIT",
+       "engines": {
+         "node": ">=18.17"
+```
+
+**File**: `package.json` (modified, +1/-1)
+```diff
+@@ -96,7 +96,7 @@
+     "proper-lockfile": "^4.1.2",
+     "smol-toml": "^1.9.1",
+     "typescript": "^5.9.3",
+-    "undici": "^6.29.1",
++    "undici": "^6.29.2",
+     "web-tree-sitter": "^0.27.1",
+     "yaml": "^2.9.1",
+     "zod": "^4.6.7"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #236** (2026-12-31): fix(deps): update undici, cross-spawn and hono within supported versions (@giancarloerra)
+- **PR #235** (2026-12-30): fix(index): keep writer locks until manual prune finishes during shutdown (@giancarloerra)
 - **PR #233** (2026-12-29): fix(index): report failed direct index deletions (@giancarloerra)
 - **PR #232** (2026-12-28): fix(index): protect direct index removal from concurrent local writers (@giancarloerra)
 - **PR #227** (2026-12-27): fix(qdrant): retry metadata requests on a closed connection (@shaitourchin)
 - **PR #225** (2026-12-12): docs: document symbol graph tools and built-in extensions (@giancarloerra)
-- **PR #223** (2026-12-06): fix(qdrant): never send a lone UTF-16 surrogate to Qdrant (@pcherkashin)
-- **PR #222** (2026-12-06): Fix stale chunks after incremental indexing (@giancarloerra)
 
 ---
 
@@ -1751,46 +1415,31 @@ fix(index): protect direct index removal from concurrent local writers
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. watcher): release the original watch lock after a checkout change
+## X. Empirical Invariant Guard in tool-reference.md
 
 **RULE**:
-When implementing operations in `src/services/watcher.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in giancarloerra/SocratiCode. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `skills/codebase-management/references/tool-reference.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in giancarloerra/SocratiCode. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cea7f41e`: watcher): release the original watch lock after a checkout change. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5591b171`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/services/watcher.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `skills/codebase-management/references/tool-reference.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-/** The checkout can change before stop. Release the identity locked at start. */
-const subscriptions = new Map<string, AsyncSubscription & { projectId: string }>();
-  let projectId: string;
-    projectId = projectIdFromPath(resolvedPath);
-    await assertNoReclamationBarrier(projectId);
-  const lockAcquired = await acquireProjectLock(resolvedPath, "watch", undefined, { reentrant: false, projectId });
-    const subscription = {
-      projectId,
-    await releaseProjectLock(resolvedPath, "watch", projectId);
-    await releaseProjectLock(resolvedPath, "watch", subscription.projectId);
+- During shutdown, new deletions are refused. Active deletions keep their locks until they finish or fail. The inventory remains read-only.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-/** Active subscriptions per project path */
-const subscriptions = new Map<string, AsyncSubscription>();
-    await assertNoReclamationBarrier(projectIdFromPath(resolvedPath));
-  const lockAcquired = await acquireProjectLock(resolvedPath, "watch", undefined, { reentrant: false });
-    const subscription: AsyncSubscription = {
-    await releaseProjectLock(resolvedPath, "watch");
-    await releaseProjectLock(resolvedPath, "watch");
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cea7f41e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5591b171` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

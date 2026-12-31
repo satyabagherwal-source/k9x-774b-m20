@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-31T10:16:31.004Z",
+  "last_updated": "2026-12-31T10:41:00.560Z",
   "total_verified_learnings": 9460,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43320,
+  "total_items": 43325,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -217119,8 +217119,8 @@
       "slug": "salvo-rs-salvo",
       "platform": "github",
       "source_url": "https://github.com/salvo-rs/salvo",
-      "source_version": "006ca08b",
-      "content_hash": "72489a27673a5e6b1e369b3b48c236f98c7b004ae1d759c00ddd11f6767366a5",
+      "source_version": "711cbac0",
+      "content_hash": "443e506ec0fe6eca935191b37962fe4a311929cae9715f260c081adad27368f7",
       "dossier_path": "07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md",
       "promoted_rules": [
@@ -217188,6 +217188,11 @@
           "number": 16407,
           "title": "avoid logging peer-cancelled or timed-out HTTP/3 streams as server errors",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16775,
+          "title": "reject userinfo authorities, enforce first-wins cookies, and harden TLS &",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -217195,7 +217200,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T09:21:23.298Z",
+      "verified_at": "2026-12-31T10:40:27.040Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -217223,10 +217228,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-salvo-rs-salvo-technical-construction-intelligence-salvo-rs-salvo-core-invariant.md",
       "title": "Technical Construction Intelligence: salvo-rs/salvo Core Invariants",
       "repository": "salvo-rs/salvo",
-      "source_version": "006ca08b",
-      "content_hash": "b4f5978391464078820553c84e62d823d4a8bce8d9b832fec0887b8fd478d8c6",
+      "source_version": "711cbac0",
+      "content_hash": "23b7844d025b5eb621803ef1fc42fafc04f85a7b32faa5c27fe4f0957d77dae9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T09:21:25.109Z"
+      "persisted_at": "2026-12-31T10:40:28.740Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-salvo-rs-salvo": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-salvo-rs-salvo",
@@ -217235,10 +217240,10 @@
       "relative_path": "12_DECISIONS/ADR-salvo-rs-salvo-adr-subsystem-boundary-modular-decoupling-in-salvo-rs-salvo.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in salvo-rs/salvo",
       "repository": "salvo-rs/salvo",
-      "source_version": "006ca08b",
-      "content_hash": "6fe3cb984176dc4477f3153bf499365c45ce1cd8714c37aaa823e9927f3a50c2",
+      "source_version": "711cbac0",
+      "content_hash": "ce08a2f874f9388175a4d14008279c504ea6c3807906cfcd4848541032948780",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T09:21:25.624Z"
+      "persisted_at": "2026-12-31T10:40:29.211Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-salvo-rs-salvo": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-salvo-rs-salvo",
@@ -217247,10 +217252,10 @@
       "relative_path": "08_VERIFICATION/salvo-rs-salvo-verification-protocol-empirical-defect-shield-for-salvo-rs-salvo.md",
       "title": "Verification Protocol: Empirical Defect Shield for salvo-rs/salvo",
       "repository": "salvo-rs/salvo",
-      "source_version": "006ca08b",
-      "content_hash": "3ef7a69ed02ef1217b22135d5de94b0ae66f868ecc6c1ae7a499aa860ae89799",
+      "source_version": "711cbac0",
+      "content_hash": "064120974932d092bd594052da869719d342b563a6c77c34b5d9d64c25cb56f6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T09:21:26.143Z"
+      "persisted_at": "2026-12-31T10:40:29.608Z"
     },
     "learn-github-zulip-zulip": {
       "learning_id": "learn-github-zulip-zulip",
@@ -217631,9 +217636,9 @@
       "title": "Technical Construction Intelligence: salvo-rs-salvo-learnings Core Invariants",
       "repository": "salvo-rs-salvo-learnings",
       "source_version": "HEAD",
-      "content_hash": "b42350df3507e7d7088fd0b2cef3ab560f3ef81cb26ff2fdfd27a98789634762",
+      "content_hash": "9a2683541c5f4312cd15303007347100aff57b27e409761291ca1ce97985ed15",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T09:21:44.256Z"
+      "persisted_at": "2026-12-31T10:40:55.201Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-salvo-rs-salvo-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-salvo-rs-salvo-learnings",
@@ -217643,9 +217648,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in salvo-rs-salvo-learnings",
       "repository": "salvo-rs-salvo-learnings",
       "source_version": "HEAD",
-      "content_hash": "4f4e48a241cc5c1b9e521de893d6e446a084b2b6791a3b28f016b0084c8d9cce",
+      "content_hash": "7b6819c15e90c8f9e54b1ea5547495281efe38bde34fe5c74851e39465406923",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T09:21:44.700Z"
+      "persisted_at": "2026-12-31T10:40:55.639Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-salvo-rs-salvo-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-salvo-rs-salvo-learnings",
@@ -217655,9 +217660,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for salvo-rs-salvo-learnings",
       "repository": "salvo-rs-salvo-learnings",
       "source_version": "HEAD",
-      "content_hash": "42cff3c1d176fbd7325acd33d266909c4fe048332fdb28e8d9f04c6b2613dd6c",
+      "content_hash": "90fb443b07281bc6bccb3fa7cdc4dd4a4b716e46c13a64ebe5012dfbd3070a6f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T09:21:45.084Z"
+      "persisted_at": "2026-12-31T10:40:56.009Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-cloudflare-clef-flash-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-cloudflare-clef-flash-learnings-core-invarian",
@@ -283363,7 +283368,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Zyphra/ZONOS3-Mini",
       "source_version": "hf-zyphra-zonos3-mini",
-      "content_hash": "ba7a25fde21f99beccb2fb347f51f7c9241e2cc260cd194e89deda718753302d",
+      "content_hash": "1b2dd99636803b05180b08c982943b04b29a3e87ccaebc55ca13a018e611ace8",
       "dossier_path": "07_PROJECT_LEARNING/hf-zyphra-zonos3-mini-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-zyphra-zonos3-mini-learnings.md",
       "promoted_rules": [],
@@ -283372,7 +283377,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T04:05:25.865Z",
+      "verified_at": "2026-12-31T10:40:22.721Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -283389,9 +283394,9 @@
       "title": "Research & Knowledge Intelligence: Zyphra/ZONOS3-Mini Core Invariants",
       "repository": "Zyphra/ZONOS3-Mini",
       "source_version": "hf-zyphra-zonos3-mini",
-      "content_hash": "238e3a90ebf80dd8aa391b929e1861c2a8811c43027925364305f102f2962798",
+      "content_hash": "8404c81afca41aa2da65bdb47a68e338dc378e75fb5127a950bf6e043b5fac64",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T04:05:26.929Z"
+      "persisted_at": "2026-12-31T10:40:23.884Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-zyphra-zonos3-mini-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-zyphra-zonos3-mini-learnings-core-invariants",
@@ -283401,9 +283406,9 @@
       "title": "Research & Knowledge Intelligence: hf-zyphra-zonos3-mini-learnings Core Invariants",
       "repository": "hf-zyphra-zonos3-mini-learnings",
       "source_version": "HEAD",
-      "content_hash": "ab7024b763c01a8438f645372820ba198be20196f79b2d658d2dc4ac4dd8a50c",
+      "content_hash": "42927b16e91301c751254911985b763815cec36e72fe000476f7fd5e81768840",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T04:05:47.737Z"
+      "persisted_at": "2026-12-31T10:40:57.103Z"
     },
     "domain_intelligence-architecture-intelligence-louis-cfm-coucou-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-louis-cfm-coucou-learnings-core-invariants",
@@ -349021,8 +349026,8 @@
       "slug": "giancarloerra-socraticode",
       "platform": "github",
       "source_url": "https://github.com/giancarloerra/SocratiCode",
-      "source_version": "0041db34",
-      "content_hash": "74131fcfb18e4dbea310237cbe16837cceb4d98b13b1a65c8717540f360d62e8",
+      "source_version": "0f760df1",
+      "content_hash": "de6ae3430e8ec4882e309c18244dd4d887bc16def75c32e8937ca0be65f4149a",
       "dossier_path": "07_PROJECT_LEARNING/giancarloerra-socraticode-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/giancarloerra-socraticode-learnings.md",
       "promoted_rules": [
@@ -349065,6 +349070,11 @@
           "number": 16501,
           "title": "release the original watch lock after a checkout change",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16776,
+          "title": "Empirical Invariant Guard in tool-reference.md",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -349072,7 +349082,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T22:18:14.371Z",
+      "verified_at": "2026-12-31T10:40:41.600Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -349114,10 +349124,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-giancarloerra-socraticode-technical-construction-intelligence-giancarloerra-socr.md",
       "title": "Technical Construction Intelligence: giancarloerra/SocratiCode Core Invariants",
       "repository": "giancarloerra/SocratiCode",
-      "source_version": "0041db34",
-      "content_hash": "0824ac2e2d3f6fc437f9248b5f7a323509cb16a0fe31d451847dfdcd6667cae8",
+      "source_version": "0f760df1",
+      "content_hash": "ca39397a58913d5f3d5b3648ae583a4d538648f15a105ccdf1055988afeab6e2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T22:18:15.778Z"
+      "persisted_at": "2026-12-31T10:40:43.195Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-giancarloerra-socraticode": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-giancarloerra-socraticode",
@@ -349126,10 +349136,10 @@
       "relative_path": "08_VERIFICATION/giancarloerra-socraticode-verification-protocol-empirical-defect-shield-for-gian.md",
       "title": "Verification Protocol: Empirical Defect Shield for giancarloerra/SocratiCode",
       "repository": "giancarloerra/SocratiCode",
-      "source_version": "0041db34",
-      "content_hash": "95f1da2d1d94b6878519e7e54056139a2e1573b249d3fb15ff5ea5a9472e77ac",
+      "source_version": "0f760df1",
+      "content_hash": "14efc4f9b42551ba2d4223f707d049a8227cd073ecd29623690b5825530f63e1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T22:18:16.183Z"
+      "persisted_at": "2026-12-31T10:40:43.697Z"
     },
     "candidate_directive-cute-rs-upgrade-cutlass-compiler-to-4-8-1-and-enable-vera-rubin-sm_107a": {
       "item_id": "candidate_directive-cute-rs-upgrade-cutlass-compiler-to-4-8-1-and-enable-vera-rubin-sm_107a",
@@ -349163,9 +349173,9 @@
       "title": "Technical Construction Intelligence: giancarloerra-socraticode-learnings Core Invariants",
       "repository": "giancarloerra-socraticode-learnings",
       "source_version": "HEAD",
-      "content_hash": "df28a3f28a76d3b0306ba482e62d19a7c967b3b2518c70303f661aeb73fffcdd",
+      "content_hash": "6f1e8de48156ae8b2ac3a1b1146ff2f70737681acf712386e31812ab08da3700",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T22:18:20.334Z"
+      "persisted_at": "2026-12-31T10:41:00.122Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-giancarloerra-socraticode-lear": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-giancarloerra-socraticode-lear",
@@ -349175,9 +349185,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for giancarloerra-socraticode-learnings",
       "repository": "giancarloerra-socraticode-learnings",
       "source_version": "HEAD",
-      "content_hash": "89efed61e7cb5aa46aaddd1a44954322e9a09aeee390685674c63612b22b8feb",
+      "content_hash": "bfbba3e1f888cd112f11e1e2ca9191ee88bc510cc84a2cac9bcfde8f4b6b4fd7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T22:18:20.690Z"
+      "persisted_at": "2026-12-31T10:41:00.560Z"
     },
     "learn-github-lingodotdev-lingo-dev": {
       "learning_id": "learn-github-lingodotdev-lingo-dev",
@@ -611524,6 +611534,70 @@
       "content_hash": "c4340377deb251c814ff2a92eaefcd9a2b31af0aad2950432f25fc114b7a4cee",
       "domain_letter": "H",
       "persisted_at": "2026-12-31T10:16:30.284Z"
+    },
+    "rule-16775": {
+      "learning_id": "rule-16775",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16775,
+      "title": "reject userinfo authorities, enforce first-wins cookies, and harden TLS &",
+      "source_url": "https://github.com/salvo-rs/salvo",
+      "source_version": "711cbac0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T10:40:27.040Z"
+    },
+    "candidate_directive-reject-userinfo-authorities-enforce-first-wins-cookies-and-harden-tls": {
+      "item_id": "candidate_directive-reject-userinfo-authorities-enforce-first-wins-cookies-and-harden-tls",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NI33-reject-userinfo-authorities-enforce-first-wins-cookies-and-harden-tls.md",
+      "title": "reject userinfo authorities, enforce first-wins cookies, and harden TLS &",
+      "repository": "salvo-rs/salvo",
+      "source_version": "711cbac0",
+      "content_hash": "9ec46612e0d6314e7425be33f95b105a5a2707e5a1e909095196659ce3a1c92f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T10:40:28.241Z"
+    },
+    "rule-16776": {
+      "learning_id": "rule-16776",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16776,
+      "title": "Empirical Invariant Guard in tool-reference.md",
+      "source_url": "https://github.com/giancarloerra/SocratiCode",
+      "source_version": "0f760df1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T10:40:41.600Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-tool-reference-md": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-tool-reference-md",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-O6B2-empirical-invariant-guard-in-tool-reference-md.md",
+      "title": "Empirical Invariant Guard in tool-reference.md",
+      "repository": "giancarloerra-socraticode-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d07178f1130f3ec79c142517a2295128decbf7c45b009142bd231ba8d0a7c84a",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-31T10:40:59.631Z"
+    },
+    "candidate_directive-core-reject-userinfo-authorities-enforce-first-wins-cookies-and-harden-tls": {
+      "item_id": "candidate_directive-core-reject-userinfo-authorities-enforce-first-wins-cookies-and-harden-tls",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-O2ID-core-reject-userinfo-authorities-enforce-first-wins-cookies-and-harden-tls.md",
+      "title": "core): reject userinfo authorities, enforce first-wins cookies, and harden TLS &",
+      "repository": "salvo-rs-salvo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "eaab1891bfe9885160260bb7709646c398fb0e5d65cfe9968ac439351da3bbf9",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T10:40:54.712Z"
     }
   },
   "ai-builder-brain": {

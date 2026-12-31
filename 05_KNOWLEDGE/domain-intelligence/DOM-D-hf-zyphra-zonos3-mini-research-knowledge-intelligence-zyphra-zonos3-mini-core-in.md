@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/Zyphra/ZONOS3-Mini",
   "source_version": "hf-zyphra-zonos3-mini",
   "license": "Open-Source",
-  "timestamp": "2026-12-23T04:05:26.928Z",
+  "timestamp": "2026-12-31T10:40:23.883Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-zyphra-zonos3-mini",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [Zyphra/ZONOS3-Mini](https://huggingface.co/Zyphra/ZONOS3-Mini) (Revision: `hf-zyphra-`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-23T04:05:26.928Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-31T10:40:23.883Z`  
 > **Learning ID**: `learn-huggingface-zyphra-zonos3-mini`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-zyphra-zonos3-mini-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/Zyphra/ZONOS3-Mini](https://huggingface.co/Zyphra/ZONOS3-Mini))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T04:05:25.141Z  
+> **Harvest Timestamp**: 2026-12-31T10:40:21.887Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-to-speech
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 381365 downloads | 514 likes
+- **Stars / Engagement**: 468561 downloads | 559 likes
 
 ---
 

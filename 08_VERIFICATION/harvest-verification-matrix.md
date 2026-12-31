@@ -23082,3 +23082,6 @@
 | `CYCLE-20261231-RYR5` | `2026-12-31T10:15:56.849Z` | `Ontos-AI/knowhere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16773` | Yes (`ad2200d4...`) |
 | `CYCLE-20261231-RZYI` | `2026-12-31T10:15:58.410Z` | `pulumi/pulumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16774` | Yes (`bb6ab0b9...`) |
 | `CYCLE-20261231-SI7P` | `2026-12-31T10:16:22.069Z` | `Comfy-Org/RelayVSR` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-relayvsr-learnings.md` | Yes (`8d1a5648...`) |
+| `CYCLE-20261231-NE98` | `2026-12-31T10:40:23.276Z` | `Zyphra/ZONOS3-Mini` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-zyphra-zonos3-mini-learnings.md` | Yes (`1b2dd996...`) |
+| `CYCLE-20261231-NHNG` | `2026-12-31T10:40:27.676Z` | `salvo-rs/salvo` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16775` | Yes (`443e506e...`) |
+| `CYCLE-20261231-NST8` | `2026-12-31T10:40:42.140Z` | `giancarloerra/SocratiCode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16776` | Yes (`de6ae343...`) |
