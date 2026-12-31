@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T07:34:45.640Z",
-  "total_cycles_completed": 21614,
-  "total_learnings_persisted": 21614,
-  "total_rules_promoted": 18112,
+  "last_updated": "2026-12-31T07:52:54.389Z",
+  "total_cycles_completed": 21618,
+  "total_learnings_persisted": 21618,
+  "total_rules_promoted": 18115,
   "history": [
-    {
-      "timestamp": "2026-12-30T13:56:09.277Z",
-      "repository": "XHToken/Spark-X2.6-4B-GGUF",
-      "learningId": "learn-huggingface-xhtoken-spark-x2-6-4b-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T13:56:17.931Z",
-      "repository": "react/react-native",
-      "learningId": "learn-github-react-react-native",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T13:56:24.381Z",
-      "repository": "citusdata/citus",
-      "learningId": "learn-github-citusdata-citus",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T14:15:31.862Z",
-      "repository": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
-      "learningId": "learn-huggingface-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-30T14:15:37.020Z",
       "repository": "iii-hq/iii",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-31T07:34:45.640Z",
       "repository": "grpc/grpc-rust",
       "learningId": "learn-github-grpc-grpc-rust",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T07:52:36.380Z",
+      "repository": "VideoRebirthAI/hyperflow-h3-flash",
+      "learningId": "learn-huggingface-videorebirthai-hyperflow-h3-flash",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T07:52:38.319Z",
+      "repository": "embassy-rs/embassy",
+      "learningId": "learn-github-embassy-rs-embassy",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T07:52:52.723Z",
+      "repository": "databendlabs/databend",
+      "learningId": "learn-github-databendlabs-databend",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T07:52:54.389Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -23086,3 +23086,7 @@ Every entry in this ledger must capture:
 | `learn-github-authelia-authelia` | `https://github.com/authelia/authelia` | `e6aafca4` | Multi-dimensional audit evidence | 2026-12-31T07:17:39.628Z |
 | `learn-huggingface-tencent-qwen3-8-27b-dspine-b16` | `https://huggingface.co/tencent/Qwen3.8-27B-DSpine-b16` | `hf-tencent` | Multi-dimensional audit evidence | 2026-12-31T07:34:43.454Z |
 | `learn-github-grpc-grpc-rust` | `https://github.com/grpc/grpc-rust` | `f942524b` | Multi-dimensional audit evidence | 2026-12-31T07:34:45.634Z |
+| `learn-huggingface-videorebirthai-hyperflow-h3-flash` | `https://huggingface.co/VideoRebirthAI/hyperflow-h3-flash` | `hf-videore` | Multi-dimensional audit evidence | 2026-12-31T07:52:36.371Z |
+| `learn-github-embassy-rs-embassy` | `https://github.com/embassy-rs/embassy` | `210c6ec7` | Multi-dimensional audit evidence | 2026-12-31T07:52:38.310Z |
+| `learn-github-databendlabs-databend` | `https://github.com/databendlabs/databend` | `186f38ba` | Multi-dimensional audit evidence | 2026-12-31T07:52:52.713Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `59843775` | Multi-dimensional audit evidence | 2026-12-31T07:52:54.354Z |

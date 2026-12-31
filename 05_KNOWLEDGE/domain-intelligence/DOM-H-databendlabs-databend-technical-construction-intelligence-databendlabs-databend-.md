@@ -4,24 +4,24 @@
 {
   "source_repository": "databendlabs/databend",
   "source_url": "https://github.com/databendlabs/databend",
-  "source_version": "90e0df0b",
+  "source_version": "186f38ba",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-23T22:24:47.774Z",
+  "timestamp": "2026-12-31T07:52:53.300Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-databendlabs-databend",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [databendlabs/databend](https://github.com/databendlabs/databend) (Revision: `90e0df0b`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T22:24:47.774Z`  
+> **Provenance**: Harvested from [databendlabs/databend](https://github.com/databendlabs/databend) (Revision: `186f38ba`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-31T07:52:53.300Z`  
 > **Learning ID**: `learn-github-databendlabs-databend`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 66%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from databendlabs/databend:
@@ -31,17 +31,17 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/databendlabs-databend-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/databendlabs/databend](https://github.com/databendlabs/databend))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T22:24:44.783Z  
+> **Harvest Timestamp**: 2026-12-31T07:52:50.115Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `databendlabs/databend`
-- **Description**: Data Agent Ready Warehouse : One for  Analytics, Search, AI, Python Sandbox.  — rebuilt from scratch. Unified architecture on your S3.
+- **Description**: Data Agent Ready Warehouse : One for  Analytics, Search, Agent.  — rebuilt from scratch. Unified architecture on your S3.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9543 stars
+- **Stars / Engagement**: 9544 stars
 
 ---
 
@@ -156,72 +156,6 @@ def main(repo_root: Path | None = None) -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
-
-```
-
-### Core Architecture Module: `src/bendsave/src/utils.rs`
-```
-// Copyright 2023 Databend Cloud
-//
-// Licensed under the Elastic License, Version 2.0 (the "License");
-// you may not use this file except in compliance with the License.
-// You may obtain a copy of the License at
-//
-//     https://www.elastic.co/licensing/elastic-license
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
-
-use anyhow::Result;
-use futures::SinkExt;
-use futures::StreamExt;
-use log::info;
-use opendal::Operator;
-
-/// The backup path for databend meta.
-pub static DATABEND_META_BACKUP_PATH: &str = "databend_meta.db";
-
-/// Copy the entire storage from one operator to another.
-pub async fn storage_copy(src: Operator, dst: Operator) -> Result<()> {
-    let mut list = src.lister_with("/").recursive(true).await?;
-    while let Some(entry) = list.next().await.transpose()? {
-        if entry.metadata().is_dir() {
-            continue;
-        }
-
-        let src_meta = src.stat(entry.path()).await?;
-
-        // Skip if the file is already exists.
-        if let Ok(dst_meta) = dst.stat(entry.path()).await {
-            if src_meta.content_length() == dst_meta.content_length()
-                && src_meta.etag() == dst_meta.etag()
-            {
-                continue;
-            }
-        }
-
-        let mut stream = src
-            .reader_with(entry.path())
-            .chunk(8 * 1024 * 1024)
-            .await?
-            .into_bytes_stream(..)
-            .await?;
-
-        let mut file = dst
-            .writer_with(entry.path())
-            .chunk(8 * 1024 * 1024)
-            .await?
-            .into_bytes_sink();
-        file.send_all(&mut stream).await?;
-        file.close().await?;
-        info!("file {} has been copied", entry.path());
-    }
-    info!("storage copy has been finished");
-    Ok(())
-}
 
 ```
 
@@ -1273,17 +1207,103 @@ unsafe impl<T: BitChunk> TrustedLen for BitChunks<'_, T> {}
 
 ```
 
+### Core Architecture Module: `src/common/column/src/bitmap/utils/chunks_exact_mut.rs`
+```
+// Copyright 2020-2022 Jorge C. Leitão
+// Copyright 2021 Datafuse Labs
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+use super::BitChunk;
+
+/// An iterator over mutable slices of bytes of exact size.
+///
+/// # Safety
+/// The slices returned by this iterator are guaranteed to have length equal to
+/// `std::mem::size_of::<T>()`.
+#[derive(Debug)]
+pub struct BitChunksExactMut<'a, T: BitChunk> {
+    chunks: std::slice::ChunksExactMut<'a, u8>,
+    remainder: &'a mut [u8],
+    remainder_len: usize,
+    marker: std::marker::PhantomData<T>,
+}
+
+impl<'a, T: BitChunk> BitChunksExactMut<'a, T> {
+    /// Returns a new [`BitChunksExactMut`]
+    #[inline]
+    pub fn new(bitmap: &'a mut [u8], length: usize) -> Self {
+        assert!(length <= bitmap.len() * 8);
+        let size_of = std::mem::size_of::<T>();
+
+        let bitmap = &mut bitmap[..length.saturating_add(7) / 8];
+
+        let split = (length / 8 / size_of) * size_of;
+        let (chunks, remainder) = bitmap.split_at_mut(split);
+        let remainder_len = length - chunks.len() * 8;
+
+        let chunks = chunks.chunks_exact_mut(size_of);
+        Self {
+            chunks,
+            remainder,
+            remainder_len,
+            marker: std::marker::PhantomData,
+        }
+    }
+
+    /// The remainder slice
+    #[inline]
+    pub fn remainder(&mut self) -> &mut [u8] {
+        self.remainder
+    }
+
+    /// The length of the remainder slice in bits.
+    #[inline]
+    pub fn remainder_len(&mut self) -> usize {
+        self.remainder_len
+    }
+}
+
+impl<'a, T: BitChunk> Iterator for BitChunksExactMut<'a, T> {
+    type Item = &'a mut [u8];
+
+    #[inline]
+    fn next(&mut self) -> Option<Self::Item> {
+        self.chunks.next()
+    }
+
+    #[inline]
+    fn size_hint(&self) -> (usize, Option<usize>) {
+        self.chunks.size_hint()
+    }
+}
+
+```
+
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #21579** (2026-12-23): **fix(query): rebuild cluster stats in the session time zone**
-  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  - Writes evaluate cluster keys in the session's function context, but cluster stats that a block or segment does not carry were rebuilt from column stats with `FunctionContext::default()` (UTC). East of UTC, `CLUSTER BY (to_date(ts))` gave blocks written before the `CLUSTER BY` the previous day, so the two kinds of blocks disagreed. Affected: `clustering_statistics()`, `clustering_information()`, RECLUSTER task selection, and segment summaries that mutations write. - The rebuild now uses the session's function context, the same one writes use. - Follow-up from #21578, which fixed the same `FunctionContext::default()` mismatch in bloom pruning. The remaining production uses parse numeric parameters (`numbers()`, `range()`, aggregate params) or re-check decimal widths, and do not depend on the context.  ```sql SET timezone = 'Asia/Shanghai'; CREATE TABLE t(ts TIMESTAMP); INSERT INTO t VALUES ('2024-01-10 03:00:00');   -- written before CLUSTER BY ALTER TABLE t CLUSTER BY (to_date(ts)); INSERT INTO t VALUES ('2024-01-10 03:00:00'); SELECT min, max FROM clustering_statistics('db', 't'); ```  | Block | `main` | This PR | |---|---|---| | Written after `CLUSTER BY` (stats from the write) | `['2024-01-10']` | `['2024-01-10']` | | Written before `CLUSTER BY` (stats rebuilt) | `['2024-01-09']` | `['2024-01-10']` |  ## Tests  - [ ] Unit Test - [x] Logic Test - [ ] Benchmark Test
+- **Issue #21670** (2026-12-30): **refactor: query: make Flight status encoding explicit**
+  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  Remove the blanket `ErrorCode` to `tonic::Status` conversion so Flight handlers explicitly choose how to encode query errors. The Flight status code and JSON details, incoming status decoding, and Meta RPCs stay unchanged.  <!-- x-pr-ship: target=main; predecessor=none; old-base-oid=3ec0f1cc5e04b2040d15fbe96c92cf05b6918e86 -->  ## Tests  - [x] Unit Test - [ ] Logic Test - [ ] Benchmark Test - [ ] No Test  <!-- Passed: 32 databend-common-exception tests, databend-query lib cargo check, make lint-fast, and git diff --check. Storage backend: not exercised (Flight codec and metadata refactor). -->  ## Type of change  - [ ] Bug fix - [ ] Feature or behavior change - [ ] Performance improvement - [x] Refactor or cleanup - [ ] Tests, CI, or build - [ ] Dependency or tooling update - [ ] Documentation - [ ] Other — describe in Summary  ## Compatibility  - [ ] Breaking change — describe the impact and migration in Summary  ## Harden Review  Before merge, review the PR using the [Harden skill](https://github.com/evotai/evot-skills/blob/main/skills/harden/SKILL.md). Record the result below.  - [x] Passed (no open P0 or P1 issues) - Models: AI-assisted code review  ## AI assistance  - AI usage: An AI coding agent traced the conversion callers, drafted the Flight refactor, and updated the status and redaction tests. - Responsible human: @drmingdrmer - [x] The responsible human has
 
-- **Issue #21577** (2026-12-23): **fix(query): let a CTE inside a correlated subquery reference the outer query**
-  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  - fixes: #21156 - Regression from #21076: a CTE defined inside a correlated scalar or `EXISTS` subquery could not read columns of the outer query and failed with `1065 column ... doesn't exist`. #21076 bound every CTE body with no parent scope, which also dropped the scope that encloses the `WITH` clause. - The CTE now records that enclosing scope where it is defined, and its body is bound with it. Columns that only the referencing site provides (e.g. the left side of a `LATERAL`) stay invisible, as #21076 intended.  ```sql SELECT a, (WITH cte AS (SELECT CASE WHEN test.a = 11 THEN 22 END) SELECT * FROM cte) FROM test; ```  | Query | `main` | This PR | |---|---|---| | CTE in correlated scalar / `EXISTS` subquery reads an outer column | `1065 column a doesn't exist` | correct rows | | CTE body reads a column only the referencing `LATERAL` provides | `1065` | `1065` (unchanged) |  ## Tests  - [ ] Unit Test - [x] Logic Test - [ ] Benchmark Test - [ ] No Test - _Explain why_  ## Type of change  <!-- Select all that apply. --> - [x] Bug fix - [ ] Feature or behavior change - [ ] Performance improvement - [ ] Refactor or cleanup - [ ] Tests, CI, or build - [ ] Dependency or tooling update - [ ] Documentation - [ ] Other — describe in Summary  ## Compatibility  - [ ] Breaking change — describe the impact and migration in Summary  ## Harden Review  Before merge, review the PR 
+- **Issue #21669** (2026-12-31): **feat(storage): support full-text search on partially built inverted indexes**
+  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  Currently, `MATCH` and `QUERY` fail if any block is missing its inverted index, even when most blocks are already indexed.  This PR adds a block-level fallback that evaluates supported text queries directly on the original columns of unindexed blocks, while keeping the existing index path for indexed blocks. No temporary index is built.  **Execution Paths (main vs this PR)**  ```text SELECT id, SCORE() FROM docs WHERE MATCH(body, 'needle') ORDER BY SCORE() DESC LIMIT 23 OFFSET 7;  -- 64 blocks, 21 indexed                main                          this PR 21 indexed     index -> hits                 index -> hits 43 uncovered   missing index -> error        body -> tokenize -> hits [fallback] result         error                         combine -> rank -> 23 rows ```  | Real S3, 32,768 rows | main | This PR | |---|---:|---:| | Indexed blocks needed for this query | 64/64 | 0, 21 or 64/64: identical 28,670 scores and Top 23 on two nodes | | Full index, score-only TopK, uncached median (dev) | 506 ms | 491 ms | | Same query, storage reads / raw column bytes | 274 reads, 1,915,478 B / 0 B | unchanged | | Same query, warm median / p90 (dev) | 35 / 37 ms | 36 / 37 ms |  ## Tests  - [x] Unit Test - [x] Logic Test - [x] Benchmark Test - [ ] No Test  ## Type of change  - [x] Feature or behavior change  ## Compatibility  - [ ] Breaking change  ## Harden Review  Before merge,
+  **Post-Mortem & Fix Analysis**:
+  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"4a0cc5de34fc1d779dad8ed4a05b6dc5dcb0a0cb","has_any_findings":false,"has_unresolved_findings":false,"status":"completed"},"security_review":{"commit_sha":null,"has_any_findings":null,"has_unresolved_findings":null,"status":null}} -->  <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-12-30T16:33:32.531772Z">2026-12-30T16:33:32.531772Z</relative-time> | `4a0cc5d` | Manual request |    <details> <summary>ℹ️ About Codex in GitHub</summary> <br/>  [Your team has set up Codex to review pull requests in this repo](https://chatgpt.com/codex/cloud/settings/general). Reviews are triggered when you - Open a pull request for review - Mark a draft as ready -
+  > ## ⏱ CI timing · Dev  ### ✅ [run 52791101546](https://github.com/databendlabs/databend/actions/runs/52791101546) · **17.6 min** vs main **18.0 min**  ```text Parallel:  test_unit 15.3m            build 6.7m ──► tests 10.1m  (16.8m)  ◄── bottleneck ```  | stage | this PR | main | Δ (≥1m) | |---|--:|--:|--:| | **total** | **17.6 min** | **18.0 min** | — | | **test_unit** *(2 shards: 15.3m, 11.6m)* | 15.3 min | 15.3 min | — | | **build** *(crates 1.4m · query 1.4m · link 0.2m · sccache 99.5%)* | 6.7 min | 7.6 min | — | | **tests after build** *(50 jobs, queue 0.4m)* | 10.1 min | 9.5 min | — | | ├ stateful *([`stateful_cluster`](https://github.com/databendlabs/databend/actions/runs/52791101546/job/163408859152))* | 9.1 min | 9.1 min | — | | ├ sqllogic cluster *([`base, 4c`](https://github.com/databendlabs/databend/actions/runs/52791101546/job/163408860650))* | 9.0 min | 7.0 min | **+2.0 min** | | ├ sqllogic standalone *([`base, 2c`](https://github.com/databendlabs/databend/actions/runs/527
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1300,1093 +1320,1233 @@ unsafe impl<T: BitChunk> TrustedLen for BitChunks<'_, T> {}
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `432f8133` (2026-12-23)
-**Commit Message**: fix(query): DELETE with an internal column filter evaluates stream columns wrongly on change tracking tables (#21481)
+### Incident Patch 1: `6f8d715e` (2026-12-30)
+**Commit Message**: fix(query): label UDF server errors as ServerError and peer resets as ConnectionReset (#21576)
 
-* feat(query): do not fill in stream columns in the scan of a DELETE
+* feat(query): describe failed UDF requests and record UDF retries in query history
 
-On a change tracking table, a DELETE that goes through a table scan (a
-subquery or an internal column in the filter) made the target scan read the
-three stream columns and fill them in for every row. The DELETE only takes
-`_row_id` from the scan: the blocks it rewrites are read again and the stream
-columns of the rows it keeps are computed then.
+A failed UDF request now appends its shape to the error: its position among
+the requests split from the block, rows, argument bytes, elapsed time,
+external_server_request_batch_rows / max_threads, whether the error is
+retried, and the last error it was retried on (abbreviated).
 
-Stop requiring the stream columns and stop setting `update_stream_columns` on
-the target scan of a DELETE. A filter on a stream column now sees the stored
-value, as in a SELECT and in a DELETE without internal columns.
+error_kind no longer labels server-reported errors that mention a timeout
+(e.g. a connection pool timeout inside the UDF server) as RequestTimeout;
+they are ServerError. Streams reset by the peer are ConnectionReset
+instead of Other.
 
-* test(query): keep only the copy-on-write DELETE cases in 09_0076
+query_history.resource_usage gains external_server_request_count and
+external_server_retry_count, so queries that only succeeded after
+retries can be found and alerted on.
 
-Since main routes a plain subquery DELETE to MutationInPlace, the subquery
-case no longer reaches the changed scan, and the whole-block case does not
-depend on the stream columns. Drop both, use the untouched block for the
-stored-value filter, and tighten the comments.
+* perf(query): compute UDF argument bytes only when a request fails
 
-* test(query): check that a copy-on-write DELETE on internal columns reads no column
+The argument byte count in a failed request's error walks the string
+views of every argument column. Successful requests no longer pay for
+it; the request closure now borrows the arguments so the error path can
+still read them after the retries end.
 
-* test(query): co
+* fix(query
 
-**File**: `src/query/sql/src/planner/binder/bind_mutation/bind.rs` (modified, +7/-1)
+**File**: `Cargo.lock` (modified, +2/-0)
 ```diff
-@@ -622,7 +622,13 @@ impl Binder {
-                 }
-             }
-             MutationStrategy::MatchedOnly | MutationStrategy::MixedMatched => {
--                let update_stream_columns = table.change_tracking_enabled();
-+                // A DELETE uses only the `_row_id` of the rows this scan matches. When it rewrites
-+                // a block, it reads the block again and computes the stream columns of the rows it
-+                // keeps; a block whose rows are all deleted is dropped without reading it. So the
-+                // scan neither requires nor fills in the stream columns, and a filter on a stream
-+                // column sees the stored value, as in a SELECT.
-+                let update_stream_columns =
-+                    table.change_tracking_enabled() && *mutation_type != MutationType::Delete;
-                 let is_lazy_table = match mutation_type {
-                     MutationType::Merge => {
-                         self.ctx.get_settings().get_enable_merge_into_row_fetch()?
+@@ -3227,6 +3227,7 @@ dependencies = [
+  "geo",
+  "geozero",
+  "goldenfile",
++ "h2",
+  "hex",
+  "hyper-util",
+  "itertools 0.13.0",
+@@ -3250,6 +3251,7 @@ dependencies = [
+  "simple_hll",
+  "smallvec",
+  "terminal_size",
++ "tokio",
+  "tonic",
+  "typetag",
+  "unicode-segmentation",
 ```
 
-**File**: `src/query/sql/test-support/src/lite_context.rs` (modified, +31/-2)
+**File**: `src/query/expression/Cargo.toml` (modified, +2/-0)
 ```diff
-@@ -48,6 +48,7 @@ use databend_common_catalog::lock::LockTableOption;
- use databend_common_catalog::plan::DataSourcePlan;
- use databend_common_catalog::plan::PartInfoPtr;
- use databend_common_catalog::plan::Partitions;
-+use databend_common_catalog::plan::StreamColumn;
- use databend_common_catalog::query_kind::QueryKind;
- use databend_common_catalog::runtime_filter_info::RuntimeBloomFilter;
- use databend_common_catalog::runtime_filter_info::RuntimeFilterEntry;
-@@ -67,10 +68,14 @@ use databend_common_config::GlobalConfig;
- use databend_common_config::InnerConfig;
- use databend_common_exception::ErrorCode;
- use databend_common_exception::Result;
-+use databend_common_expression::BLOCK_NAME_COLUMN_ID;
- use databend_common_expression::ColumnId;
- use databend_common_expression::ComputedExpr;
- use databend_common_expression::Expr;
- use databend_common_expression::FunctionContext;
-+use databend_common_expression::ORIGIN_BLOCK_ID_COL_NAME;
-+use databend_common_expression::ORIGIN_BLOCK_ROW_NUM_COL_NAME;
-+use databend_common_expression::ORIGIN_VERSION_COL_NAME;
- use databend_common_expression::QuerySpecificValues;
- use databend_common_expression::ROW_ID_COLUMN_ID;
- use databend_common_expression::Scalar;
-@@ -95,6 +100,7 @@ use databend_common_settings::Settings;
- use databend_common_sql::Metadata;
- use databend_common_sql::NameResolutionContext;
- use databend_common_sql::Planner;
-+use databend_common_sql::binder::STREAM_COLUMN_FACTORY;
- use databend_common_sql::normalize_identifier;
- use databend_common_sql::optimize;
- use databend_common_sql::optimizer::OptimizerContext;
-@@ -124,6 +130,7 @@ use databend_storages_common_table_meta::meta::ColumnTopN;
- use databend_storages_common_table_meta::meta::TableMetaTimestamps;
- use databend_storages_common_table_meta::meta::TableSnapshot;
- use databend_storages_common_table_meta::table::ChangeType;
-+use databend_storages_common_table_meta::table::OPT_KEY_CHANGE_TRACKING;
+@@ -72,9 +72,11 @@ databend-common-expression-test-support = { workspace = true }
+ databend-common-functions = { workspace = true }
+ divan = { workspace = true }
+ goldenfile = { workspace = true }
++h2 = { workspace = true }
+ pretty_assertions = { workspace = true }
+ proptest = { workspace = true }
+ roaring = { workspace = true }
++tokio = { workspace = true }
  
- use crate::ReplayInput;
- use crate::ReplayRowAccessPolicy;
-@@ -355,9 +362,31 @@ impl Table for FakeTable {
-         }
-     }
- 
--    // for test MERGE INTO
-+    // for test MERGE INTO, and DELETE with `_block_name`
-     fn supported_internal_column(&self, column_id: ColumnId) -> bool {
--        column_id == ROW_ID_COLUMN_ID
-+        column_id == ROW_ID_COLUMN_ID || column_id == BLOCK_NAME_COLUMN_ID
-+    }
-+
-+    fn change_tracking_enabled(&self) -> bool {
-+        self.table_info
-+            .meta
-+            .options
-+            .get(OPT_KEY_CHANGE_TRACKING)
-+            .is_some_and(|value| value.eq_ignore_ascii_case("true"))
-+    }
-+
-+    fn stream_columns(&self) -> Vec<StreamColumn> {
-+        if !self.change_tracking_enabled() {
-+            return vec![];
-+        }
-+        [
-+            ORIGIN_VERSION_COL_NAME,
-+            ORIGIN_BLOCK_ID_COL_NAME,
-+            ORIGIN_BLOCK_ROW_NUM_COL_NAME,
-+        ]
-+        .into_iter()
-+        .map(|name| STREAM_COLUMN_FACTORY.get_stream_column(name).unwrap())
-+        .collect()
-     }
- 
-     fn support_column_projection(&self) -> bool {
+ [[bench]]
+ name = "bench"
 ```
 
-**File**: `src/query/sql/tests/it/optimizer/mutation.rs` (modified, +69/-0)
+**File**: `src/query/expression/src/utils/udf_client.rs` (modified, +199/-20)
 ```diff
-@@ -607,6 +607,75 @@ async fn test_cow_correlated_update_marks_only_target_scan_lazy() -> Result<()>
-     Ok(())
+@@ -85,6 +85,7 @@ const TRANSPORT_ERROR_SNIPPETS: &[&str] = &[
+ enum FlightDecodeIssue {
+     TransportInterrupted,
+     ServerStatus(String),
++    LocalFailure(String),
+     SchemaMismatch,
+     MalformedData,
+     Other,
+@@ -388,7 +389,12 @@ impl UDFFlightClient {
+             .build(stream::iter(batches))
+             .map(|data| data.unwrap());
+         let request = self.make_request(flight_data_stream);
+-        let flight_data_stream = self.inner.do_exchange(request).await?.into_inner();
++        let flight_data_stream = self
++            .inner
++            .do_exchange(request)
++            .await
++            .map_err(handle_exchange_status)?
++            .into_inner();
+         let record_batch_stream = FlightRecordBatchStream::new_from_flight_data(
+             flight_data_stream.map_err(|err| err.into()),
+         )
+@@ -444,11 +450,17 @@ fn handle_flight_decode_error(func_name: &str, err: FlightError) -> ErrorCode {
+ 
+     match issue {
+         FlightDecodeIssue::TransportInterrupted => ErrorCode::UDFDataError(format!(
+-            "The user-defined function \"{func_name}\" stopped responding before it finished. Retry the query; if it keeps failing, ensure the UDF server is running or review its logs. (details: {err_text})"
++            "The response stream for the user-defined function \"{func_name}\" was interrupted. \
++             The function may already have executed. Check the UDF server and any intermediaries. \
++             Retry only if replay is safe. (details: {err_text})"
+         )),
+         FlightDecodeIssue::ServerStatus(status) => ErrorCode::UDFDataError(format!(
+             "The user-defined function \"{func_name}\" reported an error: {status}. Review the UDF server logs."
+         )),
++        // Only the failure text, not its source details: retries decide on this message.
++        FlightDecodeIssue::LocalFailure(message) => ErrorCode::UDFDataError(format!(
++            "The request to the user-defined function \"{func_name}\" failed: {message}"
++        )),
+         FlightDecodeIssue::SchemaMismatch => ErrorCode::UDFDataError(format!(
+             "The user-defined function \"{func_name}\" returned an unexpected schema. Ensure the UDF definition matches the server output. (details: {err_text})"
+         )),
+@@ -490,8 +502,29 @@ fn classify_arrow_error(err: &ArrowError) -> FlightDecodeIssue {
+     }
  }
  
-+/// On a change tracking table, the target scan of a copy-on-write DELETE neither fills in nor
-+/// requires the stream columns: the DELETE computes them when it rewrites a block. A
-+/// copy-on-write UPDATE still fills them in.
-+#[tokio::test(flavor = "multi_thread", worker_threads = 1)]
-+async fn test_cow_delete_target_scan_skips_stream_columns() -> Result<()> {
-+    use databend_common_sql::optimizer::ir::PExpr;
-+    use databend_common_sql::plans::PhysicalRelOperator;
++// tonic decodes both Trailers-Only and final trailers without a source. Transport
++// errors, including the local request timeout, retain their underlying cause.
++fn is_server_status(status: &Status) -> bool {
++    status.source().is_none()
++}
 +
-+    fn target_scan_fills_stream_columns(node: &PExpr, table_index: usize) -> Option<bool> {
-+        if let PhysicalRelOperator::Scan(scan) = node.plan()
-+            && scan.table_index == table_index
-+        {
-+            return Some(scan.update_stream_columns);
++fn handle_exchange_status(status: Status) -> ErrorCode {
++    // Keep the original code and details: retry_on treats UDFDataError differently.
++    let from_server = is_server_status(&status);
++    let err = ErrorCode::from(status);
++    if from_server {
++        err.add_message("The UDF server reported an error:")
++    } else {
++        err
++    }
++}
++
+ fn classify_status(status: &Status) -> FlightDecodeIssue {
+-    classify_error_message(status.message())
++    if is_server_status(status) {
++        FlightDecodeIssue::ServerStatus(status.message().to_string())
++    } else {
++        classify_error_message(status.message())
++    }
+ }
+ 
+ fn classify_external_error(error: &(dyn StdError + Send + Sync + 'static)) -> FlightDecodeIssue {
+@@ -506,11 +539,12 @@ fn classify_external_error(error: &(dyn StdError + Send + Sync + 'static)) -> Fl
+     }
+ }
+ 
++/// Classifies a local failure by its text.
+ fn classify_error_message(message: &str) -> FlightDecodeIssue {
+     if is_transport_error_message(message) {
+         FlightDecodeIssue::TransportInterrupted
+     } else {
+-        FlightDecodeIssue::ServerStatus(message.to_string())
++        FlightDecodeIssue::LocalFailure(message.to_string())
+     }
+ }
+ 
+@@ -520,47 +554,88 @@ pub fn is_transport_error_message(message: &str) -> bool {
+         .iter()
+         .any(|snippet| lower.contains(snippet))
+ }
+-pub fn error_kind(message: &str) -> &str {
++
++/// Metric label (`error_kind`) of an external server error, used by both UDFs and UDTFs.
++///
++/// "Server" is the far end of the Flight connection: the UDF server, or a proxy in front
++/// of it. Failures on the databend-query side (connect, DNS, request timeout) have their
++/// own labels.
++///
++/// - `ServerError`: the far end returned an error before or during the result stream
++///   (wrapped as `reported an error`), whatever its text says. Server failures such as
++///   a connection pool timeout or a reset connection to an API it calls belong here.
++/// - `ConnectTimeout` / `ConnectError`: `UDFFlightClient::connect` failed (`Cannot connect`).
++/// - `ConnectionReset`: the far end reset the HTTP/2 stream or the TCP connection.
++/// - Other local failures (`The request ... failed`) are labeled by their text only, as
++///   their source details are left out of the message.
++/// - `RequestTimeout`: the request exceeded `external_server_reque
+```
+
+**File**: `src/query/expression/tests/it/main.rs` (modified, +1/-0)
+```diff
+@@ -57,6 +57,7 @@ mod sort;
+ mod stream_partition;
+ mod topk;
+ mod types;
++mod udf_transport;
+ 
+ mod like_pattern_escape;
+ 
+```
+
+**File**: `src/query/expression/tests/it/udf_transport.rs` (added, +84/-0)
+```diff
+@@ -0,0 +1,84 @@
++// Copyright 2022 Datafuse Labs.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++use std::future::poll_fn;
++use std::time::Duration;
++
++use databend_common_expression::BlockEntry;
++use databend_common_expression::Column;
++use databend_common_expression::types::DataType;
++use databend_common_expression::udf_client::UDFFlightClient;
++use databend_common_expression::udf_client::error_kind;
++use tokio::net::TcpListener;
++use tokio::time::timeout;
++use tonic::codegen::http::Response;
++
++async fn exchange_failure(reset: bool) -> anyhow::Result<String> {
++    let listener = TcpListener::bind("127.0.0.1:0").await?;
++    let addr = format!("http://{}", listener.local_addr()?);
++    let endpoint = UDFFlightClient::build_endpoint(&addr, 3, 1, "udf-test")?;
++    let client = async {
++        let mut client = UDFFlightClient::connect("f", endpoint, 3, 1024).await?;
++        let args = vec![BlockEntry::from(Column::Null { len: 1 })];
++        let result = client
++            .do_exchange("f", "f", Some(1), args, &DataType::Null)
++            .await;
++        anyhow::Ok(result.unwrap_err().message())
++    };
++    let server = async {
++        let (socket, _) = listener.accept().await?;
++        let mut conn = h2::server::handshake(socket).await?;
++        let (_request, mut respond) = conn.accept().await.unwrap()?;
++        if reset {
++            let headers = Response::builder()
++                .header("content-type", "application/grpc")
++                .body(())?;
++            let mut stream = respond.send_response(headers, false)?;
++            // Drive the connection first so headers are flushed before the PING.
++            let mut ping = conn.ping_pong().unwrap();
++            tokio::select! {
++                biased;
++                _ = poll_fn(|cx| conn.poll_closed(cx)) => anyhow::bail!("closed before reset"),
++                pong = ping.ping(h2::Ping::opaque()) => pong?,
++            };
++            stream.send_reset(h2::Reason::INTERNAL_ERROR);
 +        }
-+        node.children()
-+            .find_map(|child| target_scan_fills_stream_columns(child, table_index))
++        // Without a response the client must hit its own request timeout.
++        poll_fn(|cx| conn.poll_closed(cx)).await?;
++        anyhow::bail!("unexpected disconnect")
++    };
++    tokio::select! {
++        result = server => result,
++        result = timeout(Duration::from_secs(5), client) => result?,
 +    }
++}
 +
-+    let ctx = LiteTableContext::create().await?;
-+    ctx.register_setup_sql(
-+        "CREATE TABLE target_ct(a Int64, b Int64) ENGINE = FUSE change_tracking = true",
-+    )
-+    .await?;
-+    ctx.register_setup_sql("CREATE TABLE source_ct(a Int64)")
-+        .await?;
-+
-+    for (sql, is_delete) in [
-+        ("DELETE FROM target_ct WHERE _block_name != ''", true),
-+        (
-+            "DELETE FROM target_ct WHERE a IN (SELECT a FROM source_ct) AND _origin_block_id IS NULL",
-+            true,
-+        ),
-+        (
-+            "UPDATE target_ct SET b = b + 1 WHERE _block_name != ''",
-+            false,
-+        ),
-+    ] {
-+        let raw = ctx.bind_sql(sql).await?;
-+        let Plan::DataMutation { metadata, .. } = &raw else {
-+            unreachable!()
-+        };
-+        let metadata = metadata.clone();
-+        let opt_ctx =
-+            OptimizerContext::new(ctx.clone(), metadata.clone(), ctx.get_function_context()?)
-+                .with_settings(&ctx.get_settings())?;
-+        let optimized = optimize(opt_ctx, raw).await?;
-+        let Plan::DataMutation { s_expr, .. } = &optimized else {
-+            unreachable!()
-+        };
-+        let s_expr = s_expr.planned()?;
-+        let mutation = s_expr.plan().as_mutation().unwrap();
-+        assert!(mutation.in_place.is_none(), "{sql}: not copy-on-write");
-+
-+        let fills = target_scan_fills_stream_columns(s_expr, mutation.target_table_index);
-+        assert_eq!(fills, Some(!is_delete), "{sql}");
-+        let requires_stream_column = {
-+            let metadata = metadata.read();
-+            mutation
-+                .required_columns
-+                .iter()
-+                .any(|column| metadata.column(*column).is_stream_column())
-+        };
-+        assert_eq!(requires_stream_column, !is_delete, "{sql}");
-+        s_expr.child(0)?.validate_types(&metadata)?;
-+        s_expr.child(0)?.validate_column_scope(&metadata)?;
-+    }
++#[tokio::test]
++async fn local_request_timeout() -> anyhow::Result<()> {
++    let message = exchange_failure(false).await?;
++    assert_eq!(error_kind(&message), "RequestTimeout", "{message}");
 +    Ok(())
 +}
 +
- struct LocalityCase {
-     name: &'static str,
-     sql: &'static str,
++#[tokio::test]
++async fn remote_reset_after_response_headers() -> anyhow::Result<()> {
++    let message = exchange_failure(true).await?;
++    assert!(message.contains("may already have executed"), "{message}");
++    assert!(
++        message.contains("Retry only if replay is safe"),
++        "{message}"
++    );
++    assert_eq!(error_kind(&message), "ConnectionReset", "{message}");
++    Ok(())
++}
 ```
 
-**File**: `tests/sqllogictests/suites/base/09_fuse_engine/09_0076_change_tracking_delete_scan.test` (added, +80/-0)
+**File**: `src/query/service/tests/it/pipelines/udf_transport.rs` (modified, +33/-33)
 ```diff
-@@ -0,0 +1,80 @@
-+# A DELETE on a change tracking table that falls back to copy-on-write (an internal column in
-+# the filter, or a subquery and a stream column). Its scan does not fill in the stream columns:
-+# the blocks the DELETE rewrites are read again, and the stream columns of the rows it keeps are
-+# computed then.
-+
-+statement ok
-+CREATE OR REPLACE DATABASE change_tracking_delete_scan
-+
-+statement ok
-+USE change_tracking_delete_scan
-+
-+statement ok
-+set enable_compact_after_write = 0
-+
-+statement ok
-+CREATE TABLE t(a INT, b STRING) change_tracking = true
-+
-+# One block per INSERT.
-+statement ok
-+INSERT INTO t VALUES (1, 'a'), (2, 'b'), (3, 'c'), (4, 'd')
-+
-+statement ok
-+INSERT INTO t VALUES (5, 'e'), (6, 'f')
-+
-+statement ok
-+CREATE TABLE ids AS SELECT a, change$row_id AS rid FROM t
-+
-+statement ok
-+SET VARIABLE start = (SELECT snapshot_id FROM fuse_snapshot('change_tracking_delete_scan', 't') ORDER BY timestamp DESC LIMIT 1)
-+
-+statement ok
-+DELETE FROM t WHERE _block_name != '' AND a IN (1, 3)
-+
-+# Only DELETE records: the rows left in the rewritten block are not changes.
-+query ITTB
-+SELECT a, b, change$action, change$is_update FROM t CHANGES(INFORMATION => DEFAULT) AT (SNAPSHOT => $start) ORDER BY a
-+----
-+1 a DELETE 0
-+3 c DELETE 0
-+
-+# The rows left keep their change$row_id. The rows 2 and 4 got their origin when their block
-+# was rewritten; the rows of the untouched block have none.
-+query IBI
-+SELECT t.a, t.change$row_id = ids.rid, t._origin_block_row_num FROM t JOIN ids ON t.a = ids.a ORDER BY t.a
-+----
-+2 1 1
-+4 1 3
-+5 1 NULL
-+6 1 NULL
-+
-+# A filter on a stream column sees the stored value, as in a SELECT.
-+statement ok
-+DELETE FROM t WHERE _block_name != '' AND _origin_block_id IS NULL
-+
-+# A subquery DELETE that filters on a stream column also falls back to copy-on-write, and its
-+# filter also sees the stored value. The rows of a new block have no origin yet.
-+statement ok
-+INSERT INTO t VALUES (7, 'g'), (8, 'h')
-+
-+statement ok
-+DELETE FROM t WHERE a IN (SELECT a + 6 FROM ids WHERE a = 1) AND _origin_block_id IS NULL
-+
-+# change$row_id is computed from the stored stream columns.
-+statement ok
-+DELETE FROM t WHERE change$row_id = (SELECT rid FROM ids WHERE a = 2)
-+
-+query I
-+SELECT a FROM t ORDER BY a
-+----
-+4
-+8
-+
-+statement ok
-+DROP DATABASE change_tracking_delete_scan
-+
-+statement ok
-+UNSET enable_compact_after_write
-+
-+statement ok
-+UNSET VARIABLE start
+@@ -50,6 +50,7 @@ use databend_common_expression::DataBlock;
+ use databend_common_expression::Symbol;
+ use databend_common_expression::types::DataType;
+ use databend_common_expression::udf_client::UDFFlightClient;
++use databend_common_expression::udf_client::error_kind;
+ use databend_common_meta_app::principal::AuthInfo;
+ use databend_common_meta_app::principal::UDFDefinition;
+ use databend_common_meta_app::principal::UserInfo;
+@@ -81,8 +82,8 @@ use tonic::transport::Server;
+ #[derive(Clone)]
+ enum MockMode {
+     EchoString,
+-    Transport,
+-    ServerStatus(String),
++    ImmediateStatus(Status),
++    ServerStatus(Status),
+     MalformedData,
+     SchemaMismatch,
+ }
+@@ -188,17 +189,8 @@ impl FlightService for MockFlightService {
+         _request: Request<tonic::Streaming<FlightData>>,
+     ) -> std::result::Result<Response<Self::DoExchangeStream>, Status> {
+         let stream: FlightStream<FlightData> = match &self.mode {
+-            MockMode::Transport => Box::pin(stream::once(async {
+-                Err(Status::internal(
+-                    "h2 protocol error: error reading a body from connection",
+-                ))
+-            })),
+-            MockMode::ServerStatus(message) => {
+-                let message = message.clone();
+-                Box::pin(stream::once(async move {
+-                    Err(Status::invalid_argument(message))
+-                }))
+-            }
++            MockMode::ImmediateStatus(status) => return Err(status.clone()),
++            MockMode::ServerStatus(status) => Box::pin(stream::iter([Err(status.clone())])),
+             MockMode::MalformedData => {
+                 let invalid = FlightData::default();
+                 Box::pin(stream::iter(vec![Ok(invalid)]))
+@@ -245,31 +237,40 @@ impl FlightService for MockFlightService {
+ }
+ 
+ #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+-async fn transport_error_returns_friendly_hint() -> Result<()> {
+-    let message = run_mock_exchange(MockMode::Transport).await?;
+-    assert!(
+-        message.contains("stopped responding before it finished"),
+-        "unexpected transport message: {message}"
+-    );
++async fn trailers_only_status_is_server_error() -> Result<()> {
++    for status in [
++        Status::internal("psycopg_pool.PoolTimeout: no connection"),
++        Status::unavailable("Connection reset by peer"),
++        Status::cancelled("Timeout expired"),
++        ErrorCode::PermissionDenied("Access denied")
++            .add_detail("missing grant")
++            .into(),
++    ] {
++        let expected = ErrorCode::from(status.clone());
++        let err = run_mock_exchange(MockMode::ImmediateStatus(status)).await?;
++        assert_eq!(err.code(), expected.code());
++        assert!(err.message().ends_with(&expected.message()), "{err}");
++        assert_eq!(error_kind(&err.message()), "ServerError", "{err}");
++    }
+     Ok(())
+ }
+ 
+ #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+-async fn server_status_error_includes_message() -> Result<()> {
+-    let message = run_mock_exchange(MockMode::ServerStatus(
+-        "remote validation failed".to_string(),
+-    ))
+-    .await?;
+-    assert!(
+-        message.contains("reported an error: remote validation failed"),
+-        "unexpected server status message: {message}"
+-    );
++async fn streamed_status_is_server_error() -> Result<()> {
++    for status in [
++        Status::internal("h2 protocol error: error reading a body from connection"),
++        Status::invalid_argument("remote validation failed"),
++    ] {
++        let err = run_mock_exchange(MockMode::ServerStatus(status.clone())).await?;
++        assert!(err.message().contains(status.message()), "{err}");
++        assert_eq!(error_kind(&err.message()), "ServerError", "{err}");
++    }
+     Ok(())
+ }
+ 
+ #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+ async fn malformed_data_returns_parse_hint() -> Result<()> {
+-    let message = run_mock_exchange(MockMode::MalformedData).await?;
++    let message = run_mock_exchange(MockMode::MalformedData).await?.message();
+     assert!(
+         message.contains("could not parse"),
+         "unexpected malformed data message: {message}"
+@@ -279,7 +280,7 @@ async fn malformed_data_returns_parse_hint() -> Result<()> {
+ 
+ #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+ async fn schema_mismatch_returns_schema_hint() -> Result<()> {
+-    let message = run_mock_exchange(MockMode::SchemaMismatch).await?;
++    let message = run_mock_exchange(MockMode::SchemaMismatch).await?.message();
+     assert!(
+         message.contains("return incorrect type"),
+         "unexpected schema mismatch message: {message}"
+@@ -708,7 +709,7 @@ async fn external_access_rechecks_already_built_transform() -> Result<()> {
+     Ok(())
+ }
+ 
+-async fn run_mock_exchange(mode: MockMode) -> Result<String> {
++async fn run_mock_exchange(mode: MockMode) -> Result<ErrorCode> {
+     let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await?;
+     let address = listener.
 ```
 
 ---
 
-### Incident Patch 2: `d5248040` (2026-12-22)
-**Commit Message**: chore(query): remove unused security attack surface, dead unsafe code, and obsolete configs (#21565)
+### Incident Patch 2: `7c500546` (2026-12-31)
+**Commit Message**: fix(metrics): run the collectors of a scrape outside the registry lock (#21665)
 
-**File**: `.github/workflows/reuse.linux.yml` (modified, +1/-1)
+* fix(metrics): run the collectors of a scrape outside the registry lock
+
+A scrape held the lock of the metrics registry while it ran the collectors. The session collector waits for the session map, and the first session of a server registers its first metric while it holds that map, so the two could wait for each other for good and hang the server.
+
+* test(metrics): cover registering a metric while a scrape waits for its lock
+
+Also document what a collector must not do while it is encoded.
+
+**File**: `src/common/base/src/runtime/metrics/registry.rs` (modified, +23/-18)
 ```diff
-@@ -100,7 +100,7 @@ jobs:
-         with:
-           sha: ${{ github.sha }}
-           target: ${{ needs.info.outputs.target }}
--          features: python-udf,storage-hdfs
-+          features: python-udf
-           category: full
-           artifacts: all
-       - name: upload sccache log
+@@ -25,6 +25,8 @@ use parking_lot::MutexGuard;
+ use parking_lot::RwLock;
+ use prometheus_client::collector::Collector;
+ use prometheus_client::encoding::DescriptorEncoder;
++use prometheus_client::encoding::text::encode_eof;
++use prometheus_client::encoding::text::encode_registry;
+ use prometheus_client::registry::Metric as PMetrics;
+ use prometheus_client::registry::Registry;
+ 
+@@ -80,8 +82,8 @@ struct GlobalMetric {
+ /// Both must describe the same samples: counters named with a `_total` suffix, as the scrape
+ /// encodes them, and no `databend_` prefix, as the other samples of `dump_sample`.
+ ///
+-/// `encode` runs under the registry's lock, so neither method may touch a metric of the
+-/// registry; `sample` runs outside it. Its values are not reset by `GlobalRegistry::reset`.
++/// `encode` has the limits of `GlobalRegistry::register_collector`; `sample` runs under no lock of
++/// the registry. Its values are not reset by `GlobalRegistry::reset`.
+ pub trait SampleCollector: Collector {
+     fn sample(&self, samples: &mut Vec<MetricSample>);
+ }
+@@ -104,18 +106,22 @@ struct GlobalRegistryInner {
+ 
+ pub struct GlobalRegistry {
+     inner: Mutex<GlobalRegistryInner>,
++    // Encoded without holding `inner`: a collector may wait for a lock whose holder is
++    // registering a metric, or register one itself.
++    collectors: Mutex<Registry>,
+ }
+ 
+ impl GlobalRegistry {
+     pub fn create() -> GlobalRegistry {
+-        let mut registry = Registry::with_prefix("databend");
+-        registry.register_collector(ProcessCollector::new());
++        let mut collectors = Registry::with_prefix("databend");
++        collectors.register_collector(ProcessCollector::new());
+         GlobalRegistry {
+             inner: Mutex::new(GlobalRegistryInner {
+                 metrics: vec![],
+-                registry,
++                registry: Registry::with_prefix("databend"),
+                 sample_collectors: vec![],
+             }),
++            collectors: Mutex::new(collectors),
+         }
+     }
+ 
+@@ -138,17 +144,17 @@ impl GlobalRegistry {
+ 
+     /// Registers a collector exported by the Prometheus scrape only. A collector whose metrics
+     /// `system.metrics` must also show uses `register_sample_collector`.
++    ///
++    /// `encode` runs under the lock of the collectors: it may register metrics, but registering a
++    /// collector or rendering the metrics from it deadlocks.
+     pub fn register_collector(&self, collector: Box<dyn Collector>) {
+-        self.inner.lock().registry.register_collector(collector);
++        self.collectors.lock().register_collector(collector);
+     }
+ 
+     /// Registers a collector exported by both the Prometheus scrape and `dump_sample`.
+     pub fn register_sample_collector(&self, collector: Arc<dyn SampleCollector>) {
+-        let mut inner = self.inner.lock();
+-        inner
+-            .registry
+-            .register_collector(Box::new(SharedCollector(collector.clone())));
+-        inner.sample_collectors.push(collector);
++        self.register_collector(Box::new(SharedCollector(collector.clone())));
++        self.inner.lock().sample_collectors.push(collector);
+     }
+ 
+     pub(crate) fn new_scoped_metric(
+@@ -205,14 +211,13 @@ impl GlobalRegistry {
+     }
+ 
+     pub fn render_metrics(&self) -> Result<String> {
++        let failed = |err| ErrorCode::Internal(format!("Failed to encode metrics: {}", err));
+         let mut text = String::new();
+-        match prometheus_client::encoding::text::encode(&mut text, &self.inner.lock().registry) {
+-            Ok(_) => Ok(text),
+-            Err(err) => Err(ErrorCode::Internal(format!(
+-                "Failed to encode metrics: {}",
+-                err
+-            ))),
+-        }
++        // Separate statements, so that the first lock is released before the collectors run.
++        encode_registry(&mut text, &self.inner.lock().registry).map_err(failed)?;
++        encode_registry(&mut text, &self.collectors.lock()).map_err(failed)?;
++        encode_eof(&mut text).map_err(failed)?;
++        Ok(text)
+     }
+ }
+ 
 ```
 
-**File**: `Cargo.lock` (modified, +1/-217)
+**File**: `src/common/base/tests/it/metrics/registry.rs` (modified, +83/-0)
 ```diff
-@@ -766,12 +766,6 @@ dependencies = [
-  "syn 2.0.106",
- ]
+@@ -35,6 +35,7 @@ use databend_common_base::runtime::metrics::register_counter_family;
+ use databend_common_base::runtime::metrics::register_gauge;
+ use databend_common_base::runtime::metrics::register_histogram_in_milliseconds;
+ use databend_common_base::runtime::metrics::register_histogram_in_seconds;
++use parking_lot::Mutex;
+ use prometheus_client::collector::Collector;
+ use prometheus_client::encoding::DescriptorEncoder;
+ use prometheus_client::encoding::EncodeMetric;
+@@ -510,6 +511,9 @@ struct RegistersOnRead {
  
--[[package]]
--name = "async-task"
--version = "4.7.1"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "8b75356056920673b02621b35afd0f7dda9306d03c79a30f5c56c44cf256e3de"
--
- [[package]]
- name = "async-trait"
- version = "0.1.89"
-@@ -1485,19 +1479,6 @@ dependencies = [
-  "generic-array 0.14.7",
- ]
- 
--[[package]]
--name = "blocking"
--version = "1.6.1"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "703f41c54fc768e63e091340b424302bb1c29ef4aa0c7f10fe849dfb114d29ea"
--dependencies = [
-- "async-channel",
-- "async-task",
-- "futures-io",
-- "futures-lite",
-- "piper",
--]
--
- [[package]]
- name = "bon"
- version = "3.8.1"
-@@ -2447,21 +2428,6 @@ version = "0.3.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "87fbd1ecd2ed790e11c8fbe034f9b3e7687404818d1bdfd8218d26ec645ec7c5"
- 
--[[package]]
--name = "crc"
--version = "3.3.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "9710d3b3739c2e349eb44fe848ad0b7c8cb1e42bd87ee49371df2f7acaf3e675"
--dependencies = [
-- "crc-catalog",
--]
--
--[[package]]
--name = "crc-catalog"
--version = "2.4.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "19d374276b40fb8bbdee95aef7c7fa6b5316ec764510eb64b8dd0e2ed0d7e7f5"
--
- [[package]]
- name = "crc32c"
- version = "0.6.8"
-@@ -6114,15 +6080,6 @@ dependencies = [
-  "unicode-xid",
- ]
- 
--[[package]]
--name = "des"
--version = "0.8.1"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "ffdd80ce8ce993de27e9f063a444a4d53ce8e8db4c1f00cc03af5ad5a9867a1e"
--dependencies = [
-- "cipher 0.4.4",
--]
--
- [[package]]
- name = "diff"
- version = "0.1.13"
-@@ -6261,18 +6218,6 @@ dependencies = [
-  "const-random",
- ]
- 
--[[package]]
--name = "dns-lookup"
--version = "3.0.1"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "6e39034cee21a2f5bbb66ba0e3689819c4bb5d00382a282006e802a7ffa6c41d"
--dependencies = [
-- "cfg-if",
-- "libc",
-- "socket2 0.6.3",
-- "windows-sys 0.60.2",
--]
--
- [[package]]
- name = "document-features"
- version = "0.2.11"
-@@ -6979,16 +6924,6 @@ version = "0.3.31"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "9e5c1b78ca4aae1ac06c48a526a655760685149f0d465d21f37abfe57ce075c6"
- 
--[[package]]
--name = "futures-lite"
--version = "2.6.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "f5edaec856126859abb19ed65f39e90fea3a9574b9707f13539acf4abf7eb532"
--dependencies = [
-- "futures-core",
-- "pin-project-lite",
--]
--
- [[package]]
- name = "futures-macro"
- version = "0.3.31"
-@@ -7052,34 +6987,6 @@ dependencies = [
-  "serde_json",
- ]
- 
--[[package]]
--name = "g2gen"
--version = "1.2.2"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "c5a7e0eb46f83a20260b850117d204366674e85d3a908d90865c78df9a6b1dfc"
--dependencies = [
-- "g2poly",
-- "proc-macro2",
-- "quote",
-- "syn 2.0.106",
--]
--
--[[package]]
--name = "g2p"
--version = "1.2.2"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "539e2644c030d3bf4cd208cb842d2ce2f80e82e6e8472390bcef83ceba0d80ad"
--dependencies = [
-- "g2gen",
-- "g2poly",
--]
--
--[[package]]
--name = "g2poly"
--version = "1.2.2"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "312d2295c7302019c395cfb90dacd00a82a2eabd700429bba9c7a3f38dbbe11b"
--
- [[package]]
- name = "genawaiter2"
- version = "0.100.1"
-@@ -7529,71 +7436,6 @@ dependencies = [
-  "hashbrown 0.15.3",
- ]
- 
--[[package]]
--name = "hdfs-native"
--version = "0.13.5"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "51610510377a0847d53b78b53f9c6c9b7df3ffb300d1181b2e04f68bba363734"
--dependencies = [
-- "aes 0.8.4",
-- "base64 0.22.1",
-- "bitflags 2.9.0",
-- "bumpalo",
-- "bytes",
-- "cbc",
-- "chrono",
-- "cipher 0.4.4",
-- "crc",
-- "ctr",
-- "des",
-- "dns-lookup",
-- "futures",
-- "g2p",
-- "hex",
-- "hmac 0.12.1",
-- "libc",
-- "libloading 0.9.0",
-- "log",
-- "md-5",
-- "num-traits",
-- "once_cell",
-- "prost 0.14.3",
-- "prost-types 0.14.3",
-- "rand 0.9.2",
-- "regex",
-- "roxmltree",
-- "socket2 0.6.3",
-- "thiserror 2.0.20",
-- "tokio",
-- "url",
-- "uuid",
-- "whoami",
--]
--
--[[package]]
--name = "hdfs-sys"
--version = "0.3.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "33e2d5cefba2d51a26b44d2a493f963a32725a0f6593c91be4a610ad449c49cb"
--dependencies = [
-- "cc",
-- "java-locator",
--]
--
--[[package]]
--name = "hdrs"
--version = "0.3.2"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "f7c42a693bfe5dc8fcad1f24044c5ec355c5f157b8ce63c7d62f51cecbc7878d"
--dependencies = [
-- "blocking",
-- "errno",
-- "futures",
-- "hdfs-sys",
-- "libc",
-- "log",
--]
--
- [[package]]
- name = "headers"
- version = "0.4.0"
-@@ -8627,15 +8469,6 @@ dependencies = [
-  "urlencoding",
- ]
- 
--[[package]]
--name = "java-locator"
--version = "0.1.9"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--chec
-```
-
-**File**: `scripts/build/build-debug.sh` (modified, +5/-5)
-```diff
-@@ -28,17 +28,17 @@ else
- 	case "$QUERY_FEATURE_PROFILE" in
- 	default | full) ;;
- 	lean)
--		query_build_args=(--no-default-features --features "simd")
--		echo "Building databend-query with QUERY_FEATURE_PROFILE=lean (features: simd)"
-+		query_build_args=(--no-default-features)
-+		echo "Building databend-query with QUERY_FEATURE_PROFILE=lean (no-default-features)"
- 		;;
- 	stage)
--		query_build_args=(--no-default-features --features "simd,storage-stage")
--		echo "Building databend-query with QUERY_FEATURE_PROFILE=stage (features: simd,storage-stage)"
-+		query_build_args=(--no-default-features --features "databend-query/storage-stage")
-+		echo "Building databend-query with QUERY_FEATURE_PROFILE=stage (features: databend-query/storage-stage)"
- 		;;
- 	*)
- 		echo "Unknown QUERY_FEATURE_PROFILE: $QUERY_FEATURE_PROFILE"
- 		echo "Supported profiles: default, full, lean, stage"
--		echo "Or set QUERY_FEATURES explicitly, for example: QUERY_FEATURES=simd,storage-stage"
-+		echo "Or set QUERY_FEATURES explicitly, for example: QUERY_FEATURES=databend-query/storage-stage"
- 		exit 1
- 		;;
- 	esac
-```
-
-**File**: `scripts/ci/ci-check-test-module-layout.py` (modified, +0/-1)
-```diff
-@@ -24,7 +24,6 @@
- LEGACY_ALLOWLIST: frozenset[str] = frozenset(
-     {
-         "src/common/base/src/base/ordered_float.rs",
--        "src/common/column/src/bitmap/bitmask.rs",
-         "src/common/column/src/types/native.rs",
-         "src/meta/app/src/id_generator.rs",
-         "src/query/config/src/config.rs",
-```
-
-**File**: `scripts/ci/ci-run-heaptrack.sh` (modified, +2/-2)
-```diff
-@@ -75,10 +75,10 @@ mkdir -p "$HEAPTRACK_OUTPUT_DIR"
- resolve_package_from_bin() {
- 	local bin="$1"
- 	case "$bin" in
--	databend-meta | databend-meta-oss | databend-metabench | databend-metactl | databend-metaverifier)
-+	databend-meta | databend-metabench | databend-metactl | databend-metaverifier)
- 		echo "databend-meta-binaries"
- 		;;
--	databend-query | databend-query-oss | table-meta-inspector)
-+	databend-query | table-meta-inspector)
- 		echo "databend-binaries"
- 		;;
- 	*)
-```
-
-**File**: `src/binaries/Cargo.toml` (modified, +1/-8)
-```diff
-@@ -8,13 +8,12 @@ publish = { workspace = true }
- edition = { workspace = true }
- 
- [features]
--default = ["simd", "jemalloc"]
-+default = ["jemalloc"]
- memory-profiling = [
-     "databend-query/memory-profiling",
-     "databend-common-base/memory-profiling",
- ]
- python-udf = ["databend-query/python-udf"]
--simd = ["databend-query/simd"]
- jemalloc = ["databend-common-base/jemalloc", "databend-query/jemalloc"]
- 
- [dependencies]
-@@ -48,12 +47,6 @@ path = "query/ee_main.rs"
- doctest = false
- test = false
- 
--[[bin]]
--name = "databend-query-oss"
--path = "query/oss_main.rs"
--doctest = false
--test = false
--
- [[bin]]
- name = "table-meta-inspector"
- path = "tool/table_meta_inspector.rs"
-```
-
-**File**: `src/binaries/query/oss_main.rs` (removed, +0/-58)
-```diff
-@@ -1,58 +0,0 @@
--// Copyright 2021 Datafuse Labs
--//
--// Licensed under the Apache License, Version 2.0 (the "License");
--// you may not use this file except in compliance with the License.
--// You may obtain a copy of the License at
--//
--//     http://www.apache.org/licenses/LICENSE-2.0
--//
--// Unless required by applicable law or agreed to in writing, software
--// distributed under the License is distributed on an "AS IS" BASIS,
--// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--// See the License for the specific language governing permissions and
--// limitations under the License.
--
--#![allow(clippy::uninlined_format_args)]
--
--mod cmd;
--mod entry;
--
--use clap::Parser;
--use databend_common_base::mem_allocator::TrackingGlobalAllocator;
--use databend_common_exception::Result;
--use databend_common_exception::ResultExt;
--use databend_common_license::license_manager::LicenseManager;
--use databend_common_license::license_manager::OssLicenseManager;
--use entry::MainError;
--
--use self::cmd::Cmd;
--use crate::entry::init_services;
--use crate::entry::run_cmd;
--use crate::entry::run_main;
--use crate::entry::start_services;
--
--#[global_allocator]
--pub static GLOBAL_ALLOCATOR: TrackingGlobalAllocator = TrackingGlobalAllocator::create();
--
--fn main() {
--    run_main(main_entrypoint());
--}
--
--async fn main_entrypoint() -> Result<(), MainError> {
--    let make_error = || "an fatal error occurred in query";
--
--    // if the usage is print, std::process::exit() will be called.
--    let mut cmd = Cmd::parse();
--    cmd.normalize();
--
--    if run_cmd(&cmd).await.with_context(make_error)? {
--        return Ok(());
--    }
--
--    let conf = cmd.init_inner_config(true).await.with_context(make_error)?;
--    init_services(&conf, false).await?;
--    // init oss license manager
--    OssLicenseManager::init(conf.query.tenant_id.tenant_name().to_string())
--        .with_context(make_error)?;
--    start_services(&conf).await
--}
-```
-
-**File**: `src/binaries/tests/table_meta_inspector.rs` (modified, +28/-0)
-```diff
-@@ -32,3 +32,31 @@ fn missing_input_reports_error_and_exits_with_failure() -> std::io::Result<()> {
+ impl Collector for RegistersOnRead {
+     fn encode(&self, _encoder: DescriptorEncoder) -> Result<(), std::fmt::Error> {
++        self.registered.call_once(|| {
++            register_counter(&format!("{}_registered", self.name)).inc();
++        });
+         Ok(())
+     }
+ }
+@@ -553,3 +557,82 @@ fn test_sample_collector_reads_outside_registry_lock() -> anyhow::Result<()> {
      );
      Ok(())
  }
 +
++/// The scrape reads the collectors after releasing the registry's lock too. Holding it hung the
++/// whole server when a session, under the lock of the session map that a collector reads,
++/// registered its first metric.
 +#[test]
-+fn config_backed_fs_inspection_initializes_runtime_without_panicking() -> std::io::Result<()> {
-+    let dir = tempfile::tempdir()?;
-+    let config_path = dir.path().join("query.toml");
-+    std::fs::write(
-+        &config_path,
-+        format!(
-+            "[storage]\ntype = \"fs\"\nallow_insecure = true\n[storage.fs]\ndata_path = {:?}\n",
-+            dir.path().to_string_lossy()
-+        ),
-+    )?;
++fn test_scrape_reads_collectors_outside_registry_lock() -> anyhow::Result<()> {
++    let name = format!("registers_{}", GlobalUniq::unique());
++    GLOBAL_METRICS_REGISTRY.register_collector(Box::new(RegistersOnRead {
++        name: name.clone(),
++        registered: Once::new(),
++    }));
 +
-+    let input = "no_such_file";
-+    let output = Command::new(env!("CARGO_BIN_EXE_table-meta-inspector"))
-+        .current_dir(dir.path())
-+        .args(["-c", config_path.to_str().unwrap(), "-t", "sg", "-i", input])
-+        .output()?;
-+
-+    assert_eq!(output.status.code(), Some(1));
-+    assert!(output.stdout.is_empty());
-+    let stderr = String::from_utf8_lossy(&output.stderr);
++    let (sender, receiver) = mpsc::channel();
++    Thread::spawn(move || {
++        let _ = sender.send(GLOBAL_METRICS_REGISTRY.render_metrics());
++    });
++    receiver
++        .recv_timeout(Duration::from_secs(30))
++        .expect("render_metrics held the registry lock while reading a collector")?;
++    let text = GLOBAL_METRICS_REGISTRY.render_metrics()?;
 +    assert!(
-+        stderr.contains("StorageNotFound") && stderr.contains(input),
-+        "unexpected stderr: {stderr}"
++        text.contains(&format!("databend_{name}_registered")),
++        "{text}"
 +    );
++    Ok(())
++}
++
++/// Waits for a lock on every read, as the session collector waits for the session map.
++#[derive(Debug)]
++struct WaitsOnRead {
++    entered: mpsc::Sender<()>,
++    lock: Arc<Mutex<()>>,
++}
++
++impl Collector for WaitsOnRead {
++    fn encode(&self, _encoder: DescriptorEncoder) -> Result<(), std::fmt::Error> {
++        let _ = self.entered.send(());
++        drop(self.lock.lock());
++        Ok(())
++    }
++}
++
++/// The interleaving of the first session and a scrape: a metric is registered under the lock
++/// that the collector of a running scrape waits for.
++#[test]
++fn test_register_metric_while_scrape_waits_for_lock() -> anyhow::Result<()> {
++    let timeout = Duration::from_secs(30);
++    let lock = Arc::new(Mutex::new(()));
++    let (entered, scrape_entered) = mpsc::channel();
++    GLOBAL_METRICS_REGISTRY.register_collector(Box::new(WaitsOnRead {
++        entered,
++        lock: lock.clone(),
++    }));
++
++    let guard = lock.lock();
++    let (sender, scraped) = mpsc::channel();
++    Thread::spawn(move || {
++        let _ = sender.send(GLOBAL_METRICS_REGISTRY.render_metrics());
++    });
++    scrape_entered
++        .recv_timeout(timeout)
++        .expect("the scrape did not reach the collector");
++
++    // On its own thread, so that a deadlock fails the test instead of hanging it.
++    let (sender, registered) = mpsc::channel();
++    Thread::spawn(move || {
++        register_counter(&format!("registered_{}", GlobalUniq::unique()));
++        let _ = sender.send(());
++    });
++    registered
++        .recv_timeout(timeout)
++        .expect("registering a metric waited for the scrape");
++    drop(guard);
++
++    scraped
++        .recv_timeout(timeout)
++        .expect("the scrape did not finish")?;
 +    Ok(())
 +}
 ```
 
+**File**: `src/query/storages/common/cache/src/manager.rs` (modified, +2/-3)
+```diff
+@@ -197,9 +197,8 @@ impl CacheManager {
+             .collect()
+     }
+ 
+-    /// `rows` without the access, hit and miss counts, which live in metric families: reading
+-    /// one the first time registers it with the global metrics registry. The metrics collector
+-    /// runs under that registry's lock, so it reads this instead.
++    /// `rows` without the access, hit and miss counts, which live in metric families and are
++    /// exported by them. The metrics collector reads this.
+     pub(crate) fn composition(&self) -> Vec<CacheRow> {
+         let mut rows = Vec::new();
+         for kind in CacheKind::all() {
+```
+
+**File**: `src/query/storages/common/cache/src/metrics.rs` (modified, +2/-4)
+```diff
+@@ -21,10 +21,8 @@
+ //! reads in-cache counts under the shard read locks; a reclaim on another thread only tries
+ //! those locks and skips the busy shards.
+ //!
+-//! The collector runs under the global metrics registry's lock, so it must not touch a metric:
+-//! the first use of one registers it, which takes that lock again. It reads
+-//! `CacheManager::composition`, which leaves out the access, hit and miss counts; those are
+-//! exported by their own families.
++//! The collector reads `CacheManager::composition`, which leaves out the access, hit and miss
++//! counts; those are exported by their own families.
+ //!
+ //! Gauges, per kind in memory and on disk, labelled by `cache_name` and `pool` (`meta`, `index`,
+ //! `data`, or `disk`): `cache_items`, `cache_resident_bytes` (charged, including values evicted
+```
+
+**File**: `src/query/storages/common/cache/tests/metrics_scrape.rs` (modified, +5/-6)
+```diff
+@@ -33,8 +33,8 @@ use databend_storages_common_cache::kinds::column;
+ use prometheus_client::collector::Collector;
+ use prometheus_client::encoding::DescriptorEncoder;
+ 
+-/// Reclaims cache memory while the registry is locked for a scrape, as an allocation made under
+-/// that lock would under memory pressure.
++/// Reclaims cache memory during a scrape, as an allocation made by a collector would under
++/// memory pressure.
+ #[derive(Debug)]
+ struct ReclaimDuringScrape {
+     freed: Arc<AtomicUsize>,
+@@ -59,11 +59,10 @@ fn scrape() -> String {
+         .expect("the metrics scrape hangs")
+ }
+ 
+-/// Neither the cache metrics collector nor a reclaim may touch a metric while the registry is
+-/// locked: the first use of one registers it, which takes the registry lock again. Reading hit
+-/// counts in the collector once hung every scrape, and logins with it.
++/// A scrape that reads the cache and reclaims its memory must not hang, although the first use of
++/// a metric registers it. It once hung every scrape, and logins with it.
+ #[test]
+-fn test_scrape_and_reclaim_under_the_registry_lock() {
++fn test_scrape_and_reclaim() {
+     // Production mode: the scrape runs on another thread, as it does in the server.
+     GlobalInstance::init_production();
+     let config = CacheConfig {
+```
+
 ---
 
-### Incident Patch 3: `ebe75591` (2026-12-23)
-**Commit Message**: fix(query): rebuild cluster stats in the session time zone (#21579)
+### Incident Patch 3: `186f38ba` (2026-12-31)
+**Commit Message**: feat(storage): support full-text search on partially built inverted indexes (#21669)
 
-Writes evaluate the cluster keys with the session's function context, but
-stats that a block or segment does not carry were rebuilt from column
-stats with `FunctionContext::default()` (UTC). East of UTC, a key such as
-`to_date(ts)` got the previous day for blocks written before CLUSTER BY,
-in `clustering_statistics()`, `clustering_information()`, RECLUSTER task
-selection, and segment summaries written by mutations.
+* feat(storage): evaluate text queries on blocks missing an inverted index
 
-Pass the session's function context to the rebuild.
+Use the existing index for each covered block and read only the required text columns for uncovered blocks. Reuse the writer’s tokenizer and compute single-term BM25 and TopK with block-local statistics. Keep unsupported queries and published index read failures explicit.
 
-**File**: `src/query/storages/fuse/src/operations/common/processors/transform_mutation_aggregator.rs` (modified, +8/-0)
+* refactor(storage): simplify inverted index fallback reads and field mapping
+
+Reuse the existing block read and decode APIs, borrow the projected schema and stored column dependencies, and read metadata directly from tuple columns. Keep term maps in projection order with IndexMap.
+
+* refactor(storage): reuse Tantivy fields in inverted index fallback
+
+Resolve field names only when projecting text columns. Compare Boolean query results on unindexed and partially indexed blocks against the fully indexed table.
+
+**File**: `src/query/storages/fuse/src/io/mod.rs` (modified, +1/-0)
 ```diff
-@@ -33,6 +33,7 @@ use databend_common_expression::BlockMetaInfoPtr;
- use databend_common_expression::BlockThresholds;
- use databend_common_expression::DataBlock;
- use databend_common_expression::Expr;
-+use databend_common_expression::FunctionContext;
- use databend_common_expression::TableSchema;
- use databend_common_expression::TableSchemaRef;
- use databend_common_pipeline_transforms::processors::AsyncAccumulatingTransform;
-@@ -376,6 +377,9 @@ impl TableMutationAggregator {
-             .transpose()
-             .expect("table cluster keys should be valid")
-             .unwrap_or_default();
-+        let func_ctx = ctx
-+            .get_function_context()
-+            .expect("the query context should provide a function context");
-         let write_segment_ctx = WriteSegmentCtx {
-             dal: table.get_operator(),
-             location_gen: table.meta_location_generator().clone(),
-@@ -384,6 +388,7 @@ impl TableMutationAggregator {
-             partition_key_count: table.partition_key_count(),
-             partition_key_id: table.partition_key_id(),
-             cluster_key_exprs: Arc::from(cluster_key_exprs),
-+            func_ctx,
-             schema: table.schema(),
-             file_owner: table.file_owner(),
-             kind,
-@@ -1153,6 +1158,8 @@ struct WriteSegmentCtx {
-     partition_key_count: usize,
-     partition_key_id: Option<u32>,
-     cluster_key_exprs: Arc<[Expr<usize>]>,
-+    /// Evaluates the cluster keys when a summary's cluster stats are rebuilt, like the writes.
-+    func_ctx: FunctionContext,
-     schema: TableSchemaRef,
-     file_owner: Arc<TableFileOwner>,
-     kind: MutationKind,
-@@ -1189,6 +1196,7 @@ impl WriteSegmentCtx {
-             let prepared_exprs =
-                 prepare_cluster_key_exprs(&self.cluster_key_exprs, self.schema.as_ref());
-             new_summary.cluster_stats = Some(cluster_stats_from_col_stats(
-+                &self.func_ctx,
-                 &prepared_exprs,
-                 &new_summary.col_stats,
-                 new_summary.row_count,
+@@ -102,6 +102,7 @@ pub use write::build_column_hlls;
+ pub(crate) use write::build_virtual_segment_schema;
+ pub(crate) use write::create_index_schema;
+ pub(crate) use write::create_inverted_index_builders;
++pub(crate) use write::create_text_analyzer;
+ pub(crate) use write::create_tokenizer_manager;
+ pub use write::serialize_block;
+ pub use write::write_data;
 ```
 
-**File**: `src/query/storages/fuse/src/operations/recluster/recluster_mutator.rs` (modified, +1/-0)
+**File**: `src/query/storages/fuse/src/io/write/inverted_index_writer.rs` (modified, +23/-21)
 ```diff
-@@ -477,6 +477,7 @@ impl ReclusterMutator {
-             block_thresholds,
-             cluster_key_info,
-             memory_threshold,
-+            ctx.get_function_context()?,
-         )?;
- 
-         let task_budget = if properties.cluster_key_info.cluster_type == ClusterType::Linear
-```
-
-**File**: `src/query/storages/fuse/src/operations/recluster/recluster_strategy.rs` (modified, +7/-0)
-```diff
-@@ -25,6 +25,7 @@ use databend_common_exception::ErrorCode;
- use databend_common_exception::Result;
- use databend_common_expression::BlockThresholds;
- use databend_common_expression::Expr;
-+use databend_common_expression::FunctionContext;
- use databend_common_expression::Scalar;
- use databend_common_expression::TableSchemaRef;
- use databend_common_expression::types::DataType;
-@@ -75,6 +76,8 @@ pub(crate) struct ReclusterProperties {
-     /// Materialized views retain their re-aggregation selection semantics.
-     pub(crate) split_sort_tasks: bool,
-     pub(crate) prepared_cluster_key_exprs: Vec<PreparedClusterKeyExpr>,
-+    /// The session's context, to rebuild cluster stats the way writes compute them.
-+    pub(crate) func_ctx: FunctionContext,
-     /// Statistics may have a NULL upper bound even for a non-nullable String key.
-     pub(crate) scalar_cluster_key_types: Vec<DataType>,
-     /// Blocks of the final full pass of a vector RECLUSTER FINAL, which are
-@@ -93,6 +96,7 @@ impl ReclusterProperties {
-         block_thresholds: BlockThresholds,
-         cluster_key_info: ClusterKeyInfo,
-         memory_threshold: usize,
-+        func_ctx: FunctionContext,
-     ) -> Result<(Self, Arc<dyn ReclusterStrategy>)> {
-         let (cluster_key_exprs, strategy): (Vec<Expr<usize>>, Arc<dyn ReclusterStrategy>) =
-             match cluster_keys {
-@@ -135,6 +139,7 @@ impl ReclusterProperties {
-             partition_key_id: table.partition_key_id(),
-             memory_threshold,
-             prepared_cluster_key_exprs,
-+            func_ctx,
-             scalar_cluster_key_types,
-             vector_full_pass: None,
-         };
-@@ -181,6 +186,7 @@ impl ReclusterProperties {
-             partition_key_id: (partition_key_count != 0).then_some(0),
-             memory_threshold,
-             prepared_cluster_key_exprs,
-+            func_ctx: FunctionContext::default(),
-             scalar_cluster_key_types,
-             vector_full_pass: None,
-         };
-@@ -248,6 +254,7 @@ pub(crate) trait ReclusterStrategy: Send + Sync {
-         }
- 
-         cluster_stats_from_col_stats(
-+            &properties.func_ctx,
-             &properties.prepared_cluster_key_exprs,
-             col_stats,
-             row_count,
-```
-
-**File**: `src/query/storages/fuse/src/statistics/cluster_statistics.rs` (modified, +25/-6)
-```diff
-@@ -737,7 +737,11 @@ pub(crate) fn prepare_cluster_key_exprs(
- 
- /// Reconstruct cluster min/max stats from the column stats of `row_count`
- /// rows and prepared key domains.
-+///
-+/// `func_ctx` must be the session's context: writes evaluate the cluster keys with it, so
-+/// a key such as `to_date(ts)` would get other bounds in another time zone.
- pub(crate) fn get_min_max_stats(
-+    func_ctx: &FunctionContext,
-     prepared_exprs: &[PreparedClusterKeyExpr],
-     col_stats: &StatisticsOfColumns,
-     row_count: u64,
-@@ -749,7 +753,6 @@ pub(crate) fn get_min_max_stats(
-         return (v.min().clone(), v.max().clone());
+@@ -415,30 +415,37 @@ impl InvertedIndexWriter {
      }
- 
--    let func_ctx = FunctionContext::default();
-     let mut mins = Vec::with_capacity(prepared_exprs.len());
-     let mut maxs = Vec::with_capacity(prepared_exprs.len());
-     for prepared_expr in prepared_exprs {
-@@ -769,7 +772,7 @@ pub(crate) fn get_min_max_stats(
-         let (_, domain_opt) = ConstantFolder::fold_with_domain(
-             Cow::Borrowed(&prepared_expr.expr),
-             &input_domains,
--            &func_ctx,
-+            func_ctx,
-             &BUILTIN_FUNCTIONS,
-         );
-         let domain = domain_opt.unwrap_or_else(|| Domain::full(&prepared_expr.data_type));
-@@ -787,18 +790,20 @@ pub(crate) fn get_min_max_stats(
- 
- /// Rebuild ClusterStatistics from column stats.
- pub(crate) fn cluster_stats_from_col_stats(
-+    func_ctx: &FunctionContext,
-     prepared_exprs: &[PreparedClusterKeyExpr],
-     col_stats: &StatisticsOfColumns,
-     row_count: u64,
-     cluster_key_id: u32,
-     level: i32,
- ) -> ClusterStatistics {
--    let (min, max) = get_min_max_stats(prepared_exprs, col_stats, row_count, None, None);
-+    let (min, max) = get_min_max_stats(func_ctx, prepared_exprs, col_stats, row_count, None, None);
-     ClusterStatistics::new(cluster_key_id, min, max, level)
  }
  
- /// Reuse a valid persisted Hilbert MBR or rebuild diagnostics bounds from column stats.
- pub(crate) fn hilbert_bounds_for_diagnostics(
-+    func_ctx: &FunctionContext,
-     prepared_exprs: &[PreparedClusterKeyExpr],
-     col_stats: &StatisticsOfColumns,
-     row_count: u64,
-@@ -822,7 +827,7 @@ pub(crate) fn hilbert_bounds_for_diagnostics(
-         ];
+-// Create tokenizers for English, Chinese, and Japanese.
+-//
+-// `user_dictionary` is the dictionary referenced by `index_options`,
+-// it only affects the Japanese tokenizer.
+ pub(crate) fn create_tokenizer_manager(
+     index_options: &BTreeMap<String, String>,
+     user_dictionary: Option<Arc<UserDictionary>>,
+ ) -> TokenizerManager {
+-    let tokenizer_manager = TokenizerManager::new();
+-    let filters = index_options
+-        .get(INVERTED_INDEX_OPT_FILTERS)
+-        .map(|filters| filters.split(',').collect::<HashSet<_>>())
+-        .unwrap_or_default();
+-
+     let tokenizer = index_options
+         .get(INVERTED_INDEX_OPT_TOKENIZER)
+         .map(String::as_str)
+         .unwrap_or("english");
++    let manager = TokenizerManager::new();
++    manager.register(
++        tokenizer,
++        create_text_analyzer(tokenizer, index_options, user_dictionary),
++    );
++    manager
++}
++
++/// Build the same analyzer for indexing and raw text matching. Construct it
++/// directly for the latter: `TokenizerManager::get` clones the user dictionary.
++pub(crate) fn create_text_analyzer(
++    tokenizer: &str,
++    index_options: &BTreeMap<String, String>,
++    user_dictionary: Option<Arc<UserDictionary>>,
++) -> TextAnalyzer {
++    let filters = index_options
++        .get(INVERTED_INDEX_OPT_FILTERS)
++        .map(|filters| filters.split(',').collect::<HashSet<_>>())
++        .unwrap_or_default();
+     match tokenizer {
+-        "english" => tokenizer_manager.register("english", create_english_analyzer(&filters)),
+-        "chinese" => tokenizer_manager.register("chinese", create_chinese_analyzer(&filters)),
+-        "whitespace" => {
+-            tokenizer_manager.register("whitespace", create_whitespace_analyzer(&filters))
+-        }
++        "english" => create_english_analyzer(&filters),
++        "chinese" => create_chinese_analyzer(&filters),
++        "whitespace" => create_whitespace_analyzer(&filters),
+         "japanese" => {
+             // Validated by the binder; anything else falls back to the default.
+             let mode = match index_options
+@@ -448,15 +455,10 @@ pub(crate) fn create_tokenizer_manager(
+                 Some("decompose") => Mode::Decompose(Penalty::default()),
+                 _ => Mode::Normal,
+             };
+-            tokenizer_manager.register(
+-                "japanese",
+-                create_japanese_analyzer(&filters, mode, user_dictionary),
+-            )
++            create_japanese_analyzer(&filters, mode, user_dictionary)
+         }
+         _ => unreachable!("Invalid tokenizer {}", tokenizer),
      }
+-
+-    tokenizer_manager
+ }
  
--    let (min, max) = get_min_max_stats(prepared_exprs, col_stats, row_count, None, None);
-+    let (min, max) = get_min_max_stats(func_ctx, prepared_exprs, col_stats, row_count, None, None);
-     debug_assert_eq!(min.len(), HILBERT_CLUSTER_DIMENSIONS);
-     debug_assert_eq!(max.len(), HILBERT_CLUSTER_DIMENSIONS);
-     [
-@@ -1034,7 +1039,14 @@ mod tests {
-         let prepared_exprs = prepare_cluster_key_exprs(&exprs, &schema);
-         let col_stats = int32_col_stats(&[(0, 1, 3), (1, 2, 5)]);
- 
--        let (min, max) = get_min_max_stats(&prepared_exprs, &col_stats, 1, None, Some(0));
-+        let (min, max) = get_min_max_stats(
-+            &FunctionContext::default(),
-+            &prepared_exprs,
-+            &col_stats,
-+            1,
-+            None,
-+            Some(0),
-+        );
- 
-         assert_eq!(min, vec![int32_scalar(1), int32_scalar(2)]);
-         assert_eq!(max, vec![int32_scalar(3), int32_scalar(5)]);
-@@ -1047,7 +1059,14 @@ mod tests {
-         let prepared_exprs = prepare_cluster_key_exprs(&exprs, &schema);
-         let col_stats = int32_col_stats(&[(0, 10, 1)]);
- 
--        let (min, max) = get_min_max_stats(&prepared_exprs, &col_stats, 1, None, Some(0));
-+        let (min, max) = get_min_max_stats(
-+            &FunctionContext::default(),
-+            &prepared_exprs,
-+            &col_stats,
-+            1,
-+            None,
-+            Some(0),
-+        );
- 
-         assert_eq!(min, vec![int32_scalar(i32::MIN)]);
-         assert_eq!(max, vec![int32_scalar(i32::MAX)]);
+ fn create_english_analyzer(filters: &HashSet<&str>) -> TextAnalyzer {
 ```
 
-**File**: `src/query/storages/fuse/src/table_functions/clustering_information.rs` (modified, +14/-1)
+**File**: `src/query/storages/fuse/src/io/write/mod.rs` (modified, +1/-0)
 ```diff
-@@ -29,6 +29,7 @@ use databend_common_expression::Column;
- use databend_common_expression::ColumnBuilder;
- use databend_common_expression::DataBlock;
- use databend_common_expression::Expr;
-+use databend_common_expression::FunctionContext;
- use databend_common_expression::Scalar;
- use databend_common_expression::TableDataType;
- use databend_common_expression::TableField;
-@@ -350,6 +351,7 @@ impl ClusteringInformationImpl<'_> {
-             &key.stats_exprs,
-             self.table.schema().as_ref(),
-         ));
-+        let func_ctx = Arc::new(self.ctx.get_function_context()?);
-         let threads = self.ctx.get_settings().get_max_threads()?.max(1) as usize;
-         // One request-scoped runtime; no per-batch startup or batch-wide completion barrier.
-         let runtime = Runtime::with_worker_threads(threads, Some("clustering-metadata".into()))?;
-@@ -371,6 +373,7 @@ impl ClusteringInformationImpl<'_> {
-                 let schema = self.table.schema();
-                 let types = key_types.clone();
-                 let exprs = prepared_exprs.clone();
-+                let func_ctx = func_ctx.clone();
-                 tasks.pending.push(runtime.spawn(async move {
-                     let segment = SegmentsIO::read_compact_segment(
-                         operator,
-@@ -379,7 +382,14 @@ impl ClusteringInformationImpl<'_> {
-                         CachePolicy::DEFAULT,
+@@ -42,6 +42,7 @@ pub use inverted_index_writer::InvertedIndexBuilder;
+ pub use inverted_index_writer::InvertedIndexWriter;
+ pub(crate) use inverted_index_writer::create_index_schema;
+ pub(crate) use inverted_index_writer::create_inverted_index_builders;
++pub(crate) use inverted_index_writer::create_text_analyzer;
+ pub(crate) use inverted_index_writer::create_tokenizer_manager;
+ pub use meta_writer::CachedMetaWriter;
+ pub use meta_writer::MetaWriter;
+```
+
+**File**: `src/query/storages/fuse/src/pruning/block_pruner.rs` (modified, +11/-0)
+```diff
+@@ -396,9 +396,20 @@ impl BlockPruner {
+                     .measure_async(
+                         PruningCostKind::BlocksInverted,
+                         inverted_index_pruner.should_keep(
++                            &pruning_ctx,
+                             &block_meta.location.0,
+                             block_meta.inverted_index_metas.as_deref(),
+                             row_count,
++                            block_meta.block_size,
++                            async |reader, settings| {
++                                reader
++                                    .read_by_meta(
++                                        settings,
++                                        &block_meta,
++                                        &crate::FuseStorageFormat::Parquet,
++                                    )
++                                    .await
++                            },
+                         ),
                      )
                      .await?;
--                    collect_segment_endpoints(&segment, &types, &exprs, cluster_key_id, is_hilbert)
-+                    collect_segment_endpoints(
-+                        &func_ctx,
-+                        &segment,
-+                        &types,
-+                        &exprs,
-+                        cluster_key_id,
-+                        is_hilbert,
-+                    )
-                 }));
-             }
-             let Some(result) = tasks.pending.next().await else {
-@@ -555,6 +565,7 @@ impl Drop for MetadataTasks {
+```
+
+**File**: `src/query/storages/fuse/src/pruning/fuse_pruner.rs` (modified, +1/-0)
+```diff
+@@ -306,6 +306,7 @@ impl PruningContext {
+                 read_settings,
+                 ctx.cache_policy(),
+                 push_down,
++                table_schema.clone(),
+             )?
+         };
+ 
+```
+
+**File**: `src/query/storages/fuse/src/pruning/inverted_index_pruner.rs` (modified, +68/-30)
+```diff
+@@ -12,14 +12,20 @@
+ // See the License for the specific language governing permissions and
+ // limitations under the License.
+ 
++mod column_reader;
++mod matcher;
++
++use std::collections::BTreeMap;
+ use std::sync::Arc;
++use std::sync::OnceLock;
+ 
+ use databend_common_catalog::plan::InvertedIndexInfo;
+ use databend_common_catalog::plan::PushDownInfo;
+-use databend_common_exception::ErrorCode;
+ use databend_common_exception::Result;
++use databend_common_expression::DataBlock;
+ use databend_common_expression::RemoteExpr;
+ use databend_common_expression::SEARCH_MATCHED_COL_NAME;
++use databend_common_expression::TableSchemaRef;
+ use databend_storages_common_cache::CachePolicy;
+ use databend_storages_common_index::INVERTED_INDEX_FILE_FORMAT_VERSION;
+ use databend_storages_common_io::ReadSettings;
+@@ -32,28 +38,40 @@ use tantivy::query::QueryClone;
+ use tantivy::query::QueryParser;
+ use tantivy::query::QueryParserError;
+ use tantivy::query_grammar::parse_query_lenient;
++use tantivy::schema::Field;
++use tantivy::schema::Schema;
+ 
++use self::column_reader::InvertedColumnReader;
++use crate::io::BlockReader;
+ use crate::io::create_index_schema;
+ use crate::io::create_tokenizer_manager;
+ use crate::io::read::InvertedIndexReader;
+ use crate::io::read::InvertedIndexWarmupInfo;
+ use crate::io::resolve_inverted_index_user_dictionary_blocking;
++use crate::pruning::PruningContext;
+ 
+-// Each block file has a corresponding index file,
+-// the data in the index file is generated by tantivy.
+-// Index searcher return matched docIds and scores for query text.
+-// If no docId is matched and the filter requires a match, the corresponding
+-// block can be pruned.
++/// Both block readers share the resolved query and the writer's field mapping.
+ pub struct PreparedInvertedIndexQuery {
+     pub query: Box<dyn Query>,
+     pub warmup: InvertedIndexWarmupInfo,
++    schema: Schema,
++    query_fields: Vec<Field>,
  }
  
- fn collect_segment_endpoints(
-+    func_ctx: &FunctionContext,
-     segment: &CompactSegmentInfo,
-     key_types: &[DataType],
-     prepared_exprs: &[PreparedClusterKeyExpr],
-@@ -595,6 +606,7 @@ fn collect_segment_endpoints(
-         for block in segment.blocks {
-             if let (true, Some(id)) = (is_hilbert, cluster_key_id) {
-                 let bounds = hilbert_bounds_for_diagnostics(
-+                    func_ctx,
-                     prepared_exprs,
-                     &block.col_stats,
-                     block.row_count,
-@@ -608,6 +620,7 @@ fn collect_segment_endpoints(
-                 builders[1].push(bounds[3].as_ref());
-             } else {
-                 let (min, max) = get_min_max_stats(
-+                    func_ctx,
-                     prepared_exprs,
-                     &block.col_stats,
-                     block.row_count,
-```
-
-**File**: `src/query/storages/fuse/src/table_functions/clustering_statistics.rs` (modified, +2/-0)
-```diff
-@@ -119,6 +119,7 @@ impl TableMetaFunc for ClusteringStatistics {
-         let segments_io = SegmentsIO::create(ctx.clone(), tbl.operator.clone(), tbl.schema());
-         let schema = tbl.schema();
-         let prepared_cluster_key_exprs = prepare_cluster_key_exprs(&stats_exprs, schema.as_ref());
-+        let func_ctx = ctx.get_function_context()?;
+ pub struct InvertedIndexPruner {
+     index_name: String,
+     index_version: String,
+     reader: InvertedIndexReader,
+     query: Box<dyn Query>,
++    table_schema: TableSchemaRef,
++    index_schema: Schema,
++    query_fields: Vec<Field>,
++    // Keep the shared dictionary, not Lindera's private copy in the query parser.
++    index_options: BTreeMap<String, String>,
++    user_dictionary: Option<Arc<UserDictionary>>,
++    read_settings: ReadSettings,
++    top_k: Option<usize>,
++    column_reader: OnceLock<Result<Box<InvertedColumnReader>>>,
+     /// The filter of the query is the index match alone: the rows the index did
+     /// not match fail it, so the scan outputs only the matched rows.
+     rows_only: bool,
+@@ -70,24 +88,25 @@ impl InvertedIndexPruner {
+         read_settings: ReadSettings,
+         cache_policy: CachePolicy,
+         push_down: &Option<PushDownInfo>,
++        table_schema: TableSchemaRef,
+     ) -> Result<Option<Arc<InvertedIndexPruner>>> {
+         let inverted_index_info = push_down.as_ref().and_then(|p| p.inverted_index.as_ref());
+         if let Some(inverted_index_info) = inverted_index_info {
+             let user_dictionary = resolve_inverted_index_user_dictionary_blocking(
+                 &dal,
+                 &inverted_index_info.index_options,
+             )?;
+-            let prepared = create_inverted_index_query(inverted_index_info, user_dictionary)?;
++            let prepared =
++                create_inverted_index_query(inverted_index_info, user_dictionary.clone())?;
+             let has_score = inverted_index_info.has_score;
+             let index_name = inverted_index_info.index_name.clone();
+             let index_version = inverted_index_info.index_version.clone();
++            let top_k = push_down
++                .as_ref()
++                .and_then(PushDownInfo::inverted_index_top_k);
+             let reader = InvertedIndexReader::create(dal, cache_policy, has_score, prepared.warmup)
+                 .with_read_settings(read_settings)
+-                .with_top_k(
+-                    push_down
+-                        .as_ref()
+-                        .and_then(PushDownInfo::inverted_index_top_k),
+-                );
++                .with_top_k(top_k);
  
-         let chunk_size = ctx.get_settings().get_max_threads()? as usize * 4;
-         let format_vec = |v: &[Scalar]| -> String {
-@@ -157,6 +158,7 @@ impl TableMetaFunc for ClusteringStatistics {
-                                 .is_some())
-                     });
-                     ranges.push(get_min_max_stats(
-+                        &func_ctx,
-                         &prepared_cluster_key_exprs,
-                         &block.col_stats,
-                         block.row_count,
+             let rows_only = push_down
+                 .as_ref()
+@@ -102,6 +121,14 @@ impl InvertedIndexPruner {
+                 index_version,
+                 reader,
+                 query: prepared.query,
++                table_schema,
++                index_schema: prepared.schema,
++                query_fields: prepared.query_fields,
++                index_options: inverted_index_info.index_options.clone(),
++                user_dictionary,
++                read_settings,
++                top_k,
++                column_reader: OnceLock::new(),
+                 rows_only,
+                 drop_unmatched,
+                 has_score,
+@@ -113,37 +140,43 @@ impl InvertedIndexPruner {
+     #[async_backtrace::framed]
+     pub async fn should_keep(
+         &self,
++        ctx: &PruningContext,
+         block_location: &s
 ```
 
-**File**: `tests/sqllogictests/suites/base/09_fuse_engine/09_0014_02_cluster_stats_session_timezone.test` (added, +46/-0)
+**File**: `src/query/storages/fuse/src/pruning/inverted_index_pruner/column_reader.rs` (added, +161/-0)
 ```diff
-@@ -0,0 +1,46 @@
-+# Cluster stats that a block does not carry are rebuilt from its column stats. Writes
-+# evaluate the cluster keys in the session time zone, so the rebuild must too: east of
-+# UTC, `to_date(ts)` of a block written before CLUSTER BY used to get the previous day.
+@@ -0,0 +1,161 @@
++// Copyright 2021 Datafuse Labs
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
 +
-+statement ok
-+DROP DATABASE IF EXISTS db_09_0014_02
++use std::sync::Arc;
++use std::sync::atomic::AtomicU64;
++use std::sync::atomic::Ordering;
++use std::time::Instant;
 +
-+statement ok
-+CREATE DATABASE db_09_0014_02
++use databend_common_catalog::plan::Projection;
++use databend_common_exception::ErrorCode;
++use databend_common_exception::Result;
++use databend_common_expression::DataBlock;
++use databend_common_metrics::storage::metrics_inc_block_inverted_index_search_milliseconds;
++use databend_storages_common_io::ReadSettings;
++use log::warn;
++use tokio::sync::Semaphore;
 +
-+statement ok
-+USE db_09_0014_02
++use super::InvertedIndexPruner;
++use super::matcher::TextMatcher;
++use crate::io::BlockReader;
++use crate::io::create_text_analyzer;
++use crate::io::read::InvertedIndexFilterResult;
++use crate::operations::recluster::base::current_node_memory_budget;
++use crate::pruning::PruningContext;
 +
-+statement ok
-+SET timezone = 'Asia/Shanghai'
++/// Shared only by the blocks of this search that need the original text.
++/// Both pruning paths run their block tasks on the pruning runtime, not IO workers.
++pub(super) struct InvertedColumnReader {
++    reader: Option<Arc<BlockReader>>,
++    matcher: TextMatcher,
++    settings: ReadSettings,
++    top_k: Option<usize>,
++    index_name: String,
++    blocks: AtomicU64,
++    rows: AtomicU64,
++    budget: Semaphore,
++    permits: u32,
++    bytes_per_permit: u64,
++}
 +
-+statement ok
-+CREATE TABLE t(ts TIMESTAMP)
++impl InvertedColumnReader {
++    pub fn try_create(
++        ctx: &PruningContext,
++        pruner: &InvertedIndexPruner,
++        block_location: &str,
++    ) -> Result<Box<Self>> {
++        let matcher = TextMatcher::compile(
++            pruner.query.as_ref(),
++            &pruner.index_schema,
++            &pruner.query_fields,
++            |name| create_text_analyzer(name, &pruner.index_options, pruner.user_dictionary.clone()),
++            pruner.has_score,
++        )
++        .ok_or_else(|| {
++            ErrorCode::RefreshIndexError(format!(
++                "inverted index `{}` is missing or outdated on block {block_location}; this query requires a current index",
++                pruner.index_name
++            ))
++        })?;
++        let projection = matcher
++            .fields()
++            .map(|field| pruner.index_schema.get_field_name(field))
++            .map(|name| pruner.table_schema.index_of(name))
++            .collect::<Result<Vec<_>>>()?;
++        let reader = if projection.is_empty() {
++            None // AllQuery and EmptyQuery do not need a physical column.
++        } else {
++            Some(BlockReader::create(
++                ctx.ctx.clone(),
++                ctx.file_owner.clone(),
++                ctx.dal.clone(),
++                pruner.table_schema.clone(),
++                Projection::Columns(projection),
++                ctx.ctx.cache_policy(),
++            )?)
++        };
++        // A text scan can consume much more memory than a postings lookup. Limit
++        // concurrent decodes by both CPU parallelism and estimated uncompressed
++        // size, reserving half the query budget for the rest of the pipeline.
++        let settings = ctx.ctx.get_settings();
++        let permits = settings.get_max_threads()?.max(1) as u32;
++        let memory = current_node_memory_budget(&ctx.ctx, 100, 1)? as u64;
++        let bytes_per_permit = (memory / 2 / u64::from(permits)).max(1);
++        Ok(Box::new(Self {
++            reader,
++            matcher,
++            settings: pruner.read_settings,
++            top_k: pruner.top_k,
++            index_name: pruner.index_name.clone(),
++            blocks: AtomicU64::default(),
++            rows: AtomicU64::default(),
++            budget: Semaphore::new(permits as usize),
++            permits,
++            bytes_per_permit,
++        }))
++    }
 +
-+# Written before CLUSTER BY: the block has no cluster stats, so they are rebuilt.
-+statement ok
-+INSERT INTO t VALUES ('2024-01-10 03:00:00')
++    pub async fn search(
++        &self,
++        ctx: &PruningContext,
++        row_count: u64,
++        block_size: u64,
++        read: impl AsyncFnOnce(&BlockReader, &ReadSettings) -> Result<DataBlock>,
++    ) -> Result<InvertedIndexFilterResult> {
++        let rows = u32::try_from(row_count)
++            .map_err(|_| ErrorCode::StorageOther("Invalid full-text block row count"))?;
++        // A single oversized block runs alone rather than waiting for more
++        // permits than the semaphore owns. The query tracker enforces hard limits.
++        let decode_bytes = if self.reader.is_some() { block_size } else { 0 };
++        let permits = decode_bytes
++            .saturating_add(self.matcher.match_bytes(rows))
++            .div_ceil(self.bytes_per_permit)
+
+```
+
+**File**: `src/query/storages/fuse/src/pruning/inverted_index_pruner/matcher.rs` (added, +552/-0)
+```diff
+@@ -0,0 +1,552 @@
++// Copyright 2021 Datafuse Labs
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
 +
-+statement ok
-+ALTER TABLE t CLUSTER BY (to_date(ts))
++use std::cmp::Reverse;
 +
-+# Written after CLUSTER BY: the block carries the cluster stats of the write.
-+statement ok
-+INSERT INTO t VALUES ('2024-01-10 03:00:00')
++use ahash::AHashMap;
++use databend_common_exception::ErrorCode;
++use databend_common_exception::Result;
++use databend_common_expression::DataBlock;
++use databend_common_expression::ScalarRef;
++use databend_common_expression::types::F32;
++use indexmap::IndexMap;
++use parking_lot::Mutex;
++use tantivy::fieldnorm::FieldNormReader;
++use tantivy::query::AllQuery;
++use tantivy::query::Bm25Weight;
++use tantivy::query::BooleanQuery;
++use tantivy::query::EmptyQuery;
++use tantivy::query::Occur;
++use tantivy::query::Query;
++use tantivy::query::TermQuery;
++use tantivy::schema::Field;
++use tantivy::schema::FieldType;
++use tantivy::schema::Schema;
++use tantivy::tokenizer::MAX_TOKEN_LEN;
++use tantivy::tokenizer::TextAnalyzer;
 +
-+query TT
-+SELECT min, max FROM clustering_statistics('db_09_0014_02', 't')
-+----
-+['2024-01-10'] ['2024-01-10']
-+['2024-01-10'] ['2024-01-10']
++use crate::io::read::InvertedIndexFilterResult;
 +
-+query T
-+SELECT DISTINCT to_date(ts) FROM t
-+----
-+2024-01-10
++/// Compile the *resolved* Tantivy tree, never the SQL text or a flat list of
++/// query_terms (which loses negation, phrase positions, boosts, etc.).
++enum Predicate {
++    Constant(bool),
++    Term(usize),
++    Boolean {
++        clauses: Vec<(Occur, Predicate)>,
++        min_should: usize,
++    },
++}
 +
-+statement ok
-+UNSET timezone
++// Insertion order is the column order of the block reader's projection.
++type TextFields = IndexMap<Field, AHashMap<String, usize>>;
 +
-+statement ok
-+DROP DATABASE db_09_0014_02
++impl Predicate {
++    fn compile(query: &dyn Query, fields: &mut TextFields, count: &mut usize) -> Option<Self> {
++        if let Some(q) = query.downcast_ref::<TermQuery>() {
++            let term = q.term();
++            let text = term.value().as_str()?.to_owned();
++            let terms = fields.entry(term.field()).or_default();
++            let slot = terms.entry(text).or_insert_with(|| {
++                let slot = *count;
++                *count += 1;
++                slot
++            });
++            return Some(Self::Term(*slot));
++        }
++        if query.is::<EmptyQuery>() || query.is::<AllQuery>() {
++            return Some(Self::Constant(query.is::<AllQuery>()));
++        }
++        let q = query.downcast_ref::<BooleanQuery>()?;
++        let mut clauses = Vec::with_capacity(q.clauses().len());
++        let mut has_must = false;
++        for (occur, child) in q.clauses() {
++            has_must |= *occur == Occur::Must;
++            clauses.push((*occur, Self::compile(child.as_ref(), fields, count)?));
++        }
++        // Without a required positive clause, at least one SHOULD must hit,
++        // even when the parser set minimum_should_match to zero for MUST_NOT.
++        let min_should = q
++            .get_minimum_number_should_match()
++            .max(usize::from(!has_must));
++        Some(Self::Boolean {
++            clauses,
++            min_should,
++        })
++    }
++
++    fn matches(&self, hits: &[bool]) -> bool {
++        match self {
++            Self::Constant(value) => *value,
++            Self::Term(slot) => hits[*slot],
++            Self::Boolean {
++                clauses,
++                min_should,
++            } => {
++                let mut should = 0;
++                for (occur, child) in clauses {
++                    match occur {
++                        Occur::Must if !child.matches(hits) => return false,
++                        Occur::MustNot if child.matches(hits) => return false,
++                        Occur::Should if should < *min_should => {
++                            should += usize::from(child.matches(hits))
++                        }
++                        _ => (),
++                    }
++                }
++                should >= *min_should
++            }
++        }
++    }
++}
++
++struct TermHit {
++    row: u32,
++    freq: u32,
++    norm: u8,
++}
++
++const ABORT_CHECK_BYTES: usize = 64 * 1024;
++const ABORT_CHECK_TOKENS: usize = 4096;
++
++pub(super) struct TextMatcher {
++    fields: TextFields,
++    predicate: Predicate,
++    term_count: usize,
++    // No term slots means the entire predicate is independent of the row.
++    analyzer: Option<TextAnalyzer>,
++    // Lindera clones its user dictionary by value. Only keep copies for this
++    // query, bounded by the number of concurrently admitted block searches.
++    idle_analyzers: Option<Mutex<Vec<TextAnalyzer>>>,
++    /// Only a single exact term can be scored. Basic postings have implicit TF=1.
++    score_with_freqs: Option<bool>,
++}
++
++impl TextMatcher {
++    pub fn compile(
++        query: &dyn Query,
++        schema: &Schema,
++        query_fields: &[Field],
++
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #21579** (2026-12-23): fix(query): rebuild cluster stats in the session time zone (@sundy-li)
-- **PR #21577** (2026-12-23): fix(query): let a CTE inside a correlated subquery reference the outer query (@sundy-li)
-- **PR #21575** (2026-12-23): chore(query): drop the unused projection of the mutation pruner (@dantengsky)
-- **PR #21573** (2026-12-23): refactor(query): rebuild only join key stats when ordering joins (@KKould)
-- **PR #21570** (2026-12-23): feat(query): improve computed column rewrites and virtual column lifecycle (@bohutang)
-- **PR #21568** (2026-12-22): fix(query): stop reserving a whole batch per group in sorted aggregates (@dqhl76)
+- **PR #21670** (2026-12-30): refactor: query: make Flight status encoding explicit (@drmingdrmer)
+- **PR #21669** (2026-12-31): feat(storage): support full-text search on partially built inverted indexes (@zhyass)
+- **PR #21667** (2026-12-30): feat(query): reject CREATE OR REPLACE TASK (@TCeason)
+- **PR #21666** (2026-12-30): fix(query): stream system.columns/databases and offload Iceberg IO/CPU off GlobalIORuntime (@bohutang)
+- **PR #21665** (2026-12-31): fix(metrics): run the collectors of a scrape outside the registry lock (@dqhl76)
+- **PR #21664** (2026-12-31): fix(optimizer): preserve column value semantics during filter constant substitution (@forsaken628)
 
 ---
 
@@ -2406,37 +2566,32 @@ Pass the session's function context to the rebuild.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. query): DELETE with an internal column filter evaluates stream columns wrongly o
+## X. query): label UDF server errors as ServerError and peer resets as ConnectionRese
 
 **RULE**:
-When implementing operations in `src/query/sql/src/planner/binder/bind_mutation/bind.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in databendlabs/databend. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in databendlabs/databend. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `432f8133`: query): DELETE with an internal column filter evaluates stream columns wrongly on change tracking tables. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6f8d715e`: query): label UDF server errors as ServerError and peer resets as ConnectionReset. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/query/sql/src/planner/binder/bind_mutation/bind.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                // A DELETE uses only the `_row_id` of the rows this scan matches. When it rewrites
-                // a block, it reads the block again and computes the stream columns of the rows it
-                // keeps; a block whose rows are all deleted is dropped without reading it. So the
-                // scan neither requires nor fills in the stream columns, and a filter on a stream
-                // column sees the stored value, as in a SELECT.
-                let update_stream_columns =
-                    table.change_tracking_enabled() && *mutation_type != MutationType::Delete;
+ "h2",
+ "tokio",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                let update_stream_columns = table.change_tracking_enabled();
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `432f8133` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6f8d715e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

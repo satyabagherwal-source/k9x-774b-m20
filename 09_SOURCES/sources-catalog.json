@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "4860b397",
+    "sourceVersion": "59843775",
     "license": "Apache-2.0",
-    "contentHash": "4273cf9cbaedeed6184ca0efb97c78a2b2d6cd8d8b38b5e7107e879eaa1412cd",
-    "lastHarvestedAt": "2026-12-31T06:40:33.429Z",
+    "contentHash": "6b0542831369a21f8c4cfc50daacecb6e0dd5cc463fc255c834b487eda009d15",
+    "lastHarvestedAt": "2026-12-31T07:52:54.354Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -5343,10 +5343,10 @@
     "repository": "embassy-rs/embassy",
     "platform": "github",
     "sourceUrl": "https://github.com/embassy-rs/embassy",
-    "sourceVersion": "f25d3408",
+    "sourceVersion": "210c6ec7",
     "license": "Apache-2.0",
-    "contentHash": "95ecf59813af7de09dcb162903a6cdae6cdff3e02fabdf9a2e85325d170026f8",
-    "lastHarvestedAt": "2026-12-29T07:16:25.287Z",
+    "contentHash": "2095df214162010ce00abdb3c5f74915d83eb16773071897e17a3ba15b80e611",
+    "lastHarvestedAt": "2026-12-31T07:52:38.310Z",
     "learningId": "learn-github-embassy-rs-embassy"
   },
   "jpush-aurora-imui": {
@@ -7493,10 +7493,10 @@
     "repository": "databendlabs/databend",
     "platform": "github",
     "sourceUrl": "https://github.com/databendlabs/databend",
-    "sourceVersion": "04c93ad8",
+    "sourceVersion": "186f38ba",
     "license": "Apache-2.0",
-    "contentHash": "c0d6a01327a193e3a0efecdfbcecc27286ca321c64c62cb13c00f175f7178f8a",
-    "lastHarvestedAt": "2026-12-29T20:25:39.399Z",
+    "contentHash": "11d554f6ec142102ac537f03a5780089af76488dd09864923b298bce98cf6e4c",
+    "lastHarvestedAt": "2026-12-31T07:52:52.713Z",
     "learningId": "learn-github-databendlabs-databend"
   },
   "atanunq-viu": {
@@ -12275,8 +12275,8 @@
     "sourceUrl": "https://huggingface.co/VideoRebirthAI/hyperflow-h3-flash",
     "sourceVersion": "hf-videorebirthai-hyperflow-h3-flash",
     "license": "Open-Source",
-    "contentHash": "65ae38f1c98343684504b3389177962a50c6d82fc8039528a1ef75d40564be30",
-    "lastHarvestedAt": "2026-12-23T02:32:04.023Z",
+    "contentHash": "acd1466e0a479a6642f535c78b5783d1c601d608ca60971d7586f78337c9d403",
+    "lastHarvestedAt": "2026-12-31T07:52:36.371Z",
     "learningId": "learn-huggingface-videorebirthai-hyperflow-h3-flash"
   },
   "hf-comfy-org-minimax-h3-image": {

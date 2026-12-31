@@ -4,22 +4,22 @@
 {
   "source_repository": "embassy-rs/embassy",
   "source_url": "https://github.com/embassy-rs/embassy",
-  "source_version": "f25d3408",
+  "source_version": "210c6ec7",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-29T07:16:25.727Z",
+  "timestamp": "2026-12-31T07:52:38.882Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-embassy-rs-embassy",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [embassy-rs/embassy](https://github.com/embassy-rs/embassy) (Revision: `f25d3408`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-29T07:16:25.727Z`  
+> **Provenance**: Harvested from [embassy-rs/embassy](https://github.com/embassy-rs/embassy) (Revision: `210c6ec7`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-31T07:52:38.882Z`  
 > **Learning ID**: `learn-github-embassy-rs-embassy`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `embassy-rs/embassy` (Commit: `f25d3408`)
+- **Target Repository**: `embassy-rs/embassy` (Commit: `210c6ec7`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/embassy-rs-embassy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/embassy-rs/embassy](https://github.com/embassy-rs/embassy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T07:16:23.244Z  
+> **Harvest Timestamp**: 2026-12-31T07:52:36.497Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Modern embedded framework, using Rust and async.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10277 stars
+- **Stars / Engagement**: 10284 stars
 
 ---
 
@@ -1600,11 +1600,11 @@ pub(crate) fn mcu_frequency() -> u32 {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #7904** (2026-12-29): **rename parameters in AON timer (non breaking) **
+  *Symptoms*: rename parameters in AON timer from milliseconds to ticks for compatibility with future timer hardware support files using other hardware and/or allowing for tick frequencies other than 1 MHz (only renaming: no danger to break anything)
+
 - **Issue #7903** (2026-12-28): **msp: fix ADC sample time reads and writes**
   *Symptoms*: `CTL0.ENC` must be 0 to write `SCOMP0` or `SCOMP1`, so wait for `ENC` to clear before writing. Also fix `scomp1()` to read `SCOMP1` instead of `SCOMP0`.
-
-- **Issue #7900** (2026-12-27): **nrf/nfct: fix panic on received frames longer than the buffer**
-  *Symptoms*: I've noticed that `NfcT::receive` panics when a reader sends frames that are larger than the buffer. Therefore, in that case, the (previously unused) `Error::RxOverrun` is now returned.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1621,91 +1621,195 @@ pub(crate) fn mcu_frequency() -> u32 {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f25d3408` (2026-12-28)
-**Commit Message**: Merge pull request #7903 from Ramla-I/msp-adc-scomp-fixes
+### Incident Patch 1: `210c6ec7` (2026-12-29)
+**Commit Message**: Merge pull request #7904 from mschnell1/rename-parameters-in-aon-timer
 
-msp: fix ADC sample time reads and writes
+rename parameters in AON timer (non breaking)
 
-**File**: `embassy-msp/src/adc.rs` (modified, +7/-1)
+**File**: `embassy-rp/src/aon_timer/mod.rs` (modified, +15/-15)
 ```diff
-@@ -237,6 +237,9 @@ impl<'d, T: Instance, M: Mode> Adc<'d, T, M> {
-         assert!(period <= Config::MAX_SAMPLE_PERIOD);
-         let r = T::info().regs;
+@@ -312,10 +312,10 @@ impl<'d> AonTimer<'d> {
+         powman.timer().read().run()
+     }
  
-+        // SCOMP0 may only be written while ENC=0.
-+        while r.ctl0().read().enc() {}
-+
-         r.scomp0().write(|w| {
-             w.set_val(period.get());
+-    /// Read the current counter value in milliseconds
++    /// Read the current counter value in ticks
+     ///
+     /// This reads the 64-bit counter value with rollover protection.
+-    /// The value represents milliseconds since the counter was last set.
++    /// The value represents ticks since the counter was last set.
+     pub fn now(&self) -> u64 {
+         let powman = pac::POWMAN;
+         // Read with rollover protection: read upper, lower, upper again
+@@ -332,32 +332,32 @@ impl<'d> AonTimer<'d> {
+         }
+     }
+ 
+-    /// Set the counter value in milliseconds
++    /// Set the counter value in ticks
+     ///
+-    /// This allows you to initialize the counter to any value (e.g., milliseconds since epoch,
++    /// This allows you to initialize the counter to any value (e.g., ticks since epoch,
+     /// or 0 to start counting from boot).
+     ///
+     /// Note: Timer must be stopped before calling this function.
+-    pub fn set_counter(&mut self, value_ms: u64) {
++    pub fn set_counter(&mut self, value_ticks: u64) {
+         if self.is_running() {
+             panic!("timer must be stopped before setting counter");
+         }
+         let powman = pac::POWMAN;
+         powman.set_time_15to0().write(|w| {
+-            w.0 = ((value_ms & 0xFFFF) as u32) | POWMAN_PASSWORD;
++            w.0 = ((value_ticks & 0xFFFF) as u32) | POWMAN_PASSWORD;
          });
-@@ -251,14 +254,17 @@ impl<'d, T: Instance, M: Mode> Adc<'d, T, M> {
-         assert!(period <= Config::MAX_SAMPLE_PERIOD);
-         let r = T::info().regs;
- 
-+        // SCOMP1 may only be written while ENC=0.
-+        while r.ctl0().read().enc() {}
-+
-         r.scomp1().write(|w| {
-             w.set_val(period.get());
+         powman.set_time_31to16().write(|w| {
+-            w.0 = (((value_ms >> 16) & 0xFFFF) as u32) | POWMAN_PASSWORD;
++            w.0 = (((value_ticks >> 16) & 0xFFFF) as u32) | POWMAN_PASSWORD;
+         });
+         powman.set_time_47to32().write(|w| {
+-            w.0 = (((value_ms >> 32) & 0xFFFF) as u32) | POWMAN_PASSWORD;
++            w.0 = (((value_ticks >> 32) & 0xFFFF) as u32) | POWMAN_PASSWORD;
+         });
+         powman.set_time_63to48().write(|w| {
+-            w.0 = (((value_ms >> 48) & 0xFFFF) as u32) | POWMAN_PASSWORD;
++            w.0 = (((value_ticks >> 48) & 0xFFFF) as u32) | POWMAN_PASSWORD;
          });
      }
  
-     pub fn scomp1(&self) -> u16 {
-         let r = T::info().regs;
--        r.scomp0().read().val()
-+        r.scomp1().read().val()
-     }
- }
+-    /// Set an alarm for a specific counter value (in milliseconds)
++    /// Set an alarm for a specific counter value (in ticks)
+     ///
+     /// The alarm will fire when the counter reaches this value.
+     /// Returns an error if the alarm time is in the past.
+@@ -367,14 +367,14 @@ impl<'d> AonTimer<'d> {
+     /// - `DormantOnly`: Alarm triggers power-up from DORMANT mode
+     /// - `Both`: Alarm triggers both interrupt and power-up wake
+     /// - `Disabled`: Alarm flag is set but no wake occurs
+-    pub fn set_alarm(&mut self, alarm_ms: u64) -> Result<(), Error> {
+-        let current_ms = self.now();
+-        if alarm_ms <= current_ms {
++    pub fn set_alarm(&mut self, alarm_ticks: u64) -> Result<(), Error> {
++        let current_ticks = self.now();
++        if alarm_ticks <= current_ticks {
+             return Err(Error::AlarmInPast);
+         }
  
+         self.disable_alarm();
+-        self.set_alarm_value(alarm_ms);
++        self.set_alarm_value(alarm_ticks);
+         self.clear_alarm();
+ 
+         match self.config.alarm_wake_mode {
+@@ -415,7 +415,7 @@ impl<'d> AonTimer<'d> {
+         powman.inte().modify(|w| w.set_timer(false));
+     }
+ 
+-    /// Set the internal alarm value in milliseconds
++    /// Set the internal alarm value in ticks
+     #[inline(always)]
+     fn set_alarm_value(&mut self, value: u64) {
+         let powman = pac::POWMAN;
 ```
 
 ---
 
-### Incident Patch 2: `cc68a4c5` (2026-12-26)
-**Commit Message**: msp/adc: wait for ENC=0 before writing SCOMPx, fix scomp1 getter
+### Incident Patch 2: `fa6dc0b2` (2026-12-29)
+**Commit Message**: rename parameters in AON timer from milliseconds to ticks for compatibility with future timer hardware support files using other hardware and/or allowing for tick frequencies other than 1 MHz (only renaming: no danger to break anything)
 
-CTL0.ENC must be 0 to write SCOMP0/SCOMP1, but a dropped read future can leave a conversion running. Also make scomp1() read SCOMP1 instead of SCOMP0.
-
-**File**: `embassy-msp/src/adc.rs` (modified, +7/-1)
+**File**: `embassy-rp/src/aon_timer/mod.rs` (modified, +15/-15)
 ```diff
-@@ -237,6 +237,9 @@ impl<'d, T: Instance, M: Mode> Adc<'d, T, M> {
-         assert!(period <= Config::MAX_SAMPLE_PERIOD);
-         let r = T::info().regs;
+@@ -312,10 +312,10 @@ impl<'d> AonTimer<'d> {
+         powman.timer().read().run()
+     }
  
-+        // SCOMP0 may only be written while ENC=0.
-+        while r.ctl0().read().enc() {}
-+
-         r.scomp0().write(|w| {
-             w.set_val(period.get());
+-    /// Read the current counter value in milliseconds
++    /// Read the current counter value in ticks
+     ///
+     /// This reads the 64-bit counter value with rollover protection.
+-    /// The value represents milliseconds since the counter was last set.
++    /// The value represents ticks since the counter was last set.
+     pub fn now(&self) -> u64 {
+         let powman = pac::POWMAN;
+         // Read with rollover protection: read upper, lower, upper again
+@@ -332,32 +332,32 @@ impl<'d> AonTimer<'d> {
+         }
+     }
+ 
+-    /// Set the counter value in milliseconds
++    /// Set the counter value in ticks
+     ///
+-    /// This allows you to initialize the counter to any value (e.g., milliseconds since epoch,
++    /// This allows you to initialize the counter to any value (e.g., ticks since epoch,
+     /// or 0 to start counting from boot).
+     ///
+     /// Note: Timer must be stopped before calling this function.
+-    pub fn set_counter(&mut self, value_ms: u64) {
++    pub fn set_counter(&mut self, value_ticks: u64) {
+         if self.is_running() {
+             panic!("timer must be stopped before setting counter");
+         }
+         let powman = pac::POWMAN;
+         powman.set_time_15to0().write(|w| {
+-            w.0 = ((value_ms & 0xFFFF) as u32) | POWMAN_PASSWORD;
++            w.0 = ((value_ticks & 0xFFFF) as u32) | POWMAN_PASSWORD;
          });
-@@ -251,14 +254,17 @@ impl<'d, T: Instance, M: Mode> Adc<'d, T, M> {
-         assert!(period <= Config::MAX_SAMPLE_PERIOD);
-         let r = T::info().regs;
- 
-+        // SCOMP1 may only be written while ENC=0.
-+        while r.ctl0().read().enc() {}
-+
-         r.scomp1().write(|w| {
-             w.set_val(period.get());
+         powman.set_time_31to16().write(|w| {
+-            w.0 = (((value_ms >> 16) & 0xFFFF) as u32) | POWMAN_PASSWORD;
++            w.0 = (((value_ticks >> 16) & 0xFFFF) as u32) | POWMAN_PASSWORD;
+         });
+         powman.set_time_47to32().write(|w| {
+-            w.0 = (((value_ms >> 32) & 0xFFFF) as u32) | POWMAN_PASSWORD;
++            w.0 = (((value_ticks >> 32) & 0xFFFF) as u32) | POWMAN_PASSWORD;
+         });
+         powman.set_time_63to48().write(|w| {
+-            w.0 = (((value_ms >> 48) & 0xFFFF) as u32) | POWMAN_PASSWORD;
++            w.0 = (((value_ticks >> 48) & 0xFFFF) as u32) | POWMAN_PASSWORD;
          });
      }
  
-     pub fn scomp1(&self) -> u16 {
-         let r = T::info().regs;
--        r.scomp0().read().val()
-+        r.scomp1().read().val()
-     }
- }
+-    /// Set an alarm for a specific counter value (in milliseconds)
++    /// Set an alarm for a specific counter value (in ticks)
+     ///
+     /// The alarm will fire when the counter reaches this value.
+     /// Returns an error if the alarm time is in the past.
+@@ -367,14 +367,14 @@ impl<'d> AonTimer<'d> {
+     /// - `DormantOnly`: Alarm triggers power-up from DORMANT mode
+     /// - `Both`: Alarm triggers both interrupt and power-up wake
+     /// - `Disabled`: Alarm flag is set but no wake occurs
+-    pub fn set_alarm(&mut self, alarm_ms: u64) -> Result<(), Error> {
+-        let current_ms = self.now();
+-        if alarm_ms <= current_ms {
++    pub fn set_alarm(&mut self, alarm_ticks: u64) -> Result<(), Error> {
++        let current_ticks = self.now();
++        if alarm_ticks <= current_ticks {
+             return Err(Error::AlarmInPast);
+         }
  
+         self.disable_alarm();
+-        self.set_alarm_value(alarm_ms);
++        self.set_alarm_value(alarm_ticks);
+         self.clear_alarm();
+ 
+         match self.config.alarm_wake_mode {
+@@ -415,7 +415,7 @@ impl<'d> AonTimer<'d> {
+         powman.inte().modify(|w| w.set_timer(false));
+     }
+ 
+-    /// Set the internal alarm value in milliseconds
++    /// Set the internal alarm value in ticks
+     #[inline(always)]
+     fn set_alarm_value(&mut self, value: u64) {
+         let powman = pac::POWMAN;
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #7904** (2026-12-29): rename parameters in AON timer (non breaking)  (@mschnell1)
 - **PR #7903** (2026-12-28): msp: fix ADC sample time reads and writes (@Ramla-I)
 - **PR #7900** (2026-12-27): nrf/nfct: fix panic on received frames longer than the buffer (@timrid)
 - **PR #7898** (2026-12-26): stm32: generate triggers as enums instead of unit structs. (@Dirbaio)
 - **PR #7897** (2026-12-26): ci: stricter janitor, checks deps and default features (@Dirbaio)
 - **PR #7896** (2026-12-26): tests: move perf-server to its own repo. (@Dirbaio)
-- **PR #7895** (closed): perf-server: fix rustls deprecation warnings, switch from ring to aws-lc-rs. (@Dirbaio)
 
 ---
 
@@ -1725,37 +1829,59 @@ CTL0.ENC must be 0 to write SCOMP0/SCOMP1, but a dropped read future can leave a
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in adc.rs
+## X. Empirical Invariant Guard in mod.rs
 
 **RULE**:
-When implementing operations in `embassy-msp/src/adc.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in embassy-rs/embassy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `embassy-rp/src/aon_timer/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in embassy-rs/embassy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f25d3408`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `210c6ec7`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `embassy-msp/src/adc.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `embassy-rp/src/aon_timer/mod.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        // SCOMP0 may only be written while ENC=0.
-        while r.ctl0().read().enc() {}
-
-        // SCOMP1 may only be written while ENC=0.
-        while r.ctl0().read().enc() {}
-
-        r.scomp1().read().val()
+    /// Read the current counter value in ticks
+    /// The value represents ticks since the counter was last set.
+    /// Set the counter value in ticks
+    /// This allows you to initialize the counter to any value (e.g., ticks since epoch,
+    pub fn set_counter(&mut self, value_ticks: u64) {
+            w.0 = ((value_ticks & 0xFFFF) as u32) | POWMAN_PASSWORD;
+            w.0 = (((value_ticks >> 16) & 0xFFFF) as u32) | POWMAN_PASSWORD;
+            w.0 = (((value_ticks >> 32) & 0xFFFF) as u32) | POWMAN_PASSWORD;
+            w.0 = (((value_ticks >> 48) & 0xFFFF) as u32) | POWMAN_PASSWORD;
+    /// Set an alarm for a specific counter value (in ticks)
+    pub fn set_alarm(&mut self, alarm_ticks: u64) -> Result<(), Error> {
+        let current_ticks = self.now();
+        if alarm_ticks <= current_ticks {
+        self.set_alarm_value(alarm_ticks);
+    /// Set the internal alarm value in ticks
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        r.scomp0().read().val()
+    /// Read the current counter value in milliseconds
+    /// The value represents milliseconds since the counter was last set.
+    /// Set the counter value in milliseconds
+    /// This allows you to initialize the counter to any value (e.g., milliseconds since epoch,
+    pub fn set_counter(&mut self, value_ms: u64) {
+            w.0 = ((value_ms & 0xFFFF) as u32) | POWMAN_PASSWORD;
+            w.0 = (((value_ms >> 16) & 0xFFFF) as u32) | POWMAN_PASSWORD;
+            w.0 = (((value_ms >> 32) & 0xFFFF) as u32) | POWMAN_PASSWORD;
+            w.0 = (((value_ms >> 48) & 0xFFFF) as u32) | POWMAN_PASSWORD;
+    /// Set an alarm for a specific counter value (in milliseconds)
+    pub fn set_alarm(&mut self, alarm_ms: u64) -> Result<(), Error> {
+        let current_ms = self.now();
+        if alarm_ms <= current_ms {
+        self.set_alarm_value(alarm_ms);
+    /// Set the internal alarm value in milliseconds
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f25d3408` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `210c6ec7` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

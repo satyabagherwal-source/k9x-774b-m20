@@ -23053,3 +23053,7 @@
 | `CYCLE-20261231-EOPW` | `2026-12-31T07:17:39.620Z` | `authelia/authelia` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16747` | Yes (`545514c1...`) |
 | `CYCLE-20261231-0MPM` | `2026-12-31T07:34:43.450Z` | `tencent/Qwen3.8-27B-DSpine-b16` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tencent-qwen3.8-27b-dspine-b16-learnings.md` | Yes (`9f44f063...`) |
 | `CYCLE-20261231-0OE6` | `2026-12-31T07:34:45.630Z` | `grpc/grpc-rust` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16748` | Yes (`ec45cc66...`) |
+| `CYCLE-20261231-NMKR` | `2026-12-31T07:52:36.363Z` | `VideoRebirthAI/hyperflow-h3-flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-videorebirthai-hyperflow-h3-flash-learnings.md` | Yes (`acd1466e...`) |
+| `CYCLE-20261231-NO2L` | `2026-12-31T07:52:38.301Z` | `embassy-rs/embassy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7938` | Yes (`2095df21...`) |
+| `CYCLE-20261231-NZ6P` | `2026-12-31T07:52:52.705Z` | `databendlabs/databend` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16749` | Yes (`11d554f6...`) |
+| `CYCLE-20261231-O0GA` | `2026-12-31T07:52:54.346Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16750` | Yes (`6b054283...`) |

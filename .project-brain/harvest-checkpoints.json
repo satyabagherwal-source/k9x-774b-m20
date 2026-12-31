@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-31T07:34:45.643Z",
+  "last_updated": "2026-12-31T07:52:54.395Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "4273cf9cbaedeed6184ca0efb97c78a2b2d6cd8d8b38b5e7107e879eaa1412cd",
-      "verified_at": "2026-12-31T06:40:33.439Z",
+      "content_hash": "6b0542831369a21f8c4cfc50daacecb6e0dd5cc463fc255c834b487eda009d15",
+      "verified_at": "2026-12-31T07:52:54.394Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-31T06:40:33.439Z"
+      "last_updated": "2026-12-31T07:52:54.394Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -8136,14 +8136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-embassy-rs-embassy",
-      "content_hash": "95ecf59813af7de09dcb162903a6cdae6cdff3e02fabdf9a2e85325d170026f8",
-      "verified_at": "2026-12-29T07:16:25.296Z",
+      "content_hash": "2095df214162010ce00abdb3c5f74915d83eb16773071897e17a3ba15b80e611",
+      "verified_at": "2026-12-31T07:52:38.323Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T07:16:25.296Z"
+      "last_updated": "2026-12-31T07:52:38.323Z"
     },
     "jpush/aurora-imui": {
       "repository": "jpush/aurora-imui",
@@ -11286,14 +11286,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-databendlabs-databend",
-      "content_hash": "c0d6a01327a193e3a0efecdfbcecc27286ca321c64c62cb13c00f175f7178f8a",
-      "verified_at": "2026-12-29T20:25:39.415Z",
+      "content_hash": "11d554f6ec142102ac537f03a5780089af76488dd09864923b298bce98cf6e4c",
+      "verified_at": "2026-12-31T07:52:52.727Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T20:25:39.415Z"
+      "last_updated": "2026-12-31T07:52:52.727Z"
     },
     "atanunq/viu": {
       "repository": "atanunq/viu",
@@ -18471,14 +18471,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-videorebirthai-hyperflow-h3-flash",
-      "content_hash": "65ae38f1c98343684504b3389177962a50c6d82fc8039528a1ef75d40564be30",
-      "verified_at": "2026-12-23T02:32:04.032Z",
+      "content_hash": "acd1466e0a479a6642f535c78b5783d1c601d608ca60971d7586f78337c9d403",
+      "verified_at": "2026-12-31T07:52:36.391Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T02:32:04.032Z"
+      "last_updated": "2026-12-31T07:52:36.391Z"
     },
     "Comfy-Org/MiniMax-H3-Image": {
       "repository": "Comfy-Org/MiniMax-H3-Image",

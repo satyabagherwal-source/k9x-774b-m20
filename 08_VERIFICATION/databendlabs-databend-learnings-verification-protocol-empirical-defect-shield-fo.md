@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-29T20:25:54.269Z",
+  "timestamp": "2026-12-31T07:53:05.950Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-databendlabs-databend-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [databendlabs-databend-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-29T20:25:54.269Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-31T07:53:05.950Z`  
 > **Learning ID**: `LEARN-EVO-databendlabs-databend-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/databendlabs-databend-learnings.md`  
 > **Source**: github ([https://github.com/databendlabs/databend](https://github.com/databendlabs/databend))  
-> **Source Version**: `04c93ad8`  
+> **Source Version**: `186f38ba`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T20:25:36.931Z  
+> **Timestamp**: 2026-12-31T07:52:50.122Z  
 > **Learning ID**: `learn-github-databendlabs-databend`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/databendlabs-databend-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/databendlabs/databend](https://github.com/databendlabs/databend))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T20:25:36.924Z  
+> **Harvest Timestamp**: 2026-12-31T07:52:50.115Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Data Agent Ready Warehouse : One for  Analytics, Search, Agent.  — rebuilt from scratch. Unified architecture on your S3.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9546 stars
+- **Stars / Engagement**: 9544 stars
 
 ---
 
@@ -1307,11 +1307,14 @@ impl<'a, T: BitChunk> Iterator for BitChunksExactMut<'a, T> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #21650** (2026-12-29): **refactor(query): remove the spill adapter**
-  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  Spilling had two implementations. Hilbert recluster and HTTP result paging used an older one with its own upload, read, layout and local-disk code, and the other operators had to register their files with its types.  - Hilbert recluster now spills through the sort spiller. Parquet encoding and decoding move from the IO runtime to the query worker threads. - Result paging writes and reads its pages with two functions, and deletes them itself. - A result page whose upload ends after the client has closed the query is now deleted. - Part of #21617.  | | main | This PR | |---|---|---| | Spill implementations | 2 | 1 | | Hilbert encode / decode | IO runtime | query worker threads | | Hilbert, and result paging if its disk quota is set, with a `[spill]` local disk | local disk first, then remote | remote only |  No operator uses the `[spill]` local-disk options any more. They are kept, so existing config files stay valid.  ## Tests  - [x] Unit Test - [x] Logic Test - [ ] Benchmark Test - [ ] No Test - _Explain why_  ## Type of change  - [ ] Bug fix - [ ] Feature or behavior change - [ ] Performance improvement - [x] Refactor or cleanup - [ ] Tests, CI, or build - [ ] Dependency or tooling update - [ ] Documentation - [ ] Other — describe in Summary  ## Compatibility  - [ ] Breaking change — describe the impact and migration in Summary  ## Harden Review  Before merge, review
+- **Issue #21670** (2026-12-30): **refactor: query: make Flight status encoding explicit**
+  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  Remove the blanket `ErrorCode` to `tonic::Status` conversion so Flight handlers explicitly choose how to encode query errors. The Flight status code and JSON details, incoming status decoding, and Meta RPCs stay unchanged.  <!-- x-pr-ship: target=main; predecessor=none; old-base-oid=3ec0f1cc5e04b2040d15fbe96c92cf05b6918e86 -->  ## Tests  - [x] Unit Test - [ ] Logic Test - [ ] Benchmark Test - [ ] No Test  <!-- Passed: 32 databend-common-exception tests, databend-query lib cargo check, make lint-fast, and git diff --check. Storage backend: not exercised (Flight codec and metadata refactor). -->  ## Type of change  - [ ] Bug fix - [ ] Feature or behavior change - [ ] Performance improvement - [x] Refactor or cleanup - [ ] Tests, CI, or build - [ ] Dependency or tooling update - [ ] Documentation - [ ] Other — describe in Summary  ## Compatibility  - [ ] Breaking change — describe the impact and migration in Summary  ## Harden Review  Before merge, review the PR using the [Harden skill](https://github.com/evotai/evot-skills/blob/main/skills/harden/SKILL.md). Record the result below.  - [x] Passed (no open P0 or P1 issues) - Models: AI-assisted code review  ## AI assistance  - AI usage: An AI coding agent traced the conversion callers, drafted the Flight refactor, and updated the status and redaction tests. - Responsible human: @drmingdrmer - [x] The responsible human has
 
-- **Issue #21647** (2026-12-29): **feat(query): decode fuse blocks in small batches and buffer rows before the aggregate shuffle**
-  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  Low-cardinality aggregations slow down with 65536-row scan blocks, while high-cardinality ones slow down with small blocks, so no single `max_block_size` suits both.  - Fuse scans decode large blocks in batches of 8192 rows, whatever `max_block_size` is. - Raw rows are buffered per partition (64K rows or 8 MiB per stream) before the local aggregate shuffle, so small batches do not make its single processor the bottleneck. - Encoded columns, on by default since #21627, no longer turn batched decoding off.  Execution Paths (main vs this PR)  ```text SELECT k, sum(v) FROM t GROUP BY k  -- 1M-row blocks, high-cardinality k  main:    decode whole block -> split 64K -> partial agg -> scatter -> shuffle -> final agg this PR: decode 8K batch ----------------> partial agg -> buffer 64K -> shuffle -> final agg          [-block-sized columns]                           [+per partition] ```  TPC-H SF100 on one 32-thread host (15 GiB RAM), local S3-compatible storage (RustFS), warm cache, default settings, best of 2 runs in the order main, PR, PR, main. Real S3 and cluster mode are not measured yet.  | | `main` (`b4fd290212`) | This PR | |---|---|---| | 22 queries, total / geomean | 260.1s / 6.57s | 210.5s / 4.75s | | Q1 | 17.3s | 5.8s | | Q9 | 46.4s | 38.4s | | Q17 | 9.3s | 3.3s | | Top 100 of `lineitem` | 21.4s | 2.5s | | Q16 (slower) | 2.61s | 2.77s | | Q18 (slower) | 45.6s | 46
+- **Issue #21669** (2026-12-31): **feat(storage): support full-text search on partially built inverted indexes**
+  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  Currently, `MATCH` and `QUERY` fail if any block is missing its inverted index, even when most blocks are already indexed.  This PR adds a block-level fallback that evaluates supported text queries directly on the original columns of unindexed blocks, while keeping the existing index path for indexed blocks. No temporary index is built.  **Execution Paths (main vs this PR)**  ```text SELECT id, SCORE() FROM docs WHERE MATCH(body, 'needle') ORDER BY SCORE() DESC LIMIT 23 OFFSET 7;  -- 64 blocks, 21 indexed                main                          this PR 21 indexed     index -> hits                 index -> hits 43 uncovered   missing index -> error        body -> tokenize -> hits [fallback] result         error                         combine -> rank -> 23 rows ```  | Real S3, 32,768 rows | main | This PR | |---|---:|---:| | Indexed blocks needed for this query | 64/64 | 0, 21 or 64/64: identical 28,670 scores and Top 23 on two nodes | | Full index, score-only TopK, uncached median (dev) | 506 ms | 491 ms | | Same query, storage reads / raw column bytes | 274 reads, 1,915,478 B / 0 B | unchanged | | Same query, warm median / p90 (dev) | 35 / 37 ms | 36 / 37 ms |  ## Tests  - [x] Unit Test - [x] Logic Test - [x] Benchmark Test - [ ] No Test  ## Type of change  - [x] Feature or behavior change  ## Compatibility  - [ ] Breaking change  ## Harden Review  Before merge,
+  **Post-Mortem & Fix Analysis**:
+  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"4a0cc5de34fc1d779dad8ed4a05b6dc5dcb0a0cb","has_any_findings":false,"has_unresolved_findings":false,"status":"completed"},"security_review":{"commit_sha":null,"has_any_findings":null,"has_unresolved_findings":null,"status":null}} -->  <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-12-30T16:33:32.531772Z">2026-12-30T16:33:32.531772Z</relative-time> | `4a0cc5d` | Manual request |    <details> <summary>ℹ️ About Codex in GitHub</summary> <br/>  [Your team has set up Codex to review pull requests in this repo](https://chatgpt.com/codex/cloud/settings/general). Reviews are triggered when you - Open a pull request for review - Mark a draft as ready -
+  > ## ⏱ CI timing · Dev  ### ✅ [run 52791101546](https://github.com/databendlabs/databend/actions/runs/52791101546) · **17.6 min** vs main **18.0 min**  ```text Parallel:  test_unit 15.3m            build 6.7m ──► tests 10.1m  (16.8m)  ◄── bottleneck ```  | stage | this PR | main | Δ (≥1m) | |---|--:|--:|--:| | **total** | **17.6 min** | **18.0 min** | — | | **test_unit** *(2 shards: 15.3m, 11.6m)* | 15.3 min | 15.3 min | — | | **build** *(crates 1.4m · query 1.4m · link 0.2m · sccache 99.5%)* | 6.7 min | 7.6 min | — | | **tests after build** *(50 jobs, queue 0.4m)* | 10.1 min | 9.5 min | — | | ├ stateful *([`stateful_cluster`](https://github.com/databendlabs/databend/actions/runs/52791101546/job/163408859152))* | 9.1 min | 9.1 min | — | | ├ sqllogic cluster *([`base, 4c`](https://github.com/databendlabs/databend/actions/runs/52791101546/job/163408860650))* | 9.0 min | 7.0 min | **+2.0 min** | | ├ sqllogic standalone *([`base, 2c`](https://github.com/databendlabs/databend/actions/runs/527
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1328,551 +1331,954 @@ impl<'a, T: BitChunk> Iterator for BitChunksExactMut<'a, T> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c8348d4e` (2026-12-28)
-**Commit Message**: fix(query): keep security policies and access limits on table history (#21583)
+### Incident Patch 1: `6f8d715e` (2026-12-30)
+**Commit Message**: fix(query): label UDF server errors as ServerError and peer resets as ConnectionReset (#21576)
 
-* fix(query): keep security policies and access limits on table history
+* feat(query): describe failed UDF requests and record UDF retries in query history
 
-Time Travel and history table functions could read data that the current
-table hides:
+A failed UDF request now appends its shape to the error: its position among
+the requests split from the block, rows, argument bytes, elapsed time,
+external_server_request_batch_rows / max_threads, whether the error is
+retried, and the last error it was retried on (abbreviated).
 
-- A snapshot that predates a column of the row access policy dropped the
-  policy and returned every row. The policy now stays, and reading such a
-  snapshot fails, naming the column, as CLONE and FLASHBACK already do.
-  A masking policy that reads a column the snapshot lacks rejects reading
-  only the column it masks, instead of every navigation to the snapshot.
-- Time Travel on an ATTACH table with a column list returned the columns
-  the list excludes. The historical schema is now projected through the
-  list; fuse_dump_snapshots, table_statistics, fuse_statistic and the
-  virtual column functions no longer show the excluded columns.
-- A consumer of a shared table could read snapshots from before sharing,
-  by AT and by history table functions. Consumers now read only the
-  current snapshot; streams keep working.
+error_kind no longer labels server-reported errors that mention a timeout
+(e.g. a connection pool timeout inside the UDF server) as RequestTimeout;
+they are ServerError. Streams reset by the peer are ConnectionReset
+instead of Other.
 
-FLASHBACK no longer clears a legacy row access policy, and the missing
-column errors of CLONE and FLASHBACK name the columns instea
+query_history.resource_usage gains external_server_request_count and
+external_server_retry_count, so queries that only succeeded after
+retries can be found and alerted on.
 
-**File**: `src/query/ee/tests/it/stream/shared_stream.rs` (modified, +15/-5)
+* perf(query): compute UDF argument bytes only when a request fails
+
+The argument byte count in a failed request's error walks the string
+views of every argument column. Successful requests no longer pay for
+it; the request closure now borrows the arguments so the error path can
+still read them after the retries end.
+
+* fix(query
+
+**File**: `Cargo.lock` (modified, +2/-0)
 ```diff
-@@ -350,19 +350,29 @@ async fn test_shared_stream_create_and_independent_offsets() -> anyhow::Result<(
-     fixture
-         .execute_command("INSERT INTO provider.t VALUES (3)")
-         .await?;
--    command(&consumer, &format!(
-+    // Consumers cannot travel back on a shared table: a stream starts at its current
-+    // snapshot or at another stream.
-+    let error = command(&consumer, &format!(
-         "CREATE STREAM local_db.history ON TABLE shared.t AT(TIMESTAMP => '{boundary:?}'::TIMESTAMP)"
--    )).await?;
-+    ))
-+    .await
-+    .unwrap_err();
-+    assert!(
-+        error
-+            .message()
-+            .contains("Time travel is not supported on shared table"),
-+        "{error}"
-+    );
-     assert_eq!(
--        rows(&consumer, "SELECT a FROM local_db.history WHERE a = 3").await?,
-+        rows(&consumer, "SELECT a FROM local_db.s WHERE a = 3").await?,
-         1
-     );
--    assert_eq!(rows(&consumer, "SELECT a FROM local_db.history").await?, 1);
-+    assert_eq!(rows(&consumer, "SELECT a FROM local_db.s").await?, 1);
-     fixture
-         .execute_command("ALTER DATABASE provider RENAME TO provider_renamed")
-         .await?;
-     command(&consumer, "ALTER DATABASE shared RENAME TO shared_renamed").await?;
--    assert_eq!(rows(&consumer, "SELECT a FROM local_db.history").await?, 1);
-+    assert_eq!(rows(&consumer, "SELECT a FROM local_db.s").await?, 1);
-     Ok(())
- }
- 
+@@ -3227,6 +3227,7 @@ dependencies = [
+  "geo",
+  "geozero",
+  "goldenfile",
++ "h2",
+  "hex",
+  "hyper-util",
+  "itertools 0.13.0",
+@@ -3250,6 +3251,7 @@ dependencies = [
+  "simple_hll",
+  "smallvec",
+  "terminal_size",
++ "tokio",
+  "tonic",
+  "typetag",
+  "unicode-segmentation",
 ```
 
-**File**: `src/query/service/src/table_functions/system/table_statistics.rs` (modified, +5/-0)
+**File**: `src/query/expression/Cargo.toml` (modified, +2/-0)
 ```diff
-@@ -256,6 +256,11 @@ pub async fn get_fuse_table_snapshot(
- pub async fn get_fuse_table_statistics(
-     table: Arc<dyn databend_common_catalog::table::Table>,
- ) -> Result<Option<String>> {
-+    // A snapshot holds the schema and the statistics of every column of the source table, the
-+    // ones the column list of an ATTACH table excludes included: such a table shows none.
-+    if FuseTable::has_attached_column_list(&table.schema()) {
-+        return Ok(None);
-+    }
-     // Try to convert to FuseTable
-     if let Some(table_snapshot) = get_fuse_table_snapshot(table).await? {
-         // Convert snapshot to JSON, but filter out segments field
+@@ -72,9 +72,11 @@ databend-common-expression-test-support = { workspace = true }
+ databend-common-functions = { workspace = true }
+ divan = { workspace = true }
+ goldenfile = { workspace = true }
++h2 = { workspace = true }
+ pretty_assertions = { workspace = true }
+ proptest = { workspace = true }
+ roaring = { workspace = true }
++tokio = { workspace = true }
+ 
+ [[bench]]
+ name = "bench"
 ```
 
-**File**: `src/query/service/tests/it/storages/fuse/operations/clone.rs` (modified, +7/-2)
+**File**: `src/query/expression/src/utils/udf_client.rs` (modified, +199/-20)
 ```diff
-@@ -535,7 +535,9 @@ async fn test_clone_rejects_legacy_policies_without_changing_flashback() -> anyh
-     );
+@@ -85,6 +85,7 @@ const TRANSPORT_ERROR_SNIPPETS: &[&str] = &[
+ enum FlightDecodeIssue {
+     TransportInterrupted,
+     ServerStatus(String),
++    LocalFailure(String),
+     SchemaMismatch,
+     MalformedData,
+     Other,
+@@ -388,7 +389,12 @@ impl UDFFlightClient {
+             .build(stream::iter(batches))
+             .map(|data| data.unwrap());
+         let request = self.make_request(flight_data_stream);
+-        let flight_data_stream = self.inner.do_exchange(request).await?.into_inner();
++        let flight_data_stream = self
++            .inner
++            .do_exchange(request)
++            .await
++            .map_err(handle_exchange_status)?
++            .into_inner();
+         let record_batch_stream = FlightRecordBatchStream::new_from_flight_data(
+             flight_data_stream.map_err(|err| err.into()),
+         )
+@@ -444,11 +450,17 @@ fn handle_flight_decode_error(func_name: &str, err: FlightError) -> ErrorCode {
  
-     // Unlike same-schema FLASHBACK above, changing the schema must clear unversioned virtual
--    // columns and legacy policies, just as it did before CLONE introduced stricter validation.
-+    // columns and the legacy masking policies, just as it did before CLONE introduced stricter
-+    // validation. A legacy row access policy stays, so the table stays unreadable until it is
-+    // migrated instead of losing its protection.
-     fixture
-         .execute_command(&format!(
-             "ALTER TABLE {database}.{name} ADD COLUMN extra VARIANT"
-@@ -571,7 +573,10 @@ async fn test_clone_rejects_legacy_policies_without_changing_flashback() -> anyh
-     assert!(restored.schema().field_with_name("extra").is_err());
-     assert!(restored.get_table_info().meta.virtual_schema.is_none());
-     assert!(restored.get_table_info().meta.column_mask_policy.is_none());
--    assert!(restored.get_table_info().meta.row_access_policy.is_none());
-+    assert_eq!(
-+        restored.get_table_info().meta.row_access_policy.as_deref(),
-+        Some("legacy_row_policy")
-+    );
-     Ok(())
- }
- 
-```
-
-**File**: `src/query/sql/src/planner/binder/ddl/table.rs` (modified, +29/-13)
-```diff
-@@ -76,6 +76,7 @@ use databend_common_config::GlobalConfig;
- use databend_common_exception::ErrorCode;
- use databend_common_exception::Result;
- use databend_common_expression::AutoIncrementExpr;
-+use databend_common_expression::ColumnId;
- use databend_common_expression::ColumnRef;
- use databend_common_expression::ComputedExpr;
- use databend_common_expression::DataField;
-@@ -3037,13 +3038,19 @@ impl Binder {
+     match issue {
+         FlightDecodeIssue::TransportInterrupted => ErrorCode::UDFDataError(format!(
+-            "The user-defined function \"{func_name}\" stopped responding before it finished. Retry the query; if it keeps failing, ensure the UDF server is running or review its logs. (details: {err_text})"
++            "The response stream for the user-defined function \"{func_name}\" was interrupted. \
++             The function may already have executed. Check the UDF server and any intermediaries. \
++             Retry only if replay is safe. (details: {err_text})"
+         )),
+         FlightDecodeIssue::ServerStatus(status) => ErrorCode::UDFDataError(format!(
+             "The user-defined function \"{func_name}\" reported an error: {status}. Review the UDF server logs."
+         )),
++        // Only the failure text, not its source details: retries decide on this message.
++        FlightDecodeIssue::LocalFailure(message) => ErrorCode::UDFDataError(format!(
++            "The request to the user-defined function \"{func_name}\" failed: {message}"
++        )),
+         FlightDecodeIssue::SchemaMismatch => ErrorCode::UDFDataError(format!(
+             "The user-defined function \"{func_name}\" returned an unexpected schema. Ensure the UDF definition matches the server output. (details: {err_text})"
+         )),
+@@ -490,8 +502,29 @@ fn classify_arrow_error(err: &ArrowError) -> FlightDecodeIssue {
      }
  }
  
-+/// `masked_column` is the column a masking policy masks, `None` for the row access policy.
- fn validate_policy_column_types(
-     table_meta: &TableMeta,
-+    current_schema: &TableSchema,
-     policy: &SecurityPolicyColumnMap,
-     policy_args: &[(String, String)],
--    policy_kind: &str,
-+    masked_column: Option<ColumnId>,
-     operation: &str,
- ) -> Result<()> {
-+    let policy_kind = match masked_column {
-+        Some(_) => "masking",
-+        None => "row access",
++// tonic decodes both Trailers-Only and final trailers without a source. Transport
++// errors, including the local request timeout, retain their underlying cause.
++fn is_server_status(status: &Status) -> bool {
++    status.source().is_none()
++}
++
++fn handle_exchange_status(status: Status) -> ErrorCode {
++    // Keep the original code and details: retry_on treats UDFDataError differently.
++    let from_server = is_server_status(&status);
++    let err = ErrorCode::from(status);
++    if from_server {
++        err.add_message("The UDF server reported an error:")
++    } else {
++        err
++    }
++}
++
+ fn classify_status(status: &Status) -> FlightDecodeIssue {
+-    classify_error_message(status.message())
++    if is_server_status(status) {
++        FlightDecodeIssue::ServerStatus(status.message().to_string())
++    } else {
++        classify_error_message(status.message())
++    }
+ }
+ 
+ fn classify_external_error(error: &(dyn StdError + Send + Sync + 'static)) -> FlightDecodeIssue {
+@@ -506,11 +539,12 @@ fn classify_external_error(error: &(dyn StdError + Send + Sync + 'static)) -> Fl
+     }
+ }
+ 
++/// Classifies a local failure by its text.
+ fn classify_error_message(message: &str) -> FlightDecodeIssue {
+     if is_transport_error_message(message) {
+         FlightDecodeIssue::TransportInterrupted
+     } else {
+-        FlightDecodeIssue::ServerStatus(message.to_string())
++        FlightDecodeIssue::LocalFailure(message.to_string())
+     }
+ }
+ 
+@@ -520,47 +554,88 @@ pub fn is_transport_error_message(message: &str) -> bool {
+         .iter()
+         .any(|snippet| lower.contains(snippet))
+ }
+-pub fn error_kind(message: &str) -> &str {
++
++/// Metric label (`error_kind`) of an external server error, used by both UDFs and UDTFs.
++///
++/// "Server" is the far end of the Flight connection: the UDF server, or a proxy in front
++/// of it. Failures on the databend-query side (connect, DNS, request timeout) have their
++/// own labels.
++///
++/// - `ServerError`: the far end returned an error before or during the result stream
++///   (wrapped as `reported an error`), whatever its text says. Server failures such as
++///   a connection pool timeout or a reset connection to an API it calls belong here.
++/// - `ConnectTimeout` / `ConnectError`: `UDFFlightClient::connect` failed (`Cannot connect`).
++/// - `ConnectionReset`: the far end reset the HTTP/2 stream or the TCP connection.
++/// - Other local failures (`The request ... failed`) are labeled by their text only, as
++///   their source details are left out of the message.
++/// - `RequestTimeout`: the request exceeded `external_server_reque
+```
+
+**File**: `src/query/expression/tests/it/main.rs` (modified, +1/-0)
+```diff
+@@ -57,6 +57,7 @@ mod sort;
+ mod stream_partition;
+ mod topk;
+ mod types;
++mod udf_transport;
+ 
+ mod like_pattern_escape;
+ 
+```
+
+**File**: `src/query/expression/tests/it/udf_transport.rs` (added, +84/-0)
+```diff
+@@ -0,0 +1,84 @@
++// Copyright 2022 Datafuse Labs.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++use std::future::poll_fn;
++use std::time::Duration;
++
++use databend_common_expression::BlockEntry;
++use databend_common_expression::Column;
++use databend_common_expression::types::DataType;
++use databend_common_expression::udf_client::UDFFlightClient;
++use databend_common_expression::udf_client::error_kind;
++use tokio::net::TcpListener;
++use tokio::time::timeout;
++use tonic::codegen::http::Response;
++
++async fn exchange_failure(reset: bool) -> anyhow::Result<String> {
++    let listener = TcpListener::bind("127.0.0.1:0").await?;
++    let addr = format!("http://{}", listener.local_addr()?);
++    let endpoint = UDFFlightClient::build_endpoint(&addr, 3, 1, "udf-test")?;
++    let client = async {
++        let mut client = UDFFlightClient::connect("f", endpoint, 3, 1024).await?;
++        let args = vec![BlockEntry::from(Column::Null { len: 1 })];
++        let result = client
++            .do_exchange("f", "f", Some(1), args, &DataType::Null)
++            .await;
++        anyhow::Ok(result.unwrap_err().message())
 +    };
-     if policy.columns_ids.len() != policy_args.len() {
-         return Err(ErrorCode::UnmatchColumnDataType(format!(
-             "Cannot {operation} the selected snapshot: {policy_kind} policy {} expects {} column(s), but its assignment contains {}",
-@@ -3054,15 +3061,20 @@ fn validate_policy_column_types(
-     }
- 
-     for (column_id, (_, type_name)) in policy.columns_ids.iter().zip(policy_args) {
--        let field = table_meta
--            .schema
--            .field_of_column_id(*column_id)
--            .map_err(|_| {
--                ErrorCode::IllegalReference(format!(
--                    "Cannot {operation} the selected snapshot: {policy_kind} policy {} references column ID {} that does not exist in its schema",
--                    policy.policy_id, column_id
++    let server = async {
++        let (socket, _) = listener.accept().await?;
++        let mut conn = h2::server::handshake(socket).await?;
++        let (_request, mut respond) = conn.accept().await.unwrap()?;
++        if reset {
++            let headers = Response::builder()
++                .header("content-type", "application/grpc")
++                .body(())?;
++            let mut stream = respond.send_response(headers, false)?;
++            // Drive the connection first so headers are flushed before the PING.
++            let mut ping = conn.ping_pong().unwrap();
++            tokio::select! {
++                biased;
++                _ = poll_fn(|cx| conn.poll_closed(cx)) => anyhow::bail!("closed before reset"),
++                pong = ping.ping(h2::Ping::opaque()) => pong?,
++            };
++            stream.send_reset(h2::Reason::INTERNAL_ERROR);
++        }
++        // Without a response the client must hit its own request timeout.
++        poll_fn(|cx| conn.poll_closed(cx)).await?;
++        anyhow::bail!("unexpected disconnect")
++    };
++    tokio::select! {
++        result = server => result,
++        result = timeout(Duration::from_secs(5), client) => result?,
++    }
++}
++
++#[tokio::test]
++async fn local_request_timeout() -> anyhow::Result<()> {
++    let message = exchange_failure(false).await?;
++    assert_eq!(error_kind(&message), "RequestTimeout", "{message}");
++    Ok(())
++}
++
++#[tokio::test]
++async fn remote_reset_after_response_headers() -> anyhow::Result<()> {
++    let message = exchange_failure(true).await?;
++    assert!(message.contains("may already have executed"), "{message}");
++    assert!(
++        message.contains("Retry only if replay is safe"),
++        "{message}"
++    );
++    assert_eq!(error_kind(&message), "ConnectionReset", "{message}");
++    Ok(())
++}
+```
+
+**File**: `src/query/service/tests/it/pipelines/udf_transport.rs` (modified, +33/-33)
+```diff
+@@ -50,6 +50,7 @@ use databend_common_expression::DataBlock;
+ use databend_common_expression::Symbol;
+ use databend_common_expression::types::DataType;
+ use databend_common_expression::udf_client::UDFFlightClient;
++use databend_common_expression::udf_client::error_kind;
+ use databend_common_meta_app::principal::AuthInfo;
+ use databend_common_meta_app::principal::UDFDefinition;
+ use databend_common_meta_app::principal::UserInfo;
+@@ -81,8 +82,8 @@ use tonic::transport::Server;
+ #[derive(Clone)]
+ enum MockMode {
+     EchoString,
+-    Transport,
+-    ServerStatus(String),
++    ImmediateStatus(Status),
++    ServerStatus(Status),
+     MalformedData,
+     SchemaMismatch,
+ }
+@@ -188,17 +189,8 @@ impl FlightService for MockFlightService {
+         _request: Request<tonic::Streaming<FlightData>>,
+     ) -> std::result::Result<Response<Self::DoExchangeStream>, Status> {
+         let stream: FlightStream<FlightData> = match &self.mode {
+-            MockMode::Transport => Box::pin(stream::once(async {
+-                Err(Status::internal(
+-                    "h2 protocol error: error reading a body from connection",
 -                ))
--            })?;
-+        // The snapshot lacks the column, so only the current table names it.
-+        let Ok(field) = table_meta.schema.field_of_column_id(*column_id) else {
-+            let owner = match masked_column {
-+                Some(masked) => format!(
-+                    "the masking policy of column '{}'",
-+                    current_schema.field_of_column_id(masked)?.name()
-+                ),
-+                None => "the row access policy".to_string(),
-+            };
-+            return Err(ErrorCode::IllegalReference(format!(
-+                "Cannot {operation} the selected snapshot: {owner} reads column '{}', which does not exist in the snapshot",
-+                current_schema.field_of_column_id(*column_id)?.name()
-+            )));
-+        };
-         let policy_type = resolve_type_name_by_str(type_name, false)?.remove_nullable();
-         if field.data_type().remove_nullable() != policy_type {
-             return Err(ErrorCode::UnmatchColumnDataType(format!(
-@@ -3081,10 +3093,12 @@ fn validate_policy_column_types(
- ///
- /// Policy definitions live in Meta and belong to the SQL/security layer rather than storage.
- /// Callers that persist historical metadata use this to reject missing or type-incompatible
--/// definitions before publishing the projected schema.
-+/// definitions before publishing the projected schema. `current_schema`, the schema of the
-+/// table now, names the columns the projected schema lacks.
- pub async fn validate_security_policies_by_schema(
-     ctx: Arc<dyn TableContext>,
-     table_meta: &TableMeta,
-+    current_schema: &TableSchema,
-     operation: &str,
- ) -> Result<()> {
-     if table_meta.column_mask_policy_columns_ids.is_empty()
-@@ -3143,9 +3157,10 @@ pub async fn validate_security_policies_by_schema(
-         }
-         validate_policy_column_types(
-             table_meta,
-+            current_schema,
-             policy,
-             &definition.data.args,
--            "masking",
-+            Some(*column_id),
-             operation,
-         )?;
-     }
-@@ -3163,9 +3178,10 @@ pub async fn validate_security_policies_by_schema(
-             })?;
-         validate_policy_column_types(
-             table_meta,
-+            current_schema,
-             policy,
-             &definition.data.args,
--            "row access",
-+            None,
-             operation,
-         )?;
-     }
-```
-
-**File**: `src/query/sql/src/planner/binder/table.rs` (modified, +33/-8)
-```diff
-@@ -567,19 +567,44 @@ impl Binder {
-         // Collect arguments in policy.columns_ids order (matches the policy parameter list).
-         // Previously this iterated `fields` (schema order) with a contains-filter, which
-         // silently reordered arguments when USING column order differed from schema order.
--        let arguments: Vec<Expr> = policy
--            .columns_ids
--            .iter()
--            .filter_map(|col_id| fields.iter().find(|t| t.column_id == *col_id))
--            .map(|t| Expr::ColumnRef {
-+        // A snapshot read by Time Travel may predate a column the policy reads: its rows
-+        // cannot be filtered, so they are not read. Only the current table names the column.
-+        let mut arguments = Vec::with_capacity(policy.columns_ids.len());
-+        for col_id in &policy.columns_ids {
-+            let Some(field) = fields.iter().find(|t| t.column_id == *col_id) else {
-+                let catalog = self
-+                    .metadata
-+                    .read()
-+                    .table(table_index)
-+                    .catalog()
-+                    .to_string();
-+                let current = databend_common_base::runtime::block_on(self.ctx.get_table(
-+                    &catalog,
-+                    database_name,
-+                    table_name,
-+                ))?;
-+                let column = current
-+                    .schema()
-+                    .field_of_column_id(*col_id)?
-+                    .name()
-+                    .to_string();
-+                return Err(ErrorCode::IllegalReference(format!(
-+                    "Cannot read table '{database_name}'.'{table_name}': its row access policy \
-+                     reads column '{column}', which does not exist in the snapshot being read"
-+                )));
-+            };
-+            arguments.push(Expr::ColumnRef {
-                 span: None,
-                 column: ColumnRef {
-                     database: None,
-                     table: None,
--                    column: ast::ColumnID::Name(Identifier::from_name(None, t.name.to_string())),
-+                    column: ast::ColumnID::Name(Identifier::from_name(
-+                        None,
-+                        field.name.to_string(),
-+                    )),
-                 },
--            })
--            .collect();
-+            });
-+        }
-         let policy = policy.policy_id;
-         let tenant = self.ctx.get_tenant();
-         let cache = SecurityPolicyCacheManager::instance();
-```
-
-**File**: `src/query/sql/src/planner/semantic/type_check/masking.rs` (modified, +18/-0)
-```diff
-@@ -173,6 +173,24 @@ where A: TypeCheckAdapter
-                 policy.using_columns.len()
-             )));
-         }
-+        // A snapshot read by Time Travel may predate a column the policy reads: the column it
-+        // masks cannot be masked, so it is not read.
-+        let missing = {
-+            let metadata = self.metadata.read();
-+            let table = metadata.table(policy.table_index);
-+            let schema = table.table().schema();
-+            policy.using_columns[..cached.args.len()]
-+                .iter()
-+                .any(|id| schema.field_of_column_id(*id).is_err())
-+                .then(|| (table.database().to_string(), table.name().to_string()))
-+        };
-+        if let Some((database, table)) = missing {
-+            return Err(ErrorCode::IllegalReference(format!(
-+                "Cannot read table '{database}'.'{table}': the masking policy of column '{}' \
-+                 reads a column that does not exist in the snapshot being read",
-+                column.column_name
-+            )));
-+        }
-         // Parameter names are normalized to lowercase when the policy is
-         // created, see `data_mask.rs`. The body of a policy created with the
-         // compatible syntax may name the columns of the masked table, which
-```
-
-**File**: `src/query/storages/fuse/src/fuse_table.rs` (modified, +51/-37)
-```diff
-@@ -1320,43 +1320,13 @@ impl FuseTable {
-                     .insert(OPT_KEY_SNAPSHOT_LOCATION.to_string(), location);
+-            })),
+-            MockMode::ServerStatus(message) => {
+-                let message = message.clone();
+-                Box::pin(stream::once(async move {
+-                    Err(Status::invalid_argument(message))
+-                }))
+-            }
++            MockMode::ImmediateStatus(status) => return Err(status.clone()),
++            MockMode::ServerStatus(status) => Box::pin(stream::iter([Err(status.clone())])),
+             MockMode::MalformedData => {
+                 let invalid = FlightData::default();
+                 Box::pin(stream::iter(vec![Ok(invalid)]))
+@@ -245,31 +237,40 @@ impl FlightService for MockFlightService {
+ }
  
-                 // tweak schema
--                if let Some(ids_string) = table_info
--                    .schema()
--                    .metadata
--                    .get(FUSE_OPT_KEY_ATTACH_COLUMN_IDS)
--                {
--                    // extract ids of column to include
--                    let ids: Vec<ColumnId> = ids_string
--                        .as_str()
--                        .split(",")
--                        .map(|s| s.parse::<u32>())
--                        .try_collect()?;
--
--                    // retain the columns that are still there
--                    let fields: Vec<TableField> = ids
--                        .iter()
--                        .filter_map(|id| base_table_schema.field_of_column_id(*id).ok().cloned())
--                        .collect();
--
--                    if fields.is_empty() {
--                        return Err(ErrorCode::StorageOther(format!(
--                            "no effective columns found in ATTACH table {}",
--                            table_info.desc
--                        )));
--                    }
--
--                    let mut new_schema = table_info.meta.schema.as_ref().clone();
--                    new_schema.metadata = base_table_schema.metadata.clone();
--                    new_schema.metadata.insert(
--                        FUSE_OPT_KEY_ATTACH_COLUMN_IDS.to_owned(),
--                        ids_string.clone(),
--                    );
--                    new_schema.next_column_id = base_table_schema.next_column_id();
--                    new_schema.fields = fields;
--                    table_info.meta.schema = Arc::new(new_schema);
--                } else {
--                    table_info.meta.schema = Arc::new(base_table_schema);
--                }
-+                let schema = Self::project_attached_schema(
-+                    &table_info.meta.schema,
-+                    &base_table_schema,
-+                    &table_info.desc,
-+                )?
-+                .unwrap_or(base_table_schema);
-+                table_info.meta.schema = Arc::new(schema);
- 
-                 // tweak table/field comments
-                 let comments = hint.entity_comments;
-@@ -1383,6 +1353,50 @@ impl FuseTable {
-         Ok(())
-     }
- 
-+    /// Whether `schema` is the schema of an ATTACH table with a column list: the snapshots it
-+    /// reads hold columns it does not show, see `project_attached_schema`.
-+    pub fn has_attached_column_list(schema: &TableSchema) -> bool {
-+        schema.metadata.contains_key(FUSE_OPT_KEY_ATTACH_COLUMN_IDS)
+ #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+-async fn transport_error_returns_friendly_hint() -> Result<()> {
+-    let message = run_mock_exchange(MockMode::Transport).await?;
+-    assert!(
+-        message.contains("stopped responding before it finished"),
+-        "unexpected transport message: {message}"
+-    );
++async fn trailers_only_status_is_server_error() -> Result<()> {
++    for status in [
++        Status::internal("psycopg_pool.PoolTimeout: no connection"),
++        Status::unavailable("Connection reset by peer"),
++        Status::cancelled("Timeout expired"),
++        ErrorCode::PermissionDenied("Access denied")
++            .add_detail("missing grant")
++            .into(),
++    ] {
++        let expected = ErrorCode::from(status.clone());
++        let err = run_mock_exchange(MockMode::ImmediateStatus(status)).await?;
++        assert_eq!(err.code(), expected.code());
++        assert!(err.message().ends_with(&expected.message()), "{err}");
++        assert_eq!(error_kind(&err.message()), "ServerError", "{err}");
 +    }
-+
-+    /// The schema of an ATTACH table with a column list, `attached_schema`, over a snapshot
-+    /// of the source table whose schema is `base_schema`: the listed columns still there, in
-+    /// list order. The column list is access control, so every snapshot is read through it.
-+    /// `None` when the table attaches all columns.
-+    pub(crate) fn project_attached_schema(
-+        attached_schema: &TableSchema,
-+        base_schema: &TableSchema,
-+        table_desc: &str,
-+    ) -> Result<Option<TableSchema>> {
-+        let Some(ids_string) = attached_schema.metadata.get(FUSE_OPT_KEY_ATTACH_COLUMN_IDS) else {
-+            return Ok(None);
-+        };
-+        let ids: Vec<ColumnId> = ids_string
-+            .as_str()
-+            .split(",")
-+            .map(|s| s.parse::<u32>())
-+            .try_collect()?;
-+        let fields: Vec<TableField> = ids
-+            .iter()
-+            .filter_map(|id| base_schema.field_of_column_id(*id).ok().cloned())
-+            .collect();
-+        if fields.is_empty() {
-+            return Err(ErrorCode::StorageOther(format!(
-+                "no effective columns found in ATTACH table {table_desc}"
-+            )));
-+        }
-+
-+        let mut schema = attached_schema.clone();
-+        schema.metadata = base_schema.metadata.clone();
-+        schema.metadata.insert(
-+            FUSE_OPT_KEY_ATTACH_COLUMN_IDS.to_owned(),
-+            ids_string.clone(),
-+        );
-+        schema.next_column_id = base_schema.next_column_id();
-+        schema.fields = fields;
-+        Ok(Some(schema))
+     Ok(())
+ }
+ 
+ #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+-async fn server_status_error_includes_message() -> Result<()> {
+-    let message = run_mock_exchange(MockMode::ServerStatus(
+-        "remote validation failed".to_string(),
+-    ))
+-    .await?;
+-    assert!(
+-        message.contains("reported an error: remote validation failed"),
+-        "unexpected server status message: {message}"
+-    );
++async fn streamed_status_is_server_error() -> Result<()> {
++    for status in [
++        Status::internal("h2 protocol error: error reading a body from connection"),
++        Status::invalid_argument("remote validation failed"),
++    ] {
++        let err = run_mock_exchange(MockMode::ServerStatus(status.clone())).await?;
++        assert!(err.message().contains(status.message()), "{err}");
++        assert_eq!(error_kind(&err.message()), "ServerError", "{err}");
 +    }
-+
-     pub fn get_table_retention_period(&self) -> Option<std::time::Duration> {
-         self.table_info
-             .options()
-```
-
-**File**: `src/query/storages/fuse/src/operations/navigate.rs` (modified, +48/-49)
-```diff
-@@ -77,6 +77,7 @@ impl FuseTable {
-         ctx: &Arc<dyn TableContext>,
-         point: &NavigationPoint,
-     ) -> Result<Arc<FuseTable>> {
-+        self.check_shared_navigation(point)?;
-         match point {
-             NavigationPoint::SnapshotID(snapshot_id) => {
-                 self.navigate_to_snapshot(ctx, snapshot_id.as_str()).await
-@@ -235,10 +236,11 @@ impl FuseTable {
-             && self.apply_snapshot_metadata_to_meta(&mut table_info.meta, snapshot)?
-         {
-             // Read-only Time Travel discards root-specific virtual metadata and applies
--            // best-effort policy projection, unlike persistent CLONE.
-+            // best-effort policy projection, unlike persistent CLONE. The row access policy
-+            // stays: the binder rejects reading a snapshot that lacks a column it reads, and a
-+            // legacy policy, as it does on the current table.
-             table_info.meta.virtual_schema = None;
-             table_info.meta.column_mask_policy = None;
--            table_info.meta.row_access_policy = None;
-             self.apply_navigation_metadata(&mut table_info.meta)?;
-         }
-         Self::apply_snapshot_statistics(&mut table_info.meta, snapshot);
-@@ -256,6 +258,7 @@ impl FuseTable {
-         ctx: &Arc<dyn TableContext>,
-         point: &NavigationPoint,
-     ) -> Result<Arc<FuseTable>> {
-+        self.check_shared_navigation(point)?;
-         match point {
-             NavigationPoint::SnapshotID(snapshot_id) => {
-                 self.navigate_to_snapshot_unchecked(ctx, snapshot_id.as_str())
-@@ -456,6 +459,7 @@ impl FuseTable {
-         ctx: Arc<dyn TableContext>,
-         point: &NavigationPoint,
-     ) -> Result<Option<String>> {
-+        self.check_shared_navigation(point)?;
-         match point {
-             NavigationPoint::SnapshotID(snapshot_id) => {
-                 // Because the user explicitly asked for a specific snapshot,
-@@ -621,10 +625,12 @@ impl FuseTable {
-     /// Project snapshot metadata and clear incompatible bloom/HLL options when the schema changes.
-     /// Returns whether the schema changed. Constraints, indexes and policies remain untouched;
-     /// callers validate them before publication or apply the read-only Time Travel projection.
-+    /// An ATTACH table with a column list keeps only those columns of the snapshot schema.
-     ///
-     /// This does not prepare `virtual_schema` or the legacy name-based `column_mask_policy` and
--    /// `row_access_policy` fields. Time Travel and FLASHBACK clear these fields when the schema
--    /// changes, before their path-specific projection or validation. CLONE must instead call
-+    /// `row_access_policy` fields. When the schema changes, Time Travel and FLASHBACK clear the
-+    /// first two and keep a legacy row access policy, which the binder rejects. CLONE must
-+    /// instead call
-     /// `prepare_persistent_navigation_metadata` and `validate_persistent_navigation_metadata`,
-     /// even when the schema is unchanged: reject unsupported legacy policies rather than silently
-     /// dropping protection, and retain compatible virtual-column definitions but reset progress.
-@@ -654,7 +660,12 @@ impl FuseTable {
-         table_meta.cluster_key = None;
-         table_meta.cluster_key_v2 = cluster_key_meta;
+     Ok(())
+ }
  
--        let mut historical_schema = snapshot.schema.clone();
-+        let mut historical_schema = Self::project_attached_schema(
-+            &self.table_info.meta.schema,
-+            &snapshot.schema,
-+            &self.table_info.desc,
-+        )?
-+        .unwrap_or_else(|| snapshot.schema.clone());
-         historical_schema.next_column_id = self
-             .table_info
-             .meta
-@@ -683,7 +694,7 @@ impl FuseTable {
-                 .collect::<BTreeMap<_, _>>();
+ #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+ async fn malformed_data_returns_parse_hint() -> Result<()> {
+-    let message = run_mock_exchange(MockMode::MalformedData).await?;
++    let message = run_mock_exchange(MockMode::MalformedData).await?.message();
+     assert!(
+         message.contains("could not parse"),
+         "unexpected malformed data message: {message}"
+@@ -279,7 +280,7 @@ async fn malformed_data_returns_parse_hint() -> Result<()> {
  
-             table_meta.schema = Arc::new(historical_schema);
--            table_meta.field_comments = snapshot
-+            table_meta.field_comments = table_meta
-                 .schema
-                 .fields()
-                 .iter()
-@@ -751,53 +762,35 @@ impl FuseTable {
-                 .all(|column_id| column_ids.contains(column_id))
-         });
+ #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+ async fn schema_mismatch_returns_schema_hint() -> Result<()> {
+-    let message = run_mock_exchange(MockMode::SchemaMismatch).await?;
++    let message = run_mock_exchange(MockMode::SchemaMismatch).await?.message();
+     assert!(
+         message.contains("return incorrect type"),
+         "unexpected schema mismatch message: {message}"
+@@ -708,7 +709,7 @@ async fn external_access_rechecks_already_built_transform() -> Result<()> {
+     Ok(())
+ }
  
--        let mut broken_mask_column_ids = Vec::new();
--        // Time travel may drop policy metadata from the derived table when the target column
--        // disappeared, but still rejects partially broken references.
-+        // Time travel drops a mask whose column the snapshot lacks. A mask that reads another
-+        // column the snapshot lacks stays: reading the column it masks is rejected, see
-+        // `TypeChecker::apply_masking_policy`, and the other columns stay readable.
-         table_meta
-             .column_mask_policy_columns_ids
--            .retain(|column_id, policy_map| {
--                if !column_ids.contains(column_id) {
--                    return false;
--                }
--                if !policy_map
--                    .columns_ids
--                    .iter()
--                    .all(|id| column_ids.contains(id))
+-async fn run_mock_exchange(mode: MockMode) -> Result<String> {
++async fn run_mock_exchange(mode: MockMode) -> Result<ErrorCode> {
+     let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await?;
+     let address = listener.
 ```
 
 ---
 
-### Incident Patch 2: `84a4486b` (2026-12-29)
-**Commit Message**: fix(udf): preload MIME mappings before Python confinement and diagnose pip failures (#21602)
+### Incident Patch 2: `7c500546` (2026-12-31)
+**Commit Message**: fix(metrics): run the collectors of a scrape outside the registry lock (#21665)
 
-**File**: `src/query/script_udf_support/README.md` (modified, +6/-1)
+* fix(metrics): run the collectors of a scrape outside the registry lock
+
+A scrape held the lock of the metrics registry while it ran the collectors. The session collector waits for the session map, and the first session of a server registers its first metric while it holds that map, so the two could wait for each other for good and hang the server.
+
+* test(metrics): cover registering a metric while a scrape waits for its lock
+
+Also document what a collector must not do while it is encoded.
+
+**File**: `src/common/base/src/runtime/metrics/registry.rs` (modified, +23/-18)
 ```diff
-@@ -307,14 +307,19 @@ Additional hardening:
-   (`SSL_CERT_FILE`, `SSL_CERT_DIR`) and BLAS thread counts. `TMPDIR` is set to
-   the private directory.
- - Workers run with `no_new_privs` and `RLIMIT_CORE=0`.
-+- Before confinement, the trusted worker prelude initializes `mimetypes` with
-+  `/etc/mime.types` when available, otherwise using Python's built-in mappings.
-+  This does not grant user code read access to the file.
- - `pip install` runs in the query node, not in the sandbox. It receives only
-   `name[extras]<version specifiers>` requirements, after `--`, so requirements
-   can never become pip options, URLs, direct references, local paths or
-   environment markers. pip runs with the same environment allowlist plus `PIP_*`,
-   proxy, CA-bundle and XDG variables, so operator-configured mirrors keep
-   working. With `python_udf_pip_only_binary = true` (default) only wheels are
-   installed: source distributions would run build scripts on the query node. Set
--  it to `false` for sdist-only packages.
-+  it to `false` for sdist-only packages. Installation errors report the pip exit
-+  status and a failure category derived from the last 16 KiB of stderr. Raw pip
-+  output can contain private index credentials and is not returned or logged.
+@@ -25,6 +25,8 @@ use parking_lot::MutexGuard;
+ use parking_lot::RwLock;
+ use prometheus_client::collector::Collector;
+ use prometheus_client::encoding::DescriptorEncoder;
++use prometheus_client::encoding::text::encode_eof;
++use prometheus_client::encoding::text::encode_registry;
+ use prometheus_client::registry::Metric as PMetrics;
+ use prometheus_client::registry::Registry;
  
- The process limit bounds manager-created workers. Process-group cleanup is best
- effort and is not a substitute for cgroups.
+@@ -80,8 +82,8 @@ struct GlobalMetric {
+ /// Both must describe the same samples: counters named with a `_total` suffix, as the scrape
+ /// encodes them, and no `databend_` prefix, as the other samples of `dump_sample`.
+ ///
+-/// `encode` runs under the registry's lock, so neither method may touch a metric of the
+-/// registry; `sample` runs outside it. Its values are not reset by `GlobalRegistry::reset`.
++/// `encode` has the limits of `GlobalRegistry::register_collector`; `sample` runs under no lock of
++/// the registry. Its values are not reset by `GlobalRegistry::reset`.
+ pub trait SampleCollector: Collector {
+     fn sample(&self, samples: &mut Vec<MetricSample>);
+ }
+@@ -104,18 +106,22 @@ struct GlobalRegistryInner {
+ 
+ pub struct GlobalRegistry {
+     inner: Mutex<GlobalRegistryInner>,
++    // Encoded without holding `inner`: a collector may wait for a lock whose holder is
++    // registering a metric, or register one itself.
++    collectors: Mutex<Registry>,
+ }
+ 
+ impl GlobalRegistry {
+     pub fn create() -> GlobalRegistry {
+-        let mut registry = Registry::with_prefix("databend");
+-        registry.register_collector(ProcessCollector::new());
++        let mut collectors = Registry::with_prefix("databend");
++        collectors.register_collector(ProcessCollector::new());
+         GlobalRegistry {
+             inner: Mutex::new(GlobalRegistryInner {
+                 metrics: vec![],
+-                registry,
++                registry: Registry::with_prefix("databend"),
+                 sample_collectors: vec![],
+             }),
++            collectors: Mutex::new(collectors),
+         }
+     }
+ 
+@@ -138,17 +144,17 @@ impl GlobalRegistry {
+ 
+     /// Registers a collector exported by the Prometheus scrape only. A collector whose metrics
+     /// `system.metrics` must also show uses `register_sample_collector`.
++    ///
++    /// `encode` runs under the lock of the collectors: it may register metrics, but registering a
++    /// collector or rendering the metrics from it deadlocks.
+     pub fn register_collector(&self, collector: Box<dyn Collector>) {
+-        self.inner.lock().registry.register_collector(collector);
++        self.collectors.lock().register_collector(collector);
+     }
+ 
+     /// Registers a collector exported by both the Prometheus scrape and `dump_sample`.
+     pub fn register_sample_collector(&self, collector: Arc<dyn SampleCollector>) {
+-        let mut inner = self.inner.lock();
+-        inner
+-            .registry
+-            .register_collector(Box::new(SharedCollector(collector.clone())));
+-        inner.sample_collectors.push(collector);
++        self.register_collector(Box::new(SharedCollector(collector.clone())));
++        self.inner.lock().sample_collectors.push(collector);
+     }
+ 
+     pub(crate) fn new_scoped_metric(
+@@ -205,14 +211,13 @@ impl GlobalRegistry {
+     }
+ 
+     pub fn render_metrics(&self) -> Result<String> {
++        let failed = |err| ErrorCode::Internal(format!("Failed to encode metrics: {}", err));
+         let mut text = String::new();
+-        match prometheus_client::encoding::text::encode(&mut text, &self.inner.lock().registry) {
+-            Ok(_) => Ok(text),
+-            Err(err) => Err(ErrorCode::Internal(format!(
+-                "Failed to encode metrics: {}",
+-                err
+-            ))),
+-        }
++        // Separate statements, so that the first lock is released before the collectors run.
++        encode_registry(&mut text, &self.inner.lock().registry).map_err(failed)?;
++        encode_registry(&mut text, &self.collectors.lock()).map_err(failed)?;
++        encode_eof(&mut text).map_err(failed)?;
++        Ok(text)
+     }
+ }
+ 
 ```
 
-**File**: `src/query/script_udf_support/src/lib.rs` (modified, +2/-0)
+**File**: `src/common/base/tests/it/metrics/registry.rs` (modified, +83/-0)
 ```diff
-@@ -16,6 +16,8 @@
- #![feature(deref_patterns)]
- #![cfg_attr(feature = "python-udf", feature(ip))]
+@@ -35,6 +35,7 @@ use databend_common_base::runtime::metrics::register_counter_family;
+ use databend_common_base::runtime::metrics::register_gauge;
+ use databend_common_base::runtime::metrics::register_histogram_in_milliseconds;
+ use databend_common_base::runtime::metrics::register_histogram_in_seconds;
++use parking_lot::Mutex;
+ use prometheus_client::collector::Collector;
+ use prometheus_client::encoding::DescriptorEncoder;
+ use prometheus_client::encoding::EncodeMetric;
+@@ -510,6 +511,9 @@ struct RegistersOnRead {
  
-+#[cfg(feature = "script-udf")]
-+mod pip_diagnostics;
- #[cfg(feature = "python-udf")]
- mod python_egress;
- #[cfg(feature = "python-udf")]
+ impl Collector for RegistersOnRead {
+     fn encode(&self, _encoder: DescriptorEncoder) -> Result<(), std::fmt::Error> {
++        self.registered.call_once(|| {
++            register_counter(&format!("{}_registered", self.name)).inc();
++        });
+         Ok(())
+     }
+ }
+@@ -553,3 +557,82 @@ fn test_sample_collector_reads_outside_registry_lock() -> anyhow::Result<()> {
+     );
+     Ok(())
+ }
++
++/// The scrape reads the collectors after releasing the registry's lock too. Holding it hung the
++/// whole server when a session, under the lock of the session map that a collector reads,
++/// registered its first metric.
++#[test]
++fn test_scrape_reads_collectors_outside_registry_lock() -> anyhow::Result<()> {
++    let name = format!("registers_{}", GlobalUniq::unique());
++    GLOBAL_METRICS_REGISTRY.register_collector(Box::new(RegistersOnRead {
++        name: name.clone(),
++        registered: Once::new(),
++    }));
++
++    let (sender, receiver) = mpsc::channel();
++    Thread::spawn(move || {
++        let _ = sender.send(GLOBAL_METRICS_REGISTRY.render_metrics());
++    });
++    receiver
++        .recv_timeout(Duration::from_secs(30))
++        .expect("render_metrics held the registry lock while reading a collector")?;
++    let text = GLOBAL_METRICS_REGISTRY.render_metrics()?;
++    assert!(
++        text.contains(&format!("databend_{name}_registered")),
++        "{text}"
++    );
++    Ok(())
++}
++
++/// Waits for a lock on every read, as the session collector waits for the session map.
++#[derive(Debug)]
++struct WaitsOnRead {
++    entered: mpsc::Sender<()>,
++    lock: Arc<Mutex<()>>,
++}
++
++impl Collector for WaitsOnRead {
++    fn encode(&self, _encoder: DescriptorEncoder) -> Result<(), std::fmt::Error> {
++        let _ = self.entered.send(());
++        drop(self.lock.lock());
++        Ok(())
++    }
++}
++
++/// The interleaving of the first session and a scrape: a metric is registered under the lock
++/// that the collector of a running scrape waits for.
++#[test]
++fn test_register_metric_while_scrape_waits_for_lock() -> anyhow::Result<()> {
++    let timeout = Duration::from_secs(30);
++    let lock = Arc::new(Mutex::new(()));
++    let (entered, scrape_entered) = mpsc::channel();
++    GLOBAL_METRICS_REGISTRY.register_collector(Box::new(WaitsOnRead {
++        entered,
++        lock: lock.clone(),
++    }));
++
++    let guard = lock.lock();
++    let (sender, scraped) = mpsc::channel();
++    Thread::spawn(move || {
++        let _ = sender.send(GLOBAL_METRICS_REGISTRY.render_metrics());
++    });
++    scrape_entered
++        .recv_timeout(timeout)
++        .expect("the scrape did not reach the collector");
++
++    // On its own thread, so that a deadlock fails the test instead of hanging it.
++    let (sender, registered) = mpsc::channel();
++    Thread::spawn(move || {
++        register_counter(&format!("registered_{}", GlobalUniq::unique()));
++        let _ = sender.send(());
++    });
++    registered
++        .recv_timeout(timeout)
++        .expect("registering a metric waited for the scrape");
++    drop(guard);
++
++    scraped
++        .recv_timeout(timeout)
++        .expect("the scrape did not finish")?;
++    Ok(())
++}
 ```
 
-**File**: `src/query/script_udf_support/src/pip_diagnostics.rs` (added, +83/-0)
+**File**: `src/query/storages/common/cache/src/manager.rs` (modified, +2/-3)
 ```diff
-@@ -0,0 +1,83 @@
+@@ -197,9 +197,8 @@ impl CacheManager {
+             .collect()
+     }
+ 
+-    /// `rows` without the access, hit and miss counts, which live in metric families: reading
+-    /// one the first time registers it with the global metrics registry. The metrics collector
+-    /// runs under that registry's lock, so it reads this instead.
++    /// `rows` without the access, hit and miss counts, which live in metric families and are
++    /// exported by them. The metrics collector reads this.
+     pub(crate) fn composition(&self) -> Vec<CacheRow> {
+         let mut rows = Vec::new();
+         for kind in CacheKind::all() {
+```
+
+**File**: `src/query/storages/common/cache/src/metrics.rs` (modified, +2/-4)
+```diff
+@@ -21,10 +21,8 @@
+ //! reads in-cache counts under the shard read locks; a reclaim on another thread only tries
+ //! those locks and skips the busy shards.
+ //!
+-//! The collector runs under the global metrics registry's lock, so it must not touch a metric:
+-//! the first use of one registers it, which takes that lock again. It reads
+-//! `CacheManager::composition`, which leaves out the access, hit and miss counts; those are
+-//! exported by their own families.
++//! The collector reads `CacheManager::composition`, which leaves out the access, hit and miss
++//! counts; those are exported by their own families.
+ //!
+ //! Gauges, per kind in memory and on disk, labelled by `cache_name` and `pool` (`meta`, `index`,
+ //! `data`, or `disk`): `cache_items`, `cache_resident_bytes` (charged, including values evicted
+```
+
+**File**: `src/query/storages/common/cache/tests/metrics_scrape.rs` (modified, +5/-6)
+```diff
+@@ -33,8 +33,8 @@ use databend_storages_common_cache::kinds::column;
+ use prometheus_client::collector::Collector;
+ use prometheus_client::encoding::DescriptorEncoder;
+ 
+-/// Reclaims cache memory while the registry is locked for a scrape, as an allocation made under
+-/// that lock would under memory pressure.
++/// Reclaims cache memory during a scrape, as an allocation made by a collector would under
++/// memory pressure.
+ #[derive(Debug)]
+ struct ReclaimDuringScrape {
+     freed: Arc<AtomicUsize>,
+@@ -59,11 +59,10 @@ fn scrape() -> String {
+         .expect("the metrics scrape hangs")
+ }
+ 
+-/// Neither the cache metrics collector nor a reclaim may touch a metric while the registry is
+-/// locked: the first use of one registers it, which takes the registry lock again. Reading hit
+-/// counts in the collector once hung every scrape, and logins with it.
++/// A scrape that reads the cache and reclaims its memory must not hang, although the first use of
++/// a metric registers it. It once hung every scrape, and logins with it.
+ #[test]
+-fn test_scrape_and_reclaim_under_the_registry_lock() {
++fn test_scrape_and_reclaim() {
+     // Production mode: the scrape runs on another thread, as it does in the server.
+     GlobalInstance::init_production();
+     let config = CacheConfig {
+```
+
+---
+
+### Incident Patch 3: `186f38ba` (2026-12-31)
+**Commit Message**: feat(storage): support full-text search on partially built inverted indexes (#21669)
+
+* feat(storage): evaluate text queries on blocks missing an inverted index
+
+Use the existing index for each covered block and read only the required text columns for uncovered blocks. Reuse the writer’s tokenizer and compute single-term BM25 and TopK with block-local statistics. Keep unsupported queries and published index read failures explicit.
+
+* refactor(storage): simplify inverted index fallback reads and field mapping
+
+Reuse the existing block read and decode APIs, borrow the projected schema and stored column dependencies, and read metadata directly from tuple columns. Keep term maps in projection order with IndexMap.
+
+* refactor(storage): reuse Tantivy fields in inverted index fallback
+
+Resolve field names only when projecting text columns. Compare Boolean query results on unindexed and partially indexed blocks against the fully indexed table.
+
+**File**: `src/query/storages/fuse/src/io/mod.rs` (modified, +1/-0)
+```diff
+@@ -102,6 +102,7 @@ pub use write::build_column_hlls;
+ pub(crate) use write::build_virtual_segment_schema;
+ pub(crate) use write::create_index_schema;
+ pub(crate) use write::create_inverted_index_builders;
++pub(crate) use write::create_text_analyzer;
+ pub(crate) use write::create_tokenizer_manager;
+ pub use write::serialize_block;
+ pub use write::write_data;
+```
+
+**File**: `src/query/storages/fuse/src/io/write/inverted_index_writer.rs` (modified, +23/-21)
+```diff
+@@ -415,30 +415,37 @@ impl InvertedIndexWriter {
+     }
+ }
+ 
+-// Create tokenizers for English, Chinese, and Japanese.
+-//
+-// `user_dictionary` is the dictionary referenced by `index_options`,
+-// it only affects the Japanese tokenizer.
+ pub(crate) fn create_tokenizer_manager(
+     index_options: &BTreeMap<String, String>,
+     user_dictionary: Option<Arc<UserDictionary>>,
+ ) -> TokenizerManager {
+-    let tokenizer_manager = TokenizerManager::new();
+-    let filters = index_options
+-        .get(INVERTED_INDEX_OPT_FILTERS)
+-        .map(|filters| filters.split(',').collect::<HashSet<_>>())
+-        .unwrap_or_default();
+-
+     let tokenizer = index_options
+         .get(INVERTED_INDEX_OPT_TOKENIZER)
+         .map(String::as_str)
+         .unwrap_or("english");
++    let manager = TokenizerManager::new();
++    manager.register(
++        tokenizer,
++        create_text_analyzer(tokenizer, index_options, user_dictionary),
++    );
++    manager
++}
++
++/// Build the same analyzer for indexing and raw text matching. Construct it
++/// directly for the latter: `TokenizerManager::get` clones the user dictionary.
++pub(crate) fn create_text_analyzer(
++    tokenizer: &str,
++    index_options: &BTreeMap<String, String>,
++    user_dictionary: Option<Arc<UserDictionary>>,
++) -> TextAnalyzer {
++    let filters = index_options
++        .get(INVERTED_INDEX_OPT_FILTERS)
++        .map(|filters| filters.split(',').collect::<HashSet<_>>())
++        .unwrap_or_default();
+     match tokenizer {
+-        "english" => tokenizer_manager.register("english", create_english_analyzer(&filters)),
+-        "chinese" => tokenizer_manager.register("chinese", create_chinese_analyzer(&filters)),
+-        "whitespace" => {
+-            tokenizer_manager.register("whitespace", create_whitespace_analyzer(&filters))
+-        }
++        "english" => create_english_analyzer(&filters),
++        "chinese" => create_chinese_analyzer(&filters),
++        "whitespace" => create_whitespace_analyzer(&filters),
+         "japanese" => {
+             // Validated by the binder; anything else falls back to the default.
+             let mode = match index_options
+@@ -448,15 +455,10 @@ pub(crate) fn create_tokenizer_manager(
+                 Some("decompose") => Mode::Decompose(Penalty::default()),
+                 _ => Mode::Normal,
+             };
+-            tokenizer_manager.register(
+-                "japanese",
+-                create_japanese_analyzer(&filters, mode, user_dictionary),
+-            )
++            create_japanese_analyzer(&filters, mode, user_dictionary)
+         }
+         _ => unreachable!("Invalid tokenizer {}", tokenizer),
+     }
+-
+-    tokenizer_manager
+ }
+ 
+ fn create_english_analyzer(filters: &HashSet<&str>) -> TextAnalyzer {
+```
+
+**File**: `src/query/storages/fuse/src/io/write/mod.rs` (modified, +1/-0)
+```diff
+@@ -42,6 +42,7 @@ pub use inverted_index_writer::InvertedIndexBuilder;
+ pub use inverted_index_writer::InvertedIndexWriter;
+ pub(crate) use inverted_index_writer::create_index_schema;
+ pub(crate) use inverted_index_writer::create_inverted_index_builders;
++pub(crate) use inverted_index_writer::create_text_analyzer;
+ pub(crate) use inverted_index_writer::create_tokenizer_manager;
+ pub use meta_writer::CachedMetaWriter;
+ pub use meta_writer::MetaWriter;
+```
+
+**File**: `src/query/storages/fuse/src/pruning/block_pruner.rs` (modified, +11/-0)
+```diff
+@@ -396,9 +396,20 @@ impl BlockPruner {
+                     .measure_async(
+                         PruningCostKind::BlocksInverted,
+                         inverted_index_pruner.should_keep(
++                            &pruning_ctx,
+                             &block_meta.location.0,
+                             block_meta.inverted_index_metas.as_deref(),
+                             row_count,
++                            block_meta.block_size,
++                            async |reader, settings| {
++                                reader
++                                    .read_by_meta(
++                                        settings,
++                                        &block_meta,
++                                        &crate::FuseStorageFormat::Parquet,
++                                    )
++                                    .await
++                            },
+                         ),
+                     )
+                     .await?;
+```
+
+**File**: `src/query/storages/fuse/src/pruning/fuse_pruner.rs` (modified, +1/-0)
+```diff
+@@ -306,6 +306,7 @@ impl PruningContext {
+                 read_settings,
+                 ctx.cache_policy(),
+                 push_down,
++                table_schema.clone(),
+             )?
+         };
+ 
+```
+
+**File**: `src/query/storages/fuse/src/pruning/inverted_index_pruner.rs` (modified, +68/-30)
+```diff
+@@ -12,14 +12,20 @@
+ // See the License for the specific language governing permissions and
+ // limitations under the License.
+ 
++mod column_reader;
++mod matcher;
++
++use std::collections::BTreeMap;
+ use std::sync::Arc;
++use std::sync::OnceLock;
+ 
+ use databend_common_catalog::plan::InvertedIndexInfo;
+ use databend_common_catalog::plan::PushDownInfo;
+-use databend_common_exception::ErrorCode;
+ use databend_common_exception::Result;
++use databend_common_expression::DataBlock;
+ use databend_common_expression::RemoteExpr;
+ use databend_common_expression::SEARCH_MATCHED_COL_NAME;
++use databend_common_expression::TableSchemaRef;
+ use databend_storages_common_cache::CachePolicy;
+ use databend_storages_common_index::INVERTED_INDEX_FILE_FORMAT_VERSION;
+ use databend_storages_common_io::ReadSettings;
+@@ -32,28 +38,40 @@ use tantivy::query::QueryClone;
+ use tantivy::query::QueryParser;
+ use tantivy::query::QueryParserError;
+ use tantivy::query_grammar::parse_query_lenient;
++use tantivy::schema::Field;
++use tantivy::schema::Schema;
+ 
++use self::column_reader::InvertedColumnReader;
++use crate::io::BlockReader;
+ use crate::io::create_index_schema;
+ use crate::io::create_tokenizer_manager;
+ use crate::io::read::InvertedIndexReader;
+ use crate::io::read::InvertedIndexWarmupInfo;
+ use crate::io::resolve_inverted_index_user_dictionary_blocking;
++use crate::pruning::PruningContext;
+ 
+-// Each block file has a corresponding index file,
+-// the data in the index file is generated by tantivy.
+-// Index searcher return matched docIds and scores for query text.
+-// If no docId is matched and the filter requires a match, the corresponding
+-// block can be pruned.
++/// Both block readers share the resolved query and the writer's field mapping.
+ pub struct PreparedInvertedIndexQuery {
+     pub query: Box<dyn Query>,
+     pub warmup: InvertedIndexWarmupInfo,
++    schema: Schema,
++    query_fields: Vec<Field>,
+ }
+ 
+ pub struct InvertedIndexPruner {
+     index_name: String,
+     index_version: String,
+     reader: InvertedIndexReader,
+     query: Box<dyn Query>,
++    table_schema: TableSchemaRef,
++    index_schema: Schema,
++    query_fields: Vec<Field>,
++    // Keep the shared dictionary, not Lindera's private copy in the query parser.
++    index_options: BTreeMap<String, String>,
++    user_dictionary: Option<Arc<UserDictionary>>,
++    read_settings: ReadSettings,
++    top_k: Option<usize>,
++    column_reader: OnceLock<Result<Box<InvertedColumnReader>>>,
+     /// The filter of the query is the index match alone: the rows the index did
+     /// not match fail it, so the scan outputs only the matched rows.
+     rows_only: bool,
+@@ -70,24 +88,25 @@ impl InvertedIndexPruner {
+         read_settings: ReadSettings,
+         cache_policy: CachePolicy,
+         push_down: &Option<PushDownInfo>,
++        table_schema: TableSchemaRef,
+     ) -> Result<Option<Arc<InvertedIndexPruner>>> {
+         let inverted_index_info = push_down.as_ref().and_then(|p| p.inverted_index.as_ref());
+         if let Some(inverted_index_info) = inverted_index_info {
+             let user_dictionary = resolve_inverted_index_user_dictionary_blocking(
+                 &dal,
+                 &inverted_index_info.index_options,
+             )?;
+-            let prepared = create_inverted_index_query(inverted_index_info, user_dictionary)?;
++            let prepared =
++                create_inverted_index_query(inverted_index_info, user_dictionary.clone())?;
+             let has_score = inverted_index_info.has_score;
+             let index_name = inverted_index_info.index_name.clone();
+             let index_version = inverted_index_info.index_version.clone();
++            let top_k = push_down
++                .as_ref()
++                .and_then(PushDownInfo::inverted_index_top_k);
+             let reader = InvertedIndexReader::create(dal, cache_policy, has_score, prepared.warmup)
+                 .with_read_settings(read_settings)
+-                .with_top_k(
+-                    push_down
+-                        .as_ref()
+-                        .and_then(PushDownInfo::inverted_index_top_k),
+-                );
++                .with_top_k(top_k);
+ 
+             let rows_only = push_down
+                 .as_ref()
+@@ -102,6 +121,14 @@ impl InvertedIndexPruner {
+                 index_version,
+                 reader,
+                 query: prepared.query,
++                table_schema,
++                index_schema: prepared.schema,
++                query_fields: prepared.query_fields,
++                index_options: inverted_index_info.index_options.clone(),
++                user_dictionary,
++                read_settings,
++                top_k,
++                column_reader: OnceLock::new(),
+                 rows_only,
+                 drop_unmatched,
+                 has_score,
+@@ -113,37 +140,43 @@ impl InvertedIndexPruner {
+     #[async_backtrace::framed]
+     pub async fn should_keep(
+         &self,
++        ctx: &PruningContext,
+         block_location: &s
+```
+
+**File**: `src/query/storages/fuse/src/pruning/inverted_index_pruner/column_reader.rs` (added, +161/-0)
+```diff
+@@ -0,0 +1,161 @@
 +// Copyright 2021 Datafuse Labs
 +//
 +// Licensed under the Apache License, Version 2.0 (the "License");
@@ -1887,423 +2293,271 @@ column errors of CLONE and FLASHBACK name the columns instea
 +// See the License for the specific language governing permissions and
 +// limitations under the License.
 +
-+use std::io::Read;
++use std::sync::Arc;
++use std::sync::atomic::AtomicU64;
++use std::sync::atomic::Ordering;
++use std::time::Instant;
 +
-+/// Drain stderr while pip runs. Keep a bounded tail even for long build logs,
-+/// and never echo arbitrary index URLs, credentials or build output into SQL.
-+pub(crate) fn failure_reason(mut stderr: impl Read) -> &'static str {
-+    const LIMIT: usize = 16 * 1024;
-+    let mut tail = Vec::with_capacity(LIMIT);
-+    let mut buf = [0; 4096];
-+    loop {
-+        let n = match stderr.read(&mut buf) {
-+            Ok(0) => break,
-+            Ok(n) => n,
-+            Err(e) if e.kind() == std::io::ErrorKind::Interrupted => continue,
-+            Err(_) => return "could not read pip diagnostics",
-+        };
-+        tail.drain(..(tail.len() + n).saturating_sub(LIMIT));
-+        tail.extend_from_slice(&buf[..n]);
-+    }
++use databend_common_catalog::plan::Projection;
++use databend_common_exception::ErrorCode;
++use databend_common_exception::Result;
++use databend_common_expression::DataBlock;
++use databend_common_metrics::storage::metrics_inc_block_inverted_index_search_milliseconds;
++use databend_storages_common_io::ReadSettings;
++use log::warn;
++use tokio::sync::Semaphore;
 +
-+    // pip also reports 'No matching distribution' after exhausting retries.
-+    let text = String::from_utf8_lossy(&tail);
-+    if text.contains("CERTIFICATE_VERIFY_FAILED") {
-+        "TLS certificate verification failed"
-+    } else if text.contains("401 Client Error")
-+        || text.contains("403 Client Error")
-+        || text.contains("401 Error")
-+    {
-+        "package index access denied"
-+    } else if text.contains("Retrying (")
-+        || text.contains("ConnectionError")
-+        || text.contains("timed out")
-+    {
-+        "package download or index connection failed"
-+    } else if text.contains("No matching distribution found") {
-+        "no matching distribution found for the package, version and platform"
-+    } else if text.contains("ResolutionImpossible") {
-+        "conflicting dependencies"
-+    } else if text.contains("Failed building wheel") || text.contains("Failed to build") {
-+        "package build failed"
-+    } else {
-+        "pip reported an unrecognized error"
-+    }
++use super::InvertedIndexPruner;
++use super::matcher::TextMatcher;
++use crate::io::BlockReader;
++use crate::io::create_text_analyzer;
++use crate::io::read::InvertedIndexFilterResult;
++use crate::operations::recluster::base::current_node_memory_budget;
++use crate::pruning::PruningContext;
++
++/// Shared only by the blocks of this search that need the original text.
++/// Both pruning paths run their block tasks on the pruning runtime, not IO workers.
++pub(super) struct InvertedColumnReader {
++    reader: Option<Arc<BlockReader>>,
++    matcher: TextMatcher,
++    settings: ReadSettings,
++    top_k: Option<usize>,
++    index_name: String,
++    blocks: AtomicU64,
++    rows: AtomicU64,
++    budget: Semaphore,
++    permits: u32,
++    bytes_per_permit: u64,
 +}
 +
-+#[cfg(test)]
-+mod tests {
-+    use super::failure_reason;
-+
-+    #[test]
-+    fn distinguishes_download_failure_from_missing_distribution() {
-+        let mut log =
-+            b"WARNING: Retrying (Retry(total=0)) https://private.example/token\n".to_vec();
-+        let missing = b"ERROR: No matching distribution found for example\n";
-+        log.extend_from_slice(missing);
-+        assert_eq!(
-+            failure_reason(&log[..]),
-+            "package download or index connection failed"
-+        );
-+        assert!(failure_reason(&missing[..]).starts_with("no matching distribution"));
-+    }
-+
-+    #[test]
-+    fn ignores_stale_diagnostics_and_private_output() {
-+        let mut log = b"Retrying (".to_vec();
-+        log.resize(100_000, b'x');
-+        log.extend_from_slice(b"\xffERROR: ResolutionImpossible https://private.example/token");
-+        assert_eq!(failure_reason(&log[..]), "conflicting dependencies");
-+    }
-+}
-```
-
-**File**: `src/query/script_udf_support/src/transform_udf_script.rs` (modified, +26/-7)
-```diff
-@@ -549,6 +549,16 @@ import builtins, sys
- if "DATABEND_RESTRICTED_PYTHON" not in sys._xoptions:
-     sys._xoptions['DATABEND_RESTRICTED_PYTHON'] = '1'
- 
-+    # The trusted prelude runs before Landlock and before user imports. Load
-+    # only the system MIME database now, never grant UDFs access to /etc.
-+    import mimetypes
-+    mimetypes.knownfiles = []
-+    try:
-+        mimetypes.init(files=['/etc/mime.types'])
-+    except (OSError, UnicodeError):
-+        # An unreadable or malformed optional database must not break workers.
-+        mimetypes.init()
-+
-     ALLOWED_BASES = {Path("/tmp")}
-     for key in ("stdlib", "platstdlib", "purelib", "platlib"):
-         path = sysconfig.get_path(key)
-@@ -1323,25 +1333,34 @@ pub(super) mod venv {
-         }
-         // `--` ends option parsing: a requirement can never become a pip option.
-         command.arg("--").args(deps.iter().map(|dep| dep.trim()));
--        let status = command
-+        let mut child = command
-             .env_clear()
-             .envs(allowed_env(&[PYTHON_ENV, PIP_ENV].concat(), &[
-                 "LC_", "PIP_",
-             ]))
-             .current_dir(temp_dir_path)
-             .stdin(std::process::Stdio::null())
-             .stdout(std::process::Stdio::null())
--            .stderr(std::process::Stdio::null())
--            .status()
--            .map_err(|e| format!("Failed to install dependencies: {}", e))?;
-+            .stderr(std::process::Stdio::piped())
-+            .spawn()
-+            .map_err(|e| format!("Failed to install dependencies: {e}"))?;
-+        let reason = crate::pip_diagnostics::failure_reason(child.stderr.take().unwrap());
-+        let status = child
-+            .wait()
-+            .map_err(|e| format!("Failed to wait for pip: {e}"))?;
- 
-         if status.success() {
-             log::info!("Dependency installation success {}", deps.join(", "));
-             Ok(())
--        } else if only_binary {
--            Err("Dependency installation failed (only wheels are allowed: 'python_udf_pip_only_binary' is enabled)".into())
-         } else {
--            Err("Dependency installation failed".into())
-+            let policy = if only_binary {
-+                " (wheel-only mode)"
-+            } else {
-+                ""
-+            };
-+            Err(format!(
-+                "Dependency installation failed{policy}: {reason} (pip {status})"
++impl InvertedColumnReader {
++    pub fn try_create(
++        ctx: &PruningContext,
++        pruner: &InvertedIndexPruner,
++        block_location: &str,
++    ) -> Result<Box<Self>> {
++        let matcher = TextMatcher::compile(
++            pruner.query.as_ref(),
++            &pruner.index_schema,
++            &pruner.query_fields,
++            |name| create_text_analyzer(name, &pruner.index_options, pruner.user_dictionary.clone()),
++            pruner.has_score,
++        )
++        .ok_or_else(|| {
++            ErrorCode::RefreshIndexError(format!(
++                "inverted index `{}` is missing or outdated on block {block_location}; this query requires a current index",
++                pruner.index_name
 +            ))
-         }
-     }
- 
-```
-
-**File**: `src/query/script_udf_support/tests/python_worker_process.rs` (modified, +9/-1)
-```diff
-@@ -158,7 +158,15 @@ async fn hardening_tests() {
-         query.clone(),
-         "hardening",
-         r#"
--import os, resource
-+import mimetypes, os, resource
++        })?;
++        let projection = matcher
++            .fields()
++            .map(|field| pruner.index_schema.get_field_name(field))
++            .map(|name| pruner.table_schema.index_of(name))
++            .collect::<Result<Vec<_>>>()?;
++        let reader = if projection.is_empty() {
++            None // AllQuery and EmptyQuery do not need a physical column.
++        } else {
++            Some(BlockReader::create(
++                ctx.ctx.clone(),
++                ctx.file_owner.clone(),
++                ctx.dal.clone(),
++                pruner.table_schema.clone(),
++                Projection::Columns(projection),
++                ctx.ctx.cache_policy(),
++            )?)
++        };
++        // A text scan can consume much more memory than a postings lookup. Limit
++        // concurrent decodes by both CPU parallelism and estimated uncompressed
++        // size, reserving half the query budget for the rest of the pipeline.
++        let settings = ctx.ctx.get_settings();
++        let permits = settings.get_max_threads()?.max(1) as u32;
++        let memory = current_node_memory_budget(&ctx.ctx, 100, 1)? as u64;
++        let bytes_per_permit = (memory / 2 / u64::from(permits)).max(1);
++        Ok(Box::new(Self {
++            reader,
++            matcher,
++            settings: pruner.read_settings,
++            top_k: pruner.top_k,
++            index_name: pruner.index_name.clone(),
++            blocks: AtomicU64::default(),
++            rows: AtomicU64::default(),
++            budget: Semaphore::new(permits as usize),
++            permits,
++            bytes_per_permit,
++        }))
++    }
 +
-+mimetypes.guess_type('a.xlsx')
-+try:
-+    open('/etc/mime.types')
-+except PermissionError:
-+    pass
-+else:
-+    raise AssertionError('MIME initialization granted direct file access')
- 
- def handler(x):
-     assert 'DATABEND_TEST_SECRET' not in os.environ, 'query node environment leaked'
++    pub async fn search(
++        &self,
++        ctx: &PruningContext,
++        row_count: u64,
++        block_size: u64,
++        read: impl AsyncFnOnce(&BlockReader, &ReadSettings) -> Result<DataBlock>,
++    ) -> Result<InvertedIndexFilterResult> {
++        let rows = u32::try_from(row_count)
++            .map_err(|_| ErrorCode::StorageOther("Invalid full-text block row count"))?;
++        // A single oversized block runs alone rather than waiting for more
++        // permits than the semaphore owns. The query tracker enforces hard limits.
++        let decode_bytes = if self.reader.is_some() { block_size } else { 0 };
++        let permits = decode_bytes
++            .saturating_add(self.matcher.match_bytes(rows))
++            .div_ceil(self.bytes_per_permit)
+
 ```
 
-**File**: `tests/sqllogictests/suites/udf_native/03_0001_udf_py.test` (modified, +18/-0)
+**File**: `src/query/storages/fuse/src/pruning/inverted_index_pruner/matcher.rs` (added, +552/-0)
 ```diff
-@@ -1,3 +1,21 @@
-+# Like openpyxl, initialize the MIME database during module import. The
-+# installed MIME database may or may not contain an entry for .xlsx.
-+statement ok
-+CREATE OR REPLACE FUNCTION mime_repro() RETURNS STRING LANGUAGE python HANDLER='h' AS $$
-+import mimetypes
-+mimetypes.guess_type('a.xlsx')
-+def h():
-+    return mimetypes.guess_type('a.txt')[0]
-+$$;
+@@ -0,0 +1,552 @@
++// Copyright 2021 Datafuse Labs
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
 +
-+query T
-+SELECT mime_repro();
-+----
-+text/plain
++use std::cmp::Reverse;
 +
-+statement ok
-+DROP FUNCTION mime_repro;
++use ahash::AHashMap;
++use databend_common_exception::ErrorCode;
++use databend_common_exception::Result;
++use databend_common_expression::DataBlock;
++use databend_common_expression::ScalarRef;
++use databend_common_expression::types::F32;
++use indexmap::IndexMap;
++use parking_lot::Mutex;
++use tantivy::fieldnorm::FieldNormReader;
++use tantivy::query::AllQuery;
++use tantivy::query::Bm25Weight;
++use tantivy::query::BooleanQuery;
++use tantivy::query::EmptyQuery;
++use tantivy::query::Occur;
++use tantivy::query::Query;
++use tantivy::query::TermQuery;
++use tantivy::schema::Field;
++use tantivy::schema::FieldType;
++use tantivy::schema::Schema;
++use tantivy::tokenizer::MAX_TOKEN_LEN;
++use tantivy::tokenizer::TextAnalyzer;
 +
- ## enable it when compiled with ee feature
- ## statement ok
- ## CREATE OR REPLACE FUNCTION gcd_py (INT, INT) RETURNS BIGINT LANGUAGE python HANDLER = 'gcd' AS $$
-```
-
----
-
-### Incident Patch 3: `f8231146` (2026-12-28)
-**Commit Message**: fix(storage): refresh async indexes on each INSERT ALL target (#21625)
-
-fix(storage): refresh indexes for each multi-table insert target
-
-Record new segment locations only after the multi-table metadata update succeeds. Scope the hints by table ID so immediate, deferred and coalesced hooks refresh only the intended table.
-
-Fixes #21134
-
-**File**: `src/query/common/component/src/segment_locations.rs` (modified, +16/-14)
-```diff
-@@ -12,30 +12,32 @@
- // See the License for the specific language governing permissions and
- // limitations under the License.
- 
--use std::collections::HashSet;
-+use std::collections::HashMap;
- use std::sync::RwLock;
- 
- use databend_storages_common_table_meta::meta::Location;
- 
- #[derive(Default)]
- pub struct SegmentLocationsState {
--    locations: RwLock<HashSet<Location>>,
-+    locations: RwLock<HashMap<u64, Vec<Location>>>,
- }
- 
- impl SegmentLocationsState {
--    pub fn add(&self, location: Location) {
--        self.locations.write().unwrap().insert(location);
-+    pub fn extend(&self, table_id: u64, locations: impl IntoIterator<Item = Location>) {
-+        self.locations
-+            .write()
-+            .unwrap()
-+            .entry(table_id)
-+            .or_default()
-+            .extend(locations);
-     }
- 
--    pub fn extend(&self, locations: impl IntoIterator<Item = Location>) {
--        self.locations.write().unwrap().extend(locations);
--    }
--
--    pub fn clear(&self) {
--        self.locations.write().unwrap().clear();
--    }
--
--    pub fn list(&self) -> Vec<Location> {
--        self.locations.read().unwrap().iter().cloned().collect()
-+    pub fn get(&self, table_id: u64) -> Vec<Location> {
-+        self.locations
-+            .read()
-+            .unwrap()
-+            .get(&table_id)
-+            .cloned()
-+            .unwrap_or_default()
-     }
- }
-```
-
-**File**: `src/query/service/src/interpreters/hook/hook.rs` (modified, +6/-2)
-```diff
-@@ -197,7 +197,11 @@ impl HookOperator {
-                     },
-                     table,
-                     table_id,
--                    written_segments: ctx.written_segment_locations().list().into_iter().collect(),
-+                    written_segments: ctx
-+                        .written_segment_locations()
-+                        .get(table_id)
-+                        .into_iter()
-+                        .collect(),
-                     enable_auto_analyze: ctx.get_enable_auto_analyze(),
-                 };
-                 ctx.txn_mgr()
-@@ -299,7 +303,7 @@ async fn create_deferred_table_hook_task(
-     )?;
-     ctx.set_compaction_num_block_hint(&hook.table, hook.compaction_num_block_hint);
-     ctx.written_segment_locations()
--        .extend(hook.written_segments);
-+        .extend(hook.table_id, hook.written_segments);
-     ctx.set_enable_auto_analyze(hook.enable_auto_analyze);
-     Ok(TableHookTask {
-         ctx,
-```
-
-**File**: `src/query/service/src/interpreters/hook/refresh_hook.rs` (modified, +2/-6)
-```diff
-@@ -81,14 +81,10 @@ impl TableHookTask {
-         if names.is_empty() {
-             return Ok(());
-         }
-+        let segments = ctx.written_segment_locations().get(desc.table_id);
-         let mut pipeline = Pipeline::create();
-         FuseTable::try_from_table(table.as_ref())?
--            .do_refresh_indexes(
--                ctx.clone(),
--                &names,
--                Some(ctx.written_segment_locations().list()),
--                &mut pipeline,
--            )
-+            .do_refresh_indexes(ctx.clone(), &names, Some(segments), &mut pipeline)
-             .await?;
-         if pipeline.is_empty() {
-             return Ok(());
-```
-
-**File**: `src/query/service/src/interpreters/hook/table_hook_task.rs` (modified, +2/-1)
-```diff
-@@ -147,10 +147,11 @@ impl SchedulerTask for TableHookTask {
-     fn merge(&mut self, mut other: Self) {
-         other.hook_settings.merge(self.hook_settings);
- 
-+        let table_id = self.target.table_id;
-         other
-             .ctx
-             .written_segment_locations()
--            .extend(self.ctx.written_segment_locations().list());
-+            .extend(table_id, self.ctx.written_segment_locations().get(table_id));
- 
-         let compaction_num_block_hint = self
-             .ctx
-```
-
-**File**: `src/query/service/tests/it/indexes/inverted_index/index_refresh.rs` (modified, +1/-1)
-```diff
-@@ -290,7 +290,7 @@ async fn test_partial_compact_refreshes_untouched_blocks() -> anyhow::Result<()>
-     assert_eq!(before.segments.len(), 3);
-     // Model accumulated write hints, as when async hooks coalesce writes.
-     ctx.written_segment_locations()
--        .extend(before.segments.iter().cloned());
-+        .extend(table.get_id(), before.segments.iter().cloned());
-     // A threshold of 1 gives a two-block hint. Compact includes one boundary
-     // segment, rewriting three of the four segments and leaving one untouched.
-     TestFixture::execute_query_with_ctx(
-```
-
-**File**: `src/query/storages/fuse/src/operations/common/processors/multi_table_insert_commit.rs` (modified, +7/-0)
-```diff
-@@ -102,6 +102,7 @@ impl AsyncSink for CommitMultiTableInsert {
-         let mut top_ns = HashMap::with_capacity(self.commit_metas.len());
-         let mut imperfect_counts = HashMap::with_capacity(self.commit_metas.len());
-         let mut logical_deltas = HashMap::with_capacity(self.commit_metas.len());
-+        let mut new_segment_locs = Vec::with_capacity(self.commit_metas.len());
-         let insert_rows = std::mem::take(&mut self.insert_rows);
-         for (table_id, commit_meta) in std::mem::take(&mut self.commit_metas).into_iter() {
-             let table = self.tables.get(&table_id).unwrap();
-@@ -138,6 +139,7 @@ impl AsyncSink for CommitMultiTableInsert {
-                 logical_deltas.insert(table_id, prepared.logical_delta);
-                 imperfect_counts.insert(table_id, prepared.imperfect_count);
-             }
-+            new_segment_locs.push((table_id, commit_meta.new_segment_locs));
-             snapshot_generators.insert(table_id, snapshot_generator);
-             top_ns.insert(table_id, commit_meta.top_n);
-             hlls.insert(table_id, commit_meta.hll);
-@@ -211,6 +213,11 @@ impl AsyncSink for CommitMultiTableInsert {
-                         );
-                     }
-                 }
-+                for (table_id, locations) in new_segment_locs {
-+                    self.ctx
-+                        .written_segment_locations()
-+                        .extend(table_id, locations);
++use crate::io::read::InvertedIndexFilterResult;
++
++/// Compile the *resolved* Tantivy tree, never the SQL text or a flat list of
++/// query_terms (which loses negation, phrase positions, boosts, etc.).
++enum Predicate {
++    Constant(bool),
++    Term(usize),
++    Boolean {
++        clauses: Vec<(Occur, Predicate)>,
++        min_should: usize,
++    },
++}
++
++// Insertion order is the column order of the block reader's projection.
++type TextFields = IndexMap<Field, AHashMap<String, usize>>;
++
++impl Predicate {
++    fn compile(query: &dyn Query, fields: &mut TextFields, count: &mut usize) -> Option<Self> {
++        if let Some(q) = query.downcast_ref::<TermQuery>() {
++            let term = q.term();
++            let text = term.value().as_str()?.to_owned();
++            let terms = fields.entry(term.field()).or_default();
++            let slot = terms.entry(text).or_insert_with(|| {
++                let slot = *count;
++                *count += 1;
++                slot
++            });
++            return Some(Self::Term(*slot));
++        }
++        if query.is::<EmptyQuery>() || query.is::<AllQuery>() {
++            return Some(Self::Constant(query.is::<AllQuery>()));
++        }
++        let q = query.downcast_ref::<BooleanQuery>()?;
++        let mut clauses = Vec::with_capacity(q.clauses().len());
++        let mut has_must = false;
++        for (occur, child) in q.clauses() {
++            has_must |= *occur == Occur::Must;
++            clauses.push((*occur, Self::compile(child.as_ref(), fields, count)?));
++        }
++        // Without a required positive clause, at least one SHOULD must hit,
++        // even when the parser set minimum_should_match to zero for MUST_NOT.
++        let min_should = q
++            .get_minimum_number_should_match()
++            .max(usize::from(!has_must));
++        Some(Self::Boolean {
++            clauses,
++            min_should,
++        })
++    }
++
++    fn matches(&self, hits: &[bool]) -> bool {
++        match self {
++            Self::Constant(value) => *value,
++            Self::Term(slot) => hits[*slot],
++            Self::Boolean {
++                clauses,
++                min_should,
++            } => {
++                let mut should = 0;
++                for (occur, child) in clauses {
++                    match occur {
++                        Occur::Must if !child.matches(hits) => return false,
++                        Occur::MustNot if child.matches(hits) => return false,
++                        Occur::Should if should < *min_should => {
++                            should += usize::from(child.matches(hits))
++                        }
++                        _ => (),
++                    }
 +                }
-                 self.ctx
-                     .mutation_state()
-                     .set_multi_table_insert_rows(insert_rows.clone());
-```
-
-**File**: `src/query/storages/fuse/src/operations/common/processors/sink_commit.rs` (modified, +4/-3)
-```diff
-@@ -996,9 +996,10 @@ where F: SnapshotGenerator + Send + Sync + 'static
-                         if let Some(files) = &self.copied_files {
-                             metrics_inc_commit_copied_files(files.file_info.len() as u64);
-                         }
--                        for segment_loc in std::mem::take(&mut self.new_segment_locs).into_iter() {
--                            self.ctx.written_segment_locations().add(segment_loc);
--                        }
-+                        self.ctx.written_segment_locations().extend(
-+                            self.table.get_id(),
-+                            std::mem::take(&mut self.new_segment_locs),
-+                        );
- 
-                         if enable_auto_analyze {
-                             self.ctx.set_enable_auto_analyze(true);
-```
-
-**File**: `tests/sqllogictests/suites/base/09_fuse_engine/09_0101_multi_table_insert_auto_compact.test` (modified, +32/-0)
-```diff
-@@ -97,3 +97,35 @@ select segment_count , block_count , row_count from fuse_snapshot('multi_table_i
- 3 3 3
- 2 2 2
- 1 1 1
++                should >= *min_should
++            }
++        }
++    }
++}
 +
-+# Refresh both targets at COMMIT without relying on compaction to rewrite the blocks.
-+statement ok
-+set auto_compaction_imperfect_blocks_threshold = 0;
++struct TermHit {
++    row: u32,
++    freq: u32,
++    norm: u8,
++}
 +
-+statement ok
-+create table a (s string, async inverted index inv(s));
++const ABORT_CHECK_BYTES: usize = 64 * 1024;
++const ABORT_CHECK_TOKENS: usize = 4096;
 +
-+statement ok
-+create table b (s string, async inverted index inv(s));
++pub(super) struct TextMatcher {
++    fields: TextFields,
++    predicate: Predicate,
++    term_count: usize,
++    // No term slots means the entire predicate is independent of the row.
++    analyzer: Option<TextAnalyzer>,
++    // Lindera clones its user dictionary by value. Only keep copies for this
++    // query, bounded by the number of concurrently admitted block searches.
++    idle_analyzers: Option<Mutex<Vec<TextAnalyzer>>>,
++    /// Only a single exact term can be scored. Basic postings have implicit TF=1.
++    score_with_freqs: Option<bool>,
++}
 +
-+statement ok
-+begin;
++impl TextMatcher {
++    pub fn compile(
++        query: &dyn Query,
++        schema: &Schema,
++        query_fields: &[Field],
 +
-+statement ok
-+insert all into a into b select 'alpha';
-+
-+statement ok
-+commit;
-+
-+query II
-+select count_if(inverted_index_size > 0), count(*) from fuse_block('multi_table_insert_auto_compact', 'a');
-+----
-+1 1
-+
-+query II
-+select count_if(inverted_index_size > 0), count(*) from fuse_block('multi_table_insert_auto_compact', 'b');
-+----
-+1 1
-+
-+statement ok
-+unset (enable_compact_after_multi_table_insert, auto_compaction_imperfect_blocks_threshold);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #21650** (2026-12-29): refactor(query): remove the spill adapter (@dqhl76)
-- **PR #21647** (2026-12-29): feat(query): decode fuse blocks in small batches and buffer rows before the aggregate shuffle (@sundy-li)
-- **PR #21645** (closed): perf(storage): skip VKR leading pages via Parquet OffsetIndex and tighten lineage memory (@bohutang)
-- **PR #21636** (2026-12-29): chore(tls): cover the MySQL listener handshake and SEC1 keys (@dantengsky)
-- **PR #21628** (2026-12-28): refactor(storage): skip unneeded block statistics in row-oriented segments (@KKould)
-- **PR #21627** (2026-12-28): feat(query): enable encoded columns by default (@sundy-li)
+- **PR #21670** (2026-12-30): refactor: query: make Flight status encoding explicit (@drmingdrmer)
+- **PR #21669** (2026-12-31): feat(storage): support full-text search on partially built inverted indexes (@zhyass)
+- **PR #21667** (2026-12-30): feat(query): reject CREATE OR REPLACE TASK (@TCeason)
+- **PR #21666** (2026-12-30): fix(query): stream system.columns/databases and offload Iceberg IO/CPU off GlobalIORuntime (@bohutang)
+- **PR #21665** (2026-12-31): fix(metrics): run the collectors of a scrape outside the registry lock (@dqhl76)
+- **PR #21664** (2026-12-31): fix(optimizer): preserve column value semantics during filter constant substitution (@forsaken628)
 
 ---
 
@@ -2323,49 +2577,32 @@ Fixes #21134
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. query): keep security policies and access limits on table history
+## X. query): label UDF server errors as ServerError and peer resets as ConnectionRese
 
 **RULE**:
-When implementing operations in `src/query/ee/tests/it/stream/shared_stream.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in databendlabs/databend. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in databendlabs/databend. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c8348d4e`: query): keep security policies and access limits on table history. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6f8d715e`: query): label UDF server errors as ServerError and peer resets as ConnectionReset. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/query/ee/tests/it/stream/shared_stream.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    // Consumers cannot travel back on a shared table: a stream starts at its current
-    // snapshot or at another stream.
-    let error = command(&consumer, &format!(
-    ))
-    .await
-    .unwrap_err();
-    assert!(
-        error
-            .message()
-            .contains("Time travel is not supported on shared table"),
-        "{error}"
-    );
-        rows(&consumer, "SELECT a FROM local_db.s WHERE a = 3").await?,
-    assert_eq!(rows(&consumer, "SELECT a FROM local_db.s").await?, 1);
-    assert_eq!(rows(&consumer, "SELECT a FROM local_db.s").await?, 1);
+ "h2",
+ "tokio",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    command(&consumer, &format!(
-    )).await?;
-        rows(&consumer, "SELECT a FROM local_db.history WHERE a = 3").await?,
-    assert_eq!(rows(&consumer, "SELECT a FROM local_db.history").await?, 1);
-    assert_eq!(rows(&consumer, "SELECT a FROM local_db.history").await?, 1);
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c8348d4e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6f8d715e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

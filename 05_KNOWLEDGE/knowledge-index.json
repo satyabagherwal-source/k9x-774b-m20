@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-31T07:34:59.577Z",
+  "last_updated": "2026-12-31T07:53:07.243Z",
   "total_verified_learnings": 9458,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43239,
+  "total_items": 43243,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -213646,8 +213646,8 @@
       "slug": "embassy-rs-embassy",
       "platform": "github",
       "source_url": "https://github.com/embassy-rs/embassy",
-      "source_version": "f25d3408",
-      "content_hash": "95ecf59813af7de09dcb162903a6cdae6cdff3e02fabdf9a2e85325d170026f8",
+      "source_version": "210c6ec7",
+      "content_hash": "2095df214162010ce00abdb3c5f74915d83eb16773071897e17a3ba15b80e611",
       "dossier_path": "07_PROJECT_LEARNING/embassy-rs-embassy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/embassy-rs-embassy-learnings.md",
       "promoted_rules": [
@@ -213792,7 +213792,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T07:16:24.720Z",
+      "verified_at": "2026-12-31T07:52:37.724Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -213806,26 +213806,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 7938,
       "title": "Empirical Invariant Guard in mod.rs",
-      "source_url": "https://github.com/appwrite/appwrite",
-      "source_version": "7e7c81f0",
+      "source_url": "https://github.com/embassy-rs/embassy",
+      "source_version": "210c6ec7",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-30T15:27:07.740Z"
+      "verified_at": "2026-12-31T07:52:37.724Z"
     },
     "candidate_directive-empirical-invariant-guard-in-mod-rs": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-mod-rs",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-GS21-empirical-invariant-guard-in-mod-rs.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-O5BS-empirical-invariant-guard-in-mod-rs.md",
       "title": "Empirical Invariant Guard in mod.rs",
-      "repository": "appwrite-appwrite-learnings",
+      "repository": "embassy-rs-embassy-learnings",
       "source_version": "HEAD",
-      "content_hash": "8fd9cad631f397fb9cb881cd601602f0c166cffcb9be0cf97aa20b67a51c4a4d",
+      "content_hash": "c4e1bc3e13f13d9e2cf7f697e3c4404944e9dd8f20fed2b16d0a127084237b2e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-30T15:27:30.314Z"
+      "persisted_at": "2026-12-31T07:53:00.665Z"
     },
     "domain_intelligence-architecture-intelligence-embassy-rs-embassy-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-embassy-rs-embassy-core-invariants",
@@ -213834,10 +213834,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-embassy-rs-embassy-architecture-intelligence-embassy-rs-embassy-core-invariants.md",
       "title": "Architecture Intelligence: embassy-rs/embassy Core Invariants",
       "repository": "embassy-rs/embassy",
-      "source_version": "f25d3408",
-      "content_hash": "b57e0012ec4524d52b28cc9527c21fa9aef2451f83f766ad804688002ae6970d",
+      "source_version": "210c6ec7",
+      "content_hash": "4657ad4671ce12f4ccefcd0e5da0e09889571f55590b7b8befd86bca1ae76929",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T07:16:26.241Z"
+      "persisted_at": "2026-12-31T07:52:39.484Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-embassy-rs-embassy": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-embassy-rs-embassy",
@@ -213846,10 +213846,10 @@
       "relative_path": "08_VERIFICATION/embassy-rs-embassy-verification-protocol-empirical-defect-shield-for-embassy-rs-.md",
       "title": "Verification Protocol: Empirical Defect Shield for embassy-rs/embassy",
       "repository": "embassy-rs/embassy",
-      "source_version": "81c866f6",
-      "content_hash": "6457e5b52190c97af3ce80b6f5ebcb295b2d156468c085b9a920b52cab94febc",
+      "source_version": "210c6ec7",
+      "content_hash": "9453eef072693349cb7cdc51a956a54f617a0bb3da19735c2257f35fd2438b76",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T05:35:13.796Z"
+      "persisted_at": "2026-12-31T07:52:40.028Z"
     },
     "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf": {
       "learning_id": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf",
@@ -215014,9 +215014,9 @@
       "title": "Architecture Intelligence: embassy-rs-embassy-learnings Core Invariants",
       "repository": "embassy-rs-embassy-learnings",
       "source_version": "HEAD",
-      "content_hash": "71461f3cee0b527778f4327ccec2f399168340819d548085b30b32c55b454a97",
+      "content_hash": "8fe9b443f215934559db1ff34ce4ec8f1f08ffe081a0ae731f2e03d0dc1cab49",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T07:16:44.646Z"
+      "persisted_at": "2026-12-31T07:53:01.217Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-embassy-rs-embassy-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-embassy-rs-embassy-learnings",
@@ -215026,9 +215026,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for embassy-rs-embassy-learnings",
       "repository": "embassy-rs-embassy-learnings",
       "source_version": "HEAD",
-      "content_hash": "8aae9b05bf9efd3b3e8c30d98e47ad76acb8a24d303df27491ff77569471837f",
+      "content_hash": "db34bdaf8dc877c885da5d9b8b35e2ef53b09ea487b1628abbcb8de31423b83d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T07:16:45.039Z"
+      "persisted_at": "2026-12-31T07:53:01.732Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-l": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-l",
@@ -221398,8 +221398,8 @@
       "slug": "databendlabs-databend",
       "platform": "github",
       "source_url": "https://github.com/databendlabs/databend",
-      "source_version": "68213981",
-      "content_hash": "b82001a23ac3617588ad069d33a1aa2e77b93f6aa3fa027580ccb355dc19f9c1",
+      "source_version": "186f38ba",
+      "content_hash": "11d554f6ec142102ac537f03a5780089af76488dd09864923b298bce98cf6e4c",
       "dossier_path": "07_PROJECT_LEARNING/databendlabs-databend-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/databendlabs-databend-learnings.md",
       "promoted_rules": [
@@ -221612,6 +221612,11 @@
           "number": 16245,
           "title": "ci(build): stop repeating link and C/C++ work in release builds",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16749,
+          "title": "label UDF server errors as ServerError and peer resets as ConnectionRese",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -221619,7 +221624,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T06:49:13.754Z",
+      "verified_at": "2026-12-31T07:52:52.003Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -221661,10 +221666,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-databendlabs-databend-technical-construction-intelligence-databendlabs-databend-.md",
       "title": "Technical Construction Intelligence: databendlabs/databend Core Invariants",
       "repository": "databendlabs/databend",
-      "source_version": "90e0df0b",
-      "content_hash": "9272fe38b4ee655107d3379aab6fd2631bbe8a8652b883b235181370691e5b0c",
+      "source_version": "186f38ba",
+      "content_hash": "4b2aef7246aea27b09a40ed964c53cd2bf5e147826248951266d32032aeda3b6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T22:24:48.240Z"
+      "persisted_at": "2026-12-31T07:52:53.892Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-databendlabs-databend": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-databendlabs-databend",
@@ -221673,10 +221678,10 @@
       "relative_path": "08_VERIFICATION/databendlabs-databend-verification-protocol-empirical-defect-shield-for-databend.md",
       "title": "Verification Protocol: Empirical Defect Shield for databendlabs/databend",
       "repository": "databendlabs/databend",
-      "source_version": "68213981",
-      "content_hash": "b9f90ebc62379151d1d6130d7b5bd71c43ee9ee28c313e48f7897aa5817ca62a",
+      "source_version": "186f38ba",
+      "content_hash": "e104febfa3d7ee6c731582147e99c8cf206d0725492897d93da5d845dec9d35c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T06:49:15.981Z"
+      "persisted_at": "2026-12-31T07:52:54.359Z"
     },
     "learn-huggingface-google-t5-t5-small": {
       "learning_id": "learn-huggingface-google-t5-t5-small",
@@ -241758,10 +241763,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "1ee9b17f",
-      "content_hash": "81e41e27c9a0dfbf53d78251e4d6fbbf9cb9d7948ae0e2218d1e51d7e8b0af7c",
+      "source_version": "59843775",
+      "content_hash": "bc0661ffc464e7ccb2afc3c10cb99c3ccd34530fadd472e16d4e826f00f780c3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T05:39:13.251Z"
+      "persisted_at": "2026-12-31T07:52:56.540Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -244104,10 +244109,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "4860b397",
-      "content_hash": "f335f07a4988ef95961e605f89db16c6c12cf49f0c3a45ee1b2833a0c89a0b74",
+      "source_version": "59843775",
+      "content_hash": "3830e6aeab4253f242d97199a0123436f53a8e45edfc603c2dfbf7990e274337",
       "domain_letter": "H",
-      "persisted_at": "2026-12-31T06:40:33.855Z"
+      "persisted_at": "2026-12-31T07:52:55.484Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -268034,9 +268039,9 @@
       "title": "Technical Construction Intelligence: databendlabs-databend-learnings Core Invariants",
       "repository": "databendlabs-databend-learnings",
       "source_version": "HEAD",
-      "content_hash": "20017f9f784def85fbb6c3ed995789e734935bf6023e63557450f5fd7b65d449",
+      "content_hash": "451adcbed5fe9f5f9c9f22d22d59bd076ee69618331c47734ba940c3dba4ea82",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T22:24:58.693Z"
+      "persisted_at": "2026-12-31T07:53:06.749Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-databendlabs-databend-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-databendlabs-databend-learning",
@@ -268046,9 +268051,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for databendlabs-databend-learnings",
       "repository": "databendlabs-databend-learnings",
       "source_version": "HEAD",
-      "content_hash": "791ea60fcdba01646cca048797895ba56cdbf227163747ee0651114e975f18a2",
+      "content_hash": "2b778b8c8e21c1e9c8793ceb6d913b826b5492bf765e8e9ca300f273d345cf61",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T20:25:55.486Z"
+      "persisted_at": "2026-12-31T07:53:07.243Z"
     },
     "learn-huggingface-abiray-minimax-h3-image-gguf": {
       "learning_id": "learn-huggingface-abiray-minimax-h3-image-gguf",
@@ -272206,7 +272211,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/VideoRebirthAI/hyperflow-h3-flash",
       "source_version": "hf-videorebirthai-hyperflow-h3-flash",
-      "content_hash": "65ae38f1c98343684504b3389177962a50c6d82fc8039528a1ef75d40564be30",
+      "content_hash": "acd1466e0a479a6642f535c78b5783d1c601d608ca60971d7586f78337c9d403",
       "dossier_path": "07_PROJECT_LEARNING/hf-videorebirthai-hyperflow-h3-flash-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-videorebirthai-hyperflow-h3-flash-learnings.md",
       "promoted_rules": [],
@@ -272215,7 +272220,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T02:32:03.613Z",
+      "verified_at": "2026-12-31T07:52:35.301Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -272232,9 +272237,9 @@
       "title": "Research & Knowledge Intelligence: VideoRebirthAI/hyperflow-h3-flash Core Invariants",
       "repository": "VideoRebirthAI/hyperflow-h3-flash",
       "source_version": "hf-videorebirthai-hyperflow-h3-flash",
-      "content_hash": "997b5056891dee49ac184051c066237cd5266a2f0da8af05011657a42c985fc2",
+      "content_hash": "0c052a60a5700ac30863b9d034e1174d808f7feee9f15274bb282fc05850f122",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T02:32:04.403Z"
+      "persisted_at": "2026-12-31T07:52:37.045Z"
     },
     "learn-github-nsh07-tomato": {
       "learning_id": "learn-github-nsh07-tomato",
@@ -272352,9 +272357,9 @@
       "title": "Research & Knowledge Intelligence: hf-videorebirthai-hyperflow-h3-flash-learnings Core Invariants",
       "repository": "hf-videorebirthai-hyperflow-h3-flash-learnings",
       "source_version": "HEAD",
-      "content_hash": "7be8816949bdf4a785b6e440a9f73406200547c0a9715e0d24f6abdfbd928fd4",
+      "content_hash": "ae607326c18f1d968e40cea4043bec67aba4acc9a1ef40a6cf5aaf3170902ea9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T02:32:27.670Z"
+      "persisted_at": "2026-12-31T07:53:02.860Z"
     },
     "candidate_directive-concurrency-remove-state-read-on-io-thread": {
       "item_id": "candidate_directive-concurrency-remove-state-read-on-io-thread",
@@ -378771,10 +378776,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "4860b397",
-      "content_hash": "7670514dbf08a0558a514e894e72ba3aa7aec9bb2bd0596c664fc079a65b02e9",
+      "source_version": "59843775",
+      "content_hash": "f4de6fae6f71389022e3cef7e0dff34807ba8a121c0d9ee4d3e4e416308d49d2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-31T06:40:34.182Z"
+      "persisted_at": "2026-12-31T07:52:56.058Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -610352,6 +610357,56 @@
       "content_hash": "1a523a43aa266aeb88c77150e523d8a70ecb73b175ffe82a34e9d4214b47acbd",
       "domain_letter": "H",
       "persisted_at": "2026-12-31T07:34:55.251Z"
+    },
+    "rule-16749": {
+      "learning_id": "rule-16749",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16749,
+      "title": "label UDF server errors as ServerError and peer resets as ConnectionRese",
+      "source_url": "https://github.com/databendlabs/databend",
+      "source_version": "186f38ba",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T07:52:52.003Z"
+    },
+    "candidate_directive-label-udf-server-errors-as-servererror-and-peer-resets-as-connectionrese": {
+      "item_id": "candidate_directive-label-udf-server-errors-as-servererror-and-peer-resets-as-connectionrese",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NZN8-label-udf-server-errors-as-servererror-and-peer-resets-as-connectionrese.md",
+      "title": "label UDF server errors as ServerError and peer resets as ConnectionRese",
+      "repository": "databendlabs/databend",
+      "source_version": "186f38ba",
+      "content_hash": "cb540d48cf721f2a4999189dca3f67c825663b91ee0189b656aa5952c3138d4c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T07:52:53.301Z"
+    },
+    "candidate_directive-add-arc-dataset-for-puzzle-10fcaaa3": {
+      "item_id": "candidate_directive-add-arc-dataset-for-puzzle-10fcaaa3",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-O0W5-add-arc-dataset-for-puzzle-10fcaaa3.md",
+      "title": "Add ARC dataset for puzzle 10fcaaa3",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "59843775",
+      "content_hash": "29d8a4633fc6d30dcb552ae43b6adb39ac3f3219d010408e476f7b4c53de807f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T07:52:54.919Z"
+    },
+    "candidate_directive-query-label-udf-server-errors-as-servererror-and-peer-resets-as-connectionrese": {
+      "item_id": "candidate_directive-query-label-udf-server-errors-as-servererror-and-peer-resets-as-connectionrese",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-O9LK-query-label-udf-server-errors-as-servererror-and-peer-resets-as-connectionrese.md",
+      "title": "query): label UDF server errors as ServerError and peer resets as ConnectionRese",
+      "repository": "databendlabs-databend-learnings",
+      "source_version": "HEAD",
+      "content_hash": "75318877368f35333db4f781e89a98ab9b1d2e8d27505d65388b278a55b874b6",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T07:53:06.201Z"
     }
   },
   "ai-builder-brain": {
