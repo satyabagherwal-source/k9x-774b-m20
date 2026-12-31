@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-30T23:48:53.623Z",
-  "total_cycles_completed": 21535,
-  "total_learnings_persisted": 21535,
-  "total_rules_promoted": 18064,
+  "last_updated": "2026-12-31T00:03:53.676Z",
+  "total_cycles_completed": 21538,
+  "total_learnings_persisted": 21538,
+  "total_rules_promoted": 18066,
   "history": [
-    {
-      "timestamp": "2026-12-30T05:09:35.907Z",
-      "repository": "MetrolistGroup/Metrolist",
-      "learningId": "learn-github-metrolistgroup-metrolist",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T05:09:38.882Z",
-      "repository": "octodns/octodns",
-      "learningId": "learn-github-octodns-octodns",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T05:09:44.110Z",
-      "repository": "HelixDB/helix-db",
-      "learningId": "learn-github-helixdb-helix-db",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-30T05:23:41.744Z",
       "repository": "mistralai/Timestral-209M",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-30T23:48:53.623Z",
       "repository": "rerun-io/rerun",
       "learningId": "learn-github-rerun-io-rerun",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T00:03:37.054Z",
+      "repository": "AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF",
+      "learningId": "learn-huggingface-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T00:03:48.302Z",
+      "repository": "kgateway-dev/kgateway",
+      "learningId": "learn-github-kgateway-dev-kgateway",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T00:03:53.676Z",
+      "repository": "ShayanAbbas1/dbdelve",
+      "learningId": "learn-github-shayanabbas1-dbdelve",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

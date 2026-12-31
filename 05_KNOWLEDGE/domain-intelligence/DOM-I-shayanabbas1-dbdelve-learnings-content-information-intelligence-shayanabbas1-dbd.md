@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-27T23:18:29.028Z",
+  "timestamp": "2026-12-31T00:04:03.434Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-shayanabbas1-dbdelve-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [shayanabbas1-dbdelve-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-27T23:18:29.028Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-31T00:04:03.434Z`  
 > **Learning ID**: `LEARN-EVO-shayanabbas1-dbdelve-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), B (Product Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), C (Market & Business Intelligence), E (Creative Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), C (Market & Business Intelligence), E (Creative Intelligence)
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from shayanabbas1-dbdelve-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/shayanabbas1-dbdelve-learnings.md`  
 > **Source**: github ([https://github.com/ShayanAbbas1/dbdelve](https://github.com/ShayanAbbas1/dbdelve))  
-> **Source Version**: `2efd16d5`  
+> **Source Version**: `e94cdfdd`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-27T23:18:06.144Z  
+> **Timestamp**: 2026-12-31T00:03:51.546Z  
 > **Learning ID**: `learn-github-shayanabbas1-dbdelve`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/shayanabbas1-dbdelve-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ShayanAbbas1/dbdelve](https://github.com/ShayanAbbas1/dbdelve))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T23:18:06.135Z  
+> **Harvest Timestamp**: 2026-12-31T00:03:51.540Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Fast and lightweight DB Client made in Rust and GPUI.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3004 stars
+- **Stars / Engagement**: 3055 stars
 
 ---
 
@@ -150,7 +150,23 @@ struct Batch {
 pub(in crate::db) struct Stream(u64, Mutex<Batch>);
 impl Stream {
     fn flush(&self, batch: &mut Batch) {
-        batch.rows.flush(|bytes| write(self.0, ROWS, bytes));
+        // Tagged document rows belong to the final reply. Only ordinary
+        // streamed rows can reach the grid before the query succeeds.
+        let kind = if batch.rows.tags.0.is_empty() {
+            ROWS
+        } else {
+            BUFFERED
+        };
+        batch.rows.flush(|bytes| write(self.0, kind, bytes));
+    }
+    #[cfg(feature = "native-mongodb")]
+    pub(in crate::db) fn push_document(&self, text: &str, ends: &[u32], types: Vec<&'static str>) {
+        let mut batch = self.1.lock().unwrap();
+        batch.rows.push(text, ends);
+        batch.rows.tags.0.push(types);
+        if batch.rows.full() {
+            self.flush(&mut batch);
+        }
     }
     pub(in crate::db) fn begin(&self, columns: Vec<Column>) {
         let mut batch = self.1.lock().unwrap();
@@ -214,18 +230,24 @@ impl Call {
         data: &[u8],
         opts: Options,
     ) -> Result<Vec<u8>, DbError> {
-        let feed = opts.stream.then(|| {
+        // MongoDB can batch a buffered reply even for a caller without a live grid.
+        let buffered = cfg!(feature = "native-mongodb") && name == "query";
+        let feed = (opts.stream || buffered).then(|| {
             Feed(Arc::new(Shared {
                 stream: Some(Stream(self.id, Mutex::default())),
                 ..Default::default()
             }))
         });
         let held = || !self.token.is_asked();
+        let skip_edit_target = opts.skip_edit_target;
+        #[cfg(feature = "native-turso")]
+        let skip_edit_target = skip_edit_target
+            || (!opts.typed_turso && matches!(&driver, turso_worker::Driver::Turso(_)));
         let fetch = Fetch {
             held: Some(&held),
             limit: opts.limit,
             reads_only: opts.reads_only,
-            skip_edit_target: opts.skip_edit_target,
+            skip_edit_target,
             feed: feed.as_ref(),
             ..Default::default()
         };
@@ -312,38 +334,13 @@ pub(crate) fn serve() {
                     continue;
                 }
                 #[cfg(feature = "native-turso")]
-                if name == "open_turso" {
-                    let sessions = sessions.clone();
-                    thread::spawn(move || {
-                        reply(
-                            id,
-                            open(&data).and_then(|driver| {
-                                sessions.lock().unwrap().insert(id, driver);
-                                encode(&id)
-                            }),
-                        )
-                    });
-                    continue;
-                }
-                if name == "open" && sessions.lock().unwrap().is_empty() {
-                    let sessions = sessions.clone();
-                    thread::spawn(move || {
-                        reply(
-                            id,
-                            open(&data).and_then(|driver| {
-                                sessions.lock().unwrap().insert(0, driver);
-                                encode(&())
-                            }),
-                        )
-                    });
-                    continue;
-                }
-                let Some(driver) = sessions.lock().unwrap().get(&session).cloned() else {
-                    break;
-                };
-                let call = Call {
-                    id,
-                    sessions: sess
+                if matches!(name.as_str(), "open_turso" | "open_file") {
+                    let open = if name == "open_file" {
+                        turso_worker::open_file
+                    } else {
+                        open
+                    };
+                    let sessions = 
 ```
 
 ### Core Architecture Module: `src/sql_snapshots/engines.rs`
@@ -742,6 +739,7 @@ EXTRA = {
         "live_an_import_round_trips_on_mongodb",
         "live_a_copy_pastes_into_another_collection_with_every_type_it_held",
         "live_empty_mongo_results_refresh_the_statement_that_produced_them",
+        "live_only_the_last_mongo_cursor_reaches_the_grid",
         "live_ssh_driver_mongodb",
     ],
     "redis": [
@@ -2042,6 +2040,7 @@ fn graph_from(
     for row in columns {
         if let Some(table) = mine(row, 0) {
             drawn[table].columns.push(Column {
+                comment: None,
                 name: name(row, 3),
                 data_type: data_type(
                     cell(row, 5).unwrap_or_default(),
@@ -2085,7 +2084,7 @@ fn graph_from(
         let Some(table) = mine(row, 0) else {
             continue;
         };
-        if cell(row, 6).map(str::trim
+      
 ```
 
 ### Core Architecture Module: `plugins/odbc/src/connect.rs`
@@ -2241,17 +2240,24 @@ impl Session {
     /// time a statement out still runs it, and the user's Cancel still reaches
     /// it, so the timeout's refusal is not a reason to fail.
     pub fn statement(&self) -> Result<Statement<'_>, Response> {
+        let statement = self.catalog_statement()?;
+        if !raw::set_noscan(&statement) {
+            return Err(failure::plain(
+                "The ODBC driver would not turn escape scanning off (SQL_ATTR_NOSCAN), so a statement could reach the server rewritten.",
+            ));
+        }
+        Ok(statement)
+    }
+
+    /// SQLTables, SQLColumns and the other catalog calls receive no SQL
+    /// text. A driver's escape scanner cannot rewrite those requests.
+    pub fn catalog_statement(&self) -> Result<Statement<'_>, Response> {
         let statement = match self.handle.allocate_statement() {
             SqlResult::Success(statement) | SqlResult::SuccessWithInfo(statement) => {
                 Statement(ManuallyDrop::new(statement))
             }
             _ => return Err(failure::from(&*self.handle, "SQLAllocHandle")),
         };
-        if !raw::set_noscan(&statement) {
-            return Err(failure::plain(
-                "The ODBC driver would not turn escape scanning off (SQL_ATTR_NOSCAN), so a statement could reach the server rewritten.",
-            ));
-        }
         if self.statement_timeout > 0 {
             let _ = raw::set_query_timeout(&statement, self.statement_timeout);
         }
@@ -2263,9 +2269,14 @@ impl Session {
             raw::info_string(&self.handle, kind)
                 .ok_or_else(|| failure::from(self.handle(), "SQLGetInfo"))
         };
-        let mut optional = vec![REFERENCES.to_string(), GRAPH.to_string()];
+        let mut optional = vec![
+            REFERENCES.to_string(),
+            GRAPH.to_string(),
+            dbdelve_plugin_protocol::RESULT_SETS.into(),
+        ];
         if raw::transactions(&self.handle) {
             optional.push(WRITE.to_string());
+            optional.push(dbdelve_plugin_protocol::TRANSACTIONS.into());
         }
         Ok(Response::Opened {
             dbms_name: info(InfoType::DbmsName)?,
@@ -2344,16 +2355,7 @@ const CURSOR_ROWS: u32 = 4096;
 
 /// psqlODBC (`UseDeclareFetch=0`, its default) reads a whole result into the
 /// bridge's memory before the first row, which defeats a row limit that stops
-/// the stream. So when the driver turns out to be psqlODBC and the string
-/// leaves the choice open, it is reconnected told to fetch through a cursor,
-/// `Fetch` rows at a time unless the string sets that too. In autocommit
-/// psqlODBC opens the cursor in a transaction of its own and ends it with the
-/// statement.
-fn streaming(driver: &str, connection: &str) -> Option<String> {
-    if !driver.to_ascii_lowercase().starts_with("psqlodbc") {
-        return None;
-    }
-    let pairs = attributes(connect
+/// the stream. So when the driver turns out to
 ```
 
 ### Core Architecture Module: `plugins/odbc/src/failure.rs`
@@ -2627,11 +2629,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #541** (2026-12-30): **Overlapping status bar texts**
+  *Symptoms*: ### What happened  The status bar texts in the bottom showing rows, size and speed in ms, are overlapping with pages,  and other texts in the status bar below.  <img width="2256" height="1504" alt="image" src="https://github.com/user-attachments/assets/60116fd2-94d4-4fda-b0fa-d9bd0b26544d" />  <img width="1815" height="840" alt="image" src="https://github.com/user-attachments/assets/56a207f1-c749-43d9-ba21-8d290cb354d2" />  <img width="1815" height="840" alt="image" src="https://github.com/user-attachments/assets/ad083216-6e0f-48be-82b2-984dfedbe691" />      ### Steps to reproduce  close the side bar or resize the window.   ### Engine  SQLite  ### DBDelve version and OS  DBDelve 0.9.0 Win11   ### Diagnostics  _No response_  ### Sensitive information  - [x] I've checked any diagnostics or logs I'm sharing for sensitive information
+
 - **Issue #486** (2026-12-25): **Still read-only after switching to Read-write and rolling back (Postgres)**
   *Symptoms*: Hi, thanks for DBDelve, I use it every day.  I ran into this today on 0.9.0. A script failed halfway in Read-only, so I switched to Read-write, ran `ROLLBACK` and tried again. I still got `cannot execute CREATE TABLE AS in a read-only transaction`, with Read-write in the title bar.  It looks like Postgres rejects the `SET default_transaction_read_only` from `set_mode` because the transaction has already failed. If the transaction is fine the `SET` goes through, but `ROLLBACK` takes it back. So it can also end up the other way round, with Read-only in the title bar and a read-write session, which worries me a bit more. I only tried that one in Postgres directly, not in the app.  I can think of three ways to handle it:  1. If a transaction is open, show the Commit / Roll back / Cancel prompt from Manual -> Auto. Once it's finished, send the `SET`, then change the title bar 2. If a transaction is open, don't switch and say it has to be finished first. In Manual the Commit and Roll back buttons start a new one right away, so you'd have to go to Auto before switching 3. Close the connection and open a new one in the new mode. You'd lose temp tables and anything you'd `SET` yourself  I'd prefer 1, but it's up to you. If that sounds okay, I'd be glad to send a PR.  ### Steps  1. Connect in Read-only 2. `BEGIN`, then `SELECT 1/0` 3. Switch to Read-write, `ROLLBACK` 4. `SHOW default_transaction_read_only` still says `on`  PostgreSQL / DBDelve 0.9.0 / macOS 27.3.1, Apple Silicon 
-
-- **Issue #472** (2026-12-25): **Oracle via ODBC: opening a table fails with ORA-00933**
-  *Symptoms*: ### What happened  Oracle databases accessed through the ODBC bridge are treated as Generic SQL databases.  Generic SQL uses `LIMIT ... OFFSET ...` for pagination and generates the table preview query as `SELECT ... LIMIT 100`. However, Oracle does not support the `LIMIT` clause and rejects the query with:  ```text ORA-00933: SQL command not properly ended ```  As a result, clicking any table in the explorer fails, making it impossible to browse Oracle tables unless the maximum row limit is disabled.  ### Steps to reproduce  1. Connect to an Oracle database through the ODBC bridge. 2. Click any table in the explorer. 3. The following error occurs: `ORA-00933: SQL command not properly ended`.  ### Engine  ODBC plugin  ### DBDelve version and OS  DBDelve 0.9.0, windows 11, instantclient_23_26  ### Diagnostics  _No response_  ### Sensitive information  - [x] I've checked any diagnostics or logs I'm sharing for sensitive information
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2648,985 +2650,1057 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5983162a` (2026-12-25)
-**Commit Message**: feat(oracle): add Oracle as a built-in engine on oracledb (#336)
+### Incident Patch 1: `abcbbe9c` (2026-12-30)
+**Commit Message**: fix(mysql): load the first table preview before scanning foreign keys (#606)
 
-## What
+Refs #317.
 
-Oracle as a built-in engine, on Oracle's own pure-Rust driver
-(`oracledb`, no Instant Client), blocking like `mysql` and `rusqlite`.
-**Read-only tier for now**: browse schemas, run queries, structure, Copy
-DDL. Cell edits, inserts and imports are not offered
-(`Abilities::NONE`).
+A small table can wait behind a server-wide foreign key lookup because
+both reads use the same session. For built-in MySQL and MariaDB, let the
+first page finish before starting the separate structure read. Keep
+refreshes with existing keys on their usual path. A refused preview
+still loads structure, and a delayed response checks the original
+profile, generation and tab before starting the read.
 
-## Decisions worth a look
+## Verification
 
-- **Vendored crate.** `vendor/oracledb` (`=26.0.0-beta.6`, a beta, exact
-pin) carries two `dbdelve patch` changes: `rustls` on `ring` with
-default features off, so `cargo tree -i aws-lc-rs` stays empty, and an
-interrupt a Cancel can send from another thread. Over plain TCP the
-session survives a Cancel; over TLS the socket is shut down and the
-session is lost (`cancel_cost` says so).
-- **Gates stay strict.** The parser dialect is `Generic`, not
-sqlparser's Oracle dialect, which would loosen unknown-function and
-`NEXTVAL` handling. No `read_only_session`: the gate is the only hold.
-- **Paging.** New `Paging::OffsetFetchDual` (`ORDER BY (SELECT NULL FROM
-DUAL)`) and `SelectTop::FetchFirst`; `sql::unpaged` reads both spellings
-back.
-- **No autocommit**, and none added: a `DML` stays in the user's
-transaction 
+- The new scheduling assertion failed on 2075c09 and passed with the
+change. It exercises a MySQL profile over SQLite and checks that a
+refresh with existing metadata stays on the original path.
+- Two live runs on MariaDB 11.8.9 returned all three seeded orders. The
+server trace showed the preview before the structure queries. Both the
+outgoing link on orders and the incoming link on accounts were present.
+The existing routine test passed too.
+- Independent review identified the stale-key case on reconnect. The
+revised guard passed review.
 
-**File**: `.github/ci/plan.py` (modified, +3/-2)
+Those results are from the earlier Linux verification build with shared
+DuckDB 2.0.0. Its bundled catalog assertion differed identically before
+a
+
+**File**: `src/db/target.rs` (modified, +6/-0)
 ```diff
-@@ -20,7 +20,7 @@
- # alone does not exercise it. Shared specs, gates and driver dispatch still do.
- NATIVE = {
-     "src/db/clickhouse.rs", "src/db/duckdb.rs", "src/db/mongo.rs", "src/db/mssql.rs",
--    "src/db/mysql.rs", "src/db/postgres.rs", "src/db/redis.rs",
-+    "src/db/mysql.rs", "src/db/oracle.rs", "src/db/postgres.rs", "src/db/redis.rs",
-     "src/db/snowflake.rs", "src/db/sqlite.rs", "src/db/turso.rs",
- }
- PRESENTATION = {
-@@ -43,7 +43,8 @@ def suites(path):
-     if path.startswith("dev/db2/"):
-         return {"db2"}
-     if path.startswith((
--        "dev/clickhouse/", "dev/mongo/", "dev/mssql/", "dev/mysql/", "dev/postgres/",
-+        "dev/clickhouse/", "dev/mongo/", "dev/mssql/", "dev/mysql/", "dev/oracle/",
-+        "dev/postgres/",
-         "dev/proxy/", "dev/redis/", "dev/sqlite/", "dev/ssh/",
-     )):
-         return LIVE
-```
-
-**File**: `.github/ci/test_plan.py` (modified, +2/-0)
-```diff
-@@ -43,6 +43,8 @@ def test_union_and_full_fallback(self):
-         self.assertEqual(self.choose("dev/db2/seed.sh"), {"db2"})
-         self.assertEqual(self.choose("dev/db2/seed.sh", "dev/mysql/init.sql"), LIVE | {"db2"})
-         self.assertEqual(self.choose("dev/sqlite/seed.sql"), LIVE)
-+        self.assertEqual(self.choose("dev/oracle/init/001-dbdelve-demo.sql"), LIVE)
-+        self.assertEqual(self.choose("src/db/oracle.rs"), APP)
-         self.assertEqual(self.choose("dev/duckdb/seed.sql"), APP)
-         self.assertEqual(self.choose("src/db/mysql.rs"), APP)
-         self.assertEqual(self.choose("src/db/mysql.rs", "src/db/spec.rs"), HOST)
-```
-
-**File**: `.github/workflows/ci.yml` (modified, +1/-0)
-```diff
-@@ -172,6 +172,7 @@ jobs:
-           dbdelve_MYSQL_URL: mysql://dbdelve:dbdelve@127.0.0.1:53306/dbdelve_dev
-           dbdelve_MARIADB_URL: mariadb://dbdelve:dbdelve@127.0.0.1:53307/dbdelve_dev
-           dbdelve_MSSQL_URL: mssql://dbdelve:DBDelve_dev1@127.0.0.1:51433/dbdelve_dev
-+          dbdelve_ORACLE_URL: oracle://dbdelve:dbdelve@127.0.0.1:51521/FREEPDB1?sslmode=disable
-           dbdelve_MONGO_URL: mongodb://dbdelve:dbdelve@127.0.0.1:57017/dbdelve_dev
-           dbdelve_REDIS_URL: redis://dbdelve:dbdelve@127.0.0.1:56379/0
-           dbdelve_CLICKHOUSE_URL: clickhouse://dbdelve:dbdelve@127.0.0.1:58123/dbdelve_dev?sslmode=disable
-```
-
-**File**: `AGENTS.md` (modified, +6/-4)
-```diff
-@@ -1,9 +1,9 @@
- # AGENTS.md
- 
- DBDelve is a native database client in Rust on GPUI for macOS, Linux and Windows,
--speaking Postgres, MySQL, MariaDB, SQLite, DuckDB, Snowflake, SQL Server, MongoDB,
--Redis, Databricks and ClickHouse, and, through a bundled ODBC bridge, anything an ODBC
--driver reaches.
-+speaking Postgres, MySQL, MariaDB, SQLite, DuckDB, Snowflake, SQL Server, Oracle,
-+MongoDB, Redis, Databricks and ClickHouse, and, through a bundled ODBC bridge,
-+anything an ODBC driver reaches.
- 
- The split everything below leans on is _whose SQL it is_. An editor buffer is
- the user's and is never touched uninvited; a browsing surface (an object tab's
-@@ -219,7 +219,8 @@ in the graph.
-   changes what DBDelve sends to the server. Treat them like the driver pins.
- - **gpui and gpui-component are vendored** under `vendor/` through
-   `[patch.crates-io]`: five crates, for the backdrop blur and for a renderer
--  blend-factor fix that keeps glass from going grey. `Cargo.toml` says which
-+  blend-factor fix that keeps glass from going grey. A sixth, `oracledb`, is
-+  vendored for its own reasons (`docs/agents/stack.md`). `Cargo.toml` says which
-   patch each crate carries and when it can be dropped. Every change there is
-   marked `dbdelve patch` and re-applied by hand on a bump, so anything that can
-   live in DBDelve's own code goes there instead.
-@@ -263,6 +264,7 @@ postgresql://dbdelve:dbdelve@127.0.0.1:55432/dbdelve_dev
- mysql://dbdelve:dbdelve@127.0.0.1:53306/dbdelve_dev
- mariadb://dbdelve:dbdelve@127.0.0.1:53307/dbdelve_dev
- mssql://dbdelve:DBDelve_dev1@127.0.0.1:51433/dbdelve_dev
-+oracle://dbdelve:dbdelve@127.0.0.1:51521/FREEPDB1?sslmode=disable
- redis://dbdelve:dbdelve@127.0.0.1:56379/0
- mongodb://dbdelve:dbdelve@127.0.0.1:57017/dbdelve_dev
- clickhouse://dbdelve:dbdelve@127.0.0.1:58123/dbdelve_dev?sslmode=disable
-```
-
-**File**: `CONTRIBUTING.md` (modified, +4/-3)
-```diff
-@@ -45,7 +45,7 @@ To see the ODBC tile, stage the bridge first with `dev/plugins.sh` (`--release`
- release profile, `--echo` to add the test plugin). On Linux the bridge links the
- system unixODBC, so building it needs `sudo apt install unixodbc-dev`.
- 
--`docker compose up -d` starts the Postgres, MySQL, MariaDB, SQL Server, MongoDB, Redis and ClickHouse dev databases (see
-+`docker compose up -d` starts the Postgres, MySQL, MariaDB, SQL Server, Oracle, MongoDB, Redis and ClickHouse dev databases (see
- `compose.yaml`). It also starts two SSH bastions for testing tunnels;
- `dev/ssh/setup.sh` generates a key and an `ssh_config` for them into
- `dev/ssh/.generated/` (gitignored). `compose.yaml` pins the project name to
-@@ -62,6 +62,7 @@ mariadb://dbdelve:dbdelve@127.0.0.1:53307/dbdelve_dev
- mongodb://dbdelve:dbdelve@127.0.0.1:57017/dbdelve_dev
- redis://dbdelve:dbdelve@127.0.0.1:56379/0
- clickhouse://dbdelve:dbdelve@127.0.0.1:58123/dbdelve_dev?sslmode=disable
-+oracle://dbdelve:dbdelve@127.0.0.1:51521/FREEPDB1?sslmode=disable
- ```
- 
- The MongoDB service is `mongo` in `compose.yaml`, on port 57017; its seed is
-@@ -121,6 +122,7 @@ export dbdelve_MARIADB_URL=mariadb://dbdelve:dbdelve@127.0.0.1:53307/dbdelve_dev
- export dbdelve_MONGO_URL=mongodb://dbdelve:dbdelve@127.0.0.1:57017/dbdelve_dev
- export dbdelve_REDIS_URL=redis://dbdelve:dbdelve@127.0.0.1:56379/0
- export dbdelve_CLICKHOUSE_URL='clickhouse://dbdelve:dbdelve@127.0.0.1:58123/dbdelve_dev?sslmode=disable'
-+export dbdelve_ORACLE_URL='oracle://dbdelve:dbdelve@127.0.0.1:51521/FREEPDB1?sslmode=disable'
- export dbdelve_SQLITE_PATH=$(pwd)/dev/dbdelve_dev.db
- 
- cargo test -- --include-ignored
-@@ -262,8 +264,7 @@ chore(release): bump version to 0.3.8
- 
- | Scope         | Covers                                                                  |
- | ------------- | ----------------------------------------------------------------------- |
--| `postgres`, `mysql`, `sqlite`, `mssql`, `mongo`, `redis`, `snowflake`, `turso`, `duckdb`, `clickhouse` | One engine's module in `src/db/` (MySQL covers MariaDB) |
--| `oracle`      | The Oracle dialect spoken through the ODBC bridge                       |
-+| `postgres`, `mysql`, `sqlite`, `mssql`, `oracle`, `mongo`, `redis`, `snowflake`, `turso`, `duckdb`, `clickhouse` | One engine's module in `src/db/` (MySQL covers MariaDB) |
- | `db`          | Engine dispatch and what every engine shares (`src/db/mod.rs`)          |
- | `ssh`         | SSH tunnels                                                             |
- | `plugins`     | The plugin host, the protocol and the bridges under `plugins/`          |
-```
-
-**File**: `Cargo.lock` (modified, +186/-11)
-```diff
-@@ -105,6 +105,16 @@ dependencies = [
-  "generic-array",
- ]
- 
-+[[package]]
-+name = "aead"
-+version = "0.6.1"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "1973cfbc1a2daf9cf550e74e1f088c28e7f7d8c1e1418fb6c9dc5184b7e84c99"
-+dependencies = [
-+ "crypto-common 0.2.2",
-+ "inout 0.2.2",
-+]
-+
- [[package]]
- name = "aegis"
- version = "0.9.15"
-@@ -144,14 +154,28 @@ version = "0.10.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "831010a0f742e1209b3bcea8fab6a8e149051ba6099432c8cb2cc117dec3ead1"
- dependencies = [
-- "aead",
-+ "aead 0.5.2",
-  "aes 0.8.4",
-  "cipher 0.4.4",
-- "ctr",
-- "ghash",
-+ "ctr 0.9.2",
-+ "ghash 0.5.1",
-  "subtle",
- ]
- 
-+[[package]]
-+name = "aes-gcm"
-+version = "0.11.1"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "7f2b8006a0c83f52b62ba44a97b58bf76fe2f70a329e588f67f89691d93d498f"
-+dependencies = [
-+ "aead 0.6.1",
-+ "aes 0.9.3",
-+ "cipher 0.5.2",
-+ "ctr 0.10.1",
-+ "ctutils",
-+ "ghash 0.6.0",
-+]
-+
- [[package]]
- name = "ahash"
- version = "0.8.12"
-@@ -1296,6 +1320,12 @@ dependencies = [
-  "windows-link 0.2.1",
- ]
- 
-+[[package]]
-+name = "base16ct"
-+version = "1.0.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "fd307490d624467aa6f74b0eabb77633d1f758a7b25f12bceb0b22e08d9726f6"
-+
- [[package]]
- name = "base62"
- version = "2.2.4"
-@@ -1897,6 +1927,7 @@ version = "0.5.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "e8cf2a2c93cd704877c0858356ed03480ff301ee950b43f1cbe4573b088bfa6c"
- dependencies = [
-+ "block-buffer 0.12.1",
-  "crypto-common 0.2.2",
-  "inout 0.2.2",
- ]
-@@ -2485,6 +2516,15 @@ dependencies = [
-  "cipher 0.4.4",
- ]
- 
-+[[package]]
-+name = "ctr"
-+version = "0.10.1"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "baaca1c4b237092596f64d571e9db6ce4109c4ef9742e27590f1709594461f21"
-+dependencies = [
-+ "cipher 0.5.2",
-+]
-+
- [[package]]
- name = "ctutils"
- version = "0.4.2"
-@@ -2594,6 +2634,7 @@ dependencies = [
-  "nucleo-matcher",
-  "num-bigint 0.4.8",
-  "objc2-app-kit 0.3.2",
-+ "oracledb",
-  "percent-encoding",
-  "postgres-protocol",
-  "redis",
-@@ -2696,6 +2737,17 @@ dependencies = [
-  "zeroize",
- ]
- 
-+[[package]]
-+name = "der"
-+version = "0.8.3"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "6a996a108feb8b427a6e12fcf6af4aa83409b79d72c15337d7741368131ee004"
-+dependencies = [
-+ "const-oid 0.10.2",
-+ "pem-rfc7468",
-+ "zeroize",
-+]
-+
- [[package]]
- name = "der_derive"
- version = "0.7.3"
-@@ -3671,7 +3723,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "f0d8a4362ccb29cb0b265253fb0a2728f592895ee6854fd9bc13f2ffda266ff1"
- dependencies = [
-  "opaque-debug",
-- "polyval",
-+ "polyval 0.6.2",
-+]
-+
-+[[package]]
-+name = "ghash"
-+version = "0.6.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "2eecf2d5dc9b66b732b97707a0210906b1d30523eb773193ab777c0c84b3e8d5"
-+dependencies = [
-+ "polyval 0.7.3",
- ]
- 
- [[package]]
-@@ -6068,7 +6129,7 @@ dependencies = [
-  "ct-codecs",
-  "getrandom 0.4.3",
-  "rpassword",
-- "scrypt",
-+ "scrypt 0.11.0",
- ]
- 
- [[package]]
-@@ -7032,6 +7093,28 @@ version = "0.2.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "04744f49eae99ab78e0d5c0b603ab218f515ea8cfe5a456d7629ad883a3b6e7d"
- 
-+[[package]]
-+name = "oracledb"
-+version = "26.0.0-beta.6"
-+dependencies = [
-+ "aes 0.9.3",
-+ "base16ct",
-+ "base64ct",
-+ "cbc 0.2.1",
-+ "chrono",
-+ "md-5 0.11.0",
-+ "pbkdf2 0.13.0",
-+ "pkcs8",
-+ "rand 0.10.2",
-+ "rustls 0.23.47",
-+ "sha1 0.11.0",
-+ "sha2 0.11.0",
-+ "socket2",
-+ "uuid",
-+ "webpki-roots",
-+ "whoami",
-+]
-+
- [[package]]
- name = "ordered-float"
- version = "5.5.0"
-@@ -7184,6 +7267,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "112d82ceb8c5bf524d9af484d4e4970c9fd5a0cc15ba14ad93dccd28873b0629"
- dependencies = [
-  "digest 0.11.3",
-+ "hmac 0.13.0",
- ]
- 
- [[package]]
-@@ -7196,6 +7280,15 @@ dependencies = [
-  "serde_core",
- ]
- 
-+[[package]]
-+name = "pem-rfc7468"
-+version = "1.0.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "a6305423e0e7738146434843d1694d621cce767262b2a86910beab705e4493d9"
-+dependencies = [
-+ "base64ct",
-+]
-+
- [[package]]
- name = "percent-encoding"
- version = "2.3.2"
-@@ -7372,6 +7465,35 @@ dependencies = [
-  "futures-io",
- ]
- 
-+[[package]]
-+name = "pkcs5"
-+version = "0.8.1"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "63d440a804ec8d6fafbb6b84471e013286658d373248927692ab3366686220ca"
-+dependencies = [
-+ "aes 0.9.3",
-+ "aes-gcm 0.11.1",
-+ "cbc 0.2.1",
-+ "der 0.8.3",
-+ "pbkdf2 0.13.0",
-+ "rand_core 0.10.1",
-+ "scrypt 0.12.0",
-+ "sha2 0.11.0",
-+ "spki 0.8.1",
-+]
-+
-+[[package]]
-+name = "pkcs8"
-+version = "0.11.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "451913da69c775a56034ea8d9003d27ee8948e12443eae7c038ba100a4f21cb7"
-+dependencies = [
-+ "der 0.8.3",
-```
-
-**File**: `Cargo.toml` (modified, +13/-0)
-```diff
-@@ -378,6 +378,12 @@ time = { version = "=0.3.55", default-features = false, features = [
- # in the graph; pinned to the locked version so naming it links no second copy.
- encoding_rs = "=0.8.35"
- 
-+# Oracle's own driver, pure Rust over TNS with no Instant Client, blocking like
-+# mysql and rusqlite. Vendored through `[patch.crates-io]` below. 26.0.0-beta.6
-+# is the newest release and a beta: the pin is exact, and it is not bumped
-+# unasked.
-+oracledb = "=26.0.0-beta.6"
-+
- # Classification only, for `sql::classify`: the mode check reads a typed
- # `Statement` so it cannot mistake one statement for another. tree-sitter-sequel
- # recovers `GRANT SELECT ON t TO u` as a `select` node, and a gate that reads a
-@@ -606,6 +612,13 @@ gpui-pre-windows = { path = "vendor/gpui-pre-windows" }
- # supply accessible names until upstream exposes this. Every change is marked
- # `dbdelve patch`; re-apply them on a gpui-component bump.
- gpui-component = { path = "vendor/gpui-component" }
-+# oracledb is vendored for local changes, each marked `dbdelve patch`: its rustls
-+# dependency takes `ring` with default features off, so the aws-lc-rs C build
-+# its manifest would bring in stays out of the graph, and it exposes an
-+# interrupt a Cancel can send from another thread. Incomplete redirects and
-+# markers return errors. See docs/agents/stack.md for the full patch list. The
-+# pin is exact because it is a beta and its errors change between betas.
-+oracledb = { path = "vendor/oracledb" }
- 
- # GPUI does layout, text shaping and scene building on the CPU every frame, so
- # an unoptimized gpui drops frames the moment a grid scrolls. Dependencies are
-```
-
-**File**: `README.md` (modified, +3/-3)
-```diff
-@@ -66,10 +66,10 @@ from source and where your data lives are all in [docs/install.md](docs/install.
- ## Supported databases
- 
- Postgres, MySQL, MariaDB, SQLite, Turso, DuckDB, Snowflake, Databricks,
--SQL Server, MongoDB, Redis (and Valkey, KeyDB, Dragonfly) and ClickHouse.
-+SQL Server, Oracle, MongoDB, Redis (and Valkey, KeyDB, Dragonfly) and ClickHouse.
- 
- Any other database with an ODBC driver is reachable through the bundled ODBC
--bridge, with that driver installed: IBM Db2, Oracle, SAP HANA, SAP ASE
-+bridge, with that driver installed: IBM Db2, SAP HANA, SAP ASE
- (Sybase), Informix, Teradata, Vertica, Exasol, Firebird, Amazon Redshift,
- Google BigQuery, Apache Hive, Trino and Presto, Dremio,
- InterSystems IRIS, Microsoft Access and more. See
-@@ -132,7 +132,7 @@ InterSystems IRIS, Microsoft Access and more. See
-   rest. Each diagram tab shows one schema. Click a
-   table to light up what it joins, drag cards where you want them, and export
-   the diagram as SVG, PNG or Mermaid. Postgres, MySQL, MariaDB, SQL Server,
--  SQLite, Turso, DuckDB and Snowflake.
-+  SQLite, Turso, DuckDB, Snowflake and Oracle.
- 
-   ![The ER diagram of the public schema: accounts in focus, joined to orders by a one-to-many edge, the rest of the tables dimmed, and a minimap in the corner](assets/screenshots/diagram.png)
- 
-```
-
----
-
-### Incident Patch 2: `be1b4e54` (2026-12-25)
-**Commit Message**: fix(build): reconcile rustls and Oracle snapshots after concurrent merges (#499)
-
-Two clean Git merges left inconsistent generated files on main. This
-repairs them independently of the pending native engine PRs.
-
-- The AWS HTTP client still referenced rustls 0.23.46 after #359 updated
-the locked version to 0.23.47. Cargo refused a locked build. The repair
-changes that single reference without changing any package versions.
-- #380 removed expected_sets from the SQL snapshot generator. Twelve
-lines for the Oracle dialect introduced in #474 survived the merge.
-Remove only those obsolete assertions.
-
-Verified on top of 2826458 with locked offline Cargo dependency
-resolution and all 72 SQL snapshot tests passing. No application code
-changes.
-
-**File**: `Cargo.lock` (modified, +1/-1)
-```diff
-@@ -1129,7 +1129,7 @@ dependencies = [
-  "hyper-rustls",
-  "hyper-util",
-  "pin-project-lite",
-- "rustls 0.23.46",
-+ "rustls 0.23.47",
-  "rustls-native-certs 0.8.4",
-  "rustls-pki-types",
-  "tokio",
-```
-
-**File**: `src/sql_snapshots/snapshots/sessions_units.snap` (modified, +0/-12)
-```diff
-@@ -128,7 +128,6 @@ source: src/sql_snapshots.rs
- [oracle] queued 0..8 => |SELECT 1|
- [oracle] queued 10..18 => |SELECT 2|
- [oracle] queued in 0..9 0..8 => |SELECT 1|
--[oracle] expected_sets => |1|
- [oracle] split_reads => (none)
- [oracle] one_batch => |SELECT 1; SELECT 2|
- [oracle] batch_counts => |ok|
-@@ -274,7 +273,6 @@ source: src/sql_snapshots.rs
- [oracle] queued 0..8 => |SELECT 1|
- [oracle] queued 10..26 => |GO\u{a}SELECT 2\u{a}GO 2|
- [oracle] queued in 0..9 0..8 => |SELECT 1|
--[oracle] expected_sets => |1|
- [oracle] split_reads => (none)
- [oracle] one_batch => |SELECT 1;\u{a}GO\u{a}SELECT 2\u{a}GO 2\u{a}|
- [oracle] batch_counts => |ok|
-@@ -387,7 +385,6 @@ source: src/sql_snapshots.rs
- [oracle] statement 0..26 => |SELECT 'GO'\u{a}-- GO\u{a}SELECT 2|
- [oracle] queued 0..26 => |SELECT 'GO'\u{a}-- GO\u{a}SELECT 2|
- [oracle] queued in 0..9 0..26 => |SELECT 'GO'\u{a}-- GO\u{a}SELECT 2|
--[oracle] expected_sets => |1|
- [oracle] split_reads => (none)
- [oracle] one_batch => |SELECT 'GO'\u{a}-- GO\u{a}SELECT 2|
- [oracle] batch_counts => |ok|
-@@ -501,7 +498,6 @@ source: src/sql_snapshots.rs
- [oracle] statement 0..11 => |SELECT 1\u{a}GO|
- [oracle] queued 0..11 => |SELECT 1\u{a}GO|
- [oracle] queued in 0..9 0..11 => |SELECT 1\u{a}GO|
--[oracle] expected_sets => |1|
- [oracle] split_reads => (none)
- [oracle] one_batch => |SELECT 1\u{a}GO|
- [oracle] batch_counts => |ok|
-@@ -652,7 +648,6 @@ source: src/sql_snapshots.rs
- [oracle] queued 28..41 => |DELETE FROM u|
- [oracle] queued 43..46 => |END|
- [oracle] queued in 0..9 0..26 => |IF 1=1 BEGIN DELETE FROM t|
--[oracle] expected_sets => |1|
- [oracle] split_reads => (none)
- [oracle] one_batch => |IF 1=1 BEGIN DELETE FROM t; DELETE FROM u; END|
- [oracle] batch_counts => |ok|
-@@ -798,7 +793,6 @@ source: src/sql_snapshots.rs
- [oracle] queued 0..18 => |DECLARE @x int = 1|
- [oracle] queued 20..51 => |SELECT @x\u{a}GO\u{a}SELECT * FROM #tmp|
- [oracle] queued in 0..9 0..18 => |DECLARE @x int = 1|
--[oracle] expected_sets => |1|
- [oracle] split_reads => (none)
- [oracle] one_batch => |DECLARE @x int = 1;\u{a}SELECT @x\u{a}GO\u{a}SELECT * FROM #tmp|
- [oracle] batch_counts => |ok|
-@@ -905,7 +899,6 @@ source: src/sql_snapshots.rs
- [oracle] statement => (none)
- [oracle] queued => (none)
- [oracle] queued in 0..9 => (none)
--[oracle] expected_sets => |1|
- [oracle] split_reads => (none)
- [oracle] one_batch => |/* only a comment */|
- [oracle] batch_counts => |ok|
-@@ -1056,7 +1049,6 @@ source: src/sql_snapshots.rs
- [oracle] queued 0..18 => |SELECT 'a\u{a}GO\u{a}b'\u{a}GO|
- [oracle] queued 19..27 => |SELECT 2|
- [oracle] queued in 0..9 0..18 => |SELECT 'a\u{a}GO\u{a}b'\u{a}GO|
--[oracle] expected_sets => |1|
- [oracle] split_reads => (none)
- [oracle] one_batch => |SELECT 'a\u{a}GO\u{a}b'\u{a}GO\u{a}SELECT 2|
- [oracle] batch_counts => |ok|
-@@ -1200,7 +1192,6 @@ source: src/sql_snapshots.rs
- [oracle] queued 9..20 => |SELECT 1\u{a}GO|
- [oracle] queued 21..29 => |SELECT 2|
- [oracle] queued in 0..9 => (none)
--[oracle] expected_sets => |1|
- [oracle] split_reads => (none)
- [oracle] one_batch => |/*\u{a}GO\u{a}*/\u{a}SELECT 1\u{a}GO\u{a}SELECT 2|
- [oracle] batch_counts => |ok|
-@@ -1337,7 +1328,6 @@ source: src/sql_snapshots.rs
- [oracle] queued 0..8 => |SELECT 1|
- [oracle] queued 24..36 => |SELECT 'a;b'|
- [oracle] queued in 0..9 0..8 => |SELECT 1|
--[oracle] expected_sets => |1|
- [oracle] split_reads => (none)
- [oracle] one_batch => |SELECT 1 -- trailing\u{a};\u{a}\u{a}SELECT 'a;b'|
- [oracle] batch_counts => |ok|
-@@ -1448,7 +1438,6 @@ source: src/sql_snapshots.rs
- [oracle] statement 0..27 => |db.a.find({})\u{a}db.b.find({})|
- [oracle] queued 0..27 => |db.a.find({})\u{a}db.b.find({})|
- [oracle] queued in 0..9 0..27 => |db.a.find({})\u{a}db.b.find({})|
--[oracle] expected_sets => |1|
- [oracle] split_reads => (none)
- [oracle] one_batch => |db.a.find({})\u{a}db.b.find({})|
- [oracle] batch_counts => |ok|
-@@ -1566,7 +1555,6 @@ source: src/sql_snapshots.rs
- [oracle] statement 0..5 => |GET a|
- [oracle] queued 0..5 => |GET a|
- [oracle] queued in 0..9 0..5 => |GET a|
--[oracle] expected_sets => |1|
- [oracle] split_reads => (none)
- [oracle] one_batch => |GET a\u{a}SET b 1|
- [oracle] batch_counts => |ok|
-```
-
----
-
-### Incident Patch 3: `110e3b9c` (2026-12-25)
-**Commit Message**: fix(postgres): keep mode changes outside open transactions (#490)
-
-Fixes #486
-
-PostgreSQL rejects SET in a failed transaction and can undo a successful
-SET on rollback. Either case could leave the toolbar showing the wrong
-mode.
-
-This implements option 2 from the report. Keep the existing mode while a
-transaction is open or a query is running and tell the user how to
-proceed. Manual users can return to Auto to finish the transaction.
-DBDelve leaves the decision to commit or roll back with the user.
-
-A new query waits for the preceding mode change. A refused upgrade stops
-the pending action. PostgreSQL failures applying the setting now surface
-in both directions.
-
-### Verification
-
-- Reproduced the mismatch on the original Linux desktop app against a
-disposable PostgreSQL 17 instance. After BEGIN, division by zero,
-switching mode and ROLLBACK, Read-write appeared alongside a server
-default of on.
-- Repeated the steps in the patched app. Read-only stayed selected with
-a rollback prompt. After rollback and switching to Read-write, SHOW
-default_transaction_read_only returned off.
-- On eb93305, 205 focused tests passed with 87 ignored. Formatting,
-Clippy across all targets, and four liv
-
-**File**: `docs/agents/gates.md` (modified, +26/-0)
-```diff
-@@ -791,6 +791,32 @@ The core of the mode check is in `AGENTS.md`, "Connection modes". The detail:
-   served. `Profile::held` is cleared as it goes and set only when the latest
-   lands, or when a connect lands, which fails rather than open unheld; until
-   then an unreadable statement in Read-only asks even with the opt-in on.
-+- **Postgres changes Read-only between transactions.** An aborted transaction
-+  rejects `SET default_transaction_read_only`, and rolling back a healthy one
-+  would undo it. Refuse a switch into or out of Read-only while any session
-+  has a transaction open or a query is in flight. In Manual, choose Auto to
-+  finish the transaction without opening the next one. For a transaction
-+  on another database, name it from the session registry. A query tab on
-+  that database can run `COMMIT` or `ROLLBACK` even after the original tab
-+  closes. The toolbar controls the primary session. A refused upgrade
-+  stops its queue and leaves any pending edit alone. The next statement
-+  waits for the session's hold before taking the connection, so an immediate
-+  `BEGIN` cannot race ahead of it. If the primary or target session's
-+  hold failed, the statement stays unsent. A lost reply does not establish
-+  what the server applied. The titlebar reports an unconfirmed mode for a
-+  failure on any open session. A live session needs a mode retry or reconnect.
-+  A confirmed loss follows normal query cleanup, so a lost bound session
-+  reopens on the next run without disconnecting the profile.
-+- **A requested write mode is not yet permission to write.** During a
-+  Postgres release, queued SQL waits for the primary and every registered
-+  session. Before dispatch, recheck the generation and the running tab's
-+  token and cancellation state. A server-side Cancel sent during that wait
-+  cannot stop a statement the server has yet to see.
-+  The agent opens its own session and another window can read the
-+  saved profile, so both use `Profile::effective_mode`, which stays Read-only
-+  until all the latest holds succeed. Imports and grant edits use the same
-+  ceiling. A downgrade restricts access immediately. A successful retry,
-+  reconnect or removal of a lost session can complete an upgrade.
- 
- ## Startup script
- 
-```
-
-**File**: `src/db/mod.rs` (modified, +7/-1)
-```diff
-@@ -324,7 +324,7 @@ pub(crate) fn transaction_kept_open(error: &DbError) -> bool {
-     error.message.ends_with(TRANSACTION_KEPT_OPEN)
- }
- 
--const UNPLACED: &str = "The statement was not sent:";
-+pub(crate) const UNPLACED: &str = "The statement was not sent:";
- 
- /// An error from putting a bound tab's database and schema back, which is
- /// dbdelve's own call and not the user's statement: no byte of their text is
-@@ -1129,6 +1129,12 @@ impl Engine {
-         self.spec().sql.read_only_session != ReadOnlySession::None
-     }
- 
-+    /// A change to the transaction default cannot change the current
-+    /// transaction, and rolling it back would undo the change itself.
-+    pub fn read_only_needs_idle_session(self) -> bool {
-+        self.spec().sql.read_only_session == ReadOnlySession::DefaultTransaction
-+    }
-+
-     /// Whether the agent's read connection is held to reads by the database
-     /// itself when the engine's own driver opens it: a file engine's is opened
-     /// read-only, and a server session is held where
-```
-
-**File**: `src/session.rs` (modified, +80/-7)
-```diff
-@@ -107,6 +107,10 @@ pub(crate) struct Profile {
-     /// rather than open unheld, and by the latest hold `set_mode` sent, once
-     /// it lands. Cleared while one is on its way or after one failed.
-     pub(crate) held: bool,
-+    /// The picker and queued runs carry the requested mode. A writer that
-+    /// cannot wait on the sessions (including another window reading the
-+    /// saved profile) must keep Read-only until every release succeeds.
-+    pub(crate) awaiting_write: bool,
-     pub(crate) holds: Arc<HoldLine>,
-     /// Whether the user's statements on this connection have left a
-     /// transaction open (`sql::Leaves`), which a fresh one opened for a
-@@ -237,6 +241,8 @@ pub(crate) struct Profile {
- #[derive(Default)]
- pub(crate) struct HoldLine {
-     latest: AtomicU64,
-+    /// The last completed stamp and whether its SET succeeded.
-+    finished: tokio::sync::watch::Sender<(u64, bool)>,
-     turn: Mutex<()>,
- }
- 
-@@ -261,7 +267,35 @@ impl HoldLine {
-         if !self.is_latest(stamp) {
-             return Ok(false);
-         }
--        hold().map(|()| true)
-+        let result = hold();
-+        self.finished.send_replace((stamp, result.is_ok()));
-+        result.map(|()| true)
-+    }
-+
-+    fn confirmed(&self) -> bool {
-+        let (stamp, succeeded) = *self.finished.borrow();
-+        self.is_latest(stamp) && (stamp == 0 || succeeded)
-+    }
-+
-+    pub(crate) fn failed(&self) -> bool {
-+        let (stamp, succeeded) = *self.finished.borrow();
-+        stamp != 0 && !succeeded
-+    }
-+
-+    /// A BEGIN issued immediately after choosing a mode must not overtake
-+    /// its SET. Wait off the blocking pool that the SET itself needs.
-+    /// False after a failure until a new hold succeeds. A fresh connection
-+    /// was already held by the driver when it opened.
-+    pub(crate) async fn wait_for_hold(&self) -> bool {
-+        let stamp = self.latest.load(Ordering::SeqCst);
-+        if stamp == 0 {
-+            return true;
-+        }
-+        let mut finished = self.finished.subscribe();
-+        finished
-+            .wait_for(|(done, _)| *done >= stamp)
-+            .await
-+            .is_ok_and(|done| done.1)
-     }
- }
- 
-@@ -768,6 +802,41 @@ impl Profile {
+@@ -71,6 +71,12 @@ impl Target {
          }
      }
  
-+    pub(crate) fn effective_mode(&self) -> Mode {
-+        if self.awaiting_write {
-+            Mode::ReadOnly
-+        } else {
-+            self.mode
-+        }
++    /// Incoming foreign keys can scan the whole server's KEY_COLUMN_USAGE
++    /// on the same session the preview needs, even for a one-row table.
++    pub fn previews_before_structure(self) -> bool {
++        self.driver == Driver::BuiltIn && matches!(self.engine, Engine::MySql | Engine::MariaDb)
 +    }
 +
-+    /// A successful primary SET alone cannot release the profile. A lost
-+    /// bound session stops counting only once it has been unregistered.
-+    pub(crate) fn confirm_write_mode(&mut self) -> bool {
-+        if self.awaiting_write
-+            && self.connection().is_some()
-+            && self.holds.confirmed()
-+            && self.bound.values().all(|slot| match slot {
-+                BoundSession::Open(session) => session.holds.confirmed(),
-+                BoundSession::Opening => true,
+     /// Whether `self`, a tile, is the one `current` was picked under: a built-in
+     /// tile is its engine alone, a plugin's tile is the plugin whatever dialect
+     /// the form picked under it.
+```
+
+**File**: `src/session.rs` (modified, +17/-0)
+```diff
+@@ -363,6 +363,23 @@ fn explorer_opens_on(
+ }
+ 
+ impl Profile {
++    /// A refresh can forget the request while retaining the previous
++    /// structure. Only defer a first read, never a replacement for old keys.
++    pub(crate) fn structure_after_preview(&self, id: u64) -> bool {
++        self.config.target().previews_before_structure()
++            && !self.session.structure_requests.contains_key(&id)
++            && self.session.objects.iter().any(|tab| {
++                tab.id == id
++                    && matches!(
++                        tab.body,
++                        ObjectBody::Relation {
++                            structure: StructureState::Loading,
++                            ..
++                        }
++                    )
 +            })
-+        {
-+            self.awaiting_write = false;
-+            return true;
-+        }
-+        false
 +    }
 +
-+    /// The titlebar shows one mode for the profile, including every
-+    /// registered session its tabs can still run on.
-+    pub(crate) fn mode_hold_failed(&self) -> bool {
-+        self.config.engine().read_only_needs_idle_session()
-+            && (self.holds.failed()
-+                || self.bound.values().any(
-+                    |slot| matches!(slot, BoundSession::Open(session) if session.holds.failed()),
-+                ))
-+    }
-+
-     /// Every session open for another database, which a read-only hold has
-     /// to reach as well as the profile's own connection. A session still
-     /// opening is not here; its landing applies the hold itself.
-@@ -805,11 +874,15 @@ impl Profile {
-     /// Whether a statement of the user's has left a transaction open on the
-     /// profile's own session or on any session open for another database.
-     pub(crate) fn any_transaction_open(&self) -> bool {
--        self.in_transaction
--            || self
--                .sessions_to_hold()
--                .iter()
--                .any(|bound| bound.in_transaction())
-+        self.in_transaction || self.bound_transaction().is_some()
-+    }
-+
-+    /// A transaction belongs to the session even after its last tab closes.
-+    pub(crate) fn bound_transaction(&self) -> Option<&str> {
-+        self.bound.iter().find_map(|(database, slot)| match slot {
-+            BoundSession::Open(session) if session.in_transaction() => Some(database.as_str()),
-+            _ => None,
-+        })
-     }
- 
-     /// Whether `session` is still the one registered for `database`. One
-@@ -1129,7 +1202,7 @@ impl Profile {
-             password_expires: password_command.map(|command| command.expires),
-             next_query_id: Some(self.session.next_query_id),
-             color: self.color.map(|color| color.slug().to_string()),
--            mode: Some(self.mode.slug().to_string()),
-+            mode: Some(self.effective_mode().slug().to_string()),
+     /// Directional navigation must not dismiss an unanswered question
+     /// or replace an action waiting for an edit to finish.
+     pub(crate) fn has_pending_prompt(&self) -> bool {
 ```
 
-**File**: `src/ui.rs` (modified, +6/-5)
+**File**: `src/workspace/e2e.rs` (modified, +101/-11)
 ```diff
-@@ -521,11 +521,12 @@ pub(crate) fn reconnect_button(id: &'static str, t: Theme) -> Button {
- /// A `Button` rather than the plain `Div` this drew as before Task 7: the
- /// titlebar hangs a `dropdown_menu` off it, and that trait is bounded on
- /// `Selectable`, which `Div` does not implement.
--pub(crate) fn mode_pill(t: Theme, mode: Mode) -> Button {
-+pub(crate) fn mode_pill(t: Theme, mode: Option<Mode>) -> Button {
-     let (color, path) = match mode {
--        Mode::ReadOnly => (ConnectionColor::Green, icon::READ_ONLY),
--        Mode::ReadWrite => (ConnectionColor::Yellow, icon::READ_WRITE),
--        Mode::Full => (ConnectionColor::Red, icon::FULL_ACCESS),
-+        Some(Mode::ReadOnly) => (ConnectionColor::Green, icon::READ_ONLY),
-+        Some(Mode::ReadWrite) => (ConnectionColor::Yellow, icon::READ_WRITE),
-+        Some(Mode::Full) => (ConnectionColor::Red, icon::FULL_ACCESS),
-+        None => (ConnectionColor::Yellow, icon::REFRESH),
-     };
-     // The look is set on a plain `Div` inside rather than on the `Button`, so
-     // the button's own label sizing cannot drift it from the switcher's.
-@@ -542,7 +543,7 @@ pub(crate) fn mode_pill(t: Theme, mode: Mode) -> Button {
-                 .text_color(t.text)
-                 .font_weight(FontWeight::MEDIUM)
-                 .child(row_icon_tinted(t, path, Some(color)))
--                .child(mode.label())
-+                .child(mode.map_or("Retry mode", Mode::label))
-                 .child(row_icon(t, icon::CHEVRON_DOWN)),
-         )
+@@ -205,9 +205,20 @@ fn sqlite_profile(id: &str, name: &str, extra: &str) -> String {
+ /// Opens `main.<table>` of the profile in front as a relation tab, brings it
+ /// forward and settles; the tab's id.
+ fn open_own_table(workspace: &Entity<Workspace>, cx: &mut VisualTestContext, table: &str) -> u64 {
+-    let id = workspace.update_in(cx, |workspace, window, cx| {
++    let id = begin_table_preview(workspace, cx, "main", table);
++    settle(cx);
++    id
++}
++
++fn begin_table_preview(
++    workspace: &Entity<Workspace>,
++    cx: &mut VisualTestContext,
++    schema: &str,
++    table: &str,
++) -> u64 {
++    workspace.update_in(cx, |workspace, window, cx| {
+         let opened = crate::session::OpenedObject::Relation {
+-            schema: "main".into(),
++            schema: schema.into(),
+             name: table.into(),
+             kind: Default::default(),
+             filter: String::new(),
+@@ -218,9 +229,7 @@ fn open_own_table(workspace: &Entity<Workspace>, cx: &mut VisualTestContext, tab
+             .expect("the relation opens");
+         workspace.activate_tab(Tab::Object(id), window, cx);
+         id
+-    });
+-    settle(cx);
+-    id
++    })
  }
-```
-
-**File**: `src/workspace/agent.rs` (modified, +2/-1)
-```diff
-@@ -1899,10 +1899,11 @@ impl Workspace {
-     /// The mode an agent's call to `profile` is judged under: the lower of the
-     /// window's own and the one the file held at the last read.
-     pub(crate) fn agent_mode(&self, profile: &Profile) -> Mode {
-+        let mode = profile.effective_mode();
-         self.agent
-             .saved_modes
-             .get(&profile.id)
--            .map_or(profile.mode, |saved| profile.mode.min(*saved))
-+            .map_or(mode, |saved| mode.min(*saved))
-     }
  
-     /// Open the socket and, only once that has worked, save that access is on.
-```
-
-**File**: `src/workspace/e2e.rs` (modified, +558/-0)
-```diff
-@@ -46886,6 +46886,564 @@ fn the_servers_word_on_the_transaction_outranks_what_was_sent(cx: &mut TestAppCo
+ /// The grid of relation tab `id` of the profile in front.
+@@ -4434,9 +4443,7 @@ fn a_routines_definition_copies_from_its_menu_and_from_its_tab(cx: &mut TestAppC
      });
  }
  
-+#[gpui::test]
-+fn postgres_mode_failure_stops_an_approved_write_until_retry(cx: &mut TestAppContext) {
-+    use crate::sql::Mode;
-+
-+    store::tests::with_home(|| {
-+        let (workspace, cx) = launch_on_a_writable_t(cx);
-+        as_postgres(&workspace, cx);
-+        workspace.update(cx, |workspace, cx| workspace.set_mode(Mode::ReadOnly, cx));
-+        settle(cx);
-+        workspace.update(cx, |workspace, cx| {
-+            let tab = workspace.profile().unwrap().session.active;
-+            workspace.execute_own("INSERT INTO t VALUES (1)".into(), tab, None, cx);
-+            assert!(workspace.profile().unwrap().session.pending_run.is_some());
-+            workspace.approve_pending_run(cx);
-+            // Before the queued run takes its turn, simulate a release
-+            // applied by the server but whose reply was lost.
-+            let profile = workspace.profile().unwrap();
-+            assert_eq!(profile.mode, Mode::ReadWrite);
-+            let stamp = profile.holds.stamp();
-+            let result = profile.holds.send(stamp, || {
-+                profile.connection().unwrap().set_read_only(false).unwrap();
-+                Err(crate::db::DbError {
-+                    message: "Lost SET reply".into(),
-+                    position: None,
-+                })
-+            });
-+            let (id, generation) = (profile.id.clone(), profile.generation);
-+            assert!(profile.holds.failed());
-+            workspace.finish_mode_hold(&id, generation, None, stamp, result, cx);
-+        });
-+        settle(cx);
-+        query_tab(&workspace, cx, |tab, _, _| {
-+            let QueryState::Failed(error) = &tab.query else {
-+                panic!("the approved write should have been stopped");
-+            };
-+            assert!(crate::db::sent_nothing(error));
-+            assert!(error.message.contains("mode could not be confirmed"));
-+        });
-+        // A refused BEGIN must not leave the profile too busy to retry.
-+        workspace.update(cx, |workspace, cx| {
-+            let tab = workspace.profile().unwrap().session.active;
-+            workspace.execute_own("BEGIN".into(), tab, None, cx);
-+        });
-+        settle(cx);
-+        assert!(!in_transaction(&workspace, cx));
-+        workspace.update(cx, |workspace, cx| workspace.set_mode(Mode::ReadWrite, cx));
-+        run_in_front(&workspace, cx, "SELECT count(*) FROM t");
-+        assert_eq!(answer(&workspace, cx).as_deref(), Some("0"));
+-/// Opens the seed's `dbdelve_dev.account_label` from the catalog read over the
+-/// connection `variable` names, and hands `check` its tab in front.
+-fn on_the_seeds_routine_tab(
++fn on_the_seed(
+     cx: &mut TestAppContext,
+     engine: &str,
+     variable: &str,
+@@ -4477,6 +4484,20 @@ fn on_the_seeds_routine_tab(
+             workspace.load_catalog("live", generation, cx);
+         });
+         settle(cx);
++        check(&workspace, cx);
 +        quit(workspace, cx);
 +    });
 +}
 +
++/// Opens the seed's `dbdelve_dev.account_label` from the catalog read over the
++/// connection `variable` names, and hands `check` its tab in front.
++fn on_the_seeds_routine_tab(
++    cx: &mut TestAppContext,
++    engine: &str,
++    variable: &str,
++    check: impl FnOnce(&Entity<Workspace>, &mut VisualTestContext),
++) {
++    on_the_seed(cx, engine, variable, |workspace, cx| {
+         let target = workspace.read_with(cx, |workspace, _| {
+             let CatalogState::Loaded(catalog, _) = &workspace.profile().unwrap().catalog else {
+                 panic!("the catalog is read");
+@@ -4500,8 +4521,53 @@ fn on_the_seeds_routine_tab(
+             })
+         });
+         settle(cx);
+-        check(&workspace, cx);
+-        quit(workspace, cx);
++        check(workspace, cx);
++    });
++}
++
 +#[gpui::test]
-+fn postgres_mode_wait_drops_writes_on_cancel_tab_close_and_reconnect(cx: &mut TestAppContext) {
-+    store::tests::with_home(|| {
-+        let (workspace, cx) = launch_on_a_writable_t(cx);
-+        let sqlite = workspace.read_with(cx, |w, _| w.profile().unwrap().config.clone());
-+        as_postgres(&workspace, cx);
-+        let park_write = |cx: &mut VisualTestContext| {
-+            let (holds, stamp) = workspace.update(cx, |workspace, cx| {
-+                let profile = workspace.profile().unwrap();
-+                let holds = profile.holds.clone();
-+                let stamp = holds.stamp();
-+                let tab = profile.session.active;
-+                workspace.execute_own("INSERT INTO t VALUES (1)".into(), tab, None, cx);
-+                (holds, stamp)
-+            });
-+            // Poll through to the pending SET without advancing the running
-+            // tab's clock. Only this test can release the waiting statement.
-+            while cx.executor().tick() {}
-+            query_tab(&workspace, cx, |tab, _, _| {
-+                assert!(matches!(tab.query, QueryState::Running { .. }));
-+            });
-+            assert_eq!(rows_in_orders(), 0);
-+            move |cx: &mut VisualTestContext| {
-+                assert!(holds.send(stamp, || Ok(())).unwrap());
-+                settle(cx);
-+            }
-+        };
-+
-+        let release = park_write(cx);
-+        workspace.update(cx, |workspace, cx| workspace.cancel_front(cx));
-+        release(cx);
-+        query_tab(&workspace, cx, |tab, _, _| {
-+            let QueryState::Failed(error) = &tab.query else {
-+                panic!("the cancelled write should have been dropped");
-+            };
-+            assert_eq!(error.message, crate::db::CANCELLED_UNSENT);
++#[ignore = "requires the repository development database configured through dbdelve_MARIADB_URL"]
++fn live_a_mariadb_preview_loads_rows_then_both_directions_of_keys(cx: &mut TestAppContext) {
++    on_the_seed(cx, "mariadb", "dbdelve_MARIADB_URL", |workspace, cx| {
++        let id = begin_table_preview(workspace, cx, "dbdelve_dev", "orders");
++        workspace.read_with(cx, |workspace, _| {
++            let session = &workspace.profile().unwrap().session;
++            assert!(session.running(Tab::Object(id)));
++            assert!(!session.structure_requests.contains_key(&id));
 +        });
-+        assert_eq!(rows_in_orders(), 0);
-+
-+        workspace.update_in(cx, |w, window, cx| w.open_query_tab(None, window, cx));
-+        let release = park_write(cx);
-+        workspace.update_in(cx, |workspace, window, cx| {
-+            let Tab::Query(id) = workspace.profile().unwrap().session.active else {
-+                panic!("expected a query tab");
++        settle(cx);
++        let grid = relation_grid(workspace, cx, id);
++        let mut accounts = first_column(&grid, cx);
++        accounts.sort();
++        assert_eq!(accounts, ["1", "1", "2"]);
++        let parent = begin_table_preview(workspace, cx, "dbdelve_dev", "accounts");
++        settle(cx);
++        workspace.read_with(cx, |workspace, _| {
++            let session = &workspace.profile().unwrap().session;
++            let loaded = |id| {
++                let tab = session.objects.iter().find(|tab| tab.id == id).unwrap();
++                let ObjectBody::Relation {
++                    structure: crate::StructureState::Loaded(structure),
++                    ..
++                } = &tab.body
++                else {
++                    panic!("the structure should follow the preview");
++                };
++                structure
 +            };
-+            workspace.close_buffer(id, window, cx);
-+            assert!(workspace.profile().unwrap().session.query_tab(id).is_none());
++            assert!(
++                loaded(id)
++                    .foreign_keys
++                    .iter()
++                    .any(|key| key.referenced_table == "accounts" && key.column == "account_id")
++            );
++            assert!(
++                loaded(parent)
++                    .referenced_by
++                    .iter()
++                    .any(|key| key.table == "orders" && key.column == "account_id")
++            );
 +        });
-+        release(cx);
-+        assert_eq!(rows_in_orders(),
+     });
+ }
+ 
+@@ -5643,7 +5709,7 @@ fn a_raw_filter_offers_its_own_databases_enum_values(cx: &mut TestAppContext) {
+             let Tab::Object(id) = workspace.profile().unwrap().session.active else {
+                 panic!("the table's tab is in front");
+             };
+-            workspace.load_structure(id, "main".into(), "tickets".into(), cx);
++            workspace.load_structure(id, cx);
+            
 ```
 
-**File**: `src/workspace/filter_picker.rs` (modified, +3/-0)
+**File**: `src/workspace/filters.rs` (modified, +3/-4)
 ```diff
-@@ -1131,6 +1131,9 @@ impl Workspace {
-         // A session opened only for the tree to read a database now hidden
-         // has nothing left to read; one a tab is bound to stays.
-         profile.release_hidden_sessions(&shown);
-+        if profile.confirm_write_mode() {
-+            self.agent.mode_choices.insert(id.clone());
+@@ -40,14 +40,13 @@ impl Workspace {
+             self.refresh_roles(cx);
+             return;
+         }
+-        if let Some((schema, relation)) = self
++        if self
+             .profile()
+             .and_then(|profile| profile.session.objects.iter().find(|tab| tab.id == id))
+             // A routine has no structure to ask for.
+-            .filter(|tab| !matches!(tab.body, ObjectBody::Routine(_)))
+-            .map(|tab| (tab.schema.clone(), tab.name.clone()))
++            .is_some_and(|tab| !matches!(tab.body, ObjectBody::Routine(_)))
+         {
+-            self.load_structure(id, schema, relation, cx);
++            self.load_structure(id, cx);
+         }
+         if let Some(ObjectBody::Relation { count, stale, .. }) = self
+             .profile_mut()
+```
+
+**File**: `src/workspace/objects.rs` (modified, +34/-22)
+```diff
+@@ -362,7 +362,6 @@ impl Workspace {
+             self.begin_connect(index, cx);
+             return;
+         }
+-        let (schema, relation) = (tab.schema.clone(), tab.name.clone());
+         let (query, stale, sent) = match &tab.body {
+             ObjectBody::Relation {
+                 query,
+@@ -376,7 +375,7 @@ impl Workspace {
+                     .profile()
+                     .is_some_and(|profile| profile.session.structure_requests.contains_key(&id));
+                 if !asked || matches!(structure, StructureState::Failed(_)) {
+-                    self.load_structure(id, schema, relation, cx);
++                    self.load_structure(id, cx);
+                 }
+                 return;
+             }
+@@ -397,7 +396,7 @@ impl Workspace {
+                     && (!asked || matches!(open.definition, DdlText::Failed(_)))
+                 {
+                     let (name, kind) = (open.routine.name.clone(), open.routine.kind);
+-                    self.load_routine(id, schema, name, kind, cx);
++                    self.load_routine(id, tab.schema.clone(), name, kind, cx);
+                 }
+                 return;
+             }
+@@ -421,8 +420,21 @@ impl Workspace {
+             return;
+         }
+ 
+-        self.load_structure(id, schema, relation, cx);
++        let defer = self
++            .profile()
++            .is_some_and(|p| p.structure_after_preview(id));
++        if !defer {
++            self.load_structure(id, cx);
 +        }
-         // A listing asked under the old filter may still land and put back a
-         // database this one hides; it is overtaken here. Until the next one
-         // lands -- or for good, if it fails -- the list held is narrowed by
+         self.requery_relation(id, |_, _, _, _| true, cx);
++        // A refused preview has no completion to start the read.
++        if defer
++            && self
++                .profile()
++                .is_some_and(|p| !p.session.running(Tab::Object(id)))
++        {
++            self.load_structure(id, cx);
++        }
+     }
+ 
+     /// Run a relation tab's statement again, after `change` has had its say
+@@ -1688,14 +1700,14 @@ impl Workspace {
+         .detach();
+     }
+ 
+-    pub(crate) fn load_structure(
+-        &mut self,
+-        id: u64,
+-        schema: String,
+-        relation: String,
+-        cx: &mut Context<Self>,
+-    ) {
+-        let Some(profile) = self.profile_mut() else {
++    pub(crate) fn load_structure(&mut self, id: u64, cx: &mut Context<Self>) {
++        if let Some(index) = self.active {
++            self.load_structure_on(index, id, cx);
++        }
++    }
++
++    pub(super) fn load_structure_on(&mut self, index: usize, id: u64, cx: &mut Context<Self>) {
++        let Some(profile) = self.profiles.get_mut(index) else {
+             return;
+         };
+         let routed = profile.connection_for(Tab::Object(id));
+@@ -1704,17 +1716,16 @@ impl Workspace {
+         }
+         // On a retry, defer the current page exactly as on its first load.
+         // The completion handler will resume it once, even after a failure.
+-        if let Some(ObjectBody::Relation {
++        let Some(tab) = profile.session.objects.iter_mut().find(|tab| tab.id == id) else {
++            return;
++        };
++        let (schema, relation) = (tab.schema.clone(), tab.name.clone());
++        if let ObjectBody::Relation {
+             structure,
+             offset,
+             sort,
+             ..
+-        }) = profile
+-            .session
+-            .objects
+-            .iter_mut()
+-            .find(|tab| tab.id == id)
+-            .map(|tab| &mut tab.body)
++        } = &mut tab.body
+             && page_needs_structure(profile.config.target(), structure, *offset, sort)
+         {
+             *structure = StructureState::Loading;
+@@ -1730,9 +1741,10 @@ impl Workspace {
+         let key = (schema.clone(), relation.clone());
+         // Taken before the read, so an answer from before a refresh lands in
+         // the cache that refresh left behind.
+-        let tab = profile.session.objects.iter().find(|tab| tab.id == id);
+-        let database = tab.and_then(|tab| tab.database.as_deref());
+-        let columns = profile.session.completion_columns.of(database);
++        let columns = profile
++            .session
++            .completion_columns
++            .of(tab.database.as_deref());
+         let structure_task = self.run_routed(
+             &profile_id,
+             generation,
 ```
 
-**File**: `src/workspace/grant_edits.rs` (modified, +1/-1)
+**File**: `src/workspace/queries.rs` (modified, +10/-0)
 ```diff
-@@ -212,7 +212,7 @@ impl Workspace {
-         let (batches, request) = (run.batches.clone(), run.request);
-         let text: Vec<&str> = batches.iter().map(|batch| batch.sql.as_str()).collect();
-         let verdict = sql::classify(self.engine(), &text.join("\n"));
--        match sql::gate(&verdict, profile.mode, &profile.confirmed) {
-+        match sql::gate(&verdict, profile.effective_mode(), &profile.confirmed) {
-             None => {}
-             // The prompt offers the mode alone; Run is pressed again after.
-             Some(sql::Stop::Upgrade(mode)) => {
+@@ -4111,6 +4111,16 @@ impl Workspace {
+                             profile.session.drop_apply_review_of(tab);
+                         }
+                     }
++                    // Tab numbers are local to a profile. The user can
++                    // switch connections while the first page is in flight.
++                    if !lost
++                        && let Tab::Object(object) = tab
++                        && let Some(index) = workspace.profiles.iter().position(|p| {
++                            p.id == id && p.generation == generation && p.structure_after_preview(object)
++                        })
++                    {
++                        workspace.load_structure_on(index, object, cx);
++                    }
+                     // The other side of the pair in `load_structure`: a run
+                     // replaces the whole delegate, so a fresh grid has to be
+                     // marked again from the structure the tab already holds.
+```
+
+---
+
+### Incident Patch 2: `1d66c42d` (2026-12-29)
+**Commit Message**: fix(editor): keep enum completion out of existing values and dollar-quoted text (#582)
+
+Follow-up to #505. In these examples, `|` marks the caret.
+
+- `UPDATE tickets SET status = | DEFAULT` used to offer a second value.
+Look past whitespace and comments before offering a literal. This also
+covers parameters, subqueries and calls such as `LEFT(...)`, while
+keeping completion before a real `LEFT JOIN`, an `IS` predicate, or a
+`::type` cast in dialects that support it.
+- `UPDATE tickets SET note = $$old status = | here$$` could offer to
+insert an enum into the text. Recognize matching dollar-quote delimiters
+on the dialects that support them. Apostrophes inside the text no longer
+affect later statements. Routine bodies introduced by `DO`, `DO
+LANGUAGE` or `AS` retain name completion even with intervening comments.
+Reuse the scanned text when identifying routine bodies so large `INSERT`
+statements with dollar-quoted values stay responsive.
+- `SELECT * FROM tickets() t WHERE t.status = |` could show the choices
+from the table `tickets`. A function with that name can return different
+columns. Skip the table’s enum, column and foreign key lookups,
+including when the function takes argumen
+
+**File**: `docs/agents/session.md` (modified, +9/-4)
+```diff
+@@ -1748,7 +1748,9 @@ included, and in an `IN` list. They are offered before a quote is typed, and
+ there alone nothing typed is a question, because the list is short and the user
+ would otherwise have to know the column is an enum to ask for it. They lead the
+ columns and keywords, which stay. Before a quote the edit ends at the caret, so
+-they are offered only where nothing follows it directly. Straight behind a
++the next token must leave room for the value. Skip comments and check for
++a boundary or a following clause, since even a space can precede a value
++already there (`SET status =  DEFAULT`). Straight behind a
+ list's parenthesis or comma typing opens nothing until the next keystroke:
+ Enter breaks the line there, and an open menu would take it. Show Completions
+ (`ctrl-space`) asks outright and is offered them there too. The decisions behind
+@@ -1764,7 +1766,9 @@ them:
+   relation. A relation not in the catalog, one written with a database that is
+   not the columns' own, a CTE or one whose columns have not landed may be the
+   one that has it, and two that have it may not hold the same values; each of
+-  those offers nothing. So does a source whose alias renames its columns, and a
++  those offers nothing. A table function can return different columns from a
++  table of the same name, so it too offers nothing, as does a source whose
++  alias renames its columns. The same holds for a
+   name an outer query has too where the two differ in case or quotes: the
+   engines fold differently. So does a name without its schema where the table
+   meant may not be shown: the table filter hides one so called, or the bar is on
+@@ -1777,8 +1781,9 @@ them:
+   (`E'…'`, `r'…'`, `q'[…]'`), `"…"` where that is a string, `#` where that opens
+   a comment, and nested block comments, with a quoted name read whole. Or on
+   MySQL a `'it\'s'` or a `"it's"` earlier in the statement turns the rest of it
+-  inside out. A quote inside a `$$…$$` body still does: the text in one is
+-  completed as SQL.
++  inside out. Dollar-quoted strings end at the identical delimiter. A body
++  introduced by `DO` or `AS` retains name completion, but its contents cannot
++  supply an enum value site or a table to the surrounding statement.
+ - **What is typed inside a literal is matched as it stands** (`Query::literal`).
+   The palette's `$`, `!`, `^` and `'` are characters of a value there, and read
+   as operators they hide the value being typed.
+```
+
+**File**: `src/completion.rs` (modified, +889/-114)
+```diff
+@@ -617,8 +617,9 @@ impl SchemaCompletions {
+         let ctes = ctes(&code);
+         // A CTE hides the table it shares a name with, and has none of its
+         // keys.
+-        let sources = sources(&reach(&code))
++        let sources = sources(&spelled_out(&reach(&code, self.engine)), self.engine)
+             .into_iter()
++            .filter(|source| !source.unknown_columns)
+             .filter(|source| {
+                 source.schema.is_some()
+                     || !ctes
+@@ -729,11 +730,14 @@ impl SchemaCompletions {
+         // Without the word being typed, which `FROM o` would otherwise bind
+         // as a relation called `o` and cost `orders` its alias.
+         let rest = code(&format!("{} {}", around.head, around.tail), self.engine);
+-        let taken = bindings(&rest)
++        let taken = sources(&rest, self.engine)
+             .into_iter()
+-            .map(|(binding, _)| binding)
++            .flat_map(|source| std::iter::once(source.relation).chain(source.alias))
+             .collect::<Vec<_>>();
+-        let here = sources(&reach(&code(around.head, self.engine)));
++        let here = sources(
++            &reach(&code(around.head, self.engine), self.engine),
++            self.engine,
++        );
+         // A relation the statement already reaches into by name keeps it:
+         // `SELECT orders.id FROM orders o` no longer has an `orders`.
+         let words = tokens(&rest);
+@@ -801,21 +805,34 @@ impl SchemaCompletions {
+         scope: Option<&(String, String)>,
+         wanted: &mut Vec<(String, String)>,
+     ) -> Vec<Candidate> {
+-        let Around {
+-            statement, before, ..
+-        } = *around;
++        let before = around.before;
+         if let Some(qualifier) = qualifier {
+             // `x.` — `x` is an alias if the statement bound one, otherwise the
+             // relation or schema it looks like. An alias wins: a query that
+             // says `FROM orders o` has made `o` mean something here, and a
+             // table elsewhere in the database called `o` has not.
+-            let relation = bindings(statement)
+-                .into_iter()
+-                .find(|(binding, _)| binding.eq_ignore_ascii_case(qualifier))
+-                .map(|(_, relation)| relation)
+-                .unwrap_or_else(|| qualifier.to_string());
+-
+-            let columns = self.columns_of(&relation, wanted);
++            let sources = around.column_sources(self.engine);
++            let bound = sources
++                .iter()
++                .find(|source| {
++                    source
++                        .alias
++                        .as_deref()
++                        .unwrap_or(&source.relation)
++                        .eq_ignore_ascii_case(qualifier)
++                })
++                .or_else(|| {
++                    sources
++                        .iter()
++                        .find(|source| source.relation.eq_ignore_ascii_case(qualifier))
++                });
++            let relation = match bound {
++                // The alias still hides a real table or schema of that name.
++                Some(source) if source.unknown_columns => return Vec::new(),
++                Some(source) => source.relation.as_str(),
++                None => qualifier,
++            };
++            let columns = self.columns_of(relation, wanted);
+             if !columns.is_empty() {
+                 return columns;
+             }
+@@ -844,9 +861,11 @@ impl SchemaCompletions {
+             .map(|scope| self.columns_in(scope, wanted))
+             .unwrap_or_default();
+         candidates.extend(
+-            bindings(statement)
++            around
++                .column_sources(self.engine)
+                 .into_iter()
+-                .map(|(_, relation)| relation)
++                .filter(|source| !source.unknown_columns)
++                .map(|source| source.relation)
+                 .fold(Vec::new(), |mut relations, relation| {
+                     if !relations.iter().any(|held| held == &relation) {
+                         relations.push(relation);
+@@ -920,7 +939,7 @@ impl SchemaCompletions {
+         // Read with a literal in the gap, as it will be: without one, or with
+         // its quote still open, the statement may end anywhere.
+         let filled = format!("{}''{}", &sql[..gap.start], &sql[gap.end..]);
+-        let statement = sql::Buffer::parse(&filled)
++        let statement = sql::Buffer::for_completion(self.engine, &filled)
+             .statement_at(gap.start)
+             .filter(|range| range.start <= gap.start && range.end >= gap.start + 2)
+             .unwrap_or(0..filled.len());
+@@ -955,11 +974,11 @@ impl SchemaCompletions {
+     ) -> Option<Vec<String>> {
+         let whole = format!("{head} {tail}");
+         let ctes = ctes(&whole);
+-        let mut levels = scopes(head, tail)
++        let mut levels = scopes(head, tail, self.engine)
+             .iter()
+             .map(|query| {
+                 let query = spelled_out(query);
+-        
+```
+
+**File**: `src/db/spec.rs` (modified, +120/-0)
+```diff
+@@ -685,6 +685,126 @@ impl SqlSpec {
+         builtins: &[],
+     };
+ 
++    /// Snowflake only accepts the untagged form. On the other dialects a
++    /// dollar sign can be part of an ordinary name or a parameter instead.
++    pub fn dollar_quotes(&self, tagged: bool) -> bool {
++        match self.parser_dialect {
++            ParserDialect::PostgreSql | ParserDialect::DuckDb | ParserDialect::ClickHouse => true,
++            ParserDialect::Snowflake => !tagged,
++            _ => false,
++        }
++    }
++
++    /// Whether this word can introduce a query's output format or settings.
++    pub fn query_option(&self, word: &str) -> bool {
++        matches!(self.parser_dialect, ParserDialect::ClickHouse)
++            && (word.eq_ignore_ascii_case("format") || word.eq_ignore_ascii_case("settings"))
++    }
++
++    /// Remaining words required for a dialect-specific clause that can
++    /// follow an expression. A lone ON or LOCK is not enough.
++    pub fn following_clause(&self, first: &str) -> Option<&'static [&'static str]> {
++        if !matches!(self.parser_dialect, ParserDialect::MySql) {
++            return None;
++        }
++        if first.eq_ignore_ascii_case("straight_join") {
++            Some(&[])
++        } else if first.eq_ignore_ascii_case("on") {
++            Some(&["duplicate", "key", "update"])
++        } else if first.eq_ignore_ascii_case("lock") {
++            Some(&["in", "share", "mode"])
++        } else {
++            None
++        }
++    }
++
++    /// Whether PARTITION (...) selects partitions before a table alias.
++    pub fn partition_selection(&self) -> bool {
++        matches!(self.parser_dialect, ParserDialect::MySql)
++    }
++
++    /// Whether square brackets quote an identifier.
++    pub fn bracketed_names(&self) -> bool {
++        matches!(
++            self.parser_dialect,
++            ParserDialect::MsSql | ParserDialect::Sqlite
++        )
++    }
++
++    /// Whether an expression can be followed by a `::type` cast.
++    pub fn postfix_cast(&self) -> bool {
++        matches!(
++            self.parser_dialect,
++            ParserDialect::PostgreSql
++                | ParserDialect::DuckDb
++                | ParserDialect::Snowflake
++                | ParserDialect::ClickHouse
++                | ParserDialect::Databricks
++        )
++    }
++
++    /// SQL Server allows a single table hint without WITH. Read from
++    /// just after the opening parenthesis in comment-free SQL.
++    pub fn bare_table_hint(&self, rest: &str) -> bool {
++        if !matches!(self.parser_dialect, ParserDialect::MsSql) {
++            return false;
++        }
++        let rest = rest.trim_start();
++        let Some(end) = rest.find(|c: char| !c.is_ascii_alphabetic()) else {
++            return false;
++        };
++        let (word, tail) = rest.split_at(end);
++        if !tail.trim_start().starts_with(')') {
++            return false;
++        }
++        [
++            "nolock",
++            "readuncommitted",
++            "updlock",
++            "repeatableread",
++            "serializable",
++            "readcommitted",
++            "tablock",
++            "tablockx",
++            "paglock",
++            "rowlock",
++            "nowait",
++            "readpast",
++            "xlock",
++            "snapshot",
++            "noexpand",
++            "holdlock",
++        ]
++        .iter()
++        .any(|hint| word.eq_ignore_ascii_case(hint))
++    }
++
++    /// Whether QUALIFY can introduce a filter on the result of a window function.
++    pub fn qualify_clause(&self) -> bool {
++        matches!(
++            self.parser_dialect,
++            ParserDialect::DuckDb
++                | ParserDialect::Snowflake
++                | ParserDialect::Databricks
++                | ParserDialect::ClickHouse
++        )
++    }
++
++    /// MySQL and MariaDB read `--1` as two minus signs, even though
++    /// `-- 1` starts a comment.
++    pub fn opens_line_comment(&self, bytes: &[u8]) -> bool {
++        match bytes {
++            [b'-', b'-', rest @ ..] => {
++                !matches!(self.parser_dialect, ParserDialect::MySql)
++                    || rest
++                        .first()
++                        .is_none_or(|c| c.is_ascii_whitespace() || c.is_ascii_control())
++            }
++            [b'#', ..] => self.hash_comments,
++            _ => false,
++        }
++    }
++
+     /// The word that opens a transaction around a generated multi-statement
+     /// batch, or `None` where one submission is already atomic.
+     pub fn transaction_opening(&self) -> Option<&'static str> {
+```
+
+**File**: `src/sql.rs` (modified, +146/-25)
+```diff
+@@ -66,6 +66,29 @@ impl Buffer {
+         }
+     }
+ 
++    /// Completion needs each query's aliases, even inside a block or
++    /// procedure that must run as one unit. Keep GO boundaries and mask
++    /// bracketed names just as the execution parser does.
++    pub(crate) fn for_completion(engine: Engine, sql: &str) -> Self {
++        if !batches_on(engine) {
++            return Self::parse(sql);
++        }
++        let mut statements = Vec::new();
++        for batch in batches(sql) {
++            let (_, masked) = tsql_masked(&sql[batch.clone()]);
++            // Keep boundaries the grammar finds without a semicolon. It
++            // can also group a whole BEGIN ... END block, so look inside
++            // each range for separators outside names, strings and comments.
++            for range in statements_in(&masked) {
++                let (queries, _) = unread_pieces(&masked, range);
++                for query in queries {
++                    statements.push(batch.start + query.start..batch.start + query.end);
++                }
++            }
++        }
++        Self { statements }
++    }
++
+     /// T-SQL is read a batch at a time, the way the server reads it: `GO`
+     /// lines are hard boundaries that are never part of a statement, `[names]`
+     /// are quoted, a routine's body runs to the end of its batch, and a
+@@ -205,7 +228,7 @@ pub(crate) fn split_reads(
+ ) -> Vec<Range<usize>> {
+     let reads_alone = |batch: &str| {
+         plain_read(engine, batch)
+-            && !tsql_scan(batch).0.iter().any(|word| {
++            && !tsql_scan(batch).words.iter().any(|word| {
+                 let word = &batch[word.clone()];
+                 word.starts_with('#') || word.starts_with('@') && !word.starts_with("@@")
+             })
+@@ -2918,15 +2941,39 @@ fn statements_in(sql: &str) -> Vec<Range<usize>> {
+         .unwrap_or_default()
+ }
+ 
+-/// The bare words of T-SQL text, and where its `[bracketed]` names are: what is
+-/// left once strings, quoted names and comments are stepped over, so a `GO`, a
+-/// `BEGIN` or an `END` inside one of those is not read as a keyword.
+-///
+-/// ponytail: block comments are read flat. T-SQL nests them, so an `END`
+-/// after the inner `*/` of `/* /* */ END */` counts; nobody has written one.
+-fn tsql_scan(text: &str) -> (Vec<Range<usize>>, Vec<Range<usize>>) {
++/// Past the closing delimiter of the block comment at `open`, if complete.
++pub(crate) fn block_comment_end(sql: &str, open: usize, nests: bool) -> Option<usize> {
++    let bytes = sql.as_bytes();
++    let (mut index, mut depth) = (open + 2, 1);
++    while depth > 0 {
++        index += match bytes.get(index..index + 2)? {
++            b"*/" => {
++                depth -= 1;
++                2
++            }
++            b"/*" if nests => {
++                depth += 1;
++                2
++            }
++            _ => 1,
++        };
++    }
++    Some(index)
++}
++
++#[derive(Default)]
++struct TsqlScan {
++    words: Vec<Range<usize>>,
++    brackets: Vec<Range<usize>>,
++    nested_comments: Vec<Range<usize>>,
++    unfinished_nested: Option<Range<usize>>,
++}
++
++/// Only bare words can be GO, BEGIN or END. Keep the spans the grammar
++/// needs help with so that punctuation inside them stays out of the SQL.
++fn tsql_scan(text: &str) -> TsqlScan {
+     let is_word = |c: char| c.is_alphanumeric() || matches!(c, '_' | '@' | '#' | '$');
+-    let (mut words, mut brackets) = (Vec::new(), Vec::new());
++    let mut scan = TsqlScan::default();
+     let mut index = 0;
+     while let Some(c) = text[index..].chars().next() {
+         let rest = &text[index..];
+@@ -2943,28 +2990,39 @@ fn tsql_scan(text: &str) -> (Vec<Range<usize>>, Vec<Range<usize>>) {
+                         None => break end = rest.len(),
+                     }
+                 }
+-                brackets.push(index..index + end);
++                scan.brackets.push(index..index + end);
+                 end
+             }
+             '-' if rest.starts_with("--") => rest.find('\n').unwrap_or(rest.len()),
+-            '/' if rest.starts_with("/*") => rest[2..].find("*/").map_or(rest.len(), |end| end + 4),
++            '/' if rest.starts_with("/*") => {
++                let close = block_comment_end(text, index, true);
++                let end = close.unwrap_or(text.len());
++                if text[index + 2..end].contains("/*") {
++                    if close.is_some() {
++                        scan.nested_comments.push(index..end);
++                    } else {
++                        scan.unfinished_nested = Some(index + 2..end);
++                    }
++                }
++                end - index
++            }
+             c if is_word(c) => {
+                 let len = rest.find(|c| !is_word(c)).unwrap_or(rest.len());
+-                words.push(index..index + len);
++                scan.words.push(index..index + len);
+                 len
+             }
+             c => c.len_utf8(),
+         };
+     }
+-    (words, brackets)
++    scan
+ }
+ 
+ /// SQL Ser
+```
+
+**File**: `src/workspace/e2e.rs` (modified, +50/-0)
+```diff
+@@ -5383,6 +5383,56 @@ fn the_editor_offers_an_enum_columns_values_and_tab_writes_one(cx: &mut TestAppC
+     });
+ }
+ 
++#[gpui::test]
++fn enum_completion_leaves_existing_values_and_dollar_quoted_text_alone(cx: &mut TestAppContext) {
++    store::tests::with_home(|| {
++        let (workspace, cx) = launch_duckdb_seeded(cx, "", "mode = \"full\"", ENUM_SEED, "");
++        new_query_here(&workspace, cx, None, None);
++        let editor = query_tab(&workspace, cx, |tab, _, _| tab.editor.clone());
++        cx.simulate_input("UPDATE tickets SET status");
++        settle(cx);
++        cx.simulate_input(" = ");
++        settle(cx);
++        assert_eq!(open_menu(&editor, cx)[..2], ["'draft'", "'it''s live'"]);
++
++        cx.simulate_input("DEFAULT");
++        settle(cx);
++        // Move past DEFAULT and its preceding space, then type before both.
++        cx.simulate_keystrokes("escape left left left left left left left left");
++        cx.simulate_input(" ");
++        settle(cx);
++        assert!(open_menu(&editor, cx).is_empty());
++        assert_eq!(
++            buffer(&workspace, cx),
++            "UPDATE tickets SET status =  DEFAULT"
++        );
++
++        cx.simulate_keystrokes("secondary-a");
++        cx.simulate_input("SELECT * FROM tickets WHERE $$old status = ");
++        settle(cx);
++        assert!(open_menu(&editor, cx).is_empty());
++        cx.simulate_input("here$$ IS NOT NULL AND status = ");
++        settle(cx);
++        assert_eq!(open_menu(&editor, cx)[..2], ["'draft'", "'it''s live'"]);
++
++        // A later join still leaves room for the earlier one's condition.
++        cx.simulate_keystrokes("escape secondary-a");
++        cx.simulate_input(" ANTI JOIN other b ON true");
++        settle(cx);
++        cx.simulate_keystrokes("escape secondary-a left");
++        cx.simulate_input("SELECT * FROM tickets t JOIN other o ON t.status = ");
++        settle(cx);
++        assert_eq!(open_menu(&editor, cx)[..2], ["'draft'", "'it''s live'"]);
++        cx.simulate_keystrokes("tab");
++        settle(cx);
++        assert_eq!(
++            buffer(&workspace, cx),
++            "SELECT * FROM tickets t JOIN other o ON t.status = 'draft' ANTI JOIN other b ON true"
++        );
++        quit(workspace, cx);
++    });
++}
++
+ #[gpui::test]
+ fn enter_behind_an_enum_lists_parenthesis_or_comma_breaks_the_line(cx: &mut TestAppContext) {
+     store::tests::with_home(|| {
+```
+
+---
+
+### Incident Patch 3: `e19842e6` (2026-12-30)
+**Commit Message**: fix(grid): keep status bar items from overlapping in a narrow window (#585)
+
+With the sidebar hidden, the connection's path kept its full width while
+everything else on the status bar ran out of room. The buttons on the
+right then spilled over the paging controls, so the text was unreadable
+and Next page could not be clicked.
+
+- The path now gives way first, down to its status dot, and hovering
+either shows the full text.
+- Buttons that still don't fit are cut at their own side of the bar
+instead of drawn over the paging controls. Export is the last to go.
+- Beside results, each side of the paging controls keeps the same room,
+enough for its own controls, so they stay centred. That also means a
+long path is shortened a little before the bar is completely full. On a
+wide window nothing changes.
+
+#514 already fixed part of what the reporter saw on 0.9.0, by shortening
+the row and timing readout. This is what was left on `main`.
+
+Fixes #541.
+
+**Before** (900 px wide, sidebar hidden)
+
+![Import drawn over the row limit, and TSV over the page
+number](https://raw.githubusercontent.com/King-witcher/pgdelve/9174a528efc483a5946835244860bf11b775a9a7/status-bar-before.png)
+
+**After**
+
+![The sa
+
+**File**: `src/workspace/e2e.rs` (modified, +50/-0)
+```diff
+@@ -43410,6 +43410,56 @@ fn the_staged_edit_buttons_are_drawn_whole_in_a_narrow_window(cx: &mut TestAppCo
+     });
+ }
+ 
++/// The buttons at the right end of the bar do not reach over the paging
++/// controls when the window is narrow or the connection's path is long: Next
++/// page still answers a click, and the path gives way before a button is cut.
++/// With nothing else on the bar the path keeps its width.
++#[gpui::test]
++fn the_export_buttons_leave_the_paging_controls_clear_in_a_narrow_window(cx: &mut TestAppContext) {
++    store::tests::with_home(|| {
++        let (workspace, cx) = launch_on_sqlite_holding(
++            cx,
++            "create table birds (id integer primary key, name text not null); \
++             with recursive ids(id) as (select 1 union all select id + 1 from ids where id < 5000) \
++             insert into birds select id, 'wren' from ids;",
++        );
++        let path = [1920., 1000.].map(|width| {
++            resize_to(&workspace, cx, width, true);
++            let path = cx.debug_bounds("status-connection");
++            path.expect("the path is drawn").size.width
++        });
++        assert_eq!(path[0], path[1], "the path is cut beside an empty bar");
++
++        let id = open_own_table(&workspace, cx, "birds");
++        for (page, (width, hidden, whole)) in [
++            (700., true, &["export-results"][..]),
++            (860., false, &["export-results"]),
++            (1000., true, &["import-rows", "export-results"]),
++        ]
++        .into_iter()
++        .enumerate()
++        {
++            resize_to(&workspace, cx, width, hidden);
++            click_selector(cx, "next-page");
++            assert_eq!(
++                relation_view(&workspace, cx, id).3,
++                (page + 1) * 1_000,
++                "Next page is covered at {width}px, sidebar hidden {hidden}"
++            );
++            let side = cx.debug_bounds("status-right").expect("the side is drawn");
++            for item in whole {
++                let bounds = cx.debug_bounds(item).expect("the button is drawn");
++                assert_eq!(
++                    bounds.intersect(&side),
++                    bounds,
++                    "{item} is cut off at {width}px, sidebar hidden {hidden}"
++                );
++            }
++        }
++        quit(workspace, cx);
++    });
++}
++
+ #[gpui::test]
+ fn a_cell_put_back_while_its_row_is_saving_stays_staged_after_the_save(cx: &mut TestAppContext) {
+     use crate::result_grid::NewValue;
+```
+
+**File**: `src/workspace/mod.rs` (modified, +39/-2)
+```diff
+@@ -2778,13 +2778,22 @@ impl Render for Workspace {
+         // status line in green shouts about being connected, which is the
+         // least interesting thing dbdelve can tell you.
+         let status_group = div()
++            .id("status-connection")
+             .flex()
+             .items_center()
+             .gap(px(layout::SPACE_SM))
+             .min_w_0()
++            // On the dot too, which is all that is left of it in a narrow bar.
++            .tooltip({
++                let full = status.clone();
++                move |window, cx| {
++                    gpui_component::tooltip::Tooltip::new(full.clone()).build(window, cx)
++                }
++            })
+             .child(ui::status_dot(t, &profile.state))
+             .child(
+                 div()
++                    .debug_selector(|| "status-connection".into())
+                     .min_w_0()
+                     .overflow_hidden()
+                     .text_ellipsis()
+@@ -2801,7 +2810,20 @@ impl Render for Workspace {
+                 )
+             });
+         let (sidebar_status, inline_status) = if self.sidebar_hidden {
+-            (None, Some(status_group))
++            // Connected, it only says where the connection points, so it gives
++            // way before the controls do, down to its dot: the ratio is large
++            // because flex shrinks everything at once, by weight. Any other
++            // state is news, and has Reconnect to keep in reach.
++            let connected = matches!(profile.state, ProfileState::Connected(_));
++            (
++                None,
++                Some(
++                    status_group
++                        .min_w(px(layout::SPACE_SM))
++                        .overflow_hidden()
++                        .when(connected, |group| group.flex_shrink(1000.)),
++                ),
++            )
+         } else {
+             (Some(status_group), None)
+         };
+@@ -2936,6 +2958,16 @@ impl Render for Workspace {
+                 .children(export_status)
+         });
+ 
++        // What each side of the paging controls keeps while the connection's
++        // path has width left to give: room for Tx and Sort on the left, and for
++        // Import, the format and Export on the right. The same for both, so the
++        // paging stays centred between them, and nothing while neither side has
++        // more than Tx to show.
++        let side = if has_results || paging.is_some() || structure_copies.is_some() {
++            px(layout::chrome(300.))
++        } else {
++            px(0.)
++        };
+         let status_bar = bar_has_content.then(|| {
+             div()
+                 .debug_selector(|| "status-bar".into())
+@@ -2962,6 +2994,7 @@ impl Render for Workspace {
+                     div()
+                         .debug_selector(|| "status-left".into())
+                         .flex_1()
++                        .flex_basis(side)
+                         .min_w_0()
+                         .overflow_hidden()
+                         .flex()
+@@ -2985,15 +3018,19 @@ impl Render for Workspace {
+                 // it sits at the middle of the bar whatever either holds.
+                 .children(paging)
+                 // One right-hand cluster taking the other half of that
+-                // space, so the readout stays against the edge.
++                // space, so the readout stays against the edge. It clips from
++                // its left, so Export is the last to go.
+                 //
+                 // Each control appears only when it does something. A pair
+                 // of buttons that do nothing is a pair to read past --
+                 // see `apply_edits` for its `cmd+s` binding.
+                 .child(
+                     div()
++                        .debug_selector(|| "status-right".into())
+                         .flex_1()
++                        .flex_basis(side)
+                         .min_w_0()
++                        .overflow_hidden()
+                         .justify_end()
+                         .flex()
+                         .items_center()
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #539** (2026-12-27): ci(release): parallelize driver checks and reduce ClickHouse streaming overhead (@ShayanAbbas1)
-- **PR #537** (closed): Match agent panel opacity and guide Codex and Claude setup (@ShayanAbbas1)
-- **PR #536** (closed): Keep More and Drill down closed while dashboard data refreshes (@ShayanAbbas1)
-- **PR #535** (closed): Protect dashboard date filters and history during refresh (@ShayanAbbas1)
-- **PR #534** (closed): Keep the MCP chat test connected through dashboard approval (@ShayanAbbas1)
-- **PR #533** (closed): perf(grid): reuse linked period matches when filtering dashboards (@ShayanAbbas1)
+- **PR #610** (2026-12-30): feat(connections): offer one automatic reconnect after a lost session (@ShayanAbbas1)
+- **PR #606** (2026-12-30): fix(mysql): load the first table preview before scanning foreign keys (@ShayanAbbas1)
+- **PR #605** (2026-12-30): test(grid): copy the last column using an idle horizontal scrollbar (@ShayanAbbas1)
+- **PR #604** (2026-12-30): feat(connections): nest projects inside projects (@benewicaksono)
+- **PR #600** (2026-12-30): feat(explorer): prepare table maintenance from the explorer (@ShayanAbbas1)
+- **PR #599** (2026-12-30): feat(db): inspect server status and operational variables (@ShayanAbbas1)
 
 ---
 
@@ -3646,34 +3720,36 @@ Clippy across all targets, and four liv
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. oracle): add Oracle as a built-in engine on oracledb
+## X. mysql): load the first table preview before scanning foreign keys
 
 **RULE**:
-When implementing operations in `.github/ci/plan.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ShayanAbbas1/dbdelve. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/db/target.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ShayanAbbas1/dbdelve. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5983162a`: oracle): add Oracle as a built-in engine on oracledb. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `abcbbe9c`: mysql): load the first table preview before scanning foreign keys. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/ci/plan.py`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/db/target.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    "src/db/mysql.rs", "src/db/oracle.rs", "src/db/postgres.rs", "src/db/redis.rs",
-        "dev/clickhouse/", "dev/mongo/", "dev/mssql/", "dev/mysql/", "dev/oracle/",
-        "dev/postgres/",
+    /// Incoming foreign keys can scan the whole server's KEY_COLUMN_USAGE
+    /// on the same session the preview needs, even for a one-row table.
+    pub fn previews_before_structure(self) -> bool {
+        self.driver == Driver::BuiltIn && matches!(self.engine, Engine::MySql | Engine::MariaDb)
+    }
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    "src/db/mysql.rs", "src/db/postgres.rs", "src/db/redis.rs",
-        "dev/clickhouse/", "dev/mongo/", "dev/mssql/", "dev/mysql/", "dev/postgres/",
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5983162a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `abcbbe9c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

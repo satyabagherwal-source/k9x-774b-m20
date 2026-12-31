@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-30T23:49:02.515Z",
+  "last_updated": "2026-12-31T00:04:04.128Z",
   "total_records": 5068,
   "domains": {
     "A": {
@@ -17124,8 +17124,8 @@
       "title": "Quality & Verification Intelligence: kgateway-dev/kgateway Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-kgateway-dev-kgateway-quality-verification-intelligence-kgateway-dev-kgateway-co.md",
       "repository": "kgateway-dev/kgateway",
-      "content_hash": "e7522a1664171d2d62e89e3a992b5505fb38f1aebb023020b8458a5c89a3ce0a",
-      "created_at": "2026-12-22T18:37:07.687Z"
+      "content_hash": "0ae7002f2415ec3bab98e7b74fe27a41fa1ff8b36e84b37212ac52811756b4ab",
+      "created_at": "2026-12-31T00:03:49.305Z"
     },
     "domain_intelligence-architecture-intelligence-materializeinc-materialize-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-materializeinc-materialize-core-invariants",
@@ -17286,8 +17286,8 @@
       "title": "Quality & Verification Intelligence: kgateway-dev-kgateway-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-kgateway-dev-kgateway-learnings-quality-verification-intelligence-kgateway-dev-k.md",
       "repository": "kgateway-dev-kgateway-learnings",
-      "content_hash": "85e00a4beaa828dfbe01a67d7c8415ea86e56c9129c521e61ed069b868f50cdb",
-      "created_at": "2026-12-22T18:37:17.579Z"
+      "content_hash": "5da866d964a684281b556f655bd554d44af227afa7743deda21dcc65f80c532b",
+      "created_at": "2026-12-31T00:04:01.051Z"
     },
     "domain_intelligence-research-knowledge-intelligence-venastine-research-xing4-0-29b-a4b-gguf-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-venastine-research-xing4-0-29b-a4b-gguf-core-inv",
@@ -24995,8 +24995,8 @@
       "title": "Research & Knowledge Intelligence: AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf-research-knowledg.md",
       "repository": "AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF",
-      "content_hash": "9a75c42b2ddb3cb3a92eaf6133dd119dc500cd9048edf2213bd9d0d6f17fa9bf",
-      "created_at": "2026-12-22T19:59:37.378Z"
+      "content_hash": "a3339dcf92f2691d0402346826ccfc154bd35118a44393d82013dda4e910b705",
+      "created_at": "2026-12-31T00:03:37.522Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-deepseek-v4-1-flash-1017-uncensore": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-deepseek-v4-1-flash-1017-uncensore",
@@ -25004,8 +25004,8 @@
       "title": "Research & Knowledge Intelligence: hf-atomicchat-deepseek-v4.1-flash-1017-uncensored-gsq-rco-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf-learnings-researc.md",
       "repository": "hf-atomicchat-deepseek-v4.1-flash-1017-uncensored-gsq-rco-gguf-learnings",
-      "content_hash": "d3d1bf24a23d789aff71998e4dc8a08ec0694d197f972554460aecbea0c64a31",
-      "created_at": "2026-12-22T19:59:58.730Z"
+      "content_hash": "98aa9d3657bce84ac96464c2fb24ef5b4e36f001953220f094ba2e01df9cdcf7",
+      "created_at": "2026-12-31T00:03:59.095Z"
     },
     "domain_intelligence-technical-construction-intelligence-dathere-qsv-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-dathere-qsv-learnings-core-invariants",
@@ -72648,8 +72648,8 @@
       "title": "Content & Information Intelligence: ShayanAbbas1/dbdelve Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-shayanabbas1-dbdelve-content-information-intelligence-shayanabbas1-dbdelve-core-.md",
       "repository": "ShayanAbbas1/dbdelve",
-      "content_hash": "0f1c8c208df0d4fe5dbaa5f8755f15482c3489e0c65c3deb972591de7612db83",
-      "created_at": "2026-12-27T23:18:09.234Z"
+      "content_hash": "bbac27c84a7455cdc926e22b5c8bd492e5bc997a5066b3ae3c64595e5b230f68",
+      "created_at": "2026-12-31T00:03:54.660Z"
     },
     "domain_intelligence-content-information-intelligence-shayanabbas1-dbdelve-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-shayanabbas1-dbdelve-learnings-core-invariants",
@@ -72657,8 +72657,8 @@
       "title": "Content & Information Intelligence: shayanabbas1-dbdelve-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-shayanabbas1-dbdelve-learnings-content-information-intelligence-shayanabbas1-dbd.md",
       "repository": "shayanabbas1-dbdelve-learnings",
-      "content_hash": "d43c96429d0574a2547f28212866c7ba27a9fa3a3049ad1bc741a8b27c07fa78",
-      "created_at": "2026-12-27T23:18:29.711Z"
+      "content_hash": "74e7df72b2c0668f40046cad000213073d3ed6b81a3dff8a128917f453b48d2a",
+      "created_at": "2026-12-31T00:04:04.128Z"
     },
     "DOM-H-77E79456": {
       "record_id": "DOM-H-77E79456",

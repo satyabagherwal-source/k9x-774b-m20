@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261228-Y8C6",
-    "timestamp": "2026-12-28T20:17:40.278Z",
-    "repository": "bridgecrewio/checkov",
-    "learningId": "learn-github-bridgecrewio-checkov",
-    "contentHash": "9a8b0e6fcd0d59324f3e3e1c39d5c2376a55f9c1ffb22b6637ba85f6c945affe",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261228-FML6",
-    "timestamp": "2026-12-28T20:31:11.898Z",
-    "repository": "flox/flox",
-    "learningId": "learn-github-flox-flox",
-    "contentHash": "52028df1e57d17152e1ae6a678f9da3811133316f09ab5de0e1f179e56a0ef79",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261228-FU2B",
-    "timestamp": "2026-12-28T20:31:21.587Z",
-    "repository": "DefGuard/defguard",
-    "learningId": "learn-github-defguard-defguard",
-    "contentHash": "5c249d1ce065db3367a0a77fb6e5a9820794a4b5bfcf4cb150dd1bfa76784b5f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261228-FXSH",
     "timestamp": "2026-12-28T20:31:26.417Z",
     "repository": "dathere/qsv",
@@ -7490,6 +7445,51 @@
     "repository": "rerun-io/rerun",
     "learningId": "learn-github-rerun-io-rerun",
     "contentHash": "c3e3c6fdf1abb62f052a1218cedbba2d581a4857bb6107f3efbae54777dcfe84",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-WI35",
+    "timestamp": "2026-12-31T00:03:36.977Z",
+    "repository": "AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF",
+    "learningId": "learn-huggingface-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf",
+    "contentHash": "dff405dfee1587e5d513ebbdd15eb1afbe42154a10e3c6ebcb1eeec8da7e9ca9",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-WQTD",
+    "timestamp": "2026-12-31T00:03:48.289Z",
+    "repository": "kgateway-dev/kgateway",
+    "learningId": "learn-github-kgateway-dev-kgateway",
+    "contentHash": "7c0631ed07c802e1c3b23775e14a3493f7edf53a88c120f8e4a7051a5ffca80d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-WUYM",
+    "timestamp": "2026-12-31T00:03:53.662Z",
+    "repository": "ShayanAbbas1/dbdelve",
+    "learningId": "learn-github-shayanabbas1-dbdelve",
+    "contentHash": "6969260bc0affe554bf5aef22f112c41dff1ba8b12e873d0098fab7ce7b24659",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

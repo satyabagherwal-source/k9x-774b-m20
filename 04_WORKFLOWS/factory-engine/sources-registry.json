@@ -88,8 +88,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-30T23:48:57.599Z",
-    "lastVerified": "2026-12-30T23:48:57.599Z",
+    "lastChecked": "2026-12-31T00:03:58.147Z",
+    "lastVerified": "2026-12-31T00:03:58.147Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -306,9 +306,9 @@
   "openziti-zrok": {
     "name": "zrok",
     "officialUrl": "https://github.com/openziti/zrok",
-    "lastChecked": "2026-12-30T15:27:06.894Z",
+    "lastChecked": "2026-12-31T00:03:43.131Z",
     "revisionIdentifier": "0cd93b9d",
-    "lastVerified": "2026-12-30T15:27:06.894Z"
+    "lastVerified": "2026-12-31T00:03:43.131Z"
   },
   "run-llama-llama_index": {
     "name": "llama_index",
@@ -318,12 +318,12 @@
     "lastVerified": "2026-12-29T13:18:01.231Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "NucleoidAI/Nucleoid",
+    "name": "Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-30T23:04:15.011Z",
-    "lastVerified": "2026-12-30T23:04:15.011Z",
+    "lastChecked": "2026-12-31T00:03:48.100Z",
+    "lastVerified": "2026-12-31T00:03:48.100Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -332,7 +332,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "6c5488a5"
   },
   "lapce-lapce": {
     "name": "lapce/lapce",
@@ -2717,16 +2718,26 @@
   "nozbe-watermelondb": {
     "name": "WatermelonDB",
     "officialUrl": "https://github.com/Nozbe/WatermelonDB",
-    "lastChecked": "2026-12-26T20:25:44.467Z",
+    "lastChecked": "2026-12-31T00:03:38.371Z",
     "revisionIdentifier": "5c463222",
-    "lastVerified": "2026-12-26T20:25:44.467Z"
+    "lastVerified": "2026-12-31T00:03:38.371Z"
   },
   "kgateway-dev-kgateway": {
-    "name": "kgateway",
+    "name": "kgateway-dev/kgateway",
     "officialUrl": "https://github.com/kgateway-dev/kgateway",
-    "lastChecked": "2026-12-29T15:48:17.753Z",
-    "revisionIdentifier": "087ccb4f",
-    "lastVerified": "2026-12-29T15:48:17.753Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-31T00:03:46.178Z",
+    "lastVerified": "2026-12-31T00:03:46.178Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-kgateway-dev-kgateway",
+    "contentHash": "7c0631ed07c802e1c3b23775e14a3493f7edf53a88c120f8e4a7051a5ffca80d",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "zilliztech-attu": {
     "name": "attu",
@@ -3197,12 +3208,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "o2sh-onefetch": {
-    "name": "o2sh/onefetch",
+    "name": "onefetch",
     "officialUrl": "https://github.com/o2sh/onefetch",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-29T00:21:03.136Z",
-    "lastVerified": "2026-12-29T00:21:03.136Z",
+    "lastChecked": "2026-12-31T00:03:33.259Z",
+    "lastVerified": "2026-12-31T00:03:33.259Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-o2sh-onefetch",
@@ -3211,7 +3222,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "071b4390"
   },
   "hf-unsloth-qwen3.8-27b-gguf": {
     "name": "unsloth/Qwen3.8-27B-GGUF",
@@ -7684,14 +7696,14 @@
     "officialUrl": "https://github.com/ShayanAbbas1/dbdelve",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-29T11:47:01.439Z",
-    "lastVerified": "2026-12-29T11:47:01.439Z",
+    "lastChecked": "2026-12-31T00:03:51.540Z",
+    "lastVerified": "2026-12-31T00:03:51.540Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-shayanabbas1-dbdelve",
-    "contentHash": "d16dfcfdd7e918a4bc4521276451091868ff5dca54691c55aba765cc1f9eef19",
+    "contentHash": "6969260bc0affe554bf5aef22f112c41dff1ba8b12e873d0098fab7ce7b24659",
     "promotedRulesCount": 1,
-    "recentFixesCount": 5,
+    "recentFixesCount": 6,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -13564,6 +13576,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-pyannote-speaker-diarization-3-1",
     "contentHash": "8dbb6d2f4a941392580fd68def7022e4e254c48c1f01ca67466291467582e89c",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-atomicchat-deepseek-v4.1-flash-1017-uncensored-gsq-rco-gguf": {
+    "name": "AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF",
+    "officialUrl": "https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-31T00:03:35.738Z",
+    "lastVerified": "2026-12-31T00:03:35.738Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf",
+    "contentHash": "dff405dfee1587e5d513ebbdd15eb1afbe42154a10e3c6ebcb1eeec8da7e9ca9",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

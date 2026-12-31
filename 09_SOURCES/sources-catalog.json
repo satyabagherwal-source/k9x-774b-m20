@@ -2843,10 +2843,10 @@
     "repository": "kgateway-dev/kgateway",
     "platform": "github",
     "sourceUrl": "https://github.com/kgateway-dev/kgateway",
-    "sourceVersion": "087ccb4f",
+    "sourceVersion": "5a0a755e",
     "license": "Apache-2.0",
-    "contentHash": "5645a30ce9dff326bc0ab4ca91d598a549df99d19c3a69efdd131b9d8b9b3ae8",
-    "lastHarvestedAt": "2026-12-24T00:40:54.021Z",
+    "contentHash": "7c0631ed07c802e1c3b23775e14a3493f7edf53a88c120f8e4a7051a5ffca80d",
+    "lastHarvestedAt": "2026-12-31T00:03:48.295Z",
     "learningId": "learn-github-kgateway-dev-kgateway"
   },
   "freenet-freenet-core": {
@@ -11765,8 +11765,8 @@
     "sourceUrl": "https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF",
     "sourceVersion": "hf-atomicchat-deepseek-v4.1-flash-1017-uncensored-gsq-rco-gguf",
     "license": "Open-Source",
-    "contentHash": "3b53d5231dde147dfdc5107bb2e159c7629aebbd5c74cf2ca16cb257307cf759",
-    "lastHarvestedAt": "2026-12-22T19:59:36.841Z",
+    "contentHash": "dff405dfee1587e5d513ebbdd15eb1afbe42154a10e3c6ebcb1eeec8da7e9ca9",
+    "lastHarvestedAt": "2026-12-31T00:03:37.046Z",
     "learningId": "learn-huggingface-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf"
   },
   "alfa546-crawler": {
@@ -14773,10 +14773,10 @@
     "repository": "ShayanAbbas1/dbdelve",
     "platform": "github",
     "sourceUrl": "https://github.com/ShayanAbbas1/dbdelve",
-    "sourceVersion": "2075c092",
+    "sourceVersion": "e94cdfdd",
     "license": "GPL-3.0",
-    "contentHash": "d16dfcfdd7e918a4bc4521276451091868ff5dca54691c55aba765cc1f9eef19",
-    "lastHarvestedAt": "2026-12-29T11:47:03.142Z",
+    "contentHash": "6969260bc0affe554bf5aef22f112c41dff1ba8b12e873d0098fab7ce7b24659",
+    "lastHarvestedAt": "2026-12-31T00:03:53.668Z",
     "learningId": "learn-github-shayanabbas1-dbdelve"
   },
   "hf-steelmanlabs-dexter-1-0.8b": {

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-30T23:49:01.608Z",
+  "updated_at": "2026-12-31T00:04:03.025Z",
   "stats": {
-    "total_discovered": 24887,
-    "approved_pending_harvest": 23681,
+    "total_discovered": 24891,
+    "approved_pending_harvest": 23685,
     "harvested_count": 0,
     "rejected_count": 1206,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 23649,
+      "COMMUNITY_AND_EXPERT": 23653,
       "OFFICIAL_DOCUMENTATION": 715,
       "STANDARDS_AND_SPECIFICATIONS": 281,
       "ENGINEERING_BLOGS": 16,
@@ -539107,6 +539107,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rerun-io-rerun-learnings.md",
         "fileName": "rerun-io-rerun-learnings.md"
+      }
+    },
+    "SRC-B7A0A0197C2F": {
+      "id": "SRC-B7A0A0197C2F",
+      "url": "https://github.com/user-attachments/assets/60116fd2-94d4-4fda-b0fa-d9bd0b26544d",
+      "title": "https://github.com/user-attachments/assets/60116fd2-94d4-4fda-b0fa-d9bd0b26544d",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T00:04:02.253Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/shayanabbas1-dbdelve-learnings.md",
+        "fileName": "shayanabbas1-dbdelve-learnings.md"
+      }
+    },
+    "SRC-638000019BE2": {
+      "id": "SRC-638000019BE2",
+      "url": "https://github.com/user-attachments/assets/56a207f1-c749-43d9-ba21-8d290cb354d2",
+      "title": "https://github.com/user-attachments/assets/56a207f1-c749-43d9-ba21-8d290cb354d2",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T00:04:02.546Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/shayanabbas1-dbdelve-learnings.md",
+        "fileName": "shayanabbas1-dbdelve-learnings.md"
+      }
+    },
+    "SRC-A7632466E2E4": {
+      "id": "SRC-A7632466E2E4",
+      "url": "https://github.com/user-attachments/assets/ad083216-6e0f-48be-82b2-984dfedbe691",
+      "title": "https://github.com/user-attachments/assets/ad083216-6e0f-48be-82b2-984dfedbe691",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T00:04:02.788Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/shayanabbas1-dbdelve-learnings.md",
+        "fileName": "shayanabbas1-dbdelve-learnings.md"
+      }
+    },
+    "SRC-AC6884A166A8": {
+      "id": "SRC-AC6884A166A8",
+      "url": "https://raw.githubusercontent.com/King-witcher/pgdelve/9174a528efc483a5946835244860bf11b775a9a7/status-bar-before.png",
+      "title": "https://raw.githubusercontent.com/King-witcher/pgdelve/9174a528efc483a5946835244860bf11b775a9a7/status-bar-before.png",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T00:04:03.025Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/shayanabbas1-dbdelve-learnings.md",
+        "fileName": "shayanabbas1-dbdelve-learnings.md"
       }
     }
   }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-30T23:48:53.627Z",
+  "last_updated": "2026-12-31T00:03:53.681Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4401,14 +4401,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kgateway-dev-kgateway",
-      "content_hash": "5645a30ce9dff326bc0ab4ca91d598a549df99d19c3a69efdd131b9d8b9b3ae8",
-      "verified_at": "2026-12-24T00:40:54.032Z",
+      "content_hash": "7c0631ed07c802e1c3b23775e14a3493f7edf53a88c120f8e4a7051a5ffca80d",
+      "verified_at": "2026-12-31T00:03:48.306Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T00:40:54.032Z"
+      "last_updated": "2026-12-31T00:03:48.306Z"
     },
     "freenet/freenet-core": {
       "repository": "freenet/freenet-core",
@@ -17706,14 +17706,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf",
-      "content_hash": "3b53d5231dde147dfdc5107bb2e159c7629aebbd5c74cf2ca16cb257307cf759",
-      "verified_at": "2026-12-22T19:59:36.853Z",
+      "content_hash": "dff405dfee1587e5d513ebbdd15eb1afbe42154a10e3c6ebcb1eeec8da7e9ca9",
+      "verified_at": "2026-12-31T00:03:37.057Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T19:59:36.853Z"
+      "last_updated": "2026-12-31T00:03:37.057Z"
     },
     "alfa546/Crawler": {
       "repository": "alfa546/Crawler",
@@ -22371,14 +22371,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-shayanabbas1-dbdelve",
-      "content_hash": "d16dfcfdd7e918a4bc4521276451091868ff5dca54691c55aba765cc1f9eef19",
-      "verified_at": "2026-12-29T11:47:03.151Z",
+      "content_hash": "6969260bc0affe554bf5aef22f112c41dff1ba8b12e873d0098fab7ce7b24659",
+      "verified_at": "2026-12-31T00:03:53.680Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T11:47:03.151Z"
+      "last_updated": "2026-12-31T00:03:53.680Z"
     },
     "SteelmanLabs/Dexter-1-0.8B": {
       "repository": "SteelmanLabs/Dexter-1-0.8B",

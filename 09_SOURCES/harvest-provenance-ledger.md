@@ -23003,3 +23003,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-pyannote-speaker-diarization-3-1` | `https://huggingface.co/pyannote/speaker-diarization-3.1` | `hf-pyannot` | Multi-dimensional audit evidence | 2026-12-30T23:48:38.775Z |
 | `learn-github-karmada-io-karmada` | `https://github.com/karmada-io/karmada` | `63676b20` | Multi-dimensional audit evidence | 2026-12-30T23:48:48.822Z |
 | `learn-github-rerun-io-rerun` | `https://github.com/rerun-io/rerun` | `36243c8e` | Multi-dimensional audit evidence | 2026-12-30T23:48:53.489Z |
+| `learn-huggingface-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf` | `https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-12-31T00:03:37.046Z |
+| `learn-github-kgateway-dev-kgateway` | `https://github.com/kgateway-dev/kgateway` | `5a0a755e` | Multi-dimensional audit evidence | 2026-12-31T00:03:48.295Z |
+| `learn-github-shayanabbas1-dbdelve` | `https://github.com/ShayanAbbas1/dbdelve` | `e94cdfdd` | Multi-dimensional audit evidence | 2026-12-31T00:03:53.668Z |

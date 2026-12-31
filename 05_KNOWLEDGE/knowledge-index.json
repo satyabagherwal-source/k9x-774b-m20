@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-30T23:49:02.854Z",
+  "last_updated": "2026-12-31T00:04:04.586Z",
   "total_verified_learnings": 9454,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43103,
+  "total_items": 43109,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -236415,8 +236415,8 @@
       "slug": "kgateway-dev-kgateway",
       "platform": "github",
       "source_url": "https://github.com/kgateway-dev/kgateway",
-      "source_version": "087ccb4f",
-      "content_hash": "5645a30ce9dff326bc0ab4ca91d598a549df99d19c3a69efdd131b9d8b9b3ae8",
+      "source_version": "5a0a755e",
+      "content_hash": "7c0631ed07c802e1c3b23775e14a3493f7edf53a88c120f8e4a7051a5ffca80d",
       "dossier_path": "07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md",
       "promoted_rules": [
@@ -236514,6 +236514,11 @@
           "number": 15489,
           "title": "expose remote JWKS cache, async fetch, retry and timeout on OAuth2 JWT",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16705,
+          "title": "fix broken file and workflow links in developer docs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -236521,7 +236526,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T00:40:53.637Z",
+      "verified_at": "2026-12-31T00:03:47.741Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236563,10 +236568,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-kgateway-dev-kgateway-quality-verification-intelligence-kgateway-dev-kgateway-co.md",
       "title": "Quality & Verification Intelligence: kgateway-dev/kgateway Core Invariants",
       "repository": "kgateway-dev/kgateway",
-      "source_version": "fcc01cd4",
-      "content_hash": "e7522a1664171d2d62e89e3a992b5505fb38f1aebb023020b8458a5c89a3ce0a",
+      "source_version": "5a0a755e",
+      "content_hash": "0ae7002f2415ec3bab98e7b74fe27a41fa1ff8b36e84b37212ac52811756b4ab",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T18:37:07.687Z"
+      "persisted_at": "2026-12-31T00:03:49.305Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kgateway-dev-kgateway": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kgateway-dev-kgateway",
@@ -236575,10 +236580,10 @@
       "relative_path": "08_VERIFICATION/kgateway-dev-kgateway-verification-protocol-empirical-defect-shield-for-kgateway.md",
       "title": "Verification Protocol: Empirical Defect Shield for kgateway-dev/kgateway",
       "repository": "kgateway-dev/kgateway",
-      "source_version": "fcc01cd4",
-      "content_hash": "2cb36d4f5420e05b9d58da78671617234fc7abf2a7aeaa763d0bba63b6d9e2b7",
+      "source_version": "5a0a755e",
+      "content_hash": "02cd87a74374cad9c2910d8ad0e5a87b6d513618722b30023634c4ad6c1a9ca1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T18:37:08.064Z"
+      "persisted_at": "2026-12-31T00:03:49.849Z"
     },
     "learn-github-materializeinc-materialize": {
       "learning_id": "learn-github-materializeinc-materialize",
@@ -236953,9 +236958,9 @@
       "title": "Quality & Verification Intelligence: kgateway-dev-kgateway-learnings Core Invariants",
       "repository": "kgateway-dev-kgateway-learnings",
       "source_version": "HEAD",
-      "content_hash": "85e00a4beaa828dfbe01a67d7c8415ea86e56c9129c521e61ed069b868f50cdb",
+      "content_hash": "5da866d964a684281b556f655bd554d44af227afa7743deda21dcc65f80c532b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T18:37:17.579Z"
+      "persisted_at": "2026-12-31T00:04:01.051Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kgateway-dev-kgateway-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kgateway-dev-kgateway-learning",
@@ -236965,9 +236970,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kgateway-dev-kgateway-learnings",
       "repository": "kgateway-dev-kgateway-learnings",
       "source_version": "HEAD",
-      "content_hash": "cf59b00d40886f04195c962b23c08d517995e54a56fdb491f4af4500bdf8610e",
+      "content_hash": "ff389e6306f53aaff24cdd8e95f850ec6accf7b121aafe07db2f6b0a7a6e079e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T18:37:17.927Z"
+      "persisted_at": "2026-12-31T00:04:01.506Z"
     },
     "learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf": {
       "learning_id": "learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf",
@@ -271986,7 +271991,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF",
       "source_version": "hf-atomicchat-deepseek-v4.1-flash-1017-uncensored-gsq-rco-gguf",
-      "content_hash": "3b53d5231dde147dfdc5107bb2e159c7629aebbd5c74cf2ca16cb257307cf759",
+      "content_hash": "dff405dfee1587e5d513ebbdd15eb1afbe42154a10e3c6ebcb1eeec8da7e9ca9",
       "dossier_path": "07_PROJECT_LEARNING/hf-atomicchat-deepseek-v4.1-flash-1017-uncensored-gsq-rco-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-atomicchat-deepseek-v4.1-flash-1017-uncensored-gsq-rco-gguf-learnings.md",
       "promoted_rules": [],
@@ -271995,7 +272000,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T19:59:36.337Z",
+      "verified_at": "2026-12-31T00:03:36.437Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -272012,9 +272017,9 @@
       "title": "Research & Knowledge Intelligence: AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF Core Invariants",
       "repository": "AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF",
       "source_version": "hf-atomicchat-deepseek-v4.1-flash-1017-uncensored-gsq-rco-gguf",
-      "content_hash": "9a75c42b2ddb3cb3a92eaf6133dd119dc500cd9048edf2213bd9d0d6f17fa9bf",
+      "content_hash": "a3339dcf92f2691d0402346826ccfc154bd35118a44393d82013dda4e910b705",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T19:59:37.378Z"
+      "persisted_at": "2026-12-31T00:03:37.522Z"
     },
     "candidate_directive-docs-changelog-29-0-0-performance-section-from-the-benchmark-run": {
       "item_id": "candidate_directive-docs-changelog-29-0-0-performance-section-from-the-benchmark-run",
@@ -272036,9 +272041,9 @@
       "title": "Research & Knowledge Intelligence: hf-atomicchat-deepseek-v4.1-flash-1017-uncensored-gsq-rco-gguf-learnings Core Invariants",
       "repository": "hf-atomicchat-deepseek-v4.1-flash-1017-uncensored-gsq-rco-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "d3d1bf24a23d789aff71998e4dc8a08ec0694d197f972554460aecbea0c64a31",
+      "content_hash": "98aa9d3657bce84ac96464c2fb24ef5b4e36f001953220f094ba2e01df9cdcf7",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T19:59:58.730Z"
+      "persisted_at": "2026-12-31T00:03:59.095Z"
     },
     "domain_intelligence-technical-construction-intelligence-dathere-qsv-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-dathere-qsv-learnings-core-invariants",
@@ -498770,8 +498775,8 @@
       "slug": "shayanabbas1-dbdelve",
       "platform": "github",
       "source_url": "https://github.com/ShayanAbbas1/dbdelve",
-      "source_version": "2075c092",
-      "content_hash": "d16dfcfdd7e918a4bc4521276451091868ff5dca54691c55aba765cc1f9eef19",
+      "source_version": "e94cdfdd",
+      "content_hash": "6969260bc0affe554bf5aef22f112c41dff1ba8b12e873d0098fab7ce7b24659",
       "dossier_path": "07_PROJECT_LEARNING/shayanabbas1-dbdelve-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/shayanabbas1-dbdelve-learnings.md",
       "promoted_rules": [
@@ -498844,6 +498849,11 @@
           "number": 16422,
           "title": "reduce scroll stutter and apply shortcuts immediately",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16706,
+          "title": "load the first table preview before scanning foreign keys",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -498851,7 +498861,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T11:47:02.668Z",
+      "verified_at": "2026-12-31T00:03:53.109Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -498905,10 +498915,10 @@
       "relative_path": "08_VERIFICATION/shayanabbas1-dbdelve-verification-protocol-empirical-defect-shield-for-shayanabb.md",
       "title": "Verification Protocol: Empirical Defect Shield for ShayanAbbas1/dbdelve",
       "repository": "ShayanAbbas1/dbdelve",
-      "source_version": "2075c092",
-      "content_hash": "3c295823286d4615b1e95ad1de072e31c8046ace82da00944aea97bfe0ed714b",
+      "source_version": "e94cdfdd",
+      "content_hash": "8f628ee33d542cba1317d637a8c84de0804b5affb46d92a13b7a42eaca002aae",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T11:47:04.357Z"
+      "persisted_at": "2026-12-31T00:03:55.162Z"
     },
     "candidate_directive-release-start-on-windows-machines-with-a-pre-14-40-c-runtime": {
       "item_id": "candidate_directive-release-start-on-windows-machines-with-a-pre-14-40-c-runtime",
@@ -498942,9 +498952,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for shayanabbas1-dbdelve-learnings",
       "repository": "shayanabbas1-dbdelve-learnings",
       "source_version": "HEAD",
-      "content_hash": "bf35cc1095ee9492167355e107ee936a600993773f6c5dbbc388e25e56d9e3ef",
+      "content_hash": "140077094719e77c56bfeea3fe8e3a802f1e5b8f4b58bc4e793d640edfb90d82",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T11:47:13.285Z"
+      "persisted_at": "2026-12-31T00:04:04.586Z"
     },
     "rule-13740": {
       "learning_id": "rule-13740",
@@ -506886,10 +506896,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-shayanabbas1-dbdelve-content-information-intelligence-shayanabbas1-dbdelve-core-.md",
       "title": "Content & Information Intelligence: ShayanAbbas1/dbdelve Core Invariants",
       "repository": "ShayanAbbas1/dbdelve",
-      "source_version": "2efd16d5",
-      "content_hash": "0f1c8c208df0d4fe5dbaa5f8755f15482c3489e0c65c3deb972591de7612db83",
+      "source_version": "e94cdfdd",
+      "content_hash": "bbac27c84a7455cdc926e22b5c8bd492e5bc997a5066b3ae3c64595e5b230f68",
       "domain_letter": "I",
-      "persisted_at": "2026-12-27T23:18:09.234Z"
+      "persisted_at": "2026-12-31T00:03:54.660Z"
     },
     "candidate_directive-grid-open-each-new-result-as-a-table-and-toggle-table-json-from-the-keyboar": {
       "item_id": "candidate_directive-grid-open-each-new-result-as-a-table-and-toggle-table-json-from-the-keyboar",
@@ -506911,9 +506921,9 @@
       "title": "Content & Information Intelligence: shayanabbas1-dbdelve-learnings Core Invariants",
       "repository": "shayanabbas1-dbdelve-learnings",
       "source_version": "HEAD",
-      "content_hash": "d43c96429d0574a2547f28212866c7ba27a9fa3a3049ad1bc741a8b27c07fa78",
+      "content_hash": "74e7df72b2c0668f40046cad000213073d3ed6b81a3dff8a128917f453b48d2a",
       "domain_letter": "I",
-      "persisted_at": "2026-12-27T23:18:29.711Z"
+      "persisted_at": "2026-12-31T00:04:04.128Z"
     },
     "rule-13935": {
       "learning_id": "rule-13935",
@@ -608359,6 +608369,82 @@
       "content_hash": "350916fdbcb1747e789296b694692ee472f25a4e42df5bced3c15da195e368c1",
       "domain_letter": "K",
       "persisted_at": "2026-12-30T23:48:59.840Z"
+    },
+    "rule-16705": {
+      "learning_id": "rule-16705",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16705,
+      "title": "fix broken file and workflow links in developer docs",
+      "source_url": "https://github.com/kgateway-dev/kgateway",
+      "source_version": "5a0a755e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T00:03:47.741Z"
+    },
+    "candidate_directive-fix-broken-file-and-workflow-links-in-developer-docs": {
+      "item_id": "candidate_directive-fix-broken-file-and-workflow-links-in-developer-docs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WR71-fix-broken-file-and-workflow-links-in-developer-docs.md",
+      "title": "fix broken file and workflow links in developer docs",
+      "repository": "kgateway-dev/kgateway",
+      "source_version": "5a0a755e",
+      "content_hash": "085df1b71671f472d0ced1c661b331623ccb5c6e3f9c98548cb1ab6204ce51b4",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-31T00:03:48.782Z"
+    },
+    "rule-16706": {
+      "learning_id": "rule-16706",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16706,
+      "title": "load the first table preview before scanning foreign keys",
+      "source_url": "https://github.com/ShayanAbbas1/dbdelve",
+      "source_version": "e94cdfdd",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T00:03:53.109Z"
+    },
+    "candidate_directive-load-the-first-table-preview-before-scanning-foreign-keys": {
+      "item_id": "candidate_directive-load-the-first-table-preview-before-scanning-foreign-keys",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WVD2-load-the-first-table-preview-before-scanning-foreign-keys.md",
+      "title": "load the first table preview before scanning foreign keys",
+      "repository": "ShayanAbbas1/dbdelve",
+      "source_version": "e94cdfdd",
+      "content_hash": "46236a85d44b2b006a556cf13dc1c928315618035d6bdbc638194ace600cd98d",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-31T00:03:54.184Z"
+    },
+    "candidate_directive-docs-fix-broken-file-and-workflow-links-in-developer-docs": {
+      "item_id": "candidate_directive-docs-fix-broken-file-and-workflow-links-in-developer-docs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-X08D-docs-fix-broken-file-and-workflow-links-in-developer-docs.md",
+      "title": "docs: fix broken file and workflow links in developer docs",
+      "repository": "kgateway-dev-kgateway-learnings",
+      "source_version": "HEAD",
+      "content_hash": "62a1f5f9b31da2aa27d4bf191a507d7cd05d456083644b104374de65a2fa6422",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-31T00:04:00.493Z"
+    },
+    "candidate_directive-mysql-load-the-first-table-preview-before-scanning-foreign-keys": {
+      "item_id": "candidate_directive-mysql-load-the-first-table-preview-before-scanning-foreign-keys",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-X2O1-mysql-load-the-first-table-preview-before-scanning-foreign-keys.md",
+      "title": "mysql): load the first table preview before scanning foreign keys",
+      "repository": "shayanabbas1-dbdelve-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e7bc6fccd50de22a38a7574519daa7f73d086b5cfd1f33708824078c0927fbec",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-31T00:04:03.650Z"
     }
   },
   "ai-builder-brain": {
