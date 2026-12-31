@@ -4,22 +4,22 @@
 {
   "source_repository": "ZSeven-W/op-studio",
   "source_url": "https://github.com/ZSeven-W/openpencil",
-  "source_version": "08571b93",
+  "source_version": "8ce1aee6",
   "license": "MIT",
-  "timestamp": "2026-12-27T04:37:40.220Z",
+  "timestamp": "2026-12-31T09:12:13.620Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zseven-w-op-studio",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ZSeven-W/op-studio](https://github.com/ZSeven-W/openpencil) (Revision: `08571b93`).  
-> **License**: MIT | **Timestamp**: `2026-12-27T04:37:40.220Z`  
+> **Provenance**: Harvested from [ZSeven-W/op-studio](https://github.com/ZSeven-W/openpencil) (Revision: `8ce1aee6`).  
+> **License**: MIT | **Timestamp**: `2026-12-31T09:12:13.620Z`  
 > **Learning ID**: `learn-github-zseven-w-op-studio`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `ZSeven-W/op-studio` (Commit: `08571b93`)
+- **Target Repository**: `ZSeven-W/op-studio` (Commit: `8ce1aee6`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zseven-w-openpencil-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ZSeven-W/openpencil](https://github.com/ZSeven-W/openpencil))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T04:37:38.183Z  
+> **Harvest Timestamp**: 2026-12-31T09:12:11.274Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: OP Studio (formerly OpenPencil) is an open-source AI-native editor for vector design, prototypes and editable 3D scenes. Built with Rust and Jian, with a built-in MCP server and GLB export.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 8092 stars
+- **Stars / Engagement**: 8175 stars
 
 ---
 
@@ -1839,398 +1839,601 @@ pub(super) async fn run_anthropic_agent_loop_inner(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `deaaddb2` (2026-12-27)
-**Commit Message**: fix(panels): show and drag the layer panel's scrollbars (#404)
+### Incident Patch 1: `4538a4de` (2026-12-28)
+**Commit Message**: fix(desktop): move Linux D-Bus consumers to patched zbus 5.19.1
 
-The pages and layers sections scroll with the wheel once their rows overflow, but nothing showed that they did, and there was no bar to grab. Each overflowing section now paints the scrollbar the slides list got in #354: a thin thumb at its right edge that widens while hovered or dragged. On desktop a press on its track drags the thumb, and a press beside the thumb centres it there first; with rows that fit, a press there stays a press on the row. As on the slides list, while a section overflows its track takes the right edge of the row's delete and lock targets, and hovering it leaves the row unhovered. Touch chrome paints the thumb and keeps scrolling by dragging the rows. The track stops 5 px short of the panel's edge, clear of the width-resize grip, which keeps its earlier press tier.
+Remove zbus 4 from the file dialog and Secret Service paths for RUSTSEC-2026-0724. Preserve the existing credential lookup and distinguish unavailable storage from access failures.
 
-The slides list's track, thumb and drag geometry move to a rail_scrollbar module both rails share, so the two bars look and behave the same. Both hosts drive one shared flow (layer_scrollbar_flow): the track joins press_flow::layer_panel_press right after the pages / layers divider and ahead of a page drag, so a press on the thumb ov
-
-**File**: `crates/CLAUDE.md` (modified, +3/-2)
+**File**: `Cargo.lock` (modified, +266/-302)
 ```diff
-@@ -317,7 +317,7 @@ Build & size gate: `tools/check-wasm-bundle.sh` runs `cargo build -p op-host-web
- 7. `press_property_overlay_tiers` → `press_panel_dispatch_tiers` → `press_property_panel_tier`
- 8. `press_git_and_chat_tiers`
- 9. `press_toolbar_tiers`
--10. `press_layer_and_click_tiers` — the LayerPanel's Pages / Layers divider (`press_flow::layer_panel_press`), then LayerPanel section headers (fold / unfold) / rows / Page rows + chat-defocus
-+10. `press_layer_and_click_tiers` — the LayerPanel's Pages / Layers divider, then its scrollbar tracks (`press_flow::layer_panel_press`), then LayerPanel section headers (fold / unfold) / rows / Page rows + chat-defocus
- 11. `press_canvas_tier` → `press_canvas_select_tier` — empty-canvas press clears selection (collapsing the right rail) and starts the pan / marquee drag
+@@ -50,7 +50,7 @@ dependencies = [
+  "atspi-common",
+  "phf 0.13.1",
+  "serde",
+- "zvariant 5.12.0",
++ "zvariant",
+ ]
  
- The motion timeline docks *inside* the canvas area: `canvas_region` excludes its strip (`motion_timeline_rect`), so every canvas hit-test, the StatusBar, the toolbar and the chat sit above it. Its hit-test also claims a 3 px band above its top edge (height drag) and, while open, its screen dropdown, which rises over the canvas. A timeline drag keeps the pointer (native tier 3b, web right after the VariablesPanel resize; Alt turns snapping off), release writes it as one undo step, Escape cancels it first thing in both escape ladders (`host_escape_transitions::escape_motion_timeline`), and Delete / Backspace take selected timeline keyframes before the canvas selection. A press on a lane selects its node, so the Inspector's Motion section follows; a selected keyframe of that node turns the section into keyframe-values mode, which is why presses inside the property panel keep the keyframe selection. Cursors come from `motion_timeline_flow::{drag_cursor, hover_cursor}` (native `cursor_hint`, web `motion_timeline_cursor_css` → the canvas element's `style.cursor`).
-@@ -361,7 +361,7 @@ touch devices cannot edit it, and shared sessions refuse the edits.
+ [[package]]
+@@ -102,7 +102,7 @@ dependencies = [
+  "futures-lite",
+  "futures-util",
+  "serde",
+- "zbus 5.16.0",
++ "zbus",
+ ]
  
- Web's `apply_press` runs the same order with two extra tiers split out (`press_import_locale_tiers`, `press_variables_tiers`, `press_font_and_picker_tiers`) because its overlay set differs; the relative priority is identical.
+ [[package]]
+@@ -131,7 +131,7 @@ version = "0.5.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "d122413f284cf2d62fb1b7db97e02edb8cda96d769b16e443a4f6195e35662b0"
+ dependencies = [
+- "crypto-common",
++ "crypto-common 0.1.7",
+  "generic-array",
+ ]
  
--`apply_cursor_move` (native `widget_host/input.rs`) runs its own 10-tier ladder: modals → floating panels → a live rail-resize drag (and the LayerPanel's Pages / Layers divider drag, for the same reason) → a motion timeline drag → in-flight property/text/crop/node/pen drags (pointer capture) → menus + Git panel → property-panel popovers → StatusBar/align/model-picker → TopBar → the left rail's slides tab → the single-shot chat probe (deliberately non-consuming, so the late drags still run) → late pointer-capture drags → base hover. The rail resize sits with the early pointer-capture drags rather than the late ones because its pointer travels back *over* the rail it is resizing, where the slides-tab hover tier would otherwise claim the move — which is exactly why the left rail could once be dragged wider but never narrower. It keeps one owned `PropertyPanel` snapshot per event in `CursorMoveCtx::property_panel_probe` so the expensive snapshot/i18n work happens at most once.
-+`apply_cursor_move` (native `widget_host/input.rs`) runs its own 10-tier ladder: modals → floating panels → a live rail-resize drag (and the LayerPanel's Pages / Layers divider and scrollbar drags, for the same reason) → a motion timeline drag → in-flight property/text/crop/node/pen drags (pointer capture) → menus + Git panel → property-panel popovers → StatusBar/align/model-picker → TopBar → the left rail's slides tab → the single-shot chat probe (deliberately non-consuming, so the late drags still run) → late pointer-capture drags → base hover. The rail resize sits with the early pointer-capture drags rather than the late ones because its pointer travels back *over* the rail it is resizing, where the slides-tab hover tier would otherwise claim the move — which is exactly why the left rail could once be dragged wider but never narrower. It keeps one owned `PropertyPanel` snapshot per event in `CursorMoveCtx::property_panel_probe` so the expensive snapshot/i18n work happens at most once.
+@@ -142,19 +142,30 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "b169f7a6d4742236a0a00c541b845991d0ac43e546831af1249753ab4c3aa3a0"
+ dependencies = [
+  "cfg-if",
+- "cipher",
++ "cipher 0.4.4",
+  "cpufeatures 0.2.17",
+ ]
  
- ### Coordinate invariant
++[[package]]
++name = "aes"
++version = "0.9.4"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "fc0fc36d7440d015b45468ba08a21e80e056ebbd014c611c6298bb7503e04bd1"
++dependencies = [
++ "cipher 0.5.3",
++ "cpubits",
++ "cpufeatures 0.3.0",
++]
++
+ [[package]]
+ name = "aes-gcm"
+ version = "0.10.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "831010a0f742e1209b3bcea8fab6a8e149051ba6099432c8cb2cc117dec3ead1"
+ dependencies = [
+  "aead",
+- "aes",
+- "cipher",
++ "aes 0.8.4",
++ "cipher 0.4.4",
+  "ctr",
+  "ghash",
+  "subtle",
+@@ -308,7 +319,7 @@ dependencies = [
+  "reqwest 0.12.28",
+  "serde",
+  "serde_json",
+- "sha2",
++ "sha2 0.10.9",
+  "thiserror 2.0.18",
+  "tokio",
+  "tokio-util",
+@@ -382,20 +393,24 @@ dependencies = [
  
-@@ -468,6 +468,7 @@ Widget-typed shared logic lives in **`op-editor-ui/src/widgets/`**:
- | `image_popover_input_flow.rs`                              | Mouse selection in the image Search / Generate text inputs                         |
- | `scroll_flow.rs`                                           | Panel wheel / trackpad-pan scrolling                                               |
- | `layer_split_flow.rs`                                      | Pages / Layers divider: press, drag, release, cursor; double-click resets          |
-+| `layer_scrollbar_flow.rs`                                  | Pages / Layers scrollbars (look shared with the slides list in `rail_scrollbar.rs`): track press, drag, release, hover |
- | `cursor_hover_flow.rs`            
-```
-
-**File**: `crates/op-editor-core/src/editor_ui_state.rs` (modified, +1/-0)
-```diff
-@@ -19,6 +19,7 @@ pub mod git_panel;
- pub mod groups;
- pub mod home;
- pub mod home_example_draft;
-+pub mod layer_scrollbar;
- pub mod layer_sections;
- pub mod layer_split;
- mod methods;
-```
-
-**File**: `crates/op-editor-core/src/editor_ui_state/defaults.rs` (modified, +1/-0)
-```diff
-@@ -69,6 +69,7 @@ impl Default for EditorUiState {
-             layer_layers_scroll: Default::default(),
-             layer_pages_h_scroll: Default::default(),
-             layer_layers_h_scroll: Default::default(),
-+            layer_scrollbar: Default::default(),
-             import_menu_open: false,
-             import_menu: jian_widgets::components::select::SelectState::default(),
-             figma_import_open: false,
-```
-
-**File**: `crates/op-editor-core/src/editor_ui_state/exports.rs` (modified, +1/-0)
-```diff
-@@ -22,6 +22,7 @@ pub use super::home::{
-     AppPages, EntrySurface, HomeDevice, HomeFamily, HomeHit, HomeState, InfoKind, SlideRatio,
-     TaskDraft,
- };
-+pub use super::layer_scrollbar::{LayerScrollRegion, LayerScrollbarDrag, LayerScrollbarState};
- pub use super::layer_sections::{LayerPanelSection, LayerSectionsCollapsed};
- pub use super::layer_split::{LayerSplitDrag, LayerSplitState};
- pub use super::motion_timeline::{
-```
-
-**File**: `crates/op-editor-core/src/editor_ui_state/layer_scrollbar.rs` (added, +136/-0)
-```diff
-@@ -0,0 +1,136 @@
-+//! The LayerPanel's Pages / Layers scrollbars: which one the pointer is
-+//! over (its thumb widens) and a thumb drag in flight.
-+//!
-+//! View-only chrome state, never part of the document or the undo history.
-+//! `clear_document_derived` drops it: a drag's captured content height
-+//! belongs to the replaced document.
-+
-+use jian_core::scroll::ScrollState;
-+
-+/// Which LayerPanel row viewport a scrollbar scrolls.
-+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-+pub enum LayerScrollRegion {
-+    Pages,
-+    Layers,
-+}
-+
-+/// A scrollbar thumb drag in flight. The track geometry is captured at
-+/// press time so pointer moves need no panel geometry.
-+#[derive(Debug, Clone, Copy, PartialEq)]
-+pub struct LayerScrollbarDrag {
-+    pub region: LayerScrollRegion,
-+    /// Pointer y minus the thumb top at press time.
-+    pub grab_y: f32,
-+    /// Screen y of the track top; the track spans the region's viewport.
-+    pub track_top: f32,
-+    pub track_len: f32,
-+    /// Row content height of the region.
-+    pub content: f32,
-+    pub min_thumb: f32,
-+}
-+
-+impl LayerScrollbarDrag {
-+    /// Scroll `scroll` so the thumb follows a pointer at `y`. Returns
-+    /// whether the offset changed.
-+    pub fn scroll_to(&self, scroll: &mut ScrollState, y: f32) -> bool {
-+        let before = scroll.offset;
-+        scroll.set_from_thumb(
-+            y - self.track_top - self.grab_y,
-+            self.track_len,
-+            self.content,
-+            self.track_len,
-+            self.min_thumb,
-+        );
-+        scroll.offset != before
-+    }
-+}
-+
-+/// Pointer state of the Pages / Layers scrollbars.
-+#[derive(Debug, Clone, Copy, Default, PartialEq)]
-+pub struct LayerScrollbarState {
-+    /// Scrollbar track under the pointer, if any.
-+    pub hover: Option<LayerScrollRegion>,
-+    /// Thumb drag in flight, if any.
-+    pub drag: Option<LayerScrollbarDrag>,
-+}
-+
-+impl LayerScrollbarState {
-+    /// Whether `region`'s thumb is widened: hovered or being dragged.
-+    pub fn is_active(&self, region: LayerScrollRegion) -> bool {
-+        self.hover == Some(region) || self.drag.is_some_and(|drag| drag.region == region)
-+    }
-+}
-+
-+impl super::EditorUiState {
-+    /// Vertical scroll state of a LayerPanel row viewport.
-+    pub fn layer_scroll_mut(&mut self, region: LayerScrollRegion) -> &mut ScrollState {
-+        match region {
-+            LayerScrollRegion::Pages => &mut self.layer_pages_scroll,
-+            LayerScrollRegion::Layers => &mut self.layer_layers_scroll,
-+        }
-+    }
-+
-+    /// Follow the in-flight scrollbar drag to pointer `y`. Returns whether
-+    /// a drag is in flight (the host repaints).
-+    pub fn drag_layer_scrollbar(&mut self, y: f32) -> bool {
-+        let Some(drag) = self.layer_scrollbar.drag else {
-+            return false;
-+        };
-+        drag.scroll_to(self.layer_scroll_mut(drag.region), y);
-+        true
-+    }
-+}
-+
-+#[cfg(test)]
-+mod tests {
-+    use super::*;
-+    use crate::editor_ui_state::EditorUiState;
-+
-+    fn drag(region: LayerScrollRegion, grab_y: f32) -> LayerScrollbarDrag {
-+        // 100 px track over a 100 px viewport of 400 px content: the
-+        // thumb is 25 px long and travels 75 px for 300 px of scroll.
-+        LayerScrollbarDrag {
-+            region,
-+            grab_y,
-+            track_top: 50.0,
-+            track_len: 100.0,
-+            content: 400.0,
-+            min_thumb: 24.0,
-+        }
-+    }
-+
-+    #[test]
-+    fn thumb_follows_the_pointer_and_clamps_to_the_content() {
-+        let d = drag(LayerScrollRegion::Layers, 10.0);
-+        let mut scroll = ScrollState::default();
-+        assert!(d.scroll_to(&mut scroll, 50.0 + 10.0 + 37.5));
-+        assert!((scroll.offset - 150.0).abs() < 0.01);
-+        d.scroll_to(&mut scroll, 1_000.0);
-+        assert_eq!(scroll.offset, 300.0);
-+        d.scroll_to(&mut scroll, -1_000.0);
-+        assert_eq!(scroll.offset, 0.0);
-+        assert!(!d.scroll_to(&mut scroll, 0.0), "no change reports false");
-+    }
-+
-+    #[test]
-+    fn drag_moves_only_its_own_region() {
-+        let mut ui = EditorUiState::default();
-+        assert!(!ui.drag_layer_scrollbar(120.0), "no drag in flight");
-+        ui.layer_scrollbar.drag = Some(drag(LayerScrollRegion::Pages, 0.0));
-+        assert!(ui.drag_layer_scrollbar(50.0 + 75.0));
-+        assert_eq!(ui.layer_pages_scroll.offset, 300.0);
-+        assert_eq!(ui.layer_layers_scroll.offset, 0.0);
-+    }
-+
-+    #[test]
-+    fn a_hovered_or_dragged_thumb_is_active() {
-+        let mut bars = LayerScrollbarState::default();
-+        assert!(!bars.is_active(LayerScrollRegion::Pages));
-+        bars.hover = Some(LayerScrollRegion::Pages);
-+        assert!(bars.is_active(LayerScrollRegion::Pages));
-+        assert!(!bars.is_active(LayerScrollRegion::Layers));
-+        bars.hover = None;
-+        bars.drag = Some(drag(LayerScrollRegion::Layers, 0.0));
-+        assert!(bars.is_active(LayerScrollRegion::Layers));
-+    }
-+}
-```
-
-**File**: `crates/op-editor-core/src/editor_ui_state/methods.rs` (modified, +1/-0)
-```diff
-@@ -621,6 +621,7 @@ impl EditorUiState {
-         self.layer_layers_scroll.offset = 0.0;
-         self.layer_pages_h_scroll.offset = 0.0;
-         self.layer_layers_h_scroll.offset = 0.0;
-+        self.layer_scrollbar = Default::default();
-         self.collapsed_layers.clear();
-         self.last_revealed_layer_anchor = None;
-         self.last_layer_click = None;
-```
-
-**File**: `crates/op-editor-core/src/editor_ui_state/state.rs` (modified, +5/-5)
-```diff
-@@ -183,6 +183,8 @@ pub struct EditorUiState {
-     /// Horizontal scroll offset (px, ≥ 0) of the LayerPanel's 图层
-     /// tree content. Needed for deeply nested layer trees.
-     pub layer_layers_h_scroll: jian_core::scroll::ScrollState,
-+    /// LayerPanel Pages / Layers scrollbars: the hovered one and a thumb drag.
-+    pub layer_scrollbar: super::layer_scrollbar::LayerScrollbarState,
-     /// Top-bar import dropdown (`从 Figma 导入` / `从 HTML 导入`).
-     pub import_menu_open: bool,
-     /// Shared `Select` scroll / hover state for that dropdown.
-@@ -690,11 +692,9 @@ pub struct EditorUiState {
-     pub layer_sections_collapsed: LayerSectionsCollapsed,
-     /// LayerPanel Pages / Layers divider: chosen Pages height + live drag; kept across documents.
-     pub layer_split: LayerSplitState,
--    /// Last selection anchor that was expanded and revealed in the layers
--    /// panel. Compared each frame to auto-reveal when the user changes the
--    /// selection. Cleared in `clear_document_derived` on document replacement.
--    /// View-only transient state: never serialized, never part of the undo
--    /// snapshot.
-+    /// Last selection anchor expanded and revealed in the layers panel, compared each frame to
-+    /// auto-reveal a new selection. Cleared in `clear_document_derived` on document replacement.
-+    /// View-only transient state: never serialized, never part of the undo snapshot.
-     pub last_revealed_layer_anchor: Option<NodeId>,
-     /// Last LayerPanel click target + ms; 400 ms re-press → rename.
-     pub last_layer_click: Option<(LayerContextTarget, u64)>,
-```
-
-**File**: `crates/op-editor-core/src/host_escape_transitions.rs` (modified, +1/-0)
-```diff
-@@ -388,6 +388,7 @@ impl EditorUiState {
-         self.chat_style_chip_hover_since_ms = None;
-         self.hovered_layer_id = None;
-         self.hovered_page_index = None;
-+        self.layer_scrollbar.hover = None;
-         self.last_layer_click = None;
-         self.last_canvas_click = None;
-         self.last_variable_name_click = None;
-```
-
----
-
-### Incident Patch 2: `12b8bfcc` (2026-12-24)
-**Commit Message**: fix(ci): prefetch pinned Codeberg archives before evaluating Nix (#380)
-
-Verify the unpacked source against the existing lockfile hashes and keep the original Git fallback.
-
-**File**: `.github/workflows/nix-check.yml` (modified, +23/-0)
-```diff
-@@ -55,6 +55,29 @@ jobs:
-       - name: Enable Nix cache
-         uses: DeterminateSystems/magic-nix-cache-action@908b263ff629f4cc17666315b7fd3ec127c6244d # v14
+ [[package]]
+ name = "ashpd"
+-version = "0.8.1"
++version = "0.11.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "dd884d7c72877a94102c3715f3b1cd09ff4fac28221add3e57cfbe25c236d093"
++checksum = "d2f3f79755c74fd155000314eb349864caa787c6592eace6c6882dad873d9c39"
+ dependencies = [
+  "async-fs",
+  "async-net",
+  "enumflags2",
+  "futures-channel",
+  "futures-util",
+- "rand 0.8.6",
++ "rand 0.9.4",
++ "raw-window-handle",
+  "serde",
+  "serde_repr",
+  "url",
+- "zbus 4.4.0",
++ "wayland-backend",
++ "wayland-client",
++ "wayland-protocols",
++ "zbus",
+ ]
  
-+      # Codeberg's Git transport can return 504s even when commit archives
-+      # are healthy. Populate the normal source paths with the exact NARs
-+      # from the lock file. A missing archive still gets the normal Git fetch.
-+      - name: Prefetch locked Codeberg inputs over HTTPS
-+        shell: bash
-+        run: |
-+          set -euo pipefail
-+          jq -r '
-+            [.nodes[].locked | select(.type == "git")
-+              | select(.url | test("^https://codeberg[.]org/caniko/[a-z0-9-]+[.]git$"))
-+              | select(.rev | test("^[a-f0-9]{40}$"))
-+              | [(.url | rtrimstr(".git")) + "/archive/" + .rev + ".tar.gz", .narHash]]
-+            | unique[] | @tsv
-+          ' flake.lock > "$RUNNER_TEMP/codeberg-inputs"
-+          while IFS=$'\t' read -r url hash; do
-+            archive="$RUNNER_TEMP/${url##*/}"
-+            if curl -fsSL --proto '=https' --retry 3 --retry-all-errors --max-time 90 -o "$archive" "$url"; then
-+              nix store prefetch-file --unpack --name source --expected-hash "$hash" "file://$archive"
-+            else
-+              echo "::warning::Could not prefetch $url, falling back to the locked Git input"
-+            fi
-+          done < "$RUNNER_TEMP/codeberg-inputs"
+ [[package]]
+@@ -637,11 +652,11 @@ dependencies = [
+  "enumflags2",
+  "serde",
+  "static_assertions",
+- "zbus 5.16.0",
++ "zbus",
+  "zbus-lockstep",
+  "zbus-lockstep-macros",
+- "zbus_names 4.3.2",
+- "zvariant 5.12.0",
++ "zbus_names",
++ "zvariant",
+ ]
+ 
+ [[package]]
+@@ -652,7 +667,7 @@ checksum = "2230e48787ed3eb4088996eab66a32ca20c0b67bbd4fd6cdfe79f04f1f04c9fc"
+ dependencies = [
+  "atspi-common",
+  "serde",
+- "zbus 5.16.0",
++ "zbus",
+ ]
+ 
+ [[package]]
+@@ -818,7 +833,7 @@ version = "0.10.6"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "46502ad458c9a52b69d4d4d32775c788b7a1b85e8bc9d482d92250fc0e3f8efe"
+ dependencies = [
+- "digest",
++ "digest 0.10.7",
+ ]
+ 
+ [[package]]
+@@ -835,12 +850,6 @@ dependencies = [
+  "cpufeatures 0.3.0",
+ ]
+ 
+-[[package]]
+-name = "block"
+-version = "0.1.6"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "0d8c1fef690941d3e7788d328517591fecc684c084084702d6ff1641e993699a"
+-
+ [[package]]
+ name = "block-buffer"
+ version = "0.10.4"
+@@ -850,13 +859,22 @@ dependencies = [
+  "generic-array",
+ ]
+ 
++[[package]]
++name = "block-buffer"
++version = "0.12.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "43e7eabd7bc4da18c621ff9b7b3c6709f373bc4894616cdc37a72d4cf98b5e88"
++dependencies = [
++ "hybrid-array",
++]
 +
-       # The flake pins its vendor inputs as github revs while the repository
-       # pins the same code as submodules; the two drift the moment a submodule
-       # bump forgets the flake (this broke the whole workflow when jian gained
+ [[package]]
+ name = "block-padding"
+-version = "0.3.3"
++version = "0.4.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a8894febbff9f758034a5b8e12d87918f56dfc64a8e1fe757d65e29041538d93"
++checksum = "710f1dd022ef4e93f8a438b4ba958de7f64308434fa6a87104481645cc30068b"
+ dependencies = [
+- "generic-array",
++ "hybrid-array",
+ ]
+ 
+ [[package]]
+@@ -1027,11 +1045,11 @@ checksum = "37b2a672a2cb129a2e41c10b1224bb368f9f37a2b16b612598138befd7b37eb5"
+ 
+ [[package]]
+ name = "cbc"
+-version = "0.1.2"
++version = "0.2.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "26b52a9543ae338f279b96b0b9fed9c8093744685043739079ce85cd58f289a6"
++checksum = "ce2dc9ee5f88d11e0beb842c88b33c8a5cf0d1329c4b19494af42b07dbfe8896"
+ dependencies = [
+- "cipher",
++ "cipher 0.5.3",
+ ]
+ 
+ [[package]]
+@@ -1080,7 +1098,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "c3613f74bd2eac03dad61bd53dbe620703d4371614fe0bc3b9f04dd36fe4e818"
+ dependencies = [
+  "cfg-if",
+- "cipher",
++ "cipher 0.4.4",
+  "cpufeatures 0.2.17",
+ ]
+ 
+@@ -1092,7 +1110,7 @@ checksum = "10cd79432192d1c0f4e1a0fef9527696cc039165d729fb41b3f4f4f354c2dc35"
+ dependencies = [
+  "aead",
+  "chacha20",
+- "cipher",
++ "cipher 0.4.4",
+  "poly1305",
+  "zeroize",
+ ]
+@@ -1115,11 +1133,21 @@ version = "0.4.4"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "773f3b9af64447d2ce9850330c473515014aa235e6a783b02db81ff39e4a3dad"
+ dependencies = [
+- "crypto-common",
+- "inout",
++ "
 ```
 
----
-
-### Incident Patch 3: `d89a1bb8` (2026-12-25)
-**Commit Message**: fix(mcp): restore session state when persistence fails (#393)
-
-**File**: `crates/op-host-services/src/mcp_serve.rs` (modified, +4/-0)
+**File**: `crates/op-collab-transport/Cargo.toml` (modified, +13/-6)
 ```diff
-@@ -146,6 +146,9 @@ fn process_message_with_auto_finalize(
-     // and deliberately ignored here.
-     let response =
-         process_message_with_applier_profiled(state, line, profile, |tool, state, cmd| {
-+            // File-backed sessions retain this state for the next request.
-+            // Roll back history and metadata as well as the document on I/O failure.
-+            let checkpoint = state.clone();
-             // `EditorState::apply` runs the pre-validate-then-mutate
-             // discipline; `false` means the command rejected and the
-             // document was NOT changed.
-@@ -158,6 +161,7 @@ fn process_message_with_auto_finalize(
-                 run_write_repairs_after_apply(state, &repair_scope);
-             }
-             if let Err(e) = save_editor_state(state, path) {
-+                *state = checkpoint;
-                 applier_failed = Some(format!("save failed: {e}"));
-                 return false;
-             }
+@@ -9,7 +9,13 @@ description = "Native Noise/TCP transport and LAN discovery for OP Studio collab
+ 
+ [features]
+ default = ["native"]
+-native = ["dep:keyring", "dep:secret-service", "dep:windows-sys"]
++native = [
++  "dep:keyring",
++  "dep:keyring-core",
++  "dep:secret-service",
++  "dep:zbus-secret-service-keyring-store",
++  "dep:windows-sys",
++]
+ mdns = ["native", "dep:mdns-sd"]
+ test-support = []
+ 
+@@ -44,12 +50,13 @@ windows-sys = { version = "0.61", features = [
+ ], optional = true }
+ 
+ [target.'cfg(all(target_os = "linux", not(target_env = "ohos")))'.dependencies]
+-keyring = { version = "3.6.3", default-features = false, features = [
+-  "async-io",
+-  "async-secret-service",
+-  "crypto-rust",
++# Use the explicit Secret Service store so the original connection error
++# remains available for the host's fail-closed fallback policy.
++keyring-core = { version = "1", optional = true }
++secret-service = { version = "5.2", default-features = false, optional = true }
++zbus-secret-service-keyring-store = { version = "1.0.1", features = [
++  "rt-async-io-crypto-rust",
+ ], optional = true }
+-secret-service = { version = "4", default-features = false, optional = true }
+ 
+ [dev-dependencies]
+ jian-ops-schema = { path = "../../vendor/jian/crates/jian-ops-schema" }
 ```
 
-**File**: `crates/op-host-services/src/mcp_serve/tests_dispatch.rs` (modified, +45/-0)
+**File**: `crates/op-collab-transport/src/os_key_store.rs` (modified, +50/-23)
 ```diff
-@@ -530,3 +530,48 @@ fn motion_tools_render_native_mcp_images_and_export_the_same_clip() {
-         .unwrap();
-     assert!(gif.starts_with(b"GIF89a"));
+@@ -247,28 +247,50 @@ fn decode_private_key(encoded: &str) -> Result<DeviceStaticKey, KeyStoreError> {
+     result
  }
+ 
+-#[cfg(all(
+-    feature = "native",
+-    any(
+-        all(target_os = "linux", not(target_env = "ohos")),
+-        target_os = "macos"
+-    )
+-))]
++#[cfg(all(feature = "native", target_os = "macos"))]
+ struct KeyringEntry(keyring::Entry);
+ 
+-#[cfg(all(
+-    feature = "native",
+-    any(
+-        all(target_os = "linux", not(target_env = "ohos")),
+-        target_os = "macos"
+-    )
+-))]
++#[cfg(all(feature = "native", target_os = "macos"))]
+ impl KeyringEntry {
+     fn new() -> Result<Self, KeyStoreError> {
+         keyring::Entry::new(KEYRING_SERVICE, KEYRING_ACCOUNT)
+             .map(Self)
+             .map_err(map_keyring_error)
+     }
 +
-+#[test]
-+fn failed_persistence_cannot_leak_into_an_unrelated_write() {
-+    let root = std::env::temp_dir().join(format!("mcp-save-rollback-{}", std::process::id()));
-+    std::fs::create_dir_all(&root).unwrap();
-+    let path = root.join("main.op");
-+    std::fs::write(
-+        &path,
-+        r#"{"version":"1.0","children":[
-+        {"type":"rectangle","id":"a","name":"Blue"},
-+        {"type":"rectangle","id":"b","name":"Label"}]}"#,
-+    )
-+    .unwrap();
-+    let mut state = load_editor_state(&path).unwrap();
-+    let before = state.doc.clone();
-+    let token = state.undo_history_token();
-+    let update = |node: &str, name: &str| {
-+        serde_json::json!({
-+            "jsonrpc":"2.0","id":4,"method":"tools/call",
-+            "params":{"name":"update_node","arguments":{"nodeId":node,"name":name}}
-+        })
-+        .to_string()
-+    };
-+    // A directory as destination reliably rejects replacement, even as root.
-+    let response = process_message(&mut state, &root, &update("a", "rejected"))
-+        .unwrap()
-+        .unwrap();
-+    assert!(!mcp_response_succeeded(&response));
-+    assert_eq!(state.doc, before);
-+    assert_eq!(state.undo_history_token(), token);
-+    let ok = process_message(&mut state, &path, &update("b", "new"))
-+        .unwrap()
-+        .unwrap();
-+    assert!(mcp_response_succeeded(&ok));
-+    let saved = load_editor_state(&path).unwrap();
-+    assert_eq!(
-+        saved.active_children()[0].base().name.as_deref(),
-+        Some("Blue")
-+    );
-+    assert_eq!(
-+        saved.active_children()[1].base().name.as_deref(),
-+        Some("new")
-+    );
-+    std::fs::remove_dir_all(root).unwrap();
++    fn entry(&self) -> Result<&keyring::Entry, KeyStoreError> {
++        Ok(&self.0)
++    }
 +}
++
++#[cfg(all(feature = "native", target_os = "linux", not(target_env = "ohos")))]
++use keyring_core as keyring;
++
++#[cfg(all(feature = "native", target_os = "linux", not(target_env = "ohos")))]
++struct KeyringEntry(std::cell::OnceCell<keyring::Entry>);
++
++#[cfg(all(feature = "native", target_os = "linux", not(target_env = "ohos")))]
++impl KeyringEntry {
++    fn new() -> Result<Self, KeyStoreError> {
++        // Store::new opens a D-Bus session. Defer it until the first read.
++        Ok(Self(std::cell::OnceCell::new()))
++    }
++
++    fn entry(&self) -> Result<&keyring::Entry, KeyStoreError> {
++        use keyring::api::CredentialStoreApi;
++        use zbus_secret_service_keyring_store::Store;
++
++        if let Some(entry) = self.0.get() {
++            return Ok(entry);
++        }
++        // Match the service, username and explicit default target written by
++        // keyring 3. A different collection must never supply the device key.
++        let modifiers = std::collections::HashMap::from([("target", "default")]);
++        let entry = Store::new()
++            .and_then(|store| store.build(KEYRING_SERVICE, KEYRING_ACCOUNT, Some(&modifiers)))
++            .map_err(map_keyring_error)?;
++        Ok(self.0.get_or_init(|| entry))
++    }
+ }
+ 
+ #[cfg(all(
+@@ -280,15 +302,15 @@ impl KeyringEntry {
+ ))]
+ impl CredentialEntry for KeyringEntry {
+     fn load(&self) -> Result<Option<Zeroizing<String>>, KeyStoreError> {
+-        match self.0.get_password() {
++        match self.entry()?.get_password() {
+             Ok(value) => Ok(Some(Zeroizing::new(value))),
+             Err(keyring::Error::NoEntry) => Ok(None),
+             Err(error) => Err(map_keyring_error(error)),
+         }
+     }
+ 
+     fn store(&self, value: &str) -> Result<(), KeyStoreError> {
+-        self.0.set_password(value).map_err(map_keyring_error)
++        self.entry()?.set_password(value).map_err(map_keyring_error)
+     }
+ }
+ 
+@@ -502,17 +524,22 @@ mod tests {
+     #[cfg(all(feature = "native", target_os = "linux", not(target_env = "ohos")))]
+     #[test]
+     fn linux_absent_secret_service_is_distinct_from_access_or_runtime_failures() {
++        use secret_service::Error;
++        use zbus_secret_service_keyring_store::errors::decode_error;
++
+         assert!(matches!(
+-            map_keyring_error(keyring::Error::PlatformFailure(Box::new(
+-                secret_service::Error::Unavailable
+-            ))),
++            map_keyring_error(decode_error(Error::Unavailable)),
+             KeyStoreError::PlatformStoreUnavailable
+         ));
++        for error in [Error::Locked, Error::Prompt, Error::NoResult] {
++            assert!(matches!(
++                map_keyring_error(decode_error(error)),
++                KeyStoreError::PlatformStoreAccessDenied
++            ));
++        }
+         assert!(matches!(
+-            map_keyring_error(keyring::Error::NoStorageAccess(Box::new(
+-                secret_service::Error::Locked
+-            ))),
+-            KeyStoreError::PlatformStoreAccessDenied
++            map_keyring_error(keyring::Error::Ambiguous(Vec::new())),
++            KeyStoreError::UnsafePlatformEntry
+         ));
+         assert!(matches!(
+             map_keyring_error(keyring::Error::PlatformFailure(Box::new(
+```
+
+**File**: `crates/op-host-desktop/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -215,7 +215,7 @@ winit = { package = "casement", path = "../../vendor/casement", default-features
+ serde = { workspace = true }
+ serde_json = { workspace = true }
+ toml_edit = "0.25"
+-rfd = "0.14"
++rfd = "0.16.1"
+ # OS clipboard for Cmd+C / Cmd+V / Cmd+X, including canvas images.
+ # Native Wayland access is opt-in in arboard; without this feature a
+ # Wayland session still probes X11/XWayland and misses clipboard offers
+```
+
+**File**: `deny.toml` (modified, +7/-19)
+```diff
+@@ -66,25 +66,13 @@ ignore = [
+   # zbus_xml bump their quick-xml requirement to >= 0.41.
+   "RUSTSEC-2026-0194",
+   "RUSTSEC-2026-0195",
+-  # zvariant 4/5 is unmaintained, with no patched standalone release. Linux
+-  # paths: rfd -> ashpd and keyring -> secret-service require zbus 4;
+-  # accesskit_unix -> atspi requires zbus 5 and zvariant 5 directly.
+-  # zbus 6 absorbs the wire types, but these upstream major constraints
+-  # prevent a lockfile-only migration. Recheck by 2027-01-20, or sooner when
+-  # ashpd, keyring/secret-service and accesskit/atspi support zbus 6.
+-  "RUSTSEC-2026-0370",
+-  # zbus_names 3/4 is unmaintained and has no patched standalone release.
+-  # It comes through the same Linux rfd/ashpd, keyring/secret-service and
+-  # accesskit/atspi -> zbus 4/5 chains. zbus 6 merges it into `names`, but
+-  # the upstream constraints above exclude 6. Recheck by 2027-01-20, or
+-  # when those consumers adopt zbus 6.
+-  "RUSTSEC-2026-0371",
+-  # zvariant_derive 4/5 is the unmaintained derive dependency of zvariant
+-  # in the Linux chains above; atspi also uses zbus_xml/zbus-lockstep with
+-  # zvariant 5. No patched standalone version exists; replacing zbus alone
+-  # cannot remove these direct requirements. Recheck by 2027-01-20, or
+-  # when ashpd, keyring/secret-service and accesskit/atspi adopt zbus 6.
+-  "RUSTSEC-2026-0372",
++  # These standalone crates are marked unmaintained. Linux file dialogs
++  # (ashpd), Secret Service and accessibility (accesskit/atspi) share zbus
++  # 5, and atspi also requires zvariant 5 directly. Recheck by 2027-01-20
++  # or when all three paths can migrate to zbus 6.
++  "RUSTSEC-2026-0370", # zvariant
++  "RUSTSEC-2026-0371", # zbus_names
++  "RUSTSEC-2026-0372", # zvariant_derive
+   # curve25519-dalek 4.1.3 AVX-512 scalar multiplication bug. Per the upstream
+   # advisory, 4.0.0-4.1.3 is ONLY affected when compiled on nightly Rust on an
+   # AVX-512 CPU; stable Rust builds are unaffected ("or compile on stable") and
+```
+
+---
+
+### Incident Patch 2: `c0f84331` (2026-12-27)
+**Commit Message**: feat(renderer): pin Jian loft geometry and glTF vertex colors (#417)
+
+* feat(renderer): pin Jian profile meshes and glTF vertex colors
+
+* test(renderer): follow the Jian mesh regression tests
+
+**File**: `vendor/jian` (modified, +1/-1)
+```diff
+@@ -1 +1 @@
+-Subproject commit d02f042d8e8832455176ec692cd71cf79873a944
++Subproject commit 978b487385608392060efe8051b8da3f504d5609
+```
+
+---
+
+### Incident Patch 3: `9e95f4fb` (2026-12-30)
+**Commit Message**: Merge pull request #433 from wilderchavezl/fix/web-new-keeps-account-collab
+
+fix(web): keep the account and collaboration buttons after New
+
+**File**: `crates/op-host-web/src/dom_io/document_io.rs` (modified, +11/-0)
+```diff
+@@ -211,7 +211,18 @@ pub(super) fn open_recent_document<C: RepaintContext + 'static>(inner: &InnerRc<
+ 
+ /// File → New: fresh starter document, app preferences carried over,
+ /// viewport fit to the blank starter frame (desktop `FileAction::New`).
++/// Refused during a live session, which would sync the blank page to every peer.
+ pub(super) fn new_document<C: RepaintContext + 'static>(inner: &InnerRc<C>) {
++    {
++        let mut b = inner.borrow_mut();
++        if !b
++            .host_mut()
++            .collab_allows_user_action(op_editor_core::CollabGateAction::ReplaceDocument)
++        {
++            let _ = b.repaint();
++            return;
++        }
++    }
+     begin_document_replacement(inner);
+     let mut b = inner.borrow_mut();
+     let mut state = op_editor_core::EditorState::starter();
+```
+
+**File**: `crates/op-host-web/src/file_actions.rs` (modified, +5/-0)
+```diff
+@@ -389,6 +389,11 @@ pub fn preserve_app_preferences(previous: &EditorState, next: &mut EditorState)
+     next.editor_ui.pending_locale = previous.editor_ui.pending_locale;
+     next.editor_ui.locale_persistence_override = previous.editor_ui.locale_persistence_override;
+     next.editor_ui.host_locale_override = previous.editor_ui.host_locale_override;
++    // Account and collaboration mirror the daemon, not the document; an idle
++    // collaboration state is only pulled again when it changes there.
++    next.editor_ui.account_ui_available = previous.editor_ui.account_ui_available;
++    next.editor_ui.account = previous.editor_ui.account.clone();
++    next.editor_ui.collab = previous.editor_ui.collab.clone();
+     next.editor_ui.recent_files = previous.editor_ui.recent_files.clone();
+     next.editor_ui.font_import_supported = previous.editor_ui.font_import_supported;
+     next.editor_ui.scene_template_center.save_current_supported = previous
+```
+
+**File**: `crates/op-host-web/src/file_actions_tests.rs` (modified, +24/-0)
+```diff
+@@ -91,6 +91,30 @@ fn app_preferences_preserve_the_pencil_cursor_and_agent_swarm() {
+     assert!(next.editor_ui.agent_swarm_enabled);
+ }
+ 
++#[test]
++fn app_preferences_preserve_the_account_and_collaboration_chrome() {
++    let mut previous = EditorState::new();
++    previous.editor_ui.account_ui_available = true;
++    previous.editor_ui.account = op_editor_core::AccountState::SignedIn {
++        display_name: "Ada".into(),
++        username: "ada".into(),
++    };
++    previous
++        .editor_ui
++        .collab
++        .set_availability(op_editor_core::CollabAvailability::Ready);
++    let mut next = EditorState::starter();
++
++    preserve_app_preferences(&previous, &mut next);
++
++    assert!(next.editor_ui.account_ui_available);
++    assert_eq!(next.editor_ui.account, previous.editor_ui.account);
++    assert_eq!(
++        next.editor_ui.collab.availability,
++        op_editor_core::CollabAvailability::Ready
++    );
++}
++
+ #[test]
+ fn app_preferences_preserve_runtime_font_availability() {
+     let mut previous = EditorState::new();
+```
+
+**File**: `crates/op-host-web/src/widget_host/host_lifecycle.rs` (modified, +15/-0)
+```diff
+@@ -290,6 +290,21 @@ impl WidgetHost {
+         self.collab_id_allocator.is_some()
+     }
+ 
++    /// Whether the session policy admits a user `action`; a refusal shows its
++    /// reason as a panel notice. Mirrors the native host's method.
++    pub(crate) fn collab_allows_user_action(
++        &mut self,
++        action: op_editor_core::CollabGateAction,
++    ) -> bool {
++        let collab = &mut self.editor_state.editor_ui.collab;
++        let Err(reason) = collab.gate(action, op_editor_core::CollabEditSource::User) else {
++            return true;
++        };
++        collab.set_notice(reason.notice_kind(), self.now_ms);
++        self.mark_dirty();
++        false
++    }
++
+     /// Surface an exhausted / invalid namespace as a panel notice.
+     ///
+     /// An allocation failure during a session is not something the user can act
+```
+
+**File**: `crates/op-host-web/src/widget_host/io_tests.rs` (modified, +29/-0)
+```diff
+@@ -231,6 +231,35 @@ fn drain_file_action_clear_recent_matches_desktop_state_change() {
+     assert_eq!(borrowed.repaint_count, 1);
+ }
+ 
++#[test]
++fn drain_file_action_new_keeps_the_document_of_a_live_session() {
++    let mut host = WidgetHost::new();
++    host.editor_state.editor_ui.file_name_display = Some("shared.op".to_string());
++    host.editor_state
++        .editor_ui
++        .collab
++        .set_phase(op_editor_core::CollabConnectionPhase::Active);
++    host.editor_state.editor_ui.pending_file_action = Some(FileAction::New);
++    let epoch = host.document_epoch();
++    let inner = Rc::new(RefCell::new(TestRepaintContext::new(host)));
++
++    crate::dom_io::drain_pending_file_action(&inner);
++
++    let b = inner.borrow();
++    let ui = &b.host.editor_state.editor_ui;
++    assert_eq!(b.host.document_epoch(), epoch);
++    assert_eq!(ui.file_name_display.as_deref(), Some("shared.op"));
++    assert_eq!(
++        ui.collab.phase,
++        op_editor_core::CollabConnectionPhase::Active
++    );
++    assert_eq!(
++        ui.collab.notice.map(|notice| notice.kind),
++        Some(op_editor_core::CollabGateReason::LeaveSessionFirst.notice_kind())
++    );
++    assert_eq!(b.repaint_count, 1);
++}
++
+ #[test]
+ fn drain_design_md_auto_generate_consumes_empty_document_request() {
+     let mut host = WidgetHost::new();
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #413** (2026-12-27): fix(editor): keep the pencil cursor and cursor swarm settings across documents (@wilderchavezl)
-- **PR #411** (2026-12-27): fix(agent): stop routing missing Windows CLIs through cmd /c (@wilderchavezl)
-- **PR #410** (2026-12-27): docs: list the missing crates in the crate layout (@wilderchavezl)
-- **PR #409** (2026-12-27): fix(i18n): translate Portuguese strings still left in English (@AstralunaProject)
-- **PR #407** (2026-12-26): feat(web-studio): add independent copy handoff, board-by-name focus, and browser export (@finiking)
-- **PR #405** (2026-12-26): feat(panels): fold the layer panel's pages and layers sections (@wilderchavezl)
+- **PR #434** (2026-12-30): feat(desktop): match the window controls to the operating system (@wilderchavezl)
+- **PR #433** (2026-12-30): fix(web): keep the account and collaboration buttons after New (@wilderchavezl)
+- **PR #431** (2026-12-29): feat(panels): preview Home examples and clarify the Studio breadcrumb (@Kayshen-X)
+- **PR #430** (2026-12-29): chore(release): update Nix release manifest for v0.11.1 (@Kayshen-X)
+- **PR #429** (2026-12-29): fix(mcp): clarify single-element annotation placement in the collapsed state (@ArvinChen9539)
+- **PR #428** (2026-12-29): fix(editor): start prototype preview on the selected artboard and limit it to the active page (@ArvinChen9539)
 
 ---
 
@@ -2250,33 +2453,110 @@ Verify the unpacked source against the existing lockfile hashes and keep the ori
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. panels): show and drag the layer panel's scrollbars
+## X. desktop): move Linux D-Bus consumers to patched zbus 5.19.1
 
 **RULE**:
-When implementing operations in `crates/CLAUDE.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ZSeven-W/op-studio. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ZSeven-W/op-studio. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `deaaddb2`: panels): show and drag the layer panel's scrollbars. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4538a4de`: desktop): move Linux D-Bus consumers to patched zbus 5.19.1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/CLAUDE.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-10. `press_layer_and_click_tiers` — the LayerPanel's Pages / Layers divider, then its scrollbar tracks (`press_flow::layer_panel_press`), then LayerPanel section headers (fold / unfold) / rows / Page rows + chat-defocus
-`apply_cursor_move` (native `widget_host/input.rs`) runs its own 10-tier ladder: modals → floating panels → a live rail-resize drag (and the LayerPanel's Pages / Layers divider and scrollbar drags, for the same reason) → a motion timeline drag → in-flight property/text/crop/node/pen drags (pointer capture) → menus + Git panel → property-panel popovers → StatusBar/align/model-picker → TopBar → the left rail's slides tab → the single-shot chat probe (deliberately non-consuming, so the late drags still run) → late pointer-capture drags → base hover. The rail resize sits with the early pointer-capture drags rather than the late ones because its pointer travels back *over* the rail it is resizing, where the slides-tab hover tier would otherwise claim the move — which is exactly why the left rail could once be dragged wider but never narrower. It keeps one owned `PropertyPanel` snapshot per event in `CursorMoveCtx::property_panel_probe` so the expensive snapshot/i18n work
+ "zvariant",
+ "zbus",
+ "crypto-common 0.1.7",
+ "cipher 0.4.4",
+[[package]]
+name = "aes"
+version = "0.9.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "fc0fc36d7440d015b45468ba08a21e80e056ebbd014c611c6298bb7503e04bd1"
+dependencies = [
+ "cipher 0.5.3",
+ "cpubits",
+ "cpufeatures 0.3.0",
+]
+
+ "aes 0.8.4",
+ "cipher 0.4.4",
+ "sha2 0.10.9",
+version = "0.11.1"
+checksum = "d2f3f79755c74fd155000314eb349864caa787c6592eace6c6882dad873d9c39"
+ "rand 0.9.4",
+ "raw-window-handle",
+ "wayland-backend",
+ "wayland-client",
+ "wayland-protocols",
+ "zbus",
+ "zbus",
+ "zbus_names",
+ "zvariant",
+ "zbus",
+ "digest 0.10.7",
+[[package]]
+name = "block-buffer"
+version = "0.12.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "43e7eabd7bc4da18c621ff9b7b3c6709f373bc4894616cdc37a72d4cf98b5e88"
+dependencies = [
+ "hybrid-array",
+]
+
+version = "0.4.2"
+checksum = "710f1dd022ef4e93f8a438b4ba958de7f64308434fa6a87104481645cc30068b"
+ "hybrid-array",
+version = "0.2.1"
+checksum = "ce2dc9ee5f88d11e0beb842c88b33c8a5cf0d1329c4b19494af42b07dbfe8896"
+ "cipher 0.5.3",
+ "cipher 0.4.4",
+ "cipher 0.4.4",
+ "
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-10. `press_layer_and_click_tiers` — the LayerPanel's Pages / Layers divider (`press_flow::layer_panel_press`), then LayerPanel section headers (fold / unfold) / rows / Page rows + chat-defocus
-`apply_cursor_move` (native `widget_host/input.rs`) runs its own 10-tier ladder: modals → floating panels → a live rail-resize drag (and the LayerPanel's Pages / Layers divider drag, for the same reason) → a motion timeline drag → in-flight property/text/crop/node/pen drags (pointer capture) → menus + Git panel → property-panel popovers → StatusBar/align/model-picker → TopBar → the left rail's slides tab → the single-shot chat probe (deliberately non-consuming, so the late drags still run) → late pointer-capture drags → base hover. The rail resize sits with the early pointer-capture drags rather than the late ones because its pointer travels back *over* the rail it is resizing, where the slides-tab hover tier would otherwise claim the move — which is exactly why the left rail could once be dragged wider but never narrower. It keeps one owned `PropertyPanel` snapshot per event in `CursorMoveCtx::property_panel_probe` so the expensive snapshot/i18n work happens at most once.
+ "zvariant 5.12.0",
+ "zbus 5.16.0",
+ "crypto-common",
+ "cipher",
+ "aes",
+ "cipher",
+ "sha2",
+version = "0.8.1"
+checksum = "dd884d7c72877a94102c3715f3b1cd09ff4fac28221add3e57cfbe25c236d093"
+ "rand 0.8.6",
+ "zbus 4.4.0",
+ "zbus 5.16.0",
+ "zbus_names 4.3.2",
+ "zvariant 5.12.0",
+ "zbus 5.16.0",
+ "digest",
+[[package]]
+name = "block"
+version = "0.1.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0d8c1fef690941d3e7788d328517591fecc684c084084702d6ff1641e993699a"
+
+version = "0.3.3"
+checksum = "a8894febbff9f758034a5b8e12d87918f56dfc64a8e1fe757d65e29041538d93"
+ "generic-array",
+version = "0.1.2"
+checksum = "26b52a9543ae338f279b96b0b9fed9c8093744685043739079ce85cd58f289a6"
+ "cipher",
+ "cipher",
+ "cipher",
+ "crypto-common",
+ "inout",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `deaaddb2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4538a4de` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

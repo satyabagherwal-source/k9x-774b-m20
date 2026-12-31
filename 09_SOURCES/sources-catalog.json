@@ -5253,10 +5253,10 @@
     "repository": "ZSeven-W/op-studio",
     "platform": "github",
     "sourceUrl": "https://github.com/ZSeven-W/openpencil",
-    "sourceVersion": "08571b93",
+    "sourceVersion": "8ce1aee6",
     "license": "MIT",
-    "contentHash": "47278faaf38ed559c46a3a506e3d740a8769ccf90b6c18925e6a0bc34ece7fbd",
-    "lastHarvestedAt": "2026-12-27T04:37:39.827Z",
+    "contentHash": "5adcdbeb30af201dce448eb8c4fd5fba2d011ed2387e4a49e263ff4e7b63000f",
+    "lastHarvestedAt": "2026-12-31T09:12:12.993Z",
     "learningId": "learn-github-zseven-w-op-studio"
   },
   "diggerhq-digger": {
@@ -7613,10 +7613,10 @@
     "repository": "infiniflow/infinity",
     "platform": "github",
     "sourceUrl": "https://github.com/infiniflow/infinity",
-    "sourceVersion": "52a12df8",
+    "sourceVersion": "45d255d8",
     "license": "Apache-2.0",
-    "contentHash": "cdfa5d3f94a2f85ca56211ea4ed8270c05df41f54217b57c9f8b61a3a4eebb19",
-    "lastHarvestedAt": "2026-12-29T21:21:05.470Z",
+    "contentHash": "5aa940608b9505507f7af2f701c16d76abd67ec5cb049bca8dac7947a0d361f9",
+    "lastHarvestedAt": "2026-12-31T09:12:19.200Z",
     "learningId": "learn-github-infiniflow-infinity"
   },
   "astral-sh-ruff": {
@@ -12295,8 +12295,8 @@
     "sourceUrl": "https://huggingface.co/mradermacher/gemma-4-31B-it-ARA-heretic-GGUF",
     "sourceVersion": "hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf",
     "license": "Open-Source",
-    "contentHash": "b7820d7e3966d92ae22939e04983b98c7ec4df9439c71c4002d225f1c36aafe9",
-    "lastHarvestedAt": "2026-12-23T03:10:50.134Z",
+    "contentHash": "a61f10fdb987dfc52b34f70ca3e3495d93f38013fdf503bf5325bf316eb55d03",
+    "lastHarvestedAt": "2026-12-31T09:12:10.485Z",
     "learningId": "learn-huggingface-mradermacher-gemma-4-31b-it-ara-heretic-gguf"
   },
   "yyjeqhc-webcodex": {
@@ -15858,5 +15858,15 @@
     "contentHash": "a149423d5c9e0f8b76bc23bbe751086426bb5c199a6395902ce15345169bb440",
     "lastHarvestedAt": "2026-12-31T08:51:05.623Z",
     "learningId": "learn-github-erkamyaman-sleepytoken"
+  },
+  "fish2018-pansou": {
+    "repository": "fish2018/pansou",
+    "platform": "github",
+    "sourceUrl": "https://github.com/fish2018/pansou",
+    "sourceVersion": "ae0b295f",
+    "license": "MIT",
+    "contentHash": "08ae64fa1adad997f4ba257fcf30bffa91d1c5af3f47fed46ebbaa8af7e561c9",
+    "lastHarvestedAt": "2026-12-31T09:15:34.069Z",
+    "learningId": "learn-github-fish2018-pansou"
   }
 }

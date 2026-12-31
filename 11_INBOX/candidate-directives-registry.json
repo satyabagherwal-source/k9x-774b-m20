@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T08:51:55.506Z",
+  "last_updated": "2026-12-31T09:16:26.709Z",
   "directives": [
     {
       "id": "CD-001",
@@ -206749,14 +206749,14 @@
       "staged_date": "2026-12-30"
     },
     {
-      "id": "CD-CFH2",
+      "id": "CD-I0QB",
       "directive_title": "move Linux D-Bus consumers to patched zbus 5.19.1",
       "source_repo": "ZSeven-W/op-studio",
       "source_commit": "8ce1aee6",
-      "staged_file": "11_INBOX/candidate-directives/CD-CFH2-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-I0QB-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
       "status": "STAGED_FOR_REVIEW",
       "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
-      "date_staged": "2026-12-30",
+      "date_staged": "2026-12-31",
       "domain_letter": "K"
     },
     {
@@ -206782,14 +206782,14 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-D3Q0",
+      "id": "CD-NG0K",
       "directive_title": "desktop): move Linux D-Bus consumers to patched zbus 5.19.1",
-      "source_repo": "zseven-w-op-studio-learnings",
+      "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-D3Q0-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-NG0K-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-30",
+      "date_staged": "2026-12-31",
       "domain_letter": "K"
     },
     {
@@ -209705,6 +209705,59 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-8C6C92-panels-show-and-drag-the-layer-panel-s-s.md",
+      "staged_date": "2026-12-31"
+    },
+    {
+      "id": "CD-I5HP",
+      "directive_title": "avoid full-row renders in WAL replay and IS NULL scans",
+      "source_repo": "infiniflow/infinity",
+      "source_commit": "45d255d8",
+      "staged_file": "11_INBOX/candidate-directives/CD-I5HP-avoid-full-row-renders-in-wal-replay-and-is-null-scans.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-31",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-NAHF",
+      "directive_title": "Cgroup-Aware Deterministic Buffer Slicing",
+      "source_repo": "fish2018-pansou-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-NAHF-cgroup-aware-deterministic-buffer-slicing.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-31",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-NAHG",
+      "directive_title": "Zero-Copy Bitfield Domain Encoding for Multi-Classification Engines",
+      "source_repo": "fish2018-pansou-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-NAHG-zero-copy-bitfield-domain-encoding-for-multi-classification-engines.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-31",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-NAHH",
+      "directive_title": "POSIX-Guarded Atomic Migration and Crash-Resistant State File Operations",
+      "source_repo": "fish2018-pansou-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-NAHH-posix-guarded-atomic-migration-and-crash-resistant-state-file-operations.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-31",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-3DA6E3",
+      "directive_title": "desktop): move Linux D-Bus consumers to patched zbus 5.19.1",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-3DA6E3-desktop-move-linux-d-bus-consumers-to-pa.md",
       "staged_date": "2026-12-31"
     }
   ]

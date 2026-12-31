@@ -25498,5 +25498,20 @@
     "qualityScore": 1866,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-31T08:42:37.098Z"
+  },
+  {
+    "name": "pansou",
+    "fullName": "fish2018/pansou",
+    "url": "https://github.com/fish2018/pansou",
+    "type": "github",
+    "domain": "high-perf-systems",
+    "description": "PanSou 是一款基于 Rust 构建的高性能、轻量级、可扩展的开源网盘资源聚合搜索引擎。支持 Telegram 多频道与多插件并发搜索，集成智能排序去重、多级缓存、网盘分类、媒体标签识别及链接有效性检测。提供标准化 API，支持 Docker 一键部署，开箱即用。仅供学习研究，请勿用于商业盈利",
+    "stars": 15765,
+    "forks": 3787,
+    "openIssues": 3,
+    "language": "Rust",
+    "qualityScore": 9275,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-31T09:09:21.450Z"
   }
 ]

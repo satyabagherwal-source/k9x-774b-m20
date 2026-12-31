@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T08:51:05.855Z",
-  "total_cycles_completed": 21622,
-  "total_learnings_persisted": 21622,
-  "total_rules_promoted": 18121,
+  "last_updated": "2026-12-31T09:15:34.078Z",
+  "total_cycles_completed": 21626,
+  "total_learnings_persisted": 21626,
+  "total_rules_promoted": 18126,
   "history": [
-    {
-      "timestamp": "2026-12-30T14:42:50.275Z",
-      "repository": "storybookjs/storybook",
-      "learningId": "learn-github-storybookjs-storybook",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T14:42:52.085Z",
-      "repository": "actions/actions-runner-controller",
-      "learningId": "learn-github-actions-actions-runner-controller",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T14:42:57.576Z",
-      "repository": "FastVideo/FastH3-Omni-Comfy",
-      "learningId": "learn-huggingface-fastvideo-fasth3-omni-comfy",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T14:47:49.345Z",
-      "repository": "Automattic/harper",
-      "learningId": "learn-github-automattic-harper",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-30T15:07:57.080Z",
       "repository": "baidu/Unlimited-OCR-2",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-31T08:51:05.855Z",
       "repository": "erkamyaman/sleepytoken",
       "learningId": "learn-github-erkamyaman-sleepytoken",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T09:12:10.494Z",
+      "repository": "mradermacher/gemma-4-31B-it-ARA-heretic-GGUF",
+      "learningId": "learn-huggingface-mradermacher-gemma-4-31b-it-ara-heretic-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T09:12:13.003Z",
+      "repository": "ZSeven-W/op-studio",
+      "learningId": "learn-github-zseven-w-op-studio",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T09:12:19.208Z",
+      "repository": "infiniflow/infinity",
+      "learningId": "learn-github-infiniflow-infinity",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T09:15:34.078Z",
+      "repository": "fish2018/pansou",
+      "learningId": "learn-github-fish2018-pansou",
       "promotedRulesCount": 3,
       "status": "PROMOTED"
     }

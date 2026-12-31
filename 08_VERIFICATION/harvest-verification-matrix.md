@@ -23063,3 +23063,8 @@
 | `CYCLE-20261231-JCI1` | `2026-12-31T08:45:15.913Z` | `Comfy-Org/MiniMax-H3-Image` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-minimax-h3-image-learnings.md` | Yes (`46293d6e...`) |
 | `CYCLE-20261231-QU9Z` | `2026-12-31T08:51:05.543Z` | `erkamyaman/sleepytoken` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16754, Rule null, Rule 16755` | Yes (`a149423d...`) |
 | `CYCLE-2026-12-31-PROJ-EVOLVE` | `2026-12-31T08:51:48.788Z` | `erkamyaman-sleepytoken` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-B20F1360` [Domain K] | Yes (`606d4524...`) |
+| `CYCLE-20261231-HYB2` | `2026-12-31T09:12:10.478Z` | `mradermacher/gemma-4-31B-it-ARA-heretic-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf-learnings.md` | Yes (`a61f10fd...`) |
+| `CYCLE-20261231-I08P` | `2026-12-31T09:12:12.985Z` | `ZSeven-W/op-studio` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16618` | Yes (`5adcdbeb...`) |
+| `CYCLE-20261231-I515` | `2026-12-31T09:12:19.193Z` | `infiniflow/infinity` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16756` | Yes (`5aa94060...`) |
+| `CYCLE-20261231-MBE6` | `2026-12-31T09:15:34.062Z` | `fish2018/pansou` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16757, Rule 16758, Rule 16759` | Yes (`08ae64fa...`) |
+| `CYCLE-2026-12-31-PROJ-EVOLVE` | `2026-12-31T09:16:18.273Z` | `fish2018-pansou` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-B62B8053` [Domain H] | Yes (`09751284...`) |

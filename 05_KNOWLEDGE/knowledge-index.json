@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-31T08:51:56.587Z",
-  "total_verified_learnings": 9459,
+  "last_updated": "2026-12-31T09:16:27.727Z",
+  "total_verified_learnings": 9460,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43265,
+  "total_items": 43278,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "31cca0582270e5f809876b4b9ce2293766527914a0f9f494ead4281eea971326",
+      "content_hash": "2634ca15b12bac7c2315913aaafaa9cac306fb94bec6880722be5d2f20eb1cb0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T08:51:56.587Z"
+      "persisted_at": "2026-12-31T09:16:27.727Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -222903,8 +222903,8 @@
       "slug": "infiniflow-infinity",
       "platform": "github",
       "source_url": "https://github.com/infiniflow/infinity",
-      "source_version": "52a12df8",
-      "content_hash": "cdfa5d3f94a2f85ca56211ea4ed8270c05df41f54217b57c9f8b61a3a4eebb19",
+      "source_version": "45d255d8",
+      "content_hash": "5aa940608b9505507f7af2f701c16d76abd67ec5cb049bca8dac7947a0d361f9",
       "dossier_path": "07_PROJECT_LEARNING/infiniflow-infinity-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/infiniflow-infinity-learnings.md",
       "promoted_rules": [
@@ -223077,6 +223077,11 @@
           "number": 16493,
           "title": "avoid empty-array expansion under bash 3.2",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16756,
+          "title": "avoid full-row renders in WAL replay and IS NULL scans",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223084,7 +223089,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T21:21:04.859Z",
+      "verified_at": "2026-12-31T09:12:18.593Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223126,10 +223131,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-infiniflow-infinity-architecture-intelligence-infiniflow-infinity-core-invariant.md",
       "title": "Architecture Intelligence: infiniflow/infinity Core Invariants",
       "repository": "infiniflow/infinity",
-      "source_version": "52a12df8",
-      "content_hash": "2783bb354be3b6d38af4cdd6c26f9bc5b162339c78c26ab841da4019578ff650",
+      "source_version": "45d255d8",
+      "content_hash": "4244d863b13c5ccc2a7d114b1f8605a53fd8b329dc4bbd82500919577e1a8aa7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T21:21:06.571Z"
+      "persisted_at": "2026-12-31T09:12:20.296Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-infiniflow-infinity": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-infiniflow-infinity",
@@ -223138,10 +223143,10 @@
       "relative_path": "08_VERIFICATION/infiniflow-infinity-verification-protocol-empirical-defect-shield-for-infiniflow.md",
       "title": "Verification Protocol: Empirical Defect Shield for infiniflow/infinity",
       "repository": "infiniflow/infinity",
-      "source_version": "efa22ffa",
-      "content_hash": "ffc6bd9a8952fc3061649fa1d7ac2828e5788adeecb50637f8e281e6c489fc9c",
+      "source_version": "45d255d8",
+      "content_hash": "53ccc7546ce1457caffe71e3eb673a66e8c7f28218d8deccfd3d6a6aa542e19d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T07:33:17.085Z"
+      "persisted_at": "2026-12-31T09:12:20.754Z"
     },
     "learn-github-bitterbot-ai-bitterbot-desktop": {
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -273237,7 +273242,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/mradermacher/gemma-4-31B-it-ARA-heretic-GGUF",
       "source_version": "hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf",
-      "content_hash": "b7820d7e3966d92ae22939e04983b98c7ec4df9439c71c4002d225f1c36aafe9",
+      "content_hash": "a61f10fdb987dfc52b34f70ca3e3495d93f38013fdf503bf5325bf316eb55d03",
       "dossier_path": "07_PROJECT_LEARNING/hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf-learnings.md",
       "promoted_rules": [],
@@ -273246,7 +273251,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T03:10:49.682Z",
+      "verified_at": "2026-12-31T09:12:09.920Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -273263,9 +273268,9 @@
       "title": "Research & Knowledge Intelligence: mradermacher/gemma-4-31B-it-ARA-heretic-GGUF Core Invariants",
       "repository": "mradermacher/gemma-4-31B-it-ARA-heretic-GGUF",
       "source_version": "hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf",
-      "content_hash": "ab2cc74e0c130decdf8c93886b38583fe1a3a7565cc9570df3e1fee347b42f3b",
+      "content_hash": "15b9ebd212f666de0ba5fbd58cc032fd9371cf3a589a6a83cad434b1ac9a854e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T03:10:50.519Z"
+      "persisted_at": "2026-12-31T09:12:11.075Z"
     },
     "rule-8656": {
       "learning_id": "rule-8656",
@@ -273401,9 +273406,9 @@
       "title": "Research & Knowledge Intelligence: hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf-learnings Core Invariants",
       "repository": "hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "6a0c8b60e4da022279b2451c55750177b075a4117b38f8d07db9aed7d64fb4fb",
+      "content_hash": "9dce038a711e32b57e0d951a8799e0d446cd8d5bb4b4f627137db402defdf1b1",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T03:11:08.705Z"
+      "persisted_at": "2026-12-31T09:16:24.388Z"
     },
     "learn-huggingface-conwayresearch-underdog-woof": {
       "learning_id": "learn-huggingface-conwayresearch-underdog-woof",
@@ -549515,13 +549520,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "ZSeven-W/op-studio",
       "repository": "ZSeven-W/op-studio",
-      "slug": "zseven-w-op-studio",
+      "slug": "zseven-w-openpencil",
       "platform": "github",
-      "source_url": "https://github.com/ZSeven-W/op-studio",
+      "source_url": "https://github.com/ZSeven-W/openpencil",
       "source_version": "8ce1aee6",
-      "content_hash": "d2ca79bf5705334d7d2b33064fa50dcded4aefa47631a3c9d01555762a6e0be0",
-      "dossier_path": "07_PROJECT_LEARNING/zseven-w-op-studio-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/zseven-w-op-studio-learnings.md",
+      "content_hash": "5adcdbeb30af201dce448eb8c4fd5fba2d011ed2387e4a49e263ff4e7b63000f",
+      "dossier_path": "07_PROJECT_LEARNING/zseven-w-openpencil-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/zseven-w-openpencil-learnings.md",
       "promoted_rules": [
         {
           "number": 15074,
@@ -549541,7 +549546,7 @@
         {
           "number": 16618,
           "title": "move Linux D-Bus consumers to patched zbus 5.19.1",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -549549,7 +549554,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T12:08:09.149Z",
+      "verified_at": "2026-12-31T09:12:12.465Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -549603,10 +549608,10 @@
       "relative_path": "08_VERIFICATION/zseven-w-openpencil-verification-protocol-empirical-defect-shield-for-zseven-w-o.md",
       "title": "Verification Protocol: Empirical Defect Shield for ZSeven-W/op-studio",
       "repository": "ZSeven-W/op-studio",
-      "source_version": "08571b93",
-      "content_hash": "0bdc149b3dec198a90b3d39a57658501f5945f28381de8593162c1ba02e528cb",
+      "source_version": "8ce1aee6",
+      "content_hash": "399ec2283c35fd763c08b68bcda8dd60c55c52089f24971dfe31310247b92086",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T04:37:40.914Z"
+      "persisted_at": "2026-12-31T09:12:14.634Z"
     },
     "rule-15075": {
       "learning_id": "rule-15075",
@@ -573237,10 +573242,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-quality-verification-intelligence-zseven-w-op-studio-core-in.md",
       "title": "Quality & Verification Intelligence: ZSeven-W/op-studio Core Invariants",
       "repository": "ZSeven-W/op-studio",
-      "source_version": "08571b93",
-      "content_hash": "69506615d184f88ea65ec5a3c2c322b715f0f30794e6eef776de07bfc2138f0e",
+      "source_version": "8ce1aee6",
+      "content_hash": "ee607bd6385c614694bbb7710344e86852adde7ec6a77036d4b8764a83edb3c1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T04:37:40.557Z"
+      "persisted_at": "2026-12-31T09:12:14.185Z"
     },
     "candidate_directive-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver": {
       "item_id": "candidate_directive-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver",
@@ -573262,9 +573267,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "9e24e29b36990bde11e6dbc2a512572f00cf18394130d52051e57934d9d4bfda",
+      "content_hash": "054b0db5f8086a0b35af421ca0fe56ed591a60cffa4b793b3479e79d90341ad2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T08:51:56.061Z"
+      "persisted_at": "2026-12-31T09:16:27.238Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -605821,26 +605826,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 16618,
       "title": "move Linux D-Bus consumers to patched zbus 5.19.1",
-      "source_url": "https://github.com/ZSeven-W/op-studio",
+      "source_url": "https://github.com/ZSeven-W/openpencil",
       "source_version": "8ce1aee6",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-30T12:08:09.149Z"
+      "verified_at": "2026-12-31T09:12:12.465Z"
     },
     "candidate_directive-move-linux-d-bus-consumers-to-patched-zbus-5-19-1": {
       "item_id": "candidate_directive-move-linux-d-bus-consumers-to-patched-zbus-5-19-1",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-CFH2-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-I0QB-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
       "title": "move Linux D-Bus consumers to patched zbus 5.19.1",
       "repository": "ZSeven-W/op-studio",
       "source_version": "8ce1aee6",
-      "content_hash": "12a0bd40c4015db11afac7a69ccf398279acf9d4114d4ef108169a0635cd0b14",
+      "content_hash": "7b40d6cccbcc368aadb29150452252917b76d3845dc1377fedcc718814c2c4e9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T12:08:10.071Z"
+      "persisted_at": "2026-12-31T09:12:13.620Z"
     },
     "rule-16619": {
       "learning_id": "rule-16619",
@@ -605898,13 +605903,13 @@
       "item_id": "candidate_directive-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-D3Q0-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-NG0K-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
       "title": "desktop): move Linux D-Bus consumers to patched zbus 5.19.1",
-      "repository": "zseven-w-op-studio-learnings",
+      "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "6c9cebd75b6618971dcebe61dd79513c813145f024a7f2f823079f5faf298733",
+      "content_hash": "4337463e1445112bcfd3a7efc72b1c1e8d197d156897dda3298756c332e5fc09",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T18:12:36.505Z"
+      "persisted_at": "2026-12-31T09:16:26.709Z"
     },
     "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -610728,6 +610733,201 @@
       "content_hash": "7db4f6a2ee2aea87b160ab4dbaa2f89a5ca2e7df3fed791191e64607025be5b6",
       "domain_letter": "K",
       "persisted_at": "2026-12-31T08:51:51.996Z"
+    },
+    "rule-16756": {
+      "learning_id": "rule-16756",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16756,
+      "title": "avoid full-row renders in WAL replay and IS NULL scans",
+      "source_url": "https://github.com/infiniflow/infinity",
+      "source_version": "45d255d8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T09:12:18.593Z"
+    },
+    "candidate_directive-avoid-full-row-renders-in-wal-replay-and-is-null-scans": {
+      "item_id": "candidate_directive-avoid-full-row-renders-in-wal-replay-and-is-null-scans",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-I5HP-avoid-full-row-renders-in-wal-replay-and-is-null-scans.md",
+      "title": "avoid full-row renders in WAL replay and IS NULL scans",
+      "repository": "infiniflow/infinity",
+      "source_version": "45d255d8",
+      "content_hash": "127f4c3cf89baae9ebbf2f7a6c4f24d3896fbebbc59f042a9dcd98396aa294b8",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-31T09:12:19.791Z"
+    },
+    "learn-github-fish2018-pansou": {
+      "learning_id": "learn-github-fish2018-pansou",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "fish2018/pansou",
+      "repository": "fish2018/pansou",
+      "slug": "fish2018-pansou",
+      "platform": "github",
+      "source_url": "https://github.com/fish2018/pansou",
+      "source_version": "ae0b295f",
+      "content_hash": "08ae64fa1adad997f4ba257fcf30bffa91d1c5af3f47fed46ebbaa8af7e561c9",
+      "dossier_path": "07_PROJECT_LEARNING/fish2018-pansou-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/fish2018-pansou-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 16757,
+          "title": "Cgroup-Aware Deterministic Buffer Slicing",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16758,
+          "title": "Zero-Copy Bitfield Domain Encoding for Multi-Classification Engines",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16759,
+          "title": "POSIX-Guarded Atomic Migration and Crash-Resistant State File Operations",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-31T09:15:33.548Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-16757": {
+      "learning_id": "rule-16757",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16757,
+      "title": "Cgroup-Aware Deterministic Buffer Slicing",
+      "source_url": "https://github.com/fish2018/pansou",
+      "source_version": "ae0b295f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T09:15:33.548Z"
+    },
+    "rule-16758": {
+      "learning_id": "rule-16758",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16758,
+      "title": "Zero-Copy Bitfield Domain Encoding for Multi-Classification Engines",
+      "source_url": "https://github.com/fish2018/pansou",
+      "source_version": "ae0b295f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T09:15:33.548Z"
+    },
+    "rule-16759": {
+      "learning_id": "rule-16759",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16759,
+      "title": "POSIX-Guarded Atomic Migration and Crash-Resistant State File Operations",
+      "source_url": "https://github.com/fish2018/pansou",
+      "source_version": "ae0b295f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T09:15:33.548Z"
+    },
+    "candidate_directive-cgroup-aware-deterministic-buffer-slicing": {
+      "item_id": "candidate_directive-cgroup-aware-deterministic-buffer-slicing",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NAHF-cgroup-aware-deterministic-buffer-slicing.md",
+      "title": "Cgroup-Aware Deterministic Buffer Slicing",
+      "repository": "fish2018-pansou-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9364d826f5d3a285d791dcc33bfcf5999d6f3f29b7bfbae8c8a4db2d2a40d863",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T09:16:19.542Z"
+    },
+    "candidate_directive-zero-copy-bitfield-domain-encoding-for-multi-classification-engines": {
+      "item_id": "candidate_directive-zero-copy-bitfield-domain-encoding-for-multi-classification-engines",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NAHG-zero-copy-bitfield-domain-encoding-for-multi-classification-engines.md",
+      "title": "Zero-Copy Bitfield Domain Encoding for Multi-Classification Engines",
+      "repository": "fish2018-pansou-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1997da5f9fabb04da5e5981c43dc7317c45c54fd4126a01caed3e7818d0baa20",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-31T09:16:20.088Z"
+    },
+    "candidate_directive-posix-guarded-atomic-migration-and-crash-resistant-state-file-operations": {
+      "item_id": "candidate_directive-posix-guarded-atomic-migration-and-crash-resistant-state-file-operations",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NAHH-posix-guarded-atomic-migration-and-crash-resistant-state-file-operations.md",
+      "title": "POSIX-Guarded Atomic Migration and Crash-Resistant State File Operations",
+      "repository": "fish2018-pansou-learnings",
+      "source_version": "HEAD",
+      "content_hash": "69288bd72dc344ff43494d4b3424a8d2da2bd8db36ed7536744fc9ff74d2fa02",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-31T09:16:22.151Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-fish2018-pansou-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-fish2018-pansou-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-fish2018-pansou-technical-construction-intelligence-fish2018-pansou-core-invaria.md",
+      "title": "Technical Construction Intelligence: fish2018/pansou Core Invariants",
+      "repository": "fish2018/pansou",
+      "source_version": "ae0b295f",
+      "content_hash": "fe47075c0b784dad3991cefb03f43a3acc6c1e5ac93a2e0208a4384ffc6ef158",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T09:15:36.180Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-fish2018-pansou": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-fish2018-pansou",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/fish2018-pansou-verification-protocol-empirical-defect-shield-for-fish2018-panso.md",
+      "title": "Verification Protocol: Empirical Defect Shield for fish2018/pansou",
+      "repository": "fish2018/pansou",
+      "source_version": "ae0b295f",
+      "content_hash": "ab41ede00d1676a8c6ab0dbf719eb846b726dcc4aad02ce28266beefacb9cec8",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-31T09:15:36.626Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-fish2018-pansou-learnings-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-fish2018-pansou-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-fish2018-pansou-learnings-technical-construction-intelligence-fish2018-pansou-le.md",
+      "title": "Technical Construction Intelligence: fish2018-pansou-learnings Core Invariants",
+      "repository": "fish2018-pansou-learnings",
+      "source_version": "HEAD",
+      "content_hash": "acb42ed092facff5c32bcc15d11ae44b183f8a5ca6a142a58676679870072902",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T09:16:22.717Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-fish2018-pansou-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-fish2018-pansou-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/fish2018-pansou-learnings-verification-protocol-empirical-defect-shield-for-fish.md",
+      "title": "Verification Protocol: Empirical Defect Shield for fish2018-pansou-learnings",
+      "repository": "fish2018-pansou-learnings",
+      "source_version": "HEAD",
+      "content_hash": "edb92ddc1fab30c47f9b4a7e3dd70e4135ac08833557f6507a24c11c6362332c",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-31T09:16:23.205Z"
     }
   },
   "ai-builder-brain": {

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T08:51:56.061Z",
-  "total_records": 5088,
+  "last_updated": "2026-12-31T09:16:27.238Z",
+  "total_records": 5091,
   "domains": {
     "A": {
       "total": 66,
@@ -2787,7 +2787,7 @@
       ]
     },
     "H": {
-      "total": 1392,
+      "total": 1395,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4180,7 +4180,10 @@
         "domain_intelligence-technical-construction-intelligence-minimaxai-minimax-h3-image-core-invariants",
         "domain_intelligence-technical-construction-intelligence-hf-minimaxai-minimax-h3-image-learnings-core",
         "domain_intelligence-technical-construction-intelligence-erkamyaman-sleepytoken-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-erkamyaman-sleepytoken-learnings-core-invari"
+        "domain_intelligence-technical-construction-intelligence-erkamyaman-sleepytoken-learnings-core-invari",
+        "domain_intelligence-technical-construction-intelligence-fish2018-pansou-core-invariants",
+        "DOM-H-B62B8053",
+        "domain_intelligence-technical-construction-intelligence-fish2018-pansou-learnings-core-invariants"
       ]
     },
     "I": {
@@ -14374,8 +14377,8 @@
       "title": "Architecture Intelligence: infiniflow/infinity Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-infiniflow-infinity-architecture-intelligence-infiniflow-infinity-core-invariant.md",
       "repository": "infiniflow/infinity",
-      "content_hash": "2783bb354be3b6d38af4cdd6c26f9bc5b162339c78c26ab841da4019578ff650",
-      "created_at": "2026-12-29T21:21:06.571Z"
+      "content_hash": "4244d863b13c5ccc2a7d114b1f8605a53fd8b329dc4bbd82500919577e1a8aa7",
+      "created_at": "2026-12-31T09:12:20.296Z"
     },
     "domain_intelligence-technical-construction-intelligence-bitterbot-ai-bitterbot-desktop-core-invarian": {
       "record_id": "domain_intelligence-technical-construction-intelligence-bitterbot-ai-bitterbot-desktop-core-invarian",
@@ -25303,8 +25306,8 @@
       "title": "Research & Knowledge Intelligence: mradermacher/gemma-4-31B-it-ARA-heretic-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf-research-knowledge-intelligence-.md",
       "repository": "mradermacher/gemma-4-31B-it-ARA-heretic-GGUF",
-      "content_hash": "ab2cc74e0c130decdf8c93886b38583fe1a3a7565cc9570df3e1fee347b42f3b",
-      "created_at": "2026-12-23T03:10:50.519Z"
+      "content_hash": "15b9ebd212f666de0ba5fbd58cc032fd9371cf3a589a6a83cad434b1ac9a854e",
+      "created_at": "2026-12-31T09:12:11.075Z"
     },
     "domain_intelligence-technical-construction-intelligence-vercel-labs-agent-desktop-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-vercel-labs-agent-desktop-core-invariants",
@@ -25414,8 +25417,8 @@
       "title": "Research & Knowledge Intelligence: hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf-learnings-research-knowledge-int.md",
       "repository": "hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf-learnings",
-      "content_hash": "6a0c8b60e4da022279b2451c55750177b075a4117b38f8d07db9aed7d64fb4fb",
-      "created_at": "2026-12-23T03:11:08.705Z"
+      "content_hash": "9dce038a711e32b57e0d951a8799e0d446cd8d5bb4b4f627137db402defdf1b1",
+      "created_at": "2026-12-31T09:16:24.388Z"
     },
     "domain_intelligence-research-knowledge-intelligence-conwayresearch-underdog-woof-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-conwayresearch-underdog-woof-core-invariants",
@@ -86173,10 +86176,10 @@
       "record_id": "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-core-invariants",
       "domain_letter": "K",
       "title": "Quality & Verification Intelligence: ZSeven-W/op-studio Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-op-studio-quality-verification-intelligence-zseven-w-op-studio-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-quality-verification-intelligence-zseven-w-op-studio-core-in.md",
       "repository": "ZSeven-W/op-studio",
-      "content_hash": "d46cfe114de503c2d9e16210b79f9d285b4517b0970880283319639a8ce17c9c",
-      "created_at": "2026-12-30T12:08:10.532Z"
+      "content_hash": "ee607bd6385c614694bbb7710344e86852adde7ec6a77036d4b8764a83edb3c1",
+      "created_at": "2026-12-31T09:12:14.185Z"
     },
     "domain_intelligence-quality-verification-intelligence-zseven-w-openpencil-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-zseven-w-openpencil-learnings-core-invariants",
@@ -86184,8 +86187,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "9e24e29b36990bde11e6dbc2a512572f00cf18394130d52051e57934d9d4bfda",
-      "created_at": "2026-12-31T08:51:56.061Z"
+      "content_hash": "054b0db5f8086a0b35af421ca0fe56ed591a60cffa4b793b3479e79d90341ad2",
+      "created_at": "2026-12-31T09:16:27.238Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",
@@ -92946,6 +92949,58 @@
       "repository": "erkamyaman-sleepytoken-learnings",
       "content_hash": "43c60beb3d82720f6e6954eb4bd02ec37df033d74606f0a341a8eb750eac551a",
       "created_at": "2026-12-31T08:51:51.505Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-fish2018-pansou-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-fish2018-pansou-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: fish2018/pansou Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-fish2018-pansou-technical-construction-intelligence-fish2018-pansou-core-invaria.md",
+      "repository": "fish2018/pansou",
+      "content_hash": "fe47075c0b784dad3991cefb03f43a3acc6c1e5ac93a2e0208a4384ffc6ef158",
+      "created_at": "2026-12-31T09:15:36.180Z"
+    },
+    "DOM-H-B62B8053": {
+      "record_id": "DOM-H-B62B8053",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "In-Flight Payload Memory Starvation During Redb Commit Spikes (BUG-PANSOU-02)",
+      "content": "Never let concurrent async tasks hold multi-megabyte allocations while contending for a single-threaded disk writer lock. Offload write requests through an actor or queue bounded by a strict semaphore, and let a single consumer thread execute batched transactions.",
+      "content_hash": "09751284bb0ef3b531fae864a6ec8071cebea5b32d5c9c6435f7b6f4b73a94a6",
+      "summary": "Lack of an explicit batching queue and semaphore backpressure for disk serialization. Individual tasks competed for the transaction lock whi -> Never let concurrent async tasks hold multi-megabyte allocations while contending for a single-threaded disk writer lock. Offload write requ",
+      "provenance": {
+        "source_uri": "project://fish2018-pansou/fish2018-pansou-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-31T09:15:39.848Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (fish2018-pansou)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`crates/pansou-cache/src/lib.rs`, `const WRITE_BATCH_ITEMS: usize = 256;`, `const WRITE_BATCH_WAIT: Duration = Duration::from_millis(12);`"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-31T09:16:18.180Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-fish2018-pansou-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-fish2018-pansou-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: fish2018-pansou-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-fish2018-pansou-learnings-technical-construction-intelligence-fish2018-pansou-le.md",
+      "repository": "fish2018-pansou-learnings",
+      "content_hash": "acb42ed092facff5c32bcc15d11ae44b183f8a5ca6a142a58676679870072902",
+      "created_at": "2026-12-31T09:16:22.717Z"
     }
   }
 }

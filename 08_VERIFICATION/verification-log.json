@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261229-1GJT",
-    "timestamp": "2026-12-29T07:04:02.057Z",
-    "repository": "grpc/grpc-rust",
-    "learningId": "learn-github-grpc-grpc-rust",
-    "contentHash": "26cedc33c2d96797352322440c2352ae875c9c84905c688cb9c2625fccd291a4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-1QWD",
-    "timestamp": "2026-12-29T07:04:15.469Z",
-    "repository": "duckdb/duckdb",
-    "learningId": "learn-github-duckdb-duckdb",
-    "contentHash": "c3196802a07754bf81c1d6a81d1a533f830ba57108ae83dc2a410fea918e5bca",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-HE0Y",
-    "timestamp": "2026-12-29T07:16:25.282Z",
-    "repository": "embassy-rs/embassy",
-    "learningId": "learn-github-embassy-rs-embassy",
-    "contentHash": "95ecf59813af7de09dcb162903a6cdae6cdff3e02fabdf9a2e85325d170026f8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-HFSF",
-    "timestamp": "2026-12-29T07:16:27.567Z",
-    "repository": "ArchiveBox/ArchiveBox",
-    "learningId": "learn-github-archivebox-archivebox",
-    "contentHash": "df7b55e6de1fa49598f2de54985ed8aa64888343981da12105698812fd9088ed",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261229-HKT6",
     "timestamp": "2026-12-29T07:16:34.074Z",
     "repository": "gardener/gardener",
@@ -7490,6 +7430,66 @@
     "repository": "erkamyaman/sleepytoken",
     "learningId": "learn-github-erkamyaman-sleepytoken",
     "contentHash": "a149423d5c9e0f8b76bc23bbe751086426bb5c199a6395902ce15345169bb440",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-HYB2",
+    "timestamp": "2026-12-31T09:12:10.478Z",
+    "repository": "mradermacher/gemma-4-31B-it-ARA-heretic-GGUF",
+    "learningId": "learn-huggingface-mradermacher-gemma-4-31b-it-ara-heretic-gguf",
+    "contentHash": "a61f10fdb987dfc52b34f70ca3e3495d93f38013fdf503bf5325bf316eb55d03",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-I08P",
+    "timestamp": "2026-12-31T09:12:12.985Z",
+    "repository": "ZSeven-W/op-studio",
+    "learningId": "learn-github-zseven-w-op-studio",
+    "contentHash": "5adcdbeb30af201dce448eb8c4fd5fba2d011ed2387e4a49e263ff4e7b63000f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-I515",
+    "timestamp": "2026-12-31T09:12:19.193Z",
+    "repository": "infiniflow/infinity",
+    "learningId": "learn-github-infiniflow-infinity",
+    "contentHash": "5aa940608b9505507f7af2f701c16d76abd67ec5cb049bca8dac7947a0d361f9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-MBE6",
+    "timestamp": "2026-12-31T09:15:34.062Z",
+    "repository": "fish2018/pansou",
+    "learningId": "learn-github-fish2018-pansou",
+    "contentHash": "08ae64fa1adad997f4ba257fcf30bffa91d1c5af3f47fed46ebbaa8af7e561c9",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
     "barriers": {

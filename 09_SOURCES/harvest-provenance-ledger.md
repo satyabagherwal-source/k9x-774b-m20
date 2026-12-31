@@ -23096,3 +23096,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-comfy-org-minimax-h3-image` | `https://huggingface.co/Comfy-Org/MiniMax-H3-Image` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-31T08:45:15.920Z |
 | `learn-github-erkamyaman-sleepytoken` | `https://github.com/erkamyaman/sleepytoken` | `ede4a956` | Multi-dimensional audit evidence | 2026-12-31T08:51:05.623Z |
 | `learn-dom-k-b20f1360` | `project://erkamyaman-sleepytoken` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/erkamyaman-sleepytoken-learnings.md` | 2026-12-31T08:51:48.788Z |
+| `learn-huggingface-mradermacher-gemma-4-31b-it-ara-heretic-gguf` | `https://huggingface.co/mradermacher/gemma-4-31B-it-ARA-heretic-GGUF` | `hf-mraderm` | Multi-dimensional audit evidence | 2026-12-31T09:12:10.485Z |
+| `learn-github-zseven-w-op-studio` | `https://github.com/ZSeven-W/openpencil` | `8ce1aee6` | Multi-dimensional audit evidence | 2026-12-31T09:12:12.993Z |
+| `learn-github-infiniflow-infinity` | `https://github.com/infiniflow/infinity` | `45d255d8` | Multi-dimensional audit evidence | 2026-12-31T09:12:19.200Z |
+| `learn-github-fish2018-pansou` | `https://github.com/fish2018/pansou` | `ae0b295f` | Multi-dimensional audit evidence | 2026-12-31T09:15:34.069Z |
+| `learn-dom-h-b62b8053` | `project://fish2018-pansou` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fish2018-pansou-learnings.md` | 2026-12-31T09:16:18.273Z |

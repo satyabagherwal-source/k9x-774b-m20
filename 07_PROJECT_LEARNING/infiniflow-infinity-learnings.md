@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/infiniflow-infinity-learnings.md`  
 > **Source**: github ([https://github.com/infiniflow/infinity](https://github.com/infiniflow/infinity))  
-> **Source Version**: `52a12df8`  
+> **Source Version**: `45d255d8`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T21:21:03.062Z  
+> **Timestamp**: 2026-12-31T09:12:16.759Z  
 > **Learning ID**: `learn-github-infiniflow-infinity`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/infiniflow-infinity-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/infiniflow/infinity](https://github.com/infiniflow/infinity))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T21:21:03.055Z  
+> **Harvest Timestamp**: 2026-12-31T09:12:16.753Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The AI-native database built for LLM applications, providing incredibly fast hybrid search of dense vector, sparse vector, tensor (multi-vector), and full-text.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 4811 stars
+- **Stars / Engagement**: 4812 stars
 
 ---
 
@@ -36,6 +36,216 @@
 ### D1: Architecture & Structural Boundaries
 - Entry configurations inspected via direct stream: pyproject.toml, README.md.
 - Evaluated system abstractions and modular contracts.
+
+### Core Architecture Module: `benchmark/common/mpsc_queue.h`
+```
+// Copyright (c) 2020 Dolev
+// MIT License
+// Permission is hereby granted, free of charge, to any person obtaining a copy
+// of this software and associated documentation files (the "Software"), to deal
+// in the Software without restriction, including without limitation the rights
+// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+// copies of the Software, and to permit persons to whom the Software is
+// furnished to do so, subject to the following conditions:
+//
+// The above copyright notice and this permission notice shall be included in all
+// copies or substantial portions of the Software.
+//
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+// SOFTWARE.
+//
+// This MPSC queue comes from Dolev Adas
+// https://arxiv.org/abs/2010.14189
+// Jiffy: A Fast, Memory Efficient, Wait-Free Multi-Producers Single-Consumer Queue
+//
+#pragma once
+
+#include <atomic>
+#include <iostream>
+#include <stdlib.h>
+#include <string.h>
+#include <thread>
+
+namespace infinity {
+
+#define QUEUE_PAGE_SIZE 4096
+#define CACHE_LINE_SIZE 64
+#define NODE_SIZE 1620
+static inline void *align_malloc(size_t align, size_t size) {
+    void *ptr;
+    int ret = posix_memalign(&ptr, align, size);
+    if (ret != 0) {
+        abort();
+    }
+    return ptr;
+}
+
+template <class T>
+class MPSCQueue {
+private:
+    struct Node {
+        Node() : data_(), is_set_(0) {}
+
+        Node(T d) : data_(d), is_set_(0) {}
+
+        Node(const Node &n) {
+            data_ = n.data_;
+            is_set_ = n.is_set_;
+        }
+
+        T data_;
+
+        std::atomic<char> is_set_; // if the node and its data are valid.  0- empty  , 1- set , 2 - handled
+    };
+
+    typedef char cache_line_pad[64];
+
+    struct BufferList {
+        BufferList() : next_(NULL), prev_(NULL), head_(0), position_in_queue_(0) {}
+        BufferList(unsigned int buffer_size_z) : next_(NULL), prev_(NULL), head_(0), position_in_queue_(1) {
+            memset(curr_buffer_, 0, NODE_SIZE * sizeof(Node));
+        }
+        BufferList(unsigned int buffer_size_z, unsigned int position_in_queue, BufferList *prev)
+            : next_(NULL), prev_(prev), head_(0), position_in_queue_(position_in_queue) {
+            memset(curr_buffer_, 0, NODE_SIZE * sizeof(Node));
+        }
+
+        alignas(CACHE_LINE_SIZE) Node curr_buffer_[NODE_SIZE];
+
+        std::atomic<BufferList *> next_ alignas(CACHE_LINE_SIZE);
+
+        BufferList *prev_ alignas(CACHE_LINE_SIZE);
+
+        unsigned int head_; // we have one thread that takes out elelemts and it is the only one that moves the head_
+
+        unsigned int position_in_queue_; // start with 1
+    };
+
+    unsigned int buffer_size_;
+    BufferList *head_of_queue_; // the first array that contains data for the thread that takes elements from the queue (for the single consumer)
+    std::atomic<BufferList *>
+        tail_of_queue_ alignas(CACHE_LINE_SIZE);               // the beginning of the last array which we insert elements into (for the producers)
+    std::atomic<uint_fast64_t> tail_ alignas(CACHE_LINE_SIZE); // we need a global tail so the queue will be wait free - if not the queue is look free
+
+public:
+    MPSCQueue(unsigned int size) : buffer_size_(NODE_SIZE), tail_of_queue_(NULL), tail_(0) {
+        void *buffer = align_malloc(QUEUE_PAGE_SIZE, sizeof(BufferList));
+        head_of_queue_ = new (buffer) BufferList(buffer_size_);
+        tail_of_queue_ = head_of_queue_;
+    }
+    MPSCQueue() : buffer_size_(NODE_SIZE), tail_of_queue_(NULL), tail_(0) {
+        void *buffer = align_malloc(QUEUE_PAGE_SIZE, sizeof(BufferList));
+        head_of_queue_ = new (buffer) BufferList(buffer_size_);
+        tail_of_queue_ = head_of_queue_;
+    }
+
+    ~MPSCQueue() {
+
+        while (head_of_queue_->next_.load(std::memory_order_acquire) != NULL) {
+            BufferList *next = head_of_queue_->next_.load(std::memory_order_acquire);
+            free(head_of_queue_);
+            head_of_queue_ = next;
+        }
+        free(head_of_queue_);
+    }
+
+    // return false if the queue is empty
+    bool dequeue(T &data) {
+        while (true) {
+            BufferList *temp_tail = tail_of_queue_.load(std::memory_order_seq_cst);
+            unsigned int prev_size = buffer_size_ * (temp_tail->position_in_queue_ - 1);
+            if ((head_of_queue_ == tail_of_queue_.load(std::memory_order_acquire)) &&
+                (head_of_queue_->head_ == (tail_.load(std::memory_order_acquire) - prev_size))) { // the queue is empty
+                // empty
+                return false;
+            } else if (head_of_queue_->head_ < buffer_size_) { // there is elements in the current array.
+                Node *n = &(head_of_queue_->curr_buffer_[head_of_queue_->head_]);
+                if (n->is_set_.load(std::memory_order_acquire) == 2) {
+                    head_of_queue_->head_++;
+                    continue;
+                }
+
+                BufferList *temphead_of_queue = head_of_queue_;
+                unsigned int temphead = temphead_of_queue->head_;
+                bool flag_move_to_new_buffer = false, flag_buffer_all_handeld = true;
+
+                while (n->is_set_.load(std::memory_order_acquire) == 0) { // is not set yet - try to take out set elements that are next_ in line
+
+                    if (temphead < buffer_size_) { // there is elements in the current array.
+                        Node *tn = &(temphead_of_queue->curr_buffer_[temphead++]);
+                        if (tn->is_set_.load(std::memory_order_acquire) == 1 &&
+                            n->is_set_.load(std::memory_order_acquire) ==
+                                0) { // the data is valid and the element in the head_ is still in insert process
+
+                            //************* scan****************************
+                            BufferList *scanhead_of_queue = head_of_queue_;
+                            for (unsigned int scanhead = scanhead_of_queue->head_;
+                                 (scanhead_of_queue != temphead_of_queue ||
+                                  (scanhead < (temphead - 1) && n->is_set_.load(std::memory_order_acquire) == 0));
+                                 scanhead++) {
+                                if (scanhead >= buffer_size_) { // we reach the end of the buffer -move to the next_
+                                    scanhead_of_queue = scanhead_of_queue->next_.load(std::memory_order_acquire);
+                                    scanhead = scanhead_of_queue->head_;
+                                    continue;
+                                }
+                                Node *scanN = &(scanhead_of_queue->curr_buffer_[scanhead]);
+                                if (scanN->is_set_.load(std::memory_order_acquire) ==
+                                    1) { // there is another element that is set - the scan start again until him
+                                    // this is the new item to be evicted
+                                    temphead = scanhead;
+                                    temphead_of_queue = scanhead_of_queue;
+                                    tn = scanN;
+
+                                    scanhead_of_queue = head_of_queue_;
+                                    scanhead = scanhead_of_queue->head_;
+                                }
+                            }
+
+                            if (n->is_set_.load(std::memory_order_acquire) == 1) {
+                                break;
+                            }
+                            //************* scan  end ****************************
+
+                            data = tn->data_;
+                            tn->is_set_.store(2, std::memory_order_release); // set taken
+                            if (flag_move_to_new_buffer &&
+                                (temphead - 1) == temphead_of_queue->head_) { // if we moved to a new buffer ,we need to move forward the head_ so in
+                                                                              // the end we can delete the buffer
+                                temphead_of_queue->head_++;
+                            }
+
+                            return true;
+
+                        } // the data is valid and the element in the head_ is still in insert process
+
+                        if (tn->is_set_.load(std::memory_order_acquire) == 0) {
+                            flag_buffer_all_handeld = false;
+                        }
+                    }
+                    if (temphead >= buffer_size_) { // we reach the end of the buffer -move to the next_
+                        if (flag_buffer_all_handeld &&
+                            flag_move_to_new_buffer) { // we want to "fold" the queue - if there is a thread that got stuck - we want to keep only
+                                                       // that buffer and delete the rest( upfront from  it)
+                            if (temphead_of_queue == tail_of_queue_.load(std::memory_order_acquire))
+                                return false; // there is no place to move
+
+                            BufferList *next_ = temphead_of_queue->next_.load(std::memory_order_acquire);
+                            BufferList *prev_ = temphead_of_queue->prev_;
+                            if (next_ == NULL)
+                                return false; // if we do not have where to move
+
+                            next_->prev_ = prev_;
+                            prev_->next_.store(next_, std::memory_order_release);
+                            free(temphead_of_queue);
+
+                            temphead_of_queue = next_;
+                            temphead = temphead_
+```
 
 ### Core Architecture Module: `benchmark/common/threadutil.h`
 ```
@@ -1370,272 +1580,716 @@ export const useSeDialogState = () => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8bf8ec28` (2026-12-28)
-**Commit Message**: fix(release): avoid empty-array expansion under bash 3.2 (#3690)
+### Incident Patch 1: `f00e2d41` (2026-12-30)
+**Commit Message**: fix(rust-engine): avoid full-row renders in WAL replay and IS NULL scans (#3697)
 
-**File**: `scripts/release.sh` (modified, +5/-3)
+## Summary
+
+Two paths rendered every outline column of every row to text when they
+only needed row ids or NULL state:
+
+- replay_on_disk built the block row-id set for WAL recovery with
+read_blocks_including_deleted(), decoding all columns of all rows. 
+- A scan column referenced only by IS [NOT] NULL predicates now decodes
+to Value::Null / Value::Bool(true) from the validity bitmap (TableScan
+null_probe), instead of rendering MULTIVECTOR/SPARSE outlines. COUNT(*)
+WHERE q_multivector IS NOT NULL went from OOM/timeout to 0.11s with
+bounded memory; NULL/non-NULL results stay correct.
+
+**File**: `rust_engine/crates/executor/src/blocks/engine.rs` (modified, +88/-14)
 ```diff
-@@ -358,13 +358,15 @@ function build_rust() {
-     # not fail the build; the release job installs the pinned toolchain itself.
-     # `.cargo/config.toml` wraps the C/C++ compilers with sccache too, so when
-     # the wrapper is cleared point the build scripts at the plain compilers.
-+    # Appended to `build_env` rather than kept in a separate array: macOS runs
-+    # this under bash 3.2, where expanding an empty array under `set -u` is an
-+    # unbound-variable error.
-     local rustc_wrapper="${RUSTC_WRAPPER:-}"
--    local -a cc_env=()
-     if [[ -z "$rustc_wrapper" ]]; then
--        cc_env+=("CC=${CC:-clang}" "CXX=${CXX:-clang++}")
-+        build_env+=("CC=${CC:-clang}" "CXX=${CXX:-clang++}")
-     fi
-     ( cd "$RUST_DIR" \
--        && "${build_env[@]}" "${cc_env[@]}" RUSTC_WRAPPER="$rustc_wrapper" \
-+        && "${build_env[@]}" RUSTC_WRAPPER="$rustc_wrapper" \
-              cargo build --release -p cli -p embedded-ffi -p analyzer-ffi )
-     local exe="$RUST_DIR/target/release/infinity"
-     [[ -x "$exe" ]] || die "cargo produced no binary at $exe"
-```
-
----
-
-### Incident Patch 2: `5500d840` (2026-12-28)
-**Commit Message**: ci(rust-engine): speed up Rust builds with sccache and parallel frontend (#3689)
-
-**File**: `.github/workflows/rust_engine.yml` (modified, +23/-5)
-```diff
-@@ -249,6 +249,14 @@ jobs:
-         working-directory: ${{ github.workspace }}
-         run: lefthook run rust-checks --no-auto-install
+@@ -46,6 +46,10 @@ pub(crate) struct RowDecodeSpec<'a> {
+     pub(crate) version: &'a storage::definition::format::BlockVersionFile,
+     pub(crate) columns: &'a dyn BlockColumns,
+     pub(crate) wanted: Option<&'a [usize]>,
++    /// Columns whose callers only ask whether the cell is SQL NULL: decode
++    /// them to `Value::Bool(true)` / `Value::Null` from the validity bitmap
++    /// without rendering an outline (tensor / sparse / array) to text.
++    pub(crate) null_probe: &'a [usize],
+ }
  
-+      - name: clippy (alloc-jemalloc)
-+        # `alloc-jemalloc` is excluded from the workspace-wide clippy hook and
-+        # the workspace test commands: it only backs the cli's optional
-+        # `jemalloc-prof` feature and otherwise costs a 127 s jemalloc C build.
-+        # Lint it on its own so the profiling allocator still compiles and
-+        # keeps passing the workspace lint policy.
-+        run: cargo clippy -p alloc-jemalloc --all-targets -- -D warnings
+ impl<'a> RowDecodeSpec<'a> {
+@@ -69,6 +73,7 @@ impl<'a> RowDecodeSpec<'a> {
+             version,
+             columns,
+             wanted,
++            null_probe: &[],
+         }
+     }
+ }
+@@ -717,6 +722,7 @@ struct BlockReadCtx<'a> {
+     meta: &'a catalog::TableMeta,
+     types: &'a [i32],
+     wanted: Option<&'a [usize]>,
++    null_probe: &'a [usize],
+     rows_wanted: Option<&'a std::collections::HashSet<usize>>,
+     read_ts: u64,
+ }
+@@ -6204,11 +6210,12 @@ impl Engine {
+         cache: &'a mut std::collections::HashMap<String, std::collections::HashSet<usize>>,
+     ) -> Result<&'a std::collections::HashSet<usize>> {
+         if !cache.contains_key(table) {
+-            let rows = self.read_blocks_including_deleted(table)?;
+-            cache.insert(
+-                table.to_string(),
+-                rows.into_iter().map(|(seq, _)| seq).collect(),
+-            );
++            // Only the id set is needed. `read_blocks_including_deleted` decoded
++            // every column of every row (rendering MULTIVECTOR / SPARSE outlines
++            // to text) just to discard the cells: on a 48k-row RAGFlow table one
++            // WAL replay command spent ~7 minutes and ~11 GiB doing that.
++            let rows = self.row_ids_including_deleted(table)?;
++            cache.insert(table.to_string(), rows.into_iter().collect());
+         }
+         Ok(cache.get(table).unwrap())
+     }
+@@ -7805,7 +7812,21 @@ impl Engine {
+         prune: &[crate::fast_rough_filter::PruneCond],
+     ) -> Result<BlockValueRows> {
+         let wanted = (!wanted.is_empty()).then_some(wanted);
+-        self.read_blocks_values(table, wanted, prune, None, None)
++        self.read_blocks_values(table, wanted, &[], prune, None, None)
++            .await
++    }
 +
-       - name: deny
-         # Informational: the action runs in its own container, where the pinned
-         # nightly in rust_engine/rust-toolchain.toml is not installed (it is a
-@@ -507,9 +515,19 @@ jobs:
-         # flake reports the value it compared but not which path produced it,
-         # and the stack is what separates "the code is wrong" from "the test
-         # raced another one".
-+        #
-+        # `--exclude alloc-jemalloc`: it only backs the cli's optional
-+        # `jemalloc-prof` feature and otherwise makes every workspace-wide build
-+        # compile jemalloc from source (127 s). `--lib --bins --tests` skips the
-+        # examples, which the macos `--all-targets` build and the clippy
-+        # `--all-targets` hook already compile-check. Those flags also drop the
-+        # doc-tests (`common::log`'s example), and cargo refuses to mix `--doc`
-+        # with them, so the next step runs them separately.
-         env:
-           RUST_BACKTRACE: "1"
--        run: cargo test --workspace
-+        run: cargo test --workspace --exclude alloc-jemalloc --lib --bins --tests
-+      - name: doctest
-+        run: cargo test --workspace --exclude alloc-jemalloc --doc
-       - name: smoke
-         run: cargo run -q -p cli -- smoke /tmp/infinity-smoke
++    /// [`Self::read_blocks_pruned_values`] with null-probe columns: those
++    /// columns are decoded only to their SQL NULL/non-NULL state.
++    pub async fn read_blocks_pruned_values_null_probe(
++        &self,
++        table: &str,
++        wanted: &[usize],
++        prune: &[crate::fast_rough_filter::PruneCond],
++        null_probe: &[usize],
++    ) -> Result<BlockValueRows> {
++        let wanted = (!wanted.is_empty()).then_some(wanted);
++        self.read_blocks_values(table, wanted, null_probe, prune, None, None)
+             .await
+     }
  
-@@ -587,12 +605,12 @@ jobs:
-       - name: Build the workspace (all targets)
-         # The compile gate for the excluded crates' tests as well: every target
-         # of every crate has to build on macOS.
--        run: cargo build --workspace --all-targets
-+        run: cargo build --workspace --all-targets --exclude alloc-jemalloc
-       - name: test
-         env:
-           RUST_BACKTRACE: "1"
-           INFINITY_RESOURCE_PATH: ${{ github.workspace }}/resource
--        run: cargo test --workspace --exclude analyzer --exclude executor
-+        run: cargo test --workspace --exclude analyzer --exclude executor --exclude alloc-jemalloc
-       - name: smoke
-         run: cargo run -q -p cli -- smoke "${RUNNER_TEMP}/infinity-smoke"
+@@ -7818,7 +7839,7 @@ impl Engine {
+         prune: &[crate::fast_rough_filter::PruneCond],
+         keep: &(dyn Fn(&[Value]) -> bool + Sync),
+     ) -> Result<BlockValueRows> {
+-        self.read_blocks_values(table, Some(wanted), prune, Some(keep), None)
++        self.read_blocks_values(table, Some(wanted), &[], prune, Some(keep), None)
+             .await
+     }
  
-@@ -1304,7 +1322,7 @@ jobs:
-         working-directory: rust_engine
-         env:
-           UV_PYTHON: "3.13"
--        run: cargo test --workspace --no-fail-fast -- --ignored
-+        run: cargo test --workspace --exclude alloc-jemalloc --lib --bins --tests --no-fail-fast -- --ignored
-       - name: Slow reference cases (the gated half of --ignored)
-         # The `slow:` set alone, and this one gates. Everything else is skipped
-         # by name - `--skip` matches the test name, not the `#[ignore]` reason,
-@@ -1345,7 +1363,7 @@ jobs:
-           )
-           args=()
-           for name in "${skip[@]}"; do args+=("--skip" "$name"); done
--          cargo test --workspace --no-fail-fast -- --ignored "${args[@]}"
-+          cargo test --workspace --exclude alloc-jemalloc --lib --bins --tests --no-fail-fast -- --ignored "${args[@]}"
-       - name: Build the server
-         run: (cd rust_engine && cargo build --release -p cli)
-       - uses: actions/setup-go@v5
+@@ -7834,7 +7855,7 @@ impl Engine {
+         // `None` = every column: a result row carries all of them, and asking for
+         // a column subset here would pad the rest with NULL.
+         let wanted = (!wanted.is_empty()).then_some(wanted);
+-        self.read_blocks_values(table, wanted, &[], None, Some(rows))
++        self.read_blocks_values(table, wanted, &[], &[], None, Some(rows))
+             .await
+     }
+ 
+@@ -7843,6 +7864,7 @@ impl Engine {
+     /// The index mirrors are built from a column and keep deleted rows (the
+     /// reference's chunks count every document a segment ever held), so this is
+     /// the block counterpart of [`Engine::fetch_rows_including_deleted`].
++    #[allow(dead_code)]
+     pub(crate) fn read_blocks_including_deleted(
+         &self,
+         table: &str,
+@@ -7855,6 +7877,7 @@ impl Engine {
+     /// Blocks below `first` are never decoded, so a reopened engine can index
+     /// only the rows its sealed chunks do not cover - the reference's
+     /// `MemoryIndexer` does the same when it starts past a dumped segment.
++    #[allow(dead_code)]
+     pub(crate) fn read_blocks_including_deleted_from(
+         &self,
+         table: &str,
+@@ -8028,6 +8051,7 @@ impl Engine {
+         types: &[i32],
+         id: BlockId,
+         wanted: Option<&[usize]>,
++        null_probe: &[usize],
+         keep: RowFilter<'_>,
+         rows_wanted: Option<&std::collections::HashSet<usize>>,
+         read_ts: u64,
+@@ -8050,6 +8074,7 @@ impl Engine {
+             id,
+             &block,
+             wanted,
++            null_probe,
+             keep,
+             rows_wanted,
+             read_ts,
+@@ -8100,6 +8125,7 @@ impl Engine {
+         id: BlockId,
+         block: &storage::buffer::mapped_block::MappedBlock,
+         wanted: Option<&[usize]>,
++        nul
 ```
 
-**File**: `AGENTS.md` (modified, +6/-2)
+**File**: `rust_engine/crates/executor/src/blocks/misc.rs` (modified, +1/-0)
 ```diff
-@@ -145,11 +145,15 @@ sccache --start-server       # or run it as a service (see below)
- 
- The cache is keyed by compiler version, crate source, features and target
- triple, so a rebuild after `cargo clean`, or a second checkout of this repo,
--reuses the results instead of recompiling. To build without it for one command,
--cancel the wrapper with an empty variable:
-+reuses the results instead of recompiling. `rust_engine/` also wraps the C/C++
-+compilers with sccache (`.cargo/config.toml` `[env]`), so RocksDB and the other
-+native build scripts are cached too. To build without it for one command, cancel
-+the wrapper with an empty variable:
- 
- ```bash
- RUSTC_WRAPPER= cargo build
-+# rust_engine/ also clears the C/C++ wrappers:
-+RUSTC_WRAPPER= CC=clang CXX=clang++ cargo build
- ```
- 
- A systemd user unit keeps the daemon running without a manual start:
+@@ -453,6 +453,7 @@ impl<'a> BlockCursor<'a> {
+                 version,
+                 columns,
+                 wanted: wanted_cols,
++                null_probe: &[],
+             },
+             None,
+             wanted,
 ```
 
-**File**: `lefthook.yml` (modified, +4/-2)
+**File**: `rust_engine/crates/executor/src/engine/admin.rs` (modified, +43/-0)
 ```diff
-@@ -156,6 +156,8 @@ rust-checks:
-       # clippy takes no file list, so this is whole-workspace; the workflow
-       # only invokes the hook when the change touched Rust. `root` puts cargo
-       # where rust_engine/rust-toolchain.toml (nightly, the index crate uses a
--      # feature) applies.
-+      # feature) applies. `alloc-jemalloc` is excluded: it only backs the cli's
-+      # optional `jemalloc-prof` feature and otherwise makes clippy run the
-+      # jemalloc C build (127 s) on every run.
-       root: "rust_engine/"
--      run: cargo clippy --workspace --all-targets -- -D warnings
-+      run: cargo clippy --workspace --all-targets --exclude alloc-jemalloc -- -D warnings
+@@ -816,6 +816,7 @@ impl Engine {
+         let (_, durability) = self
+             .txn
+             .commit_at_deferred_with(t, compact_ts, async |_txn| {
++                self.record_compact_relocation(table, &rows, base, compact_ts);
+                 self.reset_compacted_table_state(table, &sources, next_seg, rows.len(), live_rows);
+                 if !rows.is_empty() {
+                     self.rebase_compaction_appends(
+@@ -852,6 +853,7 @@ impl Engine {
+                 compact_ts,
+             )
+             .await?;
++        self.prune_compact_relocations(table);
+         if !completed {
+             durability?;
+             return Ok(());
+@@ -946,6 +948,47 @@ impl Engine {
+         Ok(rows)
+     }
+ 
++    fn record_compact_relocation(
++        &self,
++        table: &str,
++        rows: &[(usize, Vec<u8>)],
++        base: usize,
++        layout_ts: u64,
++    ) {
++        if rows.is_empty() {
++            return;
++        }
++        let old_ids: Vec<usize> = rows.iter().map(|(seq, _)| *seq).collect();
++        let key = self.table_key(table);
++        let mut tables = self.tables.lock().unwrap();
++        tables.entry(key).or_default().compact_relocations.push(
++            crate::engine::state::CompactRelocation {
++                layout_ts,
++                base,
++                old_ids,
++            },
++        );
++    }
++
++    /// Drops relocation batches no live statement can need any more: a read
++    /// whose snapshot is at or after a batch's `layout_ts` sees the merged
++    /// segment's blocks directly.
++    fn prune_compact_relocations(&self, table: &str) {
++        let mut oldest = self.oldest_active_read_ts();
++        let alive = self.txn.oldest_alive_ts();
++        if alive != 0 {
++            oldest = Some(oldest.map_or(alive, |ts| ts.min(alive)));
++        }
++        let key = self.table_key(table);
++        let mut tables = self.tables.lock().unwrap();
++        let Some(entry) = tables.get_mut(&key) else {
++            return;
++        };
++        entry
++            .compact_relocations
++            .retain(|batch| oldest.is_some_and(|ts| batch.layout_ts > ts));
++    }
++
+     fn reset_compacted_table_state(
+         &self,
+         table: &str,
 ```
 
-**File**: `rust_engine/.cargo/config.toml` (modified, +24/-10)
+**File**: `rust_engine/crates/executor/src/engine/query.rs` (modified, +141/-11)
 ```diff
-@@ -1,24 +1,29 @@
--# `sccache` wraps rustc and keys each compilation on the compiler version, the
--# crate source, its features and the target triple, so a crate built after a
--# `cargo clean`, or by another checkout of this repo, is a cache hit instead of
--# a recompile. `rust_engine/target` reaches ~143 GB of build output, and a full
--# rebuild of the workspace and its dependencies takes ~5 minutes.
-+# `sccache` wraps rustc and the C/C++ compilers and keys each compilation on
-+# the compiler version, the source, its features and the target triple, so a
-+# crate built after a `cargo clean`, or by another checkout of this repo, is a
-+# cache hit instead of a recompile. `rust_engine/target` reaches ~143 GB of
-+# build output, and a full rebuild of the workspace and its dependencies takes
-+# ~5 minutes.
- #
- # This requires `sccache` on PATH (`cargo install sccache`, or the CI's
- # `mozilla-actions/sccache-action`). Cargo has no fallback: with the binary
- # missing, every build fails with "could not execute process `sccache`". To
--# build without it, override the setting for one command - `RUSTC_WRAPPER=`
--# (empty) cancels the wrapper.
-+# build without it, override the settings for one command - `RUSTC_WRAPPER=
-+# CC=clang CXX=clang++` (empty wrapper, plain compilers) cancels all three.
- [build]
- rustc-wrapper = "sccache"
+@@ -405,11 +405,127 @@ fn reserve_bounded_rows(rows: &[Vec<Value>], bounded: bool) -> Result<()> {
+     Ok(())
+ }
  
- # The bundled RocksDB in `librocksdb-sys` is old enough that the local GCC 16
--# cannot compile it, so build it with clang (23), which can.
-+# cannot compile it, so build it with clang (23), which can. Both compilers go
-+# through sccache: the build scripts' C/C++ work (RocksDB, jemalloc, libgit2,
-+# zstd, ring) is the largest single part of a cold build and is only cached
-+# when the compiler itself is wrapped. With a warm cache the RocksDB build
-+# script drops from 170 s (cold) to ~15 s.
- # (`ROCKSDB_LIB_DIR`/`ROCKSDB_INCLUDE_DIR` would link the system RocksDB 10.2
- # instead, but its headers no longer match the crate's FFI - see the plan.)
- [env]
--CC = "clang"
--CXX = "clang++"
-+CC = "sccache clang"
-+CXX = "sccache clang++"
- 
- # One section per target triple, so each architecture gets its own baseline and
- # neither can affect the other. `cargo` only reads the section whose triple it
-@@ -40,10 +45,17 @@ CXX = "clang++"
- # this workspace is dominated by the ~40 MB binary plus the static RocksDB, and
- # mold does that several times faster than the system `ld` without changing the
- # output.
-+#
-+# The parallel frontend (`--jobs-frontend`, renamed from `-Z threads`; it also
-+# needs `-Z unstable-options`) speeds up the front end of the large crates: the
-+# `executor` lib unit-test build dropped from 33.3 s to 24.2 s. Both are from
-+# the pinned nightly toolchain; re-check them when the toolchain moves.
- [target.x86_64-unknown-linux-gnu]
- rustflags = [
-     "-C", "link-arg=-fuse-ld=mold",
-     "-C", "target-cpu=native",
-+    "-Z", "unstable-options",
-+    "--jobs-frontend=8",
- ]
- 
- # The CI override for this triple is
-@@ -97,4 +109,6 @@ rustflags = [
- rustflags = [
-     "-C", "link-arg=-fuse-ld=mold",
-     "-C", "target-cpu=native",
-+    "-Z", "unstable-options",
-+    "--jobs-frontend=8",
- ]
++#[allow(clippy::too_many_arguments)]
++fn collect_null_usage(
++    expr: &Expr,
++    isnull: &mut std::collections::BTreeSet<usize>,
++    value: &mut std::collections::BTreeSet<usize>,
++) {
++    match expr {
++        Expr::Column(i) => {
++            value.insert(*i);
++        }
++        Expr::Literal(_) => {}
++        Expr::IsNull(inner, _) => match inner.as_ref() {
++            Expr::Column(i) => {
++                isnull.insert(*i);
++            }
++            other => collect_null_usage(other, isnull, value),
++        },
++        Expr::Cmp(a, _, b) | Expr::And(a, b) | Expr::Or(a, b) | Expr::Binary(a, _, b) => {
++            collect_null_usage(a, isnull, value);
++            collect_null_usage(b, isnull, value);
++        }
++        Expr::Not(a) => collect_null_usage(a, isnull, value),
++        Expr::Like(a, b, _, _) => {
++            collect_null_usage(a, isnull, value);
++            collect_null_usage(b, isnull, value);
++        }
++        Expr::In(a, vals, _) => {
++            collect_null_usage(a, isnull, value);
++            for v in vals {
++                collect_null_usage(v, isnull, value);
++            }
++        }
++        Expr::Func { args, .. } => {
++            for a in args {
++                collect_null_usage(a, isnull, value);
++            }
++        }
++        Expr::FullText(i, _, _) => {
++            value.insert(*i);
++        }
++        Expr::Regex(i, pat) => {
++            value.insert(*i);
++            collect_null_usage(pat, isnull, value);
++        }
++    }
++}
++
++fn plan_null_usage(
++    plan: &LogicalPlan,
++    isnull: &mut std::collections::BTreeSet<usize>,
++    value: &mut std::collections::BTreeSet<usize>,
++    has_consumer: bool,
++) -> Option<()> {
++    match plan {
++        LogicalPlan::Limit { input, .. } | LogicalPlan::Offset { input, .. } => {
++            plan_null_usage(input, isnull, value, has_consumer)
++        }
++        LogicalPlan::Projection { input, exprs, .. } => {
++            if !matches!(input.as_ref(), LogicalPlan::Aggregate { .. }) {
++                for e in exprs {
++                    collect_null_usage(e, isnull, value);
++                }
++            }
++            plan_null_usage(input, isnull, value, true)
++        }
++        LogicalPlan::Aggregate {
++            input,
++            group_keys,
++            aggs,
++            ..
++        } => {
++            for key in group_keys {
++                collect_null_usage(key, isnull, value);
++            }
++            for (_, args, _, _) in aggs {
++                value.extend(args.iter().copied());
++            }
++            plan_null_usage(input, isnull, value, true)
++        }
++        LogicalPlan::Filter { input, predicate } => {
++            if matches!(input.as_ref(), LogicalPlan::Aggregate { .. }) {
++                return None;
++            }
++            collect_null_usage(predicate, isnull, value);
++            plan_null_usage(input, isnull, value, has_consumer)
++        }
++        // Without a Projection or Aggregate above it the scan's rows are the
++        // result, so a column's value is observable even if the predicate only
++        // tests it for NULL; only `IS NULL` predicates below a Projection or
++        // Aggregate can be answered from the validity bitmap alone.
++        LogicalPlan::Scan { .. } => {
++            if has_consumer {
++                Some(())
++            } else {
++                None
++            }
++        }
++        _ => None,
++    }
++}
++
++#[cfg(test)]
++pub(crate) static NULL_PROBE_SCANS: std::sync::atomic::AtomicUsize =
++    std::sync::atomic::AtomicUsize::new(0);
++
++/// Scan output positions whose only consumer is an `IS [NOT] NULL` test.
++fn null_only_scan_positions(plan: &LogicalPlan) -> std::collections::BTreeSet<usize> {
++    let mut isnull = std::collections::BTreeSet::new();
++    let mut value = std::collections::BTreeSet::new();
++    if plan_null_usage(plan, &mut isnull, &mut value, false).is_none() {
++        return Default::default();
++    }
++    isnull.difference(&value).copied().collect()
++}
++
+ #[allow(clippy::too_many_arguments)]
+ fn table_scan_spec(
+     plan: &LogicalPlan,
+     table: String,
+     columns: Vec<String>,
++    schema: &[String],
+     source_columns: Option<Vec<String>>,
+     override_rows: Option<Vec<Vec<Value>>>,
+     candidate: Option<planner::index_scan::IndexScanCandidate>,
+@@ -425,6 +541,15 @@ fn table_scan_spec(
+     // The index filter names `columns[i]` for the evaluator's
+     // `column_id`, exactly the layout `index_positions` maps.
+     let index_columns = Some(columns.clone());
++    let null_probe: Vec<usize> = null_only_scan_positions(plan)
++        .into_iter()
++        .filter_map(|pos| columns.get(pos))
++        .filter_map(|name| schema.iter().position(|c| c == name))
++        .collect();
++    #[cfg(test)]
++    if !null_probe.is_empty() {
++        NULL_PROBE_SCANS.fetch_add(1, std::sync::atomic::Ord
 ```
 
-**File**: `rust_engine/scripts/README.md` (modified, +1/-1)
+**File**: `rust_engine/crates/executor/src/engine/state.rs` (modified, +28/-0)
 ```diff
-@@ -54,7 +54,7 @@ cd rust_engine
- | job | 矩阵 | 内容 |
- |---|---|---|
- | `quality` | — | `cargo fmt --all -- --check`（门禁）、`cargo clippy`（仅报告，工作区尚有存量 warning）、`cargo deny check` |
--| `unit` | arch | `cargo test --workspace`（含 `analyzer`/`analyzer-ffi`），amd64 另跑 `cli smoke` 与 Gate A 基线（报告） |
-+| `unit` | arch | `cargo test --workspace --exclude alloc-jemalloc --lib --bins --tests` 与 `--doc`（含 `analyzer`/`analyzer-ffi`），amd64 另跑 `cli smoke` 与 Gate A 基线（报告） |
- | `build` | engine × arch | 参考版在仓库的 builder 镜像里编（arm64 交叉编译），重写版在对应架构的 runner 上原生编；各上传一个 `bin-<engine>-<arch>` |
- | `restart` | engine × arch | Gate C 的重启用例，二进制由矩阵决定；rust 格子经 `infinity_rust_shim.sh` 启动 |
- | `sdk` | engine × arch | Gate B：未改动的 Python SDK（`python/test_pysdk`）打两个引擎；PR 只跑 `not complex and not slow`，nightly / 手动另跑 `-m "slow and not complex"` 与 `python/parallel_test`（对应参考的 `reldeb_parallel_test`） |
+@@ -7169,6 +7169,7 @@ impl Default for TableEntry {
+             text_built: Default::default(),
+             built_up_to: 0,
+             text_min_ts: 0,
++            compact_relocations: Vec::new(),
+             secondary: Default::default(),
+             vector: Default::default(),
+             ivf: Default::default(),
+@@ -7461,6 +7462,29 @@ impl TableEntry {
+     }
+ }
+ 
++/// One compaction's row-id renumbering: the merged segment's ids
++/// (`base..base + old_ids.len()`) mapped to the ids those rows had before the
++/// merge.
++///
++/// A compaction moves the cached full-text postings onto the new ids before its
++/// commit is visible to readers. A statement whose snapshot predates the merge
++/// still resolves its hit ids through this batch and reads the rows from the
++/// layout it can see; once its read timestamp reaches `layout_ts` the new
++/// segment's blocks are visible directly.
++#[derive(Clone, Debug)]
++pub(crate) struct CompactRelocation {
++    pub(crate) layout_ts: u64,
++    pub(crate) base: usize,
++    pub(crate) old_ids: Vec<usize>,
++}
++
++impl CompactRelocation {
++    pub(crate) fn map_row(&self, row: usize) -> Option<usize> {
++        row.checked_sub(self.base)
++            .and_then(|offset| self.old_ids.get(offset).copied())
++    }
++}
++
+ /// Per-table write bookkeeping and row-id allocation.
+ ///
+ /// C++ counterpart: the runtime state behind `TableMeta` / `SegmentMeta`
+@@ -7731,6 +7755,10 @@ pub(crate) struct TableEntry {
+     /// that read at an older ts saw the source segments, so its postings name
+     /// rows the merge retired; publishing it is refused.
+     pub(crate) text_min_ts: u64,
++    /// Compaction row-id relocations, oldest first. A read whose snapshot is
++    /// older than a batch's `layout_ts` resolves a moved posting id to the id
++    /// that layout can still fetch.
++    pub(crate) compact_relocations: Vec<CompactRelocation>,
+     /// Secondary indexes per **index** id with their sealed chunk readers.
+     pub(crate) secondary: SecondaryIndexes,
+     /// HNSW chunks loaded from the C++ block mirror, per index id (the
 ```
 
-**File**: `rust_engine/scripts/run_gate_c.sh` (modified, +3/-1)
+**File**: `rust_engine/crates/executor/src/engine/statements.rs` (modified, +125/-21)
 ```diff
-@@ -13,7 +13,9 @@ echo "== Gate C =="
+@@ -324,6 +324,21 @@ fn projection_only_eligible(
+         && not_distinct
+ }
  
- # 1. in-repo restart / snapshot suites (work on the Rust engine today).
- #    The snapshot .slt cases live under test/sql and are Gate A's job.
--cd "$here/.." && cargo test --workspace -q || status=1
-+cd "$here/.." && cargo test --workspace --exclude alloc-jemalloc --lib --bins --tests -q || status=1
-+#    Doc-tests cannot be mixed with the target selection flags above.
-+cd "$here/.." && cargo test --workspace --exclude alloc-jemalloc --doc -q || status=1
++fn mask_null_probe_rows(rows: &mut [(usize, Vec<Value>)], null_probe: &[usize]) {
++    if null_probe.is_empty() {
++        return;
++    }
++    for (_, row) in rows {
++        for &col in null_probe {
++            if let Some(cell) = row.get_mut(col) {
++                if !matches!(cell, Value::Null) {
++                    *cell = Value::Bool(true);
++                }
++            }
++        }
++    }
++}
++
+ fn timestamp_row(
+     mut row: Vec<Value>,
+     seq: usize,
+@@ -4820,6 +4835,36 @@ impl Engine {
+         out
+     }
  
- # 2. python restart_test (needs a running server + the python SDK).
- #    The harness starts the engine as `<binary> --config=<toml>`; the shim maps
++    /// Resolves row ids a compaction renumbered for a statement whose snapshot
++    /// predates that merge: the cached full-text postings name the merged
++    /// segment's ids, but the rows this read may see still live under their
++    /// pre-merge ids. A batch applies only while `layout_ts > read_ts`, and
++    /// chains through older batches for a read that started before more than
++    /// one merge.
++    fn resolve_compact_relocations(&self, table: &str, ids: &[u64], read_ts: u64) -> Vec<usize> {
++        let key = self.table_key(table);
++        let tables = self.tables.lock().unwrap();
++        let Some(entry) = tables.get(&key) else {
++            return ids.iter().map(|id| *id as usize).collect();
++        };
++        if entry.compact_relocations.is_empty() {
++            return ids.iter().map(|id| *id as usize).collect();
++        }
++        ids.iter()
++            .map(|id| {
++                let mut row = *id as usize;
++                for batch in entry.compact_relocations.iter().rev() {
++                    if batch.layout_ts > read_ts {
++                        if let Some(old) = batch.map_row(row) {
++                            row = old;
++                        }
++                    }
++                }
++                row
++            })
++            .collect()
++    }
++
+     /// Decodes `ids` from `table`, reading only the `wanted` schema column
+     /// indices (leaving other slots as `Value::Null` so positions stay aligned
+     /// with the table schema).
+@@ -4832,33 +4877,43 @@ impl Engine {
+         if ids.is_empty() {
+             return Ok(Vec::new());
+         }
++        let resolved = self.resolve_compact_relocations(table, ids, crate::read_ts());
++        let relocated = resolved
++            .iter()
++            .zip(ids.iter())
++            .any(|(resolved, id)| *resolved as u64 != *id);
++        let resolved_ids: Vec<u64> = resolved.iter().map(|row| *row as u64).collect();
+         if let Some(cols) = wanted {
+             if let Ok(mut cursor) = self.block_cursor(table) {
+-                let pairs = cursor.rows_wanted_cols(ids, Some(cols))?;
+-                if pairs.len() == ids.len()
++                let pairs = cursor.rows_wanted_cols(&resolved_ids, Some(cols))?;
++                if !relocated
++                    && pairs.len() == ids.len()
+                     && pairs
+                         .iter()
+                         .zip(ids.iter())
+                         .all(|((seq, _), id)| *seq == *id as usize)
+                 {
+                     return Ok(pairs.into_iter().map(|(_, row)| row).collect());
+                 }
+-                let mut by_id: HashMap<usize, Vec<Value>> = pairs.into_iter().collect();
++                let by_id: HashMap<usize, Vec<Value>> = pairs.into_iter().collect();
+                 let mut out = Vec::with_capacity(ids.len());
+-                for id in ids {
+-                    if let Some(row) = by_id.get(&(*id as usize)) {
++                for row_id in &resolved {
++                    if let Some(row) = by_id.get(row_id) {
+                         out.push(row.clone());
+                     }
+                 }
+-                let _ = &mut by_id;
+                 return Ok(out);
+             }
+         }
+         let defaults = self.table_defaults(table).unwrap_or_default();
+         let types = self.column_types(table).unwrap_or_default();
++        let by_id: HashMap<usize, Vec<u8>> =
++            self.row_texts(table, &resolved_ids)?.into_iter().collect();
+         let mut rows = Vec::new();
+-        for (_, v) in self.row_texts(table, ids)? {
+-            rows.push(self.parse_stored_row(table, &defaults, &types, &v)?);
++        for row_id in &resolved {
++            if let Some(text) = by_id.get(row_id) {
++                rows.push(self.parse_stored_row(table, &defaults, &types, text)?);
++            }
+         }
+         Ok(rows)
+     }
+@@ -8060,10 +8115,26 @@ impl Engine {
+         prune: &[crate::fast_rough_filter::PruneCond],
+         wanted: Option<&[usize]>,
+     ) -> Result<Vec<Vec<Value>>> {
+-        if prune.is_empty() && wanted.is_none() {
++        self.fetch_rows_pruned_wanted_null_probe(table, prune, wanted, &[])
++            .await
++    }
++
++    /// [`Self::fetch_rows_pruned_wanted`] with null-probe columns: those
++    /// columns decode only to their SQL NULL/non-NULL state.
++    pub(crate) async fn fetch_rows
 ```
 
-**File**: `scripts/release.sh` (modified, +8/-1)
+**File**: `rust_engine/crates/executor/src/engine/tests_ut.rs` (modified, +125/-8)
 ```diff
-@@ -356,8 +356,15 @@ function build_rust() {
-     fi
-     # `RUSTC_WRAPPER` is cleared so a sccache binary that is not installed does
-     # not fail the build; the release job installs the pinned toolchain itself.
-+    # `.cargo/config.toml` wraps the C/C++ compilers with sccache too, so when
-+    # the wrapper is cleared point the build scripts at the plain compilers.
-+    local rustc_wrapper="${RUSTC_WRAPPER:-}"
-+    local -a cc_env=()
-+    if [[ -z "$rustc_wrapper" ]]; then
-+        cc_env+=("CC=${CC:-clang}" "CXX=${CXX:-clang++}")
-+    fi
-     ( cd "$RUST_DIR" \
--        && "${build_env[@]}" RUSTC_WRAPPER="${RUSTC_WRAPPER:-}" \
-+        && "${build_env[@]}" "${cc_env[@]}" RUSTC_WRAPPER="$rustc_wrapper" \
-              cargo build --release -p cli -p embedded-ffi -p analyzer-ffi )
-     local exe="$RUST_DIR/target/release/infinity"
-     [[ -x "$exe" ]] || die "cargo produced no binary at $exe"
+@@ -7,6 +7,10 @@ mod tests {
+     use storage::wal::index_def::IndexType;
+     use tempfile::tempdir;
+ 
++    /// The compaction window hook is process-global; tests that install one
++    /// take turns so one cannot replace or clear another's.
++    static COMPACTION_HOOK_TEST: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
++
+     #[tokio::test]
+     async fn rejected_postgres_count_does_not_publish_a_partial_live_count() {
+         use crate::engine::pg_compat::materialization::{self, Materialization};
+@@ -1635,6 +1639,7 @@ mod tests {
+     /// not the record set, so the build maps the live chunk only.
+     #[tokio::test]
+     async fn a_build_never_maps_the_chunk_of_a_retired_segment() {
++        let _hook_turn = COMPACTION_HOOK_TEST.lock().await;
+         let q =
+             "SELECT doctitle FROM retired_chunk SEARCH MATCH TEXT (body, 'harmful chemical', 3);";
+         let dir = tempdir().unwrap();
+@@ -1739,6 +1744,7 @@ mod tests {
+     /// exercises under load.
+     #[tokio::test]
+     async fn a_statement_started_inside_a_merge_is_answered_by_a_consistent_index() {
++        let _hook_turn = COMPACTION_HOOK_TEST.lock().await;
+         let q = "SELECT doctitle FROM oldts SEARCH MATCH TEXT (body, 'harmful chemical', 3);";
+         let dir = tempdir().unwrap();
+         let engine = std::sync::Arc::new(
+@@ -1764,16 +1770,27 @@ mod tests {
+         }
+         engine.flush().await.unwrap();
+         assert_eq!(rows(&engine, q).await.len(), 3, "before the compaction");
+-        // Park the compaction right after the cached postings moved onto the new
+-        // ids, i.e. while its commit is still unpublished.
+-        let parked = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
++        // Park the compaction twice while its commit is still unpublished: right
++        // after the cached postings moved onto the new ids (`reindex`), and again
++        // after the merged blocks were written and their buffered copies retired
++        // (`records`). A statement at the older snapshot must resolve the moved
++        // ids to the layout it can still read in both windows.
++        let parked = std::sync::Arc::new(std::sync::atomic::AtomicUsize::new(0));
+         let flag = std::sync::Arc::clone(&parked);
+         crate::engine::statements::set_compaction_window_hook(Some(Box::new(
+             move |table: &str, at: &str| {
+-                if !table.contains("oldts") || at != "reindex" {
++                if !table.contains("oldts") {
+                     return;
+                 }
+-                flag.store(true, std::sync::atomic::Ordering::SeqCst);
++                match at {
++                    "reindex" => {
++                        flag.store(1, std::sync::atomic::Ordering::SeqCst);
++                    }
++                    "records" => {
++                        flag.store(2, std::sync::atomic::Ordering::SeqCst);
++                    }
++                    _ => return,
++                }
+                 std::thread::sleep(std::time::Duration::from_millis(300));
+             },
+         )));
+@@ -1786,16 +1803,24 @@ mod tests {
+                     .expect("the compaction");
+             })
+         };
+-        while !parked.load(std::sync::atomic::Ordering::SeqCst) {
++        while parked.load(std::sync::atomic::Ordering::SeqCst) < 1 {
+             tokio::task::yield_now().await;
+         }
+-        let inside = rows(&engine, q).await.len();
++        let inside_reindex = rows(&engine, q).await.len();
++        while parked.load(std::sync::atomic::Ordering::SeqCst) < 2 {
++            tokio::task::yield_now().await;
++        }
++        let inside_records = rows(&engine, q).await.len();
+         compactor.await.expect("the compactor panicked");
+         crate::engine::statements::set_compaction_window_hook(None);
+         assert_eq!(
+-            inside, 3,
++            inside_reindex, 3,
+             "a statement started inside the merge was answered by postings it cannot fetch"
+         );
++        assert_eq!(
++            inside_records, 3,
++            "a statement started after the merged blocks were written lost its snapshot rows"
++        );
+         assert_eq!(rows(&engine, q).await.len(), 3, "after the compaction");
+     }
+ 
+@@ -8577,6 +8602,98 @@ mod tests {
+         );
+     }
+ 
++    /// `IS [NOT] NULL` on a wide outline column is answered from the validity
++    /// bitmap: the scan must not render MULTIVECTOR tensors to text just to
++    /// count or filter them, and NULL / non-NULL rows must stay correct.
++    #[tokio::test]
++    async fn null_check_on_a_multivector_column_uses_the_null_probe_scan() {
++        let dir = tempdir().unwrap();
++        let e = Engine::open_async(dir.path(), Default::default())
++            .await
++            .unwrap();
++        e.execute("CREATE TABLE mvnull (id INT, m MULTIVECTOR(FLOAT, 2));")
++            .await
++            .unwrap();
++        e.execute(
++            "INSERT INTO mvnull VALUES \
++             (1, [[1.0, 0.0]]), \
++ 
+```
+
+**File**: `rust_engine/crates/executor/src/operator/scan.rs` (modified, +16/-3)
+```diff
+@@ -60,6 +60,10 @@ pub struct TableScan {
+     /// The predicate's comparisons, for the block prefilter: a block whose
+     /// `blk|…|fast_rough_filter` record refutes one of them is not read.
+     pub prune: Vec<crate::fast_rough_filter::PruneCond>,
++    /// Schema columns used only by `IS [NOT] NULL` predicates: decode them
++    /// from the validity bitmap instead of rendering outline data such as
++    /// MULTIVECTOR/SPARSE tensors to text.
++    pub null_probe: Vec<usize>,
+ }
+ 
+ impl TableScan {
+@@ -137,8 +141,12 @@ impl TableScan {
+             // id, so an index scan carries the ids as well; the full-text filter has
+             // always needed them for the same reason.
+             // Only a plain full scan of the node is cacheable: an override or an
+-            // index filter answers a *predicate*, not the node's rows.
+-            let cacheable = self.override_rows.is_none() && self.candidate.is_none();
++            // index filter answers a *predicate*, not the node's rows, and a
++            // null-probe scan materialises Bool(true) placeholders instead of the
++            // stored column values.
++            let cacheable = self.override_rows.is_none()
++                && self.candidate.is_none()
++                && self.null_probe.is_empty();
+             let wanted = if self.override_rows.is_none() {
+                 self.wanted_schema_columns(engine)
+             } else {
+@@ -253,7 +261,12 @@ impl TableScan {
+             }
+             None => (
+                 engine
+-                    .fetch_rows_pruned_wanted(&self.table, &self.prune, wanted)
++                    .fetch_rows_pruned_wanted_null_probe(
++                        &self.table,
++                        &self.prune,
++                        wanted,
++                        &self.null_probe,
++                    )
+                     .await?,
+                 None,
+             ),
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3707** (2026-12-31): docs: update RAGFlow tokenizer link to internal/tokenizer (@agilealpha1)
+- **PR #3697** (2026-12-30): fix(rust-engine): avoid full-row renders in WAL replay and IS NULL scans (@yingfeng)
+- **PR #3695** (2026-12-30): perf(rust-engine): decode only needed columns for IN deletes and ROW_ID() selects (@yingfeng)
 - **PR #3694** (closed): perf(rust-engine): decode only needed columns for IN deletes and ROW_ID() selects (@yingfeng)
 - **PR #3693** (2026-12-29): feat(sdk): complete MULTIVECTOR column, index and reranker support (@yingfeng)
 - **PR #3692** (2026-12-29): feat(sdk): add column type options and 2d match tensor fusion (@yingfeng)
-- **PR #3691** (2026-12-29): perf(rust-engine): optimize sparse BMP mmap reader, pruning, and block ordering (@yingfeng)
-- **PR #3690** (2026-12-28): fix(release): avoid empty-array expansion under bash 3.2 (@yuzhichang)
-- **PR #3689** (2026-12-28): ci(rust-engine): speed up Rust builds with sccache and parallel frontend (@yuzhichang)
 
 ---
 
@@ -1655,34 +2309,58 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. release): avoid empty-array expansion under bash 3.2
+## X. rust-engine): avoid full-row renders in WAL replay and IS NULL scans
 
 **RULE**:
-When implementing operations in `scripts/release.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infiniflow/infinity. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `rust_engine/crates/executor/src/blocks/engine.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infiniflow/infinity. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8bf8ec28`: release): avoid empty-array expansion under bash 3.2. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f00e2d41`: rust-engine): avoid full-row renders in WAL replay and IS NULL scans. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/release.sh`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust_engine/crates/executor/src/blocks/engine.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-    # Appended to `build_env` rather than kept in a separate array: macOS runs
-    # this under bash 3.2, where expanding an empty array under `set -u` is an
-    # unbound-variable error.
-        build_env+=("CC=${CC:-clang}" "CXX=${CXX:-clang++}")
-        && "${build_env[@]}" RUSTC_WRAPPER="$rustc_wrapper" \
+    /// Columns whose callers only ask whether the cell is SQL NULL: decode
+    /// them to `Value::Bool(true)` / `Value::Null` from the validity bitmap
+    /// without rendering an outline (tensor / sparse / array) to text.
+    pub(crate) null_probe: &'a [usize],
+            null_probe: &[],
+    null_probe: &'a [usize],
+            // Only the id set is needed. `read_blocks_including_deleted` decoded
+            // every column of every row (rendering MULTIVECTOR / SPARSE outlines
+            // to text) just to discard the cells: on a 48k-row RAGFlow table one
+            // WAL replay command spent ~7 minutes and ~11 GiB doing that.
+            let rows = self.row_ids_including_deleted(table)?;
+            cache.insert(table.to_string(), rows.into_iter().collect());
+        self.read_blocks_values(table, wanted, &[], prune, None, None)
+            .await
+    }
+
+    /// [`Self::read_blocks_pruned_values`] with null-probe columns: those
+    /// columns are decoded only to their SQL NULL/non-NULL state.
+    pub async fn read_blocks_pruned_values_null_probe(
+        &self,
+        table: &str,
+        wanted: &[usize],
+        prune: &[crate::fast_rough_filter::PruneCond],
+        n
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-    local -a cc_env=()
-        cc_env+=("CC=${CC:-clang}" "CXX=${CXX:-clang++}")
-        && "${build_env[@]}" "${cc_env[@]}" RUSTC_WRAPPER="$rustc_wrapper" \
+            let rows = self.read_blocks_including_deleted(table)?;
+            cache.insert(
+                table.to_string(),
+                rows.into_iter().map(|(seq, _)| seq).collect(),
+            );
+        self.read_blocks_values(table, wanted, prune, None, None)
+        self.read_blocks_values(table, Some(wanted), prune, Some(keep), None)
+        self.read_blocks_values(table, wanted, &[], None, Some(rows))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8bf8ec28` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f00e2d41` are properly handled with clean fallback behavior.

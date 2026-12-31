@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-31T08:51:11.444Z",
-    "lastVerified": "2026-12-31T08:51:11.444Z",
+    "lastChecked": "2026-12-31T09:15:39.579Z",
+    "lastVerified": "2026-12-31T09:15:39.579Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -281,9 +281,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-31T07:34:54.512Z",
+    "lastChecked": "2026-12-31T09:12:16.082Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-31T07:34:54.512Z"
+    "lastVerified": "2026-12-31T09:12:16.082Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -519,9 +519,9 @@
   "nolabs-ai-nono": {
     "name": "nono",
     "officialUrl": "https://github.com/nolabs-ai/nono",
-    "lastChecked": "2026-12-31T00:31:30.306Z",
+    "lastChecked": "2026-12-31T09:12:11.143Z",
     "revisionIdentifier": "d51bd46b",
-    "lastVerified": "2026-12-31T00:31:30.306Z"
+    "lastVerified": "2026-12-31T09:12:11.143Z"
   },
   "vectifyai-pageindex": {
     "name": "PageIndex",
@@ -2418,14 +2418,14 @@
     "officialUrl": "https://github.com/infiniflow/infinity",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-29T21:21:03.055Z",
-    "lastVerified": "2026-12-29T21:21:03.055Z",
+    "lastChecked": "2026-12-31T09:12:16.753Z",
+    "lastVerified": "2026-12-31T09:12:16.753Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-infiniflow-infinity",
-    "contentHash": "cdfa5d3f94a2f85ca56211ea4ed8270c05df41f54217b57c9f8b61a3a4eebb19",
+    "contentHash": "5aa940608b9505507f7af2f701c16d76abd67ec5cb049bca8dac7947a0d361f9",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4595,14 +4595,14 @@
     "officialUrl": "https://github.com/ZSeven-W/openpencil",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-27T04:37:38.183Z",
-    "lastVerified": "2026-12-27T04:37:38.183Z",
+    "lastChecked": "2026-12-31T09:12:11.274Z",
+    "lastVerified": "2026-12-31T09:12:11.274Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zseven-w-op-studio",
-    "contentHash": "47278faaf38ed559c46a3a506e3d740a8769ccf90b6c18925e6a0bc34ece7fbd",
+    "contentHash": "5adcdbeb30af201dce448eb8c4fd5fba2d011ed2387e4a49e263ff4e7b63000f",
     "promotedRulesCount": 1,
-    "recentFixesCount": 20,
+    "recentFixesCount": 18,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4610,9 +4610,9 @@
   "openyurtio-openyurt": {
     "name": "openyurt",
     "officialUrl": "https://github.com/openyurtio/openyurt",
-    "lastChecked": "2026-12-30T00:12:28.832Z",
+    "lastChecked": "2026-12-31T09:12:08.373Z",
     "revisionIdentifier": "3d1c0e64",
-    "lastVerified": "2026-12-30T00:12:28.832Z"
+    "lastVerified": "2026-12-31T09:12:08.373Z"
   },
   "cozodb-cozo": {
     "name": "cozo",
@@ -14210,6 +14210,40 @@
     "contentHash": "a149423d5c9e0f8b76bc23bbe751086426bb5c199a6395902ce15345169bb440",
     "promotedRulesCount": 3,
     "recentFixesCount": 22,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf": {
+    "name": "mradermacher/gemma-4-31B-it-ARA-heretic-GGUF",
+    "officialUrl": "https://huggingface.co/mradermacher/gemma-4-31B-it-ARA-heretic-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-31T09:12:03.461Z",
+    "lastVerified": "2026-12-31T09:12:03.461Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-mradermacher-gemma-4-31b-it-ara-heretic-gguf",
+    "contentHash": "a61f10fdb987dfc52b34f70ca3e3495d93f38013fdf503bf5325bf316eb55d03",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "fish2018-pansou": {
+    "name": "fish2018/pansou",
+    "officialUrl": "https://github.com/fish2018/pansou",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-31T09:12:04.214Z",
+    "lastVerified": "2026-12-31T09:12:04.214Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-fish2018-pansou",
+    "contentHash": "08ae64fa1adad997f4ba257fcf30bffa91d1c5af3f47fed46ebbaa8af7e561c9",
+    "promotedRulesCount": 3,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
