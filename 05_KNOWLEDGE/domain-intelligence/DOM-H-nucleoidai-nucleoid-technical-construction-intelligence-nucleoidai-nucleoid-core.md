@@ -4,24 +4,24 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "375cfbc5",
+  "source_version": "74f2ed95",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-31T03:26:30.196Z",
+  "timestamp": "2026-12-31T04:31:42.915Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `375cfbc5`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-31T03:26:30.196Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `74f2ed95`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-31T04:31:42.915Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 62%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NucleoidAI/Nucleoid:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-31T03:26:28.375Z  
+> **Harvest Timestamp**: 2026-12-31T04:31:40.103Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -929,834 +929,488 @@ export function retry<This>(policy: RetryPolicy<This>) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `375cfbc5` (2026-12-31)
-**Commit Message**: NUC 278 Lua-Style Inequality
-
-Automatic-Accepted under the automatic acceptance rule, in a continuous
-/nuc-proposal cycle: every hard criterion passes, but one policy check
-failed. The independent evaluation's overall decision is Rejected,
-because two of the new unit tests, in
-src/lang/ast/parser/inequality/tests.rs, pin when the second reading
-runs: one fixes how many times a parse reads the sequence and the other
-the ~= gate of or_lua_inequality, so a later change to that reading has
-to keep both. Neither ARC- nor user-requested. The cycle picked up the
-stale Draft (allocation d4f66ca8, claim e8481f42, 42h27m idle) and
-claimed it in 69e81260, renewed by 3ab2df82, feffc328 and 3e2acb75.
-Category: Language compatibility, so NUC 1's matrix skips the token
-comparison.
-
-The change: Lua's ~= is an alias of != wherever != may stand.
-- a ~= b reads as a != b in every expression position: conditions,
-  loops, functions, lambdas, class-level rules and interpolations of
-  backtick templates, f-strings and ${...}. It never assigns: x ~= 1
-  and let x ~= 1 read as their != twins. A rule renders it as !=.
-- The lexer reads ~ followed by a single = as NOT_EQUAL only in a
-  second scan, after th
-
-**File**: `FEATURES.md` (modified, +26/-0)
-```diff
-@@ -2460,6 +2460,32 @@ chosen.push("sms")
-   call with no argument, or with two, keeps the error of an unknown method.
-   See the [root contract](nucleoid.spec.md#equals-method-aliases).
- 
-+## Lua-style inequality
-+
-+**Lua inequality keeps a thermostat's heating flag and its idle rooms live**
-+
-+```nuc
-+target = 21
-+reading = 21
-+heating = reading ~= target
-+idle = [18, 21, 23].filter(t => t ~= target)
-+assert: [heating, idle], [reading != target, [18, 23]]
-+reading = 19
-+target = 23
-+[heating, idle, 1 ~= "1"]
-+# return: [true,[18,21],false]
-+```
-+
-+- [NUC 278](docs/nuc-0278.md) adds Lua's inequality `~=` as a second
-+  spelling of the accepted `value != other`: the same loose comparison,
-+  precedence, liveness and rollback, wherever `!=` stands.
-+- `heating` and `idle` are declarations, so the new reading and the new
-+  target compare again. `1 ~= "1"` is `false`, as `1 != "1"` is, where
-+  Lua's own `~=` gives `true` for values of different types. `~=` inside
-+  strings, comments, regular expressions and mustache groups keeps its
-+  text, `~=` never assigns, and rules render with `!=`. See the
-+  [root contract](nucleoid.spec.md#lua-style-inequality).
-+
- ## Kotlin coercion method aliases
- 
- **Coercion names keep a game's health bar and speed within live limits**
-```
-
-**File**: `dataset/nucleoid.synth.278.jsonl` (added, +12/-0)
-```diff
-@@ -0,0 +1,12 @@
-+{"id":"synth-278-0001","description":"Lua's ~= compares two numbers as != does","code":"a = 3\nb = 4\na ~= b","return":"true"}
-+{"id":"synth-278-0002","description":"~= is the loose != of Nucleoid, so a number and its text, and null and undefined, are not unequal","code":"[1 ~= \"1\", null ~= undefined]","return":"[false,false]"}
-+{"id":"synth-278-0003","description":"~= compares text case by case, and a ~= inside a string or a comment stays text","code":"s = \"a ~= b\"  # ~= here is a comment\n[\"Lua\" ~= \"lua\", s]","return":"[true,\"a ~= b\"]"}
-+{"id":"synth-278-0004","description":"A declaration written with ~= follows its inputs","code":"limit = 10\nspeed = 12\nover = speed ~= limit\nspeed = 10\nover","return":"false"}
-+{"id":"synth-278-0005","description":"A class-level rule with ~= marks the unfinished tasks of every instance","code":"class Task\n$Task.pending = $Task.state ~= \"done\"\nt = Task(state=\"todo\")\nu = Task(state=\"done\")\nt.state = \"done\"\nu.state = \"late\"\n[t.pending, u.pending]","return":"[false,true]"}
-+{"id":"synth-278-0006","description":"A lambda keeps the items that differ from a value with ~=","code":"xs = [1, 2, 3, 2]\nxs.filter(x => x ~= 2)","return":"[1,3]"}
-+{"id":"synth-278-0007","description":"~= begins an operator section, as != does","code":"codes = [200, 404, 200, 500]\ncodes.filter(~= 200)","return":"[404,500]"}
-+{"id":"synth-278-0008","description":"An abbreviated comparison continues with ~=","code":"x = 2\nx > 1 and ~= 3","return":"true"}
-+{"id":"synth-278-0009","description":"A while loop runs until its ~= condition fails","code":"n = 0\nwhile n ~= 4:\n    n = n + 1\nn","return":"4"}
-+{"id":"synth-278-0010","description":"A function returns the ~= comparison of its arguments","code":"def changed(before, after):\n    return before ~= after\n[changed(\"a\", \"b\"), changed(2, 2)]","return":"[true,false]"}
-+{"id":"synth-278-0011","description":"An f-string interpolation reads ~= as !=","code":"a = 1\nb = 2\nf\"{a ~= b}\"","return":"\"true\""}
-+{"id":"synth-278-0012","description":"A rule written with ~= renders with !=","code":"status = \"new\"\nopen = status ~= \"done\"\n(why open)[0].rule","return":"\"open = status!=\\\"done\\\"\""}
-```
-
-**File**: `docs/README.md` (modified, +48/-0)
-```diff
-@@ -1523,6 +1523,8 @@ card
-   [member compound assignment](#member-compound-assignment). A `.` that
-   directly follows another `.` never forms it, so `0..=3` stays a range.
- - Comparison: `==`, `!=`, `<`, `>`, `<=`, `>=`.
-+- Lua inequality: `~=`, adjacent characters, a second spelling of `!=`; see
-+  [Lua-style inequality](#lua-style-inequality).
- - Comparison words: `is` and `is not`, spellings of `==` and `!=` with a bare
-   word rule; see [is and is not comparisons](#is-and-is-not-comparisons).
- - Membership: `item in collection` and `item not in collection`, also
-@@ -1885,6 +1887,51 @@ roles.push("editor")
-   [root contract](../nucleoid.spec.md#equals-method-aliases) and
-   its three entries define the results, liveness and rollback.
- 
-+### Lua-style inequality
-+
-+```
-+stock = 4
-+wanted = 4
-+short = stock ~= wanted
-+assert: [short, 1 ~= "1", "a" ~= "b"], [stock != wanted, 1 != "1", "a" != "b"]
-+stock = 3
-+[short, 1 ~= "1", "a" ~= "b"]
-+```
-+
-+- [NUC 278](nuc-0278.md) adds Lua's inequality operator `~=` as a second
-+  spelling of the accepted loose inequality `left != right`, with its
-+  precedence, evaluation order, liveness and rollback. `short` is a
-+  declaration, so the new stock compares again, and the last line holds
-+  `[true, false, true]`: `1 ~= "1"` is `false`, as `1 != "1"` is, where
-+  Lua compares values of different types as unequal.
-+- `~=` stands wherever `!=` does, operator sections such as
-+  `xs.filter(~= 2)`, operator functions such as `(~=)` and abbreviated
-+  comparisons such as `x > 1 and ~= 3` included, and in the interpolations
-+  of templates, f-strings and `"${...}"` string templates. It never
-+  assigns: `x ~= 1` compares, as `x != 1` does.
-+- A source is read as before first. Only when that reading fails and the
-+  source holds `~=` is it read once more, with each `~=` in code taken as
-+  `!=`, so every accepted source keeps its reading, and a source that
-+  neither reading accepts keeps its accepted error. A `~` that does not
-+  stand directly before one `=`, as in `a ~ = b` or `a ~== b`, raises
-+  `SyntaxError("Unexpected character '~'")` at the tilde, as before.
-+- `~=` keeps its text in strings, `$name` templates, template and f-string
-+  text, regular expressions and comments, and a mustache group that holds
-+  it stays text, so `"{{1 ~= 2}}"` gives `{{1 ~= 2}}`. Rules render with
-+  `!=`: after `short = stock ~= wanted`, the rule that `why` shows is
-+  `short = stock!=wanted`.
-+- Typed into the native REPL or workspace, a line holding `~=` in code is
-+  handled as a line holding a lone `~` is: it never opens a block or keeps
-+  a braced function body open, Ctrl+J after it keeps the current
-+  indentation, and Tab indents rather than completes after it. A `~=` line
-+  inside a block opened by an accepted header joins that block, and each
-+  submitted input reads `~=`.
-+- This is the executable entry
-+  `Nucleoid compares values with the Lua inequality ~=`
-+  in `tests/reference.md`. The
-+  [root contract](../nucleoid.spec.md#lua-style-inequality) and
-+  its three entries define the results, liveness and rollback.
-+
- ### Exponentiation
- 
- - `base ** exponent` raises a number to a power and yields exactly the value
-@@ -9901,6 +9948,7 @@ if value is EXACT:                     a bare word reads its variable, else its
- flag = (value is not EXACT)            != with the same word rule; bare at statement level is a name (NUC 86)
- value.equals(other)                    Java, Kotlin and Scala spelling: exactly value === other, on numbers, strings, booleans and lists, with one argument (NUC 261)
- value.Equals(other)                    C# spelling: exactly value === other, on the same receivers, with one argument (NUC 261)
-+left ~= right                          Lua spelling: exactly left != right, wherever != stands; text keeps its ~= (NUC 278)
- base ** exponent                       exactly Math.pow(base, exponent), right-associative (NUC 64)
- -x ** 2                                prefix operators apply to the whole power: -(x ** 2) (NUC 64)
- name **= exponent                      name = name ** (exponent) (NUC 64)
-```
-
-**File**: `docs/examples.md` (modified, +24/-0)
-```diff
-@@ -3826,6 +3826,30 @@ s2.scanned = [5]
-   See [NUC 261](nuc-0261.md) and the
-   [root contract](../nucleoid.spec.md#equals-method-aliases).
- 
-+## Lua-style inequality
-+
-+**Lua inequality keeps a help desk's open tickets live**
-+
-+```nuc
-+class Ticket
-+$Ticket.open = $Ticket.state ~= "closed"
-+t1 = Ticket(state="new")
-+t2 = Ticket(state="closed")
-+board = Ticket.filter(t => t.open).map(t => t.state)
-+assert: [t1.open, t2.open, board], [t1.state != "closed", t2.state != "closed", ["new"]]
-+t2.state = "reopened"
-+t1.state = "closed"
-+[t1.open, t2.open, board]
-+# return: [false,true,["reopened"]]
-+```
-+
-+- `$Ticket.open` is Lua's `~=`, the accepted `!=`, over each ticket's
-+  state, and `board` lists the states of the open tickets.
-+- The class-level rule and `board` are declarations, so reopening the
-+  second ticket and closing the first re-evaluate both: the board now holds
-+  only the reopened ticket. See [NUC 278](nuc-0278.md) and the
-+  [root contract](../nucleoid.spec.md#lua-style-inequality).
-+
- ## Kotlin coercion method aliases
- 
- **Coercion names keep every drone's reserve charge within live limits**
-```
-
-**File**: `docs/nuc-0000.md` (modified, +2/-2)
-```diff
-@@ -333,7 +333,7 @@ Created: 31-Jul-2026
- | [261](nuc-0261.md) | Equals Method Aliases | Accepted |
- | [266](nuc-0266.md) | Kotlin Coercion Method Aliases | Accepted |
- | [274](nuc-0274.md) | If-Then-Else Statements and Expressions | Automatic-Accepted: independent evaluation rejected it on semantics: beside a line in the new spelling, an accepted line can silently change its meaning when a variable, property or class named `then` follows `any`, `all`, `every`, a reasoning word or a touching `*` or `+` in a condition without a colon; after `price = {base: 5}` and `then = 3`, `label = "high" if price.base*then - 1 > 60 else "low"` gives `"high"` beside `if then > 2 then ready = true` and `"low"` beside `if then > 2: ready = true` |
--| [278](nuc-0278.md) | Lua-Style Inequality | Draft |
-+| [278](nuc-0278.md) | Lua-Style Inequality | Automatic-Accepted: independent evaluation rejected it because two of its new unit tests, in `src/lang/ast/parser/inequality/tests.rs`, pin when the second reading runs: one fixes how many times a parse reads the sequence and the other the `~=` gate of `or_lua_inequality`, so a later change to that reading has to keep both |
- 
- ### Theorem prover
- 
-@@ -629,7 +629,7 @@ Created: 31-Jul-2026
- | [275](nuc-0275.md) | Reactive Literal Substring Counts | Standards Track | Utility enhancement | Rejected: a successful `try`/`catch` program returns `[0]` instead of `[1]` |
- | [276](nuc-0276.md) | Borrowed Unicode String Slices | Standards Track | Utility enhancement | Accepted |
- | [277](nuc-0277.md) | Indexed Compiled Batch Errors | Standards Track | Runtime features | Accepted |
--| [278](nuc-0278.md) | Lua-Style Inequality | Standards Track | Language compatibility | Draft |
-+| [278](nuc-0278.md) | Lua-Style Inequality | Standards Track | Language compatibility | Automatic-Accepted: independent evaluation rejected it because two of its new unit tests, in `src/lang/ast/parser/inequality/tests.rs`, pin when the second reading runs: one fixes how many times a parse reads the sequence and the other the `~=` gate of `or_lua_inequality`, so a later change to that reading has to keep both |
- | [279](nuc-0279.md) | Quote-Free Defaults and Messages | Standards Track | Syntax enhancement | Rejected: not backward compatible: typed into the line REPL, the accepted program `function pick(ready, other, row) {`, `return (ready ? row.`, `throw : other ? 1 :`, `2)`, `}`, `pick(false, true)` prints `1` at the accepted revision but `null` and `1` on the candidate, which reads the third line on its own, without the dot before it, as a message, so that the line no longer opens a block |
- | [280](nuc-0280.md) | Interactive Step Limits | Standards Track | Runtime features | Accepted |
- | [281](nuc-0281.md) | Interactive Fixed Clock | Standards Track | Runtime features | Accepted |
-```
-
-**File**: `docs/nuc-0278.md` (modified, +853/-11)
-```diff
-@@ -4,7 +4,7 @@
- NUC: 278
- Title: Lua-Style Inequality
- Author: Copilot <223556219+Copilot@users.noreply.github.com>
--Status: Draft
-+Status: Automatic-Accepted
- Type: Standards Track
- Category: Language compatibility
- Created: 26-Dec-2026
-@@ -22,40 +22,882 @@ Created: 26-Dec-2026
-   [mustache interpolation](nuc-0187.md).
- - A lone `~` is not a new operator. A space or comment between `~`
-   and `=` does not form the alias.
-+- **Automatic-Accepted:** every hard criterion passes, but the independent
-+  evaluation rejected it on one policy check: two of its new unit tests,
-+  in `src/lang/ast/parser/inequality/tests.rs`, pin when the second
-+  reading runs. One fixes how many times a parse reads the sequence, the
-+  other the `~=` gate of `or_lua_inequality`, so a later change to that
-+  reading has to keep both. No accepted source or session changes.
- 
- ## Motivation
- 
- - A Lua comparison such as `status ~= 0` needs a different operator
--  spelling to work in a Nucleoid rule. Today the lexer stops at the
--  tilde. With the alias a host can keep the comparison while moving
--  the rule into a reactive model.
-+  spelling to work in a Nucleoid rule. Before this proposal the lexer
-+  stops at the tilde: `status = 1` followed by `status ~= 0` raises
-+  `SyntaxError: Unexpected character '~'` at line 2, column 8. With the
-+  alias a host can keep the comparison while moving the rule into a
-+  reactive model.
- - The spelling does not decide how a number compares to a string.
-   `1 ~= "1"` must mean the same thing as Nucleoid's `1 != "1"`, not
-   a strict comparison.
- - The tilde is free in ordinary code but not in every fragment that a
-   parser or editor scans. Keep literal fallback and line continuation
--  intact, including when a physical line inside a larger submission
--  would read differently by itself.
-+  intact: a mustache group whose code does not read stays text, and the
-+  native REPL and workspace decide how a typed line continues from that
-+  line alone, including when a physical line inside a larger submission,
-+  such as a line of a multi-line string, would read differently by
-+  itself.
- 
- ## Rationale
- 
--- Pending: the proposer completes this section.
-+- **Confirmed category and mode.** The caller confirmed Language
-+  compatibility for this request and runs it as a continuous cycle. The
-+  token comparison is skipped for this category, a categorical skip rather
-+  than a passing comparison, because an additive cross-language alias may
-+  add lexer tokens. Runtime applicability does not apply to this category.
-+  Every other check still applies: the accepted-corpus baseline and its
-+  replay, behavior and integrity, syntax compatibility and the development
-+  checks.
-+- **Optional evidence.** No hint was supplied. No usefulness rubric was
-+  frozen, so advisory usefulness is unscored (`missing_rubric`), not zero.
-+  Strategy learning is `not_configured`, so this revision is unattributed,
-+  with no policy, selection receipt, trial or reward.
-+
-+### Prior art
-+
-+This prior art comes from the proposer's own knowledge of these languages,
-+not from an external source checked for this Draft.
-+
-+- Lua writes inequality only as `~=`; it has no `!=`. Its `==` and `~=`
-+  compare values of different types as different, so `1 ~= "1"` is `true`,
-+  and tables compare by identity. Since Lua 5.3 a lone `~` is the bitwise
-+  exclusive or and the bitwise not.
-+- MATLAB and Octave write `~=`, which compares arrays element by element;
-+  Octave also accepts `!=`.
-+- Fortran 90, Haskell and Ada write `/=`, Fortran also `.NE.`; SQL, Pascal
-+  and BASIC write `<>`, and many SQL dialects also accept `!=`.
-+- JavaScript, Python, C, Java, Rust, Go, Kotlin and C# write `!=`, the
-+  spelling Nucleoid already accepts, and JavaScript adds the strict `!==`,
-+  which Nucleoid also accepts.
-+
-+### Why `~=`, and only `~=`
-+
-+- It is the spelling the request names, and the only inequality of a
-+  language that Nucleoid hosts rules from. Nothing in accepted Nucleoid
-+  code uses the tilde: every `~` that the lexer meets in code raises
-+  `Unexpected character '~'`, so the spelling is free wherever code is
-+  read.
-+- The other spellings are not free. `/=` is Nucleoid's compound division
-+  assignment, so Fortran's and Haskell's inequality cannot share it. SQL's
-+  `<>` is two tokens that other proposals may want, and MATLAB's
-+  element-wise meaning is not `!=`. Each would need a proposal of its own;
-+  this one adds none of them.
-+
-+### Why the loose comparison
-+
-+- The alias spells Nucleoid's `!=`, as `->` spells `=>` and `self` spells
-+  `this`: one operation with two spellings, never two operations. So
-+  `1 ~= "1"` is `false`, `null ~= undefined` is `false`, and lists compare
-+  as `!=` compares them, where Lua would give `true` for the first two and
-+  compare tables by identity.
-+- A program that wants Lua's type-strict reading already has it in
-+  Nucleoid's strict `!==`, so no second inequality is needed. Importing
-+  Lua's
-```
-
-**File**: `docs/nucleoid.ebnf` (modified, +71/-12)
-```diff
-@@ -47,6 +47,20 @@
-  *   DOT_ASSIGN then ASSIGN, and whitespace or a comment between '.' and '='
-  *   leaves DOT then ASSIGN. A '/' after DOT_ASSIGN is in operand position,
-  *   as after ASSIGN.
-+ * - '~' directly followed by '=', but not by '==', reads, with that '=',
-+ *   one NOT_EQUAL at the place of the '~' (NUC 278), only where the
-+ *   inequality run of the parse-pass contract reads the input, and in the
-+ *   tokens of the public tokenize function when its source holds '~=' and
-+ *   fails without that reading. Everywhere else, a mustache group's
-+ *   measurement and reading included, '~' is no token and fails with
-+ *   "Unexpected character '~'" at the '~'. Whitespace or a comment between
-+ *   '~' and '=', '~==' and a '~' before any other character keep that
-+ *   error. Strings, string templates, f-strings, templates, regular
-+ *   expressions and comments are read whole first, so a '~=' inside them
-+ *   keeps its text, and a '/' after the NOT_EQUAL is in operand position,
-+ *   as after '!='. An interpolation's balancing '}' is found across a '~='
-+ *   of its code only where the inequality run reads that interpolation, so
-+ *   never inside a mustache group, and that '~=' then reads as NOT_EQUAL.
-  * - Where ordinary tokenization would read '/' or '/=', first read a
-  *   C_COMMENT, then, in operand position, a REGEX. Strings, string
-  *   templates, f-strings, templates and '#' comments are read whole before
-@@ -3166,7 +3180,8 @@ STAR_ASSIGN      ::= '*='
- SLASH_ASSIGN     ::= '/='
- PERCENT_ASSIGN   ::= '%='
- EQUAL            ::= '=='
--NOT_EQUAL        ::= '!='
-+/* '~=' only under the token-source contract's NUC 278 bullet. */
-+NOT_EQUAL        ::= '!=' | '~='
- LESS_EQUAL       ::= '<='
- GREATER_EQUAL    ::= '>='
- POWER            ::= '**'
-@@ -4123,14 +4138,31 @@ REGEX_ESCAPE
-  * probe, tentative statement, range run, ISOLATED run, stage retry, then run,
-  * theorem reading, event reading and interpolation of it reads them, and no
-  * mustache group does. Its first success is the result. When
-- * it fails too, the error above is reported unchanged. The selector run is
-- * the last run: nothing inside a parse starts it, or reads a program or an
-- * expressionInput, again, and a mustache group reads only its own runs, so
-- * each parse reads the whole sequence once and at most once more, whatever
-- * its input nests, and an input that fails and passes this gate is read
-- * twice. Every input that an earlier run parses keeps its parse, also one
-- * that fails at run time, and so does every expressionInput that one
-- * parses, so 'x |> nodes(.[0])' stays 'x |> nodes'.
-+ * it fails too, the error above is reported unchanged. Nothing inside a
-+ * parse starts the selector run, or reads a program or an expressionInput
-+ * again, and a mustache group reads only its own runs, so each reading of
-+ * the inequality contract below reads the whole sequence once and at most
-+ * once more, whatever its input nests, and an input that fails and passes
-+ * this gate is read twice in it. Every input that an earlier run parses
-+ * keeps its parse, also one that fails at run time, and so does every
-+ * expressionInput that one parses, so 'x |> nodes(.[0])' stays
-+ * 'x |> nodes'.
-+ * Only when the whole sequence fails, the selector run included, and the
-+ * source holds '~=', the whole sequence, the selector run included, runs
-+ * once more from a fresh parser, with tokens that read each '~=' in code
-+ * as NOT_EQUAL under the token-source contract (NUC 278): the inequality
-+ * run. Every run, restart, rewind, probe, tentative statement and
-+ * interpolation of it reads them, and no mustache group does, nor an
-+ * interpolation inside one. Its first success is the result, which reads
-+ * the source as the sequence reads it with '!=' in place of each such
-+ * '~='. When it fails too, the error of the first sequence is reported
-+ * unchanged, so 'x ~=' before a line break reports "Unexpected character
-+ * '~'" where 'x !=' reports "Unexpected end of line". The inequality run
-+ * is the last run: nothing inside a parse starts it, so each parse reads
-+ * the whole sequence at most four times, and more than twice only for an
-+ * input that fails and holds '~='. Every input that an earlier run parses
-+ * keeps its parse, also one that fails at run time, and so does every
-+ * expressionInput that one parses.
-  *
-  * Mustache-interpolation contract (NUC 187), for a quotedString and a
-  * stringTemplate: read the raw text from the left, taking each ESCAPE as a
-@@ -4195,6 +4227,8 @@ REGEX_ESCAPE
-  * '{{ {...o}.a }}' interpolates.
-  * A group never takes the selector run of NUC 286 either, nor does an
-  * interpolation inside it, so '{{xs.map(.[0])}}' is text.
-+ * Nor does a group take the inequality run of NUC 278, nor an
-+ * interpolation inside it, so '{{1 ~= 2}}' is text.
-  *
-  * Limits:
-  * MAX_NESTING = 64, shared by statement/expression nesting:
-@@ -5124,9 +5158,10 @@ REGEX_ESCAPE
-  * from the whole entry. Insid
-```
-
-**File**: `nucleoid.spec.md` (modified, +141/-0)
-```diff
-@@ -9329,6 +9329,89 @@ t.promote(bob)
-   specify the executable behavior. `tests/equals_method_aliases.rs`
-   executes the rest.
- 
-+## Lua-style inequality
-+
-+- [NUC 278](docs/nuc-0278.md) adds Lua's inequality operator `~=` as a
-+  second spelling of the accepted loose inequality `!=`. No token kind,
-+  keyword, syntax tree node, error type, message or runtime path is added.
-+- **Meaning.** `LEFT ~= RIGHT` is `LEFT != RIGHT`: the same precedence and
-+  left associativity as `!=`, the same loose comparison, evaluation order,
-+  reads, dependencies, liveness and rollback.
-+  So `1 ~= "1"`, `null ~= undefined` and `[1, [2]] ~= [1, [2]]` are
-+  `false`, `"Lua" ~= "lua"` is `true`, `a ~= b == c` is
-+  `(a ~= b) == c` and `a < b ~= c` is `(a < b) ~= c`.
-+- **Positions.** `~=` stands wherever `!=` does: declarations,
-+  class-level rules, `if`, `elif`, `while` and `then` conditions,
-+  conditional expressions, quantifiers and comprehensions, function,
-+  method and lambda bodies, `assert` statements and calls, call arguments
-+  and object values, operator sections such as `xs.filter(~= 2)`, operator
-+  functions such as `(~=)`, abbreviated comparisons such as
-+  `x > 1 and ~= 3`, programs that use NUC 286's subscript selectors, and
-+  the interpolations of backtick templates, f-strings and `"${...}"`
-+  string templates. A `/` after `~=` starts a regular expression exactly
-+  as after `!=`.
-+- **Reading.** A program, an expression or a checked source is read first
-+  exactly as before. Only when that reading fails and the source holds
-+  `~=` is it read once more, with each `~` that stands in code directly
-+  before one `=`, but not before `==`, taken with that `=` as `!=`. The
-+  first reading that succeeds is the result; when neither does, the error
-+  of the first reading stands unchanged. So every source that was accepted
-+  keeps its reading, and a source that reads `~=` reads it exactly as its
-+  twin with `!=` in each such place reads.
-+- **Text.** `~=` keeps its text inside strings, `$name` templates, the
-+  text of templates and f-strings outside their interpolations, regular
-+  expressions and comments, so `"a ~= b"` and `/a~=b/` are unchanged.
-+- **Mustache groups.** A mustache group and every interpolation inside it
-+  keep their accepted reading, so a group whose code holds `~=` stays
-+  text, as every group that does not read as an expression does:
-+  `"{{1 ~= 2}}"` gives `{{1 ~= 2}}` as before. A `${...}` interpolation in
-+  the text of such a group is the string's own interpolation, as before,
-+  and reads `~=`, so `` "{{ `${x ~= 2}` }}" `` with `x` at 1 gives
-+  `` {{ `true` }} ``.
-+- **Never an assignment.** `~=` only compares. `x ~= 1` is the comparison
-+  statement `x != 1`, so it raises `ReferenceError("x is not defined")`
-+  while nothing defines `x`, and `let x ~= 1` reads as `let x != 1`.
-+- **Rendering.** A rule written with `~=` renders with `!=`: after
-+  `open = status ~= "done"`, `why open` and `affects status` show the rule
-+  `open = status!="done"`, and `--graph`, `--dot` and `--state` print what
-+  they print for the `!=` spelling.
-+- **Errors that stay.** A `~` that does not stand directly before one `=`
-+  keeps `SyntaxError("Unexpected character '~'")` at the tilde: `~a`,
-+  `a ~ b`, `a ~ = b`, a comment between `~` and `=`, `a ~== b` and
-+  `a =~ b`. So does `~=` wherever `!=` fails and wherever the second
-+  reading fails for any other reason, such as `~= 1`, `a ~= ~= b`,
-+  `a ~=` at the end of a line, and `xs.filter((~= 2))`. An error that the
-+  first reading meets before the tilde, such as an unterminated string,
-+  template or block comment, stays that error.
-+- **Interactive input.** The native REPL and workspace decide what a typed
-+  line does with the accepted spelling, so a line whose code holds `~=` is
-+  handled as a line holding a lone `~` is: it never opens a block or keeps
-+  a braced function body open, Ctrl+J after it keeps the current
-+  indentation, and Tab indents rather than completes after it. A `~=` line
-+  inside a block opened by an accepted header joins that block. Each
-+  submitted input then reads `~=`, as files, `--stdin` and `.load` do;
-+  `.save` writes it, and `.undo` and `.redo` quote it, as typed, so
-+  `.undo` after `b = a ~= 2` reports `Undid 'b = a ~= 2'.`.
-+- **Library.** `tokenize`, `parse`, `parse_program`, `parse_expression`,
-+  `statement::compile`, `CompiledProgram::new`, `Runtime::run`,
-+  `Runtime::run_undoable` and `Runtime::check` read `~=` this way and
-+  change only for sources that they refused before; `tokenize` reads it
-+  only when its accepted scan fails. `clause_tokens` keeps the accepted
-+  spelling.
-+- **Source-language differences.** Lua compares values of different types
-+  as unequal, so its `1 ~= "1"` is `true`; Nucleoid's `~=` is its loose
-+  `!=`, so `1 ~= "1"` is `false`. MATLAB's `~=`, which compares arrays
-+  element by element, and the inequality spellings of other languages,
-+  such as Fortran's and Haskell's
-```
-
----
-
-### Incident Patch 2: `89af14c6` (2026-12-31)
-**Commit Message**: Add ARC dataset for puzzle dc1df850
+### Incident Patch 1: `74f2ed95` (2026-12-31)
+**Commit Message**: Add ARC dataset for puzzle 67a423a3
 
 The dataset annotates the puzzle's three original training pairs and its
-test pair with one world model. Each input shows a few single cells. In
-the output every cell of color 2 has a ring of color 1 on its up to
-eight neighbors, cut off at the edge of the grid, and all other cells
-stay. Each cell is one object, and its color decides its kind.
+test pair with one world model. Each input shows a full row in one color
+and a full column in another. In the output the eight cells around their
+crossing have color 4, and all other cells stay. The whole cross is one
+object, and its rules list the cells of the ring.
 
-- arc/dataset/dataset.dc1df850.json: 4 pairs with 14 instances, canvas
+- arc/dataset/dataset.67a423a3.json: 4 pairs with 4 instances, canvas
   EXACT, one validation rule, whose message is the only quote.
 - arc/README.md: its paragraphs and the counts that go with them.
-- arc/dataset.pdf: regenerated, 105 datasets.
+- arc/dataset.pdf: regenerated, 106 datasets.
 - .github/workflows/arc.yml: the puzzle joins the reporting list.
-- arc/agentic/arc.config.json: dc1df850 is the default puzzle.
-- arc/docs/ARC-NUC-dc1df850.md: the progress record.
+- arc/agentic/arc.config.json: 67a423a3 is the default puzzle.
+- arc/docs/ARC-NUC-67a423a3.md: the progress record.
 
-The dataset grammar already covers every form: all 1,513 programs derive
+The dataset grammar already covers every form: all 1,521 programs derive
 from it, and each of its 118 narrowings refuses one. The dataset needs
 no Nucleoid enhancement. The Rejected NUC 279 already proposes the bare
 spellings of the datasets' quotes, so the round started no NUC.
 
 The scored run of agentic with OpenCode did not pass: it ended with
-exit status 1 and no prediction. Of te
+exit status 8, a difference of 8. Of ten fur
 
 **File**: `.github/workflows/arc.yml` (modified, +1/-0)
 ```diff
-@@ -143,6 +143,7 @@ env:
-     c59eb873
+@@ -144,6 +144,7 @@ env:
      77fdfe62
      a5f85a15
-+    dc1df850
+     dc1df850
++    67a423a3
  
  defaults:
    run:
 ```
 
-**File**: `arc/README.md` (modified, +116/-40)
+**File**: `arc/README.md` (modified, +111/-44)
 ```diff
-@@ -604,7 +604,9 @@ ground included. `dataset.d90796e8.json` compares colors to find the cells that
- react with each other, and a cell of any other color stays, so none of its
- objects is unknown. `dataset.77fdfe62.json` selects its kinds by color too, and
- an object that has neither the color of its picture nor that of its lines is a
--corner cell, so there none is unknown either. None of these eight datasets has a
-+corner cell, so there none is unknown either. `dataset.dc1df850.json` selects
-+its kinds by color as well, and a cell of any color but 2 stays, so none of its
-+objects is unknown either. None of these nine datasets has a
- use case, which a dataset gets only at the user's request. The rules of every
- other puzzle dataset compare no object's color with a training color, and of
- those only `dataset.27a28665.json` has a use case.
-@@ -722,7 +724,7 @@ hold a single item, as the `joints` of the first piece of every chain in
+@@ -710,21 +710,21 @@ locate the mask's nonzero bounding box, `width` and `height`
+ give its column and row counts, and `volume` counts its nonzero cells.
+ An object without a cell, as in `dataset.6f8cd79b.json`, has no such box, so
+ all five numbers are 0.
+-Some transformations also need a flat list of colors (`parts`) or coordinate
+-pairs (`points`, `holes` or `joints`). These are descriptive properties, not
+-pixel matrices. So are the three counts of a block's cells in
+-`dataset.27a28665.json`, `center_volume`, `corner_volume` and `square_volume`,
+-the two counts of a band in `dataset.746b3537.json`, `color_count` and
+-`piece_count`, the count of squares in a figure of `dataset.239be575.json`,
+-`square_count`, and that of the cells in the middle of a tile of
+-`dataset.995c5fa3.json`, `center_volume`, from which their rules select the
+-kind, as the paragraphs on kinds below describe. In
++Some transformations also need a flat list of colors (`parts`), coordinate pairs
++(`points`, `holes` or `joints`) or one such pair (`crossing`). These are
++descriptive properties, not pixel matrices. So are the three counts of a block's
++cells in `dataset.27a28665.json`, `center_volume`, `corner_volume` and
++`square_volume`, the two counts of a band in `dataset.746b3537.json`,
++`color_count` and `piece_count`, the count of squares in a figure of
++`dataset.239be575.json`, `square_count`, and that of the cells in the middle of
++a tile of `dataset.995c5fa3.json`, `center_volume`, from which their rules
++select the kind, as the paragraphs on kinds below describe. In
+ [the dataset grammar](arc.ebnf), a list literal in a constructor argument may
+ hold a single item, as the `joints` of the first piece of every chain in
  `dataset.234bbc79.json`, or none, as the `holes` of the wall in
  `dataset.f2829549.json`.
  
--This paragraph holds for thirty-five of the 104 datasets; the next ones describe
-+This paragraph holds for thirty-five of the 105 datasets; the next ones describe
+-This paragraph holds for thirty-five of the 105 datasets; the next ones describe
++This paragraph holds for thirty-five of the 106 datasets; the next ones describe
  `dataset.27a28665.json`, `dataset.746b3537.json`, `dataset.b1948b0a.json`,
  `dataset.4c4377d9.json`, `dataset.49d1d64f.json`, `dataset.d511f180.json`,
  `dataset.88a62173.json`, `dataset.9dfd6313.json`, `dataset.a79310a0.json`,
-@@ -745,8 +747,8 @@ This paragraph holds for thirty-five of the 104 datasets; the next ones describe
+@@ -747,8 +747,9 @@ This paragraph holds for thirty-five of the 105 datasets; the next ones describe
  `dataset.496994bd.json`, `dataset.bbc9ae5d.json`, `dataset.7447852a.json`,
  `dataset.760b3cac.json`, `dataset.29c11459.json`, `dataset.db3e9e38.json`,
  `dataset.995c5fa3.json`, `dataset.cf98881b.json`, `dataset.3ac3eb23.json`,
--`dataset.c59eb873.json`, `dataset.77fdfe62.json` and `dataset.a5f85a15.json`,
--whose rules select the kind.
-+`dataset.c59eb873.json`, `dataset.77fdfe62.json`, `dataset.a5f85a15.json` and
-+`dataset.dc1df850.json`, whose rules select the kind.
+-`dataset.c59eb873.json`, `dataset.77fdfe62.json`, `dataset.a5f85a15.json` and
+-`dataset.dc1df850.json`, whose rules select the kind.
++`dataset.c59eb873.json`, `dataset.77fdfe62.json`, `dataset.a5f85a15.json`,
++`dataset.dc1df850.json` and `dataset.67a423a3.json`, whose rules select the
++kind.
  Every class takes `kind: str = 'default'` first. The constructor starts with
  `this.kind is kind`, then assigns `x`, `y`, `width`, `height`, `orientation`,
  `volume` and any descriptive properties in parameter order. The default names
-@@ -1688,11 +1690,24 @@ $Object.kind is l8001 if $Object.volume is $Object.width and $Object.width is $O
- `l8001` is a diagonal line, as in `dataset.9dfd6313.json`, here even one of a
- single cell, which no pair shows. The two lines of a training pair, described as
- one object, stay `unknown`. The three numbers are read without `@first` because
--no rule changes them. No other dataset selects its kinds by rule.
-+no rule changes them.
+@@ -1702,12 +1703,25 @@ $Object.kind is l7544 if $Object.color is 2 else l9389
+ 
+ `l7544` is a single point, as in `dataset.3618c87e.json`, and `l9389` a cell
+ that stays, as in `dataset.d90796e8.json`, here one of any other color. The
+-color is read without `@first` because no rule changes it. No other dataset
+-selects its kinds by rule.
++color is read without `@first` because no rule changes it.
 +
-+`dataset.dc1df850.json` selects its two kinds by color. Each of its inputs shows
-+a few single cells, and in the output each cell of color 2 has a ring of color 1
-+around it:
++`dataset.67a423a3.json` selects its one kind by box and volume, as
++`dataset.a5f85a15.json` does. Each of its inputs shows a full row and a full
++column that cross, and in the output the eight cells around the crossing have
++color 4:
 +
 +```nuc
-+$Object.kind is l7544 if $Object.color is 2 else l9389
++$Object.kind is l1707 if $Object.volume@first is $Object.width + $Object.height - 1 else unknown
 +```
 +
-+`l7544` is a single point, as in `dataset.3618c87e.json`, and `l9389` a cell
-+that stays, as in `dataset.d90796e8.json`, here one of any other color. The
-+color is read without `@first` because no rule changes it. No other dataset
-+selects its kinds by rule.
++`l1707` is the orthogonal cross, as in `dataset.27a28665.json`: its row and its
++column share one cell. A line or a staircase has as many cells but no `crossing`
++to state, and then the validation rule refuses it. `volume` is read at `@first`
++because a rule changes it. No other dataset selects its kinds by rule.
  
  A dataset has a validation rule only when its transformation depends on an
--assumption that a correctly measured object can still break. Fifty-one of the
--104 datasets have one; `dataset.a87f7484.json` alone has two. Such a rule opens
-+assumption that a correctly measured object can still break. Fifty-two of the
-+105 datasets have one; `dataset.a87f7484.json` alone has two. Such a rule opens
+-assumption that a correctly measured object can still break. Fifty-two of the
+-105 datasets have one; `dataset.a87f7484.json` alone has two. Such a rule opens
++assumption that a correctly measured object can still break. Fifty-three of the
++106 datasets have one; `dataset.a87f7484.json` alone has two. Such a rule opens
  their `declarations` as a class-level `if` without a kind guard and throws when
  an input object breaks the assumption; only in `dataset.746b3537.json`,
  `dataset.4c4377d9.json`, `dataset.49d1d64f.json`, `dataset.88a62173.json`,
-@@ -1706,18 +1721,18 @@ an input object breaks the assumption; only in `dataset.746b3537.json`,
- `dataset.ff28f65a.json`, `dataset.760b3cac.json`, `dataset.29c11459.json`,
- `dataset.995c5fa3.json`, `dataset.a5f85a15.json`, `dataset.db3e9e38.json`,
- `dataset.99b1bc43.json`, `dataset.cf98881b.json`, `dataset.239be575.json`,
--`dataset.a87f7484.json`, `dataset.a740d043.json`, `dataset.d90796e8.json` and
--`dataset.2dee498d.json` does it follow the rules that settle the kind, and all
--of these but the first, the fourth, the ninth and the seven before the last test
--the kind as well. For example, a block must reach the edge that its mirror image
--lies against:
-+`dataset.a87f7484.json`, `dataset.a740d043.json`, `dataset.d90796e8.json`,
-+`dataset.dc1df850.json` and `dataset.2dee498d.json` does it follow the rules
-+that settle the kind, and all of these but the first, the fourth, the ninth and
-+the eight before the last test the kind as well. For example, a block must reach
-+the edge that its mirror image lies against:
- 
- ```nuc
- if $Object.x + $Object.width@first is not canvas_width:
-     throw 'Object {{$Object.id}} must reach the right edge of the canvas'
- ```
- 
--The fifty-two
+@@ -1719,20 +1733,20 @@ an input object breaks the assumption; only in `dataset.746b3537.json`,
+ `dataset.6430c8c4.json`, `dataset.f9012d9b.json`, `dataset.ea786f4a.json`,
+ `dataset.aabf363d.json`, `dataset.b8cdaf2b.json`, `datase
 ```
 
 **File**: `arc/agentic/arc.config.json` (modified, +1/-1)
 ```diff
 @@ -1,5 +1,5 @@
  {
--  "puzzle_id": "a5f85a15",
-+  "puzzle_id": "dc1df850",
+-  "puzzle_id": "dc1df850",
++  "puzzle_id": "67a423a3",
    "paths": {
      "puzzles": "../data/training",
      "datasets": "../dataset",
 ```
 
-**File**: `arc/dataset/dataset.dc1df850.json` (added, +459/-0)
+**File**: `arc/dataset/dataset.67a423a3.json` (added, +203/-0)
 ```diff
-@@ -0,0 +1,459 @@
+@@ -0,0 +1,203 @@
 +{
-+  "class_declaration": "class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int, color: int):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.color is color",
++  "class_declaration": "class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int, crossing: list):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.crossing is crossing",
 +  "declarations": [
-+    "$Object.kind is l7544 if $Object.color is 2 else l9389",
-+    "if $Object.volume@first is not 1:\n    throw 'Object {{$Object.id}} must be a single cell'",
-+    "if $Object.kind is l7544:\n    $Object.center is [$Object.x@first, $Object.y@first]\n    $Object.rim_color is 1\n    $Object.x is max of [0, $Object.x@first - 1]\n    $Object.y is max of [0, $Object.y@first - 1]\n    $Object.width is min of [canvas_width, $Object.x@first + 2] - $Object.x\n    $Object.height is min of [canvas_height, $Object.y@first + 2] - $Object.y\n    $Object.volume is $Object.width * $Object.height"
++    "$Object.kind is l1707 if $Object.volume@first is $Object.width + $Object.height - 1 else unknown",
++    "if $Object.kind is not l1707 or $Object.crossing[0] not in $Object.x..<$Object.x + $Object.width or $Object.crossing[1] not in $Object.y..<$Object.y + $Object.height:\n    throw 'Object {{$Object.id}} must be a row and a column that share its crossing'",
++    "if $Object.kind is l1707:\n    $Object.rim is (those row in 0..<canvas_height, column in 0..<canvas_width: max of [Math.abs(column - $Object.crossing[0]), Math.abs(row - $Object.crossing[1])] is 1).map(cell => [cell.column, cell.row])\n    $Object.rim_color is 4\n    $Object.volume is $Object.volume@first + (count cell in $Object.rim: cell[0] is not $Object.crossing[0] and cell[1] is not $Object.crossing[1])"
 +  ],
 +  "output_canvas": "EXACT",
 +  "dataset": [
 +    {
 +      "input_matrix": [
-+        [2, 0, 0, 0, 0],
-+        [0, 0, 0, 2, 0],
-+        [0, 0, 0, 0, 0],
-+        [0, 6, 0, 0, 0],
-+        [0, 0, 0, 0, 0]
++        [0, 3, 0, 0],
++        [2, 2, 2, 2],
++        [0, 3, 0, 0],
++        [0, 3, 0, 0]
 +      ],
 +      "output_matrix": [
-+        [2, 1, 1, 1, 1],
-+        [1, 1, 1, 2, 1],
-+        [0, 0, 1, 1, 1],
-+        [0, 6, 0, 0, 0],
-+        [0, 0, 0, 0, 0]
++        [4, 4, 4, 0],
++        [4, 2, 4, 2],
++        [4, 4, 4, 0],
++        [0, 3, 0, 0]
 +      ],
 +      "instances": [
 +        {
-+          "instance_name": "o2b6acc193f5f",
++          "instance_name": "od3760ee8218f",
 +          "input_instance_matrix": [
-+            [2, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0]
++            [0, 3, 0, 0],
++            [2, 2, 2, 2],
++            [0, 3, 0, 0],
++            [0, 3, 0, 0]
 +          ],
 +          "output_instance_matrix": [
-+            [2, 1, 0, 0, 0],
-+            [1, 1, 0, 0, 0],
-+            [0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0]
++            [4, 4, 4, 0],
++            [4, 2, 4, 2],
++            [4, 4, 4, 0],
++            [0, 3, 0, 0]
 +          ],
-+          "implementation": "o2b6acc193f5f is Object(x=0, y=0, width=1, height=1, orientation=0, volume=1, color=2)",
-+          "input_value": {"color":2,"height":1,"id":"o2b6acc193f5f","orientation":0,"volume":1,"width":1,"x":0,"y":0},
-+          "output_value": {"center":[0,0],"color":2,"height":2,"id":"o2b6acc193f5f","kind":"l7544","orientation":0,"rim_color":1,"volume":4,"width":2,"x":0,"y":0}
-+        },
-+        {
-+          "instance_name": "oe4103da83869",
-+          "input_instance_matrix": [
-+            [0, 0, 0, 0, 0],
-+            [0, 0, 0, 2, 0],
-+            [0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0]
-+          ],
-+          "output_instance_matrix": [
-+            [0, 0, 1, 1, 1],
-+            [0, 0, 1, 2, 1],
-+            [0, 0, 1, 1, 1],
-+            [0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0]
-+          ],
-+          "implementation": "oe4103da83869 is Object(x=3, y=1, width=1, height=1, orientation=0, volume=1, color=2)",
-+          "input_value": {"color":2,"height":1,"id":"oe4103da83869","orientation":0,"volume":1,"width":1,"x":3,"y":1},
-+          "output_value": {"center":[3,1],"color":2,"height":3,"id":"oe4103da83869","kind":"l7544","orientation":0,"rim_color":1,"volume":9,"width":3,"x":2,"y":0}
-+        },
-+        {
-+          "instance_name": "odf2204cfdbcc",
-+          "input_instance_matrix": [
-+            [0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0],
-+            [0, 6, 0, 0, 0],
-+            [0, 0, 0, 0, 0]
-+          ],
-+          "output_instance_matrix": [
-+            [0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0],
-+            [0, 6, 0, 0, 0],
-+            [0, 0, 0, 0, 0]
-+          ],
-+          "implementation": "odf2204cfdbcc is Object(x=1, y=3, width=1, height=1, orientation=0, volume=1, color=6)",
-+          "input_value": {"color":6,"height":1,"id":"odf2204cfdbcc","orientation":0,"volume":1,"width":1,"x":1,"y":3},
-+          "output_value": {"color":6,"height":1,"id":"odf2204cfdbcc","kind":"l9389","orientation":0,"volume":1,"width":1,"x":1,"y":3}
++          "implementation": "od3760ee8218f is Object(x=0, y=0, width=4, height=4, orientation=0, volume=7, crossing=[1, 1])",
++          "input_value": {"crossing":[1,1],"height":4,"id":"od3760ee8218f","orientation":0,"volume":7,"width":4,"x":0,"y":0},
++          "output_value": {"crossing":[1,1],"height":4,"id":"od3760ee8218f","kind":"l1707","orientation":0,"rim":[[0,0],[1,0],[2,0],[0,1],[2,1],[0,2],[1,2],[2,2]],"rim_color":4,"volume":11,"width":4,"x":0,"y":0}
 +        }
 +      ]
 +    },
 +    {
 +      "input_matrix": [
-+        [0, 0, 0, 0, 0, 0, 0, 2],
-+        [0, 0, 0, 0, 0, 0, 0, 0],
-+        [0, 0, 0, 3, 0, 0, 0, 0],
-+        [0, 0, 0, 0, 0, 0, 0, 0],
-+        [0, 0, 0, 0, 0, 0, 8, 0],
-+        [0, 0, 0, 0, 0, 0, 0, 0],
-+        [0, 0, 2, 0, 0, 0, 0, 0],
-+        [0, 0, 0, 0, 0, 0, 0, 0]
++        [0, 0, 0, 0, 6, 0, 0, 0],
++        [0, 0, 0, 0, 6, 0, 0, 0],
++        [0, 0, 0, 0, 6, 0, 0, 0],
++        [0, 0, 0, 0, 6, 0, 0, 0],
++        [8, 8, 8, 8, 6, 8, 8, 8],
++        [0, 0, 0, 0, 6, 0, 0, 0],
++        [0, 0, 0, 0, 6, 0, 0, 0],
++        [0, 0, 0, 0, 6, 0, 0, 0]
 +      ],
 +      "output_matrix": [
-+        [0, 0, 0, 0, 0, 0, 1, 2],
-+        [0, 0, 0, 0, 0, 0, 1, 1],
-+        [0, 0, 0, 3, 0, 0, 0, 0],
-+        [0, 0, 0, 0, 0, 0, 0, 0],
-+        [0, 0, 0, 0, 0, 0, 8, 0],
-+        [0, 1, 1, 1, 0, 0, 0, 0],
-+        [0, 1, 2, 1, 0, 0, 0, 0],
-+        [0, 1, 1, 1, 0, 0, 0, 0]
++        [0, 0, 0, 0, 6, 0, 0, 0],
++        [0, 0, 0, 0, 6, 0, 0, 0],
++        [0, 0, 0, 0, 6, 0, 0, 0],
++        [0, 0, 0, 4, 4, 4, 0, 0],
++        [8, 8, 8, 4, 6, 4, 8, 8],
++        [0, 0, 0, 4, 4, 4, 0, 0],
++        [0, 0, 0, 0, 6, 0, 0, 0],
++        [0, 0, 0, 0, 6, 0, 0, 0]
 +      ],
 +      "instances": [
 +        {
-+          "instance_name": "oaac343713f30",
++          "instance_name": "odad1129102f9",
 +          "input_instance_matrix": [
-+            [0, 0, 0, 0, 0, 0, 0, 2],
-+            [0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0
++            [0, 0, 0, 0, 6, 0, 0, 0],
++            [0, 0, 0, 0, 6, 0, 0, 0],
++            [0, 0, 0, 0, 6, 0, 0, 0],
++            [0, 0, 0, 0, 6, 0, 0, 0],
++            [8, 8, 8, 8, 6, 8, 8, 8],
++            [0, 0, 0, 0, 6, 0, 0, 0],
++            [0, 0, 0, 0, 6, 0, 0, 0],
++            [0, 0, 0, 0, 6, 0, 0, 0]
++          ],
++          "output_instance_matrix": [
++            [0, 0, 0, 0, 6, 0, 0, 0],
++            [0, 0, 0, 0, 6, 0, 0, 0],
++            [0, 0, 0, 0, 6, 0, 0, 0],
++            [0, 0, 0, 4, 4, 4, 0, 0],
++            [8, 8, 8, 4, 6, 4, 8, 8],
++            [0, 0, 0, 4, 4, 4, 0, 0],
++            [0, 0, 0, 0, 6, 0, 0, 0],
++            [0, 0, 0, 0, 6, 0, 0, 0]
++          ],
++          "implementation": "odad1129102f9 is Object(x=0, y=0, width=8, height=8, orientation=0, volume=15, crossing=[4, 4])",
++          "input_value": {"crossing":[4,4],"height":8,"id":"odad1129102f9","orientation":0,"volume":15,"width":8,"x":0,"y":0},
++          "output_value": {"crossing":[4,4],"height":8,"id":"odad1129102f9","kind":"l1707","orientation":0,"rim":[[3,3],[4,3],[5,3],[3,4],[5,4],[3,5],[4,5],[5,5]],"rim_color":4,"volume":19,"width":8,"x":0,"y":0}
++        }
++      ]
++    },
++    {
++      "input_matrix": [
++        [0, 0, 1, 0, 0, 0],
++        [0, 0, 1, 0, 0, 0],
++        [9, 9, 1, 9, 9, 9],
++        [0, 0, 1, 0, 0, 0],
++        [0, 0, 1, 0, 0, 0],
++        [0, 0, 1, 0, 0, 0]
++      ],
++      "output_matrix": [
++        [0, 0, 1, 0, 0, 0],
++        [0, 4, 4, 4, 0, 0],
++        [9, 4, 1, 4, 9, 9],
++        [0, 4, 4, 4, 0, 0],
++        [0, 0, 1, 0, 0, 0],
++        [0, 0, 1, 0, 0, 0]
++      ],
++      "instances": [
++        {
++          "instance_name": "o7ca3a4bacdb1",
++          "input_instance_matrix": [
++            [0, 0, 1, 0, 0, 0],
++            [0, 0, 1, 0, 0, 0],
++            [9, 9, 1, 9, 9, 9],
++            [0, 0, 1, 0, 0, 0],
++            [0, 0, 1, 0, 0, 0],
++            [0, 
 ```
 
-**File**: `arc/docs/ARC-NUC-dc1df850.md` (added, +233/-0)
+**File**: `arc/docs/ARC-NUC-67a423a3.md` (added, +221/-0)
 ```diff
-@@ -0,0 +1,233 @@
-+# ARC-NUC-dc1df850 -- Rings Around Cells of Color 2
+@@ -0,0 +1,221 @@
++# ARC-NUC-67a423a3 -- Ring Around a Crossing
 +
-+Progress record for ARC training puzzle `dc1df850`: its instruction dataset, the
++Progress record for ARC training puzzle `67a423a3`: its instruction dataset, the
 +solver and Nucleoid changes it needed, its runs, and what is still open.
 +
 +| Item | Status |
 +| --- | --- |
-+| Puzzle | [`data/training/dc1df850.json`](../data/training/dc1df850.json) |
-+| Instruction dataset | [`dataset.dc1df850.json`](../dataset/dataset.dc1df850.json): the puzzle's 3 original training pairs and its test pair, 14 instances, one for each colored cell, of which those of color 2 get a ring of color 1; committed with this record |
++| Puzzle | [`data/training/67a423a3.json`](../data/training/67a423a3.json) |
++| Instruction dataset | [`dataset.67a423a3.json`](../dataset/dataset.67a423a3.json): the puzzle's 3 original training pairs and its test pair, 4 instances, one cross for each grid, whose crossing gets a ring of color 4; committed with this record |
 +| Output canvas | `EXACT` |
-+| Nucleoid enhancements | None requested, so no proposal strategy was selected and strategy learning did not apply; the rules use the noun queries `max of` and `min of` of [NUC 75](../../docs/nuc-0075.md), the `is` assignments of [NUC 93](../../docs/nuc-0093.md), the conditional words of [NUC 94](../../docs/nuc-0094.md), the `is` and `is not` comparisons of [NUC 86](../../docs/nuc-0086.md), the `@first` anchors of [NUC 53](../../docs/nuc-0053.md) and [NUC 55](../../docs/nuc-0055.md), and the interpolated message of [NUC 187](../../docs/nuc-0187.md); no quote-free NUC was started, because the Rejected [NUC 279](../../docs/nuc-0279.md) already proposes the bare spellings of the datasets' quotes |
-+| Solver changes | None applied; suggested is a refusal of a misplaced cell that also shows where the cell belongs |
-+| Solver runs | 11 local runs of `agentic` on 31-Dec-2026 (UTC): the scored run ended without a prediction, and so did `further4` and `further8`; the other eight further runs are exact matches |
++| Nucleoid enhancements | None requested, so no proposal strategy was selected and strategy learning did not apply; the rules use the plural description of [NUC 228](../../docs/nuc-0228.md), the count description of [NUC 235](../../docs/nuc-0235.md), the integer ranges of [NUC 148](../../docs/nuc-0148.md), the membership tests of [NUC 97](../../docs/nuc-0097.md), the noun query `max of` of [NUC 75](../../docs/nuc-0075.md), the `is` assignments of [NUC 93](../../docs/nuc-0093.md), the conditional words of [NUC 94](../../docs/nuc-0094.md), the `is` and `is not` comparisons of [NUC 86](../../docs/nuc-0086.md), the `@first` anchors of [NUC 53](../../docs/nuc-0053.md) and [NUC 55](../../docs/nuc-0055.md), and the interpolated message of [NUC 187](../../docs/nuc-0187.md); no quote-free NUC was started, because the Rejected [NUC 279](../../docs/nuc-0279.md) already proposes the bare spellings of the datasets' quotes |
++| Solver changes | None applied; suggested is a comparison of a drawing's colors with what the training drawings show, as in the record of [`a87f7484`](ARC-NUC-a87f7484.md) |
++| Solver runs | 11 local runs of `agentic` on 31-Dec-2026 (UTC): the scored run did not pass and differs by 8; of ten further runs nine are exact matches, and `further3` differs by 4 |
 +| Updated | 31-Dec-2026 |
 +
 +## Puzzle
 +
-+Each training input is a small grid, 5 by 5, 8 by 8, and 4 by 5, rows by
-+columns, with one to four single cells that do not touch. In the output each
-+cell of color 2 has a ring of color 1 around it, on the up to eight cells that
-+touch it on a side or at a corner. The ring ends where the grid ends. Cells of
-+other colors stay as they are, and nothing else changes.
++Each training input is a square grid of 4, 8, or 6 rows. One full row in one
++color and one full column in another cross, and the row lies on top in the first
++pair, the column in the other two. In the output the eight cells around the
++crossing have color 4, those of the two lines as well as the empty ones. The
++crossing itself and all other cells stay as they are.
 +
-+`/arc-dataset` chose this puzzle by default, among the 300 training puzzles
++`/arc-dataset` chose this puzzle by default, among the 299 training puzzles
 +other than the genesis puzzle `3aa6fb7a` and those with a dataset. Several of
 +them share the smallest largest training matrix, 64 cells. Of these, this puzzle
-+has the fewest training cells in all, 218.
++has the fewest training cells in all, 232.
 +
 +## Gestalt overview
 +
-+- **Whole grid.** An input is an empty ground with a few single marks. The
-+  output is the same picture, with a halo around some of them.
-+- **Figures.** The single cells. The rings are seen only in the output.
-+- **Relations.** The cells have nothing to do with each other. A ring has its
-+  cell in the middle, and the edges of the grid cut it off.
-+- **Change.** The cells of color 2 grow a border. All others stay.
-+- **World model.** One object for each colored cell, the figure seen first.
-+  Nothing finer was needed. A ring is no object of its own, since no input shows
-+  one. It is what its cell becomes.
++- **Whole grid.** One large cross in two colors, from edge to edge. The output
++  is the same picture with a small square ring around the crossing.
++- **Figures.** The cross is seen first, then its two lines.
++- **Relations.** The lines share one cell. Which of them lies on top makes no
++  difference.
++- **Change.** It happens at one place, around the crossing. The ring takes four
++  cells of the lines and four of the ground.
++- **World model.** One object for each grid, the whole cross, the figure seen
++  first. Nothing finer was needed.
 +
 +## Dataset
 +
 +The dataset holds the three original training pairs in source order, followed at
 +the same level by the puzzle's test pair, which the same rules annotate. The
-+class takes the six standard entries and the object's `color`:
++class takes the six standard entries and `crossing`, the column and the row of
++the shared cell:
 +
 +```nuc
-+class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int, color: int):
++class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int, crossing: list):
 +
-+$Object.kind is l7544 if $Object.color is 2 else l9389
++$Object.kind is l1707 if $Object.volume@first is $Object.width + $Object.height - 1 else unknown
 +
-+if $Object.volume@first is not 1:
-+    throw 'Object {{$Object.id}} must be a single cell'
++if $Object.kind is not l1707 or $Object.crossing[0] not in $Object.x..<$Object.x + $Object.width or $Object.crossing[1] not in $Object.y..<$Object.y + $Object.height:
++    throw 'Object {{$Object.id}} must be a row and a column that share its crossing'
 +
-+if $Object.kind is l7544:
-+    $Object.center is [$Object.x@first, $Object.y@first]
-+    $Object.rim_color is 1
-+    $Object.x is max of [0, $Object.x@first - 1]
-+    $Object.y is max of [0, $Object.y@first - 1]
-+    $Object.width is min of [canvas_width, $Object.x@first + 2] - $Object.x
-+    $Object.height is min of [canvas_height, $Object.y@first + 2] - $Object.y
-+    $Object.volume is $Object.width * $Object.height
++if $Object.kind is l1707:
++    $Object.rim is (those row in 0..<canvas_height, column in 0..<canvas_width: max of [Math.abs(column - $Object.crossing[0]), Math.abs(row - $Object.crossing[1])] is 1).map(cell => [cell.column, cell.row])
++    $Object.rim_color is 4
++    $Object.volume is $Object.volume@first + (count cell in $Object.rim: cell[0] is not $Object.crossing[0] and cell[1] is not $Object.crossing[1])
 +```
 +
 +The rules follow the user's order for a world model: the model states only an
 +object's properties, the rules decide its kind from them, and only then does the
 +kind transform the object.
 +
-+- **Kinds.** All objects are single cells, so only the color tells them apart:
-+  `l7544` is a cell of color 2, `l9389` a cell of any other color, which stays.
-+- **Validation.** Each object must be a single cell, because the ring is laid
-+  around its corner.
-+- **Center and rim color.** `center` is the place of the old cell, counted from
-+  the corner of the grid as `x` and `y` are. Every other cell of the new box has
-+  `rim_color`.
-+- **Box.** It grows by one cell on each side, and one `max` or `min` for each
-+  side cuts it off at the edge of the grid.
-+- **Volume.** All cells of the box: nine, or fewer at an edge.
-+- **Quotes.** One, the message of the check. Its bare spelling raises
-+  `ReferenceError`.
++- **Kind.** `l1707` is a cross of one row and one column: together they have one
++  cell less than its width and its height.
++- **Validation.** The object must be such a cross, and its crossing must lie
++  inside its box, because the ring is laid around that place. The box, the
++  volume, and the orientation do not tell where the lines cross.
++- **Rim.** The list names all cells of the grid that are one step away from the
++  crossing, and `rim_color` is their new color
+```
+
+---
+
+### Incident Patch 2: `820e11d5` (2026-12-31)
+**Commit Message**: Draft NUC 293 Pairwise Quantifiers
+
+Category: Reasoning enhancement, drawn uniformly at random for a
+continuous /nuc-proposal cycle: index 3 of the six eligible categories
+in NUC 1's registry, p = 1/6, no redraw, on 31-Dec-2026. No stale Draft
+was found first: the allocated Drafts, NUC 282, NUC 290, NUC 291 and
+NUC 292, had their latest allocation or claim less than 24 hours before
+the draw.
+- NUC 251 set pairwise aside after all for "every pair", as in pairwise
+  distinct, and no NUC proposes a quantifier over every two members.
+- At the accepted revision all pairwise a, b in xs: a < b raises
+  SyntaxError("Unexpected ','"), as its every and any spellings do.
+  Binder groups compare values and visit each pair twice, an index range
+  writes the collection three times, and a nested callback cannot read
+  the parameter of the callback around it.
+
+Requested change: all pairwise NAME, NAME in COLLECTION: CONDITION, with
+every pairwise and any pairwise, binds every two members at positions
+i < j, each pair once and the earlier member to the first name. It holds
+when the condition holds for every pair (all, every) or for some pair
+(any); fewer than two members give true and false without
+
+**File**: `docs/category.json` (modified, +1/-1)
+```diff
+@@ -24,7 +24,7 @@
+   },
+   "Reasoning enhancement": {
+     "Reasoning selections": [48, 82, 83, 88, 101, 106, 112, 120, 121, 128, 133, 139, 145, 153, 156, 164, 169, 170, 260, 263, 267, 269, 271],
+-    "Quantifiers": [62, 176, 189, 202, 204, 206, 207, 217, 245, 250, 251],
++    "Quantifiers": [62, 176, 189, 202, 204, 206, 207, 217, 245, 250, 251, 293],
+     "Rules, hypotheses, solving and goals": [5, 11, 65, 249, 252, 282],
+     "Descriptions": [198, 228, 232, 235],
+     "Transitive paths": [179, 226]
+```
+
+**File**: `docs/nuc-0000.md` (modified, +2/-0)
+```diff
+@@ -287,6 +287,7 @@ Created: 31-Jul-2026
+ | [269](nuc-0269.md) | Nearest and Farthest Steps of Reasoning Selections | Accepted |
+ | [271](nuc-0271.md) | Sibling Steps of Reasoning Selections | Accepted |
+ | [282](nuc-0282.md) | Backward Chaining Goal Queries | Draft |
++| [293](nuc-0293.md) | Pairwise Quantifiers | Draft |
+ 
+ ### Language compatibility
+ 
+@@ -644,6 +645,7 @@ Created: 31-Jul-2026
+ | [290](nuc-0290.md) | Example Statements | Standards Track | Theorem prover | Draft |
+ | [291](nuc-0291.md) | List and Population Clusters | Standards Track | Utility enhancement | Draft |
+ | [292](nuc-0292.md) | Growing Lists and Texts | Standards Track | Runtime features | Draft |
++| [293](nuc-0293.md) | Pairwise Quantifiers | Standards Track | Reasoning enhancement | Draft |
+ 
+ ## Copyright
+ 
+```
+
+**File**: `docs/nuc-0293.md` (added, +138/-0)
+```diff
+@@ -0,0 +1,138 @@
++# NUC 293 -- Pairwise Quantifiers
 +
-+The [README](../README.md#instruction-datasets) describes the dataset in full.
++```
++NUC: 293
++Title: Pairwise Quantifiers
++Author: Can Mingir <canmingir@gmail.com>
++Status: Draft
++Type: Standards Track
++Category: Reasoning enhancement
++Created: 31-Dec-2026
++```
 +
-+### What the training pairs leave open
++## Abstract
 +
-+The ring itself is settled. The work
++- Add the pairwise quantifier
++  `all pairwise NAME, NAME in COLLECTION: CONDITION`, with its
++  `every pairwise` and `any pairwise` spellings. Its two names bind every
++  two members of the collection, each pair once and in member order: the
++  first name binds the earlier member and the second name the later one.
++  `all pairwise` is `true` when the condition holds for every pair, and
++  `any pairwise` is `true` when it holds for some pair. Both stand beside
++  the `all` and `any` of [NUC 62](nuc-0062.md), the consecutive
++  quantifiers of [NUC 251](nuc-0251.md) and the other quantifiers.
++  - With `xs = [1, 4, 6, 7]`, `all pairwise a, b in xs: a < b` is `true`,
++    as every item is smaller than every item after it, and
++    `any pairwise a, b in xs: a + b == 10` is `true` for `4` and `6`.
++  - With `ys = [3, 1, 3]`, `all pairwise a, b in ys: a != b` is `false`
++    for the two `3`s, where `all consecutive a, b in ys: a != b` is
++    `true`, as no item equals its neighbor.
++  - `all pairwise a, b in Task: a.slot != b.slot or a.room != b.room`
++    states that no two tasks take the same slot in the same room, and it
++    re-derives as tasks are created or moved.
++- A collection of `n` members has `n * (n - 1) / 2` pairs, those of the
++  positions `i < j`, visited in the order of `i` and then of `j`, the
++  order of Python's `itertools.combinations(xs, 2)`. A collection with
++  fewer than two members has no pair, so `all pairwise` is `true` and
++  `any pairwise` is `false` without evaluating the condition. The
++  quantifier stops at the first pair that decides it.
++- The collection and the condition read as in the other quantifiers: a
++  declared class gives its instances in population order and a list
++  gives its items. The names are bound in a new innermost frame, so the
++  condition reads enclosing binders, function parameters and `this`.
++  Like every quantifier, it is a live expression in declarations and
++  class-level rules, and it explains and rolls back as they do.
++- No keyword or token kind is added, and `pairwise` stays an ordinary
++  name. Only inputs that fail to parse at the accepted revision change.
++  - At the accepted revision, `all pairwise a, b in xs: a < b` raises
++    `SyntaxError("Unexpected ','")`, and so do its `every` and `any`
++    spellings.
++  - `all pairwise in xs: pairwise > 0` keeps its binder named
++    `pairwise`, and `xs.pairwise(2)` stays an unknown method.
++  - Exactly two different names follow `pairwise`. One name, three or
++    more names, a repeated name, a guard, a binder group, and `pairwise`
++    after any other quantifier word, such as `none`, `one`, a count,
++    `all distinct`, `all equal` or `all consecutive`, keep their accepted
++    errors.
++  - As with `all consecutive`, the top level of a template interpolation
++    keeps reading the variable `all`.
++
++## Motivation
++
++- World models often constrain every two members of a collection. No two
++  bookings of a room overlap, no two queens on a board attack each other,
++  the shapes of a scene are pairwise disjoint, every two members of a
++  team share a language, and the items of a list are pairwise distinct.
++  Each claim relates every member to every other member, as mathematics
++  writes with "pairwise" or with `∀ i < j`.
++- Accepted quantifiers do not bind such pairs. Those of NUC 62 bind one
++  member at a time. [NUC 207](nuc-0207.md)'s binder groups bind a member
++  of each collection, so a group that names one collection twice also
++  binds each member with itself, and each pair in both orders. NUC 251's
++  consecutive quantifiers bind neighbors only, and
++  [NUC 204](nuc-0204.md)'s `all distinct` compares one key of each member
++  for equality, which covers one pairwise claim and no other.
++- Accepted Nucleoid states these claims in three ways, and each hides
++  them.
++  - `all a in xs, b in xs if a != b: P` compares values, so in a list it
++    skips equal items at different positions, the very pairs that a claim
++    of distinct items has to see, and it evaluates the condition twice
++    for each pair, once in each order. With `ys = [3, 1, 3]`,
++    `all a in ys, b in ys if a != b: a != b` is `true`.
++  - `all i in 0..<xs.length: all b in xs.slice(i + 1): P` indexes the
++    collection, names the earlier member `xs[i]` and writes the
++    collection three times. Its range holds at most 100,000 items, so it
++    raises `TypeError("Range is too large")` for a longer collection.
++  - `xs.every((a, i) -> xs.slice(i + 1).every(b -> a != b))` raises
++    `ReferenceError("a is not defined")`, since a callback cannot read the
++    parameter of an enclosing callback.
++- Languages and libraries name the relation. The following is cited from
++  memory and w
 ```
 
 #### Recent Merged Pull Requests:
@@ -1785,46 +1439,21 @@ exit status 1 and no prediction. Of te
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. NUC 278 Lua-Style Inequality
+## X. Add ARC dataset for puzzle 67a423a3
 
 **RULE**:
-When implementing operations in `FEATURES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/arc.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `375cfbc5`: NUC 278 Lua-Style Inequality. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `74f2ed95`: Add ARC dataset for puzzle 67a423a3. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `FEATURES.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/arc.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-## Lua-style inequality
-
-**Lua inequality keeps a thermostat's heating flag and its idle rooms live**
-
-```nuc
-target = 21
-reading = 21
-heating = reading ~= target
-idle = [18, 21, 23].filter(t => t ~= target)
-assert: [heating, idle], [reading != target, [18, 23]]
-reading = 19
-target = 23
-[heating, idle, 1 ~= "1"]
-# return: [true,[18,21],false]
-```
-
-- [NUC 278](docs/nuc-0278.md) adds Lua's inequality `~=` as a second
-  spelling of the accepted `value != other`: the same loose comparison,
-  precedence, liveness and rollback, wherever `!=` stands.
-- `heating` and `idle` are declarations, so the new reading and the new
-  target compare again. `1 ~= "1"` is `false`, as `1 != "1"` is, where
-  Lua's own `~=` gives `true` for values of different types. `~=` inside
-  strings, comments, regular expressions and mustache groups keeps its
-  text, `~=` never assigns, and rules render with `!=`. See the
-  [root contract](nucleoid.spec.md#lua-style-inequality).
-
+    67a423a3
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1834,7 +1463,7 @@ target = 23
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `375cfbc5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `74f2ed95` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "375cfbc5",
+    "sourceVersion": "74f2ed95",
     "license": "Apache-2.0",
-    "contentHash": "3456922d7b0866c0a8b17325d12f933e88b2b46cd18c4c91b5d7d22ab8c66336",
-    "lastHarvestedAt": "2026-12-31T03:26:29.491Z",
+    "contentHash": "36b68b5ab527b880959ac3b3b7b66c44aaae23a35500621c5f93a8ed624b3e0c",
+    "lastHarvestedAt": "2026-12-31T04:31:42.324Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -12085,8 +12085,8 @@
     "sourceUrl": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Base",
     "sourceVersion": "hf-baidu-ernie-5.5-flash-base",
     "license": "Open-Source",
-    "contentHash": "accbbafae9eda0a16a74bc9810c177df702f7fa73de4138b878883da667c5821",
-    "lastHarvestedAt": "2026-12-22T23:56:59.122Z",
+    "contentHash": "3c31c1aef8a7b81e0e3b82be38ff3eca176e85c178962810fa68a626bf4abe9a",
+    "lastHarvestedAt": "2026-12-31T04:31:24.876Z",
     "learningId": "learn-huggingface-baidu-ernie-5-5-flash-base"
   },
   "github-squad": {

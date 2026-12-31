@@ -23049,3 +23049,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-unsloth-qwen3-8-flash-next-gguf` | `https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-31T04:15:49.235Z |
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `5b9db482` | Multi-dimensional audit evidence | 2026-12-31T04:16:04.868Z |
 | `learn-dom-d-f2e8851a` | `project://hf-vllm-sr-mobius-1-flash` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-vllm-sr-mobius-1-flash-learnings.md` | 2026-12-31T04:16:37.132Z |
+| `learn-huggingface-baidu-ernie-5-5-flash-base` | `https://huggingface.co/baidu/ERNIE-5.5-Flash-Base` | `hf-baidu-e` | Multi-dimensional audit evidence | 2026-12-31T04:31:24.876Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `74f2ed95` | Multi-dimensional audit evidence | 2026-12-31T04:31:42.324Z |

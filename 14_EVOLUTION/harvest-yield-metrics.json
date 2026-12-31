@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T04:16:04.874Z",
-  "total_cycles_completed": 21580,
-  "total_learnings_persisted": 21580,
-  "total_rules_promoted": 18089,
+  "last_updated": "2026-12-31T04:31:42.386Z",
+  "total_cycles_completed": 21582,
+  "total_learnings_persisted": 21582,
+  "total_rules_promoted": 18090,
   "history": [
-    {
-      "timestamp": "2026-12-30T09:39:55.564Z",
-      "repository": "stencil-hq/tern",
-      "learningId": "learn-github-stencil-hq-tern",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T09:40:00.850Z",
-      "repository": "mengangs/ipadn",
-      "learningId": "learn-github-mengangs-ipadn",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-30T10:05:19.813Z",
       "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-31T04:16:04.874Z",
       "repository": "tursodatabase/turso",
       "learningId": "learn-github-tursodatabase-turso",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T04:31:24.883Z",
+      "repository": "baidu/ERNIE-5.5-Flash-Base",
+      "learningId": "learn-huggingface-baidu-ernie-5-5-flash-base",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T04:31:42.386Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

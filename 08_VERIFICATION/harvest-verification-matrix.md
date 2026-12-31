@@ -23016,3 +23016,5 @@
 | `CYCLE-20261231-WU7J` | `2026-12-31T04:15:49.231Z` | `unsloth/Qwen3.8-Flash-Next-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-qwen3.8-flash-next-gguf-learnings.md` | Yes (`cbbda017...`) |
 | `CYCLE-20261231-X69R` | `2026-12-31T04:16:04.863Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16727` | Yes (`30e75074...`) |
 | `CYCLE-2026-12-31-PROJ-EVOLVE` | `2026-12-31T04:16:37.132Z` | `hf-vllm-sr-mobius-1-flash` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-F2E8851A` [Domain D] | Yes (`6bb1027b...`) |
+| `CYCLE-20261231-GW5I` | `2026-12-31T04:31:24.870Z` | `baidu/ERNIE-5.5-Flash-Base` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baidu-ernie-5.5-flash-base-learnings.md` | Yes (`3c31c1ae...`) |
+| `CYCLE-20261231-H9KK` | `2026-12-31T04:31:42.260Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16728` | Yes (`36b68b5a...`) |

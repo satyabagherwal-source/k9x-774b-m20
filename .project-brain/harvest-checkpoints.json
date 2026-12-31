@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-31T04:16:04.878Z",
+  "last_updated": "2026-12-31T04:31:42.390Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "3456922d7b0866c0a8b17325d12f933e88b2b46cd18c4c91b5d7d22ab8c66336",
-      "verified_at": "2026-12-31T03:26:29.688Z",
+      "content_hash": "36b68b5ab527b880959ac3b3b7b66c44aaae23a35500621c5f93a8ed624b3e0c",
+      "verified_at": "2026-12-31T04:31:42.390Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-31T03:26:29.688Z"
+      "last_updated": "2026-12-31T04:31:42.390Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -18186,14 +18186,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-baidu-ernie-5-5-flash-base",
-      "content_hash": "accbbafae9eda0a16a74bc9810c177df702f7fa73de4138b878883da667c5821",
-      "verified_at": "2026-12-22T23:56:59.139Z",
+      "content_hash": "3c31c1aef8a7b81e0e3b82be38ff3eca176e85c178962810fa68a626bf4abe9a",
+      "verified_at": "2026-12-31T04:31:24.887Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T23:56:59.139Z"
+      "last_updated": "2026-12-31T04:31:24.887Z"
     },
     "github/squad": {
       "repository": "github/squad",
