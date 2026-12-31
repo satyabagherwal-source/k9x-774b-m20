@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "30ee721a",
+    "sourceVersion": "95336288",
     "license": "NOASSERTION",
-    "contentHash": "2d9e07d5366b6ddc8cc39deb7b017566e7615b550ffc710034147ca83e881fd1",
-    "lastHarvestedAt": "2026-12-31T02:49:03.448Z",
+    "contentHash": "a1574587528270bdc901e232fbd55878734bd529dda406408e7e2aef71e0b48d",
+    "lastHarvestedAt": "2026-12-31T12:00:38.760Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -5773,10 +5773,10 @@
     "repository": "NVIDIA/cuda-rust",
     "platform": "github",
     "sourceUrl": "https://github.com/NVIDIA/cuda-rust",
-    "sourceVersion": "bf327fe5",
+    "sourceVersion": "8a1eb30c",
     "license": "Apache-2.0",
-    "contentHash": "cc1c2c94107fef3d88a8a595a7ecadfc4a015ff857ecce15a4f1664ad9c4e46f",
-    "lastHarvestedAt": "2026-12-29T10:40:45.508Z",
+    "contentHash": "8b947b6aafb3b904e66e359499ab0ab103c06350e866478c2af0efb9f2e1c558",
+    "lastHarvestedAt": "2026-12-31T12:00:26.928Z",
     "learningId": "learn-github-nvidia-cuda-rust"
   },
   "typestack-routing-controllers": {
@@ -12445,8 +12445,8 @@
     "sourceUrl": "https://huggingface.co/thinkingmachines/Inkling-2-Small",
     "sourceVersion": "hf-thinkingmachines-inkling-2-small",
     "license": "Open-Source",
-    "contentHash": "c0a19b42c8c85460b6714205b0e3e03071eb6c143ac117f67a0a8faf78e3f162",
-    "lastHarvestedAt": "2026-12-23T05:07:26.335Z",
+    "contentHash": "069c4732bb00a4b94cd60d10cfc9dce27dc50d3759cb2e05687a046c8fa3b899",
+    "lastHarvestedAt": "2026-12-31T12:00:44.596Z",
     "learningId": "learn-huggingface-thinkingmachines-inkling-2-small"
   },
   "tuist-tuist": {
@@ -15653,10 +15653,10 @@
     "repository": "XiaochangXu/AVBox",
     "platform": "github",
     "sourceUrl": "https://github.com/XiaochangXu/AVBox",
-    "sourceVersion": "e2b69b60",
+    "sourceVersion": "5e94cd5c",
     "license": "AGPL-3.0",
-    "contentHash": "4abb37d7172921cab005aa76db53011deb90ff18acbb217ffd1d2aeddf00409e",
-    "lastHarvestedAt": "2026-12-27T06:23:17.225Z",
+    "contentHash": "dc771269a4b2aea8a88d28008582428f2ba3740f752ae475c1b32792b3a5ca80",
+    "lastHarvestedAt": "2026-12-31T12:00:31.250Z",
     "learningId": "learn-github-xiaochangxu-avbox"
   },
   "albert-weasker-niubigeo": {

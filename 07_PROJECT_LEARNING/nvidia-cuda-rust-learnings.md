@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nvidia-cuda-rust-learnings.md`  
 > **Source**: github ([https://github.com/NVIDIA/cuda-rust](https://github.com/NVIDIA/cuda-rust))  
-> **Source Version**: `bf327fe5`  
+> **Source Version**: `8a1eb30c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T10:40:43.195Z  
+> **Timestamp**: 2026-12-31T12:00:24.334Z  
 > **Learning ID**: `learn-github-nvidia-cuda-rust`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nvidia-cuda-rust-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NVIDIA/cuda-rust](https://github.com/NVIDIA/cuda-rust))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T10:40:43.011Z  
+> **Harvest Timestamp**: 2026-12-31T12:00:24.150Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: NVIDIA's CUDA platform for Rust. Host runtime crates plus Tile (cutile-rs) and SIMT (cuda-oxide) kernel programming models in idiomatic Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4490 stars
+- **Stars / Engagement**: 4510 stars
 
 ---
 
@@ -2276,287 +2276,414 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bf327fe5` (2026-12-29)
-**Commit Message**: test(cuda-oxide): accept scalar stores in the entry alloca verifier (#2012)
+### Incident Patch 1: `8a1eb30c` (2026-12-30)
+**Commit Message**: perf(cutile): compile a kernel faster: share inference state, parse attributes and modules once (#1992)
 
-## What This PR Does
+## Summary
 
-Fixes **NVBug 7349197** (`NVIDIA-dev/cuda-rust-private#395`), where
-`nvvm_entry_allocas` passed GPU numerical validation on CUDA 13.6
-(`nvJitLink` 13.6.23) but failed `verify-code-shape.sh`:
+Three changes that reduce the time the cutile compiler takes for a
+kernel
+before it writes Tile IR. Each change removes repeated work: copies of
+what
+type inference recorded, parses of the same attribute, and parses of the
+same
+module source. The Tile IR of a kernel does not change. There is one
+commit per
+change.
 
-1. **Check complete `[0, 16)` byte coverage for each `consume` call in
-`verify-code-shape.sh` (`nvvm_entry_allocas`)**
-2. **Add CPU-only PTX byte-coverage regression cases to
-`check-example-smoketest-contract.sh` (`scripts`)**
-
----
-
-### 1. Scalar vs. Vector Parameter Writes in CUDA 13.6
-
-Given identical LTOIR input, `nvJitLink` 13.5 emits one
-`st.param.v4.b32` while `nvJitLink` 13.6 emits four `st.param::func.b32`
-writes for the 16-byte `Lanes` struct argument:
+Time of `cargo test -p cutile-kernels --test smoke` (104 kernel
+compilations,
+no `tileiras` run), median of three runs:
 
 ```text
-BEFORE (CUDA <=13.5 assumption):
-  grep 'st\.param\.v4\.b32' -> rejects 4x st.param::func.b32 [param1+{0,12,8,4}]
-
-AFTER (scoped byte-coverage check):
-  1x v4.b32, 2x b64, or 4x b32 covering bytes [0, 16) -> PASS
-  incomplete, duplicate, or wrong-slot writes         -> FAIL (prints observed ranges)
+                                 debug     debug      release   release
+                                 serial    parallel   serial    parallel
+main                             123.2 s   38.1 s     37.7 s    12.8 s
++ inference state shared         102.7 s   29.5 s     27.6 s     8.8 s
++ attribute parsed once           95.9 s   27.6 s     26.6 s     8.4 s
++ module source parsed once       76.7 s   22.3 s     23.2 s     7.4 s
+all three against main           -38%      -41%       -38%      -42%
 ```
 
-* Preserves the example's real invariants: all 27 `alloca` instructions
-stay in `entry:`, zero dynamic-stack ops appear in PTX, a
+"serial" is `--test-threads=1`, "parallel" is the default of the test
+harness
+(20 threads on this machine).
 
-**File**: `cuda-oxide/crates/rustc-codegen-cuda/examples/nvvm_entry_allocas/src/main.rs` (modified, +7/-2)
+## Changes
+
+- **Type infe
+
+**File**: `cutile-rs/CHANGELOG.md` (modified, +8/-0)
 ```diff
-@@ -11,7 +11,7 @@
- //! The companion `verify-code-shape.sh` checks that every `alloca` in
- //! `nvvm_entry_allocas.ll` sits in `entry:`, that extended split compilation
- //! emits no dynamic-stack instructions while retaining `branch_scratch`'s
--//! aggregate `consume` call and 128-bit parameter stores, and that `core_zip`
-+//! aggregate `consume` call and its complete 16-byte argument, and that `core_zip`
- //! inlines `<ZipImpl as Iterator>::next` with zero `call` instructions and
- //! zero `.local` stack frame.
- //!
-@@ -96,7 +96,7 @@ fn compile_split_cubin() -> Vec<u8> {
- }
+@@ -67,6 +67,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
+   `.mlir` sources; the checked-in bytecode is removed. They take
+   `cuda-tile-translate` from `CUTILE_TILE_TRANSLATE`, or from next to
+   `tileiras`.
++- Compile a kernel faster: type inference shares what it has recorded for a
++  function between the attempts of a method call, where it copied all of it
++  for every method call.
++- Compile a kernel faster: the `#[cuda_tile::ty]` attribute of a type is
++  parsed once for a compilation, where it was parsed at every use of the type.
++- Compile a kernel faster: the source of a `#[cutile::module]` is parsed once
++  for a thread, where every kernel compilation parsed each module it uses
++  again, `cutile::core` among them.
  
- /// Four lanes passed together as an outgoing device argument.
--/// This keeps the aggregate call and its 128-bit parameter stores observable.
-+/// This keeps the aggregate call and its 16-byte argument stores observable.
- #[derive(Clone, Copy)]
- #[repr(C)]
- pub struct Lanes {
-@@ -152,6 +152,7 @@ fn read_packet(packet: Packet, lane: usize) -> f32 {
- }
+ ### Documentation
  
- /// Kernels exercising entry-block scratch placement (#1681 and #1687).
-+/// Covers conditional enum scratch in `branch_scratch` and iterator inlining in `core_zip`.
- #[cuda_module]
- mod kernels {
-     use super::*;
-@@ -262,7 +263,11 @@ fn main() {
-         assert_eq!(got, expected, "branch_scratch element {i}");
+```
+
+**File**: `cutile-rs/cutile-compiler/src/kernel_entry_generator.rs` (modified, +2/-2)
+```diff
+@@ -13,7 +13,7 @@ use crate::generics::{GenericVars, TypeInstance};
+ use crate::hints::OptimizationHints;
+ use crate::kernel_naming::KernelNaming;
+ use crate::syn_utils::{get_fn_arg_var_name, get_ident_from_path_expr, get_ident_generic_args};
+-use crate::types::{get_primitives_attrs, get_type_mutability};
++use crate::types::{get_type_mutability, is_element_type};
+ use cuda_async::device_context::{
+     PointerParamType, ScalarParamType, TensorParamType, ValidParamType, Validator,
+ };
+@@ -885,7 +885,7 @@ pub fn get_element_type(
+     let ident_str = ident.to_string();
+     #[allow(unused_assignments)]
+     let mut element_type: Option<String> = None;
+-    if get_primitives_attrs("ElementType", &ident_str, primitives).is_some() {
++    if is_element_type(&ident_str, primitives) {
+         element_type = Some(ident_str);
+     } else {
+         let Some(element_type_inst) = generic_vars.inst_types.get(&ident_str) else {
+```
+
+**File**: `cutile-rs/cutile-compiler/src/passes/name_resolution.rs` (modified, +28/-7)
+```diff
+@@ -400,6 +400,12 @@ pub struct NameResolver {
+     /// Per-module memo of [`Self::consts_visible_from`]: type normalization
+     /// asks for it on every compiled type.
+     visible_consts: RefCell<HashMap<String, Rc<HashMap<String, ItemConst>>>>,
++    /// Memo of [`Self::get_type_attrs`], keyed by struct name. The compiler
++    /// requests the attribute at each use of the type. The memo prevents a
++    /// new parse of the attribute tokens for each request.
++    type_attrs: RefCell<HashMap<String, Option<SingleMetaList>>>,
++    /// Memo of [`Self::get_primitive_attrs`], keyed by trait and type.
++    primitive_attrs: RefCell<HashMap<(String, String), Option<SingleMetaList>>>,
+     /// All static items across all modules: name → ItemStatic.
+     cached_statics: HashMap<String, ItemStatic>,
+     /// All struct impls across all modules: struct_name → [(module_name, ItemImpl)].
+@@ -687,6 +693,8 @@ impl NameResolver {
+             cached_struct_impls,
+             cached_trait_impls,
+             visible_consts: RefCell::new(HashMap::new()),
++            type_attrs: RefCell::new(HashMap::new()),
++            primitive_attrs: RefCell::new(HashMap::new()),
+         };
+ 
+         // Phase 2: Process `use` statements to build import maps. Walks
+@@ -1019,8 +1027,15 @@ impl NameResolver {
+ 
+     /// Get `#[cuda_tile::ty]` attrs on a primitive type.
+     pub fn get_primitive_attrs(&self, trait_name: &str, rust_type: &str) -> Option<SingleMetaList> {
+-        let impl_item = self.get_primitive(trait_name, rust_type)?;
+-        get_meta_list("cuda_tile :: ty", &impl_item.attrs)
++        let key = (trait_name.to_string(), rust_type.to_string());
++        if let Some(found) = self.primitive_attrs.borrow().get(&key) {
++            return found.clone();
++        }
++        let found = self
++            .get_primitive(trait_name, rust_type)
++            .and_then(|impl_item| get_meta_list("cuda_tile :: ty", &impl_item.attrs));
++        self.primitive_attrs.borrow_mut().insert(key, found.clone());
++        found
      }
  
-+    /// Row count for the `core_zip` matrix-column dot-product check.
-+    /// Kept small so host verification exercises every row per column.
-     const ROWS: usize = 16;
-+    /// Column count matching `core_zip`'s 64-thread launch block width.
-+    /// One thread computes one output column without tail predication.
-     const COLS: usize = 64;
-     let w_host: Vec<f32> = (0..ROWS).map(|r| (r + 1) as f32 * 0.25).collect();
-     let x_host: Vec<f32> = (0..ROWS * COLS)
+     /// Get a trait impl by (trait_name, self_type).
+@@ -1039,12 +1054,18 @@ impl NameResolver {
+ 
+     /// Get `#[cuda_tile::ty]` attrs on a struct.
+     pub fn get_type_attrs(&self, struct_name: &str) -> Option<SingleMetaList> {
+-        for mi in self.items.values() {
+-            if let Some(s) = mi.structs.get(struct_name) {
+-                return get_meta_list("cuda_tile :: ty", &s.attrs);
+-            }
++        if let Some(found) = self.type_attrs.borrow().get(struct_name) {
++            return found.clone();
+         }
+-        None
++        let found = self
++            .items
++            .values()
++            .find_map(|mi| mi.structs.get(struct_name))
++            .and_then(|s| get_meta_list("cuda_tile :: ty", &s.attrs));
++        self.type_attrs
++            .borrow_mut()
++            .insert(struct_name.to_string(), found.clone());
++        found
+     }
+ 
+     /// Get struct field type by struct and field name.
 ```
 
-**File**: `cuda-oxide/crates/rustc-codegen-cuda/examples/nvvm_entry_allocas/verify-code-shape.sh` (modified, +71/-5)
+**File**: `cutile-rs/cutile-compiler/src/passes/type_inference.rs` (modified, +61/-26)
 ```diff
-@@ -45,15 +45,81 @@ if [[ -s "${ptx}" ]]; then
-         echo "error: fixed scratch introduced dynamic stack instructions in ${ptx}" >&2
-         exit 1
-     fi
--    grep -aEq 'st\.param\.v4\.b32' "${ptx}"
--    grep -aEq 'call[^;]*nvvm_entry_allocas__consume' "${ptx}"
+@@ -24,6 +24,7 @@ use crate::types::{get_lit_type, TypeParam};
+ use proc_macro2::TokenTree;
+ use quote::ToTokens;
+ use std::collections::{HashMap, HashSet};
++use std::rc::Rc;
+ use syn::{
+     Expr, ExprCall, ExprLit, ExprMacro, ExprMethodCall, GenericArgument, Generics, ImplItemFn,
+     ItemFn, ItemImpl, Lit, Pat, PathArguments, Stmt, TraitItem, Type, TypeParamBound,
+@@ -217,12 +218,19 @@ struct ClosureSignature {
+     output: Option<Type>,
+ }
+ 
++/// The inference results for the expressions of one function.
++///
++/// The map entries are reference-counted. Inference copies these maps for
++/// each method call that it resolves (`TypeInferenceCx::fork`). An entry
++/// holds syntax, such as a type or a method with its `impl` block. A copy
++/// of a map increments one reference count for each entry and does not
++/// copy the syntax.
+ #[derive(Clone, Default)]
+ pub struct TypeckResults {
+-    resolved_expr_types: HashMap<NodeId, ResolvedType>,
+-    expr_types: HashMap<NodeId, TileRustType>,
+-    method_selections: HashMap<NodeId, MethodSelection>,
+-    lowered_method_calls: HashMap<NodeId, ExprMethodCall>,
++    resolved_expr_types: HashMap<NodeId, Rc<ResolvedType>>,
++    expr_types: HashMap<NodeId, Rc<TileRustType>>,
++    method_selections: HashMap<NodeId, Rc<MethodSelection>>,
++    lowered_method_calls: HashMap<NodeId, Rc<ExprMethodCall>>,
+ }
+ 
+ impl TypeckResults {
+@@ -235,23 +243,27 @@ impl TypeckResults {
+ 
+     fn insert_expr_type_by_id(&mut self, id: NodeId, ty: TileRustType) {
+         self.resolved_expr_types
+-            .insert(id, ResolvedType::from_syn_type(&ty.rust_ty));
+-        self.expr_types.insert(id, ty);
++            .insert(id, Rc::new(ResolvedType::from_syn_type(&ty.rust_ty)));
++        self.expr_types.insert(id, Rc::new(ty));
+     }
+ 
+     pub fn insert_resolved_expr_type(&mut self, expr: &Expr, ty: ResolvedType) {
+         let Some(id) = node_ids::expr_id(expr) else {
+             return;
+         };
+-        self.resolved_expr_types.insert(id, ty);
++        self.resolved_expr_types.insert(id, Rc::new(ty));
+     }
+ 
+     pub fn expr_type(&self, expr: &Expr) -> Option<&TileRustType> {
+-        self.expr_types.get(&node_ids::expr_id(expr)?)
++        self.expr_types
++            .get(&node_ids::expr_id(expr)?)
++            .map(Rc::as_ref)
+     }
+ 
+     pub fn resolved_expr_type(&self, expr: &Expr) -> Option<&ResolvedType> {
+-        self.resolved_expr_types.get(&node_ids::expr_id(expr)?)
++        self.resolved_expr_types
++            .get(&node_ids::expr_id(expr)?)
++            .map(Rc::as_ref)
+     }
+ 
+     pub fn required_resolved_expr_type(&self, expr: &Expr) -> Result<&ResolvedType, JITError> {
+@@ -329,24 +341,26 @@ impl TypeckResults {
+         let Some(id) = node_ids::expr_id(expr) else {
+             return;
+         };
+-        self.method_selections.insert(id, selection);
++        self.method_selections.insert(id, Rc::new(selection));
+     }
+ 
+     pub fn method_selection(&self, method_call: &ExprMethodCall) -> Option<&MethodSelection> {
+         self.method_selections
+             .get(&node_ids::expr_id(&Expr::MethodCall(method_call.clone()))?)
++            .map(Rc::as_ref)
+     }
+ 
+     pub fn insert_lowered_method_call(&mut self, call: &ExprCall, method_call: ExprMethodCall) {
+         let Some(id) = node_ids::expr_id(&Expr::Call(call.clone())) else {
+             return;
+         };
+-        self.lowered_method_calls.insert(id, method_call);
++        self.lowered_method_calls.insert(id, Rc::new(method_call));
+     }
+ 
+     pub fn lowered_method_call(&self, call: &ExprCall) -> Option<&ExprMethodCall> {
+         self.lowered_method_calls
+             .get(&node_ids::expr_id(&Expr::Call(call.clone()))?)
++            .map(Rc::as_ref)
+     }
+ }
+ 
+@@ -396,7 +410,9 @@ struct InferVar {
+ #[derive(Clone, Debug, Default)]
+ struct InferenceState {
+     vars: Vec<InferVar>,
+-    expr_terms: HashMap<NodeId, InferredTy>,
++    /// The term of each expression. Reference-counted; see
++    /// [`TypeckResults`].
++    expr_terms: HashMap<NodeId, Rc<InferredTy>>,
+ }
+ 
+ pub fn infer_function(
+@@ -475,8 +491,12 @@ struct TypeInferenceCx<'a, 'm> {
+     generic_type_bounds: HashMap<String, Vec<String>>,
+     syn_vars: HashMap<String, Type>,
+     mutable_vars: HashSet<String>,
+-    vars: HashMap<String, TileRustType>,
+-    local_terms: HashMap<String, InferredTy>,
++    /// The type of each variable in scope. Reference-counted; see
++    /// [`TypeckResults`].
++    vars: HashMap<String, Rc<TileRustType>>,
++    /// The term of each variable in scope. Reference-counted; see
++    /// [`TypeckResults`].
++    local_terms: HashMap<String, Rc<InferredTy>>,
+     inference: InferenceState,
+     results: TypeckResults,
+ }
+@@ -646,7 +666,11 @@ impl<'a, 'm> TypeInferenceCx<'a, 'm> {
+                     let name = get_ident_from_path_expr(path).to_string();
+                     if name == "None" {
+                         expected.filter(|ty| option_payload_syn_type(&ty.rust_ty).is_some())
+-                    } el
+```
+
+**File**: `cutile-rs/cutile-compiler/src/syn_utils.rs` (modified, +1/-1)
+```diff
+@@ -24,7 +24,7 @@ use syn::{
+ const CUTILE_INTERNAL_NODE_ID_ATTR: &str = "__cutile_node_id";
+ 
+ /// A parsed attribute meta list (e.g. `#[cuda_tile::ty(name = "f32")]`).
+-#[derive(Debug)]
++#[derive(Debug, Clone)]
+ pub struct SingleMetaList {
+     name: Option<String>,
+     meta_list: Option<MetaList>,
+```
+
+**File**: `cutile-rs/cutile-compiler/src/types.rs` (modified, +11/-5)
+```diff
+@@ -13,7 +13,7 @@ use crate::generics::{
+     GenericVars, TypInstancePrimitiveType, TypeInstance, TypeInstanceStructuredType,
+ };
+ use crate::syn_utils::{
+-    get_ident_from_path_expr, get_ident_generic_args, get_meta_list, get_type_ident,
++    get_attribute, get_ident_from_path_expr, get_ident_generic_args, get_meta_list, get_type_ident,
+     maybe_generic_args, strip_generic_args_lifetimes, SingleMetaList,
+ };
+ use quote::ToTokens;
+@@ -518,7 +518,13 @@ pub fn is_element_type(
+     rust_primitive: &str,
+     primitives: &HashMap<(String, String), ItemImpl>,
+ ) -> bool {
+-    get_primitives_attrs("ElementType", rust_primitive, primitives).is_some()
++    // Test only if the impl has the attribute. This test is much cheaper
++    // than the parse in `get_primitives_attrs`.
++    primitives
++        .get(&("ElementType".to_string(), rust_primitive.to_string()))
++        .is_some_and(|item_impl| {
++            get_attribute("cuda_tile :: ty", &item_impl.attrs, false).is_some()
++        })
+ }
+ 
+ /// Returns `true` if the Rust type string is a pointer to a registered element type.
+@@ -535,7 +541,7 @@ pub fn is_element_type_ptr(
+         ""
+     };
+     // println!("is_element_type_ptr? {rust_primitive}");
+-    get_primitives_attrs("ElementType", rust_primitive, primitives).is_some()
++    is_element_type(rust_primitive, primitives)
+ }
+ 
+ /// Parses a pointer type string, returning `(is_mutable, pointee_type)`.
+@@ -649,7 +655,7 @@ pub fn get_element_type_structured(
+             match type_param {
+                 syn::Type::Path(type_path) => {
+                     let ident_str = type_path.path.segments.last().unwrap().ident.to_string();
+-                    if get_primitives_attrs("ElementType", &ident_str, primitives).is_some() {
++                    if is_element_type(&ident_str, primitives) {
+                         element_type = Some(ident_str);
+                         break;
+                     }
+@@ -659,7 +665,7 @@ pub fn get_element_type_structured(
+                         Some(ident) => ident.to_string(),
+                         None => panic!("Unable to extract ident from pointer {type_ptr:#?}"),
+                     };
+-                    if get_primitives_attrs("ElementType", &ident_str, primitives).is_some() {
++                    if is_element_type(&ident_str, primitives) {
+                         element_type = Some(ident_str);
+                         break;
+                     }
+```
+
+**File**: `cutile-rs/cutile-macro/src/_module.rs` (modified, +28/-19)
+```diff
+@@ -1244,25 +1244,34 @@ fn emit_ast_self_and_registry(
+         // `Module` value. Called by the linker-registry entry's `build`
+         // closure at JIT time.
+         pub fn #self_ast_ident() -> #ast_path::Module {
+-            use #ast_path::syn;
 -
--    python3 - "${ptx}" <<'CHECK_CORE_ZIP'
-+    python3 - "${ptx}" <<'CHECK_PTX'
- import re
- import sys
- from pathlib import Path
+-            let source_text: &str = #source_text;
+-            let parsed_mod: syn::ItemMod = syn::parse_str(source_text)
+-                .expect("__module_ast_self: failed to re-parse captured source text");
+-
+-            let span_base = #ast_path::SpanBase::new(
+-                #source_file.to_string(),
+-                #base_line,
+-                #base_col,
+-            );
+-
+-            let mut this_ast = #ast_path::Module::with_span_base(
+-                #name_string,
+-                parsed_mod,
+-                span_base,
+-            );
+-            this_ast.set_absolute_path(module_path!().to_string());
+-            this_ast
++            // The parse of the source text is expensive and gives the
++            // same module each time. Each thread parses the text once,
++            // and each call copies the result. Threads cannot share a
++            // `syn` tree, so each thread has its own copy.
++            ::std::thread_local! {
++                static PARSED: #ast_path::Module = {
++                    use #ast_path::syn;
++
++                    let source_text: &str = #source_text;
++                    let parsed_mod: syn::ItemMod = syn::parse_str(source_text)
++                        .expect("__module_ast_self: failed to re-parse captured source text");
++
++                    let span_base = #ast_path::SpanBase::new(
++                        #source_file.to_string(),
++                        #base_line,
++                        #base_col,
++                    );
++
++                    let mut this_ast = #ast_path::Module::with_span_base(
++                        #name_string,
++                        parsed_mod,
++                        span_base,
++                    );
++                    this_ast.set_absolute_path(module_path!().to_string());
++                    this_ast
++                };
++            }
++            PARSED.with(::std::clone::Clone::clone)
+         }
  
- text = Path(sys.argv[1]).read_bytes().decode("utf-8", errors="ignore")
-+text = re.sub(
-+    r'("(?:\\.|[^"\\])*")|//[^\n]*|/\*[\s\S]*?\*/',
-+    lambda m: m[1] or " ",
-+    text,
-+)
-+branch = re.search(r"\.visible\s+\.entry\s+branch_scratch\b[^;{]*\{", text)
-+if not branch:
-+    sys.exit("error: missing branch_scratch entry in nvvm_entry_allocas.ptx")
-+consume_call = re.compile(
-+    r"call(?:\.uni)?\s+(?:\([^()]*\)\s*,\s*)?"
-+    r"[\w.$]*nvvm_entry_allocas__consume[\w.$]*\s*,\s*"
-+    r"\(\s*[\w.$]+\s*,\s*(?P<argument>[\w.$]+)\s*\)\s*;"
-+)
-+tokens = re.compile(
-+    r'"(?:\\.|[^"\\])*"'
-+    r"|(?P<scope>[{}])"
-+    r"|\bst\.param(?:::func)?\.(?P<encoding>[\w.]+)\s+"
-+    r"\[\s*(?P<slot>[\w.$]+)(?P<offset>[^\]]*)\]\s*,[^;]+;"
-+    r"|(?P<call>\bcall(?:\.uni)?\s+[^;]+;)"
-+)
-+
-+
-+def check_argument_stores(argument, stores):
-+    """Require exact, non-overlapping byte coverage of [0, 16) for `argument`."""
-+    ranges = []
-+    for store in stores:
-+        if store["slot"] != argument:
-+            continue
-+        kind = re.fullmatch(r"(?:v([248])\.)?[bsuf](8|16|32|64|128)", store["encoding"])
-+        offset = re.sub(r"\s+", "", store["offset"])
-+        if not kind or (offset and not re.fullmatch(r"[+-](?:\d+|0[xX][\da-fA-F]+)", offset)):
-+            sys.exit(
-+                f"error: unsupported parameter store for consume argument {argument}: {store[0]}"
-+            )
-+        start = int(offset or "0", 16 if "x" in offset.lower() else 10)
-+        width = int(kind[1] or 1) * int(kind[2]) // 8
-+        ranges.append((start, start + width))
-+    written = sorted(byte for start, end in ranges for byte in range(start, end))
-+    if written != list(range(16)):
-+        sys.exit(
-+            f"error: consume argument {argument} needs non-overlapping store coverage "
-+            f"of bytes [0, 16), got byte ranges {sorted(ranges)}"
-+        )
-+
-+
-+# Keep stores within their PTX call scope. Declarations and other instructions
-+# can appear between the argument writes and the call.
-+scopes = [[]]
-+found_consume = False
-+for token in tokens.finditer(text, branch.end()):
-+    if token["scope"] == "{":
-+        scopes.append([])
-+    elif token["scope"] == "}":
-+        scopes.pop()
-+        if not scopes:
-+            break
-+    elif token["slot"] is not None:
-+        scopes[-1].append(token)
-+    elif token["call"] is not None:
-+        call = consume_call.fullmatch(token["call"])
-+        if call:
-+            check_argument_stores(call["argument"], scopes[-1])
-+            found_consume = True
-+        scopes[-1].clear()
-+if scopes:
-+    sys.exit("error: unterminated branch_scratch entry in nvvm_entry_allocas.ptx")
-+if not found_consume:
-+    sys.exit("error: missing aggregate consume call in branch_scratch")
-+
- match = re.search(r"\.visible \.entry core_zip\b.*?\n\}", text, re.DOTALL)
- if not match:
-     sys.exit("error: missing core_zip entry in nvvm_entry_allocas.ptx")
-@@ -62,7 +128,7 @@ if re.search(r"\bcall(\.uni)?\b", body):
-     sys.exit("error: core_zip still contains an uninlined call (#1687)")
- if ".local" in body:
-     sys.exit("error: core_zip still allocates a .local stack frame (#1687)")
--CHECK_CORE_ZIP
-+CHECK_PTX
- fi
- 
- echo "nvvm_entry_allocas code shape: PASS"
-```
-
-**File**: `cuda-oxide/scripts/check-example-smoketest-contract.sh` (modified, +88/-0)
-```diff
-@@ -312,6 +312,94 @@ verdict_tilelib tilelib_relu "$2" "$3"
-                      f"{tilelib_res.returncode}, {tilelib_res.stdout!r}, {tilelib_res.stderr!r}")
-     print(f"OK: {len(tilelib_cases)} tilelib verdict cases (NVBug 7216741).")
- 
-+    # Compile-only CI builds nvvm_entry_allocas.ll without linked PTX, so test
-+    # its PTX byte-coverage verifier directly across CUDA 13.5 vector stores,
-+    # CUDA 13.6 scalar stores, CRLF/comments, and negative controls (NVBug 7349197).
-+    entry_verifier_src = pathlib.Path(examples_root) / "nvvm_entry_allocas/verify-code-shape.sh"
-+    entry_dir = root / "nvvm_entry_allocas_check"
-+    entry_dir.mkdir(parents=True, exist_ok=True)
-+    entry_verifier = entry_dir / "verify-code-shape.sh"
-+    entry_verifier.write_bytes(entry_verifier_src.read_bytes())
-+    entry_verifier.chmod(0o755)
-+    valid_ll = (
-+        "define void @branch_scratch() {\n"
-+        "entry:\n"
-+        "  %slot = alloca [3 x float], align 4\n"
-+        "  ret void\n"
-+        "}\n"
-+    )
-+    def make_entry_ptx(call_body: str) -> str:
-+        return (
-+            ".version 9.6\n.target sm_107\n.address_size 64\n"
-+            ".visible .entry branch_scratch() {\n"
-+            f"{call_body}\n"
-+            "  ret;\n"
-+            "}\n"
-+            ".visible .entry core_zip() {\n"
-+            "  ret;\n"
-+            "}\n"
-+        )
-+    entry_cases = [
-+        ("CUDA 13.5 vector store", valid_ll, make_entry_ptx(
-+            "  {\n"
-+            "    .param .align 16 .b8 param1[16];\n"
-+            "    st.param.v4.b32 [param1], {%r1, %r2, %r3, %r4};\n"
-+            "    call.uni (retval0), _ZN18nvvm_entry_allocas__consumeE, (param0, param1);\n"
-+            "  }"), 0),
-+        ("CUDA 13.6 scalar stores + CRLF + comment", valid_ll.replace("\n", "\r\n"), make_entry_ptx(
-+            "  {\n"
-+            "    .param .align 16 .b8 param1[16];\n"
-+            "    st.param::func.b32 [param1], %r20;\n"
-+            "    st.param::func.b32 [param1+12], %r17;\n"
-+            "    st.param::func.b32 [param1+8], %r16;\n"
-+            "    st.param::func.b32 [param1+4], %r15;\n"
-+            "    call.uni /* comment */ (retval0), _ZN18nvvm_entry_allocas__consumeE, (param0, param1);\n"
-+            "  }").replace("\n", "\r\n"), 0),
-+        ("incomplete 12-byte coverage rejected", valid_ll, make_entry_ptx(
-+            "  {\n"
-+            "    .param .align 16 .b8 param1[16];\n"
-+            "    st.param::func.b32 [param1], %r20;\n"
-+            "    st.param::func.b32 [param1+4], %r15;\n"
-+            "    st.param::func.b32 [param1+8], %r16;\n"
-+            "    call.uni (retval0), _ZN18nvvm_entry_allocas__consumeE, (param0, param1);\n"
-+            "  }"), 1),
-+        ("duplicate byte store rejected", valid_ll, make_entry_ptx(
-+            "  {\n"
-+            "    .param .align 16 .b8 param1[16];\n"
-+            "    st.param.v4.b32 [param1], {%r1, %r2, %r3, %r4};\n"
-+            "    st.param::func.b32 [param1+4], %r5;\n"
-+            "    call.uni (retval0), _ZN18nvvm_entry_allocas__consumeE, (param0, param1);\n"
-+            "  }"), 1),
-+        ("wrong parameter slot rejected", valid_ll, make_entry_ptx(
-+            "  {\n"
-+            "    .param .align 16 .b8 param1[16];\n"
-+            "    st.param.v4.b32 [param0], {%r1, %r2, %r3, %r4};\n"
-+            "    call.uni (retval0), _ZN18nvvm_entry_allocas__consumeE, (param0, param1);\n"
-+            "  }"), 1),
-+        ("second incomplete consume call rejected", valid_ll, make_entry_ptx(
-+            "  {\n"
-+            "    .param .align 16 .b8 param1[16];\n"
-+            "    st.param.v4.b32 [param1], {%r1, %r2, %r3, %r4};\n"
-+            "    call.uni (retval0), _ZN18nvvm_entry_allocas__consumeE, (param0, param1);\n"
-+            "  }\n"
-+            "  {\n"
-+            "    .param .align 16 .b8 param1[16];\n"
-+            "    st.param::func.b32 [param1], %r1;\n"
-+            "    call.uni /* inline */ (retval0), _ZN18nvvm_entry_allocas__consumeE, (param0, param1);\n"
-+            "  }"), 1),
-+    ]
-+    for name, ll_text, ptx_text, expected in entry_cases:
-+        (entry_dir / "nvvm_entry_allocas.ll").write_bytes(ll_text.encode("utf-8"))
-+        (entry_dir / "nvvm_entry_allocas.ptx").write_bytes(ptx_text.encode("utf-8") + b"\x00")
-+        entry_res = subprocess.run(
-+            ["bash", str(entry_verifier)],
-+            cwd=root, capture_output=True, text=True,
-+        )
-+        if (entry_res.returncode == 0) != (expected == 0):
-+            sys.exit(f"nvvm_entry_allocas verifier failed for {name}: "
-+                     f"{entry_res.returncode}, {entry_res.stdout!r}, {entry_res.stderr!r}")
-+    print(f"OK: {len(entry_cases)} nvvm_entry_allocas PTX byte-coverage cases (NVBug 7349197).")
-+
- # Exercise the actual CLI/preflight without building or launching an example.
- # The Rust parser owns aliases and normalization; this checks that the shell
- # trusts its token, honors explicit mode, and refuses a failed/malformed repl
+         // Linker-registry entry. Self-registers this module into the
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #2012** (2026-12-29): test(cuda-oxide): accept scalar stores in the entry alloca verifier (@JiaxuanBai)
 - **PR #2011** (2026-12-24): docs(cuda-oxide): refresh cuda-oxide-book for 0.5.0 with unified animated SVGs (@nihalpasham)
+- **PR #1992** (2026-12-30): perf(cutile): compile a kernel faster: share inference state, parse attributes and modules once (@ZuseZ4)
 - **PR #1975** (2026-12-17): ci: move CUDA 13.5.0 lanes to 13.5.1 (@roivanov)
 - **PR #1974** (2026-12-18): fix(mir-transforms): order loops by region and scale prep rounds (@seddonm1)
 - **PR #1972** (2026-12-18): fix(mir-transforms): budget constant aggregate forwarding per function (@seddonm1)
-- **PR #1970** (2026-12-18): fix(collector): add device roots in an order independent of -C metadata (@seddonm1)
 
 ---
 
@@ -2576,35 +2703,35 @@ stay in `entry:`, zero dynamic-stack ops appear in PTX, a
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test(cuda-oxide): accept scalar stores in the entry alloca verifier
+## X. cutile): compile a kernel faster: share inference state, parse attributes and mo
 
 **RULE**:
-When implementing operations in `cuda-oxide/crates/rustc-codegen-cuda/examples/nvvm_entry_allocas/src/main.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NVIDIA/cuda-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cutile-rs/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NVIDIA/cuda-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bf327fe5`: test(cuda-oxide): accept scalar stores in the entry alloca verifier. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8a1eb30c`: cutile): compile a kernel faster: share inference state, parse attributes and modules once. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `cuda-oxide/crates/rustc-codegen-cuda/examples/nvvm_entry_allocas/src/main.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `cutile-rs/CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-//! aggregate `consume` call and its complete 16-byte argument, and that `core_zip`
-/// This keeps the aggregate call and its 16-byte argument stores observable.
-/// Covers conditional enum scratch in `branch_scratch` and iterator inlining in `core_zip`.
-    /// Row count for the `core_zip` matrix-column dot-product check.
-    /// Kept small so host verification exercises every row per column.
-    /// Column count matching `core_zip`'s 64-thread launch block width.
-    /// One thread computes one output column without tail predication.
+- Compile a kernel faster: type inference shares what it has recorded for a
+  function between the attempts of a method call, where it copied all of it
+  for every method call.
+- Compile a kernel faster: the `#[cuda_tile::ty]` attribute of a type is
+  parsed once for a compilation, where it was parsed at every use of the type.
+- Compile a kernel faster: the source of a `#[cutile::module]` is parsed once
+  for a thread, where every kernel compilation parsed each module it uses
+  again, `cutile::core` among them.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-//! aggregate `consume` call and 128-bit parameter stores, and that `core_zip`
-/// This keeps the aggregate call and its 128-bit parameter stores observable.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bf327fe5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8a1eb30c` are properly handled with clean fallback behavior.

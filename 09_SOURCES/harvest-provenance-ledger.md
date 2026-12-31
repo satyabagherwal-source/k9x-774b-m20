@@ -23124,3 +23124,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-facebook-dinov3-vitl16-pretrain-lvd1689m` | `https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m` | `hf-faceboo` | Multi-dimensional audit evidence | 2026-12-31T11:07:16.244Z |
 | `learn-huggingface-facebook-sam-3d-body-dinov3` | `https://huggingface.co/facebook/sam-3d-body-dinov3` | `hf-faceboo` | Multi-dimensional audit evidence | 2026-12-31T11:29:04.392Z |
 | `learn-huggingface-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf` | `https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF` | `hf-huihui-` | Multi-dimensional audit evidence | 2026-12-31T11:45:20.233Z |
+| `learn-github-nvidia-cuda-rust` | `https://github.com/NVIDIA/cuda-rust` | `8a1eb30c` | Multi-dimensional audit evidence | 2026-12-31T12:00:26.928Z |
+| `learn-github-xiaochangxu-avbox` | `https://github.com/XiaochangXu/AVBox` | `5e94cd5c` | Multi-dimensional audit evidence | 2026-12-31T12:00:31.250Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `95336288` | Multi-dimensional audit evidence | 2026-12-31T12:00:38.760Z |
+| `learn-huggingface-thinkingmachines-inkling-2-small` | `https://huggingface.co/thinkingmachines/Inkling-2-Small` | `hf-thinkin` | Multi-dimensional audit evidence | 2026-12-31T12:00:44.596Z |
+| `learn-dom-d-778c628a` | `project://xiaochangxu-avbox` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xiaochangxu-avbox-learnings.md` | 2026-12-31T12:01:29.183Z |

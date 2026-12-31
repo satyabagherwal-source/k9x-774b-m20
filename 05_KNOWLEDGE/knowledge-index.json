@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-31T11:45:32.745Z",
+  "last_updated": "2026-12-31T12:01:30.505Z",
   "total_verified_learnings": 9460,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43341,
+  "total_items": 43346,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114662,10 +114662,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "30ee721a",
-      "content_hash": "41192ee6cd35d3e54408697b5f1d76b3cd055b526992f02333af4e34dab02b77",
+      "source_version": "95336288",
+      "content_hash": "90f97c57e2b2b99d9af916061709f8959dcedaf05390e2dfe739a8b0690ffe56",
       "domain_letter": "H",
-      "persisted_at": "2026-12-31T02:49:04.223Z"
+      "persisted_at": "2026-12-31T12:00:39.754Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114674,10 +114674,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "30ee721a",
-      "content_hash": "b51f302b3d8118cf672d1f93b070eb6f4a984a93faa6d1f45be33cead5a70daf",
+      "source_version": "95336288",
+      "content_hash": "40d66bdfff91edbd7954b539ead020ae9d4b141def575dbc7216386627d2911b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T02:49:04.563Z"
+      "persisted_at": "2026-12-31T12:00:40.223Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -219819,8 +219819,8 @@
       "slug": "nvidia-cuda-rust",
       "platform": "github",
       "source_url": "https://github.com/NVIDIA/cuda-rust",
-      "source_version": "bf327fe5",
-      "content_hash": "cc1c2c94107fef3d88a8a595a7ecadfc4a015ff857ecce15a4f1664ad9c4e46f",
+      "source_version": "8a1eb30c",
+      "content_hash": "8b947b6aafb3b904e66e359499ab0ab103c06350e866478c2af0efb9f2e1c558",
       "dossier_path": "07_PROJECT_LEARNING/nvidia-cuda-rust-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nvidia-cuda-rust-learnings.md",
       "promoted_rules": [
@@ -219933,6 +219933,11 @@
           "number": 16416,
           "title": "test(cuda-oxide): accept scalar stores in the entry alloca verifier",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16783,
+          "title": "compile a kernel faster: share inference state, parse attributes and mo",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -219940,7 +219945,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T10:40:44.982Z",
+      "verified_at": "2026-12-31T12:00:25.996Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219982,10 +219987,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nvidia-cuda-rust-technical-construction-intelligence-nvidia-cuda-rust-core-invar.md",
       "title": "Technical Construction Intelligence: NVIDIA/cuda-rust Core Invariants",
       "repository": "NVIDIA/cuda-rust",
-      "source_version": "bf327fe5",
-      "content_hash": "7750091235fe34d705663b08481d8141c2d79738518f035df7845df7636283e8",
+      "source_version": "8a1eb30c",
+      "content_hash": "e580fde12947015b1a8d3072d0303637aa4a7cdfe9aeafdd4b686b81bc17c96a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T10:40:46.571Z"
+      "persisted_at": "2026-12-31T12:00:28.026Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nvidia-cuda-rust": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nvidia-cuda-rust",
@@ -219994,10 +219999,10 @@
       "relative_path": "08_VERIFICATION/nvidia-cuda-rust-verification-protocol-empirical-defect-shield-for-nvidia-cuda-r.md",
       "title": "Verification Protocol: Empirical Defect Shield for NVIDIA/cuda-rust",
       "repository": "NVIDIA/cuda-rust",
-      "source_version": "bf327fe5",
-      "content_hash": "6bb0329f53ef3b22b613f4b9fc452b59a38ed249906fc720ae2b68a230a25384",
+      "source_version": "8a1eb30c",
+      "content_hash": "f993d72e5b40abb9b85bd0f7d45d1cb2616ee96cc31faa5512852a3fe9ecf8e0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T10:40:47.094Z"
+      "persisted_at": "2026-12-31T12:00:28.495Z"
     },
     "learn-github-infinitered-reactotron": {
       "learning_id": "learn-github-infinitered-reactotron",
@@ -220636,9 +220641,9 @@
       "title": "Technical Construction Intelligence: nvidia-cuda-rust-learnings Core Invariants",
       "repository": "nvidia-cuda-rust-learnings",
       "source_version": "HEAD",
-      "content_hash": "9d840652a3b972f938572cec036ebb836603c20a51a0242997b8c938feacbad6",
+      "content_hash": "26b73bd172e65ef7a84ab0eeb4372a467453876d1fd5f8ac1bec8e61bd30d5cf",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T10:41:04.644Z"
+      "persisted_at": "2026-12-31T12:00:49.849Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nvidia-cuda-rust-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nvidia-cuda-rust-learnings",
@@ -220648,9 +220653,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nvidia-cuda-rust-learnings",
       "repository": "nvidia-cuda-rust-learnings",
       "source_version": "HEAD",
-      "content_hash": "a6f3da7a3cb7a2c5ab4da24c501424a6c1962efefa21e7e923d8fdc5a1607ba7",
+      "content_hash": "07966d01ce13991961cc4c6da08c9532d24442c1309773750e55d7971a059030",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T10:41:05.076Z"
+      "persisted_at": "2026-12-31T12:00:50.278Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baai-bge-m3-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-baai-bge-m3-learnings-core-invariants",
@@ -226300,8 +226305,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "30ee721a",
-      "content_hash": "2d9e07d5366b6ddc8cc39deb7b017566e7615b550ffc710034147ca83e881fd1",
+      "source_version": "95336288",
+      "content_hash": "a1574587528270bdc901e232fbd55878734bd529dda406408e7e2aef71e0b48d",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -226984,6 +226989,11 @@
           "number": 16720,
           "title": "keep busy neighbours protected when shedding connections",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16784,
+          "title": "refuse related fetches of banned contracts up front",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226991,7 +227001,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-31T02:49:02.968Z",
+      "verified_at": "2026-12-31T12:00:38.150Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -307756,7 +307766,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/thinkingmachines/Inkling-2-Small",
       "source_version": "hf-thinkingmachines-inkling-2-small",
-      "content_hash": "c0a19b42c8c85460b6714205b0e3e03071eb6c143ac117f67a0a8faf78e3f162",
+      "content_hash": "069c4732bb00a4b94cd60d10cfc9dce27dc50d3759cb2e05687a046c8fa3b899",
       "dossier_path": "07_PROJECT_LEARNING/hf-thinkingmachines-inkling-2-small-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-thinkingmachines-inkling-2-small-learnings.md",
       "promoted_rules": [],
@@ -307765,7 +307775,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T05:07:25.837Z",
+      "verified_at": "2026-12-31T12:00:43.994Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -307782,9 +307792,9 @@
       "title": "Research & Knowledge Intelligence: thinkingmachines/Inkling-2-Small Core Invariants",
       "repository": "thinkingmachines/Inkling-2-Small",
       "source_version": "hf-thinkingmachines-inkling-2-small",
-      "content_hash": "a028403bcd218f9dab04cbfa6232ebedc728362c16b89cf44540bc343a0f9d46",
+      "content_hash": "599ccff309462820a88f8dc180f0d0694b6043dd5f5efcddb724a6f4ae07a1e3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T05:07:26.914Z"
+      "persisted_at": "2026-12-31T12:00:45.093Z"
     },
     "rule-9046": {
       "learning_id": "rule-9046",
@@ -307896,9 +307906,9 @@
       "title": "Research & Knowledge Intelligence: hf-thinkingmachines-inkling-2-small-learnings Core Invariants",
       "repository": "hf-thinkingmachines-inkling-2-small-learnings",
       "source_version": "HEAD",
-      "content_hash": "b819af8282b0f5ffc60cef6ab01c06d91a2cb63da02cfd5f2457d93d7c95bcc0",
+      "content_hash": "86b83536ff47ba930cb927ba17ef4695fbc9ac3effde16f4418551c560f64b53",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T05:07:48.208Z"
+      "persisted_at": "2026-12-31T12:00:51.335Z"
     },
     "rule-9049": {
       "learning_id": "rule-9049",
@@ -588019,8 +588029,8 @@
       "slug": "xiaochangxu-avbox",
       "platform": "github",
       "source_url": "https://github.com/XiaochangXu/AVBox",
-      "source_version": "e2b69b60",
-      "content_hash": "4abb37d7172921cab005aa76db53011deb90ff18acbb217ffd1d2aeddf00409e",
+      "source_version": "5e94cd5c",
+      "content_hash": "dc771269a4b2aea8a88d28008582428f2ba3740f752ae475c1b32792b3a5ca80",
       "dossier_path": "07_PROJECT_LEARNING/xiaochangxu-avbox-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/xiaochangxu-avbox-learnings.md",
       "promoted_rules": [
@@ -588035,7 +588045,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T06:23:16.643Z",
+      "verified_at": "2026-12-31T12:00:30.715Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -588077,10 +588087,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-xiaochangxu-avbox-research-knowledge-intelligence-xiaochangxu-avbox-core-invaria.md",
       "title": "Research & Knowledge Intelligence: XiaochangXu/AVBox Core Invariants",
       "repository": "XiaochangXu/AVBox",
-      "source_version": "e2b69b60",
-      "content_hash": "70fd88714f0c41a75fca92e260e167b550ed5cfd51527cbeaf9f82f7eac7808a",
+      "source_version": "5e94cd5c",
+      "content_hash": "51eabf932a247c5cfc961e7dc25ff6f97575d965cee47b2c5db8e63605ae4062",
       "domain_letter": "D",
-      "persisted_at": "2026-12-27T06:23:18.246Z"
+      "persisted_at": "2026-12-31T12:00:31.758Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-xiaochangxu-avbox": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-xiaochangxu-avbox",
@@ -588102,9 +588112,9 @@
       "title": "Research & Knowledge Intelligence: xiaochangxu-avbox-learnings Core Invariants",
       "repository": "xiaochangxu-avbox-learnings",
       "source_version": "HEAD",
-      "content_hash": "622ec2cc8af412bba3bc1c1e95848c1e37b8bc1e13100b9a98ecafae01ddde44",
+      "content_hash": "dd62ac0a6c1bff536ee1ce87414726e7d5e95cd0eeddbc862eeac7c0a1873216",
       "domain_letter": "D",
-      "persisted_at": "2026-12-27T06:23:23.610Z"
+      "persisted_at": "2026-12-31T12:01:30.505Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-xiaochangxu-avbox-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-xiaochangxu-avbox-learnings",
@@ -611832,6 +611842,70 @@
       "content_hash": "51f3a9ca20007979d00daecb90e1e62e4cf7485e26e90b0b28ff6f95ddee111d",
       "domain_letter": "H",
       "persisted_at": "2026-12-31T11:45:27.514Z"
+    },
+    "rule-16783": {
+      "learning_id": "rule-16783",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16783,
+      "title": "compile a kernel faster: share inference state, parse attributes and mo",
+      "source_url": "https://github.com/NVIDIA/cuda-rust",
+      "source_version": "8a1eb30c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T12:00:25.996Z"
+    },
+    "candidate_directive-compile-a-kernel-faster-share-inference-state-parse-attributes-and-mo": {
+      "item_id": "candidate_directive-compile-a-kernel-faster-share-inference-state-parse-attributes-and-mo",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ID71-compile-a-kernel-faster-share-inference-state-parse-attributes-and-mo.md",
+      "title": "compile a kernel faster: share inference state, parse attributes and mo",
+      "repository": "NVIDIA/cuda-rust",
+      "source_version": "8a1eb30c",
+      "content_hash": "e520faa5368590afa891d049ccda664ea584662b75764d94905deb0d71434a85",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-31T12:00:27.471Z"
+    },
+    "rule-16784": {
+      "learning_id": "rule-16784",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16784,
+      "title": "refuse related fetches of banned contracts up front",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "95336288",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T12:00:38.150Z"
+    },
+    "candidate_directive-refuse-related-fetches-of-banned-contracts-up-front": {
+      "item_id": "candidate_directive-refuse-related-fetches-of-banned-contracts-up-front",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IMAS-refuse-related-fetches-of-banned-contracts-up-front.md",
+      "title": "refuse related fetches of banned contracts up front",
+      "repository": "freenet/freenet-core",
+      "source_version": "95336288",
+      "content_hash": "5588e6274ec9b118c2f4a930c96a2261248af17b432dbfeb457a115c5fa40080",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T12:00:39.269Z"
+    },
+    "candidate_directive-cutile-compile-a-kernel-faster-share-inference-state-parse-attributes-and-mo": {
+      "item_id": "candidate_directive-cutile-compile-a-kernel-faster-share-inference-state-parse-attributes-and-mo",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IU1R-cutile-compile-a-kernel-faster-share-inference-state-parse-attributes-and-mo.md",
+      "title": "cutile): compile a kernel faster: share inference state, parse attributes and mo",
+      "repository": "nvidia-cuda-rust-learnings",
+      "source_version": "HEAD",
+      "content_hash": "43d2f00e0923c086ebe214fc8669468e044630ced69aecd3d59fbe24b9cf346a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-31T12:00:49.313Z"
     }
   },
   "ai-builder-brain": {

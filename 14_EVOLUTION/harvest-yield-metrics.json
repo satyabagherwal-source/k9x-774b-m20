@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T11:45:20.240Z",
-  "total_cycles_completed": 21645,
-  "total_learnings_persisted": 21645,
-  "total_rules_promoted": 18150,
+  "last_updated": "2026-12-31T12:00:44.604Z",
+  "total_cycles_completed": 21649,
+  "total_learnings_persisted": 21649,
+  "total_rules_promoted": 18152,
   "history": [
-    {
-      "timestamp": "2026-12-30T16:46:01.797Z",
-      "repository": "openbmb/MiniCPM-OCR-1.0",
-      "learningId": "learn-huggingface-openbmb-minicpm-ocr-1-0",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T16:46:10.122Z",
-      "repository": "codewhale-hq/Codewhale",
-      "learningId": "learn-github-codewhale-hq-codewhale",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T16:46:11.028Z",
-      "repository": "react-hook-form/react-hook-form",
-      "learningId": "learn-github-react-hook-form-react-hook-form",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T16:46:15.168Z",
-      "repository": "gardener/gardener",
-      "learningId": "learn-github-gardener-gardener",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-30T16:46:15.975Z",
       "repository": "DefGuard/defguard",
@@ -1403,6 +1375,34 @@
       "repository": "huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF",
       "learningId": "learn-huggingface-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T12:00:26.937Z",
+      "repository": "NVIDIA/cuda-rust",
+      "learningId": "learn-github-nvidia-cuda-rust",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T12:00:31.258Z",
+      "repository": "XiaochangXu/AVBox",
+      "learningId": "learn-github-xiaochangxu-avbox",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T12:00:38.768Z",
+      "repository": "freenet/freenet-core",
+      "learningId": "learn-github-freenet-freenet-core",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T12:00:44.604Z",
+      "repository": "thinkingmachines/Inkling-2-Small",
+      "learningId": "learn-huggingface-thinkingmachines-inkling-2-small",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

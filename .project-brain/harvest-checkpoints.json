@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-31T11:45:20.244Z",
+  "last_updated": "2026-12-31T12:00:44.608Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4416,14 +4416,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-freenet-freenet-core",
-      "content_hash": "2d9e07d5366b6ddc8cc39deb7b017566e7615b550ffc710034147ca83e881fd1",
-      "verified_at": "2026-12-31T02:49:03.457Z",
+      "content_hash": "a1574587528270bdc901e232fbd55878734bd529dda406408e7e2aef71e0b48d",
+      "verified_at": "2026-12-31T12:00:38.772Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-31T02:49:03.457Z"
+      "last_updated": "2026-12-31T12:00:38.772Z"
     },
     "vearch/vearch": {
       "repository": "vearch/vearch",
@@ -8781,14 +8781,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nvidia-cuda-rust",
-      "content_hash": "cc1c2c94107fef3d88a8a595a7ecadfc4a015ff857ecce15a4f1664ad9c4e46f",
-      "verified_at": "2026-12-29T10:40:45.521Z",
+      "content_hash": "8b947b6aafb3b904e66e359499ab0ab103c06350e866478c2af0efb9f2e1c558",
+      "verified_at": "2026-12-31T12:00:26.941Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T10:40:45.521Z"
+      "last_updated": "2026-12-31T12:00:26.941Z"
     },
     "typestack/routing-controllers": {
       "repository": "typestack/routing-controllers",
@@ -18726,14 +18726,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-thinkingmachines-inkling-2-small",
-      "content_hash": "c0a19b42c8c85460b6714205b0e3e03071eb6c143ac117f67a0a8faf78e3f162",
-      "verified_at": "2026-12-23T05:07:26.348Z",
+      "content_hash": "069c4732bb00a4b94cd60d10cfc9dce27dc50d3759cb2e05687a046c8fa3b899",
+      "verified_at": "2026-12-31T12:00:44.607Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T05:07:26.348Z"
+      "last_updated": "2026-12-31T12:00:44.607Z"
     },
     "tuist/tuist": {
       "repository": "tuist/tuist",
@@ -23691,14 +23691,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-xiaochangxu-avbox",
-      "content_hash": "4abb37d7172921cab005aa76db53011deb90ff18acbb217ffd1d2aeddf00409e",
-      "verified_at": "2026-12-27T06:23:17.239Z",
+      "content_hash": "dc771269a4b2aea8a88d28008582428f2ba3740f752ae475c1b32792b3a5ca80",
+      "verified_at": "2026-12-31T12:00:31.262Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T06:23:17.239Z"
+      "last_updated": "2026-12-31T12:00:31.262Z"
     },
     "Albert-Weasker/niubigeo": {
       "repository": "Albert-Weasker/niubigeo",

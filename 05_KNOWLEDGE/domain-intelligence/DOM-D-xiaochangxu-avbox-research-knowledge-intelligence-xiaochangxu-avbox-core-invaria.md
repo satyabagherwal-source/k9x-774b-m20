@@ -4,23 +4,23 @@
 {
   "source_repository": "XiaochangXu/AVBox",
   "source_url": "https://github.com/XiaochangXu/AVBox",
-  "source_version": "e2b69b60",
+  "source_version": "5e94cd5c",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-27T06:23:17.772Z",
+  "timestamp": "2026-12-31T12:00:31.756Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-xiaochangxu-avbox",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [XiaochangXu/AVBox](https://github.com/XiaochangXu/AVBox) (Revision: `e2b69b60`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-27T06:23:17.772Z`  
+> **Provenance**: Harvested from [XiaochangXu/AVBox](https://github.com/XiaochangXu/AVBox) (Revision: `5e94cd5c`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-31T12:00:31.756Z`  
 > **Learning ID**: `learn-github-xiaochangxu-avbox`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 62%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,17 +31,17 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/xiaochangxu-avbox-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/XiaochangXu/AVBox](https://github.com/XiaochangXu/AVBox))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T06:23:14.840Z  
+> **Harvest Timestamp**: 2026-12-31T12:00:30.115Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `XiaochangXu/AVBox`
-- **Description**: 使用 Material Design 3 全新设计的多平台 TVBox
+- **Description**: 使用 Material Design 3 和 COUI 全新设计的多平台 TVBox
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1001 stars
+- **Stars / Engagement**: 1040 stars
 
 ---
 
@@ -56,7 +56,7 @@ The following architectural invariants have been empirically discovered and reco
 #!/usr/bin/env python3
 """PlayState 单一真源门（playstate_gate）。
 
-口径（skill/review/refactor-plan-20261007.md）：
+口径（PlayState 单一状态真源，旧 int 状态面清零）：
 - 判定域 = 与其余门禁一致的全判定域（`app/src/main`、`app/src/python`、`shared/*/src/*Main`），
   避免旧 int 面从 shared 回流；历史脚本只扫 `app/src/main`，此处扩大为全域。
 - 五类旧 int 面模式零命中：`AppPlayerView.STATE_`、`currentPlayState`、`curPlayState`、
@@ -111,6 +111,11 @@ def main():
 if __name__ == "__main__":
     sys.exit(main())
 
+```
+
+### Core Architecture Module: `app/src/main/assets/js/lib/utils.js`
+```
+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
 ```
 
 ### Core Architecture Module: `app/src/main/kotlin/com/github/avbox/osc/api/SearchSourcesState.kt`
@@ -353,32 +358,6 @@ object FileUtils {
     }
 
     @JvmStatic
-    fun readFileToString(path: String, charsetName: String): String {
-        var jsonString = ""
-
-        var ins: BufferedReader? = null
-        try {
-            ins = BufferedReader(InputStreamReader(FileInputStream(File(path)), charsetName))
-            var thisLine: String? = null
-            while (ins.readLine().also { thisLine = it } != null) {
-                jsonString += thisLine
-            }
-            ins.close()
-        } catch (e: IOException) {
-            AppLog.e("FileUtils", e)
-        } finally {
-            if (ins != null) {
-                try {
-                    ins.close()
-                } catch (el: IOException) {
-                    AppLog.d("FileUtils", "close reader failed")
-                }
-            }
-        }
-        return jsonString
-    }
-
-    @JvmStatic
     fun rootPath(): String {
         return PlatformEnv.current().files.externalStorageRoot
     }
@@ -589,7 +568,29 @@ object FileUtils {
         return String.format(Locale.US, "%.2fGB", bytes / 1024.0 / 1024 / 1024)
     }
 
-    private const val EXO_C
+    private const val EXO_CACHE_DIR_NAME = "exo-video-cache"
+
+    private const val PENDING_EXO_CLEAR_FLAG = "clear_exo_cache.pending"
+
+    @JvmStatic
+    fun clearCache() {
+        val cacheDir = getCacheDir()
+        val innerFiles = cacheDir.listFiles()
+        if (innerFiles != null) {
+            for (one in innerFiles) {
+                if (IMAGE_CACHE_DIR == one.name) continue
+                try {
+                    deleteFileTree(one)
+                } catch (e: Exception) {
+                    AppLog.e("FileUtils", e)
+                }
+            }
+        }
+        val externalCachePath = PlatformEnv.current().files.externalCacheDir
+        if (externalCachePath == null) return
+        val files = File(externalCachePath).listFiles() ?: return
+        for (one in files) {
+            if (EXTERNAL_CACHE_KEEP_DIR =
 ```
 
 ### Core Architecture Module: `app/src/main/kotlin/com/github/avbox/osc/player/PlaybackAttemptState.kt`
@@ -734,6 +735,291 @@ data class PlaybackAttemptState(
     }
 }
 
+```
+
+### Core Architecture Module: `app/src/main/kotlin/com/github/avbox/osc/player/PlaybackEngine.kt`
+```
+package com.github.avbox.osc.player
+
+import android.content.Context
+import android.os.Handler
+import android.os.Looper
+import android.webkit.WebView
+import com.github.avbox.osc.bean.VodInfo
+import androidx.appcompat.view.ContextThemeWrapper
+import com.github.avbox.osc.R
+import com.github.avbox.osc.player.core.KernelPlayer
+import com.github.avbox.osc.player.core.PlayerDecodeKind
+import com.github.avbox.osc.player.core.VideoCodecInfo
+import com.github.avbox.osc.player.core.VideoCodecObserver
+import com.github.avbox.osc.player.host.EngineSurfaceRenderViewFactory
+import com.github.avbox.osc.player.host.EngineTextureRenderViewFactory
+import com.github.avbox.osc.player.core.PlayState
+import com.github.avbox.osc.data.settings.PlaybackSettingsStore
+import com.github.avbox.osc.player.usecase.PlayerSwitchUseCase
+import com.github.avbox.osc.util.KVKeys
+import com.github.avbox.osc.util.KV
+import com.github.avbox.osc.util.AppLog
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import org.json.JSONObject
+import java.lang.ref.WeakReference
+import java.util.HashMap
+
+class PlaybackEngine(context: Context) : PlaybackHostApi, VideoCodecObserver {
+
+    private val appContext: Context = context.applicationContext
+
+    private val _videoCodec = MutableStateFlow(VideoCodecInfo())
+
+    val videoCodec: StateFlow<VideoCodecInfo> = _videoCodec.asStateFlow()
+
+    override val codecInfo: VideoCodecInfo
+        get() = _videoCodec.value
+
+    override fun onCodecInitialized(name: String, kind: PlayerDecodeKind) {
+        _videoCodec.update {
+            it.copy(decoderName = name, kind = kind, generation = it.generation + 1)
+        }
+    }
+
+    override fun onCodecReleased() {
+        _videoCodec.update { VideoCodecInfo(generation = it.generation + 1) }
+    }
+
+    private val videoView: PlayerKernelView
+
+    private val controller: PlaybackController = PlaybackController()
+
+    private val headlessView: HeadlessView = HeadlessView()
+
+    private val main: Handler = Handler(Looper.getMainLooper())
+
+    private val stateScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+
+    private val progressSampler: PlaybackProgressSampler = PlaybackProgressSampler(object : PlaybackProgressSampler.Host {
+        override fun playerView(): PlayerKernelView = videoView
+
+        override fun playbackController(): PlaybackController = controller
+
+        override fun isLive(): Boolean = liveMode
+    })
+
+    private val progressSink: BasePlayerView.ProgressSink = object : BasePlayerView.ProgressSink {
+        override fun saveProgress(url: String?, progress: Long) {
+            progressSampler.onSinkSave(url, progress)
+            if (controller.webPlayUrl() != null && progress > 0) {
+                controller.markPlaybackStarted()
+                activeView().hideTipOnUiThread()
+            }
+        }
+
+        override suspend fun getSavedProgress(url: String?): Long {
+            return controller.getSavedProgress(url)
+        }
+    }
+
+    private var pageRef: WeakReference<PlaybackPage>? = null
+    private var handoverRef: WeakReference<PlaybackPage>? = null
+    private var released: Boolean = false
+
+    private var liveMode: Boolean = false
+    private var serviceLostKept: Boolean = false
+    private var serviceLostWasPlaying: Boolean = false
+
+    private val idleRelease: Runnable = Runnable {
+        if (released || liveMode || attachedPage() != null) return@Runnable
+        AppLog.i(TAG + " idle release: no host for " + (IDLE_RELEASE_DELAY_MS / 1000) + "s")
+        release()
+        PlaybackService.onEngineReleased(this@PlaybackEngine)
+    }
+
+    init {
+        AppLog.i(TAG + " engine create")
+        videoView = createPlayerView()
+        controller.attachViewBridge(headlessView)
+        controller.initFetch()
+        controller.initPreload()
+    }
+
+    fun player(): PlayerKernelView = videoView
+
+    fun controller(): PlaybackController = controller
+
+    fun attachedPage(): PlaybackPage? = pageRef?.get()
+
+    fun handoverPage(): PlaybackPage? = handoverRef?.get()
+
+    fun headlessBridge(): PlaybackViewBridge = headlessView
+
+    private fun createPlayerView(): PlayerKernelView {
+        val ctx = ContextThemeWrapper(appContext, R.style.AppTheme_NoActionBar)
+        val view = PlayerKernelView(ctx)
+        view.videoCodecObserver = this
+        view.setRenderViewFactory(
+            if (PlaybackSettingsStore.current.playRender == 1) {
+                EngineSurfaceRenderViewFactory.create()
+            } else {
+                EngineTextureRenderViewFactory.create()
+            }
+        )
+        view.setExoDiskCacheEnabled(true)
+        view.setProgressSink(progressSink)
+        stateScope.launch {
+            view.playStateFlow.collect { playState -> onPlayStateChanged(playState) }
+        }
+        return view
+    }
+
+    private fun onPlayStateChanged(playState: PlayState) {
+        if (released) return
+        progressSampler.onPlayStateChanged(playState)
+        if (playState == PlayState.ERROR) {
+            AppLog.i(
+                "echo-player error: kernel="
+                    + (videoView.mediaPlayer?.javaClass?.simpleName ?: "null")
+                    + " pos=" + videoView.currentPosition
+                    + " started=" + controller.isPlaybackStarted()
+                    + " url=" + controller.webPlayUrl()
+            )
+        }
+        if (playState == PlayState.PLAYING) {
+            if (controller.isConfirmedAudioOnly()) {
+                videoView.hideVideoFrameCover()
+            } else {
+                videoView.showVideoFrame()
+            }
+        }
+        if (liveMode) return
+        if (playState == PlayState.PLAYING) {
+            controller.ensureAudioOnlyRender()
+            controller.onPlayerStateForPreload(playState)
+        }
+        if (playState == PlayState.BUFFERING || playState == PlayState.BUFFERED) {
+            controller.onPlayerStateForPreload(playState)
+        }
+        if (controller.webPlayUrl() != null && controller.isStartedPlayState(playState)) {
+            controller.markPlaybackStarted()
+            if (!released && !videoView.isVideoFrameCleared()) {
+                activeView().hideTipOnUiThread()
+            }
+        }
+        if (controller.handlePlayStateForMusicSession(playState)) {
+            return
+        }
+        val page = attachedPage()
+        if (page != null && !page.isAudioOnlyPage()) {
+            if (playState == PlayState.COMPLETED) {
+                controller.onPlaybackCompleted()
+                return
+            }
+            if (playState == PlayState.ERROR) controller.onKernelPlayError()
+        }
+    }
+
+    fun enterLiveState(): Boolean {
+        if (released || liveMode) return false
+        val page = attachedPage()
+        if (page != null) detach(page)
+        handoverRef = null
+        controller.stopMusicSessionForFailedPlayback()
+        PlaybackService.forceStopSession(appContext)
+        liveMode = true
+        serviceLostKept = false
+        serviceLostWasPlaying = false
+        liveFlag = true
+        cancelIdleRelease()
+        AppLog.i(TAG + " re-enter live state (after vod takeover)")
+        controller.clearSession()
+        controller.clearStartedContent()
+        videoView.setProgressSink(null)
+        videoView.setExoDiskCacheEnabled(false)
+        videoView.release()
+        return true
+    }
+
+    fun enterLive() {
+        if (released) return
+        progressSampler.flushNow()
+        controller.clearSession()
+        controller.clearStartedContent()
+        AppLog.i(TAG + " enter live mode")
+        val page = attachedPage()
+        if (page != null) detach(page)
+        handoverRef = null
+        liveMode = true
+        serviceLostKept = false
+        serviceLostWasPlaying = false
+        liveFlag = true
+        cancelIdleRelease()
+        releasePlayer()
+        videoView.setProgressSink(null)
+        videoView.setExoDiskCacheEnabled(false)
+        videoView.clearArtwork()
+        videoView.showVideoFrame()
+        controller.stopMusicSessionForFailedPlayback()
+        PlaybackService.forceStopSession(appContext)
+    }
+
+    fun exitLive() {
+        if (released) return
+        if (!liveMode) {
+            AppLog.i(TAG + " exit live skipped: player taken over by vod page")
+            return
+        }
+        videoView.release()
+        exitLiveState()
+        videoView.releaseController()
+        AppLog.i(TAG + " live stream released")
+        scheduleIdleRelease()
+    }
+
+    private fun scheduleIdleRelease() {
+        main.removeCallbacks(idleRelease)
+        if (released) return
+        if (PrewarmPolicy.idleReleaseDelayMs(prewarmEnabled(), IDLE_RELEASE_DELAY_MS) == PrewarmPolicy.NO_IDLE_RELEASE) {
+            AppLog.i(TAG + " idle release suppressed: kernel prewarm on")
+            return
+        }
+        main.postDelayed(idleRelease, IDLE_RELEASE_DELAY_MS)
+    }
+
+    private fun cancelIdleRelease() {
+        main.removeCallbacks(idleRelease)
+    }
+
+    private var liveFlag: Boolean
+        get() = KV.get(KVKeys.PLAYER_IS_LIVE, false)
+        set(value) {
+            KV.put(KVKeys.PLAYER_IS_LIVE, value)
+        }
+
+    private fun exitLiveState() {
+        if (released || !liveMode) return
+        liveMode = false
+        liveFlag = false
+        AppLog.i(TAG + " exit live mode")
+        videoView.setProgressSink(progressSink)
+        videoView.setExoDiskCacheEnabled(true)
+    }
+
+    fun isLiveMode(): Boolean = liveMode
+
+    fun isReleased(): Boolean = released
+
+    /** 用户配置的渲染类型：1=SurfaceView，其余=TextureView（与 KernelConfigApplier.applyConfig 一致）。 */
+    private fun configuredRenderType(): Int = PlaybackSettingsStore.current.playRender
+
+    fun attach(page: PlaybackPage) {
+        if (released) return
+        if (liveMode)
 ```
 
 ### Core Architecture Module: `app/src/main/kotlin/com/github/avbox/osc/player/core/HttpHeaders.kt`
@@ -939,14 +1225,6 @@ class OkHttpDataSource private constructor(
 
         fun setUserAgent(userAgent: String?): Factory = apply { this.userAgent = userAgent }
 
-        fun setCacheControl(cacheControl: CacheControl?): Factory = apply { this.cacheControl = cacheControl }
-
-        fun setContentTypePredicate(contentTypePredicate: Predicate<String>?): Factory =
-            apply { this.contentTypePredicate = contentTypePredicate }
-
-        fun setTransferListener(transferListener: TransferListener?): Factory =
-            apply { this.transferListener = transferListener }
-
         override fun createDataSourceInternal(
             defaultRequestProperties: HttpDataSource.RequestProperties,
         ): HttpDataSource {
@@ -964,10 +1242,6 @@ class OkHttpDataSource private constructor(
     private var opened = false
     private var bytesToRead = 0L
     private var bytesRead = 0L
-
-    fun setContentTypePredicate(contentTypePredicate: Predicate<String>?) {
-        this.contentTypePredicate = contentTypePredicate
-    }
 
     override fun getUri(): Uri? = response?.request?.url?.let { Uri.parse(it.toString()) }
 
@@ -1169,7 +1443,19 @@ class OkHttpDataSource private constructor(
 
     private fun skipFully(bytesToSkip: Long, dataSpec: DataSpec) {
         if (bytesToSkip == 0L) {
-   
+            return
+        }
+        var remaining = bytesToSkip
+        val skipBuffer = ByteArray(4096)
+        try {
+            while (remaining > 0) {
+                val readLength = minOf(remaining, skipBuffer.size.toLong()).toInt()
+                val read = requireNotNull(responseByteStream).read(skipBuffer, 0, readLength)
+                if (Thread.currentThread().isInterrupted) {
+                    throw InterruptedIOException()
+                }
+                if (read == -1) {
+                    throw HttpDataSource.HttpDataSourceExceptio
 ```
 
 
@@ -1178,16 +1464,15 @@ class OkHttpDataSource private constructor(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #64** (2026-12-30): **[Bug] 不支持index.js.md5格式的猫源**
+  *Symptoms*: ### 运行平台  Android  ### 问题所属模块  播放源添加、编辑或导入  ### 应用版本  1.4.7  ### 安装来源  GitHub Releases  ### 设备型号  一加acepro  ### 操作系统及版本  安卓15  ### 是否与特定播放源有关？  否，使用不同播放源均可复现  ### 是否进行过同类应用控制变量测试？  是，其他同类应用也能复现  ### 播放源格式  None  ### 媒体格式或播放协议  None  ### 问题描述  不支持index.js.md5格式的猫源啊？添加猫源接口，提示配置加载识别。  很奇怪，同样是基于avbox开发的cattv就支持。  测试的猫源接口例如： https://9280.kstore.vip/cat/index.js.md5  ### 复现步骤  rt  ### 预期行为  rt  ### 实际行为  rt  ### 问题复现频率  每次都能复现  ### 截图或录屏  _No response_  ### 错误日志  _No response_  ### 补充信息  _No response_
+  **Post-Mortem & Fix Analysis**:
+  > 安卓不支持猫源，没有nodejs
+
 - **Issue #61** (2026-12-26): **需求，在线浏览记录同步**
   *Symptoms*: ### 运行平台  Android  ### 问题所属模块  安装、启动或更新  ### 应用版本  安卓17  ### 安装来源  GitHub Releases  ### 设备型号  _No response_  ### 操作系统及版本  安卓17  ### 是否与特定播放源有关？  不涉及播放源  ### 是否进行过同类应用控制变量测试？  不适用  ### 播放源格式  None  ### 媒体格式或播放协议  None  ### 问题描述  不同设备之间现在记录播放记录是不同步的，期望能够出现一个账号登录，能够同步播放记录，同步播放源与系统配置等  ### 复现步骤  新的需求  ### 预期行为  新的需求  ### 实际行为  新的需求  ### 问题复现频率  每次都能复现  ### 截图或录屏  _No response_  ### 错误日志  _No response_  ### 补充信息  _No response_
   **Post-Mortem & Fix Analysis**:
   > 找茬的吧，不做😅
-
-- **Issue #60** (2026-12-23): **[Bug] PC端这个播放窗口调不了**
-  *Symptoms*: ### 运行平台  Windows  ### 问题所属模块  首页、页面布局或导航  ### 应用版本  1.4.5  ### 安装来源  None  ### 设备型号  win11  ### 操作系统及版本  win11 26H1  ### 是否与特定播放源有关？  否，使用不同播放源均可复现  ### 是否进行过同类应用控制变量测试？  否，只有本应用出现此问题  ### 播放源格式  None  ### 媒体格式或播放协议  None  ### 问题描述  播放窗口调节不了，只有很小的窗口  ### 复现步骤  播放视频  ### 预期行为  播放窗口不正常  ### 实际行为  播放窗口不正常  ### 问题复现频率  每次都能复现  ### 截图或录屏  <img width="2182" height="1342" alt="ScreenShot_2026-12-23_130927_051" src="https://github.com/user-attachments/assets/8cfaa257-2300-4b64-bb74-667f907c0067" />  ### 错误日志  播放窗口不正常  ### 补充信息  播放窗口不正常
-  **Post-Mortem & Fix Analysis**:
-  > 不是bug，这个照着uz影视做的，不能拖动和放大是预期行为，你双击窗口就能进入全屏播放了
-  > 小窗位置好奇怪，右下角的常驻全屏图标也没了，你的系统应该是 200% 缩放吧
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1204,329 +1489,42 @@ class OkHttpDataSource private constructor(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e2b69b60` (2026-12-18)
-**Commit Message**: Update bug_report.yml
+### Incident Patch 1: `5e94cd5c` (2026-12-30)
+**Commit Message**: chore(dependabot): 暂停依赖自动更新 (#65)
 
-**File**: `.github/ISSUE_TEMPLATE/bug_report.yml` (modified, +202/-22)
-```diff
-@@ -1,57 +1,237 @@
--
- name: Bug 反馈
--description: 报告应用中遇到的问题
-+description: 报告应用程序的崩溃、播放异常、功能故障或平台兼容性问题
- title: "[Bug] "
- labels:
-   - bug
-+
- body:
-   - type: markdown
-     attributes:
-       value: |
--        请尽可能提供详细信息。
-+        提交前请先确认：
-+        - 使用的是最新正式版，或确认问题在当前版本仍然存在。
-+        - 已搜索现有 Issues，避免重复提交。
-+        - 尽可能提供清晰的复现步骤和运行环境。
-+
-+        **关于第三方播放源：**
-+        应用本身不提供影视内容或第三方播放源。
-+        如果问题涉及某个播放源，请尽量说明源格式、播放协议及问题表现，
-+        并确认是否仅在特定播放源中出现。
-+
-+        **隐私提醒：**
-+        请勿公开提交包含账号密码、Cookie、Token、订阅地址、
-+        私有播放源、个人服务器地址或其他敏感信息的截图和日志。
-+
-+  - type: dropdown
-+    id: platform
-+    attributes:
-+      label: 运行平台
-+      description: 问题发生在哪个平台？
-+      options:
-+        - Android
-+        - Windows
-+    validations:
-+      required: true
-+
-+  - type: dropdown
-+    id: module
-+    attributes:
-+      label: 问题所属模块
-+      description: 选择最接近问题所在的功能模块。
-+      options:
-+        - 安装、启动或更新
-+        - 首页、页面布局或导航
-+        - 播放源添加、编辑或导入
-+        - 播放源解析或加载
-+        - 视频播放或音频播放
-+        - 播放控制、字幕或音轨
-+        - EPG、频道或节目单
-+        - 搜索、分类或筛选
-+        - 播放历史或收藏
-+        - 设置、存储或数据管理
-+        - 桌面端专属功能
-+        - 性能、卡顿或内存异常
-+        - 其他或不确定
-+    validations:
-+      required: true
-+
-+  - type: input
-+    id: app_version
-+    attributes:
-+      label: 应用版本
-+      description: 请填写实际安装的应用版本。
-+      placeholder: 例如 1.4.4
-+    validations:
-+      required: true
-+
-+  - type: dropdown
-+    id: install_source
-+    attributes:
-+      label: 安装来源
-+      description: 你是通过什么方式获得的？
-+      options:
-+        - GitHub Releases
-+        - 自行编译
-+        - 其他渠道
-+        - 不确定
-+
-+  - type: input
-+    id: device_model
-+    attributes:
-+      label: 设备型号
-+      description: 请填写具体设备型号。
-+      placeholder: 例如 Pixel 10、Windows
-+
-+  - type: input
-+    id: system_version
-+    attributes:
-+      label: 操作系统及版本
-+      description: 请填写系统版本。
-+      placeholder: 例如 Android 17、Windows 11 26H2
-+    validations:
-+      required: true
-+
-+  - type: dropdown
-+    id: source_related
-+    attributes:
-+      label: 是否与特定播放源有关？
-+      description: 用于区分应用问题与第三方播放源问题。
-+      options:
-+        - 是，仅某一个或部分播放源出现
-+        - 否，使用不同播放源均可复现
-+        - 不涉及播放源
-+        - 不确定
-+    validations:
-+      required: true
-+
-+  - type: dropdown
-+    id: comparison_test
-+    attributes:
-+      label: 是否进行过同类应用控制变量测试？
-+      description: |
-+        仅 Android 问题适用。
-+        使用 TargetSdk 相同的同类应用（例如 FongMi 影视）进行对比。
-+        如果不了解 TargetSdk，可以选择未测试。
-+      options:
-+        - 是，其他同类应用也能复现
-+        - 否，只有本应用出现此问题
-+        - 未进行对比测试
-+        - 不适用
-+    validations:
-+      required: true
-+
-+  - type: dropdown
-+    id: source_format
-+    attributes:
-+      label: 播放源格式
-+      description: 仅在涉及播放源时填写。
-+      options:
-+        - JSON
-+        - py
-+        - md5
-+        - 其他格式
-+        - 不确定
-+        - 不涉及
-+
-+  - type: dropdown
-+    id: protocol
-+    attributes:
-+      label: 媒体格式或播放协议
-+      description: 如果是播放问题，请选择对应协议；不清楚可以跳过。
-+      options:
-+        - HLS (m3u8)
-+        - DASH (mpd)
-+        - RTSP
-+        - RTMP
-+        - HTTP / HTTPS
-+        - 本地媒体文件
-+        - 其他
-+        - 不确定
-+        - 不涉及
- 
-   - type: textarea
-     id: description
-     attributes:
-       label: 问题描述
--      description: 清楚描述遇到的问题。
--      placeholder: 描述问题...
-+      description: 请清楚描述遇到的问题，以及发生问题时的具体场景。
-+      placeholder: |
-+        例如：
-+        视频一直处于黑屏状态，等待一段时间仍然无法正常播放。
-     validations:
-       required: true
- 
-   - type: textarea
-     id: steps
-     attributes:
-       label: 复现步骤
-+      description: 请尽可能详细地描述操作步骤，确保其他人能够复现。
-       placeholder: |
--        1. 打开应用
--        2. 点击...
--        3. 出现问题
-+        例如：
-+        正在播放视频时退出应用，等待30秒再从后台回来，此时视频会一直处于黑屏状态，且有声音。
-     validations:
-       required: true
- 
--  - type: input
--    id: version
-+  - type: textarea
-+    id: expected
-     attributes:
--      label: 应用版本
--      placeholder: 例如 1.2.2
-+      label: 预期行为
-+      description: 描述你认为正常情况下应该发生什么。
-+      placeholder: |
-+        例如：
-+        画面应当正常加载并继续播放。
-     validations:
-       required: true
- 
--  - type: input
--    id: device
-+  - type: textarea
-+    id: actual
-     attributes:
--      label: 设备型号
--      placeholder: 例如 Pixel 10
-+      label: 实际行为
-+      description: 描述实际发生的情况，包括错误提示和异常表现。
-+      placeholder: |
-+        例如：
-+        视频画面黑屏，但声音仍然正常播放。
-+    validations:
-+      required: true
- 
--  - type: input
--    id: android
-+  - type: dropdown
-+    id: frequency
-+    attributes:
-+      label: 问题复现频率
-+      options:
-+        - 每次都能复现
-+        - 经常出现
-+        - 偶尔出现
-+        - 仅出现过一次
-+        - 暂时无法稳定复现
-+    validations:
-+      required: true
-+
-+  - type: textarea
-+    id: screenshots
-     attributes:
--      label: Android 版本
--      placeholder: 例如 Android 17
-+      label: 截图或录屏
-+      description: 可以上传截图或录屏，帮助开发者理解问题。
-+      placeholder: |
-+        请直接拖入截图或录屏。
-+        涉及个人信息或第三方播放源时，请先打码。
- 
-   - type: textarea
-     id: logs
-     attributes:
--      label: 日志或截图
--      description: 附上日志、截图等信息。
-+      label: 错误日志
-+      description: |
-+        如果应用发生崩溃或异常，请尽可能附上相关日志（安卓端未提供日志打印功能，可以在 AI 的帮助下抓取日志）。
-+     
-```
+临时重命名 Dependabot 配置文件，保留原内容以便恢复。
+
+
+Agent-Logs-Url: https://github.com/copilot/tasks/5f45ce6b-bc59-4019-8a59-c3dbe9a23524
+
+Co-authored-by: copilot-swe-agent[bot] <[REDACTED_EMAIL]>
+
+
 
 ---
 
-### Incident Patch 2: `7261e9c8` (2026-12-18)
-**Commit Message**: Add bug report template in Chinese
+### Incident Patch 2: `6c5723af` (2026-12-30)
+**Commit Message**: docs(player): 删除已过期的进度诊断日志说明
 
-**File**: `.github/ISSUE_TEMPLATE/bug_report.yml` (added, +57/-0)
+**File**: `docs/播放服务.md` (modified, +0/-1)
 ```diff
-@@ -0,0 +1,57 @@
-+
-+name: Bug 反馈
-+description: 报告应用中遇到的问题
-+title: "[Bug] "
-+labels:
-+  - bug
-+body:
-+  - type: markdown
-+    attributes:
-+      value: |
-+        请尽可能提供详细信息。
-+
-+  - type: textarea
-+    id: description
-+    attributes:
-+      label: 问题描述
-+      description: 清楚描述遇到的问题。
-+      placeholder: 描述问题...
-+    validations:
-+      required: true
-+
-+  - type: textarea
-+    id: steps
-+    attributes:
-+      label: 复现步骤
-+      placeholder: |
-+        1. 打开应用
-+        2. 点击...
-+        3. 出现问题
-+    validations:
-+      required: true
-+
-+  - type: input
-+    id: version
-+    attributes:
-+      label: 应用版本
-+      placeholder: 例如 1.2.2
-+    validations:
-+      required: true
-+
-+  - type: input
-+    id: device
-+    attributes:
-+      label: 设备型号
-+      placeholder: 例如 Pixel 10
-+
-+  - type: input
-+    id: android
-+    attributes:
-+      label: Android 版本
-+      placeholder: 例如 Android 17
-+
-+  - type: textarea
-+    id: logs
-+    attributes:
-+      label: 日志或截图
-+      description: 附上日志、截图等信息。
+@@ -160,7 +160,6 @@
+   - 代际条件：武装代际等于内核代际，判据在 `ProgressUiGate.accept(phase, armedGen, kernelGen)`。内核 `contentGen` 在 `BasePlayerView.setUrl` 每次自增，武装值在 `adoptCurrentContent()` 里从内核原子拷贝，不另维护第二份计数。
+   - 调用点与收益：`adoptCurrentContent()` 只在起播桥和接管分支两个协议点调用。门放在读取处（消费者拿不到值就不写 UI），这样内容切换途中不会拿旧集时长触发 `playNext(true)` 或写回旧缓冲百分比。
+   - 失败出口：三条自动失败出口（`handleResolvePlayUrlFailed` / `handleSwitchLinePlayTimeout` / `autoRetry`）不经过 `adoptCurrentContent`，相位停在 `LOADING`，靠下一次起播复位。
+-  - 诊断日志看 `echo-progress-tick` 的 `accepted/phase/armed/kernelGen` 字段。
+ - 防回缩与清零规则：`applyPlayState(IDLE)` **不清零** UI 的 `position` / `duration`，清零收口在 `onNewPlayStarted`。`onProgressTick` 只在 `durationMs > 0` 时写 `state.duration`，在 `positionMs > 0 || durationMs > 0` 时写 `state.position`。这样兜底是因为内核 `replay()` 在相位已是 ACTIVE 的窗口内 `reset()` 会产生 0 值，门本身区分不了，必须靠 `> 0` 判据兜住。进度条清零、恢复点续播与快照读取都依赖这套判据。
+ - 同内容还是跨内容的判定统一在 `PlaybackStarter.play()`。`reset=true` 一律按跨内容处理，否则用 `ProgressSampling.sameContentRestart(startedPlaybackKey, currentSession?.playbackKey())` 判定。两键都已知且相等才算同内容，由 `PlaybackProgressSamplerTest` 锁定。跨内容（换集、换源、换线）调 `onNewPlayStarted(false)` 清零并进入 `LOADING`；同内容重起播不清零、不进 `LOADING`、不重置清晰度标签。`startedPlaybackKey` 在 `setData` 换片、单独释放内核、换源或进直播时都会清空。seek 相关入口同样必须先拿到非空快照才执行，包括 `onSeekPreview` / `onSeekFinished` / `onSeekStep`、手势滑动 seek 的预览与提交、`markTimeStart` / `markTimeEnd`。
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- *No recent PR discussions fetched.*
+- **PR #65** (2026-12-30): chore(dependabot): 暂停依赖自动更新 (@XiaochangXu)
+- **PR #62** (closed): build(deps): bump gradle-wrapper from 9.9.3 to 9.9.4 (@dependabot[bot])
+- **PR #57** (2026-11-17): deps(deps): bump org.robolectric:robolectric from 4.17 to 4.18 (@dependabot[bot])
+- **PR #56** (2026-11-17): deps(deps): bump com.google.devtools.ksp from 2.3.13 to 2.3.14 in the ksp group (@dependabot[bot])
+- **PR #55** (2026-11-16): deps(deps): bump gradle-wrapper from 9.8.2 to 9.9.1 (@dependabot[bot])
+- **PR #54** (2026-11-09): deps(deps): bump org.jsoup:jsoup from 1.23.2 to 1.24.1 in the misc group (@dependabot[bot])
 
 ---
 
@@ -1540,118 +1538,6 @@ Observed empirical fixes and code patches:
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. Update bug_report.yml
-
-**RULE**:
-When implementing operations in `.github/ISSUE_TEMPLATE/bug_report.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in XiaochangXu/AVBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `e2b69b60`: Update bug_report.yml. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/ISSUE_TEMPLATE/bug_report.yml`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```kotlin
-// Verified production-grade fix pattern:
-description: 报告应用程序的崩溃、播放异常、功能故障或平台兼容性问题
-
-        提交前请先确认：
-        - 使用的是最新正式版，或确认问题在当前版本仍然存在。
-        - 已搜索现有 Issues，避免重复提交。
-        - 尽可能提供清晰的复现步骤和运行环境。
-
-        **关于第三方播放源：**
-        应用本身不提供影视内容或第三方播放源。
-        如果问题涉及某个播放源，请尽量说明源格式、播放协议及问题表现，
-        并确认是否仅在特定播放源中出现。
-
-        **隐私提醒：**
-        请勿公开提交包含账号密码、Cookie、Token、订阅地址、
-        私有播放源、个人服务器地址或其他敏感信息的截图和日志。
-
-  - type: dropdown
-    id: platform
-    attributes:
-      label: 运行平台
-      description: 问题发生在哪个平台？
-      options:
-        - Android
-        - Windows
-    validations:
-      required: true
-
-  - type: dropdown
-    id: module
-    attributes:
-      label: 问题所属模块
-      description: 选择最接近问题所在的功能模块。
-      options:
-        - 安装、启动或更新
-        - 首页、页面布局或导航
-        - 播放源添加、编辑或导入
-        - 播放源解析或加载
-        - 视频播放或音频播放
-        - 播放控制、字幕或音轨
-        - EPG、频道或节目单
-        - 搜索、分类或筛选
-        - 播放历史或收藏
-        - 设置、存储或数据管理
-        - 桌面端专属功能
-        - 性能、卡顿或内存异常
-        - 其他或不确定
-    validations:
-      required: true
-
-  - type: input
-    id: app_version
-    attributes:
-      label: 应用版本
-      description: 请填写实际安装的应用版本。
-      placeholder: 例如 1.4.4
-    validations:
-      required: true
-
-  - type: dropdown
-    id: install_source
-    attributes:
-```
-
-**NEGATIVE CONSTRAINT**:
-```kotlin
-// Induced defect failure mode:
-
-description: 报告应用中遇到的问题
-        请尽可能提供详细信息。
-      description: 清楚描述遇到的问题。
-      placeholder: 描述问题...
-        1. 打开应用
-        2. 点击...
-        3. 出现问题
-  - type: input
-    id: version
-      label: 应用版本
-      placeholder: 例如 1.2.2
-  - type: input
-    id: device
-      label: 设备型号
-      placeholder: 例如 Pixel 10
-  - type: input
-    id: android
-      label: Android 版本
-      placeholder: 例如 Android 17
-      label: 日志或截图
-      description: 附上日志、截图等信息。
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e2b69b60` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

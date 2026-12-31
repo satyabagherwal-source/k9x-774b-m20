@@ -23091,3 +23091,8 @@
 | `CYCLE-20261231-LYTO` | `2026-12-31T11:07:16.236Z` | `facebook/dinov3-vitl16-pretrain-lvd1689m` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-facebook-dinov3-vitl16-pretrain-lvd1689m-learnings.md` | Yes (`5d9b6192...`) |
 | `CYCLE-20261231-E073` | `2026-12-31T11:29:04.383Z` | `facebook/sam-3d-body-dinov3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-facebook-sam-3d-body-dinov3-learnings.md` | Yes (`ebdd7f7e...`) |
 | `CYCLE-20261231-YX5U` | `2026-12-31T11:45:20.226Z` | `huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16780, Rule 16781, Rule 16782` | Yes (`c8939667...`) |
+| `CYCLE-20261231-ICRU` | `2026-12-31T12:00:26.922Z` | `NVIDIA/cuda-rust` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16783` | Yes (`8b947b6a...`) |
+| `CYCLE-20261231-IG3V` | `2026-12-31T12:00:31.243Z` | `XiaochangXu/AVBox` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/xiaochangxu-avbox-learnings.md` | Yes (`dc771269...`) |
+| `CYCLE-20261231-ILWF` | `2026-12-31T12:00:38.751Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16784` | Yes (`a1574587...`) |
+| `CYCLE-20261231-IQEL` | `2026-12-31T12:00:44.589Z` | `thinkingmachines/Inkling-2-Small` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-thinkingmachines-inkling-2-small-learnings.md` | Yes (`069c4732...`) |
+| `CYCLE-2026-12-31-PROJ-EVOLVE` | `2026-12-31T12:01:29.183Z` | `xiaochangxu-avbox` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-778C628A` [Domain D] | Yes (`772ae459...`) |

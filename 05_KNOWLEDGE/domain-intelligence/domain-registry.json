@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T11:45:32.416Z",
-  "total_records": 5103,
+  "last_updated": "2026-12-31T12:01:30.505Z",
+  "total_records": 5104,
   "domains": {
     "A": {
       "total": 66,
@@ -157,7 +157,7 @@
       ]
     },
     "D": {
-      "total": 1610,
+      "total": 1611,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1768,7 +1768,8 @@
         "DOM-D-F2E8851A",
         "domain_intelligence-research-knowledge-intelligence-hf-vllm-sr-mobius-1-flash-learnings-core-invaria",
         "DOM-D-B8541A94",
-        "DOM-D-66B871E3"
+        "DOM-D-66B871E3",
+        "DOM-D-778C628A"
       ]
     },
     "E": {
@@ -12469,8 +12470,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "41192ee6cd35d3e54408697b5f1d76b3cd055b526992f02333af4e34dab02b77",
-      "created_at": "2026-12-31T02:49:04.223Z"
+      "content_hash": "90f97c57e2b2b99d9af916061709f8959dcedaf05390e2dfe739a8b0690ffe56",
+      "created_at": "2026-12-31T12:00:39.754Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -13831,8 +13832,8 @@
       "title": "Technical Construction Intelligence: NVIDIA/cuda-rust Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nvidia-cuda-rust-technical-construction-intelligence-nvidia-cuda-rust-core-invar.md",
       "repository": "NVIDIA/cuda-rust",
-      "content_hash": "7750091235fe34d705663b08481d8141c2d79738518f035df7845df7636283e8",
-      "created_at": "2026-12-29T10:40:46.571Z"
+      "content_hash": "e580fde12947015b1a8d3072d0303637aa4a7cdfe9aeafdd4b686b81bc17c96a",
+      "created_at": "2026-12-31T12:00:28.026Z"
     },
     "domain_intelligence-architecture-intelligence-infinitered-reactotron-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-infinitered-reactotron-core-invariants",
@@ -13867,8 +13868,8 @@
       "title": "Technical Construction Intelligence: nvidia-cuda-rust-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nvidia-cuda-rust-learnings-technical-construction-intelligence-nvidia-cuda-rust-.md",
       "repository": "nvidia-cuda-rust-learnings",
-      "content_hash": "9d840652a3b972f938572cec036ebb836603c20a51a0242997b8c938feacbad6",
-      "created_at": "2026-12-29T10:41:04.644Z"
+      "content_hash": "26b73bd172e65ef7a84ab0eeb4372a467453876d1fd5f8ac1bec8e61bd30d5cf",
+      "created_at": "2026-12-31T12:00:49.849Z"
     },
     "DOM-D-86956AB2": {
       "record_id": "DOM-D-86956AB2",
@@ -31726,8 +31727,8 @@
       "title": "Research & Knowledge Intelligence: thinkingmachines/Inkling-2-Small Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-thinkingmachines-inkling-2-small-research-knowledge-intelligence-thinkingmach.md",
       "repository": "thinkingmachines/Inkling-2-Small",
-      "content_hash": "a028403bcd218f9dab04cbfa6232ebedc728362c16b89cf44540bc343a0f9d46",
-      "created_at": "2026-12-23T05:07:26.914Z"
+      "content_hash": "599ccff309462820a88f8dc180f0d0694b6043dd5f5efcddb724a6f4ae07a1e3",
+      "created_at": "2026-12-31T12:00:45.093Z"
     },
     "domain_intelligence-technical-construction-intelligence-codewhale-hq-codewhale-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-codewhale-hq-codewhale-core-invariants",
@@ -31753,8 +31754,8 @@
       "title": "Research & Knowledge Intelligence: hf-thinkingmachines-inkling-2-small-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-thinkingmachines-inkling-2-small-learnings-research-knowledge-intelligence-hf.md",
       "repository": "hf-thinkingmachines-inkling-2-small-learnings",
-      "content_hash": "b819af8282b0f5ffc60cef6ab01c06d91a2cb63da02cfd5f2457d93d7c95bcc0",
-      "created_at": "2026-12-23T05:07:48.208Z"
+      "content_hash": "86b83536ff47ba930cb927ba17ef4695fbc9ac3effde16f4418551c560f64b53",
+      "created_at": "2026-12-31T12:00:51.335Z"
     },
     "domain_intelligence-architecture-intelligence-tanstack-router-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tanstack-router-core-invariants",
@@ -89089,8 +89090,8 @@
       "title": "Research & Knowledge Intelligence: XiaochangXu/AVBox Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-xiaochangxu-avbox-research-knowledge-intelligence-xiaochangxu-avbox-core-invaria.md",
       "repository": "XiaochangXu/AVBox",
-      "content_hash": "70fd88714f0c41a75fca92e260e167b550ed5cfd51527cbeaf9f82f7eac7808a",
-      "created_at": "2026-12-27T06:23:18.246Z"
+      "content_hash": "51eabf932a247c5cfc961e7dc25ff6f97575d965cee47b2c5db8e63605ae4062",
+      "created_at": "2026-12-31T12:00:31.758Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaochangxu-avbox-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaochangxu-avbox-learnings-core-invariants",
@@ -89098,8 +89099,8 @@
       "title": "Research & Knowledge Intelligence: xiaochangxu-avbox-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-xiaochangxu-avbox-learnings-research-knowledge-intelligence-xiaochangxu-avbox-le.md",
       "repository": "xiaochangxu-avbox-learnings",
-      "content_hash": "622ec2cc8af412bba3bc1c1e95848c1e37b8bc1e13100b9a98ecafae01ddde44",
-      "created_at": "2026-12-27T06:23:23.610Z"
+      "content_hash": "dd62ac0a6c1bff536ee1ce87414726e7d5e95cd0eeddbc862eeac7c0a1873216",
+      "created_at": "2026-12-31T12:01:30.505Z"
     },
     "DOM-B-687B6D13": {
       "record_id": "DOM-B-687B6D13",
@@ -93221,6 +93222,48 @@
       "repository": "hf-huihui-ai-huihui-qwen3.8-27b-abliterated-gguf-learnings",
       "content_hash": "3e13a88c9ca3e8672382846021ae2dad98cdcd18943ca2f27deb81b25f8140e2",
       "created_at": "2026-12-31T11:45:27.164Z"
+    },
+    "DOM-D-778C628A": {
+      "record_id": "DOM-D-778C628A",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): XiaochangXu/AVBox",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/xiaochangxu-avbox-learnings.md`  \n> **Source**: github ([https://github.com/XiaochangXu/AVBox](https://github.com/XiaochangXu/AVBox))  \n> **Source Version**: `5e94cd5c`  \n> **License**: AGPL-3.0  \n> **Synthesized By**: zero-clone-structural-syn",
+      "content_hash": "772ae459b32db5cfe2c8b2b18e885f6f7716e22b2caa794f4374c1061905e49e",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/xiaochangxu-avbox-learnings.md`  \n> **Source**: github ([https://github.com/Xiaochan -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/xiaochangxu-avbox-learnings.md`  \n> **Source**: github ([https://github.com/Xiaochan",
+      "provenance": {
+        "source_uri": "project://xiaochangxu-avbox/xiaochangxu-avbox-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-31T12:00:51.804Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (xiaochangxu-avbox)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of xiaochangxu-avbox"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-31T12:01:29.077Z"
     }
   }
 }

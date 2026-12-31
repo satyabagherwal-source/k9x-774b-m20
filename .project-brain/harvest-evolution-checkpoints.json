@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T11:45:33.031Z",
+  "last_updated": "2026-12-31T12:01:31.056Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-31T11:29:20.082Z",
@@ -1003,7 +1003,7 @@
       "staged_for_review": 1
     },
     "nvidia-cuda-rust-learnings.md": {
-      "processed_at": "2026-12-29T10:41:03.308Z",
+      "processed_at": "2026-12-31T12:00:48.445Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1688,7 +1688,7 @@
       "staged_for_review": 0
     },
     "hf-thinkingmachines-inkling-2-small-learnings.md": {
-      "processed_at": "2026-12-23T05:07:47.553Z",
+      "processed_at": "2026-12-31T12:00:50.740Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5403,9 +5403,9 @@
       "staged_for_review": 0
     },
     "xiaochangxu-avbox-learnings.md": {
-      "processed_at": "2026-12-27T06:23:21.984Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-31T12:01:29.184Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "chrispybacon-dev-dockflare-learnings.md": {
       "processed_at": "2026-12-27T17:14:52.355Z",
@@ -5558,7 +5558,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 15054,
-  "total_canonical_promoted": 1310,
-  "total_staged_for_review": 11164
+  "total_dossiers_evaluated": 15057,
+  "total_canonical_promoted": 1311,
+  "total_staged_for_review": 11165
 }
