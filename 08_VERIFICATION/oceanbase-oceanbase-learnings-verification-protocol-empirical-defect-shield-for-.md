@@ -6,16 +6,16 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-13T12:42:38.491Z",
+  "timestamp": "2026-12-31T07:17:58.685Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
-  "learning_id": "LEARN-REEXTRACT-oceanbase-oceanbase-learnings",
+  "learning_id": "LEARN-EVO-oceanbase-oceanbase-learnings",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [oceanbase-oceanbase-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-13T12:42:38.491Z`  
-> **Learning ID**: `LEARN-REEXTRACT-oceanbase-oceanbase-learnings`
+> **License**: Open-Source | **Timestamp**: `2026-12-31T07:17:58.685Z`  
+> **Learning ID**: `LEARN-EVO-oceanbase-oceanbase-learnings`
 
 
 ## 1. Scope & Verification Target
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/oceanbase-oceanbase-learnings.md`  
 > **Source**: github ([https://github.com/oceanbase/oceanbase](https://github.com/oceanbase/oceanbase))  
-> **Source Version**: `5e8a63d2`  
+> **Source Version**: `233f8f9f`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-10-19T09:19:17.599Z  
+> **Timestamp**: 2026-12-31T07:17:35.974Z  
 > **Learning ID**: `learn-github-oceanbase-oceanbase`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/oceanbase-oceanbase-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/oceanbase/oceanbase](https://github.com/oceanbase/oceanbase))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-10-19T09:19:17.473Z  
+> **Harvest Timestamp**: 2026-12-31T07:17:35.969Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: OceanBase is the unified distributed database for the AI era — open-source, multi-model, one engine for your most demanding workloads.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10341 stars
+- **Stars / Engagement**: 10501 stars
 
 ---
 
@@ -1096,7 +1096,8 @@ char *easy_inet_addr_to_str(easy_addr_t *addr, char *buffer, int len)
 easy_addr_t easy_inet_str_to_addr(const char *host, int port)
 {
     easy_addr_t             address;
-    char                    *p, buffer[64];
+    const char              *p;
+    char                     buffer[64];
     int                     len = -1, ipv6 = 0;
 
     memset(&address, 0, sizeof(easy_addr_t));
@@ -1503,11 +1504,11 @@ EASY_CPP_END
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2398** (2026-05-08): **[Docs] Fix question issue template metadata**
-  *Symptoms*: <!-- Thank you for contributing to **OceanBase**!  Please read the [How to Contribute](https://github.com/oceanbase/oceanbase/wiki/how_to_contribute) document **BEFORE** filling this PR.  **If this pull request have a significant impact, please make sure you have discussed with OceanBase group.** -->  ### Task Description  <!-- The problem you resolved by this pull request. You can link the issue via the "close #xxx" or "ref #xxx". -->  ### Solution Description  <!-- Please clearly and consice descipt the solution. -->  ### Passed Regressions  <!-- Unittest, mysql test or test it manually? -->  ### Upgrade Compatibility  <!-- Please make sure this is compatible with old version or you should give us upgrading solution. -->  ### Other Information  <!-- Any information helping to review this pull request. -->  ### Release Note <!-- A concise release note can help users to understand how your pull request makes difference. --> 
+- **Issue #2575** (2026-12-30): **Fix OceanBase builds on Ubuntu 26.04**
+  *Symptoms*: ### Task Description  Ubuntu 26.04 uses OpenSSL 3 and glibc 2.43. The current CMake tool depends on OpenSSL 1.1, the easy sources fail on const-qualified string operations, and a community checkout may omit operator-test CSV fixtures.  ### Solution Description  - Use obdevtools-cmake 4.2.7-62026122414, which links OpenSSL statically, without changing dependency sources. - Install the distribution-provided ncurses development package and the Python 3 command alias. - Preserve const qualifiers in easy and copy operator-test fixtures only when present.  ### Passed Regressions  - `git diff --check`. - Ubuntu 26.04.1 and 24.04.5 x86_64, at the PR commit, configured with the default `OB_INCLUDE_UNITTEST=ON` setting and no `test_data` directory. - On both systems, built `easy`, `ob_error`, `ob_sql_server_parser_static`, and `generate_syspack_source` using `make -j32`. Both `ob_error 4002` executions returned `OB_INVALID_ARGUMENT(-4002)`. - On Ubuntu 26.04, the bundled CMake started without system OpenSSL 1.1. An isolated CMake check covered both missing fixtures and copying/refreshing existing fixtures in the two build directories. - Checked the published CMake RPM checksum for all eight community dependency profiles.  ### Upgrade Compatibility  No data format or network protocol changes.  ### Other Information  Dependencies for the local builds were initialized from a checksum-verified RPM cache. The full observer target was not built locally.  ### Release Note  Improve source-buil
 
-- **Issue #2392** (2026-05-14): **build ocenabase error, missing devdeps-vsag-1.1.0-1702026040114.el8.x86_64.rpm**
-  *Symptoms*: ### Self Checks  - [x] I have read the [Contributing Guide](https://github.com/oceanbase/oceanbase/blob/develop/CONTRIBUTING.md). - [x] This is only for bug report, if you would like to ask a question, please head to [Discussions](https://github.com/oceanbase/oceanbase/discussions/categories/general). - [x] I have searched for existing issues [search for existing issues](https://github.com/oceanbase/oceanbase/issues), including closed ones. - [x] I confirm that I am using English to submit this report, otherwise it will be closed. - [x] 【中文用户 & Non English User】请使用英语提交，否则会被关闭 ：） - [x] Please do not modify this template :) and fill in all the required fields.  ### OceanBase version  4.3.5.6  ### Self Hosted  Self Hosted (Source)  ### Environment  centos7 x86  ### Steps to reproduce  1. cd /oceanbase/rpm && sh ./oceanbase-ce-build.sh /oceanbase oceanbase 4.3.5.6 106000012026040916  ### ✔️ Expected Behavior  build successfully  ### ❌ Actual Behavior  build error  <img width="1112" height="176" alt="Image" src="https://github.com/user-attachments/assets/50cdb3ae-1348-4878-9352-b9743a9a471e" />
+- **Issue #2572** (2026-12-30): **[Bug]: `AI_COMPLETE` uses the first row's model key and parameters for the whole vector batch**
+  *Symptoms*: ### Self Checks  - [x] I have read the [Contributing Guide](https://github.com/oceanbase/oceanbase/blob/develop/CONTRIBUTING.md). - [x] This is only for bug report, if you would like to ask a question, please head to [Discussions](https://github.com/oceanbase/oceanbase/discussions/categories/general). - [x] I have searched for existing issues [search for existing issues](https://github.com/oceanbase/oceanbase/issues), including closed ones. - [x] I confirm that I am using English to submit this report, otherwise it will be closed. - [x] 【中文用户 & Non English User】请使用英语提交，否则会被关闭 ：） - [x] Please do not modify this template :) and fill in all the required fields.  ### OceanBase version  OceanBase_CE 4.6.0.1 (V4.6.0_CE_BP1), `REVISION: 101000012026072714-ec0a6bbd0a7cec0fbd3e5bc64d1990871b4429eb`  ### Self Hosted  Self Hosted (Other)  ### Environment  ``` OS Version and CPU Arch: Ubuntu 22.04.5 LTS, Linux 5.15.0 x86_64 OB Version: observer (OceanBase_CE 4.6.0.1) REVISION: 101000012026072714-ec0a6bbd0a7cec0fbd3e5bc64d1990871b4429eb BUILD_BRANCH: HEAD BUILD_TIME: Jul 27 2026 15:11:28 BUILD_FLAGS: RelWithDebInfo ```    ### Steps to reproduce   When the `model_key` or `parameters` argument of `AI_COMPLETE` is a column or an expression, vectorized execution (the default) reads it from the first row of the batch and uses that value for every row. Rows are sent to the wrong model, or with another row's `max_tokens` / `temperature`. There is no error or warning, and `INSERT ... SELECT` stor
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1524,578 +1525,124 @@ EASY_CPP_END
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `131fdbaf` (2026-09-30)
-**Commit Message**: [to #2026072900117849658]fix backup clean blocked by un-deletable archive piece
+### Incident Patch 1: `233f8f9f` (2026-12-30)
+**Commit Message**: Fix OceanBase builds on Ubuntu 26.04 (#2575)
 
-**File**: `src/rootserver/backup/ob_backup_clean_selector.cpp` (modified, +728/-85)
+Co-authored-by: wangyunlai <[REDACTED_EMAIL]>
+
+**File**: `.github/workflows/codeql.yml` (modified, +1/-1)
 ```diff
-@@ -18,6 +18,7 @@
- #include "share/backup/ob_backup_clean_operator.h"
- #include "storage/tx/ob_ts_mgr.h"
- #include "storage/backup/ob_backup_utils.h"
-+#include "storage/backup/ob_backup_data_store.h"
- namespace oceanbase
+@@ -22,7 +22,7 @@ jobs:
+       run: |
+         export DEBIAN_FRONTEND=noninteractive
+         sudo apt-get update
+-        sudo apt-get install -y git wget rpm rpm2cpio cpio make build-essential binutils m4 libtool-bin libncurses5
++        sudo apt-get install -y git wget rpm rpm2cpio cpio make build-essential binutils m4 libtool-bin libncurses-dev python-is-python3
+ 
+     - uses: actions/checkout@v3
+ 
+```
+
+**File**: `.github/workflows/compile.yml` (modified, +1/-1)
+```diff
+@@ -42,7 +42,7 @@ jobs:
+       run: |
+         export DEBIAN_FRONTEND=noninteractive
+         sudo apt-get update
+-        sudo apt-get install -y git wget rpm rpm2cpio cpio make build-essential binutils m4 libtool-bin libncurses5
++        sudo apt-get install -y git wget rpm rpm2cpio cpio make build-essential binutils m4 libtool-bin libncurses-dev python-is-python3
+ 
+     - name: Cache deps
+       id: cache-deps
+```
+
+**File**: `deps/easy/src/io/easy_ssl.c` (modified, +2/-1)
+```diff
+@@ -1360,7 +1360,8 @@ int easy_ssl_servername(SSL *ssl_conn, int *ad, void *arg)
  {
- using namespace share;
-@@ -867,6 +868,50 @@ int ObBackupDataProvider::load_piece_info_desc(
-   return ret;
- }
+     const char               *servername;
+     size_t                    len;
+-    char                     *p, host[128];
++    const char               *p;
++    char                      host[128];
+     easy_ssl_ctx_server_t    *cs;
+     easy_ssl_t               *ssl = easy_baseth_self->eio->ssl;
  
-+int ObBackupDataProvider::get_backup_set_ls_restore_start_lsn(
-+    const uint64_t tenant_id,
-+    const ObBackupSetFileDesc &backup_set_desc,
-+    ObIArray<ObLSRestoreStartLSN> &ls_start_lsn_array)
-+{
-+  int ret = OB_SUCCESS;
-+  ObBackupDest backup_dest;
-+  ObBackupSetDesc set_desc;
-+  storage::ObBackupDataStore store;
-+  storage::ObBackupLSMetaInfosDesc ls_meta_infos;
-+  ls_start_lsn_array.reset();
-+  if (IS_NOT_INIT) {
-+    ret = OB_NOT_INIT;
-+    LOG_WARN("ObBackupDataProvider not inited", K(ret));
-+  } else if (!backup_set_desc.is_valid()) {
-+    ret = OB_INVALID_ARGUMENT;
-+    LOG_WARN("invalid backup set desc", K(ret), K(backup_set_desc));
-+  } else if (OB_FAIL(ObBackupStorageInfoOperator::get_backup_dest(*sql_proxy_, tenant_id,
-+      backup_set_desc.backup_path_, backup_dest))) {
-+    LOG_WARN("failed to get backup dest with storage info", K(ret), K(tenant_id), K(backup_set_desc));
-+  } else if (OB_FALSE_IT(set_desc.backup_set_id_ = backup_set_desc.backup_set_id_)) {
-+  } else if (OB_FALSE_IT(set_desc.backup_type_ = backup_set_desc.backup_type_)) {
-+  } else if (OB_FAIL(store.init(backup_dest, set_desc))) {
-+    LOG_WARN("failed to init backup data store", K(ret), K(backup_set_desc));
-+  } else if (OB_FAIL(store.read_ls_meta_infos(ls_meta_infos))) {
-+    LOG_WARN("failed to read ls meta infos", K(ret), K(backup_set_desc));
-+  } else {
-+    for (int64_t i = 0; OB_SUCC(ret) && i < ls_meta_infos.ls_meta_packages_.count(); ++i) {
-+      const storage::ObLSMetaPackage &ls_meta_package = ls_meta_infos.ls_meta_packages_.at(i);
-+      ObLSRestoreStartLSN ls_start_lsn;
-+      ls_start_lsn.ls_id_ = ls_meta_package.ls_meta_.ls_id_;
-+      ls_start_lsn.start_lsn_ = ls_meta_package.palf_meta_.curr_lsn_;
-+      if (!ls_start_lsn.is_valid()) {
-+        ret = OB_ERR_UNEXPECTED;
-+        LOG_WARN("invalid ls restore start lsn", K(ret), K(ls_start_lsn), K(ls_meta_package));
-+      } else if (OB_FAIL(ls_start_lsn_array.push_back(ls_start_lsn))) {
-+        LOG_WARN("failed to push back ls restore start lsn", K(ret), K(ls_start_lsn));
-+      }
-+    }
-+    LOG_INFO("[BACKUP_CLEAN]get backup set ls restore start lsn", K(ret), K(backup_set_desc),
-+        K(ls_start_lsn_array));
-+  }
-+  return ret;
-+}
- 
- // Apply retention policy for current active backup path: keep pieces that are needed for the latest full backup
- // 1. if now db only do archive, then not allow to delete any piece on the current active backup path
-@@ -1452,10 +1497,18 @@ int ObBackupDeleteSelector::get_all_dest_backup_piece_infos_(
-         LOG_WARN("fail to set backup dest", K(ret), K(backup_dest_str));
-       } else if (OB_FAIL(backup_dest.get_backup_path_str(backup_path_str.ptr(), backup_path_str.capacity()))) {
-         LOG_WARN("fail to get backup path str", K(ret), K(backup_dest));
-+      } else if (!is_log_only) {
-+        // delete obsolete: only pick the pieces whose log is really not needed by the retained
-+        // backup set chain any more, an un-deletable piece is skipped instead of failing the job.
-+        if (OB_FAIL(get_one_dest_deletable_backup_piece_infos_(clog_data_clean_point, backup_path_str.ptr(),
-+            archive_dest.second/*dest_id*/, archive_table_op, backup_piece_infos))) {
-+          LOG_WARN("failed to get deletable backup piece infos of one dest", K(ret),
-+              K(clog_data_clean_point), K(backup_path_str));
-+        }
-       } else if (OB_FAIL(archive_table_op.get_candidate_obsolete_backup_pieces(
-                 *sql_proxy_, clog_data_clean_point, backup_path_str.ptr(), backup_piece_infos))) {
-         LOG_WARN("failed to get candidate obsolete backup sets", K(ret));
--      } else if (is_log_only && backup_piece_infos.count() > 0) {
-+      } else if (backup_piece_infos.count() > 0) {
-         // get the about to expire piece,
-         ObTenantArchivePieceAttr about_to_expire_piece;
-         int64_t about_to_expire_piece_id = backup_piece_infos.at(backup_piece_infos.count() - 1).key_.piece_id_ + 1;
-@@ -1477,6 +1530,580 @@ int ObBackupDeleteSelector::get_all_dest_backup_piece_infos_(
-   return ret;
- }
- 
-+// Pick the deletable pieces of one archive dest. Pieces are checked in ascending order of piece id,
-+// and once a piece can not be deleted, all the pieces after it are kept too, so that the remaining
-+// pieces are always a continuous suffix which covers the log from start_replay_scn onwards.
-+// Note that an un-deletable piece only means "nothing more can be reclaimed for this dest in this
-+// round", it MUST NOT fail the whole backup clean job, otherwise the obsolete backup sets which have
-+// already been figured out can not be deleted either, and the job would keep faili
 ```
 
-**File**: `src/rootserver/backup/ob_backup_clean_selector.h` (modified, +83/-4)
+**File**: `deps/easy/src/util/easy_inet.c` (modified, +2/-1)
 ```diff
-@@ -13,6 +13,7 @@
- #include "lib/utility/ob_print_utils.h"
- #include "share/backup/ob_backup_store.h"
- #include "share/backup/ob_archive_store.h"
-+#include "logservice/palf/lsn.h"
- 
- namespace oceanbase
+@@ -40,7 +40,8 @@ char *easy_inet_addr_to_str(easy_addr_t *addr, char *buffer, int len)
+ easy_addr_t easy_inet_str_to_addr(const char *host, int port)
  {
-@@ -21,6 +22,30 @@ namespace rootserver
+     easy_addr_t             address;
+-    char                    *p, buffer[64];
++    const char              *p;
++    char                     buffer[64];
+     int                     len = -1, ipv6 = 0;
  
- class ObUserTenantBackupDeleteMgr;
- 
-+// The LSN from which ONE log stream still needs its archive log, i.e. the lsn a restore of that log
-+// stream would start to fetch the archive log at. Every piece which holds log at or after this lsn has
-+// to be kept.
-+//
-+// It is always the start of a 64M palf block, because palf can only be advanced to a block boundary:
-+// whoever reads the archive advances palf to a block boundary first(ObLSService::restore_update_ls_ ->
-+// advance_base_info) and then asks the archive for the log from exactly that lsn
-+// (ObLogRestoreArchiveDriver::get_palf_base_lsn_scn_). Hence it can be much smaller than the lsn of the
-+// log at the SCN the caller has in mind. Where the block boundary comes from depends on the policy:
-+//   - default : the palf base lsn recorded in the retained backup set
-+//               (ObLSMetaPackage::palf_meta_.curr_lsn_), which ObLogHandler::get_palf_base_info has
-+//               already rounded DOWN to a block boundary;
-+//   - log_only: no backup set exists, so it is the start of the block the oldest kept piece begins in,
-+//               see ObBackupDeleteSelector::get_anchor_piece_ls_need_lsn_.
-+struct ObLSRestoreStartLSN final
-+{
-+  ObLSRestoreStartLSN() : ls_id_(), start_lsn_() {}
-+  ~ObLSRestoreStartLSN() = default;
-+  bool is_valid() const { return ls_id_.is_valid() && start_lsn_.is_valid(); }
-+  TO_STRING_KV(K_(ls_id), K_(start_lsn));
-+
-+  share::ObLSID ls_id_;
-+  palf::LSN start_lsn_;
-+};
- 
- // Abstracting static functions into the IObBackupDataProvider interface, allowing us to isolate the component
- // under test by replacing real database calls with mock objects.
-@@ -81,6 +106,13 @@ class IObBackupDataProvider {
-       const uint64_t tenant_id,
-       const share::ObTenantArchivePieceAttr &piece_attr,
-       share::ObPieceInfoDesc &piece_info_desc) = 0;
-+
-+  // Read the ls meta of `backup_set_desc` from the backup set dir, and return the lsn every log
-+  // stream of it starts to fetch the archive log from when it is restored, see ObLSRestoreStartLSN.
-+  virtual int get_backup_set_ls_restore_start_lsn(
-+      const uint64_t tenant_id,
-+      const share::ObBackupSetFileDesc &backup_set_desc,
-+      common::ObIArray<ObLSRestoreStartLSN> &ls_start_lsn_array) = 0;
- };
- 
- class ObBackupDataProvider final : public IObBackupDataProvider {
-@@ -139,6 +171,11 @@ class ObBackupDataProvider final : public IObBackupDataProvider {
-       const share::ObTenantArchivePieceAttr &piece_attr,
-       share::ObPieceInfoDesc &piece_info_desc) override;
- 
-+  int get_backup_set_ls_restore_start_lsn(
-+      const uint64_t tenant_id,
-+      const share::ObBackupSetFileDesc &backup_set_desc,
-+      common::ObIArray<ObLSRestoreStartLSN> &ls_start_lsn_array) override;
-+
- private:
-   common::ObISQLClient *sql_proxy_;
-   bool is_inited_;
-@@ -312,12 +349,54 @@ class ObBackupDeleteSelector final {
-                                             ObIArray<share::ObBackupSetFileDesc> &set_list);
-   int get_delete_obsolete_backup_piece_infos_(const share::ObBackupSetFileDesc &clog_data_clean_point,
-                                               ObIArray<share::ObTenantArchivePieceAttr> &piece_list);
-+  int get_one_dest_deletable_backup_piece_infos_(const share::SCN &start_replay_scn,
-+                                              const char *backup_path_str,
-+                                              const int64_t dest_id,
-+                                              const share::ObArchivePersistHelper &archive_table_op,
-+                                              ObIArray<share::ObTenantArchivePieceAttr> &backup_piece_infos);
-+  // `sorted_all_piece_infos` is all the pieces of the dest, sorted in ascending order of piece id.
-+  int check_piece_can_be_deleted_(const share::ObTenantArchivePieceAttr &backup_piece_info,
-+                                              const share::SCN &start_replay_scn,
-+                                              const ObIArray<share::ObTenantArchivePieceAttr> &sorted_all_piece_infos,
-+                                              bool &can_be_deleted);
-+  int check_scn_covered_by_other_piece_(const share::ObTenantArchivePieceAttr &piece_to_delete,
-+                                              const share::SCN &scn,
-+                                              const ObIArray<share::ObTenantArchivePieceAttr> &sorted_all_piece_infos,
-+                                              bool &is_scn_covered_by_other_kept_piece);
-+  // ----------------------------Pieces still needed by a restore(LSN based)----------------------------
-+  // The two delete obsolete policies protect the same thing - the archive log is read from the start of a
-+  // 64M palf block and the archive may have split th
+     memset(&address, 0, sizeof(easy_addr_t));
 ```
 
-**File**: `src/share/backup/ob_archive_persist_helper.cpp` (modified, +4/-2)
+**File**: `deps/init/oceanbase.al8.aarch64.deps` (modified, +1/-1)
 ```diff
-@@ -931,18 +931,20 @@ int ObArchivePersistHelper::get_frozen_pieces(
- }
- 
- int ObArchivePersistHelper::get_candidate_obsolete_backup_pieces(common::ObISQLClient &proxy, const SCN &end_scn,
--    const char *backup_dest_str, ObIArray<ObTenantArchivePieceAttr> &pieces) const
-+    const char *backup_dest_str, ObIArray<ObTenantArchivePieceAttr> &pieces,
-+    const bool use_checkpoint_scn) const
- {
-   int ret = OB_SUCCESS;
-   ObSqlString sql;
-+  const char *upper_bound_column = use_checkpoint_scn ? OB_STR_CHECKPOINT_SCN : OB_STR_END_SCN;
-   if (IS_NOT_INIT) {
-     ret = OB_NOT_INIT;
-     LOG_WARN("ObArchivePersistHelper not init", K(ret));
-   } else if (OB_ISNULL(backup_dest_str)) {
-     ret = OB_INVALID_ARGUMENT;
-     LOG_WARN("invalid backup_dest_str", K(ret), K(backup_dest_str));
-   } else if (OB_FAIL(sql.assign_fmt("select * from %s where %s=%lu and %s<=%lu and %s='%s' and %s!='%s'",
--      OB_ALL_LOG_ARCHIVE_PIECE_FILES_TNAME, OB_STR_TENANT_ID, tenant_id_, OB_STR_END_SCN,
-+      OB_ALL_LOG_ARCHIVE_PIECE_FILES_TNAME, OB_STR_TENANT_ID, tenant_id_, upper_bound_column,
-       end_scn.get_val_for_inner_table_field(), OB_STR_PATH, backup_dest_str, OB_STR_FILE_STATUS, OB_STR_DELETED))) {
-     LOG_WARN("failed to append fmt", K(ret));
-   } else {
+@@ -59,7 +59,7 @@ devdeps-paimon-cpp-0.1.3-162026082414.al8.aarch64.rpm
+ obdevtools-binutils-2.30-82024092619.al8.aarch64.rpm
+ obdevtools-bison-2.4.1-42024092621.al8.aarch64.rpm
+ obdevtools-ccache-3.7.12-52024092621.al8.aarch64.rpm
+-obdevtools-cmake-4.2.7-32026080610.al8.aarch64.rpm
++obdevtools-cmake-4.2.7-62026122414.al8.aarch64.rpm
+ obdevtools-flex-2.5.35-42024092621.al8.aarch64.rpm
+ obdevtools-gcc-12.3.0-32024122017.al8.aarch64.rpm
+ obdevtools-llvm-17.0.6-72025060300.al8.aarch64.rpm
 ```
 
-**File**: `src/share/backup/ob_archive_persist_helper.h` (modified, +12/-1)
+**File**: `deps/init/oceanbase.al8.x86_64.deps` (modified, +1/-1)
 ```diff
-@@ -137,8 +137,19 @@ class ObArchivePersistHelper : public ObIExecTenantIdProvider
-   // Get all frozen pieces whose piece ids are smaller than `upper_piece_id`.
-   int get_frozen_pieces(common::ObISQLClient &proxy, const int64_t dest_id, const int64_t upper_piece_id, 
-       common::ObIArray<ObTenantArchivePieceAttr> &piece_list) const;
-+  // Get the pieces which may be obsolete, i.e. the log they contain is not after `end_scn`.
-+  // `use_checkpoint_scn` decides which column is taken as the upper bound of the log a piece contains:
-+  //   false: piece.end_scn, which is only a nominal boundary calculated by
-+  //          "round.start_scn + N * piece_switch_interval"(see ObTenantArchiveMgr::decide_piece_end_scn).
-+  //          It is decided when the piece is created and never shrinks, even if archive is stopped in
-+  //          the middle of the piece. So a frozen piece may be filtered out although all the log it
-+  //          really contains is before `end_scn`;
-+  //   true:  piece.checkpoint_scn, the real upper bound of the log a frozen piece contains. The caller
-+  //          MUST check the deletability of every returned piece by itself, because a piece whose
-+  //          nominal range still covers `end_scn` may be returned.
-   int get_candidate_obsolete_backup_pieces(common::ObISQLClient &proxy, const SCN &end_scn,
--      const char *backup_dest_str, ObIArray<ObTenantArchivePieceAttr> &pieces) const;
-+      const char *backup_dest_str, ObIArray<ObTenantArchivePieceAttr> &pieces,
-+      const bool use_checkpoint_scn = false) const;
-   int insert_or_update_piece(common::ObISQLClient &proxy, const ObTenantArchivePieceAttr &piece) const;
-   // Usually, we need do it in a transaction.
-   int batch_update_pieces(common::ObISQLClient &proxy, const common::ObIArray<ObTenantArchivePieceAttr> &pieces_array) const;
+@@ -62,7 +62,7 @@ devdeps-paimon-cpp-0.1.3-162026082414.al8.x86_64.rpm
+ obdevtools-binutils-2.30-82024092619.al8.x86_64.rpm
+ obdevtools-bison-2.4.1-42024092621.al8.x86_64.rpm
+ obdevtools-ccache-3.7.12-52024092621.al8.x86_64.rpm
+-obdevtools-cmake-4.2.7-32026080610.al8.x86_64.rpm
++obdevtools-cmake-4.2.7-62026122414.al8.x86_64.rpm
+ obdevtools-flex-2.5.35-42024092621.al8.x86_64.rpm
+ obdevtools-gcc-12.3.0-32024122017.al8.x86_64.rpm
+ obdevtools-llvm-17.0.6-72025060300.al8.x86_64.rpm
 ```
 
-**File**: `unittest/storage/backup/test_backup_clean_piece_clog_block_dependency.cpp` (modified, +159/-163)
+**File**: `deps/init/oceanbase.el7.aarch64.deps` (modified, +1/-1)
 ```diff
-@@ -29,10 +29,8 @@ namespace backup {
- struct LSFileInfo {
-   ObLSID ls_id;
-   std::vector<int64_t> file_ids;
--  bool deleted;  // ObSingleLSInfoDesc::deleted_, marked on the last piece of a deleted ls
- 
--  LSFileInfo(ObLSID id, std::vector<int64_t> files, bool is_deleted = false)
--    : ls_id(id), file_ids(files), deleted(is_deleted) {}
-+  LSFileInfo(ObLSID id, std::vector<int64_t> files) : ls_id(id), file_ids(files) {}
- };
- 
- struct PieceInfo {
-@@ -47,6 +45,9 @@ struct PieceInfo {
- 
- class TestBackupCleanPieceClogBlockDependency : public ::testing::Test {
- protected:
-+  // Must be a user tenant id, otherwise ObTenantArchivePieceAttr::Key::is_pkey_valid() is false.
-+  static const uint64_t TEST_TENANT_ID = 1002;
-+
-   void SetUp() override {
-     ASSERT_EQ(OB_SUCCESS, mock_sql_proxy_.init(nullptr));
-     mock_schema_service_ = std::make_unique<MockObMultiVersionSchemaService>();
-@@ -66,6 +67,15 @@ class TestBackupCleanPieceClogBlockDependency : public ::testing::Test {
-     piece_desc.piece_id_ = piece_id;
-   }
- 
-+  // The archive file id of a log stream is a pure function of the lsn("lsn / PALF_BLOCK_SIZE + 1",
-+  // archive::cal_archive_file_id with MAX_ARCHIVE_FILE_SIZE == palf::PALF_BLOCK_SIZE), so a file id is
-+  // just the id of the palf block the log lives in. The lsn range a piece holds is derived from its file
-+  // id list below: it starts at the beginning of the first block and ends in the middle of the last one,
-+  // which is what a piece switch in the middle of a block looks like.
-+  static uint64_t block_start_lsn(const int64_t file_id) {
-+    return static_cast<uint64_t>(file_id - 1) * static_cast<uint64_t>(palf::PALF_BLOCK_SIZE);
-+  }
-+
-   // Helper function to create a single LS info desc
-   void create_single_ls_info_desc(ObSingleLSInfoDesc &ls_desc,
-                                   int64_t dest_id,
-@@ -91,6 +101,48 @@ class TestBackupCleanPieceClogBlockDependency : public ::testing::Test {
-     file.file_id_ = file_id;
-     file.size_bytes_ = size_bytes;
-     ASSERT_EQ(OB_SUCCESS, ls_desc.filelist_.push_back(file));
-+    // Keep the archived lsn range consistent with the file list: [start of the first block, somewhere
-+    // inside the last block).
-+    if (1 == ls_desc.filelist_.count()) {
-+      ls_desc.min_lsn_ = block_start_lsn(file_id);
-+    }
-+    ls_desc.max_lsn_ = block_start_lsn(file_id) + static_cast<uint64_t>(palf::PALF_BLOCK_SIZE) / 2;
-+  }
-+
-+  // Add one log stream entry to `piece` with an EXPLICIT archived lsn range, which is what the piece
-+  // info file really records(ObSingleLSInfoDesc::min_lsn_/max_lsn_). `file_ids` may be empty, which is
-+  // exactly how an IDLE log stream looks: it archived nothing into the piece, so it has no file at all
-+  // while min_lsn_ == max_lsn_ == the lsn it stands at(see record_piece_info and
-+  // ObLSArchiveTask::ArchiveDest::compensate_piece). The file id based helpers above always derive the
-+  // range from the file list, so they can not express that state.
-+  void add_ls_to_piece_with_range(ObPieceInfoDesc &piece,
-+                                  const ObLSID &ls_id,
-+                                  const uint64_t min_lsn,
-+                                  const uint64_t max_lsn,
-+                                  const std::vector<int64_t> &file_ids) {
-+    ObSingleLSInfoDesc ls_desc;
-+    create_single_ls_info_desc(ls_desc, piece.dest_id_, piece.round_id_, piece.piece_id_, ls_id);
-+    for (int64_t file_id : file_ids) {
-+      ObSingleLSInfoDesc::OneFile file;
-+      file.file_id_ = file_id;
-+      file.size_bytes_ = 1024;
-+      ASSERT_EQ(OB_SUCCESS, ls_desc.filelist_.push_back(file));
-+    }
-+    ls_desc.min_lsn_ = min_lsn;
-+    ls_desc.max_lsn_ = max_lsn;
-+    ASSERT_EQ(OB_SUCCESS, piece.filelist_.push_back(ls_desc));
-+  }
-+
-+  // Build the candidate piece attr array which matches `pieces` one by one.
-+  void create_candidate_piece_attrs(const ObArray<ObPieceInfoDesc> &pieces,
-+                                    ObArray<ObTenantArchivePieceAttr> &candidate_piece_infos) {
-+    candidate_piece_infos.reset();
-+    for (int64_t i = 0; i < pieces.count(); ++i) {
-+      ObTenantArchivePieceAttr piece_attr;
-+      create_candidate_piece_attr(piece_attr, pieces.at(i).dest_id_, pieces.at(i).round_id_,
-+          pieces.at(i).piece_id_);
-+      ASSERT_EQ(OB_SUCCESS, candidate_piece_infos.push_back(piece_attr));
-+    }
-   }
- 
-   // Create a piece and add it to pieces array
-@@ -106,30 +158,64 @@ class TestBackupCleanPieceClogBlockDependency : public ::testing::Test {
-       for (int64_t file_id : ls_file.file_ids) {
-         add_file_to_ls_desc(ls_desc, file_id);
-       }
--      ls_desc.deleted_ = ls_file.deleted;
- 
-       ASSERT_EQ(OB_SUCCESS, piece.filelist_.push_back(ls_desc));
-     }
- 
-     ASSERT_EQ(OB_SUCCESS, pieces.push_back(piece));
-   }
- 
--  // Create candidate piece info array
--  void create_candidate_piece_infos(ObArray<ObTenantArchivePieceAttr> &candidate_piece_infos,
--                                   int64_t coun
+@@ -59,7 +59,7 @@ devdeps-paimon-cpp-0.1.3-162026082414.el7.aarch64.rpm
+ obdevtools-binutils-2.30-12022100413.el7.aarch64.rpm
+ obdevtools-bison-2.4.1-12022100413.el7.aarch64.rpm
+ obdevtools-ccache-3.7.12-12022100417.el7.aarch64.rpm
+-obdevtools-cmake-4.2.7-32026080610.el7.aarch64.rpm
++obdevtools-cmake-4.2.7-62026122414.el7.aarch64.rpm
+ obdevtools-flex-2.5.35-12022100417.el7.aarch64.rpm
+ obdevtools-gcc-12.3.0-32024122017.el7.aarch64.rpm
+ obdevtools-llvm-17.0.6-72025060300.el7.aarch64.rpm
 ```
 
-**File**: `unittest/storage/backup/test_backup_clean_piece_selector.cpp` (modified, +851/-0)
+**File**: `deps/init/oceanbase.el7.x86_64.deps` (modified, +1/-1)
 ```diff
-@@ -71,6 +71,34 @@ class TestBackupCleanPieceSelectorBase : public ::testing::Test {
-         piece.path_.assign(path);
-     }
- 
-+    // Create a piece with FULL control over its four SCN fields, so that the cross-boundary log
-+    // group scenario(start_scn_ > scn while the piece still really covers scn) can be expressed.
-+    void create_piece_with_scns(share::ObTenantArchivePieceAttr &piece, int64_t piece_id, int64_t dest_id,
-+                      const char* path, int64_t start_scn, int64_t checkpoint_scn, int64_t end_scn,
-+                      share::ObArchivePieceStatus::Status status = share::ObArchivePieceStatus::Status::FROZEN,
-+                      share::ObBackupFileStatus::STATUS file_status = share::ObBackupFileStatus::BACKUP_FILE_AVAILABLE) {
-+        piece.reset();
-+        piece.key_.tenant_id_ = 1002;
-+        piece.key_.dest_id_ = dest_id;
-+        piece.key_.round_id_ = 1;
-+        piece.key_.piece_id_ = piece_id;
-+        piece.incarnation_ = 1;
-+        piece.dest_no_ = 1;
-+        piece.file_count_ = 10;
-+        piece.start_scn_.convert_for_gts(start_scn);
-+        piece.checkpoint_scn_.convert_for_gts(checkpoint_scn);
-+        piece.max_scn_.convert_for_gts(checkpoint_scn);
-+        piece.end_scn_.convert_for_gts(end_scn);
-+        piece.compatible_.version_ = ObArchiveCompatible::Compatible::COMPATIBLE_VERSION_1;
-+        piece.input_bytes_ = 1024;
-+        piece.output_bytes_ = 1024;
-+        piece.status_.status_ = status;
-+        piece.file_status_ = file_status;
-+        piece.cp_file_id_ = 0;
-+        piece.cp_file_offset_ = 0;
-+        piece.path_.assign(path);
-+    }
-+
-     void create_backup_set(share::ObBackupSetFileDesc &desc, int64_t id, share::ObBackupType::BackupType type,
-                            int64_t prev_full, int64_t prev_inc, int64_t dest_id, const char* path,
-                            int64_t expired_time,
-@@ -799,6 +827,829 @@ TEST_F(TestBackupCleanPieceSelector_NoBackupCases, FailWhenNoBackupDestExists2)
-                     test_sets_, test_current_path_, test_pieces_, test_dest_pairs_, false);
- }
- 
-+// =================================================================================
-+// Fixture 8: clean point coverage in check_piece_can_be_deleted_
-+// =================================================================================
-+// A piece whose nominal range [start_scn_, end_scn_) covers the clean point(start_replay_scn) is
-+// required by the restore path even when all the log it really contains is before the clean point:
-+// ObArchiveStore::get_piece_paths_in_range accepts a piece list only if the FIRST piece satisfies
-+// "start_scn_ <= clean point < end_scn_", and check_piece_continuity_between_two_scn requires a
-+// not-deleted floor piece with "start_scn <= clean point". So such a piece can be reclaimed only if
-+// ANOTHER kept AVAILABLE piece also nominally covers the clean point(possible when the scn ranges of
-+// two rounds overlap), see check_scn_covered_by_other_piece_.
-+//
-+// This fixture directly drives ObBackupDeleteSelector::check_piece_can_be_deleted_(), which is the
-+// path that get_one_dest_deletable_backup_piece_infos_() takes for every candidate piece.
-+class TestBackupCleanPieceSelector_CrossBoundaryCoverage : public TestBackupCleanPieceSelectorBase {
-+protected:
-+    // Init a selector, ready to call check_piece_can_be_deleted_ / check_scn_covered_by_other_piece_.
-+    void build_selector(ObBackupDeleteSelector &selector) {
-+        job_attr_.reset();
-+        job_attr_.job_id_ = 1001;
-+        job_attr_.tenant_id_ = 1002;
-+        job_attr_.incarnation_id_ = 1;
-+        job_attr_.clean_type_ = ObNewBackupCleanType::DELETE_OBSOLETE_BACKUP;
-+        ASSERT_EQ(OB_SUCCESS, selector.init(mock_sql_proxy_, *mock_schema_service_, job_attr_,
-+                                            *mock_rpc_proxy_, *mock_delete_mgr_));
-+    }
-+
-+    // Sort the pieces in ascending order of piece id, the same as get_one_dest_deletable_backup_piece_infos_
-+    // does before passing the pieces down to check_piece_can_be_deleted_.
-+    void sort_pieces(ObArray<share::ObTenantArchivePieceAttr> &pieces) {
-+        ObBackupDeleteSelector::CompareBackupPieceInfo cmp;
-+        lib::ob_sort(pieces.begin(), pieces.end(), cmp);
-+    }
-+
-+    ObBackupCleanJobAttr job_attr_;
-+};
-+
-+// The old piece(#1) is judged deletable via the nominal boundary shortcut: its whole nominal range is
-+// before the clean point.
-+TEST_F(TestBackupCleanPieceSelector_CrossBoundaryCoverage, DeletableWhenWholeNominalRangeBeforeCleanPoint) {
-+    ObArray<share::ObTenantArchivePieceAttr> pieces;
-+    share::ObTenantArchivePieceAttr p1, p2;
-+    // p1: [100, 200, 300]; p2: [300, 500, 600]. clean point = 400.
-+    create_piece_with_scns(p1, 1, 1, "file:///path", 100, 200, 300);
-+    create_piece_with_scns(p2, 2, 1, "file:///path", 300, 500, 600);
-+    ASSERT_EQ(OB_SUCCESS, pieces.push_back(p1));
-+    ASSERT_EQ(OB_SUCCESS, pieces.push_back(p2));
-+    sort_pieces(pieces);
-+
-+   
-```
-
-**File**: `unittest/storage/backup/test_backup_clean_selector_include.h` (modified, +41/-0)
-```diff
-@@ -130,12 +130,32 @@ class MockBackupDataProvider : public rootserver::IObBackupDataProvider {
-       const share::ObTenantArchivePieceAttr &piece_attr,
-       share::ObPieceInfoDesc &piece_info_desc) override;
- 
-+  void set_ls_restore_start_lsns(const ObIArray<rootserver::ObLSRestoreStartLSN> &ls_start_lsn_array) {
-+    ls_start_lsn_array_.reset();
-+    for (int64_t i = 0; i < ls_start_lsn_array.count(); ++i) {
-+      ls_start_lsn_array_.push_back(ls_start_lsn_array.at(i));
-+    }
-+  }
-+  // Inject a failure of reading the ls meta of the backup set.
-+  void set_ls_restore_start_lsn_ret(const int ret_code) { ls_start_lsn_ret_ = ret_code; }
-+  // How many times the piece info file has been read, used to check that the caller does not read the
-+  // piece info of every candidate piece when it does not have to.
-+  int64_t get_load_piece_info_desc_count() const { return load_piece_info_desc_count_; }
-+
-+  int get_backup_set_ls_restore_start_lsn(
-+      const uint64_t tenant_id,
-+      const share::ObBackupSetFileDesc &backup_set_desc,
-+      ObIArray<rootserver::ObLSRestoreStartLSN> &ls_start_lsn_array) override;
-+
- private:
-   bool policy_exist_ = false;
-   ObArray<share::ObBackupSetFileDesc> backup_sets_;
-   share::ObBackupPathString current_path_;
-   ObArray<MockDestInfo> dest_infos_;
-   ObArray<ObPieceInfoDesc> piece_info_descs_;
-+  ObArray<rootserver::ObLSRestoreStartLSN> ls_start_lsn_array_;
-+  int ls_start_lsn_ret_ = OB_SUCCESS;
-+  int64_t load_piece_info_desc_count_ = 0;
-   DISALLOW_COPY_AND_ASSIGN(MockBackupDataProvider);
- };
- 
-@@ -379,6 +399,7 @@ int MockBackupDataProvider::load_piece_info_desc(const uint64_t tenant_id,
-   UNUSED(tenant_id);
-   int ret = OB_SUCCESS;
-   bool match_flag = false;
-+  ++load_piece_info_desc_count_;
-   for (int64_t i = 0; i < piece_info_descs_.count(); ++i) {
-     printf("piece_id: %ld,: %ld\n", piece_info_descs_.at(i).piece_id_, piece_attr.key_.piece_id_);
-     if (piece_info_descs_.at(i).piece_id_ == piece_attr.key_.piece_id_) {
-@@ -392,6 +413,26 @@ int MockBackupDataProvider::load_piece_info_desc(const uint64_t tenant_id,
-   return OB_SUCCESS;
- }
- 
-+// Mock implementation of get_backup_set_ls_restore_start_lsn
-+int MockBackupDataProvider::get_backup_set_ls_restore_start_lsn(
-+    const uint64_t tenant_id,
-+    const share::ObBackupSetFileDesc &backup_set_desc,
-+    ObIArray<rootserver::ObLSRestoreStartLSN> &ls_start_lsn_array) {
-+  UNUSED(tenant_id);
-+  UNUSED(backup_set_desc);
-+  int ret = OB_SUCCESS;
-+  ls_start_lsn_array.reset();
-+  if (OB_SUCCESS != ls_start_lsn_ret_) {
-+    ret = ls_start_lsn_ret_;
-+  } else {
-+    for (int64_t i = 0; OB_SUCC(ret) && i < ls_start_lsn_array_.count(); ++i) {
-+      if (OB_FAIL(ls_start_lsn_array.push_back(ls_start_lsn_array_.at(i)))) {
-+        break;
-+      }
-+    }
-+  }
-+  return ret;
-+}
- 
- } // namespace rootserver
- } // namespace oceanbase
-```
-
----
-
-### Incident Patch 2: `cdd735e0` (2026-09-24)
-**Commit Message**: Fix constraint task self-lock in combined auto-increment ALTER
-
-**File**: `src/rootserver/ddl_task/ob_constraint_task.cpp` (modified, +7/-0)
-```diff
-@@ -1308,6 +1308,10 @@ int ObConstraintTask::set_check_constraint_validated()
-     } else if (OB_FAIL(deep_copy_table_arg(allocator, alter_table_arg_, alter_table_arg))) {
-       LOG_WARN("deep copy table arg failed", K(ret));
-     } else {
-+      // Table options were handled by the original ALTER. Replaying them while holding the
-+      // constraint task's RX lock can request an incompatible table X lock.
-+      alter_table_arg.alter_table_schema_.alter_option_bitset_.reset();
-+      alter_table_arg.is_alter_options_ = false;
-       ObTableSchema::const_constraint_iterator iter = alter_table_arg.alter_table_schema_.constraint_begin();
-       if (obrpc::ObAlterTableArg::ADD_CONSTRAINT == alter_table_arg.alter_constraint_type_) {
-         (*iter)->set_constraint_id(target_object_id_);
-@@ -1535,6 +1539,9 @@ int ObConstraintTask::rollback_failed_check_constraint()
-     } else if (OB_FAIL(deep_copy_table_arg(allocator, alter_table_arg_, alter_table_arg))) {
-       LOG_WARN("fail to deep copy table arg", K(ret));
-     } else {
-+      // Rollback must only undo the constraint change, not repeat the original table options.
-+      alter_table_arg.alter_table_schema_.alter_option_bitset_.reset();
-+      alter_table_arg.is_alter_options_ = false;
-       alter_table_arg.based_schema_object_infos_.reset();
-       ObTableSchema::const_constraint_iterator iter = alter_table_arg.alter_table_schema_.constraint_begin();
-       if (obrpc::ObAlterTableArg::ADD_CONSTRAINT == alter_table_arg.alter_constraint_type_) {
-```
-
----
-
-### Incident Patch 3: `e2b8d6e5` (2026-09-24)
-**Commit Message**: [CP] fix greatest/least with enum/set and decimal int args failing with -4016
-
-**File**: `src/sql/engine/expr/ob_expr_relational_result_type.map` (modified, +2/-2)
-```diff
-@@ -936,7 +936,7 @@ static constexpr ObObjType RELATIONAL_RESULT_TYPE[ObMaxType][ObMaxType] =
-     ObDoubleType,      /* ObJsonType     */
-     ObMaxType,         /* ObGeometryType */
-     ObMaxType,         /* ObUserDefinedSQLType */
--    ObDecimalIntType,     /* ObDecimalIntType  */
-+    ObNumberType,        /* ObDecimalIntType  */
-     ObMaxType,         /*  ObCollectionSQLType*/
-     ObNumberType,         /* ObMySQLDateType */
-     ObNumberType,         /* ObMySQLDateTimeType */
-@@ -2944,7 +2944,7 @@ static constexpr ObObjType RELATIONAL_RESULT_TYPE[ObMaxType][ObMaxType] =
-     ObDoubleType,     /* DoubleType  */
-     ObDoubleType,     /* UFloatType  */
-     ObDoubleType,     /* UDoubleType  */
--    ObDecimalIntType,     /* NumberType  */
-+    ObNumberType,        /* NumberType  */
-     ObDecimalIntType,     /* UNumberType  */
-     ObDecimalIntType,     /* DateTimeType  */
-     ObDecimalIntType,     /* TimestampType  */
+@@ -63,7 +63,7 @@ devdeps-paimon-cpp-0.1.3-162026082414.el7.x86_64.rpm
+ obdevtools-binutils-2.30-12022100413.el7.x86_64.rpm
+ obdevtools-bison-2.4.1-12022100413.el7.x86_64.rpm
+ obdevtools-ccache-3.7.12-12022100417.el7.x86_64.rpm
+-obdevtools-cmake-4.2.7-32026080610.el7.x86_64.rpm
++obdevtools-cmake-4.2.7-62026122414.el7.x86_64.rpm
+ obdevtools-flex-2.5.35-12022100417.el7.x86_64.rpm
+ obdevtools-gcc-12.3.0-32024122017.el7.x86_64.rpm
+ obdevtools-llvm-17.0.6-72025060300.el7.x86_64.rpm
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2398** (closed): [Docs] Fix question issue template metadata (@Wenjun7J)
-- **PR #2389** (closed): oceanbase ci (@guoyan1996)
-- **PR #2388** (closed): Dev oceanbase ci (@guoyan1996)
-- **PR #2379** (closed): fix: use KP() for binary buffer pointers in PALF log statements (@crawfordxx)
-- **PR #2378** (closed): fix: correct typo 'initilize' to 'initialize' in ob_spi.cpp (@crawfordxx)
-- **PR #2364** (2026-01-04): docs: fix typos and rename file - Coding Convensions to Conventions, … (@weiii668)
+- **PR #2575** (2026-12-30): Fix OceanBase builds on Ubuntu 26.04 (@wangyunlai-seekdb)
+- **PR #2564** (2026-12-29): docs: add OceanBase Community Edition introduction videos (@LINxiansheng)
+- **PR #2554** (closed): fix(backup): do not log storage access credentials (@pideoh)
+- **PR #2553** (closed): fix(catalog): mask REST catalog credentials in SHOW CREATE CATALOG (@pideoh)
+- **PR #2552** (closed): fix(dcl): do not print password hashes of ObGrantArg in logs (@pideoh)
+- **PR #2550** (closed): fix(array): avoid unbounded recursion when escaping array elements (@pideoh)
 
 ---
 
@@ -2115,55 +1662,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [to #2026072900117849658]fix backup clean blocked by un-deletable archive piece
+## X. OceanBase builds on Ubuntu 26.04
 
 **RULE**:
-When implementing operations in `src/rootserver/backup/ob_backup_clean_selector.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oceanbase/oceanbase. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/codeql.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oceanbase/oceanbase. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `131fdbaf`: [to #2026072900117849658]fix backup clean blocked by un-deletable archive piece. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `233f8f9f`: OceanBase builds on Ubuntu 26.04. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/rootserver/backup/ob_backup_clean_selector.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/codeql.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-#include "storage/backup/ob_backup_data_store.h"
-int ObBackupDataProvider::get_backup_set_ls_restore_start_lsn(
-    const uint64_t tenant_id,
-    const ObBackupSetFileDesc &backup_set_desc,
-    ObIArray<ObLSRestoreStartLSN> &ls_start_lsn_array)
-{
-  int ret = OB_SUCCESS;
-  ObBackupDest backup_dest;
-  ObBackupSetDesc set_desc;
-  storage::ObBackupDataStore store;
-  storage::ObBackupLSMetaInfosDesc ls_meta_infos;
-  ls_start_lsn_array.reset();
-  if (IS_NOT_INIT) {
-    ret = OB_NOT_INIT;
-    LOG_WARN("ObBackupDataProvider not inited", K(ret));
-  } else if (!backup_set_desc.is_valid()) {
-    ret = OB_INVALID_ARGUMENT;
-    LOG_WARN("invalid backup set desc", K(ret), K(backup_set_desc));
-  } else if (OB_FAIL(ObBackupStorageInfoOperator::get_backup_dest(*sql_proxy_, tenant_id,
-      backup_set_desc.backup_path_, backup_dest))) {
-    LOG_WARN("failed to get backup dest with storage info", K(ret), K(tenant_id), K(backup_set_desc));
-  } else if (OB_FALSE_IT(set_desc.backup_set_id_ = backup_set_desc.backup_set_id_)) {
-  } else if (OB_FALSE_IT(set_desc.backup_type_ = backup_set_desc.backup_type_)) {
-  } else if (OB_FAIL(store.init(backup_dest, set_desc))) {
-    LOG_WARN("failed to init backup dat
+        sudo apt-get install -y git wget rpm rpm2cpio cpio make build-essential binutils m4 libtool-bin libncurses-dev python-is-python3
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
-// Anti-pattern to NEVER write (induced failure mode):
-      } else if (is_log_only && backup_piece_infos.count() > 0) {
+// Induced defect failure mode:
+        sudo apt-get install -y git wget rpm rpm2cpio cpio make build-essential binutils m4 libtool-bin libncurses5
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `131fdbaf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `233f8f9f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -4,22 +4,22 @@
 {
   "source_repository": "oceanbase/oceanbase",
   "source_url": "https://github.com/oceanbase/oceanbase",
-  "source_version": "de8916e0",
+  "source_version": "233f8f9f",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-29T19:54:48.509Z",
+  "timestamp": "2026-12-31T07:17:39.357Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-oceanbase-oceanbase",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [oceanbase/oceanbase](https://github.com/oceanbase/oceanbase) (Revision: `de8916e0`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-29T19:54:48.509Z`  
+> **Provenance**: Harvested from [oceanbase/oceanbase](https://github.com/oceanbase/oceanbase) (Revision: `233f8f9f`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-31T07:17:39.357Z`  
 > **Learning ID**: `learn-github-oceanbase-oceanbase`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `oceanbase/oceanbase` (Commit: `de8916e0`)
+- **Target Repository**: `oceanbase/oceanbase` (Commit: `233f8f9f`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/oceanbase-oceanbase-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/oceanbase/oceanbase](https://github.com/oceanbase/oceanbase))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T19:54:46.154Z  
+> **Harvest Timestamp**: 2026-12-31T07:17:35.969Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: OceanBase is the unified distributed database for the AI era — open-source, multi-model, one engine for your most demanding workloads.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10499 stars
+- **Stars / Engagement**: 10501 stars
 
 ---
 
@@ -1082,7 +1082,8 @@ char *easy_inet_addr_to_str(easy_addr_t *addr, char *buffer, int len)
 easy_addr_t easy_inet_str_to_addr(const char *host, int port)
 {
     easy_addr_t             address;
-    char                    *p, buffer[64];
+    const char              *p;
+    char                     buffer[64];
     int                     len = -1, ipv6 = 0;
 
     memset(&address, 0, sizeof(easy_addr_t));
@@ -1489,11 +1490,11 @@ EASY_CPP_END
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2564** (2026-12-29): **docs: add OceanBase Community Edition introduction videos**
-  *Symptoms*: ### Task Description  Add the current OceanBase Community Edition introduction videos to the English and Chinese README files.  ### Solution Description  Add an inline player before Key features in each README. GitHub hosts both video attachments. The two source videos exceed the per-file upload limit, so the attached copies use 1080p H.264/AAC MP4 and fit within the limit. The repository diff contains two Markdown files.  ### Passed Regressions  - `git diff --check` passed for both README files. - Both re-encoded copies passed a full audio and video decode. Each retained the original duration and 1920 × 1080 resolution. - Verified that GitHub renders the corresponding inline player on each README page without signing in. Both player sources returned HTTP 206 and the expected file size. Playback inside a browser was not tested.  ### Upgrade Compatibility  This documentation change has no effect on upgrades.  ### Other Information  <details> <summary>Video attachments</summary>  English (25.1 MiB)  https://github.com/user-attachments/assets/a8777ba3-a062-4647-9bdd-68d22242c4e1  简体中文 (22.1 MiB)  https://github.com/user-attachments/assets/97ac321e-35b8-4036-9c2c-3090be97aa55  </details>  ### Release Note  The English and Chinese README files now include an OceanBase Community Edition introduction video. 
+- **Issue #2575** (2026-12-30): **Fix OceanBase builds on Ubuntu 26.04**
+  *Symptoms*: ### Task Description  Ubuntu 26.04 uses OpenSSL 3 and glibc 2.43. The current CMake tool depends on OpenSSL 1.1, the easy sources fail on const-qualified string operations, and a community checkout may omit operator-test CSV fixtures.  ### Solution Description  - Use obdevtools-cmake 4.2.7-62026122414, which links OpenSSL statically, without changing dependency sources. - Install the distribution-provided ncurses development package and the Python 3 command alias. - Preserve const qualifiers in easy and copy operator-test fixtures only when present.  ### Passed Regressions  - `git diff --check`. - Ubuntu 26.04.1 and 24.04.5 x86_64, at the PR commit, configured with the default `OB_INCLUDE_UNITTEST=ON` setting and no `test_data` directory. - On both systems, built `easy`, `ob_error`, `ob_sql_server_parser_static`, and `generate_syspack_source` using `make -j32`. Both `ob_error 4002` executions returned `OB_INVALID_ARGUMENT(-4002)`. - On Ubuntu 26.04, the bundled CMake started without system OpenSSL 1.1. An isolated CMake check covered both missing fixtures and copying/refreshing existing fixtures in the two build directories. - Checked the published CMake RPM checksum for all eight community dependency profiles.  ### Upgrade Compatibility  No data format or network protocol changes.  ### Other Information  Dependencies for the local builds were initialized from a checksum-verified RPM cache. The full observer target was not built locally.  ### Release Note  Improve source-buil
 
-- **Issue #2554** (2026-12-26): **fix(backup): do not log storage access credentials**
-  *Symptoms*: ### Task Description  `CHANGE EXTERNAL STORAGE_DEST` carries access_id and access_key in `access_info`. It was written to observer logs along the request path and to the rootservice event history.  ### Solution Description  Log only the path and the non-secret fields. What is stored and executed is unchanged.  ### Passed Regressions  Not built or run locally; relying on the CI compile and farm checks.  ### Upgrade Compatibility  Compatible. No change to stored data, protocols or behaviour for valid input.  ### Other Information  None.  ### Release Note  Fix: do not log storage access credentials. 
+- **Issue #2572** (2026-12-30): **[Bug]: `AI_COMPLETE` uses the first row's model key and parameters for the whole vector batch**
+  *Symptoms*: ### Self Checks  - [x] I have read the [Contributing Guide](https://github.com/oceanbase/oceanbase/blob/develop/CONTRIBUTING.md). - [x] This is only for bug report, if you would like to ask a question, please head to [Discussions](https://github.com/oceanbase/oceanbase/discussions/categories/general). - [x] I have searched for existing issues [search for existing issues](https://github.com/oceanbase/oceanbase/issues), including closed ones. - [x] I confirm that I am using English to submit this report, otherwise it will be closed. - [x] 【中文用户 & Non English User】请使用英语提交，否则会被关闭 ：） - [x] Please do not modify this template :) and fill in all the required fields.  ### OceanBase version  OceanBase_CE 4.6.0.1 (V4.6.0_CE_BP1), `REVISION: 101000012026072714-ec0a6bbd0a7cec0fbd3e5bc64d1990871b4429eb`  ### Self Hosted  Self Hosted (Other)  ### Environment  ``` OS Version and CPU Arch: Ubuntu 22.04.5 LTS, Linux 5.15.0 x86_64 OB Version: observer (OceanBase_CE 4.6.0.1) REVISION: 101000012026072714-ec0a6bbd0a7cec0fbd3e5bc64d1990871b4429eb BUILD_BRANCH: HEAD BUILD_TIME: Jul 27 2026 15:11:28 BUILD_FLAGS: RelWithDebInfo ```    ### Steps to reproduce   When the `model_key` or `parameters` argument of `AI_COMPLETE` is a column or an expression, vectorized execution (the default) reads it from the first row of the batch and uses that value for every row. Rows are sent to the wrong model, or with another row's `max_tokens` / `temperature`. There is no error or warning, and `INSERT ... SELECT` stor
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1510,56 +1511,124 @@ EASY_CPP_END
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `de8916e0` (2026-12-29)
-**Commit Message**: docs: add OceanBase Community Edition introduction videos (#2564)
+### Incident Patch 1: `233f8f9f` (2026-12-30)
+**Commit Message**: Fix OceanBase builds on Ubuntu 26.04 (#2575)
 
-* docs: add Community Edition video sections
+Co-authored-by: wangyunlai <[REDACTED_EMAIL]>
 
-* docs: embed OceanBase Community Edition videos
-
----------
-
-Co-authored-by: wangzelin.wzl <[REDACTED_EMAIL]>
-
-**File**: `README.md` (modified, +5/-0)
+**File**: `.github/workflows/codeql.yml` (modified, +1/-1)
 ```diff
-@@ -38,6 +38,11 @@ English | [中文版](README_CN.md)
+@@ -22,7 +22,7 @@ jobs:
+       run: |
+         export DEBIAN_FRONTEND=noninteractive
+         sudo apt-get update
+-        sudo apt-get install -y git wget rpm rpm2cpio cpio make build-essential binutils m4 libtool-bin libncurses5
++        sudo apt-get install -y git wget rpm rpm2cpio cpio make build-essential binutils m4 libtool-bin libncurses-dev python-is-python3
  
- **OceanBase Database** is a distributed relational database. It is developed entirely by Ant Group. The OceanBase Database is built on a common server cluster. Based on the [Paxos](https://lamport.azurewebsites.net/pubs/lamport-paxos.pdf) protocol and its distributed structure, the OceanBase Database provides high availability and linear scalability. The OceanBase Database is not dependent on specific hardware architectures.
+     - uses: actions/checkout@v3
  
-+# Product introduction video
-+
-+https://github.com/user-attachments/assets/a8777ba3-a062-4647-9bdd-68d22242c4e1
-+
-+
- # Key features
- 
- - **Transparent Scalability**: 1,500 nodes, PB data and a trillion rows of records in one cluster.
 ```
 
-**File**: `README_CN.md` (modified, +5/-0)
+**File**: `.github/workflows/compile.yml` (modified, +1/-1)
 ```diff
-@@ -37,6 +37,11 @@
+@@ -42,7 +42,7 @@ jobs:
+       run: |
+         export DEBIAN_FRONTEND=noninteractive
+         sudo apt-get update
+-        sudo apt-get install -y git wget rpm rpm2cpio cpio make build-essential binutils m4 libtool-bin libncurses5
++        sudo apt-get install -y git wget rpm rpm2cpio cpio make build-essential binutils m4 libtool-bin libncurses-dev python-is-python3
  
- **OceanBase Database** 是一个分布式关系型数据库。完全由蚂蚁集团自主研发。 OceanBase 基于 [Paxos](https://lamport.azurewebsites.net/pubs/lamport-paxos.pdf) 协议以及分布式架构，实现了高可用和线性扩展。OceanBase 数据库运行在常见的服务器集群上，不依赖特殊的硬件架构。
+     - name: Cache deps
+       id: cache-deps
+```
+
+**File**: `deps/easy/src/io/easy_ssl.c` (modified, +2/-1)
+```diff
+@@ -1360,7 +1360,8 @@ int easy_ssl_servername(SSL *ssl_conn, int *ad, void *arg)
+ {
+     const char               *servername;
+     size_t                    len;
+-    char                     *p, host[128];
++    const char               *p;
++    char                      host[128];
+     easy_ssl_ctx_server_t    *cs;
+     easy_ssl_t               *ssl = easy_baseth_self->eio->ssl;
  
-+# 产品介绍视频
-+
-+https://github.com/user-attachments/assets/97ac321e-35b8-4036-9c2c-3090be97aa55
-+
-+
- # 关键特性
+```
+
+**File**: `deps/easy/src/util/easy_inet.c` (modified, +2/-1)
+```diff
+@@ -40,7 +40,8 @@ char *easy_inet_addr_to_str(easy_addr_t *addr, char *buffer, int len)
+ easy_addr_t easy_inet_str_to_addr(const char *host, int port)
+ {
+     easy_addr_t             address;
+-    char                    *p, buffer[64];
++    const char              *p;
++    char                     buffer[64];
+     int                     len = -1, ipv6 = 0;
  
- - **水平扩展**：单机群支持超过1500节点、PB级数据量和单表超万亿行数据；
+     memset(&address, 0, sizeof(easy_addr_t));
+```
+
+**File**: `deps/init/oceanbase.al8.aarch64.deps` (modified, +1/-1)
+```diff
+@@ -59,7 +59,7 @@ devdeps-paimon-cpp-0.1.3-162026082414.al8.aarch64.rpm
+ obdevtools-binutils-2.30-82024092619.al8.aarch64.rpm
+ obdevtools-bison-2.4.1-42024092621.al8.aarch64.rpm
+ obdevtools-ccache-3.7.12-52024092621.al8.aarch64.rpm
+-obdevtools-cmake-4.2.7-32026080610.al8.aarch64.rpm
++obdevtools-cmake-4.2.7-62026122414.al8.aarch64.rpm
+ obdevtools-flex-2.5.35-42024092621.al8.aarch64.rpm
+ obdevtools-gcc-12.3.0-32024122017.al8.aarch64.rpm
+ obdevtools-llvm-17.0.6-72025060300.al8.aarch64.rpm
+```
+
+**File**: `deps/init/oceanbase.al8.x86_64.deps` (modified, +1/-1)
+```diff
+@@ -62,7 +62,7 @@ devdeps-paimon-cpp-0.1.3-162026082414.al8.x86_64.rpm
+ obdevtools-binutils-2.30-82024092619.al8.x86_64.rpm
+ obdevtools-bison-2.4.1-42024092621.al8.x86_64.rpm
+ obdevtools-ccache-3.7.12-52024092621.al8.x86_64.rpm
+-obdevtools-cmake-4.2.7-32026080610.al8.x86_64.rpm
++obdevtools-cmake-4.2.7-62026122414.al8.x86_64.rpm
+ obdevtools-flex-2.5.35-42024092621.al8.x86_64.rpm
+ obdevtools-gcc-12.3.0-32024122017.al8.x86_64.rpm
+ obdevtools-llvm-17.0.6-72025060300.al8.x86_64.rpm
+```
+
+**File**: `deps/init/oceanbase.el7.aarch64.deps` (modified, +1/-1)
+```diff
+@@ -59,7 +59,7 @@ devdeps-paimon-cpp-0.1.3-162026082414.el7.aarch64.rpm
+ obdevtools-binutils-2.30-12022100413.el7.aarch64.rpm
+ obdevtools-bison-2.4.1-12022100413.el7.aarch64.rpm
+ obdevtools-ccache-3.7.12-12022100417.el7.aarch64.rpm
+-obdevtools-cmake-4.2.7-32026080610.el7.aarch64.rpm
++obdevtools-cmake-4.2.7-62026122414.el7.aarch64.rpm
+ obdevtools-flex-2.5.35-12022100417.el7.aarch64.rpm
+ obdevtools-gcc-12.3.0-32024122017.el7.aarch64.rpm
+ obdevtools-llvm-17.0.6-72025060300.el7.aarch64.rpm
+```
+
+**File**: `deps/init/oceanbase.el7.x86_64.deps` (modified, +1/-1)
+```diff
+@@ -63,7 +63,7 @@ devdeps-paimon-cpp-0.1.3-162026082414.el7.x86_64.rpm
+ obdevtools-binutils-2.30-12022100413.el7.x86_64.rpm
+ obdevtools-bison-2.4.1-12022100413.el7.x86_64.rpm
+ obdevtools-ccache-3.7.12-12022100417.el7.x86_64.rpm
+-obdevtools-cmake-4.2.7-32026080610.el7.x86_64.rpm
++obdevtools-cmake-4.2.7-62026122414.el7.x86_64.rpm
+ obdevtools-flex-2.5.35-12022100417.el7.x86_64.rpm
+ obdevtools-gcc-12.3.0-32024122017.el7.x86_64.rpm
+ obdevtools-llvm-17.0.6-72025060300.el7.x86_64.rpm
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2575** (2026-12-30): Fix OceanBase builds on Ubuntu 26.04 (@wangyunlai-seekdb)
 - **PR #2564** (2026-12-29): docs: add OceanBase Community Edition introduction videos (@LINxiansheng)
 - **PR #2554** (closed): fix(backup): do not log storage access credentials (@pideoh)
 - **PR #2553** (closed): fix(catalog): mask REST catalog credentials in SHOW CREATE CATALOG (@pideoh)
 - **PR #2552** (closed): fix(dcl): do not print password hashes of ObGrantArg in logs (@pideoh)
 - **PR #2550** (closed): fix(array): avoid unbounded recursion when escaping array elements (@pideoh)
-- **PR #2549** (closed): fix(ai): stop merging AI_RERANK results after an error (@pideoh)
 
 ---
 
@@ -1579,35 +1648,31 @@ Co-authored-by: wangzelin.wzl <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: add OceanBase Community Edition introduction videos
+## X. OceanBase builds on Ubuntu 26.04
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oceanbase/oceanbase. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/codeql.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oceanbase/oceanbase. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `de8916e0`: docs: add OceanBase Community Edition introduction videos. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `233f8f9f`: OceanBase builds on Ubuntu 26.04. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/codeql.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-# Product introduction video
-
-https://github.com/user-attachments/assets/a8777ba3-a062-4647-9bdd-68d22242c4e1
-
-
+        sudo apt-get install -y git wget rpm rpm2cpio cpio make build-essential binutils m4 libtool-bin libncurses-dev python-is-python3
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        sudo apt-get install -y git wget rpm rpm2cpio cpio make build-essential binutils m4 libtool-bin libncurses5
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `de8916e0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `233f8f9f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

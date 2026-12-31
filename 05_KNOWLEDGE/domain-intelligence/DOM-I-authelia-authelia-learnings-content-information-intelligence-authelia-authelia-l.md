@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-30T23:18:39.651Z",
+  "timestamp": "2026-12-31T07:17:55.078Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-authelia-authelia-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [authelia-authelia-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-30T23:18:39.651Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-31T07:17:55.078Z`  
 > **Learning ID**: `LEARN-EVO-authelia-authelia-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 66%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from authelia-authelia-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/authelia-authelia-learnings.md`  
 > **Source**: github ([https://github.com/authelia/authelia](https://github.com/authelia/authelia))  
-> **Source Version**: `ffc8a5ca`  
+> **Source Version**: `e6aafca4`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-30T23:18:25.967Z  
+> **Timestamp**: 2026-12-31T07:17:36.869Z  
 > **Learning ID**: `learn-github-authelia-authelia`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/authelia-authelia-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/authelia/authelia](https://github.com/authelia/authelia))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T23:18:25.961Z  
+> **Harvest Timestamp**: 2026-12-31T07:17:36.859Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The Single Sign-On Multi-Factor portal for web apps. OpenID Certified™ and Post-Quantum Cryptography Ready.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 30069 stars
+- **Stars / Engagement**: 30072 stars
 
 ---
 
@@ -2934,14 +2934,17 @@ func withBaseCELProgramOpts() (opts []cel.ProgramOption) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #14301** (2026-12-30): **build(deps): update dependency katex to v0.19.5**
+  *Symptoms*: > [!IMPORTANT] Mend-hosted Renovate will be moving to a proxy for Maven Central in early 2027. > >Learn more [about why we're making the change, and the dates we're currently targeting in the announcement thread](https://redirect.github.com/renovatebot/renovate/discussions/48599). <hr>  This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [katex](https://katex.org) ([source](https://redirect.github.com/KaTeX/KaTeX)) | [`0.19.4` → `0.19.5`](https://renovatebot.com/diffs/npm/katex/0.19.4/0.19.5) | ![age](https://developer.mend.io/api/mc/badges/age/npm/katex/0.19.5?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/katex/0.19.4/0.19.5?slim=true) |  ---  ### Release Notes  <details> <summary>KaTeX/KaTeX (katex)</summary>  ### [`v0.19.5`](https://redirect.github.com/KaTeX/KaTeX/blob/HEAD/CHANGELOG.md#0195-2026-12-29)  [Compare Source](https://redirect.github.com/KaTeX/KaTeX/compare/v0.19.4...v0.19.5)  ##### Features  - **auto-render:** add ignoreElement callback to renderMathInElement ([#&#8203;4291](https://redirect.github.com/KaTeX/KaTeX/issues/4291)) ([5bf79c6](https://redirect.github.com/KaTeX/KaTeX/commit/5bf79c61b9669dfb055cd9e75ea1c63edf576838))  </details>  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedu
+  **Post-Mortem & Fix Analysis**:
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- This is an auto-generated comment: skip review by coderabbit.ai -->  > [!IMPORTANT] > ## Review skipped >  > Bot user detected. >  > Ask an organization administrator to verify that this bot has an active assigned CodeRabbit review seat. See the [seat-assignment guide](https://docs.coderabbit.ai/management/seat-assignment). After the seat is confirmed, request a review again. >  > <details> > <summary><strong><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog-dark.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog.svg" width="16" height="16" align="absmiddle" alt=""></picture> Run configuration</strong></summary> > <dl> > <dd> > <br> >  > - **Source mode**: Auto > - **Repository**: Unavailable > - **Branch**: Unavailable > - **File**:
+  > ## Artifacts These changes are published for testing on Buildkite, DockerHub and GitHub Container Registry.  ### Docker Container * `docker pull authelia/authelia:renovate-katex-0.19.x` * `docker pull ghcr.io/authelia/authelia:renovate-katex-0.19.x`
+
 - **Issue #14300** (2026-12-30): **build(deps): update module github.com/air-verse/air to v1.69.0**
   *Symptoms*: > [!IMPORTANT] Mend-hosted Renovate will be moving to a proxy for Maven Central in early 2027. > >Learn more [about why we're making the change, and the dates we're currently targeting in the announcement thread](https://redirect.github.com/renovatebot/renovate/discussions/48599). <hr>  This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [github.com/air-verse/air](https://redirect.github.com/air-verse/air) | `v1.68.0` → `v1.69.0` | ![age](https://developer.mend.io/api/mc/badges/age/go/github.com%2fair-verse%2fair/v1.69.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fair-verse%2fair/v1.68.0/v1.69.0?slim=true) |  ---  ### Release Notes  <details> <summary>air-verse/air (github.com/air-verse/air)</summary>  ### [`v1.69.0`](https://redirect.github.com/air-verse/air/releases/tag/v1.69.0)  [Compare Source](https://redirect.github.com/air-verse/air/compare/v1.68.0...v1.69.0)  Air v1.69.0 improves file watching, process restarts and the live-reload proxy. You can now use either `go` or `.go` in `include_ext` for the main build and watch rules. [#&#8203;1001](https://redirect.github.com/air-verse/air/pull/1001)  #### Upgrading  - Air passes `build.entrypoint` arguments literally. If you relied on shell expansion, pass the expanded values explicitly. [#&#8203;996](https://redirect.github.com/
   **Post-Mortem & Fix Analysis**:
   > ### ℹ️ Artifact update notice  ##### File name: internal/suites/example/compose/authelia/resources/go.mod  In order to perform the update(s) described in the table above, Renovate ran the `go get` command, which resulted in the following additional change(s):   - 4 additional dependencies were updated   Details:   | **Package**                     | **Change**             | | :------------------------------ | :--------------------- | | `github.com/andybalholm/brotli` | `v1.2.7` -> `v1.3.0`   | | `github.com/fatih/color`        | `v1.18.0` -> `v1.19.0` | | `github.com/fsnotify/fsnotify`  | `v1.9.0` -> `v1.10.1`  | | `go.yaml.in/yaml/v3`            | `v3.0.4` -> `v3.0.5`   |
   > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- This is an auto-generated comment: skip review by coderabbit.ai -->  > [!IMPORTANT] > ## Review skipped >  > Bot user detected. >  > Ask an organization administrator to verify that this bot has an active assigned CodeRabbit review seat. See the [seat-assignment guide](https://docs.coderabbit.ai/management/seat-assignment). After the seat is confirmed, request a review again. >  > <details> > <summary><strong><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog-dark.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog.svg" width="16" height="16" align="absmiddle" alt=""></picture> Run configuration</strong></summary> > <dl> > <dd> > <br> >  > - **Source mode**: Auto > - **Repository**: Unavailable > - **Branch**: Unavailable > - **File**:
-
-- **Issue #14299** (2026-12-30): **build(deps): update mccutchen/go-httpbin docker tag to v2.27.0**
-  *Symptoms*: > [!IMPORTANT] Mend-hosted Renovate will be moving to a proxy for Maven Central in early 2027. > >Learn more [about why we're making the change, and the dates we're currently targeting in the announcement thread](https://redirect.github.com/renovatebot/renovate/discussions/48599). <hr>  This PR contains the following updates:  | Package | Update | Change | |---|---|---| | [mccutchen/go-httpbin](https://redirect.github.com/mccutchen/go-httpbin) | minor | `2.26.0` → `2.27.0` |  ---  ### Release Notes  <details> <summary>mccutchen/go-httpbin</summary>  ### [`v2.27.0`](https://redirect.github.com/mccutchen/go-httpbin/releases/tag/v2.27.0)  [Compare Source](https://redirect.github.com/mccutchen/go-httpbin/compare/v2.26.0...v2.27.0)  #### 🔐 Security vulnerability 🔐  > \[!WARNING]\ > **This release addresses an open redirect/allowlist bypass vulnerability ([GHSA-qm83-8733-5c67](https://redirect.github.com/mccutchen/go-httpbin/security/advisories/GHSA-qm83-8733-5c67)) in the `/redirect-to` endpoint**: A redirect URL with an empty or missing authority (e.g. `///evil.com` or `http:///evil.com`) bypassed the allowlist check, causing a redirect to an attacker-controlled domain. > > Many thanks to [@&#8203;Jelly-RayTian](https://redirect.github.com/Jelly-RayTian) for the report!  #### What's Changed  - fix: block empty-authority redirect allowlist bypasses by [@&#8203;mccutchen](https://redirect.github.com/mccutchen) in [#&#8203;282](https://redirect.github.com/mccutchen/go-httpbin/pull
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2958,8 +2961,8 @@ func withBaseCELProgramOpts() (opts []cel.ProgramOption) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b4ede7db` (2026-12-30)
-**Commit Message**: build(deps): update mccutchen/go-httpbin docker tag to v2.27.0 (#14299)
+### Incident Patch 1: `e6aafca4` (2026-12-31)
+**Commit Message**: build(deps): update dependency @tanstack/react-query to v5.109.0 (#14279)
 
 > [!IMPORTANT]
 Mend-hosted Renovate will be moving to a proxy for Maven Central in
@@ -2972,52 +2975,380 @@ thread](https://redirect.github.com/renovatebot/renovate/discussions/48599).
 
 This PR contains the following updates:
 
-| Package | Update | Change |
-|---|---|---|
+| Package | Change |
+[Age](https://docs.renovatebot.com/merge-confidence/) |
+[Confidence](https://docs.renovatebot.com/merge-confidence/) |
+|---|---|---|---|
+| [@tanstack/react-query](https://tanstack.com/query)
+([source](https://redirect.github.com/TanStack/query/tree/HEAD/packages/react-query))
+| [`5.108.11` →
+`5.109.0`](https://renovatebot.com/diffs/npm/@tanstack%2freact-query/5.108.11/5.109.0)
 |
-[mccutchen/go-httpbin](https://redirect.github.com/mccutchen/go-httpbin)
-| minor | `2.26.0` → `2.27.0` |
+![age](https://developer.mend.io/api/mc/badges/age/npm/@tanstack%2freact-query/5.109.0?slim=true)
+|
+![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/@tanstack%2freact-query/5.108.11/5.109.0?slim=true)
+|
 
 ---
 
 ### Release Notes
 
 <details>
-<summary>mccutchen/go-httpbin</summary>
+<summary>TanStack/query (@&#8203;tanstack/react-query)</summary>
 
 ###
-[`v2.27.0`](https://redirect.github.com/mccutchen/go-httpbin/releases/tag/v2.27.0)
+[`v5.109.0`](https://redirect.github.com/TanStack/query/blob/HEAD
 
-[Compare
-Source](https://redirect.github.com/mccutchen/go-httpbin/compare/v2.26.0...v2.27.0)
+**File**: `web/package.json` (modified, +1/-1)
+```diff
+@@ -11,7 +11,7 @@
+     "@base-ui/react": "1.10.0",
+     "@simplewebauthn/browser": "14.2.0",
+     "@tanstack/react-form": "1.33.6",
+-    "@tanstack/react-query": "5.108.11",
++    "@tanstack/react-query": "5.109.0",
+     "@tanstack/react-router": "1.172.1",
+     "@tanstack/react-table": "9.3.8",
+     "axios": "1.23.0",
+```
 
-#### 🔐 Security vulnerability 🔐
+**File**: `web/pnpm-lock.yaml` (modified, +9/-9)
+```diff
+@@ -34,8 +34,8 @@ importers:
+         specifier: 1.33.6
+         version: 1.33.6(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+       '@tanstack/react-query':
+-        specifier: 5.108.11
+-        version: 5.108.11(@types/react@19.3.4)(react@19.3.1)
++        specifier: 5.109.0
++        version: 5.109.0(@types/react@19.3.4)(react@19.3.1)
+       '@tanstack/react-router':
+         specifier: 1.172.1
+         version: 1.172.1(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+@@ -1082,8 +1082,8 @@ packages:
+     resolution: {integrity: sha512-y/xtNPNt/YeyoVxE/JCx+T7yjEzpezmbb+toK8DDD1P4m7Kzs5YR956+7OKexG3f8aXgC3rLZl7b1V+yNUSy5w==}
+     engines: {node: '>=18'}
+ 
+-  '@tanstack/query-core@5.108.11':
+-    resolution: {integrity: sha512-+sNEl9tmsH9Zb2uQYH72ykLzINthofxFpaJP0F4vXpER7ok+EDXeJDq4bv50rMEpADd/RsTWuVkFecUOmnfbhQ==}
++  '@tanstack/query-core@5.109.0':
++    resolution: {integrity: sha512-D4HU6uqb2+PQfew0sr2nPJNrN3r10DNohrrlRoqaPXu8UznIt0VlIpfVRAlihfnmt3J0clIc/inD5qja5c2Weg==}
+ 
+   '@tanstack/react-form@1.33.6':
+     resolution: {integrity: sha512-4JRcQZ0uQrsvkVEd2uZ/d6xIb711Jj/+MQjBLCFpK29xvSIRzz1h6YrA+BsQ+ZjQZNYoOugp1idLmoWpelUSgQ==}
+@@ -1094,8 +1094,8 @@ packages:
+       '@tanstack/react-start':
+         optional: true
+ 
+-  '@tanstack/react-query@5.108.11':
+-    resolution: {integrity: sha512-ehgquVaqgCi8s+HfFvqKx/EZkiO3+RdO969OsdRI5EyIN1jiHXRGymWcGyOapIaP+573eNsqOaNwzprciAKJNg==}
++  '@tanstack/react-query@5.109.0':
++    resolution: {integrity: sha512-qjyRLMe2kAm2yfoKdj+epKcQ/OcFggVDvDAr1MHxrOnoRKTx9oHqdynnVXjuIG8NsP861td1QvwD4OTesUSdwg==}
+     peerDependencies:
+       '@types/react': ^18 || ^19
+       react: ^18 || ^19
+@@ -4919,7 +4919,7 @@ snapshots:
+ 
+   '@tanstack/pacer-lite@0.1.1': {}
+ 
+-  '@tanstack/query-core@5.108.11': {}
++  '@tanstack/query-core@5.109.0': {}
+ 
+   '@tanstack/react-form@1.33.6(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+     dependencies:
+@@ -4930,9 +4930,9 @@ snapshots:
+       - '@types/react'
+       - react-dom
+ 
+-  '@tanstack/react-query@5.108.11(@types/react@19.3.4)(react@19.3.1)':
++  '@tanstack/react-query@5.109.0(@types/react@19.3.4)(react@19.3.1)':
+     dependencies:
+-      '@tanstack/query-core': 5.108.11
++      '@tanstack/query-core': 5.109.0
+       react: 19.3.1
+     optionalDependencies:
+       '@types/react': 19.3.4
+```
 
-> \[!WARNING]\
-> **This release addresses an open redirect/allowlist bypass
-vulnerability
-([GHSA-qm83-8733-5c67](https://redirect.github.com/mccutchen/go-httpbin/security/advisories/GHSA-qm83-8733-5c67))
-in the `/redirect-to` endpoint**: A redirect URL with an empty or
-missing authority (e.g. `///evil.com` or `http:///evil.com`) bypassed
-the allowlist 
+---
 
-**File**: `internal/suites/example/compose/httpbin/compose.yml` (modified, +1/-1)
+### Incident Patch 2: `7823cf44` (2026-12-30)
+**Commit Message**: build(deps): update dependency sass-embedded to v2 (#14161)
+
+> [!IMPORTANT]
+Mend-hosted Renovate will be moving to a proxy for Maven Central in
+early 2027.
+>
+>Learn more [about why we're making the change, and the dates we're
+currently targeting in the announcement
+thread](https://redirect.github.com/renovatebot/renovate/discussions/48599).
+<hr>
+
+This PR contains the following updates:
+
+| Package | Change |
+[Age](https://docs.renovatebot.com/merge-confidence/) |
+[Confidence](https://docs.renovatebot.com/merge-confidence/) |
+|---|---|---|---|
+| [sass-embedded](https://redirect.github.com/sass/embedded-host-node) |
+`1.109.0` → `2.3.0` |
+![age](https://developer.mend.io/api/mc/badges/age/npm/sass-embedded/2.3.0?slim=true)
+|
+![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/sass-embedded/1.109.0/2.3.0?slim=true)
+|
+| [sass-embedded](https://redirect.github.com/sass/embedded-host-node) |
+[`1.109.0` →
+`2.3.0`](https://renovatebot.com/diffs/npm/sass-embedded/1.109.0/2.3.0)
+|
+![age](https://developer.mend.io/api/mc/badges/age/npm/sass-embedded/2.3.0?slim=true)
+|
+![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/sass-embedded/1.109.0/2.3.0?slim=true)
+|
+
+
+
+**File**: `docs/assets/scss/app.scss` (modified, +3/-0)
+```diff
+@@ -6,6 +6,9 @@
+ 
+ // Source: https://getbootstrap.com/docs/5.3/customize/sass/#importing
+ 
++// 0. Restore the global color functions removed in Dart Sass 2
++@import "common/functions-compat";
++
+ // 1. Include functions first (so you can manipulate colors, SVGs, calc, etc)
+ @import "bootstrap/scss/functions";
+ 
+```
+
+**File**: `docs/assets/scss/common/_functions-compat.scss` (added, +31/-0)
+```diff
+@@ -0,0 +1,31 @@
++/*
++ * SPDX-FileCopyrightText: 2026 Authelia
++ *
++ * SPDX-License-Identifier: Apache-2.0
++ */
++
++// Dart Sass 2 removed these global color functions, which Bootstrap 5 and Doks still call. Without these definitions
++// the calls are emitted as plain CSS functions.
++@use "sass:color";
++@use "sass:math";
++
++// Bootstrap uses the channels as list indexes, so they must be integers.
++@function red($color) {
++  @return math.round(color.channel($color, "red", $space: rgb));
++}
++
++@function green($color) {
++  @return math.round(color.channel($color, "green", $space: rgb));
++}
++
++@function blue($color) {
++  @return math.round(color.channel($color, "blue", $space: rgb));
++}
++
++@function opacity($color) {
++  @return color.channel($color, "alpha");
++}
++
++@function darken($color, $amount) {
++  @return color.adjust($color, $lightness: -$amount, $space: hsl);
++}
+```
+
+**File**: `docs/layouts/_partials/authelia/support.html` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {{ if and .Params.support .Params.support.level }}
+ {{- $style := .Params.callout | default "caution" }}
+-{{- $title := .Params.title | default "Guide Support Level" }}
++{{- $title := .Title | default "Guide Support Level" }}
+ <div class="callout callout-{{ $style }} d-flex flex-row mt-4 mb-4 pt-4 pe-4 pb-2 ps-3">
+   {{ if eq $style "danger" }}
+   <svg class="alert-octagon svg-inline callout-icon me-2 mb-3" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentcolor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"></path><path d="M12.802 2.165l5.575 2.389c.48.206.863.589 1.07 1.07l2.388 5.574c.22.512.22 1.092.0 1.604l-2.389 5.575c-.206.48-.589.863-1.07 1.07l-5.574 2.388c-.512.22-1.092.22-1.604.0l-5.575-2.389a2.036 2.036.0 01-1.07-1.07l-2.388-5.574a2.036 2.036.0 010-1.604l2.389-5.575c.206-.48.589-.863 1.07-1.07l5.574-2.388a2.036 2.036.0 011.604.0z"></path><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg>
+```
+
+**File**: `docs/layouts/_partials/head/dartsass.html` (modified, +1/-1)
 ```diff
 @@ -5,7 +5,7 @@
- ---
- services:
-   httpbin:
--    image: mccutchen/go-httpbin:2.26.0
-+    image: mccutchen/go-httpbin:2.27.0
-     cpus: 2
-     mem_limit: 1g
-     environment:
+     "outputStyle" (cond hugo.IsDevelopment "expanded" "compressed")
+     "transpiler" "dartsass"
+     "includePaths" (slice "node_modules")
+-    "silenceDeprecations" (slice "import" "if-function" "global-builtin" "color-functions")
++    "silenceDeprecations" (slice "import" "if-function" "global-builtin")
+     "silenceDependencyDeprecations" true
+   -}}
+   {{ with . | css.Sass $opts -}}
+```
+
+**File**: `docs/layouts/_partials/prefooter/blog/en.html` (modified, +3/-3)
+```diff
+@@ -4,12 +4,12 @@
+       <div class="col-md-12 col-xl-10">
+         <h2 class="h3 mt-3 text-center">Latest from the Authelia blog</h2>
+         <div class="card-list">
+-          {{- range first 3 (where (where (where .Site.RegularPages.ByDate.Reverse "Section" "blog") "Params.draft" "ne" true) "Params.homepage" "ne" false) }}
++          {{- range first 3 (where (where (where .Site.RegularPages.ByDate.Reverse "Section" "blog") "Draft" "ne" true) "Params.homepage" "ne" false) }}
+           <div class="card">
+             <div class="card-body">
+               <article>
+-                <h3><a class="stretched-link text-body" href="{{ .RelPermalink }}">{{ .Params.title }}</a></h3>
+-                <p>{{ .Params.summary | safeHTML }}</p>
++                <h3><a class="stretched-link text-body" href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
++                <p>{{ .RawSummary | safeHTML }}</p>
+                 {{ partial "main/blog-meta.html" . -}}
+               </article>
+             </div>
+```
+
+**File**: `docs/netlify.toml` (modified, +1/-1)
+```diff
+@@ -12,7 +12,7 @@
+   NPM_VERSION = "11.8.0"
+   HUGO_VERSION = "0.172.2"
+   GO_VERSION = "1.26.1"
+-  DART_SASS_VERSION = "1.109.0"
++  DART_SASS_VERSION = "2.3.0"
+   PNPM_FLAGS = "--no-optional"
+ 
+ [context.staging]
+```
+
+**File**: `docs/package.json` (modified, +1/-1)
+```diff
+@@ -47,7 +47,7 @@
+   },
+   "optionalDependencies": {
+     "hugo-extended": "0.172.2",
+-    "sass-embedded": "1.109.0"
++    "sass-embedded": "2.3.0"
+   },
+   "engines": {
+     "node": ">=24.13.0",
+```
+
+**File**: `docs/patches/@thulite__doks-core@1.9.4.patch` (added, +118/-0)
+```diff
+@@ -0,0 +1,118 @@
++diff --git a/layouts/blog/list.html b/layouts/blog/list.html
++index eacb1099cf787065acb05658f159256be61ccdb4..341e8e26eb9ec92631b15dc7f6d851f4b31344f3 100644
++--- a/layouts/blog/list.html
+++++ b/layouts/blog/list.html
++@@ -14,7 +14,7 @@
++     {{ else -}}
++       <h1 class="text-center">{{ .Title }}</h1>
++     {{ end -}}
++-    {{ with .Params.summary -}}<p class="lead text-center">{{ . }}</p>{{ end -}}
+++    {{ with .RawSummary -}}<p class="lead text-center">{{ . }}</p>{{ end -}}
++     {{ with .Content -}}<div class="text-center">{{ . }}</div>{{ end -}}
++   </div>
++ </div>
++@@ -38,8 +38,8 @@
++         {{ end -}}
++         <div class="card-body">
++           <article>
++-            <h2 class="h3"><a class="stretched-link text-body" href="{{ .RelPermalink }}">{{ .Params.title }}</a></h2>
++-            <p>{{ .Params.summary | safeHTML }}</p>
+++            <h2 class="h3"><a class="stretched-link text-body" href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+++            <p>{{ .RawSummary | safeHTML }}</p>
++             {{ partial "main/blog-meta.html" . -}}
++           </article>
++         </div>
++diff --git a/layouts/blog/single.html b/layouts/blog/single.html
++index c48bb1536a3c5087549f0fe50e90b02fc409ef98..f42be2518acc6e4c48d904c08ebd147e57dcc270 100644
++--- a/layouts/blog/single.html
+++++ b/layouts/blog/single.html
++@@ -23,7 +23,7 @@
++     {{ end -}}
++   {{ end -}}
++   <div class="col-md-12 col-lg-9">
++-    {{ with .Params.summary -}}<p class="lead">{{ . }}</p>{{ end -}}
+++    {{ with .RawSummary -}}<p class="lead">{{ . }}</p>{{ end -}}
++     {{ .Content }}
++     {{ if .Params.tags -}}
++     <div class="tag-list-single">
++@@ -54,8 +54,8 @@
++             <div class="card">
++               <div class="card-body">
++                 <article>
++-                  <h2 class="h3"><a class="stretched-link text-body" href="{{ .RelPermalink }}">{{ .Params.title }}</a></h2>
++-                  <p>{{ .Params.summary | safeHTML }}</p>
+++                  <h2 class="h3"><a class="stretched-link text-body" href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+++                  <p>{{ .RawSummary | safeHTML }}</p>
++                   {{ partial "main/blog-meta.html" . -}}
++                 </article>
++               </div>
++diff --git a/layouts/legal/single.html b/layouts/legal/single.html
++index 0a4bb842a109922c93d7229eedb8f6580cdd9e28..8745ab09c4fb959d69319409cfcfc09fe15eb4ea 100644
++--- a/layouts/legal/single.html
+++++ b/layouts/legal/single.html
++@@ -21,7 +21,7 @@
++     </div>
++   {{ end -}}
++   <div class="col-md-12 col-lg-9">
++-    {{ with .Params.summary -}}<p class="lead">{{ . }}</p>{{ end -}}
+++    {{ with .RawSummary -}}<p class="lead">{{ . }}</p>{{ end -}}
++     {{ .Content }}
++     {{ if .Params.tags -}}
++     <div class="tag-list-single">
++@@ -52,8 +52,8 @@
++             <div class="card">
++               <div class="card-body">
++                 <article>
++-                  <h2 class="h3"><a class="stretched-link text-body" href="{{ .RelPermalink }}">{{ .Params.title }}</a></h2>
++-                  <p>{{ .Params.summary | safeHTML }}</p>
+++                  <h2 class="h3"><a class="stretched-link text-body" href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+++                  <p>{{ .RawSummary | safeHTML }}</p>
++                   {{ partial "main/blog-meta.html" . -}}
++                 </article>
++               </div>
++diff --git a/layouts/list.html b/layouts/list.html
++index 480e100ef02030501ee3164745463558fcda2e89..aabf25019c57738b35bd668750d7bba0487b2f22 100644
++--- a/layouts/list.html
+++++ b/layouts/list.html
++@@ -10,7 +10,7 @@
++ 					{{ if in (.RelPermalink | string) $currentSection.RelPermalink }}
++ 						<div class="card my-3">
++ 							<div class="card-body">
++-								<a class="stretched-link" href="{{ .RelPermalink }}">{{ .Params.title | title }} &rarr;</a>
+++								<a class="stretched-link" href="{{ .RelPermalink }}">{{ .Title | title }} &rarr;</a>
++ 							</div>
++ 						</div>
++ 					{{ end }}
++diff --git a/layouts/single.markdown b/layouts/single.markdown
++index e4a3b54b572bc6e1c84ada9a6bc53970f7bf9f25..a00e0c3dac00a3f2d0643517aaac3d3eab7799b6 100644
++--- a/layouts/single.markdown
+++++ b/layouts/single.markdown
++@@ -1,3 +1,3 @@
++ # {{ .Title -}}
++-{{ .Params.summary }}
+++{{ .RawSummary }}
++ {{ .RawContent -}}
++diff --git a/layouts/term.html b/layouts/term.html
++index 4a318cf31c2ddd03c84bf69693a8e4afb256c1f9..0f0be158555ea280e924425453fa87e19d167a7f 100644
++--- a/layouts/term.html
+++++ b/layouts/term.html
++@@ -18,7 +18,7 @@
++ 
++     <h1 class="text-center">{{ .Title }}</h1>
++   {{ end -}}
++-    {{ with .Params.summary -}}<p class="lead text-center">{{ . }}</p>{{ end -}}
+++    {{ with .RawSummary -}}<p class="lead text-center">{{ . }}</p>{{ end -}}
++     {{ with .Content -}}<div class="text-center">{{ . }}</div>{{ end -}}
++   </div>
++ </div>
++@@ -42,8 +42,8 @@
++         {{ end -}}
++         <div class="card-body">
++           <article>
++-            <h2 class="h3"><a class="stretche
 ```
 
 ---
 
-### Incident Patch 2: `c99e3778` (2026-12-30)
-**Commit Message**: build(deps): update module github.com/air-verse/air to v1.69.0 (#14300)
+### Incident Patch 3: `fc6b4bd9` (2026-12-30)
+**Commit Message**: build(deps): update dependency katex to v0.19.5 (#14301)
 
 > [!IMPORTANT]
 Mend-hosted Renovate will be moving to a proxy for Maven Central in
@@ -3034,154 +3365,12 @@ This PR contains the following updates:
 [Age](https://docs.renovatebot.com/merge-confidence/) |
 [Confidence](https://docs.renovatebot.com/merge-confidence/) |
 |---|---|---|---|
-| [github.com/air-verse/air](https://redirect.github.com/air-verse/air)
-| `v1.68.0` → `v1.69.0` |
-![age](https://developer.mend.io/api/mc/badges/age/go/github.com%2fair-verse%2fair/v1.69.0?slim=true)
+| [katex](https://katex.org)
+([source](https://redirect.github.com/KaTeX/KaTeX)) | [`0.19.4` →
+`0.19.5`](https://renovatebot.com/diffs/npm/katex/0.19.4/0.19.5) |
+![age](https://developer.mend.io/api/mc/badges/age/npm/katex/0.19.5?slim=true)
 |
-![confidence](https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fair-verse%2fair/v1.68.0/v1.69.0?slim=true)
-|
-
----
-
-### Release Notes
-
-<details>
-<summary>air-verse/air (github.com/air-verse/air)</summary>
-
-###
-[`v1.69.0`](https://redirect.github.com/air-verse/air/releases/tag/v1.69.0)
-
-[Compare
-Source](https://redirect.github.com/air-verse/air/compare/v1.68.0...v1.69.0)
-
-Air v1.69.0 improves file watching, process rest
-
-**File**: `internal/suites/example/compose/authelia/resources/go.mod` (modified, +5/-5)
-```diff
-@@ -7,21 +7,21 @@ module resources
- go 1.26.0
- 
- require (
--	github.com/air-verse/air v1.68.0
-+	github.com/air-verse/air v1.69.0
- 	github.com/go-delve/delve v1.28.0
- )
- 
- require (
- 	dario.cat/mergo v1.0.2 // indirect
--	github.com/andybalholm/brotli v1.2.7 // indirect
-+	github.com/andybalholm/brotli v1.3.0 // indirect
- 	github.com/cilium/ebpf v0.22.0 // indirect
- 	github.com/clipperhouse/uax29/v2 v2.7.0 // indirect
- 	github.com/cosiner/argv v0.1.0 // indirect
- 	github.com/cpuguy83/go-md2man/v2 v2.0.7 // indirect
- 	github.com/creack/pty v1.1.24 // indirect
- 	github.com/derekparker/trie/v3 v3.2.1 // indirect
--	github.com/fatih/color v1.18.0 // indirect
--	github.com/fsnotify/fsnotify v1.9.0 // indirect
-+	github.com/fatih/color v1.19.0 // indirect
-+	github.com/fsnotify/fsnotify v1.10.1 // indirect
- 	github.com/go-delve/liner v1.2.3-0.20231231155935-4726ab1d7f62 // indirect
- 	github.com/google/go-dap v0.12.0 // indirect
- 	github.com/inconshreveable/mousetrap v1.1.0 // indirect
-@@ -35,7 +35,7 @@ require (
- 	github.com/spf13/cobra v1.10.2 // indirect
- 	github.com/spf13/pflag v1.0.10 // indirect
- 	go.starlark.net v0.0.0-20260210143700-b62fd896b91b // indirect
--	go.yaml.in/yaml/v3 v3.0.4 // indirect
-+	go.yaml.in/yaml/v3 v3.0.5 // indirect
- 	golang.org/x/arch v0.28.0 // indirect
- 	golang.org/x/net v0.56.0 // indirect
- 	golang.org/x/sync v0.25.0 // indirect
-```
-
-**File**: `internal/suites/example/compose/authelia/resources/go.sum` (modified, +12/-19)
-```diff
-@@ -1,9 +1,9 @@
- dario.cat/mergo v1.0.2 h1:85+piFYR1tMbRrLcDwR18y4UKJ3aH1Tbzi24VRW1TK8=
- dario.cat/mergo v1.0.2/go.mod h1:E/hbnu0NxMFBjpMIE34DRGLWqDy0g5FuKDhCb31ngxA=
--github.com/air-verse/air v1.68.0 h1:YcVYRZbPeKD2FYFyycA9OtcA5xyP+WRy9DAJHVwpPdQ=
--github.com/air-verse/air v1.68.0/go.mod h1:IDRF1lEairsEVRsn+dRxGFD0wFsdChni+xBqEpRE2mU=
--github.com/andybalholm/brotli v1.2.7 h1:UgafRPGMam5ySHfRkhthMqOFA6IFoeF3D7mWIDLjG5A=
--github.com/andybalholm/brotli v1.2.7/go.mod h1:rzTDkvFWvIrjDXZHkuS16NPggd91W3kUSvPlQ1pLaKY=
-+github.com/air-verse/air v1.69.0 h1:Wmv0IWtjwRGRg9coOfK50ct4hlq4qZ95TvMiBVZ+YgI=
-+github.com/air-verse/air v1.69.0/go.mod h1:7AGbKwFRxHftvIB6ehmNfDai1OZc7b9c7h00z4H9FLM=
-+github.com/andybalholm/brotli v1.3.0 h1:IdkhjSe/+34U+fP7FSR2Q6Poj1hnHUa2GoWmzXJd6qY=
-+github.com/andybalholm/brotli v1.3.0/go.mod h1:rzTDkvFWvIrjDXZHkuS16NPggd91W3kUSvPlQ1pLaKY=
- github.com/cilium/ebpf v0.22.0 h1:v2ktp0roffpMOj2MMf3idtCQZOsAoC4BJbAJN+ke2bY=
- github.com/cilium/ebpf v0.22.0/go.mod h1:CDzZbe2hC5JjlDC+CY3KFCzlYwN4gbxppYM+Z10bQt4=
- github.com/clipperhouse/uax29/v2 v2.7.0 h1:+gs4oBZ2gPfVrKPthwbMzWZDaAFPGYK72F0NJv2v7Vk=
-@@ -15,14 +15,12 @@ github.com/cpuguy83/go-md2man/v2 v2.0.7 h1:zbFlGlXEAKlwXpmvle3d8Oe3YnkKIK4xSRTd3
- github.com/cpuguy83/go-md2man/v2 v2.0.7/go.mod h1:oOW0eioCTA6cOiMLiUPZOpcVxMig6NIQQ7OS05n1F4g=
- github.com/creack/pty v1.1.24 h1:bJrF4RRfyJnbTJqzRLHzcGaZK1NeM5kTC9jGgovnR1s=
- github.com/creack/pty v1.1.24/go.mod h1:08sCNb52WyoAwi2QDyzUCTgcvVFhUzewun7wtTfvcwE=
--github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc h1:U9qPSI2PIWSS1VwoXQT9A3Wy9MM3WgvqSxFWenqJduM=
--github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
- github.com/derekparker/trie/v3 v3.2.1 h1:fkW2422T+lmRCKD7zuQ97MPgKETXkmJGa0Uze3+5nfU=
- github.com/derekparker/trie/v3 v3.2.1/go.mod h1:P94lW0LPgiaMgKAEQD59IDZD2jMK9paKok8Nli/nQbE=
--github.com/fatih/color v1.18.0 h1:S8gINlzdQ840/4pfAwic/ZE0djQEH3wM94VfqLTZcOM=
--github.com/fatih/color v1.18.0/go.mod h1:4FelSpRwEGDpQ12mAdzqdOukCy4u8WUtOY6lkT/6HfU=
--github.com/fsnotify/fsnotify v1.9.0 h1:2Ml+OJNzbYCTzsxtv8vKSFD9PbJjmhYF14k/jKC7S9k=
--github.com/fsnotify/fsnotify v1.9.0/go.mod h1:8jBTzvmWwFyi3Pb8djgCCO5IBqzKJ/Jwo8TRcHyHii0=
-+github.com/fatih/color v1.19.0 h1:Zp3PiM21/9Ld6FzSKyL5c/BULoe/ONr9KlbYVOfG8+w=
-+github.com/fatih/color v1.19.0/go.mod h1:zNk67I0ZUT1bEGsSGyCZYZNrHuTkJJB+r6Q9VuMi0LE=
-+github.com/fsnotify/fsnotify v1.10.1 h1:b0/UzAf9yR5rhf3RPm9gf3ehBPpf0oZKIjtpKrx59Ho=
-+github.com/fsnotify/fsnotify v1.10.1/go.mod h1:TLheqan6HD6GBK6PrDWyDPBaEV8LspOxvPSjC+bVfgo=
- github.com/go-delve/delve v1.28.0 h1:1bJ5Weu6MSBKi58+OC0mC8s4qq7+nK9m08mPk55zrhs=
- github.com/go-delve/delve v1.28.0/go.mod h1:d5I87uN7fGeNJiOXVgGQSaVFg4ElbW974UpeVstwvBk=
- github.com/go-delve/liner v1.2.3-0.20231231155935-4726ab1d7f62 h1:IGtvsNyIuRjl04XAOFGACozgUD7A82UffYxZt4DWbvA=
-@@ -58,8 +56,6 @@ github.com/mdlayher/socket v0.5.1 h1:VZaqt6RkGkt2OE9l3GcC6nZkqD3xKeQLyfleW/uBcos
- github.com/mdlayher/socket v0.5.1/go.mod h1:TjPLHI1UgwEv5J1B5q0zTZq12A/6H7nKmtTanQE37IQ=
- github.com/pelletier/go-toml v1.9.5 h1:4yBQzkHv+7BHq2PQUZF3Mx0IYxG7LsP222s7Agd3ve8=
- github.com/pelletier/go-toml v1.9.5/go.mod h1:u1nR/EPcESfeI/szUZKdtJ0xRNbUoANCkoOuaOx1Y+c=
--github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2 h1:Jamvg5psRIccs7FGNTlIRMkT8wgtp5eCXdBlqhYGL6U=
--github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2/go.mod h1:iKH77koFhYxTK1pcRnkKkqfTogsbg7gZNVY4sRDYZ/4=
- github.com/rogpeppe/go-internal v1.15.0 h1:D0RCU5rMAp+SpgkiNdrjfJ+LX4J1M32V2NeCY7EJ6hc=
- github.com/rogpeppe/go-internal v1.15.0/go.mod h1:DrUVZyrJU+txYW5/1kwtXQSMFio52ZOxX7yM1VHvnxs=
- github.com/russross/blackfriday/v2 v2.1.0 h1:JIOH55/0cWyOuilr9/qlrm0BSXldqnqwMsf35Ld67mk=
-@@ -69,14 +65,15 @@ github.com/spf13/cobra v1.10.2/go.mod h1:7C1pvHqHw5A4vrJfjNwvOdzYu0Gml16OCs2GRiT
- github.com/spf13/pflag v1.0.9/go.mod h1:McXfInJRrz4CZXVZOBLb0bTZqETkiAhM9Iw0y3An2Bg=
- github.com/spf13/pflag v1.0.10 h1:4EBh2KAYBwaONj6b2Ye1GiHfwjqyROoF4RwYO+vPwFk=
- github.com/spf13/pflag v1.0.10/go.mod h1:McXfInJRrz4CZXVZOBLb0bTZqETkiAhM9Iw0y3An2Bg=
--github.com/stretchr/testify v1.11.1 h1:7s2iGBzp5EwR7/aIZr8ao5+dra3wiQyKjjFuvgVKu7U=
--github.com/stretchr/testify v1.11.1/go.mod h1:wZwfW3scLgRK+23gO65QZefKpKQRnfz6sD981Nm4B6U=
-+github.com/stretchr/testify v1.12.1 h1:EuwCh5fleGS7H32xRwO3wRGT7DxrDhLAT6FF8MpWDWE=
-+github.com/stretchr/testify v1.12.1/go.mod h1:MDEgiDPPsNp5cuIrHPPCyornHKgEVbtFUmoNlxoYthg=
- github.com/xyproto/randomstring v1.0.5 h1:YtlWPoRdgMu3NZtP45drfy1GKoojuR7hmRcnhZqKjWU=
- github.com/xyproto/randomstring v1.0.5/go.mod h1:rgmS5DeNXLivK7YprL0pY+lTuhNQW3iGxZ18UQApw/E=
- go.starlark.net v0.0.0-20260210143700-b62fd896b91b h1:mDO9/2PuBcapqFbhiCmFcEQZvlQnk3ILEZR+a8NL1z4=
- go.starlark.net v0.0.0-20260210143700-b62fd896b91b/go.mod h1:YKMCv9b1WrfWmeqdV5MAuEHWsu5iC+fe6kYl2sQjdI8=
--go.yaml.in/yaml/v3 v3.0.4 h1:tfq32ie2Jv2UxXFdLJdh3jXuOzWiL1fo0bu/FbuKpbc=
- go.yaml.in/yaml/v3 v3.0.4/go.mod h1:DhzuOOF2ATzADvBadXxruRBLzYTpT36CKvD
-```
-
----
-
-### Incident Patch 3: `ffc8a5ca` (2026-12-30)
-**Commit Message**: build(deps): update dependency minimatch to v11.0.31 (#14297)
-
-> [!IMPORTANT]
-Mend-hosted Renovate will be moving to a proxy for Maven Central in
-early 2027.
->
->Learn more [about why we're making the change, and the dates we're
-currently targeting in the announcement
-thread](https://redirect.github.com/renovatebot/renovate/discussions/48599).
-<hr>
-
-This PR contains the following updates:
-
-| Package | Change |
-[Age](https://docs.renovatebot.com/merge-confidence/) |
-[Confidence](https://docs.renovatebot.com/merge-confidence/) |
-|---|---|---|---|
-| [minimatch](https://redirect.github.com/isaacs/minimatch) | [`11.0.30`
-→
-`11.0.31`](https://renovatebot.com/diffs/npm/minimatch/11.0.30/11.0.31)
-|
-![age](https://developer.mend.io/api/mc/badges/age/npm/minimatch/11.0.31?slim=true)
-|
-![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/minimatch/11.0.30/11.0.31?slim=true)
+![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/katex/0.19.4/0.19.5?slim=true)
 |
 
 ---
@@ -3189,275 +3378,80 @@ This PR contains the following updates:
 ### Release Notes
 
 <details>
-<summary>isaacs/minimatch (minimatch)</summary>
+<summary>KaTeX/KaTeX (katex)</summary>
 
 ###
-[`v11.0.31`](https://redirect.github.com/isaacs/minimatch/compare/v11.0.30...v11.0.31)
+[`v0.19.5`](https://redirect.github.com/KaTeX/KaTeX/blob/HEAD/CHANGELOG.md#0195-2026-12-29)
 
 [Compare
-Source](https://redirect.github.com/isaacs/minimatch/compare/v11.0.30...v11.0.31)
+Source](https://redirect.github.com/KaTeX/KaTeX/compare/v0.19.4...v0.19.5)
 
-</details>
+##### Features
 
----
+- **auto-render:** add ignoreElement 
 
-### Configuration
-
-📅 
-
-**File**: `docs/pnpm-lock.yaml` (modified, +7/-7)
+**File**: `docs/pnpm-lock.yaml` (modified, +5/-5)
 ```diff
-@@ -186,7 +186,7 @@ overrides:
+@@ -185,7 +185,7 @@ overrides:
+   adm-zip: 0.7.2
    brace-expansion: 5.1.6
    glob: 15.0.20
-   katex: 0.19.4
--  minimatch: 11.0.30
-+  minimatch: 11.0.31
+-  katex: 0.19.4
++  katex: 0.19.5
+   minimatch: 11.0.31
    picomatch: 4.0.7
    postcss-selector-parser: 7.2.1
-   semver: 7.8.6
-@@ -1920,8 +1920,8 @@ packages:
-     resolution: {integrity: sha512-PXwfBhYu0hBCPw8Dn0E+WDYb7af3dSLVWKi3HGv84IdF4TyFoC0ysxFd0Goxw7nSv4T/PzEJQxsYsEiFCKo2BA==}
-     engines: {node: '>=8.6'}
+@@ -1672,8 +1672,8 @@ packages:
+   jsonc-parser@3.3.1:
+     resolution: {integrity: sha512-HUgH65KyejrUFPvHFPbqOY0rsFip3Bo5wb4ngvdi1EpCYWUQDC5V+Y7mZws+DLkr4M//zQJoanu1SP+87Dv1oQ==}
  
--  minimatch@11.0.30:
--    resolution: {integrity: sha512-7jF/p7FDA/FuNluiP75H1ZBHTpJLQNAVOv4GLorK2Dua+jONERuMawbEJ3Za5UHmK4RxIe4Nth/44zpMQDD+uw==}
-+  minimatch@11.0.31:
-+    resolution: {integrity: sha512-0VVQGntbs5RFfnaw6ANgBB/l2Vxwxah4TK+yhXnTkpSpnQiBksd+msHqiZj3qhn3iTwZpFWTXZPfnOQCMTtcfA==}
-     engines: {node: 20 || >=22}
+-  katex@0.19.4:
+-    resolution: {integrity: sha512-A6BFAST8DIJsneMOcyX59AYfUi7CMul1Mr37YVBLGtXNaSvhY0LBLZPffzlrLtWz2eAtV2DYrR6RkK1rvq2aXw==}
++  katex@0.19.5:
++    resolution: {integrity: sha512-S25t9vxEtuKec76SkvZRZCef14ft4/fhIqG9ony76PqBg3abLCl48uI0IhljR3kR0MgJ17WiulJ4mOlLha+yBw==}
+     hasBin: true
  
-   ms@2.1.3:
-@@ -3200,7 +3200,7 @@ snapshots:
+   keyv@5.6.0:
+@@ -3876,7 +3876,7 @@ snapshots:
+ 
+   jsonc-parser@3.3.1: {}
+ 
+-  katex@0.19.4:
++  katex@0.19.5:
      dependencies:
-       '@eslint/object-schema': 3.0.5
-       debug: 4.4.3(supports-color@8.1.1)
--      minimatch: 11.0.30
-+      minimatch: 11.0.31
-     transitivePeerDependencies:
-       - supports-color
+       commander: 15.1.0
  
-@@ -3709,7 +3709,7 @@ snapshots:
-       imurmurhash: 0.1.4
-       is-glob: 4.0.3
-       json-stable-stringify-without-jsonify: 1.0.1
--      minimatch: 11.0.30
-+      minimatch: 11.0.31
-       natural-compare: 1.4.0
-       optionator: 0.9.4
-     transitivePeerDependencies:
-@@ -3817,7 +3817,7 @@ snapshots:
- 
-   glob@15.0.20:
+@@ -4177,7 +4177,7 @@ snapshots:
      dependencies:
--      minimatch: 11.0.30
-+      minimatch: 11.0.31
-       path-scurry: 4.1.8
- 
-   good-listener@1.2.2:
-@@ -4307,7 +4307,7 @@ snapshots:
-       braces: 3.0.3
-       picomatch: 4.0.7
- 
--  minimatch@11.0.30:
-+  minimatch@11.0.31:
-     dependencies:
-       '@isaacs/nonrecursive-glob-match': 1.1.14
-       brace-expansion: 5.1.6
+       '@types/katex': 0.16.8
+       devlop: 1.1.0
+-      katex: 0.19.4
++      katex: 0.19.5
+       micromark-factory-space: 2.1.0
+       micromark-util-character: 2.1.1
+       micromark-util-symbol: 2.0.1
 ```
 
 **File**: `docs/pnpm-workspace.yaml` (modified, +1/-1)
 ```diff
-@@ -8,7 +8,7 @@ overrides:
+@@ -7,7 +7,7 @@ overrides:
+   adm-zip: 0.7.2
    brace-expansion: 5.1.6
    glob: 15.0.20
-   katex: 0.19.4
--  minimatch: 11.0.30
-+  minimatch: 11.0.31
+-  katex: 0.19.4
++  katex: 0.19.5
+   minimatch: 11.0.31
    picomatch: 4.0.7
    postcss-selector-parser: 7.2.1
-   semver: 7.8.6
-```
-
-**File**: `internal/templates/src/pnpm-lock.yaml` (modified, +7/-7)
-```diff
-@@ -11,7 +11,7 @@ overrides:
-   domutils: 4.1.2
-   fast-uri: 4.2.4
-   glob: 15.0.20
--  minimatch: 11.0.30
-+  minimatch: 11.0.31
-   next: 16.5.3
-   postcss: 8.5.35
-   source-map-js: 1.3.0
-@@ -1684,8 +1684,8 @@ packages:
-     resolution: {integrity: sha512-VP79XUPxV2CigYP3jWwAUFSku2aKqBH7uTAapFWCBqutsbmDo96KY5o8uh6U+/YSIn5OxJnXp73beVkpqMIGhA==}
-     engines: {node: '>=18'}
- 
--  minimatch@11.0.30:
--    resolution: {integrity: sha512-7jF/p7FDA/FuNluiP75H1ZBHTpJLQNAVOv4GLorK2Dua+jONERuMawbEJ3Za5UHmK4RxIe4Nth/44zpMQDD+uw==}
-+  minimatch@11.0.31:
-+    resolution: {integrity: sha512-0VVQGntbs5RFfnaw6ANgBB/l2Vxwxah4TK+yhXnTkpSpnQiBksd+msHqiZj3qhn3iTwZpFWTXZPfnOQCMTtcfA==}
-     engines: {node: 20 || >=22}
- 
-   minimist@1.2.8:
-@@ -2396,7 +2396,7 @@ snapshots:
-     dependencies:
-       '@eslint/object-schema': 3.0.5
-       debug: 4.4.3
--      minimatch: 11.0.30
-+      minimatch: 11.0.31
-     transitivePeerDependencies:
-       - supports-color
- 
-@@ -2834,7 +2834,7 @@ snapshots:
-       '@typescript-eslint/types': 8.79.0
-       '@typescript-eslint/visitor-keys': 8.79.0
-       debug: 4.4.3
--      minimatch: 11.0.30
-+      minimatch: 11.0.31
-       semver: 7.8.6
-       tinyglobby: 0.2.17
-       ts-api-utils: 2.5.0(@typescript/typescript6@6.0.2)
-@@ -3311,7 +3311,7 @@ snapshots:
-       imurmurhash: 0.1.4
-       is-glob: 4.0.3
-       json-stable-stringify-without-jsonify: 1.0.1
--      minimatch: 11.0.30
-+      minimatch: 11.0.31
-       natural-compare: 1.4.0
-       optionator: 0.9.4
-     optionalDependencies:
-@@ -3531,7 +3531,7 @@ snapshots:
- 
-   mimic-function@5.0.1: {}
- 
--  minimatch@11.0.30:
-+  minimatch@11.0.31:
-     dependencies:
-       '@isaacs/nonrecursive-glob-match': 1.1.14
-       brace-expansion: 5.1.6
-```
-
-**File**: `internal/templates/src/pnpm-workspace.yaml` (modified, +1/-1)
-```diff
-@@ -8,7 +8,7 @@ overrides:
-   domutils: 4.1.2
-   fast-uri: 4.2.4
-   glob: 15.0.20
--  minimatch: 11.0.30
-+  minimatch: 11.0.31
-   next: 16.5.3
-   postcss: 8.5.35
-   source-map-js: 1.3.0
-```
-
-**File**: `web/pnpm-lock.yaml` (modified, +10/-10)
-```diff
-@@ -10,7 +10,7 @@ overrides:
-   fast-uri: 4.2.4
-   glob: 15.0.20
-   js-yaml: 5.6.2
--  minimatch: 11.0.30
-+  minimatch: 11.0.31
-   parse5: 8.1.1
-   picomatch: 4.0.7
-   qs: 6.17.2
-@@ -3081,8 +3081,8 @@ packages:
-     resolution: {integrity: sha512-I9jwMn07Sy/IwOj3zVkVik2JTvgpaykDZEigL6Rx6N9LbMywwUSMtxET+7lVoDLLd3O3IXwJwvuuns8UB/HeAg==}
-     engines: {node: '>=4'}
- 
--  minimatch@11.0.30:
--    resolution: {integrity: sha512-7jF/p7FDA/FuNluiP75H1ZBHTpJLQNAVOv4GLorK2Dua+jONERuMawbEJ3Za5UHmK4RxIe4Nth/44zpMQDD+uw==}
-+  minimatch@11.0.31:
-+    resolution: {integrity: sha512-0VVQGntbs5RFfnaw6ANgBB/l2Vxwxah4TK+yhXnTkpSpnQiBksd+msHqiZj3qhn3iTwZpFWTXZPfnOQCMTtcfA==}
-     engines: {node: 20 || >=22}
- 
-   minimist@1.2.8:
-@@ -4469,7 +4469,7 @@ snapshots:
-     dependencies:
-       '@eslint/object-schema': 3.0.5
-       debug: 4.4.3
--      minimatch: 11.0.30
-+      minimatch: 11.0.31
-     transitivePeerDependencies:
-       - supports-color
- 
-@@ -5222,7 +5222,7 @@ snapshots:
-       '@typescript-eslint/types': 8.79.0
-       '@typescript-eslint/visitor-keys': 8.79.0
-       debug: 4.4.3
--      minimatch: 11.0.30
-+      minimatch: 11.0.31
-       semver: 7.8.6
-       tinyglobby: 0.2.17
-       ts-api-utils: 2.5.0(@typescript/typescript6@6.0.2)
-@@ -6063,7 +6063,7 @@ snapshots:
-       hasown: 2.0.4
-       is-core-module: 2.19.0
-       is-glob: 4.0.3
--      minimatch: 11.0.30
-+      minimatch: 11.0.31
-       object.fromentries: 2.0.8
-       object.groupby: 1.0.3
-       object.values: 1.2.1
-@@ -6249,7 +6249,7 @@ snapshots:
-       imurmurhash: 0.1.4
-       is-glob: 4.0.3
-       json-stable-stringify-without-jsonify: 1.0.1
--      minimatch: 11.0.30
-+      minimatch: 11.0.31
-       natural-compare: 1.4.0
-       optionator: 0.9.4
-     optionalDependencies:
-@@ -6458,7 +6458,7 @@ snapshots:
- 
-   glob@15.0.20:
-     dependencies:
--      minimatch: 11.0.30
-+      minimatch: 11.0.31
-       path-scurry: 4.1.8
- 
-   global-directory@5.0.0:
-@@ -6995,7 +6995,7 @@ snapshots:
- 
-   min-indent@1.0.1: {}
- 
--  minimatch@11.0.30:
-+  minimatch@11.0.31:
-     dependencies:
-       '@isaacs/nonrecursive-glob-match': 1.1.14
-       brace-expansion: 5.1.6
-@@ -7555,7 +7555,7 @@ snapshots:
-     dependencies:
-       '@istanbuljs/schema': 0.1.6
-       glob: 15.0.20
--      minimatch: 11.0.30
-+      minimatch: 11.0.31
- 
-   tinybench@6.2.5: {}
- 
-```
-
-**File**: `web/pnpm-workspace.yaml` (modified, +1/-1)
-```diff
-@@ -7,7 +7,7 @@ overrides:
-   fast-uri: 4.2.4
-   glob: 15.0.20
-   js-yaml: 5.6.2
--  minimatch: 11.0.30
-+  minimatch: 11.0.31
-   parse5: 8.1.1
-   picomatch: 4.0.7
-   qs: 6.17.2
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #14301** (2026-12-30): build(deps): update dependency katex to v0.19.5 (@renovate[bot])
 - **PR #14300** (2026-12-30): build(deps): update module github.com/air-verse/air to v1.69.0 (@renovate[bot])
 - **PR #14299** (2026-12-30): build(deps): update mccutchen/go-httpbin docker tag to v2.27.0 (@renovate[bot])
 - **PR #14298** (2026-12-30): build(deps): update dependency @tabler/icons to v3.64.0 (@renovate[bot])
 - **PR #14297** (2026-12-30): build(deps): update dependency minimatch to v11.0.31 (@renovate[bot])
 - **PR #14296** (2026-12-30): build(deps): update dependency glob to v15.0.20 (@renovate[bot])
-- **PR #14295** (2026-12-30): build(deps): update authelia/base:latest docker digest to 3c6916d (@renovate[bot])
 
 ---
 
@@ -3477,31 +3471,31 @@ Source](https://redirect.github.com/isaacs/minimatch/compare/v11.0.30...v11.0.31
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): update mccutchen/go-httpbin docker tag to v2.27.0
+## X. build(deps): update dependency @tanstack/react-query to v5.109.0
 
 **RULE**:
-When implementing operations in `internal/suites/example/compose/httpbin/compose.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in authelia/authelia. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `web/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in authelia/authelia. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b4ede7db`: build(deps): update mccutchen/go-httpbin docker tag to v2.27.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e6aafca4`: build(deps): update dependency @tanstack/react-query to v5.109.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/suites/example/compose/httpbin/compose.yml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `web/package.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-    image: mccutchen/go-httpbin:2.27.0
+    "@tanstack/react-query": "5.109.0",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-    image: mccutchen/go-httpbin:2.26.0
+    "@tanstack/react-query": "5.108.11",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b4ede7db` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e6aafca4` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -7523,10 +7523,10 @@
     "repository": "oceanbase/oceanbase",
     "platform": "github",
     "sourceUrl": "https://github.com/oceanbase/oceanbase",
-    "sourceVersion": "de8916e0",
+    "sourceVersion": "233f8f9f",
     "license": "Apache-2.0",
-    "contentHash": "a2bffdc1380a6e5ba9e06a3313a0f0044f497197f1e800306a16012ecc59a14e",
-    "lastHarvestedAt": "2026-12-29T19:54:48.091Z",
+    "contentHash": "f526c2380d4f615201aef146cef2976a3ee7005e6833b8dfd16bfc1eee4a5ba1",
+    "lastHarvestedAt": "2026-12-31T07:17:38.716Z",
     "learningId": "learn-github-oceanbase-oceanbase"
   },
   "microsoft-react-native-windows": {
@@ -12245,8 +12245,8 @@
     "sourceUrl": "https://huggingface.co/autotrust/Qwen3.8-Flash-Next-E384-FP4-V2",
     "sourceVersion": "hf-autotrust-qwen3.8-flash-next-e384-fp4-v2",
     "license": "Open-Source",
-    "contentHash": "02d8796bfeaef6c6b23276f3965bb2fe23b5b94163ddf106ebfe364fdf383956",
-    "lastHarvestedAt": "2026-12-23T02:04:31.329Z",
+    "contentHash": "0f11dd3bf8d684e0ba49c8c9a18ec760b8d71554902e897b92ffa66076261b64",
+    "lastHarvestedAt": "2026-12-31T07:17:23.339Z",
     "learningId": "learn-huggingface-autotrust-qwen3-8-flash-next-e384-fp4-v2"
   },
   "sceneview-sceneview": {
@@ -15563,10 +15563,10 @@
     "repository": "authelia/authelia",
     "platform": "github",
     "sourceUrl": "https://github.com/authelia/authelia",
-    "sourceVersion": "ffc8a5ca",
+    "sourceVersion": "e6aafca4",
     "license": "Apache-2.0",
-    "contentHash": "9a228a716490402ff64d0ffae0e061cb8477979b1dbe567595e948254e11906a",
-    "lastHarvestedAt": "2026-12-30T23:18:28.018Z",
+    "contentHash": "545514c143fa9bef3a5ee702386600127a29f479bc7a324df0fba6433ec8eabe",
+    "lastHarvestedAt": "2026-12-31T07:17:39.628Z",
     "learningId": "learn-github-authelia-authelia"
   },
   "hf-ista-daslab-nemochonk-nano-95b-a7b-preview-gsq-rco-gguf": {

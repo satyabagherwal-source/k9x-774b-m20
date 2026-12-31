@@ -23081,3 +23081,6 @@ Every entry in this ledger must capture:
 | `learn-github-wix-react-native-ui-lib` | `https://github.com/wix/react-native-ui-lib` | `3781cac1` | Multi-dimensional audit evidence | 2026-12-31T06:58:17.988Z |
 | `learn-dom-d-b8541a94` | `project://runmaestro-maestro` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/runmaestro-maestro-learnings.md` | 2026-12-31T06:59:04.017Z |
 | `learn-dom-h-ce69d061` | `project://wix-react-native-ui-lib` | `3781cac1` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/wix-react-native-ui-lib-learnings.md` | 2026-12-31T07:00:01.968Z |
+| `learn-huggingface-autotrust-qwen3-8-flash-next-e384-fp4-v2` | `https://huggingface.co/autotrust/Qwen3.8-Flash-Next-E384-FP4-V2` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-31T07:17:23.339Z |
+| `learn-github-oceanbase-oceanbase` | `https://github.com/oceanbase/oceanbase` | `233f8f9f` | Multi-dimensional audit evidence | 2026-12-31T07:17:38.716Z |
+| `learn-github-authelia-authelia` | `https://github.com/authelia/authelia` | `e6aafca4` | Multi-dimensional audit evidence | 2026-12-31T07:17:39.628Z |

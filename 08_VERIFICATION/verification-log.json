@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261229-5KZU",
-    "timestamp": "2026-12-29T05:43:15.594Z",
-    "repository": "mtkennerly/ludusavi",
-    "learningId": "learn-github-mtkennerly-ludusavi",
-    "contentHash": "be28c74887bc4d42264caf9a9ff2b19e06c019be6ffa6876691b6b363ad98577",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-5UIS",
-    "timestamp": "2026-12-29T05:43:27.941Z",
-    "repository": "vespa-engine/vespa",
-    "learningId": "learn-github-vespa-engine-vespa",
-    "contentHash": "ed3c11e0dfa98c82e4149cf9ce16a5c907b30b6c847cb2c107faeba56e85fa14",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-NOBE",
-    "timestamp": "2026-12-29T05:57:19.706Z",
-    "repository": "kucherenko/jscpd",
-    "learningId": "learn-github-kucherenko-jscpd",
-    "contentHash": "89861c511ef038e0e017e9434c78aa16ddd733a96449e591d56c443430dc1f2a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261229-NVTE",
     "timestamp": "2026-12-29T05:57:29.426Z",
     "repository": "aleo-labs-protocol/snarkOS",
@@ -7490,6 +7445,51 @@
     "repository": "wix/react-native-ui-lib",
     "learningId": "learn-github-wix-react-native-ui-lib",
     "contentHash": "491e9e07bc5cfdd88dc93f414378c65aa538b22050b4332025a60ee9c705ab1b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-EC5E",
+    "timestamp": "2026-12-31T07:17:23.330Z",
+    "repository": "autotrust/Qwen3.8-Flash-Next-E384-FP4-V2",
+    "learningId": "learn-huggingface-autotrust-qwen3-8-flash-next-e384-fp4-v2",
+    "contentHash": "0f11dd3bf8d684e0ba49c8c9a18ec760b8d71554902e897b92ffa66076261b64",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-EO0L",
+    "timestamp": "2026-12-31T07:17:38.709Z",
+    "repository": "oceanbase/oceanbase",
+    "learningId": "learn-github-oceanbase-oceanbase",
+    "contentHash": "f526c2380d4f615201aef146cef2976a3ee7005e6833b8dfd16bfc1eee4a5ba1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-EOPW",
+    "timestamp": "2026-12-31T07:17:39.620Z",
+    "repository": "authelia/authelia",
+    "learningId": "learn-github-authelia-authelia",
+    "contentHash": "545514c143fa9bef3a5ee702386600127a29f479bc7a324df0fba6433ec8eabe",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

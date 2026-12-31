@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-31T06:58:18.002Z",
+  "last_updated": "2026-12-31T07:17:39.645Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -11331,14 +11331,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-oceanbase-oceanbase",
-      "content_hash": "a2bffdc1380a6e5ba9e06a3313a0f0044f497197f1e800306a16012ecc59a14e",
-      "verified_at": "2026-12-29T19:54:48.100Z",
+      "content_hash": "f526c2380d4f615201aef146cef2976a3ee7005e6833b8dfd16bfc1eee4a5ba1",
+      "verified_at": "2026-12-31T07:17:38.732Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T19:54:48.100Z"
+      "last_updated": "2026-12-31T07:17:38.732Z"
     },
     "microsoft/react-native-windows": {
       "repository": "microsoft/react-native-windows",
@@ -18426,14 +18426,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-autotrust-qwen3-8-flash-next-e384-fp4-v2",
-      "content_hash": "02d8796bfeaef6c6b23276f3965bb2fe23b5b94163ddf106ebfe364fdf383956",
-      "verified_at": "2026-12-23T02:04:31.340Z",
+      "content_hash": "0f11dd3bf8d684e0ba49c8c9a18ec760b8d71554902e897b92ffa66076261b64",
+      "verified_at": "2026-12-31T07:17:23.470Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T02:04:31.340Z"
+      "last_updated": "2026-12-31T07:17:23.470Z"
     },
     "sceneview/sceneview": {
       "repository": "sceneview/sceneview",
@@ -23556,14 +23556,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-authelia-authelia",
-      "content_hash": "9a228a716490402ff64d0ffae0e061cb8477979b1dbe567595e948254e11906a",
-      "verified_at": "2026-12-30T23:18:28.029Z",
+      "content_hash": "545514c143fa9bef3a5ee702386600127a29f479bc7a324df0fba6433ec8eabe",
+      "verified_at": "2026-12-31T07:17:39.644Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T23:18:28.029Z"
+      "last_updated": "2026-12-31T07:17:39.644Z"
     },
     "ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF": {
       "repository": "ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",

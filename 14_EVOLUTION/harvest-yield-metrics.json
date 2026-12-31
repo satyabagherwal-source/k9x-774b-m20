@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T06:58:17.997Z",
-  "total_cycles_completed": 21609,
-  "total_learnings_persisted": 21609,
-  "total_rules_promoted": 18109,
+  "last_updated": "2026-12-31T07:17:39.639Z",
+  "total_cycles_completed": 21612,
+  "total_learnings_persisted": 21612,
+  "total_rules_promoted": 18111,
   "history": [
-    {
-      "timestamp": "2026-12-30T13:07:52.292Z",
-      "repository": "briaai/Fibo-2.0-dev",
-      "learningId": "learn-huggingface-briaai-fibo-2-0-dev",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T13:08:03.916Z",
-      "repository": "dosco/deeporg",
-      "learningId": "learn-github-dosco-deeporg",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T13:08:04.975Z",
-      "repository": "aleo-labs-protocol/snarkOS",
-      "learningId": "learn-github-aleo-labs-protocol-snarkos",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-30T13:08:09.900Z",
       "repository": "dathere/qsv",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-31T06:58:17.997Z",
       "repository": "wix/react-native-ui-lib",
       "learningId": "learn-github-wix-react-native-ui-lib",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T07:17:23.465Z",
+      "repository": "autotrust/Qwen3.8-Flash-Next-E384-FP4-V2",
+      "learningId": "learn-huggingface-autotrust-qwen3-8-flash-next-e384-fp4-v2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T07:17:38.727Z",
+      "repository": "oceanbase/oceanbase",
+      "learningId": "learn-github-oceanbase-oceanbase",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T07:17:39.639Z",
+      "repository": "authelia/authelia",
+      "learningId": "learn-github-authelia-authelia",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

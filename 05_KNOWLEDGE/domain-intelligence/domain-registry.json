@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T07:00:04.043Z",
-  "total_records": 5081,
+  "last_updated": "2026-12-31T07:17:59.496Z",
+  "total_records": 5082,
   "domains": {
     "A": {
       "total": 66,
@@ -2786,7 +2786,7 @@
       ]
     },
     "H": {
-      "total": 1387,
+      "total": 1388,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4174,7 +4174,8 @@
         "DOM-H-81D4A16D",
         "domain_intelligence-technical-construction-intelligence-runmaestro-maestro-core-invariants",
         "domain_intelligence-technical-construction-intelligence-runmaestro-maestro-learnings-core-invariants",
-        "DOM-H-CE69D061"
+        "DOM-H-CE69D061",
+        "domain_intelligence-technical-construction-intelligence-oceanbase-oceanbase-learnings-core-invariant"
       ]
     },
     "I": {
@@ -20846,8 +20847,8 @@
       "title": "Research & Knowledge Intelligence: autotrust/Qwen3.8-Flash-Next-E384-FP4-V2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-qwen3-8-flash-next-e384-fp4-v2-research-knowledge-intelligence-auto.md",
       "repository": "autotrust/Qwen3.8-Flash-Next-E384-FP4-V2",
-      "content_hash": "283ccf31bf12651d115b82344de9a3f0685e7a9ba07fb870a7412012d4be0db1",
-      "created_at": "2026-12-23T02:04:31.714Z"
+      "content_hash": "6ec669c6263a7a5da14f3e2035f5b49c02dddf168ef88325ea6b4f13cda84e6f",
+      "created_at": "2026-12-31T07:17:24.079Z"
     },
     "domain_intelligence-architecture-intelligence-iii-hq-iii-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-iii-hq-iii-core-invariants",
@@ -20915,8 +20916,8 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-qwen3.8-flash-next-e384-fp4-v2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-qwen3-8-flash-next-e384-fp4-v2-learnings-research-knowledge-intelli.md",
       "repository": "hf-autotrust-qwen3.8-flash-next-e384-fp4-v2-learnings",
-      "content_hash": "db7c64ef6639ed78d5909170f7de6928414bc54f4b88c21b182e37122b532883",
-      "created_at": "2026-12-23T02:04:51.368Z"
+      "content_hash": "09e792276aa40dd8ac4ba65f7a33498ed1c2156f41a83385e406485152bd5705",
+      "created_at": "2026-12-31T07:17:45.802Z"
     },
     "domain_intelligence-research-knowledge-intelligence-phocinae-phocinae-largha-150m-v1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-phocinae-phocinae-largha-150m-v1-core-invariants",
@@ -89225,8 +89226,8 @@
       "title": "Content & Information Intelligence: authelia/authelia Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-authelia-authelia-content-information-intelligence-authelia-authelia-core-invari.md",
       "repository": "authelia/authelia",
-      "content_hash": "55077fd48cee46a8a686940af2dcda1f700662a9467aa6c74b70422abd07786e",
-      "created_at": "2026-12-30T23:18:28.940Z"
+      "content_hash": "b8f6d8dae9de5abae87e351372fac362de5847b803d438494825b2572aff5d6e",
+      "created_at": "2026-12-31T07:17:40.947Z"
     },
     "domain_intelligence-content-information-intelligence-authelia-authelia-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-authelia-authelia-learnings-core-invariants",
@@ -89234,8 +89235,8 @@
       "title": "Content & Information Intelligence: authelia-authelia-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-authelia-authelia-learnings-content-information-intelligence-authelia-authelia-l.md",
       "repository": "authelia-authelia-learnings",
-      "content_hash": "418b474d996adf3cf1ad7a802018c7011f4f643013196d3ffb592090caea58d4",
-      "created_at": "2026-12-30T23:18:40.270Z"
+      "content_hash": "0c71377cfc4432fbdf1d4de91f9ab43e04ac6fadec1b0eac426f70f498e9a034",
+      "created_at": "2026-12-31T07:17:55.977Z"
     },
     "domain_intelligence-design-intelligence-nomic-ai-nomic-embed-text-v1-5-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-nomic-ai-nomic-embed-text-v1-5-core-invariants",
@@ -91408,8 +91409,8 @@
       "title": "Technical Construction Intelligence: oceanbase/oceanbase Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oceanbase-oceanbase-technical-construction-intelligence-oceanbase-oceanbase-core.md",
       "repository": "oceanbase/oceanbase",
-      "content_hash": "297ae8f8bdf76219fb5ba093c10fcff9a0cc85325bd4094a667262937943414c",
-      "created_at": "2026-12-29T19:54:48.941Z"
+      "content_hash": "bf7f2f0c6fca3a6f129c8904b661d671e7db06e221801c838a075e02a73801d6",
+      "created_at": "2026-12-31T07:17:40.030Z"
     },
     "DOM-F-EFDF6EAA": {
       "record_id": "DOM-F-EFDF6EAA",
@@ -92826,6 +92827,15 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-31T07:00:01.866Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-oceanbase-oceanbase-learnings-core-invariant": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-oceanbase-oceanbase-learnings-core-invariant",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: oceanbase-oceanbase-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oceanbase-oceanbase-learnings-technical-construction-intelligence-oceanbase-ocea.md",
+      "repository": "oceanbase-oceanbase-learnings",
+      "content_hash": "61f99d1c81cf17bc8ae42778b62694af71705fbb92ad5364eee8ada19a7a44e8",
+      "created_at": "2026-12-31T07:17:59.496Z"
     }
   }
 }

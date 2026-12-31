@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T07:00:03.393Z",
+  "last_updated": "2026-12-31T07:17:58.938Z",
   "directives": [
     {
       "id": "CD-001",
@@ -209492,6 +209492,46 @@
       "source_repo": "aloxaf-silicon",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-AD1390-update-time-rs-crate.md",
+      "staged_date": "2026-12-31"
+    },
+    {
+      "id": "CD-F3MI",
+      "directive_title": "OceanBase builds on Ubuntu 26.04",
+      "source_repo": "oceanbase-oceanbase-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-F3MI-oceanbase-builds-on-ubuntu-26-04.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-31",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-F0U9",
+      "directive_title": "build(deps): update dependency @tanstack/react-query to v5.109.0",
+      "source_repo": "authelia-authelia-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-F0U9-build-deps-update-dependency-tanstack-react-query-to-v5-109-0.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-31",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-9F2492",
+      "directive_title": "build(deps): update dependency @tanstack/react-query to v5.109.0",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "authelia-authelia",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-9F2492-build-deps-update-dependency-tanstack-re.md",
+      "staged_date": "2026-12-31"
+    },
+    {
+      "id": "CD-REV-E2F1E6",
+      "directive_title": "OceanBase builds on Ubuntu 26.04",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "oceanbase-oceanbase",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E2F1E6-oceanbase-builds-on-ubuntu-26-04.md",
       "staged_date": "2026-12-31"
     }
   ]
