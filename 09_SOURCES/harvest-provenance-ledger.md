@@ -23072,3 +23072,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic-i1-gguf` | `https://huggingface.co/mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF` | `hf-mraderm` | Multi-dimensional audit evidence | 2026-12-31T06:25:51.130Z |
 | `learn-github-actix-actix-web` | `https://github.com/actix/actix-web` | `abda0a5b` | Multi-dimensional audit evidence | 2026-12-31T06:25:53.593Z |
 | `learn-github-midudev-preguntas-entrevista-react` | `https://github.com/midudev/preguntas-entrevista-react` | `45abf2b0` | Multi-dimensional audit evidence | 2026-12-31T06:25:59.477Z |
+| `learn-huggingface-scantist-glm-5-3-slim-gguf` | `https://huggingface.co/Scantist/GLM-5.3-SLIM-GGUF` | `hf-scantis` | Multi-dimensional audit evidence | 2026-12-31T06:40:16.832Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `f22f025d` | Multi-dimensional audit evidence | 2026-12-31T06:40:28.717Z |
+| `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `158defe5` | Multi-dimensional audit evidence | 2026-12-31T06:40:32.044Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `4860b397` | Multi-dimensional audit evidence | 2026-12-31T06:40:33.429Z |

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T06:26:09.950Z",
-  "total_records": 5074,
+  "last_updated": "2026-12-31T06:40:43.406Z",
+  "total_records": 5075,
   "domains": {
     "A": {
       "total": 66,
@@ -4599,7 +4599,7 @@
       ]
     },
     "K": {
-      "total": 438,
+      "total": 439,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -5038,7 +5038,8 @@
         "domain_intelligence-quality-verification-intelligence-apache-incubator-pegasus-learnings-core-invari",
         "DOM-K-510BD410",
         "domain_intelligence-quality-verification-intelligence-karmada-io-karmada-core-invariants",
-        "domain_intelligence-quality-verification-intelligence-karmada-io-karmada-learnings-core-invariants"
+        "domain_intelligence-quality-verification-intelligence-karmada-io-karmada-learnings-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-lancedb-lancedb-learnings-core-invariants"
       ]
     },
     "L": {
@@ -11178,10 +11179,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "7d82984c6c25e61ca84efde10e28a60eef27311743f40c52bc5eb95804818d74",
-      "created_at": "2026-12-31T02:34:00.317Z"
+      "content_hash": "6abacb5c138d343473305ee17680a0e8609c80a23d8dff0823c1c8ff18c8bd1d",
+      "created_at": "2026-12-31T06:40:29.497Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -15053,8 +15054,8 @@
       "title": "Research & Knowledge Intelligence: Scantist/GLM-5.3-SLIM-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-scantist-glm-5-3-slim-gguf-research-knowledge-intelligence-scantist-glm-5-3-s.md",
       "repository": "Scantist/GLM-5.3-SLIM-GGUF",
-      "content_hash": "6662ff9ceac0fbbd08edec1bb1fb0936ed79d57f99fee1a12c539d0096b3bc2b",
-      "created_at": "2026-12-23T01:47:53.466Z"
+      "content_hash": "244b5aa8da6d778612ef3f0e9d2420771468456d8b2b82028294a09af9aa7778",
+      "created_at": "2026-12-31T06:40:17.221Z"
     },
     "DOM-D-0C0C2CB4": {
       "record_id": "DOM-D-0C0C2CB4",
@@ -15104,8 +15105,8 @@
       "title": "Research & Knowledge Intelligence: hf-scantist-glm-5.3-slim-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-scantist-glm-5-3-slim-gguf-learnings-research-knowledge-intelligence-hf-scant.md",
       "repository": "hf-scantist-glm-5.3-slim-gguf-learnings",
-      "content_hash": "8f83c3b2c3d85ac7084b4ca72f6cee07bb5201e39bda5a716a5f2213df21f18a",
-      "created_at": "2026-12-23T01:48:15.504Z"
+      "content_hash": "c45d20b3024f9c4094c67fe2dd6dcb7f18f1b8c22e8252fa9b7accca1859a817",
+      "created_at": "2026-12-31T06:40:37.712Z"
     },
     "domain_intelligence-research-knowledge-intelligence-minimaxai-minimax-h3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-minimaxai-minimax-h3-core-invariants",
@@ -18837,8 +18838,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "0b1dbe562d1b65e99879a87cefb9341f6f18054f4c1a87c132d082c0ba8578e4",
-      "created_at": "2026-12-31T05:39:12.404Z"
+      "content_hash": "f335f07a4988ef95961e605f89db16c6c12cf49f0c3a45ee1b2833a0c89a0b74",
+      "created_at": "2026-12-31T06:40:33.855Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -26596,8 +26597,8 @@
       "title": "Architecture Intelligence: aleo-labs-protocol-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-learnings-architecture-intelligence-aleo-labs-protoco.md",
       "repository": "aleo-labs-protocol-snarkos-learnings",
-      "content_hash": "dd6a545e72ee6460102eb209c2d6ae6b91705d06a188b39df8655793b260b18d",
-      "created_at": "2026-12-30T22:47:43.372Z"
+      "content_hash": "88adb7309cbcadb9e2ee9cf4c41c346a12556e4dd5dd604ceec0dd5e3651284e",
+      "created_at": "2026-12-31T06:40:39.648Z"
     },
     "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants",
@@ -55035,8 +55036,8 @@
       "title": "Quality & Verification Intelligence: lancedb/lancedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-lancedb-lancedb-quality-verification-intelligence-lancedb-lancedb-core-invariant.md",
       "repository": "lancedb/lancedb",
-      "content_hash": "344257032f6d5b0d5b71255ce03deafe25f53a39c96ad47a7f62186376baad53",
-      "created_at": "2026-12-01T14:35:57.834Z"
+      "content_hash": "8896533793e2c19ad96b7a0f20fa7c352fe8ab6c759d3b9c94a9e19033aa74bd",
+      "created_at": "2026-12-31T06:40:32.848Z"
     },
     "domain_intelligence-research-knowledge-intelligence-chaos-mesh-chaos-mesh-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-chaos-mesh-chaos-mesh-core-invariants",
@@ -92684,6 +92685,15 @@
       "confidence": 0.81,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-31T05:21:49.429Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-lancedb-lancedb-learnings-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-lancedb-lancedb-learnings-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: lancedb-lancedb-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-lancedb-lancedb-learnings-quality-verification-intelligence-lancedb-lancedb-lear.md",
+      "repository": "lancedb-lancedb-learnings",
+      "content_hash": "c8a7a2d9adc1a3701002f39ca9e8104c38079369b2ffe4cd1265b2ab3310d3d7",
+      "created_at": "2026-12-31T06:40:43.406Z"
     }
   }
 }

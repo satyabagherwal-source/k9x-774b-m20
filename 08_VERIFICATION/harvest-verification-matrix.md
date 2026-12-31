@@ -23039,3 +23039,7 @@
 | `CYCLE-20261231-K26R` | `2026-12-31T06:25:51.123Z` | `mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mradermacher-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-i1-gguf-learnings.md` | Yes (`7597b866...`) |
 | `CYCLE-20261231-K436` | `2026-12-31T06:25:53.586Z` | `actix/actix-web` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16741` | Yes (`4f70267a...`) |
 | `CYCLE-20261231-K8MM` | `2026-12-31T06:25:59.470Z` | `midudev/preguntas-entrevista-react` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16742` | Yes (`341c2f48...`) |
+| `CYCLE-20261231-2M61` | `2026-12-31T06:40:16.825Z` | `Scantist/GLM-5.3-SLIM-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-scantist-glm-5.3-slim-gguf-learnings.md` | Yes (`5e7439be...`) |
+| `CYCLE-20261231-2VC6` | `2026-12-31T06:40:28.710Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8826` | Yes (`229d95ad...`) |
+| `CYCLE-20261231-2XWL` | `2026-12-31T06:40:32.037Z` | `lancedb/lancedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16743` | Yes (`6369a4c4...`) |
+| `CYCLE-20261231-2YZ1` | `2026-12-31T06:40:33.421Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`4273cf9c...`) |

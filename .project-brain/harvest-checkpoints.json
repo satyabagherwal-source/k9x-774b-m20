@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-31T06:25:59.488Z",
+  "last_updated": "2026-12-31T06:40:33.439Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2526,14 +2526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "41f8d0f8431d813fde66eb5dbb06c5da96d3232e06070353e7ec2d78a056e7b6",
-      "verified_at": "2026-12-31T02:33:59.188Z",
+      "content_hash": "229d95ad9db7c3fa50cb1b69aac44d625efad346da6725d156684213dda7fb6b",
+      "verified_at": "2026-12-31T06:40:28.726Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-31T02:33:59.188Z"
+      "last_updated": "2026-12-31T06:40:28.726Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "f9884dd4771d395bc1ad50a98aedbd9788225dde6728e0efad6cceab49c4340c",
-      "verified_at": "2026-12-31T05:39:11.354Z",
+      "content_hash": "4273cf9cbaedeed6184ca0efb97c78a2b2d6cd8d8b38b5e7107e879eaa1412cd",
+      "verified_at": "2026-12-31T06:40:33.439Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-31T05:39:11.354Z"
+      "last_updated": "2026-12-31T06:40:33.439Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -11196,14 +11196,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lancedb-lancedb",
-      "content_hash": "ecabb0fe61d684b55690190631d6f640b51c35c743dea6853aa6be4fa1b24ee9",
-      "verified_at": "2026-12-29T19:24:06.144Z",
+      "content_hash": "6369a4c4181bc71e68b4369bf9ff16fe0469aa2f57aac483f1c9d6b100c1b203",
+      "verified_at": "2026-12-31T06:40:32.054Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T19:24:06.144Z"
+      "last_updated": "2026-12-31T06:40:32.054Z"
     },
     "agent-of-empires/agent-of-empires": {
       "repository": "agent-of-empires/agent-of-empires",
@@ -18381,14 +18381,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-scantist-glm-5-3-slim-gguf",
-      "content_hash": "82837245a723b6cddc4487297986b9be25d0dd11020851fcffdc32edcb1b4093",
-      "verified_at": "2026-12-23T01:47:53.029Z",
+      "content_hash": "5e7439becf897157022b1568197e31ce92774200e2feb5551ba6b084901916b3",
+      "verified_at": "2026-12-31T06:40:16.843Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T01:47:53.029Z"
+      "last_updated": "2026-12-31T06:40:16.843Z"
     },
     "wquguru/cicada": {
       "repository": "wquguru/cicada",

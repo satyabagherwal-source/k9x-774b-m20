@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md`  
 > **Source**: github ([https://github.com/aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS))  
-> **Source Version**: `1342c3d6`  
+> **Source Version**: `f22f025d`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-30T22:47:31.855Z  
+> **Timestamp**: 2026-12-31T06:40:27.338Z  
 > **Learning ID**: `learn-github-aleo-labs-protocol-snarkos`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T22:47:31.849Z  
+> **Harvest Timestamp**: 2026-12-31T06:40:27.333Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1708,13 +1708,193 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `87b2da49` (2026-12-30)
-**Commit Message**: Merge pull request #4957 from aleo-labs-protocol/fix/block-sync-typed-check-errors
+### Incident Patch 1: `f22f025d` (2026-12-31)
+**Commit Message**: Merge pull request #4958 from aleo-labs-protocol/ci/lower-job-timeouts
 
-Use the typed block check errors in client block sync
-
-**File**: `node/bft/ledger-service/src/mock.rs` (modified, +33/-4)
+**File**: `.github/workflows/ci.yml` (modified, +6/-6)
 ```diff
+@@ -185,7 +185,7 @@ jobs:
+   lint:
+     needs: schedule-due
+     runs-on: [self-hosted, linux, x64, cpu]
+-    timeout-minutes: 90
++    timeout-minutes: 30
+     # `*hosted-if` plus the repository check, which keeps every event's fleet
+     # jobs out of snarkOS-internal. lint-locktick, test-shuttle, test and
+     # build-snarkos reuse it as `*fleet-if`.
+@@ -211,7 +211,7 @@ jobs:
+   lint-locktick:
+     needs: schedule-due
+     runs-on: [self-hosted, linux, x64, cpu]
+-    timeout-minutes: 90
++    timeout-minutes: 30
+     if: *fleet-if
+     steps:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+@@ -347,7 +347,7 @@ jobs:
+     needs: schedule-due
+     permissions: { contents: read, actions: write }
+     runs-on: [self-hosted, linux, x64, cpu]
+-    timeout-minutes: 90
++    timeout-minutes: 45
+     if: *fleet-if
+     env:
+       NEXTEST_TEST_THREADS: 16
+@@ -398,7 +398,7 @@ jobs:
+   build-snarkos:
+     needs: schedule-due
+     runs-on: [self-hosted, linux, x64, cpu]
+-    timeout-minutes: 60
++    timeout-minutes: 30
+     if: *fleet-if
+     steps:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+@@ -489,7 +489,7 @@ jobs:
+       (github.event_name == 'workflow_dispatch' ||
+        (github.event_name == 'schedule' && needs.schedule-due.outputs.due == 'true'))
+     runs-on: [self-hosted, linux, x64, cpu]
+-    timeout-minutes: 180
++    timeout-minutes: 60
+     steps:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+         with: { persist-credentials: false }
+@@ -656,7 +656,7 @@ jobs:
+   each-feature:
+     needs: schedule-due
+     runs-on: [self-hosted, linux, x64, cpu]
+-    timeout-minutes: 120
++    timeout-minutes: 45
+     if: >-
+       !cancelled() && github.repository == 'aleo-labs-protocol/snarkOS' &&
+       (github.event_name != 'schedule' || needs.schedule-due.outputs.due == 'true') &&
+```
+
+---
+
+### Incident Patch 2: `5fd45ac8` (2026-12-31)
+**Commit Message**: Merge remote-tracking branch 'origin/staging' into ci/lower-job-timeouts
+
+**File**: `Cargo.lock` (modified, +61/-63)
+```diff
+@@ -6281,7 +6281,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=5fc54e418dd10afbd52a5ba76f29d20d98bad387#5fc54e418dd10afbd52a5ba76f29d20d98bad387"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9decff24a78f13722adabe4155e2160dec7e35e5#9decff24a78f13722adabe4155e2160dec7e35e5"
+ dependencies = [
+  "anyhow",
+  "rand 0.10.3",
+@@ -6300,7 +6300,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-algorithms"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=5fc54e418dd10afbd52a5ba76f29d20d98bad387#5fc54e418dd10afbd52a5ba76f29d20d98bad387"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9decff24a78f13722adabe4155e2160dec7e35e5#9decff24a78f13722adabe4155e2160dec7e35e5"
+ dependencies = [
+  "ahash",
+  "anyhow",
+@@ -6327,7 +6327,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-algorithms-cuda"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=5fc54e418dd10afbd52a5ba76f29d20d98bad387#5fc54e418dd10afbd52a5ba76f29d20d98bad387"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9decff24a78f13722adabe4155e2160dec7e35e5#9decff24a78f13722adabe4155e2160dec7e35e5"
+ dependencies = [
+  "anyhow",
+  "blst",
+@@ -6341,7 +6341,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=5fc54e418dd10afbd52a5ba76f29d20d98bad387#5fc54e418dd10afbd52a5ba76f29d20d98bad387"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9decff24a78f13722adabe4155e2160dec7e35e5#9decff24a78f13722adabe4155e2160dec7e35e5"
+ dependencies = [
+  "snarkvm-circuit-account",
+  "snarkvm-circuit-algorithms",
+@@ -6355,7 +6355,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-account"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=5fc54e418dd10afbd52a5ba76f29d20d98bad387#5fc54e418dd10afbd52a5ba76f29d20d98bad387"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9decff24a78f13722adabe4155e2160dec7e35e5#9decff24a78f13722adabe4155e2160dec7e35e5"
+ dependencies = [
+  "snarkvm-circuit-network",
+  "snarkvm-circuit-types",
+@@ -6365,7 +6365,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-algorithms"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=5fc54e418dd10afbd52a5ba76f29d20d98bad387#5fc54e418dd10afbd52a5ba76f29d20d98bad387"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9decff24a78f13722adabe4155e2160dec7e35e5#9decff24a78f13722adabe4155e2160dec7e35e5"
+ dependencies = [
+  "snarkvm-circuit-types",
+  "snarkvm-console-algorithms",
+@@ -6375,7 +6375,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-collections"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=5fc54e418dd10afbd52a5ba76f29d20d98bad387#5fc54e418dd10afbd52a5ba76f29d20d98bad387"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9decff24a78f13722adabe4155e2160dec7e35e5#9decff24a78f13722adabe4155e2160dec7e35e5"
+ dependencies = [
+  "snarkvm-circuit-algorithms",
+  "snarkvm-circuit-types",
+@@ -6385,7 +6385,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-environment"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=5fc54e418dd10afbd52a5ba76f29d20d98bad387#5fc54e418dd10afbd52a5ba76f29d20d98bad387"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9decff24a78f13722adabe4155e2160dec7e35e5#9decff24a78f13722adabe4155e2160dec7e35e5"
+ dependencies = [
+  "anyhow",
+  "indexmap 2.14.2",
+@@ -6405,12 +6405,12 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-environment-witness"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=5fc54e418dd10afbd52a5ba76f29d20d98bad387#5fc54e418dd10afbd52a5ba76f29d20d98bad387"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9decff24a78f13722adabe4155e2160dec7e35e5#9decff24a78f13722adabe4155e2160dec7e35e5"
+ 
+ [[package]]
+ name = "snarkvm-circuit-network"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=5fc54e418dd10afbd52a5ba76f29d20d98bad387#5fc54e418dd10afbd52a5ba76f29d20d98bad387"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9decff24a78f13722adabe4155e2160dec7e35e5#9decff24a78f13722adabe4155e2160dec7e35e5"
+ dependencies = [
+  "snarkvm-circuit-algorithms",
+  "snarkvm-circuit-collections",
+@@ -6421,7 +6421,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-program"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=5fc54e418dd10afbd52a5ba76f29d20d98bad387#5fc54e418dd10afbd52a5ba76f29d20d98bad387"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9decff24a78f13722adabe4155e2160dec7e35e5#9decff24a78f137
+```
+
+**File**: `Cargo.toml` (modified, +1/-1)
+```diff
+@@ -49,7 +49,7 @@ unexpected_cfgs = { level = "warn", check-cfg = [ 'cfg(locktick)', 'cfg(shuttle)
+ [workspace.dependencies.snarkvm]
+ #path = "../snarkVM"
+ git = "https://github.com/aleo-labs-protocol/snarkVM.git"
+-rev = "5fc54e418dd10afbd52a5ba76f29d20d98bad387" #staging
++rev = "9decff24a78f13722adabe4155e2160dec7e35e5" #staging
+ #version = "=4.12.0"
+ default-features = false
+ 
+```
+
+**File**: `node/bft/ledger-service/src/mock.rs` (modified, +37/-6)
+```diff
+@@ -28,7 +28,7 @@ use snarkvm::{
+         CheckBlockError,
+         PendingBlock,
+         Transaction,
+-        block::PROOF_SWITCH_CONSENSUS_VERSION,
++        block::{InclusionRoot, PROOF_SWITCH_CONSENSUS_VERSION},
+         committee::Committee,
+         narwhal::{BatchCertificate, Data, Subdag, Transmission, TransmissionID},
+         puzzle::{Solution, SolutionID},
 @@ -45,7 +45,7 @@ use snarkvm::{
  use indexmap::IndexMap;
  use snarkos_utilities::locks::parking_lot::Mutex;
@@ -1774,7 +1954,18 @@ Use the typed block check errors in client block sync
      /// Makes the containment check fail for the given certificate IDs.
      pub fn with_unreadable_certificate_ids(mut self, ids: impl IntoIterator<Item = Field<N>>) -> Self {
          self.unreadable_certificate_ids.extend(ids);
-@@ -662,6 +681,9 @@ impl<N: Network> LedgerService<N> for MockLedgerService<N> {
+@@ -567,7 +586,9 @@ impl<N: Network> LedgerService<N> for MockLedgerService<N> {
+         if self.root_lookup_fails.load(Ordering::Relaxed) {
+             bail!("[MockLedgerService] Unable to read the roots of transaction {}", fmt_id(transaction.id()));
+         }
+-        for state_root in transaction.global_state_roots() {
++        for root in transaction.inclusion_roots() {
++            // The mock knows every record commitments root.
++            let InclusionRoot::State(state_root) = root else { continue };
+             let contains = !self.unknown_state_roots.lock().contains(&state_root);
+             let barrier = {
+                 let mut paused = self.paused_state_root.lock();
+@@ -662,6 +683,9 @@ impl<N: Network> LedgerService<N> for MockLedgerService<N> {
  
      /// Begins a ledger update.
      fn begin_ledger_update<'a>(&'a self) -> Result<Box<dyn LedgerUpdateService<N> + 'a>, BeginLedgerUpdateError> {
@@ -1784,7 +1975,7 @@ Use the typed block check errors in client block sync
          Ok(Box::new(MockLedgerUpdate { ledger: self }))
      }
  
-@@ -711,9 +733,10 @@ impl<N: Network> LedgerService<N> for MockLedgerService<N> {
+@@ -711,9 +735,10 @@ impl<N: Network> LedgerService<N> for MockLedgerService<N> {
      }
  }
  
@@ -1793,262 +1984,8 @@ Use the typed block check errors in client block sync
 -/// with `VerificationFailed` otherwise.
 +/// A ledger update on a [`MockLedgerService`]. `check_next_block` first fails a block with the
 +/// errors set for it, one for each call. After them, it accepts only the blocks marked valid. It
-+/// fails the others with `NotQuorumBlock` if the block is a Beacon block, with `InvalidRound` if the
-+/// round is not above the latest round, and with `VerificationFailed` otherwise.
- struct MockLedgerUpdate<'a, N: Network> {
-     ledger: &'a MockLedgerService<N>,
- }
-@@ -732,9 +755,15 @@ impl<N: Network> LedgerUpdateService<N> for MockLedgerUpdate<'_, N> {
-     }
- 
-     fn check_next_block(&self, block: Block<N>) -> Result<Block<N>, CheckBlockError<N>> {
-+        if let Some(error) = self.ledger.check_errors.lock().get_mut(&block.hash()).and_then(VecDeque::pop_front) {
-+            return Err(error);
-+        }
-         if self.ledger.valid_block_hashes.contains(&block.hash()) {
-             return Ok(block);
-         }
-+        if block.authority().is_beacon() {
-+            return Err(CheckBlockError::NotQuorumBlock);
-+        }
-         let latest_round = self.ledger.get_block_round(self.ledger.latest_block_height())?;
-         if block.round() <= latest_round {
-             return Err(CheckBlockError::InvalidRound { new: block.round(), previous: latest_round });
++/// fails the others with `NotQuorumBloc
 ```
-
-**File**: `node/sync/src/block_sync.rs` (modified, +570/-34)
-```diff
-@@ -32,7 +32,7 @@ use snarkos_utilities::locks::{
- 
- use snarkvm::{
-     console::network::{ConsensusVersion, Network},
--    ledger::Block,
-+    ledger::{Block, CheckBlockError, CommitmentsBuildError},
-     utilities::flatten_error,
- };
- 
-@@ -45,7 +45,7 @@ use std::{
-     net::{IpAddr, Ipv4Addr, SocketAddr},
-     ops::Range,
-     sync::Arc,
--    time::{Duration, Instant},
-+    time::{Duration, Instant, SystemTime, UNIX_EPOCH},
- };
- use tokio::sync::Notify;
- use tracing::info;
-@@ -99,6 +99,10 @@ const STUCK_SYNC_WARNING_INTERVAL: Duration = Duration::from_secs(5 * 60);
- /// from the CDN shuts down.
- pub const STUCK_SYNC_SHUTDOWN_THRESHOLD: Duration = Duration::from_secs(5 * 60);
- 
-+/// How often to warn while block sync keeps the block at the next height buffered without a
-+/// verdict (see [`KeptBlock`]).
-+const KEPT_BLOCK_WARNING_INTERVAL: Duration = Duration::from_secs(60);
-+
- /// This is a dummy IP address that is used to represent the local node.
- /// Note: This here does not need to be a real IP address, but it must be unique/distinct from all other connections.
- pub const DUMMY_SELF_IP: SocketAddr = SocketAddr::new(IpAddr::V4(Ipv4Addr::new(127, 0, 0, 1)), 0);
-@@ -161,19 +165,54 @@ pub struct BlockRequestsSummary {
- /// Why [`BlockSync::try_advancing_block_synchronization`] stopped at a block.
- #[derive(thiserror::Error, Debug)]
- pub enum AdvanceBlockSyncError {
--    /// The block that `peer_ip` sent is invalid whatever the state of this node: it is a Beacon
--    /// block after genesis.
-+    /// The block that `peer_ip` sent is invalid on the chain of this node: the ledger check failed
-+    /// with an error for which `CheckBlockError::is_block_fault` is `true`, e.g. the block is a
-+    /// Beacon block after genesis, or a certificate of its subdag does not meet quorum. The ledger
-+    /// read its state without error, and the verdict does not depend on the clock of this node.
-+    ///
-+    /// The verdict is relative to the chain of this node. An honest peer on another fork, or with
-+    /// another `dev-committee-override`, can send such a block.
-     #[error("Peer '{peer_ip}' sent an invalid block at height {height} - {error}")]
-     InvalidBlock { height: u32, peer_ip: SocketAddr, error: anyhow::Error },
--    /// The check of the block that `peer_ip` sent failed or stopped. The cause can be the block or
--    /// this node, e.g. a failed ledger read or a slow clock.
-+    /// The check of the block that `peer_ip` sent failed or stopped, and the failure does not show
-+    /// that the block is invalid. The cause can be the block or this node, e.g. a failed ledger
-+    /// read.
-     #[error("The block at height {height} from peer '{peer_ip}' failed the ledger check - {error}")]
-     FailedCheck { height: u32, peer_ip: SocketAddr, error: anyhow::Error },
-     /// The ledger update did not start, or the ledger did not store a block that passed the check.
-     #[error(transparent)]
-     Other(#[from] anyhow::Error),
- }
- 
-+/// What the blocking task of [`BlockSync::try_advancing_block_synchronization`] did with the block
-+/// at the next height.
-+enum AdvanceStep {
-+    /// It added the block to the ledger.
-+    Advanced,
-+    /// The ledger was already at the height of the block.
-+    AlreadyAdvanced,
-+    /// The node is shutting down, and its ledger takes no update.
-+    ShuttingDown,
-+    /// The check found `timestamp`, the timestamp of the block, after `current_timestamp`, the
-+    /// clock of this node. It gave no verdict on the block, and it can pass once the clock reaches
-+    /// the timestamp.
-+    FromFuture { timestamp: i64, current_timestamp: i64 },
-+    /// The check needs the record commitments tree, which is not ready, and no build of it runs
-+    /// for this cause. It gave no verdict on the block, and the ledger starts no build before the
-+    /// node starts again.
-+    BuildEnded(CommitmentsBuildError),
-+}
-+
-+/// A block at the next height that a pass of [`BlockSync::try_advancing_block_synchronization`]
-+/// kept buffered, because its check gave no verdict on it for a reason of this node (see
-+/// [`AdvanceStep::FromFuture`] and [`AdvanceStep::BuildEnded`]).
-+struct KeptBlock<N: Network> {
-+    hash: N::BlockHash,
-+    /// The timestamp of the block if the pass holds the block for it, and `None` if the block
-+    /// needs the record commitments tree. The hash of the block covers the timestamp.
-+    timestamp: Option<i64>,
-+}
-+
- #[derive(thiserror::Error, Debug)]
- pub enum InsertBlockResponseError<N: Network> {
-     #[error("Empty block response")]
-@@ -328,6 +367,16 @@ pub struct BlockSync<N: Network> {
-     /// When this node sent each peer its recent block requests, within the interval of the
-     /// peers' block request limit.
-     sent_block_requests: Mutex<HashMap<SocketAddr, VecDeque<Instant>>>,
-+
-+    /// The block that the last check in [`Self::try_advancing_block_synchronization`] kept
-+    /// buffered, if it kept one.
-+    ///
-+    /// Lock ordering: no code takes anoth
-```
-
-**File**: `node/tests/banning.rs` (modified, +157/-1)
-```diff
-@@ -21,11 +21,38 @@ use common::{
-     test_peer::{TestPeer, connect_peer},
- };
- 
-+use snarkos_node::Client;
- use snarkos_node_network::{NodeType, PeerPoolHandling};
--use snarkos_node_router::{Inbound, Outbound, messages::Ping};
-+use snarkos_node_router::{
-+    Inbound,
-+    Outbound,
-+    messages::{BlockRequest, BlockResponse, DataBlocks, Message, Ping},
-+};
-+use snarkos_node_sync::locators::BlockLocators;
- use snarkos_node_tcp::P2P;
-+use snarkvm::{
-+    ledger::{
-+        CheckBlockError,
-+        block::{Block, Header, Metadata, Ratifications, Transactions},
-+        narwhal::{BatchCertificate, BatchHeader, Subdag},
-+    },
-+    prelude::{
-+        ConsensusVersion,
-+        Field,
-+        FromBytes,
-+        MainnetV0 as CurrentNetwork,
-+        Network,
-+        PrivateKey,
-+        TestRng,
-+        ToBytes,
-+        Zero,
-+        store::helpers::memory::ConsensusMemory,
-+    },
-+};
- 
- use deadline::deadline;
-+use indexmap::{IndexSet, indexset};
-+use pea2pea::protocols::Writing;
- use std::time::Duration;
- 
- /// The tip that the peer advertises.
-@@ -51,3 +78,132 @@ async fn client_ban_removes_peer_from_block_sync() {
-     deadline!(Duration::from_secs(5), move || node_clone.tcp().num_connected() == 0);
-     assert_eq!(node.num_blocks_behind(), None);
- }
-+
-+/// Returns a block at height 1 that links to the genesis block: a Quorum block whose subdag is one
-+/// certificate in `certificate_round` from keys outside the committee, or a Beacon block signed by a
-+/// fresh key. The block goes through the block response encoding, so it passes the checks a peer's
-+/// block passes on arrival.
-+fn sample_block_at_1(certificate_round: Option<u64>, rng: &mut TestRng) -> Block<CurrentNetwork> {
-+    let genesis = common::sample_genesis_block();
-+    let g = genesis.header();
-+    let subdag = certificate_round.map(|round| {
-+        let previous_certificate_ids = indexset![Field::<CurrentNetwork>::from_u32(1)];
-+        let author = PrivateKey::new(rng).unwrap();
-+        let batch_header =
-+            BatchHeader::new(&author, round, 0, Field::from_u32(1), IndexSet::new(), previous_certificate_ids, rng)
-+                .unwrap();
-+        let signature = PrivateKey::new(rng).unwrap().sign(&[batch_header.batch_id()], rng).unwrap();
-+        let certificate = BatchCertificate::from(batch_header, indexset![signature]).unwrap();
-+        Subdag::from([(round, indexset![certificate])].into()).unwrap()
-+    });
-+    let metadata = Metadata::new(
-+        CurrentNetwork::ID,
-+        2,
-+        1,
-+        g.cumulative_weight(),
-+        g.cumulative_proof_target(),
-+        g.coinbase_target(),
-+        g.proof_target(),
-+        g.last_coinbase_target(),
-+        g.last_coinbase_timestamp(),
-+        g.timestamp() + 1,
-+    )
-+    .unwrap();
-+    let one = Field::<CurrentNetwork>::from_u32(1);
-+    let subdag_root = subdag.as_ref().map_or(Field::zero(), |subdag| subdag.to_subdag_root().unwrap());
-+    let header = Header::from(one.into(), one, one, one, g.solutions_root(), subdag_root, None, metadata).unwrap();
-+    let (ratifications, solutions) = (Ratifications::try_from(vec![]).unwrap(), genesis.solutions().clone());
-+    let transactions = Transactions::from(&[]);
-+    let block = match subdag {
-+        Some(subdag) => {
-+            Block::new_quorum(genesis.hash(), header, subdag, ratifications, solutions, vec![], transactions, vec![])
-+        }
-+        None => {
-+            let private_key = PrivateKey::new(rng).unwrap();
-+            let (aborted_solutions, aborted_transactions) = (vec![], vec![]);
-+            Block::new_beacon(
-+                &private_key,
-+                genesis.hash(),
-+                header,
-+                ratifications,
-+                solutions,
-+                aborted_solutions,
-+                transactions,
-+                aborted_transactions,
-+                rng,
-+            )
-+        }
-+    }
-+    .unwrap();
-+    let bytes = DataBlocks(vec![block]).to_bytes_le().unwrap();
-+    DataBlocks::<CurrentNetwork>::read_le(&bytes[..]).unwrap().0.pop().unwrap()
-+}
-+
-+/// Connects a peer to the client that advertises `block` as its tip at height 1, and sends `block`
-+/// when the client requests it. Returns the peer.
-+async fn serve_block_at_1(
-+    node: &Client<CurrentNetwork, ConsensusMemory<CurrentNetwork>>,
-+    block: Block<CurrentNetwork>,
-+) -> TestPeer {
-+    let peer = TestPeer::client().await;
-+    let node_addr = connect_peer(node.router(), &peer).await;
-+
-+    let genesis_hash = common::sample_genesis_block().hash();
-+    let recents = [(0, genesis_hash), (1, block.hash())].into_iter().collect();
-+    let locators = BlockLocators::new(recents, [(0, genesis_hash)].into_iter().collect()).unwrap();
-+    peer.unicast(node_addr, Message::Ping(Ping::new(NodeType::Client, Some(locators), Some(0)))).unwrap();
-+
-+    let request = BlockRequest { start_height: 1, end_height: 2 };
-+    let peer_clone = peer.clone();
-+    deadline!(Duration::from_secs(10), move || peer_
-```
-
----
-
-### Incident Patch 2: `1342c3d6` (2026-12-30)
-**Commit Message**: Merge pull request #4938 from jzps333/fix/4736-self-dial
-
-Stop dialing an address that turns out to be this node
 
 **File**: `node/bft/src/gateway.rs` (modified, +26/-9)
 ```diff
@@ -2110,6 +2047,32 @@ Stop dialing an address that turns out to be this node
          // Turn the peer away before performing any Diffie-Hellman if we already know we do not want
          // it. Nothing here is trustworthy yet - message 3 runs all of it again against the
          // authenticated copy - but every one of these is a peer that would be refused either way,
+```
+
+**File**: `node/bft/src/primary.rs` (modified, +1/-1)
+```diff
+@@ -3582,7 +3582,7 @@ mod tests {
+             *transition.scm(),
+         )
+         .unwrap();
+-        let fee = Fee::from_unchecked(transition, fee.global_state_root(), fee.authorization().clone());
++        let fee = Fee::from_unchecked(transition, fee.inclusion_root(), fee.authorization().clone());
+         let second = Transaction::from_execution(transaction.execution().unwrap().clone(), Some(fee)).unwrap();
+         assert_ne!(second.id(), first_id);
+         assert_eq!(second.fee_transition().unwrap().payer(), transaction.fee_transition().unwrap().payer());
+```
+
+**File**: `node/bft/src/test_helpers.rs` (modified, +1/-1)
+```diff
+@@ -89,7 +89,7 @@ pub(crate) fn sample_transaction(rng: &mut TestRng) -> Transaction<CurrentNetwor
+         *transition.scm(),
+     )
+     .unwrap();
+-    let fee = Fee::from_unchecked(transition, fee.global_state_root(), fee.authorization().clone());
++    let fee = Fee::from_unchecked(transition, fee.inclusion_root(), fee.authorization().clone());
+ 
+     Transaction::from_execution(execution.as_ref().clone(), Some(fee)).unwrap()
+ }
 ```
 
 **File**: `node/bft/tests/gateway_noise.rs` (modified, +111/-0)
@@ -2229,548 +2192,104 @@ Stop dialing an address that turns out to be this node
 +#[tokio::test(flavor = "multi_thread")]
 ```
 
-**File**: `node/network/src/noise.rs` (modified, +18/-1)
+**File**: `node/consensus/src/lib.rs` (modified, +32/-16)
 ```diff
-@@ -308,6 +308,11 @@ impl<S: AsyncRead + AsyncWrite + Unpin> PendingSession<S> {
-             .ok_or_else(|| invalid_data("the first Noise message is too short to carry a payload"))
+@@ -2150,7 +2150,14 @@ mod tests {
+     use snarkvm::{
+         ledger::{
+             Ledger,
+-            block::{Block, Execution, Fee, PROOF_SWITCH_CONSENSUS_VERSION, SIGNED_EXECUTION_CONSENSUS_VERSION},
++            block::{
++                Block,
++                Execution,
++                Fee,
++                InclusionRoot,
++                PROOF_SWITCH_CONSENSUS_VERSION,
++                SIGNED_EXECUTION_CONSENSUS_VERSION,
++            },
+             committee::test_helpers::sample_committee,
+             narwhal::subdag::test_helpers::sample_subdag,
+             puzzle::PartialSolution,
+@@ -2233,12 +2240,21 @@ mod tests {
+         let Transaction::Execute(_, _, execution, Some(fee)) = transaction else {
+             unreachable!("the sample is an execution with a fee")
+         };
+-        let execution = Execution::from(execution.transitions().cloned(), state_root, execution.proof().cloned())
++        let root = InclusionRoot::State(state_root);
++        let execution = Execution::from(execution.transitions().cloned(), root, execution.proof().cloned())
+             .expect("the sample's transitions form an execution");
+-        let fee = Fee::from_unchecked(fee.transition().clone(), state_root, fee.authorization().clone());
++        let fee = Fee::from_unchecked(fee.transition().clone(), root, fee.authorization().clone());
+         Transaction::from_execution(execution, Some(fee)).expect("the execution and fee form a transaction")
      }
  
-+    /// Returns the whole first message, as the initiator sent it.
-+    pub fn first_message(&self) -> &[u8] {
-+        &self.first_message
-+    }
-+
-     /// Derives the responder's keys and processes the first message.
-     pub fn into_session(self) -> io::Result<NoiseSession<S>> {
-         let Self { stream, first_message } = self;
-@@ -345,6 +350,12 @@ impl<S: AsyncRead + AsyncWrite + Unpin> NoiseSession<S> {
- 
-     /// Encrypts the given payload and sends it to the peer.
-     pub async fn send(&mut self, payload: &[u8]) -> io::Result<()> {
-+        let message = self.encrypt(payload)?;
-+        self.send_encrypted(&message).await
-+    }
-+
-+    /// Encrypts the given payload and returns the message, for [`NoiseSession::send_encrypted`].
-+    pub fn encrypt(&mut self, payload: &[u8]) -> io::Result<Vec<u8>> {
-         let max_len = self.max_msg_len();
-         if payload.len() + NOISE_OVERHEAD > max_len {
-             return Err(invalid_data(format!("the handshake payload is too large ({} bytes)", payload.len())));
-@@ -360,7 +371,13 @@ impl<S: AsyncRead + AsyncWrite + Unpin> NoiseSession<S> {
-         .map_err(invalid_data)?;
-         buffer.truncate(len);
- 
--        write_frame(&mut self.stream, &buffer, max_len).await
-+        Ok(buffer)
-+    }
-+
-+    /// Sends a message that [`NoiseSession::encrypt`] returned.
-+    pub async fn send_encrypted(&mut self, message: &[u8]) -> io::Result<()> {
-+        let max_len = self.max_msg_len();
-+        write_frame(&mut self.stream, message, max_len).await
-     }
- 
-     /// Receives a message from the peer and returns its decrypted payload.
-```
-
-**File**: `node/network/src/peer.rs` (modified, +49/-1)
-```diff
-@@ -17,7 +17,12 @@ use crate::NodeType;
- use snarkvm::prelude::{Address, FromBytes, Network, ToBytes, error};
- use tracing::*;
- 
--use std::{fmt, io, net::SocketAddr, time::Instant};
-+use std::{
-+    fmt,
-+    io,
-+    net::SocketAddr,
-+    time::{Duration, Instant},
-+};
- 
- /// A peer of any connection status.
- #[derive(Clone, Debug)]
-@@ -30,6 +35,15 @@ pub enum Peer<N: Network> {
-     Connected(ConnectedPeer<N>),
- }
- 
-+/// Records that dials to a peer's listening address reached this node itself.
-+#[derive(Clone, Copy, Debug)]
-+pub struct SelfDial {
-+    /// Until when the address is not dialed.
-+    pub until: Instant,
-+    /// The length of the pause that ends at `until`.
-+    pub pause: Duration,
-+}
-+
- /// A connecting peer.
- #[derive(Clone, Debug)]
- pub struct ConnectingPeer<N: Network> {
-@@ -44,6 +58,14 @@ pub struct ConnectingPeer<N: Network> {
-     /// The last known Aleo address of this peer, carried over from the candidate it was promoted
-     /// from, and back to the candidate if the handshake fails.
-     pub last_known_aleo_addr: Option<Address<N>>,
-+    /// Identifies the handshake that this node started with the peer, until its first message comes
-+    /// back to this node or another node answers it.
-+    pub dial_id: Option<Vec<u8>>,
-+    /// Whether the first message of that handshake came back to this node, and no other node
-+    /// answered it.
-+    pub reached_self: bool,
-+    /// Set if the listening address turned out to be this node itself, see [`SelfDial`].
-+    pub self_dial: Option<SelfDial>,
- }
- 
- /// A candidate peer.
-@@ -63,6 +85,8 @@ pub struct CandidatePeer<N: Network> {
-     /// The last known Aleo address of this peer, carried over from a prior connection.
-     /// Used to detect when a validator reconnects from a different IP address.
-     pub last_known_aleo_addr: Option<Address<N>>,
-+    /// Set if the listening address turned out to be this node itself, see [`SelfDial`].
-+    pub self_dial: Option<SelfDial>,
- }
- 
- /// A fully connected peer.
-@@ -145,6 +169,7 @@ impl<N: Network> Peer<N> {
-             last_connection_attempt: None,
-             total_connection_attempts: 0,
-             last_known_aleo_addr: None,
-+            self_dial: None,
-         })
-     }
- 
-@@ -156,13 +181,17 @@ impl<N: Network> Peer<N> {
-             last_connection_attempt: None,
-             total_connection_attempts: 0,
-             last_known_aleo_addr: None,
-+            dial_id: None,
-+            reached_self: false,
-+            self_dial: None,
-         })
-     }
- 
-     /// Promote a candidate peer to connecting status, preserving its connection-attempt metadata.
-     pub fn promote_to_connecting(&mut self) {
-         let listener_addr = self.listener_addr();
-         let trusted = self.is_trusted();
-+        let self_dial = self.self_dial();
- 
-         let (last_connection_attempt, total_connection_attempts, last_known_aleo_addr) = match self {
-             Self::Candidate(peer) => {
-@@ -183,6 +212,9 @@ impl<N: Network> Peer<N> {
-             last_connection_attempt,
-             total_connection_attempts,
-             last_known_aleo_addr,
-+            dial_id: None,
-+            reached_self: false,
-+            self_dial,
-         });
-     }
- 
-@@ -248,6 +280,7 @@ impl<N: Network> Peer<N> {
-             last_connection_attempt,
-             total_connection_attempts,
-             last_known_aleo_addr,
-+            self_dial: self.self_dial(),
-         });
-     }
- 
-@@ -320,6 +353,21 @@ impl<N: Network> Peer<N> {
-         }
-     }
- 
-+    /// Returns `true` if the peer's listening address currently counts as this node itself.
-+    pub fn is_self(&self) -> bool {
-+        self.self_dial().is_some_and(|self_dial| Instant::now() < self_dial.until)
-+    }
-+
-+    /// Returns the record that the peer's listening address is this node itself, if there is one.
-+    /// Its pause may be over.
-+    fn self_dial(&self) -> Option<SelfDial> {
-+        match self {
-+            Self::Candidate(peer) => peer.self_dial,
-+            Self::Connecting(peer) => peer.self_dial,
-+            Self::Connected(_) => None,
++    /// Returns the global state root of the fee of the transaction.
++    fn fee_state_root(transaction: &Transaction<CurrentNetwork>) -> <CurrentNetwork as Network>::StateRoot {
++        match transaction.fee_transition().expect("the sample has a fee").inclusion_root() {
++            InclusionRoot::State(state_root) => state_root,
++            InclusionRoot::Commitments(_) => unreachable!("the fee of the sample has a global state root"),
 +        }
 +    }
 +
-     /// Updates the peer's `last_seen` timestamp.
-     pub fn update_last_seen(&mut self) {
-         if let Self::Connected(ConnectedPeer { last_seen, .. }) = self {
-```
-
-**File**: `node/network/src/peering.rs` (modified, +219/-8)
-```diff
-@@ -13,7 +13,7 @@
- // See the License for the specific language governing permissions and
- // limitations under the License.
- 
--use crate::{CandidatePeer, ConnectedPeer, ConnectionMode, NodeType, Peer, Resolver};
-+use crate::{CandidatePeer, ConnectedPeer, ConnectingPeer, ConnectionMode, NodeType, Peer, Resolver, SelfDial};
- 
- use snarkos_node_tcp::{ConnectError, P2P, is_bogon_ip, is_unspecified_or_broadcast_ip};
- use snarkos_utilities::locks::parking_lot::RwLock;
-@@ -31,20 +31,30 @@ use std::{
-     net::{IpAddr, SocketAddr},
-     path::Path,
-     str::FromStr,
--    time::Instant,
-+    time::{Duration, Instant},
- };
- use tokio::task;
- use tracing::*;
- 
-+/// How long an address is not dialed after a first dial to it reached this node itself. Each further
-+/// such dial doubles the pause. This is longer than the heartbeat intervals of the router (25 seconds)
-+/// and the gateway (15 seconds), as a shorter pause could end before the next dial.
-+const MIN_SELF_DIAL_PAUSE: Duration = Duration::from_secs(30);
-+/// The longest time that an address is not dialed after a dial to it reached this node itself.
-+const MAX_SELF_DIAL_PAUSE: Duration = Duration::from_secs(600); // 10 minutes
-+
- /// A peer that [`PeerPoolHandling::add_connecting_peer`] marked as connecting.
- ///
- /// Dropping it returns the peer to the candidates, unless the handshake has upgraded it to
- /// connected by then. A handshake's timeout drops the handshake future wherever it is waiting, so
--/// this is the only rollback that runs on every way out of a handshake.
-+/// this is the only rollback that runs on every way out of a handshake. For the same reason, this is
-+/// where a dial that reached this node itself is recorded.
- #[must_use = "dropping it immediately returns the peer to the candidates"]
- pub struct ConnectingPeerGuard<'a, N: Network> {
-     peer_pool: &'a RwLock<HashMap<SocketAddr, Peer<N>>>,
-     listener_addr: SocketAddr,
-+    /// The [`PeerPoolHandling::OWNER`], for the logs.
-+    owner: &'static str,
- }
- 
- impl<N: Network> ConnectingPeerGuard<'_, N> {
-@@ -57,13 +67,31 @@ impl<N: Network> ConnectingPeerGuard<'_, N> {
- impl<N: Network> Drop for ConnectingPeerGuard<'_, N> {
-     fn drop(&mut self) {
-         if let Some(peer) = self.peer_pool.write().get_mut(&self.listener_addr)
--            && peer.is_connecting()
-+            && let Peer::Connecting(connecting) = peer
-         {
-+            if connecting.reached_self {
-+                mark_as_self(connecting, self.owner);
-+            }
-             peer.downgrade_to_candidate(self.listener_addr);
-         }
-     }
- }
- 
-+/// Records that a dial to the peer reached this node itself, so that it is not dialed for a while.
-+///
-+/// The pause ends, as the address may lead to another node later. An inbound connection from the
-+/// address is possible at any time, and clears the record. So does an answer from another node.
-+fn mark_as_self<N: Network>(peer: &mut ConnectingPeer<N>, owner: &str) {
-+    let pause = peer.self_dial.map_or(MIN_SELF_DIAL_PAUSE, |last| (last.pause * 2).min(MAX_SELF_DIAL_PAUSE));
-+    let is_first = peer.self_dial.replace(SelfDial { until: Instant::now() + pause, pause }).is_none();
-+    let addr = peer.listener_addr;
-+    if peer.trusted && is_first {
-+        warn!("{owner} The trusted peer '{addr}' is this node - not dialing it for {pause:?}");
-+    } else {
-+        debug!("{owner} The peer '{addr}' is this node - not dialing it for {pause:?}");
-+    }
-+}
-+
- /// Application-level errors generated by the peering module.
- /// This is never returned directly, but only as the payload for a `ConnectError`.
- #[derive(Debug)]
-@@ -130,7 +158,7 @@ pub trait PeerPoolHandling<N: Network>: P2P {
-     /// Ensure we can and are allowed to connect to the given listener address of a peer.
-     fn check_connection_attempt(&self, listener_addr: SocketAddr) -> Result<(), ConnectError> {
-         // Ensure the peer IP is not this node.
--        if self.is_local_ip(listener_addr) {
-+        if self.is_local_ip(listener_addr) || self.peer_pool().read().get(&listener_addr).is_some_and(Peer::is_self) {
-             return Err(ConnectError::SelfConnect { address: listener_addr });
-         }
-         // Ensure the node does not surpass the maximum number of peer connections.
-@@ -322,6 +350,47 @@ pub trait PeerPoolHandling<N: Network>: P2P {
-             .set_trusted();
-     }
- 
-+    /// Records what identifies the handshake that this node starts with `dialed_addr`. This must
-+    /// happen before the first message is sent, as that message may reach this node itself.
-+    fn set_dial_id(&self, dialed_addr: SocketAddr, dial_id: &[u8]) {
-+        if let Some(Peer::Connecting(peer)) = self.peer_pool().write().get_mut(&dialed_addr) {
-+            peer.dial_id = Some(dial_id.to_vec());
-+        }
-+    }
-+
-+    /// Returns `true` if this node started the handshake with the given ID, and records that the first
-+    /// message of that handshake came back to this node. An ID counts only onc
-```
-
-**File**: `node/router/src/handshake.rs` (modified, +28/-2)
-```diff
-@@ -21,6 +21,7 @@ use crate::{
-     messages::{
-         ChallengeRequest,
-         ChallengeResponse,
-+        Disconnect,
-         DisconnectReason,
-         FRAME_LENGTH_PREFIX_SIZE,
-         Message,
-@@ -37,6 +38,7 @@ use snarkvm::{
- };
- 
- use anyhow::{Result, anyhow};
-+use futures::TryStreamExt;
- 
- use std::{io, net::SocketAddr};
- use tokio::{
-@@ -247,15 +249,31 @@ impl<N: Network> Router<N> {
- 
-         // Sample a random nonce.
-         let our_nonce: u64 = rand::random();
-+        self.set_dial_id(peer_addr, &our_nonce.to_le_bytes());
-         // Send a challenge request to the peer.
-         let our_request =
-             ChallengeRequest::new(self.local_ip().port(), self.node_type, self.address(), our_nonce, snarkos_sha);
-         send(&mut stream, peer_addr, Message::ChallengeRequest(our_request)).await?;
- 
-         /* Step 2: Receive the peer's challenge response followed by the challenge request. */
- 
--        // Listen for the challenge response message.
--        let peer_response = expect_message!(Message::ChallengeResponse, stream, peer_addr);
-+        // Listen for the challenge response message. If this node dialed itself, its responder side
-+        // sends a disconnect message that says so instead.
-+        let peer_response: Result<_, ConnectError> = async {
-+            match stream.try_next().await? {
-+                Some(Message::Disconnect(Disconnect { reason: DisconnectReason::SelfConnect })) => {
-+                    Err(ConnectError::SelfConnect { address: peer_addr })
-+                }
-+                // The macro reads the message from a stream.
-+                message => {
-+                    let mut message = futures::stream::iter(message.map(Ok::<_, io::Error>));
-+                    Ok(expect_message!(Message::ChallengeResponse, message, peer_addr))
-+                }
-+            }
-+        }
-+        .await;
-+        self.check_first_answer(peer_addr, &peer_response);
-+        let peer_response = peer_response?;
-         // Listen for the challenge request message.
-         let peer_request = expect_message!(Message::ChallengeRequest, stream, peer_addr);
- 
-@@ -329,6 +347,14 @@ impl<N: Network> Router<N> {
-         // Obtain the peer's listening address.
-         let listener_addr = SocketAddr::new(peer_addr.ip(), peer_request.listener_port);
- 
-+        // If this node sent the request, it may have dialed itself. The Aleo address alone does not
-+        // show that, as several clients may share an account. The initiator side decides, and does not
-+        // depend on this reply, which may get lost.
-+        if peer_request.address == self.address() && self.take_dial_id(&peer_request.nonce.to_le_bytes()) {
-+            let _ = send(&mut stream, peer_addr, DisconnectReason::SelfConnect.into()).await;
-+            return Err(DisconnectReason::SelfConnect.into_connect_error(peer_addr));
-+        }
-+
-         // Knowing the peer's listening address, ensure it is allowed to connect.
-         if let Err(reason) = self.ensure_peer_is_allowed(listener_addr) {
-             send(&mut stream, peer_addr, reason.into()).await?;
-```
-
-**File**: `node/router/tests/connect.rs` (modified, +135/-2)
-```diff
-@@ -16,16 +16,27 @@
- mod common;
- use common::*;
- 
--use snarkos_node_network::PeerPoolHandling;
-+use snarkos_node_network::{Peer, PeerPoolHandling};
-+use snarkos_node_router::messages::{ChallengeResponse, DisconnectReason, Message, MessageCodec};
- use snarkos_node_tcp::{
-     ConnectError,
-     P2P,
-     protocols::{Disconnect, Handshake, OnConnect},
- };
--use snarkvm::prelude::TestRng;
-+use snarkvm::{
-+    ledger::narwhal::Data,
-+    prelude::{MainnetV0 as CurrentNetwork, TestRng},
-+};
- 
- use core::time::Duration;
- use deadline::deadline;
-+use futures_util::{SinkExt, TryStreamExt};
-+use std::time::Instant;
-+use tokio::{
-+    io::{AsyncReadExt, AsyncWriteExt, copy, copy_bidirectional},
-+    net::{TcpListener, TcpStream},
-+};
-+use tokio_util::codec::Framed;
- 
- #[tokio::test]
- async fn test_connect_without_handshake() {
-@@ -282,3 +293,125 @@ async fn test_connect_simultaneously_with_handshake() {
-         assert_eq!(node1.number_of_connected_peers(), 1);
-     }
- }
-+
-+/// Behind a NAT or on an unspecified listening address, a node does not know its public address.
-+/// A forwarder in front of its listener stands in for that address.
-+#[tokio::test]
-+async fn test_no_second_dial_to_itself() {
-+    let mut rng = TestRng::default();
-+    let node = client(0, 10, &mut rng).await;
-+    node.enable_handshake().await;
-+    node.tcp().enable_listener().await.unwrap();
-+
-+    let forwarder = TcpListener::bind("127.0.0.1:0").await.unwrap();
-+    let (public_addr, target) = (forwarder.local_addr().unwrap(), node.local_ip());
-+    tokio::spawn(async move {
-+        while let Ok((mut inbound, _)) = forwarder.accept().await {
-+            let mut outbound = TcpStream::connect(target).await.unwrap();
-+            let _ = copy_bidirectional(&mut inbound, &mut outbound).await;
-+        }
-+    });
-+
-+    node.add_trusted_peer(public_addr);
-+    assert!(node.connect(public_addr).unwrap().await.unwrap().is_err());
-+
-+    assert!(matches!(node.connect(public_addr), Err(ConnectError::SelfConnect { .. })));
-+
-+    // Once the record of that has run out, the node dials the address again, and records it again.
-+    if let Some(Peer::Candidate(peer)) = node.peer_pool().write().get_mut(&public_addr) {
-+        peer.self_dial.as_mut().unwrap().until = Instant::now();
-+    }
-+    assert!(node.connect(public_addr).unwrap().await.unwrap().is_err());
-+    assert!(matches!(node.connect(public_addr), Err(ConnectError::SelfConnect { .. })));
-+}
-+
-+/// The reply of a node that dialed itself can be lost, as the node resets the connection behind it.
-+#[tokio::test]
-+async fn test_no_second_dial_to_itself_after_lost_reply() {
-+    let mut rng = TestRng::default();
-+    let node = client(0, 10, &mut rng).await;
-+    node.enable_handshake().await;
-+    node.tcp().enable_listener().await.unwrap();
-+
-+    // Forward the request to the node, and reset the dialing connection in place of the reply.
-+    let forwarder = TcpListener::bind("127.0.0.1:0").await.unwrap();
-+    let (public_addr, target) = (forwarder.local_addr().unwrap(), node.local_ip());
-+    tokio::spawn(async move {
-+        let (mut inbound, _) = forwarder.accept().await.unwrap();
-+        inbound.set_zero_linger().unwrap();
-+        let mut outbound = TcpStream::connect(target).await.unwrap();
-+        let (mut replies, mut requests) = outbound.split();
-+        tokio::select! {
-+            _ = copy(&mut inbound, &mut requests) => {}
-+            _ = replies.read_u8() => {}
-+        }
-+    });
-+
-+    node.add_trusted_peer(public_addr);
-+    let error = node.connect(public_addr).unwrap().await.unwrap().unwrap_err();
-+    assert!(matches!(error, ConnectError::IoError(_)), "the reply was not lost: {error}");
-+
-+    assert!(matches!(node.connect(public_addr), Err(ConnectError::SelfConnect { .. })));
-+}
-+
-+/// Anyone who sees a node's challenge request can send it back to the node. That must not keep the
-+/// node from dialing a peer that answers.
-+#[tokio::test]
-+async fn test_replayed_request_does_not_stop_dials() {
-+    let mut rng = TestRng::default();
-+    let node = client(0, 10, &mut rng).await;
-+    node.enable_handshake().await;
-+    node.tcp().enable_listener().await.unwrap();
-+
-+    let peer = TcpListener::bind("127.0.0.1:0").await.unwrap();
-+    let peer_addr = peer.local_addr().unwrap();
-+    node.add_trusted_peer(peer_addr);
-+    let dial = node.connect(peer_addr).unwrap();
-+
-+    // Read the request's frame, which starts with the length of its body.
-+    let (mut dialed, _) = peer.accept().await.unwrap();
-+    let body_size = dialed.read_u32_le().await.unwrap();
-+    let mut request = body_size.to_le_bytes().to_vec();
-+    (&mut dialed).take(body_size as u64).read_to_end(&mut request).await.unwrap();
-+
-+    // Send it back over another connection, and wait for the reply.
-+    let mut replay = TcpStream::connect(node.local_ip()).await.unwrap();
-+    replay.write_all(&request).await.unwrap();
-+    replay.read_u8().await.unwrap();
-+
-+    // The peer turns the node away.
-+    let mu
-```
-
----
-
-### Incident Patch 3: `ea08c37e` (2026-12-30)
-**Commit Message**: Merge pull request #4960 from aleo-labs-protocol/fix/test-exit-abort
-
-**File**: `node/src/lib.rs` (modified, +17/-8)
-```diff
-@@ -464,15 +464,24 @@ mod tests {
-             assert!(!self.is_ready(), "the build went on after the shutdown");
-         }
- 
--        /// Adds the next block on a thread, which waits for the tree, and returns the receiver of the result.
-+        /// Adds the next block on a thread, which waits for the tree, and returns a future of the result.
-         ///
-         /// It is not a blocking task of the runtime, as the runtime of a failed test would wait for it.
-+        ///
-+        /// Hazard: the test must await the future to its end, which joins the thread. The thread holds a clone of
-+        /// the ledger. The drop of the last clone closes the database, and RocksDB aborts the process if that
-+        /// happens while the process exits.
-         #[cfg(feature = "dev-network")]
--        fn advance(&self) -> tokio::sync::oneshot::Receiver<Result<()>> {
-+        fn advance(&self) -> impl Future<Output = Result<()>> {
-             let (sender, receiver) = tokio::sync::oneshot::channel();
-             let (ledger, block) = (self.ledger.clone(), self.next_block.clone());
--            std::thread::spawn(move || sender.send(ledger.advance_to_next_block(&block)));
--            receiver
-+            let thread = std::thread::spawn(move || sender.send(ledger.advance_to_next_block(&block)));
-+            async move {
-+                let result = receiver.await.expect("the thread panicked");
-+                // The thread has sent its result, so this does not wait for the tree.
-+                thread.join().expect("the thread panicked").expect("the receiver is still there");
-+                result
-+            }
-         }
- 
-         /// Checks that `result`, of [`Self::advance`], is the error of a stopped build, and that the ledger
-@@ -496,11 +505,11 @@ mod tests {
-         /// Runs `shut_down` while a block waits for the tree, and checks that the wait ends.
-         #[cfg(feature = "dev-network")]
-         pub(crate) async fn check_shut_down_ends_wait(&self, shut_down: impl Future<Output = ()>) {
--            let mut advance = self.advance();
-+            let mut advance = std::pin::pin!(self.advance());
-             assert!(tokio::time::timeout(Duration::from_secs(1), &mut advance).await.is_err());
-             tokio::time::timeout(SHUTDOWN_TIMEOUT, shut_down).await.expect("the shutdown did not return");
-             let result = tokio::time::timeout(SHUTDOWN_TIMEOUT, advance).await.expect("the block still waits");
--            self.check_stopped(result.unwrap());
-+            self.check_stopped(result);
-         }
-     }
- 
-@@ -509,7 +518,7 @@ mod tests {
-     #[tokio::test]
-     async fn a_shutdown_can_wait_for_a_block_that_waits_for_the_commitments_tree() {
-         let building = BuildingLedger::below_v25().await;
--        let shut_down = async { building.check_stopped(building.advance().await.unwrap()) };
-+        let shut_down = async { building.check_stopped(building.advance().await) };
-         tokio::time::timeout(SHUTDOWN_TIMEOUT, stop_commitments_build_during(&building.ledger, shut_down))
-             .await
-             .expect("the shutdown still waits for the block");
-@@ -527,7 +536,7 @@ mod tests {
- 
-         stoppable.stop();
-         let result = tokio::time::timeout(SHUTDOWN_TIMEOUT, advances).await.expect("the block still waits");
--        building.check_stopped(result.unwrap());
-+        building.check_stopped(result);
-     }
- 
-     #[test]
+     /// Returns a consensus instance over the given ledger, with its gateway at the given address.
+     async fn sample_consensus_at(
+         ledger: Arc<dyn LedgerService<CurrentNetwork>>,
+@@ -2654,7 +2670,7 @@ mod tests {
+     async fn a_transaction_with_an_unknown_state_root_waits_for_the_ledger() {
+         let mut rng = TestRng::default();
+         let waiting = sample_execution_transaction(&mut rng);
+-        let state_root = waiting.fee_transition().unwrap().global_state_root();
++        let state_root = fee_state_root(&waiting);
+         let ledger =
+             Arc::new(MockLedgerService::new(sample_committee(&mut rng)).with_unknown_state_roots([state_root]));
+         let consensus = sample_consensus(ledger.clone(), &mut rng).await;
+@@ -2732,7 +2748,7 @@ mod tests {
+         let mut rng = TestRng::default();
+         let waiting = sample_execution_transaction(&mut rng);
+         let size = waiting.to_bytes_le().unwrap().len();
+-        let state_root = waiting.fee_transition().unwrap().global_state_root();
++        let state_root = fee_state_root(&waiting);
+         let ledger =
+             Arc::new(MockLedgerService::new(sample_committee(&mut rng)).with_unknown_state_roots([state_root]));
+         let consensus = sample_consensus(ledger.clone(), &mut rng).await;
+@@ -2760,7 +2776,7 @@ mod tests {
+     async fn a_transaction_whose_state_root_stays_unknown_is_dropped_and_forgotten() {
+         let mut rng = TestRng::default();
+         let waiting = sample_execution_transaction(&mut rng);
+-        let state_root = waiting.fee_transition().unwrap().global_state_root();
++        let state_root = fee_state_root(&waiting);
+         let ledger =
+             Arc::new(MockLedgerService::new(sample_committee(&mut rng)).with_unknown_state_roots([state_root]));
+         let consensus = sample_consensus(ledger.clone(), &mut rng).await;
+@@ -2822,7 +2838,7 @@ mod tests {
+     async fn a_held_back_transaction_whose_root_is_known_waits_for_room() {
+         let mut rng = TestRng::default();
+         let waiting = sample_execution_transaction(&mut rng);
+-        let state_root = waiting.fee_transition().unwrap().global_state_root();
++        let state_root = fee_state_root(&waiting);
+         let ledger =
+             Arc::new(MockLedgerService::new(sample_committee(&mut rng)).with_unknown_state_roots([state_root]));
+         let consensus = sample_consensus(ledger.clone(), &mut rng).await;
+@@ -2847,7 +2863,7 @@ mod tests {
+     async fn the_count_limit_includes_transactions_being_rechecked() {
+         let mut rng = TestRng::default();
+         let waiting = sample_execution_transaction(&mut rng);
+-        let state_root = waiting.fee_transition().unwrap().global_state_root();
++        let state_root = fee_state_root(&waiting);
+         let ledger =
+             Arc::new(MockLedgerService::new(sample_committee(&mut rng)).with_unknown_state_roots([state_root]));
+         let consensus = sample_consensus(ledger.clone(), &mut rng).await;
+@@ -3026,7 +3042,7 @@ mod tests {
+     async fn a_held_back_transaction
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4964** (2026-12-31): Move release/v5.2 forward to staging (#4962) (@snarkworld)
+- **PR #4962** (2026-12-31): Bump snarkVM to aleo-labs-protocol/snarkVM@9decff24a (@aleo-labs-merge-bot[bot])
 - **PR #4960** (2026-12-30): Join the block thread of the commitments tree tests (@cbeck88)
+- **PR #4958** (2026-12-31): ci: lower the timeouts of the self-hosted jobs (@cbeck88)
 - **PR #4957** (2026-12-30): Use the typed block check errors in client block sync (@cbeck88)
 - **PR #4956** (2026-12-30): Answer 503 to a broadcast while the commitments tree is behind, and follow-ups to #4943 (@cbeck88)
-- **PR #4955** (2026-12-30): Stop the record commitments tree build at node shutdown (@cbeck88)
-- **PR #4954** (2026-12-30): Bump snarkVM to aleo-labs-protocol/snarkVM@5fc54e418 (@aleo-labs-merge-bot[bot])
-- **PR #4953** (2026-12-29): Keep the payer of a transaction that is sent again while the worker checks it (@cbeck88)
 
 ---
 
@@ -2790,54 +2309,38 @@ Stop dialing an address that turns out to be this node
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in mock.rs
+## X. Empirical Invariant Guard in ci.yml
 
 **RULE**:
-When implementing operations in `node/bft/ledger-service/src/mock.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `87b2da49`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f22f025d`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `node/bft/ledger-service/src/mock.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    collections::{BTreeMap, HashMap, HashSet, VecDeque},
-    /// The errors with which `check_next_block` fails a block before its usual answer, by block hash: one
-    /// for each call, in order.
-    check_errors: Mutex<HashMap<N::BlockHash, VecDeque<CheckBlockError<N>>>>,
-    /// Whether `begin_ledger_update` fails, as on a node that is shutting down.
-    is_shutting_down: AtomicBool,
-            check_errors: Default::default(),
-            is_shutting_down: Default::default(),
-    /// Makes `check_next_block` fail the block with the given hash with each of `errors`, one for each call
-    /// and in order, before its usual answer.
-    pub fn with_check_errors(self, hash: N::BlockHash, errors: impl IntoIterator<Item = CheckBlockError<N>>) -> Self {
-        self.check_errors.lock().entry(hash).or_default().extend(errors);
-        self
-    }
-
-    /// Makes `begin_ledger_update` fail from now on, as on a node that is shutting down.
-    pub fn shut_down(&self) {
-        self.is_shutting_down.store(true, Ordering::SeqCst);
-    }
-
-        if self.is_shutting_down.load(Ordering::SeqCst) {
-            return Err(BeginLedgerUpdateError::ShuttingDown);
-        }
-/// A ledger update on a [`
+    timeout-minutes: 30
+    timeout-minutes: 30
+    timeout-minutes: 45
+    timeout-minutes: 30
+    timeout-minutes: 60
+    timeout-minutes: 45
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    collections::{BTreeMap, HashSet},
-/// A ledger update on a [`MockLedgerService`]. `check_next_block` accepts only the blocks marked
-/// valid. It fails the others with `InvalidRound` if the round is not above the latest round, and
-/// with `VerificationFailed` otherwise.
+    timeout-minutes: 90
+    timeout-minutes: 90
+    timeout-minutes: 90
+    timeout-minutes: 60
+    timeout-minutes: 180
+    timeout-minutes: 120
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `87b2da49` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f22f025d` are properly handled with clean fallback behavior.

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T06:26:09.537Z",
+  "last_updated": "2026-12-31T06:40:43.042Z",
   "directives": [
     {
       "id": "CD-001",
@@ -3601,14 +3601,14 @@
       "learning_id": "learn-github-nucleoidai-nucleoid"
     },
     {
-      "id": "CD-SMDN",
+      "id": "CD-33HV",
       "directive_title": "Empirical Invariant Guard in ci.yml",
       "source_repo": "aleo-labs-protocol-snarkos-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-SMDN-empirical-invariant-guard-in-ci-yml.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-33HV-empirical-invariant-guard-in-ci-yml.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-29",
+      "date_staged": "2026-12-31",
       "domain_letter": "D"
     },
     {
@@ -209431,6 +209431,37 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-31",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-2Y8D",
+      "directive_title": "stabilize macOS Rust tests against stack overflow and macOS 15 ENOSPC",
+      "source_repo": "lancedb/lancedb",
+      "source_commit": "158defe5",
+      "staged_file": "11_INBOX/candidate-directives/CD-2Y8D-stabilize-macos-rust-tests-against-stack-overflow-and-macos-15-enospc.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-31",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-D5FDD6",
+      "directive_title": "Empirical Invariant Guard in ci.yml",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "aleo-labs-protocol-snarkos",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-D5FDD6-empirical-invariant-guard-in-ci-yml.md",
+      "staged_date": "2026-12-31"
+    },
+    {
+      "id": "CD-36E9",
+      "directive_title": "ci: stabilize macOS Rust tests against stack overflow and macOS 15 ENOSPC",
+      "source_repo": "lancedb-lancedb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-36E9-ci-stabilize-macos-rust-tests-against-stack-overflow-and-macos-15-enospc.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-31",
+      "domain_letter": "K"
     }
   ]
 }

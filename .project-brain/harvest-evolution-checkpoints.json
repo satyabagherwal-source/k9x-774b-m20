@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T06:26:10.614Z",
+  "last_updated": "2026-12-31T06:40:44.013Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-31T01:53:26.390Z",
@@ -148,7 +148,7 @@
       "staged_for_review": 0
     },
     "aleo-labs-protocol-snarkos-learnings.md": {
-      "processed_at": "2026-12-30T22:47:41.690Z",
+      "processed_at": "2026-12-31T06:40:38.120Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1268,7 +1268,7 @@
       "staged_for_review": 1
     },
     "lancedb-lancedb-learnings.md": {
-      "processed_at": "2026-12-29T19:24:57.921Z",
+      "processed_at": "2026-12-31T06:40:40.635Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2288,7 +2288,7 @@
       "staged_for_review": 0
     },
     "hf-scantist-glm-5.3-slim-gguf-learnings.md": {
-      "processed_at": "2026-12-23T01:48:14.977Z",
+      "processed_at": "2026-12-31T06:40:37.211Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5538,7 +5538,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 15009,
+  "total_dossiers_evaluated": 15012,
   "total_canonical_promoted": 1301,
-  "total_staged_for_review": 11134
+  "total_staged_for_review": 11136
 }

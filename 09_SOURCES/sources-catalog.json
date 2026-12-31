@@ -1593,10 +1593,10 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "platform": "github",
     "sourceUrl": "https://github.com/aleo-labs-protocol/snarkOS",
-    "sourceVersion": "1342c3d6",
+    "sourceVersion": "f22f025d",
     "license": "Apache-2.0",
-    "contentHash": "8321a27a1d610632f9269b4e9499f547989363f8c1f512a0c623fcdaa71b28e6",
-    "lastHarvestedAt": "2026-12-30T22:47:33.302Z",
+    "contentHash": "229d95ad9db7c3fa50cb1b69aac44d625efad346da6725d156684213dda7fb6b",
+    "lastHarvestedAt": "2026-12-31T06:40:28.717Z",
     "learningId": "learn-github-aleo-labs-protocol-snarkos"
   },
   "volcengine-openviking": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "1ee9b17f",
+    "sourceVersion": "4860b397",
     "license": "Apache-2.0",
-    "contentHash": "f9884dd4771d395bc1ad50a98aedbd9788225dde6728e0efad6cceab49c4340c",
-    "lastHarvestedAt": "2026-12-31T05:39:11.341Z",
+    "contentHash": "4273cf9cbaedeed6184ca0efb97c78a2b2d6cd8d8b38b5e7107e879eaa1412cd",
+    "lastHarvestedAt": "2026-12-31T06:40:33.429Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -7433,10 +7433,10 @@
     "repository": "lancedb/lancedb",
     "platform": "github",
     "sourceUrl": "https://github.com/lancedb/lancedb",
-    "sourceVersion": "6f56438d",
+    "sourceVersion": "158defe5",
     "license": "Apache-2.0",
-    "contentHash": "ecabb0fe61d684b55690190631d6f640b51c35c743dea6853aa6be4fa1b24ee9",
-    "lastHarvestedAt": "2026-12-29T19:24:06.129Z",
+    "contentHash": "6369a4c4181bc71e68b4369bf9ff16fe0469aa2f57aac483f1c9d6b100c1b203",
+    "lastHarvestedAt": "2026-12-31T06:40:32.044Z",
     "learningId": "learn-github-lancedb-lancedb"
   },
   "agent-of-empires-agent-of-empires": {
@@ -12215,8 +12215,8 @@
     "sourceUrl": "https://huggingface.co/Scantist/GLM-5.3-SLIM-GGUF",
     "sourceVersion": "hf-scantist-glm-5.3-slim-gguf",
     "license": "Open-Source",
-    "contentHash": "82837245a723b6cddc4487297986b9be25d0dd11020851fcffdc32edcb1b4093",
-    "lastHarvestedAt": "2026-12-23T01:47:53.017Z",
+    "contentHash": "5e7439becf897157022b1568197e31ce92774200e2feb5551ba6b084901916b3",
+    "lastHarvestedAt": "2026-12-31T06:40:16.832Z",
     "learningId": "learn-huggingface-scantist-glm-5-3-slim-gguf"
   },
   "wquguru-cicada": {

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-31T06:26:10.292Z",
+  "last_updated": "2026-12-31T06:40:43.732Z",
   "total_verified_learnings": 9456,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43208,
+  "total_items": 43213,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112823,25 +112823,25 @@
       "item_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
       "source_version": "f22f025d",
-      "content_hash": "7d82984c6c25e61ca84efde10e28a60eef27311743f40c52bc5eb95804818d74",
+      "content_hash": "6abacb5c138d343473305ee17680a0e8609c80a23d8dff0823c1c8ff18c8bd1d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-31T02:34:00.317Z"
+      "persisted_at": "2026-12-31T06:40:29.497Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/provablehq-snarkos-verification-protocol-empirical-defect-shield-for-aleo-labs-p.md",
+      "relative_path": "08_VERIFICATION/aleo-labs-protocol-snarkos-verification-protocol-empirical-defect-shield-for-ale.md",
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
       "source_version": "f22f025d",
-      "content_hash": "c2479f95a5f0ab9eb4085916fbf1105f7c7c12079d6d6968a24683903ca67769",
+      "content_hash": "da8ff2e0a881300bfd7b739f098c5838595345cb6e2d21e80bab6a52daa2eb3c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T02:34:01.204Z"
+      "persisted_at": "2026-12-31T06:40:30.109Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar",
@@ -218693,8 +218693,8 @@
       "slug": "aleo-labs-protocol-snarkos",
       "platform": "github",
       "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
-      "source_version": "1342c3d6",
-      "content_hash": "8321a27a1d610632f9269b4e9499f547989363f8c1f512a0c623fcdaa71b28e6",
+      "source_version": "f22f025d",
+      "content_hash": "229d95ad9db7c3fa50cb1b69aac44d625efad346da6725d156684213dda7fb6b",
       "dossier_path": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
       "promoted_rules": [
@@ -218964,7 +218964,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T22:47:32.853Z",
+      "verified_at": "2026-12-31T06:40:28.295Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220318,8 +220318,8 @@
       "slug": "lancedb-lancedb",
       "platform": "github",
       "source_url": "https://github.com/lancedb/lancedb",
-      "source_version": "6f56438d",
-      "content_hash": "ecabb0fe61d684b55690190631d6f640b51c35c743dea6853aa6be4fa1b24ee9",
+      "source_version": "158defe5",
+      "content_hash": "6369a4c4181bc71e68b4369bf9ff16fe0469aa2f57aac483f1c9d6b100c1b203",
       "dossier_path": "07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
       "promoted_rules": [
@@ -220547,6 +220547,11 @@
           "number": 16474,
           "title": "recover unflushed MemWAL shards on cold-start embedded reads",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16743,
+          "title": "stabilize macOS Rust tests against stack overflow and macOS 15 ENOSPC",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -220554,7 +220559,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T19:24:05.503Z",
+      "verified_at": "2026-12-31T06:40:31.563Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220608,10 +220613,10 @@
       "relative_path": "08_VERIFICATION/lancedb-lancedb-verification-protocol-empirical-defect-shield-for-lancedb-lanced.md",
       "title": "Verification Protocol: Empirical Defect Shield for lancedb/lancedb",
       "repository": "lancedb/lancedb",
-      "source_version": "6f56438d",
-      "content_hash": "892113e550df094bf48626c65fc194e90602c82198fa282edd5192a9107e2b5b",
+      "source_version": "158defe5",
+      "content_hash": "94bcdd1129fd4155ca229914cb51f4394a647f77898239f821a0a7493214f8a7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T19:24:07.759Z"
+      "persisted_at": "2026-12-31T06:40:33.207Z"
     },
     "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-learnings-core-invariants",
@@ -227286,7 +227291,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Scantist/GLM-5.3-SLIM-GGUF",
       "source_version": "hf-scantist-glm-5.3-slim-gguf",
-      "content_hash": "82837245a723b6cddc4487297986b9be25d0dd11020851fcffdc32edcb1b4093",
+      "content_hash": "5e7439becf897157022b1568197e31ce92774200e2feb5551ba6b084901916b3",
       "dossier_path": "07_PROJECT_LEARNING/hf-scantist-glm-5.3-slim-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-scantist-glm-5.3-slim-gguf-learnings.md",
       "promoted_rules": [],
@@ -227295,7 +227300,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T01:47:52.471Z",
+      "verified_at": "2026-12-31T06:40:16.369Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227312,9 +227317,9 @@
       "title": "Research & Knowledge Intelligence: Scantist/GLM-5.3-SLIM-GGUF Core Invariants",
       "repository": "Scantist/GLM-5.3-SLIM-GGUF",
       "source_version": "hf-scantist-glm-5.3-slim-gguf",
-      "content_hash": "6662ff9ceac0fbbd08edec1bb1fb0936ed79d57f99fee1a12c539d0096b3bc2b",
+      "content_hash": "244b5aa8da6d778612ef3f0e9d2420771468456d8b2b82028294a09af9aa7778",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T01:47:53.466Z"
+      "persisted_at": "2026-12-31T06:40:17.221Z"
     },
     "rule-8413": {
       "learning_id": "rule-8413",
@@ -227350,9 +227355,9 @@
       "title": "Research & Knowledge Intelligence: hf-scantist-glm-5.3-slim-gguf-learnings Core Invariants",
       "repository": "hf-scantist-glm-5.3-slim-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "8f83c3b2c3d85ac7084b4ca72f6cee07bb5201e39bda5a716a5f2213df21f18a",
+      "content_hash": "c45d20b3024f9c4094c67fe2dd6dcb7f18f1b8c22e8252fa9b7accca1859a817",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T01:48:15.504Z"
+      "persisted_at": "2026-12-31T06:40:37.712Z"
     },
     "candidate_directive-deps-dev-bump-the-build-tooling-group-across-1-directory-with-2-updates": {
       "item_id": "candidate_directive-deps-dev-bump-the-build-tooling-group-across-1-directory-with-2-updates",
@@ -244089,10 +244094,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "1ee9b17f",
-      "content_hash": "0b1dbe562d1b65e99879a87cefb9341f6f18054f4c1a87c132d082c0ba8578e4",
+      "source_version": "4860b397",
+      "content_hash": "f335f07a4988ef95961e605f89db16c6c12cf49f0c3a45ee1b2833a0c89a0b74",
       "domain_letter": "H",
-      "persisted_at": "2026-12-31T05:39:12.404Z"
+      "persisted_at": "2026-12-31T06:40:33.855Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -267414,9 +267419,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for lancedb-lancedb-learnings",
       "repository": "lancedb-lancedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "b241119f8d9a4e3d3bd9a88669a2ea8259e5d25e656a9c98fe0601fdb1b824e3",
+      "content_hash": "0d0631bf93ae1fd1df30a32fc0311c39d8cb79a273faf85d09bad12151a4bb6b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T19:25:03.758Z"
+      "persisted_at": "2026-12-31T06:40:43.732Z"
     },
     "learn-github-thaw-app-thaw": {
       "learning_id": "learn-github-thaw-app-thaw",
@@ -279448,9 +279453,9 @@
       "title": "Architecture Intelligence: aleo-labs-protocol-snarkos-learnings Core Invariants",
       "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "dd6a545e72ee6460102eb209c2d6ae6b91705d06a188b39df8655793b260b18d",
+      "content_hash": "88adb7309cbcadb9e2ee9cf4c41c346a12556e4dd5dd604ceec0dd5e3651284e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-30T22:47:43.372Z"
+      "persisted_at": "2026-12-31T06:40:39.648Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos-lea": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos-lea",
@@ -279460,9 +279465,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol-snarkos-learnings",
       "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "bf8880c47a2b8dc64793b4159416342c972f8b46ee7fb49174b3efc48db123d8",
+      "content_hash": "c0d8dca3835018bb90a9d95dbe2323afbe617bf661b75d04d5697aef9f00311f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T22:47:43.718Z"
+      "persisted_at": "2026-12-31T06:40:40.271Z"
     },
     "candidate_directive-keep-what-a-step-installs-for-the-next-one-and-give-jobs-the-runner-s-rust-and": {
       "item_id": "candidate_directive-keep-what-a-step-installs-for-the-next-one-and-give-jobs-the-runner-s-rust-and",
@@ -290055,37 +290060,37 @@
       "rule_number": 8826,
       "title": "Empirical Invariant Guard in ci.yml",
       "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
-      "source_version": "44463bf7",
+      "source_version": "f22f025d",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-29T10:40:53.887Z"
+      "verified_at": "2026-12-31T06:40:28.295Z"
     },
     "candidate_directive-empirical-invariant-guard-in-ci-yml": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-ci-yml",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-SMDN-empirical-invariant-guard-in-ci-yml.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-33HV-empirical-invariant-guard-in-ci-yml.md",
       "title": "Empirical Invariant Guard in ci.yml",
       "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "c75a681e0235c19d1b4f870f75c418f72c73675bdf4a313ebb910759cef0af4b",
+      "content_hash": "8f2a9acfdc661f29f5b0de14700977095fc9b96911153a286a26dba90381eec2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-29T10:41:06.636Z"
+      "persisted_at": "2026-12-31T06:40:39.284Z"
     },
     "agent_contract-agent-contract-aleo-labs-protocol-snarkos-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-aleo-labs-protocol-snarkos-autonomous-specialist-persona",
       "artifact_type": "agent_contract",
       "target_folder": "02_AGENT_INTELLIGENCE",
-      "relative_path": "02_AGENT_INTELLIGENCE/provablehq-snarkos-agent-contract-aleo-labs-protocol-snarkos-autonomous-speciali.md",
+      "relative_path": "02_AGENT_INTELLIGENCE/aleo-labs-protocol-snarkos-agent-contract-aleo-labs-protocol-snarkos-autonomous-.md",
       "title": "Agent Contract: aleo-labs-protocol/snarkOS Autonomous Specialist Persona",
       "repository": "aleo-labs-protocol/snarkOS",
       "source_version": "f22f025d",
-      "content_hash": "3f213ed8d51a81fbc1eb50697de2852dc43bfd7f7736650a74b1b25322fede10",
+      "content_hash": "3a494a4ff23736c2a32cd62f852eb148f59feaf0e0c2068f7f2fe87c51b2d5de",
       "domain_letter": "G",
-      "persisted_at": "2026-12-31T02:34:00.795Z"
+      "persisted_at": "2026-12-31T06:40:29.822Z"
     },
     "domain_intelligence-architecture-intelligence-ratatui-ratatui-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-ratatui-ratatui-learnings-core-invariants",
@@ -295659,9 +295664,9 @@
       "title": "Agent Contract: aleo-labs-protocol-snarkos-learnings Autonomous Specialist Persona",
       "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "5f81c4fbb218c33ea77bf63eec38e01c8639741424380f09a1dce9c81ec90150",
+      "content_hash": "44e3c2a897fe882930ba3bd29f78412375b66a16909a554a6b8447fd3bb8fde7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T20:48:25.025Z"
+      "persisted_at": "2026-12-31T06:40:39.980Z"
     },
     "learn-github-cypress-io-cypress": {
       "learning_id": "learn-github-cypress-io-cypress",
@@ -378756,10 +378761,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "1ee9b17f",
-      "content_hash": "fa71ae8f443d49844602a85060d15567bad70f6bbbab0bbf7ae0eecc4e75f4a3",
+      "source_version": "4860b397",
+      "content_hash": "7670514dbf08a0558a514e894e72ba3aa7aec9bb2bd0596c664fc079a65b02e9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-31T05:39:12.858Z"
+      "persisted_at": "2026-12-31T06:40:34.182Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -609914,6 +609919,68 @@
       "content_hash": "dea3167a70cd60c28706885b98799382e6163f2053dd1614deb691702147711e",
       "domain_letter": "H",
       "persisted_at": "2026-12-31T06:26:09.537Z"
+    },
+    "rule-16743": {
+      "learning_id": "rule-16743",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16743,
+      "title": "stabilize macOS Rust tests against stack overflow and macOS 15 ENOSPC",
+      "source_url": "https://github.com/lancedb/lancedb",
+      "source_version": "158defe5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T06:40:31.563Z"
+    },
+    "candidate_directive-stabilize-macos-rust-tests-against-stack-overflow-and-macos-15-enospc": {
+      "item_id": "candidate_directive-stabilize-macos-rust-tests-against-stack-overflow-and-macos-15-enospc",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2Y8D-stabilize-macos-rust-tests-against-stack-overflow-and-macos-15-enospc.md",
+      "title": "stabilize macOS Rust tests against stack overflow and macOS 15 ENOSPC",
+      "repository": "lancedb/lancedb",
+      "source_version": "158defe5",
+      "content_hash": "d57268351f877c836c588c2904ddf0b2d80abeb9d5e56ed75258a0ce2d617179",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-31T06:40:32.462Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-lancedb-lancedb-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-lancedb-lancedb-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-lancedb-lancedb-quality-verification-intelligence-lancedb-lancedb-core-invariant.md",
+      "title": "Quality & Verification Intelligence: lancedb/lancedb Core Invariants",
+      "repository": "lancedb/lancedb",
+      "source_version": "158defe5",
+      "content_hash": "8896533793e2c19ad96b7a0f20fa7c352fe8ab6c759d3b9c94a9e19033aa74bd",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-31T06:40:32.848Z"
+    },
+    "candidate_directive-ci-stabilize-macos-rust-tests-against-stack-overflow-and-macos-15-enospc": {
+      "item_id": "candidate_directive-ci-stabilize-macos-rust-tests-against-stack-overflow-and-macos-15-enospc",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-36E9-ci-stabilize-macos-rust-tests-against-stack-overflow-and-macos-15-enospc.md",
+      "title": "ci: stabilize macOS Rust tests against stack overflow and macOS 15 ENOSPC",
+      "repository": "lancedb-lancedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "399b1e137e1a11694faabb6bbcb6ccad8cc5a7eaf567cb732649cb5c327e6563",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-31T06:40:43.042Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-lancedb-lancedb-learnings-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-lancedb-lancedb-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-lancedb-lancedb-learnings-quality-verification-intelligence-lancedb-lancedb-lear.md",
+      "title": "Quality & Verification Intelligence: lancedb-lancedb-learnings Core Invariants",
+      "repository": "lancedb-lancedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c8a7a2d9adc1a3701002f39ca9e8104c38079369b2ffe4cd1265b2ab3310d3d7",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-31T06:40:43.406Z"
     }
   },
   "ai-builder-brain": {
