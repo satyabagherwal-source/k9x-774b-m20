@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T17:01:41.069Z",
+  "last_updated": "2026-12-31T17:15:32.139Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-31T12:47:50.532Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-31T15:49:08.485Z",
+      "processed_at": "2026-12-31T17:15:29.843Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -773,7 +773,7 @@
       "staged_for_review": 1
     },
     "nucleoidai-nucleoid-learnings.md": {
-      "processed_at": "2026-12-31T16:10:24.014Z",
+      "processed_at": "2026-12-31T17:15:26.452Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3288,7 +3288,7 @@
       "staged_for_review": 1
     },
     "hf-maxwell-model-maxwell-v1-flash-learnings.md": {
-      "processed_at": "2026-12-23T10:57:09.201Z",
+      "processed_at": "2026-12-31T17:15:25.511Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5563,7 +5563,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 15105,
+  "total_dossiers_evaluated": 15108,
   "total_canonical_promoted": 1316,
-  "total_staged_for_review": 11201
+  "total_staged_for_review": 11203
 }

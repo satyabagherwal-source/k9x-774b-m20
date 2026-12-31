@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/maxwell-model/Maxwell-V1-Flash",
   "source_version": "hf-maxwell-model-maxwell-v1-flash",
   "license": "Open-Source",
-  "timestamp": "2026-12-23T10:56:54.777Z",
+  "timestamp": "2026-12-31T17:15:02.913Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-maxwell-model-maxwell-v1-flash",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [maxwell-model/Maxwell-V1-Flash](https://huggingface.co/maxwell-model/Maxwell-V1-Flash) (Revision: `hf-maxwell`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-23T10:56:54.777Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-31T17:15:02.913Z`  
 > **Learning ID**: `learn-huggingface-maxwell-model-maxwell-v1-flash`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-maxwell-model-maxwell-v1-flash-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/maxwell-model/Maxwell-V1-Flash](https://huggingface.co/maxwell-model/Maxwell-V1-Flash))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T10:56:52.964Z  
+> **Harvest Timestamp**: 2026-12-31T17:15:01.474Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 2642 downloads | 289 likes
+- **Stars / Engagement**: 1412 downloads | 288 likes
 
 ---
 

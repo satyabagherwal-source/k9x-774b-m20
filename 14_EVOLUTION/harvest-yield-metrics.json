@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T17:00:41.458Z",
-  "total_cycles_completed": 21692,
-  "total_learnings_persisted": 21692,
-  "total_rules_promoted": 18187,
+  "last_updated": "2026-12-31T17:15:20.799Z",
+  "total_cycles_completed": 21694,
+  "total_learnings_persisted": 21694,
+  "total_rules_promoted": 18188,
   "history": [
-    {
-      "timestamp": "2026-12-30T20:33:32.167Z",
-      "repository": "flox/flox",
-      "learningId": "learn-github-flox-flox",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T20:33:36.954Z",
-      "repository": "feathersjs/feathers",
-      "learningId": "learn-github-feathersjs-feathers",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-30T20:33:40.315Z",
       "repository": "siderolabs/talos",
@@ -1403,6 +1389,20 @@
       "repository": "nex-agi/Nex-N2.6",
       "learningId": "learn-huggingface-nex-agi-nex-n2-6",
       "promotedRulesCount": 2,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T17:15:02.490Z",
+      "repository": "maxwell-model/Maxwell-V1-Flash",
+      "learningId": "learn-huggingface-maxwell-model-maxwell-v1-flash",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T17:15:20.799Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

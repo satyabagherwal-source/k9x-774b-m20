@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T17:01:39.674Z",
+  "last_updated": "2026-12-31T17:15:31.397Z",
   "total_records": 5119,
   "domains": {
     "A": {
@@ -18882,8 +18882,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "834a5a13ea63748b9177c58a29526652e4caa02c1af44e2b249950311e488957",
-      "created_at": "2026-12-31T16:10:15.482Z"
+      "content_hash": "a0b85c0b6307b5d9b8a2b217f6b5a3533f40a84599b7c6cd0997c58d029c9261",
+      "created_at": "2026-12-31T17:15:21.600Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18942,8 +18942,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "19482080c30abb3f1c53c13e5471f351fa8f2255da0f3ec61a50fa952835c729",
-      "created_at": "2026-12-31T16:10:26.595Z"
+      "content_hash": "bf5df1b84156269a6784289229c0aaaf8335f1c8ff9ffa94c9bf69232c305edb",
+      "created_at": "2026-12-31T17:15:28.617Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -30142,8 +30142,8 @@
       "title": "Research & Knowledge Intelligence: maxwell-model/Maxwell-V1-Flash Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-maxwell-model-maxwell-v1-flash-research-knowledge-intelligence-maxwell-model-.md",
       "repository": "maxwell-model/Maxwell-V1-Flash",
-      "content_hash": "468aa07a2df684e4d23c8b8f5b1dea7d583b149a57dfcbf426770e73414dda53",
-      "created_at": "2026-12-23T10:56:54.778Z"
+      "content_hash": "e8ba61c11bed16ae8531f9aa5f44c12e6acd0fdea7c529279a1f5f3979f4c80c",
+      "created_at": "2026-12-31T17:15:02.914Z"
     },
     "DOM-D-5CFF0AF4": {
       "record_id": "DOM-D-5CFF0AF4",
@@ -30295,8 +30295,8 @@
       "title": "Research & Knowledge Intelligence: hf-maxwell-model-maxwell-v1-flash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-maxwell-model-maxwell-v1-flash-learnings-research-knowledge-intelligence-hf-m.md",
       "repository": "hf-maxwell-model-maxwell-v1-flash-learnings",
-      "content_hash": "5385995f32a5efbf84bbb970e55e20353de04d1ee0ceb963f528ebb2fed46609",
-      "created_at": "2026-12-23T10:57:09.753Z"
+      "content_hash": "2d61d20f7eff940ced90c5ea815457c4392e1af92aa1e28e8ae52c79c0b03021",
+      "created_at": "2026-12-31T17:15:26.014Z"
     },
     "domain_intelligence-technical-construction-intelligence-fastapi-fastapi-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-fastapi-fastapi-core-invariants",
@@ -86215,8 +86215,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "5beaade11697465ca74023b6f4480c4d6cc13943c5fd48d2a96f68ca0d0f0001",
-      "created_at": "2026-12-31T15:49:10.616Z"
+      "content_hash": "6a8c48b8f9cd897d59f2fca14daa68b4dd126e80a3abeb4bbfd89343f2499f5f",
+      "created_at": "2026-12-31T17:15:31.397Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",

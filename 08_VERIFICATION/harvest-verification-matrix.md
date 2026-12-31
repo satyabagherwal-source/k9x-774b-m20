@@ -23144,3 +23144,5 @@
 | `CYCLE-20261231-65QA` | `2026-12-31T16:58:53.698Z` | `authelia/authelia` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16817` | Yes (`249797ce...`) |
 | `CYCLE-20261231-8GV8` | `2026-12-31T17:00:41.444Z` | `nex-agi/Nex-N2.6` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16818, Rule 16819` | Yes (`ec3cf901...`) |
 | `CYCLE-2026-12-31-PROJ-EVOLVE` | `2026-12-31T17:01:24.177Z` | `hf-nex-agi-nex-n2.6` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-I-1B28926F` [Domain I] | Yes (`8a79391b...`) |
+| `CYCLE-20261231-QX8V` | `2026-12-31T17:15:02.479Z` | `maxwell-model/Maxwell-V1-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-maxwell-model-maxwell-v1-flash-learnings.md` | Yes (`ebcd0f41...`) |
+| `CYCLE-20261231-RBDB` | `2026-12-31T17:15:20.783Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16820` | Yes (`8b3dfad1...`) |
