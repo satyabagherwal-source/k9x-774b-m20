@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "b4b64739",
+    "sourceVersion": "6ef470ac",
     "license": "Apache-2.0",
-    "contentHash": "c80dd768ac0a61742bd403ace85a1cbd170307632fac7d7d14e302747a03ae7c",
-    "lastHarvestedAt": "2026-12-31T09:31:38.281Z",
+    "contentHash": "ccf2ceb6ca56df6a1d2bb70f8df5959fc07fcf6dcc25d6a4a30361fe04802fa1",
+    "lastHarvestedAt": "2026-12-31T11:02:33.598Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -4803,10 +4803,10 @@
     "repository": "aws/aws-cdk",
     "platform": "github",
     "sourceUrl": "https://github.com/aws/aws-cdk",
-    "sourceVersion": "29c75abf",
+    "sourceVersion": "d7f17763",
     "license": "Apache-2.0",
-    "contentHash": "439fcb6825290f54dd60defaac2bb2550a8e9e72be378f852f8f0d9ee113dd8c",
-    "lastHarvestedAt": "2026-12-30T01:30:55.375Z",
+    "contentHash": "475026378de7497cdfebdfd2b900df74dcb78201551f2dcda782df396b91263d",
+    "lastHarvestedAt": "2026-12-31T11:02:27.440Z",
     "learningId": "learn-github-aws-aws-cdk"
   },
   "cockroachdb-cockroach": {
@@ -5493,10 +5493,10 @@
     "repository": "react/metro",
     "platform": "github",
     "sourceUrl": "https://github.com/react/metro",
-    "sourceVersion": "ee3b9190",
+    "sourceVersion": "549f9b95",
     "license": "MIT",
-    "contentHash": "34b07ea905e4c8f003ff6fe146cfab750d6b9c49c5f690f401ad4c0955494d1d",
-    "lastHarvestedAt": "2026-12-24T10:37:50.615Z",
+    "contentHash": "d65c0a18364e15352ea2ece5527212587028ca45be58892b4d24463f26fbc844",
+    "lastHarvestedAt": "2026-12-31T11:02:23.726Z",
     "learningId": "learn-github-react-metro"
   },
   "checkmarx-kics": {
@@ -12395,8 +12395,8 @@
     "sourceUrl": "https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m",
     "sourceVersion": "hf-facebook-dinov3-vitl16-pretrain-lvd1689m",
     "license": "Open-Source",
-    "contentHash": "b5a54d8f2dc668cc4e43d126aaeaf470c96859f7c8fb6a50a9fd9f7ab9116006",
-    "lastHarvestedAt": "2026-12-23T04:21:57.580Z",
+    "contentHash": "5d9b619234908c84285cc082dd246545d35914c7a9303ff0193b021b855edf47",
+    "lastHarvestedAt": "2026-12-31T11:07:16.244Z",
     "learningId": "learn-huggingface-facebook-dinov3-vitl16-pretrain-lvd1689m"
   },
   "tonhowtf-omniget": {

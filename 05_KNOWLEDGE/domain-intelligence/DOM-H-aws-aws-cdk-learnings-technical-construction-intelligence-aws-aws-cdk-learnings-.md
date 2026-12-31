@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-30T01:31:10.776Z",
+  "timestamp": "2026-12-31T11:07:24.987Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-aws-aws-cdk-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [aws-aws-cdk-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-30T01:31:10.776Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-31T11:07:24.987Z`  
 > **Learning ID**: `LEARN-EVO-aws-aws-cdk-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 80%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 76%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from aws-aws-cdk-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aws-aws-cdk-learnings.md`  
 > **Source**: github ([https://github.com/aws/aws-cdk](https://github.com/aws/aws-cdk))  
-> **Source Version**: `29c75abf`  
+> **Source Version**: `d7f17763`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-30T01:30:53.185Z  
+> **Timestamp**: 2026-12-31T11:02:25.332Z  
 > **Learning ID**: `learn-github-aws-aws-cdk`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aws-aws-cdk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aws/aws-cdk](https://github.com/aws/aws-cdk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T01:30:53.179Z  
+> **Harvest Timestamp**: 2026-12-31T11:02:25.327Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The AWS Cloud Development Kit is a framework for defining cloud infrastructure in code
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 13027 stars
+- **Stars / Engagement**: 13030 stars
 
 ---
 
@@ -1206,17 +1206,14 @@ export abstract class OnlineEvaluationBase extends Resource implements IOnlineEv
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #40318** (2026-12-31): **fix(ecs): service with a UDP default container port cannot be added to a network target group**
+  *Symptoms*: ### Issue # (if applicable)  Closes #23026.  ### Reason for this change  Adding an ECS service to a network target group fails at synth when the first port mapping of the default container is UDP only:  ``` Container 'Stack/TaskDef/Container' has no mapping for port undefined and protocol tcp. Did you call "container.addPortMappings()"? ```  `attachToNetworkTargetGroup()` takes the port from the first port mapping, but then always looks it up as TCP.  ### Description of changes  `attachToNetworkTargetGroup()` now looks up the port with the protocol of that first port mapping. If the target group is defined in the app with protocol TCP or TLS, it still looks for a TCP mapping, so a UDP-only container keeps failing there. The protocol of an imported target group is not known, so those are not checked.  The error message now prints the port that was looked up instead of `undefined`.  Templates that synthesized before do not change. Application and Classic Load Balancers still require a TCP mapping.  ### Describe any new or updated permissions being added  None.  ### Description of how you validated changes  Added unit tests for a UDP port that is the only mapping, listed before a TCP port, or also mapped for TCP, for an imported target group, and for the cases that still throw. With the sample from the issue, the template is the same as with the `loadBalancerTarget()` workaround described there.  There is no integration test, because no real deployment was run to create a snapsh
+
 - **Issue #40224** (2026-12-20): **docs(ec2): point IVolume grant docs to methods that exist**
   *Symptoms*: ### Issue # (if applicable)  Closes #23028.  ### Reason for this change  The doc comments on `IVolume.grantAttachVolume` and `IVolume.grantDetachVolume` tell readers to use `IVolume.grantAttachVolumeToSelf` and `IVolume.grantDetachVolumeFromSelf`. Neither method exists on `IVolume` or anywhere in `packages/aws-cdk-lib/aws-ec2/lib`.  ### Description of changes  Doc comments only. The two references now name the existing methods that the next doc comments describe for this purpose: `IVolume.grantAttachVolumeByResourceTag` ("If you are looking to grant an Instance, AutoScalingGroup, EC2-Fleet, SpotFleet, ECS host, etc the ability to attach this volume to **itself** then this is the method you want to use") and `IVolume.grantDetachVolumeByResourceTag` ("implemented via the same mechanism as `IVolume.grantAttachVolumeByResourceTag`"). A maintainer confirmed this in the issue: https://github.com/aws/aws-cdk/issues/23028 (peterwoodworth: "try out this method `grant_attach_volume_by_resource_tag`").  Source read for this change: upstream code at `packages/aws-cdk-lib/aws-ec2/lib/volume.ts` on `main` (methods at the `IVolume` interface and `VolumeBase`).  ### Describe any new or updated permissions being added  None.  ### Description of how you validated changes  Comment-only change. Searched `packages/aws-cdk-lib/aws-ec2/lib` for `ToSelf` and `FromSelf`: the only hits were these two comments.  ### Checklist - [x] My code adheres to the [CONTRIBUTING GUIDE](https://github.com/aws/aws-
   **Post-Mortem & Fix Analysis**:
   > Queue requested — [the merge queue status](https://github.com/aws/aws-cdk/pull/40224#issuecomment-7888304081) continues in another comment.
   > **Automated review**  A maintainer will still review this — treat the notes below as a starting point.  📌 Commit [`6abf214`](https://github.com/aws/aws-cdk/pull/40224/commits/6abf21415079ba71cd623eee2200b09400e0d5ef)  This PR fixes two doc comments on `IVolume` in `aws-ec2/lib/volume.ts` (closes #23028). The CAUTION notes on `grantAttachVolume` and `grantDetachVolume` named `grantAttachVolumeToSelf` and `grantDetachVolumeFromSelf`, which don't exist. They now name `grantAttachVolumeByResourceTag` and `grantDetachVolumeByResourceTag`, which `IVolume` declares and `VolumeBase` implements. Those methods scope the grant with resource-tag conditions, so they avoid the instance-role/instance reference cycle that the CAUTION text warns about. The new references use backticks, like the existing reference in the same file. No API, synthesis or runtime behavior changes. I found no issues on this change.  Open findings: 🔴 0 blocking · 🟡 0 recommended · ⚪ 0 optional.  --- Generated automaticall
-
-- **Issue #39990** (2026-12-25): **fix(ecs): allow runtimePlatform on EC2-compatible TaskDefinition**
-  *Symptoms*: ### Issue # (if applicable)  Closes #39330.  ### Reason for this change  `TaskDefinition` currently throws `CannotSpecifyRuntimePlatform` whenever `runtimePlatform` is provided on a task definition that is neither Fargate-compatible nor Managed Instances-compatible, and its CloudFormation rendering also gates `RuntimePlatform` on `isFargateCompatible || isManagedInstancesCompatible`.  However, Amazon ECS supports `RuntimePlatform` on EC2 task definitions as well, so `Compatibility.EC2` and `Ec2TaskDefinition` should allow and synthesize `RuntimePlatform` cleanly.  ### Description of changes  - Relaxed the validation in `packages/aws-cdk-lib/aws-ecs/lib/base/task-definition.ts` so `runtimePlatform` is allowed for EC2-, Fargate-, and Managed Instances-compatible tasks, while continuing to reject `Compatibility.EXTERNAL`. - Scoped `checkFargateWindowsBasedTasksSize(...)` to `this.isFargateCompatible` so EC2 Windows `runtimePlatform` tasks (which do not require task-level `cpu` or `memoryMiB`) are not rejected by Fargate size validation. - Updated `CfnTaskDefinitionProps.runtimePlatform` rendering to include `this.isEc2Compatible`. - Updated the JSDoc comment on `CommonTaskDefinitionProps.runtimePlatform` to reflect EC2, Fargate, and Managed Instances support. - Added unit tests in `packages/aws-cdk-lib/aws-ecs/test/task-definition.test.ts` covering `Compatibility.EC2`, `Ec2TaskDefinition`, Windows `runtimePlatform` on EC2 without `cpu`/`memoryMiB`, and `Compatibility.EXTERNAL` r
-  **Post-Mortem & Fix Analysis**:
-  > Exemption Request: This bug fix relaxes a synth-time validation check and render condition so RuntimePlatform (which is already tested end-to-end for Fargate and Managed Instances) is also emitted for EC2-compatible TaskDefinitions. The unit tests in task-definition.test.ts verify the validation rules and synthesized CloudFormation template properties.
-  > Tick the box to add this pull request to the merge queue (same as `@mergifyio queue`). If it does not match the queue conditions yet, it enters the queue once it does.  - [ ] Queue this pull request once it meets the queue conditions <!-- mergify:queue-control:queue -->
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1233,7 +1230,88 @@ export abstract class OnlineEvaluationBase extends Resource implements IOnlineEv
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `29c75abf` (2026-12-29)
+### Incident Patch 1: `d7f17763` (2026-12-30)
+**Commit Message**: docs(lambda-nodejs): fix dead links to default Dockerfile (#40301)
+
+### Issue # (if applicable)
+
+Closes #40305
+
+### Reason for this change
+
+Two documentation links in `aws-cdk-lib/aws-lambda-nodejs` point to `https://github.com/aws/aws-cdk/blob/main/packages/aws-cdk-lib/aws-lambda-nodejs/lib/Dockerfile`, which returns HTTP 404 because the default bundling Dockerfile now lives at `packages/aws-cdk-lib/aws-lambda-nodejs/lib/docker/Dockerfile`.
+
+### Description of changes
+
+Doc/comment-only change. Updated the GitHub URL from `lib/Dockerfile` to `lib/docker/Dockerfile` in:
+- `packages/aws-cdk-lib/aws-lambda-nodejs/README.md` (line 399)
+- `packages/aws-cdk-lib/aws-lambda-nodejs/lib/types.ts` (line 277, `BundlingOptions.dockerImage` JSDoc)
+
+Also updated the Dockerfile path in the Bun lockfile regeneration instructions in `integ.dependencies-bun.ts` and `integ.dependencies-bun-lock.ts`. Test logic and snapshots are unchanged.
+
+### Describe any new or updated permissions being added
+
+None.
+
+### Description of how you validated changes
+
+- Verified via GitHub Contents API that `packages/aws-cdk-lib/aws-lambda-nodejs/lib/Dockerfile` returns HTTP 404 on `main` and `packages/aws-cdk-lib/aws-lam
+
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-lambda-nodejs/test/integ.dependencies-bun-lock.ts` (modified, +1/-1)
+```diff
+@@ -25,7 +25,7 @@ const handler = new lambda.NodejsFunction(stack, 'Function', {
+   },
+ 
+   // To (re-)generate this lockfile:
+-  // 1. Ensure your local version of bun matches the version in packages/aws-cdk-lib/aws-lambda-nodejs/lib/Dockerfile
++  // 1. Ensure your local version of bun matches the version in packages/aws-cdk-lib/aws-lambda-nodejs/lib/docker/Dockerfile
+   // 2. `cd` to `packages/@aws-cdk-testing/framework-integ/test/aws-lambda-nodejs/test/integ-handlers/bun`
+   // 3. Rename the `_package.json` file to `package.json`
+   // 4. Run `bun install`
+```
+
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-lambda-nodejs/test/integ.dependencies-bun.ts` (modified, +1/-1)
+```diff
+@@ -25,7 +25,7 @@ const handler = new lambda.NodejsFunction(stack, 'Function', {
+   },
+ 
+   // To (re-)generate this lockfile:
+-  // 1. Ensure your local version of bun matches the version in packages/aws-cdk-lib/aws-lambda-nodejs/lib/Dockerfile
++  // 1. Ensure your local version of bun matches the version in packages/aws-cdk-lib/aws-lambda-nodejs/lib/docker/Dockerfile
+   // 2. `cd` to `packages/@aws-cdk-testing/framework-integ/test/aws-lambda-nodejs/test/integ-handlers/bun`
+   // 3. Rename the `_package.json` file to `package.json`
+   // 4. Run `bun install`
+```
+
+**File**: `packages/aws-cdk-lib/aws-lambda-nodejs/README.md` (modified, +1/-1)
+```diff
+@@ -396,7 +396,7 @@ new nodejs.NodejsFunction(this, 'my-handler', {
+ This image should have `esbuild` installed **globally**. If you plan to use `nodeModules` it
+ should also have `npm`, `yarn`, `bun` or `pnpm` depending on the lock file you're using.
+ 
+-Use the [default image provided by `aws-cdk-lib/aws-lambda-nodejs`](https://github.com/aws/aws-cdk/blob/main/packages/aws-cdk-lib/aws-lambda-nodejs/lib/Dockerfile)
++Use the [default image provided by `aws-cdk-lib/aws-lambda-nodejs`](https://github.com/aws/aws-cdk/blob/main/packages/aws-cdk-lib/aws-lambda-nodejs/lib/docker/Dockerfile)
+ as a source of inspiration.
+ 
+ You can set additional Docker options to configure the build environment:
+```
+
+**File**: `packages/aws-cdk-lib/aws-lambda-nodejs/lib/types.ts` (modified, +1/-1)
+```diff
+@@ -274,7 +274,7 @@ export interface BundlingOptions extends DockerRunOptions {
+    * This image should have esbuild installed globally. If you plan to use `nodeModules`
+    * it should also have `npm`, `yarn`, `bun` or `pnpm` depending on the lock file you're using.
+    *
+-   * See https://github.com/aws/aws-cdk/blob/main/packages/aws-cdk-lib/aws-lambda-nodejs/lib/Dockerfile
++   * See https://github.com/aws/aws-cdk/blob/main/packages/aws-cdk-lib/aws-lambda-nodejs/lib/docker/Dockerfile
+    * for the default image provided by aws-cdk-lib/aws-lambda-nodejs.
+    *
+    * @default - use the Docker image provided by aws-cdk-lib/aws-lambda-nodejs
+```
+
+---
+
+### Incident Patch 2: `3c86a53b` (2026-12-29)
 **Commit Message**: chore(rosetta): fail the build when an example has no translation (#40299)
 
 ### Issue # (if applicable)
@@ -1465,12 +1543,12 @@ None.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #40299** (2026-12-29): chore(rosetta): fail the build when an example has no translation (@ozelalisen)
-- **PR #40293** (2026-12-28): chore(merge-back): 2.280.0 (@aws-cdk-automation)
-- **PR #40290** (2026-12-28): chore(release): 2.280.0 (@aws-cdk-automation)
-- **PR #40289** (closed): chore(release): 2.280.0 (@abidhasan-aws)
-- **PR #40287** (2026-12-28): docs(autoscaling): use targetRequestsPerMinute in scaleOnRequestCount example (@abidhasan-aws)
-- **PR #40285** (2026-12-28): chore(release): 2.280.0 (@aws-cdk-automation)
+- **PR #40318** (closed): fix(ecs): service with a UDP default container port cannot be added to a network target group (@AmanSreejesh)
+- **PR #40311** (2026-12-30): chore(merge-back): 2.280.1 (@aws-cdk-automation)
+- **PR #40310** (2026-12-30): chore: npm-check-updates && yarn upgrade (@aws-cdk-automation)
+- **PR #40309** (2026-12-30): chore(cdk-release): patch releases get the wrong heading level in the changelog (@ozelalisen)
+- **PR #40308** (2026-12-30): chore(release): 2.280.1 (@ozelalisen)
+- **PR #40307** (2026-12-30): chore: upgrade jsii-rosetta to 7.1.4 (@ozelalisen)
 
 ---
 
@@ -1490,71 +1568,31 @@ None.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. rosetta): fail the build when an example has no translation
+## X. docs(lambda-nodejs): fix dead links to default Dockerfile
 
 **RULE**:
-When implementing operations in `scripts/@aws-cdk/script-tests/run-rosetta.test.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aws/aws-cdk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/@aws-cdk-testing/framework-integ/test/aws-lambda-nodejs/test/integ.dependencies-bun-lock.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aws/aws-cdk. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `29c75abf`: rosetta): fail the build when an example has no translation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d7f17763`: docs(lambda-nodejs): fix dead links to default Dockerfile. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/@aws-cdk/script-tests/run-rosetta.test.js`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/@aws-cdk-testing/framework-integ/test/aws-lambda-nodejs/test/integ.dependencies-bun-lock.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-'use strict';
-
-const { execFileSync, spawnSync } = require('child_process');
-const fs = require('fs');
-const os = require('os');
-const path = require('path');
-
-const REPO_ROOT = path.join(__dirname, '..', '..', '..');
-const SCRIPT = path.join(REPO_ROOT, 'scripts', 'run-rosetta.sh');
-const JSII = path.join(REPO_ROOT, 'node_modules', '.bin', 'jsii');
-const JSII_ROSETTA = path.join(REPO_ROOT, 'node_modules', '.bin', 'jsii-rosetta');
-
-// One run of the script starts jsii-rosetta up to four times.
-jest.setTimeout(120_000);
-
-// ─── Helpers ────────────────────────────────────────────────────────────────────
-
-const tempDirs = [];
-
-afterAll(() => {
-  for (const dir of tempDirs) {
-    fs.rmSync(dir, { recursive: true, force: true });
-  }
-});
-
-function tempDir() {
-  const dir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'run-rosetta-')));
-  tempDirs.push(dir);
-  return dir;
-}
-
-const PACKAGE_JSON = {
-  name: 'greetings',
-  version: '1.0.0',
-  description: 'A small jsii package',
-  license: 'Apache-2.0',
-  author: { name: 'Test', email: 'test@example.com' },
-  repository: { type: 'git', url: 'https://example.com/greetings.git' },
-  main: 'index.js',
-  types: 'index.d.ts',
-  jsii: { 
+  // 1. Ensure your local version of bun matches the version in packages/aws-cdk-lib/aws-lambda-nodejs/lib/docker/Dockerfile
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  // 1. Ensure your local version of bun matches the version in packages/aws-cdk-lib/aws-lambda-nodejs/lib/Dockerfile
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `29c75abf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d7f17763` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

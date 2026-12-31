@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T10:40:59.631Z",
+  "last_updated": "2026-12-31T11:07:25.202Z",
   "directives": [
     {
       "id": "CD-001",
@@ -210026,6 +210026,57 @@
       "source_repo": "giancarloerra-socraticode",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-A53D1C-empirical-invariant-guard-in-tool-refere.md",
+      "staged_date": "2026-12-31"
+    },
+    {
+      "id": "CD-M3DZ",
+      "directive_title": "Preserve debugId when composing source maps",
+      "source_repo": "react-metro-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-M3DZ-preserve-debugid-when-composing-source-maps.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-31",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-M5QP",
+      "directive_title": "docs(lambda-nodejs): fix dead links to default Dockerfile",
+      "source_repo": "aws-aws-cdk-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-M5QP-docs-lambda-nodejs-fix-dead-links-to-default-dockerfile.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-31",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-FX2H",
+      "directive_title": "Add ARC dataset for puzzle cbded52d",
+      "source_repo": "NucleoidAI/Nucleoid",
+      "source_commit": "6ef470ac",
+      "staged_file": "11_INBOX/candidate-directives/CD-FX2H-add-arc-dataset-for-puzzle-cbded52d.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-31",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-954C14",
+      "directive_title": "Preserve debugId when composing source maps",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "react-metro",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-954C14-preserve-debugid-when-composing-source-m.md",
+      "staged_date": "2026-12-31"
+    },
+    {
+      "id": "CD-REV-902D09",
+      "directive_title": "docs(lambda-nodejs): fix dead links to default Dockerfile",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "aws-aws-cdk",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-902D09-docs-lambda-nodejs-fix-dead-links-to-def.md",
       "staged_date": "2026-12-31"
     }
   ]

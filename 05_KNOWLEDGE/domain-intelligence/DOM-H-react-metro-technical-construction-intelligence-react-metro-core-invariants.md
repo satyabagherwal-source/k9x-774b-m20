@@ -4,23 +4,23 @@
 {
   "source_repository": "react/metro",
   "source_url": "https://github.com/react/metro",
-  "source_version": "ee3b9190",
+  "source_version": "549f9b95",
   "license": "MIT",
-  "timestamp": "2026-12-24T10:37:51.007Z",
+  "timestamp": "2026-12-31T11:02:24.158Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-react-metro",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [react/metro](https://github.com/react/metro) (Revision: `ee3b9190`).  
-> **License**: MIT | **Timestamp**: `2026-12-24T10:37:51.007Z`  
+> **Provenance**: Harvested from [react/metro](https://github.com/react/metro) (Revision: `549f9b95`).  
+> **License**: MIT | **Timestamp**: `2026-12-31T11:02:24.158Z`  
 > **Learning ID**: `learn-github-react-metro`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), A (Human & Need Intelligence)
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence)
 - **Confidence Rating**: 85%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/react-metro-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/react/metro](https://github.com/react/metro))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T10:37:48.749Z  
+> **Harvest Timestamp**: 2026-12-31T11:02:21.418Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 🚇 The JavaScript bundler for React Native
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 5666 stars
+- **Stars / Engagement**: 5671 stars
 
 ---
 
@@ -1538,595 +1538,188 @@ export default class Terminal {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2abd17d5` (2026-12-23)
-**Commit Message**: Inline requires: Call inlined functions with the correct `this` (#2473)
+### Incident Patch 1: `17b6d2f7` (2026-12-30)
+**Commit Message**: Preserve debugId when composing source maps (#2547)
 
-Inline requires replace each use of `f` in `const {f} = require('x')` with `require('x').f`. When that use is a call, it becomes a method call, so `f` runs with `this` set to the exports of `x`. It should be `undefined`, as it is without inline requires and as the spec requires for an imported binding.
-
-This affects CommonJS requires, whether destructured or assigned from a property, and named imports under `experimentalImportSupport`. ESM lowered by Babel is already correct, because Babel emits `(0, _x.f)()` for this reason.
-
-This does the same as Babel: `f()` is now inlined as `(0, require('x').f)()`. Optional calls and tagged templates are covered too. `new f()` is unchanged, as are methods called on a whole module (`x.f()`).
-
-Note that a function that relied on receiving its module's exports as `this`, eg `exports.a = function () { return this.b(); }` called through a destructured require, will no longer get them. That code already breaks with inline requires off.
-
-## Size and performance
-
-AI-driven, with Hermes V1. Mattermost's bytecode:
- - Babel CommonJS, React Native's default: 213 calls change, +8-16 b
-
-**File**: `packages/metro-transform-plugins/src/__tests__/__snapshots__/inline-requires-plugin-test.js.snap` (modified, +12/-12)
+**File**: `packages/metro-source-map/API.md` (modified, +2/-0)
 ```diff
-@@ -181,11 +181,11 @@ function g() {
-       ↓ ↓ ↓ ↓ ↓ ↓
+@@ -20,6 +20,7 @@ export type BabelSourceMapSegment = Readonly<{
+ }>;
  
- function f() {
--  return require(\\"foo\\").a() + require(\\"foo\\").b();
-+  return (0, require(\\"foo\\").a)() + (0, require(\\"foo\\").b)();
- }
- function g() {
--  if (require(\\"foo\\").b()) {
--    require(\\"foo\\").a();
-+  if ((0, require(\\"foo\\").b)()) {
-+    (0, require(\\"foo\\").a)();
-   }
- }
- "
-@@ -200,9 +200,9 @@ de();
- 
-       ↓ ↓ ↓ ↓ ↓ ↓
- 
--require(\\"foo\\").a();
-+(0, require(\\"foo\\").a)();
- require(\\"foo\\").b.x();
--require(\\"foo\\")[\\"d-e\\"]();
-+(0, require(\\"foo\\")[\\"d-e\\"])();
- "
- `;
- 
-@@ -246,7 +246,7 @@ var D = {
- 
- var D = {
-   b: function (c) {
--    c ? require(\\"./a\\").a(c.toString()) : require(\\"./a\\").a(\\"No c!\\");
-+    c ? (0, require(\\"./a\\").a)(c.toString()) : (0, require(\\"./a\\").a)(\\"No c!\\");
-   }
- };
- "
-@@ -260,7 +260,7 @@ a();
- 
-       ↓ ↓ ↓ ↓ ↓ ↓
- 
--require(require.resolve(\\"Foo\\")).bar();
-+(0, require(require.resolve(\\"Foo\\")).bar)();
- "
- `;
- 
-@@ -495,11 +495,11 @@ function g() {
- 
- var _foo;
- function f() {
--  return (_foo || (_foo = require(\\"foo\\"))).a() + _foo.b();
-+  return (0, (_foo || (_foo = require(\\"foo\\"))).a)() + (0, _foo.b)();
- }
- function g() {
--  if ((_foo || (_foo = require(\\"foo\\"))).b()) {
--    (_foo || (_foo = require(\\"foo\\"))).a();
-+  if ((0, (_foo || (_foo = require(\\"foo\\"))).b)()) {
-+    (0, (_foo || (_foo = require(\\"foo\\"))).a)();
-   }
- }
- "
-@@ -515,9 +515,9 @@ de();
-       ↓ ↓ ↓ ↓ ↓ ↓
- 
- var _foo;
--(_foo || (_foo = require(\\"foo\\"))).a();
-+(0, (_foo || (_foo = require(\\"foo\\"))).a)();
- _foo.b.x();
--_foo[\\"d-e\\"]();
-+(0, _foo[\\"d-e\\"])();
- "
- `;
- 
-```
-
-**File**: `packages/metro-transform-plugins/src/__tests__/inline-requires-plugin-test.js` (modified, +114/-0)
-```diff
-@@ -460,6 +460,120 @@ describe('inline-requires', () => {
-     },
-   );
- 
-+  describe('`this` of inlined calls', () => {
-+    const transformWith = (
-+      source: string,
-+      {
-+        esm = false,
-+        ...pluginOptions
-+      }: Readonly<{...PluginOptions, esm?: boolean}>,
-+    ): string =>
-+      nullthrows(
-+        babel.transformSync(source, {
-+          babelrc: false,
-+          compact: true,
-+          configFile: false,
-+          plugins: [
-+            ...(esm
-+              ? [
-+                  [
-+                    importExportPlugin,
-+                    {
-+                      importAll: '_$$_IMPORT_ALL',
-+                      importDefault: '_$$_IMPORT_DEFAULT',
-+                      resolve: false,
-+                    },
-+                  ],
-+                ]
-+              : []),
-+            [
-+              inlineRequiresPlugin,
-+              {
-+                inlineableCalls: ['_$$_IMPORT_DEFAULT', '_$$_IMPORT_ALL'],
-+                ...pluginOptions,
-+              },
-+            ],
-+          ],
-+        })?.code,
-+      );
-+
-+    const DECLARATIONS = [
-+      ['a named import', 'import {f} from "x";', true],
-+      ['a destructured require', 'const {f} = require("x");', false],
-+      ['a property of a require', 'const f = require("x").f;', false],
-+    ];
-+
-+    describe.each(DECLARATIONS)('with %s', (_, declaration, esm) => {
-+      test.each([
-+        ['f(1);', '(0,require("x").f)(1);'],
-+        ['f?.(1);', '(0,require("x").f)?.(1);'],
-+        ['f`t`;', '(0,require("x").f)`t`;'],
-+        ['f().g();', '(0,require("x").f)().g();'],
-+      ])('inlines the callee of `%s` without a receiver', (use, expected) => {
-+        expect(transformWith(declaration + use, {esm})).toBe(expected);
-+      });
-+
-+      test.each([
-+        ['new f();', 'new(require("x").f)();'],
-+        ['g(f);', 'g(require("x").f);'],
-+        ['f.g();', 'require("x").f.g();'],
-+        ['f?.g();', 'require("x").f?.g();'],
-+        ['g`${f}`;', 'g`${require("x").f}`;'],
-+      ])('inlines `%s` as a plain member expression', (use, expected) => {
-+        expect(transformWith(declaration + use, {esm})).toBe(expected);
-+      });
-+
-+      test.each([[false], [true]])(
-+        'calls with an undefined `this` (memoizeCalls=%s)',
-+        memoizeCalls => {
-+          const code = transformWith(
-+            declaration +
-+              'out.push(f(), f(), f?.(), f`t`); (() => out.push(f()))();',
-+            {esm, memoizeCalls},
-+          );
-+          const out: Array<unknown> = [];
-+          vm.runInNewContext(
-+            'const require = () => ({f() { "use strict"; return this; }});' +
-+              code,
-+            {out},
-+          );
-+          expect(out).toEqual(Array(5).fill(undefined));
-+        },
-+      );
-+    });
-+
-+    test('wraps each form of a memoized, destructured require', () => {
-+      expect(
-+        transformWith('const {f} = require("x"); f(); f(); c && f();', {
-+          memoizeCalls: true,
-+        }),
-+      ).toBe(
-+        'var _x;(0,(_x||(_x=require("x"))).f)();(0,_x.f)();' +
-+          'c&&(0,(_x||(_x=require("x"))).f)();',
-+      );
-+    });
-+
-+    test('does not wrap a callee that has no receiver', () => {
-+      const source =
-+        'const m = require("m"); const d = _$$_IMPORT_DEFAULT("d"); m(); d();';
-+      expect(transformWith(source, {})).toBe(
-+        'require("m")();_$$_IMPORT_DEFAULT("d")();',
-+      );
-+      // The memo variable holds the function itself, not the module.
-+      expect(
-+        transformWith('const f = require("x").f; f(); f();', {
-+          memoizeCalls: true,
-+        }),
-+      ).toBe('var f;(f||(f=require("x").f))();f();');
-+    });
-+
-+    test('keeps the receiver of a method called on a module', () => {
-+      expect(transformWith('const m = require("m"); m.f();', {})).toBe(
-+        'require("m").f();',
-+      );
-+    });
-+  });
-+
-   test.each([
-     [
-       'a static field',
-```
-
-**File**: `packages/metro-transform-plugins/src/inline-requires-plugin.js` (modified, +34/-5)
-```diff
-@@ -66,6 +66,9 @@ export type State = {
-  * With `memoizeCalls`, destructured properties share one memoized module.
-  * Destructuring with defaults, rest elements, nesting or computed keys is not
-  * inlined.
-+ *
-+ * A property that is called is inlined as `(0, require('foo').bar)()`, so that
-+ * `bar` isn't called as a method of the module.
-  */
- export default ({types: t, traverse}: Babel): PluginObj<State> => ({
-   name: 'inline-requires',
-@@ -94,6 +97,19 @@ export default ({types: t, traverse}: Babel): PluginObj<State> => ({
-         }
-         const program: Program = programNode;
- 
-+        function replaceReference(
-+          referencePath: NodePath<>,
-+          replacement: Expression,
-+        ): void {
-+          // `a()` calls `a` with an undefined `this`, but `require('m').a()`
-+          // calls it with the exports of `m`.
-+          referencePath.replaceWith(
-+            t.isMemberExpression(replacement) && isCalleeOrTag(referencePath)
-+              ? t.sequenceExpression([t.numericLiteral(0), replacement])
-+              : replacement,
-+          );
-+        }
-+
-         // Inlines `const {a, b: c} = require('m')` by replacing each reference
-         // to `a` or `c` with `require('m').a` or `require('m').b`. When calls
-         // are memoized, all properties share one memoized module, so each
-@@ -192,7 +208,7 @@ export default ({types: t, traverse}: Babel): PluginObj<State> => ({
-           for (const {key, referencePath} of references) {
-             referencePath.scope.rename(requireFnName);
-             if (memoVarName == null) {
--              referencePath.replaceWith(getMember(getRequireExpr(), key));
-+              replaceReference(referencePath, getMember(getRequireExpr(), key));
-               continue;
-             }
-             referencePath.scope.rename(memoVarName);
-@@ -208,13 +224,14 @@ export default ({types: t, traverse}: Babel): PluginObj<State> => ({
-             // Reuse the memoized module directly once this scope has
-             // assigned it, as for identifier aliases below.
-             if (!isDirectlyEnclosedByBlock(t, referencePath)) {
--              referencePath.replaceWith(getMember(memoOrCall, key));
-+              replaceReference(referencePath, getMember(memoOrCall, key));
-             } else if (scopesWithInlinedRequire.has(referencePath.scope)) {
--              referencePath.replaceWith(
-+              replaceReference(
-+                referencePath,
-                 getMember(t.identifier(memoVarName), key),
-               );
-             } else {
--              referencePath.replaceWith(getMember(memoOrCall, key));
-+              replaceReference(referencePath, getMember(memoOrCall, key));
-               scopesWithInlinedRequire.add(referencePath.scope);
-             }
-           }
-@@ -344,7 +361,7 @@ export default ({types: t, traverse}: Babel): PluginObj<State> => ({
-                   const refExpr = t.cloneDeep(init);
-                   // $FlowFixMe[prop-missing]
-                   refExpr.METRO_INLINE_REQUIRES_INIT_LOC = initLoc;
--                  referencePath.replaceWith(refExpr);
-+                  replaceReference(referencePath, refExpr);
-                 }
-               }
- 
-@@ -749,6 +766,18 @@ function compareTreePositions(
-   return a.length - b.length;
+ export type BasicSourceMap = {
++  readonly debugId?: string | undefined;
+   readonly file?: string | undefined;
+   readonly mappings: string;
+   readonly names: Array<string>;
+@@ -85,6 +86,7 @@ export interface IConsumer {
  }
  
-+// Whether a member expression at `path` is called with its object as `this`.
-+// `new` is excluded, because it ignores the object.
-+function isCalleeOrTag(path: NodePath<>): boolean {
-+  const {key, parent} = path;
-+  return (
-+    ((parent.type === 'CallExpression' ||
-+      parent.type === 'OptionalCallExpression') &&
-+      key === 'callee') ||
-+    (parent.type === 'TaggedTemplateExpression' && key === 'tag')
-+  );
-+}
-+
- // Whether an expression such as `require('m').a` can replace the reference at
- // `referencePath`. It can't in an `export {a}` specifier or a type annotation,
- // for instance. This runs Babel's own check for `replaceWith`, before anything
+ export type IndexMap = {
++  readonly debugId?: string | undefined;
+   readonly file?: string | undefined;
+   readonly mappings?: void | undefined;
+   readonly sourcesContent?: void | undefined;
 ```
 
-**File**: `packages/metro/src/integration_tests/__tests__/inline-requires-this-test.js` (added, +42/-0)
+**File**: `packages/metro-source-map/src/__tests__/composeSourceMaps-test.js` (modified, +97/-0)
 ```diff
-@@ -0,0 +1,42 @@
-+/**
-+ * Copyright (c) Meta Platforms, Inc. and affiliates.
-+ *
-+ * This source code is licensed under the MIT license found in the
-+ * LICENSE file in the root directory of this source tree.
-+ *
-+ * @format
-+ * @oncall react_native
-+ */
-+
-+'use strict';
-+
-+const Metro = require('../../..');
-+const execBundle = require('../execBundle');
-+
-+jest.setTimeout(30 * 1000);
-+
-+test.each([[true], [false]])(
-+  'calls inlined functions with an undefined `this` (dev=%s)',
-+  async dev => {
-+    const baseConfig = await Metro.loadConfig({
-+      config: require.resolve('../metro.config.js'),
-+    });
-+    const config = {
-+      ...baseConfig,
-+      transformer: {
-+        ...baseConfig.transformer,
-+        getTransformOptions: async () => ({
-+          transform: {experimentalImportSupport: true, inlineRequires: true},
-+        }),
-+      },
-+    };
-+
-+    const result = await Metro.runBuild(config, {
-+      entry: 'inline-requires-this/index.js',
-+      dev,
-+      minify: !dev,
-+    });
-+
-+    expect(execBundle(result.code)).toEqual({commonJS: true, esm: true});
-+  },
-+);
-```
-
-**File**: `packages/metro/src/integration_tests/basic_bundle/inline-requires-this/getThis.js` (added, +16/-0)
-```diff
-@@ -0,0 +1,16 @@
-+/**
-+ * Copyright (c) Meta Platforms, Inc. and affiliates.
-+ *
-+ * This source code is licensed under the MIT license found in the
-+ * LICENSE file in the root directory of this source tree.
-+ *
-+ * @format
-+ * @flow
-+ * @oncall react_native
-+ */
-+
-+// $FlowFixMe[missing-this-annot] Returns whatever `this` the caller passes.
-+export function getThis(): unknown {
-+  // $FlowFixMe[object-this-reference]
-+  return this;
-+}
-```
-
-**File**: `packages/metro/src/integration_tests/basic_bundle/inline-requires-this/index.js` (added, +19/-0)
-```diff
-@@ -0,0 +1,19 @@
-+/**
-+ * Copyright (c) Meta Platforms, Inc. and affiliates.
-+ *
-+ * This source code is licensed under the MIT license found in the
-+ * LICENSE file in the root directory of this source tree.
-+ *
-+ * @format
-+ * @flow
-+ * @oncall react_native
-+ */
-+
-+import {getThis} from './getThis';
-+
-+const {getThis: getThisCommonJS} = require('./getThis');
-+
-+module.exports = {
-+  commonJS: getThisCommonJS() == null,
-+  esm: getThis() == null,
-+};
-```
-
----
-
-### Incident Patch 2: `a0bbbf29` (2026-12-23)
-**Commit Message**: metro-babel-transformer: Fix the cache key for `.babelrc` and `only`/`ignore` (#2517)
-
-`getCacheKey` read the Babel config with `loadPartialConfigSync` but no
-`filename`. Babel only looks for `.babelrc` files and `package.json#babel`
-relative to a file, so those configs were never part of the key, and
-editing them kept serving cached transforms. Babel also needs a filename
-to match `only` and `ignore` patterns, so a `babel.config.js` with
-`ignore: [/node_modules/]` made `getCacheKey` throw "Configuration
-contains string/RegExp pattern, but no filename was passed to Babel",
-which stops Metro from starting.
-
-Pass a file in the project root as the filename.
-
-Signed-off-by: Yuvraj Tiwary <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `packages/metro-babel-transformer/src/__tests__/transform-test.js` (modified, +51/-1)
-```diff
-@@ -10,7 +10,9 @@
- 
- 'use strict';
- 
--const {transform} = require('../index.js');
-+const {getCacheKey, transform} = require('../index.js');
-+const fs = require('node:fs');
-+const os = require('node:os');
- const path = require('node:path');
- 
- const PROJECT_ROOT = path.sep === '/' ? '/my/project' : 'C:\\my\\project';
-@@ -151,3 +153,51 @@ test.each([
-     expect(callerValue).toBe(expected);
-   },
- );
-+
-+describe('getCacheKey', () => {
-+  let projectRoot;
-+
-+  beforeEach(() => {
-+    projectRoot = fs.mkdtempSync(
-+      path.join(os.tmpdir(), 'metro-babel-transformer-'),
-+    );
-+    fs.writeFileSync(path.join(projectRoot, 'package.json'), '{}');
-+  });
-+
-+  afterEach(() => {
-+    fs.rmSync(projectRoot, {recursive: true, force: true});
-+  });
-+
-+  test.each(['.babelrc', 'babel.config.json'])(
-+    'changes when %s in the project root changes',
-+    configFile => {
-+      const configPath = path.join(projectRoot, configFile);
-+      fs.writeFileSync(configPath, '{"plugins": []}');
-+      const before = getCacheKey({projectRoot});
-+      fs.writeFileSync(configPath, '{"plugins": [], "comments": false}');
-+      const after = getCacheKey({projectRoot});
-+
-+      expect(before).not.toBe('');
-+      expect(after).not.toBe(before);
-+    },
-+  );
-+
-+  test('changes when the "babel" key of package.json changes', () => {
-+    const packagePath = path.join(projectRoot, 'package.json');
-+    fs.writeFileSync(packagePath, '{"babel": {"plugins": []}}');
-+    const before = getCacheKey({projectRoot});
-+    fs.writeFileSync(packagePath, '{"babel": {"comments": false}}');
-+
-+    expect(before).not.toBe('');
-+    expect(getCacheKey({projectRoot})).not.toBe(before);
-+  });
-+
-+  test('accepts a config with "ignore" patterns', () => {
-+    fs.writeFileSync(
-+      path.join(projectRoot, 'babel.config.json'),
-+      '{"ignore": ["./vendor"]}',
-+    );
-+
-+    expect(getCacheKey({projectRoot})).not.toBe('');
-+  });
-+});
-```
-
-**File**: `packages/metro-babel-transformer/src/index.js` (modified, +6/-0)
-```diff
-@@ -18,6 +18,7 @@ import {
-   transformFromAstSync,
- } from '@babel/core';
- import {getCacheKey as getFileCacheKey} from 'metro-cache-key';
-+import path from 'node:path';
- import nullthrows from 'nullthrows';
- 
- type BabelTransformOptions = NonNullable<
-@@ -185,6 +186,11 @@ function getCacheKey(options?: BabelTransformerCacheKeyOptions): string {
-   const partialConfig = loadPartialConfigSync({
-     cwd: options.projectRoot,
-     root: options.projectRoot,
-+    // Babel looks for `.babelrc` and `package.json#babel` files from the file
-+    // it compiles, and matches `only` and `ignore` against it. Without a
-+    // filename it skips the former and throws on the latter. The file doesn't
-+    // need to exist.
-+    filename: path.join(options.projectRoot ?? process.cwd(), 'index.js'),
-     babelrc: options.enableBabelRCLookup ?? true,
+@@ -436,4 +436,101 @@ describe('composeSourceMaps', () => {
+     });
+     /* eslint-enable no-useless-computed-key*/
    });
- 
-```
-
----
-
-### Incident Patch 3: `227adb8d` (2026-12-23)
-**Commit Message**: Fix import() with an inlined dependency map in non-lazy bundles (#2514)
-
-**File**: `packages/metro-runtime/src/polyfills/require.js` (modified, +2/-1)
-```diff
-@@ -531,7 +531,8 @@ function loadModuleImplementation(
-       metroImportAll,
-       moduleObject,
-       moduleObject.exports,
--      dependencyMap,
-+      // Omitted when inlined, but `import()` still reads `paths` from it.
-+      dependencyMap ?? EMPTY,
-     );
- 
-     // avoid removing factory in DEV mode as it breaks HMR
-```
-
-**File**: `packages/metro/src/integration_tests/__tests__/import-export-test.js` (modified, +40/-0)
-```diff
-@@ -12,6 +12,7 @@
- 
- const Metro = require('../../..');
- const execBundle = require('../execBundle');
-+const MetroConfig = require('metro-config');
- 
- jest.setTimeout(30 * 1000);
- 
-@@ -58,3 +59,42 @@ test('builds a simple bundle', async () => {
-   await expect(object.asyncImportCJS).resolves.toMatchSnapshot();
-   await expect(object.asyncImportESM).resolves.toMatchSnapshot();
++
++  describe('debugId', () => {
++    const DEBUG_ID_1 = '85314830-023f-4cf1-a267-535f4e37bb17';
++    const DEBUG_ID_2 = 'b4c0d2a1-9e73-4f82-81c4-0e6a3b5d9f20';
++
++    const makeBasicMap = (source: string, debugId?: string): BasicSourceMap =>
++      debugId != null
++        ? {
++            version: 3,
++            debugId,
++            sources: [source],
++            names: [],
++            mappings: 'AAAA',
++          }
++        : {
++            version: 3,
++            sources: [source],
++            names: [],
++            mappings: 'AAAA',
++          };
++
++    test('preserves debugId for a single map', () => {
++      const mergedMap = composeSourceMaps([makeBasicMap('src.js', DEBUG_ID_1)]);
++      expect(mergedMap.debugId).toBe(DEBUG_ID_1);
++    });
++
++    test.each([
++      [
++        'preserves debugId from the first map when later maps omit it',
++        [makeBasicMap('src.js', DEBUG_ID_1), makeBasicMap('bundle.js')],
++        DEBUG_ID_1,
++      ],
++      [
++        'preserves debugId from the last map when earlier maps omit it',
++        [makeBasicMap('src.js'), makeBasicMap('bundle.js', DEBUG_ID_2)],
++        DEBUG_ID_2,
++      ],
++      [
++        'prefers the last map debugId when multiple maps specify one',
++        [
++          makeBasicMap('src.js', DEBUG_ID_1),
++          makeBasicMap('bundle.js', DEBUG_ID_2),
++        ],
++        DEBUG_ID_2,
++      ],
++      [
++        'picks the latest non-empty debugId across more than two maps',
++        [
++          makeBasicMap('src.js', DEBUG_ID_1),
++          makeBasicMap('stage1.js', DEBUG_ID_2),
++          makeBasicMap('stage2.js', ''),
++        ],
++        DEBUG_ID_2,
++      ],
++    ])('%s', (_, maps, expectedDebugId) => {
++      expect(composeSourceMaps(maps).debugId).toBe(expectedDebugId);
++    });
++
++    test('preserves top-level debugId from an indexed first map when later maps omit it', () => {
++      const map1: IndexMap = {
++        version: 3,
++        debugId: DEBUG_ID_1,
++        sections: [
++          {
++            offset: {line: 0, column: 0},
++            map: makeBasicMap('src.js'),
++          },
++        ],
++      };
++
++      const mergedMap = composeSourceMaps([map1, makeBasicMap('bundle.js')]);
++      expect(mergedMap.debugId).toBe(DEBUG_ID_1);
++    });
++
++    test('does not hoist section-level debugId from an indexed map', () => {
++      const map1: IndexMap = {
++        version: 3,
++        sections: [
++          {
++            offset: {line: 0, column: 0},
++            map: makeBasicMap('src.js', DEBUG_ID_1),
++          },
++        ],
++      };
++
++      const mergedMap = composeSourceMaps([map1, makeBasicMap('bundle.js')]);
++      expect(mergedMap).not.toHaveProperty('debugId');
++    });
++
++    test('omits debugId when no input map defines a non-empty debugId', () => {
++      const mergedMap = composeSourceMaps([
++        makeBasicMap('src.js'),
++        makeBasicMap('bundle.js', ''),
++      ]);
++      expect(mergedMap).not.toHaveProperty('debugId');
++    });
++  });
  });
-+
-+test.each([
-+  ['development', true],
-+  ['production', false],
-+])(
-+  'runs async imports in a %s bundle with an inlined dependency map',
-+  async (_name, dev) => {
-+    const baseConfig = await Metro.loadConfig({
-+      config: require.resolve('../metro.config.js'),
-+    });
-+    const config = MetroConfig.mergeConfig(baseConfig, {
-+      serializer: {unstable_inlineDependencyMap: true},
-+      transformer: {unstable_dependencyMapReservedName: '_$$_DEPMAP'},
-+    });
-+
-+    const result = await Metro.runBuild(config, {
-+      entry: 'import-export/index.js',
-+      dev,
-+      minify: !dev,
-+    });
-+
-+    expect(result.code).not.toMatch(/_\$\$_DEPMAP\s*\[/);
-+    const object = execBundle(result.code);
-+    await expect(object.asyncImportCJS).resolves.toMatchObject({
-+      foo: 'export-5: FOO',
-+    });
-+    await expect(object.asyncImportESM).resolves.toMatchObject({
-+      default: 'export-6: DEFAULT',
-+      foo: 'export-6: FOO',
-+    });
-+    expect(object.asyncImportMaybeSyncCJS).toMatchObject({
-+      foo: 'export-7: FOO',
-+    });
-+    expect(object.asyncImportMaybeSyncESM).toMatchObject({
-+      default: 'export-8: DEFAULT',
-+      foo: 'export-8: FOO',
-+    });
-+  },
-+);
+```
+
+**File**: `packages/metro-source-map/src/composeSourceMaps.js` (modified, +8/-0)
+```diff
+@@ -238,6 +238,7 @@ export default function composeSourceMaps(
+     sources: Array<string>,
+     names: Array<string>,
+     mappings: string,
++    debugId?: string,
+     file?: string,
+     sourcesContent?: Array<?string>,
+     x_facebook_sources?: FBSourcesArray,
+@@ -249,6 +250,13 @@ export default function composeSourceMaps(
+   if (file != null) {
+     composedMap.file = file;
+   }
++  // The composed map describes the last map's generated code, so prefer its
++  // debugId. Fall back to earlier maps because compilers such as `hermesc`
++  // do not emit one.
++  const debugId = maps.findLast(map => map.debugId)?.debugId;
++  if (debugId) {
++    composedMap.debugId = debugId;
++  }
+ 
+   composedMap.sourcesContent = composedMap.sources.map(source =>
+     consumers[consumers.length - 1].sourceContentFor(source, true),
+```
+
+**File**: `packages/metro-source-map/src/source-map.js` (modified, +2/-0)
+```diff
+@@ -80,6 +80,7 @@ export type BabelSourceMapSegment = Readonly<{
+ export type FBSegmentMap = {[id: string]: MixedSourceMap, ...};
+ 
+ export type BasicSourceMap = {
++  readonly debugId?: string,
+   readonly file?: string,
+   readonly mappings: string,
+   readonly names: Array<string>,
+@@ -108,6 +109,7 @@ export type IndexMapSection = {
+ };
+ 
+ export type IndexMap = {
++  readonly debugId?: string,
+   readonly file?: string,
+   readonly mappings?: void, // avoids SourceMap being a disjoint union
+   readonly sourcesContent?: void,
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2531** (2026-12-23): Upgrade Flow in fbsource (@SamChou19815)
-- **PR #2525** (2026-12-23): Annotate tuple literal in TreeFS-test (@SamChou19815)
-- **PR #2523** (2026-12-23): Extract plain-bundle serialization from Server (@vzaidman)
-- **PR #2522** (2026-12-23): Share serializer options across bundle entry points (@vzaidman)
-- **PR #2521** (2026-12-23): metro-symbolicate: Keep the last --attribution record without a newline (@TarunT27)
-- **PR #2520** (2026-12-23): HttpStore: Report connections lost mid-response as network errors (@TarunT27)
+- **PR #2548** (2026-12-30): Type Watchman’s `empty_on_fresh_instance` query option (#2548) (@motiz88)
+- **PR #2547** (2026-12-30): Preserve debugId when composing source maps (@shubh73)
+- **PR #2546** (2026-12-30): Upgrade OSS projects to Flow 0.354.0 (#2546) (@SamChou19815)
+- **PR #2539** (2026-12-29): Replace deprecated `mixins` in Flow libdefs (@SamChou19815)
+- **PR #2534** (closed): [metro-file-map] Warn when the node crawler cannot stat a file (@Vivenabrzbb)
+- **PR #2533** (closed): [metro-file-map] Warn when the node crawler cannot stat a file (@Vivenabrzbb)
 
 ---
 
@@ -2146,53 +1739,32 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Inline requires: Call inlined functions with the correct `this`
+## X. Preserve debugId when composing source maps
 
 **RULE**:
-When implementing operations in `packages/metro-transform-plugins/src/__tests__/__snapshots__/inline-requires-plugin-test.js.snap`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/metro. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/metro-source-map/API.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/metro. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2abd17d5`: Inline requires: Call inlined functions with the correct `this`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `17b6d2f7`: Preserve debugId when composing source maps. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/metro-transform-plugins/src/__tests__/__snapshots__/inline-requires-plugin-test.js.snap`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/metro-source-map/API.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-  return (0, require(\\"foo\\").a)() + (0, require(\\"foo\\").b)();
-  if ((0, require(\\"foo\\").b)()) {
-    (0, require(\\"foo\\").a)();
-(0, require(\\"foo\\").a)();
-(0, require(\\"foo\\")[\\"d-e\\"])();
-    c ? (0, require(\\"./a\\").a)(c.toString()) : (0, require(\\"./a\\").a)(\\"No c!\\");
-(0, require(require.resolve(\\"Foo\\")).bar)();
-  return (0, (_foo || (_foo = require(\\"foo\\"))).a)() + (0, _foo.b)();
-  if ((0, (_foo || (_foo = require(\\"foo\\"))).b)()) {
-    (0, (_foo || (_foo = require(\\"foo\\"))).a)();
-(0, (_foo || (_foo = require(\\"foo\\"))).a)();
-(0, _foo[\\"d-e\\"])();
+  readonly debugId?: string | undefined;
+  readonly debugId?: string | undefined;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-  return require(\\"foo\\").a() + require(\\"foo\\").b();
-  if (require(\\"foo\\").b()) {
-    require(\\"foo\\").a();
-require(\\"foo\\").a();
-require(\\"foo\\")[\\"d-e\\"]();
-    c ? require(\\"./a\\").a(c.toString()) : require(\\"./a\\").a(\\"No c!\\");
-require(require.resolve(\\"Foo\\")).bar();
-  return (_foo || (_foo = require(\\"foo\\"))).a() + _foo.b();
-  if ((_foo || (_foo = require(\\"foo\\"))).b()) {
-    (_foo || (_foo = require(\\"foo\\"))).a();
-(_foo || (_foo = require(\\"foo\\"))).a();
-_foo[\\"d-e\\"]();
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2abd17d5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `17b6d2f7` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

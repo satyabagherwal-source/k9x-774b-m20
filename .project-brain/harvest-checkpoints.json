@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-31T10:40:42.161Z",
+  "last_updated": "2026-12-31T11:07:16.255Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "c80dd768ac0a61742bd403ace85a1cbd170307632fac7d7d14e302747a03ae7c",
-      "verified_at": "2026-12-31T09:31:38.291Z",
+      "content_hash": "ccf2ceb6ca56df6a1d2bb70f8df5959fc07fcf6dcc25d6a4a30361fe04802fa1",
+      "verified_at": "2026-12-31T11:02:33.608Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-31T09:31:38.291Z"
+      "last_updated": "2026-12-31T11:02:33.608Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -7326,14 +7326,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aws-aws-cdk",
-      "content_hash": "439fcb6825290f54dd60defaac2bb2550a8e9e72be378f852f8f0d9ee113dd8c",
-      "verified_at": "2026-12-30T01:30:55.385Z",
+      "content_hash": "475026378de7497cdfebdfd2b900df74dcb78201551f2dcda782df396b91263d",
+      "verified_at": "2026-12-31T11:02:27.451Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T01:30:55.385Z"
+      "last_updated": "2026-12-31T11:02:27.451Z"
     },
     "cockroachdb/cockroach": {
       "repository": "cockroachdb/cockroach",
@@ -8361,14 +8361,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-react-metro",
-      "content_hash": "34b07ea905e4c8f003ff6fe146cfab750d6b9c49c5f690f401ad4c0955494d1d",
-      "verified_at": "2026-12-24T10:37:50.624Z",
+      "content_hash": "d65c0a18364e15352ea2ece5527212587028ca45be58892b4d24463f26fbc844",
+      "verified_at": "2026-12-31T11:02:23.736Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T10:37:50.624Z"
+      "last_updated": "2026-12-31T11:02:23.736Z"
     },
     "Checkmarx/kics": {
       "repository": "Checkmarx/kics",
@@ -18651,14 +18651,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-facebook-dinov3-vitl16-pretrain-lvd1689m",
-      "content_hash": "b5a54d8f2dc668cc4e43d126aaeaf470c96859f7c8fb6a50a9fd9f7ab9116006",
-      "verified_at": "2026-12-23T04:21:57.593Z",
+      "content_hash": "5d9b619234908c84285cc082dd246545d35914c7a9303ff0193b021b855edf47",
+      "verified_at": "2026-12-31T11:07:16.254Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T04:21:57.593Z"
+      "last_updated": "2026-12-31T11:07:16.254Z"
     },
     "tonhowtf/omniget": {
       "repository": "tonhowtf/omniget",

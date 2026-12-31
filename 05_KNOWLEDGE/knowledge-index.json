@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-31T10:41:00.560Z",
+  "last_updated": "2026-12-31T11:07:26.213Z",
   "total_verified_learnings": 9460,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43325,
+  "total_items": 43331,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -240453,8 +240453,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "b4b64739",
-      "content_hash": "c80dd768ac0a61742bd403ace85a1cbd170307632fac7d7d14e302747a03ae7c",
+      "source_version": "6ef470ac",
+      "content_hash": "ccf2ceb6ca56df6a1d2bb70f8df5959fc07fcf6dcc25d6a4a30361fe04802fa1",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -241737,6 +241737,11 @@
           "number": 16760,
           "title": "Add ARC dataset for puzzle bda2d7a6",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16779,
+          "title": "Add ARC dataset for puzzle cbded52d",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241744,7 +241749,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-31T09:31:37.783Z",
+      "verified_at": "2026-12-31T11:02:33.156Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241798,10 +241803,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "b4b64739",
-      "content_hash": "551a268e56c967c1d9dddc5c8c2905951864f345566dc5ed3e33791ad8cf7768",
+      "source_version": "6ef470ac",
+      "content_hash": "7128dbae190844b08b563a41c91660906e4e2acbf5aacb2f2437e4497bf653f4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T09:31:39.690Z"
+      "persisted_at": "2026-12-31T11:02:35.116Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -243754,8 +243759,8 @@
       "slug": "react-metro",
       "platform": "github",
       "source_url": "https://github.com/react/metro",
-      "source_version": "ee3b9190",
-      "content_hash": "34b07ea905e4c8f003ff6fe146cfab750d6b9c49c5f690f401ad4c0955494d1d",
+      "source_version": "549f9b95",
+      "content_hash": "d65c0a18364e15352ea2ece5527212587028ca45be58892b4d24463f26fbc844",
       "dossier_path": "07_PROJECT_LEARNING/react-metro-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/react-metro-learnings.md",
       "promoted_rules": [
@@ -243843,6 +243848,11 @@
           "number": 15741,
           "title": "Inline requires: Call inlined functions with the correct `this`",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16777,
+          "title": "Preserve debugId when composing source maps",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -243850,7 +243860,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T10:37:50.191Z",
+      "verified_at": "2026-12-31T11:02:23.165Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -243892,10 +243902,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-metro-technical-construction-intelligence-react-metro-core-invariants.md",
       "title": "Technical Construction Intelligence: react/metro Core Invariants",
       "repository": "react/metro",
-      "source_version": "ee3b9190",
-      "content_hash": "e18cc4cd4460a87e66d2f57630cc6086448a69fe6c48100052b1bd4e9384120e",
+      "source_version": "549f9b95",
+      "content_hash": "6e2070d83b5ae139b1566c85c00c23adb7297c1b0e8a0abef834418ca2e15e69",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T10:37:51.378Z"
+      "persisted_at": "2026-12-31T11:02:24.559Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-react-metro": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-react-metro",
@@ -243904,10 +243914,10 @@
       "relative_path": "08_VERIFICATION/react-metro-verification-protocol-empirical-defect-shield-for-react-metro.md",
       "title": "Verification Protocol: Empirical Defect Shield for react/metro",
       "repository": "react/metro",
-      "source_version": "ee3b9190",
-      "content_hash": "3ba46578b365711946bdee0c17410913357a81592ea9f6747205b31ddebd5828",
+      "source_version": "549f9b95",
+      "content_hash": "95bc0941da79f85d3b692a7a924e91f03fa055eeb7d850b452c9564e87d87c65",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T10:37:51.734Z"
+      "persisted_at": "2026-12-31T11:02:24.932Z"
     },
     "learn-huggingface-google-vit-base-patch16-224": {
       "learning_id": "learn-huggingface-google-vit-base-patch16-224",
@@ -244017,9 +244027,9 @@
       "title": "Technical Construction Intelligence: react-metro-learnings Core Invariants",
       "repository": "react-metro-learnings",
       "source_version": "HEAD",
-      "content_hash": "f1d267a19d226179b8f4f5662ae811004bc413b37bbe58e838cada34550e6d67",
+      "content_hash": "3a0f8049fecdee605f6d79ce0adc7341d4f77733fc1b0ddef0059a54ace68d46",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T10:39:30.404Z"
+      "persisted_at": "2026-12-31T11:07:22.551Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-react-metro-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-react-metro-learnings",
@@ -244029,9 +244039,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for react-metro-learnings",
       "repository": "react-metro-learnings",
       "source_version": "HEAD",
-      "content_hash": "673df4a38dde9ee888531f972ce5532aa08527c6f8dd1b4bee2dc50295bce3cb",
+      "content_hash": "a8761594615822a2df889166fad35213357a709b610784d01fe8c0d5e3655d0b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T10:39:30.702Z"
+      "persisted_at": "2026-12-31T11:07:22.905Z"
     },
     "candidate_directive-clippy-unnecessary-to-owned": {
       "item_id": "candidate_directive-clippy-unnecessary-to-owned",
@@ -244154,10 +244164,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "b4b64739",
-      "content_hash": "3177e7ce6c06efb957d9d124322e7c6c0fef411f425af714501c136e5de72ff9",
+      "source_version": "6ef470ac",
+      "content_hash": "8fc1aab67d4f731d05b255012d1f36b94e4d0c4ecded8ecf07af767dc6f02383",
       "domain_letter": "H",
-      "persisted_at": "2026-12-31T09:31:39.047Z"
+      "persisted_at": "2026-12-31T11:02:34.414Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -253368,8 +253378,8 @@
       "slug": "aws-aws-cdk",
       "platform": "github",
       "source_url": "https://github.com/aws/aws-cdk",
-      "source_version": "29c75abf",
-      "content_hash": "439fcb6825290f54dd60defaac2bb2550a8e9e72be378f852f8f0d9ee113dd8c",
+      "source_version": "d7f17763",
+      "content_hash": "475026378de7497cdfebdfd2b900df74dcb78201551f2dcda782df396b91263d",
       "dossier_path": "07_PROJECT_LEARNING/aws-aws-cdk-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/aws-aws-cdk-learnings.md",
       "promoted_rules": [
@@ -253542,6 +253552,11 @@
           "number": 16527,
           "title": "fail the build when an example has no translation",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16778,
+          "title": "docs(lambda-nodejs): fix dead links to default Dockerfile",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -253549,7 +253564,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T01:30:54.865Z",
+      "verified_at": "2026-12-31T11:02:26.913Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -253591,10 +253606,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aws-aws-cdk-technical-construction-intelligence-aws-aws-cdk-core-invariants.md",
       "title": "Technical Construction Intelligence: aws/aws-cdk Core Invariants",
       "repository": "aws/aws-cdk",
-      "source_version": "b3cf6de5",
-      "content_hash": "f09ecfcbbfa96967e2f366906a953deef8a7faab7969b92afcde166dabfa9aac",
+      "source_version": "d7f17763",
+      "content_hash": "3f190776bc034cf61ebc3d1d3b693ef61989981451ef26b617e5c338c1d1af15",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T19:03:04.068Z"
+      "persisted_at": "2026-12-31T11:02:28.276Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aws-aws-cdk": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aws-aws-cdk",
@@ -253603,10 +253618,10 @@
       "relative_path": "08_VERIFICATION/aws-aws-cdk-verification-protocol-empirical-defect-shield-for-aws-aws-cdk.md",
       "title": "Verification Protocol: Empirical Defect Shield for aws/aws-cdk",
       "repository": "aws/aws-cdk",
-      "source_version": "d4a56f7f",
-      "content_hash": "50f5f2083a6a8f8936405c3a3749c7d9e7390864134919a65c5024b1ec686263",
+      "source_version": "d7f17763",
+      "content_hash": "26ad2b8da21788f521ef4c5be402282f2c709227f00fc39d05c0e5058a49a31c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T10:37:54.914Z"
+      "persisted_at": "2026-12-31T11:02:28.929Z"
     },
     "learn-huggingface-qwen-qwen3-4b": {
       "learning_id": "learn-huggingface-qwen-qwen3-4b",
@@ -253679,9 +253694,9 @@
       "title": "Technical Construction Intelligence: aws-aws-cdk-learnings Core Invariants",
       "repository": "aws-aws-cdk-learnings",
       "source_version": "HEAD",
-      "content_hash": "fda52bc581328ad10bd430b836dc94edf1fda0c3588bd29a84983466e9e64343",
+      "content_hash": "efeaa6be957f47b1bcbab3cd263cbbe547820c5139c39f45674ca998de79fcc0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-30T01:31:11.374Z"
+      "persisted_at": "2026-12-31T11:07:25.581Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aws-aws-cdk-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aws-aws-cdk-learnings",
@@ -253691,9 +253706,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for aws-aws-cdk-learnings",
       "repository": "aws-aws-cdk-learnings",
       "source_version": "HEAD",
-      "content_hash": "d100f71c1c8b022aa8dd2480faffc523ae6f8bd0484c1e8500e1e4f88e34f66a",
+      "content_hash": "3635c3066b3dd8311da11cfd3c3a75ecc8b8d99677de8c28056d93a1180b9ad2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T01:31:11.985Z"
+      "persisted_at": "2026-12-31T11:07:26.213Z"
     },
     "learn-huggingface-conwayresearch-underdog-saluki-27b-1-0": {
       "learning_id": "learn-huggingface-conwayresearch-underdog-saluki-27b-1-0",
@@ -287297,7 +287312,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m",
       "source_version": "hf-facebook-dinov3-vitl16-pretrain-lvd1689m",
-      "content_hash": "b5a54d8f2dc668cc4e43d126aaeaf470c96859f7c8fb6a50a9fd9f7ab9116006",
+      "content_hash": "5d9b619234908c84285cc082dd246545d35914c7a9303ff0193b021b855edf47",
       "dossier_path": "07_PROJECT_LEARNING/hf-facebook-dinov3-vitl16-pretrain-lvd1689m-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-facebook-dinov3-vitl16-pretrain-lvd1689m-learnings.md",
       "promoted_rules": [
@@ -287322,7 +287337,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T04:21:57.087Z",
+      "verified_at": "2026-12-31T11:07:15.773Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -287339,9 +287354,9 @@
       "title": "Research & Knowledge Intelligence: facebook/dinov3-vitl16-pretrain-lvd1689m Core Invariants",
       "repository": "facebook/dinov3-vitl16-pretrain-lvd1689m",
       "source_version": "hf-facebook-dinov3-vitl16-pretrain-lvd1689m",
-      "content_hash": "9c8aa530e0b344cb1e225ed45bf1e796f587d7988f22262ef037727525bbb429",
+      "content_hash": "379779ea24931bfa10cd89163cfbd10f88a2f937ef68251d47789958baf0df78",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T05:41:46.324Z"
+      "persisted_at": "2026-12-31T11:07:16.657Z"
     },
     "rule-8799": {
       "learning_id": "rule-8799",
@@ -287572,9 +287587,9 @@
       "title": "Research & Knowledge Intelligence: hf-facebook-dinov3-vitl16-pretrain-lvd1689m-learnings Core Invariants",
       "repository": "hf-facebook-dinov3-vitl16-pretrain-lvd1689m-learnings",
       "source_version": "HEAD",
-      "content_hash": "6664b736ec93dd1327902133dad42431db0c4434b832d0f586573cd7f07ab26d",
+      "content_hash": "a39b77e3dcd71cb0e4279ff7f534bfe0bec5895eafb2567b8e72f4b03554d092",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T05:42:03.791Z"
+      "persisted_at": "2026-12-31T11:07:20.303Z"
     },
     "domain_intelligence-architecture-intelligence-iplug2-iplug2-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-iplug2-iplug2-learnings-core-invariants",
@@ -378873,10 +378888,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "b4b64739",
-      "content_hash": "6f2c9637cb0f916b8c7b8e696614d595edcfb8e3c350de12e484feebd830a4f4",
+      "source_version": "6ef470ac",
+      "content_hash": "19811bdcbd83f71ee0afebb79424645722d563f6fda2997654ac919e2b7a3569",
       "domain_letter": "H",
-      "persisted_at": "2026-12-31T09:31:39.393Z"
+      "persisted_at": "2026-12-31T11:02:34.819Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -446923,10 +446938,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/aws-aws-cdk-agent-contract-aws-aws-cdk-autonomous-specialist-persona.md",
       "title": "Agent Contract: aws/aws-cdk Autonomous Specialist Persona",
       "repository": "aws/aws-cdk",
-      "source_version": "d4a56f7f",
-      "content_hash": "bc63eec5e897c70d428078a27da16eb4e4ea5403910aa9aadb4d11cab8ed119b",
+      "source_version": "d7f17763",
+      "content_hash": "96d60d5650d86c5b3676f4bac80c33cd875e69d5c15c3ed9e427bb4d0893c528",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T10:37:54.639Z"
+      "persisted_at": "2026-12-31T11:02:28.630Z"
     },
     "learn-github-uzairansaruzi-hermex": {
       "learning_id": "learn-github-uzairansaruzi-hermex",
@@ -447140,9 +447155,9 @@
       "title": "Agent Contract: aws-aws-cdk-learnings Autonomous Specialist Persona",
       "repository": "aws-aws-cdk-learnings",
       "source_version": "HEAD",
-      "content_hash": "5004beba33546ed2301df61f0051d74064a16f3fc8aa8d7e4f83a5b8e7745c9a",
+      "content_hash": "5b59fbc457217f8c8e02436cf0cad385fbbe8121a4d2baf9031611950dae13bb",
       "domain_letter": "H",
-      "persisted_at": "2026-12-30T01:31:11.703Z"
+      "persisted_at": "2026-12-31T11:07:25.920Z"
     },
     "rule-12385": {
       "learning_id": "rule-12385",
@@ -611598,6 +611613,84 @@
       "content_hash": "eaab1891bfe9885160260bb7709646c398fb0e5d65cfe9968ac439351da3bbf9",
       "domain_letter": "H",
       "persisted_at": "2026-12-31T10:40:54.712Z"
+    },
+    "rule-16777": {
+      "learning_id": "rule-16777",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16777,
+      "title": "Preserve debugId when composing source maps",
+      "source_url": "https://github.com/react/metro",
+      "source_version": "549f9b95",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T11:02:23.165Z"
+    },
+    "candidate_directive-preserve-debugid-when-composing-source-maps": {
+      "item_id": "candidate_directive-preserve-debugid-when-composing-source-maps",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-M3DZ-preserve-debugid-when-composing-source-maps.md",
+      "title": "Preserve debugId when composing source maps",
+      "repository": "react-metro-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8b2f72fa9aab90c24b865199aa0b9c1eb2da03dfe260bea102edb3c00513c44e",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-31T11:07:22.152Z"
+    },
+    "rule-16778": {
+      "learning_id": "rule-16778",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16778,
+      "title": "docs(lambda-nodejs): fix dead links to default Dockerfile",
+      "source_url": "https://github.com/aws/aws-cdk",
+      "source_version": "d7f17763",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T11:02:26.913Z"
+    },
+    "candidate_directive-docs-lambda-nodejs-fix-dead-links-to-default-dockerfile": {
+      "item_id": "candidate_directive-docs-lambda-nodejs-fix-dead-links-to-default-dockerfile",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-M5QP-docs-lambda-nodejs-fix-dead-links-to-default-dockerfile.md",
+      "title": "docs(lambda-nodejs): fix dead links to default Dockerfile",
+      "repository": "aws-aws-cdk-learnings",
+      "source_version": "HEAD",
+      "content_hash": "dcb2ae54f17bed536844d95187ed0f63eee6bb6bd88af3db8650ce76fb33c463",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T11:07:25.202Z"
+    },
+    "rule-16779": {
+      "learning_id": "rule-16779",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16779,
+      "title": "Add ARC dataset for puzzle cbded52d",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "6ef470ac",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T11:02:33.156Z"
+    },
+    "candidate_directive-add-arc-dataset-for-puzzle-cbded52d": {
+      "item_id": "candidate_directive-add-arc-dataset-for-puzzle-cbded52d",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FX2H-add-arc-dataset-for-puzzle-cbded52d.md",
+      "title": "Add ARC dataset for puzzle cbded52d",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "6ef470ac",
+      "content_hash": "c9cf77e32c62da2659c7627be5b450efff6c7da617e0eeb47c786ca873b0c4f4",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T11:02:34.027Z"
     }
   },
   "ai-builder-brain": {

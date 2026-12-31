@@ -23118,3 +23118,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-zyphra-zonos3-mini` | `https://huggingface.co/Zyphra/ZONOS3-Mini` | `hf-zyphra-` | Multi-dimensional audit evidence | 2026-12-31T10:40:23.283Z |
 | `learn-github-salvo-rs-salvo` | `https://github.com/salvo-rs/salvo` | `711cbac0` | Multi-dimensional audit evidence | 2026-12-31T10:40:27.684Z |
 | `learn-github-giancarloerra-socraticode` | `https://github.com/giancarloerra/SocratiCode` | `0f760df1` | Multi-dimensional audit evidence | 2026-12-31T10:40:42.147Z |
+| `learn-github-react-metro` | `https://github.com/react/metro` | `549f9b95` | Multi-dimensional audit evidence | 2026-12-31T11:02:23.726Z |
+| `learn-github-aws-aws-cdk` | `https://github.com/aws/aws-cdk` | `d7f17763` | Multi-dimensional audit evidence | 2026-12-31T11:02:27.440Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `6ef470ac` | Multi-dimensional audit evidence | 2026-12-31T11:02:33.598Z |
+| `learn-huggingface-facebook-dinov3-vitl16-pretrain-lvd1689m` | `https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m` | `hf-faceboo` | Multi-dimensional audit evidence | 2026-12-31T11:07:16.244Z |
