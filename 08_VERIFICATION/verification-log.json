@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261229-Y687",
-    "timestamp": "2026-12-29T17:17:20.263Z",
-    "repository": "ynqa/jnv",
-    "learningId": "learn-github-ynqa-jnv",
-    "contentHash": "0bb3ee17ef80885493e257c681d8a76e9c3f31d0969ba504c41a5d48f441b3f5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-Y7AR",
-    "timestamp": "2026-12-29T17:17:21.651Z",
-    "repository": "miso-belica/jusText",
-    "learningId": "learn-github-miso-belica-justext",
-    "contentHash": "674f6431662cc1e0f0b2ae902146ba8435cf90dd8aadb91bd559826c74edb600",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261229-YG5F",
     "timestamp": "2026-12-29T17:17:33.123Z",
     "repository": "t8y2/dbx",
@@ -7490,6 +7460,36 @@
     "repository": "risingwavelabs/risingwave",
     "learningId": "learn-github-risingwavelabs-risingwave",
     "contentHash": "41eecfb88f5e36362375b3c67540f635b6813aeba940f87cc6f8e6936bba424a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-X9V1",
+    "timestamp": "2026-12-31T17:47:58.381Z",
+    "repository": "internlm/Sage-S2.1-Flash",
+    "learningId": "learn-huggingface-internlm-sage-s2-1-flash",
+    "contentHash": "5b52be7314781b526ef4f9236cdb389ecb26910633fb60de9e72458fd2cf5c9c",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-XHQN",
+    "timestamp": "2026-12-31T17:48:08.591Z",
+    "repository": "argoproj/argo-workflows",
+    "learningId": "learn-github-argoproj-argo-workflows",
+    "contentHash": "1834c80c176cda3c6e3b38eba001c65396d5362b1bca22d686c04a50fb1cb098",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

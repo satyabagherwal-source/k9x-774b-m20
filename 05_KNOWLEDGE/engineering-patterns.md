@@ -1347851,3 +1347851,92 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `412bd795` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16822. release leaked semaphore slots and fix lock queue races (Harvested from argoproj/argo-workflows)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "release leaked semaphore slots and fix lock queue races",
+  "source": "argoproj/argo-workflows",
+  "source_url": "https://github.com/argoproj/argo-workflows",
+  "source_version": "f36a86d1",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-31T17:48:07.393Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-argoproj-argo-workflows",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [argoproj/argo-workflows](https://github.com/argoproj/argo-workflows) (Revision: `f36a86d1`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `pkg/apis/workflow/v1alpha1/workflow_types.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-workflows. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `46dd13da`: sync): release leaked semaphore slots and fix lock queue races. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/apis/workflow/v1alpha1/workflow_types.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+			for _, key := range w.Spec.Synchronization.getSemaphoreConfigMapKeys(namespace) {
+			for _, key := range w.Status.StoredWorkflowSpec.Synchronization.getSemaphoreConfigMapKeys(namespace) {
+			for _, key := range tmpl.Synchronization.getSemaphoreConfigMapKeys(namespace) {
+func (s *Synchronization) getSemaphoreConfigMapKeys(defaultNamespace string) []string {
+	keys := make([]string, 0)
+			namespace := semaphore.Namespace
+			if namespace == "" {
+				namespace = defaultNamespace
+			}
+			keys = append(keys, fmt.Sprintf("%s/%s", namespace, semaphore.ConfigMapKeyRef.Name))
+	return keys
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+			for _, configMapRef := range w.Spec.Synchronization.getSemaphoreConfigMapRefs() {
+				key := fmt.Sprintf("%s/%s", namespace, configMapRef.Name)
+			for _, configMapRef := range w.Status.StoredWorkflowSpec.Synchronization.getSemaphoreConfigMapRefs() {
+				key := fmt.Sprintf("%s/%s", namespace, configMapRef.Name)
+			for _, configMapRef := range tmpl.Synchronization.getSemaphoreConfigMapRefs() {
+				key := fmt.Sprintf("%s/%s", namespace, configMapRef.Name)
+func (s *Synchronization) getSemaphoreConfigMapRefs() []*apiv1.ConfigMapKeySelector {
+	selectors := make([]*apiv1.ConfigMapKeySelector, 0)
+			selectors = append(selectors, semaphore.ConfigMapKeyRef)
+	return selectors
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `46dd13da` are properly handled with clean fallback behavior.

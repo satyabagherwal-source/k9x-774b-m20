@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-31T17:32:20.975Z",
+  "last_updated": "2026-12-31T17:48:08.609Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8991,14 +8991,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-argoproj-argo-workflows",
-      "content_hash": "e066c2b5822eabe8a602be8517000b87af32f190b99e3ea7ee2187928c1164a3",
-      "verified_at": "2026-12-30T07:28:01.037Z",
+      "content_hash": "1834c80c176cda3c6e3b38eba001c65396d5362b1bca22d686c04a50fb1cb098",
+      "verified_at": "2026-12-31T17:48:08.608Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T07:28:01.037Z"
+      "last_updated": "2026-12-31T17:48:08.608Z"
     },
     "postgresml/postgresml": {
       "repository": "postgresml/postgresml",
@@ -19266,14 +19266,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-internlm-sage-s2-1-flash",
-      "content_hash": "fd574f009793d819b9ef82c8292e3786e17acffc60b5bf7c21fa0672820aba5a",
-      "verified_at": "2026-12-23T11:37:22.377Z",
+      "content_hash": "5b52be7314781b526ef4f9236cdb389ecb26910633fb60de9e72458fd2cf5c9c",
+      "verified_at": "2026-12-31T17:47:58.398Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T11:37:22.377Z"
+      "last_updated": "2026-12-31T17:47:58.398Z"
     },
     "xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic": {
       "repository": "xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic",

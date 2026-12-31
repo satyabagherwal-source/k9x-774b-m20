@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T17:32:20.970Z",
-  "total_cycles_completed": 21696,
-  "total_learnings_persisted": 21696,
-  "total_rules_promoted": 18189,
+  "last_updated": "2026-12-31T17:48:08.605Z",
+  "total_cycles_completed": 21698,
+  "total_learnings_persisted": 21698,
+  "total_rules_promoted": 18190,
   "history": [
-    {
-      "timestamp": "2026-12-30T20:48:32.309Z",
-      "repository": "Comfy-Org/Wan-2.2",
-      "learningId": "learn-huggingface-comfy-org-wan-2-2",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T20:48:41.333Z",
-      "repository": "streetwriters/notesnook",
-      "learningId": "learn-github-streetwriters-notesnook",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-30T20:48:50.579Z",
       "repository": "NucleoidAI/Nucleoid",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-31T17:32:20.970Z",
       "repository": "risingwavelabs/risingwave",
       "learningId": "learn-github-risingwavelabs-risingwave",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T17:47:58.394Z",
+      "repository": "internlm/Sage-S2.1-Flash",
+      "learningId": "learn-huggingface-internlm-sage-s2-1-flash",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T17:48:08.605Z",
+      "repository": "argoproj/argo-workflows",
+      "learningId": "learn-github-argoproj-argo-workflows",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -23181,3 +23181,5 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `b0d69074` | Multi-dimensional audit evidence | 2026-12-31T17:15:20.788Z |
 | `learn-huggingface-minimaxai-minimax-h3-image-pe` | `https://huggingface.co/MiniMaxAI/MiniMax-H3-Image-PE` | `hf-minimax` | Multi-dimensional audit evidence | 2026-12-31T17:32:03.523Z |
 | `learn-github-risingwavelabs-risingwave` | `https://github.com/risingwavelabs/risingwave` | `412bd795` | Multi-dimensional audit evidence | 2026-12-31T17:32:20.962Z |
+| `learn-huggingface-internlm-sage-s2-1-flash` | `https://huggingface.co/internlm/Sage-S2.1-Flash` | `hf-internl` | Multi-dimensional audit evidence | 2026-12-31T17:47:58.387Z |
+| `learn-github-argoproj-argo-workflows` | `https://github.com/argoproj/argo-workflows` | `f36a86d1` | Multi-dimensional audit evidence | 2026-12-31T17:48:08.597Z |

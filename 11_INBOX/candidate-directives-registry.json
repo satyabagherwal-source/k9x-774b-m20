@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T17:32:31.570Z",
+  "last_updated": "2026-12-31T17:48:18.486Z",
   "directives": [
     {
       "id": "CD-001",
@@ -204183,11 +204183,11 @@
       "domain_letter": "I"
     },
     {
-      "id": "CD-DEQ9",
+      "id": "CD-XPDH",
       "directive_title": "graph): clear rebuild stale names and skip unchanged resolution sweeps",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-DEQ9-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-XPDH-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-31",
@@ -210953,6 +210953,37 @@
       "source_repo": "zvec-ai-zvec-grep",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-0C4D4D-graph-clear-rebuild-stale-names-and-skip.md",
+      "staged_date": "2026-12-31"
+    },
+    {
+      "id": "CD-XI4N",
+      "directive_title": "release leaked semaphore slots and fix lock queue races",
+      "source_repo": "argoproj/argo-workflows",
+      "source_commit": "f36a86d1",
+      "staged_file": "11_INBOX/candidate-directives/CD-XI4N-release-leaked-semaphore-slots-and-fix-lock-queue-races.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-31",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-XN0V",
+      "directive_title": "sync): release leaked semaphore slots and fix lock queue races",
+      "source_repo": "argoproj-argo-workflows-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-XN0V-sync-release-leaked-semaphore-slots-and-fix-lock-queue-races.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-31",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-05F993",
+      "directive_title": "graph): clear rebuild stale names and skip unchanged resolution sweeps",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-05F993-graph-clear-rebuild-stale-names-and-skip.md",
       "staged_date": "2026-12-31"
     }
   ]

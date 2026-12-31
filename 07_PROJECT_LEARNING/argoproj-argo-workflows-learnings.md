@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md`  
 > **Source**: github ([https://github.com/argoproj/argo-workflows](https://github.com/argoproj/argo-workflows))  
-> **Source Version**: `a0b204ec`  
+> **Source Version**: `f36a86d1`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-30T07:27:57.817Z  
+> **Timestamp**: 2026-12-31T17:48:06.354Z  
 > **Learning ID**: `learn-github-argoproj-argo-workflows`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/argoproj/argo-workflows](https://github.com/argoproj/argo-workflows))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T07:27:57.808Z  
+> **Harvest Timestamp**: 2026-12-31T17:48:06.349Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1116,11 +1116,11 @@ func validateNoCycles(depGraph map[string][]string) error {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #18317** (2026-12-30): **fix(controller): stop counting deleted workflows towards retentionPolicy**
+  *Symptoms*: <!-- markdownlint-disable MD041 -- this is rendered within existing HTML, so allow starting without an H1 -->  See the [pull request guide](https://argo-workflows.readthedocs.io/en/latest/pull-requests/) for details on each item.  - [ ] Ran `make pre-commit -B` - [x] Signed-off commits with [Conventional Commit](https://www.conventionalcommits.org/en/v1.0.0/) messages - [x] PR title is a conventional commit message (it becomes the release notes entry) - [x] Unit or e2e tests cover the change - [ ] For features: an associated issue and a feature description file (`make feature-new`) - [x] Opened as draft; will mark "Ready for review" once builds are green  Fixes #14081  ### Motivation  With `retentionPolicy` set, the controller can delete workflows before the limit is reached.  The GC controller keeps the completed workflows of each phase in a heap and deletes the oldest one when the heap is over the limit. It adds workflows on informer add and update events but has no delete handler. A workflow removed by something else (a CronWorkflow history limit, a TTL, `argo delete`) stays in the heap and still counts, so an older workflow that should have been kept is deleted instead.  A failed workflow that is retried has the same problem: it keeps counting as failed after it is running again.  ### Modifications  Added a `DeleteFunc` to the retention event handler, which takes the workflow out of the heap. The filter only passes completed workflows, so client-go also calls it when a wo
+
 - **Issue #18294** (2026-12-28): **Unknown field not rejected**
   *Symptoms*: ### Pre-requisites  - [x] I have double-checked my configuration - [x] I have tested with the `:latest` image tag (i.e. `quay.io/argoproj/workflow-controller:latest`) and can confirm the issue still exists on `:latest`. If not, I have explained why, **in detail**, in my description below. - [x] I have searched existing issues and could not find a match for this bug - [ ] I'd like to contribute the fix myself (see [contributing guide](https://github.com/argoproj/argo-workflows/blob/main/docs/CONTRIBUTING.md))  ### What happened? What did you expect to happen?  Problem: I created a new WorkflowTemplate with this yaml spec:  ```yaml apiVersion: argoproj.io/v1alpha1 kind: WorkflowTemplate metadata:   name: cowsay-template-2   namespace: argo spec:   entrypoint: cowsay   templates:     - name: cowsay       parameters:       - name: message       # parameter declaration       container:         image: rancher/cowsay         command: ["cowsay"]         args: ["{{inputs.parameters.message}}"] ```  I applied this manifest with `kubectl apply`  And the WorkflowTemplate object has been correctly created:  ``` apiVersion: argoproj.io/v1alpha1 kind: WorkflowTemplate metadata:   annotations:     kubectl.kubernetes.io/last-applied-configuration: |       {"apiVersion":"argoproj.io/v1alpha1","kind":"WorkflowTemplate","metadata":{"annotations":{},"name":"cowsay-template-2","namespace":"argo"},"spec":{"entrypoint":"cowsay","templates":[{"container":{"args":["{{inputs.parameters.message}}"],"com
-
-- **Issue #18280** (2026-12-26): **fix(ui): sync cron workflow list filters to URL query params**
-  *Symptoms*: See the [pull request guide](https://argo-workflows.readthedocs.io/en/latest/pull-requests/) for details on each item.  - [ ] Ran `make pre-commit -B` - [x] Signed-off commits with [Conventional Commit](https://www.conventionalcommits.org/en/v1.0.0/) messages - [x] PR title is a conventional commit message (it becomes the release notes entry) - [x] Unit or e2e tests cover the change - [ ] For features: an associated issue and a feature description file (`make feature-new`) - [x] Opened as draft; will mark "Ready for review" once builds are green  Fixes #13168  ### Motivation  CronWorkflow list label and state filters were not reflected in the URL, so filtered views could not be shared or restored after refresh. WorkflowTemplate and Workflow lists already sync their filters; the CronWorkflow list was the remaining slice.  ### Modifications  - Initialise CronWorkflow list labels from repeated `label` query params and state from `state` query params (defaulting to Running + Suspended). - Sync label/state/sidePanel filters back to the URL, mirroring the workflow-template list. - Preserve repeated `extraSearchParams` in `historyUrl` by appending instead of setting, so multiple labels are not collapsed. - Add a Jest unit test covering repeated extra search parameters.  ### Verification  Added a Jest unit test in `ui/src/shared/history.test.ts` for repeated extra search parameters. Local test/lint run pending; CI will be the first full check. No Playwright spec added yet.  ### Docum
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1137,305 +1137,616 @@ func validateNoCycles(depGraph map[string][]string) error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a0b204ec` (2026-12-29)
-**Commit Message**: fix(controller): do not recreate terminal pods awaiting task results (#17506)
+### Incident Patch 1: `46dd13da` (2026-12-30)
+**Commit Message**: fix(sync): release leaked semaphore slots and fix lock queue races (#17964)
 
-Signed-off-by: Kanishk Singh <[REDACTED_EMAIL]>
+Signed-off-by: ZeroOps <[REDACTED_EMAIL]>
 
-**File**: `workflow/controller/container_set_template.go` (modified, +2/-0)
+**File**: `pkg/apis/workflow/v1alpha1/workflow_types.go` (modified, +11/-10)
 ```diff
-@@ -11,6 +11,8 @@ func (woc *wfOperationCtx) executeContainerSet(ctx context.Context, nodeName str
- 	node, err := woc.wf.GetNodeByName(nodeName)
- 	if err != nil {
- 		_, node = woc.initializeExecutableNode(ctx, nodeName, wfv1.NodeTypePod, templateScope, tmpl, orgTmpl, opts.boundaryID, wfv1.NodePending, opts.nodeFlag, tmpl.IsDaemon())
-+	} else if !node.Pending() {
-+		return node, nil
+@@ -602,25 +602,22 @@ func (w *Workflow) GetSemaphoreKeys() []string {
+ 	if w.Spec.WorkflowTemplateRef == nil {
+ 		templates = w.Spec.Templates
+ 		if w.Spec.Synchronization != nil {
+-			for _, configMapRef := range w.Spec.Synchronization.getSemaphoreConfigMapRefs() {
+-				key := fmt.Sprintf("%s/%s", namespace, configMapRef.Name)
++			for _, key := range w.Spec.Synchronization.getSemaphoreConfigMapKeys(namespace) {
+ 				keyMap[key] = true
+ 			}
+ 		}
+ 	} else if w.Status.StoredWorkflowSpec != nil {
+ 		templates = w.Status.StoredWorkflowSpec.Templates
+ 		if w.Status.StoredWorkflowSpec.Synchronization != nil {
+-			for _, configMapRef := range w.Status.StoredWorkflowSpec.Synchronization.getSemaphoreConfigMapRefs() {
+-				key := fmt.Sprintf("%s/%s", namespace, configMapRef.Name)
++			for _, key := range w.Status.StoredWorkflowSpec.Synchronization.getSemaphoreConfigMapKeys(namespace) {
+ 				keyMap[key] = true
+ 			}
+ 		}
  	}
- 	includeScriptOutput, err := woc.includeScriptOutput(ctx, nodeName, opts.boundaryID)
- 	if err != nil {
+ 
+ 	for _, tmpl := range templates {
+ 		if tmpl.Synchronization != nil {
+-			for _, configMapRef := range tmpl.Synchronization.getSemaphoreConfigMapRefs() {
+-				key := fmt.Sprintf("%s/%s", namespace, configMapRef.Name)
++			for _, key := range tmpl.Synchronization.getSemaphoreConfigMapKeys(namespace) {
+ 				keyMap[key] = true
+ 			}
+ 		}
+@@ -1969,14 +1966,18 @@ type Synchronization struct {
+ 	Mutexes []*Mutex `json:"mutexes,omitempty" protobuf:"bytes,4,opt,name=mutexes"`
+ }
+ 
+-func (s *Synchronization) getSemaphoreConfigMapRefs() []*apiv1.ConfigMapKeySelector {
+-	selectors := make([]*apiv1.ConfigMapKeySelector, 0)
++func (s *Synchronization) getSemaphoreConfigMapKeys(defaultNamespace string) []string {
++	keys := make([]string, 0)
+ 	for _, semaphore := range s.Semaphores {
+ 		if semaphore.ConfigMapKeyRef != nil {
+-			selectors = append(selectors, semaphore.ConfigMapKeyRef)
++			namespace := semaphore.Namespace
++			if namespace == "" {
++				namespace = defaultNamespace
++			}
++			keys = append(keys, fmt.Sprintf("%s/%s", namespace, semaphore.ConfigMapKeyRef.Name))
+ 		}
+ 	}
+-	return selectors
++	return keys
+ }
+ 
+ type SyncDatabaseRef struct {
 ```
 
-**File**: `workflow/controller/deleted_pod_regression_test.go` (added, +132/-0)
+**File**: `pkg/apis/workflow/v1alpha1/workflow_types_test.go` (modified, +9/-0)
 ```diff
-@@ -0,0 +1,132 @@
+@@ -1179,6 +1179,15 @@ func TestWorkflow_GetSemaphoreKeys(t *testing.T) {
+ 	assert.Contains(keys, "test/template")
+ 	assert.Contains(keys, "test/template-b")
+ 	assert.Contains(keys, "test/template1")
++
++	wf.Status.StoredWorkflowSpec.Synchronization.Semaphores[0].Namespace = "other"
++	wf.Status.StoredWorkflowSpec.Templates[0].Synchronization.Semaphores[1].Namespace = "other"
++	keys = wf.GetSemaphoreKeys()
++	assert.Len(keys, 4)
++	assert.Contains(keys, "other/test")
++	assert.Contains(keys, "test/template")
++	assert.Contains(keys, "other/template-b")
++	assert.Contains(keys, "test/template1")
+ }
+ 
+ func TestTemplate_IsMainContainerNamed(t *testing.T) {
+```
+
+**File**: `workflow/controller/controller.go` (modified, +15/-1)
+```diff
+@@ -688,14 +688,28 @@ func (wfc *WorkflowController) initManagers(ctx context.Context) error {
+ 	// possibly acquired by someone else since). The database is the source of
+ 	// truth, so these workflows must not keep running on a hold it does not
+ 	// back: fail them; persistUpdates releases any locks they still hold.
++	failed := make(map[string]bool)
+ 	for _, stale := range staleHolds {
+ 		woc := newWorkflowOperationCtx(ctx, stale.WF, wfc)
+ 		wocCtx := logging.WithLogger(ctx, woc.log)
+ 		wocCtx = woc.markWorkflowFailed(wocCtx, fmt.Sprintf("Failed to re-establish synchronization lock at controller startup: %s", stale.Reason))
+ 		woc.persistUpdates(wocCtx)
++		if !woc.reapplyFailed && woc.wf.Status.Fulfilled() && !reconciliationNeeded(woc.wf) {
++			failed[woc.wf.Namespace+"/"+woc.wf.Name] = true
++		}
+ 	}
+ 
+-	if err := wfc.throttler.Init(wfList.Items); err != nil {
++	// Workflows saved as failed above are completed, so nothing would ever remove
++	// them from the throttler: leave them out rather than count them as running.
++	// One that still needs artifact cleanup keeps its slot so the cleanup is not
++	// held back by admission, and is removed once the cleanup is done.
++	running := make([]wfv1.Workflow, 0, len(wfList.Items))
++	for _, wf := range wfList.Items {
++		if !failed[wf.Namespace+"/"+wf.Name] {
++			running = append(running, wf)
++		}
++	}
++	if err := wfc.throttler.Init(running); err != nil {
+ 		return err
+ 	}
+ 
+```
+
+**File**: `workflow/controller/controller_stale_hold_test.go` (added, +113/-0)
+```diff
+@@ -0,0 +1,113 @@
++//go:build !windows
++
 +package controller
 +
 +import (
++	"errors"
 +	"testing"
++	"time"
 +
 +	"github.com/stretchr/testify/assert"
 +	"github.com/stretchr/testify/require"
 +	apiv1 "k8s.io/api/core/v1"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	"k8s.io/apimachinery/pkg/runtime"
++	k8stesting "k8s.io/client-go/testing"
 +
++	"github.com/argoproj/argo-workflows/v4/config"
 +	wfv1 "github.com/argoproj/argo-workflows/v4/pkg/apis/workflow/v1alpha1"
++	fakewfclientset "github.com/argoproj/argo-workflows/v4/pkg/client/clientset/versioned/fake"
++	sqldbtest "github.com/argoproj/argo-workflows/v4/test/util/sqldb"
 +	"github.com/argoproj/argo-workflows/v4/util/logging"
++	"github.com/argoproj/argo-workflows/v4/workflow/common"
++	"github.com/argoproj/argo-workflows/v4/workflow/sync"
 +)
 +
-+// TestDeletedRunningPodDoesNotRestart verifies that incomplete task results do
-+// not turn a deleted pod into an implicit retry, with or without a retry policy.
-+func TestDeletedRunningPodDoesNotRestart(t *testing.T) {
-+	for _, tc := range []struct {
-+		name         string
-+		retry        bool
-+		dag          bool
-+		containerSet bool
++// A Running workflow whose database mutex hold is gone at startup is failed by
++// initManagers. Once that is saved it is completed, so nothing ever removes it
++// from the throttler: it must not be counted as running, or it holds a
++// parallelism slot for good. If the save fails it is still running and must
++// keep its slot, as must a failed workflow that still needs artifact cleanup.
++func TestInitManagersStaleHoldParallelism(t *testing.T) {
++	ctx := logging.TestContext(t.Context())
++	dbCfg := sqldbtest.Postgres(ctx, t)
++
++	for name, tt := range map[string]struct {
++		saveFails     bool
++		artifactGC    bool
++		otherAdmitted bool
 +	}{
-+		{name: "steps-without-retry"},
-+		{name: "steps-with-retry", retry: true},
-+		{name: "dag-without-retry", dag: true},
-+		{name: "dag-with-retry", retry: true, dag: true},
-+		{name: "container-set", containerSet: true},
++		"Saved":           {saveFails: false, otherAdmitted: true},
++		"SaveFailed":      {saveFails: true, otherAdmitted: false},
++		"SavedArtifactGC": {saveFails: false, artifactGC: true, otherAdmitted: false},
 +	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			t.Setenv("RECENTLY_STARTED_POD_DURATION", "") // Use the default informer grace period.
-+			ctx := logging.TestContext(t.Context())
++		t.Run(name, func(t *testing.T) {
++			cancel, controller := newController(ctx, func(c *WorkflowController) {
++				c.Config.Parallelism = 1
++				c.namespace = "default"
++			})
++			defer cancel()
++
++			_, err := controller.kubeclientset.CoreV1().Secrets(controller.namespace).Create(ctx, &apiv1.Secret{
++				ObjectMeta: metav1.ObjectMeta{Name: "sync-db"},
++				Data:       map[string][]byte{"username": []byte(sqldbtest.Username), "password": []byte(sqldbtest.Password)},
++			}, metav1.CreateOptions{})
++			require.NoError(t, err)
++			pgCfg := *dbCfg.PostgreSQL
++			pgCfg.UsernameSecret = apiv1.SecretKeySelector{LocalObjectReference: apiv1.LocalObjectReference{Name: "sync-db"}, Key: "username"}
++			pgCfg.PasswordSecret = apiv1.SecretKeySelector{LocalObjectReference: apiv1.LocalObjectReference{Name: "sync-db"}, Key: "password"}
++			syncCfg := &config.SyncConfig{ControllerName: "test-" + name, DBConfig: config.DBConfig{PostgreSQL: &pgCfg}}
++			controller.syncManager, err = sync.NewLockManager(ctx, controller.kubeclientset, controller.namespace, syncCfg, getSyncLimitFunc(ctx, controller.kubeclientset), func(string) {}, workflowExistenceFunc, true)
++			require.NoError(t, err)
++
++			// The workflow records a hold on a database mutex that the database
++			// does not have, as when the hold expired while no controller ran.
 +			wf := wfv1.MustUnmarshalWorkflow(`
-+apiVersion: argoproj.io/v1alpha1
-+kind: Workflow
 +metadata:
-+  name: deleted-running-pod
++  name: stale-wf
 +  namespace: default
++  labels:
++    workflows.argoproj.io/phase: Running
 +spec:
 +  entrypoint: main
-+  onExit: exit
 +  templates:
-+  - name: main
-+    steps:
-+    - - name: run
-+        template: work
-+  - name: work
-+    container:
-+      image: argoproj/argosay:v2
-+      command: [echo]
-+  - name: exit
-+    container:
-+      image: argoproj/argosay:v2
-+      command: [echo]
++    - name: main
++      container:
++        image: my-image
++status:
++  phase: Running
++  synchronization:
++    mutex:
++      holding:
++        - mutex: default/Database/my-mutex
++          holder: default/stale-wf
 +`)
-+			if tc.dag {
-+				wf.Spec.Templates[0].Steps = nil
-+				wf.Spec.Templates[0].DAG = &wfv1.DAGTemplate{Tasks: []wfv1.DAGTask{{Name: "run", Template: "work"}}}
++			if tt.artifactGC {
++				wf.Finalizers = []string{common.FinalizerArtifactGC}
 +			}
-+			if tc.containerSet {
-+				work := &wf.Spec.Templates[1]
-+				work.Container.Name = "main"
-+				work.ContainerSet = &wfv1.ContainerSetTemplate{
-+					Containers: []wfv1.ContainerNode{{Container: *work.Container}},
-+				}
-+				work.Container = nil
-+			}
-+			if tc.retry {
-+				wf.Spec.Templates[1].RetryStrategy = &wfv1.RetryStrategy{RetryPolicy: wfv1.RetryPolicyOnError}
-+			}
-+			cancel, controller := newController(ctx, wf)
-+			defer cancel()
-+			woc := r4Operate(t, ctx, controller, wf)
-+			pods, err := listPods(ctx, woc)
++			_, err = controller.wfclientset.ArgoprojV1alpha1().Workflows("default").Create(ctx, wf, metav1.CreateOptions{})
 +			require.NoError(t, err)
-+			require.Len(t, pods.Items, 1)
-+			nodeID := woc.nodeID(&pods.Items[0])
-+			makePodsPhase(ctx, woc, apiv1.PodRunning, r4IncompleteTaskResult(ctx, t))
-+			woc = r4Operate(t, ctx, controller, woc.wf)
-+			require.Equal(t, wfv1.NodeRunning, woc.wf.Status.Nodes[nodeID].Phase)
-+			deletePods(ctx, woc)
-+
-+			woc = r4Operate(t, ctx, controller, woc.wf)
-+			pods, err = listPods(ctx, woc)
-+			require.NoError(t, err)
-+			require.Empty(t, pods.Items, "must not recreate a running attempt during the grace period")
-+			require.Equal(t, wfv1.NodeRunning, woc.wf.Status.Nodes[nodeID].Phase)
-+
-+			// Expire the grace period without sleeping.
-+			t.Setenv("RECENTLY_STARTED_POD_DURATION", "0s")
-+			woc = r4Operate(t, ctx, controller, woc.wf)
-+			pods, err = listPods(ctx, woc)
-+			require.NoError(t, err)
-+			require.Empty(t, pods.Items, "must wait for task results instead of recreating the attempt")
-+			node := woc.wf.Status.Nodes[nodeID]
-+			assert.Equal(t, wfv1.NodeError, node.Phase)
-+			assert.Equal(t, "pod deleted", node.Message)
-+			assert.False(t, node.Fulfilled())
-+			if tc.containerSet {
-+				child, childErr := woc.wf.GetNodeByName(node.Name + ".main")
-+				require.NoError(t, childErr)
-+				assert.Equal(t, wfv1.NodeError, child.Phase)
++			if tt.saveFails {
++				controller.wfclientset.(*fakewfclientset.Clientset).PrependReactor("update", "workflows", func(k8stesting.Action) (bool, runtime.Object, error) {
++					return true, nil, errors.New("connection reset by peer")
++				})
 +			}
 +
-+			// Allow the existing missing-pod reconciliation to finish the attempt.
-+			woc = r4Operate(t, ctx, controller, woc.wf)
-+			pods, err = listPods(ctx, woc)
++			controller.throttler = controller.newThrottler()
++			require.NoError(t, controller.initManagers(ctx))
++
++			saved, err := controller.wfclientset.ArgoprojV1alpha1().Workflows("default").Get(ctx, "stale-wf", metav1.GetOptions{})
 +			require.NoError(t, err)
-+			require.Len(t, pods.Items, 1)
-+			if tc.retry {
-+				assert.NotEqual(t, nodeID, woc.nodeID(&pods.Items[0]), "a configured retry must use a new attempt")
-+				makePodsPhase(ctx, woc, apiv1.PodSucceeded)
-+				woc = r4Operate(t, ctx, controller, woc.wf)
-+			}
-+			exitNode, err := woc.wf.GetNodeByName(woc.wf.Name + ".onExit")
-+			require.NoError(t, err, "exit handler must run")
-+			assert.Equal(t, wfv1.NodePending, exitNode.Phase)
-+			makePodsPhase(ctx, woc, apiv1.PodSucceeded)
-+			woc = r4Operate(t, ctx, controller, woc.wf)
-+			assert.True(t, woc.wf.Status.Phase.Completed())
-+			if tc.retry {
-+				assert.Equal(t, wfv1.WorkflowSucceeded, woc.wf.Status.Phase)
++			if tt.saveFails {
++				require.Equal(t, wfv1.WorkflowRunning, saved.Status.Phase)
 +			} else {
-+				assert.Equal(t, wfv1.NodeError, woc.wf.Status.Nodes[nodeID].Phase)
-+				expected := wfv1.WorkflowFailed
-+				if tc.dag {
-+					expected = wfv1.WorkflowError
-+				}
-+				assert.Equal(t, expected, woc.wf.Status.Phase)
++				require.Equal(t, wfv1.WorkflowFailed, saved.Status.Phase)
 +			}
++
++			// With parallelism 1, another workflow is admitted only if the stale
++			// workflow does not hold the slot.
++			controller.throttler.Add("default/other-wf", 0, time.Now())
++			assert.Equal(t, tt.otherAdmitted, controller.throttler.Admit("default/other-wf"))
 +		})
 +	}
 +}
 ```
 
-**File**: `workflow/controller/engine_regression_r4_test.go` (modified, +41/-80)
+**File**: `workflow/sync/database_semaphore.go` (modified, +4/-0)
 ```diff
-@@ -1263,11 +1263,9 @@ func r4CompleteTaskResult(ctx context.Context, t *testing.T, woc *wfOperationCtx
- 	})
- }
- 
--// TestRegressionR4_C11_ItemPodDeleted: the running pod of item A(0:p) is
--// deleted. Only Pending items and running nested DAG/Steps items were
--// dispatched again, so the item's pod was never recreated: A(0:p) ended Error
--// "pod deleted", B was Omitted and the workflow ended Error. Base re-enters
--// every unfinished item on each reconcile, recreates the pod and Succeeds.
-+// TestRegressionR4_C11_ItemPodDeleted verifies that
-+// a deleted DAG item does not restart without a retry policy;
-+// its dependent is omitted after the other item completes.
- func TestRegressionR4_C11_ItemPodDeleted(t *testing.T) {
- 	t.Setenv("RECENTLY_STARTED_POD_DURATION", "0")
- 	ctx := logging.TestContext(t.Context())
-@@ -1288,29 +1286,18 @@ func TestRegressionR4_C11_ItemPodDeleted(t *testing.T) {
- 	for range 3 {
- 		op()
+@@ -237,6 +237,10 @@ func (s *databaseSemaphore) addToQueue(ctx context.Context, holderKey string, pr
+ 		Time:       creationTime,
  	}
--	require.Contains(t, r4PodNodeNames(ctx, t, woc), lost, "the deleted item's pod was not recreated")
--
--	r4SetPodsPhase(t, ctx, woc, apiv1.PodRunning, r4PodForNode(lost))
--	op()
--	for _, name := range []string{lost, other} {
--		r4CompleteTaskResult(ctx, t, woc, name)
--		r4SetPodsPhase(t, ctx, woc, apiv1.PodSucceeded, r4PodForNode(name), withExitCode(0))
--	}
--	for range 2 {
--		op()
--	}
--	r4SetPodsPhase(t, ctx, woc, apiv1.PodSucceeded, r4PodForNode(b))
--	for range 2 {
-+	require.NotContains(t, r4PodNodeNames(ctx, t, woc), lost, "a deleted attempt must not restart without a retry policy")
-+	r4CompleteTaskResult(ctx, t, woc, other)
-+	r4SetPodsPhase(t, ctx, woc, apiv1.PodSucceeded, r4PodForNode(other), withExitCode(0))
-+	for range 3 {
- 		op()
- 	}
--
--	for _, name := range []string{lost, b} {
--		n, err := woc.wf.GetNodeByName(name)
--		if assert.NoError(t, err, name) {
--			assert.Equal(t, wfv1.NodeSucceeded, n.Phase, name)
--		}
--	}
--	assert.Equal(t, wfv1.WorkflowSucceeded, woc.wf.Status.Phase, "nodes left unfulfilled: %v", r4Unfulfilled(woc))
-+	n, err := woc.wf.GetNodeByName(lost)
-+	require.NoError(t, err)
-+	assert.Equal(t, wfv1.NodeError, n.Phase)
-+	assert.Equal(t, "pod deleted", n.Message)
-+	assert.Equal(t, wfv1.NodeOmitted, r4NodePhase(woc, b))
-+	assert.Equal(t, wfv1.WorkflowError, woc.wf.Status.Phase)
+ 	err = s.queries.AddToQueue(ctx, record)
++	// A retry after a lost reply can hit the row the first attempt already inserted
++	if sqldb.IsDuplicateKey(err) {
++		return nil
++	}
+ 	return err
  }
  
- const r4C26ItemsSuspendSteps = `
-@@ -4962,11 +4949,9 @@ spec:
- 	assert.Equal(t, wfv1.WorkflowFailed, woc.wf.Status.Phase)
- }
- 
--// TestRegressionR4_C10_LeafAfterDependencyPodLost: the running pod of leaf a
--// is deleted: its node goes Error "pod deleted" with its task result
--// unsynced, so it has not finished, and the pod is recreated. The DAG waits
--// for it, as main's did. HEAD read the transient Error as final and ended the
--// workflow Error while a's new pod ran and Succeeded.
-+// TestRegressionR4_C10_LeafAfterDependencyPodLost verifies that
-+// a deleted leaf ends the DAG in Error
-+// after its dependency succeeds.
- func TestRegressionR4_C10_LeafAfterDependencyPodLost(t *testing.T) {
- 	t.Setenv("RECENTLY_STARTED_POD_DURATION", "0")
- 	ctx := logging.TestContext(t.Context())
-@@ -5005,25 +4990,13 @@ spec:
- 	r4SetPodsPhase(t, ctx, woc, apiv1.PodRunning, r4PodForNode(a), r4IncompleteTaskResult(ctx, t))
- 	op()
- 	r4DeletePod(ctx, t, woc, a)
--	for range 3 {
--		op()
--		dagNode, err := woc.wf.GetNodeByName("r4-c10-chain")
--		require.NoError(t, err)
--		assert.Equal(t, wfv1.NodeRunning, dagNode.Phase, "the DAG while a's pod is recreated")
--	}
--	require.Contains(t, r4PodNodeNames(ctx, t, woc), a, "the deleted pod was not recreated")
--
--	r4SetPodsPhase(t, ctx, woc, apiv1.PodRunning, r4PodForNode(a))
--	op()
--	r4CompleteTaskResult(ctx, t, woc, a)
--	r4SetPodsPhase(t, ctx, woc, apiv1.PodSucceeded, r4PodForNode(a), withExitCode(0))
- 	for range 3 {
- 		op()
- 	}
--	n, err := woc.wf.GetNodeByName(a)
--	require.NoError(t, err)
--	assert.Equal(t, wfv1.NodeSucceeded, n.Phase)
--	assert.Equal(t, wfv1.WorkflowSucceeded, woc.wf.Status.Phase, "message %q", woc.wf.Status.Message)
-+	require.NotContains(t, r4PodNodeNames(ctx, t, woc), a)
-+	assert.Equal(t, wfv1.NodeSucceeded, r4NodePhase(woc, gen))
-+	assert.Equal(t, wfv1.NodeError, r4NodePhase(woc, a))
-+	assert.Equal(t, wfv1.WorkflowError, woc.wf.Status.Phase)
- }
- 
- // TestRegressionR4_C71_ContinueOnMissingOutputWithFailedSibling: B references
-@@ -5224,12 +5197,10 @@ func r4NodePhase(woc *wfOperationCtx, name string) wfv1.NodePhase {
- 	return ""
- }
- 
--// TestRegressionR4_C9_SingleStepForceDeletedRerunSucceeds: a's running pod
--// vanishes before its task result is complete: a is Error "pod deleted" but
--// has not finished, and its pod is recreated. Its StepGroup waits for the
--// re-run, as main's did; HEAD recorded the group Failed on the transient
--// Error and the workflow ended Failed although the re-run Succeeded.
--func TestRegressionR4_C9_SingleStepForceDeletedRerunSucceeds(t *testing.T) {
-+// TestRegressionR4_C9_SingleStepForceDeletedFails verifies that
-+// a deleted step without a retry policy fails
-+// its group and does not start the next group.
-+func TestRegre
 ```
 
-**File**: `workflow/controller/operator.go` (modified, +8/-0)
+**File**: `workflow/sync/database_semaphore_test.go` (modified, +37/-0)
 ```diff
-@@ -3477,6 +3477,14 @@ func (woc *wfOperationCtx) executeContainer(ctx context.Context, nodeName string
- 	if pool.Pooled(tmpl) {
- 		return woc.executePooled(ctx, node, templateScope, *tmpl.Container, tmpl, orgTmpl, opts)
- 	}
-+	// A missing pod can leave its node Running during the informer grace
-+	// period or terminal with an incomplete task result. Never recreate it.
-+	// A later reconcile finishes the attempt when its task result completes
-+	// or, if its pod is gone, in the missing-pod check. Only then does the
-+	// retry policy apply.
-+	if !node.Pending() {
-+		return node, nil
-+	}
+@@ -1,6 +1,8 @@
+ package sync
  
- 	// Check if the output of this container is referenced elsewhere in the Workflow. If so, make sure to include it during
- 	// execution.
+ import (
++	"context"
++	"fmt"
+ 	"runtime"
+ 	"testing"
+ 	"time"
+@@ -183,6 +185,41 @@ func TestDifferentSemaphoreDBSemaphore(t *testing.T) {
+ 	}
+ }
+ 
++// replayedInsertQueries runs AddToQueue twice, as SessionProxy.With does when
++// the reply to an applied insert is lost and the statement is run again.
++type replayedInsertQueries struct {
++	syncdb.SyncQueries
++}
++
++func (q *replayedInsertQueries) AddToQueue(ctx context.Context, record *syncdb.StateRecord) error {
++	if err := q.SyncQueries.AddToQueue(ctx, record); err != nil {
++		return err
++	}
++	if err := q.SyncQueries.AddToQueue(ctx, record); err != nil {
++		return fmt.Errorf("operation failed after reconnection: %w", err)
++	}
++	return nil
++}
++
++// TestAddToQueueReplayedInsertDBSemaphore tests that a replayed queue insert leaves the workflow waiting in the queue
++func TestAddToQueueReplayedInsertDBSemaphore(t *testing.T) {
++	ctx := logging.TestContext(t.Context())
++	for _, dbType := range testDBTypes {
++		t.Run(string(dbType), func(t *testing.T) {
++			nextWorkflow := func(key string) {}
++			s, _, deferfunc := createTestDatabaseSemaphore(ctx, t, "bar", "foo", 1, 0, nextWorkflow, dbType)
++			defer deferfunc()
++			s.queries = &replayedInsertQueries{SyncQueries: s.queries}
++
++			require.NoError(t, s.addToQueue(ctx, "foo/wf-01", 0, time.Now()))
++
++			pending, err := s.getCurrentPending(ctx)
++			require.NoError(t, err)
++			assert.Equal(t, []string{"foo/wf-01"}, pending)
++		})
++	}
++}
++
+ // TestMutexAndSemaphoreWithSameName tests that a mutex and semaphore with the same name don't interfere with each other
+ func TestMutexAndSemaphoreWithSameName(t *testing.T) {
+ 	ctx := logging.TestContext(t.Context())
+```
+
+**File**: `workflow/sync/semaphore.go` (modified, +2/-2)
+```diff
+@@ -209,8 +209,8 @@ func isSameWorkflowNodeKeys(firstKey, secondKey string) bool {
+ 	if len(firstItems) != len(secondItems) {
+ 		return false
+ 	}
+-	// compare workflow name
+-	return firstItems[1] == secondItems[1]
++	// compare workflow namespace and name
++	return workflowKey(firstKey) == workflowKey(secondKey)
+ }
+ 
+ // checkAcquire examines if tryAcquire would succeed
+```
+
+**File**: `workflow/sync/semaphore_test.go` (modified, +2/-0)
+```diff
+@@ -90,6 +90,8 @@ func TestIsSameWorkflowNodeKeys(t *testing.T) {
+ 	assert.False(t, isSameWorkflowNodeKeys(nodeWf1key1, nodeWf2key1))
+ 	assert.False(t, isSameWorkflowNodeKeys(wfkey1, wfkey2))
+ 	assert.True(t, isSameWorkflowNodeKeys(nodeWf2key1, nodeWf2key2))
++	assert.False(t, isSameWorkflowNodeKeys("ns1/wf-1", "ns2/wf-1"))
++	assert.False(t, isSameWorkflowNodeKeys("ns1/wf-1/node-1", "ns2/wf-1/node-2"))
+ }
+ 
+ // testTryAcquireSemaphore tests the tryAcquire method for one semaphore implementation
+```
+
+---
+
+### Incident Patch 2: `e58750c6` (2026-12-30)
+**Commit Message**: fix(controller): reject a synchronization block with no lock name (#16890)
+
+Signed-off-by: youdie006 <[REDACTED_EMAIL]>
+Co-authored-by: youdie006 <[REDACTED_EMAIL]>
+
+**File**: `workflow/sync/lock_name.go` (modified, +15/-2)
+```diff
+@@ -81,14 +81,24 @@ func getMutexLockName(mtx *v1alpha1.Mutex, wfNamespace string) *lockName {
+ }
+ 
+ func (i *syncItem) lockName(wfNamespace string) (*lockName, error) {
++	var ln *lockName
+ 	switch {
+ 	case i.semaphore != nil:
+-		return getSemaphoreLockName(i.semaphore, wfNamespace)
++		var err error
++		ln, err = getSemaphoreLockName(i.semaphore, wfNamespace)
++		if err != nil {
++			return nil, err
++		}
+ 	case i.mutex != nil:
+-		return getMutexLockName(i.mutex, wfNamespace), nil
++		ln = getMutexLockName(i.mutex, wfNamespace)
+ 	default:
+ 		return nil, fmt.Errorf("cannot get lockName if not semaphore or mutex")
+ 	}
++	// String panics for a name that DecodeLockName does not accept
++	if err := ln.validate(); err != nil {
++		return nil, err
++	}
++	return ln, nil
+ }
+ 
+ func DecodeLockName(ctx context.Context, name string) (LockName, error) {
+@@ -145,6 +155,9 @@ func (ln *lockName) validate() error {
+ 	if ln.kind == lockKindConfigMap && ln.key == "" {
+ 		return errors.New(errors.CodeBadRequest, "Invalid lock key: Key is missing for ConfigMap lock")
+ 	}
++	if strings.Contains(ln.namespace, "/") || ln.kind == lockKindConfigMap && strings.Contains(ln.resourceName+ln.key, "/") {
++		return errors.New(errors.CodeBadRequest, "Invalid lock key: \"/\" is not allowed in a namespace, ConfigMap name or key")
++	}
+ 	return nil
+ }
+ 
+```
+
+**File**: `workflow/sync/lock_name_test.go` (modified, +41/-0)
+```diff
+@@ -6,6 +6,7 @@ import (
+ 
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
++	"k8s.io/client-go/kubernetes/fake"
+ 
+ 	"github.com/argoproj/argo-workflows/v4/util/logging"
+ )
+@@ -168,3 +169,43 @@ func TestNeedDBSession(t *testing.T) {
+ 		})
+ 	}
+ }
++
++func TestTryAcquireInvalidLockName(t *testing.T) {
++	tests := map[string]struct {
++		sync    string
++		wantErr string
++	}{
++		"mutex without a name":              {`    mutexes: [{namespace: default}]`, "ResourceName is missing"},
++		"database mutex without a name":     {`    mutexes: [{database: true}]`, "ResourceName is missing"},
++		"semaphore without a ConfigMap":     {`    semaphores: [{configMapKeyRef: {key: workflow}}]`, "ResourceName is missing"},
++		"semaphore without a key":           {`    semaphores: [{configMapKeyRef: {name: my-config}}]`, "Key is missing"},
++		"database semaphore without a key":  {`    semaphores: [{database: {}}]`, "ResourceName is missing"},
++		"semaphore without a reference":     {`    semaphores: [{}]`, "without a ConfigMapRef or Database"},
++		"slash in the ConfigMap name":       {`    semaphores: [{configMapKeyRef: {name: my/config, key: workflow}}]`, `"/" is not allowed`},
++		"slash in the ConfigMap key":        {`    semaphores: [{configMapKeyRef: {name: my-config, key: a/b}}]`, `"/" is not allowed`},
++		"slash in the namespace":            {`    mutexes: [{name: test, namespace: a/b}]`, `"/" is not allowed`},
++		"slash in the name of a mutex":      {`    mutexes: [{name: a/b}]`, ""},
++		"mutex with a name and a namespace": {`    mutexes: [{name: test, namespace: other}]`, ""},
++	}
++	for name, tt := range tests {
++		t.Run(name, func(t *testing.T) {
++			ctx := logging.TestContext(t.Context())
++			kube := fake.NewClientset()
++			syncManager, err := NewLockManager(ctx, kube, "", nil, GetSyncLimitFunc(kube), func(string) {}, WorkflowExistenceFunc, false)
++			require.NoError(t, err)
++
++			wf := templatedWorkflow("one", tt.sync)
++			var acquired bool
++			require.NotPanics(t, func() {
++				acquired, _, _, _, err = syncManager.TryAcquire(ctx, wf, "", wf.Spec.Synchronization)
++			})
++			if tt.wantErr != "" {
++				require.ErrorContains(t, err, "requested configuration is invalid")
++				require.ErrorContains(t, err, tt.wantErr)
++				return
++			}
++			require.NoError(t, err)
++			assert.True(t, acquired)
++		})
++	}
++}
+```
+
+---
+
+### Incident Patch 3: `f36a86d1` (2026-12-30)
+**Commit Message**: fix(controller): stop counting deleted workflows towards retentionPolicy (#18317)
+
+Signed-off-by: Harjot Singh <[REDACTED_EMAIL]>
+
+**File**: `workflow/gccontroller/gc_controller.go` (modified, +14/-1)
+```diff
+@@ -21,6 +21,7 @@ import (
+ 	wfv1 "github.com/argoproj/argo-workflows/v4/pkg/apis/workflow/v1alpha1"
+ 	wfclientset "github.com/argoproj/argo-workflows/v4/pkg/client/clientset/versioned"
+ 	commonutil "github.com/argoproj/argo-workflows/v4/util"
++	informerutil "github.com/argoproj/argo-workflows/v4/util/informer"
+ 	"github.com/argoproj/argo-workflows/v4/util/logging"
+ 	"github.com/argoproj/argo-workflows/v4/workflow/common"
+ 	"github.com/argoproj/argo-workflows/v4/workflow/metrics"
+@@ -89,7 +90,7 @@ func NewController(ctx context.Context, wfClientset wfclientset.Interface, wfInf
+ 
+ 	_, err = wfInformer.AddEventHandler(cache.FilteringResourceEventHandler{
+ 		FilterFunc: func(obj any) bool {
+-			un, ok := obj.(*unstructured.Unstructured)
++			un, ok := informerutil.Untombstone(obj).(*unstructured.Unstructured)
+ 			return ok && common.IsDone(un)
+ 		},
+ 		Handler: cache.ResourceEventHandlerFuncs{
+@@ -99,6 +100,8 @@ func NewController(ctx context.Context, wfClientset wfclientset.Interface, wfInf
+ 			AddFunc: func(obj any) {
+ 				controller.retentionEnqueue(ctx, obj)
+ 			},
++			// also called when a completed workflow is retried, as it no longer passes the filter
++			DeleteFunc: controller.retentionDequeue,
+ 		},
+ 	})
+ 	if err != nil {
+@@ -129,6 +132,16 @@ func (c *Controller) retentionEnqueue(ctx context.Context, obj any) {
+ 	}
+ }
+ 
++// retentionDequeue stops counting a workflow towards the retention policy.
++func (c *Controller) retentionDequeue(obj any) {
++	key, _ := cache.DeletionHandlingMetaNamespaceKeyFunc(obj)
++	c.orderedQueueLock.Lock()
++	defer c.orderedQueueLock.Unlock()
++	for _, queue := range c.orderedQueue {
++		queue.Remove(key)
++	}
++}
++
+ func (c *Controller) Run(ctx context.Context, workflowGCWorkers int) error {
+ 	defer runtimeutil.HandleCrash()
+ 	defer c.workqueue.ShutDown()
+```
+
+**File**: `workflow/gccontroller/gc_controller_test.go` (modified, +54/-0)
+```diff
+@@ -15,13 +15,17 @@ import (
+ 	"k8s.io/apimachinery/pkg/runtime/schema"
+ 	k8stesting "k8s.io/client-go/testing"
+ 	"k8s.io/client-go/tools/cache"
++	fcache "k8s.io/client-go/tools/cache/testing"
+ 	"k8s.io/client-go/util/workqueue"
+ 	testingclock "k8s.io/utils/clock/testing"
+ 
++	"github.com/argoproj/argo-workflows/v4/config"
+ 	wfv1 "github.com/argoproj/argo-workflows/v4/pkg/apis/workflow/v1alpha1"
+ 	fakewfclientset "github.com/argoproj/argo-workflows/v4/pkg/client/clientset/versioned/fake"
++	testutil "github.com/argoproj/argo-workflows/v4/test/util"
+ 	"github.com/argoproj/argo-workflows/v4/util/logging"
+ 	"github.com/argoproj/argo-workflows/v4/util/telemetry"
++	"github.com/argoproj/argo-workflows/v4/workflow/common"
+ 	"github.com/argoproj/argo-workflows/v4/workflow/metrics"
+ 	"github.com/argoproj/argo-workflows/v4/workflow/util"
+ )
+@@ -330,3 +334,53 @@ status:
+ 	assert.Equal(t, "5", *got.ResourceVersion)
+ 	assert.Eventually(t, func() bool { return controller.workqueue.Len() == 1 }, 5*time.Second, 10*time.Millisecond, "looked at again")
+ }
++
++// A workflow which something else deleted, or which was retried, must not use up the retention limit.
++func TestRetentionCountsOnlyCompletedWorkflows(t *testing.T) {
++	completed := func(name string, age time.Duration) *unstructured.Unstructured {
++		un := testutil.MustUnmarshalUnstructured("@testdata/succeeded-workflow.yaml")
++		un.SetName(name)
++		un.SetCreationTimestamp(metav1.NewTime(time.Now().Add(-age)))
++		return un
++	}
++	tests := map[string]func(source *fcache.FakeControllerSource, un *unstructured.Unstructured){
++		"Deleted": func(source *fcache.FakeControllerSource, un *unstructured.Unstructured) {
++			source.Delete(un)
++		},
++		"DeletedDuringWatchGap": func(source *fcache.FakeControllerSource, un *unstructured.Unstructured) {
++			source.DeleteDropWatch(un)
++			source.ResetWatch()
++		},
++		"Retried": func(source *fcache.FakeControllerSource, un *unstructured.Unstructured) {
++			un.SetLabels(map[string]string{common.LabelKeyCompleted: "false", common.LabelKeyPhase: "Running"})
++			source.Modify(un)
++		},
++	}
++	for name, stopCounting := range tests {
++		t.Run(name, func(t *testing.T) {
++			ctx := logging.TestContext(t.Context())
++			source := fcache.NewFakeControllerSource()
++			informer := cache.NewSharedIndexInformer(source, &unstructured.Unstructured{}, 0, nil)
++			policy := &config.RetentionPolicy{Completed: 2, Failed: 0}
++			controller := NewController(ctx, fakewfclientset.NewClientset(), informer, newTTLController(t).metrics, policy, nil)
++			go informer.Run(ctx.Done())
++
++			source.Add(completed("oldest", 3*time.Hour))
++			source.Add(completed("middle", 2*time.Hour))
++			require.Eventually(t, func() bool { return len(informer.GetStore().ListKeys()) == 2 }, 10*time.Second, 10*time.Millisecond)
++			stopCounting(source, completed("middle", 2*time.Hour))
++			require.Eventually(t, func() bool {
++				obj, exists, _ := informer.GetStore().GetByKey("default/middle")
++				return !exists || !common.IsDone(obj.(*unstructured.Unstructured))
++			}, 10*time.Second, 10*time.Millisecond)
++			source.Add(completed("newest", time.Hour))
++
++			// events are handled in order, so this is queued only once "newest" has been counted
++			failed := completed("failed", time.Hour)
++			failed.SetLabels(map[string]string{common.LabelKeyCompleted: "true", common.LabelKeyPhase: "Failed"})
++			source.Add(failed)
++			key, _ := controller.workqueue.Get()
++			assert.Equal(t, "default/failed", key, "no succeeded workflow is over the limit")
++		})
++	}
++}
+```
+
+**File**: `workflow/gccontroller/heap.go` (modified, +14/-0)
+```diff
+@@ -1,7 +1,10 @@
+ package gccontroller
+ 
+ import (
++	"container/heap"
++
+ 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
++	"k8s.io/client-go/tools/cache"
+ )
+ 
+ // Heap is the interface for a GC heap (implements heap.Interface)
+@@ -11,6 +14,8 @@ type Heap interface {
+ 	Swap(i, j int)
+ 	Push(x any)
+ 	Pop() any
++	// Remove removes the workflow with the given namespace/name, if it is in the heap
++	Remove(key string)
+ }
+ 
+ type gcHeap struct {
+@@ -47,3 +52,12 @@ func (h *gcHeap) Pop() any {
+ 	delete(h.dedup, x.GetName())
+ 	return x
+ }
++
++func (h *gcHeap) Remove(key string) {
++	for i, un := range h.heap {
++		if cache.MetaObjectToName(un).String() == key {
++			heap.Remove(h, i)
++			return
++		}
++	}
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #18317** (2026-12-30): fix(controller): stop counting deleted workflows towards retentionPolicy (@imharjot)
 - **PR #18280** (closed): fix(ui): sync cron workflow list filters to URL query params (@surajjoshie)
 - **PR #18273** (closed): chore(deps): update dependency minimatch to v11.0.31 (main) - autoclosed (@renovate[bot])
 - **PR #18267** (2026-12-26): docs: remove archived Kaniko from Docker-in-Docker alternatives (@garrett-serviss)
 - **PR #18262** (closed): chore(deps): update dependency webpack to v5.114.3 (main) (@renovate[bot])
 - **PR #18260** (2026-12-24): chore(deps): update codecov/codecov-action action to v7.2.0 (main) (@renovate[bot])
-- **PR #18259** (2026-12-23): test(sync): add the fixtures TestUnusedLocksAreDroppedFromMap needs on 4.1 (@Joibel)
 
 ---
 
@@ -1455,29 +1766,47 @@ Signed-off-by: Kanishk Singh <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. controller): do not recreate terminal pods awaiting task results
+## X. sync): release leaked semaphore slots and fix lock queue races
 
 **RULE**:
-When implementing operations in `workflow/controller/container_set_template.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-workflows. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/apis/workflow/v1alpha1/workflow_types.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-workflows. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a0b204ec`: controller): do not recreate terminal pods awaiting task results. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `46dd13da`: sync): release leaked semaphore slots and fix lock queue races. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `workflow/controller/container_set_template.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/apis/workflow/v1alpha1/workflow_types.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	} else if !node.Pending() {
-		return node, nil
+			for _, key := range w.Spec.Synchronization.getSemaphoreConfigMapKeys(namespace) {
+			for _, key := range w.Status.StoredWorkflowSpec.Synchronization.getSemaphoreConfigMapKeys(namespace) {
+			for _, key := range tmpl.Synchronization.getSemaphoreConfigMapKeys(namespace) {
+func (s *Synchronization) getSemaphoreConfigMapKeys(defaultNamespace string) []string {
+	keys := make([]string, 0)
+			namespace := semaphore.Namespace
+			if namespace == "" {
+				namespace = defaultNamespace
+			}
+			keys = append(keys, fmt.Sprintf("%s/%s", namespace, semaphore.ConfigMapKeyRef.Name))
+	return keys
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+			for _, configMapRef := range w.Spec.Synchronization.getSemaphoreConfigMapRefs() {
+				key := fmt.Sprintf("%s/%s", namespace, configMapRef.Name)
+			for _, configMapRef := range w.Status.StoredWorkflowSpec.Synchronization.getSemaphoreConfigMapRefs() {
+				key := fmt.Sprintf("%s/%s", namespace, configMapRef.Name)
+			for _, configMapRef := range tmpl.Synchronization.getSemaphoreConfigMapRefs() {
+				key := fmt.Sprintf("%s/%s", namespace, configMapRef.Name)
+func (s *Synchronization) getSemaphoreConfigMapRefs() []*apiv1.ConfigMapKeySelector {
+	selectors := make([]*apiv1.ConfigMapKeySelector, 0)
+			selectors = append(selectors, semaphore.ConfigMapKeyRef)
+	return selectors
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a0b204ec` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `46dd13da` are properly handled with clean fallback behavior.

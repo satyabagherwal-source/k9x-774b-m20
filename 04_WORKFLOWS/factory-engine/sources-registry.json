@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-31T17:32:25.403Z",
-    "lastVerified": "2026-12-31T17:32:25.403Z",
+    "lastChecked": "2026-12-31T17:48:13.032Z",
+    "lastVerified": "2026-12-31T17:48:13.032Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -183,8 +183,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-31T16:43:34.371Z",
-    "lastVerified": "2026-12-31T16:43:34.371Z",
+    "lastChecked": "2026-12-31T17:48:09.993Z",
+    "lastVerified": "2026-12-31T17:48:09.993Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -326,9 +326,9 @@
   "openziti-zrok": {
     "name": "zrok",
     "officialUrl": "https://github.com/openziti/zrok",
-    "lastChecked": "2026-12-31T08:08:38.768Z",
+    "lastChecked": "2026-12-31T17:48:04.497Z",
     "revisionIdentifier": "0cd93b9d",
-    "lastVerified": "2026-12-31T08:08:38.768Z"
+    "lastVerified": "2026-12-31T17:48:04.497Z"
   },
   "run-llama-llama_index": {
     "name": "llama_index",
@@ -4081,9 +4081,9 @@
   "spacejam-sled": {
     "name": "sled",
     "officialUrl": "https://github.com/spacejam/sled",
-    "lastChecked": "2026-12-30T04:23:51.876Z",
+    "lastChecked": "2026-12-31T17:48:07.004Z",
     "revisionIdentifier": "e449d171",
-    "lastVerified": "2026-12-30T04:23:51.876Z"
+    "lastVerified": "2026-12-31T17:48:07.004Z"
   },
   "chmln-sd": {
     "name": "sd",
@@ -6245,9 +6245,9 @@
   "amir1376-ab-download-manager": {
     "name": "ab-download-manager",
     "officialUrl": "https://github.com/amir1376/ab-download-manager",
-    "lastChecked": "2026-12-27T14:12:31.975Z",
+    "lastChecked": "2026-12-31T17:47:59.936Z",
     "revisionIdentifier": "7d7c9362",
-    "lastVerified": "2026-12-27T14:12:31.975Z"
+    "lastVerified": "2026-12-31T17:47:59.936Z"
   },
   "camptocamp-terraboard": {
     "name": "terraboard",
@@ -6310,14 +6310,14 @@
     "officialUrl": "https://github.com/argoproj/argo-workflows",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-30T07:27:57.808Z",
-    "lastVerified": "2026-12-30T07:27:57.808Z",
+    "lastChecked": "2026-12-31T17:48:06.349Z",
+    "lastVerified": "2026-12-31T17:48:06.349Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-argoproj-argo-workflows",
-    "contentHash": "e066c2b5822eabe8a602be8517000b87af32f190b99e3ea7ee2187928c1164a3",
+    "contentHash": "1834c80c176cda3c6e3b38eba001c65396d5362b1bca22d686c04a50fb1cb098",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -6594,9 +6594,9 @@
   "alexpasmantier-television": {
     "name": "television",
     "officialUrl": "https://github.com/alexpasmantier/television",
-    "lastChecked": "2026-12-29T16:48:29.288Z",
+    "lastChecked": "2026-12-31T17:47:54.503Z",
     "revisionIdentifier": "d91ab5b6",
-    "lastVerified": "2026-12-29T16:48:29.288Z"
+    "lastVerified": "2026-12-31T17:47:54.503Z"
   },
   "hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
     "name": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
@@ -14736,6 +14736,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-minimaxai-minimax-h3-image-pe",
     "contentHash": "7b1d0ffebe7944db3c0b850ab3424e48ff91480dfd9be7cc00e97745e173e363",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-internlm-sage-s2.1-flash": {
+    "name": "internlm/Sage-S2.1-Flash",
+    "officialUrl": "https://huggingface.co/internlm/Sage-S2.1-Flash",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-31T17:47:57.100Z",
+    "lastVerified": "2026-12-31T17:47:57.100Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-internlm-sage-s2-1-flash",
+    "contentHash": "5b52be7314781b526ef4f9236cdb389ecb26910633fb60de9e72458fd2cf5c9c",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
