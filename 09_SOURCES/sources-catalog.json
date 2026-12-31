@@ -4943,10 +4943,10 @@
     "repository": "mtkennerly/ludusavi",
     "platform": "github",
     "sourceUrl": "https://github.com/mtkennerly/ludusavi",
-    "sourceVersion": "527ea154",
+    "sourceVersion": "aa81ef67",
     "license": "MIT",
-    "contentHash": "be28c74887bc4d42264caf9a9ff2b19e06c019be6ffa6876691b6b363ad98577",
-    "lastHarvestedAt": "2026-12-29T05:43:15.601Z",
+    "contentHash": "079a1dc9ee648e6d78d18b2405b7d9b73f6daacaaa8a52cf515a47c3cae5d137",
+    "lastHarvestedAt": "2026-12-31T05:53:22.620Z",
     "learningId": "learn-github-mtkennerly-ludusavi"
   },
   "nativewind-nativewind": {
@@ -7293,10 +7293,10 @@
     "repository": "alibaba/zvec",
     "platform": "github",
     "sourceUrl": "https://github.com/alibaba/zvec",
-    "sourceVersion": "12aeae8a",
+    "sourceVersion": "4f747921",
     "license": "Apache-2.0",
-    "contentHash": "dd29764142bd8a2a5adb950652c8ffd7bdbe1c21aec0ef86c81aa3593fdf3b0a",
-    "lastHarvestedAt": "2026-12-29T18:27:58.458Z",
+    "contentHash": "d97dbad7261ad09c57b1fe01d3cea8f0d809b0d167b4699af4cca4108db06dcf",
+    "lastHarvestedAt": "2026-12-31T05:53:34.932Z",
     "learningId": "learn-github-alibaba-zvec"
   },
   "zenbu-labs-terminal-browser": {

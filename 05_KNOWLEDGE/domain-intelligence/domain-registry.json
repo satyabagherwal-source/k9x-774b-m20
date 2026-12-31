@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T05:39:23.807Z",
+  "last_updated": "2026-12-31T05:53:44.662Z",
   "total_records": 5074,
   "domains": {
     "A": {
@@ -27449,8 +27449,8 @@
       "title": "Technical Construction Intelligence: alibaba/zvec Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-alibaba-zvec-technical-construction-intelligence-alibaba-zvec-core-invariants.md",
       "repository": "alibaba/zvec",
-      "content_hash": "d65efce29467de029909b354e37c6e8da49a8273fa686fbdafae4656652b60f9",
-      "created_at": "2026-12-29T18:27:59.565Z"
+      "content_hash": "73cd6c6764448c11722a1389e41da9f5f167dc76e0f13bf80d74edfdbf95d9b3",
+      "created_at": "2026-12-31T05:53:35.728Z"
     },
     "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-learnings-core-invariants",
@@ -39446,8 +39446,8 @@
       "title": "Technical Construction Intelligence: alibaba-zvec-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-alibaba-zvec-learnings-technical-construction-intelligence-alibaba-zvec-learning.md",
       "repository": "alibaba-zvec-learnings",
-      "content_hash": "44beceb36be5d206292a01bdf693a2a1e8597addff36c8d6f41d34fdb8f82e58",
-      "created_at": "2026-12-26T15:19:15.399Z"
+      "content_hash": "e5e7a6b9985501fd0048ce0c8a286437aa6b775ca0357d5a9822d5bf7750920b",
+      "created_at": "2026-12-31T05:53:42.325Z"
     },
     "domain_intelligence-research-knowledge-intelligence-thinkingmachines-inkling-2-mini-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-thinkingmachines-inkling-2-mini-core-invariants",
@@ -60996,8 +60996,8 @@
       "title": "Deployment & Operations Intelligence: mtkennerly/ludusavi Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-mtkennerly-ludusavi-deployment-operations-intelligence-mtkennerly-ludusavi-core-.md",
       "repository": "mtkennerly/ludusavi",
-      "content_hash": "9e4946a4ab3e0e6073065e7086f3dbed12951e08d240af0e2af35ab0bdf1d30c",
-      "created_at": "2026-12-29T05:43:16.621Z"
+      "content_hash": "d9a8c7271f23fc04c394d47bfc8d608dfabcf713ae1392130a0bc765786c1aca",
+      "created_at": "2026-12-31T05:53:23.431Z"
     },
     "domain_intelligence-deployment-operations-intelligence-mtkennerly-ludusavi-learnings-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-mtkennerly-ludusavi-learnings-core-invariants",
@@ -61005,8 +61005,8 @@
       "title": "Deployment & Operations Intelligence: mtkennerly-ludusavi-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-mtkennerly-ludusavi-learnings-deployment-operations-intelligence-mtkennerly-ludu.md",
       "repository": "mtkennerly-ludusavi-learnings",
-      "content_hash": "d7ebecc6f40c600590992aa73eea0f64226de176b02646b580018adc50f3c1ba",
-      "created_at": "2026-12-29T05:43:34.844Z"
+      "content_hash": "5bd2d8f5c13347a141d83137106d6f982c9fc2bdd05806002d9138a2ba3f14e7",
+      "created_at": "2026-12-31T05:53:40.263Z"
     },
     "domain_intelligence-architecture-intelligence-unsloth-qwen3-8-27b-gguf-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-unsloth-qwen3-8-27b-gguf-core-invariants",
@@ -86170,8 +86170,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "6ea0a1973c6f6b5a375e7db807e97527c4830b110d1149a4dc331586dc8646e8",
-      "created_at": "2026-12-31T04:31:54.537Z"
+      "content_hash": "13da59c76cafce7355c1c56803248260116776c5340360fbd4771ffa214f303d",
+      "created_at": "2026-12-31T05:53:44.662Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",

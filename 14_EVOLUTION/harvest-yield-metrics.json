@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T05:39:11.350Z",
-  "total_cycles_completed": 21594,
-  "total_learnings_persisted": 21594,
-  "total_rules_promoted": 18099,
+  "last_updated": "2026-12-31T05:53:34.938Z",
+  "total_cycles_completed": 21596,
+  "total_learnings_persisted": 21596,
+  "total_rules_promoted": 18101,
   "history": [
-    {
-      "timestamp": "2026-12-30T11:19:39.626Z",
-      "repository": "kubai087/kubai-icons",
-      "learningId": "learn-github-kubai087-kubai-icons",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T11:19:47.408Z",
-      "repository": "rqlite/rqlite",
-      "learningId": "learn-github-rqlite-rqlite",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-30T11:47:34.652Z",
       "repository": "sxyazi/yazi",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-31T05:39:11.350Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T05:53:22.626Z",
+      "repository": "mtkennerly/ludusavi",
+      "learningId": "learn-github-mtkennerly-ludusavi",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T05:53:34.938Z",
+      "repository": "alibaba/zvec",
+      "learningId": "learn-github-alibaba-zvec",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

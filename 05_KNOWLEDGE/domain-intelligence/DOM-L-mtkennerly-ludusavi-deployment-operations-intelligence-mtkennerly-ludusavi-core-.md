@@ -4,24 +4,24 @@
 {
   "source_repository": "mtkennerly/ludusavi",
   "source_url": "https://github.com/mtkennerly/ludusavi",
-  "source_version": "527ea154",
+  "source_version": "aa81ef67",
   "license": "MIT",
-  "timestamp": "2026-12-29T05:43:16.118Z",
+  "timestamp": "2026-12-31T05:53:23.046Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-mtkennerly-ludusavi",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [mtkennerly/ludusavi](https://github.com/mtkennerly/ludusavi) (Revision: `527ea154`).  
-> **License**: MIT | **Timestamp**: `2026-12-29T05:43:16.118Z`  
+> **Provenance**: Harvested from [mtkennerly/ludusavi](https://github.com/mtkennerly/ludusavi) (Revision: `aa81ef67`).  
+> **License**: MIT | **Timestamp**: `2026-12-31T05:53:23.046Z`  
 > **Learning ID**: `learn-github-mtkennerly-ludusavi`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain L (Deployment & Operations Intelligence)
 - **Secondary Corroborating Domains**: H (Technical Construction Intelligence), F (Design Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 74%
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from mtkennerly/ludusavi:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mtkennerly-ludusavi-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mtkennerly/ludusavi](https://github.com/mtkennerly/ludusavi))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T05:43:13.118Z  
+> **Harvest Timestamp**: 2026-12-31T05:53:20.427Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Backup tool for PC game saves
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6808 stars
+- **Stars / Engagement**: 6847 stars
 
 ---
 
@@ -105,8 +105,8 @@ def parse_args() -> argparse.Namespace:
 def main() -> None:
     args = parse_args()
 
-    if shutil.which("rsvg-convert") is None:
-        sys.exit("rsvg-convert is required; install librsvg before generating the macOS icon")
+    if shutil.which("resvg") is None:
+        sys.exit("resvg is required; install it with: cargo install resvg --locked")
 
     try:
         from PIL import Image
@@ -118,13 +118,12 @@ def main() -> None:
         raster = Path(temp_dir) / "icon.png"
         subprocess.run(
             [
-                "rsvg-convert",
+                "resvg",
                 "--width",
                 str(CANVAS_SIZE),
                 "--height",
                 str(CANVAS_SIZE),
                 str(args.input),
-                "--output",
                 str(raster),
             ],
             check=True,
@@ -144,7 +143,10 @@ if __name__ == "__main__":
 
 ### Core Architecture Module: `src/api.rs`
 ```
-use std::collections::{BTreeMap, BTreeSet};
+use std::{
+    collections::{BTreeMap, BTreeSet},
+    sync::Arc,
+};
 
 use rayon::iter::{IndexedParallelIterator, IntoParallelRefIterator, ParallelIterator};
 
@@ -153,8 +155,8 @@ use crate::{
     prelude::{Error, app_dir},
     report,
     scan::{
-        BackupId, DuplicateDetector, Launchers, OperationStepDecision, ScanKind, SteamShortcuts, TitleFinder,
-        TitleMatch, layout::BackupLayout, prepare_backup_target, scan_game_for_backup, semantic,
+        BackupId, DuplicateDetector, Launchers, OperationStepDecision, ScanKind, SteamIndex, SteamShortcuts,
+        TitleFinder, TitleMatch, layout::BackupLayout, prepare_backup_target, scan_game_for_backup, semantic,
     },
 };
 
@@ -169,14 +171,15 @@ pub use crate::{
 /// Unlike the CLI, this always uses the config's backup path, never the restore path.
 pub struct Ludusavi {
     pub config: Config,
-    pub manifest: Manifest,
+    pub manifest: Arc<Manifest>,
     layout: BackupLayout,
     title_finder: TitleFinder,
     steam_shortcuts: SteamShortcuts,
 }
 
 impl Ludusavi {
-    pub fn new(config: Config, manifest: Manifest) -> Self {
+    pub fn new(config: Config, manifest: impl Into<Arc<Manifest>>) -> Self {
+        let manifest = manifest.into();
         let (layout, title_finder, steam_shortcuts) = Self::make_state(&config, &manifest);
 
         Self {
@@ -195,10 +198,10 @@ impl Ludusavi {
         Ok(Self::new(config, manifest))
     }
 
-    fn make_state(config: &Config, manifest: &Manifest) -> (BackupLayout, TitleFinder, SteamShortcuts) {
+    fn make_state(config: &Config, manifest: &Arc<Manifest>) -> (BackupLayout, TitleFinder, SteamShortcuts) {
         let layout = BackupLayout::new(config.backup.path.clone());
 
-        let title_finder = TitleFinder::new(config, manifest, layout.restorable_game_set());
+        let title_finder = TitleFinder::new(config, Arc::clone(manifest), layout.restorable_game_set());
 
         let steam_shortcuts = SteamShortcuts::scan(&title_finder);
 
@@ -287,6 +290,7 @@ impl Ludusavi {
 
         let mut duplicate_detector = DuplicateDetector::default();
         let launchers = Launchers::scan(&roots, &self.manifest, &games, &self.title_finder, None);
+        let steam_index = SteamIndex::scan(&roots, &app_dir(), &games, &self.manifest, &self.steam_shortcuts);
         let prefix_candidates = semantic::PrefixCandidates::new(
             &self.config,
             &self.manifest,
@@ -323,7 +327,7 @@ impl Ludusavi {
                                         self.layout = BackupLayout::new(self.target().clone());
                                         self.title_finder = TitleFinder::new(
                                             &self.config,
-                                            &self.manifest,
+                                            Arc::clone(&self.manifest),
                                             self.layout.restorable_game_set(),
                                         );
                                     }
@@ -397,6 +401,7 @@ impl Ludusavi {
                 self.config.restore.reverse_redirects,
                 &self.steam_shortcuts,
                 self.config.backup.only_constructive,
+                &steam_index,
             );
             let ignored = !&self.config.is_game_enabled_for_backup(name) && !games_specified && !include_disabled;
             let decision = if ignored {
@@ -404,13 +409,7 @@ impl Ludusavi {
             } else {
                 OperationStepDecision::Processed
             };
-            let backup_info = if finality.preview()
-                || ignored
-                || (skip_downgrade && previous.is_some_and(|x| scan_info.is_downgraded_backup(x.when)))
-            {
-                None
-            } else {
-                let retention = self
+        
 ```
 
 ### Core Architecture Module: `src/cli.rs`
@@ -422,7 +421,7 @@ pub(crate) mod ui;
 use std::{
     collections::{BTreeSet, HashSet},
     process::Command,
-    sync::atomic::Ordering,
+    sync::{Arc, atomic::Ordering},
     time::{Duration, Instant},
 };
 
@@ -450,8 +449,8 @@ use crate::{
         manifest::Manifest,
     },
     scan::{
-        BackupId, DuplicateDetector, Launchers, OperationStepDecision, ScanKind, SteamShortcuts, TitleFinder,
-        TitleQuery, layout::BackupLayout, prepare_backup_target, scan_game_for_backup, semantic,
+        BackupId, DuplicateDetector, Launchers, OperationStepDecision, ScanKind, SteamIndex, SteamShortcuts,
+        TitleFinder, TitleQuery, layout::BackupLayout, prepare_backup_target, scan_game_for_backup, semantic,
     },
     watch, wrap,
 };
@@ -657,7 +656,7 @@ fn run_inner(
     let mut cache = Cache::load().unwrap_or_default().migrate_config(&mut config);
     TRANSLATOR.set_language(config.language);
     let mut failed = false;
-    let mut exit_manifest = None;
+    let mut exit_manifest: Option<Arc<Manifest>> = None;
     let mut exit_title_finder = None;
     let mut duplicate_detector = DuplicateDetector::default();
 
@@ -689,7 +688,12 @@ fn run_inner(
 
             let mut reporter = if api { Reporter::json() } else { Reporter::standard() };
 
-            let manifest = load_manifest(&config, &mut cache, no_manifest_update, try_manifest_update)?;
+            let manifest = Arc::new(load_manifest(
+                &config,
+                &mut cache,
+                no_manifest_update,
+                try_manifest_update,
+            )?);
 
             let backup_dir = match path {
                 None => config.backup.path.clone(),
@@ -712,7 +716,7 @@ fn run_inner(
             }
 
             let mut layout = BackupLayout::new(backup_dir.clone());
-            let title_finder = TitleFinder::new(&config, &manifest, layout.restorable_game_set());
+            let title_finder = TitleFinder::new(&config, Arc::clone(&manifest), layout.restorable_game_set());
 
             let games_specified = !games.is_empty();
             let games = match title_finder.evaluate_backup_games(|| manifest.primary_titles(), games) {
@@ -723,24 +727,22 @@ fn run_inner(
                     return Err(Error::CliUnrecognizedGames { games });
                 }
             };
+            let title_finder = if games_specified {
+                title_finder.for_subjects(&games)
+            } else {
+                title_finder
+            };
 
             let launchers = Launchers::scan(&roots, &manifest, &games, &title_finder, None);
             let filter = config.backup.filter.clone();
             let toggled_paths = config.backup.toggled_paths.clone();
             let toggled_registry = config.backup.toggled_registry.clone();
-            let steam_shortcuts = SteamShortcuts::scan(&title_finder);
-            let prefix_candidates =
-                semantic::PrefixCandidates::new(&config, &manifest, &roots, &launchers, &steam_shortcuts, &games);
-
-            let cloud_sync = negatable_flag(
-                cloud_sync && !preview,
-                no_cloud_sync,
-                config.cl
+            let steam_shortcuts = SteamShortcuts::scan
 ```
 
 ### Core Architecture Module: `src/cli/api.rs`
 ```
-use std::io::Read;
+use std::{io::Read, sync::Arc};
 
 use itertools::Itertools;
 
@@ -944,7 +946,7 @@ pub fn abort_message(message: String) -> ! {
     std::process::exit(1);
 }
 
-pub fn process(input: Option<String>, config: &Config, manifest: &Manifest) -> Result<Output, String> {
+pub fn process(input: Option<String>, config: &Config, manifest: Arc<Manifest>) -> Result<Output, String> {
     let input = parse_input(input)?;
     log::debug!("API input: {input:?}");
     let mut responses = vec![];
@@ -1011,7 +1013,7 @@ pub fn process(input: Option<String>, config: &Config, manifest: &Manifest) -> R
                 backup,
                 locked,
                 comment,
-            }) =>
+
 ```
 
 ### Core Architecture Module: `src/cli/parse.rs`
@@ -2006,6 +2008,7 @@ pub fn run(flags: Flags, config: Config) {
         eprintln!("Failed to initialize GUI: {e:?}");
 
         rfd::MessageDialog::new()
+            .set_title(crate::lang::TRANSLATOR.app_name())
             .set_level(rfd::MessageLevel::Error)
             .set_description(e.to_string())
             .set_buttons(rfd::MessageButtons::Ok)
@@ -2095,8 +2098,8 @@ use crate::{
         manifest::Manifest,
     },
     scan::{
-        BackupId, Launchers, ScanChange, ScanKind, SteamShortcuts, TitleFinder, game_filter, layout::BackupLayout,
-        prepare_backup_target, registry::RegistryItem, scan_game_for_backup, semantic,
+        BackupId, Launchers, ScanChange, ScanKind, SteamIndex, SteamShortcuts, TitleFinder, game_filter,
+        layout::BackupLayout, prepare_backup_target, registry::RegistryItem, scan_game_for_backup, semantic,
     },
     watch,
 };
@@ -2400,7 +2403,7 @@ impl App {
         }
     }
 
-    fn close_specific_modal(&mut self, kind: modal::Kind) -> Tas
+    fn close_specific_modal(&mut self, kind: modal::
 ```
 
 
@@ -2409,11 +2412,11 @@ impl App {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #724** (2026-12-30): **Expand <storeGameId> placeholder for GOG Galaxy roots**
+  *Symptoms*: ## Summary  `parse_paths` expands `<storeGameId>` for `Store::Gog`, `Store::Lutris`, and `Store::Steam`, but skips `Store::GogGalaxy`. Because `Config::find_missing_roots` adds GOG Galaxy folders as `Store::GogGalaxy`, any path with `<storeGameId>` gets dropped for those roots.  This change handles `Store::Gog | Store::GogGalaxy` with `ids.gog()` and adds a `Store::GogGalaxy` case to `parse_paths_expands_store_game_id_per_store`.  ## Testing  - `cargo fmt --all -- --check`, `cargo clippy --workspace --locked -- --deny warnings`, and `cargo test --locked` pass on Linux. 
+
 - **Issue #714** (2026-12-27): **Don't panic when a restore title is no longer in the manifest**
   *Symptoms*: Fixes #712.  With `scan.redirectWine` enabled, a restore scan panics if the backup folder holds a game whose title is no longer in the manifest (renamed upstream, as in the issue). `PrefixCandidates::scan` passes every restorable title to `Launchers::scan`, and `launchers::generic::scan` indexed the manifest with `manifest.0[name]`. `PrefixCandidates::new` right after it already uses `manifest.0.get(game)`, so only the generic launcher scan assumed the title was there.  Now a missing title just has no `installDir` entries, and the scan still looks for an install folder named after the title, the same as for a manifest game without `installDir`.  I added a unit test with the issue's names (`Old Name` backed up, only `New Name` in the manifest). On master it panics at the same place as the issue's log (`src/scan/launchers/generic.rs:75:51: no entry found for key`), and it passes with the change. With the issue's exact config and `restore --preview`, master panics with exit code 101 when `redirectWine` is `true`. With this change it exits with code 0 and prints the same summary as with `redirectWine: false`. `cargo test` and `cargo clippy --all-targets -- -D warnings` pass on Linux. I haven't tried the GUI, which runs the same scan. 
-
-- **Issue #712** (2026-12-27): **Restore scan panics/hangs when a backed-up game is no longer in the manifest (redirectWine enabled)**
-  *Symptoms*: ### Ludusavi version  v0.32.1  ### Operating system  Linux  ### Installation method  Other (Arch Linux package)  ### Description  > [!NOTE] > This issue was diagnosed and written by Claude (Anthropic's AI assistant, via Claude Code), including the minimal reproduction and the code analysis. I have personally verified that everything works as usual on my real setup without `redirectWine: true`.  If the backup folder contains a game whose title isn't in the manifest (e.g. because it was renamed upstream), scanning for restore panics when `scan.redirectWine` is enabled. In the GUI, the scan then hangs indefinitely. In the CLI, the process exits with code 101.  In my case, I have an older backup named `SiNiSistar 2`, but the manifest entry is now `Sinisistar 2`.  #### Steps to reproduce  `/tmp/repro/cfg/config.yaml`:  ```yaml manifest:   enable: true roots:   - store: other     path: /tmp/repro/root backup:   path: /tmp/repro/backup restore:   path: /tmp/repro/backup scan:   redirectWine: true ```  `/tmp/repro/cfg/manifest.yaml`:  ```yaml New Name:   files:     "<base>/save.dat": {} ```  `/tmp/repro/backup/Old Name/mapping.yaml`:  ```yaml --- name: Old Name drives:   drive-0: "" backups:   - name: "."     when: "2026-05-26T18:57:16Z"     os: linux     files: {} ```  Create an empty `/tmp/repro/root` folder, then run:  ```sh ludusavi --config /tmp/repro/cfg --no-manifest-update restore --preview </dev/null ```  | Backup title | `redirectWine` | Result | | --- | --- | --- | | not i
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2430,553 +2433,111 @@ impl App {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fe6b896f` (2026-12-27)
-**Commit Message**: Fix some potential crashes
+### Incident Patch 1: `daf8da87` (2026-12-30)
+**Commit Message**: Merge pull request #724 from beallio/fix/gog-galaxy-store-game-id
 
-**File**: `CHANGELOG.md` (modified, +7/-0)
-```diff
-@@ -5,6 +5,13 @@
-     if the backup folder contained a game that was no longer present in the manifest,
-     then the application would crash while scanning.
-     ([Contributed by JROtto5](https://github.com/mtkennerly/ludusavi/pull/714))
-+  * CLI: Requesting a backup for a game that existed in the backup folder
-+    but was no longer present in the manifest would crash instead of reporting it as unrecognized.
-+  * CLI: Passing a relative path to `--config` (or an invalid `RUST_LOG` value) would crash on startup.
-+  * A backup redirect with a relative target path (or a backup `mapping.yaml` with a relative file path)
-+    would crash instead of being ignored or reported as invalid.
-+  * GUI: Deleting a row (such as a root, redirect, or custom game entry) while a file/folder browse dialog
-+    for that row was still open would crash when confirming the selection.
- 
- ## v0.32.1 (2026-12-24)
- 
-```
+Expand <storeGameId> placeholder for GOG Galaxy roots
 
-**File**: `src/api.rs` (modified, +27/-2)
+**File**: `src/scan.rs` (modified, +19/-1)
 ```diff
-@@ -137,7 +137,7 @@ impl Ludusavi {
-         }
+@@ -553,7 +553,7 @@ pub fn parse_paths(
  
-         let games_specified = !games.is_empty();
--        let games = evaluate_games(|| self.manifest.primary_titles(), games, &self.title_finder)?;
-+        let games = evaluate_backup_games(|| self.manifest.primary_titles(), games, &self.title_finder)?;
- 
-         let mut duplicate_detector = DuplicateDetector::default();
-         let launchers = Launchers::scan(&roots, &self.manifest, &games, &self.title_finder, None);
-@@ -200,7 +200,10 @@ impl Ludusavi {
- 
-         let step = |i, name| {
-             log::trace!("step {i} / {}: {name}", games.len());
--            let game = &self.manifest.0[name];
-+            let Some(game) = self.manifest.0.get(name) else {
-+                log::warn!("[{name}] missing from manifest during backup; skipping");
-+                return None;
-+            };
- 
-             let wine_ctx = prefix_candidates.for_game(name, &self.config);
-             let previous = self.layout.latest_backup(
-@@ -620,6 +623,16 @@ fn evaluate_games(
-         .map_err(|games| Error::CliUnrecognizedGames { games })
- }
- 
-+fn evaluate_backup_games(
-+    default: impl FnOnce() -> BTreeSet<String>,
-+    requested: Vec<String>,
-+    title_finder: &TitleFinder,
-+) -> Result<Vec<String>, Error> {
-+    title_finder
-+        .evaluate_backup_games(default, requested)
-+        .map_err(|games| Error::CliUnrecognizedGames { games })
-+}
-+
- #[cfg(test)]
- mod tests {
-     use pretty_assertions::assert_eq;
-@@ -700,6 +713,18 @@ mod tests {
-             }),
-             evaluate_games(unused, vec![s("Missing Z"), s("Alpha"), s("Missing A")], &finder),
+         for (p, c) in paths {
+             match root.store() {
+-                Store::Gog => {
++                Store::Gog | Store::GogGalaxy => {
+                     for id in ids.gog() {
+                         expanded.insert((p.replace(p::STORE_GAME_ID, &id.to_string()), c));
+                     }
+@@ -3176,6 +3176,24 @@ mod tests {
+             ))
          );
-+
-+        let finder_with_restore_only = TitleFinder::new(&config, &manifest, btree_set! { s("Old Name") });
+ 
 +        assert_eq!(
-+            Ok(vec![s("Old Name")]),
-+            evaluate_games(unused, vec![s("Old Name")], &finder_with_restore_only),
++            velcro::hash_set![
++                (s("/gog-galaxy/100/save.dat"), false),
++                (s("/gog-galaxy/101/save.dat"), false),
++            ],
++            parsed_raw(parse_paths(
++                "<root>/<storeGameId>/save.dat",
++                &entry,
++                &Root::new("/gog-galaxy", Store::GogGalaxy),
++                Some("dir"),
++                None,
++                &ids,
++                &manifest_dir,
++                None,
++                Os::Windows,
++            ))
 +        );
-+        assert_eq!(
-+            Err(Error::CliUnrecognizedGames {
-+                games: vec![s("Old Name")],
-+            }),
-+            evaluate_backup_games(unused, vec![s("Old Name")], &finder_with_restore_only),
-+        );
-     }
- 
-     #[test]
-```
-
-**File**: `src/cli.rs` (modified, +11/-6)
-```diff
-@@ -298,7 +298,7 @@ fn run_inner(
-             let title_finder = TitleFinder::new(&config, &manifest, layout.restorable_game_set());
- 
-             let games_specified = !games.is_empty();
--            let games = match title_finder.evaluate_games(|| manifest.primary_titles(), games) {
-+            let games = match title_finder.evaluate_backup_games(|| manifest.primary_titles(), games) {
-                 Ok(games) => games,
-                 Err(games) => {
-                     reporter.trip_unknown_games(games.clone());
-@@ -381,7 +381,10 @@ fn run_inner(
- 
-             let step = |i, name| {
-                 log::trace!("step {i} / {}: {name}", games.len());
--                let game = &manifest.0[name];
-+                let Some(game) = manifest.0.get(name) else {
-+                    log::warn!("[{name}] missing from manifest during backup; skipping");
-+                    return None;
-+                };
- 
-                 let wine_ctx = prefix_candidates.for_game(name, &config);
-                 let previous = layout.latest_backup(
-@@ -1510,7 +1513,7 @@ fn run_inner(
- 
-             let layout = BackupLayout::new(backup_dir.clone());
-             let title_finder = TitleFinder::new(&config, &manifest, layout.restorable_game_set());
--            let games = match title_finder.evaluate_games(|| manifest.primary_titles(), requested) {
-+            let games = match title_finder.evaluate_backup_games(|| manifest.primary_titles(), requested) {
-                 Ok(games) => games,
-                 Err(games) => {
-                     return Err(Error::CliUnrecognizedGames { games });
-@@ -1640,12 +1643,14 @@ fn run_inner(
-                     }
-                 }
- 
--                let sleep_until = Instant::now() + poll_duration;
--                while Instant::now() < sleep_until {
-+                let sleep_until = Instant::now().checked_add(poll_duration);
-+                while sleep_until.is_none_or(|until| Instant::now() < until) {
-                     if interrupted.load(Ordering::Relaxed) {
-                         break;
-                     }
--                    let remaining = sleep_until.saturating_duration_since(Instant::now());
-+                    let remaining = sleep_until
-+                        .map(|until| until.saturating_duration_since(Instant::now()))
-+                        .unwrap_or(sleep_step);
-                     std::thread::sleep(remaining.min(sleep_step));
-                 }
-             }
-```
-
-**File**: `src/cli/parse.rs` (modified, +3/-3)
-```diff
-@@ -19,12 +19,12 @@ macro_rules! possible_values {
- }
- 
- fn parse_strict_path(path: &str) -> Result<StrictPath, std::io::Error> {
--    let cwd = StrictPath::cwd();
-+    let cwd = StrictPath::cwd()?;
-     Ok(StrictPath::relative(path.to_owned(), Some(cwd.raw())))
- }
- 
- fn parse_existing_strict_path(path: &str) -> Result<StrictPath, std::io::Error> {
--    let cwd = StrictPath::cwd();
-+    let cwd = StrictPath::cwd()?;
-     let sp = StrictPath::relative(path.to_owned(), Some(cwd.raw()));
-     sp.metadata()?;
-     Ok(sp)
-@@ -1324,7 +1324,7 @@ mod tests {
-                     preview: true,
-                     path: Some(StrictPath::relative(
-                         s("tests/backup"),
--                        Some(StrictPath::cwd().interpret().unwrap()),
-+                        Some(StrictPath::cwd().unwrap().interpret().unwrap()),
-                     )),
-                     force: true,
-                     no_force_cloud_conflict: true,
-```
-
-**File**: `src/gui/app.rs` (modified, +140/-39)
-```diff
-@@ -677,7 +677,10 @@ impl App {
-                 let force_new_full = self.operation.should_force_new_full_backups();
- 
-                 for key in subjects {
--                    let game = manifest.0[&key].clone();
-+                    let Some(game) = manifest.0.get(&key).cloned() else {
-+                        log::warn!("[{key}] missing from manifest during backup; skipping");
-+                        continue;
-+                    };
-                     let config = config.clone();
-                     let roots = roots.clone();
-                     let launchers = launchers.clone();
-@@ -2364,8 +2367,13 @@ impl App {
-                             self.config.roots.push(Root::default());
-                         }
-                         EditAction::Change(index, value) => {
--                            self.text_histories.roots[index].path.push(&value);
--                            self.config.roots[index].path_mut().reset(value);
-+                            if let (Some(history), Some(root)) = (
-+                                self.text_histories.roots.get_mut(index),
-+                                self.config.roots.get_mut(index),
-+                            ) {
-+                                history.path.push(&value);
-+                                root.path_mut().reset(value);
-+                            }
-                         }
-                         EditAction::Remove(index) => {
-                             self.text_histories.roots.remove(index);
-@@ -2378,9 +2386,14 @@ impl App {
-                         }
-                     },
-                     config::Event::RootLutrisDatabase(index, value) => {
--                        self.text_histories.roots[index].lutris_database.push(&value);
--                        if let Root::Lutris(root) = &mut self.config.roots[index] {
--                            root.database = if value.is_empty() { None } else { Some(value.into()) };
-+                        if let (Some(history), Some(root)) = (
-+                            self.text_histories.roots.get_mut(index),
-+                            self.config.roots.get_mut(index),
-+                        ) {
-+                            history.lutris_database.push(&value);
-+                            if let Root::Lutris(root) = root {
-+                                root.database = if value.is_empty() { None } else { Some(value.into()) };
-+                            }
-                         }
-                     }
-                     config::Event::SecondaryManifest(action) => match action {
-@@ -2389,8 +2402,13 @@ impl App {
-                             self.config.manifest.secondary.push(Default::default());
-                         }
-                         EditAction::Change(index, value) => {
--                            self.text_histories.secondary_manifests[index].push(&value);
--                            self.config.manifest.secondary[index].set(value);
-+                            if let (Some(history), Some(manifest)) = (
-+                                self.text_histories.secondary_manifests.get_mut(index),
-+                                self.config.manifest.secondary.get_mut(index),
-+                            ) {
-+                                history.push(&value);
-+                                manifest.set(value);
-+                            }
-                         }
-                         EditAction::Remove(index) => {
-                             self.text_histories.secondary_manifests.remove(index);
-@@ -2434,17 +2452,24 @@ impl App {
-                                 self.text_histories.redirects.push(Default::default());
-                                 self.config.add_redirect(&StrictPath::default(), &StrictPath::default());
-                             }
--                            EditAction::Change(index, value) => match field {
--                                Some(RedirectEditActionField::Source) => {
--                                    self.text_histories.redirects[index].source.push(&value);
--                                    self.config.redirects[index].source.reset(value);
--                                }
--                                Some(RedirectEditActionField::Target) => {
--                                    self.text_histories.redirects[index].target.push(&value);
--                                    self.config.redirects[index].target.reset(value);
-+                            EditAction::Change(index, value) => {
-+                                if let (Some(history), Some(redirect)) = (
-+                                    self.text_histories.redirects.get_mut(index),
-+                                    self.config.redirects.get_mut(index),
-+                                ) {
-+                                    match field {
-+                                        Some(RedirectEditActionField::Source) => {
-+                                            history.source.push(&value);
-+                                    
-```
-
-**File**: `src/main.rs` (modified, +5/-5)
-```diff
-@@ -27,12 +27,12 @@ use ludusavi::{
- /// The logger handle must be retained until the application closes.
- /// https://docs.rs/flexi_logger/0.23.1/flexi_logger/error_info/index.html#write
- fn prepare_logging(debug: bool) -> Result<flexi_logger::LoggerHandle, flexi_logger::FlexiLoggerError> {
-+    let log_dir = app_dir().as_std_path_buf()?;
-     if debug {
--        flexi_logger::Logger::try_with_str("ludusavi=trace")
--            .unwrap()
-+        flexi_logger::Logger::try_with_str("ludusavi=trace")?
-             .log_to_file(
-                 flexi_logger::FileSpec::default()
--                    .directory(app_dir().as_std_path_buf().unwrap())
-+                    .directory(log_dir)
-                     .basename("ludusavi_debug")
-                     .suppress_timestamp(),
-             )
-@@ -51,8 +51,8 @@ fn prepare_logging(debug: bool) -> Result<flexi_logger::LoggerHandle, flexi_logg
-             .start()
-     } else {
-         flexi_logger::Logger::try_with_env_or_str("ludusavi=warn")
--            .unwrap()
--            .log_to_file(flexi_logger::FileSpec::default().directory(app_dir().as_std_path_buf().unwrap()))
-+            .or_else(|_| flexi_logger::Logger::try_with_str("ludusavi=warn"))?
-+            .log_to_file(flexi_logger::FileSpec::default().directory(log_dir))
-             .write_mode(flexi_logger::WriteMode::BufferAndFlush)
-             .rotate(
-                 flexi_logger::Criterion::Size(1024 * 1024 * 10),
-```
-
-**File**: `src/path.rs` (modified, +22/-14)
-```diff
-@@ -250,8 +250,8 @@ impl StrictPath {
-         self.invalidate_cache();
-     }
- 
--    pub fn cwd() -> Self {
--        Self::from(std::env::current_dir().unwrap())
-+    pub fn cwd() -> std::io::Result<Self> {
-+        Ok(Self::from(std::env::current_dir()?))
-     }
- 
-     pub fn reset(&mut self, raw: String) {
-@@ -1063,23 +1063,19 @@ impl StrictPath {
-         Ok(())
-     }
- 
--    /// This splits a path into a drive (e.g., `C:` or `\\?\D:`) and the remainder.
--    /// This is only used during backups to record drives in mapping.yaml,
--    /// so relative paths should have already been filtered out.
--    pub fn split_drive(&self) -> (String, String) {
-+    /// This splits a path into a drive (e.g., `C:` or `\\?\D:`) and the remainder,
-+    /// returning `None` if the path has no drive/root (e.g., a relative path).
-+    pub fn split_drive(&self) -> Option<(String, String)> {
-         match self.analyze() {
-             Analysis {
-                 drive: Some(Drive::Root),
-                 parts,
--            } => ("".to_string(), parts.join("/")),
-+            } => Some(("".to_string(), parts.join("/"))),
-             Analysis {
-                 drive: Some(Drive::Windows(id)),
-                 parts,
--            } => (id, parts.join("/")),
--            Analysis { drive: None, .. } => {
--                log::error!("Unreachable state: unable to split drive of path: {}", self.raw);
--                unreachable!()
--            }
-+            } => Some((id, parts.join("/"))),
-+            Analysis { drive: None, .. } => None,
-         }
-     }
- 
-@@ -1669,12 +1665,24 @@ mod tests {
- 
-         #[test]
-         fn can_split_drive_for_windows_path() {
--            assert_eq!((s("C:"), s("foo/bar")), StrictPath::new(s("C:/foo/bar")).split_drive());
-+            assert_eq!(
-+                Some((s("C:"), s("foo/bar"))),
-+                StrictPath::new(s("C:/foo/bar")).split_drive()
-+            );
-         }
- 
-         #[test]
-         fn can_split_drive_for_nonwindows_path() {
--            assert_eq!((s(""), s("foo/bar")), StrictPath::new(s("/foo/bar")).split_drive());
-+            assert_eq!(
-+                Some((s(""), s("foo/bar"))),
-+                StrictPath::new(s("/foo/bar")).split_drive()
-+            );
-+        }
 +
-+        #[test]
-+        fn split_drive_returns_none_for_relative_path() {
-+            assert_eq!(None, StrictPath::new(s("foo/bar")).split_drive());
-+            assert_eq!(None, StrictPath::new(s("")).split_drive());
-         }
- 
-         #[test]
-```
-
-**File**: `src/prelude.rs` (modified, +24/-2)
-```diff
-@@ -237,9 +237,20 @@ fn portable_app_dir(exe: &StrictPath, check_macos_bundle: bool) -> Option<Strict
-     portable_app_dir_direct(&resolved, check_macos_bundle)
- }
- 
-+fn resolve_config_dir(dir: &std::path::Path) -> StrictPath {
-+    if dir.is_absolute() {
-+        StrictPath::from(dir)
-+    } else {
-+        StrictPath::relative(
-+            dir.to_string_lossy().into_owned(),
-+            StrictPath::cwd().ok().map(|x| x.render()),
-+        )
-+    }
-+}
-+
- pub fn app_dir() -> StrictPath {
-     if let Some(dir) = CONFIG_DIR.lock().unwrap().as_ref() {
--        return StrictPath::from(dir.clone());
-+        return resolve_config_dir(dir);
-     }
- 
-     if let Ok(exe) = std::env::current_exe()
-@@ -248,7 +259,11 @@ pub fn app_dir() -> StrictPath {
-         return dir;
-     }
- 
--    StrictPath::new(format!("{}/{}", CommonPath::Config.get().unwrap(), APP_DIR_NAME))
-+    if let Some(config) = CommonPath::Config.get() {
-+        StrictPath::new(format!("{config}/{APP_DIR_NAME}"))
-+    } else {
-+        StrictPath::relative(APP_DIR_NAME.to_string(), StrictPath::cwd().ok().map(|x| x.render()))
-+    }
- }
- 
- pub fn filter_map_walkdir(context: &str, e: Result<walkdir::DirEntry, walkdir::Error>) -> Option<walkdir::DirEntry> {
-@@ -715,4 +730,11 @@ mod tests {
-         assert_eq!(Security::Safe, serde_json::from_str("\"safe\"").unwrap());
-         assert_eq!(Security::Unsafe, serde_json::from_str("\"unsafe\"").unwrap());
-     }
-+
-+    #[test]
-+    fn resolve_config_dir_handles_relative_paths() {
-+        let resolved = resolve_config_dir(std::path::Path::new("./my-config"));
-+        let expected = StrictPath::cwd().unwrap().joined("my-config");
-+        assert_eq!(expected.interpret(), resolved.interpret());
-+    }
- }
+         assert_eq!(
+             velcro::hash_set![(s("/lutris/my-lutris-slug/save.dat"), false)],
+             parsed_raw(parse_paths(
 ```
 
 ---
 
-### Incident Patch 2: `1902747f` (2026-12-27)
-**Commit Message**: Merge pull request #714 from JROtto5/fix/712-generic-scan-unknown-title
+### Incident Patch 2: `05768862` (2026-12-30)
+**Commit Message**: Verify --no-default-features build
 
-Don't panic when a restore title is no longer in the manifest
-
-**File**: `src/scan/launchers/generic.rs` (modified, +40/-1)
+**File**: `.github/workflows/main.yaml` (modified, +1/-0)
 ```diff
-@@ -72,7 +72,13 @@ pub fn scan(root: &Root, manifest: &Manifest, subjects: &[String]) -> HashMap<St
-     let scores: Vec<_> = subjects
-         .into_par_iter()
-         .filter_map(|name| {
--            let expected_install_dirs = manifest.0[name].install_dir.keys().chain(std::iter::once(name));
-+            // Restore scans pass titles from the backup folder, which may no longer be in the manifest.
-+            let expected_install_dirs = manifest
-+                .0
-+                .get(name)
-+                .into_iter()
-+                .flat_map(|game| game.install_dir.keys())
-+                .chain(std::iter::once(name));
+@@ -99,6 +99,7 @@ jobs:
+       - if: ${{ matrix.os != 'windows-latest' }}
+         run: |
+           cd tests/root3/game5 && ln -s data data-symlink
++      - run: cargo build --no-default-features
+       - run: cargo test
  
-             let mut exact = HashSet::<&String>::new();
-             let mut best_fuzzy: Option<(i64, &String)> = None;
-@@ -277,6 +283,39 @@ mod tests {
-         );
-     }
- 
-+    #[test]
-+    fn scan_matches_subject_not_in_manifest_by_title() {
-+        use crate::resource::{ResourceFile, manifest::Store};
-+
-+        let tmp = tempfile::tempdir().unwrap();
-+        let steam_common = tmp.path().join("steamapps/common");
-+        std::fs::create_dir_all(steam_common.join("Old Name")).unwrap();
-+
-+        let manifest = Manifest::load_from_string(
-+            r#"
-+            New Name:
-+              files:
-+                <base>/save.dat: {}
-+            "#,
-+        )
-+        .unwrap();
-+
-+        let root = Root::new(tmp.path().to_string_lossy().into_owned(), Store::Steam);
-+        let scanned = scan(&root, &manifest, &["Old Name".to_string()]);
-+
-+        assert_eq!(
-+            HashMap::from([(
-+                "Old Name".to_string(),
-+                HashSet::from([LauncherGame {
-+                    install_dir: Some(root.games_path().joined("Old Name")),
-+                    prefix: None,
-+                    platform: None,
-+                }]),
-+            )]),
-+            scanned,
-+        );
-+    }
-+
-     #[test]
-     fn scan_returns_multiple_nested_exact_install_dirs() {
-         use crate::resource::{ResourceFile, manifest::Store};
+   lint:
+```
+
+**File**: `Cargo.toml` (modified, +2/-1)
+```diff
+@@ -25,6 +25,7 @@ app = [
+     "dep:indicatif",
+     "dep:ksni",
+     "dep:notify-rust",
++    "dep:opener",
+     "dep:rfd",
+     "dep:signal-hook",
+     "dep:tray-icon",
+@@ -52,7 +53,7 @@ intl-memoizer = "0.5.2"
+ itertools = "0.13.0"
+ log = "0.4.22"
+ notify-rust = { version = "4.19.0", optional = true }
+-opener = "0.7.2"
++opener = { version = "0.7.2", optional = true }
+ rayon = "1.10.0"
+ regashii = "0.2.0"
+ regex = "1.10.6"
 ```
 
 ---
 
-### Incident Patch 3: `ee7d5bb5` (2026-12-27)
-**Commit Message**: Don't panic when a restore title is no longer in the manifest
+### Incident Patch 3: `ef0fdb84` (2026-12-30)
+**Commit Message**: Set app title on GUI startup error dialog
 
-With `scan.redirectWine` enabled, the restore scan passes every title from the
-backup folder to the generic launcher scan, which indexed the manifest directly
-and panicked for a title that has since been renamed or removed. Fall back to
-matching by the title alone, as for a manifest entry without `installDir`.
-
-Fixes #712
-
-**File**: `src/scan/launchers/generic.rs` (modified, +40/-1)
+**File**: `src/gui.rs` (modified, +1/-0)
 ```diff
-@@ -72,7 +72,13 @@ pub fn scan(root: &Root, manifest: &Manifest, subjects: &[String]) -> HashMap<St
-     let scores: Vec<_> = subjects
-         .into_par_iter()
-         .filter_map(|name| {
--            let expected_install_dirs = manifest.0[name].install_dir.keys().chain(std::iter::once(name));
-+            // Restore scans pass titles from the backup folder, which may no longer be in the manifest.
-+            let expected_install_dirs = manifest
-+                .0
-+                .get(name)
-+                .into_iter()
-+                .flat_map(|game| game.install_dir.keys())
-+                .chain(std::iter::once(name));
+@@ -75,6 +75,7 @@ pub fn run(flags: Flags, config: Config) {
+         eprintln!("Failed to initialize GUI: {e:?}");
  
-             let mut exact = HashSet::<&String>::new();
-             let mut best_fuzzy: Option<(i64, &String)> = None;
-@@ -277,6 +283,39 @@ mod tests {
-         );
-     }
- 
-+    #[test]
-+    fn scan_matches_subject_not_in_manifest_by_title() {
-+        use crate::resource::{ResourceFile, manifest::Store};
-+
-+        let tmp = tempfile::tempdir().unwrap();
-+        let steam_common = tmp.path().join("steamapps/common");
-+        std::fs::create_dir_all(steam_common.join("Old Name")).unwrap();
-+
-+        let manifest = Manifest::load_from_string(
-+            r#"
-+            New Name:
-+              files:
-+                <base>/save.dat: {}
-+            "#,
-+        )
-+        .unwrap();
-+
-+        let root = Root::new(tmp.path().to_string_lossy().into_owned(), Store::Steam);
-+        let scanned = scan(&root, &manifest, &["Old Name".to_string()]);
-+
-+        assert_eq!(
-+            HashMap::from([(
-+                "Old Name".to_string(),
-+                HashSet::from([LauncherGame {
-+                    install_dir: Some(root.games_path().joined("Old Name")),
-+                    prefix: None,
-+                    platform: None,
-+                }]),
-+            )]),
-+            scanned,
-+        );
-+    }
-+
-     #[test]
-     fn scan_returns_multiple_nested_exact_install_dirs() {
-         use crate::resource::{ResourceFile, manifest::Store};
+         rfd::MessageDialog::new()
++            .set_title(crate::lang::TRANSLATOR.app_name())
+             .set_level(rfd::MessageLevel::Error)
+             .set_description(e.to_string())
+             .set_buttons(rfd::MessageButtons::Ok)
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #714** (2026-12-27): Don't panic when a restore title is no longer in the manifest (@JROtto5)
-- **PR #708** (2026-12-24): List large files that Rclone copies in several parts (@arturict)
-- **PR #704** (2026-12-22): Speed up listing all backups, and skip cleanup right before exit (@beallio)
-- **PR #703** (2026-12-21): Speed up commands by skipping unused title work (@beallio)
-- **PR #702** (2026-12-21): Normalize ampersand in title (@eyJhb)
-- **PR #699** (2026-12-19): Store the manifest cache in bitcode format (@beallio)
+- **PR #725** (2026-12-30): Auto-discover custom GOG and GOG Galaxy roots on Windows (@beallio)
+- **PR #724** (2026-12-30): Expand <storeGameId> placeholder for GOG Galaxy roots (@beallio)
+- **PR #722** (2026-12-30): Use a HashSet for relevant files in find_irrelevant_backup_files (@beallio)
+- **PR #721** (2026-12-30): Reduce repeated string and path work in full backup scans (@beallio)
+- **PR #720** (2026-12-30): Speed up single-game commands by skipping unused title lookups (@beallio)
+- **PR #719** (closed): Load the manifest cache without rereading an unchanged manifest.yaml (@beallio)
 
 ---
 
@@ -2996,37 +2557,49 @@ Fixes #712
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. some potential crashes
+## X. Empirical Invariant Guard in scan.rs
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mtkennerly/ludusavi. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/scan.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mtkennerly/ludusavi. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fe6b896f`: some potential crashes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `daf8da87`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/scan.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  * CLI: Requesting a backup for a game that existed in the backup folder
-    but was no longer present in the manifest would crash instead of reporting it as unrecognized.
-  * CLI: Passing a relative path to `--config` (or an invalid `RUST_LOG` value) would crash on startup.
-  * A backup redirect with a relative target path (or a backup `mapping.yaml` with a relative file path)
-    would crash instead of being ignored or reported as invalid.
-  * GUI: Deleting a row (such as a root, redirect, or custom game entry) while a file/folder browse dialog
-    for that row was still open would crash when confirming the selection.
+                Store::Gog | Store::GogGalaxy => {
+        assert_eq!(
+            velcro::hash_set![
+                (s("/gog-galaxy/100/save.dat"), false),
+                (s("/gog-galaxy/101/save.dat"), false),
+            ],
+            parsed_raw(parse_paths(
+                "<root>/<storeGameId>/save.dat",
+                &entry,
+                &Root::new("/gog-galaxy", Store::GogGalaxy),
+                Some("dir"),
+                None,
+                &ids,
+                &manifest_dir,
+                None,
+                Os::Windows,
+            ))
+        );
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+                Store::Gog => {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fe6b896f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `daf8da87` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

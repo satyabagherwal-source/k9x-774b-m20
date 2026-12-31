@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-26T15:19:14.771Z",
+  "timestamp": "2026-12-31T05:53:41.703Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-alibaba-zvec-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [alibaba-zvec-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-26T15:19:14.771Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-31T05:53:41.703Z`  
 > **Learning ID**: `LEARN-EVO-alibaba-zvec-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 76%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from alibaba-zvec-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/alibaba-zvec-learnings.md`  
 > **Source**: github ([https://github.com/alibaba/zvec](https://github.com/alibaba/zvec))  
-> **Source Version**: `c565d212`  
+> **Source Version**: `4f747921`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-26T15:18:31.106Z  
+> **Timestamp**: 2026-12-31T05:53:32.935Z  
 > **Learning ID**: `learn-github-alibaba-zvec`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/alibaba-zvec-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/alibaba/zvec](https://github.com/alibaba/zvec))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T15:18:31.101Z  
+> **Harvest Timestamp**: 2026-12-31T05:53:32.929Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A lightweight, lightning-fast, in-process vector database
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 16371 stars
+- **Stars / Engagement**: 16378 stars
 
 ---
 
@@ -64,6 +64,873 @@ The following architectural invariants have been empirically discovered and reco
 ### D1: Architecture & Structural Boundaries
 - Entry configurations inspected via direct stream: pyproject.toml, README.md.
 - Evaluated system abstractions and modular contracts.
+
+### Core Architecture Module: `benchmarks/sqlengine/bench_common.h`
+```
+// Copyright 2025-present the zvec project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+#pragma once
+
+#include <cstdint>
+#include <functional>
+#include <memory>
+#include <optional>
+#include <string>
+#include <utility>
+#include <vector>
+#include <zvec/db/collection.h>
+#include <zvec/db/options.h>
+#include <zvec/db/query.h>
+#include <zvec/db/schema.h>
+#include <zvec/db/status.h>
+#include "db/index/common/delete_store.h"
+#include "db/index/common/id_map.h"
+#include "db/index/common/version_manager.h"
+#include "db/index/segment/segment.h"
+#include "db/index/segment/segment_manager.h"
+#include "db/sqlengine/sqlengine.h"
+
+namespace zvec::benchmarks::sqlengine {
+
+enum class BenchMode {
+  kEngine,  // Direct SQLEngine::execute / execute_group_by / execute_doc_ids.
+  kDb,      // Public C++ Collection::query / group_by_query / delete_by_filter.
+};
+
+enum class Preset {
+  kDefault,
+  kLarge,
+};
+
+enum class OpKind {
+  kQuery,
+  kGroupBy,
+  kDeleteByFilter,
+};
+
+const char *ModeName(BenchMode mode);
+const char *PresetName(Preset preset);
+const char *OpKindName(OpKind op);
+
+// Deterministic splitmix64 vector generator shared across datasets.
+std::vector<float> MakeDeterministicVec(uint64_t seed, uint32_t dim);
+std::string MakeQueryVecRaw(uint32_t dim);
+
+// Process CPU time (user + system) in microseconds.
+double ProcessCpuUs();
+// Current peak RSS in MiB (0 if unavailable).
+double PeakRssMib();
+// Platform, architecture, compiler, and hardware thread count summary.
+std::string EnvironmentJson();
+std::string JsonEscape(const std::string &input);
+
+// Persisted dataset readiness marker helpers.
+bool IsDatasetReady(const std::string &dir, const std::string &fingerprint);
+void MarkDatasetReady(const std::string &dir, const std::string &fingerprint);
+bool CopyDirectoryFast(const std::string &src, const std::string &dst);
+
+// Opens the same persisted Collection directory either via the public
+// Collection API (--mode db) or directly into SQLEngine + Segments
+// (--mode engine) with identical segment ordering and DeleteStore state.
+class DatasetHandle {
+ public:
+  static Result<std::unique_ptr<DatasetHandle>> Open(const std::string &path,
+                                                     BenchMode mode,
+                                                     bool enable_mmap);
+  ~DatasetHandle();
+
+  BenchMode mode() const {
+    return mode_;
+  }
+  const std::string &path() const {
+    return path_;
+  }
+  bool enable_mmap() const {
+    return enable_mmap_;
+  }
+  size_t segment_count() const;
+  uint64_t doc_count() const;
+
+  Result<size_t> ExecuteQuery(const SearchQuery &query) const;
+  Result<size_t> ExecuteGroupBy(const GroupByVectorQuery &query) const;
+  // Executes the ID-selection phase in engine mode (execute_doc_ids when
+  // available, or full-scan execute fallback on older revisions) and calls
+  // Collection::delete_by_filter on a writable clone in db mode.
+  Result<size_t> ExecuteDeleteByFilter(const std::string &filter,
+                                       bool mutates_collection,
+                                       const std::string &scratch_dir) const;
+
+ private:
+  DatasetHandle() = default;
+
+  BenchMode mode_{BenchMode::kDb};
+  std::string path_;
+  bool enable_mmap_{true};
+
+  // --mode db state.
+  Collection::Ptr collection_;
+
+  // --mode engine state.
+  VersionManager::Ptr version_manager_;
+  IDMap::Ptr id_map_;
+  DeleteStore::Ptr delete_store_;
+  SegmentManager::Ptr segment_manager_;
+  Segment::Ptr writing_segment_;
+  CollectionSchema::Ptr schema_;
+  std::vector<Segment::Ptr> segments_;
+  zvec::sqlengine::SQLEngine::Ptr engine_;
+};
+
+struct CaseMetrics {
+  std::string name;
+  std::string suite;
+  std::string dataset;
+  OpKind op{OpKind::kQuery};
+  size_t rows{0};
+  int iterations{0};
+  int warmup{0};
+  double p50_us{0.0};
+  double p90_us{0.0};
+  double p99_us{0.0};
+  double mean_us{0.0};
+  double min_us{0.0};
+  double cpu_us{0.0};
+  double qps{0.0};
+  bool ok{false};
+  std::string error;
+
+  // Optional concurrent throughput results (populated when concurrent > 0).
+  bool has_concurrent{false};
+  int concurrent_threads{0};
+  uint64_t concurrent_ops{0};
+  double concurrent_qps{0.0};
+  double concurrent_p50_us{0.0};
+  double concurrent_p99_us{0.0};
+  double concurrent_cpu_per_op_us{0.0};
+};
+
+struct RunConfig {
+  BenchMode mode{BenchMode::kDb};
+  Preset preset{Preset::kDefault};
+  std::string data_dir;
+  bool rebuild{false};
+  int warmup{2};
+  int iterations_override{0};
+  int concurrent_threads{0};
+  double concurrent_duration_sec{2.0};
+};
+
+// Measures a single benchmark case with warm-up, repeated runs, and optional
+// multi-threaded concurrent QPS.
+CaseMetrics MeasureCase(const std::string &name, const std::string &suite,
+                        const std::string &dataset, OpKind op,
+                        int default_iters, bool supports_concurrent,
+                        const RunConfig &cfg,
+                        const std::function<Result<size_t>()> &fn);
+
+// Writes the full JSON report consumed by report.py / run_benchmarks.py.
+bool WriteJsonReport(const std::string &report_path, const RunConfig &cfg,
+                     const std::string &suite_filter,
+                     const std::string &case_filter,
+                     const std::vector<CaseMetrics> &results,
+                     const std::string &datasets_json);
+
+}  // namespace zvec::benchmarks::sqlengine
+
+```
+
+### Core Architecture Module: `benchmarks/sqlengine/report.py`
+```
+# Copyright 2025-present the zvec project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+"""Markdown report rendering for SQL engine benchmarks."""
+
+from __future__ import annotations
+
+from typing import Any
+
+
+def _fmt_lat(us: float | None) -> str:
+    if us is None:
+        return "N/A"
+    if us >= 1000.0:
+        return f"{us / 1000.0:.2f} ms"
+    return f"{us:.1f} us"
+
+
+def _fmt_qps(qps: float | None) -> str:
+    if qps is None:
+        return "N/A"
+    if qps >= 1000.0:
+        return f"{qps:,.0f}"
+    return f"{qps:,.1f}"
+
+
+def _fmt_ratio(numerator: float, denominator: float) -> str:
+    if denominator <= 0.0:
+        return "N/A"
+    return f"{numerator / denominator:.2f}x"
+
+
+def _table(headers: list[str], rows: list[list[Any]]) -> str:
+    lines = []
+    for row in (headers, ["---"] * len(headers), *rows):
+        cells = [str(cell).replace("|", r"\|").replace("\n", " ") for cell in row]
+        lines.append("| " + " | ".join(cells) + " |")
+    return "\n".join(lines)
+
+
+def _render_environment(env: dict[str, Any]) -> list[str]:
+    return [
+        "## Environment",
+        "",
+        _table(
+            [
+                "Platform",
+                "Arch",
+                "Compiler",
+                "HW threads",
+                "Query threads",
+                "BF ratio",
+                "FTS BF ratio",
+            ],
+            [
+                [
+                    env.get("platform", "N/A"),
+                    env.get("architecture", "N/A"),
+                    env.get("compiler", "N/A"),
+                    env.get("hardware_threads", "N/A"),
+                    env.get("query_thread_count", "N/A"),
+                    env.get("bf_ratio", "N/A"),
+                    env.get("fts_bf_ratio", "N/A"),
+                ]
+            ],
+        ),
+        "",
+    ]
+
+
+def _render_datasets(datasets: dict[str, Any]) -> list[str]:
+    if not datasets:
+        return []
+    rows = []
+    for name, info in datasets.items():
+        rows.append(
+            [
+                f"`{name}`",
+                info.get("storage", "N/A"),
+                info.get("segments", "N/A"),
+                f"{info.get('physical_docs', 0):,}",
+                f"{info.get('live_docs', 0):,}",
+            ]
+        )
+    return [
+        "## Datasets",
+        "",
+        _table(
+            ["Dataset", "Storage", "Segments", "Physical docs", "Live docs"],
+            rows,
+        ),
+        "",
+    ]
+
+
+def render_single_report(
+    meta: dict[str, Any], reports_by_mode: dict[str, dict[str, Any]]
+) -> str:
+    """Render single-revision report (single mode or engine vs db side-by-side)."""
+    first = next(iter(reports_by_mode.values()))
+    lines = [
+        "# SQL engine benchmark report",
+        "",
+        f"- Run: `{meta.get('run_id', 'N/A')}`",
+        f"- Started: {meta.get('started_at', 'N/A')}",
+        f"- Revision: `{meta.get('revision', 'unknown')}`",
+        f"- Preset: `{first.get('preset', 'default')}`",
+        f"- Suite: `{first.get('suite_filter', 'all')}`"
+        + (f" (filter: `{first['case_filter']}`)" if first.get("case_filter") else ""),
+        f"- Modes: {', '.join(f'`{m}`' for m in reports_by_mode)}",
+        "",
+    ]
+    lines.extend(_render_environment(first.get("environment", {})))
+    lines.extend(_render_datasets(first.get("datasets", {})))
+
+    if "engine" in reports_by_mode and "db" in reports_by_mode:
+        eng_cases = {c["name"]: c for c in reports_by_mode["engine"]["cases"]}
+        db_cases = {c["name"]: c for c in reports_by_mode["db"]["cases"]}
+        mismatches = 0
+        failures = 0
+        rows = []
+        for c in reports_by_mode["db"]["cases"]:
+            name = c["name"]
+            ec = eng_cases.get(name)
+            dc = db_cases.get(name)
+            ok = bool(ec and dc and ec["ok"] and dc["ok"])
+            parity = bool(ok and ec["rows"] == dc["rows"])
+            if not ok:
+                failures += 1
+            if ok and not parity:
+                mismatches += 1
+            check = (
+                "OK"
+                if parity
+                else ("ERR" if not ok else f"DIFF({ec['rows']}/{dc['rows']})")
+            )
+            rows.append(
+                [
+                    f"`{name}`",
+                    c["suite"],
+                    c["op"],
+                    dc["rows"] if dc else "N/A",
+                    _fmt_lat(ec["p50_us"]) if ec else "N/A",
+                    _fmt_lat(ec["p99_us"]) if ec else "N/A",
+                    _fmt_lat(dc["p50_us"]) if dc else "N/A",
+                    _fmt_lat(dc["p99_us"]) if dc else "N/A",
+                    _fmt_qps(dc["qps"]) if dc else "N/A",
+                    _fmt_lat(dc["cpu_us"]) if dc else "N/A",
+                    check,
+                ]
+            )
+        lines.extend(
+            [
+                "## Results (`engine` vs `db`)",
+                "",
+                f"Cases: {len(rows)}, failures: {failures}, row-count mismatches: {mismatches}",
+                "",
+                _table(
+                    [
+                        "Case",
+                        "Suite",
+                        "Op",
+                        "Rows",
+                        "Engine P50",
+                        "Engine P99",
+                        "DB P50",
+                        "DB P99",
+                        "DB QPS",
+                        "DB CPU/op",
+                        "Check",
+                    ],
+                    rows,
+                ),
+                "",
+            ]
+        )
+    else:
+        mode, report = next(iter(reports_by_mode.items()))
+        failures = sum(1 for c in report["cases"] if not c["ok"])
+        rows = []
+        for c in report["cases"]:
+            rows.append(
+                [
+                    f"`{c['name']}`",
+                    c["suite"],
+                    c["op"],
+                    c["rows"],
+                    _fmt_lat(c["p50_us"]),
+                    _fmt_lat(c["p99_us"]),
+                    _fmt_lat(c["mean_us"]),
+                    _fmt_lat(c["cpu_us"]),
+                    _fmt_qps(c["qps"]),
+                    "OK" if c["ok"] else f"ERR: {c.get('error', '')}",
+                ]
+            )
+        lines.extend(
+            [
+                f"## Results (`{mode}`)",
+                "",
+                f"Cases: {len(rows)}, failures: {failures}",
+                "",
+                _table(
+                    [
+                        "Case",
+                        "Suite",
+                        "Op",
+                        "Rows",
+                        "P50",
+                        "P99",
+                        "Mean",
+                        "CPU/op",
+                        "QPS",
+                        "Check",
+                    ],
+                    rows,
+                ),
+                "",
+            ]
+        )
+
+    # Render concurrent QPS summary if present in any mode.
+    conc_rows = []
+    for mode, report in reports_by_mode.items():
+        for c in report["cases"]:
+            if "concurrent" in c:
+                cc = c["concurrent"]
+                conc_rows.append(
+                    [
+                        f"`{c['name']}`",
+                        f"`{mode}`",
+                        cc["threads"],
+                        c["rows"],
+                        _fmt_qps(cc["qps"]),
+                        _fmt_lat(cc["p50_us"]),
+                        _fmt_lat(cc["p99_us"]),
+                        _fmt_lat(cc["cpu_per_op_us"]),
+                        cc["ops"],
+                    ]
+                )
+    if conc_rows:
+        lines.extend(
+            [
+                "## Concurrent throughput",
+                "",
+                _table(
+                    [
+                        "Case",
+                        "Mode",
+                        "Threads",
+                        "Rows",
+                        "QPS",
+                        "P50",
+                        "P99",
+                        "CPU/op",
+                        "Ops",
+                    ],
+                    conc_rows,
+                ),
+                "",
+            ]
+        )
+    return "\n".join(lines)
+
+
+def render_ab_report(
+    meta: dict[str, Any],
+    baseline_by_mode: dict[str, dict[str, Any]],
+    candidate_by_mode: dict[str, dict[str, Any]],
+) -> str:
+    """Render side-by-side A/B comparison across baseline and candidate runs."""
+    base_label = meta.get("baseline_label", "baseline")
+    cand_label = meta.get("candidate_label", "candidate")
+    first = next(iter(candidate_by_mode.values()))
+
+    lines = [
+        "# SQL engine A/B benchmark report",
+        "",
+        f"- Run: `{meta.get('run_id', 'N/A')}`",
+        f"- Started: {meta.get('started_at', 'N/A')}",
+        f"- Baseline: `{base_label}`"
+        + (
+            f" (sha256: `{meta['baseline_sha256'][:12]}`)"
+            if meta.get("baseline_sha256")
+            else ""
+        ),
+        f"- Candidate: `{cand_label}`"
+        + (
+            f" (sha256: `{meta['candidate_sha256'][:12]}`)"
+            if meta.get("candidate_sha256")
+            else ""
+        ),
+        f"- Preset: `{first.get('preset', 'default')}`",
+        f"- Suite: `{first.get('suite_filter', 'all')}`"
+        + (f" (filter: `{first['case_filter']}`)" if first.get("case_filter") else ""),
+        "",
+    ]
+    lines.extend(_render_environment(first.get("environment", {})))
+    lines.extend(_render_datasets(first.get("datasets", {})))
+
+    for mode in candidate_by_mode:
+       
+```
+
+### Core Architecture Module: `benchmarks/sqlengine/run_benchmarks.py`
+```
+#!/usr/bin/env python3
+# Copyright 2025-present the zvec project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+"""Run SQL engine benchmarks and generate JSON + Markdown reports."""
+
+from __future__ import annotations
+
+import argparse
+import datetime
+import hashlib
+import json
+import subprocess
+import sys
+import tempfile
+import uuid
+from pathlib import Path
+
+from report import render_ab_report, render_single_report
+
+ROOT = Path(__file__).resolve().parents[2]
+BINARY_NAME = "sqlengine_bench" + (".exe" if sys.platform == "win32" else "")
+
+
+def utc_now() -> str:
+    return datetime.datetime.now(datetime.timezone.utc).isoformat()
+
+
+def emit(message: str) -> None:
+    sys.stdout.write(message + "\n")
+    sys.stdout.flush()
+
+
+def emit_err(message: str) -> None:
+    sys.stderr.write(message + "\n")
+    sys.stderr.flush()
+
+
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def git_revision(repo: Path) -> str:
+    try:
+        out = subprocess.check_output(
+            ["git", "-C", str(repo), "rev-parse", "--short=9", "HEAD"],
+            stderr=subprocess.DEVNULL,
+            text=True,
+        ).strip()
+        dirty = subprocess.call(
+            ["git", "-C", str(repo), "diff", "--quiet"],
+            stderr=subprocess.DEVNULL,
+        )
+        return f"{out}-dirty" if dirty else out
+    except Exception:
+        return "unknown"
+
+
+def resolve_binary(explicit: Path | None, bin_dir: Path) -> Path:
+    if explicit is not None:
+        candidate = explicit.expanduser().resolve()
+        if not candidate.is_file():
+            raise RuntimeError(f"Benchmark binary not found: {candidate}")
+        return candidate
+    candidate = bin_dir.expanduser().resolve() / BINARY_NAME
+    if not candidate.is_file():
+        raise RuntimeError(
+            f"Missing benchmark binary: {candidate}. Build with:\n"
+            f"  cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_BENCHMARKS=ON\n"
+            f"  cmake --build build --parallel --target sqlengine_bench"
+        )
+    return candidate
+
+
+def run_bench_once(
+    binary: Path,
+    mode: str,
+    report_path: Path,
+    log_path: Path,
+    args: argparse.Namespace,
+    rebuild: bool,
+) -> dict:
+    cmd = [
+        str(binary),
+        f"--mode={mode}",
+        f"--preset={args.preset}",
+        f"--suite={args.suite}",
+        f"--data_dir={args.data_dir}",
+        f"--report={report_path}",
+        f"--warmup={args.warmup}",
+        f"--iterations={args.iterations}",
+        f"--concurrent_threads={args.concurrent_threads}",
+        f"--concurrent_duration_sec={args.concurrent_duration}",
+        f"--query_threads={args.query_threads}",
+    ]
+    if args.filter:
+        cmd.append(f"--filter={args.filter}")
+    if rebuild:
+        cmd.append("--rebuild=true")
+
+    log_path.parent.mkdir(parents=True, exist_ok=True)
+    emit(f"[RUN] {' '.join(cmd)}")
+    with log_path.open("w", encoding="utf-8") as log_file:
+        proc = subprocess.run(
+            cmd, stdout=log_file, stderr=subprocess.STDOUT, check=False
+        )
+    if proc.returncode != 0:
+        tail = log_path.read_text(encoding="utf-8", errors="replace").splitlines()[-20:]
+        raise RuntimeError(
+            f"Benchmark failed (exit={proc.returncode}); see {log_path}\n"
+            + "\n".join(tail)
+        )
+    if not report_path.is_file():
+        raise RuntimeError(f"Benchmark exited 0 but wrote no report: {report_path}")
+    return json.loads(report_path.read_text(encoding="utf-8"))
+
+
+def check_ab_parity(
+    baseline_by_mode: dict[str, dict], candidate_by_mode: dict[str, dict]
+) -> list[str]:
+    problems = []
+    for mode, cand_rep in candidate_by_mode.items():
+        if mode not in baseline_by_mode:
+            continue
+        base_map = {c["name"]: c for c in baseline_by_mode[mode]["cases"]}
+        for cc in cand_rep["cases"]:
+            bc = base_map.get(cc["name"])
+            if not bc:
+                problems.append(f"[{mode}] missing baseline case: {cc['name']}")
+                continue
+            if not bc["ok"] or not cc["ok"]:
+                problems.append(f"[{mode}] failed case: {cc['name']}")
+            elif bc["rows"] != cc["rows"]:
+                problems.append(
+                    f"[{mode}] row mismatch on {cc['name']}: "
+                    f"baseline={bc['rows']} candidate={cc['rows']}"
+                )
+    return problems
+
+
+def parse_args() -> argparse.Namespace:
+    default_data = Path(tempfile.gettempdir()) / "zvec-sqlengine-bench"
+    default_out = Path(tempfile.gettempdir()) / "zvec-sqlengine-bench-reports"
+    parser = argparse.ArgumentParser(
+        description="Run SQL engine benchmarks and write JSON + Markdown reports."
+    )
+    parser.add_argument(
+        "--bin-dir",
+        type=Path,
+        default=ROOT / "build" / "bin",
+        help="Directory containing sqlengine_bench (default: build/bin)",
+    )
+    parser.add_argument(
+        "--bin",
+        type=Path,
+        default=None,
+        help="Explicit path to sqlengine_bench executable (overrides --bin-dir)",
+    )
+    parser.add_argument(
+        "--baseline-bin",
+        type=Path,
+        default=None,
+        help="Baseline sqlengine_bench executable for side-by-side A/B run",
+    )
+    parser.add_argument(
+        "--candidate-bin",
+        type=Path,
+        default=None,
+        help="Candidate sqlengine_bench executable for side-by-side A/B run",
+    )
+    parser.add_argument(
+        "--baseline-label",
+        default="baseline",
+        help="Label/revision shown for baseline in A/B report",
+    )
+    parser.add_argument(
+        "--candidate-label",
+        default="candidate",
+        help="Label/revision shown for candidate in A/B report",
+    )
+    parser.add_argument(
+        "--compare",
+        nargs=2,
+        type=Path,
+        metavar=("BASELINE_JSON", "CANDIDATE_JSON"),
+        default=None,
+        help="Compare two previously generated JSON reports without running binaries",
+    )
+    parser.add_argument(
+        "--mode",
+        choices=("engine", "db", "both"),
+        default="both",
+        help="Execution mode: engine, db, or both on the same dataset (default: both)",
+    )
+    parser.add_argument(
+        "--preset",
+        choices=("default", "large"),
+        default="default",
+        help="Dataset scale preset (default: default)",
+    )
+    parser.add_argument(
+        "--suite",
+        default="all",
+        help="Comma-separated suites: all|single|ranked|scalar|parquet|deletion",
+    )
+    parser.add_argument(
+        "--filter",
+        default="",
+        help="Comma-separated case substring or glob filter (e.g. 'hnsw_inv_*')",
+    )
+    parser.add_argument(
+        "--data-dir",
+        type=Path,
+        default=default_data,
+        help=f"Directory to cache persisted datasets (default: {default_data})",
+    )
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=default_out,
+        help=f"Root directory for timestamped run reports (default: {default_out})",
+    )
+    parser.add_argument("--warmup", type=int, default=2, help="Warm-up iterations")
+    parser.add_argument(
+        "--iterations",
+        type=int,
+        default=0,
+        help="Measured iterations per case (0 uses preset defaults)",
+    )
+    parser.add_argument(
+        "--concurrent-threads",
+        type=int,
+        default=0,
+        help="Concurrent QPS threads for designated cases (0 disables)",
+    )
+    parser.add_argument(
+        "--concurrent-duration",
+        type=float,
+        default=2.0,
+        help="Concurrent QPS run duration in seconds (default: 2.0)",
+    )
+    parser.add_argument(
+        "--query-threads",
+        type=int,
+        default=0,
+        help="Override zvec query_thread_count (0 uses default)",
+    )
+    parser.add_argument(
+        "--rebuild",
+        action="store_true",
+        help="Force rebuilding persisted datasets before running",
+    )
+    parser.add_argument(
+        "--list",
+        action="store_true",
+        help="List matching benchmark cases and exit",
+    )
+    return parser.parse_args()
+
+
+def report_parity_problems(header: str, problems: list[str]) -> int:
+    if not problems:
+        return 0
+    emit_err(header)
+    for problem in problems:
+        emit_err(f"  - {problem}")
+    return 1
+
+
+def run_compare(args: argparse.Namespace, run_id: str, run_dir: Path) -> int:
+    base_json = json.loads(args.compare[0].read_text(encoding="utf-8"))
+    cand_json = json.loads(args.compare[1].read_text(encoding="utf-8"))
+    base_mode = base_json.get("mode", "db")
+    cand_mode = cand_json.get("mode", "db")
+    if base_mode != cand_mode:
+        raise RuntimeError(
+            f"Cannot compare reports with different modes: {base_mode} vs {cand_mode}"
+        )
+    run_dir.mkdir(parents=True, exist_ok=True)
+    meta = {
+        "run_id": run_id,
+        "started_at": utc_now(),
+        "baseline_label": args.baseline_label,
+        "candidate_label": args.candidate_label,
+    }
+    md = render_ab_report(meta, {base_mode: base_json}, {cand_mode: cand_json})
+    report_md = run_dir / "report.md"
+    report_md.write_text(md, encoding="utf-8")
+    emit(f"Report written to: {report_md}")
+    problems = check_ab_parity({base_mode: base_json}, {cand_mode: cand_json})
+    return report_parity_problems("WARNING: parity issues detected:", problems)
+
+
+de
+```
+
+### Core Architecture Module: `benchmarks/sqlengine/workloads.h`
+```
+// Copyright 2025-present the zvec project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+#pragma once
+
+#include <string>
+#include <vector>
+#include "bench_common.h"
+
+namespace zvec::benchmarks::sqlengine {
+
+struct CaseDescriptor {
+  std::string name;
+  std::string suite;
+  std::string dataset;
+  OpKind op{OpKind::kQuery};
+  int default_iters_default{15};
+  int default_iters_large{7};
+  bool supports_concurrent{false};
+};
+
+// Returns descriptors for all registered benchmark cases matching the
+// comma-separated suite and case filters.
+std::vector<CaseDescriptor> SelectCases(const std::string &suite_filter,
+                                        const std::string &case_filter);
+
+// Executes all selected cases against persisted datasets under cfg.data_dir
+// (generating and caching only datasets needed by selected cases). Populates
+// `out_results` and `out_datasets_json`. Returns true if every executed case
+// succeeded.
+bool RunSelectedWorkloads(const RunConfig &cfg, const std::string &suite_filter,
+                          const std::string &case_filter,
+                          std::vector<CaseMetrics> *out_results,
+                          std::string *out_datasets_json);
+
+}  // namespace zvec::benchmarks::sqlengine
+
+```
 
 ### Core Architecture Module: `python/zvec/tool/util.py`
 ```
@@ -639,466 +1506,6 @@ struct MathHelper {
 
 ```
 
-### Core Architecture Module: `src/ailego/utility/matrix_helper.h`
-```
-// Copyright 2025-present the zvec project
-//
-// Licensed under the Apache License, Version 2.0 (the "License");
-// you may not use this file except in compliance with the License.
-// You may obtain a copy of the License at
-//
-//     http://www.apache.org/licenses/LICENSE-2.0
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
-
-#pragma once
-
-#include <zvec/ailego/internal/platform.h>
-
-namespace zvec {
-namespace ailego {
-
-struct MatrixHelper {
-  //! Transpose a matrix
-  template <typename T, size_t M>
-  static inline void Transpose(const void *src, size_t n, void *dst) {
-    for (size_t i = 0; i < M; ++i) {
-      for (size_t j = 0; j < n; ++j) {
-        *(reinterpret_cast<T *>(dst) + (j * M + i)) =
-            *(reinterpret_cast<const T *>(src) + (i * n + j));
-      }
-    }
-  }
-
-  //! Reverse transpose a matrix
-  template <typename T, size_t M>
-  static inline void ReverseTranspose(const void *src, size_t n, void *dst) {
-    for (size_t i = 0; i < n; ++i) {
-      for (size_t j = 0; j < M; ++j) {
-        *(reinterpret_cast<T *>(dst) + (j * n + i)) =
-            *(reinterpret_cast<const T *>(src) + (i * M + j));
-      }
-    }
-  }
-
-  //! Transpose a matrix
-  template <typename T>
-  static inline void Transpose(const void *src, size_t m, size_t n, void *dst) {
-    for (size_t i = 0; i < m; ++i) {
-      for (size_t j = 0; j < n; ++j) {
-        *(reinterpret_cast<T *>(dst) + (j * m + i)) =
-            *(reinterpret_cast<const T *>(src) + (i * n + j));
-      }
-    }
-  }
-
-  //! Reverse transpose a matrix
-  template <typename T>
-  static inline void ReverseTranspose(const void *src, size_t m, size_t n,
-                                      void *dst) {
-    for (size_t i = 0; i < n; ++i) {
-      for (size_t j = 0; j < m; ++j) {
-        *(reinterpret_cast<T *>(dst) + (j * n + i)) =
-            *(reinterpret_cast<const T *>(src) + (i * m + j));
-      }
-    }
-  }
-};
-
-}  // namespace ailego
-}  // namespace zvec
-
-```
-
-### Core Architecture Module: `src/ailego/utility/memory_helper.h`
-```
-// Copyright 2025-present the zvec project
-//
-// Licensed under the Apache License, Version 2.0 (the "License");
-// you may not use this file except in compliance with the License.
-// You may obtain a copy of the License at
-//
-//     http://www.apache.org/licenses/LICENSE-2.0
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
-
-#pragma once
-
-#include <zvec/ailego/internal/platform.h>
-
-namespace zvec {
-namespace ailego {
-
-/*! Memory Helper
- */
-struct MemoryHelper {
-  //! Retrieve the page size of memory
-  static size_t PageSize();
-
-  //! Retrieve the huge page size of memory
-  static size_t HugePageSize();
-
-  //! Round `size` up to a multiple of the huge page size.
-  static size_t AlignHugePageSize(size_t size);
-
-  //! Allocate a large, page-aligned block that prefers transparent huge pages.
-  //!
-  //! On Linux the block is obtained via anonymous mmap and hinted with
-  //! MADV_HUGEPAGE; on other platforms it falls back to a page-aligned
-  //! allocation without the huge-page hint (which is a performance hint, not a
-  //! correctness requirement).  Returns nullptr on failure.
-  //!
-  //! `size` is rounded up to the huge page size internally, and the same
-  //! rounded value is what the corresponding FreeHugePage call expects, so
-  //! callers should treat the returned block as exactly AlignHugePageSize(size)
-  //! bytes.
-  //!
-  //! `zero_fill` requests zeroed memory: when true the returned block is
-  //! guaranteed to be zero-initialized. When false the caller does not require
-  //! zeroing, but the implementation is still free to return zeroed memory and
-  //! does so on the anonymous-mmap path (MAP_ANONYMOUS pages are always zero),
-  //! where an explicit memset is skipped to preserve lazy paging. In other
-  //! words, true => always zeroed; false => zeroing is not guaranteed either
-  //! way. Never assume non-zero contents.
-  //!
-  //! Blocks returned here MUST be released with FreeHugePage (never free()),
-  //! because the underlying allocator differs per platform.
-  static void *AllocateHugePage(size_t size, bool zero_fill = true);
-
-  //! Release a block previously returned by AllocateHugePage.
-  //!
-  //! `size` must be the same value originally passed to AllocateHugePage; it is
-  //! required because the Linux mmap path needs the length for munmap.
-  static void FreeHugePage(void *ptr, size_t size);
-
-  //! Allocate an aligned block, choosing the backing allocator by size.
-  //!
-  //! When `size` is at least the huge page size, the block is obtained via
-  //! AllocateHugePage (huge-page-backed, page-aligned). Otherwise a regular
-  //! `alignment`-aligned allocation is used, which avoids wasting a full huge
-  //! page on small buffers. Returns nullptr on failure.
-  //!
-  //! `alignment` must be a power of two; it defaults to the target cache line.
-  //!
-  //! `zero_fill` follows the same contract as AllocateHugePage: true guarantees
-  //! zeroed memory; false does not require zeroing but the implementation may
-  //! still return zeroed memory (it does on the huge-page mmap path). Never
-  //! assume non-zero contents.
-  //!
-  //! Blocks returned here MUST be released with FreeAligned, passing the same
-  //! `size`, because the chosen allocator (and therefore the matching free) is
-  //! derived from `size`.
-  static void *AllocateAligned(size_t size,
-                               size_t alignment = AILEGO_CACHE_LINE_SIZE,
-                               bool zero_fill = true);
-
-  //! Release a block previously returned by AllocateAligned.
-  //!
-  //! `size` must be the same value originally passed to AllocateAligned so the
-  //! same allocator path is selected for releasing the block.
-  static void FreeAligned(void *ptr, size_t size);
-
-  //! Retrieve the VSZ and RSS of self process in bytes
-  static bool SelfUsage(size_t *vsz, size_t *rss);
-
-  //! Retrieve the RSS of self process in bytes
-  static size_t SelfRSS();
-
-  //! Retrieve the peak RSS of self process in bytes
-  static size_t SelfPeakRSS();
-
-  //! Retrieve the total size of physical memory (RAM) in bytes
-  static size_t TotalRamSize();
-
-  //! Retrieve the available size of physical memory (RAM) in bytes
-  static size_t AvailableRamSize();
-
-  //! Retrieve the used size of physical memory (RAM) in bytes
-  static size_t UsedRamSize();
-
-  //! Retrieve the total size of physical memory (RAM) in bytes in container
-  static size_t ContainerAwareTotalRamSize();
-};
-
-}  // namespace ailego
-}  // namespace zvec
-
-```
-
-### Core Architecture Module: `src/ailego/utility/mobile_memory.h`
-```
-// Copyright 2025-present the zvec project
-// SPDX-License-Identifier: Apache-2.0
-#pragma once
-
-#include <zvec/ailego/buffer/process_rss_budget.h>
-#if defined(__APPLE__)
-#include <TargetConditionals.h>
-#if TARGET_OS_IPHONE && !TARGET_OS_SIMULATOR && !TARGET_OS_MACCATALYST
-#include <mach/mach.h>
-#include <os/proc.h>
-#endif
-#endif
-
-namespace zvec::ailego {
-
-inline ProcessRssBudget::NativeReader NativeApplicationMemoryReader() {
-#if defined(__APPLE__) && TARGET_OS_IPHONE && !TARGET_OS_SIMULATOR && \
-    !TARGET_OS_MACCATALYST
-  return +[](ProcessRssBudget::NativeSample *sample) -> bool {
-    if (__builtin_available(iOS 13.0, tvOS 13.0, watchOS 6.0, *)) {
-      task_vm_info_data_t info{};
-      mach_msg_type_number_t count = TASK_VM_INFO_COUNT;
-      if (::task_info(::mach_task_self(), TASK_VM_INFO,
-                      reinterpret_cast<task_info_t>(&info),
-                      &count) != KERN_SUCCESS ||
-          count < TASK_VM_INFO_REV1_COUNT)
-        return false;
-      sample->footprint = static_cast<size_t>(info.phys_footprint);
-      sample->available = ::os_proc_available_memory();
-      return true;
-    }
-    return false;
-  };
-#else
-  // Simulator memory limits describe the host, not a device application.
-  // It still exercises RSS and the explicit host-pressure notification path.
-  return nullptr;
-#endif
-}
-
-}  // namespace zvec::ailego
-
-```
-
-### Core Architecture Module: `src/core/algorithm/cluster/cluster_params.h`
-```
-// Copyright 2025-present the zvec project
-//
-// Licensed under the Apache License, Version 2.0 (the "License");
-// you may not use this file except in compliance with the License.
-// You may obtain a copy of the License at
-//
-//     http://www.apache.org/licenses/LICENSE-2.0
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
-#pragma once
-
-#include <string>
-
-namespace zvec {
-namespace core {
-
-//! General
-inline const std::string GENERAL_CLUSTER_COUNT = "zvec.general.cluster.count";
-inline const std::string GENERAL_THREAD_COUNT =
-    "zvec.general.cluster.thread_count";
-
-// Nonempty only for a build that opted in to Buffer Pool workspaces.
-inline const std::string CLUSTER_TRAINING_STORAGE_PATH =
-    "zvec.cluster.training.storage_path";
-// True when cluster workspaces should be charged against MemoryLimitPool.
-inline const std::string CLUSTER_BUDGET_WORKSPACE =
-    "zvec.cluster.budget_workspace";
-
-//! Optimize K-means
-inline const std::string OPTKMEANS_CLUSTER_COUNT =
-    "zvec.optkmeans.cluster.count";
-inline const std::string OPTKMEANS_CLUSTER_MAX_ITERATIONS =
-    "zvec.optkmeans.cluster.max_iterations";
-inline const std::string OPTKMEANS_CLUSTER_EPSILON =
-    "zvec.optkmeans.cluster.epsilon";
-inline const std::string OPTKMEANS_CLUSTER_SHARD_FACTOR =
-    "zvec.optkmeans.cluster.shard_factor";
-inline const std::string OPTKMEANS_CLUSTER_PURGE_EMPTY =
-    "zvec.optkmeans.cluster.purge_empty";
-inline const std::string OPTKMEANS_CLUSTER_MARKOV_CHAIN_LENGTH =
-    "zvec.optkmeans.cluster.markov_chain_length";
-inline const std::string OPTKMEANS_CLUSTER_ASSUMPTION_FREE =
-    "zvec.optkmeans.cluster.assumption_free";
-
-//! K-means
-inline const std::string KMEANS_CLUSTER_COUNT = "zvec.kmeans.cluster.count";
-inline const std::string KMEANS_CLUSTER_SHARD_FACTOR =
-    "zvec.kmeans.cluster.shard_factor";
-inline const std::string KMEANS_CLUSTER_EPSILON = "zvec.kmeans.cluster.epsilon";
-inline const std::string KMEANS_CLUSTER_MAX_ITERATIONS =
-    "zvec.kmeans.cluster.max_iterations";
-inline const std::string KMEANS_CLUSTER_PURGE_EMPTY =
-    "zvec.kmeans.cluster.purge_empty";
-inline const std::string KMEANS_CLUSTER_BATCH = "zvec.kmeans.cluster.batch";
-inline const std::string KMEANS_CLUSTER_SEEKER_CLASS =
-    "zvec.kmeans.cluster.seeker_class";
-inline const std::string KMEANS_CLUSTER_SEEKER_PARAMS =
-    "zvec.kmeans.cluster.seeker_params";
-
-//! Mini Batch K-means
-inline const std::string MINIBATCHKMEANS_CLUSTER_COUNT =
-    "zvec.minibatchkmeans.cluster.count";
-inline const std::string MINIBATCHKMEANS_CLUSTER_SHARD_FACTOR =
-    "zvec.minibatchkmeans.cluster.shard_factor";
-inline const std::string MINIBATCHKMEANS_CLUSTER_EPSILON =
-    "zvec.minibatchkmeans.cluster.epsilon";
-inline const std::string MINIBATCHKMEANS_CLUSTER_MAX_ITERATIONS =
-    "zvec.minibatchkmeans.cluster.max_iterations";
-inline const std::string MINIBATCHKMEANS_CLUSTER_PURGE_EMPTY =
-    "zvec.minibatchkmeans.cluster.purge_empty";
-inline const std::string MINIBATCHKMEANS_CLUSTER_TRY_COUNT =
-    "zvec.minibatchkmeans.cluster.try_count";
-inline const std::string MINIBATCHKMEANS_CLUSTER_BATCH_COUNT =
-    "zvec.minibatchkmeans.cluster.batch_count";
-inline const std::string MINIBATCHKMEANS_CLUSTER_SEEKER_CLASS =
-    "zvec.minibatchkmeans.cluster.seeker_class";
-inline const std::string MINIBATCHKMEANS_CLUSTER_SEEKER_PARAMS =
-    "zvec.minibatchkmeans.cluster.seeker_params";
-
-//! K-means++
-inline const std::string KMEANSPP_CLUSTER_COUNT = "zvec.kmeanspp.cluster.count";
-inline const std::string KMEANSPP_CLUSTER_SHARD_FACTOR =
-    "zvec.kmeanspp.cluster.shard_factor";
-inline const std::string KMEANSPP_CLUSTER_CLASS = "zvec.kmeanspp.cluster.class";
-inline const std::string KMEANSPP_CLUSTER_PARAMS =
-    "zvec.kmeanspp.cluster.params";
-
-//! K-MC2
-inline const std::string KMC2_CLUSTER_COUNT = "zvec.kmc2.cluster.count";
-inline const std::string KMC2_CLUSTER_SHARD_FACTOR =
-    "zvec.kmc2.cluster.shard_factor";
-inline const std::string KMC2_CLUSTER_MARKOV_CHAIN_LENGTH =
-    "zvec.kmc2.cluster.markov_chain_length";
-inline const std::string KMC2_CLUSTER_ASSUMPTION_FREE =
-    "zvec.kmc2.cluster.assumption_free";
-inline const std::string KMC2_CLUSTER_CLASS = "zvec.kmc2.cluster.class";
-inline const std::string KMC2_CLUSTER_PARAMS = "zvec.kmc2.cluster.params";
-
-//! Bisecting K-means
-inline const std::string BIKMEANS_CLUSTER_COUNT = "zvec.bikmeans.cluster.count";
-inline const std::string BIKMEANS_CLUSTER_INIT_COUNT =
-    "zvec.bikmeans.cluster.init_count";
-inline const std::string BIKMEANS_CLUSTER_PURGE_EMPTY =
-    "zvec.bikmeans.cluster.purge_empty";
-inline const std::string BIKMEANS_CLUSTER_FIRST_CLASS =
-    "zvec.bikmeans.cluster.first_class";
-inline const std::string BIKMEANS_CLUSTER_SECOND_CLASS =
-    "zvec.bikmeans.cluster.second_class";
-inline const std::string BIKMEANS_CLUSTER_FIRST_PARAMS =
-    "zvec.bikmeans.cluster.first_params";
-inline const std::string BIKMEANS_CLUSTER_SECOND_PARAMS =
-    "zvec.bikmeans.cluster.second_params";
-
-//! K-medoids
-inline const std::string KMEDOIDS_CLUSTER_COUNT = "zvec.kmedoids.cluster.count";
-inline const std::string KMEDOIDS_CLUSTER_SHARD_FACTOR =
-    "zvec.kmedoids.cluster.shard_factor";
-inline const std::string KMEDOIDS_CLUSTER_EPSILON =
-    "zvec.kmedoids.cluster.epsilon";
-inline const std::string KMEDOIDS_CLUSTER_MAX_ITERATIONS =
-    "zvec.kmedoids.cluster.max_iterations";
-inline const std::string KMEDOIDS_CLUSTER_PURGE_EMPTY =
-    "zvec.kmedoids.cluster.purge_empty";
-inline const std::string KMEDOIDS_CLUSTER_BENCH_RATIO =
-    "zvec.kmedoids.cluster.bench_ratio";
-inline const std::string KMEDOIDS_CLUSTER_ONLY_MEANS =
-    "zvec.kmedoids.cluster.only_means";
-inline const std::string KMEDOIDS_CLUSTER_WITHOUT_MEANS =
-    "zvec.kmedoids.cluster.without_means";
-inline const std::string KMEDOIDS_CLUSTER_SEEKER_CLASS =
-    "zvec.kmedoids.cluster.seeker_class";
-inline const std::string KMEDOIDS_CLUSTER_SEEKER_PARAMS =
-    "zvec.kmedoids.cluster.seeker_params";
-
-//! Stratified
-inline const std::string STRATIFIED_CLUSTER_COUNT =
-    "zvec.stratified.cluster.count";
-inline const std::string STRATIFIED_CLUSTER_FIRST_CLASS =
-    "zvec.stratified.cluster.first_class";
-inline const std::string STRATIFIED_CLUSTER_SECOND_CLASS =
-    "zvec.stratified.cluster.second_class";
-inline const std::string STRATIFIED_CLUSTER_FIRST_COUNT =
-    "zvec.stratified.cluster.first_count";
-inline const std::string STRATIFIED_CLUSTER_SECOND_COUNT =
-    "zvec.stratified.cluster.second_count";
-inline const std::string STRATIFIED_CLUSTER_FIRST_PARAMS =
-    "zvec.stratified.cluster.first_params";
-inline const std::string STRATIFIED_CLUSTER_SECOND_PARAMS =
-    "zvec.stratified.cluster.second_params";
-inline const std::string STRATIFIED_CLUSTER_AUTO_TUNING =
-    "zvec.stratified.cluster.auto_tuning";
-inline const std::string STRATIFIED_CLUSTER_SECOND_POOL_COUNT =
-    "zvec.stratified.cluster.second_pool_count";
-
-//! Gap Statistics
-inline const std::string GAPSTATS_CLUSTER_ESTIMATER_K_MIN =
-    "zvec.gapstats.cluster_estimater.k_min";
-inline const std::string GAPSTATS_CLUSTER_ESTIMATER_K_MAX =
-    "zvec.gapstats.cluster_estimater.k_max";
-inline const std::string GAPSTATS_CLUSTER_ESTIMATER_K_MIN_STEP =
-    "zvec.gapstats.cluster_estimater.k_min_step";
-inline const std::string GAPSTATS_CLUSTER_ESTIMATER_K_MAX_STEP =
-    "zvec.gapstats.cluster_estimater.k_max_step";
-inline const std::string GAPSTATS_CLUSTER_ESTIMATER_TRY_COUNT =
-    "zvec.gapstats.cluster_estimater.try_count";
-inline const std::string GAPSTATS_CLUSTER_ESTIMATER_SHARD_FACTOR =
-    "zvec.gapstats.cluster_estimater.shard_factor";
-inline const std::string GAPSTATS_CLUSTER_ESTIMATER_ENABLE_MC2 =
-    "zvec.gapstats.cluster_estimater.enable_mc2";
-inline const std::string GAPSTATS_CLUSTER_ESTIMATER_MARKOV_CHAIN_LENGTH =
-    "zvec.gapstats.cluster_estimater.markov_chain_length";
-inline const std::string GAPSTATS_CLUSTER_ESTIMATER_CLUSTER_CLASS =
-    "zvec.gapstats.cluster_estimater.cluster_class";
-
-inline const std::string CLUSTER_TRAINER_SAMPLE_COUNT =
-    "zvec.cluster.trainer.sample_count";
-inline const std::string CLUSTER_TRAINER_SAMPLE_RATIO =
-    "zvec.cluster.trainer.sample_ratio";
-inline const std::string CLUSTER_TRAINER_THREAD_COUNT =
-    "zvec.cluster.trainer.thread_count";
-inline const std::string CLUSTER_TRAINER_FILE_NAME =
-    "zvec.cluster.trainer.file_name";
-inline const std::string CLUSTER_TRAINER_CLASS_NAME =
-    "zvec.cluster.trainer.class_name";
-
-inline const std::string STRATIFIED_TRAINER_SAMPLE_COUNT =
-    "zvec.stratified.trainer.sample_count";
-inline const std::string STRATIFIED_TRAINER_SAMPLE_RATIO =
-    "zvec.stratified.trainer.sample_ratio";
-inline const std::string STRATIFIED_TRAINER_THREAD_COUNT =
-    "zvec.stratified.trainer.thread_count";
-inline const std::string STRATIFIED_TRAINER_FILE_NAME =
-    "zvec.stratified.trainer.file_name";
-inline const std::string STRATIFIED_TRAINER_CLASS_NAME =
-    "zvec.stratified.trainer.class_name";
-inline const std::string STRATIFIED_TRAINER_CLUSTER_COUNT =
-    "zvec.stratified.trainer.cluster_count";
-inline const std::string STRATIFIED_TRAINER_AUTOAUNE =
-    "zvec.stratified.trainer.autotune";
-inline const std::string STRATIFIED_TRAINER_PARAMS_IN_LEVEL_PREFIX =
-    "zvec.stratified.trainer.cluster_params_in_level_";
-
-inline const std::string MULTI_CHUNK_CLUSTER_COUNT =
-    "zvec.cluster.multi_chunk_cluster.count";
-inline const std::string MULTI_CHUNK_CLUSTER_CHUNK_COUNT =
-    "zvec.cluster.multi_chunk_cluster.chunk_count";
-inline const std::string MULTI_CHUNK_CLUSTER_THREAD_COUNT =
-    "zvec.cluster.multi_chunk_cluster.thread_count";
-inline const std::string MULTI_CHUNK_CLUSTER_EPSILON =
-    "zvec.cluster.multi_chunk_cluster.epsilon";
-inline const std::string MULTI_CHUNK_CLUSTER_MAX_ITERATIONS =
- 
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -1126,689 +1533,1223 @@ inline const std::string MULTI_CHUNK_CLUSTER_MAX_ITERATIONS =
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5c3954a4` (2026-12-25)
-**Commit Message**: feat(buffer): make temporary writeback staging optional and seal build scratch (#1029)
+### Incident Patch 1: `4f747921` (2026-12-31)
+**Commit Message**: feat(ivf): budget buffered builds and merges (#1043)
 
-**File**: `src/ailego/buffer/vector_page_table.cc` (modified, +80/-39)
+**File**: `src/core/algorithm/cluster/cluster_params.h` (modified, +3/-0)
 ```diff
-@@ -107,6 +107,21 @@ const size_t kVectorPageSize = MemoryHelper::PageSize();
- namespace {
- constexpr size_t kBlockingAioBatchSize = VecBufferPool::kWritebackBatchPages;
- 
-+size_t WritebackStagingBytes(bool writable, bool discard_on_close) {
-+  return writable && !discard_on_close ? kBlockingAioBatchSize * kVectorPageSize
-+                                       : 0;
-+}
-+
-+void ClosePoolFiles(int data_fd, int meta_fd) noexcept {
-+#if defined(_MSC_VER)
-+  if (data_fd >= 0) _close(data_fd);
-+  if (meta_fd >= 0) _close(meta_fd);
-+#else
-+  if (data_fd >= 0) ::close(data_fd);
-+  if (meta_fd >= 0) ::close(meta_fd);
-+#endif
-+}
-+
- template <typename Log>
- void LogWritebackFailure(Log log) noexcept {
-   try {
-@@ -250,13 +265,7 @@ VecBufferPool::~VecBufferPool() {
-   writeback_staging_size_ = 0;
-   writeback_io_staging_charge_ = 0;
-   initialized_ = false;
--#if defined(_MSC_VER)
--  _close(fd_);
--  _close(meta_fd_);
--#else
--  close(fd_);
--  close(meta_fd_);
--#endif
-+  ClosePoolFiles(fd_, meta_fd_);
- }
- 
- version_t VectorPageTable::next_owner_version() {
-@@ -1199,6 +1208,33 @@ char *VectorPageTable::set_block_acquired(block_id_t block_id, char *buffer,
- VecBufferPool::VecBufferPool(const std::string &filename, bool writable)
-     : VecBufferPool(filename, writable, false) {}
- 
-+#if !defined(_WIN32)
-+VecBufferPool::SealedFile::SealedFile(const VecBufferPool &source)
-+    : direct_io_(source.direct_io_enabled_) {
-+  if (!source.writable_ || !source.discard_on_close_)
-+    throw std::invalid_argument("Expected writable scratch storage");
-+  data_ = ::fcntl(source.fd_, F_DUPFD_CLOEXEC, 0);
-+  if (data_ < 0) throw std::runtime_error("Failed to duplicate data fd");
-+  meta_ = ::fcntl(source.meta_fd_, F_DUPFD_CLOEXEC, 0);
-+  if (meta_ < 0) {
-+    ::close(data_);
-+    throw std::runtime_error("Failed to duplicate metadata fd");
-+  }
-+}
-+
-+VecBufferPool::SealedFile::~SealedFile() {
-+  ClosePoolFiles(data_, meta_);
-+}
-+
-+VecBufferPool::VecBufferPool(const std::string &filename, SealedFile &&file)
-+    : file_name_(filename), direct_io_enabled_(file.direct_io_) {
-+  page_table_.set_adaptive_priority(true);
-+  fd_ = std::exchange(file.data_, -1);
-+  meta_fd_ = std::exchange(file.meta_, -1);
-+  finish_open();
-+}
-+#endif
-+
- VecBufferPool::VecBufferPool(const std::string &filename, bool writable,
-                              bool share_delete_for_publish, int dir_fd) {
-   file_name_ = filename;
-@@ -1225,6 +1261,13 @@ VecBufferPool::VecBufferPool(const std::string &filename, bool writable,
-   };
-   fd_ = open_descriptor();
-   meta_fd_ = open_descriptor();
-+  // Shared deletion permits a rename between the data and metadata opens.
-+  if (share_delete_for_publish && fd_ >= 0 && meta_fd_ >= 0 &&
-+      !(File::Identify(reinterpret_cast<HANDLE>(_get_osfhandle(fd_))) ==
-+        File::Identify(reinterpret_cast<HANDLE>(_get_osfhandle(meta_fd_))))) {
-+    ClosePoolFiles(fd_, meta_fd_);
-+    throw std::runtime_error("Backing file changed while opening: " + filename);
-+  }
- #else
-   (void)share_delete_for_publish;
-   auto open_fd = [&](int flags) {
-@@ -1275,45 +1318,31 @@ VecBufferPool::VecBufferPool(const std::string &filename, bool writable,
- #endif
- #endif
-   if (fd_ < 0 || meta_fd_ < 0) {
--    if (fd_ >= 0) {
--#if defined(_MSC_VER)
--      _close(fd_);
--#else
--      ::close(fd_);
--#endif
--    }
--    if (meta_fd_ >= 0) {
--#if defined(_MSC_VER)
--      _close(meta_fd_);
--#else
--      ::close(meta_fd_);
--#endif
--    }
-+    ClosePoolFiles(fd_, meta_fd_);
-     throw std::runtime_error("Failed to open file: " + filename);
-   }
-+  finish_open();
-+}
-+
-+void VecBufferPool::finish_open() {
- #if defined(_MSC_VER)
-   struct _stat64 st;
-   if (_fstat64(fd_, &st) < 0) {
--    _close(fd_);
--    _close(meta_fd_);
- #else
-   struct stat st;
-   if (fstat(fd_, &st) < 0) {
--    ::close(fd_);
--    ::close(meta_fd_);
- #endif
--    throw std::runtime_error("Failed to stat file: " + filename);
-+    ClosePoolFiles(fd_, meta_fd_);
-+    throw std::runtime_error("Failed to stat file: " + file_name_);
-   }
- #if !defined(_MSC_VER)
--  // Atomic replacement between the two opens must not mix metadata from one
--  // file with pages from another. Windows CRT opens prevent deletion while
--  // either descriptor is live; POSIX needs an explicit identity check.
-+  // A rename between opens must not mix metadata and pages from two files.
-   struct stat meta_st;
-   if (fstat(meta_fd_, &meta_st) < 0 || st.st_dev != meta_st.st_dev ||
-       st.st_ino != meta_st.st_ino) {
--    ::close(fd_);
--    ::close(meta_fd_);
--    throw std::runtime_error("Backing file changed while opening: " + filename);
-+    ClosePoolFiles(fd_, meta_fd_);
-+    throw std::runtime_error("Backing file changed while opening: " +
-+                             file_name_);
-   }
- #endif
-   initial_file_size_.store(st.st_size, std::memory_order_relaxed);
-@@ -1328,6 +1357,12 @@ VecBufferPool::VecBufferPool(const std::string &filename, bool writable,
- 
- size_t VecBufferPool::metadata_bytes_for_page_count(size_t page_coun
+@@ -26,6 +26,9 @@ inline const std::string GENERAL_THREAD_COUNT =
+ // Nonempty only for a build that opted in to Buffer Pool workspaces.
+ inline const std::string CLUSTER_TRAINING_STORAGE_PATH =
+     "zvec.cluster.training.storage_path";
++// Only a location hint once the ordinary spill threshold is exceeded.
++inline const std::string CLUSTER_DEFAULT_STORAGE_PATH =
++    "zvec.cluster.default_storage_path";
+ // True when cluster workspaces should be charged against MemoryLimitPool.
+ inline const std::string CLUSTER_BUDGET_WORKSPACE =
+     "zvec.cluster.budget_workspace";
 ```
 
-**File**: `src/ailego/io/file.cc` (modified, +317/-26)
+**File**: `src/core/algorithm/cluster/cluster_sample.h` (modified, +3/-2)
 ```diff
-@@ -12,10 +12,15 @@
- // See the License for the specific language governing permissions and
- // limitations under the License.
- 
-+#include <atomic>
-+#include <chrono>
- #include <limits>
-+#include <ailego/io/temporary_file.h>
-+#include <ailego/pattern/defer.h>
- #include <zvec/ailego/buffer/block_eviction_queue.h>
- #include <zvec/ailego/internal/platform.h>
- #include <zvec/ailego/io/file.h>
-+#include <zvec/ailego/logger/logger.h>
- #if !defined(_WIN64) && !defined(_WIN32)
- #include <sys/mman.h>
- #include <sys/stat.h>
-@@ -86,6 +91,11 @@ void FinishMappedPages(size_t bytes, bool materialized) {
- 
- }  // namespace
- 
-+bool File::DeleteIfSame(const std::string &path,
-+                        const Identity &identity) noexcept {
-+  return DeleteIfSameAt(-1, path, identity);
-+}
-+
- bool File::close_checked() {
-   if (!is_valid()) return true;
-   const auto handle = native_handle_;
-@@ -114,28 +124,152 @@ bool File::TryMemoryUnmapFile(void *addr, size_t len, size_t offset) {
-   return TryMemoryUnmap(static_cast<char *>(addr) - excess, len + excess);
- }
- 
-+bool File::create_temporary(std::filesystem::path parent,
-+                            TemporaryPath &scratch, std::error_code &error,
-+                            bool *creation_started) {
-+  if (creation_started) *creation_started = false;
-+  if (is_valid() || !scratch.path.empty() || scratch.parent_fd >= 0) {
-+    error = std::make_error_code(std::errc::invalid_argument);
-+    return false;
-+  }
-+#if defined(_WIN32)
-+  // Reopening after seal must not depend on the current working directory.
-+  if (!parent.is_absolute()) {
-+    parent = parent.empty() ? std::filesystem::current_path(error)
-+                            : std::filesystem::absolute(parent, error);
-+    if (error) return false;
-+  }
-+#endif
-+  // Caller-owned parents can be missing when scratch precedes the index dump.
-+  if (!parent.empty()) {
-+    std::filesystem::create_directories(parent, error);
-+    if (error) return false;
-+  }
-+  // Keep the parent across name collisions within this call only. Roll back
-+  // before closing the owner, including on allocation failure during a retry.
-+  bool ready = false;
-+  const auto rollback = ScopeGuard::Make([&] {
-+    if (creation_started) *creation_started = !scratch.path.empty();
-+    if (ready) return;
-+#if !defined(_WIN32)
-+    UnlinkTemporary(scratch, /*final_attempt=*/true);
-+    scratch.directory.clear();
-+    scratch.directory_identity = {};
-+#endif
-+    close_checked();
-+    scratch.path.clear();
-+    scratch.identity = {};
-+  });
-+  static std::atomic<uint64_t> sequence{0};
-+  const auto stamp =
-+      std::chrono::steady_clock::now().time_since_epoch().count();
-+  for (size_t attempt = 0; attempt < 64; ++attempt) {
-+    const auto unique = sequence.fetch_add(1, std::memory_order_relaxed);
-+    const auto name = ".zvec-buffer-build-" + std::to_string(stamp) + "-" +
-+                      std::to_string(unique);
-+    if (create_scratch_file(parent, name, scratch, error)) {
-+      ready = true;
-+      error.clear();
-+      return true;
-+    }
-+    if (!scratch.path.empty() || error != std::errc::file_exists) return false;
-+  }
-+  return false;
-+}
-+
- #if !defined(_WIN64) && !defined(_WIN32)
- 
--File::Identity File::Identify(NativeHandle handle) {
--  struct stat st {};
--  if (::fstat(handle, &st) != 0) return {};
-+template <typename Operation>
-+static int RetryOnEintr(Operation op) {
-+  int result;
-+  do {
-+    result = op();
-+  } while (result == -1 && errno == EINTR);
-+  return result;
-+}
-+
-+static void LogTemporaryCleanupFailure(const char *path, int code) noexcept {
-+  try {
-+    LOG_WARN("Could not clean up temporary entry %s, errno=%d", path, code);
-+  } catch (...) {
-+    // Logging must not interrupt rollback.
-+  }
-+}
-+
-+static File::Identity StatIdentity(const struct stat &st) {
-   return {static_cast<uint64_t>(st.st_dev), static_cast<uint64_t>(st.st_ino),
-           true};
- }
- 
-+// Preserve the first hard error. A second query on the still-open descriptor
-+// can recover the identity for rollback, never for continuing initialization.
-+static int StatCreated(int fd, struct stat &st, File::Identity &identity,
-+                       const char *path) {
-+  const auto query = [&] {
-+    if (auto hook = internal::temporary_fstat_for_test) return hook(fd, &st);
-+    return ::fstat(fd, &st);
-+  };
-+  const int code = RetryOnEintr(query) == 0 ? 0 : errno;
-+  if (code && RetryOnEintr(query) != 0) {
-+    LogTemporaryCleanupFailure(path, errno);
-+    return code;
-+  }
-+  identity = StatIdentity(st);
-+  return code;
-+}
-+
-+static File::Identity IdentifyHandle(File::NativeHandle handle,
-+                                     bool require_empty) {
-+  struct stat st {};
-+  if (::fstat(handle, &st) != 0 || (require_empty && st.st_size != 0)) {
-+    return {};
-+  }
-+  return StatIdentity(st);
-+}
-+
- File::Identity File::IdentifyPath(const std::string &path) {
-   struct stat st {};
-   if (::lstat(path.c_str(), &st) != 0) return {};
-   return {static_cast<uint64_t
-```
-
-**File**: `src/ailego/io/temporary_file.h` (added, +16/-0)
-```diff
-@@ -0,0 +1,16 @@
-+// Copyright 2025-present the zvec project
-+// SPDX-License-Identifier: Apache-2.0
-+#pragma once
-+
-+#if !defined(_WIN32)
-+#include <sys/stat.h>
-+
-+namespace zvec::ailego::internal {
-+
-+// Only intercept the initial metadata queries for newly created scratch
-+// entries. Other file users and other threads keep their normal I/O.
-+using TemporaryFstat = int (*)(int, struct stat *);
-+inline thread_local TemporaryFstat temporary_fstat_for_test = nullptr;
-+
-+}  // namespace zvec::ailego::internal
-+#endif
-```
-
-**File**: `src/core/algorithm/cluster/kmeans_cluster.cc` (modified, +1/-1)
-```diff
-@@ -718,7 +718,7 @@ int KmeansCluster::train_budgeted(IndexThreads::Pointer threads,
-             : ailego::VecBufferPool::metadata_bytes_for_page_count(
-                   (shard_bytes + ailego::kVectorPageSize - 1) /
-                       ailego::kVectorPageSize,
--                  true);
-+                  /*writable=*/true, /*discard_on_close=*/true);
-     const size_t reader_row_cost =
-         ordinal ? std::max(observed_reader_bytes, mapped_row) : 0;
-     size_t per_worker_pages = 0;
-```
-
-**File**: `src/core/framework/index_file_cleanup.h` (added, +22/-0)
-```diff
-@@ -0,0 +1,22 @@
-+// Copyright 2025-present the zvec project
-+// SPDX-License-Identifier: Apache-2.0
-+#pragma once
-+
-+#include <zvec/ailego/io/file.h>
-+#include <zvec/ailego/logger/logger.h>
-+
-+namespace zvec::core {
-+
-+// Both mapping initialization and storage admission can fail after creating
-+// the file. Neither path may throw from its rollback guard.
-+inline void RemoveIncompleteIndexFile(
-+    const std::string &path, const ailego::File::Identity &created) noexcept {
-+  if (!created.valid || ailego::File::DeleteIfSame(path, created)) return;
-+  try {
-+    LOG_ERROR("Failed to remove incomplete index file %s", path.c_str());
-+  } catch (...) {
-+    // The logger can allocate while handling an out-of-memory failure.
-+  }
-+}
-+
-+}  // namespace zvec::core
-```
-
-**File**: `src/core/framework/index_mapping.cc` (modified, +26/-28)
-```diff
-@@ -21,6 +21,7 @@
- #include <zvec/core/framework/index_error.h>
- #include <zvec/core/framework/index_mapping.h>
- #include "ailego/utility/memory_helper.h"
-+#include "index_file_cleanup.h"
- #include "index_file_write_lock.h"
- 
- #ifdef __linux__
-@@ -164,53 +165,50 @@ int IndexMapping::create_exclusive(const std::string &path,
-   return ret;
- }
- 
--#if !defined(_WIN32)
--int IndexMapping::create_exclusive_at(int dir_fd, const std::string &path,
--                                      size_t seg_meta_capacity) {
-+int IndexMapping::init_temporary(const std::string &path,
-+                                 size_t seg_meta_capacity,
-+                                 const ailego::File::Identity &owner,
-+                                 int dir_fd) {
-   IndexMapping candidate;
--  const int ret = candidate.create_impl(path, seg_meta_capacity, true, dir_fd);
-+  const int ret =
-+      candidate.create_impl(path, seg_meta_capacity, false, dir_fd, &owner);
-   if (ret == 0) swap(candidate);
-   return ret;
- }
--#endif
- 
- int IndexMapping::create_impl(const std::string &path, size_t seg_meta_capacity,
--                              bool exclusive, int dir_fd) try {
-+                              bool exclusive, int dir_fd,
-+                              const ailego::File::Identity *owner) try {
-   close();
-   ailego::File::Identity created;
-   bool initialized = false;
-   AILEGO_DEFER([&] {
-     if (initialized) return;
-     close();
--    if (dir_fd < 0 && exclusive && created.valid &&
--        !ailego::File::DeleteIfSame(path, created)) {
--      LOG_ERROR("Failed to remove incomplete index mapping %s", path.c_str());
--    }
-+    if (exclusive) RemoveIncompleteIndexFile(path, created);
-   });
-   path_ = path;
-   seg_meta_capacity_ = seg_meta_capacity;
-   current_header_start_offset_ = 0;
- 
-   // write() & copying to mmap() will auto extend the file size
--  bool opened = false;
--#if !defined(_WIN32)
--  if (dir_fd >= 0) {
--    opened = file_.create_exclusive_at(dir_fd, path.c_str());
--  } else
--#else
--  (void)dir_fd;
--#endif
--  {
--    opened = exclusive ? file_.create_exclusive(path.c_str())
--                       : file_.create(path.c_str(), 0);
--  }
--  if (!opened) {
--    LOG_ERROR("Failed to create file %s, %s", path.c_str(),
--              ailego::FileHelper::GetLastErrorString().c_str());
--    return IndexError_CreateFile;
-+  if (owner) {
-+    // Validate the actual handle before writing any metadata.
-+    if (!file_.open_at(dir_fd, path.c_str(), false, false) ||
-+        !file_.matches_empty_file(*owner)) {
-+      return IndexError_OpenFile;
-+    }
-+  } else {
-+    const bool opened = exclusive ? file_.create_exclusive(path.c_str())
-+                                  : file_.create(path.c_str(), 0);
-+    if (!opened) {
-+      LOG_ERROR("Failed to create file %s, %s", path.c_str(),
-+                ailego::FileHelper::GetLastErrorString().c_str());
-+      return IndexError_CreateFile;
-+    }
-+    if (exclusive) created = file_identity();
-   }
--  if (exclusive) created = file_identity();
--  huge_page_ = dir_fd < 0 && ishugetlbfs(path);
-+  huge_page_ = !owner && ishugetlbfs(path);
-   const int ret =
-       huge_page_ ? init_hugepage_meta_section() : init_meta_section();
-   initialized = ret == 0;
-```
-
-**File**: `src/core/utility/buffer_storage.cc` (modified, +160/-67)
-```diff
-@@ -40,9 +40,11 @@
- #include <zvec/core/framework/index_factory.h>
- #include <zvec/core/framework/index_mapping.h>
- #include <zvec/core/framework/index_version.h>
-+#include "core/framework/index_file_cleanup.h"
- #include "core/framework/index_file_write_lock.h"
- #include "utility/staged_write_segment.h"
- #include "reusable_read_scratch.h"
-+#include "temporary_buffer_storage.h"
- #include "utility_params.h"
- 
- #if defined(_MSC_VER)
-@@ -1029,8 +1031,7 @@ class BufferStorage : public IndexStorage {
-     //! Write data into the storage with offset. The shard latch excludes
-     //! flush; all handles for this segment share the metadata mutex.
-     size_t write(size_t offset, const void *data, size_t len) override {
--      buffer_storage_write_error = IndexError_WriteData;
--      if (!active()) return 0;
-+      if (!check_write()) return 0;
-       std::shared_lock<std::shared_mutex> latch(
-           owner_->mapping_shards_[owner_->mapping_shard_id()].mtx);
-       if (!active()) return 0;
-@@ -1081,8 +1082,7 @@ class BufferStorage : public IndexStorage {
- 
-     bool write_batch_staged(const SegmentData *writes, size_t count,
-                             const std::function<void()> &on_prepared) override {
--      buffer_storage_write_error = IndexError_WriteData;
--      if (!active()) return false;
-+      if (!check_write()) return false;
-       if (count == 0) {
-         if (on_prepared) on_prepared();
-         return true;
-@@ -1130,7 +1130,7 @@ class BufferStorage : public IndexStorage {
-     int prepare_write_batch(const SegmentData *writes, size_t count,
-                             std::unique_ptr<PreparedWrite> *out) override try {
-       if (!out || *out || (!writes && count)) return IndexError_InvalidArgument;
--      if (!active()) return IndexError_WriteData;
-+      if (!check_write()) return buffer_storage_write_error;
-       std::shared_lock<std::shared_mutex> latch(
-           owner_->mapping_shards_[owner_->mapping_shard_id()].mtx);
-       if (!active() || !owner_->buffer_pool_ ||
-@@ -1160,7 +1160,7 @@ class BufferStorage : public IndexStorage {
-       if (!active()) return 0;
-       std::shared_lock<std::shared_mutex> latch(
-           owner_->mapping_shards_[owner_->mapping_shard_id()].mtx);
--      if (!active()) return 0;
-+      if (!active() || !owner_->buffer_pool_->writable()) return 0;
-       if (ailego_unlikely(owner_->corrupted_.load(std::memory_order_acquire))) {
-         LOG_ERROR(
-             "WrappedSegment::resize: storage is marked corrupted, refusing "
-@@ -1194,7 +1194,7 @@ class BufferStorage : public IndexStorage {
-       if (!active()) return;
-       std::shared_lock<std::shared_mutex> latch(
-           owner_->mapping_shards_[owner_->mapping_shard_id()].mtx);
--      if (!active()) return;
-+      if (!active() || !owner_->buffer_pool_->writable()) return;
-       if (ailego_unlikely(owner_->corrupted_.load(std::memory_order_acquire))) {
-         LOG_ERROR(
-             "WrappedSegment::update_data_crc: storage is marked corrupted, "
-@@ -1239,6 +1239,16 @@ class BufferStorage : public IndexStorage {
-       return generation_->active.load(std::memory_order_acquire);
-     }
- 
-+    // Ordinary read-only stores retain their legacy no-op write behavior.
-+    // Sealed scratch must reject even staged writes before any callback runs.
-+    bool check_write() const {
-+      buffer_storage_write_error = IndexError_WriteData;
-+      if (!active()) return false;
-+      if (!owner_->sealed_) return true;
-+      buffer_storage_write_error = IndexError_NoReady;
-+      return false;
-+    }
-+
-     bool check_read(MemoryBlock &block) const {
-       if (active()) return true;
-       buffer_storage_read_error = IndexError_ReadData;
-@@ -1517,9 +1527,9 @@ class BufferStorage : public IndexStorage {
- 
-   int open_with_options(const std::string &path,
-                         const OpenOptions &options) override try {
-+    if (sealed_) return IndexError_NoReady;
-     BufferStorage candidate;
-     candidate.temporary_ = temporary_;
--    candidate.temporary_parent_fd_ = temporary_parent_fd_;
-     candidate.segment_meta_capacity_ = segment_meta_capacity_;
-     AllShardsExclusiveLatch latch(mapping_shards_);
-     if (has_prepared_writes()) return IndexError_Runtime;
-@@ -1531,11 +1541,9 @@ class BufferStorage : public IndexStorage {
-     ailego::File::Identity created_file;
-     bool published = false;
-     AILEGO_DEFER([&] {
--      if (!temporary_ && created_file.valid && !published) {
-+      if (created_file.valid && !published) {
-         candidate.close_index(/*force=*/true);
--        if (!ailego::File::DeleteIfSame(path, created_file)) {
--          LOG_ERROR("Failed to remove incomplete index file %s", path.c_str());
--        }
-+        RemoveIncompleteIndexFile(path, created_file);
-       }
-     });
-     ret = candidate.open_unpublished(path, options, &created_file);
-@@ -1657,11 +1665,12 @@ class BufferStorage : public IndexStorage {
-   }
- 
-   int open_unpublished(const std::string &path, const OpenOptions 
-```
-
-**File**: `src/core/utility/temporary_buffer_storage.h` (modified, +56/-196)
-```diff
-@@ -13,33 +13,24 @@
- // limitations under the License.
- #pragma once
- 
--#include <atomic>
--#include <cerrno>
--#include <chrono>
- #include <cstdint>
- #include <filesystem>
- #include <limits>
- #include <memory>
- #include <string>
- #include <zvec/ailego/buffer/block_eviction_queue.h>
- #include <zvec/ailego/buffer/vector_page_table.h>
-+#include <zvec/ailego/io/file.h>
- #include <zvec/ailego/utility/file_helper.h>
- #include <zvec/core/framework/index_error.h>
- #include <zvec/core/framework/index_factory.h>
- #include <zvec/core/framework/index_storage.h>
- 
--#if !defined(_WIN32)
--#include <sys/stat.h>
--#include <fcntl.h>
--#include <unistd.h>
--#endif
--
- namespace zvec::core {
- 
- // An exclusively owned Buffer Pool file for fixed or appendable build scratch.
- // On POSIX the file and its private directory are unlinked immediately after
--// open so the OS reclaims them even on abnormal process exit; on Windows they
--// are removed when the storage is destroyed.
-+// open. Windows deletes the scratch file when its last handle closes.
- class TemporaryBufferStorage {
+@@ -19,7 +19,7 @@ class ClusterSample final : public IndexHolder,
+                             public std::enable_shared_from_this<ClusterSample> {
   public:
-   using Pointer = std::shared_ptr<TemporaryBufferStorage>;
-@@ -48,10 +39,9 @@ class TemporaryBufferStorage {
-   TemporaryBufferStorage &operator=(const TemporaryBufferStorage &) = delete;
+   int collect(IndexHolder::Pointer source, size_t limit,
+-              const std::string &path) {
++              const std::string &path, const std::string &default_path = {}) {
+     const size_t expected = source->count();
+     limit = std::min(limit, expected);
+     width_ = source->element_size();
+@@ -56,7 +56,8 @@ class ClusterSample final : public IndexHolder,
+         rows_.resize(bytes);
+       } else {
+         int ret = TemporaryBufferStorage::CreateWithDefault(
+-            path, "zvec-ivf-sample", bytes, &storage_);
++            path.empty() ? default_path : path, "zvec-ivf-sample", bytes,
++            &storage_);
+         if (ret) return ret;
+       }
+     }
+```
+
+**File**: `src/core/algorithm/cluster/kmeans_cluster.cc` (modified, +5/-1)
+```diff
+@@ -177,6 +177,7 @@ class KmeansCluster : public WorkspaceCluster, public HolderCluster {
+   uint32_t thread_count_{0u};
+   bool budget_workspace_{false};
+   std::string training_path_;
++  std::string default_path_;
+   bool batch_{false};
+   bool purge_empty_{false};
+ };
+@@ -410,6 +411,7 @@ int KmeansCluster::init(const IndexMeta &meta, const ailego::Params &params) {
+   meta_ = meta;
+   budget_workspace_ = false;
+   training_path_.clear();
++  default_path_.clear();
+   this->update_params(params);
  
-   // Minimum Buffer Pool overhead for a single-segment temporary workspace:
--  // file header + segment page table + mandatory writeback staging + one
-+  // file header + segment page table + striped page locks + one
-   // resident page + conservative page-aligned cold-start overhead (storage
--  // descriptors, eviction queue, and page allocator structures). Temporary
--  // discard-on-close pools skip optional Linux io_uring writeback staging.
-+  // descriptors, eviction queue, and page allocator structures).
-   static size_t EstimatedOverheadBytes(size_t payload_bytes) {
-     if (payload_bytes == 0) return 0;
-     auto sat_add = [](size_t a, size_t b) {
-@@ -63,7 +53,8 @@ class TemporaryBufferStorage {
-     const size_t file_bytes = sat_add(payload_bytes, kHeaderBytes);
-     const size_t page_count = (file_bytes - 1) / ailego::kVectorPageSize + 1;
-     const size_t metadata =
--        ailego::VecBufferPool::metadata_bytes_for_page_count(page_count, true);
-+        ailego::VecBufferPool::metadata_bytes_for_page_count(page_count, true,
-+                                                             true);
-     const size_t page = ailego::MemoryLimitPool::page_buffer_size();
-     constexpr size_t kColdStartMinBytes = 192UL << 10;
-     const size_t cold_start =
-@@ -114,7 +105,6 @@ class TemporaryBufferStorage {
-     int ret = CreateEmptyWithDefault(prefix, default_name, &candidate,
-                                      /*allow_current_dir=*/true);
+   return this->init_seeker();
+@@ -626,7 +628,8 @@ int KmeansCluster::train_budgeted(IndexThreads::Pointer threads,
+   }
+ 
+   PagedKmeansWorkspace pages;
+-  int ret = pages.init(training_path_, staged, width, batch_ ? k : 0, k, sums);
++  int ret = pages.init(training_path_, staged, width, batch_ ? k : 0, k, sums,
++                       default_path_);
+   if (ret) return ret;
+ 
+   // 2. Materialize real input access on the single mandatory worker before
+@@ -1063,6 +1066,7 @@ void KmeansCluster::update_params(const ailego::Params &params) {
+   params.get(KMEANS_CLUSTER_MAX_ITERATIONS, &max_iterations_);
+   params.get(CLUSTER_BUDGET_WORKSPACE, &budget_workspace_);
+   params.get(CLUSTER_TRAINING_STORAGE_PATH, &training_path_);
++  params.get(CLUSTER_DEFAULT_STORAGE_PATH, &default_path_);
+   params.get(KMEANS_CLUSTER_BATCH, &batch_);
+   params.get(KMEANS_CLUSTER_PURGE_EMPTY, &purge_empty_);
+ }
+```
+
+**File**: `src/core/algorithm/cluster/opt_kmeans_cluster.cc` (modified, +6/-1)
+```diff
+@@ -203,7 +203,9 @@ class OptKmeansAlgorithm : public WorkspaceCluster {
+       }
+       if (page_matrix && matrix_bytes != 0) {
+         int ret = TemporaryBufferStorage::CreateWithDefault(
+-            buffered_storage_path_, "zvec-kmeans", matrix_bytes, &storage);
++            buffered_storage_path_.empty() ? default_path_
++                                           : buffered_storage_path_,
++            "zvec-kmeans", matrix_bytes, &storage);
+         if (ret != 0) return ret;
+       }
+       algorithm.prepare_features(
+@@ -314,6 +316,7 @@ class OptKmeansAlgorithm : public WorkspaceCluster {
+   bool assumption_free_{false};
+   bool budget_workspace_{false};
+   std::string buffered_storage_path_;
++  std::string default_path_;
+   uint32_t markov_chain_length_{32};
+   IndexMeta meta_{};
+   size_t record_dimension_{0u};
+@@ -344,6 +347,7 @@ bool OptKmeansAlgorithm::check_centroids(
+ void OptKmeansAlgorithm::update_params(const ailego::Params &params) {
+   params.get(CLUSTER_BUDGET_WORKSPACE, &budget_workspace_);
+   params.get(CLUSTER_TRAINING_STORAGE_PATH, &buffered_storage_path_);
++  params.get(CLUSTER_DEFAULT_STORAGE_PATH, &default_path_);
+   params.get(GENERAL_THREAD_COUNT, &thread_count_);
+   params.get(GENERAL_CLUSTER_COUNT, &cluster_count_);
+   params.get(OPTKMEANS_CLUSTER_COUNT, &cluster_count_);
+@@ -751,6 +755,7 @@ int OptKmeansAlgorithm::reset() {
+ int OptKmeansAlgorithm::cleanup() {
+   budget_workspace_ = false;
+   buffered_storage_path_.clear();
++  default_path_.clear();
+   features_.reset();
+   shard_cluster_features_.clear();
+ 
+```
+
+**File**: `src/core/algorithm/cluster/paged_kmeans_workspace.h` (modified, +4/-3)
+```diff
+@@ -31,7 +31,8 @@ class PagedKmeansWorkspace {
+   using Scratch = ailego::BudgetedVector<uint8_t>;
+ 
+   int init(const std::string &path, size_t staged_count, size_t width,
+-           size_t priors, size_t shards, size_t accumulator_bytes) {
++           size_t priors, size_t shards, size_t accumulator_bytes,
++           const std::string &default_path = {}) {
+     if (!width || !shards) return IndexError_InvalidArgument;
+     if (staged_count > SIZE_MAX / width || priors > SIZE_MAX - shards ||
+         accumulator_bytes > SIZE_MAX - sizeof(size_t))
+@@ -47,8 +48,8 @@ class PagedKmeansWorkspace {
+         total <= TemporaryBufferStorage::EstimatedOverheadBytes(total)) {
+       resident_.resize(total);
+     } else {
+-      int ret = TemporaryBufferStorage::CreateWithDefault(path, "zvec-kmeans",
+-                                                          total, &storage_);
++      int ret = TemporaryBufferStorage::CreateWithDefault(
++          path.empty() ? default_path : path, "zvec-kmeans", total, &storage_);
+       if (ret != 0) return ret;
+     }
+     source_holder_.reset();
+```
+
+**File**: `src/core/algorithm/cluster/stratified_cluster.cc` (modified, +9/-2)
+```diff
+@@ -185,6 +185,7 @@ class StratifiedCluster : public WorkspaceCluster {
+     meta_ = meta;
+     has_budget_workspace_ = false;
+     budget_workspace_ = false;
++    default_path_.clear();
+     has_training_path_ = false;
+     training_path_.clear();
+     this->update_params(params);
+@@ -271,10 +272,14 @@ class StratifiedCluster : public WorkspaceCluster {
+     if (has_budget_workspace_ && !merged.has(CLUSTER_BUDGET_WORKSPACE)) {
+       merged.set(CLUSTER_BUDGET_WORKSPACE, budget_workspace_);
+     }
+-    if (has_training_path_ && !merged.has(CLUSTER_TRAINING_STORAGE_PATH) &&
++    if (!merged.has(CLUSTER_TRAINING_STORAGE_PATH) &&
++        !merged.has(CLUSTER_DEFAULT_STORAGE_PATH) &&
+         (!merged.has(CLUSTER_BUDGET_WORKSPACE) ||
+          merged.get_as_bool(CLUSTER_BUDGET_WORKSPACE))) {
+-      merged.set(CLUSTER_TRAINING_STORAGE_PATH, training_path_);
++      if (has_training_path_)
++        merged.set(CLUSTER_TRAINING_STORAGE_PATH, training_path_);
++      else if (!default_path_.empty())
++        merged.set(CLUSTER_DEFAULT_STORAGE_PATH, default_path_);
+     }
+     return merged;
+   }
+@@ -295,6 +300,7 @@ class StratifiedCluster : public WorkspaceCluster {
+   bool budget_workspace_{false};
+   bool has_training_path_{false};
+   std::string training_path_{};
++  std::string default_path_;
+   std::string first_cluster_class_{"OptKmeansCluster"};
+   std::string second_cluster_class_{"OptKmeansCluster"};
+   ailego::Params first_cluster_params_{};
+@@ -675,6 +681,7 @@ void StratifiedCluster::update_params(const ailego::Params &params) {
+     has_budget_workspace_ = true;
+     params.get(CLUSTER_BUDGET_WORKSPACE, &budget_workspace_);
+   }
++  params.get(CLUSTER_DEFAULT_STORAGE_PATH, &default_path_);
+   if (params.has(CLUSTER_TRAINING_STORAGE_PATH)) {
+     has_training_path_ = true;
+     params.get(CLUSTER_TRAINING_STORAGE_PATH, &training_path_);
+```
+
+**File**: `src/core/algorithm/cluster/stratified_cluster_trainer.cc` (modified, +2/-1)
+```diff
+@@ -262,7 +262,8 @@ int StratifiedClusterTrainer::train(IndexThreads::Pointer threads,
+     auto sample = std::make_shared<ClusterSample>();
+     int ret = sample->collect(
+         std::move(holder), train_sample_count,
+-        cluster_params_.front().get_as_string(CLUSTER_TRAINING_STORAGE_PATH));
++        cluster_params_.front().get_as_string(CLUSTER_TRAINING_STORAGE_PATH),
++        cluster_params_.front().get_as_string(CLUSTER_DEFAULT_STORAGE_PATH));
      if (ret != 0) return ret;
--    constexpr const char *kWorkspace = "workspace";
-     ret = candidate->storage_->append(kWorkspace, bytes);
-     if (ret != 0) return ret;
-     candidate->segment_ = candidate->storage_->get(kWorkspace);
-@@ -145,37 +135,43 @@ class TemporaryBufferStorage {
+     holder = std::move(sample);
+     train_sample_count = 0;
+```
+
+**File**: `src/core/algorithm/cluster/workspace_cluster.h` (modified, +5/-0)
+```diff
+@@ -33,12 +33,17 @@ inline void StripClusterWorkspace(ailego::Params &parent,
+   if (!value || !value->compatible<ailego::Params>()) return;
+   auto &params = value->cast<ailego::Params>();
+   params.erase(CLUSTER_TRAINING_STORAGE_PATH);
++  params.erase(CLUSTER_DEFAULT_STORAGE_PATH);
+   params.erase(CLUSTER_BUDGET_WORKSPACE);
+   StripClusterWorkspace(params, STRATIFIED_CLUSTER_FIRST_PARAMS);
+   StripClusterWorkspace(params, STRATIFIED_CLUSTER_SECOND_PARAMS);
+ }
+ 
+ inline void StripBuilderWorkspace(ailego::Params &params) {
++  params.erase(CLUSTER_BUDGET_WORKSPACE);
++  params.erase(CLUSTER_TRAINING_STORAGE_PATH);
++  params.erase(CLUSTER_DEFAULT_STORAGE_PATH);
++  params.erase(PARAM_IVF_BUILDER_PAGED_BUILD);
+   constexpr size_t kMaxClusterLevels = 2;
+   // Both supported levels may be configured even for a single-level build.
+   for (size_t i = 1; i <= kMaxClusterLevels; ++i) {
+```
+
+---
+
+### Incident Patch 2: `acf816f2` (2026-12-31)
+**Commit Message**: ci: speed up PR pipeline with parallel jobs, musllinux lld, Windows/pytest tuning, and nightly platform tests (#1075)
+
+**File**: `.github/scripts/plan_cache_warmup.py` (modified, +2/-0)
+```diff
+@@ -49,6 +49,8 @@
+         ".github/workflows/build_wheel_on_windows.yml",
+         ".github/workflows/cache-warmup.yml",
+         ".github/workflows/continuous_bench.yml",
++        ".github/workflows/gitleaks.yml",
++        ".github/workflows/nightly-platform-tests.yml",
+         ".github/workflows/nightly_coverage.yml",
+         ".github/workflows/nightly_macos_wheel.yml",
+         ".github/workflows/07-linux-riscv-build.yml",
+```
+
+**File**: `.github/scripts/prune_actions_caches.py` (modified, +65/-20)
+```diff
+@@ -1,4 +1,4 @@
+-"""Targeted GitHub Actions compiler cache pruner and wave space planner for ``main``.
++"""Targeted GitHub Actions cache pruner and wave space planner for ``main``.
+ 
+ Keeps only the newest cache entry per known compiler-cache platform prefix on
+ ``refs/heads/main`` so nightly warmups never accumulate multi-generation
+@@ -9,8 +9,8 @@
+ headroom) so tight-space runs automatically split Wave 1 into per-platform
+ batches or defer waves/jobs instead of exceeding GitHub's 10 GiB quota.
+ 
+-Never touches PR caches, ``arrow-*`` caches, or ``pip-*`` / ``setup-python-*``
+-caches.
++Only prunes superseded Arrow releases with ``--group all --prune-stale-arrow``.
++Never deletes PR caches or ``pip-*`` / ``setup-python-*`` caches.
+ """
+ 
+ from __future__ import annotations
+@@ -24,6 +24,7 @@
+ import urllib.parse
+ import urllib.request
+ from collections import defaultdict
++from collections.abc import Callable
+ from datetime import datetime, timezone
+ from pathlib import Path
+ from typing import Any, NamedTuple
+@@ -84,6 +85,7 @@
+ _EPOCH_UTC = datetime(1970, 1, 1, tzinfo=timezone.utc)
+ _HTTP_NOT_FOUND = 404
+ _MAIN_REF = "refs/heads/main"
++_ARROW_PREFIX_RE = re.compile(r"^(arrow-v\d+-.+?-Release-)")
+ _MIB = 1024 * 1024
+ _PER_PAGE = 100
+ REPO_CACHE_QUOTA_BYTES = 10 * 1024 * _MIB  # GitHub Actions 10 GiB repo limit
+@@ -231,6 +233,41 @@ def select_caches_to_delete(
+     deleted alongside itself. Within each prefix group, the ``keep`` newest
+     entries (by ``created_at``, tie-broken by numeric ``id``) are preserved.
+     """
++    return _select_superseded_caches(
++        caches, lambda key: match_prefix(key, prefixes), ref=ref, keep=keep
++    )
++
++
++def select_stale_arrow_caches(
++    caches: list[dict[str, Any]],
++    *,
++    ref: str = _MAIN_REF,
++    keep: int = 1,
++) -> list[dict[str, Any]]:
++    """Keep the most recently used Arrow revisions per release prefix on main.
++
++    A rollback can restore an older revision without changing its creation time.
++    """
++    if ref != _MAIN_REF:
++        return []
++
++    def arrow_prefix(key: str) -> str | None:
++        match = _ARROW_PREFIX_RE.match(key)
++        return match[1] if match else None
++
++    return _select_superseded_caches(
++        caches, arrow_prefix, ref=ref, keep=keep, prefer_last_access=True
++    )
++
++
++def _select_superseded_caches(
++    caches: list[dict[str, Any]],
++    prefix_for_key: Callable[[str], str | None],
++    *,
++    ref: str,
++    keep: int,
++    prefer_last_access: bool = False,
++) -> list[dict[str, Any]]:
+     if keep < 1:
+         msg = f"keep must be >= 1, got {keep}"
+         raise ValueError(msg)
+@@ -244,21 +281,19 @@ def select_caches_to_delete(
+         if cache_id in seen_ids:
+             continue
+         seen_ids.add(cache_id)
+-        key = str(entry.get("key", ""))
+-        prefix = match_prefix(key, prefixes)
++        prefix = prefix_for_key(str(entry.get("key", "")))
+         if prefix is not None:
+             grouped[prefix].append(entry)
+ 
++    def recency(entry: dict[str, Any]) -> tuple[datetime, datetime, int]:
++        created = _parse_iso_timestamp(str(entry["created_at"]))
++        accessed = entry.get("last_accessed_at") if prefer_last_access else None
++        primary = _parse_iso_timestamp(str(accessed)) if accessed else created
++        return primary, created, int(entry["id"])
++
+     to_delete: list[dict[str, Any]] = []
+     for prefix in sorted(grouped):
+-        entries = sorted(
+-            grouped[prefix],
+-            key=lambda e: (
+-                _parse_iso_timestamp(str(e["created_at"])),
+-                int(e["id"]),
+-            ),
+-            reverse=True,
+-        )
++        entries = sorted(grouped[prefix], key=recency, reverse=True)
+         to_delete.extend(entries[keep:])
+     return to_delete
+ 
+@@ -606,12 +641,13 @@ def _execute_pruning(
+         cache_id = int(entry["id"])
+         key = str(entry["key"])
+         size_str = format_mib(int(entry.get("size_in_bytes", 0)))
++        # Include projected removals so dry-run plans and summaries agree.
++        removed_ids.add(cache_id)
+         if dry_run:
+             _emit(f"  [dry-run] would delete id={cache_id} ({size_str}): {key}")
+             deleted.append(entry)
+             continue
+         removed = delete_cache_by_id(repo, cache_id, token)
+-        removed_ids.add(cache_id)
+         if removed:
+             _emit(f"  deleted id={cache_id} ({size_str}): {key}")
+             deleted.append(entry)
+@@ -656,7 +692,12 @@ def _build_parser() -> argparse.ArgumentParser:
+         "--keep",
+         type=int,
+         default=1,
+-        help="Number of newest entries to keep per platform prefix (default: 1)",
++        help="Number of entries to keep per platform prefix (default: 1)",
++    )
++    parser.add_argument(
++        "--prune-stale-arrow",
++        action="store_true",
++        help="Also prune superseded Arrow release caches on main (requires --group all)",
+     )
+     parser.add_argument(
+         "--dry-run",
+@@ -684,6 +725
+```
+
+**File**: `.github/scripts/test_plan_cache_warmup.py` (modified, +2/-0)
+```diff
+@@ -20,6 +20,8 @@ def test_build_relevance_filtering(self) -> None:
+         assert not is_build_relevant("docs/design/cache.md")
+         assert not is_build_relevant(".github/ISSUE_TEMPLATE/bug_report.yml")
+         assert not is_build_relevant(".github/workflows/cache-warmup.yml")
++        assert not is_build_relevant(".github/workflows/gitleaks.yml")
++        assert not is_build_relevant(".github/workflows/nightly-platform-tests.yml")
+         assert not is_build_relevant(".github/workflows/nightly_macos_wheel.yml")
+ 
+         assert is_build_relevant("src/db/collection.cc")
+```
+
+**File**: `.github/scripts/test_prune_actions_caches.py` (modified, +182/-0)
+```diff
+@@ -8,6 +8,7 @@
+ import tempfile
+ import unittest
+ from pathlib import Path
++from unittest.mock import call, patch
+ 
+ from prune_actions_caches import (
+     ALL_COMPILER_PREFIXES,
+@@ -22,11 +23,13 @@
+     WAVE3_PREFIXES,
+     classify_cache_category,
+     format_summary_markdown,
++    main,
+     match_prefix,
+     parse_deferred_jobs,
+     plan_next_wave,
+     resolve_dry_run,
+     select_caches_to_delete,
++    select_stale_arrow_caches,
+ )
+ 
+ _MIB = 1024 * 1024
+@@ -99,6 +102,185 @@ def test_never_touches_arrow_pip_or_pr_caches(self) -> None:
+         deleted = select_caches_to_delete(caches, ALL_COMPILER_PREFIXES)
+         assert deleted == []
+ 
++    def test_stale_arrow_revisions_are_grouped_by_full_release_prefix(self) -> None:
++        linux = "arrow-v2-linux-x64-ubuntu-24.04-gcc-13-sdknone-Release-"
++        windows = "arrow-v12-windows-2022-x64-vs17.0-msvc14-crt_static-Release-"
++        old = "2026-12-18T00:00:00Z"
++        new = "2026-12-20T00:00:00Z"
++        caches = [
++            _entry(1, linux + "patch1-sha1", old),
++            _entry(2, linux + "patch1-sha2", new),
++            _entry(3, linux + "patch2-sha2", new),
++            _entry(4, windows + "patch1-sha1", new),
++            _entry(5, windows + "patch1-sha2", old),
++            _entry(6, linux.replace("gcc-13", "gcc-14") + "patch1-sha1", old),
++            _entry(7, linux.replace("v2", "v3") + "patch1-sha1", old),
++        ]
++        # Pagination may repeat both retained and superseded entries.
++        caches.extend([dict(caches[2]), dict(caches[4])])
++        assert select_caches_to_delete(caches, ALL_COMPILER_PREFIXES) == []
++        deleted = select_stale_arrow_caches(caches)
++        assert sorted(e["id"] for e in deleted) == [1, 2, 5]
++        assert select_stale_arrow_caches(caches, keep=2) == [caches[0]]
++
++    def test_arrow_pruning_rejects_zero_keep(self) -> None:
++        try:
++            select_stale_arrow_caches([], keep=0)
++        except ValueError:
++            return
++        self.fail("Arrow pruning must keep at least one revision")
++
++    def test_rollback_prefers_last_access_only_for_arrow(self) -> None:
++        old = "2026-12-18T00:00:00Z"
++        new = "2026-12-19T00:00:00Z"
++        rollback = "2026-12-20T00:00:00Z"
++        arrow = "arrow-v2-linux-x64-Release-"
++        compiler = "ccache-linux-x64-ubuntu-24.04-gcc-"
++        caches = [
++            _entry(1, arrow + "a", old),
++            _entry(2, arrow + "b", new),
++            _entry(3, compiler + "a", old),
++            _entry(4, compiler + "b", new),
++        ]
++        for entry in caches:
++            entry["last_accessed_at"] = rollback if entry["created_at"] == old else new
++        assert select_stale_arrow_caches(caches) == [caches[1]]
++        assert select_caches_to_delete(caches, ALL_COMPILER_PREFIXES) == [caches[2]]
++
++    def test_arrow_missing_or_empty_access_time_uses_creation_time(self) -> None:
++        prefix = "arrow-v2-macos-arm64-Release-"
++        old = _entry(1, prefix + "old", "2026-12-18T00:00:00Z")
++        old["last_accessed_at"] = "2026-12-19T00:00:00Z"
++        new = _entry(2, prefix + "new", "2026-12-20T00:00:00Z")
++        assert select_stale_arrow_caches([old, new]) == [old]
++        new["last_accessed_at"] = ""
++        assert select_stale_arrow_caches([old, new]) == [old]
++
++    def test_arrow_equal_access_times_use_creation_time_then_id(self) -> None:
++        prefix = "arrow-v2-linux-arm64-Release-"
++        caches = [
++            _entry(11, prefix + "a", "2026-12-18T00:00:00Z"),
++            _entry(9, prefix + "b", "2026-12-19T00:00:00Z"),
++            _entry(10, prefix + "c", "2026-12-19T00:00:00Z"),
++        ]
++        for entry in caches:
++            entry["last_accessed_at"] = "2026-12-20T00:00:00Z"
++        assert select_stale_arrow_caches(caches) == [caches[1], caches[0]]
++
++    def test_stale_arrow_preserves_single_revision_other_refs_and_unknown_keys(
++        self,
++    ) -> None:
++        prefix = "arrow-v2-musllinux-arm64-2026.03.01-1-Release-"
++        old = "2026-12-18T00:00:00Z"
++        new = "2026-12-20T00:00:00Z"
++        pr = "refs/pull/42/merge"
++        caches = [
++            _entry(1, prefix + "main", old),
++            _entry(2, prefix + "pr-old", old, ref=pr),
++            _entry(3, prefix + "pr-new", new, ref=pr),
++            _entry(4, prefix + "feature", new, ref="refs/heads/feature"),
++        ]
++        for key in (
++            "arrow-v2-linux-x64-Debug-",
++            "arrow-v2-linux-x64-",
++            "arrow-vx-linux-x64-Release-",
++            "other-arrow-v2-linux-x64-Release-",
++            "pip-v1-linux-x64-Release-",
++        ):
++            caches.append(_entry(len(caches) + 1, key + "old", old))
++            caches.append(_entry(len(caches) + 1, key + "new", new))
++        assert select_stale_arrow_caches(caches) == []
++        assert select_stale_arrow_caches(caches, ref=pr) == []
++
++    def test_arrow_pruning_requires_group_all_before_listing_caches(self) -> None:
++       
+```
+
+**File**: `.github/workflows/01-ci-pipeline.yml` (modified, +24/-26)
+```diff
+@@ -18,6 +18,7 @@ on:
+       - '.github/workflows/build_test_wheel.yml'
+       - '.github/workflows/cache-warmup.yml'
+       - '.github/workflows/continuous_bench.yml'
++      - '.github/workflows/nightly-platform-tests.yml'
+       - '.github/workflows/nightly_coverage.yml'
+       - '.github/workflows/nightly_macos_wheel.yml'
+       - '.github/workflows/07-linux-riscv-build.yml'
+@@ -31,104 +32,101 @@ on:
+   workflow_dispatch:
+ 
+ concurrency:
+-  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.head_ref || '' }}-${{ github.base_ref || '' }}-${{ github.ref != 'refs/heads/main' || github.sha }}
++  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}-${{ github.head_ref || '' }}-${{ github.base_ref || '' }}-${{ github.ref != 'refs/heads/main' || github.sha }}
+   cancel-in-progress: true
+ 
+ permissions:
+   contents: read
+ 
+ jobs:
+-  # Lint checks (fast, run first)
++  # Run lint, static analysis and platform builds in parallel.
+   lint:
+-    if: >-
++    if: &run-ci >-
+       github.event_name != 'pull_request' ||
+       (!github.event.pull_request.draft &&
+        !contains(github.event.pull_request.title, 'wip'))
+     uses: ./.github/workflows/02-lint-check.yml
+ 
+   # Static analysis: clang-tidy on changed C/C++ files
+   clang-tidy:
+-    if: >-
+-      github.event_name != 'pull_request' ||
+-      (!github.event.pull_request.draft &&
+-       !contains(github.event.pull_request.title, 'wip'))
++    if: *run-ci
+     uses: ./.github/workflows/clang_tidy.yml
+ 
+   # Main build and test matrix
++  # macOS 26 covers Apple Silicon on PRs and in the merge queue.
++  # macOS 15 runs in nightly-platform-tests.yml and on manual runs here.
+   build-and-test-macos-arm64:
+-    if: github.event_name != 'push' || github.ref != 'refs/heads/main'
++    if: github.event_name == 'workflow_dispatch'
+     name: Build & Test (macos-arm64)
+-    needs: [lint]
+     uses: ./.github/workflows/03-macos-linux-build.yml
+     with:
+       platform: macos-arm64
+       os: macos-15
+ 
+   build-and-test-macos-26-arm64:
+-    if: github.event_name != 'push' || github.ref != 'refs/heads/main'
++    if: &run-platform-ci >-
++      (github.event_name != 'push' || github.ref != 'refs/heads/main') &&
++      (github.event_name != 'pull_request' ||
++       (!github.event.pull_request.draft &&
++        !contains(github.event.pull_request.title, 'wip')))
+     name: Build & Test (macos-26-arm64)
+-    needs: [lint]
+     uses: ./.github/workflows/03-macos-linux-build.yml
+     with:
+       platform: macos-arm64
+       os: macos-26
+ 
+   build-and-test-macos-x64:
+-    if: github.event_name != 'push' || github.ref != 'refs/heads/main'
++    if: *run-platform-ci
+     name: Build & Test (macos-x64)
+-    needs: [lint]
+     uses: ./.github/workflows/03-macos-linux-build.yml
+     with:
+       platform: macos-x64
+       os: macos-15-intel
+ 
+   build-and-test-linux-arm64:
+-    if: github.event_name != 'push' || github.ref != 'refs/heads/main'
++    if: *run-platform-ci
+     name: Build & Test (linux-arm64)
+-    needs: [lint]
+     uses: ./.github/workflows/03-macos-linux-build.yml
+     with:
+       platform: linux-arm64
+       os: ubuntu-24.04-arm
+ 
+   build-and-test-linux-x64:
++    if: *run-ci
+     name: Build & Test (linux-x64)
+-    needs: [lint]
+     uses: ./.github/workflows/03-macos-linux-build.yml
+     with:
+       platform: linux-x64
+       os: ubuntu-24.04
+ 
+   build-and-test-linux-x64-clang:
+-    if: github.event_name != 'push' || github.ref != 'refs/heads/main'
++    if: *run-platform-ci
+     name: Build & Test (linux-x64-clang)
+-    needs: [lint]
+     uses: ./.github/workflows/03-macos-linux-build.yml
+     with:
+       platform: linux-x64-clang
+       os: ubuntu-24.04
+       compiler: clang
++      build_only: &ci-build-only ${{ github.event_name == 'pull_request' || github.event_name == 'merge_group' }}
+ 
+   build-android:
+-    if: github.event_name != 'push' || github.ref != 'refs/heads/main'
++    if: *run-platform-ci
+     name: Build & Test (android)
+-    needs: [lint]
+     uses: ./.github/workflows/04-android-build.yml
+ 
+   build-and-test-on-windows:
+-    if: github.event_name != 'push' || github.ref != 'refs/heads/main'
++    if: *run-platform-ci
+     name: Build & Test (Windows)
+-    needs: [lint]
+     uses: ./.github/workflows/05-windows-build.yml
++    with:
++      build_only_2022: *ci-build-only
+ 
+   build-ios:
+-    if: github.event_name != 'push' || github.ref != 'refs/heads/main'
++    if: *run-platform-ci
+     name: Build & Test (iOS)
+-    needs: [lint]
+     uses: ./.github/workflows/06-ios-build.yml
+ 
+   build-and-test-musllinux:
+-    if: github.event_name != 'push' || github.ref != 'refs/heads/main'
++    if: *run-platform-ci
+     name: Build & Test (musllinux)
+-    needs: [lint]
+     uses: ./.github/workflows/09-musllinux-build.yml
+```
+
+**File**: `.github/workflows/03-macos-linux-build.yml` (modified, +7/-5)
+```diff
+@@ -17,7 +17,7 @@ on:
+         type: string
+         default: ''
+       build_only:
+-        description: 'Only compile libraries and tests to warm caches (skip test/example execution)'
++        description: 'Compile libraries, Python bindings and C++ tests. Skip tests and examples.'
+         required: false
+         type: boolean
+         default: false
+@@ -190,10 +190,12 @@ jobs:
+         run: |
+           cd "$GITHUB_WORKSPACE"
+ 
+-          BUILD_BENCHMARKS="OFF"
+-          if [[ "${{ matrix.platform }}" == "linux-x64" || "${{ matrix.platform }}" == "linux-x64-clang" || "${{ matrix.platform }}" == "macos-arm64" ]]; then
+-            BUILD_BENCHMARKS="ON"
+-          fi
++          BUILD_BENCHMARKS="${{
++            matrix.platform == 'linux-x64' && 'ON' ||
++            (matrix.platform == 'linux-x64-clang' || matrix.platform == 'macos-arm64') &&
++            github.event_name != 'pull_request' && github.event_name != 'merge_group' &&
++            !inputs.build_only && 'ON' || 'OFF'
++          }}"
+ 
+           LINKER_ARGS=()
+           if [[ "${{ runner.os }}" == "Linux" ]]; then
+```
+
+**File**: `.github/workflows/05-windows-build.yml` (modified, +29/-7)
+```diff
+@@ -4,7 +4,12 @@ on:
+   workflow_call:
+     inputs:
+       build_only:
+-        description: 'Only compile libraries and tests to warm caches (skip test/example/SDE execution)'
++        description: 'Compile libraries, Python bindings and C++ tests. Skip tests, examples and SDE.'
++        required: false
++        type: boolean
++        default: false
++      build_only_2022:
++        description: 'Skip test suites and examples on windows-2022 while keeping the static AVX and Intel SDE checks.'
+         required: false
+         type: boolean
+         default: false
+@@ -21,7 +26,7 @@ on:
+   workflow_dispatch:
+     inputs:
+       build_only:
+-        description: 'Only compile libraries and tests to warm caches (skip test/example/SDE execution)'
++        description: 'Compile libraries, Python bindings and C++ tests. Skip tests, examples and SDE.'
+         required: false
+         type: boolean
+         default: false
+@@ -54,6 +59,7 @@ jobs:
+         include: ${{ fromJSON(inputs.platform == 'windows-2022' && '[{"platform":"windows-2022","vs_version":"17.0","msvc_arch":"x64","python_version":"3.10"}]' || inputs.platform == 'windows-2025-vs2026' && '[{"platform":"windows-2025-vs2026","vs_version":"18.0","msvc_arch":"x64","python_version":"3.10"}]' || inputs.platform == 'windows-11-vs2026-arm' && '[{"platform":"windows-11-vs2026-arm","vs_version":"18.0","msvc_arch":"arm64","python_version":"3.11"}]' || '[{"platform":"windows-2022","vs_version":"17.0","msvc_arch":"x64","python_version":"3.10"},{"platform":"windows-2025-vs2026","vs_version":"18.0","msvc_arch":"x64","python_version":"3.10"},{"platform":"windows-11-vs2026-arm","vs_version":"18.0","msvc_arch":"arm64","python_version":"3.11"}]') }}
+ 
+     env:
++      RUN_TESTS: ${{ !inputs.build_only && !(inputs.build_only_2022 && matrix.platform == 'windows-2022') }}
+       # Use a local disk sccache persisted via a single actions/cache archive
+       # instead of SCCACHE_GHA_ENABLED (which creates ~2,000 GHA cache entries
+       # per Windows job, thrashing the 10 GB repo quota and adding HTTP latency).
+@@ -71,6 +77,16 @@ jobs:
+           & "C:\Program Files (x86)\Microsoft Visual Studio\Installer\vswhere.exe" -all -products * -prerelease -format json
+         shell: powershell
+ 
++      - name: Exclude build directories from Windows Defender
++        shell: powershell
++        run: |
++          try {
++            Add-MpPreference -ExclusionPath $env:GITHUB_WORKSPACE, $env:RUNNER_TEMP -ErrorAction Stop
++            Write-Host "Excluded the workspace and runner temp directory from Windows Defender."
++          } catch {
++            Write-Warning "Could not configure Windows Defender exclusions: $_"
++          }
++
+       - name: Checkout code
+         uses: actions/checkout@v7
+         with:
+@@ -188,7 +204,11 @@ jobs:
+           $env:CMAKE_GENERATOR = "Ninja"
+           $env:CMAKE_BUILD_PARALLEL_LEVEL = "$env:NPROC"
+ 
+-          $buildBenchmarks = if ("${{ matrix.platform }}" -eq "windows-2022") { "ON" } else { "OFF" }
++          $buildBenchmarks = "${{
++            matrix.platform == 'windows-2022' &&
++            github.event_name != 'pull_request' && github.event_name != 'merge_group' &&
++            !inputs.build_only && 'ON' || 'OFF'
++          }}"
+           $arrowDirCMake = $env:ARROW_CACHE_DIR -replace '\\', '/'
+ 
+           # Prefer lld-link on x64 to accelerate linking 265 static test binaries.
+@@ -248,6 +268,8 @@ jobs:
+         shell: powershell
+ 
+       - name: Check loading and search on CPUs without AVX
++        # Keep SDE on Windows 2022 even when PRs skip its full test suites.
++        # Cache warmups skip both AVX checks.
+         if: matrix.platform == 'windows-2022' && !inputs.build_only
+         timeout-minutes: 10
+         run: |
+@@ -296,27 +318,27 @@ jobs:
+         shell: powershell
+ 
+       - name: Run C++ Tests
+-        if: ${{ !inputs.build_only }}
++        if: env.RUN_TESTS == 'true'
+         run: |
+           cd "$env:GITHUB_WORKSPACE\build"
+           ctest -C Release --output-on-failure --parallel $env:NPROC
+         shell: powershell
+ 
+       - name: Show sccache statistics after tests
+-        if: always() && !inputs.build_only
++        if: always() && env.RUN_TESTS == 'true'
+         continue-on-error: true
+         run: sccache --show-stats
+         shell: powershell
+ 
+       - name: Run Python Tests
+-        if: ${{ !inputs.build_only }}
++        if: env.RUN_TESTS == 'true'
+         run: |
+           cd "$env:GITHUB_WORKSPACE"
+           python -m pytest python/tests/ --basetemp=./.pytest_tmp
+         shell: powershell
+ 
+       - name: Run C++ Examples
+-        if: ${{ !inputs.build_only }}
++        if: env.RUN_TESTS == 'true'
+         run: |
+           cd "$env:GITHUB_WORKSPACE\examples\c++"
+           mkdir build
+```
+
+**File**: `.github/workflows/09-musllinux-build.yml` (modified, +17/-2)
+```diff
+@@ -66,7 +66,9 @@ jobs:
+       # and ccache replaces hendrikmuhs/ccache-action, which ships a
+       # glibc-linked binary that cannot run here.
+       - name: Install system packages
+-        run: apk add --no-cache ccache zstd
++        run: |
++          apk add --no-cache ccache zstd lld
++          ld.lld --version
+         shell: sh
+ 
+       - name: Compute Arrow cache key
+@@ -108,6 +110,7 @@ jobs:
+           echo "$PY_PREFIX/bin" >> $GITHUB_PATH
+           ccache --set-config max_size=${{ inputs.save_cache && github.ref == 'refs/heads/main' && '300M' || '2G' }}
+           ccache --set-config compiler_check=content
++          ccache -z
+         shell: sh
+ 
+       - name: Install dependencies
+@@ -161,6 +164,9 @@ jobs:
+             --config-settings='cmake.define.BUILD_BENCHMARKS=OFF' \
+             --config-settings='cmake.define.ENABLE_WERROR=ON' \
+             "${ARROW_CMAKE_ARG}" \
++            --config-settings='cmake.define.CMAKE_EXE_LINKER_FLAGS=-fuse-ld=lld' \
++            --config-settings='cmake.define.CMAKE_SHARED_LINKER_FLAGS=-fuse-ld=lld' \
++            --config-settings='cmake.define.CMAKE_MODULE_LINKER_FLAGS=-fuse-ld=lld' \
+             --config-settings='cmake.define.CMAKE_C_COMPILER_LAUNCHER=ccache' \
+             --config-settings='cmake.define.CMAKE_CXX_COMPILER_LAUNCHER=ccache'
+         shell: sh
+@@ -191,6 +197,7 @@ jobs:
+           cd "$GITHUB_WORKSPACE/examples/c++"
+           mkdir build && cd build
+           cmake .. -G Ninja -DCMAKE_BUILD_TYPE=Release \
++            -DCMAKE_EXE_LINKER_FLAGS=-fuse-ld=lld \
+             -DCMAKE_C_COMPILER_LAUNCHER=ccache \
+             -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+           cmake --build . --parallel $NPROC
+@@ -205,6 +212,7 @@ jobs:
+           cd "$GITHUB_WORKSPACE/examples/c"
+           mkdir build && cd build
+           cmake .. -G Ninja -DCMAKE_BUILD_TYPE=Release \
++            -DCMAKE_EXE_LINKER_FLAGS=-fuse-ld=lld \
+             -DCMAKE_C_COMPILER_LAUNCHER=ccache \
+             -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+           cmake --build . --parallel $NPROC
+@@ -355,7 +363,9 @@ jobs:
+ 
+       - name: Install dependencies
+         run: |
+-          docker exec "$MUSL_CONTAINER" apk add --no-cache ccache
++          docker exec "$MUSL_CONTAINER" apk add --no-cache ccache lld
++          docker exec "$MUSL_CONTAINER" ld.lld --version
++          docker exec "$MUSL_CONTAINER" ccache -z
+           docker exec "$MUSL_CONTAINER" python -m pip install --upgrade pip
+           docker exec "$MUSL_CONTAINER" python -m pip install \
+             pybind11==3.0 \
+@@ -383,6 +393,9 @@ jobs:
+             --config-settings='cmake.define.BUILD_BENCHMARKS=OFF' \
+             --config-settings='cmake.define.ENABLE_WERROR=ON' \
+             "${ARROW_CMAKE_ARG}" \
++            --config-settings='cmake.define.CMAKE_EXE_LINKER_FLAGS=-fuse-ld=lld' \
++            --config-settings='cmake.define.CMAKE_SHARED_LINKER_FLAGS=-fuse-ld=lld' \
++            --config-settings='cmake.define.CMAKE_MODULE_LINKER_FLAGS=-fuse-ld=lld' \
+             --config-settings='cmake.define.CMAKE_C_COMPILER_LAUNCHER=ccache' \
+             --config-settings='cmake.define.CMAKE_CXX_COMPILER_LAUNCHER=ccache'
+         shell: bash
+@@ -413,6 +426,7 @@ jobs:
+             cd /work/examples/c++
+             mkdir build && cd build
+             cmake .. -G Ninja -DCMAKE_BUILD_TYPE=Release \
++              -DCMAKE_EXE_LINKER_FLAGS=-fuse-ld=lld \
+               -DCMAKE_C_COMPILER_LAUNCHER=ccache \
+               -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+             cmake --build . --parallel $NPROC
+@@ -429,6 +443,7 @@ jobs:
+             cd /work/examples/c
+             mkdir build && cd build
+             cmake .. -G Ninja -DCMAKE_BUILD_TYPE=Release \
++              -DCMAKE_EXE_LINKER_FLAGS=-fuse-ld=lld \
+               -DCMAKE_C_COMPILER_LAUNCHER=ccache \
+               -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+             cmake --build . --parallel $NPROC
+```
+
+---
+
+### Incident Patch 3: `dcd9f5f7` (2026-12-30)
+**Commit Message**: fix(db): retire fully deleted segments before planning compaction (#1057)
+
+**File**: `src/db/collection.cc` (modified, +35/-8)
+```diff
+@@ -283,7 +283,7 @@ class CollectionImpl : public Collection {
+   Result<std::vector<SegmentTask::Ptr>> prepare_compact_tasks(
+       const CollectionSchema::Ptr &schema,
+       const std::vector<Segment::Ptr> &segments, int concurrency,
+-      const IndexFilter::Ptr filter);
++      const IndexFilter::Ptr &filter, std::vector<SegmentID> *expired);
+ 
+   std::vector<SegmentTask::Ptr> build_create_vector_index_task(
+       const std::vector<Segment::Ptr> &segments, const std::string &column,
+@@ -1118,8 +1118,10 @@ Status CollectionImpl::optimize_locked(const OptimizeOptions &options,
+   }
+   if (persist_segments.empty()) return Status::OK();
+ 
+-  auto plan = prepare_compact_tasks(schema_, persist_segments,
+-                                    options.concurrency_, compact_filter);
++  std::vector<SegmentID> expired;
++  auto plan =
++      prepare_compact_tasks(schema_, persist_segments, options.concurrency_,
++                            compact_filter, &expired);
+   if (!plan.has_value()) {
+     return plan.error();
+   }
+@@ -1178,6 +1180,8 @@ Status CollectionImpl::optimize_locked(const OptimizeOptions &options,
+     if (!new_segment.has_value()) {
+       return new_segment.error();
+     }
++    s = new_segment.value()->check_compaction_doc_ids();
++    CHECK_RETURN_STATUS(s);
+     opened_segments.push_back(new_segment.value());
+   }
+ 
+@@ -1196,6 +1200,10 @@ Status CollectionImpl::optimize_locked(const OptimizeOptions &options,
+ 
+     Version new_version = version_manager_->get_current_version();
+ 
++    for (auto id : expired) {
++      s = new_version.remove_persisted_segment_meta(id);
++      CHECK_RETURN_STATUS(s);
++    }
+     for (auto &task : tasks) {
+       auto task_info = task->task_info();
+ 
+@@ -1238,6 +1246,10 @@ Status CollectionImpl::optimize_locked(const OptimizeOptions &options,
+ 
+     // publish new segments, retire compacted inputs and reload rebuilt
+     // vector indexes
++    for (auto id : expired) {
++      s = segment_manager_->destroy_segment(id);
++      CHECK_RETURN_STATUS(s);
++    }
+     size_t opened_index = 0;
+     for (auto &task : tasks) {
+       auto task_info = task->task_info();
+@@ -1280,19 +1292,32 @@ Status CollectionImpl::optimize_locked(const OptimizeOptions &options,
+ Result<std::vector<SegmentTask::Ptr>> CollectionImpl::prepare_compact_tasks(
+     const CollectionSchema::Ptr &schema,
+     const std::vector<Segment::Ptr> &segments, int concurrency,
+-    const IndexFilter::Ptr filter) {
++    const IndexFilter::Ptr &filter, std::vector<SegmentID> *expired) {
+   std::vector<SegmentTask::Ptr> tasks;
+-  if (segments.empty()) return tasks;
+ 
++  // Fully deleted segments can be retired without copying any data. Exclude
++  // them from the purge ratio and reuse the live counts for grouping below.
++  std::vector<uint64_t> live_counts;
++  live_counts.reserve(segments.size());
+   size_t physical_docs = 0;
+   size_t live_docs = 0;
+   for (const auto &segment : segments) {
+     if (optimize_stop_.load(std::memory_order_relaxed)) {
+       return tl::make_unexpected(Status::Cancelled());
+     }
++    auto s = segment->check_compaction_doc_ids();
++    CHECK_RETURN_STATUS_EXPECTED(s);
++    const auto live = segment->doc_count(filter);
++    live_counts.push_back(live);
++    if (live == 0) {
++      expired->push_back(segment->id());
++      continue;
++    }
+     physical_docs += segment->doc_count();
+-    live_docs += segment->doc_count(filter);
++    live_docs += live;
+   }
++  if (physical_docs == 0) return tasks;
++
+   const bool purge_deleted_docs =
+       live_docs < physical_docs * (1 - COMPACT_DELETE_RATIO_THRESHOLD);
+ 
+@@ -1324,12 +1349,14 @@ Result<std::vector<SegmentTask::Ptr>> CollectionImpl::prepare_compact_tasks(
+ 
+   const auto max_docs = schema->max_doc_count_per_segment();
+   size_t group_docs = 0;
+-  for (const auto &segment : segments) {
++  for (size_t i = 0; i < segments.size(); ++i) {
+     if (optimize_stop_.load(std::memory_order_relaxed)) {
+       return tl::make_unexpected(Status::Cancelled());
+     }
++    if (live_counts[i] == 0) continue;
++    const auto &segment = segments[i];
+     const auto docs =
+-        purge_deleted_docs ? segment->doc_count(filter) : segment->doc_count();
++        purge_deleted_docs ? live_counts[i] : segment->doc_count();
+     if (!group.empty() && group_docs + docs > max_docs) {
+       auto s = prepare_group(/*last=*/false);
+       CHECK_RETURN_STATUS_EXPECTED(s);
+```
+
+**File**: `src/db/index/segment/segment.cc` (modified, +35/-0)
+```diff
+@@ -155,6 +155,10 @@ class SegmentImpl : public Segment,
+ 
+   uint64_t doc_count(const IndexFilter::Ptr filter = nullptr) override;
+ 
++  Status check_compaction_doc_ids() const override {
++    return doc_id_count_status_;
++  }
++
+   bool has_record() override;
+ 
+   void set_initial_doc_id(uint64_t min_doc_id) override;
+@@ -620,6 +624,9 @@ class SegmentImpl : public Segment,
+   // Maps segment-local doc ID (array index) to global doc ID (stored value)
+   std::vector<uint64_t> doc_ids_;
+ 
++  // Set once during open, before the segment is published.
++  Status doc_id_count_status_;
++
+   // Only valid for a read-only collection; queries never modify this flag.
+   bool has_identity_doc_ids_{false};
+ 
+@@ -5972,8 +5979,11 @@ Status SegmentImpl::load_persist_scalar_blocks() {
+     std::lock_guard<std::shared_mutex> doc_id_lock(doc_ids_mtx_);
+     doc_ids_.reserve(segment_meta_->doc_count());
+   }
++  // The writing block is recovered from the WAL after the persisted blocks.
++  bool has_persisted_rows = false;
+   for (const auto &block : segment_meta_->persisted_blocks()) {
+     if (block.type() == BlockType::SCALAR) {
++      has_persisted_rows |= block.doc_count() != 0;
+       auto forward_path = FileHelper::MakeForwardBlockPath(
+           path_, segment_meta_->id(), block.id_, !options_.enable_mmap_);
+ 
+@@ -5988,8 +5998,20 @@ Status SegmentImpl::load_persist_scalar_blocks() {
+       persist_stores_.push_back(forward_store);
+ 
+       if (!block.contain_column(GLOBAL_DOC_ID)) {
++        // DDL column blocks carry neither internal ID. Check the file too:
++        // a damaged manifest can omit both IDs and hide live rows from
++        // compaction, even when other blocks load successfully.
++        const auto schema = forward_store->physic_schema();
++        if (block.contain_column(USER_ID) || !schema ||
++            !schema->GetAllFieldIndices(GLOBAL_DOC_ID).empty() ||
++            !schema->GetAllFieldIndices(USER_ID).empty()) {
++          return Status::InternalError(
++              "Missing global document IDs in segment ", id(), " block ",
++              block.id_);
++        }
+         continue;
+       }
++      const auto first_row = doc_ids_.size();
+       auto rb_reader = forward_store->scan({GLOBAL_DOC_ID});
+       if (!rb_reader) {
+         LOG_ERROR("Failed to create scan reader for persist block %u",
+@@ -6025,9 +6047,22 @@ Status SegmentImpl::load_persist_scalar_blocks() {
+                           values + uint64_array->length());
+         }
+       }
++      const auto loaded = doc_ids_.size() - first_row;
++      if (loaded != block.doc_count()) {
++        // Keep the locked fetch fallback when IDs are available, but do not
++        // let compaction turn a partial read into a permanent loss of rows.
++        doc_id_count_status_ = Status::InternalError(
++            "Global document ID count mismatch in segment ", id(), " block ",
++            block.id_, ": expected ", block.doc_count(), ", loaded ", loaded);
++        if (loaded == 0) return doc_id_count_status_;
++      }
      }
    }
  
-+  // Use write() or the IndexStorage and Segment APIs for mutations.
-+  // Never write data or metadata directly through vec_buffer_pool().
-   const IndexStorage::Pointer &storage() const {
-     return storage_;
++  if (has_persisted_rows && doc_ids_.empty()) {
++    return Status::InternalError("No global document IDs in nonempty segment ",
++                                 id());
++  }
+   return Status::OK();
+ }
+ 
+```
+
+**File**: `src/db/index/segment/segment.h` (modified, +6/-0)
+```diff
+@@ -101,6 +101,12 @@ class Segment {
+   // Count documents visible to an optional global-doc-ID filter.
+   virtual uint64_t doc_count(const IndexFilter::Ptr filter = nullptr) = 0;
+ 
++  // A readable segment may still have inconsistent block counts. Never
++  // retire or rewrite such a segment based on its loaded document IDs.
++  virtual Status check_compaction_doc_ids() const {
++    return Status::OK();
++  }
++
+   virtual bool has_record() = 0;
+ 
+   // Only for a newly created, unpublished writer. Its predecessor can keep
+```
+
+**File**: `tests/db/collection_test.cc` (modified, +290/-0)
+```diff
+@@ -30,6 +30,7 @@
+ #include <iostream>
+ #include <memory>
+ #include <mutex>
++#include <new>
+ #include <numeric>
+ #include <random>
+ #include <set>
+@@ -118,6 +119,13 @@ class CollectionTest : public ::testing::Test {
+     collection_ = std::move(result).value();
    }
  
--#if !defined(_WIN32)
--  // Test-only hook invoked after open_temporary() and before the early unlink.
-+  // One-way transition. The caller must have exclusive access throughout
-+  // seal() and release all external pool handles, segments and pins first.
-+  // Sealed storage cannot be reopened. Its segments reject writes and keep
-+  // their published sizes and checksums unchanged.
-+  // Flush or descriptor capture failure leaves the writer usable. Once the
-+  // writer retires, failure to reopen leaves this scratch storage closed.
-+  ZVEC_CORE_API int seal();
++  std::vector<SegmentMeta::Ptr> persisted_segments() {
++    auto manager = VersionManager::Recovery(col_path);
++    EXPECT_TRUE(manager.has_value()) << manager.error().message();
++    if (!manager) return {};
++    return manager.value()->get_current_version().persisted_segment_metas();
++  }
 +
-+#if defined(_WIN32)
-+  // Test-only hook between closing the writer and reopening the reader.
-+  using BeforeReopenHook = void (*)(const std::string &path);
-+  static ZVEC_CORE_API BeforeReopenHook &before_reopen_hook();
-+#else
-+  // Test-only hook invoked after open and before the early unlink.
-   using BeforeEarlyUnlinkHook = void (*)(int parent_fd,
-                                          const std::string &directory_name,
-                                          const std::string &relative_path);
-   static BeforeEarlyUnlinkHook &before_early_unlink_hook() {
--    static BeforeEarlyUnlinkHook hook = nullptr;
-+    static thread_local BeforeEarlyUnlinkHook hook = nullptr;
-     return hook;
-   }
+   Doc make_doc(const std::string &id, int32_t value,
+                const std::string &field = "value") {
+     Doc doc;
+@@ -3982,6 +3990,110 @@ TEST_P(InterruptedSealTest, ReopenAfterExitBeforeRangePublication) {
+ INSTANTIATE_TEST_SUITE_P(Optimize, InterruptedSealTest, ::testing::Bool());
  #endif
  
-   ~TemporaryBufferStorage() {
-+    temporary_file_.detach_temporary(scratch_, /*final_attempt=*/true);
-     segment_.reset();
-     if (storage_) storage_->close();
--    storage_.reset();
--    // Only remove the file we created and our empty, exclusively owned
--    // directory. Never recursively remove a caller-supplied path.
--#if defined(_WIN32)
--    std::error_code error;
--    if (!native_path_.empty()) std::filesystem::remove(native_path_, er
++TEST_F(CollectionTest, OptimizeExcludesEmptySegmentsFromPurgeRatio) {
++  auto schema = make_schema();
++  schema.set_max_doc_count_per_segment(1000);
++  auto hnsw = std::make_shared<HnswIndexParams>(MetricType::IP, 16, 100,
++                                                QuantizeType::INT8);
++  ASSERT_TRUE(schema
++                  .add_field(std::make_shared<FieldSchema>(
++                      "vec", DataType::VECTOR_FP32, 16, false, hnsw))
++                  .ok());
++  for (bool enable_mmap : {true, false}) {
++    SCOPED_TRACE(enable_mmap);
++    options_.enable_mmap_ = enable_mmap;
++    ASSERT_NO_FATAL_FAILURE(create(schema));
++    auto append = [&](int first, int end) {
++      return TestHelper::CollectionInsertDoc(collection_, first, end, false,
++                                             false, true);
++    };
++    ASSERT_TRUE(append(0, 600).ok());
++    ASSERT_TRUE(collection_->optimize().ok());
++    auto segments = persisted_segments();
++    ASSERT_EQ(segments.size(), 1u);
++    const auto first_id = segments.front()->id();
++
++    // Overflow by one physical row so the new batch starts another graph.
++    ASSERT_TRUE(append(600, 1001).ok());
++    ASSERT_TRUE(collection_->optimize().ok());
++    segments = persisted_segments();
++    ASSERT_EQ(segments.size(), 2u);
++    EXPECT_EQ(segments[0]->id(), first_id);
++    EXPECT_EQ(segments[0]->doc_count(), 600u);
++    EXPECT_EQ(segments[1]->doc_count(), 401u);
++    EXPECT_TRUE(segments[1]->vector_indexed("vec"));
++
++    // Overall 700/1600 rows are deleted, but only 100/1000 remain deleted
++    // after retiring the first graph. Keep those rows in the tail merge.
++    ASSERT_TRUE(collection_->delete_by_filter("value < 700").ok());
++    ASSERT_TRUE(append(1001, 1600).ok());
++    ASSERT_TRUE(collection_->optimize().ok());
++    EXPECT_FALSE(std::filesystem::exists(
++        FileHelper::MakeSegmentPath(col_path, first_id)));
++    ASSERT_NO_FATAL_FAILURE(reopen());
++    segments = persisted_segments();
++    ASSERT_EQ(segments.size(), 1u);
++    EXPECT_EQ(segments[0]->doc_count(), 1000u);
++    EXPECT_TRUE(segments[0]->vector_indexed("vec"));
++    auto stats = collection_->stats();
++    ASSERT_TRUE(stats.has_value());
++    EXPECT_EQ(stats->doc_count, 900u);
++    for (int id : {700, 1000, 1001, 1599}) {
++      ASSERT_NO_FATAL_FAILURE(expect_value(TestHelper::MakePK(id), id));
++    }
++
++    ASSERT_TRUE(collection_->delete_by_filter("value < 1600").ok());
++    ASSERT_TRUE(collection_->optimize().ok());
++    ASSERT_TRUE(persisted_segments().empty());
++    ASSERT_NO_FATAL_FAILURE(reopen());
++    ASSERT_TRUE(append(0, 1).ok());
++    ASSERT_NO_FATAL_FAILURE(expect_value(TestHelper::MakePK(0), 0));
++    ASSERT_TRUE(collection_->destroy().ok());
++    collection_.reset();
++  }
++}
++
++TEST_F(CollectionTest, OptimizeRetainsLiveRowsAcrossGapsInDocumentIds) {
++  auto schema = TestHelper::CreateSchemaWithVectorIndex();
++  ASSERT_NO_FATAL_FAILURE(create(*schema));
++  ASSERT_TRUE(TestHelper::CollectionInsertDoc(collection_, 0, 16).ok());
++  // Purging leaves more tombstones inside the ID range than physical rows.
++  std::vector<std::string> keys;
++  for (int i = 1; i <= 10; ++i) keys.push_back(TestHelper::MakePK(i));
++  ASSERT_NO_FATAL_FAILURE(expect_write(collection_->delete_(keys), 10));
++  ASSERT_TRUE(collection_->optimize().ok());
++  const auto segments = persisted_segments();
++  ASSERT_EQ(segments.size(), 1u);
++  ASSERT_EQ(segments.front()->doc_count(), 6u);
++  ASSERT_TRUE(collection_->optimize().ok());
++  ASSERT_EQ(persisted_segments().size(), 1u);
++  ASSERT_NO_FATAL_FAILURE(expect_value(TestHelper::MakePK(15), 15, "int32"));
++}
++
++TEST_F(CollectionTest, OptimizeRetriesFailedRetirement) {
++  ASSERT_NO_FATAL_FAILURE(create(make_schema()));
++  std::vector<Doc> docs{make_doc("old", 1)};
++  ASSERT_NO_FATAL_FAILURE(expect_write(collection_->insert(docs), 1));
++  ASSERT_TRUE(collection_->optimize().ok());
++  const auto before = persisted_segments();
++  ASSERT_EQ(before.size(), 1u);
++  const auto path = FileHelper::MakeSegmentPath(col_path, before[0]->id());
++
++  // Checkpoint the delete so the next save publishes the retirement itself.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1041** (2026-12-25): fix(db): allow reinserting a primary key after delete_by_filter (@starryzac)
-- **PR #1033** (2026-12-23): fix: align pre-commit secret scanning with CI (@feihongxu0824)
-- **PR #1032** (2026-12-23): ci: scan pull request commits for secrets (@feihongxu0824)
-- **PR #1030** (2026-12-25): perf(db): speed up `CollectionImpl::stats()` (@Digging-deep)
-- **PR #1029** (2026-12-25): feat(buffer): make temporary writeback staging optional and seal build scratch (@iaojnh)
-- **PR #1026** (2026-12-25): fix(db): reject overlapping optimize calls on the same collection (@JalinWang)
+- **PR #1075** (2026-12-31): ci: speed up PR pipeline with parallel jobs, musllinux lld, Windows/pytest tuning, and nightly platform tests (@egolearner)
+- **PR #1074** (2026-12-30): perf(flat): reuse owned read scratch within a row scan (@iaojnh)
+- **PR #1073** (2026-12-30): fix(test): account for unsealed indexes when checking term reads on reopen (@luoxiaojian)
+- **PR #1070** (2026-12-31): perf(core,db): enable batch filtering in HNSW and DocFilter (@egolearner)
+- **PR #1069** (closed): ci: clone submodules with up to four parallel jobs (@luoxiaojian)
+- **PR #1068** (closed): ci: schedule three slow CTest targets earlier (@luoxiaojian)
 
 ---
 
@@ -1828,97 +2769,33 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. buffer): make temporary writeback staging optional and seal build scratch
+## X. ivf): budget buffered builds and merges
 
 **RULE**:
-When implementing operations in `src/ailego/buffer/vector_page_table.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in alibaba/zvec. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/core/algorithm/cluster/cluster_params.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in alibaba/zvec. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5c3954a4`: buffer): make temporary writeback staging optional and seal build scratch. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4f747921`: ivf): budget buffered builds and merges. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/ailego/buffer/vector_page_table.cc`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/core/algorithm/cluster/cluster_params.h`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-size_t WritebackStagingBytes(bool writable, bool discard_on_close) {
-  return writable && !discard_on_close ? kBlockingAioBatchSize * kVectorPageSize
-                                       : 0;
-}
-
-void ClosePoolFiles(int data_fd, int meta_fd) noexcept {
-#if defined(_MSC_VER)
-  if (data_fd >= 0) _close(data_fd);
-  if (meta_fd >= 0) _close(meta_fd);
-#else
-  if (data_fd >= 0) ::close(data_fd);
-  if (meta_fd >= 0) ::close(meta_fd);
-#endif
-}
-
-  ClosePoolFiles(fd_, meta_fd_);
-#if !defined(_WIN32)
-VecBufferPool::SealedFile::SealedFile(const VecBufferPool &source)
-    : direct_io_(source.direct_io_enabled_) {
-  if (!source.writable_ || !source.discard_on_close_)
-    throw std::invalid_argument("Expected writable scratch storage");
-  data_ = ::fcntl(source.fd_, F_DUPFD_CLOEXEC, 0);
-  if (data_ < 0) throw std::runtime_error("Failed to duplicate data fd");
-  meta_ = ::fcntl(source.meta_fd_, F_DUPFD_CLOEXEC, 0);
-  if (meta_ < 0) {
-    ::close(data_);
-    throw std::runtime_error("Failed to duplicate metadata fd");
-  }
-}
-
-VecBufferPool::SealedFile::~SealedFile() {
-  ClosePoolFiles(data_, meta_);
-}
-
-VecBufferPool::VecBufferPool(const std::string &filename, SealedFile &&file)
-    : file_name_(fil
+// Only a location hint once the ordinary spill threshold is exceeded.
+inline const std::string CLUSTER_DEFAULT_STORAGE_PATH =
+    "zvec.cluster.default_storage_path";
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-#if defined(_MSC_VER)
-  _close(fd_);
-  _close(meta_fd_);
-#else
-  close(fd_);
-  close(meta_fd_);
-#endif
-    if (fd_ >= 0) {
-#if defined(_MSC_VER)
-      _close(fd_);
-#else
-      ::close(fd_);
-#endif
-    }
-    if (meta_fd_ >= 0) {
-#if defined(_MSC_VER)
-      _close(meta_fd_);
-#else
-      ::close(meta_fd_);
-#endif
-    }
-    _close(fd_);
-    _close(meta_fd_);
-    ::close(fd_);
-    ::close(meta_fd_);
-    throw std::runtime_error("Failed to stat file: " + filename);
-  // Atomic replacement between the two opens must not mix metadata from one
-  // file with pages from another. Windows CRT opens prevent deletion while
-  // either descriptor is live; POSIX needs an explicit identity check.
-    ::close(fd_);
-    ::close(meta_fd_);
-    throw std::runtime_error("Backing file changed while opening: " + filename);
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5c3954a4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4f747921` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

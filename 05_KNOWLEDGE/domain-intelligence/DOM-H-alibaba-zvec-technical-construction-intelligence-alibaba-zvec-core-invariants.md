@@ -4,24 +4,24 @@
 {
   "source_repository": "alibaba/zvec",
   "source_url": "https://github.com/alibaba/zvec",
-  "source_version": "12aeae8a",
+  "source_version": "4f747921",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-29T18:27:58.992Z",
+  "timestamp": "2026-12-31T05:53:35.348Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-alibaba-zvec",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [alibaba/zvec](https://github.com/alibaba/zvec) (Revision: `12aeae8a`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-29T18:27:58.992Z`  
+> **Provenance**: Harvested from [alibaba/zvec](https://github.com/alibaba/zvec) (Revision: `4f747921`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-31T05:53:35.348Z`  
 > **Learning ID**: `learn-github-alibaba-zvec`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), J (Search & Distribution Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from alibaba/zvec:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/alibaba-zvec-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/alibaba/zvec](https://github.com/alibaba/zvec))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T18:27:55.831Z  
+> **Harvest Timestamp**: 2026-12-31T05:53:32.929Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A lightweight, lightning-fast, in-process vector database
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 16374 stars
+- **Stars / Engagement**: 16378 stars
 
 ---
 
@@ -1519,714 +1519,1223 @@ struct MathHelper {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `47965f5e` (2026-12-29)
-**Commit Message**: fix(index): record the thread-local context slot atomically on first use (#1052)
+### Incident Patch 1: `4f747921` (2026-12-31)
+**Commit Message**: feat(ivf): budget buffered builds and merges (#1043)
 
-**File**: `src/core/interface/index.cc` (modified, +13/-12)
+**File**: `src/core/algorithm/cluster/cluster_params.h` (modified, +3/-0)
 ```diff
-@@ -238,21 +238,22 @@ thread_local static std::array<core::IndexContext::Pointer,
- 
- 
- bool Index::init_context() {
--  context_index_ = (magic_enum::enum_integer(param_.index_type) - 1) * 2 +
--                   static_cast<size_t>(is_sparse_);
--  if (context_list[context_index_] == nullptr) {
--    if ((context_list[context_index_] = streamer_->create_context()) ==
--        nullptr) {
--      LOG_ERROR("Failed to create context");
--      return false;
--    }
--  }
--  return true;
-+  return acquire_context() != nullptr;
- }
- 
- core::IndexContext::Pointer &Index::acquire_context() {
--  init_context();
--  return context_list[context_index_];
-+  const size_t slot = (magic_enum::enum_integer(param_.index_type) - 1) * 2 +
-+                      static_cast<size_t>(is_sparse_);
-+  // Mark the slot on first use, not when a reader opens. A shared refine
-+  // index can be queried concurrently, but its slot is constant.
-+  if (context_index_.load(std::memory_order_relaxed) != slot)
-+    context_index_.store(slot, std::memory_order_relaxed);
-+  auto &context = context_list[slot];
-+  if (!context) {
-+    context = streamer_->create_context();
-+    if (!context) LOG_ERROR("Failed to create context");
-+  }
-+  return context;
- }
- 
- // An idle context belongs to its index and thread. Active contexts
+@@ -26,6 +26,9 @@ inline const std::string GENERAL_THREAD_COUNT =
+ // Nonempty only for a build that opted in to Buffer Pool workspaces.
+ inline const std::string CLUSTER_TRAINING_STORAGE_PATH =
+     "zvec.cluster.training.storage_path";
++// Only a location hint once the ordinary spill threshold is exceeded.
++inline const std::string CLUSTER_DEFAULT_STORAGE_PATH =
++    "zvec.cluster.default_storage_path";
+ // True when cluster workspaces should be charged against MemoryLimitPool.
+ inline const std::string CLUSTER_BUDGET_WORKSPACE =
+     "zvec.cluster.budget_workspace";
 ```
 
-**File**: `src/include/zvec/core/interface/index.h` (modified, +1/-1)
+**File**: `src/core/algorithm/cluster/cluster_sample.h` (modified, +3/-2)
 ```diff
-@@ -400,7 +400,7 @@ class ZVEC_CORE_API Index {
-   // kernels. When set, converter_/reformer_/metric_ stay null.
-   std::shared_ptr<turbo::Quantizer> turbo_quantizer_{};
- 
--  size_t context_index_{std::numeric_limits<size_t>::max()};
-+  std::atomic<size_t> context_index_{std::numeric_limits<size_t>::max()};
-   core::IndexStorage::Pointer storage_{};
-   // Active for the lifetime of one open() session; invalidated on explicit
-   // close() or a successful open() switch so deferred merge dumps reject stale
-```
-
-**File**: `tests/core/interface/index_interface_test.cc` (modified, +25/-0)
-```diff
-@@ -76,6 +76,10 @@ std::string ReadIndexBytesForTest(const std::string &path) {
- 
- class TestableIVFIndex : public IVFIndex {
+@@ -19,7 +19,7 @@ class ClusterSample final : public IndexHolder,
+                             public std::enable_shared_from_this<ClusterSample> {
   public:
-+  using Index::init;
-+  using Index::QueryContext;
-+  using IVFIndex::open;
-+
-   int create_and_init_streamer_for_test(const BaseIndexParam &param) {
-     return create_and_init_streamer(param);
-   }
-@@ -1105,6 +1109,27 @@ TEST(IndexInterface, IvfBufferPoolSearchAfterOpenThreadExits) {
-   auto read_index = IndexFactory::CreateAndInitIndex(*param);
-   ASSERT_NE(nullptr, read_index);
- 
-+  // An unused reader of the same type must not retire a live TLS context
-+  // when it closes on the querying thread.
-+  {
-+    TestableIVFIndex active, unused;
-+    const StorageOptions options{StorageOptions::StorageType::kMMAP, false,
-+                                 true};
-+    ASSERT_EQ(0, active.init(*param));
-+    ASSERT_EQ(0, unused.init(*param));
-+    ASSERT_EQ(0, active.open(index_name, options));
-+    ASSERT_EQ(0, unused.open(index_name, options));
-+    {
-+      TestableIVFIndex::QueryContext acquired(active);
-+      ASSERT_EQ(0, acquired.status());
-+      auto *context = acquired.get().get();
-+      ASSERT_NE(nullptr, context);
-+      ASSERT_EQ(0, unused.close());
-+      EXPECT_EQ(context, acquired.get().get());
-+    }
-+    ASSERT_EQ(0, active.close());
-+  }
-+
-   // Load on a short-lived thread. Buffer-backed sub-indexes must own every
-   // pointer they retain after Open rather than referencing that thread's TLS.
-   int open_rc = -1;
-```
-
-**File**: `tests/db/forward_filter_collection_test.cc` (modified, +8/-5)
-```diff
-@@ -2122,12 +2122,15 @@ TEST_P(ParquetReadBudgetTest,
-     }
-   };
- 
-+  // A range predicate can scan both 1 MiB payload blocks before filtering.
-+  // Leave room for overlapping batches and Parquet decode buffers.
-+  q.filter_ = "id >= 10 AND id < 20";
-+  ASSERT_NO_FATAL_FAILURE(check_query(4096));
-+
-+  // IN keeps the same rows on the inverted index path through
-+  // fetch_blocks_result, where the tight budgets exercise the copy retry.
-+  q.filter_ = "id IN (10,11,12,13,14,15,16,17,18,19)";
-   for (size_t kib : {2048u, 2080u, 2112u, 2144u}) {
--    q.filter_ = "id >= 10 AND id < 20";
--    ASSERT_NO_FATAL_FAILURE(check_query(kib));
--    // This fixture can convert range predicates to forward scans. IN keeps
--    // the same rows on the inverted index path through fetch_blocks_result.
--    q.filter_ = "id IN (10,11,12,13,14,15,16,17,18,19)";
-     ASSERT_NO_FATAL_FAILURE(check_query(kib));
-     EXPECT_GT(probe_->fetch_shared_block_scans.load(), 0);
-   }
-```
-
----
-
-### Incident Patch 2: `3a6c667a` (2026-12-28)
-**Commit Message**: fix(db): sync manifests before rename and validate them before cleanup (#1055)
-
-**File**: `src/db/collection.cc` (modified, +7/-2)
-```diff
-@@ -2686,15 +2686,20 @@ Status CollectionImpl::recovery() {
- 
-   version_manager_ = version_manager.value();
-   const auto v = version_manager_->get_current_version();
-+  s = v.validate_for_recovery();
-+  if (!s.ok()) {
-+    return Status::InternalError("Invalid collection manifest: ", path_, ", ",
-+                                 s.message());
-+  }
-+
-   schema_ = std::make_shared<CollectionSchema>(v.schema());
-   options_.enable_mmap_ = v.enable_mmap();
-   s = recover_idmap_and_delete_store();
-   CHECK_RETURN_STATUS(s);
- 
-   // recover persist segments
-   segment_manager_ = std::make_shared<SegmentManager>();
--
--  auto segment_metas = v.persisted_segment_metas();
-+  const auto segment_metas = v.persisted_segment_metas();
- 
-   // Remove crash-leftover segment dirs before opening segments; safe
-   // under the exclusive file lock held above. Read-only opens hold only
-```
-
-**File**: `src/db/common/durable_file.h` (modified, +3/-2)
-```diff
-@@ -46,11 +46,12 @@ class DurableFile {
-   static Outcome CreateNew(const std::string &destination,
-                            std::string_view contents, const Hook &hook = {});
- 
-+  // Flush pending writes to persistent storage.
-+  static Status Sync(ailego::File &file, const std::string &path);
-+
-  private:
-   friend class DurableFileTest;
- 
--  static Status Sync(ailego::File &file, const std::string &path);
--
-   // Sync the directory entry before a manifest can reference the file.
-   // An unsupported directory flush is distinct from a failed write.
-   static Status SyncDirectory(const std::string &path);
-```
-
-**File**: `src/db/index/common/version_manager.cc` (modified, +58/-32)
-```diff
-@@ -13,42 +13,41 @@
- // limitations under the License.
- 
- #include "version_manager.h"
--#include <cerrno>
- #include <cstdint>
--#include <cstring>
- #include <filesystem>
--#include <fstream>
- #include <memory>
- #include <mutex>
-+#include <optional>
- #include <regex>
- #include <sstream>
- #include <string>
- #include <type_traits>
- #include <utility>
-+#include <zvec/ailego/io/file.h>
- #include <zvec/ailego/logger/logger.h>
- #include <zvec/ailego/pattern/expected.hpp>
--#include <zvec/ailego/utility/string_helper.h>
-+#include <zvec/ailego/utility/file_helper.h>
- #include <zvec/db/status.h>
-+#include "db/common/durable_file.h"
- #include "db/common/file_helper.h"
- #include "db/common/typedef.h"
-+#include "db/common/utils.h"
- #include "db/index/common/manifest_codec.h"
--#include "db/index/common/type_helper.h"
- 
- namespace zvec {
- 
- Status Version::Load(const std::string &path, Version *version) {
--  std::ifstream ifs;
--  ailego::FileHelper::OpenIfstream(ifs, path, std::ios::binary);
--  if (!ifs.is_open()) {
-+  ailego::File reader;
-+  if (!reader.open(path, true)) {
-     LOG_ERROR("Failed to open file: %s", path.c_str());
--    return Status::InternalError("Failed to open file");
-+    return Status::InternalError("Failed to open manifest: ", path);
-   }
- 
--  // Manifests are small (kilobytes), so reading the whole file at once keeps
--  // the decoder simple.
--  std::ostringstream buffer;
--  buffer << ifs.rdbuf();
--  const std::string encoded = buffer.str();
-+  const auto size = reader.size();
-+  std::string encoded(size, '\0');
-+  if (size == 0 || reader.read(encoded.data(), size) != size) {
-+    return Status::InternalError("Empty or unreadable manifest: ", path);
-+  }
- 
-   ManifestData manifest;
-   auto status = ManifestCodec::Decode(encoded, &manifest);
-@@ -57,30 +56,34 @@ Status Version::Load(const std::string &path, Version *version) {
-     return Status::InternalError("Failed to parse manifest");
-   }
- 
--  version->set_schema(*manifest.schema);
--
--  version->set_enable_mmap(manifest.enable_mmap);
-+  Version loaded;
-+  loaded.schema_ = std::move(manifest.schema);
-+  loaded.enable_mmap_ = manifest.enable_mmap;
-+  loaded.writing_segment_meta_ = std::move(manifest.writing_segment_meta);
-+  loaded.id_map_path_suffix_ = manifest.id_map_path_suffix;
-+  loaded.delete_snapshot_path_suffix_ = manifest.delete_snapshot_path_suffix;
-+  loaded.next_segment_id_ = manifest.next_segment_id;
- 
-+  auto &segments = loaded.persisted_segment_metas_map_;
-+  segments.reserve(manifest.persisted_segment_metas.size());
-   for (auto &meta : manifest.persisted_segment_metas) {
--    version->add_persisted_segment_meta(meta);
--  }
--
--  if (manifest.writing_segment_meta) {
--    version->reset_writing_segment_meta(manifest.writing_segment_meta);
-+    const auto id = meta->id();
-+    if (!segments.try_emplace(id, std::move(meta)).second) {
-+      return Status::InternalError("Duplicate segment ID ", id,
-+                                   " in manifest: ", path);
-+    }
-   }
--
--  version->set_id_map_path_suffix(manifest.id_map_path_suffix);
--  version->set_delete_snapshot_path_suffix(
--      manifest.delete_snapshot_path_suffix);
--
--  version->set_next_segment_id(manifest.next_segment_id);
--
-+  *version = std::move(loaded);
-   return Status::OK();
- }
- 
- Status Version::Save(const std::string &path, const Version &version) {
-+  if (!version.schema_) {
-+    return Status::InvalidArgument("Cannot save a version without a schema");
-+  }
-+
-   ManifestData manifest;
--  manifest.schema = std::make_shared<CollectionSchema>(version.schema());
-+  manifest.schema = version.schema_;
-   manifest.enable_mmap = version.enable_mmap();
-   manifest.persisted_segment_metas = version.persisted_segment_metas();
-   manifest.writing_segment_meta = version.writing_segment_meta();
-@@ -132,12 +135,16 @@ Status Version::Save(const std::string &path, const Version &version) {
-   }
- 
-   if (writer.write(encoded.data(), encoded.size()) != encoded.size()) {
--    LOG_ERROR("Failed to serialize manifest to file: %s, err: %s",
-+    LOG_ERROR("Failed to write staged manifest: %s, err: %s",
-               staged_path.c_str(),
-               ailego::FileHelper::GetLastErrorString().c_str());
--    return Status::InternalError("Failed to serialize manifest to file");
-+    return Status::InternalError("Failed to write staged manifest: ",
-+                                 staged_path);
-   }
- 
-+  status = DurableFile::Sync(writer, staged_path);
-+  CHECK_RETURN_STATUS(status);
-+
-   if (!writer.close_checked()) {
-     LOG_ERROR("Failed to close staged manifest file: %s, err: %s",
-               staged_path.c_str(),
-@@ -155,6 +162,25 @@ Status Version::Save(const std::string &path, const Version &version) {
-   return Status::OK();
- }
- 
-+Status Version::validate_for_recovery() const {
-+  if (!writing_segment_meta_ ||
-+      !writing_segment_meta_->has_writing_forward_block()) {
-+    return Status::InternalError("Missing writing segment or forward block");
-+  }
-+
-+  const auto writing_id = w
-```
-
-**File**: `src/db/index/common/version_manager.h` (modified, +2/-0)
-```diff
-@@ -36,6 +36,8 @@ class Version {
- 
-   static Status Save(const std::string &path, const Version &version);
- 
-+  Status validate_for_recovery() const;
-+
-   // Scoped to the calling thread so a test cannot fail unrelated flushes.
-   // Runs after the staged manifest file is created and before publication.
-   inline static thread_local void (*before_save_for_test)() = nullptr;
-```
-
-**File**: `tests/db/collection_test.cc` (modified, +60/-0)
-```diff
-@@ -4502,6 +4502,66 @@ TEST_F(CollectionTest, Feature_Optimize_Superseded_Index_File_Removed) {
-   }
- }
- 
-+TEST_F(CollectionTest, IncompleteManifestDoesNotRemoveSegments) {
-+  ASSERT_NO_FATAL_FAILURE(create(make_schema()));
-+  std::vector<Doc> docs{make_doc("saved", 42)};
-+  ASSERT_NO_FATAL_FAILURE(expect_write(collection_->insert(docs), 1));
-+  ASSERT_TRUE(collection_->flush().ok());
-+  ASSERT_TRUE(collection_->close().ok());
-+
-+  auto manager = VersionManager::Recovery(col_path);
-+  ASSERT_TRUE(manager.has_value());
-+  auto version = manager.value()->get_current_version();
-+  ASSERT_NE(version.writing_segment_meta(), nullptr);
-+  const auto writing_id = version.writing_segment_meta()->id();
-+  const auto next_id = version.next_segment_id();
-+  const auto segment = FileHelper::MakeSegmentPath(col_path, writing_id);
-+  const auto orphan = FileHelper::MakeTempSegmentPath(col_path, next_id);
-+  ASSERT_TRUE(std::filesystem::create_directory(orphan));
-+
-+  // Keep the previous manifest to catch silent rollback.
-+  const auto path =
-+      FileHelper::MakeFilePath(col_path, FileID::MANIFEST_FILE, 2);
-+  ASSERT_FALSE(std::filesystem::exists(path));
-+  auto expect_rejected = [&] {
-+    auto opened = Collection::Open(col_path, options_);
-+    ASSERT_FALSE(opened.has_value());
-+    EXPECT_EQ(opened.error().code(), StatusCode::INTERNAL_ERROR);
-+    EXPECT_NE(opened.error().message().find("manifest"), std::string::npos);
-+    EXPECT_TRUE(std::filesystem::is_directory(segment));
-+    EXPECT_TRUE(std::filesystem::is_directory(orphan));
-+  };
-+
-+  std::ofstream(path, std::ios::binary).close();
-+  ASSERT_FALSE(VersionManager::Recovery(col_path).has_value());
-+  ASSERT_NO_FATAL_FAILURE(expect_rejected());
-+
-+  for (const auto id : {writing_id, next_id, next_id + 1}) {
-+    SCOPED_TRACE(id);
-+    auto invalid = version;
-+    const auto meta = std::make_shared<SegmentMeta>(id);
-+    ASSERT_TRUE(invalid.add_persisted_segment_meta(meta).ok());
-+    ASSERT_TRUE(Version::Save(path, invalid).ok());
-+    ASSERT_NO_FATAL_FAILURE(expect_rejected());
-+  }
-+
-+  version.set_next_segment_id(0);
-+  ASSERT_TRUE(Version::Save(path, version).ok());
-+  ASSERT_NO_FATAL_FAILURE(expect_rejected());
-+  version.set_next_segment_id(next_id);
-+  version.writing_segment_meta()->remove_writing_forward_block();
-+  ASSERT_TRUE(Version::Save(path, version).ok());
-+  ASSERT_NO_FATAL_FAILURE(expect_rejected());
-+  version.reset_writing_segment_meta(nullptr);
-+  ASSERT_TRUE(Version::Save(path, version).ok());
-+  ASSERT_NO_FATAL_FAILURE(expect_rejected());
-+
-+  ASSERT_TRUE(FileHelper::RemoveFile(path));
-+  ASSERT_NO_FATAL_FAILURE(reopen());
-+  EXPECT_FALSE(std::filesystem::exists(orphan));
-+  ASSERT_NO_FATAL_FAILURE(expect_value("saved", 42));
-+}
-+
- TEST_F(CollectionTest, Feature_Recovery_Orphan_Segment_Dirs_Removed) {
-   namespace fs = std::filesystem;
-   int doc_count = 1000;
-```
-
-**File**: `tests/db/index/common/version_manager_test.cc` (modified, +39/-0)
-```diff
-@@ -14,9 +14,11 @@
- 
- #include "db/index/common/version_manager.h"
- #include <filesystem>
-+#include <fstream>
- #include <memory>
- #include <gtest/gtest.h>
- #include "db/common/file_helper.h"
-+#include "db/index/common/manifest_codec.h"
- #include "db/index/common/meta.h"
- #include "zvec/db/schema.h"
- 
-@@ -136,6 +138,7 @@ TEST_F(VersionManagerTest, VersionLoadSave) {
-   // Load version
-   Version loaded_version;
-   EXPECT_TRUE(Version::Load(manifest_path, &loaded_version).ok());
-+  EXPECT_TRUE(loaded_version.validate_for_recovery().ok());
- 
-   // Verify loaded version matches original
-   EXPECT_EQ(loaded_version.schema().name(), "test_collection");
-@@ -182,6 +185,39 @@ TEST_F(VersionManagerTest, VersionLoadSave) {
-   EXPECT_EQ(loaded_version.id_map_path_suffix(), 100);
-   EXPECT_EQ(loaded_version.delete_snapshot_path_suffix(), 200);
-   EXPECT_EQ(loaded_version.next_segment_id(), 3);
-+
-+  Version replacement;
-+  replacement.set_schema(CollectionSchema("replacement"));
-+  ASSERT_TRUE(Version::Save(manifest_path, replacement).ok());
-+  ASSERT_TRUE(Version::Load(manifest_path, &loaded_version).ok());
-+  EXPECT_EQ(loaded_version.validate_for_recovery().code(),
-+            StatusCode::INTERNAL_ERROR);
-+  EXPECT_EQ(loaded_version.schema().name(), "replacement");
-+  EXPECT_TRUE(loaded_version.persisted_segment_metas().empty());
-+  EXPECT_EQ(loaded_version.writing_segment_meta(), nullptr);
-+}
-+
-+TEST_F(VersionManagerTest, DuplicateSegmentIdsLeaveLoadedVersionUnchanged) {
-+  ManifestData manifest;
-+  manifest.schema = std::make_shared<CollectionSchema>("invalid");
-+  auto segment = std::make_shared<SegmentMeta>(7);
-+  manifest.persisted_segment_metas = {segment, segment};
-+  std::string encoded;
-+  ASSERT_TRUE(ManifestCodec::Encode(manifest, &encoded).ok());
-+  const auto path = test_path_ + "/manifest";
-+  std::ofstream file(path, std::ios::binary);
-+  file << encoded;
-+  file.close();
-+  ASSERT_TRUE(file.good());
-+
-+  Version version;
-+  version.set_schema(CollectionSchema("original"));
-+  version.reset_writing_segment_meta(std::make_shared<SegmentMeta>(1));
-+  ASSERT_FALSE(Version::Load(path, &version).ok());
-+  EXPECT_EQ(version.schema().name(), "original");
-+  EXPECT_TRUE(version.persisted_segment_metas().empty());
-+  ASSERT_NE(version.writing_segment_meta(), nullptr);
-+  EXPECT_EQ(version.writing_segment_meta()->id(), 1u);
- }
- 
- // Test VersionManager creation and recovery
-@@ -308,6 +344,9 @@ TEST_F(VersionManagerTest, ErrorConditions) {
- 
-   std::filesystem::create_directories(version_path);
- 
-+  EXPECT_EQ(Version::Save(version_path + "/manifest.0", Version{}).code(),
-+            StatusCode::INVALID_ARGUMENT);
-+
-   // Create initial version
-   Version initial_version;
-   CollectionSchema schema;
-```
-
----
-
-### Incident Patch 3: `ecba4d82` (2026-12-29)
-**Commit Message**: fix(db): use primary row counts for FTS merge offsets after add_column (#1058)
-
-**File**: `src/db/index/common/meta.h` (modified, +14/-7)
-```diff
-@@ -22,6 +22,7 @@
- #include <set>
- #include <sstream>
- #include <vector>
-+#include "db/common/constants.h"
- #include "db/common/utils.h"
- #include "db/index/common/type_helper.h"
- 
-@@ -314,16 +315,22 @@ class SegmentMeta {
-   }
- 
-   uint32_t doc_count() const {
--    uint32_t count{0};
--    if (writing_forward_block_.has_value()) {
--      count = writing_forward_block_->doc_count();
--    }
-+    // Column-only blocks from DDL store values for existing rows. Count the
-+    // primary blocks, keeping the old sum for metadata without an ID column.
-+    uint32_t scalar_count = 0;
-+    uint32_t primary_count = 0;
-+    bool has_primary = false;
-     for (const auto &block : persisted_blocks_) {
--      if (block.type() == BlockType::SCALAR) {
--        count += block.doc_count();
-+      if (block.type() != BlockType::SCALAR) continue;
-+      scalar_count += block.doc_count();
-+      if (block.contain_column(GLOBAL_DOC_ID)) {
-+        has_primary = true;
-+        primary_count += block.doc_count();
+   int collect(IndexHolder::Pointer source, size_t limit,
+-              const std::string &path) {
++              const std::string &path, const std::string &default_path = {}) {
+     const size_t expected = source->count();
+     limit = std::min(limit, expected);
+     width_ = source->element_size();
+@@ -56,7 +56,8 @@ class ClusterSample final : public IndexHolder,
+         rows_.resize(bytes);
+       } else {
+         int ret = TemporaryBufferStorage::CreateWithDefault(
+-            path, "zvec-ivf-sample", bytes, &storage_);
++            path.empty() ? default_path : path, "zvec-ivf-sample", bytes,
++            &storage_);
+         if (ret) return ret;
        }
      }
--    return count;
-+    const auto writing_count =
-+        writing_forward_block_ ? writing_forward_block_->doc_count() : 0;
-+    return writing_count + (has_primary ? primary_count : scalar_count);
+```
+
+**File**: `src/core/algorithm/cluster/kmeans_cluster.cc` (modified, +5/-1)
+```diff
+@@ -177,6 +177,7 @@ class KmeansCluster : public WorkspaceCluster, public HolderCluster {
+   uint32_t thread_count_{0u};
+   bool budget_workspace_{false};
+   std::string training_path_;
++  std::string default_path_;
+   bool batch_{false};
+   bool purge_empty_{false};
+ };
+@@ -410,6 +411,7 @@ int KmeansCluster::init(const IndexMeta &meta, const ailego::Params &params) {
+   meta_ = meta;
+   budget_workspace_ = false;
+   training_path_.clear();
++  default_path_.clear();
+   this->update_params(params);
+ 
+   return this->init_seeker();
+@@ -626,7 +628,8 @@ int KmeansCluster::train_budgeted(IndexThreads::Pointer threads,
    }
  
-   std::vector<BlockMeta> &persisted_blocks() {
-```
-
-**File**: `src/db/index/segment/segment.cc` (modified, +5/-3)
-```diff
-@@ -3546,9 +3546,10 @@ arrow::Result<TablePtr> SegmentImpl::fetch_perf(
+   PagedKmeansWorkspace pages;
+-  int ret = pages.init(training_path_, staged, width, batch_ ? k : 0, k, sums);
++  int ret = pages.init(training_path_, staged, width, batch_ ? k : 0, k, sums,
++                       default_path_);
+   if (ret) return ret;
  
-   // Parallel to segment_doc_ids: each pair is (chunk_index, row_index_in_chunk)
-   std::vector<std::pair<int64_t, int64_t>> chunk_row_indices_for_ids;
-+  const auto row_count = segment_meta_->doc_count();
-   for (const auto segment_doc_id : segment_doc_ids) {
-     if (segment_doc_id < 0 ||
--        static_cast<uint64_t>(segment_doc_id) >= segment_meta_->doc_count()) {
-+        static_cast<uint64_t>(segment_doc_id) >= row_count) {
-       LOG_ERROR("Segment doc ID %d is out of bounds", segment_doc_id);
-       return arrow::Status::IndexError("Segment doc ID out of bounds");
-     }
-@@ -5558,6 +5559,8 @@ SegmentImpl::build_persisted_read_state() const {
-   next->num_rows = static_cast<int64_t>(doc_ids_.size());
-   ForwardColumn::ChunkLayouts forward_layouts;
-   std::map<std::vector<uint64_t>, size_t> layouts;
-+  const auto fetch_row_count =
-+      options_.read_only_ ? segment_meta_->doc_count() : 0;
-   size_t fetchable = 0;
-   for (size_t i = 0; i < fields.size(); ++i) {
-     auto &column = next->columns[fields[i]->name()];
-@@ -5574,8 +5577,7 @@ SegmentImpl::build_persisted_read_state() const {
-     }
-     if (!options_.read_only_ || !column.forward.ok() ||
-         column.data->num_chunks() == 0 ||
--        static_cast<uint64_t>(column.data->length()) !=
--            segment_meta_->doc_count()) {
-+        static_cast<uint64_t>(column.data->length()) != fetch_row_count) {
-       continue;
-     }
-     std::vector<uint64_t> offsets{0};
+   // 2. Materialize real input access on the single mandatory worker before
+@@ -1063,6 +1066,7 @@ void KmeansCluster::update_params(const ailego::Params &params) {
+   params.get(KMEANS_CLUSTER_MAX_ITERATIONS, &max_iterations_);
+   params.get(CLUSTER_BUDGET_WORKSPACE, &budget_workspace_);
+   params.get(CLUSTER_TRAINING_STORAGE_PATH, &training_path_);
++  params.get(CLUSTER_DEFAULT_STORAGE_PATH, &default_path_);
+   params.get(KMEANS_CLUSTER_BATCH, &batch_);
+   params.get(KMEANS_CLUSTER_PURGE_EMPTY, &purge_empty_);
+ }
 ```
 
-**File**: `tests/db/collection_test.cc` (modified, +79/-0)
+**File**: `src/core/algorithm/cluster/opt_kmeans_cluster.cc` (modified, +6/-1)
 ```diff
-@@ -8909,6 +8909,85 @@ TEST_F(CollectionTest, Feature_NoVectorCollection_FtsLifecycle) {
-   FileHelper::RemoveDirectory(col_path);
+@@ -203,7 +203,9 @@ class OptKmeansAlgorithm : public WorkspaceCluster {
+       }
+       if (page_matrix && matrix_bytes != 0) {
+         int ret = TemporaryBufferStorage::CreateWithDefault(
+-            buffered_storage_path_, "zvec-kmeans", matrix_bytes, &storage);
++            buffered_storage_path_.empty() ? default_path_
++                                           : buffered_storage_path_,
++            "zvec-kmeans", matrix_bytes, &storage);
+         if (ret != 0) return ret;
+       }
+       algorithm.prepare_features(
+@@ -314,6 +316,7 @@ class OptKmeansAlgorithm : public WorkspaceCluster {
+   bool assumption_free_{false};
+   bool budget_workspace_{false};
+   std::string buffered_storage_path_;
++  std::string default_path_;
+   uint32_t markov_chain_length_{32};
+   IndexMeta meta_{};
+   size_t record_dimension_{0u};
+@@ -344,6 +347,7 @@ bool OptKmeansAlgorithm::check_centroids(
+ void OptKmeansAlgorithm::update_params(const ailego::Params &params) {
+   params.get(CLUSTER_BUDGET_WORKSPACE, &budget_workspace_);
+   params.get(CLUSTER_TRAINING_STORAGE_PATH, &buffered_storage_path_);
++  params.get(CLUSTER_DEFAULT_STORAGE_PATH, &default_path_);
+   params.get(GENERAL_THREAD_COUNT, &thread_count_);
+   params.get(GENERAL_CLUSTER_COUNT, &cluster_count_);
+   params.get(OPTKMEANS_CLUSTER_COUNT, &cluster_count_);
+@@ -751,6 +755,7 @@ int OptKmeansAlgorithm::reset() {
+ int OptKmeansAlgorithm::cleanup() {
+   budget_workspace_ = false;
+   buffered_storage_path_.clear();
++  default_path_.clear();
+   features_.reset();
+   shard_cluster_features_.clear();
+ 
+```
+
+**File**: `src/core/algorithm/cluster/paged_kmeans_workspace.h` (modified, +4/-3)
+```diff
+@@ -31,7 +31,8 @@ class PagedKmeansWorkspace {
+   using Scratch = ailego::BudgetedVector<uint8_t>;
+ 
+   int init(const std::string &path, size_t staged_count, size_t width,
+-           size_t priors, size_t shards, size_t accumulator_bytes) {
++           size_t priors, size_t shards, size_t accumulator_bytes,
++           const std::string &default_path = {}) {
+     if (!width || !shards) return IndexError_InvalidArgument;
+     if (staged_count > SIZE_MAX / width || priors > SIZE_MAX - shards ||
+         accumulator_bytes > SIZE_MAX - sizeof(size_t))
+@@ -47,8 +48,8 @@ class PagedKmeansWorkspace {
+         total <= TemporaryBufferStorage::EstimatedOverheadBytes(total)) {
+       resident_.resize(total);
+     } else {
+-      int ret = TemporaryBufferStorage::CreateWithDefault(path, "zvec-kmeans",
+-                                                          total, &storage_);
++      int ret = TemporaryBufferStorage::CreateWithDefault(
++          path.empty() ? default_path : path, "zvec-kmeans", total, &storage_);
+       if (ret != 0) return ret;
+     }
+     source_holder_.reset();
+```
+
+**File**: `src/core/algorithm/cluster/stratified_cluster.cc` (modified, +9/-2)
+```diff
+@@ -185,6 +185,7 @@ class StratifiedCluster : public WorkspaceCluster {
+     meta_ = meta;
+     has_budget_workspace_ = false;
+     budget_workspace_ = false;
++    default_path_.clear();
+     has_training_path_ = false;
+     training_path_.clear();
+     this->update_params(params);
+@@ -271,10 +272,14 @@ class StratifiedCluster : public WorkspaceCluster {
+     if (has_budget_workspace_ && !merged.has(CLUSTER_BUDGET_WORKSPACE)) {
+       merged.set(CLUSTER_BUDGET_WORKSPACE, budget_workspace_);
+     }
+-    if (has_training_path_ && !merged.has(CLUSTER_TRAINING_STORAGE_PATH) &&
++    if (!merged.has(CLUSTER_TRAINING_STORAGE_PATH) &&
++        !merged.has(CLUSTER_DEFAULT_STORAGE_PATH) &&
+         (!merged.has(CLUSTER_BUDGET_WORKSPACE) ||
+          merged.get_as_bool(CLUSTER_BUDGET_WORKSPACE))) {
+-      merged.set(CLUSTER_TRAINING_STORAGE_PATH, training_path_);
++      if (has_training_path_)
++        merged.set(CLUSTER_TRAINING_STORAGE_PATH, training_path_);
++      else if (!default_path_.empty())
++        merged.set(CLUSTER_DEFAULT_STORAGE_PATH, default_path_);
+     }
+     return merged;
+   }
+@@ -295,6 +300,7 @@ class StratifiedCluster : public WorkspaceCluster {
+   bool budget_workspace_{false};
+   bool has_training_path_{false};
+   std::string training_path_{};
++  std::string default_path_;
+   std::string first_cluster_class_{"OptKmeansCluster"};
+   std::string second_cluster_class_{"OptKmeansCluster"};
+   ailego::Params first_cluster_params_{};
+@@ -675,6 +681,7 @@ void StratifiedCluster::update_params(const ailego::Params &params) {
+     has_budget_workspace_ = true;
+     params.get(CLUSTER_BUDGET_WORKSPACE, &budget_workspace_);
+   }
++  params.get(CLUSTER_DEFAULT_STORAGE_PATH, &default_path_);
+   if (params.has(CLUSTER_TRAINING_STORAGE_PATH)) {
+     has_training_path_ = true;
+     params.get(CLUSTER_TRAINING_STORAGE_PATH, &training_path_);
+```
+
+**File**: `src/core/algorithm/cluster/stratified_cluster_trainer.cc` (modified, +2/-1)
+```diff
+@@ -262,7 +262,8 @@ int StratifiedClusterTrainer::train(IndexThreads::Pointer threads,
+     auto sample = std::make_shared<ClusterSample>();
+     int ret = sample->collect(
+         std::move(holder), train_sample_count,
+-        cluster_params_.front().get_as_string(CLUSTER_TRAINING_STORAGE_PATH));
++        cluster_params_.front().get_as_string(CLUSTER_TRAINING_STORAGE_PATH),
++        cluster_params_.front().get_as_string(CLUSTER_DEFAULT_STORAGE_PATH));
+     if (ret != 0) return ret;
+     holder = std::move(sample);
+     train_sample_count = 0;
+```
+
+**File**: `src/core/algorithm/cluster/workspace_cluster.h` (modified, +5/-0)
+```diff
+@@ -33,12 +33,17 @@ inline void StripClusterWorkspace(ailego::Params &parent,
+   if (!value || !value->compatible<ailego::Params>()) return;
+   auto &params = value->cast<ailego::Params>();
+   params.erase(CLUSTER_TRAINING_STORAGE_PATH);
++  params.erase(CLUSTER_DEFAULT_STORAGE_PATH);
+   params.erase(CLUSTER_BUDGET_WORKSPACE);
+   StripClusterWorkspace(params, STRATIFIED_CLUSTER_FIRST_PARAMS);
+   StripClusterWorkspace(params, STRATIFIED_CLUSTER_SECOND_PARAMS);
  }
  
-+TEST_F(CollectionTest, FtsMergeUsesPrimaryRowCountAfterAddColumn) {
-+  auto check_segment_count = [](uint32_t expected) {
+ inline void StripBuilderWorkspace(ailego::Params &params) {
++  params.erase(CLUSTER_BUDGET_WORKSPACE);
++  params.erase(CLUSTER_TRAINING_STORAGE_PATH);
++  params.erase(CLUSTER_DEFAULT_STORAGE_PATH);
++  params.erase(PARAM_IVF_BUILDER_PAGED_BUILD);
+   constexpr size_t kMaxClusterLevels = 2;
+   // Both supported levels may be configured even for a single-level build.
+   for (size_t i = 1; i <= kMaxClusterLevels; ++i) {
+```
+
+---
+
+### Incident Patch 2: `acf816f2` (2026-12-31)
+**Commit Message**: ci: speed up PR pipeline with parallel jobs, musllinux lld, Windows/pytest tuning, and nightly platform tests (#1075)
+
+**File**: `.github/scripts/plan_cache_warmup.py` (modified, +2/-0)
+```diff
+@@ -49,6 +49,8 @@
+         ".github/workflows/build_wheel_on_windows.yml",
+         ".github/workflows/cache-warmup.yml",
+         ".github/workflows/continuous_bench.yml",
++        ".github/workflows/gitleaks.yml",
++        ".github/workflows/nightly-platform-tests.yml",
+         ".github/workflows/nightly_coverage.yml",
+         ".github/workflows/nightly_macos_wheel.yml",
+         ".github/workflows/07-linux-riscv-build.yml",
+```
+
+**File**: `.github/scripts/prune_actions_caches.py` (modified, +65/-20)
+```diff
+@@ -1,4 +1,4 @@
+-"""Targeted GitHub Actions compiler cache pruner and wave space planner for ``main``.
++"""Targeted GitHub Actions cache pruner and wave space planner for ``main``.
+ 
+ Keeps only the newest cache entry per known compiler-cache platform prefix on
+ ``refs/heads/main`` so nightly warmups never accumulate multi-generation
+@@ -9,8 +9,8 @@
+ headroom) so tight-space runs automatically split Wave 1 into per-platform
+ batches or defer waves/jobs instead of exceeding GitHub's 10 GiB quota.
+ 
+-Never touches PR caches, ``arrow-*`` caches, or ``pip-*`` / ``setup-python-*``
+-caches.
++Only prunes superseded Arrow releases with ``--group all --prune-stale-arrow``.
++Never deletes PR caches or ``pip-*`` / ``setup-python-*`` caches.
+ """
+ 
+ from __future__ import annotations
+@@ -24,6 +24,7 @@
+ import urllib.parse
+ import urllib.request
+ from collections import defaultdict
++from collections.abc import Callable
+ from datetime import datetime, timezone
+ from pathlib import Path
+ from typing import Any, NamedTuple
+@@ -84,6 +85,7 @@
+ _EPOCH_UTC = datetime(1970, 1, 1, tzinfo=timezone.utc)
+ _HTTP_NOT_FOUND = 404
+ _MAIN_REF = "refs/heads/main"
++_ARROW_PREFIX_RE = re.compile(r"^(arrow-v\d+-.+?-Release-)")
+ _MIB = 1024 * 1024
+ _PER_PAGE = 100
+ REPO_CACHE_QUOTA_BYTES = 10 * 1024 * _MIB  # GitHub Actions 10 GiB repo limit
+@@ -231,6 +233,41 @@ def select_caches_to_delete(
+     deleted alongside itself. Within each prefix group, the ``keep`` newest
+     entries (by ``created_at``, tie-broken by numeric ``id``) are preserved.
+     """
++    return _select_superseded_caches(
++        caches, lambda key: match_prefix(key, prefixes), ref=ref, keep=keep
++    )
++
++
++def select_stale_arrow_caches(
++    caches: list[dict[str, Any]],
++    *,
++    ref: str = _MAIN_REF,
++    keep: int = 1,
++) -> list[dict[str, Any]]:
++    """Keep the most recently used Arrow revisions per release prefix on main.
++
++    A rollback can restore an older revision without changing its creation time.
++    """
++    if ref != _MAIN_REF:
++        return []
++
++    def arrow_prefix(key: str) -> str | None:
++        match = _ARROW_PREFIX_RE.match(key)
++        return match[1] if match else None
++
++    return _select_superseded_caches(
++        caches, arrow_prefix, ref=ref, keep=keep, prefer_last_access=True
++    )
++
++
++def _select_superseded_caches(
++    caches: list[dict[str, Any]],
++    prefix_for_key: Callable[[str], str | None],
++    *,
++    ref: str,
++    keep: int,
++    prefer_last_access: bool = False,
++) -> list[dict[str, Any]]:
+     if keep < 1:
+         msg = f"keep must be >= 1, got {keep}"
+         raise ValueError(msg)
+@@ -244,21 +281,19 @@ def select_caches_to_delete(
+         if cache_id in seen_ids:
+             continue
+         seen_ids.add(cache_id)
+-        key = str(entry.get("key", ""))
+-        prefix = match_prefix(key, prefixes)
++        prefix = prefix_for_key(str(entry.get("key", "")))
+         if prefix is not None:
+             grouped[prefix].append(entry)
+ 
++    def recency(entry: dict[str, Any]) -> tuple[datetime, datetime, int]:
++        created = _parse_iso_timestamp(str(entry["created_at"]))
++        accessed = entry.get("last_accessed_at") if prefer_last_access else None
++        primary = _parse_iso_timestamp(str(accessed)) if accessed else created
++        return primary, created, int(entry["id"])
++
+     to_delete: list[dict[str, Any]] = []
+     for prefix in sorted(grouped):
+-        entries = sorted(
+-            grouped[prefix],
+-            key=lambda e: (
+-                _parse_iso_timestamp(str(e["created_at"])),
+-                int(e["id"]),
+-            ),
+-            reverse=True,
+-        )
++        entries = sorted(grouped[prefix], key=recency, reverse=True)
+         to_delete.extend(entries[keep:])
+     return to_delete
+ 
+@@ -606,12 +641,13 @@ def _execute_pruning(
+         cache_id = int(entry["id"])
+         key = str(entry["key"])
+         size_str = format_mib(int(entry.get("size_in_bytes", 0)))
++        # Include projected removals so dry-run plans and summaries agree.
++        removed_ids.add(cache_id)
+         if dry_run:
+             _emit(f"  [dry-run] would delete id={cache_id} ({size_str}): {key}")
+             deleted.append(entry)
+             continue
+         removed = delete_cache_by_id(repo, cache_id, token)
+-        removed_ids.add(cache_id)
+         if removed:
+             _emit(f"  deleted id={cache_id} ({size_str}): {key}")
+             deleted.append(entry)
+@@ -656,7 +692,12 @@ def _build_parser() -> argparse.ArgumentParser:
+         "--keep",
+         type=int,
+         default=1,
+-        help="Number of newest entries to keep per platform prefix (default: 1)",
++        help="Number of entries to keep per platform prefix (default: 1)",
++    )
++    parser.add_argument(
++        "--prune-stale-arrow",
++        action="store_true",
++        help="Also prune superseded Arrow release caches on main (requires --group all)",
+     )
+     parser.add_argument(
+         "--dry-run",
+@@ -684,6 +725
+```
+
+**File**: `.github/scripts/test_plan_cache_warmup.py` (modified, +2/-0)
+```diff
+@@ -20,6 +20,8 @@ def test_build_relevance_filtering(self) -> None:
+         assert not is_build_relevant("docs/design/cache.md")
+         assert not is_build_relevant(".github/ISSUE_TEMPLATE/bug_report.yml")
+         assert not is_build_relevant(".github/workflows/cache-warmup.yml")
++        assert not is_build_relevant(".github/workflows/gitleaks.yml")
++        assert not is_build_relevant(".github/workflows/nightly-platform-tests.yml")
+         assert not is_build_relevant(".github/workflows/nightly_macos_wheel.yml")
+ 
+         assert is_build_relevant("src/db/collection.cc")
+```
+
+**File**: `.github/scripts/test_prune_actions_caches.py` (modified, +182/-0)
+```diff
+@@ -8,6 +8,7 @@
+ import tempfile
+ import unittest
+ from pathlib import Path
++from unittest.mock import call, patch
+ 
+ from prune_actions_caches import (
+     ALL_COMPILER_PREFIXES,
+@@ -22,11 +23,13 @@
+     WAVE3_PREFIXES,
+     classify_cache_category,
+     format_summary_markdown,
++    main,
+     match_prefix,
+     parse_deferred_jobs,
+     plan_next_wave,
+     resolve_dry_run,
+     select_caches_to_delete,
++    select_stale_arrow_caches,
+ )
+ 
+ _MIB = 1024 * 1024
+@@ -99,6 +102,185 @@ def test_never_touches_arrow_pip_or_pr_caches(self) -> None:
+         deleted = select_caches_to_delete(caches, ALL_COMPILER_PREFIXES)
+         assert deleted == []
+ 
++    def test_stale_arrow_revisions_are_grouped_by_full_release_prefix(self) -> None:
++        linux = "arrow-v2-linux-x64-ubuntu-24.04-gcc-13-sdknone-Release-"
++        windows = "arrow-v12-windows-2022-x64-vs17.0-msvc14-crt_static-Release-"
++        old = "2026-12-18T00:00:00Z"
++        new = "2026-12-20T00:00:00Z"
++        caches = [
++            _entry(1, linux + "patch1-sha1", old),
++            _entry(2, linux + "patch1-sha2", new),
++            _entry(3, linux + "patch2-sha2", new),
++            _entry(4, windows + "patch1-sha1", new),
++            _entry(5, windows + "patch1-sha2", old),
++            _entry(6, linux.replace("gcc-13", "gcc-14") + "patch1-sha1", old),
++            _entry(7, linux.replace("v2", "v3") + "patch1-sha1", old),
++        ]
++        # Pagination may repeat both retained and superseded entries.
++        caches.extend([dict(caches[2]), dict(caches[4])])
++        assert select_caches_to_delete(caches, ALL_COMPILER_PREFIXES) == []
++        deleted = select_stale_arrow_caches(caches)
++        assert sorted(e["id"] for e in deleted) == [1, 2, 5]
++        assert select_stale_arrow_caches(caches, keep=2) == [caches[0]]
++
++    def test_arrow_pruning_rejects_zero_keep(self) -> None:
++        try:
++            select_stale_arrow_caches([], keep=0)
++        except ValueError:
++            return
++        self.fail("Arrow pruning must keep at least one revision")
++
++    def test_rollback_prefers_last_access_only_for_arrow(self) -> None:
++        old = "2026-12-18T00:00:00Z"
++        new = "2026-12-19T00:00:00Z"
++        rollback = "2026-12-20T00:00:00Z"
++        arrow = "arrow-v2-linux-x64-Release-"
++        compiler = "ccache-linux-x64-ubuntu-24.04-gcc-"
++        caches = [
++            _entry(1, arrow + "a", old),
++            _entry(2, arrow + "b", new),
++            _entry(3, compiler + "a", old),
++            _entry(4, compiler + "b", new),
++        ]
++        for entry in caches:
++            entry["last_accessed_at"] = rollback if entry["created_at"] == old else new
++        assert select_stale_arrow_caches(caches) == [caches[1]]
++        assert select_caches_to_delete(caches, ALL_COMPILER_PREFIXES) == [caches[2]]
++
++    def test_arrow_missing_or_empty_access_time_uses_creation_time(self) -> None:
++        prefix = "arrow-v2-macos-arm64-Release-"
++        old = _entry(1, prefix + "old", "2026-12-18T00:00:00Z")
++        old["last_accessed_at"] = "2026-12-19T00:00:00Z"
++        new = _entry(2, prefix + "new", "2026-12-20T00:00:00Z")
++        assert select_stale_arrow_caches([old, new]) == [old]
++        new["last_accessed_at"] = ""
++        assert select_stale_arrow_caches([old, new]) == [old]
++
++    def test_arrow_equal_access_times_use_creation_time_then_id(self) -> None:
++        prefix = "arrow-v2-linux-arm64-Release-"
++        caches = [
++            _entry(11, prefix + "a", "2026-12-18T00:00:00Z"),
++            _entry(9, prefix + "b", "2026-12-19T00:00:00Z"),
++            _entry(10, prefix + "c", "2026-12-19T00:00:00Z"),
++        ]
++        for entry in caches:
++            entry["last_accessed_at"] = "2026-12-20T00:00:00Z"
++        assert select_stale_arrow_caches(caches) == [caches[1], caches[0]]
++
++    def test_stale_arrow_preserves_single_revision_other_refs_and_unknown_keys(
++        self,
++    ) -> None:
++        prefix = "arrow-v2-musllinux-arm64-2026.03.01-1-Release-"
++        old = "2026-12-18T00:00:00Z"
++        new = "2026-12-20T00:00:00Z"
++        pr = "refs/pull/42/merge"
++        caches = [
++            _entry(1, prefix + "main", old),
++            _entry(2, prefix + "pr-old", old, ref=pr),
++            _entry(3, prefix + "pr-new", new, ref=pr),
++            _entry(4, prefix + "feature", new, ref="refs/heads/feature"),
++        ]
++        for key in (
++            "arrow-v2-linux-x64-Debug-",
++            "arrow-v2-linux-x64-",
++            "arrow-vx-linux-x64-Release-",
++            "other-arrow-v2-linux-x64-Release-",
++            "pip-v1-linux-x64-Release-",
++        ):
++            caches.append(_entry(len(caches) + 1, key + "old", old))
++            caches.append(_entry(len(caches) + 1, key + "new", new))
++        assert select_stale_arrow_caches(caches) == []
++        assert select_stale_arrow_caches(caches, ref=pr) == []
++
++    def test_arrow_pruning_requires_group_all_before_listing_caches(self) -> None:
++       
+```
+
+**File**: `.github/workflows/01-ci-pipeline.yml` (modified, +24/-26)
+```diff
+@@ -18,6 +18,7 @@ on:
+       - '.github/workflows/build_test_wheel.yml'
+       - '.github/workflows/cache-warmup.yml'
+       - '.github/workflows/continuous_bench.yml'
++      - '.github/workflows/nightly-platform-tests.yml'
+       - '.github/workflows/nightly_coverage.yml'
+       - '.github/workflows/nightly_macos_wheel.yml'
+       - '.github/workflows/07-linux-riscv-build.yml'
+@@ -31,104 +32,101 @@ on:
+   workflow_dispatch:
+ 
+ concurrency:
+-  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.head_ref || '' }}-${{ github.base_ref || '' }}-${{ github.ref != 'refs/heads/main' || github.sha }}
++  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}-${{ github.head_ref || '' }}-${{ github.base_ref || '' }}-${{ github.ref != 'refs/heads/main' || github.sha }}
+   cancel-in-progress: true
+ 
+ permissions:
+   contents: read
+ 
+ jobs:
+-  # Lint checks (fast, run first)
++  # Run lint, static analysis and platform builds in parallel.
+   lint:
+-    if: >-
++    if: &run-ci >-
+       github.event_name != 'pull_request' ||
+       (!github.event.pull_request.draft &&
+        !contains(github.event.pull_request.title, 'wip'))
+     uses: ./.github/workflows/02-lint-check.yml
+ 
+   # Static analysis: clang-tidy on changed C/C++ files
+   clang-tidy:
+-    if: >-
+-      github.event_name != 'pull_request' ||
+-      (!github.event.pull_request.draft &&
+-       !contains(github.event.pull_request.title, 'wip'))
++    if: *run-ci
+     uses: ./.github/workflows/clang_tidy.yml
+ 
+   # Main build and test matrix
++  # macOS 26 covers Apple Silicon on PRs and in the merge queue.
++  # macOS 15 runs in nightly-platform-tests.yml and on manual runs here.
+   build-and-test-macos-arm64:
+-    if: github.event_name != 'push' || github.ref != 'refs/heads/main'
++    if: github.event_name == 'workflow_dispatch'
+     name: Build & Test (macos-arm64)
+-    needs: [lint]
+     uses: ./.github/workflows/03-macos-linux-build.yml
+     with:
+       platform: macos-arm64
+       os: macos-15
+ 
+   build-and-test-macos-26-arm64:
+-    if: github.event_name != 'push' || github.ref != 'refs/heads/main'
++    if: &run-platform-ci >-
++      (github.event_name != 'push' || github.ref != 'refs/heads/main') &&
++      (github.event_name != 'pull_request' ||
++       (!github.event.pull_request.draft &&
++        !contains(github.event.pull_request.title, 'wip')))
+     name: Build & Test (macos-26-arm64)
+-    needs: [lint]
+     uses: ./.github/workflows/03-macos-linux-build.yml
+     with:
+       platform: macos-arm64
+       os: macos-26
+ 
+   build-and-test-macos-x64:
+-    if: github.event_name != 'push' || github.ref != 'refs/heads/main'
++    if: *run-platform-ci
+     name: Build & Test (macos-x64)
+-    needs: [lint]
+     uses: ./.github/workflows/03-macos-linux-build.yml
+     with:
+       platform: macos-x64
+       os: macos-15-intel
+ 
+   build-and-test-linux-arm64:
+-    if: github.event_name != 'push' || github.ref != 'refs/heads/main'
++    if: *run-platform-ci
+     name: Build & Test (linux-arm64)
+-    needs: [lint]
+     uses: ./.github/workflows/03-macos-linux-build.yml
+     with:
+       platform: linux-arm64
+       os: ubuntu-24.04-arm
+ 
+   build-and-test-linux-x64:
++    if: *run-ci
+     name: Build & Test (linux-x64)
+-    needs: [lint]
+     uses: ./.github/workflows/03-macos-linux-build.yml
+     with:
+       platform: linux-x64
+       os: ubuntu-24.04
+ 
+   build-and-test-linux-x64-clang:
+-    if: github.event_name != 'push' || github.ref != 'refs/heads/main'
++    if: *run-platform-ci
+     name: Build & Test (linux-x64-clang)
+-    needs: [lint]
+     uses: ./.github/workflows/03-macos-linux-build.yml
+     with:
+       platform: linux-x64-clang
+       os: ubuntu-24.04
+       compiler: clang
++      build_only: &ci-build-only ${{ github.event_name == 'pull_request' || github.event_name == 'merge_group' }}
+ 
+   build-android:
+-    if: github.event_name != 'push' || github.ref != 'refs/heads/main'
++    if: *run-platform-ci
+     name: Build & Test (android)
+-    needs: [lint]
+     uses: ./.github/workflows/04-android-build.yml
+ 
+   build-and-test-on-windows:
+-    if: github.event_name != 'push' || github.ref != 'refs/heads/main'
++    if: *run-platform-ci
+     name: Build & Test (Windows)
+-    needs: [lint]
+     uses: ./.github/workflows/05-windows-build.yml
++    with:
++      build_only_2022: *ci-build-only
+ 
+   build-ios:
+-    if: github.event_name != 'push' || github.ref != 'refs/heads/main'
++    if: *run-platform-ci
+     name: Build & Test (iOS)
+-    needs: [lint]
+     uses: ./.github/workflows/06-ios-build.yml
+ 
+   build-and-test-musllinux:
+-    if: github.event_name != 'push' || github.ref != 'refs/heads/main'
++    if: *run-platform-ci
+     name: Build & Test (musllinux)
+-    needs: [lint]
+     uses: ./.github/workflows/09-musllinux-build.yml
+```
+
+**File**: `.github/workflows/03-macos-linux-build.yml` (modified, +7/-5)
+```diff
+@@ -17,7 +17,7 @@ on:
+         type: string
+         default: ''
+       build_only:
+-        description: 'Only compile libraries and tests to warm caches (skip test/example execution)'
++        description: 'Compile libraries, Python bindings and C++ tests. Skip tests and examples.'
+         required: false
+         type: boolean
+         default: false
+@@ -190,10 +190,12 @@ jobs:
+         run: |
+           cd "$GITHUB_WORKSPACE"
+ 
+-          BUILD_BENCHMARKS="OFF"
+-          if [[ "${{ matrix.platform }}" == "linux-x64" || "${{ matrix.platform }}" == "linux-x64-clang" || "${{ matrix.platform }}" == "macos-arm64" ]]; then
+-            BUILD_BENCHMARKS="ON"
+-          fi
++          BUILD_BENCHMARKS="${{
++            matrix.platform == 'linux-x64' && 'ON' ||
++            (matrix.platform == 'linux-x64-clang' || matrix.platform == 'macos-arm64') &&
++            github.event_name != 'pull_request' && github.event_name != 'merge_group' &&
++            !inputs.build_only && 'ON' || 'OFF'
++          }}"
+ 
+           LINKER_ARGS=()
+           if [[ "${{ runner.os }}" == "Linux" ]]; then
+```
+
+**File**: `.github/workflows/05-windows-build.yml` (modified, +29/-7)
+```diff
+@@ -4,7 +4,12 @@ on:
+   workflow_call:
+     inputs:
+       build_only:
+-        description: 'Only compile libraries and tests to warm caches (skip test/example/SDE execution)'
++        description: 'Compile libraries, Python bindings and C++ tests. Skip tests, examples and SDE.'
++        required: false
++        type: boolean
++        default: false
++      build_only_2022:
++        description: 'Skip test suites and examples on windows-2022 while keeping the static AVX and Intel SDE checks.'
+         required: false
+         type: boolean
+         default: false
+@@ -21,7 +26,7 @@ on:
+   workflow_dispatch:
+     inputs:
+       build_only:
+-        description: 'Only compile libraries and tests to warm caches (skip test/example/SDE execution)'
++        description: 'Compile libraries, Python bindings and C++ tests. Skip tests, examples and SDE.'
+         required: false
+         type: boolean
+         default: false
+@@ -54,6 +59,7 @@ jobs:
+         include: ${{ fromJSON(inputs.platform == 'windows-2022' && '[{"platform":"windows-2022","vs_version":"17.0","msvc_arch":"x64","python_version":"3.10"}]' || inputs.platform == 'windows-2025-vs2026' && '[{"platform":"windows-2025-vs2026","vs_version":"18.0","msvc_arch":"x64","python_version":"3.10"}]' || inputs.platform == 'windows-11-vs2026-arm' && '[{"platform":"windows-11-vs2026-arm","vs_version":"18.0","msvc_arch":"arm64","python_version":"3.11"}]' || '[{"platform":"windows-2022","vs_version":"17.0","msvc_arch":"x64","python_version":"3.10"},{"platform":"windows-2025-vs2026","vs_version":"18.0","msvc_arch":"x64","python_version":"3.10"},{"platform":"windows-11-vs2026-arm","vs_version":"18.0","msvc_arch":"arm64","python_version":"3.11"}]') }}
+ 
+     env:
++      RUN_TESTS: ${{ !inputs.build_only && !(inputs.build_only_2022 && matrix.platform == 'windows-2022') }}
+       # Use a local disk sccache persisted via a single actions/cache archive
+       # instead of SCCACHE_GHA_ENABLED (which creates ~2,000 GHA cache entries
+       # per Windows job, thrashing the 10 GB repo quota and adding HTTP latency).
+@@ -71,6 +77,16 @@ jobs:
+           & "C:\Program Files (x86)\Microsoft Visual Studio\Installer\vswhere.exe" -all -products * -prerelease -format json
+         shell: powershell
+ 
++      - name: Exclude build directories from Windows Defender
++        shell: powershell
++        run: |
++          try {
++            Add-MpPreference -ExclusionPath $env:GITHUB_WORKSPACE, $env:RUNNER_TEMP -ErrorAction Stop
++            Write-Host "Excluded the workspace and runner temp directory from Windows Defender."
++          } catch {
++            Write-Warning "Could not configure Windows Defender exclusions: $_"
++          }
++
+       - name: Checkout code
+         uses: actions/checkout@v7
+         with:
+@@ -188,7 +204,11 @@ jobs:
+           $env:CMAKE_GENERATOR = "Ninja"
+           $env:CMAKE_BUILD_PARALLEL_LEVEL = "$env:NPROC"
+ 
+-          $buildBenchmarks = if ("${{ matrix.platform }}" -eq "windows-2022") { "ON" } else { "OFF" }
++          $buildBenchmarks = "${{
++            matrix.platform == 'windows-2022' &&
++            github.event_name != 'pull_request' && github.event_name != 'merge_group' &&
++            !inputs.build_only && 'ON' || 'OFF'
++          }}"
+           $arrowDirCMake = $env:ARROW_CACHE_DIR -replace '\\', '/'
+ 
+           # Prefer lld-link on x64 to accelerate linking 265 static test binaries.
+@@ -248,6 +268,8 @@ jobs:
+         shell: powershell
+ 
+       - name: Check loading and search on CPUs without AVX
++        # Keep SDE on Windows 2022 even when PRs skip its full test suites.
++        # Cache warmups skip both AVX checks.
+         if: matrix.platform == 'windows-2022' && !inputs.build_only
+         timeout-minutes: 10
+         run: |
+@@ -296,27 +318,27 @@ jobs:
+         shell: powershell
+ 
+       - name: Run C++ Tests
+-        if: ${{ !inputs.build_only }}
++        if: env.RUN_TESTS == 'true'
+         run: |
+           cd "$env:GITHUB_WORKSPACE\build"
+           ctest -C Release --output-on-failure --parallel $env:NPROC
+         shell: powershell
+ 
+       - name: Show sccache statistics after tests
+-        if: always() && !inputs.build_only
++        if: always() && env.RUN_TESTS == 'true'
+         continue-on-error: true
+         run: sccache --show-stats
+         shell: powershell
+ 
+       - name: Run Python Tests
+-        if: ${{ !inputs.build_only }}
++        if: env.RUN_TESTS == 'true'
+         run: |
+           cd "$env:GITHUB_WORKSPACE"
+           python -m pytest python/tests/ --basetemp=./.pytest_tmp
+         shell: powershell
+ 
+       - name: Run C++ Examples
+-        if: ${{ !inputs.build_only }}
++        if: env.RUN_TESTS == 'true'
+         run: |
+           cd "$env:GITHUB_WORKSPACE\examples\c++"
+           mkdir build
+```
+
+**File**: `.github/workflows/09-musllinux-build.yml` (modified, +17/-2)
+```diff
+@@ -66,7 +66,9 @@ jobs:
+       # and ccache replaces hendrikmuhs/ccache-action, which ships a
+       # glibc-linked binary that cannot run here.
+       - name: Install system packages
+-        run: apk add --no-cache ccache zstd
++        run: |
++          apk add --no-cache ccache zstd lld
++          ld.lld --version
+         shell: sh
+ 
+       - name: Compute Arrow cache key
+@@ -108,6 +110,7 @@ jobs:
+           echo "$PY_PREFIX/bin" >> $GITHUB_PATH
+           ccache --set-config max_size=${{ inputs.save_cache && github.ref == 'refs/heads/main' && '300M' || '2G' }}
+           ccache --set-config compiler_check=content
++          ccache -z
+         shell: sh
+ 
+       - name: Install dependencies
+@@ -161,6 +164,9 @@ jobs:
+             --config-settings='cmake.define.BUILD_BENCHMARKS=OFF' \
+             --config-settings='cmake.define.ENABLE_WERROR=ON' \
+             "${ARROW_CMAKE_ARG}" \
++            --config-settings='cmake.define.CMAKE_EXE_LINKER_FLAGS=-fuse-ld=lld' \
++            --config-settings='cmake.define.CMAKE_SHARED_LINKER_FLAGS=-fuse-ld=lld' \
++            --config-settings='cmake.define.CMAKE_MODULE_LINKER_FLAGS=-fuse-ld=lld' \
+             --config-settings='cmake.define.CMAKE_C_COMPILER_LAUNCHER=ccache' \
+             --config-settings='cmake.define.CMAKE_CXX_COMPILER_LAUNCHER=ccache'
+         shell: sh
+@@ -191,6 +197,7 @@ jobs:
+           cd "$GITHUB_WORKSPACE/examples/c++"
+           mkdir build && cd build
+           cmake .. -G Ninja -DCMAKE_BUILD_TYPE=Release \
++            -DCMAKE_EXE_LINKER_FLAGS=-fuse-ld=lld \
+             -DCMAKE_C_COMPILER_LAUNCHER=ccache \
+             -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+           cmake --build . --parallel $NPROC
+@@ -205,6 +212,7 @@ jobs:
+           cd "$GITHUB_WORKSPACE/examples/c"
+           mkdir build && cd build
+           cmake .. -G Ninja -DCMAKE_BUILD_TYPE=Release \
++            -DCMAKE_EXE_LINKER_FLAGS=-fuse-ld=lld \
+             -DCMAKE_C_COMPILER_LAUNCHER=ccache \
+             -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+           cmake --build . --parallel $NPROC
+@@ -355,7 +363,9 @@ jobs:
+ 
+       - name: Install dependencies
+         run: |
+-          docker exec "$MUSL_CONTAINER" apk add --no-cache ccache
++          docker exec "$MUSL_CONTAINER" apk add --no-cache ccache lld
++          docker exec "$MUSL_CONTAINER" ld.lld --version
++          docker exec "$MUSL_CONTAINER" ccache -z
+           docker exec "$MUSL_CONTAINER" python -m pip install --upgrade pip
+           docker exec "$MUSL_CONTAINER" python -m pip install \
+             pybind11==3.0 \
+@@ -383,6 +393,9 @@ jobs:
+             --config-settings='cmake.define.BUILD_BENCHMARKS=OFF' \
+             --config-settings='cmake.define.ENABLE_WERROR=ON' \
+             "${ARROW_CMAKE_ARG}" \
++            --config-settings='cmake.define.CMAKE_EXE_LINKER_FLAGS=-fuse-ld=lld' \
++            --config-settings='cmake.define.CMAKE_SHARED_LINKER_FLAGS=-fuse-ld=lld' \
++            --config-settings='cmake.define.CMAKE_MODULE_LINKER_FLAGS=-fuse-ld=lld' \
+             --config-settings='cmake.define.CMAKE_C_COMPILER_LAUNCHER=ccache' \
+             --config-settings='cmake.define.CMAKE_CXX_COMPILER_LAUNCHER=ccache'
+         shell: bash
+@@ -413,6 +426,7 @@ jobs:
+             cd /work/examples/c++
+             mkdir build && cd build
+             cmake .. -G Ninja -DCMAKE_BUILD_TYPE=Release \
++              -DCMAKE_EXE_LINKER_FLAGS=-fuse-ld=lld \
+               -DCMAKE_C_COMPILER_LAUNCHER=ccache \
+               -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+             cmake --build . --parallel $NPROC
+@@ -429,6 +443,7 @@ jobs:
+             cd /work/examples/c
+             mkdir build && cd build
+             cmake .. -G Ninja -DCMAKE_BUILD_TYPE=Release \
++              -DCMAKE_EXE_LINKER_FLAGS=-fuse-ld=lld \
+               -DCMAKE_C_COMPILER_LAUNCHER=ccache \
+               -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+             cmake --build . --parallel $NPROC
+```
+
+---
+
+### Incident Patch 3: `dcd9f5f7` (2026-12-30)
+**Commit Message**: fix(db): retire fully deleted segments before planning compaction (#1057)
+
+**File**: `src/db/collection.cc` (modified, +35/-8)
+```diff
+@@ -283,7 +283,7 @@ class CollectionImpl : public Collection {
+   Result<std::vector<SegmentTask::Ptr>> prepare_compact_tasks(
+       const CollectionSchema::Ptr &schema,
+       const std::vector<Segment::Ptr> &segments, int concurrency,
+-      const IndexFilter::Ptr filter);
++      const IndexFilter::Ptr &filter, std::vector<SegmentID> *expired);
+ 
+   std::vector<SegmentTask::Ptr> build_create_vector_index_task(
+       const std::vector<Segment::Ptr> &segments, const std::string &column,
+@@ -1118,8 +1118,10 @@ Status CollectionImpl::optimize_locked(const OptimizeOptions &options,
+   }
+   if (persist_segments.empty()) return Status::OK();
+ 
+-  auto plan = prepare_compact_tasks(schema_, persist_segments,
+-                                    options.concurrency_, compact_filter);
++  std::vector<SegmentID> expired;
++  auto plan =
++      prepare_compact_tasks(schema_, persist_segments, options.concurrency_,
++                            compact_filter, &expired);
+   if (!plan.has_value()) {
+     return plan.error();
+   }
+@@ -1178,6 +1180,8 @@ Status CollectionImpl::optimize_locked(const OptimizeOptions &options,
+     if (!new_segment.has_value()) {
+       return new_segment.error();
+     }
++    s = new_segment.value()->check_compaction_doc_ids();
++    CHECK_RETURN_STATUS(s);
+     opened_segments.push_back(new_segment.value());
+   }
+ 
+@@ -1196,6 +1200,10 @@ Status CollectionImpl::optimize_locked(const OptimizeOptions &options,
+ 
+     Version new_version = version_manager_->get_current_version();
+ 
++    for (auto id : expired) {
++      s = new_version.remove_persisted_segment_meta(id);
++      CHECK_RETURN_STATUS(s);
++    }
+     for (auto &task : tasks) {
+       auto task_info = task->task_info();
+ 
+@@ -1238,6 +1246,10 @@ Status CollectionImpl::optimize_locked(const OptimizeOptions &options,
+ 
+     // publish new segments, retire compacted inputs and reload rebuilt
+     // vector indexes
++    for (auto id : expired) {
++      s = segment_manager_->destroy_segment(id);
++      CHECK_RETURN_STATUS(s);
++    }
+     size_t opened_index = 0;
+     for (auto &task : tasks) {
+       auto task_info = task->task_info();
+@@ -1280,19 +1292,32 @@ Status CollectionImpl::optimize_locked(const OptimizeOptions &options,
+ Result<std::vector<SegmentTask::Ptr>> CollectionImpl::prepare_compact_tasks(
+     const CollectionSchema::Ptr &schema,
+     const std::vector<Segment::Ptr> &segments, int concurrency,
+-    const IndexFilter::Ptr filter) {
++    const IndexFilter::Ptr &filter, std::vector<SegmentID> *expired) {
+   std::vector<SegmentTask::Ptr> tasks;
+-  if (segments.empty()) return tasks;
+ 
++  // Fully deleted segments can be retired without copying any data. Exclude
++  // them from the purge ratio and reuse the live counts for grouping below.
++  std::vector<uint64_t> live_counts;
++  live_counts.reserve(segments.size());
+   size_t physical_docs = 0;
+   size_t live_docs = 0;
+   for (const auto &segment : segments) {
+     if (optimize_stop_.load(std::memory_order_relaxed)) {
+       return tl::make_unexpected(Status::Cancelled());
+     }
++    auto s = segment->check_compaction_doc_ids();
++    CHECK_RETURN_STATUS_EXPECTED(s);
++    const auto live = segment->doc_count(filter);
++    live_counts.push_back(live);
++    if (live == 0) {
++      expired->push_back(segment->id());
++      continue;
++    }
+     physical_docs += segment->doc_count();
+-    live_docs += segment->doc_count(filter);
++    live_docs += live;
+   }
++  if (physical_docs == 0) return tasks;
++
+   const bool purge_deleted_docs =
+       live_docs < physical_docs * (1 - COMPACT_DELETE_RATIO_THRESHOLD);
+ 
+@@ -1324,12 +1349,14 @@ Result<std::vector<SegmentTask::Ptr>> CollectionImpl::prepare_compact_tasks(
+ 
+   const auto max_docs = schema->max_doc_count_per_segment();
+   size_t group_docs = 0;
+-  for (const auto &segment : segments) {
++  for (size_t i = 0; i < segments.size(); ++i) {
+     if (optimize_stop_.load(std::memory_order_relaxed)) {
+       return tl::make_unexpected(Status::Cancelled());
+     }
++    if (live_counts[i] == 0) continue;
++    const auto &segment = segments[i];
+     const auto docs =
+-        purge_deleted_docs ? segment->doc_count(filter) : segment->doc_count();
++        purge_deleted_docs ? live_counts[i] : segment->doc_count();
+     if (!group.empty() && group_docs + docs > max_docs) {
+       auto s = prepare_group(/*last=*/false);
+       CHECK_RETURN_STATUS_EXPECTED(s);
+```
+
+**File**: `src/db/index/segment/segment.cc` (modified, +35/-0)
+```diff
+@@ -155,6 +155,10 @@ class SegmentImpl : public Segment,
+ 
+   uint64_t doc_count(const IndexFilter::Ptr filter = nullptr) override;
+ 
++  Status check_compaction_doc_ids() const override {
++    return doc_id_count_status_;
++  }
++
+   bool has_record() override;
+ 
+   void set_initial_doc_id(uint64_t min_doc_id) override;
+@@ -620,6 +624,9 @@ class SegmentImpl : public Segment,
+   // Maps segment-local doc ID (array index) to global doc ID (stored value)
+   std::vector<uint64_t> doc_ids_;
+ 
++  // Set once during open, before the segment is published.
++  Status doc_id_count_status_;
++
+   // Only valid for a read-only collection; queries never modify this flag.
+   bool has_identity_doc_ids_{false};
+ 
+@@ -5972,8 +5979,11 @@ Status SegmentImpl::load_persist_scalar_blocks() {
+     std::lock_guard<std::shared_mutex> doc_id_lock(doc_ids_mtx_);
+     doc_ids_.reserve(segment_meta_->doc_count());
+   }
++  // The writing block is recovered from the WAL after the persisted blocks.
++  bool has_persisted_rows = false;
+   for (const auto &block : segment_meta_->persisted_blocks()) {
+     if (block.type() == BlockType::SCALAR) {
++      has_persisted_rows |= block.doc_count() != 0;
+       auto forward_path = FileHelper::MakeForwardBlockPath(
+           path_, segment_meta_->id(), block.id_, !options_.enable_mmap_);
+ 
+@@ -5988,8 +5998,20 @@ Status SegmentImpl::load_persist_scalar_blocks() {
+       persist_stores_.push_back(forward_store);
+ 
+       if (!block.contain_column(GLOBAL_DOC_ID)) {
++        // DDL column blocks carry neither internal ID. Check the file too:
++        // a damaged manifest can omit both IDs and hide live rows from
++        // compaction, even when other blocks load successfully.
++        const auto schema = forward_store->physic_schema();
++        if (block.contain_column(USER_ID) || !schema ||
++            !schema->GetAllFieldIndices(GLOBAL_DOC_ID).empty() ||
++            !schema->GetAllFieldIndices(USER_ID).empty()) {
++          return Status::InternalError(
++              "Missing global document IDs in segment ", id(), " block ",
++              block.id_);
++        }
+         continue;
+       }
++      const auto first_row = doc_ids_.size();
+       auto rb_reader = forward_store->scan({GLOBAL_DOC_ID});
+       if (!rb_reader) {
+         LOG_ERROR("Failed to create scan reader for persist block %u",
+@@ -6025,9 +6047,22 @@ Status SegmentImpl::load_persist_scalar_blocks() {
+                           values + uint64_array->length());
+         }
+       }
++      const auto loaded = doc_ids_.size() - first_row;
++      if (loaded != block.doc_count()) {
++        // Keep the locked fetch fallback when IDs are available, but do not
++        // let compaction turn a partial read into a permanent loss of rows.
++        doc_id_count_status_ = Status::InternalError(
++            "Global document ID count mismatch in segment ", id(), " block ",
++            block.id_, ": expected ", block.doc_count(), ", loaded ", loaded);
++        if (loaded == 0) return doc_id_count_status_;
++      }
+     }
+   }
+ 
++  if (has_persisted_rows && doc_ids_.empty()) {
++    return Status::InternalError("No global document IDs in nonempty segment ",
++                                 id());
++  }
+   return Status::OK();
+ }
+ 
+```
+
+**File**: `src/db/index/segment/segment.h` (modified, +6/-0)
+```diff
+@@ -101,6 +101,12 @@ class Segment {
+   // Count documents visible to an optional global-doc-ID filter.
+   virtual uint64_t doc_count(const IndexFilter::Ptr filter = nullptr) = 0;
+ 
++  // A readable segment may still have inconsistent block counts. Never
++  // retire or rewrite such a segment based on its loaded document IDs.
++  virtual Status check_compaction_doc_ids() const {
++    return Status::OK();
++  }
++
+   virtual bool has_record() = 0;
+ 
+   // Only for a newly created, unpublished writer. Its predecessor can keep
+```
+
+**File**: `tests/db/collection_test.cc` (modified, +290/-0)
+```diff
+@@ -30,6 +30,7 @@
+ #include <iostream>
+ #include <memory>
+ #include <mutex>
++#include <new>
+ #include <numeric>
+ #include <random>
+ #include <set>
+@@ -118,6 +119,13 @@ class CollectionTest : public ::testing::Test {
+     collection_ = std::move(result).value();
+   }
+ 
++  std::vector<SegmentMeta::Ptr> persisted_segments() {
 +    auto manager = VersionManager::Recovery(col_path);
-+    ASSERT_TRUE(manager.has_value()) << manager.error().message();
-+    const auto segments =
-+        (*manager)->get_current_version().persisted_segment_metas();
-+    ASSERT_EQ(segments.size(), 1u);
-+    EXPECT_EQ(segments.front()->doc_count(), expected);
-+  };
-+  CollectionSchema schema("fts_add_column");
++    EXPECT_TRUE(manager.has_value()) << manager.error().message();
++    if (!manager) return {};
++    return manager.value()->get_current_version().persisted_segment_metas();
++  }
++
+   Doc make_doc(const std::string &id, int32_t value,
+                const std::string &field = "value") {
+     Doc doc;
+@@ -3982,6 +3990,110 @@ TEST_P(InterruptedSealTest, ReopenAfterExitBeforeRangePublication) {
+ INSTANTIATE_TEST_SUITE_P(Optimize, InterruptedSealTest, ::testing::Bool());
+ #endif
+ 
++TEST_F(CollectionTest, OptimizeExcludesEmptySegmentsFromPurgeRatio) {
++  auto schema = make_schema();
++  schema.set_max_doc_count_per_segment(1000);
++  auto hnsw = std::make_shared<HnswIndexParams>(MetricType::IP, 16, 100,
++                                                QuantizeType::INT8);
 +  ASSERT_TRUE(schema
 +                  .add_field(std::make_shared<FieldSchema>(
-+                      "content", DataType::STRING, false,
-+                      std::make_shared<FtsIndexParams>()))
++                      "vec", DataType::VECTOR_FP32, 16, false, hnsw))
 +                  .ok());
-+  auto doc = [](const std::string &pk, const std::string &term) {
-+    Doc d;
-+    d.set_pk(pk);
-+    d.set<std::string>("content", term);
-+    return d;
-+  };
-+  for (bool mmap : {true, false}) {
-+    SCOPED_TRACE(mmap);
-+    for (bool purge : {false, true}) {
-+      SCOPED_TRACE(purge);
-+      options_.enable_mmap_ = mmap;
-+      ASSERT_NO_FATAL_FAILURE(create(schema));
-+      std::vector<Doc> head{doc("0", "head"), doc("1", "head"),
-+                            doc("2", "head"), doc("3", "head")};
-+      ASSERT_NO_FATAL_FAILURE(expect_write(collection_->insert(head), 4));
-+      // add_column seals the first segment and writes four more column
-+      // values for the same four rows.
-+      auto extra =
-+          std::make_shared<FieldSchema>("extra", DataType::INT32, true);
-+      ASSERT_TRUE(collection_->add_column(extra, "", AddColumnOptions()).ok());
-+      ASSERT_NO_FATAL_FAILURE(check_segment_count(4u));
-+      std::vector<Doc> tail{doc("4", "tail"), doc("5", "tail")};
-+      ASSERT_NO_FATAL_FAILURE(expect_write(collection_->insert(tail), 2));
-+      if (purge) {
-+        // Two of six rows exceed the 30% purge threshold.
-+        ASSERT_NO_FATAL_FAILURE(
-+            expect_write(collection_->delete_({"0", "2"}), 2));
-+      }
++  for (bool enable_mmap : {true, false}) {
++    SCOPED_TRACE(enable_mmap);
++    options_.enable_mmap_ = enable_mmap;
++    ASSERT_NO_FATAL_FAILURE(create(schema));
++    auto append = [&](int first, int end) {
++      return TestHelper::CollectionInsertDoc(collection_, first, end, false,
++                                             false, true);
++    };
++    ASSERT_TRUE(append(0, 600).ok());
++    ASSERT_TRUE(collection_->optimize().ok());
++    auto segments = persisted_segments();
++    ASSERT_EQ(segments.size(), 1u);
++    const auto first_id = segments.front()->id();
 +
-+      auto check_hits = [&](const std::string &term,
-+                            const std::set<std::string> &expected) {
-+        SearchQuery query;
-+        query.target_.field_name_ = "content";
-+        FtsClause fts;
-+        fts.query_string_ = term;
-+        query.target_.clause_ = fts;
-+        query.topk_ = 6;
-+        auto result = collection_->query(query);
-+        ASSERT_TRUE(result.has_value()) << result.error().message();
-+        ASSERT_EQ(result->size(), expected.size());
-+        std::set<std::string> hits;
-+        for (const auto &hit : *result) hits.insert(hit->pk());
-+        EXPECT_EQ(hits, expected);
-+      };
-+      auto check_results = [&] {
-+        if (purge) {
-+          ASSERT_NO_FATAL_FAILURE(check_hits("head", {"1", "3"}));
-+        } else {
-+          ASSERT_NO_FATAL_FAILURE(check_hits("head", {"0", "1", "2", "3"}));
-+        }
-+        ASSERT_NO_FATAL_FAILURE(check_hits("tail", {"4", "5"}));
-+      };
-+      ASSERT_NO_FATAL_FAILURE(check_results());
-+      ASSERT_TRUE(collection_->optimize().ok());
-+      ASSERT_NO_FATAL_FAILURE(check_segment_count(purge ? 4u : 6u));
-+      ASSERT_NO_FATAL_FAILURE(check_results());
-+      ASSERT_NO_FATAL_FAILURE(reopen());
-+      ASSERT_NO_FATAL_FAILURE(check_results());
-+      ASSERT_TRUE(collection_->destroy().ok());
-+      collection_.reset();
++    // Overflow by one physical row so the new batch starts another graph.
++    ASSERT_TRUE(append(600, 1001).ok());
++    ASSERT_TRUE(collection_->optimize().ok());
++    segments = persisted_segments();
++    ASSERT_EQ(segments.size(), 2u);
++    EXPECT_EQ(segments[0]->id(), first_id);
++    EXPECT_EQ(segments[0]->doc_count(), 600u);
++    EXPECT_EQ(segments[1]->doc_count(), 401u);
++    EXPECT_TRUE(segments[1]->vector_indexed("vec"));
++
++    // Overall 700/1600 rows are deleted, but only 100/1000 remain deleted
++    // after retiring the first graph. Keep those rows in the tail merge.
++    ASSERT_TRUE(collection_->delete_by_filter("value < 700").ok());
++    ASSERT_TRUE(append(1001, 1600).ok());
++    ASSERT_TRUE(collection_->optimize().ok());
++    EXPECT_FALSE(std::filesystem::exists(
++        FileHelper::MakeSegmentPath(col_path, first_id)));
++    ASSERT_NO_FATAL_FAILURE(reopen());
++    segments = persisted_segments();
++    ASSERT_EQ(segments.size(), 1u);
++    EXPECT_EQ(segments[0]->doc_count(), 1000u);
++    EXPECT_TRUE(segments[0]->vector_indexed("vec"));
++    auto stats = collection_->stats();
++    ASSERT_TRUE(stats.has_value());
++    EXPECT_EQ(stats->doc_count, 900u);
++    for (int id : {700, 1000, 1001, 1599}) {
++      ASSERT_NO_FATAL_FAILURE(expect_value(TestHelper::MakePK(id), id));
 +    }
++
++    ASSERT_TRUE(collection_->delete_by_filter("value < 1600").ok());
++    ASSERT_TRUE(collection_->optimize().ok());
++    ASSERT_TRUE(persisted_segments().empty());
++    ASSERT_NO_FATAL_FAILURE(reopen());
++    ASSERT_TRUE(append(0, 1).ok());
++    ASSERT_NO_FATAL_FAILURE(expect_value(TestHelper::MakePK(0), 0));
++    ASSERT_TRUE(collection_->destroy().ok());
++    collection_.reset();
 +  }
 +}
 +
- TEST_F(CollectionTest, Feature_FtsOptimizeAcceptsGlobalDocIdGaps) {
-   FileHelper::RemoveDirectory(col_path);
- 
-```
-
-**File**: `tests/db/index/common/meta_test.cc` (modified, +32/-1)
-```diff
-@@ -14,6 +14,7 @@
- 
- #include "db/index/common/meta.h"
- #include <gtest/gtest.h>
-+#include "db/common/constants.h"
- 
- using namespace zvec;
- 
-@@ -167,6 +168,36 @@ TEST(SegmentMetaTest, DocCountCalculation) {
-   EXPECT_EQ(segment_meta.doc_count(), 75);
- }
- 
-+TEST(SegmentMetaTest, DocCountIgnoresColumnOnlyBlocks) {
-+  SegmentMeta meta(1);
-+  meta.add_persisted_block({1, BlockType::SCALAR, 0, 3, 4, {"extra"}});
-+  meta.add_persisted_block(
-+      {2, BlockType::SCALAR, 0, 3, 4, {USER_ID, GLOBAL_DOC_ID, "x"}});
-+  meta.add_persisted_block(
-+      {3, BlockType::SCALAR, 4, 5, 2, {GLOBAL_DOC_ID, USER_ID, "x"}});
-+  meta.add_persisted_block({4, BlockType::SCALAR, 4, 5, 2, {"extra"}});
-+  meta.add_persisted_block({5, BlockType::SCALAR, 0, 5, 6, {"another"}});
-+  meta.set_writing_forward_block(
-+      {6, BlockType::SCALAR, 6, 6, 1, {GLOBAL_DOC_ID}});
-+
-+  EXPECT_EQ(meta.doc_count(), 7u);
++TEST_F(CollectionTest, OptimizeRetainsLiveRowsAcrossGapsInDocumentIds) {
++  auto schema = TestHelper::CreateSchemaWithVectorIndex();
++  ASSERT_NO_FATAL_FAILURE(create(*schema));
++  ASSERT_TRUE(TestHelper::CollectionInsertDoc(collection_, 0, 16).ok());
++  // Purging leaves more tombstones inside the ID range than physical rows.
++  std::vector<std::string> keys;
++  for (int i = 1; i <= 10; ++i) keys.push_back(TestHelper::MakePK(i));
++  ASSERT_NO_FATAL_FAILURE(expect_write(collection_->delete_(keys), 10));
++  ASSERT_TRUE(collection_->optimize().ok());
++  const auto segments = persisted_segments();
++  ASSERT_EQ(segments.size(), 1u);
++  ASSERT_EQ(segments.front()->doc_count(), 6u);
++  ASSERT_TRUE(collection_->optimize().ok());
++  ASSERT_EQ(persisted_segments().size(), 1u);
++  ASSERT_NO_FATAL_FAILURE(expect_value(TestHelper::MakePK(15), 15, "int32"));
 +}
 +
-+TEST(SegmentMetaTest, DocCountFallsBackOnlyWithoutPersistedPrimaryBlocks) {
-+  SegmentMeta meta(1);
-+  meta.add_persisted_block({1, BlockType::SCALAR, 0, 3, 4, {}});
-+  meta.add_persisted_block({2, BlockType::SCALAR, 4, 5, 2, {}});
-+  meta.add_persisted_block(
-+      {3, BlockType::VECTOR_INDEX, 0, 5, 6, {GLOBAL_DOC_ID}});
-+  meta.set_writing_forward_block(
-+      {4, BlockType::SCALAR, 6, 6, 1, {GLOBAL_DOC_ID}});
-+  EXPECT_EQ(meta.doc_count(), 7u);
++TEST_F(CollectionTest, OptimizeRetriesFailedRetirement) {
++  ASSERT_NO_FATAL_FAILURE(create(make_schema()));
++  std::vector<Doc> docs{make_doc("old", 1)};
++  ASSERT_NO_FATAL_FAILURE(expect_write(collection_->insert(docs), 1));
++  ASSERT_TRUE(collection_->optimize().ok());
++  const auto before = persisted_segments();
++  ASSERT_EQ(before.size(), 1u);
++  const auto path = FileHelper::MakeSegmentPath(col_path, before[0]->id());
 +
-+  // A zero-row primary block still identifies the persisted row layout.
-+  meta.add_persisted_block({5, BlockType::SCALAR, 0, 0, 0, {GLOBAL_DOC_ID}});
-+  EXPECT_EQ(meta.doc_count(), 1u);
-+}
-+
- TEST(SegmentMetaTest, IndexedVectorFieldsOperations) {
-   SegmentMeta segment_meta(1);
- 
-@@ -249,4 +280,4 @@ TEST(SegmentMetaTest, EqualityOperators) {
- 
-   EXPECT_FALSE(segment1 == segment2);
-   EXPECT_TRUE(segment1 != segment2);
--}
-\ No newline at end of file
-+}
++  // Checkpoint the delete so the next save publishes the retirement itself.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1059** (closed): fix(db): preserve legacy numeric columns named _zvec_uid_ (@luoxiaojian)
-- **PR #1058** (2026-12-29): fix(db): use primary row counts for FTS merge offsets after add_column (@luoxiaojian)
-- **PR #1055** (2026-12-28): fix(db): sync manifests before rename and validate them before cleanup (@zhourrr)
-- **PR #1052** (2026-12-29): fix(index): record the thread-local context slot atomically on first use (@iaojnh)
-- **PR #1051** (closed): feat(diskann): page buffered builds and bound graph read workspaces (@iaojnh)
-- **PR #1045** (closed): fix(manifest): durable publish, retain generations and recover previous manifest (@dorynkov)
+- **PR #1075** (2026-12-31): ci: speed up PR pipeline with parallel jobs, musllinux lld, Windows/pytest tuning, and nightly platform tests (@egolearner)
+- **PR #1074** (2026-12-30): perf(flat): reuse owned read scratch within a row scan (@iaojnh)
+- **PR #1073** (2026-12-30): fix(test): account for unsealed indexes when checking term reads on reopen (@luoxiaojian)
+- **PR #1070** (2026-12-31): perf(core,db): enable batch filtering in HNSW and DocFilter (@egolearner)
+- **PR #1069** (closed): ci: clone submodules with up to four parallel jobs (@luoxiaojian)
+- **PR #1068** (closed): ci: schedule three slow CTest targets earlier (@luoxiaojian)
 
 ---
 
@@ -2246,54 +2755,33 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. index): record the thread-local context slot atomically on first use
+## X. ivf): budget buffered builds and merges
 
 **RULE**:
-When implementing operations in `src/core/interface/index.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in alibaba/zvec. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/core/algorithm/cluster/cluster_params.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in alibaba/zvec. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `47965f5e`: index): record the thread-local context slot atomically on first use. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4f747921`: ivf): budget buffered builds and merges. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/core/interface/index.cc`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/core/algorithm/cluster/cluster_params.h`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-  return acquire_context() != nullptr;
-  const size_t slot = (magic_enum::enum_integer(param_.index_type) - 1) * 2 +
-                      static_cast<size_t>(is_sparse_);
-  // Mark the slot on first use, not when a reader opens. A shared refine
-  // index can be queried concurrently, but its slot is constant.
-  if (context_index_.load(std::memory_order_relaxed) != slot)
-    context_index_.store(slot, std::memory_order_relaxed);
-  auto &context = context_list[slot];
-  if (!context) {
-    context = streamer_->create_context();
-    if (!context) LOG_ERROR("Failed to create context");
-  }
-  return context;
+// Only a location hint once the ordinary spill threshold is exceeded.
+inline const std::string CLUSTER_DEFAULT_STORAGE_PATH =
+    "zvec.cluster.default_storage_path";
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-  context_index_ = (magic_enum::enum_integer(param_.index_type) - 1) * 2 +
-                   static_cast<size_t>(is_sparse_);
-  if (context_list[context_index_] == nullptr) {
-    if ((context_list[context_index_] = streamer_->create_context()) ==
-        nullptr) {
-      LOG_ERROR("Failed to create context");
-      return false;
-    }
-  }
-  return true;
-  init_context();
-  return context_list[context_index_];
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `47965f5e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4f747921` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

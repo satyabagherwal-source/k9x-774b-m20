@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-31T05:39:24.667Z",
+  "last_updated": "2026-12-31T05:53:45.017Z",
   "total_verified_learnings": 9456,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43192,
+  "total_items": 43197,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "689461a27a078dcc7f81fb441199cbf9e32cbd7d1faca106abdf88f123abf1de",
+      "content_hash": "87ad6eed874aa1a756103b47f385d4ec21e1e32b2a901c9077d138b0dd5bb54c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T04:31:55.001Z"
+      "persisted_at": "2026-12-31T05:53:45.017Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -217958,8 +217958,8 @@
       "slug": "alibaba-zvec",
       "platform": "github",
       "source_url": "https://github.com/alibaba/zvec",
-      "source_version": "12aeae8a",
-      "content_hash": "dd29764142bd8a2a5adb950652c8ffd7bdbe1c21aec0ef86c81aa3593fdf3b0a",
+      "source_version": "4f747921",
+      "content_hash": "d97dbad7261ad09c57b1fe01d3cea8f0d809b0d167b4699af4cca4108db06dcf",
       "dossier_path": "07_PROJECT_LEARNING/alibaba-zvec-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/alibaba-zvec-learnings.md",
       "promoted_rules": [
@@ -218102,6 +218102,11 @@
           "number": 16468,
           "title": "record the thread-local context slot atomically on first use",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16738,
+          "title": "budget buffered builds and merges",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -218109,7 +218114,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T18:27:57.772Z",
+      "verified_at": "2026-12-31T05:53:34.504Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -218163,10 +218168,10 @@
       "relative_path": "08_VERIFICATION/alibaba-zvec-verification-protocol-empirical-defect-shield-for-alibaba-zvec.md",
       "title": "Verification Protocol: Empirical Defect Shield for alibaba/zvec",
       "repository": "alibaba/zvec",
-      "source_version": "12aeae8a",
-      "content_hash": "218637fb1aa112d3bad0c8fe4faa97a366ed4d7167e86c723a338809f5e7a0c9",
+      "source_version": "4f747921",
+      "content_hash": "f65455700f433f3041f6f298a79c438c7399fe88850026926cd170574505bbca",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T18:28:00.085Z"
+      "persisted_at": "2026-12-31T05:53:36.137Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-paraphrase-multilingual": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-paraphrase-multilingual",
@@ -218236,9 +218241,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for alibaba-zvec-learnings",
       "repository": "alibaba-zvec-learnings",
       "source_version": "HEAD",
-      "content_hash": "27f1fbef5d09c5a0efae3baa26e1cb1fa7043fa46a642c33ebef23edd43d3585",
+      "content_hash": "dc6d3c5b7e7145b0ae43bb1d452dedb9ad94281945c3a7b1d433eb304ef52403",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T15:19:15.765Z"
+      "persisted_at": "2026-12-31T05:53:42.677Z"
     },
     "learn-huggingface-google-electra-base-discriminator": {
       "learning_id": "learn-huggingface-google-electra-base-discriminator",
@@ -285530,10 +285535,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-alibaba-zvec-technical-construction-intelligence-alibaba-zvec-core-invariants.md",
       "title": "Technical Construction Intelligence: alibaba/zvec Core Invariants",
       "repository": "alibaba/zvec",
-      "source_version": "12aeae8a",
-      "content_hash": "d65efce29467de029909b354e37c6e8da49a8273fa686fbdafae4656652b60f9",
+      "source_version": "4f747921",
+      "content_hash": "73cd6c6764448c11722a1389e41da9f5f167dc76e0f13bf80d74edfdbf95d9b3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T18:27:59.565Z"
+      "persisted_at": "2026-12-31T05:53:35.728Z"
     },
     "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-learnings-core-invariants",
@@ -337983,9 +337988,9 @@
       "title": "Technical Construction Intelligence: alibaba-zvec-learnings Core Invariants",
       "repository": "alibaba-zvec-learnings",
       "source_version": "HEAD",
-      "content_hash": "44beceb36be5d206292a01bdf693a2a1e8597addff36c8d6f41d34fdb8f82e58",
+      "content_hash": "e5e7a6b9985501fd0048ce0c8a286437aa6b775ca0357d5a9822d5bf7750920b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T15:19:15.399Z"
+      "persisted_at": "2026-12-31T05:53:42.325Z"
     },
     "rule-9637": {
       "learning_id": "rule-9637",
@@ -449017,10 +449022,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-mtkennerly-ludusavi-deployment-operations-intelligence-mtkennerly-ludusavi-core-.md",
       "title": "Deployment & Operations Intelligence: mtkennerly/ludusavi Core Invariants",
       "repository": "mtkennerly/ludusavi",
-      "source_version": "527ea154",
-      "content_hash": "9e4946a4ab3e0e6073065e7086f3dbed12951e08d240af0e2af35ab0bdf1d30c",
+      "source_version": "aa81ef67",
+      "content_hash": "d9a8c7271f23fc04c394d47bfc8d608dfabcf713ae1392130a0bc765786c1aca",
       "domain_letter": "L",
-      "persisted_at": "2026-12-29T05:43:16.621Z"
+      "persisted_at": "2026-12-31T05:53:23.431Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-mtkennerly-ludusavi": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-mtkennerly-ludusavi",
@@ -449029,10 +449034,10 @@
       "relative_path": "12_DECISIONS/ADR-mtkennerly-ludusavi-adr-subsystem-boundary-modular-decoupling-in-mtkennerly-ludu.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in mtkennerly/ludusavi",
       "repository": "mtkennerly/ludusavi",
-      "source_version": "527ea154",
-      "content_hash": "a2c6322f79441d8b24da42886fb64de3eabc0a83253c3ddd5cfe584d259cdc40",
+      "source_version": "aa81ef67",
+      "content_hash": "d63409d235207d8d68ac5b845ae05d00f913ec99709650ab8017f6d0ae530513",
       "domain_letter": "L",
-      "persisted_at": "2026-12-29T05:43:17.095Z"
+      "persisted_at": "2026-12-31T05:53:23.775Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mtkennerly-ludusavi": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mtkennerly-ludusavi",
@@ -449041,10 +449046,10 @@
       "relative_path": "08_VERIFICATION/mtkennerly-ludusavi-verification-protocol-empirical-defect-shield-for-mtkennerly.md",
       "title": "Verification Protocol: Empirical Defect Shield for mtkennerly/ludusavi",
       "repository": "mtkennerly/ludusavi",
-      "source_version": "527ea154",
-      "content_hash": "99563077599c4b04524a6b5be9bfc2e03648aabbb24d108da19cbc49d66ba667",
+      "source_version": "aa81ef67",
+      "content_hash": "1c521bf67614c2256c790ac38ea0baf852cdee8a884449cc6b3d376b986d13f4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T05:43:17.505Z"
+      "persisted_at": "2026-12-31T05:53:24.071Z"
     },
     "rule-12431": {
       "learning_id": "rule-12431",
@@ -449080,9 +449085,9 @@
       "title": "Deployment & Operations Intelligence: mtkennerly-ludusavi-learnings Core Invariants",
       "repository": "mtkennerly-ludusavi-learnings",
       "source_version": "HEAD",
-      "content_hash": "d7ebecc6f40c600590992aa73eea0f64226de176b02646b580018adc50f3c1ba",
+      "content_hash": "5bd2d8f5c13347a141d83137106d6f982c9fc2bdd05806002d9138a2ba3f14e7",
       "domain_letter": "L",
-      "persisted_at": "2026-12-29T05:43:34.844Z"
+      "persisted_at": "2026-12-31T05:53:40.263Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-mtkennerly-ludusavi-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-mtkennerly-ludusavi-learnings",
@@ -449092,9 +449097,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in mtkennerly-ludusavi-learnings",
       "repository": "mtkennerly-ludusavi-learnings",
       "source_version": "HEAD",
-      "content_hash": "6d79686eba6230ae600c41eab9ff0e90b52d0b29bfe3f1437d80c04e8756ceee",
+      "content_hash": "c2926efc1cabf531ff759698ef1abc4282f52093c11751deb7119fc6f0bb09e5",
       "domain_letter": "L",
-      "persisted_at": "2026-12-29T05:43:35.303Z"
+      "persisted_at": "2026-12-31T05:53:40.611Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mtkennerly-ludusavi-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mtkennerly-ludusavi-learnings",
@@ -449104,9 +449109,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for mtkennerly-ludusavi-learnings",
       "repository": "mtkennerly-ludusavi-learnings",
       "source_version": "HEAD",
-      "content_hash": "387d895072c49ebc37d0364e09c72566ca7c53741ccdf8ae9b95c3bfed2e1494",
+      "content_hash": "0a12594889a62d98ec3b470217ac6f9f66e152da7a4bebdfa8211c4c5db45ad3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T05:43:35.705Z"
+      "persisted_at": "2026-12-31T05:53:40.912Z"
     },
     "candidate_directive-a11y-keep-nested-list-collection-info-and-task-checkbox-role-out-of-the-merged": {
       "item_id": "candidate_directive-a11y-keep-nested-list-collection-info-and-task-checkbox-role-out-of-the-merged",
@@ -457726,8 +457731,8 @@
       "slug": "mtkennerly-ludusavi",
       "platform": "github",
       "source_url": "https://github.com/mtkennerly/ludusavi",
-      "source_version": "527ea154",
-      "content_hash": "be28c74887bc4d42264caf9a9ff2b19e06c019be6ffa6876691b6b363ad98577",
+      "source_version": "aa81ef67",
+      "content_hash": "079a1dc9ee648e6d78d18b2405b7d9b73f6daacaaa8a52cf515a47c3cae5d137",
       "dossier_path": "07_PROJECT_LEARNING/mtkennerly-ludusavi-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/mtkennerly-ludusavi-learnings.md",
       "promoted_rules": [
@@ -457785,6 +457790,11 @@
           "number": 16375,
           "title": "some potential crashes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16737,
+          "title": "Empirical Invariant Guard in scan.rs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -457792,7 +457802,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T05:43:14.862Z",
+      "verified_at": "2026-12-31T05:53:22.142Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -573196,9 +573206,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "6ea0a1973c6f6b5a375e7db807e97527c4830b110d1149a4dc331586dc8646e8",
+      "content_hash": "13da59c76cafce7355c1c56803248260116776c5340360fbd4771ffa214f303d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T04:31:54.537Z"
+      "persisted_at": "2026-12-31T05:53:44.662Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -587608,13 +587618,13 @@
       "item_id": "candidate_directive-panels-show-and-drag-the-layer-panel-s-scrollbars",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-HINB-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ERF4-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
       "title": "panels): show and drag the layer panel's scrollbars",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "4e90981107a67c609cc8d2adfbc1c34e23fa32b5c877b407bb3552cbc08b5800",
+      "content_hash": "8b92154aaead8304e424687803a20e21b1142248bb8742f5b07e2fb8cd3a09eb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T04:31:54.024Z"
+      "persisted_at": "2026-12-31T05:53:44.272Z"
     },
     "rule-16117": {
       "learning_id": "rule-16117",
@@ -609680,6 +609690,70 @@
       "content_hash": "232d459275c938c6a5145647fdb5c4c57b7df51faf63ffb7a88cb0593d0affda",
       "domain_letter": "H",
       "persisted_at": "2026-12-31T05:39:23.287Z"
+    },
+    "rule-16737": {
+      "learning_id": "rule-16737",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16737,
+      "title": "Empirical Invariant Guard in scan.rs",
+      "source_url": "https://github.com/mtkennerly/ludusavi",
+      "source_version": "aa81ef67",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T05:53:22.142Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-scan-rs": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-scan-rs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EO10-empirical-invariant-guard-in-scan-rs.md",
+      "title": "Empirical Invariant Guard in scan.rs",
+      "repository": "mtkennerly-ludusavi-learnings",
+      "source_version": "HEAD",
+      "content_hash": "07318747f7fc745792f7bbf6a2b60986b523cb876a6b4c8b396ac4368b2f616a",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-31T05:53:39.877Z"
+    },
+    "rule-16738": {
+      "learning_id": "rule-16738",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16738,
+      "title": "budget buffered builds and merges",
+      "source_url": "https://github.com/alibaba/zvec",
+      "source_version": "4f747921",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T05:53:34.504Z"
+    },
+    "candidate_directive-budget-buffered-builds-and-merges": {
+      "item_id": "candidate_directive-budget-buffered-builds-and-merges",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EKJ7-budget-buffered-builds-and-merges.md",
+      "title": "budget buffered builds and merges",
+      "repository": "alibaba/zvec",
+      "source_version": "4f747921",
+      "content_hash": "2281168ea0330d09b73eb11b9fa65a477c644fb604bdecd596bc5eeed58f9ecc",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T05:53:35.349Z"
+    },
+    "candidate_directive-ivf-budget-buffered-builds-and-merges": {
+      "item_id": "candidate_directive-ivf-budget-buffered-builds-and-merges",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EPLT-ivf-budget-buffered-builds-and-merges.md",
+      "title": "ivf): budget buffered builds and merges",
+      "repository": "alibaba-zvec-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f5ddfea2e9fe2de81057401bd65d772051668c8b1816b45c274017cfbe3be385",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T05:53:41.922Z"
     }
   },
   "ai-builder-brain": {
