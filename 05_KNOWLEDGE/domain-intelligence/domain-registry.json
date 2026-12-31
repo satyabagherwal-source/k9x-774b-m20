@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T13:25:22.890Z",
-  "total_records": 5107,
+  "last_updated": "2026-12-31T13:49:31.295Z",
+  "total_records": 5110,
   "domains": {
     "A": {
       "total": 66,
@@ -2790,7 +2790,7 @@
       ]
     },
     "H": {
-      "total": 1408,
+      "total": 1411,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4199,7 +4199,10 @@
         "domain_intelligence-technical-construction-intelligence-hf-huihui-ai-huihui-qwen3-8-27b-abliterated-",
         "domain_intelligence-technical-construction-intelligence-meituan-longcat-longcat-2-5-core-invariants",
         "DOM-H-8072F0AB",
-        "domain_intelligence-technical-construction-intelligence-hf-meituan-longcat-longcat-2-5-learnings-cor"
+        "domain_intelligence-technical-construction-intelligence-hf-meituan-longcat-longcat-2-5-learnings-cor",
+        "domain_intelligence-technical-construction-intelligence-laion-clap-htsat-fused-core-invariants",
+        "DOM-H-AA712CAA",
+        "domain_intelligence-technical-construction-intelligence-hf-laion-clap-htsat-fused-learnings-core-inv"
       ]
     },
     "I": {
@@ -18870,8 +18873,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "8fc1aab67d4f731d05b255012d1f36b94e4d0c4ecded8ecf07af767dc6f02383",
-      "created_at": "2026-12-31T11:02:34.414Z"
+      "content_hash": "892d38d602e88ececf1d3e7cab9485a9c24bc1edf9e7785100003975edc62ff1",
+      "created_at": "2026-12-31T13:47:44.988Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18930,8 +18933,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "c30f14b5e5f36399dcf261ac961d890983ad4fd875f1b6051630e4b8f02f2d84",
-      "created_at": "2026-12-31T05:39:23.807Z"
+      "content_hash": "b0eb3e91fa8e6dcf31ea6b279d02de703bf1459a9daabd172fa164de7daba767",
+      "created_at": "2026-12-31T13:49:31.295Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -82429,8 +82432,8 @@
       "title": "Architecture Intelligence: vasu-devs/JustHireMe Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vasu-devs-justhireme-architecture-intelligence-vasu-devs-justhireme-core-invaria.md",
       "repository": "vasu-devs/JustHireMe",
-      "content_hash": "d6b20738a0d22ec574a842ce8bae30cc0a30819bdb5cab73c8874636606db5dc",
-      "created_at": "2026-12-28T13:36:45.905Z"
+      "content_hash": "f908879f6d62812de78087f73ad2ce80058dbd0644fb84363090a441e04e025a",
+      "created_at": "2026-12-31T13:47:42.012Z"
     },
     "domain_intelligence-architecture-intelligence-vasu-devs-justhireme-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-vasu-devs-justhireme-learnings-core-invariants",
@@ -82438,8 +82441,8 @@
       "title": "Architecture Intelligence: vasu-devs-justhireme-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vasu-devs-justhireme-learnings-architecture-intelligence-vasu-devs-justhireme-le.md",
       "repository": "vasu-devs-justhireme-learnings",
-      "content_hash": "a3f0e5eaacc68dccbe0126c422e0883b715009f31590a0d69af2433dfb208b1e",
-      "created_at": "2026-12-28T13:36:54.767Z"
+      "content_hash": "aca24f8afd3fbf44aa3a831cbc3e1c9e7e2510711e7219846b2282d9406a99f0",
+      "created_at": "2026-12-31T13:49:27.933Z"
     },
     "DOM-K-B1F6D4CF": {
       "record_id": "DOM-K-B1F6D4CF",
@@ -93327,6 +93330,58 @@
       "repository": "hf-meituan-longcat-longcat-2.5-learnings",
       "content_hash": "37b0c9fc6d5dba1ab7538646aaf5cfb064b1717e72f383895ccde36dbe8eeae2",
       "created_at": "2026-12-31T12:27:15.690Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-laion-clap-htsat-fused-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-laion-clap-htsat-fused-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: laion/clap-htsat-fused Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-laion-clap-htsat-fused-technical-construction-intelligence-laion-clap-htsat-f.md",
+      "repository": "laion/clap-htsat-fused",
+      "content_hash": "9c295b63ca458241042b70e3aa221d2458a14a925da7fb5dd88fcfe13d8d7d31",
+      "created_at": "2026-12-31T13:48:43.020Z"
+    },
+    "DOM-H-AA712CAA": {
+      "record_id": "DOM-H-AA712CAA",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Spectrogram Patch Size Mismatch on Short Audio (BUG-CLAP-01)",
+      "content": "Hierarchical multi-stage networks with fixed stride kernels require mathematically enforced input dimension floors: $L_{\\text{min}} = \\text{stride}^{\\text{stages}} \\times \\text{kernel\\_size}$.",
+      "content_hash": "c80003868efd7b04a965b891e158e6c88c3a4cb2e10a7393fc0b5f910497747e",
+      "summary": "The preprocessing pipeline failed to enforce a lower bound on time-frequency matrix columns when variable length audio inputs were allowed. -> Hierarchical multi-stage networks with fixed stride kernels require mathematically enforced input dimension floors: $L_{\\text{min}} = \\text{",
+      "provenance": {
+        "source_uri": "project://hf-laion-clap-htsat-fused/hf-laion-clap-htsat-fused-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-31T13:48:46.963Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-laion-clap-htsat-fused)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`config.json` lines: `\"spec_size\": 256`, `\"patch_stride\": [4, 4]`, `\"patch_size\": 4`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-31T13:49:20.805Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-laion-clap-htsat-fused-learnings-core-inv": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-laion-clap-htsat-fused-learnings-core-inv",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-laion-clap-htsat-fused-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-laion-clap-htsat-fused-learnings-technical-construction-intelligence-hf-laion.md",
+      "repository": "hf-laion-clap-htsat-fused-learnings",
+      "content_hash": "df20fcb9764b851f2677c8aab46b792210f81f562401207fbea5c15d5cc46af1",
+      "created_at": "2026-12-31T13:49:22.978Z"
     }
   }
 }

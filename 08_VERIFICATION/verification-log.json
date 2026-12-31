@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261229-5F8I",
-    "timestamp": "2026-12-29T11:47:03.138Z",
-    "repository": "ShayanAbbas1/dbdelve",
-    "learningId": "learn-github-shayanabbas1-dbdelve",
-    "contentHash": "d16dfcfdd7e918a4bc4521276451091868ff5dca54691c55aba765cc1f9eef19",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-5H0M",
-    "timestamp": "2026-12-29T11:47:05.446Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "aff4a09b0f7d8c06a30a12b20d43043b3422e733d73aabd50c42a0a95b24b9dc",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-XIDL",
-    "timestamp": "2026-12-29T12:08:53.577Z",
-    "repository": "Xudong-Huang/may",
-    "learningId": "learn-github-xudong-huang-may",
-    "contentHash": "04527a4a3ebb3bc7cb90a01eaf069ab67ebaae66ab2c2e28e96ff091dd7cd376",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261229-XKPF",
     "timestamp": "2026-12-29T12:08:56.595Z",
     "repository": "nodejs/undici",
@@ -7492,6 +7447,51 @@
     "contentHash": "595500c6f65ad80e9f61aaf0f388d589876bbef5f3018f1cfc974091d1e5cc09",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-C9IZ",
+    "timestamp": "2026-12-31T13:47:41.243Z",
+    "repository": "vasu-devs/JustHireMe",
+    "learningId": "learn-github-vasu-devs-justhireme",
+    "contentHash": "254c63cc982bd340fa7a47657c90881cbe60861706c3cb4bba43b368301b1bf1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-CBTH",
+    "timestamp": "2026-12-31T13:47:44.213Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "760628bbfe82023edcc28a2bbfc5fc7e65cb155e013f64d23e38a0e0ab61988a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-DKHF",
+    "timestamp": "2026-12-31T13:48:42.099Z",
+    "repository": "laion/clap-htsat-fused",
+    "learningId": "learn-huggingface-laion-clap-htsat-fused",
+    "contentHash": "8b6733360cdbc2f5f051dd7fe7b6f9c5ce5b180e7f79df8c9e55ac53d1d88592",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

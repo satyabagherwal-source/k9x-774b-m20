@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-31T12:01:29.806Z",
+  "updated_at": "2026-12-31T13:49:26.650Z",
   "stats": {
-    "total_discovered": 25040,
-    "approved_pending_harvest": 23827,
+    "total_discovered": 25042,
+    "approved_pending_harvest": 23829,
     "harvested_count": 0,
     "rejected_count": 1213,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 23794,
+      "COMMUNITY_AND_EXPERT": 23796,
       "OFFICIAL_DOCUMENTATION": 720,
       "STANDARDS_AND_SPECIFICATIONS": 281,
       "ENGINEERING_BLOGS": 16,
@@ -542424,6 +542424,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xiaochangxu-avbox-learnings.md",
         "fileName": "xiaochangxu-avbox-learnings.md"
+      }
+    },
+    "SRC-A5CD0FAC0172": {
+      "id": "SRC-A5CD0FAC0172",
+      "url": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.9.tgz",
+      "title": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.9.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T13:49:26.286Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vasu-devs-justhireme-learnings.md",
+        "fileName": "vasu-devs-justhireme-learnings.md"
+      }
+    },
+    "SRC-C22B045D0091": {
+      "id": "SRC-C22B045D0091",
+      "url": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.19.tgz",
+      "title": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.19.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T13:49:26.650Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vasu-devs-justhireme-learnings.md",
+        "fileName": "vasu-devs-justhireme-learnings.md"
       }
     }
   }

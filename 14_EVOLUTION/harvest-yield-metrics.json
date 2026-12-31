@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T13:25:14.925Z",
-  "total_cycles_completed": 21658,
-  "total_learnings_persisted": 21658,
-  "total_rules_promoted": 18160,
+  "last_updated": "2026-12-31T13:48:42.114Z",
+  "total_cycles_completed": 21661,
+  "total_learnings_persisted": 21661,
+  "total_rules_promoted": 18165,
   "history": [
-    {
-      "timestamp": "2026-12-30T17:57:39.066Z",
-      "repository": "NervJS/taro",
-      "learningId": "learn-github-nervjs-taro",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T18:12:20.126Z",
-      "repository": "unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",
-      "learningId": "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T18:12:22.663Z",
-      "repository": "watchexec/watchexec",
-      "learningId": "learn-github-watchexec-watchexec",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-30T18:30:03.179Z",
       "repository": "mistralai/Mistral-Large-4-1T-A52B",
@@ -1403,6 +1382,27 @@
       "repository": "DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF",
       "learningId": "learn-huggingface-davidau-qwen3-5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T13:47:41.257Z",
+      "repository": "vasu-devs/JustHireMe",
+      "learningId": "learn-github-vasu-devs-justhireme",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T13:47:44.226Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T13:48:42.114Z",
+      "repository": "laion/clap-htsat-fused",
+      "learningId": "learn-huggingface-laion-clap-htsat-fused",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

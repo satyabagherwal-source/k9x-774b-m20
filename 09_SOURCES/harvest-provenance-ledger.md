@@ -23139,3 +23139,7 @@ Every entry in this ledger must capture:
 | `learn-github-xudong-huang-may` | `https://github.com/Xudong-Huang/may` | `ef41d339` | Multi-dimensional audit evidence | 2026-12-31T13:23:47.715Z |
 | `learn-github-gocd-gocd` | `https://github.com/gocd/gocd` | `c2265959` | Multi-dimensional audit evidence | 2026-12-31T13:23:55.962Z |
 | `learn-huggingface-davidau-qwen3-5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf` | `https://huggingface.co/DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF` | `hf-davidau` | Multi-dimensional audit evidence | 2026-12-31T13:25:14.918Z |
+| `learn-github-vasu-devs-justhireme` | `https://github.com/vasu-devs/JustHireMe` | `a72d7d51` | Multi-dimensional audit evidence | 2026-12-31T13:47:41.250Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `7afbd175` | Multi-dimensional audit evidence | 2026-12-31T13:47:44.219Z |
+| `learn-huggingface-laion-clap-htsat-fused` | `https://huggingface.co/laion/clap-htsat-fused` | `hf-laion-c` | Multi-dimensional audit evidence | 2026-12-31T13:48:42.107Z |
+| `learn-dom-h-aa712caa` | `project://hf-laion-clap-htsat-fused` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-laion-clap-htsat-fused-learnings.md` | 2026-12-31T13:49:20.884Z |

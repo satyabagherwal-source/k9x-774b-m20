@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-31T13:25:23.223Z",
+  "last_updated": "2026-12-31T13:49:32.028Z",
   "total_verified_learnings": 9460,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43367,
+  "total_items": 43381,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -238896,16 +238896,32 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/laion/clap-htsat-fused",
       "source_version": "hf-laion-clap-htsat-fused",
-      "content_hash": "6e6644777c408a932880932c68d87831bff405dfa1b72fe2ab5fe39270a4c46d",
+      "content_hash": "8b6733360cdbc2f5f051dd7fe7b6f9c5ce5b180e7f79df8c9e55ac53d1d88592",
       "dossier_path": "07_PROJECT_LEARNING/hf-laion-clap-htsat-fused-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-laion-clap-htsat-fused-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 16795,
+          "title": "Dual-Path Latent Projection Dimension Alignment",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16796,
+          "title": "Audio Resampling Invariant & Mel-Bin Boundary Enforcement",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16797,
+          "title": "Fused Multiscale Attention Spatial-Temporal Flattening Safety",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T06:44:20.572Z",
+      "verified_at": "2026-12-31T13:48:41.680Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240493,8 +240509,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "6ef470ac",
-      "content_hash": "ccf2ceb6ca56df6a1d2bb70f8df5959fc07fcf6dcc25d6a4a30361fe04802fa1",
+      "source_version": "7afbd175",
+      "content_hash": "760628bbfe82023edcc28a2bbfc5fc7e65cb155e013f64d23e38a0e0ab61988a",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -241782,6 +241798,11 @@
           "number": 16779,
           "title": "Add ARC dataset for puzzle cbded52d",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16794,
+          "title": "Add ARC dataset for puzzle 75b8110e",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241789,7 +241810,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-31T11:02:33.156Z",
+      "verified_at": "2026-12-31T13:47:43.753Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241843,10 +241864,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "6ef470ac",
-      "content_hash": "7128dbae190844b08b563a41c91660906e4e2acbf5aacb2f2437e4497bf653f4",
+      "source_version": "7afbd175",
+      "content_hash": "2ba965b46e22bfab18a4c1cd72ea4344aa5ae92ed77792c440594c1c6aa951e7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T11:02:35.116Z"
+      "persisted_at": "2026-12-31T13:47:45.599Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -243607,9 +243628,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "6cbba0d8d25e63356ef62d60a12ff9c1c47dad42956b143e43b2886233bd0064",
+      "content_hash": "e79267edfa233af5d794c745f6ae3e033fd4f0cfb04733f4c2de9f092d3088bc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T05:39:24.667Z"
+      "persisted_at": "2026-12-31T13:49:32.028Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -244204,10 +244225,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "6ef470ac",
-      "content_hash": "8fc1aab67d4f731d05b255012d1f36b94e4d0c4ecded8ecf07af767dc6f02383",
+      "source_version": "7afbd175",
+      "content_hash": "892d38d602e88ececf1d3e7cab9485a9c24bc1edf9e7785100003975edc62ff1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-31T11:02:34.414Z"
+      "persisted_at": "2026-12-31T13:47:44.988Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -244229,9 +244250,9 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "c30f14b5e5f36399dcf261ac961d890983ad4fd875f1b6051630e4b8f02f2d84",
+      "content_hash": "b0eb3e91fa8e6dcf31ea6b279d02de703bf1459a9daabd172fa164de7daba767",
       "domain_letter": "H",
-      "persisted_at": "2026-12-31T05:39:23.807Z"
+      "persisted_at": "2026-12-31T13:49:31.295Z"
     },
     "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
@@ -378953,10 +378974,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "6ef470ac",
-      "content_hash": "19811bdcbd83f71ee0afebb79424645722d563f6fda2997654ac919e2b7a3569",
+      "source_version": "7afbd175",
+      "content_hash": "d38e12554589625eb8bd0d4ad8f16c24736ea934f09a7d3c1238f921a54f35d7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-31T11:02:34.819Z"
+      "persisted_at": "2026-12-31T13:47:45.321Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -500321,8 +500342,8 @@
       "slug": "vasu-devs-justhireme",
       "platform": "github",
       "source_url": "https://github.com/vasu-devs/JustHireMe",
-      "source_version": "229b890e",
-      "content_hash": "529dbabb7d96faa00b4329bfead077e50aa0547b08ca83577c6cd60a1061ca55",
+      "source_version": "a72d7d51",
+      "content_hash": "254c63cc982bd340fa7a47657c90881cbe60861706c3cb4bba43b368301b1bf1",
       "dossier_path": "07_PROJECT_LEARNING/vasu-devs-justhireme-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/vasu-devs-justhireme-learnings.md",
       "promoted_rules": [
@@ -500350,6 +500371,11 @@
           "number": 16517,
           "title": "Empirical Invariant Guard in chance.js",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16793,
+          "title": "Merge main after the dependency audit fixes in #233",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -500357,7 +500383,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T00:27:44.482Z",
+      "verified_at": "2026-12-31T13:47:40.827Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -500423,10 +500449,10 @@
       "relative_path": "08_VERIFICATION/vasu-devs-justhireme-verification-protocol-empirical-defect-shield-for-vasu-devs.md",
       "title": "Verification Protocol: Empirical Defect Shield for vasu-devs/JustHireMe",
       "repository": "vasu-devs/JustHireMe",
-      "source_version": "229b890e",
-      "content_hash": "a07a45d5fbf62a5c974ca625c8cdee4c480489d67581bf727cf6f746cffd45f5",
+      "source_version": "a72d7d51",
+      "content_hash": "aa4a3198f73959514126ad80f40dda0dd3673bc6f51a4dc4b501214bf4fbd1bd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T00:27:47.051Z"
+      "persisted_at": "2026-12-31T13:47:42.406Z"
     },
     "domain_intelligence-technical-construction-intelligence-vasu-devs-justhireme-learnings-core-invarian": {
       "item_id": "domain_intelligence-technical-construction-intelligence-vasu-devs-justhireme-learnings-core-invarian",
@@ -500460,9 +500486,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for vasu-devs-justhireme-learnings",
       "repository": "vasu-devs-justhireme-learnings",
       "source_version": "HEAD",
-      "content_hash": "1622635ece0909fb14051afba6e5ee0ee4a5428968cd1de636eb3d367afcbbd8",
+      "content_hash": "c876f0c3edef8806d59686ed3dd3cff9742f7cecdf1c580298cbcee6a33bc6dd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T00:27:54.881Z"
+      "persisted_at": "2026-12-31T13:49:28.328Z"
     },
     "rule-13763": {
       "learning_id": "rule-13763",
@@ -549667,9 +549693,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "54c9688096f97388764e3c550ea88a8ec811c90a6f11d6cd136031b8e4a8242a",
+      "content_hash": "a35889683dd32235bc91166b32bd26e22123e28377b9b4ac5d2b858697f5fcf1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-31T05:39:24.257Z"
+      "persisted_at": "2026-12-31T13:49:31.686Z"
     },
     "learn-github-zseven-w-op-studio": {
       "learning_id": "learn-github-zseven-w-op-studio",
@@ -555066,10 +555092,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vasu-devs-justhireme-architecture-intelligence-vasu-devs-justhireme-core-invaria.md",
       "title": "Architecture Intelligence: vasu-devs/JustHireMe Core Invariants",
       "repository": "vasu-devs/JustHireMe",
-      "source_version": "64280a98",
-      "content_hash": "d6b20738a0d22ec574a842ce8bae30cc0a30819bdb5cab73c8874636606db5dc",
+      "source_version": "a72d7d51",
+      "content_hash": "f908879f6d62812de78087f73ad2ce80058dbd0644fb84363090a441e04e025a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T13:36:45.905Z"
+      "persisted_at": "2026-12-31T13:47:42.012Z"
     },
     "domain_intelligence-architecture-intelligence-vasu-devs-justhireme-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-vasu-devs-justhireme-learnings-core-invariants",
@@ -555079,9 +555105,9 @@
       "title": "Architecture Intelligence: vasu-devs-justhireme-learnings Core Invariants",
       "repository": "vasu-devs-justhireme-learnings",
       "source_version": "HEAD",
-      "content_hash": "a3f0e5eaacc68dccbe0126c422e0883b715009f31590a0d69af2433dfb208b1e",
+      "content_hash": "aca24f8afd3fbf44aa3a831cbc3e1c9e7e2510711e7219846b2282d9406a99f0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T13:36:54.767Z"
+      "persisted_at": "2026-12-31T13:49:27.933Z"
     },
     "rule-15218": {
       "learning_id": "rule-15218",
@@ -612214,6 +612240,184 @@
       "content_hash": "e28d43164f07a80513a623ad09cf951186466ac6ac06c99ad010cef9feac7fdb",
       "domain_letter": "G",
       "persisted_at": "2026-12-31T13:25:19.350Z"
+    },
+    "rule-16793": {
+      "learning_id": "rule-16793",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16793,
+      "title": "Merge main after the dependency audit fixes in #233",
+      "source_url": "https://github.com/vasu-devs/JustHireMe",
+      "source_version": "a72d7d51",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T13:47:40.827Z"
+    },
+    "candidate_directive-merge-main-after-the-dependency-audit-fixes-in-233": {
+      "item_id": "candidate_directive-merge-main-after-the-dependency-audit-fixes-in-233",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EJID-merge-main-after-the-dependency-audit-fixes-in-233.md",
+      "title": "Merge main after the dependency audit fixes in #233",
+      "repository": "vasu-devs-justhireme-learnings",
+      "source_version": "HEAD",
+      "content_hash": "46b78c0f36f9a57146a112d107159df15c9abb5b8ae0caf305f590b15f29891e",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-31T13:49:27.494Z"
+    },
+    "rule-16794": {
+      "learning_id": "rule-16794",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16794,
+      "title": "Add ARC dataset for puzzle 75b8110e",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "7afbd175",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T13:47:43.753Z"
+    },
+    "candidate_directive-add-arc-dataset-for-puzzle-75b8110e": {
+      "item_id": "candidate_directive-add-arc-dataset-for-puzzle-75b8110e",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EM45-add-arc-dataset-for-puzzle-75b8110e.md",
+      "title": "Add ARC dataset for puzzle 75b8110e",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "cf61e123c9bd47063155153ac904e89fd5a5b6b42a633ba0e9a75e8bb15e7bb8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T13:49:30.870Z"
+    },
+    "rule-16795": {
+      "learning_id": "rule-16795",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16795,
+      "title": "Dual-Path Latent Projection Dimension Alignment",
+      "source_url": "https://huggingface.co/laion/clap-htsat-fused",
+      "source_version": "hf-laion-clap-htsat-fused",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T13:48:41.680Z"
+    },
+    "rule-16796": {
+      "learning_id": "rule-16796",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16796,
+      "title": "Audio Resampling Invariant & Mel-Bin Boundary Enforcement",
+      "source_url": "https://huggingface.co/laion/clap-htsat-fused",
+      "source_version": "hf-laion-clap-htsat-fused",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T13:48:41.680Z"
+    },
+    "rule-16797": {
+      "learning_id": "rule-16797",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16797,
+      "title": "Fused Multiscale Attention Spatial-Temporal Flattening Safety",
+      "source_url": "https://huggingface.co/laion/clap-htsat-fused",
+      "source_version": "hf-laion-clap-htsat-fused",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T13:48:41.680Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-laion-clap-htsat-fused-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-laion-clap-htsat-fused-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-laion-clap-htsat-fused-technical-construction-intelligence-laion-clap-htsat-f.md",
+      "title": "Technical Construction Intelligence: laion/clap-htsat-fused Core Invariants",
+      "repository": "laion/clap-htsat-fused",
+      "source_version": "hf-laion-clap-htsat-fused",
+      "content_hash": "9c295b63ca458241042b70e3aa221d2458a14a925da7fb5dd88fcfe13d8d7d31",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T13:48:43.020Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-laion-clap-htsat-fused": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-laion-clap-htsat-fused",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-laion-clap-htsat-fused-verification-protocol-empirical-defect-shield-for-laio.md",
+      "title": "Verification Protocol: Empirical Defect Shield for laion/clap-htsat-fused",
+      "repository": "laion/clap-htsat-fused",
+      "source_version": "hf-laion-clap-htsat-fused",
+      "content_hash": "88d92d5807f17f6f2f205688899f28be0693aa41b6753c4b390362f1d637bf61",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-31T13:48:43.402Z"
+    },
+    "candidate_directive-dual-path-latent-projection-dimension-alignment": {
+      "item_id": "candidate_directive-dual-path-latent-projection-dimension-alignment",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EF0B-dual-path-latent-projection-dimension-alignment.md",
+      "title": "Dual-Path Latent Projection Dimension Alignment",
+      "repository": "hf-laion-clap-htsat-fused-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2e7b6c0579b305c120362223ceafa665b65f10725dcd8eca4da68189752332bd",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T13:49:21.661Z"
+    },
+    "candidate_directive-audio-resampling-invariant-mel-bin-boundary-enforcement": {
+      "item_id": "candidate_directive-audio-resampling-invariant-mel-bin-boundary-enforcement",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EF0B-audio-resampling-invariant-mel-bin-boundary-enforcement.md",
+      "title": "Audio Resampling Invariant & Mel-Bin Boundary Enforcement",
+      "repository": "hf-laion-clap-htsat-fused-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7c526adf1818842e2c53906798eb08212d06880f4056d9957488ed8d3f29b2f9",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-31T13:49:22.097Z"
+    },
+    "candidate_directive-fused-multiscale-attention-spatial-temporal-flattening-safety": {
+      "item_id": "candidate_directive-fused-multiscale-attention-spatial-temporal-flattening-safety",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EF0C-fused-multiscale-attention-spatial-temporal-flattening-safety.md",
+      "title": "Fused Multiscale Attention Spatial-Temporal Flattening Safety",
+      "repository": "hf-laion-clap-htsat-fused-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5ad89be8f2b62a1cdb066f29297e0233a2f29487670b42a5dd8728ffd851ac78",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T13:49:22.544Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-laion-clap-htsat-fused-learnings-core-inv": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-hf-laion-clap-htsat-fused-learnings-core-inv",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-laion-clap-htsat-fused-learnings-technical-construction-intelligence-hf-laion.md",
+      "title": "Technical Construction Intelligence: hf-laion-clap-htsat-fused-learnings Core Invariants",
+      "repository": "hf-laion-clap-htsat-fused-learnings",
+      "source_version": "HEAD",
+      "content_hash": "df20fcb9764b851f2677c8aab46b792210f81f562401207fbea5c15d5cc46af1",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T13:49:22.978Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-laion-clap-htsat-fused-lear": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-laion-clap-htsat-fused-lear",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-laion-clap-htsat-fused-learnings-verification-protocol-empirical-defect-shiel.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-laion-clap-htsat-fused-learnings",
+      "repository": "hf-laion-clap-htsat-fused-learnings",
+      "source_version": "HEAD",
+      "content_hash": "dfd0618249b4aeed2e43613567c1b556023fdddbc48cc773d2d066f68aed9ff2",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-31T13:49:23.374Z"
     }
   },
   "ai-builder-brain": {

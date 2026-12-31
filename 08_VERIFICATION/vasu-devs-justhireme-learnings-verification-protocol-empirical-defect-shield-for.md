@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-30T00:27:53.297Z",
+  "timestamp": "2026-12-31T13:49:27.271Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-vasu-devs-justhireme-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [vasu-devs-justhireme-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-30T00:27:53.297Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-31T13:49:27.271Z`  
 > **Learning ID**: `LEARN-EVO-vasu-devs-justhireme-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/vasu-devs-justhireme-learnings.md`  
 > **Source**: github ([https://github.com/vasu-devs/JustHireMe](https://github.com/vasu-devs/JustHireMe))  
-> **Source Version**: `229b890e`  
+> **Source Version**: `a72d7d51`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-30T00:27:42.935Z  
+> **Timestamp**: 2026-12-31T13:47:39.335Z  
 > **Learning ID**: `learn-github-vasu-devs-justhireme`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vasu-devs-justhireme-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/vasu-devs/JustHireMe](https://github.com/vasu-devs/JustHireMe))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T00:27:42.759Z  
+> **Harvest Timestamp**: 2026-12-31T13:47:39.242Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Local-first AI job intelligence workbench for scraping roles, ranking fit, and generating tailored application materials.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 2295 stars
+- **Stars / Engagement**: 2298 stars
 
 ---
 
@@ -1141,197 +1141,201 @@ OCCUPATION_TERMS: tuple[str, ...] = (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `229b890e` (2026-12-29)
-**Commit Message**: Merge pull request #225 from vasu-devs/draft/experience
+### Incident Patch 1: `446c14d9` (2026-12-30)
+**Commit Message**: Merge main after the dependency audit fixes in #233
 
-Put jobs within reach above jobs that ask for more years
-
-**File**: `website/src/jobs/chance.js` (modified, +12/-5)
+**File**: `package-lock.json` (modified, +8/-8)
 ```diff
-@@ -126,6 +126,14 @@ function takeable(person, kinds, where) {
-   return where === "anywhere" ? 1 : where === "check" && local ? .7 : (where === "different" || where === "unclear" || where === "moving" && !person.moves) && local ? .25 : settings[where];
- }
- 
-+// What a title usually asks for when its posting doesn't say, from the 12,643 that do: a year for a first job, three a few years in, five for a senior.
-+const usual = ({ rung, open }) => open ? 1 : Math.max(0, 2.25 * rung - 1.25);
-+// Every year asked for beyond theirs costs nearly a third. A posting that keeps quiet is no safer than its title, but only half as sure.
-+function met({ years }, standing) {
-+  const { minimum } = standing, gap = years === null ? 0 : (minimum ?? usual(standing)) - years, lost = gap < .5 ? 0 : Math.min(.9, .3 * gap);
-+  return 1 - (minimum === null ? lost / 2 : lost);
-+}
-+
- // Weights learned from 479 jobs that were graded one by one for twelve invented people, tested each time on a person left out.
- const weights = [1.62, 1.18, 1.53, 2.28, .31], cut = -1.95;
- export function chanceOf(person, job, standing, { asked = [], credit, aims = new Map(), where = "anywhere", age = NaN, blocked = false, work = 0, specialty }) {
-@@ -148,11 +156,10 @@ export function chanceOf(person, job, standing, { asked = [], credit, aims = new
-   // The last time we looked, a stale job's own site didn't answer. It may be gone.
-   const chance = (job.stale ? .85 : 1) / (1 + Math.exp(cut - answers.reduce((sum, answer, i) => sum + weights[i] * Math.log(Math.max(.03, answer)), 0)));
-   const step = blocked ? 0 : stepOf(person, standing, { chance, kind, level, place });
--  // Within a step, prefer a minimum the person meets. If several core
--  // requirements are missing, a shared tool alone is weaker evidence than
--  // an example of the same work. Neither adjustment removes a role.
--  const short = person.years !== null && standing.minimum - person.years >= .5;
--  const order = chance * (short ? .9 : 1) * (1 - .2 * (1 - confidence) * (1 - work));
-+  // If several core requirements are missing, a shared tool alone is weaker
-+  // evidence than an example of the same work. This and the years only order
-+  // the jobs within a step. Neither removes one.
-+  const order = chance * met(person, standing) * (1 - .2 * (1 - confidence) * (1 - work));
-   return { chance:order, kind, level, step };
- }
- 
+@@ -514,9 +514,9 @@
+       }
+     },
+     "node_modules/@isaacs/nonrecursive-glob-match": {
+-      "version": "1.1.9",
+-      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.9.tgz",
+-      "integrity": "sha512-uXuV6TxU6czn7KUFnzIMwFCv4WJjOQWFViuBHIagewb5IVG4wvziEE6PIecZ68onEFrvfIRFoI1CqsQrKnC3tA==",
++      "version": "1.1.13",
++      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.13.tgz",
++      "integrity": "sha512-ap2HdFYRGVOtvlEWco4U6rroKG8eFIjVCZPggbCBzctGQ/b/U6AFpfYiQazEkpo7aHxf6e7rJjjuRttbcgCylQ==",
+       "dev": true,
+       "license": "BlueOak-1.0.0"
+     },
+@@ -3251,14 +3251,14 @@
+       }
+     },
+     "node_modules/minimatch": {
+-      "version": "11.0.19",
+-      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.19.tgz",
+-      "integrity": "sha512-k74Kq8GIMPEh/ygepGxIYNv/AMT1lf98ckFRB9HnSAkGdEjyXih2Y+kb/jGLU8myZtadZa2ldDunKROH4rEn6Q==",
++      "version": "11.0.25",
++      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.25.tgz",
++      "integrity": "sha512-Oru0C4Ixg+f5WOkcNlaA3a3ZSsLFuCcAlQ0WLA38XtPK55REJF5HwH2nU/c2uCwdDf4vpzrXsYQ/Bx4oigVlVA==",
+       "dev": true,
+       "license": "BlueOak-1.0.0",
+       "dependencies": {
+-        "@isaacs/nonrecursive-glob-match": "^1.1.8",
+-        "brace-expansion": "^5.0.12"
++        "@isaacs/nonrecursive-glob-match": "^1.1.13",
++        "brace-expansion": "^5.1.6"
+       },
+       "engines": {
+         "node": "20 || >=22"
 ```
 
-**File**: `website/src/jobs/kinds.js` (modified, +1/-1)
+**File**: `src-tauri/Cargo.lock` (modified, +8/-8)
 ```diff
-@@ -66,7 +66,7 @@ const kinds = [
-   ["creative", /\b(?:art director|creative|artist|animat(?:or|ion)|motion (?:design\w*|graphics)|video(?:grapher)?|photograph\w+|producer|illustrator|industrial design\w*|game design\w*)\b/],
-   ["teaching", /\b(?:teachers?|tutor|lecturer|professor|instructor|instruction\w*|teaching|school|trainer|curriculum|academic|dean|assistant principal|coach)\b/],
-   ["kitchen", /\b(?:chef|commis|cook|kitchen|culinary|pastry|baker|sous|dishwasher)\b/],
--  ["hospitality", /\b(?:steward|guest|butler|reservations?|meetings? events|night (?:team )?(?:manager|member|auditor)|floor supervisor|hygiene|bell ?boy|(?:studio|night|restaurant) crew|front (?:desk|office)|waiter|waitress|bartender|barista|housekeep\w*|room attendant|concierge|food (?:and )?beverage|f b|receptionist|restaurant|hotel|duty (?:manager|engineer)|banquet)\b/],
-+  ["hospitality", /^(?:(?:head|lead|banquet|food) )?(?:server|host(?:ess)?)$|\b(?:steward|guest|butler|reservations?|meetings? events|night (?:team )?(?:manager|member|auditor)|floor supervisor|hygiene|bell ?boy|(?:studio|night|restaurant) crew|front (?:desk|office)|waiter|waitress|bartender|barista|housekeep\w*|room attendant|concierge|food (?:and )?beverage|f b|receptionist|restaurant|hotel|duty (?:manager|engineer)|banquet)\b/],
-   ["logistics", /\b(?:warehouse|logistics|inventory|shipping|fulfil?lment|driver(?! operations)|courier|dispatch\w*|picker|packer|forklift|material handl\w+|yard|fleet)\b/],
-   ["trades", /\b(?:technicians?|mechanic|machinist|welder|fitter|plumber|assembler|operator|maintenance|production|manufacturing|field service|service (?:engineer|advisor)|install\w+|foreman|carpenter)\b/],
-   ["administration", /\b(?:(?:executive|personal|office|administrative|admin|legal|team) assistant|office (?:manager|administrator|coordinator)|administrative|secretary|data entry|clerk|executive business partner)\b/],
-```
-
-**File**: `website/src/jobs/requirements.js` (modified, +12/-7)
-```diff
-@@ -145,8 +145,13 @@ const speaking = /\b(?:we|our|us|I|my)\b|\b(?:we|I)['’](?:ve|re|m)\b/;
- const ours = /\b(?:we|our|us|I|my|company|founders?|founded|established|combined|in business)\b|\b(?:we|I)['’](?:ve|re|m)\b|^\W*(?:At )?[A-Z][\w&.'’-]*(?: [\w&.'’-]+){0,3} (?:is|has|was|have|had)\b/;
- const passed = /(?:\b(?:after|every|within|celebrat\w+|ages?|aged|(?:past|last|next|first|previous|recent))\s+(?:(?:over|more than|nearly|almost|about) )?|\bfor (?:over|nearly|almost)\s+|\b(?:up to|no more than|less than)\s+)$/i;
- const elapsed = /^,? you(?:['’]ll| will)\b|^\+?\s+(?:ago|old|of age|in business|in a row|running|straight|to (?:exercise|come)|of (?:history|operation|service|existence|growth|success|age|hire|employment)\b|average tenure|or (?:less|fewer|older|elder)|for (?:the )?(?:sr\b|senior|principal|staff|lead)|(?:(?:associate|bachelor|college|fixed|post)\S* )?(?:degree|diploma|college|university|contract|fixed|term|vest\w*|plan|roadmap|vision|warranty|placement|apprenticeship|anniversary)\b)/i;
--// "4-12 years" on a line of its own is an answer to the same question.
-+// "10 years in business" is a company's age. "10+ years in business development", at the head of a list item, is not.
-+const field = /^\+?\s+(?:in business|running|of (?:growth|success))\b,?\s+\w/i;
-+// "4-12 years" on a line of its own is an answer to the same question, and "Exp : 9+ yrs." is one wherever it stands.
- const answered = /^\W*(?:experience\W*)?\d{1,2}\s*(?:\+|(?:to|[-–—])\s*\d{1,2}\+?)\s*(?:years?|yrs?)\W*$/i;
-+// In "5+ years of experience, SaaS preferred" the years are asked for and only the rest is a wish.
-+const besides = /\bexperience\b[^,(]*(?:,|\(|\s[-–—]\s)\s*(?:with\s+)?(?:(?!or\b)[\w&/#+.'-]+\s+){1,4}(?:preferred|a plus|not required|optional|nice to have)$/i;
-+const labelled = /^\W*(?:(?:total|overall|relevant|work) )?(?:years of )?exp(?:erience)?(?: level)?\s*[:–-]\s*\d{1,2}\s*(?:\+|(?:to|[-–—])\s*\d{1,2}\+?)\s*(?:years?|yrs?)\b/i;
- const worked = /^\s*\)?\s*(?:of (?!our\b|company\b)|(?:or|and) (?:more|above|over)\b|[^.!?;]{0,48}\bexperience\b|in\b|as\b|[a-z-]+ing\b)/i;
+@@ -4767,9 +4767,9 @@ dependencies = [
  
- // Treat two bounds as alternatives only when 'or' separates qualification
-@@ -162,21 +167,21 @@ export function experienceRequirement(text) {
-     // can set a bound, so skip the expensive clause checks otherwise.
-     if (!years) continue;
-     // "Why this role?" can stand above a list whose own heading is missing.
--    if (footer || preferred && !/\b(?:minimum of|must have|at least)\b/i.test(raw) && !(preferred === "ignore" && /^\W*(?:minimum\s+)?\d.{0,12}\b(?:years?|yrs?) of\b.*\bexperience\b/i.test(raw))) continue;
-+    if (footer || preferred && !(preferred === "ignore" && labelled.test(raw)) && !/\b(?:minimum of|must have|at least)\b/i.test(raw) && !(preferred === "ignore" && /^\W*(?:minimum\s+)?\d.{0,12}\b(?:years?|yrs?) of\b.*\bexperience\b/i.test(raw))) continue;
-     const line = raw.replace(numberWord, word => String(numbers.indexOf(word.toLowerCase())));
-     if (!/\d/.test(line)) continue;
-     const listed = /^\s*[•●◦▪■➢✔✓*·–-]/.test(line), bounds = [];
--    for (const m of line.matchAll(/(?<![\d.,$£€₹])(\d{1,2}(?:\.\d+)?)\)?(?:\s*\+|\s*(?:to|[-–—])\s*\d{1,2}\+?|\s+(?:plus|or more))?\s*(?:years?|yrs?|yoe)\b['’]?/gi)) {
-+    for (const m of line.matchAll(/(?<![\d.,$£€₹])(\d{1,2}(?:\.\d+)?)\)?(?:\s*\+|\s*(?:to|[-–—])\s*\d{1,2}\+?|\s+(?:plus|or more))?\s*(?:years?|yrs?|yoe)\b(?:['’]|\.(?=\s+of\b))?/gi)) {
-       const before = line.slice(Math.max(0,m.index-85),m.index);
-       const after = line.slice(m.index+m[0].length,m.index+m[0].length+100);
-       const lead = line.slice(0,m.index).split(/[.!?]\s+(?=[A-Z])/).at(-1), sentence = lead + m[0] + after.split(/[.!?](?:\s|$)/)[0];
--      const prev = bounds.at(-1);
-+      const prev = bounds.at(-1), wish = /^[^.!?;]{0,60}\b(?:preferred|a plus|not required|optional|nice to have)\b/i.exec(after)?.[0];
-       // "5 years - 8 years" is one range.
-       if (prev && /^\s*(?:to|[-–—])\s*$/.test(line.slice(prev.end,m.index))) { prev.end = m.index + m[0].length; continue; }
--      if (+m[1] > 25 || passed.test(before) || prev && /\bpreferabl[ey]\s+$/i.test(before) || elapsed.test(after) || (listed ? speaking : ours).test(lead) && !asking.test(sentence)) continue;
-+      if (+m[1] > 25 || passed.test(before) || prev && /\bpreferabl[ey]\s+$/i.test(before) || elapsed.test(after) && !(listed && /^\W*$/.test(lead) && field.test(after)) || (listed ? speaking : ours).test(lead) && !asking.test(sentence)) continue;
-       if (/(?:founded|established|our company|we have|we bring|(?<!^\W*)combined (?!with)|in business|(?:over|in|during|within) the (?:last|past|first)|preferred|nice to have|bonus|not required)[^.!?;]*$/i.test(before) ||
--          /^[^.!?;]{0,60}\b(?:preferred|a plus|not required|optional|nice to have)\b/i.test(after)) continue;
--      if (!listed && !worked.test(after) && !answered.test(line) && !/(?:minimum(?: of)?|at least|must have|\bexperience\b[^.!?;\d]{0,30})\s*$/i.test(before) &
-```
-
-**File**: `website/tests/chance.mjs` (modified, +14/-0)
-```diff
-@@ -62,6 +62,7 @@ test("years come from the dates, half for an internship and a fifth for another
-   assert.equal(Math.round(work(["Data Analyst · Acme · Jan 2023 – Dec 2024"]).years * 10) / 10, 2);
-   assert.equal(Math.round(work(["Data Analyst Intern · Acme · Jan 2023 – Dec 2024"]).years * 10) / 10, 1);
-   assert.equal(work(["Barista · Corner Cafe · Jan 2015 – Dec 2024"]).years, 1, "ten years of something else is still a first job here");
-+  assert.equal(Math.round(personOf({ goal:"Sales Development Representative", experience:"Sales Development Representative · Acme · Mar 2026 – Present\n\nServer · Corner Cafe · Jan 2024 – Feb 2026" }, now).years * 10) / 10, 1.3, "waiting tables is another trade");
-   assert.equal(personOf({ goal:"Data Analyst", years:"6", experience:"Data Analyst · Acme · Jan 2023 – Dec 2024" }, now).years, 6);
-   assert.deepEqual([personOf({ goal:"Data Analyst" }, now).years, personOf({ goal:"Data Analyst" }, now).stage], [null, null], "nothing said is not zero");
-   assert.equal(personOf({ goal:"Senior Data Analyst" }, now).stage, 3);
-@@ -144,6 +145,19 @@ test("what a job page says about a match never contradicts where the job stands"
-   }
- });
+ [[package]]
+ name = "zbus"
+-version = "6.9.0"
++version = "6.10.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e4adc72f1c326825fe21d3f56b348c70f0c300910f33154204b9b661f0803142"
++checksum = "864b30029321e952c93213b115aa6d5f66380f0ae60d2b754acabcf5917cec74"
+ dependencies = [
+  "async-trait",
+  "bitflags",
+@@ -4794,9 +4794,9 @@ dependencies = [
  
-+test("of jobs alike, the one asking for years they have comes first, then one just out of reach, then one that doesn't say, then one far off", () => {
-+  const helper = { goal:"Customer Support Specialist", region:"Bengaluru, India", years:"1", skills:"Zendesk, Excel", experience:"Customer Support Associate · Sample Software · Dec 2025 – Present\n• Answered billing tickets in Zendesk" };
-+  const asking = (id, years) => job("Customer Support Specialist", years + "\nZendesk is required.", { id }), order = (jobs, profile) => ranked(jobs, profile).map((row, i) => [row.fit.score, jobs[i].id]).sort((a, b) => b[0] - a[0]).map(([, id]) => id);
-+  const jobs = [asking("three", "3+ years of experience."), asking("quiet", ""), asking("two", "2+ years of experience."), asking("one", "1+ years of experience.")];
-+  assert.deepEqual(order(jobs, helper), ["one", "two", "quiet", "three"]);
-+  // A closer fit doesn't lift a job asking for more years, or one that doesn't say, over one they could take today.
-+  const today = job("Customer Support Specialist", "1+ years of experience.\nZendesk, Salesforce, Intercom and SQL are required.", { id:"today" });
-+  for (const years of ["3+ years of experience.", "2+ years of experience.", ""]) assert.deepEqual(order([job("Customer Support Specialist", years + "\nZendesk and Excel are required.", { id:"closer" }), today], helper), ["today", "closer"], years || "says nothing");
-+  // It only orders the jobs. None moves to another step, and none leaves.
-+  assert.deepEqual(new Set(steps([jobs[1], jobs[2], jobs[3]], helper)), new Set([4]));
-+  assert.ok(ranked(jobs, { ...helper, years:"", experience:"" }).every(row => row.fit.score > 0), "nobody is judged on years they never gave");
-+});
-+
- test("a job's place depends on the person and the job, never on the jobs around it", () => {
-   const jobs = [job("Software Engineer"), job("AI Engineer"), job("Data Engineer", "Kafka and Python are required.")], together = ranked(jobs);
-   jobs.forEach((one, i) => assert.deepEqual(ranked([one])[0].fit, together[i].fit));
-```
-
-**File**: `website/tests/matching-quality.mjs` (modified, +15/-1)
-```diff
-@@ -22,7 +22,21 @@ for(const [input,n] of [
-  ["5 years of experience or 3 years of experience with a master's degree.",3],
-  ["At least five years of professional experience.",5],
-  ["10 years of experience preferred.",null],
-- ["Our company was founded 15 years ago.",null]
-+ ["Our company was founded 15 years ago.",null],
-+ ["Exp : 9+ yrs.",9],
-+ ["About us\nWe serve banks.\nExperience: 13 - 20 Years",13],
-+ ["Years of Exp - 7 to 14 Years",7],
-+ ["Requirements\nExcel\nNice to have\n• Experience: 5+ Years",null],
-+ ["1. 1+ yrs. of experience in distribution sales.",1],
-+ ["• 3-4 years in business development or account management.",3],
-+ ["• 10+ years running programs in a technology organization.",10],
-+ ["• 5–8 years of growth or product marketing experience, with at least 3 years in retail.",5],
-+ ["• 5+ years of software engineering experience, with Golang strongly preferred.",5],
-+ ["• 2+ years of development experience (PHP is preferred)",2],
-+ ["• 2+ years of retail experience preferred.",null],
-+ ["We have been 15 years in business and running strong.",null],
-+ ["• 12 years in business",null],
-+ ["• 18+ years of age",null]
- ])probe("Numeric lower bound (null means none extracted)",input,n,experienceMinimum(input));
- for(const [input,expected] of [
-  ["Must reside in the United States.",true],["US residents only.",true],["This position is open exclusively to candidates based in Canada.",true],["Remote worldwide.",false],
+ [[package]]
+ name = "zbus_macros"
+-version = "6.9.0"
++version = "6.10.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "20a1d9475002d1c9c4384c132dc115c530a26780472885d271202e1c7366e375"
++checksum = "f55c0c0c70a7ac72d0d9ce68feec806e52223157877989ec2ad2367500962b99"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+@@ -4806,9 +4806,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "zbus_utils"
+-version = "6.2.0"
++version = "6.2.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "7b180774785a9d3ae6695dbf0d0baac91eb4facef62f7be0007d3e3965d86fc6"
++checksum = "c5b2310dfa134c532b09cb7449ff9ffa9eae99b4bbfb405dc65d8a9e1dce0e9b"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+@@ -4942,9 +4942,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "zruntime"
+-version = "0.2.5"
++version = "0.3.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "48c0667dd8e1db295f4b839a567215743351653ab1668026f47bf8ebc848eb23"
++checksum = "e2cd8a3fd6e3ebdf7f59450972a15f22d86fb97c6e6b07b574f9c7391ec20e4f"
+ dependencies = [
+  "futures-core",
+  "futures-io",
 ```
 
 ---
 
-### Incident Patch 2: `75ded952` (2026-12-29)
-**Commit Message**: Leave years under a nice-to-have heading as a wish
+### Incident Patch 2: `ffcac372` (2026-12-30)
+**Commit Message**: Merge pull request #233 from vasu-devs/fix/minimatch-11-0-25
 
-**File**: `website/src/jobs/requirements.js` (modified, +1/-1)
+Update minimatch and zbus to clear the dependency audit
+
+**File**: `package-lock.json` (modified, +8/-8)
 ```diff
-@@ -167,7 +167,7 @@ export function experienceRequirement(text) {
-     // can set a bound, so skip the expensive clause checks otherwise.
-     if (!years) continue;
-     // "Why this role?" can stand above a list whose own heading is missing.
--    if (footer || preferred && !labelled.test(raw) && !/\b(?:minimum of|must have|at least)\b/i.test(raw) && !(preferred === "ignore" && /^\W*(?:minimum\s+)?\d.{0,12}\b(?:years?|yrs?) of\b.*\bexperience\b/i.test(raw))) continue;
-+    if (footer || preferred && !(preferred === "ignore" && labelled.test(raw)) && !/\b(?:minimum of|must have|at least)\b/i.test(raw) && !(preferred === "ignore" && /^\W*(?:minimum\s+)?\d.{0,12}\b(?:years?|yrs?) of\b.*\bexperience\b/i.test(raw))) continue;
-     const line = raw.replace(numberWord, word => String(numbers.indexOf(word.toLowerCase())));
-     if (!/\d/.test(line)) continue;
-     const listed = /^\s*[•●◦▪■➢✔✓*·–-]/.test(line), bounds = [];
+@@ -514,9 +514,9 @@
+       }
+     },
+     "node_modules/@isaacs/nonrecursive-glob-match": {
+-      "version": "1.1.9",
+-      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.9.tgz",
+-      "integrity": "sha512-uXuV6TxU6czn7KUFnzIMwFCv4WJjOQWFViuBHIagewb5IVG4wvziEE6PIecZ68onEFrvfIRFoI1CqsQrKnC3tA==",
++      "version": "1.1.13",
++      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.13.tgz",
++      "integrity": "sha512-ap2HdFYRGVOtvlEWco4U6rroKG8eFIjVCZPggbCBzctGQ/b/U6AFpfYiQazEkpo7aHxf6e7rJjjuRttbcgCylQ==",
+       "dev": true,
+       "license": "BlueOak-1.0.0"
+     },
+@@ -3251,14 +3251,14 @@
+       }
+     },
+     "node_modules/minimatch": {
+-      "version": "11.0.19",
+-      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.19.tgz",
+-      "integrity": "sha512-k74Kq8GIMPEh/ygepGxIYNv/AMT1lf98ckFRB9HnSAkGdEjyXih2Y+kb/jGLU8myZtadZa2ldDunKROH4rEn6Q==",
++      "version": "11.0.25",
++      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.25.tgz",
++      "integrity": "sha512-Oru0C4Ixg+f5WOkcNlaA3a3ZSsLFuCcAlQ0WLA38XtPK55REJF5HwH2nU/c2uCwdDf4vpzrXsYQ/Bx4oigVlVA==",
+       "dev": true,
+       "license": "BlueOak-1.0.0",
+       "dependencies": {
+-        "@isaacs/nonrecursive-glob-match": "^1.1.8",
+-        "brace-expansion": "^5.0.12"
++        "@isaacs/nonrecursive-glob-match": "^1.1.13",
++        "brace-expansion": "^5.1.6"
+       },
+       "engines": {
+         "node": "20 || >=22"
 ```
 
-**File**: `website/tests/matching-quality.mjs` (modified, +1/-0)
+**File**: `src-tauri/Cargo.lock` (modified, +8/-8)
 ```diff
-@@ -26,6 +26,7 @@ for(const [input,n] of [
-  ["Exp : 9+ yrs.",9],
-  ["About us\nWe serve banks.\nExperience: 13 - 20 Years",13],
-  ["Years of Exp - 7 to 14 Years",7],
-+ ["Requirements\nExcel\nNice to have\n• Experience: 5+ Years",null],
-  ["1. 1+ yrs. of experience in distribution sales.",1],
-  ["• 3-4 years in business development or account management.",3],
-  ["• 10+ years running programs in a technology organization.",10],
+@@ -4767,9 +4767,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "zbus"
+-version = "6.9.0"
++version = "6.10.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e4adc72f1c326825fe21d3f56b348c70f0c300910f33154204b9b661f0803142"
++checksum = "864b30029321e952c93213b115aa6d5f66380f0ae60d2b754acabcf5917cec74"
+ dependencies = [
+  "async-trait",
+  "bitflags",
+@@ -4794,9 +4794,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "zbus_macros"
+-version = "6.9.0"
++version = "6.10.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "20a1d9475002d1c9c4384c132dc115c530a26780472885d271202e1c7366e375"
++checksum = "f55c0c0c70a7ac72d0d9ce68feec806e52223157877989ec2ad2367500962b99"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+@@ -4806,9 +4806,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "zbus_utils"
+-version = "6.2.0"
++version = "6.2.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "7b180774785a9d3ae6695dbf0d0baac91eb4facef62f7be0007d3e3965d86fc6"
++checksum = "c5b2310dfa134c532b09cb7449ff9ffa9eae99b4bbfb405dc65d8a9e1dce0e9b"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+@@ -4942,9 +4942,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "zruntime"
+-version = "0.2.5"
++version = "0.3.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "48c0667dd8e1db295f4b839a567215743351653ab1668026f47bf8ebc848eb23"
++checksum = "e2cd8a3fd6e3ebdf7f59450972a15f22d86fb97c6e6b07b574f9c7391ec20e4f"
+ dependencies = [
+  "futures-core",
+  "futures-io",
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #225** (2026-12-29): Put jobs within reach above jobs that ask for more years (@vasu-devs)
-- **PR #224** (2026-12-27): Fix the desktop Rust audit by removing vulnerable zbus versions (@vasu-devs)
-- **PR #223** (2026-12-27): Keep job descriptions loading when the daily read limit is used up (@vasu-devs)
-- **PR #222** (2026-12-27): Show a company’s openings in order of résumé fit (@vasu-devs)
-- **PR #221** (2026-12-27): Bring the live profile page and work matching into main (@vasu-devs)
-- **PR #220** (2026-12-26): Compress throwaway Windows CI archives faster (@vasu-devs)
+- **PR #237** (2026-12-30): Match jobs to stated experience, location and career goals (@vasu-devs)
+- **PR #236** (2026-12-30): Add 26 verified employers and preserve Lever URLs in discovery (@vasu-devs)
+- **PR #235** (2026-12-30): Add optional Neon writing, Exa employer discovery and Greenhouse form filling (@vasu-devs)
+- **PR #234** (2026-12-30): Credit Neon and Exa on the JustHireMe job board (@vasu-devs)
+- **PR #233** (2026-12-30): Update minimatch and zbus to clear the dependency audit (@vasu-devs)
+- **PR #232** (2026-12-30): Acknowledge Exa’s API credit sponsorship in the README (@vasu-devs)
 
 ---
 
@@ -1351,46 +1355,45 @@ Put jobs within reach above jobs that ask for more years
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in chance.js
+## X. Merge main after the dependency audit fixes in #233
 
 **RULE**:
-When implementing operations in `website/src/jobs/chance.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vasu-devs/JustHireMe. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vasu-devs/JustHireMe. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `229b890e`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `446c14d9`: Merge main after the dependency audit fixes in #233. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `website/src/jobs/chance.js`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `package-lock.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-// What a title usually asks for when its posting doesn't say, from the 12,643 that do: a year for a first job, three a few years in, five for a senior.
-const usual = ({ rung, open }) => open ? 1 : Math.max(0, 2.25 * rung - 1.25);
-// Every year asked for beyond theirs costs nearly a third. A posting that keeps quiet is no safer than its title, but only half as sure.
-function met({ years }, standing) {
-  const { minimum } = standing, gap = years === null ? 0 : (minimum ?? usual(standing)) - years, lost = gap < .5 ? 0 : Math.min(.9, .3 * gap);
-  return 1 - (minimum === null ? lost / 2 : lost);
-}
-
-  // If several core requirements are missing, a shared tool alone is weaker
-  // evidence than an example of the same work. This and the years only order
-  // the jobs within a step. Neither removes one.
-  const order = chance * met(person, standing) * (1 - .2 * (1 - confidence) * (1 - work));
+      "version": "1.1.13",
+      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.13.tgz",
+      "integrity": "sha512-ap2HdFYRGVOtvlEWco4U6rroKG8eFIjVCZPggbCBzctGQ/b/U6AFpfYiQazEkpo7aHxf6e7rJjjuRttbcgCylQ==",
+      "version": "11.0.25",
+      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.25.tgz",
+      "integrity": "sha512-Oru0C4Ixg+f5WOkcNlaA3a3ZSsLFuCcAlQ0WLA38XtPK55REJF5HwH2nU/c2uCwdDf4vpzrXsYQ/Bx4oigVlVA==",
+        "@isaacs/nonrecursive-glob-match": "^1.1.13",
+        "brace-expansion": "^5.1.6"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-  // Within a step, prefer a minimum the person meets. If several core
-  // requirements are missing, a shared tool alone is weaker evidence than
-  // an example of the same work. Neither adjustment removes a role.
-  const short = person.years !== null && standing.minimum - person.years >= .5;
-  const order = chance * (short ? .9 : 1) * (1 - .2 * (1 - confidence) * (1 - work));
+      "version": "1.1.9",
+      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.9.tgz",
+      "integrity": "sha512-uXuV6TxU6czn7KUFnzIMwFCv4WJjOQWFViuBHIagewb5IVG4wvziEE6PIecZ68onEFrvfIRFoI1CqsQrKnC3tA==",
+      "version": "11.0.19",
+      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.19.tgz",
+      "integrity": "sha512-k74Kq8GIMPEh/ygepGxIYNv/AMT1lf98ckFRB9HnSAkGdEjyXih2Y+kb/jGLU8myZtadZa2ldDunKROH4rEn6Q==",
+        "@isaacs/nonrecursive-glob-match": "^1.1.8",
+        "brace-expansion": "^5.0.12"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `229b890e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `446c14d9` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

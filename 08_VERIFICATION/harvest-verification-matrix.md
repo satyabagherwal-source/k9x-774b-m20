@@ -23106,3 +23106,7 @@
 | `CYCLE-20261231-HJEJ` | `2026-12-31T13:23:47.707Z` | `Xudong-Huang/may` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16791` | Yes (`20bdbca9...`) |
 | `CYCLE-20261231-HPRO` | `2026-12-31T13:23:55.956Z` | `gocd/gocd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16792` | Yes (`254bafb7...`) |
 | `CYCLE-20261231-JEOV` | `2026-12-31T13:25:14.911Z` | `DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf-learnings.md` | Yes (`595500c6...`) |
+| `CYCLE-20261231-C9IZ` | `2026-12-31T13:47:41.243Z` | `vasu-devs/JustHireMe` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16793` | Yes (`254c63cc...`) |
+| `CYCLE-20261231-CBTH` | `2026-12-31T13:47:44.213Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16794` | Yes (`760628bb...`) |
+| `CYCLE-20261231-DKHF` | `2026-12-31T13:48:42.099Z` | `laion/clap-htsat-fused` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16795, Rule 16796, Rule 16797` | Yes (`8b673336...`) |
+| `CYCLE-2026-12-31-PROJ-EVOLVE` | `2026-12-31T13:49:20.884Z` | `hf-laion-clap-htsat-fused` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-AA712CAA` [Domain H] | Yes (`c8000386...`) |

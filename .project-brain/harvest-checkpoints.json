@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-31T13:25:14.928Z",
+  "last_updated": "2026-12-31T13:48:42.118Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "ccf2ceb6ca56df6a1d2bb70f8df5959fc07fcf6dcc25d6a4a30361fe04802fa1",
-      "verified_at": "2026-12-31T11:02:33.608Z",
+      "content_hash": "760628bbfe82023edcc28a2bbfc5fc7e65cb155e013f64d23e38a0e0ab61988a",
+      "verified_at": "2026-12-31T13:47:44.229Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-31T11:02:33.608Z"
+      "last_updated": "2026-12-31T13:47:44.229Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -4521,14 +4521,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-vasu-devs-justhireme",
-      "content_hash": "529dbabb7d96faa00b4329bfead077e50aa0547b08ca83577c6cd60a1061ca55",
-      "verified_at": "2026-12-30T00:27:45.165Z",
+      "content_hash": "254c63cc982bd340fa7a47657c90881cbe60861706c3cb4bba43b368301b1bf1",
+      "verified_at": "2026-12-31T13:47:41.260Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T00:27:45.165Z"
+      "last_updated": "2026-12-31T13:47:41.260Z"
     },
     "hunvreus/basecoat": {
       "repository": "hunvreus/basecoat",
@@ -18861,14 +18861,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-laion-clap-htsat-fused",
-      "content_hash": "6e6644777c408a932880932c68d87831bff405dfa1b72fe2ab5fe39270a4c46d",
-      "verified_at": "2026-12-23T06:44:21.079Z",
+      "content_hash": "8b6733360cdbc2f5f051dd7fe7b6f9c5ce5b180e7f79df8c9e55ac53d1d88592",
+      "verified_at": "2026-12-31T13:48:42.117Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T06:44:21.079Z"
+      "last_updated": "2026-12-31T13:48:42.117Z"
     },
     "onehumanbeing/esp32-iphone-agent": {
       "repository": "onehumanbeing/esp32-iphone-agent",

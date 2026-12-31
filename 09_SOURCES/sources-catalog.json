@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "6ef470ac",
+    "sourceVersion": "7afbd175",
     "license": "Apache-2.0",
-    "contentHash": "ccf2ceb6ca56df6a1d2bb70f8df5959fc07fcf6dcc25d6a4a30361fe04802fa1",
-    "lastHarvestedAt": "2026-12-31T11:02:33.598Z",
+    "contentHash": "760628bbfe82023edcc28a2bbfc5fc7e65cb155e013f64d23e38a0e0ab61988a",
+    "lastHarvestedAt": "2026-12-31T13:47:44.219Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -2933,10 +2933,10 @@
     "repository": "vasu-devs/JustHireMe",
     "platform": "github",
     "sourceUrl": "https://github.com/vasu-devs/JustHireMe",
-    "sourceVersion": "229b890e",
+    "sourceVersion": "a72d7d51",
     "license": "AGPL-3.0",
-    "contentHash": "529dbabb7d96faa00b4329bfead077e50aa0547b08ca83577c6cd60a1061ca55",
-    "lastHarvestedAt": "2026-12-30T00:27:45.154Z",
+    "contentHash": "254c63cc982bd340fa7a47657c90881cbe60861706c3cb4bba43b368301b1bf1",
+    "lastHarvestedAt": "2026-12-31T13:47:41.250Z",
     "learningId": "learn-github-vasu-devs-justhireme"
   },
   "hunvreus-basecoat": {
@@ -12535,8 +12535,8 @@
     "sourceUrl": "https://huggingface.co/laion/clap-htsat-fused",
     "sourceVersion": "hf-laion-clap-htsat-fused",
     "license": "Open-Source",
-    "contentHash": "6e6644777c408a932880932c68d87831bff405dfa1b72fe2ab5fe39270a4c46d",
-    "lastHarvestedAt": "2026-12-23T06:44:21.066Z",
+    "contentHash": "8b6733360cdbc2f5f051dd7fe7b6f9c5ce5b180e7f79df8c9e55ac53d1d88592",
+    "lastHarvestedAt": "2026-12-31T13:48:42.107Z",
     "learningId": "learn-huggingface-laion-clap-htsat-fused"
   },
   "onehumanbeing-esp32-iphone-agent": {

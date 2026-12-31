@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-31T13:25:18.181Z",
-    "lastVerified": "2026-12-31T13:25:18.181Z",
+    "lastChecked": "2026-12-31T13:48:46.741Z",
+    "lastVerified": "2026-12-31T13:48:46.741Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -338,22 +338,21 @@
     "lastVerified": "2026-12-31T01:02:34.023Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "Nucleoid",
+    "name": "NucleoidAI/Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-31T12:23:24.066Z",
-    "lastVerified": "2026-12-31T12:23:24.066Z",
+    "lastChecked": "2026-12-31T13:47:42.259Z",
+    "lastVerified": "2026-12-31T13:47:42.259Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "ccf2ceb6ca56df6a1d2bb70f8df5959fc07fcf6dcc25d6a4a30361fe04802fa1",
+    "contentHash": "760628bbfe82023edcc28a2bbfc5fc7e65cb155e013f64d23e38a0e0ab61988a",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "6ef470ac"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "lapce-lapce": {
     "name": "lapce/lapce",
@@ -1574,9 +1573,9 @@
   "nexus-xyz-nexus-zkvm": {
     "name": "nexus-zkvm",
     "officialUrl": "https://github.com/nexus-xyz/nexus-zkvm",
-    "lastChecked": "2026-12-31T04:15:55.566Z",
+    "lastChecked": "2026-12-31T13:47:33.639Z",
     "revisionIdentifier": "f2ad1265",
-    "lastVerified": "2026-12-31T04:15:55.566Z"
+    "lastVerified": "2026-12-31T13:47:33.639Z"
   },
   "memvid-memvid": {
     "name": "memvid",
@@ -3229,14 +3228,14 @@
     "officialUrl": "https://github.com/vasu-devs/JustHireMe",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-30T00:27:42.759Z",
-    "lastVerified": "2026-12-30T00:27:42.759Z",
+    "lastChecked": "2026-12-31T13:47:39.242Z",
+    "lastVerified": "2026-12-31T13:47:39.242Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-vasu-devs-justhireme",
-    "contentHash": "529dbabb7d96faa00b4329bfead077e50aa0547b08ca83577c6cd60a1061ca55",
+    "contentHash": "254c63cc982bd340fa7a47657c90881cbe60861706c3cb4bba43b368301b1bf1",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5343,9 +5342,9 @@
   "itinance-react-native-fs": {
     "name": "react-native-fs",
     "officialUrl": "https://github.com/itinance/react-native-fs",
-    "lastChecked": "2026-12-27T07:33:26.533Z",
+    "lastChecked": "2026-12-31T13:47:28.644Z",
     "revisionIdentifier": "64aa755c",
-    "lastVerified": "2026-12-27T07:33:26.533Z"
+    "lastVerified": "2026-12-31T13:47:28.644Z"
   },
   "gocd-gocd": {
     "name": "gocd/gocd",
@@ -5415,9 +5414,9 @@
   "aquasecurity-tfsec": {
     "name": "tfsec",
     "officialUrl": "https://github.com/aquasecurity/tfsec",
-    "lastChecked": "2026-12-30T03:45:53.353Z",
+    "lastChecked": "2026-12-31T13:47:31.135Z",
     "revisionIdentifier": "b692c20b",
-    "lastVerified": "2026-12-30T03:45:53.353Z"
+    "lastVerified": "2026-12-31T13:47:31.135Z"
   },
   "rqlite-rqlite": {
     "name": "rqlite/rqlite",
@@ -5776,9 +5775,9 @@
   "gotham-rs-gotham": {
     "name": "gotham",
     "officialUrl": "https://github.com/gotham-rs/gotham",
-    "lastChecked": "2026-12-29T12:28:13.340Z",
+    "lastChecked": "2026-12-31T13:47:23.654Z",
     "revisionIdentifier": "53fe844b",
-    "lastVerified": "2026-12-29T12:28:13.340Z"
+    "lastVerified": "2026-12-31T13:47:23.654Z"
   },
   "hf-baai-bge-reranker-v2-m3": {
     "name": "BAAI/bge-reranker-v2-m3",
@@ -14462,6 +14461,23 @@
     "learningId": "learn-huggingface-davidau-qwen3-5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf",
     "contentHash": "595500c6f65ad80e9f61aaf0f388d589876bbef5f3018f1cfc974091d1e5cc09",
     "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-laion-clap-htsat-fused": {
+    "name": "laion/clap-htsat-fused",
+    "officialUrl": "https://huggingface.co/laion/clap-htsat-fused",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-31T13:47:26.201Z",
+    "lastVerified": "2026-12-31T13:47:26.201Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-laion-clap-htsat-fused",
+    "contentHash": "8b6733360cdbc2f5f051dd7fe7b6f9c5ce5b180e7f79df8c9e55ac53d1d88592",
+    "promotedRulesCount": 3,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",
