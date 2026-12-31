@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-31T16:26:27.240Z",
+  "updated_at": "2026-12-31T17:01:34.581Z",
   "stats": {
-    "total_discovered": 25097,
-    "approved_pending_harvest": 23881,
+    "total_discovered": 25113,
+    "approved_pending_harvest": 23897,
     "harvested_count": 0,
     "rejected_count": 1216,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 23850,
+      "COMMUNITY_AND_EXPERT": 23866,
       "OFFICIAL_DOCUMENTATION": 721,
       "STANDARDS_AND_SPECIFICATIONS": 281,
       "ENGINEERING_BLOGS": 16,
@@ -543657,6 +543657,358 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-ani-animeko-learnings.md",
         "fileName": "open-ani-animeko-learnings.md"
+      }
+    },
+    "SRC-66ED24F92BBD": {
+      "id": "SRC-66ED24F92BBD",
+      "url": "https://gitlab.com/openid/conformance-suite/tags/release-v5.3.7",
+      "title": "https://gitlab.com/openid/conformance-suite/tags/release-v5.3.7",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T17:01:29.364Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authelia-authelia-learnings.md",
+        "fileName": "authelia-authelia-learnings.md"
+      }
+    },
+    "SRC-F64F586CA54A": {
+      "id": "SRC-F64F586CA54A",
+      "url": "https://gitlab.com/openid/conformance-suite/compare/release-v5.3.6...release-v5.3.7",
+      "title": "https://gitlab.com/openid/conformance-suite/compare/release-v5.3.6...release-v5.3.7",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T17:01:29.687Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authelia-authelia-learnings.md",
+        "fileName": "authelia-authelia-learnings.md"
+      }
+    },
+    "SRC-CE243BFA605E": {
+      "id": "SRC-CE243BFA605E",
+      "url": "https://lucide.dev/",
+      "title": "https://lucide.dev/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T17:01:30.246Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authelia-authelia-learnings.md",
+        "fileName": "authelia-authelia-learnings.md"
+      }
+    },
+    "SRC-97F44D890CCF": {
+      "id": "SRC-97F44D890CCF",
+      "url": "https://redirect.github.com/lucide-icons/lucide/tree/HEAD/packages/lucide-react",
+      "title": "https://redirect.github.com/lucide-icons/lucide/tree/HEAD/packages/lucide-react",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T17:01:30.613Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authelia-authelia-learnings.md",
+        "fileName": "authelia-authelia-learnings.md"
+      }
+    },
+    "SRC-6740864672C2": {
+      "id": "SRC-6740864672C2",
+      "url": "https://renovatebot.com/diffs/npm/lucide-react/1.96.0/1.97.0",
+      "title": "https://renovatebot.com/diffs/npm/lucide-react/1.96.0/1.97.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T17:01:30.892Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authelia-authelia-learnings.md",
+        "fileName": "authelia-authelia-learnings.md"
+      }
+    },
+    "SRC-78AA0EAD33E6": {
+      "id": "SRC-78AA0EAD33E6",
+      "url": "https://developer.mend.io/api/mc/badges/age/npm/lucide-react/1.97.0?slim=true",
+      "title": "https://developer.mend.io/api/mc/badges/age/npm/lucide-react/1.97.0?slim=true",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T17:01:31.190Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authelia-authelia-learnings.md",
+        "fileName": "authelia-authelia-learnings.md"
+      }
+    },
+    "SRC-5C3B5D551BDC": {
+      "id": "SRC-5C3B5D551BDC",
+      "url": "https://developer.mend.io/api/mc/badges/confidence/npm/lucide-react/1.96.0/1.97.0?slim=true",
+      "title": "https://developer.mend.io/api/mc/badges/confidence/npm/lucide-react/1.96.0/1.97.0?slim=true",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T17:01:31.480Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authelia-authelia-learnings.md",
+        "fileName": "authelia-authelia-learnings.md"
+      }
+    },
+    "SRC-2DBE99F3074A": {
+      "id": "SRC-2DBE99F3074A",
+      "url": "https://redirect.github.com/lucide-icons/lucide/releases/tag/1.97.0",
+      "title": "https://redirect.github.com/lucide-icons/lucide/releases/tag/1.97.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T17:01:31.762Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authelia-authelia-learnings.md",
+        "fileName": "authelia-authelia-learnings.md"
+      }
+    },
+    "SRC-0336EC13A9CA": {
+      "id": "SRC-0336EC13A9CA",
+      "url": "https://redirect.github.com/lucide-icons/lucide/compare/1.96.0...1.97.0",
+      "title": "https://redirect.github.com/lucide-icons/lucide/compare/1.96.0...1.97.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T17:01:32.078Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authelia-authelia-learnings.md",
+        "fileName": "authelia-authelia-learnings.md"
+      }
+    },
+    "SRC-F70C074D0670": {
+      "id": "SRC-F70C074D0670",
+      "url": "https://redirect.github.com/ericfennis",
+      "title": "https://redirect.github.com/ericfennis",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T17:01:32.359Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authelia-authelia-learnings.md",
+        "fileName": "authelia-authelia-learnings.md"
+      }
+    },
+    "SRC-994C0FD46978": {
+      "id": "SRC-994C0FD46978",
+      "url": "https://redirect.github.com/lucide-icons/lucide/pull/5478",
+      "title": "https://redirect.github.com/lucide-icons/lucide/pull/5478",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T17:01:32.644Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authelia-authelia-learnings.md",
+        "fileName": "authelia-authelia-learnings.md"
+      }
+    },
+    "SRC-1D4948C42DE8": {
+      "id": "SRC-1D4948C42DE8",
+      "url": "https://redirect.github.com/babel/core",
+      "title": "https://redirect.github.com/babel/core",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T17:01:32.939Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authelia-authelia-learnings.md",
+        "fileName": "authelia-authelia-learnings.md"
+      }
+    },
+    "SRC-48BAEED4D896": {
+      "id": "SRC-48BAEED4D896",
+      "url": "https://redirect.github.com/mccutchen/go-httpbin/releases/tag/v2.27.1",
+      "title": "https://redirect.github.com/mccutchen/go-httpbin/releases/tag/v2.27.1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T17:01:33.683Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authelia-authelia-learnings.md",
+        "fileName": "authelia-authelia-learnings.md"
+      }
+    },
+    "SRC-21D872E217D3": {
+      "id": "SRC-21D872E217D3",
+      "url": "https://redirect.github.com/mccutchen/go-httpbin/compare/v2.27.0...v2.27.1",
+      "title": "https://redirect.github.com/mccutchen/go-httpbin/compare/v2.27.0...v2.27.1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T17:01:34.019Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authelia-authelia-learnings.md",
+        "fileName": "authelia-authelia-learnings.md"
+      }
+    },
+    "SRC-4F2BD9C69667": {
+      "id": "SRC-4F2BD9C69667",
+      "url": "https://redirect.github.com/AdamMagued",
+      "title": "https://redirect.github.com/AdamMagued",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T17:01:34.293Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authelia-authelia-learnings.md",
+        "fileName": "authelia-authelia-learnings.md"
+      }
+    },
+    "SRC-DBFF11253CC9": {
+      "id": "SRC-DBFF11253CC9",
+      "url": "https://redirect.github.com/mccutchen/go-httpbin/pull/277",
+      "title": "https://redirect.github.com/mccutchen/go-httpbin/pull/277",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T17:01:34.581Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authelia-authelia-learnings.md",
+        "fileName": "authelia-authelia-learnings.md"
       }
     }
   }

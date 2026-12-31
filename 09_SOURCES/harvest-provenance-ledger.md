@@ -23174,3 +23174,6 @@ Every entry in this ledger must capture:
 | `learn-dom-d-e00dff79` | `project://aleo-labs-protocol-snarkos` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md` | 2026-12-31T16:27:05.693Z |
 | `learn-huggingface-meituan-longcat-longcat-video-avatar-1-6` | `https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.6` | `hf-meituan` | Multi-dimensional audit evidence | 2026-12-31T16:43:23.101Z |
 | `learn-github-komi-store-komi-store` | `https://github.com/komi-store/komi-store` | `4f690640` | Multi-dimensional audit evidence | 2026-12-31T16:43:31.908Z |
+| `learn-github-authelia-authelia` | `https://github.com/authelia/authelia` | `5df3d03b` | Multi-dimensional audit evidence | 2026-12-31T16:58:53.704Z |
+| `learn-huggingface-nex-agi-nex-n2-6` | `https://huggingface.co/nex-agi/Nex-N2.6` | `hf-nex-agi` | Multi-dimensional audit evidence | 2026-12-31T17:00:41.450Z |
+| `learn-dom-i-1b28926f` | `project://hf-nex-agi-nex-n2.6` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-nex-agi-nex-n2.6-learnings.md` | 2026-12-31T17:01:24.177Z |

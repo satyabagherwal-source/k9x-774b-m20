@@ -12755,8 +12755,8 @@
     "sourceUrl": "https://huggingface.co/nex-agi/Nex-N2.6",
     "sourceVersion": "hf-nex-agi-nex-n2.6",
     "license": "Open-Source",
-    "contentHash": "e987fd472d0969a317f61a26a1f6caf57292255eb72d43a3142af3cf3be6b994",
-    "lastHarvestedAt": "2026-12-23T10:36:04.432Z",
+    "contentHash": "ec3cf90129237a990a89ed8bb57760e9d7c930665be35fc66b25f255740cc160",
+    "lastHarvestedAt": "2026-12-31T17:00:41.450Z",
     "learningId": "learn-huggingface-nex-agi-nex-n2-6"
   },
   "hf-maxwell-model-maxwell-v1-flash": {
@@ -15563,10 +15563,10 @@
     "repository": "authelia/authelia",
     "platform": "github",
     "sourceUrl": "https://github.com/authelia/authelia",
-    "sourceVersion": "e6aafca4",
+    "sourceVersion": "5df3d03b",
     "license": "Apache-2.0",
-    "contentHash": "545514c143fa9bef3a5ee702386600127a29f479bc7a324df0fba6433ec8eabe",
-    "lastHarvestedAt": "2026-12-31T07:17:39.628Z",
+    "contentHash": "249797ce8b85f65d35d9fffa34a2a6b01c6fcba015179fefbeed55a1c8fddea6",
+    "lastHarvestedAt": "2026-12-31T16:58:53.704Z",
     "learningId": "learn-github-authelia-authelia"
   },
   "hf-ista-daslab-nemochonk-nano-95b-a7b-preview-gsq-rco-gguf": {

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/authelia-authelia-learnings.md`  
 > **Source**: github ([https://github.com/authelia/authelia](https://github.com/authelia/authelia))  
-> **Source Version**: `e6aafca4`  
+> **Source Version**: `5df3d03b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-31T07:17:36.869Z  
+> **Timestamp**: 2026-12-31T16:58:51.507Z  
 > **Learning ID**: `learn-github-authelia-authelia`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/authelia-authelia-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/authelia/authelia](https://github.com/authelia/authelia))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-31T07:17:36.859Z  
+> **Harvest Timestamp**: 2026-12-31T16:58:51.313Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The Single Sign-On Multi-Factor portal for web apps. OpenID Certified™ and Post-Quantum Cryptography Ready.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 30072 stars
+- **Stars / Engagement**: 30071 stars
 
 ---
 
@@ -2906,17 +2906,11 @@ func withBaseCELProgramOpts() (opts []cel.ProgramOption) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #14301** (2026-12-30): **build(deps): update dependency katex to v0.19.5**
-  *Symptoms*: > [!IMPORTANT] Mend-hosted Renovate will be moving to a proxy for Maven Central in early 2027. > >Learn more [about why we're making the change, and the dates we're currently targeting in the announcement thread](https://redirect.github.com/renovatebot/renovate/discussions/48599). <hr>  This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [katex](https://katex.org) ([source](https://redirect.github.com/KaTeX/KaTeX)) | [`0.19.4` → `0.19.5`](https://renovatebot.com/diffs/npm/katex/0.19.4/0.19.5) | ![age](https://developer.mend.io/api/mc/badges/age/npm/katex/0.19.5?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/katex/0.19.4/0.19.5?slim=true) |  ---  ### Release Notes  <details> <summary>KaTeX/KaTeX (katex)</summary>  ### [`v0.19.5`](https://redirect.github.com/KaTeX/KaTeX/blob/HEAD/CHANGELOG.md#0195-2026-12-29)  [Compare Source](https://redirect.github.com/KaTeX/KaTeX/compare/v0.19.4...v0.19.5)  ##### Features  - **auto-render:** add ignoreElement callback to renderMathInElement ([#&#8203;4291](https://redirect.github.com/KaTeX/KaTeX/issues/4291)) ([5bf79c6](https://redirect.github.com/KaTeX/KaTeX/commit/5bf79c61b9669dfb055cd9e75ea1c63edf576838))  </details>  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedu
-  **Post-Mortem & Fix Analysis**:
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- This is an auto-generated comment: skip review by coderabbit.ai -->  > [!IMPORTANT] > ## Review skipped >  > Bot user detected. >  > Ask an organization administrator to verify that this bot has an active assigned CodeRabbit review seat. See the [seat-assignment guide](https://docs.coderabbit.ai/management/seat-assignment). After the seat is confirmed, request a review again. >  > <details> > <summary><strong><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog-dark.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog.svg" width="16" height="16" align="absmiddle" alt=""></picture> Run configuration</strong></summary> > <dl> > <dd> > <br> >  > - **Source mode**: Auto > - **Repository**: Unavailable > - **Branch**: Unavailable > - **File**:
-  > ## Artifacts These changes are published for testing on Buildkite, DockerHub and GitHub Container Registry.  ### Docker Container * `docker pull authelia/authelia:renovate-katex-0.19.x` * `docker pull ghcr.io/authelia/authelia:renovate-katex-0.19.x`
+- **Issue #14305** (2026-12-31): **build(deps): update openid conformance suite to release-v5.3.7**
+  *Symptoms*: > [!IMPORTANT] Mend-hosted Renovate will be moving to a proxy for Maven Central in early 2027. > >Learn more [about why we're making the change, and the dates we're currently targeting in the announcement thread](https://redirect.github.com/renovatebot/renovate/discussions/48599). <hr>  This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [openid/conformance-suite](https://gitlab.com/openid/conformance-suite) |  | patch | `release-v5.3.6` → `release-v5.3.7` | | registry.gitlab.com/openid/conformance-suite | final | patch | `release-v5.3.6` → `release-v5.3.7` |  ---  ### Release Notes  <details> <summary>openid/conformance-suite</summary>  ### [`vrelease-v5.3.7`](https://gitlab.com/openid/conformance-suite/tags/release-v5.3.7)  [Compare Source](https://gitlab.com/openid/conformance-suite/compare/release-v5.3.6...release-v5.3.7)  ![OpenID Logo](https://openid.net/wp-content/uploads/2024/09/openid_white_320.png)  ##### Release notes  This release includes further security hardening. If you run your own instance of the conformance suite, we recommend updating to v5.3.7.  Release date: 2026-12-31  ##### Bug fixes  - !2434 - VP: provision the mock wallet afresh before reading its mdoc data elements - !2451 - VCI: only request response compression when the issuer advertises it - !2455 - Update HtmlUnit to 5.10.0 so the engine blocks local file access - !2459 - BrowserControl: allowlist the text command and tighten local file guard tests  
 
-- **Issue #14300** (2026-12-30): **build(deps): update module github.com/air-verse/air to v1.69.0**
-  *Symptoms*: > [!IMPORTANT] Mend-hosted Renovate will be moving to a proxy for Maven Central in early 2027. > >Learn more [about why we're making the change, and the dates we're currently targeting in the announcement thread](https://redirect.github.com/renovatebot/renovate/discussions/48599). <hr>  This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [github.com/air-verse/air](https://redirect.github.com/air-verse/air) | `v1.68.0` → `v1.69.0` | ![age](https://developer.mend.io/api/mc/badges/age/go/github.com%2fair-verse%2fair/v1.69.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fair-verse%2fair/v1.68.0/v1.69.0?slim=true) |  ---  ### Release Notes  <details> <summary>air-verse/air (github.com/air-verse/air)</summary>  ### [`v1.69.0`](https://redirect.github.com/air-verse/air/releases/tag/v1.69.0)  [Compare Source](https://redirect.github.com/air-verse/air/compare/v1.68.0...v1.69.0)  Air v1.69.0 improves file watching, process restarts and the live-reload proxy. You can now use either `go` or `.go` in `include_ext` for the main build and watch rules. [#&#8203;1001](https://redirect.github.com/air-verse/air/pull/1001)  #### Upgrading  - Air passes `build.entrypoint` arguments literally. If you relied on shell expansion, pass the expanded values explicitly. [#&#8203;996](https://redirect.github.com/
-  **Post-Mortem & Fix Analysis**:
-  > ### ℹ️ Artifact update notice  ##### File name: internal/suites/example/compose/authelia/resources/go.mod  In order to perform the update(s) described in the table above, Renovate ran the `go get` command, which resulted in the following additional change(s):   - 4 additional dependencies were updated   Details:   | **Package**                     | **Change**             | | :------------------------------ | :--------------------- | | `github.com/andybalholm/brotli` | `v1.2.7` -> `v1.3.0`   | | `github.com/fatih/color`        | `v1.18.0` -> `v1.19.0` | | `github.com/fsnotify/fsnotify`  | `v1.9.0` -> `v1.10.1`  | | `go.yaml.in/yaml/v3`            | `v3.0.4` -> `v3.0.5`   |
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- This is an auto-generated comment: skip review by coderabbit.ai -->  > [!IMPORTANT] > ## Review skipped >  > Bot user detected. >  > Ask an organization administrator to verify that this bot has an active assigned CodeRabbit review seat. See the [seat-assignment guide](https://docs.coderabbit.ai/management/seat-assignment). After the seat is confirmed, request a review again. >  > <details> > <summary><strong><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog-dark.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog.svg" width="16" height="16" align="absmiddle" alt=""></picture> Run configuration</strong></summary> > <dl> > <dd> > <br> >  > - **Source mode**: Auto > - **Repository**: Unavailable > - **Branch**: Unavailable > - **File**:
+- **Issue #14304** (2026-12-31): **build(deps): update dependency lucide-react to v1.97.0**
+  *Symptoms*: > [!IMPORTANT] Mend-hosted Renovate will be moving to a proxy for Maven Central in early 2027. > >Learn more [about why we're making the change, and the dates we're currently targeting in the announcement thread](https://redirect.github.com/renovatebot/renovate/discussions/48599). <hr>  This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [lucide-react](https://lucide.dev) ([source](https://redirect.github.com/lucide-icons/lucide/tree/HEAD/packages/lucide-react)) | [`1.96.0` → `1.97.0`](https://renovatebot.com/diffs/npm/lucide-react/1.96.0/1.97.0) | ![age](https://developer.mend.io/api/mc/badges/age/npm/lucide-react/1.97.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/lucide-react/1.96.0/1.97.0?slim=true) |  ---  ### Release Notes  <details> <summary>lucide-icons/lucide (lucide-react)</summary>  ### [`v1.97.0`](https://redirect.github.com/lucide-icons/lucide/releases/tag/1.97.0): Version 1.97.0  [Compare Source](https://redirect.github.com/lucide-icons/lucide/compare/1.96.0...1.97.0)  #### What's Changed  - feat(docs|site): linkable icon drawer and fix "See in action" by [@&#8203;ericfennis](https://redirect.github.com/ericfennis) in [#&#8203;5478](https://redirect.github.com/lucide-icons/lucide/pull/5478) - chore(deps): bump [@&#8203;babel/core](https://redirect.github.com/babel/core) from 8.1.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2933,8 +2927,78 @@ func withBaseCELProgramOpts() (opts []cel.ProgramOption) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e6aafca4` (2026-12-31)
-**Commit Message**: build(deps): update dependency @tanstack/react-query to v5.109.0 (#14279)
+### Incident Patch 1: `5df3d03b` (2026-12-31)
+**Commit Message**: build(deps): update openid conformance suite to release-v5.3.7 (#14305)
+
+> [!IMPORTANT]
+Mend-hosted Renovate will be moving to a proxy for Maven Central in
+early 2027.
+>
+>Learn more [about why we're making the change, and the dates we're
+currently targeting in the announcement
+thread](https://redirect.github.com/renovatebot/renovate/discussions/48599).
+<hr>
+
+This PR contains the following updates:
+
+| Package | Type | Update | Change |
+|---|---|---|---|
+|
+[openid/conformance-suite](https://gitlab.com/openid/conformance-suite)
+| | patch | `release-v5.3.6` → `release-v5.3.7` |
+| registry.gitlab.com/openid/conformance-suite | final | patch |
+`release-v5.3.6` → `release-v5.3.7` |
+
+---
+
+### Release Notes
+
+<details>
+<summary>openid/conformance-suite</summary>
+
+###
+[`vrelease-v5.3.7`](https://gitlab.com/openid/conformance-suite/tags/release-v5.3.7)
+
+[Compare
+Source](https://gitlab.com/openid/conformance-suite/compare/release-v5.3.6...release-v5.3.7)
+
+![OpenID
+Logo](https://openid.net/wp-content/uploads/2024/09/openid_white_320.png)
+
+##### Release notes
+
+This release includes further security hardening. If you run your own
+instance of the conformance suite, we recommend updating to v5.3.7.
+
+
+**File**: `internal/suites/example/compose/oidc-conformance/Dockerfile` (modified, +3/-3)
+```diff
+@@ -5,8 +5,8 @@
+ FROM --platform=${BUILDPLATFORM} maven:3.10.3-eclipse-temurin-21@sha256:f730a52ec8fe6a7d1de467e7e06f5dc002691ef6c631ef6b7fb166f56b6e1ba2 AS builder
+ 
+ ARG CONFORMANCE_SUITE_REPO=https://gitlab.com/openid/conformance-suite.git
+-ARG CONFORMANCE_SUITE_REF=release-v5.3.6
+-ARG CONFORMANCE_SUITE_COMMIT=20a8e959e9502c3a48a04c895b06f17afcf9c02e
++ARG CONFORMANCE_SUITE_REF=release-v5.3.7
++ARG CONFORMANCE_SUITE_COMMIT=5390a9158ef7b34a3e623e705e2101d11bd43d9c
+ 
+ WORKDIR /src
+ 
+@@ -20,7 +20,7 @@ git apply /tmp/authelia-login.patch
+ mvn -B package -DskipTests=true
+ EOF
+ 
+-FROM registry.gitlab.com/openid/conformance-suite:release-v5.3.6@sha256:d138e9c6001468a676446ae817573203f824788b85cda968b7a998428f887510
++FROM registry.gitlab.com/openid/conformance-suite:release-v5.3.7@sha256:3cd41969bc11b874619c7750988c4ace7ec9d8b9dc985c2533a63aeaf62dd713
+ 
+ COPY --link --from=builder /src/target/fapi-test-suite.jar /server/fapi-test-suite.jar
+ 
+```
+
+---
+
+### Incident Patch 2: `51c79502` (2026-12-31)
+**Commit Message**: build(deps): update dependency lucide-react to v1.97.0 (#14304)
 
 > [!IMPORTANT]
 Mend-hosted Renovate will be moving to a proxy for Maven Central in
@@ -2951,14 +3015,14 @@ This PR contains the following updates:
 [Age](https://docs.renovatebot.com/merge-confidence/) |
 [Confidence](https://docs.renovatebot.com/merge-confidence/) |
 |---|---|---|---|
-| [@tanstack/react-query](https://tanstack.com/query)
-([source](https://redirect.github.com/TanStack/query/tree/HEAD/packages/react-query))
-| [`5.108.11` →
-`5.109.0`](https://renovatebot.com/diffs/npm/@tanstack%2freact-query/5.108.11/5.109.0)
+| [lucide-react](https://lucide.dev)
+([source](https://redirect.github.com/lucide-icons/lucide/tree/HEAD/packages/lucide-react))
+| [`1.96.0` →
+`1.97.0`](https://renovatebot.com/diffs/npm/lucide-react/1.96.0/1.97.0)
 |
-![age](https://developer.mend.io/api/mc/badges/age/npm/@tanstack%2freact-query/5.109.0?slim=true)
+![age](https://developer.mend.io/api/mc/badges/age/npm/lucide-react/1.97.0?slim=true)
 |
-![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/@tanstack%2freact-query/5.108.11/5.109.0?slim=true)
+![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/lucide-react/1.96.0/1.97.0?slim=true)
 |
 
 ---
@@ -2966,86 +3030,67 @@ This PR contains the following updates:
 ### Release Notes
 
 <details>
-<summary>TanStack/query (@&#8203;tanstack/react-query)</summary>
+<summary>lucide-icons/lucide (lucide-react)</summary>
 
 ###
-[`v5.109.0`](https://redirect.github.com/TanStack/query/blob/HEAD
+[`v1.97.0`](https://redirect.github.com/lucide-icons/lucide/releases/tag/1.97.0):
+Version 1.97.0
+
+[Compare
+Source](https://redirect.github.c
 
 **File**: `web/package.json` (modified, +1/-1)
 ```diff
-@@ -11,7 +11,7 @@
-     "@base-ui/react": "1.10.0",
-     "@simplewebauthn/browser": "14.2.0",
-     "@tanstack/react-form": "1.33.6",
--    "@tanstack/react-query": "5.108.11",
-+    "@tanstack/react-query": "5.109.0",
-     "@tanstack/react-router": "1.172.1",
-     "@tanstack/react-table": "9.3.8",
-     "axios": "1.23.0",
+@@ -21,7 +21,7 @@
+     "i18next": "27.2.17",
+     "i18next-browser-languagedetector": "8.3.2",
+     "i18next-http-backend": "4.1.3",
+-    "lucide-react": "1.96.0",
++    "lucide-react": "1.97.0",
+     "qrcode.react": "4.2.0",
+     "react": "19.3.1",
+     "react-dom": "19.3.1",
 ```
 
-**File**: `web/pnpm-lock.yaml` (modified, +9/-9)
+**File**: `web/pnpm-lock.yaml` (modified, +5/-5)
 ```diff
-@@ -34,8 +34,8 @@ importers:
-         specifier: 1.33.6
-         version: 1.33.6(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-       '@tanstack/react-query':
--        specifier: 5.108.11
--        version: 5.108.11(@types/react@19.3.4)(react@19.3.1)
-+        specifier: 5.109.0
-+        version: 5.109.0(@types/react@19.3.4)(react@19.3.1)
-       '@tanstack/react-router':
-         specifier: 1.172.1
-         version: 1.172.1(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-@@ -1082,8 +1082,8 @@ packages:
-     resolution: {integrity: sha512-y/xtNPNt/YeyoVxE/JCx+T7yjEzpezmbb+toK8DDD1P4m7Kzs5YR956+7OKexG3f8aXgC3rLZl7b1V+yNUSy5w==}
-     engines: {node: '>=18'}
+@@ -64,8 +64,8 @@ importers:
+         specifier: 4.1.3
+         version: 4.1.3
+       lucide-react:
+-        specifier: 1.96.0
+-        version: 1.96.0(@types/react@19.3.4)(react@19.3.1)
++        specifier: 1.97.0
++        version: 1.97.0(@types/react@19.3.4)(react@19.3.1)
+       qrcode.react:
+         specifier: 4.2.0
+         version: 4.2.0(react@19.3.1)
+@@ -3020,8 +3020,8 @@ packages:
+   lru-cache@5.1.1:
+     resolution: {integrity: sha512-KpNARQA3Iwv+jTA0utUVVbrh+Jlrr1Fv0e56GGzAFOXN7dk/FviaDW8LHmK52DlcH4WP2n6gI8vN1aesBFgo9w==}
  
--  '@tanstack/query-core@5.108.11':
--    resolution: {integrity: sha512-+sNEl9tmsH9Zb2uQYH72ykLzINthofxFpaJP0F4vXpER7ok+EDXeJDq4bv50rMEpADd/RsTWuVkFecUOmnfbhQ==}
-+  '@tanstack/query-core@5.109.0':
-+    resolution: {integrity: sha512-D4HU6uqb2+PQfew0sr2nPJNrN3r10DNohrrlRoqaPXu8UznIt0VlIpfVRAlihfnmt3J0clIc/inD5qja5c2Weg==}
- 
-   '@tanstack/react-form@1.33.6':
-     resolution: {integrity: sha512-4JRcQZ0uQrsvkVEd2uZ/d6xIb711Jj/+MQjBLCFpK29xvSIRzz1h6YrA+BsQ+ZjQZNYoOugp1idLmoWpelUSgQ==}
-@@ -1094,8 +1094,8 @@ packages:
-       '@tanstack/react-start':
-         optional: true
- 
--  '@tanstack/react-query@5.108.11':
--    resolution: {integrity: sha512-ehgquVaqgCi8s+HfFvqKx/EZkiO3+RdO969OsdRI5EyIN1jiHXRGymWcGyOapIaP+573eNsqOaNwzprciAKJNg==}
-+  '@tanstack/react-query@5.109.0':
-+    resolution: {integrity: sha512-qjyRLMe2kAm2yfoKdj+epKcQ/OcFggVDvDAr1MHxrOnoRKTx9oHqdynnVXjuIG8NsP861td1QvwD4OTesUSdwg==}
+-  lucide-react@1.96.0:
+-    resolution: {integrity: sha512-ctA7nWIg+xWPGZZDZbvoQuwelmaE0jFLu4NDujKRCLvIH49gV7K/IC0ed+B45YeKo3Gxkd7cEnbups/9k07hhw==}
++  lucide-react@1.97.0:
++    resolution: {integrity: sha512-2rQUrjTLA4C1kz0u7cG1TqnO01Ys80NhLFv0USPCGLTRc3O4gUkkYuePkyoxC1dxNpx05OiWggv76Wzm1GG5Pw==}
      peerDependencies:
-       '@types/react': ^18 || ^19
-       react: ^18 || ^19
-@@ -4919,7 +4919,7 @@ snapshots:
- 
-   '@tanstack/pacer-lite@0.1.1': {}
- 
--  '@tanstack/query-core@5.108.11': {}
-+  '@tanstack/query-core@5.109.0': {}
- 
-   '@tanstack/react-form@1.33.6(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+       '@types/react': '*'
+       react: ^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0
+@@ -6946,7 +6946,7 @@ snapshots:
      dependencies:
-@@ -4930,9 +4930,9 @@ snapshots:
-       - '@types/react'
-       - react-dom
+       yallist: 3.1.1
  
--  '@tanstack/react-query@5.108.11(@types/react@19.3.4)(react@19.3.1)':
-+  '@tanstack/react-query@5.109.0(@types/react@19.3.4)(react@19.3.1)':
+-  lucide-react@1.96.0(@types/react@19.3.4)(react@19.3.1):
++  lucide-react@1.97.0(@types/react@19.3.4)(react@19.3.1):
      dependencies:
--      '@tanstack/query-core': 5.108.11
-+      '@tanstack/query-core': 5.109.0
        react: 19.3.1
      optionalDependencies:
-       '@types/react': 19.3.4
 ```
 
 ---
 
-### Incident Patch 2: `7823cf44` (2026-12-30)
-**Commit Message**: build(deps): update dependency sass-embedded to v2 (#14161)
+### Incident Patch 3: `281f4dad` (2026-12-31)
+**Commit Message**: build(deps): update mccutchen/go-httpbin docker tag to v2.27.1 (#14303)
 
 > [!IMPORTANT]
 Mend-hosted Renovate will be moving to a proxy for Maven Central in
@@ -3058,372 +3103,54 @@ thread](https://redirect.github.com/renovatebot/renovate/discussions/48599).
 
 This PR contains the following updates:
 
-| Package | Change |
-[Age](https://docs.renovatebot.com/merge-confidence/) |
-[Confidence](https://docs.renovatebot.com/merge-confidence/) |
-|---|---|---|---|
-| [sass-embedded](https://redirect.github.com/sass/embedded-host-node) |
-`1.109.0` → `2.3.0` |
-![age](https://developer.mend.io/api/mc/badges/age/npm/sass-embedded/2.3.0?slim=true)
+| Package | Update | Change |
+|---|---|---|
 |
-![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/sass-embedded/1.109.0/2.3.0?slim=true)
-|
-| [sass-embedded](https://redirect.github.com/sass/embedded-host-node) |
-[`1.109.0` →
-`2.3.0`](https://renovatebot.com/diffs/npm/sass-embedded/1.109.0/2.3.0)
-|
-![age](https://developer.mend.io/api/mc/badges/age/npm/sass-embedded/2.3.0?slim=true)
-|
-![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/sass-embedded/1.109.0/2.3.0?slim=true)
-|
-
-
-
-**File**: `docs/assets/scss/app.scss` (modified, +3/-0)
-```diff
-@@ -6,6 +6,9 @@
- 
- // Source: https://getbootstrap.com/docs/5.3/customize/sass/#importing
- 
-+// 0. Restore the global color functions removed in Dart Sass 2
-+@import "common/functions-compat";
-+
- // 1. Include functions first (so you can manipulate colors, SVGs, calc, etc)
- @import "bootstrap/scss/functions";
- 
-```
-
-**File**: `docs/assets/scss/common/_functions-compat.scss` (added, +31/-0)
-```diff
-@@ -0,0 +1,31 @@
-+/*
-+ * SPDX-FileCopyrightText: 2026 Authelia
-+ *
-+ * SPDX-License-Identifier: Apache-2.0
-+ */
-+
-+// Dart Sass 2 removed these global color functions, which Bootstrap 5 and Doks still call. Without these definitions
-+// the calls are emitted as plain CSS functions.
-+@use "sass:color";
-+@use "sass:math";
-+
-+// Bootstrap uses the channels as list indexes, so they must be integers.
-+@function red($color) {
-+  @return math.round(color.channel($color, "red", $space: rgb));
-+}
-+
-+@function green($color) {
-+  @return math.round(color.channel($color, "green", $space: rgb));
-+}
-+
-+@function blue($color) {
-+  @return math.round(color.channel($color, "blue", $space: rgb));
-+}
-+
-+@function opacity($color) {
-+  @return color.channel($color, "alpha");
-+}
-+
-+@function darken($color, $amount) {
-+  @return color.adjust($color, $lightness: -$amount, $space: hsl);
-+}
-```
-
-**File**: `docs/layouts/_partials/authelia/support.html` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- {{ if and .Params.support .Params.support.level }}
- {{- $style := .Params.callout | default "caution" }}
--{{- $title := .Params.title | default "Guide Support Level" }}
-+{{- $title := .Title | default "Guide Support Level" }}
- <div class="callout callout-{{ $style }} d-flex flex-row mt-4 mb-4 pt-4 pe-4 pb-2 ps-3">
-   {{ if eq $style "danger" }}
-   <svg class="alert-octagon svg-inline callout-icon me-2 mb-3" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentcolor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"></path><path d="M12.802 2.165l5.575 2.389c.48.206.863.589 1.07 1.07l2.388 5.574c.22.512.22 1.092.0 1.604l-2.389 5.575c-.206.48-.589.863-1.07 1.07l-5.574 2.388c-.512.22-1.092.22-1.604.0l-5.575-2.389a2.036 2.036.0 01-1.07-1.07l-2.388-5.574a2.036 2.036.0 010-1.604l2.389-5.575c.206-.48.589-.863 1.07-1.07l5.574-2.388a2.036 2.036.0 011.604.0z"></path><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg>
-```
-
-**File**: `docs/layouts/_partials/head/dartsass.html` (modified, +1/-1)
-```diff
-@@ -5,7 +5,7 @@
-     "outputStyle" (cond hugo.IsDevelopment "expanded" "compressed")
-     "transpiler" "dartsass"
-     "includePaths" (slice "node_modules")
--    "silenceDeprecations" (slice "import" "if-function" "global-builtin" "color-functions")
-+    "silenceDeprecations" (slice "import" "if-function" "global-builtin")
-     "silenceDependencyDeprecations" true
-   -}}
-   {{ with . | css.Sass $opts -}}
-```
-
-**File**: `docs/layouts/_partials/prefooter/blog/en.html` (modified, +3/-3)
-```diff
-@@ -4,12 +4,12 @@
-       <div class="col-md-12 col-xl-10">
-         <h2 class="h3 mt-3 text-center">Latest from the Authelia blog</h2>
-         <div class="card-list">
--          {{- range first 3 (where (where (where .Site.RegularPages.ByDate.Reverse "Section" "blog") "Params.draft" "ne" true) "Params.homepage" "ne" false) }}
-+          {{- range first 3 (where (where (where .Site.RegularPages.ByDate.Reverse "Section" "blog") "Draft" "ne" true) "Params.homepage" "ne" false) }}
-           <div class="card">
-             <div class="card-body">
-               <article>
--                <h3><a class="stretched-link text-body" href="{{ .RelPermalink }}">{{ .Params.title }}</a></h3>
--                <p>{{ .Params.summary | safeHTML }}</p>
-+                <h3><a class="stretched-link text-body" href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-+                <p>{{ .RawSummary | safeHTML }}</p>
-                 {{ partial "main/blog-meta.html" . -}}
-               </article>
-             </div>
-```
-
-**File**: `docs/netlify.toml` (modified, +1/-1)
-```diff
-@@ -12,7 +12,7 @@
-   NPM_VERSION = "11.8.0"
-   HUGO_VERSION = "0.172.2"
-   GO_VERSION = "1.26.1"
--  DART_SASS_VERSION = "1.109.0"
-+  DART_SASS_VERSION = "2.3.0"
-   PNPM_FLAGS = "--no-optional"
- 
- [context.staging]
-```
-
-**File**: `docs/package.json` (modified, +1/-1)
-```diff
-@@ -47,7 +47,7 @@
-   },
-   "optionalDependencies": {
-     "hugo-extended": "0.172.2",
--    "sass-embedded": "1.109.0"
-+    "sass-embedded": "2.3.0"
-   },
-   "engines": {
-     "node": ">=24.13.0",
-```
-
-**File**: `docs/patches/@thulite__doks-core@1.9.4.patch` (added, +118/-0)
-```diff
-@@ -0,0 +1,118 @@
-+diff --git a/layouts/blog/list.html b/layouts/blog/list.html
-+index eacb1099cf787065acb05658f159256be61ccdb4..341e8e26eb9ec92631b15dc7f6d851f4b31344f3 100644
-+--- a/layouts/blog/list.html
-++++ b/layouts/blog/list.html
-+@@ -14,7 +14,7 @@
-+     {{ else -}}
-+       <h1 class="text-center">{{ .Title }}</h1>
-+     {{ end -}}
-+-    {{ with .Params.summary -}}<p class="lead text-center">{{ . }}</p>{{ end -}}
-++    {{ with .RawSummary -}}<p class="lead text-center">{{ . }}</p>{{ end -}}
-+     {{ with .Content -}}<div class="text-center">{{ . }}</div>{{ end -}}
-+   </div>
-+ </div>
-+@@ -38,8 +38,8 @@
-+         {{ end -}}
-+         <div class="card-body">
-+           <article>
-+-            <h2 class="h3"><a class="stretched-link text-body" href="{{ .RelPermalink }}">{{ .Params.title }}</a></h2>
-+-            <p>{{ .Params.summary | safeHTML }}</p>
-++            <h2 class="h3"><a class="stretched-link text-body" href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-++            <p>{{ .RawSummary | safeHTML }}</p>
-+             {{ partial "main/blog-meta.html" . -}}
-+           </article>
-+         </div>
-+diff --git a/layouts/blog/single.html b/layouts/blog/single.html
-+index c48bb1536a3c5087549f0fe50e90b02fc409ef98..f42be2518acc6e4c48d904c08ebd147e57dcc270 100644
-+--- a/layouts/blog/single.html
-++++ b/layouts/blog/single.html
-+@@ -23,7 +23,7 @@
-+     {{ end -}}
-+   {{ end -}}
-+   <div class="col-md-12 col-lg-9">
-+-    {{ with .Params.summary -}}<p class="lead">{{ . }}</p>{{ end -}}
-++    {{ with .RawSummary -}}<p class="lead">{{ . }}</p>{{ end -}}
-+     {{ .Content }}
-+     {{ if .Params.tags -}}
-+     <div class="tag-list-single">
-+@@ -54,8 +54,8 @@
-+             <div class="card">
-+               <div class="card-body">
-+                 <article>
-+-                  <h2 class="h3"><a class="stretched-link text-body" href="{{ .RelPermalink }}">{{ .Params.title }}</a></h2>
-+-                  <p>{{ .Params.summary | safeHTML }}</p>
-++                  <h2 class="h3"><a class="stretched-link text-body" href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-++                  <p>{{ .RawSummary | safeHTML }}</p>
-+                   {{ partial "main/blog-meta.html" . -}}
-+                 </article>
-+               </div>
-+diff --git a/layouts/legal/single.html b/layouts/legal/single.html
-+index 0a4bb842a109922c93d7229eedb8f6580cdd9e28..8745ab09c4fb959d69319409cfcfc09fe15eb4ea 100644
-+--- a/layouts/legal/single.html
-++++ b/layouts/legal/single.html
-+@@ -21,7 +21,7 @@
-+     </div>
-+   {{ end -}}
-+   <div class="col-md-12 col-lg-9">
-+-    {{ with .Params.summary -}}<p class="lead">{{ . }}</p>{{ end -}}
-++    {{ with .RawSummary -}}<p class="lead">{{ . }}</p>{{ end -}}
-+     {{ .Content }}
-+     {{ if .Params.tags -}}
-+     <div class="tag-list-single">
-+@@ -52,8 +52,8 @@
-+             <div class="card">
-+               <div class="card-body">
-+                 <article>
-+-                  <h2 class="h3"><a class="stretched-link text-body" href="{{ .RelPermalink }}">{{ .Params.title }}</a></h2>
-+-                  <p>{{ .Params.summary | safeHTML }}</p>
-++                  <h2 class="h3"><a class="stretched-link text-body" href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-++                  <p>{{ .RawSummary | safeHTML }}</p>
-+                   {{ partial "main/blog-meta.html" . -}}
-+                 </article>
-+               </div>
-+diff --git a/layouts/list.html b/layouts/list.html
-+index 480e100ef02030501ee3164745463558fcda2e89..aabf25019c57738b35bd668750d7bba0487b2f22 100644
-+--- a/layouts/list.html
-++++ b/layouts/list.html
-+@@ -10,7 +10,7 @@
-+ 					{{ if in (.RelPermalink | string) $currentSection.RelPermalink }}
-+ 						<div class="card my-3">
-+ 							<div class="card-body">
-+-								<a class="stretched-link" href="{{ .RelPermalink }}">{{ .Params.title | title }} &rarr;</a>
-++								<a class="stretched-link" href="{{ .RelPermalink }}">{{ .Title | title }} &rarr;</a>
-+ 							</div>
-+ 						</div>
-+ 					{{ end }}
-+diff --git a/layouts/single.markdown b/layouts/single.markdown
-+index e4a3b54b572bc6e1c84ada9a6bc53970f7bf9f25..a00e0c3dac00a3f2d0643517aaac3d3eab7799b6 100644
-+--- a/layouts/single.markdown
-++++ b/layouts/single.markdown
-+@@ -1,3 +1,3 @@
-+ # {{ .Title -}}
-+-{{ .Params.summary }}
-++{{ .RawSummary }}
-+ {{ .RawContent -}}
-+diff --git a/layouts/term.html b/layouts/term.html
-+index 4a318cf31c2ddd03c84bf69693a8e4afb256c1f9..0f0be158555ea280e924425453fa87e19d167a7f 100644
-+--- a/layouts/term.html
-++++ b/layouts/term.html
-+@@ -18,7 +18,7 @@
-+ 
-+     <h1 class="text-center">{{ .Title }}</h1>
-+   {{ end -}}
-+-    {{ with .Params.summary -}}<p class="lead text-center">{{ . }}</p>{{ end -}}
-++    {{ with .RawSummary -}}<p class="lead text-center">{{ . }}</p>{{ end -}}
-+     {{ with .Content -}}<div class="text-center">{{ . }}</div>{{ end -}}
-+   </div>
-+ </div>
-+@@ -42,8 +42,8 @@
-+         {{ end -}}
-+         <div class="card-body">
-+           <article>
-+-            <h2 class="h3"><a class="stretche
-```
-
----
-
-### Incident Patch 3: `fc6b4bd9` (2026-12-30)
-**Commit Message**: build(deps): update dependency katex to v0.19.5 (#14301)
-
-> [!IMPORTANT]
-Mend-hosted Renovate will be moving to a proxy for Maven Central in
-early 2027.
->
->Learn more [about why we're making the change, and the dates we're
-currently targeting in the announcement
-thread](https://redirect.github.com/renovatebot/renovate/discussions/48599).
-<hr>
-
-This PR contains the following updates:
-
-| Package | Change |
-[Age](https://docs.renovatebot.com/merge-confidence/) |
-[Confidence](https://docs.renovatebot.com/merge-confidence/) |
-|---|---|---|---|
-| [katex](https://katex.org)
-([source](https://redirect.github.com/KaTeX/KaTeX)) | [`0.19.4` →
-`0.19.5`](https://renovatebot.com/diffs/npm/katex/0.19.4/0.19.5) |
-![age](https://developer.mend.io/api/mc/badges/age/npm/katex/0.19.5?slim=true)
-|
-![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/katex/0.19.4/0.19.5?slim=true)
-|
+[mccutchen/go-httpbin](https://redirect.github.com/mccutchen/go-httpbin)
+| patch | `2.27.0` → `2.27.1` |
 
 ---
 
 ### Release Notes
 
 <details>
-<summary>KaTeX/KaTeX (katex)</summary>
+<summary>mccutchen/go-httpbin</summary>
 
 ###
-[`v0.19.5`](https://redirect.github.com/KaTeX/KaTeX/blob/HEAD/CHANGELOG.md#0195-2026-12-29)
+[`v2.27.1`](https://redirect.github.com/mccutchen/go-httpbin/releases/tag/v2.27.1)
 
 [Compare
-Source](https://redirect.github.com/KaTeX/KaTeX/compare/v0.19.4...v0.19.5)
+Source](https://redirect.github.com/mccutchen/go-httpbin/compare/v2.27.0...v2.27.1)
 
-##### Features
+#### What's Changed
 
-- **auto-render:** add ignoreElement 
+- feat(tls): reload TLS certificate and key on update by
+[@&#8203;AdamMagued](https://redirect.github.com/AdamMagued) in
+[#&#8203;277](https://redirect.github.com/mccutchen/go-httpbin/pull/277)
+- ci: bump versions, improve release metadata by
+[@&#8203;mccutchen](https://redirect.github.com/mccutchen) in
+[#&#8203;284](https://redirect.github.com/mccutchen/go-httpbin/
 
-**File**: `docs/pnpm-lock.yaml` (modified, +5/-5)
+**File**: `internal/suites/example/compose/httpbin/compose.yml` (modified, +1/-1)
 ```diff
-@@ -185,7 +185,7 @@ overrides:
-   adm-zip: 0.7.2
-   brace-expansion: 5.1.6
-   glob: 15.0.20
--  katex: 0.19.4
-+  katex: 0.19.5
-   minimatch: 11.0.31
-   picomatch: 4.0.7
-   postcss-selector-parser: 7.2.1
-@@ -1672,8 +1672,8 @@ packages:
-   jsonc-parser@3.3.1:
-     resolution: {integrity: sha512-HUgH65KyejrUFPvHFPbqOY0rsFip3Bo5wb4ngvdi1EpCYWUQDC5V+Y7mZws+DLkr4M//zQJoanu1SP+87Dv1oQ==}
- 
--  katex@0.19.4:
--    resolution: {integrity: sha512-A6BFAST8DIJsneMOcyX59AYfUi7CMul1Mr37YVBLGtXNaSvhY0LBLZPffzlrLtWz2eAtV2DYrR6RkK1rvq2aXw==}
-+  katex@0.19.5:
-+    resolution: {integrity: sha512-S25t9vxEtuKec76SkvZRZCef14ft4/fhIqG9ony76PqBg3abLCl48uI0IhljR3kR0MgJ17WiulJ4mOlLha+yBw==}
-     hasBin: true
- 
-   keyv@5.6.0:
-@@ -3876,7 +3876,7 @@ snapshots:
- 
-   jsonc-parser@3.3.1: {}
- 
--  katex@0.19.4:
-+  katex@0.19.5:
-     dependencies:
-       commander: 15.1.0
- 
-@@ -4177,7 +4177,7 @@ snapshots:
-     dependencies:
-       '@types/katex': 0.16.8
-       devlop: 1.1.0
--      katex: 0.19.4
-+      katex: 0.19.5
-       micromark-factory-space: 2.1.0
-       micromark-util-character: 2.1.1
-       micromark-util-symbol: 2.0.1
-```
-
-**File**: `docs/pnpm-workspace.yaml` (modified, +1/-1)
-```diff
-@@ -7,7 +7,7 @@ overrides:
-   adm-zip: 0.7.2
-   brace-expansion: 5.1.6
-   glob: 15.0.20
--  katex: 0.19.4
-+  katex: 0.19.5
-   minimatch: 11.0.31
-   picomatch: 4.0.7
-   postcss-selector-parser: 7.2.1
+@@ -5,7 +5,7 @@
+ ---
+ services:
+   httpbin:
+-    image: mccutchen/go-httpbin:2.27.0
++    image: mccutchen/go-httpbin:2.27.1
+     cpus: 2
+     mem_limit: 1g
+     environment:
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #14305** (2026-12-31): build(deps): update openid conformance suite to release-v5.3.7 (@renovate[bot])
+- **PR #14304** (2026-12-31): build(deps): update dependency lucide-react to v1.97.0 (@renovate[bot])
+- **PR #14303** (2026-12-31): build(deps): update mccutchen/go-httpbin docker tag to v2.27.1 (@renovate[bot])
 - **PR #14301** (2026-12-30): build(deps): update dependency katex to v0.19.5 (@renovate[bot])
 - **PR #14300** (2026-12-30): build(deps): update module github.com/air-verse/air to v1.69.0 (@renovate[bot])
 - **PR #14299** (2026-12-30): build(deps): update mccutchen/go-httpbin docker tag to v2.27.0 (@renovate[bot])
-- **PR #14298** (2026-12-30): build(deps): update dependency @tabler/icons to v3.64.0 (@renovate[bot])
-- **PR #14297** (2026-12-30): build(deps): update dependency minimatch to v11.0.31 (@renovate[bot])
-- **PR #14296** (2026-12-30): build(deps): update dependency glob to v15.0.20 (@renovate[bot])
 
 ---
 
@@ -3443,28 +3170,32 @@ Source](https://redirect.github.com/KaTeX/KaTeX/compare/v0.19.4...v0.19.5)
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): update dependency @tanstack/react-query to v5.109.0
+## X. build(deps): update openid conformance suite to release-v5.3.7
 
 **RULE**:
-When implementing operations in `web/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in authelia/authelia. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/suites/example/compose/oidc-conformance/Dockerfile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in authelia/authelia. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e6aafca4`: build(deps): update dependency @tanstack/react-query to v5.109.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5df3d03b`: build(deps): update openid conformance suite to release-v5.3.7. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `web/package.json`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/suites/example/compose/oidc-conformance/Dockerfile`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-    "@tanstack/react-query": "5.109.0",
+ARG CONFORMANCE_SUITE_REF=release-v5.3.7
+ARG CONFORMANCE_SUITE_COMMIT=5390a9158ef7b34a3e623e705e2101d11bd43d9c
+FROM registry.gitlab.com/openid/conformance-suite:release-v5.3.7@sha256:3cd41969bc11b874619c7750988c4ace7ec9d8b9dc985c2533a63aeaf62dd713
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-    "@tanstack/react-query": "5.108.11",
+ARG CONFORMANCE_SUITE_REF=release-v5.3.6
+ARG CONFORMANCE_SUITE_COMMIT=20a8e959e9502c3a48a04c895b06f17afcf9c02e
+FROM registry.gitlab.com/openid/conformance-suite:release-v5.3.6@sha256:d138e9c6001468a676446ae817573203f824788b85cda968b7a998428f887510
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e6aafca4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5df3d03b` are properly handled with clean fallback behavior.

@@ -23141,3 +23141,6 @@
 | `CYCLE-2026-12-31-PROJ-EVOLVE` | `2026-12-31T16:27:05.693Z` | `aleo-labs-protocol-snarkos` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-E00DFF79` [Domain D] | Yes (`d4231b13...`) |
 | `CYCLE-20261231-M7O5` | `2026-12-31T16:43:23.093Z` | `meituan-longcat/LongCat-Video-Avatar-1.6` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meituan-longcat-longcat-video-avatar-1.6-learnings.md` | Yes (`69bff271...`) |
 | `CYCLE-20261231-MEGT` | `2026-12-31T16:43:31.901Z` | `komi-store/komi-store` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16816` | Yes (`b686cf48...`) |
+| `CYCLE-20261231-65QA` | `2026-12-31T16:58:53.698Z` | `authelia/authelia` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16817` | Yes (`249797ce...`) |
+| `CYCLE-20261231-8GV8` | `2026-12-31T17:00:41.444Z` | `nex-agi/Nex-N2.6` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16818, Rule 16819` | Yes (`ec3cf901...`) |
+| `CYCLE-2026-12-31-PROJ-EVOLVE` | `2026-12-31T17:01:24.177Z` | `hf-nex-agi-nex-n2.6` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-I-1B28926F` [Domain I] | Yes (`8a79391b...`) |

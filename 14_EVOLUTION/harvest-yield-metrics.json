@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T16:43:31.916Z",
-  "total_cycles_completed": 21690,
-  "total_learnings_persisted": 21690,
-  "total_rules_promoted": 18184,
+  "last_updated": "2026-12-31T17:00:41.458Z",
+  "total_cycles_completed": 21692,
+  "total_learnings_persisted": 21692,
+  "total_rules_promoted": 18187,
   "history": [
-    {
-      "timestamp": "2026-12-30T20:15:18.082Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T20:33:29.277Z",
-      "repository": "speridlabs/idol",
-      "learningId": "learn-huggingface-speridlabs-idol",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-30T20:33:32.167Z",
       "repository": "flox/flox",
@@ -1403,6 +1389,20 @@
       "repository": "komi-store/komi-store",
       "learningId": "learn-github-komi-store-komi-store",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T16:58:53.712Z",
+      "repository": "authelia/authelia",
+      "learningId": "learn-github-authelia-authelia",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T17:00:41.458Z",
+      "repository": "nex-agi/Nex-N2.6",
+      "learningId": "learn-huggingface-nex-agi-nex-n2-6",
+      "promotedRulesCount": 2,
       "status": "PROMOTED"
     }
   ]

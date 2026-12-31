@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261229-X951",
-    "timestamp": "2026-12-29T16:48:37.765Z",
-    "repository": "goose3/goose3",
-    "learningId": "learn-github-goose3-goose3",
-    "contentHash": "7ba31e9ae567f33c915bcdf1f4168b87f9eba064ae0f9c686626c50d18754903",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-XDBA",
-    "timestamp": "2026-12-29T16:48:43.174Z",
-    "repository": "beclab/Olares",
-    "learningId": "learn-github-beclab-olares",
-    "contentHash": "0c9fca8672444e855393faee55182e78b2c136bfec6c0662901687d0f5bd853c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261229-XHL3",
     "timestamp": "2026-12-29T16:48:48.711Z",
     "repository": "tursodatabase/turso",
@@ -7492,6 +7462,36 @@
     "contentHash": "b686cf48448d574b22acf026c4a713ac2bd72dcfb3475015df4c52443df7af31",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-65QA",
+    "timestamp": "2026-12-31T16:58:53.698Z",
+    "repository": "authelia/authelia",
+    "learningId": "learn-github-authelia-authelia",
+    "contentHash": "249797ce8b85f65d35d9fffa34a2a6b01c6fcba015179fefbeed55a1c8fddea6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-8GV8",
+    "timestamp": "2026-12-31T17:00:41.444Z",
+    "repository": "nex-agi/Nex-N2.6",
+    "learningId": "learn-huggingface-nex-agi-nex-n2-6",
+    "contentHash": "ec3cf90129237a990a89ed8bb57760e9d7c930665be35fc66b25f255740cc160",
+    "status": "VERIFIED",
+    "promotedRulesCount": 2,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

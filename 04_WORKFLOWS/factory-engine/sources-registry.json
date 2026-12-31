@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-31T16:43:35.953Z",
-    "lastVerified": "2026-12-31T16:43:35.953Z",
+    "lastChecked": "2026-12-31T17:00:46.114Z",
+    "lastVerified": "2026-12-31T17:00:46.114Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -281,9 +281,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-31T15:47:21.744Z",
+    "lastChecked": "2026-12-31T16:58:47.660Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-31T15:47:21.744Z"
+    "lastVerified": "2026-12-31T16:58:47.660Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -2402,12 +2402,12 @@
     "officialUrl": "https://github.com/authelia/authelia",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-31T07:17:36.859Z",
-    "lastVerified": "2026-12-31T07:17:36.859Z",
+    "lastChecked": "2026-12-31T16:58:51.313Z",
+    "lastVerified": "2026-12-31T16:58:51.313Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-authelia-authelia",
-    "contentHash": "545514c143fa9bef3a5ee702386600127a29f479bc7a324df0fba6433ec8eabe",
+    "contentHash": "249797ce8b85f65d35d9fffa34a2a6b01c6fcba015179fefbeed55a1c8fddea6",
     "promotedRulesCount": 1,
     "recentFixesCount": 3,
     "closedIssuesCount": 2,
@@ -3905,9 +3905,9 @@
   "neural-maze-ava-whatsapp-agent-course": {
     "name": "ava-whatsapp-agent-course",
     "officialUrl": "https://github.com/neural-maze/ava-whatsapp-agent-course",
-    "lastChecked": "2026-12-30T03:30:48.603Z",
+    "lastChecked": "2026-12-31T16:58:45.155Z",
     "revisionIdentifier": "338fd687",
-    "lastVerified": "2026-12-30T03:30:48.603Z"
+    "lastVerified": "2026-12-31T16:58:45.155Z"
   },
   "svenstaro-miniserve": {
     "name": "miniserve",
@@ -6089,9 +6089,9 @@
   "brianegan-flutter_architecture_samples": {
     "name": "flutter_architecture_samples",
     "officialUrl": "https://github.com/brianegan/flutter_architecture_samples",
-    "lastChecked": "2026-12-27T12:41:01.594Z",
+    "lastChecked": "2026-12-31T16:58:37.653Z",
     "revisionIdentifier": "d898d132",
-    "lastVerified": "2026-12-27T12:41:01.594Z"
+    "lastVerified": "2026-12-31T16:58:37.653Z"
   },
   "kcl-lang-kcl": {
     "name": "kcl",
@@ -6151,9 +6151,9 @@
   "cycloidio-terracognita": {
     "name": "terracognita",
     "officialUrl": "https://github.com/cycloidio/terracognita",
-    "lastChecked": "2026-12-30T06:40:45.375Z",
+    "lastChecked": "2026-12-31T16:58:40.206Z",
     "revisionIdentifier": "802bd4b5",
-    "lastVerified": "2026-12-30T06:40:45.375Z"
+    "lastVerified": "2026-12-31T16:58:40.206Z"
   },
   "netflix-dynomite": {
     "name": "dynomite",
@@ -6406,9 +6406,9 @@
   "silasmarvin-lsp-ai": {
     "name": "lsp-ai",
     "officialUrl": "https://github.com/SilasMarvin/lsp-ai",
-    "lastChecked": "2026-12-29T15:48:10.673Z",
+    "lastChecked": "2026-12-31T16:58:32.693Z",
     "revisionIdentifier": "1e910a8c",
-    "lastVerified": "2026-12-29T15:48:10.673Z"
+    "lastVerified": "2026-12-31T16:58:32.693Z"
   },
   "hf-google-vit-base-patch16-224": {
     "name": "google/vit-base-patch16-224",
@@ -14685,6 +14685,23 @@
     "learningId": "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6",
     "contentHash": "69bff271c61daaa571cb9e905949f5a5f355d5294b039a84156cf7a6ed304fe4",
     "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-nex-agi-nex-n2.6": {
+    "name": "nex-agi/Nex-N2.6",
+    "officialUrl": "https://huggingface.co/nex-agi/Nex-N2.6",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-31T16:58:35.472Z",
+    "lastVerified": "2026-12-31T16:58:35.472Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-nex-agi-nex-n2-6",
+    "contentHash": "ec3cf90129237a990a89ed8bb57760e9d7c930665be35fc66b25f255740cc160",
+    "promotedRulesCount": 2,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-31T16:43:31.919Z",
+  "last_updated": "2026-12-31T17:00:41.463Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -19221,14 +19221,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nex-agi-nex-n2-6",
-      "content_hash": "e987fd472d0969a317f61a26a1f6caf57292255eb72d43a3142af3cf3be6b994",
-      "verified_at": "2026-12-23T10:36:04.448Z",
+      "content_hash": "ec3cf90129237a990a89ed8bb57760e9d7c930665be35fc66b25f255740cc160",
+      "verified_at": "2026-12-31T17:00:41.462Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T10:36:04.448Z"
+      "last_updated": "2026-12-31T17:00:41.462Z"
     },
     "maxwell-model/Maxwell-V1-Flash": {
       "repository": "maxwell-model/Maxwell-V1-Flash",
@@ -23556,14 +23556,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-authelia-authelia",
-      "content_hash": "545514c143fa9bef3a5ee702386600127a29f479bc7a324df0fba6433ec8eabe",
-      "verified_at": "2026-12-31T07:17:39.644Z",
+      "content_hash": "249797ce8b85f65d35d9fffa34a2a6b01c6fcba015179fefbeed55a1c8fddea6",
+      "verified_at": "2026-12-31T16:58:53.716Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-31T07:17:39.644Z"
+      "last_updated": "2026-12-31T16:58:53.716Z"
     },
     "ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF": {
       "repository": "ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",

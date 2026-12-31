@@ -2,9 +2,9 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-31T16:27:05.687Z",
+  "updated_at": "2026-12-31T17:01:24.171Z",
   "statistics": {
-    "total_nodes": 1332,
+    "total_nodes": 1333,
     "total_edges": 458,
     "domain_distribution": {
       "D": 617,
@@ -17,7 +17,7 @@
       "F": 86,
       "B": 20,
       "E": 3,
-      "I": 29,
+      "I": 30,
       "C": 2,
       "A": 1
     },
@@ -29681,6 +29681,28 @@
       ],
       "created_at": "2026-12-31T16:27:05.687Z",
       "updated_at": "2026-12-31T16:27:05.687Z"
+    },
+    "DOM-I-1B28926F": {
+      "id": "DOM-I-1B28926F",
+      "domain": "I",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Hallucinated Tool Calls Outside Active Request Schemas (BUG-NEX-02)",
+      "summary": "Soft attention over undefined tools in the pre-trained weights without strict schema masking and negative tool-suppression checkpoints in th -> Autonomous agent systems must enforce deterministic tool verification guards on the gateway side, coupled with checkpoint-replay fine-tuning",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-nex-agi-nex-n2.6/hf-nex-agi-nex-n2.6-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-31T17:00:46.338Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-nex-agi-nex-n2.6)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "I",
+        "Content & Information Intelligence"
+      ],
+      "created_at": "2026-12-31T17:01:24.171Z",
+      "updated_at": "2026-12-31T17:01:24.171Z"
     }
   },
   "edges": [

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T16:43:40.255Z",
+  "last_updated": "2026-12-31T17:01:39.115Z",
   "directives": [
     {
       "id": "CD-001",
@@ -204183,11 +204183,11 @@
       "domain_letter": "I"
     },
     {
-      "id": "CD-MKWU",
+      "id": "CD-9PD6",
       "directive_title": "graph): clear rebuild stale names and skip unchanged resolution sweeps",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-MKWU-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-9PD6-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-31",
@@ -210835,6 +210835,66 @@
       "source_repo": "zvec-ai-zvec-grep",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-B04D36-graph-clear-rebuild-stale-names-and-skip.md",
+      "staged_date": "2026-12-31"
+    },
+    {
+      "id": "CD-9MQM",
+      "directive_title": "build(deps): update openid conformance suite to release-v5.3.7",
+      "source_repo": "authelia-authelia-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-9MQM-build-deps-update-openid-conformance-suite-to-release-v5-3-7.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-31",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-A2E815",
+      "directive_title": "Autoregressive Repetitive Reasoning Lockup Under FP8 Activation Jitter (BUG-NEX-01)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-nex-agi-nex-n2.6",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-A2E815-autoregressive-repetitive-reasoning-lock.md",
+      "staged_date": "2026-12-31"
+    },
+    {
+      "id": "CD-9EEK",
+      "directive_title": "Selective FP8 Precision Exclusion for Hybrid SSM/Attention Architectures",
+      "source_repo": "hf-nex-agi-nex-n2.6-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-9EEK-selective-fp8-precision-exclusion-for-hybrid-ssm-attention-architectures.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-31",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-9EEL",
+      "directive_title": "Multi-Sentinel EOS Token Termination Barrier for Agentic Tool Invocation",
+      "source_repo": "hf-nex-agi-nex-n2.6-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-9EEL-multi-sentinel-eos-token-termination-barrier-for-agentic-tool-invocation.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-31",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-C9E20D",
+      "directive_title": "build(deps): update openid conformance suite to release-v5.3.7",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "authelia-authelia",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-C9E20D-build-deps-update-openid-conformance-sui.md",
+      "staged_date": "2026-12-31"
+    },
+    {
+      "id": "CD-REV-0E54FA",
+      "directive_title": "graph): clear rebuild stale names and skip unchanged resolution sweeps",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-0E54FA-graph-clear-rebuild-stale-names-and-skip.md",
       "staged_date": "2026-12-31"
     }
   ]

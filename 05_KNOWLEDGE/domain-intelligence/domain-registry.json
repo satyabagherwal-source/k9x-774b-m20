@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T16:43:40.643Z",
-  "total_records": 5116,
+  "last_updated": "2026-12-31T17:01:39.674Z",
+  "total_records": 5119,
   "domains": {
     "A": {
       "total": 66,
@@ -2046,7 +2046,7 @@
       ]
     },
     "G": {
-      "total": 742,
+      "total": 744,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2789,7 +2789,9 @@
         "domain_intelligence-architecture-intelligence-lapce-lapce-core-invariants",
         "domain_intelligence-architecture-intelligence-lapce-lapce-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-burner22-numbat-core-invariants",
-        "domain_intelligence-architecture-intelligence-hf-burner22-numbat-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-hf-burner22-numbat-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-nex-agi-nex-n2-6-core-invariants",
+        "domain_intelligence-architecture-intelligence-hf-nex-agi-nex-n2-6-learnings-core-invariants"
       ]
     },
     "H": {
@@ -4210,7 +4212,7 @@
       ]
     },
     "I": {
-      "total": 305,
+      "total": 306,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -4516,7 +4518,8 @@
         "domain_intelligence-content-information-intelligence-rehypejs-rehype-learnings-core-invariants",
         "domain_intelligence-content-information-intelligence-remarkjs-remark-core-invariants",
         "domain_intelligence-content-information-intelligence-remarkjs-remark-learnings-core-invariants",
-        "domain_intelligence-content-information-intelligence-mahmud0808-teledrive-core-invariants"
+        "domain_intelligence-content-information-intelligence-mahmud0808-teledrive-core-invariants",
+        "DOM-I-1B28926F"
       ]
     },
     "J": {
@@ -26287,8 +26290,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "383ee66f6b5c51bda5b07ebe990847626a31e609cf7422e7997017c9512b8e28",
-      "created_at": "2026-12-31T16:43:40.643Z"
+      "content_hash": "a1019f06fbc7e629f1f047d50de6c15debdc53bbcc4bbacd65d1e7293191524c",
+      "created_at": "2026-12-31T17:01:39.674Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -89260,8 +89263,8 @@
       "title": "Content & Information Intelligence: authelia/authelia Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-authelia-authelia-content-information-intelligence-authelia-authelia-core-invari.md",
       "repository": "authelia/authelia",
-      "content_hash": "b8f6d8dae9de5abae87e351372fac362de5847b803d438494825b2572aff5d6e",
-      "created_at": "2026-12-31T07:17:40.947Z"
+      "content_hash": "008477675379bb5e0fedc7e1c89bb80fe8ed7ec96a19740e9474f327bdbf27a5",
+      "created_at": "2026-12-31T16:58:54.731Z"
     },
     "domain_intelligence-content-information-intelligence-authelia-authelia-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-authelia-authelia-learnings-core-invariants",
@@ -89269,8 +89272,8 @@
       "title": "Content & Information Intelligence: authelia-authelia-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-authelia-authelia-learnings-content-information-intelligence-authelia-authelia-l.md",
       "repository": "authelia-authelia-learnings",
-      "content_hash": "0c71377cfc4432fbdf1d4de91f9ab43e04ac6fadec1b0eac426f70f498e9a034",
-      "created_at": "2026-12-31T07:17:55.977Z"
+      "content_hash": "121ce115c363b69f9ee1fdb3f55d895a1b1bf12dfadb5028dc07a8ac979bd83f",
+      "created_at": "2026-12-31T17:01:36.261Z"
     },
     "domain_intelligence-design-intelligence-nomic-ai-nomic-embed-text-v1-5-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-nomic-ai-nomic-embed-text-v1-5-core-invariants",
@@ -93508,6 +93511,58 @@
       "repository": "komi-store-komi-store-learnings",
       "content_hash": "629d16a74bbcee07867aeaa726533e466d75a5034982034ef4cf0af6323a8fd4",
       "created_at": "2026-12-31T16:43:38.218Z"
+    },
+    "domain_intelligence-architecture-intelligence-nex-agi-nex-n2-6-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-nex-agi-nex-n2-6-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: nex-agi/Nex-N2.6 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-nex-agi-nex-n2-6-architecture-intelligence-nex-agi-nex-n2-6-core-invariants.md",
+      "repository": "nex-agi/Nex-N2.6",
+      "content_hash": "8767f4db36e7449ffdc83e905ce51c62011a2b02599b0c46f09932063c4f6538",
+      "created_at": "2026-12-31T17:00:42.289Z"
+    },
+    "DOM-I-1B28926F": {
+      "record_id": "DOM-I-1B28926F",
+      "domain_letter": "I",
+      "domain_id": "content_information",
+      "domain_name": "Content & Information Intelligence",
+      "secondary_domains": [],
+      "title": "Hallucinated Tool Calls Outside Active Request Schemas (BUG-NEX-02)",
+      "content": "Autonomous agent systems must enforce deterministic tool verification guards on the gateway side, coupled with checkpoint-replay fine-tuning to reach 100% adherence.",
+      "content_hash": "8a79391b4a785c6650736141d0e347b56a6111683ae9eee1382269f99a125e72",
+      "summary": "Soft attention over undefined tools in the pre-trained weights without strict schema masking and negative tool-suppression checkpoints in th -> Autonomous agent systems must enforce deterministic tool verification guards on the gateway side, coupled with checkpoint-replay fine-tuning",
+      "provenance": {
+        "source_uri": "project://hf-nex-agi-nex-n2.6/hf-nex-agi-nex-n2.6-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-31T17:00:46.338Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-nex-agi-nex-n2.6)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`README.md` benchmark disclosures:"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-31T17:01:24.089Z"
+    },
+    "domain_intelligence-architecture-intelligence-hf-nex-agi-nex-n2-6-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-hf-nex-agi-nex-n2-6-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: hf-nex-agi-nex-n2.6-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-nex-agi-nex-n2-6-learnings-architecture-intelligence-hf-nex-agi-nex-n2-6-lear.md",
+      "repository": "hf-nex-agi-nex-n2.6-learnings",
+      "content_hash": "312e61328b7d7432f481e67b2b0af3dba00c96d112ff352f453c62ba5ad16183",
+      "created_at": "2026-12-31T17:01:26.125Z"
     }
   }
 }
