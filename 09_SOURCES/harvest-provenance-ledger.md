@@ -23090,3 +23090,6 @@ Every entry in this ledger must capture:
 | `learn-github-embassy-rs-embassy` | `https://github.com/embassy-rs/embassy` | `210c6ec7` | Multi-dimensional audit evidence | 2026-12-31T07:52:38.310Z |
 | `learn-github-databendlabs-databend` | `https://github.com/databendlabs/databend` | `186f38ba` | Multi-dimensional audit evidence | 2026-12-31T07:52:52.713Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `59843775` | Multi-dimensional audit evidence | 2026-12-31T07:52:54.354Z |
+| `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `1f83a976` | Multi-dimensional audit evidence | 2026-12-31T08:08:55.767Z |
+| `learn-huggingface-minimaxai-minimax-h3-image` | `https://huggingface.co/MiniMaxAI/MiniMax-H3-Image` | `hf-minimax` | Multi-dimensional audit evidence | 2026-12-31T08:16:01.148Z |
+| `learn-dom-f-63728ae0` | `project://hf-minimaxai-minimax-h3-image` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-image-learnings.md` | 2026-12-31T08:16:36.378Z |

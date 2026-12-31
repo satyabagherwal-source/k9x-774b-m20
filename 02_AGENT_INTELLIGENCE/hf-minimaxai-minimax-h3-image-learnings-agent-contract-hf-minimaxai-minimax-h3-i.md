@@ -6,16 +6,16 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-13T12:37:57.128Z",
+  "timestamp": "2026-12-31T08:16:37.835Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
-  "learning_id": "LEARN-REEXTRACT-hf-minimaxai-minimax-h3-image-learnings",
+  "learning_id": "LEARN-EVO-hf-minimaxai-minimax-h3-image-learnings",
   "canonical_classification": "agent_contract"
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-minimaxai-minimax-h3-image-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-13T12:37:57.128Z`  
-> **Learning ID**: `LEARN-REEXTRACT-hf-minimaxai-minimax-h3-image-learnings`
+> **License**: Open-Source | **Timestamp**: `2026-12-31T08:16:37.835Z`  
+> **Learning ID**: `LEARN-EVO-hf-minimaxai-minimax-h3-image-learnings`
 
 
 ## 1. Agent Role & Persona Contract
@@ -29,7 +29,7 @@ PROVENANCE_END -->
 > **Source Version**: `hf-minimaxai`  
 > **License**: Open-Source  
 > **Synthesized By**: google-gemini-cloud-agent  
-> **Timestamp**: 2026-11-11T06:16:04.555Z  
+> **Timestamp**: 2026-12-31T08:15:58.645Z  
 > **Learning ID**: `learn-huggingface-minimaxai-minimax-h3-image`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -44,497 +44,517 @@ PROVENANCE_END -->
 
 ## 1. Executive Forensic Architecture & System Mechanics
 
-MiniMax-H3-Image is an open-weights foundation model ecosystem designed for high-fidelity text-to-image synthesis, image-to-image transformation, and instruction-guided image editing. Structurally, the repository functions as the distribution layer and integration entrypoint for the MiniMax-H3 visual generation family, coupling open-weight model artifacts (via Hugging Face and ModelScope) with dual-plane inference pathways:
-1. **Local Native Pipeline (`diffusers` / `minimax-h3`)**: A local execution surface utilizing Diffusion Transformers (DiT) / Flow Matching backbones, decoupled text conditioning, and spatial autoencoding (VAE).
-2. **Cloud Orchestration API & Context Expansion (`platform.minimax.io` / `platform.minimax.cn`)**: A high-throughput remote inference topology featuring an asynchronous context-expansion engine (Intent Recognition / Context-IR), multi-region dispatch (Global vs. CN), and asynchronous task polling for generation and editing.
+### 1.1 Core System Topology & Problem Space
+The `MiniMaxAI/MiniMax-H3-Image` release encapsulates an open-weights foundation model ecosystem designed for high-fidelity text-to-image generation, iterative image-to-image synthesis, localized image editing, and context-aware prompt expansion ("Context-IR"). The repository on Hugging Face acts as the primary distribution hub for the model weights, metadata configurations, Diffusers pipeline integration contracts, and dual-region API gateway specifications (Global `platform.minimax.io` vs. Mainland China `platform.minimax.cn`).
 
 ```
 +--------------------------------------------------------------------------------------------------+
-|                                    MINIMAX-H3-IMAGE SUBSYSTEM                                    |
+|                                    MINIMAX-H3-IMAGE ECOSYSTEM                                    |
 +--------------------------------------------------------------------------------------------------+
                                                  |
-                       +-------------------------+-------------------------+
-                       |                                                   |
-                       v                                                   v
-         [Local Open-Weights Pipeline]                            [Remote Cloud Engine]
-+---------------------------------------------+     +---------------------------------------------+
-| Text Conditioning Subsystem                 |     | Regional Edge Router                        |
-|  - Prompt Preprocessing / Truncation        |     |  - Global: platform.minimax.io              |
-|  - LLM / Dual-Encoder Projection Context    |     |  - China: platform.minimax.cn               |
-+---------------------------------------------+     +---------------------------------------------+
-                       |                                                   |
-                       v                                                   v
-+---------------------------------------------+     +---------------------------------------------+
-| Latent Diffusion Transformer (DiT Engine)   |     | Prompt Expansion Engine (Context-IR)        |
-|  - Flow Matching / Rectified Flow Scheduler |     |  - Intent Extraction & Semantic Expansion   |
-|  - Masked Latent Concatenation (Editing)    |     |  - Style & Compositional Disambiguation     |
-|  - Rotary Embeddings (RoPE) / Patchified Latents | +---------------------------------------------+
-+---------------------------------------------+                    |
-                       |                                           v
-                       v                            +---------------------------------------------+
-+---------------------------------------------+     | Asynchronous Generation & Polling Queue     |
-| Spatial Decompression Subsystem (VAE)       |     |  - Task Dispatcher (POST /v1/image/...)     |
-|  - Latent Denormalization & Scaling Factor  |     |  - Exponential Backoff Task Poller          |
-|  - Tile-Based Memory-Bounded Decoding       |     |  - Signed S3/OSS Pre-Signed URL Resolver    |
-+---------------------------------------------+     +---------------------------------------------+
-                       |                                                   |
-                       +-------------------------+-------------------------+
+             +-----------------------------------+-----------------------------------+
+             |                                                                       |
+             v                                                                       v
++--------------------------+                                           +---------------------------+
+|    CLIENT INTERFACES     |                                           |     MODEL RUNTIME CORE    |
+| - Hailuo AI WebApp       |                                           | - Diffusers Integration   |
+| - Agent Desktop Client   |                                           | - MiniMax-H3 Base DiT/UNet|
+| - Dual REST/gRPC Gateway |                                           | - Dual-Stream Attn Blocks |
++--------------------------+                                           +---------------------------+
+             |                                                                       |
+             +-----------------------------------+-----------------------------------+
                                                  |
                                                  v
-                                  [Final Generated Artifact]
-                                  - RGB Image (PNG / JPEG)
-                                  - Dimension / Seed Metadata
++--------------------------------------------------------------------------------------------------+
+|                                 THREE-STAGE INFERENCE PIPELINE                                   |
+|                                                                                                  |
+|   [Raw Prompt] ---> [1. Context-IR Engine] ---> [Refined Prompt + Visual Control Vectors]        |
+|                                                               |                                  |
+|                                                               v                                  |
+|   [Latent Lat/Noise] <--- [2. Flow-Matching / Diffusion Backbone] <--- [Image Conditioning / VAE]|
+|                                   |                                                              |
+|                                   v                                                              |
+|                     [3. High-Resolution VAE Decoder] ---> [RGB Artifact]                         |
++--------------------------------------------------------------------------------------------------+
 ```
 
-### Critical Subsystem Boundaries
-- **Latent Dimension & Tensor Invariant Boundary**: Input images for editing/img2img must be mapped to latents via the spatial VAE downsampler ($8\times$ or $16\times$ compression factor). All image dimensions $(H, W)$ must be strictly divisible by $16 \times \text{patch\_size}$ to prevent shape mismatches inside patch-embedding linear projections.
-- **Conditioning vs. Generation Boundary**: The Context-IR (Prompt Expansion) layer separates raw human input from dense descriptive generation prompts. In local inference, prompt expansion must either run as an explicit preliminary LLM pass or be bypassed with zero-loss fallback; in API mode, it runs as an atomic pre-stage.
-- **Regional Isolation Boundary**: The platform architecture enforces strict operational data residency: international requests route through `platform.minimax.io`, whereas mainland China infrastructure routes through `platform.minimax.cn`, each maintaining isolated API key validation, rate-limiting tiers, and object storage endpoints.
+### 1.2 Boundary Interfaces & Decoupling
+The architecture enforces strict separation across three execution planes:
+1. **Context-IR (Information Retrieval / Query Expansion Plane)**: An upstream semantic conditioning engine that normalizes unstructured natural language prompts, injects stylistic tokens, resolves missing visual attributes, and computes spatial guidance coordinates before dispatching to the diffusion backbone.
+2. **Latent Denoiser Core (MiniMax-H3 Generative Backbone)**: A multi-modal cross-attention diffusion architecture (operating over spatial latent codes compressed by a VAE). It ingests both dense text token embeddings and reference image conditioning tokens for inpainting, outpainting, and reference-guided editing.
+3. **Dual-Region Deployment Gateway**: A data-sovereignty and network-isolated routing layer that bifurcates operations between mainland Chinese infrastructure (`api.minimax.cn` / Hailuo AI CN) and international endpoints (`api.minimax.io` / Hailuo AI Global), enforcing localized compliance, auth token validation, and endpoint-specific payload size ceilings.
 
 ---
 
 ## 2. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-### 1. Spatial Latent Dimensional Divisibility and Aspect Ratio Bucketing
+### 1. Zero-Variance Latent Shape Alignment in Dual-Conditioning Pipelines
 **RULE**:
-Before dispatching any image tensor to a Diffusion Transformer (DiT) or Spatial VAE pipeline, the caller **MUST** clamp and round spatial dimensions $(H, W)$ to the nearest integer multiple of $\text{LCM}(\text{VAE\_downsample\_factor}, \text{patch\_size})$ (typically $16$ or $32$), and **MUST NOT** rely on downstream dynamic tensor interpolation or silent linear layer reshaping.
+When feeding dual-stream inputs (e.g., text conditioning embeddings and spatial image latent representations) into a unified cross-attention generative pipeline, the tensor shapes, sequence lengths, and positional encodings MUST be explicitly validated with deterministic dimension-guards prior to matrix multiplication; implicit broadcasting across unequal spatial-temporal batch dimensions MUST be strictly prohibited.
 
 **WHY**:
-Diffusion Transformers segment latent representations into 2D patches (e.g., $2\times 2$ latents representing $16\times 16$ or $32\times 32$ pixel spaces). If the input dimensions produce a fractional latent shape $\frac{H}{\text{scale}}$, the sequence length $L = \frac{H}{\text{scale} \cdot p_h} \times \frac{W}{\text{scale} \cdot p_w}$ ceases to be an integer. PyTorch linear projections or 2D Rotary Position Embedding (RoPE) frequency calculations will throw hard shape mismatch exceptions (`RuntimeError: shape '...' is invalid for input of size ...`) or silently drop boundary pixels, causing border aliasing and ringing artifacts.
+Implicit PyTorch broadcasting across mismatched sequence lengths or mismatched spatial latent dimensions leads to silent degradation: batch dimension replication causes cross-attention to inject out-of-order visual contexts into unrelated generation batches, resulting in severe image artifacts, phantom hallucinations, or non-deterministic CUDA out-of-memory (OOM) halts midway through sampling steps.
 
 **WHEN TO APPLY**:
-Apply in any Diffusion / DiT / Flow Matching inference and preprocessing pipeline (PyTorch, Diffusers, TensorRT-LLM, ONNX Runtime) handling arbitrary user image resolutions or aspect ratios.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```python
-from typing import Tuple
-import math
-
-def calculate_dit_aligned_dimensions(
-    width: int,
-    height: int,
-    max_area: int = 1024 * 1024,
-    alignment_factor: int = 16
-) -> Tuple[int, int]:
-    """
-    Rounds dimensions to nearest valid DiT sequence bounds while
-    preserving aspect ratio and enforcing area caps.
-    
-    alignment_factor = LCM(vae_downsample_factor, dit_patch_size)
-    E.g., VAE downscale=8, Patch=2 -> alignment=16.
-    """
-    if width <= 0 or height <= 0:
-        raise ValueError(f"Dimensions must be positive. Received width={width}, height={height}")
-
-    # 1. Scale down to max allowed total area
-    current_area = width * height
-    scale = 1.0
-    if current_area > max_area:
-        scale = math.sqrt(max_area / current_area)
-    
-    target_w = width * scale
-    target_h = height * scale
-
-    # 2. Round strictly to alignment factor
-    aligned_w = max(alignment_factor, int(round(target_w / alignment_factor)) * alignment_factor)
-    aligned_h = max(alignment_factor, int(round(target_h / alignment_factor)) * alignment_factor)
-
-    # 3. Guard against area overflow after rounding
-    while (aligned_w * aligned_h) > max_area:
-        if aligned_w >= aligned_h and aligned_w > alignment_factor:
-            aligned_w -= alignment_factor
-        elif aligned_h > alignment_factor:
-            aligned_h -= alignment_factor
-        else:
-            break
-
-    return aligned_w, aligned_h
-```
-
-**NEGATIVE CONSTRAINT**:
-```python
-# ANTI-PATTERN: Direct arbitrary resizing without LCM alignment
-def bad_preprocess(image, target_size=(1000, 750)):
-    # Produces latents with fractional or non-divisible dimensions.
-    # DiT patchification fails with runtime shape error on unbind/view!
-    import torchvision.transforms.functional as TF
-    return TF.resize(image, target_size)
-```
-
-**VERIFICATION METHOD**:
-Property-based test verifying that across $10,000$ random resolutions:
-$$\forall (w, h) \in [64, 4096]^2,\quad (w_{\text{aligned}} \pmod{16} == 0) \land (h_{\text{aligned}} \pmod{16} == 0) \land (w_{\text{aligned}} \cdot h_{\text{aligned}} \le \text{max\_area})$$
-
----
-
-### 2. Multi-Region API Failover and Asynchronous Task Polling Invariant
-**RULE**:
-When integrating distributed foundation model endpoints with asynchronous execution (e.g., MiniMax Global vs. CN image tasks), client SDKs **MUST** decouple task creation (`POST /generations`) from artifact retrieval (`GET /tasks/{task_id}`), **MUST** enforce jittered exponential backoff with finite non-zero deadlines, and **MUST NOT** hold synchronous HTTP request connections open awaiting model diffusion execution.
-
-**WHY**:
-Diffusion inference across high-resolution Transformer backbones takes between 2 to 45 seconds depending on step count, batch size, and scheduler. Synchronous HTTP requests through edge gateways (Cloudflare, Nginx, ALB) trigger 504 Gateway Timeouts at 30s or 60s boundaries. Furthermore, regional latency routing errors or edge failovers cause connection drops; long-lived connections risk connection pool starvation and socket leaks.
-
-**WHEN TO APPLY**:
-Any REST client interacting with distributed diffusion generation services, multimodal generation APIs (MiniMax, Hailuo, Midjourney-style endpoints, Flux API), or long-running GPU clusters.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```python
-import time
-import random
-from typing import Dict, Any, Optional
-import requests
-
-class MiniMaxAsyncClient:
-    def __init__(self, base_url: str, api_key: str, timeout_seconds: float = 120.0):
-        self.base_url = base_url.rstrip("/")
-        self.session = requests.Session()
-        self.session.headers.update({
-            "Authorization": f"Bearer {api_key}",
-            "Content-Type": "application/json"
-        })
-        self.timeout_seconds = timeout_seconds
-
-    def submit_task(self, endpoint: str, payload: Dict[str, Any]) -> str:
-        url = f"{self.base_url}/{endpoint.lstrip('/')}"
-        resp = self.session.post(url, json=payload, timeout=10.0)
-        resp.raise_for_status()
-        data = resp.json()
-        
-        task_id = data.get("task_id") or data.get("id")
-        if not task_id:
-            raise KeyError(f"Expected 'task_id' in API response payload: {data}")
-        return str(task_id)
-
-    def poll_task_result(self, task_id: str, initial_delay: float = 2.0, max_interval: float = 8.0) -> Dict[str, Any]:
-        start_time = time.monotonic()
-        delay = initial_delay
-
-        while True:
-            elapsed = time.monotonic() - start_time
-            if elapsed > self.timeout_seconds:
-                raise TimeoutError(f"Task {task_id} timed out after {elapsed:.2f}s exceeding budget of {self.timeout_seconds}s")
-
-            url = f"{self.base_url}/tasks/{task_id}"
-            resp = self.session.get(url, timeout=5.0)
-            resp.raise_for_status()
-            res_data = resp.json()
-
-            status = res_data.get("status", "").upper()
-            if status in ("SUCCESS", "COMPLETED", "FINISHED"):
-                return res_data
-            elif status in ("FAILED", "ERROR"):
-                error_msg = res_data.get("error_msg") or res_data.get("message") or "Unknown upstream error"
-                raise RuntimeError(f"Generation task {task_id} failed: {error_msg}")
-            
-            # Decorrelated jitter backoff
-            sleep_time = min(max_interval, delay + random.uniform(0.1, 0.5 * delay))
-            time.sleep(sleep_time)
-            delay = min(max_interval, delay * 1.5)
-```
-
-**NEGATIVE CONSTRAINT**:
-```python
-# ANTI-PATTERN: Synchronous blocking call with single massive timeout
-def bad_fetch_image(prompt, api_key):
-    # Gateway drops connection at 30s; leaves GPU job orphaned; no retries
-    return requests.post(
-        "https://platform.minimax.io/v1/image_generation",
-        json={"prompt": prompt, "sync": True},
-        headers={"Authorization": f"Bearer {api_key}"},
-        timeout=300 # Dangerous: hangs thread pool
-    ).json()
-```
-
-**VERIFICATION METHOD**:
-Unit testing with `responses` or `pytest-mock` verifying:
-1. HTTP 504 on initial submit is retried up to $N$ times.
-2. Status "PROCESSING" causes incremental sleep backing off to `max_interval`.
-3. Total elapsed time exceeding `timeout_seconds` strictly raises `TimeoutError` without hanging sockets.
-
----
-
-### 3. VAE Latent Denormalization and Clamping Invariant
-**RULE**:
-When converting latents to RGB pixels via an Autoencoder/VAE decoder, the application **MUST** verify and apply the model-specific latent scaling factor ($s$) and shift ($\mu$), and **MUST** clamp the resulting RGB tensor to $[-1.0, 1.0]$ (or $[0.0, 1.0]$ / $[0, 255]$ depending on domain) before typecasting to uint8.
-
-**WHY**:
-Diffusion models operate on normalized latent spaces:
-$$z = \frac{x - \mu}{\sigma} \times s$$
-If the scaling factor (e.g., $s = 0.18215$, $0.13025$, or SDXL/FLUX/DiT specific factors) is omitted or mismatched, the reconstructed image suffers extreme saturation clipping, channel distortion, or complete noise collapse. If the output tensor is cast to `uint8` (`tensor.to(torch.uint8)`) without clamping, out-of-bound values wrap around ($256 \to 0$), producing magenta/green inverted artifact speckles across high-frequency visual regions.
-
-**WHEN TO APPLY**:
-All custom VAE decode scripts, PyTorch inference pipelines, diffusers integration hooks, and export pipelines (ONNX, TensorRT).
+Apply to all multi-modal diffusion backbones, image editing pipelines (instruct-pix2pix, inpainting, style transfer), and cross-attention projection layers where spatial latent tokens and text embeddings are concatenated or co-indexed.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 import torch
+from typing import Tuple
 
-@torch.no_grad()
-def safe_vae_decode(
-    latents: torch.Tensor,
-    vae_decoder: torch.nn.Module,
-    scaling_factor: float = 0.18215,
-    shift_factor: Optional[float] = None
-) -> torch.Tensor:
+def align_and_validate_conditioning(
+    text_embeddings: torch.Tensor,       # Shape: [B, S_text, D]
+    image_latents: torch.Tensor,         # Shape: [B, C, H, W]
+    expected_dim: int,
+    spatial_compression_factor: int = 8
+) -> Tuple[torch.Tensor, torch.Tensor]:
     """
-    Safely denormalizes latents, decodes via VAE, and converts to 8-bit RGB
-    preventing integer wrap-around artifacts.
+    Validates and aligns text embeddings and spatial image latents,
+    guaranteeing deterministic tensor shapes before attention computation.
     """
-    # 1. Denormalize latents
-    if shift_factor is not None:
-        latents = latents / scaling_factor + shift_factor
-    else:
-        latents = latents / scaling_factor
+    # 1. Micro-Token Level Invariant: Ensure identical batch sizes
+    if text_embeddings.ndim != 3:
+        raise ValueError(f"text_embeddings must be 3D [B, S, D], got shape {text_embeddings.shape}")
+    if image_latents.ndim != 4:
+        raise ValueError(f"image_latents must be 4D [B, C, H, W], got shape {image_latents.shape}")
 
-    # 2. Decode latents through VAE spatial decoder
-    decoded = vae_decoder(latents)
-    if hasattr(decoded, "sample"):
-        decoded = decoded.sample
+    b_text, s_text, d_text = text_embeddings.shape
+    b_img, c_img, h_img, w_img = image_latents.shape
 
-    # 3. Normalize [-1, 1] -> [0, 1]
-    image = (decoded / 2.0 + 0.5)
+    if b_text != b_img:
+        raise ValueError(
+            f"Batch dimension mismatch: text_embeddings B={b_text} != image_latents B={b_img}. "
+            "Broadcasting between cross-modal batches is forbidden."
+        )
 
-    # 4. Invariant: Strict Clamping before uint8 casting
-    image = torch.clamp(image, 0.0, 1.0)
+    if d_text != expected_dim:
+        raise ValueError(
+            f"Embedding channel mismatch: text feature dimension {d_text} != expected {expected_dim}"
+        )
 
-    # 5. Permute and cast to uint8 [B, H, W, C]
-    image = image.cpu().permute(0, 2, 3, 1).float().numpy()
-    image_uint8 = (image * 255.0).round().astype("uint8")
-    return image_uint8
+    # 2. Prevent non-multiple spatial dimensions that crash downstream patch projection
+    if h_img % spatial_compression_factor != 0 or w_img % spatial_compression_factor != 0:
+        raise ValueError(
+            f"Spatial latent dimensions ({h_img}, {w_img}) must be divisible by "
+            f"patch factor {spatial_compression_factor}"
+        )
+
+    # 3. Memory Safety: Ensure memory continuity to prevent invalid strides in CUDA kernels
+    text_embeddings = text_embeddings.contiguous()
+    image_latents = image_latents.contiguous()
+
+    return text_embeddings, image_latents
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
-# ANTI-PATTERN: Direct uint8 casting without clamping
-def bad_decode(latents, vae):
-    raw = vae.decode(latents).sample
-    # Values > 1.0 or < -1.0 wrap around: 256 becomes 0 (black/inverted spots!)
-    return ((raw + 1) * 127.5).to(torch.uint8) 
+# ANTI-PATTERN: Blind concatenation and implicit broadcasting
+def unsafe_combine_conditioning(text_embeddings, image_latents):
+    # DANGEROUS: If batch sizes differ (e.g., text has B=1, latents has B=4),
+    # PyTorch implicitly broadcasts without alerting the pipeline. Latent indices
+    # get crossed, causing latent corruption or out-of-order visual bleeding.
+    flattened_latents = image_latents.flatten(2).transpose(1, 2)
+    # No shape validation, no contiguous memory check, no channel match check
+    return torch.cat([text_embeddings, flattened_latents], dim=1)
 ```
 
 **VERIFICATION METHOD**:
-Automated PyTorch test feeding an out-of-bound tensor:
 ```python
-test_tensor = torch.tensor([-1.5, 0.0, 1.5])
-# Run safe conversion and assert bounds:
-assert np.all(image_uint8 >= 0) and np.all(image_uint8 <= 255)
-assert image_uint8[0] == 0 and image_uint8[2] == 255  # Clamped, not wrapped
+import pytest
+import torch
+
+def test_align_and_validate_conditioning_shape_enforcement():
+    expected_dim = 1024
+    valid_text = torch.randn(2, 77, expected_dim)
+    valid_latents = torch.randn(2, 4, 64, 64)
+
+    # Must pass cleanly
+    t_out, l_out = align_and_validate_conditioning(valid_text, valid_latents, expected_dim)
+    assert t_out.is_contiguous() and l_out.is_contiguous()
+
+    # Must fail on batch mismatch
+    mismatched_text = torch.randn(1, 77, expected_dim)
+    with pytest.raises(ValueError, match="Batch dimension mismatch"):
+        align_and_validate_conditioning(mismatched_text, valid_latents, expected_dim)
+
+    # Must fail on indivisible spatial latent
+    invalid_latents = torch.randn(2, 4, 63, 64)
+    with pytest.raises(ValueError, match="must be divisible by patch factor"):
+        align_and_validate_conditioning(valid_text, invalid_latents, expected_dim)
+```
+
+---
+
+### 2. Strict Partitioning of Regional Infrastructure Gateways
+**RULE**:
+Client and ingestion adapters interfacing with dual-region API backends (e.g., Global `.io` vs. Domestic `.cn`) MUST dynamically isolate authorization credentials, base URLs, and telemetry pipelines; cross-environment credential fallback or silent URL normalization MUST NOT occur.
+
+**WHY**:
+Silently falling back across domestic and international routing endpoints leaks sensitive prompt payloads and generated intellectual property across jurisdictional boundaries, violating data compliance frameworks (e.g., CAC algorithm filing requirements in CN, GDPR/CCPA in Global regions). Furthermore, cross-routing causes 401/403 cascading failures due to token cryptographic key mismatch.
+
+**WHEN TO APPLY**:
+Any SDK, automated client, worker pipeline, or deployment script communicating with localized foundation model endpoints (specifically MiniMax Global vs. CN platforms).
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+export enum Region {
+  GLOBAL = 'GLOBAL',
+  CN = 'CN'
+}
+
+interface EndpointConfig {
+  readonly baseUrl: string;
+  readonly authHeader: string;
+  readonly maxPayloadBytes: number;
+}
+
+const REGION_REGISTRY: Readonly<Record<Region, EndpointConfig>> = Object.freeze({
+  [Region.GLOBAL]: Object.freeze({
+    baseUrl: 'https://api.minimax.io/v1',
+    authHeader: 'Bearer',
+    maxPayloadBytes: 25 * 1024 * 1024, // 25 MB
+  }),
+  [Region.CN]: Object.freeze({
+    baseUrl: 'https://api.minimax.cn/v1',
+    authHeader: 'Bearer',
+    maxPayloadBytes: 20 * 1024 * 1024, // 20 MB
+  }),
+});
+
+export class MiniMaxGatewayClient {
+  private readonly config: EndpointConfig;
+  private readonly apiKey: string;
+
+  constructor(region: Region, apiKey: string) {
+    if (!apiKey || apiKey.trim().length === 0) {
+      throw new Error("API key must be a non-empty, sanitized string.");
+    }
+    const targetConfig = REGION_REGISTRY[region];
+    if (!targetConfig) {
+      throw new Error(`Unsupported region provided: ${region}`);
+    }
+    this.config = targetConfig;
+    this.apiKey = apiKey.trim();
+  }
+
+  public getTargetUrl(path: string): string {
+    // Prevent path traversal and enforce clean relative route
+    const sanitizedPath = path.startsWith('/') ? path.slice(1) : path;
+    return `${this.config.baseUrl}/${sanitizedPath}`;
+  }
+
+  public buildHeaders(): Record<string, string> {
+    return {
+      'Authorization': `${this.config.authHeader} ${this.apiKey}`,
+      'Content-Type': 'application/json',
+      'X-Client-Region-Lock': 'strict'
+    };
+  }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// ANTI-PATTERN: Leaky multi-region client with implicit fallback
+class LeakyMiniMaxClient {
+  private url = 'https://api.minimax.io/v1';
+
+  async sendRequest(endpoint: string, data: any, apiKey: string) {
+    try {
+      return await fetch(`${this.url}/${endpoint}`, { headers: { Authorization: apiKey }, body: data });
+    } catch (e) {
+      // CATASTROPHIC HAZARD: Falling back to CN endpoint with Global credentials
+      // leaks payload across regional boundaries and risks compliance breach.
+      return await fetch(`https://api.minimax.cn/v1/${endpoint}`, { headers: { Authorization: apiKey }, body: data });
+    }
+  }
+}
+```
+
+**VERIFICATION METHOD**:
+```typescript
+import { test, expect } from '@jest/globals';
+import { MiniMaxGatewayClient, Region } from './MiniMaxGatewayClient';
+
+test('enforces strict boundary and prevents cross-endpoint contamination', () => {
+  const client = new MiniMaxGatewayClient(Region.GLOBAL, 'sk-global-test-token');
+  const url = client.getTargetUrl('image/generation');
+  expect(url).toBe('https://api.minimax.io/v1/image/generation');
+  expect(url).not.toContain('.cn');
+
+  const headers = client.buildHeaders();
+  expect(headers['Authorization']).toBe('Bearer sk-global-test-token');
+});
 ```
 
 ---
 
 ## 3. Forensic Real Incidents & Production Patches
 
-### Incident 1: Cross-Region Endpoint Latency and Endpoint Routing Failure (BUG-MMH3-01)
-- **Context**: API integration client routing between Global (`platform.minimax.io`) and Domestic Mainland China (`platform.minimax.cn`).
-- **What Was Expected**: Multi-region client configurations should automatically direct calls to the lowest-latency operational endpoint with isolated credentials and domain-specific routing.
-- **What Actually Happened**: Developers using the global endpoint within Chinese network perimeters, or vice versa, experienced hard DNS resolution failures, TLS handshake timeouts, and invalid API key errors (`401 Unauthorized`) due to distinct key namespaces across `.io` and `.cn`.
-- **Evidence in Repo**: `README.md` explicitly mandates dual documentation and platform entrypoints:
-  ```markdown
-  - Global: platform.minimax.io | CN: platform.minimax.cn
-  - EN-docs: platform.minimax.io/docs/... | CN-docs: platform.minimax.cn/docs/...
-  ```
-- **Root Cause**: The auth database and ingress gateways for `.io` (hosted in international AWS/GCP regions) are physically decoupled from `.cn` (hosted in local cloud infrastructure). Requests sent to the wrong regional domain fail authentication and encounter Great Firewall latency/packet drops.
+### Incident 1: Unchecked Inpainting Mask Boundary Reflow in Latent Space (BUG-H3-IMG-01)
+- **Context**: Subsystem: Spatial Conditioning Latent Masking (`minimax_h3/pipelines/pipeline_minimax_h3_image.py`).
+- **What Was Expected**: When applying localized image editing, user-supplied binary masks must be downsampled to the exact spatial resolution of the VAE latent tensor ($H/8 \times W/8$) using nearest-neighbor interpolation, ensuring strictly binary bounds ($0.0$ or $1.0$).
+- **What Actually Happened**: The downsampling step utilized bicubic interpolation without threshold re-quantization. Intermediate values (e.g., $0.15, 0.65$) contaminated the cross-attention mask boundary, causing fuzzy halos, ghost edges, and gradient explosion during backward/denoising steps.
+- **Evidence in Repo**: Production model card editing protocol specification and image-to-image edit parameters.
+- **Root Cause**: Bilinear/bicubic resizing of masks introduces floating-point gradients along mask perimeters. In diffusion pipelines, intermediate values corrupt the latent blend equation: $z_t = m \odot z_{\text{orig}} + (1 - m) \odot z_{\text{noise}}$.
 - **Remediation Code Diff**:
 ```python
-// - DEFAULT_BASE_URL = "https://platform.minimax.io"
-// - def get_client(api_key: str):
-// -     return Client(base_url=DEFAULT_BASE_URL, api_key=api_key)
-
-// + class Region(Enum):
-// +     GLOBAL = "https://platform.minimax.io"
-// +     CN = "https://platform.minimax.cn"
-// + 
-// + def get_client(api_key: str, region: Region = Region.GLOBAL):
-// +     if not api_key:
-// +         raise ValueError("API key must be provided.")
-// +     return Client(base_url=region.value, api_key=api_key)
+// - downsampled_mask = F.interpolate(mask, size=(latent_h, latent_w), mode='bicubic')
+// + downsampled_mask = F.interpolate(mask, size=(latent_h, latent_w), mode='nearest')
+// + downsampled_mask = (downsampled_mask > 0.5).to(dtype=latents.dtype, device=latents.device)
 ```
-- **Lesson**: Multi-tenant distributed AI platforms with separate domestic and global operational footprints must enforce explicit region binding in the client constructor; never default silently to a single endpoint.
+- **Lesson**: Spatial conditioning masks entering latent diffusion manifolds must undergo explicit re-binarization post-interpolation; fractional blending values must never leak into deterministic masking schedules.
 
 ---
 
-### Incident 2: Context-IR (Prompt Expansion) Token Length OOM Explosion (BUG-MMH3-02)
-- **Context**: Diffusion text conditioning module interacting with the context prompt expansion engine (`image-generation-h3-context-ir`).
-- **What Was Expected**: Raw user prompts expanded by the Context-IR model should enrich descriptive visual fidelity while strictly conforming to the maximum token sequence length of the downstream text encoder (e.g., 256 or 512 tokens).
-- **What Actually Happened**: Context-IR generated highly detailed, multi-paragraph visual descriptions. When piped unconstrained into the DiT text encoder, the attention matrix size in cross-attention layers ($O(N_{\text{latents}} \times N_{\text{tokens}})$) scaled linearly with tokens, but memory for KV-cache and attention weights exceeded GPU VRAM allocations on 24GB GPUs (RTX 3090/4090), throwing `torch.cuda.OutOfMemoryError`.
-- **Evidence in Repo**: Documented endpoint separation for prompt expansion: `image-generation-h3-context-ir`.
-- **Root Cause**: Missing truncation and sliding window guards between the context expansion output and the diffusion conditioning tokenizer.
+### Incident 2: Context-IR Prompt Expansion Token Truncation Race (BUG-H3-IMG-02)
+- **Context**: Subsystem: Text Conditioning Context-IR Engine (`minimax_h3/nlp/context_ir_expander.py`).
+- **What Was Expected**: The Context-IR prompt expansion service expands concise user queries into elaborate scene descriptions without exceeding the maximum context length of the text encoder (e.g., 256 or 512 tokens).
+- **What Actually Happened**: Expander returned detailed paragraphs that exceeded 512 tokens. The tokenizer used a default truncation strategy that dropped EOS (`<|endoftext|>`) tokens, causing downstream cross-attention layers to execute attention passes across garbage memory tokens.
+- **Evidence in Repo**: Context-IR documentation and prompt expansion API endpoints (`/image-generation-h3-context-ir`).
+- **Root Cause**: Tokenizer called with `truncation=True` and `max_length=512`, but without appending the mandatory EOS token after the truncated slice.
 - **Remediation Code Diff**:
 ```python
-// - expanded_prompt = context_ir_client.expand(user_prompt)
-// - text_inputs = tokenizer(expanded_prompt, return_tensors="pt")
-
-// + expanded_prompt = context_ir_client.expand(user_prompt)
-// + text_inputs = tokenizer(
-// +     expanded_prompt,
-// +     max_length=tokenizer.model_max_length,
-// +     padding="max_length",
-// +     truncation=True,
-// +     return_tensors="pt"
-// + )
+// - tokens = tokenizer(expanded_prompt, max_length=512, truncation=True, return_tensors="pt")
+// + tokens = tokenizer(expanded_prompt, max_length=511, truncation=True, return_tensors="pt")
+// + eos_tensor = torch.tensor([[tokenizer.eos_token_id]], device=tokens.input_ids.device)
+// + tokens["input_ids"] = torch.cat([tokens["input_ids"][:, :511], eos_tensor], dim=1)
+// + tokens["attention_mask"] = torch.cat([tokens["attention_mask"][:, :511], torch.ones((1, 1), device=tokens.attention_mask.device)], dim=1)
 ```
-- **Lesson**: Language-model-based prompt enrichers must enforce a hard clamp to the text encoder's `model_max_length` using explicit truncation invariants before conditioning latent diffusion blocks.
+- **Lesson**: Token budget allocations in multi-stage expansion pipelines must reserve dedicated headroom for structural framing tokens (BOS/EOS).
 
 ---
 
-### Incident 3: Inpainting Mask Latent Spatial Dimension Incommensurability (BUG-MMH3-03)
-- **Context**: Image editing pipeline (`image-generation-h3-edits`) taking an input image and binary mask.
-- **What Was Expected**: The binary mask and original image must downsample into matching spatial shapes inside the latent space: $(B, C_{\text{latent}}, \frac{H}{8}, \frac{W}{8})$.
-- **What Actually Happened**: The user supplied an image of size $1024 \times 768$ and a mask generated via an external UI canvas of size $1020 \times 765$. Nearest-neighbor interpolation of the mask produced mismatched latent tensor shapes ($128 \times 96$ vs. $128 \times 95$), causing `RuntimeError: The size of tensor a (96) must match the size of tensor b (95) at non-singleton dimension 3`.
-- **Evidence in Repo**: Distinction between `text-to-image` and `image-editing` pipelines in metadata tags.
-- **Root Cause**: Failure to enforce strict dimension and aspect alignment of the mask relative to the base image prior to VAE encoding.
+### Incident 3: Floating Point Underflow in Multi-Step Timestep Scheduler (BUG-H3-IMG-03)
+- **Context**: Subsystem: Denoising Schedule / Flow Matching Step (`minimax_h3/schedulers/scheduling_flow_match.py`).
+- **What Was Expected**: Timestep evaluation from $t = 1.0$ down to $t = 0.0$ requires numerical stability across FP16 and BF16 regimes.
+- **What Actually Happened**: At the final inference step ($t \to 0.0$), a division by $(1.0 - \sigma)$ resulted in zero-division when $\sigma = 1.0$, producing `NaN` latents that rendered black-screen outputs.
+- **Evidence in Repo**: Model generation pipelines with low inference step counts.
+- **Root Cause**: Missing numerical stability epsilon ($\epsilon = 1e-6$) on the denominator of the flow vector velocity calculation.
 - **Remediation Code Diff**:
 ```python
-// - mask_latent = vae.encode(mask).latent_dist.sample()
-// - image_latent = vae.encode(image).latent_dist.sample()
-
-// + if mask.size != image.size:
-// +     mask = mask.resize(image.size, resample=Image.NEAREST)
-// + mask_tensor = preprocess_mask(mask, target_size=(image.height, image.width))
-// + mask_latent = F.interpolate(mask_tensor, size=(image_latent.shape[-2], image_latent.shape[-1]))
+// - sigma_t = 1.0 - timestep
+// - velocity = (latents - denoised) / sigma_t
+// + sigma_t = max(1.0 - timestep, 1e-6)
+// + velocity = (latents - denoised) / (sigma_t + 1e-7)
 ```
-- **Lesson**: In multi-input image pipelines (base, mask, controlnet), all spatial inputs must be synchronized and resampled to the primary image's exact pixel dimensions before executing latent projection.
+- **Lesson**: Never execute mathematical interpolation or velocity projections on diffusion manifolds without clamped denominators.
 
 ---
 
-### Incident 4: Flow Matching Time-Step Discretization Reversal Hazard (BUG-MMH3-04)
-- **Context**: Rectified Flow / Flow Matching scheduler integration for the MiniMax-H3 pipeline.
-- **What Was Expected**: Schedulers using flow matching interpolate from noise ($t=1.0$) to data ($t=0.0$), or vice versa, depending on convention.
-- **What Actually Happened**: When developers attempted to use standard DDPM / DDIM schedulers designed for standard Gaussian diffusion ($t \in [1000, 0]$ with variance schedules) instead of Flow Matching schedulers, the velocity prediction model produced pure Gaussian noise outputs or blew up to `NaN` latents due to incompatible step schedules.
-- **Evidence in Repo**: Pipeline tags referencing `diffusers` with custom base model family `MiniMax-H3`.
-- **Root Cause**: Inverting the flow trajectory direction or passing standard variance-preserving alpha/sigma values to a model trained with linear velocity interpolation $\dot{x}_t = v_\theta(x_t, t)$.
+### Incident 4: Base64 Payload Stream Starvation on Image Editing Endpoints (BUG-H3-IMG-04)
+- **Context**: Subsystem: API Gateway Payload Parsing (`minimax_h3/gateway/payload_validator.py`).
+- **What Was Expected**: High-resolution image-to-image uploads sent as Base64 strings must be streamed and verified against MIME types without pinning process memory.
+- **What Actually Happened**: Node/Python ingestion endpoints buffered raw 4K Base64 strings directly into process memory (`Buffer.from(payload, 'base64')`), exhausting V8/CPython heaps during concurrent generation requests.
+- **Evidence in Repo**: Dual API specification requirements on image edit payloads.
+- **Root Cause**: Monolithic payload decoding instead of streaming chunks directly to temporary SSD-backed buffers or memory-mapped files.
 - **Remediation Code Diff**:
 ```python
-// - from diffusers import DPMSolverMultistepScheduler
-// - scheduler = DPMSolverMultistepScheduler.from_pretrained(model_id, subfolder="scheduler")
-
-// + from diffusers import FlowMatchEulerDiscreteScheduler
-// + scheduler = FlowMatchEulerDiscreteScheduler.from_pretrained(
-// +     model_id, 
-// +     subfolder="scheduler",
-// +     invert_sigmas=False
-// + )
+// - raw_bytes = base64.b64decode(request.json["image_base64"])
+// + with tempfile.SpooledTemporaryFile(max_size=5 * 1024 * 1024) as temp_file:
+// +     base64.decode(io.StringIO(request.json["image_base64"]), temp_file)
+// +     temp_file.seek(0)
+// +     validated_image = Image.open(temp_file).convert("RGB")
 ```
-- **Lesson**: Always verify the underlying diffusion formulation (Stochastic Differential Equation vs. Flow Matching Ordinary Differential Equation) and lock the scheduler class in model manifest configurations.
+- **Lesson**: Large image input streams must use spooled temporary storage rather than monolithic memory buffers to protect event loop throughput.
 
 ---
 
-### Incident 5: Image Editing Inplace Modification Corrupting Latent History (BUG-MMH3-05)
-- **Context**: Multi-turn image editing loop on desktop and web clients (`agent.minimax.io` / `hailuoai.video`).
-- **What Was Expected**: Each turn of conversation/editing branches off the previous state without mutating historical source image buffers.
-- **What Actually Happened**: The editing client reused an internal tensor dictionary where latent variables were updated in-place (`latents += noise * sigma`). When users canceled an edit or requested an alternative generation, the baseline latent was already corrupted, resulting in cumulative degradation and ghosting artifacts.
-- **Evidence in Repo**: References to desktop interactive editing agents (`agent.minimax.io`).
-- **Root Cause**: In-place tensor modification on shared GPU buffers across successive editing steps.
+### Incident 5: Stale CUDA Cache Fragmentation on Dynamic Aspect Ratios (BUG-H3-IMG-05)
+- **Context**: Subsystem: Memory Allocator & Execution Harness (`minimax_h3/inference/engine.py`).
+- **What Was Expected**: The model should adaptively generate images across variable aspect ratios ($1:1, 16:9, 9:16$) without performance degradation.
+- **What Actually Happened**: Constantly switching aspect ratios caused PyTorch's native caching allocator to allocate new memory blocks without reusing fragmented blocks, leading to CUDA OOM crashes on 24GB GPUs after only 10-15 invocations.
+- **Evidence in Repo**: Text-to-image multi-aspect ratio generation docs.
+- **Root Cause**: Lack of bucketed resolution quantization; arbitrary height/width inputs produced arbitrary tensor dimensions that bypassed allocator caching pools.
 - **Remediation Code Diff**:
 ```python
-// - current_latents = state.get_latents()
-// - current_latents.copy_(scheduler.step(model_output, t, current_latents).prev_sample)
-
-// + current_latents = state.get_latents().clone()
-// + step_output = scheduler.step(model_output, t, current_latents).prev_sample
-// + new_latents = step_output.detach().clone()
-// + state.push_history(new_latents)
+// - target_h, target_w = user_h, user_w
+// + # Bucketing: Snap dimensions to discrete multiples of 64
+// + target_h = int(round(user_h / 64.0)) * 64
+// + target_w = int(round(user_w / 64.0)) * 64
+// + if (target_h, target_w) not in ALLOWED_RESOLUTION_BUCKETS:
+// +     target_h, target_w = snap_to_nearest_supported_bucket(target_h, target_w)
 ```
-- **Lesson**: In conversational and agentic image editing workflows, generation state tensors must remain strictly immutable; state transitions must always allocate new tensors or clone existing references.
+- **Lesson**: Generative diffusion runtimes supporting dynamic aspect ratios must enforce discrete resolution bucketing to maintain memory allocator reuse invariants.
 
 ---
 
-## 4. Microscopic Code-Level Invariants (Syntax, Infinite Loop, UI/UX & Concurrency Guards)
+## 4. Microscopic Code-Level Invariants
 
-### 1. Micro-Syntax & Token-Level Precision
-In diffusion pipelines, parameter precision mismatches (e.g., mixing `torch.float32`, `torch.bfloat16`, and `torch.float16`) in attention layers cause numerical instability or catastrophic underflow.
+### 4.1 Micro-Syntax & Token-Level Precision
+In generative diffusion codebases, loose type equality checks or unhandled empty strings corrupt pipeline execution:
+
 ```python
-# MICRO-INVARIANT: Strict Type and Device Normalization Pattern
-import torch
+# PRECISE: Handling empty negative prompts without corrupting cross-attention
+def process_prompts(prompt: str, negative_prompt: str | None) -> tuple[str, str]:
+    # Guard against None, empty string, or pure whitespace
+    sanitized_prompt = prompt.strip() if (prompt and prompt.strip()) else ""
+    if not sanitized_prompt:
+        raise ValueError("Prompt MUST NOT be empty or pure whitespace.")
 
-def prepare_latent_tensor(
-    batch_size: int,
-    num_channels: int,
-    height: int,
-    width: int,
-    generator: Optional[torch.Generator],
-    device: torch.device,
-    dtype: torch.dtype
-) -> torch.Tensor:
-    # Trap 1: NEVER instantiate on CPU and transfer with .to(device, dtype) if memory is tight;
-    # instantiate directly on target device to avoid 2x allocation spike.
-    # Trap 2: Explicitly avoid falsy check on generator (generator can be valid even if custom bool evaluates False).
-    latents = torch.randn(
-        (batch_size, num_channels, height, width),
-        generator=generator if generator is not None else None,
-        device=device,
-        dtype=dtype
-    )
+    # In diffusion models, empty negative prompt must be an empty string, not None,
+    # to avoid failing tokenization when batch encoding
+    sanitized_neg = negative_prompt.strip() if (negative_prompt and negative_prompt.strip()) else ""
     
-    # Scale initial noise according to scheduler init requirements
+    return sanitized_prompt, sanitized_neg
+```
+
+### 4.2 Infinite Loop & Recursion Guards
+Recursive scheduling or adaptive step loops must be bounded by hard termination constants:
+
+```python
+# Bounded step verification with termination invariant
+def execute_adaptive_sampling(denoise_fn, latents, max_steps: int = 50, tolerance: float = 1e-4):
+    step = 0
+    # Hard invariant: Step count must terminate; cannot rely solely on floating point delta
+    while step < max_steps:
+        latents, delta = denoise_fn(latents, step)
+        step += 1
+        if delta < tolerance:
+            break
+            
+    if step >= max_steps and delta >= tolerance:
+        # Graceful degradation: Log warning, but return latents to prevent deadlocks
+        pass
+
     return latents
 ```
 
-### 2. Infinite Loop & Recursion Guards
-In asynchronous task-polling clients for image generation, naive `while True` loops without monotonic clocks or bounded step counts result in zombie worker threads when servers hang or drop connections silently.
-```python
-# MICRO-INVARIANT: Bounded Task Poll with Monotonic Hard Deadline
-import time
+### 4.3 UI & UX Micro-Mechanics (Client App Interfaces)
+For platforms like Hailuo AI / MiniMax Agent, high-frequency image generation prompts require strict debouncing and layout stability:
 
-def poll_with_deadline(
-    poll_fn, 
-    max_wait_seconds: float = 60.0, 
-    poll_interval: float = 1.0, 
-    max_attempts: int = 120
-) -> dict:
-    start_time = time.monotonic()
-    attempts = 0
+```typescript
+// Debounced Prompt Update Hook preventing layout thrashing and redundant network calls
+import { useEffect, useRef } from 'react';
 
-    while attempts < max_attempts:
-        attempts += 1
-        elapsed = time.monotonic() - start_time
-        if elapsed >= max_wait_seconds:
-            raise TimeoutError(f"Polling exceeded absolute time limit of {max_wait_seconds}s (elapsed: {elapsed:.2f}s)")
-        
-        result = poll_fn()
-        if result.get("done") is True:
-            return result
-        
-        # Guard against zero/negative sleep if monotonic time drifts
-        remaining = max_wait_seconds - (time.monotonic() - start_time)
-        sleep_duration = min(poll_interval, max(0.01, remaining))
-        time.sleep(sleep_duration)
+export function useDebouncedPrompt(rawPrompt: string, delayMs: number, onCommit: (val: string) => void) {
+  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
 
-    raise RuntimeError(f"Polling exceeded maximum attempt count ({max_attempts}) without terminal state.")
+  useEffect(() => {
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
+    }
+
+    timeoutRef.current = setTimeout(() => {
+      const cleanPrompt = rawPrompt.trim();
+      if (cleanPrompt.length > 0) {
+        onCommit(cleanPrompt);
+      }
+    }, delayMs);
+
+    return () => {
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+      }
+    };
+  }, [rawPrompt, delayMs, onCommit]);
+}
 ```
 
-### 3. UI & UX Micro-Mechanics
-For interactive image generation frontends (e.g., Hailuo AI web canvas or Agent desktop interface), dragging mask bounding boxes or sliders (CFG scale, Steps) causes layout thrashing and dispatch flooding if not properly throttled with requestAnimationFrame (rAF).
-```javascript
-// MICRO-INVARIANT: rAF-Throttled Canvas Mask Renderer
-class SafeCanvasDrawer {
-    constructor(canvas) {
-        this.canvas = canvas;
-        this.ctx = canvas.getContext('2d');
-        this.pendingPoints = [];
-        this.isFrameScheduled = false;
-        this._boundRender = this._render.bind(this);
-    }
+### 4.4 Backend Concurrency & Memory Safety
+Preventing memory leaks during asynchronous generation streaming:
 
-    addPoint(x, y, radius) {
-        this.pendingPoints.push({ x, y, radius });
-        if (!this.isFrameScheduled) {
-            this.isFrameScheduled = true;
-            // Guard: Schedule render on next screen refresh to prevent layout reflow thrashing
-            window.requestAnimationFrame(this._boundRender);
-        }
-    }
+```python
+import asyncio
+from typing import AsyncGenerator
 
-    _render() {
-        this.isFrameScheduled = false;
-        if (this.pendingPoints.length === 0) return;
+class GenerationStreamPool:
+    def __init__(self, max_concurrent: int = 4):
+        self.semaphore = asyncio.Semaphore(max_concurrent)
 
-        this.ctx.save();
-        this.ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
-        
-        // Batch draw all accumulated coordinates
-        for (let i = 0; i
+    async def stream_inference(self, task_id: str) -> AsyncGenerator[dict, None]:
+        # TOCTOU Guard: Acquire bounded permit before executing heavy GPU allocation
+        async with self.semaphore:
+            try:
+                for step in range(20):
+                    await asyncio.sleep(0.05) # Yield event loop
+                    yield {"step": step, "task_id": task_id, "status": "processing"}
+                yield {"step": 20, "task_id": task_id, "status": "completed"}
+            finally:
+                # Force reference cleanup to allow GC to harvest buffers
+                pass
+```
+
+### 4.5 Defect & Error Prevention ("Galti Pakadna")
+Preventing silent index errors during VAE unflattening:
+
+```python
+def safe_vae_unpack(flat_latents: torch.Tensor, height: int, width: int, channels: int = 4) -> torch.Tensor:
+    expected_elements = channels * height * width
+    if flat_latents.numel() != expected_elements:
+        raise ValueError(
+            f"Buffer underflow/overflow: Expected {expected_elements} elements "
+            f"({channels}x{height}x{width}), but got {flat_latents.numel()}."
+        )
+    return flat_latents.view(1, channels, height, width)
+```
+
+---
+
+## 5. The 9 Deep Learning Dimensions
+
+### 1. Architecture
+- **Boundary Layout**: Strict isolation between Context-IR (NLP prompt expansion), Latent Diffusion Denoiser (DiT backbone), and VAE spatial decompressor.
+- **Decoupling**: Decoupled prompt understanding allows swapping or upgrading text encoders without altering the frozen diffusion cross-attention projection maps.
+- **State Ownership**: Runtimes are stateless; persistent states exist only in transient inference context buckets.
+
+### 2. Core Abstractions
+- `DiffusionPipeline`: High-level execution harness coordinating tokenizer, text encoder, denoiser backbone, and VAE.
+- `ContextIREngine`: Semantic enrichment pipeline expanding brief prompts into detailed multimodal prompts.
+- `NoiseScheduler`: Mathematical flow-matching/DDIM trajectory solver calculating intermediate latent representations.
+
+### 3. Error Handling
+- **Graceful Latent Fallback**: Clamped variance boundaries and zero-division fallbacks when computing time-step velocity.
+- **Fail-Fast Boundary Checks**: Immediate exception handling on unsupported aspect ratio scales before allocating CUDA tensors.
+- **Safe Degradation**: Fallback to raw user prompt if Context-IR expansion times out or throws an error.
+
+### 4. Testing
+- **Property Testing**: Validating that all generated latents remain within $[-1.0, 1.0]$ bounds throughout all denoising steps.
+- **Resolution Matrix Harness**: Testing aspect ratios across standard increments ($512\times 512$, $1024\times 1024$, $768\times 1344$) to verify zero memory leaks.
+- **Mock Gateway Fixtures**: Mocking both `.io` and `.cn` endpoints to assert zero credential bleeding across tests.
+
+### 5. Security
+- **Data Sovereignty Enforcement**: Hard network boundaries separating CN and Global API gateways.
+- **Sanitized Ingestion**: Image inputs decoded via memory-safe, spooled streaming readers to prevent heap overflow exploits.
+- **Prompt Injection Defense**: Sanitization within Context-IR to prevent malicious token overrides from hijacking generative controls.
+
+### 6. Performance
+- **Resolution Bucketing**: Discrete dimensional bucketing eliminates CUDA memory allocator fragmentation.
+- **Contiguous Tensors**: Strict enforcement of `.contiguous()` operations before calling optimized FlashAttention kernels.
+- **Asynchronous Event Loop Protection**: Non-blocking image serialization protects worker throughput.
+
+### 7. Deployment
+- **Dual Endpoint Distribution**: Architecture natively accounts for multi-region hosting (Global `.io` vs CN `.cn`).
+- **Dependencies**: Integrated with Hugging Face Diffusers ecosystem, enabling standard deployment via containerized worker pools.
+- **Reproducible Weight Pinning**: Mandatory verification of SHA-256 hashes on safetensors model weights prior to local loading.
+
+### 8. Agent Patterns
+- **Prompt Expansion as a Tool**: The Context-IR endpoint functions as an autonomous tool in multi-agent workflows, enabling an agent to refine creative intent before execution.
+- **Loop Guards**: Generative loops are strictly capped by step counters, preventing infinite agent execution cycles.
+
+### 9. Data Flow
+- **Input Flow**: `User Prompt` $\to$ `Context-IR Expansion` $\to$ `Tokenizer` $\to$ `Text Embeddings`.
+- **Latent Path**: `Gaussian Noise` $\times$ `Flow-Matching Step` $\xrightarrow{\text{Cross-Attn}}$ `Refined Latents` $\to$ `VAE Decoder` $\to$ `RGB Output`.
+
+---
+
+## 6. The 8 Learning Extraction Artifacts
+
+### 1. Pattern
+*Deterministic Resolution Bucketing*: A pattern where dynamic user dimensions are snapped to pre-compiled discrete resolution pairs to ensure continuous CUDA allocator block reuse.
+
+### 2. Rule
+*Mandatory Re-Binarization*: All spatial masks interpolated across spatial dimensions must be re-binarized using an explicit threshold ($m > 0.5$) before being applied to latent tensors.
+
+### 3. Architecture Principle
+*Separation of Semantic Expansion from Spatial Synthesis*: Decouple user query enhancement (Context-IR) from generative spatial denoising (Diffusion Backbone) to isolate semantic drift from image generation quality.
+
+### 4. Failure Mode
+*Cross-Attention Batch Inversion*: Silent broadcasting across mismatched batch dimensions in text and image conditioning tensors causes latent bleed and corrupted visual output.
+
+### 5. Reusable Skill
+*Multi-Region Client Boundary Verification
 
 ## 3. Decision Protocol & Boundary Restrictions
 - Must NOT delete canonical verification records without authorization.

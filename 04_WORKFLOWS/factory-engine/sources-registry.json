@@ -80,8 +80,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-31T06:58:20.798Z",
-    "lastVerified": "2026-12-31T06:58:20.798Z",
+    "lastChecked": "2026-12-31T08:08:43.755Z",
+    "lastVerified": "2026-12-31T08:08:43.755Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-31T07:52:59.574Z",
-    "lastVerified": "2026-12-31T07:52:59.574Z",
+    "lastChecked": "2026-12-31T08:16:05.769Z",
+    "lastVerified": "2026-12-31T08:16:05.769Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -326,9 +326,9 @@
   "openziti-zrok": {
     "name": "zrok",
     "officialUrl": "https://github.com/openziti/zrok",
-    "lastChecked": "2026-12-31T00:03:43.131Z",
+    "lastChecked": "2026-12-31T08:08:38.768Z",
     "revisionIdentifier": "0cd93b9d",
-    "lastVerified": "2026-12-31T00:03:43.131Z"
+    "lastVerified": "2026-12-31T08:08:38.768Z"
   },
   "run-llama-llama_index": {
     "name": "llama_index",
@@ -2263,14 +2263,14 @@
     "officialUrl": "https://github.com/paradedb/paradedb",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-29T20:42:45.793Z",
-    "lastVerified": "2026-12-29T20:42:45.793Z",
+    "lastChecked": "2026-12-31T08:08:46.084Z",
+    "lastVerified": "2026-12-31T08:08:46.084Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-paradedb-paradedb",
-    "contentHash": "935f05efe72eda5982c83fe921d20350abb5fd722f538c90dfc0928eb33c295e",
+    "contentHash": "d903cc252df864763ad5e1087e714a31d27566ecfd36da6b392c2e617d56f85e",
     "promotedRulesCount": 1,
-    "recentFixesCount": 4,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4483,16 +4483,16 @@
   "react-native-device-info-react-native-device-info": {
     "name": "react-native-device-info",
     "officialUrl": "https://github.com/react-native-device-info/react-native-device-info",
-    "lastChecked": "2026-12-27T04:11:10.288Z",
+    "lastChecked": "2026-12-31T08:08:33.784Z",
     "revisionIdentifier": "06a9ed6d",
-    "lastVerified": "2026-12-27T04:11:10.288Z"
+    "lastVerified": "2026-12-31T08:08:33.784Z"
   },
   "nitrictech-nitric": {
     "name": "nitric",
     "officialUrl": "https://github.com/nitrictech/nitric",
-    "lastChecked": "2026-12-29T23:46:43.511Z",
+    "lastChecked": "2026-12-31T08:08:36.235Z",
     "revisionIdentifier": "f70d26d0",
-    "lastVerified": "2026-12-29T23:46:43.511Z"
+    "lastVerified": "2026-12-31T08:08:36.235Z"
   },
   "qovery-replibyte": {
     "name": "Replibyte",
@@ -4873,12 +4873,12 @@
     "lastVerified": "2026-12-30T07:45:08.850Z"
   },
   "telemt-telemt": {
-    "name": "telemt/telemt",
+    "name": "telemt",
     "officialUrl": "https://github.com/telemt/telemt",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-29T07:28:39.830Z",
-    "lastVerified": "2026-12-29T07:28:39.830Z",
+    "lastChecked": "2026-12-31T08:08:28.776Z",
+    "lastVerified": "2026-12-31T08:08:28.776Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-telemt-telemt",
@@ -4887,7 +4887,8 @@
     "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "70e3eccf"
   },
   "hf-stabilityai-stable-diffusion-3-medium": {
     "name": "stabilityai/stable-diffusion-3-medium",
@@ -14157,6 +14158,23 @@
     "learningId": "learn-huggingface-videorebirthai-hyperflow-h3-flash",
     "contentHash": "acd1466e0a479a6642f535c78b5783d1c601d608ca60971d7586f78337c9d403",
     "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-minimaxai-minimax-h3-image": {
+    "name": "MiniMaxAI/MiniMax-H3-Image",
+    "officialUrl": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-31T08:08:31.384Z",
+    "lastVerified": "2026-12-31T08:08:31.384Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-minimaxai-minimax-h3-image",
+    "contentHash": "1ab3b7f1db230c40c56619f479bd811a047f71297f5dbdace53c39ef0360b99e",
+    "promotedRulesCount": 2,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",

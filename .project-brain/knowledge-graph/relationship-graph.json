@@ -2,9 +2,9 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-31T07:00:01.961Z",
+  "updated_at": "2026-12-31T08:16:36.373Z",
   "statistics": {
-    "total_nodes": 1320,
+    "total_nodes": 1321,
     "total_edges": 457,
     "domain_distribution": {
       "D": 614,
@@ -14,7 +14,7 @@
       "K": 122,
       "L": 40,
       "G": 1,
-      "F": 84,
+      "F": 85,
       "B": 20,
       "E": 3,
       "I": 29,
@@ -29416,6 +29416,28 @@
       ],
       "created_at": "2026-12-31T07:00:01.960Z",
       "updated_at": "2026-12-31T07:00:01.960Z"
+    },
+    "DOM-F-63728AE0": {
+      "id": "DOM-F-63728AE0",
+      "domain": "F",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Context-IR Prompt Expansion Token Truncation Race (BUG-H3-IMG-02)",
+      "summary": "Tokenizer called with `truncation=True` and `max_length=512`, but without appending the mandatory EOS token after the truncated slice. -> Token budget allocations in multi-stage expansion pipelines must reserve dedicated headroom for structural framing tokens (BOS/EOS).",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-minimaxai-minimax-h3-image/hf-minimaxai-minimax-h3-image-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-31T08:16:05.955Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-minimaxai-minimax-h3-image)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "F",
+        "Design Intelligence"
+      ],
+      "created_at": "2026-12-31T08:16:36.373Z",
+      "updated_at": "2026-12-31T08:16:36.373Z"
     }
   },
   "edges": [

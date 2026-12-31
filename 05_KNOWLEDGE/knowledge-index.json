@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-31T07:53:07.243Z",
+  "last_updated": "2026-12-31T08:16:47.518Z",
   "total_verified_learnings": 9458,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43243,
+  "total_items": 43255,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "87ad6eed874aa1a756103b47f385d4ec21e1e32b2a901c9077d138b0dd5bb54c",
+      "content_hash": "870be433481e54881ace797656f8e9ed884b2be167b5290d908ce470f5c7dcf0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T05:53:45.017Z"
+      "persisted_at": "2026-12-31T08:16:47.518Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -222023,8 +222023,8 @@
       "slug": "paradedb-paradedb",
       "platform": "github",
       "source_url": "https://github.com/paradedb/paradedb",
-      "source_version": "a2e4334a",
-      "content_hash": "935f05efe72eda5982c83fe921d20350abb5fd722f538c90dfc0928eb33c295e",
+      "source_version": "1f83a976",
+      "content_hash": "d903cc252df864763ad5e1087e714a31d27566ecfd36da6b392c2e617d56f85e",
       "dossier_path": "07_PROJECT_LEARNING/paradedb-paradedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/paradedb-paradedb-learnings.md",
       "promoted_rules": [
@@ -222212,6 +222212,11 @@
           "number": 16489,
           "title": "avoid the stack depth error for a filter over an aliased join",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16751,
+          "title": "update the Stressgres Wolfi base image for CVE-2026-146837",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -222219,7 +222224,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T20:42:47.608Z",
+      "verified_at": "2026-12-31T08:08:55.214Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222273,10 +222278,10 @@
       "relative_path": "08_VERIFICATION/paradedb-paradedb-verification-protocol-empirical-defect-shield-for-paradedb-par.md",
       "title": "Verification Protocol: Empirical Defect Shield for paradedb/paradedb",
       "repository": "paradedb/paradedb",
-      "source_version": "a2e4334a",
-      "content_hash": "c7308de505fc17c995c45a8406040ec09523e81d9e2ee94cd98f6fe3f7d513e9",
+      "source_version": "1f83a976",
+      "content_hash": "6f95afe92ce23de538e677f8e877720484990c49bb6f50ce52904f834b0c04fb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T20:42:49.742Z"
+      "persisted_at": "2026-12-31T08:08:57.050Z"
     },
     "learn-huggingface-amazon-chronos-2": {
       "learning_id": "learn-huggingface-amazon-chronos-2",
@@ -268282,10 +268287,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-paradedb-paradedb-architecture-intelligence-paradedb-paradedb-core-invariants.md",
       "title": "Architecture Intelligence: paradedb/paradedb Core Invariants",
       "repository": "paradedb/paradedb",
-      "source_version": "a2e4334a",
-      "content_hash": "2a2c7548bd6f0783acf6ab479ba7cab48e6b5eac5fe9690a80ce87e6ffc201c8",
+      "source_version": "1f83a976",
+      "content_hash": "71f1aec572474448c07b49ca70fbc35bde027e681cb7bcd94361cfe8006388c6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T20:42:49.295Z"
+      "persisted_at": "2026-12-31T08:08:56.622Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abiray-minimax-h3-image-gguf-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-abiray-minimax-h3-image-gguf-learnings-core-i",
@@ -272872,16 +272877,27 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image",
       "source_version": "hf-minimaxai-minimax-h3-image",
-      "content_hash": "0066872742a3d43b0057670f3d89d7cdfea19d0cd1b26f0fa74a80b461888c8e",
+      "content_hash": "1ab3b7f1db230c40c56619f479bd811a047f71297f5dbdace53c39ef0360b99e",
       "dossier_path": "07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-image-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-image-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 16752,
+          "title": "Zero-Variance Latent Shape Alignment in Dual-Conditioning Pipelines",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16753,
+          "title": "Strict Partitioning of Regional Infrastructure Gateways",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T02:45:37.813Z",
+      "verified_at": "2026-12-31T08:16:00.690Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -286990,9 +287006,9 @@
       "title": "Architecture Intelligence: paradedb-paradedb-learnings Core Invariants",
       "repository": "paradedb-paradedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "b28659e022227913daa732c75633efb956e3b5878e4c3e58ef6d142792d1460d",
+      "content_hash": "5445d2061dfe661e17866abc255873f4c98b7a7f0b8f8ddd70313f7f1df008e6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T20:42:59.352Z"
+      "persisted_at": "2026-12-31T08:16:42.785Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-paradedb-paradedb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-paradedb-paradedb-learnings",
@@ -287002,9 +287018,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for paradedb-paradedb-learnings",
       "repository": "paradedb-paradedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "4cbeb86e2d18a8aef832bbbb2c914d7b61d71b62562eb92db403d6d2f1875d10",
+      "content_hash": "7770cf91f5d831d91924156b74b25a284276cfe3f2b133c5974157057ac7d843",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T20:42:59.785Z"
+      "persisted_at": "2026-12-31T08:16:43.221Z"
     },
     "rule-8794": {
       "learning_id": "rule-8794",
@@ -573246,9 +573262,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "13da59c76cafce7355c1c56803248260116776c5340360fbd4771ffa214f303d",
+      "content_hash": "bde41a2ec2f85b5c4da080ee938bddf6252d0a5ccee3f394f568c9cfa464330d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T05:53:44.662Z"
+      "persisted_at": "2026-12-31T08:16:47.048Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -587658,13 +587674,13 @@
       "item_id": "candidate_directive-panels-show-and-drag-the-layer-panel-s-scrollbars",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-ERF4-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-IPJP-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
       "title": "panels): show and drag the layer panel's scrollbars",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "8b92154aaead8304e424687803a20e21b1142248bb8742f5b07e2fb8cd3a09eb",
+      "content_hash": "524335e3cd0acde47e2aed6e149792586d3ae1de108cacb53323897894aaf77e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T05:53:44.272Z"
+      "persisted_at": "2026-12-31T08:16:46.550Z"
     },
     "rule-16117": {
       "learning_id": "rule-16117",
@@ -610407,6 +610423,156 @@
       "content_hash": "75318877368f35333db4f781e89a98ab9b1d2e8d27505d65388b278a55b874b6",
       "domain_letter": "H",
       "persisted_at": "2026-12-31T07:53:06.201Z"
+    },
+    "rule-16751": {
+      "learning_id": "rule-16751",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16751,
+      "title": "update the Stressgres Wolfi base image for CVE-2026-146837",
+      "source_url": "https://github.com/paradedb/paradedb",
+      "source_version": "1f83a976",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T08:08:55.214Z"
+    },
+    "candidate_directive-update-the-stressgres-wolfi-base-image-for-cve-2026-146837": {
+      "item_id": "candidate_directive-update-the-stressgres-wolfi-base-image-for-cve-2026-146837",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IMAD-update-the-stressgres-wolfi-base-image-for-cve-2026-146837.md",
+      "title": "update the Stressgres Wolfi base image for CVE-2026-146837",
+      "repository": "paradedb-paradedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "272cad1ffe87d4d6c7ad59c05b2f01a76db25359cdb7b31d0775a94fbb1c1ae4",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-31T08:16:42.326Z"
+    },
+    "rule-16752": {
+      "learning_id": "rule-16752",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16752,
+      "title": "Zero-Variance Latent Shape Alignment in Dual-Conditioning Pipelines",
+      "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image",
+      "source_version": "hf-minimaxai-minimax-h3-image",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T08:16:00.690Z"
+    },
+    "rule-16753": {
+      "learning_id": "rule-16753",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16753,
+      "title": "Strict Partitioning of Regional Infrastructure Gateways",
+      "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image",
+      "source_version": "hf-minimaxai-minimax-h3-image",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T08:16:00.690Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-minimaxai-minimax-h3-image-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-minimaxai-minimax-h3-image-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-minimaxai-minimax-h3-image-technical-construction-intelligence-minimaxai-mini.md",
+      "title": "Technical Construction Intelligence: MiniMaxAI/MiniMax-H3-Image Core Invariants",
+      "repository": "MiniMaxAI/MiniMax-H3-Image",
+      "source_version": "hf-minimaxai-minimax-h3-image",
+      "content_hash": "145487be1b7f00e27e8607108b76b814184daeca3495a15d40fa396df42912ad",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T08:16:01.796Z"
+    },
+    "agent_contract-agent-contract-minimaxai-minimax-h3-image-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-minimaxai-minimax-h3-image-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/hf-minimaxai-minimax-h3-image-agent-contract-minimaxai-minimax-h3-image-autonomo.md",
+      "title": "Agent Contract: MiniMaxAI/MiniMax-H3-Image Autonomous Specialist Persona",
+      "repository": "MiniMaxAI/MiniMax-H3-Image",
+      "source_version": "hf-minimaxai-minimax-h3-image",
+      "content_hash": "aab66967c1d728a9390c3ab3bf682c3e1373a1fea971a2900af6ea3ea694207b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T08:16:02.250Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-minimaxai-minimax-h3-image": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-minimaxai-minimax-h3-image",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-minimaxai-minimax-h3-image-verification-protocol-empirical-defect-shield-for-.md",
+      "title": "Verification Protocol: Empirical Defect Shield for MiniMaxAI/MiniMax-H3-Image",
+      "repository": "MiniMaxAI/MiniMax-H3-Image",
+      "source_version": "hf-minimaxai-minimax-h3-image",
+      "content_hash": "3cc5038e846062451ea01a5afce6d8761fb29bbbce13a2b668ac84800a2dfd2c",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-31T08:16:02.589Z"
+    },
+    "candidate_directive-zero-variance-latent-shape-alignment-in-dual-conditioning-pipelines": {
+      "item_id": "candidate_directive-zero-variance-latent-shape-alignment-in-dual-conditioning-pipelines",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IIY5-zero-variance-latent-shape-alignment-in-dual-conditioning-pipelines.md",
+      "title": "Zero-Variance Latent Shape Alignment in Dual-Conditioning Pipelines",
+      "repository": "hf-minimaxai-minimax-h3-image-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3a8958b60e07ef60fec7790ea5295a9fdc2dbeb9fd292166cf5dfe9298c51e9e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T08:16:37.998Z"
+    },
+    "candidate_directive-strict-partitioning-of-regional-infrastructure-gateways": {
+      "item_id": "candidate_directive-strict-partitioning-of-regional-infrastructure-gateways",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IIY5-strict-partitioning-of-regional-infrastructure-gateways.md",
+      "title": "Strict Partitioning of Regional Infrastructure Gateways",
+      "repository": "hf-minimaxai-minimax-h3-image-learnings",
+      "source_version": "HEAD",
+      "content_hash": "dca137e0b1b041431c8decaa382b4bef7b7dfbd413f70c445107f0c4c4c025b5",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T08:16:38.421Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-minimaxai-minimax-h3-image-learnings-core": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-hf-minimaxai-minimax-h3-image-learnings-core",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-minimaxai-minimax-h3-image-learnings-technical-construction-intelligence-hf-m.md",
+      "title": "Technical Construction Intelligence: hf-minimaxai-minimax-h3-image-learnings Core Invariants",
+      "repository": "hf-minimaxai-minimax-h3-image-learnings",
+      "source_version": "HEAD",
+      "content_hash": "177886757c68a2e9c8839e471734622edb6be017ac810cc04334a5f22c66dbd0",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T08:16:38.926Z"
+    },
+    "agent_contract-agent-contract-hf-minimaxai-minimax-h3-image-learnings-autonomous-specialist-per": {
+      "item_id": "agent_contract-agent-contract-hf-minimaxai-minimax-h3-image-learnings-autonomous-specialist-per",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/hf-minimaxai-minimax-h3-image-learnings-agent-contract-hf-minimaxai-minimax-h3-i.md",
+      "title": "Agent Contract: hf-minimaxai-minimax-h3-image-learnings Autonomous Specialist Persona",
+      "repository": "hf-minimaxai-minimax-h3-image-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8d06d2ea4e9cbea890351638763a8b9d6c3f8c062daf7516dc3852c357b11050",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T08:16:39.496Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-minimaxai-minimax-h3-image-": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-minimaxai-minimax-h3-image-",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-minimaxai-minimax-h3-image-learnings-verification-protocol-empirical-defect-s.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-minimaxai-minimax-h3-image-learnings",
+      "repository": "hf-minimaxai-minimax-h3-image-learnings",
+      "source_version": "HEAD",
+      "content_hash": "296628526394cb7da562e12f639a141a84900f31a5d11dac2ddc381ac6d25f68",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-31T08:16:39.848Z"
     }
   },
   "ai-builder-brain": {

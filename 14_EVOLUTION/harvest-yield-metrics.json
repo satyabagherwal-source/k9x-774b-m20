@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T07:52:54.389Z",
-  "total_cycles_completed": 21618,
-  "total_learnings_persisted": 21618,
-  "total_rules_promoted": 18115,
+  "last_updated": "2026-12-31T08:16:01.154Z",
+  "total_cycles_completed": 21620,
+  "total_learnings_persisted": 21620,
+  "total_rules_promoted": 18118,
   "history": [
-    {
-      "timestamp": "2026-12-30T14:15:37.020Z",
-      "repository": "iii-hq/iii",
-      "learningId": "learn-github-iii-hq-iii",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T14:15:47.732Z",
-      "repository": "authelia/authelia",
-      "learningId": "learn-github-authelia-authelia",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-30T14:15:51.586Z",
       "repository": "StarRocks/starrocks",
@@ -1403,6 +1389,20 @@
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T08:08:55.773Z",
+      "repository": "paradedb/paradedb",
+      "learningId": "learn-github-paradedb-paradedb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T08:16:01.154Z",
+      "repository": "MiniMaxAI/MiniMax-H3-Image",
+      "learningId": "learn-huggingface-minimaxai-minimax-h3-image",
+      "promotedRulesCount": 2,
       "status": "PROMOTED"
     }
   ]

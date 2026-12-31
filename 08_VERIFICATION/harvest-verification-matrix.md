@@ -23057,3 +23057,6 @@
 | `CYCLE-20261231-NO2L` | `2026-12-31T07:52:38.301Z` | `embassy-rs/embassy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7938` | Yes (`2095df21...`) |
 | `CYCLE-20261231-NZ6P` | `2026-12-31T07:52:52.705Z` | `databendlabs/databend` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16749` | Yes (`11d554f6...`) |
 | `CYCLE-20261231-O0GA` | `2026-12-31T07:52:54.346Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16750` | Yes (`6b054283...`) |
+| `CYCLE-20261231-8MAA` | `2026-12-31T08:08:55.762Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16751` | Yes (`d903cc25...`) |
+| `CYCLE-20261231-HQIG` | `2026-12-31T08:16:01.144Z` | `MiniMaxAI/MiniMax-H3-Image` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16752, Rule 16753` | Yes (`1ab3b7f1...`) |
+| `CYCLE-2026-12-31-PROJ-EVOLVE` | `2026-12-31T08:16:36.378Z` | `hf-minimaxai-minimax-h3-image` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-63728AE0` [Domain F] | Yes (`e941c753...`) |

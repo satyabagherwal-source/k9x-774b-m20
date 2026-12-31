@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T07:53:06.749Z",
-  "total_records": 5082,
+  "last_updated": "2026-12-31T08:16:47.048Z",
+  "total_records": 5085,
   "domains": {
     "A": {
       "total": 66,
@@ -1780,7 +1780,7 @@
       ]
     },
     "F": {
-      "total": 254,
+      "total": 255,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -2035,7 +2035,8 @@
         "DOM-F-B98451C3",
         "DOM-F-5F4A0BB3",
         "domain_intelligence-design-intelligence-aloxaf-silicon-core-invariants",
-        "domain_intelligence-design-intelligence-aloxaf-silicon-learnings-core-invariants"
+        "domain_intelligence-design-intelligence-aloxaf-silicon-learnings-core-invariants",
+        "DOM-F-63728AE0"
       ]
     },
     "G": {
@@ -2786,7 +2787,7 @@
       ]
     },
     "H": {
-      "total": 1388,
+      "total": 1390,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4175,7 +4176,9 @@
         "domain_intelligence-technical-construction-intelligence-runmaestro-maestro-core-invariants",
         "domain_intelligence-technical-construction-intelligence-runmaestro-maestro-learnings-core-invariants",
         "DOM-H-CE69D061",
-        "domain_intelligence-technical-construction-intelligence-oceanbase-oceanbase-learnings-core-invariant"
+        "domain_intelligence-technical-construction-intelligence-oceanbase-oceanbase-learnings-core-invariant",
+        "domain_intelligence-technical-construction-intelligence-minimaxai-minimax-h3-image-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-hf-minimaxai-minimax-h3-image-learnings-core"
       ]
     },
     "I": {
@@ -23898,8 +23901,8 @@
       "title": "Architecture Intelligence: paradedb/paradedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-paradedb-paradedb-architecture-intelligence-paradedb-paradedb-core-invariants.md",
       "repository": "paradedb/paradedb",
-      "content_hash": "2a2c7548bd6f0783acf6ab479ba7cab48e6b5eac5fe9690a80ce87e6ffc201c8",
-      "created_at": "2026-12-29T20:42:49.295Z"
+      "content_hash": "71f1aec572474448c07b49ca70fbc35bde027e681cb7bcd94361cfe8006388c6",
+      "created_at": "2026-12-31T08:08:56.622Z"
     },
     "DOM-D-53AB726C": {
       "record_id": "DOM-D-53AB726C",
@@ -27670,8 +27673,8 @@
       "title": "Architecture Intelligence: paradedb-paradedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-paradedb-paradedb-learnings-architecture-intelligence-paradedb-paradedb-learning.md",
       "repository": "paradedb-paradedb-learnings",
-      "content_hash": "b28659e022227913daa732c75633efb956e3b5878e4c3e58ef6d142792d1460d",
-      "created_at": "2026-12-29T20:42:59.352Z"
+      "content_hash": "5445d2061dfe661e17866abc255873f4c98b7a7f0b8f8ddd70313f7f1df008e6",
+      "created_at": "2026-12-31T08:16:42.785Z"
     },
     "domain_intelligence-technical-construction-intelligence-cachix-devenv-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-cachix-devenv-core-invariants",
@@ -86178,8 +86181,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "13da59c76cafce7355c1c56803248260116776c5340360fbd4771ffa214f303d",
-      "created_at": "2026-12-31T05:53:44.662Z"
+      "content_hash": "bde41a2ec2f85b5c4da080ee938bddf6252d0a5ccee3f394f568c9cfa464330d",
+      "created_at": "2026-12-31T08:16:47.048Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",
@@ -92836,6 +92839,58 @@
       "repository": "oceanbase-oceanbase-learnings",
       "content_hash": "61f99d1c81cf17bc8ae42778b62694af71705fbb92ad5364eee8ada19a7a44e8",
       "created_at": "2026-12-31T07:17:59.496Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-minimaxai-minimax-h3-image-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-minimaxai-minimax-h3-image-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: MiniMaxAI/MiniMax-H3-Image Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-minimaxai-minimax-h3-image-technical-construction-intelligence-minimaxai-mini.md",
+      "repository": "MiniMaxAI/MiniMax-H3-Image",
+      "content_hash": "145487be1b7f00e27e8607108b76b814184daeca3495a15d40fa396df42912ad",
+      "created_at": "2026-12-31T08:16:01.796Z"
+    },
+    "DOM-F-63728AE0": {
+      "record_id": "DOM-F-63728AE0",
+      "domain_letter": "F",
+      "domain_id": "design",
+      "domain_name": "Design Intelligence",
+      "secondary_domains": [],
+      "title": "Context-IR Prompt Expansion Token Truncation Race (BUG-H3-IMG-02)",
+      "content": "Token budget allocations in multi-stage expansion pipelines must reserve dedicated headroom for structural framing tokens (BOS/EOS).",
+      "content_hash": "e941c7539c6a93e399067e621a59a348d8025237e5657928c62fcbfe8084d6a8",
+      "summary": "Tokenizer called with `truncation=True` and `max_length=512`, but without appending the mandatory EOS token after the truncated slice. -> Token budget allocations in multi-stage expansion pipelines must reserve dedicated headroom for structural framing tokens (BOS/EOS).",
+      "provenance": {
+        "source_uri": "project://hf-minimaxai-minimax-h3-image/hf-minimaxai-minimax-h3-image-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-31T08:16:05.955Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-minimaxai-minimax-h3-image)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Context-IR documentation and prompt expansion API endpoints (`/image-generation-h3-context-ir`)."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-31T08:16:36.302Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-minimaxai-minimax-h3-image-learnings-core": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-minimaxai-minimax-h3-image-learnings-core",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-minimaxai-minimax-h3-image-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-minimaxai-minimax-h3-image-learnings-technical-construction-intelligence-hf-m.md",
+      "repository": "hf-minimaxai-minimax-h3-image-learnings",
+      "content_hash": "177886757c68a2e9c8839e471734622edb6be017ac810cc04334a5f22c66dbd0",
+      "created_at": "2026-12-31T08:16:38.926Z"
     }
   }
 }
