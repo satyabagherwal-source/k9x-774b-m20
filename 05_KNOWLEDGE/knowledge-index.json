@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-31T11:07:26.213Z",
+  "last_updated": "2026-12-31T11:29:23.429Z",
   "total_verified_learnings": 9460,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "37203f4d09dd1fdc72652b6a4364d53d98979fce3fef9f2874d03bf3e19a9127",
+      "content_hash": "a3a158a745bcab7c47095ade8d0c41b474d59bf376f495126639a53958c4b5ff",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T01:53:28.660Z"
+      "persisted_at": "2026-12-31T11:29:23.429Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "2634ca15b12bac7c2315913aaafaa9cac306fb94bec6880722be5d2f20eb1cb0",
+      "content_hash": "98a66f2d26804eccf159f71e4b573fd025d08e35f268022b2068deabc73d0412",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T09:16:27.727Z"
+      "persisted_at": "2026-12-31T11:29:19.502Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -297030,7 +297030,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/facebook/sam-3d-body-dinov3",
       "source_version": "hf-facebook-sam-3d-body-dinov3",
-      "content_hash": "56ce1bd8c52754dad15d15a871da02634d30938bfe436401fa44d19a1cc42300",
+      "content_hash": "ebdd7f7ef56dd0b274a07c6fb18d061c514e008b33dad16a526033eb14eb6243",
       "dossier_path": "07_PROJECT_LEARNING/hf-facebook-sam-3d-body-dinov3-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-facebook-sam-3d-body-dinov3-learnings.md",
       "promoted_rules": [],
@@ -297039,7 +297039,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T04:35:38.524Z",
+      "verified_at": "2026-12-31T11:29:03.733Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -297056,9 +297056,9 @@
       "title": "Research & Knowledge Intelligence: facebook/sam-3d-body-dinov3 Core Invariants",
       "repository": "facebook/sam-3d-body-dinov3",
       "source_version": "hf-facebook-sam-3d-body-dinov3",
-      "content_hash": "6e3597086a2eae01d5be6bdd48e4365949c4ac5c9ef6b8c09916c67b8f79ae1a",
+      "content_hash": "52a0da42f2b46c46843f19b7fbc96f3f42791ab9b668f16dac6e0ccdd8774067",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T04:35:39.282Z"
+      "persisted_at": "2026-12-31T11:29:05.022Z"
     },
     "learn-github-storybookjs-storybook": {
       "learning_id": "learn-github-storybookjs-storybook",
@@ -297245,9 +297245,9 @@
       "title": "Research & Knowledge Intelligence: hf-facebook-sam-3d-body-dinov3-learnings Core Invariants",
       "repository": "hf-facebook-sam-3d-body-dinov3-learnings",
       "source_version": "HEAD",
-      "content_hash": "b37eacc0bf24d1f956af377ec46d1bd49cef3a52930bfc2c1618cef53180cb8b",
+      "content_hash": "cb15133f00206ae249e60d420cc14ac6d3d5416b76973233221b3626345c42b2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T04:35:56.376Z"
+      "persisted_at": "2026-12-31T11:29:15.987Z"
     },
     "candidate_directive-react-document-the-declaring-file-and-fail-on-a-missing-export": {
       "item_id": "candidate_directive-react-document-the-declaring-file-and-fail-on-a-missing-export",
@@ -300590,9 +300590,9 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "cf83c89e3d9ca4b46457f12e9cc5b30b5073910234a8b011b45ca8cbc89a8e65",
+      "content_hash": "f888598d26da0afaeb26b037ea1f900a0b58d114d426d4f4e7d9d1013fd7d40a",
       "domain_letter": "A",
-      "persisted_at": "2026-12-31T01:53:28.024Z"
+      "persisted_at": "2026-12-31T11:29:22.392Z"
     },
     "candidate_directive-mito2-wait-for-a-stopped-region-s-checkpoint-before-reopening-it": {
       "item_id": "candidate_directive-mito2-wait-for-a-stopped-region-s-checkpoint-before-reopening-it",
@@ -476778,9 +476778,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "a203d53fab1d56a227e32efb8ce4383e968cdbc747fdcc44d26006bd38bcc201",
+      "content_hash": "e47f216826ac0e67fce1bdb1bbdfd58322a7286e9b2e7c98463357ee044bddac",
       "domain_letter": "A",
-      "persisted_at": "2026-12-31T01:53:28.367Z"
+      "persisted_at": "2026-12-31T11:29:22.926Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -573358,9 +573358,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "054b0db5f8086a0b35af421ca0fe56ed591a60cffa4b793b3479e79d90341ad2",
+      "content_hash": "a49f76520edc734856b04140922f68b848a68d2e7ee2fdfb1762958183647f75",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T09:16:27.238Z"
+      "persisted_at": "2026-12-31T11:29:18.974Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -605994,13 +605994,13 @@
       "item_id": "candidate_directive-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-NG0K-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-EAXZ-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
       "title": "desktop): move Linux D-Bus consumers to patched zbus 5.19.1",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "4337463e1445112bcfd3a7efc72b1c1e8d197d156897dda3298756c332e5fc09",
+      "content_hash": "3de3d8d7bbe8e14e1f7eaadbfb66a29b08356648c0e234d453040bcc05189fd2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T09:16:26.709Z"
+      "persisted_at": "2026-12-31T11:29:18.312Z"
     },
     "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -607478,13 +607478,13 @@
       "item_id": "candidate_directive-triage-bot-fix-crash-on-inline-comments-without-a-user",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-TRGX-triage-bot-fix-crash-on-inline-comments-without-a-user.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-EDLY-triage-bot-fix-crash-on-inline-comments-without-a-user.md",
       "title": "triage-bot: Fix crash on inline comments without a user.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "388188b63c2ccdd6975330f12b0d6eb0a8ab4edd49e3c5c75161e1a0e7bd2f40",
+      "content_hash": "42d3bd48d9eabbb3be15e40105290a5989275eedd66056ee9e18713fa1c48b62",
       "domain_letter": "A",
-      "persisted_at": "2026-12-31T01:53:27.634Z"
+      "persisted_at": "2026-12-31T11:29:21.766Z"
     },
     "rule-16669": {
       "learning_id": "rule-16669",

@@ -12415,8 +12415,8 @@
     "sourceUrl": "https://huggingface.co/facebook/sam-3d-body-dinov3",
     "sourceVersion": "hf-facebook-sam-3d-body-dinov3",
     "license": "Open-Source",
-    "contentHash": "56ce1bd8c52754dad15d15a871da02634d30938bfe436401fa44d19a1cc42300",
-    "lastHarvestedAt": "2026-12-23T04:35:38.907Z",
+    "contentHash": "ebdd7f7ef56dd0b274a07c6fb18d061c514e008b33dad16a526033eb14eb6243",
+    "lastHarvestedAt": "2026-12-31T11:29:04.392Z",
     "learningId": "learn-huggingface-facebook-sam-3d-body-dinov3"
   },
   "agentes-chat-agentes-chat": {
