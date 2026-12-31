@@ -2303,10 +2303,10 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "sourceVersion": "4a0dae16",
+    "sourceVersion": "b513277f",
     "license": "MIT",
-    "contentHash": "bf7662601e15e45179bd48115522a1d972efe17dd3f8fcfabc361fd77db92b86",
-    "lastHarvestedAt": "2026-12-30T18:47:14.115Z",
+    "contentHash": "4c9d086ca155b38934cee11c9672e74a05bd2129242a1f5b1c683ac2934ba9c2",
+    "lastHarvestedAt": "2026-12-31T02:34:02.725Z",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop"
   },
   "adobe-react-spectrum": {
@@ -2923,10 +2923,10 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "platform": "github",
     "sourceUrl": "https://github.com/ProvableHQ/snarkOS",
-    "sourceVersion": "ea08c37e",
+    "sourceVersion": "f22f025d",
     "license": "Apache-2.0",
-    "contentHash": "6513a5b28b127a2989a8eab06e8347f5510fd5bd11d7ecc09a0354d518c50131",
-    "lastHarvestedAt": "2026-12-30T18:30:18.413Z",
+    "contentHash": "41f8d0f8431d813fde66eb5dbb06c5da96d3232e06070353e7ec2d78a056e7b6",
+    "lastHarvestedAt": "2026-12-31T02:33:59.174Z",
     "learningId": "learn-github-aleo-labs-protocol-snarkos"
   },
   "vasu-devs-justhireme": {
@@ -3393,10 +3393,10 @@
     "repository": "skyhook-io/radar",
     "platform": "github",
     "sourceUrl": "https://github.com/skyhook-io/radar",
-    "sourceVersion": "3e7e36d6",
+    "sourceVersion": "ca5ac073",
     "license": "Apache-2.0",
-    "contentHash": "d10ef889647da7d366ff22e0391c13b547c82cb545a80d4895551a9adcb3c70c",
-    "lastHarvestedAt": "2026-12-29T18:27:53.297Z",
+    "contentHash": "0f1e7ca5130b6abc50d5c08a06124ea8b17ca920064c7d02425af31e9f653e55",
+    "lastHarvestedAt": "2026-12-31T02:33:59.502Z",
     "learningId": "learn-github-skyhook-io-radar"
   },
   "mitmproxy-mitmproxy": {
@@ -11925,8 +11925,8 @@
     "sourceUrl": "https://huggingface.co/PrunaAI/P-H3-Image-Comfy",
     "sourceVersion": "hf-prunaai-p-h3-image-comfy",
     "license": "Open-Source",
-    "contentHash": "d0ab854b3239227e9624dde8742c8b66d20047dd1481a1fd428e7ebebc3d970c",
-    "lastHarvestedAt": "2026-12-22T22:11:19.939Z",
+    "contentHash": "e08d7ada129e4f2be830d8135e1909d6044211e89dab6216d1d39a201368901f",
+    "lastHarvestedAt": "2026-12-31T02:33:44.766Z",
     "learningId": "learn-huggingface-prunaai-p-h3-image-comfy"
   },
   "jarvis322-macos-sysdata": {

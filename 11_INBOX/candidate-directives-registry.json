@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T02:14:15.136Z",
+  "last_updated": "2026-12-31T02:34:13.622Z",
   "directives": [
     {
       "id": "CD-001",
@@ -19538,14 +19538,14 @@
       "domain_letter": "J"
     },
     {
-      "id": "CD-6W75",
+      "id": "CD-A6T1",
       "directive_title": "Empirical Invariant Guard in mock.rs",
-      "source_repo": "aleo-labs-protocol-snarkos-learnings",
+      "source_repo": "provablehq-snarkos-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-6W75-empirical-invariant-guard-in-mock-rs.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-A6T1-empirical-invariant-guard-in-mock-rs.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-30",
+      "date_staged": "2026-12-31",
       "domain_letter": "D"
     },
     {
@@ -208819,6 +208819,48 @@
       "source_repo": "nucleoidai-nucleoid",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-304B79-add-arc-dataset-for-puzzle-a5f85a15.md",
+      "staged_date": "2026-12-31"
+    },
+    {
+      "id": "CD-9WDA",
+      "directive_title": "show the cleanup TTL in the CronJob and ScaledJob drawers",
+      "source_repo": "skyhook-io/radar",
+      "source_commit": "ca5ac073",
+      "staged_file": "11_INBOX/candidate-directives/CD-9WDA-show-the-cleanup-ttl-in-the-cronjob-and-scaledjob-drawers.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-31",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-9YZW",
+      "directive_title": "Reach Windows Ollama and LM Studio from WSL on guided local model connections",
+      "source_repo": "Bitterbot-AI/bitterbot-desktop",
+      "source_commit": "b513277f",
+      "staged_file": "11_INBOX/candidate-directives/CD-9YZW-reach-windows-ollama-and-lm-studio-from-wsl-on-guided-local-model-connections.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-31",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-A484",
+      "directive_title": "jobs): show the cleanup TTL in the CronJob and ScaledJob drawers",
+      "source_repo": "skyhook-io-radar-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-A484-jobs-show-the-cleanup-ttl-in-the-cronjob-and-scaledjob-drawers.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-31",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-6BA5DE",
+      "directive_title": "Empirical Invariant Guard in mock.rs",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "provablehq-snarkos",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-6BA5DE-empirical-invariant-guard-in-mock-rs.md",
       "staged_date": "2026-12-31"
     }
   ]

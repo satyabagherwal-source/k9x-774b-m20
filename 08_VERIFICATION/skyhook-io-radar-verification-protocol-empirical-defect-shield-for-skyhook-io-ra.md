@@ -4,22 +4,22 @@
 {
   "source_repository": "skyhook-io/radar",
   "source_url": "https://github.com/skyhook-io/radar",
-  "source_version": "3e7e36d6",
+  "source_version": "ca5ac073",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-29T18:27:53.864Z",
+  "timestamp": "2026-12-31T02:34:00.095Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-skyhook-io-radar",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [skyhook-io/radar](https://github.com/skyhook-io/radar) (Revision: `3e7e36d6`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-29T18:27:53.864Z`  
+> **Provenance**: Harvested from [skyhook-io/radar](https://github.com/skyhook-io/radar) (Revision: `ca5ac073`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-31T02:34:00.095Z`  
 > **Learning ID**: `learn-github-skyhook-io-radar`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `skyhook-io/radar` (Commit: `3e7e36d6`)
+- **Target Repository**: `skyhook-io/radar` (Commit: `ca5ac073`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/skyhook-io/radar](https://github.com/skyhook-io/radar))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T18:27:50.523Z  
+> **Harvest Timestamp**: 2026-12-31T02:33:56.718Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The missing open-source Kubernetes UI with a built-in MCP server for AI agents. See what's broken, why, and what changed. Issues, Topology, event timeline, Helm, GitOps, live service traffic, and cluster audits - all in one Go binary.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4586 stars
+- **Stars / Engagement**: 4601 stars
 
 ---
 
@@ -2285,873 +2285,441 @@ func Page(members []Member, after string, limit int) (page []Member, more bool) 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `27d52954` (2026-12-29)
-**Commit Message**: fix(cnpg): consolidate stacked alerts, move raw caveats to tooltips, and tighten backup copy (#3575)
+### Incident Patch 1: `efb8b291` (2026-12-30)
+**Commit Message**: fix(jobs): show the cleanup TTL in the CronJob and ScaledJob drawers (#3647)
 
-## Summary
-Cleans up CloudNativePG alert stacking, duplicate switchover banners,
-bloated inline provenance/PDB cells, and defensive legalisms while
-keeping critical recovery, failover, and single-instance downtime
-warnings visible.
+## Description
 
-## What changed
-- **Cluster drawer alerts
-(`packages/k8s-ui/src/components/resources/renderers/CNPGClusterRenderer.tsx`):**
-- Suppressed the duplicate `"Switchover Pending"` banner during active
-switchovers/failovers, surfacing `${currentPrimary} to ${targetPrimary}`
-directly in the active banner and handling `targetPrimary: "pending"`
-explicitly instead of printing `"to pending"`.
-- Consolidated expired, critical, and warning certificates into a single
-certificate `<AlertBanner>` at worst severity.
-- Ranked active availability incidents ahead of chronic alerts, capped
-direct banners above Overview at 2, and surfaced any overflow alerts in
-a severity-colored `<Disclosure>` naming each hidden alert (including
-WAL PITR risk) so no critical alert disappears silently.
-- Tightened the WAL archiving failure banner and gated `"All reported
-instances are ready.
+Kubernetes can delete finished Jobs after a set time. The Job drawer
+shows that value, but the CronJob and KEDA ScaledJob drawers did not, so
+it was hard to tell there why old runs had disappeared. The full-page
+view already shows it for all three kinds since #1605.
 
-**File**: `packages/k8s-ui/src/components/cnpg/CNPGClusterHASection.test.tsx` (modified, +32/-0)
+Both drawers now show a "TTL After Finish" row when the value is set,
+including `0s`. When it is not set, no row appears.
+
+## Type of change
+
+- [x] Bug fix (non-breaking change that fixes an issue)
+
+## How has this been tested?
+
+- Added tests for both drawers with a positive, zero and unset value.
+The set-value tests failed before the fix.
+- `make test-changed` passes (type check and related tests).
+- Compared both drawers before and after on a local kind cluster, with
+and without a TTL. The ScaledJob CRD was installed without the KEDA
+controller.
+
+- [x] Tested locally with minikube/kind
+- [x] Added/updated unit tests
+
+## Related issues
+
+Follow-up to #1599.
+
+**File**: `packages/k8s-ui/src/components/resources/renderers/CronJobRenderer.test.tsx` (modified, +13/-0)
 ```diff
-@@ -88,3 +88,35 @@ it('keeps each Job reason and scheduler disclosure inside its own block', () =>
-     expect(blocks[i].textContent).not.toContain(jobs[1 - i].name)
-   }
- })
-+
-+it('omits the raw status.certificates.expirations path from inline certificate rows', () => {
-+  const ha: CNPGClusterHA = {
-+    ...noInstances,
-+    certificates: [{ secret: 'pg-server', raw: '2026-12-31T00:00:00Z', expiresAt: '2026-12-31T00:00:00Z', renewal: 'operator' }],
-+  }
-+  const html = renderToStaticMarkup(<CNPGClusterHASection ha={ha} />)
-+  expect(html).toContain('pg-server')
-+  expect(html).not.toContain('status.certificates.expirations')
-+})
-+
-+it('renders a focusable non-button info cue when disruption budget detail is present', () => {
-+  const withDetail: CNPGClusterHA = {
-+    ...noInstances,
-+    pdbs: {
-+      state: 'ok',
-+      enabled: true,
-+      items: [{ name: 'pg-primary', role: 'primary', expectedPods: 1, currentHealthy: 1, desiredHealthy: 1, disruptionsAllowed: 0, observed: true, protection: 'expected' }],
-+    },
-+  }
-+  const host = document.createElement('div')
-+  host.innerHTML = renderToStaticMarkup(<CNPGClusterHASection ha={withDetail} showCertificates={false} />)
-+  const cue = host.querySelector('[aria-label="Disruption budget details"]')
-+  expect(cue?.tagName).toBe('SPAN')
-+  expect(cue?.getAttribute('tabindex')).toBe('0')
-+  expect(cue?.getAttribute('role')).toBe('img')
-+  expect(cue?.getAttribute('aria-description')).toContain("Radar can't confirm the switchover will succeed")
-+
-+  const plainHost = document.createElement('div')
-+  plainHost.innerHTML = renderToStaticMarkup(<CNPGClusterHASection ha={noInstances} showCertificates={false} />)
-+  expect(plainHost.querySelector('[aria-label="Disruption budget details"]')).toBeNull()
-+})
-```
-
-**File**: `packages/k8s-ui/src/components/cnpg/CNPGClusterHASection.tsx` (modified, +23/-3)
-```diff
-@@ -1,4 +1,5 @@
- import { clsx } from 'clsx'
-+import { Info } from 'lucide-react'
- import { Badge } from '../ui/Badge'
- import { Tooltip } from '../ui/Tooltip'
- import { formatAge, summarizeSchedulerMessage } from '../resources/resource-utils'
-@@ -242,7 +243,27 @@ export function CNPGClusterHASection({
-           </FactRow>
- 
-           <FactRow label="Disruption budgets">
--            <FactValue fact={cnpgPDBFact(ha.pdbs)} />
-+            {(() => {
-+              const pdbFact = cnpgPDBFact(ha.pdbs)
-+              return (
-+                <span className="inline-flex items-baseline gap-1.5">
-+                  <FactValue fact={pdbFact} />
-+                  {pdbFact.detail && (
-+                    <Tooltip content={pdbFact.detail} position="top">
-+                      <span
-+                        tabIndex={0}
-+                        role="img"
-+                        aria-label="Disruption budget details"
-+                        aria-description={pdbFact.detail}
-+                        className="inline-flex cursor-help items-center self-center rounded-sm text-theme-text-tertiary hover:text-theme-text-secondary focus-visible:text-theme-text-primary focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent"
-+                      >
-+                        <Info className="h-3.5 w-3.5" aria-hidden="true" />
-+                      </span>
-+                    </Tooltip>
-+                  )}
-+                </span>
-+              )
-+            })()}
-           </FactRow>
- 
-           <FactRow label="Primary lease">
-@@ -293,7 +314,7 @@ export function CNPGClusterCertificates({ ha, onNavigate }: { ha: CNPGClusterHA;
-   return (
-     <FoldSection title="Certificates" summary={certSummary.text} attention={certSummary.attention}>
-       <FactGrid>
--        <FactRow label="Expiry">
-+        <FactRow label={<Tooltip content="From Cluster status.certificates.expirations"><span>Expiry</span></Tooltip>}>
-           {certs.length === 0 ? (
-             <Unknown text="No expiry reported by the operator" />
-           ) : (
-@@ -321,7 +342,6 @@ export function CNPGClusterCertificates({ ha, onNavigate }: { ha: CNPGClusterHA;
-                     ))}
-                 </div>
-               ))}
--              <div className="text-[11.5px] text-theme-text-tertiary">status.certificates.expirations</div>
-             </div>
-           )}
-         </FactRow>
-```
-
-**File**: `packages/k8s-ui/src/components/cnpg/CNPGClusterSummary.test.tsx` (modified, +31/-1)
-```diff
-@@ -2,7 +2,7 @@
- import { act, type ReactNode } from 'react'
- import { createRoot } from 'react-dom/client'
- import { afterEach, describe, expect, it, vi } from 'vitest'
--import { CNPGClusterSummary, CNPGDimensionMark, CNPGDimensionVerdict, CNPGServingStatus } from './CNPGClusterSummary'
-+import { CNPGClusterBackupFacts, CNPGClusterSummary, CNPGDimensionMark, CNPGDimensionVerdict, CNPGServingStatus } from './CNPGClusterSummary'
- import type { CNPGFleetRow, CNPGProblem } from './workspace'
- import type { CNPGDimension } from './ha'
- import { OpenIssueContext } from '../problems'
-@@ -281,3 +281,33 @@ it('compacts only the scheduler disclosure inside the CNPG problem callout', ()
-   expect(disclosure.getAttribute('aria-expanded')).toBe('false')
-   act(() => root.unmount())
- })
-+
-+it('shows restore validation detail on hover when restoredInto renders a RefLink', () => {
-+  vi.useFakeTimers()
-+  try {
-+    const r = row({
-+      protection: {
-+        ...row().protection,
-+        restoreValidation: {
-+          text: 'Archive restored into pg-restore',
-+          tone: 'neutral',
-+          source: 'From the same archive currently configured for this Cluster · restored Cluster created 2d ago · No validation linked to this source',
-+          detail: 'Restored Cluster created 2026-10-02T00:00:00Z · Proves one past recovery, not that current backups restore.',
-+          restoredInto: { namespace: 'db', name: 'pg-restore' },
-+        },
-+      },
-+    })
-+    const root = render(<CNPGClusterBackupFacts row={r} />)
-+    const link = [...document.body.querySelectorAll('span')].find((el) => el.textContent === 'Archive restored into pg-restore')!
-+    expect(document.body.textContent).toContain('No validation linked to this source')
-+    expect(document.body.textContent).not.toContain('Proves one past recovery')
-+    act(() => {
-+      link.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }))
-+      vi.advanceTimersByTime(350)
-+    })
-+    expect(document.body.textContent).toContain('Restored Cluster created 2026-10-02T00:00:00Z · Proves one past recovery, not that current backups restore.')
-+    act(() => root.unmount())
-+  } finally {
-+    vi.useRealTimers()
-+  }
-+})
-```
-
-**File**: `packages/k8s-ui/src/components/cnpg/CNPGClusterSummary.tsx` (modified, +22/-4)
-```diff
-@@ -390,13 +390,31 @@ export function CNPGClusterBackupFacts({ row, onNavigate }: { row: CNPGFleetRow;
-         </FactRow>
-         <FactRow label="Restore validation">
-           {p.restoreValidation.restoredInto ? (
--            <RefLink refTo={{ kind: 'Cluster', group: CNPG_GROUP, ...p.restoreValidation.restoredInto }} onNavigate={onNavigate}>
--              {p.restoreValidation.text}
--            </RefLink>
-+            <div>
-+              <Tooltip
-+                content={[
-+                  p.restoreValidation.at ? new Date(p.restoreValidation.at).toUTCString() : null,
-+                  p.restoreValidation.detail,
-+                ].filter(Boolean).join(' · ') || undefined}
-+                position="top"
-+              >
-+                <RefLink refTo={{ kind: 'Cluster', group: CNPG_GROUP, ...p.restoreValidation.restoredInto }} onNavigate={onNavigate}>
-+                  {p.restoreValidation.text}
-+                </RefLink>
-+              </Tooltip>
-+            </div>
-           ) : (
-             <FactValue fact={p.restoreValidation} />
-           )}
--          <FactSource fact={p.restoreValidation} />
-+          {p.restoreValidation.detail ? (
-+            <div>
-+              <Tooltip content={p.restoreValidation.detail} position="top">
-+                <FactSource fact={p.restoreValidation} />
-+              </Tooltip>
-+            </div>
-+          ) : (
-+            <FactSource fact={p.restoreValidation} />
-+          )}
-         </FactRow>
-       </FactGrid>
- 
-```
-
-**File**: `packages/k8s-ui/src/components/cnpg/CNPGLogicalPath.test.tsx` (modified, +58/-2)
-```diff
-@@ -1,11 +1,21 @@
--import { describe, expect, it } from 'vitest'
-+// @vitest-environment jsdom
-+import { act } from 'react'
-+import { createRoot } from 'react-dom/client'
-+import { afterEach, describe, expect, it, vi } from 'vitest'
- import { renderToStaticMarkup } from 'react-dom/server'
- import { CNPGLogicalPathView } from './CNPGLogicalPath'
- import type { CNPGLogicalPath } from './logicalReplication'
- 
-+;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
-+
-+afterEach(() => {
-+  document.body.innerHTML = ''
-+  vi.useRealTimers()
-+})
-+
- const path: CNPGLogicalPath = {
-   subscription: { namespace: 'db', name: 'sub', cluster: 'pg', applied: true },
--  externalCluster: { name: 'upstream', declared: true },
-+  externalCluster: { name: 'upstream', declared: true, subscriberVisible: true },
-   publisher: { kind: 'external', reason: 'the external cluster names no host' },
-   publication: { name: 'pub' },
-   slot: { name: 'sub' },
-@@ -19,4 +29,50 @@ describe('CNPGLogicalPathView', () => {
-     expect(html).toContain('database unknown')
-     expect(html).not.toMatch(/upstream<\/span>\/\?|\/\?/)
+@@ -27,6 +27,19 @@ describe('CronJob scheduling and execution evidence', () => {
+     expect(html).toContain('Controller local time (zone not reported)')
    })
-+
-+  it('keeps raw CRD host paths and pg_stat_subscription details out of inline copy and distinguishes undeclared/unset external clusters', () => {
-+    const declared = renderToStaticMarkup(<CNPGLogicalPathView path={path} />)
-+    expect(declared).toContain('From external cluster upstream')
-+    expect(declared).toContain('Apply errors and replication lag are not reported')
-+    expect(declared).not.toContain('spec.externalClusters[')
-+    expect(declared).not.toContain('pg_stat_subscription')
-+
-+    const undeclared = renderToStaticMarkup(
-+      <CNPGLogicalPathView path={{ ...path, externalCluster: { name: 'missing-ext', declared: false, subscriberVisible: true } }} />,
-+    )
-+    expect(undeclared).toContain('Subscription references missing-ext')
-+    expect(undeclared).not.toContain('From external cluster missing-ext')
-+
-+    const unset = renderToStaticMarkup(
-+      <CNPGLogicalPathView path={{ ...path, externalCluster: { declared: false, subscriberVisible: true } }} />,
-+    )
-+    expect(unset).toContain('The Subscription does not name an external cluster')
-+    expect(unset).not.toContain('No external cluster configured on the subscriber')
+ 
++  it.each([[3600, '3600s'], [0, '0s']])('shows how long finished Jobs are kept: %s', (ttlSecondsAfterFinished, shown) => {
++    const html = renderToStaticMarkup(<CronJobRenderer data={{
++      spec: { schedule: '* * * * *', jobTemplate: { spec: { ttlSecondsAfterFinished } } },
++    }} />)
++    expect(html).toContain('TTL After Finish')
++    expect(html).toContain(`>${shown}<`)
 +  })
 +
-+  it('distinguishes an unreadable subscriber Cluster from a missing externalCluster in the hover tooltip', () => {
-+    vi.useFakeTimers()
-+    const hoverText = (externalCluster: CNPGLogicalPath['externalCluster']) => {
-+      const host = document.createElement('div')
-+      document.body.appendChild(host)
-+      const root = createRoot(host)
-+      act(() => root.render(<CNPGLogicalPathView path={{ ...path, externalCluster }} />))
-+      const trigger = [...host.querySelectorAll('span')].find((el) => el.textContent === `Subscription references ${externalCluster.name}`)!
-+      act(() => {
-+        trigger.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }))
-+        vi.advanceTimersByTime(350)
-+      })
-+      const tooltip = document.body.querySelector('[role="tooltip"]')?.textContent ?? ''
-+      act(() => root.unmount())
-+      host.remove()
-+      return tooltip
-+    }
-+
-+    const unreadableTip = hoverText({ name: 'upstream', declared: false, subscriberVisible: false })
-+    expect(unreadableTip).toContain('subscriber Cluster is not visible')
-+    expect(unreadableTip).not.toContain('not found')
-+
-+    const missingTip = hoverText({ name: 'upstream', declared: false, subscriberVisible: true })
-+    expect(missingTip).toContain("not found in subscriber's spec.externalClusters")
++  it('shows no cleanup TTL when none is set', () => {
++    const html = renderToStaticMarkup(<CronJobRenderer data={{ spec: { schedule: '* * * * *', jobTemplate: { spec: {} } } }} />)
++    expect(html).not.toContain('TTL After Finish')
 +  })
- })
++
+   it('does not grade enabled configuration as successful scheduling', () => {
+     expect(getCronJobStatus({ spec: { schedule: '* * * * *' }, status: {} })).toMatchObject({ text: 'Enabled', level: 'neutral' })
+   })
 ```
 
-**File**: `packages/k8s-ui/src/components/cnpg/CNPGLogicalPath.tsx` (modified, +41/-6)
+**File**: `packages/k8s-ui/src/components/resources/renderers/CronJobRenderer.tsx` (modified, +3/-0)
 ```diff
-@@ -4,6 +4,7 @@ import { CNPG_GROUP } from '../resources/resource-utils-cnpg'
- import { type Fact } from '../facts'
- import { cnpgLogicalLocation, type CNPGLogicalPath } from './logicalReplication'
- import { type NavigateToRef, RefLink } from '../ui/RefLink'
-+import { Tooltip } from '../ui/Tooltip'
- import { toneTextClass } from '../ui/status-tone'
- import { FactGrid, FactRow, FactSource, FactValue } from '../facts'
+@@ -15,6 +15,7 @@ interface CronJobRendererProps {
+       startingDeadlineSeconds?: number
+       successfulJobsHistoryLimit?: number
+       failedJobsHistoryLimit?: number
++      jobTemplate?: { spec?: { template?: unknown; ttlSecondsAfterFinished?: number } }
+     }
+     status?: {
+       lastScheduleTime?: string
+@@ -29,6 +30,7 @@ interface CronJobRendererProps {
+ export function CronJobRenderer({ data, onNavigate, sourceSection }: CronJobRendererProps) {
+   const status = data.status || {}
+   const spec = data.spec || {}
++  const ttl = spec.jobTemplate?.spec?.ttlSecondsAfterFinished
  
-@@ -104,9 +105,25 @@ export function CNPGLogicalPathView({
-             <span className="text-theme-text-secondary">Outside Radar's view: {publisher.reason}</span>
-           )}
-           <div className="mt-0.5 text-[11.5px] text-theme-text-tertiary">
--            {path.externalCluster.name
--              ? `From the subscriber's spec.externalClusters[${path.externalCluster.name}].connectionParameters.host`
--              : "The subscriber's spec.externalClusterName is not set, so no external cluster names the host"}
-+            {path.externalCluster.name && path.externalCluster.declared ? (
-+              <Tooltip content={`Subscriber spec.externalClusters[${path.externalCluster.name}].connectionParameters.host`}>
-+                <span>From external cluster {path.externalCluster.name}</span>
-+              </Tooltip>
-+            ) : path.externalCluster.name ? (
-+              <Tooltip
-+                content={
-+                  path.externalCluster.subscriberVisible
-+                    ? `From the Subscription's spec.externalClusterName; not found in subscriber's spec.externalClusters`
-+                    : `From the Subscription's spec.externalClusterName; subscriber Cluster is not visible so this reference could not be checked`
-+                }
-+              >
-+                <span>Subscription references {path.externalCluster.name}</span>
-+              </Tooltip>
-+            ) : (
-+              <Tooltip content="Subscription spec.externalClusterName is not set">
-+                <span>The Subscription does not name an external cluster</span>
-+              </Tooltip>
-+            )}
-           </div>
-         </FactRow>
-         <FactRow label="Publication object">
-@@ -126,11 +143,27 @@ export function CNPGLogicalPathView({
-         </FactRow>
-         <FactRow label="Slot">
-           <FactValue fact={slotFact} />
--          <FactSource fact={slotFact} />
-+          {slotFact.detail ? (
-+            <div>
-+              <Tooltip content={slotFact.detail}>
-+                <FactSource fact={slotFact} />
-+              </Tooltip>
-+            </div>
-+          ) : (
-+            <FactSource fact={slotFact} />
-+          )}
-         </FactRow>
-         <FactRow label="Survives failover">
-           <FactValue fact={path.failover} />
--          <FactSource fact={path.failover} />
-+          {path.failover.detail ? (
-+            <div>
-+              <Tooltip content={path.failover.detail}>
-+                <FactSource fact={path.failover} />
-+              </Tooltip>
-+            </div>
-+          ) : (
-+            <FactSource fact={path.failover} />
-+          )}
-         </FactRow>
-         <FactRow label="Subscription status">
-           {s.applied === false ? (
-@@ -141,7 +174,9 @@ export function CNPGLogicalPathView({
-             <span className="text-theme-text-tertiary">Pending</span>
-           )}
-           <div className="mt-0.5 text-[11.5px] text-theme-text-tertiary">
--            Subscription status. Apply errors and lag are not reported: CloudNativePG's default exporter has no pg_stat_subscription query.
-+            <Tooltip content="CloudNativePG's default exporter does not query pg_stat_subscription">
-+              <span>Apply errors and replication lag are not reported</span>
-+            </Tooltip>
-           </div>
-         </FactRow>
-       </FactGrid>
-```
-
-**File**: `packages/k8s-ui/src/components/cnpg/CNPGObjectSummary.test.tsx` (modified, +4/-1)
-```diff
-@@ -328,7 +328,10 @@ describe('logical replication summaries', () => {
-     expect(t).toContain('orders_pub')
-     expect(t).toContain('Slot orders_sub: not read')
-     expect(t).toContain('Lost on failover')
--    expect(t).toContain('no pg_stat_subscription query')
-+    expect(t).toContain('Declared config')
-+    expect(t).toContain('Apply errors and replication lag are not reported')
-+    expect(t).not.toContain('spec.replicationSlots.highAvailability')
-+    expect(t).not.toContain('pg_stat_subscription')
-   })
+   const isSuspended = spec.suspend === true
+   const hasNeverRun = !status.lastScheduleTime
+@@ -87,6 +89,7 @@ export function CronJobRenderer({ data, onNavigate, sourceSection }: CronJobRend
+           <Property label="Starting Deadline" value={spec.startingDeadlineSeconds != null ? `${spec.startingDeadlineSeconds}s` : 'None'} />
+           <Property label="Success History" value={spec.successfulJobsHistoryLimit ?? 3} />
+           <Property label="Failed History" value={spec.failedJobsHistoryLimit ?? 1} />
++          {ttl != null && <Property label="TTL After Finish" value={`${ttl}s`} />}
+         </PropertyList>
+       </Section>
  
-   it('never says no Publication declares it when Publications are unreadable', () => {
 ```
 
-**File**: `packages/k8s-ui/src/components/cnpg/ha.test.ts` (modified, +31/-14)
+**File**: `packages/k8s-ui/src/components/resources/renderers/KedaScaledJobRenderer.test.tsx` (added, +15/-0)
 ```diff
-@@ -147,25 +147,42 @@ describe('cnpgPDBFact', () => {
-   it('keeps the plain budget line when Radar did not classify the primary budget', () => {
-     expect(fact(primary())).toEqual({ text: 'primary: 0 disruptions allowed (1/1 healthy)', tone: 'neutral', source: 'PodDisruptionBudget status' })
-   })
--  it('explains the expected primary budget without promising a switchover', () => {
--    const f = fact(primary({ protection: 'expected' }))
-+  it('keeps the expected primary budget concise inline and puts switchover caveat on hover', () => {
-+    const f = cnpgPDBFact({
-+      state: 'ok',
-+      enabled: true,
-+      items: [
-+        primary({ protection: 'expected' }),
-+        { name: 'pg', role: 'replicas', expectedPods: 2, currentHealthy: 2, desiredHealthy: 1, disruptionsAllowed: 1, observed: true },
-+      ],
-+    })
-     expect(f.tone).toBe('neutral')
--    expect(f.text).toBe(
--      "primary: 0 disruptions allowed (1/1 healthy) — expected. CloudNativePG holds the primary in place; when its node is cordoned or drained, the operator first tries to switch over to a ready standby on a schedulable node. Radar can't see replication state, so it can't confirm that a switchover will succeed.",
--    )
-+    expect(f.text).toBe('primary: 0 disruptions allowed (1/1 healthy · expected) · standbys: 1 disruption allowed (2/2 healthy)')
-+    expect(f.detail).toContain('tries to switch over to a ready standby on a schedulable node')
-+    expect(f.detail).toContain("Check replication lag before draining; Radar can't confirm the switchover will succeed.")
-   })
--  it('names the single-instance drain wait and the downtime of a maintenance window', () => {
-+  it('keeps single-instance drain wait and downtime inline and puts maintenance-window steps on hover', () => {
-     const f = fact(primary({ protection: 'singleInstance' }))
-     expect(f.tone).toBe('neutral')
--    expect(f.text).toBe(
--      "primary: 0 disruptions allowed (1/1 healthy) — a drain of this instance's node waits: there is no standby. For planned maintenance use spec.nodeMaintenanceWindow with reusePVC: true and expect downtime until the node returns.",
--    )
-+    expect(f.text).toBe('primary: 0 disruptions allowed (1/1 healthy · no standby; drains wait, maintenance means downtime)')
-     expect(f.text).not.toContain('enablePDB')
--  })
--  it('says why an HA primary budget is not in its idle state', () => {
--    const f = fact(primary({ protection: 'blocking', protectionReason: "a standby shares the primary's node" }))
--    expect(f.tone).toBe('degraded')
--    expect(f.text).toBe("primary: 0 disruptions allowed (1/1 healthy) — not the normal idle state (a standby shares the primary's node); a drain of the primary's node may stall.")
-+    expect(f.text).not.toContain('nodeMaintenanceWindow')
-+    expect(f.detail).toContain('nodeMaintenanceWindow')
-+    expect(f.detail).toContain('reusePVC: true')
-+  })
-+  it('says concisely why an HA primary budget may stall drains and adds blocking guidance that holds for every reason', () => {
-+    for (const reason of [
-+      "the primary's node is cordoned, draining or not ready",
-+      'reconciliation is disabled on this Cluster',
-+      'no CloudNativePG operator instance is leading: its leader Lease has expired',
-+      'another PodDisruptionBudget selects the primary',
-+      "a standby shares the primary's node",
-+    ]) {
-+      const f = fact(primary({ protection: 'blocking', protectionReason: reason }))
-+      expect(f.tone).toBe('degraded')
-+      expect(f.text).toBe(`primary: 0 disruptions allowed (1/1 healthy · drain may stall: ${reason})`)
-+      expect(f.detail).toBe("A drain of the primary's node may wait while this holds. Address the reason shown; if the node is already cordoned for a drain, leave it cordoned and check for a ready standby on another schedulable node. Relaxing this budget by hand doesn't fix it.")
-+    }
-   })
-   it('summarises a blocking primary budget as a drain risk, not a missing budget', () => {
-     const summary = cnpgHASummary(ha({ pdbs: { state: 'ok', enabled: true, items: [primary({ protection: 'blocking', protectionReason: 'x' })] }, operatorLease: { state: 'ok' } }), [] as never)
+@@ -0,0 +1,15 @@
++import { renderToStaticMarkup } from 'react-dom/server'
++import { expect, it } from 'vitest'
++import { KedaScaledJobRenderer } from './KedaScaledJobRenderer'
++
++const render = (jobTargetRef: object) => renderToStaticMarkup(<KedaScaledJobRenderer data={{ kind: 'ScaledJob', spec: { jobTargetRef } }} />)
++
++it.each([[3600, '3600s'], [0, '0s']])('shows how long finished Jobs are kept: %s', (ttlSecondsAfterFinished, shown) => {
++  const html = render({ ttlSecondsAfterFinished })
++  expect(html).toContain('TTL After Finish')
++  expect(html).toContain(`>${shown}<`)
++})
++
++it('shows no cleanup TTL when none is set', () => {
++  expect(render({})).not.toContain('TTL After Finish')
++})
+```
+
+**File**: `packages/k8s-ui/src/components/resources/renderers/KedaScaledJobRenderer.tsx` (modified, +2/-0)
+```diff
+@@ -18,6 +18,7 @@ interface KedaScaledJobRendererProps {
+ export function KedaScaledJobRenderer({ data, onNavigate }: KedaScaledJobRendererProps) {
+   const status = data.status || {}
+   const spec = data.spec || {}
++  const ttl = spec.jobTargetRef?.ttlSecondsAfterFinished
+   const conditions = status.conditions || []
+ 
+   const jobStatus = getScaledJobStatus(data)
+@@ -53,6 +54,7 @@ export function KedaScaledJobRenderer({ data, onNavigate }: KedaScaledJobRendere
+           {spec.failedJobsHistoryLimit !== undefined && (
+             <Property label="Failure History" value={String(spec.failedJobsHistoryLimit)} />
+           )}
++          {ttl != null && <Property label="TTL After Finish" value={`${ttl}s`} />}
+           {spec.minReplicaCount !== undefined && (
+             <Property label="Min Replicas" value={String(spec.minReplicaCount)} />
+           )}
 ```
 
 ---
 
-### Incident Patch 2: `28c4ce3d` (2026-12-29)
-**Commit Message**: fix(ux): tighten node removal banners and dialog caveats, fix GPU tooltip, and remove word-count budgets (#3565)
+### Incident Patch 2: `7a3b4208` (2026-12-30)
+**Commit Message**: feat(ownership): name the Flux Operator ResourceSet that applied an object (#3623)
 
-## Summary
-Improves scannability and progressive disclosure across core Kubernetes
-node banners, drain/delete confirmation dialogs, and a broken NVIDIA GPU
-Operator column tooltip — while updating `DESIGN.md` and `CLAUDE.md` so
-operator-copy guidance optimizes for clarity and per-surface UX instead
-of rigid word counts.
+## Description
 
-## What changed
-- **Node drawer banners
-(`packages/k8s-ui/src/components/resources/renderers/NodeRenderer.tsx`):**
-- Flattened the nested `<AlertBanner>` inside the active node-removal
-banner into a theme-token (`bg-theme-surface`) inset warning block with
-an `AlertTriangle` icon, blocker count, and bounded height (`max-h-32
-overflow-y-auto`), placed above the scrolling pod list so PDB blockers
-appear immediately.
-- Moved drain-estimate methodology and Karpenter / Cluster Autoscaler
-annotation caveats into a collapsed `<Disclosure>` below the pod list.
-- Tightened HyperPod replacement/reboot, cordoned-node, and
-drain-condition banner copy while preserving local-volume destruction,
-drain, interruption, and NVSentinel recovery nuances.
-- **Drain & force-d
+Names the Flux Operator `ResourceSet` that applied an object. This is
+step 1 of #3622.
 
-**File**: `CLAUDE.md` (modified, +3/-3)
+A ResourceSet records what it applied in `status.inventory` and labels
+each object, without an owner reference, so Radar said nothing managed
+those objects. `pkg/ownership` now reads both, the same way it reads a
+Kustomization's, and the existing surfaces follow:
+
+- **Managed by** names the ResourceSet and opens it. **Manages** on the
+ResourceSet lists what it applied.
+- Edit, delete and YAML review warnings name it.
+- Deleting a ResourceSet shows what Flux Operator prunes with it, and
+that `fluxcd.controlplane.io/prune: disabled` keeps an object. A
+disabled or empty ResourceSet shows no pruning, because the operator
+then only releases its finalizer.
+- The vulnerability **Owner** column and CSV name it
+(`flux_resourceset`).
+
+Flux Operator accepts `reconcile: Disabled` in any case, so the
+Suspended badge and tree health now do too. `FLUX_OPERATOR=1
+./scripts/gitops-demo.sh up` adds the operator and a ResourceSet to the
+GitOps demo.
+
+One wording fix reaches other managers too. When a manager Radar h
+
+**File**: `docs/gitops.md` (modified, +1/-1)
 ```diff
-@@ -13,10 +13,10 @@ Radar is a modern Kubernetes visibility tool — local-first, no account require
+@@ -15,7 +15,7 @@ The hard part of GitOps tooling isn't sync — it's diagnosis. Radar surfaces dr
+ |------|-------|
+ | **FluxCD** | `GitRepository`, `OCIRepository`, `HelmRepository`, `Bucket`, `Kustomization`, `HelmRelease`, `Alert` |
+ | **ArgoCD** | `Application`, `ApplicationSet`, `AppProject` |
+-| **Flux Operator** | `FluxInstance`, `FluxReport`, `ResourceSet`, `ResourceSetInputProvider` (resource views and the Flux card; not GitOps rows) |
++| **Flux Operator** | `FluxInstance`, `FluxReport`, `ResourceSet`, `ResourceSetInputProvider` (resource views and the Flux card; not GitOps rows). What a `ResourceSet` applied reads **Managed by** it |
+ | **Sveltos** | `ClusterProfile`, `Profile` |
  
- ## Operator UX and copy — prefer usable design over "technically exhaustive"
- 
--- **Usable beats exhaustive — with an accuracy and safety floor.** Radar is read under incident stress, not as a legal brief. Shorter copy may omit secondary detail, never become false in the remaining cases, and must keep irreversible or data-loss risks visible however rare.
--- **Two-tier progressive disclosure.** Primary banners, dialogs, issue rows, and control/table-header tooltips (≤ 15 words) state the operator truth in 1–2 plain-English sentences plus the next step. Caveats, methodology, and upstream version quirks go in an `(i)` tooltip (≤ ~40 words) or a collapsed `<Disclosure>` — never inline in primary copy.
-+- **Usable beats exhaustive — with an accuracy and safety floor.** Radar is read under incident stress, not as a legal brief. Optimize for clarity and the best UX for each surface — not a rigid word count. Concise copy may omit secondary detail, never become false in the remaining cases, and must keep irreversible or data-loss risks visible however rare.
-+- **Progressive disclosure over inline bloat.** Keep always-visible primary surfaces (banners, dialogs, issue rows) scannable so operators immediately see what happened and what to do next. Move secondary caveats, methodology notes, and upstream version quirks into hover/`(i)` tooltips or a collapsed `<Disclosure>` — and don't strip helpful operational gotchas out of on-demand tooltips just to shorten them.
- - **Keep browser copy human — split UI from MCP/agent copy.** Never leak MCP tool names (`manage_workload`, `dry_run=false`), raw HTTP routes, `"the caller"`, client-go internals (`informer scope`, `cache scope`, `observedGeneration`), or Radar-internal enum codes (`AutoSyncBlockedEmpty`, `lower_bound`) into primary UI copy. Standard Kubernetes-native reasons, kinds, and conditions (`CrashLoopBackOff`, `ImagePullBackOff`, `OOMKilled`) stay as-is.
--- **Review/triage rule:** Never fix a rare-edge-case review finding by bloating primary copy, and never dismiss a factual error by keeping wrong copy — rewrite it concisely, use progressive disclosure, or split UI vs MCP copy. Full copy budgets and examples live in [DESIGN.md — Operator Copy and Progressive Disclosure](DESIGN.md#operator-copy-and-progressive-disclosure).
-+- **Review/triage rule:** Never fix a rare-edge-case review finding by bloating primary copy, and never dismiss a factual error by keeping wrong copy — rewrite it clearly, use progressive disclosure, or split UI vs MCP copy. Full guidance and examples live in [DESIGN.md — Operator Copy and Progressive Disclosure](DESIGN.md#operator-copy-and-progressive-disclosure).
- 
- ## Release and publishing authorization
- 
+ ## Home
 ```
 
-**File**: `DESIGN.md` (modified, +14/-14)
+**File**: `docs/integrations.md` (modified, +10/-1)
 ```diff
-@@ -221,26 +221,26 @@ Resource tables size their columns from the data (rules in `packages/k8s-ui/src/
+@@ -919,7 +919,7 @@ On the page, the **Known exploited** chip appears once an image has been scanned
  
- Keep unavailable values visible and name why they could not be read; never substitute zero, “none” or a healthy tone. Partial totals are bounds (`CertaintyGlyph`), not exact counts. Recorded declarations and observed state need distinct source labels. Use `FactValue` with `FactSource` for values and their provenance, and `worseTone` when combining health readings so an unread part cannot produce a healthy result. Workspace problem presentation maps issue severity to the canonical health tones; it does not classify evidence or authorize reads.
+ Without Trivy Operator the page says what it would show and links to the install guide; the Java4Shell check above it still works. An image whose OS release Trivy reports as end of life (`os.eosl`) reads "end of life" next to its OS, in gray with a calendar mark. The **OS end of life** filter in **More filters** keeps only those images; images not scanned yet stay listed because their OS is unknown. More columns are off by default. Turn them on from the page's ⋮ menu, below the downloads, and the choice is kept in your browser. A column is offered only when the answer has data for it, so a Radar or Trivy that doesn't report a field shows no empty column. By image offers **OS**, **Scanner** (the Trivy version that wrote the newest report) and **Package URL** (each finding's purl, in an expanded image). By CVE offers **Published** and **Age**, from Trivy's vulnerability database: Age is the days since the CVE was published, not how long it has been in the cluster. Every CSV carries more fields from Trivy's reports than the table shows. The image view adds `os_end_of_life` (`yes`, `no` only when the report states `eosl: false`, and empty otherwise: Trivy writes nothing both for "no" and for an OS it has no end-of-life data for), `scanner` and `scanner_version`. The CVE view adds `published`, `last_modified` and `days_since_published` (empty when Trivy has no date); `days_since_published` counts to when the file was made. The findings view adds all of these, plus `package_url` and `os`. REST: `eol=1` is that filter, and `summary.imagesOsEndOfLife` counts those images.
  
--**Honesty is not verbosity.** Keeping provenance honest does *not* mean printing a 50-word epistemic proof inline under every card or inside every tooltip. Name the uncertainty concisely (`"Estimated"`, `"Partial"`, `"Permissions needed"`) and tuck source/methodology details behind `<Disclosure>` or an `(i)` tooltip.
-+**Honesty is not verbosity.** Keeping provenance honest does *not* mean printing a multi-sentence epistemic proof inline under every card or inside every tooltip. Name the uncertainty concisely (`"Estimated"`, `"Partial"`, `"Permissions needed"`) and tuck source/methodology details behind `<Disclosure>` or an `(i)` tooltip.
- 
- ### Operator Copy and Progressive Disclosure
- 
- **Prefer good UI/UX/design over "technically correct but less usable."** Operators scan Radar during incidents — walls of reviewer-defensive caveats, raw Kubernetes plumbing, and upstream version changelogs bury the signal and make the screen harder to act on.
- 
--**Accuracy and safety floor:** Shorter copy may omit secondary detail, but must never become false in the remaining cases. Irreversible or data-loss outcomes (drain, delete, rollback, finalizer removal) stay visible however rare. Never dismiss a finding that copy is factually wrong; rewrite it concisely and accurately.
-+**Accuracy and safety floor:** Shorter copy may omit secondary detail, but must never become false in the remaining cases. Irreversible or data-loss outcomes (drain, delete, rollback, finalizer removal) stay visible however rare. Never dismiss a finding that copy is factually wrong; rewrite it clearly and accurately.
- 
--**Two-tier rule:**
--- **Tier 1 (always visible):** 1–2 plain-English sentences answering *what happened* and *what to do next*, plus concise control and table-header tooltips (≤ 15 words).
--- **Tier 2 (on demand — `(i)` info tooltip ≤ ~40 words, or `<Disclosure>` for anything longer):** rare edge cases, upstream version quirks (`before 2.11`, `2.18/2.19`), methodology notes, and raw API field paths.
-+**Clarity and UX per surface — not word counts:** Do not enforce arbitrary word or sentence limits. Optimize each surface for how an operator actually reads it:
-+- **Always-visible primary surfaces** (banners, dialogs, issue rows, property cells) should stay scannable so an operator immediately sees *what happened* and *what to do next*.
-+- **On-demand surfaces** (hover tooltips, `(i)` info tooltips, collapsed `<Disclosure>` sections) hold secondary caveats, methodology notes, upstream version quirks (`before 2.11`, `2.18/2.19`), and raw API field paths. Because hover tooltips are already hidden until requested, keep genuinely useful operational gotchas in them instead of shaving them down to hit a length target.
- 
--**Copy budgets (rules of thumb):**
--| Surface | Target | Anti-pattern to avoid |
-+**Surface guidance:**
-+| Surface | Good UX | Anti-pattern to avoid |
+-**Owner** (By workload, off by default: turn it on with **Show Owner** in the page's ⋮ menu) says who deploys each workload, from what Radar already reads: its Sveltos ClusterProfile or Profile from delivery annotations, its Helm release and chart (the workload's `helm.sh/chart` label, which for a subchart's workload names the subchart), or its Argo CD Application or Flux Kustomization or HelmRelease with the repository and path that object deploys from, and a team label. The manager is the one Related Resources' ownership answer leads with, read as the viewer: a manager or Flux source the viewer can't read adds no repository. Repository addresses lose any credentials, a query and a fragment, and any user name but `git`; an address without a scheme that holds `?` or `#` is left out, since a credential can't be told apart there. A multi-source Argo CD Application names no single chart: each Helm source keeps its own in the tooltip. When two or more Argo CD or Flux objects list a workload, or the controller that runs it, the one the ownership answer leads with is shown and marked as shared. Radar names the app and the repository, not the file to change, since an image tag can come from CI, an image override or a values file. A workload Radar finds nothing for shows nothing; `Unknown` means the evidence disagrees or couldn't all be read. `Not checked` means your access stopped the lookup: you can't read the workload itself or the app its labels name, or you can't read Argo CD Applications, Flux Kustomizations or Flux HelmReleases in every namespace, so an app there could list it without Radar being allowed to say. When none of the listed workloads has an owner, the menu item reads "none found" only if Radar could look everywhere with your access, and the column is then left out; otherwise it reads "not checked with your access", its tooltip naming the reads your access doesn't cover (including namespaces, for the team label), and the column stays available. Radar says this from your access alone, never from whether such an app exists. When your access doesn't cover namespaces, a workload with no team label of its own reads "team not checked" rather than a blank, and its CSV `team` cell stays empty. A native Helm release is read from the workload's own `meta.helm.sh` annotations, so it needs no access to Helm's release Secrets. The team is the value of the `team` label, read on the workload, else on its namespace; the key is not configurable. Hovering a workload in the other views shows the same owner. The workload and findings CSVs add `owner_kind` (`helm_release`, `argocd_application`, `flux_kustomization`, `flux_helmrelease`, `sveltos_clusterprofile`, `sveltos_profile`, or `unknown`, which covers not checked too), `owner` (namespace/name or a ClusterProfile name), `source_repo`, `source_path` (one entry per repository, in the same order, empty where a source has no path), `chart` and `team`, whatever the table shows. REST and MCP answers carry `owners` and `ownership`: an owner with `managerUnknown` and `managerUnchecked` was not checked with the caller's access, and `ownership.unchecked` lists the kinds that access doesn't reach (`partial` when it reaches some namespaces). Owners are read on every request, whatever the columns shown, since ev
+```
+
+**File**: `docs/mcp.md` (modified, +2/-0)
+```diff
+@@ -2347,6 +2347,8 @@ summary, finalizers, propagation, the shared observed-impact preview, and a
+ five-minute signed confirmation. `dry_run: false` requires that confirmation.
+ It binds the caller and groups, captured cluster context, root UID,
+ generation/finalizers (resourceVersion for kinds without generation), and propagation policy.
++For a Flux Operator ResourceSet it also binds whether reconciliation is disabled
++and whether its inventory contains any entries; a change to either requires another preview.
+ Root spec/finalizer/incarnation or policy changes require another preview. For roots
+ with generation, status-only changes before confirmation can proceed with fresh
+ resourceVersion preconditions. Kinds without generation require another preview
+```
+
+**File**: `docs/ownership.md` (modified, +5/-5)
+```diff
+@@ -12,8 +12,8 @@ Three kinds of evidence, kept apart:
+ | Evidence | Where it comes from | What it proves |
  |---|---|---|
--| Control / table-header tooltip (Tier 1) | **≤ 15 words** | 45-word mini release notes or `"X does not establish / prove / guarantee Y"` legalisms |
--| `(i)` info tooltip (Tier 2) | **≤ ~40 words** | Multi-paragraph essays inside a tooltip (move anything longer into `<Disclosure>`) |
--| Property cell / badge | **Short value (≤ 6 words)** | Multi-sentence paragraphs inside a key-value cell; contradictory pairs like `Missing` + `Found by Radar` |
--| `<AlertBanner>` / issue row | **1–2 sentences (≤ 35 words)** | Nesting an `AlertBanner` inside an `AlertBanner`; stacking >2 banners above content (consolidate secondary coverage notes into one strip) |
--| Confirmation modal warning | **1 short risk block** (keep all destructive/data-loss risks) | Stacking multiple amber alert boxes covering >40% of the modal, or printing upstream version matrices inline |
-+| Table-header / control tooltip | Clearly state what the value means plus any non-obvious operational gotcha | Multi-sentence release notes, `"X does not establish / prove / guarantee Y"` legalisms, or deleting useful gotchas just to shorten the string |
-+| `(i)` info tooltip vs `<Disclosure>` | Use `(i)` for concise on-demand context; use `<Disclosure>` for multi-part explanations, command snippets, or deeper caveats | Multi-paragraph essays crammed into a hover tooltip |
-+| Property cell / badge | Scannable value or status label | Multi-sentence paragraphs inside a k
-```
-
-**File**: `packages/k8s-ui/src/components/resources/ResourcesView.tsx` (modified, +1/-1)
-```diff
-@@ -1218,7 +1218,7 @@ const KNOWN_COLUMNS: Record<string, Column[]> = {
-   nvidiaclusterpolicies: [
-     { key: 'name', label: 'Name' },
-     { key: 'status', label: 'Status', width: 'w-28' },
--    { key: 'components', label: 'Components', width: 'w-64', tooltip: 'Enabled GPU Operator components" with "GPU Operator components enabled in spec — not whether they are running' },
-+    { key: 'components', label: 'Components', width: 'w-64', tooltip: 'GPU Operator components enabled in spec — not whether they are running' },
-     { key: 'mig', label: 'MIG', width: 'w-24', tooltip: 'Multi-Instance GPU exposure: single advertises uniform partitions as nvidia.com/gpu; mixed advertises separate partition profiles; none disables MIG-aware exposure' },
-     { key: 'age', label: 'Age', width: 'w-24' },
-   ],
-```
-
-**File**: `packages/k8s-ui/src/components/resources/renderers/NodeRenderer.tsx` (modified, +34/-16)
-```diff
-@@ -1,6 +1,7 @@
--import { Server, HardDrive, Globe, Activity, ExternalLink, Gauge } from 'lucide-react'
-+import { Server, HardDrive, Globe, Activity, ExternalLink, Gauge, AlertTriangle } from 'lucide-react'
- import { clsx } from 'clsx'
- import { Section, PropertyList, Property, ConditionsSection, AlertBanner } from '../../ui/drawer-components'
-+import { Disclosure } from '../../ui/Disclosure'
- import { Badge } from '../../ui/Badge'
- import { CertaintyGlyph, type Certainty } from '../../facts/certainty'
- import { MetricsChart } from '../../ui/MetricsChart'
-@@ -924,8 +925,8 @@ export function NodeRenderer({
-           variant={lifecycle.level === 'unhealthy' ? 'error' : 'warning'}
-           title={lifecycle.label}
-           message={lifecycle.pending === 'replacement'
--            ? 'This node is labeled for replacement by SageMaker HyperPod, after a failed health check or by hand. HyperPod replaces it only when automatic node recovery is on, and replacing it destroys its local volumes. AWS does not document moving running Pods off first, so drain the node if they need to stop cleanly.'
--            : 'This node is labeled for a reboot by SageMaker HyperPod, after a failed health check or by hand. HyperPod reboots it only when automatic node recovery is on. The node comes back afterwards, but Pods running here are interrupted.'}
-+            ? 'Marked for SageMaker HyperPod replacement (runs only when automatic node recovery is enabled). Replacement destroys its local volumes and may not evict pods first—drain the node to stop workloads cleanly.'
-+            : 'Marked for a SageMaker HyperPod reboot (runs only when automatic node recovery is enabled). The node comes back afterwards, but running pods will be interrupted.'}
-         />
-       )}
+ | **Owner references** | `metadata.ownerReferences` on the dependent | What Kubernetes' garbage collector links. A reference names its owner's UID; whether it resolves to the owner is a rule's call (`ResolveOwner`). |
+-| **Recorded membership** | A GitOps manager's status: an Argo CD Application's `status.resources`, a Flux Kustomization's or HelmRelease's `status.inventory` | That the manager recorded the object: for Argo CD, the objects its last comparison covered (desired objects not yet created, live ones awaiting pruning, objects another Application also tracks); for Flux, its last apply. Not that it applied the object or alone manages it. |
+-| **Claims** | Labels and annotations on the object (Argo CD's tracking annotation or label, Flux's `*.toolkit.fluxcd.io/name` labels, Helm's release annotations, Sveltos's `projectsveltos.io/owner-*` annotations) | What the object says manages it: a candidate, not a verdict. Argo CD decides membership by its configured tracking method and installation ID, which Radar may not be able to read. Parsed by `pkg/gitops/claims.go`, every candidate kept. |
++| **Recorded membership** | A GitOps manager's status: an Argo CD Application's `status.resources`, a Flux Kustomization's or HelmRelease's, or a Flux Operator ResourceSet's, `status.inventory` | That the manager recorded the object: for Argo CD, the objects its last comparison covered (desired objects not yet created, live ones awaiting pruning, objects another Application also tracks); for Flux, its last apply. Not that it applied the object or alone manages it. |
++| **Claims** | Labels and annotations on the object (Argo CD's tracking annotation or label, Flux's `*.toolkit.fluxcd.io/name` labels, Flux Operator's `resourceset.fluxcd.controlplane.io/name` label, Helm's release annotations, Sveltos's `projectsveltos.io/owner-*` annotations) | What the object says manages it: a candidate, not a verdict. Argo CD decides membership by its configured tracking method and installation ID, which Radar may not be able to read. Parsed by `pkg/gitops/claims.go`, every candidate kept. |
  
-@@ -934,8 +935,8 @@ export function NodeRenderer({
-           variant={lifecycle.level === 'unhealthy' ? 'error' : lifecycle.level === 'degraded' ? 'warning' : 'info'}
-           title={lifecycle.delayed ? `${lifecycle.label} — taking longer than expected` : lifecycle.label}
-           message={lifecycle.delayed
--            ? 'Check remaining pods, disruption budgets and controller events. Do not uncordon during removal.'
--            : 'This node is marked for removal. New pods are kept off it while the controller prepares or completes removal.'}
-+            ? 'Check remaining pods, disruption budgets, and controller events. Do not uncordon during removal.'
-+            : 'This node is being removed.'}
-         >
-           <div className="mt-2 space-y-2 text-xs">
-             <p>{lifecycle.startedAt !== undefined ? `Marked for removal ${formatRelativeAgeTime(new Date(lifecycle.startedAt).toISOString())}.` : 'Removal start time is not reported.'}</p>
-@@ -944,9 +945,21 @@ export function NodeRenderer({
-             {!removalPlanLoading && !removalPlanError && !currentPlan && <p>Pod and disruption-budget checks are not available from this host.</p>}
-             {currentPlan && (
-               <>
--                <p>{currentPlan.pods.length} pods in the current snapshot · {terminationKnown ? `${terminatingPods} terminating` : 'termination state unavailable from this Radar'} · {currentPlan.summary.skip} skipped by drain estimate (DaemonSet, static or completed).</p>
--                <p className="text-theme-text-secondary">Checked {formatRelativeAgeTime(currentPlan.generatedAt)}. This is a snapshot, not an eviction history. Disruption-budget checks estimate what the Eviction API would allow now.</p>
--                <p className="text-theme-text-secondary">Removal controllers can also hold pods marked karpenter.sh/do-not-disrupt or cluster-autoscaler.kubernetes.io/safe-to-evict=false. Those policies are not evaluated by this drain estimate.</p>
-+                <p>{currentPlan.pods.length} pods in the current snapshot · {terminationKnown ? `${terminatingPods} terminating` : 'termination state unavailable from this Radar'} · {currentPlan.summary.skip} skipped by drain estimate (DaemonSet, static, or completed).</p>
-+                {!currentPlan.pdbsEvaluated && <p>Disruption-budget checks are incomplete: {currentPlan.pdbError}</p>}
-+                {possibleBlockers.length > 0 && (
-+                  <div className="rounded border border-amber-500/30 bg-theme-surface px-2.5 py-2 space-y-1">
-+                    <p className="flex items-center gap-1.5 font-medium text-warning-text">
-+                      <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
-+                      Disruption budgets may block removal of {pluralize(possibleBlockers.length, 'pod')}
-+                    </p>
-+                    <ul className="max-h-32 overflow-y-auto list-disc pl-4 space-y-0.5 text-theme-text-secondary">
-+                      {possibleBlockers.map(pod => (
-+                        <li key={`${pod.namespace}/${pod.name}`}>{pod.namespace}/{pod.name}: {pod.reason}</li>
-+                      ))}
-+                    </ul>
-+                  </div>
-+                )}
-    
+ Answers report what they couldn't read. Even a complete empty answer establishes absence only within its evidence model
+ and scope; it never proves that no external controller or writer exists.
+@@ -34,7 +34,7 @@ The four `managedBy` fields answer different questions; read `manager` for "whic
+ 
+ Topology draws a manages edge from a GitOps manager to what its status records: an Application's `status.resources`, a Kustomization's or HelmRelease's inventory. A HelmRelease that records no inventory draws them by the same origin-label rule the resource tree uses.
+ 
+-The [GitOps resource tree](gitops.md#topology-tab) also uses `View.Children`, with a namespace-scoped private view and separate per-kind output checks. It can traverse cached hidden intermediates without emitting their identity or metadata. Display topology supplies presentation, observed spec links, and label-based roots for HelmReleases without inventory (`gitops.FluxHelmLabelledRelease`: both origin labels, no hooks, nothing a controller generated). Owner-reference truth comes from the ownership view. The traversal rules (work budget, destination checks, display Pod groups, hidden parents, which gaps raise a notice) live in `pkg/gitops/tree` (`builder.go`, `ownership.go`) and their tests.
++The [GitOps resource tree](gitops.md#topology-tab) also uses `View.Children`, with a namespace-scoped private view and separate per-kind output checks. It can traverse cached hidden intermediates without emitting their identity or metadata. Display topology supplies presentation, observed spec links, and label-based roots for HelmReleases without inventory (`gitops.FluxHelmLabelledRelease`: both origin labels, no hooks, nothing a controller generated). Owner-reference truth comes from the ownership view. A ResourceSet stays a leaf there: it can render an app per tenant, so following its list would pull every tenant's resources into the tree of the Kustomization that applied it. For the same reason a resource neighborhood follows a ResourceSet's list only when the ResourceSet is its root. The traversal rules (work budget, destination checks, display Pod groups, hidden parents, which gaps raise a notice) live in `pkg/gitops/tree` (`builder.go`, `ownership.go`) and their tests.
+ 
+ ## Layers
+ 
+@@ -54,7 +54,7 @@ The [GitOps resource tree](gitops.md#topology-tab) also uses `View.Children`, wi
+   - `ResolveOwner` judges one owner reference as the collector does: found, gone, replaced, unresolvable, excluded or
+     unknown (`resolve.go`).
+ - **`pkg/k8score`: the indexes.** Every informer except Events' indexes objects by owner UID (`owner_index.go`), and
+-  every Argo CD Application, Flux Kustomization and HelmRelease informer indexes its recorded members
++  every Argo CD Application,
 ```
 
-**File**: `packages/k8s-ui/src/components/shared/DrainPlanDialog.tsx` (modified, +1/-3)
+**File**: `docs/workload-source.md` (modified, +2/-2)
 ```diff
-@@ -95,9 +95,7 @@ const OUTCOME_LABEL: Record<DrainOutcome, string> = {
+@@ -93,9 +93,9 @@ The endpoint responds with `Cache-Control: private, no-store` (on both success a
+ | `no_manager` | The ownership view found no GitOps manager or claim for the workload within what Radar collects and the caller may read (including a stale Argo CD or Flux claim whose named manager is `missing`). |
+ | `no_manager_found` | Nothing names a GitOps manager (no manager's list, label or annotation), but some managers' records couldn't be checked: unreadable, deploying to another cluster, or a Flux HelmRelease from before Flux 2.8, which keeps no inventory. GitOps tools stamp what they apply, so this usually means none. |
+ | `manager_unknown` | Radar couldn't follow the workload's controller chain or read the workload itself, so it can't say what manages it. |
+-| `manager_ambiguous` | Multiple managers record the workload (`shared`), a recorder and a claim disagree (`disagree`), or a claim was `omitted`, `remote`, `unresolved`, or too weak (non-copied Argo `tracking-id`, Flux `HelmRelease`, and Flux `Kustomization` claims with `unreadable` or `unchecked` checks are accepted without a recorder match). |
++| `manager_ambiguous` | Multiple managers record the workload (`shared`), a recorder and a claim disagree (`disagree`), or a claim was `omitted`, `remote`, `unresolved`, or too weak (non-copied Argo `tracking-id`, Flux `HelmRelease`, `Kustomization` and `ResourceSet` claims with `unreadable` or `unchecked` checks are accepted without a recorder match). |
+ | `manager_unreadable` | A single manager lead was identified, but the caller lacks exact `get` access to the manager (or its namespace) or it is absent from the informer cache. |
+-| `manager_unsupported` | Sveltos delivery annotations give no synced revision (`tool: "sveltos"`). A `missing` profile is normal when the management cluster is elsewhere. Native Helm releases give `tool: "helm"` because Radar's cache strips Helm release Secret payloads. |
++| `manager_unsupported` | A Flux Operator ResourceSet records a digest of what it rendered, not a source revision. Sveltos delivery annotations give no synced revision (`tool: "sveltos"`). A `missing` profile is normal when the management cluster is elsewhere. Native Helm releases give `tool: "helm"` because Radar's cache strips Helm release Secret payloads. |
+ | `manager_unavailable` | Radar's ownership read session is unavailable or the permission check on the manager was transiently undecided. |
+ 
+ ## MCP: `runningCode` in `get_resource`
+```
+
+**File**: `internal/k8s/deletion_preview.go` (modified, +8/-1)
+```diff
+@@ -8,6 +8,7 @@ import (
+ 	"k8s.io/client-go/dynamic"
+ 	"k8s.io/client-go/rest"
+ 
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+ 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
+ 
+ 	"github.com/skyhook-io/radar/pkg/ownership"
+@@ -18,6 +19,12 @@ import (
+ // DeletionPreview shares the caller-scoped deletion projection between REST
+ // and MCP. It refuses an answer across cache replacement or discovery startup.
+ func DeletionPreview(ctx context.Context, obj *unstructured.Unstructured, operation context.Context, access func(*ownership.Catalog) ownership.Access) *topology.CascadeDeletePreview {
++	return DeletionPreviewWithPropagation(ctx, obj, "", operation, access)
++}
++
++// DeletionPreviewWithPropagation projects deletion with an explicit requested
++// propagation policy (for example MCP's foreground or orphan preview).
++func DeletionPreviewWithPropagation(ctx context.Context, obj *unstructured.Unstructured, propagation metav1.DeletionPropagation, operation context.Context, access func(*ownership.Catalog) ownership.Access) *topology.CascadeDeletePreview {
+ 	p := &topology.CascadeDeletePreview{Root: topology.ResourceRef{Group: obj.GroupVersionKind().Group, Kind: obj.GetKind(), Namespace: obj.GetNamespace(), Name: obj.GetName()}, Dependents: []topology.ResourceRef{}, UnavailableReason: string(readreason.ClusterConnecting)}
+ 	if operation.Err() != nil {
+ 		p.UnavailableReason = string(readreason.ConnectionChanged)
+@@ -33,7 +40,7 @@ func DeletionPreview(ctx context.Context, obj *unstructured.Unstructured, operat
+ 		}
+ 		return p
+ 	}
+-	result := topology.PreviewDeletion(ctx, ownership.NewView(s, access(s.Catalog())), obj)
++	result := topology.PreviewDeletionWithPropagation(ctx, ownership.NewView(s, access(s.Catalog())), obj, propagation)
+ 	if s.ValidateCaches() != nil || operation.Err() != nil {
+ 		p.UnavailableReason = string(readreason.ConnectionChanged)
+ 		return p
+```
+
+**File**: `internal/k8s/testdata/relationship-watch-additions.txt` (modified, +1/-0)
+```diff
+@@ -7,6 +7,7 @@ cert-manager.io/v1, Resource=clusterissuers
+ cert-manager.io/v1, Resource=issuers
+ flows.knative.dev/v1, Resource=parallels
+ flows.knative.dev/v1, Resource=sequences
++fluxcd.controlplane.io/v1, Resource=resourcesets
+ inference.networking.k8s.io/v1, Resource=inferencepools
+ inference.networking.x-k8s.io/v1alpha2, Resource=inferenceobjectives
+ inference.networking.x-k8s.io/v1alpha2, Resource=inferencepools
+```
+
+**File**: `internal/mcp/tools_delete.go` (modified, +41/-10)
+```diff
+@@ -14,9 +14,11 @@ import (
+ 	"github.com/modelcontextprotocol/go-sdk/mcp"
+ 	"github.com/skyhook-io/radar/internal/auth"
+ 	"github.com/skyhook-io/radar/internal/k8s"
++	"github.com/skyhook-io/radar/pkg/gitops"
+ 	"github.com/skyhook-io/radar/pkg/k8score"
+ 	"github.com/skyhook-io/radar/pkg/ownership"
+ 	"github.com/skyhook-io/radar/pkg/readreason"
++	"github.com/skyhook-io/radar/pkg/resourceid"
+ 	"github.com/skyhook-io/radar/pkg/topology"
+ 	apierrors "k8s.io/apimachinery/pkg/api/errors"
+ 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+@@ -45,14 +47,16 @@ type deleteResourceInput struct {
  }
  
- const ESTIMATE_CAVEAT =
--  'An estimate, not a guarantee: the drain re-lists live state when it runs, and pods, budgets and permissions can change until then. ' +
--  'Drain normally waits up to 2 minutes for evictions and pod deletion, retrying when a disruption budget temporarily blocks eviction. ' +
--  'Older Radar versions may return before pods are deleted. A pod covered by more than one budget is refused outright.'
-+  'Live state is re-checked when draining starts. Drain waits up to 2 minutes, retrying temporary disruption-budget blocks; running pods matching multiple budgets are refused outright. Older Radar agents may return before pods finish deleting.'
- 
- interface DrainPlanContentProps {
-   nodeName: string
-```
-
-**File**: `packages/k8s-ui/src/components/ui/ForceDeleteConfirmDialog.test.tsx` (modified, +1/-1)
-```diff
-@@ -114,7 +114,7 @@ describe('Deletion preview states', () => {
-   expect(document.body.textContent).not.toContain('Garbage collection is expected')
-   await act(async () => (document.querySelector('input[type="checkbox"]') as HTMLInputElement).click())
-   expect(document.body.textContent).not.toContain('dependents are orphaned')
--  expect(document.body.textContent).toContain('Force delete removes the orphan finalizer')
-+  expect(document.body.textContent).toContain('Force delete overrides the orphan policy')
-   expect(document.body.textContent).toContain('Garbage collection is expected')
-  })
- 
-```
-
-**File**: `packages/k8s-ui/src/components/ui/ForceDeleteConfirmDialog.tsx` (modified, +4/-4)
-```diff
-@@ -131,7 +131,7 @@ export function ForceDeleteConfirmDialog({
-             <CascadeDependentsList
-               dependents={cascadeDependents}
-               title={`Garbage collection is expected to delete ${pluralize(cascadeDependents.length, 'dependent resource')}`}
--              note="Kubernetes deletes these through their owner references. Finalizers may delay deletion. This is an observation of the current cache, not a guarantee of completion."
-+              note="Kubernetes deletes these via owner references. Based on current cluster state; finalizers may delay deletion."
-             />
-           ) : (
-             <CascadeDependentsList
-@@ -167,10 +167,10 @@ export function ForceDeleteConfirmDialog({
-         )}
- 
-         {!cascadeLoading && !cascadePreviewFailed && orphaning && <p className="text-xs text-theme-text-secondary">Keeping the pending orphan policy: owner-reference dependents are orphaned. Controller cleanup may still delete resources.</p>}
--        {!cascadeLoading && !cascadePreviewFailed && forceDelete && cascadeDetail?.propagation === 'Orphan' && <p className="text-xs text-warning-text">Force delete removes the orphan finalizer and uses Background propagation. Owner-reference dependents may now be garbage collected.</p>}
--        {!cascadeLoading && !cascadePreviewFailed && !orphaning && cascadeDetail?.coverage?.complete && cascadeDetail.coverage.narrowed && <p className="text-xs text-theme-text-secondary">Only resources Radar observes and you can read are listed.</p>}
-+        {!cascadeLoading && !cascadePreviewFailed && forceDelete && cascadeDetail?.propagation === 'Orphan' && <p className="text-xs text-warning-text">Force delete overrides the orphan policy, so Kubernetes may also delete owned dependent resources.</p>}
-+        {!cascadeLoading && !cascadePreviewFailed && !orphaning && cascadeDetail?.coverage?.complete && cascadeDetail.coverage.narrowed && <p className="text-xs text-theme-text-secondary">Only resources you can view are listed; others may also be deleted.</p>}
-         {!cascadeLoading && cascadePreviewFailed && <AlertBanner variant="warning" title="Deletion preview unavailable" message="Additional resources may be deleted." className="mb-0" />}
--        {!cascadeLoading && !cascadePreviewFailed && cascadeDetail?.notEnumerated?.map(item => <p key={item} className="text-xs text-theme-text-secondary">Not enumerated: {item}.</p>)}
-+        {!cascadeLoading && !cascadePreviewFailed && cascadeDetail?.notEnumerated?.map(item => <p key={item} className="text-xs text-theme-text-secondary">Not listed: {item}.</p>)}
-         <CrossplaneDeleteNotice resources={[resourceData]} force={forceDelete} />
-         <VolumeAttachmentDeleteNotice resources={[resourceData]} force={forceDelete} />
- 
-```
-
-**File**: `web/src/components/gpus/GPUDeviceRowActions.tsx` (modified, +1/-4)
-```diff
-@@ -245,10 +245,7 @@ export function GPUDeviceRowActions({ row, nodeReadOnly, onStart }: { row: GPUDe
+ type deleteConfirmation struct {
+-	Resource        string
+-	Namespace       string
+-	Name            string
+-	UID             string
+-	Generation      int64
+-	Finalizers      []string
+-	ResourceVersion string `json:",omitempty"`
+-	Propagation     metav1.DeletionPropagation
++	Resource          string
++	Namespace         string
++	Name              string
++	UID               string
++	Generation        int64
++	Finalizers        []string
++	ResourceVersion   string `json:",omitempty"`
++	Propagation       metav1.DeletionPropagation
++	ReconcileDisabled bool `json:",omitempty"`
++	HasInventory      bool `json:",omitempty"`
  }
  
- const REVIEWED_DRAIN_CAVEAT =
--  'An estimate, not a guarantee: pods, budgets and permissions can change before the drain runs. ' +
--  'The drain evicts only the pods in this plan (plus any already terminating) and evicts none if other pods it would evict have arrived on the node since. ' +
--  'It waits up to 45 seconds for evictions and pod deletion, retrying when a disruption budget temporarily blocks eviction. ' +
--  'A pod covered by more than one budget is refused outright.'
-+  'Evicts only pods in this plan; if other evictable pods have arrived when draining starts, none are evicted (the node may remain cordoned). Waits up to 45 seconds, retrying temporary disruption-budget blocks; running pods matching multiple budgets are refused outright.'
+ type deleteResourceResult struct {
+@@ -203,7 +207,18 @@ func handleDeleteResource(ctx context.Context, req *mcp.CallToolRequest, input d
+ 	if dryRun {
+ 		cascade = deleteCascadePreview(ctx, obj, propagation, operation)
+ 		if cascade["rootResolved"] == true {
+-			current := deleteConfirmation{Resource: gvr.String(), Namespace: namespace, Name: name, UID: string(uid), Generation: obj.GetGeneration(), Finalizers: slices.Clone(obj.GetFinalizers()), Propagation: propagation}
++			reconcileDisabled, hasInventory := resourceSetTeardownInputs(obj)
++			current := deleteConfirmation{
++				Resource:          gvr.String(),
++				Namespace:         namespace,
++				Name:              name,
++				UID:               string(uid),
++				Generation:        obj.GetGeneration(),
++				Finalizers:        slices.Clone(obj.GetFinalizers()),
++				Propagation:       propagation,
++				ReconcileDisabled: reconcileDisabled,
++				HasInventory:      hasInventory,
++			}
+ 			slices.Sort(current.Finalizers)
+ 			if current.Generation == 0 {
+ 				current.ResourceVersion = rv
+@@ -311,9 +326,20 @@ func handleDeleteResource(ctx context.Context, req *mcp.CallToolRequest, input d
+ 	return toJSONResult(result)
+ }
  
- const isRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v)
- 
++func resourceSetTeardownInputs(obj *unstructured.Unstructured) (reconcileDisabled, hasInventory bool) {
++	if obj.GetKind() != ownership.FluxResourceSet.Kind || resourceid.GroupFromAPIVersion(obj.GetAPIVersion()) != ownership.FluxResourceSet.Group {
++		return false, false
++	}
++	reconcileDisabled = gitops.FluxOperatorReconcileDisabled(obj)
++	entries, _, _ := unstructured.NestedFieldNoCopy(obj.Object, "status", "inventory", "entries")
++	applied, _ := entries.([]any)
++	return reconcileDisabled, len(applied) > 0
++}
++
+ func (approved deleteConfirmation) check(obj *unstructured.Unstructured, propagation metav1.DeletionPropagation) error {
+ 	finalizers := slices.Clone(obj.GetFinalizers())
+ 	slices.Sort(finalizers)
++	reconcileDisabled, hasInventory := resourceSetTeardownInputs(obj)
+ 	switch {
+ 	case approved.UID != string(obj.GetUID()):
+ 		return fmt.Errorf("deletion object replaced since preview (UID differs); run dry_run=true again and review the replacement")
+@@ -325,6 +351,10 @@ func (approved deleteConfirmation) check(obj *unstructured.Unstructured, propaga
+ 		return fmt.Errorf("deletion object changed since preview: its resourceVersion differs, and this kind has no generation to tell spec from status; run dry_run=true again and review the new preview")
+ 	case approved.Propagation != propagation:
+ 		return fmt.Errorf("deletion propagation changed since preview: now %s; run dry_run=true again and review the new preview", propagation)
++	case approved.ReconcileDisabled != reconcileDisabled:
++		return fmt.Errorf("deletion object changed since preview: its fluxcd.controlplane.io/reconcile state changed; run dry_run=true again and review the new preview")
++	case approved.HasInventory != hasInventory:
++		return fmt.Errorf("deletion object changed since preview: its applied inventory state changed; run dry_run=true again and review the new preview")
+ 	}
+ 	return nil
+ }
+@@ -355,7 +385,7 @@ func deleteCascadePreview(ctx context.Context, obj *unstructured.Unstructured, p
+ 		result["propagationEffect"] = "Owner-reference dependents will be orphaned; namespace, CRD and controller cleanup can still delete resources."
+ 	}
+ 	preview, err := waitStep(ctx, func() (*topology.CascadeDeletePreview, error) {
+-		return k8s.DeletionPreview(ctx, obj, operation, func(c *ownership.Catalog) ownership.Access { return ownershipAccess(ctx, c) }), nil
++		return k8s.DeletionPreviewWithPropagation(ctx, obj, propagation, operation, func(c *ownership.Catalog) ownership.Access { return ownershipAccess(ctx, c) }), nil
+ 	})
+ 	if err != nil {
+ 		result["incomplete"] = true
+@@ -402,6 +43
 ```
 
 ---
 
-### Incident Patch 3: `b73d5099` (2026-12-29)
-**Commit Message**: fix(ux): remove remaining internal copy leaks and tighten GitOps guidance (#3576)
+### Incident Patch 3: `4a5becf5` (2026-12-30)
+**Commit Message**: Fix the Dependabot config GitHub rejects (#3639)
 
-## Summary
-Removes remaining browser-facing internal jargon leaks (Karpenter cache
-internals, Reachability informer sync wording, MCP `exec_pod` caller
-phrasing) and improves GitOps incident scannability across both the
-GitOps detail page and Cluster Issues.
+Removes a Dependabot setting that GitHub doesn't support for Actions and
+that makes it reject the whole config file.
 
-## What changed
-- **Browser-facing internal copy leaks:**
-- `internal/issues/source_karpenter.go`: replaced `"but the
-authoritative cache contains no such object"` with `"which was not found
-in the cluster"`.
-- `internal/trace/trace.go`: replaced `"cache syncing - initial informer
-sync has not completed yet"` with `"Service data is not available yet —
-if this persists, check Radar's access to Services"` (covering both
-initial sync and disabled/denied Service collection).
-- `web/src/components/home/mcpToolCatalog.ts`: replaced `"as the
-caller"` on `exec_pod` with `"run one command inside a container
-(requires Kubernetes pod exec permission)"` while keeping secrets,
-read-only, and `--disable-exec` caveats intact.
-- **Humanized GitOps issue labels
-(`packages/k8s-ui/src/utils/issue-reason-labels.ts`,
-`GitOpsInsightViews.tsx`, `IssuesView.tsx`):**
-- 
+The config waits 7 days before proposing a new release and 14 days for
+major versions. The longer wait for majors works for Go and npm, but
+GitHub Actions only supports a single wait time, so GitHub reports the
+file as invalid:
 
-**File**: `docs/gitops.md` (modified, +3/-3)
+> The property '#/updates/2/cooldown/semver-major-days' is not supported
+for the package ecosystem 'github-actions'.
+
+That error has been on every change to this file since the waits were
+added in May, and the waits don't seem to have been applied to any
+ecosystem. Of the 153 npm updates since then whose release date could be
+checked, 74 were proposed sooner than the config allows, and only 5 of
+those mention a security advisory (security updates skip the wait). For
+example, #3604 proposed a new major version after 4.6 days instead of
+14. No grouped npm pull request has appeared either, although npm
+grouping was added in June.
+
+Routine Actions updates now wait 7 days, and security updates still skip
+the wait. Major versions still get their own pull request, because the
+Actions group only cove
+
+**File**: `.github/dependabot.yml` (modified, +0/-1)
 ```diff
-@@ -59,7 +59,7 @@ Open **GitOps** in the sidebar to see Argo CD, Flux and Sveltos in one table or
- - **Default sort**: smart-tiered by urgency — Failed > Terminating > Degraded > Missing > OutOfSync > Suspended > Progressing > Synced
- - **Live updates**: rows follow changes to Applications, ApplicationSets, Kustomizations, HelmReleases, Flux sources, Sveltos profiles, ClusterSummaries and SveltosClusters within about 15 seconds through the live event stream. The totals behind the empty state refresh when a GitOps object is added or deleted. A 2-minute poll is the fallback. Some spec-only edits, such as a change to a Kustomization's `interval`, produce no live event and wait for the poll
- 
--**Flux card.** With [Flux Operator](https://fluxcd.control-plane.io/operator/) installed, a collapsed card above the table summarizes its FluxReport (read as the caller, cluster-wide within their access): `Flux <version> · <ready> of <total> controllers ready · Flux Operator reports <m> failing`; a report that lists no controllers or reconcilers says `controllers unknown` and leaves the failing count out rather than showing zeros. It refreshes with the table. Opened, it shows who installed Flux, the operator version, a link to the FluxInstance, each controller's readiness, and the reconciler counts per kind: total, failing and suspended (Flux Operator's own `running` counts every unsuspended object, failing ones included, so Radar shows the total instead). Kinds with nothing failing or suspended and fewer than three objects fold into an **Also** line. The counts are Flux Operator's own, and the card says so. The card shows no report time: the operator sets Ready on every run, so its transition time moves only when Ready flips. If several reports are readable, the first by namespace and name is shown with `1 of N`. When Flux runs HelmReleases, the card notes their inventory: below 2.8 helm-controller records none; from 2.8 it records one at each install or upgrade, so a release installed earlier and not upgraded since has none. Either way Radar attributes such a release's resources by Flux labels and shows "Tracked by". The open/closed state is kept in the browser. A host that passes no `headerSlot` to `GitOpsTableView` (k8s-ui) shows no card.
-+**Flux card.** With [Flux Operator](https://fluxcd.control-plane.io/operator/) installed, a collapsed card above the table summarizes its FluxReport (read as the caller, cluster-wide within their access): `Flux <version> · <ready> of <total> controllers ready · Flux Operator reports <m> failing`; a report that lists no controllers or reconcilers says `controllers unknown` and leaves the failing count out rather than showing zeros. It refreshes with the table. Opened, it shows who installed Flux, the operator version, a link to the FluxInstance, each controller's readiness, and the reconciler counts per kind: total, failing and suspended (Flux Operator's own `running` counts every unsuspended object, failing ones included, so Radar shows the total instead). Kinds with nothing failing or suspended and fewer than three objects fold into an **Also** line. The counts are Flux Operator's own, and the card says so. The card shows no report time: the operator sets Ready on every run, so its transition time moves only when Ready flips. If several reports are readable, the first by namespace and name is shown with `1 of N`. When Flux below 2.8 runs HelmReleases, the card adds a brief note that Flux does not record HelmRelease inventories and that Radar maps HelmRelease resources from Flux labels; on Flux 2.8+ (or unknown versions) the note is omitted. The open/closed state is kept in the browser. A host that passes no `headerSlot` to `GitOpsTableView` (k8s-ui) shows no card.
- 
- The **Activity** column and cards name the event beside its age: a Flux apply (**Applied** when it succeeded, **Apply attempt** when it did not), a Helm deployment, an Argo sync attempt or deployment, or a status change. When Flux apply or deployment timing is unavailable, they show the latest recorded condition transition as **Status changed**. If neither event date is available, they show the resource's creation date with a **Created** label. An old deployment date does not make a healthy application stale.
- 
-@@ -145,9 +145,9 @@ The Issues band at the top of the detail page surfaces eight classes of problems
- - **Per-resource health** — Degraded / Missing children get a critical Issue each, deduped against any operation failure that already named the same resource (no triplicate rendering). See [Per-resource health](#per-resource-health) for where that health comes from
- - **Pending deletion** (lifecycle) — see [Lifecycle awareness](#lifecycle-awareness) below
- 
--**Blocked empty auto-sync** — when an OutOfSync Application reports "auto-sync will wipe out all resources", the render includes none of the resources the Application manages, and Argo refuses the auto-sync. Radar explains the guard rather than suggesting a 
-```
-
-**File**: `internal/issues/gitops_conditions_integration_test.go` (modified, +2/-2)
-```diff
-@@ -89,7 +89,7 @@ func TestGitOpsConditionsFixtureThroughIssues(t *testing.T) {
- 				if err != nil || !strings.Contains(string(wire), `"action_primary":`) || !strings.Contains(string(wire), `"action_secondary":`) || !strings.Contains(string(wire), "syncPolicy.automated.allowEmpty: true") {
- 					t.Fatalf("API/MCP response must include all guidance: %s, %v", wire, err)
- 				}
--				if row.Category != issuesapi.CategoryGitOpsSyncFailed || row.Severity != SeverityCritical || !strings.Contains(row.Action, "A sync with Prune enabled") || row.RemediationKind != "" {
-+				if row.Category != issuesapi.CategoryGitOpsSyncFailed || row.Severity != SeverityCritical || !strings.Contains(row.Action, "a sync with Prune enabled could delete all of them") || row.RemediationKind != "" {
- 					t.Fatalf("lost safe blocked-auto-sync diagnosis: %+v", row)
- 				}
- 			case "SharedResourceWarning", "OrphanedResourceWarning":
-@@ -117,7 +117,7 @@ func TestGitOpsConditionsFixtureThroughIssues(t *testing.T) {
- 		t.Fatalf("detail must retain one condition row each, got %+v", detail.Issues)
- 	}
- 	for _, issue := range detail.Issues {
--		if issue.Reason == "SharedResourceWarning" && (issue.ActionPrimary == "" || issue.ActionSecondaryTitle != "To move it to this Application" || len(issue.ActionSecondary) != 12 || issue.Action != issue.ActionPrimary+" "+issue.ActionSecondaryTitle+": "+strings.Join(issue.ActionSecondary, " ")) {
-+		if issue.Reason == "SharedResourceWarning" && (issue.ActionPrimary == "" || issue.ActionSecondaryTitle != "To move it to this Application" || len(issue.ActionSecondary) != 7 || issue.Action != issue.ActionPrimary+" "+issue.ActionSecondaryTitle+": "+strings.Join(issue.ActionSecondary, " ")) {
- 			t.Fatalf("detail insights lost ordered move guidance: %+v", issue)
- 		}
- 		if issue.Reason == "RepeatedResourceWarning" && issue.Severity != insights.SeverityInfo {
-```
-
-**File**: `internal/issues/source_karpenter.go` (modified, +1/-1)
-```diff
-@@ -424,7 +424,7 @@ func CanReadIssueRelatedRefs(issue Issue, canRead func(Ref) bool) bool {
- 
- func karpenterMissingNodeClassIssue(pool *unstructured.Unstructured, ref karpenter.NodeClassRef, reason string) Issue {
- 	message := fmt.Sprintf("Referenced %s %q was not found.", ref.Kind, ref.Name)
--	cause := fmt.Sprintf("The NodePool references %s %q, but the authoritative cache contains no such object.", ref.Kind, ref.Name)
-+	cause := fmt.Sprintf("The NodePool references %s %q, which was not found in the cluster.", ref.Kind, ref.Name)
- 	action := fmt.Sprintf("Create the referenced %s or update spec.template.spec.nodeClassRef to an existing object.", ref.Kind)
- 	if reason == ReasonKarpenterNodeClassKindNotInstalled {
- 		message = fmt.Sprintf("Referenced NodeClass API %s/%s is not installed.", ref.Group, ref.Kind)
-```
-
-**File**: `internal/issues/source_karpenter_test.go` (modified, +4/-0)
-```diff
-@@ -2,6 +2,7 @@ package issues
- 
- import (
- 	"reflect"
-+	"strings"
- 	"testing"
- 	"time"
- 
-@@ -179,6 +180,9 @@ func TestComposeKarpenterMissingNodeClassRequiresAuthoritativeCoverage(t *testin
- 	if byName["missing-object"].Reason != ReasonKarpenterNodeClassNotFound {
- 		t.Errorf("missing-object issue = %+v", byName["missing-object"])
- 	}
-+	if !strings.Contains(byName["missing-object"].Cause, "which was not found in the cluster.") || strings.Contains(byName["missing-object"].Cause, "authoritative cache") {
-+		t.Errorf("missing-object cause = %q, want plain-English missing-in-cluster wording", byName["missing-object"].Cause)
-+	}
- 	if !byName["missing-object"].FirstSeen.IsZero() || !byName["missing-object"].OnsetUnknown || byName["missing-object"].IssueTiming != "" || byName["missing-object"].IssueTimingBasis != "" {
- 		t.Errorf("missing-object fabricated age evidence: firstSeen:%s timing:%q/%q", byName["missing-object"].FirstSeen, byName["missing-object"].IssueTiming, byName["missing-object"].IssueTimingBasis)
- 	}
-```
-
-**File**: `internal/k8s/detect_gitops_test.go` (modified, +5/-5)
-```diff
-@@ -1066,10 +1066,10 @@ func TestDetectArgoAppProblems_EmptyAutoSyncCondition(t *testing.T) {
- 				t.Errorf("lost condition evidence: %+v", d)
- 			}
- 			// Issue lists truncate the message; the revision SHA must not lead it.
--			if !strings.HasPrefix(d.Message, "Auto-sync blocked: the render includes none of the managed resources") {
-+			if !strings.HasPrefix(d.Message, "Auto-sync blocked to prevent deleting managed resources") {
- 				t.Errorf("message must lead with the meaning: %q", d.Message)
- 			}
--			if !strings.Contains(d.Cause, "the render includes none of the resources this Application manages") || !strings.Contains(d.Action, "A sync with Prune enabled") || !strings.Contains(d.Action, "syncPolicy.automated.allowEmpty: true") || !strings.Contains(d.Action, "ApplicationSet") || !strings.Contains(d.Action, "source path") || strings.Contains(d.Action, "retry") {
-+			if !strings.Contains(d.Cause, "reported render included none of this Application's managed resources") || !strings.Contains(d.Action, "a sync with Prune enabled could delete all of them") || !strings.Contains(d.Action, "syncPolicy.automated.allowEmpty: true") || !strings.Contains(d.Action, "ApplicationSet") || !strings.Contains(d.Action, "source path") || strings.Contains(d.Action, "retry") {
- 				t.Errorf("missing safe, specific advice: %+v", d)
- 			}
- 			if d.RemediationKind != "" || d.RemediationTarget != "" {
-@@ -1244,7 +1244,7 @@ func TestDetectArgoAppProblems_ManualDriftAdviceRespectsSyncHazards(t *testing.T
- 		{"shared resources", "also tracked by Application payments", func(app *unstructured.Unstructured) {
- 			_ = unstructured.SetNestedSlice(app.Object, []any{map[string]any{"type": "SharedResourceWarning", "message": "Deployment/web is part of applications argocd/billing and payments"}}, "status", "conditions")
- 		}},
--		{"empty render", "The render includes none of the resources this Application manages. A sync with Prune enabled could delete all of them. Prune=false blocks direct Argo pruning; Prune=confirm requires confirmation. Pruning a rendered Namespace deletes its contents, regardless of their Prune options.", func(app *unstructured.Unstructured) {
-+		{"empty render", "Argo CD marked every listed resource for pruning (usually because the source rendered none of them), so a sync with Prune enabled could delete all of them (pruning a rendered Namespace deletes its contents, regardless of their Prune options). Prune=false blocks direct Argo pruning; Prune=confirm requires confirmation.", func(app *unstructured.Unstructured) {
- 			_ = unstructured.SetNestedSlice(app.Object, argoPrunedResources(), "status", "resources")
- 		}},
- 	} {
-@@ -1318,7 +1318,7 @@ func TestDetectArgoAppProblems_SyncHazardDisarmsRetryAdvice(t *testing.T) {
- 		want            string
- 	}{
- 		{"failed namespace sync, then an empty render", `namespaces "demo" not found`, true,
--			[]any{map[string]any{"type": "SyncError", "message": "Skipping sync attempt to [new]: auto-sync will wipe out all resources"}}, "The render includes none of the resources this Application manages. A sync with Prune enabled could delete all of them. Prune=false blocks direct Argo pruning; Prune=confirm requires confirmation. Pruning a rendered Namespace deletes its contents, regardless of their Prune options."},
-+			[]any{map[string]any{"type": "SyncError", "message": "Skipping sync attempt to [new]: auto-sync will wipe out all resources"}}, "Argo CD marked every listed resource for pruning (usually because the source rendered none of them), so a sync with Prune enabled could delete all of them (pruning a rendered Namespace deletes its contents, regardless of their Prune options). Prune=false blocks direct Argo pruning; Prune=confirm requires confirmation."},
- 		{"failed namespace sync with shared resources", `namespaces "demo" not found`, false, []any{shared}, "also tracked by Application payments"},
- 		{"failed-attempt condition carrying the namespace fix, shared", "", false,
- 			[]any{map[string]any{"type": "SyncError", "message": `Failed sync attempt to x: namespaces "demo" not found`}, shared}, "also tracked by Application payments"},
-@@ -1371,7 +1371,7 @@ func TestDetectArgoAppProblems_EmptyGuardWithFailedComparisonKeepsHazardInAction
- 	_ = unstructured.SetNestedField(app.Object, true, "spec", "syncPolicy", "automated", "prune")
- 	_ = unstructured.SetNestedSlice(app.Object, argoPrunedResources(), "status", "resources")
- 	d, ok := findDetectionReason(detectArgoAppProblems([]*unstructured.Unstructured{app}, nil, time.Now()), "AutoSyncBlockedEmpty")
--	if !ok || !strings.Contains(d.Hazard, "latest comparison reported an error") || !strings.Contains(d.Action, d.Hazard) {
-+	if !ok || !strings.Contains(d.Hazard, "latest comparison may be incomplete") || !strings.Contains(d.Action, d.Hazard) {
- 		t.Fatalf("complete action lost the failed-comparison hazard: %+v", d)
- 	}
- }
-```
-
-**File**: `internal/mcp/gitops_hazard_test.go` (modified, +1/-1)
-```diff
-@@ -78,7 +78,7 @@ func TestGitOpsEmptyRenderHazardRemainsSelfContainedInMCP(t *testing.T) {
- 		if issue.Reason != "OperationFailed" {
- 			continue
- 		}
--		const hazard = "The render includes none of the resources this Application manages. A sync with Prune enabled could delete all of them. Prune=false blocks direct Argo pruning; Prune=confirm requires confirmation. Pruning a rendered Namespace deletes its contents, regardless of their Prune options."
-+		const hazard = "Argo CD marked every listed resource for pruning (usually because the source rendered none of them), so a sync with Prune enabled could delete all of them (pruning a rendered Namespace deletes its contents, regardless of their Prune options). Prune=false blocks direct Argo pruning; Prune=confirm requires confirmation."
- 		if !strings.Contains(issue.Action, hazard) || !strings.Contains(issue.Action, "Check the source path") || issue.RemediationKind != "" {
- 			t.Fatalf("MCP issue lost self-contained hazard guidance: %+v", issue)
- 		}
-```
-
-**File**: `internal/trace/trace.go` (modified, +1/-1)
-```diff
-@@ -460,7 +460,7 @@ func BuildTraceWithOptions(ctx context.Context, deps Deps, kind, namespace, name
- 			Upstreams:    []Hop{},
- 			Verdict:      VerdictUnknown,
- 			BrokenAt:     -1,
--			Reason:       "cache syncing - initial informer sync has not completed yet",
-+			Reason:       "Service data is not available yet — if this persists, check Radar's access to Services",
- 			UnknownClass: UnknownClassInvestigate,
- 		}, nil
- 	}
-```
-
-**File**: `internal/trace/trace_test.go` (modified, +2/-2)
-```diff
-@@ -393,8 +393,8 @@ func TestBuildTrace_CacheNotReadyReturnsUnknown(t *testing.T) {
- 	if trace.Verdict != VerdictUnknown {
- 		t.Errorf("verdict=%q, want unknown when cache not ready", trace.Verdict)
- 	}
--	if !strings.Contains(trace.Reason, "cache syncing") {
--		t.Errorf("reason=%q, want cache-syncing message", trace.Reason)
-+	if !strings.Contains(trace.Reason, "Service data is not available yet") || strings.Contains(trace.Reason, "informer") {
-+		t.Errorf("reason=%q, want plain-English unavailable message", trace.Reason)
- 	}
- 	for _, tt := range []struct {
- 		kind, group string
+@@ -41,7 +41,6 @@ updates:
+       prefix: "deps(actions):"
+     cooldown:
+       default-days: 7
+-      semver-major-days: 14
+     groups:
+       actions-minor-patch:
+         update-types:
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3579** (2026-12-29): Verify the reported request before attributing an investigation finding (@nadaverell)
-- **PR #3577** (2026-12-29): fix(ux): clean up Strimzi, Ray, and Capacity banners, scope chips, and wire enums (@nadaverell)
-- **PR #3576** (2026-12-29): fix(ux): remove remaining internal copy leaks and tighten GitOps guidance (@nadaverell)
-- **PR #3575** (2026-12-29): fix(cnpg): consolidate stacked alerts, move raw caveats to tooltips, and tighten backup copy (@nadaverell)
-- **PR #3574** (2026-12-29): fix(ux): improve KEDA, Crossplane apply, PushSecret, and issue guidance copy (@nadaverell)
-- **PR #3572** (2026-12-29): fix(ui): keep solid button labels readable in both themes (@arlenvasconcelos)
+- **PR #3647** (2026-12-30): fix(jobs): show the cleanup TTL in the CronJob and ScaledJob drawers (@arlenvasconcelos)
+- **PR #3645** (2026-12-30): Don't treat every refusal as an expired session (@nadaverell)
+- **PR #3644** (2026-12-30): Fix a flaky test of retired Prometheus connections (@nadaverell)
+- **PR #3639** (2026-12-30): Fix the Dependabot config GitHub rejects (@nadaverell)
+- **PR #3638** (2026-12-30): Docs: state the Helm version the chart needs (@nadaverell)
+- **PR #3637** (2026-12-30): feat(metallb): explain pending Services and show the announcing node (@arlenvasconcelos)
 
 ---
 
@@ -3171,46 +2739,33 @@ read-only, and `--disable-exec` caveats intact.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cnpg): consolidate stacked alerts, move raw caveats to tooltips, and tighten bac
+## X. jobs): show the cleanup TTL in the CronJob and ScaledJob drawers
 
 **RULE**:
-When implementing operations in `packages/k8s-ui/src/components/cnpg/CNPGClusterHASection.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/k8s-ui/src/components/resources/renderers/CronJobRenderer.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `27d52954`: cnpg): consolidate stacked alerts, move raw caveats to tooltips, and tighten backup copy. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `efb8b291`: jobs): show the cleanup TTL in the CronJob and ScaledJob drawers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/k8s-ui/src/components/cnpg/CNPGClusterHASection.test.tsx`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/k8s-ui/src/components/resources/renderers/CronJobRenderer.test.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
+  it.each([[3600, '3600s'], [0, '0s']])('shows how long finished Jobs are kept: %s', (ttlSecondsAfterFinished, shown) => {
+    const html = renderToStaticMarkup(<CronJobRenderer data={{
+      spec: { schedule: '* * * * *', jobTemplate: { spec: { ttlSecondsAfterFinished } } },
+    }} />)
+    expect(html).toContain('TTL After Finish')
+    expect(html).toContain(`>${shown}<`)
+  })
 
-it('omits the raw status.certificates.expirations path from inline certificate rows', () => {
-  const ha: CNPGClusterHA = {
-    ...noInstances,
-    certificates: [{ secret: 'pg-server', raw: '2026-12-31T00:00:00Z', expiresAt: '2026-12-31T00:00:00Z', renewal: 'operator' }],
-  }
-  const html = renderToStaticMarkup(<CNPGClusterHASection ha={ha} />)
-  expect(html).toContain('pg-server')
-  expect(html).not.toContain('status.certificates.expirations')
-})
+  it('shows no cleanup TTL when none is set', () => {
+    const html = renderToStaticMarkup(<CronJobRenderer data={{ spec: { schedule: '* * * * *', jobTemplate: { spec: {} } } }} />)
+    expect(html).not.toContain('TTL After Finish')
+  })
 
-it('renders a focusable non-button info cue when disruption budget detail is present', () => {
-  const withDetail: CNPGClusterHA = {
-    ...noInstances,
-    pdbs: {
-      state: 'ok',
-      enabled: true,
-      items: [{ name: 'pg-primary', role: 'primary', expectedPods: 1, currentHealthy: 1, desiredHealthy: 1, disruptionsAllowed: 0, observed: true, protection: 'expected' }],
-    },
-  }
-  const host = document.createElement('div')
-  host.innerHTML = renderToStaticMarkup(<CNPGClusterHASection ha={withDetail} showCertificates={false} />)
-  const cue = host.querySelector('[aria-label="Disruption budget details"]')
-  expect(cue?.tagName).toBe('SPAN')
-  expect(cue?.getAttribute('tabindex')).toBe('0')
-  expect(cue?.getAttribute('role')).toBe
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3220,7 +2775,7 @@ it('renders a focusable non-button info cue when disruption budget detail is pre
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `27d52954` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `efb8b291` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

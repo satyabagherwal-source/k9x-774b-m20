@@ -22992,3 +22992,7 @@
 | `CYCLE-20261231-JU0B` | `2026-12-31T02:13:43.979Z` | `ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf-learnings.md` | Yes (`d15e569f...`) |
 | `CYCLE-20261231-K08P` | `2026-12-31T02:13:52.057Z` | `i18next/react-i18next` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16716` | Yes (`0ecd0426...`) |
 | `CYCLE-20261231-K8LN` | `2026-12-31T02:14:02.891Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16717` | Yes (`7f00ab1d...`) |
+| `CYCLE-20261231-9KJA` | `2026-12-31T02:33:44.758Z` | `PrunaAI/P-Image-OSS-Comfy` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-prunaai-p-h3-image-comfy-learnings.md` | Yes (`e08d7ada...`) |
+| `CYCLE-20261231-9VNH` | `2026-12-31T02:33:59.165Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8765` | Yes (`41f8d0f8...`) |
+| `CYCLE-20261231-9VWM` | `2026-12-31T02:33:59.494Z` | `skyhook-io/radar` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16718` | Yes (`0f1e7ca5...`) |
+| `CYCLE-20261231-9YE5` | `2026-12-31T02:34:02.717Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md` | Yes (`4c9d086c...`) |

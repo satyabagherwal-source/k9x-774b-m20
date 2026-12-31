@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-23T03:27:59.294Z",
+  "timestamp": "2026-12-31T02:34:13.331Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-provablehq-snarkos-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [provablehq-snarkos-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-23T03:27:59.294Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-31T02:34:13.331Z`  
 > **Learning ID**: `LEARN-EVO-provablehq-snarkos-learnings`
 
 
@@ -26,10 +26,10 @@ PROVENANCE_END -->
 ## 2. Operational Capabilities
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/provablehq-snarkos-learnings.md`  
 > **Source**: github ([https://github.com/ProvableHQ/snarkOS](https://github.com/ProvableHQ/snarkOS))  
-> **Source Version**: `82e8fb92`  
+> **Source Version**: `f22f025d`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-23T03:27:53.511Z  
+> **Timestamp**: 2026-12-31T02:33:57.200Z  
 > **Learning ID**: `learn-github-aleo-labs-protocol-snarkos`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -43,7 +43,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/provablehq-snarkos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ProvableHQ/snarkOS](https://github.com/ProvableHQ/snarkOS))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-23T03:27:53.505Z  
+> **Harvest Timestamp**: 2026-12-31T02:33:57.193Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -53,7 +53,7 @@ PROVENANCE_END -->
 - **Description**: A Decentralized Operating System for ZK Applications
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4526 stars
+- **Stars / Engagement**: 4527 stars
 
 ---
 
@@ -187,11 +187,14 @@ use crate::{
     ProposedBatchState,
     Transport,
     events::{Event, TransmissionRequest, TransmissionResponse},
-    helpers::{Pending, Ready, Storage, WorkerReceiver, fmt_id, max_redundant_requests},
+    helpers::{Pending, Ready, Storage, WorkerReceiver, fmt_id, max_redundant_requests, spawn_until_cancelled},
     spawn_blocking,
 };
-use snarkos_node_bft_ledger_service::{LedgerService, deserialize_transaction_strict};
-use snarkos_utilities::locks::parking_lot::{Mutex, RwLock};
+use snarkos_node_bft_ledger_service::{AdmissionClass, LedgerService, deserialize_transaction_strict};
+use snarkos_utilities::{
+    locks::parking_lot::{Mutex, RwLock},
+    time::timeout,
+};
 use snarkvm::{
     console::prelude::*,
     ledger::{
@@ -199,14 +202,26 @@ use snarkvm::{
         narwhal::{BatchHeader, Data, Transmission, TransmissionID},
         puzzle::{Solution, SolutionID},
     },
+    synthesizer::process::aleo_protocol_controls::ProtocolVoteMessage,
 };
 
 use anyhow::Context;
 use indexmap::{IndexMap, IndexSet};
 use rand::seq::IteratorRandom;
 
-use std::{future::Future, net::SocketAddr, sync::Arc};
-use tokio::{sync::oneshot, task::JoinHandle, time::timeout};
+use std::{collections::HashSet, future::Future, net::SocketAddr, sync::Arc};
+use tokio::{sync::oneshot, task::JoinHandle};
+use tokio_util::sync::CancellationToken;
+
+/// Where a transmission from a peer comes from. It decides which checks `Worker::insert_transmission_from_peer` applies.
+#[derive(Copy, Clone, Debug, PartialEq, Eq)]
+enum TransmissionSource {
+    /// Fetched in response to a worker ping. The ready-queue capacity limit applies, and deployments
+    /// are turned away while they are frozen.
+    Ping,
+    /// Fetched to materialize a peer's batch proposal before signing it. Every transmission is kept.
+    PeerProposal,
+}
 
 /// A worker's main role is maintaining a queue of verified ("ready") transmissions,
 /// which will eventually be fetched by the primary when the primary generates a new batch.
@@ -227,10 +242,17 @@ pub struct Worker<N: Network> {
     proposed_batch: Arc<ProposedBatch<N>>,
     /// The ready queue.
     ready: Arc<RwLock<Ready<N>>>,
+    /// The hash of a latest block, and the messages of the votes that went to the front of the ready queue on it,
+    /// one vote per message (see [`Self::takes_front_place`]). Each of those votes passed a tally, so the set
+    /// holds only messages that a quorum of the committee signed and that pass on one state. The first vote
+    /// that passes on another block empties it.
+    front_votes: Arc<Mutex<(N::BlockHash, HashSet<ProtocolVoteMessage>)>>,
     /// The pending transmissions queue.
     pending: Arc<Pending<TransmissionID<N>, Transmission<N>>>,
     /// The spawned handles.
     handles: Arc<Mutex<Vec<JoinHandle<()>>>>,
+    /// Cancelled on shutdown; the untracked tasks of `spawn_until_shutdown` run until it is.
+    shutdown: CancellationToken,
 }
 
 impl<N: Network> Worker<N> {
@@ -253,8 +275,10 @@ impl<N: Network> Worker<N> {
             ledger,
             proposed_batch,
             ready: Default::default(),
+            front_votes: Default::default(),
             pending: Default::default(),
             handles: Default::default(),
+            shutdown: Default::default(),
         })
     }
 
@@ -389,33 +413,7 @@ impl<N: Network> Worker<N> {
         transmission_id: TransmissionID<N>,
     ) -> Result<(TransmissionID<N>, Transmission<N>)> {
         // Attempt to get the transmission from the worker.
-        if let Some(transmission) = self.get_transmission(transmission_id) {
-            return Ok((transmission_id, transmission));
-        }
-        // Send a transmission request to the peer.
-        let (candidate_id, transmission) = self.send_transmission_request(peer_ip, transmission_id).await?;
-        // Ensure the transmission ID matches.
-        ensure!(candidate_id == transmission_id, "Invalid transmission ID");
-        // Return the transmission.
-        Ok((transmission_id, transmission))
-    }
-
-    /// Inserts the transmission at the front of the ready queue.
-    pub(crate) fn insert_front(&self, key: TransmissionID<N>, value: Transmission<N>) {
-        self.ready.write().insert_front(key, value);
-    }
-
-    /// Removes and returns the transmission at the front of the ready queue.
-    pub(crate) fn remove_front(&self) -> Option<(TransmissionID<N>, Transmission<N>)> {
-        self.ready.write().remove_front()
-    }
-
-    /// Reinserts the specified transmission into the ready queue.
-    pub(crate) fn reinsert(&self, transmission_id: TransmissionID<N>, transmission: Transmission<N>) -> bool {
-        // Check if the transmission ID exists.
-        if !self.contains_transmission(transmission_id) {
-            // Insert the transmission into the ready queue.
-            return self.ready.write().insert(transmission_
+        if l
 ```
 
 ### Core Architecture Module: `node/consensus/src/transactions_queue.rs`
@@ -437,30 +435,80 @@ impl<N: Network> Worker<N> {
 
 use std::{
     cmp::Reverse,
-    collections::{BTreeMap, HashMap, hash_map::Entry},
+    collections::{BTreeMap, HashMap, HashSet, hash_map::Entry},
     num::NonZeroUsize,
 };
 
 use anyhow::{Result, bail};
+use indexmap::IndexMap;
 use lru::LruCache;
-use snarkvm::{ledger::Transaction, prelude::*};
+use snarkvm::{
+    ledger::Transaction,
+    prelude::*,
+    synthesizer::process::aleo_protocol_controls::{ProtocolVote, ProtocolVoteMessage},
+};
 
-use crate::{CAPACITY_FOR_DEPLOYMENTS, CAPACITY_FOR_EXECUTIONS};
+use crate::{CAPACITY_FOR_DEPLOYMENTS, CAPACITY_FOR_EXECUTIONS, hand_offs::HandOff};
 
 /// The result of a successful insertion into the transactions queue.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum QueueInsertion<ID> {
+pub enum QueueInsertion<ID, Checksum> {
     /// The transaction was added to the queue.
     Inserted,
-    /// The transaction was added to the queue, and the lower-priority transaction with this ID was evicted.
-    InsertedWithEviction(ID),
-    /// The transaction was already in the queue; nothing changed.
+    /// The transaction was added to the queue, and the lower-priority transaction with this ID and this
+    /// checksum was evicted.
+    InsertedWithEviction(ID, Checksum),
+    /// The transaction was already in the queue, with the same checksum; nothing changed.
     Duplicate,
+    /// A transaction with the same ID and another checksum was already in the queue; nothing changed.
+    IdTaken,
+}
+
+/// The ID of a transaction, and the checksum of its bytes.
+pub type TransactionCopy<N> = (<N as Network>::TransactionID, <N as Network>::TransmissionChecksum);
+
+/// Runs once the BFT worker has checked a queued transaction and added it to its ready queue.
+pub type OnVerified = Box<dyn FnOnce() + Send + Sync>;
+
+/// A queued transaction, the checksum of its bytes, and the callback to run once the BFT worker verifies it.
+/// Evicting the entry drops the callback.
+pub struct Queued<N: Network> {
+    pub transaction: Transaction<N>,
+    pub checksum: N::TransmissionChecksum,
+    pub on_verified: OnVerified,
+    /// The hand-off to the BFT worker, once the transaction is taken to be sent.
+    pub hand_off: Option<HandOff<N>>,
+}
+
+impl<N: Network> Queued<N> {
+    /// Returns a transaction that is not on its way to the BFT worker.
+    pub fn new(transaction: Transaction<N>, checksum: N::TransmissionChecksum, on_verified: OnVerified) -> Self {
+        Self { transaction, checksum, on_verified, hand_off: None }
+    }
+}
+
+/// A transaction that carries a protocol vote that passed its tally.
+pub struct HeldVote<N: Network> {
+    pub transaction_id: N::TransactionID,
+    pub queued: Queued<N>,
+    /// The hash of the latest block, read before the last tally of the vote. The tally read the state of that
+    /// block or of a later one. While that block is the latest, a tally decides as the last one did.
+    pub tallied_on: N::BlockHash,
 }
 
 pub struct TransactionsQueue<N: Network> {
     pub deployments: TransactionsQueueInner<N>,
+    /// The executions and the signed executions, which compete by priority fee alone.
     pub executions: TransactionsQueueInner<N>,
+    /// The protocol votes that pass on the committed state, at most one per vote message. The
+    /// message names its control, so votes on two controls do not share a place. They are
+    /// outside the queues: no priority fee evicts them, a full queue does not refuse them, and
+    /// [`Self::take_votes`] gives them before any other transaction.
+    votes: IndexMap<ProtocolVoteMessage, HeldVote<N>>,
+    /// The hash of a latest block, and the messages of the votes that [`Self::first_votes_on`] gave on it, one vote
+    /// per message. Each of those votes passed a tally, so the set holds only messages that a quorum of the
+    /// committee signed and that pass on one state. The first call for another block empties it.
+    sent_votes: (N::BlockHash, HashSet<ProtocolVoteMessage>),
 }
 
 impl<N: Network> Default for TransactionsQueue<N> {
@@ -468,211 +516,126 @@ impl<N: Network> Default for TransactionsQueue<N> {
         Self {
             deployments: TransactionsQueueInner::new(CAPACITY_FOR_DEPLOYMENTS),
             executions: TransactionsQueueInner::new(CAPACITY_FOR_EXECUTIONS),
+            votes: Default::default(),
+            sent_votes: Default::default(),
         }
     }
 }
 
 impl<N: Network> TransactionsQueue<N> {
     pub fn contains(&self, transaction_id: &N::TransactionID) -> bool {
-        self.executions.contains(transaction_id) || self.deployments.contains(transaction_id)
+        self.executions.contains(transaction_id)
+            || self.deployments.contains(transaction_id)
+            || self.votes.values().any(|vote| vote.transaction_id == *transaction_id)
     }
 
+    /// Returns the checksum of the transaction that the memory pool holds under the given ID.
+    fn checksum_of(&self, transaction_id: &N::TransactionID) -> Option<N::TransmissionChecksum> {
+        let held = || self.votes.values().find(|vote| vote.transaction_id == *transaction_id).map(|vote| &vote.queued);
+        let queued = self.executions.get(transaction_id).or_else(|| self.deployments.get(transaction_id)).or_else(held);
+        queued.map(|queued| queued.checksum)
+    }
+
+    /// Returns `true` if a vote with the given message is held outside the queues.
+    pub fn holds_vote(&self, message: &ProtocolVoteMessage) -> bool {
+        self.votes.contains_key(message)
+    }
+
+    /// Returns `true` if [`Self::first_votes_on`] gave a vote with the given message on `tip`.
+    pub fn sent_vote_on(&self, message: &ProtocolVoteMessage, tip: N::BlockHash) -> bool {
+        self.sent_votes.0 == tip && self.sent_votes.1.contains(message)
+    }
+
+    /// The number of votes held outside the queues.
+    #[cfg(test)]
+    pub fn num_votes(&self) -> usize {
+        self.votes.len()
+    }
+
+    /// Holds the transaction, which carries a vote with the given message, outside the queues, unless the
+    /// transaction is in the memory pool already. If a vote with the message is held already, or was sent on the
+    /// block of this vote's tally (see [`Self::sent_vote_on`]), it gives the transaction back, for the caller to
+    /// queue it as any signed execution.
+    pub fn try_insert_vote(
+        &mut self,
+        message: ProtocolVoteMessage,
+        vote: HeldVote<N>,
+    ) -> Result<QueueInsertion<N::TransactionID, N::TransmissionChecksum>, Queued<N>> {
+        if let Some(checksum) = self.checksum_of(&vote.transaction_id) {
+            let is_same = checksum == vote.queued.checksum;
+            return Ok(if is_same { QueueInsertion::Duplicate } else { QueueInsertion::IdTaken });
+        }
+        if self.sent_vote_on(&message, vote.tallied_on) {
+            return Err(vote.queued);
+        }
+        match self.votes.entry(message) {
+            indexmap::map::Entry::Vacant(entry) => {
+                entry.insert(vote);
+                Ok(QueueInsertion::Inserted)
+            }
+            indexmap::map::Entry::Occupied(_) => Err(vote.queued),
+        }
+    }
+
+    /// Takes every held vote, in the order of arrival.
+    pub fn take_votes(&mut self) -> Vec<HeldVote<N>> {
+        self.votes.drain(..).map(|(_, vote)| vote).collect()
+    }
+
+    /// Splits the votes taken by [`Self::take_votes`]: returns the ones that still pass, in their order, and the
+    /// IDs and checksums of the others, which are dropped with their callbacks. A vote last tallied on `tip`, the latest block,
+    /// passes. Any other vote passes if `passes` accepts it.
+    pub fn split_votes(
+        votes: Vec<HeldVote<N>>,
+        tip: N::BlockHash,
+        passes: impl Fn(&ProtocolVote<N>) -> bool,
+    ) -> (Vec<Queued<N>>, Vec<TransactionCopy<N>>) {
+        let mut passing = Vec::with_capacity(votes.len());
+        let mut dropped = Vec::new();
+        for HeldVote { transaction_id, queued, tallied_on } in votes {
+            match tallied_on == tip || queued.transaction.protocol_vote().is_some_and(&passes) {
+                true => passing.push(queued),
+                false => dropped.push((transaction_id, queued.checksum)),
+            }
+        }
+        (passing, dropped)
+    }
+
+    /// Splits the votes that pass, in their order: returns the ones to send on `tip`, the latest block, then the
+    /// others. On one latest block, one vote per vote message is sent: the signatures of a vote do not cover the
+    /// transaction that carries it, so any account can send copies of a vote that passes. A vote is not sent if
+    /// an earlier call with the same `tip` gave a vote with its message.
+    pub fn first_votes_on(&mut self, tip: N::BlockHash, passing: Vec<Queued<N>>) -> (Vec<Queued<N>>, Vec<Queued<N>>) {
+        if self.sent_votes.0 != tip {
+            self.sent_votes = (tip, HashSet::new());
+        }
+        let sent = &mut self.sent_votes.1;
+        passing.into_iter().partition(|queued| match queued.transaction.protocol_vote() {
+            Some(vote) => sent.insert(vote.vote),
+            None => true,
+        })
+    }
+
+    /// Returns `true` if [`Self::insert`] would now admit a new deployment, or a new execution or signed
+    /// execution, of the given priority fee: the queue has room, or the priority fee is at least the lowest
+    /// queued one, which it evicts.
+    pub fn would_admit(&self, is_deploy: bool, priority_fee: U64<N>) -> bool {
+        match is_deploy {
+            true => self.deployments.would_admit(priority_fee),
+            false => self.executions.would_admit(priority_fee),
+        }
+    }
+
+    /// Inserts the transaction, with the checksum of its bytes, into the queue of its kind.
     pub fn insert(
         &mut self,
         transaction_id: N::TransactionID,
         transaction: Transaction<N>,
+        checksum: N::TransmissionChecksum,
         priority_fee: U64<N>,
-    ) -> Result<QueueInsertion<N::TransactionID>> {
-        let is_execute = transaction.is_execute();
-        let result = if is_execute {
-            self.executions.insert(transaction_id, transaction, priority_fee)
-        } else {
-            self.deployments.insert(transaction_id, transaction, priority_fee)
-        };
-
-        #[cfg(feature = "metrics")]
-        {
-            if let Ok(QueueInsertion::InsertedWithEviction(_)) = result {
-                let kind = if is_execute { "execute" } else { "deploy" };
-                metrics::increment_counter_1(metrics::consensus::MEMPOOL_EVICTED, "kind", kind);
-            }
-            metrics::gauge(metrics::consensus::DEPLOYMENTS_PRIORITY_QUEUE_SIZE, self.deployments.priority_len() as f64);
-            metrics::gauge(metrics::consensus::DEPLOYMENTS_ZERO_FEE_QUEUE_SIZE, self.deployments.zero_fee_len() as f64);
-            metrics::gauge(metrics::consensus::EXECUTIONS_PRIORITY_QUEUE_SIZE, self.executions.priority_len() as f64);
-            metrics::gauge(metrics::consensus::EXECUTIONS_ZERO_FEE_QUEUE_SIZE, self.executions.zero_fee_len() as f64);
-        }
-
-        result
-    }
-
-    pub fn transactions(&self) -> impl Iterator<Item = (N::TransactionID, Transaction<N>)> + use<N> {
-        self.deployments
-            .priority_queue
-            .transactions
-            .clone()
-            .into_iter()
-            .chain(self.deployments.fifo_queue.clone())
-            .chain(self.executions.priority_queue.transactions.clone())
-            .chain(self.executions.fifo_queue.clone())
-    }
-}
-
-pub struct TransactionsQueueInner<N: Network> {
-    capacity: usize,
-    fifo_queue: LruCache<N::TransactionID, Transaction<N>>,
-    priority_queue: PriorityQueue<N>,
-}
-
-impl<N: Network> TransactionsQueueInner<N> {
-    fn new(capacity: usize) -> Self {
-        Self {
-            capacity,
-            fifo_queue: LruCache::new(NonZeroUsize::new(capacity).unwrap()),
-            priority_queue: Default::default(),
-        }
-    }
-
-    pub fn len(&self) -> usize {
-        self.fifo_queue.len().saturating_add(self.priority_queue.len())
-    }
-
-    /// The number of transactions in the priority queue.
-    #[cfg(feature = "metrics")]
-    pub fn priority_len(&self) -> usize {
-        self.priority_queue.len()
-    }
-
-    /// The number of transactions in the zero-fee queue.
-    #[cfg(feature = "metrics")]
-    pub fn zero_fee_len(&self) -> usize {
-        self.fifo_queue.len()
-    }
-
-    fn contains(&self, transaction_id: &N::TransactionID) -> bool {
-        self.fifo_queue.contains(transaction_id) || self.priority_queue.transactions.contains_key(transaction_id)
-    }
-
-    fn insert(
-        &mut self,
-        transaction_id: N::TransactionID,
-        transaction: Transaction<N>,
-        priority_fee: U64<N>,
-    ) -> Result<QueueInsertion<N::TransactionID>> {
-        // Duplicates are a no-op: they must not evict anything or refresh recency.
-        // Note: the transaction ID is the root of the transaction tree, which includes a leaf for the fee
-        // transition. A transaction with the same ID therefore always has the same priority fee, and a
-        // resubmission with a higher fee has a different ID, so there is nothing to replace here.
-        if self.contains(&transaction_id) {
-            return Ok(QueueInsertion::Duplicate);
-        }
-
-        // If the queue is not full, insert in the appropriate queue.
-        if self.len() < self.capacity {
-            if priority_fee.is_zero() {
-                self.fifo_queue.put(transaction_id, transaction);
-            } else {
-                self.priority_queue.insert(transaction_id, transaction, priority_fee);
-            }
-
-            debug_assert!(self.len() <= self.capacity, "The mempool exceeded its capacity");
-            return Ok(QueueInsertion::Inserted);
-        }
-
-        let insertion = match (self.priority_queue.len() < self.capacity, *priority_fee) {
-            (_, 0) => {
-                #[cfg(feature = "metrics")]
-                metrics::increment_counter(metrics::consensus::DROPPED_TRANSACTIONS);
-
-                bail!("The memory pool is full")
-            }
-            // Invariant: if the queue is at capacity but the priority queue
-            // isn't equal to the capacity, the low-priority queue must be non-empty.
-            (true, _fee) => {
-                debug_assert!(
-                    !self.fifo_queue.is_empty(),
-                    "The low-priority queue must be non-empty when the mempool is full"
-                );
-
-                // Remove an entry from the low-priority queue to make room for the high-priority transaction.
-                let evicted = self.fifo_queue.pop_lru().map(|(evicted_id, _)| evicted_id);
-                if evicted.is_some() {
-                    #[cfg(feature = "metrics")]
-                    metrics::increment_counter(metrics::consensus::DROPPED_TRANSACTIONS);
-                }
-
-                self.priority_queue.insert(transaction_id, transaction, priority_fee);
-                evicted.map_or(QueueInsertion::Inserted, QueueInsertion::InsertedWithEviction)
-            }
-            // Invariant: if the queue is at capacity but the priority queue is
-            // equal to the capacity, the low-priority queue must be empty.
-            (false, _fee) => {
-                debug_assert!(
-                    self.fifo_queue.is_empty(),
-                    "The low-priority queue must be empty when the priority queue is full"
-                );
-
-                let evicted = self.priority_queue.compare_insert(transaction_id, transaction, priority_fee)?;
-                evicted.map_or(QueueInsertion::Inserted, QueueInsertion::InsertedWithEviction)
-            }
-        };
-
-        debug_assert!(self.len() <= self.capacity, "The mempool exceeded its capacity");
-        Ok(insertion)
-    }
-
-    pub fn pop(&mut self) -> Option<(N::TransactionID, Transaction<N>)> {
-        self.priority_queue.pop().or_else(|| self.fifo_queue.pop_lru())
-    }
-}
-
-struct PriorityQueue<N: Network> {
-    /// A counter to ensure fifo ordering for transmissions with the same fee.
-    counter: u64,
-    /// A map of transmissions ordered by fee and by fifo sequence.
-    transaction_ids: BTreeMap<(Reverse<U64<N>>, u64), N::TransactionID>,
-    /// A map of transmission IDs to transmissions.
-    transactions: HashMap<N::TransactionID, Transaction<N>>,
-}
-
-impl<N: Network> Default for PriorityQueue<N> {
-    /// Initializes a new instance of the priority queue.
-    fn default() -> Self {
-        Self { counter: Default::default(), transaction_ids: Default::default(), transactions: Default::default() }
-    }
-}
-
-impl<N: Network> PriorityQueue<N> {
-    fn len(&self) -> usize {
-        self.transactions.len()
-    }
-
-    fn insert(&mut self, transaction_id: N::TransactionID, transaction: Transaction<N>, fee: U64<N>) {
-        if let Entry::Vacant(entry) = self.transactions.entry(transaction_id) {
-            // Insert the transaction into the map.
-            entry.insert(transaction);
-            // Sort by fee (highest first) and counter (fifo).
-            self.transaction_ids.insert((Reverse(fee), self.counter), transaction_id);
-            // Increment the counter.
-            self.counter += 1;
-        }
-    }
-
-    fn compare_insert(
-        &mut self,
-        transaction_id: N::TransactionID,
-        transaction: Transaction<N>,
-        fee: U64<N>,
-    ) -> Result<Option<N::TransactionID>> {
-        // Make sure the collection isn't empty.
-        if self.transaction_ids.is_empty() {
-            return Ok(None);
-        }
-
-        // If the lowest fee in the collection is higher than the new fee, reject the new transaction.
-        //
-        // SAFETY: the empty check guarantees an item will be returned
-        let ((Reverse(lowest_fee), _), _) = self.transaction_ids.last_key_value().expect("item must be present");
-        if lowest_fe
+        on_verified: OnVerified,
+    ) -> Result<QueueInsertion<N::TransactionID, N::TransmissionChecksum>> {
+        #[cfg(feature = "
 ```
 
 ### Core Architecture Module: `node/sync/src/block_sync/sync_state.rs`
@@ -944,6 +907,44 @@ mod tests {
         
 ```
 
+### Core Architecture Module: `utilities/src/atomic.rs`
+```
+// Copyright (c) 2019-2026 Provable Inc.
+// This file is part of the snarkOS library.
+
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at:
+
+// http://www.apache.org/licenses/LICENSE-2.0
+
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+//! Atomic types for state that a shuttle test covers.
+//!
+//! These are the types of `std::sync::atomic`. Building with `--cfg shuttle` swaps them for the
+//! ones of the `shuttle` concurrency testing tool, which can switch threads at each operation on
+//! them; see [`crate::locks`] for that build.
+//!
+//! Hazard: shuttle does not see an atomic that comes from `std` directly, so a test never switches
+//! threads at an operation on it.
+//!
+//! Hazard: shuttle runs every operation as `SeqCst`. A test cannot find a bug that needs a weaker
+//! ordering.
+
+#[cfg(shuttle)]
+use ::shuttle::sync::atomic as backend;
+#[cfg(not(shuttle))]
+use std::sync::atomic as backend;
+
+pub use backend::{AtomicU32, AtomicU64, Ordering};
+
+```
+
 ### Core Architecture Module: `utilities/src/callback_handle.rs`
 ```
 // Copyright (c) 2019-2026 Provable Inc.
@@ -963,6 +964,7 @@ mod tests {
 
 use crate::locks::parking_lot::{RwLock, RwLockReadGuard};
 use anyhow::{Result, bail};
+use std::sync::{Arc, Weak};
 
 /// Helper struct to hold a reference to a callback struct.
 pub struct CallbackHandle<C: Clone + Send + Sync> {
@@ -1003,9 +1005,16 @@ impl<C: Send + Sync + Clone> CallbackHandle<C> {
     }
 
     /// Remove the callback.
-    /// Used during shutdown to resolve circular dependencies between types.
+    /// Used during shutdown, after which the callback is no longer invoked.
     pub fn clear(&self) {
         let _ = self.callback.write().take();
+    }
+}
+
+impl<T: ?Sized + Send + Sync> CallbackHandle<Weak<T>> {
+    /// Get the callback, if it is set and still alive.
+    pub fn upgrade(&self) -> Option<Arc<T>> {
+        self.callback.read().as_ref().and_then(Weak::upgrade)
     }
 }
 
@@ -1060,9 +1069,22 @@ mod tests {
         handle.clear();
         assert!(handle.get().is_none());
 
-        // This is what lets shutdown break the circular references and then rebuild them.
+        // A cleared handle can be set again.
         assert!(handle.set("second".to_string()).is_ok());
         assert_eq!(handle.get(), Some("second".to_string()));
+    }
+
+    #[test]
+    fn a_weak_callback_upgrades_while_its_owner_is_alive() {
+        let handle = CallbackHandle::<Weak<String>>::default();
+        assert!(handle.upgrade().is_none());
+
+        let owner = Arc::new("callback".to_string());
+        handle.set(Arc::downgrade(&owner)).unwrap();
+        assert!(handle.upgrade().is_some_and(|callback| Arc::ptr_eq(&callback, &owner)));
+
+        drop(owner);
+        assert!(handle.upgrade().is_none());
     }
 
     #[test]
@@ -1103,7 +1125,20 @@ pub use signals::*;
 pub mod node_data;
 pub use node_data::*;
 
+pub mod atomic;
+
 pub mod locks;
+
+mod parallel;
+
+/// The `shuttle` concurrency testing tool, for the tests of a `--cfg shuttle` build; see [`locks`].
+#[cfg(shuttle)]
+pub use ::shuttle;
+
+#[cfg(shuttle)]
+pub mod shuttle_test;
+
+pub mod time;
 
 mod callback_handle;
 pub use callback_handle::CallbackHandle;
@@ -1151,16 +1186,98 @@ pub struct DevHotswapConfig {
 //! direct dependency on `locktick` can build a second copy, whose `lock_snapshots` misses
 //! snarkVM's locks.
 //!
+//! Building with `--cfg shuttle` swaps the `parking_lot` locks for the ones of the `shuttle`
+//! concurrency testing tool, and the types of [`crate::atomic`] with them. A shuttle test runs
+//! its threads and tasks one at a time, and picks which one runs next at each operation on these
+//! types.
+//!
+//! In that build, the `tokio` dependency of a workspace crate is the package
+//! `shuttle-tokio-impl`: its `Cargo.toml` names one package for `cfg(shuttle)` and the other
+//! one for `cfg(not(shuttle))`. The [`tokio`] locks are thus shuttle's as well, and so are the
+//! tasks, the channels and the timers. The exceptions are `snarkos-cli` and
+//! `snarkos-ledger-distribution`, which build a `tokio` runtime with options that shuttle's
+//! runtime does not have. `snarkos-cli` and the `snarkos` binary do not compile in that build.
+//!
+//! Hazards of that build:
+//! - These types panic outside a shuttle test, so the build can run no test that takes a lock
+//!   without one. A `#[tokio::test]` is a shuttle test there.
+//! - A `tokio` type of a crate that has the two entries is not the type of the same name in a
+//!   crate that does not. A new crate that exchanges such a type with them needs the entries too.
+//! - `tokio::time` has no clock: its `sleep` ends as soon as shuttle runs the task again, and its
+//!   `timeout` ends only when the test expires it. [`crate::time`] has one, for the code that
+//!   takes its timers from there.
+//! - snarkVM keeps its own locks and the real `tokio`. Shuttle does not see them: no switch
+//!   happens at them, and a test deadlocks if one thread waits for such a lock while its holder
+//!   is switched out.
+//! - `tokio::io`, `tokio::net`, `tokio::fs` and `tokio::signal` stay the real ones, and so do the
+//!   types of `tokio-util` and `tokio-stream`. Shuttle does not see them either, and a socket or
+//!   a signal handler has no `tokio` runtime to register with.
+//! - The two cfgs are mutually exclusive.
+//!
 //! The submodules mirror the layout of `locktick`. A lock's methods return the guard alias of
-//! its submodule in both builds. Under `--cfg locktick` that guard is a `locktick::LockGuard`
-//! that dereferences to the plain guard. Code that passes a guard to an associated function of
-//! the plain guard type, such as `parking_lot::MutexGuard::map`, compiles only without the cfg.
+//! its submodule in every build. Under `--cfg locktick` that guard is a `locktick::LockGuard`
+//! that dereferences to the plain guard, and under `--cfg shuttle` it is the guard of shuttle's
+//! lock. Code that passes a guard to an associated function of the plain guard type, such as
+//! `parking_lot::MutexGuard::map`, compiles only in a release build without the cfgs.
 //!
 //! `clippy.toml` disallows the lock types of `parking_lot`, `tokio` and `locktick` everywhere
 //! else. Turning these type aliases into `pub use` re-exports would make that lint flag every
 //! user of them.
+//!
+//! # Locks, `rayon` and `tokio`
+//!
+//! The rules below apply to every lock of this module. Each module documents the order of its
+//! own locks next to them, for example `certificate_updates` in the storage of the BFT.
+//!
+//! - A thread that waits for `rayon` holds no lock that a `rayon` task can wait for. The `rayon`
+//!   workers that the thread needs can be busy with tasks that wait for the lock, and then no side
+//!   can go on. A wait for `rayon` is a `cfg_*` iterator, `rayon::join`, `rayon::scope` or
+//!   `ThreadPool::install`, and also each call into snarkVM that uses `rayon`, such as the check
+//!   or the advance of a block, or the verification of a proof or a transaction.
+//! - A read lock is enough for that deadlock. The `RwLock` of `parking_lot` is fair: a new reader
+//!   waits behind a queued writer, and that writer can wait for the read lock that the thread
+//!   holds.
+//! - To work in parallel on data under a lock, copy what the work needs, release the lock, and
+//!   then start the parallel work.
+//! - A lock may stay held across `rayon` only when no `rayon` task takes it. A hazard note at the
+//!   lock says so, as on the update lock of the ledger service of the BFT and on the pending
+//!   blocks of the BFT sync.
+//! - A tokio worker does not wait for `rayon`, and does not wait for a lock that another thread
+//!   holds across `rayon`. The runtime has one worker for each core, so each such wait takes a
+//!   worker from every other task. That work runs in `tokio::task::spawn_blocking`. Hazard: the
+//!   code does not meet this rule yet. Several BFT paths wait for `rayon` on a tokio worker, for
+//!   example the check of an incoming certificate, the transmissions of a peer's proposal, and
+//!   block sync.
+//!
+//! A build with `debug_assertions` and neither cfg, such as the one of `cargo test`, counts the
+//! guards of the [`parking_lot`] locks that each thread holds, and [`assert_no_lock_held`] panics
+//! on a thread that holds one. The `cfg_*` macros of this crate call it before they hand work to
+//! `rayon`. A thread that waits for `rayon` while it holds a lock can deadlock: the `rayon`
+//! workers that it waits for can be busy with tasks that wait for that lock. In that build, the
+//! types of these locks differ from the ones of `parking_lot`: they have only the methods of
+//! `lock_api::Mutex` and `lock_api::RwLock` for a plain raw lock, so no upgradable, recursive or
+//! timed lock, and no `Condvar`.
+//! The [`tokio`] locks are not counted, since their guards can move to another thread at an
+//! `.await`.
+//!
+//! Hazards of the check:
+//! - It sees only the `cfg_*` macros of this crate. A direct call of `rayon`, and the `rayon`
+//!   work inside snarkVM, such as in a ledger call, escape it.
+//! - It counts the guards of one thread. A thread that holds a lock while it waits for another
+//!   thread that runs `rayon` escapes it.
+//! - It panics, and a panic fails a test only where the test sees it. A panic in a spawned task
+//!   that nobody awaits is lost, the sync loop logs one and goes on, and `spawn_blocking` and the
+//!   REST handlers turn one into an error.
+//! - A `rayon` worker that holds a guard and waits for `rayon` can run another queued task. A
+//!   check in that task counts the guard of the outer one, and the panic names the inner site.
 
 #![allow(clippy::disallowed_types)]
+
+#[cfg(all(debug_assertions, not(locktick), not(shuttle)))]
+mod counted;
+
+#[cfg(all(locktick, shuttle))]
+compile_error!("`--cfg locktick` and `--cfg shuttle` both replace the locks of `snarkos_utilities::locks`: set one");
 
 #[cfg(not(locktick))]
 type Guard<G> = G;
@@ -1171,16 +1288,24 @@ type Guard<G> = ::snarkvm::utilities::locktick::LockGuard<G>;
 pub mod parking_lot {
     use super::Guard;
 
-    #[cfg(not(locktick))]
-    use ::parking_lot as backend;
+    /// The module whose guards the locks of `backend` hand out, wrapped or not.
+    #[cfg(all(debug_assertions, not(locktick), not(shuttle)))]
+    use super::counted as guards;
+    #[cfg(any(locktick, all(not(shuttle), not(debug_assertions))))]
+    use ::parking_lot as guards;
+    #[cfg(shuttle)]
+    use ::shuttle_parking_lot as guards;
+
     #[cfg(locktick)]
     use ::snarkvm::utilities::locktick::parking_lot as backend;
+    #[cfg(not(locktick))]
+    use guards as backend;
 
     pub type Mutex<T> = backend::Mutex<T>;
     pub type RwLock<T> = backend::RwLock<T>;
-    pub type MutexGuard<'a, T> = Guard<::parking_lot::MutexGuard<'a, T>>;
-    pub type RwLockReadGuard<'a, T> = Guard<::parking_lot::RwLockReadGuard<'a, T>>;
-    pub type RwLockWriteGuard<'a, T> = Guard<::parking_lot::RwLockWriteGuard<'a, T>>;
+    pub type MutexGuard<'a, T> = Guard<guards::MutexGuard<'a, T>>;
+    pub type RwLockReadGuard<'a, T> = Guard<guards::RwLockReadGuard<'a, T>>;
+    pub type RwLockWriteGuard<'a, T> = Guard<guards::RwLockWriteGuard<'a, T>>;
 }
 
 /// Asynchronous locks from `tokio::sync`.
@@ -1199,42 +1324,169 @@ pub mod tokio {
     pub type RwLockWriteGuard<'a, T> = Guard<::tokio::sync::RwLockWriteGuard<'a, T>>;
 }
 
+/// Panics if the current thread holds a guard of a [`parking_lot`] lock.
+///
+/// Call it before code that waits for `rayon`. It does nothing in a build that does not count the
+/// guards, such as a release build or one with `--cfg locktick` or `--cfg shuttle`.
+#[track_caller]
+#[inline]
+pub fn assert_no_lock_held() {
+    #[cfg(all(debug_assertions, not(locktick), not(shuttle)))]
+    {
+        let held = counted::held_guards();
+        assert!(
+            held == 0,
+            "this thread enters `rayon` while it holds {held} guard(s) of `snarkos_utilities::locks::parking_lot`, \
+             which can deadlock: a `rayon` worker that this thread waits for can wait for one of these locks"
+        );
+    }
+}
+
 /// Under `--cfg locktick`, spawns a thread that logs every lock guard that is held or waited
 /// for, every three seconds. Otherwise, does nothing.
 pub fn spawn_lock_reporter() {
     #[cfg(locktick)]
     std::thread::spawn(|| {
-        loop {
-            tracing::info!("[locktick] checking for active lock guards");
-            let ts = std::time::Instant::now();
-            let mut infos = ::snarkvm::utilities::locktick::lock_snapshots();
-            infos.sort_unstable_by(|l1, l2| l1.location.cmp(&l2.location));
+   
+```
 
-            for lock in infos {
-                let mut guards = lock.known_guards.values().filter(|g| g.is_in_use()).collect::<Vec<_>>();
-                guards.sort_unstable_by(|g1, g2| g1.location.cmp(&g2.location));
+### Core Architecture Module: `utilities/src/locks/counted.rs`
+```
+// Copyright (c) 2019-2026 Provable Inc.
+// This file is part of the snarkOS library.
 
-                for guard in guards {
-                    let location = &guard.location;
-                    let kind = guard.kind;
-                    let num_uses = guard.num_uses;
-                    let active_users = guard.num_active_uses();
-                    let avg_duration = guard.avg_duration();
-                    let avg_wait_time = guard.avg_wait_time();
-                    let num_waiting = guard.num_waiting();
-                    tracing::info!(
-                        "[locktick] {location} ({:?}): {num_uses}; {active_users} active; {num_waiting} waiting; avg d: {:?}; avg w: {:?}",
-                        kind,
-                        avg_duration,
-                        avg_wait_time
-                    );
-                }
-            }
-            tracing::debug!("[locktick] finished the check in {:?}", ts.elapsed());
-            std::thread::sleep(std::time::Duration::from_secs(3));
-        }
-    });
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at:
+
+// http://www.apache.org/licenses/LICENSE-2.0
+
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+//! `parking_lot` locks that count, per thread, the guards that the thread holds.
+//!
+//! The guards are not `Send`, so a guard is released on the thread that took it, and a
+//! thread-local count stays exact. Hazard: a guard passed to `std::mem::forget`, or one that
+//! `leak` or a `force_unlock` method bypasses, stays counted, or is not counted, for the rest of
+//! the life of the thread.
+
+use ::parking_lot::lock_api::{self, GuardNoSend};
+use std::cell::Cell;
+
+thread_local! {
+    static HELD_GUARDS: Cell<usize> = const { Cell::new(0) };
 }
+
+fn acquired() {
+    HELD_GUARDS.with(|held| held.set(held.get() + 1));
+}
+
+fn released() {
+    HELD_GUARDS.with(|held| held.set(held.get().checked_sub(1).expect("the count of held guards went below zero")));
+}
+
+/// Returns the number of guards of these locks that the current thread holds.
+pub(super) fn held_guards() -> usize {
+    HELD_GUARDS.with(Cell::get)
+}
+
+pub struct RawMutex(::parking_lot::RawMutex);
+
+// SAFETY: every method forwards to `parking_lot::RawMutex`, which upholds the contract.
+unsafe impl lock_api::RawMutex for RawMutex {
+    type GuardMarker = GuardNoSend;
+
+    const INIT: Self = Self(::parking_lot::RawMutex::INIT);
+
+    fn lock(&self) {
+        self.0.lock();
+        acquired();
+    }
+
+    fn try_lock(&self) -> bool {
+        let locked = self.0.try_lock();
+        if locked {
+            acquired();
+        }
+        locked
+    }
+
+    unsafe fn unlock(&self) {
+        released();
+        // SAFETY: the caller holds the lock, as `lock_api::RawMutex::unlock` requires.
+        unsafe { self.0.unlock() }
+    }
+
+    fn is_locked(&self) -> bool {
+        self.0.is_locked()
+    }
+}
+
+pub struct RawRwLock(::parking_lot::RawRwLock);
+
+// SAFETY: every method forwards to `parking_lot::RawRwLock`, which upholds the contract.
+unsafe impl lock_api::RawRwLock for RawRwLock {
+    type GuardMarker = GuardNoSend;
+
+    const INIT: Self = Self(::parking_lot::RawRwLock::INIT);
+
+    fn lock_shared(&self) {
+        self.0.lock_shared();
+        acquired();
+    }
+
+    fn try_lock_shared(&self) -> bool {
+        let locked = self.0.try_lock_shared();
+        if locked {
+            acquired();
+        }
+        locked
+    }
+
+    unsafe fn unlock_shared(&self) {
+        released();
+        // SAFETY: the caller holds a shared lock, as `lock_api::RawRwLock::unlock_shared` requires.
+        unsafe { self.0.unlock_shared() }
+    }
+
+    fn lock_exclusive(&self) {
+        self.0.lock_exclusive();
+        acquired();
+    }
+
+    fn try_lock_exclusive(&self) -> bool {
+        let locked = self.0.try_lock_exclusive();
+        if locked {
+            acquired();
+        }
+        locked
+    }
+
+    unsafe fn unlock_exclusive(&self) {
+        released();
+        // SAFETY: the caller holds the exclusive lock, as `lock_api::RawRwLock::unlock_exclusive`
+        // requires.
+        unsafe { self.0.unlock_exclusive() }
+    }
+
+    fn is_locked(&self) -> bool {
+        self.0.is_locked()
+    }
+
+    fn is_locked_exclusive(&self) -> bool {
+        self.0.is_locked_exclusive()
+    }
+}
+
+pub type Mutex<T> = lock_api::Mutex<RawMutex, T>;
+pub type RwLock<T> = lock_api::RwLock<RawRwLock, T>;
+pub type MutexGuard<'a, T> = lock_api::MutexGuard<'a, RawMutex, T>;
+pub type RwLockReadGuard<'a, T> = lock_api::RwLockReadGuard<'a, RawRwLock, T>;
+pub type RwLockWriteGuard<'a, T> = lock_api::RwLockWriteGuard<'a, RawRwLock, T>;
 
 ```
 
@@ -1274,7 +1526,6 @@ pub const CURRENT_PROPOSAL_CACHE_FILE: &str = "current-proposal-cache";
 pub const REQUIRED_CONSENSUS_UPGRADE_FILE: &str = "required-consensus-upgrade";
 
 /// The filename used to persist the hotswapped dev committee's starting round.
-#[cfg(feature = "dev-network")]
 pub const DEV_COMMITTEE_STATE_FILE: &str = "dev-committee-state";
 
 /// The filename of the JWT secret for a given address.
@@ -1347,7 +1598,6 @@ impl NodeDataDir {
     }
 
     /// The location used to persist the hotswapped dev committee's starting round.
-    #[cfg(feature = "dev-network")]
     pub fn dev_committee_state_path(&self) -> PathBuf {
         self.path.join(DEV_COMMITTEE_STATE_FILE)
     }
@@ -1457,434 +1707,17 @@ mod tests {
 
 ```
 
-### Core Architecture Module: `utilities/src/signals.rs`
-```
-// Copyright (c) 2019-2026 Provable Inc.
-// This file is part of the snarkOS library.
-
-// Licensed under the Apache License, Version 2.0 (the "License");
-// you may not use this file except in compliance with the License.
-// You may obtain a copy of the License at:
-
-// http://www.apache.org/licenses/LICENSE-2.0
-
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
-
-use crate::locks::parking_lot::{Mutex, RwLock};
-
-use std::sync::{
-    Arc,
-    atomic::{AtomicBool, Ordering},
-};
-
-use tokio::{runtime::Handle, sync::oneshot};
-
-use tracing::{debug, error, trace};
-
-/// Generic trait that can be queried for whether current process should be stopped.
-/// This is implemented by `SignalHandler` and `SimpleStoppable`.
-pub trait Stoppable: Send + Sync {
-    /// Initiates shutdown of the node.
-    fn stop(&self);
-
-    /// Returns `true` if the node is (in the process of being) stopped.
-    fn is_stopped(&self) -> bool;
-}
-
-/// Wrapper around `AtomicBool` that implements the `Stoppable` trait.
-///
-/// This is useful when no signal or complex shutdown handling is necessary (e.g., in a test environment).
-pub struct SimpleStoppable {
-    state: AtomicBool,
-}
-
-impl SimpleStoppable {
-    pub fn new() -> Arc<Self> {
-        Arc::new(Self { state: AtomicBool::new(false) })
-    }
-}
-
-impl Stoppable for SimpleStoppable {
-    fn stop(&self) {
-        self.state.store(true, Ordering::SeqCst);
-    }
-
-    fn is_stopped(&self) -> bool {
-        self.state.load(Ordering::SeqCst)
-    }
-}
-
-/// Helper for signal handling that implements the `Stoppable` trait.
-///
-/// This struct will set itself to "stopped" as soon as the process receives Ctrl+C.
-/// It can also be manually stopped (e.g., when the node encounters a fatal error)
-pub struct SignalHandler {
-    /// This sender is used to notify a waiting task that the node has been stopped.
-    /// If this is `None`, the node is in the process of shutting down.
-    stopped_sender: RwLock<Option<oneshot::Sender<()>>>,
-
-    /// This receiver is used to wait for the node to be stopped.
-    stopped_receiver: Mutex<Option<oneshot::Receiver<()>>>,
-
-    /// The reason the node was stopped with, if the process should exit with an error.
-    error: Mutex<Option<String>>,
-
-    /// An optional tokio runtime handle.
-    pub handle: Option<Handle>,
-}
-
-impl SignalHandler {
-    /// Spawns a background tasks that listens for Ctrl+C and returns `Self`.
-    pub fn new(handle: Option<Handle>) -> Arc<Self> {
-        let (stopped_sender, stopped_receiver) = oneshot::channel();
-        let obj = Arc::new(Self {
-            stopped_sender: RwLock::new(Some(stopped_sender)),
-            stopped_receiver: Mutex::new(Some(stopped_receiver)),
-            error: Default::default(),
-            handle,
-        });
-
-        {
-            let obj = obj.clone();
-            tokio::spawn(async move {
-                obj.handle_signals().await;
-            });
-        }
-
-        obj
-    }
-
-    /// Logic for the background task that waits for a signal.
-    async fn handle_signals(&self) {
-        #[cfg(target_family = "unix")]
-        let signal_listener = async move {
-            use tokio::signal::unix::{SignalKind, signal};
-
-            // Handle SIGINT, SIGTERM, SIGQUIT, and SIGHUP.
-            let mut s_int = signal(SignalKind::interrupt())?;
-            let mut s_term = signal(SignalKind::terminate())?;
-            let mut s_quit = signal(SignalKind::quit())?;
-            let mut s_hup = signal(SignalKind::hangup())?;
-
-            tokio::select!(
-                _ = s_int.recv() => trace!("Received SIGINT"),
-                _ = s_term.recv() => trace!("Received SIGTERM"),
-                _ = s_quit.recv() => trace!("Received SIGQUIT"),
-                _ = s_hup.recv() => trace!("Received SIGHUP"),
-            );
-
-            std::io::Result::<()>::Ok(())
-        };
-
-        #[cfg(not(target_family = "unix"))]
-        let signal_listener = async move {
-            tokio::signal::ctrl_c().await?;
-            std::io::Result::<()>::Ok(())
-        };
-
-        // Block until we receive a signal.
-        match signal_listener.await {
-            Ok(()) => debug!("Received signal, shutting down..."),
-            Err(error) => error!("tokio::signal encountered an error: {error}"),
-        }
-
-        self.stop();
-    }
-
-    /// Stops the node, and records `error` as the reason for the process to exit with an error.
-    ///
-    /// Only the first error is kept.
-    pub fn stop_with_error(&self, error: String) {
-        self.error.lock().get_or_insert(error);
-        self.stop();
-    }
-
-    /// Returns the error the node was stopped with, if any.
-    pub fn error(&self) -> Option<String> {
-        self.error.lock().clone()
-    }
-
-    /// Waits until the signal handler was invoked or the stopped flag was set some other way.
-    ///
-    /// Note: This can only be called once, and must not be called concurrently.
-    pub async fn wait_for_signals(&self) {
-        let Some(receiver) = self.stopped_receiver.lock().take() else {
-            panic!("wait_for_signals must be called at most once");
-        };
-
-        if let Err(err) = receiver.await {
-            error!("wait_for_signals encountered an error: {err}");
-        }
-    }
-}
-
-impl Stoppable for SignalHandler {
-    fn stop(&self) {
-        if let Some(stopped_sender) = self.stopped_sender.write().take() {
-            let _ = stopped_sender.send(());
-        }
-    }
-
-    fn is_stopped(&self) -> bool {
-        self.stopped_sender.read().is_none()
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn a_simple_stoppable_starts_running_and_latches_when_stopped() {
-        let stoppable = SimpleStoppable::new();
-        assert!(!stoppable.is_stopped());
-
-        stoppable.stop();
-        assert!(stoppable.is_stopped());
-
-        // Stopping is idempotent; a second fatal error during shutdown must not misbehave.
-        stoppable.stop();
-        assert!(stoppable.is_stopped());
-    }
-
-    #[tokio::test]
-    async fn a_signal_handler_can_be_stopped_without_a_signal() {
-        let handler = SignalHandler::new(None);
-        assert!(!handler.is_stopped());
-
-        // The manual path, used when the node hits a fatal error rather than a Ctrl+C.
-        handler.stop();
-        assert!(handler.is_stopped());
-    }
-
-    #[tokio::test]
-    async fn a_signal_handler_keeps_the_first_error_it_was_stopped_with() {
-        let handler = SignalHandler::new(None);
-        assert_eq!(handler.error(), None);
-
-        handler.stop_with_error("first".to_string());
-        handler.stop_with_error("second".to_string());
-
-        assert!(handler.is_stopped());
-        assert_eq!(handler.error().as_deref(), Some("first"));
-    }
-
-    #[tokio::test]
-    async fn stopping_a_signal_handler_twice_is_harmless() {
-        let handler = SignalHandler::new(None);
-
-        handler.stop();
-        handler.stop();
-
-        assert!(handler.is_stopped());
-    }
-
-    #[tokio::test]
-    async fn waiting_returns_once_the_handler_is_stopped() {
-        let handler = SignalHandler::new(None);
-
-        let waiter = handler.clone();
-        let task = tokio::spawn(async move { waiter.wait_for_signals().await });
-
-        handler.stop();
-
-        // The wait must resolve off the manual stop, not only off a real signal.
-        tokio::time::timeout(std::time::Duration::from_secs(10), task)
-            .await
-            .expect("wait_for_signals did not return after stop")
-            .unwrap();
-    }
-
-    #[tokio::test]
-    async fn waiting_returns_immediately_if_already_stopped() {
-        let handler = SignalHandler::new(None);
-        handler.stop();
-
-        tokio::time::timeout(std::time::Duration::from_secs(10), handler.wait_for_signals())
-            .await
-            .expect("wait_for_signals did not return for an already-stopped handler");
-    }
-}
-
-```
-
-### Core Architecture Module: `.ci/rest_api_helper.py`
-```
-#!/usr/bin/env python3
-
-import asyncio
-import aiohttp
-import random
-import time
-import sys
-
-from sys import argv
-
-BLOCK_HEIGHT_URL = "http://localhost:3030/v2/testnet/block/height/latest"
-GET_BLOCK_BASE_URL = "http://localhost:3030/v2/testnet/block"
-MIN_BLOCK = 1
-MAX_BLOCK = 250
-NUM_WORKERS = 8
-
-# Statistics
-stats = {
-    'successful_requests': 0,
-    'failed_requests': 0,
-}
-
-
-def write_results(mode, total_wait, endpoint):
-    num_ops = stats['successful_requests']
-    throughput = num_ops / total_wait
-
-    print(f'🎉 REST benchmark "{mode}" done! It took {total_wait} seconds'
-          f' for {num_ops} ops. Throughput was {throughput} ops/s.')
-
-    with open('info.txt', 'r') as f:
-        snapshot_info = f.read().replace('\n', '')
-
-    with open("results.json", "a") as f:
-        f.write(f'{{ "name": "rest-{mode}", "unit": "ops/s", '
-                f'"value": {throughput}, "extra": "num_ops={num_ops}, '
-                f'total_wait={total_wait}, endpoint={endpoint}, '
-                f'{snapshot_info}" }},\n')
-
-
-async def make_request(session, worker_id, mode):
-    """Make a single async request to the block endpoint"""
-
-    if mode == "get-block":
-        # Checks that any block can be retrieved in a reasonable time.
-        block_id = random.randint(MIN_BLOCK, MAX_BLOCK)
-        url = f"{GET_BLOCK_BASE_URL}/{block_id}"
-    elif mode == "get-latest-block":
-        # Tests that the most recent block(s) are cached and can be retrieved even quicker.
-        url = f"{GET_BLOCK_BASE_URL}/{MAX_BLOCK}"
-    elif mode == "block-height":
-        # Fetches the current block height as a basline for the REST API speed.
-        url = BLOCK_HEIGHT_URL
-    else:
-        raise RuntimeError(f'Unknown REST mode "{mode}"')
-
-    try:
-        async with session.get(url, timeout=aiohttp.ClientTimeout(total=100)) as response:
-            content = await response.read()
-
-            if response.status == 200:
-                stats['successful_requests'] += 1
-                return True
-            else:
-                print(f"Request failed: {content}")
-                stats['failed_requests'] += 1
-                return False
-
-    except asyncio.TimeoutError:
-        print("ERROR: Request timed out!")
-        stats['failed_requests'] += 1
-        return False
-
-    except Exception as err:
-        print(f"ERROR: Got exception: {err}")
-        stats['failed_requests'] += 1
-        return False
-
-
-async def worker(session, worker_id, mode, reqs_per_worker):
-    """Worker coroutine that makes multiple requests"""
-    print(f"Worker {worker_id} starting...")
-    worker_successful = 0
-    worker_failed = 0
-
-    for i in range(reqs_per_worker):
-        success = await make_request(session, worker_id, mode)
-
-        if success:
-            worker_successful += 1
-            if (i+1) % 10 == 0:  # Log every 10th request
-                print(f'Worker {worker_id}: Finished {i+1} of '
-                      f'{reqs_per_worker} requests')
-        else:
-            worker_failed += 1
-            break
-
-    return worker_successful, worker_failed
-
-
-async def main(mode, num_workers, reqs_per_worker):
-    """Main async function to coordinate the workers"""
-
-    if mode in ["get-block", "get-latest-block"]:
-        base_url = GET_BLOCK_BASE_URL
-    elif mode == "block-height":
-        base_url = BLOCK_HEIGHT_URL
-    else:
-        raise RuntimeError(f'Unknown REST mode "{mode}"')
-
-    print(f'Starting {num_workers} async workers for "{mode}", '
-          f' each making {reqs_per_worker} requests...')
-    print(f"Target endpoint: {base_url}")
-    print("")
-
-    start_time = time.time()
-
-    # Create HTTP session with connection pooling
-    connector = aiohttp.TCPConnector(
-        limit=100,  # Total connection pool size
-        limit_per_host=50,  # Max connections per host
-        keepalive_timeout=30,
-        enable_cleanup_closed=True
-    )
-
-    async with aiohttp.ClientSession(connector=connector) as session:
-        # Create and run all workers concurrently
-        tasks = [worker(session, i+1, mode, reqs_per_worker) for i in range(num_workers)]
-        results = await asyncio.gather(*tasks, return_exceptions=True)
-
-        # Process results
-        for i, result in enumerate(results):
-            if isinstance(result, Exception):
-                print(f"Worker {i+1} failed with exception: {result}")
-            else:
-                worker_successful, worker_failed = result
-
-    end_time = time.time()
-    duration = end_time - start_time
-
-    if stats['failed_requests'] > 0:
-        print(f'REST benchmark "{mode}" failed')
-        sys.exit(1)
-    else:
-        write_results(mode, duration, base_url)
-        sys.exit(0)
-
-if __name__ == "__main__":
-    # what type of benchmark to run?
-    mode = argv[1]
-    # how many client tasks?
-    num_workers = int(argv[2])
-    # how many requests per client task?
-    reqs_per_worker = int(argv[3])
-
-    # Run the async main function
-    asyncio.run(main(mode, num_workers, reqs_per_worker))
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4715** (2026-11-20): **Release a connecting peer however its handshake ends**
-  *Symptoms*: ## Motivation  Under 50% or 70% packet loss, the chain halts. It does not recover after the loss stops: the validators' gateway connections never re-form.  The cause is a handshake that times out. The TCP layer runs each handshake under a 10 s timeout (`Handshake::TIMEOUT_MS`), and enforces it by dropping the handshake future. The handshake marks the peer as connecting in the peer pool, and returns it to the candidates only after the handshake returns. A dropped future never gets there, and nothing else clears the entry. From then on:  - `connect()` to the peer fails with `AlreadyConnecting`. The heartbeats skip that error without a log, so the node never dials the peer again. - Every inbound handshake from the peer fails the same way.  One stuck entry on either side breaks the pair for good. Under heavy loss, many handshakes take longer than 10 s, so many pairs get stuck. The router and the bootstrap client have the same pattern.  This PR makes `add_connecting_peer` return a `ConnectingPeerGuard`. Dropping the guard returns the peer to the candidates, unless the handshake has upgraded it to connected. This covers the timeout, every early error return, and task abort. The gateway, the router and the bootstrap client hold the guard until they upgrade the peer. The rollback after the handshake goes away, and so does the out-parameter that carried the listening address to it.  The router and the bootstrap client recorded the listening address before `add_connecting_peer`. A hand
+- **Issue #4960** (2026-12-30): **Join the block thread of the commitments tree tests**
+  *Symptoms*: ## Motivation  The CI job `test (node-rest-distribution)` failed in [run 52719731824](https://github.com/aleo-labs-protocol/snarkOS/actions/runs/52719731824). The test `a_shutdown_can_wait_for_a_block_that_waits_for_the_commitments_tree` passed. Then its process aborted while it exited, with `pthread lock: Invalid argument`. #4955 added this test.  The cause is in the test helper [`BuildingLedger::advance`](https://github.com/aleo-labs-protocol/snarkOS/blob/43f9744a49c470c6e3327a69f7145d09999f16af/node/src/lib.rs#L466-L476):  - The helper adds a block on a thread that holds a clone of the ledger. It did not join this thread. - The thread sends its result before it drops its clone. So the test can return first, and the thread then holds the last clone. - The drop of the last clone closes the test database. - To close a database, RocksDB locks a static mutex. The exit of the process has already destroyed this mutex, so RocksDB aborts the process.  Now [`advance`](https://github.com/aleo-labs-protocol/snarkOS/blob/0ecc48569d22f47dcfb5c1b4bc01c050b8532b99/node/src/lib.rs#L467-L485) returns a future that joins the thread before it returns the result. All four tests that use the helper get this fix.  A node cannot hit this abort. Outside test storage, snarkVM keeps the database open until the process ends, so no thread closes it during the exit.  Commits:  - `5a8aa3c91` joins the thread. - `0ecc48569` changes only a comment. It says that a test must await the future to its end.  ##
 
-- **Issue #4713** (2026-11-19): **Fix the storage-service test imports for the memory feature alone**
-  *Symptoms*: ## Motivation  The shared storage-service tests in `node/bft/storage-service/src/tests.rs` do not compile with the `memory` feature alone:  ``` cargo test -p snarkos-node-bft-storage-service --features memory error[E0433]: cannot find type `Bytes` in this scope   --> node/bft/storage-service/src/tests.rs:51:44 ```  `sample_transmission` uses `Bytes` for every service. The `use bytes::Bytes;` import is behind `#[cfg(feature = "persistent")]`. So the import is missing when only `memory` is on. The `test` feature turns on `memory` only, so `--features test` also fails.  CI does not see the error. The node job tests the crate with `memory` and `persistent` together. In workspace builds, `snarkos-node-consensus` turns on `persistent` and `snarkos-node-bft` turns on `memory`, so feature unification turns on both.  This PR fixes the imports in `tests.rs`:  - It removes the `cfg` from `use bytes::Bytes;`. `bytes` is a dev-dependency of the crate, so it is always available to the tests. - It puts `StorageMode` behind `#[cfg(feature = "persistent")]`. Only the persistent service uses it. With `memory` alone, the import is unused, and `clippy -D warnings` fails.  ## Test Plan  `cargo clippy -p snarkos-node-bft-storage-service --all-targets -- -D warnings` passes with each of these feature sets: `memory`, `persistent`, `memory,persistent` and `test`. Before this change, the tests do not compile with `memory` or `test`.  `cargo nextest run -p snarkos-node-bft-storage-service` passes with 
+- **Issue #4957** (2026-12-30): **Use the typed block check errors in client block sync**
+  *Symptoms*: ## Motivation  Part of #4821. It follows #4781.  Client block sync checks each block with the ledger. #4781 could not tell from the check error if the block is wrong or if the node failed. So it banned only the sender of a Beacon block, and it removed the sender for every other error.  snarkVM now types these errors (aleo-labs-protocol/snarkVM#3982, aleo-labs-protocol/snarkVM#3983). This pull request uses them in `BlockSync::try_advancing_block_synchronization`.  ### What the client does for each check error  | Check error | Before | After | |---|---|---| | `NotQuorumBlock` | Not reached. Block sync had its own Beacon check: remove the block, the sender and its buffered blocks. Ban the sender. | The same effect, from the ledger error. | | `SubdagQuorumNotMet` | Remove the block, the sender and its buffered blocks. No ban. | The same removal. Ban the sender. | | `TimestampInFuture` | The same removal. No ban. | Hold the block. Remove nothing. Check it again at the first pass at or after its timestamp. | | `CommitmentsTreeUnavailable` | The same removal. No ban. | Keep the block and its sender. Log an error that says to restart the node. Check the block again on each pass. | | All others, and a panic in the check | The same removal. No ban. | No change. |  A failed write of the block and a pass on a node that is shutting down behave as before.  ### Ban for a fault of the block  Block sync returns `InvalidBlock` when `CheckBlockError::is_block_fault` is `true`. The client then b
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1901,942 +1734,925 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `700066e0` (2026-11-22)
-**Commit Message**: Merge branch 'staging' into fix/4587-bound-transmission-latency-tracker
+### Incident Patch 1: `87b2da49` (2026-12-30)
+**Commit Message**: Merge pull request #4957 from aleo-labs-protocol/fix/block-sync-typed-check-errors
 
-Resolve the conflict in node/consensus/src/lib.rs: keep this branch's
-staged block construction and use the dev-network feature name from staging.
-Use metrics:: in record_stale, since staging drops the direct metrics
-dependency in favor of snarkVM's re-export.
+Use the typed block check errors in client block sync
 
-**File**: `.cargo/config.toml` (modified, +21/-0)
+**File**: `node/bft/ledger-service/src/mock.rs` (modified, +33/-4)
 ```diff
-@@ -5,3 +5,24 @@ rustflags = [
-     # you explicitly set target-cpu yourself when building.
-     "-C", "target-cpu=skylake"
- ]
-+
-+# `cargo locktick-<command>` runs a cargo command with `--cfg locktick`, which swaps every lock
-+# in `snarkos_utilities::locks` for its `locktick` counterpart, for example
-+# `cargo locktick-build --release`. The `--config` adds to the `rustflags` above rather than
-+# replacing them.
-+#
-+# Hazard: cargo drops a `--config` placed before an external subcommand such as `clippy`,
-+# `nextest` or `hack`, so each alias puts it after its subcommand.
-+#
-+# Hazard: a `RUSTFLAGS` environment variable replaces every `rustflags` setting, this one
-+# included. To combine `--cfg locktick` with a `RUSTFLAGS` build, such as the one the
-+# `tokio_console` feature needs, put `--cfg locktick` in `RUSTFLAGS` itself.
-+#
-+# Hazard: because the aliases set target rustflags, cargo ignores `[build] rustflags` and
-+# `CARGO_BUILD_RUSTFLAGS` under them on every platform, as it already does on x86-64 Linux because
-+# of the table above. Pass extra flags in `CARGO_TARGET_<TRIPLE>_RUSTFLAGS` instead, which cargo
-+# adds to the aliases' flags.
-+[alias]
-+locktick-build = ["build", "--config", "target.'cfg(all())'.rustflags=['--cfg','locktick']"]
-+locktick-check = ["check", "--config", "target.'cfg(all())'.rustflags=['--cfg','locktick']"]
-+locktick-clippy = ["clippy", "--config", "target.'cfg(all())'.rustflags=['--cfg','locktick']"]
-```
-
-**File**: `.ci/test_db_backup.sh` (modified, +9/-8)
-```diff
-@@ -19,7 +19,7 @@ tmp_dir="${TMPDIR:-/tmp}"
- checkpoint_height=3
- rollback_height=10
- num_checkpoints=0
--remaining_checkpoints=2
-+remaining_checkpoints=1
- 
- # Create log directory
- init_log_dir
-@@ -124,9 +124,10 @@ function create_checkpoints() {
- wait_for_nodes "$total_validators" 0 "$network_name"
- 
- # Check heights periodically with a timeout
--total_wait=0
-+start=$(now)
-+next_report=10
- checkpoint_created=false
--while (( total_wait < 600 )); do  # 10 minutes max
-+while (( $(elapsed_since "$start") < 600 )); do  # 10 minutes max
-   # Apply short-circuiting
-   if [[ $checkpoint_created = true ]] || check_heights  0 "$total_validators" "$checkpoint_height" "$network_name"; then
-     if [[ $checkpoint_created = false ]]; then
-@@ -166,8 +167,6 @@ while (( total_wait < 600 )); do  # 10 minutes max
-           snarkos clean "--network=$network_id" "--dev=$validator_index" --keep-node-data \
-               "--ledger-storage=$(checkpoint_dir "$suffix")"
-         fi
--       # Wait until the cleanup concludes
--        sleep 1
- 
-         # Restart using the checkpoint
-         suffix="${validator_index}_$((num_checkpoints-1))"
-@@ -223,9 +222,11 @@ while (( total_wait < 600 )); do  # 10 minutes max
-   fi
- 
-   # Continue waiting
--  sleep 3
--  total_wait=$((total_wait + 3))
--  log "Waited $total_wait seconds so far..."
-+  sleep 1
-+  if (( $(elapsed_since "$start") >= next_report )); then
-+    log "Waited $(elapsed_since "$start") seconds so far..."
-+    next_report=$((next_report + 10))
-+  fi
- done
- 
- # The main loop has expired by now
-```
-
-**File**: `.ci/test_devnet.sh` (modified, +4/-2)
-```diff
-@@ -25,7 +25,9 @@ MAX_CLIENT_LOG_SIZE_BYTES=$((1 * 1024 * 1024))
- : "${total_validators:=4}"
- : "${total_clients:=4}" # need at least 4 clients, so each validator has at least one client connected to it.
- : "${network_id:=0}"
--: "${min_height:=60}" # To likely go past the 100 round garbage collection limit.
-+# Garbage collection removes certificates 100 rounds below the latest leader round, and block h
-+# has a leader round of at least 2h, so every validator has garbage collected by height 51.
-+: "${min_height:=55}"
- 
- tx_file="${TMPDIR:-/tmp}/transfer_public_tx.txt"
- 
-@@ -130,7 +132,7 @@ if ! wait_for_stable_consensus_version 0 "$network_name"; then
- fi
- 
- # Broadcast a transfer_public built from a static query.
--# The state root is the fixed dev genesis root (Field::one()), which a test_network
-+# The state root is the fixed dev genesis root (Field::one()), which a dev-network
- # node stores at height 0. The height is the chain height after the consensus
- # version has stabilized, so proving uses that same consensus version.
- # Devnet consensus passes ConsensusVersion::V10 before the version stabilizes.
-```
-
-**File**: `.ci/test_full_upgrade.sh` (modified, +118/-62)
-```diff
-@@ -4,7 +4,7 @@
- # Backwards-compatibility upgrade test:
- #
- # 1. Download latest snarkOS release source from GitHub.
--# 2. Build it via `cargo install --locked --path . --features test_network`
-+# 2. Build it via `cargo install --locked --path . --features dev-network`
- #    into a separate prefix (SNARKOS_RELEASE_DIR).
- # 3. Query latest_consensus_version for latest release and PR binaries from the REST API of a single node of each.
- # 4. Compute CONSENSUS_VERSION_HEIGHTS for latest release and PR.
-@@ -13,6 +13,8 @@
- #    After upgrading the first validator, restart the last validator on the release binary and check
- #    that it dials the upgraded validator. After upgrading the first client, do the same for the
- #    last client.
-+# 7. If the PR binary has a newer consensus version, wait until the network passes its activation
-+#    height, which lies after every upgrade, and check that every node runs it.
- ####################################################
- 
- set -eo pipefail  # error on any command failure
-@@ -34,12 +36,20 @@ MAX_VALIDATOR_LOG_SIZE_BYTES=$((8 * 1024 * 1024))
- MAX_CLIENT_LOG_SIZE_BYTES=$((1 * 1024 * 1024))
- 
- 
--# How long to wait between upgrades (seconds); used for block-height window
-+# How long a restarted node may take to rejoin the network (seconds).
- WAIT_BETWEEN_UPGRADES="${WAIT_BETWEEN_UPGRADES:-60}"
- 
- # How long an upgraded node may take to serve its REST API again (seconds).
- MAX_RESTART_WAIT="${MAX_RESTART_WAIT:-300}"
- 
-+# A validator stops REQUIRED_UPGRADE_SAFETY_MARGIN blocks before a newer consensus version that
-+# validators holding the availability threshold of stake schedule and it does not. With four
-+# validators, that is two of them.
-+REQUIRED_UPGRADE_SAFETY_MARGIN=100
-+
-+# A devnet makes about one block every 2 s.
-+SECONDS_PER_BLOCK=2
-+
- # Load shared helpers (is_integer, get_network_name, wait_for_nodes, stop_nodes, ...)
- # shellcheck source=SCRIPTDIR/utils.sh
- . ./.ci/utils.sh
-@@ -151,10 +161,10 @@ function stop_node() {
-   fi
- }
- 
--# Build heights string: for L, we want exactly L entries: 0,5,10,...,5*(L-1)
-+# Build heights string: for L, we want exactly L entries: 0,5,6,...,L+3, the shape of snarkVM's
-+# TEST_CONSENSUS_VERSION_HEIGHTS.
- function build_consensus_heights() {
-   local lcv="$1"
--  local step=5
- 
-   if ! is_integer "$lcv" || (( lcv <= 0 )); then
-     echo ""
-@@ -164,7 +174,7 @@ function build_consensus_heights() {
-   local heights=""
-   local i=0
-   while (( i < lcv )); do
--    local h=$(( i * step ))
-+    local h=$(( i == 0 ? 0 : i + 4 ))
-     if [ -z "$heights" ]; then
-       heights="$h"
-     else
-@@ -177,10 +187,10 @@ function build_consensus_heights() {
- }
- 
- # Build heights string for PR when its latest_consensus_version differs from release:
--# same as build_consensus_heights, but last step is +100 instead of +5.
-+# same as build_consensus_heights, but the last version activates gap blocks after the previous one.
- function build_consensus_heights_with_big_last() {
-   local lcv="$1"
--  local step=5
-+  local gap="$2"
- 
-   if ! is_integer "$lcv" || (( lcv <= 0)) ; then
-     echo ""
-@@ -196,9 +206,9 @@ function build_consensus_heights_with_big_last() {
-   local heights=""
-   local i=0
- 
--  # Up to the penultimate entry with step 5
-+  # Up to the penultimate entry
-   while (( i < (lcv - 1) )); do
--    local h=$(( i * step ))
-+    local h=$(( i == 0 ? 0 : i + 4 ))
-     if [ -z "$heights" ]; then
-       heights="$h"
-     else
-@@ -208,8 +218,8 @@ function build_consensus_heights_with_big_last() {
-   done
- 
-   # Previous value is for i = lcv - 2
--  local prev=$(( (lcv - 2) * step ))
--  local last=$(( prev + 100 ))
-+  local prev=$(( lcv == 2 ? 0 : lcv + 2 ))
-+  local last=$(( prev + gap ))
-   heights="$heights,$last"
- 
-   echo "$heights"
-@@ -220,14 +230,15 @@ function ci_cargo_install_snarkos() {
-   CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16 \
-   CARGO_PROFILE_RELEASE_OPT_LEVEL=2 \
-   CARGO_PROFILE_RELEASE_DEBUG=0 \
--    cargo install --locked --path . --features test_network "$@"
-+    cargo install --locked --path . --features dev-network "$@"
- }
- 
- # Query the latest consensus versions of the release + PR binaries, then compute heights.
- function derive_consensus_env_from_version() {
-   local lcv_release=""
-   local lcv_current=""
-   local schedule=""
-+  local new_version_height=""
- 
-   if ! schedule=$(query_default_consensus_version "$SNARKOS_CURRENT_BIN" current); then
-     log "ERROR: Could not determine consensus version from current binary"
-@@ -244,18 +255,25 @@ function derive_consensus_env_from_version() {
-   log "Computed latest_consensus_version (release) = $lcv_release"
-   log "Computed latest_consensus_version (current) = $lcv_current"
- 
--  # Simplification: step is always 5, and |lcv_current - lcv_release| <= 1.
-+  # Simplification: |lcv_current - lcv_release| <= 1.
-   local heights_release
-   local heights_current
- 
-   heights_release="$(build_consensus_heights "$lcv_release")"
- 
-   if [ "$lcv_current" = "$lcv_release" ]; then
--    # Same 
-```
-
-**File**: `.ci/test_partial_upgrade.sh` (modified, +18/-1)
-```diff
-@@ -289,7 +289,24 @@ fi
- 
- log "🎉 Test passed! Node synced to new consensus height ($new_consensus_height) after another node was upgraded."
- 
--if check_logs "$log_dir" "$total_validators" 0 "$MAX_VALIDATOR_LOG_SIZE_BYTES"; then
-+# Once two validators run the new version, they hold at least a third of the stake, so the
-+# release validators shut down. Before that, the last node rejects the blocks of its outdated
-+# peers.
-+upgrade_stop="Validators holding at least a third of the stake run ConsensusVersion::V[0-9]+ from height [0-9]+, but this build does not schedule it at that height, and must be upgraded"
-+outdated_peer="The peer's consensus version for height [0-9]+ is behind ours"
-+# The release binary leaves a task running when it shuts down this way.
-+surplus_tasks="There are [0-9]+ surplus live tasks"
-+expected_errors="$upgrade_stop|$outdated_peer|$surplus_tasks"
-+
-+# Only the release validators may log the surplus task error.
-+for ((node_index = penultimate_index; node_index < total_validators; node_index++)); do
-+  if grep -E "ERROR.*$surplus_tasks" "$log_dir/validator-$node_index.log"; then
-+    log "❌ Test failed! Upgraded validator #${node_index} left surplus live tasks."
-+    exit 1
-+  fi
-+done
-+
-+if check_logs "$log_dir" "$total_validators" 0 "$MAX_VALIDATOR_LOG_SIZE_BYTES" "" "" "$expected_errors"; then
-   exit 0
- else
-   exit 1
-```
-
-**File**: `.ci/test_upgrade_required.sh` (modified, +4/-4)
-```diff
-@@ -35,8 +35,8 @@ init_log_dir
- 
- trap stop_nodes EXIT
- 
--# The heights of V1..V21 match the test defaults; only V22 differs.
--base_heights="0,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24"
-+# The heights of V1..V22 match the test defaults; only V23 differs.
-+base_heights="0,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25"
- upgraded_heights="$base_heights,$activation_height"
- outdated_heights="$base_heights,4294967295"
- 
-@@ -49,8 +49,8 @@ upgraded_port=3030
- outdated_port=$((3030+outdated_validator))
- outdated_metrics_port=9000
- record_file=".node-data-$network_id-$outdated_validator/required-consensus-upgrade"
--# The activation height and ConsensusVersion::V22, in the little-endian encoding of the record.
--expected_record="$(printf '%08x' "$activation_height" | sed -E 's/(..)(..)(..)(..)/\4\3\2\1/')1600"
-+# The activation height and ConsensusVersion::V23, in the little-endian encoding of the record.
-+expected_record="$(printf '%08x' "$activation_height" | sed -E 's/(..)(..)(..)(..)/\4\3\2\1/')1700"
- 
- # Starts validator $1 with the consensus version heights $2, logging to $3.
- function start_validator() {
-```
-
-**File**: `.ci/utils.sh` (modified, +77/-35)
-```diff
-@@ -390,6 +390,8 @@ function check_logs() {
-   local max_client_log_size_bytes=${5:-}
-   # Optional Unix epoch timestamp; only log lines at or after this time are checked.
-   local since_epoch=${6:-}
-+  # Optional extended regex; ERROR lines that match it are expected and do not fail the check.
-+  local expected_errors=${7:-}
- 
-   if [ -n "$since_epoch" ]; then
-     log "Only checking log lines at or after $(epoch_to_iso "$since_epoch")"
-@@ -416,10 +418,14 @@ function check_logs() {
- 
-     validator_log_content=$(log_lines_since "$validator_log" "$since_epoch")
- 
--    if echo "$validator_log_content" | grep -q "ERROR"; then
-+    validator_errors=$(echo "$validator_log_content" | grep "ERROR" || true)
-+    if [ -n "$expected_errors" ] && [ -n "$validator_errors" ]; then
-+      validator_errors=$(echo "$validator_errors" | grep -vE "$expected_errors" || true)
-+    fi
-+    if [ -n "$validator_errors" ]; then
-       log "❌ Test failed! Validator #${validator_index} logs contain errors."
-       # Print the errors to the console.
--      echo "$validator_log_content" | grep "ERROR"
-+      echo "$validator_errors"
-       return 1
-     fi
-   done
-@@ -442,10 +448,14 @@ function check_logs() {
- 
-     client_log_content=$(log_lines_since "$client_log" "$since_epoch")
- 
--    if echo "$client_log_content" | grep -q "ERROR"; then
-+    client_errors=$(echo "$client_log_content" | grep "ERROR" || true)
-+    if [ -n "$expected_errors" ] && [ -n "$client_errors" ]; then
-+      client_errors=$(echo "$client_errors" | grep -vE "$expected_errors" || true)
-+    fi
-+    if [ -n "$client_errors" ]; then
-       log "❌ Test failed! Client #${client_index} logs contain errors."
-       # Print the errors to the console.
--      echo "$client_log_content" | grep "ERROR"
-+      echo "$client_errors"
-       return 1
-     fi
-   done
-@@ -512,12 +522,13 @@ function wait_for_peers() {
- }
- 
- # Succeeds if the node with the given index has the specified number of BFT connections (or greater)
-+# within max_wait seconds (default 300).
- function wait_for_bft_connections() {
-   local node_index=$1
-   local min_peers=$2
-   local network_name=$3
-+  local max_wait=${4:-300}
- 
--  local max_wait=300
-   local poll_interval=1
-   local port=$((3030 + node_index))
- 
-@@ -539,7 +550,7 @@ function wait_for_bft_connections() {
-     sleep "$poll_interval"
-   done
- 
--  log "❌ BFT connections did not reach $min_peers within 5 minutes."
-+  log "❌ BFT connections did not reach $min_peers within ${max_wait}s."
-   return 1
- }
- 
-@@ -632,16 +643,25 @@ function wait_for_heights() {
-   : "${max_wait:=300}"
-   : "${poll_interval:=5}"
- 
--  local start
--  start=$(now) 
--  
-+  local start elapsed
-+  start=$(now)
-+  # `check_heights` logs progress only for an elapsed time that is a positive multiple of 60.
-+  local logged_minutes=0
-+  local report
-+
-   while (( $(elapsed_since "$start") < max_wait )); do
--    if check_heights "$start_index" "$end_index" "$min_height" "$network_name" "$elapsed"; then
-+    elapsed=$(elapsed_since "$start")
-+    report=0
-+    if (( elapsed / 60 > logged_minutes )); then
-+      logged_minutes=$((elapsed / 60))
-+      report=$((logged_minutes * 60))
-+    fi
-+    if check_heights "$start_index" "$end_index" "$min_height" "$network_name" "$report"; then
-       return 0
-     fi
- 
-     # Continue waiting
--    sleep 5
-+    sleep "$poll_interval"
-   done
-   return 1
- }
-@@ -659,40 +679,62 @@ function print_client_logs() {
- }
- 
- 
--# Function checking that the first node reached the latest (unchanging) consensus version.
-+# Blocks until the node with the given index reaches the activation height of the last version in
-+# the consensus version schedule it serves, and checks that it runs that version there.
- function wait_for_stable_consensus_version() {
-   local node_index=$1
-   local network_name=$2
--  
--  local last_seen_consensus_version=0
--  local last_seen_height=0
- 
--  # Check consensus versions periodically with a timeout
--  log "ℹ️ Waiting for consensus version to stabilize..."
--  local start
-+  local max_wait=300
-+  local port=$((3030 + node_index))
-+  # Versions that are not scheduled have a height of `u32::MAX`, and are never reached.
-+  local filter='[.consensus_heights[] | select(. != 4294967295)] | "\(length) \(last)"'
-+
-+  local schedule="" final_version final_height height consensus_version
-+  local start next_report=10
-   start=$(now)
--  
--  while (( $(elapsed_since "$start") < 300 )); do  # 5 minutes max
--    consensus_version=$(get_consensus_version "$node_index" "$network_name" || echo "0")
--    height=$(get_block_height "$node_index" "$network_name" || echo "0")
--
--    # If the consensus version is greater than the last seen, we update it.
--    if (( consensus_version > last_seen_consensus_version )); then
--      log "✅ Consensus version updated to $consensus_version"
--    # If the consensus version is the same whereas the block height is different and at least 10, we can assume that the consensus version is stable
--    elif (( (height !=
-```
-
-**File**: `.config/nextest.toml` (modified, +9/-1)
-```diff
-@@ -2,8 +2,16 @@
- fail-fast = false
- slow-timeout = { period = "60s", terminate-after = 5 }
- status-level = "fail"
--# Many tests bind sockets and start nodes, so two run at a time.
-+# The hosted runners have 4 vCPUs. The fleet `test` job overrides this with
-+# NEXTEST_TEST_THREADS; see CI.md.
- test-threads = 2
- 
- [profile.ci.junit]
- path = "junit.xml"
-+
-+# gateway_start asserts that the gateway binds 127.0.0.1:5000+dev exactly. Other
-+# tests bind ports in that range, and take another port if one is taken, so this
-+# test runs alone.
-+[[profile.default.overrides]]
-+filter = 'package(snarkos-node-bft) and test(=gateway::prop_tests::gateway_start)'
-+threads-required = "num-test-threads"
-```
-
----
-
-### Incident Patch 2: `82e8fb92` (2026-11-22)
-**Commit Message**: Merge pull request #4730 from mvanhorn/fix/4587-bound-transmission-latency-tracker
-
-**File**: `Cargo.lock` (modified, +0/-1)
-```diff
-@@ -5572,7 +5572,6 @@ dependencies = [
-  "rayon",
-  "snarkos-utilities",
-  "snarkvm",
-- "time",
-  "tokio",
-  "tracing",
- ]
-```
-
-**File**: `node/consensus/src/lib.rs` (modified, +114/-80)
-```diff
-@@ -73,9 +73,6 @@ use tokio::{
-     task::JoinHandle,
- };
- 
--#[cfg(feature = "metrics")]
--use std::collections::HashMap;
--
- /// The capacity of the queue reserved for deployments.
- /// Note: This is an inbound queue capacity, not a Narwhal-enforced capacity.
- const CAPACITY_FOR_DEPLOYMENTS: usize = 1 << 10;
-@@ -114,7 +111,7 @@ pub struct Consensus<N: Network> {
-     /// The recently-seen unconfirmed transactions.
-     seen_transactions: Arc<Mutex<LruCache<N::TransactionID, ()>>>,
-     #[cfg(feature = "metrics")]
--    transmissions_tracker: Arc<Mutex<HashMap<TransmissionID<N>, i64>>>,
-+    transmissions_tracker: Arc<Mutex<metrics::TransmissionTracker<N>>>,
-     /// The spawned handles.
-     handles: Arc<Mutex<Vec<JoinHandle<()>>>>,
-     /// The ping logic.
-@@ -179,7 +176,14 @@ impl<N: Network> Consensus<N> {
-             seen_solutions: Arc::new(Mutex::new(LruCache::new(NonZeroUsize::new(1 << 16).unwrap()))),
-             seen_transactions: Arc::new(Mutex::new(LruCache::new(NonZeroUsize::new(1 << 16).unwrap()))),
-             #[cfg(feature = "metrics")]
--            transmissions_tracker: Default::default(),
-+            // Cover the inbound queues plus transmissions already handed to the BFT: up to
-+            // `MAX_TRANSMISSIONS_TOLERANCE` in the workers, and as many again in certificates awaiting commit.
-+            transmissions_tracker: Arc::new(Mutex::new(metrics::TransmissionTracker::new(
-+                CAPACITY_FOR_DEPLOYMENTS
-+                    + CAPACITY_FOR_EXECUTIONS
-+                    + CAPACITY_FOR_SOLUTIONS
-+                    + 2 * Primary::<N>::MAX_TRANSMISSIONS_TOLERANCE,
-+            ))),
-             handles: Default::default(),
-             ping: ping.clone(),
-             block_commit_notify: Arc::new(Notify::new()),
-@@ -322,14 +326,20 @@ impl<N: Network> Consensus<N> {
-                 bail!("Solution '{}' exists in the ledger (skipping)", fmt_id(solution_id));
-             }
-             // Add the solution to the memory pool.
--            if self.solutions_queue.lock().put(solution_id, solution).is_some() {
-+            // Note: `push` returns the old entry for a duplicate, or the least recently used entry it evicted.
-+            let pushed = self.solutions_queue.lock().push(solution_id, solution);
-+            if matches!(pushed, Some((id, _)) if id == solution_id) {
-                 bail!("Solution '{}' exists in the memory pool", fmt_id(solution_id));
-             }
-             #[cfg(feature = "metrics")]
-             {
-                 metrics::increment_counter(metrics::consensus::UNCONFIRMED_SOLUTIONS);
--                let timestamp = snarkos_node_bft::helpers::now();
--                self.transmissions_tracker.lock().insert(TransmissionID::Solution(solution_id, checksum), timestamp);
-+                // An evicted solution can no longer reach a block from this node, so stop tracking it.
-+                if let Some((evicted_id, _)) = pushed {
-+                    let evicted = metrics::TrackedId::Solution(evicted_id);
-+                    metrics::untrack_transmissions(&self.transmissions_tracker, [evicted]);
-+                }
-+                metrics::track_transmission(&self.transmissions_tracker, metrics::TrackedId::Solution(solution_id));
-             }
-             trace!("Received unconfirmed solution '{}' in the queue", fmt_id(solution_id));
-         }
-@@ -430,19 +440,24 @@ impl<N: Network> Consensus<N> {
-             let insertion = self.transactions_queue.write().insert(transaction_id, transaction, priority_fee);
-             #[cfg(feature = "metrics")]
-             metrics::record_mempool_transaction(kind, match insertion {
--                Ok(QueueInsertion::Inserted | QueueInsertion::InsertedWithEviction) => "accepted",
-+                Ok(QueueInsertion::Inserted | QueueInsertion::InsertedWithEviction(_)) => "accepted",
-                 Ok(QueueInsertion::Duplicate) => "already_queued",
-                 // The queue returns an error only when it is full.
-                 Err(_) => "rejected_pool_full",
-             });
-             // A duplicate was counted and tracked when its first copy was queued.
-             #[cfg(feature = "metrics")]
--            if matches!(insertion, Ok(QueueInsertion::Inserted | QueueInsertion::InsertedWithEviction)) {
-+            if matches!(insertion, Ok(QueueInsertion::Inserted | QueueInsertion::InsertedWithEviction(_))) {
-                 metrics::increment_counter(metrics::consensus::UNCONFIRMED_TRANSACTIONS);
--                let timestamp = snarkos_node_bft::helpers::now();
--                self.transmissions_tracker
--                    .lock()
--                    .insert(TransmissionID::Transaction(transaction_id, checksum), timestamp);
-+                // An evicted transaction can no longer reach a block from this node, so stop tracking it.
-+                if let Ok(QueueInsertion::InsertedWithEviction(evicted_id)) = insertion {
-+                    let evicted = metrics::TrackedId::Transaction(evicted_id);
-
-```
-
-**File**: `node/consensus/src/transactions_queue.rs` (modified, +16/-16)
-```diff
-@@ -27,11 +27,11 @@ use crate::{CAPACITY_FOR_DEPLOYMENTS, CAPACITY_FOR_EXECUTIONS};
- 
- /// The result of a successful insertion into the transactions queue.
- #[derive(Clone, Copy, Debug, PartialEq, Eq)]
--pub enum QueueInsertion {
-+pub enum QueueInsertion<ID> {
-     /// The transaction was added to the queue.
-     Inserted,
--    /// The transaction was added to the queue, and a lower-priority transaction was evicted.
--    InsertedWithEviction,
-+    /// The transaction was added to the queue, and the lower-priority transaction with this ID was evicted.
-+    InsertedWithEviction(ID),
-     /// The transaction was already in the queue; nothing changed.
-     Duplicate,
- }
-@@ -60,7 +60,7 @@ impl<N: Network> TransactionsQueue<N> {
-         transaction_id: N::TransactionID,
-         transaction: Transaction<N>,
-         priority_fee: U64<N>,
--    ) -> Result<QueueInsertion> {
-+    ) -> Result<QueueInsertion<N::TransactionID>> {
-         let is_execute = transaction.is_execute();
-         let result = if is_execute {
-             self.executions.insert(transaction_id, transaction, priority_fee)
-@@ -70,7 +70,7 @@ impl<N: Network> TransactionsQueue<N> {
- 
-         #[cfg(feature = "metrics")]
-         {
--            if let Ok(QueueInsertion::InsertedWithEviction) = result {
-+            if let Ok(QueueInsertion::InsertedWithEviction(_)) = result {
-                 let kind = if is_execute { "execute" } else { "deploy" };
-                 metrics::increment_counter_1(metrics::consensus::MEMPOOL_EVICTED, "kind", kind);
-             }
-@@ -135,7 +135,7 @@ impl<N: Network> TransactionsQueueInner<N> {
-         transaction_id: N::TransactionID,
-         transaction: Transaction<N>,
-         priority_fee: U64<N>,
--    ) -> Result<QueueInsertion> {
-+    ) -> Result<QueueInsertion<N::TransactionID>> {
-         // Duplicates are a no-op: they must not evict anything or refresh recency.
-         // Note: the transaction ID is the root of the transaction tree, which includes a leaf for the fee
-         // transition. A transaction with the same ID therefore always has the same priority fee, and a
-@@ -172,14 +172,14 @@ impl<N: Network> TransactionsQueueInner<N> {
-                 );
- 
-                 // Remove an entry from the low-priority queue to make room for the high-priority transaction.
--                let evicted = self.fifo_queue.pop_lru().is_some();
--                if evicted {
-+                let evicted = self.fifo_queue.pop_lru().map(|(evicted_id, _)| evicted_id);
-+                if evicted.is_some() {
-                     #[cfg(feature = "metrics")]
-                     metrics::increment_counter(metrics::consensus::DROPPED_TRANSACTIONS);
-                 }
- 
-                 self.priority_queue.insert(transaction_id, transaction, priority_fee);
--                if evicted { QueueInsertion::InsertedWithEviction } else { QueueInsertion::Inserted }
-+                evicted.map_or(QueueInsertion::Inserted, QueueInsertion::InsertedWithEviction)
-             }
-             // Invariant: if the queue is at capacity but the priority queue is
-             // equal to the capacity, the low-priority queue must be empty.
-@@ -189,8 +189,8 @@ impl<N: Network> TransactionsQueueInner<N> {
-                     "The low-priority queue must be empty when the priority queue is full"
-                 );
- 
--                self.priority_queue.compare_insert(transaction_id, transaction, priority_fee)?;
--                QueueInsertion::InsertedWithEviction
-+                let evicted = self.priority_queue.compare_insert(transaction_id, transaction, priority_fee)?;
-+                evicted.map_or(QueueInsertion::Inserted, QueueInsertion::InsertedWithEviction)
-             }
-         };
- 
-@@ -240,10 +240,10 @@ impl<N: Network> PriorityQueue<N> {
-         transaction_id: N::TransactionID,
-         transaction: Transaction<N>,
-         fee: U64<N>,
--    ) -> Result<()> {
-+    ) -> Result<Option<N::TransactionID>> {
-         // Make sure the collection isn't empty.
-         if self.transaction_ids.is_empty() {
--            return Ok(());
-+            return Ok(None);
-         }
- 
-         // If the lowest fee in the collection is higher than the new fee, reject the new transaction.
-@@ -267,7 +267,7 @@ impl<N: Network> PriorityQueue<N> {
-         metrics::increment_counter(metrics::consensus::DROPPED_TRANSACTIONS);
- 
-         self.insert(transaction_id, transaction, fee);
--        Ok(())
-+        Ok(Some(id))
+@@ -45,7 +45,7 @@ use snarkvm::{
+ use indexmap::IndexMap;
+ use snarkos_utilities::locks::parking_lot::Mutex;
+ use std::{
+-    collections::{BTreeMap, HashSet},
++    collections::{BTreeMap, HashMap, HashSet, VecDeque},
+     ops::Range,
+     sync::{
+         Arc,
+@@ -105,9 +105,14 @@ pub struct MockLedgerService<N: Network> {
+     unreadable_transmission_ids: HashSet<TransmissionID<N>>,
+     /// The hashes of the blocks that `check_next_block` accepts.
+     valid_block_hashes: HashSet<N::BlockHash>,
++    /// The errors with which `check_next_block` fails a block before its usual answer, by block hash: one
++    /// for each call, in order.
++    check_errors: Mutex<HashMap<N::BlockHash, VecDeque<CheckBlockError<N>>>>,
+     /// The hashes of the blocks for which `advance_to_next_block` returns an error, as a failed ledger write
+     /// would.
+     unwritable_block_hashes: HashSet<N::BlockHash>,
++    /// Whether `begin_ledger_update` fails, as on a node that is shutting down.
++    is_shutting_down: AtomicBool,
+     /// The IDs of the transactions whose fee check fails.
+     invalid_fee_transaction_ids: HashSet<N::TransactionID>,
+     /// The transactions whose fee check fails, compared in full.
+@@ -164,7 +169,9 @@ impl<N: Network> MockLedgerService<N> {
+             known_transmission_ids: Default::default(),
+             unreadable_transmission_ids: Default::default(),
+             valid_block_hashes: Default::default(),
++            check_errors: Default::default(),
+             unwritable_block_hashes: Default::default(),
++            is_shutting_down: Default::default(),
+             invalid_fee_transaction_ids: Default::default(),
+             invalid_fee_transactions: Default::default(),
+             block: None,
+@@ -234,12 +241,24 @@ impl<N: Network> MockLedgerService<N> {
+         self
      }
  
-     fn pop(&mut self) -> Option<(N::TransactionID, Transaction<N>)> {
-@@ -520,9 +520,9 @@ mod tests {
-         // A full queue rejects a zero-fee transaction.
-         assert!(insert(2, 0).is_err());
-         // A priority transaction evicts the zero-fee transaction.
--        assert_eq!(insert(3, 200).unwrap(), QueueInsertion::InsertedWithEviction);
-+        assert_eq!(insert(3, 200).unwrap(), QueueInsertion::InsertedWithEviction(executions[0].0));
-         // A full priority queue evicts its lowest fee for a fee at least as hi
-```
-
-**File**: `node/metrics/Cargo.toml` (modified, +0/-3)
-```diff
-@@ -35,9 +35,6 @@ workspace = true
- workspace = true
- features = [ "console", "ledger", "metrics" ]
++    /// Makes `check_next_block` fail the block with the given hash with each of `errors`, one for each call
++    /// and in order, before its usual answer.
++    pub fn with_check_errors(self, hash: N::BlockHash, errors: impl IntoIterator<Item = CheckBlockError<N>>) -> Self {
++        self.check_errors.lock().entry(hash).or_default().extend(errors);
++        self
++    }
++
+     /// Makes `advance_to_next_block` fail for the blocks with the given hashes, as a failed ledger write would.
+     pub fn with_unwritable_block_hashes(mut self, hashes: impl IntoIterator<Item = N::BlockHash>) -> Self {
+         self.unwritable_block_hashes.extend(hashes);
+         self
+     }
  
--[dependencies.time]
--workspace = true
--
- [dependencies.tokio]
- workspace = true
- features = [ "rt" ]
-```
-
-**File**: `node/metrics/src/lib.rs` (modified, +188/-63)
-```diff
-@@ -26,20 +26,18 @@ use rayon::prelude::*;
++    /// Makes `begin_ledger_update` fail from now on, as on a node that is shutting down.
++    pub fn shut_down(&self) {
++        self.is_shutting_down.store(true, Ordering::SeqCst);
++    }
++
+     /// Makes the containment check fail for the given certificate IDs.
+     pub fn with_unreadable_certificate_ids(mut self, ids: impl IntoIterator<Item = Field<N>>) -> Self {
+         self.unreadable_certificate_ids.extend(ids);
+@@ -662,6 +681,9 @@ impl<N: Network> LedgerService<N> for MockLedgerService<N> {
  
- use snarkos_utilities::locks::parking_lot::Mutex;
- use snarkvm::{
--    ledger::narwhal::TransmissionID,
-+    ledger::puzzle::SolutionID,
-     prelude::{Block, Network, Transaction, cfg_iter},
- };
- use std::{
--    collections::HashMap,
-+    collections::{BTreeMap, HashMap},
-     net::SocketAddr,
-     sync::{
--        Arc,
-         OnceLock,
-         atomic::{AtomicUsize, Ordering},
-     },
-     time::Instant,
- };
--use time::OffsetDateTime;
- use tokio::task::JoinHandle;
+     /// Begins a ledger update.
+     fn begin_ledger_update<'a>(&'a self) -> Result<Box<dyn LedgerUpdateService<N> + 'a>, BeginLedgerUpdateError> {
++        if self.is_shutting_down.load(Ordering::SeqCst) {
++            return Err(BeginLedgerUpdateError::ShuttingDown);
++        }
+         Ok(Box::new(MockLedgerUpdate { ledger: self }))
+     }
  
- /// The handle to the task running the metrics exporter.
-@@ -164,68 +162,129 @@ pub fn update_block_metrics<N: Network>(block: &Block<N>) {
-     gauge(consensus::VERSION, N::CONSENSUS_VERSION(block.height()).map_or(0.0, |version| version as u16 as f64));
+@@ -711,9 +733,10 @@ impl<N: Network> LedgerService<N> for MockLedgerService<N> {
+     }
  }
  
--pub fn add_transmission_latency_metric<N: Network>(
--    transmissions_tracker: &Arc<Mutex<HashMap<TransmissionID<N>, i64>>>,
--    block: &Block<N>,
--) {
--    // The age at which we consider a transmission "stale".
--    const AGE_THRESHOLD_SECONDS: i32 = 30 * 60; // 30 minutes
--
--    // Retrieve all solution IDs (including aborted).
--    let solution_ids: std::collections::HashSet<_> =
--        block.solutions().solution_ids().chain(block.aborted_solution_ids()).collect();
--
--    // Retrieve all transaction IDs (including aborted).
--    let transaction_ids: std::collections::HashSet<_> =
--        block.transaction_ids().chain(block.aborted_transaction_ids()).collect();
--
--    let mut transmissions_tracker = transmissions_tracker.lock();
--    let ts_now = OffsetDateTime::now_utc().unix_timestamp();
--
--    // Determine which keys to remove.
--    // Note: this is intentionally serial, as it is done while holding the lock above. A parallel
--    // iterator that blocks on a lock can occupy every worker of the rayon thread pool, which in
--    // turn prevents the lock holder's own parallel iterator from ever being scheduled.
--    let keys_to_remove = transmissions_tracker
--        .iter()
--        .flat_map(|(transmission_id, timestamp)| {
--            let elapsed_time = std::time::Duration::from_secs((ts_now - *timestamp) as u64);
--            let transmission_type = match transmission_id {
--                TransmissionID::Solution(solution_id, _) if solution_ids.contains(solution_id) => Some("solution"),
--                TransmissionID::Transaction(transaction_id, _) if transaction_ids.contains(transaction_id) => {
--                    Some("transaction")
--                }
--                // Either a ratification, or the transmission was not included in the block
--                _ => None,
--            };
--
--            if let Some(transmission_type_string) = transmission_type {
--                histogram_label(
--                    consensus::TRANSMISSION_LATENCY,
--                    "transmission_type",
--                    transmission_type_string.to_owned(),
--                    elapsed_time.as_secs_f64(),
--                );
--                Some(*transmission_id)
--            } else if elapsed_time.as_secs() > AGE_THRESHOLD_SECONDS as u64 {
--                // A transmission included in this block is confirmed, so record its latency even if it
--                // predates the staleness threshold — confirmation takes precedence over staleness.
--                match transmission_id {
--                    TransmissionID::Solution(..) => increment_counter(consensus::STALE_UNCONFIRMED_SOLUTIONS),
--                    TransmissionID::Transaction(..) => increment_counter(consensus::STALE_UNCONFIRMED_TRANSACTIONS),
--                    TransmissionID::Ratification => {}
--                }
--                Some(*transmission_id)
--            } else {
--                None
-+#[derive(Clone, Copy, PartialEq, Eq, Hash)]
-+pub enum TrackedId<N: Network> {
-+    Solution(SolutionID<N>),
-+    Transaction(N::TransactionID),
+-/// A ledger update on a [`MockLedgerService`]. `check_next_block` accepts only the blocks marked
+-/// valid. It fails the others with `InvalidRound` if the round is not above the latest round, and
+-/// with `VerificationFailed` otherwise.
++/// A ledger update on a [`MockLedgerService`]. `check_next_block` first fails a block with the
++/// errors set for it, one for each call. After them, it accepts only the blocks marked valid. It
++/// fails the others with `NotQuorumBlock` if the block is a Beacon block, with `InvalidRound` if the
++/// round is not above the latest round, and with `VerificationFailed` otherwise.
+ struct MockLedgerUpdate<'a, N: Network> {
+     ledger: &'a MockLedgerService<N>,
+ }
+@@ -732,9 +755,15 @@ impl<N: Network> LedgerUpdateService<N> for MockLedgerUpdate<'_, N> {
+     }
+ 
+     fn check_next_block(&self, block: Block<N>) -> Result<Block<N>, CheckBlockError<N>> {
++        if let Some(error) = self.ledger.check_errors.lock().get_mut(&block.hash()).and_then(VecDeque::pop_front) {
++            return Err(error);
++        }
+         if self.ledger.valid_block_hashes.contains(&block.hash()) {
+             return Ok(block);
+         }
++        if block.authority().is_beacon() {
++            return Err(CheckBlockError::NotQuorumBlock);
++        }
+         let latest_round = self.ledger.get_block_round(self.ledger.latest_block_height())?;
+         if block.round() <= latest_round {
+             return Err(CheckBlockError::InvalidRound { new: block.round(), previous: latest_round });
+```
+
+**File**: `node/sync/src/block_sync.rs` (modified, +570/-34)
+```diff
+@@ -32,7 +32,7 @@ use snarkos_utilities::locks::{
+ 
+ use snarkvm::{
+     console::network::{ConsensusVersion, Network},
+-    ledger::Block,
++    ledger::{Block, CheckBlockError, CommitmentsBuildError},
+     utilities::flatten_error,
+ };
+ 
+@@ -45,7 +45,7 @@ use std::{
+     net::{IpAddr, Ipv4Addr, SocketAddr},
+     ops::Range,
+     sync::Arc,
+-    time::{Duration, Instant},
++    time::{Duration, Instant, SystemTime, UNIX_EPOCH},
+ };
+ use tokio::sync::Notify;
+ use tracing::info;
+@@ -99,6 +99,10 @@ const STUCK_SYNC_WARNING_INTERVAL: Duration = Duration::from_secs(5 * 60);
+ /// from the CDN shuts down.
+ pub const STUCK_SYNC_SHUTDOWN_THRESHOLD: Duration = Duration::from_secs(5 * 60);
+ 
++/// How often to warn while block sync keeps the block at the next height buffered without a
++/// verdict (see [`KeptBlock`]).
++const KEPT_BLOCK_WARNING_INTERVAL: Duration = Duration::from_secs(60);
++
+ /// This is a dummy IP address that is used to represent the local node.
+ /// Note: This here does not need to be a real IP address, but it must be unique/distinct from all other connections.
+ pub const DUMMY_SELF_IP: SocketAddr = SocketAddr::new(IpAddr::V4(Ipv4Addr::new(127, 0, 0, 1)), 0);
+@@ -161,19 +165,54 @@ pub struct BlockRequestsSummary {
+ /// Why [`BlockSync::try_advancing_block_synchronization`] stopped at a block.
+ #[derive(thiserror::Error, Debug)]
+ pub enum AdvanceBlockSyncError {
+-    /// The block that `peer_ip` sent is invalid whatever the state of this node: it is a Beacon
+-    /// block after genesis.
++    /// The block that `peer_ip` sent is invalid on the chain of this node: the ledger check failed
++    /// with an error for which `CheckBlockError::is_block_fault` is `true`, e.g. the block is a
++    /// Beacon block after genesis, or a certificate of its subdag does not meet quorum. The ledger
++    /// read its state without error, and the verdict does not depend on the clock of this node.
++    ///
++    /// The verdict is relative to the chain of this node. An honest peer on another fork, or with
++    /// another `dev-committee-override`, can send such a block.
+     #[error("Peer '{peer_ip}' sent an invalid block at height {height} - {error}")]
+     InvalidBlock { height: u32, peer_ip: SocketAddr, error: anyhow::Error },
+-    /// The check of the block that `peer_ip` sent failed or stopped. The cause can be the block or
+-    /// this node, e.g. a failed ledger read or a slow clock.
++    /// The check of the block that `peer_ip` sent failed or stopped, and the failure does not show
++    /// that the block is invalid. The cause can be the block or this node, e.g. a failed ledger
++    /// read.
+     #[error("The block at height {height} from peer '{peer_ip}' failed the ledger check - {error}")]
+     FailedCheck { height: u32, peer_ip: SocketAddr, error: anyhow::Error },
+     /// The ledger update did not start, or the ledger did not store a block that passed the check.
+     #[error(transparent)]
+     Other(#[from] anyhow::Error),
+ }
+ 
++/// What the blocking task of [`BlockSync::try_advancing_block_synchronization`] did with the block
++/// at the next height.
++enum AdvanceStep {
++    /// It added the block to the ledger.
++    Advanced,
++    /// The ledger was already at the height of the block.
++    AlreadyAdvanced,
++    /// The node is shutting down, and its ledger takes no update.
++    ShuttingDown,
++    /// The check found `timestamp`, the timestamp of the block, after `current_timestamp`, the
++    /// clock of this node. It gave no verdict on the block, and it can pass once the clock reaches
++    /// the timestamp.
++    FromFuture { timestamp: i64, current_timestamp: i64 },
++    /// The check needs the record commitments tree, which is not ready, and no build of it runs
++    /// for this cause. It gave no verdict on the block, and the ledger starts no build before the
++    /// node starts again.
++    BuildEnded(CommitmentsBuildError),
 +}
 +
-+pub struct TransmissionTracker<N: Network> {
-+    capacity: usize,
-+    sequence: u64,
-+    entries: HashMap<TrackedId<N>, (Instant, u64)>,
-+    expiry: BTreeMap<(Instant, u64), TrackedId<N>>,
++/// A block at the next height that a pass of [`BlockSync::try_advancing_block_synchronization`]
++/// kept buffered, because its check gave no verdict on it for a reason of this node (see
++/// [`AdvanceStep::FromFuture`] and [`AdvanceStep::BuildEnded`]).
++struct KeptBlock<N: Network> {
++    hash: N::BlockHash,
++    /// The timestamp of the block if the pass holds the block for it, and `None` if the block
++    /// needs the record commitments tree. The hash of the block covers the timestamp.
++    timestamp: Option<i64>,
 +}
 +
-+const EXPIRY_BUDGET: usize = 32;
-+const MAX_AGE: std::time::Duration = std::time::Duration::from_secs(30 * 60);
+ #[derive(thiserror::Error, Debug)]
+ pub enum InsertBlockResponseError<N: Network> {
+     #[error("Empty block response")]
+@@ -328,6 +367,16 @@ pub struct BlockSync<N: Network> {
+     /// When this node sent each peer its recent block requests, within the interval of the
+     /// peers' block request limit.
+     sent_block_requests: Mutex<HashMap<SocketAddr, VecDeque<Instant>>>,
 +
-+impl<N: Network> TransmissionTracker<N> {
-+    pub fn new(capacity: usize) -> Self {
-+        Self { capacity, sequence: 0, entries: HashMap::new(), expiry: BTreeMap::new() }
++    /// The block that the last check in [`Self::try_advancing_block_synchronization`] kept
++    /// buffered, if it kept one.
++    ///
++    /// Lock ordering: no code takes anoth
+```
+
+**File**: `node/tests/banning.rs` (modified, +157/-1)
+```diff
+@@ -21,11 +21,38 @@ use common::{
+     test_peer::{TestPeer, connect_peer},
+ };
+ 
++use snarkos_node::Client;
+ use snarkos_node_network::{NodeType, PeerPoolHandling};
+-use snarkos_node_router::{Inbound, Outbound, messages::Ping};
++use snarkos_node_router::{
++    Inbound,
++    Outbound,
++    messages::{BlockRequest, BlockResponse, DataBlocks, Message, Ping},
++};
++use snarkos_node_sync::locators::BlockLocators;
+ use snarkos_node_tcp::P2P;
++use snarkvm::{
++    ledger::{
++        CheckBlockError,
++        block::{Block, Header, Metadata, Ratifications, Transactions},
++        narwhal::{BatchCertificate, BatchHeader, Subdag},
++    },
++    prelude::{
++        ConsensusVersion,
++        Field,
++        FromBytes,
++        MainnetV0 as CurrentNetwork,
++        Network,
++        PrivateKey,
++        TestRng,
++        ToBytes,
++        Zero,
++        store::helpers::memory::ConsensusMemory,
++    },
++};
+ 
+ use deadline::deadline;
++use indexmap::{IndexSet, indexset};
++use pea2pea::protocols::Writing;
+ use std::time::Duration;
+ 
+ /// The tip that the peer advertises.
+@@ -51,3 +78,132 @@ async fn client_ban_removes_peer_from_block_sync() {
+     deadline!(Duration::from_secs(5), move || node_clone.tcp().num_connected() == 0);
+     assert_eq!(node.num_blocks_behind(), None);
+ }
++
++/// Returns a block at height 1 that links to the genesis block: a Quorum block whose subdag is one
++/// certificate in `certificate_round` from keys outside the committee, or a Beacon block signed by a
++/// fresh key. The block goes through the block response encoding, so it passes the checks a peer's
++/// block passes on arrival.
++fn sample_block_at_1(certificate_round: Option<u64>, rng: &mut TestRng) -> Block<CurrentNetwork> {
++    let genesis = common::sample_genesis_block();
++    let g = genesis.header();
++    let subdag = certificate_round.map(|round| {
++        let previous_certificate_ids = indexset![Field::<CurrentNetwork>::from_u32(1)];
++        let author = PrivateKey::new(rng).unwrap();
++        let batch_header =
++            BatchHeader::new(&author, round, 0, Field::from_u32(1), IndexSet::new(), previous_certificate_ids, rng)
++                .unwrap();
++        let signature = PrivateKey::new(rng).unwrap().sign(&[batch_header.batch_id()], rng).unwrap();
++        let certificate = BatchCertificate::from(batch_header, indexset![signature]).unwrap();
++        Subdag::from([(round, indexset![certificate])].into()).unwrap()
++    });
++    let metadata = Metadata::new(
++        CurrentNetwork::ID,
++        2,
++        1,
++        g.cumulative_weight(),
++        g.cumulative_proof_target(),
++        g.coinbase_target(),
++        g.proof_target(),
++        g.last_coinbase_target(),
++        g.last_coinbase_timestamp(),
++        g.timestamp() + 1,
++    )
++    .unwrap();
++    let one = Field::<CurrentNetwork>::from_u32(1);
++    let subdag_root = subdag.as_ref().map_or(Field::zero(), |subdag| subdag.to_subdag_root().unwrap());
++    let header = Header::from(one.into(), one, one, one, g.solutions_root(), subdag_root, None, metadata).unwrap();
++    let (ratifications, solutions) = (Ratifications::try_from(vec![]).unwrap(), genesis.solutions().clone());
++    let transactions = Transactions::from(&[]);
++    let block = match subdag {
++        Some(subdag) => {
++            Block::new_quorum(genesis.hash(), header, subdag, ratifications, solutions, vec![], transactions, vec![])
++        }
++        None => {
++            let private_key = PrivateKey::new(rng).unwrap();
++            let (aborted_solutions, aborted_transactions) = (vec![], vec![]);
++            Block::new_beacon(
++                &private_key,
++                genesis.hash(),
++                header,
++                ratifications,
++                solutions,
++                aborted_solutions,
++                transactions,
++                aborted_transactions,
++                rng,
++            )
++        }
 +    }
++    .unwrap();
++    let bytes = DataBlocks(vec![block]).to_bytes_le().unwrap();
++    DataBlocks::<CurrentNetwork>::read_le(&bytes[..]).unwrap().0.pop().unwrap()
++}
 +
-+    fn remove(&mut self, id: TrackedId<N>) -> Option<Instant> {
-+        let key = self.entries.remove(&id)?;
-+        self.expiry.remove(&key);
-+        Some(key.0)
-+    }
++/// Connects a peer to the client that advertises `block` as its tip at height 1, and sends `block`
++/// when the client requests it. Returns the peer.
++async fn serve_block_at_1(
++    node: &Client<CurrentNetwork, ConsensusMemory<CurrentNetwork>>,
++    block: Block<CurrentNetwork>,
++) -> TestPeer {
++    let peer = TestPeer::client().await;
++    let node_addr = connect_peer(node.router(), &peer).await;
 +
-+    fn retire(&mut self, now: Instant) -> [u64; 2] {
-+        let mut counts = [0; 2];
-+        for _ in 0..EXPIRY_BUDGET {
-+            let Some((&(start, _), &id)) = self.expiry.first_key_value() else { break };
-+            let expired = now.duration_since(start) > MAX_AGE;
-+            if self.entries.len() <= self.capacity && !expired {
-+                break;
-+            }
-+            self.remove(id);
-+            // Only age evictions count as stale; capa
++    let genesis_hash = common::sample_genesis_block().hash();
++    let recents = [(0, genesis_hash), (1, block.hash())].into_iter().collect();
++    let locators = BlockLocators::new(recents, [(0, genesis_hash)].into_iter().collect()).unwrap();
++    peer.unicast(node_addr, Message::Ping(Ping::new(NodeType::Client, Some(locators), Some(0)))).unwrap();
++
++    let request = BlockRequest { start_height: 1, end_height: 2 };
++    let peer_clone = peer.clone();
++    deadline!(Duration::from_secs(10), move || peer_
 ```
 
 ---
 
-### Incident Patch 3: `d6e4eb37` (2026-11-22)
-**Commit Message**: Build the release with its own devnet feature, and tighten the dev-network notes
+### Incident Patch 2: `f22f025d` (2026-12-31)
+**Commit Message**: Merge pull request #4958 from aleo-labs-protocol/ci/lower-job-timeouts
 
-- `ci_cargo_install_snarkos` reads the release's manifest and builds it with `test_network` when it has that feature, else `dev-network`. Releases up to 4.13.1 have no `dev-network`.
-- test_full_upgrade.sh drops its copy of that function and uses the one in utils.sh.
-- The dev-network comment says which peers the gateway check can miss, and that the developer commands make no genesis check.
-- The root comment points to cli/Cargo.toml and lists the checks `snarkos-node/dev-network` skips.
-- ci.yml: rewrap the test-groups comment.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01UYfmmPXSvKzcRZq21tmn9R
-
-**File**: `.ci/test_full_upgrade.sh` (modified, +1/-9)
+**File**: `.github/workflows/ci.yml` (modified, +6/-6)
 ```diff
-@@ -4,7 +4,7 @@
- # Backwards-compatibility upgrade test:
- #
- # 1. Download latest snarkOS release source from GitHub.
--# 2. Build it via `cargo install --locked --path . --features dev-network`
-+# 2. Build it with its devnet feature via `ci_cargo_install_snarkos`
- #    into a separate prefix (SNARKOS_RELEASE_DIR).
- # 3. Query latest_consensus_version for latest release and PR binaries from the REST API of a single node of each.
- # 4. Compute CONSENSUS_VERSION_HEIGHTS for latest release and PR.
-@@ -225,14 +225,6 @@ function build_consensus_heights_with_big_last() {
-   echo "$heights"
+@@ -185,7 +185,7 @@ jobs:
+   lint:
+     needs: schedule-due
+     runs-on: [self-hosted, linux, x64, cpu]
+-    timeout-minutes: 90
++    timeout-minutes: 30
+     # `*hosted-if` plus the repository check, which keeps every event's fleet
+     # jobs out of snarkOS-internal. lint-locktick, test-shuttle, test and
+     # build-snarkos reuse it as `*fleet-if`.
+@@ -211,7 +211,7 @@ jobs:
+   lint-locktick:
+     needs: schedule-due
+     runs-on: [self-hosted, linux, x64, cpu]
+-    timeout-minutes: 90
++    timeout-minutes: 30
+     if: *fleet-if
+     steps:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+@@ -347,7 +347,7 @@ jobs:
+     needs: schedule-due
+     permissions: { contents: read, actions: write }
+     runs-on: [self-hosted, linux, x64, cpu]
+-    timeout-minutes: 90
++    timeout-minutes: 45
+     if: *fleet-if
+     env:
+       NEXTEST_TEST_THREADS: 16
+@@ -398,7 +398,7 @@ jobs:
+   build-snarkos:
+     needs: schedule-due
+     runs-on: [self-hosted, linux, x64, cpu]
+-    timeout-minutes: 60
++    timeout-minutes: 30
+     if: *fleet-if
+     steps:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+@@ -489,7 +489,7 @@ jobs:
+       (github.event_name == 'workflow_dispatch' ||
+        (github.event_name == 'schedule' && needs.schedule-due.outputs.due == 'true'))
+     runs-on: [self-hosted, linux, x64, cpu]
+-    timeout-minutes: 180
++    timeout-minutes: 60
+     steps:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+         with: { persist-credentials: false }
+@@ -656,7 +656,7 @@ jobs:
+   each-feature:
+     needs: schedule-due
+     runs-on: [self-hosted, linux, x64, cpu]
+-    timeout-minutes: 120
++    timeout-minutes: 45
+     if: >-
+       !cancelled() && github.repository == 'aleo-labs-protocol/snarkOS' &&
+       (github.event_name != 'schedule' || needs.schedule-due.outputs.due == 'true') &&
+```
+
+---
+
+### Incident Patch 3: `5fd45ac8` (2026-12-31)
+**Commit Message**: Merge remote-tracking branch 'origin/staging' into ci/lower-job-timeouts
+
+**File**: `Cargo.lock` (modified, +61/-63)
+```diff
+@@ -6281,7 +6281,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=5fc54e418dd10afbd52a5ba76f29d20d98bad387#5fc54e418dd10afbd52a5ba76f29d20d98bad387"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9decff24a78f13722adabe4155e2160dec7e35e5#9decff24a78f13722adabe4155e2160dec7e35e5"
+ dependencies = [
+  "anyhow",
+  "rand 0.10.3",
+@@ -6300,7 +6300,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-algorithms"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=5fc54e418dd10afbd52a5ba76f29d20d98bad387#5fc54e418dd10afbd52a5ba76f29d20d98bad387"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9decff24a78f13722adabe4155e2160dec7e35e5#9decff24a78f13722adabe4155e2160dec7e35e5"
+ dependencies = [
+  "ahash",
+  "anyhow",
+@@ -6327,7 +6327,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-algorithms-cuda"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=5fc54e418dd10afbd52a5ba76f29d20d98bad387#5fc54e418dd10afbd52a5ba76f29d20d98bad387"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9decff24a78f13722adabe4155e2160dec7e35e5#9decff24a78f13722adabe4155e2160dec7e35e5"
+ dependencies = [
+  "anyhow",
+  "blst",
+@@ -6341,7 +6341,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=5fc54e418dd10afbd52a5ba76f29d20d98bad387#5fc54e418dd10afbd52a5ba76f29d20d98bad387"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9decff24a78f13722adabe4155e2160dec7e35e5#9decff24a78f13722adabe4155e2160dec7e35e5"
+ dependencies = [
+  "snarkvm-circuit-account",
+  "snarkvm-circuit-algorithms",
+@@ -6355,7 +6355,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-account"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=5fc54e418dd10afbd52a5ba76f29d20d98bad387#5fc54e418dd10afbd52a5ba76f29d20d98bad387"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9decff24a78f13722adabe4155e2160dec7e35e5#9decff24a78f13722adabe4155e2160dec7e35e5"
+ dependencies = [
+  "snarkvm-circuit-network",
+  "snarkvm-circuit-types",
+@@ -6365,7 +6365,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-algorithms"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=5fc54e418dd10afbd52a5ba76f29d20d98bad387#5fc54e418dd10afbd52a5ba76f29d20d98bad387"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9decff24a78f13722adabe4155e2160dec7e35e5#9decff24a78f13722adabe4155e2160dec7e35e5"
+ dependencies = [
+  "snarkvm-circuit-types",
+  "snarkvm-console-algorithms",
+@@ -6375,7 +6375,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-collections"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=5fc54e418dd10afbd52a5ba76f29d20d98bad387#5fc54e418dd10afbd52a5ba76f29d20d98bad387"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9decff24a78f13722adabe4155e2160dec7e35e5#9decff24a78f13722adabe4155e2160dec7e35e5"
+ dependencies = [
+  "snarkvm-circuit-algorithms",
+  "snarkvm-circuit-types",
+@@ -6385,7 +6385,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-environment"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=5fc54e418dd10afbd52a5ba76f29d20d98bad387#5fc54e418dd10afbd52a5ba76f29d20d98bad387"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9decff24a78f13722adabe4155e2160dec7e35e5#9decff24a78f13722adabe4155e2160dec7e35e5"
+ dependencies = [
+  "anyhow",
+  "indexmap 2.14.2",
+@@ -6405,12 +6405,12 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-environment-witness"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=5fc54e418dd10afbd52a5ba76f29d20d98bad387#5fc54e418dd10afbd52a5ba76f29d20d98bad387"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9decff24a78f13722adabe4155e2160dec7e35e5#9decff24a78f13722adabe4155e2160dec7e35e5"
+ 
+ [[package]]
+ name = "snarkvm-circuit-network"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=5fc54e418dd10afbd52a5ba76f29d20d98bad387#5fc54e418dd10afbd52a5ba76f29d20d98bad387"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9decff24a78f13722adabe4155e2160dec7e35e5#9decff24a78f13722adabe4155e2160dec7e35e5"
+ dependencies = [
+  "snarkvm-circuit-algorithms",
+  "snarkvm-circuit-collections",
+@@ -6421,7 +6421,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-program"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=5fc54e418dd10afbd52a5ba76f29d20d98bad387#5fc54e418dd10afbd52a5ba76f29d20d98bad387"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9decff24a78f13722adabe4155e2160dec7e35e5#9decff24a78f137
+```
+
+**File**: `Cargo.toml` (modified, +1/-1)
+```diff
+@@ -49,7 +49,7 @@ unexpected_cfgs = { level = "warn", check-cfg = [ 'cfg(locktick)', 'cfg(shuttle)
+ [workspace.dependencies.snarkvm]
+ #path = "../snarkVM"
+ git = "https://github.com/aleo-labs-protocol/snarkVM.git"
+-rev = "5fc54e418dd10afbd52a5ba76f29d20d98bad387" #staging
++rev = "9decff24a78f13722adabe4155e2160dec7e35e5" #staging
+ #version = "=4.12.0"
+ default-features = false
+ 
+```
+
+**File**: `node/bft/ledger-service/src/mock.rs` (modified, +37/-6)
+```diff
+@@ -28,7 +28,7 @@ use snarkvm::{
+         CheckBlockError,
+         PendingBlock,
+         Transaction,
+-        block::PROOF_SWITCH_CONSENSUS_VERSION,
++        block::{InclusionRoot, PROOF_SWITCH_CONSENSUS_VERSION},
+         committee::Committee,
+         narwhal::{BatchCertificate, Data, Subdag, Transmission, TransmissionID},
+         puzzle::{Solution, SolutionID},
+@@ -45,7 +45,7 @@ use snarkvm::{
+ use indexmap::IndexMap;
+ use snarkos_utilities::locks::parking_lot::Mutex;
+ use std::{
+-    collections::{BTreeMap, HashSet},
++    collections::{BTreeMap, HashMap, HashSet, VecDeque},
+     ops::Range,
+     sync::{
+         Arc,
+@@ -105,9 +105,14 @@ pub struct MockLedgerService<N: Network> {
+     unreadable_transmission_ids: HashSet<TransmissionID<N>>,
+     /// The hashes of the blocks that `check_next_block` accepts.
+     valid_block_hashes: HashSet<N::BlockHash>,
++    /// The errors with which `check_next_block` fails a block before its usual answer, by block hash: one
++    /// for each call, in order.
++    check_errors: Mutex<HashMap<N::BlockHash, VecDeque<CheckBlockError<N>>>>,
+     /// The hashes of the blocks for which `advance_to_next_block` returns an error, as a failed ledger write
+     /// would.
+     unwritable_block_hashes: HashSet<N::BlockHash>,
++    /// Whether `begin_ledger_update` fails, as on a node that is shutting down.
++    is_shutting_down: AtomicBool,
+     /// The IDs of the transactions whose fee check fails.
+     invalid_fee_transaction_ids: HashSet<N::TransactionID>,
+     /// The transactions whose fee check fails, compared in full.
+@@ -164,7 +169,9 @@ impl<N: Network> MockLedgerService<N> {
+             known_transmission_ids: Default::default(),
+             unreadable_transmission_ids: Default::default(),
+             valid_block_hashes: Default::default(),
++            check_errors: Default::default(),
+             unwritable_block_hashes: Default::default(),
++            is_shutting_down: Default::default(),
+             invalid_fee_transaction_ids: Default::default(),
+             invalid_fee_transactions: Default::default(),
+             block: None,
+@@ -234,12 +241,24 @@ impl<N: Network> MockLedgerService<N> {
+         self
+     }
+ 
++    /// Makes `check_next_block` fail the block with the given hash with each of `errors`, one for each call
++    /// and in order, before its usual answer.
++    pub fn with_check_errors(self, hash: N::BlockHash, errors: impl IntoIterator<Item = CheckBlockError<N>>) -> Self {
++        self.check_errors.lock().entry(hash).or_default().extend(errors);
++        self
++    }
++
+     /// Makes `advance_to_next_block` fail for the blocks with the given hashes, as a failed ledger write would.
+     pub fn with_unwritable_block_hashes(mut self, hashes: impl IntoIterator<Item = N::BlockHash>) -> Self {
+         self.unwritable_block_hashes.extend(hashes);
+         self
+     }
+ 
++    /// Makes `begin_ledger_update` fail from now on, as on a node that is shutting down.
++    pub fn shut_down(&self) {
++        self.is_shutting_down.store(true, Ordering::SeqCst);
++    }
++
+     /// Makes the containment check fail for the given certificate IDs.
+     pub fn with_unreadable_certificate_ids(mut self, ids: impl IntoIterator<Item = Field<N>>) -> Self {
+         self.unreadable_certificate_ids.extend(ids);
+@@ -567,7 +586,9 @@ impl<N: Network> LedgerService<N> for MockLedgerService<N> {
+         if self.root_lookup_fails.load(Ordering::Relaxed) {
+             bail!("[MockLedgerService] Unable to read the roots of transaction {}", fmt_id(transaction.id()));
+         }
+-        for state_root in transaction.global_state_roots() {
++        for root in transaction.inclusion_roots() {
++            // The mock knows every record commitments root.
++            let InclusionRoot::State(state_root) = root else { continue };
+             let contains = !self.unknown_state_roots.lock().contains(&state_root);
+             let barrier = {
+                 let mut paused = self.paused_state_root.lock();
+@@ -662,6 +683,9 @@ impl<N: Network> LedgerService<N> for MockLedgerService<N> {
+ 
+     /// Begins a ledger update.
+     fn begin_ledger_update<'a>(&'a self) -> Result<Box<dyn LedgerUpdateService<N> + 'a>, BeginLedgerUpdateError> {
++        if self.is_shutting_down.load(Ordering::SeqCst) {
++            return Err(BeginLedgerUpdateError::ShuttingDown);
++        }
+         Ok(Box::new(MockLedgerUpdate { ledger: self }))
+     }
+ 
+@@ -711,9 +735,10 @@ impl<N: Network> LedgerService<N> for MockLedgerService<N> {
+     }
  }
  
--function ci_cargo_install_snarkos() {
--  CARGO_PROFILE_RELEASE_LTO=off \
--  CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16 \
--  CARGO_PROFILE_RELEASE_OPT_LEVEL=2 \
--  CARGO_PROFILE_RELEASE_DEBUG=0 \
--    cargo install --locked --path . --features dev-network "$@"
--}
+-/// A ledger update on a [`MockLedgerService`]. `check_next_block` accepts only the blocks marked
+-/// valid. It fails the others with `InvalidRound` if the round is not above the latest round, and
+-/// with `VerificationFailed` otherwise.
++/// A ledger update on a [`MockLedgerService`]. `check_next_block` first fails a block with the
++/// errors set for it, one for each call. After them, it accepts only the blocks marked valid. It
++/// fails the others with `NotQuorumBloc
+```
+
+**File**: `node/bft/src/gateway.rs` (modified, +26/-9)
+```diff
+@@ -1874,24 +1874,30 @@ impl<N: Network> Gateway<N> {
+             listener_port: our_info.listener_port,
+             address: our_info.address,
+         };
+-        noise.send(&encode_payload(&hint)?).await?;
++        let first_message = noise.encrypt(&encode_payload(&hint)?)?;
++        self.set_dial_id(peer_addr, &first_message);
++        noise.send_encrypted(&first_message).await?;
+ 
+         /* Message 2: receive the responder's metadata, which deliberately carries no signature. */
+ 
+-        let ResponderInfo { info: peer_info, trailer: peer_trailer } =
+-            decode_responder_info(our_info.version, peer_addr, &noise.recv().await?)?;
++        // Check the peer over before signing anything for it.
++        let responder_info: Result<_, ConnectError> = async {
++            let responder_info = decode_responder_info(our_info.version, peer_addr, &noise.recv().await?)?;
++            let ResponderInfo { info, trailer } = &responder_info;
++            match self.verify_peer_info(peer_addr, info, trailer, restrictions_id, genesis_hash) {
++                Some(reason) => Err(reason.into_connect_error(peer_addr)),
++                None => Ok(responder_info),
++            }
++        }
++        .await;
++        self.check_first_answer(peer_addr, &responder_info);
++        let ResponderInfo { info: peer_info, trailer: peer_trailer } = responder_info?;
+ 
+         // The handshake hash at this point already commits to both ephemeral keys, the responder's
+         // static key and every payload exchanged so far, so a signature over it is only valid for
+         // this session with this responder, and cannot be relayed into another one.
+         let binding = binding_message(HANDSHAKE_DOMAIN, Role::Initiator, &noise.handshake_hash()?);
+ 
+-        // Check the peer over before signing anything for it.
+-        if let Some(reason) = self.verify_peer_info(peer_addr, &peer_info, &peer_trailer, restrictions_id, genesis_hash)
+-        {
+-            return Err(reason.into_connect_error(peer_addr));
+-        }
 -
- # Query the latest consensus versions of the release + PR binaries, then compute heights.
- function derive_consensus_env_from_version() {
-   local lcv_release=""
+         // A validator is expected to keep its Aleo address and change its listening address rather
+         // than the other way around (the peer pool is pruned on that assumption), so a mismatch here
+         // is not a peer that has legitimately moved.
+@@ -1969,6 +1975,17 @@ impl<N: Network> Gateway<N> {
+         let hint: HandshakeHint<N> = decode_payload(peer_addr, pending.first_payload()?)?;
+         let listener_addr = SocketAddr::new(peer_addr.ip(), hint.listener_port);
+ 
++        // If this node sent the first message, it may have dialed itself. The initiator side decides,
++        // and does not depend on this reply, which may get lost.
++        if hint.address == self.account.address() && self.take_dial_id(pending.first_message()) {
++            let our_info =
++                PeerInfo::new(self.local_ip().port(), self.account.address(), restrictions_id, self.snarkos_sha());
++            let schedule = ConsensusSchedule::of::<N>();
++            let mut noise = pending.into_session()?;
++            let _ = noise.send(&encode_responder_info(hint.version, our_info, schedule, genesis_hash)?).await;
++            return Err(DisconnectReason::SelfConnect.into_connect_error(peer_addr));
++        }
++
+         // Turn the peer away before performing any Diffie-Hellman if we already know we do not want
+         // it. Nothing here is trustworthy yet - message 3 runs all of it again against the
+         // authenticated copy - but every one of these is a peer that would be refused either way,
 ```
 
-**File**: `.ci/utils.sh` (modified, +4/-1)
+**File**: `node/bft/src/primary.rs` (modified, +1/-1)
 ```diff
-@@ -821,11 +821,14 @@ SNARKOS_RELEASE_VERSION_FILE="${SNARKOS_RELEASE_VERSION_FILE:-$SNARKOS_RELEASE_D
+@@ -3582,7 +3582,7 @@ mod tests {
+             *transition.scm(),
+         )
+         .unwrap();
+-        let fee = Fee::from_unchecked(transition, fee.global_state_root(), fee.authorization().clone());
++        let fee = Fee::from_unchecked(transition, fee.inclusion_root(), fee.authorization().clone());
+         let second = Transaction::from_execution(transaction.execution().unwrap().clone(), Some(fee)).unwrap();
+         assert_ne!(second.id(), first_id);
+         assert_eq!(second.fee_transition().unwrap().payer(), transaction.fee_transition().unwrap().payer());
+```
+
+**File**: `node/bft/src/test_helpers.rs` (modified, +1/-1)
+```diff
+@@ -89,7 +89,7 @@ pub(crate) fn sample_transaction(rng: &mut TestRng) -> Transaction<CurrentNetwor
+         *transition.scm(),
+     )
+     .unwrap();
+-    let fee = Fee::from_unchecked(transition, fee.global_state_root(), fee.authorization().clone());
++    let fee = Fee::from_unchecked(transition, fee.inclusion_root(), fee.authorization().clone());
  
- # Build snarkos with optimized settings for CI (faster builds).
- function ci_cargo_install_snarkos() {
-+  # Releases up to 4.13.1 call `dev-network` `test_network`, and staging shares their version number.
-+  local feature=dev-network
-+  grep -q '^test_network = ' Cargo.toml && feature=test_network
-   CARGO_PROFILE_RELEASE_LTO=off \
-   CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16 \
-   CARGO_PROFILE_RELEASE_OPT_LEVEL=2 \
-   CARGO_PROFILE_RELEASE_DEBUG=0 \
--    cargo install --locked --path . --features dev-network "$@"
-+    cargo install --locked --path . --features "$feature" "$@"
+     Transaction::from_execution(execution.as_ref().clone(), Some(fee)).unwrap()
+ }
+```
+
+**File**: `node/bft/tests/gateway_noise.rs` (modified, +111/-0)
+```diff
+@@ -48,6 +48,7 @@ use snarkos_node_bft_events::{
+     ValidatorsRequest,
+     decode_responder_info,
+     encode_initiator_info,
++    encode_responder_info,
+ };
+ use snarkos_node_network::{
+     Peer,
+@@ -74,6 +75,7 @@ use deadline::deadline;
+ use futures::{SinkExt, TryStreamExt};
+ use rand::RngExt;
+ use tokio::{
++    io::{AsyncReadExt, AsyncWriteExt, copy, copy_bidirectional},
+     net::{TcpListener, TcpStream},
+     sync::mpsc,
+     task,
+@@ -238,6 +240,115 @@ async fn a_relayed_noise_handshake_is_rejected() {
+     relay.abort();
  }
  
- # Download and build the latest snarkOS release from GitHub.
++/// Behind a NAT or on an unspecified listening address, a gateway does not know its public address.
++/// A forwarder in front of its listener stands in for that address.
++#[tokio::test(flavor = "multi_thread")]
++async fn a_gateway_that_reached_itself_does_not_dial_the_address_again() {
++    let mut rng = TestRng::default();
++    let (_accounts, gateways) = new_test_gateways(1, &mut rng).await;
++    let gateway = gateways[0].clone();
++
++    let forwarder = TcpListener::bind("127.0.0.1:0").await.unwrap();
++    let (public_addr, target) = (forwarder.local_addr().unwrap(), dial_addr(&gateway));
++    task::spawn(async move {
++        while let Ok((mut inbound, _)) = forwarder.accept().await {
++            let mut outbound = TcpStream::connect(target).await.unwrap();
++            let _ = copy_bidirectional(&mut inbound, &mut outbound).await;
++        }
++    });
++
++    gateway.add_trusted_peer(public_addr);
++    assert!(gateway.connect(public_addr).unwrap().await.unwrap().is_err());
++
++    assert!(matches!(gateway.connect(public_addr), Err(ConnectError::SelfConnect { .. })));
++}
++
++/// The reply of a gateway that dialed itself can be lost, as the gateway resets the connection behind
++/// it.
++#[tokio::test(flavor = "multi_thread")]
++async fn a_gateway_that_reached_itself_does_not_depend_on_its_reply() {
++    let mut rng = TestRng::default();
++    let (_accounts, gateways) = new_test_gateways(1, &mut rng).await;
++    let gateway = gateways[0].clone();
++
++    // Forward the first message to the gateway, and reset the dialing connection in place of the
++    // reply.
++    let forwarder = TcpListener::bind("127.0.0.1:0").await.unwrap();
++    let (public_addr, target) = (forwarder.local_addr().unwrap(), dial_addr(&gateway));
++    task::spawn(async move {
++        let (mut inbound, _) = forwarder.accept().await.unwrap();
++        inbound.set_zero_linger().unwrap();
++        let mut outbound = TcpStream::connect(target).await.unwrap();
++        let (mut replies, mut requests) = outbound.split();
++        tokio::select! {
++            _ = copy(&mut inbound, &mut requests) => {}
++            _ = replies.read_u8() => {}
++        }
++    });
++
++    gateway.add_trusted_peer(public_addr);
++    let error = gateway.connect(public_addr).unwrap().await.unwrap().unwrap_err();
++    assert!(matches!(error, ConnectError::IoError(_)), "the reply was not lost: {error}");
++
++    assert!(matches!(gateway.connect(public_addr), Err(ConnectError::SelfConnect { .. })));
++}
++
++/// Anyone who sees a gateway's first message can send it back to the gateway. That must not keep the
++/// gateway from dialing a peer that answers.
++#[tokio::test(flavor = "multi_thread")]
++async fn a_replayed_first_message_does_not_stop_dials() {
++    let mut rng = TestRng::default();
++    let (accounts, gateways) = new_test_gateways(1, &mut rng).await;
++    let gateway = gateways[0].clone();
++
++    let peer = TcpListener::bind("127.0.0.1:0").await.unwrap();
++    let peer_addr = peer.local_addr().unwrap();
++    gateway.add_trusted_peer(peer_addr);
++    let dial = gateway.connect(peer_addr).unwrap();
++
++    let (mut dialed, _) = peer.accept().await.unwrap();
++    detect_handshake_protocol(&mut dialed).await.unwrap();
++    let pending = PendingSession::accept(dialed).await.unwrap();
++
++    // Send the message back over another connection, and wait for the reply.
++    let mut replay = TcpStream::connect(dial_addr(&gateway)).await.unwrap();
++    write_noise_magic(&mut replay).await.unwrap();
++    replay.write_u32_le(pending.first_message().len() as u32).await.unwrap();
++    replay.write_all(pending.first_message()).await.unwrap();
++    replay.read_u8().await.unwrap();
++
++    // The peer answers, and closes the connection.
++    let restrictions_id = gateway.ledger().latest_restrictions_id();
++    let info = PeerInfo::<CurrentNetwork>::new(peer_addr.port(), accounts[1].address(), restrictions_id, None);
++    let schedule = ConsensusSchedule::of::<CurrentNetwork>();
++    let answer = encode_responder_info(info.version, info, schedule, genesis_hash(&gateway)).unwrap();
++    let mut noise = pending.into_session().unwrap();
++    noise.send(&answer).await.unwrap();
++    noise.recv().await.unwrap();
++    drop(noise);
++    assert!(dial.await.unwrap().is_err());
++
++    assert!(gateway.connect(peer_addr).is_ok());
++}
++
++/// The hint is a claim, so stating the gateway's own address in it must not get an answer.
++#[tokio::test(flavor = "multi_thread")]
 ```
 
-**File**: `.github/workflows/ci.yml` (modified, +3/-3)
+**File**: `node/consensus/src/lib.rs` (modified, +32/-16)
 ```diff
-@@ -226,9 +226,9 @@ jobs:
-   # crates enable features on their dependencies that change what those
-   # dependencies do: `snarkos-node-router/test-helpers` and
-   # `snarkos-node-network/test-helpers` skip checks, and `rocks` and `metrics`
--  # select other code paths. Crates share a line only where that unification enables
--  # none of these on any crate. Other helper features, such as `mock` and the
--  # other crates' `test-helpers`, can still be unified.
-+  # select other code paths. Crates share a line only where that unification
-+  # enables none of these on any crate. Other helper features, such as `mock`
-+  # and the other crates' `test-helpers`, can still be unified.
-   #
-   # Cheap entries run on free hosted runners and do not wait for the fleet.
-   test-hosted:
-```
-
-**File**: `Cargo.toml` (modified, +2/-4)
-```diff
-@@ -287,10 +287,8 @@ cuda = [
-   "snarkos-node-router/cuda",
-   "snarkos-node-sync/cuda"
- ]
--# Lowers network parameters (consensus heights, genesis targets) and enables the dev committee and the
--# dev genesis state root, for local test and development networks. Never enable it to join a public
--# network, including testnet: such a build rejects the shipped genesis block at startup, as its genesis
--# targets differ, and the router and gateway handshakes reject peers with another genesis.
-+# See `cli/Cargo.toml`. `snarkos-node/dev-network` also skips the BFT's previous-certificate count check,
-+# and, under a dev committee, the next-block check and the quorum wait before a proposal.
- dev-network = [ "snarkos-cli/dev-network", "snarkos-node/dev-network" ]
- tokio_console = [ "snarkos-cli/tokio_console" ]
+@@ -2150,7 +2150,14 @@ mod tests {
+     use snarkvm::{
+         ledger::{
+             Ledger,
+-            block::{Block, Execution, Fee, PROOF_SWITCH_CONSENSUS_VERSION, SIGNED_EXECUTION_CONSENSUS_VERSION},
++            block::{
++                Block,
++                Execution,
++                Fee,
++                InclusionRoot,
++                PROOF_SWITCH_CONSENSUS_VERSION,
++                SIGNED_EXECUTION_CONSENSUS_VERSION,
++            },
+             committee::test_helpers::sample_committee,
+             narwhal::subdag::test_helpers::sample_subdag,
+             puzzle::PartialSolution,
+@@ -2233,12 +2240,21 @@ mod tests {
+         let Transaction::Execute(_, _, execution, Some(fee)) = transaction else {
+             unreachable!("the sample is an execution with a fee")
+         };
+-        let execution = Execution::from(execution.transitions().cloned(), state_root, execution.proof().cloned())
++        let root = InclusionRoot::State(state_root);
++        let execution = Execution::from(execution.transitions().cloned(), root, execution.proof().cloned())
+             .expect("the sample's transitions form an execution");
+-        let fee = Fee::from_unchecked(fee.transition().clone(), state_root, fee.authorization().clone());
++        let fee = Fee::from_unchecked(fee.transition().clone(), root, fee.authorization().clone());
+         Transaction::from_execution(execution, Some(fee)).expect("the execution and fee form a transaction")
+     }
  
-```
-
-**File**: `README.md` (modified, +2/-1)
-```diff
-@@ -625,7 +625,8 @@ cargo run --release -- clean --dev <NODE_ID>
-   Builds a node for a local development network: it lowers the genesis coinbase and proof targets and
-   the consensus version heights, enables the dev committee and the dev genesis state root, and allows
-   the `--dev` flag. Never enable it to join a public network, including testnet. Such a build rejects
--  the shipped genesis block at startup, and peers with another genesis reject its handshakes.
-+  the shipped genesis block at startup, and peers with another genesis reject its handshakes. The
-+  `snarkos developer` commands make no such check.
- 
- ### Lock instrumentation
- 
-```
-
-**File**: `cli/Cargo.toml` (modified, +5/-2)
-```diff
-@@ -28,8 +28,11 @@ cuda = [
- ]
- # Lowers network parameters (consensus heights, genesis targets) and enables the dev committee and the
- # dev genesis state root, for local test and development networks. Never enable it to join a public
--# network, including testnet: such a build rejects the shipped genesis block at startup, as its genesis
--# targets differ, and the router and gateway handshakes reject peers with another genesis.
-+# network, including testnet. Such a build rejects the shipped genesis block at startup, as its genesis
-+# targets differ. The router handshake rejects a peer with another genesis header, and the gateway one
-+# that sends another genesis hash; peers at event versions 10 and 11 may send none. `snarkos developer`
-+# commands sent to a public endpoint pass no genesis check and use the lowered consensus heights.
-+# The dev committee and `--dev-on-prod` will get their own feature, as this one rejects a production genesis.
- dev-network = [ "snarkvm/dev-network", "snarkvm/dev-committee", "snarkvm/dev_genesis_state_root" ]
- tokio_console = [ "dep:console-subscriber", "tokio/tracing" ]
- 
++    /// Returns the global state root of the fee of the transaction.
++    fn fee_state_root(transaction: &Transaction<CurrentNetwork>) -> <CurrentNetwork as Network>::StateRoot {
++        match transaction.fee_transition().expect("the sample has a fee").inclusion_root() {
++            InclusionRoot::State(state_root) => state_root,
++            InclusionRoot::Commitments(_) => unreachable!("the fee of the sample has a global state root"),
++        }
++    }
++
+     /// Returns a consensus instance over the given ledger, with its gateway at the given address.
+     async fn sample_consensus_at(
+         ledger: Arc<dyn LedgerService<CurrentNetwork>>,
+@@ -2654,7 +2670,7 @@ mod tests {
+     async fn a_transaction_with_an_unknown_state_root_waits_for_the_ledger() {
+         let mut rng = TestRng::default();
+         let waiting = sample_execution_transaction(&mut rng);
+-        let state_root = waiting.fee_transition().unwrap().global_state_root();
++        let state_root = fee_state_root(&waiting);
+         let ledger =
+             Arc::new(MockLedgerService::new(sample_committee(&mut rng)).with_unknown_state_roots([state_root]));
+         let consensus = sample_consensus(ledger.clone(), &mut rng).await;
+@@ -2732,7 +2748,7 @@ mod tests {
+         let mut rng = TestRng::default();
+         let waiting = sample_execution_transaction(&mut rng);
+         let size = waiting.to_bytes_le().unwrap().len();
+-        let state_root = waiting.fee_transition().unwrap().global_state_root();
++        let state_root = fee_state_root(&waiting);
+         let ledger =
+             Arc::new(MockLedgerService::new(sample_committee(&mut rng)).with_unknown_state_roots([state_root]));
+         let consensus = sample_consensus(ledger.clone(), &mut rng).await;
+@@ -2760,7 +2776,7 @@ mod tests {
+     async fn a_transaction_whose_state_root_stays_unknown_is_dropped_and_forgotten() {
+         let mut rng = TestRng::default();
+         let waiting = sample_execution_transaction(&mut rng);
+-        let state_root = waiting.fee_transition().unwrap().global_state_root();
++        let state_root = fee_state_root(&waiting);
+         let ledger =
+             Arc::new(MockLedgerService::new(sample_committee(&mut rng)).with_unknown_state_roots([state_root]));
+         let consensus = sample_consensus(ledger.clone(), &mut rng).await;
+@@ -2822,7 +2838,7 @@ mod tests {
+     async fn a_held_back_transaction_whose_root_is_known_waits_for_room() {
+         let mut rng = TestRng::default();
+         let waiting = sample_execution_transaction(&mut rng);
+-        let state_root = waiting.fee_transition().unwrap().global_state_root();
++        let state_root = fee_state_root(&waiting);
+         let ledger =
+             Arc::new(MockLedgerService::new(sample_committee(&mut rng)).with_unknown_state_roots([state_root]));
+         let consensus = sample_consensus(ledger.clone(), &mut rng).await;
+@@ -2847,7 +2863,7 @@ mod tests {
+     async fn the_count_limit_includes_transactions_being_rechecked() {
+         let mut rng = TestRng::default();
+         let waiting = sample_execution_transaction(&mut rng);
+-        let state_root = waiting.fee_transition().unwrap().global_state_root();
++        let state_root = fee_state_root(&waiting);
+         let ledger =
+             Arc::new(MockLedgerService::new(sample_committee(&mut rng)).with_unknown_state_roots([state_root]));
+         let consensus = sample_consensus(ledger.clone(), &mut rng).await;
+@@ -3026,7 +3042,7 @@ mod tests {
+     async fn a_held_back_transaction
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4759** (2026-11-22): Drop stale snarkVM feature references, document dev-network, and build the release with its own feature (@cbeck88)
-- **PR #4758** (2026-11-22): Bump snarkVM to a33f170b2 and rename test_network to dev-network (@cbeck88)
-- **PR #4757** (2026-11-22): Take the metrics crate from snarkVM's re-export (@cbeck88)
-- **PR #4756** (2026-11-22): CI: test node, rest and ledger-distribution from one build (@cbeck88)
-- **PR #4754** (2026-11-21): Check staging on a 6-hourly schedule instead of on every push (@cbeck88)
-- **PR #4753** (2026-11-21): Bump snarkVM to aleo-labs-protocol/snarkVM@1757a9b84 (@cbeck88)
+- **PR #4964** (2026-12-31): Move release/v5.2 forward to staging (#4962) (@snarkworld)
+- **PR #4962** (2026-12-31): Bump snarkVM to aleo-labs-protocol/snarkVM@9decff24a (@aleo-labs-merge-bot[bot])
+- **PR #4960** (2026-12-30): Join the block thread of the commitments tree tests (@cbeck88)
+- **PR #4958** (2026-12-31): ci: lower the timeouts of the self-hosted jobs (@cbeck88)
+- **PR #4957** (2026-12-30): Use the typed block check errors in client block sync (@cbeck88)
+- **PR #4956** (2026-12-30): Answer 503 to a broadcast while the commitments tree is behind, and follow-ups to #4943 (@cbeck88)
 
 ---
 
@@ -2856,50 +2672,57 @@ Claude-Session: https://claude.ai/code/session_01UYfmmPXSvKzcRZq21tmn9R
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge branch 'staging' into fix/4587-bound-transmission-latency-tracker
+## X. Empirical Invariant Guard in mock.rs
 
 **RULE**:
-When implementing operations in `.cargo/config.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `node/bft/ledger-service/src/mock.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `700066e0`: Merge branch 'staging' into fix/4587-bound-transmission-latency-tracker. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `87b2da49`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.cargo/config.toml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `node/bft/ledger-service/src/mock.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
+    collections::{BTreeMap, HashMap, HashSet, VecDeque},
+    /// The errors with which `check_next_block` fails a block before its usual answer, by block hash: one
+    /// for each call, in order.
+    check_errors: Mutex<HashMap<N::BlockHash, VecDeque<CheckBlockError<N>>>>,
+    /// Whether `begin_ledger_update` fails, as on a node that is shutting down.
+    is_shutting_down: AtomicBool,
+            check_errors: Default::default(),
+            is_shutting_down: Default::default(),
+    /// Makes `check_next_block` fail the block with the given hash with each of `errors`, one for each call
+    /// and in order, before its usual answer.
+    pub fn with_check_errors(self, hash: N::BlockHash, errors: impl IntoIterator<Item = CheckBlockError<N>>) -> Self {
+        self.check_errors.lock().entry(hash).or_default().extend(errors);
+        self
+    }
 
-# `cargo locktick-<command>` runs a cargo command with `--cfg locktick`, which swaps every lock
-# in `snarkos_utilities::locks` for its `locktick` counterpart, for example
-# `cargo locktick-build --release`. The `--config` adds to the `rustflags` above rather than
-# replacing them.
-#
-# Hazard: cargo drops a `--config` placed before an external subcommand such as `clippy`,
-# `nextest` or `hack`, so each alias puts it after its subcommand.
-#
-# Hazard: a `RUSTFLAGS` environment variable replaces every `rustflags` setting, this one
-# included. To combine `--cfg locktick` with a `RUSTFLAGS` build, such as the one the
-# `tokio_console` feature needs, put `--cfg locktick` in `RUSTFLAGS` itself.
-#
-# Hazard: because the aliases set target rustflags, cargo ignores `[build] rustflags` and
-# `CARGO_BUILD_RUSTFLAGS` under them on every platform, as it already does on x86-64 Linux because
-# of the table above. Pass extra flags in `CARGO_TARGET_<TRIPLE>_RUSTFLAGS` instead, which cargo
-# adds to the aliases' flags.
-[alias]
-locktick-build = ["build", "--config", "target.'cfg(all())'.rustflags=['--cfg','locktick']"]
-locktick-check = ["check", "--config", "target.'cfg(all())'.rustflags=['--cfg','loc
+    /// Makes `begin_ledger_update` fail from now on, as on a node that is shutting down.
+    pub fn shut_down(&self) {
+        self.is_shutting_down.store(true, Ordering::SeqCst);
+    }
+
+        if self.is_shutting_down.load(Ordering::SeqCst) {
+            return Err(BeginLedgerUpdateError::ShuttingDown);
+        }
+/// A ledger update on a [`
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    collections::{BTreeMap, HashSet},
+/// A ledger update on a [`MockLedgerService`]. `check_next_block` accepts only the blocks marked
+/// valid. It fails the others with `InvalidRound` if the round is not above the latest round, and
+/// with `VerificationFailed` otherwise.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `700066e0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `87b2da49` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

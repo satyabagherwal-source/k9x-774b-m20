@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T02:14:15.675Z",
+  "last_updated": "2026-12-31T02:34:14.142Z",
   "total_records": 5068,
   "domains": {
     "A": {
@@ -11172,10 +11172,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "adb3332af647ee7d4aac41b5baf367cddf01539b057e8a1efe462a0232aa4ff8",
-      "created_at": "2026-12-30T22:47:34.118Z"
+      "content_hash": "7d82984c6c25e61ca84efde10e28a60eef27311743f40c52bc5eb95804818d74",
+      "created_at": "2026-12-31T02:34:00.317Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -12407,8 +12407,8 @@
       "title": "Architecture Intelligence: provablehq-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-learnings-architecture-intelligence-provablehq-snarkos-learni.md",
       "repository": "provablehq-snarkos-learnings",
-      "content_hash": "931183129fbf461dc11f96e3e91fca94998a22dfceb560df9329227ba5e6fe35",
-      "created_at": "2026-12-30T07:10:38.354Z"
+      "content_hash": "6353079a9aadd6bc01589d776b003487be691f77ae77459b0b0414a6959f17f6",
+      "created_at": "2026-12-31T02:34:14.142Z"
     },
     "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari",
@@ -13073,8 +13073,8 @@
       "title": "Research & Knowledge Intelligence: hf-prunaai-p-h3-image-comfy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-prunaai-p-h3-image-comfy-learnings-research-knowledge-intelligence-hf-prunaai.md",
       "repository": "hf-prunaai-p-h3-image-comfy-learnings",
-      "content_hash": "9073fb035d973b791749aa394283b57c4452939f8ddbb2fa9b220fc31004e30a",
-      "created_at": "2026-12-22T22:11:44.319Z"
+      "content_hash": "472705ba06b4e872139a2a81a71441236a39a6e029cc4ddc76e6b518c99710da",
+      "created_at": "2026-12-31T02:34:08.539Z"
     },
     "domain_intelligence-architecture-intelligence-krishhgg-insomnia-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-krishhgg-insomnia-learnings-core-invariants",
@@ -14363,8 +14363,8 @@
       "title": "Technical Construction Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-bitterbot-ai-bitterbot-desktop-technical-construction-intelligence-bitterbot-ai-.md",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "content_hash": "753ef62128db8ae2937f6a28b1e0356e7fa8ffa4e5ae2c6f23f66440eedba75b",
-      "created_at": "2026-12-30T18:47:15.140Z"
+      "content_hash": "054f2f9deda8f4bbc1a76a528cade4225016b401a82dfbc3fe2689a978b45825",
+      "created_at": "2026-12-31T02:34:04.020Z"
     },
     "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants",
@@ -17991,8 +17991,8 @@
       "title": "Architecture Intelligence: skyhook-io/radar Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-architecture-intelligence-skyhook-io-radar-core-invariants.md",
       "repository": "skyhook-io/radar",
-      "content_hash": "40dff0d467959b533b60391c7635e5d66459bf8468a1567fab2b698be31a50ec",
-      "created_at": "2026-12-29T18:27:54.433Z"
+      "content_hash": "0af6c529be9856537bcb6a774c8ab343e7b64c591e480917d9c2075aafeeb579",
+      "created_at": "2026-12-31T02:34:00.627Z"
     },
     "DOM-D-694FEEFE": {
       "record_id": "DOM-D-694FEEFE",
@@ -18102,8 +18102,8 @@
       "title": "Architecture Intelligence: skyhook-io-radar-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-learnings-architecture-intelligence-skyhook-io-radar-learnings-.md",
       "repository": "skyhook-io-radar-learnings",
-      "content_hash": "1d9b29043bf895d8883705b21a6d63047109702dce5c527d8cb040e8a84a9c5a",
-      "created_at": "2026-12-29T18:28:57.003Z"
+      "content_hash": "0a14e64eea0bc6583bc0eb5330079c984668e5f4c303aa61f1fe48d376b1e407",
+      "created_at": "2026-12-31T02:34:10.781Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-vl-8b-instruct-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-vl-8b-instruct-core-invariants",
@@ -47728,8 +47728,8 @@
       "title": "Research & Knowledge Intelligence: PrunaAI/P-Image-OSS-Comfy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-prunaai-p-h3-image-comfy-research-knowledge-intelligence-prunaai-p-image-oss-.md",
       "repository": "PrunaAI/P-Image-OSS-Comfy",
-      "content_hash": "ccb9e656dd8150a71de089979207ebb06cc1c0f8809b9182fe5c650cd674ba9d",
-      "created_at": "2026-12-22T22:11:20.463Z"
+      "content_hash": "213da55175db85206da181e7813547743c1f0471330c9ece41ba26dcf7f26f6b",
+      "created_at": "2026-12-31T02:33:45.401Z"
     },
     "domain_intelligence-architecture-intelligence-kianuni-erosion-cn-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kianuni-erosion-cn-core-invariants",

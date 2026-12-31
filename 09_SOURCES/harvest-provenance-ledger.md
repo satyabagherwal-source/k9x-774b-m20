@@ -23025,3 +23025,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf` | `https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-12-31T02:13:43.987Z |
 | `learn-github-i18next-react-i18next` | `https://github.com/i18next/react-i18next` | `b089e854` | Multi-dimensional audit evidence | 2026-12-31T02:13:52.065Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `3e2acb75` | Multi-dimensional audit evidence | 2026-12-31T02:14:02.898Z |
+| `learn-huggingface-prunaai-p-h3-image-comfy` | `https://huggingface.co/PrunaAI/P-H3-Image-Comfy` | `hf-prunaai` | Multi-dimensional audit evidence | 2026-12-31T02:33:44.766Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `f22f025d` | Multi-dimensional audit evidence | 2026-12-31T02:33:59.174Z |
+| `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `ca5ac073` | Multi-dimensional audit evidence | 2026-12-31T02:33:59.502Z |
+| `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `b513277f` | Multi-dimensional audit evidence | 2026-12-31T02:34:02.725Z |
