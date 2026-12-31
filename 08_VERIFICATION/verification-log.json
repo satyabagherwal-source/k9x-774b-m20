@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261229-8Q7F",
-    "timestamp": "2026-12-29T21:37:29.259Z",
-    "repository": "TypeWhisper/typewhisper-mac",
-    "learningId": "learn-github-typewhisper-typewhisper-mac",
-    "contentHash": "a612026213c080aa0635171c4292aeb64b06c8e65b37a0d113300e269b1e0c8d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-8UFW",
-    "timestamp": "2026-12-29T21:37:34.748Z",
-    "repository": "CaviraOSS/LongMemory",
-    "learningId": "learn-github-caviraoss-longmemory",
-    "contentHash": "3da67ba53490ff790506fa208f6db6a88acd9f49f169147ac908483a5c170396",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261229-QT9Y",
     "timestamp": "2026-12-29T21:51:33.046Z",
     "repository": "ouch-org/ouch",
@@ -7492,6 +7462,36 @@
     "contentHash": "25dfe04ad2ca3f72337a08eb6e546ce5014c752ab4ea00cafe666bdc37238dae",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-UZSL",
+    "timestamp": "2026-12-31T22:54:07.797Z",
+    "repository": "Sentinel7/h3",
+    "learningId": "learn-huggingface-sentinel7-h3",
+    "contentHash": "b14a3fc5adf6a4880dda3936beb2b1bfc40564e2cd4b76b9fe8b2c8ffa974ec4",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-V4AX",
+    "timestamp": "2026-12-31T22:54:13.641Z",
+    "repository": "MobileNativeFoundation/Store",
+    "learningId": "learn-github-mobilenativefoundation-store",
+    "contentHash": "fe407d71010c84a2f47dab4b1fac2d935697de27c3e8444aa670968283122f42",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

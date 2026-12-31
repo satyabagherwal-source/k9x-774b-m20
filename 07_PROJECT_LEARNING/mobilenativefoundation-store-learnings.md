@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mobilenativefoundation-store-learnings.md`  
 > **Source**: github ([https://github.com/MobileNativeFoundation/Store](https://github.com/MobileNativeFoundation/Store))  
-> **Source Version**: `4f97cb02`  
+> **Source Version**: `83ef1a05`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-24T22:13:18.596Z  
+> **Timestamp**: 2026-12-31T22:54:12.455Z  
 > **Learning ID**: `learn-github-mobilenativefoundation-store`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mobilenativefoundation-store-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/MobileNativeFoundation/Store](https://github.com/MobileNativeFoundation/Store))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T22:13:18.590Z  
+> **Harvest Timestamp**: 2026-12-31T22:54:12.450Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A library for reading and writing data that lives in network, disk, and memory.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3435 stars
+- **Stars / Engagement**: 3434 stars
 
 ---
 
@@ -640,11 +640,11 @@ internal val MonotonicTicker: Ticker = TimeSource.Monotonic.markNow().let { time
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #822** (2026-12-23): **[BUG] Store 6: an acknowledged value that the codec can't encode stops drain() for every later key**
-  *Symptoms*: **Describe the bug** If the value codec can't encode the value that the server acknowledges, every `MutationStore.drain()` call sends the same write again and then throws. `drain()` doesn't try the keys that come after that write, so it never sends them.  The server has already accepted the write. The store can't record that, so it sends the write again with the same idempotency key.  **To Reproduce** 1. Use a value codec whose `encode` throws for an empty string. 2. Use a server that acknowledges the write for `a/bad` with an empty string. 3. Queue a write for `a/bad`, then a write for `b/good`. 4. Call `drain()` twice.  Both calls throw the codec's own exception. The server receives `a/bad` twice and never receives `b/good`. `a/bad` stays `INFLIGHT`, `b/good` stays `PENDING`, and `deadLetters()` is empty.  <details> <summary>Test that fails because of this bug</summary>  ```kotlin @file:OptIn(ExperimentalStoreApi::class)  import kotlinx.coroutines.* import kotlinx.coroutines.flow.* import org.mobilenativefoundation.store6.core.* import org.mobilenativefoundation.store6.mutations.* import kotlin.test.*  class NoteKey(ns: String, private val id: String) : StoreKey {     override val namespace = StoreNamespace(ns)     override fun canonicalId() = id }  object StringCodec : MutationCodec<String> {     override fun encode(value: String) = value.encodeToByteArray()     override fun decode(version: Int, bytes: ByteArray) = bytes.decodeToString() }  /** Can't encode an empty value.
+- **Issue #929** (2026-12-31): **[BUG] Store 6: a stream can stay on Loading after another caller gets "not modified"**
+  *Symptoms*: **Describe the bug** A stream that opens on an empty store can stay on `Loading` although the store has the value. It happens if the app invalidates the key and another caller's fetch then answers "not modified" before the stream has shown the value. No call fails, and `get` returns the value. The stream shows the value only after a later fetch.  **To Reproduce** 1. Let the source of truth emit its rows 20 ms late and `Bookkeeper.status` take 5 ms. Use a fetcher that takes 1 ms. It returns a value with an ETag, and `FetcherResult.NotModified` for each request that sends an ETag. 2. Collect `stream(key)` with the default policy. The store has no value yet. 3. Call `invalidate(key)` 50 ms after the start. 4. Call `get(key, Freshness.MustBeFresh)` 66 ms after the start.  The stream emits `Loading` and nothing else in the 10 seconds of virtual time that the test runs. A `get` with `LocalOnly` after that returned the value. I checked this separately, and the test below does not contain it.  The test belongs in the `commonTest` source set of the `core` module, because it uses internal classes and the test class `TestKey`.  <details> <summary>Test that fails because of this bug</summary>  ```kotlin package org.mobilenativefoundation.store6.core  import kotlinx.coroutines.ExperimentalCoroutinesApi import kotlinx.coroutines.delay import kotlinx.coroutines.flow.onEach import kotlinx.coroutines.launch import kotlinx.coroutines.test.StandardTestDispatcher import kotlinx.coroutines.test.a
 
-- **Issue #820** (2026-12-23): **[BUG] Store 6: MustBeFresh stream sometimes stays open after its first fetch returns Deleted**
-  *Symptoms*: **Describe the bug** A `MustBeFresh` stream whose first fetch returns `FetcherResult.Deleted` sometimes stays open after it emits `Error(StoreError.Missing)`. It should complete after that error, as it does in most runs. Code that waits for the stream to complete then waits forever.  **To Reproduce** 1. Create a store whose fetcher returns `FetcherResult.Deleted` at once, with a bookkeeper whose `forget` takes 50 ms. 2. Collect `stream(key, Freshness.MustBeFresh)` until it completes. 3. Repeat with new keys, 100 at a time.  8 of 2,000 streams were still open after 3 seconds. Each had emitted `[Loading, Error]`. The 50 ms delay makes the timing more likely. Other timings were not measured.  <details> <summary>Test that fails because of this bug</summary>  ```kotlin @file:OptIn(ExperimentalStoreApi::class, DelicateStoreApi::class)  import kotlinx.coroutines.* import kotlinx.coroutines.flow.* import org.mobilenativefoundation.store6.core.* import org.mobilenativefoundation.store6.core.seam.* import kotlin.test.*  class NoteKey(private val id: String) : StoreKey {     override val namespace = StoreNamespace("notes")     override fun canonicalId() = id }  class SlowForgetBookkeeper : Bookkeeper {     override suspend fun forget(key: StoreKey) = delay(50)     override suspend fun recordSuccess(key: StoreKey, meta: StoreMeta) = Unit     override suspend fun recordFailure(key: StoreKey, atEpochMillis: Long) = Unit     override suspend fun status(key: StoreKey): KeyStatus? = null     
+- **Issue #918** (2026-12-31): **[BUG] Store 6: the store can fetch without a pause when the server answers "not modified"**
+  *Symptoms*: **Describe the bug** The store can fetch without a pause when the server answers "not modified". I found two ways to get there. In both, no call fails, and the fetches don't stop:  - **One open stream, then `invalidate` and `get` with `MustBeFresh` within a few milliseconds.** In the first test below, the store sent 646 requests in 10 seconds of virtual time. The stream emits `Revalidated` again and again. - **Three streams that start together on an empty store.** In the second test, the store sent 2,495 requests in 10 seconds, and every stream stayed on `Loading`.  **To Reproduce** The delays have to fit together. For the first way: 1. Use a fetcher that needs 5 ms and answers `FetcherResult.NotModified` after its first value. Let `Bookkeeper.status` take 6 ms and `recordSuccess` take 8 ms. 2. Collect `stream(key)` until it shows the value. 3. Call `invalidate(key)`, and 18 ms later `get(key, Freshness.MustBeFresh)`.  For the second way: 1. Use a fetcher that returns a value with an ETag at once, and `FetcherResult.NotModified` for each request that has that ETag. 2. Let the source of truth emit its rows 6 ms late, `Bookkeeper.status` take 1 ms and `recordSuccess` take 4 ms. 3. Start two `CachedOrFetch` streams and then a `MustBeFresh` stream of the same key.  Both tests belong in the `commonTest` source set of the `core` module, because they use internal classes and the test class `TestKey`.  <details> <summary>Test for one stream and a get</summary>  ```kotlin package org.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -661,172 +661,62 @@ internal val MonotonicTicker: Ticker = TimeSource.Monotonic.markNow().let { time
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4f97cb02` (2026-12-22)
-**Commit Message**: Start the docs drift workflow from main (#800)
+### Incident Patch 1: `83ef1a05` (2026-12-31)
+**Commit Message**: Release 5.1.0 (#961)
 
-[skip ci]
-
-GitHub offers manual runs only for workflows on the default branch. This
-file starts the workflow of the same name on the docs branch, which
-updates the Store 6 pages of the docs site after a release.
+Set the version to 5.1.0 and add the changelog entry. The library code
+has not changed since 5.1.0-beta01.
 
 Signed-off-by: Matt Ramotar <[REDACTED_EMAIL]>
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_0176XRGPKrLQtuyug1Lg9bo5
+Claude-Session: https://claude.ai/code/session_01YV4npfGkyfdJrQhccCjSZi
 
-**File**: `.github/workflows/docs-drift.yml` (added, +33/-0)
+**File**: `CHANGELOG.md` (modified, +7/-1)
 ```diff
-@@ -0,0 +1,33 @@
-+name: Docs drift
+@@ -2,6 +2,10 @@
+ 
+ ### Thank you to all our wonderful contributors and users
+ 
++## [5.1.0] (2026-12-30)
 +
-+# GitHub offers manual runs only for workflows on the default branch. This file starts the
-+# workflow of the same name on the docs branch with the same input. It doesn't check out code
-+# or change the site. README.md on the docs branch describes the workflow.
++The first stable release of Store 5.1. The library code is the same as in 5.1.0-beta01. For the changes since 5.0.0, see the entries from 5.1.0-alpha01 to 5.1.0-beta01.
 +
-+on:
-+  workflow_dispatch:
-+    inputs:
-+      store6_ref:
-+        description: Store6 branch, tag, or commit SHA to re-pin. Defaults to the newest v6.* release tag.
-+        required: false
-+        default: ""
-+        type: string
+ ## [5.1.0-beta01] (2026-09-08)
+ 
+ **Bug Fixes**
+@@ -409,7 +413,9 @@ This is a first alpha release of Store ported to RxJava 2.
+ * The change log for Store version 1.x can be
+   found [here](https://github.com/NYTimes/Store/blob/develop/CHANGELOG.md).
+ 
+-[Unreleased]: https://github.com/MobileNativeFoundation/Store/compare/5.1.0-beta01...HEAD
++[Unreleased]: https://github.com/MobileNativeFoundation/Store/compare/5.1.0...HEAD
 +
-+permissions: {}
-+
-+jobs:
-+  start-on-docs:
-+    # Only main starts runs, so a copy of this file on docs can't start itself in a loop.
-+    if: ${{ github.repository == 'MobileNativeFoundation/Store' && github.ref == 'refs/heads/main' }}
-+    runs-on: ubuntu-latest
-+    timeout-minutes: 5
-+    permissions:
-+      actions: write
-+    steps:
-+      - name: Start the docs drift workflow on docs
-+        env:
-+          GH_TOKEN: ${{ github.token }}
-+          STORE6_REF: ${{ inputs.store6_ref }}
-+        run: |
-+          gh workflow run docs-drift.yml --repo "${GITHUB_REPOSITORY}" --ref docs \
-+            -f store6_ref="${STORE6_REF}"
++[5.1.0]: https://github.com/MobileNativeFoundation/Store/releases/tag/5.1.0
+ 
+ [5.1.0-beta01]: https://github.com/MobileNativeFoundation/Store/releases/tag/5.1.0-beta01
+ 
 ```
 
----
-
-### Incident Patch 2: `65f432b1` (2026-12-21)
-**Commit Message**: Start two Store 6 workflows from main (#787)
-
-[skip ci]
-
-GitHub runs schedules only from the default branch and offers manual runs
-only for workflows on it. These files start the daily full suite and the
-release record repair on the store6 branch. They don't check out code or
-build Store 5.
-
-A push to main publishes Store 5 at its current version, so the merge
-commit must carry the instruction that skips CI.
-
-Refs STORE-53
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_0176XRGNMqryNEcP7pMKZF4p
-Signed-off-by: Matt Ramotar <[REDACTED_EMAIL]>
-
-**File**: `.github/workflows/store6-full-jvm.yml` (added, +26/-0)
+**File**: `gradle/libs.versions.toml` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,26 @@
-+name: Store6 full mutations JVM suite
-+
-+# GitHub runs schedules only from the default branch. This file holds the daily schedule for
-+# Store 6 and starts the workflow of the same name on the store6 branch. It doesn't check out
-+# or build anything on main. RELEASING.md on store6 describes the setup.
-+
-+on:
-+  schedule:
-+    - cron: '17 5 * * *'
-+  workflow_dispatch:
-+
-+permissions: {}
-+
-+jobs:
-+  start-on-store6:
-+    # Only main starts runs, so a copy of this file on store6 can't start itself in a loop.
-+    if: ${{ github.repository == 'MobileNativeFoundation/Store' && github.ref == 'refs/heads/main' }}
-+    runs-on: ubuntu-latest
-+    timeout-minutes: 5
-+    permissions:
-+      actions: write
-+    steps:
-+      - name: Start the full suite on store6
-+        env:
-+          GH_TOKEN: ${{ github.token }}
-+        run: gh workflow run store6-full-jvm.yml --repo "${GITHUB_REPOSITORY}" --ref store6
-```
-
-**File**: `.github/workflows/store6-release-record.yml` (added, +51/-0)
-```diff
-@@ -0,0 +1,51 @@
-+name: Store6 release record repair
-+
-+# GitHub offers manual runs only for workflows on the default branch. This file starts the
-+# workflow of the same name on the store6 branch with the same inputs. It doesn't check out
-+# code or change a release. RELEASING.md on store6 describes the procedure.
-+
-+on:
-+  workflow_dispatch:
-+    inputs:
-+      release_tag:
-+        description: Existing release tag whose Maven publication completed
-+        required: true
-+        type: string
-+      source_run_id:
-+        description: CI run that saved the completed publication receipt
-+        required: true
-+        type: string
-+      source_run_attempt:
-+        description: Attempt that saved the completed publication receipt
-+        required: true
-+        type: string
-+      dry_run:
-+        description: Run every check and print the GitHub Release commands without running them
-+        required: false
-+        type: boolean
-+        default: false
-+
-+permissions: {}
-+
-+jobs:
-+  start-on-store6:
-+    # Only main starts runs, so a copy of this file on store6 can't start itself in a loop.
-+    if: ${{ github.repository == 'MobileNativeFoundation/Store' && github.ref == 'refs/heads/main' }}
-+    runs-on: ubuntu-latest
-+    timeout-minutes: 5
-+    permissions:
-+      actions: write
-+    steps:
-+      - name: Start the repair on store6
-+        env:
-+          GH_TOKEN: ${{ github.token }}
-+          RELEASE_TAG: ${{ inputs.release_tag }}
-+          SOURCE_RUN_ID: ${{ inputs.source_run_id }}
-+          SOURCE_RUN_ATTEMPT: ${{ inputs.source_run_attempt }}
-+          DRY_RUN: ${{ inputs.dry_run }}
-+        run: |
-+          gh workflow run store6-release-record.yml --repo "${GITHUB_REPOSITORY}" --ref store6 \
-+            -f release_tag="${RELEASE_TAG}" \
-+            -f source_run_id="${SOURCE_RUN_ID}" \
-+            -f source_run_attempt="${SOURCE_RUN_ATTEMPT}" \
-+            -f dry_run="${DRY_RUN}"
+@@ -26,7 +26,7 @@ kmmBridge = "1.2.1"
+ ktlint = "1.8.0"
+ kover = "0.9.9"
+ #noinspection UnusedVersionCatalogEntry
+-store = "5.1.0-beta01"
++store = "5.1.0"
+ truth = "1.4.5"
+ turbine = "1.2.1"
+ binary-compatibility-validator = "0.18.1"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #864** (2026-12-24): Set the next Store 6 development version (@matt-ramotar)
-- **PR #825** (2026-12-23): End a MustBeFresh stream after its first fetch fails or returns Deleted (@matt-ramotar)
-- **PR #824** (2026-12-23): Report Missing to a LocalOnly stream of a mutation store (@matt-ramotar)
-- **PR #823** (2026-12-23): Move a write to dead letters when its acknowledged value can't be encoded (@matt-ramotar)
-- **PR #821** (2026-12-23): Move a write that can't be decoded to dead letters (@matt-ramotar)
-- **PR #819** (2026-12-22): Keep a queued create visible when its fetch fails (@matt-ramotar)
+- **PR #1006** (2026-12-31): Move the docs site to 6.0.0-alpha04 (@matt-ramotar)
+- **PR #1005** (2026-12-31): Set the next Store 6 development version (@matt-ramotar)
+- **PR #1002** (2026-12-31): Make the test for a deleted value independent of timing (@matt-ramotar)
+- **PR #994** (2026-12-31): Do not mark a new value as stale after a failed status read (@matt-ramotar)
+- **PR #993** (2026-12-31): Prepare the 6.0.0-alpha04 release (@matt-ramotar)
+- **PR #988** (2026-12-31): Stop the endless fetches of one key whose fetcher invalidates its namespace (@matt-ramotar)
 
 ---
 
@@ -846,60 +736,34 @@ Signed-off-by: Matt Ramotar <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Start the docs drift workflow from main
+## X. Release 5.1.0
 
 **RULE**:
-When implementing operations in `.github/workflows/docs-drift.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MobileNativeFoundation/Store. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MobileNativeFoundation/Store. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4f97cb02`: Start the docs drift workflow from main. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `83ef1a05`: Release 5.1.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/docs-drift.yml`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-name: Docs drift
+## [5.1.0] (2026-12-30)
 
-# GitHub offers manual runs only for workflows on the default branch. This file starts the
-# workflow of the same name on the docs branch with the same input. It doesn't check out code
-# or change the site. README.md on the docs branch describes the workflow.
+The first stable release of Store 5.1. The library code is the same as in 5.1.0-beta01. For the changes since 5.0.0, see the entries from 5.1.0-alpha01 to 5.1.0-beta01.
 
-on:
-  workflow_dispatch:
-    inputs:
-      store6_ref:
-        description: Store6 branch, tag, or commit SHA to re-pin. Defaults to the newest v6.* release tag.
-        required: false
-        default: ""
-        type: string
+[Unreleased]: https://github.com/MobileNativeFoundation/Store/compare/5.1.0...HEAD
 
-permissions: {}
-
-jobs:
-  start-on-docs:
-    # Only main starts runs, so a copy of this file on docs can't start itself in a loop.
-    if: ${{ github.repository == 'MobileNativeFoundation/Store' && github.ref == 'refs/heads/main' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      actions: write
-    steps:
-      - name: Start the docs drift workflow on docs
-        env:
-          GH_TOKEN: ${{ github.token }}
-          STORE6_REF: ${{ inputs.store6_ref }}
-        run: |
-          gh workflow run docs-drift.yml --repo "${GITHUB_REPOSITORY}" --ref docs \
-            -f store6_ref="${STORE6_REF}"
+[5.1.0]: https://github.com/MobileNativeFoundation/Store/releases/tag/5.1.0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+[Unreleased]: https://github.com/MobileNativeFoundation/Store/compare/5.1.0-beta01...HEAD
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4f97cb02` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `83ef1a05` are properly handled with clean fallback behavior.

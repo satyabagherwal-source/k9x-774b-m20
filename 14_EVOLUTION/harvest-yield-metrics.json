@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T22:39:23.518Z",
-  "total_cycles_completed": 21747,
-  "total_learnings_persisted": 21747,
+  "last_updated": "2026-12-31T22:54:13.797Z",
+  "total_cycles_completed": 21749,
+  "total_learnings_persisted": 21749,
   "total_rules_promoted": 18220,
   "history": [
-    {
-      "timestamp": "2026-12-31T01:02:41.838Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T01:19:22.034Z",
-      "repository": "Qwen/Qwen3-Embedding-0.6B",
-      "learningId": "learn-huggingface-qwen-qwen3-embedding-0-6b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-31T01:19:37.388Z",
       "repository": "milvus-io/milvus",
@@ -1403,6 +1389,20 @@
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T22:54:07.815Z",
+      "repository": "Sentinel7/h3",
+      "learningId": "learn-huggingface-sentinel7-h3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T22:54:13.797Z",
+      "repository": "MobileNativeFoundation/Store",
+      "learningId": "learn-github-mobilenativefoundation-store",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

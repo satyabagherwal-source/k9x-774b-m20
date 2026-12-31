@@ -23234,3 +23234,5 @@ Every entry in this ledger must capture:
 | `learn-github-zenbu-labs-terminal-browser` | `https://github.com/zenbu-labs/terminal-browser` | `7fbda70d` | Multi-dimensional audit evidence | 2026-12-31T22:39:08.950Z |
 | `learn-huggingface-microsoft-aion-1-0-instruct-2-3b` | `https://huggingface.co/microsoft/Aion-1.0-Instruct-2.3B` | `hf-microso` | Multi-dimensional audit evidence | 2026-12-31T22:39:09.442Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `d7e91216` | Multi-dimensional audit evidence | 2026-12-31T22:39:23.509Z |
+| `learn-huggingface-sentinel7-h3` | `https://huggingface.co/Sentinel7/h3` | `hf-sentine` | Multi-dimensional audit evidence | 2026-12-31T22:54:07.805Z |
+| `learn-github-mobilenativefoundation-store` | `https://github.com/MobileNativeFoundation/Store` | `83ef1a05` | Multi-dimensional audit evidence | 2026-12-31T22:54:13.649Z |

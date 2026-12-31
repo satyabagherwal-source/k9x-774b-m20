@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T22:39:38.710Z",
+  "last_updated": "2026-12-31T22:54:26.059Z",
   "total_records": 5129,
   "domains": {
     "A": {
@@ -26300,8 +26300,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "da7c2eef0d208b1c113b9ffdbed4ee4d7008dbcc5daa391431fa2c4eb37882df",
-      "created_at": "2026-12-31T21:48:31.752Z"
+      "content_hash": "a9239d2901896a46b80383077d74e661db8348f70b1889eb8148778deed50b87",
+      "created_at": "2026-12-31T22:54:26.059Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -45268,8 +45268,8 @@
       "title": "Research & Knowledge Intelligence: Sentinel7/h3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentinel7-h3-research-knowledge-intelligence-sentinel7-h3-core-invariants.md",
       "repository": "Sentinel7/h3",
-      "content_hash": "cfe086388837f953acf358b7729e3e17645b09426d2f0c6472225732021d79c3",
-      "created_at": "2026-12-17T17:24:20.215Z"
+      "content_hash": "a0f4f038a7a62a9cdf311f0336f74ace32f4785186123f317da3d11a45c765e6",
+      "created_at": "2026-12-31T22:54:08.266Z"
     },
     "DOM-D-A5C5FED6": {
       "record_id": "DOM-D-A5C5FED6",
@@ -45319,8 +45319,8 @@
       "title": "Research & Knowledge Intelligence: hf-sentinel7-h3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentinel7-h3-learnings-research-knowledge-intelligence-hf-sentinel7-h3-learni.md",
       "repository": "hf-sentinel7-h3-learnings",
-      "content_hash": "76016882e8f774a415a5703ab5fb8060af68f8eaf75c83affeb93801b3a34ee0",
-      "created_at": "2026-12-17T17:24:44.997Z"
+      "content_hash": "05a870df949e76589ab56c55eaa6e5d9353486ff2eed1402bcf983e89dd2ce52",
+      "created_at": "2026-12-31T22:54:19.765Z"
     },
     "domain_intelligence-technical-construction-intelligence-lxml-lxml-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-lxml-lxml-core-invariants",
@@ -86715,8 +86715,8 @@
       "title": "Architecture Intelligence: MobileNativeFoundation/Store Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mobilenativefoundation-store-architecture-intelligence-mobilenativefoundation-st.md",
       "repository": "MobileNativeFoundation/Store",
-      "content_hash": "9ced8c8c7564cdc31f5f24c3db38c21f3a8013bd189d211be19af5a9e07e49ed",
-      "created_at": "2026-12-24T22:13:22.507Z"
+      "content_hash": "06cafe20270da9c988ee069e7248e7c3f843b1c00f83438055f6eef4f76fff39",
+      "created_at": "2026-12-31T22:54:14.765Z"
     },
     "domain_intelligence-architecture-intelligence-mobilenativefoundation-store-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mobilenativefoundation-store-learnings-core-invariants",
@@ -86724,8 +86724,8 @@
       "title": "Architecture Intelligence: mobilenativefoundation-store-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mobilenativefoundation-store-learnings-architecture-intelligence-mobilenativefou.md",
       "repository": "mobilenativefoundation-store-learnings",
-      "content_hash": "ff9241fd760a8e514c97c10bfd2be6d232ab7148bf4afcde2edede4090d80644",
-      "created_at": "2026-12-24T22:13:39.643Z"
+      "content_hash": "8dcb41124a0988bb250db0a7711d8abc0fc79e3a3ee955a4bc3fa268f2d1cd04",
+      "created_at": "2026-12-31T22:54:22.984Z"
     },
     "domain_intelligence-technical-construction-intelligence-linkwarden-linkwarden-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-linkwarden-linkwarden-core-invariants",

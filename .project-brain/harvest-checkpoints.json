@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-31T22:39:23.523Z",
+  "last_updated": "2026-12-31T22:54:13.802Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10927,14 +10927,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mobilenativefoundation-store",
-      "content_hash": "6c02379da738aa325576197425aabc4ee0867674409719d6282de8bfbae3d681",
-      "verified_at": "2026-12-24T22:13:21.183Z",
+      "content_hash": "fe407d71010c84a2f47dab4b1fac2d935697de27c3e8444aa670968283122f42",
+      "verified_at": "2026-12-31T22:54:13.801Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T22:13:21.183Z"
+      "last_updated": "2026-12-31T22:54:13.801Z"
     },
     "nats-io/nats-server": {
       "repository": "nats-io/nats-server",
@@ -19687,14 +19687,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-sentinel7-h3",
-      "content_hash": "aaf2fe93cdd6e24900546f74e30fb6aa3f873efcf45f5909e27b1a1381aa974e",
-      "verified_at": "2026-12-17T17:24:19.733Z",
+      "content_hash": "b14a3fc5adf6a4880dda3936beb2b1bfc40564e2cd4b76b9fe8b2c8ffa974ec4",
+      "verified_at": "2026-12-31T22:54:07.819Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T17:24:19.733Z"
+      "last_updated": "2026-12-31T22:54:07.819Z"
     },
     "AngelSlim/Hy4-flash-GGUF": {
       "repository": "AngelSlim/Hy4-flash-GGUF",

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-31T22:39:37.473Z",
+  "updated_at": "2026-12-31T22:54:21.868Z",
   "stats": {
-    "total_discovered": 25194,
-    "approved_pending_harvest": 23973,
+    "total_discovered": 25200,
+    "approved_pending_harvest": 23979,
     "harvested_count": 0,
     "rejected_count": 1221,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 23945,
+      "COMMUNITY_AND_EXPERT": 23951,
       "OFFICIAL_DOCUMENTATION": 723,
       "STANDARDS_AND_SPECIFICATIONS": 281,
       "ENGINEERING_BLOGS": 16,
@@ -545756,6 +545756,138 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
         "fileName": "nucleoidai-nucleoid-learnings.md"
+      }
+    },
+    "SRC-FD03FEBE9C87": {
+      "id": "SRC-FD03FEBE9C87",
+      "url": "https://claude.ai/code/session_01YV4npfGkyfdJrQhccCjSZi",
+      "title": "https://claude.ai/code/session_01YV4npfGkyfdJrQhccCjSZi",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T22:54:20.621Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mobilenativefoundation-store-learnings.md",
+        "fileName": "mobilenativefoundation-store-learnings.md"
+      }
+    },
+    "SRC-2B561FEA628F": {
+      "id": "SRC-2B561FEA628F",
+      "url": "https://github.com/NYTimes/Store/blob/develop/CHANGELOG.md",
+      "title": "https://github.com/NYTimes/Store/blob/develop/CHANGELOG.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T22:54:20.858Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mobilenativefoundation-store-learnings.md",
+        "fileName": "mobilenativefoundation-store-learnings.md"
+      }
+    },
+    "SRC-87023EB48A07": {
+      "id": "SRC-87023EB48A07",
+      "url": "https://github.com/MobileNativeFoundation/Store/compare/5.1.0-beta01...HEAD",
+      "title": "https://github.com/MobileNativeFoundation/Store/compare/5.1.0-beta01...HEAD",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T22:54:21.118Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mobilenativefoundation-store-learnings.md",
+        "fileName": "mobilenativefoundation-store-learnings.md"
+      }
+    },
+    "SRC-4E0C44EB5B9F": {
+      "id": "SRC-4E0C44EB5B9F",
+      "url": "https://github.com/MobileNativeFoundation/Store/compare/5.1.0...HEAD",
+      "title": "https://github.com/MobileNativeFoundation/Store/compare/5.1.0...HEAD",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T22:54:21.399Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mobilenativefoundation-store-learnings.md",
+        "fileName": "mobilenativefoundation-store-learnings.md"
+      }
+    },
+    "SRC-BA42B161CD9A": {
+      "id": "SRC-BA42B161CD9A",
+      "url": "https://github.com/MobileNativeFoundation/Store/releases/tag/5.1.0",
+      "title": "https://github.com/MobileNativeFoundation/Store/releases/tag/5.1.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T22:54:21.637Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mobilenativefoundation-store-learnings.md",
+        "fileName": "mobilenativefoundation-store-learnings.md"
+      }
+    },
+    "SRC-D7B4E970BAEC": {
+      "id": "SRC-D7B4E970BAEC",
+      "url": "https://github.com/MobileNativeFoundation/Store/releases/tag/5.1.0-beta01",
+      "title": "https://github.com/MobileNativeFoundation/Store/releases/tag/5.1.0-beta01",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T22:54:21.868Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mobilenativefoundation-store-learnings.md",
+        "fileName": "mobilenativefoundation-store-learnings.md"
       }
     }
   }

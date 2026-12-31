@@ -7253,10 +7253,10 @@
     "repository": "MobileNativeFoundation/Store",
     "platform": "github",
     "sourceUrl": "https://github.com/MobileNativeFoundation/Store",
-    "sourceVersion": "4f97cb02",
+    "sourceVersion": "83ef1a05",
     "license": "Apache-2.0",
-    "contentHash": "6c02379da738aa325576197425aabc4ee0867674409719d6282de8bfbae3d681",
-    "lastHarvestedAt": "2026-12-24T22:13:21.170Z",
+    "contentHash": "fe407d71010c84a2f47dab4b1fac2d935697de27c3e8444aa670968283122f42",
+    "lastHarvestedAt": "2026-12-31T22:54:13.649Z",
     "learningId": "learn-github-mobilenativefoundation-store"
   },
   "nats-io-nats-server": {
@@ -13065,8 +13065,8 @@
     "sourceUrl": "https://huggingface.co/Sentinel7/h3",
     "sourceVersion": "hf-sentinel7-h3",
     "license": "Open-Source",
-    "contentHash": "aaf2fe93cdd6e24900546f74e30fb6aa3f873efcf45f5909e27b1a1381aa974e",
-    "lastHarvestedAt": "2026-12-17T17:24:19.712Z",
+    "contentHash": "b14a3fc5adf6a4880dda3936beb2b1bfc40564e2cd4b76b9fe8b2c8ffa974ec4",
+    "lastHarvestedAt": "2026-12-31T22:54:07.805Z",
     "learningId": "learn-huggingface-sentinel7-h3"
   },
   "hf-angelslim-hy4-flash-gguf": {
