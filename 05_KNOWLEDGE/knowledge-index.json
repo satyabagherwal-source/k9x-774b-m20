@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-31T21:01:07.630Z",
-  "total_verified_learnings": 9461,
+  "last_updated": "2026-12-31T21:16:30.943Z",
+  "total_verified_learnings": 9462,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43500,
+  "total_items": 43512,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -325733,7 +325733,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/RadixArk/DaisyRose-27B",
       "source_version": "hf-radixark-daisyrose-27b",
-      "content_hash": "923962775a8317f31f839d3979156e4044100ff7d7a6064abbc3c1da939f57e2",
+      "content_hash": "db729bca55664de6e87ff35e1db5f426d6829533b5dffdb1c21ee4d3728347ad",
       "dossier_path": "07_PROJECT_LEARNING/hf-radixark-daisyrose-27b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-radixark-daisyrose-27b-learnings.md",
       "promoted_rules": [
@@ -325758,7 +325758,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T15:28:13.194Z",
+      "verified_at": "2026-12-31T21:16:02.630Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -325775,9 +325775,9 @@
       "title": "Research & Knowledge Intelligence: RadixArk/DaisyRose-27B Core Invariants",
       "repository": "RadixArk/DaisyRose-27B",
       "source_version": "hf-radixark-daisyrose-27b",
-      "content_hash": "67e9238732c8ff83e928bfff453043aeb693e4c14a74d8ec97fe0a79c5c9602e",
+      "content_hash": "c36584d85c98a9cac1cd35517643010f1de5c4c33ce1b995715f39bdd7380ae0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T15:28:13.940Z"
+      "persisted_at": "2026-12-31T21:16:03.875Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-radixark-daisyrose-27b-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-radixark-daisyrose-27b-learnings-core-invaria",
@@ -325787,9 +325787,9 @@
       "title": "Research & Knowledge Intelligence: hf-radixark-daisyrose-27b-learnings Core Invariants",
       "repository": "hf-radixark-daisyrose-27b-learnings",
       "source_version": "HEAD",
-      "content_hash": "1374e3d8c4c854037c8a7828a9b62a44e30943bd305282541390c56f895d4f40",
+      "content_hash": "e80d80f5b92965e51784424d6de30159e70cbe67db6b9cdc1882f45788a9a9f8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T15:28:27.669Z"
+      "persisted_at": "2026-12-31T21:16:19.784Z"
     },
     "rule-9369": {
       "learning_id": "rule-9369",
@@ -531476,8 +531476,8 @@
       "slug": "ouch-org-ouch",
       "platform": "github",
       "source_url": "https://github.com/ouch-org/ouch",
-      "source_version": "a4d9696d",
-      "content_hash": "be6e43b6021ed9c084f90d2940aaac9584f576893c545fbca2203d2c07735e95",
+      "source_version": "60284cfa",
+      "content_hash": "fda89ca0a00179fed4b17f35540c9da4a467937fe62d80f1fef6cb79cc0af121",
       "dossier_path": "07_PROJECT_LEARNING/ouch-org-ouch-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ouch-org-ouch-learnings.md",
       "promoted_rules": [
@@ -531510,6 +531510,11 @@
           "number": 16498,
           "title": "Improve build security and signing",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16840,
+          "title": "avoid UTF-8 char boundary panic in rar_volumes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -531517,7 +531522,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T21:51:32.413Z",
+      "verified_at": "2026-12-31T21:16:05.057Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -531559,10 +531564,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-ouch-org-ouch-quality-verification-intelligence-ouch-org-ouch-core-invariants.md",
       "title": "Quality & Verification Intelligence: ouch-org/ouch Core Invariants",
       "repository": "ouch-org/ouch",
-      "source_version": "a4d9696d",
-      "content_hash": "82bfebd8efc745b5b31745302b7b7d53cc370e27f113317f2217ffcde6067cf4",
+      "source_version": "60284cfa",
+      "content_hash": "f194b26a0291d6a83adeb87b0f117bf05befc970440dc429c221880f7c50f86d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T21:51:34.194Z"
+      "persisted_at": "2026-12-31T21:16:06.735Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ouch-org-ouch": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ouch-org-ouch",
@@ -531571,10 +531576,10 @@
       "relative_path": "08_VERIFICATION/ouch-org-ouch-verification-protocol-empirical-defect-shield-for-ouch-org-ouch.md",
       "title": "Verification Protocol: Empirical Defect Shield for ouch-org/ouch",
       "repository": "ouch-org/ouch",
-      "source_version": "47b84bb4",
-      "content_hash": "3b33e34eeb1a4cc90c5e41f015d609b51709c3fe22787fb2ac26ece37aeb7099",
+      "source_version": "60284cfa",
+      "content_hash": "c633341378ac526eda3fa5f88daeae9cc0bd7b155b97626ff58f22c6861c4674",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T21:39:47.201Z"
+      "persisted_at": "2026-12-31T21:16:07.444Z"
     },
     "domain_intelligence-quality-verification-intelligence-ouch-org-ouch-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-ouch-org-ouch-learnings-core-invariants",
@@ -531584,9 +531589,9 @@
       "title": "Quality & Verification Intelligence: ouch-org-ouch-learnings Core Invariants",
       "repository": "ouch-org-ouch-learnings",
       "source_version": "HEAD",
-      "content_hash": "e2f4b0aaab5c1e459d93bb68a10a5692ec5c2276d0d54259451339644b9699e1",
+      "content_hash": "71e0ed5b0e37bc8ca29fb1836ad5c50c9d11e45df27faf2c5e42e4bb9346f6e2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T21:51:51.839Z"
+      "persisted_at": "2026-12-31T21:16:18.208Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ouch-org-ouch-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ouch-org-ouch-learnings",
@@ -531596,9 +531601,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ouch-org-ouch-learnings",
       "repository": "ouch-org-ouch-learnings",
       "source_version": "HEAD",
-      "content_hash": "72cd868120fd4364dcc5612716e68b729accd43fbc445cb83b4f3233124f42d3",
+      "content_hash": "27d543508108f8659f7a5efef29b73fd873ee1ccb11953cd8a7e82726c6f7e3e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T21:51:52.284Z"
+      "persisted_at": "2026-12-31T21:16:18.714Z"
     },
     "learn-github-lysine-dev-okio": {
       "learning_id": "learn-github-lysine-dev-okio",
@@ -614161,6 +614166,175 @@
       "content_hash": "034ecf393732ff4b7203e5685a30eb8b7bececae835f250c9a9cf59b585487ae",
       "domain_letter": "G",
       "persisted_at": "2026-12-31T21:01:06.659Z"
+    },
+    "rule-16840": {
+      "learning_id": "rule-16840",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16840,
+      "title": "avoid UTF-8 char boundary panic in rar_volumes",
+      "source_url": "https://github.com/ouch-org/ouch",
+      "source_version": "60284cfa",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T21:16:05.057Z"
+    },
+    "candidate_directive-avoid-utf-8-char-boundary-panic-in-rar_volumes": {
+      "item_id": "candidate_directive-avoid-utf-8-char-boundary-panic-in-rar_volumes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CXJ9-avoid-utf-8-char-boundary-panic-in-rar_volumes.md",
+      "title": "avoid UTF-8 char boundary panic in rar_volumes",
+      "repository": "ouch-org/ouch",
+      "source_version": "60284cfa",
+      "content_hash": "c2aa1f21f01a3e696ee948745652e2c6ff8b9b99397abe162e4b2310a79f76de",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-31T21:16:06.215Z"
+    },
+    "learn-github-hasaneyldrm-exercises-dataset": {
+      "learning_id": "learn-github-hasaneyldrm-exercises-dataset",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "hasaneyldrm/exercises-dataset",
+      "repository": "hasaneyldrm/exercises-dataset",
+      "slug": "hasaneyldrm-exercises-dataset",
+      "platform": "github",
+      "source_url": "https://github.com/hasaneyldrm/exercises-dataset",
+      "source_version": "c461d622",
+      "content_hash": "db3abaf91405acf633699847d7a994b7ab862fc6e36955fa780a31e25b1a53b1",
+      "dossier_path": "07_PROJECT_LEARNING/hasaneyldrm-exercises-dataset-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hasaneyldrm-exercises-dataset-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 16841,
+          "title": "Empirical Invariant Guard in .gitattributes",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-31T21:16:10.807Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-16841": {
+      "learning_id": "rule-16841",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16841,
+      "title": "Empirical Invariant Guard in .gitattributes",
+      "source_url": "https://github.com/hasaneyldrm/exercises-dataset",
+      "source_version": "c461d622",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T21:16:10.807Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-gitattributes": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-gitattributes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DFIB-empirical-invariant-guard-in-gitattributes.md",
+      "title": "Empirical Invariant Guard in .gitattributes",
+      "repository": "hasaneyldrm-exercises-dataset-learnings",
+      "source_version": "HEAD",
+      "content_hash": "079eef950a50896edd928a00a209f55d732cc687a353815e2a4297431dc28ddb",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-31T21:16:29.509Z"
+    },
+    "domain_intelligence-content-information-intelligence-hasaneyldrm-exercises-dataset-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-hasaneyldrm-exercises-dataset-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-hasaneyldrm-exercises-dataset-content-information-intelligence-hasaneyldrm-exerc.md",
+      "title": "Content & Information Intelligence: hasaneyldrm/exercises-dataset Core Invariants",
+      "repository": "hasaneyldrm/exercises-dataset",
+      "source_version": "c461d622",
+      "content_hash": "e377b24578c648b78b59d2dccfd2b27f97ce896bc2fed0d0666d20ed9ec3c43e",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-31T21:16:12.404Z"
+    },
+    "skill_playbook-skill-operational-integration-playbook-for-hasaneyldrm-exercises-dataset": {
+      "item_id": "skill_playbook-skill-operational-integration-playbook-for-hasaneyldrm-exercises-dataset",
+      "artifact_type": "skill_playbook",
+      "target_folder": "03_SKILLS",
+      "relative_path": "03_SKILLS/hasaneyldrm-exercises-dataset-skill-operational-integration-playbook-for-hasaney.md",
+      "title": "Skill: Operational & Integration Playbook for hasaneyldrm/exercises-dataset",
+      "repository": "hasaneyldrm/exercises-dataset",
+      "source_version": "c461d622",
+      "content_hash": "e6d01db399f7daac7613af2a5015c39f16b3050bd8bed17071b198f1c107287e",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-31T21:16:12.972Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hasaneyldrm-exercises-dataset": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hasaneyldrm-exercises-dataset",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hasaneyldrm-exercises-dataset-verification-protocol-empirical-defect-shield-for-.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hasaneyldrm/exercises-dataset",
+      "repository": "hasaneyldrm/exercises-dataset",
+      "source_version": "c461d622",
+      "content_hash": "20ef362f34843d2aa7e79904b8f4b64451547b4bbbcfb0905c312b6233cea6cb",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-31T21:16:13.417Z"
+    },
+    "candidate_directive-volumes-avoid-utf-8-char-boundary-panic-in-rar_volumes": {
+      "item_id": "candidate_directive-volumes-avoid-utf-8-char-boundary-panic-in-rar_volumes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-D6E4-volumes-avoid-utf-8-char-boundary-panic-in-rar_volumes.md",
+      "title": "volumes): avoid UTF-8 char boundary panic in rar_volumes",
+      "repository": "ouch-org-ouch-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bf507ac6d013a4dc4186451ae1f419261858f39860950ce99d3cb1074168bb24",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-31T21:16:17.693Z"
+    },
+    "domain_intelligence-content-information-intelligence-hasaneyldrm-exercises-dataset-learnings-core-in": {
+      "item_id": "domain_intelligence-content-information-intelligence-hasaneyldrm-exercises-dataset-learnings-core-in",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-hasaneyldrm-exercises-dataset-learnings-content-information-intelligence-hasaney.md",
+      "title": "Content & Information Intelligence: hasaneyldrm-exercises-dataset-learnings Core Invariants",
+      "repository": "hasaneyldrm-exercises-dataset-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8783075ac4871cd6a8432d9844ce75dc525846a383bd326f7e313494398b6ca2",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-31T21:16:30.000Z"
+    },
+    "skill_playbook-skill-operational-integration-playbook-for-hasaneyldrm-exercises-dataset-learnin": {
+      "item_id": "skill_playbook-skill-operational-integration-playbook-for-hasaneyldrm-exercises-dataset-learnin",
+      "artifact_type": "skill_playbook",
+      "target_folder": "03_SKILLS",
+      "relative_path": "03_SKILLS/hasaneyldrm-exercises-dataset-learnings-skill-operational-integration-playbook-f.md",
+      "title": "Skill: Operational & Integration Playbook for hasaneyldrm-exercises-dataset-learnings",
+      "repository": "hasaneyldrm-exercises-dataset-learnings",
+      "source_version": "HEAD",
+      "content_hash": "74eb143af536a06a6c9da5e2a5d1d6c2983128b91a137afb76be55e43fdd42d2",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-31T21:16:30.493Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hasaneyldrm-exercises-dataset-": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hasaneyldrm-exercises-dataset-",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hasaneyldrm-exercises-dataset-learnings-verification-protocol-empirical-defect-s.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hasaneyldrm-exercises-dataset-learnings",
+      "repository": "hasaneyldrm-exercises-dataset-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9aad5311650529ccfaf18185e8d1aa289e2644e27d16226b521ad6629371f1f5",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-31T21:16:30.943Z"
     }
   },
   "ai-builder-brain": {

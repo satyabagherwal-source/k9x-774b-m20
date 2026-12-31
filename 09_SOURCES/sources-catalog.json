@@ -7173,10 +7173,10 @@
     "repository": "ouch-org/ouch",
     "platform": "github",
     "sourceUrl": "https://github.com/ouch-org/ouch",
-    "sourceVersion": "a4d9696d",
+    "sourceVersion": "60284cfa",
     "license": "NOASSERTION",
-    "contentHash": "be6e43b6021ed9c084f90d2940aaac9584f576893c545fbca2203d2c07735e95",
-    "lastHarvestedAt": "2026-12-29T21:51:33.054Z",
+    "contentHash": "fda89ca0a00179fed4b17f35540c9da4a467937fe62d80f1fef6cb79cc0af121",
+    "lastHarvestedAt": "2026-12-31T21:16:05.639Z",
     "learningId": "learn-github-ouch-org-ouch"
   },
   "goharbor-harbor": {
@@ -12965,8 +12965,8 @@
     "sourceUrl": "https://huggingface.co/RadixArk/DaisyRose-27B",
     "sourceVersion": "hf-radixark-daisyrose-27b",
     "license": "Open-Source",
-    "contentHash": "923962775a8317f31f839d3979156e4044100ff7d7a6064abbc3c1da939f57e2",
-    "lastHarvestedAt": "2026-12-23T15:28:13.569Z",
+    "contentHash": "db729bca55664de6e87ff35e1db5f426d6829533b5dffdb1c21ee4d3728347ad",
+    "lastHarvestedAt": "2026-12-31T21:16:03.228Z",
     "learningId": "learn-huggingface-radixark-daisyrose-27b"
   },
   "xevrion-hatchzip": {
@@ -15878,5 +15878,15 @@
     "contentHash": "661fd87bd99ed4da4891aec0272cc484cf5551d834ac296b2b50ffb0d500d2be",
     "lastHarvestedAt": "2026-12-31T15:09:26.885Z",
     "learningId": "learn-github-babysor-universalthroat"
+  },
+  "hasaneyldrm-exercises-dataset": {
+    "repository": "hasaneyldrm/exercises-dataset",
+    "platform": "github",
+    "sourceUrl": "https://github.com/hasaneyldrm/exercises-dataset",
+    "sourceVersion": "c461d622",
+    "license": "NOASSERTION",
+    "contentHash": "db3abaf91405acf633699847d7a994b7ab862fc6e36955fa780a31e25b1a53b1",
+    "lastHarvestedAt": "2026-12-31T21:16:11.341Z",
+    "learningId": "learn-github-hasaneyldrm-exercises-dataset"
   }
 }

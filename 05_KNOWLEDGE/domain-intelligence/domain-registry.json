@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T21:01:07.168Z",
-  "total_records": 5124,
+  "last_updated": "2026-12-31T21:16:30.000Z",
+  "total_records": 5126,
   "domains": {
     "A": {
       "total": 66,
@@ -4215,7 +4215,7 @@
       ]
     },
     "I": {
-      "total": 306,
+      "total": 308,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -4522,7 +4522,9 @@
         "domain_intelligence-content-information-intelligence-remarkjs-remark-core-invariants",
         "domain_intelligence-content-information-intelligence-remarkjs-remark-learnings-core-invariants",
         "domain_intelligence-content-information-intelligence-mahmud0808-teledrive-core-invariants",
-        "DOM-I-1B28926F"
+        "DOM-I-1B28926F",
+        "domain_intelligence-content-information-intelligence-hasaneyldrm-exercises-dataset-core-invariants",
+        "domain_intelligence-content-information-intelligence-hasaneyldrm-exercises-dataset-learnings-core-in"
       ]
     },
     "J": {
@@ -36185,8 +36187,8 @@
       "title": "Research & Knowledge Intelligence: RadixArk/DaisyRose-27B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-radixark-daisyrose-27b-research-knowledge-intelligence-radixark-daisyrose-27b.md",
       "repository": "RadixArk/DaisyRose-27B",
-      "content_hash": "67e9238732c8ff83e928bfff453043aeb693e4c14a74d8ec97fe0a79c5c9602e",
-      "created_at": "2026-12-23T15:28:13.940Z"
+      "content_hash": "c36584d85c98a9cac1cd35517643010f1de5c4c33ce1b995715f39bdd7380ae0",
+      "created_at": "2026-12-31T21:16:03.875Z"
     },
     "DOM-D-14D059C0": {
       "record_id": "DOM-D-14D059C0",
@@ -36236,8 +36238,8 @@
       "title": "Research & Knowledge Intelligence: hf-radixark-daisyrose-27b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-radixark-daisyrose-27b-learnings-research-knowledge-intelligence-hf-radixark-.md",
       "repository": "hf-radixark-daisyrose-27b-learnings",
-      "content_hash": "1374e3d8c4c854037c8a7828a9b62a44e30943bd305282541390c56f895d4f40",
-      "created_at": "2026-12-23T15:28:27.669Z"
+      "content_hash": "e80d80f5b92965e51784424d6de30159e70cbe67db6b9cdc1882f45788a9a9f8",
+      "created_at": "2026-12-31T21:16:19.784Z"
     },
     "domain_intelligence-architecture-intelligence-zvec-ai-zvec-grep-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zvec-ai-zvec-grep-core-invariants",
@@ -77611,8 +77613,8 @@
       "title": "Quality & Verification Intelligence: ouch-org/ouch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-ouch-org-ouch-quality-verification-intelligence-ouch-org-ouch-core-invariants.md",
       "repository": "ouch-org/ouch",
-      "content_hash": "82bfebd8efc745b5b31745302b7b7d53cc370e27f113317f2217ffcde6067cf4",
-      "created_at": "2026-12-29T21:51:34.194Z"
+      "content_hash": "f194b26a0291d6a83adeb87b0f117bf05befc970440dc429c221880f7c50f86d",
+      "created_at": "2026-12-31T21:16:06.735Z"
     },
     "domain_intelligence-quality-verification-intelligence-ouch-org-ouch-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-ouch-org-ouch-learnings-core-invariants",
@@ -77620,8 +77622,8 @@
       "title": "Quality & Verification Intelligence: ouch-org-ouch-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-ouch-org-ouch-learnings-quality-verification-intelligence-ouch-org-ouch-learning.md",
       "repository": "ouch-org-ouch-learnings",
-      "content_hash": "e2f4b0aaab5c1e459d93bb68a10a5692ec5c2276d0d54259451339644b9699e1",
-      "created_at": "2026-12-29T21:51:51.839Z"
+      "content_hash": "71e0ed5b0e37bc8ca29fb1836ad5c50c9d11e45df27faf2c5e42e4bb9346f6e2",
+      "created_at": "2026-12-31T21:16:18.208Z"
     },
     "domain_intelligence-content-information-intelligence-lysine-dev-okio-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-lysine-dev-okio-core-invariants",
@@ -93646,6 +93648,24 @@
       "repository": "hf-huggingfacetb-smolvlm2-256m-video-instruct-learnings",
       "content_hash": "a8b41145d75db2392f1de0eeb305ed9c0f1954401671fd2cc37c3d00a2faff84",
       "created_at": "2026-12-31T20:12:12.506Z"
+    },
+    "domain_intelligence-content-information-intelligence-hasaneyldrm-exercises-dataset-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-hasaneyldrm-exercises-dataset-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: hasaneyldrm/exercises-dataset Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-hasaneyldrm-exercises-dataset-content-information-intelligence-hasaneyldrm-exerc.md",
+      "repository": "hasaneyldrm/exercises-dataset",
+      "content_hash": "e377b24578c648b78b59d2dccfd2b27f97ce896bc2fed0d0666d20ed9ec3c43e",
+      "created_at": "2026-12-31T21:16:12.404Z"
+    },
+    "domain_intelligence-content-information-intelligence-hasaneyldrm-exercises-dataset-learnings-core-in": {
+      "record_id": "domain_intelligence-content-information-intelligence-hasaneyldrm-exercises-dataset-learnings-core-in",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: hasaneyldrm-exercises-dataset-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-hasaneyldrm-exercises-dataset-learnings-content-information-intelligence-hasaney.md",
+      "repository": "hasaneyldrm-exercises-dataset-learnings",
+      "content_hash": "8783075ac4871cd6a8432d9844ce75dc525846a383bd326f7e313494398b6ca2",
+      "created_at": "2026-12-31T21:16:30.000Z"
     }
   }
 }

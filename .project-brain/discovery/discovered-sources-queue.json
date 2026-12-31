@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-31T21:01:06.040Z",
+  "updated_at": "2026-12-31T21:16:28.858Z",
   "stats": {
-    "total_discovered": 25152,
-    "approved_pending_harvest": 23934,
+    "total_discovered": 25184,
+    "approved_pending_harvest": 23966,
     "harvested_count": 0,
     "rejected_count": 1218,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 23903,
+      "COMMUNITY_AND_EXPERT": 23935,
       "OFFICIAL_DOCUMENTATION": 723,
       "STANDARDS_AND_SPECIFICATIONS": 281,
       "ENGINEERING_BLOGS": 16,
@@ -544853,6 +544853,710 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/slatedb-slatedb-learnings.md",
         "fileName": "slatedb-slatedb-learnings.md"
+      }
+    },
+    "SRC-AFBA96F60B5B": {
+      "id": "SRC-AFBA96F60B5B",
+      "url": "https://github.com/hasaneyldrm/exercises-dataset",
+      "title": "https://github.com/hasaneyldrm/exercises-dataset",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T21:16:20.460Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hasaneyldrm-exercises-dataset-learnings.md",
+        "fileName": "hasaneyldrm-exercises-dataset-learnings.md"
+      }
+    },
+    "SRC-EFFE51AF437A": {
+      "id": "SRC-EFFE51AF437A",
+      "url": "https://movekit.com/",
+      "title": "https://movekit.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T21:16:20.712Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hasaneyldrm-exercises-dataset-learnings.md",
+        "fileName": "hasaneyldrm-exercises-dataset-learnings.md"
+      }
+    },
+    "SRC-7F822EEE2AF9": {
+      "id": "SRC-7F822EEE2AF9",
+      "url": "https://movekit.com/license",
+      "title": "https://movekit.com/license",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T21:16:20.966Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hasaneyldrm-exercises-dataset-learnings.md",
+        "fileName": "hasaneyldrm-exercises-dataset-learnings.md"
+      }
+    },
+    "SRC-755B9F01E893": {
+      "id": "SRC-755B9F01E893",
+      "url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "title": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T21:16:21.272Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hasaneyldrm-exercises-dataset-learnings.md",
+        "fileName": "hasaneyldrm-exercises-dataset-learnings.md"
+      }
+    },
+    "SRC-8D0D5545E9CB": {
+      "id": "SRC-8D0D5545E9CB",
+      "url": "https://creativecommons.org/licenses/by/4.0",
+      "title": "https://creativecommons.org/licenses/by/4.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T21:16:21.523Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hasaneyldrm-exercises-dataset-learnings.md",
+        "fileName": "hasaneyldrm-exercises-dataset-learnings.md"
+      }
+    },
+    "SRC-E6DE265CECA4": {
+      "id": "SRC-E6DE265CECA4",
+      "url": "https://movekit.com/terms",
+      "title": "https://movekit.com/terms",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T21:16:21.826Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hasaneyldrm-exercises-dataset-learnings.md",
+        "fileName": "hasaneyldrm-exercises-dataset-learnings.md"
+      }
+    },
+    "SRC-E1808AF1313F": {
+      "id": "SRC-E1808AF1313F",
+      "url": "https://hasaneyldrm.github.io/exercises-dataset",
+      "title": "https://hasaneyldrm.github.io/exercises-dataset",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T21:16:22.100Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hasaneyldrm-exercises-dataset-learnings.md",
+        "fileName": "hasaneyldrm-exercises-dataset-learnings.md"
+      }
+    },
+    "SRC-EEA18A1A1C60": {
+      "id": "SRC-EEA18A1A1C60",
+      "url": "https://gymvisual.com/**",
+      "title": "https://gymvisual.com/**",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T21:16:22.356Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hasaneyldrm-exercises-dataset-learnings.md",
+        "fileName": "hasaneyldrm-exercises-dataset-learnings.md"
+      }
+    },
+    "SRC-AC37853753DD": {
+      "id": "SRC-AC37853753DD",
+      "url": "https://gymvisual.com/content/3-terms-and-conditions-of-use**",
+      "title": "https://gymvisual.com/content/3-terms-and-conditions-of-use**",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T21:16:22.631Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hasaneyldrm-exercises-dataset-learnings.md",
+        "fileName": "hasaneyldrm-exercises-dataset-learnings.md"
+      }
+    },
+    "SRC-3E8787BA2EE7": {
+      "id": "SRC-3E8787BA2EE7",
+      "url": "https://creativecommons.org/licenses/by/4.0/legalcode**",
+      "title": "https://creativecommons.org/licenses/by/4.0/legalcode**",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T21:16:22.894Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hasaneyldrm-exercises-dataset-learnings.md",
+        "fileName": "hasaneyldrm-exercises-dataset-learnings.md"
+      }
+    },
+    "SRC-90655CD65FFB": {
+      "id": "SRC-90655CD65FFB",
+      "url": "https://img.shields.io/badge/Exercises-1324-blue?style=flat-square",
+      "title": "https://img.shields.io/badge/Exercises-1324-blue?style=flat-square",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T21:16:23.143Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hasaneyldrm-exercises-dataset-learnings.md",
+        "fileName": "hasaneyldrm-exercises-dataset-learnings.md"
+      }
+    },
+    "SRC-0043CFA8F3B3": {
+      "id": "SRC-0043CFA8F3B3",
+      "url": "https://img.shields.io/badge/Animation%20GIFs-1324-brightgreen?style=flat-square",
+      "title": "https://img.shields.io/badge/Animation%20GIFs-1324-brightgreen?style=flat-square",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T21:16:23.483Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hasaneyldrm-exercises-dataset-learnings.md",
+        "fileName": "hasaneyldrm-exercises-dataset-learnings.md"
+      }
+    },
+    "SRC-A9D8654B4238": {
+      "id": "SRC-A9D8654B4238",
+      "url": "https://img.shields.io/badge/Thumbnails-1324-orange?style=flat-square",
+      "title": "https://img.shields.io/badge/Thumbnails-1324-orange?style=flat-square",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T21:16:23.736Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hasaneyldrm-exercises-dataset-learnings.md",
+        "fileName": "hasaneyldrm-exercises-dataset-learnings.md"
+      }
+    },
+    "SRC-D7C42EEBF161": {
+      "id": "SRC-D7C42EEBF161",
+      "url": "https://img.shields.io/badge/Languages-10-green?style=flat-square",
+      "title": "https://img.shields.io/badge/Languages-10-green?style=flat-square",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T21:16:23.990Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hasaneyldrm-exercises-dataset-learnings.md",
+        "fileName": "hasaneyldrm-exercises-dataset-learnings.md"
+      }
+    },
+    "SRC-9F0A1D2FB7CB": {
+      "id": "SRC-9F0A1D2FB7CB",
+      "url": "https://img.shields.io/badge/Exercises-849-0ea5e9?style=flat-square",
+      "title": "https://img.shields.io/badge/Exercises-849-0ea5e9?style=flat-square",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T21:16:24.268Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hasaneyldrm-exercises-dataset-learnings.md",
+        "fileName": "hasaneyldrm-exercises-dataset-learnings.md"
+      }
+    },
+    "SRC-5E6EBF0F7B5B": {
+      "id": "SRC-5E6EBF0F7B5B",
+      "url": "https://img.shields.io/badge/3D_Previews-360p_MP4-10b981?style=flat-square",
+      "title": "https://img.shields.io/badge/3D_Previews-360p_MP4-10b981?style=flat-square",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T21:16:24.519Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hasaneyldrm-exercises-dataset-learnings.md",
+        "fileName": "hasaneyldrm-exercises-dataset-learnings.md"
+      }
+    },
+    "SRC-FC8FAB1E0B8B": {
+      "id": "SRC-FC8FAB1E0B8B",
+      "url": "https://img.shields.io/badge/Languages-13-6366f1?style=flat-square",
+      "title": "https://img.shields.io/badge/Languages-13-6366f1?style=flat-square",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T21:16:24.774Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hasaneyldrm-exercises-dataset-learnings.md",
+        "fileName": "hasaneyldrm-exercises-dataset-learnings.md"
+      }
+    },
+    "SRC-651EE05009FE": {
+      "id": "SRC-651EE05009FE",
+      "url": "https://img.shields.io/badge/Live_Browser-GitHub_Pages-f59e0b?style=flat-square",
+      "title": "https://img.shields.io/badge/Live_Browser-GitHub_Pages-f59e0b?style=flat-square",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T21:16:25.112Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hasaneyldrm-exercises-dataset-learnings.md",
+        "fileName": "hasaneyldrm-exercises-dataset-learnings.md"
+      }
+    },
+    "SRC-9873F9706DC1": {
+      "id": "SRC-9873F9706DC1",
+      "url": "https://img.shields.io/badge/App-LogPress-111111?style=flat-square&logo=react",
+      "title": "https://img.shields.io/badge/App-LogPress-111111?style=flat-square&logo=react",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T21:16:25.367Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hasaneyldrm-exercises-dataset-learnings.md",
+        "fileName": "hasaneyldrm-exercises-dataset-learnings.md"
+      }
+    },
+    "SRC-9060B3007457": {
+      "id": "SRC-9060B3007457",
+      "url": "https://github.com/hasaneyldrm/logpress-public",
+      "title": "https://github.com/hasaneyldrm/logpress-public",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T21:16:25.619Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hasaneyldrm-exercises-dataset-learnings.md",
+        "fileName": "hasaneyldrm-exercises-dataset-learnings.md"
+      }
+    },
+    "SRC-8BA98AE9CDDD": {
+      "id": "SRC-8BA98AE9CDDD",
+      "url": "https://img.shields.io/badge/License-MIT%20%2B%20media%20terms-blue?style=flat-square",
+      "title": "https://img.shields.io/badge/License-MIT%20%2B%20media%20terms-blue?style=flat-square",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T21:16:25.895Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hasaneyldrm-exercises-dataset-learnings.md",
+        "fileName": "hasaneyldrm-exercises-dataset-learnings.md"
+      }
+    },
+    "SRC-94332F89F2F8": {
+      "id": "SRC-94332F89F2F8",
+      "url": "https://img.shields.io/badge/License-MIT_%2B_CC_BY_4.0_%2B_Media_Terms-blue?style=flat-square",
+      "title": "https://img.shields.io/badge/License-MIT_%2B_CC_BY_4.0_%2B_Media_Terms-blue?style=flat-square",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T21:16:26.168Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hasaneyldrm-exercises-dataset-learnings.md",
+        "fileName": "hasaneyldrm-exercises-dataset-learnings.md"
+      }
+    },
+    "SRC-C817DC496225": {
+      "id": "SRC-C817DC496225",
+      "url": "https://hasaneyldrm.github.io/exercises-dataset/setup.html",
+      "title": "https://hasaneyldrm.github.io/exercises-dataset/setup.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T21:16:26.424Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hasaneyldrm-exercises-dataset-learnings.md",
+        "fileName": "hasaneyldrm-exercises-dataset-learnings.md"
+      }
+    },
+    "SRC-080D38EC15D8": {
+      "id": "SRC-080D38EC15D8",
+      "url": "https://movekit.com/packs?amp%3Butm_medium=readme&amp%3Butm_campaign=hasaneyldrm-exercises-dataset&amp%3Butm_content=hero",
+      "title": "https://movekit.com/packs?amp%3Butm_medium=readme&amp%3Butm_campaign=hasaneyldrm-exercises-dataset&amp%3Butm_content=hero",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T21:16:26.707Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hasaneyldrm-exercises-dataset-learnings.md",
+        "fileName": "hasaneyldrm-exercises-dataset-learnings.md"
+      }
+    },
+    "SRC-9C83073A97C0": {
+      "id": "SRC-9C83073A97C0",
+      "url": "https://movekit.com/packs",
+      "title": "https://movekit.com/packs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T21:16:26.958Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hasaneyldrm-exercises-dataset-learnings.md",
+        "fileName": "hasaneyldrm-exercises-dataset-learnings.md"
+      }
+    },
+    "SRC-B075D773BD38": {
+      "id": "SRC-B075D773BD38",
+      "url": "https://movekit.com/exercises/backpack-curls",
+      "title": "https://movekit.com/exercises/backpack-curls",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T21:16:27.210Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hasaneyldrm-exercises-dataset-learnings.md",
+        "fileName": "hasaneyldrm-exercises-dataset-learnings.md"
+      }
+    },
+    "SRC-6225A7AB4497": {
+      "id": "SRC-6225A7AB4497",
+      "url": "https://movekit.com/exercises/backpack-row",
+      "title": "https://movekit.com/exercises/backpack-row",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T21:16:27.494Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hasaneyldrm-exercises-dataset-learnings.md",
+        "fileName": "hasaneyldrm-exercises-dataset-learnings.md"
+      }
+    },
+    "SRC-7028A4C3DA0E": {
+      "id": "SRC-7028A4C3DA0E",
+      "url": "https://movekit.com/exercises/ankle-eversion",
+      "title": "https://movekit.com/exercises/ankle-eversion",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T21:16:27.810Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hasaneyldrm-exercises-dataset-learnings.md",
+        "fileName": "hasaneyldrm-exercises-dataset-learnings.md"
+      }
+    },
+    "SRC-DC5C9FAAE09B": {
+      "id": "SRC-DC5C9FAAE09B",
+      "url": "https://movekit.com/exercises/band-assisted-pull-up",
+      "title": "https://movekit.com/exercises/band-assisted-pull-up",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T21:16:28.065Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hasaneyldrm-exercises-dataset-learnings.md",
+        "fileName": "hasaneyldrm-exercises-dataset-learnings.md"
+      }
+    },
+    "SRC-725424FA9F88": {
+      "id": "SRC-725424FA9F88",
+      "url": "https://movekit.com/exercises/battle-ropes",
+      "title": "https://movekit.com/exercises/battle-ropes",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T21:16:28.345Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hasaneyldrm-exercises-dataset-learnings.md",
+        "fileName": "hasaneyldrm-exercises-dataset-learnings.md"
+      }
+    },
+    "SRC-4397AB5EC7D6": {
+      "id": "SRC-4397AB5EC7D6",
+      "url": "https://movekit.com/exercises/cycling-cooldown",
+      "title": "https://movekit.com/exercises/cycling-cooldown",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T21:16:28.600Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hasaneyldrm-exercises-dataset-learnings.md",
+        "fileName": "hasaneyldrm-exercises-dataset-learnings.md"
+      }
+    },
+    "SRC-1277B5D5C8AF": {
+      "id": "SRC-1277B5D5C8AF",
+      "url": "https://movekit.com/exercises/cycling-intervals",
+      "title": "https://movekit.com/exercises/cycling-intervals",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T21:16:28.858Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hasaneyldrm-exercises-dataset-learnings.md",
+        "fileName": "hasaneyldrm-exercises-dataset-learnings.md"
       }
     }
   }

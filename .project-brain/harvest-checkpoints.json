@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-31T21:00:57.042Z",
+  "last_updated": "2026-12-31T21:16:11.355Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -137,17 +137,18 @@
     },
     "hasaneyldrm/exercises-dataset": {
       "repository": "hasaneyldrm/exercises-dataset",
+      "pipeline_mode": "CLOUD_HARVEST",
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
-      "learning_id": "learn-github-hasaneyldrm-exercises-dataset-mv0dkkbk",
-      "content_hash": "8a1765acc9d59158be3f3e1e38606f06056fdea2d5bfa93b9f3e3338b4beb0ee",
-      "verified_at": "2026-10-09T02:57:37.055Z",
+      "learning_id": "learn-github-hasaneyldrm-exercises-dataset",
+      "content_hash": "db3abaf91405acf633699847d7a994b7ab862fc6e36955fa780a31e25b1a53b1",
+      "verified_at": "2026-12-31T21:16:11.354Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-10-09T02:57:37.055Z"
+      "last_updated": "2026-12-31T21:16:11.354Z"
     },
     "autotrust/GLM5.3-Flash-E224-DGX-Spark": {
       "repository": "autotrust/GLM5.3-Flash-E224-DGX-Spark",
@@ -10806,14 +10807,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ouch-org-ouch",
-      "content_hash": "be6e43b6021ed9c084f90d2940aaac9584f576893c545fbca2203d2c07735e95",
-      "verified_at": "2026-12-29T21:51:33.065Z",
+      "content_hash": "fda89ca0a00179fed4b17f35540c9da4a467937fe62d80f1fef6cb79cc0af121",
+      "verified_at": "2026-12-31T21:16:05.651Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T21:51:33.065Z"
+      "last_updated": "2026-12-31T21:16:05.651Z"
     },
     "goharbor/harbor": {
       "repository": "goharbor/harbor",
@@ -19536,14 +19537,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-radixark-daisyrose-27b",
-      "content_hash": "923962775a8317f31f839d3979156e4044100ff7d7a6064abbc3c1da939f57e2",
-      "verified_at": "2026-12-23T15:28:13.579Z",
+      "content_hash": "db729bca55664de6e87ff35e1db5f426d6829533b5dffdb1c21ee4d3728347ad",
+      "verified_at": "2026-12-31T21:16:03.336Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T15:28:13.579Z"
+      "last_updated": "2026-12-31T21:16:03.336Z"
     },
     "xevrion/hatchzip": {
       "repository": "xevrion/hatchzip",

@@ -3,7 +3,7 @@
 > **Source Version**: `hf-radixark-`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T15:28:12.702Z  
+> **Timestamp**: 2026-12-31T21:16:02.034Z  
 > **Learning ID**: `learn-huggingface-radixark-daisyrose-27b`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-radixark-daisyrose-27b-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/RadixArk/DaisyRose-27B](https://huggingface.co/RadixArk/DaisyRose-27B))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T15:28:12.552Z  
+> **Harvest Timestamp**: 2026-12-31T21:16:01.937Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 5362 downloads | 292 likes
+- **Stars / Engagement**: 3923 downloads | 290 likes
 
 ---
 

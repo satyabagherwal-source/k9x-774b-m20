@@ -23217,3 +23217,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-reson8-rumble-2-flash` | `https://huggingface.co/Reson8/Rumble-2-Flash` | `hf-reson8-` | Multi-dimensional audit evidence | 2026-12-31T21:00:41.389Z |
 | `learn-github-fabio-rovai-open-ontologies` | `https://github.com/fabio-rovai/open-ontologies` | `4be779da` | Multi-dimensional audit evidence | 2026-12-31T21:00:50.470Z |
 | `learn-github-slatedb-slatedb` | `https://github.com/slatedb/slatedb` | `6097b74b` | Multi-dimensional audit evidence | 2026-12-31T21:00:57.029Z |
+| `learn-huggingface-radixark-daisyrose-27b` | `https://huggingface.co/RadixArk/DaisyRose-27B` | `hf-radixar` | Multi-dimensional audit evidence | 2026-12-31T21:16:03.228Z |
+| `learn-github-ouch-org-ouch` | `https://github.com/ouch-org/ouch` | `60284cfa` | Multi-dimensional audit evidence | 2026-12-31T21:16:05.639Z |
+| `learn-github-hasaneyldrm-exercises-dataset` | `https://github.com/hasaneyldrm/exercises-dataset` | `c461d622` | Multi-dimensional audit evidence | 2026-12-31T21:16:11.341Z |

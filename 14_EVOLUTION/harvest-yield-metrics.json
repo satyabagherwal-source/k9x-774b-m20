@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T21:00:57.037Z",
-  "total_cycles_completed": 21731,
-  "total_learnings_persisted": 21731,
-  "total_rules_promoted": 18211,
+  "last_updated": "2026-12-31T21:16:11.350Z",
+  "total_cycles_completed": 21734,
+  "total_learnings_persisted": 21734,
+  "total_rules_promoted": 18213,
   "history": [
-    {
-      "timestamp": "2026-12-30T23:33:19.877Z",
-      "repository": "ClementTsang/bottom",
-      "learningId": "learn-github-clementtsang-bottom",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T23:48:38.783Z",
-      "repository": "pyannote/speaker-diarization-3.1",
-      "learningId": "learn-huggingface-pyannote-speaker-diarization-3-1",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T23:48:48.830Z",
-      "repository": "karmada-io/karmada",
-      "learningId": "learn-github-karmada-io-karmada",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-30T23:48:53.623Z",
       "repository": "rerun-io/rerun",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-31T21:00:57.037Z",
       "repository": "slatedb/slatedb",
       "learningId": "learn-github-slatedb-slatedb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T21:16:03.332Z",
+      "repository": "RadixArk/DaisyRose-27B",
+      "learningId": "learn-huggingface-radixark-daisyrose-27b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T21:16:05.648Z",
+      "repository": "ouch-org/ouch",
+      "learningId": "learn-github-ouch-org-ouch",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T21:16:11.350Z",
+      "repository": "hasaneyldrm/exercises-dataset",
+      "learningId": "learn-github-hasaneyldrm-exercises-dataset",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

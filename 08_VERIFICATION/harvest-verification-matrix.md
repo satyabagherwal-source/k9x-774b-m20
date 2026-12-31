@@ -23184,3 +23184,6 @@
 | `CYCLE-20261231-T3XJ` | `2026-12-31T21:00:41.383Z` | `Reson8/Rumble-2-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-reson8-rumble-2-flash-learnings.md` | Yes (`a762b84d...`) |
 | `CYCLE-20261231-TAXS` | `2026-12-31T21:00:50.464Z` | `fabio-rovai/open-ontologies` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8545` | Yes (`2f1c68a2...`) |
 | `CYCLE-20261231-TFZZ` | `2026-12-31T21:00:57.023Z` | `slatedb/slatedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16839` | Yes (`07079886...`) |
+| `CYCLE-20261231-CV85` | `2026-12-31T21:16:03.221Z` | `RadixArk/DaisyRose-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-radixark-daisyrose-27b-learnings.md` | Yes (`db729bca...`) |
+| `CYCLE-20261231-CX35` | `2026-12-31T21:16:05.633Z` | `ouch-org/ouch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16840` | Yes (`fda89ca0...`) |
+| `CYCLE-20261231-D1HJ` | `2026-12-31T21:16:11.335Z` | `hasaneyldrm/exercises-dataset` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16841` | Yes (`db3abaf9...`) |

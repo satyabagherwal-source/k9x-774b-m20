@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T21:01:08.041Z",
+  "last_updated": "2026-12-31T21:16:31.346Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-31T12:47:50.532Z",
@@ -3508,7 +3508,7 @@
       "staged_for_review": 1
     },
     "hf-radixark-daisyrose-27b-learnings.md": {
-      "processed_at": "2026-12-23T15:28:27.215Z",
+      "processed_at": "2026-12-31T21:16:19.174Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4973,7 +4973,7 @@
       "staged_for_review": 0
     },
     "ouch-org-ouch-learnings.md": {
-      "processed_at": "2026-12-29T21:51:48.664Z",
+      "processed_at": "2026-12-31T21:16:16.724Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5561,9 +5561,14 @@
       "processed_at": "2026-12-31T15:09:48.412Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
+    },
+    "hasaneyldrm-exercises-dataset-learnings.md": {
+      "processed_at": "2026-12-31T21:16:20.339Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 15150,
+  "total_dossiers_evaluated": 15153,
   "total_canonical_promoted": 1317,
-  "total_staged_for_review": 11232
+  "total_staged_for_review": 11234
 }
