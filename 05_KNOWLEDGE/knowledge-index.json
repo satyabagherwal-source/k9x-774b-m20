@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-31T01:19:49.941Z",
+  "last_updated": "2026-12-31T01:39:18.959Z",
   "total_verified_learnings": 9454,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43126,
+  "total_items": 43131,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -268221,8 +268221,8 @@
       "slug": "nasiko-labs-nasiko",
       "platform": "github",
       "source_url": "https://github.com/Nasiko-Labs/nasiko",
-      "source_version": "748bd0bb",
-      "content_hash": "2b14aa261aaa4ed72123860793cd2398cc312118595c8d200cad2058dce8cd45",
+      "source_version": "c5bea53e",
+      "content_hash": "e4c96ccfd654387d6742cf38118dd7941a5dc6dfce478b2d805bbefb7182fd3a",
       "dossier_path": "07_PROJECT_LEARNING/nasiko-labs-nasiko-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nasiko-labs-nasiko-learnings.md",
       "promoted_rules": [
@@ -268295,6 +268295,11 @@
           "number": 16351,
           "title": "Coding sessions: fix review findings on PR 1340",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16714,
+          "title": "deps(ui): dompurify 3.5.2 under monaco-editor (symptom: Dependabot alerts 265-26",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -268302,7 +268307,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T02:03:30.497Z",
+      "verified_at": "2026-12-31T01:39:03.066Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -268344,10 +268349,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nasiko-labs-nasiko-architecture-intelligence-nasiko-labs-nasiko-core-invariants.md",
       "title": "Architecture Intelligence: Nasiko-Labs/nasiko Core Invariants",
       "repository": "Nasiko-Labs/nasiko",
-      "source_version": "748bd0bb",
-      "content_hash": "0b76adf853b2bedfc3687834cf1100d53234504d49116f8fd51b1517fd471879",
+      "source_version": "c5bea53e",
+      "content_hash": "b5e6e452d502ecd0e797b65c24c6117d6ba907a1609b1707ffaf5da27d1089bc",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T02:03:32.299Z"
+      "persisted_at": "2026-12-31T01:39:04.786Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nasiko-labs-nasiko": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nasiko-labs-nasiko",
@@ -268356,10 +268361,10 @@
       "relative_path": "08_VERIFICATION/nasiko-labs-nasiko-verification-protocol-empirical-defect-shield-for-nasiko-labs.md",
       "title": "Verification Protocol: Empirical Defect Shield for Nasiko-Labs/nasiko",
       "repository": "Nasiko-Labs/nasiko",
-      "source_version": "00e7c47b",
-      "content_hash": "58ae99f149b660d8ba54688166acaf1a78e8c90f9c6151a8faa1b56b7ce0513f",
+      "source_version": "c5bea53e",
+      "content_hash": "8c51f53225553d9a3223ca22d7c482accfba15ab0d48bd4ecfaac18e1cf3114b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T04:32:29.513Z"
+      "persisted_at": "2026-12-31T01:39:05.244Z"
     },
     "domain_intelligence-architecture-intelligence-nasiko-labs-nasiko-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-nasiko-labs-nasiko-learnings-core-invariants",
@@ -268369,9 +268374,9 @@
       "title": "Architecture Intelligence: nasiko-labs-nasiko-learnings Core Invariants",
       "repository": "nasiko-labs-nasiko-learnings",
       "source_version": "HEAD",
-      "content_hash": "7cecf8f45ed0af27f6e56863241b3b34bf18e427b78676dde1af98a2cbfc99dc",
+      "content_hash": "42d786c5507ff2d4173feca6d650ddcc7d655d772891741c8d87d04177d74733",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T02:03:45.488Z"
+      "persisted_at": "2026-12-31T01:39:15.389Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nasiko-labs-nasiko-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nasiko-labs-nasiko-learnings",
@@ -268381,9 +268386,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nasiko-labs-nasiko-learnings",
       "repository": "nasiko-labs-nasiko-learnings",
       "source_version": "HEAD",
-      "content_hash": "606dabe4ab1b0c4a4ab61867ae7e61beb62881c63a190422c568c722399a78b6",
+      "content_hash": "7a244f8508327f1276cdbb0ad41ef637648e90f114e4321f9e87741a74dc8345",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T02:03:45.991Z"
+      "persisted_at": "2026-12-31T01:39:15.869Z"
     },
     "rule-8612": {
       "learning_id": "rule-8612",
@@ -302770,7 +302775,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
       "source_version": "hf-moonshotai-kimi-k3.1-pro",
-      "content_hash": "d85c870ecc2737f62c997da89e420dbb11101c8b4358707e9a85870c0a04c1fe",
+      "content_hash": "680e326456166e926a30f7a844e59d6a9e7d5c88359796a9aef4f2d0dd0d2dea",
       "dossier_path": "07_PROJECT_LEARNING/hf-moonshotai-kimi-k3.1-pro-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-moonshotai-kimi-k3.1-pro-learnings.md",
       "promoted_rules": [],
@@ -302779,7 +302784,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T21:25:01.162Z",
+      "verified_at": "2026-12-31T01:38:59.810Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -302796,9 +302801,9 @@
       "title": "Research & Knowledge Intelligence: moonshotai/Kimi-K3.1-Pro Core Invariants",
       "repository": "moonshotai/Kimi-K3.1-Pro",
       "source_version": "hf-moonshotai-kimi-k3.1-pro",
-      "content_hash": "506b3c7d84572ad5a070909d1778142769aa77d039c6864dcef5ca9c7f28dfdd",
+      "content_hash": "2fec7ec18f3475a96eeefcd3d591b45a3b48ee295bee1c79c6a1c962d11a0da8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T21:25:01.971Z"
+      "persisted_at": "2026-12-31T01:39:00.868Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-moonshotai-kimi-k3-1-pro-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-moonshotai-kimi-k3-1-pro-learnings-core-invar",
@@ -302808,9 +302813,9 @@
       "title": "Research & Knowledge Intelligence: hf-moonshotai-kimi-k3.1-pro-learnings Core Invariants",
       "repository": "hf-moonshotai-kimi-k3.1-pro-learnings",
       "source_version": "HEAD",
-      "content_hash": "87c0dc7eed5e5e35ed26da5dd73e27eec230c6ebda03195d1f9ed712d1909b1d",
+      "content_hash": "a054f8a2da087dac45e9ecfa54fdea1ec42037399399a3014ae4bbe0faa6282e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T21:25:18.438Z"
+      "persisted_at": "2026-12-31T01:39:16.894Z"
     },
     "candidate_directive-gateway-fix-deleteobjects-losing-keys-and-errors-from-multi-delete-responses": {
       "item_id": "candidate_directive-gateway-fix-deleteobjects-losing-keys-and-errors-from-multi-delete-responses",
@@ -586304,14 +586309,19 @@
       "slug": "runanywhereai-runanywhere-sdks",
       "platform": "github",
       "source_url": "https://github.com/RunanywhereAI/runanywhere-sdks",
-      "source_version": "f12a6e8c",
-      "content_hash": "3ff2ef43d9ba790891a6a0e14bdf8ae29d4137909ccaaca981b5bf62c5839f09",
+      "source_version": "24152334",
+      "content_hash": "29237a679049bcf2c02fd80118a9671665445c2c0be27f560a635e6569e44617",
       "dossier_path": "07_PROJECT_LEARNING/runanywhereai-runanywhere-sdks-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/runanywhereai-runanywhere-sdks-learnings.md",
       "promoted_rules": [
         {
           "number": 16086,
           "title": "serialize commons log level sync and handle rejections",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16715,
+          "title": "last fixes before 0.21.0",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -586320,7 +586330,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-26T22:08:51.815Z",
+      "verified_at": "2026-12-31T01:39:08.919Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -586362,10 +586372,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-runanywhereai-runanywhere-sdks-technical-construction-intelligence-runanywhereai.md",
       "title": "Technical Construction Intelligence: RunanywhereAI/runanywhere-sdks Core Invariants",
       "repository": "RunanywhereAI/runanywhere-sdks",
-      "source_version": "f12a6e8c",
-      "content_hash": "71fe365bf905342779dc23febfb609d340527dc9863053b3c25b3cb397de66ba",
+      "source_version": "24152334",
+      "content_hash": "7e5368f4c6a851261bbb7011e5785b54b093ce7a3b4a6d8379254ecf2437c85a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T22:08:53.551Z"
+      "persisted_at": "2026-12-31T01:39:10.358Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-runanywhereai-runanywhere-sdks": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-runanywhereai-runanywhere-sdks",
@@ -586375,9 +586385,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for runanywhereai-runanywhere-sdks-learnings",
       "repository": "runanywhereai-runanywhere-sdks-learnings",
       "source_version": "HEAD",
-      "content_hash": "868e974763378db34bdaa1152581324a9c7876c10706392e1e94274862324033",
+      "content_hash": "94a056194fc0d443e5bc2816fedd2d86f1dbd88ac040f755e681e37725537f27",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T22:09:51.322Z"
+      "persisted_at": "2026-12-31T01:39:18.959Z"
     },
     "rule-16087": {
       "learning_id": "rule-16087",
@@ -586451,9 +586461,9 @@
       "title": "Technical Construction Intelligence: runanywhereai-runanywhere-sdks-learnings Core Invariants",
       "repository": "runanywhereai-runanywhere-sdks-learnings",
       "source_version": "HEAD",
-      "content_hash": "145afa7c83b5368e39cf3c4cfae6415f3975188015578c210ae97c57f2244498",
+      "content_hash": "fb27becd87978af83ac04a63ff1c8e44eb5c3f15178132c2fe4cc2f60a20f879",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T22:09:50.746Z"
+      "persisted_at": "2026-12-31T01:39:18.461Z"
     },
     "rule-16089": {
       "learning_id": "rule-16089",
@@ -608698,6 +608708,70 @@
       "content_hash": "9d5e6f45c0b3b13d41cc136c621896310baf6262f64a4ebf6a9c9869dc991d0a",
       "domain_letter": "H",
       "persisted_at": "2026-12-31T01:19:44.969Z"
+    },
+    "rule-16714": {
+      "learning_id": "rule-16714",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16714,
+      "title": "deps(ui): dompurify 3.5.2 under monaco-editor (symptom: Dependabot alerts 265-26",
+      "source_url": "https://github.com/Nasiko-Labs/nasiko",
+      "source_version": "c5bea53e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T01:39:03.066Z"
+    },
+    "candidate_directive-deps-ui-dompurify-3-5-2-under-monaco-editor-symptom-dependabot-alerts-265-26": {
+      "item_id": "candidate_directive-deps-ui-dompurify-3-5-2-under-monaco-editor-symptom-dependabot-alerts-265-26",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BHHY-deps-ui-dompurify-3-5-2-under-monaco-editor-symptom-dependabot-alerts-265-26.md",
+      "title": "deps(ui): dompurify 3.5.2 under monaco-editor (symptom: Dependabot alerts 265-26",
+      "repository": "nasiko-labs-nasiko-learnings",
+      "source_version": "HEAD",
+      "content_hash": "adcb2b26aa1e5ed252c921894a55ea220a3c3c85febf43e1e230f3429b916328",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-31T01:39:14.903Z"
+    },
+    "rule-16715": {
+      "learning_id": "rule-16715",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16715,
+      "title": "last fixes before 0.21.0",
+      "source_url": "https://github.com/RunanywhereAI/runanywhere-sdks",
+      "source_version": "24152334",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T01:39:08.919Z"
+    },
+    "candidate_directive-last-fixes-before-0-21-0": {
+      "item_id": "candidate_directive-last-fixes-before-0-21-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BDMS-last-fixes-before-0-21-0.md",
+      "title": "last fixes before 0.21.0",
+      "repository": "RunanywhereAI/runanywhere-sdks",
+      "source_version": "24152334",
+      "content_hash": "6963708a01e7ed8a439fb81ec7913b070143cfcccf8a43d346860f3b7ee7de36",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T01:39:09.894Z"
+    },
+    "candidate_directive-release-last-fixes-before-0-21-0": {
+      "item_id": "candidate_directive-release-last-fixes-before-0-21-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BJW1-release-last-fixes-before-0-21-0.md",
+      "title": "release): last fixes before 0.21.0",
+      "repository": "runanywhereai-runanywhere-sdks-learnings",
+      "source_version": "HEAD",
+      "content_hash": "089e00c79f5b9a714a85a6dff095412ff1f7099fd35d1717e05018f38559c9c5",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T01:39:18.002Z"
     }
   },
   "ai-builder-brain": {

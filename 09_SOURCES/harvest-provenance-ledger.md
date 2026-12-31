@@ -23018,3 +23018,6 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `1b431490` | Multi-dimensional audit evidence | 2026-12-31T01:02:41.832Z |
 | `learn-huggingface-qwen-qwen3-embedding-0-6b` | `https://huggingface.co/Qwen/Qwen3-Embedding-0.6B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-31T01:19:22.025Z |
 | `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `2e1c7b7b` | Multi-dimensional audit evidence | 2026-12-31T01:19:37.379Z |
+| `learn-huggingface-moonshotai-kimi-k3-1-pro` | `https://huggingface.co/moonshotai/Kimi-K3.1-Pro` | `hf-moonsho` | Multi-dimensional audit evidence | 2026-12-31T01:39:00.337Z |
+| `learn-github-nasiko-labs-nasiko` | `https://github.com/Nasiko-Labs/nasiko` | `c5bea53e` | Multi-dimensional audit evidence | 2026-12-31T01:39:03.737Z |
+| `learn-github-runanywhereai-runanywhere-sdks` | `https://github.com/RunanywhereAI/runanywhere-sdks` | `24152334` | Multi-dimensional audit evidence | 2026-12-31T01:39:09.396Z |

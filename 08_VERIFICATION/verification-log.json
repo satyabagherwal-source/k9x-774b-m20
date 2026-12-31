@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261228-WAWM",
-    "timestamp": "2026-12-28T22:08:08.758Z",
-    "repository": "1jehuang/jcode",
-    "learningId": "learn-github-1jehuang-jcode",
-    "contentHash": "8c011e323936f1b5f9c45944598f37c55ac25f86da93b0e5a51ff3187eccb125",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261228-WBUD",
-    "timestamp": "2026-12-28T22:08:09.973Z",
-    "repository": "CrawlCove/hreflang-checker",
-    "learningId": "learn-github-crawlcove-hreflang-checker",
-    "contentHash": "34e24c7edaa06c6bd2cde887fcc9564ba47d3b75fbc992b6641386473817126e",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261228-WJL9",
-    "timestamp": "2026-12-28T22:08:20.013Z",
-    "repository": "freenet/freenet-core",
-    "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "f9d9c183c413a657db646bb09df89833efd42ac3ed195cf29e0e87e09da81a5d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261228-WLZ8",
     "timestamp": "2026-12-28T22:08:23.108Z",
     "repository": "NucleoidAI/Nucleoid",
@@ -7490,6 +7445,51 @@
     "repository": "milvus-io/milvus",
     "learningId": "learn-github-milvus-io-milvus",
     "contentHash": "1636b4983c1e56462b4e4ab81e74bebdf546f6ccba94f03a521db12bcd3a9c7a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-B696",
+    "timestamp": "2026-12-31T01:39:00.330Z",
+    "repository": "moonshotai/Kimi-K3.1-Pro",
+    "learningId": "learn-huggingface-moonshotai-kimi-k3-1-pro",
+    "contentHash": "680e326456166e926a30f7a844e59d6a9e7d5c88359796a9aef4f2d0dd0d2dea",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-B8VN",
+    "timestamp": "2026-12-31T01:39:03.731Z",
+    "repository": "Nasiko-Labs/nasiko",
+    "learningId": "learn-github-nasiko-labs-nasiko",
+    "contentHash": "e4c96ccfd654387d6742cf38118dd7941a5dc6dfce478b2d805bbefb7182fd3a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-BD8U",
+    "timestamp": "2026-12-31T01:39:09.390Z",
+    "repository": "RunanywhereAI/runanywhere-sdks",
+    "learningId": "learn-github-runanywhereai-runanywhere-sdks",
+    "contentHash": "29237a679049bcf2c02fd80118a9671665445c2c0be27f560a635e6569e44617",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

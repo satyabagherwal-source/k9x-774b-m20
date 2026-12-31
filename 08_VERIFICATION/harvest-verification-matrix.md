@@ -22985,3 +22985,6 @@
 | `CYCLE-20261231-0HB7` | `2026-12-31T01:02:41.827Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16712` | Yes (`20e5d286...`) |
 | `CYCLE-20261231-LX29` | `2026-12-31T01:19:22.017Z` | `Qwen/Qwen3-Embedding-0.6B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-embedding-0.6b-learnings.md` | Yes (`2a84668e...`) |
 | `CYCLE-20261231-M8WS` | `2026-12-31T01:19:37.372Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16713` | Yes (`1636b498...`) |
+| `CYCLE-20261231-B696` | `2026-12-31T01:39:00.330Z` | `moonshotai/Kimi-K3.1-Pro` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-moonshotai-kimi-k3.1-pro-learnings.md` | Yes (`680e3264...`) |
+| `CYCLE-20261231-B8VN` | `2026-12-31T01:39:03.731Z` | `Nasiko-Labs/nasiko` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16714` | Yes (`e4c96ccf...`) |
+| `CYCLE-20261231-BD8U` | `2026-12-31T01:39:09.390Z` | `RunanywhereAI/runanywhere-sdks` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16715` | Yes (`29237a67...`) |

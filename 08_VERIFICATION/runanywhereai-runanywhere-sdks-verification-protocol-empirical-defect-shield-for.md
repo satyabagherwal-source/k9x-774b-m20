@@ -4,22 +4,22 @@
 {
   "source_repository": "RunanywhereAI/runanywhere-sdks",
   "source_url": "https://github.com/RunanywhereAI/runanywhere-sdks",
-  "source_version": "f12a6e8c",
+  "source_version": "24152334",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-26T22:08:52.950Z",
+  "timestamp": "2026-12-31T01:39:09.893Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-runanywhereai-runanywhere-sdks",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [RunanywhereAI/runanywhere-sdks](https://github.com/RunanywhereAI/runanywhere-sdks) (Revision: `f12a6e8c`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-26T22:08:52.950Z`  
+> **Provenance**: Harvested from [RunanywhereAI/runanywhere-sdks](https://github.com/RunanywhereAI/runanywhere-sdks) (Revision: `24152334`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-31T01:39:09.893Z`  
 > **Learning ID**: `learn-github-runanywhereai-runanywhere-sdks`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `RunanywhereAI/runanywhere-sdks` (Commit: `f12a6e8c`)
+- **Target Repository**: `RunanywhereAI/runanywhere-sdks` (Commit: `24152334`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/runanywhereai-runanywhere-sdks-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/RunanywhereAI/runanywhere-sdks](https://github.com/RunanywhereAI/runanywhere-sdks))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T22:08:49.960Z  
+> **Harvest Timestamp**: 2026-12-31T01:39:07.333Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Production ready toolkit to run AI locally
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 10362 stars
+- **Stars / Engagement**: 10361 stars
 
 ---
 
@@ -731,18 +731,38 @@ object ONNX {
      */
     suspend fun unregister() {
         registrationMutex.withLock {
-            if (!isRegistered) return
+            if (!isRegistered && !isSherpaRegistered) return
 
             if (isSherpaRegistered) {
-                unregisterSherpaNative()
-                isSherpaRegistered = false
-                logger.info("Sherpa backend unregistered")
+                val sherpaResult = unregisterSherpaNative()
+                if (sherpaResult == RunAnywhereBridge.RAC_SUCCESS ||
+                    sherpaResult == RunAnywhereBridge.RAC_ERROR_MODULE_NOT_FOUND
+                ) {
+                    isSherpaRegistered = false
+                    logger.info("Sherpa backend unregistered")
+                } else if (sherpaResult == RunAnywhereBridge.RAC_ERROR_PLUGIN_BUSY) {
+                    logger.warning(
+                        "Sherpa backend still leased by a loaded model; unload it and retry unregistration",
+                    )
+                } else {
+                    logger.warning("Sherpa unregistration failed with code: $sherpaResult")
+                }
             }
 
             if (isRegistered) {
-                unregisterNative()
-                isRegistered = false
-                logger.info("ONNX backend unregistered")
+                val result = unregisterNative()
+                if (result == RunAnywhereBridge.RAC_SUCCESS ||
+                    result == RunAnywhereBridge.RAC_ERROR_MODULE_NOT_FOUND
+                ) {
+                    isRegistered = false
+                    logger.info("ONNX backend unregistered")
+                } else if (result == RunAnywhereBridge.RAC_ERROR_PLUGIN_BUSY) {
+                    logger.warning(
+                        "ONNX backend still leased by a loaded model; unload it and retry unregistration",
+                    )
+                } else {
+                    logger.warning("ONNX unregistration failed with code: $result")
+                }
             }
         }
     }
@@ -1461,11 +1481,11 @@ internal object QHexRTSkelInstaller {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1466** (2026-12-26): **Shared streamFactory iterator does not close cleanly on return()**
-  *Symptoms*: Follow-up from #1357 by @Deepthanush1337 — thanks again for that PR!  ## What `streamFactory` in `bindings/proto-ts/src/streams/_streamFactory.ts` has a cancellation problem similar to the one #1357 fixed. Its `return()` (line 71) only calls `cancel()`. It does not mark the iterator as closed, clear `queue`, or settle a pending `next()`.  As a result, a later `next()` (line 60) can still return a buffered message. With an empty queue, it returns a promise that may never settle. The React Native transport shows why: `detach()` in `bindings/react-native/packages/core/src/Adapters/HandleStreamAdapter.ts:167` removes the subscriber without calling `onDone`.  ## Why it matters The generated voice agent stream wrapper is built on this function, and both the Web and React Native voice agent adapters use it. Cancelling from outside the reading loop, such as from a Stop button, can leave the reader waiting forever.  ## Suggested approach - In `return()`, set `done`, clear `queue`, and resolve any pending `next()` with `done: true`. - Ignore messages and errors that arrive after the close. - Add regression tests with a fake transport in `bindings/proto-ts/tests/`. The `npm test` script there, added in #1352, already runs in PR CI.  The file is hand-written, so it can be edited directly and code generation will not overwrite it.  ## Done when - [ ] A `next()` that is pending when `return()` is called resolves with `done: true`. - [ ] Buffered messages are not delivered after `return()`.
+- **Issue #1683** (2026-12-28): **Swift live RAG Solutions test waits for rag.query, but retrieve emits rag.search**
+  *Symptoms*: Follow-up from #1654 by @antcybersec — thanks again for that PR!  ## What `testRagSolutionRunsAgainstLiveSessionWhenModelsAreAvailable` waits for a completion event whose operation id is `rag.query` (`bindings/swift/Tests/RunAnywhereTests/SolutionsSurfaceTests.swift:204`). Since #1654 the Solutions retrieve step runs a retrieval-only search, so that event now carries `rag.search`. Nothing else in the pipeline emits `rag.query`, so the test times out after 120 seconds.  ## Why it matters The test is skipped unless `RAG_TEST_EMBED_MODEL`, `RAG_TEST_EMBED_VOCAB` and `RAG_TEST_LLM_MODEL` are set, so CI stays green and only someone running it with real models sees the failure. It is the Swift check that a Solutions RAG config reaches a live session.  ## Suggested approach - Change the guard to `event.operationID == "rag.search"`. The event kind `.ragQueryCompleted` stays the same. - Update the comment above it (lines 197-200), which still says RetrieveNode calls `rac_rag_query_proto`. - Keep the subscription after the direct `session.search` call, because that call publishes `rag.search` too.  ## Done when - [ ] The test passes with the three model paths set. - [ ] The comment describes the retrieval-only search.  Not blocking #1654. @antcybersec, you know this code well now — you're welcome to take this one if you're interested. <!-- oss-pr-review-merge v1 kind=followup-issue head=1b12047 pr=1654 t=9b6db1745c --> 
 
-- **Issue #1465** (2026-12-26): **React Native EventBus delivers buffered events after iterator return()**
-  *Symptoms*: Follow-up from #1357 by @Deepthanush1337 — thanks again for that PR!  ## What #1357 fixed this for the Web EventBus. The React Native EventBus has its own iterator with the same problem. In `bindings/react-native/packages/core/src/Public/Events/EventBus.ts:307`, `return()` closes the iterator and unsubscribes but does not clear `queue`. `next()` (line 293) checks the queue before `isClosed`, so an event buffered before the close is still returned with `done: false`.  The iterator also keeps a single `resolver` (line 269). A second concurrent `next()` overwrites the first one, which then never settles.  ## Why it matters Code that has stopped listening can still receive an old event, and with #1357 merged, Web and React Native behave differently for the same API.  ## Suggested approach - Smallest fix: clear `queue` in `return()`, check `isClosed` first in `next()`, and keep a list of waiters instead of one `resolver`. - Alternative: reuse `iterableFromSubscription` from `@runanywhere/proto-ts/streams/push`. It subscribes on the first `next()`, while the current code subscribes when the iterator is created, so check first whether any caller relies on receiving events from before its first read.  ## Done when - [ ] After `return()`, `next()` always resolves with `done: true`, even if events were buffered. - [ ] Two concurrent `next()` calls both settle, in order. - [ ] Regression tests cover both cases.  Not blocking #1357. @Deepthanush1337, you know this code well now — you're 
+- **Issue #1658** (2026-12-28): **Forced tool choice fails once max_tool_calls is used up and tools stay available**
+  *Symptoms*: Follow-up from #1482 by @howe8943-afk — thanks again for that PR!  ## What When the call budget is used up, the follow-up prompt correctly leaves the tools out (`tool_calling_session.cpp:1138-1141`). The grammar check for the same turn still reads the original `keep_tools_available` setting (`tool_calling_session.cpp:747-749`). With a REQUIRED or SPECIFIC tool choice, the grammar therefore forces one more call, and the budget check rejects it. The run loop has the same mismatch (`tool_calling_run_loop.cpp:629-632` and `890-892`). This was already the case before #1482.  ## Why it matters The request ends with "model requested another tool after max_tool_calls was reached", even though every requested tool ran successfully, and the user never gets the final answer. The public Web options always set `keepToolsAvailable: true`, so from reading the code, a `required` or `forced` tool choice can hit this there on engines that apply the grammar.  ## Suggested approach - Work out once per turn whether another call is still allowed: `keep_tools_available` is on and the budget is not used up. - Use that value for both the follow-up prompt and `tool_grammar_constrained_this_turn`, in the session and in the run loop. - Decide whether a forced choice should keep forcing calls after the first one, or only apply until one call has been made.  ## Done when - [ ] With REQUIRED or SPECIFIC, `keep_tools_available=true` and the budget used up, the next generation has no tool grammar and the req
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1482,1012 +1502,742 @@ internal object QHexRTSkelInstaller {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b5c04891` (2026-12-26)
-**Commit Message**: fix(react-native): serialize commons log level sync and handle rejections (#1328)
+### Incident Patch 1: `24152334` (2026-12-29)
+**Commit Message**: fix(release): last fixes before 0.21.0 (#1749)
 
-* fix(react-native): serialize commons log level sync and handle rejections
+* ci(ios): configure the iOS slices with Ninja
 
-The commons log level sink called `void nativeModule.loggerSetMinLevel(level)`
-inside a synchronous try/catch, so:
+Each configure probe went through xcodebuild, about 25 minutes per run for the two slices.
 
-1. A rejected call was never handled and surfaced as an unhandled promise
-   rejection instead of the intended non-fatal failure.
-2. Calls were not ordered. Nitro runs each one on a shared thread pool with
-   no completion ordering, so setLogLevel(DEBUG) followed by
-   setLogLevel(ERROR) could leave commons at DEBUG while JS reports ERROR.
+* fix(react-native): cancel a RAG query only while its own stream is running
 
-LoggingManager now serializes async sink results: at most one native call is
-in flight, changes made meanwhile collapse to the latest, and that one is sent
-when the in-flight call settles. Every result is handled, so rejections stay
-non-fatal and later changes still go through. Synchronous sinks are still
-called immediately, as before.
+The native cancel stops whichever query is running, so closing a refused or finished stream could stop another one.
 
-The sink in RunAnywhere.initialize now returns the native promise, and the
-separate direct loggerSetMinLevel call after it (which could race a level
-change made during init) is replaced by awaiting whenCommonsLogLevelSynced().
+* fix(rag): order equal BM25 scores by chunk id
 
-Adds LoggingCo
+Equal scores came back in hash-map order, so the top_k cut could differ between runs.
 
-**File**: `bindings/react-native/packages/core/src/Foundation/Logging/Services/LoggingManager.ts` (modified, +104/-9)
+* fix(flutter): keep the MLX state when dispose cannot unregister the runtime
+
+* ci(ios): reuse compiled native code between swift-spm runs
+
+The job compiles llama.cpp, protobuf and Abseil three times on every push.
+
+* fix(llamacpp): report a failed batch allocation in the decision engine
+
+The arrays from llama_batch_init were written to without a null check.
+
+* fix(swift): keep the cloud registration flag in step with the native call
+
+register() set its flag before calling into commons and unregister() cleared
+it after, each outside the lock. Two threads could leave the flag saying
+registered while the native backend was gone. Both now make the native call
+while holding t
+
+**File**: `.github/actions/setup-toolchain/action.yml` (modified, +16/-0)
 ```diff
-@@ -15,17 +15,118 @@ import {
- } from '../Models/LoggingConfiguration';
- import { SDKEnvironment } from '@runanywhere/proto-ts/model_types';
+@@ -35,6 +35,16 @@ runs:
+         grep -E '^[A-Z_][A-Z0-9_]*=' "$VERSIONS_FILE"
+         echo "::endgroup::"
  
--export type CommonsLogLevelSink = (level: LogLevel) => void;
-+/**
-+ * Receives C-ABI minimum log level changes. May return a promise (the Nitro
-+ * `loggerSetMinLevel` call does); if it does, updates are serialized.
-+ */
-+export type CommonsLogLevelSink = (level: LogLevel) => void | Promise<void>;
- let _commonsLogLevelSink: CommonsLogLevelSink | null = null;
++    # Git waits forever on a clone that crawls, which has used up a job's whole
++    # time limit during the CMake configure step. Below 50 kB/s for a minute git
++    # now gives up, and FetchContent's own retry starts a new clone.
++    - name: Give up on stalled git downloads
++      shell: bash
++      run: |
++        set -euo pipefail
++        echo "GIT_HTTP_LOW_SPEED_LIMIT=50000" >> "$GITHUB_ENV"
++        echo "GIT_HTTP_LOW_SPEED_TIME=60" >> "$GITHUB_ENV"
++
+     - name: Validate platform selector
+       shell: bash
+       env:
+@@ -71,6 +81,12 @@ runs:
+           exit 1
+         fi
  
-+// Serialization state for async sinks. Nitro runs each `loggerSetMinLevel`
-+// on a shared thread pool with no completion ordering, so concurrent calls
-+// could land out of order. At most one call is in flight; changes made in
-+// the meantime collapse into `_queuedCommonsLevel`, and only the latest is
-+// sent once the in-flight call settles, so commons always ends at the last
-+// level the app set.
-+//
-+// The queue is shared across sink replacement on purpose: the sink is only
-+// replaced when the SDK re-initializes, and every sink writes the same native
-+// logger, so a new sink's first call waits for an older call still in flight
-+// rather than racing it (which could leave commons at the stale level).
-+let _inFlightCommonsSync: Promise<void> | null = null;
-+let _queuedCommonsLevel: LogLevel | null = null;
++    # The iOS CMake presets use the Ninja generator.
++    - name: Install Ninja (iOS)
++      if: inputs.platform == 'ios'
++      shell: bash
++      run: brew install ninja
 +
-+function isPromiseLike(value: unknown): value is PromiseLike<void> {
-+  return (
-+    typeof value === 'object' &&
-+    value !== null &&
-+    typeof (value as { then?: unknown }).then === 'function'
-+  );
-+}
-+
-+/** Describe a thrown value without throwing (e.g. `Object.create(null)` breaks `String()`). */
-+function describeFailure(error: unknown): string {
-+  try {
-+    return error instanceof Error ? error.message : String(error);
-+  } catch {
-+    return Object.prototype.toString.call(error);
-+  }
-+}
-+
-+/**
-+ * Native logger failures are non-fatal, but leave a trace so a stale commons
-+ * level can be diagnosed. Never throws: it runs inside the sync chain, where a
-+ * throw would skip the cleanup and stall every queued update.
-+ */
-+function reportCommonsSyncFailure(error: unknown): void {
-+  try {
-+    LoggingManager.shared.log(
-+      LogLevel.LOG_LEVEL_WARNING,
-+      'Logging',
-+      `Commons log level sync failed: ${describeFailure(error)}`
-+    );
-+  } catch {
-+    // Diagnostics must not break the queue.
-+  }
-+}
-+
-+function sendCommonsLogLevel(level: LogLevel): void {
-+  const sink = _commonsLogLevelSink;
-+  if (!sink) return;
-+  if (_inFlightCommonsSync) {
-+    _queuedCommonsLevel = level;
-+    return;
-+  }
-+  let result: void | Promise<void>;
-+  try {
-+    result = sink(level);
-+  } catch (error) {
-+    reportCommonsSyncFailure(error);
-+    return;
-+  }
-+  if (!isPromiseLike(result)) return;
-+  _inFlightCommonsSync = Promise.resolve(result)
-+    .then(
-+      () => undefined,
-+      // Handled here so a rejection never surfaces as an unhandled promise
-+      // rejection, and the queue keeps moving.
-+      reportCommonsSyncFailure
-+    )
-+    .then(finishCommonsSync, finishCommonsSync);
-+}
-+
-+/** Clear the in-flight call and send the latest queued level, if any. Runs whether or not the call failed. */
-+function finishCommonsSync(): void {
-+  _inFlightCommonsSync = null;
-+  const next = _queuedCommonsLevel;
-+  _queuedCommonsLevel = null;
-+  if (next !== null) sendCommonsLogLevel(next);
-+}
-+
- /** Register a sink that receives C-ABI minimum log level changes. */
- export function setCommonsLogLevelSink(sink: CommonsLogLevelSink | null): void {
-   _commonsLogLevelSink = sink;
-+  _queuedCommonsLevel = null;
-   if (sink) {
--    sink(LoggingManager.shared.configuration.minLogLevel);
-+    sendCommonsLogLevel(LoggingManager.shared.configuration.minLogLevel);
-   }
- }
- 
-+/**
-+ * Resolves once the commons log level updates pending at the time of the call
-+ * have settled: the in-flight call, then the one queued behind it. Settled
-+ * does not mean applied: a failed update is logged as a warning and not
-+ * retried. Never rejects.
-+ *
-+ * Bounded to those two calls so an app that keeps changing the level cannot
-+ * hold up SDK startup or teardown.
-+ */
-+export async function whenCommonsLogLevelSynced(): Promise<void> {
-+  if (!_inFlightCommonsSync) return;
-+  await _inFlightCommonsSync;
-+  await _inFlightCommonsSync;
-+}
-+
- export interface LogEntry {
-   level: LogLevel;
-   category: string;
-@@ -130,13 +231,7 @@ export class LoggingManager {
-   }
- 
-   private syncCommonsLogLevel(level: LogLevel): void {
--    if (_commonsLogLevelSink) {
--      try {
--        _commonsLogLevelSink(level);
--      } catch {
--        // Sink call failed
--      }
--    }
-+    sendCommonsLogLevel(level);
-   }
- 
-   public addDestination(destination: LogDestination): void {
+     - name: Setup JDK (Android/SDK)
+       if: inputs.platform == 'android' || inputs.platform == 'java'
+       uses: actions/setup-java@v5
 ```
 
-**File**: `bindings/react-native/packages/core/src/Foundation/Logging/index.ts` (modified, +1/-0)
+**File**: `.github/workflows/pr-build.yml` (modified, +28/-1)
 ```diff
-@@ -15,6 +15,7 @@ export {
- export {
-   LoggingManager,
-   setCommonsLogLevelSink,
-+  whenCommonsLogLevelSynced,
-   type CommonsLogLevelSink,
-   type LogDestination,
-   type LogEntry,
+@@ -428,6 +428,17 @@ jobs:
+         run: bash core/scripts/ios/download-onnx.sh
+       - name: Download vendored Sherpa-ONNX (iOS xcframework)
+         run: bash core/scripts/ios/download-sherpa-onnx.sh
++      # One entry per set of pinned versions, written by main only, so it stays
++      # small. ccache still hashes every input, so nothing stale is ever linked.
++      - name: Install ccache
++        run: brew install ccache
++      - name: Restore compiled native dependencies
++        id: ccache
++        uses: actions/cache/restore@v4
++        with:
++          path: ${{ runner.temp }}/ccache
++          key: ccache-apple-${{ hashFiles('core/VERSIONS', 'dependencies/versions.json') }}
++          restore-keys: ccache-apple-
+       - name: Build pinned Sherpa/ONNX static inventory (macOS arm64)
+         run: bash core/scripts/macos/download-sherpa-onnx.sh
+       - name: Build XCFramework
+@@ -438,7 +449,23 @@ jobs:
+           # package COMPILES and LINKS, not that ANE inference works. The script otherwise refuses
+           # to package a stub, so opt in explicitly — this artifact is never shipped.
+           RAC_ALLOW_NEURT_STUB: "1"
+-        run: ./bindings/swift/scripts/build-core-xcframework.sh
++          CMAKE_C_COMPILER_LAUNCHER: ccache
++          CMAKE_CXX_COMPILER_LAUNCHER: ccache
++          CMAKE_OBJC_COMPILER_LAUNCHER: ccache
++          CMAKE_OBJCXX_COMPILER_LAUNCHER: ccache
++          CCACHE_DIR: ${{ runner.temp }}/ccache
++          CCACHE_COMPILERCHECK: content
++          CCACHE_MAXSIZE: 500M
++        run: |
++          set -euo pipefail
++          ./bindings/swift/scripts/build-core-xcframework.sh
++          ccache --show-stats
++      - name: Save compiled native dependencies
++        if: github.ref == 'refs/heads/main' && steps.ccache.outputs.cache-hit != 'true'
++        uses: actions/cache/save@v4
++        with:
++          path: ${{ runner.temp }}/ccache
++          key: ${{ steps.ccache.outputs.cache-primary-key }}
+       - name: Build all Swift products and run tests
+         env:
+           RUNANYWHERE_USE_LOCAL_NATIVES: "1"
 ```
 
-**File**: `bindings/react-native/packages/core/src/Public/RunAnywhere.ts` (modified, +9/-14)
+**File**: `CMakeLists.txt` (modified, +6/-4)
 ```diff
-@@ -15,6 +15,7 @@ import {
-   LoggingManager,
-   LogLevel,
-   setCommonsLogLevelSink,
-+  whenCommonsLogLevelSynced,
- } from '../Foundation/Logging';
- import { SDKConstants } from '../Foundation/Constants/SDKConstants';
- import {
-@@ -341,22 +342,16 @@ async function initializeCore(options: InitializeOptions): Promise<void> {
-         }
- 
-         LoggingManager.shared.applyEnvironmentConfiguration(environment);
-+        // Return the native promise so LoggingManager can serialize level
-+        // updates (last change wins, in order) and absorb rejections; a throw
-+        // here is also caught there, since native logger failure is non-fatal.
-         setCommonsLogLevelSink((lvl: LogLevel) => {
--          if (isNativeModuleAvailable()) {
--            try {
--              const nativeModule = requireNativeModule();
--              void nativeModule.loggerSetMinLevel(lvl);
--            } catch {
--              // Native logger setup failure is non-fatal
--            }
--          }
-+          if (!isNativeModuleAvailable()) return;
-+          return requireNativeModule().loggerSetMinLevel(lvl);
-         });
--
--        try {
--          await native.loggerSetMinLevel(LoggingManager.shared.configuration.minLogLevel);
--        } catch {
--          // Native logger setup failure is non-fatal
--        }
-+        // Registering the sink pushes the current level through the same
-+        // queue; wait for it rather than issuing a second, unordered call.
-+        await whenCommonsLogLevelSynced();
- 
-         requireCurrentLifecycle(generation, 'initialization');
-         initState = markCoreInitialized(initState, initParams);
-```
-
-**File**: `bindings/react-native/packages/core/tests/unit/LoggingCommonsSync.test.ts` (added, +324/-0)
-```diff
-@@ -0,0 +1,324 @@
-+import { LoggingConfiguration } from '@runanywhere/proto-ts/logging';
-+import { LogLevel } from '../../src/Foundation/Logging/Models/LogLevel';
-+import {
-+  type LogDestination,
-+  type LogEntry,
-+  LoggingManager,
-+  setCommonsLogLevelSink,
-+  whenCommonsLogLevelSynced,
-+} from '../../src/Foundation/Logging/Services/LoggingManager';
-+
-+interface PendingCall {
-+  level: LogLevel;
-+  resolve: () => void;
-+  reject: (error: unknown) => void;
-+}
-+
-+/**
-+ * Stands in for `loggerSetMinLevel` on the Nitro thread pool: every call
-+ * returns a promise the test settles by hand, and the level only lands in
-+ * "commons" when that promise resolves. Calls that were allowed to run at the
-+ * same time could therefore finish in any order.
-+ */
-+function fakeNativeLogger() {
-+  const state = { commonsLevel: null as LogLevel | null };
-+  const calls: PendingCall[] = [];
-+  const sink = jest.fn(
-+    (level: LogLevel) =>
-+      new Promise<void>((resolve, reject) => {
-+        calls.push({
-+          level,
-+          resolve: () => {
-+            state.commonsLevel = level;
-+            resolve();
-+          },
-+          reject,
-+        });
-+      })
-+  );
-+  return { sink, calls, state };
-+}
-+
-+/**
-+ * Collect log entries in memory and silence the console destination, so a
-+ * test can assert what LoggingManager recorded. afterEach's configure()
-+ * restores the console destination.
-+ */
-+function captureLogs(): { entries: LogEntry[]; stop: () => void } {
-+  const entries: LogEntry[] = [];
-+  const destination: LogDestination = {
-+    identifier: 'test-capture',
-+    isAvailable: true,
-+    write: (entry) => entries.push(entry),
-+    flush: () => undefined,
-+  };
-+  LoggingManager.shared.setLocalLoggingEnabled(false);
-+  LoggingManager.shared.addDestination(destination);
-+  return {
-+    entries,
-+    stop: () => LoggingManager.shared.removeDestination(destination),
-+  };
-+}
-+
-+/** Let queued promise callbacks run. */
-+function flush(): Promise<void> {
-+  return new Promise((resolve) => setImmediate(resolve));
-+}
-+
-+describe('Commons log level sync (React Native)', () => {
-+  let previousConfig: LoggingConfiguration;
-+
-+  beforeEach(() => {
-+    previousConfig = { ...LoggingManager.shared.configuration };
-+    LoggingManager.shared.setMinLogLevel(LogLevel.LOG_LEVEL_INFO);
-+  });
-+
-+  afterEach(async () => {
-+    setCommonsLogLevelSink(null);
-+    await whenCommonsLogLevelSynced();
-+    LoggingManager.shared.configure(previousConfig);
-+  });
-+
-+  /** Register the fake and settle the push of the current level that registration triggers. */
-+  async function registerFake() {
-+    const native = fakeNativeLogger();
-+    setCommonsLogLevelSink(native.sink);
-+    native.calls[0].resolve();
-+    await whenCommonsLogLevelSynced();
-+    native.calls.length = 0;
-+    native.sink.mockClear();
-+    return native;
-+  }
-+
-+  test('two rapid changes leave commons at the later level', async () => {
-+    const native = await registerFake();
-+
-+    LoggingManager.shared.setMinLogLevel(LogLevel.LOG_LEVEL_DEBUG);
-+    LoggingManager.shared.setMinLogLevel(LogLevel.LOG_LEVEL_ERROR);
-+
-+    // The second change waits for the first instead of racing it.
-+    expect(native.calls.map((c) => c.level)).toEqual([
-+      LogLevel.LOG_LEVEL_DEBUG,
-+    ]);
-+
-+    native.calls[0].resolve();
-+    await flush();
-+    expect(native.calls.map((c) => c.level)).toEqual([
-+      LogLevel.LOG_LEVEL_DEBUG,
-+      LogLevel.LOG_LEVEL_ERROR,
-+    ]);
-+
-+    native.calls[1].resolve();
-+    await whenCommonsLogLevelSynced();
-+    expect(native.state.commonsLevel).toBe(LogLevel.LOG_LEVEL_ERROR);
-+    expect(LoggingManager.shared.configuration.minLogLevel).toBe(
-+      LogLevel.LOG_LEVEL_ERROR
-+    );
-+  });
-+
-+  test('a burst of changes sends only the latest after the in-flight call', async () => {
-+    const native = await registerFake();
-+
-+    LoggingManager.shared.setMinLogLevel(LogLevel.LOG_LEVEL_DEBUG);
-+    LoggingManager.shared.setMinLogLevel(LogLevel.LOG_LEVEL_INFO);
-+    LoggingManager.shared.setMinLogLevel(LogLevel.LOG_LEVEL_WARNING);
-+    LoggingManager.shared.configure(
-+      LoggingConfiguration.fromPartial({
-+        enableLocalLogging: true,
-+        minLogLevel: LogLevel.LOG_LEVEL_FATAL,
-+      })
-+    );
-+
-+    native.calls[0].resolve();
-+    await flush();
-+    native.calls[1].resolve();
-+    await whenCommonsLogLevelSynced();
-+
-+    expect(native.calls.map((c) => c.level)).toEqual([
-+      LogLevel.LOG_LEVEL_DEBUG,
-+      LogLevel.LOG_LEVEL_FATAL,
-+    ]);
-+    expect(native.state.commonsLevel).toBe(LogLevel.LOG_LEVEL_FATAL);
-+  });
-+
-+  test('a rejected native call is handled: logged as a warning, never rethrown', async () => {
-+    const logs = captureLogs();
-+    try {
-+      const sink = jest.fn(() =>
-+        Promise.reject(new Error('native logger unavailable'))
-+      );
-+      setCommonsLogLevelSink(sink);
-+      LoggingManager.shared.setMinLogLevel(LogLevel.LOG_LEVEL_WARNING);
-+
-+      // Resolves (does not reject) o
-```
-
----
-
-### Incident Patch 2: `3b672e8d` (2026-12-26)
-**Commit Message**: feat(llamacpp): support Muse Glimmer and fix empty Gemma 4 follow-ups (#1458)
-
-* chore(deps): update llama.cpp to the stable v1.2.0 release
-
-Pin the fork at runanywhere-v1.2.0.1: upstream v1.2.0 plus the Metal
-residency gate, GLiNER on DeBERTa-v3 and pplx-decider joint conversion.
-Maple, Clef and the decision head now come from upstream.
-
-- Score decisions through upstream's pool-span API. The CMake probe looked
-  for a call the pinned fork no longer had and silently built the engine
-  without Clef. A missing API now fails the build instead.
-- Compile the new mtmd core sources and the vendored wuffs image decoder.
-- Set the prompt length passed to mtmd_tokenize. It was uninitialized, so
-  image prompts could be cut short or corrupted.
-
-* fix(llamacpp): let git check out llama.cpp's long web UI paths on Windows
-
-* feat(llamacpp): support chat templates the old API does not know
-
-llama_chat_apply_template matches a fixed list of templates, so a model with any
-other template got a plain "user: ..." prompt and its reply markup was lost.
-Gemma 4 returned an empty reply to every follow-up message because of this. For
-those models, render the prompt and parse the reply with llama.cpp's ow
-
-**File**: `CMakeLists.txt` (modified, +23/-0)
-```diff
-@@ -341,6 +341,29 @@ if(RAC_BUILD_TESTS)
-         target_compile_features(test_plugin_entry_llamacpp PRIVATE cxx_std_17)
-         add_test(NAME plugin_entry_llamacpp_tests COMMAND test_plugin_entry_llamacpp)
-     endif()
-+    # llama.cpp engine units that need no weights: they run on the vocab-only and
-+    # chat-template files that ship in the pinned llama.cpp source.
-+    if(RAC_BACKEND_LLAMACPP AND TARGET rac_backend_llamacpp)
-+        FetchContent_GetProperties(llamacpp SOURCE_DIR _rac_llamacpp_source_dir)
-+        function(rac_add_llamacpp_unit_test name)
-+            add_executable(test_${name} engines/llamacpp/tests/test_${name}.cpp ${ARGN})
-+            target_include_directories(test_${name} PRIVATE
-+                ${CMAKE_CURRENT_SOURCE_DIR}/engines/llamacpp
-+                ${CMAKE_CURRENT_SOURCE_DIR}/core/src
-+                ${_rac_llamacpp_source_dir}/src
-+                ${_rac_llamacpp_source_dir}/vendor
-+            )
-+            target_compile_definitions(test_${name} PRIVATE
-+                "RAC_LLAMACPP_MODELS_DIR=\"${_rac_llamacpp_source_dir}/models\"")
-+            target_link_libraries(test_${name} PRIVATE rac_commons llama llama-common)
-+            if(COMMAND rac_link_archive_deps)
-+                rac_link_archive_deps(test_${name})
-+            endif()
-+            target_compile_features(test_${name} PRIVATE cxx_std_20)
-+            add_test(NAME ${name}_tests COMMAND test_${name})
-+        endfunction()
-+        rac_add_llamacpp_unit_test(llamacpp_chat_format engines/llamacpp/chat_format.cpp)
-+    endif()
-     # Reranking primitive (RAC_PRIMITIVE_RERANK, ABI v8) contract test. Backend-
-     # neutral: it registers an in-test fake rerank engine, so it needs only
-     # rac_commons + the protobuf runtime (no llama.cpp / ONNX linkage).
-```
-
-**File**: `bindings/python/runanywhere/catalog.py` (modified, +20/-0)
-```diff
-@@ -271,6 +271,16 @@ def _hnpu(repo: str, files: list[str], primary: str, type_: ModelType, label: st
-         True,
-         revision="e7caca5d835a3901a8e0d63e94009429bafafdfc",
-     ),
-+    # Text only: llama.cpp v1.2.0 cannot load this release's image projector.
-+    "muse-glimmer-1.5-30b": _llm(
-+        "meta-models/Muse-Glimmer-1.5-30B-GGUF",
-+        "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
-+        "Muse Glimmer 1.5 30B (needs 17 GB of free memory)",
-+        "30B",
-+        14959,
-+        True,
-+        revision="916bf4e6737f6e99751310a7d4c569f21da516aa",
-+    ),
-     # ---- VLMs (GGUF + mmproj, llama.cpp mtmd) ----
-     "smolvlm-256m": _vlm(
-         "ggml-org/SmolVLM-256M-Instruct-GGUF",
-@@ -333,6 +343,16 @@ def _hnpu(repo: str, files: list[str], primary: str, type_: ModelType, label: st
-         1513,
-         revision="36fc16bc95133424921bcc3da009e83b2f23ffb5",
-     ),
-+    "muse-glimmer-30b": _vlm(
-+        "meta-models/Muse-Glimmer-30B-GGUF",
-+        "Muse-Glimmer-30B-KQuant-17GB-Q4_K_M.gguf",
-+        "mmproj-Muse-Glimmer-30B-Q4_K_M.gguf",
-+        "Muse Glimmer 30B (needs 20 GB of free memory)",
-+        "30B",
-+        17316,
-+        True,
-+        revision="b44f1072cf75e918a1b82a3a17b45c4389b076e7",
-+    ),
-     # ---- Embeddings (ONNX) ----
-     "minilm": CatalogEntry(
-         type="embedder",
-```
-
-**File**: `engines/AGENTS.md` (modified, +14/-0)
-```diff
-@@ -175,6 +175,20 @@ Include via the `engines/` dir on the include path, e.g.
- 
- ---
- 
-+## Chat templates in `llamacpp`
-+
-+`llama_chat_apply_template` only recognises a fixed list of templates. Models with
-+any other template (Muse Glimmer, Inkling 2, Gemma 4) go through
-+`engines/llamacpp/chat_format.{h,cpp}`: llama.cpp's own chat code renders the
-+prompt and parses the reply, and the engine returns the SDK's usual text, with
-+thinking in `<think>`. Tools are not passed to llama.cpp: commons describes them in
-+the prompt and reads the `<tool_call>` text the model writes. Templates the old
-+function knows keep the old path. A template with its own `enable_thinking` switch keeps its
-+own default unless the caller turns thinking off. To support a new template, add its file to
-+`engines/llamacpp/tests/test_llamacpp_chat_format.cpp`; it needs no weights.
-+
-+---
-+
- ## The engine↔runtime relationship
- 
- This is the single most-misunderstood part of the architecture (see
-```
-
-**File**: `engines/llamacpp/CMakeLists.txt` (modified, +2/-0)
-```diff
-@@ -283,9 +283,11 @@ set(LLAMACPP_BACKEND_SOURCES
-     # See decision_prompt.h for the span construction.
-     rac_decision_llamacpp.cpp
-     d1_decision.cpp
-+    chat_format.cpp
+@@ -52,8 +52,7 @@ project(runanywhere
+ #             OBJC enabled, the Makefiles/Ninja generators have no Objective-C
+ #             language and fall back to compiling .m as Objective-C++ (clang++
+ #             -std=c++17), which rejects those conversions and breaks the Metal
+-#             build. (The Xcode generator used for the iOS presets maps .m->OBJC
+-#             natively, which is why device builds were unaffected.)
++#             build.
+ # `enable_language` inside a subdirectory doesn't populate the CMAKE_OBJC*_*
+ # toolchain variables the generator needs — it must run before subdirectories.
+ if(APPLE)
+@@ -191,9 +190,10 @@ list(APPEND CMAKE_MODULE_PATH
  )
  
- set(LLAMACPP_BACKEND_HEADERS
-+    chat_format.h
-     llamacpp_backend.h
-     llamacpp_logging.h
-     llamacpp_stop_helpers.h
+ # Shared cmake/ helper modules. The includes are OPTIONAL so a missing
+-# helper degrades gracefully rather than failing configure.
++# helper degrades gracefully rather than failing configure. The sanitizer one is
++# required: skipping it would leave a sanitizer build running without one.
+ include(platform   OPTIONAL)   # rac_detect_platform()
+-include(sanitizers OPTIONAL)   # rac_apply_sanitizer()
++include(sanitizers)            # rac_enable_sanitizer()
+ include(plugins    OPTIONAL)   # rac_add_engine_plugin() / rac_force_load()
+ include(protobuf   OPTIONAL)   # RAC_HAVE_PROTOBUF / RAC_ABSL_LIBS
+ 
+@@ -223,6 +223,8 @@ if(WIN32)
+     add_compile_definitions(_USE_MATH_DEFINES)
+ endif()
+ 
++rac_enable_sanitizer()
++
+ # =============================================================================
+ # Subdirectories
+ # =============================================================================
 ```
 
-**File**: `engines/llamacpp/chat_format.cpp` (added, +208/-0)
+**File**: `CMakePresets.json` (modified, +6/-2)
 ```diff
-@@ -0,0 +1,208 @@
-+#include "chat_format.h"
-+
-+#include <exception>
-+#include <string_view>
-+#include <utility>
-+
-+#include "features/common/utf8_stream_boundary.h"
-+#include "rac/core/rac_logger.h"
-+
-+namespace runanywhere {
-+namespace llamacpp_internal {
-+
-+namespace {
-+
-+constexpr const char* kLogCategory = "LLM.LlamaCpp.Chat";
-+
-+bool known_to_llama_chat_apply_template(const char* source) {
-+    const llama_chat_message probe{"user", "x"};
-+    try {
-+        return llama_chat_apply_template(source, &probe, 1, true, nullptr, 0) >= 0;
-+    } catch (const std::exception&) {
-+        return false;
-+    }
-+}
-+
-+/** Same test llama.cpp's own parsers use to see whether a template can turn thinking off. */
-+bool has_thinking_switch(std::string_view source) {
-+    return source.find("enable_thinking") != std::string_view::npos;
-+}
-+
-+common_chat_msg to_common(const ChatMessage& message) {
-+    common_chat_msg out;
-+    out.role = message.role;
-+    if (message.media_marker.empty()) {
-+        out.content = message.content;
-+        return out;
-+    }
-+    common_chat_msg_content_part media;
-+    media.type = "media_marker";
-+    media.text = message.media_marker;
-+    common_chat_msg_content_part text;
-+    text.type = "text";
-+    text.text = message.content;
-+    out.content_parts = {std::move(media), std::move(text)};
-+    return out;
-+}
-+
-+/** Commons finds thinking and tool calls by their tags in the reply text. Reasoning that
-+ *  quotes one must not close its own block or run a call it only drafted, as Muse Glimmer
-+ *  does. `</think>` becomes `</think >`: what was already streamed stays a prefix. */
-+std::string without_reply_tags(std::string reasoning) {
-+    for (const std::string_view tag :
-+         {"<think>", "</think>", "<thinking>", "</thinking>", "<tool_call>", "</tool_call>",
-+          "<|tool_call_start|>", "<|tool_call_end|>"}) {
-+        for (size_t at = reasoning.find(tag); at != std::string::npos;
-+             at = reasoning.find(tag, at + tag.size())) {
-+            reasoning.insert(at + tag.size() - 1, 1, ' ');
-+        }
-+    }
-+    return reasoning;
-+}
-+
-+}  // namespace
-+
-+ChatExchange::ChatExchange(const common_chat_templates* templates, const llama_vocab* vocab,
-+                           const common_chat_templates_inputs& inputs)
-+    : session_(templates, vocab, inputs),
-+      // A direct answer starts after an empty reasoning block that is already in the prompt.
-+      reasoning_sent_(session_.msg().reasoning_content.size()),
-+      content_sent_(session_.msg().content.size()) {}
-+
-+std::vector<llama_token> ChatExchange::tokenize(const llama_vocab* vocab,
-+                                                bool starts_context) const {
-+    std::vector<llama_token> tokens;
-+    if (starts_context && llama_vocab_get_add_bos(vocab)) {
-+        tokens.push_back(llama_vocab_bos(vocab));
-+    }
-+    for (const auto& part : session_.prompt().parts) {
-+        const auto piece = common_tokenize(vocab, part.text, /*add_special=*/false,
-+                                           /*parse_special=*/!part.is_input());
-+        tokens.insert(tokens.end(), piece.begin(), piece.end());
-+    }
-+    if (starts_context && llama_vocab_get_add_eos(vocab)) {
-+        tokens.push_back(llama_vocab_eos(vocab));
-+    }
-+    return tokens;
-+}
-+
-+std::string ChatExchange::new_text(const common_chat_msg& message) {
-+    std::string out;
-+    const std::string reasoning = without_reply_tags(message.reasoning_content);
-+    if (reasoning.size() > reasoning_sent_) {
-+        if (!thinking_open_) {
-+            out += "<think>";
-+            thinking_open_ = true;
-+        }
-+        out += reasoning.substr(reasoning_sent_);
-+        reasoning_sent_ = reasoning.size();
-+    }
-+    if (message.content.size() > content_sent_) {
-+        if (thinking_open_) {
-+            out += "</think>";
-+            thinking_open_ = false;
-+        }
-+        out += message.content.substr(content_sent_);
-+        content_sent_ = message.content.size();
-+    }
-+    return out;
-+}
-+
-+std::string ChatExchange::feed(const std::string& piece, llama_token token) {
-+    pending_.append(piece, token);
-+    if (rac::tokens::incomplete_utf8_tail(pending_.text) > 0) {
-+        return {};
-+    }
-+    const common_chat_input chunk = std::exchange(pending_, {});
-+    try {
-+        return new_text(session_.feed(chunk));
-+    } catch (const std::exception& e) {
-+        // The session keeps the raw text, so a later token can still complete the message.
-+        RAC_LOG_DEBUG(kLogCategory, "partial reply did not parse: %s", e.what());
-+        return {};
-+    }
-+}
-+
-+std::string ChatExchange::finish() {
-+    std::string out;
-+    try {
-+        out = new_text(session_.finish(std::exchange(pending_, {})));
-+    } catch (const std::exception& e) {
-+        // Normal when max_tokens cut the reply; everything that parsed was already returned.
-+        RAC_LOG_DEBUG(kLogCategory, "reply ended early: %s", e.what());
-+    }
-+    if (thinking_ope
+@@ -9,7 +9,9 @@
+             "generator": "Ninja",
+             "binaryDir": "${sourceDir}/build/${presetName}",
+             "cacheVariables": {
+-                "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
++                "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
++                "CMAKE_EP_GIT_CLONE_RETRY_COUNT": "4",
++                "CMAKE_EP_GIT_CLONE_RETRY_DELAY": "20"
+             }
+         },
+         {
+@@ -273,9 +275,11 @@
+         {
+             "name": "ios-device",
+             "displayName": "iOS arm64 device (cross-compile)",
+-            "generator": "Xcode",
++            "generator": "Ninja",
+             "binaryDir": "${sourceDir}/build/${presetName}",
+             "cacheVariables": {
++                "CMAKE_EP_GIT_CLONE_RETRY_COUNT": "4",
++                "CMAKE_EP_GIT_CLONE_RETRY_DELAY": "20",
+                 "CMAKE_SYSTEM_NAME": "iOS",
+                 "CMAKE_OSX_ARCHITECTURES": "arm64",
+                 "CMAKE_OSX_DEPLOYMENT_TARGET": "17.5",
 ```
 
-**File**: `engines/llamacpp/chat_format.h` (added, +105/-0)
+**File**: `bindings/flutter/packages/runanywhere/.pubignore` (added, +4/-0)
 ```diff
-@@ -0,0 +1,105 @@
-+#ifndef RUNANYWHERE_LLAMACPP_CHAT_FORMAT_H
-+#define RUNANYWHERE_LLAMACPP_CHAT_FORMAT_H
-+
-+/**
-+ * Chat formats that llama_chat_apply_template does not know.
-+ *
-+ * That function matches a fixed list of older templates. Newer models (Muse
-+ * Glimmer, Inkling 2) ship a Jinja template and answer in their own message
-+ * markup, so they need the template rendered and the reply parsed. llama.cpp's
-+ * `common` library does both; this unit turns its result into the text the rest
-+ * of the SDK already reads:
-+ *
-+ *   <think>reasoning</think>answer
-+ *
-+ * Tools are not passed to llama.cpp. Commons describes them in the prompt, and the
-+ * `<tool_call>` text the model writes is part of the answer.
-+ *
-+ * Nothing here needs a context or weights, so the tests run on template text.
-+ */
-+
-+#include "chat.h"
-+#include "common.h"
-+
-+#include <llama.h>
-+
-+#include <cstddef>
-+#include <memory>
-+#include <string>
-+#include <vector>
-+
-+namespace runanywhere {
-+namespace llamacpp_internal {
-+
-+struct ChatMessage {
-+    std::string role;
-+    std::string content;
-+    // Placed before the content when the message carries an image.
-+    std::string media_marker;
-+};
-+
-+/** One request: the prompt to run, and the reply parser that belongs to it. */
-+class ChatExchange {
-+   public:
-+    ChatExchange(const common_chat_templates* templates, const llama_vocab* vocab,
-+                 const common_chat_templates_inputs& inputs);
-+
-+    std::string prompt() const { return session_.prompt().str(); }
-+
-+    /**
-+     * Tokens of prompt(). Turn markers count as control tokens only where the template
-+     * wrote them, so a marker typed by the user stays plain text.
-+     *
-+     * @param starts_context Add the vocabulary's BOS and EOS, as for a new context.
-+     */
-+    std::vector<llama_token> tokenize(const llama_vocab* vocab, bool starts_context) const;
-+
-+    /** Extra stop strings the template asks for. */
-+    const std::vector<std::string>& stops() const { return session_.additional_stops(); }
-+
-+    /** Add one raw token (special tokens rendered). Returns the new SDK text, often empty. */
-+    std::string feed(const std::string& piece, llama_token token);
-+
-+    /** End of generation. Returns whatever is left. */
-+    std::string finish();
-+
-+   private:
-+    std::string new_text(const common_chat_msg& message);
-+
-+    common_chat_session session_;
-+    common_chat_input pending_;  // holds a character split across tokens
-+    std::size_t reasoning_sent_ = 0;
-+    std::size_t content_sent_ = 0;
-+    bool thinking_open_ = false;
-+};
-+
-+class ChatFormat {
-+   public:
-+    /** Null when the model has no template, or llama_chat_apply_template can handle it. */
-+    static std::unique_ptr<ChatFormat> for_model(const llama_model* model);
-+
-+    /** Same rule on template text alone. */
-+    static std::unique_ptr<ChatFormat> for_template(const std::string& source);
-+
-+    /**
-+     * @param direct_answer Skip the reasoning phase and start in the answer. Needed when the
-+     *        caller turned thinking off, and when a grammar constrains the output: the grammar
-+     *        describes the answer, not the model's own markup around it.
-+     * @return Null when the template rejects the messages.
-+     */
-+    std::unique_ptr<ChatExchange> start(const std::vector<ChatMessage>& messages,
-+                                        bool direct_answer) const;
-+
-+   private:
-+    ChatFormat(common_chat_templates_ptr templates, const llama_vocab* vocab,
-+               bool has_thinking_switch);
-+
-+    common_chat_templates_ptr templates_;
-+    const llama_vocab* vocab_;
-+    bool has_thinking_switch_;
-+};
-+
-+}  // namespace llamacpp_internal
-+}  // namespace runanywhere
-+
-+#endif  // RUNANYWHERE_LLAMACPP_CHAT_FORMAT_H
+@@ -0,0 +1,4 @@
++# The repository does not track the generated bindings, but the package does not compile without them.
++# `package-sdk.sh` generates them first and then checks that they are in the published file list.
++!lib/generated/
++!android/src/main/kotlin/com/runanywhere/sdk/generated/
 ```
 
-**File**: `engines/llamacpp/llamacpp_backend.cpp` (modified, +80/-15)
+**File**: `bindings/flutter/packages/runanywhere/android/proguard-rules.pro` (modified, +31/-0)
 ```diff
-@@ -37,6 +37,7 @@ static void rac_batch_add(llama_batch& batch, llama_token id, llama_pos pos,
- #include <fstream>
- #include <optional>
- #include <string>
-+#include <string_view>
- #include <sys/stat.h>
- #include <vector>
+@@ -6,3 +6,34 @@
  
-@@ -650,6 +651,7 @@ bool LlamaCppTextGeneration::load_model(const std::string& model_path,
-     llama_sampler_chain_add(sampler_, llama_sampler_init_greedy());
- 
-     cached_prompt_tokens_.clear();
-+    chat_format_ = llamacpp_internal::ChatFormat::for_model(model_);
-     model_loaded_ = true;
-     RAC_LOG_INFO("LLM.LlamaCpp", "Model loaded successfully: context_size=%d", context_size_);
- 
-@@ -688,6 +690,9 @@ bool LlamaCppTextGeneration::unload_model_internal() {
-         context_ = nullptr;
-     }
- 
-+    chat_exchange_.reset();
-+    chat_format_.reset();
+ # Keep RunAnywhere plugin classes
+ -keep class ai.runanywhere.sdk.** { *; }
 +
-     if (model_) {
-         llama_model_free(model_);
-         model_ = nullptr;
-@@ -712,6 +717,7 @@ std::string LlamaCppTextGeneration::build_prompt(const TextGenerationRequest& re
-     // (both callers build the prompt immediately before run_decode_loop, under
-     // the same mutex).
-     prompt_used_fallback_format_ = false;
-+    chat_exchange_.reset();
- 
-     if (!request.messages.empty()) {
-         messages = request.messages;
-@@ -724,10 +730,12 @@ std::string LlamaCppTextGeneration::build_prompt(const TextGenerationRequest& re
-         // multi-turn Gemma prompt falls through to the single-user-message path
-         // below, which collapses the whole conversation into one turn — the model
-         // then answers as if it had no history.
--        if (request.prompt.find("<|im_start|>") != std::string::npos ||
--            request.prompt.find("<|begin_of_text|>") != std::string::npos ||
--            request.prompt.find("<start_of_turn>") != std::string::npos ||
--            request.prompt.find("[INST]") != std::string::npos) {
-+        //
-+        // None of these belong to a ChatFormat template, so there they are user text.
-+        if (!chat_format_ && (request.prompt.find("<|im_start|>") != std::string::npos ||
-+                              request.prompt.find("<|begin_of_text|>") != std::string::npos ||
-+                              request.prompt.find("<start_of_turn>") != std::string::npos ||
-+                              request.prompt.find("[INST]") != std::string::npos)) {
-             RAC_LOG_INFO("LLM.LlamaCpp",
-                          "Prompt already contains chat template tokens, using as-is (len=%zu)",
-                          request.prompt.length());
-@@ -740,8 +748,47 @@ std::string LlamaCppTextGeneration::build_prompt(const TextGenerationRequest& re
-         return "";
-     }
- 
--    std::string formatted = apply_chat_template(messages, request.system_prompt, true);
--    return formatted;
-+    if (chat_format_) {
-+        std::string prompt = start_chat_exchange(messages, request);
-+        if (!prompt.empty()) {
-+            return prompt;
-+        }
-+    }
-+    return apply_chat_template(messages, request.system_prompt, true);
++# okhttp_transport_adapter.cpp resolves this exact transport class, methods,
++# response types, and backing fields with FindClass/GetStaticMethodID/GetFieldID.
++-keep,allowoptimization class com.runanywhere.sdk.httptransport.OkHttpHttpTransport {
++    public static com.runanywhere.sdk.httptransport.OkHttpHttpTransport$HttpResponse executeRequest(java.lang.String, java.lang.String, java.lang.String[], byte[], long, boolean);
++    public static com.runanywhere.sdk.httptransport.OkHttpHttpTransport$StreamResponse executeStreamingRequest(java.lang.String, java.lang.String, java.lang.String[], byte[], long, long, long, boolean);
++    public static com.runanywhere.sdk.httptransport.OkHttpHttpTransport$StreamResponse executeResumeRequest(java.lang.String, java.lang.String, java.lang.String[], byte[], long, long, long, long, boolean);
++    private static native boolean deliverChunkNative(long, long, byte[], int, long, long);
 +}
 +
-+std::vector<llama_token>
-+LlamaCppTextGeneration::tokenize_prompt(const std::string& prompt) const {
-+    return chat_exchange_ ? chat_exchange_->tokenize(llama_model_get_vocab(model_), true)
-+                          : common_tokenize(context_, prompt, true, true);
++-keep,allowoptimization class com.runanywhere.sdk.httptransport.OkHttpHttpTransport$HttpResponse {
++    int statusCode;
++    java.lang.String[] headers;
++    byte[] bodyBytes;
++    java.lang.String errorMessage;
++    boolean cancelled;
 +}
 +
-+std::string LlamaCppTextGeneration::start_chat_exchange(
-+    const std::vector<std::pair<std::string, std::string>>& messages,
-+    const TextGenerationRequest& request) {
-+    std::vector<llamacpp_internal::ChatMessage> chat;
-+    chat.reserve(messages.size() + 1);
-+    if (!request.system_prompt.empty()) {
-+        chat.push_back({"system", request.system_prompt, {}});
-+    }
-+    for (const auto& [role, content] : messages) {
-+        std::string role_lower = role;
-+        std::transform(role_lower.begin(), role_lower.end(), role_lower.begin(), ::tolower);
-+        chat.push_back({std::move(role_lower), content, {}});
-+    }
-+    if (request.disable_thinking) {
-+        // Commons prepends Qwen's control token for every thinking model. These
-+        // formats turn thinking off in the prompt itself and would read it as text.
-+        // Typed by a user, the line asks for the same thing.
-+        constexpr std::string_view kNoThink = "/no_think\n";
-+        std::string& last = chat.back().content;
-+        if (last.starts_with(kNoThink)) {
-+            last.erase(0, kNoThink.size());
-+        }
-+    }
-+    chat_exchange_ =
-+        chat_format_->start(chat, request.disable_thinking || !request.grammar.empty());
-+    return chat_exchange_ ? chat_exchange_->prompt() : std::string();
- }
- 
- /**
-@@ -946,12 +993,16 @@ int LlamaCppTextGeneration::run_decode_loop(llama_sampler* sampler, llama_batch&
-     // only. Without them the model writes the next turn and it is rendered and
-     // spoken as if it were the answer.
-     const std::vector<std::string>* stops = &kBuiltinStopSequences;
--    std::vector<std::string> stops_with_fallback;
-+    std::vector<std::string> request_stops;
-     if (prompt_used_fallback
++-keep,allowoptimization class com.runanywhere.sdk.httptransport.OkHttpHttpTransport$StreamResponse {
++    int statusCode;
++    java.lang.String[] headers;
++    java.lang.String errorMessage;
++    boolean cancelled;
++}
++
++# These exact native declarations bind to exported long-form JNI symbols in
++# commons' okhttp_transport_adapter.cpp.
++-keep,allowoptimization class com.runanywhere.sdk.native.bridge.RunAnywhereBridge {
++    public static native int racHttpTransportRegisterOkHttp();
++    public static native int racHttpTransportUnregisterOkHttp();
++}
 ```
 
-**File**: `engines/llamacpp/llamacpp_backend.h` (modified, +16/-0)
+**File**: `bindings/flutter/packages/runanywhere_mlx/lib/mlx.dart` (modified, +4/-1)
 ```diff
-@@ -9,11 +9,14 @@
-  * (rac_llm_llamacpp.cpp).
-  */
+@@ -90,8 +90,11 @@ abstract final class MLX {
+   }
  
-+#include "chat_format.h"
+   /// Releases Dart-side binding state after unregistering the runtime.
++  ///
++  /// Keeps that state when the runtime cannot be unregistered, because it is
++  /// still in use.
+   static Future<void> dispose() async {
+-    await unregister();
++    if (!await unregister()) return;
+     _bindings = null;
+     _isRegistered = false;
+   }
+```
+
+**File**: `bindings/flutter/scripts/package-sdk.sh` (modified, +44/-18)
+```diff
+@@ -70,6 +70,22 @@ echo ">> Flutter SDK packaging (mode=${RAC_BUILD_MODE})"
+ # all resolve to nothing.
+ "${REPO_ROOT}/idl/codegen/ensure_generated.sh" --only dart
+ 
++# The same two trees, relative to packages/runanywhere. The repository ignores them, and pub
++# leaves out ignored files unless the package's .pubignore names them.
++GENERATED_TREES=(
++    lib/generated
++    android/src/main/kotlin/com/runanywhere/sdk/generated
++)
 +
- #include <llama.h>
- 
- #include <atomic>
- #include <cstdint>
- #include <functional>
-+#include <memory>
- #include <mutex>
- #include <nlohmann/json.hpp>
- #include <string>
-@@ -46,6 +49,7 @@ struct TextGenerationRequest {
-     int64_t seed = 0;     // 0 = LLAMA_DEFAULT_SEED
-     int n_threads = 0;    // 0 = backend default (model-load thread count)
-     std::string grammar;  // GBNF rule text; empty = unconstrained
-+    bool disable_thinking = false;
-     std::vector<std::string> stop_sequences;
- };
- 
-@@ -216,6 +220,12 @@ class LlamaCppTextGeneration {
-     std::string
-     apply_chat_template(const std::vector<std::pair<std::string, std::string>>& messages,
-                         const std::string& system_prompt, bool add_assistant_token);
-+    // Tokens for a new context, from the prompt build_prompt() just returned.
-+    std::vector<llama_token> tokenize_prompt(const std::string& prompt) const;
-+    // Prompt from chat_format_; empty when the template rejects the messages.
-+    std::string
-+    start_chat_exchange(const std::vector<std::pair<std::string, std::string>>& messages,
-+                        const TextGenerationRequest& request);
-     // Plain "role: content" prompt used when llama.cpp cannot apply the GGUF's
-     // chat template. Sets prompt_used_fallback_format_ — see the definition.
-     std::string plain_text_fallback_prompt(const std::vector<llama_chat_message>& chat_messages,
-@@ -248,6 +258,12 @@ class LlamaCppTextGeneration {
-     // run_decode_loop, all under mutex_ within one generate call.
-     bool prompt_used_fallback_format_ = false;
- 
-+    // Set at load for models whose chat template llama_chat_apply_template does
-+    // not know. chat_exchange_ belongs to the prompt build_prompt last made and
-+    // is null when that prompt did not come from chat_format_.
-+    std::unique_ptr<llamacpp_internal::ChatFormat> chat_format_;
-+    std::unique_ptr<llamacpp_internal::ChatExchange> chat_exchange_;
++# Fails unless every generated file is in the file list `pub publish --dry-run` printed.
++validate_generated_files_published() {
++    local listing="$1" file
++    while IFS= read -r file; do
++        grep -Fq "── $(basename "$file") (" "$listing" || \
++            validation_failure "$file would be missing from the published package"
++    done < <(find "${GENERATED_TREES[@]}" -type f)
++}
 +
-     // Cached sampler parameters — skip rebuild when unchanged
-     float cached_temperature_ = -1.0f;
-     float cached_top_p_ = -1.0f;
+ QHEXRT_ROOT="$FLUTTER_ROOT/packages/runanywhere_qhexrt"
+ 
+ # A public packaging run must not inherit private binaries from a prior local
+@@ -504,24 +520,29 @@ validate_public_remote_binary_contract() {
+         package_manifest="$pkg_dir/ios/$pkg/Package.swift"
+         cmp -s "$REPO_ROOT/LICENSE" "$pkg_dir/LICENSE" || { echo "ERROR: $pkg must ship the canonical RunAnywhere LICENSE" >&2; exit 1; }
+         grep -Fq "s.license          = { :type => 'RunAnywhere License', :file => '../LICENSE' }" "$podspec" || { echo "ERROR: $pkg podspec has incorrect license metadata" >&2; exit 1; }
+-        if [ "$pkg" = "runanywhere_mlx" ]; then
+-            [ -f "$pkg_dir/.pubignore" ] || { echo "ERROR: runanywhere_mlx requires its reviewed generated-payload .pubignore" >&2; exit 1; }
+-            expected_pubignore="$(printf '%s\n' \
+-                '.dart_tool/' \
+-                '.flutter-plugins' \
+-                '.flutter-plugins-dependencies' \
+-                'build/' \
+-                '*.iml' \
+-                'ios/runanywhere_mlx/Frameworks/' \
+-                'ios/runanywhere_mlx/Resources/' \
+-                'ios/runanywhere_mlx/ThirdPartyNotices/')"
++        expected_pubignore=""
++        case "$pkg" in
++            runanywhere)
++                expected_pubignore="$(printf '!%s/\n' "${GENERATED_TREES[@]}")"
++                ;;
++            runanywhere_mlx)
++                expected_pubignore="$(printf '%s\n' \
++                    '.dart_tool/' \
++                    '.flutter-plugins' \
++                    '.flutter-plugins-dependencies' \
++                    'build/' \
++                    '*.iml' \
++                    'ios/runanywhere_mlx/Frameworks/' \
++                    'ios/runanywhere_mlx/Resources/' \
++                    'ios/runanywhere_mlx/ThirdPartyNotices/')"
++                ;;
++        esac
++        actual_pubignore=""
++        if [ -e "$pkg_dir/.pubignore" ]; then
+             actual_pubignore="$(sed -E '/^[[:space:]]*(#|$)/d' "$pkg_dir/.pubignore")"
+-            if [ "$actual_pubignore" != "$expected_pubignore" ]; then
+-                echo "ERROR: runanywhere_mlx .pubignore drifted from the reviewed generated-payload contract" >&2
+-                exit 1
+-            fi
+-        elif [ -e "$pkg_dir/.pubignore" ]; then
+-            echo "ERROR: $pkg .pubignore would override the remote-binary publish contract" >&2
++        fi
++        if [ "$actual_pubignore" != "$expected_pubignore" ]; then
++            echo "ERROR: $pkg .pubignore differs from the reviewed publish contract" >&2
+             exit 1
+         fi
+ 
+@@ -663,9 +684,14 @@ for pkg_dir in "$FLUTTER_ROOT/packages"/*/; do
+         if ! flutter pub get; then
+             validation_failure "pub get failed for $pkg"
+         fi
+-        if ! flutter pub publish --dry-run; then
++        publish_listing="$(mktemp)"
++        trap 'rm -f "$publish_listing"' EXIT
++        if ! flutter pub publish --dry-run 2>&1 | tee "$publish_listing"; then
+             validation_failure "pub publish dry-run failed for $pkg"
+         fi
++        if [ "$pkg" = "runanywhere" ]; then
++            validate_generated_files_published "$publish_listing"
++        fi
+     )
+ done
+ 
 ```
 
 ---
 
-### Incident Patch 3: `6fda0208` (2026-12-26)
-**Commit Message**: fix(cmake): fail CppDesktopKit when RAC_PLUGIN_API_VERSION cannot be parsed (#878) (#1340)
+### Incident Patch 2: `b0f9f06c` (2026-12-28)
+**Commit Message**: fix(rag): track pending and committed content hash reservations (#1619)
 
-* fix(cmake): fail CppDesktopKit when RAC_PLUGIN_API_VERSION cannot be parsed (#878)
+* fix(rag): track pending and committed content hash reservations
 
-CppDesktopKit.cmake fell back to ABI 9 when the regex found nothing (the
-header is at 14u), and because REGEX REPLACE returns its input unchanged
-on a miss, a malformed define line passed through verbatim as the
-version. Either value would ship in share/runanywhere/PLUGIN_API_VERSION
-and RunAnywhereConfig.
+* test(rag): cover pending hash wait/retry, exception cleanup, and clear race
 
-Parse with REGEX MATCH and a capture group, and stop the configure with
-FATAL_ERROR on a miss, matching engines/neurt/CMakeLists.txt.
+* fix(rag): roll back vector and bm25 writes if bm25 batch insert throws
 
-* fix(cmake): anchor the RAC_PLUGIN_API_VERSION match at both ends
+* fix(rag): avoid decrementing bm25 total_chunks on partial rollback
 
-The unanchored match accepted a prefix of the value, so `0x0e` exported 0
-and `14oops` exported 14. Anchor it so only whitespace or a comment may
-follow the number (and allow a CR from a CRLF checkout). Two matching
-defines now also fail instead of picking one.
-
-* cmake: require a single RAC_PLUGIN_API_VERSION define
-
-file(STRINGS) returns every matching line as a list, so a second define
-was joined onto the first with ';' and, when the first carried a //
-comment, swallowed by it. Require exactly one matc
-
-**File**: `cmake/CppDesktopKit.cmake` (modified, +21/-5)
+**File**: `core/src/features/rag/bm25_index.cpp` (modified, +1/-1)
 ```diff
-@@ -131,11 +131,27 @@ endif()
+@@ -165,8 +165,8 @@ void BM25Index::remove_chunk(const std::string& chunk_id) {
+     if (len_it != chunk_lengths_.end()) {
+         total_length_ -= len_it->second;
+         chunk_lengths_.erase(len_it);
++        --total_chunks_;
+     }
+-    --total_chunks_;
  
- # Plugin ABI from the public header, not a stale comment.
- set(_abi_header "${RAC_SOURCE_DIR}/core/include/rac/plugin/rac_plugin_entry.h")
--file(STRINGS "${_abi_header}" _abi_line REGEX "#define[ \t]+RAC_PLUGIN_API_VERSION")
--string(REGEX REPLACE ".*[^0-9]([0-9]+)u?.*" "\\1" RAC_PLUGIN_API_VERSION "${_abi_line}")
--if(NOT RAC_PLUGIN_API_VERSION)
--    set(RAC_PLUGIN_API_VERSION "9")
--endif()
-+file(STRINGS "${_abi_header}" _abi_line REGEX "#[ \t]*define[ \t]+RAC_PLUGIN_API_VERSION[ \t]")
-+# Exactly one define: file(STRINGS) returns a list, and a second define would
-+# otherwise be joined onto the first with `;` and could hide inside its comment.
-+list(LENGTH _abi_line _abi_count)
-+# REGEX MATCH, not REPLACE: REPLACE hands back its input unchanged on a miss,
-+# which would let a malformed line through as the "version". The match is
-+# anchored at both ends (only whitespace or one comment may follow the value; a
-+# block comment ends at its first `*/`), so `0x0e` or `14oops` fail rather than
-+# export a truncated prefix. A parse failure stops the configure, like
-+# engines/neurt/CMakeLists.txt: a guessed number would ship in
-+# share/runanywhere/PLUGIN_API_VERSION and RunAnywhereConfig.
-+set(_abi_match "")
-+if(_abi_count EQUAL 1)
-+    string(REGEX MATCH
-+           "^[ \t]*#[ \t]*define[ \t]+RAC_PLUGIN_API_VERSION[ \t]+([0-9]+)[uU]?[ \t\r]*(//.*|/\\*([^*]|\\*+[^*/])*\\*+/)?[ \t\r]*$"
-+           _abi_match "${_abi_line}")
-+endif()
-+if(NOT _abi_match)
-+    message(FATAL_ERROR "Could not read RAC_PLUGIN_API_VERSION from ${_abi_header}")
-+endif()
-+set(RAC_PLUGIN_API_VERSION "${CMAKE_MATCH_1}")
+     avg_chunk_length_ = (total_chunks_ > 0) ? static_cast<double>(total_length_) /
+                                                   static_cast<double>(total_chunks_)
+```
+
+**File**: `core/src/features/rag/rag_backend.cpp` (modified, +20/-9)
+```diff
+@@ -435,27 +435,38 @@ bool RAGBackend::add_document(const std::string& text, const nlohmann::json& met
+         doc_chunks.push_back(std::move(chunk));
+     }
  
- set(_kit_depends rac_commons)
- foreach(_t IN ITEMS
++    std::vector<std::pair<std::string, std::string>> bm25_chunks;
++    if (bm25_index_ && !doc_chunks.empty()) {
++        bm25_chunks.reserve(doc_chunks.size());
++        for (const auto& chunk : doc_chunks) {
++            bm25_chunks.emplace_back(chunk.id, chunk.text);
++        }
++    }
++
+     if (!doc_chunks.empty() && !vector_store_->add_chunks_batch(doc_chunks)) {
+         LOGE("Failed to add chunks batch to vector store");
+         set_error(out_error, "The document index rejected this document's passages.");
+         return false;
+     }
+ 
++    if (bm25_index_ && !bm25_chunks.empty()) {
++        try {
++            bm25_index_->add_chunks_batch(bm25_chunks);
++        } catch (...) {
++            for (const auto& chunk : doc_chunks) {
++                bm25_index_->remove_chunk(chunk.id);
++                vector_store_->remove_chunk(chunk.id);
++            }
++            throw;
++        }
++    }
++
+     auto& entry = existing->second;
+     entry.chunk_ids = std::move(chunk_ids);
+     entry.in_flight = false;
+     reservation_guard.dismiss();
+     ingest_cv_.notify_all();
+ 
+-    if (bm25_index_ && !doc_chunks.empty()) {
+-        std::vector<std::pair<std::string, std::string>> bm25_chunks;
+-        bm25_chunks.reserve(doc_chunks.size());
+-        for (const auto& chunk : doc_chunks) {
+-            bm25_chunks.emplace_back(chunk.id, chunk.text);
+-        }
+-        bm25_index_->add_chunks_batch(bm25_chunks);
+-    }
+-
+     LOGI("Successfully added %zu chunks from document", doc_chunks.size());
+     return true;
+ }
+```
+
+**File**: `core/tests/test_advanced_modality_proto_abi.cpp` (modified, +181/-0)
+```diff
+@@ -13,6 +13,7 @@
+ #include <fstream>
+ #include <limits>
+ #include <map>
++#include <stdexcept>
+ #include <string>
+ #include <thread>
+ #include <vector>
+@@ -103,6 +104,9 @@ std::atomic<int> g_dummy_llm_post_cancel_result{RAC_ERROR_CANCELLED};
+ std::atomic<int> g_dummy_llm_consumer_stop_result{RAC_ERROR_CANCELLED};
+ std::atomic<bool> g_dummy_llm_callback_after_consumer_stop{false};
+ std::atomic<bool> g_dummy_embeddings_block{false};
++std::atomic<bool> g_dummy_embeddings_block_batch{false};
++std::atomic<int> g_dummy_embeddings_fail_count{0};
++std::atomic<bool> g_dummy_embeddings_throw_once{false};
+ // What RAG said the texts of its last embed and embed_batch calls are for.
+ std::atomic<int32_t> g_dummy_embed_input_type{-1};
+ std::atomic<int32_t> g_dummy_embed_batch_input_type{-1};
+@@ -474,6 +478,10 @@ rac_result_t dummy_embeddings_embed(void* impl, const char* text,
+             std::this_thread::sleep_for(std::chrono::milliseconds(1));
+         }
+     }
++    if (g_dummy_embeddings_fail_count.load(std::memory_order_acquire) > 0) {
++        g_dummy_embeddings_fail_count.fetch_sub(1, std::memory_order_acq_rel);
++        return RAC_ERROR_PROCESSING_FAILED;
++    }
+     if (text && g_dummy_capture_rag_text.load(std::memory_order_acquire)) {
+         g_dummy_embeddings_last_texts.emplace_back(text);
+     }
+@@ -487,6 +495,19 @@ rac_result_t dummy_embeddings_embed_batch(void* impl, const char* const* texts,
+     auto* embeddings = static_cast<DummyEmbeddings*>(impl);
+     g_dummy_embed_batch_input_type = options != nullptr ? options->input_type : -1;
+     embeddings->embed_count += static_cast<int>(count);
++    if (g_dummy_embeddings_block_batch.exchange(false, std::memory_order_acq_rel)) {
++        g_dummy_embeddings_started.store(true, std::memory_order_release);
++        while (!g_dummy_embeddings_release.load(std::memory_order_acquire)) {
++            std::this_thread::sleep_for(std::chrono::milliseconds(1));
++        }
++    }
++    if (g_dummy_embeddings_throw_once.exchange(false, std::memory_order_acq_rel)) {
++        throw std::runtime_error("simulated embedding exception");
++    }
++    if (g_dummy_embeddings_fail_count.load(std::memory_order_acquire) > 0) {
++        g_dummy_embeddings_fail_count.fetch_sub(1, std::memory_order_acq_rel);
++        return RAC_ERROR_PROCESSING_FAILED;
++    }
+     if (g_dummy_capture_rag_text.load(std::memory_order_acquire)) {
+         for (size_t i = 0; i < count; ++i) {
+             if (texts && texts[i]) {
+@@ -2365,6 +2386,165 @@ int test_rag_missing_embedding_model_id_fails() {
+     return 0;
+ }
+ 
++int test_rag_dedup_reservation_lifecycle() {
++    g_dummy_embedding_output_dimension = 3;
++    g_dummy_embedding_reported_dimension = 0;
++
++    rac_embeddings_service_ops_t embedding_ops = make_embedding_ops();
++    rac_engine_vtable_t onnx = make_vtable("onnx", nullptr, &embedding_ops, nullptr);
++    (void)rac_plugin_unregister("onnx");
++    CHECK(rac_plugin_register(&onnx) == RAC_SUCCESS,
++          "register onnx plugin for dedup reservation lifecycle test");
++
++    auto root = temp_root("rag-dedup-reservation");
++    auto embedding_path = root / "mock-embeddings.onnx";
++    write_file(embedding_path, "ONNXembed");
++    std::string embedding_path_str = embedding_path.string();
++
++    rac_model_info_t embedding_model{};
++    embedding_model.id = const_cast<char*>("rag.embedding.dedup-reservation");
++    embedding_model.name = const_cast<char*>("RAG Dedup Reservation Embedding");
++    embedding_model.category = RAC_MODEL_CATEGORY_EMBEDDING;
++    embedding_model.format = RAC_MODEL_FORMAT_ONNX;
++    embedding_model.framework = RAC_FRAMEWORK_ONNX;
++    embedding_model.local_path = const_cast<char*>(embedding_path_str.c_str());
++    CHECK(rac_register_model(&embedding_model) == RAC_SUCCESS,
++          "RAG dedup reservation embedding model registers");
++
++    runanywhere::v1::RAGConfiguration config;
++    config.set_embedding_model_id("rag.embedding.dedup-reservation");
++    config.set_embedding_dimension(3);
++    config.set_top_k(4);
++    config.set_score_threshold(0.0f);
++    config.set_chunk_size(256);
++    config.set_chunk_overlap(0);
++    std::vector<uint8_t> config_bytes;
++    CHECK(serialize(config, &config_bytes), "dedup reservation RAGConfiguration serializes");
++
++    rac_handle_t session = nullptr;
++    CHECK(rac_rag_session_create_proto(config_bytes.data(), config_bytes.size(), &session) ==
++                  RAC_SUCCESS &&
++              session != nullptr,
++          "dedup reservation RAG session creates");
++
++    auto ingest_doc = [&](const std::string& id, const std::string& text,
++                          runanywhere::v1::RAGStatistics* out_stats) -> rac_result_t {
++        runanywhere::v1::RAGDocument doc;
++        doc.set_id(id);
++        doc.set_text(text);
++        std::vector<uint8_t> doc_bytes;
++        serialize(doc, &doc_bytes);
++        rac_proto_buffer_t out;
++        rac_proto_buffer_init(&out);
++        const rac_result_t rc =
++            rac_rag_ingest_pro
+```
+
+---
+
+### Incident Patch 3: `490e1c93` (2026-12-28)
+**Commit Message**: fix(llm): publish a failed event when a structured-output schema is rejected (#1642)
+
+* fix(llm): publish a failed event when a structured-output schema is rejected
+
+The one-shot, streaming and from-context paths published the generation
+started event and then returned without a failed event when the schema did
+not compile. Publish the failed event with the compile message, and send
+the terminal error event with that message on the streaming path.
+
+Fixes #1614
+
+* fix(llm): drop stale error details from the rejected-schema stream event
+
+The terminal event copies the thread's last error details. Clear them first,
+so that a rejected schema does not carry the details of an earlier failure.
+The test now also checks the order of the started and failed events.
+
+**File**: `core/src/features/llm/llm_module.cpp` (modified, +27/-11)
+```diff
+@@ -1473,6 +1473,15 @@ void publish_generation_event(GenerationEventKind kind, const char* prompt, cons
+     (void)publish_sdk_event(event);
+ }
+ 
++// Ends a request whose structured-output schema was rejected. STARTED is
++// already out at that point, so it needs a matching FAILED event.
++void fail_rejected_schema(rac::llm::LifecycleLlmRef* ref, const std::string& prompt,
++                          const std::string& error) {
++    publish_generation_event(runanywhere::v1::GENERATION_EVENT_KIND_FAILED, prompt.c_str(), nullptr,
++                             nullptr, error.c_str(), ref->model_id, 0, 0, 0, ref->framework_name);
++    rac::llm::release_lifecycle_llm(ref);
++}
++
+ // Best-effort context-length lookup for the handle-less proto path (the
+ // component path reads it from config; here we query the engine ops vtable).
+ int32_t lifecycle_context_length(const rac::llm::LifecycleLlmRef& ref) {
+@@ -1897,7 +1906,8 @@ struct ProtoStreamContext {
+ void dispatch_stream_event(ProtoStreamContext* ctx, const char* token, bool is_final,
+                            TokenKind kind, const char* finish_reason, const char* error_message,
+                            const LLMGenerationResult* result = nullptr,
+-                           const runanywhere::v1::ToolCall* tool_call = nullptr) {
++                           const runanywhere::v1::ToolCall* tool_call = nullptr,
++                           rac_result_t error_code = RAC_SUCCESS) {
+     if (!ctx || !ctx->callback) {
+         return;
+     }
+@@ -1908,6 +1918,7 @@ void dispatch_stream_event(ProtoStreamContext* ctx, const char* token, bool is_f
+     params.kind = static_cast<int>(kind);
+     params.finish_reason = finish_reason;
+     params.error_message = error_message;
++    params.error_code = error_code;
+     params.request_id = ctx->request_id.empty() ? nullptr : ctx->request_id.c_str();
+     params.conversation_id = ctx->conversation_id.empty() ? nullptr : ctx->conversation_id.c_str();
+     params.completion_tokens_generated = ctx->token_count;
+@@ -2079,7 +2090,7 @@ void flush_pending_stream_text(ProtoStreamContext* ctx) {
+ }
+ 
+ void dispatch_terminal_once(ProtoStreamContext* ctx, const char* finish_reason,
+-                            const char* error_message) {
++                            const char* error_message, rac_result_t error_code = RAC_SUCCESS) {
+     if (!ctx || ctx->terminal_sent) {
+         return;
+     }
+@@ -2201,13 +2212,14 @@ void dispatch_terminal_once(ProtoStreamContext* ctx, const char* finish_reason,
+         static_cast<runanywhere::v1::FinishReason>(rac::llm::finish_reason_from_string(
+             (finish_reason != nullptr) && finish_reason[0] != '\0' ? finish_reason : "stop")));
+     if ((error_message != nullptr) && error_message[0] != '\0') {
+-        rac::foundation::populate_sdk_error(final_result.mutable_error(),
+-                                            RAC_ERROR_GENERATION_FAILED);
++        rac::foundation::populate_sdk_error(
++            final_result.mutable_error(),
++            error_code != RAC_SUCCESS ? error_code : RAC_ERROR_GENERATION_FAILED);
+         final_result.mutable_error()->set_message(error_message);
+     }
+ 
+     dispatch_stream_event(ctx, "", true, runanywhere::v1::TOKEN_KIND_ANSWER, finish_reason,
+-                          error_message, &final_result);
++                          error_message, &final_result, /*tool_call=*/nullptr, error_code);
+ }
+ 
+ rac_bool_t stream_token_callback(const char* token, rac_bool_t is_final, const char* finish_reason,
+@@ -2338,7 +2350,7 @@ rac_result_t rac_llm_generate_proto(const uint8_t* request_proto_bytes, size_t r
+         options_from_request(request, system_prompt, stop_storage, stop_ptrs, grammar_storage,
+                              history_storage, history_ptrs, &structured_error);
+     if (!structured_error.empty()) {
+-        rac::llm::release_lifecycle_llm(&ref);
++        fail_rejected_schema(&ref, prompt, structured_error);
+         return rac_proto_buffer_set_error(out_result, RAC_ERROR_INVALID_ARGUMENT,
+                                           structured_error.c_str());
+     }
+@@ -2556,10 +2568,6 @@ rac_result_t rac_llm_generate_stream_proto(const uint8_t* request_proto_bytes,
+     rac_llm_options_t options =
+         options_from_request(request, system_prompt, stop_storage, stop_ptrs, grammar_storage,
+                              history_storage, history_ptrs, &structured_error);
+-    if (!structured_error.empty()) {
+-        rac::llm::release_lifecycle_llm(&ref);
+-        return RAC_ERROR_INVALID_ARGUMENT;
+-    }
+     options.streaming_enabled = RAC_TRUE;
+ 
+     ProtoStreamContext ctx;
+@@ -2573,6 +2581,14 @@ rac_result_t rac_llm_generate_stream_proto(const uint8_t* request_proto_bytes,
+                         request.options().reasoning().include_in_output();
+     ctx.request_id = request.request_id();
+     ctx.conversation_id = request.conversation_id();
++    if (!structured_error.empty()) {
++        // The terminal event copies the thread's last err
+```
+
+**File**: `core/tests/test_llm_proto_service.cpp` (modified, +86/-0)
+```diff
+@@ -793,6 +793,91 @@ int test_structured_stream_proto_reports_removed() {
+     return 0;
+ }
+ 
++// Collects the generation lifecycle events published while a request runs.
++struct CapturedGenerationEvents {
++    std::vector<runanywhere::v1::GenerationEventKind> kinds;
++    std::string failed_error;
++};
++
++void generation_event_callback(const uint8_t* bytes, size_t size, void* user_data) {
++    auto* capture = static_cast<CapturedGenerationEvents*>(user_data);
++    runanywhere::v1::SDKEvent event;
++    if (!event.ParseFromArray(bytes, static_cast<int>(size)) || !event.has_generation()) {
++        return;
++    }
++    capture->kinds.push_back(event.generation().kind());
++    if (event.generation().kind() == runanywhere::v1::GENERATION_EVENT_KIND_FAILED) {
++        capture->failed_error = event.generation().error();
++    }
++}
++
++int test_rejected_schema_publishes_failed(rac_model_registry_handle_t registry) {
++    const std::string schema = "{\"type\": \"object\"";
++    runanywhere::v1::LLMGenerateRequest request;
++    request.set_request_id("rejected-schema");
++    auto* message = request.add_messages();
++    message->set_role(runanywhere::v1::MESSAGE_ROLE_USER);
++    message->set_content("answer as json");
++    request.mutable_options()->mutable_structured_output()->set_schema(schema);
++    std::vector<uint8_t> bytes;
++    CHECK(serialize(request, &bytes), "rejected-schema request serializes");
++
++    const std::vector<runanywhere::v1::GenerationEventKind> started_then_failed = {
++        runanywhere::v1::GENERATION_EVENT_KIND_STARTED,
++        runanywhere::v1::GENERATION_EVENT_KIND_FAILED};
++    std::string compile_error;
++    using UnaryFn = rac_result_t (*)(const uint8_t*, size_t, rac_proto_buffer_t*);
++    const UnaryFn unary_paths[] = {rac_llm_generate_proto, rac_llm_generate_from_context_proto};
++    for (const UnaryFn generate : unary_paths) {
++        CHECK(load_mock_model(registry), "mock lifecycle LLM loads for a rejected schema");
++        CapturedGenerationEvents events;
++        const uint64_t subscription = rac_sdk_event_subscribe(generation_event_callback, &events);
++        rac_proto_buffer_t out;
++        rac_proto_buffer_init(&out);
++        const rac_result_t rc = generate(bytes.data(), bytes.size(), &out);
++        rac_sdk_event_unsubscribe(subscription);
++        CHECK(rc == RAC_ERROR_INVALID_ARGUMENT, "rejected schema returns invalid argument");
++        compile_error = out.error_message != nullptr ? out.error_message : "";
++        CHECK(!compile_error.empty(), "rejected schema returns the compile message");
++        CHECK(events.kinds == started_then_failed,
++              "rejected schema ends the started event with one failed event");
++        CHECK(events.failed_error == compile_error, "failed event carries the compile message");
++        rac_proto_buffer_free(&out);
++        cleanup_environment();
++    }
++
++    CHECK(load_mock_model(registry), "mock lifecycle LLM loads for a rejected stream schema");
++    CapturedGenerationEvents events;
++    const uint64_t subscription = rac_sdk_event_subscribe(generation_event_callback, &events);
++    CapturedStream capture;
++    rac_error_set_details("details of an earlier failure");
++    const rac_result_t rc =
++        rac_llm_generate_stream_proto(bytes.data(), bytes.size(), stream_callback, &capture);
++    rac_sdk_event_unsubscribe(subscription);
++    CHECK(rc == RAC_ERROR_INVALID_ARGUMENT, "rejected stream schema returns invalid argument");
++    CHECK(events.kinds == started_then_failed,
++          "rejected stream schema ends the started event with one failed event");
++    CHECK(events.failed_error == compile_error,
++          "failed event of the stream carries the compile message");
++    runanywhere::v1::LLMStreamEvent terminal;
++    CHECK(capture.events.size() == 1 &&
++              terminal.ParseFromArray(capture.events[0].data(),
++                                      static_cast<int>(capture.events[0].size())),
++          "rejected stream schema emits only the terminal event");
++    CHECK(terminal.event_kind() == runanywhere::v1::LLM_STREAM_EVENT_KIND_ERROR,
++          "rejected stream schema ends with an error event");
++    CHECK(terminal.error().message() == compile_error,
++          "stream error event carries the compile message");
++    CHECK(terminal.error().c_abi_code() == RAC_ERROR_INVALID_ARGUMENT,
++          "stream error event carries the returned error code");
++    CHECK(terminal.error().nested_message().empty() &&
++              terminal.result().error().nested_message().empty(),
++          "stream error event carries no details of an earlier failure");
++    CHECK(terminal.request_id() == "rejected-schema", "stream error event keeps the request id");
++    cleanup_environment();
++    return 0;
++}
++
+ int test_cancel_stream(rac_model_registry_handle_t registry) {
+     CHECK(load_mock_model(registry), "mock lifecycle LLM loads for cancel");
+     {
+@@ -867,6 +952,7 @@ int main() {
+         test_hidden_thinking_counts_toward_len
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1489** (2026-12-26): chore(deps): combine seven dependency updates and five model additions (@sanchitmonga22)
-- **PR #1480** (2026-12-26): fix(react-native): preserve EventBus read order and discard buffered events on close (@Deepthanush1337)
-- **PR #1478** (2026-12-26): fix(proto-ts): close streamFactory iterators on return (@Deepthanush1337)
-- **PR #1476** (closed): feat(python): add Inkling 2 Mini to the model catalog (@sanchitmonga22)
-- **PR #1475** (closed): feat(catalog): add NVIDIA Nemotron 3 and 3.5 chat models (@sanchitmonga22)
-- **PR #1474** (closed): feat(python): add Gemma 3, Gemma 3n and Gemma 4 to the model catalog (@sanchitmonga22)
+- **PR #1749** (2026-12-29): fix(release): last fixes before 0.21.0 (@sanchitmonga22)
+- **PR #1745** (closed): fix(llm): relax forced tool-choice grammar after the first call (@howe8943-afk)
+- **PR #1741** (closed): fix(lifecycle): reject repeat NPU loads served by another engine (@howe8943-afk)
+- **PR #1739** (closed): fix(llm): skip grammar compile in validation-only prompt prep (@howe8943-afk)
+- **PR #1685** (2026-12-28): test(swift): wait for rag.search in the live RAG Solutions test (@antcybersec)
+- **PR #1682** (2026-12-28): fix(web): serialize rag.* calls in ONNX backend worker (@bhushan4work)
 
 ---
 
@@ -2507,62 +2257,46 @@ comment, swallowed by it. Require exactly one matc
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. react-native): serialize commons log level sync and handle rejections
+## X. release): last fixes before 0.21.0
 
 **RULE**:
-When implementing operations in `bindings/react-native/packages/core/src/Foundation/Logging/Services/LoggingManager.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RunanywhereAI/runanywhere-sdks. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/actions/setup-toolchain/action.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RunanywhereAI/runanywhere-sdks. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b5c04891`: react-native): serialize commons log level sync and handle rejections. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `24152334`: release): last fixes before 0.21.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `bindings/react-native/packages/core/src/Foundation/Logging/Services/LoggingManager.ts`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/actions/setup-toolchain/action.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-/**
- * Receives C-ABI minimum log level changes. May return a promise (the Nitro
- * `loggerSetMinLevel` call does); if it does, updates are serialized.
- */
-export type CommonsLogLevelSink = (level: LogLevel) => void | Promise<void>;
-// Serialization state for async sinks. Nitro runs each `loggerSetMinLevel`
-// on a shared thread pool with no completion ordering, so concurrent calls
-// could land out of order. At most one call is in flight; changes made in
-// the meantime collapse into `_queuedCommonsLevel`, and only the latest is
-// sent once the in-flight call settles, so commons always ends at the last
-// level the app set.
-//
-// The queue is shared across sink replacement on purpose: the sink is only
-// replaced when the SDK re-initializes, and every sink writes the same native
-// logger, so a new sink's first call waits for an older call still in flight
-// rather than racing it (which could leave commons at the stale level).
-let _inFlightCommonsSync: Promise<void> | null = null;
-let _queuedCommonsLevel: LogLevel | null = null;
+    # Git waits forever on a clone that crawls, which has used up a job's whole
+    # time limit during the CMake configure step. Below 50 kB/s for a minute git
+    # now gives up, and FetchContent's own retry starts a new clone.
+    - name: Give up on stalled git downloads
+      shell: bash
+      run: |
+        set -euo pipefail
+        echo "GIT_HTTP_LOW_SPEED_LIMIT=50000" >> "$GITHUB_ENV"
+        echo "GIT_HTTP_LOW_SPEED_TIME=60" >> "$GITHUB_ENV"
 
-function isPromiseLike(value: unknown): value is PromiseLike<void> {
-  return (
-    typeof value === 'object' &&
-    value !== null &&
-    typeof (value
+    # The iOS CMake presets use the Ninja generator.
+    - name: Install Ninja (iOS)
+      if: inputs.platform == 'ios'
+      shell: bash
+      run: brew install ninja
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-export type CommonsLogLevelSink = (level: LogLevel) => void;
-    sink(LoggingManager.shared.configuration.minLogLevel);
-    if (_commonsLogLevelSink) {
-      try {
-        _commonsLogLevelSink(level);
-      } catch {
-        // Sink call failed
-      }
-    }
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b5c04891` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `24152334` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

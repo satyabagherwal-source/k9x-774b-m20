@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T01:19:49.117Z",
+  "last_updated": "2026-12-31T01:39:18.461Z",
   "total_records": 5068,
   "domains": {
     "A": {
@@ -24046,8 +24046,8 @@
       "title": "Architecture Intelligence: Nasiko-Labs/nasiko Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nasiko-labs-nasiko-architecture-intelligence-nasiko-labs-nasiko-core-invariants.md",
       "repository": "Nasiko-Labs/nasiko",
-      "content_hash": "0b76adf853b2bedfc3687834cf1100d53234504d49116f8fd51b1517fd471879",
-      "created_at": "2026-12-29T02:03:32.299Z"
+      "content_hash": "b5e6e452d502ecd0e797b65c24c6117d6ba907a1609b1707ffaf5da27d1089bc",
+      "created_at": "2026-12-31T01:39:04.786Z"
     },
     "domain_intelligence-architecture-intelligence-nasiko-labs-nasiko-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nasiko-labs-nasiko-learnings-core-invariants",
@@ -24055,8 +24055,8 @@
       "title": "Architecture Intelligence: nasiko-labs-nasiko-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nasiko-labs-nasiko-learnings-architecture-intelligence-nasiko-labs-nasiko-learni.md",
       "repository": "nasiko-labs-nasiko-learnings",
-      "content_hash": "7cecf8f45ed0af27f6e56863241b3b34bf18e427b78676dde1af98a2cbfc99dc",
-      "created_at": "2026-12-29T02:03:45.488Z"
+      "content_hash": "42d786c5507ff2d4173feca6d650ddcc7d655d772891741c8d87d04177d74733",
+      "created_at": "2026-12-31T01:39:15.389Z"
     },
     "domain_intelligence-architecture-intelligence-vi-websocat-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-vi-websocat-core-invariants",
@@ -30787,8 +30787,8 @@
       "title": "Research & Knowledge Intelligence: moonshotai/Kimi-K3.1-Pro Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-moonshotai-kimi-k3-1-pro-research-knowledge-intelligence-moonshotai-kimi-k3-1.md",
       "repository": "moonshotai/Kimi-K3.1-Pro",
-      "content_hash": "506b3c7d84572ad5a070909d1778142769aa77d039c6864dcef5ca9c7f28dfdd",
-      "created_at": "2026-12-22T21:25:01.971Z"
+      "content_hash": "2fec7ec18f3475a96eeefcd3d591b45a3b48ee295bee1c79c6a1c962d11a0da8",
+      "created_at": "2026-12-31T01:39:00.868Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-moonshotai-kimi-k3-1-pro-learnings-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-moonshotai-kimi-k3-1-pro-learnings-core-invar",
@@ -30796,8 +30796,8 @@
       "title": "Research & Knowledge Intelligence: hf-moonshotai-kimi-k3.1-pro-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-moonshotai-kimi-k3-1-pro-learnings-research-knowledge-intelligence-hf-moonsho.md",
       "repository": "hf-moonshotai-kimi-k3.1-pro-learnings",
-      "content_hash": "87c0dc7eed5e5e35ed26da5dd73e27eec230c6ebda03195d1f9ed712d1909b1d",
-      "created_at": "2026-12-22T21:25:18.438Z"
+      "content_hash": "a054f8a2da087dac45e9ecfa54fdea1ec42037399399a3014ae4bbe0faa6282e",
+      "created_at": "2026-12-31T01:39:16.894Z"
     },
     "domain_intelligence-content-information-intelligence-tursodatabase-limbo-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-tursodatabase-limbo-learnings-core-invariants",
@@ -88778,8 +88778,8 @@
       "title": "Technical Construction Intelligence: RunanywhereAI/runanywhere-sdks Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-runanywhereai-runanywhere-sdks-technical-construction-intelligence-runanywhereai.md",
       "repository": "RunanywhereAI/runanywhere-sdks",
-      "content_hash": "71fe365bf905342779dc23febfb609d340527dc9863053b3c25b3cb397de66ba",
-      "created_at": "2026-12-26T22:08:53.551Z"
+      "content_hash": "7e5368f4c6a851261bbb7011e5785b54b093ce7a3b4a6d8379254ecf2437c85a",
+      "created_at": "2026-12-31T01:39:10.358Z"
     },
     "DOM-H-D01602FA": {
       "record_id": "DOM-H-D01602FA",
@@ -88829,8 +88829,8 @@
       "title": "Technical Construction Intelligence: runanywhereai-runanywhere-sdks-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-runanywhereai-runanywhere-sdks-learnings-technical-construction-intelligence-run.md",
       "repository": "runanywhereai-runanywhere-sdks-learnings",
-      "content_hash": "145afa7c83b5368e39cf3c4cfae6415f3975188015578c210ae97c57f2244498",
-      "created_at": "2026-12-26T22:09:50.746Z"
+      "content_hash": "fb27becd87978af83ac04a63ff1c8e44eb5c3f15178132c2fe4cc2f60a20f879",
+      "created_at": "2026-12-31T01:39:18.461Z"
     },
     "domain_intelligence-quality-verification-intelligence-vasu-devs-justhireme-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-vasu-devs-justhireme-core-invariants",

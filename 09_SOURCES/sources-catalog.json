@@ -4003,10 +4003,10 @@
     "repository": "RunanywhereAI/runanywhere-sdks",
     "platform": "github",
     "sourceUrl": "https://github.com/RunanywhereAI/runanywhere-sdks",
-    "sourceVersion": "f12a6e8c",
+    "sourceVersion": "24152334",
     "license": "NOASSERTION",
-    "contentHash": "3ff2ef43d9ba790891a6a0e14bdf8ae29d4137909ccaaca981b5bf62c5839f09",
-    "lastHarvestedAt": "2026-12-26T22:08:52.431Z",
+    "contentHash": "29237a679049bcf2c02fd80118a9671665445c2c0be27f560a635e6569e44617",
+    "lastHarvestedAt": "2026-12-31T01:39:09.396Z",
     "learningId": "learn-github-runanywhereai-runanywhere-sdks"
   },
   "krakend-krakend-ce": {
@@ -4293,10 +4293,10 @@
     "repository": "Nasiko-Labs/nasiko",
     "platform": "github",
     "sourceUrl": "https://github.com/Nasiko-Labs/nasiko",
-    "sourceVersion": "748bd0bb",
+    "sourceVersion": "c5bea53e",
     "license": "NOASSERTION",
-    "contentHash": "2b14aa261aaa4ed72123860793cd2398cc312118595c8d200cad2058dce8cd45",
-    "lastHarvestedAt": "2026-12-29T02:03:31.210Z",
+    "contentHash": "e4c96ccfd654387d6742cf38118dd7941a5dc6dfce478b2d805bbefb7182fd3a",
+    "lastHarvestedAt": "2026-12-31T01:39:03.737Z",
     "learningId": "learn-github-nasiko-labs-nasiko"
   },
   "berty-berty": {
@@ -11895,8 +11895,8 @@
     "sourceUrl": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
     "sourceVersion": "hf-moonshotai-kimi-k3.1-pro",
     "license": "Open-Source",
-    "contentHash": "d85c870ecc2737f62c997da89e420dbb11101c8b4358707e9a85870c0a04c1fe",
-    "lastHarvestedAt": "2026-12-22T21:25:01.574Z",
+    "contentHash": "680e326456166e926a30f7a844e59d6a9e7d5c88359796a9aef4f2d0dd0d2dea",
+    "lastHarvestedAt": "2026-12-31T01:39:00.337Z",
     "learningId": "learn-huggingface-moonshotai-kimi-k3-1-pro"
   },
   "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf": {
