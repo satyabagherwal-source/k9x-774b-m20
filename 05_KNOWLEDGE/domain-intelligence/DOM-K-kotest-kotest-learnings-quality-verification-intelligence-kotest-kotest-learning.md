@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-27T17:14:50.723Z",
+  "timestamp": "2026-12-31T19:10:42.999Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-kotest-kotest-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [kotest-kotest-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-27T17:14:50.723Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-31T19:10:42.999Z`  
 > **Learning ID**: `LEARN-EVO-kotest-kotest-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 67%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from kotest-kotest-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kotest-kotest-learnings.md`  
 > **Source**: github ([https://github.com/kotest/kotest](https://github.com/kotest/kotest))  
-> **Source Version**: `92c1a305`  
+> **Source Version**: `aeaeade1`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-27T17:14:30.030Z  
+> **Timestamp**: 2026-12-31T19:10:29.830Z  
 > **Learning ID**: `learn-github-kotest-kotest`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kotest-kotest-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kotest/kotest](https://github.com/kotest/kotest))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T17:14:30.025Z  
+> **Harvest Timestamp**: 2026-12-31T19:10:29.824Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Powerful, elegant and flexible test framework for Kotlin with assertions, property testing and data driven tests.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 4798 stars
+- **Stars / Engagement**: 4800 stars
 
 ---
 
@@ -705,11 +705,11 @@ export default Home;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6429** (2026-12-26): **Fix BigDecimal plusOrMinus for fractional percentages**
-  *Symptoms*: Fixes #6428   `BigDecimal.plusOrMinus` currently fails at the exact boundaries for some fractional percentages.  For example, both of these assertions fail on master:  ```kotlin BigDecimal("1.003") shouldBe (BigDecimal("1") plusOrMinus 0.3.percent) BigDecimal("0.997") shouldBe (BigDecimal("1") plusOrMinus 0.3.percent) ```  The division by 100 was addressed in #6349. However, a small precision difference can still occur before that step, when converting the percentage from `Double` to `BigDecimal`.  For `0.3.percent`, the calculated tolerance is `0.00299999999999999988...` instead of `0.003`.  I changed `BigDecimal(tolerance.value)` to `tolerance.value.toBigDecimal()`, which uses the string representation of the `Double` when converting it to a `BigDecimal`.  I've also added a regression test covering both boundaries, a value outside the tolerance, and a case where the expected value is `10.5`.
+- **Issue #6448** (2026-12-31): **Keep the project config in the KSP launcher after an incremental build**
+  *Symptoms*: With a `ProjectConfig` in `Config.kt` and a spec in `Spec.kt`, a clean build generates `val config = sample.ProjectConfig()` in the launcher. Change a test body in `Spec.kt` and build again, and it becomes `val config = null`. The processor only registers the spec files as dependencies of the generated file, so KSP does not process `Config.kt` again in an incremental run.  Register the files of the configs as well.  Fixes #6447.  Ran the symbol-processor JVM tests and `apiCheck`. Also checked the generated launcher in a small JVM project with KSP 2.3.9: after editing a spec, adding an unrelated file, or editing the config, the config is still there. 
 
-- **Issue #6428** (2026-12-26): **BigDecimal.plusOrMinus rejects exact boundary values for fractional percentages**
-  *Symptoms*: **Which version of Kotest are you using**  master (6c89b693a)  I noticed that `BigDecimal.plusOrMinus` fails to match values at the exact boundaries when using a fractional percentage.  For example, both of the following assertions fail:  ```kotlin BigDecimal("1.003") shouldBe (BigDecimal("1") plusOrMinus 0.3.percent) BigDecimal("0.997") shouldBe (BigDecimal("1") plusOrMinus 0.3.percent) ```  I would expect both to pass, since 0.3% of 1 is 0.003.  Interestingly, the equivalent assertion using `shouldBeWithinPercentageOf` passes:  ```kotlin BigDecimal("1.003").shouldBeWithinPercentageOf(BigDecimal("1"), BigDecimal("0.3")) ```  Looking at [BigDecimalTolerance.kt](https://github.com/kotest/kotest/blob/master/kotest-assertions/kotest-assertions-core/src/jvmMain/kotlin/io/kotest/matchers/bigdecimal/BigDecimalTolerance.kt#L37), this seems to come from the conversion of `tolerance.value` to `BigDecimal`.  `BigDecimal(0.3)` produces a value slightly smaller than `0.3`, which makes the resulting tolerance slightly smaller than expected.  I have a small fix and a regression test ready. Happy to open a PR if this makes sense.
+- **Issue #6447** (2026-12-31): **KSP: project config is dropped from the generated launcher after an incremental build**
+  *Symptoms*: Kotest 6.3.0, KSP 2.3.16. Two files in a module: `Config.kt` with `class ProjectConfig : AbstractProjectConfig()` and `Spec.kt` with a spec. After a clean build the generated `io/kotest/framework/runtime/kotest.kt` contains `val config = sample.ProjectConfig()`. Change only a method body in `Spec.kt` and build again without cleaning: it now contains `val config = null`. A clean build restores it.  `TestEngineGenerator` passes only the files of the specs to `Dependencies(true, ...)`. In an incremental run KSP then reprocesses `Spec.kt` but not `Config.kt`, so the processor no longer sees the config. Adding the containing files of the configs should fix it. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -726,227 +726,383 @@ export default Home;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9cf04f64` (2026-12-25)
-**Commit Message**: Fix wrong matches and crashes in shouldContainJsonKeyValue (#6419)
+### Incident Patch 1: `aeaeade1` (2026-12-31)
+**Commit Message**: Honor the standard required keyword when parsing object schemas (#6446)
 
-Fixes #6418
+Fixes #6445.
 
-`shouldContainJsonKeyValue` passes when the number in the JSON is
-different, and throws when the value has another type:
+## What was wrong
+
+`JsonSchema.JsonObject` is decoded with its generated serializer, whose
+keys are the Kotlin property names. The field for required properties is
+named `requiredProperties`, so `parseSchema` only accepted that spelling
+in schema JSON — a name that does not exist in the JSON Schema spec. The
+standard keyword,
+[`required`](https://json-schema.org/understanding-json-schema/reference/object.html#required-properties),
+hit `ignoreUnknownKeys` and vanished, and a document missing a listed
+property passed `shouldMatchSchema` silently:
 
 ```kotlin
-"""{ "value": 8.95 }""".shouldContainJsonKeyValue("$.value", 8)       // passes
-"""{ "value": 4294967297 }""".shouldContainJsonKeyValue("$.value", 1) // passes
-"""{ "value": "abc" }""".shouldNotContainJsonKeyValue("$.value", 5)   // MappingException
+val schema = parseSchema("""{ "type": "object", "properties": { "name": {"type": "string"}, "age": {"type": "number"} }, "required": ["name", "age"] }""")
+
+"""{ "name": "John" }""" shouldMatchSchema schema   // passes, should fail with $.age => Expected number, but was undefined
 ```
 
-The value is read with the class of the expected value, and JsonPath
-narrows numbers to fit. The matcher now compares the original value if
-the conversion changed the number, or if it failed for a JSON type. For
-other types, such as `Date`, the JsonPath error is kept.
+The DSL path was never affected (it populates the field directly), and
+the module's own `ObjectSchemaTest` only exercised the internal
+`"requiredProperties"` spelling, so the standard keyword went unnoticed.
 
-Unchanged: `"1"` still matches `1` and the other way round, and numbers
-that are equal as doubles still match. Numbers inside a mapped class are
-still narrowed: `{"a": 4294967297}` matches an object with `a = 1`.
+## What changed
 
-The JSON module's JVM tests and `apiCheck` pass. Two of the five new
-tests fail on master; the other three cover behaviour that stays the
-same.
+`@JsonNames("required")` on the `require
 
-**File**: `kotest-assertions/kotest-assertions-json/src/jvmMain/kotlin/io/kotest/assertions/json/keyvalues.kt` (modified, +30/-2)
+**File**: `kotest-assertions/kotest-assertions-json/src/commonMain/kotlin/io/kotest/assertions/json/schema/builder.kt` (modified, +8/-0)
 ```diff
-@@ -3,6 +3,7 @@ package io.kotest.assertions.json
- import com.jayway.jsonpath.InvalidPathException
- import com.jayway.jsonpath.JsonPath
- import com.jayway.jsonpath.PathNotFoundException
-+import com.jayway.jsonpath.spi.mapper.MappingException
- import io.kotest.assertions.json.ExtractValueOutcome.ExtractedValue
- import io.kotest.assertions.json.ExtractValueOutcome.JsonPathNotFound
- import io.kotest.assertions.print.print
-@@ -78,15 +79,42 @@ fun <T, C: Class<out T>> containJsonKeyValue(path: String, t: T, tClass: C) = ob
- internal fun extractByPath(json: String?, path: String, tClass: Class<*>): ExtractValueOutcome {
-    val parsedJson = JsonPath.parse(json)
-    return try {
--      val extractedValue = parsedJson.read(path, tClass)
--      ExtractedValue(extractedValue)
-+      // read only once, because a path with append() changes the document
-+      val extractedValue = parsedJson.read<Any?>(path)
-+      val configuration = parsedJson.configuration()
-+      val rawValue = configuration.jsonProvider().unwrap(extractedValue)
-+      val convertedValue = try {
-+         configuration.mappingProvider().map(extractedValue, tClass, configuration)
-+      } catch (e: MappingException) {
-+         if (isJsonType(tClass)) rawValue else throw e
-+      } catch (e: IncompatibleClassChangeError) { // json-smart, when it maps a JSON object to a class such as Integer
-+         if (isJsonType(tClass)) rawValue else throw e
-+      }
-+      ExtractedValue(if (isNarrowed(rawValue, convertedValue)) rawValue else convertedValue)
-    } catch (_: PathNotFoundException) {
-       JsonPathNotFound
-    } catch (_: InvalidPathException) {
-       throw AssertionError("$path is not a valid JSON path")
-    }
+@@ -7,7 +7,9 @@ import io.kotest.assertions.json.JsonNode
+ import io.kotest.common.ExperimentalKotest
+ import io.kotest.matchers.Matcher
+ import io.kotest.matchers.MatcherResult
++import kotlinx.serialization.ExperimentalSerializationApi
+ import kotlinx.serialization.Serializable
++import kotlinx.serialization.json.JsonNames
+ 
+ @DslMarker
+ annotation class JsonSchemaMarker
+@@ -169,7 +171,13 @@ data class JsonSchema(
+ 
+       /**
+        * https://json-schema.org/understanding-json-schema/reference/object.html#required-properties
++       *
++       * The JSON Schema keyword for this is `required`. [JsonNames] lets [parseSchema] accept that
++       * standard spelling, while keeping the DSL's `requiredProperties` name working for schemas
++       * already written with it.
+        */
++      @OptIn(ExperimentalSerializationApi::class)
++      @JsonNames("required")
+       val requiredProperties: List<String> = emptyList(),
+    ) : JsonSchemaElement {
+       operator fun get(name: String): JsonSchemaElement? = properties[name]
+```
+
+**File**: `kotest-assertions/kotest-assertions-json/src/commonMain/kotlin/io/kotest/assertions/json/schema/parse.kt` (modified, +2/-0)
+```diff
+@@ -42,6 +42,8 @@ import org.intellij.lang.annotations.Language
+ 
+ private val schemaJsonConfig = Json {
+    ignoreUnknownKeys = true
++   // Lets the standard `required` keyword decode into JsonObject.requiredProperties (see @JsonNames there)
++   useAlternativeNames = true
+    classDiscriminator = "type"
  }
  
-+/**
-+ * A value that cannot be read as one of these types is a mismatch. For other types, JsonPath may just not know how to
-+ * create them, so its error is kept.
-+ */
-+private fun isJsonType(tClass: Class<*>): Boolean =
-+   Number::class.java.isAssignableFrom(tClass) || tClass == String::class.java ||
-+      tClass == Boolean::class.javaObjectType || tClass == List::class.java || tClass == Map::class.java ||
-+      tClass == Nothing::class.java
-+
-+/**
-+ * By default, JsonPath reads 8.95 as the Int 8 and 4294967297 as the Int 1.
-+ * A Float is skipped because 3.14f and 3.14 are different as doubles.
-+ */
-+private fun isNarrowed(rawValue: Any?, convertedValue: Any?): Boolean =
-+   rawValue is Number && convertedValue is Number && convertedValue !is Float &&
-+      rawValue.toDouble() != convertedValue.toDouble()
-+
- internal fun removeLastPartFromPath(path: String): String {
-    var inSingleQuote = false
-    var inDoubleQuote = false
 ```
 
-**File**: `kotest-assertions/kotest-assertions-json/src/jvmTest/kotlin/com/sksamuel/kotest/tests/json/ContainJsonKeyValueTest.kt` (modified, +46/-0)
+**File**: `kotest-assertions/kotest-assertions-json/src/commonTest/kotlin/io.kotest.assertions.json/schema/ObjectSchemaTest.kt` (modified, +28/-0)
 ```diff
-@@ -1,5 +1,6 @@
- package com.sksamuel.kotest.tests.json
+@@ -91,6 +91,34 @@ class ObjectSchemaTest : FunSpec(
+          """.trimIndent()
+       }
  
-+import com.jayway.jsonpath.spi.mapper.MappingException
- import io.kotest.assertions.asClue
- import io.kotest.assertions.json.shouldContainJsonKeyValue
- import io.kotest.assertions.json.shouldNotContainJsonKeyValue
-@@ -10,6 +11,7 @@ import io.kotest.core.annotation.LinuxOnlyGithubCondition
- import io.kotest.core.spec.style.StringSpec
- import io.kotest.matchers.shouldBe
- import org.intellij.lang.annotations.Language
-+import java.util.Date
- 
- @EnabledIf(LinuxOnlyGithubCondition::class)
- class ContainJsonKeyValueTest : StringSpec({
-@@ -148,4 +150,48 @@ class ContainJsonKeyValueTest : StringSpec({
-     """.trimIndent()
-       jsonString.shouldContainJsonKeyValue("$.v", mapOf("a" to "b"))
-    }
++      context("standard required keyword") {
++         val schemaWithStandardRequired = parseSchema(
++            """
++            {
++              "type": "object",
++              "properties": {
++                "name": { "type": "string" },
++                "age": { "type": "number" }
++              },
++              "required": [ "name", "age" ],
++              "additionalProperties": false
++            }
++            """
++         )
 +
-+   "should not match a number that only equals the expected integer after narrowing" {
-+      """{ "value": 8.95 }""".shouldNotContainJsonKeyValue("$.value", 8)
-+      """{ "value": 8.95 }""".shouldNotContainJsonKeyValue("$.value", 8L)
-+      """{ "value": 4294967297 }""".shouldNotContainJsonKeyValue("$.value", 1)
-+      """{ "value": 18446744073709551617 }""".shouldNotContainJsonKeyValue("$.value", 1L)
++         test("missing required property causes failure") {
++            shouldFail {
++               """{ "name": "John" }""" shouldMatchSchema schemaWithStandardRequired
++            }.message shouldBe """
++               $.age => Expected number, but was undefined
++            """.trimIndent()
++         }
 +
-+      shouldFail {
-+         """{ "value": 8.95 }""".shouldContainJsonKeyValue("$.value", 8)
-+      }.message shouldBe """
-+         Value mismatch at '$.value'
-+         expected:kotlin.Int<8> but was:kotlin.Double<8.95>
-+      """.trimIndent()
-+   }
-+
-+   "should match numbers with the same value but a different type" {
-+      """{ "value": 8.0 }""".shouldContainJsonKeyValue("$.value", 8)
-+      """{ "value": 8 }""".shouldContainJsonKeyValue("$.value", 8.0)
-+      """{ "value": 4294967297 }""".shouldContainJsonKeyValue("$.value", 4294967297L)
-+   }
-+
-+   "should report a mismatch when the value has another type than expected" {
-+      """{ "value": "abc" }""".shouldNotContainJsonKeyValue("$.value", 5)
-+      """{ "value": true }""".shouldNotContainJsonKeyValue("$.value", 5)
-+      """{ "value": { "a": 5 } }""".shouldNotContainJsonKeyValue("$.value", 5)
-+      """{ "value": "abc" }""".shouldNotContainJsonKeyValue("$.value", listOf("abc"))
-+
-+      shouldFail {
-+         """{ "value": "abc" }""".shouldContainJsonKeyValue("$.value", 5)
-+      }.message shouldBe """
-+         Value mismatch at '$.value'
-+         expected:kotlin.Int<5> but was:kotlin.String<"abc">
-+      """.trimIndent()
-+   }
-+
-+   "should keep the error when the value cannot be read as a type that is not a JSON type" {
-+      shouldThrow<MappingException> {
-+         """{ "value": "abc" }""".shouldNotContainJsonKeyValue("$.value", Date(0))
++         test("document with all required properties passes") {
++            """{ "name": "John", "age": 27.2 }""" shouldMatchSchema schemaWithStandardRequired
++         }
 +      }
-+   }
 +
-+   "should apply a path function that changes the document only once" {
-+      """{ "value": [1, 2, 3] }""".shouldContainJsonKeyValue("$.value.append(9)", listOf(1, 2, 3, 9))
-+   }
- })
+       test("Extra property causes failure for scheam disallowing it") {
+          shouldFail {
+             """{ "name": "John", "favorite_pet": "Cat", "age": 2 }""" shouldMatchSchema personSchema
 ```
 
 ---
 
-### Incident Patch 2: `92c1a305` (2026-12-26)
-**Commit Message**: Fix BigDecimal plusOrMinus for fractional percentages (#6429)
+### Incident Patch 2: `15ddffb3` (2026-12-31)
+**Commit Message**: Keep the project config in the KSP launcher after an incremental build (#6448)
 
-Fixes #6428 
+With a `ProjectConfig` in `Config.kt` and a spec in `Spec.kt`, a clean
+build generates `val config = sample.ProjectConfig()` in the launcher.
+Change a test body in `Spec.kt` and build again, and it becomes `val
+config = null`. The processor only registers the spec files as
+dependencies of the generated file, so KSP does not process `Config.kt`
+again in an incremental run.
 
-`BigDecimal.plusOrMinus` currently fails at the exact boundaries for
-some fractional percentages.
+Register the files of the configs as well.
 
-For example, both of these assertions fail on master:
+Fixes #6447.
 
-```kotlin
-BigDecimal("1.003") shouldBe (BigDecimal("1") plusOrMinus 0.3.percent)
-BigDecimal("0.997") shouldBe (BigDecimal("1") plusOrMinus 0.3.percent)
-```
+Ran the symbol-processor JVM tests and `apiCheck`. Also checked the
+generated launcher in a small JVM project with KSP 2.3.9: after editing
+a spec, adding an unrelated file, or editing the config, the config is
+still there.
 
-The division by 100 was addressed in #6349. However, a small precision
-difference can still occur before that step, when converting the
-percentage from `Double` to `BigDecimal`.
-
-For `0.3.percent`, the calculated tolerance is
-`0.00299999999999999988...` instead of `0.003`.
-
-I changed `BigDecimal(tolerance.value)` to
-`tolerance.value.toBigDecimal()`, which uses the string representation
-of the `Double` when converting it to a `BigDecimal`.
-
-I've also added a regression test covering both boundaries, a value
-outside the tolerance, and a case where the expected value is `10.5`.
-
-**File**: `kotest-assertions/kotest-assertions-core/src/jvmMain/kotlin/io/kotest/matchers/bigdecimal/BigDecimalTolerance.kt` (modified, +1/-1)
+**File**: `kotest-framework/kotest-framework-symbol-processor/src/jvmMain/kotlin/io/kotest/framework/symbol/processor/KotestSymbolProcessor.kt` (modified, +1/-1)
 ```diff
-@@ -34,7 +34,7 @@ infix fun BigDecimal.plusOrMinus(tolerance: BigDecimal): ToleranceMatcher {
-  */
- infix fun BigDecimal.plusOrMinus(tolerance: Percentage): ToleranceMatcher {
-    // movePointLeft(2) divides by 100 exactly; the / operator would round to the scale of the dividend
--   val realValue = (this * BigDecimal(tolerance.value)).movePointLeft(2).abs()
-+   val realValue = (this * tolerance.value.toBigDecimal()).movePointLeft(2).abs()
-    return ToleranceMatcher(this, realValue)
- }
+@@ -85,7 +85,7 @@ class KotestSymbolProcessor(private val environment: SymbolProcessorEnvironment)
  
-```
-
-**File**: `kotest-assertions/kotest-assertions-core/src/jvmTest/kotlin/com/sksamuel/kotest/matchers/bigdecimal/BigDecimalToleranceTest.kt` (modified, +7/-0)
-```diff
-@@ -38,6 +38,13 @@ class BigDecimalToleranceTest : FunSpec({
-       BigDecimal("1.9") shouldNotBe (BigDecimal("1") plusOrMinus 60.percent)
+    override fun finish() {
+       validateProjectConfigs()
+-      val files = visitor.specs.mapNotNull { it.containingFile }
++      val files = (visitor.specs + visitor.configs).mapNotNull { it.containingFile }
+       TestEngineGenerator(environment).generate(files, visitor.specs, visitor.configs)
     }
  
-+   test("A fractional percentage tolerance includes its exact boundaries") {
-+      BigDecimal("1.003") shouldBe (BigDecimal("1") plusOrMinus 0.3.percent)
-+      BigDecimal("0.997") shouldBe (BigDecimal("1") plusOrMinus 0.3.percent)
-+      BigDecimal("1.004") shouldNotBe (BigDecimal("1") plusOrMinus 0.3.percent)
-+      BigDecimal("10.5315") shouldBe (BigDecimal("10.5") plusOrMinus 0.3.percent)
-+   }
+```
+
+**File**: `kotest-framework/kotest-framework-symbol-processor/src/jvmTest/kotlin/com/sksamuel/kotest/framework/symbol/processor/KotestSymbolProcessorTest.kt` (added, +32/-0)
+```diff
+@@ -0,0 +1,32 @@
++package com.sksamuel.kotest.framework.symbol.processor
 +
-    context("Percentage") {
++import com.google.devtools.ksp.processing.SymbolProcessorEnvironment
++import io.kotest.core.spec.style.FunSpec
++import io.kotest.framework.symbol.processor.KotestSymbolProcessor
++import io.kotest.matchers.collections.shouldContainExactly
++
++class KotestSymbolProcessorTest : FunSpec({
++
++   // see https://github.com/kotest/kotest/issues/6447
++   test("should declare the project config file as a dependency of the generated file") {
++      val codeGenerator = SimpleCodeGenerator()
++      val env = SymbolProcessorEnvironment(
++         options = emptyMap(),
++         kotlinVersion = KotlinVersion.CURRENT,
++         apiVersion = KotlinVersion.CURRENT,
++         compilerVersion = KotlinVersion.CURRENT,
++         codeGenerator = codeGenerator,
++         logger = NoOpKSPLogger,
++         platforms = listOf(DefaultJsPlatformInfo),
++      )
++      val specFile = SimpleKSFile("MySpec.kt")
++      val configFile = SimpleKSFile("MyConfig.kt")
++
++      val processor = KotestSymbolProcessor(env)
++      processor.visitor.specs.add(SimpleKSClassDeclaration("com.sksamuel.MySpec", containingFile = specFile))
++      processor.visitor.configs.add(SimpleKSClassDeclaration("com.sksamuel.MyConfig", containingFile = configFile))
++      processor.finish()
++
++      codeGenerator.dependencies.single().originatingFiles.shouldContainExactly(specFile, configFile)
++   }
++})
+```
+
+**File**: `kotest-framework/kotest-framework-symbol-processor/src/jvmTest/kotlin/com/sksamuel/kotest/framework/symbol/processor/SimpleCodeGenerator.kt` (modified, +5/-1)
+```diff
+@@ -4,11 +4,14 @@ import com.google.devtools.ksp.processing.CodeGenerator
+ import com.google.devtools.ksp.processing.Dependencies
+ import com.google.devtools.ksp.symbol.KSClassDeclaration
+ import com.google.devtools.ksp.symbol.KSFile
++import java.io.ByteArrayOutputStream
+ import java.io.File
+ import java.io.OutputStream
  
-       test("Match equal numbers") {
+ class SimpleCodeGenerator : CodeGenerator {
+ 
++   val dependencies = mutableListOf<Dependencies>()
++
+    override val generatedFile: Collection<File>
+       get() = TODO("Not yet implemented")
+ 
+@@ -44,7 +47,8 @@ class SimpleCodeGenerator : CodeGenerator {
+       fileName: String,
+       extensionName: String
+    ): OutputStream {
+-      TODO("Not yet implemented")
++      this.dependencies.add(dependencies)
++      return ByteArrayOutputStream()
+    }
+ 
+    override fun createNewFileByPath(
+```
+
+**File**: `kotest-framework/kotest-framework-symbol-processor/src/jvmTest/kotlin/com/sksamuel/kotest/framework/symbol/processor/SimpleKSClassDeclaration.kt` (modified, +1/-2)
+```diff
+@@ -38,6 +38,7 @@ class SimpleKSClassDeclaration(
+    supers: List<KSTypeReference> = emptyList(),
+    override val modifiers: Set<Modifier> = emptySet(),
+    annotationNames: List<String> = emptyList(),
++   override val containingFile: KSFile? = null,
+ ) : KSClassDeclaration {
+ 
+    override val classKind: ClassKind
+@@ -69,8 +70,6 @@ class SimpleKSClassDeclaration(
+       TODO("Not yet implemented")
+    }
+ 
+-   override val containingFile: KSFile?
+-      get() = TODO("Not yet implemented")
+    override val docString: String?
+       get() = TODO("Not yet implemented")
+ 
+```
+
+**File**: `kotest-framework/kotest-framework-symbol-processor/src/jvmTest/kotlin/com/sksamuel/kotest/framework/symbol/processor/SimpleKSFile.kt` (added, +32/-0)
+```diff
+@@ -0,0 +1,32 @@
++package com.sksamuel.kotest.framework.symbol.processor
++
++import com.google.devtools.ksp.symbol.KSAnnotation
++import com.google.devtools.ksp.symbol.KSDeclaration
++import com.google.devtools.ksp.symbol.KSFile
++import com.google.devtools.ksp.symbol.KSName
++import com.google.devtools.ksp.symbol.KSNode
++import com.google.devtools.ksp.symbol.KSVisitor
++import com.google.devtools.ksp.symbol.Location
++import com.google.devtools.ksp.symbol.Origin
++
++class SimpleKSFile(override val fileName: String) : KSFile {
++
++   override val filePath: String
++      get() = TODO("Not yet implemented")
++   override val packageName: KSName
++      get() = TODO("Not yet implemented")
++   override val declarations: Sequence<KSDeclaration>
++      get() = TODO("Not yet implemented")
++   override val annotations: Sequence<KSAnnotation>
++      get() = TODO("Not yet implemented")
++   override val location: Location
++      get() = TODO("Not yet implemented")
++   override val origin: Origin
++      get() = TODO("Not yet implemented")
++   override val parent: KSNode?
++      get() = TODO("Not yet implemented")
++
++   override fun <D, R> accept(visitor: KSVisitor<D, R>, data: D): R {
++      TODO("Not yet implemented")
++   }
++}
+```
+
+---
+
+### Incident Patch 3: `c9ae0807` (2026-12-28)
+**Commit Message**: Stop Arb.localDate from looping forever when the range holds fewer than two zone changes (#6435)
+
+`Arb.localDate(minDate, maxDate, zoneId)` does not return when the zone
+has daylight saving time and fewer than two of its changes fall between
+`minDate` and `maxDate`:
+
+```kotlin
+// never returns
+Arb.localDate(
+   minDate = LocalDate.of(2025, 6, 1),
+   maxDate = LocalDate.of(2025, 8, 31),
+   zoneId = ZoneId.of("America/Chicago"),
+)
+```
+
+Expected: an arb whose edge cases are the two bounds, the same as for
+`ZoneId.of("UTC")`. A range such as January to June 2025, which holds
+only the March change, hangs in the same way. The existing test passes
+only because its range is a whole year and so holds exactly two changes.
+
+The edge cases are built from `zoneId.localDateTimeChanges(...)`,
+filtered by the range and then cut with `take(2)`. For a zone with
+recurring rules `ZoneRules.nextTransition` keeps producing a change for
+every following year, so the sequence has no end. When the range holds
+fewer than two changes, `take(2)` is never satisfied and the filter
+keeps rejecting changes of later and later years.
+
+The changes are produced in chronological order, so this adds a
+`takeWhile { it <=
+
+**File**: `kotest-property/src/jvmMain/kotlin/io/kotest/property/arbitrary/dates.kt` (modified, +2/-0)
+```diff
+@@ -80,6 +80,8 @@ fun Arb.Companion.localDate(
+       edgeCases.addAll(
+          zoneId.localDateTimeChanges(minDate.atStartOfDay())
+          .map { it.dateTimeBefore.toLocalDate() }
++         // the changes are in order and a zone with recurring rules never runs out of them, so stop after maxDate
++         .takeWhile { it <= maxDate }
+          .filter { it in minDate..maxDate }
+          .take(2)
+       )
+```
+
+**File**: `kotest-property/src/jvmTest/kotlin/com/sksamuel/kotest/property/arbitrary/DateTest.kt` (modified, +31/-0)
+```diff
+@@ -10,6 +10,7 @@ import io.kotest.matchers.collections.shouldBeEmpty
+ import io.kotest.matchers.collections.shouldContain
+ import io.kotest.matchers.collections.shouldContainExactlyInAnyOrder
+ import io.kotest.matchers.collections.shouldNotBeEmpty
++import io.kotest.matchers.concurrent.shouldCompleteWithin
+ import io.kotest.matchers.date.shouldNotBeAfter
+ import io.kotest.matchers.date.shouldNotBeBefore
+ import io.kotest.matchers.ints.shouldBeGreaterThanOrEqual
+@@ -48,6 +49,7 @@ import java.time.ZoneId
+ import java.time.ZoneOffset
+ import java.time.ZonedDateTime
+ import java.time.temporal.ChronoUnit
++import java.util.concurrent.TimeUnit
+ import kotlin.random.Random
+ import kotlin.time.Duration.Companion.hours
+ 
+@@ -173,6 +175,35 @@ class DateTest : WordSpec({
+             LocalDate.of(2025, 12, 31),
+          )
+       }
++
++      "include the only change of daylight saving time within the range in edge cases" {
++         val arb = shouldCompleteWithin(10, TimeUnit.SECONDS) {
++            Arb.localDate(
++               minDate = LocalDate.of(2025, 1, 1),
++               maxDate = LocalDate.of(2025, 6, 30),
++               zoneId = ZoneId.of("America/Chicago")
++            )
++         }
++         arb.edgecases().toList() shouldContainExactlyInAnyOrder listOf(
++            LocalDate.of(2025, 1, 1),
++            LocalDate.of(2025, 3, 9),
++            LocalDate.of(2025, 6, 30),
++         )
++      }
++
++      "work when the range holds no change of daylight saving time" {
++         val arb = shouldCompleteWithin(10, TimeUnit.SECONDS) {
++            Arb.localDate(
++               minDate = LocalDate.of(2025, 6, 1),
++               maxDate = LocalDate.of(2025, 8, 31),
++               zoneId = ZoneId.of("America/Chicago")
++            )
++         }
++         arb.edgecases().toList() shouldContainExactlyInAnyOrder listOf(
++            LocalDate.of(2025, 6, 1),
++            LocalDate.of(2025, 8, 31),
++         )
++      }
+    }
+ 
+    "Arb.localTime()" should {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6448** (2026-12-31): Keep the project config in the KSP launcher after an incremental build (@GiHoon1123)
+- **PR #6446** (2026-12-31): Honor the standard required keyword when parsing object schemas (@Inf1mum)
+- **PR #6441** (closed): Reject different sizes in containExactlyInAnyOrder with an explicit Equality (@RemiKG)
+- **PR #6435** (2026-12-28): Stop Arb.localDate from looping forever when the range holds fewer than two zone changes (@amalsaidov)
 - **PR #6429** (2026-12-26): Fix BigDecimal plusOrMinus for fractional percentages (@lsh-04)
 - **PR #6427** (2026-12-25): Correct the KDoc on the NaN edge case in the double and float arbs (@Inf1mum)
-- **PR #6423** (2026-12-25): Treat numerically equal numbers as duplicates in JSON schema uniqueItems (@Inf1mum)
-- **PR #6421** (2026-12-25): Run AfterProjectListener extensions applied with @ApplyExtension after the project (@akzarma)
-- **PR #6419** (2026-12-25): Fix wrong matches and crashes in shouldContainJsonKeyValue (@AurkoDatta)
-- **PR #6417** (2026-12-24): Check minProperties and maxProperties in JSON object schemas (@RemiKG)
 
 ---
 
@@ -966,51 +1122,38 @@ outside the tolerance, and a case where the expected value is `10.5`.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. wrong matches and crashes in shouldContainJsonKeyValue
+## X. Honor the standard required keyword when parsing object schemas
 
 **RULE**:
-When implementing operations in `kotest-assertions/kotest-assertions-json/src/jvmMain/kotlin/io/kotest/assertions/json/keyvalues.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kotest/kotest. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `kotest-assertions/kotest-assertions-json/src/commonMain/kotlin/io/kotest/assertions/json/schema/builder.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kotest/kotest. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9cf04f64`: wrong matches and crashes in shouldContainJsonKeyValue. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `aeaeade1`: Honor the standard required keyword when parsing object schemas. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `kotest-assertions/kotest-assertions-json/src/jvmMain/kotlin/io/kotest/assertions/json/keyvalues.kt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `kotest-assertions/kotest-assertions-json/src/commonMain/kotlin/io/kotest/assertions/json/schema/builder.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-import com.jayway.jsonpath.spi.mapper.MappingException
-      // read only once, because a path with append() changes the document
-      val extractedValue = parsedJson.read<Any?>(path)
-      val configuration = parsedJson.configuration()
-      val rawValue = configuration.jsonProvider().unwrap(extractedValue)
-      val convertedValue = try {
-         configuration.mappingProvider().map(extractedValue, tClass, configuration)
-      } catch (e: MappingException) {
-         if (isJsonType(tClass)) rawValue else throw e
-      } catch (e: IncompatibleClassChangeError) { // json-smart, when it maps a JSON object to a class such as Integer
-         if (isJsonType(tClass)) rawValue else throw e
-      }
-      ExtractedValue(if (isNarrowed(rawValue, convertedValue)) rawValue else convertedValue)
-/**
- * A value that cannot be read as one of these types is a mismatch. For other types, JsonPath may just not know how to
- * create them, so its error is kept.
- */
-private fun isJsonType(tClass: Class<*>): Boolean =
-   Number::class.java.isAssignableFrom(tClass) || tClass == String::class.java ||
-      tClass == Boolean::class.javaObjectType || tClass == List::class.java || tClass == Map::class.java 
+import kotlinx.serialization.ExperimentalSerializationApi
+import kotlinx.serialization.json.JsonNames
+       *
+       * The JSON Schema keyword for this is `required`. [JsonNames] lets [parseSchema] accept that
+       * standard spelling, while keeping the DSL's `requiredProperties` name working for schemas
+       * already written with it.
+      @OptIn(ExperimentalSerializationApi::class)
+      @JsonNames("required")
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-      val extractedValue = parsedJson.read(path, tClass)
-      ExtractedValue(extractedValue)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9cf04f64` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `aeaeade1` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

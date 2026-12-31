@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261229-GMRJ",
-    "timestamp": "2026-12-29T18:27:40.735Z",
-    "repository": "vAPI-Network/vapi-network",
-    "learningId": "learn-github-vapi-network-vapi-network",
-    "contentHash": "9acaa152b9b3d82161910cff372055f2ab08d32ab3edc5d3dadb09f9d37f3963",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-GSWE",
-    "timestamp": "2026-12-29T18:27:48.686Z",
-    "repository": "solidjs/solid",
-    "learningId": "learn-github-solidjs-solid",
-    "contentHash": "8f2c3bdbe4de91042e57411ec9e96e11444b0f3fb85711fc5b659e6dfe9c1577",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-GWG8",
-    "timestamp": "2026-12-29T18:27:53.288Z",
-    "repository": "skyhook-io/radar",
-    "learningId": "learn-github-skyhook-io-radar",
-    "contentHash": "d10ef889647da7d366ff22e0391c13b547c82cb545a80d4895551a9adcb3c70c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261229-H0FM",
     "timestamp": "2026-12-29T18:27:58.450Z",
     "repository": "alibaba/zvec",
@@ -7490,6 +7445,51 @@
     "repository": "trailbaseio/trailbase",
     "learningId": "learn-github-trailbaseio-trailbase",
     "contentHash": "7f045dc9ddc2dbdbfad65bb7bf1c9c1321f319e482b728b48b04ddf12f40128b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-V9TD",
+    "timestamp": "2026-12-31T19:10:23.857Z",
+    "repository": "apple/FastFrames-L",
+    "learningId": "learn-huggingface-apple-fastframes-l",
+    "contentHash": "84072eb1afe9c4bc3ce0b212430a50c71766c66336de8cdef4abefd4f5abde18",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-VBC2",
+    "timestamp": "2026-12-31T19:10:25.826Z",
+    "repository": "domcyrus/rustnet",
+    "learningId": "learn-github-domcyrus-rustnet",
+    "contentHash": "1adb99676b0e529801e20503170f9d44e39d91449ec7c64306d9340639a6f501",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-VFRQ",
+    "timestamp": "2026-12-31T19:10:31.574Z",
+    "repository": "kotest/kotest",
+    "learningId": "learn-github-kotest-kotest",
+    "contentHash": "042670aa4b51f3da89ca72f1b3c22163ed5925279c99021f0c5c91b6b53fd401",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

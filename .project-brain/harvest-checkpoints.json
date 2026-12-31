@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-31T18:57:40.637Z",
+  "last_updated": "2026-12-31T19:10:31.589Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10236,14 +10236,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kotest-kotest",
-      "content_hash": "06e8a050aec02910b3811e1378d6f1aa3129a2c0d122f78ab4b506d2da6883f8",
-      "verified_at": "2026-12-27T17:14:32.097Z",
+      "content_hash": "042670aa4b51f3da89ca72f1b3c22163ed5925279c99021f0c5c91b6b53fd401",
+      "verified_at": "2026-12-31T19:10:31.588Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T17:14:32.098Z"
+      "last_updated": "2026-12-31T19:10:31.588Z"
     },
     "projectcontour/contour": {
       "repository": "projectcontour/contour",
@@ -10296,14 +10296,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-domcyrus-rustnet",
-      "content_hash": "c9e9e124eb9ad2c416ed9675bad5475347efe02c2470e60007c98f543a9356d0",
-      "verified_at": "2026-12-29T18:09:07.220Z",
+      "content_hash": "1adb99676b0e529801e20503170f9d44e39d91449ec7c64306d9340639a6f501",
+      "verified_at": "2026-12-31T19:10:25.943Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T18:09:07.220Z"
+      "last_updated": "2026-12-31T19:10:25.943Z"
     },
     "futurice/pepperoni-app-kit": {
       "repository": "futurice/pepperoni-app-kit",
@@ -19341,14 +19341,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-apple-fastframes-l",
-      "content_hash": "a347a39d3bb24d5aefde510d958f204dfac05e566cad18d13ec5eb4942763a79",
-      "verified_at": "2026-12-23T13:25:46.269Z",
+      "content_hash": "84072eb1afe9c4bc3ce0b212430a50c71766c66336de8cdef4abefd4f5abde18",
+      "verified_at": "2026-12-31T19:10:23.871Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T13:25:46.269Z"
+      "last_updated": "2026-12-31T19:10:23.871Z"
     },
     "spartan-ng/spartan": {
       "repository": "spartan-ng/spartan",

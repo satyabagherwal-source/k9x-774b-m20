@@ -23160,3 +23160,6 @@
 | `CYCLE-20261231-V3HH` | `2026-12-31T18:42:16.037Z` | `HelixDB/helix-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16827` | Yes (`97a2f16c...`) |
 | `CYCLE-20261231-ELF1` | `2026-12-31T18:57:25.741Z` | `harness-hub/Qwen3.8-27B-pi-adapted` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-harness-hub-qwen3.8-27b-pi-adapted-learnings.md` | Yes (`2a385e8b...`) |
 | `CYCLE-20261231-EWWB` | `2026-12-31T18:57:40.619Z` | `trailbaseio/trailbase` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16828` | Yes (`7f045dc9...`) |
+| `CYCLE-20261231-V9TD` | `2026-12-31T19:10:23.857Z` | `apple/FastFrames-L` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-apple-fastframes-l-learnings.md` | Yes (`84072eb1...`) |
+| `CYCLE-20261231-VBC2` | `2026-12-31T19:10:25.826Z` | `domcyrus/rustnet` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md` | Yes (`1adb9967...`) |
+| `CYCLE-20261231-VFRQ` | `2026-12-31T19:10:31.574Z` | `kotest/kotest` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16829` | Yes (`042670aa...`) |

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md`  
 > **Source**: github ([https://github.com/domcyrus/rustnet](https://github.com/domcyrus/rustnet))  
-> **Source Version**: `46648327`  
+> **Source Version**: `ad7344c0`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T18:09:05.140Z  
+> **Timestamp**: 2026-12-31T19:10:24.837Z  
 > **Learning ID**: `learn-github-domcyrus-rustnet`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/domcyrus/rustnet](https://github.com/domcyrus/rustnet))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T18:09:05.037Z  
+> **Harvest Timestamp**: 2026-12-31T19:10:24.830Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Your network, in your terminal. An open-source, cross-platform network monitor built in Rust. See which processes connect where, in real time.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 6008 stars
+- **Stars / Engagement**: 6020 stars
 
 ---
 
@@ -2621,831 +2621,483 @@ pub(super) fn dns_header_counts(payload: &[u8]) -> Option<DnsHeaderCounts> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a7dc90ce` (2026-12-28)
-**Commit Message**: fix(dpi): stop classifying Zoom, IPsec and game traffic as BitTorrent uTP (#823)
+### Incident Patch 1: `ad7344c0` (2026-12-31)
+**Commit Message**: docs: cover screenshot privacy and Map in Chinese and Japanese usage guides (#830)
 
-**File**: `CHANGELOG.md` (modified, +1/-0)
+* docs: cover screenshot privacy and Map in Chinese and Japanese usage guides
+
+* docs: clarify what Private hides in the Japanese usage guide
+
+**File**: `USAGE.ja.md` (modified, +23/-0)
 ```diff
-@@ -35,6 +35,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - Classify SSH, and OpenVPN connections that open with a plain or `tls-auth` hard reset, on TCP port 443 as SSH and OpenVPN instead of HTTPS
- - Move an accepted TCP connection from `SYN_RECV` to `ESTABLISHED` on the peer's ACK, so a peer that connects and closes before this host sends anything no longer stays `SYN_RECV`
- - Classify PostgreSQL connections that open with a `GSSENCRequest` (libpq's default `gssencmode=prefer` with Kerberos credentials) as PostgreSQL and show the request in Details, as for an `SSLRequest`
-+- Stop classifying Zoom media, IPsec NAT traversal, Roblox and other UDP connections as BitTorrent when one of their packets happens to look like a uTP header: the receive window, the extension list and the packet length have to be plausible as well
+@@ -12,12 +12,35 @@
+ `rustnet` で起動し、必要なら `-i <interface>` でキャプチャ対象を指定します。
  
- ### Documentation
- - Document the Windows code signing policy and link to it from release notes
+ - `1`～`5` または Tab / Shift+Tab：Overview、Details、Activity、Graph、Health & Host の切り替え。`Alt+←` / `Alt+→`（macOS 端末の `Option+←` / `Option+→` 向けに `Alt+b` / `Alt+f` も対応）：表示したタブを戻る／進む（v1.8.0 以降で利用可能）。
++- `6`：[世界地図](#world-map)を開く（GeoIP データベースが必要、未リリース・`main` のみ）。
+ - `/`：接続の絞り込み。Enter：選択した接続の詳細。Esc：戻る。
+ - `h`：現在の画面のヘルプ。`q`：終了。
+ 
+ v1.8.0 で [IP2Location LITE](INSTALL.md#ip2location-lite-databases) を使う場合は、`--geoip-country`、`--geoip-city`、`--geoip-asn` で各ファイルのパスを指定してください。
+ **IP2Location LITE の自動検出は未リリースです（`main` のみ）。**
+ 
++## スクリーンショットのプライバシー設定<a id="screenshot-privacy"></a>
++
++**未リリース（`main` ブランチ）。** どのタブでも `Shift+P` で次のモードを順に切り替えます。
++現在のモードは左上に表示されます。フィルターの編集中は `Shift+P` で文字 `P` が入力されます。
++
++- **Normal**（既定）：元の値を表示します。
++- **Private**：IP アドレスと DNS の問い合わせ名を別名に置き換え、ホスト名、MAC アドレス、アドレスを含み得る自由形式のプロトコルデータを隠します。プロセス名、PID、ポート、転送速度は表示されます。
++- **Extra Private**：さらにプロセス名とインターフェース名を別名に置き換え、PID、実行ファイルのパス、ユーザー、コンテナと Pod の識別子、VLAN、GeoIP の詳細を隠します。
++
++同じセッション内では別名は変わりませんが、重複することがあります。どちらのプライバシーモードでも
++フィルターの入力内容を隠し、RustNet のコピー操作を無効にします。絞り込みと並べ替えには元の値を使います。
++変わるのは端末の表示だけです。キャプチャ、DNS ルックアップ、ログ、エクスポート、クリップボードにあるデータ、端末の履歴には影響しません。
++共有前に画面を確認してください。特にプロセス名にホスト名が含まれている場合は注意が必要です。
++
++## 世界地図<a id="world-map"></a>
++
++**未リリース（`main` ブランチ）。** **Map** タブは GeoLite2 Country/City または IP2Location LITE DB1/DB11 の
++データベースを読み込んだ場合のみ表示されます。`rustnet --doctor` で検出状況を確認できます。
++
++`6` または `Tab` で **Map** を開くと、接続先の国別に接続数を確認できます。
++Overview のフィルターと履歴の表示設定が反映されます。**Extra Private** では地図と国別一覧を隠します。
++
+ ## 環境診断（`--doctor`、未リリース・`main` のみ）
+ 
+ リアルタイムキャプチャを開始せずに、現在のホストでパケットキャプチャ権限、インターフェース選択、プロセス特定（`eBPF`/`PKTAP`/`ETW`/`sockstat`）、サンドボックス（`--sandbox-strict` を含む）、`config.toml`、および任意の GeoIP データベースが利用可能かを確認できます:
 ```
 
-**File**: `crates/rustnet-core/src/network/dpi/bittorrent.rs` (modified, +108/-1)
+**File**: `USAGE.zh-CN.md` (modified, +25/-2)
 ```diff
-@@ -15,6 +15,11 @@ const EXTENSION_BIT_BYTE: usize = 5; // Byte 5, bit 0x10
- /// uTP header size (BEP 29)
- const UTP_HEADER_LEN: usize = 20;
+@@ -22,6 +22,7 @@
+ - [进程活动](#process-activity)
+ - [主机套接字清单](#host-socket-inventory)
+ - [被动 DNS 分析](#passive-dns-analytics)
++- [世界地图](#world-map)
+ - [接口统计](#interface-statistics)
+ - [连接生命周期与视觉指示器](#connection-lifecycle--visual-indicators)
+ - [日志](#logging)
+@@ -563,17 +564,31 @@ rustnet --kubernetes on
+ - `PageUp` 或 `Ctrl+B` —— 向上翻一页
+ - `PageDown` 或 `Ctrl+F` —— 向下翻一页
  
-+/// Largest uTP receive window accepted as plausible. Clients advertise about
-+/// 1 MiB, so this leaves room for bigger buffers and still rejects nearly all
-+/// random bytes at that position.
-+const UTP_MAX_WINDOW: u32 = 16 * 1024 * 1024;
++### 截图隐私<a id="screenshot-privacy"></a>
 +
- /// Maximum DHT method name length. Standard methods are short
- /// (e.g., "ping", "find_node", "get_peers", "announce_peer").
- const MAX_DHT_METHOD_LEN: usize = 64;
-@@ -164,6 +169,11 @@ fn extract_dht_method(payload: &[u8]) -> Option<String> {
- /// - Bytes 12-15: wnd_size
- /// - Bytes 16-17: seq_nr
- /// - Bytes 18-19: ack_nr
-+///
-+/// The header has no magic number and this check runs on every unmatched UDP
-+/// packet, so the window, the extension list and the packet length have to be
-+/// consistent too. Other protocols (Zoom media, IPsec NAT-T, games) also start
-+/// with bytes that look like a valid type, version and extension.
- fn analyze_utp(payload: &[u8]) -> Option<BitTorrentInfo> {
-     if payload.len() < UTP_HEADER_LEN {
-         return None;
-@@ -206,6 +216,15 @@ fn analyze_utp(payload: &[u8]) -> Option<BitTorrentInfo> {
-         // ST_SYN with zero window is also suspicious
-         return None;
-     }
-+    if wnd_size > UTP_MAX_WINDOW {
-+        return None;
-+    }
++> **尚未发布（仅 `main` 分支）。**
 +
-+    // ST_STATE, ST_RESET and ST_SYN packets end after the extensions
-+    let data_offset = utp_data_offset(payload, extension)?;
-+    if matches!(pkt_type, 2..=4) && data_offset != payload.len() {
-+        return None;
-+    }
++在任意标签页按 `Shift+P` 循环切换模式，左上角显示当前模式。编辑过滤器时，按 `Shift+P` 仍会输入字母 `P`。
++
++- **Normal**（默认）：显示原始值。
++- **Private**：用别名替代 IP 地址和 DNS 查询名，隐藏主机名、MAC 地址和可能包含地址的协议文本。进程名、PID、端口和速率仍可见。
++- **Extra Private**：还会用别名替代进程名和接口名，并隐藏 PID、可执行文件路径、用户、容器和 Pod 标识、VLAN 及 GeoIP 详情。
++
++别名在本次运行中保持不变，但可能重复。两种隐私模式都会遮盖过滤器中的文本并禁用 RustNet 的复制功能。过滤和排序仍使用原始数据。
++隐私模式仅影响终端界面，不影响抓包、DNS 查询、日志、导出、剪贴板已有内容或终端历史记录。分享前请检查截图，尤其要注意进程名中是否含有主机名。
++
+ ### 视图与标签页<a id="views-and-tabs"></a>
  
-     Some(BitTorrentInfo {
-         protocol_type: BitTorrentType::Utp,
-@@ -218,6 +237,26 @@ fn analyze_utp(payload: &[u8]) -> Option<BitTorrentInfo> {
-     })
- }
+ - `Tab`：下一个标签页
+ - `Shift+Tab`：上一个标签页
+ - `1` / `2` / `3` / `4` / `5`：直接跳转到 概览 / 详情 / 活动 / 图表 / 健康与主机（Health & Host）
++- `6`：打开[世界地图](#world-map)（需要 GeoIP 数据库，尚未发布，仅 `main` 分支）
+ - `Alt+Left` / `Alt+Right`（在将 `Option+Left` / `Option+Right` 发送为 Esc 序列的 macOS 终端中也可使用 `Alt+b` / `Alt+f`）：在访问过的标签页之间后退 / 前进（自 v1.8.0 起可用）
+ - `Enter` —— 查看所选连接的详细信息
+ - `Esc` —— 返回上一个视图或清除活动过滤器
+ - `h`：切换仅包含当前标签页相关操作的帮助浮层
  
-+/// Walk the uTP extension list after the fixed header and return the offset of
-+/// the packet data, or `None` if the list does not fit into the payload.
-+///
-+/// Each extension is the type of the next one (0 ends the list), a length byte
-+/// and that many bytes. The length is not checked further: BEP 29 asks for
-+/// selective ACK masks in multiples of 4 bytes, but libtorrent sends any length.
-+fn utp_data_offset(payload: &[u8], first_extension: u8) -> Option<usize> {
-+    let mut extension = first_extension;
-+    let mut offset = UTP_HEADER_LEN;
-+    while extension != 0 {
-+        let len = usize::from(*payload.get(offset + 1)?);
-+        extension = payload[offset];
-+        offset += 2 + len;
-+        if len == 0 || offset > payload.len() {
-+            return None;
-+        }
-+    }
-+    Some(offset)
-+}
-+
- // --- Helpers ---
+-帮助浮层会保留其下方的当前标签页，并且只列出适用于该标签页的操作和概念。浮层打开时仍可使用标签页导航键（`Tab`、`Shift+Tab`、`1`-`5`、`Alt+Left` / `Alt+Right`），点击鼠标任意位置即可关闭浮层。
++帮助浮层会保留其下方的当前标签页，并且只列出适用于该标签页的操作和概念。浮层打开时仍可使用标签页导航键（`Tab`、`Shift+Tab`、`1`-`5`、地图可用时的 `6`、`Alt+Left` / `Alt+Right`），点击鼠标任意位置即可关闭浮层。
  
- /// Decode the BitTorrent client name from a 20-byte peer_id using the Azureus-style convention.
-@@ -483,8 +522,76 @@ mod tests {
+ ### 操作<a id="actions"></a>
  
-     #[test]
-     fn test_utp_with_selective_ack() {
--        let payload = build_utp_header(0, 1, 1, 65535); // extension=1 (SACK)
-+        // Selective ACK as the only extension: no next one, then the mask.
-+        // libtorrent also sends masks that are not a multiple of 4 bytes.
-+        for mask in [&[0x01, 0, 0, 0][..], &[0x03]] {
-+            let mut payload = build_utp_header(2, 1, 1, 65535);
-+            payload.extend_from_slice(&[0, mask.len() as u8]);
-+            payload.extend_from_slice(mask);
-+            assert!(analyze_utp(&payload).is_some());
-+        }
+@@ -1162,7 +1177,7 @@ Linux 在沙箱启用后为未变化的套接字保留启动时缓存的进程
+ | FreeBSD | 使用 `sockstat -s` 获取原生 TCP 状态及 UDP 套接字行 |
+ | Windows | IP Helper 的 `GetExtendedTcpTable` 和 `GetExtendedUdpTable` owner 表 |
+ 
+-使用 `v` / Shift+`v` 或点击 Findings / Sockets / Interfaces / DNS resolvers 选择区块。底部显示切换快捷键。Tab / Shift+Tab 和 1-5 切换主标签页。
++使用 `v` / Shift+`v` 或点击 Findings / Sockets / Interfaces / DNS resolvers 选择区块。底部显示切换快捷键。Tab / Shift+Tab 和 1-5 切换主标签页，地图可用时也可按 `6` 打开地图。
+ 
+ ### 观测到的网络事件（自 v1.8.0 起可用）<a id="observed-network-events"></a>
+ 
+@@ -1229,6 +1244,14 @@ Linux 上可用 `sudo rustnet -i any --no-resolve-dns` 同时捕获回环 DNS 
+ 
+ 诊断仅覆盖单播 UDP DNS，无法确认 TCP 回退、加密 DNS、缓存、`/etc/hosts` 或未产生 DNS 数据包的 NSS/D-Bus 请求是否成功。macOS 缓存和 mDNSResponder 也会限制应用归因，但捕获到的单播 UDP DNS 仍可提供解析器级证据。
+ 
++## 世界地图<a id="world-map"></a>
 +
-+        // Followed by a second extension and, for ST_DATA, by the data
-+        let mut payload = build_utp_header(0, 1, 1, 65535);
-+        payload.extend_from_slice(&[3, 4, 0xff, 0, 0, 0, 0, 4, 0, 0, 0, 1]);
-+        assert!(analyze_utp(&payload).is_some());
-+        payload.extend_from_slice(b"piece data");
-+        assert!(analyze_utp(&payload).is_some());
-+    }
++> **尚未发布（仅 `main` 分支）。**
 +
-+    #[test]
-+    fn test_utp_rejects_broken_extension_list() {
-+        for (name, list) in [
-+            ("missing", &[][..]),
-+            ("type only", &[0]),
-+            ("empty mask", &[0, 0]),
-+            ("runs past the end", &[0, 4, 1, 2, 3]),
-+            ("second one missing", &[2, 1, 0xff]),
-+            ("second one runs past the end", &[2, 1, 0xff, 0, 8, 0]),
-+        ] {
-+            let mut payload = build_utp_header(0, 1, 1, 65535);
-+            payload.extend_from_slice(list);
-+            assert!(analyze_utp(&payload).is_none(), "{name}");
-+        }
-+    }
++只有加载了 GeoLite2 Country/City 或 IP2Location LITE DB1/DB11 数据库，才会显示 **Map** 标签页。可用 `rustnet --doctor` 查看数据库检测结果。
 +
-+    #[test]
-+    fn test_utp_rejects_data_in_packets_without_data() {
-+        for (name, packet_type) in [("state", 2), ("reset", 3), ("syn", 4)] {
-+            let mut payload = build_utp_header(packet_type, 1, 0, 65535);
-+            assert!(analyze_utp(&payload).is_some(), "{name}");
-+            payload.extend_from_slice(b"more");
-+            assert!(analyze_utp(&payload).is_none(), "{name}");
-+        }
-+    }
++按 `6` 或用 `Tab` 切换到 **Map**，查看按远端所在国家/地区汇总的连接数。地图沿用概览的过滤条件和历史连接显示设置。**Extra Private** 模式会隐藏地图和国家/地区列表。
 +
-+    #[test]
-+    fn test_utp_rejects_implausible_window() {
-+        let payload = build_utp_header(0, 1, 0, UTP_MAX_WINDOW);
-         assert!(analyze_utp(&payload).is_some());
-+        let payload = build_utp_header(0, 1, 0, UTP_MAX_WINDOW + 1);
-+        assert!(analy
+ ## 接口统计<a id="interface-statistics"></a>
+ 
+ RustNet 在所有支持的平台上（Linux、macOS、FreeBSD、Windows）提供实时网络接口统计。接口统计显示在两个位置：
 ```
 
 ---
 
-### Incident Patch 2: `a231e3ee` (2026-12-29)
-**Commit Message**: fix(dpi): stop classifying file copies as SSH and other protocols (#826)
+### Incident Patch 2: `ab9b1d1f` (2026-12-31)
+**Commit Message**: feat(ui): adapt the world map to terminal size and cache its geography (#828)
 
-* fix(dpi): stop classifying file copies as SSH and other protocols
+* feat(ui): adapt the world map and cache its terrain
 
-Signatures that are checked on every port matched ordinary file data by chance. They now need a whole SSH packet, FTP command, OpenVPN reset or TLS hello.
+Compare the old and new renderers in the same test run before removing the temporary baseline.
 
-* fix(dpi): recognise a TLS hello that is split over several records
-
-The check for a ClientHello or ServerHello read five bytes after the first
-record header, even when that record was shorter. It now stops at the declared
-length and goes on in the next record.
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -37,6 +37,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - Move an accepted TCP connection from `SYN_RECV` to `ESTABLISHED` on the peer's ACK, so a peer that connects and closes before this host sends anything no longer stays `SYN_RECV`
- - Classify PostgreSQL connections that open with a `GSSENCRequest` (libpq's default `gssencmode=prefer` with Kerberos credentials) as PostgreSQL and show the request in Details, as for an `SSLRequest`
- - Stop classifying Zoom media, IPsec NAT traversal, Roblox and other UDP connections as BitTorrent when one of their packets happens to look like a uTP header: the receive window, the extension list and the packet length have to be plausible as well
-+- Stop classifying SMB file copies, Bitcoin, WhatsApp and other TCP connections as SSH, FTP, OpenVPN or HTTPS when one of their packets happens to look like it. Away from the registered port, SSH now needs an identification string, a valid `SSH_MSG_KEXINIT` offer or exactly one encrypted packet, FTP a command that ends with CRLF, OpenVPN a hard reset with nothing after it, and TLS a ClientHello or ServerHello
- 
- ### Documentation
- - Document the Windows code signing policy and link to it from release notes
-```
-
-**File**: `crates/rustnet-core/src/network/dpi/ftp.rs` (modified, +8/-0)
-```diff
-@@ -48,6 +48,11 @@ const FTP_DISTINCTIVE_COMMANDS: &[&str] = &[
- /// off port 21 a reply line carries no FTP signal. Replies are still parsed
- /// by [`analyze_ftp`] on the port-21 path.
- pub(super) fn is_ftp(payload: &[u8]) -> bool {
-+    // Clients send whole command lines. Without this, a file copy over any
-+    // other protocol matches when a segment starts with a word like "type".
-+    if !payload.ends_with(b"\r\n") {
-+        return false;
-+    }
-     let line = first_line(payload);
-     if line.is_empty() {
-         return false;
-@@ -249,6 +254,9 @@ mod tests {
-         assert!(is_ftp(b"PASV\r\n"));
-         assert!(is_ftp(b"TYPE I\r\n"));
-         assert!(is_ftp(b"cwd /pub\r\n"));
-+        // Source code in the middle of a file copy, not a command.
-+        assert!(!is_ftp(b"type Row = {\r\n  id: number;\r\n  na"));
-+        assert!(!is_ftp(b"size   num pools   blocks in use\n"));
-     }
- 
-     #[test]
-```
-
-**File**: `crates/rustnet-core/src/network/dpi/https.rs` (modified, +67/-6)
-```diff
-@@ -2,18 +2,43 @@ use super::tls_common::{self, TlsParseOptions};
- use crate::network::types::{HttpsInfo, TlsAlert, TlsInfo};
- use log::debug;
- 
-+/// Whether the payload starts with a TLS handshake record that carries a
-+/// ClientHello or ServerHello. Data in the middle of a file copy can start like
-+/// a record header, so the header alone is not enough.
- pub(super) fn is_tls_handshake(payload: &[u8]) -> bool {
--    if payload.len() < 5 {
--        return false;
--    }
-+    let mut records = payload;
-+    let mut hello_bytes = 0;
- 
-     // TLS record header:
-     // - Content type (1 byte): 0x16 for handshake
-     // - Version (2 bytes): 0x0300-0x0304 for SSL 3.0 / TLS 1.0-1.3
-     // - Length (2 bytes)
--    payload[0] == 0x16 && // Handshake content type
--        payload[1] == 0x03 && // Major version 3
--        payload[2] <= 0x04 // Minor version 0-4
-+    while let [0x16, 0x03, 0x00..=0x04, high, low, data @ ..] = records {
-+        let record_length = usize::from(u16::from_be_bytes([*high, *low]));
-+
-+        // The hello starts with the message type (1 byte), its length (3 bytes)
-+        // and the major version. It can be split at any byte over several
-+        // records, so only read as far as this record goes.
-+        for &byte in data.iter().take(record_length) {
-+            let plausible = match hello_bytes {
-+                0 => matches!(byte, 0x01 | 0x02),
-+                1 => byte == 0,
-+                4 => return byte == 0x03,
-+                _ => true,
-+            };
-+            if !plausible {
-+                return false;
-+            }
-+            hello_bytes += 1;
-+        }
-+
-+        // The payload can end before the major version or the next header.
-+        if data.len() < record_length + 5 {
-+            return true;
-+        }
-+        records = &data[record_length..];
-+    }
-+    false
- }
- 
- /// Unencrypted TLS alert record (`content_type == 0x15`, length == 2, valid
-@@ -114,6 +139,42 @@ mod tests {
-         assert_eq!(info.version, Some(TlsVersion::Tls13));
-     }
- 
-+    #[test]
-+    fn test_hello_split_over_several_records_is_a_tls_handshake() {
-+        for handshake in [
-+            rfc9001_client_hello(),
-+            build_server_hello(&from_hex("002b00020304")),
-+        ] {
-+            for size in [1, 2, 3, 4, 5, 6, 100] {
-+                let payload: Vec<u8> = handshake.chunks(size).flat_map(tls_record).collect();
-+                // The TCP segment can end anywhere after the first header.
-+                for end in 5..=payload.len() {
-+                    assert!(
-+                        is_tls_handshake(&payload[..end]),
-+                        "records of {size} bytes, segment of {end} bytes"
-+                    );
-+                }
-+            }
-+        }
-+
-+        // The second record is not a handshake record, or not of a hello.
-+        assert!(!is_tls_handshake(&[
-+            0x16, 3, 1, 0, 1, 1, 0x17, 3, 1, 0, 4, 0, 0, 0x40, 3
-+        ]));
-+        assert!(!is_tls_handshake(&[
-+            0x16, 3, 1, 0, 1, 1, 0x16, 3, 1, 0, 4, 9, 0, 0x40, 3
-+        ]));
-+    }
-+
-+    #[test]
-+    fn test_file_data_is_not_a_tls_handshake() {
-+        // Two spots in ordinary program files.
-+        assert!(!is_tls_handshake(&[0x16, 3, 0, 0, 0x12, 0, 0, 0, 0, 0]));
-+        assert!(!is_tls_handshake(&[
-+            0x16, 3, 0, 0x16, 0, 1, 0, 0x27, 0, 1, 0, 1
-+        ]));
-+    }
-+
-     #[test]
-     fn test_analyze_https_server_hello_end_to_end() {
-         // Synthetic TLS 1.3 ServerHello: legacy version 0x0303, cipher
-```
-
-**File**: `crates/rustnet-core/src/network/dpi/mod.rs` (modified, +75/-6)
-```diff
-@@ -44,6 +44,7 @@ pub(crate) use tls_common::test_fixtures;
- // Well-known port numbers used for DPI protocol detection.
- const PORT_DNS: u16 = 53;
- const PORT_FTP: u16 = 21;
-+const PORT_SSH: u16 = 22;
- const PORT_DHCP_SERVER: u16 = 67;
- const PORT_DHCP_CLIENT: u16 = 68;
- const PORT_NTP: u16 = 123;
-@@ -153,8 +154,10 @@ pub(crate) fn analyze_tcp_packet(
-         });
-     }
- 
--    // 5. Check for SSH signatures on any port
--    if let Some(ssh_result) = ssh::analyze_ssh(payload, _is_outgoing) {
-+    // 5. Check for SSH (port 22, or a distinctive signature on any port)
-+    if (local_port == PORT_SSH || remote_port == PORT_SSH || ssh::is_ssh_signature(payload))
-+        && let Some(ssh_result) = ssh::analyze_ssh(payload, _is_outgoing)
-+    {
-         return Some(DpiResult {
-             application: ApplicationProtocol::Ssh(ssh_result),
-         });
-@@ -197,7 +200,7 @@ pub(crate) fn analyze_tcp_packet(
- /// Whether a TCP payload is recognisably SSH (an identification string or a
- /// binary packet) or an OpenVPN hard reset, whichever port it is on.
- fn is_ssh_or_openvpn_signature(payload: &[u8]) -> bool {
--    ssh::is_likely_ssh(payload) || openvpn::analyze_openvpn_tcp(payload, false).is_some()
-+    ssh::is_ssh_signature(payload) || openvpn::analyze_openvpn_tcp(payload, false).is_some()
- }
- 
- /// Analyze a UDP packet payload
-@@ -358,6 +361,32 @@ mod tests {
-     use super::*;
-     use crate::network::types::{OpenVpnPacketType, SshConnectionState, WireGuardPacketType};
- 
-+    /// An SSH key exchange packet that offers one algorithm of each kind.
-+    fn ssh_kexinit() -> Vec<u8> {
-+        let mut packet = vec![0, 0, 0, 0, 4, 20];
-+        packet.extend([0x5a; 16]); // cookie
-+        for names in [
-+            "curve25519-sha256",
-+            "ssh-ed25519",
-+            "aes128-ctr",
-+            "aes128-ctr",
-+            "hmac-sha2-256",
-+            "hmac-sha2-256",
-+            "none",
-+            "none",
-+            "",
-+            "",
-+        ] {
-+            packet.extend((names.len() as u32).to_be_bytes());
-+            packet.extend(names.as_bytes());
-+        }
-+        packet.extend([0; 5]); // first_kex_packet_follows, reserved
-+        packet.extend([0; 4]); // padding
-+        let length = packet.len() as u32 - 4;
-+        packet[..4].copy_from_slice(&length.to_be_bytes());
-+        packet
-+    }
-+
-     #[test]
-     fn dispatches_ssh_signatures_on_standard_and_alternate_ports() {
-         for (local, remote) in [
-@@ -385,9 +414,7 @@ mod tests {
-                 assert!(analyze_tcp_packet(b"SSH", local, remote, outgoing).is_none());
- 
-                 // The key exchange that follows the banners.
--                let mut kexinit = vec![0, 0, 0, 100, 10, 20];
--                kexinit.resize(104, 0);
--                let result = analyze_tcp_packet(&kexinit, local, remote, outgoing)
-+                let result = analyze_tcp_packet(&ssh_kexinit(), local, remote, outgoing)
-                     .expect("SSH packet should be classified");
-                 let ApplicationProtocol::Ssh(info) = result.application else {
-                     panic!("expected SSH KEXINIT on {local}:{remote}");
-@@ -397,6 +424,48 @@ mod tests {
-         }
-     }
- 
-+    #[test]
-+    fn other_traffic_that_resembles_an_ssh_packet_is_not_ssh() {
-+        let mut smb_file_data = vec![0, 0, 0x48, 0x0e, 0x50, 2];
-+        smb_file_data.resize(1448, 0x59);
-+        // A payment in a Bitcoin block: end of the amount, script length, script.
-+        let mut bitcoin_block = vec![0, 0, 0x19, 0x76, 0xa9, 0x14];
-+        bitcoin_block.resize(1448, 0x59);
-+        let peer_exchange =
-+            b"\0\0\0\x1f\x14\x01d5:added6:\x7f\0\0\x01\x1a\xe57:added.f1:\x0ce".to_vec();
-+
-+        for (payload, port) in [
-+            (smb_file_data, 445),
-+            (bitcoin_block, 8333),
-+            (peer_exchange, 6881),
-+        ] {
-+            for (local, remote) in [(50_000, port), (port, 50_000), (50_000, PORT_HTTPS)] {
-+                let result = analyze_tcp_packet(&payload, local, remote, true);
-+                assert!(
-+                    !matches!(
-+                        result.map(|dpi| dpi.application),
-+                        Some(ApplicationProtocol::Ssh(_))
-+                    ),
-+                    "SSH on {local}:{remote}"
-+                );
-+            }
-+        }
-+    }
-+
-+    #[test]
-+    fn running_ssh_session_with_a_clear_length_is_ssh_on_any_port() {
-+        // Length, 32 encrypted bytes and the AES-GCM tag.
-+        let mut packet = vec![0, 0, 0, 32, 9, 94];
-+        packet.resize(4 + 32 + 16, 0x5a);
-+        for port in [PORT_SSH, 2222, PORT_HTTPS] {
-+            let result = analyze_tcp_packet(&packet, 50_000, port, true)
-+                .expect("encrypted SSH packet should be classified");
-+            assert!(matches!(result.application, ApplicationProtocol::Ssh(_)));
-+        }
-+        packet.push(0x5a);
-+        assert!(analyze_tcp_packet(&packet, 50_000, 2222, true).is_none());
-+    }
-+
-     #[test]
-
-```
-
-**File**: `crates/rustnet-core/src/network/dpi/openvpn.rs` (modified, +10/-0)
-```diff
-@@ -30,6 +30,10 @@ pub(super) fn analyze_openvpn_tcp(
-     if declared_len == 0 || payload.len() < declared_len + 2 {
-         return None;
-     }
-+    // A hard reset opens the connection, so nothing follows it yet.
-+    if !uses_registered_port && payload.len() > declared_len + 2 {
-+        return None;
-+    }
- 
-     analyze_packet(&payload[2..2 + declared_len], uses_registered_port)
- }
-@@ -152,6 +156,12 @@ mod tests {
-             OpenVpnPacketType::ControlHardResetClientV2
-         );
- 
-+        // Data after the reset means this is some other traffic.
-+        frame.push(0);
-+        assert!(analyze_openvpn_tcp(&frame, false).is_none());
-+        assert!(analyze_openvpn_tcp(&frame, true).is_some());
-+        frame.pop();
-+
-         frame[1] += 1;
-         assert!(analyze_openvpn_tcp(&frame, true).is_none());
-     }
-```
-
-**File**: `crates/rustnet-core/src/network/dpi/ssh.rs` (modified, +32/-0)
-```diff
-@@ -6,6 +6,9 @@ use log::debug;
- const MAX_KEXINIT_LIST_BYTES: usize = 8192;
- /// Maximum algorithm entries retained per KEXINIT name-list.
- const MAX_KEXINIT_ENTRIES: usize = 64;
-+/// Tag lengths of the AES-GCM ciphers and the `-etm@openssh.com` MACs, which
-+/// follow a packet whose length field is sent unencrypted.
-+const CLEAR_LENGTH_TAG_LENS: [usize; 6] = [8, 12, 16, 20, 32, 64];
- 
- /// Classification of a negotiated SSHv2 key-exchange algorithm.
- #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-@@ -471,6 +474,35 @@ pub(super) fn is_likely_ssh(payload: &[u8]) -> bool {
-     is_ssh_packet_structure(payload)
- }
- 
-+/// Check if payload is recognisably SSH on a port that is not registered for it.
-+///
-+/// The packet header check alone is too weak there. It needs little more than
-+/// two zero bytes and a known message number, so a copy of program files over
-+/// SMB matches it by chance about once per megabyte.
-+pub(super) fn is_ssh_signature(payload: &[u8]) -> bool {
-+    payload.starts_with(b"SSH-1.")
-+        || payload.starts_with(b"SSH-2.")
-+        || (is_ssh_packet_structure(payload)
-+            && (parse_structured_kexinit(payload, 0).is_some()
-+                || is_whole_encrypted_packet(payload)))
-+}
-+
-+/// Check if the length field at the start describes exactly one encrypted
-+/// packet and its tag. This finds sessions that were already running, as long
-+/// as their cipher or MAC leaves the length field readable.
-+fn is_whole_encrypted_packet(payload: &[u8]) -> bool {
-+    let Some((length, rest)) = payload.split_first_chunk::<4>() else {
-+        return false;
-+    };
-+    let packet_length = u32::from_be_bytes(*length) as usize;
-+
-+    packet_length.is_multiple_of(8)
-+        && rest
-+            .len()
-+            .checked_sub(packet_length)
-+            .is_some_and(|tag_len| CLEAR_LENGTH_TAG_LENS.contains(&tag_len))
-+}
-+
- /// Parse SSH banner line
- fn parse_ssh_banner(line: &str) -> Option<BannerInfo> {
-     if !line.starts_with("SSH-") {
-```
-
----
-
-### Incident Patch 3: `1769f147` (2026-12-29)
-**Commit Message**: fix(ui): keep the Map tab visible on narrow terminals and clarify privacy mode (#827)
-
-Reserve space for the privacy label and status indicators before sizing the tabs. Explain why Extra Private hides the map and exercise the Map tab in narrow viewport and click-target tests.
+* fix(ui): keep the map heading at 24×8 and remove the temporary timing harness
 
 **File**: `CHANGELOG.md` (modified, +1/-1)
 ```diff
-@@ -16,7 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- 
- ### Added
+@@ -18,7 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - Press `Shift+P` to cycle screenshot modes: **Normal** (default), **Private** (masks addresses) and **Extra Private** (also masks processes and locations). Only the TUI changes. Captures, logs and exports are unchanged (#820).
+ - Add `--trust-any-output-dir` on Unix to skip directory ownership and write-permission checks (#789).
  - Auto-discover IP2Location LITE MMDB files (`IP2LOCATION-LITE-DB1.MMDB`, `IP2LOCATION-LITE-DB11.MMDB`, `IP2LOCATION-LITE-ASN.MMDB`) for GeoIP lookups when no GeoLite2 database is found. These files can also be passed to `--geoip-country`, `--geoip-city` and `--geoip-asn`
--- Add a sixth **Map** tab: a world-map canvas of geolocated remote endpoints grouped by country, with intensity-scaled dots, top-country labels, and a ranked, bar-illustrated legend that lists every country (reuses the existing GeoIP enrichment and respects the active Overview filter). Shown only when a GeoIP database is installed; Extra Private replaces it with an OFFLINE banner.
-+- Add a **Map** tab when a GeoIP Country or City database is loaded. It shows connections by country and respects the Overview filter. The tab bar adapts to narrow terminals, and Extra Private mode hides the map and country list.
+-- Add a **Map** tab when a GeoIP Country or City database is loaded. It shows connections by country and respects the Overview filter. The tab bar adapts to narrow terminals, and Extra Private mode hides the map and country list.
++- Add a **Map** tab when a GeoIP Country or City database is loaded. It shows connections by country, adapts the map and ranking to the terminal size, marks overlapping countries and respects the Overview filter. The tab bar adapts to narrow terminals, and Extra Private mode hides the map and country list.
  - Add structured RFC 4253 `SSH_MSG_KEXINIT` negotiation (including MSS-truncated prefix handling, OpenSSH 9.9+/10.x post-quantum hybrid KEX, and Terrapin `CVE-2023-48795` detection) under a new **SSH crypto & security** (`ssh_security`) finding and in the SSH Details card, and expand **Cleartext & legacy protocols** to cover HTTP Bearer / Proxy-Authorization headers, unencrypted SNMPv3 (`noAuthNoPriv`/`authNoPriv` via `msgFlags`, excluding RFC 3414 discovery probes), Redis plaintext `AUTH` / `HELLO AUTH`, MQTT credential flags, and non-loopback unencrypted MySQL and PostgreSQL startups (#792)
  - Expand TLS and QUIC cryptographic inspection (`rustnet-core` DPI, `5 Health & Host > Findings`, Connection `Details`, and `--headless-details full` JSON): grade negotiated TLS cipher suites against RFC 9846 / RFC 10015 / BSI TR-02102-2, detect post-quantum hybrid key exchange (RFC 10024), ECH extension presence (RFC 9849), TLS 1.2 EMS/EtM hardening, downgrade canaries, CRIME compression, obsolete QUIC drafts, and SSH-1 banners, renaming the TLS finding to **TLS security & alerts** (#790)
  - Add `--doctor` (with `--doctor-format text|json`) to perform a read-only check of packet capture privileges, interface selection, process attribution (`eBPF`/`PKTAP`/`ETW`/`sockstat`), platform sandboxing, `config.toml`, and optional GeoIP/Kubernetes setup without opening a live capture
 ```
 
-**File**: `USAGE.md` (modified, +1/-1)
+**File**: `USAGE.md` (modified, +3/-3)
 ```diff
-@@ -1334,7 +1334,7 @@ Press `6` for **Map** (or Tab until it). The tab plots the remote endpoints of c
- - The **Connections by Country** panel lists every country present, sorted by connection count, with a proportional bar and the exact number. It scrolls with `j` / `k`, the arrows, Page Up/Down, `g` / `G`, or the mouse wheel and shows a scrollbar when it overflows.
- - Connections without GeoIP data (private or local endpoints, no database loaded, or enrichment still pending) are summarized as `N without GeoIP data` instead of being dropped.
+@@ -1330,9 +1330,9 @@ These diagnostics cover unicast UDP DNS. They cannot establish success of TCP fa
+ 
+ Press `6` for **Map** (or Tab until it). The tab plots the remote endpoints of captured connections on a world map using the GeoIP data already gathered by the background enrichment, grouped by country:
+ 
+-- Each dot is a country positioned at its centroid. Brighter dots (the theme accent ramp) and the ranked list mark the countries with the most connections; the top five also carry a `CC N` label on the map.
+-- The **Connections by Country** panel lists every country present, sorted by connection count, with a proportional bar and the exact number. It scrolls with `j` / `k`, the arrows, Page Up/Down, `g` / `G`, or the mouse wheel and shows a scrollbar when it overflows.
+-- Connections without GeoIP data (private or local endpoints, no database loaded, or enrichment still pending) are summarized as `N without GeoIP data` instead of being dropped.
++- Dots mark country centers. A hollow circle means multiple countries share a cell. The five busiest countries get labels where space permits. Small maps show just the country code.
++- **Connections by Country** lists each country separately with a proportional bar and exact count. The ranking appears beside or below the map depending on terminal size. Scroll by row with `j` / `k`, the arrows, Page Up/Down, `g` / `G`, or the mouse wheel.
++- The map header summarizes located and unlocated connections when space permits. Local endpoints and pending GeoIP lookups can appear as unlocated.
  - The view mirrors the Overview filter and historic toggle. The tab appears only when a GeoIP database is installed — a GeoLite2 Country/City database or an IP2Location LITE DB1/DB11 database; `rustnet --doctor` reports whether one is found (`--geoip-country` / `--geoip-city`).
--- Under **Extra Private** mode the map is replaced by a centered **OFFLINE** banner — the dots and the country list are hidden, like every other GeoIP detail.
-+- **Extra Private** mode hides the map and country list.
- 
- ## Interface Statistics
+ - **Extra Private** mode hides the map and country list.
  
 ```
 
-**File**: `src/ui/snapshot_tests.rs` (modified, +62/-32)
+**File**: `scripts/map_land.py` (added, +30/-0)
 ```diff
-@@ -1137,11 +1137,13 @@ fn every_tab_keeps_headings_aligned_across_terminal_sizes() {
-         ] {
-             let mut state = UiState {
-                 selected_tab: tab,
-+                has_geoip: tab == MAP_TAB_INDEX,
-                 ..Default::default()
-             };
-             for section in 0..state.sections().0.len().max(1) {
-                 state.select_section(section);
-                 let output = render_app(&app, &mut state, &connections, None, width, height);
-+                assert_eq!(state.selected_tab, tab);
-                 let headings: Vec<_> = output
-                     .lines()
-                     .skip(2)
-@@ -4487,32 +4489,51 @@ fn activity_tab_empty_terminal() {
- }
- 
- #[test]
--fn narrow_tabs_keep_all_five_shortcuts_visible_and_clickable() {
--    for width in [24, 40, 50, 60] {
--        let mut regions = ClickableRegions::default();
--        let ui_state = UiState {
--            selected_tab: 4,
--            host_view: HostView::Sockets,
--            ..Default::default()
--        };
--        let output = render(width, 2, |f| {
--            draw_tabs(
--                f,
--                &ui_state,
--                &CaptureCluster::default(),
--                true,
--                f.area(),
--                &mut regions,
--            )
--        });
--        assert!(
--            output.lines().next().unwrap().contains('5'),
--            "width {width}"
--        );
--        assert!(
--            (0..width).any(|x| matches!(regions.hit_test(x, 0), Some(ClickAction::SwitchTab(4)))),
--            "width {width}"
--        );
-+fn narrow_tabs_keep_visible_shortcuts_clickable() {
-+    for has_geoip in [false, true] {
-+        let last = if has_geoip { MAP_TAB_INDEX } else { 4 };
-+        for privacy in [PrivacyMode::Normal, PrivacyMode::ExtraPrivate] {
-+            let state = UiState {
-+                selected_tab: last,
-+                has_geoip,
-+                privacy,
-+                filter_query: "port:443".into(),
-+                ..Default::default()
-+            };
-+            state.health_badge.set(tabs::health::HealthBadge {
-+                errors: 1,
-+                warnings: 0,
-+            });
-+            for width in [24, 40, 50, 55, 60, 71, 80, 84, 88, 93] {
-+                let mut regions = ClickableRegions::default();
-+                let output = render(width, 2, |f| {
-+                    draw_tabs(
-+                        f,
-+                        &state,
-+                        &CaptureCluster::default(),
-+                        has_geoip,
-+                        f.area(),
-+                        &mut regions,
-+                    )
-+                });
-+                let row = output.lines().next().unwrap();
-+                if has_geoip {
-+                    let suffix = if width >= 55 { "6 Map" } else { "6" };
-+                    assert!(row.trim_end().ends_with(suffix), "{output}");
-+                } else {
-+                    assert!(!row.contains('6'), "{output}");
-+                }
-+                for (tab, digit) in "123456".chars().take(last + 1).enumerate() {
-+                    let x = row.chars().position(|c| c == digit).unwrap() as u16;
-+                    for y in 0..=1 {
-+                        assert!(matches!(
-+                            regions.hit_test(x, y),
-+                            Some(ClickAction::SwitchTab(i)) if *i == tab
-+                        ));
-+                    }
-+                }
-+            }
-+        }
-     }
- }
- 
-@@ -5035,10 +5056,15 @@ fn every_tab_handles_tiny_and_narrow_viewports() {
-     for selected_tab in 0..TAB_COUNT {
-         let mut state = UiState {
-             selected_tab,
-+            has_geoip: selected_tab == MAP_TAB_INDEX,
-             ..Default::default()
-         };
-         for (width, height) in [(0, 0), (1, 1), (24, 8), (40, 12), (80, 24)] {
--            render_app(&app, &mut state, &connections, None, width, height);
-+            let output = render_app(&app, &mut state, &connections, None, width, height);
-+            assert_eq!(state.selected_tab, selected_tab);
-+            if selected_tab == MAP_TAB_INDEX && width >= 24 {
-+                assert!(output.contains("World Map"), "{output}");
-+            }
-         }
-     }
- }
-@@ -6614,7 +6640,7 @@ fn map_tab_hidden_without_geoip_database() {
- }
- 
- #[test]
--fn map_tab_extra_private_shows_offline_banner() {
-+fn map_tab_explains_why_extra_private_hides_the_map() {
-     let app = test_app();
-     let mut state = UiState {
-         privacy: PrivacyMode::ExtraPrivate,
-@@ -6627,10 +6653,14 @@ fn map_tab_extra_private_shows_offline_banner() {
-         country_code: Some("DE".to_string()),
-         ..Default::default()
-     });
--    let out = render_app(&app, &mut state, &[conn], None, 120, 32);
--    assert!(out.contains("OFFLINE"), "{out}");
--    assert!(!out.contains("World Map"), "{out}");
--    assert!(!out.contains("DE"), "map content leaked: {out}");
-+    let connections = [conn];
-+    for (width, height) in [(24, 12
+@@ -0,0 +1,30 @@
++"""Generate the one-bit land tint for the Map tab, from the repo root.
++
++Input is Natural Earth 1:110m land (public domain), v5.1.2
++https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_110m_land.geojson
++Run python3 scripts/map_land.py path/to/ne_110m_land.geojson
++"""
++import json
++import math
++import sys
++from pathlib import Path
++
++# One bit per degree, north to south, sampling the center of each pixel.
++mask = bytearray(360 * 180 // 8)
++for feature in json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))["features"]:
++    polygon = feature["geometry"]
++    assert polygon["type"] == "Polygon"
++    for row in range(180):
++        lat = 89.5 - row
++        crossings = []
++        for ring in polygon["coordinates"]:
++            for (x, y), (u, v) in zip(ring, ring[1:]):
++                if (y > lat) != (v > lat):
++                    lon = x + (lat - y) * (u - x) / (v - y)
++                    crossings.append(math.ceil(lon + 179.5))
++        crossings.sort()
++        assert len(crossings) % 2 == 0
++        for start, end in zip(crossings[::2], crossings[1::2]):
++            for col in range(start, end):
++                mask[row * 45 + col // 8] |= 1 << (col % 8)
++Path("src/ui/tabs/map/land.bin").write_bytes(mask)
 ```
 
-**File**: `src/ui/tabs/map.rs` (modified, +7/-9)
+**File**: `src/ui/state.rs` (modified, +2/-0)
 ```diff
-@@ -7,9 +7,8 @@
- //! country with a proportional bar so the busiest ones stand out without
- //! hiding the rest. No capture-side changes: reads `Connection::geoip_info`.
+@@ -730,6 +730,7 @@ pub struct UiState {
+     pub graph_states_scroll: PaneScroll,
+     /// Scroll state for the Map tab's country ranking.
+     pub map_legend_scroll: PaneScroll,
++    pub(crate) map_terrain: RefCell<super::tabs::map::Terrain>,
+     /// Whether the last Graph frame showed only the selected section.
+     pub graph_compact: Cell<bool>,
+     /// A scrolling graph was rendered in the current frame.
+@@ -818,6 +819,7 @@ impl Default for UiState {
+             rate_unit: RateUnit::default(),
+             graph_states_scroll: PaneScroll::default(),
+             map_legend_scroll: PaneScroll::default(),
++            map_terrain: RefCell::default(),
+             graph_compact: Cell::new(false),
+             graph_animation_visible: Cell::new(false),
+             bar_animations: Default::default(),
+```
+
+**File**: `src/ui/tabs/map.rs` (modified, +315/-182)
+```diff
+@@ -1,50 +1,41 @@
+ //! Map tab: world-map canvas of geolocated remote endpoints.
  //!
--//! The tab is offered only when a GeoIP database is installed (the tab
--//! bar hides it otherwise); under Extra Private the whole map is
--//! replaced by a centered OFFLINE banner, like every other GeoIP detail.
-+//! The tab is available with a Country or City database. Extra Private
-+//! hides the map and country list.
+-//! Remote endpoints carry GeoIP data (filled by the app's GeoIP
+-//! enrichment thread); this view groups connections by ISO country code
+-//! and plots one dot per country at its centroid. Dot brightness follows
+-//! the country's share of connections; the ranked legend lists every
+-//! country with a proportional bar so the busiest ones stand out without
+-//! hiding the rest. No capture-side changes: reads `Connection::geoip_info`.
++//! Group enriched connections by country. Only the static geography survives
++//! between frames. Markers, labels and the ranking reflect the current filter.
+ //!
+ //! The tab is available with a Country or City database. Extra Private
+ //! hides the map and country list.
  
++mod terrain;
++
  use std::collections::HashMap;
  
-@@ -62,7 +61,7 @@ impl Component for MapTab {
-     }
+ use anyhow::Result;
+ use crossterm::event::{KeyEvent, MouseEvent};
+ use ratatui::{
+     Frame,
+-    layout::{Alignment, Constraint, Direction, Layout, Rect},
+-    style::Color,
+-    symbols::{Marker, border},
++    buffer::Buffer,
++    layout::{Alignment, Rect},
++    symbols::border,
+     text::{Line, Span},
+-    widgets::{
+-        Block, Borders, Paragraph,
+-        canvas::{Canvas, Map, MapResolution},
+-    },
++    widgets::{Block, Borders, Paragraph},
+ };
  
-     fn handle_key(&mut self, key: KeyEvent, ctx: &mut HandlerContext<'_>) -> Option<Vec<Effect>> {
--        // Extra Private replaces the legend with the OFFLINE banner.
-+        // Extra Private hides the legend and its scroll controls.
-         if ctx.ui_state.privacy.extra() {
-             return None;
-         }
-@@ -123,9 +122,8 @@ fn geo_summary(connections: &[Connection]) -> GeoSummary<'_> {
- }
++pub(crate) use terrain::Terrain;
++
+ use crate::network::types::Connection;
+ use crate::ui::{
+     ClickableRegions, Component, ComponentContext, Effect, HandlerContext, UiState,
+     draw_placeholder, section_header, section_title, theme, try_handle_pane_scroll,
+-    try_handle_pane_wheel, widgets::scrollbar::draw_scrolled_text,
++    try_handle_pane_wheel, widgets::scrollbar::draw_scrollbar,
+ };
  
- fn draw_map_tab(f: &mut Frame, area: Rect, ctx: &ComponentContext<'_>) {
--    // Extra Private hides GeoIP details: the map goes offline, banner-style.
-     if ctx.ui_state.privacy.extra() {
--        draw_offline_banner(f, area);
-+        draw_privacy_banner(f, area);
+ /// Countries with the most connections labelled directly on the canvas.
+ const TOP_LABELS: usize = 5;
+-/// Canvas bounds in degrees. The full world, same as the ratatui example.
+-const X_BOUNDS: [f64; 2] = [-180.0, 180.0];
+-const Y_BOUNDS: [f64; 2] = [-90.0, 90.0];
+ /// Marker glyphs: the top countries get a filled glyph, the rest a dot.
+ const MARKER_TOP: &str = "●";
+ const MARKER_REST: &str = "•";
+-/// Fixed-width columns around the proportional bar in the legend rows.
+-const LEGEND_CODE_WIDTH: usize = 3; // "US "
+-const LEGEND_COUNT_WIDTH: usize = 6; // "   123"
+-const LEGEND_SPACERS: usize = 3; // " bar " + right pad
++const SHARED: &str = "○";
+ 
+ pub(in crate::ui) struct MapTab;
+ 
+@@ -127,21 +118,56 @@ fn draw_map_tab(f: &mut Frame, area: Rect, ctx: &ComponentContext<'_>) {
          return;
      }
      let summary = geo_summary(ctx.connections);
-@@ -147,7 +145,7 @@ fn draw_map_tab(f: &mut Frame, area: Rect, ctx: &ComponentContext<'_>) {
- }
- 
- /// Extra Private hides the whole map: a centered banner takes its place.
--fn draw_offline_banner(f: &mut Frame, area: Rect) {
-+fn draw_privacy_banner(f: &mut Frame, area: Rect) {
-     if area.width == 0 || area.height == 0 {
-         return;
-     }
-@@ -165,9 +163,9 @@ fn draw_offline_banner(f: &mut Frame, area: Rect) {
-         .border_style(theme::fg(theme::border()));
-     let text = Paragraph::new(vec![
-         Line::raw(""),
--        Line::from(Span::styled("OFFLINE", theme::bold_fg(theme::heading()))),
-+        Line::from(Span::styled("Map hidden", theme::bold_fg(theme::heading()))),
-         Line::from(Span::styled(
--            "Extra Private hides the map",
-+            "in Extra Private mode",
-             theme::fg(theme::muted()),
-         )),
-         Line::raw(""),
+-    let (map_area, legend_area) = if area.width >= 100 {
+-        let chunks = Layout::default()
+-            .direction(Direction::Horizontal)
+-            .constraints([Constraint::Min(0), Constraint::Length(38)])
+-            .split(area);
+-        (chunks[0], chunks[1])
+-    } else {
+-        let chunks = Layout::default()
+-            .direction(Direction::Vertical)
+-            .constraints([Constraint::Percentage(55), Constraint::Min(4)])
+-            .split(area);
+-        (chunks[0], chunks[1])
++    draw_summary(f, area, &summary, ctx.ui_state);
++}
++
++fn draw_summary(f: &mut Frame, area: Rect, summary: &GeoSummary<'_>, state: &UiState) {
++    let (map, legend, columns) = panels(area);
++    let shared = draw_world_map(f, map, summary, state);
++    draw_legend(f, legend, columns, summary, state, shared);
++}
++
++/// A terminal cell is typically about twice as tall as it is wide.
++/// Aim for four columns per row of a 360° by 180° map. Prefer a sidebar
++/// only when it leaves at least 3.2 columns per available map row.
++fn panels(area: Rect) -> (Rect, Rect, usize) {
++    let Rect {
++        x,
++        y,
++        width,
++        height,
++    } = area;
++    let rows = height.saturating_sub(1);
++    if width >= 96 && u32::from(width - 27) * 5 >= u32::from(rows) * 16 {
++        let sidebar = (f64::from(width) * 0.24).round().clamp(27.0, 38.0) as u16;
++        let map = Rect::new(x, y, width - sidebar, height);
++        return (map, Rect::new(map.right(), y, sidebar, height), 1);
++    }
++    let columns = match width {
++        0..48 => 1,
++        48..110 => 2,
++        _ => 3,
+     };
+-    draw_world_map(f, map_area, &summary);
+-    draw_legend(f, legend_area, &summary, ctx.ui_state);
++    // Reserve the map heading even when only the ranking fits below it.
++    let ranking_rows: u16 = if columns == 3 { 6 } else { 5 };
++    let reserve = ranking_rows.min(height.saturating_sub(1));
++    let map_rows = (width.saturating_add(2) / 4 + 1).min(height.saturating_sub(reserve));
++    let map = Rect::new(x, y, width, map_rows);
++    let legend = Rect::new(x, map.bottom(), width, height - map_rows);
++    (map, legend, columns)
++}
++
++fn map_bounds(area: Rect) -> Rect {
++    // Limit horizontal stretching in very wide, short panes.
++    let limit = (f64::from(area.height) * 5.4).round() as u16;
++    let width = area.width.min(limit);
++    let height = area.height.min(width.saturat
 ```
 
-**File**: `src/ui/widgets/tabs_bar.rs` (modified, +32/-18)
+**File**: `src/ui/tabs/map/terrain.rs` (added, +111/-0)
 ```diff
-@@ -11,7 +11,7 @@
+@@ -0,0 +1,111 @@
++//! Static geography only. Cache sparse glyphs in local coordinates so moving
++//! the panel or changing colors never requires rebuilding the coastline.
++
++use ratatui::{
++    buffer::Buffer,
++    layout::Rect,
++    symbols::Marker,
++    widgets::{
++        Widget,
++        canvas::{Canvas, Map, MapResolution},
++    },
++};
++
++use crate::ui::theme;
++
++// One bit per square degree, generated by scripts/map_land.py from Natural Earth.
++const LAND: &[u8; 8100] = include_bytes!("land.bin");
++
++#[derive(Default)]
++pub(crate) struct Terrain {
++    size: (u16, u16),
++    coast: Vec<(u16, u16, char)>,
++    shade: Vec<(u16, u16)>,
++}
++
++impl Terrain {
++    fn build(width: u16, height: u16) -> Self {
++        let area = Rect::new(0, 0, width, height);
++        let mut buf = Buffer::empty(area);
++        Canvas::default()
++            .marker(Marker::Braille)
++            .x_bounds([-180.0, 180.0])
++            .y_bounds([-90.0, 90.0])
++            .paint(|ctx| {
++                ctx.draw(&Map {
++                    resolution: MapResolution::High,
++                    ..Map::default()
++                });
++            })
++            .render(area, &mut buf);
++
++        let mut terrain = Self {
++            size: (width, height),
++            ..Self::default()
++        };
++        for y in 0..height {
++            for x in 0..width {
++                let symbol = buf[(x, y)].symbol();
++                if symbol != " " && symbol != "\u{2800}" {
++                    terrain.coast.push((x, y, symbol.chars().next().unwrap()));
++                } else if is_land(x, y, width, height) {
++                    terrain.shade.push((x, y));
++                }
++            }
++        }
++        terrain
++    }
++
++    pub(super) fn draw(&mut self, buf: &mut Buffer, area: Rect) {
++        if self.size != (area.width, area.height) {
++            *self = Self::build(area.width, area.height);
++        }
++        let coast = theme::fg(theme::muted());
++        for &(x, y, ch) in &self.coast {
++            buf[(area.x + x, area.y + y)].set_char(ch).set_style(coast);
++        }
++        if !crate::ui::NO_COLOR.load(std::sync::atomic::Ordering::Relaxed) {
++            let shade = theme::fg(theme::faint());
++            for &(x, y) in &self.shade {
++                buf[(area.x + x, area.y + y)].set_char('⠡').set_style(shade);
++            }
++        }
++    }
++}
++
++fn is_land(x: u16, y: u16, width: u16, height: u16) -> bool {
++    let col = (2 * usize::from(x) + 1) * 180 / usize::from(width);
++    let row = (2 * usize::from(y) + 1) * 90 / usize::from(height);
++    LAND[row * 45 + col / 8] & (1 << (col % 8)) != 0
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn land_mask_has_north_at_the_top_and_wraps_at_the_pacific() {
++        assert!(is_land(190, 40, 360, 180)); // Central Europe
++        assert!(is_land(313, 115, 360, 180)); // Australia
++        assert!(!is_land(0, 90, 360, 180));
++        assert!(!is_land(359, 90, 360, 180));
++        assert!(!is_land(150, 70, 360, 180)); // Atlantic
++    }
++
++    #[test]
++    fn reuses_geometry_across_moves_and_rebuilds_on_resize() {
++        let mut buf = Buffer::empty(Rect::new(0, 0, 100, 40));
++        let mut terrain = Terrain::default();
++        terrain.draw(&mut buf, Rect::new(0, 0, 80, 15));
++        assert!(!terrain.coast.is_empty());
++        assert!(!terrain.shade.is_empty());
++        let first = terrain.coast.as_ptr();
++        buf.reset();
++        terrain.draw(&mut buf, Rect::new(2, 3, 80, 15));
++        assert_eq!(terrain.coast.as_ptr(), first);
++        let (x, y, glyph) = terrain.coast[0];
++        assert_eq!(buf[(x + 2, y + 3)].symbol(), glyph.to_string());
++        terrain.draw(&mut buf, Rect::new(0, 0, 60, 10));
++        assert_eq!(terrain.size, (60, 10));
++    }
++}
+```
+
+**File**: `src/ui/widgets/glow_bar.rs` (modified, +1/-1)
+```diff
+@@ -72,7 +72,7 @@ impl BarAnimations {
+         self.active.get()
+     }
  
- use ratatui::{Frame, layout::Rect, text::Span};
- 
--use crate::ui::{ClickAction, ClickableRegions, UiState, theme};
-+use crate::ui::{ClickAction, ClickableRegions, UiState, format::cell_width, theme};
- 
- pub(crate) const TAB_TITLES: [&str; 6] = [
-     "Overview",
-@@ -23,6 +23,7 @@ pub(crate) const TAB_TITLES: [&str; 6] = [
- ];
- /// Total number of tabs (kept in sync with `TAB_TITLES`).
- pub(crate) const TAB_COUNT: usize = TAB_TITLES.len();
-+const SHORT_TITLES: [&str; TAB_COUNT] = ["Ovr", "Dtl", "Act", "Graph", "Health", "Map"];
- /// Index of the Overview tab (shows an activity dot when filtering).
- const OVERVIEW_TAB_INDEX: usize = 0;
- /// Index of the Health & Host tab (shows a severity indicator when findings need attention).
-@@ -105,8 +106,15 @@ pub(in crate::ui) fn draw_tabs(
-     click_regions: &mut ClickableRegions,
- ) {
-     use crate::ui::PrivacyMode;
-+    let count = if show_map { TAB_COUNT } else { MAP_TAB_INDEX };
-+    let filtering = ui_state.is_filtering();
-+    let health_badge = ui_state.health_badge.get();
-+    let attention = health_badge.attention_count() > 0;
-+    // Each indicator occupies two cells, including its leading space.
-+    let badges = 2 * (usize::from(filtering) + usize::from(attention));
-+    let width = usize::from(area.width);
-     let brand = match (ui_state.privacy, area.width) {
--        (PrivacyMode::Normal, 0..24) => "",
-+        (PrivacyMode::Normal, _) if width < BRAND.len() + badges + 2 * count => "",
-         (PrivacyMode::Normal, _) => BRAND,
-         (PrivacyMode::Private, 0..48) => "P ",
-         (PrivacyMode::Private, _) => " Private ",
-@@ -116,22 +124,29 @@ pub(in crate::ui) fn draw_tabs(
-     };
-     let mut strip = super::tab_strip::TabStrip::new(Span::styled(brand, theme::primary()));
- 
--    // Keep every view reachable when the terminal is narrow. Preserve the
--    // numbered shortcuts while reducing gaps, then labels to their shortcut numbers.
--    let tab_gap = if area.width < 84 { 1 } else { TAB_GAP };
--    let short_labels = area.width < 71;
--    let numbers_only = area.width < 50;
--    let health_badge = ui_state.health_badge.get();
--    for (i, title) in TAB_TITLES.iter().enumerate() {
--        // The Map tab needs a GeoIP database; without one it is not offered.
--        if i == MAP_TAB_INDEX && !show_map {
--            continue;
--        }
--        // Numbered titles: the 1-6 jump shortcut becomes discoverable.
-+    // Reserve the prefix and badges before choosing gaps and labels. Each
-+    // named tab also needs a digit, a space and at least one leading gap.
-+    let room = width.saturating_sub(usize::from(strip.width()) + badges);
-+    let named_width = |titles: &[&str]| {
-+        titles[..count]
-+            .iter()
-+            .map(|title| cell_width(title) + 3)
-+            .sum::<usize>()
-+    };
-+    let full = named_width(&TAB_TITLES);
-+    let wide = full + count * usize::from(TAB_GAP - 1);
-+    let tab_gap = if area.width >= 84 && wide <= room {
-+        TAB_GAP
-+    } else {
-+        1
-+    };
-+    let short_labels = full > room;
-+    let numbers_only = short_labels && named_width(&SHORT_TITLES) > room;
-+    for (i, title) in TAB_TITLES[..count].iter().enumerate() {
-         let title = if numbers_only {
-             ""
-         } else if short_labels {
--            ["Ovr", "Dtl", "Act", "Graph", "Health", "Map"][i]
-+            SHORT_TITLES[i]
+-    fn fraction(&self, key: String, target: f64, width: usize) -> f64 {
++    pub(in crate::ui) fn fraction(&self, key: String, target: f64, width: usize) -> f64 {
+         let target = if target.is_finite() {
+             target.clamp(0.0, 1.0)
          } else {
-             title
-         };
-@@ -141,7 +156,6 @@ pub(in crate::ui) fn draw_tabs(
-             format!("{} {title}", i + 1)
-         };
-         let active = i == ui_state.selected_tab;
--        let dotted = i == OVERVIEW_TAB_INDEX && ui_state.is_filtering();
-         let mut title_spans = Vec::new();
-         if active {
-             title_spans.push(Span::styled(
-@@ -156,10 +170,10 @@ pub(in crate::ui) fn draw_tabs(
-         } else {
-             title_spans.push(super::tab_strip::title(label, false));
-         }
--        if dotted {
-+        if i == OVERVIEW_TAB_INDEX && filtering {
-             title_spans.push(Span::styled(ACTIVITY_DOT, theme::fg(theme::accent())));
-         }
--        if i == HEALTH_TAB_INDEX && health_badge.attention_count() > 0 {
-+        if i == HEALTH_TAB_INDEX && attention {
-             let (glyph, color) = if health_badge.errors > 0 {
-                 (" !", theme::err())
-             } else {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #830** (2026-12-31): docs: cover screenshot privacy and Map in Chinese and Japanese usage guides (@domcyrus)
+- **PR #829** (2026-12-30): docs: add screenshot privacy and Unix output options to the changelog (@domcyrus)
+- **PR #828** (2026-12-31): feat(ui): adapt the world map to terminal size and cache its geography (@domcyrus)
 - **PR #827** (2026-12-29): fix(ui): keep the Map tab visible on narrow terminals and clarify privacy mode (@domcyrus)
 - **PR #826** (2026-12-29): fix(dpi): stop classifying file copies as SSH and other protocols (@Claniel)
 - **PR #825** (2026-12-28): docs: align the README introduction with the RustNet website (@domcyrus)
-- **PR #823** (2026-12-28): fix(dpi): stop classifying Zoom, IPsec and game traffic as BitTorrent uTP (@Claniel)
-- **PR #822** (2026-12-28): mapa ascii (@KoperNicoMal)
-- **PR #821** (2026-12-26): docs: document IP2Location LITE in Chinese and Japanese guides (@domcyrus)
 
 ---
 
@@ -3465,21 +3117,43 @@ Reserve space for the privacy label and status indicators before sizing the tabs
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. dpi): stop classifying Zoom, IPsec and game traffic as BitTorrent uTP
+## X. docs: cover screenshot privacy and Map in Chinese and Japanese usage guides
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in domcyrus/rustnet. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `USAGE.ja.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in domcyrus/rustnet. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a7dc90ce`: dpi): stop classifying Zoom, IPsec and game traffic as BitTorrent uTP. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ad7344c0`: docs: cover screenshot privacy and Map in Chinese and Japanese usage guides. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `USAGE.ja.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Stop classifying Zoom media, IPsec NAT traversal, Roblox and other UDP connections as BitTorrent when one of their packets happens to look like a uTP header: the receive window, the extension list and the packet length have to be plausible as well
+- `6`：[世界地図](#world-map)を開く（GeoIP データベースが必要、未リリース・`main` のみ）。
+## スクリーンショットのプライバシー設定<a id="screenshot-privacy"></a>
+
+**未リリース（`main` ブランチ）。** どのタブでも `Shift+P` で次のモードを順に切り替えます。
+現在のモードは左上に表示されます。フィルターの編集中は `Shift+P` で文字 `P` が入力されます。
+
+- **Normal**（既定）：元の値を表示します。
+- **Private**：IP アドレスと DNS の問い合わせ名を別名に置き換え、ホスト名、MAC アドレス、アドレスを含み得る自由形式のプロトコルデータを隠します。プロセス名、PID、ポート、転送速度は表示されます。
+- **Extra Private**：さらにプロセス名とインターフェース名を別名に置き換え、PID、実行ファイルのパス、ユーザー、コンテナと Pod の識別子、VLAN、GeoIP の詳細を隠します。
+
+同じセッション内では別名は変わりませんが、重複することがあります。どちらのプライバシーモードでも
+フィルターの入力内容を隠し、RustNet のコピー操作を無効にします。絞り込みと並べ替えには元の値を使います。
+変わるのは端末の表示だけです。キャプチャ、DNS ルックアップ、ログ、エクスポート、クリップボードにあるデータ、端末の履歴には影響しません。
+共有前に画面を確認してください。特にプロセス名にホスト名が含まれている場合は注意が必要です。
+
+## 世界地図<a id="world-map"></a>
+
+**未リリース（`main` ブランチ）。** **Map** タブは GeoLite2 Country/City または IP2Location LITE DB1/DB11 の
+データベースを読み込んだ場合のみ表示されます。`rustnet --doctor` で検出状況を確認できます。
+
+`6` または `Tab` で **Map** を開くと、接続先の国別に接続数を確認できます。
+Overview のフィルターと履歴の表示設定が反映されます。**Extra Private** では地図と国別一覧を隠します。
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3489,4 +3163,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a7dc90ce` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ad7344c0` are properly handled with clean fallback behavior.

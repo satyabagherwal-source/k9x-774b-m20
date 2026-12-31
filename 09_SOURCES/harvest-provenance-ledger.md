@@ -23193,3 +23193,6 @@ Every entry in this ledger must capture:
 | `learn-github-helixdb-helix-db` | `https://github.com/HelixDB/helix-db` | `78f183a8` | Multi-dimensional audit evidence | 2026-12-31T18:42:16.043Z |
 | `learn-huggingface-harness-hub-qwen3-8-27b-pi-adapted` | `https://huggingface.co/harness-hub/Qwen3.8-27B-pi-adapted` | `hf-harness` | Multi-dimensional audit evidence | 2026-12-31T18:57:25.747Z |
 | `learn-github-trailbaseio-trailbase` | `https://github.com/trailbaseio/trailbase` | `13930959` | Multi-dimensional audit evidence | 2026-12-31T18:57:40.625Z |
+| `learn-huggingface-apple-fastframes-l` | `https://huggingface.co/apple/FastFrames-L` | `hf-apple-f` | Multi-dimensional audit evidence | 2026-12-31T19:10:23.862Z |
+| `learn-github-domcyrus-rustnet` | `https://github.com/domcyrus/rustnet` | `ad7344c0` | Multi-dimensional audit evidence | 2026-12-31T19:10:25.831Z |
+| `learn-github-kotest-kotest` | `https://github.com/kotest/kotest` | `aeaeade1` | Multi-dimensional audit evidence | 2026-12-31T19:10:31.579Z |

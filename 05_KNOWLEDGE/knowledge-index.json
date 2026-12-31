@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-31T18:57:52.324Z",
+  "last_updated": "2026-12-31T19:10:43.967Z",
   "total_verified_learnings": 9461,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43462,
+  "total_items": 43466,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -232937,8 +232937,8 @@
       "slug": "domcyrus-rustnet",
       "platform": "github",
       "source_url": "https://github.com/domcyrus/rustnet",
-      "source_version": "46648327",
-      "content_hash": "c9e9e124eb9ad2c416ed9675bad5475347efe02c2470e60007c98f543a9356d0",
+      "source_version": "ad7344c0",
+      "content_hash": "1adb99676b0e529801e20503170f9d44e39d91449ec7c64306d9340639a6f501",
       "dossier_path": "07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md",
       "promoted_rules": [
@@ -233058,7 +233058,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T18:09:06.706Z",
+      "verified_at": "2026-12-31T19:10:25.323Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -233100,10 +233100,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-domcyrus-rustnet-product-intelligence-domcyrus-rustnet-core-invariants.md",
       "title": "Product Intelligence: domcyrus/rustnet Core Invariants",
       "repository": "domcyrus/rustnet",
-      "source_version": "46648327",
-      "content_hash": "4a1e16ef6e2c80d7f32716cd8dc01eecb09329298bf1927b589868361d68bc68",
+      "source_version": "ad7344c0",
+      "content_hash": "8493f4cce73d776a1f9e932e6bb1cc9a2bf72439494ce4eb8131eb6d2377e6f8",
       "domain_letter": "B",
-      "persisted_at": "2026-12-29T18:09:08.034Z"
+      "persisted_at": "2026-12-31T19:10:26.792Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-domcyrus-rustnet": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-domcyrus-rustnet",
@@ -233112,10 +233112,10 @@
       "relative_path": "08_VERIFICATION/domcyrus-rustnet-verification-protocol-empirical-defect-shield-for-domcyrus-rust.md",
       "title": "Verification Protocol: Empirical Defect Shield for domcyrus/rustnet",
       "repository": "domcyrus/rustnet",
-      "source_version": "46648327",
-      "content_hash": "8d81dccf2bc368f129ac809fc2dadf323a84b5d8ff0d0eeb345cfd53f9bc8905",
+      "source_version": "ad7344c0",
+      "content_hash": "4ba35b55575d71cc0934e1b1f9b7a93478ca045768d801b904d32f86a812907c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T18:09:08.399Z"
+      "persisted_at": "2026-12-31T19:10:27.263Z"
     },
     "learn-github-aws-amplify-amplify-js": {
       "learning_id": "learn-github-aws-amplify-amplify-js",
@@ -233248,9 +233248,9 @@
       "title": "Product Intelligence: domcyrus-rustnet-learnings Core Invariants",
       "repository": "domcyrus-rustnet-learnings",
       "source_version": "HEAD",
-      "content_hash": "50216836414d67e010177a77ba059b38f19dd21701370d2d5f9d90b33ecb84b6",
+      "content_hash": "f288a114354d51a8ef530a03e4274c26cf88b63fde4db3d8f88a358c97c468d6",
       "domain_letter": "B",
-      "persisted_at": "2026-12-29T18:09:19.611Z"
+      "persisted_at": "2026-12-31T19:10:39.112Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-domcyrus-rustnet-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-domcyrus-rustnet-learnings",
@@ -233260,9 +233260,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for domcyrus-rustnet-learnings",
       "repository": "domcyrus-rustnet-learnings",
       "source_version": "HEAD",
-      "content_hash": "7c1d1011ee0670e494b22ed9cf496adcfff4f31f03a4005b9b8d0226af4377ca",
+      "content_hash": "15490703c3e2229eef3f150d5f95cd254780cf244e1dcfbb12ed611b22457f77",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T18:09:19.955Z"
+      "persisted_at": "2026-12-31T19:10:39.510Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-mistralai-mixtral-8x7b-instruct-v0-1-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-mistralai-mixtral-8x7b-instruct-v0-1-learning",
@@ -255452,8 +255452,8 @@
       "slug": "kotest-kotest",
       "platform": "github",
       "source_url": "https://github.com/kotest/kotest",
-      "source_version": "92c1a305",
-      "content_hash": "06e8a050aec02910b3811e1378d6f1aa3129a2c0d122f78ab4b506d2da6883f8",
+      "source_version": "aeaeade1",
+      "content_hash": "042670aa4b51f3da89ca72f1b3c22163ed5925279c99021f0c5c91b6b53fd401",
       "dossier_path": "07_PROJECT_LEARNING/kotest-kotest-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kotest-kotest-learnings.md",
       "promoted_rules": [
@@ -255531,6 +255531,11 @@
           "number": 16173,
           "title": "wrong matches and crashes in shouldContainJsonKeyValue",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16829,
+          "title": "Honor the standard required keyword when parsing object schemas",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -255538,7 +255543,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T17:14:31.575Z",
+      "verified_at": "2026-12-31T19:10:31.143Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -255592,10 +255597,10 @@
       "relative_path": "08_VERIFICATION/kotest-kotest-verification-protocol-empirical-defect-shield-for-kotest-kotest.md",
       "title": "Verification Protocol: Empirical Defect Shield for kotest/kotest",
       "repository": "kotest/kotest",
-      "source_version": "92c1a305",
-      "content_hash": "2a719b567bb430d5e4a720f3bc9dd9056766e0d26cec328a908b600e562fad93",
+      "source_version": "aeaeade1",
+      "content_hash": "c314fc59949ffec6a8a52c23d9aeb145007bd5815fb0940446633828232cc150",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T17:14:33.638Z"
+      "persisted_at": "2026-12-31T19:10:32.898Z"
     },
     "rule-8536": {
       "learning_id": "rule-8536",
@@ -255904,9 +255909,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kotest-kotest-learnings",
       "repository": "kotest-kotest-learnings",
       "source_version": "HEAD",
-      "content_hash": "0c590f9e4ff4ec72258a710cf9be67f68cdcceaa21b68c34900d39eb8e36bc7e",
+      "content_hash": "77cedd99405a267c8891fb4974a740bc423213707cc1561a98e269e84bec16f3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T17:14:51.862Z"
+      "persisted_at": "2026-12-31T19:10:43.967Z"
     },
     "learn-huggingface-microsoft-frognano-4b-2609": {
       "learning_id": "learn-huggingface-microsoft-frognano-4b-2609",
@@ -312868,7 +312873,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/apple/FastFrames-L",
       "source_version": "hf-apple-fastframes-l",
-      "content_hash": "a347a39d3bb24d5aefde510d958f204dfac05e566cad18d13ec5eb4942763a79",
+      "content_hash": "84072eb1afe9c4bc3ce0b212430a50c71766c66336de8cdef4abefd4f5abde18",
       "dossier_path": "07_PROJECT_LEARNING/hf-apple-fastframes-l-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-apple-fastframes-l-learnings.md",
       "promoted_rules": [],
@@ -312877,7 +312882,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T13:25:45.826Z",
+      "verified_at": "2026-12-31T19:10:23.347Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -312894,9 +312899,9 @@
       "title": "Research & Knowledge Intelligence: apple/FastFrames-L Core Invariants",
       "repository": "apple/FastFrames-L",
       "source_version": "hf-apple-fastframes-l",
-      "content_hash": "ac4ffba20479f31eefcb0b300299be6a89ed8e4f6bdaf51b8ed0a2ee07f805fc",
+      "content_hash": "ccb43d8bec70c3b4363d8b028803bcb8f1105b659ddddf8450cada63bec9a494",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T13:25:46.665Z"
+      "persisted_at": "2026-12-31T19:10:24.256Z"
     },
     "learn-huggingface-comfy-org-qwen-image-2-1": {
       "learning_id": "learn-huggingface-comfy-org-qwen-image-2-1",
@@ -313011,9 +313016,9 @@
       "title": "Research & Knowledge Intelligence: hf-apple-fastframes-l-learnings Core Invariants",
       "repository": "hf-apple-fastframes-l-learnings",
       "source_version": "HEAD",
-      "content_hash": "88afccc4c524402560f904d470ecbe1e381350def9f1a4a8cac0fd604abc88e8",
+      "content_hash": "4f7a405dd7fc69db55b83c44283fece1b4042606d0b2e7ef33fe1e1463272da5",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T13:26:06.036Z"
+      "persisted_at": "2026-12-31T19:10:40.369Z"
     },
     "candidate_directive-eventbus-add-clientadvertise-to-the-jetstream-eventbus": {
       "item_id": "candidate_directive-eventbus-add-clientadvertise-to-the-jetstream-eventbus",
@@ -313139,10 +313144,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-kotest-kotest-quality-verification-intelligence-kotest-kotest-core-invariants.md",
       "title": "Quality & Verification Intelligence: kotest/kotest Core Invariants",
       "repository": "kotest/kotest",
-      "source_version": "92c1a305",
-      "content_hash": "4b5c264e494719a122170719e02560155640c86581e4ce50b226932a7828e61a",
+      "source_version": "aeaeade1",
+      "content_hash": "34a3f2b0127cadea7e047bfac04173fe1317f0e8e0763929eb525eb885102f85",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T17:14:33.055Z"
+      "persisted_at": "2026-12-31T19:10:32.365Z"
     },
     "rule-9124": {
       "learning_id": "rule-9124",
@@ -313304,9 +313309,9 @@
       "title": "Quality & Verification Intelligence: kotest-kotest-learnings Core Invariants",
       "repository": "kotest-kotest-learnings",
       "source_version": "HEAD",
-      "content_hash": "894a999dca4c52cad36fee8f325a79e02d2fd67e04375d7785f4d0d696539191",
+      "content_hash": "f3eb4b0e69f90365a1790b5582d7290db5f32c66d2b6acf96f67189bfc358c96",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T17:14:51.418Z"
+      "persisted_at": "2026-12-31T19:10:43.572Z"
     },
     "learn-huggingface-xiaomimimo-mimo-v2-6-distill-qwen-9b": {
       "learning_id": "learn-huggingface-xiaomimimo-mimo-v2-6-distill-qwen-9b",
@@ -613617,6 +613622,56 @@
       "content_hash": "0f52cb7b1be6458a784ce7fc3905de2df48bb4cb410053b11849eef96a6fda49",
       "domain_letter": "G",
       "persisted_at": "2026-12-31T18:57:48.215Z"
+    },
+    "candidate_directive-cover-screenshot-privacy-and-map-in-chinese-and-japanese-usage-guides": {
+      "item_id": "candidate_directive-cover-screenshot-privacy-and-map-in-chinese-and-japanese-usage-guides",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VBQM-cover-screenshot-privacy-and-map-in-chinese-and-japanese-usage-guides.md",
+      "title": "cover screenshot privacy and Map in Chinese and Japanese usage guides",
+      "repository": "domcyrus/rustnet",
+      "source_version": "ad7344c0",
+      "content_hash": "92bc2fd35642ef32297fd8185aa62f452a9c8c37fe2d940e7ba8da0f39a82349",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-31T19:10:26.352Z"
+    },
+    "rule-16829": {
+      "learning_id": "rule-16829",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16829,
+      "title": "Honor the standard required keyword when parsing object schemas",
+      "source_url": "https://github.com/kotest/kotest",
+      "source_version": "aeaeade1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T19:10:31.143Z"
+    },
+    "candidate_directive-honor-the-standard-required-keyword-when-parsing-object-schemas": {
+      "item_id": "candidate_directive-honor-the-standard-required-keyword-when-parsing-object-schemas",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VOPH-honor-the-standard-required-keyword-when-parsing-object-schemas.md",
+      "title": "Honor the standard required keyword when parsing object schemas",
+      "repository": "kotest-kotest-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bbfb908417e4e2025730f68241eedbd21504d4c23164f16e5c6aa1431beda6f2",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-31T19:10:43.158Z"
+    },
+    "candidate_directive-docs-cover-screenshot-privacy-and-map-in-chinese-and-japanese-usage-guides": {
+      "item_id": "candidate_directive-docs-cover-screenshot-privacy-and-map-in-chinese-and-japanese-usage-guides",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VLAH-docs-cover-screenshot-privacy-and-map-in-chinese-and-japanese-usage-guides.md",
+      "title": "docs: cover screenshot privacy and Map in Chinese and Japanese usage guides",
+      "repository": "domcyrus-rustnet-learnings",
+      "source_version": "HEAD",
+      "content_hash": "db994219357ca522cd20c3ca0317122d25d3464d8516164497b1d345cb186211",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-31T19:10:38.730Z"
     }
   },
   "ai-builder-brain": {

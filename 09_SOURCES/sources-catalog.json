@@ -6783,10 +6783,10 @@
     "repository": "kotest/kotest",
     "platform": "github",
     "sourceUrl": "https://github.com/kotest/kotest",
-    "sourceVersion": "92c1a305",
+    "sourceVersion": "aeaeade1",
     "license": "Apache-2.0",
-    "contentHash": "06e8a050aec02910b3811e1378d6f1aa3129a2c0d122f78ab4b506d2da6883f8",
-    "lastHarvestedAt": "2026-12-27T17:14:32.087Z",
+    "contentHash": "042670aa4b51f3da89ca72f1b3c22163ed5925279c99021f0c5c91b6b53fd401",
+    "lastHarvestedAt": "2026-12-31T19:10:31.579Z",
     "learningId": "learn-github-kotest-kotest"
   },
   "projectcontour-contour": {
@@ -6823,10 +6823,10 @@
     "repository": "domcyrus/rustnet",
     "platform": "github",
     "sourceUrl": "https://github.com/domcyrus/rustnet",
-    "sourceVersion": "46648327",
+    "sourceVersion": "ad7344c0",
     "license": "Apache-2.0",
-    "contentHash": "c9e9e124eb9ad2c416ed9675bad5475347efe02c2470e60007c98f543a9356d0",
-    "lastHarvestedAt": "2026-12-29T18:09:07.209Z",
+    "contentHash": "1adb99676b0e529801e20503170f9d44e39d91449ec7c64306d9340639a6f501",
+    "lastHarvestedAt": "2026-12-31T19:10:25.831Z",
     "learningId": "learn-github-domcyrus-rustnet"
   },
   "futurice-pepperoni-app-kit": {
@@ -12835,8 +12835,8 @@
     "sourceUrl": "https://huggingface.co/apple/FastFrames-L",
     "sourceVersion": "hf-apple-fastframes-l",
     "license": "Open-Source",
-    "contentHash": "a347a39d3bb24d5aefde510d958f204dfac05e566cad18d13ec5eb4942763a79",
-    "lastHarvestedAt": "2026-12-23T13:25:46.260Z",
+    "contentHash": "84072eb1afe9c4bc3ce0b212430a50c71766c66336de8cdef4abefd4f5abde18",
+    "lastHarvestedAt": "2026-12-31T19:10:23.862Z",
     "learningId": "learn-huggingface-apple-fastframes-l"
   },
   "spartan-ng-spartan": {
