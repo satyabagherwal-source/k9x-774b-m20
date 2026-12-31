@@ -3773,10 +3773,10 @@
     "repository": "risingwavelabs/risingwave",
     "platform": "github",
     "sourceUrl": "https://github.com/risingwavelabs/risingwave",
-    "sourceVersion": "47a3d6fe",
+    "sourceVersion": "412bd795",
     "license": "Apache-2.0",
-    "contentHash": "682463e7b3f1bf34734569a3912f485c357a4af78dcab7565596ec5d35c4aafb",
-    "lastHarvestedAt": "2026-12-30T04:06:01.257Z",
+    "contentHash": "41eecfb88f5e36362375b3c67540f635b6813aeba940f87cc6f8e6936bba424a",
+    "lastHarvestedAt": "2026-12-31T17:32:20.962Z",
     "learningId": "learn-github-risingwavelabs-risingwave"
   },
   "mertjf-tailblocks": {
@@ -12775,8 +12775,8 @@
     "sourceUrl": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image-PE",
     "sourceVersion": "hf-minimaxai-minimax-h3-image-pe",
     "license": "Open-Source",
-    "contentHash": "fc7e8b908333a2f1ec147591884d13bbc0e102b327adf6a22954f39bd5a55a43",
-    "lastHarvestedAt": "2026-12-23T11:20:32.518Z",
+    "contentHash": "7b1d0ffebe7944db3c0b850ab3424e48ff91480dfd9be7cc00e97745e173e363",
+    "lastHarvestedAt": "2026-12-31T17:32:03.523Z",
     "learningId": "learn-huggingface-minimaxai-minimax-h3-image-pe"
   },
   "hf-internlm-sage-s2.1-flash": {

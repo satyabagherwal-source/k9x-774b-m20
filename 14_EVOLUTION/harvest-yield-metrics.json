@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T17:15:20.799Z",
-  "total_cycles_completed": 21694,
-  "total_learnings_persisted": 21694,
-  "total_rules_promoted": 18188,
+  "last_updated": "2026-12-31T17:32:20.970Z",
+  "total_cycles_completed": 21696,
+  "total_learnings_persisted": 21696,
+  "total_rules_promoted": 18189,
   "history": [
-    {
-      "timestamp": "2026-12-30T20:33:40.315Z",
-      "repository": "siderolabs/talos",
-      "learningId": "learn-github-siderolabs-talos",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T20:33:46.713Z",
-      "repository": "ClickHouse/ClickHouse",
-      "learningId": "learn-github-clickhouse-clickhouse",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-30T20:48:32.309Z",
       "repository": "Comfy-Org/Wan-2.2",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-31T17:15:20.799Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T17:32:03.532Z",
+      "repository": "MiniMaxAI/MiniMax-H3-Image-PE",
+      "learningId": "learn-huggingface-minimaxai-minimax-h3-image-pe",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T17:32:20.970Z",
+      "repository": "risingwavelabs/risingwave",
+      "learningId": "learn-github-risingwavelabs-risingwave",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

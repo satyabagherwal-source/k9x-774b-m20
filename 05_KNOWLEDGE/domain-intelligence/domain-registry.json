@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T17:15:31.397Z",
+  "last_updated": "2026-12-31T17:32:32.101Z",
   "total_records": 5119,
   "domains": {
     "A": {
@@ -26290,8 +26290,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "a1019f06fbc7e629f1f047d50de6c15debdc53bbcc4bbacd65d1e7293191524c",
-      "created_at": "2026-12-31T17:01:39.674Z"
+      "content_hash": "5b598a7b23294636cf8bd96293223eac884d4c4d8ee56dd522bc2a741d381cc3",
+      "created_at": "2026-12-31T17:32:32.101Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -30382,8 +30382,8 @@
       "title": "Research & Knowledge Intelligence: MiniMaxAI/MiniMax-H3-Image-PE Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-minimaxai-minimax-h3-image-pe-research-knowledge-intelligence-minimaxai-minim.md",
       "repository": "MiniMaxAI/MiniMax-H3-Image-PE",
-      "content_hash": "4ce2dd6257549a6df261a8991bda372c67818b895f44a80fae7b0aae208c341d",
-      "created_at": "2026-12-23T11:20:32.891Z"
+      "content_hash": "e39544c012ac35abd70c683787fddb7d74dabcb083eb716a39edcd5413c378a6",
+      "created_at": "2026-12-31T17:32:03.996Z"
     },
     "domain_intelligence-research-knowledge-intelligence-internlm-sage-s2-1-flash-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-internlm-sage-s2-1-flash-core-invariants",
@@ -30451,8 +30451,8 @@
       "title": "Research & Knowledge Intelligence: hf-minimaxai-minimax-h3-image-pe-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-minimaxai-minimax-h3-image-pe-learnings-research-knowledge-intelligence-hf-mi.md",
       "repository": "hf-minimaxai-minimax-h3-image-pe-learnings",
-      "content_hash": "bc8fe4eee04878b6a91cfbfb2f410a444a2f39be7ff9512b2bf2ba8b6723f099",
-      "created_at": "2026-12-23T11:20:37.882Z"
+      "content_hash": "38c5f5ff9f5628937b824b68c0d97d2e7bfdd0e84d3d5a8dcf2a3cfbccd913a0",
+      "created_at": "2026-12-31T17:32:26.271Z"
     },
     "DOM-D-84284456": {
       "record_id": "DOM-D-84284456",
@@ -37329,8 +37329,8 @@
       "title": "Quality & Verification Intelligence: risingwavelabs/risingwave Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-risingwavelabs-risingwave-quality-verification-intelligence-risingwavelabs-risin.md",
       "repository": "risingwavelabs/risingwave",
-      "content_hash": "323d51a455b6ad5ff5319dcb550c2d80490f79132c1af7caa2b2414c0766d6d0",
-      "created_at": "2026-12-25T17:36:32.365Z"
+      "content_hash": "93c2f828a59a37346f27286a77dddcd876696eaab35f86524975fb184be76fd3",
+      "created_at": "2026-12-31T17:32:21.944Z"
     },
     "domain_intelligence-quality-verification-intelligence-risingwavelabs-risingwave-learnings-core-invar": {
       "record_id": "domain_intelligence-quality-verification-intelligence-risingwavelabs-risingwave-learnings-core-invar",
@@ -37338,8 +37338,8 @@
       "title": "Quality & Verification Intelligence: risingwavelabs-risingwave-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-risingwavelabs-risingwave-learnings-quality-verification-intelligence-risingwave.md",
       "repository": "risingwavelabs-risingwave-learnings",
-      "content_hash": "6b54c1a4148ea2fb6a8850cdce30a37a1e5c241edec959218340c74e2ef0895d",
-      "created_at": "2026-12-25T17:36:39.682Z"
+      "content_hash": "61af01a604330feb3f9da7c7cbf8ba7dd978ce6aad8e73d382769b0812c62867",
+      "created_at": "2026-12-31T17:32:28.996Z"
     },
     "DOM-H-52039FE3": {
       "record_id": "DOM-H-52039FE3",

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-25T17:36:39.059Z",
+  "timestamp": "2026-12-31T17:32:28.311Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-risingwavelabs-risingwave-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [risingwavelabs-risingwave-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-25T17:36:39.059Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-31T17:32:28.311Z`  
 > **Learning ID**: `LEARN-EVO-risingwavelabs-risingwave-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md`  
 > **Source**: github ([https://github.com/risingwavelabs/risingwave](https://github.com/risingwavelabs/risingwave))  
-> **Source Version**: `1eab1415`  
+> **Source Version**: `412bd795`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-25T17:36:29.567Z  
+> **Timestamp**: 2026-12-31T17:32:18.616Z  
 > **Learning ID**: `learn-github-risingwavelabs-risingwave`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/risingwavelabs/risingwave](https://github.com/risingwavelabs/risingwave))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T17:36:29.388Z  
+> **Harvest Timestamp**: 2026-12-31T17:32:18.610Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Event streaming platform for agentic AI. Continuously ingest, transform, and serve event streams in real time, at scale.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9477 stars
+- **Stars / Engagement**: 9487 stars
 
 ---
 
@@ -1101,698 +1101,874 @@ pub(crate) use def_path_lookup;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1eab1415` (2026-12-25)
-**Commit Message**: fix(pg-cdc): preserve unchanged TOASTed UUID, integer, bigint and date arrays (#28437)
+### Incident Patch 1: `412bd795` (2026-12-31)
+**Commit Message**: test(sqlsmith): cover incremental changes and NULLs with reproducible seeds (#28624)
 
-**File**: `e2e_test/source_inline/cdc/postgres/postgres_toast.slt` (added, +304/-0)
+Signed-off-by: Mingzhuo Yin <[REDACTED_EMAIL]>
+
+**File**: `src/tests/simulation/src/main.rs` (modified, +3/-3)
 ```diff
-@@ -0,0 +1,304 @@
-+# Test PostgreSQL TOAST mechanism with CDC inline
-+#
-+# In Debezium's default behavior with REPLICA IDENTITY DEFAULT, when updating a non-TOAST column,
-+# TOAST columns are replaced with placeholders. In RisingWave, when this situation occurs,
-+# the materialized operator reads old values from storage to replace the placeholders.
-+# This test file verifies this scenario to ensure TOAST columns are not lost after updates.
-+
-+control substitution on
-+
-+statement ok
-+drop view if exists expected_toast_arrays;
-+
-+statement ok
-+drop materialized view if exists postgres_toast_mv;
-+
-+statement ok
-+drop table if exists test_postgres_toast;
-+
-+statement ok
-+drop source if exists postgres_toast_source;
-+
-+# Step 1: Create table with TOAST-able columns in PostgreSQL
-+system ok retry 10 backoff 1s
-+psql -c "
-+    SELECT pg_drop_replication_slot(slot_name)
-+    FROM pg_replication_slots
-+    WHERE slot_name = 'rw_slot_toast_test' AND database = current_database();
-+    DROP PUBLICATION IF EXISTS rw_publication_toast_test;
-+    DROP TABLE IF EXISTS test_postgres_toast CASCADE;
-+    CREATE EXTENSION IF NOT EXISTS pgcrypto;
-+    CREATE EXTENSION IF NOT EXISTS vector;
-+    CREATE TABLE test_postgres_toast (
-+        id int PRIMARY KEY,
-+        v1 int,
-+        v2 jsonb,
-+        v3 varchar,
-+        v4 text,
-+        v5 bytea,
-+        v6 jsonb[],
-+        v7 varchar[],
-+        v8 text[],
-+        v9 bytea[],
-+        v10 vector(2000),
-+        uuids uuid[],
-+        ints int[],
-+        bigints bigint[],
-+        dates date[],
-+        v100 int
-+    );
-+"
-+
-+# Step 2: Create RisingWave source from PostgreSQL CDC
-+statement ok
-+create source postgres_toast_source with (
-+  username = '${PGUSER:$USER}',
-+  connector = 'postgres-cdc',
-+  hostname = '${PGHOST:localhost}',
-+  port = '${PGPORT:5432}',
-+  password = '${PGPASSWORD:}',
-+  database.name = '${PGDATABASE:postgres}',
-+  schema.name = 'public',
-+  publication.name = 'rw_publication_toast_test',
-+  slot.name = 'rw_slot_toast_test'
-+);
-+
-+# Step 3: Create table from source
-+statement ok
-+create table test_postgres_toast(*) from postgres_toast_source table 'public.test_postgres_toast';
-+
-+# Step 4: Create materialized view to trigger MaterializeExecutor
-+statement ok
-+create materialized view postgres_toast_mv as select * from test_postgres_toast;
-+
-+# Step 5: Insert large TOAST data (id=2) - all columns trigger TOAST
-+system ok
-+psql -c "
-+    INSERT INTO test_postgres_toast (
-+        id, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10,
-+        uuids, ints, bigints, dates, v100
-+    )
-+    SELECT
-+        2,
-+        22,
-+        jsonb_build_object(
-+            'large_data', (
-+                SELECT jsonb_agg(jsonb_build_object(
-+                    'id', i,
-+                    'random_string', encode(gen_random_bytes(20), 'hex'),
-+                    'timestamp', now() + (i || ' seconds')::interval
-+                ))
-+                FROM generate_series(1, 500) i
-+            ),
-+            'nested_object', jsonb_build_object(
-+                'level1', jsonb_build_object(
-+                    'level2', jsonb_build_object('data', encode(gen_random_bytes(100), 'hex'))
-+                )
-+            )
-+        ),
-+        (SELECT string_agg(encode(gen_random_bytes(10), 'hex'), '') FROM generate_series(1, 1000)),
-+        (SELECT string_agg(encode(gen_random_bytes(15), 'hex'), '') FROM generate_series(1, 1000)),
-+        (SELECT string_agg(encode(gen_random_bytes(200), 'hex'), '')::bytea FROM generate_series(1, 5000)),
-+        (
-+            SELECT array_agg(jsonb_build_object(
-+                'array_id', gs.i,
-+                'nested_data', jsonb_build_object(
-+                    'level1', jsonb_build_object(
-+                        'level2', jsonb_build_object(
-+                            'random_values', (
-+                                SELECT jsonb_agg(encode(gen_random_bytes(10), 'hex'))
-+                                FROM generate_series(1, 50)
-+                            )
-+                        )
-+                    )
-+                ),
-+                'metadata', jsonb_build_object(
-+                    'timestamp', now() + (gs.i || ' seconds')::interval,
-+                    'random_string', encode(gen_random_bytes(20), 'hex')
-+                )
-+            ))
-+            FROM generate_series(1, 300) gs(i)
-+        ),
-+        ARRAY[
-+            'small_string',
-+            (SELECT string_agg(encode(gen_random_bytes(10), 'hex'), '') FROM generate_series(1, 2000))
-+        ],
-+        (
-+            SELECT array_agg((
-+                SELECT string_agg(encode(gen_random_bytes(8), 'hex'), '')
-+                FROM generate_series(1, 150)
-+            ))
-+            FROM generate_series(1, 400)
-+        ),
-+        (
-+            SELECT array_agg((
-+                SELECT string_agg(encode(gen_random_bytes(50), 'hex'), '')::bytea
-+                FROM generate_series(1, 100)
-+            ))
-+            FROM generate_series(1
+@@ -217,7 +217,7 @@ async fn main() {
+                         count,
+                         &outdir,
+                         &sqlsmith_config,
+-                        Some(seed),
++                        seed,
+                     )
+                     .await;
+                     return;
+@@ -228,7 +228,7 @@ async fn main() {
+                         &args.files,
+                         count,
+                         &sqlsmith_config,
+-                        Some(seed),
++                        seed,
+                     )
+                     .await
+                     .unwrap();
+@@ -240,7 +240,7 @@ async fn main() {
+                     &args.files,
+                     count,
+                     &sqlsmith_config,
+-                    Some(seed),
++                    seed,
+                 )
+                 .await;
+             })
 ```
 
-**File**: `e2e_test/source_legacy/cdc_inline/test_postgres_toast.slt` (removed, +0/-163)
+**File**: `src/tests/sqlsmith/README.md` (modified, +4/-0)
 ```diff
-@@ -1,163 +0,0 @@
--# Test PostgreSQL TOAST mechanism with CDC inline
--#
--# In Debezium's default behavior with REPLICA IDENTITY DEFAULT, when updating a non-TOAST column,
--# TOAST columns are replaced with placeholders. In RisingWave, when this situation occurs,
--# the materialized operator reads old values from storage to replace the placeholders.
--# This test file verifies this scenario to ensure TOAST columns are not lost after updates.
--
--control substitution on
--
--# Step 1: Create table with TOAST-able columns in PostgreSQL
--system ok
--psql -c "DROP TABLE IF EXISTS test CASCADE; CREATE EXTENSION IF NOT EXISTS pgcrypto; CREATE EXTENSION IF NOT EXISTS vector; CREATE TABLE test (id int PRIMARY KEY, v1 int, v2 jsonb, v3 varchar, v4 text, v5 bytea, v6 jsonb[], v7 varchar[], v8 text[], v9 bytea[], v10 vector(2000), v100 int);"
--
--# Step 2: Create RisingWave source from PostgreSQL CDC
--statement ok
--create source s with (
--  username = '${PGUSER:$USER}',
--  connector='postgres-cdc',
--  hostname='${PGHOST:localhost}',
--  port='${PGPORT:8432}',
--  password = '${PGPASSWORD:123456}',
--  database.name = '${PGDATABASE:mydb}',
--  schema.name = 'public',
--  slot.name = 'rw_slot_toast_test'
--);
--
--# Step 3: Create table from source
--statement ok
--create table test(*) from s table 'public.test';
--
--# Step 4: Create materialized view to trigger MaterializeExecutor
--statement ok
--create materialized view test_mv as select * from test;
--
--# Wait for initial setup
--sleep 5s
--
--# Step 5: Insert large TOAST data (id=2) - all columns trigger TOAST
--system ok
--psql -c "INSERT INTO test (id, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v100) SELECT 2, 22, jsonb_build_object('large_data', (SELECT jsonb_agg(jsonb_build_object('id', i, 'random_string', encode(gen_random_bytes(20), 'hex'), 'timestamp', now() + (i || ' seconds')::interval)) FROM generate_series(1, 500) i), 'nested_object', jsonb_build_object('level1', jsonb_build_object('level2', jsonb_build_object('data', encode(gen_random_bytes(100), 'hex'))))), (SELECT string_agg(encode(gen_random_bytes(10), 'hex'), '') FROM generate_series(1, 1000)), (SELECT string_agg(encode(gen_random_bytes(15), 'hex'), '') FROM generate_series(1, 1000)), (SELECT string_agg(encode(gen_random_bytes(200), 'hex'), '')::bytea FROM generate_series(1, 5000)), (SELECT array_agg(jsonb_build_object('array_id', gs.i, 'nested_data', jsonb_build_object('level1', jsonb_build_object('level2', jsonb_build_object('random_values', (SELECT jsonb_agg(encode(gen_random_bytes(10), 'hex')) FROM generate_series(1, 50))))), 'metadata', jsonb_build_object('timestamp', now() + (gs.i || ' seconds')::interval, 'random_string', encode(gen_random_bytes(20), 'hex')))) FROM generate_series(1, 300) gs(i)), ARRAY['small_string', (SELECT string_agg(encode(gen_random_bytes(10), 'hex'), '') FROM generate_series(1, 2000))], (SELECT array_agg((SELECT string_agg(encode(gen_random_bytes(8), 'hex'), '') FROM generate_series(1, 150))) FROM generate_series(1, 400)), (SELECT array_agg((SELECT string_agg(encode(gen_random_bytes(50), 'hex'), '')::bytea FROM generate_series(1, 100))) FROM generate_series(1, 200)), array_fill(0.5::real, ARRAY[2000])::vector(2000), 100;"
--
--# Wait for data synchronization
--
--# Step 6: Verify initial TOAST data synchronization
--query TTTTTTTTTTTTT retry 6 backoff 1s
--select
--    id,
--    v1,
--    case when octet_length(v2::text) > 50000 then 'toast-triggered' else 'small' end as v2_size_check,
--    case when octet_length(v3) > 15000 then 'toast-triggered' else 'small' end as v3_size_check,
--    case when octet_length(v4) > 25000 then 'toast-triggered' else 'small' end as v4_size_check,
--    case when octet_length(v5) > 1500000 then 'toast-triggered' else 'small' end as v5_size_check,
--    case when octet_length(v6::text) > 400000 then 'toast-triggered' else 'small' end as v6_size_check,
--    case when octet_length(v7::text) > 30000 then 'toast-triggered' else 'small' end as v7_size_check,
--    case when octet_length(v8::text) > 900000 then 'toast-triggered' else 'small' end as v8_size_check,
--    case when octet_length(v9::text) > 3000000 then 'toast-triggered' else 'small' end as v9_size_check,
--    case when octet_length(v10::text) > 7000 then 'toast-triggered' else 'small' end as v10_size_check,
--    v100
--from test
--where id = 2;
------
--2 22 toast-triggered toast-triggered toast-triggered toast-triggered toast-triggered toast-triggered toast-triggered toast-triggered toast-triggered 100
--
--# Step 7: Insert small data (id=3) - no TOAST triggered
--system ok
--psql -c "INSERT INTO test (id, v1, v2, v3, v4, v5, v6, v7, v8, v9, v100)
--VALUES (
--  3,
--  33,
--  jsonb_build_object('small','jsonb'),
--  'small_varchar',
--  'small_text',
--  'small_bytea'::bytea,
--  ARRAY[
--    jsonb_build_object('small','jsonb1'),
--    jsonb_build_object('small','jsonb2')
--  ],
--  ARRAY['small_varchar1','small_varchar2'],
--  ARRAY['small_text1','small_text2'],
--  ARRAY['small_bytea1'::bytea,'small_bytea2'::bytea],
--  300
--);"
--
--# Wait fo
+@@ -53,9 +53,13 @@ cargo build
+ ./target/debug/sqlsmith test --testdata ./src/tests/sqlsmith/tests/testdata
+ ```
+ 
++The random seed is printed at startup. Pass it with `--seed` and keep the other options unchanged to generate the same queries.
++The queries may still differ if other statements time out in the rerun, since later queries only read from the mviews that were created successfully.
++
+ ## E2E - differential testing
+ 
+ This mode will generate batch and stream queries and **diff them after sorting**.
++It creates a group of materialized views, then inserts, updates and deletes rows in the base tables before comparing the results, so both backfilling and incremental computation are tested.
+ 
+ You can run this tool like so:
+ 
 ```
 
-**File**: `src/common/src/types/mod.rs` (modified, +32/-0)
+**File**: `src/tests/sqlsmith/src/bin/main.rs` (modified, +9/-3)
 ```diff
-@@ -110,6 +110,38 @@ pub type F32 = ordered_float::OrderedFloat<f32>;
- pub type F64 = ordered_float::OrderedFloat<f64>;
+@@ -63,6 +63,10 @@ struct TestOptions {
+     #[clap(long, default_value = "100")]
+     count: usize,
  
- pub const DEBEZIUM_UNAVAILABLE_VALUE: &str = "__debezium_unavailable_value";
-+pub const DEBEZIUM_UNAVAILABLE_UUID: DatumRef<'static> =
-+    Some(ScalarRefImpl::Utf8("b68a35a7-17ad-35b3-af2a-ae46edb4545a"));
++    /// Seed of the random generator. A random one is used if not specified.
++    #[clap(long)]
++    seed: Option<u64>,
 +
-+const DEBEZIUM_PLACEHOLDER_LEN: usize = DEBEZIUM_UNAVAILABLE_VALUE.len();
-+
-+pub struct DebeziumUnavailableArrays {
-+    pub int32: [DatumRef<'static>; DEBEZIUM_PLACEHOLDER_LEN],
-+    pub int64: [DatumRef<'static>; DEBEZIUM_PLACEHOLDER_LEN],
-+    pub date: [DatumRef<'static>; DEBEZIUM_PLACEHOLDER_LEN],
-+}
-+
-+pub static DEBEZIUM_UNAVAILABLE_ARRAYS: DebeziumUnavailableArrays = {
-+    let bytes = DEBEZIUM_UNAVAILABLE_VALUE.as_bytes();
-+    let mut arrays = DebeziumUnavailableArrays {
-+        int32: [None; DEBEZIUM_PLACEHOLDER_LEN],
-+        int64: [None; DEBEZIUM_PLACEHOLDER_LEN],
-+        date: [None; DEBEZIUM_PLACEHOLDER_LEN],
-+    };
-+
-+    let mut index = 0;
-+    while index < bytes.len() {
-+        let byte = bytes[index];
-+        let date = Date(chrono::NaiveDate::from_epoch_days(byte as i32).unwrap());
-+
-+        arrays.int32[index] = Some(ScalarRefImpl::Int32(byte as i32));
-+        arrays.int64[index] = Some(ScalarRefImpl::Int64(byte as i64));
-+        arrays.date[index] = Some(ScalarRefImpl::Date(date));
-+        index += 1;
-+    }
-+
-+    arrays
-+};
- 
- // Pre-built JSON value for Debezium unavailable value to avoid rebuilding it every time
- pub static DEBEZIUM_UNAVAILABLE_JSON: std::sync::LazyLock<JsonbVal> =
+     /// Output directory - only applicable if we are generating
+     /// query while testing.
+     #[clap(long)]
+@@ -121,14 +125,16 @@ async fn main() {
+     });
+     let mut config = Configuration::new(&opt.weight_config_path);
+     config.enable_features_from_args(&opt.enabled_features);
++    let seed = opt.seed.unwrap_or_else(rand::random);
++    eprintln!("Sqlsmith seed: {seed}. Use `--seed {seed}` to generate the same queries.");
+     if opt.differential_testing {
+-        return run_differential_testing(&client, &opt.testdata, opt.count, &config, None)
++        return run_differential_testing(&client, &opt.testdata, opt.count, &config, seed)
+             .await
+             .unwrap();
+     }
+     if let Some(outdir) = opt.generate {
+-        generate(&client, &opt.testdata, opt.count, &outdir, &config, None).await;
++        generate(&client, &opt.testdata, opt.count, &outdir, &config, seed).await;
+     } else {
+-        run(&client, &opt.testdata, opt.count, &config, None).await;
++        run(&client, &opt.testdata, opt.count, &config, seed).await;
+     }
+ }
 ```
 
-**File**: `src/stream/src/executor/mview/cache.rs` (modified, +30/-24)
+**File**: `src/tests/sqlsmith/src/sql_gen/dml.rs` (modified, +51/-52)
 ```diff
-@@ -494,28 +494,27 @@ fn versions_are_newer_or_equal(
- /// upstream did not log, such as PostgreSQL TOAST values and Oracle LOB, XML and extended string
- /// values.
- pub(super) mod placeholder {
--    use risingwave_common::types::{DEBEZIUM_UNAVAILABLE_VALUE, DEBEZIUM_UNAVAILABLE_VECTOR_ELEM};
-+    use risingwave_common::types::{
-+        DEBEZIUM_UNAVAILABLE_ARRAYS, DEBEZIUM_UNAVAILABLE_UUID, DEBEZIUM_UNAVAILABLE_VALUE,
-+        DEBEZIUM_UNAVAILABLE_VECTOR_ELEM, DataType, DatumRef, ListRef, ScalarRefImpl,
-+    };
+@@ -15,7 +15,6 @@
+ use anyhow::{Result, bail};
+ use itertools::Itertools;
+ use rand::{Rng, RngExt as _};
+-use risingwave_common::types::DataType;
+ use risingwave_sqlparser::ast::Expr::BinaryOp;
+ use risingwave_sqlparser::ast::{
+     Assignment, AssignmentValue, BinaryOperator, Expr, ObjectName, Query, SetExpr, Statement,
+@@ -24,6 +23,7 @@ use risingwave_sqlparser::ast::{
  
-     use super::*;
+ use crate::Table;
+ use crate::sql_gen::SqlGenerator;
++use crate::sql_gen::expr::typed_null;
  
--    /// Fast string comparison to check if a string equals `DEBEZIUM_UNAVAILABLE_VALUE`.
--    /// Optimized by checking length first to avoid expensive string comparison.
-     fn is_placeholder_str(s: &str) -> bool {
--        s.len() == DEBEZIUM_UNAVAILABLE_VALUE.len() && s == DEBEZIUM_UNAVAILABLE_VALUE
-+        s == DEBEZIUM_UNAVAILABLE_VALUE
+ impl<'a, R: Rng + 'a> SqlGenerator<'a, R> {
+     pub(crate) fn generate_insert_statement(
+@@ -32,13 +32,7 @@ impl<'a, R: Rng + 'a> SqlGenerator<'a, R> {
+         row_count: usize,
+     ) -> Statement {
+         let table_name = ObjectName(vec![table.name.as_str().into()]);
+-        let data_types = table
+-            .columns
+-            .iter()
+-            .cloned()
+-            .map(|c| c.data_type)
+-            .collect_vec();
+-        let values = self.gen_values(&data_types, row_count);
++        let values = self.gen_values(table, row_count);
+         let source = Query {
+             with: None,
+             body: SetExpr::Values(Values(values)),
+@@ -90,12 +84,6 @@ impl<'a, R: Rng + 'a> SqlGenerator<'a, R> {
+         values: &[Vec<Expr>],
+         pk_indices: &[usize],
+     ) -> Vec<Statement> {
+-        let data_types = table
+-            .columns
+-            .iter()
+-            .cloned()
+-            .map(|c| c.data_type)
+-            .collect_vec();
+         if pk_indices.is_empty() {
+             // do delete for a random subset of rows.
+             let delete_statements = self.generate_delete_statements(table, values);
+@@ -115,28 +103,42 @@ impl<'a, R: Rng + 'a> SqlGenerator<'a, R> {
+             let value_indices = (0..table.columns.len())
+                 .filter(|i| !pk_indices.contains(i))
+                 .collect_vec();
+-            let update_values = values
++            values
+                 .iter()
+                 .filter_map(|row| {
+-                    if self.rng.random_bool(0.1) {
+-                        let mut updated_row = row.clone();
+-                        for value_index in &value_indices {
+-                            let data_type = &data_types[*value_index];
+-                            updated_row[*value_index] = self.gen_simple_scalar(data_type)
+-                        }
+-                        Some(updated_row)
+-                    } else {
+-                        None
++                    if !self.rng.random_bool(0.1) {
++                        return None;
++                    }
++                    if self.flip_coin() {
++                        return Some(Self::row_to_delete_statement(table, pk_indices, row));
++                    }
++                    let mut updated_row = row.clone();
++                    for value_index in &value_indices {
++                        updated_row[*value_index] = self.gen_column_value(table, *value_index);
+                     }
++                    Some(Self::row_to_update_statement(
++                        table,
++                        pk_indices,
++                        &value_indices,
++                        &updated_row,
++                    ))
+                 })
+-                .collect_vec();
+-            update_values
+-                .iter()
+-                .map(|row| Self::row_to_update_statement(table, pk_indices, &value_indices, row))
+                 .collect_vec()
+         }
      }
  
-     /// Check if a datum represents Debezium's placeholder.
-     /// This function handles both scalar types and one-dimensional arrays.
--    fn is_debezium_placeholder(
--        datum: &Option<risingwave_common::types::ScalarRefImpl<'_>>,
--    ) -> bool {
-+    fn is_debezium_placeholder(datum: &DatumRef<'_>) -> bool {
-         match datum {
--            Some(risingwave_common::types::ScalarRefImpl::Utf8(val)) => is_placeholder_str(val),
--            Some(risingwave_common::types::ScalarRefImpl::Jsonb(jsonb_ref)) => {
-+            Some(ScalarRefImpl::Utf8(val)) => is_placeholder_str(val),
-+            Some(ScalarRefImpl::Jsonb(jsonb_ref)) => {
-                 // For jsonb type, check if it's a string containing the placeholder
-                 jsonb_ref.as_str().map(is_placeholder_str).unwrap_or(false)
-             }
--            Some(risingwave_common::types::ScalarRefImpl::Bytea(bytea)) => {
-+            Some(ScalarRefImpl::Bytea(bytea)) => {
-                 // For bytea type, we need to check if it contains the string bytes of DEBEZIUM_UNAVAILABLE_VALUE
-                 // This is because when processing bytea from Debezium, we convert the base64-encoded string
-                 // to `DEBEZIUM_UNAVAILABLE_VALUE` in the json.rs parser to maintain consistency
-@@ -525,7 +524,7 @@ pub(super) mod placeholder {
-                     false
++    fn row_to_delete_statement(
++        table: &Table,
++        selected_indices: &[usize],
++        row: &[Expr],
++    ) -> Statement {
++        Statement::Delete {
++            table_name: ObjectName::from_test_str(&table.name),
++            selection: Some(Self::create_selection_expr(table, selected_indices, row)),
++            returning: vec![],
++        }
++    }
++
+     fn row_to_update_statement(
+         table: &Table,
+         pk_indices: &[usize],
+@@ -170,11 +172,8 @@ impl<'a, R: Rng + 'a> SqlGenerator<'a, R> {
+                 let match_val = row[i].clone();
+                 let match_col = table.columns[i].name_expr();
+ 
+-                Expr::BinaryOp {
+-                    left: Box::new(match_col),
+-                    op: BinaryOperator::Eq,
+-                    right: Box::new(match_val),
+-                }
++                // `=` never matches NULL.
++                Expr::IsNotDistinctFrom(Box::new(match_col), Box::new(match_val))
+             })
+             .collect_vec();
+         match_exprs
+@@ -184,7 +183,7 @@ impl<'a, R: Rng + 'a> SqlGenerator<'a, R> {
+                 op: BinaryOperator::And,
+                 right: Box::new(r),
+             })
+-            .expect("pk should be non empty")
++            .expect("selected columns should be non empty")
+     }
+ 
+     fn generate_delete_statements(
+@@ -195,18 +194,8 @@ impl<'a, R: Rng + 'a> SqlGenerator<'a, R> {
+         let selected = (0..table.columns.len()).collect_vec();
+         values
+             .iter()
+-            .filter_map(|row| {
+-                if self.rng.random_bool(0.1
+```
+
+**File**: `src/tests/sqlsmith/src/sql_gen/scalar.rs` (modified, +13/-5)
+```diff
+@@ -12,7 +12,7 @@
+ // See the License for the specific language governing permissions and
+ // limitations under the License.
+ 
+-use std::time::{Duration, SystemTime};
++use std::time::Duration;
+ 
+ use chrono::{DateTime, Utc};
+ use rand::distr::Alphanumeric;
+@@ -24,6 +24,10 @@ use risingwave_sqlparser::ast::{Array, DataType as AstDataType, Expr, Value};
+ use crate::sql_gen::SqlGenerator;
+ use crate::sql_gen::expr::typed_null;
+ 
++/// Temporal values are generated relative to this fixed time (2025-01-01 00:00:00 UTC) instead of
++/// the current time, so that the same seed always generates the same values.
++const BASE_TIMESTAMP_SECS: i64 = 1_735_689_600;
++
+ impl<R: Rng> SqlGenerator<'_, R> {
+     /// Generates integer scalar expression.
+     /// Bound: [start, end).
+@@ -193,7 +197,8 @@ impl<R: Rng> SqlGenerator<'_, R> {
+             _ => unreachable!(),
+         };
+ 
+-        let tm = DateTime::<Utc>::from(SystemTime::now() - Duration::from_secs(secs));
++        let tm = DateTime::<Utc>::from_timestamp(BASE_TIMESTAMP_SECS, 0).unwrap()
++            - Duration::from_secs(secs);
+         match typ {
+             T::Date => tm.format("%F").to_string(),
+             T::Timestamp | T::Timestamptz => tm.format("%Y-%m-%d %H:%M:%S").to_string(),
+@@ -205,10 +210,13 @@ impl<R: Rng> SqlGenerator<'_, R> {
+             // }
+             T::Time => tm.format("%T").to_string(),
+             T::Interval => {
+-                if self.rng.random_bool(0.5) {
+-                    (-(secs as i64)).to_string()
++                let sign = if self.rng.random_bool(0.5) { "-" } else { "" };
++                // Use days instead of seconds where possible. `24:00:00` and `1 day` are equal but
++                // displayed differently, and `GROUP BY` may return either of them.
++                if secs > 0 && secs.is_multiple_of(day) {
++                    format!("{sign}{} days", secs / day)
+                 } else {
+-                    secs.to_string()
++                    format!("{sign}{secs}")
                  }
              }
--            Some(risingwave_common::types::ScalarRefImpl::Vector(vec_ref)) => {
-+            Some(ScalarRefImpl::Vector(vec_ref)) => {
-                 // pgvector unchanged-TOAST sentinel: the JSON parser materialises an N-d
-                 // vector whose every element equals `DEBEZIUM_UNAVAILABLE_VECTOR_ELEM`
-                 // (currently `f32::MAX`). N matches the column's declared dimension so the
-@@ -538,23 +537,30 @@ pub(super) mod placeholder {
-                         .iter()
-                         .all(|f| f.0 == DEBEZIUM_UNAVAILABLE_VECTOR_ELEM)
-             }
--            // For list type, check if it contains exactly one element with the placeholder.
--            // This is because when any element in an array triggers TOAST, Debezium treats the
--            // entire array as unchanged and sends a placeholder array with only one element.
--            Some(risingwave_common::types::ScalarRefImpl::List(list_ref))
--                if list_ref.len() == 1 =>
--            {
--                if let Some(Some(element)) = list_ref.get(0) {
--                    // Recursively check the array element
--                    is_debezium_placeholder(&Some(element))
--                } else {
--                    false
--                }
--            }
-+            Some(ScalarRefImpl::List(list)) => is_debezium_array_placeholder(*list),
-             _ => false,
-         }
-     }
- 
-+    fn is_debezium_array_placeholder(list: ListRef<'_>) -> bool {
-+        if let Ok(element) = list.iter().exactly_one() {
-+            return element == DEBEZIUM_UNAVAILABLE_UUID || is_debezium_placeholder(&element);
-+        }
-+
-+        if list.len() != DEBEZIUM_UNAVAILABLE_VALUE.len() {
-+            return false;
-+        }
-+
-+        let expected = match list.elem_type() {
-+            DataType::Int32 => &DEBEZIUM_UNAVAILABLE_ARRAYS.int32,
-+            DataType::Int64 => &DEBEZIUM_UNAVAILABLE_ARRAYS.int64,
-+            DataType::Date => &DEBEZIUM_UNAVAILABLE_ARRAYS.date,
-+            _ => return false,
-+        };
-+
-+        list.iter().eq(expected.iter())
-+    }
-+
-     /// Whether any row in the chunk carries Debezium's placeholder in one of the given columns.
-     pub fn chunk_has_placeholder(
-         chunk: &StreamChunk,
+             _ => unreachable!(),
 ```
 
----
-
-### Incident Patch 2: `cbbe3f28` (2026-12-25)
-**Commit Message**: fix(meta): remove stale actor placements after snapshot backfill cancellation (#28570)
-
-**File**: `src/meta/src/barrier/checkpoint/control.rs` (modified, +7/-0)
+**File**: `src/tests/sqlsmith/src/sql_gen/types.rs` (modified, +22/-6)
 ```diff
-@@ -599,6 +599,13 @@ impl CheckpointControl {
-                         .remove(&independent_job_id)
-                     {
-                         Some(independent_job) => {
-+                            let mut writer = database
-+                                .database_info
-+                                .shared_actor_infos
-+                                .start_writer(database_id);
-+                            writer.remove_job(independent_job_id);
-+                            writer.finish();
+@@ -99,6 +99,14 @@ static FUNC_BAN_LIST: LazyLock<HashSet<ExprType>> = LazyLock::new(|| {
+     .collect()
+ });
+ 
++/// Function signatures in a fixed order. The registry is a hash map, so its iteration order differs
++/// between processes, and the same seed would generate different queries.
++fn sorted_func_signs(
++    funcs: impl Iterator<Item = &'static FuncSign>,
++) -> impl Iterator<Item = &'static FuncSign> {
++    funcs.sorted_by_cached_key(|func| format!("{:?}", func))
++}
 +
-                             database
-                                 .pending_independent_job_subscriptions_to_drop
-                                 .extend(independent_job.on_partial_graph_reset());
+ /// Table which maps functions' return types to possible function signatures.
+ // ENABLE: https://github.com/risingwavelabs/risingwave/issues/5826
+ // TODO: Create a `SPECIAL_FUNC` table.
+@@ -107,8 +115,7 @@ static FUNC_BAN_LIST: LazyLock<HashSet<ExprType>> = LazyLock::new(|| {
+ pub(crate) static FUNC_TABLE: LazyLock<HashMap<DataType, Vec<&'static FuncSign>>> =
+     LazyLock::new(|| {
+         let mut funcs = HashMap::<DataType, Vec<&'static FuncSign>>::new();
+-        FUNCTION_REGISTRY
+-            .iter_scalars()
++        sorted_func_signs(FUNCTION_REGISTRY.iter_scalars())
+             .filter(|func| {
+                 func.inputs_type.iter().all(|t| {
+                     t.is_exact()
+@@ -145,8 +152,7 @@ pub(crate) static INVARIANT_FUNC_SET: LazyLock<HashSet<ExprType>> = LazyLock::ne
+ pub(crate) static AGG_FUNC_TABLE: LazyLock<HashMap<DataType, Vec<&'static FuncSign>>> =
+     LazyLock::new(|| {
+         let mut funcs = HashMap::<DataType, Vec<&'static FuncSign>>::new();
+-        FUNCTION_REGISTRY
+-            .iter_aggregates()
++        sorted_func_signs(FUNCTION_REGISTRY.iter_aggregates())
+             .filter(|func| {
+                 func.inputs_type
+                     .iter()
+@@ -170,6 +176,17 @@ pub(crate) static AGG_FUNC_TABLE: LazyLock<HashMap<DataType, Vec<&'static FuncSi
+                         PbAggKind::VarSamp, // ENABLE: https://github.com/risingwavelabs/risingwave/issues/16293
+                     ]
+                     .contains(&func.name.as_aggregate())
++                    // Exclude aggregates which are computed from float or decimal sums.
++                    // Streaming subtracts deleted values from the running sum, while batch sums up the
++                    // remaining rows. The results can differ since the additions may be rounded, and a
++                    // decimal sum keeps the scale of the deleted values, e.g. `1.0` instead of `1`.
++                    && !(matches!(
++                        func.name.as_aggregate(),
++                        PbAggKind::Sum | PbAggKind::Avg | PbAggKind::StddevPop | PbAggKind::VarPop
++                    ) && matches!(
++                        func.inputs_type[0].as_exact(),
++                        DataType::Float32 | DataType::Float64 | DataType::Decimal
++                    ))
+                     // Exclude 2 phase agg global sum.
+                     // Sum(Int64) -> Int64.
+                     // Otherwise it conflicts with normal aggregation:
+@@ -240,8 +257,7 @@ pub(crate) static BINARY_INEQUALITY_OP_TABLE: LazyLock<
+     HashMap<(DataType, DataType), Vec<BinaryOperator>>,
+ > = LazyLock::new(|| {
+     let mut funcs = HashMap::<(DataType, DataType), Vec<BinaryOperator>>::new();
+-    FUNCTION_REGISTRY
+-        .iter_scalars()
++    sorted_func_signs(FUNCTION_REGISTRY.iter_scalars())
+         .filter(|func| {
+             !FUNC_BAN_LIST.contains(&func.name.as_scalar())
+                 && func.ret_type == DataType::Boolean.into()
 ```
 
-**File**: `src/meta/src/barrier/info.rs` (modified, +19/-8)
+**File**: `src/tests/sqlsmith/src/test_runners/diff.rs` (modified, +103/-50)
 ```diff
-@@ -346,16 +346,28 @@ impl SharedActorInfoWriter<'_> {
-         }
-     }
+@@ -17,6 +17,7 @@
+ use anyhow::bail;
+ use itertools::Itertools;
+ use rand::Rng;
++use risingwave_sqlparser::ast::Statement;
+ use similar::{ChangeTag, TextDiff};
+ use tokio_postgres::{Client, SimpleQueryMessage};
  
--    pub(super) fn remove(&mut self, info: &InflightFragmentInfo) {
-+    pub(super) fn remove_fragment(&mut self, fragment_id: FragmentId) {
-         if let Some(database) = self.write_guard.info.get_mut(&self.database_id)
--            && let Some(fragment) = database.remove(&info.fragment_id)
-+            && let Some(fragment) = database.remove(&fragment_id)
-         {
-             self.deleted_fragment_mapping
-                 .get_or_insert_default()
-                 .push(rebuild_fragment_mapping(&fragment));
-         }
-     }
+@@ -27,13 +28,29 @@ use crate::test_runners::utils::{
+ };
+ use crate::{Table, differential_sql_gen};
  
-+    pub(super) fn remove_job(&mut self, job_id: JobId) {
-+        let Some(database) = self.write_guard.info.get_mut(&self.database_id) else {
-+            return;
-+        };
+-/// Differential testing for batch and stream
++/// Number of mviews which share one round of changes to the base tables.
++const MVIEWS_PER_ROUND: usize = 10;
++/// Number of rows inserted into each base table per round.
++const ROWS_PER_ROUND: usize = 10;
 +
-+        for (_, fragment) in database.extract_if(|_, fragment| fragment.job_id == job_id) {
-+            self.deleted_fragment_mapping
-+                .get_or_insert_default()
-+                .push(rebuild_fragment_mapping(&fragment));
++/// A pair of equivalent batch and stream queries. The mview of the stream query has been created.
++struct DiffCase {
++    id: usize,
++    batch: String,
++    stream: String,
++    mview: Table,
++}
++
++/// Differential testing for batch and stream.
++///
++/// The base tables are changed after the mviews are created, so that the results of the mviews
++/// depend on both backfilling and incremental computation.
+ pub async fn run_differential_testing(
+     client: &Client,
+     testdata: &str,
+     count: usize,
+     config: &Configuration,
+-    seed: Option<u64>,
++    seed: u64,
+ ) -> Result<()> {
+     let mut rng = generate_rng(seed);
+ 
+@@ -44,7 +61,7 @@ pub async fn run_differential_testing(
+     let base_tables = create_base_tables(testdata, client).await.unwrap();
+ 
+     let rows_per_table = 50;
+-    let inserts = populate_tables(
++    let mut inserts = populate_tables(
+         client,
+         &mut rng,
+         base_tables.clone(),
+@@ -63,78 +80,108 @@ pub async fn run_differential_testing(
+     update_base_tables(client, &mut rng, &base_tables, &inserts, config).await;
+     tracing::info!("Ran updates");
+ 
+-    for i in 0..count {
+-        diff_stream_and_batch(&mut rng, tables.clone(), client, i, config).await?
++    for start in (0..count).step_by(MVIEWS_PER_ROUND) {
++        let mut cases = vec![];
++        for id in start..count.min(start + MVIEWS_PER_ROUND) {
++            cases.extend(create_diff_case(&mut rng, tables.clone(), client, id, config).await?);
 +        }
-+    }
 +
-     pub(super) fn finish(self) {
-         if let Some(mapping) = self.added_fragment_mapping {
-             self.notification_manager
-@@ -1344,11 +1356,10 @@ impl InflightDatabaseInfo {
-                             .remove(&fragment_id)
-                             .expect("should exist");
-                         let job = self.jobs.get_mut(&job_id).expect("should exist");
--                        let fragment = job
--                            .fragment_infos
-+                        job.fragment_infos
-                             .remove(&fragment_id)
-                             .expect("should exist");
--                        shared_actor_writer.remove(&fragment);
-+                        shared_actor_writer.remove_fragment(fragment_id);
-                         if job.fragment_infos.is_empty() {
-                             self.jobs.remove(&job_id).expect("should exist");
-                         }
-@@ -1366,11 +1377,11 @@ impl InflightDatabaseInfo {
-         let job = self.jobs.remove(&job_id)?;
-         let inner = self.shared_actor_infos.clone();
-         let mut shared_actor_writer = inner.start_writer(self.database_id);
--        for (fragment_id, fragment) in &job.fragment_infos {
-+        for &fragment_id in job.fragment_infos.keys() {
-             self.fragment_location
--                .remove(fragment_id)
-+                .remove(&fragment_id)
-                 .expect("should exist");
--            shared_actor_writer.remove(fragment);
-+            shared_actor_writer.remove_fragment(fragment_id);
-         }
-         shared_actor_writer.finish();
-         Some(job)
-```
-
-**File**: `src/tests/simulation/tests/integration_tests/recovery/background_ddl.rs` (modified, +27/-24)
-```diff
-@@ -18,6 +18,7 @@ use std::sync::Arc;
- use std::time::Duration;
- 
- use anyhow::{Result, anyhow};
-+use itertools::Itertools;
- use risingwave_common::config::RwConfig;
- use risingwave_common::error::AsReport;
- use risingwave_common::util::addr::HostAddr;
-@@ -579,7 +580,7 @@ async fn test_ddl_cancel() -> Result<()> {
- }
- 
- #[tokio::test]
--async fn test_cancel_snapshot_backfill_unregisters_table_ids() -> Result<()> {
-+async fn test_cancel_snapshot_backfill_cleans_up_table_ids_and_actor_placements() -> Result<()> {
-     init_logger();
-     let mut cluster = Cluster::start(Configuration::for_background_ddl()).await?;
-     let mut session = cluster.start_session();
-@@ -601,22 +602,12 @@ async fn test_cancel_snapshot_backfill_unregisters_table_ids() -> Result<()> {
- 
-     let baseline_member_tables = member_table_ids(&mut session).await?;
- 
--    let mut create_session = cluster.start_session();
--    let create_handle = tokio::spawn(async move {
--        create_session.run("set streaming_parallelism = 1;").await?;
--        create_session.run("set backfill_rate_limit = 1;").await?;
--        create_session
--            .run("set streaming_use_snapshot_backfill = true;")
--            .await?;
--        create_session.run("set background_ddl = true;").await?;
--        create_session
--            .run("create materialized view mv as select * from t;")
--            .await
--    });
-+    session
-+        .run("create materialized view mv as select * from t;")
-+        .await?;
- 
-     let running_jobs = wait_jobs_running(&mut session).await?;
-     tracing::info!("running jobs before cancel: {running_jobs}");
--    sleep(Duration::from_secs(2)).await;
- 
-     let member_tables_before_cancel = member_table_ids(&mut session).await?;
-     assert!(
-@@ -629,28 +620,40 @@ async fn test_cancel_snapshot_backfill_unregisters_table_ids() -> Result<()> {
-         .find(|line| !line.trim().is_empty())
-         .and_then(|line| line.split_whitespace().next())
-         .ok_or_else(|| anyhow!("failed to parse job id from show jobs output: {running_jobs}"))?;
++        let new_inserts =
++            change_base_tables(client, &mut rng, &base_tables, &inserts, config).await;
++        inserts.extend(new_inserts);
 +
-+    let fragment_ids = session
-+        .run(format!(
-+            "select fragment_id from rw_catalog.rw_fragments where table_id = {job_id}"
-+        ))
-+        .await?;
-+    assert!(!fragment_ids.is_empty(), "no fragments for job {job_id}");
-+    let fragment_ids = fragment_ids.lines().join(",");
-+
-+    let actor_query =
-+        format!("select * from rw_catalog.rw_actors where fragment_id in ({fragment_ids})");
-+    assert!(
-+        !session.run(&actor_query).await?.is_empty(),
-+        "no actor placements for job {job_id}"
-+    );
-+
-     let cancel_result = session.run(format!("cancel job {job_id};")).await?;
-     assert!(
-         cancel_result.contains(job_id),
-         "unexpected cancel result: {cancel_result}"
-     );
++        for case in &cases {
++            diff_stream_and_batch(client, case).await?;
++        }
+     }
  
-+    let remaining_actors = session.run(&actor_query).await?;
-+    assert!(
-+        remaining_actors.is_empty(),
-+        "cancelled job {job_id} retained actor placements: {remaining_actors}"
-+    );
-+
-     wait_for_jobs_cleared(&mut session).await?;
-     wait_member_table_ids(&mut session, &baseline_member_tables).await?;
- 
-     let member_tables_after_cancel = member_table_ids(&mut session).await?;
-     assert_eq!(member_tables_after_cancel, baseline_member_tables);
- 
--    let create_result = create_handle.await.unwrap();
--    if let Err(err) = create_result {
--        assert!(
--            err.to_string().contains("cancel")
--                || err.to_string().contains("drop")
--                || err.to_string().contains("not found"),
--            "unexpected create mv result after cancel: {err}"
--        );
--    }
--
-     session.run("drop table t;").await?;
+     drop_tables(testdata, client).await;
+     tracing::info!("[EXECUTION SUCCESS]");
      Ok(())
  }
+ 
+-/// Create the tables defined in testdata, along with some mviews.
+-/// Just test number of rows for now.
+-/// TODO(kwannoel): Test row contents as well. That requires us to run a batch query
+-/// with `select * ORDER BY <all columns>`.
+-async fn diff_stream_and_batch(
+-    rng: &mut impl Rng,
+-    mvs_and_base_tables: Vec<Table>,
++/// Insert, update and delete some rows of the base tables. Returns the insert statements.
++async fn change_base_tables(
+     client: &Client,
+-    i: usize,
++    rng: &mut impl Rng,
++    base_tables: &[Table],
++    inserts: &[Statement],
+     config: &Configuration,
+-) -> Result<()> {
+-    // Generate some mviews
+-    let mview_name = format!("stream_{}", i);
+-    let (batch, stream, table) =
+-        differential_sql_gen(rng, mvs_and_base_tables, &mview_name, config)?;
+-    diff_stream_and_batch_with_sqls(client, i, &batch, &stream, &mview_name, &table).await
++) -> Vec<Statement> {
++    // Flush once at the end instead of after every statement to save time.
++    set_variable(client, "RW_IMPLICIT_FLUSH", "FALSE").await;
++    let new_inserts =
++        populate_tables(client, rng, base_tables.to_vec(), ROWS_PER_ROUND, config).await;
++    update_base_tables(client, rng, base_tables, inserts, config).await;
++    client.simple_query("FLUSH").await.unwrap();
++    set_variable(client, "RW_IMPLICIT_FLUSH", "TRUE").await;
++    new_inserts
+ }
+ 
+-async fn diff_stream_and_batch_with_sqls(
++/// Generate a pair of batch and stream queries, and create the mview of the stream query.
++/// Returns `None` if the mview is skipped.
++async fn create_diff_case(
++    rng: &mut impl Rng,
++    mvs_and_base_tables: Vec<Table>,
+     client: &Client,
+-    i: usize,
+-    batch: &str,
+-    stream: &str,
+-    mview_name: &str,
+-    table: &Table,
+-) -> Result<()> {
+-    tracing::info!("[RUN CREATE MVIEW id={}]: {}", i, stream);
+-    let skip_count = run_query(12, client, stream).await?;
++    id: usize,
++    config: &Configuration,
++) -> Result<Option<DiffCase>> {
++    let mview_name = format!("stream_{}", id);
++    let (batch, stream, mview) =
++        differential_sql_gen(rng, mvs_and_base_tables, &mview_name, config)?;
++    tracing::info!("[RUN CREATE MVIEW id={}]: {}", id, stream);
++    let skip_count = run_query(12, client, &stream).await?;
+     if skip_count > 0 {
+-        tracing::info!("[RUN DROP MVIEW id={}]: {}", i, &format_drop_mview(table));
+-        drop_mview_table(table, client).await;
+-        return Ok(());
++        drop_diff_mview(client, id, &mview).await;
++        return Ok(None);
+     }
++    Ok(S
+```
+
+**File**: `src/tests/sqlsmith/src/test_runners/fuzzing.rs` (modified, +2/-8)
+```diff
+@@ -50,7 +50,7 @@ pub async fn generate(
+     count: usize,
+     _outdir: &str,
+     config: &Configuration,
+-    seed: Option<u64>,
++    seed: u64,
+ ) {
+     let timeout_duration = 5;
+ 
+@@ -141,13 +141,7 @@ pub async fn generate(
+ }
+ 
+ /// e2e test runner for sqlsmith
+-pub async fn run(
+-    client: &Client,
+-    testdata: &str,
+-    count: usize,
+-    config: &Configuration,
+-    seed: Option<u64>,
+-) {
++pub async fn run(client: &Client, testdata: &str, count: usize, config: &Configuration, seed: u64) {
+     let mut rng = generate_rng(seed);
+ 
+     set_variable(client, "RW_IMPLICIT_FLUSH", "TRUE").await;
 ```
 
 ---
 
-### Incident Patch 3: `397d48bd` (2026-12-24)
-**Commit Message**: fix(cdc): prevent SQL Server CDC data loss on mid-transaction reader restart (#28483)
+### Incident Patch 2: `7dcc744c` (2026-12-31)
+**Commit Message**: fix(ci): report sqlsmith differential test failures and repair weekly snapshots (#28623)
 
-Co-authored-by: xiaochong <[REDACTED_EMAIL]>
-Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
-Co-authored-by: Xiaochong(Eddy) Wei <[REDACTED_EMAIL]>
+Signed-off-by: Mingzhuo Yin <[REDACTED_EMAIL]>
 
-**File**: `e2e_test/source_inline/cdc/sql_server/sql_server_mid_tx_recovery.slt.serial` (added, +106/-0)
+**File**: `ci/scripts/notify.py` (modified, +3/-2)
 ```diff
-@@ -0,0 +1,106 @@
-+# Restarting the SQL Server CDC reader partway through one upstream transaction
-+# must not skip the rest of that transaction.
-+
-+control substitution on
-+
-+# Recreate the database in case a previous run failed before cleanup.
-+system ok
-+sqlcmd -C -d master -b -Q "
-+    IF DB_ID('mid_tx_db') IS NOT NULL
-+    BEGIN
-+        ALTER DATABASE mid_tx_db SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
-+        DROP DATABASE mid_tx_db;
-+    END;
-+    CREATE DATABASE mid_tx_db;
-+"
-+
-+# Seed 10,000 rows for backfill, then enable CDC to capture subsequent changes.
-+system ok
-+sqlcmd -C -d mid_tx_db -b -Q "
-+    SET NOCOUNT ON;
-+    EXEC sys.sp_cdc_enable_db;
-+    CREATE TABLE dbo.mid_tx (
-+        id INT PRIMARY KEY,
-+        ver INT NOT NULL
-+    );
-+    INSERT INTO dbo.mid_tx (id, ver)
-+    SELECT value, 0
-+    FROM GENERATE_SERIES(1, 10000);
-+    EXEC sys.sp_cdc_enable_table
-+        @source_schema = 'dbo',
-+        @source_name = 'mid_tx',
-+        @role_name = NULL;
-+"
-+
-+# Slow the CDC stream so we can restart the reader mid-update. Backfill has its own limit.
-+statement ok
-+CREATE SOURCE mssql_mid_tx_source WITH (
-+    connector = 'sqlserver-cdc',
-+    hostname = '${SQLCMDSERVER:sqlserver-server}',
-+    port = '${SQLCMDPORT:1433}',
-+    username = '${SQLCMDUSER:SA}',
-+    password = '${SQLCMDPASSWORD}',
-+    database.name = 'mid_tx_db',
-+    source_rate_limit = '100'
-+);
-+
-+# Start backfilling the SQL Server table into RisingWave.
-+statement ok
-+CREATE TABLE rw_mid_tx (
-+    id INT PRIMARY KEY,
-+    ver INT
-+) FROM mssql_mid_tx_source TABLE 'mid_tx_db.dbo.mid_tx';
-+
-+# Wait until all 10,000 rows are visible at version 0.
-+query II retry 60 backoff 1s
-+SELECT COUNT(*), SUM(ver)
-+FROM rw_mid_tx;
-+----
-+10000 0
-+
-+# Update all rows in a single SQL Server transaction.
-+system ok
-+sqlcmd -C -d mid_tx_db -b -Q "UPDATE dbo.mid_tx SET ver = 1;"
-+
-+# Wait until RisingWave has applied some, but not all, of the updates.
-+query T retry 60 backoff 1s
-+SELECT COUNT(*) BETWEEN 1 AND 9999
-+FROM rw_mid_tx
-+WHERE ver = 1;
-+----
-+t
-+
-+# Removing the rate limit restarts the reader from its saved offset.
-+statement ok
-+ALTER SOURCE mssql_mid_tx_source SET SOURCE_RATE_LIMIT TO DEFAULT;
-+
-+# Insert a marker in a later transaction.
-+system ok
-+sqlcmd -C -d mid_tx_db -b -Q "INSERT INTO dbo.mid_tx VALUES (10001, 2);"
-+
-+# Wait for the marker to confirm the reader has moved past the update.
-+query I retry 60 backoff 1s
-+SELECT COUNT(*)
-+FROM rw_mid_tx
-+WHERE id = 10001;
-+----
-+1
-+
-+# Check that the restart didn't skip any updates, even though the marker arrived.
-+query II retry 10 backoff 1s
-+SELECT
-+    COUNT(*) FILTER (WHERE ver = 1),
-+    COUNT(*)
-+FROM rw_mid_tx;
-+----
-+10000 10001
-+
-+# Stop the reader before dropping the upstream database.
-+statement ok
-+DROP SOURCE mssql_mid_tx_source CASCADE;
-+
-+system ok
-+sqlcmd -C -d master -b -Q "
-+    ALTER DATABASE mid_tx_db SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
-+    DROP DATABASE mid_tx_db;
-+"
+@@ -6,6 +6,7 @@
+ 
+ # Add new test keys here.
+ # Add their corresponding owners (by slack username) here.
++# Leave the list empty to report the failure in the channel without mentioning anyone.
+ # NOTE(kwannoel): we may have to migrate to use `slack_user_id`.
+ # I use `slack_username` since it is more readable, but not officially supported in the docs.
+ MAIN_CRON_TEST_MAP = {
+@@ -19,7 +20,7 @@
+     "e2e-test-release-parallel-memory": ["zhi", "Eric"],
+     "e2e-test-release-source": ["bohan", "siyuan"],
+     "e2e-test-release-sink": ["bohan", "siyuan"],
+-    "fuzz-test": ["noelkwan"],
++    "fuzz-test": [],
+     "unit-test": ["zhi", "Eric"],
+     "unit-test-deterministic": ["zhi", "Eric"],
+     "integration-test-deterministic-scale": ["ziqi", "Eric"],
+@@ -48,7 +49,7 @@
+     "run-micro-benchmarks": ["noelkwan"],
+     "upload-micro-benchmarks": ["noelkwan"],
+     "backwards-compat-tests": ["yuchao"],
+-    "sqlsmith-differential-tests": ["noelkwan"],
++    "sqlsmith-differential-tests": [],
+     "backfill-tests": ["noelkwan", "yiming"],
+     "e2e-standalone-binary-tests": ["noelkwan"],
+     "e2e-single-node-binary-tests": ["pin", "peng", "noelkwan"],
 ```
 
-**File**: `java/debezium` (modified, +1/-1)
+**File**: `ci/scripts/sqlsmith-differential-test.sh` (modified, +8/-2)
 ```diff
-@@ -1 +1 @@
--Subproject commit 86e46c01caa04a299456434767bbd9f5ca573ae6
-+Subproject commit 8ba997e31d340644edf1f6771a4623749d5b5976
+@@ -42,10 +42,16 @@ echo "--- e2e, ci-3cn-1fe, build"
+ risedev ci-start ci-3cn-1fe
+ 
+ echo "--- e2e, ci-3cn-1fe, run fuzzing"
+-./target/debug/sqlsmith test \
++# Do not chain `rm` with `&&` here: `set -e` ignores failures on the left side of `&&`.
++if ! ./target/debug/sqlsmith test \
+   --count "$SQLSMITH_COUNT" \
+   --testdata ./src/tests/sqlsmith/tests/testdata \
+-  --differential-testing 1>.risingwave/log/diff.log 2>&1 && rm .risingwave/log/diff.log
++  --differential-testing 1>.risingwave/log/diff.log 2>&1; then
++    echo "Differential testing failed, see the artifact diff.log for the full log"
++    tail -n 50 .risingwave/log/diff.log
++    exit 1
++fi
++rm .risingwave/log/diff.log
+ 
+ # Sqlsmith does not write to stdout, so we need this to ensure buildkite
+ # shows the right timing.
+```
+
+**File**: `ci/workflows/main-cron.yml` (modified, +1/-0)
+```diff
+@@ -902,6 +902,7 @@ steps:
+       - "build"
+     plugins:
+       - docker-compose#v5.5.0: *docker-compose
++      - ./ci/plugins/upload-failure-logs
+     timeout_in_minutes: 40
+     retry: *auto-retry
+ 
+```
+
+**File**: `ci/workflows/pull-request.yml` (modified, +2/-3)
+```diff
+@@ -934,9 +934,8 @@ steps:
+     depends_on:
+       - "build"
+     plugins:
+-      - docker-compose#v5.5.0:
+-          <<: *docker-compose
+-          run: ci-flamegraph-env
++      - docker-compose#v5.5.0: *docker-compose
++      - ./ci/plugins/upload-failure-logs
+     timeout_in_minutes: 40
+     retry: *auto-retry
+ 
+```
+
+**File**: `ci/workflows/sqlsmith-snapshots.yml` (modified, +25/-12)
+```diff
+@@ -1,24 +1,37 @@
+ # Generate Sqlsmith weekly snapshots.
++anchors:
++  - auto-retry: &auto-retry
++      automatic:
++        # Agent terminated because the AWS EC2 spot instance killed by AWS.
++        - signal_reason: agent_stop
++          limit: 3
++        - exit_status: -1
++          signal_reason: none
++          limit: 3
++  - plugins:
++    - docker-compose: &docker-compose
++        run: rw-build-env
++        config: ci/docker-compose.yml
++        mount-buildkite-agent: true
++        # Pass `CI` to the container. Otherwise `cargo llvm-cov` prompts for confirmation and hangs.
++        propagate-environment: true
++
+ steps:
+   - label: "build"
+     command: "ci/scripts/build.sh -p ci-dev"
+     key: "build"
+     plugins:
+-      - docker-compose#v5.5.0:
+-          run: rw-build-env
+-          config: ci/docker-compose.yml
+-          mount-buildkite-agent: true
++      - docker-compose#v5.5.0: *docker-compose
+     timeout_in_minutes: 30
++    retry: *auto-retry
+ 
+   - label: "build (deterministic simulation)"
+     command: "ci/scripts/build-simulation.sh"
+     key: "build-simulation"
+     plugins:
+-      - docker-compose#v5.5.0:
+-          run: rw-build-env
+-          config: ci/docker-compose.yml
+-          mount-buildkite-agent: true
++      - docker-compose#v5.5.0: *docker-compose
+     timeout_in_minutes: 30
++    retry: *auto-retry
+ 
+   - label: "Generate sqlsmith snapshots"
+     command: "ci/scripts/gen-sqlsmith-snapshots.sh"
+@@ -30,9 +43,9 @@ steps:
+           env:
+             GITHUB_TOKEN: github-token
+       - docker-compose#v5.5.0:
+-          run: rw-build-env
+-          config: ci/docker-compose.yml
+-          mount-buildkite-agent: true
++          <<: *docker-compose
+           environment:
+             - GITHUB_TOKEN
+-    timeout_in_minutes: 60
++    # Generation takes up to 30 minutes. Validating the generated queries takes about 20 more.
++    timeout_in_minutes: 90
++    retry: *auto-retry
+```
+
+**File**: `src/tests/sqlsmith/scripts/gen_queries.sh` (modified, +3/-1)
+```diff
+@@ -23,6 +23,8 @@ export TESTS_DIR="src/tests/sqlsmith/tests"
+ export TESTDATA="$TESTS_DIR/testdata"
+ export CRASH_MESSAGE="note: run with \`MADSIM_TEST_SEED=[0-9]*\` environment variable to reproduce this error"
+ export TIME_BOUND="6m"
++# Time limit for generating all query sets. 100 sets take about 15 to 20 minutes in CI.
++export GENERATE_TIME_BOUND="30m"
+ export TEST_NUM_PER_SET=30
+ export E2E_TEST_NUM=64
+ export TIMEOUT_MESSAGE="Query Set timed out"
+@@ -170,7 +172,7 @@ gen_seed() {
+ # runs with all-in-one binary.
+ generate_deterministic() {
+   set +e
+-  gen_seed | timeout 15m parallel --colsep ' ' "
++  gen_seed | timeout "$GENERATE_TIME_BOUND" parallel --colsep ' ' "
+     mkdir -p $OUTDIR/{1}
+     echo '[INFO] Generating For Seed {2}, Query Set {1}'
+     if MADSIM_TEST_SEED={2} timeout 5m $MADSIM_BIN \
+```
+
+**File**: `src/tests/sqlsmith/src/test_runners/fuzzing.rs` (modified, +1/-31)
+```diff
+@@ -14,7 +14,6 @@
+ 
+ //! Provides E2E Test runner functionality.
+ 
+-use risingwave_sqlparser::ast::Statement;
+ use tokio_postgres::Client;
+ 
+ use crate::config::Configuration;
+@@ -173,37 +172,8 @@ pub async fn run(
+         .unwrap();
+     tracing::info!("Created tables");
+ 
+-    // Filter out not-append-only tables.
+-    let updatable_base_tables: Vec<_> = base_tables
+-        .iter()
+-        .filter(|table| !table.is_append_only)
+-        .cloned()
+-        .collect();
+-
+-    // Filter out inserts on not-append-only tables.
+-    let updatable_inserts: Vec<_> = inserts
+-        .iter()
+-        .filter(|stmt| {
+-            if let Statement::Insert { table_name, .. } = stmt {
+-                updatable_base_tables
+-                    .iter()
+-                    .any(|table| table.name == table_name.base_name())
+-            } else {
+-                false
+-            }
+-        })
+-        .cloned()
+-        .collect();
+-
+     // Generate an update for some inserts, on the corresponding table.
+-    update_base_tables(
+-        client,
+-        &mut rng,
+-        &updatable_base_tables,
+-        &updatable_inserts,
+-        config,
+-    )
+-    .await;
++    update_base_tables(client, &mut rng, &base_tables, &inserts, config).await;
+     tracing::info!("Ran updates");
+ 
+     let max_rows_inserted = rows_per_table * base_tables.len();
+```
+
+**File**: `src/tests/sqlsmith/src/test_runners/utils.rs` (modified, +15/-1)
+```diff
+@@ -42,7 +42,21 @@ pub(super) async fn update_base_tables<R: Rng>(
+     inserts: &[Statement],
+     config: &Configuration,
+ ) {
+-    let update_statements = generate_update_statements(rng, base_tables, inserts, config).unwrap();
++    // Append-only tables reject updates and deletes, so skip the rows inserted into them.
++    let updatable_inserts = inserts
++        .iter()
++        .filter(|stmt| {
++            let Statement::Insert { table_name, .. } = stmt else {
++                return false;
++            };
++            base_tables
++                .iter()
++                .any(|table| !table.is_append_only && table.name == table_name.base_name())
++        })
++        .cloned()
++        .collect_vec();
++    let update_statements =
++        generate_update_statements(rng, base_tables, &updatable_inserts, config).unwrap();
+     for update_statement in update_statements {
+         let sql = update_statement.to_string();
+         tracing::info!("[EXECUTING UPDATES]: {}", &sql);
+```
+
+---
+
+### Incident Patch 3: `1604e167` (2026-12-31)
+**Commit Message**: fix(iceberg): scale the scan size together with the rows for a limit (#28649)
+
+Signed-off-by: Mingzhuo Yin <[REDACTED_EMAIL]>
+
+**File**: `src/frontend/src/datafusion/iceberg_executor.rs` (modified, +44/-8)
+```diff
+@@ -207,13 +207,13 @@ impl IcebergScan {
+         );
+         let statistics = tasks
+             .iter()
+-            .map(|tasks| Arc::new(calculate_statistics(tasks.iter(), limit, &arrow_schema)))
+-            .collect();
++            .map(|tasks| calculate_statistics(tasks.iter(), limit, &arrow_schema).map(Arc::new))
++            .collect::<DFResult<_>>()?;
+         let total_statistics = Arc::new(calculate_statistics(
+             scan_tasks.iter(),
+             limit,
+             &arrow_schema,
+-        ));
++        )?);
+         let plan_properties = Arc::new(PlanProperties::new(
+             EquivalenceProperties::new(arrow_schema.clone()),
+             Partitioning::UnknownPartitioning(tasks.len()),
+@@ -395,7 +395,7 @@ fn calculate_statistics<'a>(
+     tasks: impl Iterator<Item = &'a FileScanTask>,
+     limit: Option<usize>,
+     schema: &Schema,
+-) -> Statistics {
++) -> DFResult<Statistics> {
+     let mut num_rows = Precision::Exact(0);
+     let mut total_bytes: usize = 0;
+     for task in tasks {
+@@ -412,16 +412,20 @@ fn calculate_statistics<'a>(
+         num_rows = num_rows.add(&task_rows);
+         total_bytes += task.file_size_in_bytes as usize;
+     }
+-    if let Some(limit) = limit {
+-        num_rows = num_rows.min(&Precision::Exact(limit));
+-    }
+ 
+-    Statistics {
++    let statistics = Statistics {
+         num_rows,
+         // Files are compressed and contain columns and rows that the scan does not return.
+         total_byte_size: Precision::Inexact(total_bytes),
+         column_statistics: Statistics::unknown_column(schema),
++    };
++    if limit.is_none() {
++        return Ok(statistics);
+     }
++    // The size must shrink together with the number of rows. The limit node above the scan does not
++    // scale it again if the scan already reports no more rows than the limit, and DataFusion picks
++    // the build side of a hash join by size.
++    statistics.with_fetch(limit, 0, 1)
+ }
+ 
+ fn pretty_write_vector(f: &mut std::fmt::Formatter<'_>, vec: &[String]) -> std::fmt::Result {
+@@ -434,3 +438,35 @@ fn pretty_write_vector(f: &mut std::fmt::Formatter<'_>, vec: &[String]) -> std::
+     }
+     write!(f, "]")
+ }
++
++#[cfg(test)]
++mod tests {
++    use iceberg::spec::DataFileFormat;
++
++    use super::*;
++
++    #[test]
++    fn test_limit_scales_rows_and_bytes() {
++        let task = FileScanTask::builder()
++            .with_file_size_in_bytes(1 << 20)
++            .with_start(0)
++            .with_length(1 << 20)
++            .with_record_count(Some(512))
++            .with_data_file_path("test.parquet".to_owned())
++            .with_data_file_format(DataFileFormat::Parquet)
++            .with_schema(Arc::new(iceberg::spec::Schema::builder().build().unwrap()))
++            .with_project_field_ids(vec![])
++            .with_case_sensitive(true)
++            .build();
++        let tasks = [task.clone(), task];
++        let schema = Schema::new(vec![Field::new("v", DataType::Utf8, true)]);
++
++        let statistics = calculate_statistics(tasks.iter(), None, &schema).unwrap();
++        assert_eq!(statistics.num_rows, Precision::Exact(1024));
++        assert_eq!(statistics.total_byte_size, Precision::Inexact(2 << 20));
++
++        let statistics = calculate_statistics(tasks.iter(), Some(16), &schema).unwrap();
++        assert_eq!(statistics.num_rows, Precision::Exact(16));
++        assert_eq!(statistics.total_byte_size, Precision::Inexact(32 << 10));
++    }
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #28571** (closed): chore: update version to v3.2.0-rc.2 (@hzxa21)
-- **PR #28570** (2026-12-25): fix(meta): remove stale actor placements after snapshot backfill cancellation (@howenyap)
-- **PR #28564** (2026-12-24): fix(meta): abort dirty pending epochs of Iceberg pk-index sinks on recovery (#28563) (@risingwave-ci)
-- **PR #28563** (2026-12-24): fix(meta): abort dirty pending epochs of Iceberg pk-index sinks on recovery (@silver-ymz)
-- **PR #28560** (2026-12-24): chore(deps): bump walkdir from 2.5.0 to 3.1.0 (@dependabot[bot])
-- **PR #28549** (2026-12-22): ci: retry the remaining tests when their agent is reclaimed (@yuhao-su)
+- **PR #28649** (2026-12-31): fix(iceberg): scale the scan size together with the rows for a limit (@silver-ymz)
+- **PR #28644** (closed): chore: update version to v3.2.0 (@hzxa21)
+- **PR #28631** (2026-12-31): fix(source): avoid double-encoding special characters in s3 or gs url (@maybe-vibe)
+- **PR #28630** (closed): ci: temporarily restore checkout ownership on two broken agents (do not merge) (@silver-ymz)
+- **PR #28629** (2026-12-31): fix(iceberg): do not report exact scan statistics when the reader drops rows (@silver-ymz)
+- **PR #28628** (2026-12-30): ci: keep CDC source test logs under the size limit with a cluster restart (@maybe-vibe)
 
 ---
 
@@ -1812,63 +1988,35 @@ Co-authored-by: Xiaochong(Eddy) Wei <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. pg-cdc): preserve unchanged TOASTed UUID, integer, bigint and date arrays
+## X. test(sqlsmith): cover incremental changes and NULLs with reproducible seeds
 
 **RULE**:
-When implementing operations in `e2e_test/source_inline/cdc/postgres/postgres_toast.slt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in risingwavelabs/risingwave. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/tests/simulation/src/main.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in risingwavelabs/risingwave. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1eab1415`: pg-cdc): preserve unchanged TOASTed UUID, integer, bigint and date arrays. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `412bd795`: test(sqlsmith): cover incremental changes and NULLs with reproducible seeds. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `e2e_test/source_inline/cdc/postgres/postgres_toast.slt`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/tests/simulation/src/main.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# Test PostgreSQL TOAST mechanism with CDC inline
-#
-# In Debezium's default behavior with REPLICA IDENTITY DEFAULT, when updating a non-TOAST column,
-# TOAST columns are replaced with placeholders. In RisingWave, when this situation occurs,
-# the materialized operator reads old values from storage to replace the placeholders.
-# This test file verifies this scenario to ensure TOAST columns are not lost after updates.
-
-control substitution on
-
-statement ok
-drop view if exists expected_toast_arrays;
-
-statement ok
-drop materialized view if exists postgres_toast_mv;
-
-statement ok
-drop table if exists test_postgres_toast;
-
-statement ok
-drop source if exists postgres_toast_source;
-
-# Step 1: Create table with TOAST-able columns in PostgreSQL
-system ok retry 10 backoff 1s
-psql -c "
-    SELECT pg_drop_replication_slot(slot_name)
-    FROM pg_replication_slots
-    WHERE slot_name = 'rw_slot_toast_test' AND database = current_database();
-    DROP PUBLICATION IF EXISTS rw_publication_toast_test;
-    DROP TABLE IF EXISTS test_postgres_toast CASCADE;
-    CREATE EXTENSION IF NOT EXISTS pgcrypto;
-    CREATE EXTENSION IF NOT EXISTS vector;
-    CREATE TABLE test_postgres_toast (
-        id int PRIMAR
+                        seed,
+                        seed,
+                    seed,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+                        Some(seed),
+                        Some(seed),
+                    Some(seed),
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1eab1415` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `412bd795` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

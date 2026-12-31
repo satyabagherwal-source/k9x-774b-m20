@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T17:15:30.946Z",
+  "last_updated": "2026-12-31T17:32:31.570Z",
   "directives": [
     {
       "id": "CD-001",
@@ -204183,11 +204183,11 @@
       "domain_letter": "I"
     },
     {
-      "id": "CD-9PD6",
+      "id": "CD-DEQ9",
       "directive_title": "graph): clear rebuild stale names and skip unchanged resolution sweeps",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-9PD6-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-DEQ9-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-31",
@@ -210924,6 +210924,35 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-FE3063-desktop-move-linux-d-bus-consumers-to-pa.md",
+      "staged_date": "2026-12-31"
+    },
+    {
+      "id": "CD-DCE6",
+      "directive_title": "test(sqlsmith): cover incremental changes and NULLs with reproducible seeds",
+      "source_repo": "risingwavelabs-risingwave-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-DCE6-test-sqlsmith-cover-incremental-changes-and-nulls-with-reproducible-seeds.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-31",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-7419C8",
+      "directive_title": "test(sqlsmith): cover incremental changes and NULLs with reproducible seeds",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "risingwavelabs-risingwave",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-7419C8-test-sqlsmith-cover-incremental-changes-.md",
+      "staged_date": "2026-12-31"
+    },
+    {
+      "id": "CD-REV-0C4D4D",
+      "directive_title": "graph): clear rebuild stale names and skip unchanged resolution sweeps",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-0C4D4D-graph-clear-rebuild-stale-names-and-skip.md",
       "staged_date": "2026-12-31"
     }
   ]

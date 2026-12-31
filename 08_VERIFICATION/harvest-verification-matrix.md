@@ -23146,3 +23146,5 @@
 | `CYCLE-2026-12-31-PROJ-EVOLVE` | `2026-12-31T17:01:24.177Z` | `hf-nex-agi-nex-n2.6` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-I-1B28926F` [Domain I] | Yes (`8a79391b...`) |
 | `CYCLE-20261231-QX8V` | `2026-12-31T17:15:02.479Z` | `maxwell-model/Maxwell-V1-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-maxwell-model-maxwell-v1-flash-learnings.md` | Yes (`ebcd0f41...`) |
 | `CYCLE-20261231-RBDB` | `2026-12-31T17:15:20.783Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16820` | Yes (`8b3dfad1...`) |
+| `CYCLE-20261231-CT2Z` | `2026-12-31T17:32:03.515Z` | `MiniMaxAI/MiniMax-H3-Image-PE` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-image-pe-learnings.md` | Yes (`7b1d0ffe...`) |
+| `CYCLE-20261231-D6JD` | `2026-12-31T17:32:20.953Z` | `risingwavelabs/risingwave` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16821` | Yes (`41eecfb8...`) |

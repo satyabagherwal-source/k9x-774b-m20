@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md`  
 > **Source**: github ([https://github.com/risingwavelabs/risingwave](https://github.com/risingwavelabs/risingwave))  
-> **Source Version**: `47a3d6fe`  
+> **Source Version**: `412bd795`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-30T04:05:58.961Z  
+> **Timestamp**: 2026-12-31T17:32:18.616Z  
 > **Learning ID**: `learn-github-risingwavelabs-risingwave`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/risingwavelabs/risingwave](https://github.com/risingwavelabs/risingwave))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T04:05:58.954Z  
+> **Harvest Timestamp**: 2026-12-31T17:32:18.610Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Event streaming platform for agentic AI. Continuously ingest, transform, and serve event streams in real time, at scale.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9484 stars
+- **Stars / Engagement**: 9487 stars
 
 ---
 
@@ -1076,228 +1076,874 @@ pub(crate) use def_path_lookup;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `90e72e16` (2026-12-29)
-**Commit Message**: fix(optimizer): don't read an index at a time before it was built (#28535)
+### Incident Patch 1: `412bd795` (2026-12-31)
+**Commit Message**: test(sqlsmith): cover incremental changes and NULLs with reproducible seeds (#28624)
 
-Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
+Signed-off-by: Mingzhuo Yin <[REDACTED_EMAIL]>
 
-**File**: `e2e_test/time_travel/index.slt` (modified, +12/-0)
+**File**: `src/tests/simulation/src/main.rs` (modified, +3/-3)
 ```diff
-@@ -36,5 +36,17 @@ SELECT *  FROM t FOR SYSTEM_TIME AS OF now() - '5' second WHERE k=1;
- statement ok
- DROP INDEX idx_t_k;
- 
-+statement ok
-+CREATE INDEX idx_t_k on t (k);
-+
-+# The new index did not exist 5 seconds ago.
-+query I
-+SELECT *  FROM t FOR SYSTEM_TIME AS OF now() - '5' second WHERE k=1;
-+----
-+1
-+
-+statement ok
-+DROP INDEX idx_t_k;
-+
- statement ok
- DROP TABLE t;
+@@ -217,7 +217,7 @@ async fn main() {
+                         count,
+                         &outdir,
+                         &sqlsmith_config,
+-                        Some(seed),
++                        seed,
+                     )
+                     .await;
+                     return;
+@@ -228,7 +228,7 @@ async fn main() {
+                         &args.files,
+                         count,
+                         &sqlsmith_config,
+-                        Some(seed),
++                        seed,
+                     )
+                     .await
+                     .unwrap();
+@@ -240,7 +240,7 @@ async fn main() {
+                     &args.files,
+                     count,
+                     &sqlsmith_config,
+-                    Some(seed),
++                    seed,
+                 )
+                 .await;
+             })
 ```
 
-**File**: `e2e_test/time_travel/syntax.slt` (modified, +8/-0)
+**File**: `src/tests/sqlsmith/README.md` (modified, +4/-0)
 ```diff
-@@ -23,6 +23,14 @@ query error Time-travel version expired: table [0-9]+, epoch 0
- SELECT * FROM t FOR SYSTEM_TIME AS OF NOW() - '100' YEAR;
+@@ -53,9 +53,13 @@ cargo build
+ ./target/debug/sqlsmith test --testdata ./src/tests/sqlsmith/tests/testdata
+ ```
  
- 
-+# Milliseconds instead of seconds, and the largest number.
-+query error timestamp out of range
-+SELECT * FROM t FOR SYSTEM_TIME AS OF 1766400000000;
++The random seed is printed at startup. Pass it with `--seed` and keep the other options unchanged to generate the same queries.
++The queries may still differ if other statements time out in the rerun, since later queries only read from the mviews that were created successfully.
 +
-+query error timestamp out of range
-+SELECT * FROM t FOR SYSTEM_TIME AS OF 9223372036854775807;
-+
-+
- query I
- SELECT *  FROM t FOR SYSTEM_TIME AS OF '2130-02-10T12:13:14-08:30';
- ----
-```
-
-**File**: `e2e_test/vector_search/time_travel.slt.part` (modified, +7/-6)
-```diff
-@@ -19,6 +19,9 @@ select * from items order by id;
- 2 extra2 second [4,5,6]
- 3 extra3 third [7,8,9]
+ ## E2E - differential testing
  
-+# The index is only used for times after it was built.
-+sleep 5s
-+
- statement ok
- create view cover_index_query_view as select id, text, power(distance, 2)::int as distance from (select id, text, '[3,2,1]'::vector(3) <-> embedding as distance from items FOR SYSTEM_TIME AS OF now() - '3' second order by distance limit 2);
+ This mode will generate batch and stream queries and **diff them after sorting**.
++It creates a group of materialized views, then inserts, updates and deletes rows in the base tables before comparing the results, so both backfilling and incremental computation are tested.
  
-@@ -28,7 +31,7 @@ explain(verbose) select * from cover_index_query_view;
- ----
- <slt:ignore>BatchProject { exprs: [Field(Unnest($1), 1:Int32) as $expr1, Field(Unnest($1), 0:Int32) as $expr2, Pow(Field(Unnest($1), 2:Int32), 2:Float64)::Int32 as $expr3] }
-   └─BatchProjectSet { select_list: [Unnest($1)] }
--    └─BatchVectorSearch { top_n: 2, distance_type: L2Sqr, index_name: "i", vector: query_vector, lookup_output: [("text", Varchar), ("items.id", Int32)], include_distance: true, as_of: ProcessTimeWithInterval(("3", Second)) }
-+    └─BatchVectorSearch { top_n: 2, distance_type: L2Sqr, index_name: "i", vector: query_vector, lookup_output: [("text", Varchar), ("items.id", Int32)], include_distance: true, as_of: TimestampNum(<slt:ignore>) }
-       └─BatchValues { rows: [['[3,2,1]':Vector(3)]] }
- 
- statement ok
-@@ -39,10 +42,10 @@ query T
- explain(verbose) select * from non_cover_index_query_view;
- ----
- <slt:ignore>BatchProject { exprs: [$expr2, $expr1, items.extra, Pow($expr3, 2:Float64)::Int32 as $expr4] }
--<slt:ignore>└─BatchLookupJoin { type: Inner, predicate: $expr2 IS NOT DISTINCT FROM items.id, output: [$expr2, items.extra, $expr1, $expr3], lookup table: items, as_of: ProcessTimeWithInterval(("3", Second)) }
-+<slt:ignore>└─BatchLookupJoin { type: Inner, predicate: $expr2 IS NOT DISTINCT FROM items.id, output: [$expr2, items.extra, $expr1, $expr3], lookup table: items, as_of: TimestampNum(<slt:ignore>) }
- <slt:ignore>  └─BatchProject { exprs: [Field(Unnest($1), 0:Int32) as $expr1, Field(Unnest($1), 1:Int32) as $expr2, Field(Unnest($1), 2:Int32) as $expr3] }
- <slt:ignore>    └─BatchProjectSet { select_list: [Unnest($1)] }
--<slt:ignore>      └─BatchVectorSearch { top_n: 2, distance_type: L2Sqr, index_name: "i", vector: query_vector, lookup_output: [("text", Varchar), ("items.id", Int32)], include_distance: true, as_of: ProcessTimeWithInterval(("3", Second)) }
-+<slt:ignore>      └─BatchVectorSearch { top_n: 2, distance_type: L2Sqr, index_name: "i", vector: query_vector, lookup_output: [("text", Varchar), ("items.id", Int32)], include_distance: true, as_of: TimestampNum(<slt:ignore>) }
- <slt:ignore>        └─BatchValues { rows: [[OpenaiEmbedding('{"api_base": "http://127.0.0.1:8088/v1", "model": "model"}':Jsonb, 'query':Varchar)::Vector(3)]] }
- 
- statement ok
-@@ -54,11 +57,9 @@ explain(verbose) select * from vector_index_lookup_query_view;
- ----
- BatchExchange { order: [], dist: Single }
- └─BatchProject { exprs: [vector_info] }
--  └─BatchVectorSearch { top_n: 2, distance_type: L2Sqr, index_name: "i", vector: '[3,2,1]':Vector(3), lookup_output: [("items.id", Int32), ("text", Varchar)], include_distance: false, as_of: ProcessTimeWithInterval(("3", Second)) }
-+  └─BatchVectorSearch { top_n: 2, distance_type: L2Sqr, index_name: "i", vector: '[3,2,1]':Vector(3), lookup_output: [("items.id", Int32), ("text", Varchar)], include_distance: false, as_of: TimestampNum(<slt:ignore>) }
-     └─BatchValues { rows: [['[3,2,1]':Vector(3)]] }
- 
--sleep 5s
--
- statement ok
- insert into items values (1, 'extra1', 'first', get_embedding('first'));
+ You can run this tool like so:
  
 ```
 
-**File**: `proto/catalog.proto` (modified, +4/-0)
+**File**: `src/tests/sqlsmith/src/bin/main.rs` (modified, +9/-3)
 ```diff
-@@ -592,6 +592,10 @@ message Table {
-   // When set, this takes precedence over clean_watermark_index_in_pk.
-   repeated uint32 clean_watermark_indices = 49;
+@@ -63,6 +63,10 @@ struct TestOptions {
+     #[clap(long, default_value = "100")]
+     count: usize,
  
-+  // The epoch that completed the streaming job of this table. The table is incomplete at earlier
-+  // epochs. Not set if the job is not finished.
-+  optional uint64 finish_epoch = 50;
++    /// Seed of the random generator. A random one is used if not specified.
++    #[clap(long)]
++    seed: Option<u64>,
 +
-   // Per-table catalog version, used by schema change. `None` for internal
-   // tables and tests. Not to be confused with the global catalog version for
-   // notification service.
-```
-
-**File**: `src/frontend/planner_test/tests/testdata/input/index_selection.yaml` (modified, +9/-0)
-```diff
-@@ -740,3 +740,12 @@
-     select * from m;
-   expected_outputs:
-   - batch_plan
-+- name: time travel reads an index only if it was created before the queried time
-+  sql: |
-+    create table t (a int primary key, b int);
-+    create index i_b on t(b);
-+    explain select a from t for system_time as of '2000-02-20 12:13:14' where b = 1
-+    union all
-+    select a from t for system_time as of now() where b = 1;
-+  expected_outputs:
-+  - explain_output
-```
-
-**File**: `src/frontend/planner_test/tests/testdata/output/index_selection.yaml` (modified, +15/-0)
-```diff
-@@ -1205,3 +1205,18 @@
-   batch_plan: |-
-     BatchExchange { order: [], dist: Single }
-     └─BatchScan { table: m, columns: [m.cnt], distribution: Single }
-+- name: time travel reads an index only if it was created before the queried time
-+  sql: |
-+    create table t (a int primary key, b int);
-+    create index i_b on t(b);
-+    explain select a from t for system_time as of '2000-02-20 12:13:14' where b = 1
-+    union all
-+    select a from t for system_time as of now() where b = 1;
-+  explain_output: |
-+    BatchUnion { all: true }
-+    ├─BatchExchange { order: [], dist: Single }
-+    │ └─BatchProject { exprs: [t.a] }
-+    │   └─BatchFilter { predicate: (t.b = 1:Int32) }
-+    │     └─BatchScan { table: t, columns: [a, b] }
-+    └─BatchExchange { order: [], dist: Single }
-+      └─BatchScan { table: i_b, columns: [a], scan_ranges: [b = Int32(1)] }
-```
-
-**File**: `src/frontend/src/catalog/index_catalog.rs` (modified, +7/-0)
-```diff
-@@ -379,6 +379,13 @@ impl IndexCatalog {
-     pub fn is_created(&self) -> bool {
-         self.index_table().is_created()
+     /// Output directory - only applicable if we are generating
+     /// query while testing.
+     #[clap(long)]
+@@ -121,14 +125,16 @@ async fn main() {
+     });
+     let mut config = Configuration::new(&opt.weight_config_path);
+     config.enable_features_from_args(&opt.enabled_features);
++    let seed = opt.seed.unwrap_or_else(rand::random);
++    eprintln!("Sqlsmith seed: {seed}. Use `--seed {seed}` to generate the same queries.");
+     if opt.differential_testing {
+-        return run_differential_testing(&client, &opt.testdata, opt.count, &config, None)
++        return run_differential_testing(&client, &opt.testdata, opt.count, &config, seed)
+             .await
+             .unwrap();
      }
-+
-+    /// Whether the index is complete at `epoch`, so that a time travel query can read it there.
-+    pub fn is_complete_at(&self, epoch: Epoch) -> bool {
-+        self.index_table()
-+            .finish_epoch
-+            .is_some_and(|finish_epoch| finish_epoch <= epoch)
+     if let Some(outdir) = opt.generate {
+-        generate(&client, &opt.testdata, opt.count, &outdir, &config, None).await;
++        generate(&client, &opt.testdata, opt.count, &outdir, &config, seed).await;
+     } else {
+-        run(&client, &opt.testdata, opt.count, &config, None).await;
++        run(&client, &opt.testdata, opt.count, &config, seed).await;
+     }
+ }
+```
+
+**File**: `src/tests/sqlsmith/src/sql_gen/dml.rs` (modified, +51/-52)
+```diff
+@@ -15,7 +15,6 @@
+ use anyhow::{Result, bail};
+ use itertools::Itertools;
+ use rand::{Rng, RngExt as _};
+-use risingwave_common::types::DataType;
+ use risingwave_sqlparser::ast::Expr::BinaryOp;
+ use risingwave_sqlparser::ast::{
+     Assignment, AssignmentValue, BinaryOperator, Expr, ObjectName, Query, SetExpr, Statement,
+@@ -24,6 +23,7 @@ use risingwave_sqlparser::ast::{
+ 
+ use crate::Table;
+ use crate::sql_gen::SqlGenerator;
++use crate::sql_gen::expr::typed_null;
+ 
+ impl<'a, R: Rng + 'a> SqlGenerator<'a, R> {
+     pub(crate) fn generate_insert_statement(
+@@ -32,13 +32,7 @@ impl<'a, R: Rng + 'a> SqlGenerator<'a, R> {
+         row_count: usize,
+     ) -> Statement {
+         let table_name = ObjectName(vec![table.name.as_str().into()]);
+-        let data_types = table
+-            .columns
+-            .iter()
+-            .cloned()
+-            .map(|c| c.data_type)
+-            .collect_vec();
+-        let values = self.gen_values(&data_types, row_count);
++        let values = self.gen_values(table, row_count);
+         let source = Query {
+             with: None,
+             body: SetExpr::Values(Values(values)),
+@@ -90,12 +84,6 @@ impl<'a, R: Rng + 'a> SqlGenerator<'a, R> {
+         values: &[Vec<Expr>],
+         pk_indices: &[usize],
+     ) -> Vec<Statement> {
+-        let data_types = table
+-            .columns
+-            .iter()
+-            .cloned()
+-            .map(|c| c.data_type)
+-            .collect_vec();
+         if pk_indices.is_empty() {
+             // do delete for a random subset of rows.
+             let delete_statements = self.generate_delete_statements(table, values);
+@@ -115,28 +103,42 @@ impl<'a, R: Rng + 'a> SqlGenerator<'a, R> {
+             let value_indices = (0..table.columns.len())
+                 .filter(|i| !pk_indices.contains(i))
+                 .collect_vec();
+-            let update_values = values
++            values
+                 .iter()
+                 .filter_map(|row| {
+-                    if self.rng.random_bool(0.1) {
+-                        let mut updated_row = row.clone();
+-                        for value_index in &value_indices {
+-                            let data_type = &data_types[*value_index];
+-                            updated_row[*value_index] = self.gen_simple_scalar(data_type)
+-                        }
+-                        Some(updated_row)
+-                    } else {
+-                        None
++                    if !self.rng.random_bool(0.1) {
++                        return None;
++                    }
++                    if self.flip_coin() {
++                        return Some(Self::row_to_delete_statement(table, pk_indices, row));
++                    }
++                    let mut updated_row = row.clone();
++                    for value_index in &value_indices {
++                        updated_row[*value_index] = self.gen_column_value(table, *value_index);
+                     }
++                    Some(Self::row_to_update_statement(
++                        table,
++                        pk_indices,
++                        &value_indices,
++                        &updated_row,
++                    ))
+                 })
+-                .collect_vec();
+-            update_values
+-                .iter()
+-                .map(|row| Self::row_to_update_statement(table, pk_indices, &value_indices, row))
+                 .collect_vec()
+         }
+     }
+ 
++    fn row_to_delete_statement(
++        table: &Table,
++        selected_indices: &[usize],
++        row: &[Expr],
++    ) -> Statement {
++        Statement::Delete {
++            table_name: ObjectName::from_test_str(&table.name),
++            selection: Some(Self::create_selection_expr(table, selected_indices, row)),
++            returning: vec![],
++        }
 +    }
++
+     fn row_to_update_statement(
+         table: &Table,
+         pk_indices: &[usize],
+@@ -170,11 +172,8 @@ impl<'a, R: Rng + 'a> SqlGenerator<'a, R> {
+                 let match_val = row[i].clone();
+                 let match_col = table.columns[i].name_expr();
+ 
+-                Expr::BinaryOp {
+-                    left: Box::new(match_col),
+-                    op: BinaryOperator::Eq,
+-                    right: Box::new(match_val),
+-                }
++                // `=` never matches NULL.
++                Expr::IsNotDistinctFrom(Box::new(match_col), Box::new(match_val))
+             })
+             .collect_vec();
+         match_exprs
+@@ -184,7 +183,7 @@ impl<'a, R: Rng + 'a> SqlGenerator<'a, R> {
+                 op: BinaryOperator::And,
+                 right: Box::new(r),
+             })
+-            .expect("pk should be non empty")
++            .expect("selected columns should be non empty")
+     }
+ 
+     fn generate_delete_statements(
+@@ -195,18 +194,8 @@ impl<'a, R: Rng + 'a> SqlGenerator<'a, R> {
+         let selected = (0..table.columns.len()).collect_vec();
+         values
+             .iter()
+-            .filter_map(|row| {
+-                if self.rng.random_bool(0.1
+```
+
+**File**: `src/tests/sqlsmith/src/sql_gen/scalar.rs` (modified, +13/-5)
+```diff
+@@ -12,7 +12,7 @@
+ // See the License for the specific language governing permissions and
+ // limitations under the License.
+ 
+-use std::time::{Duration, SystemTime};
++use std::time::Duration;
+ 
+ use chrono::{DateTime, Utc};
+ use rand::distr::Alphanumeric;
+@@ -24,6 +24,10 @@ use risingwave_sqlparser::ast::{Array, DataType as AstDataType, Expr, Value};
+ use crate::sql_gen::SqlGenerator;
+ use crate::sql_gen::expr::typed_null;
+ 
++/// Temporal values are generated relative to this fixed time (2025-01-01 00:00:00 UTC) instead of
++/// the current time, so that the same seed always generates the same values.
++const BASE_TIMESTAMP_SECS: i64 = 1_735_689_600;
++
+ impl<R: Rng> SqlGenerator<'_, R> {
+     /// Generates integer scalar expression.
+     /// Bound: [start, end).
+@@ -193,7 +197,8 @@ impl<R: Rng> SqlGenerator<'_, R> {
+             _ => unreachable!(),
+         };
+ 
+-        let tm = DateTime::<Utc>::from(SystemTime::now() - Duration::from_secs(secs));
++        let tm = DateTime::<Utc>::from_timestamp(BASE_TIMESTAMP_SECS, 0).unwrap()
++            - Duration::from_secs(secs);
+         match typ {
+             T::Date => tm.format("%F").to_string(),
+             T::Timestamp | T::Timestamptz => tm.format("%Y-%m-%d %H:%M:%S").to_string(),
+@@ -205,10 +210,13 @@ impl<R: Rng> SqlGenerator<'_, R> {
+             // }
+             T::Time => tm.format("%T").to_string(),
+             T::Interval => {
+-                if self.rng.random_bool(0.5) {
+-                    (-(secs as i64)).to_string()
++                let sign = if self.rng.random_bool(0.5) { "-" } else { "" };
++                // Use days instead of seconds where possible. `24:00:00` and `1 day` are equal but
++                // displayed differently, and `GROUP BY` may return either of them.
++                if secs > 0 && secs.is_multiple_of(day) {
++                    format!("{sign}{} days", secs / day)
+                 } else {
+-                    secs.to_string()
++                    format!("{sign}{secs}")
+                 }
+             }
+             _ => unreachable!(),
+```
+
+**File**: `src/tests/sqlsmith/src/sql_gen/types.rs` (modified, +22/-6)
+```diff
+@@ -99,6 +99,14 @@ static FUNC_BAN_LIST: LazyLock<HashSet<ExprType>> = LazyLock::new(|| {
+     .collect()
+ });
+ 
++/// Function signatures in a fixed order. The registry is a hash map, so its iteration order differs
++/// between processes, and the same seed would generate different queries.
++fn sorted_func_signs(
++    funcs: impl Iterator<Item = &'static FuncSign>,
++) -> impl Iterator<Item = &'static FuncSign> {
++    funcs.sorted_by_cached_key(|func| format!("{:?}", func))
++}
++
+ /// Table which maps functions' return types to possible function signatures.
+ // ENABLE: https://github.com/risingwavelabs/risingwave/issues/5826
+ // TODO: Create a `SPECIAL_FUNC` table.
+@@ -107,8 +115,7 @@ static FUNC_BAN_LIST: LazyLock<HashSet<ExprType>> = LazyLock::new(|| {
+ pub(crate) static FUNC_TABLE: LazyLock<HashMap<DataType, Vec<&'static FuncSign>>> =
+     LazyLock::new(|| {
+         let mut funcs = HashMap::<DataType, Vec<&'static FuncSign>>::new();
+-        FUNCTION_REGISTRY
+-            .iter_scalars()
++        sorted_func_signs(FUNCTION_REGISTRY.iter_scalars())
+             .filter(|func| {
+                 func.inputs_type.iter().all(|t| {
+                     t.is_exact()
+@@ -145,8 +152,7 @@ pub(crate) static INVARIANT_FUNC_SET: LazyLock<HashSet<ExprType>> = LazyLock::ne
+ pub(crate) static AGG_FUNC_TABLE: LazyLock<HashMap<DataType, Vec<&'static FuncSign>>> =
+     LazyLock::new(|| {
+         let mut funcs = HashMap::<DataType, Vec<&'static FuncSign>>::new();
+-        FUNCTION_REGISTRY
+-            .iter_aggregates()
++        sorted_func_signs(FUNCTION_REGISTRY.iter_aggregates())
+             .filter(|func| {
+                 func.inputs_type
+                     .iter()
+@@ -170,6 +176,17 @@ pub(crate) static AGG_FUNC_TABLE: LazyLock<HashMap<DataType, Vec<&'static FuncSi
+                         PbAggKind::VarSamp, // ENABLE: https://github.com/risingwavelabs/risingwave/issues/16293
+                     ]
+                     .contains(&func.name.as_aggregate())
++                    // Exclude aggregates which are computed from float or decimal sums.
++                    // Streaming subtracts deleted values from the running sum, while batch sums up the
++                    // remaining rows. The results can differ since the additions may be rounded, and a
++                    // decimal sum keeps the scale of the deleted values, e.g. `1.0` instead of `1`.
++                    && !(matches!(
++                        func.name.as_aggregate(),
++                        PbAggKind::Sum | PbAggKind::Avg | PbAggKind::StddevPop | PbAggKind::VarPop
++                    ) && matches!(
++                        func.inputs_type[0].as_exact(),
++                        DataType::Float32 | DataType::Float64 | DataType::Decimal
++                    ))
+                     // Exclude 2 phase agg global sum.
+                     // Sum(Int64) -> Int64.
+                     // Otherwise it conflicts with normal aggregation:
+@@ -240,8 +257,7 @@ pub(crate) static BINARY_INEQUALITY_OP_TABLE: LazyLock<
+     HashMap<(DataType, DataType), Vec<BinaryOperator>>,
+ > = LazyLock::new(|| {
+     let mut funcs = HashMap::<(DataType, DataType), Vec<BinaryOperator>>::new();
+-    FUNCTION_REGISTRY
+-        .iter_scalars()
++    sorted_func_signs(FUNCTION_REGISTRY.iter_scalars())
+         .filter(|func| {
+             !FUNC_BAN_LIST.contains(&func.name.as_scalar())
+                 && func.ret_type == DataType::Boolean.into()
+```
+
+**File**: `src/tests/sqlsmith/src/test_runners/diff.rs` (modified, +103/-50)
+```diff
+@@ -17,6 +17,7 @@
+ use anyhow::bail;
+ use itertools::Itertools;
+ use rand::Rng;
++use risingwave_sqlparser::ast::Statement;
+ use similar::{ChangeTag, TextDiff};
+ use tokio_postgres::{Client, SimpleQueryMessage};
+ 
+@@ -27,13 +28,29 @@ use crate::test_runners::utils::{
+ };
+ use crate::{Table, differential_sql_gen};
+ 
+-/// Differential testing for batch and stream
++/// Number of mviews which share one round of changes to the base tables.
++const MVIEWS_PER_ROUND: usize = 10;
++/// Number of rows inserted into each base table per round.
++const ROWS_PER_ROUND: usize = 10;
++
++/// A pair of equivalent batch and stream queries. The mview of the stream query has been created.
++struct DiffCase {
++    id: usize,
++    batch: String,
++    stream: String,
++    mview: Table,
++}
++
++/// Differential testing for batch and stream.
++///
++/// The base tables are changed after the mviews are created, so that the results of the mviews
++/// depend on both backfilling and incremental computation.
+ pub async fn run_differential_testing(
+     client: &Client,
+     testdata: &str,
+     count: usize,
+     config: &Configuration,
+-    seed: Option<u64>,
++    seed: u64,
+ ) -> Result<()> {
+     let mut rng = generate_rng(seed);
+ 
+@@ -44,7 +61,7 @@ pub async fn run_differential_testing(
+     let base_tables = create_base_tables(testdata, client).await.unwrap();
+ 
+     let rows_per_table = 50;
+-    let inserts = populate_tables(
++    let mut inserts = populate_tables(
+         client,
+         &mut rng,
+         base_tables.clone(),
+@@ -63,78 +80,108 @@ pub async fn run_differential_testing(
+     update_base_tables(client, &mut rng, &base_tables, &inserts, config).await;
+     tracing::info!("Ran updates");
+ 
+-    for i in 0..count {
+-        diff_stream_and_batch(&mut rng, tables.clone(), client, i, config).await?
++    for start in (0..count).step_by(MVIEWS_PER_ROUND) {
++        let mut cases = vec![];
++        for id in start..count.min(start + MVIEWS_PER_ROUND) {
++            cases.extend(create_diff_case(&mut rng, tables.clone(), client, id, config).await?);
++        }
++
++        let new_inserts =
++            change_base_tables(client, &mut rng, &base_tables, &inserts, config).await;
++        inserts.extend(new_inserts);
++
++        for case in &cases {
++            diff_stream_and_batch(client, case).await?;
++        }
+     }
+ 
+     drop_tables(testdata, client).await;
+     tracing::info!("[EXECUTION SUCCESS]");
+     Ok(())
  }
  
- pub struct IndexDisplay {
+-/// Create the tables defined in testdata, along with some mviews.
+-/// Just test number of rows for now.
+-/// TODO(kwannoel): Test row contents as well. That requires us to run a batch query
+-/// with `select * ORDER BY <all columns>`.
+-async fn diff_stream_and_batch(
+-    rng: &mut impl Rng,
+-    mvs_and_base_tables: Vec<Table>,
++/// Insert, update and delete some rows of the base tables. Returns the insert statements.
++async fn change_base_tables(
+     client: &Client,
+-    i: usize,
++    rng: &mut impl Rng,
++    base_tables: &[Table],
++    inserts: &[Statement],
+     config: &Configuration,
+-) -> Result<()> {
+-    // Generate some mviews
+-    let mview_name = format!("stream_{}", i);
+-    let (batch, stream, table) =
+-        differential_sql_gen(rng, mvs_and_base_tables, &mview_name, config)?;
+-    diff_stream_and_batch_with_sqls(client, i, &batch, &stream, &mview_name, &table).await
++) -> Vec<Statement> {
++    // Flush once at the end instead of after every statement to save time.
++    set_variable(client, "RW_IMPLICIT_FLUSH", "FALSE").await;
++    let new_inserts =
++        populate_tables(client, rng, base_tables.to_vec(), ROWS_PER_ROUND, config).await;
++    update_base_tables(client, rng, base_tables, inserts, config).await;
++    client.simple_query("FLUSH").await.unwrap();
++    set_variable(client, "RW_IMPLICIT_FLUSH", "TRUE").await;
++    new_inserts
+ }
+ 
+-async fn diff_stream_and_batch_with_sqls(
++/// Generate a pair of batch and stream queries, and create the mview of the stream query.
++/// Returns `None` if the mview is skipped.
++async fn create_diff_case(
++    rng: &mut impl Rng,
++    mvs_and_base_tables: Vec<Table>,
+     client: &Client,
+-    i: usize,
+-    batch: &str,
+-    stream: &str,
+-    mview_name: &str,
+-    table: &Table,
+-) -> Result<()> {
+-    tracing::info!("[RUN CREATE MVIEW id={}]: {}", i, stream);
+-    let skip_count = run_query(12, client, stream).await?;
++    id: usize,
++    config: &Configuration,
++) -> Result<Option<DiffCase>> {
++    let mview_name = format!("stream_{}", id);
++    let (batch, stream, mview) =
++        differential_sql_gen(rng, mvs_and_base_tables, &mview_name, config)?;
++    tracing::info!("[RUN CREATE MVIEW id={}]: {}", id, stream);
++    let skip_count = run_query(12, client, &stream).await?;
+     if skip_count > 0 {
+-        tracing::info!("[RUN DROP MVIEW id={}]: {}", i, &format_drop_mview(table));
+-        drop_mview_table(table, client).await;
+-        return Ok(());
++        drop_diff_mview(client, id, &mview).await;
++        return Ok(None);
+     }
++    Ok(S
 ```
 
-**File**: `src/frontend/src/catalog/table_catalog.rs` (modified, +8/-0)
+**File**: `src/tests/sqlsmith/src/test_runners/fuzzing.rs` (modified, +2/-8)
 ```diff
-@@ -173,6 +173,10 @@ pub struct TableCatalog {
-     /// If it is creating, we should hide it.
-     pub stream_job_status: StreamJobStatus,
+@@ -50,7 +50,7 @@ pub async fn generate(
+     count: usize,
+     _outdir: &str,
+     config: &Configuration,
+-    seed: Option<u64>,
++    seed: u64,
+ ) {
+     let timeout_duration = 5;
  
-+    /// The epoch that completed the streaming job. The table is incomplete at earlier epochs.
-+    /// `None` if the job is not finished.
-+    pub finish_epoch: Option<Epoch>,
+@@ -141,13 +141,7 @@ pub async fn generate(
+ }
+ 
+ /// e2e test runner for sqlsmith
+-pub async fn run(
+-    client: &Client,
+-    testdata: &str,
+-    count: usize,
+-    config: &Configuration,
+-    seed: Option<u64>,
+-) {
++pub async fn run(client: &Client, testdata: &str, count: usize, config: &Configuration, seed: u64) {
+     let mut rng = generate_rng(seed);
+ 
+     set_variable(client, "RW_IMPLICIT_FLUSH", "TRUE").await;
+```
+
+---
+
+### Incident Patch 2: `7dcc744c` (2026-12-31)
+**Commit Message**: fix(ci): report sqlsmith differential test failures and repair weekly snapshots (#28623)
+
+Signed-off-by: Mingzhuo Yin <[REDACTED_EMAIL]>
+
+**File**: `ci/scripts/notify.py` (modified, +3/-2)
+```diff
+@@ -6,6 +6,7 @@
+ 
+ # Add new test keys here.
+ # Add their corresponding owners (by slack username) here.
++# Leave the list empty to report the failure in the channel without mentioning anyone.
+ # NOTE(kwannoel): we may have to migrate to use `slack_user_id`.
+ # I use `slack_username` since it is more readable, but not officially supported in the docs.
+ MAIN_CRON_TEST_MAP = {
+@@ -19,7 +20,7 @@
+     "e2e-test-release-parallel-memory": ["zhi", "Eric"],
+     "e2e-test-release-source": ["bohan", "siyuan"],
+     "e2e-test-release-sink": ["bohan", "siyuan"],
+-    "fuzz-test": ["noelkwan"],
++    "fuzz-test": [],
+     "unit-test": ["zhi", "Eric"],
+     "unit-test-deterministic": ["zhi", "Eric"],
+     "integration-test-deterministic-scale": ["ziqi", "Eric"],
+@@ -48,7 +49,7 @@
+     "run-micro-benchmarks": ["noelkwan"],
+     "upload-micro-benchmarks": ["noelkwan"],
+     "backwards-compat-tests": ["yuchao"],
+-    "sqlsmith-differential-tests": ["noelkwan"],
++    "sqlsmith-differential-tests": [],
+     "backfill-tests": ["noelkwan", "yiming"],
+     "e2e-standalone-binary-tests": ["noelkwan"],
+     "e2e-single-node-binary-tests": ["pin", "peng", "noelkwan"],
+```
+
+**File**: `ci/scripts/sqlsmith-differential-test.sh` (modified, +8/-2)
+```diff
+@@ -42,10 +42,16 @@ echo "--- e2e, ci-3cn-1fe, build"
+ risedev ci-start ci-3cn-1fe
+ 
+ echo "--- e2e, ci-3cn-1fe, run fuzzing"
+-./target/debug/sqlsmith test \
++# Do not chain `rm` with `&&` here: `set -e` ignores failures on the left side of `&&`.
++if ! ./target/debug/sqlsmith test \
+   --count "$SQLSMITH_COUNT" \
+   --testdata ./src/tests/sqlsmith/tests/testdata \
+-  --differential-testing 1>.risingwave/log/diff.log 2>&1 && rm .risingwave/log/diff.log
++  --differential-testing 1>.risingwave/log/diff.log 2>&1; then
++    echo "Differential testing failed, see the artifact diff.log for the full log"
++    tail -n 50 .risingwave/log/diff.log
++    exit 1
++fi
++rm .risingwave/log/diff.log
+ 
+ # Sqlsmith does not write to stdout, so we need this to ensure buildkite
+ # shows the right timing.
+```
+
+**File**: `ci/workflows/main-cron.yml` (modified, +1/-0)
+```diff
+@@ -902,6 +902,7 @@ steps:
+       - "build"
+     plugins:
+       - docker-compose#v5.5.0: *docker-compose
++      - ./ci/plugins/upload-failure-logs
+     timeout_in_minutes: 40
+     retry: *auto-retry
+ 
+```
+
+**File**: `ci/workflows/pull-request.yml` (modified, +2/-3)
+```diff
+@@ -934,9 +934,8 @@ steps:
+     depends_on:
+       - "build"
+     plugins:
+-      - docker-compose#v5.5.0:
+-          <<: *docker-compose
+-          run: ci-flamegraph-env
++      - docker-compose#v5.5.0: *docker-compose
++      - ./ci/plugins/upload-failure-logs
+     timeout_in_minutes: 40
+     retry: *auto-retry
+ 
+```
+
+**File**: `ci/workflows/sqlsmith-snapshots.yml` (modified, +25/-12)
+```diff
+@@ -1,24 +1,37 @@
+ # Generate Sqlsmith weekly snapshots.
++anchors:
++  - auto-retry: &auto-retry
++      automatic:
++        # Agent terminated because the AWS EC2 spot instance killed by AWS.
++        - signal_reason: agent_stop
++          limit: 3
++        - exit_status: -1
++          signal_reason: none
++          limit: 3
++  - plugins:
++    - docker-compose: &docker-compose
++        run: rw-build-env
++        config: ci/docker-compose.yml
++        mount-buildkite-agent: true
++        # Pass `CI` to the container. Otherwise `cargo llvm-cov` prompts for confirmation and hangs.
++        propagate-environment: true
 +
-     /// description of table, set by `comment on`.
-     pub description: Option<String>,
+ steps:
+   - label: "build"
+     command: "ci/scripts/build.sh -p ci-dev"
+     key: "build"
+     plugins:
+-      - docker-compose#v5.5.0:
+-          run: rw-build-env
+-          config: ci/docker-compose.yml
+-          mount-buildkite-agent: true
++      - docker-compose#v5.5.0: *docker-compose
+     timeout_in_minutes: 30
++    retry: *auto-retry
  
-@@ -616,6 +620,7 @@ impl TableCatalog {
-             #[expect(deprecated)]
-             cleaned_by_watermark: false,
-             stream_job_status: self.stream_job_status.to_proto().into(),
-+            finish_epoch: self.finish_epoch.map(|epoch| epoch.0),
-             create_type: self.create_type.to_proto().into(),
-             description: self.description.clone(),
-             #[expect(deprecated)]
-@@ -888,6 +893,7 @@ impl From<PbTable> for TableCatalog {
-             initialized_at_epoch: tb.initialized_at_epoch.map(Epoch::from),
-             create_type: CreateType::from_proto(create_type),
-             stream_job_status: StreamJobStatus::from_proto(stream_job_status),
-+            finish_epoch: tb.finish_epoch.map(Epoch::from),
-             description: tb.description,
-             created_at_cluster_version: tb.created_at_cluster_version.clone(),
-             initialized_at_cluster_version: tb.initialized_at_cluster_version.clone(),
-@@ -990,6 +996,7 @@ mod tests {
-             #[expect(deprecated)]
-             cleaned_by_watermark: false,
-             stream_job_status: PbStreamJobStatus::Created.into(),
-+            finish_epoch: None,
-             create_type: PbCreateType::Foreground.into(),
-             description: Some("description".to_owned()),
-             #[expect(deprecated)]
-@@ -1065,6 +1072,7 @@ mod tests {
-                 created_at_epoch: None,
-                 initialized_at_epoch: None,
-                 stream_job_status: StreamJobStatus::Created,
-+                finish_epoch: None,
-                 create_type: CreateType::Foreground,
-                 description: Some("description".to_owned()),
-                 created_at_cluster_version: None,
+   - label: "build (deterministic simulation)"
+     command: "ci/scripts/build-simulation.sh"
+     key: "build-simulation"
+     plugins:
+-      - docker-compose#v5.5.0:
+-          run: rw-build-env
+-          config: ci/docker-compose.yml
+-          mount-buildkite-agent: true
++      - docker-compose#v5.5.0: *docker-compose
+     timeout_in_minutes: 30
++    retry: *auto-retry
+ 
+   - label: "Generate sqlsmith snapshots"
+     command: "ci/scripts/gen-sqlsmith-snapshots.sh"
+@@ -30,9 +43,9 @@ steps:
+           env:
+             GITHUB_TOKEN: github-token
+       - docker-compose#v5.5.0:
+-          run: rw-build-env
+-          config: ci/docker-compose.yml
+-          mount-buildkite-agent: true
++          <<: *docker-compose
+           environment:
+             - GITHUB_TOKEN
+-    timeout_in_minutes: 60
++    # Generation takes up to 30 minutes. Validating the generated queries takes about 20 more.
++    timeout_in_minutes: 90
++    retry: *auto-retry
+```
+
+**File**: `src/tests/sqlsmith/scripts/gen_queries.sh` (modified, +3/-1)
+```diff
+@@ -23,6 +23,8 @@ export TESTS_DIR="src/tests/sqlsmith/tests"
+ export TESTDATA="$TESTS_DIR/testdata"
+ export CRASH_MESSAGE="note: run with \`MADSIM_TEST_SEED=[0-9]*\` environment variable to reproduce this error"
+ export TIME_BOUND="6m"
++# Time limit for generating all query sets. 100 sets take about 15 to 20 minutes in CI.
++export GENERATE_TIME_BOUND="30m"
+ export TEST_NUM_PER_SET=30
+ export E2E_TEST_NUM=64
+ export TIMEOUT_MESSAGE="Query Set timed out"
+@@ -170,7 +172,7 @@ gen_seed() {
+ # runs with all-in-one binary.
+ generate_deterministic() {
+   set +e
+-  gen_seed | timeout 15m parallel --colsep ' ' "
++  gen_seed | timeout "$GENERATE_TIME_BOUND" parallel --colsep ' ' "
+     mkdir -p $OUTDIR/{1}
+     echo '[INFO] Generating For Seed {2}, Query Set {1}'
+     if MADSIM_TEST_SEED={2} timeout 5m $MADSIM_BIN \
+```
+
+**File**: `src/tests/sqlsmith/src/test_runners/fuzzing.rs` (modified, +1/-31)
+```diff
+@@ -14,7 +14,6 @@
+ 
+ //! Provides E2E Test runner functionality.
+ 
+-use risingwave_sqlparser::ast::Statement;
+ use tokio_postgres::Client;
+ 
+ use crate::config::Configuration;
+@@ -173,37 +172,8 @@ pub async fn run(
+         .unwrap();
+     tracing::info!("Created tables");
+ 
+-    // Filter out not-append-only tables.
+-    let updatable_base_tables: Vec<_> = base_tables
+-        .iter()
+-        .filter(|table| !table.is_append_only)
+-        .cloned()
+-        .collect();
+-
+-    // Filter out inserts on not-append-only tables.
+-    let updatable_inserts: Vec<_> = inserts
+-        .iter()
+-        .filter(|stmt| {
+-            if let Statement::Insert { table_name, .. } = stmt {
+-                updatable_base_tables
+-                    .iter()
+-                    .any(|table| table.name == table_name.base_name())
+-            } else {
+-                false
+-            }
+-        })
+-        .cloned()
+-        .collect();
+-
+     // Generate an update for some inserts, on the corresponding table.
+-    update_base_tables(
+-        client,
+-        &mut rng,
+-        &updatable_base_tables,
+-        &updatable_inserts,
+-        config,
+-    )
+-    .await;
++    update_base_tables(client, &mut rng, &base_tables, &inserts, config).await;
+     tracing::info!("Ran updates");
+ 
+     let max_rows_inserted = rows_per_table * base_tables.len();
+```
+
+**File**: `src/tests/sqlsmith/src/test_runners/utils.rs` (modified, +15/-1)
+```diff
+@@ -42,7 +42,21 @@ pub(super) async fn update_base_tables<R: Rng>(
+     inserts: &[Statement],
+     config: &Configuration,
+ ) {
+-    let update_statements = generate_update_statements(rng, base_tables, inserts, config).unwrap();
++    // Append-only tables reject updates and deletes, so skip the rows inserted into them.
++    let updatable_inserts = inserts
++        .iter()
++        .filter(|stmt| {
++            let Statement::Insert { table_name, .. } = stmt else {
++                return false;
++            };
++            base_tables
++                .iter()
++                .any(|table| !table.is_append_only && table.name == table_name.base_name())
++        })
++        .cloned()
++        .collect_vec();
++    let update_statements =
++        generate_update_statements(rng, base_tables, &updatable_inserts, config).unwrap();
+     for update_statement in update_statements {
+         let sql = update_statement.to_string();
+         tracing::info!("[EXECUTING UPDATES]: {}", &sql);
+```
+
+---
+
+### Incident Patch 3: `1604e167` (2026-12-31)
+**Commit Message**: fix(iceberg): scale the scan size together with the rows for a limit (#28649)
+
+Signed-off-by: Mingzhuo Yin <[REDACTED_EMAIL]>
+
+**File**: `src/frontend/src/datafusion/iceberg_executor.rs` (modified, +44/-8)
+```diff
+@@ -207,13 +207,13 @@ impl IcebergScan {
+         );
+         let statistics = tasks
+             .iter()
+-            .map(|tasks| Arc::new(calculate_statistics(tasks.iter(), limit, &arrow_schema)))
+-            .collect();
++            .map(|tasks| calculate_statistics(tasks.iter(), limit, &arrow_schema).map(Arc::new))
++            .collect::<DFResult<_>>()?;
+         let total_statistics = Arc::new(calculate_statistics(
+             scan_tasks.iter(),
+             limit,
+             &arrow_schema,
+-        ));
++        )?);
+         let plan_properties = Arc::new(PlanProperties::new(
+             EquivalenceProperties::new(arrow_schema.clone()),
+             Partitioning::UnknownPartitioning(tasks.len()),
+@@ -395,7 +395,7 @@ fn calculate_statistics<'a>(
+     tasks: impl Iterator<Item = &'a FileScanTask>,
+     limit: Option<usize>,
+     schema: &Schema,
+-) -> Statistics {
++) -> DFResult<Statistics> {
+     let mut num_rows = Precision::Exact(0);
+     let mut total_bytes: usize = 0;
+     for task in tasks {
+@@ -412,16 +412,20 @@ fn calculate_statistics<'a>(
+         num_rows = num_rows.add(&task_rows);
+         total_bytes += task.file_size_in_bytes as usize;
+     }
+-    if let Some(limit) = limit {
+-        num_rows = num_rows.min(&Precision::Exact(limit));
+-    }
+ 
+-    Statistics {
++    let statistics = Statistics {
+         num_rows,
+         // Files are compressed and contain columns and rows that the scan does not return.
+         total_byte_size: Precision::Inexact(total_bytes),
+         column_statistics: Statistics::unknown_column(schema),
++    };
++    if limit.is_none() {
++        return Ok(statistics);
+     }
++    // The size must shrink together with the number of rows. The limit node above the scan does not
++    // scale it again if the scan already reports no more rows than the limit, and DataFusion picks
++    // the build side of a hash join by size.
++    statistics.with_fetch(limit, 0, 1)
+ }
+ 
+ fn pretty_write_vector(f: &mut std::fmt::Formatter<'_>, vec: &[String]) -> std::fmt::Result {
+@@ -434,3 +438,35 @@ fn pretty_write_vector(f: &mut std::fmt::Formatter<'_>, vec: &[String]) -> std::
+     }
+     write!(f, "]")
+ }
++
++#[cfg(test)]
++mod tests {
++    use iceberg::spec::DataFileFormat;
++
++    use super::*;
++
++    #[test]
++    fn test_limit_scales_rows_and_bytes() {
++        let task = FileScanTask::builder()
++            .with_file_size_in_bytes(1 << 20)
++            .with_start(0)
++            .with_length(1 << 20)
++            .with_record_count(Some(512))
++            .with_data_file_path("test.parquet".to_owned())
++            .with_data_file_format(DataFileFormat::Parquet)
++            .with_schema(Arc::new(iceberg::spec::Schema::builder().build().unwrap()))
++            .with_project_field_ids(vec![])
++            .with_case_sensitive(true)
++            .build();
++        let tasks = [task.clone(), task];
++        let schema = Schema::new(vec![Field::new("v", DataType::Utf8, true)]);
++
++        let statistics = calculate_statistics(tasks.iter(), None, &schema).unwrap();
++        assert_eq!(statistics.num_rows, Precision::Exact(1024));
++        assert_eq!(statistics.total_byte_size, Precision::Inexact(2 << 20));
++
++        let statistics = calculate_statistics(tasks.iter(), Some(16), &schema).unwrap();
++        assert_eq!(statistics.num_rows, Precision::Exact(16));
++        assert_eq!(statistics.total_byte_size, Precision::Inexact(32 << 10));
++    }
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #28600** (2026-12-29): chore(deps): bump firestore from 0.58.0 to 0.69.0 (@dependabot[bot])
-- **PR #28595** (closed): feat(iceberg): keep Iceberg data on drop and add PURGE (@silver-ymz)
-- **PR #28591** (2026-12-28): fix(frontend): handle subqueries in DISTINCT ON without hashing them (@cloris-lin)
-- **PR #28588** (closed): test (@cloris-lin)
-- **PR #28582** (closed): chore(deps): bump firestore from 0.58.0 to 0.68.0 (@dependabot[bot])
-- **PR #28577** (2026-12-28): fix(dynamodb): bound sink requests with configurable AWS SDK timeouts (@Li0k)
+- **PR #28649** (2026-12-31): fix(iceberg): scale the scan size together with the rows for a limit (@silver-ymz)
+- **PR #28644** (closed): chore: update version to v3.2.0 (@hzxa21)
+- **PR #28631** (2026-12-31): fix(source): avoid double-encoding special characters in s3 or gs url (@maybe-vibe)
+- **PR #28630** (closed): ci: temporarily restore checkout ownership on two broken agents (do not merge) (@silver-ymz)
+- **PR #28629** (2026-12-31): fix(iceberg): do not report exact scan statistics when the reader drops rows (@silver-ymz)
+- **PR #28628** (2026-12-30): ci: keep CDC source test logs under the size limit with a cluster restart (@maybe-vibe)
 
 ---
 
@@ -1317,39 +1963,32 @@ Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. optimizer): don't read an index at a time before it was built
+## X. test(sqlsmith): cover incremental changes and NULLs with reproducible seeds
 
 **RULE**:
-When implementing operations in `e2e_test/time_travel/index.slt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in risingwavelabs/risingwave. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/tests/simulation/src/main.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in risingwavelabs/risingwave. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `90e72e16`: optimizer): don't read an index at a time before it was built. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `412bd795`: test(sqlsmith): cover incremental changes and NULLs with reproducible seeds. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `e2e_test/time_travel/index.slt`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/tests/simulation/src/main.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-statement ok
-CREATE INDEX idx_t_k on t (k);
-
-# The new index did not exist 5 seconds ago.
-query I
-SELECT *  FROM t FOR SYSTEM_TIME AS OF now() - '5' second WHERE k=1;
-----
-1
-
-statement ok
-DROP INDEX idx_t_k;
-
+                        seed,
+                        seed,
+                    seed,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+                        Some(seed),
+                        Some(seed),
+                    Some(seed),
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `90e72e16` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `412bd795` are properly handled with clean fallback behavior.

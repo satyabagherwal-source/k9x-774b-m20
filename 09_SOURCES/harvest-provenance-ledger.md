@@ -23179,3 +23179,5 @@ Every entry in this ledger must capture:
 | `learn-dom-i-1b28926f` | `project://hf-nex-agi-nex-n2.6` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-nex-agi-nex-n2.6-learnings.md` | 2026-12-31T17:01:24.177Z |
 | `learn-huggingface-maxwell-model-maxwell-v1-flash` | `https://huggingface.co/maxwell-model/Maxwell-V1-Flash` | `hf-maxwell` | Multi-dimensional audit evidence | 2026-12-31T17:15:02.484Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `b0d69074` | Multi-dimensional audit evidence | 2026-12-31T17:15:20.788Z |
+| `learn-huggingface-minimaxai-minimax-h3-image-pe` | `https://huggingface.co/MiniMaxAI/MiniMax-H3-Image-PE` | `hf-minimax` | Multi-dimensional audit evidence | 2026-12-31T17:32:03.523Z |
+| `learn-github-risingwavelabs-risingwave` | `https://github.com/risingwavelabs/risingwave` | `412bd795` | Multi-dimensional audit evidence | 2026-12-31T17:32:20.962Z |

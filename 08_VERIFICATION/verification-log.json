@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261229-D633",
-    "timestamp": "2026-12-29T17:01:00.304Z",
-    "repository": "sozercan/kaset",
-    "learningId": "learn-github-sozercan-kaset",
-    "contentHash": "823b8606049d1d0e143a7b09b0d194f31755430533154c9465e5af1105757c8f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-DDP5",
-    "timestamp": "2026-12-29T17:01:10.169Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "a062f49761354a8604a3b14113e4e4470843205bcf9e586f5bbaaadef8891981",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261229-Y687",
     "timestamp": "2026-12-29T17:17:20.263Z",
     "repository": "ynqa/jnv",
@@ -7490,6 +7460,36 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "8b3dfad1e31acc84a3f5d299948b7dc4614ed5b35b2ebadb4974156c8025e8d6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-CT2Z",
+    "timestamp": "2026-12-31T17:32:03.515Z",
+    "repository": "MiniMaxAI/MiniMax-H3-Image-PE",
+    "learningId": "learn-huggingface-minimaxai-minimax-h3-image-pe",
+    "contentHash": "7b1d0ffebe7944db3c0b850ab3424e48ff91480dfd9be7cc00e97745e173e363",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-D6JD",
+    "timestamp": "2026-12-31T17:32:20.953Z",
+    "repository": "risingwavelabs/risingwave",
+    "learningId": "learn-github-risingwavelabs-risingwave",
+    "contentHash": "41eecfb88f5e36362375b3c67540f635b6813aeba940f87cc6f8e6936bba424a",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
