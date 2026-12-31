@@ -97,8 +97,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-31T21:48:25.106Z",
-    "lastVerified": "2026-12-31T21:48:25.106Z",
+    "lastChecked": "2026-12-31T22:02:58.341Z",
+    "lastVerified": "2026-12-31T22:02:58.341Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -149,9 +149,9 @@
   "bitnami-sealed-secrets": {
     "name": "sealed-secrets",
     "officialUrl": "https://github.com/bitnami/sealed-secrets",
-    "lastChecked": "2026-12-30T14:15:35.657Z",
+    "lastChecked": "2026-12-31T22:02:50.821Z",
     "revisionIdentifier": "53625dfe",
-    "lastVerified": "2026-12-30T14:15:35.657Z"
+    "lastVerified": "2026-12-31T22:02:50.821Z"
   },
   "microsoft-security-101": {
     "name": "Security-101",
@@ -182,8 +182,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-31T21:00:52.616Z",
-    "lastVerified": "2026-12-31T21:00:52.616Z",
+    "lastChecked": "2026-12-31T22:02:58.333Z",
+    "lastVerified": "2026-12-31T22:02:58.333Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1645,8 +1645,8 @@
     "officialUrl": "https://github.com/zama-ai/tfhe-rs",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-31T14:04:21.077Z",
-    "lastVerified": "2026-12-31T14:04:21.077Z",
+    "lastChecked": "2026-12-31T22:02:53.487Z",
+    "lastVerified": "2026-12-31T22:02:53.487Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zama-ai-tfhe-rs",
@@ -5048,9 +5048,9 @@
   "skytable-skytable": {
     "name": "skytable",
     "officialUrl": "https://github.com/skytable/skytable",
-    "lastChecked": "2026-12-30T08:41:39.316Z",
+    "lastChecked": "2026-12-31T22:02:55.786Z",
     "revisionIdentifier": "b5e93bbc",
-    "lastVerified": "2026-12-30T08:41:39.316Z"
+    "lastVerified": "2026-12-31T22:02:55.786Z"
   },
   "xiaochangxu-avbox": {
     "name": "XiaochangXu/AVBox",
@@ -7235,9 +7235,9 @@
   "jetbrains-kotlinconf-app": {
     "name": "kotlinconf-app",
     "officialUrl": "https://github.com/JetBrains/kotlinconf-app",
-    "lastChecked": "2026-12-27T20:35:23.819Z",
+    "lastChecked": "2026-12-31T22:02:48.485Z",
     "revisionIdentifier": "2e543d69",
-    "lastVerified": "2026-12-27T20:35:23.819Z"
+    "lastVerified": "2026-12-31T22:02:48.485Z"
   },
   "dosco-deeporg": {
     "name": "dosco/deeporg",
@@ -7606,9 +7606,9 @@
   "railwayapp-nixpacks": {
     "name": "nixpacks",
     "officialUrl": "https://github.com/railwayapp/nixpacks",
-    "lastChecked": "2026-12-29T22:34:49.527Z",
+    "lastChecked": "2026-12-31T22:02:43.332Z",
     "revisionIdentifier": "144b4f9a",
-    "lastVerified": "2026-12-29T22:34:49.527Z"
+    "lastVerified": "2026-12-31T22:02:43.332Z"
   },
   "hf-autotrust-gev-26b-decide-nvfp4": {
     "name": "autotrust/GEV-26B-Decide-NVFP4",
@@ -15028,6 +15028,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-cloudflare-clairic",
     "contentHash": "d6c333864bcda62683e017b056aabf8c9962ff34d3d712dd94e614dce90c50bc",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-harness-hub-qwen3.8-27b-opencode-adapted": {
+    "name": "harness-hub/Qwen3.8-27B-opencode-adapted",
+    "officialUrl": "https://huggingface.co/harness-hub/Qwen3.8-27B-opencode-adapted",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-31T22:02:46.091Z",
+    "lastVerified": "2026-12-31T22:02:46.091Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-harness-hub-qwen3-8-27b-opencode-adapted",
+    "contentHash": "d7daba98713cb8264d538abb2b58909c0717b948d5f35651b7d8f567e59fbf5a",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

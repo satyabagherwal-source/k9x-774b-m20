@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T21:48:31.752Z",
+  "last_updated": "2026-12-31T22:03:03.177Z",
   "total_records": 5126,
   "domains": {
     "A": {
@@ -30113,8 +30113,8 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-zulip-zulip-learnings-human-need-intelligence-zulip-zulip-learnings-core-invaria.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "4e1ada9daa9ca7a31ef4b15cf3d2f1aa13a52ab5feef4cc6ce54ac2df16e4a59",
-      "created_at": "2026-12-31T12:47:52.461Z"
+      "content_hash": "eb354cf63c065e05d04e1d421ca6e8044b444e8c16e5a9c9a75f8602439884ef",
+      "created_at": "2026-12-31T22:03:03.177Z"
     },
     "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants",
@@ -38682,8 +38682,8 @@
       "title": "Research & Knowledge Intelligence: harness-hub/Qwen3.8-27B-opencode-adapted Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-harness-hub-qwen3-8-27b-opencode-adapted-research-knowledge-intelligence-harn.md",
       "repository": "harness-hub/Qwen3.8-27B-opencode-adapted",
-      "content_hash": "7fa8fc5e99e920a2d3e28d3c7b06923883d620336fd5a42aac183d6629603896",
-      "created_at": "2026-12-17T16:44:44.739Z"
+      "content_hash": "f4f8f71ce5014142afef477b66b6ddbe34e3fc7921e32039f388dc35ec6ed288",
+      "created_at": "2026-12-31T22:02:47.551Z"
     },
     "DOM-D-04A5E986": {
       "record_id": "DOM-D-04A5E986",
@@ -38733,8 +38733,8 @@
       "title": "Research & Knowledge Intelligence: hf-harness-hub-qwen3.8-27b-opencode-adapted-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-harness-hub-qwen3-8-27b-opencode-adapted-learnings-research-knowledge-intelli.md",
       "repository": "hf-harness-hub-qwen3.8-27b-opencode-adapted-learnings",
-      "content_hash": "749fbc6854ab9e09508cd22c6765eef073de438baa8e4ad46508cca73e214d15",
-      "created_at": "2026-12-17T16:44:57.015Z"
+      "content_hash": "04784b5b709c637faecf944adfa7e6f7ba57d91b4556c54905c5b91b8fdc03c2",
+      "created_at": "2026-12-31T22:02:59.057Z"
     },
     "DOM-D-19E80851": {
       "record_id": "DOM-D-19E80851",
@@ -86222,8 +86222,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "37adf84922cb6e0daff0e36164b146faaed8f94343e2f1971df9b287e4acd570",
-      "created_at": "2026-12-31T20:45:58.152Z"
+      "content_hash": "65ca2c50aee00cf6ffeb1757d6d9e3a8e39ca694e92ee0e98dd0e91c4b513b25",
+      "created_at": "2026-12-31T22:03:00.973Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",

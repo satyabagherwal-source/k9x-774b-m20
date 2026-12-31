@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-31T21:48:32.590Z",
+  "last_updated": "2026-12-31T22:03:03.801Z",
   "total_verified_learnings": 9462,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "486532fd7929ad38635d74df2cbdbdcce85c04ff37a00924bd56b921d86872cd",
+      "content_hash": "5534b630e52e962ee6c969c9488d1f3eb764b5407c35cbfa4be6499754fb6a32",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T12:47:53.384Z"
+      "persisted_at": "2026-12-31T22:03:03.801Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "a24290c60be993b85992fe724c336c12f8581166442adf2b4f1ad8c17f833469",
+      "content_hash": "1133071479bb4ae944ea1bd34b60bbc3bd072f337ca3422ad783f8a0c992070d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T20:45:58.618Z"
+      "persisted_at": "2026-12-31T22:03:01.299Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -300826,9 +300826,9 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "4e1ada9daa9ca7a31ef4b15cf3d2f1aa13a52ab5feef4cc6ce54ac2df16e4a59",
+      "content_hash": "eb354cf63c065e05d04e1d421ca6e8044b444e8c16e5a9c9a75f8602439884ef",
       "domain_letter": "A",
-      "persisted_at": "2026-12-31T12:47:52.461Z"
+      "persisted_at": "2026-12-31T22:03:03.177Z"
     },
     "candidate_directive-mito2-wait-for-a-stopped-region-s-checkpoint-before-reopening-it": {
       "item_id": "candidate_directive-mito2-wait-for-a-stopped-region-s-checkpoint-before-reopening-it",
@@ -334738,7 +334738,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/harness-hub/Qwen3.8-27B-opencode-adapted",
       "source_version": "hf-harness-hub-qwen3.8-27b-opencode-adapted",
-      "content_hash": "8ed8f84de1ff48a40f61b0ad35e9bfe1bbcd81736bb2e787bcf46175a06d717d",
+      "content_hash": "d7daba98713cb8264d538abb2b58909c0717b948d5f35651b7d8f567e59fbf5a",
       "dossier_path": "07_PROJECT_LEARNING/hf-harness-hub-qwen3.8-27b-opencode-adapted-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-harness-hub-qwen3.8-27b-opencode-adapted-learnings.md",
       "promoted_rules": [],
@@ -334747,7 +334747,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T16:44:43.972Z",
+      "verified_at": "2026-12-31T22:02:46.716Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -334764,9 +334764,9 @@
       "title": "Research & Knowledge Intelligence: harness-hub/Qwen3.8-27B-opencode-adapted Core Invariants",
       "repository": "harness-hub/Qwen3.8-27B-opencode-adapted",
       "source_version": "hf-harness-hub-qwen3.8-27b-opencode-adapted",
-      "content_hash": "7fa8fc5e99e920a2d3e28d3c7b06923883d620336fd5a42aac183d6629603896",
+      "content_hash": "f4f8f71ce5014142afef477b66b6ddbe34e3fc7921e32039f388dc35ec6ed288",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T16:44:44.739Z"
+      "persisted_at": "2026-12-31T22:02:47.551Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-harness-hub-qwen3-8-27b-opencode-adapted-lear": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-harness-hub-qwen3-8-27b-opencode-adapted-lear",
@@ -334776,9 +334776,9 @@
       "title": "Research & Knowledge Intelligence: hf-harness-hub-qwen3.8-27b-opencode-adapted-learnings Core Invariants",
       "repository": "hf-harness-hub-qwen3.8-27b-opencode-adapted-learnings",
       "source_version": "HEAD",
-      "content_hash": "749fbc6854ab9e09508cd22c6765eef073de438baa8e4ad46508cca73e214d15",
+      "content_hash": "04784b5b709c637faecf944adfa7e6f7ba57d91b4556c54905c5b91b8fdc03c2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T16:44:57.015Z"
+      "persisted_at": "2026-12-31T22:02:59.057Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-tencent-hy4-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-tencent-hy4-learnings-core-invariants",
@@ -477081,9 +477081,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "955a6b9491fec84e8954ec80d6e93c5dcfd7da8cb91a1e95345935cec57c2bba",
+      "content_hash": "f65e3571520fcc7e33175b3e800a6590227f5ba61330349c2301e63e980f2524",
       "domain_letter": "A",
-      "persisted_at": "2026-12-31T12:47:52.958Z"
+      "persisted_at": "2026-12-31T22:03:03.503Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -573676,9 +573676,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "37adf84922cb6e0daff0e36164b146faaed8f94343e2f1971df9b287e4acd570",
+      "content_hash": "65ca2c50aee00cf6ffeb1757d6d9e3a8e39ca694e92ee0e98dd0e91c4b513b25",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T20:45:58.152Z"
+      "persisted_at": "2026-12-31T22:03:00.973Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -606317,13 +606317,13 @@
       "item_id": "candidate_directive-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-A60L-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-194T-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
       "title": "desktop): move Linux D-Bus consumers to patched zbus 5.19.1",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "a45265dd924e613fd0c9d87469f1dc8ced9aff382f286d9b0067bb397e9dc7ab",
+      "content_hash": "8fa7f56df014305ab64b22a15821810d988e53882f11a024c9f7c3dbc467fa5a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T20:45:57.622Z"
+      "persisted_at": "2026-12-31T22:03:00.606Z"
     },
     "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -607801,13 +607801,13 @@
       "item_id": "candidate_directive-triage-bot-fix-crash-on-inline-comments-without-a-user",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-7C0W-triage-bot-fix-crash-on-inline-comments-without-a-user.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-1ATZ-triage-bot-fix-crash-on-inline-comments-without-a-user.md",
       "title": "triage-bot: Fix crash on inline comments without a user.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "eaf7dd7d20acbb2659fbda744711f78cbe367161ca7e979ed4efee901a485db8",
+      "content_hash": "f8d39648dcd765f8b26df8d9e74b1518029c49e6542142e410123eed85e51274",
       "domain_letter": "A",
-      "persisted_at": "2026-12-31T12:47:51.968Z"
+      "persisted_at": "2026-12-31T22:03:02.808Z"
     },
     "rule-16669": {
       "learning_id": "rule-16669",

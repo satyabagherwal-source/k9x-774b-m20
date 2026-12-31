@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261229-XBXS",
-    "timestamp": "2026-12-29T21:00:37.936Z",
-    "repository": "QwikDev/qwik",
-    "learningId": "learn-github-qwikdev-qwik",
-    "contentHash": "d6e39663108c8430a1ffd8958d037277c8d8312b49bf6c664a3996e1a591c300",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261229-XK62",
     "timestamp": "2026-12-29T21:00:48.602Z",
     "repository": "NucleoidAI/Nucleoid",
@@ -7492,6 +7477,21 @@
     "contentHash": "dc520ec4d2fd095b5c45bc6a3f60d643fb487ddd0cbda89a8d9561f13aae3307",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-0YQK",
+    "timestamp": "2026-12-31T22:02:47.132Z",
+    "repository": "harness-hub/Qwen3.8-27B-opencode-adapted",
+    "learningId": "learn-huggingface-harness-hub-qwen3-8-27b-opencode-adapted",
+    "contentHash": "d7daba98713cb8264d538abb2b58909c0717b948d5f35651b7d8f567e59fbf5a",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

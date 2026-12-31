@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-31T21:48:20.585Z",
+  "last_updated": "2026-12-31T22:02:47.149Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -19642,14 +19642,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-harness-hub-qwen3-8-27b-opencode-adapted",
-      "content_hash": "8ed8f84de1ff48a40f61b0ad35e9bfe1bbcd81736bb2e787bcf46175a06d717d",
-      "verified_at": "2026-12-17T16:44:44.381Z",
+      "content_hash": "d7daba98713cb8264d538abb2b58909c0717b948d5f35651b7d8f567e59fbf5a",
+      "verified_at": "2026-12-31T22:02:47.148Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T16:44:44.381Z"
+      "last_updated": "2026-12-31T22:02:47.148Z"
     },
     "itsdecodingai/llm-twin-course": {
       "repository": "itsdecodingai/llm-twin-course",

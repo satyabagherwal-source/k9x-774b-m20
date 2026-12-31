@@ -23192,3 +23192,4 @@
 | `CYCLE-20261231-VYL2` | `2026-12-31T21:30:54.038Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16843` | Yes (`0f9a872b...`) |
 | `CYCLE-20261231-HZP9` | `2026-12-31T21:48:01.917Z` | `Cloudflare/clairic` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-cloudflare-clairic-learnings.md` | Yes (`d6c33386...`) |
 | `CYCLE-20261231-IE37` | `2026-12-31T21:48:20.563Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16844` | Yes (`dc520ec4...`) |
+| `CYCLE-20261231-0YQK` | `2026-12-31T22:02:47.132Z` | `harness-hub/Qwen3.8-27B-opencode-adapted` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-harness-hub-qwen3.8-27b-opencode-adapted-learnings.md` | Yes (`d7daba98...`) |
