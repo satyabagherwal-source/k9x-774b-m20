@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T14:18:09.272Z",
+  "last_updated": "2026-12-31T14:35:33.302Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-31T12:47:50.532Z",
@@ -363,7 +363,7 @@
       "staged_for_review": 1
     },
     "matrixorigin-matrixone-learnings.md": {
-      "processed_at": "2026-12-30T01:13:54.179Z",
+      "processed_at": "2026-12-31T14:35:31.698Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2618,7 +2618,7 @@
       "staged_for_review": 1
     },
     "hf-higurashi-ai-haru-4b-learnings.md": {
-      "processed_at": "2026-12-23T07:31:35.500Z",
+      "processed_at": "2026-12-31T14:35:30.795Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -3478,7 +3478,7 @@
       "staged_for_review": 1
     },
     "kubearmor-kubearmor-learnings.md": {
-      "processed_at": "2026-12-29T13:39:46.014Z",
+      "processed_at": "2026-12-31T14:35:27.777Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5558,7 +5558,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 15078,
+  "total_dossiers_evaluated": 15081,
   "total_canonical_promoted": 1314,
-  "total_staged_for_review": 11181
+  "total_staged_for_review": 11183
 }

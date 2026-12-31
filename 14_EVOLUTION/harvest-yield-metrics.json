@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T14:17:25.279Z",
-  "total_cycles_completed": 21666,
-  "total_learnings_persisted": 21666,
-  "total_rules_promoted": 18168,
+  "last_updated": "2026-12-31T14:35:23.523Z",
+  "total_cycles_completed": 21669,
+  "total_learnings_persisted": 21669,
+  "total_rules_promoted": 18170,
   "history": [
-    {
-      "timestamp": "2026-12-30T18:30:20.326Z",
-      "repository": "MariaDB/server",
-      "learningId": "learn-github-mariadb-server",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T18:30:21.501Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T18:47:06.733Z",
-      "repository": "zeromicro/go-zero",
-      "learningId": "learn-github-zeromicro-go-zero",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-30T18:47:09.078Z",
       "repository": "freenet/freenet-core",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-31T14:17:25.279Z",
       "repository": "react-native-webrtc/react-native-webrtc",
       "learningId": "learn-github-react-native-webrtc-react-native-webrtc",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T14:35:08.652Z",
+      "repository": "higurashi-ai/Haru-4B",
+      "learningId": "learn-huggingface-higurashi-ai-haru-4b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T14:35:10.210Z",
+      "repository": "kubearmor/KubeArmor",
+      "learningId": "learn-github-kubearmor-kubearmor",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T14:35:23.523Z",
+      "repository": "matrixorigin/matrixone",
+      "learningId": "learn-github-matrixorigin-matrixone",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

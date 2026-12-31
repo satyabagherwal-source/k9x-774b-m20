@@ -3173,10 +3173,10 @@
     "repository": "matrixorigin/matrixone",
     "platform": "github",
     "sourceUrl": "https://github.com/matrixorigin/matrixone",
-    "sourceVersion": "f466a985",
+    "sourceVersion": "69bf822f",
     "license": "Apache-2.0",
-    "contentHash": "fb01902faf50c0daff5af1da7fa8e4087db6f6a963e5a907ceb4a7d46073b9d7",
-    "lastHarvestedAt": "2026-12-30T01:13:45.961Z",
+    "contentHash": "d5a522964afbdb074b3291f7b7fd982cf5497461e5ae959bac00e8636e3bc68f",
+    "lastHarvestedAt": "2026-12-31T14:35:23.515Z",
     "learningId": "learn-github-matrixorigin-matrixone"
   },
   "fallow-rs-fallow": {
@@ -6093,10 +6093,10 @@
     "repository": "kubearmor/KubeArmor",
     "platform": "github",
     "sourceUrl": "https://github.com/kubearmor/KubeArmor",
-    "sourceVersion": "42dbcb0e",
+    "sourceVersion": "ad331ec9",
     "license": "Apache-2.0",
-    "contentHash": "7c48628ce8753e14e2d6729a08945cd40b4372d590edad3118abbded5112c5d3",
-    "lastHarvestedAt": "2026-12-29T13:39:27.560Z",
+    "contentHash": "8fbcd322baa888d31a96852d684654f88b20ce606719a6d729ab62d116e21b53",
+    "lastHarvestedAt": "2026-12-31T14:35:10.203Z",
     "learningId": "learn-github-kubearmor-kubearmor"
   },
   "callstack-agent-device": {
@@ -12575,8 +12575,8 @@
     "sourceUrl": "https://huggingface.co/higurashi-ai/Haru-4B",
     "sourceVersion": "hf-higurashi-ai-haru-4b",
     "license": "Open-Source",
-    "contentHash": "dfa41a105b325791f3ff411bf74ff43825fbd7cdd238ae9f8bbf57168a840624",
-    "lastHarvestedAt": "2026-12-23T07:31:13.729Z",
+    "contentHash": "094b8eb84758ce6a4101532bf77a42502b3f644cc8c1e8ed16fe6f7a0e2edc78",
+    "lastHarvestedAt": "2026-12-31T14:35:08.645Z",
     "learningId": "learn-huggingface-higurashi-ai-haru-4b"
   },
   "jithin-sabu-purge-app": {

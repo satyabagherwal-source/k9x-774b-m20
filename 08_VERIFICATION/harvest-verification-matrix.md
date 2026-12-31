@@ -23116,3 +23116,6 @@
 | `CYCLE-20261231-EDYD` | `2026-12-31T14:17:19.909Z` | `u-root/u-root` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16799` | Yes (`69c1467f...`) |
 | `CYCLE-20261231-EI37` | `2026-12-31T14:17:25.267Z` | `react-native-webrtc/react-native-webrtc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16800` | Yes (`664a0119...`) |
 | `CYCLE-2026-12-31-PROJ-EVOLVE` | `2026-12-31T14:18:02.816Z` | `react-native-webrtc-react-native-webrtc` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-39B8E695` [Domain H] | Yes (`3c7fa9db...`) |
+| `CYCLE-20261231-1AL9` | `2026-12-31T14:35:08.637Z` | `higurashi-ai/Haru-4B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-higurashi-ai-haru-4b-learnings.md` | Yes (`094b8eb8...`) |
+| `CYCLE-20261231-1BSK` | `2026-12-31T14:35:10.196Z` | `kubearmor/KubeArmor` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16801` | Yes (`8fbcd322...`) |
+| `CYCLE-20261231-1M2C` | `2026-12-31T14:35:23.508Z` | `matrixorigin/matrixone` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16802` | Yes (`d5a52296...`) |

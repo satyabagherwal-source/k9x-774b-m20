@@ -23149,3 +23149,6 @@ Every entry in this ledger must capture:
 | `learn-github-u-root-u-root` | `https://github.com/u-root/u-root` | `e6b78b41` | Multi-dimensional audit evidence | 2026-12-31T14:17:19.914Z |
 | `learn-github-react-native-webrtc-react-native-webrtc` | `https://github.com/react-native-webrtc/react-native-webrtc` | `619fe758` | Multi-dimensional audit evidence | 2026-12-31T14:17:25.272Z |
 | `learn-dom-h-39b8e695` | `project://react-native-webrtc-react-native-webrtc` | `619fe758` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-native-webrtc-react-native-webrtc-learnings.md` | 2026-12-31T14:18:02.816Z |
+| `learn-huggingface-higurashi-ai-haru-4b` | `https://huggingface.co/higurashi-ai/Haru-4B` | `hf-higuras` | Multi-dimensional audit evidence | 2026-12-31T14:35:08.645Z |
+| `learn-github-kubearmor-kubearmor` | `https://github.com/kubearmor/KubeArmor` | `ad331ec9` | Multi-dimensional audit evidence | 2026-12-31T14:35:10.203Z |
+| `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `69bf822f` | Multi-dimensional audit evidence | 2026-12-31T14:35:23.515Z |

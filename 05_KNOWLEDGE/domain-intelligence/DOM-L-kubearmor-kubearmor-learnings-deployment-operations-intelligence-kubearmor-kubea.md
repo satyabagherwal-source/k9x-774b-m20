@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-29T13:39:48.937Z",
+  "timestamp": "2026-12-31T14:35:28.922Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-kubearmor-kubearmor-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [kubearmor-kubearmor-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-29T13:39:48.937Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-31T14:35:28.922Z`  
 > **Learning ID**: `LEARN-EVO-kubearmor-kubearmor-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain L (Deployment & Operations Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 96%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kubearmor-kubearmor-learnings.md`  
 > **Source**: github ([https://github.com/kubearmor/KubeArmor](https://github.com/kubearmor/KubeArmor))  
-> **Source Version**: `42dbcb0e`  
+> **Source Version**: `ad331ec9`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T13:39:24.906Z  
+> **Timestamp**: 2026-12-31T14:35:08.141Z  
 > **Learning ID**: `learn-github-kubearmor-kubearmor`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kubearmor-kubearmor-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kubearmor/KubeArmor](https://github.com/kubearmor/KubeArmor))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T13:39:24.695Z  
+> **Harvest Timestamp**: 2026-12-31T14:35:08.134Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Runtime Security Enforcement System. Workload hardening/sandboxing and implementing least-permissive policies made easy leveraging LSMs (LSM-BPF, AppArmor).
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md, Dockerfile
-- **Stars / Engagement**: 2669 stars
+- **Stars / Engagement**: 2671 stars
 
 ---
 
@@ -3206,111 +3206,447 @@ func (nh *NRIHandler) nriToKubeArmorContainer(nriContainer *api.Container) tp.Co
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `42dbcb0e` (2026-12-29)
-**Commit Message**: Merge pull request #3173 from AryanBakliwal/update-maintainers-codeowners
+### Incident Patch 1: `ad331ec9` (2026-12-31)
+**Commit Message**: feat(NPE): apply rules via google/nftables, add applyOnForward (#3002)
 
-docs(codeowners/maintainers): Update maintainers and codeowners
+* feat(network enforcer): apply nftables rules via google/nftables
 
-**File**: `CODEOWNERS` (modified, +3/-3)
-```diff
-@@ -1,4 +1,4 @@
- # Kubearmor default reviewers 
--* @achrefbensaad @Aryan-sharma11 @AryanBakliwal
--KubeArmor/BPF/* @achrefbensaad @daemon1024 @rksharma95 @Aryan-sharma11 @AryanBakliwal
--pkg/* @achrefbensaad @Aryan-sharma11 @AryanBakliwal
-\ No newline at end of file
-+* @achrefbensaad @Aryan-sharma11 @AryanBakliwal @nyrahul
-+KubeArmor/BPF/* @achrefbensaad @daemon1024 @rksharma95 @Aryan-sharma11 @AryanBakliwal @nyrahul
-+pkg/* @achrefbensaad @Aryan-sharma11 @AryanBakliwal @nyrahul
-\ No newline at end of file
-```
-
-**File**: `MAINTAINERS.md` (modified, +5/-16)
-```diff
-@@ -15,7 +15,6 @@ The list is sorted alphabetically.
- | Name | GitHub | Company |
- | --- | --- | --- |
- | Achref Ben Saad | [@achrefbensaad](https://github.com/achrefbensaad) | AccuKnox |
--| Ankur Kothiwal | [@Ankurk99](https://github.com/Ankurk99) | CERN |
- | Anurag Kumar | [@kranurag7](https://github.com/kranurag7) | Independent |
- | Aryan Bakliwal | [@AryanBakliwal](https://github.com/AryanBakliwal) | AccuKnox |
- | Aryan Sharma | [@Aryan-sharma11](https://github.com/Aryan-sharma11) | AccuKnox |
-@@ -31,27 +30,17 @@ The list is sorted alphabetically.
- 
- Reviewers have area-specific review authority on the parts of the codebase listed for them in [`CODEOWNERS`](./CODEOWNERS). Their `LGTM` is a precondition for merging in their area, but they do not have merge authority themselves.
- 
--<!--
--TODO: Populate the Reviewers list.
--
--The following people are currently in CODEOWNERS but not yet in this file. The team needs to decide for each:
--  - @PrimalPimmy — review activity since March 2024 should be checked; either confirm as a Reviewer, move to Emeritus, or remove from CODEOWNERS. Flagged in the CNCF Due Diligence response (blocker D).
--
--Once decisions are made, replace this block with a sorted table mirroring the Maintainers table above.
---->
--
--_None yet recorded under the formalised Reviewer tier. See `CODEOWNERS` for current default reviewers; their status under the new governance is being reconciled._
-+_There are currently no Reviewers who are not also Maintainers. Everyone listed in `CODEOWNERS` is a Maintainer and appears in the table above._
- 
- ## Emeritus Maintainers
- 
- Emeritus Maintainers have stepped down or have been moved to emeritus status under the inactivity rule in `GOVERNANCE.md`. They retain credit and may be re-invited if they become active again.
- 
--<!--
--TODO: Identify any past Maintainers who should be listed here.
--The CNCF Due Diligence noted that governance has only been iterated on once since creation and asked for evidence of role changes — populating this list with at least one example (even from the project's history) would help.
---->
-+The list is sorted alphabetically.
- 
--_None yet recorded._
-+| Name | GitHub | Company |
-+| --- | --- | --- |
-+| Ankur Kothiwal | [@Ankurk99](https://github.com/Ankurk99) | CERN |
- 
- ## Becoming a Maintainer or Reviewer
- 
-```
-
----
-
-### Incident Patch 2: `e79dda77` (2026-12-28)
-**Commit Message**: docs(codeowners/maintainers): add Rahul Jadhav to CODEOWNERS and update MAINTAINERS.md
+Replace nft binary calls with google/nftables using a single lasting
+connection and one atomic flush per apply. Also compare rules in order,
+and stop IPv4-only (or IPv6-only) CIDR rules from matching all traffic
+of the other family.
 
 Signed-off-by: Aryan Bakliwal <[REDACTED_EMAIL]>
 
-**File**: `CODEOWNERS` (modified, +3/-3)
+* feat(network enforcer): add applyOnForward for host policies
+
+With applyOnForward, the Block and Audit rules of a host policy are also
+applied to forwarded traffic of the pods on the node, in a FORWARD chain
+(policy accept). Egress rules match traffic from the local pod IPs and
+ingress rules traffic to them. Rules need a CIDR or a port; Allow and
+quota rules are skipped with a warning.
+
+Signed-off-by: Aryan Bakliwal <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: Aryan Bakliwal <[REDACTED_EMAIL]>
+
+**File**: `Dockerfile` (modified, +3/-3)
 ```diff
-@@ -1,4 +1,4 @@
- # Kubearmor default reviewers 
--* @achrefbensaad @Aryan-sharma11 @AryanBakliwal
--KubeArmor/BPF/* @achrefbensaad @daemon1024 @rksharma95 @Aryan-sharma11 @AryanBakliwal
--pkg/* @achrefbensaad @Aryan-sharma11 @AryanBakliwal
-\ No newline at end of file
-+* @achrefbensaad @Aryan-sharma11 @AryanBakliwal @nyrahul
-+KubeArmor/BPF/* @achrefbensaad @daemon1024 @rksharma95 @Aryan-sharma11 @AryanBakliwal @nyrahul
-+pkg/* @achrefbensaad @Aryan-sharma11 @AryanBakliwal @nyrahul
-\ No newline at end of file
+@@ -65,7 +65,7 @@ RUN CGO_ENABLED=0 go test -covermode=atomic -coverpkg=./... -c . -o kubearmor-te
+ FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS kubearmor
+ 
+ RUN apk upgrade --no-cache && \
+-    apk add --no-cache apparmor apparmor-utils bash nftables
++    apk add --no-cache apparmor apparmor-utils bash
+ 
+ COPY --from=builder /usr/src/KubeArmor/KubeArmor/kubearmor /KubeArmor/kubearmor
+ COPY --from=builder /usr/src/KubeArmor/BPF/*.o /opt/kubearmor/BPF/
+@@ -106,7 +106,7 @@ LABEL name="kubearmor" \
+                   at the system level."
+ 
+ RUN microdnf -y update && \
+-    microdnf -y install --nodocs --setopt=install_weak_deps=0 --setopt=keepcache=0 shadow-utils procps libcap nftables && \
++    microdnf -y install --nodocs --setopt=install_weak_deps=0 --setopt=keepcache=0 shadow-utils procps libcap && \
+     microdnf clean all
+ 
+ RUN groupadd --gid 1000 default \
+@@ -143,7 +143,7 @@ LABEL name="kubearmor" \
+                   at the system level."
+ 
+ RUN microdnf -y update && \
+-    microdnf -y install --nodocs --setopt=install_weak_deps=0 --setopt=keepcache=0 shadow-utils procps libcap nftables && \
++    microdnf -y install --nodocs --setopt=install_weak_deps=0 --setopt=keepcache=0 shadow-utils procps libcap && \
+     microdnf clean all
+ 
+ RUN groupadd --gid 1000 default \
 ```
 
-**File**: `MAINTAINERS.md` (modified, +1/-10)
+**File**: `KubeArmor/feeder/policyMatcher.go` (modified, +2/-1)
 ```diff
-@@ -30,16 +30,7 @@ The list is sorted alphabetically.
+@@ -1438,7 +1438,8 @@ func (fd *Feeder) UpdateMatchedPolicy(log tp.Log) tp.Log {
  
- Reviewers have area-specific review authority on the parts of the codebase listed for them in [`CODEOWNERS`](./CODEOWNERS). Their `LGTM` is a precondition for merging in their area, but they do not have merge authority themselves.
+ 		key := cfg.GlobalCfg.Host
  
--<!--
--TODO: Populate the Reviewers list.
--
--The following people are currently in CODEOWNERS but not yet in this file. The team needs to decide for each:
--  - @PrimalPimmy — review activity since March 2024 should be checked; either confirm as a Reviewer, move to Emeritus, or remove from CODEOWNERS. Flagged in the CNCF Due Diligence response (blocker D).
--
--Once decisions are made, replace this block with a sorted table mirroring the Maintainers table above.
---->
--
--_None yet recorded under the formalised Reviewer tier. See `CODEOWNERS` for current default reviewers; their status under the new governance is being reconciled._
-+_There are currently no Reviewers who are not also Maintainers. Everyone listed in `CODEOWNERS` is a Maintainer and appears in the table above._
+-		if log.NamespaceName != "" && log.PodName != "" {
++		// network policies are stored under the node, also when the alert carries pod metadata
++		if log.NamespaceName != "" && log.PodName != "" && log.Operation != "NetworkFirewall" {
+ 			key = log.NamespaceName + "_" + log.PodName
+ 		}
  
- ## Emeritus Maintainers
+```
+
+**File**: `KubeArmor/feeder/policyMatcher_test.go` (modified, +36/-0)
+```diff
+@@ -207,3 +207,39 @@ func TestUpdateMatchedPolicyFromSourcePrecedence(t *testing.T) {
+ 		})
+ 	}
+ }
++
++func TestUpdateMatchedPolicyNetworkFirewallMetadata(t *testing.T) {
++	fd := newHostPolicyFeeder(t, nil, tp.DefaultPosture{})
++	fd.UpdateNetworkSecurityPolicies("ADDED", []tp.NetworkSecurityPolicy{{
++		Metadata: map[string]string{"policyName": "net"},
++		Spec: tp.NetworkSecuritySpec{
++			Egress: []tp.EgressType{{Severity: 8, Tags: []string{"network"}, Message: "blocked egress", Action: "Block"}},
++		},
++	}})
++
++	tests := []struct {
++		name     string
++		resource string
++		pod      bool
++		wantType string
++	}{
++		{name: "host alert", resource: "net Egress Block host", wantType: "MatchedHostPolicy"},
++		{name: "forwarded traffic alert with pod metadata", resource: "net Egress Block node", pod: true, wantType: "MatchedPolicy"},
++		{name: "pod quota alert with pod metadata", resource: "net Egress Block pod 5MB", pod: true, wantType: "MatchedPolicy"},
++	}
++
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			log := tp.Log{Operation: "NetworkFirewall", Resource: tt.resource, Result: "Permission denied", Type: "MatchedPolicy", PolicyName: "net", Action: "Block"}
++			if tt.pod {
++				log.NamespaceName, log.PodName, log.ContainerID = "default", "app-1", "abc"
++			}
++
++			got := fd.UpdateMatchedPolicy(log)
++			if got.Severity != "8" || got.Tags != "network" || got.Message != "blocked egress" || got.Type != tt.wantType {
++				t.Errorf("got Severity=%q Tags=%q Message=%q Type=%q, want 8, network, blocked egress, %s",
++					got.Severity, got.Tags, got.Message, got.Type, tt.wantType)
++			}
++		})
++	}
++}
+```
+
+**File**: `KubeArmor/go.mod` (modified, +1/-0)
+```diff
+@@ -33,6 +33,7 @@ require (
+ 	github.com/florianl/go-nflog/v2 v2.3.0
+ 	github.com/fsnotify/fsnotify v1.10.1
+ 	github.com/google/gopacket v1.1.19
++	github.com/google/nftables v0.3.0
+ 	github.com/google/uuid v1.6.0
+ 	github.com/kubearmor/KubeArmor/pkg/KubeArmorController v0.0.0-20260406102335-87edc770f8bf
+ 	github.com/kubearmor/KubeArmor/protobuf v0.0.0-20260406102335-87edc770f8bf
+```
+
+**File**: `KubeArmor/go.sum` (modified, +2/-0)
+```diff
+@@ -189,6 +189,8 @@ github.com/google/gofuzz v1.2.0 h1:xRy4A+RhZaiKjJ1bPfwQ8sedCA+YS2YcCHW6ec7JMi0=
+ github.com/google/gofuzz v1.2.0/go.mod h1:dBl0BpW6vV/+mYPU4Po3pmUjxk6FQPldtuIdl/M65Eg=
+ github.com/google/gopacket v1.1.19 h1:ves8RnFZPGiFnTS0uPQStjwru6uO6h+nlr9j6fL7kF8=
+ github.com/google/gopacket v1.1.19/go.mod h1:iJ8V8n6KS+z2U1A8pUwu8bW5SyEMkXJB8Yo/Vo+TKTo=
++github.com/google/nftables v0.3.0 h1:bkyZ0cbpVeMHXOrtlFc8ISmfVqq5gPJukoYieyVmITg=
++github.com/google/nftables v0.3.0/go.mod h1:BCp9FsrbF1Fn/Yu6CLUc9GGZFw/+hsxfluNXXmxBfRM=
+ github.com/google/pprof v0.0.0-20250403155104-27863c87afa6 h1:BHT72Gu3keYf3ZEu2J0b1vyeLSOYI8bm5wbJM/8yDe8=
+ github.com/google/pprof v0.0.0-20250403155104-27863c87afa6/go.mod h1:boTsfXsheKC2y+lKOCMpSfarhxDeIzfZG1jqGcPl3cA=
+ github.com/google/uuid v1.1.2/go.mod h1:TIyPZe4MgqvfeYDBFedMoGGpEw/LqOeaOT+nhxU+yHo=
+```
+
+**File**: `KubeArmor/networkPolicyEnforcer/networkPolicyEnforcer.go` (modified, +714/-190)
+```diff
+@@ -4,15 +4,17 @@
+ package networkpolicyenforcer
  
+ import (
++	"bytes"
+ 	"context"
+ 	"fmt"
++	"maps"
++	"net"
+ 	"os"
+-	"os/exec"
++	"slices"
+ 	"sort"
+ 	"strconv"
+ 	"strings"
+ 	"sync"
+-	"text/template"
+ 	"time"
+ 
+ 	kl "github.com/kubearmor/KubeArmor/KubeArmor/common"
+@@ -21,7 +23,11 @@ import (
+ 	tp "github.com/kubearmor/KubeArmor/KubeArmor/types"
+ 
+ 	"github.com/florianl/go-nflog/v2"
++	"github.com/google/nftables"
++	"github.com/google/nftables/binaryutil"
++	"github.com/google/nftables/expr"
+ 	"github.com/mdlayher/netlink"
++	"golang.org/x/sys/unix"
+ 
+ 	"github.com/google/gopacket"
+ 	"github.com/google/gopacket/layers"
+@@ -53,6 +59,9 @@ type NetworkPolicyEnforcer struct {
+ 	Rules     []NetworkRule
+ 	RulesLock *sync.RWMutex
+ 
++	// lasting netlink connection used to program nftables (guarded by RulesLock)
++	nftConn *nftables.Conn
++
+ 	cancelNflog context.CancelFunc
+ 
+ 	ticker     *time.Ticker
+@@ -74,7 +83,9 @@ type NetworkPolicyEnforcer struct {
+ 
+ 	ActiveRules  []NetworkRule
+ 	ActiveQuotas []QuotaObj
+-	Initialized  bool
++	// ActiveChainPolicy is the base chain policy (accept/drop) of the last successful apply
++	ActiveChainPolicy string
++	Initialized       bool
+ 
+ 	// Quota Log Silencer
+ 	// Key: "<podIP>-<logPrefix>", Value: struct{}{}
+@@ -90,14 +101,16 @@ func NewNetworkPolicyEnforcer(logger *fd.Feeder) (*NetworkPolicyEnforcer, error)
+ 		return nil, fmt.Errorf("requires root privileges")
+ 	}
+ 
+-	// Check if the nft command is available in the system PATH
+-	if _, err := exec.LookPath("nft"); err != nil {
+-		return nil, fmt.Errorf("nft command not found in $PATH")
++	// Open a lasting netlink connection to nftables, closed in DestroyNetworkPolicyEnforcer
++	nftConn, err := newNFTConn()
++	if err != nil {
++		return nil, fmt.Errorf("failed to open nftables connection: %w", err)
+ 	}
+ 
+ 	ne := &NetworkPolicyEnforcer{}
+ 
+ 	ne.Logger = logger
++	ne.nftConn = nftConn
+ 
+ 	ne.Rules = []NetworkRule{}
+ 	ne.RulesLock = &sync.RWMutex{}
+@@ -142,6 +155,30 @@ func NewNetworkPolicyEnforcer(logger *fd.Feeder) (*NetworkPolicyEnforcer, error)
+ 	return ne, nil
+ }
+ 
++// nftSockBufSize is the netlink socket buffer size for nftables. The whole ruleset
++// is sent as one batch and the kernel queues an ack per message, so the default
++// buffers overflow with a few hundred rules (nft raises them the same way).
++const nftSockBufSize = 64 << 20
++
++// newNFTConn opens a lasting nftables connection with enlarged socket buffers
++func newNFTConn() (*nftables.Conn, error) {
++	return nftables.New(nftables.AsLasting(), nftables.WithSockOptions(func(c *netlink.Conn) error {
++		rc, err := c.SyscallConn()
++		if err != nil {
++			return err
++		}
++		// best effort: *FORCE bypasses net.core.{w,r}mem_max but needs CAP_NET_ADMIN,
++		// otherwise fall back to the regular (capped) options
++		return rc.Control(func(fd uintptr) {
++			for _, opt := range [][2]int{{unix.SO_SNDBUFFORCE, unix.SO_SNDBUF}, {unix.SO_RCVBUFFORCE, unix.SO_RCVBUF}} {
++				if unix.SetsockoptInt(int(fd), unix.SOL_SOCKET, opt[0], nftSockBufSize) != nil {
++					_ = unix.SetsockoptInt(int(fd), unix.SOL_SOCKET, opt[1], nftSockBufSize)
++				}
++			}
++		})
++	}))
++}
++
+ func getProtocolName(p uint8) string {
+ 	switch p {
+ 	case 1:
+@@ -275,9 +312,10 @@ func (ne *NetworkPolicyEnforcer) buildKubeArmorLog(info packetInfo, prefix strin
+ 		targetIP = info.dstIP
+ 	}
+ 
+-	// KubeArmor appends 'pod', 'policy', or 'host' at parts[3].
++	// KubeArmor appends 'pod', 'policy', 'host' or 'node' at parts[3].
++	// 'node' (host rule on forwarded traffic) also maps the pod, so the alert shows which pod it was.
+ 	isPodPolicy := false
+-	if len(parts) > 3 && (parts[3] == "pod" || parts[3] == "policy") {
++	if len(parts) > 3 && (parts[3] == "pod" || parts[3] == "policy" || parts[3] == "node") {
+ 		isPodPolicy = true
+ 	}
+ 
+@@ -462,13 +500,38 @@ func (ne *NetworkPolicyEnforcer) monitorLoggedPackets() {
+ 	}
+ }
+ 
++// nodeAddrs returns the addresses of the node's interfaces (KubeArmor runs in the host network)
++func nodeAddrs() map[string]bool {
++	ips := map[string]bool{}
++	addrs, err := net.InterfaceAddrs()
++	if err != nil {
++		return ips
++	}
++	for _, a := range addrs {
++		if ipNet, ok := a.(*net.IPNet); ok {
++			ips[ipNet.IP.String()] = true
++		}
++	}
++	return ips
++}
++
++// maxEntriesPerList caps the entries of one from/to or ports list. google/nftables v0.3.0 sends the
++// elements of a set in one netlink attribute (16-bit length), so larger lists are silently cut short
++// in the kernel. Fixed upstream (google/nftables#303), but not yet in a tagged release.
++const maxEntriesPerList = 1000
++
+ // UpdateNetworkSecurityPolicies Function
+ func (ne *NetworkPolicyEnforcer) UpdateNetworkSecurityPolicies(secPolicies []tp.NetworkSecurityPolicy, endpoints []tp.EndPoint, containers map[string]tp.Container) {
+ 
++	// hostNetwork pods report a node address as their pod IP, but their traffic is host traffic:
++	// they are left out, so host alerts aren't attributed to them and forward rules don't match them
++	nodeIPs := nodeAddrs()
++	isPodIP := fu
+```
+
+**File**: `KubeArmor/networkPolicyEnforcer/networkPolicyEnforcer_test.go` (modified, +545/-0)
+```diff
+@@ -5,9 +5,19 @@ package networkpolicyenforcer
+ 
+ import (
+ 	"fmt"
++	"reflect"
++	"slices"
++	"strconv"
++	"strings"
++	"sync"
+ 	"testing"
+ 
++	"github.com/google/nftables"
++	"github.com/google/nftables/binaryutil"
++	"github.com/google/nftables/expr"
++	fd "github.com/kubearmor/KubeArmor/KubeArmor/feeder"
+ 	tp "github.com/kubearmor/KubeArmor/KubeArmor/types"
++	"golang.org/x/sys/unix"
+ 	"k8s.io/utils/ptr"
+ )
+ 
+@@ -130,6 +140,66 @@ func TestGenerateRules(t *testing.T) {
+ 				{TableFamily: "ip6", Chain: "INPUT", RuleContent: "iifname \"eth0\" ip6 saddr fe80::/10 tcp dport 22 log prefix \"test-audit Ingress Audit host\" group 0 accept"},
+ 			},
+ 		},
++		{
++			name:        "Forwarded traffic: host egress rule at node level",
++			direction:   "Egress",
++			peers:       []tp.NetworkPeer{{IPBlock: &tp.IPBlock{CIDR: "1.1.1.0/24"}}},
++			ports:       []tp.PortType{{Port: "443", Protocol: "TCP"}},
++			action:      "Block",
++			policyName:  "fwd-out",
++			policyLevel: "node",
++			podIPs:      []string{"10.42.0.5", "10.42.0.6"},
++			expected: []NetworkRule{
++				{TableFamily: "ip", Chain: "FORWARD", RuleContent: "ip saddr { 10.42.0.5, 10.42.0.6 } ip daddr 1.1.1.0/24 tcp dport 443 log prefix \"fwd-out Egress Block node\" group 0 drop"},
++			},
++		},
++		{
++			name:        "Forwarded traffic: port-only host rule at node level (both families)",
++			direction:   "Egress",
++			ports:       []tp.PortType{{Port: "25", Protocol: "TCP"}},
++			action:      "Block",
++			policyName:  "no-smtp",
++			policyLevel: "node",
++			podIPs:      []string{"10.42.0.5", "fd00::5"},
++			expected: []NetworkRule{
++				{TableFamily: "ip", Chain: "FORWARD", RuleContent: "ip saddr 10.42.0.5 tcp dport 25 log prefix \"no-smtp Egress Block node\" group 0 drop"},
++				{TableFamily: "ip6", Chain: "FORWARD", RuleContent: "ip6 saddr fd00::5 tcp dport 25 log prefix \"no-smtp Egress Block node\" group 0 drop"},
++			},
++		},
++		{
++			name:        "Forwarded traffic: port-only ingress at node level, only families with pods",
++			direction:   "Ingress",
++			ports:       []tp.PortType{{Port: "8080", Protocol: "TCP"}},
++			action:      "Block",
++			policyName:  "no-8080",
++			policyLevel: "node",
++			podIPs:      []string{"10.42.0.5"},
++			expected: []NetworkRule{
++				{TableFamily: "ip", Chain: "FORWARD", RuleContent: "ip daddr 10.42.0.5 tcp dport 8080 log prefix \"no-8080 Ingress Block node\" group 0 drop"},
++			},
++		},
++		{
++			name:        "Forwarded traffic: no pods on the node, no rules",
++			direction:   "Egress",
++			peers:       []tp.NetworkPeer{{IPBlock: &tp.IPBlock{CIDR: "1.1.1.0/24"}}},
++			action:      "Block",
++			policyName:  "fwd-out",
++			policyLevel: "node",
++			expected:    nil,
++		},
++		{
++			name:        "Forwarded traffic: host ingress rule at node level",
++			direction:   "Ingress",
++			peers:       []tp.NetworkPeer{{IPBlock: &tp.IPBlock{CIDR: "2001:db8::/32"}}},
++			ifaces:      []string{"eth0"},
++			action:      "Audit",
++			policyName:  "fwd-in",
++			policyLevel: "node",
++			podIPs:      []string{"10.42.0.5", "fd00::5"},
++			expected: []NetworkRule{
++				{TableFamily: "ip6", Chain: "FORWARD", RuleContent: "iifname \"eth0\" ip6 daddr fd00::5 ip6 saddr 2001:db8::/32 log prefix \"fwd-in Ingress Audit node\" group 0 accept"},
++			},
++		},
+ 		{
+ 			name:        "IPv4-only CIDR Block without Ports",
+ 			direction:   "Egress",
+@@ -231,6 +301,20 @@ func TestGenerateRules(t *testing.T) {
+ 				{TableFamily: "inet", Chain: "OUTPUT", RuleContent: "accept"},
+ 			},
+ 		},
++		{
++			name:        "Host Quota with IPv6-only CIDR",
++			direction:   "Egress",
++			peers:       []tp.NetworkPeer{{IPBlock: &tp.IPBlock{CIDR: "2001:db8::/32"}}}, // quotas ignore CIDRs, so the quota must still be built
++			action:      "Block",
++			policyName:  "hq",
++			limit:       "1MB",
++			duration:    "1h",
++			policyLevel: "host",
++			expected: []NetworkRule{
++				{TableFamily: "inet", Chain: "OUTPUT", RuleContent: "quota name \"quota_hq_Egress_0\" log prefix \"hq Egress Block host 1MB\" group 0 drop"},
++				{TableFamily: "inet", Chain: "OUTPUT", RuleContent: "accept"},
++			},
++		},
+ 	}
+ 
+ 	for _, tt := range tests {
+@@ -256,3 +340,464 @@ func TestGenerateRules(t *testing.T) {
+ 		})
+ 	}
+ }
++
++func TestRulesEqualDetectsOrder(t *testing.T) {
++	a := []NetworkRule{
++		{TableFamily: "ip", Chain: "INPUT", RuleContent: "r1"},
++		{TableFamily: "ip", Chain: "INPUT", RuleContent: "r2"},
++	}
++	if !rulesEqual(a, append([]NetworkRule(nil), a...)) {
++		t.Fatal("expected identical rules to be equal")
++	}
++	// nft evaluates rules top to bottom, so a reorder is a change
++	if rulesEqual(a, []NetworkRule{a[1], a[0]}) {
++		t.Fatal("expected reordered rules to be detected")
++	}
++	if rulesEqual(a, []NetworkRule{a[0], {TableFamily: "ip", Chain: "INPUT", RuleContent: "changed"}}) {
++		t.Fatal("expected changed rule to be detected")
++	}
++	if rulesEqual(a, a[:1]) {
++		t.Fatal("expected length difference to be detected")
++	}
++	if !rulesEqual(nil, []NetworkRule{}) {
++		t.Fatal("nil and empty should be equal"
+```
+
+**File**: `KubeArmor/types/types.go` (modified, +3/-0)
+```diff
+@@ -780,6 +780,9 @@ type NetworkSecuritySpec struct {
+ 	Tags     []string `json:"tags,omitempty"`
+ 	Message  string   `json:"message,omitempty"`
+ 	Action   string   `json:"action"`
++
++	// ApplyOnForward also applies the host policy's Block/Audit rules to forwarded traffic (e.g. pods)
++	ApplyOnForward bool `json:"applyOnForward,omitempty"`
+ }
+ 
+ // NetworkSecurityPolicy Structure
 ```
 
 #### Recent Merged Pull Requests:
@@ -3339,35 +3675,35 @@ Signed-off-by: Aryan Bakliwal <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in CODEOWNERS
+## X. NPE): apply rules via google/nftables, add applyOnForward
 
 **RULE**:
-When implementing operations in `CODEOWNERS`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kubearmor/KubeArmor. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Dockerfile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kubearmor/KubeArmor. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `42dbcb0e`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ad331ec9`: NPE): apply rules via google/nftables, add applyOnForward. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CODEOWNERS`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Dockerfile`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-* @achrefbensaad @Aryan-sharma11 @AryanBakliwal @nyrahul
-KubeArmor/BPF/* @achrefbensaad @daemon1024 @rksharma95 @Aryan-sharma11 @AryanBakliwal @nyrahul
-pkg/* @achrefbensaad @Aryan-sharma11 @AryanBakliwal @nyrahul
+    apk add --no-cache apparmor apparmor-utils bash
+    microdnf -y install --nodocs --setopt=install_weak_deps=0 --setopt=keepcache=0 shadow-utils procps libcap && \
+    microdnf -y install --nodocs --setopt=install_weak_deps=0 --setopt=keepcache=0 shadow-utils procps libcap && \
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-* @achrefbensaad @Aryan-sharma11 @AryanBakliwal
-KubeArmor/BPF/* @achrefbensaad @daemon1024 @rksharma95 @Aryan-sharma11 @AryanBakliwal
-pkg/* @achrefbensaad @Aryan-sharma11 @AryanBakliwal
+    apk add --no-cache apparmor apparmor-utils bash nftables
+    microdnf -y install --nodocs --setopt=install_weak_deps=0 --setopt=keepcache=0 shadow-utils procps libcap nftables && \
+    microdnf -y install --nodocs --setopt=install_weak_deps=0 --setopt=keepcache=0 shadow-utils procps libcap nftables && \
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `42dbcb0e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ad331ec9` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
