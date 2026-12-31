@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-31T21:31:04.124Z",
+  "last_updated": "2026-12-31T21:48:32.590Z",
   "total_verified_learnings": 9462,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43516,
+  "total_items": 43518,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "b40e1feac88cd3fe7f3a88bc0362b75f003546d2799bcde099ef498a08b0cccb",
+      "content_hash": "154af2269c4410833bd6e3b071e1e9e3e124ec5a1f33be9adb8dbe656d94745d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-31T19:41:00.831Z"
+      "persisted_at": "2026-12-31T21:48:32.204Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "62fe76774fe3a9510e5b3c8a4c067d38ae985835e03fb3bcfc80b4135cc02c2c",
+      "content_hash": "779c50bbcc2c283fe64e017e3908185552a9afa45dbff09984cd32105e5293ee",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T19:41:01.265Z"
+      "persisted_at": "2026-12-31T21:48:32.590Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -223196,8 +223196,8 @@
       "slug": "bitterbot-ai-bitterbot-desktop",
       "platform": "github",
       "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-      "source_version": "b5f03be9",
-      "content_hash": "e6a1fbaec4c176254411b91e4a58d83055bd2be53ceb8b7c25d32e416e8be7f5",
+      "source_version": "b9ee9e6e",
+      "content_hash": "dc520ec4d2fd095b5c45bc6a3f60d643fb487ddd0cbda89a8d9561f13aae3307",
       "dossier_path": "07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
       "promoted_rules": [
@@ -223425,6 +223425,11 @@
           "number": 16832,
           "title": "Require exact source text for verbatim local copies and ground discovery replies",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16844,
+          "title": "Guide dependent local tool calls using confirmed results and scoped schemas",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223432,7 +223437,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-31T19:40:48.771Z",
+      "verified_at": "2026-12-31T21:48:19.943Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223487,9 +223492,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for bitterbot-ai-bitterbot-desktop-learnings",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
       "source_version": "HEAD",
-      "content_hash": "89f6c127fbe31356569b56840f54df5fe3c3ce45252fd5eb10af3c2f48878c1d",
+      "content_hash": "a9b4cd1dc584c728f9250004bdef9d5c251ac1850e55b5419f06872bd40529fd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T19:40:57.757Z"
+      "persisted_at": "2026-12-31T21:48:28.935Z"
     },
     "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants",
@@ -258028,10 +258033,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "source_version": "b5f03be9",
-      "content_hash": "6c028abb2f8d35a46e84f28d2ffbf18548f4427fab8f56b5f558f216fb8287ad",
+      "source_version": "b9ee9e6e",
+      "content_hash": "d022ed7c44db6a980f6586794fbe9a5811264763950a0563bf79d1bd88644bae",
       "domain_letter": "G",
-      "persisted_at": "2026-12-31T19:40:50.512Z"
+      "persisted_at": "2026-12-31T21:48:21.671Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -278005,9 +278010,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "ea36b20a8b7aa814b75e9bd27e00278982f5febb8403ab4cf62aad5cbac7625f",
+      "content_hash": "da7c2eef0d208b1c113b9ffdbed4ee4d7008dbcc5daa391431fa2c4eb37882df",
       "domain_letter": "D",
-      "persisted_at": "2026-12-31T19:41:00.358Z"
+      "persisted_at": "2026-12-31T21:48:31.752Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -304213,9 +304218,9 @@
       "title": "Architecture Intelligence: bitterbot-ai-bitterbot-desktop-learnings Core Invariants",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
       "source_version": "HEAD",
-      "content_hash": "b1928c00e98c9156f6fa917ced77cf589980cb19e966f2dad3da4a92555a39d7",
+      "content_hash": "661d30e68b629ab65671193708d50354e419bb9f38b3d86d957e1d8a6f44feb4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-31T19:40:57.254Z"
+      "persisted_at": "2026-12-31T21:48:28.478Z"
     },
     "learn-huggingface-lodestones-kromoss": {
       "learning_id": "learn-huggingface-lodestones-kromoss",
@@ -333890,7 +333895,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Cloudflare/clairic",
       "source_version": "hf-cloudflare-clairic",
-      "content_hash": "66e28f39bbd67df3afe3d7f02489112e761a9f2388ca8824a5418319e55ad4df",
+      "content_hash": "d6c333864bcda62683e017b056aabf8c9962ff34d3d712dd94e614dce90c50bc",
       "dossier_path": "07_PROJECT_LEARNING/hf-cloudflare-clairic-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-cloudflare-clairic-learnings.md",
       "promoted_rules": [
@@ -333915,7 +333920,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T16:31:41.161Z",
+      "verified_at": "2026-12-31T21:48:01.326Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -333932,9 +333937,9 @@
       "title": "Research & Knowledge Intelligence: Cloudflare/clairic Core Invariants",
       "repository": "Cloudflare/clairic",
       "source_version": "hf-cloudflare-clairic",
-      "content_hash": "671197a5f321f59b369d05b1c3595b4b9d80ae7d5e78f6a84c3b3c177943f9d3",
+      "content_hash": "72e96807161a0bf36078c31d006d26963324266d66bc32c62124eed9b7116857",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T16:31:42.124Z"
+      "persisted_at": "2026-12-31T21:48:02.545Z"
     },
     "rule-9550": {
       "learning_id": "rule-9550",
@@ -334032,9 +334037,9 @@
       "title": "Research & Knowledge Intelligence: hf-cloudflare-clairic-learnings Core Invariants",
       "repository": "hf-cloudflare-clairic-learnings",
       "source_version": "HEAD",
-      "content_hash": "bf67fc76dba7ed36fc84d2b8bdc8be276c0cc05a8e1105a1b4c097a108b29a22",
+      "content_hash": "f374d5b5c3c5e27ae3a0b1043c504c591eeef7c2c3679e5f00fdece0ef5e9231",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T16:32:03.621Z"
+      "persisted_at": "2026-12-31T21:48:26.146Z"
     },
     "rule-9552": {
       "learning_id": "rule-9552",
@@ -602233,13 +602238,13 @@
       "item_id": "candidate_directive-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-YMG9-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-IMBW-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
       "title": "graph): clear rebuild stale names and skip unchanged resolution sweeps",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "bd047a1eac928ca75ecb47f46feaf95620e38275c9586828fdad61bab6e12528",
+      "content_hash": "bd4ad1d32e569edbec2f56b0e4ea561c6bc9fb069f0ae393280fd5d62537b9b0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-31T19:40:59.818Z"
+      "persisted_at": "2026-12-31T21:48:31.245Z"
     },
     "rule-16498": {
       "learning_id": "rule-16498",
@@ -614397,6 +614402,32 @@
       "content_hash": "f36127ded761d6f23e8230359823b069641c2717cce89cf8d451b293f095c184",
       "domain_letter": "H",
       "persisted_at": "2026-12-31T21:31:03.102Z"
+    },
+    "rule-16844": {
+      "learning_id": "rule-16844",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16844,
+      "title": "Guide dependent local tool calls using confirmed results and scoped schemas",
+      "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
+      "source_version": "b9ee9e6e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T21:48:19.943Z"
+    },
+    "candidate_directive-guide-dependent-local-tool-calls-using-confirmed-results-and-scoped-schemas": {
+      "item_id": "candidate_directive-guide-dependent-local-tool-calls-using-confirmed-results-and-scoped-schemas",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IJSS-guide-dependent-local-tool-calls-using-confirmed-results-and-scoped-schemas.md",
+      "title": "Guide dependent local tool calls using confirmed results and scoped schemas",
+      "repository": "bitterbot-ai-bitterbot-desktop-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2d52b30648c1d869259cf21ad27494add67106ce487a484f30fcd1ac10d7c9cc",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-31T21:48:27.965Z"
     }
   },
   "ai-builder-brain": {

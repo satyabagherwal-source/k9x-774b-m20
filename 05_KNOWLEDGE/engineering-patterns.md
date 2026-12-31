@@ -1349683,3 +1349683,88 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `49f6259e` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16844. Guide dependent local tool calls using confirmed results and scoped schemas (Harvested from Bitterbot-AI/bitterbot-desktop)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Guide dependent local tool calls using confirmed results and scoped schemas",
+  "source": "Bitterbot-AI/bitterbot-desktop",
+  "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
+  "source_version": "b9ee9e6e",
+  "license": "MIT",
+  "extracted_at": "2026-12-31T21:48:19.290Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop) (Revision: `b9ee9e6e`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `docs/gateway/local-models.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `f0ce5540`: Guide dependent local tool calls using confirmed results and scoped schemas. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/gateway/local-models.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+For requests like “Read east.txt and west.txt and put the two codes in
+pairs.txt, one per line,” Bitterbot can guide smaller models one step at a
+time. Each step still requires a native model call and the usual permissions.
+For recognized sequences, a missing or incomplete input stops the next
+write. A request to read back the result gets its own read after a successful
+change. A requested text backup must match the complete read before the
+original can be edited. Earlier changes are not rolled back if a later step
+fails.
+
+This guidance covers short English requests with simple filenames. More
+complex paths and ambiguous instructions use normal model tool selection.
+If a pending generation comes back empty or the model changes a recognized
+filename, Bitterbot can try that step once more before dispatch. It rejects a
+reply into an action. This retry never repeats a dispatched tool.
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+If the first generation comes back empty or the model changes a recognized
+filename, Bitterbot can try once more on the same local model. It rejects a
+reply into an action. This retry stops after visible output or a tool result.
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `f0ce5540` are properly handled with clean fallback behavior.

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261229-A6IH",
-    "timestamp": "2026-12-29T20:42:37.817Z",
-    "repository": "preactjs/preact",
-    "learningId": "learn-github-preactjs-preact",
-    "contentHash": "18df0ac2a8e5eb491c76fc7265b10e125c08691e74b2e2db1d7916a6a24a4525",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-AEIZ",
-    "timestamp": "2026-12-29T20:42:48.203Z",
-    "repository": "paradedb/paradedb",
-    "learningId": "learn-github-paradedb-paradedb",
-    "contentHash": "935f05efe72eda5982c83fe921d20350abb5fd722f538c90dfc0928eb33c295e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261229-XBXS",
     "timestamp": "2026-12-29T21:00:37.936Z",
     "repository": "QwikDev/qwik",
@@ -7490,6 +7460,36 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "0f9a872b823323cef03ecbe19398ae6f13b76bfd8ff133f1e98907fdf8f2aa6d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-HZP9",
+    "timestamp": "2026-12-31T21:48:01.917Z",
+    "repository": "Cloudflare/clairic",
+    "learningId": "learn-huggingface-cloudflare-clairic",
+    "contentHash": "d6c333864bcda62683e017b056aabf8c9962ff34d3d712dd94e614dce90c50bc",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-IE37",
+    "timestamp": "2026-12-31T21:48:20.563Z",
+    "repository": "Bitterbot-AI/bitterbot-desktop",
+    "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
+    "contentHash": "dc520ec4d2fd095b5c45bc6a3f60d643fb487ddd0cbda89a8d9561f13aae3307",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

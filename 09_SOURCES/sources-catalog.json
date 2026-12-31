@@ -2303,10 +2303,10 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "sourceVersion": "b5f03be9",
+    "sourceVersion": "b9ee9e6e",
     "license": "MIT",
-    "contentHash": "e6a1fbaec4c176254411b91e4a58d83055bd2be53ceb8b7c25d32e416e8be7f5",
-    "lastHarvestedAt": "2026-12-31T19:40:49.489Z",
+    "contentHash": "dc520ec4d2fd095b5c45bc6a3f60d643fb487ddd0cbda89a8d9561f13aae3307",
+    "lastHarvestedAt": "2026-12-31T21:48:20.570Z",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop"
   },
   "adobe-react-spectrum": {
@@ -13005,8 +13005,8 @@
     "sourceUrl": "https://huggingface.co/Cloudflare/clairic",
     "sourceVersion": "hf-cloudflare-clairic",
     "license": "Open-Source",
-    "contentHash": "66e28f39bbd67df3afe3d7f02489112e761a9f2388ca8824a5418319e55ad4df",
-    "lastHarvestedAt": "2026-12-17T16:31:41.603Z",
+    "contentHash": "d6c333864bcda62683e017b056aabf8c9962ff34d3d712dd94e614dce90c50bc",
+    "lastHarvestedAt": "2026-12-31T21:48:01.924Z",
     "learningId": "learn-huggingface-cloudflare-clairic"
   },
   "kianuni-erosion-cn": {

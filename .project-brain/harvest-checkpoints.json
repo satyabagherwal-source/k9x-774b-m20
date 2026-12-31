@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-31T21:30:54.056Z",
+  "last_updated": "2026-12-31T21:48:20.585Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3592,14 +3592,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "content_hash": "e6a1fbaec4c176254411b91e4a58d83055bd2be53ceb8b7c25d32e416e8be7f5",
-      "verified_at": "2026-12-31T19:40:49.501Z",
+      "content_hash": "dc520ec4d2fd095b5c45bc6a3f60d643fb487ddd0cbda89a8d9561f13aae3307",
+      "verified_at": "2026-12-31T21:48:20.584Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-31T19:40:49.501Z"
+      "last_updated": "2026-12-31T21:48:20.584Z"
     },
     "adobe/react-spectrum": {
       "repository": "adobe/react-spectrum",
@@ -19597,14 +19597,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-cloudflare-clairic",
-      "content_hash": "66e28f39bbd67df3afe3d7f02489112e761a9f2388ca8824a5418319e55ad4df",
-      "verified_at": "2026-12-17T16:31:41.625Z",
+      "content_hash": "d6c333864bcda62683e017b056aabf8c9962ff34d3d712dd94e614dce90c50bc",
+      "verified_at": "2026-12-31T21:48:01.937Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T16:31:41.625Z"
+      "last_updated": "2026-12-31T21:48:01.937Z"
     },
     "Kianuni/Erosion-CN": {
       "repository": "Kianuni/Erosion-CN",

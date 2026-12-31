@@ -23223,3 +23223,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-thejagstudio-tessera-small` | `https://huggingface.co/thejagstudio/tessera-small` | `hf-thejags` | Multi-dimensional audit evidence | 2026-12-31T21:30:35.948Z |
 | `learn-github-dosco-deeporg` | `https://github.com/dosco/deeporg` | `818114de` | Multi-dimensional audit evidence | 2026-12-31T21:30:46.345Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `49f6259e` | Multi-dimensional audit evidence | 2026-12-31T21:30:54.045Z |
+| `learn-huggingface-cloudflare-clairic` | `https://huggingface.co/Cloudflare/clairic` | `hf-cloudfl` | Multi-dimensional audit evidence | 2026-12-31T21:48:01.924Z |
+| `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `b9ee9e6e` | Multi-dimensional audit evidence | 2026-12-31T21:48:20.570Z |
