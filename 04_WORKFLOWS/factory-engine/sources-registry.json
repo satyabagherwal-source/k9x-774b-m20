@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-31T22:54:18.931Z",
-    "lastVerified": "2026-12-31T22:54:18.931Z",
+    "lastChecked": "2026-12-31T23:13:53.284Z",
+    "lastVerified": "2026-12-31T23:13:53.284Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -183,8 +183,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-31T22:02:58.333Z",
-    "lastVerified": "2026-12-31T22:02:58.333Z",
+    "lastChecked": "2026-12-31T23:12:27.217Z",
+    "lastVerified": "2026-12-31T23:12:27.217Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -500,12 +500,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "open-policy-agent-gatekeeper": {
-    "name": "open-policy-agent/gatekeeper",
+    "name": "gatekeeper",
     "officialUrl": "https://github.com/open-policy-agent/gatekeeper",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-30T15:44:42.505Z",
-    "lastVerified": "2026-12-30T15:44:42.505Z",
+    "lastChecked": "2026-12-31T23:12:19.774Z",
+    "lastVerified": "2026-12-31T23:12:19.774Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-open-policy-agent-gatekeeper",
@@ -514,7 +514,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "164d5547"
   },
   "nolabs-ai-nono": {
     "name": "nono",
@@ -2006,9 +2007,9 @@
   "trufflesecurity-trufflehog": {
     "name": "trufflehog",
     "officialUrl": "https://github.com/trufflesecurity/trufflehog",
-    "lastChecked": "2026-12-31T15:09:34.769Z",
+    "lastChecked": "2026-12-31T23:12:22.230Z",
     "revisionIdentifier": "de08ba54",
-    "lastVerified": "2026-12-31T15:09:34.769Z"
+    "lastVerified": "2026-12-31T23:12:22.230Z"
   },
   "oramasearch-orama": {
     "name": "orama",
@@ -5321,9 +5322,9 @@
   "cockroachdb-cockroach": {
     "name": "cockroach",
     "officialUrl": "https://github.com/cockroachdb/cockroach",
-    "lastChecked": "2026-12-30T10:27:12.896Z",
+    "lastChecked": "2026-12-31T23:12:24.959Z",
     "revisionIdentifier": "11147ab5",
-    "lastVerified": "2026-12-30T10:27:12.896Z"
+    "lastVerified": "2026-12-31T23:12:24.959Z"
   },
   "async-rs-async-std": {
     "name": "async-std",
@@ -7488,9 +7489,9 @@
   "kosi-libs-kodein": {
     "name": "Kodein",
     "officialUrl": "https://github.com/kosi-libs/Kodein",
-    "lastChecked": "2026-12-27T21:39:44.619Z",
+    "lastChecked": "2026-12-31T23:12:17.174Z",
     "revisionIdentifier": "8ef0da27",
-    "lastVerified": "2026-12-27T21:39:44.619Z"
+    "lastVerified": "2026-12-31T23:12:17.174Z"
   },
   "apache-pinot": {
     "name": "apache/pinot",
@@ -7784,9 +7785,9 @@
   "bahdotsh-wrkflw": {
     "name": "wrkflw",
     "officialUrl": "https://github.com/bahdotsh/wrkflw",
-    "lastChecked": "2026-12-29T23:31:49.343Z",
+    "lastChecked": "2026-12-31T23:12:12.207Z",
     "revisionIdentifier": "7234f173",
-    "lastVerified": "2026-12-29T23:31:49.343Z"
+    "lastVerified": "2026-12-31T23:12:12.207Z"
   },
   "hf-conwayresearch-underdog-saluki-27b-1.0": {
     "name": "LoyalAI/Underdog-Saluki-27B-1.0",
@@ -15126,6 +15127,23 @@
     "learningId": "learn-huggingface-sentinel7-h3",
     "contentHash": "b14a3fc5adf6a4880dda3936beb2b1bfc40564e2cd4b76b9fe8b2c8ffa974ec4",
     "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-angelslim-hy4-flash-gguf": {
+    "name": "AngelSlim/Hy4-flash-GGUF",
+    "officialUrl": "https://huggingface.co/AngelSlim/Hy4-flash-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-31T23:12:14.817Z",
+    "lastVerified": "2026-12-31T23:12:14.817Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-angelslim-hy4-flash-gguf",
+    "contentHash": "84b963c30c61d14efe85b60ec77b5b3ffa87cd2a3635a0a17c84c08442b60ea4",
+    "promotedRulesCount": 3,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",

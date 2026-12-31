@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-31T22:21:55.625Z",
+  "updated_at": "2026-12-31T23:14:35.382Z",
   "statistics": {
-    "total_nodes": 1335,
+    "total_nodes": 1336,
     "total_edges": 460,
     "domain_distribution": {
       "D": 618,
       "M": 1,
       "H": 364,
-      "J": 45,
+      "J": 46,
       "K": 123,
       "L": 40,
       "G": 1,
@@ -29749,6 +29749,28 @@
       ],
       "created_at": "2026-12-31T22:21:55.625Z",
       "updated_at": "2026-12-31T22:21:55.625Z"
+    },
+    "DOM-J-95C40BF5": {
+      "id": "DOM-J-95C40BF5",
+      "domain": "J",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Router Gate Underflow during IQ2_XXS Weight Normalization (BUG-IQ2-ROUTER-02)",
+      "summary": "Gating matrices have very small dynamic ranges (typically variance $\\sigma^2 < 0.01$). Slicing them into block quantizers with static scales -> Softmax routing inputs are hypersensitive to quantization noise; any quantizer truncation shifts the temperature and argmax distribution cat",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-angelslim-hy4-flash-gguf/hf-angelslim-hy4-flash-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-31T23:13:53.559Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-angelslim-hy4-flash-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "J",
+        "Search & Distribution Intelligence"
+      ],
+      "created_at": "2026-12-31T23:14:35.382Z",
+      "updated_at": "2026-12-31T23:14:35.382Z"
     }
   },
   "edges": [

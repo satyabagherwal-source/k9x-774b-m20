@@ -23236,3 +23236,5 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `d7e91216` | Multi-dimensional audit evidence | 2026-12-31T22:39:23.509Z |
 | `learn-huggingface-sentinel7-h3` | `https://huggingface.co/Sentinel7/h3` | `hf-sentine` | Multi-dimensional audit evidence | 2026-12-31T22:54:07.805Z |
 | `learn-github-mobilenativefoundation-store` | `https://github.com/MobileNativeFoundation/Store` | `83ef1a05` | Multi-dimensional audit evidence | 2026-12-31T22:54:13.649Z |
+| `learn-huggingface-angelslim-hy4-flash-gguf` | `https://huggingface.co/AngelSlim/Hy4-flash-GGUF` | `hf-angelsl` | Multi-dimensional audit evidence | 2026-12-31T23:13:47.807Z |
+| `learn-dom-j-95c40bf5` | `project://hf-angelslim-hy4-flash-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-angelslim-hy4-flash-gguf-learnings.md` | 2026-12-31T23:14:35.391Z |

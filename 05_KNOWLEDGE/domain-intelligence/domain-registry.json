@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T22:54:26.059Z",
-  "total_records": 5129,
+  "last_updated": "2026-12-31T23:14:47.506Z",
+  "total_records": 5132,
   "domains": {
     "A": {
       "total": 66,
@@ -2799,7 +2799,7 @@
       ]
     },
     "H": {
-      "total": 1414,
+      "total": 1416,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4214,7 +4214,9 @@
         "domain_intelligence-technical-construction-intelligence-hf-laion-clap-htsat-fused-learnings-core-inv",
         "DOM-H-39B8E695",
         "domain_intelligence-technical-construction-intelligence-huggingfacetb-smolvlm2-256m-video-instruct-c",
-        "domain_intelligence-technical-construction-intelligence-hf-huggingfacetb-smolvlm2-256m-video-instruc"
+        "domain_intelligence-technical-construction-intelligence-hf-huggingfacetb-smolvlm2-256m-video-instruc",
+        "domain_intelligence-technical-construction-intelligence-angelslim-hy4-flash-gguf-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-hf-angelslim-hy4-flash-gguf-learnings-core-i"
       ]
     },
     "I": {
@@ -4531,7 +4533,7 @@
       ]
     },
     "J": {
-      "total": 116,
+      "total": 117,
       "record_ids": [
         "DOM-J-C14FC2D6",
         "DOM-J-B305372A",
@@ -4648,7 +4650,8 @@
         "domain_intelligence-search-distribution-intelligence-komi-store-komi-store-core-invariants",
         "domain_intelligence-search-distribution-intelligence-komi-store-komi-store-learnings-core-invariants",
         "domain_intelligence-search-distribution-intelligence-topgrade-rs-topgrade-core-invariants",
-        "domain_intelligence-search-distribution-intelligence-topgrade-rs-topgrade-learnings-core-invariants"
+        "domain_intelligence-search-distribution-intelligence-topgrade-rs-topgrade-learnings-core-invariants",
+        "DOM-J-95C40BF5"
       ]
     },
     "K": {
@@ -26300,8 +26303,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "a9239d2901896a46b80383077d74e661db8348f70b1889eb8148778deed50b87",
-      "created_at": "2026-12-31T22:54:26.059Z"
+      "content_hash": "ee921f05ff6631f11df68fee547ce6beeb839f39cd2dc36ff65614d1f125faa3",
+      "created_at": "2026-12-31T23:14:43.493Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -92171,8 +92174,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-op-studio-learnings-quality-verification-intelligence-zseven-w-op-studi.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "b83a7f406ecad44a3e47c49d94a79a6dbca53a810b392ed47f0845f4ab80e4e9",
-      "created_at": "2026-12-31T18:12:55.803Z"
+      "content_hash": "d524947a332b864ec5ddafe336bbf14a457d000ebdc198e7b55a9c7c2cd8ed5a",
+      "created_at": "2026-12-31T23:14:47.506Z"
     },
     "domain_intelligence-architecture-intelligence-lapce-lapce-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-lapce-lapce-core-invariants",
@@ -93729,6 +93732,58 @@
       "repository": "hf-agnes-ai-agnes-3.1-flash-learnings",
       "content_hash": "889fecc956ec2330eaf6a2f51b7785605c566d6a25a7eee51f87e54bc154263c",
       "created_at": "2026-12-31T22:21:56.364Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-angelslim-hy4-flash-gguf-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-angelslim-hy4-flash-gguf-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: AngelSlim/Hy4-flash-GGUF Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-angelslim-hy4-flash-gguf-technical-construction-intelligence-angelslim-hy4-fl.md",
+      "repository": "AngelSlim/Hy4-flash-GGUF",
+      "content_hash": "6440ab7b171db19475a26647d06b4308e80bd9e1252d326b724db580930c26b2",
+      "created_at": "2026-12-31T23:13:48.985Z"
+    },
+    "DOM-J-95C40BF5": {
+      "record_id": "DOM-J-95C40BF5",
+      "domain_letter": "J",
+      "domain_id": "search_distribution",
+      "domain_name": "Search & Distribution Intelligence",
+      "secondary_domains": [],
+      "title": "Router Gate Underflow during IQ2_XXS Weight Normalization (BUG-IQ2-ROUTER-02)",
+      "content": "Softmax routing inputs are hypersensitive to quantization noise; any quantizer truncation shifts the temperature and argmax distribution catastrophically.",
+      "content_hash": "8f9a42758735d74c2accf55db629cd68b69c9426866f65c6c0902d0c861a09f9",
+      "summary": "Gating matrices have very small dynamic ranges (typically variance $\\sigma^2 < 0.01$). Slicing them into block quantizers with static scales -> Softmax routing inputs are hypersensitive to quantization noise; any quantizer truncation shifts the temperature and argmax distribution cat",
+      "provenance": {
+        "source_uri": "project://hf-angelslim-hy4-flash-gguf/hf-angelslim-hy4-flash-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-31T23:13:53.559Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-angelslim-hy4-flash-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`Hy4-flash-IQ2-AH.gguf` specifies: `\"while most non-expert weights stay in BF16 rather than Q8_0\"`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-31T23:14:35.267Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-angelslim-hy4-flash-gguf-learnings-core-i": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-angelslim-hy4-flash-gguf-learnings-core-i",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-angelslim-hy4-flash-gguf-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-angelslim-hy4-flash-gguf-learnings-technical-construction-intelligence-hf-ang.md",
+      "repository": "hf-angelslim-hy4-flash-gguf-learnings",
+      "content_hash": "dd0d58a7c62fc26896b309c02b1a8c396615380742b354de70a60b29d131b69d",
+      "created_at": "2026-12-31T23:14:38.395Z"
     }
   }
 }

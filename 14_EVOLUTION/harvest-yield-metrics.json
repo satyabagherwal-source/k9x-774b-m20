@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T22:54:13.797Z",
-  "total_cycles_completed": 21749,
-  "total_learnings_persisted": 21749,
-  "total_rules_promoted": 18220,
+  "last_updated": "2026-12-31T23:13:47.816Z",
+  "total_cycles_completed": 21750,
+  "total_learnings_persisted": 21750,
+  "total_rules_promoted": 18223,
   "history": [
-    {
-      "timestamp": "2026-12-31T01:19:37.388Z",
-      "repository": "milvus-io/milvus",
-      "learningId": "learn-github-milvus-io-milvus",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-31T01:39:00.344Z",
       "repository": "moonshotai/Kimi-K3.1-Pro",
@@ -1403,6 +1396,13 @@
       "repository": "MobileNativeFoundation/Store",
       "learningId": "learn-github-mobilenativefoundation-store",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T23:13:47.816Z",
+      "repository": "AngelSlim/Hy4-flash-GGUF",
+      "learningId": "learn-huggingface-angelslim-hy4-flash-gguf",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

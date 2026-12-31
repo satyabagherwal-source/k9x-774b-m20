@@ -13075,8 +13075,8 @@
     "sourceUrl": "https://huggingface.co/AngelSlim/Hy4-flash-GGUF",
     "sourceVersion": "hf-angelslim-hy4-flash-gguf",
     "license": "Open-Source",
-    "contentHash": "67fca86b731ff8a639339ab0b273d7b5cbbae911255afb29d0fd682eb90e3528",
-    "lastHarvestedAt": "2026-12-17T17:40:30.841Z",
+    "contentHash": "84b963c30c61d14efe85b60ec77b5b3ffa87cd2a3635a0a17c84c08442b60ea4",
+    "lastHarvestedAt": "2026-12-31T23:13:47.807Z",
     "learningId": "learn-huggingface-angelslim-hy4-flash-gguf"
   },
   "hf-apple-depthpro2": {

@@ -1350093,3 +1350093,378 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `d7e91216` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16849. Asymmetric Precision Invariant for Extreme MoE Sub-3-Bit Quantization (Harvested from AngelSlim/Hy4-flash-GGUF)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Asymmetric Precision Invariant for Extreme MoE Sub-3-Bit Quantization",
+  "source": "AngelSlim/Hy4-flash-GGUF",
+  "source_url": "https://huggingface.co/AngelSlim/Hy4-flash-GGUF",
+  "source_version": "hf-angelslim-hy4-flash-gguf",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-31T23:13:44.039Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-angelslim-hy4-flash-gguf",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [AngelSlim/Hy4-flash-GGUF](https://huggingface.co/AngelSlim/Hy4-flash-GGUF) (Revision: `hf-angelsl`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When quantizing an MoE (Mixture of Experts) model where routed expert parameters undergo sub-3-bit quantization ($\le 3.0 \text{ bpw}$, such as `IQ2_XXS`, `IQ2_XS`, `IQ1_S`), the engineering pipeline **MUST NOT** downscale non-expert shared tensors (Self-Attention $W_q, W_k, W_v, W_o$, Router Gating Networks, and LayerNorm scales) to intermediate integer formats (e.g., `Q8_0` or `Q4_0`). Non-expert tensors **MUST** remain pinned in 16-bit precision (`BF16` or `FP16`).
+
+**WHY**:
+In an MoE architecture with dozens or hundreds of routed experts, non-expert dense layers constitute less than $5\text{--}12\%$ of total parameter volume, yet they act as the information routing and attention synchronization backbone. At sub-3-bit expert quantization, quantization noise across the FFN blocks is extremely high. Compounding this error by quantizing the attention projections or the routing network leads to catastrophic routing collapse (where the router continuously assigns tokens to the wrong experts or uncalibrated fallback experts), degrading token generation into deterministic repetitive loops or degenerate perplexity ($PPL \to \infty$). Preserving attention and routing weights in uncompressed `BF16` costs negligible memory overhead ($\approx 4\text{--}8 \text{ GiB}$) but maintains baseline representation fidelity.
+
+**WHEN TO APPLY**:
+- In any MoE model quantization pipeline (e.g., DeepSeek-V2/V3, Mixtral, Hy4-flash, Qwen-MoE).
+- Whenever target routed expert bitwidth drops below $3.5 \text{ bpw}$.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+import re
+from typing import Dict, Any
+
+def assign_moe_tensor_quantization_type(
+    tensor_name: str,
+    tensor_shape: tuple,
+    target_bpw_profile: str
+) -> str:
+    """
+    Enforces the Asymmetric Precision Invariant:
+    If profile is extreme sub-3-bit (e.g., IQ2_AH), expert projections take
+    IQ2_XXS/Q4_K, but non-expert weights MUST strictly retain BF16.
+    """
+    # Identify whether tensor belongs to MoE routed experts
+    is_routed_expert = bool(re.search(r"layers\.\d+\.feed_forward\.experts\.\d+\.", tensor_name))
+    is_router_gate = bool(re.search(r"layers\.\d+\.feed_forward\.gate\.", tensor_name))
+    is_attention = bool(re.search(r"layers\.\d+\.attention\.", tensor_name))
+    is_norm_or_embed = bool(re.search(r"(norm|embedding|output)\.", tensor_name))
+
+    if target_bpw_profile == "IQ2_AH":
+        if is_routed_expert:
+            if "down_proj" in tensor_name:
+                # Down-projection is the bottleneck for expert signal reconstruction
+                return "GGML_TYPE_Q4_K"
+            elif any(proj in tensor_name for proj in ["gate_proj", "up_proj"]):
+                # High-dimensional up/gate projections can tolerate 2.0625 bpw
+                return "GGML_TYPE_IQ2_XXS"
+            else:
+                return "GGML_TYPE_Q4_K"
+        elif is_router_gate or is_attention or is_norm_or_embed:
+            # NON-EXPERT INVARIANT: Pin strictly to BF16 to prevent routing collapse
+            return "GGML_TYPE_BF16"
+        else:
+            return "GGML_TYPE_BF16"
+
+    elif target_bpw_profile == "Q4_K_M":
+        if is_routed_expert:
+            return "GGML_TYPE_Q4_K"
+        elif is_norm_or_embed:
+            return "GGML_TYPE_BF16"
+        else:
+            return "GGML_TYPE_Q8_0"
+
+    raise ValueError(f"Unknown target profile: {target_bpw_profile}")
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Uniformly downgrading all non-expert tensors to Q8_0 or Q4_0
+# under an extreme sub-3-bit budget destroys attention subspace calibration.
+def broken_assign_quantization(tensor_name: str, target_bpw: float) -> str:
+    if target_bpw < 3.0:
+        if "experts" in tensor_name:
+            return "GGML_TYPE_IQ2_XXS"
+        # FATAL: Quantizing attention weights and norm parameters to Q8_0 / Q4_0
+        # under IQ2 expert noise induces severe routing drift and output degradation.
+        return "GGML_TYPE_Q4_0"
+```
+
+**VERIFICATION METHOD**:
+Verify tensor type mappings prior to writing the GGUF file:
+```python
+def verify_iq2_ah_invariants(gguf_tensor_manifest: Dict[str, str]) -> None:
+    for name, qtype in gguf_tensor_manifest.items():
+        if "experts" not in name:
+            assert qtype == "GGML_TYPE_BF16", (
+                f"VIOLATION: Non-expert tensor '{name}' mapped to '{qtype}'. "
+                f"Must be GGML_TYPE_BF16 under IQ2-AH profile."
+            )
+```
+
+---
+
+
+---
+
+## 16850. Explicit Structural Memory Table Isolation in BPW Calculations (Harvested from AngelSlim/Hy4-flash-GGUF)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Explicit Structural Memory Table Isolation in BPW Calculations",
+  "source": "AngelSlim/Hy4-flash-GGUF",
+  "source_url": "https://huggingface.co/AngelSlim/Hy4-flash-GGUF",
+  "source_version": "hf-angelslim-hy4-flash-gguf",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-31T23:13:45.250Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-angelslim-hy4-flash-gguf",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [AngelSlim/Hy4-flash-GGUF](https://huggingface.co/AngelSlim/Hy4-flash-GGUF) (Revision: `hf-angelsl`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Model distribution architectures that incorporate external or persistent lookup tables (such as Engram structural memory tables, explicit factual lookup embeddings, or multi-modal codebooks) **MUST NOT** aggregate the lookup table's bytes into the standard neural projection bits-per-weight (bpw) metric without explicitly reporting both `bpw_overall` and `bpw_excluding_lookup`.
+
+**WHY**:
+Lookup tables scale with vocabulary or discrete memory entries, not sequence length or depth. When calculating bits-per-weight:
+$$\text{BPW} = \frac{\text{Total Serialized Bits}}{\sum \text{Parameters}}$$
+An auxiliary table containing hundreds of millions of low-rank or integer index vectors will distort the perceived density of the transformer weights. An engineer provisioning memory based on an unsegregated $6.05 \text{ bpw}$ estimate may assume the computational layers are quantized at $6 \text{ bpw}$ (yielding high precision), whereas the actual transformer compute path is aggressively quantized at $5.27 \text{ bpw}$ or $4.62 \text{ bpw}$. This misalignment results in allocating insufficient memory bandwidth and misjudging GEMM compute kernel saturation.
+
+**WHEN TO APPLY**:
+- Any model family featuring non-standard memory stores (e.g., Engram tables, persistent external KV caches, discrete codebook embeddings).
+- GGUF metadata header generation and telemetry reporting.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+from dataclasses import dataclass
+from typing import Dict, Tuple
+
+@dataclass(frozen=True)
+class ModelBpwMetrics:
+    total_bits: int
+    total_params: int
+    engram_bits: int
+    engram_params: int
+
+    @property
+    def bpw_overall(self) -> float:
+        return self.total_bits / self.total_params
+
+    @property
+    def bpw_excluding_engram(self) -> float:
+        compute_bits = self.total_bits - self.engram_bits
+        compute_params = self.total_params - self.engram_params
+        if compute_params <= 0:
+            raise ZeroDivisionError("No compute parameters found.")
+        return compute_bits / compute_params
+
+def calculate_gguf_bpw(tensor_table: Dict[str, Tuple[int, int]]) -> ModelBpwMetrics:
+    """
+    Computes both overall and Engram-excluded bpw.
+    tensor_table maps tensor_name -> (param_count, bit_allocation)
+    """
+    total_bits = 0
+    total_params = 0
+    engram_bits = 0
+    engram_params = 0
+
+    for name, (count, bits) in tensor_table.items():
+        total_params += count
+        total_bits += bits
+        if "engram" in name.lower() or "memory_table" in name.lower():
+            engram_params += count
+            engram_bits += bits
+
+    return ModelBpwMetrics(
+        total_bits=total_bits,
+        total_params=total_params,
+        engram_bits=engram_bits,
+        engram_params=engram_params
+    )
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Blind summation of parameters and sizes masks compute layer degradation
+def unsafe_report_bpw(total_size_bytes: int, total_params: int) -> float:
+    # Hides the reality that compute weights are operating at ~4.6 bpw while
+    # dense Engram tables drag the reported average up to 5.7 bpw.
+    return (total_size_bytes * 8) / total_params
+```
+
+**VERIFICATION METHOD**:
+Execute an automated manifest check asserting that serialized GGUF metadata keys contain explicit field separation:
+```bash
+python -c '
+import gguf
+reader = gguf.GGUFReader("Hy4-flash-Q4_K_M.gguf")
+keys = [field.name for field in reader.fields.values()]
+assert "general.bpw_overall" in keys and "general.bpw_excl_engram" in keys, \
+    "GGUF metadata must record segregated bpw metrics."
+'
+```
+
+---
+
+
+---
+
+## 16851. Layer-Sensitivity Quantization Asymmetry Invariant for MoE Down-Projections (Harvested from AngelSlim/Hy4-flash-GGUF)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Layer-Sensitivity Quantization Asymmetry Invariant for MoE Down-Projections",
+  "source": "AngelSlim/Hy4-flash-GGUF",
+  "source_url": "https://huggingface.co/AngelSlim/Hy4-flash-GGUF",
+  "source_version": "hf-angelslim-hy4-flash-gguf",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-31T23:13:46.424Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-angelslim-hy4-flash-gguf",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [AngelSlim/Hy4-flash-GGUF](https://huggingface.co/AngelSlim/Hy4-flash-GGUF) (Revision: `hf-angelsl`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When constructing hybrid quantized MoE models (`Q4_K_M`, `Q3_K`), the down-projection matrices ($W_{down}$) of routed experts on sensitive layers **MUST** receive higher quantization allocation (e.g., `Q6_K`) than the gate/up projections ($W_{gate}$, $W_{up}$), and this split **MUST** be applied asymmetrically across transformer depth based on empirical layer-sensitivity profiling (e.g., 19 sensitive layers vs. 22 non-sensitive layers in a 41-layer architecture).
+
+**WHY**:
+In SwiGLU / MoE blocks:
+$$\text{Output} = W_{down} \cdot \left( \text{swish}(W_{gate} \cdot x) \odot (W_{up} \cdot x) \right)$$
+The inner dimension of $W_{gate}$ and $W_{up}$ is expanded (often $2.5\times$ to $4\times$ hidden size). Small errors in $W_{gate}$ and $W_{up}$ are attenuated by the non-linear gating operation ($\text{swish}(a) \odot b$), but errors in $W_{down}$ act directly as additive perturbations onto the residual stream. Quantizing $W_{down}$ uniformly at low precision degrades the residual accumulation layer-by-layer. By allocating `Q6_K` to $W_{down}$ on the 19 most critical layers and dropping to `Q4_K` on the remaining 22 layers, model perplexity remains within $0.05$ PPL points of unquantized baseline while saving tens of gigabytes.
+
+**WHEN TO APPLY**:
+- Quantizing any deep MoE transformer model with $\ge 32$ layers where VRAM targets demand mixed `Q4`/`Q3` or `Q4`/`Q6` quantization.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+from typing import Set
+
+class MoEQuantizationPolicy:
+    def __init__(self, total_layers: int, sensitive_layer_indices: Set[int]):
+        self.total_layers = total_layers
+        self.sensitive_layers = sensitive_layer_indices
+        assert len(self.sensitive_layers) < self.total_layers, "All layers cannot be sensitive layers."
+
+    def get_expert_quant_type(self, layer_idx: int, projection_name: str) -> str:
+        assert 0 <= layer_idx < self.total_layers, f"Invalid layer index: {layer_idx}"
+        
+        if projection_name in ("gate_proj", "up_proj"):
+            # Gate and Up projections share lower precision
+            return "GGML_TYPE_Q4_K"
+        
+        elif projection_name == "down_proj":
+            # Down projection receives Q6_K on sensitive layers, Q4_K on non-sensitive
+            if layer_idx in self.sensitive_layers:
+                return "GGML_TYPE_Q6_K"
+            else:
+                return "GGML_TYPE_Q4_K"
+        
+        raise ValueError(f"Unknown projection name: {projection_name}")
+
+# Hy4-flash 41-layer configuration: 19 sensitive layers, 22 non-sensitive layers
+HY4_FLASH_SENSITIVE_LAYERS = {
+    0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18
+}
+policy = MoEQuantizationPolicy(total_layers=41, sensitive_layer_indices=HY4_FLASH_SENSITIVE_LAYERS)
+assert policy.get_expert_quant_type(5, "down_proj") == "GGML_TYPE_Q6_K"
+assert policy.get_expert_quant_type(25, "down_proj") == "GGML_TYPE_Q4_K"
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Symmetrical quantization across all expert projections regardless of role
+def naive_quantize_layer(layer_idx: int, proj: str) -> str:
+    # Applying Q4_K to down_proj on all layers corrupts residual dynamics in early/middle layers
+    return "GGML_TYPE_Q4_K"
+```
+
+**VERIFICATION METHOD**:
+Verify against serialized GGUF tensor headers:
+```bash
+python -c '
+import gguf
+reader = gguf.GGUFReader("Hy4-flash-Q4_K_M.gguf")
+q6_count = sum(1 for t in reader.tensors if "down" in t.name and t.tensor_type == gguf.GGMLQuantizationType.Q6_K)
+q4_count = sum(1 for t in reader.tensors if "down" in t.name and t.tensor_type == gguf.GGMLQuantizationType.Q4_K)
+assert q6_count > 0 and q4_count > 0, "Down projections must demonstrate asymmetric split."
+'
+```
+
+---

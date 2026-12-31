@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-31T22:54:21.868Z",
+  "updated_at": "2026-12-31T23:14:35.733Z",
   "stats": {
-    "total_discovered": 25200,
-    "approved_pending_harvest": 23979,
+    "total_discovered": 25201,
+    "approved_pending_harvest": 23980,
     "harvested_count": 0,
     "rejected_count": 1221,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 23951,
+      "COMMUNITY_AND_EXPERT": 23952,
       "OFFICIAL_DOCUMENTATION": 723,
       "STANDARDS_AND_SPECIFICATIONS": 281,
       "ENGINEERING_BLOGS": 16,
@@ -545888,6 +545888,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mobilenativefoundation-store-learnings.md",
         "fileName": "mobilenativefoundation-store-learnings.md"
+      }
+    },
+    "SRC-B2C8786B8F40": {
+      "id": "SRC-B2C8786B8F40",
+      "url": "https://github.com/Niko1221/Strata/pull/7120",
+      "title": "https://github.com/Niko1221/Strata/pull/7120",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T23:14:35.732Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-angelslim-hy4-flash-gguf-learnings.md",
+        "fileName": "hf-angelslim-hy4-flash-gguf-learnings.md"
       }
     }
   }
