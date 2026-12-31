@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261229-NP2H",
-    "timestamp": "2026-12-29T21:21:08.009Z",
-    "repository": "Bitterbot-AI/bitterbot-desktop",
-    "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-    "contentHash": "3b0ae14faa3c890112e933e5489be65c475fdba904c5137e3478301100b14810",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-8M9Q",
-    "timestamp": "2026-12-29T21:37:24.158Z",
-    "repository": "zvec-ai/zvec-grep",
-    "learningId": "learn-github-zvec-ai-zvec-grep",
-    "contentHash": "d1007d9e940c2ebd80389f66d1319d88ea52f764178ded391a6369770732ce13",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-8OBY",
-    "timestamp": "2026-12-29T21:37:26.830Z",
-    "repository": "cypress-io/cypress",
-    "learningId": "learn-github-cypress-io-cypress",
-    "contentHash": "091007a6862817604b81042b962905e0177fc1bb771ad78d631c106deb86541e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261229-8Q7F",
     "timestamp": "2026-12-29T21:37:29.259Z",
     "repository": "TypeWhisper/typewhisper-mac",
@@ -7490,6 +7445,51 @@
     "repository": "actions/actions-runner-controller",
     "learningId": "learn-github-actions-actions-runner-controller",
     "contentHash": "e4cf7ca0d1c85952973774885e560bbf845657363abcc026fe38e82f8642d0a8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-BQ8D",
+    "timestamp": "2026-12-31T22:39:08.941Z",
+    "repository": "zenbu-labs/terminal-browser",
+    "learningId": "learn-github-zenbu-labs-terminal-browser",
+    "contentHash": "a5c2d34ccdd6988e9a4baaec93658b1092d4ac4406f8f81b4fba3166432add61",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-BQM3",
+    "timestamp": "2026-12-31T22:39:09.435Z",
+    "repository": "microsoft/Aion-1.0-Instruct-2.3B",
+    "learningId": "learn-huggingface-microsoft-aion-1-0-instruct-2-3b",
+    "contentHash": "4441adc0e7968e5c1f21e513684da99d1329d2118af3975df74c76f71827d3cc",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-C1GU",
+    "timestamp": "2026-12-31T22:39:23.502Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "25dfe04ad2ca3f72337a08eb6e546ce5014c752ab4ea00cafe666bdc37238dae",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

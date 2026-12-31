@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "49f6259e",
+    "sourceVersion": "d7e91216",
     "license": "Apache-2.0",
-    "contentHash": "0f9a872b823323cef03ecbe19398ae6f13b76bfd8ff133f1e98907fdf8f2aa6d",
-    "lastHarvestedAt": "2026-12-31T21:30:54.045Z",
+    "contentHash": "25dfe04ad2ca3f72337a08eb6e546ce5014c752ab4ea00cafe666bdc37238dae",
+    "lastHarvestedAt": "2026-12-31T22:39:23.509Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -7303,10 +7303,10 @@
     "repository": "zenbu-labs/terminal-browser",
     "platform": "github",
     "sourceUrl": "https://github.com/zenbu-labs/terminal-browser",
-    "sourceVersion": "fdd2efff",
+    "sourceVersion": "7fbda70d",
     "license": "MIT",
-    "contentHash": "1c26b558d46c9c9e7b7546fb032b7592fbae0743ce91d3100239ee7f20b712d3",
-    "lastHarvestedAt": "2026-12-29T22:51:40.875Z",
+    "contentHash": "a5c2d34ccdd6988e9a4baaec93658b1092d4ac4406f8f81b4fba3166432add61",
+    "lastHarvestedAt": "2026-12-31T22:39:08.950Z",
     "learningId": "learn-github-zenbu-labs-terminal-browser"
   },
   "kosi-libs-kodein": {
@@ -13055,8 +13055,8 @@
     "sourceUrl": "https://huggingface.co/microsoft/Aion-1.0-Instruct-2.3B",
     "sourceVersion": "hf-microsoft-aion-1.0-instruct-2.3b",
     "license": "Open-Source",
-    "contentHash": "3549b17bda108fc9371172aace27d6640dafd69a714ec0d753e04e31fa7b5eed",
-    "lastHarvestedAt": "2026-12-17T17:09:25.432Z",
+    "contentHash": "4441adc0e7968e5c1f21e513684da99d1329d2118af3975df74c76f71827d3cc",
+    "lastHarvestedAt": "2026-12-31T22:39:09.442Z",
     "learningId": "learn-huggingface-microsoft-aion-1-0-instruct-2-3b"
   },
   "hf-sentinel7-h3": {

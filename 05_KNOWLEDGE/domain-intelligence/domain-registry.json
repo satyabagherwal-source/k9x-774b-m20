@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T22:22:00.345Z",
+  "last_updated": "2026-12-31T22:39:38.710Z",
   "total_records": 5129,
   "domains": {
     "A": {
@@ -18181,8 +18181,8 @@
       "title": "Architecture Intelligence: zenbu-labs/terminal-browser Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zenbu-labs-terminal-browser-architecture-intelligence-zenbu-labs-terminal-browse.md",
       "repository": "zenbu-labs/terminal-browser",
-      "content_hash": "805a504420f73bf750f2d715c9c414ff37192223b04c110a31d82a2ac9d47611",
-      "created_at": "2026-12-25T00:51:07.729Z"
+      "content_hash": "b227b372f860f1e52af1af85df57248da514fd53a4139d28ea66e168f2794cb1",
+      "created_at": "2026-12-31T22:39:10.187Z"
     },
     "domain_intelligence-content-information-intelligence-okteto-okteto-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-okteto-okteto-core-invariants",
@@ -18217,8 +18217,8 @@
       "title": "Architecture Intelligence: zenbu-labs-terminal-browser-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zenbu-labs-terminal-browser-learnings-architecture-intelligence-zenbu-labs-termi.md",
       "repository": "zenbu-labs-terminal-browser-learnings",
-      "content_hash": "c4e72b0bc31cc9aa249af9c2bb1176a661336cd031e7d7cbb9b17ab9666db6d3",
-      "created_at": "2026-12-25T00:51:12.408Z"
+      "content_hash": "ec0fc61f1fcfddf57c75742ec87f33d40673429be8fcda4f9c5c9b310adcecf1",
+      "created_at": "2026-12-31T22:39:33.395Z"
     },
     "DOM-D-2F30EB65": {
       "record_id": "DOM-D-2F30EB65",
@@ -18892,8 +18892,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "54966592837d42e33972925a6169d59e63c3261df61c985fe2c0202d918ea26b",
-      "created_at": "2026-12-31T21:30:54.851Z"
+      "content_hash": "8ed4d148899e67c2d6cacdab6d1dd59efbc9e471669bf413e7d296949bd38c8d",
+      "created_at": "2026-12-31T22:39:24.595Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18952,8 +18952,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "180d4110a8c42f8b5e8208fd58b4a1cdb7f09017e378cb249a311c8681dd1f25",
-      "created_at": "2026-12-31T21:31:03.488Z"
+      "content_hash": "5d4e642b21b0d3c315da4a8f2e4b4948f4b02b0436ebd57845a9cbe4f29ef415",
+      "created_at": "2026-12-31T22:39:38.710Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -38901,8 +38901,8 @@
       "title": "Research & Knowledge Intelligence: microsoft/Aion-1.0-Instruct-2.3B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-microsoft-aion-1-0-instruct-2-3b-research-knowledge-intelligence-microsoft-ai.md",
       "repository": "microsoft/Aion-1.0-Instruct-2.3B",
-      "content_hash": "3b4746236ba2e6069215eec7bf103c7c2bc290c368c2c3381ee7a7f05feff45f",
-      "created_at": "2026-12-17T17:09:25.751Z"
+      "content_hash": "eb4159441fdc1490787d4759cb2bc21dc97183c8739261b3ca05761c793c2b9f",
+      "created_at": "2026-12-31T22:39:10.068Z"
     },
     "domain_intelligence-content-information-intelligence-itsdecodingai-llm-twin-course-learnings-core-in": {
       "record_id": "domain_intelligence-content-information-intelligence-itsdecodingai-llm-twin-course-learnings-core-in",
@@ -38961,8 +38961,8 @@
       "title": "Research & Knowledge Intelligence: hf-microsoft-aion-1.0-instruct-2.3b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-microsoft-aion-1-0-instruct-2-3b-learnings-research-knowledge-intelligence-hf.md",
       "repository": "hf-microsoft-aion-1.0-instruct-2.3b-learnings",
-      "content_hash": "03ea38a1a38cd89d4ba0f84ae36c27595257a14c095e01011b96facebf53e56f",
-      "created_at": "2026-12-17T17:09:40.233Z"
+      "content_hash": "69e949d3b730fa01102cf7bfdc866a6a84df5b5bd5f668a69b438ca9fef9fdf2",
+      "created_at": "2026-12-31T22:39:34.953Z"
     },
     "domain_intelligence-search-distribution-intelligence-open-source-legal-opencontracts-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-open-source-legal-opencontracts-core-invariants",

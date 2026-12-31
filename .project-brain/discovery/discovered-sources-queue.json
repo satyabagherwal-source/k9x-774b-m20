@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-31T22:21:55.769Z",
+  "updated_at": "2026-12-31T22:39:37.473Z",
   "stats": {
-    "total_discovered": 25185,
-    "approved_pending_harvest": 23967,
+    "total_discovered": 25194,
+    "approved_pending_harvest": 23973,
     "harvested_count": 0,
-    "rejected_count": 1218,
+    "rejected_count": 1221,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 23936,
+      "COMMUNITY_AND_EXPERT": 23945,
       "OFFICIAL_DOCUMENTATION": 723,
       "STANDARDS_AND_SPECIFICATIONS": 281,
       "ENGINEERING_BLOGS": 16,
@@ -545579,6 +545579,183 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-agnes-ai-agnes-3.1-flash-learnings.md",
         "fileName": "hf-agnes-ai-agnes-3.1-flash-learnings.md"
+      }
+    },
+    "SRC-F6D7E2FC7718": {
+      "id": "SRC-F6D7E2FC7718",
+      "url": "https://example.com/docs/start",
+      "title": "https://example.com/docs/start",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T22:39:29.781Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md",
+        "fileName": "zenbu-labs-terminal-browser-learnings.md"
+      }
+    },
+    "SRC-23A538FDE85C": {
+      "id": "SRC-23A538FDE85C",
+      "url": "https://example.com/pricing",
+      "title": "https://example.com/pricing",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T22:39:30.075Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md",
+        "fileName": "zenbu-labs-terminal-browser-learnings.md"
+      }
+    },
+    "SRC-4CAACAFE9714": {
+      "id": "SRC-4CAACAFE9714",
+      "url": "https://news.example.com/",
+      "title": "https://news.example.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T22:39:30.383Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md",
+        "fileName": "zenbu-labs-terminal-browser-learnings.md"
+      }
+    },
+    "SRC-FB9AF98C1A38": {
+      "id": "SRC-FB9AF98C1A38",
+      "url": "https://${text.replace(/^https?%3A%5C%2F%5C%2F%2F=",
+      "title": "https://${text.replace(/^https?%3A%5C%2F%5C%2F%2F=",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T22:39:30.677Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md",
+        "fileName": "zenbu-labs-terminal-browser-learnings.md"
+      }
+    },
+    "SRC-EEF39B87F5E7": {
+      "id": "SRC-EEF39B87F5E7",
+      "url": "https://example.com/$%7Bi",
+      "title": "https://example.com/$%7Bi",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T22:39:30.967Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md",
+        "fileName": "zenbu-labs-terminal-browser-learnings.md"
+      }
+    },
+    "SRC-0A932E1BFE4B": {
+      "id": "SRC-0A932E1BFE4B",
+      "url": "http://localhost:4848/docs/start",
+      "title": "http://localhost:4848/docs/start",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-31T22:39:31.292Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md",
+        "fileName": "zenbu-labs-terminal-browser-learnings.md"
+      }
+    },
+    "SRC-671430239EC9": {
+      "id": "SRC-671430239EC9",
+      "url": "http://localhost:4849/docs/start",
+      "title": "http://localhost:4849/docs/start",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-31T22:39:31.581Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md",
+        "fileName": "zenbu-labs-terminal-browser-learnings.md"
+      }
+    },
+    "SRC-0856A7FE0B46": {
+      "id": "SRC-0856A7FE0B46",
+      "url": "http://localhost:4849/",
+      "title": "http://localhost:4849/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-31T22:39:31.872Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md",
+        "fileName": "zenbu-labs-terminal-browser-learnings.md"
+      }
+    },
+    "SRC-FEC37A00BE25": {
+      "id": "SRC-FEC37A00BE25",
+      "url": "https://www.uvm.edu/~cbcafier/cs2510/content/01_logic_kr/resolution.html",
+      "title": "https://www.uvm.edu/~cbcafier/cs2510/content/01_logic_kr/resolution.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T22:39:37.472Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
+        "fileName": "nucleoidai-nucleoid-learnings.md"
       }
     }
   }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-31T22:21:19.170Z",
+  "last_updated": "2026-12-31T22:39:23.523Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3487,14 +3487,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "0f9a872b823323cef03ecbe19398ae6f13b76bfd8ff133f1e98907fdf8f2aa6d",
-      "verified_at": "2026-12-31T21:30:54.055Z",
+      "content_hash": "25dfe04ad2ca3f72337a08eb6e546ce5014c752ab4ea00cafe666bdc37238dae",
+      "verified_at": "2026-12-31T22:39:23.522Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-31T21:30:54.056Z"
+      "last_updated": "2026-12-31T22:39:23.522Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -11002,14 +11002,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zenbu-labs-terminal-browser",
-      "content_hash": "1c26b558d46c9c9e7b7546fb032b7592fbae0743ce91d3100239ee7f20b712d3",
-      "verified_at": "2026-12-29T22:51:40.887Z",
+      "content_hash": "a5c2d34ccdd6988e9a4baaec93658b1092d4ac4406f8f81b4fba3166432add61",
+      "verified_at": "2026-12-31T22:39:08.968Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T22:51:40.887Z"
+      "last_updated": "2026-12-31T22:39:08.969Z"
     },
     "kosi-libs/Kodein": {
       "repository": "kosi-libs/Kodein",
@@ -19672,14 +19672,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-microsoft-aion-1-0-instruct-2-3b",
-      "content_hash": "3549b17bda108fc9371172aace27d6640dafd69a714ec0d753e04e31fa7b5eed",
-      "verified_at": "2026-12-17T17:09:25.446Z",
+      "content_hash": "4441adc0e7968e5c1f21e513684da99d1329d2118af3975df74c76f71827d3cc",
+      "verified_at": "2026-12-31T22:39:09.456Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T17:09:25.446Z"
+      "last_updated": "2026-12-31T22:39:09.456Z"
     },
     "Sentinel7/h3": {
       "repository": "Sentinel7/h3",

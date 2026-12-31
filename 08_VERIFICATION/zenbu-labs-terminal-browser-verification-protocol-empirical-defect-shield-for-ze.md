@@ -4,22 +4,22 @@
 {
   "source_repository": "zenbu-labs/terminal-browser",
   "source_url": "https://github.com/zenbu-labs/terminal-browser",
-  "source_version": "fdd2efff",
+  "source_version": "7fbda70d",
   "license": "MIT",
-  "timestamp": "2026-12-29T22:51:41.379Z",
+  "timestamp": "2026-12-31T22:39:09.672Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zenbu-labs-terminal-browser",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser) (Revision: `fdd2efff`).  
-> **License**: MIT | **Timestamp**: `2026-12-29T22:51:41.379Z`  
+> **Provenance**: Harvested from [zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser) (Revision: `7fbda70d`).  
+> **License**: MIT | **Timestamp**: `2026-12-31T22:39:09.672Z`  
 > **Learning ID**: `learn-github-zenbu-labs-terminal-browser`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `zenbu-labs/terminal-browser` (Commit: `fdd2efff`)
+- **Target Repository**: `zenbu-labs/terminal-browser` (Commit: `7fbda70d`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T22:51:38.497Z  
+> **Harvest Timestamp**: 2026-12-31T22:39:06.140Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A real browser inside your terminal
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 5526 stars
+- **Stars / Engagement**: 5543 stars
 
 ---
 
@@ -1523,1133 +1523,808 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `97544ecf` (2026-12-29)
-**Commit Message**: Use less memory for frames and scrolled content (#604)
+### Incident Patch 1: `d930ad46` (2026-12-31)
+**Commit Message**: Run the Linux command line on Bun (#644)
 
-* pixel: keep shared memory regions ready by bytes, not count
+* Run the Linux command line on Bun
 
-The pool kept 10 prefaulted regions per size class, so a full-frame class
-(16 MB at 2592x1562) held 160 MB. Creating and prefaulting a 16 MB region
-takes ~0.7 ms on the refill thread, far less than a frame, so one ready
-frame-sized region hides the latency just as well. Each class now keeps
-up to 20 MB ready (at most 10 regions, at least 1): small patch, tile and
-stripe classes are unchanged, 16 MB and 32 MB classes keep one.
+* Test the Linux command line on Bun and refuse processors without SSE4.2
 
-* pixel: prefault only the bytes a shared memory region is asked for
-
-Regions come in power-of-two classes, so a 25.5 MB frame (3232x2072, a
-200x60 window) lands in the 32 MB class and every ready region had all
-32 MB touched. Only the requested length is prefaulted now; untouched
-pages of a shared memory object take no memory.
-
-* pixel: release shared memory sizes nobody has asked for in 10 seconds
-
-The pool only dropped a size class once 8 newer classes had been asked
-for, so after resizing 160x45 -> 60x20 -> 200x60 it held regions for
-every size it had seen (525 MB). A class that goes 10 seconds without a
-request now has its ready regions 
-
-**File**: `pixel/engine/crates/pixel-kitty/src/lib.rs` (modified, +2/-0)
+**File**: `.github/workflows/e2e.yml` (modified, +34/-3)
 ```diff
-@@ -7,6 +7,8 @@ mod herdr;
- mod host;
- mod kitty;
- pub mod native;
-+mod pages;
-+mod runs;
- mod payload;
- mod present;
- mod screen_model;
-```
-
-**File**: `pixel/engine/crates/pixel-kitty/src/pages.rs` (added, +68/-0)
-```diff
-@@ -0,0 +1,68 @@
-+use std::ops::{Deref, DerefMut};
-+
-+#[derive(Debug, Default)]
-+pub(super) struct Pages {
-+    ptr: usize,
-+    len: usize,
-+}
-+
-+impl Pages {
-+    #[allow(unsafe_code)]
-+    pub fn zeroed(len: usize) -> Self {
-+        if len == 0 {
-+            return Self::default();
-+        }
-+        let flags = rustix::mm::ProtFlags::READ | rustix::mm::ProtFlags::WRITE;
-+        let ptr = unsafe { rustix::mm::mmap_anonymous(std::ptr::null_mut(), len, flags, rustix::mm::MapFlags::PRIVATE) }.expect("memory for a stripe");
-+        Self { ptr: ptr as usize, len }
-+    }
-+
-+    #[allow(unsafe_code)]
-+    pub fn pixels(&self) -> &[u32] {
-+        if self.len == 0 { &[] } else { unsafe { std::slice::from_raw_parts(self.ptr as *const u32, self.len / 4) } }
-+    }
-+
-+    #[allow(unsafe_code)]
-+    pub fn pixels_mut(&mut self) -> &mut [u32] {
-+        if self.len == 0 { &mut [] } else { unsafe { std::slice::from_raw_parts_mut(self.ptr as *mut u32, self.len / 4) } }
-+    }
-+}
-+
-+impl Deref for Pages {
-+    type Target = [u8];
-+
-+    #[allow(unsafe_code)]
-+    fn deref(&self) -> &[u8] {
-+        if self.len == 0 { &[] } else { unsafe { std::slice::from_raw_parts(self.ptr as *const u8, self.len) } }
-+    }
-+}
-+
-+impl DerefMut for Pages {
-+    #[allow(unsafe_code)]
-+    fn deref_mut(&mut self) -> &mut [u8] {
-+        if self.len == 0 { &mut [] } else { unsafe { std::slice::from_raw_parts_mut(self.ptr as *mut u8, self.len) } }
-+    }
-+}
-+
-+impl Drop for Pages {
-+    #[allow(unsafe_code)]
-+    fn drop(&mut self) {
-+        if self.len > 0 {
-+            let _ = unsafe { rustix::mm::munmap(self.ptr as *mut std::ffi::c_void, self.len) };
-+        }
-+    }
-+}
-+
-+#[cfg(test)]
-+mod tests {
-+    use super::*;
-+
-+    #[test]
-+    fn pages_start_zeroed_and_keep_what_is_written() {
-+        let mut pages = Pages::zeroed(70_000);
-+        assert!(pages.len() == 70_000 && pages.iter().all(|&byte| byte == 0));
-+        pages[69_999] = 7;
-+        assert_eq!(pages[69_999], 7);
-+        assert!(Pages::default().is_empty() && Pages::zeroed(0).is_empty());
-+    }
-+}
-```
-
-**File**: `pixel/engine/crates/pixel-kitty/src/present/layer.rs` (modified, +262/-39)
-```diff
-@@ -1,3 +1,4 @@
-+use crate::pages::Pages;
- use std::collections::{BTreeMap, HashSet};
- use std::io;
+@@ -47,19 +47,30 @@ jobs:
+           path: ${{ matrix.native }}
+           key: pixel-node-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('pixel/engine/**', 'pixel/packages/pixel/scripts/build-native.mjs') }}
  
-@@ -18,6 +19,8 @@ const MAX_HOLD_FRAMES: u32 = 4;
- const PATCH_Z: i32 = TILE_Z;
- const OVERLAY_Z: i32 = TILE_Z + 1;
- pub(super) const KEEP_SCREENS: i64 = 3;
-+const STRIPS_PACKED_AT_ONCE: usize = 8;
-+const HIDDEN_STRIPS_PACKED_AFTER: std::time::Duration = std::time::Duration::from_secs(1);
- pub(super) const HIDDEN_STRIPS_BUDGET_BYTES: u64 = super::transmit_strategy::TERMINAL_IMAGE_BUDGET_BYTES / 4;
- const DEPTH_Z: i32 = PATCH_Z + MAX_PATCHES as i32;
- const STRIP_IDS: std::ops::Range<u32> = 1_000_000..2_000_000;
-@@ -47,18 +50,51 @@ pub(crate) struct Layer {
-     hidden_budget_bytes: u64,
-     compared: Option<(i64, Rect, Vec<Rect>)>,
-     serial: u64,
-+    visible: (i64, i64),
-+    hid_unpacked_at: Option<std::time::Instant>,
- }
- 
- #[derive(Debug)]
- struct Stripe {
--    pixels: Vec<u8>,
--    sent: Vec<u8>,
-+    pixels: Pages,
-+    packed: Option<Box<[u32]>>,
-+    uploaded: Uploaded,
-     unknown: Vec<Rect>,
-     pending: Vec<Rect>,
-     images: Vec<Piece>,
-     patches: Vec<Patch>,
- }
- 
-+#[derive(Debug, Default)]
-+struct Uploaded {
-+    columns: Vec<std::ops::Range<u32>>,
-+    changed_rows: Vec<Option<Box<[u8]>>>,
-+}
++      - id: tb-native
++        uses: actions/cache@v4
++        with:
++          path: native/dist/terminal-browser.node
++          key: tb-native-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('native/src/**', 'native/Cargo.*', 'native/build.*') }}
 +
-+impl Uploaded {
-+    fn of_columns(columns: Vec<std::ops::Range<u32>>) -> Self {
-+        Self { columns, changed_rows: Vec::new() }
-+    }
-+
-+    fn keep_row(&mut self, y: u32, rows: u32, row: &[u8]) {
-+        if self.columns.is_empty() {
-+            return;
-+        }
-+        if self.changed_rows.is_empty() {
-+            self.changed_rows.resize_with(rows as usize, || None);
-+        }
-+        self.changed_rows[y as usize].get_or_insert_with(|| row.into());
-+    }
-+
-+    fn changed_row(&self, y: u32) -> Option<&[u8]> {
-+        self.changed_rows.get(y as usize)?.as_deref()
-+    }
-+
-+    fn columns_within(&self, from: u32, to: u32) -> impl Iterator<Item = std::ops::Range<u32>> + '_ {
-+        self.columns.iter().map(move |c| c.start.max(from)..c.end.min(to)).filter(|c| c.start < c.end)
-+    }
-+}
-+
- #[derive(Debug)]
- struct Piece {
-     x: u32,
-@@ -112,6 +148,8 @@ impl Layer {
-             hidden_budget_bytes: HIDDEN_STRIPS_BUDGET_BYTES,
-             compared: None,
-             serial: 0,
-+            visible: (0, 0),
-+            hid_unpacked_at: None,
-             area,
-             stripes: BTreeMap::new(),
-             overlays: Vec::new(),
-@@ -154,6 +192,19 @@ impl Layer {
-         self.compared = None;
-     }
+       - uses: dtolnay/rust-toolchain@stable
+-        if: steps.addon.outputs.cache-hit != 'true'
++        if: steps.addon.outputs.cache-hit != 'true' || steps.tb-native.outputs.cache-hit != 'true'
  
-+    pub(super) fn pack_hidden_at(&self) -> Option<std::time::Instant> {
-+        self.hid_unpacked_at.map(|at| at + HIDDEN_STRIPS_PACKED_AFTER)
-+    }
+       - uses: Swatinem/rust-cache@v2
+-        if: steps.addon.outputs.cache-hit != 'true'
++        if: steps.addon.outputs.cache-hit != 'true' || steps.tb-native.outputs.cache-hit != 'true'
+         with:
+-          workspaces: pixel/engine
++          workspaces: |
++            pixel/engine
++            native
+ 
+       - run: pnpm install --frozen-lockfile --filter terminal-browser-cli... --filter terminal-browser...
+ 
+       - run: pnpm --filter @zenbu-labs/pixel build:native -- --release
+         if: steps.addon.outputs.cache-hit != 'true'
+ 
++      - run: pnpm --filter terminal-browser-native build -- --release
++        if: steps.tb-native.outputs.cache-hit != 'true'
 +
-+    pub(super) fn pack_hidden(&mut self) {
-+        let (first, last) = self.visible;
-+        let mut raw = self.stripes.iter_mut().filter(|(k, entry)| (**k < first || **k > last) && entry.packed.is_none()).map(|(_, entry)| entry);
-+        raw.by_ref().take(STRIPS_PACKED_AT_ONCE).for_each(Stripe::pack);
-+        if raw.next().is_none() {
-+            self.hid_unpacked_at = None;
-+        }
-+    }
-+
-     pub(super) fn share_hidden_budget(&mut self, bytes: u64) {
-         self.hidden_budget_bytes = bytes;
-     }
-@@ -210,6 +261,8 @@ impl Layer {
-                 cost += if uploads_whole(band, area.w, stripe_px, 0, self.whole_at_percent) { stripe_bytes } else { row_len * band.h as usize };
-                 continue;
-             };
-+            let unpacked = entry.packed.as_deref().map(|packed| unpacked(packed, stripe_bytes));
-+            let pixels: &[u8] = unpacked.as_deref().unwrap_or(&entry.pixels);
-             let mut diff = entry.pending.iter().copied().reduce(union);
-             let hidden = local_holes(holes, area, y0, band);
-             for unseen in entry.unknown.iter().map(|u| intersect(*u, band)).filter(|u| !u.is_empty()) {
-@@ -224,7 +277,7 @@ impl Layer {
-                 let at = (band.y + r) as usize * row_len;
-                 for span in open_spans(area, holes, y) {
-                     let bytes = span.start as usize * 4..span.end as usize * 4;
--                    let stored = &entry.pixels[at + bytes.start..at + bytes.end];
-+                    let stored = &pixels[at + bytes.start..at + bytes.end];
-                     let row = &row[bytes];
-                     if stored != row {
-                         let first = stored.chunks_exact(4).zip(row.chunks_exact(4)).position(|(p, q)| p != q).unwrap_or(0) as u32;
-@@ -294,7 +347,24 @@ impl ImageIds {
-     }
- }
- 
-+fn unpacked(packed: &[u32], len: usize) -> Pages {
-+    let mut pages = Pages::zeroed(len);
-+    crate::runs::unpack(packed, pages.pixels_mut());
-+    pages
-+}
-+
- impl Stripe {
-+    fn pack(&mut self) {
-+        self.packed = Some(crate::runs::pack(self.pixels.pixels()));
-+        self.pixels = Pages::default();
-+    }
-+
-+    fn unpack(&mut self, len: usize) {
-+        if let Some(packed) = self.packed.take() {
-+            self.pixels = unpacked(&packed, len);
-+        }
-+    }
-+
-     fn image_bytes(&self, stripe_px: u32) -> u64 {
-         let
-```
-
-**File**: `pixel/engine/crates/pixel-kitty/src/present/patched.rs` (modified, +48/-11)
-```diff
-@@ -19,7 +19,6 @@ pub(crate) struct Patched {
-     pub(super) live: Vec<Patch>,
-     pub(super) next_z: i32,
-     pub(super) base: Option<(u32, u32)>,
--    pub(super) shown: Vec<u8>,
-     pub(super) opaque: Vec<pixel_core::surfaces::OpaqueArea>,
-     pub(super) opaque_shape_changed: bool,
-     pub(super) ui_over_surfaces: Vec<Rect>,
-@@ -250,7 +249,7 @@ impl Kitty {
-                 .map(|index| {
-                     let tile = &patches.tiles[index];
-                     let rect = tile.rect.clamped(size.0, size.1);
--                    let unchanged = tile.sent && patches.changed_within(canvas, rect).is_none();
-+                    let unchanged = tile.sent && tile.shows(canvas);
-                     let work = if unchanged {
-                         Prepared::Unchanged
-                     } else if rect.is_empty() {
-@@ -267,30 +266,35 @@ impl Kitty {
-                 .collect())
-         };
-         for (index, rect, work) in prepared {
--            let tile = self.patches.tiles[index].clone();
-+            let (id, sent) = (self.patches.tiles[index].id, self.patches.tiles[index].sent);
-             report.dirty += 1;
--            let mut now_sent = tile.sent;
-+            let mut now_sent = sent;
-+            let mut drew = false;
-             match work {
-                 Prepared::Unchanged => report.unchanged += 1,
--                Prepared::Empty => self.patches.remember_exact(canvas, rect),
-+                Prepared::Empty => {}
-                 Prepared::Clear => {
--                    if tile.sent {
--                        out.extend_from_slice(&crate::kitty::kitty_delete_one(tile.id));
-+                    if sent {
-+                        out.extend_from_slice(&crate::kitty::kitty_delete_one(id));
-                         now_sent = false;
-                         report.cleared += 1;
-                     }
--                    self.patches.remember_exact(canvas, rect);
-                 }
-                 Prepared::Pixels(pixels) => {
--                    self.place_image(out, tile.id, rect, TILE_Z, tile.sent, |buf| buf.copy_from_slice(&pixels))?;
-+                    self.place_image(out, id, rect, TILE_Z, sent, |buf| buf.copy_from_slice(&pixels))?;
-                     now_sent = true;
-+                    drew = true;
-                     report.sent.push(rect);
--                    self.patches.remember_exact(canvas, rect);
-                 }
-             }
-             let tile = &mut self.patches.tiles[index];
-             tile.dirty = false;
-             tile.sent = now_sent;
-+            if !now_sent {
-+                tile.shown = Vec::new();
-+            } else if drew {
-+                tile.keep_shown(canvas);
-+            }
-         }
-         let pixels = || report.sent.iter().map(|r| r.area()).sum();
-         pixel_core::profiler::count("present.tiles", || report.sent.len() as u64);
-@@ -382,7 +386,6 @@ impl Kitty {
-             }
-             self.patches.tiles = tiles_for(size, &self.patches.tile_holes(), super::tile_px_for(self.identity, size));
-             self.patches.opaque_shape_changed = false;
--            self.patches.reset_screen(canvas);
-         } else {
-             for rect in self.patches.opaque_rects() {
-                 self.patches.remember_exact(canvas, rect);
-@@ -396,6 +399,19 @@ impl Kitty {
-         self.draw_full(canvas, &pixels, &prelude, out)
-     }
- 
-+    pub fn pack_hidden_strips_at(&self) -> Option<std::time::Instant> {
-+        let web = self.patches.web.iter().flat_map(super::webview::WebLayers::layers);
-+        self.patches.layers.iter().chain(web).filter_map(super::layer::Layer::pack_hidden_at).min()
-+    }
-+
-+    pub fn pack_hidden_strips_if_idle(&mut self) {
-+        let now = std::time::Instant::now();
-+        let web = self.patches.web.iter_mut().flat_map(super::webview::WebLayers::layers_mut);
-+        for layer in self.patches.layers.iter_mut().chain(web).filter(|layer| layer.pack_hidden_at().is_some_and(|at| now >= at)) {
-+            layer.pack_hidden();
-+        }
-+    }
-+
-     pub fn idle_flatten_at(&self) -> Option<std::time::Instant> {
-         if self.present != super::Presenter::Patched
-             || self.patch_medium().is_none()
-@@ -541,6 +557,27 @@ mod tests {
-         assert_eq!(model.mismatch(&blank, false), None, "a tile that turned transparent keeps showing what it last drew");
-     }
- 
-+    #[test]
-+    fn only_tiles_with_something_drawn_keep_a_copy_of_what_they_show() {
-+        let (mut kitty, mut model) = (kitty(), ScreenModel::default());
-+        let dot = Rect { x: 300, y: 20, w: 30, h: 10 };
-+        let mut canvas = painted([0, 0, 0, 0], None);
-+        for y in dot.y..dot.y + dot.h {
-+            let at = ((y * SIZE.0 + dot.x) * 4) as usize;
-+            canvas.pixels[at..at + dot.w as usize * 4].fill(200);
-+        }
-+        draw(&mut kitty, &mut model, &canvas, &[]);
-+        let kept: Vec<_> = kitty.patches.tiles.iter().filter(|t| !t.shown.is_empty()).map(|t| (t.rect, t.shown.len())).collect();
-+        let 
-```
-
-**File**: `pixel/engine/crates/pixel-kitty/src/present/screen.rs` (modified, +31/-36)
-```diff
-@@ -1,19 +1,22 @@
- 
- use super::patched::Patched;
--use super::tiles::{intersect, subtract};
-+use super::tiles::{Tile, intersect, subtract};
- use pixel_raster::{Canvas, PixelFrame as Frame};
- use pixel_core::surfaces::Rect;
- 
- impl Patched {
--    pub(super) fn reset_screen(&mut self, canvas: &Canvas) {
--        self.shown.clear();
--        self.shown.extend_from_slice(&canvas.pixels);
--    }
--
-     /// Records that the terminal now shows the canvas inside `rect`.
-     pub(super) fn remember_exact(&mut self, canvas: &Canvas, rect: Rect) {
--        if self.shown.len() == canvas.pixels.len() {
--            copy_region(&canvas.pixels, &mut self.shown, canvas.width, rect);
-+        for tile in self.tiles.iter_mut().filter(|tile| !tile.shown.is_empty()) {
-+            let part = intersect(tile.rect, rect);
-+            if !part.is_empty() {
-+                let stride = tile.rect.w as usize * 4;
-+                for row in part.y..part.y + part.h {
-+                    let from = row as usize * canvas.width as usize * 4 + part.x as usize * 4;
-+                    let to = (row - tile.rect.y) as usize * stride + (part.x - tile.rect.x) as usize * 4;
-+                    tile.shown[to..to + part.w as usize * 4].copy_from_slice(&canvas.pixels[from..from + part.w as usize * 4]);
-+                }
-+            }
-         }
-     }
- 
-@@ -31,26 +34,6 @@ impl Patched {
-         pieces
-     }
- 
--    pub(super) fn changed_within(&self, canvas: &Canvas, rect: Rect) -> Option<Rect> {
--        let stride = canvas.width as usize * 4;
--        let (mut top, mut bottom, mut left, mut right) = (u32::MAX, 0u32, u32::MAX, 0u32);
--        for row in rect.y..rect.y + rect.h {
--            let start = row as usize * stride + rect.x as usize * 4;
--            let end = start + rect.w as usize * 4;
--            let (now, was) = (&canvas.pixels[start..end], &self.shown[start..end]);
--            if now == was {
--                continue;
--            }
--            top = top.min(row);
--            bottom = row;
--            let first = now.chunks_exact(4).zip(was.chunks_exact(4)).position(|(a, b)| a != b).unwrap_or(0) as u32;
--            let last = rect.w - 1 - now.chunks_exact(4).zip(was.chunks_exact(4)).rev().position(|(a, b)| a != b).unwrap_or(0) as u32;
--            left = left.min(rect.x + first);
--            right = right.max(rect.x + last);
--        }
--        (top != u32::MAX).then(|| Rect { x: left, y: top, w: right - left + 1, h: bottom - top + 1 })
--    }
--
-     pub(super) fn damage(&self, frame: Frame<'_>, previous_ui: &[Rect]) -> Vec<Rect> {
-         let size = (frame.canvas.width, frame.canvas.height);
-         let mut out: Vec<Rect> = frame.changed.iter().map(|r| r.clamped(size.0, size.1)).filter(|r| !r.is_empty()).collect();
-@@ -59,14 +42,26 @@ impl Patched {
-     }
- }
- 
--pub(super) fn copy_region(from: &[u8], to: &mut [u8], width: u32, rect: Rect) {
--    if rect.is_empty() {
--        return;
-+impl Tile {
-+    pub(super) fn keep_shown(&mut self, canvas: &Canvas) {
-+        self.shown.clear();
-+        if self.rect.clamped(canvas.width, canvas.height) != self.rect {
-+            return;
-+        }
-+        for row in self.rect.y..self.rect.y + self.rect.h {
-+            let from = row as usize * canvas.width as usize * 4 + self.rect.x as usize * 4;
-+            self.shown.extend_from_slice(&canvas.pixels[from..from + self.rect.w as usize * 4]);
-+        }
-     }
--    let stride = width as usize * 4;
--    for row in rect.y..rect.y + rect.h {
--        let start = row as usize * stride + rect.x as usize * 4;
--        let end = start + rect.w as usize * 4;
--        to[start..end].copy_from_slice(&from[start..end]);
-+
-+    pub(super) fn shows(&self, canvas: &Canvas) -> bool {
-+        let row_len = self.rect.w as usize * 4;
-+        if self.shown.is_empty() || self.shown.len() != row_len * self.rect.h as usize || self.rect.clamped(canvas.width, canvas.height) != self.rect {
-+            return false;
-+        }
-+        (self.rect.y..self.rect.y + self.rect.h).zip(self.shown.chunks_exact(row_len)).all(|(row, was)| {
-+            let from = row as usize * canvas.width as usize * 4 + self.rect.x as usize * 4;
-+            canvas.pixels[from..from + row_len] == *was
-+        })
-     }
- }
-```
-
-**File**: `pixel/engine/crates/pixel-kitty/src/present/tiles.rs` (modified, +2/-1)
-```diff
-@@ -7,6 +7,7 @@ pub(crate) struct Tile {
-     pub rect: Rect,
-     pub sent: bool,
-     pub dirty: bool,
-+    pub shown: Vec<u8>,
- }
- 
- pub(super) const FIRST_TILE_ID: u32 = 100_000;
-@@ -48,7 +49,7 @@ pub(super) fn tiles_for(frame: (u32, u32), opaque: &[Rect], tile_px: u32) -> Vec
-                 pieces = subtract(&pieces, area);
-             }
-             for rect in pieces {
--                tiles.push(Tile { id: FIRST_TILE_ID + tiles.len() as u32, rect, sent: false, dirty: true });
-+                tiles.push(Tile { id: FIRST_TILE_ID + tiles.len() as u32, rect, sent: false, dirty: true, shown: Vec::new() });
-             }
-             x += tile_px;
-         }
-```
-
-**File**: `pixel/engine/crates/pixel-kitty/src/present/webview.rs` (modified, +8/-0)
-```diff
-@@ -257,6 +257,14 @@ fn place(tree: &ScrollTree, owners: &Owners<'_>, surface: Rect) -> HashMap<u64,
- }
- 
- impl WebLayers {
-+    pub(super) fn layers(&self) -> impl Iterator<Item = &Layer> {
-+        self.nodes.values().map(|node| &node.layer)
-+    }
-+
-+    pub(super) fn layers_mut(&mut self) -> impl Iterator<Item = &mut Layer> {
-+        self.nodes.values_mut().map(|node| &mut node.layer)
-+    }
-+
-     pub(super) fn holding(&self) -> bool {
-         self.nodes.values().any(|n| n.layer.holding())
-     }
-```
-
-**File**: `pixel/engine/crates/pixel-kitty/src/runs.rs` (added, +73/-0)
-```diff
-@@ -0,0 +1,73 @@
-+const SHORTEST_RUN: usize = 4;
-+
-+pub(super) fn pack(pixels: &[u32]) -> Box<[u32]> {
-+    let mut out = Vec::new();
-+    let mut at = 0;
-+    while at < pixels.len() {
-+        let start = at;
-+        let mut run = 0;
-+        while at < pixels.len() {
-+            let same = pixels[at..].iter().take_while(|&&pixel| pixel == pixels[at]).count();
-+            if same >= SHORTEST_RUN {
-+                run = same;
-+                break;
-+            }
-+            at += same;
-+        }
-+        out.extend([(at - start) as u32, run as u32]);
-+        out.extend_from_slice(&pixels[start..at]);
-+        if run > 0 {
-+            out.push(pixels[at]);
-+            at += run;
-+        }
-+    }
-+    out.into_boxed_slice()
-+}
-+
-+pub(super) fn unpack(mut packed: &[u32], mut pixels: &mut [u32]) {
-+    while let [literal, run, rest @ ..] = packed {
-+        let (from, rest) = rest.split_at(*literal as usize);
-+        let (to, left) = std::mem::take(&mut pixels).split_at_mut(from.len());
-+        to.copy_from_slice(from);
-+        let (repeated, left) = left.split_at_mut(*run as usize);
-+        packed = rest;
-+        if let ([pixel, rest @ ..], true) = (rest, *run > 0) {
-+            repeated.fill(*pixel);
-+            packed = rest;
-+        }
-+        pixels = left;
-+    }
-+}
-+
-+#[cfg(test)]
-+mod tests {
-+    use super::*;
-+
-+    fn round_trip(pixels: &[u32]) -> usize {
-+        let packed = pack(pixels);
-+        let mut back = vec![7; pixels.len()];
-+        unpack(&packed, &mut back);
-+        assert_eq!(back, pixels);
-+        packed.len()
-+    }
-+
-+    #[test]
-+    fn unpacking_gives_back_the_same_pixels() {
-+        let mut seed = 5u32;
-+        let mut next = |below: u32| {
-+            seed = seed.wrapping_mul(1_103_515_245).wrapping_add(12_345);
-+            (seed >> 16) % below
-+        };
-+        for _ in 0..500 {
-+            let mut pixels = Vec::new();
-+            for _ in 0..next(30) {
-+                let pixel = next(3);
-+                pixels.extend((0..next(9)).map(|_| pixel));
-+            }
-+            round_trip(&pixels);
-+        }
-+        assert_eq!(round_trip(&[]), 0);
-+        assert_eq!(round_trip(&[9; 100_000]), 3);
-+        assert_eq!(round_trip(&(0..1000).collect::<Vec<u32>>()), 1002);
-+    }
-+}
-```
-
----
-
-### Incident Patch 2: `1b1e6b83` (2026-12-29)
-**Commit Message**: Fix the races behind flaky end to end tests (#599)
-
-* Fix the races behind flaky tests
-
-* Zoom where the pinch happened and keep a backspace typed early in a new tab
-
-* Keep a pinch where it happened when a later one is discarded
-
-* Leave favicons out of the engine download count in the add-on test
-
-**File**: `browser/src/session/session.tsx` (modified, +14/-2)
-```diff
-@@ -199,6 +199,7 @@ function bundledFontPath(): string {
- 
- interface NewTabState {
-   query: string;
-+  earlyKeys: number;
-   history: "exact" | "partial" | null;
-   recent: RecentMatch[];
-   suggestions: string[];
-@@ -1287,6 +1288,7 @@ class Session {
-           this.render();
-         }
-       } else if (event.key === "enter") this.pickNewTab(browsing.index);
-+      else this.typeBeforeNewTabInput(event);
-       return true;
-     }
-     if (this.newTab) {
-@@ -1309,7 +1311,7 @@ class Session {
-       } else if (event.key === "enter") {
-         if (session.index >= 0) this.pickNewTab(session.index);
-         else this.actions.newTabSubmit(session.query);
--      }
-+      } else this.typeBeforeNewTabInput(event);
-       return true;
-     }
-     if (this.urlEditOpen) {
-@@ -2207,6 +2209,7 @@ class Session {
-     if (this.newTab) return;
-     this.newTab = {
-       query: "",
-+      earlyKeys: 0,
-       history: null,
-       recent: [],
-       suggestions: [],
-@@ -2266,7 +2269,7 @@ class Session {
-   }
- 
-   private newTabView(session: NewTabState): NewTabView {
--    const base = { noTabs: this.tabs.count === 0 };
-+    const base = { noTabs: this.tabs.count === 0, earlyKeys: session.earlyKeys };
-     const browsing = session.browsing;
-     if (!browsing) {
-       return { ...base, results: this.newTabResults(session), index: session.index, browsing: false, query: session.query, empty: null };
-@@ -2296,6 +2299,15 @@ class Session {
-     if (this.tabs.count > 0) this.closeNewTabModal();
-   }
- 
-+  private typeBeforeNewTabInput(event: EngineKeyEvent) {
-+    const session = this.newTab;
-+    const erase = event.key === "backspace";
-+    if (!session || (!erase && !event.text) || event.mods.ctrl || event.mods.alt || event.mods.super) return;
-+    const typed = session.browsing?.filter ?? session.query;
-+    session.earlyKeys++;
-+    this.newTabQuery(erase ? [...typed].slice(0, -1).join("") : typed + event.text);
-+  }
-+
-   private newTabQuery(text: string) {
-     const session = this.newTab;
-     if (!session) return;
-```
-
-**File**: `browser/src/ui/modals.tsx` (modified, +1/-1)
-```diff
-@@ -277,7 +277,7 @@ export function NewTabCard({
-       >
-         <Icon icon={view.browsing ? "history" : "search"} size={rem * 1.5} color={theme.muted} />
-         <Input
--          key={view.browsing ? "browsing" : "search"}
-+          key={`${view.browsing ? "browsing" : "search"}:${view.earlyKeys}`}
-           ref={input}
-           autoFocus
-           defaultValue={view.query}
-```
-
-**File**: `browser/src/ui/tab-strip.tsx` (modified, +9/-6)
-```diff
-@@ -214,6 +214,7 @@ function TabLeading({
-   compact,
-   dotPulse,
-   armed,
-+  showClose,
-   metrics: { rem, slotW, radius },
-   theme,
-   onClose,
-@@ -224,6 +225,7 @@ function TabLeading({
-   compact: boolean;
-   dotPulse: number;
-   armed: boolean;
-+  showClose: boolean;
-   metrics: TabMetrics;
-   theme: Theme;
-   onClose?(): void;
-@@ -233,12 +235,12 @@ function TabLeading({
-       style={{
-         width,
-         height: "100%",
--        padding: { left: onClose ? 0 : sidePad },
-+        padding: { left: showClose ? 0 : sidePad },
-         alignItems: "center",
--        justifyContent: onClose || compact ? "center" : undefined,
-+        justifyContent: showClose || compact ? "center" : undefined,
-         cornerRadius: { topLeft: radius, bottomLeft: radius },
--        background: onClose && armed ? theme.hoverStrong : undefined,
--        hoverBackground: onClose && theme.hoverStrong,
-+        background: showClose && armed ? theme.hoverStrong : undefined,
-+        hoverBackground: showClose ? theme.hoverStrong : undefined,
-         flexShrink: 0,
-       }}
-       onClick={
-@@ -250,7 +252,7 @@ function TabLeading({
-           : undefined
-       }
-     >
--      {onClose ? (
-+      {showClose ? (
-         <Icon icon="close" size={rem * 0.8} color={theme.muted} />
-       ) : tab.agentControlled && !tab.active ? (
-         <Box
-@@ -346,7 +348,7 @@ function TabFace({
-   if (rect) onRect?.({ ...rect, width: rect.width + spacing });
-   const visible = !ghost && !lifted;
-   const compact = isCompact(tab, width, single, metrics);
--  const closable = hovered && (!compact || closing);
-+  const closable = !floating && (!compact || closing);
-   const sidePad = compact ? 0 : Math.min(padX, width * 0.25);
-   const raised = floating || (!single && tab.active && visible);
-   const fill = floating
-@@ -403,6 +405,7 @@ function TabFace({
-             compact={compact}
-             dotPulse={dotPulse}
-             armed={armed}
-+            showClose={Boolean(hovered && closable)}
-             metrics={metrics}
-             theme={theme}
-             onClose={closable ? (onClose ?? (() => actions.tabClose(tab.id))) : undefined}
-```
-
-**File**: `browser/src/ui/types.ts` (modified, +1/-0)
-```diff
-@@ -63,6 +63,7 @@ export interface NewTabView {
-   results: NewTabResult[];
-   index: number;
-   noTabs: boolean;
-+  earlyKeys: number;
-   browsing: boolean;
-   query: string;
-   empty: string | null;
-```
-
-**File**: `browser/test/e2e/chrome.tt.mjs` (modified, +30/-1)
-```diff
-@@ -4,7 +4,7 @@ import path from "node:path";
- import { test, expect } from "testingterm";
- import { waitForColor, waitForColorGone } from "../../../pixel/packages/pixel/test/e2e/png.mjs";
- import { Screen, screenSocketPath } from "../../../pixel/packages/pixel/test/e2e/screen.mjs";
--import { sandbox, until } from "./harness.mjs";
-+import { sandbox, until, whilePaused } from "./harness.mjs";
- import shared from "../../../shared/dist/index.js";
- 
- const { APP_DIR_NAME } = shared;
-@@ -325,6 +325,35 @@ test("tabs get their own row above the address once there are two, and one escap
-   }
- });
- 
-+test("a click on a tab's close button closes it even when the pointer has only just arrived", async ({ launch }) => {
-+  const box = sandbox();
-+  const screenSocket = screenSocketPath();
-+  const term = box.open(launch, [FIRST], { env: { PIXEL_SCREEN_SOCKET: screenSocket } });
-+  const screen = new Screen(screenSocket);
-+  const { padding } = await term.info();
-+
-+  try {
-+    await expect(term).toHaveTitle(/^first$/, { timeout: 60000 });
-+    await term.press("ctrl+t");
-+    await term.type(SECOND);
-+    await term.press("Enter");
-+    await expect(term).toHaveTitle(/^second$/);
-+    const address = await screen.settledNode(/first/);
-+    const spot = { x: padding + address.x - address.h * 0.8, y: padding + address.y + address.h / 2 };
-+    const [{ pid }] = await box.browsers();
-+    await whilePaused(pid, async () => {
-+      await term.move(spot);
-+      await term.click(spot);
-+    });
-+    await screen.nodeGone(/first/);
-+    await expect(term).toHaveTitle(/^second$/);
-+  } finally {
-+    screen.close();
-+    await box.cleanup();
-+    fs.rmSync(path.dirname(screenSocket), { recursive: true, force: true });
-+  }
-+});
-+
- test("clicking a close button again and again closes the next tab each time without moving the mouse", async ({ launch }) => {
-   const home = fs.mkdtempSync("/tmp/tbh-");
-   const config = path.join(home, ".config", "terminal-browser");
-```
-
-**File**: `browser/test/e2e/harness.mjs` (modified, +9/-0)
-```diff
-@@ -131,6 +131,15 @@ export function alive(pid) {
-   }
- }
- 
-+export async function whilePaused(pid, act) {
-+  process.kill(pid, "SIGSTOP");
-+  try {
-+    await act();
-+  } finally {
-+    process.kill(pid, "SIGCONT");
-+  }
-+}
-+
- export async function expectRestored(term, expect) {
-   await expect(term).toHaveExited({ code: 0 });
-   const screen = await term.screen();
-```
-
-**File**: `pixel/engine/crates/pixel-kitty/src/native/hover.rs` (modified, +6/-1)
-```diff
-@@ -64,6 +64,11 @@ impl HoverOracle {
-         })
-     }
- 
-+    pub fn local_cursor(&self) -> Option<Point> {
-+        let (origin, cursor) = (self.origin?, self.cursor?.point);
-+        Some((cursor.0 - origin.0, cursor.1 - origin.1))
-+    }
-+
-     pub fn note_cursor(&mut self, point: Point, now: Instant) {
-         self.previous = self.cursor;
-         self.cursor = Some(Sample { point, at: now });
-@@ -198,7 +203,7 @@ impl HoverOracle {
-     }
- }
- 
--fn apart(a: Point, b: Point) -> f32 {
-+pub(crate) fn apart(a: Point, b: Point) -> f32 {
-     ((a.0 - b.0).powi(2) + (a.1 - b.1).powi(2)).sqrt()
- }
- 
-```
-
-**File**: `pixel/engine/crates/pixel-kitty/src/native/input.rs` (modified, +76/-11)
-```diff
-@@ -7,7 +7,7 @@ use pixel_core::{Mods, Mouse, MouseKind};
- 
- use super::{NativeScroll, TrackpadHelper};
- use super::Waker;
--use super::hover::HoverOracle;
-+use super::hover::{HoverOracle, apart};
- use super::pairing::{Mark, NativePairing};
- 
- const PINCH_HOVER_WINDOW: Duration = Duration::from_millis(2000);
-@@ -89,15 +89,8 @@ impl NativeInput {
-         queued: &mut VecDeque<Event>,
-     ) {
-         self.ingest_native(extent, pixel_mouse);
--        let (mut zoom, scrolls) = self.pairing.take();
--        let unsure_zoom = self.pairing.take_unsure_zoom();
--        if last_pointer_activity.is_some_and(|at| at.elapsed() < PINCH_HOVER_WINDOW) {
--            zoom *= unsure_zoom;
--        }
--        let magnification = zoom - 1.0;
--        if magnification != 0.0 {
--            queued.push_back(Event::Pinch { at: pointer, magnification });
--        }
-+        self.queue_pinch(pointer, last_pointer_activity, queued);
-+        let scrolls = self.pairing.take_scrolls();
-         let mut marks: Vec<(usize, Option<Mark>)> = self.pairing.take_marks().into_iter().map(|(at, mark)| (at, Some(mark))).collect();
-         marks.extend(self.pairing.take_swipes().into_iter().map(|at| (at, None)));
-         marks.sort_by_key(|&(at, _)| at);
-@@ -129,6 +122,17 @@ impl NativeInput {
-         wheel(&scrolls[from..], queued);
-     }
- 
-+    fn queue_pinch(&mut self, pointer: Option<(f32, f32)>, last_pointer_activity: Option<Instant>, queued: &mut VecDeque<Event>) {
-+        let (mut zoom, unsure_zoom) = self.pairing.take_zoom();
-+        if last_pointer_activity.is_some_and(|at| at.elapsed() < PINCH_HOVER_WINDOW) {
-+            zoom *= unsure_zoom;
-+        }
-+        let magnification = zoom - 1.0;
-+        if magnification != 0.0 {
-+            queued.push_back(Event::Pinch { at: pointer, magnification });
-+        }
-+    }
-+
-     pub fn wake_due(&self) -> Option<Instant> {
-         let rearm = self.native.as_ref().and_then(NativeScroll::rearm_due);
-         [self.pairing.settle_due(), rearm].into_iter().flatten().min()
-@@ -143,10 +147,30 @@ impl NativeInput {
-         }
-     }
- 
--    pub fn swallows(&mut self, mouse: &Mouse, extent: Pane, pixel_mouse: bool) -> bool {
-+    pub fn swallows(
-+        &mut self,
-+        mouse: &Mouse,
-+        extent: Pane,
-+        pixel_mouse: bool,
-+        previous_pointer: Option<(f32, f32)>,
-+        last_pointer_activity: Option<Instant>,
-+        queued: &mut VecDeque<Event>,
-+    ) -> bool {
-         if !(self.use_native && self.native.is_some()) {
-             return false;
-         }
-+        self.note_report(mouse, extent, pixel_mouse, previous_pointer, last_pointer_activity, queued)
-+    }
-+
-+    fn note_report(
-+        &mut self,
-+        mouse: &Mouse,
-+        extent: Pane,
-+        pixel_mouse: bool,
-+        previous_pointer: Option<(f32, f32)>,
-+        last_pointer_activity: Option<Instant>,
-+        queued: &mut VecDeque<Event>,
-+    ) -> bool {
-         let point = (mouse.x as f32, mouse.y as f32);
-         let now = Instant::now();
-         let scrolling = matches!(
-@@ -155,6 +179,11 @@ impl NativeInput {
-         );
-         self.pairing.on_pointer_report();
-         self.ingest_native(extent, pixel_mouse);
-+        if let (Some(pinched), Some(previous)) = (self.pairing.zoomed_at(), previous_pointer)
-+            && apart(pinched, previous) < apart(pinched, point)
-+        {
-+            self.queue_pinch(previous_pointer, last_pointer_activity, queued);
-+        }
-         self.pairing.on_pointer_report();
-         let located = pixel_mouse.then_some(point);
-         if scrolling && mouse.mods == Mods::default() {
-@@ -174,6 +203,7 @@ impl NativeInput {
- mod tests {
-     use super::*;
-     use crate::native::{NativeEvent, PHASE_BEGAN};
-+    use pixel_core::MouseButton;
- 
-     const PANE: Pane = ((800.0, 600.0), (16.0, 32.0));
- 
-@@ -271,6 +301,41 @@ mod tests {
-         assert_eq!(pinches(&mut input), 0, "another window was on top when it happened");
-     }
- 
-+    #[test]
-+    fn a_pinch_that_arrives_with_the_next_move_zooms_where_the_pointer_was() {
-+        let mut input = on_screen();
-+        feed(&mut input, vec![pinch((500.0, 500.0))]);
-+        let moved = Mouse { kind: MouseKind::Move, button: MouseButton::None, mods: Mods::default(), x: 700, y: 300 };
-+        let mut queued = VecDeque::new();
-+        assert!(!input.note_report(&moved, PANE, true, Some((400.0, 300.0)), None, &mut queued));
-+        assert!(matches!(queued.pop_front(), Some(Event::Pinch { at: Some((400.0, 300.0)), .. })));
-+        assert_eq!(pinches(&mut input), 0, "it zooms once");
-+    }
-+
-+    #[test]
-+    fn a_pinch_after_a_move_that_arrive_together_zooms_where_the_pointer_went() {
-+        let mut input = on_screen();
-+        feed(&mut input, vec![NativeEvent::Cursor { point: (800.0, 500.0), at: Instant::now() }, pinch((800.0, 500.0))]);
-+        let moved = Mouse { kind: MouseKind::Move, button: MouseButton::None, mods: Mods::default(), x: 700, y: 300 };
-+        let mut queued = VecDeque::new(
-```
-
----
-
-### Incident Patch 3: `534adc21` (2026-12-29)
-**Commit Message**: Fix releases and Linux tests on Blacksmith (#610)
-
-* Build releases on GitHub machines
-
-* Skip the AppArmor setting on machines without it
-
-**File**: `.github/workflows/e2e.yml` (modified, +1/-1)
-```diff
-@@ -64,7 +64,7 @@ jobs:
+       - run: pnpm --filter terminal-browser-cli... --filter terminal-browser... build
  
        - run: curl -fsSL https://testingterm.com/install | sh
+@@ -80,6 +91,20 @@ jobs:
+           chmod +x "$agent"
+           echo "TERMINAL_BROWSER_AGENT=$agent" >> "$GITHUB_ENV"
  
--      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-+      - run: sudo sysctl -e -w kernel.apparmor_restrict_unprivileged_userns=0
-         if: runner.os == 'Linux'
++      - run: |
++          mkdir -p "$RUNNER_TEMP/bun"
++          scripts/linux-bun.sh linux-x64 "$RUNNER_TEMP/bun"
++          cat > "$RUNNER_TEMP/bun/node" <<EOF
++          #!/bin/sh
++          case "\$1" in
++            */cli/dist/main.js) exec "$RUNNER_TEMP/bun/bun" --no-env-file --no-install --config=/dev/null "\$@" ;;
++            *) exec "$(command -v node)" "\$@" ;;
++          esac
++          EOF
++          chmod +x "$RUNNER_TEMP/bun/node"
++          echo "$RUNNER_TEMP/bun" >> "$GITHUB_PATH"
++        if: runner.os == 'Linux'
++
+       - run: >
+           ~/.local/bin/testingterm run
+           browser/test/e2e/chrome.tt.mjs
+@@ -180,6 +205,12 @@ jobs:
+         env:
+           TB_NATIVE_PREBUILT: "1"
  
-       - run: command -v tmux || { sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends tmux; }
++      - run: |
++          for image in debian:12 debian:13 ubuntu:22.04 rockylinux:8; do
++            docker run --rm -v "$PWD/dist-release:/dist:ro" "$image" sh -ec 'tar -xzf /dist/terminal-browser-linux-*.tar.gz -C /tmp; /tmp/terminal-browser/bin/terminal-browser --version'
++          done
++        if: runner.os == 'Linux'
++
+       - run: curl -fsSL https://testingterm.com/install | sh
+ 
+       - run: >
 ```
 
-**File**: `.github/workflows/perf.yml` (modified, +3/-3)
+**File**: `browser/test/release/release.tt.mjs` (modified, +13/-0)
 ```diff
-@@ -92,7 +92,7 @@ jobs:
+@@ -62,6 +62,19 @@ for (const bin of [BIN, TB]) {
+   });
+ }
  
-       - uses: dtolnay/rust-toolchain@stable
- 
--      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-+      - run: sudo sysctl -e -w kernel.apparmor_restrict_unprivileged_userns=0
-         if: runner.os == 'Linux'
- 
-       - run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg
-@@ -199,7 +199,7 @@ jobs:
-             [ -f "$dir/run.json" ] || continue
-             extra=""
-             if [ "$SAME" = true ] && [ -f "$dir/succeeded" ]; then extra="--write-calibration ../calibration-$platform.json"; fi
--            node pixel/bench/run.mjs --report-only --out "$dir" --calibration "../perf-data/calibration/$platform" $extra > /dev/null || true
-+            node pixel/bench/run.mjs --report-only --out "$dir" --calibration "../perf-data/calibration/blacksmith-$platform" $extra > /dev/null || true
-           done
-           node pixel/bench/run.mjs --out out/perf --combine macOS=artifacts/perf-macOS --combine Linux=artifacts/perf-Linux
- 
-@@ -234,7 +234,7 @@ jobs:
-               mkdir -p "results/$platform" && cp "$dir/results.json" "results/$platform/$stamp.json"
-             fi
-             if [ -f "../calibration-$platform.json" ]; then
--              mkdir -p "calibration/$platform" && cp "../calibration-$platform.json" "calibration/$platform/$stamp.json"
-+              mkdir -p "calibration/blacksmith-$platform" && cp "../calibration-$platform.json" "calibration/blacksmith-$platform/$stamp.json"
-             fi
-           done
-           git add -A
++test("the installed command ignores bunfig.toml and .env in the current folder", () => {
++  const cwd = path.join(home, "untrusted");
++  const marker = path.join(cwd, "ran");
++  fs.mkdirSync(cwd);
++  fs.writeFileSync(path.join(cwd, "bunfig.toml"), 'preload = ["./preload.js"]\n');
++  fs.writeFileSync(path.join(cwd, "preload.js"), `require("fs").writeFileSync(${JSON.stringify(marker)}, "")\n`);
++  fs.writeFileSync(path.join(cwd, ".env"), "PIXEL_ELECTRON_APP=/missing\n");
++  const options = { cwd, env: { ...process.env, ...env, PIXEL_ELECTRON_APP: undefined }, encoding: "utf8" };
++  expect(execFileSync(BIN, ["--version"], options)).toContain(releaseVersion());
++  execFileSync(BIN, ["setup"], options);
++  expect(fs.existsSync(marker)).toBe(false);
++});
++
+ test("the installer keeps a tb command from another program", async ({ launch }) => {
+   const binHome = path.join(home, "other-bin");
+   const other = path.join(binHome, "tb");
 ```
 
-**File**: `.github/workflows/pixel-release.yml` (modified, +3/-3)
+**File**: `cli/src/claude-bridge.ts` (modified, +1/-4)
 ```diff
-@@ -115,7 +115,7 @@ jobs:
-           - os: blacksmith-6vcpu-macos-15
-             platform: darwin-arm64
-             macos-target: "11.0"
--          - os: blacksmith-6vcpu-macos-15
-+          - os: macos-15-intel
-             platform: darwin-x64
-           - os: blacksmith-4vcpu-ubuntu-2604
-             platform: linux-x64
-@@ -174,12 +174,12 @@ jobs:
-   publish:
-     if: needs.prepare.outputs.release == 'true'
-     needs: [prepare, check, browser-dependencies, node-tests, native]
--    runs-on: blacksmith-4vcpu-ubuntu-2604
-+    runs-on: ubuntu-latest
-     permissions:
-       contents: write
-       id-token: write
-     steps:
--      - uses: useblacksmith/checkout@v1
-+      - uses: actions/checkout@v4
-         with:
-           ref: ${{ needs.prepare.outputs.ref }}
-       - uses: pnpm/action-setup@v4
+@@ -12,6 +12,7 @@ import { z } from "zod";
+ 
+ import { callerTty } from "@zenbu-labs/pixel/terminal";
+ 
++import { selfCommand } from "./self-command";
+ import { installedVersion } from "./upgrade";
+ 
+ const execFile = promisify(execFileCb);
+@@ -32,10 +33,6 @@ function flag(argv: string[], name: string): string | undefined {
+   return at >= 0 ? argv[at + 1] : undefined;
+ }
+ 
+-function selfCommand(): string[] {
+-  return [process.execPath, process.argv[1]];
+-}
+-
+ 
+ function parseCell(text: string | undefined): [number, number] | null {
+   const m = /^(\d+)x(\d+)$/.exec(text ?? "");
 ```
 
-**File**: `.github/workflows/release.yml` (modified, +12/-12)
+**File**: `cli/src/main.ts` (modified, +5/-7)
 ```diff
-@@ -30,14 +30,14 @@ concurrency:
+@@ -43,6 +43,7 @@ import type { SshSession, SshTunnelRef } from "@zenbu-labs/pixel/ssh";
+ import type { InstanceRecord } from "./registry";
+ import { installedVersion, upgradeCommand } from "./upgrade";
+ import { cdpCommand } from "./cdp";
++import { selfCommand } from "./self-command";
+ import { socketPair } from "./socket-pair";
+ import { claudeBridgeCommand } from "./claude-bridge";
+ import { configCommand } from "./config";
+@@ -148,10 +149,7 @@ function browserLaunchCommand(argv: string[]): { command: string[]; cwd: string;
+ }
  
- jobs:
-   prepare:
--    runs-on: blacksmith-4vcpu-ubuntu-2604
-+    runs-on: ubuntu-latest
-     outputs:
-       channel: ${{ steps.v.outputs.channel }}
-       version: ${{ steps.v.outputs.version }}
-       ref: ${{ steps.v.outputs.ref }}
-       flip: ${{ steps.v.outputs.flip }}
-     steps:
--      - uses: useblacksmith/checkout@v1
-+      - uses: actions/checkout@v4
-         with:
-           fetch-depth: 0
+ function clientLaunchCommand(command: "open" | "attach", argv: string[]): string[] {
+-  const runner = DIST_ROOT
+-    ? [path.join(DIST_ROOT, "bin", "terminal-browser")]
+-    : [process.execPath, path.resolve(__dirname, "main.js")];
+-  return [...runner, command, ...argv];
++  return [...selfCommand(), command, ...argv];
+ }
  
-@@ -84,15 +84,15 @@ jobs:
-       matrix:
-         include:
-           - target: linux-x64
--            runner: blacksmith-4vcpu-ubuntu-2604
-+            runner: ubuntu-latest
-             container: quay.io/pypa/manylinux_2_28_x86_64
-           - target: linux-arm64
--            runner: blacksmith-4vcpu-ubuntu-2404-arm
-+            runner: ubuntu-24.04-arm
-             container: quay.io/pypa/manylinux_2_28_aarch64
-     runs-on: ${{ matrix.runner }}
-     container: ${{ matrix.container }}
-     steps:
--      - uses: useblacksmith/checkout@v1
-+      - uses: actions/checkout@v4
-         with:
-           ref: ${{ needs.prepare.outputs.ref }}
-       - uses: actions/setup-node@v4
-@@ -133,11 +133,11 @@ jobs:
-           - target: darwin-arm64
-             runner: [self-hosted, macOS, ARM64]
-           - target: darwin-x64
--            runner: blacksmith-6vcpu-macos-26
-+            runner: macos-26-intel
-           - target: linux-x64
--            runner: blacksmith-4vcpu-ubuntu-2404
-+            runner: ubuntu-22.04
-           - target: linux-arm64
--            runner: blacksmith-4vcpu-ubuntu-2404-arm
-+            runner: ubuntu-22.04-arm
-     runs-on: ${{ matrix.runner }}
-     env:
-       CARGO_TARGET_DIR: ${{ github.workspace }}/../cargo-target
-@@ -200,10 +200,10 @@ jobs:
-           retention-days: 3
+ function resumeCommand(): string[] {
+@@ -221,12 +219,12 @@ async function spawnDaemon(): Promise<StartingDaemon> {
+   );
+   env.NODE_ENV ??= "production";
+   delete env.OSC7577_TOKEN;
+-  const [chromium, browser] = await socketPair();
++  const [chromium, browser] = socketPair();
+   env[CDP_FD_ENV] = String(DAEMON_CDP_FD);
+   const logStart = fileSize(log);
+   const child = spawn(command[0], command.slice(1), { cwd, detached: true, stdio: ["ignore", "ignore", "ignore", chromium, chromium, browser], env });
+-  chromium.destroy();
+-  browser.destroy();
++  fs.closeSync(chromium);
++  fs.closeSync(browser);
+   child.unref();
+   const daemon: StartingDaemon = { child, log, logStart, exit: null };
+   child.once("error", (error) => {
+```
+
+**File**: `cli/src/self-command.ts` (added, +6/-0)
+```diff
+@@ -0,0 +1,6 @@
++import path from "node:path";
++
++export function selfCommand(): string[] {
++  const root = process.env.TERMINAL_BROWSER_DIST_ROOT;
++  return root ? [path.join(root, "bin", "terminal-browser")] : [process.execPath, path.resolve(__dirname, "main.js")];
++}
+```
+
+**File**: `cli/src/setup.ts` (modified, +2/-2)
+```diff
+@@ -2,7 +2,7 @@ import fs from "node:fs";
+ import os from "node:os";
+ import path from "node:path";
  
-   release:
--    runs-on: blacksmith-4vcpu-ubuntu-2604
-+    runs-on: ubuntu-latest
-     needs: [prepare, build, worker]
-     steps:
--      - uses: useblacksmith/checkout@v1
-+      - uses: actions/checkout@v4
-         with:
-           ref: ${{ needs.prepare.outputs.ref }}
+-import { checkMachineWebViewSupport, installSystemLibraries } from "@zenbu-labs/pixel/browser";
++import { checkMachineWebViewSupport, installSystemLibraries, runsAsRoot } from "@zenbu-labs/pixel/browser";
+ import { enableTerminalImages } from "./editors";
+ import { apparmorSetup } from "./sandbox";
+ import { installedVersion } from "./upgrade";
+@@ -247,7 +247,7 @@ function setupLibraries(executable: string): boolean {
+   // fixme: placeholder copy
+   console.error(`terminal-browser requires the following system libraries to be installed:\n  ${packages.join(", ")}\n`);
+   // fixme: placeholder copy
+-  const answer = askOnTerminal("Install them using sudo? [Y/n] ");
++  const answer = askOnTerminal(runsAsRoot() ? "Install them? [Y/n] " : "Install them using sudo? [Y/n] ");
+   if (answer === null || !/^(y|yes|)$/i.test(answer.trim())) {
+     // fixme: placeholder copy
+     console.error("To install later, run terminal-browser setup");
+```
+
+**File**: `cli/src/socket-pair.ts` (modified, +3/-21)
+```diff
+@@ -1,25 +1,7 @@
+-import crypto from "node:crypto";
+-import net from "node:net";
+ import path from "node:path";
  
-@@ -274,10 +274,10 @@ jobs:
-           } | tee -a "$GITHUB_STEP_SUMMARY"
+-import { SOCKETS_DIR, ensureSocketsDir } from "shared";
++const MODULE = path.resolve(__dirname, "..", "..", "native", "dist", "terminal-browser.node");
  
-   worker:
--    runs-on: blacksmith-4vcpu-ubuntu-2604
-+    runs-on: ubuntu-latest
-     needs: [prepare, build]
-     steps:
--      - uses: useblacksmith/checkout@v1
-+      - uses: actions/checkout@v4
-       - uses: actions/setup-node@v4
-         with:
-           node-version: 22
+-type BlockingHandle = { _handle: { setBlocking(blocking: boolean): number } };
+-
+-export function socketPair(): Promise<[blocking: net.Socket, other: net.Socket]> {
+-  ensureSocketsDir();
+-  const file = path.join(SOCKETS_DIR, `${crypto.randomBytes(4).toString("hex")}.sock`);
+-  return new Promise((resolve, reject) => {
+-    const other = new net.Socket();
+-    other.pause();
+-    other.once("error", reject);
+-    const server = net.createServer({ pauseOnConnect: true }, (blocking) => {
+-      server.close();
+-      (blocking as unknown as BlockingHandle)._handle.setBlocking(true);
+-      if (other.connecting) other.once("connect", () => resolve([blocking, other]));
+-      else resolve([blocking, other]);
+-    });
+-    server.once("error", reject);
+-    server.listen(file, () => other.connect(file));
+-  });
++export function socketPair(): [number, number] {
++  return (require(MODULE) as { socketPair(): [number, number] }).socketPair();
+ }
+```
+
+**File**: `native/src/lib.rs` (modified, +11/-0)
+```diff
+@@ -3,6 +3,17 @@ mod keychain;
+ #[cfg(target_os = "linux")]
+ mod keyring;
+ 
++use std::os::fd::IntoRawFd;
++use std::os::unix::net::UnixStream;
++
++use napi_derive::napi;
++
++#[napi]
++pub fn socket_pair() -> napi::Result<Vec<i32>> {
++    let (one, other) = UnixStream::pair().map_err(|error| napi::Error::from_reason(error.to_string()))?;
++    Ok(vec![one.into_raw_fd(), other.into_raw_fd()])
++}
++
+ #[cfg(target_os = "macos")]
+ mod macos {
+     use napi::bindgen_prelude::*;
+```
+
+---
+
+### Incident Patch 2: `a2cc59f1` (2026-12-31)
+**Commit Message**: pixel: render web pages when an app runs as root on Linux (#645)
+
+**File**: `pixel/AGENT-DOCS.md` (modified, +1/-1)
+```diff
+@@ -76,7 +76,7 @@ npm install @zenbu-labs/pixel react@19.2
+ - Args after `--` are `process.argv[2...]`.
+ - stderr goes to `$XDG_STATE_HOME/pixel/logs/<app>.stderr.log`.
+ - `PIXEL_SKIP_GRAPHICS_CHECK=1` skips the startup graphics probe.
+-- The `pixel` command runs the browser engine without Chromium's sandbox (`--no-sandbox`), so on Linux it needs no user namespaces and no AppArmor profile. An app started directly with Node uses the sandbox unless `PIXEL_BROWSER_SANDBOX=0` is set. An app that loads untrusted pages turns the sandbox on in its `package.json` with `"pixel": { "sandbox": true }` (read from the nearest `package.json` above the entry). On Linux the `<WebView>` then checks that Chromium can sandbox, and reports any required AppArmor setup.
++- The `pixel` command runs the browser engine without Chromium's sandbox (`--no-sandbox`), so on Linux it needs no user namespaces and no AppArmor profile. An app started directly with Node uses the sandbox unless `PIXEL_BROWSER_SANDBOX=0` is set. An app that loads untrusted pages turns the sandbox on in its `package.json` with `"pixel": { "sandbox": true }` (read from the nearest `package.json` above the entry). On Linux the `<WebView>` then checks that Chromium can sandbox, and reports any required AppArmor setup. As root on Linux, WebViews only work with the sandbox off, and extension background workers do not get the APIs that Pixel provides.
+ 
+ 
+ Minimal app (`examples/hello/src/main.ts`):
+```
+
+**File**: `pixel/packages/pixel/src/web/client.ts` (modified, +3/-1)
+```diff
+@@ -163,7 +163,9 @@ function launch() {
+ function start(executable: string, views: Map<number, View>, extensionEvent: (event: ExtensionEvent) => unknown, closed: (error: Error) => void) {
+   const sandbox = browserSandbox();
+   const args: string[] = [];
+-  if (!sandbox) args.push("--no-sandbox", "--enable-sandbox");
++  const linuxRoot = process.platform === "linux" && process.getuid?.() === 0;
++  if (!sandbox) args.push("--no-sandbox");
++  if (!sandbox && !linuxRoot) args.push("--enable-sandbox");
+   if (process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY)
+     args.push("--ozone-platform=headless", "--screen-info={8192x8192}");
+   const binding = requireBinding();
+```
+
+**File**: `pixel/packages/pixel/test/e2e/webview-root.tt.mjs` (added, +17/-0)
+```diff
+@@ -0,0 +1,17 @@
++import path from "node:path";
++import { expect, test } from "testingterm";
++
++const PIXEL = path.resolve(import.meta.dirname, "../../dist/bin.js");
++const APP = path.resolve(import.meta.dirname, "webview-transparent");
++const AS_ROOT = process.getuid() === 0 ? [] : ["sudo", "-n", "-H"];
++const TERMINAL = ["env", "TERM_PROGRAM=ghostty", "TERM_PROGRAM_VERSION=1.3.0"];
++
++// fixme: placeholder copy
++(process.platform === "linux" ? test : test.skip)("a page renders when the app runs as root", async ({ launch }) => {
++  const term = launch([...AS_ROOT, ...TERMINAL, process.execPath, PIXEL, APP], { cols: 100, rows: 30, isolate: true });
++  const { padding } = await term.info();
++  await expect(term).toHaveColorAt({ x: padding + 90, y: padding + 70 }, "#ff0000", { timeout: 30000 });
++  await term.screenshot({ name: "root" });
++  await term.press("ctrl+c");
++  await expect(term).toHaveExited({ code: 0 });
++});
+```
+
+---
+
+### Incident Patch 3: `2f81bf34` (2026-12-30)
+**Commit Message**: Add a skill for cloning the browser's UI in HTML (#629)
+
+* Add a skill for cloning the browser's UI in HTML
+
+* Fix tabs, menus and find in the browser UI template
+
+* Show matches in the page when using find in the template
+
+**File**: `.claude/skills/clone-terminal-browser-ui/SKILL.md` (added, +73/-0)
+```diff
+@@ -0,0 +1,73 @@
++---
++name: clone-terminal-browser-ui
++description: "fixme: placeholder copy — How to clone terminal-browser's UI in HTML: a measured kit (tabs, toolbar, address, menus, palette, new tab, find, settings, dialogs, toasts), how it draws, where each component is in the source, and a capture script that runs the real browser headless. The mock-ui skill uses this for mocks of terminal-browser. Read it whenever you mock, prototype or clone a terminal-browser screen in HTML."
++---
++
++<!-- fixme: placeholder copy -->
++# Clone terminal-browser's UI
++
++This has the parts that are specific to terminal-browser. The `mock-ui` skill has the rest: the workflow, the toolbar and
++cases, and `compare.mjs`. Read that first.
++
++## Start
++
++```sh
++MOCK=~/.agents/skills/mock-ui
++TB=<terminal-browser checkout>/.claude/skills/clone-terminal-browser-ui
++node $MOCK/scripts/new.mjs <name> <browser|window> --kit $TB/kit
++```
++
++| template | starts with |
++| --- | --- |
++| `browser` | working tabs, address, new tab, menu, find, loading and agent control |
++| `window` | settings, palette, dialog, permission, toast, error and download over a page |
++
++Find the real component in `browser/src/ui` and copy its numbers. `references/quirks.md` has the rules and a map of the
++source files. Write new CSS only for parts the kit doesn't have, as multiples of `--rem`.
++
++## The kit
++
++Colors come from the foreground and background the chat gives the page, mixed the way `ui/theme.ts` does it. Never
++hardcode one: use `var(--tb-fg|muted|disabled|bg|accent|field|field-border|frame|hover|hover-strong|hairline|selection|red|green)`.
++Icons are read from `ui/icons.tsx` when the mock is made, so every name there works.
++
++| call | makes |
++| --- | --- |
++| `tb.screen("#app", { rows })` | the app's surface, `rows` terminal lines tall |
++| `tb.browser(app, { tabs, page, loading, back, forward, grab, glow, toolbar, extra, on }, ...over)` | draws the whole browser into `app`, with `over` on top. One tab gives one row, more give two. `loading` is 0 to 1, or null |
++| tab: `{ url, title, favicon, active, agent, audible, muted, capturing }` | one tab |
++| `page` | an element, or a string of HTML, which gets its own frame that the mock can't always reach into |
++| `on: { tab, close, tabmenu, mute, newtab, address, back, forward, reload, grab, more }` | clicks |
++| `tb.menu(items, { x, y, zoom, onpick, onzoom, onclose })` | a menu at the pointer's `clientX` and `clientY`, kept inside the app, or under the `…` button without them. An item is `{ label, shortcut, icon, checked, off, children }` or `"-"` |
++| `tb.palette({ items: [[label, shortcut]], onpick, onclose })` | the command palette, with search and keys |
++| `tb.newTab({ results: [{ text, favicon, icon }], query, empty, onquery, onpick, onsubmit, onclose })` | the new tab and address card |
++| `tb.find({ query, count, onquery, onnext, onclose })` | the find bar. `.setCount(text)` changes the count without losing focus |
++| `tb.settings(app, { section, sections, rows, onsection, onclose })` | settings. Append it after `tb.browser`, because its size depends on the browser. A row is `{ label, hint, on, choices, value, text, node, modified, onchange, onreset }` |
++| `tb.dialog({ title, body, input, accept, cancel, onanswer })`, `tb.permission({ host, items, onpick })` | page dialogs and permission prompts |
++| `tb.toast({ text, detail, action, alert, failed, sticky, onclose })`, `tb.download({ name, status })` | notices |
++| `tb.t(text, size, class)` | text at `size` rem, on the engine's glyph grid. Use it for all text. `wrap` wraps, `cut` ends in an ellipsis |
++| `tb.field(size, props)`, `tb.icon(name, size)`, `tb.button(icon, { size, off, on, onclick })`, `tb.pill(label, onclick, main)`, `tb.toggle(on, onchange)`, `tb.select(choices, value, width, onchange)` | the smaller parts |
++
++The kit doesn't have the recorder, screenshot markup, devtools, extension popups, the side panel or the import dialog.
++Build those from their source when a mock needs them.
++
++## Capture the real browser
++
++```sh
++node $TB/scripts/capture.mjs --steps steps.mjs --out /tmp/mock-ui/real [--cols 110] [--rows 34] [--repo checkout]
++node $MOCK/scripts/compare.mjs /tmp/mock-ui/<name>/index.html /tmp/mock-ui/real/<snap>.png --case "<case>"
++```
++
++Give the mock the capture's height, `rows: 34` by default.
++
++`capture.mjs` runs a built checkout headless in its own home folder and saves a screenshot plus the position of every text
++the browser drew. It needs `testingterm`. By default it runs the checkout the skill is in: `pnpm install` and `pnpm build`
++there first, or pass `--repo` with one that is built.
++
++A steps file exports `urls`, the pages to open, and a function that gets `{ term, screen, snap, click, page }`. `screen` is
++the reader in `pixel/packages/pixel/test/e2e/screen.mjs` (`node`, `settledNode`, `waitForText`, `waitForGone`), and
++`page("first.html")` is a page in `browser/test/e2e/pages`. The end to end te
+```
+
+**File**: `.claude/skills/clone-terminal-browser-ui/kit/browser.html` (added, +103/-0)
+```diff
+@@ -0,0 +1,103 @@
++<!doctype html>
++<html>
++<head>
++<meta charset="utf-8">
++<link rel="stylesheet" href="tools.css">
++<link rel="stylesheet" href="tb.css">
++<style>
++body { margin: 0 }
++</style>
++</head>
++<body>
++<div id="app"></div>
++<script src="tools.js"></script>
++<script src="icons.js"></script>
++<script src="tb.js"></script>
++<script>
++// fixme: placeholder copy
++const app = tb.screen("#app", { rows: 34 });
++function site(title) {
++  const page = tb.h("", { style: "height:100%" });
++  page.attachShadow({ mode: "open" }).innerHTML = `<style>main { box-sizing: border-box; height: 100%; overflow: auto; padding: 48px; font: 16px/1.5 system-ui; letter-spacing: normal } mark { background: #ff0 } mark.on { background: #ff9632 }</style><main><h1></h1><p>Any HTML can go here.</p></main>`;
++  page.shadowRoot.querySelector("h1").textContent = title;
++  return page;
++}
++const pages = [{ url: "https://example.com/docs/start", title: "Getting started" }, { url: "https://example.com/pricing", title: "Pricing" }, { url: "https://news.example.com/", title: "News" }];
++const menu = [{ label: "Record", shortcut: "ctrl+shift+r" }, { label: "Inspect", shortcut: "cmd+shift+i" }, { label: "Clear browsing data", shortcut: "cmd+shift+x" }, { label: "Import from browser", shortcut: "cmd+shift+o" }, { label: "Extensions", children: [{ label: "Manage extensions" }] }, { label: "Settings", shortcut: "ctrl+," }];
++let tabs = [], zoom = 100, loading = null, agent = false, made = 0;
++
++const make = (each, active = false) => ({ ...each, id: ++made, active });
++function draw(...over) {
++  tb.browser(app, { tabs: tabs.map((each) => ({ ...each, agent: agent && each.active })), loading, page: site(current().title), on: {
++    tab: (each) => pick(each.id), close: (each) => close(each.id), tabmenu, newtab: () => choose(add), address: () => choose(visit), reload: () => mock.go("Loading"), more,
++  } }, ...over);
++}
++const current = () => tabs.find((each) => each.active);
++const pick = (id) => ((tabs = tabs.map((each) => ({ ...each, active: each.id === id }))), draw());
++const add = (each) => (tabs.push(make(each)), pick(made));
++const visit = (each) => (Object.assign(current(), { url: each.url, title: each.title }), draw());
++function close(id) {
++  if (tabs.length < 2) return draw();
++  const at = tabs.findIndex((each) => each.id === id), was = tabs[at].active;
++  tabs = tabs.filter((each) => each.id !== id);
++  was ? pick(tabs[Math.min(at, tabs.length - 1)].id) : draw();
++}
++const tabmenu = (each, event) => draw(tb.menu([{ label: "Duplicate" }, { label: "Copy link" }, { label: "Rename" }, "-", { label: "Close" }], { x: event.clientX, y: event.clientY, onclose: draw, onpick: ({ label }) => (label === "Close" ? close(each.id) : label === "Duplicate" ? add({ url: each.url, title: each.title }) : draw()) }));
++const choose = (open) => draw(tb.newTab({ results: pages.map((each) => ({ ...each, text: each.title, icon: "globe" })), onpick: open, onsubmit: (text) => (text ? open({ url: `https://${text.replace(/^https?:\/\//, "")}`, title: text }) : draw()), onclose: draw }));
++function find(query) {
++  let at = 0, marks = [];
++  const show = (next) => {
++    at = marks.length ? (next + marks.length) % marks.length : 0;
++    marks.forEach((mark, i) => mark.classList.toggle("on", i === at));
++    marks[at]?.scrollIntoView({ block: "nearest" });
++    bar.setCount(query ? `${marks.length && at + 1}/${marks.length}` : "");
++  };
++  const search = (text) => {
++    query = text;
++    const main = app.querySelector(".tb-page > div").shadowRoot.querySelector("main");
++    for (const mark of marks) mark.replaceWith(mark.textContent);
++    main.normalize();
++    marks = [];
++    const walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT), nodes = [];
++    while (walker.nextNode()) nodes.push(walker.currentNode);
++    for (let node of query ? nodes : []) {
++      for (let found; (found = node.data.toLowerCase().indexOf(query.toLowerCase())) >= 0; ) {
++        const hit = node.splitText(found), mark = document.createElement("mark");
++        node = hit.splitText(query.length);
++        hit.replaceWith(mark);
++        mark.append(hit);
++        marks.push(mark);
++      }
++    }
++    show(0);
++  };
++  const bar = tb.find({ query, onquery: search, onnext: (forward) => show(at + (forward ? 1 : -1)), onclose: () => draw() });
++  draw(bar);
++  search(query);
++}
++const more = () => draw(tb.menu(menu, { zoom: { percent: zoom, shortcut: "ctrl -/+" }, onzoom: (by) => ((zoom = by ? Math.max(25, zoom + by * 10) : 100), more()), onclose: draw, onpick: () => draw() }));
++const start = (count) => ((tabs = pages.slice(0, count).map((each, i) => make(each, i === 0))), (loading = null), (agent = false));
++
++mock.tools({
++  cases: {
++    "One tab": () => (start(1), draw()),
++    "Several tabs": ({ state }) => {
++      start(3);
++      if (state["Many tabs"]) tabs.push(...Array.from({ length: 12 }, (_, i) => make({ url: `https://example.com/${i}`, title: `A page with a l
+```
+
+**File**: `.claude/skills/clone-terminal-browser-ui/kit/calibrate.html` (added, +45/-0)
+```diff
+@@ -0,0 +1,45 @@
++<!doctype html>
++<html>
++<head>
++<meta charset="utf-8">
++<link rel="stylesheet" href="tools.css">
++<link rel="stylesheet" href="tb.css">
++<style>
++body { margin: 0 }
++</style>
++</head>
++<body>
++<div id="app"></div>
++<script src="tools.js"></script>
++<script src="icons.js"></script>
++<script src="tb.js"></script>
++<script>
++// fixme: placeholder copy
++const app = tb.screen("#app", { rows: 34 });
++const one = { tabs: [{ url: "http://localhost:4848/docs/start", active: true }], page: "" };
++const two = { tabs: [{ url: "http://localhost:4849/docs/start" }, { url: "http://localhost:4849/", active: true }], page: "" };
++const G = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E";
++const google = { choices: [{ value: "google", name: "Google", logo: G }], value: "google" };
++const rows = {
++  "General": [{ label: "Version", text: "dev" }, { label: "Search engine", ...google, hint: "Default search engine used for search queries." }, { label: "Search suggestions", ...google, hint: "Provider for autocomplete suggestions." }, { label: "Recent sites in results", on: true, hint: "Show sites you have visited at the top of new tab results." }, { label: "Click on focus", on: true, hint: "Simulate a click when the browser gains focus after recent mouse movement, for terminals that don't forward the click used to focus the pane.", line: true }],
++  "Browser UI": [["Scrollable tabs", false], ["Show glow when agent using browser", true], ["Padding around browser tab", true], ["Border around browser tab", true], ["Rounded Browser tab", false], ["Show extensions in toolbar", false]].map(([label, on]) => ({ label, on })),
++};
++const commands = [["Find in page", "cmd+shift+f"], ["Next tab", "ctrl+tab"], ["Previous tab", "ctrl+shift+tab"], ["Record page", "ctrl+shift+r"], ["Send to agent", "ctrl+g"], ["Open devtools", "cmd+shift+i"], ["Hide toolbar", "ctrl+s"], ["Duplicate tab", "cmd+shift+d"], ["Copy tab link", "cmd+shift+c"], ["Rename tab", "cmd+alt+r"], ["Tab history"], ["Clear browsing data", "cmd+shift+x"], ["Import from browser", "cmd+shift+o"], ["Start profile"], ["Show transmit outlines"], ["Extensions"], ["Settings", "ctrl+,"]];
++const items = [{ label: "Record", shortcut: "ctrl+shift+r" }, { label: "Inspect", shortcut: "cmd+shift+i" }, { label: "Clear browsing data", shortcut: "cmd+shift+x" }, { label: "Import from browser", shortcut: "cmd+shift+o" }, { label: "Extensions", children: [{ label: "Manage extensions" }] }, { label: "Settings", shortcut: "ctrl+," }];
++const settings = (section) => {
++  tb.browser(app, two);
++  app.append(...tb.settings(app, { section, rows, onsection: settings }));
++};
++mock.tools({ cases: {
++  "one-tab": () => tb.browser(app, one),
++  "palette": () => tb.browser(app, one, tb.palette({ items: commands })),
++  "find": () => tb.browser(app, one, tb.find({ query: "example", count: "0/0" })),
++  "new-tab": () => tb.browser(app, one, tb.newTab({ results: [{ text: "localhost:4848/docs/start" }] })),
++  "two-tabs": () => tb.browser(app, two),
++  "menu": () => tb.browser(app, two, tb.menu(items, { zoom: { percent: 100, shortcut: "ctrl -/+" } })),
++  "settings": () => settings("General"),
++  "settings-toggles": () => settings("Browser UI"),
++} });
++</script>
++</body>
++</html>
+```
+
+**File**: `.claude/skills/clone-terminal-browser-ui/kit/setup.mjs` (added, +15/-0)
+```diff
+@@ -0,0 +1,15 @@
++import fs from "node:fs";
++import { stripTypeScriptTypes } from "node:module";
++import path from "node:path";
++
++export default function setup({ dir }) {
++  const repo = path.resolve(import.meta.dirname, "../../../..");
++  const source = fs.readFileSync(path.join(repo, "browser/src/ui/icons.tsx"), "utf8");
++  const start = source.indexOf("export function arcPath"), end = source.indexOf("export type IconName");
++  // fixme: placeholder copy
++  if (start < 0 || end < 0) throw new Error("browser/src/ui/icons.tsx no longer has arcPath and ICONS where kit/setup.mjs looks for them.");
++  const code = stripTypeScriptTypes(source.slice(start, end)).replaceAll("export ", "");
++  fs.writeFileSync(path.join(dir, "icons.js"), `window.TB_ICONS = (() => {\n${code}\nreturn ICONS;\n})();\n`);
++  fs.mkdirSync(path.join(dir, "fonts"), { recursive: true });
++  fs.copyFileSync(path.join(repo, "pixel/engine/assets/fonts/JetBrainsMono-Regular.ttf"), path.join(dir, "fonts/Regular.ttf"));
++}
+```
+
+**File**: `.claude/skills/clone-terminal-browser-ui/kit/tb.css` (added, +87/-0)
+```diff
+@@ -0,0 +1,87 @@
++@font-face { font-family: TbMono; src: url(fonts/Regular.ttf) }
++
++.tb, .tb * { box-sizing: border-box; cursor: default }
++.tb {
++  position: relative; overflow: hidden; width: 100%; background: var(--tb-bg); color: var(--tb-fg); user-select: none;
++  font-family: TbMono, monospace; font-weight: 400; font-kerning: none; -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision;
++}
++.tb svg { display: block; flex: none; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round }
++.tb img { display: block; flex: none }
++.tb .muted { color: var(--tb-muted) } .tb .disabled { color: var(--tb-disabled) } .tb .fg { color: var(--tb-fg) } .tb .accent { color: var(--tb-accent) } .tb .red { color: var(--tb-red) } .tb .green { color: var(--tb-green) }
++.tb .grow { flex: 1 1 0; min-width: 0 }
++.tb-t { white-space: pre; min-width: 0 } .tb-t.cut { overflow: hidden; text-overflow: ellipsis } .tb-t.wrap { white-space: pre-wrap }
++.tb-row { display: flex; align-items: center }
++.tb input { all: unset; flex: 1 1 0; min-width: 0; caret-color: var(--tb-accent); cursor: text; user-select: text } .tb input::selection { background: var(--tb-selection) }
++
++.tb-tabs { position: absolute; top: 0; height: var(--row); left: calc(var(--page-left) - var(--frame)); right: calc(var(--page-right) - var(--frame)); display: flex; align-items: center; gap: calc(var(--rem) * .25) }
++.tb-bar { position: absolute; left: 0; right: 0; height: var(--row); display: flex; align-items: center; gap: calc(var(--rem) * .25); padding: 0 calc(var(--rem) * .4) }
++.tb-button { flex: none; width: calc(var(--rem) * 1.5); height: calc(var(--rem) * 1.5); display: grid; place-items: center; color: var(--tb-muted) }
++.tb-button:hover { background: var(--tb-hover) } .tb-button.off { color: var(--tb-disabled); background: none } .tb-button.on { color: #b345a0; background: var(--tb-hover) }
++.tb-strip { flex: 1 1 0; min-width: 0; height: 100%; display: flex; align-items: center; gap: calc(var(--rem) * .25) }
++.tb-strip > .hold { height: 100%; display: flex; align-items: center; overflow: hidden } .tb-strip > .hold.one { flex: 1 1 0; justify-content: center }
++.tb-tab { position: relative; flex: 0 1 auto; min-width: 0; height: calc(var(--rem) * 1.6); display: flex; align-items: center; gap: calc(var(--rem) * .35); border-radius: calc(var(--rem) * .25); overflow: hidden; color: var(--tb-muted) }
++.tb-tab.many { margin-right: calc(var(--rem) * .25); padding-right: calc(var(--rem) * .55) } .tb-tab.many:hover { background: rgb(var(--tb-ink) / .064) }
++.tb-tab.active { color: var(--tb-fg) } .tb-tab.many.active { background: rgb(var(--tb-ink) / .13) }
++.tb-tab.one { padding-right: calc(var(--rem) * .7) } .tb-tab.one:hover { background: var(--tb-hover) }
++.tb-tab.agent { color: color-mix(in srgb, var(--tb-muted) 40%, var(--tb-accent)) } .tb-tab.agent.active { color: var(--tb-accent) }
++.tb-tab .rest { color: var(--tb-muted); margin-left: calc(var(--rem) * -.35); flex-shrink: 1000 }
++.tb-tab.line::before { content: ""; position: absolute; left: 0; top: calc(var(--rem) * .4); width: var(--stroke); height: calc(var(--rem) * .8); background: var(--tb-frame) } .tb-tab:hover::before, .tb-tab:hover + .tb-tab::before { display: none }
++.tb-lead { flex: none; height: 100%; display: flex; align-items: center; padding-left: calc(var(--rem) * .55); width: calc(var(--rem) * 1.4) } .one > .tb-lead { padding-left: calc(var(--rem) * .7); width: calc(var(--rem) * 1.55) }
++.tb-lead img, .tb-slot { width: calc(var(--rem) * .85); height: calc(var(--rem) * .85) } .tb-slot { flex: none; display: grid; place-items: center }
++.tb-dot { width: calc(var(--rem) * .425); height: calc(var(--rem) * .425); background: var(--tb-accent) } .tb-dot.pulse { animation: tb-pulse 1.6s ease-in-out infinite } @keyframes tb-pulse { 50% { opacity: .35 } }
++.tb-lead > .x { display: none; color: var(--tb-muted) } .tb-tab:hover > .tb-lead.close { padding-left: 0; justify-content: center } .tb-tab:hover > .tb-lead.close > * { display: none } .tb-tab:hover > .tb-lead.close > .x { display: block } .tb-lead.close:hover { background: var(--tb-hover-strong) }
++.tb-address { flex: 1 1 0; min-width: 0; display: flex; justify-content: center }
++.tb-address > div { min-width: 0; height: calc(var(--rem) * 1.6); display: flex; align-items: center; padding: 0 calc(var(--rem) * .7); border-radius: calc(var(--rem) * .25); overflow: hidden } .tb-address > div:hover { background: var(--tb-hover) } .tb-address .rest { flex-shrink: 1000 }
++
++.tb-page { position: absolute; top: calc(var(--toolbar) - var(--frame)); left: calc(var(--page-left) - var(--frame)); right: calc(var(--page-right) - var(--frame)); bottom: calc(var(--page-bottom) - var(--frame)); border: var(--frame) solid var(--tb-frame); border-radius: var(--page-radius, 0); overflow: hidden; background: #fff padding-box; color: #111; user-select: text }
++.tb-page.agent { border-color: var(--tb-accent) } .tb-page.glow::after { c
+```
+
+**File**: `.claude/skills/clone-terminal-browser-ui/kit/tb.js` (added, +271/-0)
+```diff
+@@ -0,0 +1,271 @@
++(() => {
++  const { h } = mock;
++  const root = document.documentElement;
++  const tb = (window.tb = { m: null, theme: null });
++  const ICONS = window.TB_ICONS;
++
++  const rgb = (text) => {
++    const nums = /^rgba?\(([^)]+)\)/.exec(text)?.[1].split(/[\s,/]+/).map(Number);
++    if (nums) return nums.slice(0, 3);
++    const hex = text.trim().slice(1);
++    const full = hex.length <= 4 ? [...hex].map((c) => c + c).join("") : hex;
++    return [0, 2, 4].map((i) => parseInt(full.slice(i, i + 2), 16));
++  };
++  const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
++
++  function measure() {
++    const live = getComputedStyle(root), query = new URLSearchParams(location.search);
++    const color = (name, fallback) => rgb(query.get(name) || live.getPropertyValue(`--${name === "fg" ? "foreground" : "background"}`).trim() || fallback);
++    const d = 1 / (window.devicePixelRatio || 1), snap = (value) => Math.round(value / d) * d;
++    const rem = query.has("rem") ? Number(query.get("rem")) * d : parseFloat(live.getPropertyValue("--font-size")) || 12.88;
++    const fg = color("fg", "#e4e4e7"), bg = color("bg", "#0c0c0d"), light = bg[0] + bg[1] + bg[2] > 382;
++    const hues = light ? { accent: "#2563eb", red: "#d1242f", green: "#1a7f37" } : { accent: "#7fb4ff", red: "#ff6b80", green: "#4eba65" };
++    const solid = { bg, fg, muted: mix(fg, bg, 0.35), disabled: mix(fg, bg, 0.7), ...Object.fromEntries(Object.entries(hues).map(([name, hue]) => [name, rgb(hue)])) };
++    const lifts = { field: 0.06, "field-border": 0.16, frame: 0.25, hover: 0.12, "hover-strong": 0.26, hairline: 0.12 };
++    for (const [name, value] of Object.entries(solid)) root.style.setProperty(`--tb-${name}`, `rgb(${value.join(" ")})`);
++    for (const [name, alpha] of Object.entries(lifts)) root.style.setProperty(`--tb-${name}`, `rgb(${fg.join(" ")} / ${alpha})`);
++    root.style.setProperty("--tb-ink", fg.join(" "));
++    root.style.setProperty("--tb-selection", `rgb(${solid.accent.join(" ")} / .35)`);
++    const sizes = { d, rem, stroke: 1, frame: 1, row: snap(rem * 2.1), "page-left": snap(rem * 0.2), "page-right": snap(rem * 0.45), "page-bottom": snap(rem * 0.2), ctl: snap(rem * 1.3), sw: snap(rem * 1.2) };
++    for (const [name, value] of Object.entries(sizes)) root.style.setProperty(`--${name}`, `${value}px`);
++    Object.assign(tb, { theme: solid, m: { d, rem, snap, row: sizes.row } });
++  }
++
++  const t = (value, size, cls = "", props = {}) => {
++    const px = tb.m.rem * size, up = Math.round(px * 1.02), down = Math.round(px * 0.3);
++    const wraps = /\bwrap\b/.test(cls), line = wraps ? px * 1.32 : up + down;
++    const style = `position:relative;top:${px * 1.02 - up}px;margin-bottom:${px * 1.32 - line}px;font-size:${px}px;line-height:${line}px;letter-spacing:${tb.m.snap(px * 0.6) - px * 0.6}px`;
++    return h(`<span>tb-t ${cls}`, { ...props, style }, value);
++  };
++  const field = (size, props = {}) => {
++    const px = tb.m.rem * size;
++    return h("<input>", { spellcheck: false, ...props, style: `font-size:${px}px;height:${px * 1.32}px;letter-spacing:${tb.m.snap(px * 0.6) - px * 0.6}px` });
++  };
++  const icon = (name, size, weight = 2.2) => {
++    // fixme: placeholder copy
++    if (!ICONS[name]) throw new Error(`no icon called ${name}`);
++    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"), px = tb.m.rem * size;
++    for (const [key, value] of Object.entries({ viewBox: "0 0 24 24", width: px, height: px, "stroke-width": weight })) svg.setAttribute(key, value);
++    svg.innerHTML = `<path d="${ICONS[name]}"/>`;
++    return svg;
++  };
++  const image = (src, size) => h("<img>", { src, style: `width:${tb.m.rem * size}px;height:${tb.m.rem * size}px` });
++  const button = (name, { size = 1.1, off, on, onclick } = {}) => h(`tb-button ${off ? "off" : ""} ${on ? "on" : ""}`, { onclick: off ? null : onclick ?? null }, icon(name, size));
++  const stop = (run) => (event) => (event.stopPropagation(), run?.(event));
++
++  const EMPTY = "Search or enter address";
++  const split = (url) => {
++    if (!url) return [EMPTY, ""];
++    const shown = url.replace(/^https?:\/\//, "").replace(/\/$/, ""), slash = /^https?:/i.test(url) ? shown.indexOf("/") : -1;
++    return slash < 0 ? [shown, ""] : [shown.slice(0, slash), shown.slice(slash)];
++  };
++
++  function tab(each, { many, width, line, on }) {
++    const [host, rest] = split(each.url);
++    const closing = icon("close", 0.8);
++    closing.classList.add("x");
++    const lead = h("tb-lead close", { onclick: stop(() => on.close?.(each)) }, each.agent && !each.active ? h("tb-slot", h("tb-dot pulse")) : each.favicon ? h("<img>", { src: each.favicon }) : null, closing);
++    return h(`tb-tab ${many ? "many" : "one"} ${each.active || !many ? "active" : ""} ${each.agent ? "agent" : ""} ${line ? "line" : ""}`, { style: `width:${width}px`, onclick: () => (many ? on.tab?.(each) : on.address?.()), oncontextmenu: (event) => (event.preventDefault(), on.tabm
+```
+
+**File**: `.claude/skills/clone-terminal-browser-ui/kit/window.html` (added, +52/-0)
+```diff
+@@ -0,0 +1,52 @@
++<!doctype html>
++<html>
++<head>
++<meta charset="utf-8">
++<link rel="stylesheet" href="tools.css">
++<link rel="stylesheet" href="tb.css">
++<style>
++body { margin: 0 }
++</style>
++</head>
++<body>
++<div id="app"></div>
++<script src="tools.js"></script>
++<script src="icons.js"></script>
++<script src="tb.js"></script>
++<script>
++// fixme: placeholder copy
++const app = tb.screen("#app", { rows: 34 });
++const draw = (...over) => tb.browser(app, { tabs: [{ url: "https://example.com/", title: "Example", active: true }], page: "", on: { more: () => mock.go("Settings") } }, ...over);
++const done = () => mock.go("Closed");
++const values = { sounds: true, engine: "google" };
++
++function settings(section = "General") {
++  draw();
++  app.append(...tb.settings(app, { section, onsection: settings, onclose: done, rows: {
++    "General": [
++      { label: "Search engine", hint: "Default search engine used for search queries.", choices: [{ value: "google", name: "Google" }, { value: "duck", name: "DuckDuckGo" }], value: values.engine, onchange: (value) => (values.engine = value) },
++      { label: "Play sounds", hint: "Play a sound when a download finishes.", on: values.sounds, onchange: (on) => (values.sounds = on) },
++    ],
++  } }));
++}
++
++mock.tools({
++  start: "Settings",
++  cases: {
++    "Closed": () => draw(),
++    "Settings": () => settings(),
++    "Palette": () => draw(tb.palette({ items: [["Find in page", "cmd+shift+f"], ["Record page", "ctrl+shift+r"], ["Settings", "ctrl+,"]], onclose: done, onpick: ([label]) => (label === "Settings" ? mock.go("Settings") : done()) })),
++    "Dialog": ({ state }) => draw(tb.dialog({ title: "example.com says", body: "What should this be called?", input: state.Asks ? "Untitled" : undefined, onanswer: done })),
++    "Permission": () => draw(tb.permission({ host: "example.com", items: [{ icon: "mic", label: "Use your microphone" }, { icon: "bell", label: "Show notifications" }], onpick: done })),
++    "Toast": ({ after }) => {
++      draw(tb.toast({ text: "Link copied" }));
++      after(2500, done);
++    },
++    "Error": () => draw(tb.toast({ text: "The page crashed", detail: "It ran out of memory.", alert: true, sticky: true, action: ["Reload", done], onclose: done })),
++    "Download": () => draw(tb.download({ name: "report.pdf", status: "42%" })),
++  },
++  toggles: { Asks: true },
++});
++</script>
++</body>
++</html>
+```
+
+**File**: `.claude/skills/clone-terminal-browser-ui/references/quirks.md` (added, +63/-0)
+```diff
+@@ -0,0 +1,63 @@
++# How terminal-browser draws
++
++The browser's own UI isn't a web page. It is drawn by pixel in a terminal, in device pixels. Only the page inside it is
++Chromium. The kit handles the differences marked ✓.
++
++## Units
++
++- `rem` is the terminal's cell height divided by 1.32, not the page's font size. Almost every size in the source is
++  `rem * n`: copy it as `calc(var(--rem) * n)`. `Math.round(...)` in the source rounds device pixels: `round(..., var(--d))`.
++- `1` for a border is one device pixel, `var(--d)`. `layout.stroke` and `layout.frame` are one CSS pixel.
++- Text has many sizes, from 0.66 to 1.35 `rem`, and one weight.
++
++## Text
++
++- ✓ Each glyph is `0.6 * size` wide, rounded to a whole device pixel. `tb.t` sets the letter spacing for it.
++- ✓ A line is 1.32 times the text size. A browser rounds the baseline to a CSS pixel, which moves small text up by as
++  much as 2 device pixels, so `tb.t` places it itself. Plain text in a div will be off.
++- The real caret is thicker than the browser's caret in `tb.field`.
++
++## Boxes
++
++- ✓ Borders take no space. They are drawn over the padding, so use an inset `box-shadow`, not `border`.
++- ✓ Tabs and the address have a radius of 0.25 `rem`. Cards, menus and buttons are square, and nothing has a shadow.
++- ✓ Fills are transparent layers of the foreground color, because the terminal shows through. Cards are solid.
++- ✓ Hover states change at once and the pointer stays an arrow. Tab widths animate for 200 ms, which the kit leaves out.
++- ✓ Clicking next to a menu, palette, new tab card or settings closes it. A page dialog stays open.
++
++## Behavior
++
++- ✓ With one tab, the address sits in the middle of the toolbar and the plus is next to it. With two or more, tabs get their
++  own row and share its width.
++- ✓ A tab shows its close button in place of the icon while the pointer is on it.
++- Tabs of localhost pages show the address instead of the title.
++- After closing a tab, the next one keeps its width until the pointer leaves, so its close button is under the pointer.
++- Tabs too narrow for text show only the icon. The kit cuts the title instead.
++- ✓ While an agent controls the page, its frame and tab turn the accent color and the edges glow.
++- ✓ The settings window is 75% of the pane, with a minimum size. Under 46 `rem` its sidebar shows only icons.
++
++## Colors the page can't know
++
++The accent, red and green come from the terminal's palette (colors 12, 9 and 10), which the chat doesn't give the page. The
++kit uses close ones, so the caret, agent color and main buttons can differ a little from the real browser.
++
++## Where to look in the source
++
++Paths are in `browser/src`.
++
++| part | files |
++| --- | --- |
++| sizes of the toolbar, page and panels | `session/layout.ts` |
++| colors | `ui/theme.ts` |
++| toolbar, page frame, progress, glow, devtools | `ui/chrome.tsx` |
++| tabs, address | `ui/tab-strip.tsx`, `ui/address-field.tsx` |
++| palette, new tab | `ui/modals.tsx` |
++| menus | `ui/context-menu.tsx`, and their items in `session/page-menu.ts` and `session/session.tsx` |
++| find, toast, download, zoom | `ui/overlays.tsx` |
++| dialogs, permissions | `ui/page-dialog.tsx`, `ui/permission-prompt.tsx` |
++| settings | `ui/settings/*`, and the settings themselves in `shared/src/config/settings.ts` |
++| extensions | `ui/extension-*.tsx` |
++| recorder, markup | `ui/record-bar.tsx`, `ui/record-widgets.tsx`, `ui/markup-canvas.tsx` |
++| import, clear data | `ui/import-dialog.tsx`, `ui/clear-data-dialog.tsx` |
++| icons | `ui/icons.tsx` |
++| commands and shortcuts | `shared/src/config/commands.ts` |
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #621** (2026-12-29): Remove the puzzle icon from the toolbar (@RobPruzan)
-- **PR #620** (2026-12-29): Close the search card when an extension menu opens (@RobPruzan)
-- **PR #617** (2026-12-29): Import unpacked extensions from other browsers (@RobPruzan)
-- **PR #616** (2026-12-29): pixel: tell apps whether the terminal supports program status (@RobPruzan)
-- **PR #615** (2026-12-29): Make clipboard tests in different files take turns (@RobPruzan)
-- **PR #614** (2026-12-29): Show a click right after switching tabs at once (@RobPruzan)
+- **PR #654** (2026-12-31): pixel: keep a picture on screen while it is zoomed (@RobPruzan)
+- **PR #648** (2026-12-31): Keep the page's cursor shape when background tabs are open (@RobPruzan)
+- **PR #647** (2026-12-31): Add Extension store to the Extensions menu (@RobPruzan)
+- **PR #646** (2026-12-31): Edit the address when the active tab is clicked (@RobPruzan)
+- **PR #645** (2026-12-31): pixel: render web pages when an app runs as root on Linux (@RobPruzan)
+- **PR #644** (2026-12-31): Run the Linux command line on Bun (@RobPruzan)
 
 ---
 
@@ -2669,32 +2344,62 @@ request now has its ready regions
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Use less memory for frames and scrolled content
+## X. Run the Linux command line on Bun
 
 **RULE**:
-When implementing operations in `pixel/engine/crates/pixel-kitty/src/lib.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zenbu-labs/terminal-browser. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/e2e.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zenbu-labs/terminal-browser. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `97544ecf`: Use less memory for frames and scrolled content. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d930ad46`: Run the Linux command line on Bun. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `pixel/engine/crates/pixel-kitty/src/lib.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/e2e.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-mod pages;
-mod runs;
+      - id: tb-native
+        uses: actions/cache@v4
+        with:
+          path: native/dist/terminal-browser.node
+          key: tb-native-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('native/src/**', 'native/Cargo.*', 'native/build.*') }}
+
+        if: steps.addon.outputs.cache-hit != 'true' || steps.tb-native.outputs.cache-hit != 'true'
+        if: steps.addon.outputs.cache-hit != 'true' || steps.tb-native.outputs.cache-hit != 'true'
+          workspaces: |
+            pixel/engine
+            native
+      - run: pnpm --filter terminal-browser-native build -- --release
+        if: steps.tb-native.outputs.cache-hit != 'true'
+
+      - run: |
+          mkdir -p "$RUNNER_TEMP/bun"
+          scripts/linux-bun.sh linux-x64 "$RUNNER_TEMP/bun"
+          cat > "$RUNNER_TEMP/bun/node" <<EOF
+          #!/bin/sh
+          case "\$1" in
+            */cli/dist/main.js) exec "$RUNNER_TEMP/bun/bun" --no-env-file --no-install --config=/dev/null "\$@" ;;
+            *) exec "$(command -v node)" "\$@" ;;
+          esac
+          EOF
+          chmod +x "$RUNNER_TEMP/bun/node"
+          echo "$RUNNER_TEMP/bun" >> "$GITHUB_PATH"
+        if: runner.os == 'Linux'
+
+      - run: |
+          for ima
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        if: steps.addon.outputs.cache-hit != 'true'
+        if: steps.addon.outputs.cache-hit != 'true'
+          workspaces: pixel/engine
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `97544ecf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d930ad46` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T22:21:58.727Z",
+  "last_updated": "2026-12-31T22:39:38.171Z",
   "directives": [
     {
       "id": "CD-001",
@@ -211608,6 +211608,46 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-31",
       "domain_letter": "G"
+    },
+    {
+      "id": "CD-C8PO",
+      "directive_title": "Run the Linux command line on Bun",
+      "source_repo": "zenbu-labs-terminal-browser-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-C8PO-run-the-linux-command-line-on-bun.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-31",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-CCSB",
+      "directive_title": "Add ARC dataset for puzzle 9172f3a0",
+      "source_repo": "nucleoidai-nucleoid-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-CCSB-add-arc-dataset-for-puzzle-9172f3a0.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-31",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-B0BB38",
+      "directive_title": "Run the Linux command line on Bun",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zenbu-labs-terminal-browser",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B0BB38-run-the-linux-command-line-on-bun.md",
+      "staged_date": "2026-12-31"
+    },
+    {
+      "id": "CD-REV-2CDFA3",
+      "directive_title": "Add ARC dataset for puzzle 9172f3a0",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "nucleoidai-nucleoid",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-2CDFA3-add-arc-dataset-for-puzzle-9172f3a0.md",
+      "staged_date": "2026-12-31"
     }
   ]
 }

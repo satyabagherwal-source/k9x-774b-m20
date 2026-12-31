@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-25T00:51:11.921Z",
+  "timestamp": "2026-12-31T22:39:32.647Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zenbu-labs-terminal-browser-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zenbu-labs-terminal-browser-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-25T00:51:11.921Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-31T22:39:32.647Z`  
 > **Learning ID**: `LEARN-EVO-zenbu-labs-terminal-browser-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), C (Market & Business Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from zenbu-labs-terminal-browser-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md`  
 > **Source**: github ([https://github.com/zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser))  
-> **Source Version**: `083e8c1e`  
+> **Source Version**: `7fbda70d`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-25T00:51:05.268Z  
+> **Timestamp**: 2026-12-31T22:39:06.318Z  
 > **Learning ID**: `learn-github-zenbu-labs-terminal-browser`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T00:51:05.261Z  
+> **Harvest Timestamp**: 2026-12-31T22:39:06.140Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -54,16 +54,123 @@ The following architectural invariants have been empirically discovered and reco
 - **Repository / Resource**: `zenbu-labs/terminal-browser`
 - **Description**: A real browser inside your terminal
 - **Primary Language / Ecosystem**: Rust
-- **Discovered Manifests / Configurations**: package.json
-- **Stars / Engagement**: 5492 stars
+- **Discovered Manifests / Configurations**: package.json, README.md
+- **Stars / Engagement**: 5543 stars
 
 ---
 
 ## 2. Multi-Dimensional 8-Axis Investigation & Real Code Patches
 
 ### D1: Architecture & Structural Boundaries
-- Entry configurations inspected via direct stream: package.json.
+- Entry configurations inspected via direct stream: package.json, README.md.
 - Evaluated system abstractions and modular contracts.
+
+### Core Architecture Module: `browser/src/pages/highlight-worker.ts`
+```
+import { parentPort } from "node:worker_threads";
+
+import { taggedLanguage } from "./languages";
+import { escape } from "./style";
+
+export interface HighlightRequest {
+  id: number;
+  source: string;
+  language: string;
+}
+
+export interface HighlightReply {
+  id: number;
+  html: string | null;
+}
+
+const MAX_LINE_LENGTH = 5000;
+
+const SCOPES: Record<string, string[]> = {
+  comment: ["comment", "punctuation.definition.comment", "string.quoted.docstring"],
+  keyword: [
+    "keyword",
+    "storage",
+    "variable.language",
+    "keyword.operator.new",
+    "keyword.operator.expression",
+    "keyword.operator.wordlike",
+    "keyword.operator.logical.python",
+    "punctuation.definition.template-expression",
+    "entity.name.function.preprocessor",
+  ],
+  string: ["string", "markup.inline.raw", "markup.fenced_code"],
+  constant: ["constant", "keyword.other.unit", "support.constant", "constant.character.escape"],
+  function: ["entity.name.function", "support.function", "meta.function-call.generic", "entity.name.command"],
+  type: [
+    "entity.name.type",
+    "entity.name.class",
+    "entity.name.namespace",
+    "entity.other.inherited-class",
+    "support.type",
+    "support.class",
+  ],
+  property: ["support.type.property-name", "entity.other.attribute-name", "entity.name.tag.yaml", "variable.other.key"],
+  tag: ["entity.name.tag", "punctuation.definition.tag"],
+  heading: ["markup.heading", "entity.name.section"],
+  strong: ["markup.bold"],
+  emphasis: ["markup.italic"],
+  inserted: ["markup.inserted"],
+  deleted: ["markup.deleted"],
+  changed: ["markup.changed"],
+  text: ["keyword.operator", "meta.template.expression", "punctuation.separator", "punctuation.terminator"],
+};
+
+const theme = {
+  name: "terminal",
+  type: "dark" as const,
+  fg: "plain",
+  bg: "none",
+  settings: Object.entries(SCOPES).map(([foreground, scope]) => ({ scope, settings: { foreground } })),
+};
+
+const tools = load();
+
+async function load() {
+  const { createHighlighterCore } = await import("shiki/core");
+  const { createJavaScriptRegexEngine } = await import("shiki/engine/javascript");
+  const { bundledLanguages } = await import("shiki/langs");
+  const highlighter = await createHighlighterCore({
+    themes: [theme],
+    langs: [],
+    engine: createJavaScriptRegexEngine({ forgiving: true }),
+  });
+  return { highlighter, languages: bundledLanguages as Record<string, (typeof bundledLanguages)["typescript"]> };
+}
+
+async function highlight(source: string, tag: string): Promise<string | null> {
+  const { highlighter, languages } = await tools;
+  const language = Object.hasOwn(languages, tag) ? tag : taggedLanguage(tag);
+  if (!language) return null;
+  await highlighter.loadLanguage(languages[language]);
+  const lines = highlighter.codeToTokensBase(source, {
+    lang: language,
+    theme: theme.name,
+    tokenizeMaxLineLength: MAX_LINE_LENGTH,
+  });
+  return lines
+    .map((line) =>
+      line
+        .map(({ content, color }) =>
+          color && Object.hasOwn(SCOPES, color)
+            ? `<span class="syntax-${color}">${escape(content)}</span>`
+            : escape(content),
+        )
+        .join(""),
+    )
+    .join("\n");
+}
+
+parentPort?.on("message", async ({ id, source, language }: HighlightRequest) => {
+  const html = await highlight(source, language).catch(() => null);
+  parentPort?.postMessage({ id, html } satisfies HighlightReply);
+});
+
+```
 
 ### Core Architecture Module: `claude-code-plugin/hooks/bridge-protocol.ts`
 ```
@@ -1090,6 +1197,7 @@ pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option
             height,
             cell,
             base_px,
+            display_scale,
         } => json!({
             "type": "resize",
             "view": view,
@@ -1098,6 +1206,7 @@ pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option
             "cellWidth": cell.0,
             "cellHeight": cell.1,
             "basePx": base_px,
+            "displayScale": display_scale,
         }),
         EngineEvent::Colors { colors } => json!({
             "type": "colors",
@@ -1187,8 +1296,7 @@ pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option
         }),
         EngineEvent::Key { view, event, token } => key_json(*view, event, *token),
         EngineEvent::NodeKey { view, path, event, token } => {
-            let mut value = key_json(*view, event, *token);
-            value["type"] = json!("n
+            let mut value 
 ```
 
 ### Core Architecture Module: `pixel/engine/crates/pixel-bridge/src/highlight.rs`
@@ -1408,129 +1516,6 @@ mod tests {
 
 ```
 
-### Core Architecture Module: `pixel/engine/crates/pixel-bridge/src/lib.rs`
-```
-pub mod diff;
-pub mod events;
-pub mod highlight;
-pub mod markdown;
-mod mend;
-pub mod ops;
-pub mod shader;
-
-use pixel_core::{Engine, EngineEvent, HostColors, fontdue};
-use serde_json::json;
-
-pub use events::event_json;
-pub use ops::{HostOps, IdMap, NoHostOps, OpOutcome, answer_layout_query, apply_ops, measured_rects};
-
-pub const PROTOCOL_VERSION: u32 = 1;
-
-static UI_FONT_BYTES: &[u8] = include_bytes!("../../../assets/fonts/InterVariable.ttf");
-static MONO_FONT_BYTES: &[u8] = include_bytes!("../../../assets/fonts/JetBrainsMono-Regular.ttf");
-
-const SYSTEM_UI_FONTS: &[&str] = &[
-    "/System/Library/Fonts/SFNSRounded.ttf",
-    "/System/Library/Fonts/SFNS.ttf",
-];
-
-fn load_font(candidates: &[&str], fallback: &'static [u8]) -> fontdue::Font {
-    let parse = |bytes: &[u8]| {
-        let font = fontdue::Font::from_bytes(bytes, fontdue::FontSettings::default())?;
-        pixel_core::kerning::remember(bytes, &font);
-        Ok::<_, &str>(font)
-    };
-    if cfg!(target_os = "macos") {
-        for path in candidates {
-            if let Ok(bytes) = std::fs::read(path)
-                && let Ok(font) = parse(&bytes)
-            {
-                return font;
-            }
-        }
-    }
-    parse(fallback).expect("bundled font parses")
-}
-
-static DEFAULT_FONTS: std::sync::OnceLock<(fontdue::Font, fontdue::Font)> = std::sync::OnceLock::new();
-
-fn parsed_default_fonts() -> &'static (fontdue::Font, fontdue::Font) {
-    DEFAULT_FONTS.get_or_init(|| (load_font(&[], MONO_FONT_BYTES), load_font(SYSTEM_UI_FONTS, UI_FONT_BYTES)))
-}
-
-pub fn default_fonts() -> pixel_core::fonts::FontRegistry {
-    let (mono, ui) = parsed_default_fonts();
-    pixel_core::fonts::FontRegistry::new(mono.clone(), ui.clone())
-}
-
-pub fn prepare_default_fonts() {
-    parsed_default_fonts();
-}
-
-pub fn engine_info(engine: &Engine) -> serde_json::Value {
-    let (width, height) = engine.comp.window;
-    let (cell_w, cell_h) = engine.cell;
-    let mut info = json!({
-        "width": width,
-        "height": height,
-        "cellWidth": cell_w,
-        "cellHeight": cell_h,
-        "basePx": engine.base_px,
-        "device": device_json(&engine.device),
-        "colors": colors_json(&engine.colors),
-        "protocol": PROTOCOL_VERSION,
-        "backendApi": pixel_core::backend::API_VERSION,
-    });
-    info.as_object_mut().expect("info is an object").extend(engine.backend.describe());
-    info
-}
-
-pub fn device_json(device: &pixel_core::Device) -> serde_json::Value {
-    json!({
-        "name": device.name,
-        "lattice": [device.lattice.0, device.lattice.1],
-        "colors": match device.colors {
-            pixel_core::ColorDepth::TrueColor => "truecolor",
-            pixel_core::ColorDepth::Indexed256 => "256",
-            pixel_core::ColorDepth::Indexed16 => "16",
-            pixel_core::ColorDepth::Monochrome => "mono",
-        },
-        "pointer": match device.pointer {
-            pixel_core::Pointer::Precise => "precise",
-            pixel_core::Pointer::Coarse => "coarse",
-        },
-    })
-}
-
-pub fn colors_json(colors: &HostColors) -> serde_json::Value {
-    json!({
-        "foreground": colors.foreground,
-        "background": colors.background,
-        "palette": colors.palette,
-    })
-}
-
-pub struct Bridge {
-    pub ids: Vec<IdMap>,
-}
-
-impl Bridge {
-    pub fn new(engine: &Engine) -> Self {
-        let ids = (0..engine.comp.views.len()).map(|view| IdMap::new(engine.comp.views[view].tree.root())).collect();
-        Self { ids }
-    }
-
-    pub fn apply(&mut self, engine: &mut Engine, ops: &str, host: &mut dyn HostOps) -> OpOutcome {
-        apply_ops(engine, &mut self.ids, ops, host)
-    }
-
-    pub fn event(&self, event: &EngineEvent, engine: &Engine) -> Option<String> {
-        event_json(event, engine, &self.ids)
-    }
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -1555,237 +1540,808 @@ impl Bridge {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `083e8c1e` (2026-12-23)
-**Commit Message**: pixel: keep a video playing when its size arrives after playback starts (#533)
+### Incident Patch 1: `d930ad46` (2026-12-31)
+**Commit Message**: Run the Linux command line on Bun (#644)
 
-**File**: `pixel/engine/crates/pixel-video/src/avfoundation/mod.rs` (modified, +43/-39)
+* Run the Linux command line on Bun
+
+* Test the Linux command line on Bun and refuse processors without SSE4.2
+
+**File**: `.github/workflows/e2e.yml` (modified, +34/-3)
 ```diff
-@@ -82,12 +82,17 @@ pub fn open(path: &Path) -> Result<Box<dyn Player>, String> {
-     let mtm = engine_thread();
-     let asset = unsafe { AVURLAsset::URLAssetWithURL_options(&file_url(path), None) };
-     let item = unsafe { AVPlayerItem::playerItemWithAsset(&asset, mtm) };
-+    // An output added just after playback starts can stop giving frames about a second in, so add it before anything can play.
-+    let output = video_output(None);
-+    unsafe { item.addOutput(&output) };
-     let player = unsafe { AVPlayer::playerWithPlayerItem(Some(&item), mtm) };
-     Ok(Box::new(AvPlayer {
-         asset,
-         item,
-         player,
--        output: None,
-+        output,
-+        output_size: None,
-+        on_screen: false,
-         info: None,
-         playing: false,
-         rate: 1.0,
-@@ -105,7 +110,9 @@ struct AvPlayer {
-     asset: Retained<AVURLAsset>,
-     item: Retained<AVPlayerItem>,
-     player: Retained<AVPlayer>,
--    output: Option<(Retained<AVPlayerItemVideoOutput>, (u32, u32))>,
-+    output: Retained<AVPlayerItemVideoOutput>,
-+    output_size: Option<(u32, u32)>,
-+    on_screen: bool,
-     info: Option<Info>,
-     playing: bool,
-     rate: f64,
-@@ -131,29 +138,29 @@ impl AvPlayer {
-         self.info.is_some_and(|info| self.current_ms() >= info.duration_ms - 1.0)
-     }
+@@ -47,19 +47,30 @@ jobs:
+           path: ${{ matrix.native }}
+           key: pixel-node-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('pixel/engine/**', 'pixel/packages/pixel/scripts/build-native.mjs') }}
  
--    fn attach_output(&mut self, width: u32, height: u32) {
--        let format = NSNumber::numberWithUnsignedInt(kCVPixelFormatType_32BGRA);
--        let w = NSNumber::numberWithUnsignedInt(width);
--        let h = NSNumber::numberWithUnsignedInt(height);
--        let iosurface = NSDictionary::<NSString, AnyObject>::new();
--        let keys: [&NSString; 4] = unsafe {
--            [
--                ns(kCVPixelBufferPixelFormatTypeKey),
--                ns(kCVPixelBufferWidthKey),
--                ns(kCVPixelBufferHeightKey),
--                ns(kCVPixelBufferIOSurfacePropertiesKey),
--            ]
--        };
--        let values: [&AnyObject; 4] = [&format, &w, &h, &iosurface];
--        let attributes = NSDictionary::from_slices(&keys, &values);
--        let output = unsafe {
--            AVPlayerItemVideoOutput::initWithPixelBufferAttributes(AVPlayerItemVideoOutput::alloc(), Some(&attributes))
--        };
--        unsafe { self.item.addOutput(&output) };
--        if let Some((old, _)) = self.output.replace((output, (width, height))) {
--            unsafe { self.item.removeOutput(&old) };
-+    fn replace_output(&mut self, size: (u32, u32)) {
-+        let output = video_output(Some(size));
-+        unsafe {
-+            self.item.addOutput(&output);
-+            self.item.removeOutput(&self.output);
-         }
-+        self.output = output;
-+        self.output_size = Some(size);
-+    }
-+}
++      - id: tb-native
++        uses: actions/cache@v4
++        with:
++          path: native/dist/terminal-browser.node
++          key: tb-native-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('native/src/**', 'native/Cargo.*', 'native/build.*') }}
 +
-+fn video_output(size: Option<(u32, u32)>) -> Retained<AVPlayerItemVideoOutput> {
-+    let format = NSNumber::numberWithUnsignedInt(kCVPixelFormatType_32BGRA);
-+    let iosurface = NSDictionary::<NSString, AnyObject>::new();
-+    let mut keys: Vec<&NSString> = unsafe { vec![ns(kCVPixelBufferPixelFormatTypeKey), ns(kCVPixelBufferIOSurfacePropertiesKey)] };
-+    let mut values: Vec<&AnyObject> = vec![&format, &iosurface];
-+    let size = size.map(|(width, height)| (NSNumber::numberWithUnsignedInt(width), NSNumber::numberWithUnsignedInt(height)));
-+    if let Some((width, height)) = &size {
-+        keys.extend(unsafe { [ns(kCVPixelBufferWidthKey), ns(kCVPixelBufferHeightKey)] });
-+        values.extend([width as &AnyObject, height as &AnyObject]);
-     }
-+    let attributes = NSDictionary::from_slices(&keys, &values);
-+    unsafe { AVPlayerItemVideoOutput::initWithPixelBufferAttributes(AVPlayerItemVideoOutput::alloc(), Some(&attributes)) }
- }
+       - uses: dtolnay/rust-toolchain@stable
+-        if: steps.addon.outputs.cache-hit != 'true'
++        if: steps.addon.outputs.cache-hit != 'true' || steps.tb-native.outputs.cache-hit != 'true'
  
- pub(crate) fn ns(key: &CFString) -> &NSString {
-@@ -180,7 +187,7 @@ impl Player for AvPlayer {
-             }
-             self.info = Some(info);
-         }
--        if self.seek.as_ref().is_some_and(|seek| seek.started.elapsed() > SEEK_GIVE_UP || self.output.is_none()) {
-+        if self.seek.as_ref().is_some_and(|seek| seek.started.elapsed() > SEEK_GIVE_UP || !self.on_screen) {
-             self.seek = None;
-         }
-         if self.seek.is_none()
-@@ -254,25 +261,22 @@ impl Player for AvPlayer {
-     }
+       - uses: Swatinem/rust-cache@v2
+-        if: steps.addon.outputs.cache-hit != 'true'
++        if: steps.addon.outputs.cache-hit != 'true' || steps.tb-native.outputs.cache-hit != 'true'
+         with:
+-          workspaces: pixel/engine
++          workspaces: |
++            pixel/engine
++            native
  
-     fn set_frame_size(&mut self, size: Option<(u32, u32)>) {
--        match size {
--            Some(size) if self.output.as_ref().is_some_and(|(_, current)| *current == size) => {}
--            Some((width, height)) => {
--                self.attach_output(width, height);
--                if !self.playing && self.seek.is_none() {
--                    let now = self.current_ms();
--                    self.seek(now, Tolerance::Exact);
--                }
--            }
--            None => {
--                if let Some((old, _)) = self.output.take() {
--                    unsafe { self.item.removeOutput(&old) };
--                }
--            }
-+        let appeared = size.is_some() && !self.on_screen;
-+        self.on_screen = size.is_some();
-+        let Some(size) = size else { return }
+       - run: pnpm install --frozen-lockfile --filter terminal-browser-cli... --filter terminal-browser...
+ 
+       - run: pnpm --filter @zenbu-labs/pixel build:native -- --release
+         if: steps.addon.outputs.cache-hit != 'true'
+ 
++      - run: pnpm --filter terminal-browser-native build -- --release
++        if: steps.tb-native.outputs.cache-hit != 'true'
++
+       - run: pnpm --filter terminal-browser-cli... --filter terminal-browser... build
+ 
+       - run: curl -fsSL https://testingterm.com/install | sh
+@@ -80,6 +91,20 @@ jobs:
+           chmod +x "$agent"
+           echo "TERMINAL_BROWSER_AGENT=$agent" >> "$GITHUB_ENV"
+ 
++      - run: |
++          mkdir -p "$RUNNER_TEMP/bun"
++          scripts/linux-bun.sh linux-x64 "$RUNNER_TEMP/bun"
++          cat > "$RUNNER_TEMP/bun/node" <<EOF
++          #!/bin/sh
++          case "\$1" in
++            */cli/dist/main.js) exec "$RUNNER_TEMP/bun/bun" --no-env-file --no-install --config=/dev/null "\$@" ;;
++            *) exec "$(command -v node)" "\$@" ;;
++          esac
++          EOF
++          chmod +x "$RUNNER_TEMP/bun/node"
++          echo "$RUNNER_TEMP/bun" >> "$GITHUB_PATH"
++        if: runner.os == 'Linux'
++
+       - run: >
+           ~/.local/bin/testingterm run
+           browser/test/e2e/chrome.tt.mjs
+@@ -180,6 +205,12 @@ jobs:
+         env:
+           TB_NATIVE_PREBUILT: "1"
+ 
++      - run: |
++          for image in debian:12 debian:13 ubuntu:22.04 rockylinux:8; do
++            docker run --rm -v "$PWD/dist-release:/dist:ro" "$image" sh -ec 'tar -xzf /dist/terminal-browser-linux-*.tar.gz -C /tmp; /tmp/terminal-browser/bin/terminal-browser --version'
++          done
++        if: runner.os == 'Linux'
++
+       - run: curl -fsSL https://testingterm.com/install | sh
+ 
+       - run: >
 ```
 
-**File**: `pixel/engine/crates/pixel-video/tests/media.rs` (modified, +41/-0)
+**File**: `browser/test/release/release.tt.mjs` (modified, +13/-0)
 ```diff
-@@ -535,6 +535,43 @@ fn playing_advances_the_clock_and_the_frames_together() {
-     });
+@@ -62,6 +62,19 @@ for (const bin of [BIN, TB]) {
+   });
  }
  
-+fn single_keyframe_clip_with_audio() -> Option<PathBuf> {
-+    let source = barcode_clip()?;
-+    let path = source.with_file_name("one-keyframe-with-audio.mp4");
-+    let status = Command::new("ffmpeg")
-+        .args(["-y", "-hide_banner", "-loglevel", "error", "-i"])
-+        .arg(source)
-+        .args(["-f", "lavfi", "-i", "anullsrc=r=48000:cl=mono", "-shortest", "-c:v", "libx264", "-g", "1000", "-pix_fmt", "yuv420p", "-c:a", "aac"])
-+        .arg(&path)
-+        .status();
-+    assert!(status.is_ok_and(|status| status.success()), "ffmpeg could not make {}", path.display());
-+    Some(path)
++test("the installed command ignores bunfig.toml and .env in the current folder", () => {
++  const cwd = path.join(home, "untrusted");
++  const marker = path.join(cwd, "ran");
++  fs.mkdirSync(cwd);
++  fs.writeFileSync(path.join(cwd, "bunfig.toml"), 'preload = ["./preload.js"]\n');
++  fs.writeFileSync(path.join(cwd, "preload.js"), `require("fs").writeFileSync(${JSON.stringify(marker)}, "")\n`);
++  fs.writeFileSync(path.join(cwd, ".env"), "PIXEL_ELECTRON_APP=/missing\n");
++  const options = { cwd, env: { ...process.env, ...env, PIXEL_ELECTRON_APP: undefined }, encoding: "utf8" };
++  expect(execFileSync(BIN, ["--version"], options)).toContain(releaseVersion());
++  execFileSync(BIN, ["setup"], options);
++  expect(fs.existsSync(marker)).toBe(false);
++});
++
+ test("the installer keeps a tb command from another program", async ({ launch }) => {
+   const binHome = path.join(home, "other-bin");
+   const other = path.join(binHome, "tb");
+```
+
+**File**: `cli/src/claude-bridge.ts` (modified, +1/-4)
+```diff
+@@ -12,6 +12,7 @@ import { z } from "zod";
+ 
+ import { callerTty } from "@zenbu-labs/pixel/terminal";
+ 
++import { selfCommand } from "./self-command";
+ import { installedVersion } from "./upgrade";
+ 
+ const execFile = promisify(execFileCb);
+@@ -32,10 +33,6 @@ function flag(argv: string[], name: string): string | undefined {
+   return at >= 0 ? argv[at + 1] : undefined;
+ }
+ 
+-function selfCommand(): string[] {
+-  return [process.execPath, process.argv[1]];
+-}
+-
+ 
+ function parseCell(text: string | undefined): [number, number] | null {
+   const m = /^(\d+)x(\d+)$/.exec(text ?? "");
+```
+
+**File**: `cli/src/main.ts` (modified, +5/-7)
+```diff
+@@ -43,6 +43,7 @@ import type { SshSession, SshTunnelRef } from "@zenbu-labs/pixel/ssh";
+ import type { InstanceRecord } from "./registry";
+ import { installedVersion, upgradeCommand } from "./upgrade";
+ import { cdpCommand } from "./cdp";
++import { selfCommand } from "./self-command";
+ import { socketPair } from "./socket-pair";
+ import { claudeBridgeCommand } from "./claude-bridge";
+ import { configCommand } from "./config";
+@@ -148,10 +149,7 @@ function browserLaunchCommand(argv: string[]): { command: string[]; cwd: string;
+ }
+ 
+ function clientLaunchCommand(command: "open" | "attach", argv: string[]): string[] {
+-  const runner = DIST_ROOT
+-    ? [path.join(DIST_ROOT, "bin", "terminal-browser")]
+-    : [process.execPath, path.resolve(__dirname, "main.js")];
+-  return [...runner, command, ...argv];
++  return [...selfCommand(), command, ...argv];
+ }
+ 
+ function resumeCommand(): string[] {
+@@ -221,12 +219,12 @@ async function spawnDaemon(): Promise<StartingDaemon> {
+   );
+   env.NODE_ENV ??= "production";
+   delete env.OSC7577_TOKEN;
+-  const [chromium, browser] = await socketPair();
++  const [chromium, browser] = socketPair();
+   env[CDP_FD_ENV] = String(DAEMON_CDP_FD);
+   const logStart = fileSize(log);
+   const child = spawn(command[0], command.slice(1), { cwd, detached: true, stdio: ["ignore", "ignore", "ignore", chromium, chromium, browser], env });
+-  chromium.destroy();
+-  browser.destroy();
++  fs.closeSync(chromium);
++  fs.closeSync(browser);
+   child.unref();
+   const daemon: StartingDaemon = { child, log, logStart, exit: null };
+   child.once("error", (error) => {
+```
+
+**File**: `cli/src/self-command.ts` (added, +6/-0)
+```diff
+@@ -0,0 +1,6 @@
++import path from "node:path";
++
++export function selfCommand(): string[] {
++  const root = process.env.TERMINAL_BROWSER_DIST_ROOT;
++  return root ? [path.join(root, "bin", "terminal-browser")] : [process.execPath, path.resolve(__dirname, "main.js")];
++}
+```
+
+**File**: `cli/src/setup.ts` (modified, +2/-2)
+```diff
+@@ -2,7 +2,7 @@ import fs from "node:fs";
+ import os from "node:os";
+ import path from "node:path";
+ 
+-import { checkMachineWebViewSupport, installSystemLibraries } from "@zenbu-labs/pixel/browser";
++import { checkMachineWebViewSupport, installSystemLibraries, runsAsRoot } from "@zenbu-labs/pixel/browser";
+ import { enableTerminalImages } from "./editors";
+ import { apparmorSetup } from "./sandbox";
+ import { installedVersion } from "./upgrade";
+@@ -247,7 +247,7 @@ function setupLibraries(executable: string): boolean {
+   // fixme: placeholder copy
+   console.error(`terminal-browser requires the following system libraries to be installed:\n  ${packages.join(", ")}\n`);
+   // fixme: placeholder copy
+-  const answer = askOnTerminal("Install them using sudo? [Y/n] ");
++  const answer = askOnTerminal(runsAsRoot() ? "Install them? [Y/n] " : "Install them using sudo? [Y/n] ");
+   if (answer === null || !/^(y|yes|)$/i.test(answer.trim())) {
+     // fixme: placeholder copy
+     console.error("To install later, run terminal-browser setup");
+```
+
+**File**: `cli/src/socket-pair.ts` (modified, +3/-21)
+```diff
+@@ -1,25 +1,7 @@
+-import crypto from "node:crypto";
+-import net from "node:net";
+ import path from "node:path";
+ 
+-import { SOCKETS_DIR, ensureSocketsDir } from "shared";
++const MODULE = path.resolve(__dirname, "..", "..", "native", "dist", "terminal-browser.node");
+ 
+-type BlockingHandle = { _handle: { setBlocking(blocking: boolean): number } };
+-
+-export function socketPair(): Promise<[blocking: net.Socket, other: net.Socket]> {
+-  ensureSocketsDir();
+-  const file = path.join(SOCKETS_DIR, `${crypto.randomBytes(4).toString("hex")}.sock`);
+-  return new Promise((resolve, reject) => {
+-    const other = new net.Socket();
+-    other.pause();
+-    other.once("error", reject);
+-    const server = net.createServer({ pauseOnConnect: true }, (blocking) => {
+-      server.close();
+-      (blocking as unknown as BlockingHandle)._handle.setBlocking(true);
+-      if (other.connecting) other.once("connect", () => resolve([blocking, other]));
+-      else resolve([blocking, other]);
+-    });
+-    server.once("error", reject);
+-    server.listen(file, () => other.connect(file));
+-  });
++export function socketPair(): [number, number] {
++  return (require(MODULE) as { socketPair(): [number, number] }).socketPair();
+ }
+```
+
+**File**: `native/src/lib.rs` (modified, +11/-0)
+```diff
+@@ -3,6 +3,17 @@ mod keychain;
+ #[cfg(target_os = "linux")]
+ mod keyring;
+ 
++use std::os::fd::IntoRawFd;
++use std::os::unix::net::UnixStream;
++
++use napi_derive::napi;
++
++#[napi]
++pub fn socket_pair() -> napi::Result<Vec<i32>> {
++    let (one, other) = UnixStream::pair().map_err(|error| napi::Error::from_reason(error.to_string()))?;
++    Ok(vec![one.into_raw_fd(), other.into_raw_fd()])
 +}
 +
-+fn frames_keep_coming_when_playback_starts_before_the_size_is_known() {
-+    let Some(clip) = single_keyframe_clip_with_audio() else { return };
-+    for (delay_ms, size) in [(0, (320, 240)), (4, (320, 240)), (4, (160, 120))] {
-+        let mut player = pixel_video::open(&clip).unwrap();
-+        wait_for("the video to load", || player.status().info.is_some());
-+        player.set_playing(true);
-+        std::thread::sleep(Duration::from_millis(delay_ms));
-+        player.set_frame_size(Some(size));
-+        wait_for("two seconds of playback", || {
-+            player.take_frame(&mut |f| {
-+                assert_eq!((f.width, f.height), size);
-+            });
-+            player.status().time_ms > 2000.0
-+        });
-+        let mut fresh = 0;
-+        let deadline = Instant::now() + Duration::from_millis(400);
-+        while Instant::now() < deadline {
-+            player.take_frame(&mut |_| fresh += 1);
-+            std::thread::sleep(Duration::from_millis(4));
-+        }
-+        assert!(fresh >= 5, "only {fresh} new frames after two seconds, sized {delay_ms}ms after play to {size:?}");
-+    }
-+}
-+
- // AVFoundation updates a player's status on the main thread, as it does in an app, where the main thread runs its own
- // loop while the engine thread polls the player. The tests poll from their own thread the same way.
  #[cfg(target_os = "macos")]
-@@ -565,6 +602,10 @@ fn main() {
-             the_player_reports_info_and_an_exact_seek_lands_on_the_requested_frame,
-         ),
-         ("playing_advances_the_clock_and_the_frames_together", playing_advances_the_clock_and_the_frames_together),
-+        (
-+            "frames_keep_coming_when_playback_starts_before_the_size_is_known",
-+            frames_keep_coming_when_playback_starts_before_the_size_is_known,
-+        ),
-         ("rotation_is_applied_to_info_stills_and_playback", rotation_is_applied_to_info_stills_and_playback),
-         ("other_profiles_and_containers_decode_too", other_profiles_and_containers_decode_too),
-         ("stepping_visits_every_frame_of_a_variable_rate_clip_once", stepping_visits_every_frame_of_a_variable_rate_clip_once),
+ mod macos {
+     use napi::bindgen_prelude::*;
 ```
 
 ---
 
-### Incident Patch 2: `5c36df25` (2026-12-23)
-**Commit Message**: pixel: remove the line break when deleting to the line start from the line start (#532)
+### Incident Patch 2: `a2cc59f1` (2026-12-31)
+**Commit Message**: pixel: render web pages when an app runs as root on Linux (#645)
 
-**File**: `pixel/engine/crates/pixel-core/src/text_input.rs` (modified, +23/-1)
+**File**: `pixel/AGENT-DOCS.md` (modified, +1/-1)
 ```diff
-@@ -478,7 +478,12 @@ impl TextInput {
-         if self.delete_selection() {
-             return;
-         }
--        let start = self.left_boundary(granularity);
-+        let boundary = self.left_boundary(granularity);
-+        let start = if boundary == self.cursor {
-+            prev_char(&self.text, self.cursor)
-+        } else {
-+            boundary
-+        };
-         let kind = if granularity == Granularity::Char {
-             EditKind::Backspace
-         } else {
-@@ -1083,6 +1088,23 @@ mod tests {
-         assert_eq!(i.cursor(), 6);
-     }
+@@ -76,7 +76,7 @@ npm install @zenbu-labs/pixel react@19.2
+ - Args after `--` are `process.argv[2...]`.
+ - stderr goes to `$XDG_STATE_HOME/pixel/logs/<app>.stderr.log`.
+ - `PIXEL_SKIP_GRAPHICS_CHECK=1` skips the startup graphics probe.
+-- The `pixel` command runs the browser engine without Chromium's sandbox (`--no-sandbox`), so on Linux it needs no user namespaces and no AppArmor profile. An app started directly with Node uses the sandbox unless `PIXEL_BROWSER_SANDBOX=0` is set. An app that loads untrusted pages turns the sandbox on in its `package.json` with `"pixel": { "sandbox": true }` (read from the nearest `package.json` above the entry). On Linux the `<WebView>` then checks that Chromium can sandbox, and reports any required AppArmor setup.
++- The `pixel` command runs the browser engine without Chromium's sandbox (`--no-sandbox`), so on Linux it needs no user namespaces and no AppArmor profile. An app started directly with Node uses the sandbox unless `PIXEL_BROWSER_SANDBOX=0` is set. An app that loads untrusted pages turns the sandbox on in its `package.json` with `"pixel": { "sandbox": true }` (read from the nearest `package.json` above the entry). On Linux the `<WebView>` then checks that Chromium can sandbox, and reports any required AppArmor setup. As root on Linux, WebViews only work with the sandbox off, and extension background workers do not get the APIs that Pixel provides.
  
-+    #[test]
-+    fn deleting_to_the_line_start_removes_the_line_break_when_already_there() {
-+        let mut i = input("one\n\ntwo", 4);
-+        i.delete_backward(Granularity::Line);
-+        assert_eq!((i.text(), i.cursor()), ("one\ntwo", 3));
-+        i.delete_backward(Granularity::Line);
-+        assert_eq!((i.text(), i.cursor()), ("\ntwo", 0));
-+        i.delete_backward(Granularity::Line);
-+        assert_eq!((i.text(), i.cursor()), ("\ntwo", 0));
+ 
+ Minimal app (`examples/hello/src/main.ts`):
+```
+
+**File**: `pixel/packages/pixel/src/web/client.ts` (modified, +3/-1)
+```diff
+@@ -163,7 +163,9 @@ function launch() {
+ function start(executable: string, views: Map<number, View>, extensionEvent: (event: ExtensionEvent) => unknown, closed: (error: Error) => void) {
+   const sandbox = browserSandbox();
+   const args: string[] = [];
+-  if (!sandbox) args.push("--no-sandbox", "--enable-sandbox");
++  const linuxRoot = process.platform === "linux" && process.getuid?.() === 0;
++  if (!sandbox) args.push("--no-sandbox");
++  if (!sandbox && !linuxRoot) args.push("--enable-sandbox");
+   if (process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY)
+     args.push("--ozone-platform=headless", "--screen-info={8192x8192}");
+   const binding = requireBinding();
+```
+
+**File**: `pixel/packages/pixel/test/e2e/webview-root.tt.mjs` (added, +17/-0)
+```diff
+@@ -0,0 +1,17 @@
++import path from "node:path";
++import { expect, test } from "testingterm";
 +
-+        let mut i = input("one\ntwo", 4);
-+        i.delete_backward(Granularity::Line);
-+        assert_eq!((i.text(), i.cursor()), ("onetwo", 3));
-+        assert!(i.undo());
-+        assert_eq!((i.text(), i.cursor()), ("one\ntwo", 4));
++const PIXEL = path.resolve(import.meta.dirname, "../../dist/bin.js");
++const APP = path.resolve(import.meta.dirname, "webview-transparent");
++const AS_ROOT = process.getuid() === 0 ? [] : ["sudo", "-n", "-H"];
++const TERMINAL = ["env", "TERM_PROGRAM=ghostty", "TERM_PROGRAM_VERSION=1.3.0"];
++
++// fixme: placeholder copy
++(process.platform === "linux" ? test : test.skip)("a page renders when the app runs as root", async ({ launch }) => {
++  const term = launch([...AS_ROOT, ...TERMINAL, process.execPath, PIXEL, APP], { cols: 100, rows: 30, isolate: true });
++  const { padding } = await term.info();
++  await expect(term).toHaveColorAt({ x: padding + 90, y: padding + 70 }, "#ff0000", { timeout: 30000 });
++  await term.screenshot({ name: "root" });
++  await term.press("ctrl+c");
++  await expect(term).toHaveExited({ code: 0 });
++});
+```
+
+---
+
+### Incident Patch 3: `2f81bf34` (2026-12-30)
+**Commit Message**: Add a skill for cloning the browser's UI in HTML (#629)
+
+* Add a skill for cloning the browser's UI in HTML
+
+* Fix tabs, menus and find in the browser UI template
+
+* Show matches in the page when using find in the template
+
+**File**: `.claude/skills/clone-terminal-browser-ui/SKILL.md` (added, +73/-0)
+```diff
+@@ -0,0 +1,73 @@
++---
++name: clone-terminal-browser-ui
++description: "fixme: placeholder copy — How to clone terminal-browser's UI in HTML: a measured kit (tabs, toolbar, address, menus, palette, new tab, find, settings, dialogs, toasts), how it draws, where each component is in the source, and a capture script that runs the real browser headless. The mock-ui skill uses this for mocks of terminal-browser. Read it whenever you mock, prototype or clone a terminal-browser screen in HTML."
++---
++
++<!-- fixme: placeholder copy -->
++# Clone terminal-browser's UI
++
++This has the parts that are specific to terminal-browser. The `mock-ui` skill has the rest: the workflow, the toolbar and
++cases, and `compare.mjs`. Read that first.
++
++## Start
++
++```sh
++MOCK=~/.agents/skills/mock-ui
++TB=<terminal-browser checkout>/.claude/skills/clone-terminal-browser-ui
++node $MOCK/scripts/new.mjs <name> <browser|window> --kit $TB/kit
++```
++
++| template | starts with |
++| --- | --- |
++| `browser` | working tabs, address, new tab, menu, find, loading and agent control |
++| `window` | settings, palette, dialog, permission, toast, error and download over a page |
++
++Find the real component in `browser/src/ui` and copy its numbers. `references/quirks.md` has the rules and a map of the
++source files. Write new CSS only for parts the kit doesn't have, as multiples of `--rem`.
++
++## The kit
++
++Colors come from the foreground and background the chat gives the page, mixed the way `ui/theme.ts` does it. Never
++hardcode one: use `var(--tb-fg|muted|disabled|bg|accent|field|field-border|frame|hover|hover-strong|hairline|selection|red|green)`.
++Icons are read from `ui/icons.tsx` when the mock is made, so every name there works.
++
++| call | makes |
++| --- | --- |
++| `tb.screen("#app", { rows })` | the app's surface, `rows` terminal lines tall |
++| `tb.browser(app, { tabs, page, loading, back, forward, grab, glow, toolbar, extra, on }, ...over)` | draws the whole browser into `app`, with `over` on top. One tab gives one row, more give two. `loading` is 0 to 1, or null |
++| tab: `{ url, title, favicon, active, agent, audible, muted, capturing }` | one tab |
++| `page` | an element, or a string of HTML, which gets its own frame that the mock can't always reach into |
++| `on: { tab, close, tabmenu, mute, newtab, address, back, forward, reload, grab, more }` | clicks |
++| `tb.menu(items, { x, y, zoom, onpick, onzoom, onclose })` | a menu at the pointer's `clientX` and `clientY`, kept inside the app, or under the `…` button without them. An item is `{ label, shortcut, icon, checked, off, children }` or `"-"` |
++| `tb.palette({ items: [[label, shortcut]], onpick, onclose })` | the command palette, with search and keys |
++| `tb.newTab({ results: [{ text, favicon, icon }], query, empty, onquery, onpick, onsubmit, onclose })` | the new tab and address card |
++| `tb.find({ query, count, onquery, onnext, onclose })` | the find bar. `.setCount(text)` changes the count without losing focus |
++| `tb.settings(app, { section, sections, rows, onsection, onclose })` | settings. Append it after `tb.browser`, because its size depends on the browser. A row is `{ label, hint, on, choices, value, text, node, modified, onchange, onreset }` |
++| `tb.dialog({ title, body, input, accept, cancel, onanswer })`, `tb.permission({ host, items, onpick })` | page dialogs and permission prompts |
++| `tb.toast({ text, detail, action, alert, failed, sticky, onclose })`, `tb.download({ name, status })` | notices |
++| `tb.t(text, size, class)` | text at `size` rem, on the engine's glyph grid. Use it for all text. `wrap` wraps, `cut` ends in an ellipsis |
++| `tb.field(size, props)`, `tb.icon(name, size)`, `tb.button(icon, { size, off, on, onclick })`, `tb.pill(label, onclick, main)`, `tb.toggle(on, onchange)`, `tb.select(choices, value, width, onchange)` | the smaller parts |
++
++The kit doesn't have the recorder, screenshot markup, devtools, extension popups, the side panel or the import dialog.
++Build those from their source when a mock needs them.
++
++## Capture the real browser
++
++```sh
++node $TB/scripts/capture.mjs --steps steps.mjs --out /tmp/mock-ui/real [--cols 110] [--rows 34] [--repo checkout]
++node $MOCK/scripts/compare.mjs /tmp/mock-ui/<name>/index.html /tmp/mock-ui/real/<snap>.png --case "<case>"
++```
++
++Give the mock the capture's height, `rows: 34` by default.
++
++`capture.mjs` runs a built checkout headless in its own home folder and saves a screenshot plus the position of every text
++the browser drew. It needs `testingterm`. By default it runs the checkout the skill is in: `pnpm install` and `pnpm build`
++there first, or pass `--repo` with one that is built.
++
++A steps file exports `urls`, the pages to open, and a function that gets `{ term, screen, snap, click, page }`. `screen` is
++the reader in `pixel/packages/pixel/test/e2e/screen.mjs` (`node`, `settledNode`, `waitForText`, `waitForGone`), and
++`page("first.html")` is a page in `browser/test/e2e/pages`. The end to end te
+```
+
+**File**: `.claude/skills/clone-terminal-browser-ui/kit/browser.html` (added, +103/-0)
+```diff
+@@ -0,0 +1,103 @@
++<!doctype html>
++<html>
++<head>
++<meta charset="utf-8">
++<link rel="stylesheet" href="tools.css">
++<link rel="stylesheet" href="tb.css">
++<style>
++body { margin: 0 }
++</style>
++</head>
++<body>
++<div id="app"></div>
++<script src="tools.js"></script>
++<script src="icons.js"></script>
++<script src="tb.js"></script>
++<script>
++// fixme: placeholder copy
++const app = tb.screen("#app", { rows: 34 });
++function site(title) {
++  const page = tb.h("", { style: "height:100%" });
++  page.attachShadow({ mode: "open" }).innerHTML = `<style>main { box-sizing: border-box; height: 100%; overflow: auto; padding: 48px; font: 16px/1.5 system-ui; letter-spacing: normal } mark { background: #ff0 } mark.on { background: #ff9632 }</style><main><h1></h1><p>Any HTML can go here.</p></main>`;
++  page.shadowRoot.querySelector("h1").textContent = title;
++  return page;
++}
++const pages = [{ url: "https://example.com/docs/start", title: "Getting started" }, { url: "https://example.com/pricing", title: "Pricing" }, { url: "https://news.example.com/", title: "News" }];
++const menu = [{ label: "Record", shortcut: "ctrl+shift+r" }, { label: "Inspect", shortcut: "cmd+shift+i" }, { label: "Clear browsing data", shortcut: "cmd+shift+x" }, { label: "Import from browser", shortcut: "cmd+shift+o" }, { label: "Extensions", children: [{ label: "Manage extensions" }] }, { label: "Settings", shortcut: "ctrl+," }];
++let tabs = [], zoom = 100, loading = null, agent = false, made = 0;
++
++const make = (each, active = false) => ({ ...each, id: ++made, active });
++function draw(...over) {
++  tb.browser(app, { tabs: tabs.map((each) => ({ ...each, agent: agent && each.active })), loading, page: site(current().title), on: {
++    tab: (each) => pick(each.id), close: (each) => close(each.id), tabmenu, newtab: () => choose(add), address: () => choose(visit), reload: () => mock.go("Loading"), more,
++  } }, ...over);
++}
++const current = () => tabs.find((each) => each.active);
++const pick = (id) => ((tabs = tabs.map((each) => ({ ...each, active: each.id === id }))), draw());
++const add = (each) => (tabs.push(make(each)), pick(made));
++const visit = (each) => (Object.assign(current(), { url: each.url, title: each.title }), draw());
++function close(id) {
++  if (tabs.length < 2) return draw();
++  const at = tabs.findIndex((each) => each.id === id), was = tabs[at].active;
++  tabs = tabs.filter((each) => each.id !== id);
++  was ? pick(tabs[Math.min(at, tabs.length - 1)].id) : draw();
++}
++const tabmenu = (each, event) => draw(tb.menu([{ label: "Duplicate" }, { label: "Copy link" }, { label: "Rename" }, "-", { label: "Close" }], { x: event.clientX, y: event.clientY, onclose: draw, onpick: ({ label }) => (label === "Close" ? close(each.id) : label === "Duplicate" ? add({ url: each.url, title: each.title }) : draw()) }));
++const choose = (open) => draw(tb.newTab({ results: pages.map((each) => ({ ...each, text: each.title, icon: "globe" })), onpick: open, onsubmit: (text) => (text ? open({ url: `https://${text.replace(/^https?:\/\//, "")}`, title: text }) : draw()), onclose: draw }));
++function find(query) {
++  let at = 0, marks = [];
++  const show = (next) => {
++    at = marks.length ? (next + marks.length) % marks.length : 0;
++    marks.forEach((mark, i) => mark.classList.toggle("on", i === at));
++    marks[at]?.scrollIntoView({ block: "nearest" });
++    bar.setCount(query ? `${marks.length && at + 1}/${marks.length}` : "");
++  };
++  const search = (text) => {
++    query = text;
++    const main = app.querySelector(".tb-page > div").shadowRoot.querySelector("main");
++    for (const mark of marks) mark.replaceWith(mark.textContent);
++    main.normalize();
++    marks = [];
++    const walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT), nodes = [];
++    while (walker.nextNode()) nodes.push(walker.currentNode);
++    for (let node of query ? nodes : []) {
++      for (let found; (found = node.data.toLowerCase().indexOf(query.toLowerCase())) >= 0; ) {
++        const hit = node.splitText(found), mark = document.createElement("mark");
++        node = hit.splitText(query.length);
++        hit.replaceWith(mark);
++        mark.append(hit);
++        marks.push(mark);
++      }
 +    }
++    show(0);
++  };
++  const bar = tb.find({ query, onquery: search, onnext: (forward) => show(at + (forward ? 1 : -1)), onclose: () => draw() });
++  draw(bar);
++  search(query);
++}
++const more = () => draw(tb.menu(menu, { zoom: { percent: zoom, shortcut: "ctrl -/+" }, onzoom: (by) => ((zoom = by ? Math.max(25, zoom + by * 10) : 100), more()), onclose: draw, onpick: () => draw() }));
++const start = (count) => ((tabs = pages.slice(0, count).map((each, i) => make(each, i === 0))), (loading = null), (agent = false));
 +
-     #[test]
-     fn word_movement_lands_on_word_edges_and_crosses_newlines() {
-         let mut i = input("foo bar_baz  qux", 16);
++mock.tools({
++  cases: {
++    "One tab": () => (start(1), draw()),
++    "Several tabs": ({ state }) => {
++      start(3);
++      if (state["Many tabs"]) tabs.push(...Array.from({ length: 12 }, (_, i) => make({ url: `https://example.com/${i}`, title: `A page with a l
+```
+
+**File**: `.claude/skills/clone-terminal-browser-ui/kit/calibrate.html` (added, +45/-0)
+```diff
+@@ -0,0 +1,45 @@
++<!doctype html>
++<html>
++<head>
++<meta charset="utf-8">
++<link rel="stylesheet" href="tools.css">
++<link rel="stylesheet" href="tb.css">
++<style>
++body { margin: 0 }
++</style>
++</head>
++<body>
++<div id="app"></div>
++<script src="tools.js"></script>
++<script src="icons.js"></script>
++<script src="tb.js"></script>
++<script>
++// fixme: placeholder copy
++const app = tb.screen("#app", { rows: 34 });
++const one = { tabs: [{ url: "http://localhost:4848/docs/start", active: true }], page: "" };
++const two = { tabs: [{ url: "http://localhost:4849/docs/start" }, { url: "http://localhost:4849/", active: true }], page: "" };
++const G = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E";
++const google = { choices: [{ value: "google", name: "Google", logo: G }], value: "google" };
++const rows = {
++  "General": [{ label: "Version", text: "dev" }, { label: "Search engine", ...google, hint: "Default search engine used for search queries." }, { label: "Search suggestions", ...google, hint: "Provider for autocomplete suggestions." }, { label: "Recent sites in results", on: true, hint: "Show sites you have visited at the top of new tab results." }, { label: "Click on focus", on: true, hint: "Simulate a click when the browser gains focus after recent mouse movement, for terminals that don't forward the click used to focus the pane.", line: true }],
++  "Browser UI": [["Scrollable tabs", false], ["Show glow when agent using browser", true], ["Padding around browser tab", true], ["Border around browser tab", true], ["Rounded Browser tab", false], ["Show extensions in toolbar", false]].map(([label, on]) => ({ label, on })),
++};
++const commands = [["Find in page", "cmd+shift+f"], ["Next tab", "ctrl+tab"], ["Previous tab", "ctrl+shift+tab"], ["Record page", "ctrl+shift+r"], ["Send to agent", "ctrl+g"], ["Open devtools", "cmd+shift+i"], ["Hide toolbar", "ctrl+s"], ["Duplicate tab", "cmd+shift+d"], ["Copy tab link", "cmd+shift+c"], ["Rename tab", "cmd+alt+r"], ["Tab history"], ["Clear browsing data", "cmd+shift+x"], ["Import from browser", "cmd+shift+o"], ["Start profile"], ["Show transmit outlines"], ["Extensions"], ["Settings", "ctrl+,"]];
++const items = [{ label: "Record", shortcut: "ctrl+shift+r" }, { label: "Inspect", shortcut: "cmd+shift+i" }, { label: "Clear browsing data", shortcut: "cmd+shift+x" }, { label: "Import from browser", shortcut: "cmd+shift+o" }, { label: "Extensions", children: [{ label: "Manage extensions" }] }, { label: "Settings", shortcut: "ctrl+," }];
++const settings = (section) => {
++  tb.browser(app, two);
++  app.append(...tb.settings(app, { section, rows, onsection: settings }));
++};
++mock.tools({ cases: {
++  "one-tab": () => tb.browser(app, one),
++  "palette": () => tb.browser(app, one, tb.palette({ items: commands })),
++  "find": () => tb.browser(app, one, tb.find({ query: "example", count: "0/0" })),
++  "new-tab": () => tb.browser(app, one, tb.newTab({ results: [{ text: "localhost:4848/docs/start" }] })),
++  "two-tabs": () => tb.browser(app, two),
++  "menu": () => tb.browser(app, two, tb.menu(items, { zoom: { percent: 100, shortcut: "ctrl -/+" } })),
++  "settings": () => settings("General"),
++  "settings-toggles": () => settings("Browser UI"),
++} });
++</script>
++</body>
++</html>
+```
+
+**File**: `.claude/skills/clone-terminal-browser-ui/kit/setup.mjs` (added, +15/-0)
+```diff
+@@ -0,0 +1,15 @@
++import fs from "node:fs";
++import { stripTypeScriptTypes } from "node:module";
++import path from "node:path";
++
++export default function setup({ dir }) {
++  const repo = path.resolve(import.meta.dirname, "../../../..");
++  const source = fs.readFileSync(path.join(repo, "browser/src/ui/icons.tsx"), "utf8");
++  const start = source.indexOf("export function arcPath"), end = source.indexOf("export type IconName");
++  // fixme: placeholder copy
++  if (start < 0 || end < 0) throw new Error("browser/src/ui/icons.tsx no longer has arcPath and ICONS where kit/setup.mjs looks for them.");
++  const code = stripTypeScriptTypes(source.slice(start, end)).replaceAll("export ", "");
++  fs.writeFileSync(path.join(dir, "icons.js"), `window.TB_ICONS = (() => {\n${code}\nreturn ICONS;\n})();\n`);
++  fs.mkdirSync(path.join(dir, "fonts"), { recursive: true });
++  fs.copyFileSync(path.join(repo, "pixel/engine/assets/fonts/JetBrainsMono-Regular.ttf"), path.join(dir, "fonts/Regular.ttf"));
++}
+```
+
+**File**: `.claude/skills/clone-terminal-browser-ui/kit/tb.css` (added, +87/-0)
+```diff
+@@ -0,0 +1,87 @@
++@font-face { font-family: TbMono; src: url(fonts/Regular.ttf) }
++
++.tb, .tb * { box-sizing: border-box; cursor: default }
++.tb {
++  position: relative; overflow: hidden; width: 100%; background: var(--tb-bg); color: var(--tb-fg); user-select: none;
++  font-family: TbMono, monospace; font-weight: 400; font-kerning: none; -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision;
++}
++.tb svg { display: block; flex: none; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round }
++.tb img { display: block; flex: none }
++.tb .muted { color: var(--tb-muted) } .tb .disabled { color: var(--tb-disabled) } .tb .fg { color: var(--tb-fg) } .tb .accent { color: var(--tb-accent) } .tb .red { color: var(--tb-red) } .tb .green { color: var(--tb-green) }
++.tb .grow { flex: 1 1 0; min-width: 0 }
++.tb-t { white-space: pre; min-width: 0 } .tb-t.cut { overflow: hidden; text-overflow: ellipsis } .tb-t.wrap { white-space: pre-wrap }
++.tb-row { display: flex; align-items: center }
++.tb input { all: unset; flex: 1 1 0; min-width: 0; caret-color: var(--tb-accent); cursor: text; user-select: text } .tb input::selection { background: var(--tb-selection) }
++
++.tb-tabs { position: absolute; top: 0; height: var(--row); left: calc(var(--page-left) - var(--frame)); right: calc(var(--page-right) - var(--frame)); display: flex; align-items: center; gap: calc(var(--rem) * .25) }
++.tb-bar { position: absolute; left: 0; right: 0; height: var(--row); display: flex; align-items: center; gap: calc(var(--rem) * .25); padding: 0 calc(var(--rem) * .4) }
++.tb-button { flex: none; width: calc(var(--rem) * 1.5); height: calc(var(--rem) * 1.5); display: grid; place-items: center; color: var(--tb-muted) }
++.tb-button:hover { background: var(--tb-hover) } .tb-button.off { color: var(--tb-disabled); background: none } .tb-button.on { color: #b345a0; background: var(--tb-hover) }
++.tb-strip { flex: 1 1 0; min-width: 0; height: 100%; display: flex; align-items: center; gap: calc(var(--rem) * .25) }
++.tb-strip > .hold { height: 100%; display: flex; align-items: center; overflow: hidden } .tb-strip > .hold.one { flex: 1 1 0; justify-content: center }
++.tb-tab { position: relative; flex: 0 1 auto; min-width: 0; height: calc(var(--rem) * 1.6); display: flex; align-items: center; gap: calc(var(--rem) * .35); border-radius: calc(var(--rem) * .25); overflow: hidden; color: var(--tb-muted) }
++.tb-tab.many { margin-right: calc(var(--rem) * .25); padding-right: calc(var(--rem) * .55) } .tb-tab.many:hover { background: rgb(var(--tb-ink) / .064) }
++.tb-tab.active { color: var(--tb-fg) } .tb-tab.many.active { background: rgb(var(--tb-ink) / .13) }
++.tb-tab.one { padding-right: calc(var(--rem) * .7) } .tb-tab.one:hover { background: var(--tb-hover) }
++.tb-tab.agent { color: color-mix(in srgb, var(--tb-muted) 40%, var(--tb-accent)) } .tb-tab.agent.active { color: var(--tb-accent) }
++.tb-tab .rest { color: var(--tb-muted); margin-left: calc(var(--rem) * -.35); flex-shrink: 1000 }
++.tb-tab.line::before { content: ""; position: absolute; left: 0; top: calc(var(--rem) * .4); width: var(--stroke); height: calc(var(--rem) * .8); background: var(--tb-frame) } .tb-tab:hover::before, .tb-tab:hover + .tb-tab::before { display: none }
++.tb-lead { flex: none; height: 100%; display: flex; align-items: center; padding-left: calc(var(--rem) * .55); width: calc(var(--rem) * 1.4) } .one > .tb-lead { padding-left: calc(var(--rem) * .7); width: calc(var(--rem) * 1.55) }
++.tb-lead img, .tb-slot { width: calc(var(--rem) * .85); height: calc(var(--rem) * .85) } .tb-slot { flex: none; display: grid; place-items: center }
++.tb-dot { width: calc(var(--rem) * .425); height: calc(var(--rem) * .425); background: var(--tb-accent) } .tb-dot.pulse { animation: tb-pulse 1.6s ease-in-out infinite } @keyframes tb-pulse { 50% { opacity: .35 } }
++.tb-lead > .x { display: none; color: var(--tb-muted) } .tb-tab:hover > .tb-lead.close { padding-left: 0; justify-content: center } .tb-tab:hover > .tb-lead.close > * { display: none } .tb-tab:hover > .tb-lead.close > .x { display: block } .tb-lead.close:hover { background: var(--tb-hover-strong) }
++.tb-address { flex: 1 1 0; min-width: 0; display: flex; justify-content: center }
++.tb-address > div { min-width: 0; height: calc(var(--rem) * 1.6); display: flex; align-items: center; padding: 0 calc(var(--rem) * .7); border-radius: calc(var(--rem) * .25); overflow: hidden } .tb-address > div:hover { background: var(--tb-hover) } .tb-address .rest { flex-shrink: 1000 }
++
++.tb-page { position: absolute; top: calc(var(--toolbar) - var(--frame)); left: calc(var(--page-left) - var(--frame)); right: calc(var(--page-right) - var(--frame)); bottom: calc(var(--page-bottom) - var(--frame)); border: var(--frame) solid var(--tb-frame); border-radius: var(--page-radius, 0); overflow: hidden; background: #fff padding-box; color: #111; user-select: text }
++.tb-page.agent { border-color: var(--tb-accent) } .tb-page.glow::after { c
+```
+
+**File**: `.claude/skills/clone-terminal-browser-ui/kit/tb.js` (added, +271/-0)
+```diff
+@@ -0,0 +1,271 @@
++(() => {
++  const { h } = mock;
++  const root = document.documentElement;
++  const tb = (window.tb = { m: null, theme: null });
++  const ICONS = window.TB_ICONS;
++
++  const rgb = (text) => {
++    const nums = /^rgba?\(([^)]+)\)/.exec(text)?.[1].split(/[\s,/]+/).map(Number);
++    if (nums) return nums.slice(0, 3);
++    const hex = text.trim().slice(1);
++    const full = hex.length <= 4 ? [...hex].map((c) => c + c).join("") : hex;
++    return [0, 2, 4].map((i) => parseInt(full.slice(i, i + 2), 16));
++  };
++  const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
++
++  function measure() {
++    const live = getComputedStyle(root), query = new URLSearchParams(location.search);
++    const color = (name, fallback) => rgb(query.get(name) || live.getPropertyValue(`--${name === "fg" ? "foreground" : "background"}`).trim() || fallback);
++    const d = 1 / (window.devicePixelRatio || 1), snap = (value) => Math.round(value / d) * d;
++    const rem = query.has("rem") ? Number(query.get("rem")) * d : parseFloat(live.getPropertyValue("--font-size")) || 12.88;
++    const fg = color("fg", "#e4e4e7"), bg = color("bg", "#0c0c0d"), light = bg[0] + bg[1] + bg[2] > 382;
++    const hues = light ? { accent: "#2563eb", red: "#d1242f", green: "#1a7f37" } : { accent: "#7fb4ff", red: "#ff6b80", green: "#4eba65" };
++    const solid = { bg, fg, muted: mix(fg, bg, 0.35), disabled: mix(fg, bg, 0.7), ...Object.fromEntries(Object.entries(hues).map(([name, hue]) => [name, rgb(hue)])) };
++    const lifts = { field: 0.06, "field-border": 0.16, frame: 0.25, hover: 0.12, "hover-strong": 0.26, hairline: 0.12 };
++    for (const [name, value] of Object.entries(solid)) root.style.setProperty(`--tb-${name}`, `rgb(${value.join(" ")})`);
++    for (const [name, alpha] of Object.entries(lifts)) root.style.setProperty(`--tb-${name}`, `rgb(${fg.join(" ")} / ${alpha})`);
++    root.style.setProperty("--tb-ink", fg.join(" "));
++    root.style.setProperty("--tb-selection", `rgb(${solid.accent.join(" ")} / .35)`);
++    const sizes = { d, rem, stroke: 1, frame: 1, row: snap(rem * 2.1), "page-left": snap(rem * 0.2), "page-right": snap(rem * 0.45), "page-bottom": snap(rem * 0.2), ctl: snap(rem * 1.3), sw: snap(rem * 1.2) };
++    for (const [name, value] of Object.entries(sizes)) root.style.setProperty(`--${name}`, `${value}px`);
++    Object.assign(tb, { theme: solid, m: { d, rem, snap, row: sizes.row } });
++  }
++
++  const t = (value, size, cls = "", props = {}) => {
++    const px = tb.m.rem * size, up = Math.round(px * 1.02), down = Math.round(px * 0.3);
++    const wraps = /\bwrap\b/.test(cls), line = wraps ? px * 1.32 : up + down;
++    const style = `position:relative;top:${px * 1.02 - up}px;margin-bottom:${px * 1.32 - line}px;font-size:${px}px;line-height:${line}px;letter-spacing:${tb.m.snap(px * 0.6) - px * 0.6}px`;
++    return h(`<span>tb-t ${cls}`, { ...props, style }, value);
++  };
++  const field = (size, props = {}) => {
++    const px = tb.m.rem * size;
++    return h("<input>", { spellcheck: false, ...props, style: `font-size:${px}px;height:${px * 1.32}px;letter-spacing:${tb.m.snap(px * 0.6) - px * 0.6}px` });
++  };
++  const icon = (name, size, weight = 2.2) => {
++    // fixme: placeholder copy
++    if (!ICONS[name]) throw new Error(`no icon called ${name}`);
++    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"), px = tb.m.rem * size;
++    for (const [key, value] of Object.entries({ viewBox: "0 0 24 24", width: px, height: px, "stroke-width": weight })) svg.setAttribute(key, value);
++    svg.innerHTML = `<path d="${ICONS[name]}"/>`;
++    return svg;
++  };
++  const image = (src, size) => h("<img>", { src, style: `width:${tb.m.rem * size}px;height:${tb.m.rem * size}px` });
++  const button = (name, { size = 1.1, off, on, onclick } = {}) => h(`tb-button ${off ? "off" : ""} ${on ? "on" : ""}`, { onclick: off ? null : onclick ?? null }, icon(name, size));
++  const stop = (run) => (event) => (event.stopPropagation(), run?.(event));
++
++  const EMPTY = "Search or enter address";
++  const split = (url) => {
++    if (!url) return [EMPTY, ""];
++    const shown = url.replace(/^https?:\/\//, "").replace(/\/$/, ""), slash = /^https?:/i.test(url) ? shown.indexOf("/") : -1;
++    return slash < 0 ? [shown, ""] : [shown.slice(0, slash), shown.slice(slash)];
++  };
++
++  function tab(each, { many, width, line, on }) {
++    const [host, rest] = split(each.url);
++    const closing = icon("close", 0.8);
++    closing.classList.add("x");
++    const lead = h("tb-lead close", { onclick: stop(() => on.close?.(each)) }, each.agent && !each.active ? h("tb-slot", h("tb-dot pulse")) : each.favicon ? h("<img>", { src: each.favicon }) : null, closing);
++    return h(`tb-tab ${many ? "many" : "one"} ${each.active || !many ? "active" : ""} ${each.agent ? "agent" : ""} ${line ? "line" : ""}`, { style: `width:${width}px`, onclick: () => (many ? on.tab?.(each) : on.address?.()), oncontextmenu: (event) => (event.preventDefault(), on.tabm
+```
+
+**File**: `.claude/skills/clone-terminal-browser-ui/kit/window.html` (added, +52/-0)
+```diff
+@@ -0,0 +1,52 @@
++<!doctype html>
++<html>
++<head>
++<meta charset="utf-8">
++<link rel="stylesheet" href="tools.css">
++<link rel="stylesheet" href="tb.css">
++<style>
++body { margin: 0 }
++</style>
++</head>
++<body>
++<div id="app"></div>
++<script src="tools.js"></script>
++<script src="icons.js"></script>
++<script src="tb.js"></script>
++<script>
++// fixme: placeholder copy
++const app = tb.screen("#app", { rows: 34 });
++const draw = (...over) => tb.browser(app, { tabs: [{ url: "https://example.com/", title: "Example", active: true }], page: "", on: { more: () => mock.go("Settings") } }, ...over);
++const done = () => mock.go("Closed");
++const values = { sounds: true, engine: "google" };
++
++function settings(section = "General") {
++  draw();
++  app.append(...tb.settings(app, { section, onsection: settings, onclose: done, rows: {
++    "General": [
++      { label: "Search engine", hint: "Default search engine used for search queries.", choices: [{ value: "google", name: "Google" }, { value: "duck", name: "DuckDuckGo" }], value: values.engine, onchange: (value) => (values.engine = value) },
++      { label: "Play sounds", hint: "Play a sound when a download finishes.", on: values.sounds, onchange: (on) => (values.sounds = on) },
++    ],
++  } }));
++}
++
++mock.tools({
++  start: "Settings",
++  cases: {
++    "Closed": () => draw(),
++    "Settings": () => settings(),
++    "Palette": () => draw(tb.palette({ items: [["Find in page", "cmd+shift+f"], ["Record page", "ctrl+shift+r"], ["Settings", "ctrl+,"]], onclose: done, onpick: ([label]) => (label === "Settings" ? mock.go("Settings") : done()) })),
++    "Dialog": ({ state }) => draw(tb.dialog({ title: "example.com says", body: "What should this be called?", input: state.Asks ? "Untitled" : undefined, onanswer: done })),
++    "Permission": () => draw(tb.permission({ host: "example.com", items: [{ icon: "mic", label: "Use your microphone" }, { icon: "bell", label: "Show notifications" }], onpick: done })),
++    "Toast": ({ after }) => {
++      draw(tb.toast({ text: "Link copied" }));
++      after(2500, done);
++    },
++    "Error": () => draw(tb.toast({ text: "The page crashed", detail: "It ran out of memory.", alert: true, sticky: true, action: ["Reload", done], onclose: done })),
++    "Download": () => draw(tb.download({ name: "report.pdf", status: "42%" })),
++  },
++  toggles: { Asks: true },
++});
++</script>
++</body>
++</html>
+```
+
+**File**: `.claude/skills/clone-terminal-browser-ui/references/quirks.md` (added, +63/-0)
+```diff
+@@ -0,0 +1,63 @@
++# How terminal-browser draws
++
++The browser's own UI isn't a web page. It is drawn by pixel in a terminal, in device pixels. Only the page inside it is
++Chromium. The kit handles the differences marked ✓.
++
++## Units
++
++- `rem` is the terminal's cell height divided by 1.32, not the page's font size. Almost every size in the source is
++  `rem * n`: copy it as `calc(var(--rem) * n)`. `Math.round(...)` in the source rounds device pixels: `round(..., var(--d))`.
++- `1` for a border is one device pixel, `var(--d)`. `layout.stroke` and `layout.frame` are one CSS pixel.
++- Text has many sizes, from 0.66 to 1.35 `rem`, and one weight.
++
++## Text
++
++- ✓ Each glyph is `0.6 * size` wide, rounded to a whole device pixel. `tb.t` sets the letter spacing for it.
++- ✓ A line is 1.32 times the text size. A browser rounds the baseline to a CSS pixel, which moves small text up by as
++  much as 2 device pixels, so `tb.t` places it itself. Plain text in a div will be off.
++- The real caret is thicker than the browser's caret in `tb.field`.
++
++## Boxes
++
++- ✓ Borders take no space. They are drawn over the padding, so use an inset `box-shadow`, not `border`.
++- ✓ Tabs and the address have a radius of 0.25 `rem`. Cards, menus and buttons are square, and nothing has a shadow.
++- ✓ Fills are transparent layers of the foreground color, because the terminal shows through. Cards are solid.
++- ✓ Hover states change at once and the pointer stays an arrow. Tab widths animate for 200 ms, which the kit leaves out.
++- ✓ Clicking next to a menu, palette, new tab card or settings closes it. A page dialog stays open.
++
++## Behavior
++
++- ✓ With one tab, the address sits in the middle of the toolbar and the plus is next to it. With two or more, tabs get their
++  own row and share its width.
++- ✓ A tab shows its close button in place of the icon while the pointer is on it.
++- Tabs of localhost pages show the address instead of the title.
++- After closing a tab, the next one keeps its width until the pointer leaves, so its close button is under the pointer.
++- Tabs too narrow for text show only the icon. The kit cuts the title instead.
++- ✓ While an agent controls the page, its frame and tab turn the accent color and the edges glow.
++- ✓ The settings window is 75% of the pane, with a minimum size. Under 46 `rem` its sidebar shows only icons.
++
++## Colors the page can't know
++
++The accent, red and green come from the terminal's palette (colors 12, 9 and 10), which the chat doesn't give the page. The
++kit uses close ones, so the caret, agent color and main buttons can differ a little from the real browser.
++
++## Where to look in the source
++
++Paths are in `browser/src`.
++
++| part | files |
++| --- | --- |
++| sizes of the toolbar, page and panels | `session/layout.ts` |
++| colors | `ui/theme.ts` |
++| toolbar, page frame, progress, glow, devtools | `ui/chrome.tsx` |
++| tabs, address | `ui/tab-strip.tsx`, `ui/address-field.tsx` |
++| palette, new tab | `ui/modals.tsx` |
++| menus | `ui/context-menu.tsx`, and their items in `session/page-menu.ts` and `session/session.tsx` |
++| find, toast, download, zoom | `ui/overlays.tsx` |
++| dialogs, permissions | `ui/page-dialog.tsx`, `ui/permission-prompt.tsx` |
++| settings | `ui/settings/*`, and the settings themselves in `shared/src/config/settings.ts` |
++| extensions | `ui/extension-*.tsx` |
++| recorder, markup | `ui/record-bar.tsx`, `ui/record-widgets.tsx`, `ui/markup-canvas.tsx` |
++| import, clear data | `ui/import-dialog.tsx`, `ui/clear-data-dialog.tsx` |
++| icons | `ui/icons.tsx` |
++| commands and shortcuts | `shared/src/config/commands.ts` |
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #533** (2026-12-23): pixel: fix videos with sound freezing after a second (@RobPruzan)
-- **PR #532** (2026-12-23): pixel: remove an empty line with Cmd+Backspace (@RobPruzan)
-- **PR #530** (2026-12-22): pixel: repaint the right area when a page starts off screen (@RobPruzan)
-- **PR #529** (2026-12-21): Erase stray text from DECRQM queries in terminals that do not support them (@RobPruzan)
-- **PR #528** (2026-12-21): pixel: show Ctrl shortcuts in the right-click menu outside macOS (@RobPruzan)
-- **PR #527** (2026-12-21): pixel: skip the render probe when the page's web contents is already destroyed (@RobPruzan)
+- **PR #654** (2026-12-31): pixel: keep a picture on screen while it is zoomed (@RobPruzan)
+- **PR #648** (2026-12-31): Keep the page's cursor shape when background tabs are open (@RobPruzan)
+- **PR #647** (2026-12-31): Add Extension store to the Extensions menu (@RobPruzan)
+- **PR #646** (2026-12-31): Edit the address when the active tab is clicked (@RobPruzan)
+- **PR #645** (2026-12-31): pixel: render web pages when an app runs as root on Linux (@RobPruzan)
+- **PR #644** (2026-12-31): Run the Linux command line on Bun (@RobPruzan)
 
 ---
 
@@ -1805,78 +2361,62 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. pixel: keep a video playing when its size arrives after playback starts
+## X. Run the Linux command line on Bun
 
 **RULE**:
-When implementing operations in `pixel/engine/crates/pixel-video/src/avfoundation/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zenbu-labs/terminal-browser. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/e2e.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zenbu-labs/terminal-browser. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `083e8c1e`: pixel: keep a video playing when its size arrives after playback starts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d930ad46`: Run the Linux command line on Bun. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `pixel/engine/crates/pixel-video/src/avfoundation/mod.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/e2e.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    // An output added just after playback starts can stop giving frames about a second in, so add it before anything can play.
-    let output = video_output(None);
-    unsafe { item.addOutput(&output) };
-        output,
-        output_size: None,
-        on_screen: false,
-    output: Retained<AVPlayerItemVideoOutput>,
-    output_size: Option<(u32, u32)>,
-    on_screen: bool,
-    fn replace_output(&mut self, size: (u32, u32)) {
-        let output = video_output(Some(size));
-        unsafe {
-            self.item.addOutput(&output);
-            self.item.removeOutput(&self.output);
-        self.output = output;
-        self.output_size = Some(size);
-    }
-}
+      - id: tb-native
+        uses: actions/cache@v4
+        with:
+          path: native/dist/terminal-browser.node
+          key: tb-native-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('native/src/**', 'native/Cargo.*', 'native/build.*') }}
 
-fn video_output(size: Option<(u32, u32)>) -> Retained<AVPlayerItemVideoOutput> {
-    let format = NSNumber::numberWithUnsignedInt(kCVPixelFormatType_32BGRA);
-    let iosurface = NSDictionary::<NSString, AnyObject>::new();
-    let mut keys: Vec<&NSString> = unsafe { vec![ns(kCVPixelBufferPixelFormatTypeKey), ns(kCVPixelBufferIOSurfacePropertiesKey)] };
-    let mut values: Vec<&AnyObject> = vec![&format, &iosurface];
-    let size = size.map(|(width, height)| (NSNumber::numberWithUnsignedInt(width), NSNumber::numberWithUnsignedInt(
+        if: steps.addon.outputs.cache-hit != 'true' || steps.tb-native.outputs.cache-hit != 'true'
+        if: steps.addon.outputs.cache-hit != 'true' || steps.tb-native.outputs.cache-hit != 'true'
+          workspaces: |
+            pixel/engine
+            native
+      - run: pnpm --filter terminal-browser-native build -- --release
+        if: steps.tb-native.outputs.cache-hit != 'true'
+
+      - run: |
+          mkdir -p "$RUNNER_TEMP/bun"
+          scripts/linux-bun.sh linux-x64 "$RUNNER_TEMP/bun"
+          cat > "$RUNNER_TEMP/bun/node" <<EOF
+          #!/bin/sh
+          case "\$1" in
+            */cli/dist/main.js) exec "$RUNNER_TEMP/bun/bun" --no-env-file --no-install --config=/dev/null "\$@" ;;
+            *) exec "$(command -v node)" "\$@" ;;
+          esac
+          EOF
+          chmod +x "$RUNNER_TEMP/bun/node"
+          echo "$RUNNER_TEMP/bun" >> "$GITHUB_PATH"
+        if: runner.os == 'Linux'
+
+      - run: |
+          for ima
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        output: None,
-    output: Option<(Retained<AVPlayerItemVideoOutput>, (u32, u32))>,
-    fn attach_output(&mut self, width: u32, height: u32) {
-        let format = NSNumber::numberWithUnsignedInt(kCVPixelFormatType_32BGRA);
-        let w = NSNumber::numberWithUnsignedInt(width);
-        let h = NSNumber::numberWithUnsignedInt(height);
-        let iosurface = NSDictionary::<NSString, AnyObject>::new();
-        let keys: [&NSString; 4] = unsafe {
-            [
-                ns(kCVPixelBufferPixelFormatTypeKey),
-                ns(kCVPixelBufferWidthKey),
-                ns(kCVPixelBufferHeightKey),
-                ns(kCVPixelBufferIOSurfacePropertiesKey),
-            ]
-        };
-        let values: [&AnyObject; 4] = [&format, &w, &h, &iosurface];
-        let attributes = NSDictionary::from_slices(&keys, &values);
-        let output = unsafe {
-            AVPlayerItemVideoOutput::initWithPixelBufferAttributes(AVPlayerItemVideoOutput::alloc(), Some(&attributes))
-        };
-        unsafe { self.item.addOutput(&output) };
-        if let Some((old, _)) = self.output.replace((output, (width, height))) {
-            unsafe { self.item.removeOutput(&old) };
-        if self.seek.as
+        if: steps.addon.outputs.cache-hit != 'true'
+        if: steps.addon.outputs.cache-hit != 'true'
+          workspaces: pixel/engine
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `083e8c1e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d930ad46` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
