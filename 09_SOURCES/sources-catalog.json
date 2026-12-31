@@ -6603,10 +6603,10 @@
     "repository": "actions/actions-runner-controller",
     "platform": "github",
     "sourceUrl": "https://github.com/actions/actions-runner-controller",
-    "sourceVersion": "75465c0b",
+    "sourceVersion": "55e70303",
     "license": "Apache-2.0",
-    "contentHash": "392335e101a16f4a200635034cf53df3e0c8f68de62c80682e274844d289e3d8",
-    "lastHarvestedAt": "2026-12-30T14:42:52.079Z",
+    "contentHash": "e4cf7ca0d1c85952973774885e560bbf845657363abcc026fe38e82f8642d0a8",
+    "lastHarvestedAt": "2026-12-31T22:21:19.159Z",
     "learningId": "learn-github-actions-actions-runner-controller"
   },
   "vectifyai-pageindex": {
@@ -7233,10 +7233,10 @@
     "repository": "Tencent-TDS/KuiklyUI",
     "platform": "github",
     "sourceUrl": "https://github.com/Tencent-TDS/KuiklyUI",
-    "sourceVersion": "d94d8e97",
+    "sourceVersion": "f8203316",
     "license": "NOASSERTION",
-    "contentHash": "ebfa7c503b4cde74c9d3472219945324d37f6bf2a6ac07dd5c4dbb53369f66b0",
-    "lastHarvestedAt": "2026-12-27T20:50:58.049Z",
+    "contentHash": "27fb01af8985f2cda09fc806d6aa06c6505e022d917bc27f3039e4e629bad6da",
+    "lastHarvestedAt": "2026-12-31T22:21:17.930Z",
     "learningId": "learn-github-tencent-tds-kuiklyui"
   },
   "seaql-sea-orm": {
@@ -13025,8 +13025,8 @@
     "sourceUrl": "https://huggingface.co/tencent/Hy4",
     "sourceVersion": "hf-tencent-hy4",
     "license": "Open-Source",
-    "contentHash": "87840e6d886a93ce72cb12e5e06ac6b09baeaa89ec014e2926c70b8ece850b58",
-    "lastHarvestedAt": "2026-12-17T16:58:21.858Z",
+    "contentHash": "018adf6927ecf8465150939526bf0b4e5a5d79118383d9564cb7cd1aa3c7c5ca",
+    "lastHarvestedAt": "2026-12-31T22:21:08.989Z",
     "learningId": "learn-huggingface-tencent-hy4"
   },
   "hf-harness-hub-qwen3.8-27b-opencode-adapted": {
@@ -15888,5 +15888,15 @@
     "contentHash": "db3abaf91405acf633699847d7a994b7ab862fc6e36955fa780a31e25b1a53b1",
     "lastHarvestedAt": "2026-12-31T21:16:11.341Z",
     "learningId": "learn-github-hasaneyldrm-exercises-dataset"
+  },
+  "hf-agnes-ai-agnes-3.1-flash": {
+    "repository": "Agnes-AI/Agnes-3.1-Flash",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/Agnes-AI/Agnes-3.1-Flash",
+    "sourceVersion": "hf-agnes-ai-agnes-3.1-flash",
+    "license": "Open-Source",
+    "contentHash": "cb760c3697876ee9e04b1fef659da71fb21dda6296d3e66a1d462648b87f7f46",
+    "lastHarvestedAt": "2026-12-31T22:21:06.173Z",
+    "learningId": "learn-huggingface-agnes-ai-agnes-3-1-flash"
   }
 }

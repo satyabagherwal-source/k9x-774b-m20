@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T22:03:03.177Z",
-  "total_records": 5126,
+  "last_updated": "2026-12-31T22:22:00.345Z",
+  "total_records": 5129,
   "domains": {
     "A": {
       "total": 66,
@@ -157,7 +157,7 @@
       ]
     },
     "D": {
-      "total": 1612,
+      "total": 1615,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1770,7 +1770,10 @@
         "DOM-D-B8541A94",
         "DOM-D-66B871E3",
         "DOM-D-778C628A",
-        "DOM-D-E00DFF79"
+        "DOM-D-E00DFF79",
+        "domain_intelligence-research-knowledge-intelligence-agnes-ai-agnes-3-1-flash-core-invariants",
+        "DOM-D-E5C09972",
+        "domain_intelligence-research-knowledge-intelligence-hf-agnes-ai-agnes-3-1-flash-learnings-core-invar"
       ]
     },
     "E": {
@@ -33013,8 +33016,8 @@
       "title": "Architecture Intelligence: Tencent-TDS/KuiklyUI Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tencent-tds-kuiklyui-architecture-intelligence-tencent-tds-kuiklyui-core-invaria.md",
       "repository": "Tencent-TDS/KuiklyUI",
-      "content_hash": "d95867a5539a6f9208c43a0ded3312781b43bf938661fff246ed2bcc6d0f207e",
-      "created_at": "2026-12-27T20:50:58.838Z"
+      "content_hash": "fe48576ec32299565144830ab18ca89fe74ada6ac9d70c6b10648ee34cf35355",
+      "created_at": "2026-12-31T22:21:18.757Z"
     },
     "domain_intelligence-architecture-intelligence-tencent-tds-kuiklyui-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tencent-tds-kuiklyui-learnings-core-invariants",
@@ -33022,8 +33025,8 @@
       "title": "Architecture Intelligence: tencent-tds-kuiklyui-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tencent-tds-kuiklyui-learnings-architecture-intelligence-tencent-tds-kuiklyui-le.md",
       "repository": "tencent-tds-kuiklyui-learnings",
-      "content_hash": "070bd33b95a42e6e2728f00b7b1511474ee3abc214e2609ee67cb339c0815e65",
-      "created_at": "2026-12-27T20:51:12.770Z"
+      "content_hash": "98edd2129b1e03457b128b1ecb51a81027159de9fdb2f7bd627a2268a8d34273",
+      "created_at": "2026-12-31T22:22:00.345Z"
     },
     "domain_intelligence-architecture-intelligence-1jehuang-jcode-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-1jehuang-jcode-core-invariants",
@@ -38655,8 +38658,8 @@
       "title": "Research & Knowledge Intelligence: tencent/Hy4 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tencent-hy4-research-knowledge-intelligence-tencent-hy4-core-invariants.md",
       "repository": "tencent/Hy4",
-      "content_hash": "d5f5d0e75fe735dbc0a643821ce1800ed219dfd84213350093a8f27e70be489d",
-      "created_at": "2026-12-17T16:58:22.255Z"
+      "content_hash": "2eb1090848449e41bfec3a2f7385bacc01b348c03db904589cf74b0747799c34",
+      "created_at": "2026-12-31T22:21:09.398Z"
     },
     "domain_intelligence-content-information-intelligence-touchlab-kermit-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-touchlab-kermit-core-invariants",
@@ -38784,8 +38787,8 @@
       "title": "Research & Knowledge Intelligence: hf-tencent-hy4-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tencent-hy4-learnings-research-knowledge-intelligence-hf-tencent-hy4-learning.md",
       "repository": "hf-tencent-hy4-learnings",
-      "content_hash": "15c74031c95ed30b2ae9dd6656e4d8f5be20ea256548b473a668cc442e391cc6",
-      "created_at": "2026-12-17T16:58:43.820Z"
+      "content_hash": "14ce45f053bccc793b2e82e4f3a4c1d16442b85cdc1b72bb19309caceda76bc3",
+      "created_at": "2026-12-31T22:21:57.389Z"
     },
     "domain_intelligence-content-information-intelligence-touchlab-kermit-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-touchlab-kermit-learnings-core-invariants",
@@ -38871,8 +38874,8 @@
       "title": "Architecture Intelligence: actions/actions-runner-controller Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-actions-actions-runner-controller-architecture-intelligence-actions-actions-runn.md",
       "repository": "actions/actions-runner-controller",
-      "content_hash": "01c19ede98ad49f32c0373e223fd36177e701d79aa37b6c8dfc82823d9648ac8",
-      "created_at": "2026-12-30T14:42:52.867Z"
+      "content_hash": "2b84533108bedb19042f6b6cb1872a731c2093d362f3d2d2b9e9b872fa1e6b8b",
+      "created_at": "2026-12-31T22:21:20.036Z"
     },
     "domain_intelligence-architecture-intelligence-actions-actions-runner-controller-learnings-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-actions-actions-runner-controller-learnings-core-invar",
@@ -93666,6 +93669,66 @@
       "repository": "hasaneyldrm-exercises-dataset-learnings",
       "content_hash": "8783075ac4871cd6a8432d9844ce75dc525846a383bd326f7e313494398b6ca2",
       "created_at": "2026-12-31T21:16:30.000Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-agnes-ai-agnes-3-1-flash-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-agnes-ai-agnes-3-1-flash-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: Agnes-AI/Agnes-3.1-Flash Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-agnes-ai-agnes-3-1-flash-research-knowledge-intelligence-agnes-ai-agnes-3-1-f.md",
+      "repository": "Agnes-AI/Agnes-3.1-Flash",
+      "content_hash": "b086c4aff4dc2f29dfe512d766d84c77e1649d2c264084cee25563d5f20ab9e2",
+      "created_at": "2026-12-31T22:21:06.571Z"
+    },
+    "DOM-D-E5C09972": {
+      "record_id": "DOM-D-E5C09972",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): Agnes-AI/Agnes-3.1-Flash",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-agnes-ai-agnes-3.1-flash-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/Agnes-AI/Agnes-3.1-Flash](https://huggingface.co/Agnes-AI/Agnes-3.1-Flash))  \n> **Source Version**: `hf-agnes-ai-`  \n> **License**: Open-Source  \n> *",
+      "content_hash": "63e54405a391df474682e6f0286c564c564bfd43af63d626becdf6b375b25682",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-agnes-ai-agnes-3.1-flash-learnings.md`  \n> **Source**: huggingface ([https://hugg -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-agnes-ai-agnes-3.1-flash-learnings.md`  \n> **Source**: huggingface ([https://hugg",
+      "provenance": {
+        "source_uri": "project://hf-agnes-ai-agnes-3.1-flash/hf-agnes-ai-agnes-3.1-flash-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-31T22:21:23.392Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-agnes-ai-agnes-3.1-flash)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-agnes-ai-agnes-3.1-flash"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-31T22:21:55.561Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-agnes-ai-agnes-3-1-flash-learnings-core-invar": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-agnes-ai-agnes-3-1-flash-learnings-core-invar",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-agnes-ai-agnes-3.1-flash-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-agnes-ai-agnes-3-1-flash-learnings-research-knowledge-intelligence-hf-agnes-a.md",
+      "repository": "hf-agnes-ai-agnes-3.1-flash-learnings",
+      "content_hash": "889fecc956ec2330eaf6a2f51b7785605c566d6a25a7eee51f87e54bc154263c",
+      "created_at": "2026-12-31T22:21:56.364Z"
     }
   }
 }

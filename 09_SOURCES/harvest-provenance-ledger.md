@@ -23226,3 +23226,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-cloudflare-clairic` | `https://huggingface.co/Cloudflare/clairic` | `hf-cloudfl` | Multi-dimensional audit evidence | 2026-12-31T21:48:01.924Z |
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `b9ee9e6e` | Multi-dimensional audit evidence | 2026-12-31T21:48:20.570Z |
 | `learn-huggingface-harness-hub-qwen3-8-27b-opencode-adapted` | `https://huggingface.co/harness-hub/Qwen3.8-27B-opencode-adapted` | `hf-harness` | Multi-dimensional audit evidence | 2026-12-31T22:02:47.139Z |
+| `learn-huggingface-agnes-ai-agnes-3-1-flash` | `https://huggingface.co/Agnes-AI/Agnes-3.1-Flash` | `hf-agnes-a` | Multi-dimensional audit evidence | 2026-12-31T22:21:06.173Z |
+| `learn-huggingface-tencent-hy4` | `https://huggingface.co/tencent/Hy4` | `hf-tencent` | Multi-dimensional audit evidence | 2026-12-31T22:21:08.989Z |
+| `learn-github-tencent-tds-kuiklyui` | `https://github.com/Tencent-TDS/KuiklyUI` | `f8203316` | Multi-dimensional audit evidence | 2026-12-31T22:21:17.930Z |
+| `learn-github-actions-actions-runner-controller` | `https://github.com/actions/actions-runner-controller` | `55e70303` | Multi-dimensional audit evidence | 2026-12-31T22:21:19.159Z |
+| `learn-dom-d-e5c09972` | `project://hf-agnes-ai-agnes-3.1-flash` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-agnes-ai-agnes-3.1-flash-learnings.md` | 2026-12-31T22:21:55.631Z |

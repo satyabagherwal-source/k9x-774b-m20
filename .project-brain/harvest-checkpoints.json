@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-31T22:02:47.149Z",
+  "last_updated": "2026-12-31T22:21:19.170Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9982,14 +9982,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-actions-actions-runner-controller",
-      "content_hash": "392335e101a16f4a200635034cf53df3e0c8f68de62c80682e274844d289e3d8",
-      "verified_at": "2026-12-30T14:42:52.088Z",
+      "content_hash": "e4cf7ca0d1c85952973774885e560bbf845657363abcc026fe38e82f8642d0a8",
+      "verified_at": "2026-12-31T22:21:19.169Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T14:42:52.088Z"
+      "last_updated": "2026-12-31T22:21:19.169Z"
     },
     "VectifyAI/PageIndex": {
       "repository": "VectifyAI/PageIndex",
@@ -10897,14 +10897,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tencent-tds-kuiklyui",
-      "content_hash": "ebfa7c503b4cde74c9d3472219945324d37f6bf2a6ac07dd5c4dbb53369f66b0",
-      "verified_at": "2026-12-27T20:50:58.059Z",
+      "content_hash": "27fb01af8985f2cda09fc806d6aa06c6505e022d917bc27f3039e4e629bad6da",
+      "verified_at": "2026-12-31T22:21:17.940Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T20:50:58.059Z"
+      "last_updated": "2026-12-31T22:21:17.940Z"
     },
     "SeaQL/sea-orm": {
       "repository": "SeaQL/sea-orm",
@@ -19627,14 +19627,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-tencent-hy4",
-      "content_hash": "87840e6d886a93ce72cb12e5e06ac6b09baeaa89ec014e2926c70b8ece850b58",
-      "verified_at": "2026-12-17T16:58:21.876Z",
+      "content_hash": "018adf6927ecf8465150939526bf0b4e5a5d79118383d9564cb7cd1aa3c7c5ca",
+      "verified_at": "2026-12-31T22:21:09.000Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T16:58:21.876Z"
+      "last_updated": "2026-12-31T22:21:09.000Z"
     },
     "harness-hub/Qwen3.8-27B-opencode-adapted": {
       "repository": "harness-hub/Qwen3.8-27B-opencode-adapted",
@@ -24030,6 +24030,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-31T15:09:26.896Z"
+    },
+    "Agnes-AI/Agnes-3.1-Flash": {
+      "repository": "Agnes-AI/Agnes-3.1-Flash",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-agnes-ai-agnes-3-1-flash",
+      "content_hash": "cb760c3697876ee9e04b1fef659da71fb21dda6296d3e66a1d462648b87f7f46",
+      "verified_at": "2026-12-31T22:21:06.185Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-31T22:21:06.185Z"
     }
   },
   "repos": {

@@ -6360,3 +6360,7 @@ https://github.com/fish2018/pansou
 # --- Automatically Discovered by AI Scout Engine [2026-12-31T15:09:19.127Z] ---
 # [AI-AGENTS] babysor/UniversalThroat (20231 score) - A voice you can play — real-time 3D physical vocal tract in Rust & WASM.
 https://github.com/babysor/UniversalThroat
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-31T22:20:59.195Z] ---
+# [HUGGINGFACE-AI-MODELS] Agnes-AI/Agnes-3.1-Flash (1650 score) - Verified Hugging Face Model: Agnes-AI/Agnes-3.1-Flash (165 likes, 0 downloads)
+https://huggingface.co/Agnes-AI/Agnes-3.1-Flash

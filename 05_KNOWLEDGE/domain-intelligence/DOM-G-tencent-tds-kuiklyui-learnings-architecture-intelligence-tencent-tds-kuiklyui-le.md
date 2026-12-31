@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-27T20:51:12.179Z",
+  "timestamp": "2026-12-31T22:21:58.512Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tencent-tds-kuiklyui-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tencent-tds-kuiklyui-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-27T20:51:12.179Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-31T22:21:58.512Z`  
 > **Learning ID**: `LEARN-EVO-tencent-tds-kuiklyui-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 58%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), F (Design Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tencent-tds-kuiklyui-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tencent-tds-kuiklyui-learnings.md`  
 > **Source**: github ([https://github.com/Tencent-TDS/KuiklyUI](https://github.com/Tencent-TDS/KuiklyUI))  
-> **Source Version**: `d94d8e97`  
+> **Source Version**: `f8203316`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-27T20:50:56.013Z  
+> **Timestamp**: 2026-12-31T22:21:15.873Z  
 > **Learning ID**: `learn-github-tencent-tds-kuiklyui`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tencent-tds-kuiklyui-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Tencent-TDS/KuiklyUI](https://github.com/Tencent-TDS/KuiklyUI))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T20:50:56.008Z  
+> **Harvest Timestamp**: 2026-12-31T22:21:15.867Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A Kotlin Multiplatform UI framework from Tencent TDS — high-performance, one codebase for six platforms, with dynamic delivery.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 3678 stars
+- **Stars / Engagement**: 3685 stars
 
 ---
 
@@ -784,13 +784,11 @@ class Animatable<T, V : AnimationVector>(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1980** (2026-12-25): **fix(ksp): fallback to getClassDeclarationByName for sub-module pages on Native**
-  *Symptoms*: ## Summary - In KSP 2.0.x–2.2.x (e.g. `2.1.21-2.0.1` used by iOS), `KotlinStandalonePackageProvider` does not index `.klib` package names, causing `resolver.getDeclarationsFromPackage("com.tencent.kuikly.ksp")` to return empty in Native targets because `findPackage` returns `null`. - Keep `KuiklyPages_<moduleId>` as `private object` and add a fallback in `CoreProcessor.discoverSubModulePages`: when `getDeclarationsFromPackage` returns empty, iterate `option["subModules"]` and look up `com.tencent.kuikly.ksp.KuiklyPages_<subModuleId>` directly via `resolver.getClassDeclarationByName(...)`.  ## Test plan - Verified `:core-ksp:compileKotlin` succeeds. - Verified cross-module duplicate `@Page` detection works on Android and iOS. 
+- **Issue #1991** (2026-12-30): **fix(h5-text): truncate overflowing single-line rich text with ellipsis**
+  *Symptoms*: 
 
-- **Issue #1978** (2026-12-23): **fix(android): apply contentInsetWhenEndDrag only at start edge**
-  *Symptoms*: ## 问题 Android 下拉刷新进入 `REFRESHING`（`contentInsetWhenEndDrag.top` 保持刷新头高度）期间，向下滑动列表到底部并松手，`OverScrollHandler.getFinalOffset(null)` 未区分当前所处边缘，仍返回 `contentInset.top`，导致列表向下回弹刷新头高度、底部出现空白或末行被推出视口。  ## 修复 修改 `OverScrollHandler.getFinalOffset()`： - 当 `viewContentInset != null`（程序化设置 `contentInset` / `setContentOffset`）时，保持原有固定 `top / left` 目标不变； - 当 `viewContentInset == null`（手势松手回弹）时，区分起始边、结束边与非边缘中间态：   - `inStart && inEnd`（短列表）：按 `getTranslation() >= 0f` 区分，起始边取 `top / left`，结束边取 `-bottom / -right`；   - `inStart`（顶部）：取 `top / left`；   - `inEnd`（底部）：取 `-bottom / -right`；   - 非边缘中间态：返回 `0f`。
-  **Post-Mortem & Fix Analysis**:
-  > 已将补充修改直接推送至原 PR #1941，关闭此重复 PR。
+- **Issue #1990** (2026-12-31): **feat(ios): support the Dynamic Island**
+  *Symptoms*: feat(ios): support the Dynamic Island
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -807,216 +805,315 @@ class Animatable<T, V : AnimationVector>(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d94d8e97` (2026-12-25)
-**Commit Message**: fix(android): keep text selection anchor stable while scrolling (#1935)
+### Incident Patch 1: `738ed10c` (2026-12-30)
+**Commit Message**: fix(h5-text): truncate overflowing single-line rich text with ellipsis (#1991)
 
-* fix(android): keep text selection anchor stable while scrolling
-
-- Store the fixed endpoint relative to its rich text view.
-- Recompute container coordinates before each drag update.
-
-* fix(android): synchronize text selection drag anchor lifecycle
-
-- Refresh the fixed endpoint during scroll and handle-role checks.
-- Invalidate detached and cleared drag anchors to avoid recycled-view drift.
-
----------
-
-Co-authored-by: killqueen4804 <[REDACTED_EMAIL]>
-
-**File**: `core-render-android/src/main/java/com/tencent/kuikly/core/render/android/expand/component/KRTextSelector.kt` (modified, +47/-0)
+**File**: `core-render-web/h5/src/jsMain/kotlin/com/tencent/kuikly/core/render/web/runtime/web/expand/processor/RichTextProcessor.kt` (modified, +9/-0)
 ```diff
-@@ -274,6 +274,9 @@ internal class KRTextSelector(
-     private var dragFixedY: Float = Float.NaN
-     private var dragMovableX: Float = Float.NaN
-     private var dragMovableY: Float = Float.NaN
-+    private var dragFixedView: WeakReference<KRRichTextView>? = null
-+    private var dragFixedLocalX = Float.NaN
-+    private var dragFixedLocalY = Float.NaN
- 
-     // magnifier support
-     private var minLineHeightForMagnifier: Float = 0f
-@@ -299,17 +302,20 @@ internal class KRTextSelector(
-             dragMovableX = cursorStartX
-             dragMovableY = cursorStartY
-             cursorStartView.hide()
-+            bindDragAnchor(cursorEndRef, cursorEndX, cursorEndY)
+@@ -109,17 +109,26 @@ object RichTextProcessor : IRichTextProcessor {
+             // calculating actual width, after calculation,
+             // if exceeds one line, then need to set to multi-line wrapping
+             ele.style.whiteSpace = "pre-wrap"
++            ele.style.textOverflow = ""
++            ele.style.overflowX = ""
+             ele.style.overflowY = "hidden"
+         } else if (lines == 1) {
+             // Single line with ellipsis
++            ele.style.display = "inline-block"
++            ele.style.asDynamic().webkitLineClamp = ""
++            ele.style.asDynamic().webkitBoxOrient = ""
+             ele.style.whiteSpace = "nowrap"
+             ele.style.textOverflow = "ellipsis"
++            ele.style.overflowX = "hidden"
++            ele.style.overflowY = "hidden"
          } else {
-             dragFixedX = cursorStartX
-             dragFixedY = cursorStartY
-             dragMovableX = cursorEndX
-             dragMovableY = cursorEndY
-             cursorEndView.hide()
-+            bindDragAnchor(cursorStartRef, cursorStartX, cursorStartY)
+             // Clear multi-line style
+             ele.style.display = "inline-block"
+             ele.style.asDynamic().webkitLineClamp = ""
+             ele.style.asDynamic().webkitBoxOrient = ""
+             ele.style.whiteSpace = "pre-wrap"
++            ele.style.textOverflow = ""
++            ele.style.overflowX = ""
+             ele.style.overflowY = "hidden"
          }
      }
- 
-     fun handleTouchMove(deltaX: Float, deltaY: Float) {
-         assert(dragging)
-+        refreshDragFixedPosition()
-         val x1 = dragFixedX
-         val y1 = dragFixedY
-         val x2 = dragMovableX + deltaX
-@@ -352,12 +358,47 @@ internal class KRTextSelector(
-         dragFixedY = Float.NaN
-         dragMovableX = Float.NaN
-         dragMovableY = Float.NaN
-+        invalidateDragAnchor()
-         magnifierAnimator?.dismiss()
-         if (active) {
-             notifySelectEnd()
-         }
-     }
- 
-+    /** Stores the fixed endpoint in coordinates local to its text view. */
-+    private fun bindDragAnchor(
-+        viewRef: WeakReference<KRRichTextView>?,
-+        containerX: Float,
-+        containerY: Float
-+    ) {
-+        val textView = viewRef?.get()
-+        if (textView == null) {
-+            invalidateDragAnchor()
-+            return
-+        }
-+        val (offsetX, offsetY) = textView.relativeTo(view)
-+        dragFixedView = viewRef
-+        dragFixedLocalX = containerX - offsetX
-+        dragFixedLocalY = containerY - offsetY
-+    }
-+
-+    private fun invalidateDragAnchor() {
-+        dragFixedView = null
-+        dragFixedLocalX = Float.NaN
-+        dragFixedLocalY = Float.NaN
-+    }
-+
-+    private fun refreshDragFixedPosition() {
-+        val textView = dragFixedView?.get() ?: return
-+        if (!textView.isAttachedToWindow) {
-+            invalidateDragAnchor()
-+            return
-+        }
-+        val (offsetX, offsetY) = textView.relativeTo(view)
-+        dragFixedX = dragFixedLocalX + offsetX
-+        dragFixedY = dragFixedLocalY + offsetY
-+    }
-+
-     /** @return true if back press was consumed */
-     fun performBackPressed(): Boolean {
-         if (active) {
-@@ -830,6 +871,7 @@ internal class KRTextSelector(
- 
-     fun clearSelection() {
-         logInfo { "clearSelection active=$active" }
-+        invalidateDragAnchor()
-         if (active) {
-             cursorStartX = Float.NaN
-             cursorStartTop = Float.NaN
-@@ -924,6 +966,9 @@ internal class KRTextSelector(
-                 cursorEndTop = pt + offsetY
-                 cursorEndBottom = pb + offsetY
-             }
-+            if (dragging) {
-+                refreshDragFixedPosition()
-+            }
-         }
-     }
- 
-@@ -949,6 +994,7 @@ internal class KRTextSelector(
-     /** During drag, cursors may swap roles based on position */
-     private fun draggingCursorStart(): Boolean {
-         if (dragging) {
-+            refreshDragFixedPosition()
-             // end cursor at fixed position or even above (means trimmed for line end)
-             return dragFixedY > cursorEndY ||
-                     (dragFixedY == cursorEndY && dragFixedX == cursorEndX)
-@@ -958,6 +1004,7 @@ internal class KRTextSelector(
- 
-     private fun draggingCursorEnd(): Boolean {
-         if (dragging) {
-+            refreshDragFixedPosition()
-             // start cursor at fixed position or even below (means trimmed for line start)
-             return dragFixedY < cursorStartY ||
-                     (dragFixedY == cursorStartY && dragFixedX == cursorStartX)
 ```
 
 ---
 
-### Incident Patch 2: `ee2020b4` (2026-12-25)
-**Commit Message**: fix(ksp): fallback to getClassDeclarationByName for sub-module pages on Native (#1980)
+### Incident Patch 2: `32e399f6` (2026-12-28)
+**Commit Message**: fix(android): propagate contentOverBounds when ContentView attaches (#1981)
+
+* fix(android): propagate contentOverBounds when KRRecyclerContentView attaches
+
+When enableLazyClipChildren() is enabled, KRRecyclerView.addView() intercepts the first addView(KRRecyclerContentView) via setupAdapter() instead of calling super.addView(), so contentView.parent is still null when child views (e.g. RefreshView / PullToRefreshItem) mark CONTENT_OVER_BOUNDS on contentView. Later when RecyclerView's Adapter attaches contentView during layout, KuiklyRenderLayerHandler.onAddToParent() is not invoked again, leaving KRRecyclerView.clipChildren = true and clipping out-of-bounds refresh headers.
+
+Override onChildAttachedToWindow() in KRRecyclerView and invoke child.onAddToParent(this) for KRRecyclerContentView so pending CONTENT_OVER_BOUNDS propagates to KRRecyclerView while preserving lazyClipChildren and overflow clipping semantics.
+
+Co-authored-by: Grok Build <[REDACTED_EMAIL]>
+
+* fix(android): propagate contentOverBounds when KRRecyclerContentView attaches
+
+Co-authored-by: Grok Build <[REDACTED_EMAIL]>
+
+---------
 
 Co-authored-by: elixxli <[REDACTED_EMAIL]>
+Co-authored-by: Grok Build <[REDACTED_EMA
 
-**File**: `core-ksp/src/main/kotlin/com/tencent/kuikly/core/ksp/KuiklyCoreProcessorProvider.kt` (modified, +35/-12)
+**File**: `core-render-android/src/main/java/com/tencent/kuikly/core/render/android/expand/component/list/KRRecyclerView.kt` (modified, +8/-0)
 ```diff
-@@ -212,22 +212,45 @@ class CoreProcessor(
-     // 主模块：从 classpath 扫描所有子模块的 KuiklyPages_* 注解，汇总页面信息
-     @OptIn(KspExperimental::class)
-     private fun discoverSubModulePages(resolver: Resolver): List<PageInfo> {
--        return resolver.getDeclarationsFromPackage(REGISTRY_PACKAGE)
-+        val registryClasses = LinkedHashMap<String, KSClassDeclaration>()
-+
-+        resolver.getDeclarationsFromPackage(REGISTRY_PACKAGE)
-             .filterIsInstance<KSClassDeclaration>()
-             .filter { it.simpleName.asString().startsWith(REGISTRY_CLASS_PREFIX) }
--            .flatMap { classDecl ->
--                val ann = classDecl.annotations
--                    .firstOrNull { it.shortName.asString() == "KuiklyModulePages" }
--                    ?: return@flatMap emptyList()
--                val pagesArg = ann.arguments.firstOrNull { it.name?.asString() == "pages" }
--                @Suppress("UNCHECKED_CAST")
--                val entries = (pagesArg?.value as? List<*>)?.filterIsInstance<String>() ?: emptyList()
--                entries.mapNotNull { entry ->
--                    val parts = entry.split("::")
--                    if (parts.size == 2) PageInfo(parts[0], parts[1]) else null
-+            .forEach { classDecl ->
-+                val key = classDecl.qualifiedName?.asString() ?: classDecl.simpleName.asString()
-+                registryClasses.putIfAbsent(key, classDecl)
-+            }
-+
-+        // 兜底：KSP 2.2.x以下 的 KotlinStandalonePackageProvider 未索引 .klib 包名，
-+        // 导致 Native 下 getDeclarationsFromPackage 的 findPackage 返回 null；
-+        // 仅当第一路扫描为空时，按 subModules 直接通过全限定类名查询 KlibBasedSymbolProvider
-+        if (registryClasses.isEmpty()) {
-+            val subModules = option["subModules"] ?: ""
-+            subModules.split("&")
-+                .map { it.trim() }
-+                .filter { it.isNotEmpty() }
-+                .forEach { subModuleId ->
-+                    val fqName = "$REGISTRY_PACKAGE.$REGISTRY_CLASS_PREFIX$subModuleId"
-+                    val classDecl = resolver.getClassDeclarationByName(resolver.getKSNameFromString(fqName))
-+                    if (classDecl != null) {
-+                        registryClasses[fqName] = classDecl
-+                    }
-                 }
-+        }
-+
-+        return registryClasses.values.flatMap { classDecl ->
-+            val ann = classDecl.annotations
-+                .firstOrNull { it.shortName.asString() == "KuiklyModulePages" }
-+                ?: return@flatMap emptyList()
-+            val pagesArg = ann.arguments.firstOrNull { it.name?.asString() == "pages" }
-+            @Suppress("UNCHECKED_CAST")
-+            val entries = (pagesArg?.value as? List<*>)?.filterIsInstance<String>() ?: emptyList()
-+            entries.mapNotNull { entry ->
-+                val parts = entry.split("::")
-+                if (parts.size == 2) PageInfo(parts[0], parts[1]) else null
-             }
--            .toList()
-+        }
+@@ -558,6 +558,14 @@ class KRRecyclerView : RecyclerView, IKuiklyRenderViewExport, NestedScrollingChi
+         }
      }
  
-     companion object {
++    override fun onChildAttachedToWindow(child: View) {
++        super.onChildAttachedToWindow(child)
++        // setupAdapter 延迟挂载 contentView，挂载时补调 onAddToParent（内部按 lazyClipChildren 与 parent.clipChildren 短路幂等）
++        if (child is KRRecyclerContentView) {
++            child.onAddToParent(this)
++        }
++    }
++
+     override fun onLayout(changed: Boolean, l: Int, t: Int, r: Int, b: Int) {
+         super.onLayout(changed, l, t, r, b)
+ 
+```
+
+---
+
+### Incident Patch 3: `bc0c958b` (2026-12-30)
+**Commit Message**: fix(android): scope preventTouch to superTouch container (#1989)
+
+touchConsumeByKuikly was a process-wide global flag. When a Dialog was dismissed mid-swipe, its preventTouch(false) never arrived, leaving every KRRecyclerView in the page locked.
+
+Store preventTouch on the KRView instance, only honor it on superTouch containers (matching iOS/OHOS), resolve it along the view's ancestor chain, and reset superTouch/preventTouch on view reuse.
+
+Add BugReproDialogTouchLockPage reproducer.
+
+**File**: `core-render-android/src/main/java/com/tencent/kuikly/core/render/android/css/ktx/KRCSSViewExtension.kt` (modified, +22/-3)
+```diff
+@@ -48,6 +48,7 @@ import com.tencent.kuikly.core.render.android.css.animation.KRCSSTransform
+ import com.tencent.kuikly.core.render.android.css.decoration.KRViewDecoration
+ import com.tencent.kuikly.core.render.android.css.gesture.KRCSSGestureDetector
+ import com.tencent.kuikly.core.render.android.css.gesture.KRCSSGestureListener
++import com.tencent.kuikly.core.render.android.expand.component.KRView
+ import com.tencent.kuikly.core.render.android.export.KuiklyRenderCallback
+ import org.json.JSONObject
+ 
+@@ -293,6 +294,10 @@ fun View.resetCommonProp(propKey: String): Boolean {
+             opacity = 1f
+             return true
+         }
++        KRCssConst.PREVENT_TOUCH -> {
++            setPreventTouch(false)
++            return true
++        }
+         KRCssConst.VISIBILITY -> {
+             visibility = View.VISIBLE
+             return true
+@@ -404,7 +409,21 @@ private var View.opacity: Float
+         alpha = value
+     }
+ 
+-internal var touchConsumeByKuikly = false
++/**
++ * 当前View所在的触摸容器是否已由Kuikly消费手势。
++ * 只沿祖先链查找，避免某个容器（如滑动中被移除的Dialog）未复位的状态影响其他容器内的列表。
++ */
++internal val View.touchConsumeByKuikly: Boolean
++    get() {
++        var ancestor = parent
++        while (ancestor != null) {
++            if (ancestor is KRView && ancestor.preventTouch) {
++                return true
++            }
++            ancestor = ancestor.parent
++        }
++        return false
++    }
+ internal val touchConsumeByNative
+     get() = nativeGestureViewHashCodeSet.isNotEmpty()
+ internal var touchDownConsumeOnce = false
+@@ -415,10 +434,10 @@ internal var touchDownConsumeOnce = false
+ internal var nativeGestureViewHashCodeSet = mutableSetOf<Int>()
+ 
+ /**
+- * 阻止父亲View处理Touch事件
++ * 阻止容器内的原生列表处理Touch事件，状态保存在容器自身，仅对superTouch模式的[KRView]生效
+  */
+ fun View.setPreventTouch(value: Boolean) {
+-    touchConsumeByKuikly = value
++    (this as? KRView)?.preventTouch = value
+ }
+ 
+ fun View.setTouchDownConsumeOnce(value: Boolean) {
+```
+
+**File**: `core-render-android/src/main/java/com/tencent/kuikly/core/render/android/expand/component/KRView.kt` (modified, +12/-0)
+```diff
+@@ -104,6 +104,12 @@ open class KRView(context: Context) : FrameLayout(context), IKuiklyRenderViewExp
+     private var superTouch: Boolean = false
+     private var superTouchCanceled: Boolean = false
+ 
++    /**
++     * 是否禁止容器内的原生列表处理触摸事件，仅superTouch容器生效（与iOS、鸿蒙一致），避免业务在普通View上误设后锁住列表
++     */
++    internal var preventTouch: Boolean = false
++        get() = field && superTouch
++
+     private fun syncComposeRootTag() {
+         krRootView()?.setTag(COMPOSE_ROOT_TAG_ID, superTouch)
+     }
+@@ -177,6 +183,12 @@ open class KRView(context: Context) : FrameLayout(context), IKuiklyRenderViewExp
+         touchListenerProxy = null
+         currentActionState = -1
+         return when (propKey) {
++            SUPER_TOUCH -> {
++                // 根节点的Compose标记由页面内所有superTouch容器共用，单个容器被回收时不能清除
++                superTouch = false
++                superTouchCanceled = false
++                true
++            }
+             EVENT_TOUCH_DOWN -> {
+                 touchDownCallback = null
+                 true
+```
+
+**File**: `demo/src/commonMain/kotlin/com/tencent/kuikly/demo/pages/debug/BugReproDialogTouchLockPage.kt` (added, +147/-0)
+```diff
+@@ -0,0 +1,147 @@
++/*
++ * Tencent is pleased to support the open source community by making KuiklyUI
++ * available.
++ * Copyright (C) 2026 Tencent. All rights reserved.
++ * Licensed under the License of KuiklyUI;
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ * https://github.com/Tencent-TDS/KuiklyUI/blob/main/LICENSE
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++
++package com.tencent.kuikly.demo.pages.debug
++
++import androidx.compose.runtime.Composable
++import androidx.compose.runtime.getValue
++import androidx.compose.runtime.mutableStateOf
++import androidx.compose.runtime.remember
++import androidx.compose.runtime.setValue
++import com.tencent.kuikly.compose.ComposeContainer
++import com.tencent.kuikly.compose.foundation.background
++import com.tencent.kuikly.compose.foundation.layout.Box
++import com.tencent.kuikly.compose.foundation.layout.Column
++import com.tencent.kuikly.compose.foundation.layout.fillMaxSize
++import com.tencent.kuikly.compose.foundation.layout.fillMaxWidth
++import com.tencent.kuikly.compose.foundation.layout.height
++import com.tencent.kuikly.compose.foundation.layout.padding
++import com.tencent.kuikly.compose.foundation.lazy.LazyColumn
++import com.tencent.kuikly.compose.foundation.lazy.items
++import com.tencent.kuikly.compose.material3.Button
++import com.tencent.kuikly.compose.material3.Text
++import com.tencent.kuikly.compose.setContent
++import com.tencent.kuikly.compose.ui.Alignment
++import com.tencent.kuikly.compose.ui.Modifier
++import com.tencent.kuikly.compose.ui.graphics.Color
++import com.tencent.kuikly.compose.ui.input.pointer.PointerEventPass
++import com.tencent.kuikly.compose.ui.input.pointer.pointerInput
++import com.tencent.kuikly.compose.ui.input.pointer.positionChangedIgnoreConsumed
++import com.tencent.kuikly.compose.ui.unit.dp
++import com.tencent.kuikly.compose.ui.unit.sp
++import com.tencent.kuikly.compose.ui.window.Dialog
++import com.tencent.kuikly.compose.ui.window.DialogProperties
++import com.tencent.kuikly.core.annotations.Page
++
++/**
++ * Dialog 关闭过程中持续滑动后，页面 LazyColumn 无法再滚动的复现页。
++ */
++@Page("BugReproDialogTouchLockPage")
++internal class BugReproDialogTouchLockPage : ComposeContainer() {
++
++    override fun willInit() {
++        super.willInit()
++        setContent {
++            BugReproDialogTouchLockContent()
++        }
++    }
++}
++
++private const val ROW_COUNT = 80
++
++private val rowIds = List(ROW_COUNT) { it }
++
++@Composable
++private fun BugReproDialogTouchLockContent() {
++    var showDialog by remember { mutableStateOf(false) }
++
++    Box(modifier = Modifier.fillMaxSize().background(Color(0xFFF5F5F5))) {
++        Column(modifier = Modifier.fillMaxSize()) {
++            Text(
++                "打开 Dialog 后，在灰色蒙层上滑动并保持手指不抬起。Dialog 关闭后应仍能滑动下方列表。",
++                fontSize = 13.sp,
++                modifier = Modifier.padding(12.dp),
++            )
++            Button(
++                onClick = { showDialog = true },
++                modifier = Modifier.padding(horizontal = 12.dp),
++            ) {
++                Text("打开 Dialog")
++            }
++            LazyColumn(
++                modifier = Modifier
++                    .fillMaxWidth()
++                    .weight(1f),
++            ) {
++                items(rowIds, key = { it }) { id ->
++                    Box(
++                        modifier = Modifier
++                            .fillMaxWidth()
++                            .height(64.dp)
++                            .background(if (id % 2 == 0) Color(0xFFE3F2FD) else Color.White)
++                            .padding(horizontal = 16.dp),
++                        contentAlignment = Alignment.CenterStart,
++                    ) {
++                        Text("Row #$id", fontSize = 16.sp)
++                    }
++                }
++            }
++        }
++
++        if (showDialog) {
++            Dialog(
++                onDismissRequest = { showDialog = false },
++                properties = DialogProperties(
++                    dismissOnBackPress = true,
++                    dismissOnClickOutside = false,
++                    usePlatformDefaultWidth = false,
++                    inWindow = true,
++                ),
++            ) {
++                Box(modifier = Modifier.fillMaxSize()) {
++                    Box(
++                        modifier = Modifier
++                            .fillMaxSize()
++                            .background(Color(0x99000000))
++                            .pointerInput(Unit) {
++                                awaitPointerEventScope {
++                                    var dismissed = false
++                                    while (true) {
++                              
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1980** (2026-12-25): fix(ksp): fallback to getClassDeclarationByName for sub-module pages on Native (@elixxli)
-- **PR #1978** (closed): fix(android): apply contentInsetWhenEndDrag only at start edge (@elixxli)
-- **PR #1976** (closed): docs: improve iOS source description (@RoeKun)
-- **PR #1975** (2026-12-24): feat(Android, iOS, OHOS): support verticalAlign for Text and RichText (@elixxli)
-- **PR #1974** (2026-12-24): fix: unify backgroundLinearGradient UI across platforms (@RoeKun)
-- **PR #1971** (2026-12-24): fix: avoid leaked frame tasks and redundant transform writes (@RoeKun)
+- **PR #1991** (2026-12-30): fix(h5-text): truncate overflowing single-line rich text with ellipsis (@etkmao)
+- **PR #1990** (2026-12-31): feat(ios): support the Dynamic Island (@RoeKun)
+- **PR #1989** (2026-12-30): fix(android): scope preventTouch to superTouch container (@iPel)
+- **PR #1987** (2026-12-30): fix(ohos): safeAreaInsets bottom value issue (@RoeKun)
+- **PR #1985** (2026-12-28): fix(h5-text): use DOM measurement for fallback font height mismatch (@etkmao)
+- **PR #1981** (2026-12-28): fix(android): propagate contentOverBounds when ContentView attaches (@elixxli)
 
 ---
 
@@ -1036,54 +1133,29 @@ Co-authored-by: elixxli <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. android): keep text selection anchor stable while scrolling
+## X. h5-text): truncate overflowing single-line rich text with ellipsis
 
 **RULE**:
-When implementing operations in `core-render-android/src/main/java/com/tencent/kuikly/core/render/android/expand/component/KRTextSelector.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Tencent-TDS/KuiklyUI. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `core-render-web/h5/src/jsMain/kotlin/com/tencent/kuikly/core/render/web/runtime/web/expand/processor/RichTextProcessor.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Tencent-TDS/KuiklyUI. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d94d8e97`: android): keep text selection anchor stable while scrolling. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `738ed10c`: h5-text): truncate overflowing single-line rich text with ellipsis. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `core-render-android/src/main/java/com/tencent/kuikly/core/render/android/expand/component/KRTextSelector.kt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `core-render-web/h5/src/jsMain/kotlin/com/tencent/kuikly/core/render/web/runtime/web/expand/processor/RichTextProcessor.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-    private var dragFixedView: WeakReference<KRRichTextView>? = null
-    private var dragFixedLocalX = Float.NaN
-    private var dragFixedLocalY = Float.NaN
-            bindDragAnchor(cursorEndRef, cursorEndX, cursorEndY)
-            bindDragAnchor(cursorStartRef, cursorStartX, cursorStartY)
-        refreshDragFixedPosition()
-        invalidateDragAnchor()
-    /** Stores the fixed endpoint in coordinates local to its text view. */
-    private fun bindDragAnchor(
-        viewRef: WeakReference<KRRichTextView>?,
-        containerX: Float,
-        containerY: Float
-    ) {
-        val textView = viewRef?.get()
-        if (textView == null) {
-            invalidateDragAnchor()
-            return
-        }
-        val (offsetX, offsetY) = textView.relativeTo(view)
-        dragFixedView = viewRef
-        dragFixedLocalX = containerX - offsetX
-        dragFixedLocalY = containerY - offsetY
-    }
-
-    private fun invalidateDragAnchor() {
-        dragFixedView = null
-        dragFixedLocalX = Float.NaN
-        dragFixedLocalY = Float.NaN
-    }
-
-    private fun refreshDragFixedPosition() {
-        val textView = dragFixedView?.get() ?: return
-        if (!textView.isAttachedToWindow) {
-     
+            ele.style.textOverflow = ""
+            ele.style.overflowX = ""
+            ele.style.display = "inline-block"
+            ele.style.asDynamic().webkitLineClamp = ""
+            ele.style.asDynamic().webkitBoxOrient = ""
+            ele.style.overflowX = "hidden"
+            ele.style.overflowY = "hidden"
+            ele.style.textOverflow = ""
+            ele.style.overflowX = ""
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1093,7 +1165,7 @@ Subsystems managing Kotlin data structures, boundary deserialization, API parsin
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d94d8e97` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `738ed10c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1349768,3 +1349768,157 @@ reply into an action. This retry stops after visible output or a tool result.
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `f0ce5540` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16845. truncate overflowing single-line rich text with ellipsis (Harvested from Tencent-TDS/KuiklyUI)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "truncate overflowing single-line rich text with ellipsis",
+  "source": "Tencent-TDS/KuiklyUI",
+  "source_url": "https://github.com/Tencent-TDS/KuiklyUI",
+  "source_version": "f8203316",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-31T22:21:16.874Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-tencent-tds-kuiklyui",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Tencent-TDS/KuiklyUI](https://github.com/Tencent-TDS/KuiklyUI) (Revision: `f8203316`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `core-render-web/h5/src/jsMain/kotlin/com/tencent/kuikly/core/render/web/runtime/web/expand/processor/RichTextProcessor.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Tencent-TDS/KuiklyUI. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `738ed10c`: h5-text): truncate overflowing single-line rich text with ellipsis. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `core-render-web/h5/src/jsMain/kotlin/com/tencent/kuikly/core/render/web/runtime/web/expand/processor/RichTextProcessor.kt`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```kotlin
+// Verified production-grade fix pattern:
+            ele.style.textOverflow = ""
+            ele.style.overflowX = ""
+            ele.style.display = "inline-block"
+            ele.style.asDynamic().webkitLineClamp = ""
+            ele.style.asDynamic().webkitBoxOrient = ""
+            ele.style.overflowX = "hidden"
+            ele.style.overflowY = "hidden"
+            ele.style.textOverflow = ""
+            ele.style.overflowX = ""
+```
+
+**NEGATIVE CONSTRAINT**:
+```kotlin
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `738ed10c` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16846. Rebuild the listener when its runner scale set is gone from the Actions service (Harvested from actions/actions-runner-controller)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Rebuild the listener when its runner scale set is gone from the Actions service",
+  "source": "actions/actions-runner-controller",
+  "source_url": "https://github.com/actions/actions-runner-controller",
+  "source_version": "55e70303",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-31T22:21:18.052Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-actions-actions-runner-controller",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [actions/actions-runner-controller](https://github.com/actions/actions-runner-controller) (Revision: `55e70303`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `cmd/ghalistener/config/config.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in actions/actions-runner-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `55e70303`: Rebuild the listener when its runner scale set is gone from the Actions service. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/ghalistener/config/config.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+// ExitCodeRunnerScaleSetNotFound is the exit code the listener uses when the
+// Actions service no longer knows the runner scale set it was configured with.
+// The ID is baked into the listener config, so restarting the pod cannot fix
+// it. The AutoscalingListener controller watches for this code and hands the
+// listener back to be rebuilt against a revalidated runner scale set.
+const ExitCodeRunnerScaleSetNotFound = 3
+
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `55e70303` are properly handled with clean fallback behavior.

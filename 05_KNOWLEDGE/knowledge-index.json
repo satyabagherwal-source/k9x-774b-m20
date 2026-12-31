@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-31T22:03:03.801Z",
-  "total_verified_learnings": 9462,
+  "last_updated": "2026-12-31T22:22:00.754Z",
+  "total_verified_learnings": 9463,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43518,
+  "total_items": 43525,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -260474,8 +260474,8 @@
       "slug": "tencent-tds-kuiklyui",
       "platform": "github",
       "source_url": "https://github.com/Tencent-TDS/KuiklyUI",
-      "source_version": "d94d8e97",
-      "content_hash": "ebfa7c503b4cde74c9d3472219945324d37f6bf2a6ac07dd5c4dbb53369f66b0",
+      "source_version": "f8203316",
+      "content_hash": "27fb01af8985f2cda09fc806d6aa06c6505e022d917bc27f3039e4e629bad6da",
       "dossier_path": "07_PROJECT_LEARNING/tencent-tds-kuiklyui-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tencent-tds-kuiklyui-learnings.md",
       "promoted_rules": [
@@ -260548,6 +260548,11 @@
           "number": 16191,
           "title": "keep text selection anchor stable while scrolling",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16845,
+          "title": "truncate overflowing single-line rich text with ellipsis",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -260555,7 +260560,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T20:50:57.532Z",
+      "verified_at": "2026-12-31T22:21:17.478Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -260595,10 +260600,10 @@
       "relative_path": "08_VERIFICATION/tencent-tds-kuiklyui-verification-protocol-empirical-defect-shield-for-tencent-t.md",
       "title": "Verification Protocol: Empirical Defect Shield for Tencent-TDS/KuiklyUI",
       "repository": "Tencent-TDS/KuiklyUI",
-      "source_version": "d94d8e97",
-      "content_hash": "198b857d4fec596b1bc257f2c2d9a8d68e825daac37911bdfa6e0ddf5ae534ff",
+      "source_version": "f8203316",
+      "content_hash": "5916063728cd5b15854e353b5768d8e84c33923a4330ed632f6fa0c5b6925324",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T20:50:59.179Z"
+      "persisted_at": "2026-12-31T22:21:19.195Z"
     },
     "candidate_directive-docker-build-the-valkey-images-on-ubuntu-26-04-lts": {
       "item_id": "candidate_directive-docker-build-the-valkey-images-on-ubuntu-26-04-lts",
@@ -260680,9 +260685,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tencent-tds-kuiklyui-learnings",
       "repository": "tencent-tds-kuiklyui-learnings",
       "source_version": "HEAD",
-      "content_hash": "4da4358cc73a8eb5cb069aa4695ceb0bb46afa8207c79e8b9f9bce316950b072",
+      "content_hash": "4582488ac52b7eed64475a0d1047a60e881ca992a5362a9a4340a61ee07c3bac",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T20:51:13.098Z"
+      "persisted_at": "2026-12-31T22:22:00.754Z"
     },
     "learn-huggingface-fishaudio-drama-3": {
       "learning_id": "learn-huggingface-fishaudio-drama-3",
@@ -314474,10 +314479,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tencent-tds-kuiklyui-architecture-intelligence-tencent-tds-kuiklyui-core-invaria.md",
       "title": "Architecture Intelligence: Tencent-TDS/KuiklyUI Core Invariants",
       "repository": "Tencent-TDS/KuiklyUI",
-      "source_version": "d94d8e97",
-      "content_hash": "d95867a5539a6f9208c43a0ded3312781b43bf938661fff246ed2bcc6d0f207e",
+      "source_version": "f8203316",
+      "content_hash": "fe48576ec32299565144830ab18ca89fe74ada6ac9d70c6b10648ee34cf35355",
       "domain_letter": "G",
-      "persisted_at": "2026-12-27T20:50:58.838Z"
+      "persisted_at": "2026-12-31T22:21:18.757Z"
     },
     "rule-9140": {
       "learning_id": "rule-9140",
@@ -314537,9 +314542,9 @@
       "title": "Architecture Intelligence: tencent-tds-kuiklyui-learnings Core Invariants",
       "repository": "tencent-tds-kuiklyui-learnings",
       "source_version": "HEAD",
-      "content_hash": "070bd33b95a42e6e2728f00b7b1511474ee3abc214e2609ee67cb339c0815e65",
+      "content_hash": "98edd2129b1e03457b128b1ecb51a81027159de9fdb2f7bd627a2268a8d34273",
       "domain_letter": "G",
-      "persisted_at": "2026-12-27T20:51:12.770Z"
+      "persisted_at": "2026-12-31T22:22:00.345Z"
     },
     "rule-9141": {
       "learning_id": "rule-9141",
@@ -334542,7 +334547,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/tencent/Hy4",
       "source_version": "hf-tencent-hy4",
-      "content_hash": "87840e6d886a93ce72cb12e5e06ac6b09baeaa89ec014e2926c70b8ece850b58",
+      "content_hash": "018adf6927ecf8465150939526bf0b4e5a5d79118383d9564cb7cd1aa3c7c5ca",
       "dossier_path": "07_PROJECT_LEARNING/hf-tencent-hy4-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-tencent-hy4-learnings.md",
       "promoted_rules": [],
@@ -334551,7 +334556,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T16:58:21.347Z",
+      "verified_at": "2026-12-31T22:21:08.490Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -334568,9 +334573,9 @@
       "title": "Research & Knowledge Intelligence: tencent/Hy4 Core Invariants",
       "repository": "tencent/Hy4",
       "source_version": "hf-tencent-hy4",
-      "content_hash": "d5f5d0e75fe735dbc0a643821ce1800ed219dfd84213350093a8f27e70be489d",
+      "content_hash": "2eb1090848449e41bfec3a2f7385bacc01b348c03db904589cf74b0747799c34",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T16:58:22.255Z"
+      "persisted_at": "2026-12-31T22:21:09.398Z"
     },
     "learn-github-touchlab-kermit": {
       "learning_id": "learn-github-touchlab-kermit",
@@ -334788,9 +334793,9 @@
       "title": "Research & Knowledge Intelligence: hf-tencent-hy4-learnings Core Invariants",
       "repository": "hf-tencent-hy4-learnings",
       "source_version": "HEAD",
-      "content_hash": "15c74031c95ed30b2ae9dd6656e4d8f5be20ea256548b473a668cc442e391cc6",
+      "content_hash": "14ce45f053bccc793b2e82e4f3a4c1d16442b85cdc1b72bb19309caceda76bc3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T16:58:43.820Z"
+      "persisted_at": "2026-12-31T22:21:57.389Z"
     },
     "domain_intelligence-content-information-intelligence-touchlab-kermit-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-touchlab-kermit-learnings-core-invariants",
@@ -335254,10 +335259,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-actions-actions-runner-controller-architecture-intelligence-actions-actions-runn.md",
       "title": "Architecture Intelligence: actions/actions-runner-controller Core Invariants",
       "repository": "actions/actions-runner-controller",
-      "source_version": "75465c0b",
-      "content_hash": "01c19ede98ad49f32c0373e223fd36177e701d79aa37b6c8dfc82823d9648ac8",
+      "source_version": "55e70303",
+      "content_hash": "2b84533108bedb19042f6b6cb1872a731c2093d362f3d2d2b9e9b872fa1e6b8b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-30T14:42:52.867Z"
+      "persisted_at": "2026-12-31T22:21:20.036Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-actions-actions-runner-control": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-actions-actions-runner-control",
@@ -335266,10 +335271,10 @@
       "relative_path": "08_VERIFICATION/actions-actions-runner-controller-verification-protocol-empirical-defect-shield-.md",
       "title": "Verification Protocol: Empirical Defect Shield for actions/actions-runner-controller",
       "repository": "actions/actions-runner-controller",
-      "source_version": "75465c0b",
-      "content_hash": "4748db46f55bb5c9abde2f3b91ccb49a8249ceebe80f60042de771be84fdeb57",
+      "source_version": "55e70303",
+      "content_hash": "b811aabd8f0af3cd36492abf89909c3119a9daf200fab3793d1fb5c4d45d3b6c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T14:42:53.192Z"
+      "persisted_at": "2026-12-31T22:21:20.372Z"
     },
     "rule-9572": {
       "learning_id": "rule-9572",
@@ -614428,6 +614433,107 @@
       "content_hash": "2d52b30648c1d869259cf21ad27494add67106ce487a484f30fcd1ac10d7c9cc",
       "domain_letter": "I",
       "persisted_at": "2026-12-31T21:48:27.965Z"
+    },
+    "learn-huggingface-agnes-ai-agnes-3-1-flash": {
+      "learning_id": "learn-huggingface-agnes-ai-agnes-3-1-flash",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "Agnes-AI/Agnes-3.1-Flash",
+      "repository": "Agnes-AI/Agnes-3.1-Flash",
+      "slug": "hf-agnes-ai-agnes-3.1-flash",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Flash",
+      "source_version": "hf-agnes-ai-agnes-3.1-flash",
+      "content_hash": "cb760c3697876ee9e04b1fef659da71fb21dda6296d3e66a1d462648b87f7f46",
+      "dossier_path": "07_PROJECT_LEARNING/hf-agnes-ai-agnes-3.1-flash-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-agnes-ai-agnes-3.1-flash-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-31T22:21:05.681Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-agnes-ai-agnes-3-1-flash-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-agnes-ai-agnes-3-1-flash-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-agnes-ai-agnes-3-1-flash-research-knowledge-intelligence-agnes-ai-agnes-3-1-f.md",
+      "title": "Research & Knowledge Intelligence: Agnes-AI/Agnes-3.1-Flash Core Invariants",
+      "repository": "Agnes-AI/Agnes-3.1-Flash",
+      "source_version": "hf-agnes-ai-agnes-3.1-flash",
+      "content_hash": "b086c4aff4dc2f29dfe512d766d84c77e1649d2c264084cee25563d5f20ab9e2",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-31T22:21:06.571Z"
+    },
+    "rule-16845": {
+      "learning_id": "rule-16845",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16845,
+      "title": "truncate overflowing single-line rich text with ellipsis",
+      "source_url": "https://github.com/Tencent-TDS/KuiklyUI",
+      "source_version": "f8203316",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T22:21:17.478Z"
+    },
+    "candidate_directive-truncate-overflowing-single-line-rich-text-with-ellipsis": {
+      "item_id": "candidate_directive-truncate-overflowing-single-line-rich-text-with-ellipsis",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-OS5Z-truncate-overflowing-single-line-rich-text-with-ellipsis.md",
+      "title": "truncate overflowing single-line rich text with ellipsis",
+      "repository": "Tencent-TDS/KuiklyUI",
+      "source_version": "f8203316",
+      "content_hash": "1cbc491b89020875c5305037d39ea85d53283f3958e47ace92e5301313db8a3d",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-31T22:21:18.360Z"
+    },
+    "candidate_directive-rebuild-the-listener-when-its-runner-scale-set-is-gone-from-the-actions-service": {
+      "item_id": "candidate_directive-rebuild-the-listener-when-its-runner-scale-set-is-gone-from-the-actions-service",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-OT5G-rebuild-the-listener-when-its-runner-scale-set-is-gone-from-the-actions-service.md",
+      "title": "Rebuild the listener when its runner scale set is gone from the Actions service",
+      "repository": "actions/actions-runner-controller",
+      "source_version": "55e70303",
+      "content_hash": "7cc42dd97688f6babb831ce6eebfe3b030f743198eeb9c5ee2e9598f758af9a8",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-31T22:21:19.637Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-agnes-ai-agnes-3-1-flash-learnings-core-invar": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-agnes-ai-agnes-3-1-flash-learnings-core-invar",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-agnes-ai-agnes-3-1-flash-learnings-research-knowledge-intelligence-hf-agnes-a.md",
+      "title": "Research & Knowledge Intelligence: hf-agnes-ai-agnes-3.1-flash-learnings Core Invariants",
+      "repository": "hf-agnes-ai-agnes-3.1-flash-learnings",
+      "source_version": "HEAD",
+      "content_hash": "889fecc956ec2330eaf6a2f51b7785605c566d6a25a7eee51f87e54bc154263c",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-31T22:21:56.364Z"
+    },
+    "candidate_directive-h5-text-truncate-overflowing-single-line-rich-text-with-ellipsis": {
+      "item_id": "candidate_directive-h5-text-truncate-overflowing-single-line-rich-text-with-ellipsis",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PNBB-h5-text-truncate-overflowing-single-line-rich-text-with-ellipsis.md",
+      "title": "h5-text): truncate overflowing single-line rich text with ellipsis",
+      "repository": "tencent-tds-kuiklyui-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e19f044c55f5b51cbdce137780d114b9ff62c09000b6082852ae35f915eb10f8",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-31T22:21:58.727Z"
     }
   },
   "ai-builder-brain": {

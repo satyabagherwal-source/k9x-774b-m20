@@ -4,22 +4,22 @@
 {
   "source_repository": "actions/actions-runner-controller",
   "source_url": "https://github.com/actions/actions-runner-controller",
-  "source_version": "75465c0b",
+  "source_version": "55e70303",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-30T14:42:52.482Z",
+  "timestamp": "2026-12-31T22:21:19.636Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-actions-actions-runner-controller",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [actions/actions-runner-controller](https://github.com/actions/actions-runner-controller) (Revision: `75465c0b`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-30T14:42:52.482Z`  
+> **Provenance**: Harvested from [actions/actions-runner-controller](https://github.com/actions/actions-runner-controller) (Revision: `55e70303`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-31T22:21:19.636Z`  
 > **Learning ID**: `learn-github-actions-actions-runner-controller`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `actions/actions-runner-controller` (Commit: `75465c0b`)
+- **Target Repository**: `actions/actions-runner-controller` (Commit: `55e70303`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/actions-actions-runner-controller-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/actions/actions-runner-controller](https://github.com/actions/actions-runner-controller))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T14:42:49.994Z  
+> **Harvest Timestamp**: 2026-12-31T22:21:16.991Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Kubernetes controller for GitHub Actions self-hosted runners
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 6730 stars
+- **Stars / Engagement**: 6732 stars
 
 ---
 
@@ -1512,396 +1512,595 @@ func (s *server) Errorf(format string, args ...interface{}) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0c738bcd` (2026-12-30)
-**Commit Message**: Rebuild the cached Actions client when proxy settings change (#4793)
+### Incident Patch 1: `55e70303` (2026-12-31)
+**Commit Message**: Rebuild the listener when its runner scale set is gone from the Actions service (#4740)
 
-**File**: `controllers/actions.github.com/multiclient/multi_client.go` (modified, +3/-1)
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `cmd/ghalistener/config/config.go` (modified, +7/-0)
 ```diff
-@@ -104,6 +104,8 @@ type ClientForOptions struct {
- 	Namespace       string
- 	RootCAs         *x509.CertPool
- 	ProxyFunc       func(*http.Request) (*url.URL, error)
-+	// ProxyKey describes the settings behind ProxyFunc, which cannot be compared.
-+	ProxyKey string
- }
+@@ -22,6 +22,13 @@ import (
  
- func (o *ClientForOptions) identifier() (string, error) {
-@@ -116,7 +118,7 @@ func (o *ClientForOptions) identifier() (string, error) {
- 	if o.Namespace == "" {
- 		return "", fmt.Errorf("namespace is required to generate client identifier")
- 	}
--	identifier := fmt.Sprintf("configURL:%q,namespace:%q,proxy:%t", o.GithubConfigURL, o.Namespace, o.ProxyFunc != nil)
-+	identifier := fmt.Sprintf("configURL:%q,namespace:%q,proxy:%q", o.GithubConfigURL, o.Namespace, o.ProxyKey)
+ const appName = "ghalistener"
  
- 	if o.AppConfig.Token != "" {
- 		identifier += fmt.Sprintf(",token:%q,", o.AppConfig.Token)
++// ExitCodeRunnerScaleSetNotFound is the exit code the listener uses when the
++// Actions service no longer knows the runner scale set it was configured with.
++// The ID is baked into the listener config, so restarting the pod cannot fix
++// it. The AutoscalingListener controller watches for this code and hands the
++// listener back to be rebuilt against a revalidated runner scale set.
++const ExitCodeRunnerScaleSetNotFound = 3
++
+ type Config struct {
+ 	ConfigureURL   string          `json:"configure_url"`
+ 	VaultType      vault.VaultType `json:"vault_type"`
 ```
 
-**File**: `controllers/actions.github.com/secretresolver/proxy_cache_test.go` (added, +51/-0)
+**File**: `cmd/ghalistener/main.go` (modified, +33/-2)
 ```diff
-@@ -0,0 +1,51 @@
-+package secretresolver
+@@ -9,6 +9,7 @@ import (
+ 	"math/rand/v2"
+ 	"os"
+ 	"os/signal"
++	"strings"
+ 	"syscall"
+ 	"time"
+ 
+@@ -47,7 +48,7 @@ func main() {
+ 		wait, ok := rateLimitWait(err)
+ 		if !ok {
+ 			log.Printf("Application returned an error: %v", err)
+-			os.Exit(1)
++			os.Exit(exitCode(err))
+ 		}
+ 
+ 		// Exiting would get the pod recreated at once, and the new pod would
+@@ -85,6 +86,36 @@ func rateLimitWait(err error) (time.Duration, bool) {
+ 	return wait + rand.N(rateLimitMaxJitter), true
+ }
+ 
++// errRunnerScaleSetNotFound marks a failure that no restart can fix: the
++// Actions service does not know the runner scale set ID this listener was
++// configured with.
++var errRunnerScaleSetNotFound = errors.New("runner scale set not found")
 +
-+import (
-+	"testing"
-+
-+	"github.com/actions/actions-runner-controller/apis/actions.github.com/v1alpha1"
-+	"github.com/actions/actions-runner-controller/controllers/actions.github.com/multiclient"
-+	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
-+	corev1 "k8s.io/api/core/v1"
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"sigs.k8s.io/controller-runtime/pkg/client/fake"
-+)
-+
-+func TestGetActionsServiceRebuildsClientWhenProxyChanges(t *testing.T) {
-+	secret := func(name string, data map[string][]byte) *corev1.Secret {
-+		return &corev1.Secret{ObjectMeta: metav1.ObjectMeta{Name: name, Namespace: "ns"}, Data: data}
++func exitCode(err error) int {
++	if errors.Is(err, errRunnerScaleSetNotFound) {
++		return config.ExitCodeRunnerScaleSetNotFound
 +	}
-+	credentials := secret("proxy", map[string][]byte{"username": []byte("u"), "password": []byte("old")})
-+	k8sClient := fake.NewClientBuilder().WithObjects(secret("github", map[string][]byte{"github_token": []byte("token")}), credentials).Build()
-+	resolver := New(k8sClient, multiclient.NewScaleset())
++	return 1
++}
 +
-+	runner := &v1alpha1.EphemeralRunner{
-+		ObjectMeta: metav1.ObjectMeta{Namespace: "ns"},
-+		Spec: v1alpha1.EphemeralRunnerSpec{
-+			GitHubConfigURL:    "https://github.com/owner/repo",
-+			GitHubConfigSecret: "github",
-+			Proxy:              &v1alpha1.ProxyConfig{HTTPS: &v1alpha1.ProxyServerConfig{Url: "http://a:3128", CredentialSecretRef: "proxy"}},
++// runnerScaleSetNotFoundException is the exception the Actions service returns
++// when it does not know the scale set ID a session is requested for. The
++// scaleset client has no sentinel for it, so it is matched by name, the same
++// way the client classifies the exceptions it does map.
++const runnerScaleSetNotFoundException = "RunnerScaleSetNotFoundException"
++
++// sessionClientError wraps a failure to create the message session. A bare
++// not-found is not enough to call the scale set gone: the client refreshes its
++// admin token on the way, and a 404 from the GitHub endpoints behind that
++// (installation token, registration token, runner registration) points at
++// credentials, an uninstalled app or a renamed repository instead.
++func sessionClientError(err error) error {
++	if errors.Is(err, scaleset.NotFoundError) && strings.Contains(err.Error(), runnerScaleSetNotFoundException) {
++		return fmt.Errorf("%w: failed to create actions message session client: %w", errRunnerScaleSetNotFound, err)
++	}
++	return fmt.Errorf("failed to create actions message session client: %w", err)
++}
++
+ func createMessageSession(ctx context.Context, logger *slog.Logger, create func(context.Context) (*scaleset.MessageSessionClient, error)) (*scaleset.MessageSessionClient, error) {
+ 	ctx, cancel := context.WithTimeout(ctx, 5*time.Minute)
+ 	defer cancel()
+@@ -146,7 +177,7 @@ func run(ctx context.Context, config *config.Config) error {
+ 		return scalesetClient.MessageSessionClient(ctx, config.RunnerScaleSetID, hostname)
+ 	})
+ 	if err != nil {
+-		return fmt.Errorf("failed to create actions message session client: %w", err)
++		return sessionClientError(err)
+ 	}
+ 	defer func() {
+ 		if err := sessionClient.Close(context.Background()); err != nil {
+```
+
+**File**: `cmd/ghalistener/main_test.go` (modified, +126/-0)
+```diff
+@@ -2,18 +2,144 @@ package main
+ 
+ import (
+ 	"context"
++	"encoding/base64"
++	"encoding/json"
+ 	"errors"
+ 	"fmt"
+ 	"log/slog"
+ 	"net/http"
++	"net/http/httptest"
+ 	"testing"
+ 	"testing/synctest"
+ 	"time"
+ 
++	"github.com/actions/actions-runner-controller/cmd/ghalistener/config"
+ 	"github.com/actions/scaleset"
+ 	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
+ )
+ 
++func TestExitCode(t *testing.T) {
++	tests := map[string]struct {
++		err  error
++		want int
++	}{
++		"session creation failure other than not found": {
++			err:  sessionClientError(fmt.Errorf("failed to create message session: %w", scaleset.UnauthorizedError)),
++			want: 1,
++		},
++		"not found outside session creation": {
++			err:  fmt.Errorf("handling initial message failed: %w: RunnerScaleSetNotFoundException", scaleset.NotFoundError),
++			want: 1,
++		},
++		"generic error": {
++			err:  errors.New("boom"),
++			want: 1,
 +		},
 +	}
-+	get := func() multiclient.Client {
-+		client, err := resolver.GetActionsService(t.Context(), runner)
-+		require.NoError(t, err)
-+		return client
++
++	for name, tt := range tests {
++		t.Run(name, func(t *testing.T) {
++			assert.Equal(t, tt.want, exitCode(tt.err))
++		})
++	}
++}
++
++// TestExitCodeFromSessionCreation drives the real scaleset client, so the
++// classification is checked against the errors it actually produces rather
++// than against hand-built ones.
++func TestExitCodeFromSessionCreation(t *testing.T) {
++	const runnerScaleSetID = 22
++
++	tests := map[string]struct {
++		registrationTokenStatus int
++		want                    int
++	}{
++		// The Actions service no longer knows the scale set.
++		"session endpoint reports the scale set is gone": {
++			registrationTokenStatus: http.StatusCreated,
++			want:                    config.ExitCodeRunnerScaleSetNotFound,
++		},
++		// The admin token is refreshed inside session creation. GitHub answers
++		// 404 there when the credentials lost access to the repository or the
++		// repository was renamed, which says nothing about the scale set.
++		"registration token endpoint returns not found": {
++			registrationTokenStatus: http.StatusNotFound,
++			want:                    1,
++		},
 +	}
 +
-+	first := get()
-+	assert.Same(t, first, get(), "unchanged proxy must reuse the client")
++	for name, tt := range tests {
++		t.Run(name, func(t *testing.T) {
++			server := newActionsServer(t, tt.registrationTokenStatus, runnerScaleSetID)
 +
-+	credentials.Data["password"] = []byte("new")
-+	require.NoError(t, k8sClient.Update(t.Context(), credentials))
-+	rotated := get()
-+	assert.NotSame(t, first, rotated, "rotated credentials")
++			client, err := scaleset.NewClientWithPersonalAccessToken(scaleset.NewClientWithPersonalAccessTokenConfig{
++				GitHubConfigURL:     server.URL + "/owner/repo",
++				PersonalAccessToken: "token",
++				SystemInfo:          scaleset.SystemInfo{System: "test"},
++			})
++			require.NoError(t, err)
 +
-+	runner.Spec.Proxy.HTTPS.Url = "http://b:3128"
-+	moved := get()
-+	assert.NotSame(t, rotated, moved, "new proxy URL")
++			_, err = client.MessageSessionClient(context.Background(), runnerScaleSetID, "owner")
++			require.Error(t, err)
++			require.ErrorIs(t, err, scaleset.NotFoundError, "both cases must reach the classification as a not-found")
 +
-+	runner.Spec.Proxy.NoProxy = []string{"example.com"}
-+	assert.NotSame(t, moved, get(), "new noProxy list")
++			assert.Equal(t, tt.want, exitCode(sessionClientError(err)))
++		})
++	}
 +}
++
++// newActionsServer serves the GitHub API calls behind the admin token refresh
++// and a message session endpoint that does not know the scale set.
++func newActionsServer(t *testing.T, registrationTokenStatus, runnerScaleSetID int) *httptest.Server {
++	t.Helper()
++
++	mux := http.NewServeMux()
++	server := httptest.NewServer(mux)
++	t.Cleanup(server.Close)
++
++	mux.HandleFunc("POST /api/v3/repos/owner/repo/actions/runners/registration-token", func(w http.ResponseWriter, _ *http.Request) {
++		w.Header().Set("Content-Type", "application/json")
++		w.WriteHeader(registrationTokenStatus)
++		if registrationTokenStatus != http.StatusCreated {
++			_, _ = w.Write([]byte(`{"message":"Not Found","documentation_url":"https://docs.github.com/rest","status":"404"}`))
++			return
++		}
++		_ = json.NewEncoder(w).Encode(map[string]any{
++			"token":      "registration-token",
++			"expires_at": time.Now().Add(time.Hour).Format(time.RFC3339),
++		})
++	})
++
++	mux.HandleFunc("POST /api/v3/actions/runner-registration", func(w http.ResponseWriter, _ *http.Request) {
++		w.Header().Set("Content-Type", "application/json")
++		_ = json.NewEncoder(w).Encode(map[string]any{
++			"url":   server.URL + "/tenant",
++			"token": unsignedJWT(time.Now().Add(time.Hour)),
++		})
++	})
++
++	mux.HandleFunc(fmt.Sprintf("POST /tenant/_apis/runtime/runnerscalesets/%d/sessions", runnerScaleSetID), func(w http.ResponseWriter, _ *http.Request) {
++		w.Header().Set("Content-Type", "application/json")
++		w.WriteHeader(http.StatusNotFound)
++		_ = json.NewEncoder(w).Encode(map[string]any{
++			"typeName": "GitHub.Actions.Runtime.WebApi.RunnerScaleSetNotFoundException, GitHub.Actions.Runtime.WebApi",
++			"message":  fmt.Sprintf("No runner scale set found with identifier %d.", runnerScaleSetID),
++		})
++	})
++
++	return server
++}
++
++// unsignedJWT returns a token the client can read the expiry from. The client
++// parses the admin token without verifying it.
++func unsignedJWT(expiresAt time.Time) string {
++	enc := base64.RawURLEncoding
++	header := enc.EncodeToString([]byte(`{"alg":"none","typ":"JWT"}`))
++	claims := enc.EncodeToString(fmt.Appendf(nil, `{"exp":%d}`, expiresAt.Unix()))
++	return header + "." + claims + "."
++}
++
+ func TestRateL
 ```
 
-**File**: `controllers/actions.github.com/secretresolver/secret_resolver.go` (modified, +3/-0)
+**File**: `controllers/actions.github.com/autoscalinglistener_controller.go` (modified, +24/-0)
 ```diff
-@@ -106,6 +106,7 @@ func (sr *SecretResolver) GetActionsService(ctx context.Context, obj object.Acti
- 	}
+@@ -38,6 +38,7 @@ import (
  
- 	var proxyFunc func(req *http.Request) (*url.URL, error)
-+	var proxyKey string
- 	if proxy := obj.GitHubProxy(); proxy != nil {
- 		config := &httpproxy.Config{
- 			NoProxy: strings.Join(proxy.NoProxy, ","),
-@@ -146,6 +147,7 @@ func (sr *SecretResolver) GetActionsService(ctx context.Context, obj object.Acti
- 		proxyFunc = func(req *http.Request) (*url.URL, error) {
- 			return config.ProxyFunc()(req.URL)
+ 	v1alpha1 "github.com/actions/actions-runner-controller/apis/actions.github.com/v1alpha1"
+ 	"github.com/actions/actions-runner-controller/apis/actions.github.com/v1alpha1/appconfig"
++	ghalistenerconfig "github.com/actions/actions-runner-controller/cmd/ghalistener/config"
+ 	"github.com/actions/actions-runner-controller/controllers/actions.github.com/metrics"
+ 	"github.com/actions/actions-runner-controller/github/actions"
+ 	corev1 "k8s.io/api/core/v1"
+@@ -546,6 +547,20 @@ func (r *AutoscalingListenerReconciler) Reconcile(ctx context.Context, req ctrl.
+ 
+ 		if listenerPodIsDead(&listenerPod) {
+ 			logDeadListenerPod(&listenerPod, log)
++
++			// The runner scale set ID is part of the listener spec, so a new pod
++			// would fail exactly like this one. Deleting the listener instead
++			// lets the AutoscalingRunnerSet controller confirm the scale set is
++			// gone, register it again, and build a listener with the new ID.
++			if listenerReportedRunnerScaleSetGone(&listenerPod) {
++				log.Info("Listener reported that its runner scale set is gone from the Actions service. Deleting the listener so it is rebuilt against a revalidated runner scale set")
++				if err := r.Delete(ctx, &autoscalingListener); err != nil && !kerrors.IsNotFound(err) {
++					log.Error(err, "Failed to delete the listener whose runner scale set is gone")
++					return ctrl.Result{}, err
++				}
++				return ctrl.Result{}, nil
++			}
++
+ 			return ctrl.Result{}, r.deleteListenerPod(ctx, &autoscalingListener, &listenerPod, log)
  		}
-+		proxyKey = fmt.Sprintf("%+v", *config)
- 	}
  
- 	var rootCAs *x509.CertPool
-@@ -181,6 +183,7 @@ func (sr *SecretResolver) GetActionsService(ctx context.Context, obj object.Acti
- 			Namespace:       obj.GetNamespace(),
- 			RootCAs:         rootCAs,
- 			ProxyFunc:       proxyFunc,
-+			ProxyKey:        proxyKey,
- 		},
- 	)
+@@ -1019,6 +1034,15 @@ func listenerPodIsDead(pod *corev1.Pod) bool {
+ 	return cs != nil && cs.State.Terminated != nil
  }
+ 
++// listenerReportedRunnerScaleSetGone reports whether the listener container
++// exited because the Actions service no longer knows its runner scale set.
++func listenerReportedRunnerScaleSetGone(pod *corev1.Pod) bool {
++	cs := listenerContainerStatus(pod)
++	return cs != nil &&
++		cs.State.Terminated != nil &&
++		cs.State.Terminated.ExitCode == ghalistenerconfig.ExitCodeRunnerScaleSetNotFound
++}
++
+ func logDeadListenerPod(pod *corev1.Pod, log logr.Logger) {
+ 	if pod.Status.Reason == "Evicted" {
+ 		log.Info(
 ```
 
----
-
-### Incident Patch 2: `c58992f2` (2026-12-29)
-**Commit Message**: docs: fix a Mermaid diagram that fails to render in CONTRIBUTING.md (#4791)
-
-**File**: `CONTRIBUTING.md` (modified, +1/-1)
+**File**: `controllers/actions.github.com/autoscalinglistener_controller_test.go` (modified, +48/-0)
 ```diff
-@@ -320,7 +320,7 @@ flowchart LR
-     workflow["release-runners.yaml"] -- workflow_dispatch* --> workflow_b["release-runners.yaml"]
-     subgraph repository: actions/actions-runner-controller
-     runner_updates_check["arc-update-runners-scheduled.yaml"] -- "polls (daily)" --> runner_releases["actions/runner/releases"]
--    runner_updates_check -- creates --> runner_update_pr["PR: update /runner/VERSION"]****
-+    runner_updates_check -- creates --> runner_update_pr["PR: update /runner/VERSION"]
-     runner_update_pr --> runner_update_pr_merge{{"merge"}}
-     runner_update_pr_merge -- triggers --> workflow["release-runners.yaml"]
-     end
+@@ -991,6 +991,54 @@ var _ = Describe("Test AutoScalingListener customization", func() {
+ 			).ShouldNot(BeEquivalentTo(oldPodUID), "Pod should be created")
+ 		})
+ 
++		It("Should delete the listener when the listener reports its runner scale set is gone", func() {
++			pod := new(corev1.Pod)
++			Eventually(
++				func() (string, error) {
++					err := k8sClient.Get(ctx, client.ObjectKey{Name: autoscalingListener.Name, Namespace: autoscalingListener.Namespace}, pod)
++					if err != nil {
++						return "", err
++					}
++
++					return pod.Name, nil
++				},
++				autoscalingListenerTestTimeout,
++				autoscalingListenerTestInterval,
++			).Should(BeEquivalentTo(autoscalingListener.Name), "Pod should be created")
++
++			updated := pod.DeepCopy()
++			updated.Status.ContainerStatuses = []corev1.ContainerStatus{
++				{
++					Name: autoscalingListenerContainerName,
++					State: corev1.ContainerState{
++						Terminated: &corev1.ContainerStateTerminated{
++							ExitCode: ghalistenerconfig.ExitCodeRunnerScaleSetNotFound,
++						},
++					},
++				},
++				{
++					Name: sidecarContainerName,
++					State: corev1.ContainerState{
++						Running: &corev1.ContainerStateRunning{},
++					},
++				},
++			}
++			err := k8sClient.Status().Update(ctx, updated)
++			Expect(err).NotTo(HaveOccurred(), "failed to update pod status")
++
++			// A new pod would carry the same dead scale set ID, so the listener
++			// itself has to go for the AutoscalingRunnerSet controller to
++			// rebuild it.
++			Eventually(
++				func() bool {
++					err := k8sClient.Get(ctx, client.ObjectKeyFromObject(autoscalingListener), new(v1alpha1.AutoscalingListener))
++					return kerrors.IsNotFound(err)
++				},
++				autoscalingListenerTestTimeout,
++				autoscalingListenerTestInterval,
++			).Should(BeTrue(), "AutoscalingListener should be deleted")
++		})
++
+ 		It("Should re-create pod when the listener pod is evicted", func() {
+ 			pod := new(corev1.Pod)
+ 			Eventually(
 ```
 
----
-
-### Incident Patch 3: `a8d2b334` (2026-12-29)
-**Commit Message**: Wrap cached EphemeralRunners to require a deep copy before writes (#4792)
-
-**File**: `controllers/actions.github.com/cached_ephemeral_runner.go` (added, +76/-0)
+**File**: `controllers/actions.github.com/autoscalingrunnerset_controller.go` (modified, +25/-1)
 ```diff
-@@ -0,0 +1,76 @@
+@@ -352,8 +352,32 @@ func (r *AutoscalingRunnerSetReconciler) Reconcile(ctx context.Context, req ctrl
+ 			return ctrl.Result{}, err
+ 		}
+ 		if gone {
++			// There is no listener until the re-registration succeeds, and losing
++			// one does not bump metadata.generation. Report it here, or the scale
++			// set would keep claiming to be running while registration fails.
++			if err := r.updateStatus(
++				ctx,
++				&autoscalingRunnerSet,
++				v1alpha1.AutoscalingRunnerSetPhasePending,
++				autoscalingRunnerSet.Status.ObservedGeneration,
++				log,
++			); err != nil {
++				log.Error(err, "Failed to update autoscaling runner set status before registering the runner scale set again")
++				return ctrl.Result{}, err
++			}
++
++			recordedID := autoscalingRunnerSet.Annotations[runnerScaleSetIDAnnotationKey]
+ 			log.Info("Recorded runner scale set no longer exists on the Actions service. Registering it again before creating the listener")
+-			return r.createRunnerScaleSet(ctx, &autoscalingRunnerSet, log)
++			result, err := r.createRunnerScaleSet(ctx, &autoscalingRunnerSet, log)
++			if err != nil || autoscalingRunnerSet.Annotations[runnerScaleSetIDAnnotationKey] != recordedID {
++				return result, err
++			}
++
++			// The lookup by name found the scale set under the ID that was just
++			// reported missing. The annotation patch changed nothing, so no event
++			// would bring the reconciler back, and checking again would get the
++			// same answers. Build the listener with the ID the service resolved.
++			log.Info("Re-registration resolved the recorded runner scale set ID, creating the listener with it")
+ 		}
+ 
+ 		log.Info("AutoscalingListener does not exist, creating autoscaling listener")
+```
+
+**File**: `controllers/actions.github.com/autoscalingrunnerset_controller_test.go` (modified, +69/-0)
+```diff
+@@ -2833,6 +2833,75 @@ var _ = Describe("Test AutoscalingRunnerSet with a stale runner scale set", Orde
+ 		})
+ 	})
+ 
++	// The lookup by ID and the lookup by name can disagree, for example while
++	// the service is degraded. Re-registration then resolves the recorded ID,
++	// the annotation patch changes nothing, and no event follows it.
++	Context("When re-registration resolves the runner scale set ID that was reported missing", func() {
++		var ctx context.Context
++		var mgr ctrl.Manager
++		var autoscalingNS *corev1.Namespace
++		var autoscalingRunnerSet *v1alpha1.AutoscalingRunnerSet
++		var createCalls atomic.Int64
++
++		BeforeEach(func() {
++			ctx = context.Background()
++			autoscalingNS, mgr = createNamespace(GinkgoT(), k8sClient)
++			configSecret := createDefaultSecret(GinkgoT(), k8sClient, autoscalingNS.Name)
++			createCalls.Store(0)
++
++			controller := &AutoscalingRunnerSetReconciler{
++				Client:                             mgr.GetClient(),
++				Scheme:                             mgr.GetScheme(),
++				Log:                                logf.Log,
++				ControllerNamespace:                autoscalingNS.Name,
++				DefaultRunnerScaleSetListenerImage: "ghcr.io/actions/arc",
++				ResourceBuilder: ResourceBuilder{
++					ResourceCache: newTestResourceCache(),
++					SecretResolver: secretresolver.New(mgr.GetClient(), scalefake.NewMultiClient(
++						scalefake.WithClient(
++							scalefake.NewClient(
++								scalefake.WithGetRunnerGroupByName(&scaleset.RunnerGroup{ID: 1, Name: "testgroup"}, nil),
++								scalefake.WithGetRunnerScaleSetByIDFunc(func(_ context.Context, _ int) (*scaleset.RunnerScaleSet, error) {
++									return nil, scaleset.NotFoundError
++								}),
++								scalefake.WithGetRunnerScaleSet(&scaleset.RunnerScaleSet{ID: staleRunnerScaleSetID, Name: "test-asrs", RunnerGroupID: 1, RunnerGroupName: "testgroup"}, nil),
++								scalefake.WithCreateRunnerScaleSetFunc(func(_ context.Context, rs *scaleset.RunnerScaleSet) (*scaleset.RunnerScaleSet, error) {
++									createCalls.Add(1)
++									return &scaleset.RunnerScaleSet{ID: freshRunnerScaleSetID, Name: rs.Name, RunnerGroupID: 1, RunnerGroupName: "testgroup"}, nil
++								}),
++								scalefake.WithDeleteRunnerScaleSet(nil),
++							),
++						),
++					)),
++				},
++			}
++			Expect(controller.SetupWithManager(mgr)).To(Succeed(), "failed to setup controller")
++			startManagers(GinkgoT(), mgr)
++
++			autoscalingRunnerSet = newAutoscalingRunnerSet(autoscalingNS.Name, configSecret.Name, registeredAnnotations(staleRunnerScaleSetID))
++			// Set the scale set name so re-registration does not default it and
++			// write the spec, which would hand the reconciler an event of its own.
++			autoscalingRunnerSet.Spec.RunnerScaleSetName = "test-asrs"
++			Expect(k8sClient.Create(ctx, autoscalingRunnerSet)).To(Succeed(), "failed to create AutoScalingRunnerSet")
++		})
++
++		It("creates the listener with the resolved ID instead of waiting for an event", func() {
++			Eventually(
++				func() (int, error) {
++					listener := new(v1alpha1.AutoscalingListener)
++					if err := k8sClient.Get(ctx, client.ObjectKey{Name: scaleSetListenerName(autoscalingRunnerSet), Namespace: autoscalingNS.Name}, listener); err != nil {
++						return 0, err
++					}
++					return listener.Spec.RunnerScaleSetID, nil
++				},
++				autoscalingRunnerSetTestTimeout,
++				autoscalingRunnerSetTestInterval,
++			).Should(BeEquivalentTo(staleRunnerScaleSetID), "the listener should be created with the ID the lookup by name resolved")
++
++			Expect(createCalls.Load()).To(BeEquivalentTo(0), "a scale set found by name must be reused, not registered a second time")
++		})
++	})
++
+ 	Context("When the runner scale set is already deleted from the Actions service", func() {
+ 		var ctx context.Context
+ 		var mgr ctrl.Manager
+```
+
+**File**: `controllers/actions.github.com/autoscalingrunnerset_listener_recovery_test.go` (added, +179/-0)
+```diff
+@@ -0,0 +1,179 @@
 +package actionsgithubcom
 +
 +import (
 +	"context"
-+	"time"
++	"errors"
++	"strconv"
++	"sync/atomic"
 +
 +	"github.com/actions/actions-runner-controller/apis/actions.github.com/v1alpha1"
++	"github.com/actions/actions-runner-controller/build"
++	ghalistenerconfig "github.com/actions/actions-runner-controller/cmd/ghalistener/config"
++	scalefake "github.com/actions/actions-runner-controller/controllers/actions.github.com/multiclient/fake"
++	"github.com/actions/actions-runner-controller/controllers/actions.github.com/secretresolver"
++	"github.com/actions/scaleset"
++	. "github.com/onsi/ginkgo/v2"
++	. "github.com/onsi/gomega"
++	corev1 "k8s.io/api/core/v1"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	"k8s.io/apimachinery/pkg/types"
 +	"sigs.k8s.io/controller-runtime/pkg/client"
++	logf "sigs.k8s.io/controller-runtime/pkg/log"
 +)
 +
-+// cachedEphemeralRunner is an EphemeralRunner listed from the informer cache
-+// without a deep copy, so it shares maps, slices and pointers with the cache.
-+//
-+// Read it through the accessors, which return values only. Anything that writes
-+// to the runner, including a client call that may decode the response into its
-+// argument, must take forUpdate's deep copy instead. Never use shared directly.
-+type cachedEphemeralRunner struct {
-+	shared *v1alpha1.EphemeralRunner
-+}
++// Both reconcilers run here, so the hand-off is exercised as it happens in a
++// cluster: the listener controller deletes the listener, its finalizer holds
++// it while the child resources go, and only then does the AutoscalingRunnerSet
++// controller find it missing and re-register the scale set.
++var _ = Describe("AutoscalingListener whose runner scale set is gone", func() {
++	const originalRunnerScaleSetID = 77
++	const replacementRunnerScaleSetID = 78
 +
-+// forUpdate returns a deep copy of the runner that the caller owns.
-+func (c cachedEphemeralRunner) forUpdate() *v1alpha1.EphemeralRunner {
-+	return c.shared.DeepCopy()
-+}
++	It("is rebuilt against a re-registered runner scale set", func() {
++		ctx := context.Background()
++		autoscalingNS, mgr := createNamespace(GinkgoT(), k8sClient)
++		configSecret := createDefaultSecret(GinkgoT(), k8sClient, autoscalingNS.Name)
 +
-+func (c cachedEphemeralRunner) name() string {
-+	return c.shared.Name
-+}
++		var scaleSetDeleted, registrationRejected atomic.Bool
++		builder := ResourceBuilder{
++			ResourceCache: newTestResourceCache(),
++			SecretResolver: secretresolver.New(mgr.GetClient(), scalefake.NewMultiClient(
++				scalefake.WithClient(
++					scalefake.NewClient(
++						scalefake.WithGetRunnerGroupByName(&scaleset.RunnerGroup{ID: 1, Name: "testgroup"}, nil),
++						scalefake.WithGetRunnerScaleSetByIDFunc(func(_ context.Context, runnerScaleSetID int) (*scaleset.RunnerScaleSet, error) {
++							if runnerScaleSetID == originalRunnerScaleSetID && scaleSetDeleted.Load() {
++								return nil, scaleset.NotFoundError
++							}
++							return &scaleset.RunnerScaleSet{ID: runnerScaleSetID, Name: "test-asrs", RunnerGroupID: 1, RunnerGroupName: "testgroup"}, nil
++						}),
++						scalefake.WithGetRunnerScaleSet(nil, nil),
++						scalefake.WithCreateRunnerScaleSetFunc(func(_ context.Context, _ *scaleset.RunnerScaleSet) (*scaleset.RunnerScaleSet, error) {
++							if registrationRejected.Load() {
++								return nil, errors.New("registration rejected")
++							}
++							return &scaleset.RunnerScaleSet{ID: replacementRunnerScaleSetID, Name: "test-asrs", RunnerGroupID: 1, RunnerGroupName: "testgroup"}, nil
++						}),
++						scalefake.WithDeleteRunnerScaleSet(nil),
++					),
++				),
++			)),
++		}
 +
-+func (c cachedEphemeralRunner) creationTimestamp() time.Time {
-+	return c.shared.CreationTimestamp.Time
-+}
++		runnerSetController := &AutoscalingRunnerSetReconciler{
++			Client:                             mgr.GetClient(),
++			Scheme:                             mgr.GetScheme(),
++			Log:                                logf.Log,
++			ControllerNamespace:                autoscalingNS.Name,
++			DefaultRunnerScaleSetListenerImage: "ghcr.io/actions/arc",
++			ResourceBuilder:                    builder,
++		}
++		Expect(runnerSetController.SetupWithManager(mgr)).To(Succeed(), "failed to setup AutoscalingRunnerSet controller")
 +
-+func (c cachedEphemeralRunner) phase() v1alpha1.EphemeralRunnerPhase {
-+	return c.shared.Status.Phase
-+}
++		listenerController := &AutoscalingListenerReconciler{
++			Client:          mgr.GetClient(),
++			Scheme:          mgr.GetScheme(),
++			Log:             logf.Log,
++			ResourceBuilder: builder,
++		}
++		Expect(listenerController.SetupWithManager(mgr)).To(Succeed(), "failed to setup AutoscalingListener controller")
 +
-+func (c cachedEphemeralRunner) runnerID() int {
-+	return c.shared.Status.RunnerID
-+}
++		startManagers(GinkgoT(), mgr)
 +
-+func (c cachedEphemeralRunner) jobID() string {
-+	return c.shared.Status.JobID
-+}
++		minRunners := 1
++		maxRunners := 10
++		autoscalingRunnerSet := &v1alpha1.AutoscalingRunnerSet{
++			ObjectMeta: metav1.ObjectMeta{
++				Name:      "test-asrs",
++				Namespace: autoscalingNS.Name,
++				Labels:    map[string]string{LabelKeyKubernetesVersion: build.Version},
++				Annotations: map[string]string{
++					runnerScaleSetIDAnnotationKey:         strconv.Itoa(originalRunnerScaleSetID),
++					AnnotationKeyGitHubRunnerScaleSetName: "test-asrs",
++					AnnotationKeyGitHubRunnerGroupName:    "testgroup",
++				},
++			},
++			Spec: v1alpha1.AutoscalingRunnerSetSpec{
++				GitHubConfigUrl:    "https://github.com/owner/repo",
++				GitHubConfigSecret: configSecret.Name,
++				MaxRunners:         &maxRunners,
++				MinRunners:         &minRunners,
++				RunnerGroup:        "testgroup",
++				RunnerScaleSetName: "test-asrs",
++				Template: corev1.PodTemplateSpec{
++					Spec: corev1.PodSpec{
++						Containers: []corev1.Container{{Name: "runner", Image: "ghcr.io/actions/runner"}},
++					},
++				},
++			},
++		}
++		Expect(k8sClient.Create(ctx, autoscalingRunnerSet)).To(Succeed(), "failed to create AutoscalingRunnerSet")
 +
-+func (c cachedEphemeralRunner) workflowRunID() int64 {
-+	return c.shared.Status.WorkflowRunID
-+}
++		listenerKey := types.NamespacedName{Namespace: autoscalingNS.Name, Name: scaleSetListenerName(autoscalingRunnerSet)}
 +
-+func (c cachedEphemeralRunner) isDone() bool {
-+	return c.shared.IsDone()
-+}
-+
-+func (c cachedEphemeralRunner) hasJob() bool {
-+	return c.shared.HasJob()
-+}
-+
-+// listEphemeralRunnersByState lists the runners of the set from the cache and
-+// groups them by state.
-+func (r *EphemeralRunnerSetReconciler) listEphemeralRunnersByState(ctx context.Context, ephemeralRunnerSet *v1alpha1.EphemeralRunnerSet) (*ephemeralRunnersByState, error) {
-+	var ephemeralRunnerList v1alpha1.EphemeralRunnerList
-+	if err := r.List(
-+		ctx,
-+		&ephemeralRunnerList,
-+		client.InNamespace(ephemeralRunnerSet.Namespace),
-+		client.MatchingFields{resourceOwnerKey: ephemeralRunnerSet.Name},
-+		// This list runs on every event of every child runner, and deep copying
-+		// the whole set dominates its cost. The items share memory with the
-+		// informer cache, so they leave this function wrapped in
-+		// cachedEphemeralRunner only.
-+		client.UnsafeDisableDeepCopy,
-+	); err != nil {
-+		return nil, err
-+	}
-+	return newEphemeralRunnersByStates(&ephemeralRunnerList, ephemeralRunnerSet.Status.AppliedActionableRevision), nil
-+}
-```
-
-**File**: `controllers/actions.github.com/ephemeralrunnerset_controller.go` (modified, +67/-79)
-```diff
-@@ -232,24 +232,12 @@ func (r *EphemeralRunnerSetReconciler) Reconcile(ctx context.Context, req ctrl.R
- 		return ctrl.Result{}, err
- 	}
- 
--	var ephemeralRunnerList v1alpha1.EphemeralRunnerList
--	if err := r.List(
--		ctx,
--		&ephemeralRunnerList,
--		client.InNamespace(req.Namespace),
--		client.MatchingFields{resourceOwnerKey: req.Name},
--		// This list runs on every event of every child runner, and deep copying
--		// the whole set dominates its cost. The items therefore share maps,
--		// slices and pointers with the informer cache: treat them as read-only
--		// and DeepCopy a runner before handing it to anything that writes to it.
--		client.UnsafeDisableDeepCopy,
--	); err != nil {
-+	ephemeralRunnersByState, err := r.listEphemeralRunnersByState(ctx, &ephemeralRunnerSet)
-+	if err != nil {
- 		log.Error(err, "Unable to list child ephemeral runners")
- 		return ctrl.Result{}, err
- 	}
- 
--	ephemeralRunnersByState := newEphemeralRunnersByStates(&ephemeralRunnerList, ephemeralRunnerSet.Status.AppliedActionableRevision)
--
- 	log.Info(
- 		"Ephemeral runner counts",
- 		"outdated", len(ephemeralRunnersByState.outdated),
-@@ -708,13 +696,13 @@ func (r *EphemeralRunnerSetReconciler) updateStatus(ctx context.Context, ephemer
- // the pods they release are what the jobs waiting behind them need, so there is
- // nothing to be gained by making the hundredth runner of a burst wait for the
- // ninety-nine round trips before it.
--func (r *EphemeralRunnerSetReconciler) deleteTerminatedEphemeralRunners(ctx context.Context, ephemeralRunners []*v1alpha1.EphemeralRunner, log logr.Logger) error {
-+func (r *EphemeralRunnerSetReconciler) deleteTerminatedEphemeralRunners(ctx context.Context, ephemeralRunners []cachedEphemeralRunner, log logr.Logger) error {
- 	return r.deleteEphemeralRunnersInBatches(ctx, ephemeralRunners, log)
- }
- 
- // deleteEphemeralRunnersInBatches deletes the given runners with a bounded
- // number of requests in flight, and reports every failure rather than the first.
--func (r *EphemeralRunnerSetReconciler) deleteEphemeralRunnersInBatches(ctx context.Context, ephemeralRunners []*v1alpha1.EphemeralRunner, log logr.Logger) error {
-+func (r *EphemeralRunnerSetReconciler) deleteEphemeralRunnersInBatches(ctx context.Context, ephemeralRunners []cachedEphemeralRunner, log logr.Logger) error {
- 	if len(ephemeralRunners) == 0 {
- 		return nil
- 	}
-@@ -724,12 +712,10 @@ func (r *EphemeralRunnerSetReconciler) deleteEphemeralRunnersInBatches(ctx conte
- 
- 	var mu sync.Mutex
- 	var errs []error
--	for i := range ephemeralRunners {
--		// May be shared with the informer cache, see the List in Reconcile.
--		ephemeralRunner := ephemeralRunners[i].DeepCopy()
-+	for _, ephemeralRunner := range ephemeralRunners {
- 		g.Go(func() error {
--			log.Info("Deleting terminated ephemeral runner", "name", ephemeralRunner.Name, "phase", ephemeralRunner.Status.Phase)
--			if err := r.Delete(ctx, ephemeralRunner); err != nil && !kerrors.IsNotFound(err) {
-+			log.Info("Deleting terminated ephemeral runner", "name", ephemeralRunner.name(), "phase", ephemeralRunner.phase())
-+			if err := r.Delete(ctx, ephemeralRunner.forUpdate()); err != nil && !kerrors.IsNotFound(err) {
- 				mu.Lock()
- 				errs = append(errs, err)
- 				mu.Unlock()
-@@ -770,13 +756,13 @@ func (r *EphemeralRunnerSetReconciler) cleanUpProxySecret(ctx context.Context, e
- // were left alone, and is when the first of them has waited long enough to be
- // deleted without one. See unrecordedRunnerIDGracePeriod.
- func (r *EphemeralRunnerSetReconciler) cleanUpEphemeralRunners(ctx context.Context, ephemeralRunnerSet *v1alpha1.EphemeralRunnerSet, log logr.Logger) (done bool, requeueAfter time.Duration, err error) {
--	ephemeralRunnerList := new(v1alpha1.EphemeralRunnerList)
--	if err := r.List(ctx, ephemeralRunnerList, client.InNamespace(ephemeralRunnerSet.Namespace), client.MatchingFields{resourceOwnerKey: ephemeralRunnerSet.Name}); err != nil {
-+	ephemeralRunnerState, err := r.listEphemeralRunnersByState(ctx, ephemeralRunnerSet)
-+	if err != nil {
- 		return false, 0, fmt.Errorf("failed to list child ephemeral runners: %w", err)
- 	}
- 
- 	// only if there are no ephemeral runners left, return true
--	if len(ephemeralRunnerList.Items) == 0 {
-+	if ephemeralRunnerState.count == 0 {
- 		err := r.cleanUpProxySecret(ctx, ephemeralRunnerSet, log)
- 		if err != nil {
- 			return false, 0, err
-@@ -785,8 +771,6 @@ func (r *EphemeralRunnerSetReconciler) cleanUpEphemeralRunners(ctx context.Conte
- 		return true, 0, nil
- 	}
- 
--	ephemeralRunnerState := newEphemeralRunnersByStates(ephemeralRunnerList, ephemeralRunnerSet.Status.AppliedActionableRevision)
--
- 	log.Info(
- 		"Clean up runner counts",
- 		"pending", len(ephemeralRunnerState.pending),
-@@ -811,9 +795,9 @@ func (r *EphemeralRunnerSetReconciler) cleanUpEphemeralRunners(ctx context.Conte
- 	getActionsClient := sync.OnceValues(func() (multiclient.Client, error) {
- 		return r.GetActionsService(ctx, ephemeralRunnerSet)
- 	})
--	deleteRunner := func(ephemeralRunner *v1alpha1.Ephemeral
-```
-
-**File**: `controllers/actions.github.com/ephemeralrunnerset_scale_down_test.go` (modified, +2/-2)
-```diff
-@@ -48,7 +48,7 @@ func TestScaleDownDoesNotRemoveADeletingRunnerAgain(t *testing.T) {
- 	require.NoError(t, c.Get(ctx, client.ObjectKeyFromObject(runner), cached))
- 	stale := cached.DeepCopy()
- 
--	ok, err := r.deleteEphemeralRunnerWithActionsClient(ctx, cached, service, logr.Discard())
-+	ok, err := r.deleteEphemeralRunnerWithActionsClient(ctx, cachedEphemeralRunner{shared: cached}, service, logr.Discard())
- 	require.NoError(t, err)
- 	require.True(t, ok)
- 	require.Equal(t, []int64{7}, removals)
-@@ -57,7 +57,7 @@ func TestScaleDownDoesNotRemoveADeletingRunnerAgain(t *testing.T) {
- 	require.NoError(t, c.Get(ctx, client.ObjectKeyFromObject(runner), deleting))
- 	require.False(t, deleting.DeletionTimestamp.IsZero())
- 
--	ok, err = r.deleteEphemeralRunnerWithActionsClient(ctx, stale, service, logr.Discard())
-+	ok, err = r.deleteEphemeralRunnerWithActionsClient(ctx, cachedEphemeralRunner{shared: stale}, service, logr.Discard())
- 	require.NoError(t, err)
- 	require.True(t, ok, "a runner already being deleted counts toward the scale down")
- 	require.Equal(t, []int64{7}, removals, "the registration was removed twice")
-```
-
-**File**: `controllers/actions.github.com/helpers_outdated_test.go` (modified, +4/-4)
-```diff
-@@ -170,9 +170,9 @@ func TestEphemeralRunnersByState_TerminatedDoesNotAliasBackingArrays(t *testing.
- 
- 	// Reuses the spare slot that an aliasing concatenation would have written
- 	// the failed runner into.
--	state.finished = append(state.finished, &v1alpha1.EphemeralRunner{
-+	state.finished = append(state.finished, cachedEphemeralRunner{shared: &v1alpha1.EphemeralRunner{
- 		ObjectMeta: metav1.ObjectMeta{Name: "succeeded-d"},
--	})
-+	}})
- 
- 	assert.Contains(t, runnerNames(terminated), "failed",
- 		"terminated() must own its backing array: appending to state.finished overwrote a runner in the slice already returned to the caller")
-@@ -239,13 +239,13 @@ func TestEphemeralRunnerSetOutdatedForAppliedRevision(t *testing.T) {
- 	assert.False(t, ephemeralRunnerSetOutdatedForAppliedRevision(nil))
- }
- 
--func runnerNames(runners []*v1alpha1.EphemeralRunner) []string {
-+func runnerNames(runners []cachedEphemeralRunner) []string {
- 	if len(runners) == 0 {
- 		return nil
- 	}
- 	names := make([]string, 0, len(runners))
- 	for _, runner := range runners {
--		names = append(names, runner.Name)
-+		names = append(names, runner.name())
- 	}
- 	return names
- }
-```
-
-**File**: `controllers/actions.github.com/shared_cache_safety_test.go` (modified, +2/-2)
-```diff
-@@ -34,7 +34,7 @@ func TestEphemeralRunnerDeletePathsDoNotMutateInput(t *testing.T) {
- 		runner := newRunner()
- 		want := runner.DeepCopy()
- 		r := &EphemeralRunnerSetReconciler{Client: fake.NewClientBuilder().WithScheme(scheme).WithObjects(newRunner()).Build()}
--		require.NoError(t, r.deleteEphemeralRunnersInBatches(context.Background(), []*v1alpha1.EphemeralRunner{runner}, logr.Discard()))
-+		require.NoError(t, r.deleteEphemeralRunnersInBatches(context.Background(), []cachedEphemeralRunner{{shared: runner}}, logr.Discard()))
- 		assert.Equal(t, want, runner)
- 	})
- 
-@@ -43,7 +43,7 @@ func TestEphemeralRunnerDeletePathsDoNotMutateInput(t *testing.T) {
- 		runner.Status.RunnerID = 1
- 		want := runner.DeepCopy()
- 		r := &EphemeralRunnerSetReconciler{Client: fake.NewClientBuilder().WithScheme(scheme).WithObjects(runner.DeepCopy()).Build()}
--		ok, err := r.deleteEphemeralRunnerWithActionsClient(context.Background(), runner, scalefake.NewClient(), logr.Discard())
-+		ok, err := r.deleteEphemeralRunnerWithActionsClient(context.Background(), cachedEphemeralRunner{shared: runner}, scalefake.NewClient(), logr.Discard())
- 		require.NoError(t, err)
- 		assert.True(t, ok)
- 		assert.Equal(t, want, runner)
++		listener := new(v1alpha
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4801** (2026-12-31): Do not replace the listener over metadata added by others (@mansur-akhmadi)
 - **PR #4799** (closed): Requeue when the autoscaling listener already exists (@nikola-jokic)
 - **PR #4796** (2026-12-30): Retry listener message session creation on conflict (@nikola-jokic)
 - **PR #4794** (closed): Return an error instead of panicking on vaultConfig without azureKeyVault (@AurelienPillevesse)
 - **PR #4793** (2026-12-30): Rebuild the cached Actions client when proxy settings change (@AurelienPillevesse)
 - **PR #4792** (2026-12-29): Wrap cached EphemeralRunners to require a deep copy before writes (@nikola-jokic)
-- **PR #4791** (2026-12-29): docs: fix a Mermaid diagram that fails to render in CONTRIBUTING.md (@jasonworden)
 
 ---
 
@@ -1921,33 +2120,37 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Rebuild the cached Actions client when proxy settings change
+## X. Rebuild the listener when its runner scale set is gone from the Actions service
 
 **RULE**:
-When implementing operations in `controllers/actions.github.com/multiclient/multi_client.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in actions/actions-runner-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cmd/ghalistener/config/config.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in actions/actions-runner-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0c738bcd`: Rebuild the cached Actions client when proxy settings change. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `55e70303`: Rebuild the listener when its runner scale set is gone from the Actions service. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `controllers/actions.github.com/multiclient/multi_client.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/ghalistener/config/config.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	// ProxyKey describes the settings behind ProxyFunc, which cannot be compared.
-	ProxyKey string
-	identifier := fmt.Sprintf("configURL:%q,namespace:%q,proxy:%q", o.GithubConfigURL, o.Namespace, o.ProxyKey)
+// ExitCodeRunnerScaleSetNotFound is the exit code the listener uses when the
+// Actions service no longer knows the runner scale set it was configured with.
+// The ID is baked into the listener config, so restarting the pod cannot fix
+// it. The AutoscalingListener controller watches for this code and hands the
+// listener back to be rebuilt against a revalidated runner scale set.
+const ExitCodeRunnerScaleSetNotFound = 3
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	identifier := fmt.Sprintf("configURL:%q,namespace:%q,proxy:%t", o.GithubConfigURL, o.Namespace, o.ProxyFunc != nil)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0c738bcd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `55e70303` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

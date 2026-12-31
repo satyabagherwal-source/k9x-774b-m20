@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261229-XK62",
-    "timestamp": "2026-12-29T21:00:48.602Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "46cb673650ce10cbfa0e582b66d7b0b0d426742fa524f1d3769ae711a8c6444b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-N7P8",
-    "timestamp": "2026-12-29T21:20:45.500Z",
-    "repository": "bergside/flowbite",
-    "learningId": "learn-github-bergside-flowbite",
-    "contentHash": "731d5a5d218a1e83468c4537b86c3d0a01ad616e433722ddb9e77afab3876864",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-NBXT",
-    "timestamp": "2026-12-29T21:20:50.993Z",
-    "repository": "vitest-dev/vitest",
-    "learningId": "learn-github-vitest-dev-vitest",
-    "contentHash": "f663d9f530c3ac12cffcf008520774089e42fbed4df621b66dd945dce4f25a05",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-NN3R",
-    "timestamp": "2026-12-29T21:21:05.463Z",
-    "repository": "infiniflow/infinity",
-    "learningId": "learn-github-infiniflow-infinity",
-    "contentHash": "cdfa5d3f94a2f85ca56211ea4ed8270c05df41f54217b57c9f8b61a3a4eebb19",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261229-NP2H",
     "timestamp": "2026-12-29T21:21:08.009Z",
     "repository": "Bitterbot-AI/bitterbot-desktop",
@@ -7492,6 +7432,66 @@
     "contentHash": "d7daba98713cb8264d538abb2b58909c0717b948d5f35651b7d8f567e59fbf5a",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-OIRA",
+    "timestamp": "2026-12-31T22:21:06.166Z",
+    "repository": "Agnes-AI/Agnes-3.1-Flash",
+    "learningId": "learn-huggingface-agnes-ai-agnes-3-1-flash",
+    "contentHash": "cb760c3697876ee9e04b1fef659da71fb21dda6296d3e66a1d462648b87f7f46",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-OKXH",
+    "timestamp": "2026-12-31T22:21:08.981Z",
+    "repository": "tencent/Hy4",
+    "learningId": "learn-huggingface-tencent-hy4",
+    "contentHash": "018adf6927ecf8465150939526bf0b4e5a5d79118383d9564cb7cd1aa3c7c5ca",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-ORTU",
+    "timestamp": "2026-12-31T22:21:17.922Z",
+    "repository": "Tencent-TDS/KuiklyUI",
+    "learningId": "learn-github-tencent-tds-kuiklyui",
+    "contentHash": "27fb01af8985f2cda09fc806d6aa06c6505e022d917bc27f3039e4e629bad6da",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-OSRZ",
+    "timestamp": "2026-12-31T22:21:19.151Z",
+    "repository": "actions/actions-runner-controller",
+    "learningId": "learn-github-actions-actions-runner-controller",
+    "contentHash": "e4cf7ca0d1c85952973774885e560bbf845657363abcc026fe38e82f8642d0a8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

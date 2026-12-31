@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T22:03:04.069Z",
+  "last_updated": "2026-12-31T22:22:01.094Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-31T22:03:01.656Z",
@@ -328,7 +328,7 @@
       "staged_for_review": 1
     },
     "tencent-tds-kuiklyui-learnings.md": {
-      "processed_at": "2026-12-27T20:51:11.736Z",
+      "processed_at": "2026-12-31T22:21:57.863Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3568,7 +3568,7 @@
       "staged_for_review": 0
     },
     "hf-tencent-hy4-learnings.md": {
-      "processed_at": "2026-12-17T16:58:43.403Z",
+      "processed_at": "2026-12-31T22:21:56.792Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5566,9 +5566,14 @@
       "processed_at": "2026-12-31T21:16:20.339Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
+    },
+    "hf-agnes-ai-agnes-3.1-flash-learnings.md": {
+      "processed_at": "2026-12-31T22:21:55.632Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 15162,
-  "total_canonical_promoted": 1317,
-  "total_staged_for_review": 11240
+  "total_dossiers_evaluated": 15165,
+  "total_canonical_promoted": 1318,
+  "total_staged_for_review": 11241
 }

@@ -23193,3 +23193,8 @@
 | `CYCLE-20261231-HZP9` | `2026-12-31T21:48:01.917Z` | `Cloudflare/clairic` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-cloudflare-clairic-learnings.md` | Yes (`d6c33386...`) |
 | `CYCLE-20261231-IE37` | `2026-12-31T21:48:20.563Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16844` | Yes (`dc520ec4...`) |
 | `CYCLE-20261231-0YQK` | `2026-12-31T22:02:47.132Z` | `harness-hub/Qwen3.8-27B-opencode-adapted` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-harness-hub-qwen3.8-27b-opencode-adapted-learnings.md` | Yes (`d7daba98...`) |
+| `CYCLE-20261231-OIRA` | `2026-12-31T22:21:06.166Z` | `Agnes-AI/Agnes-3.1-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-agnes-ai-agnes-3.1-flash-learnings.md` | Yes (`cb760c36...`) |
+| `CYCLE-20261231-OKXH` | `2026-12-31T22:21:08.981Z` | `tencent/Hy4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tencent-hy4-learnings.md` | Yes (`018adf69...`) |
+| `CYCLE-20261231-ORTU` | `2026-12-31T22:21:17.922Z` | `Tencent-TDS/KuiklyUI` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16845` | Yes (`27fb01af...`) |
+| `CYCLE-20261231-OSRZ` | `2026-12-31T22:21:19.151Z` | `actions/actions-runner-controller` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16846` | Yes (`e4cf7ca0...`) |
+| `CYCLE-2026-12-31-PROJ-EVOLVE` | `2026-12-31T22:21:55.631Z` | `hf-agnes-ai-agnes-3.1-flash` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-E5C09972` [Domain D] | Yes (`63e54405...`) |
