@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T04:44:45.301Z",
+  "last_updated": "2026-12-31T05:01:43.648Z",
   "directives": [
     {
       "id": "CD-001",
@@ -204183,11 +204183,11 @@
       "domain_letter": "I"
     },
     {
-      "id": "CD-Y7BT",
+      "id": "CD-JVJ3",
       "directive_title": "graph): clear rebuild stale names and skip unchanged resolution sweeps",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-Y7BT-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-JVJ3-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-31",
@@ -209170,6 +209170,37 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-31",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-JO22",
+      "directive_title": "pin KCNP generated DNS rule to cluster DNS workload",
+      "source_repo": "cilium/cilium",
+      "source_commit": "b68c4b60",
+      "staged_file": "11_INBOX/candidate-directives/CD-JO22-pin-kcnp-generated-dns-rule-to-cluster-dns-workload.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-31",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-JT16",
+      "directive_title": "k8s: pin KCNP generated DNS rule to cluster DNS workload",
+      "source_repo": "cilium-cilium-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-JT16-k8s-pin-kcnp-generated-dns-rule-to-cluster-dns-workload.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-31",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-REV-3240AB",
+      "directive_title": "graph): clear rebuild stale names and skip unchanged resolution sweeps",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-3240AB-graph-clear-rebuild-stale-names-and-skip.md",
+      "staged_date": "2026-12-31"
     }
   ]
 }

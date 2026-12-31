@@ -23055,3 +23055,5 @@ Every entry in this ledger must capture:
 | `learn-github-ejbills-dockdoor` | `https://github.com/ejbills/DockDoor` | `cd8274c3` | Multi-dimensional audit evidence | 2026-12-31T04:44:16.837Z |
 | `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `a4709fd3` | Multi-dimensional audit evidence | 2026-12-31T04:44:29.638Z |
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `274b728a` | Multi-dimensional audit evidence | 2026-12-31T04:44:32.201Z |
+| `learn-huggingface-nousresearch-arete-27b` | `https://huggingface.co/NousResearch/Arete-27B` | `hf-nousres` | Multi-dimensional audit evidence | 2026-12-31T05:01:20.288Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `b68c4b60` | Multi-dimensional audit evidence | 2026-12-31T05:01:33.382Z |

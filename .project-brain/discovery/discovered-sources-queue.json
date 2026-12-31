@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-31T04:44:44.553Z",
+  "updated_at": "2026-12-31T05:01:39.711Z",
   "stats": {
-    "total_discovered": 24942,
-    "approved_pending_harvest": 23736,
+    "total_discovered": 24943,
+    "approved_pending_harvest": 23737,
     "harvested_count": 0,
     "rejected_count": 1206,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 23696,
+      "COMMUNITY_AND_EXPERT": 23697,
       "OFFICIAL_DOCUMENTATION": 720,
       "STANDARDS_AND_SPECIFICATIONS": 281,
       "ENGINEERING_BLOGS": 16,
@@ -540317,6 +540317,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
         "fileName": "t8y2-dbx-learnings.md"
+      }
+    },
+    "SRC-A84E072B50EB": {
+      "id": "SRC-A84E072B50EB",
+      "url": "https://github.com/cilium/cilium/pull/50912",
+      "title": "https://github.com/cilium/cilium/pull/50912",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T05:01:39.711Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cilium-cilium-learnings.md",
+        "fileName": "cilium-cilium-learnings.md"
       }
     }
   }

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-31T04:44:46.170Z",
+  "last_updated": "2026-12-31T05:01:44.960Z",
   "total_verified_learnings": 9456,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43178,
+  "total_items": 43181,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -111998,10 +111998,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "repository": "cilium/cilium",
-      "source_version": "1ae1feab",
-      "content_hash": "9cb7a9eddd8c6920b2ad5518b8d11f1296528cd2e053f4eabf8bde009ba7db8f",
+      "source_version": "b68c4b60",
+      "content_hash": "74a5982b3cbd4a6ebe0569a209590b0791497d987390218bfecac203c15e2761",
       "domain_letter": "B",
-      "persisted_at": "2026-12-30T21:04:23.659Z"
+      "persisted_at": "2026-12-31T05:01:34.461Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium",
@@ -112010,10 +112010,10 @@
       "relative_path": "08_VERIFICATION/cilium-cilium-verification-protocol-empirical-defect-shield-for-cilium-cilium.md",
       "title": "Verification Protocol: Empirical Defect Shield for cilium/cilium",
       "repository": "cilium/cilium",
-      "source_version": "e32a7a13",
-      "content_hash": "2dfeb59f85c73bd6b94b2312241d60bb1c65c4cf182a686634e9677c929cf479",
+      "source_version": "b68c4b60",
+      "content_hash": "e550ab395c3c3c6d3bc4238a948e192da5533de1183c5030d37c8bc3d52b6acb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T10:27:18.770Z"
+      "persisted_at": "2026-12-31T05:01:34.906Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -112035,9 +112035,9 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "9bbb4abdeb4939cb616b5e11b97ecf6323a4050a3fd0670926f0e166fb0fdea4",
+      "content_hash": "736e068d595f972275cd1b0181022015bf56687272c62905bffd17599397731f",
       "domain_letter": "B",
-      "persisted_at": "2026-12-30T01:46:03.507Z"
+      "persisted_at": "2026-12-31T05:01:40.967Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings",
@@ -112047,9 +112047,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for cilium-cilium-learnings",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "be98619c381c50107a9d4e7015d4fad49507e136e29b7eb7111afb19e2c923e4",
+      "content_hash": "0f9370fb75a71a91e9465230aab86348209d9c9cef04ac979035e83b807bda4e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T01:46:03.973Z"
+      "persisted_at": "2026-12-31T05:01:41.411Z"
     },
     "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394": {
       "item_id": "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394",
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "499a48eaadb847a5ba78509ec1055bdd4de00e2b4d795118c2f4c46535f4a674",
+      "content_hash": "4f6346d2a174172b50393153602e8dd066b12be10ca85f0b86a3face735d9b82",
       "domain_letter": "D",
-      "persisted_at": "2026-12-31T03:48:54.339Z"
+      "persisted_at": "2026-12-31T05:01:44.579Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "3d9f6165c9e00dccc758d8a776935c9ee4d569cdf2b5872cfce41fd09e8e63b6",
+      "content_hash": "f698647202a3750898df55713c19054eb616960fbd727cb2a2ea273821831bf1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T03:48:54.757Z"
+      "persisted_at": "2026-12-31T05:01:44.960Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -215659,8 +215659,8 @@
       "slug": "cilium-cilium",
       "platform": "github",
       "source_url": "https://github.com/cilium/cilium",
-      "source_version": "1ae1feab",
-      "content_hash": "cfa2d4a2abedaf0d62c5775441c9a91dbabb69a9ccbb3e2b1d6773932051e8e1",
+      "source_version": "b68c4b60",
+      "content_hash": "3b904da21efe54e07c2a5fc8b7969154c0e69bc103ccb60a4cec7b2fae72d867",
       "dossier_path": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "promoted_rules": [
@@ -216118,6 +216118,11 @@
           "number": 16683,
           "title": "bpf/complexity-tests: remove complexity-tests folder",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16732,
+          "title": "pin KCNP generated DNS rule to cluster DNS workload",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -216125,7 +216130,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T21:04:21.993Z",
+      "verified_at": "2026-12-31T05:01:32.749Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -277627,9 +277632,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "f54b9b6502aea04d725f6f3caacdfbe45910ff0e966803095f352a51534caeb9",
+      "content_hash": "18b64b6893e3a7f358d5494630e5e2c9d8822ed514d2eecbeeab3d18898700aa",
       "domain_letter": "D",
-      "persisted_at": "2026-12-31T03:48:53.863Z"
+      "persisted_at": "2026-12-31T05:01:44.140Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -289729,7 +289734,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/NousResearch/Arete-27B",
       "source_version": "hf-nousresearch-arete-27b",
-      "content_hash": "71b680239953ff79627f1b852048d85685d0f1465bea38123163a76fe1083b3c",
+      "content_hash": "0c707a6542d36349500bef4bf64ee7626d518361c12a36c223a10a467a93f2f0",
       "dossier_path": "07_PROJECT_LEARNING/hf-nousresearch-arete-27b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-nousresearch-arete-27b-learnings.md",
       "promoted_rules": [],
@@ -289738,7 +289743,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T00:31:10.620Z",
+      "verified_at": "2026-12-31T05:01:19.701Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -289755,9 +289760,9 @@
       "title": "Research & Knowledge Intelligence: NousResearch/Arete-27B Core Invariants",
       "repository": "NousResearch/Arete-27B",
       "source_version": "hf-nousresearch-arete-27b",
-      "content_hash": "8593452610f50ee04a08ba1572f0cde3269b42ceb3a990a74cc87397ba2f74de",
+      "content_hash": "94a6401a381d08a7acca440fa5745f68fa32f7d3d31a23abb7db597cb7aa4b6e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T00:31:11.604Z"
+      "persisted_at": "2026-12-31T05:01:20.854Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-nousresearch-arete-27b-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-nousresearch-arete-27b-learnings-core-invaria",
@@ -289767,9 +289772,9 @@
       "title": "Research & Knowledge Intelligence: hf-nousresearch-arete-27b-learnings Core Invariants",
       "repository": "hf-nousresearch-arete-27b-learnings",
       "source_version": "HEAD",
-      "content_hash": "c50a850e3fb48505d56ba15ef93c683e01bbc0f6cd8c5d508172cd64ed482d28",
+      "content_hash": "76263e74884c3a2d637ea9ea773d2526a172fa047d561816a6bfa544b47671af",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T00:31:33.349Z"
+      "persisted_at": "2026-12-31T05:01:38.902Z"
     },
     "learn-huggingface-prunaai-p-h3-image": {
       "learning_id": "learn-huggingface-prunaai-p-h3-image",
@@ -601718,13 +601723,13 @@
       "item_id": "candidate_directive-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-Y7BT-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-JVJ3-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
       "title": "graph): clear rebuild stale names and skip unchanged resolution sweeps",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "a294e69c66fe0b6b9db6b3344b0fa8f851b036d2fa29940a7ea10b4875e07c60",
+      "content_hash": "9a8e6bbae9c67b71d7cf893cd9253177fc7203f9174927048a358479557411e8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-31T03:48:53.274Z"
+      "persisted_at": "2026-12-31T05:01:43.648Z"
     },
     "rule-16498": {
       "learning_id": "rule-16498",
@@ -609472,6 +609477,44 @@
       "content_hash": "5700a83afefda16dec6a2f8839ab4ef939ed39b00c071d3603426715a5c71648",
       "domain_letter": "H",
       "persisted_at": "2026-12-31T04:44:45.301Z"
+    },
+    "rule-16732": {
+      "learning_id": "rule-16732",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16732,
+      "title": "pin KCNP generated DNS rule to cluster DNS workload",
+      "source_url": "https://github.com/cilium/cilium",
+      "source_version": "b68c4b60",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T05:01:32.749Z"
+    },
+    "candidate_directive-pin-kcnp-generated-dns-rule-to-cluster-dns-workload": {
+      "item_id": "candidate_directive-pin-kcnp-generated-dns-rule-to-cluster-dns-workload",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JO22-pin-kcnp-generated-dns-rule-to-cluster-dns-workload.md",
+      "title": "pin KCNP generated DNS rule to cluster DNS workload",
+      "repository": "cilium/cilium",
+      "source_version": "b68c4b60",
+      "content_hash": "97bedc7d7373afb318fb68e45007b7bb4c1e04d03716ff9d2fd3e93a7fc95a12",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-31T05:01:33.963Z"
+    },
+    "candidate_directive-k8s-pin-kcnp-generated-dns-rule-to-cluster-dns-workload": {
+      "item_id": "candidate_directive-k8s-pin-kcnp-generated-dns-rule-to-cluster-dns-workload",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JT16-k8s-pin-kcnp-generated-dns-rule-to-cluster-dns-workload.md",
+      "title": "k8s: pin KCNP generated DNS rule to cluster DNS workload",
+      "repository": "cilium-cilium-learnings",
+      "source_version": "HEAD",
+      "content_hash": "39893be8def1ac215204bd5a1eb208bc03ca3ef35b081f923795f5c80de22221",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-31T05:01:40.410Z"
     }
   },
   "ai-builder-brain": {

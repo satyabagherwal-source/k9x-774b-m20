@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source**: github ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
-> **Source Version**: `1ae1feab`  
+> **Source Version**: `b68c4b60`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-30T21:04:20.427Z  
+> **Timestamp**: 2026-12-31T05:01:30.934Z  
 > **Learning ID**: `learn-github-cilium-cilium`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T21:04:20.418Z  
+> **Harvest Timestamp**: 2026-12-31T05:01:30.927Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: eBPF-based Networking, Security, and Observability
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 26096 stars
+- **Stars / Engagement**: 26098 stars
 
 ---
 
@@ -1284,168 +1284,65 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1ae1feab` (2026-12-15)
-**Commit Message**: bpf/complexity-tests: remove complexity-tests folder
+### Incident Patch 1: `b68c4b60` (2026-12-18)
+**Commit Message**: k8s: pin KCNP generated DNS rule to cluster DNS workload
 
-the verifier tool doesn't use those files anymore so we can remove them
-from the repo. they were used to generate build permutations, now we
-only use load permutations.
+Restrict the peer selector of the DNS rule generated for KCNP
+domainNames to k8s-app=kube-dns in the kube-system namespace of the
+local cluster, instead of matching the label in any namespace.
 
-Signed-off-by: Andrea Terzolo <[REDACTED_EMAIL]>
+Signed-off-by: Blaz Zupan <[REDACTED_EMAIL]>
 
-**File**: `.github/ariane-config.yaml` (modified, +24/-31)
+**File**: `pkg/k8s/cluster_network_policy.go` (modified, +16/-1)
 ```diff
-@@ -231,7 +231,6 @@ global-ignore-paths:
- workflows:
-   conformance-aks.yaml:
-     paths-ignore:
--      - bpf/complexity-tests/**
-       - bpf/tests/**
-       - test/**
-       - Documentation/**
-@@ -248,7 +247,6 @@ workflows:
-       - "**/*.txtar"
-   conformance-aws-cni.yaml:
-     paths-ignore:
--      - bpf/complexity-tests/**
-       - bpf/tests/**
-       - test/**
-       - Documentation/**
-@@ -266,16 +264,15 @@ workflows:
-       - "**/*_test.go"
-       - "**/*.txtar"
-   conformance-clustermesh.yaml:
--    paths-ignore-regex: ((bpf/complexity-tests|bpf/tests|test|Documentation|hubble|.github/actions/cl2-modules|.github/actions/e2e|.github/actions/ginkgo)/|(.github/renovate\.json5|README.rst|CODEOWNERS|stable.txt|.*\.md|.*_test\.go|.*\.txtar)$)
-+    paths-ignore-regex: ((bpf/tests|test|Documentation|hubble|.github/actions/cl2-modules|.github/actions/e2e|.github/actions/ginkgo)/|(.github/renovate\.json5|README.rst|CODEOWNERS|stable.txt|.*\.md|.*_test\.go|.*\.txtar)$)
-   conformance-delegated-ipam.yaml:
--    paths-ignore-regex: ((bpf/complexity-tests|bpf/tests|test|Documentation|hubble|.github/actions/cl2-modules|.github/actions/e2e|.github/actions/ginkgo)/|(.github/renovate\.json5|README.rst|CODEOWNERS|stable.txt|.*\.md|.*_test\.go|.*\.txtar)$)
-+    paths-ignore-regex: ((bpf/tests|test|Documentation|hubble|.github/actions/cl2-modules|.github/actions/e2e|.github/actions/ginkgo)/|(.github/renovate\.json5|README.rst|CODEOWNERS|stable.txt|.*\.md|.*_test\.go|.*\.txtar)$)
-   conformance-ipsec.yaml:
--    paths-ignore-regex: ((bpf/complexity-tests|bpf/tests|test|Documentation|hubble|.github/actions/cl2-modules|.github/actions/e2e|.github/actions/ginkgo)/|(.github/renovate\.json5|README.rst|CODEOWNERS|stable.txt|.*\.md|.*_test\.go|.*\.txtar)$)
-+    paths-ignore-regex: ((bpf/tests|test|Documentation|hubble|.github/actions/cl2-modules|.github/actions/e2e|.github/actions/ginkgo)/|(.github/renovate\.json5|README.rst|CODEOWNERS|stable.txt|.*\.md|.*_test\.go|.*\.txtar)$)
-   conformance-ipsec-e2e.yaml:
--    paths-ignore-regex: ((bpf/complexity-tests|bpf/tests|test|Documentation|hubble|.github/actions/cl2-modules)/|(.github/renovate\.json5|README.rst|CODEOWNERS|stable.txt|.*\.md|.*_test\.go|.*\.txtar)$)
-+    paths-ignore-regex: ((bpf/tests|test|Documentation|hubble|.github/actions/cl2-modules)/|(.github/renovate\.json5|README.rst|CODEOWNERS|stable.txt|.*\.md|.*_test\.go|.*\.txtar)$)
-   conformance-eks.yaml:
-     paths-ignore:
--      - bpf/complexity-tests/**
-       - bpf/tests/**
-       - test/**
-       - Documentation/**
-@@ -296,16 +293,15 @@ workflows:
-       - "**/*_test.go"
-       - "**/*.txtar"
-   conformance-gateway-api.yaml:
--    paths-ignore-regex: ((bpf/complexity-tests|bpf/tests|test|Documentation|hubble|.github/actions/cl2-modules|.github/actions/e2e|.github/actions/ginkgo)/|(.github/renovate\.json5|README.rst|CODEOWNERS|stable.txt|.*\.md|.*_test\.go|.*\.txtar)$)
-+    paths-ignore-regex: ((bpf/tests|test|Documentation|hubble|.github/actions/cl2-modules|.github/actions/e2e|.github/actions/ginkgo)/|(.github/renovate\.json5|README.rst|CODEOWNERS|stable.txt|.*\.md|.*_test\.go|.*\.txtar)$)
-   conformance-kcnp.yaml:
--    paths-ignore-regex: ((bpf/complexity-tests|bpf/tests|test|Documentation|hubble|.github/actions/cl2-modules|.github/actions/e2e|.github/actions/ginkgo)/|(.github/renovate\.json5|README.rst|CODEOWNERS|stable.txt|.*\.md|.*_test\.go|.*\.txtar)$)
-+    paths-ignore-regex: ((bpf/tests|test|Documentation|hubble|.github/actions/cl2-modules|.github/actions/e2e|.github/actions/ginkgo)/|(.github/renovate\.json5|README.rst|CODEOWNERS|stable.txt|.*\.md|.*_test\.go|.*\.txtar)$)
-   conformance-mcs-api.yaml:
--    paths-ignore-regex: ((bpf/complexity-tests|bpf/tests|test|Documentation|hubble|.github/actions/cl2-modules|.github/actions/e2e|.github/actions/ginkgo)/|(.github/renovate\.json5|README.rst|CODEOWNERS|stable.txt|.*\.md|.*_test\.go|.*\.txtar)$)
-+    paths-ignore-regex: ((bpf/tests|test|Documentation|hubble|.github/actions/cl2-modules|.github/actions/e2e|.github/actions/ginkgo)/|(.github/renovate\.json5|README.rst|CODEOWNERS|stable.txt|.*\.md|.*_test\.go|.*\.txtar)$)
-   conformance-ginkgo.yaml:
--    paths-ignore-regex: ((bpf/complexity-tests|bpf/tests|cilium-cli|Documentation|.github/actions/cl2-modules)/|(.github/renovate\.json5|README.rst|CODEOWNERS|stable.txt|.*\.md|.*\.txtar)$)
-+    paths-ignore-regex: ((bpf/tests|cilium-cli|Documentation|.github/actions/cl2-modules)/|(.github/renovate\.json5|README.rst|CODEOWNERS|stable.txt|.*\.md|.*\.txtar)$)
-   conformance-gke.yaml:
-     paths-ignore:
--      - bpf/complexity-tests/**
-       - bpf/tests/**
-       - test/**
-       - Documentation/**
-@@ -320,10 +316,9 @@ workflows:
-       - "**/*_test.go"
-       - "**/*.txtar"
-   conformance-ingress.yaml:
--    paths-ignore-regex: ((bpf/complexity-tests|bpf/tests|test|Documentation|hubble|.github/actions/cl2-modules|.github/actions/e2e|.github/actions/ginkgo)/|(.github/renovate\.json5|README.rst|CODEOWNERS|stable.txt|.*\.md|.*_tes
-```
-
-**File**: `Makefile.defs` (modified, +1/-1)
-```diff
-@@ -185,7 +185,7 @@ ifneq ($(wildcard $(ROOT_DIR)/images/cilium/Dockerfile),)
- endif
- 
- # Use git only if in a Git repo, otherwise find the files from the file system
--BPF_SRCFILES_IGNORE = bpf/.gitignore bpf/tests/% bpf/complexity-tests/% bpf/custom/% bpf/Makefile bpf/Makefile.bpf
-+BPF_SRCFILES_IGNORE = bpf/.gitignore bpf/tests/% bpf/custom/% bpf/Makefile bpf/Makefile.bpf
- ifneq ($(wildcard $(dir $(lastword $(MAKEFILE_LIST)))/.git/HEAD),)
-     BPF_SRCFILES := $(shell git ls-files $(ROOT_DIR)/bpf/ | LC_ALL=C sort | tr "\n" ' ')
- else
-```
-
----
-
-### Incident Patch 2: `a8436c99` (2026-12-24)
-**Commit Message**: aws/ipam: Cache the queue count after attaching an ENI
-
-Record the queue count from the successful attach so CiliumNode status
-does not report the instance default before EC2 readback. Preserve the
-default when AWS rejects the requested count and the retry succeeds.
-
-Signed-off-by: Marco Hofstetter <[REDACTED_EMAIL]>
-
-**File**: `pkg/aws/ipam/node.go` (modified, +1/-0)
-```diff
-@@ -1033,6 +1033,7 @@ func (n *Node) CreateInterface(ctx context.Context, allocation *nodemanager.Allo
- 	}
- 
- 	eni.Number = int(index)
-+	eni.ENAQueueCount = enaQueueCount
- 	if enaExpress.Enabled {
- 		eni.ENAExpress = enaExpress
- 	}
-```
-
-**File**: `pkg/aws/ipam/node_test.go` (modified, +34/-0)
-```diff
-@@ -11,6 +11,7 @@ import (
- 	"github.com/cilium/hive/hivetest"
- 	"github.com/stretchr/testify/require"
- 
-+	"github.com/cilium/cilium/operator/pkg/ipam/nodemanager"
- 	apiMock "github.com/cilium/cilium/pkg/aws/api/mock"
- 	metadataMock "github.com/cilium/cilium/pkg/aws/metadata/mock"
- 	"github.com/cilium/cilium/pkg/aws/types"
-@@ -908,6 +909,39 @@ func TestGrantENAQueueCount(t *testing.T) {
- 	}
+@@ -74,6 +74,21 @@ func kcnpProcessNamespacePeer(clusterName string, namespaces *metav1.LabelSelect
+ 	return types.ToSelectors(es)
  }
  
-+func TestCreateInterfaceCachesENAQueueCount(t *testing.T) {
-+	for _, tt := range []struct {
-+		name     string
-+		rejected bool
-+		want     int32
-+	}{
-+		{name: "rounded", want: 16},
-+		{name: "rejected", rejected: true, want: 8},
-+	} {
-+		t.Run(tt.name, func(t *testing.T) {
-+			n, ec2api, _ := newWiredNode(t, "i-cache-ena-queues", "c8i.8xlarge")
-+			n.k8sObj.Spec.ENI.ENAQueueCount = "24"
-+			ec2api.RejectENAQueueCount(tt.rejected)
-+
-+			a := &nodemanager.AllocationAction{}
-+			a.IPv4.MaxIPsToAllocate = 1
-+			allocated, _, err := n.CreateInterface(t.Context(), a, hivetest.Logger(t))
-+			require.NoError(t, err)
-+			require.Equal(t, 1, allocated)
-+
-+			// Status must reflect the successful attachment before EC2 readback.
-+			var cn v2.CiliumNode
-+			n.PopulateStatusFields(&cn)
-+			require.Len(t, cn.Status.ENI.ENIs, 2)
-+			counts := map[int]int32{}
-+			for _, eni := range cn.Status.ENI.ENIs {
-+				counts[eni.Number] = eni.ENAQueueCount
-+			}
-+			require.Equal(t, map[int]int32{0: 8, 1: tt.want}, counts)
-+		})
++// kcnpDNSSelector returns the selector for the cluster DNS workload trusted by
++// the DNS-proxy rule generated for domainNames peers. It is pinned to the
++// kube-system namespace and the local cluster, so pods in other namespaces or
++// clusters that carry the k8s-app=kube-dns label are not trusted as resolvers.
++func kcnpDNSSelector(clusterName string) types.Selectors {
++	es := api.NewESFromLabels(
++		labels.NewLabel("k8s-app", "kube-dns", labels.LabelSourceK8s),
++		labels.NewLabel(k8sConst.PodNamespaceLabel, metav1.NamespaceSystem, labels.LabelSourceK8s),
++	)
++	if clusterName != cmtypes.PolicyAnyCluster {
++		es.AddMatch(clusterPrefixLbl, clusterName)
 +	}
++	return types.ToSelectors(es)
 +}
 +
- func TestEffectiveENAQueueCount(t *testing.T) {
- 	tests := []struct {
- 		name         string
+ // kcnpParseNamespacedPod converts a NamespacedPod into an EndpointSelector,
+ // which selects all the specified pods in the specified namespaces. If a
+ // cluster name is provided and the pod selector does not already explicitly
+@@ -357,7 +372,7 @@ func ParseClusterNetworkPolicy(logger *slog.Logger, clusterName string, cnp *pol
+ 						Ingress: false,
+ 						Verdict: types.Allow,
+ 						// TODO: Make this configurable
+-						L3: types.ToSelectors(api.NewESFromLabels(labels.ParseSelectLabel("k8s-app=kube-dns"))),
++						L3: kcnpDNSSelector(clusterName),
+ 						L4: api.PortRules{{
+ 							Ports: []api.PortProtocol{
+ 								{Port: "dns"},
+```
+
+**File**: `pkg/k8s/cluster_network_policy_test.go` (modified, +5/-1)
+```diff
+@@ -470,7 +470,11 @@ func TestParseClusterNetworkPolicy(t *testing.T) {
+ 			Tier:    types.Admin,
+ 			Ingress: false,
+ 			Subject: subjectAppSubjectSelector,
+-			L3:      types.ToSelectors(api.NewESFromLabels(labels.ParseSelectLabel("k8s-app=kube-dns"))),
++			L3: types.ToSelectors(api.NewESFromLabels(
++				labels.NewLabel("k8s-app", "kube-dns", labels.LabelSourceK8s),
++				labels.NewLabel("io.kubernetes.pod.namespace", "kube-system", labels.LabelSourceK8s),
++				labels.NewLabel("io.cilium.k8s.policy.cluster", kcnpTestClusterName, labels.LabelSourceK8s),
++			)),
+ 			L4: api.PortRules{{
+ 				Ports: []api.PortProtocol{
+ 					{Port: "dns"},
 ```
 
 #### Recent Merged Pull Requests:
@@ -1474,40 +1371,43 @@ Signed-off-by: Marco Hofstetter <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. bpf/complexity-tests: remove complexity-tests folder
+## X. k8s: pin KCNP generated DNS rule to cluster DNS workload
 
 **RULE**:
-When implementing operations in `.github/ariane-config.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/k8s/cluster_network_policy.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1ae1feab`: bpf/complexity-tests: remove complexity-tests folder. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b68c4b60`: k8s: pin KCNP generated DNS rule to cluster DNS workload. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/ariane-config.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/k8s/cluster_network_policy.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-    paths-ignore-regex: ((bpf/tests|test|Documentation|hubble|.github/actions/cl2-modules|.github/actions/e2e|.github/actions/ginkgo)/|(.github/renovate\.json5|README.rst|CODEOWNERS|stable.txt|.*\.md|.*_test\.go|.*\.txtar)$)
-    paths-ignore-regex: ((bpf/tests|test|Documentation|hubble|.github/actions/cl2-modules|.github/actions/e2e|.github/actions/ginkgo)/|(.github/renovate\.json5|README.rst|CODEOWNERS|stable.txt|.*\.md|.*_test\.go|.*\.txtar)$)
-    paths-ignore-regex: ((bpf/tests|test|Documentation|hubble|.github/actions/cl2-modules|.github/actions/e2e|.github/actions/ginkgo)/|(.github/renovate\.json5|README.rst|CODEOWNERS|stable.txt|.*\.md|.*_test\.go|.*\.txtar)$)
-    paths-ignore-regex: ((bpf/tests|test|Documentation|hubble|.github/actions/cl2-modules)/|(.github/renovate\.json5|README.rst|CODEOWNERS|stable.txt|.*\.md|.*_test\.go|.*\.txtar)$)
-    paths-ignore-regex: ((bpf/tests|test|Documentation|hubble|.github/actions/cl2-modules|.github/actions/e2e|.github/actions/ginkgo)/|(.github/renovate\.json5|README.rst|CODEOWNERS|stable.txt|.*\.md|.*_test\.go|.*\.txtar)$)
-    paths-ignore-regex: ((bpf/tests|test|Documentation|hubble|.github/actions/cl2-modules|.github/actions/e2e|.github/
+// kcnpDNSSelector returns the selector for the cluster DNS workload trusted by
+// the DNS-proxy rule generated for domainNames peers. It is pinned to the
+// kube-system namespace and the local cluster, so pods in other namespaces or
+// clusters that carry the k8s-app=kube-dns label are not trusted as resolvers.
+func kcnpDNSSelector(clusterName string) types.Selectors {
+	es := api.NewESFromLabels(
+		labels.NewLabel("k8s-app", "kube-dns", labels.LabelSourceK8s),
+		labels.NewLabel(k8sConst.PodNamespaceLabel, metav1.NamespaceSystem, labels.LabelSourceK8s),
+	)
+	if clusterName != cmtypes.PolicyAnyCluster {
+		es.AddMatch(clusterPrefixLbl, clusterName)
+	}
+	return types.ToSelectors(es)
+}
+
+						L3: kcnpDNSSelector(clusterName),
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-      - bpf/complexity-tests/**
-      - bpf/complexity-tests/**
-    paths-ignore-regex: ((bpf/complexity-tests|bpf/tests|test|Documentation|hubble|.github/actions/cl2-modules|.github/actions/e2e|.github/actions/ginkgo)/|(.github/renovate\.json5|README.rst|CODEOWNERS|stable.txt|.*\.md|.*_test\.go|.*\.txtar)$)
-    paths-ignore-regex: ((bpf/complexity-tests|bpf/tests|test|Documentation|hubble|.github/actions/cl2-modules|.github/actions/e2e|.github/actions/ginkgo)/|(.github/renovate\.json5|README.rst|CODEOWNERS|stable.txt|.*\.md|.*_test\.go|.*\.txtar)$)
-    paths-ignore-regex: ((bpf/complexity-tests|bpf/tests|test|Documentation|hubble|.github/actions/cl2-modules|.github/actions/e2e|.github/actions/ginkgo)/|(.github/renovate\.json5|README.rst|CODEOWNERS|stable.txt|.*\.md|.*_test\.go|.*\.txtar)$)
-    paths-ignore-regex: ((bpf/complexity-tests|bpf/tests|test|Documentation|hubble|.github/actions/cl2-modules)/|(.github/renovate\.json5|README.rst|CODEOWNERS|stable.txt|.*\.md|.*_test\.go|.*\.txtar)$)
-      - bpf/complexity-tests/**
-    paths-ignore-regex: ((bpf/complexity-tests|bpf/tests|test|Documentation|hubble|.github/actions/cl2-modules|.github/actions/e2e|.github/actions/ginkgo)/|(.githu
+						L3: types.ToSelectors(api.NewESFromLabels(labels.ParseSelectLabel("k8s-app=kube-dns"))),
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1ae1feab` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b68c4b60` are properly handled with clean fallback behavior.

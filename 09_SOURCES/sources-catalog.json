@@ -3343,10 +3343,10 @@
     "repository": "cilium/cilium",
     "platform": "github",
     "sourceUrl": "https://github.com/cilium/cilium",
-    "sourceVersion": "1ae1feab",
+    "sourceVersion": "b68c4b60",
     "license": "Apache-2.0",
-    "contentHash": "cfa2d4a2abedaf0d62c5775441c9a91dbabb69a9ccbb3e2b1d6773932051e8e1",
-    "lastHarvestedAt": "2026-12-30T21:04:22.625Z",
+    "contentHash": "3b904da21efe54e07c2a5fc8b7969154c0e69bc103ccb60a4cec7b2fae72d867",
+    "lastHarvestedAt": "2026-12-31T05:01:33.382Z",
     "learningId": "learn-github-cilium-cilium"
   },
   "seekstorm-seekstorm": {
@@ -12135,8 +12135,8 @@
     "sourceUrl": "https://huggingface.co/NousResearch/Arete-27B",
     "sourceVersion": "hf-nousresearch-arete-27b",
     "license": "Open-Source",
-    "contentHash": "71b680239953ff79627f1b852048d85685d0f1465bea38123163a76fe1083b3c",
-    "lastHarvestedAt": "2026-12-23T00:31:11.161Z",
+    "contentHash": "0c707a6542d36349500bef4bf64ee7626d518361c12a36c223a10a467a93f2f0",
+    "lastHarvestedAt": "2026-12-31T05:01:20.288Z",
     "learningId": "learn-huggingface-nousresearch-arete-27b"
   },
   "hf-viggle-viggle-remake": {
