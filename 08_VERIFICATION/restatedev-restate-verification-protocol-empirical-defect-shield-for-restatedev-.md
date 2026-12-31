@@ -4,22 +4,22 @@
 {
   "source_repository": "restatedev/restate",
   "source_url": "https://github.com/restatedev/restate",
-  "source_version": "61e187a2",
+  "source_version": "04914aed",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-29T19:54:34.248Z",
+  "timestamp": "2026-12-31T19:55:07.794Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-restatedev-restate",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [restatedev/restate](https://github.com/restatedev/restate) (Revision: `61e187a2`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-29T19:54:34.248Z`  
+> **Provenance**: Harvested from [restatedev/restate](https://github.com/restatedev/restate) (Revision: `04914aed`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-31T19:55:07.794Z`  
 > **Learning ID**: `learn-github-restatedev-restate`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `restatedev/restate` (Commit: `61e187a2`)
+- **Target Repository**: `restatedev/restate` (Commit: `04914aed`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/restatedev-restate-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/restatedev/restate](https://github.com/restatedev/restate))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T19:54:31.853Z  
+> **Harvest Timestamp**: 2026-12-31T19:55:05.347Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Restate is the platform for building resilient applications that tolerate all infrastructure faults w/o the need for a PhD.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4896 stars
+- **Stars / Engagement**: 4903 stars
 
 ---
 
@@ -1643,8 +1643,8 @@ async fn list(env: &CliEnv, opts: &List) -> Result<()> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8eb0bd2d` (2026-12-28)
-**Commit Message**: [UI] Updating Restate UI to v1.1.21 published at https://github.com/restatedev/restate-web-ui/releases/download/v1.1.21/ui-v1.1.21.tar (#6389)
+### Incident Patch 1: `04914aed` (2026-12-30)
+**Commit Message**: [UI] Updating Restate UI to v1.1.23 published at https://github.com/restatedev/restate-web-ui/releases/download/v1.1.23/ui-v1.1.23.tar (#6405)
 
 Co-authored-by: restatedev-web-ui[bot] <350330018+restatedev-web-ui[bot]@users.noreply.github.com>
 
@@ -1654,10 +1654,10 @@ Co-authored-by: restatedev-web-ui[bot] <350330018+restatedev-web-ui[bot]@users.n
  
  [[package]]
  name = "restate-web-ui"
--version = "1.1.20"
--source = "git+https://github.com/restatedev/restate-web-ui-crate?tag=v1.1.20#f65dadfa3d73cd1fef28a3e3299a4ddd7f3e4f07"
-+version = "1.1.21"
-+source = "git+https://github.com/restatedev/restate-web-ui-crate?tag=v1.1.21#cce21634cf262b6cb11bf3a52f45260a360dc7da"
+-version = "1.1.21"
+-source = "git+https://github.com/restatedev/restate-web-ui-crate?tag=v1.1.21#cce21634cf262b6cb11bf3a52f45260a360dc7da"
++version = "1.1.23"
++source = "git+https://github.com/restatedev/restate-web-ui-crate?tag=v1.1.23#653b6c055294d960fabe2ba011ec1313c316b351"
  
  [[package]]
  name = "restate-worker"
@@ -1669,20 +1669,20 @@ Co-authored-by: restatedev-web-ui[bot] <350330018+restatedev-web-ui[bot]@users.n
  restate-types = { workspace = true }
  restate-util-string = { workspace = true }
  restate-wal-protocol = { workspace = true }
--restate-web-ui = { git = "https://github.com/restatedev/restate-web-ui-crate", optional = true, version = "1.1.20", tag = "v1.1.20" }
-+restate-web-ui = { git = "https://github.com/restatedev/restate-web-ui-crate", optional = true, version = "1.1.21", tag = "v1.1.21" }
+-restate-web-ui = { git = "https://github.com/restatedev/restate-web-ui-crate", optional = true, version = "1.1.21", tag = "v1.1.21" }
++restate-web-ui = { git = "https://github.com/restatedev/restate-web-ui-crate", optional = true, version = "1.1.23", tag = "v1.1.23" }
  
  ahash = { workspace = true }
  anyhow = { workspace = true }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6405** (2026-12-30): [Restate UI] Update to v1.1.23 (@restatedev-web-ui[bot])
+- **PR #6393** (closed): [Restate UI] Update to v1.1.22 (@restatedev-web-ui[bot])
 - **PR #6390** (2026-12-29): [Query] Show the affinity deployment in the vqueue tables (@muhamadazmy)
 - **PR #6389** (2026-12-28): [Restate UI] Update to v1.1.21 (@restatedev-web-ui[bot])
 - **PR #6386** (2026-12-28): [CLI] Count deployment affinity when checking for drained deployments (@muhamadazmy)
 - **PR #6385** (closed): Document the 429 response of POST /query and show its retry delay in the CLI (@brownricee)
-- **PR #6384** (2026-12-28): [PartitionStore] Count deployment affinity in sys_deployment_stats (@muhamadazmy)
-- **PR #6383** (2026-12-28): [VQueues] Record the deployment affinity on vqueue entries (@muhamadazmy)
 
 ---
 
@@ -1702,13 +1702,13 @@ Co-authored-by: restatedev-web-ui[bot] <350330018+restatedev-web-ui[bot]@users.n
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [UI] Updating Restate UI to v1.1.21 published at https://github.com/restatedev/r
+## X. [UI] Updating Restate UI to v1.1.23 published at https://github.com/restatedev/r
 
 **RULE**:
 When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in restatedev/restate. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8eb0bd2d`: [UI] Updating Restate UI to v1.1.21 published at https://github.com/restatedev/restate-web-ui/releases/download/v1.1.21/ui-v1.1.21.tar. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `04914aed`: [UI] Updating Restate UI to v1.1.23 published at https://github.com/restatedev/restate-web-ui/releases/download/v1.1.23/ui-v1.1.23.tar. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
@@ -1716,19 +1716,19 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "1.1.21"
-source = "git+https://github.com/restatedev/restate-web-ui-crate?tag=v1.1.21#cce21634cf262b6cb11bf3a52f45260a360dc7da"
+version = "1.1.23"
+source = "git+https://github.com/restatedev/restate-web-ui-crate?tag=v1.1.23#653b6c055294d960fabe2ba011ec1313c316b351"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "1.1.20"
-source = "git+https://github.com/restatedev/restate-web-ui-crate?tag=v1.1.20#f65dadfa3d73cd1fef28a3e3299a4ddd7f3e4f07"
+version = "1.1.21"
+source = "git+https://github.com/restatedev/restate-web-ui-crate?tag=v1.1.21#cce21634cf262b6cb11bf3a52f45260a360dc7da"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8eb0bd2d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `04914aed` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

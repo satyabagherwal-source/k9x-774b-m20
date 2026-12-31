@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T19:41:00.358Z",
-  "total_records": 5121,
+  "last_updated": "2026-12-31T19:55:57.307Z",
+  "total_records": 5122,
   "domains": {
     "A": {
       "total": 66,
@@ -1785,7 +1785,7 @@
       ]
     },
     "F": {
-      "total": 256,
+      "total": 257,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -2042,7 +2042,8 @@
         "domain_intelligence-design-intelligence-aloxaf-silicon-core-invariants",
         "domain_intelligence-design-intelligence-aloxaf-silicon-learnings-core-invariants",
         "DOM-F-63728AE0",
-        "DOM-F-3C3E62FD"
+        "DOM-F-3C3E62FD",
+        "DOM-F-DA4D570D"
       ]
     },
     "G": {
@@ -16579,8 +16580,8 @@
       "title": "Architecture Intelligence: restatedev/restate Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-restatedev-restate-architecture-intelligence-restatedev-restate-core-invariants.md",
       "repository": "restatedev/restate",
-      "content_hash": "6bf5d67b688b6c69c0b91fa1a38ab69b7d0cc6b0bdd9414bd21537b1a0a41344",
-      "created_at": "2026-12-29T19:54:34.639Z"
+      "content_hash": "aa529e711f9c922ea84405830f9dc0b66799d3f1ecc7c913e6babab0f9db0ff8",
+      "created_at": "2026-12-31T19:55:08.205Z"
     },
     "DOM-H-948029CF": {
       "record_id": "DOM-H-948029CF",
@@ -16656,8 +16657,8 @@
       "title": "Architecture Intelligence: restatedev-restate-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-restatedev-restate-learnings-architecture-intelligence-restatedev-restate-learni.md",
       "repository": "restatedev-restate-learnings",
-      "content_hash": "035034663c27c77debc522fb9825f8d5ca7fd2f329e6571d8c49427c26d420dd",
-      "created_at": "2026-12-29T19:55:28.074Z"
+      "content_hash": "86406772f10be04824c66a1b2c62a45d71659d02c21b02c81a7e4e9b9ed3b900",
+      "created_at": "2026-12-31T19:55:54.213Z"
     },
     "DOM-H-C33FF226": {
       "record_id": "DOM-H-C33FF226",
@@ -34583,8 +34584,8 @@
       "title": "Research & Knowledge Intelligence: briaai/RMBG-3.0 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-briaai-rmbg-3-0-research-knowledge-intelligence-briaai-rmbg-3-0-core-invarian.md",
       "repository": "briaai/RMBG-3.0",
-      "content_hash": "ce71cf13fd8500c9d327616f7f7f066ac8f58b3bca21e9554c99b3f13328e028",
-      "created_at": "2026-12-23T14:10:22.563Z"
+      "content_hash": "c5f78015c8810c6d17fb7b513bd4d2dac06125161739181ca7740b2f273bc9ba",
+      "created_at": "2026-12-31T19:55:05.176Z"
     },
     "DOM-D-EE4276B2": {
       "record_id": "DOM-D-EE4276B2",
@@ -34634,8 +34635,8 @@
       "title": "Research & Knowledge Intelligence: hf-briaai-rmbg-3.0-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-briaai-rmbg-3-0-learnings-research-knowledge-intelligence-hf-briaai-rmbg-3-0-.md",
       "repository": "hf-briaai-rmbg-3.0-learnings",
-      "content_hash": "9bfd9744d89ba753331e70469462c1ca5620145afe577082336e65c64c27335d",
-      "created_at": "2026-12-23T14:10:33.196Z"
+      "content_hash": "820f0638ba4dc7bcd5278545de663b512564a1f6858ff5ef7bf739a509838e21",
+      "created_at": "2026-12-31T19:55:55.638Z"
     },
     "DOM-L-902F756C": {
       "record_id": "DOM-L-902F756C",
@@ -35810,8 +35811,8 @@
       "title": "Technical Construction Intelligence: onejs/one Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-onejs-one-technical-construction-intelligence-onejs-one-core-invariants.md",
       "repository": "onejs/one",
-      "content_hash": "348e2bd86bd0f73e9df342e71c7f2df49247916f127bbea5c8bce1c1f63d27d7",
-      "created_at": "2026-12-24T19:37:17.452Z"
+      "content_hash": "2354ee1c19722eb72de3c2db753652af14546a8efa58435c0fc70d0bfca138c0",
+      "created_at": "2026-12-31T19:55:14.035Z"
     },
     "domain_intelligence-technical-construction-intelligence-onejs-one-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onejs-one-learnings-core-invariants",
@@ -35819,8 +35820,8 @@
       "title": "Technical Construction Intelligence: onejs-one-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-onejs-one-learnings-technical-construction-intelligence-onejs-one-learnings-core.md",
       "repository": "onejs-one-learnings",
-      "content_hash": "efbe5edbc81565be7584c64e37e542310f669aee27333adced9de6c603dec55c",
-      "created_at": "2026-12-24T19:37:32.962Z"
+      "content_hash": "823df03ed8f1439ba8695e4732db4a79c2c71ea10db09b39e5ed5a70dcecc10f",
+      "created_at": "2026-12-31T19:55:57.307Z"
     },
     "domain_intelligence-quality-verification-intelligence-duckdb-duckdb-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-duckdb-duckdb-core-invariants",
@@ -93583,6 +93584,48 @@
       "repository": "topgrade-rs-topgrade-learnings",
       "content_hash": "f8485030fe6812d31c11bcf48f06fe06bf1e613e1eee5e9da1708a513044da3b",
       "created_at": "2026-12-31T19:25:18.389Z"
+    },
+    "DOM-F-DA4D570D": {
+      "record_id": "DOM-F-DA4D570D",
+      "domain_letter": "F",
+      "domain_id": "design",
+      "domain_name": "Design Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "[UI] Updating Restate UI to v1.1.23 published at https://github.com/restatedev/r",
+      "content": "When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in restatedev/restate. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "50502a72320840b5505f0fa512abaa5bc067060e1cac529711dbe7ebbbffd052",
+      "summary": "Prevents defects observed in production commit `04914aed`: [UI] Updating Restate UI to v1.1.23 published at https://github.com/restatedev/re -> When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concur",
+      "provenance": {
+        "source_uri": "project://restatedev-restate/restatedev-restate-learnings.md",
+        "source_version": "04914aed",
+        "observed_at": "2026-12-31T19:55:05.352Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (restatedev-restate)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of restatedev-restate"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-31T19:55:51.287Z"
     }
   }
 }

@@ -23201,3 +23201,7 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `85c26cb9` | Multi-dimensional audit evidence | 2026-12-31T19:25:10.914Z |
 | `learn-huggingface-kormo-vl-kormo-web-11b` | `https://huggingface.co/KORMo-VL/KORMo-Web-11B` | `hf-kormo-v` | Multi-dimensional audit evidence | 2026-12-31T19:40:30.836Z |
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `b5f03be9` | Multi-dimensional audit evidence | 2026-12-31T19:40:49.489Z |
+| `learn-huggingface-briaai-rmbg-3-0` | `https://huggingface.co/briaai/RMBG-3.0` | `hf-briaai-` | Multi-dimensional audit evidence | 2026-12-31T19:55:04.758Z |
+| `learn-github-restatedev-restate` | `https://github.com/restatedev/restate` | `04914aed` | Multi-dimensional audit evidence | 2026-12-31T19:55:07.381Z |
+| `learn-github-onejs-one` | `https://github.com/onejs/one` | `d4c412ab` | Multi-dimensional audit evidence | 2026-12-31T19:55:13.077Z |
+| `learn-dom-f-da4d570d` | `project://restatedev-restate` | `04914aed` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/restatedev-restate-learnings.md` | 2026-12-31T19:55:51.365Z |

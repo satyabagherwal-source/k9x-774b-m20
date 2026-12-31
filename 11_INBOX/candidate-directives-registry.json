@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T19:40:59.818Z",
+  "last_updated": "2026-12-31T19:55:56.874Z",
   "directives": [
     {
       "id": "CD-001",
@@ -211257,6 +211257,37 @@
       "source_repo": "zvec-ai-zvec-grep",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-FBF334-graph-clear-rebuild-stale-names-and-skip.md",
+      "staged_date": "2026-12-31"
+    },
+    {
+      "id": "CD-HS8D",
+      "directive_title": "[UI] Updating Restate UI to v1.1.23 published at https://github.com/restatedev/r",
+      "source_repo": "restatedev-restate-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-HS8D-ui-updating-restate-ui-to-v1-1-23-published-at-https-github-com-restatedev-r.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-31",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-HUMH",
+      "directive_title": "Empirical Invariant Guard in guides-android-apis.mdx",
+      "source_repo": "onejs-one-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-HUMH-empirical-invariant-guard-in-guides-android-apis-mdx.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-31",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-7E315A",
+      "directive_title": "Empirical Invariant Guard in guides-android-apis.mdx",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "onejs-one",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-7E315A-empirical-invariant-guard-in-guides-andr.md",
       "staged_date": "2026-12-31"
     }
   ]

@@ -6923,10 +6923,10 @@
     "repository": "onejs/one",
     "platform": "github",
     "sourceUrl": "https://github.com/onejs/one",
-    "sourceVersion": "91fae410",
+    "sourceVersion": "d4c412ab",
     "license": "MIT",
-    "contentHash": "06f40ff96e1c43646e07473767b282d5890189ed3d5e307f953d4fc13642d68e",
-    "lastHarvestedAt": "2026-12-27T18:33:26.675Z",
+    "contentHash": "1af02965ee89c74c88958b745f19215f733bfea9edc8b8f1d8d6b6bb46943263",
+    "lastHarvestedAt": "2026-12-31T19:55:13.077Z",
     "learningId": "learn-github-onejs-one"
   },
   "influxdata-influxdb": {
@@ -6983,10 +6983,10 @@
     "repository": "restatedev/restate",
     "platform": "github",
     "sourceUrl": "https://github.com/restatedev/restate",
-    "sourceVersion": "61e187a2",
+    "sourceVersion": "04914aed",
     "license": "NOASSERTION",
-    "contentHash": "55c1ee81aaf83f9b2fdc92a8cdf33ee6328425745e145afeebd2ac4d448cdb20",
-    "lastHarvestedAt": "2026-12-29T19:54:33.848Z",
+    "contentHash": "acc35775013c03601c77095fca5e74f6c637aa45c2763c46b743148809f918f6",
+    "lastHarvestedAt": "2026-12-31T19:55:07.381Z",
     "learningId": "learn-github-restatedev-restate"
   },
   "kong-kubernetes-ingress-controller": {
@@ -12895,8 +12895,8 @@
     "sourceUrl": "https://huggingface.co/briaai/RMBG-3.0",
     "sourceVersion": "hf-briaai-rmbg-3.0",
     "license": "Open-Source",
-    "contentHash": "7470129a609fb484ed96b200960c5584a705b23bf756267b3554b3be8cbb0089",
-    "lastHarvestedAt": "2026-12-23T14:10:22.108Z",
+    "contentHash": "68a72e5d1ccbce28176fb8b6f4f950ba1debab40428e2807be4ee3f35ca8c639",
+    "lastHarvestedAt": "2026-12-31T19:55:04.758Z",
     "learningId": "learn-huggingface-briaai-rmbg-3-0"
   },
   "hf-huggingfacetb-smolvlm2-256m-video-instruct": {

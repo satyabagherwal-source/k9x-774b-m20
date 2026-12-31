@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T19:41:01.686Z",
+  "last_updated": "2026-12-31T19:55:58.382Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-31T12:47:50.532Z",
@@ -238,7 +238,7 @@
       "staged_for_review": 1
     },
     "onejs-one-learnings.md": {
-      "processed_at": "2026-12-27T18:33:31.410Z",
+      "processed_at": "2026-12-31T19:55:56.120Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1273,7 +1273,7 @@
       "staged_for_review": 1
     },
     "restatedev-restate-learnings.md": {
-      "processed_at": "2026-12-29T19:55:23.807Z",
+      "processed_at": "2026-12-31T19:55:51.365Z",
       "promoted_canonical": 1,
       "staged_for_review": 0
     },
@@ -3443,7 +3443,7 @@
       "staged_for_review": 1
     },
     "hf-briaai-rmbg-3.0-learnings.md": {
-      "processed_at": "2026-12-23T14:10:32.736Z",
+      "processed_at": "2026-12-31T19:55:55.008Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5563,7 +5563,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 15135,
-  "total_canonical_promoted": 1316,
-  "total_staged_for_review": 11223
+  "total_dossiers_evaluated": 15138,
+  "total_canonical_promoted": 1317,
+  "total_staged_for_review": 11224
 }

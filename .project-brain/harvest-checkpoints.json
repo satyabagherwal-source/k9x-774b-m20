@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-31T19:40:49.501Z",
+  "last_updated": "2026-12-31T19:55:13.219Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10446,14 +10446,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-onejs-one",
-      "content_hash": "06f40ff96e1c43646e07473767b282d5890189ed3d5e307f953d4fc13642d68e",
-      "verified_at": "2026-12-27T18:33:26.686Z",
+      "content_hash": "1af02965ee89c74c88958b745f19215f733bfea9edc8b8f1d8d6b6bb46943263",
+      "verified_at": "2026-12-31T19:55:13.218Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T18:33:26.686Z"
+      "last_updated": "2026-12-31T19:55:13.218Z"
     },
     "influxdata/influxdb": {
       "repository": "influxdata/influxdb",
@@ -10536,14 +10536,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-restatedev-restate",
-      "content_hash": "55c1ee81aaf83f9b2fdc92a8cdf33ee6328425745e145afeebd2ac4d448cdb20",
-      "verified_at": "2026-12-29T19:54:33.856Z",
+      "content_hash": "acc35775013c03601c77095fca5e74f6c637aa45c2763c46b743148809f918f6",
+      "verified_at": "2026-12-31T19:55:07.391Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T19:54:33.856Z"
+      "last_updated": "2026-12-31T19:55:07.391Z"
     },
     "Kong/kubernetes-ingress-controller": {
       "repository": "Kong/kubernetes-ingress-controller",
@@ -19431,14 +19431,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-briaai-rmbg-3-0",
-      "content_hash": "7470129a609fb484ed96b200960c5584a705b23bf756267b3554b3be8cbb0089",
-      "verified_at": "2026-12-23T14:10:22.119Z",
+      "content_hash": "68a72e5d1ccbce28176fb8b6f4f950ba1debab40428e2807be4ee3f35ca8c639",
+      "verified_at": "2026-12-31T19:55:04.768Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T14:10:22.119Z"
+      "last_updated": "2026-12-31T19:55:04.768Z"
     },
     "HuggingFaceTB/SmolVLM2-256M-Video-Instruct": {
       "repository": "HuggingFaceTB/SmolVLM2-256M-Video-Instruct",

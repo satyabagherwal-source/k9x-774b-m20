@@ -23168,3 +23168,7 @@
 | `CYCLE-20261231-EA9O` | `2026-12-31T19:25:10.908Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16831` | Yes (`fe1f2eeb...`) |
 | `CYCLE-20261231-Y01B` | `2026-12-31T19:40:30.767Z` | `KORMo-VL/KORMo-Web-11B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-kormo-vl-kormo-web-11b-learnings.md` | Yes (`3fb03728...`) |
 | `CYCLE-20261231-YEH6` | `2026-12-31T19:40:49.482Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16832` | Yes (`e6a1fbae...`) |
+| `CYCLE-20261231-GQEN` | `2026-12-31T19:55:04.751Z` | `briaai/RMBG-3.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-briaai-rmbg-3.0-learnings.md` | Yes (`68a72e5d...`) |
+| `CYCLE-20261231-GSFJ` | `2026-12-31T19:55:07.375Z` | `restatedev/restate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16833` | Yes (`acc35775...`) |
+| `CYCLE-20261231-GWTQ` | `2026-12-31T19:55:13.070Z` | `onejs/one` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/onejs-one-learnings.md` | Yes (`1af02965...`) |
+| `CYCLE-2026-12-31-PROJ-EVOLVE` | `2026-12-31T19:55:51.365Z` | `restatedev-restate` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-DA4D570D` [Domain F] | Yes (`50502a72...`) |

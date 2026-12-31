@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-31T19:41:01.265Z",
+  "last_updated": "2026-12-31T19:55:58.046Z",
   "total_verified_learnings": 9461,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43475,
+  "total_items": 43478,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -234264,8 +234264,8 @@
       "slug": "restatedev-restate",
       "platform": "github",
       "source_url": "https://github.com/restatedev/restate",
-      "source_version": "61e187a2",
-      "content_hash": "55c1ee81aaf83f9b2fdc92a8cdf33ee6328425745e145afeebd2ac4d448cdb20",
+      "source_version": "04914aed",
+      "content_hash": "acc35775013c03601c77095fca5e74f6c637aa45c2763c46b743148809f918f6",
       "dossier_path": "07_PROJECT_LEARNING/restatedev-restate-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/restatedev-restate-learnings.md",
       "promoted_rules": [
@@ -234428,6 +234428,11 @@
           "number": 16478,
           "title": "[UI] Updating Restate UI to v1.1.21 published at https://github.com/restatedev/r",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16833,
+          "title": "[UI] Updating Restate UI to v1.1.23 published at https://github.com/restatedev/r",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -234435,7 +234440,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T19:54:33.361Z",
+      "verified_at": "2026-12-31T19:55:06.950Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -234529,10 +234534,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-restatedev-restate-architecture-intelligence-restatedev-restate-core-invariants.md",
       "title": "Architecture Intelligence: restatedev/restate Core Invariants",
       "repository": "restatedev/restate",
-      "source_version": "61e187a2",
-      "content_hash": "6bf5d67b688b6c69c0b91fa1a38ab69b7d0cc6b0bdd9414bd21537b1a0a41344",
+      "source_version": "04914aed",
+      "content_hash": "aa529e711f9c922ea84405830f9dc0b66799d3f1ecc7c913e6babab0f9db0ff8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T19:54:34.639Z"
+      "persisted_at": "2026-12-31T19:55:08.205Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-restatedev-restate": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-restatedev-restate",
@@ -234553,10 +234558,10 @@
       "relative_path": "08_VERIFICATION/restatedev-restate-verification-protocol-empirical-defect-shield-for-restatedev-.md",
       "title": "Verification Protocol: Empirical Defect Shield for restatedev/restate",
       "repository": "restatedev/restate",
-      "source_version": "61e187a2",
-      "content_hash": "37009f6a750748b8e89f569154294322adc59606c5f230239e92ef995bce1d51",
+      "source_version": "04914aed",
+      "content_hash": "90794185d21f8548e21a93aa74d401c8cfa5fc99635ba035879628ce58a06e53",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T19:54:35.164Z"
+      "persisted_at": "2026-12-31T19:55:08.625Z"
     },
     "domain_intelligence-architecture-intelligence-restatedev-restate-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-restatedev-restate-learnings-core-invariants",
@@ -234566,9 +234571,9 @@
       "title": "Architecture Intelligence: restatedev-restate-learnings Core Invariants",
       "repository": "restatedev-restate-learnings",
       "source_version": "HEAD",
-      "content_hash": "035034663c27c77debc522fb9825f8d5ca7fd2f329e6571d8c49427c26d420dd",
+      "content_hash": "86406772f10be04824c66a1b2c62a45d71659d02c21b02c81a7e4e9b9ed3b900",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T19:55:28.074Z"
+      "persisted_at": "2026-12-31T19:55:54.213Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-restatedev-restate-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-restatedev-restate-learnings",
@@ -234590,9 +234595,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for restatedev-restate-learnings",
       "repository": "restatedev-restate-learnings",
       "source_version": "HEAD",
-      "content_hash": "9e73192ab3c40f20b5f8a9b361d8de2b53c9837dda8c22f2afbc1ba20771b6cd",
+      "content_hash": "72cf9bcab9341c8f55f95a08088b51685441e404587bec741d5a3d77ac8bea12",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T19:55:28.440Z"
+      "persisted_at": "2026-12-31T19:55:54.618Z"
     },
     "candidate_directive-dual-ar-state-decoupling-invariant": {
       "item_id": "candidate_directive-dual-ar-state-decoupling-invariant",
@@ -256936,8 +256941,8 @@
       "slug": "onejs-one",
       "platform": "github",
       "source_url": "https://github.com/onejs/one",
-      "source_version": "91fae410",
-      "content_hash": "06f40ff96e1c43646e07473767b282d5890189ed3d5e307f953d4fc13642d68e",
+      "source_version": "d4c412ab",
+      "content_hash": "1af02965ee89c74c88958b745f19215f733bfea9edc8b8f1d8d6b6bb46943263",
       "dossier_path": "07_PROJECT_LEARNING/onejs-one-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/onejs-one-learnings.md",
       "promoted_rules": [
@@ -257002,7 +257007,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T18:33:26.053Z",
+      "verified_at": "2026-12-31T19:55:12.638Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -257056,10 +257061,10 @@
       "relative_path": "08_VERIFICATION/onejs-one-verification-protocol-empirical-defect-shield-for-onejs-one.md",
       "title": "Verification Protocol: Empirical Defect Shield for onejs/one",
       "repository": "onejs/one",
-      "source_version": "91fae410",
-      "content_hash": "3d3ae1d2d86166e29fb9e14a316549d453a481dc4c2fdbe7d6bba596d1de2606",
+      "source_version": "d4c412ab",
+      "content_hash": "6dd56c43d2c676253300ce2fc6c675115139faab03cd81be1f70a99f7883c1a2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T18:33:28.141Z"
+      "persisted_at": "2026-12-31T19:55:14.673Z"
     },
     "learn-github-duckdb-duckdb": {
       "learning_id": "learn-github-duckdb-duckdb",
@@ -257329,9 +257334,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for onejs-one-learnings",
       "repository": "onejs-one-learnings",
       "source_version": "HEAD",
-      "content_hash": "4afc04cb034545642129c0e52af6bc13189841d825263b0ce316cfedacaef079",
+      "content_hash": "77cb0c7ea1397e9e0a3a064db4d04145818d94b56fdaa4a3ab060e43bdd5af55",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T18:33:33.602Z"
+      "persisted_at": "2026-12-31T19:55:58.046Z"
     },
     "domain_intelligence-architecture-intelligence-duckdb-duckdb-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-duckdb-duckdb-learnings-core-invariants",
@@ -320180,7 +320185,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/briaai/RMBG-3.0",
       "source_version": "hf-briaai-rmbg-3.0",
-      "content_hash": "06cdd81fa214c8e857864c7bed31358c8ab1ebc0598e00f416b3bff1d7ecd690",
+      "content_hash": "68a72e5d1ccbce28176fb8b6f4f950ba1debab40428e2807be4ee3f35ca8c639",
       "dossier_path": "07_PROJECT_LEARNING/hf-briaai-rmbg-3.0-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-briaai-rmbg-3.0-learnings.md",
       "promoted_rules": [],
@@ -320189,7 +320194,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T14:33:13.148Z",
+      "verified_at": "2026-12-31T19:55:04.325Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -320206,9 +320211,9 @@
       "title": "Research & Knowledge Intelligence: briaai/RMBG-3.0 Core Invariants",
       "repository": "briaai/RMBG-3.0",
       "source_version": "hf-briaai-rmbg-3.0",
-      "content_hash": "ce71cf13fd8500c9d327616f7f7f066ac8f58b3bca21e9554c99b3f13328e028",
+      "content_hash": "c5f78015c8810c6d17fb7b513bd4d2dac06125161739181ca7740b2f273bc9ba",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T14:10:22.563Z"
+      "persisted_at": "2026-12-31T19:55:05.176Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-briaai-rmbg-3-0-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-briaai-rmbg-3-0-learnings-core-invariants",
@@ -320218,9 +320223,9 @@
       "title": "Research & Knowledge Intelligence: hf-briaai-rmbg-3.0-learnings Core Invariants",
       "repository": "hf-briaai-rmbg-3.0-learnings",
       "source_version": "HEAD",
-      "content_hash": "9bfd9744d89ba753331e70469462c1ca5620145afe577082336e65c64c27335d",
+      "content_hash": "820f0638ba4dc7bcd5278545de663b512564a1f6858ff5ef7bf739a509838e21",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T14:10:33.196Z"
+      "persisted_at": "2026-12-31T19:55:55.638Z"
     },
     "candidate_directive-hosting-bound-per-neighbor-hosting-adverts-and-close-disconnect-race": {
       "item_id": "candidate_directive-hosting-bound-per-neighbor-hosting-adverts-and-close-disconnect-race",
@@ -324325,10 +324330,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-onejs-one-technical-construction-intelligence-onejs-one-core-invariants.md",
       "title": "Technical Construction Intelligence: onejs/one Core Invariants",
       "repository": "onejs/one",
-      "source_version": "52deb8f8",
-      "content_hash": "348e2bd86bd0f73e9df342e71c7f2df49247916f127bbea5c8bce1c1f63d27d7",
+      "source_version": "d4c412ab",
+      "content_hash": "2354ee1c19722eb72de3c2db753652af14546a8efa58435c0fc70d0bfca138c0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T19:37:17.452Z"
+      "persisted_at": "2026-12-31T19:55:14.035Z"
     },
     "rule-9335": {
       "learning_id": "rule-9335",
@@ -324402,9 +324407,9 @@
       "title": "Technical Construction Intelligence: onejs-one-learnings Core Invariants",
       "repository": "onejs-one-learnings",
       "source_version": "HEAD",
-      "content_hash": "efbe5edbc81565be7584c64e37e542310f669aee27333adced9de6c603dec55c",
+      "content_hash": "823df03ed8f1439ba8695e4732db4a79c2c71ea10db09b39e5ed5a70dcecc10f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T19:37:32.962Z"
+      "persisted_at": "2026-12-31T19:55:57.307Z"
     },
     "rule-9337": {
       "learning_id": "rule-9337",
@@ -495703,10 +495708,10 @@
       "relative_path": "03_SKILLS/onejs-one-skill-operational-integration-playbook-for-onejs-one.md",
       "title": "Skill: Operational & Integration Playbook for onejs/one",
       "repository": "onejs/one",
-      "source_version": "24f6d7fd",
-      "content_hash": "a6a077362a917f422b4622c7772f192214bff689b21198316e25b8ad1a067a55",
+      "source_version": "d4c412ab",
+      "content_hash": "f3082a21232920355ba659de45567c1bab44c644900b413aa13bc20276e28e7d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T08:45:33.322Z"
+      "persisted_at": "2026-12-31T19:55:14.380Z"
     },
     "rule-13642": {
       "learning_id": "rule-13642",
@@ -496067,9 +496072,9 @@
       "title": "Skill: Operational & Integration Playbook for onejs-one-learnings",
       "repository": "onejs-one-learnings",
       "source_version": "HEAD",
-      "content_hash": "4a82cd9fa8daeff1b37ebadf7bd4be86f406805ff7d01feebfd271f0fe481d8f",
+      "content_hash": "c08f977e42ac5996e538208c42c71dc4e997019bed44e501dc2fd8c8216a9f72",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T08:49:35.648Z"
+      "persisted_at": "2026-12-31T19:55:57.706Z"
     },
     "agent_contract-agent-contract-opentofu-opentofu-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-opentofu-opentofu-learnings-autonomous-specialist-persona",
@@ -613801,6 +613806,44 @@
       "content_hash": "ce92d8bde93bff59c0d039aa1ca72a6457ee08a73d029c9c61658f2a6b4c2d82",
       "domain_letter": "D",
       "persisted_at": "2026-12-31T19:40:56.748Z"
+    },
+    "rule-16833": {
+      "learning_id": "rule-16833",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16833,
+      "title": "[UI] Updating Restate UI to v1.1.23 published at https://github.com/restatedev/r",
+      "source_url": "https://github.com/restatedev/restate",
+      "source_version": "04914aed",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T19:55:06.950Z"
+    },
+    "candidate_directive-ui-updating-restate-ui-to-v1-1-23-published-at-https-github-com-restatedev-r": {
+      "item_id": "candidate_directive-ui-updating-restate-ui-to-v1-1-23-published-at-https-github-com-restatedev-r",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HS8D-ui-updating-restate-ui-to-v1-1-23-published-at-https-github-com-restatedev-r.md",
+      "title": "[UI] Updating Restate UI to v1.1.23 published at https://github.com/restatedev/r",
+      "repository": "restatedev-restate-learnings",
+      "source_version": "HEAD",
+      "content_hash": "69c3b656474366624e1dd0cbc2c79bc4d91f317cec150a6648ff1f1292cc37a3",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-31T19:55:53.774Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-guides-android-apis-mdx": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-guides-android-apis-mdx",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HUMH-empirical-invariant-guard-in-guides-android-apis-mdx.md",
+      "title": "Empirical Invariant Guard in guides-android-apis.mdx",
+      "repository": "onejs-one-learnings",
+      "source_version": "HEAD",
+      "content_hash": "892f5c33b43db021e3b37add82e0c23e2e7828c4494e51fd2d1473d334e8f4f8",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-31T19:55:56.874Z"
     }
   },
   "ai-builder-brain": {
