@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261229-STVE",
-    "timestamp": "2026-12-29T18:09:10.202Z",
-    "repository": "sveltejs/svelte",
-    "learningId": "learn-github-sveltejs-svelte",
-    "contentHash": "0a67735125cebc5d58518eeb3d438ed84e14bf66e8ccf281b96351ee6237bc86",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-SULO",
-    "timestamp": "2026-12-29T18:09:11.148Z",
-    "repository": "mikelikesdesign/SwiftUI-experiments",
-    "learningId": "learn-github-mikelikesdesign-swiftui-experiments",
-    "contentHash": "f5c63ee363c143b1a31ae79708737139d757185e11601bae863e25c3840ad0f8",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261229-GMRJ",
     "timestamp": "2026-12-29T18:27:40.735Z",
     "repository": "vAPI-Network/vapi-network",
@@ -7490,6 +7460,36 @@
     "repository": "HelixDB/helix-db",
     "learningId": "learn-github-helixdb-helix-db",
     "contentHash": "97a2f16c8590b381e9947813044a54a74037c9879b8df08a49fe8d6efe8bb3f4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-ELF1",
+    "timestamp": "2026-12-31T18:57:25.741Z",
+    "repository": "harness-hub/Qwen3.8-27B-pi-adapted",
+    "learningId": "learn-huggingface-harness-hub-qwen3-8-27b-pi-adapted",
+    "contentHash": "2a385e8b7648e76c210953e7f8ba03bb48d20b825e36571dcc1aa1773e72f0db",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-EWWB",
+    "timestamp": "2026-12-31T18:57:40.619Z",
+    "repository": "trailbaseio/trailbase",
+    "learningId": "learn-github-trailbaseio-trailbase",
+    "contentHash": "7f045dc9ddc2dbdbfad65bb7bf1c9c1321f319e482b728b48b04ddf12f40128b",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-31T18:42:16.056Z",
+  "last_updated": "2026-12-31T18:57:40.637Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -6156,14 +6156,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-trailbaseio-trailbase",
-      "content_hash": "30e1693ac932e8a120f5157ffd2184b4b2772b9793a8f7530974d389ea111c75",
-      "verified_at": "2026-12-17T12:29:48.366Z",
+      "content_hash": "7f045dc9ddc2dbdbfad65bb7bf1c9c1321f319e482b728b48b04ddf12f40128b",
+      "verified_at": "2026-12-31T18:57:40.636Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T12:29:48.366Z"
+      "last_updated": "2026-12-31T18:57:40.636Z"
     },
     "tremorlabs/tremor-npm": {
       "repository": "tremorlabs/tremor-npm",
@@ -19326,14 +19326,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-harness-hub-qwen3-8-27b-pi-adapted",
-      "content_hash": "55b079269b2eef0bb7b0d7be9a6286b3c06ba601064900dc5665e2cc2e9948f1",
-      "verified_at": "2026-12-23T13:05:42.432Z",
+      "content_hash": "2a385e8b7648e76c210953e7f8ba03bb48d20b825e36571dcc1aa1773e72f0db",
+      "verified_at": "2026-12-31T18:57:25.759Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T13:05:42.432Z"
+      "last_updated": "2026-12-31T18:57:25.759Z"
     },
     "apple/FastFrames-L": {
       "repository": "apple/FastFrames-L",

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-31T18:25:43.525Z",
+  "updated_at": "2026-12-31T18:57:47.594Z",
   "stats": {
-    "total_discovered": 25129,
-    "approved_pending_harvest": 23911,
+    "total_discovered": 25131,
+    "approved_pending_harvest": 23913,
     "harvested_count": 0,
     "rejected_count": 1218,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 23882,
+      "COMMUNITY_AND_EXPERT": 23884,
       "OFFICIAL_DOCUMENTATION": 721,
       "STANDARDS_AND_SPECIFICATIONS": 281,
       "ENGINEERING_BLOGS": 16,
@@ -544347,6 +544347,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/materializeinc-materialize-learnings.md",
         "fileName": "materializeinc-materialize-learnings.md"
+      }
+    },
+    "SRC-3106DFEF165A": {
+      "id": "SRC-3106DFEF165A",
+      "url": "https://github.com/rust-lang/rust/issues/161660",
+      "title": "https://github.com/rust-lang/rust/issues/161660",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T18:57:47.141Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/trailbaseio-trailbase-learnings.md",
+        "fileName": "trailbaseio-trailbase-learnings.md"
+      }
+    },
+    "SRC-D84A0260A4E3": {
+      "id": "SRC-D84A0260A4E3",
+      "url": "https://github.com/ignatz/sqlite-vec",
+      "title": "https://github.com/ignatz/sqlite-vec",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T18:57:47.594Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/trailbaseio-trailbase-learnings.md",
+        "fileName": "trailbaseio-trailbase-learnings.md"
       }
     }
   }

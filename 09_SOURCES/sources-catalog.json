@@ -4023,10 +4023,10 @@
     "repository": "trailbaseio/trailbase",
     "platform": "github",
     "sourceUrl": "https://github.com/trailbaseio/trailbase",
-    "sourceVersion": "ae92e5f9",
+    "sourceVersion": "13930959",
     "license": "OSL-3.0",
-    "contentHash": "30e1693ac932e8a120f5157ffd2184b4b2772b9793a8f7530974d389ea111c75",
-    "lastHarvestedAt": "2026-12-17T12:29:48.358Z",
+    "contentHash": "7f045dc9ddc2dbdbfad65bb7bf1c9c1321f319e482b728b48b04ddf12f40128b",
+    "lastHarvestedAt": "2026-12-31T18:57:40.625Z",
     "learningId": "learn-github-trailbaseio-trailbase"
   },
   "tremorlabs-tremor-npm": {
@@ -12825,8 +12825,8 @@
     "sourceUrl": "https://huggingface.co/harness-hub/Qwen3.8-27B-pi-adapted",
     "sourceVersion": "hf-harness-hub-qwen3.8-27b-pi-adapted",
     "license": "Open-Source",
-    "contentHash": "55b079269b2eef0bb7b0d7be9a6286b3c06ba601064900dc5665e2cc2e9948f1",
-    "lastHarvestedAt": "2026-12-23T13:05:42.421Z",
+    "contentHash": "2a385e8b7648e76c210953e7f8ba03bb48d20b825e36571dcc1aa1773e72f0db",
+    "lastHarvestedAt": "2026-12-31T18:57:25.747Z",
     "learningId": "learn-huggingface-harness-hub-qwen3-8-27b-pi-adapted"
   },
   "hf-apple-fastframes-l": {

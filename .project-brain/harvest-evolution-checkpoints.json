@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T18:42:26.673Z",
+  "last_updated": "2026-12-31T18:57:52.804Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-31T12:47:50.532Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-31T17:15:29.843Z",
+      "processed_at": "2026-12-31T18:57:49.714Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -528,7 +528,7 @@
       "staged_for_review": 1
     },
     "trailbaseio-trailbase-learnings.md": {
-      "processed_at": "2026-12-15T00:48:54.512Z",
+      "processed_at": "2026-12-31T18:57:46.584Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3358,7 +3358,7 @@
       "staged_for_review": 1
     },
     "hf-harness-hub-qwen3.8-27b-pi-adapted-learnings.md": {
-      "processed_at": "2026-12-23T13:05:59.681Z",
+      "processed_at": "2026-12-31T18:57:45.398Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5563,7 +5563,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 15123,
+  "total_dossiers_evaluated": 15126,
   "total_canonical_promoted": 1316,
-  "total_staged_for_review": 11215
+  "total_staged_for_review": 11217
 }

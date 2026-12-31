@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-31T18:42:20.522Z",
-    "lastVerified": "2026-12-31T18:42:20.522Z",
+    "lastChecked": "2026-12-31T18:57:45.126Z",
+    "lastVerified": "2026-12-31T18:57:45.126Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -183,8 +183,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-31T17:48:09.993Z",
-    "lastVerified": "2026-12-31T17:48:09.993Z",
+    "lastChecked": "2026-12-31T18:57:36.885Z",
+    "lastVerified": "2026-12-31T18:57:36.885Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -665,8 +665,8 @@
     "officialUrl": "https://github.com/DefGuard/defguard",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-31T09:57:03.821Z",
-    "lastVerified": "2026-12-31T09:57:03.821Z",
+    "lastChecked": "2026-12-31T18:57:31.869Z",
+    "lastVerified": "2026-12-31T18:57:31.869Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-defguard-defguard",
@@ -4320,11 +4320,21 @@
     "lastVerified": "2026-12-31T07:17:27.037Z"
   },
   "trailbaseio-trailbase": {
-    "name": "trailbase",
+    "name": "trailbaseio/trailbase",
     "officialUrl": "https://github.com/trailbaseio/trailbase",
-    "lastChecked": "2026-12-30T05:23:50.974Z",
-    "revisionIdentifier": "ae92e5f9",
-    "lastVerified": "2026-12-30T05:23:50.974Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-31T18:57:38.419Z",
+    "lastVerified": "2026-12-31T18:57:38.419Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-trailbaseio-trailbase",
+    "contentHash": "7f045dc9ddc2dbdbfad65bb7bf1c9c1321f319e482b728b48b04ddf12f40128b",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "aome510-spotify-player": {
     "name": "aome510/spotify-player",
@@ -6508,9 +6518,9 @@
   "kizitonwose-calendar": {
     "name": "Calendar",
     "officialUrl": "https://github.com/kizitonwose/Calendar",
-    "lastChecked": "2026-12-27T16:56:13.383Z",
+    "lastChecked": "2026-12-31T18:57:27.278Z",
     "revisionIdentifier": "c2711b3c",
-    "lastVerified": "2026-12-27T16:56:13.383Z"
+    "lastVerified": "2026-12-31T18:57:27.278Z"
   },
   "databricks-click": {
     "name": "click",
@@ -6570,9 +6580,9 @@
   "open-policy-agent-opa": {
     "name": "opa",
     "officialUrl": "https://github.com/open-policy-agent/opa",
-    "lastChecked": "2026-12-30T08:41:34.363Z",
+    "lastChecked": "2026-12-31T18:57:29.382Z",
     "revisionIdentifier": "229de473",
-    "lastVerified": "2026-12-30T08:41:34.363Z"
+    "lastVerified": "2026-12-31T18:57:29.382Z"
   },
   "mariadb-server": {
     "name": "MariaDB/server",
@@ -6848,9 +6858,9 @@
   "sachaos-viddy": {
     "name": "viddy",
     "officialUrl": "https://github.com/sachaos/viddy",
-    "lastChecked": "2026-12-29T17:54:16.854Z",
+    "lastChecked": "2026-12-31T18:57:21.874Z",
     "revisionIdentifier": "b56efe08",
-    "lastVerified": "2026-12-29T17:54:16.854Z"
+    "lastVerified": "2026-12-31T18:57:21.874Z"
   },
   "hf-zai-org-glm-5.3": {
     "name": "zai-org/GLM-5.3",
@@ -14805,6 +14815,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-moonmath-ai-deepseek-v4-1-flash-1017-uncensored",
     "contentHash": "637a1f29dcba65b2354c6eec3034ed1e34b9ada252abe84bccf1c3eddebf1d30",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-harness-hub-qwen3.8-27b-pi-adapted": {
+    "name": "harness-hub/Qwen3.8-27B-pi-adapted",
+    "officialUrl": "https://huggingface.co/harness-hub/Qwen3.8-27B-pi-adapted",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-31T18:57:24.528Z",
+    "lastVerified": "2026-12-31T18:57:24.528Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-harness-hub-qwen3-8-27b-pi-adapted",
+    "contentHash": "2a385e8b7648e76c210953e7f8ba03bb48d20b825e36571dcc1aa1773e72f0db",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

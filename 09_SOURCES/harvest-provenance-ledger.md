@@ -23191,3 +23191,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-moonmath-ai-deepseek-v4-1-flash-1017-uncensored` | `https://huggingface.co/MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored` | `hf-moonmat` | Multi-dimensional audit evidence | 2026-12-31T18:42:00.805Z |
 | `learn-github-sqldelight-sqldelight` | `https://github.com/sqldelight/sqldelight` | `ad1637c2` | Multi-dimensional audit evidence | 2026-12-31T18:42:08.755Z |
 | `learn-github-helixdb-helix-db` | `https://github.com/HelixDB/helix-db` | `78f183a8` | Multi-dimensional audit evidence | 2026-12-31T18:42:16.043Z |
+| `learn-huggingface-harness-hub-qwen3-8-27b-pi-adapted` | `https://huggingface.co/harness-hub/Qwen3.8-27B-pi-adapted` | `hf-harness` | Multi-dimensional audit evidence | 2026-12-31T18:57:25.747Z |
+| `learn-github-trailbaseio-trailbase` | `https://github.com/trailbaseio/trailbase` | `13930959` | Multi-dimensional audit evidence | 2026-12-31T18:57:40.625Z |

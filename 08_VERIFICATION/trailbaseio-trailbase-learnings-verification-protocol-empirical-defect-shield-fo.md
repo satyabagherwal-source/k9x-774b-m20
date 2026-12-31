@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T00:48:54.982Z",
+  "timestamp": "2026-12-31T18:57:48.011Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-trailbaseio-trailbase-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [trailbaseio-trailbase-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T00:48:54.982Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-31T18:57:48.011Z`  
 > **Learning ID**: `LEARN-EVO-trailbaseio-trailbase-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/trailbaseio-trailbase-learnings.md`  
 > **Source**: github ([https://github.com/trailbaseio/trailbase](https://github.com/trailbaseio/trailbase))  
-> **Source Version**: `3ea899e4`  
+> **Source Version**: `13930959`  
 > **License**: OSL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T00:48:44.773Z  
+> **Timestamp**: 2026-12-31T18:57:38.425Z  
 > **Learning ID**: `learn-github-trailbaseio-trailbase`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/trailbaseio-trailbase-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/trailbaseio/trailbase](https://github.com/trailbaseio/trailbase))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T00:48:44.768Z  
+> **Harvest Timestamp**: 2026-12-31T18:57:38.419Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: An open, sub-millisecond, single-executable Firebase alternative with type-safe APIs, built-in WebAssembly runtime, realtime subscriptions, auth, MCP and admin UI built on Rust, SQLite (PG) & Wasmtime.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 5803 stars
+- **Stars / Engagement**: 5847 stars
 
 ---
 
@@ -973,342 +973,21 @@ pub async fn test_email_handler(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f299c3da` (2026-12-14)
-**Commit Message**: Revert "Update JS deps and ignore security advisories in static website."
+### Incident Patch 1: `f413b204` (2026-12-19)
+**Commit Message**: Update JS dependencies and address security advisories.
 
-This reverts commit fed0b136d1a5df3fd3c1cb860d6917512cfaf39e.
-
-**File**: `client/testfixture/guests/typescript/package.json` (modified, +6/-6)
+**File**: `.github/workflows/audit.yaml` (modified, +1/-1)
 ```diff
-@@ -16,13 +16,13 @@
-     "trailbase-wasm": "workspace:*"
-   },
-   "devDependencies": {
--    "@bytecodealliance/jco": "^1.43.0",
-+    "@bytecodealliance/jco": "^1.42.0",
-     "@eslint/js": "^10.0.1",
--    "@types/node": "^26.6.12",
--    "eslint": "^10.17.0",
--    "prettier": "^3.10.2",
-+    "@types/node": "^26.6.6",
-+    "eslint": "^10.15.0",
-+    "prettier": "^3.10.1",
-     "typescript": "^6.0.3",
--    "typescript-eslint": "^8.75.0",
--    "vite": "^8.4.2"
-+    "typescript-eslint": "^8.73.0",
-+    "vite": "^8.3.8"
-   }
- }
+@@ -38,7 +38,7 @@ jobs:
+ 
+       # Audit JS/TS
+       - uses: ./.github/actions/setup_pnpm
+-      - run: pnpm audit --prod --json
++      - run: pnpm audit --prod --json --audit-level high
+ 
+       # Audit Rust
+       - uses: taiki-e/install-action@v2
 ```
-
-**File**: `crates/assets/js/admin/package.json` (modified, +21/-21)
-```diff
-@@ -20,66 +20,66 @@
-     "@codemirror/lang-sql": "^6.10.0",
-     "@codemirror/language": "^6.13.1",
-     "@codemirror/state": "^6.7.6",
--    "@codemirror/view": "^6.44.3",
-+    "@codemirror/view": "^6.43.15",
-     "@corvu/resizable": "^0.2.5",
--    "@kobalte/core": "^0.13.15",
-+    "@kobalte/core": "^0.13.14",
-     "@kobalte/tailwindcss": "^0.9.0",
--    "@kobalte/utils": "^0.9.3",
-+    "@kobalte/utils": "^0.9.2",
-     "@lezer/highlight": "^1.2.5",
-     "@nanostores/persistent": "^1.3.5",
-     "@nanostores/solid": "^1.1.1",
-     "@panzoom/panzoom": "^4.6.2",
--    "@solid-primitives/memo": "^1.5.4",
-+    "@solid-primitives/memo": "^1.5.1",
-     "@solidjs/router": "^1.0.3",
--    "@tanstack/solid-form": "^1.33.6",
--    "@tanstack/solid-query": "^5.108.7",
-+    "@tanstack/solid-form": "^1.33.5",
-+    "@tanstack/solid-query": "^5.107.2",
-     "@tanstack/solid-table": "^9.3.1",
-     "@tanstack/table-core": "^9.3.1",
-     "@tiledb-inc/wkx": "github:TileDB-Inc/wkx",
--    "chart.js": "^4.6.3",
-+    "chart.js": "^4.6.1",
-     "class-variance-authority": "^0.7.1",
-     "clsx": "^2.1.1",
-     "codemirror": "^6.0.2",
-     "geojson": "^0.5.0",
-     "i18n-iso-countries": "^7.14.0",
-     "long": "^5.3.2",
--    "maplibre-gl": "^6.22.0",
-+    "maplibre-gl": "^6.18.0",
-     "nanostores": "^1.5.5",
-     "rapidoc": "^12.3.0",
-     "solid-icons": "^1.2.0",
--    "solid-js": "^1.9.21",
--    "tailwind-merge": "^3.7.3",
-+    "solid-js": "^1.9.19",
-+    "tailwind-merge": "^3.7.0",
-     "trailbase": "file:../client",
-     "uuid": "^14.0.3"
-   },
-   "devDependencies": {
-     "@eslint/js": "^10.0.1",
--    "@iconify-json/tabler": "^1.2.50",
-+    "@iconify-json/tabler": "^1.2.46",
-     "@solidjs/testing-library": "^0.8.10",
-     "@tailwindcss/typography": "^0.5.20",
-     "@tailwindcss/vite": "^4.3.5",
-     "@testing-library/jest-dom": "^7.0.1",
--    "@testing-library/user-event": "^14.6.15",
-+    "@testing-library/user-event": "^14.6.12",
-     "@types/geojson": "^7946.0.16",
-     "@types/wicg-file-system-access": "^2023.10.7",
--    "autoprefixer": "^10.7.1",
--    "eslint": "^10.17.0",
--    "eslint-plugin-better-tailwindcss": "^4.12.0",
-+    "autoprefixer": "^10.6.2",
-+    "eslint": "^10.15.0",
-+    "eslint-plugin-better-tailwindcss": "^4.11.0",
-     "eslint-plugin-solid": "^0.18.1",
--    "globals": "^17.15.0",
-+    "globals": "^17.14.0",
-     "jsdom": "^30.1.3",
--    "prettier": "^3.10.2",
-+    "prettier": "^3.10.1",
-     "prettier-plugin-tailwindcss": "^0.8.1",
-     "tailwindcss": "^4.3.5",
-     "tailwindcss-animate": "^1.0.7",
-     "trailbase-bindings": "file:../bindings",
--    "ts-proto": "^2.24.3",
-+    "ts-proto": "^2.22.0",
-     "tw-animate-css": "^1.4.0",
-     "typescript": "^6.0.3",
--    "typescript-eslint": "^8.75.0",
--    "vite": "^8.4.2",
-+    "typescript-eslint": "^8.73.0",
-+    "vite": "^8.3.8",
-     "vite-plugin-csp-guard": "^4.0.1",
--    "vite-plugin-solid": "^2.11.17",
-+    "vite-plugin-solid": "^2.11.16",
-     "vite-tsconfig-paths": "6.1.1",
-     "vitest": "^4.1.12"
-   }
-```
-
-**File**: `crates/assets/js/bindings/package.json` (modified, +2/-2)
-```diff
-@@ -8,10 +8,10 @@
-     "build": "barrelize && vite build"
-   },
-   "devDependencies": {
--    "@microsoft/api-extractor": "^7.61.0",
-+    "@microsoft/api-extractor": "^7.60.1",
-     "barrelize": "^1.11.0",
-     "typescript": "=6.0.3",
--    "vite": "^8.4.2",
-+    "vite": "^8.3.8",
-     "vite-plugin-dts": "^5.1.2"
-   }
- }
-```
-
-**File**: `crates/assets/js/client/package.json` (modified, +7/-7)
-```diff
-@@ -42,21 +42,21 @@
-   },
-   "devDependencies": {
-     "@eslint/js": "^10.0.1",
--    "@microsoft/api-extractor": "^7.61.0",
-+    "@microsoft/api-extractor": "^7.60.1",
-     "@types/geojson": "^7946.0.16",
--    "eslint": "^10.17.0",
--    "globals": "^17.15.0",
-+    "eslint": "^10.15.0",
-+    "globals": "^17.14.0",
-     "http-status": "^2.1.0",
-     "jsdom": "^30.1.3",
-     "nano-spawn": "^2.1.0",
-     "oauth2-mock-server": "^8.2.3",
-     "otplib": "^13.6.0",
--    "prettier": "^3.10.2",
--    "tinybench": "^6.2.5",
-+    "prettier": "^3.10.1",
-+    "tinybench": "^6.2.3",
-     "trailbase-bindings": "file:../bindings",
-     "typescript": "^6.0.3",
--    "typescript-eslint": "^8.75.0",
--    "vite": "^8.4.2",
-+    "typescript-eslint": "^8.73.0",
-+    "vite": "^8.3.8",
-     "vite-node": "^6.0.0",
-     "vite-plugin-dts": "^5.1.2",
-     "vitest": "^4.1.12"
-```
-
-**File**: `crates/auth-ui/ui/package.json` (modified, +12/-12)
-```diff
-@@ -15,39 +15,39 @@
-   "dependencies": {
-     "@astrojs/check": "^0.9.12",
-     "@astrojs/solid-js": "^7.1.6",
--    "@kobalte/core": "^0.13.15",
-+    "@kobalte/core": "^0.13.14",
-     "@nanostores/persistent": "^1.3.5",
-     "@nanostores/solid": "^1.1.1",
--    "astro": "^7.5.1",
-+    "astro": "^7.4.12",
-     "astro-icon": "^1.2.0",
-     "class-variance-authority": "^0.7.1",
-     "clsx": "^2.1.1",
-     "nanostores": "^1.5.5",
-     "solid-icons": "^1.2.0",
--    "solid-js": "^1.9.21",
--    "tailwind-merge": "^3.7.3",
-+    "solid-js": "^1.9.19",
-+    "tailwind-merge": "^3.7.0",
-     "tailwindcss-animate": "^1.0.7",
-     "trailbase": "file:../../assets/js/client"
-   },
-   "devDependencies": {
-     "@eslint/js": "^10.0.1",
--    "@iconify-json/tabler": "^1.2.50",
-+    "@iconify-json/tabler": "^1.2.46",
-     "@kobalte/tailwindcss": "^0.9.0",
-     "@tailwindcss/typography": "^0.5.20",
-     "@tailwindcss/vite": "^4.3.5",
--    "eslint": "^10.17.0",
--    "eslint-plugin-astro": "^3.2.3",
--    "eslint-plugin-better-tailwindcss": "^4.12.0",
-+    "eslint": "^10.15.0",
-+    "eslint-plugin-astro": "^3.2.1",
-+    "eslint-plugin-better-tailwindcss": "^4.11.0",
-     "eslint-plugin-solid": "^0.18.1",
--    "globals": "^17.15.0",
--    "prettier": "^3.10.2",
-+    "globals": "^17.14.0",
-+    "prettier": "^3.10.1",
-     "prettier-plugin-astro": "^1.1.2",
-     "prettier-plugin-tailwindcss": "^0.8.1",
--    "sharp": "^0.35.6",
-+    "sharp": "^0.35.5",
-     "tailwindcss": "^4.3.5",
-     "trailbase-bindings": "file:../../assets/js/bindings",
-     "tw-animate-css": "^1.4.0",
-     "typescript": "^6.0.3",
--    "typescript-eslint": "^8.75.0"
-+    "typescript-eslint": "^8.73.0"
-   }
- }
-```
-
-**File**: `docs/examples/record_api_ts/package.json` (modified, +4/-4)
-```diff
-@@ -9,11 +9,11 @@
-   },
-   "devDependencies": {
-     "@eslint/js": "^10.0.1",
--    "@types/node": "^26.6.12",
--    "eslint": "^10.17.0",
--    "prettier": "^3.10.2",
-+    "@types/node": "^26.6.6",
-+    "eslint": "^10.15.0",
-+    "prettier": "^3.10.1",
-     "typescript": "^6.0.3",
--    "typescript-eslint": "^8.75.0",
-+    "typescript-eslint": "^8.73.0",
-     "vitest": "^4.1.12"
-   },
-   "dependencies": {
-```
-
-**File**: `docs/examples/wasm-guest-ts/package.json` (modified, +6/-6)
-```diff
-@@ -16,15 +16,15 @@
-     "trailbase-wasm": "workspace:*"
-   },
-   "devDependencies": {
--    "@bytecodealliance/jco": "^1.43.0",
-+    "@bytecodealliance/jco": "^1.42.0",
-     "@eslint/js": "^10.0.1",
--    "@types/node": "^26.6.12",
-+    "@types/node": "^26.6.6",
-     "commander": "^15.1.0",
--    "eslint": "^10.17.0",
-+    "eslint": "^10.15.0",
-     "nano-spawn": "^2.1.0",
--    "prettier": "^3.10.2",
-+    "prettier": "^3.10.1",
-     "typescript": "^6.0.3",
--    "typescript-eslint": "^8.75.0",
--    "vite": "^8.4.2"
-+    "typescript-eslint": "^8.73.0",
-+    "vite": "^8.3.8"
-   }
- }
-```
-
-**File**: `docs/package.json` (modified, +16/-16)
-```diff
-@@ -14,38 +14,38 @@
-   },
-   "dependencies": {
-     "@astrojs/check": "^0.9.12",
--    "@astrojs/rss": "^4.0.20",
-+    "@astrojs/rss": "^4.0.19",
-     "@astrojs/starlight": "^0.42.11",
-     "@astrojs/starlight-tailwind": "^5.0.0",
--    "@iconify-json/tabler": "^1.2.50",
--    "astro": "^7.5.1",
-+    "@iconify-json/tabler": "^1.2.46",
-+    "astro": "^7.4.12",
-     "astro-icon": "^1.2.0",
--    "chart.js": "^4.6.3",
-+    "chart.js": "^4.6.1",
-     "chartjs-chart-error-bars": "^4.4.5",
-     "chartjs-plugin-deferred": "^2.0.0",
-     "clsx": "^2.1.1",
--    "sharp": "^0.35.6",
--    "solid-js": "^1.9.21",
--    "starlight-links-validator": "^0.27.2",
--    "starlight-openapi": "^0.27.2",
--    "tailwind-merge": "^3.7.3",
-+    "sharp": "^0.35.5",
-+    "solid-js": "^1.9.19",
-+    "starlight-links-validator": "^0.27.0",
-+    "starlight-openapi": "^0.27.1",
-+    "tailwind-merge": "^3.7.0",
-     "tailwindcss": "^4.3.5"
-   },
-   "devDependencies": {
--    "@astrojs/sitemap": "^3.7.8",
-+    "@astrojs/sitemap": "^3.7.5",
-     "@astrojs/solid-js": "^7.1.6",
-     "@eslint/js": "^10.0.1",
-     "@tailwindcss/vite": "^4.3.5",
-     "astro-robots-txt": "^1.0.0",
--    "eslint": "^10.17.0",
--    "eslint-plugin-astro": "^3.2.3",
--    "eslint-plugin-better-tailwindcss": "^4.12.0",
-+    "eslint": "^10.15.0",
-+    "eslint-plugin-astro": "^3.2.1",
-+    "eslint-plugin-better-tailwindcss": "^4.11.0",
-     "eslint-plugin-solid": "^0.18.1",
--    "globals": "^17.15.0",
--    "prettier": "^3.10.2",
-+    "globals": "^17.14.0",
-+    "prettier": "^3.10.1",
-     "prettier-plugin-astro": "^1.1.2",
-     "prettier-plugin-tailwindcss": "^0.8.1",
-     "typescript": "^6.0.3",
--    "typescript-eslint": "^8.75.0"
-+    "typescript-eslint": "^8.73.0"
-   }
- }
-```
-
----
-
-### Incident Patch 2: `fed0b136` (2026-12-13)
-**Commit Message**: Update JS deps and ignore security advisories in static website.
 
 **File**: `client/testfixture/guests/typescript/package.json` (modified, +6/-6)
 ```diff
@@ -1317,31 +996,31 @@ This reverts commit fed0b136d1a5df3fd3c1cb860d6917512cfaf39e.
    },
    "devDependencies": {
 -    "@bytecodealliance/jco": "^1.42.0",
-+    "@bytecodealliance/jco": "^1.43.0",
++    "@bytecodealliance/jco": "^1.44.0",
      "@eslint/js": "^10.0.1",
 -    "@types/node": "^26.6.6",
 -    "eslint": "^10.15.0",
 -    "prettier": "^3.10.1",
 +    "@types/node": "^26.6.12",
 +    "eslint": "^10.17.0",
-+    "prettier": "^3.10.2",
++    "prettier": "^3.10.3",
      "typescript": "^6.0.3",
 -    "typescript-eslint": "^8.73.0",
 -    "vite": "^8.3.8"
-+    "typescript-eslint": "^8.75.0",
-+    "vite": "^8.4.2"
++    "typescript-eslint": "^8.77.0",
++    "vite": "^8.4.6"
    }
  }
 ```
 
-**File**: `crates/assets/js/admin/package.json` (modified, +21/-21)
+**File**: `crates/assets/js/admin/package.json` (modified, +24/-24)
 ```diff
 @@ -20,66 +20,66 @@
      "@codemirror/lang-sql": "^6.10.0",
      "@codemirror/language": "^6.13.1",
      "@codemirror/state": "^6.7.6",
 -    "@codemirror/view": "^6.43.15",
-+    "@codemirror/view": "^6.44.3",
++    "@codemirror/view": "^6.44.5",
      "@corvu/resizable": "^0.2.5",
 -    "@kobalte/core": "^0.13.14",
 +    "@kobalte/core": "^0.13.15",
@@ -1357,13 +1036,15 @@ This reverts commit fed0b136d1a5df3fd3c1cb860d6917512cfaf39e.
      "@solidjs/router": "^1.0.3",
 -    "@tanstack/solid-form": "^1.33.5",
 -    "@tanstack/solid-query": "^5.107.2",
+-    "@tanstack/solid-table": "^9.3.1",
+-    "@tanstack/table-core": "^9.3.1",
 +    "@tanstack/solid-form": "^1.33.6",
-+    "@tanstack/solid-query": "^5.108.7",
-     "@tanstack/solid-table": "^9.3.1",
-     "@tanstack/table-core": "^9.3.1",
++    "@tanstack/solid-query": "^5.108.9",
++    "@tanstack/solid-table": "^9.3.8",
++    "@tanstack/table-core": "^9.3.8",
      "@tiledb-inc/wkx": "github:TileDB-Inc/wkx",
 -    "chart.js": "^4.6.1",
-+    "chart.js": "^4.6.3",
++    "chart.js": "^4.6.4",
      "class-variance-authority": "^0.7.1",
      "clsx": "^2.1.1",
      "codemirror": "^6.0.2",
@@ -1371,7 +1052,7 @@ This reverts commit fed0b136d1a5df3fd3c1cb860d6917512cfaf39e.
      "i18n-iso-countries": "^7.14.0",
      "long": "^5.3.2",
 -    "maplibre-gl": "^6.18.0",
-+    "maplibre-gl": "^6.22.0",
++    "maplibre-gl": "^6.23.1",
      "nanostores": "^1.5.5",
      "rapidoc": "^12.3.0",
      "solid-icons": "^1.2.0",
@@ -1385,7 +1066,7 @@ This reverts commit fed0b136d1a5df3fd3c1cb860d6917512cfaf39e.
    "devDependencies": {
      "@eslint/js": "^10.0.1",
 -    "@iconify-json/tabler": "^1.2.46",
-+    "@iconify-json/tabler": "^1.2.50",
++    "@iconify-json/tabler": "^1.2.54",
      "@solidjs/testing-library": "^0.8.10",
      "@tailwindcss/typography": "^0.5.20",
      "@tailwindcss/vite": "^4.3.5",
@@ -1402,22 +1083,23 @@ This reverts commit fed0b136d1a5df3fd3c1cb860d6917512cfaf39e.
 +    "eslint-plugin-better-tailwindcss": "^4.12.0",
      "eslint-plugin-solid": "^0.18.1",
 -    "globals": "^17.14.0",
-+    "globals": "^17.15.0",
++    "globals": "^17.15.1",
      "jsdom": "^30.1.3",
 -    "prettier": "^3.10.1",
-+    "prettier": "^3.10.2",
++    "prettier": "^3.10.3",
      "prettier-plugin-tailwindcss": "^0.8.1",
      "tailwindcss": "^4.3.5",
      "tailwindcss-animate": "^1.0.7",
      "trailbase-bindings": "file:../bindings",
 -    "ts-proto": "^2.22.0",
-+    "ts-proto": "^2.24.3",
-     "tw-animate-css": "^1.4.0",
+-    "tw-animate-css": "^1.4.0",
++    "ts-proto": "^2.25.7",
++    "tw-animate-css": "^1.5.0",
      "typescript": "^6.0.3",
 -    "typescript-eslint": "^8.73.0",
 -    "vite": "^8.3.8",
-+    "typescript-eslint": "^8.75.0",
-+    "vite": "^8.4.2",
++    "typescript-eslint": "^8.77.0",
++    "vite": "=8.4.6",
      "vite-plugin-csp-guard": "^4.0.1",
 -    "vite-plugin-solid": "^2.11.16",
 +    "vite-plugin-solid": "^2.11.17",
@@ -1426,18 +1108,32 @@ This reverts commit fed0b136d1a5df3fd3c1cb860d6917512cfaf39e.
    }
 ```
 
+**File**: `crates/assets/js/admin/vite.config.mts` (modified, +2/-1)
+```diff
+@@ -44,7 +44,8 @@ export default defineConfig({
+         "child-src": ["'self'", "blob:"],
+       },
+       build: {
+-        sri: true,
++        // TODO: re-enable. Fails with vite v8.4.
++        sri: false,
+       },
+     }),
+   ],
+```
+
 **File**: `crates/assets/js/bindings/package.json` (modified, +2/-2)
 ```diff
-@@ -9,10 +9,10 @@
+@@ -8,10 +8,10 @@
      "build": "barrelize && vite build"
    },
    "devDependencies": {
 -    "@microsoft/api-extractor": "^7.60.1",
-+    "@microsoft/api-extractor": "^7.61.0",
++    "@microsoft/api-extractor": "^7.61.2",
      "barrelize": "^1.11.0",
      "typescript": "=6.0.3",
 -    "vite": "^8.3.8",
-+    "vite": "^8.4.2",
++    "vite": "^8.4.6",
      "vite-plugin-dts": "^5.1.2"
    }
  }
@@ -1450,12 +1146,12 @@ This reverts commit fed0b136d1a5df3fd3c1cb860d6917512cfaf39e.
    "devDependencies": {
      "@eslint/js": "^10.0.1",
 -    "@microsoft/api-extractor": "^7.60.1",
-+    "@microsoft/api-extractor": "^7.61.0",
++    "@microsoft/api-extractor": "^7.61.2",
      "@types/geojson": "^7946.0.16",
 -    "eslint": "^10.15.0",
 -    "globals": "^17.14.0",
 +    "eslint": "^10.17.0",
-+    "globals": "^17.15.0",
++    "globals": "^17.15.1",
      "http-status": "^2.1.0",
      "jsdom": "^30.1.3",
      "nano-spawn": "^2.1.0",
@@ -1463,22 +1159,22 @@ This reverts commit fed0b136d1a5df3fd3c1cb860d6917512cfaf39e.
      "otplib": "^13.6.0",
 -    "prettier": "^3.10.1",
 -    "tinybench": "^6.2.3",
-+    "prettier": "^3.10.2",
-+    "tinybench": "^6.2.5",
++    "prettier": "^3.10.3",
++    "tinybench": "^6.2.6",
      "trailbase-bindings": "file:../bindings",
      "typescript": "^6.0.3",
 -    "typescript-eslint": "^8.73.0",
 -    "vite": "^8.3.8",
-+    "typescript-eslint": "^8.75.0",
-+    "vite": "^8.4.2",
++    "typescript-eslint": "^8.77.0",
++    "vite": "^8.4.6",
      "vite-node": "^6.0.0",
      "vite-plugin-dts": "^5.1.2",
      "vitest": "^4.1.12"
 ```
 
-**File**: `crates/auth-ui/ui/package.json` (modified, +12/-12)
+**File**: `crates/auth-ui/ui/package.json` (modified, +13/-13)
 ```diff
-@@ -15,38 +15,38 @@
+@@ -15,39 +15,39 @@
    "dependencies": {
      "@astrojs/check": "^0.9.12",
      "@astrojs/solid-js": "^7.1.6",
@@ -1487,7 +1183,7 @@ This reverts commit fed0b136d1a5df3fd3c1cb860d6917512cfaf39e.
      "@nanostores/persistent": "^1.3.5",
      "@nanostores/solid": "^1.1.1",
 -    "astro": "^7.4.12",
-+    "astro": "^7.5.1",
++    "astro": "^7.5.3",
      "astro-icon": "^1.2.0",
      "class-variance-authority": "^0.7.1",
      "clsx": "^2.1.1",
@@ -1503,7 +1199,7 @@ This reverts commit fed0b136d1a5df3fd3c1cb860d6917512cfaf39e.
    "devDependencies": {
      "@eslint/js": "^10.0.1",
 -    "@iconify-json/tabler": "^1.2.46",
-+    "@iconify-json/tabler": "^1.2.50",
++    "@iconify-json/tabler": "^1.2.54",
      "@kobalte/tailwindcss": "^0.9.0",
      "@tailwindcss/typography": "^0.5.20",
      "@tailwindcss/vite": "^4.3.5",
@@ -1516,17 +1212,19 @@ This reverts commit fed0b136d1a5df3fd3c1cb860d6917512cfaf39e.
      "eslint-plugin-solid": "^0.18.1",
 -    "globals": "^17.14.0",
 -    "prettier": "^3.10.1",
-+    "globals": "^17.15.0",
-+    "prettier": "^3.10.2",
++    "globals": "^17.15.1",
++    "prettier": "^3.10.3",
      "prettier-plugin-astro": "^1.1.2",
      "prettier-plugin-tailwindcss": "^0.8.1",
 -    "sharp": "^0.35.5",
 +    "sharp": "^0.35.6",
      "tailwindcss": "^4.3.5",
-     "tw-animate-css": "^1.4.0",
+     "trailbase-bindings": "file:../../assets/js/bindings",
+-    "tw-animate-css": "^1.4.0",
++    "tw-animate-css": "^1.5.0",
      "typescript": "^6.0.3",
 -    "typescript-eslint": "^8.73.0"
-+    "typescript-eslint": "^8.75.0"
++    "typescript-eslint": "^8.77.0"
    }
  }
 ```
@@ -1542,157 +1240,373 @@ This reverts commit fed0b136d1a5df3fd3c1cb860d6917512cfaf39e.
 -    "prettier": "^3.10.1",
 +    "@types/node": "^26.6.12",
 +    "eslint": "^10.17.0",
-+    "prettier": "^3.10.2",
++    "prettier": "^3.10.3",
      "typescript": "^6.0.3",
 -    "typescript-eslint": "^8.73.0",
-+    "typescript-eslint": "^8.75.0",
++    "typescript-eslint": "^8.77.0",
      "vitest": "^4.1.12"
    },
    "dependencies": {
 ```
 
-**File**: `docs/examples/wasm-guest-ts/package.json` (modified, +6/-6)
-```diff
-@@ -16,15 +16,15 @@
-     "trailbase-wasm": "workspace:*"
-   },
-   "devDependencies": {
--    "@bytecodealliance/jco": "^1.42.0",
-+    "@bytecodealliance/jco": "^1.43.0",
-     "@eslint/js": "^10.0.1",
--    "@types/node": "^26.6.6",
-+    "@types/node": "^26.6.12",
-     "commander": "^15.1.0",
--    "eslint": "^10.15.0",
-+    "eslint": "^10.17.0",
-     "nano-spawn": "^2.1.0",
--    "prettier": "^3.10.1",
-+    "prettier": "^3.10.2",
-     "typescript": "^6.0.3",
--    "typescript-eslint": "^8.73.0",
--    "vite": "^8.3.8"
-+    "typescript-eslint": "^8.75.0",
-+    "vite": "^8.4.2"
-   }
- }
-```
-
-**File**: `docs/package.json` (modified, +16/-16)
-```diff
-@@ -14,38 +14,38 @@
-   },
-   "dependencies": {
-     "@astrojs/check": "^0.9.12",
--    "@astrojs/rss": "^4.0.19",
-+    "@astrojs/rss": "^4.0.20",
-     "@astrojs/starlight": "^0.42.11",
-     "@astrojs/starlight-tailwind": "^5.0.0",
--    "@iconify-json/tabler": "^1.2.46",
--    "astro": "^7.4.12",
-+    "@iconify-json/tabler": "^1.2.50",
-+    "astro": "^7.5.1",
-     "astro-icon": "^1.2.0",
--    "chart.js": "^4.6.1",
-+    "chart.js": "^4.6.3",
-     "chartjs-chart-error-bars": "^4.4.5",
-     "chartjs-plugin-deferred": "^2.0.0",
-     "clsx": "^2.1.1",
--    "sharp": "^0.35.5",
--    "solid-js": "^1.9.19",
--    "starlight-links-validator": "^0.27.0",
--    "starlight-openapi": "^0.27.1",
--    "tailwind-merge": "^3.7.0",
-+    "sharp": "^0.35.6",
-+    "solid-js": "^1.9.21",
-+    "starlight-links-validator": "^0.27.2",
-+    "starlight-openapi": "^0.27.2",
-+    "tailwind-merge": "^3.7.3",
-     "tailwindcss": "^4.3.5"
-   },
-   "devDependencies": {
--    "@astrojs/sitemap": "^3.7.5",
-+    "@astrojs/sitemap": "^3.7.8",
-     "@astrojs/solid-js": "^7.1.6",
-     "@eslint/js": "^10.0.1",
-     "@tailwindcss/vite": "^4.3.5",
-     "astro-robots-txt": "^1.0.0",
--    "eslint": "^10.15.0",
--    "eslint-plugin-astro": "^3.2.1",
--    "eslint-plugin-better-tailwindcss": "^4.11.0",
-+    "eslint": "^10.17.0",
-+    "eslint-plugin-astro": "^3.2.3",
-+    "eslint-plugin-better-tailwindcss": "^4.12.0",
-     "eslint-plugin-solid": "^0.18.1",
--    "globals": "^17.14.0",
--    "prettier": "^3.10.1",
-+    "globals": "^17.15.0",
-+    "prettier": "^3.10.2",
-     "prettier-plugin-astro": "^1.1.2",
-     "prettier-plugin-tailwindcss": "^0.8.1",
-     "typescript": "^6.0.3",
--    "typescript-eslint": "^8.73.0"
-+    "typescript-eslint": "^8.75.0"
-   }
- }
-```
-
 ---
 
-### Incident Patch 3: `c80ab1e2` (2026-12-14)
-**Commit Message**: Reject re-registrations of TOTP. Requires prior de-registration with current TOTP validation. Reported by Madhava.
+### Incident Patch 2: `0f167828` (2026-12-26)
+**Commit Message**: Update Rust dependencies. Addresses security advisories.
 
-**File**: `crates/core/src/auth/api/totp.rs` (modified, +17/-8)
+**File**: `.github/workflows/release.yml` (modified, +1/-1)
 ```diff
-@@ -116,17 +116,29 @@ pub async fn register_totp_confirm_handler(
-     return Err(AuthError::BadRequest("invalid TOTP code"));
-   }
+@@ -9,7 +9,7 @@ on:
+   workflow_dispatch:
  
--  const UPDATE_QUERY: &str =
--    formatcp!(r#"UPDATE "{USER_TABLE}" SET totp_secret = $1 WHERE id = $2"#);
-+  // IMPORTANT: W/o explicitly checking against a pre-existing totp secrect we require it to be
-+  // null. Otherwise, stolen tokens would be enough to lock out the actual account owner by
-+  // overriding the TOTP secret.
-+  const UPDATE_QUERY: &str = formatcp!(
-+    r#"UPDATE "{USER_TABLE}" SET totp_secret = $1 WHERE id = $2 AND totp_secret IS NULL"#
-+  );
+ env:
+-  TOOLCHAIN_VERSION: 1.98.1
++  TOOLCHAIN_VERSION: 1.101.0
+   CARGO_PROFILE_RELEASE_LTO: "fat"
+   CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "1"
+   PNPM_OFFLINE: "TRUE"
+```
+
+**File**: `.github/workflows/test.yml` (modified, +1/-1)
+```diff
+@@ -14,7 +14,7 @@ on:
  
--  state
-+  let affected_rows = state
-     .user_conn()
-     .execute(
-       UPDATE_QUERY,
-       params!(totp.secret().to_base32(), user.id.into_bytes()),
-     )
-     .await?;
+ env:
+   # Before upgrade check: https://github.com/rust-lang/rust/issues/161660.
+-  TOOLCHAIN_VERSION: 1.97.1
++  TOOLCHAIN_VERSION: 1.101.0
  
-+  if affected_rows == 0 {
-+    return Err(AuthError::Precondition(
-+      "TOTP already registered or user not found",
-+    ));
-+  }
+ permissions:
+   contents: read
+```
+
+**File**: `Cargo.lock` (modified, +251/-237)
+```diff
+@@ -289,7 +289,7 @@ dependencies = [
+  "nom 7.1.3",
+  "num-traits",
+  "rusticata-macros",
+- "thiserror 2.0.21",
++ "thiserror 2.0.24",
+  "time",
+ ]
+ 
+@@ -370,9 +370,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "async-io"
+-version = "2.6.0"
++version = "2.7.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "456b8a8feb6f42d237746d4b3e9a178494627745c3c56c6ea55d92ba50d026fc"
++checksum = "a2e652d45e3db18e801f4895dee115f87caeffee0b3b991606756c2c8a950087"
+ dependencies = [
+  "autocfg",
+  "cfg-if",
+@@ -383,7 +383,7 @@ dependencies = [
+  "polling",
+  "rustix",
+  "slab",
+- "windows-sys 0.61.2",
++ "windows-sys 0.101.0",
+ ]
+ 
+ [[package]]
+@@ -616,9 +616,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "axum-extra"
+-version = "0.12.6"
++version = "0.12.7"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "be44683b41ccb9ab2d23a5230015c9c3c55be97a25e4428366de8873103f7970"
++checksum = "baa5040ae5d1583b2cf3896d51ee508347f57441c3ac507e5eaa67674d026d0f"
+ dependencies = [
+  "axum-core",
+  "bytes",
+@@ -694,6 +694,12 @@ version = "0.5.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "022dfe9eb35f19ebbcb51e0b40a5ab759f46ad60cadf7297e0bd085afb50e076"
+ 
++[[package]]
++name = "base32"
++version = "1.0.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "54ba7e3f7e6b28ab7c850f6f890ecc78e3eb61e8a637a3b9665b9ede37b293e6"
 +
-+  debug_assert_eq!(1, affected_rows);
-+
-   return Ok((StatusCode::OK, "TOTP enabled").into_response());
- }
+ [[package]]
+ name = "base64"
+ version = "0.22.1"
+@@ -801,9 +807,9 @@ dependencies = [
  
-@@ -181,14 +193,11 @@ pub async fn unregister_totp_handler(
-   }
+ [[package]]
+ name = "block-buffer"
+-version = "0.12.2"
++version = "0.12.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b0f73270c90b44a606fe795a9343b4dcdde2ba004e100a2657480afc6c70dfd7"
++checksum = "43e7eabd7bc4da18c621ff9b7b3c6709f373bc4894616cdc37a72d4cf98b5e88"
+ dependencies = [
+  "hybrid-array",
+  "zeroize",
+@@ -873,7 +879,7 @@ dependencies = [
+  "serde_derive",
+  "serde_json",
+  "serde_urlencoded",
+- "thiserror 2.0.21",
++ "thiserror 2.0.24",
+  "time",
+  "tokio",
+  "tokio-stream",
+@@ -909,7 +915,7 @@ dependencies = [
+  "serde_json",
+  "sha2 0.10.9",
+  "shlex",
+- "thiserror 2.0.21",
++ "thiserror 2.0.24",
+ ]
  
-   const UPDATE_QUERY: &str =
--    formatcp!(r#"UPDATE "{USER_TABLE}" SET totp_secret = $1 WHERE id = $2"#);
-+    formatcp!(r#"UPDATE "{USER_TABLE}" SET totp_secret = NULL WHERE id = $1"#);
+ [[package]]
+@@ -930,18 +936,18 @@ dependencies = [
  
-   state
-     .user_conn()
--    .execute(
--      UPDATE_QUERY,
--      params!(Option::<String>::None, user.id.into_bytes()),
--    )
-+    .execute(UPDATE_QUERY, params!(user.id.into_bytes()))
-     .await?;
+ [[package]]
+ name = "bon"
+-version = "3.10.3"
++version = "3.11.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a05442cd7005532d0cfedec676b5b9333d2b4c7c3afabe2b1a9ce2742fbe2ee6"
++checksum = "7ed3b5bb051fa6dea4d3c76a53381fc77e0db320d30da832cdd1d5c1257b2206"
+ dependencies = [
+  "bon-macros",
+ ]
  
-   return Ok((StatusCode::OK, "TOTP disabled").into_response());
+ [[package]]
+ name = "bon-macros"
+-version = "3.10.3"
++version = "3.11.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "93833e97ac7c46ba97045afcf247238c27057538fcf2f06344662ddd5f567be6"
++checksum = "7b8a07831e6b0d9038b116b052b6534bfb96d7a2363c77dcb3a141368bec7b42"
+ dependencies = [
+  "darling",
+  "ident_case",
+@@ -1104,9 +1110,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "cc"
+-version = "1.14.0"
++version = "1.16.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e2c83b047f9bcb5587644e37662f4d130495e397921920a78a9f7508bb9f9fc9"
++checksum = "7739e4728d64ba8d226aaa7b43327ae0f9c96845bd55e846e2611132900b3be4"
+ dependencies = [
+  "find-msvc-tools",
+  "jobserver",
+@@ -1200,11 +1206,11 @@ dependencies = [
+ 
+ [[package]]
+ name = "cipher"
+-version = "0.5.2"
++version = "0.5.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e8cf2a2c93cd704877c0858356ed03480ff301ee950b43f1cbe4573b088bfa6c"
++checksum = "45b4c992923b8e9b6bbf40cbc26a6e531c07c128d8baf2ec9ff67fddbfaf88b5"
+ dependencies = [
+- "block-buffer 0.12.2",
++ "block-buffer 0.12.3",
+  "crypto-common 0.2.2",
+  "inout",
+ ]
+@@ -1302,7 +1308,7 @@ version = "0.3.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "0fa961b519f0b462e3a3b4a34b64d119eeaca1d59af726fe450bbba07a9fc0a1"
+ dependencies = [
+- "thiserror 2.0.21",
++ "thiserror 2.0.24",
+ ]
+ 
+ [[package]]
+@@ -1478,37 +1484,37 @@ dependencies = [
+ 
+ [[package]]
+ name = "cranelift-assembler-x64"
+-version = "0.135.11"
++version = "0.135.12"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a100468bf63351648fa50f27ecdc8cf361680bc707bab14cdaf168f8fca62048"
++checksum = "3e47c69ebe7c131d863ea4c02108172896eda698e6c6860209d87bf99a2ab9b6"
+ dependencies = [
+  "cranelift-assembler-x64-meta",
+ ]
+ 
+ [[package]]
+ name = "cranelift-assembler-x64-meta"
+-version = "0.135.11"
++version = "0.135.12"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "7b69c441ed6d52e123f6ecb3d0347c6fdf290333f82ee55d153419f250e99f94"
++checksum = "4454f050afe9e7ffed5e8ccd672fed5a5a1ed1b23276f0c67d24387321ad65d2"
+ dependencies = [
+  "cranelift-srcgen",
+ ]
+ 
+ [[package]]
+ name = "cranelift-bforest"
+-version = "0.135.11"
++version = "0.135.12"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "623f68af32e80294d3b979a94c06d56124891cb6d1fe9a125535cdc5d618505a
+```
+
+**File**: `Cargo.toml` (modified, +8/-8)
+```diff
+@@ -55,14 +55,14 @@ arc-swap = { version = "1.9.5", default-features = false }
+ argon2 = { version = "^0.6.0", default-features = false, features = ["alloc", "getrandom", "password-hash"] }
+ askama = { version = "0.16.1", default-features = false, features = ["derive", "std", "config"] }
+ axum = { version = "^0.8.9", default-features = false, features = ["multipart", "tokio", "http2"] }
+-axum-extra = { version = "^0.12.6", default-features = false, features = ["typed-header"] }
++axum-extra = { version = "^0.12.7", default-features = false, features = ["typed-header"] }
+ base64 = { version = "0.23.1", default-features = false, features = ["alloc", "std"] }
+ bytes = { version = "1.12.2", features = ["serde"] }
+ chrono = { version = "0.4.46", default-features = false }
+ compact_str = { version = "0.10.0", default-features = false, features = ["serde"] }
+ clap = { version = "^4.6.10", features=["derive", "env"] }
+ cron = "0.17.0"
+-crossfire = { version = "3.1.23", default-features = false, features = ["tokio"] }
++crossfire = { version = "3.1.24", default-features = false, features = ["tokio"] }
+ env_logger = { version = "^0.11.13", default-features = false, features = ["auto-color", "humantime"] }
+ flume = { version = "0.12.0", default-features = false, features = ["select", "async"] }
+ futures-util = { version = "0.3.34", default-features = false, features = ["alloc", "spin"] }
+@@ -74,7 +74,7 @@ itertools = { version = "0.16.0", default-features = false, features = ["use_std
+ jsonwebtoken = { version = "12.0.0", default-features = false, features = ["use_pem", "rust_crypto"] }
+ litegis = { version = "0.0.10", default-features = false }
+ log = { version = "0.4.35", default-features = false }
+-mimalloc = { version = "^0.1.52", default-features = false }
++mimalloc = { version = "^3.7.3", default-features = false }
+ minijinja = { version = "3.1.0", default-features = false }
+ parking_lot = { version = "0.13.0", default-features = false, features = ["send_guard", "arc_lock"] }
+ rand = { version = "^0.10.5" }
+@@ -89,7 +89,7 @@ serde_json = { version = "^1.0.157", default-features = false, features = ["raw_
+ serde_qs = { version = "1.1.3", default-features = false, features = [] }
+ sqlite-vec = { git = "https://github.com/ignatz/sqlite-vec", branch = "v0.1.10-alpha.4-fork", default-features = false }
+ sqlite3-parser = "0.17.0"
+-tokio = { version = "^1.54.2", default-features = false, features = ["fs", "io-std", "macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
++tokio = { version = "^1.55.0", default-features = false, features = ["fs", "io-std", "macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
+ tokio-rustls = { version = "0.26.6", default-features = false }
+ testcontainers-modules = { version = "0.16.0", features = ["postgres"] }
+ tracing = { version = "0.1.45", default-features = false }
+@@ -117,10 +117,10 @@ ts-rs = { version = "12", features = ["uuid-impl", "serde-json-impl", "indexmap-
+ utoipa = { version = "6.0.0", default-features = false, features = ["axum_extras", "debug", "indexmap", "uuid", "macros"] }
+ utoipa-axum = { version = "0.3.0" }
+ uuid = { version = "1", default-features = false, features = ["std", "v4", "v7", "serde"] }
+-wasmtime = { version = "48.0.11", features = ["winch"] }
+-wasmtime-wasi = { version = "48.0.11", default-features = false, features = [] }
+-wasmtime-wasi-http = { version = "48.0.11", features = ["p2"] }
+-wasmtime-wasi-io = { version = "48.0.11", features = [] }
++wasmtime = { version = "48.0.12", features = ["winch"] }
++wasmtime-wasi = { version = "48.0.12", default-features = false, features = [] }
++wasmtime-wasi-http = { version = "48.0.12", features = ["p2"] }
++wasmtime-wasi-io = { version = "48.0.12", features = [] }
+ 
+ # When building TrailBase as a standalone workspace, use local submodule paths.
+ # These [patch] sections are ignored when TrailBase is consumed as a dependency
+```
+
+**File**: `Dockerfile` (modified, +2/-2)
+```diff
+@@ -6,14 +6,14 @@ ARG TARGETARCH
+ # libclang.so, alpine's `clang-dev` package won't work :/.
+ FROM messense/rust-musl-cross:x86_64-musl AS builder-amd64
+ 
+-ARG RUST_TOOLCHAIN_VERSION=1.98.1
++ARG RUST_TOOLCHAIN_VERSION=1.101.0
+ RUN rustup default ${RUST_TOOLCHAIN_VERSION}
+ RUN rustup target add x86_64-unknown-linux-musl
+ 
+ 
+ FROM messense/rust-musl-cross:aarch64-musl AS builder-arm64
+ 
+-ARG RUST_TOOLCHAIN_VERSION=1.98.1
++ARG RUST_TOOLCHAIN_VERSION=1.101.0
+ RUN rustup default ${RUST_TOOLCHAIN_VERSION}
+ RUN rustup target add aarch64-unknown-linux-musl
+ 
+```
+
+**File**: `crates/cli/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -31,7 +31,7 @@ jsonwebtoken = { workspace = true }
+ log = { workspace = true }
+ mimalloc = { workspace = true }
+ reqwest = { workspace = true }
+-rmcp = { version = "^3.15.0", default-features = false, features = ["server", "transport-io"], optional = true }
++rmcp = { version = "^3.17.0", default-features = false, features = ["server", "transport-io"], optional = true }
+ rmcp-openapi = { workspace = true, optional = true }
+ rusqlite = { workspace = true }
+ serde = { workspace = true }
+```
+
+**File**: `crates/client/Cargo.toml` (modified, +3/-3)
+```diff
+@@ -34,7 +34,7 @@ reqwest-websocket = { version = "0.6.0", features = ["json"], optional = true }
+ serde = { workspace = true }
+ serde_json = { workspace = true }
+ serde_repr = "0.1.21"
+-thiserror = "2.0.21"
++thiserror = "2.0.24"
+ tracing = "0.1.45"
+ url = "2.5.9"
+ 
+@@ -45,7 +45,7 @@ futures-util = { workspace = true }
+ libtest-mimic = "0.8.2"
+ log = { workspace = true }
+ reqwest = { version = "0.13.5", features = ["stream", "multipart", "json"] }
+-rustix = { version = "1.1.6", features = ["process"] }
++rustix = { version = "1.1.7", features = ["process"] }
+ temp-dir = "0.2.0"
+-tokio = { version = "1.54.2", features = ["macros", "rt-multi-thread", "process"] }
++tokio = { version = "1.55.0", features = ["macros", "rt-multi-thread", "process"] }
+ totp-rs = { version = "^6.0.0", default-features = false, features = ["otpauth"] }
+```
+
+**File**: `crates/core/Cargo.toml` (modified, +4/-4)
+```diff
+@@ -45,7 +45,7 @@ async-trait = "0.1.92"
+ axum = { workspace = true }
+ axum-extra = { workspace = true }
+ axum-tracing-opentelemetry = { version = "0.42.1", optional = true }
+-base32 = "0.5.1"
++base32 = "1.0.0"
+ base64 = { workspace = true }
+ bytes = { workspace = true }
+ chrono = { workspace = true }
+@@ -69,7 +69,7 @@ hyper-util = "0.1.22"
+ indexmap = "2.15.0"
+ init-tracing-opentelemetry = { version = "0.44.0", features = ["tracing_subscriber_ext", "metrics"], optional = true }
+ itertools = { workspace = true }
+-jsonschema = { version = "0.66.1", default-features = false }
++jsonschema = { version = "0.67.0", default-features = false }
+ jsonwebtoken = { workspace = true }
+ lazy_static = "1.5.1"
+ lettre = { version = "^0.11.26", default-features = false, features = ["tokio1-rustls-tls", "sendmail-transport", "smtp-transport", "builder"] }
+@@ -85,7 +85,7 @@ parking_lot = { workspace = true }
+ pin-project-lite = "0.2.19"
+ prost = { version = "^0.14.6", default-features = false }
+ prost-reflect = { version = "^0.16.5", default-features = false, features = ["derive", "text-format"] }
+-quick_cache = "0.8.0"
++quick_cache = "1.0.0"
+ rand = { workspace = true }
+ regex = { workspace = true }
+ reqwest = { workspace = true }
+@@ -101,7 +101,7 @@ serde_urlencoded = "0.7.1"
+ sha2 = "0.11.3"
+ sqlformat = "0.5.1"
+ sqlite3-parser = { workspace = true }
+-thiserror = "2.0.21"
++thiserror = "2.0.24"
+ tokio = { workspace = true }
+ tokio-rustls = { workspace = true }
+ totp-rs = { version = "^6.0.0", features = ["gen_secret", "qr", "otpauth"] }
 ```
 
 #### Recent Merged Pull Requests:
@@ -1721,41 +1635,31 @@ This reverts commit fed0b136d1a5df3fd3c1cb860d6917512cfaf39e.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Revert "Update JS deps and ignore security advisories in static website."
+## X. Update JS dependencies and address security advisories.
 
 **RULE**:
-When implementing operations in `client/testfixture/guests/typescript/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trailbaseio/trailbase. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/audit.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trailbaseio/trailbase. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f299c3da`: Revert "Update JS deps and ignore security advisories in static website.". Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f413b204`: Update JS dependencies and address security advisories.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `client/testfixture/guests/typescript/package.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/audit.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    "@bytecodealliance/jco": "^1.42.0",
-    "@types/node": "^26.6.6",
-    "eslint": "^10.15.0",
-    "prettier": "^3.10.1",
-    "typescript-eslint": "^8.73.0",
-    "vite": "^8.3.8"
+      - run: pnpm audit --prod --json --audit-level high
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    "@bytecodealliance/jco": "^1.43.0",
-    "@types/node": "^26.6.12",
-    "eslint": "^10.17.0",
-    "prettier": "^3.10.2",
-    "typescript-eslint": "^8.75.0",
-    "vite": "^8.4.2"
+      - run: pnpm audit --prod --json
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f299c3da` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f413b204` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

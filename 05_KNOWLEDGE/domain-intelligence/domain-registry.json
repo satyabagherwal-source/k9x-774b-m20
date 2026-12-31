@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T18:42:25.774Z",
+  "last_updated": "2026-12-31T18:57:51.748Z",
   "total_records": 5119,
   "domains": {
     "A": {
@@ -32009,8 +32009,8 @@
       "title": "Research & Knowledge Intelligence: harness-hub/Qwen3.8-27B-pi-adapted Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-harness-hub-qwen3-8-27b-pi-adapted-research-knowledge-intelligence-harness-hu.md",
       "repository": "harness-hub/Qwen3.8-27B-pi-adapted",
-      "content_hash": "b713d27626a4285f5f14564b3ad43715751342c88ffce8d98965075f14ba0427",
-      "created_at": "2026-12-23T13:05:42.862Z"
+      "content_hash": "e101572359835c637290b0afcc2c7ceaff938212a4772a0fe92e9b81cc42815e",
+      "created_at": "2026-12-31T18:57:26.277Z"
     },
     "domain_intelligence-research-knowledge-intelligence-tencent-hy-simulmt-30b-a3b-fp8-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-tencent-hy-simulmt-30b-a3b-fp8-core-invariants",
@@ -32069,8 +32069,8 @@
       "title": "Research & Knowledge Intelligence: hf-harness-hub-qwen3.8-27b-pi-adapted-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-harness-hub-qwen3-8-27b-pi-adapted-learnings-research-knowledge-intelligence-.md",
       "repository": "hf-harness-hub-qwen3.8-27b-pi-adapted-learnings",
-      "content_hash": "2cb229d546f5b1d3b675657c6cb2527f09006b92d74b0f3030bdb1de8951ebec",
-      "created_at": "2026-12-23T13:06:00.141Z"
+      "content_hash": "dc26a300c5c719903bdf236bd632af42f2044a1786cd82dbf17bba1b14d1ffe9",
+      "created_at": "2026-12-31T18:57:46.029Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-tencent-hy-simulmt-30b-a3b-fp8-learnings-core": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-tencent-hy-simulmt-30b-a3b-fp8-learnings-core",
@@ -34977,8 +34977,8 @@
       "title": "Architecture Intelligence: trailbaseio/trailbase Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trailbaseio-trailbase-architecture-intelligence-trailbaseio-trailbase-core-invar.md",
       "repository": "trailbaseio/trailbase",
-      "content_hash": "303560133ac06e262b97dec2e2c5455e9e88c7de362edfb045601f86877f8b25",
-      "created_at": "2026-12-17T12:29:49.000Z"
+      "content_hash": "7a13c7bbc9b370ca3c60ecc3e2cd99a870f25f47d1378c3b69bfb02cf28d4a74",
+      "created_at": "2026-12-31T18:57:41.601Z"
     },
     "DOM-H-26FD692A": {
       "record_id": "DOM-H-26FD692A",
@@ -35028,8 +35028,8 @@
       "title": "Architecture Intelligence: trailbaseio-trailbase-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trailbaseio-trailbase-learnings-architecture-intelligence-trailbaseio-trailbase-.md",
       "repository": "trailbaseio-trailbase-learnings",
-      "content_hash": "4930d2718a9d31ca99d3bd690895092b9559e026134b143c63de9eade11907b1",
-      "created_at": "2026-12-08T21:56:22.017Z"
+      "content_hash": "33f3cd94f37c6fd5665bc62a0d1a4e135390cc13850e68ec02e8fe5b0dd4386d",
+      "created_at": "2026-12-31T18:57:48.706Z"
     },
     "domain_intelligence-architecture-intelligence-malisper-pgrust-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-malisper-pgrust-core-invariants",
@@ -86215,8 +86215,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "6a8c48b8f9cd897d59f2fca14daa68b4dd126e80a3abeb4bbfd89343f2499f5f",
-      "created_at": "2026-12-31T17:15:31.397Z"
+      "content_hash": "0f0068c751497aec143184db6d54d286a82f064aeb9fdee5d77dabed5f1f4b56",
+      "created_at": "2026-12-31T18:57:51.748Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",

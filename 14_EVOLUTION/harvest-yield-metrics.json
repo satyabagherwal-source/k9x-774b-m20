@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T18:42:16.052Z",
-  "total_cycles_completed": 21706,
-  "total_learnings_persisted": 21706,
-  "total_rules_promoted": 18195,
+  "last_updated": "2026-12-31T18:57:40.633Z",
+  "total_cycles_completed": 21708,
+  "total_learnings_persisted": 21708,
+  "total_rules_promoted": 18196,
   "history": [
-    {
-      "timestamp": "2026-12-30T21:20:45.012Z",
-      "repository": "fission/fission",
-      "learningId": "learn-github-fission-fission",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T21:20:50.274Z",
-      "repository": "Open-Source-Legal/OpenContracts",
-      "learningId": "learn-github-open-source-legal-opencontracts",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-30T21:35:29.619Z",
       "repository": "Edge0/Audio8-TTS-Realistic-Air",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-31T18:42:16.052Z",
       "repository": "HelixDB/helix-db",
       "learningId": "learn-github-helixdb-helix-db",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T18:57:25.756Z",
+      "repository": "harness-hub/Qwen3.8-27B-pi-adapted",
+      "learningId": "learn-huggingface-harness-hub-qwen3-8-27b-pi-adapted",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T18:57:40.633Z",
+      "repository": "trailbaseio/trailbase",
+      "learningId": "learn-github-trailbaseio-trailbase",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

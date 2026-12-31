@@ -23158,3 +23158,5 @@
 | `CYCLE-20261231-URQ6` | `2026-12-31T18:42:00.798Z` | `MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored-learnings.md` | Yes (`637a1f29...`) |
 | `CYCLE-20261231-UXV1` | `2026-12-31T18:42:08.749Z` | `sqldelight/sqldelight` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16826` | Yes (`789d0204...`) |
 | `CYCLE-20261231-V3HH` | `2026-12-31T18:42:16.037Z` | `HelixDB/helix-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16827` | Yes (`97a2f16c...`) |
+| `CYCLE-20261231-ELF1` | `2026-12-31T18:57:25.741Z` | `harness-hub/Qwen3.8-27B-pi-adapted` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-harness-hub-qwen3.8-27b-pi-adapted-learnings.md` | Yes (`2a385e8b...`) |
+| `CYCLE-20261231-EWWB` | `2026-12-31T18:57:40.619Z` | `trailbaseio/trailbase` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16828` | Yes (`7f045dc9...`) |
