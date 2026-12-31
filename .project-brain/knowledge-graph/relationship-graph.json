@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-31T04:16:37.128Z",
+  "updated_at": "2026-12-31T05:21:49.486Z",
   "statistics": {
-    "total_nodes": 1317,
+    "total_nodes": 1318,
     "total_edges": 455,
     "domain_distribution": {
       "D": 613,
       "M": 1,
-      "H": 356,
+      "H": 357,
       "J": 45,
       "K": 122,
       "L": 40,
@@ -29348,6 +29348,28 @@
       ],
       "created_at": "2026-12-31T04:16:37.127Z",
       "updated_at": "2026-12-31T04:16:37.127Z"
+    },
+    "DOM-H-81D4A16D": {
+      "id": "DOM-H-81D4A16D",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "🌐): use a canvas element when OffscreenCanvas has no WebGL",
+      "summary": "Prevents defects observed in production commit `728d16d1`: 🌐): use a canvas element when OffscreenCanvas has no WebGL. Unvalidated executio -> When implementing operations in `packages/skia/src/skia/web/SharedWebGLContext.ts`, engineers MUST enforce rigorous boundary validation, saf",
+      "confidence": 0.81,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://shopify-react-native-skia/shopify-react-native-skia-learnings.md",
+        "source_version": "c993e330",
+        "observed_at": "2026-12-31T05:21:01.082Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (shopify-react-native-skia)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-31T05:21:49.486Z",
+      "updated_at": "2026-12-31T05:21:49.486Z"
     }
   },
   "edges": [

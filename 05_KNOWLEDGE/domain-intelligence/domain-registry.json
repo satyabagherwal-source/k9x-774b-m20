@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T05:01:44.140Z",
-  "total_records": 5073,
+  "last_updated": "2026-12-31T05:21:53.145Z",
+  "total_records": 5074,
   "domains": {
     "A": {
       "total": 66,
@@ -2783,7 +2783,7 @@
       ]
     },
     "H": {
-      "total": 1383,
+      "total": 1384,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4167,7 +4167,8 @@
         "DOM-H-8B28748F",
         "DOM-H-80E73D8A",
         "domain_intelligence-technical-construction-intelligence-ejbills-dockdoor-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-ejbills-dockdoor-learnings-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-ejbills-dockdoor-learnings-core-invariants",
+        "DOM-H-81D4A16D"
       ]
     },
     "I": {
@@ -16989,10 +16990,10 @@
       "record_id": "domain_intelligence-technical-construction-intelligence-wcandillon-react-native-skia-core-invariants",
       "domain_letter": "H",
       "title": "Technical Construction Intelligence: wcandillon/react-native-skia Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-wcandillon-react-native-skia-technical-construction-intelligence-wcandillon-reac.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-shopify-react-native-skia-technical-construction-intelligence-wcandillon-react-n.md",
       "repository": "wcandillon/react-native-skia",
-      "content_hash": "a7e6d7c630af47223cf0a74858d7bd2bd8c863ed3b4e8a8d9ff90160c4a992b0",
-      "created_at": "2026-12-29T23:05:59.392Z"
+      "content_hash": "77a69cc18acda19dea43ca73c268bec106a385f842d1ea1665360af8a10a0d58",
+      "created_at": "2026-12-31T05:21:03.931Z"
     },
     "DOM-D-AF708B11": {
       "record_id": "DOM-D-AF708B11",
@@ -17102,8 +17103,8 @@
       "title": "Technical Construction Intelligence: shopify-react-native-skia-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-shopify-react-native-skia-learnings-technical-construction-intelligence-shopify-.md",
       "repository": "shopify-react-native-skia-learnings",
-      "content_hash": "cb019880eb415aa3070b0091aa1c04405180a59757358adf2343e6e49c517f17",
-      "created_at": "2026-12-27T01:34:44.150Z"
+      "content_hash": "3471f96b61ef32eb182146f9cab7f9cb17d9885b3a63df2b10286b6582d1d1f5",
+      "created_at": "2026-12-31T05:21:51.038Z"
     },
     "domain_intelligence-research-knowledge-intelligence-pablodawson-minimax-h3-360-orbit-lora-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-pablodawson-minimax-h3-360-orbit-lora-core-invar",
@@ -27394,8 +27395,8 @@
       "title": "Architecture Intelligence: SeaQL/sea-orm Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-seaql-sea-orm-architecture-intelligence-seaql-sea-orm-core-invariants.md",
       "repository": "SeaQL/sea-orm",
-      "content_hash": "d2bb107f43483c5ffdfb3d2ec51a38532b874e4c465d8d69b1e5d2f5a5f8fb4b",
-      "created_at": "2026-12-29T17:54:37.819Z"
+      "content_hash": "e37954f4223d8e6b589f6cf3208bdc62a5ce3b841e86bcf2848cfe4d11093b3b",
+      "created_at": "2026-12-31T05:21:10.758Z"
     },
     "domain_intelligence-architecture-intelligence-seaql-sea-orm-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-seaql-sea-orm-learnings-core-invariants",
@@ -27403,8 +27404,8 @@
       "title": "Architecture Intelligence: seaql-sea-orm-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-seaql-sea-orm-learnings-architecture-intelligence-seaql-sea-orm-learnings-core-i.md",
       "repository": "seaql-sea-orm-learnings",
-      "content_hash": "9f80416fd614d293cedadd7eb60aff5cff98f3e6ffcd26dcd7d71faeeaf2ed97",
-      "created_at": "2026-12-29T17:54:48.928Z"
+      "content_hash": "dc2f1cd478ede3ae2eb238232160605abcdf419ea779e7883e1cd7e51286d2b8",
+      "created_at": "2026-12-31T05:21:53.145Z"
     },
     "domain_intelligence-research-knowledge-intelligence-divagr1925-qwen3-5-4b-qwenputer-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-divagr1925-qwen3-5-4b-qwenputer-core-invariants",
@@ -35009,8 +35010,8 @@
       "title": "Architecture Intelligence: aome510/spotify-player Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aome510-spotify-player-architecture-intelligence-aome510-spotify-player-core-inv.md",
       "repository": "aome510/spotify-player",
-      "content_hash": "7cc6d8ff2315a07ddce513a62c6ad24b97569e4444a2f6e995b3f3848692c093",
-      "created_at": "2026-12-27T03:33:52.740Z"
+      "content_hash": "808fd252c204aeb00efb39fa039f1c832569543cdcd322b99ecbccf3f0676eae",
+      "created_at": "2026-12-31T05:20:58.748Z"
     },
     "domain_intelligence-architecture-intelligence-aome510-spotify-player-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-aome510-spotify-player-learnings-core-invariants",
@@ -35018,8 +35019,8 @@
       "title": "Architecture Intelligence: aome510-spotify-player-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aome510-spotify-player-learnings-architecture-intelligence-aome510-spotify-playe.md",
       "repository": "aome510-spotify-player-learnings",
-      "content_hash": "1cb7841026bc2516aee71c51bd1adf5594ce142d8fac82b001a3e4e2f6386ecc",
-      "created_at": "2026-12-27T03:34:03.864Z"
+      "content_hash": "769169a25168149cb0bc53225bade22efee5a0a8031f8fc11361c82ad84b5bf6",
+      "created_at": "2026-12-31T05:21:16.367Z"
     },
     "domain_intelligence-quality-verification-intelligence-clastix-kamaji-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-clastix-kamaji-core-invariants",
@@ -92641,6 +92642,48 @@
       "repository": "ejbills-dockdoor-learnings",
       "content_hash": "43673c64a55728ee6e706b13e255078a93d701064cf4606680b5887e3553923b",
       "created_at": "2026-12-31T04:44:42.236Z"
+    },
+    "DOM-H-81D4A16D": {
+      "record_id": "DOM-H-81D4A16D",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        }
+      ],
+      "title": "🌐): use a canvas element when OffscreenCanvas has no WebGL",
+      "content": "When implementing operations in `packages/skia/src/skia/web/SharedWebGLContext.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in wcandillon/react-native-skia. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "82c9453e6251d4bcb51da6d76221e04bb6004a29bc14df84b406e8c8b8c0ed53",
+      "summary": "Prevents defects observed in production commit `728d16d1`: 🌐): use a canvas element when OffscreenCanvas has no WebGL. Unvalidated executio -> When implementing operations in `packages/skia/src/skia/web/SharedWebGLContext.ts`, engineers MUST enforce rigorous boundary validation, saf",
+      "provenance": {
+        "source_uri": "project://shopify-react-native-skia/shopify-react-native-skia-learnings.md",
+        "source_version": "c993e330",
+        "observed_at": "2026-12-31T05:21:01.082Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (shopify-react-native-skia)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of shopify-react-native-skia"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.81,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-31T05:21:49.429Z"
     }
   }
 }

@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T05:01:33.391Z",
-  "total_cycles_completed": 21588,
-  "total_learnings_persisted": 21588,
-  "total_rules_promoted": 18094,
+  "last_updated": "2026-12-31T05:21:09.981Z",
+  "total_cycles_completed": 21591,
+  "total_learnings_persisted": 21591,
+  "total_rules_promoted": 18097,
   "history": [
-    {
-      "timestamp": "2026-12-30T10:48:12.117Z",
-      "repository": "KRAFTON/Raon-1-mini-preview",
-      "learningId": "learn-huggingface-krafton-raon-1-mini-preview",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T10:48:17.364Z",
-      "repository": "walidboulanouar/freefall",
-      "learningId": "learn-github-walidboulanouar-freefall",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T10:48:20.028Z",
-      "repository": "envoyproxy/envoy",
-      "learningId": "learn-github-envoyproxy-envoy",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-30T10:48:26.086Z",
       "repository": "apache/shardingsphere",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-31T05:01:33.391Z",
       "repository": "cilium/cilium",
       "learningId": "learn-github-cilium-cilium",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T05:20:57.908Z",
+      "repository": "aome510/spotify-player",
+      "learningId": "learn-github-aome510-spotify-player",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T05:21:03.112Z",
+      "repository": "wcandillon/react-native-skia",
+      "learningId": "learn-github-wcandillon-react-native-skia",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T05:21:09.981Z",
+      "repository": "SeaQL/sea-orm",
+      "learningId": "learn-github-seaql-sea-orm",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

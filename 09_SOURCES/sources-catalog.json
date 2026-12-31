@@ -4753,10 +4753,10 @@
     "repository": "wcandillon/react-native-skia",
     "platform": "github",
     "sourceUrl": "https://github.com/Shopify/react-native-skia",
-    "sourceVersion": "28bc9bca",
+    "sourceVersion": "c993e330",
     "license": "MIT",
-    "contentHash": "77f7c475f17ff46a439ebebf81128a79aba6f4a9b947e1324581fbd13c702c9b",
-    "lastHarvestedAt": "2026-12-27T01:34:35.559Z",
+    "contentHash": "549b0bfccb00c7669448e3916d7174277ffd085e1d77540c524c17556d80d773",
+    "lastHarvestedAt": "2026-12-31T05:21:03.105Z",
     "learningId": "learn-github-wcandillon-react-native-skia"
   },
   "saltstack-salt": {
@@ -4843,10 +4843,10 @@
     "repository": "aome510/spotify-player",
     "platform": "github",
     "sourceUrl": "https://github.com/aome510/spotify-player",
-    "sourceVersion": "15f47e79",
+    "sourceVersion": "18690ea4",
     "license": "MIT",
-    "contentHash": "fbd2292106609c0749093cea4c8c6deeab691bab66df1b131224239b58429031",
-    "lastHarvestedAt": "2026-12-27T03:33:51.808Z",
+    "contentHash": "45850ed8982bafb602097cb23171ba246d6c5ab3c974d961ce669672ad1190b1",
+    "lastHarvestedAt": "2026-12-31T05:20:57.899Z",
     "learningId": "learn-github-aome510-spotify-player"
   },
   "react-native-device-info-react-native-device-info": {
@@ -7243,10 +7243,10 @@
     "repository": "SeaQL/sea-orm",
     "platform": "github",
     "sourceUrl": "https://github.com/SeaQL/sea-orm",
-    "sourceVersion": "4d5bc59a",
+    "sourceVersion": "47e203ab",
     "license": "Apache-2.0",
-    "contentHash": "8fe02d3ae539a8baf8eed7d4f9fc9a1b4f9ccd308f85df8ef052a610b149957b",
-    "lastHarvestedAt": "2026-12-29T17:54:37.095Z",
+    "contentHash": "738ccfe4e39598eec0e6a844c304e0f2dd3e87b0b527060b781b13418b6d9a70",
+    "lastHarvestedAt": "2026-12-31T05:21:09.974Z",
     "learningId": "learn-github-seaql-sea-orm"
   },
   "mobilenativefoundation-store": {

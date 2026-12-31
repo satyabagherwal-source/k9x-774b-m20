@@ -23057,3 +23057,7 @@ Every entry in this ledger must capture:
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `274b728a` | Multi-dimensional audit evidence | 2026-12-31T04:44:32.201Z |
 | `learn-huggingface-nousresearch-arete-27b` | `https://huggingface.co/NousResearch/Arete-27B` | `hf-nousres` | Multi-dimensional audit evidence | 2026-12-31T05:01:20.288Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `b68c4b60` | Multi-dimensional audit evidence | 2026-12-31T05:01:33.382Z |
+| `learn-github-aome510-spotify-player` | `https://github.com/aome510/spotify-player` | `18690ea4` | Multi-dimensional audit evidence | 2026-12-31T05:20:57.899Z |
+| `learn-github-wcandillon-react-native-skia` | `https://github.com/Shopify/react-native-skia` | `c993e330` | Multi-dimensional audit evidence | 2026-12-31T05:21:03.105Z |
+| `learn-github-seaql-sea-orm` | `https://github.com/SeaQL/sea-orm` | `47e203ab` | Multi-dimensional audit evidence | 2026-12-31T05:21:09.974Z |
+| `learn-dom-h-81d4a16d` | `project://shopify-react-native-skia` | `c993e330` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/shopify-react-native-skia-learnings.md` | 2026-12-31T05:21:49.492Z |

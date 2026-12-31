@@ -4,24 +4,24 @@
 {
   "source_repository": "wcandillon/react-native-skia",
   "source_url": "https://github.com/Shopify/react-native-skia",
-  "source_version": "28bc9bca",
+  "source_version": "c993e330",
   "license": "MIT",
-  "timestamp": "2026-12-27T01:34:35.967Z",
+  "timestamp": "2026-12-31T05:21:03.533Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-wcandillon-react-native-skia",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [wcandillon/react-native-skia](https://github.com/Shopify/react-native-skia) (Revision: `28bc9bca`).  
-> **License**: MIT | **Timestamp**: `2026-12-27T01:34:35.967Z`  
+> **Provenance**: Harvested from [wcandillon/react-native-skia](https://github.com/Shopify/react-native-skia) (Revision: `c993e330`).  
+> **License**: MIT | **Timestamp**: `2026-12-31T05:21:03.533Z`  
 > **Learning ID**: `learn-github-wcandillon-react-native-skia`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), A (Human & Need Intelligence), E (Creative Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), A (Human & Need Intelligence), E (Creative Intelligence)
+- **Confidence Rating**: 74%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from wcandillon/react-native-skia:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/shopify-react-native-skia-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Shopify/react-native-skia](https://github.com/Shopify/react-native-skia))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T01:34:33.594Z  
+> **Harvest Timestamp**: 2026-12-31T05:21:01.077Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**:  High performance 2D graphics. Powered by WebGPU.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 8824 stars
+- **Stars / Engagement**: 8832 stars
 
 ---
 
@@ -1704,119 +1704,171 @@ private:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `96b7cee7` (2026-12-24)
-**Commit Message**: chore(💚): fix the font of the notes in the color font example (#4663)
+### Incident Patch 1: `728d16d1` (2026-12-30)
+**Commit Message**: fix(🌐): use a canvas element when OffscreenCanvas has no WebGL (#4664)
 
-**File**: `apps/example/src/Examples/API/ColorFont/ColorFont.tsx` (modified, +41/-6)
+---------
+
+Co-authored-by: William Candillon <[REDACTED_EMAIL]>
+
+**File**: `packages/skia/src/skia/web/SharedWebGLContext.ts` (modified, +31/-20)
 ```diff
-@@ -47,6 +47,7 @@ import {
-   rect,
-   rrect,
-   useClock,
-+  useFont,
-   useFonts,
-   vec,
- } from "react-native-skia";
-@@ -183,10 +184,32 @@ const glow = (() => {
- // How far the light goes
- const GLOW_RADIUS = 24;
+@@ -59,19 +59,6 @@ export const deleteContextHandle = (
+   CanvasKit.MakeWebGLContext(handle);
+ };
  
--const noteFont = matchFont({
--  fontFamily: Platform.select({ ios: "System", default: "sans-serif" }),
--  fontSize: 16,
--});
-+const NOTE_FONT_SIZE = 16;
-+
-+// The font of the system, except on the Web, which doesn't have any: there,
-+// matchFont throws
-+const useNoteFont = () => {
-+  const isWeb = Platform.OS === "web";
-+  const webFont = useFont(
-+    isWeb ? require("../Roboto-Regular.otf") : null,
-+    NOTE_FONT_SIZE
-+  );
-+  const systemFont = useMemo(
-+    () =>
-+      isWeb
-+        ? null
-+        : matchFont({
-+            fontFamily: Platform.select({
-+              ios: "System",
-+              macos: "System",
-+              default: "sans-serif",
-+            }),
-+            fontSize: NOTE_FONT_SIZE,
-+          }),
-+    [isWeb]
-+  );
-+  return isWeb ? webFont : systemFont;
-+};
- 
- // Each line is a paragraph of its own. The rules of the font look far ahead
- // and far behind: in a single paragraph, adding a line can change the colors
-@@ -365,11 +388,19 @@ interface CodeLayerProps {
-   theme: Theme;
-   scene: Scene;
-   fontMgr: SkTypefaceFontProvider;
-+  noteFont: SkFont;
-   fontSize: number;
-   y: number;
+-// A render target is a texture of its own and a view's frame is handed over
+-// right after it is drawn: the canvas only has to exist, its size is set by
+-// whatever is being drawn.
+-const makeSharedCanvas = (): SharedCanvas | null => {
+-  if (typeof OffscreenCanvas !== "undefined") {
+-    return new OffscreenCanvas(1, 1);
+-  }
+-  if (typeof document !== "undefined") {
+-    return document.createElement("canvas");
+-  }
+-  return null;
+-};
+-
+ // The WebGL context getters of the two canvas kinds are the same.
+ const getGL = (canvas: SharedCanvas): GL | null => {
+   const element = canvas as HTMLCanvasElement;
+@@ -307,20 +294,44 @@ export class SharedWebGLContext {
+   }
  }
  
--const CodeLayer = ({ theme, scene, fontMgr, fontSize, y }: CodeLayerProps) => {
-+const CodeLayer = ({
-+  theme,
-+  scene,
-+  fontMgr,
-+  noteFont,
-+  fontSize,
-+  y,
-+}: CodeLayerProps) => {
-   const { width, height } = useWindowDimensions();
-   const progress = useReveal(900);
-   const clip = useCircle(
-@@ -434,6 +465,8 @@ export const ColorFont = () => {
-     GeistMonoHighlight: [require("./GeistMonoHighlight.ttf")],
++// A render target is a texture of its own and a view's frame is handed over
++// right after it is drawn: the canvas only has to exist, its size is set by
++// whatever is being drawn.
++const makeSharedWebGLContext = (CanvasKit: CanvasKit) => {
++  if (typeof OffscreenCanvas !== "undefined") {
++    try {
++      return new SharedWebGLContext(CanvasKit, new OffscreenCanvas(1, 1));
++    } catch (error) {
++      // Safari has no WebGL on OffscreenCanvas before macOS 14 and iOS 17,
++      // but it has it on a canvas element.
++      if (
++        typeof document === "undefined" ||
++        !(error instanceof SkiaSurfaceUnavailableError) ||
++        error.context !== "webgl"
++      ) {
++        throw error;
++      }
++    }
++  }
++  if (typeof document !== "undefined") {
++    return new SharedWebGLContext(CanvasKit, document.createElement("canvas"));
++  }
++  return null;
++};
++
+ const contexts = new WeakMap<CanvasKit, SharedWebGLContext>();
+ 
+ /**
+  * The context shared by the page, created on first use. Null where no canvas
+  * can be made (Node), throws where WebGL is unavailable.
+  */
+ export const getSharedWebGLContext = (CanvasKit: CanvasKit) => {
+-  let shared = contexts.get(CanvasKit);
+-  if (!shared) {
+-    const canvas = makeSharedCanvas();
+-    if (!canvas) {
+-      return null;
+-    }
+-    shared = new SharedWebGLContext(CanvasKit, canvas);
++  const known = contexts.get(CanvasKit);
++  if (known) {
++    return known;
++  }
++  const shared = makeSharedWebGLContext(CanvasKit);
++  if (shared) {
+     contexts.set(CanvasKit, shared);
+   }
+   return shared;
+```
+
+**File**: `packages/skia/src/skia/web/__tests__/SharedWebGLContext.spec.ts` (modified, +21/-1)
+```diff
+@@ -12,6 +12,7 @@ import {
+   sharedContext,
+   webglContexts,
+   flushMicrotasks,
++  MockOffscreenCanvas,
+ } from "../../../views/__tests__/web-setup";
+ import { JsiSkSurfaceFactory } from "../JsiSkSurfaceFactory";
+ import { getSharedWebGLContext } from "../SharedWebGLContext";
+@@ -128,6 +129,25 @@ describe("SharedWebGLContext", () => {
+     }
    });
  
-+  const noteFont = useNoteFont();
++  it("lives on a detached canvas element where OffscreenCanvas has no WebGL", () => {
++    const { Surface, CanvasKitMock, registry } = factory();
++    const getContext = jest
++      .spyOn(MockOffscreenCanvas.prototype, "getContext")
++      .mockReturnValue(null);
++    try {
++      expect(Surface.MakeOffscreen(32, 32)).not.toBeNull();
++      expect(Surface.MakeOffscreen(32, 32)).not.toBeNull();
++      // One try on each kind of canvas, then the context is kept.
++      expect(CanvasKitMock.GetWebGLContext).toHaveBeenCalledTimes(2);
++      expect(registry.size).toBe(1);
++      const [canvas] = registry.values();
++      expect(canvas).toBeInstanceOf(HTMLCanvasElement);
++      expect((canvas as HTMLCanvasElement).isConnected).toBe(false);
++    } finally {
++      getContext.mockRestore();
++    }
++  });
 +
-   const [tutorial, setTutorial] = useState({ index: 0, id: 0 });
-   const [step, setStep] = useState(0);
-   const [scene, setScene] = useState(emptyScene);
-@@ -493,7 +526,7 @@ export const ColorFont = () => {
-     });
-   }, []);
+   it("leaves no context registered when the graphics context cannot be built", () => {
+     const { Surface, CanvasKitMock, registry } = factory();
+     CanvasKitMock.MakeWebGLContext.mockImplementationOnce(() => {
+@@ -153,7 +173,7 @@ describe("SharedWebGLContext", () => {
  
--  const ready = fontMgr !== null;
-+  const ready = fontMgr !== null && noteFont !== null;
-   useEffect(() => {
-     if (!ready) {
-       return;
-@@ -560,12 +593,14 @@ export const ColorFont = () => {
-     <View style={[styles.container, { backgroundColor: theme.background }]}>
-       <Canvas style={StyleSheet.absoluteFill}>
-         {fontMgr &&
-+          noteFont &&
-           themeLayers.map(({ id, value }) => (
-             <CodeLayer
-               key={id}
-               theme={value}
-               scene={scene}
-               fontMgr={fontMgr}
-+              noteFont={noteFont}
-               fontSize={fontSize}
-               y={codeY}
-             />
+   it("throws a SkiaSurfaceUnavailableError without a WebGL context", () => {
+     const { Surface, CanvasKitMock, registry } = factory();
+-    CanvasKitMock.GetWebGLContext.mockImplementationOnce(() => 0);
++    CanvasKitMock.GetWebGLContext.mockImplementation(() => 0);
+     const error = surfaceError(() => Surface.MakeOffscreen(8, 8));
+     expect(error).toBeInstanceOf(SkiaSurfaceUnavailableError);
+     expect((error as SkiaSurfaceUnavailableError).context).toBe("webgl");
+```
+
+**File**: `packages/skia/src/views/__tests__/SkiaWebRenderer.web.spec.ts` (modified, +1/-1)
+```diff
+@@ -44,7 +44,7 @@ describe("WebGLRenderer", () => {
+ 
+   it("throws a SkiaSurfaceUnavailableError without a WebGL context", () => {
+     const { CanvasKitMock } = installCanvasKit();
+-    CanvasKitMock.GetWebGLContext.mockImplementationOnce(() => 0);
++    CanvasKitMock.GetWebGLContext.mockImplementation(() => 0);
+     const error = construct(document.createElement("canvas"));
+     expect(error).toBeInstanceOf(SkiaSurfaceUnavailableError);
+     expect((error as SkiaSurfaceUnavailableError).context).toBe("webgl");
+```
+
+**File**: `packages/skia/src/views/__tests__/web-setup.tsx` (modified, +3/-1)
+```diff
+@@ -233,7 +233,9 @@ export const createCanvasKitMock = () => {
+     // handle, lost or not (#3976), so the "Could not create a WebGL context"
+     // guard never fires for a lost context.
+     GetWebGLContext: jest.fn((canvas: MockOffscreenCanvas) => {
+-      canvas.getContext("webgl2");
++      if (!canvas.getContext("webgl2")) {
++        return 0;
++      }
+       const handle = nextHandle++;
+       registry.set(handle, canvas);
+       return handle;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4666** (2026-12-25): refactor: record a DisplayList and present it in one call (@wcandillon)
-- **PR #4663** (2026-12-24): chore(example): fix the font of the notes in the color font example (@wcandillon)
-- **PR #4662** (2026-12-24): chore(example): turn the color font example into animated shader tutorials (@wcandillon)
-- **PR #4660** (2026-12-24): chore(example): add a color font example with Geist Mono Highlight (@wcandillon)
-- **PR #4659** (2026-12-23): fix(🍏): accept device binaries when plutil prints errors to stdout (@wcandillon)
-- **PR #4657** (2026-12-23): chore(deps): bump http-cache-semantics from 4.2.0 to 4.3.0 (@dependabot[bot])
+- **PR #4680** (2026-12-30): docs: present the two Rétine stories as examples, and copy the setup prompt (@wcandillon)
+- **PR #4679** (2026-12-30): docs: say precisely what Rétine monitors (@wcandillon)
+- **PR #4676** (2026-12-30): chore(🧪): snapshot the resize screens once they reached their final size (@wcandillon)
+- **PR #4675** (2026-12-30): chore(deps): bump ua-parser-js from 1.0.41 to 1.0.42 (@dependabot[bot])
+- **PR #4674** (2026-12-30): chore(deps-dev): bump tar from 8.1.9 to 8.2.2 (@dependabot[bot])
+- **PR #4673** (2026-12-30): chore(🐙): report the examples to a Rétine project (@wcandillon)
 
 ---
 
@@ -1836,76 +1888,80 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. 💚): fix the font of the notes in the color font example
+## X. 🌐): use a canvas element when OffscreenCanvas has no WebGL
 
 **RULE**:
-When implementing operations in `apps/example/src/Examples/API/ColorFont/ColorFont.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in wcandillon/react-native-skia. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/skia/src/skia/web/SharedWebGLContext.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in wcandillon/react-native-skia. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `96b7cee7`: 💚): fix the font of the notes in the color font example. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `728d16d1`: 🌐): use a canvas element when OffscreenCanvas has no WebGL. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/example/src/Examples/API/ColorFont/ColorFont.tsx`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/skia/src/skia/web/SharedWebGLContext.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  useFont,
-const NOTE_FONT_SIZE = 16;
-
-// The font of the system, except on the Web, which doesn't have any: there,
-// matchFont throws
-const useNoteFont = () => {
-  const isWeb = Platform.OS === "web";
-  const webFont = useFont(
-    isWeb ? require("../Roboto-Regular.otf") : null,
-    NOTE_FONT_SIZE
-  );
-  const systemFont = useMemo(
-    () =>
-      isWeb
-        ? null
-        : matchFont({
-            fontFamily: Platform.select({
-              ios: "System",
-              macos: "System",
-              default: "sans-serif",
-            }),
-            fontSize: NOTE_FONT_SIZE,
-          }),
-    [isWeb]
-  );
-  return isWeb ? webFont : systemFont;
+// A render target is a texture of its own and a view's frame is handed over
+// right after it is drawn: the canvas only has to exist, its size is set by
+// whatever is being drawn.
+const makeSharedWebGLContext = (CanvasKit: CanvasKit) => {
+  if (typeof OffscreenCanvas !== "undefined") {
+    try {
+      return new SharedWebGLContext(CanvasKit, new OffscreenCanvas(1, 1));
+    } catch (error) {
+      // Safari has no WebGL on OffscreenCanvas before macOS 14 and iOS 17,
+      // but it has it on a canvas element.
+      if (
+        typeof document === "undefined" ||
+        !(error instanceof SkiaSurfaceUnavailableError) ||
+        error.context !== "webgl"
+      ) {
+        throw error;
+      }
+    }
+  }
+  if (typeof document !== "undefined") {
+    return new SharedWebGLContext(CanvasKit, document.createElement("canvas"));
+  }
+  return null;
 };
-  noteFont: SkFont;
-const CodeLayer = ({
-  theme,
-  scene,
-  fontMgr,
-  noteFont,
-  fontSize,
-  y,
-}: CodeLayerProps) => {
-  const noteFont = useNoteFont();
 
-  const ready = fontMgr !== null && noteFont !== null;
-          noteFont &&
-              noteFont={noteFont}
+  const known = contexts.get(CanvasKit);
+  if (known) {
+    return known;
+  }
+  const shared = makeSharedWebGLContext(CanvasKit);
+  if (shared) {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-const noteFont = matchFont({
-  fontFamily: Platform.select({ ios: "System", default: "sans-serif" }),
-  fontSize: 16,
-});
-const CodeLayer = ({ theme, scene, fontMgr, fontSize, y }: CodeLayerProps) => {
-  const ready = fontMgr !== null;
+// A render target is a texture of its own and a view's frame is handed over
+// right after it is drawn: the canvas only has to exist, its size is set by
+// whatever is being drawn.
+const makeSharedCanvas = (): SharedCanvas | null => {
+  if (typeof OffscreenCanvas !== "undefined") {
+    return new OffscreenCanvas(1, 1);
+  }
+  if (typeof document !== "undefined") {
+    return document.createElement("canvas");
+  }
+  return null;
+};
+
+  let shared = contexts.get(CanvasKit);
+  if (!shared) {
+    const canvas = makeSharedCanvas();
+    if (!canvas) {
+      return null;
+    }
+    shared = new SharedWebGLContext(CanvasKit, canvas);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `96b7cee7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `728d16d1` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

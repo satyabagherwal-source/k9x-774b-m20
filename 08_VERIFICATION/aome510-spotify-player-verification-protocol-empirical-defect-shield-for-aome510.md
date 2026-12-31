@@ -4,22 +4,22 @@
 {
   "source_repository": "aome510/spotify-player",
   "source_url": "https://github.com/aome510/spotify-player",
-  "source_version": "15f47e79",
+  "source_version": "18690ea4",
   "license": "MIT",
-  "timestamp": "2026-12-27T03:33:52.289Z",
+  "timestamp": "2026-12-31T05:20:58.356Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-aome510-spotify-player",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [aome510/spotify-player](https://github.com/aome510/spotify-player) (Revision: `15f47e79`).  
-> **License**: MIT | **Timestamp**: `2026-12-27T03:33:52.289Z`  
+> **Provenance**: Harvested from [aome510/spotify-player](https://github.com/aome510/spotify-player) (Revision: `18690ea4`).  
+> **License**: MIT | **Timestamp**: `2026-12-31T05:20:58.356Z`  
 > **Learning ID**: `learn-github-aome510-spotify-player`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `aome510/spotify-player` (Commit: `15f47e79`)
+- **Target Repository**: `aome510/spotify-player` (Commit: `18690ea4`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aome510-spotify-player-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aome510/spotify-player](https://github.com/aome510/spotify-player))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T03:33:49.608Z  
+> **Harvest Timestamp**: 2026-12-31T05:20:55.652Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A Spotify player in the terminal with full feature parity
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 7374 stars
+- **Stars / Engagement**: 7385 stars
 
 ---
 
@@ -385,11 +385,22 @@ pub use queue::*;
 pub use ui::*;
 
 use crate::config;
+#[cfg(feature = "streaming")]
+use crate::ui::streaming::SharedVisBands;
 
 pub use parking_lot::{Mutex, RwLock};
 
 /// Application's shared state
 pub type SharedState = Arc<State>;
+
+/// Tracks the integrated librespot device ID and whether its Connect session is currently active.
+#[cfg(feature = "streaming")]
+#[derive(Debug)]
+struct LocalDeviceState {
+    id: String,
+    #[cfg_attr(not(feature = "media-control"), allow(dead_code))]
+    is_active: bool,
+}
 
 /// Application's state
 pub struct State {
@@ -404,11 +415,12 @@ pub struct State {
     #[cfg(feature = "streaming")]
     pub restart_integrated_client: tokio::sync::Notify,
 
-    /// Shared FFT frequency-band data written by the audio sink and read by the UI.
-    /// `Some` only when `enable_audio_visualization` is `true`; avoids allocating
-    /// the mutex/state entirely when the feature is not in use.
     #[cfg(feature = "streaming")]
-    pub vis_bands: Option<Arc<Mutex<crate::ui::streaming::VisBands>>>,
+    local_device: Mutex<Option<LocalDeviceState>>,
+
+    /// The current connection's visualization, if enabled.
+    #[cfg(feature = "streaming")]
+    pub vis_bands: Mutex<Option<SharedVisBands>>,
 
     pub logs: Arc<Mutex<VecDeque<String>>>,
 }
@@ -434,13 +446,9 @@ impl State {
             #[cfg(feature = "streaming")]
             restart_integrated_client: tokio::sync::Notify::new(),
             #[cfg(feature = "streaming")]
-            vis_bands: if configs.app_config.enable_audio_visualization {
-                Some(Arc::new(Mutex::new(
-                    crate::ui::streaming::VisBands::default(),
-                )))
-            } else {
-                None
-            },
+            local_device: Mutex::new(None),
+            #[cfg(feature = "streaming")]
+            vis_bands: Mutex::new(None),
 
             logs: log_buffer,
         }
@@ -464,13 +472,92 @@ impl State {
         self.is_streaming_enabled() && config::get_config().app_config.custom_queue
     }
 
-    /// Returns `true` when the local librespot player is actively streaming
-    /// audio (i.e. a `Playing` event has been received and no `Paused` / `stop`
-    /// has occurred since).  Used by the UI to decide whether to allocate and
-    /// render the audio-visualization area.
+    /// A replacement connection needs its own bands while the old sink drains.
+    #[cfg(feature = "streaming")]
+    pub fn new_vis_bands(&self, app: &config::AppConfig) -> Option<SharedVisBands> {
+        (!self.is_daemon && app.enable_audio_visualization).then(SharedVisBands::default)
+    }
+
+    /// Whether the UI should reserve space for the current connection's chart.
     #[cfg(feature = "streaming")]
     pub fn is_local_streaming_active(&self) -> bool {
-        self.vis_bands.as_ref().is_some_and(|b| b.lock().is_active)
+        let bands = self.vis_bands.lock().clone();
+        bands.is_some_and(|b| b.lock().is_active)
+    }
+
+    #[cfg(feature = "streaming")]
+    pub fn set_local_device(&self, device_id: String) {
+        *self.local_device.lock() = Some(LocalDeviceState {
+            id: device_id,
+            is_active: false,
+        });
+    }
+
+    #[cfg(feature = "streaming")]
+    pub fn is_current_local_device(&self, device_id: &str) -> bool {
+        self.local_device
+            .lock()
+            .as_ref()
+            .is_some_and(|d| d.id == device_id)
+    }
+
+    /// Updates whether the current integrated device's Connect session is active.
+    /// Returns `true` if `device_id` matches the current integrated device.
+    #[cfg(feature = "streaming")]
+    pub fn set_local_device_active(&self, device_id: &str, active: bool) -> bool {
+        let mut local = self.local_device.lock();
+        let Some(device) = local.as_mut().filter(|d| d.id == device_id) else {
+            return false;
+        };
+        device.is_active = active;
+        true
+    }
+
+    #[cfg(all(feature = "streaming", feature = "media-control"))]
+    pub fn is_local_device_active(&self, device_id: Option<&str>) -> bool {
+        if !self.is_streaming_enabled() {
+            return false;
+        }
+        self.local_device
+            .lock()
+            .as_ref()
+            .is_some_and(|d| d.is_active && device_id == Some(d.id.as_str()))
+    }
+}
+
+#[cfg(all(test, feature = "streaming"))]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn local_device_lifecycle_ignores_retired_devices_without_visualization() {
+        config::init_test_config();
+        let state = State::new(false, Arc::default());
+
+        state.set_local_device("dev-1".to_string());
+        #[cfg(feature = "media-control")]
+        assert!(!state.is_local_device_active(Some("dev-1")));
+
+        assert!(state.set_local_device_active("dev-1", true));
+        #[cfg(feature = "media-control")]
+        assert!(state.is_local_device_active(Some("dev-1")));
+
+        state.set_local_device("dev-2".to_string());
+        assert!(!state.is_current_local_device("dev-1"));
+        #[cfg(feature = "media-control")]
+        assert!(!state.is_local_device_active(Some("dev-2")));
+
+        assert!(state.set_local_device_active("dev-2", true));
+        assert!(!state.set_local_device_active("dev-1", false));
+        #[cfg(feature = "media-control")]
+        {
+            assert!(state.is_local_device_active(Some("dev-2")));
+            assert!(!state.is_local_device_active(Some("dev-1")));
+        }
+
+        assert!(state.set_local_device_active("dev-2", false));
+        #[cfg(feature = "media-control")]
+        assert!(!state.is_local_device_active(Some("dev-2")));
     }
 }
 
@@ -2113,15 +2200,24 @@ pub fn render_table_window(
 pub fn to_bidi_string(s: &str) -> String {
     let bidi_info = BidiInfo::new(s, None);
 
-    let bidi_string = if bidi_info.has_rtl() && !bidi_info.paragraphs.is_empty() {
-        bidi_info
-            .reorder_line(&bidi_info.paragraphs[0], 0..s.len())
-            .into_owned()
-    } else {
-        s.to_string()
-    };
+    if !bidi_info.has_rtl() || bidi_info.paragraphs.is_empty() {
+        return s.to_string();
+    }
 
-    bidi_string
+    let mut result = String::with_capacity(s.len());
+    for para in &bidi_info.paragraphs {
+        let mut line_end = para.range.end;
+        // Keep trailing paragraph separators at the end of the paragraph
+        // instead of letting RTL reordering move them to the front.
+        while line_end > para.range.start
+            && bidi_info.original_classes[line_end - 1] == unicode_bidi::BidiClass::B
+        {
+            line_end -= 1;
+        }
+        result.push_str(&bidi_info.reorder_line(para, para.range.start..line_end));
+        result.push_str(&s[line_end..para.range.end]);
+    }
+    result
 }
 
 /// formats genres depending on the number of genres and `genre_num`
@@ -2186,6 +2282,19 @@ mod tests {
     }
 
     #[test]
+    fn to_bidi_string_reorders_each_paragraph_independently() {
+        assert_eq!(to_bidi_string(""), "");
+        assert_eq!(to_bidi_string("hello world"), "hello world");
+        assert_eq!(to_bidi_string("שלום"), "םולש");
+        assert_eq!(to_bidi_string("שלום\nעולם"), "םולש\nםלוע");
+        assert_eq!(to_bidi_string("שלום\nhello"), "םולש\nhello");
+        assert_eq!(to_bidi_string("hello\nשלום"), "hello\nםולש");
+        assert_eq!(to_bidi_string("שלום\r\nעולם"), "םולש\r\nםלוע");
+        assert_eq!(to_bidi_string("שלום\n\nעולם"), "םולש\n\nםלוע");
+        assert_eq!(to_bidi_string("שלום\n"), "םולש\n");
+    }
+
+    #[test]
     fn rendering_only_visible_rows_matches_rendering_all_rows() {
         for len in [0, 1, 5, 30] {
             for height in [1, 2, 6, 40] {
@@ -2238,588 +2347,654 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `15f47e79` (2026-12-26)
-**Commit Message**: fix(ui): prefer square album covers and adapt artwork sizing (#1141)
+### Incident Patch 1: `2855cdc5` (2026-12-29)
+**Commit Message**: fix(config): validate effective config after overrides (#1140)
+
+Fixes #1031
 
 ## Summary
 
-Spotify sometimes lists a widescreen music video frame before the square album cover. We used the first image everywhere and reserved a square area in the playback window even for non-square artwork. This change prefers square artwork from the current release and adapts the cover area to the selected image.
-
-Addresses #1116. Related discussion: [#1118](https://github.com/aome510/spotify-player/pull/1118#discussion_r5040709594).
+`AppConfig::new` previously validated only `layout.library` percentages before CLI `--config-override` values were applied in `main`, so overrides could bypass that check while other bounded options (`device.volume`, `device.bitrate`, `app_refresh_duration_in_ms`, `layout.playback_window_height`, `volume_scroll_step`) and keymap/action collisions went unvalidated. This change centralizes validation behind `Configs::validate`, invokes it once after file parsing and all CLI overrides, and returns field-specific errors.
 
 ## Changes
 
-- `utils.rs`: For tracks, prefer the first square image, then an image with unknown dimensions, then the first available image. Playback, notifications, media controls and the cover cache share this selection.
-- `ui/playback.rs`: Limit automatic cover width to half the playback window so text stays visible. Respect explicit column counts and omit the spacer when the cover has no room.
-- `ui/cover_image.rs`: Calculate automatic width from the decoded image, terminal cell dimensions and available rows. Keep cached rendering here and use the same scaling policy for layout and widget encoding so small images scale up as they do in iTerm2.
-- `README.md`, `docs/config.md
+- `spotify_player/src/config/mod.rs`: Added `Configs::validate`, `AppConfig::validate`, `DeviceConfig::validate`, and replaced `LayoutConfig::check_values` with `LayoutConfig::validate` (removed the premature call inside `AppConfig::new`). Enforces `layout.library.album_percent + playlist_percent <= 99` using `checked_add`, `layout.playback_window_height` in `1..=65525` (`MAX_PLAYBACK_WINDOW_HEIGHT`, reserving room for `VIS_HEIGHT = 8` and 2 border lines), `device.volume` in `0..=100`, `device.bitrate` in `{96, 160, 320}`, `app_refresh_duration_in_ms >= 1` (leaving `pl
 
-**File**: `README.md` (modified, +2/-0)
+**File**: `docs/config.md` (modified, +4/-4)
 ```diff
-@@ -328,6 +328,8 @@ Image rendering is powered by [`ratatui-image`](https://github.com/benjajaja/rat
+@@ -164,10 +164,10 @@ The `[layout]` section configures the UI layout:
  
- **Notes**:
+ | Option                     | Description                                          | Default |
+ | -------------------------- | ---------------------------------------------------- | ------- |
+-| `library.album_percent`    | Percentage of the album window in the library.       | `40`    |
+-| `library.playlist_percent` | Percentage of the playlist window in the library.    | `40`    |
+-| `playback_window_position` | Position of the playback window (`Top` or `Bottom`). | `Top`   |
+-| `playback_window_height`   | Height of the playback window.                       | `6`     |
++| `library.album_percent`    | Percentage of the album window in the library (`album_percent + playlist_percent <= 99`).    | `40`    |
++| `library.playlist_percent` | Percentage of the playlist window in the library (`album_percent + playlist_percent <= 99`). | `40`    |
++| `playback_window_position` | Position of the playback window (`Top` or `Bottom`).                                         | `Top`   |
++| `playback_window_height`   | Height of the playback window (`1`–`65525`).                                                 | `6`     |
  
-+- For tracks, `spotify_player` prefers square artwork from the current release, even when Spotify lists a music video frame first.
-+- By default, the cover area adapts to the image's aspect ratio and uses at most half the playback window's columns. Set `cover_img_length` to a non-zero value to keep the text at a fixed position.
- - Protocol detection queries the terminal via stdio. In nested terminals (e.g. Neovim's floating terminal), the query does not reach the outer terminal emulator, so the protocol falls back to block characters.
- 
- Image rendering examples:
-```
-
-**File**: `docs/config.md` (modified, +2/-1)
-```diff
-@@ -89,7 +89,8 @@ spotify_player -o device.volume=80 -o theme=dracula
- - `enable_streaming` accepts `Always`, `Never`, or `DaemonOnly`. For backward compatibility, `true`/`false` are also accepted.
- - `border_type`, `progress_bar_type`, and `progress_bar_position` accept only the values listed in the table above.
- - `explicit_icon` can be set to any Unicode character or an empty string to disable explicit markers.
--- `cover_img_length = 0` (the default) auto-derives the cover's column count from the terminal's cell aspect ratio. Set a non-zero `cover_img_length` to size the box manually.
-+- For tracks, the playback window, cover cache, notifications and media controls use the first square image from the current release. If none is available, they prefer an image with unknown dimensions, then the first available image.
-+- `cover_img_length = 0` (the default) calculates the cover's column count from the image's aspect ratio, the terminal cell dimensions and the available rows. It uses at most half the playback window's inner width. A non-zero `cover_img_length` sets a fixed column count without this cap.
- 
- #### Media control
+ Example:
  
 ```
 
-**File**: `spotify_player/src/ui/cover_image.rs` (modified, +79/-5)
+**File**: `spotify_player/src/config/mod.rs` (modified, +105/-4)
 ```diff
-@@ -3,13 +3,67 @@ use std::io::Write;
- use anyhow::{Context, Result};
- use base64::Engine;
- use image::DynamicImage;
--use ratatui::{buffer::CellDiffOption, layout::Rect, Frame};
-+use ratatui::{
-+    buffer::CellDiffOption,
-+    layout::{Rect, Size},
-+    Frame,
-+};
- use ratatui_image::{
-     picker::{Picker, ProtocolType},
-     protocol::Protocol,
--    Image, Resize,
-+    FontSize, Image, Resize,
- };
+@@ -45,6 +45,11 @@ impl Configs {
+             cache_folder: cache_folder.to_path_buf(),
+         })
+     }
++
++    /// Validates the effective layout configuration after overrides are applied.
++    pub fn validate(&self) -> Result<()> {
++        self.app_config.validate()
++    }
+ }
  
-+use crate::state::{ImageRenderInfo, UIState};
-+
-+const RESIZE: Resize = Resize::Scale(None);
-+
-+pub(super) fn auto_cover_width(
-+    image: Option<&DynamicImage>,
-+    font: FontSize,
-+    available: Size,
-+) -> u16 {
-+    if available.area() == 0 {
-+        return 0;
-+    }
-+    if let Some(image) = image {
-+        return RESIZE.size_for(image, font, available).width;
-+    }
-+
-+    // Reserve a square until the decoded image is available.
-+    let pixels = u32::from(available.height) * u32::from(font.height);
-+    pixels
-+        .div_ceil(u32::from(font.width.max(1)))
-+        .min(u32::from(available.width)) as u16
-+}
-+
-+pub(super) fn render_cover_image(
-+    frame: &mut Frame,
-+    ui: &mut UIState,
-+    area: Rect,
-+    image: Option<(&str, &DynamicImage)>,
-+) {
-+    let cached = &mut ui.last_cover_image_render_info;
-+    let Some((url, img)) = image.filter(|_| !area.is_empty()) else {
-+        *cached = ImageRenderInfo::default();
-+        return;
-+    };
-+
-+    if cached.url != url || cached.render_area != area {
-+        let state = CoverImage::new(&ui.picker, img, area)
-+            .inspect_err(|err| tracing::error!("Failed to encode cover image: {err:#}"))
-+            .ok();
-+        *cached = ImageRenderInfo {
-+            url: url.to_owned(),
-+            render_area: area,
-+            state,
-+        };
-+    }
-+    if let Some(cover) = &mut cached.state {
-+        cover.render(frame, area);
-+    }
-+}
-+
- /// A cover image prepared for a fixed render area. Construct it once per `(url, area)` and reuse
- /// it across frames.
- pub enum CoverImage {
-@@ -23,22 +77,22 @@ pub enum CoverImage {
+ #[derive(Debug, Deserialize, Serialize, ConfigParse)]
+@@ -452,10 +457,31 @@ impl Default for LayoutConfig {
+     }
+ }
  
- impl CoverImage {
-     /// Prepare `img` for rendering into `area` using the protocol selected by `picker`.
--    pub fn new(picker: &Picker, img: &DynamicImage, area: Rect) -> Result<Self> {
-+    fn new(picker: &Picker, img: &DynamicImage, area: Rect) -> Result<Self> {
-         if picker.protocol_type() == ProtocolType::Iterm2 {
-             Ok(Self::Iterm2 {
-                 escape: encode_iterm2(img, area)?,
-                 drawn: false,
-             })
-         } else {
-             let protocol = picker
--                .new_protocol(img.clone(), area.into(), Resize::Fit(None))
-+                .new_protocol(img.clone(), area.into(), RESIZE)
-                 .context("encode cover image protocol")?;
-             Ok(Self::Widget(Box::new(protocol)))
++// Reserve room for the visualization bar chart (8 rows) and bottom border lines (2 rows)
++// so `split_rect_for_playback_window` never wraps `u16`.
++const MAX_PLAYBACK_WINDOW_HEIGHT: usize = u16::MAX as usize - 10;
++
+ impl LayoutConfig {
+-    fn check_values(&self) -> anyhow::Result<()> {
+-        if self.library.album_percent + self.library.playlist_percent > 99 {
+-            anyhow::bail!("Invalid library layout: summation of album_percent and playlist_percent cannot be greater than 99!");
++    fn validate(&self) -> anyhow::Result<()> {
++        if self
++            .library
++            .album_percent
++            .checked_add(self.library.playlist_percent)
++            .is_none_or(|sum| sum > 99)
++        {
++            anyhow::bail!(
++                "Invalid layout.library: album_percent ({}) + playlist_percent ({}) cannot be greater than 99",
++                self.library.album_percent,
++                self.library.playlist_percent
++            );
++        }
++        if self.playback_window_height == 0
++            || self.playback_window_height > MAX_PLAYBACK_WINDOW_HEIGHT
++        {
++            anyhow::bail!(
++                "Invalid layout.playback_window_height ({}): must be between 1 and {MAX_PLAYBACK_WINDOW_HEIGHT}",
++                self.playback_window_height
++            );
          }
+         Ok(())
+     }
+@@ -468,10 +494,13 @@ impl AppConfig {
+             config.write_config_file(path)?;
+         }
+ 
+-        config.layout.check_values()?;
+         Ok(config)
      }
  
-     /// Render the cover image into `area`.
--    pub fn render(&mut self, frame: &mut Frame, area: Rect) {
-+    fn render(&mut self, frame: &mut Frame, area: Rect) {
-         match self {
-             Self::Widget(protocol) => frame.render_widget(Image::new(protocol.as_ref()), area),
-             Self::Iterm2 { escape, drawn } => {
-@@ -97,3 +151,23 @@ fn write_iterm2(escape: &str, area: Rect) -> std::io::Result<()> {
-     out.write_all(b"\x1b8")?; // DEC restore cursor
-     out.flush()
- }
++    pub fn validate(&self) -> Result<()> {
++        self.layout.validate()
++    }
 +
-+#[cfg(test)]
-+mod tests {
-+    use super::CoverImage;
-+    use image::DynamicImage;
-+    use ratatui::layout::{Rect, Size};
-+    use ratatui_image::picker::Picker;
+     // parses configurations from an application config file in `path` folder,
+     // then updates the current configurations accordingly.
+     // returns false if no config file found and true otherwise
+@@ -607,4 +636,76 @@ mod tests {
+         apply_config_override(&mut config, "load_liked_tracks_on_startup", "false").unwrap();
+         assert!(!config.load_liked_tracks_on_startup);
+     }
 +
 +    #[test]
-+    fn small_cover_image_scales_to_fill_render_area() {
-+        let picker = Picker::halfblocks();
-+        let img = DynamicImage::new_rgb8(40, 40);
-+        let area = Rect::new(0, 0, 10, 5);
-+        let cover = CoverImage::new(&picker, &img, area).unwrap();
-+        let CoverImage::Widget(protocol) = cover else {
-+            panic!("expected widget protocol for halfblocks picker");
-+        };
-+        assert_eq!(protocol.size(), Size::new(10, 5));
-+    }
-+}
-```
-
-**File**: `spotify_player/src/ui/playback.rs` (modified, +112/-91)
-```diff
-@@ -1,14 +1,16 @@
-+#[cfg(feature = "image")]
-+use super::cover_image::{auto_cover_width, render_cover_image};
- use super::{
-     config, utils::construct_and_render_block, Alignment, Borders, Constraint, Frame, Gauge,
-     Layout, Line, LineGauge, Modifier, Paragraph, PlaybackMetadata, Rect, SharedState, Span, Style,
-     Text, UIStateGuard, Wrap,
- };
--#[cfg(feature = "image")]
--use crate::state::ImageRenderInfo;
- use crate::{
-     state::Track,
-     ui::utils::{format_genres, to_bidi_string},
- };
-+#[cfg(feature = "image")]
-+use ratatui::layout::Size;
- use rspotify::model::Id;
- 
- /// Render a playback window showing information about the current playback, which includes
-@@ -47,73 +49,45 @@ pub fn render_playback_window(
-                 }
-             };
- 
-+            #[cfg(feature = "image")]
-             let (metadata_rect, progress_bar_rect) = {
--                // Render the track's cover image if `image` feature is enabled
--                #[cfg(feature = "image")]
--                {
--                    let configs = config::get_config();
--                    // Split the allocated rectangle into `metadata_rect`, `cover_img_rect` and `progress_bar_rect`
--                    let (metadata_rect, cover_img_rect, progress_bar_rect) =
--                        match configs.app_config.progress_bar_position {
--                            config::ProgressBarPosition::Bottom => {
--                                let ver_chunks = split_rect_for_progress_bar(rect); // rect, progress_bar_rect
--                                let hor_chunks = split_rect_for_cover_img(ver_chunks.0, &ui.picker); // cover_img_rect, metadata_rect
--                                (hor_chunks.1, hor_chunks.0, ver_chunks.1)
--                            }
--                            config::ProgressBarPosition::Right => {
--                                let hor_chunks = split_rect_for_cover_img(rect, &ui.picker); // cover_img_rect, rect
--                                let ver_chunks = split_rect_for_progress_bar(hor_chunks.1); // metadata_rect, progress_bar_rect
--                                (ver_chunks.0, hor_chunks.0, ver_chunks.1)
--                            }
--                        };
--
--                    let url = match item {
--                        rspotify::model::PlayableItem::Track(track) => {
--                            crate::utils::get_track_album_image_url(track).map(String::from)
-+                let config = &config::get_config().app_config;
-+                let url = match item {
-+                    rspotify::model::PlayableItem::Track(track) => {
-+                        crate::utils::get_track_album_image_url(track)
-+                    }
-+                    rspotify::model::PlayableItem::Episode(episode) => {
-+                        crate::utils::get_episode_show_image_url(episode)
-+                    }
-+                    rspotify::model::PlayableItem::Unknown(_) => None,
-+                };
-+                let data = state.data.read();
-+                let img = url.and_then(|url| data.caches.images.get(url));
-+                let size = Size::new(
-+                    config.cover_img_length as u16,
-+                    config.cover_img_width as u16,
-+                );
-+                let split_cover =
-+                    |area| split_rect_for_cover_img(area, size, ui.picker.font_size(), img);
-+                let (metadata_rect, cover_img_rect, progress_bar_rect) =
-+                    match config.progress_bar_position {
-+                        config::ProgressBarPosition::Bottom => {
-+                            let (area, progress) = split_rect_for_progress_bar(rect);
-+                            let (cover, metadata) = split_cover(area);
-+                            (metadata, cover, progress)
-                         }
--                        rspotify::model::PlayableItem::Episode(episode) => {
--                            crate::utils::get_episode_show_image_url(episode).map(String::from)
-+                        config::ProgressBarPosition::Right => {
-+                            let (cover, area) = split_cover(rect);
-+                            let (metadata, progress) = split_rect_for_progress_bar(area);
-+                            (metadata, cover, progress)
-                         }
--                        rspotify::model::PlayableItem::Unknown(_) => None,
-                     };
--                    if let Some(url) = url {
--                        let data = state.data.read();
--                        if let Some(img) = data.caches.images.get(&url) {
--                            if ui.last_cover_image_render_info.url != url
--                                || ui.last_cover_image_render_info.render_area != cover_img_rect
--                            {
--                                let state = match crate::ui::cover_image::CoverImage::new(
--                                    &ui.picker,
--                                    img,
--                                    cover_i
-```
-
-**File**: `spotify_player/src/utils.rs` (modified, +50/-7)
-```diff
-@@ -19,16 +19,22 @@ where
-     })
- }
- 
--#[allow(dead_code)]
- pub fn get_track_album_image_url(track: &rspotify::model::FullTrack) -> Option<&str> {
--    if track.album.images.is_empty() {
--        None
--    } else {
--        Some(&track.album.images[0].url)
--    }
-+    album_image_url(&track.album.images)
-+}
++    fn test_validate_layout_bounds() {
++        let cases: &[(&[(&str, &str)], bool)] = &[
++            (
++                &[
++                    ("layout.library.album_percent", "49"),
++                    ("layout.library.playlist_percent", "50"),
++                ],
++                true,
++            ),
++            (
++                &[
++                    ("layout.library.album_percent", "50"),
++                    ("layout.library.playlist_percent", "50"),
++                ],
++                false,
++            ),
++            (
++                &[
++                    ("layout.library.album_percent", "65535"),
++                    ("layout.library.playlist_percent", "1"),
++                ],
++                false,
++            ),
++            (&[("layout.playback_window_height", "0")], false),
++            (&[("layout.playback_window_height", "65525")], true),
++            (&[("layout.playback_window_height", "65526")], false),
++        ];
 +
-+fn album_image_url(images: &[rspotify::model::Image]) -> Option<&str> {
-+    // Spotify can list video frames before the cover. Keep Spotify's order within each group.
-+    images
-+        .iter()
-+        .min_by_key(|image| match (image.width, image.height) {
-+            (Some(w), Some(h)) if w == h && w > 0 => 0,
-+            (None | Some(0), _) | (_, None | Some(0)) => 1,
-+            _ => 2,
-+        })
-+        .map(|image| image.url.as_str())
- }
- 
--#[allow(dead_code)]
- pub fn get_episode_show_image_url(episode: &rspotify::model::FullEpisode) -> Option<&str> {
-     if episode.show.images.is_empty() {
-         None
-@@ -95,3 +101,40 @@ pub fn filtered_items_from_query<'a, T: std::fmt::Display>(
-         })
-         .collect::<Vec<_>>()
- }
-+
-+#[cfg(test)]
-+mod tests {
-+    use super::album_image_url;
-+    use rspotify::model::Image;
-+
-+    fn image(url: &str, width: Option<u32>, height: Option<u32>) -> Image {
-+        Image {
-+            url: url.to_owned(),
-+            width,
-+            height,
++        for &(overrides, expect_ok) in cases {
++            let mut config = AppConfig::default();
++            for &(key, value) in overrides {
++                apply_config_override(&mut config, key, value).unwrap();
++            }
++            assert_eq!(config.validate().is_ok(), expect_ok, "{overrides:?}");
 +        }
 +    }
 +
 +    #[test]
-+    fn prefers_first_square_cover_over_video_frames_and_unknown_sizes() {
-+        let images = [
-+            image("frame", Some(1280), Some(720)),
-+            image("unknown", None, None),
-+            image("cover", Some(640), Some(640)),
-+            image("thumbnail", Some(64), Some(64)),
-+        ];
-+        assert_eq!(album_image_url(&images), Some("cover"));
-+    }
++    fn test_configs_validate_after_override() {
++        let config_dir = tempfile::tempdir().unwrap();
++        let cache_dir = tempfile::tempdir().unwrap();
 +
-+    #[test]
-+    fn falls_back_to_unknown_size_then_first_available_image() {
-+        let images = [
-+            image("frame", Some(1280), Some(720)),
-+            image("smaller-frame", Some(640), Some(360)),
-+            image("unknown", Some(640), None),
-+        ];
-+        assert_eq!(album_image_url(&images), Some("unknown"));
-+        assert_eq!(album_image_url(&images[..2]), Some("frame"));
-+        assert_eq!(album_image_url(&[]), None);
++        std::fs::write(
++            config_dir.path().join(APP_CONFIG_FILE),
++            "[layout.library]\nalbum_percent = 40\nplaylist_percent = 40\n",
++        )
++        .unwrap();
++        let mut configs = Configs::new(config_dir.path(), cache_dir.path()).unwrap();
++        apply_config_override(
++            &mut configs.app_config,
++            "layout.library.album_percent",
++            "70",
++        )
++        .unwrap();
++        assert!(configs.validate().is_err());
++
++        std::fs::write(
++            config_dir.path().join(APP_CONFIG_FILE),
++            "[layout.library]\nalbum_percent = 60\nplaylist_percent = 60\n",
++        )
++        .unwrap();
++        let mut configs = Configs::new(config_dir.path(), cache_dir.path()).unwrap();
++        apply_config_override(
++            &mut configs.app_config,
++            "layout.library.album_percent",
++            "30",
++        )
++        .unwrap();
++        assert!(configs.validate().is_ok());
 +    }
-+}
+ }
+```
+
+**File**: `spotify_player/src/main.rs` (modified, +1/-0)
+```diff
+@@ -290,6 +290,7 @@ fn main() -> Result<()> {
+                 apply_config_override(&mut configs.app_config, key, value)?;
+             }
+         }
++        configs.validate().context("invalid configuration")?;
+         config::set_config(configs);
+     }
+ 
+```
+
+**File**: `spotify_player/src/ui/playback.rs` (modified, +2/-1)
+```diff
+@@ -442,7 +442,8 @@ fn split_rect_for_playback_window(state: &SharedState, rect: Rect) -> (Rect, Rec
+         config::ProgressBarPosition::Bottom => 2,
+         config::ProgressBarPosition::Right => 1,
+     };
+-    let playback_width = (playback_width + num_lines) as u16;
++    let playback_width =
++        u16::try_from(playback_width.saturating_add(num_lines)).unwrap_or(u16::MAX);
+ 
+     match configs.app_config.layout.playback_window_position {
+         config::Position::Top => {
 ```
 
 ---
 
-### Incident Patch 2: `a3727a2e` (2026-12-26)
-**Commit Message**: perf(ui): only build visible rows of track and episode tables (#1139)
-
-Fixes #991
+### Incident Patch 2: `4a86947a` (2026-12-29)
+**Commit Message**: feat(ui): improve audio visualizer frequency balance and playback timing (#1143)
 
 ## Summary
-The UI rebuilt every row of the track table on each refresh (32 ms by default), so large playlists used a lot of CPU. Now only the rows visible on screen are built. The others are blank placeholders, so selection and scrolling work as before.
+
+The visualizer drew frames as soon as Spotify decoded them, so the bars could move ahead of the sound. The old frequency mapping also squeezed everything below 250 Hz into four bands. Building on #1121, this change schedules frames for estimated playback time and gives bass and treble more room on the chart.
+
+Fixes #1050
 
 ## Changes
-- `ui/page.rs`: skip building off-screen rows in the track and episode tables
-- `ui/utils.rs`: add `visible_table_rows`, with a test that compares the output against rendering all rows
 
-## Notes
-- Rendering a 4,000-track playlist in a release-build benchmark went from about 16 ms to 0.86 ms per frame, with identical output.
-- Not tested in a live Spotify session.
-- This change was written with AI assistance (Claude).
+- **Visualizer (`ui/streaming.rs`):** Use a 4096-sample FFT and 128 logarithmic bands from 30 Hz to 16 kHz. Interpolate narrow bass bands and apply a +3 dB/octave tilt around 1 kHz to balance the spectrum.
+- **Playback (`streaming.rs`, `client`, `state`):** Account for buffered audio, discard stale FFT overlap after long gaps, and keep each connection’s frames separate so a retiring player cannot clear the new chart. Skip visualization work in daemon mode.
+- **Configuration (`app.toml`):** Set `audio_visualization_delay_ms` for additional output latency, such as Bluetooth. It defaults to `0`, caps at `5000`, and affects only the bars.
+- **Tests:** Cover frequency balance, frame timing, delay limits, underruns, failed stops, and reconnects. Timing tests use exp
 
-**File**: `spotify_player/src/ui/page.rs` (modified, +55/-24)
+**File**: `README.md` (modified, +5/-1)
 ```diff
-@@ -15,8 +15,8 @@ use super::{
-     config, utils, utils::construct_and_render_block, Album, Alignment, Artist, ArtistFocusState,
-     Borders, BrowsePageUIState, Cell, Constraint, Context, ContextPageUIState, DataReadGuard,
-     Frame, Id, Layout, LibraryFocusState, MutableWindowState, Orientation, PageState, Paragraph,
--    PlaylistFolderItem, Rect, Row, SearchFocusState, SharedState, Style, Table, Text, Track,
--    UIStateGuard,
-+    PlaylistFolderItem, Rect, Row, SearchFocusState, SharedState, Style, Table, TableState, Text,
-+    Track, UIStateGuard,
- };
- use crate::state::BidiDisplay;
- use crate::ui::utils::to_bidi_string;
-@@ -1114,10 +1114,18 @@ fn render_track_table(
-     };
+@@ -304,10 +304,14 @@ cargo install spotify_player --no-default-features
  
-     let n_tracks = tracks.len();
-+    let Some(table_state) = track_table_state(ui, is_artist_liked_songs) else {
-+        return;
-+    };
-+    let visible_rows = utils::visible_table_rows(table_state, n_tracks, rect);
-     let rows = tracks
-         .into_iter()
-         .enumerate()
-         .map(|(id, t)| {
-+            if !visible_rows.contains(&id) {
-+                return Row::default().height(1);
-+            }
-+
-             let track_no = match selected_index {
-                 Some(sel_idx) => {
-                     if id == sel_idx {
-@@ -1213,31 +1221,42 @@ fn render_track_table(
-     .column_spacing(2)
-     .row_highlight_style(ui.theme.selection(is_active));
+ ### Audio Visualization
  
--    if let PageState::Context {
-+    if let Some(table_state) = track_table_state(ui, is_artist_liked_songs) {
-+        utils::render_table_window(frame, track_table, rect, n_tracks, table_state);
-+    }
-+}
-+
-+/// Get the state of the track table displayed in the current context page
-+fn track_table_state<'a>(
-+    ui: &'a mut UIStateGuard,
-+    is_artist_liked_songs: bool,
-+) -> Option<&'a mut TableState> {
-+    let PageState::Context {
-         state: Some(state), ..
-     } = ui.current_page_mut()
--    {
--        let playable_table_state = match state {
--            ContextPageUIState::Artist {
--                top_track_table,
--                liked_track_table,
--                ..
--            } => {
--                if is_artist_liked_songs {
--                    liked_track_table
--                } else {
--                    top_track_table
--                }
--            }
--            ContextPageUIState::Playlist { track_table }
--            | ContextPageUIState::Album { track_table }
--            | ContextPageUIState::Tracks { track_table } => track_table,
--            ContextPageUIState::Show { .. } => {
--                unreachable!("show's episode table should be handled by render_episode_table")
-+    else {
-+        return None;
-+    };
-+
-+    Some(match state {
-+        ContextPageUIState::Artist {
-+            top_track_table,
-+            liked_track_table,
-+            ..
-+        } => {
-+            if is_artist_liked_songs {
-+                liked_track_table
-+            } else {
-+                top_track_table
-             }
--        };
--        utils::render_table_window(frame, track_table, rect, n_tracks, playable_table_state);
--    }
-+        }
-+        ContextPageUIState::Playlist { track_table }
-+        | ContextPageUIState::Album { track_table }
-+        | ContextPageUIState::Tracks { track_table } => track_table,
-+        ContextPageUIState::Show { .. } => {
-+            unreachable!("show's episode table should be handled by render_episode_table")
-+        }
-+    })
- }
+-Real-time audio visualization is displayed in the playback window as a frequency-band bar chart (64 log-scale bands from bass (left) to treble (right)) while music is streamed locally via the integrated [librespot](https://github.com/librespot-org/librespot) player. The visualization area is hidden when playback is on an external Spotify Connect device or when the playback is not playing.
++Real-time audio visualization is displayed in the playback window as a frequency bar chart (log-scale, from 30 Hz on the left to 16 kHz on the right) while music is streamed locally via the integrated [librespot](https://github.com/librespot-org/librespot) player. The visualization area is hidden when playback is on an external Spotify Connect device or when the playback is not playing.
  
- fn render_episode_table(
-@@ -1271,10 +1290,22 @@ fn render_episode_table(
-     };
+ Set `enable_audio_visualization` to `true` in your config to enable this feature. The bars are colored by amplitude using the active theme's `visualization` component style (`low`/`mid`/`high` colors); see [config docs](https://github.com/aome510/spotify-player/blob/master/docs/config.md).
  
-     let n_episodes = episodes.len();
-+    let PageState::Context {
-+        state: Some(ContextPageUIState::Show { episode_table }),
-+        ..
-+    } = ui.current_page_mut()
-+    else {
-+        return;
-+    };
-+    let visible_rows = utils::visible_table_rows(episode_table, n_episodes, rect);
-     let rows = episodes
-         .into_iter()
-         .enumerate()
-         .map(|(id, e)| {
-+            if !visible_rows.contains(&id) {
-+                return Row::default().height(1);
-+            }
++The player estimates how much audio is queued for playback. If the bars still run ahead of the sound, for example with Bluetooth headphones, set `audio_visualization_delay_ms` to the extra delay in milliseconds (default `0`, maximum `5000`). This delays only the bars, not the audio.
 +
-             let index_str = match selected_index {
-                 Some(sel_idx) => {
-                     if id == sel_idx {
++If the audio backend resamples the stream (for example, from 44.1 to 48 kHz), the bars may gradually drift out of sync during continuous playback. A fixed delay compensates for constant latency, not drift.
++
+ ![Audio Visualization](https://github.com/user-attachments/assets/8c21c1b0-5276-4a9e-b719-e0c2bd555537)
+ 
+ ### Media Control
 ```
 
-**File**: `spotify_player/src/ui/utils.rs` (modified, +75/-0)
+**File**: `docs/config.md` (modified, +1/-0)
 ```diff
-@@ -2,6 +2,7 @@ use super::{
-     config, Block, BorderType, Borders, Frame, List, ListItem, ListState, Rect, Span, Style, Table,
-     TableState,
- };
-+use std::ops::Range;
- use unicode_bidi::BidiInfo;
+@@ -55,6 +55,7 @@ spotify_player -o device.volume=80 -o theme=dracula
+ | `enable_streaming`                   | Enable streaming (`Always`, `Never`, or `DaemonOnly`).                                                                              | `Always`                                                               |
+ | `load_liked_tracks_on_startup`       | Load all liked tracks at startup (useful to avoid rate limits with large libraries).                                                | `true`                                                                 |
+ | `enable_audio_visualization`         | Show a real-time frequency bar chart in the playback window (requires `streaming` feature).                                         | `false`                                                                |
++| `audio_visualization_delay_ms`       | Extra visualization delay in ms for outputs such as Bluetooth headphones. Values above `5000` are capped and logged (requires `streaming` feature). | `0`                                                                    |
+ | `enable_notify`                      | Enable notifications (requires `notify` feature).                                                                                   | `true`                                                                 |
+ | `enable_cover_image_cache`           | Cache covers on disk for reuse and notification icons. Disabling this still allows in-memory rendering with `image`.                | `true`                                                                 |
+ | `notify_streaming_only`              | Send notifications only when streaming is active (requires `streaming` and `notify` features).                                      | `false`                                                                |
+```
+
+**File**: `examples/app.toml` (modified, +2/-0)
+```diff
+@@ -17,6 +17,8 @@ page_size_in_rows = 20
+ enable_media_control = false
+ enable_streaming = "Always"
+ load_liked_tracks_on_startup = true
++enable_audio_visualization = false
++audio_visualization_delay_ms = 0
+ enable_notify = true
+ enable_cover_image_cache = true
+ notify_streaming_only = false
+```
+
+**File**: `spotify_player/src/client/mod.rs` (modified, +3/-2)
+```diff
+@@ -265,8 +265,8 @@ impl AppClient {
+         session: librespot_core::Session,
+         creds: librespot_core::authentication::Credentials,
+     ) -> Result<()> {
+-        let new_conn =
+-            crate::streaming::new_connection(self.clone(), state, session, creds).await?;
++        let (new_conn, vis_bands) =
++            crate::streaming::new_connection(self.clone(), state.clone(), session, creds).await?;
+         let mut stream_conn = self.stream_conn.lock();
+         // shutdown old streaming connection and replace it with a new connection
+         if let Some(conn) = stream_conn.as_ref() {
+@@ -275,6 +275,7 @@ impl AppClient {
+             }
+         }
+         *stream_conn = Some(new_conn);
++        *state.vis_bands.lock() = vis_bands;
+         Ok(())
+     }
  
- /// Construct and render a block.
-@@ -123,6 +124,25 @@ fn adjust_table_state(state: &mut TableState, len: usize) {
+```
+
+**File**: `spotify_player/src/config/mod.rs` (modified, +4/-0)
+```diff
+@@ -126,6 +126,8 @@ pub struct AppConfig {
+ 
+     #[cfg(feature = "streaming")]
+     pub enable_audio_visualization: bool,
++    #[cfg(feature = "streaming")]
++    pub audio_visualization_delay_ms: u64,
+ 
+     #[cfg(feature = "notify")]
+     pub enable_notify: bool,
+@@ -400,6 +402,8 @@ impl Default for AppConfig {
+ 
+             #[cfg(feature = "streaming")]
+             enable_audio_visualization: false,
++            #[cfg(feature = "streaming")]
++            audio_visualization_delay_ms: 0,
+ 
+             #[cfg(feature = "notify")]
+             enable_notify: true,
+```
+
+**File**: `spotify_player/src/state/mod.rs` (modified, +14/-16)
+```diff
+@@ -16,6 +16,8 @@ pub use queue::*;
+ pub use ui::*;
+ 
+ use crate::config;
++#[cfg(feature = "streaming")]
++use crate::ui::streaming::SharedVisBands;
+ 
+ pub use parking_lot::{Mutex, RwLock};
+ 
+@@ -35,11 +37,9 @@ pub struct State {
+     #[cfg(feature = "streaming")]
+     pub restart_integrated_client: tokio::sync::Notify,
+ 
+-    /// Shared FFT frequency-band data written by the audio sink and read by the UI.
+-    /// `Some` only when `enable_audio_visualization` is `true`; avoids allocating
+-    /// the mutex/state entirely when the feature is not in use.
++    /// The current connection's visualization, if enabled.
+     #[cfg(feature = "streaming")]
+-    pub vis_bands: Option<Arc<Mutex<crate::ui::streaming::VisBands>>>,
++    pub vis_bands: Mutex<Option<SharedVisBands>>,
+ 
+     pub logs: Arc<Mutex<VecDeque<String>>>,
+ }
+@@ -65,13 +65,7 @@ impl State {
+             #[cfg(feature = "streaming")]
+             restart_integrated_client: tokio::sync::Notify::new(),
+             #[cfg(feature = "streaming")]
+-            vis_bands: if configs.app_config.enable_audio_visualization {
+-                Some(Arc::new(Mutex::new(
+-                    crate::ui::streaming::VisBands::default(),
+-                )))
+-            } else {
+-                None
+-            },
++            vis_bands: Mutex::new(None),
+ 
+             logs: log_buffer,
+         }
+@@ -95,12 +89,16 @@ impl State {
+         self.is_streaming_enabled() && config::get_config().app_config.custom_queue
+     }
+ 
+-    /// Returns `true` when the local librespot player is actively streaming
+-    /// audio (i.e. a `Playing` event has been received and no `Paused` / `stop`
+-    /// has occurred since).  Used by the UI to decide whether to allocate and
+-    /// render the audio-visualization area.
++    /// A replacement connection needs its own bands while the old sink drains.
++    #[cfg(feature = "streaming")]
++    pub fn new_vis_bands(&self, app: &config::AppConfig) -> Option<SharedVisBands> {
++        (!self.is_daemon && app.enable_audio_visualization).then(SharedVisBands::default)
++    }
++
++    /// Whether the UI should reserve space for the current connection's chart.
+     #[cfg(feature = "streaming")]
+     pub fn is_local_streaming_active(&self) -> bool {
+-        self.vis_bands.as_ref().is_some_and(|b| b.lock().is_active)
++        let bands = self.vis_bands.lock().clone();
++        bands.is_some_and(|b| b.lock().is_active)
      }
  }
+```
+
+**File**: `spotify_player/src/streaming.rs` (modified, +15/-23)
+```diff
+@@ -1,4 +1,4 @@
+-use crate::{client::AppClient, config, state::SharedState};
++use crate::{client::AppClient, config, state::SharedState, ui::streaming::SharedVisBands};
+ use anyhow::Context;
+ use librespot_connect::{ConnectConfig, Spirc};
+ use librespot_core::authentication::Credentials;
+@@ -162,7 +162,7 @@ pub async fn new_connection(
+     state: SharedState,
+     session: Session,
+     creds: Credentials,
+-) -> anyhow::Result<Spirc> {
++) -> anyhow::Result<(Spirc, Option<SharedVisBands>)> {
+     let configs = config::get_config();
+     let device = &configs.app_config.device;
  
-+/// Get the range of rows that are visible when rendering a table of single-line rows
-+/// with a single-line header inside `rect`.
-+///
-+/// Building a row's content is expensive, so callers should only do it for rows in this range.
-+/// Rows outside of it still need a (blank) placeholder to keep the row indices valid.
-+pub fn visible_table_rows(state: &mut TableState, len: usize, rect: Rect) -> Range<usize> {
-+    adjust_table_state(state, len);
-+
-+    let height = usize::from(rect.height.saturating_sub(1));
-+    let selected = state.selected().unwrap_or_default();
-+    // must match how `Table` scrolls to keep the selected row visible
-+    let start = state
-+        .offset()
-+        .min(selected)
-+        .max((selected + 1).saturating_sub(height));
-+
-+    start..(start + height).min(len)
-+}
-+
- pub fn render_table_window(
-     frame: &mut Frame,
-     widget: Table,
-@@ -176,3 +196,58 @@ pub fn format_genres(genres: &[String], genre_num: u8) -> String {
+@@ -207,23 +207,20 @@ pub async fn new_connection(
+         session.device_id()
+     );
  
-     genre_str
++    let vis_bands = state.new_vis_bands(&configs.app_config);
+     let player = {
+-        // Clone the Option<Arc<...>> so the factory closure can move it.
+-        // vis_bands is Some iff enable_audio_visualization is true.
+-        let vis_bands = state.vis_bands.as_ref().map(Arc::clone);
++        let vis_bands = vis_bands.clone();
++        let vis_delay =
++            std::time::Duration::from_millis(configs.app_config.audio_visualization_delay_ms);
+         player::Player::new(
+             player_config,
+             session.clone(),
+             mixer.get_soft_volume(),
+             move || -> Box<dyn Sink> {
+                 let real = backend(None, AudioFormat::default());
+-                if let Some(ref bands) = vis_bands {
++                if let Some(bands) = vis_bands {
+                     Box::new(crate::ui::streaming::VisualizationSink::new(
+-                        real,
+-                        Arc::clone(bands),
+-                        // librespot defaults to 44100 Hz; adjust here if
+-                        // PlayerConfig::sample_rate is changed in the future.
+-                        44_100.0,
++                        real, bands, vis_delay,
+                     ))
+                 } else {
+                     real
+@@ -239,6 +236,7 @@ pub async fn new_connection(
+         configs.app_config.pause_on_startup && IS_FIRST_CONNECTION.swap(false, Ordering::SeqCst);
+ 
+     let player_event_task = tokio::task::spawn({
++        let vis_bands = vis_bands.clone();
+         let mut channel = player.get_player_event_channel();
+         async move {
+             let mut pause_armed = pause_on_startup;
+@@ -278,18 +276,12 @@ pub async fn new_connection(
+                     }
+                     Ok(Some(event)) => {
+                         tracing::info!("Got a new player event: {event:?}");
+-                        match event {
+-                            PlayerEvent::Playing { .. } => {
+-                                if let Some(ref bands) = state.vis_bands {
+-                                    bands.lock().is_active = true;
+-                                }
++                        if let Some(bands) = &vis_bands {
++                            match event {
++                                PlayerEvent::Playing { .. } => bands.lock().is_active = true,
++                                PlayerEvent::Paused { .. } => bands.lock().is_active = false,
++                                _ => {}
+                             }
+-                            PlayerEvent::Paused { .. } => {
+-                                if let Some(ref bands) = state.vis_bands {
+-                                    bands.lock().is_active = false;
+-                                }
+-                            }
+-                            _ => {}
+                         }
+                         state.playback_changed.notify_one();
+ 
+@@ -323,5 +315,5 @@ pub async fn new_connection(
+ 
+     tracing::info!("New streaming connection has been established!");
+ 
+-    Ok(spirc)
++    Ok((spirc, vis_bands))
  }
+```
+
+**File**: `spotify_player/src/ui/streaming.rs` (modified, +404/-270)
+```diff
+@@ -15,158 +15,212 @@ use ratatui::{
+ use rustfft::{num_complex::Complex, FftPlanner};
+ use std::collections::VecDeque;
+ use std::sync::Arc;
+-use std::time::Instant;
++use std::time::{Duration, Instant};
+ 
+-const FFT_SIZE: usize = 1024;
+-/// Number of new samples consumed per FFT frame (overlap = `FFT_SIZE` - `HOP_SIZE`).
+-/// At 44100 Hz: 128 samples ≈ 2.9 ms between updates.
++/// 4096 samples give 10.8 Hz bins at 44.1 kHz, enough to tell the bass bands apart.
++const FFT_SIZE: usize = 4096;
++/// New samples consumed per FFT frame (2.9 ms at 44.1 kHz).
+ const HOP_SIZE: usize = 128;
+-pub const NUM_BANDS: usize = 128;
++const NUM_BANDS: usize = 128;
++/// Frequency range covered by the bands. Music has little content above 16 kHz.
++const MIN_FREQ: f32 = 30.0;
++const MAX_FREQ: f32 = 16_000.0;
++/// Bands are tilted by +3 dB per octave around this frequency. Music loses about
++/// that much as frequency rises, so without the tilt the chart always leans left.
++const TILT_PIVOT_FREQ: f32 = 1_000.0;
++const SAMPLE_RATE: f32 = librespot_playback::SAMPLE_RATE as f32;
++const MAX_OUTPUT_LATENCY: Duration = Duration::from_secs(5);
++/// Bound drift between the device clock and the monotonic clock during gapless playback.
++const MAX_BACKEND_QUEUE: Duration = Duration::from_secs(1);
++/// Keep another second of history for slow renders, even at the maximum delay.
++const MAX_PENDING_FRAMES: usize = {
++    let seconds = MAX_OUTPUT_LATENCY.as_secs() + MAX_BACKEND_QUEUE.as_secs() + 1;
++    (seconds as usize * librespot_playback::SAMPLE_RATE as usize).div_ceil(HOP_SIZE)
++};
+ 
+ /// Height (in terminal rows) reserved for the audio visualization bar chart.
+ pub const VIS_HEIGHT: u16 = 8;
+ 
+-/// Per-FFT-frame decay multiplier for individual bands.
+-/// At 44100 Hz / `HOP_SIZE` 128 ≈ 344 hops/s, 0.985^~151 ≈ 1% in ~0.44 s — snappy
+-/// enough to track transients, not so slow that it smears.
++/// Per-hop decay of each band: 10% is left after 0.44 s.
+ const DECAY_FACTOR: f32 = 0.985;
+-/// Slower decay for the peak envelope used for normalization. At 344 hops/s,
+-/// 0.9985^x = 0.01 → x ≈ 1535 hops → ~4.5 s. The envelope stays elevated
+-/// through quiet passages so the bars reflect genuine relative loudness instead
+-/// of always filling to 100%.
++/// Per-hop decay of the peak that bar heights are normalized against: 10% is left
++/// after 4.5 s, so a quiet passage draws lower bars instead of filling the chart.
+ const DECAY_FACTOR_PEAK: f32 = 0.9985;
+-/// Reference sample rate used by the **render-side** decay helpers
+-/// (`decay_for_elapsed`, `peak_decay_for_elapsed`).
+-/// The audio sink uses its own `VisualizationSink::sample_rate` field so that
+-/// decay timings stay precise if librespot streams at 48 000 Hz instead.
+-const SAMPLE_RATE: f32 = 44_100.0;
+-
+-/// Shared frequency-band state exposed between the audio sink and the UI.
+-/// Storing `updated_at` lets the render function apply smooth time-based decay
+-/// independent of how often `write()` is called by the audio backend.
 +
-+#[cfg(test)]
-+mod tests {
-+    use super::*;
-+    use ratatui::{backend::TestBackend, buffer::Buffer, layout::Constraint, widgets::Row};
-+
-+    fn render(
-+        len: usize,
-+        height: u16,
-+        mut state: TableState,
-+        only_visible: bool,
-+    ) -> (Buffer, TableState) {
-+        let mut terminal = ratatui::Terminal::new(TestBackend::new(10, height)).unwrap();
-+        terminal
-+            .draw(|frame| {
-+                let rect = frame.area();
-+                let visible_rows = if only_visible {
-+                    visible_table_rows(&mut state, len, rect)
-+                } else {
-+                    0..len
-+                };
-+                let rows = (0..len).map(|i| {
-+                    if !visible_rows.contains(&i) {
-+                        Row::default().height(1)
-+                    } else {
-+                        Row::new([i.to_string()])
-+                    }
-+                });
-+                let table = Table::new(rows, [Constraint::Fill(1)]).header(Row::new(["#"]));
-+                render_table_window(frame, table, rect, len, &mut state);
-+            })
-+            .unwrap();
-+        (terminal.backend().buffer().clone(), state)
-+    }
-+
-+    #[test]
-+    fn rendering_only_visible_rows_matches_rendering_all_rows() {
-+        for len in [0, 1, 5, 30] {
-+            for height in [1, 2, 6, 40] {
-+                for offset in [0, 3, 12, 29, 50] {
-+                    for selected in [None, Some(0), Some(4), Some(15), Some(29), Some(50)] {
-+                        let state = TableState::new()
-+                            .with_offset(offset)
-+                            .with_selected(selected);
-+                        assert_eq!(
-+                            render(len, height, state, true),
-+                            render(len, height, state, false),
-+                            "len={len}, height={height}, offset={offset}, selected={selected:?}"
-+                        );
-+                    }
-+                }
-+            }
-+        }
-+    }
++fn samples_duration(samples: usize) -> Duration {
++    Duration::from_secs_f32(samples as f32 / SAMPLE_RATE)
 +}
++
++/// `per_hop` decay compounded over `elapsed`.
++fn decay(per_hop: f32, elapsed: Duration) -> f32 {
++    per_hop.powf(elapsed.as_secs_f32() * SAMPLE_RATE / HOP_SIZE as f32)
++}
++
++type Bands = [f32; NUM_BANDS];
++type BandWeights = [Vec<(usize, f32)>; NUM_BANDS];
++
++/// Shared by one connection's sink and event handler, and by the UI while current.
++pub type SharedVisBands = Arc<Mutex<VisBands>>;
++
++/// Frequency bands for one streaming connection.
+ pub struct VisBands {
+-    /// Fixed-size array of per-band magnitudes.
+-    /// Using `[f32; NUM_BANDS]` instead of `Vec<f32>` means the render-frame
+-    /// copy (`let values = guard.values;`) is a plain stack copy with no heap
+-    /// allocation.
+-    pub values: [f32; NUM_BANDS],
+-    /// Wall-clock timestamp of the last `write()` hop that updated `values`.
+-    /// The render function reads this to compute time-based inter-frame decay
+-    /// without needing to be called at a fixed rate.
+-    pub updated_at: Instant,
+-    /// Slow-decaying peak envelope used to normalise bar heights.
+-    /// Rises instantly to any louder value; decays with `DECAY_FACTOR_PEAK`.
+-    /// Kept separate from per-band values so quiet passages look genuinely
+-    /// quieter — the VU «breathes» with the music.
+-    pub peak_envelope: f32,
+-    /// Set to `true` when librespot reports a `Playing` event and `false` on
+-    /// `Paused` or `stop()`.  The UI uses this flag to skip rendering (and
+-    /// reclaim the screen space) when audio is not being streamed locally.
++    values: Bands,
++    /// Playback time of the last frame merged into `values`.
++    updated_at: Instant,
++    /// Slowly decaying peak that bar heights are normalized against.
++    peak_envelope: f32,
++    /// `true` while librespot is playing. The UI hides the chart otherwise.
+     pub is_active: bool,
++    /// Analyzed frames with the time their 
+```
+
+---
+
+### Incident Patch 3: `18690ea4` (2026-12-30)
+**Commit Message**: fix(ui): reorder each paragraph separately in to_bidi_string (#1150)
+
+## Summary
+
+`to_bidi_string` passed the entire string range (`0..s.len()`) to `BidiInfo::reorder_line` using only `paragraphs[0]`. When an RTL string contains multiple paragraphs separated by line breaks (such as `\n` or `\r\n`), `reorder_line` reverses the paragraph order and moves line separators into the wrong positions (for example `"שלום\nעולם"` became `"םלוע\nםולש"`).
+
+This updates `to_bidi_string` to reorder each paragraph in `bidi_info.paragraphs` independently while keeping trailing paragraph separators (`BidiClass::B`) at the end of their paragraph.
+
+## Changes
+
+- `spotify_player/src/ui/utils.rs`: Iterate over `bidi_info.paragraphs` in `to_bidi_string`, exclude trailing `BidiClass::B` separators from `reorder_line`, and append those separators unchanged.
+- `spotify_player/src/ui/utils.rs`: Add a unit test (`to_bidi_string_reorders_each_paragraph_independently`) covering empty, LTR, single-line RTL, multi-line RTL, mixed RTL/LTR, `\r\n`, blank lines (`\n\n`), and trailing `\n` inputs.
+
+## Verification
+
+- Confirmed `to_bidi_string_reorders_each_paragraph_independently` failed before the fix (`"םלוע\nםולש"
+
+**File**: `spotify_player/src/ui/utils.rs` (modified, +30/-8)
+```diff
+@@ -159,15 +159,24 @@ pub fn render_table_window(
+ pub fn to_bidi_string(s: &str) -> String {
+     let bidi_info = BidiInfo::new(s, None);
+ 
+-    let bidi_string = if bidi_info.has_rtl() && !bidi_info.paragraphs.is_empty() {
+-        bidi_info
+-            .reorder_line(&bidi_info.paragraphs[0], 0..s.len())
+-            .into_owned()
+-    } else {
+-        s.to_string()
+-    };
++    if !bidi_info.has_rtl() || bidi_info.paragraphs.is_empty() {
++        return s.to_string();
++    }
+ 
+-    bidi_string
++    let mut result = String::with_capacity(s.len());
++    for para in &bidi_info.paragraphs {
++        let mut line_end = para.range.end;
++        // Keep trailing paragraph separators at the end of the paragraph
++        // instead of letting RTL reordering move them to the front.
++        while line_end > para.range.start
++            && bidi_info.original_classes[line_end - 1] == unicode_bidi::BidiClass::B
++        {
++            line_end -= 1;
++        }
++        result.push_str(&bidi_info.reorder_line(para, para.range.start..line_end));
++        result.push_str(&s[line_end..para.range.end]);
++    }
++    result
+ }
+ 
+ /// formats genres depending on the number of genres and `genre_num`
+@@ -231,6 +240,19 @@ mod tests {
+         (terminal.backend().buffer().clone(), state)
+     }
+ 
++    #[test]
++    fn to_bidi_string_reorders_each_paragraph_independently() {
++        assert_eq!(to_bidi_string(""), "");
++        assert_eq!(to_bidi_string("hello world"), "hello world");
++        assert_eq!(to_bidi_string("שלום"), "םולש");
++        assert_eq!(to_bidi_string("שלום\nעולם"), "םולש\nםלוע");
++        assert_eq!(to_bidi_string("שלום\nhello"), "םולש\nhello");
++        assert_eq!(to_bidi_string("hello\nשלום"), "hello\nםולש");
++        assert_eq!(to_bidi_string("שלום\r\nעולם"), "םולש\r\nםלוע");
++        assert_eq!(to_bidi_string("שלום\n\nעולם"), "םולש\n\nםלוע");
++        assert_eq!(to_bidi_string("שלום\n"), "םולש\n");
++    }
++
+     #[test]
+     fn rendering_only_visible_rows_matches_rendering_all_rows() {
+         for len in [0, 1, 5, 30] {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1141** (2026-12-26): fix(ui): prefer square album covers and adapt artwork sizing (@aome510)
-- **PR #1139** (2026-12-26): perf(ui): only build visible rows of track and episode tables (@Perrodevs)
-- **PR #1138** (2026-12-26): Refactor the client around a central request dispatcher (@aome510)
-- **PR #1137** (closed): Deduplicate in-flight context loads by URI (@aome510)
-- **PR #1136** (2026-12-25): [Documentation] macOS sonoma (14.4.1) daemon NOT working with `notify` feature. (closes #456) (@AbhijitK20)
-- **PR #1135** (2026-12-25): fix(client): prevent playback panics and stale library state (@aome510)
+- **PR #1150** (2026-12-30): fix(ui): reorder each paragraph separately in to_bidi_string (@EnKoRevenge)
+- **PR #1149** (2026-12-30): Reuse embedded Spotify pages and honor pagination limits (@aome510)
+- **PR #1148** (2026-12-29): Prevent stale library reads from undoing edits (@aome510)
+- **PR #1147** (2026-12-29): Define the implementation and review workflow for coding agents (@aome510)
+- **PR #1146** (2026-12-29): fix(cli): keep track order in playlist import and fork (@PettingFishV)
+- **PR #1145** (closed): docs: align command help and README with current CLI (@gyy147852qq-boop)
 
 ---
 
@@ -2839,32 +3014,37 @@ The UI rebuilt every row of the track table on each refresh (32 ms by default), 
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ui): prefer square album covers and adapt artwork sizing
+## X. config): validate effective config after overrides
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aome510/spotify-player. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/config.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aome510/spotify-player. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `15f47e79`: ui): prefer square album covers and adapt artwork sizing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2855cdc5`: config): validate effective config after overrides. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/config.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- For tracks, `spotify_player` prefers square artwork from the current release, even when Spotify lists a music video frame first.
-- By default, the cover area adapts to the image's aspect ratio and uses at most half the playback window's columns. Set `cover_img_length` to a non-zero value to keep the text at a fixed position.
+| `library.album_percent`    | Percentage of the album window in the library (`album_percent + playlist_percent <= 99`).    | `40`    |
+| `library.playlist_percent` | Percentage of the playlist window in the library (`album_percent + playlist_percent <= 99`). | `40`    |
+| `playback_window_position` | Position of the playback window (`Top` or `Bottom`).                                         | `Top`   |
+| `playback_window_height`   | Height of the playback window (`1`–`65525`).                                                 | `6`     |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+| `library.album_percent`    | Percentage of the album window in the library.       | `40`    |
+| `library.playlist_percent` | Percentage of the playlist window in the library.    | `40`    |
+| `playback_window_position` | Position of the playback window (`Top` or `Bottom`). | `Top`   |
+| `playback_window_height`   | Height of the playback window.                       | `6`     |
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `15f47e79` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2855cdc5` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

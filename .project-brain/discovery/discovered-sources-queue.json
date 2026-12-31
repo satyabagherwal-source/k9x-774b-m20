@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-31T05:01:39.711Z",
+  "updated_at": "2026-12-31T05:21:15.459Z",
   "stats": {
-    "total_discovered": 24943,
-    "approved_pending_harvest": 23737,
+    "total_discovered": 24946,
+    "approved_pending_harvest": 23740,
     "harvested_count": 0,
     "rejected_count": 1206,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 23697,
+      "COMMUNITY_AND_EXPERT": 23700,
       "OFFICIAL_DOCUMENTATION": 720,
       "STANDARDS_AND_SPECIFICATIONS": 281,
       "ENGINEERING_BLOGS": 16,
@@ -540339,6 +540339,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cilium-cilium-learnings.md",
         "fileName": "cilium-cilium-learnings.md"
+      }
+    },
+    "SRC-835D2C0F4A0C": {
+      "id": "SRC-835D2C0F4A0C",
+      "url": "https://github.com/librespot-org/librespot",
+      "title": "https://github.com/librespot-org/librespot",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T05:21:15.048Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aome510-spotify-player-learnings.md",
+        "fileName": "aome510-spotify-player-learnings.md"
+      }
+    },
+    "SRC-1A914EF3F57E": {
+      "id": "SRC-1A914EF3F57E",
+      "url": "https://github.com/aome510/spotify-player/blob/master/docs/config.md",
+      "title": "https://github.com/aome510/spotify-player/blob/master/docs/config.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T05:21:15.255Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aome510-spotify-player-learnings.md",
+        "fileName": "aome510-spotify-player-learnings.md"
+      }
+    },
+    "SRC-34E914F95960": {
+      "id": "SRC-34E914F95960",
+      "url": "https://github.com/user-attachments/assets/8c21c1b0-5276-4a9e-b719-e0c2bd555537",
+      "title": "https://github.com/user-attachments/assets/8c21c1b0-5276-4a9e-b719-e0c2bd555537",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T05:21:15.459Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aome510-spotify-player-learnings.md",
+        "fileName": "aome510-spotify-player-learnings.md"
       }
     }
   }
